@@ -1,0 +1,11 @@
+# private working files, never published
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+notes/
+
+# Python and system
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
