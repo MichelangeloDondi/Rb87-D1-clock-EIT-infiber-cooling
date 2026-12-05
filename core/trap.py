@@ -59,6 +59,25 @@ def radial_spread(T_uK, power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):
     return core_radius_um(radius_um) / U01 * np.sqrt(T_uK / depth_uK(power_W, radius_um))
 
 
+def loading(T_uK=config.MOLASSES_TEMPERATURE_UK, height_mm=config.LOADING_HEIGHT_MM, radius_um=MODE_RADIUS_UM):
+    """the adiabatic compression of the atoms from the molasses into the fiber. Outside the fiber the lattice beams are Gaussian beams of
+    waist w_0 = radius_um at the fiber tip, of radius w(z) = w_0 (1 + (z / z_R)^2)^(1/2) with the Rayleigh length z_R = pi w_0^2 / lambda.
+    At the power P the depth scales as P / w^2, the axial frequency as U^(1/2) ~ 1 / w and the radial frequency as U^(1/2) / w ~ 1 / w^2.
+    An adiabatic compression of a harmonic trap keeps T / omega constant, so that the axial temperature grows by w(z) / w_0 and the radial
+    one by (w(z) / w_0)^2. Returns the Rayleigh length (mm), w(z) (um), the compression w(z) / w_0, the depth at the molasses (uK) and the
+    axial and radial temperatures in the fiber (uK)"""
+    zR_mm = np.pi * (radius_um * 1e-6) ** 2 / (config.TRAP_WAVELENGTH_NM * 1e-9) * 1e3
+    c = np.sqrt(1 + (height_mm / zR_mm) ** 2)
+    return dict(zR_mm=zR_mm, w_um=radius_um * c, compression=c, depth_uK=depth_uK() / c ** 2, T_axial_uK=T_uK * c, T_radial_uK=T_uK * c ** 2)
+
+
+def radial_frequency_kHz(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):
+    """omega_r / 2 pi on the axis, from the curvature of U J0(u01 r / a)^2: m omega_r^2 = U u01^2 / a^2, kHz"""
+    U = depth_MHz(power_W, radius_um) * 1e6 * k.H
+    a = core_radius_um(radius_um) * 1e-6
+    return np.sqrt(U * U01 ** 2 / (k.MASS * a ** 2)) / (2 * np.pi) / 1e3
+
+
 def recoil_kHz(wavelength_nm=k.D1["wavelength_nm"]):
     """the recoil frequency hbar k^2 / (2 m) / 2 pi of one photon, kHz"""
     return k.H / (2 * k.MASS * (wavelength_nm * 1e-9) ** 2) / 1e3

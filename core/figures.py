@@ -175,11 +175,19 @@ def optimum_figure(opt, images, sources, previous=None, closed_form=False, name=
     ax.set(yscale="log", xlim=(0, 10), ylim=(1e-5, 5), xlabel="time (ms)", ylabel="⟨n⟩")
     for ax, key, xlabel in ((axs[1], "scan_power", "change of both powers (%)"), (axs[2], "scan_delta", delta_label)):
         x = [q["value"] for q in opt[key]]
+        y = [q["n_10ms"] for q in opt[key]] + [q["n_ss"] for q in opt[key]]
         ax.plot(x, [q["n_10ms"] for q in opt[key]], color=ME, lw=1.2)
         ax.plot(x, [q["n_ss"] for q in opt[key]], color=ME, lw=thin, ls=DOTTED)
-        ax.set(yscale="log", xlabel=xlabel, ylabel="⟨n⟩")
+        # a logarithmic axis for a variation of more than a decade, and a linear one, in units of 10^-k, for a flatter optimum
+        if max(y) / min(y) > 10:
+            ax.set(yscale="log", xlabel=xlabel, ylabel="⟨n⟩")
+        else:
+            e = int(np.floor(np.log10(max(y))))
+            span = max(y) - min(y)
+            ax.set(xlabel=xlabel, ylabel="⟨n⟩ (10$^{%d}$)" % e, ylim=(min(y) - 0.1 * span, max(y) + 0.3 * span))
+            ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _, e=e: "%g" % round(v / 10 ** e, 3)))
     for ax, letter in zip(axs, "abc"):
-        style.panel(ax, letter)
+        style.panel(ax, letter, y=1.1)
     fig.legend(handles, labels, loc="upper center", ncol=len(labels), bbox_to_anchor=(0.5, 1.0))
     save(fig, images, name, sources)
 
@@ -223,6 +231,88 @@ def dynamics_figure(optima, images, sources, name="fig5_dynamics"):
         style.panel(ax, letter, y=1.06)
     fig.legend(handles, labels, loc="upper right", ncol=len(labels), bbox_to_anchor=(0.99, 1.0), handlelength=1.4, columnspacing=0.7)
     save(fig, images, name, sources)
+
+
+# the figures of the README of the repository --------------------------------------------------------------------------------------------
+def setup_figure(root):
+    """the apparatus behind the simulation, from config.py: (a) the loading of the atoms from the molasses into the fiber by the moving
+    lattice, with the Gaussian envelope w(z) of the lattice beams above the fiber tip; (b) the path of the 795 nm light"""
+    import config
+    from matplotlib.patches import FancyArrowPatch, Rectangle, FancyBboxPatch
+    from . import trap
+    ld = trap.loading()
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 8.0 * style.CM))
+    style.setup()
+    ax = fig.add_axes([0.08, 0.14, 0.26, 0.78])
+    z = np.linspace(0.0, 8.0, 200)
+    w = config.MODE_RADIUS_UM * np.sqrt(1 + (z / ld["zR_mm"]) ** 2)
+    ax.fill_betweenx(z, -w, w, color=style.COLOR["closed form"], alpha=0.25, lw=0)
+    ax.plot(w, z, color=style.COLOR["closed form"], lw=0.8)
+    ax.plot(-w, z, color=style.COLOR["closed form"], lw=0.8)
+    a_c = trap.core_radius_um()
+    for x0 in (-170.0, a_c):
+        ax.add_patch(Rectangle((x0, -1.5), 170.0 - a_c, 1.5, color=style.LIGHT, lw=0))
+    for zi in np.linspace(0.6, 6.4, 12):                                  # the planes of the lattice, not to scale
+        wi = config.MODE_RADIUS_UM * np.sqrt(1 + (zi / ld["zR_mm"]) ** 2)
+        ax.plot([-0.8 * wi, 0.8 * wi], [zi, zi], color=style.INK, lw=0.4)
+    h = config.LOADING_HEIGHT_MM
+    ax.add_patch(Rectangle((-170.0, h - 0.35), 340.0, 0.7, color=style.COLOR["reduced recoil"], alpha=0.35, lw=0))
+    ax.add_patch(FancyArrowPatch((0, h - 0.5), (0, 0.3), arrowstyle="-|>", mutation_scale=8, color=style.INK, lw=1.0))
+    ax.text(-160, h + 0.5, "molasses, %g µK" % config.MOLASSES_TEMPERATURE_UK, fontsize=style.TEXT_MIN_PT, va="bottom")
+    ax.text(75, 1.8, "moving\nlattice", fontsize=style.TEXT_MIN_PT, va="center")
+    ax.text(-160, -0.75, "fiber", fontsize=style.TEXT_MIN_PT, va="center")
+    ax.set(xlim=(-170, 170), ylim=(-1.5, 8.6), xlabel="distance from the axis (µm)", ylabel="height above the fiber tip (mm)")
+    style.panel(ax, "a", y=1.03)
+    ax2 = fig.add_axes([0.38, 0.06, 0.61, 0.86])
+    ax2.set_axis_off()
+    ax2.xaxis.set_visible(False)
+    ax2.yaxis.set_visible(False)
+    ax2.set(xlim=(0, 10), ylim=(0, 6))
+    boxes = [(0.2, "laser\n795 nm"), (2.2, "fiber EOM\nf$_{EOM}$, β"), (4.4, "hollow-core\nfiber, atoms"), (6.6, "AOM, twice\nf$_A$ in all"),
+             (8.6, "λ/4 and\nmirror")]
+    for x0, label in boxes:
+        ax2.add_patch(FancyBboxPatch((x0, 2.4), 1.3, 1.2, boxstyle="round,pad=0.05", fc="white", ec=style.INK, lw=0.8))
+        ax2.text(x0 + 0.65, 3.0, label, fontsize=style.TEXT_MIN_PT, ha="center", va="center")
+    for x0, x1 in ((1.55, 2.15), (3.55, 4.35), (5.75, 6.55), (7.95, 8.55)):
+        ax2.add_patch(FancyArrowPatch((x0, 3.3), (x1, 3.3), arrowstyle="-|>", mutation_scale=7, color=style.COLOR["carrier"], lw=1.0))
+    for x0, x1 in ((8.55, 7.95), (6.55, 5.75)):
+        ax2.add_patch(FancyArrowPatch((x0, 2.7), (x1, 2.7), arrowstyle="-|>", mutation_scale=7, color=style.COLOR["carrier"], lw=1.0,
+                                      linestyle=style.DASHED))
+    ax2.text(5.0, 4.4, "forward, +z, σ⁻: carrier = control,\nupper sideband = F = 1 repumper", fontsize=style.TEXT_MIN_PT, ha="center",
+             va="bottom")
+    ax2.text(5.0, 1.6, "backward, −z, σ⁺, shifted by f$_A$, power R:\ncarrier = F = 2 repumper, upper sideband = probe",
+             fontsize=style.TEXT_MIN_PT, ha="center", va="top")
+    style.panel(ax2, "b", x=0.0, y=1.03)
+    save(fig, os.path.join(root, "images"), "setup", [])
+
+
+# the figure of the README of the repository ---------------------------------------------------------------------------------------------
+def headline_figure(root):
+    """<n> after 10 ms from the default start through the chapters: at the optimum of each chapter, and at the optimum of the previous
+    chapter evaluated in the model of the chapter, which shows the effect of each refinement before and after the settings are optimized
+    again; drawn from the optimum of every chapter into images/ of the repository"""
+    from . import optimize as O
+    rows = []
+    for chapter in sorted(d for d in os.listdir(root) if d[:2].isdigit() and os.path.isdir(os.path.join(root, d))):
+        path = os.path.join(root, chapter, "results", "optimum.json")
+        if os.path.exists(path):
+            o = O.load(os.path.dirname(path), "optimum.json")
+            r = o["refinement"]
+            first = r.get("first_start", r["path"][0]) if "path" in r else None
+            rows.append((int(chapter[:2]), o["n_10ms"], np.exp(first[1]) if first else np.nan, path))
+    x, n, before = (np.array([r[i] for r in rows], float) for i in range(3))
+    fig, ax = style.figure("one", 7.0)
+    fig.subplots_adjust(left=0.2, right=0.96, bottom=0.17, top=0.76)
+    for xi, a, b in zip(x, n, before):
+        if np.isfinite(b):
+            ax.plot([xi, xi], [b, a], color=style.LIGHT, lw=1.0, zorder=1)
+    ax.plot(x, before, ls="none", marker="s", ms=4.5, mfc="white", mec=PREVIOUS, zorder=2)
+    ax.plot(x, n, color=ME, lw=1.0, marker="o", ms=4.0, zorder=3)
+    ax.set(yscale="log", xlabel="chapter", ylabel="⟨n⟩ after 10 ms", xticks=x, xlim=(x[0] - 0.5, x[-1] + 0.5))
+    fig.legend([Line2D([], [], color=ME, lw=1.0, marker="o", ms=4.0), Line2D([], [], ls="none", marker="s", ms=4.5, mfc="white", mec=PREVIOUS)],
+               ["optimum of the chapter", "optimum of the previous chapter, in this model"], loc="upper center", ncol=1,
+               bbox_to_anchor=(0.55, 1.0), handlelength=1.6)
+    save(fig, os.path.join(root, "images"), "headline", [r[3] for r in rows])
 
 
 # the figures of a chapter on the D1 manifold ----------------------------------------------------------------------------------------------

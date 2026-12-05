@@ -11,8 +11,16 @@ TRAP_POWER_W = 0.5                   # power of each of the two counter-propagat
 TRAP_POWER_STRONG_W = 1.0            # the power of each beam in chapter 14
 MODE_RADIUS_UM = 19.0                # 1/e^2 intensity radius of the LP01 mode of the fiber at the lattice wavelength
 
+# the loading -----------------------------------------------------------------------------------------------------------------------------
+# the atoms are cooled in an optical molasses above the fiber tip, loaded into the lattice there, and carried into the fiber by the moving
+# lattice (an optical conveyor belt) that two acousto-optic modulators detuned from each other create
+MOLASSES_TEMPERATURE_UK = 4.0        # temperature of the molasses
+LOADING_HEIGHT_MM = 7.0              # height of the molasses above the fiber tip
+CONVEYOR_AOM_MHZ = 110.0             # drive frequency of the two acousto-optic modulators of the lattice beams
+
 # the clouds ------------------------------------------------------------------------------------------------------------------------------
-# the starting temperatures (radial, axial) in uK of every chapter: the default cloud, and a colder and a hotter one. The axial temperature
+# the starting temperatures (radial, axial) in uK of every chapter: the default cloud, which the adiabatic compression of the molasses
+# into the fiber gives (core.trap.loading), and a colder and a hotter one. The axial temperature
 # sets the thermal distribution over the bound axial levels from chapter 1 on; the radial temperature acts from chapter 8 on, when the atoms
 # leave the axis
 STARTS = {"default": (200.0, 30.0), "colder": (100.0, 15.0), "hotter": (400.0, 60.0)}
