@@ -1,0 +1,83 @@
+"""The axial motion of an atom in one site of the lattice, in two descriptions with one interface:
+
+    HARMONIC    the harmonic oscillator of frequency omega_z, the curvature of the site at its bottom (chapter 1)
+    LATTICE     the bound states of the site itself, the potential U sin^2(k_t z) of the standing wave (from chapter 2 on)
+
+Each provides the level energies (rad/us) of its N lowest levels, the recoil operator exp(i eta (a + a^dagger)) of a photon in its eigenbasis,
+with eta the Lamb-Dicke parameter of that photon in units of the harmonic length z_0 = sqrt(hbar / (2 m omega_z)), the number of bound levels,
+and the thermal populations of the levels at a temperature T, P_n proportional to exp(-E_n / k_B T).
+
+The site is diagonalized in a basis of NB harmonic-oscillator states through the eigenbasis of the position operator (a discrete variable
+representation), in which any function of z is diagonal: H = p^2 / 2m + V(z), with V(z) = U sin^2(k_t z) for |k_t z| <= pi / 2 and V = U
+beyond, so that the neighboring sites, which tunneling at this depth does not reach, do not enter. The levels crowd towards the top of the site,
+where they also tunnel to the neighboring sites. The kept levels are the lowest levels below U whose energies agree within 1 Hz with those of
+a basis 1.5 times larger; their number is close to the semiclassical count (4/pi) U / hbar omega_z. The level spacing decreases from omega_z by about E_r / hbar per quantum, E_r = (hbar k_t)^2 / 2m, and a perturbative expansion of the potential
+to fourth order gives E_n = hbar omega_z n - E_r (n^2 + n) / 2 (core/test_motion.py).
+"""
+from functools import lru_cache
+import numpy as np
+import config
+from . import constants as k, trap, oscillator as osc
+
+TWO_PI = 2 * np.pi
+NB = 240                           # harmonic-oscillator states of the basis: its grid reaches beyond the edge of the site, |k_t z| = pi / 2
+
+
+class Harmonic:
+    name = "harmonic"
+
+    def __init__(self, power_W=config.TRAP_POWER_W):
+        self.wz = TWO_PI * trap.axial_frequency_kHz(power_W) * 1e-3
+        self.bound = trap.bound_levels(power_W)
+
+    def energies(self, N):
+        return self.wz * np.arange(N)
+
+    def recoil(self, N, eta):
+        return osc.recoil(N, eta)
+
+
+class Lattice:
+    name = "lattice"
+
+    def __init__(self, power_W=config.TRAP_POWER_W):
+        self.power_W = power_W
+        self.wz = TWO_PI * trap.axial_frequency_kHz(power_W) * 1e-3
+        self.E, self.V, self.lam, self.W = _site(float(power_W))
+        larger = _site(float(power_W), 1.5)[0]
+        ok = (np.abs(self.E - larger[:len(self.E)]) < 1e-6) & (self.E < trap.depth_MHz(power_W))
+        self.bound = int(np.argmin(ok))                            # the first level that is not converged, or above U
+
+    def energies(self, N):
+        return TWO_PI * self.E[:N]
+
+    def recoil(self, N, eta):
+        Vk = self.V[:, :N]
+        return Vk.T @ (self.W * np.exp(1j * eta * self.lam)[None, :]) @ self.W.T @ Vk
+
+
+@lru_cache(maxsize=4)
+def _site(power_W, scale=1.0):
+    """the energies (MHz, from the bottom of the site) and the eigenvectors of the site in the harmonic basis of scale x NB states, with the
+    position grid"""
+    wz = trap.axial_frequency_kHz(power_W) * 1e-3
+    U = trap.depth_MHz(power_W)
+    eta_t = k.D1["wavelength_nm"] / config.TRAP_WAVELENGTH_NM * trap.lamb_dicke(power_W)      # k_t z_0
+    a = osc.lowering(int(scale * NB))
+    lam, W = np.linalg.eigh(a + a.T)                               # the position z / z_0 on its grid
+    phase = eta_t * lam
+    V = np.where(np.abs(phase) <= np.pi / 2, U * np.sin(phase) ** 2, U)
+    kinetic = -(wz / 4) * ((a - a.T) @ (a - a.T))                  # p^2 / 2m in units of h x MHz
+    E, vec = np.linalg.eigh(kinetic + (W * V[None, :]) @ W.T)
+    return E - E[0], vec, lam, W
+
+
+def thermal(motion, N, T_uK):
+    """the populations of the N lowest levels at the temperature T, normalized on them"""
+    E = motion.energies(N) / TWO_PI * 1e3                          # kHz
+    p = np.exp(-(E - E[0]) / (k.KHZ_PER_UK * T_uK))
+    return p / p.sum()
+
+
+HARMONIC = Harmonic()
+LATTICE = Lattice()

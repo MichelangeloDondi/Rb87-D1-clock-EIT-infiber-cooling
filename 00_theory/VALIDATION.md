@@ -22,14 +22,14 @@ The light shift and the width of the narrow state, Eqs. (0.7) and (0.8), against
 
 *Table V0.1. The narrow dressed state against the Rabi frequency.*
 
-The light shift agrees within <!--v:shift_dev-->1 × 10⁻⁴<!--/v--> and the width within <!--v:width_dev-->1 × 10⁻⁴<!--/v--> in relative terms; both differences are of second order in Γ/√(Δ² + Ω²), the parameter of the secular approximation behind Eq. (0.8).
+The light shift agrees within <!--v:shift_dev-->2 × 10⁻⁴<!--/v--> and the width within <!--v:width_dev-->2 × 10⁻⁴<!--/v--> in relative terms; both differences are of second order in Γ/√(Δ² + Ω²), the parameter of the secular approximation behind Eq. (0.8).
 
 ## The excitation spectrum
 
 The excitation rate of Eq. (0.10) against the decay rate of the eigenstate of the 3 × 3 non-Hermitian Hamiltonian that continues |g₁⟩, with Ω_c at the cooling condition, both in units of Ω_p²/Γ. The decay rate is computed at the probe ratios r = <!--v:weak_ratio-->0.001<!--/v--> and 2r and extrapolated to a vanishing probe, which removes the power broadening of the narrow resonance to fourth order in r:
 
 <!-- begin fano -->
-| δ/2π (MHz) | R/R₀, Eq. (0.10) | R/R₀, diagonalization |
+| δ/2π (MHz) | S/S₀, Eq. (0.10) | S/S₀, diagonalization |
 |---|---|---|
 | −300.000 | 3.3286 × 10⁻³ | 3.3286 × 10⁻³ |
 | −270.000 | 2.0811 × 10⁻² | 2.0811 × 10⁻² |
@@ -46,6 +46,7 @@ The excitation rate of Eq. (0.10) against the decay rate of the eigenstate of th
 | −0.600 | 5.8762 × 10⁻⁵ | 5.8762 × 10⁻⁵ |
 | −0.500 | 5.1588 × 10⁻⁵ | 5.1588 × 10⁻⁵ |
 | −0.400 | 4.3072 × 10⁻⁵ | 4.3071 × 10⁻⁵ |
+| −0.301 | 3.3069 × 10⁻⁵ | 3.3069 × 10⁻⁵ |
 | −0.300 | 3.2932 × 10⁻⁵ | 3.2932 × 10⁻⁵ |
 | −0.200 | 2.1044 × 10⁻⁵ | 2.1044 × 10⁻⁵ |
 | −0.100 | 8.2041 × 10⁻⁶ | 8.2041 × 10⁻⁶ |
@@ -53,6 +54,7 @@ The excitation rate of Eq. (0.10) against the decay rate of the eigenstate of th
 | +0.100 | 3.2572 × 10⁻⁵ | 3.2572 × 10⁻⁵ |
 | +0.200 | 5.1447 × 10⁻⁴ | 5.1447 × 10⁻⁴ |
 | +0.300 | 8.9594 × 10⁻¹ | 8.9599 × 10⁻¹ |
+| +0.301 | 9.9962 × 10⁻¹ | 9.9911 × 10⁻¹ |
 | +0.400 | 2.1498 × 10⁻³ | 2.1498 × 10⁻³ |
 | +0.500 | 8.3032 × 10⁻⁴ | 8.3032 × 10⁻⁴ |
 | +0.600 | 5.2906 × 10⁻⁴ | 5.2906 × 10⁻⁴ |
@@ -63,7 +65,7 @@ The excitation rate of Eq. (0.10) against the decay rate of the eigenstate of th
 
 *Table V0.2. The excitation spectrum of a weak probe.*
 
-Where the closed form is nonzero the two agree within <!--v:fano_dev-->5 × 10⁻⁵<!--/v-->; on the dark resonance the closed form vanishes, and the numerical decay rate, <!--v:dark-->3 × 10⁻¹¹<!--/v--> in the same units, is set by rounding.
+Where the closed form is nonzero the two agree within <!--v:fano_dev-->6 × 10⁻⁴<!--/v-->; on the dark resonance the closed form vanishes, and the numerical decay rate, <!--v:dark-->3 × 10⁻¹¹<!--/v--> in the same units, is set by rounding.
 
 ## The cooling and heating rates
 
@@ -85,14 +87,14 @@ The rates of Eq. (0.15) against the decay rates of the two slowest eigenstates o
 
 *Table V0.3. The cooling and heating rates against the placement, at Δ/2π = <!--v:Delta-->250<!--/v--> MHz.*
 
-The two agree within <!--v:rates_dev-->8 × 10⁻⁴<!--/v--> in relative terms at every placement.
+The two agree within <!--v:rates_dev-->9 × 10⁻⁴<!--/v--> in relative terms at every placement.
 
 ## The weak-probe form of the rates
 
 Eq. (0.16) identifies the rates with the excitation spectrum sampled at the motional sidebands. The ratios below compare the two at the cooling condition, against the probe ratio:
 
 <!-- begin weak_probe -->
-| r | A₋ / (2η)² R(+ω_z) | A₊ / (2η)² R(−ω_z) |
+| r | A₋ / (2η)² S(+ω_z) | A₊ / (2η)² S(−ω_z) |
 |---|---|---|
 | 0.0010 | 1.00000 | 1.00000 |
 | 0.0016 | 1.00000 | 0.99999 |
@@ -111,4 +113,4 @@ Eq. (0.16) identifies the rates with the excitation spectrum sampled at the moti
 
 *Table V0.4. The rates of Eq. (0.15) over (2η)² times the excitation spectrum of Eq. (0.10) at δ = ±ω_z.*
 
-The identity holds to second order in r. For r ≳ 0.05 the probe contributes to the dressing, Ω² = Ω_c² + Ω_p², and moves the narrow resonance, so that the spectrum of the control alone no longer locates it.
+The identity is exact for a vanishing probe. The probe contributes to the dressing, Ω² = Ω_c² + Ω_p², so that at the cooling condition, p = 1, Eqs. (0.10) and (0.15) give A₋/(2η)²S(+ω_z) = [1 + (2r²(Δ + ω_z)/Γ(1 + r²))²]/(1 + r²): the identity requires r² ≪ Γ/2Δ, the condition that the probe's share of the light shift remain small compared with the width of the narrow resonance.

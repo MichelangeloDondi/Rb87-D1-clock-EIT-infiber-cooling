@@ -4,6 +4,7 @@ import os
 import sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import config  # noqa: E402
 from core import structure as S, constants as k, trap
 from core.checks import report, finish
 
@@ -53,7 +54,7 @@ report("excited Stark shift is +|alpha_5P / alpha_5S| U", np.allclose(Ee - Ee0, 
        "%.4f MHz" % (Ee - Ee0)[0])
 
 # the hyperfine part of the polarizability from the derivative of omega_t / (omega_t^2 - omega^2) with respect to omega_t
-w = 2 * np.pi * k.C / (k.TRAP_WAVELENGTH_NM * 1e-9)
+w = 2 * np.pi * k.C / (config.TRAP_WAVELENGTH_NM * 1e-9)
 num, den = 0.0, 0.0
 for line in (k.D1, k.D2):
     wt = 2 * np.pi * line["f_Hz"]

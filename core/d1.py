@@ -1,0 +1,453 @@
+"""The D1 manifold of 87Rb in the lattice: the eight ground and eight excited sublevels, driven by a set of tones, with the axial motion.
+
+The sublevel energies and the dipole matrix elements are those of core/structure.py at the magnetic field B and the lattice depth U, from
+the full diagonalization of the hyperfine, Zeeman and Stark terms. Each tone has a frequency f (MHz, relative to the D1 line), a
+polarization q (+1 for sigma+, -1 for sigma-), a direction (+1 along +z, -1 along -z) and a reduced Rabi frequency Omega_0/2pi = d E_0/h,
+so that it drives g -> e with Omega = Omega_0 A_q[e, g] at the detuning D = f - (E_e - E_g).
+
+The couplings are treated in two ways (chapter 2, appendix A):
+  - the coherent block: the probe on |g_a> -> |e> and the control on |g_b> -> |e>, for the excited sublevels e of the block, enter the
+    Hamiltonian with the recoil of the absorbed photon, in the frame rotating with the two tones, as in chapter 1;
+  - every other coupling of a tone to a transition is eliminated adiabatically: it shifts the ground sublevel by Omega^2 D / (Gamma^2 +
+    2 Omega^2 + 4 D^2) and excites it at the rate Gamma Omega^2 / (Gamma^2 + 2 Omega^2 + 4 D^2), after which the excited sublevel decays
+    to every ground sublevel with its branching ratio sum_q |A_q[e, g']|^2 and with the emission pattern of its polarization.
+The tones differ in frequency by much more than the widths of the resonances they drive, so that no other two-photon resonance links the
+sublevels and the processes add incoherently. The density matrix is then block diagonal: the coherent block, and one block for each other
+ground sublevel, each with its full motional density matrix (core.lindblad.BlockLindblad).
+
+Units: angular frequencies in rad/us, times in us; frequencies in the arguments in MHz.
+"""
+from dataclasses import dataclass
+import numpy as np
+from scipy.special import roots_legendre
+from . import structure, lindblad as LB, threelevel as T, motion as MO, parameters as par
+
+TWO_PI = 2 * np.pi
+GAMMA = T.GAMMA
+EMISSION_NODES = 8
+GROUND = [("ground",) + s for s in structure.STATES]
+EXCITED = [("excited",) + s for s in structure.STATES]
+CLOCK_BLOCK = dict(ground=((1, -1), (2, 1)), excited=((2, 0),))     # the clock Lambda system through |2',0>
+
+
+@dataclass(frozen=True)
+class Tone:
+    name: str
+    f_MHz: float              # frequency relative to the D1 line
+    q: int                    # polarization: +1 sigma+, -1 sigma-
+    direction: int            # +1 along +z, -1 along -z
+    rabi0_MHz: float          # reduced Rabi frequency Omega_0/2pi = d E_0 / h
+
+
+class Structure:
+    """the energies (MHz) and the dipole matrix elements A_q[e, g] of the D1 line at the field B (G) and the lattice depth U/h (MHz)"""
+
+    def __init__(self, B_G=0.0, U_MHz=0.0):
+        self.B_G, self.U_MHz = B_G, U_MHz
+        self.Eg = structure.eigenstates("5S1/2", B_G, U_MHz)[0]
+        self.Ee = structure.eigenstates("5P1/2", B_G, U_MHz)[0]
+        self.A = structure.absorption(B_G, U_MHz)
+        self.g = {s: i for i, s in enumerate(structure.STATES)}
+
+    def transition_MHz(self, g, e):
+        """the frequency of g -> e relative to the D1 line"""
+        return self.Ee[self.g[e]] - self.Eg[self.g[g]]
+
+    def frequency(self, g, e, detuning_MHz):
+        """the frequency of a tone detuned by the given amount from g -> e"""
+        return self.transition_MHz(g, e) + detuning_MHz
+
+
+def _kernels(N, eta, nodes=EMISSION_NODES, motion=MO.LATTICE):
+    """the recoil kernels, indexed by (absorbed direction, emitted polarization type): exp(i (direction - u) eta x) over the emission
+    pattern of a sigma (3 (1 + u^2) / 8) or pi (3 (1 - u^2) / 4) photon, u = cos(theta) of the emitted photon"""
+    u, w = roots_legendre(nodes)
+    out, index = [], {}
+    for direction in (0, 1, -1):
+        for kind, pattern in (("sigma", 3 / 8 * (1 + u ** 2)), ("pi", 3 / 4 * (1 - u ** 2))):
+            index[(direction, kind)] = len(out)
+            out.append((w * pattern, [motion.recoil(N, (direction - ui) * eta) for ui in u]))
+    return out, index
+
+
+SECULAR_MIN_MHZ = 5.0         # the smallest two-photon detuning, between tones treated incoherently, at which the treatment is accepted
+
+
+class SecularError(ValueError):
+    pass
+
+
+class Model:
+    """the D1 manifold driven by tones, with the coherent block of core.d1.CLOCK_BLOCK (or another one) and the axial motion of core.motion
+    (the lattice site by default)"""
+
+    def __init__(self, structure_, block=CLOCK_BLOCK, motion=MO.LATTICE):
+        self.S = structure_
+        self.block = block
+        self.motion = motion
+
+    def couplings(self, tones):
+        """every coupling of a tone to a transition: (tone index, g, e, Omega in rad/us, detuning D in rad/us)"""
+        out = []
+        for j, t in enumerate(tones):
+            A = self.S.A[t.q]
+            for e in structure.STATES:
+                for g in structure.STATES:
+                    a = A[self.S.g[e], self.S.g[g]]
+                    if abs(a) > 1e-12:
+                        out.append((j, g, e, TWO_PI * t.rabi0_MHz * a, TWO_PI * (t.f_MHz - self.S.transition_MHz(g, e))))
+        return out
+
+    def raman_detunings(self, tones, probe, control):
+        """the two-photon detunings (MHz) of every pair of tones other than the probe and the control that couple two ground sublevels
+        through a common excited sublevel: (E_g + f_j) - (E_g' + f_k). The incoherent treatment requires all of them to be large"""
+        by_e = {}
+        for j, g, e, Om, D in self.couplings(tones):
+            by_e.setdefault(e, []).append((j, g))
+        out = []
+        for e, lst in by_e.items():
+            for j, g in lst:
+                for k2, g2 in lst:
+                    if j < k2 and g != g2 and {j, k2} != {probe, control}:
+                        out.append((tones[j].name, tones[k2].name, g, g2, e,
+                                    self.S.Eg[self.S.g[g]] + tones[j].f_MHz - self.S.Eg[self.S.g[g2]] - tones[k2].f_MHz))
+        return out
+
+    def build(self, tones, probe, control, N=None, eta=T.ETA, nodes=None):
+        """the generator for the tones, with tones[probe] on g_a -> e and tones[control] on g_b -> e coherent; the others eliminated. A pair
+        of other tones within SECULAR_MIN_MHZ of a two-photon resonance is refused (SecularError)"""
+        N, nodes = N or self.motion.bound, nodes or EMISSION_NODES
+        near = [r for r in self.raman_detunings(tones, probe, control) if abs(r[-1]) < SECULAR_MIN_MHZ]
+        if near:
+            raise SecularError("two tones within %.0f MHz of a two-photon resonance: %s and %s, %s -> %s via %s, %.2f MHz"
+                               % ((SECULAR_MIN_MHZ,) + near[0]))
+        ga, gb = self.block["ground"]
+        es = list(self.block["excited"])
+        inside = [ga, gb]                                                  # the ground sublevels of the coherent block
+        outside = [s for s in structure.STATES if s not in inside]
+        nb = 2 + len(es)
+        where = {("ground", ga): (0, 0), ("ground", gb): (0, 1)}
+        where.update({("excited", e): (0, 2 + i) for i, e in enumerate(es)})
+        where.update({("ground", s): (1 + i, 0) for i, s in enumerate(outside)})
+        blocks = [nb] + [1] * len(outside)
+        kernels, kix = _kernels(N, eta, nodes, self.motion)
+        IN, a_n = np.eye(N), np.diag(self.motion.energies(N))
+        e0 = es[0]
+        fp, fc = tones[probe].f_MHz, tones[control].f_MHz
+        Ee = lambda e: self.S.Ee[self.S.g[e]]
+        Eg = lambda g: self.S.Eg[self.S.g[g]]
+        frame = np.zeros(nb)                                               # the frame of the probe on g_a and the control on g_b
+        frame[0] = TWO_PI * (Eg(ga) + fp - Ee(e0))
+        frame[1] = TWO_PI * (Eg(gb) + fc - Ee(e0))
+        for i, e in enumerate(es):
+            frame[2 + i] = TWO_PI * (Ee(e) - Ee(e0))
+        H0 = np.kron(np.diag(frame), IN).astype(complex) + np.kron(np.eye(nb), a_n)
+        K0 = np.zeros((nb * N, nb * N), complex)
+        Hs = [a_n.astype(complex) for _ in outside]
+        Ks = [np.zeros((N, N), complex) for _ in outside]
+        jumps = []
+        rate_out = {s: 0.0 for s in structure.STATES}
+        shifts = {s: 0.0 for s in structure.STATES}
+        decay = {e: [(g, q, abs(self.S.A[q][self.S.g[e], self.S.g[g]]) ** 2) for g in structure.STATES for q in (-1, 0, 1)
+                     if abs(self.S.A[q][self.S.g[e], self.S.g[g]]) > 1e-12] for e in structure.STATES}
+        kind = lambda q: "pi" if q == 0 else "sigma"
+
+        def jump(src, dst, amp, kernel):
+            (bt, it), (bs, is_) = where[("ground", dst)], src
+            A = np.zeros((blocks[bt], blocks[bs]), complex)
+            A[it, is_] = amp
+            jumps.append((bt, bs, A, kernel))
+        for j, g, e, Om, D in self.couplings(tones):
+            coherent = e in es and ((j == probe and g == ga) or (j == control and g == gb))
+            if coherent:
+                i = 2 + es.index(e)
+                r = 0 if g == ga else 1
+                C = np.zeros((nb, nb))
+                C[i, r] = 1.0
+                term = np.kron(C, 0.5 * Om * self.motion.recoil(N, tones[j].direction * eta))
+                H0 = H0 + term + term.conj().T
+                continue
+            den = GAMMA ** 2 + 2 * Om ** 2 + 4 * D ** 2
+            R, shift = GAMMA * Om ** 2 / den, Om ** 2 * D / den
+            rate_out[g] += R
+            shifts[g] += shift
+            for g2, q, b in decay[e]:
+                jump(where[("ground", g)], g2, np.sqrt(R * b), kix[(tones[j].direction, kind(q))])
+        # the eliminated couplings shift and empty the ground sublevels of the coherent block
+        for r, g in enumerate(inside):
+            H0 = H0 + np.kron(np.diag(np.eye(nb)[r]), shifts[g] * IN)
+            K0 = K0 + np.kron(np.diag(np.eye(nb)[r]), rate_out[g] * IN)
+        for i, s in enumerate(outside):
+            Ks[i] = Ks[i] + rate_out[s] * IN
+        # the excited sublevels of the block decay at Gamma into every ground sublevel
+        for i, e in enumerate(es):
+            K0 = K0 + np.kron(np.diag(np.eye(nb)[2 + i]), GAMMA * IN)
+            for g2, q, b in decay[e]:
+                jump((0, 2 + i), g2, np.sqrt(GAMMA * b), kix[(0, kind(q))])
+        self.where, self.blocks, self.outside = where, blocks, outside
+        self.rates_out, self.shifts = rate_out, shifts
+        return LB.BlockLindblad(blocks, [H0] + Hs, [K0] + Ks, jumps, kernels, N)
+
+    def start(self, L, T_uK, state=(1, -1)):
+        """the thermal axial distribution over the kept levels at the temperature T, in the given ground sublevel"""
+        b, i = self.where[("ground", state)]
+        out = [np.zeros((n * L.N, n * L.N), complex) for n in L.n]
+        out[b][i * L.N:(i + 1) * L.N, i * L.N:(i + 1) * L.N] = np.diag(MO.thermal(self.motion, L.N, T_uK))
+        return L.from_blocks(out)
+
+
+# the settings of the four tones ------------------------------------------------------------------------------------------------------------
+G1, G2, E0 = (1, -1), (2, 1), (2, 0)
+REP1_REFERENCE = ((1, 1), (1, 0))       # the F = 1 repumper is referenced to |1,+1> -> |1',0>, which it drives with sigma-
+REP2_REFERENCE = ((2, -1), (1, 0))      # the F = 2 repumper is referenced to |2,-1> -> |1',0>, which it drives with sigma+
+
+
+def clock_shifts(model, tones, probe, control):
+    """the light shifts of |g1> and |g2> by the eliminated couplings (rad/us)"""
+    sh = {G1: 0.0, G2: 0.0}
+    for j, g, e, Om, D in model.couplings(tones):
+        if g in sh and not (e in model.block["excited"] and ((j == probe and g == G1) or (j == control and g == G2))):
+            sh[g] += Om ** 2 * D / (GAMMA ** 2 + 2 * Om ** 2 + 4 * D ** 2)
+    return sh[G1], sh[G2]
+
+
+@dataclass(frozen=True)
+class Independent:
+    """the settings of chapter 2, four tones set independently: the control detuning Delta (MHz) from |2,+1> -> |2',0>, the placement p and
+    the probe ratio r of chapter 1, the two-photon detuning delta_eff (kHz) between the light-shifted clock states, and for each repumper
+    its detuning (MHz) from its reference transition and its Rabi frequency (MHz) on it"""
+    Delta_MHz: float
+    placement: float
+    ratio: float
+    delta_eff_kHz: float
+    rep1_MHz: float
+    rep1_rabi_MHz: float
+    rep2_MHz: float
+    rep2_rabi_MHz: float
+
+    @property
+    def Omega(self):
+        return np.sqrt(4 * T.OMEGA_Z * (TWO_PI * self.Delta_MHz + T.OMEGA_Z) * self.placement)
+
+    @property
+    def Omega_c(self):
+        return self.Omega / np.sqrt(1 + self.ratio ** 2)
+
+    @property
+    def Omega_p(self):
+        return self.ratio * self.Omega_c
+
+    def tones(self, model, delta_kHz=None):
+        """(tones, probe index, control index), with the probe placed so that the light-shifted clock states are detuned by delta_eff"""
+        S = model.S
+        a = lambda q, g, e: abs(S.A[q][S.g[e], S.g[g]])
+        if delta_kHz is None:
+            delta_kHz = self.delta_eff_kHz
+            for _ in range(3):                                   # the shifts depend weakly on the probe detuning itself
+                s1, s2 = clock_shifts(model, self.tones(model, delta_kHz)[0], 1, 0)
+                delta_kHz = self.delta_eff_kHz - (s1 - s2) / TWO_PI * 1e3
+        (r1g, r1e), (r2g, r2e) = REP1_REFERENCE, REP2_REFERENCE
+        tones = [Tone("control", S.frequency(G2, E0, self.Delta_MHz), -1, 1, self.Omega_c / TWO_PI / a(-1, G2, E0)),
+                 Tone("probe", S.frequency(G1, E0, self.Delta_MHz + 1e-3 * delta_kHz), 1, -1, self.Omega_p / TWO_PI / a(1, G1, E0)),
+                 Tone("F = 1 repumper", S.frequency(r1g, r1e, self.rep1_MHz), -1, 1, self.rep1_rabi_MHz / a(-1, r1g, r1e)),
+                 Tone("F = 2 repumper", S.frequency(r2g, r2e, self.rep2_MHz), 1, -1, self.rep2_rabi_MHz / a(1, r2g, r2e))]
+        return tones, 1, 0
+
+
+class IndependentProblem:
+    """chapter 2: the D1 manifold with the four tones set independently, searched in the coordinates
+    log10 Delta, log10 r, epsilon (kHz), delta_eff (kHz), the F = 1 repumper detuning (MHz) and log10 Rabi frequency, and the same for the
+    F = 2 repumper. epsilon is the offset of the narrow resonance from the red sideband, delta_+ = omega_z + delta_eff + epsilon, so that
+    the valley of <n> runs along a coordinate (chapter 1)"""
+    names = ["log10 Delta/2pi (MHz)", "log10 r", "epsilon/2pi (kHz)", "delta_eff/2pi (kHz)", "F = 1 repumper detuning/2pi (MHz)",
+             "log10 F = 1 repumper Omega/2pi (MHz)", "F = 2 repumper detuning/2pi (MHz)", "log10 F = 2 repumper Omega/2pi (MHz)"]
+    steps = [0.04, 0.06, 2.0, 4.0, 20.0, 0.3, 20.0, 0.3]
+    tolerances = [0.002, 0.003, 0.1, 0.2, 1.0, 0.02, 1.0, 0.02]
+    lower = [np.log10(30.0), -3.0, -50.0, -300.0, -400.0, -2.0, -400.0, -2.0]
+    upper = [np.log10(3000.0), -0.5, 50.0, 300.0, 400.0, 1.5, 400.0, 1.5]
+
+    def __init__(self, model):
+        self.model = model
+        self.motion = model.motion
+        self.N = model.motion.bound
+
+    def initial(self, L, start):
+        """the thermal distribution at the axial temperature of the start of config.py, in |1,-1>"""
+        return self.model.start(L, par.STARTS[start][1])
+
+    def clip(self, x):
+        return np.clip(x, self.lower, self.upper)
+
+    def settings(self, x):
+        D, dk = 10 ** x[0], x[3]
+        return Independent(D, T.placement_for(D, dk, x[2]), 10 ** x[1], dk, x[4], 10 ** x[5], x[6], 10 ** x[7])
+
+    def coordinates(self, s):
+        return np.array([np.log10(s.Delta_MHz), np.log10(s.ratio), T.epsilon_for(s.Delta_MHz, s.delta_eff_kHz, s.placement),
+                         s.delta_eff_kHz, s.rep1_MHz, np.log10(s.rep1_rabi_MHz), s.rep2_MHz, np.log10(s.rep2_rabi_MHz)])
+
+    def with_power(self, x, percent):
+        """the coordinates with both powers of the Lambda system changed by the given percentage"""
+        s = self.settings(x)
+        y = np.array(x, float)
+        y[2] = T.epsilon_for(s.Delta_MHz, s.delta_eff_kHz, s.placement * (1 + percent / 100))
+        return y
+
+    def with_delta(self, x, change_kHz):
+        y = np.array(x, float)
+        y[3] += change_kHz
+        return y
+
+    def build(self, s, N=None, nodes=None):
+        tones, probe, control = s.tones(self.model)
+        return self.model.build(tones, probe, control, N, nodes=nodes)
+
+    def describe_model(self):
+        return dict(B_G=self.model.S.B_G, U_MHz=self.model.S.U_MHz, motion=self.motion.name, N=self.N,
+                    block=dict(ground=list(self.model.block["ground"]), excited=list(self.model.block["excited"])))
+
+    def describe(self, s):
+        """the settings, the Rabi frequencies and powers of the four tones, the light shifts of the clock states, the narrow resonance"""
+        from . import trap
+        tones, probe, control = s.tones(self.model)
+        s1, s2 = clock_shifts(self.model, tones, probe, control)
+        S = self.model.S
+        a = lambda q, g, e: abs(S.A[q][S.g[e], S.g[g]])
+        d = dict(Delta_MHz=s.Delta_MHz, placement=s.placement, ratio=s.ratio, delta_eff_kHz=s.delta_eff_kHz,
+                 delta_kHz=s.delta_eff_kHz - (s1 - s2) / TWO_PI * 1e3, rep1_MHz=s.rep1_MHz, rep1_rabi_MHz=s.rep1_rabi_MHz,
+                 rep2_MHz=s.rep2_MHz, rep2_rabi_MHz=s.rep2_rabi_MHz, Omega_c_MHz=s.Omega_c / TWO_PI, Omega_p_MHz=s.Omega_p / TWO_PI,
+                 shift_g1_kHz=s1 / TWO_PI * 1e3, shift_g2_kHz=s2 / TWO_PI * 1e3,
+                 epsilon_kHz=T.epsilon_for(s.Delta_MHz, s.delta_eff_kHz, s.placement))
+        d["P_control_uW"] = trap.power_W(d["Omega_c_MHz"], a(-1, G2, E0)) * 1e6
+        d["P_probe_uW"] = trap.power_W(d["Omega_p_MHz"], a(1, G1, E0)) * 1e6
+        d["P_rep1_uW"] = trap.power_W(s.rep1_rabi_MHz, a(-1, *REP1_REFERENCE)) * 1e6
+        d["P_rep2_uW"] = trap.power_W(s.rep2_rabi_MHz, a(1, *REP2_REFERENCE)) * 1e6
+        dp = 0.5 * (np.sqrt((TWO_PI * s.Delta_MHz) ** 2 + s.Omega ** 2) - TWO_PI * s.Delta_MHz)
+        d["narrow_shift_kHz"] = dp / TWO_PI * 1e3
+        d["narrow_width_kHz"] = GAMMA * 0.5 * (1 - TWO_PI * s.Delta_MHz / np.sqrt((TWO_PI * s.Delta_MHz) ** 2 + s.Omega ** 2)) / TWO_PI * 1e3
+        d["tones"] = [dict(name=t.name, f_MHz=t.f_MHz, q=t.q, direction=t.direction, rabi0_MHz=t.rabi0_MHz) for t in tones]
+        return d
+
+
+# the four tones of one laser, an electro-optic and an acousto-optic modulator (chapter 3) ---------------------------------------------------
+@dataclass(frozen=True)
+class Comb:
+    """the settings of chapter 3: Delta, the placement, the probe ratio and delta_eff as in chapter 2, the frequency shift f_A (MHz) of the
+    backward beam by the acousto-optic modulator, and the back-reflection R. The forward beam carries the carrier of the electro-optic
+    modulator (the control) and its +1 sideband (the F = 1 repumper), both sigma-; the backward beam carries the same two tones shifted by
+    f_A, sigma+, with the power fraction R: the carrier is the F = 2 repumper and the +1 sideband the probe"""
+    Delta_MHz: float
+    placement: float
+    ratio: float
+    delta_eff_kHz: float
+    aom_MHz: float
+    R: float
+
+    Omega = Independent.Omega
+    Omega_c = Independent.Omega_c
+    Omega_p = Independent.Omega_p
+
+    def tones(self, model, delta_kHz=None):
+        S = model.S
+        a = lambda q, g, e: abs(S.A[q][S.g[e], S.g[g]])
+        if delta_kHz is None:
+            delta_kHz = self.delta_eff_kHz
+            for _ in range(3):
+                s1, s2 = clock_shifts(model, self.tones(model, delta_kHz)[0], 1, 0)
+                delta_kHz = self.delta_eff_kHz - (s1 - s2) / TWO_PI * 1e3
+        f_c = S.frequency(G2, E0, self.Delta_MHz)
+        f_p = S.frequency(G1, E0, self.Delta_MHz + 1e-3 * delta_kHz)
+        rc, rp = self.Omega_c / TWO_PI / a(-1, G2, E0), self.Omega_p / TWO_PI / a(1, G1, E0)
+        f_eom = f_p - f_c - self.aom_MHz
+        tones = [Tone("control", f_c, -1, 1, rc), Tone("probe", f_p, 1, -1, rp),
+                 Tone("F = 1 repumper", f_c + f_eom, -1, 1, rp / np.sqrt(self.R)),
+                 Tone("F = 2 repumper", f_c + self.aom_MHz, 1, -1, rc * np.sqrt(self.R))]
+        return tones, 1, 0
+
+    def modulator(self, model):
+        """the modulation frequency f_EOM (MHz) and index beta, and the power of each sideband n = -2 ... 2 relative to the input power"""
+        from scipy.optimize import brentq
+        from scipy.special import jv
+        tones, _, _ = self.tones(model)
+        ratio = tones[1].rabi0_MHz / (np.sqrt(self.R) * tones[0].rabi0_MHz)              # J1(beta) / J0(beta)
+        beta = brentq(lambda b: jv(1, b) / jv(0, b) - ratio, 1e-12, 2.404)
+        return dict(f_eom_MHz=tones[2].f_MHz - tones[0].f_MHz, beta=beta, sidebands={n: float(jv(n, beta) ** 2) for n in range(-2, 3)})
+
+
+class CombProblem(IndependentProblem):
+    """chapter 3 and the chapters that follow it: the D1 manifold driven by the four tones of one laser, searched in the coordinates
+    log10 Delta, log10 r, epsilon (kHz), delta_eff (kHz), f_A (MHz) and log10 R, with 0 < R <= R_MAX and f_EOM within the range of the
+    modulator"""
+    names = ["log10 Delta/2pi (MHz)", "log10 r", "epsilon/2pi (kHz)", "delta_eff/2pi (kHz)", "f_A (MHz)", "log10 R"]
+    steps = [0.04, 0.06, 2.0, 4.0, 50.0, 0.3]
+    tolerances = [0.002, 0.003, 0.1, 0.2, 1.0, 0.01]
+
+    def __init__(self, model):
+        super().__init__(model)
+        hfs = model.S.transition_MHz(G1, E0) - model.S.transition_MHz(G2, E0)
+        self.lower = [np.log10(30.0), -3.0, -50.0, -300.0, hfs - 1e3 * par.EOM_MAX_GHZ, -4.0]
+        self.upper = [np.log10(3000.0), -0.5, 50.0, 300.0, hfs - 10.0, np.log10(par.R_MAX)]
+
+    def settings(self, x):
+        D, dk = 10 ** x[0], x[3]
+        return Comb(D, T.placement_for(D, dk, x[2]), 10 ** x[1], dk, x[4], 10 ** x[5])
+
+    def coordinates(self, s):
+        return np.array([np.log10(s.Delta_MHz), np.log10(s.ratio), T.epsilon_for(s.Delta_MHz, s.delta_eff_kHz, s.placement),
+                         s.delta_eff_kHz, s.aom_MHz, np.log10(s.R)])
+
+    def describe(self, s):
+        """the settings, the tones, the light shifts of the clock states, the narrow resonance, and the settings of the apparatus"""
+        from . import trap
+        tones, probe, control = s.tones(self.model)
+        s1, s2 = clock_shifts(self.model, tones, probe, control)
+        S = self.model.S
+        mod = s.modulator(self.model)
+        J0sq = mod["sidebands"][0]
+        d = dict(Delta_MHz=s.Delta_MHz, placement=s.placement, ratio=s.ratio, delta_eff_kHz=s.delta_eff_kHz,
+                 delta_kHz=s.delta_eff_kHz - (s1 - s2) / TWO_PI * 1e3, aom_MHz=s.aom_MHz, R=s.R, Omega_c_MHz=s.Omega_c / TWO_PI,
+                 Omega_p_MHz=s.Omega_p / TWO_PI, shift_g1_kHz=s1 / TWO_PI * 1e3, shift_g2_kHz=s2 / TWO_PI * 1e3,
+                 epsilon_kHz=T.epsilon_for(s.Delta_MHz, s.delta_eff_kHz, s.placement), eom_MHz=mod["f_eom_MHz"], beta=mod["beta"],
+                 sidebands=mod["sidebands"])
+        # the forward power at the atoms, whose carrier gives the control its Rabi frequency
+        d["P_forward_uW"] = trap.power_W(tones[0].rabi0_MHz * abs(S.A[-1][S.g[E0], S.g[G2]]), abs(S.A[-1][S.g[E0], S.g[G2]])) * 1e6 / J0sq
+        for t, key in zip(tones, ("control", "probe", "rep1", "rep2")):
+            d["rabi0_%s_MHz" % key] = t.rabi0_MHz
+        d["rep1_detuning_MHz"] = tones[2].f_MHz - S.transition_MHz(*REP1_REFERENCE)
+        d["rep2_detuning_MHz"] = tones[3].f_MHz - S.transition_MHz(*REP2_REFERENCE)
+        dp = 0.5 * (np.sqrt((TWO_PI * s.Delta_MHz) ** 2 + s.Omega ** 2) - TWO_PI * s.Delta_MHz)
+        d["narrow_shift_kHz"] = dp / TWO_PI * 1e3
+        d["narrow_width_kHz"] = GAMMA * 0.5 * (1 - TWO_PI * s.Delta_MHz / np.sqrt((TWO_PI * s.Delta_MHz) ** 2 + s.Omega ** 2)) / TWO_PI * 1e3
+        d["tones"] = [dict(name=t.name, f_MHz=t.f_MHz, q=t.q, direction=t.direction, rabi0_MHz=t.rabi0_MHz) for t in tones]
+        return d
+
+
+def clock_rates(model, tones, probe, control):
+    """the rates (1/s) at which each tone empties |g1> and |g2> through the eliminated couplings, by tone name"""
+    out = {G1: {}, G2: {}}
+    for j, g, e, Om, D in model.couplings(tones):
+        if g in out and not (e in model.block["excited"] and ((j == probe and g == G1) or (j == control and g == G2))):
+            out[g][tones[j].name] = out[g].get(tones[j].name, 0.0) + 1e6 * GAMMA * Om ** 2 / (GAMMA ** 2 + 2 * Om ** 2 + 4 * D ** 2)
+    return out
+
+
+def all_sidebands(problem, s, start, orders=(-2, -1, 2)):
+    """<n> after 10 ms with the sidebands of the electro-optic modulator that the comb omits (n = -2, -1, 2 in both beams) added as tones,
+    against the comb alone; None where two tones would sit at a two-photon resonance"""
+    from scipy.special import jv
+    from . import manifold as MF
+    tones, probe, control = s.tones(problem.model)
+    mod = s.modulator(problem.model)
+    f_eom, beta = mod["f_eom_MHz"], mod["beta"]
+    c, b = tones[control], tones[3]                      # the forward and the backward carrier
+    extra = []
+    for n in orders:
+        scale = abs(jv(n, beta)) / jv(0, beta)
+        extra += [Tone("control", c.f_MHz + n * f_eom, c.q, c.direction, c.rabi0_MHz * scale),
+                  Tone("probe", b.f_MHz + n * f_eom, b.q, b.direction, b.rabi0_MHz * scale)]
+    try:
+        L = problem.model.build(tones + extra, probe, control, problem.N)
+    except SecularError:
+        return dict(n_10ms_all=None, n_10ms=MF.after(problem, s, start=start)[0])
+    x = L.evolve(problem.initial(L, start), [T.T_COOL_US], gamma=0.1 * T.T_COOL_US)[0]
+    return dict(n_10ms_all=MF.occupation(L, x), n_10ms=MF.after(problem, s, start=start)[0])

@@ -22,6 +22,7 @@ import numpy as np
 from scipy.optimize import brentq
 from sympy import Rational
 from sympy.physics.wigner import clebsch_gordan
+import config
 from . import constants as k
 
 J = Rational(1, 2)
@@ -66,7 +67,7 @@ def _alpha_d_lines(wavelength_nm, offset_Hz=0.0):
 
 
 @lru_cache(maxsize=None)
-def hyperfine_polarizability(F, wavelength_nm=k.TRAP_WAVELENGTH_NM):
+def hyperfine_polarizability(F, wavelength_nm=config.TRAP_WAVELENGTH_NM):
     """eps_F: the polarizability of the ground hyperfine level F over that of the center of gravity, less one, relative to alpha(5S1/2).
     F = 2 lies 3/8 of the splitting above the center of gravity, F = 1 lies 5/8 below it"""
     offset = (3 / 8 if F == 2 else -5 / 8) * k.GROUND_HFS_MHZ * 1e6

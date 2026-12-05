@@ -5,6 +5,7 @@ import sys
 import numpy as np
 from scipy.integrate import quad
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import config  # noqa: E402
 from core import trap as T, constants as k
 from core.checks import report, finish
 
@@ -16,7 +17,7 @@ P = 2 * np.pi * quad(lambda r: r * T.profile(r * 1e6), 0, a, epsabs=0, epsrel=1e
 report("the mode carries the power it is given", abs(P - 1.0) < 1e-9, "1 W gives %.12f W" % P)
 
 U = T.depth_MHz() * 1e6 * k.H
-kt = 2 * np.pi / (k.TRAP_WAVELENGTH_NM * 1e-9)
+kt = 2 * np.pi / (config.TRAP_WAVELENGTH_NM * 1e-9)
 h = 1e-11
 curv = (-U * np.cos(kt * h) ** 2 + 2 * U - U * np.cos(kt * h) ** 2 - 2 * U * 0) / h ** 2       # second derivative of -U cos^2(kz) at z = 0
 nu = np.sqrt(curv / k.MASS) / (2 * np.pi) / 1e3

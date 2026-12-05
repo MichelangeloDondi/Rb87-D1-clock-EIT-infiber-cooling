@@ -40,17 +40,78 @@ def bound(x):
     return "%d × 10%s" % (m, str(e).translate(SUPERSCRIPT))
 
 
+def factor(x):
+    """a ratio quoted as a factor: two significant digits below 100, an integer above"""
+    return "%.0f" % x if x >= 99.5 else "%.*f" % (max(0, 1 - int(np.floor(np.log10(abs(x))))), x)
+
+
+def up(x, decimals=1):
+    """x rounded up to the given decimals, for a bound stated on a page, as in: within 2.1 percent"""
+    return "%.*f" % (decimals, np.ceil(x * 10 ** decimals - 1e-9) / 10 ** decimals)
+
+
+def start_row(opt):
+    st = opt["start"]
+    return "| start: radial and axial temperature, ⟨n⟩ | %g µK, %g µK, %.3f |" % (st["T_radial_uK"], st["T_axial_uK"], st["nbar"])
+
+
 def optimum_table(opt):
-    """the table of an optimum, the same in every chapter: the settings and the results"""
+    """the table of an optimum, the same in every chapter: the start, the settings and the results. The two-photon detuning is that of
+    the tones, and, with the D1 manifold, also that between the light-shifted clock states"""
     s = opt["settings"]
-    rows = ["| setting | value |", "|---|---|",
-            "| detuning of the control Δ/2π | %.1f MHz |" % s["Delta_MHz"],
-            "| two-photon detuning δ/2π | %s kHz |" % signed(s["delta_kHz"], 2),
-            "| control: Ω_c/2π, power | %.2f MHz, %.2f µW |" % (s["Omega_c_MHz"], s["P_control_uW"]),
-            "| probe: Ω_p/2π, power | %.3f MHz, %.2f nW |" % (s["Omega_p_MHz"], 1e3 * s["P_probe_uW"])]
-    rows += ["| probe ratio r = Ω_p/Ω_c, placement p | %.4f, %.4f |" % (s["ratio"], s["placement"])]
-    rows += ["| ⟨n⟩ after %g ms | %s |" % (1e-3 * opt["times_us"][-1], sci(opt["n_10ms"])),
-             "| stationary ⟨n⟩ | %s |" % sci(opt["n_ss"])]
+    rows = ["| setting | value |", "|---|---|", start_row(opt),
+            "| detuning of the control Δ/2π | %.1f MHz |" % s["Delta_MHz"]]
+    if "delta_eff_kHz" in s:
+        rows.append("| two-photon detuning δ/2π: of the tones, between the light-shifted clock states | %s kHz, %s kHz |"
+                    % (signed(s["delta_kHz"], 1), signed(s["delta_eff_kHz"], 1)))
+    else:
+        rows.append("| two-photon detuning δ/2π | %s kHz |" % signed(s["delta_kHz"], 1))
+    rows += ["| control: Ω_c/2π, power | %.2f MHz, %.2f µW |" % (s["Omega_c_MHz"], s["P_control_uW"]) if "P_control_uW" in s else
+             "| control: Ω_c/2π | %.2f MHz |" % s["Omega_c_MHz"],
+             "| probe: Ω_p/2π, power | %.3f MHz, %.2f nW |" % (s["Omega_p_MHz"], 1e3 * s["P_probe_uW"]) if "P_probe_uW" in s else
+             "| probe: Ω_p/2π | %.3f MHz |" % s["Omega_p_MHz"],
+             "| probe ratio r = Ω_p/Ω_c, placement p | %.4f, %.4f |" % (s["ratio"], s["placement"])]
+    if "rep1_rabi_MHz" in s:
+        rows += ["| F = 1 repumper: detuning from \\|1,+1⟩ → \\|1′,0⟩, Ω/2π, power | %s MHz, %.3f MHz, %.2f nW |"
+                 % (signed(s["rep1_MHz"], 2), s["rep1_rabi_MHz"], 1e3 * s["P_rep1_uW"]),
+                 "| F = 2 repumper: detuning from \\|2,−1⟩ → \\|1′,0⟩, Ω/2π, power | %s MHz, %.3f MHz, %.2f nW |"
+                 % (signed(s["rep2_MHz"], 2), s["rep2_rabi_MHz"], 1e3 * s["P_rep2_uW"])]
+    if "aom_MHz" in s:
+        rows += ["| acousto-optic shift f_A, back-reflection R | %s MHz, %.4f |" % (signed(s["aom_MHz"], 1), s["R"]),
+                 "| electro-optic modulator: f_EOM, index β | %.1f MHz, %.4f |" % (s["eom_MHz"], s["beta"]),
+                 "| forward power at the atoms | %.3f µW |" % s["P_forward_uW"],
+                 "| repumpers: detunings from \\|1,+1⟩ → \\|1′,0⟩ and \\|2,−1⟩ → \\|1′,0⟩ | %s MHz, %s MHz |"
+                 % (signed(s["rep1_detuning_MHz"], 1), signed(s["rep2_detuning_MHz"], 1))]
+    rows += ["| ⟨n⟩ after %g ms | %s |" % (1e-3 * opt["times_us"][-1], sci(opt["n_10ms"]))]
+    if "P0_10ms" in opt:
+        rows.append("| population of the axial ground level after %g ms | %.4f |" % (1e-3 * opt["times_us"][-1], opt["P0_10ms"]))
+    rows += ["| stationary ⟨n⟩ | %s |" % sci(opt["n_ss"])]
+    return "\n".join(rows)
+
+
+def starts_table(optima):
+    """the optima of the three starts side by side: optima maps a start name to its optimum"""
+    order = [k for k in ("colder", "default", "hotter") if k in optima]
+    head = "| | " + " | ".join("%g/%g µK" % (optima[k]["start"]["T_radial_uK"], optima[k]["start"]["T_axial_uK"]) for k in order) + " |"
+    rows = [head, "|---" * (len(order) + 1) + "|"]
+    col = lambda f: " | ".join(f(optima[k]) for k in order)
+    rows.append("| initial ⟨n⟩ | %s |" % col(lambda o: "%.3f" % o["start"]["nbar"]))
+    rows.append("| Δ/2π (MHz) | %s |" % col(lambda o: "%.1f" % o["settings"]["Delta_MHz"]))
+    key = "delta_eff_kHz" if "delta_eff_kHz" in optima[order[0]]["settings"] else "delta_kHz"
+    rows.append("| δ/2π (kHz)%s | %s |" % (" between the light-shifted clock states" if key == "delta_eff_kHz" else "",
+                                           col(lambda o: signed(o["settings"][key], 1))))
+    rows.append("| Ω_c/2π (MHz) | %s |" % col(lambda o: "%.2f" % o["settings"]["Omega_c_MHz"]))
+    rows.append("| probe ratio r | %s |" % col(lambda o: "%.4f" % o["settings"]["ratio"]))
+    rows.append("| narrow width γ₊/2π (kHz) | %s |" % col(lambda o: "%.2f" % o["settings"]["narrow_width_kHz"]))
+    if "rep1_rabi_MHz" in optima[order[0]]["settings"]:
+        rows.append("| F = 1 repumper: detuning, Ω/2π (MHz) | %s |" % col(lambda o: "%s, %.3f" % (signed(o["settings"]["rep1_MHz"], 1),
+                                                                                                o["settings"]["rep1_rabi_MHz"])))
+        rows.append("| F = 2 repumper: detuning, Ω/2π (MHz) | %s |" % col(lambda o: "%s, %.3f" % (signed(o["settings"]["rep2_MHz"], 1),
+                                                                                                o["settings"]["rep2_rabi_MHz"])))
+    if "aom_MHz" in optima[order[0]]["settings"]:
+        rows.append("| f_A (MHz), R | %s |" % col(lambda o: "%s, %.4f" % (signed(o["settings"]["aom_MHz"], 1), o["settings"]["R"])))
+    rows.append("| ⟨n⟩ after 10 ms | %s |" % col(lambda o: sci(o["n_10ms"])))
+    rows.append("| stationary ⟨n⟩ | %s |" % col(lambda o: sci(o["n_ss"])))
     return "\n".join(rows)
 
 
@@ -84,6 +145,27 @@ def validation_content(opt, v):
     return dict(truncation=truncation, routes=routes), values
 
 
+def manifold_validation(opt, v):
+    """the tables and numbers of the validation of every chapter on the D1 manifold: the truncation of the axial motion and the numerical
+    routes"""
+    rel = lambda a, b: abs(a / b - 1)
+    levels = sorted(int(key[2:]) for key in v if key.startswith("N="))
+    kept = opt["N"]
+    rows = ["| N | ⟨n⟩ after 10 ms |", "|---|---|"] + ["| %d | %s |" % (N, sci(v["N=%d" % N], 4)) for N in levels]
+    truncation = "\n".join(rows)
+    n_kept = v["N=%d" % kept]
+    routes = "\n".join([
+        "| check | result |", "|---|---|",
+        "| emission pattern with 16 instead of 8 Gauss–Legendre nodes | relative change %s of ⟨n⟩ after 10 ms |" % sci(rel(v["nodes"], n_kept), 1),
+        "| Krylov space of 36 instead of 24 vectors | relative change %s of ⟨n⟩ after 10 ms |" % sci(rel(v["krylov"], n_kept), 1),
+        "| stationary state at 29 instead of 20 axial levels | relative change %s of the stationary ⟨n⟩ |"
+        % sci(rel(v["stationary N=29"], opt["n_ss"]), 1),
+        "| recomputation of the optimum from the stored settings | agreement within 10⁻⁶ |"])
+    values = dict(N_kept="%d" % kept, change_below="%.1f" % (100 * rel(v["N=%d" % (kept - 4)], n_kept)),
+                  change_below8="%.1f" % (100 * rel(v["N=%d" % (kept - 8)], n_kept)), lost=sci(opt["lost_10ms"], 1))
+    return dict(truncation=truncation, routes=routes), values
+
+
 def render(text, blocks, values):
     """the page with every marked part rewritten, and the list of markers that name no block or value"""
     unknown = []
@@ -102,10 +184,46 @@ def render(text, blocks, values):
     return VALUE.sub(value, BLOCK.sub(block, text)), unknown
 
 
+def restrict(directory, content):
+    """the content with only the values each page marks: for the shared values of core.pages.manifold_content, of which a chapter quotes
+    a part. A marker without a value is still refused by check()"""
+    out = {}
+    for name, (blocks, values) in content.items():
+        with open(os.path.join(directory, name), encoding="utf-8") as f:
+            marked = {m.group(2) for m in VALUE.finditer(f.read())}
+        out[name] = (blocks, {k: v for k, v in values.items() if k in marked})
+    return out
+
+
 def sync_all(directory, content):
-    """sync every page of a chapter: content maps a page file name to its (blocks, values)"""
+    """sync every page of a chapter: content maps a page file name to its (blocks, values). The table of the chapters in the README of the
+    repository, which collects the optimum of every chapter, is rewritten with it"""
     for name, (blocks, values) in content.items():
         sync(os.path.join(directory, name), blocks, values)
+    root = os.path.dirname(os.path.abspath(directory))
+    sync(os.path.join(root, "README.md"), *headline_content(root))
+
+
+def headline_content(root):
+    """the table of the README of the repository that follows the optimum through the chapters: for every chapter with an optimum, <n>
+    after 10 ms at the optimum of the previous chapter evaluated in its own model, and at its own optimum, with the population of the axial
+    ground level and the detuning and probe ratio of the optimum, all for the default start"""
+    from . import optimize as O
+    rows = ["| chapter | ⟨n⟩ after 10 ms, optimum of the previous chapter | ⟨n⟩ after 10 ms, optimum | P₀ after 10 ms | Δ/2π (MHz) | r |",
+            "|---|---|---|---|---|---|"]
+    for chapter in sorted(d for d in os.listdir(root) if d[:2].isdigit() and os.path.isdir(os.path.join(root, d))):
+        results = os.path.join(root, chapter, "results")
+        if not os.path.exists(os.path.join(results, "optimum.json")):
+            continue
+        o = O.load(results, "optimum.json")
+        with open(os.path.join(root, chapter, "README.md"), encoding="utf-8") as f:
+            number, title = f.readline().lstrip("# ").strip().split(". ", 1)
+        path = o["refinement"].get("path")
+        before = sci(np.exp(path[0][1])) if path else "—"
+        P0 = o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0]
+        rows.append("| [%s. %s](%s/README.md) | %s | %s | %.4f | %.1f | %.4f |" % (number, title, chapter, before, sci(o["n_10ms"]), P0,
+                                                                              o["settings"]["Delta_MHz"], o["settings"]["ratio"]))
+    return {"headline": "\n".join(rows)}, {}
 
 
 def check_all(directory, content):
@@ -132,3 +250,76 @@ def check(path, blocks, values):
     if new != text:
         problems.append("the generated parts differ from the results")
     return problems
+
+
+def chapter_content(problem, results, previous, chapter):
+    """the generated tables and the quoted numbers that every chapter after chapter 1 shares (core.manifold): (README blocks, README values,
+    VALIDATION blocks, VALIDATION values). previous is the results folder of the previous chapter"""
+    from . import optimize as O, parameters as par
+    o, v, prev = O.load(results, "optimum.json"), O.load(results, "validation.json"), O.load(previous, "optimum.json")
+    optima = {st: O.load(results, O.filename("optimum", st)) for st in par.STARTS if os.path.exists(os.path.join(results, O.filename("optimum", st)))}
+    s = o["settings"]
+    readme = dict(
+        nstart="%.3f" % o["nbar_start"], n10=sci(o["n_10ms"]), nss=sci(o["n_ss"]), n10_prev=sci(prev["n_10ms"]),
+        n10_previous_config=sci(np.exp(o["refinement"]["path"][0][1])),
+        gain=factor(np.exp(o["refinement"]["path"][0][1]) / o["n_10ms"]),
+        factor=factor(o["n_10ms"] / prev["n_10ms"]), Delta="%.1f" % s["Delta_MHz"], Delta_prev="%.1f" % prev["settings"]["Delta_MHz"],
+        ratio="%.4f" % s["ratio"], ratio_prev="%.4f" % prev["settings"]["ratio"], delta=signed(s["delta_kHz"], 1),
+        Omega_c="%.2f" % s["Omega_c_MHz"], width="%.2f" % s["narrow_width_kHz"], P0="%.4f" % o["P0_10ms"])
+    if "delta_eff_kHz" in s:
+        readme["delta_eff"] = signed(s["delta_eff_kHz"], 1)
+    for st in ("colder", "hotter"):
+        if st in optima:
+            readme["n10_" + st] = sci(optima[st]["n_10ms"])
+            readme["Delta_" + st] = "%.1f" % optima[st]["settings"]["Delta_MHz"]
+            readme["ratio_" + st] = "%.4f" % optima[st]["settings"]["ratio"]
+            readme["P0_" + st] = "%.4f" % optima[st]["P0_10ms"]
+            readme["width_" + st] = "%.2f" % optima[st]["settings"]["narrow_width_kHz"]
+    if os.path.exists(os.path.join(results, "transfer.json")):
+        transfer = O.load(results, "transfer.json")
+        readme.update({"at_default_" + st: sci(transfer[st]) for st in ("colder", "hotter") if st in transfer})
+        readme.update({"gain_" + st: factor(transfer[st] / optima[st]["n_10ms"]) for st in ("colder", "hotter") if st in transfer and st in optima})
+    blocks = dict(parameters=par_table(chapter), optimum=optimum_table(o), starts=starts_table(optima))
+    vblocks, vvalues = manifold_validation(o, v)
+    vvalues.update(n10=readme["n10"])
+    if os.path.exists(os.path.join(results, O.filename("validation", "hotter"))):
+        vh, N = O.load(results, O.filename("validation", "hotter")), optima["hotter"]["N"]
+        vvalues["change_below_hotter"] = "%.1f" % (100 * abs(vh["N=%d" % (N - 4)] / vh["N=%d" % N] - 1))
+    return blocks, readme, vblocks, vvalues
+
+
+def manifold_content(problem, results, previous, chapter):
+    """chapter_content with the tables and numbers of the D1 manifold: the light shifts and rates of every tone on the clock states, the
+    population outside the clock pair, and the distance of the incoherent tones from a two-photon resonance"""
+    from . import d1, optimize as O
+    blocks, readme, vblocks, vvalues = chapter_content(problem, results, previous, chapter)
+    o = O.load(results, "optimum.json")
+    s = o["settings"]
+    sv = problem.settings(np.array(o["refinement"]["x"]))
+    tones, probe, control = sv.tones(problem.model)
+    rates = d1.clock_rates(problem.model, tones, probe, control)
+    shift = {g: {} for g in (d1.G1, d1.G2)}
+    for j, g, e, Om, D in problem.model.couplings(tones):
+        if g in shift and not (e in problem.model.block["excited"] and ((j == probe and g == d1.G1) or (j == control and g == d1.G2))):
+            shift[g][tones[j].name] = shift[g].get(tones[j].name, 0.0) + Om ** 2 * D / (d1.GAMMA ** 2 + 2 * Om ** 2 + 4 * D ** 2)
+    rows = ["| tone | light shift of \\\\|1,−1⟩/2π (kHz) | light shift of \\\\|2,+1⟩/2π (kHz) | rate out of \\\\|1,−1⟩ (s⁻¹) | rate out of "
+            "\\\\|2,+1⟩ (s⁻¹) |", "|---|---|---|---|---|"]
+    rate = lambda g, name: sci(rates[g][name], 1) if rates[g].get(name) else "0"
+    for t in tones:
+        rows.append("| %s | %s | %s | %s | %s |" % (t.name, signed(shift[d1.G1].get(t.name, 0.0) / d1.TWO_PI * 1e3, 2),
+                                                   signed(shift[d1.G2].get(t.name, 0.0) / d1.TWO_PI * 1e3, 2), rate(d1.G1, t.name),
+                                                   rate(d1.G2, t.name)))
+    inside = o["internal_10ms"][0]
+    secular = min(abs(r[-1]) for r in problem.model.raman_detunings(tones, probe, control))
+    dominant = max(rates[d1.G1], key=rates[d1.G1].get)
+    readme.update(shift_g1=signed(s["shift_g1_kHz"], 1), shift_g2=signed(s["shift_g2_kHz"], 1),
+                  rate_g1=sci(sum(rates[d1.G1].values()), 1), dominant=dominant, rate_dominant=sci(rates[d1.G1][dominant], 1),
+                  outside=sci(max(1 - sum(inside[:2]) - inside[2], 1e-30), 1), secular="%.0f" % secular)
+    blocks["processes"] = "\n".join(rows)
+    vvalues.update(secular=readme["secular"])
+    return blocks, readme, vblocks, vvalues
+
+
+def par_table(chapter):
+    from . import parameters
+    return parameters.table(chapter)

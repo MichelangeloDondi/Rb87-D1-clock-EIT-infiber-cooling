@@ -9,7 +9,8 @@ from core.checks import report, finish
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ("README.md", "APPENDIX.md", "VALIDATION.md", "run.py", "plots.py", "checks.py")
-THEORY = "00_theory"                                # the theory chapter: no appendix, no optimum, and its checks call pages_and_figures
+THEORY = "00_theory"            # the theory chapter: no appendix, no optimum, and its checks call pages_and_figures; the others call
+                                # standard (chapter 1) or manifold (the chapters on the D1 manifold)
 
 
 def calls(path):
@@ -40,9 +41,9 @@ def problems(folder):
         p += ["plots.py saves a figure with %s instead of core.figures.save" % s for s in c & {"style.save", "LS.save", "savefig", "fig.savefig"}]
         if "pages.sync_all" not in c:
             p.append("plots.py does not synchronize its pages through core.pages.sync_all")
-    required = "chapter.pages_and_figures" if theory else "chapter.standard"
-    if "checks.py" not in missing and required not in calls(os.path.join(folder, "checks.py")):
-        p.append("checks.py does not call core.%s" % required)
+    required = {"chapter.pages_and_figures"} if theory else {"chapter.standard", "chapter.manifold"}
+    if "checks.py" not in missing and not required & calls(os.path.join(folder, "checks.py")):
+        p.append("checks.py does not call core.%s" % " or core.".join(sorted(required)))
     if "README.md" not in missing and not theory:
         with open(os.path.join(folder, "README.md"), encoding="utf-8") as f:
             text = f.read()
