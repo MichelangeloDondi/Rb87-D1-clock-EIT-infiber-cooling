@@ -1,4 +1,6 @@
-"""Physical constants and the atomic data of the study, each with its source. SI units unless the name states otherwise.
+"""Physical constants and the atomic data of the study, each with its source. SI units unless the name states otherwise. Nothing here is a
+choice of the study and nothing here is to be edited; the choices (the lattice, the clouds, the devices) are in config.py at the root of the
+repository.
 
 Sources:
     [CODATA]  E. Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021), the 2018 CODATA values.
@@ -39,9 +41,8 @@ EXCITED_HFS_MHZ = 2 * LEVELS["5P1/2"]["A_MHz"]         # 816.66 MHz
 D1 = dict(f_Hz=377.107463380e12, wavelength_nm=794.978851156, gamma_MHz=5.7500, dipole_Cm=2.537e-29)
 D2 = dict(f_Hz=384.230484468e12, wavelength_nm=780.241209686, gamma_MHz=6.0666, dipole_Cm=3.584e-29)
 
-# the 1064 nm trap: scalar polarizabilities in atomic units. 5S1/2 from [Chen]; 5P1/2 from a sum over states with the reduced matrix
+# the scalar polarizabilities at 1064 nm in atomic units. 5S1/2 from [Chen]; 5P1/2 from a sum over states with the reduced matrix
 # elements of [Arora]. Both are scalar: J = 1/2 has no tensor part, and the vector part vanishes for linear polarization.
-TRAP_WAVELENGTH_NM = 1064.0
 ALPHA_5S_1064 = 687.3
 ALPHA_5P12_1064 = -1235.05
 

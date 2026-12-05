@@ -1,15 +1,20 @@
 {
  "fig1_scheme": {
-  "../results/optimum.json": "609069bb60c4dc9097362636abfe5db7ed106d5699fb581cc057c284f594dbee"
+  "../results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390"
  },
  "fig2_benchmark": {
   "../results/benchmark.json": "6b55ef729cd8e904e4f81b07c20c0a12734d884ff1b3f14d6b7c916256de226f"
  },
  "fig3_map": {
   "../results/map.json": "9741814148f6bbbcbd61b7ac5aa9a7a4b7d78ac9c89ffbeb8a0da7d1248d2219",
-  "../results/optimum.json": "609069bb60c4dc9097362636abfe5db7ed106d5699fb581cc057c284f594dbee"
+  "../results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390"
  },
  "fig4_optimum": {
-  "../results/optimum.json": "609069bb60c4dc9097362636abfe5db7ed106d5699fb581cc057c284f594dbee"
+  "../results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390"
+ },
+ "fig5_dynamics": {
+  "../results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
+  "../results/optimum_colder.json": "b584432db504028e65b017d640e6a8797176d08935b02a45dd6282df4e2fdc2b",
+  "../results/optimum_hotter.json": "29cebd55e84af7cea5087c4cf6424b73de920158d3d8321c3fde27ae47e50abe"
  }
 }

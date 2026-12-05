@@ -746,9 +746,11 @@ def check(dr, with_legend=False):
 
 
 def _legend_entry(dr, t):
-    """name, sideband, direction and polarization of a tone; its Rabi frequency on each transition is in the table"""
+    """name, sideband, direction and polarization of a tone; its Rabi frequency on each transition is in the table. The sideband is named
+    only when the tones come from the electro-optic modulator (dr.sidebands, true by default)"""
     pol = POL_NAME[next(iter(t.pol))] if len(t.pol) == 1 else "elliptical"
-    return "%s: %s, %s, %s" % (t.name, style.SIDEBAND[t.sideband].replace("-", "−"), "+z" if t.direction > 0 else "−z", pol)
+    side = [style.SIDEBAND[t.sideband].replace("-", "−")] if getattr(dr, "sidebands", True) else []
+    return "%s: %s" % (t.name, ", ".join(side + ["+z" if t.direction > 0 else "−z", pol]))
 
 
 def width_key(dr):

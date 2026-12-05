@@ -2,7 +2,7 @@
 
 This chapter derives the theory of cooling by electromagnetically induced transparency (EIT) that the remaining chapters test, extend and apply. The derivation uses the dressed states of the Λ system throughout: the dark state, which does not absorb light, and the narrow and broad dressed states, which shape the excitation spectrum of the atom. Its results are closed forms for the cooling and heating rates, the cooling condition and the lowest attainable occupation. Each closed form is implemented once, in [`core/dressed.py`](../core/dressed.py), and each is checked against an exact numerical computation in the [validation](VALIDATION.md).
 
-**Result.** For an atom in the dark state of the Λ system, the cooling and heating rates are the excitation spectrum of the atom, scaled by the square of the effective Lamb–Dicke parameter and sampled at the red and blue motional sidebands, Eq. (0.16). The spectrum vanishes at two-photon resonance by destructive interference between the two dressed states, Eq. (0.11), and it peaks at the narrow dressed state, whose width is reduced below Γ by the ratio of its light shift to the detuning. Placing the narrow state on the red sideband, Eq. (0.19), suppresses the heating relative to the cooling by (Γ/4Δ)², which is the stationary occupation, Eq. (0.20). The width of the narrow state, Γω_z/(Δ + 2ω_z) at this condition, bounds the cooling rate, Eq. (0.22): a larger detuning lowers the stationary occupation but slows the cooling.
+**Result.** For an atom in the dark state of the Λ system, the cooling and heating rates are the excitation spectrum of the atom, scaled by the square of the effective Lamb–Dicke parameter and sampled at the red and blue motional sidebands, Eq. (0.16). The spectrum vanishes at two-photon resonance by destructive interference between the two dressed states, Eq. (0.11), and it peaks at the narrow dressed state, whose width is reduced below Γ by the ratio of its light shift to the detuning. Placing the narrow state on the red sideband, Eq. (0.19), suppresses the heating relative to the cooling by (Γ/4Δ)², which is the stationary occupation, Eq. (0.20). An atom excited on the red sideband returns to the dark state at a rate set by the width of the narrow state, Γω_z/(Δ + 2ω_z) at this condition, and this rate bounds the cooling rate, Eq. (0.22): a larger detuning lowers the stationary occupation but slows the cooling.
 
 ## 0.1 Motivation
 
@@ -19,7 +19,7 @@ The atom has two ground states |g₁⟩ and |g₂⟩ and an excited state |e⟩ 
 \end{aligned}
 ```
 
-where Δ is the detuning of the control from |g₂⟩ → |e⟩, positive above resonance, δ is the two-photon detuning (the detuning of the probe minus that of the control), a is the annihilation operator of the motion, and η = k√(ħ/2mω_z) is the Lamb–Dicke parameter of one photon of wave number k along the axis. In the dressed-atom picture [6], the three states |g₁, N_p + 1, N_c⟩, |g₂, N_p, N_c + 1⟩ and |e, N_p, N_c⟩, with N_p and N_c photons in the probe and control modes, form a manifold, and Eq. (0.1) is the Hamiltonian within one manifold; spontaneous emission couples adjacent manifolds. The state of atom and motion evolves under the master equation
+where Δ is the detuning of the control from |g₂⟩ → |e⟩, positive above resonance, δ is the two-photon detuning (the detuning of the probe minus that of the control), a is the annihilation operator of the motion, and η = k√(ħ/2mω_z) is the Lamb–Dicke parameter of one photon of wave number k along the axis, with m the mass of the atom. In the dressed-atom picture [6], the three states |g₁, N_p + 1, N_c⟩, |g₂, N_p, N_c + 1⟩ and |e, N_p, N_c⟩, with N_p and N_c photons in the probe and control modes, form a manifold, and Eq. (0.1) is the Hamiltonian within one manifold; spontaneous emission couples adjacent manifolds. The state of atom and motion evolves under the master equation
 
 ```math
 \dot\rho = -\frac{i}{\hbar}[H, \rho] + \Gamma\sum_{j=1,2} b_j \int_{-1}^{1} du \mathcal{N}(u) e^{-i\eta u(a + a^\dagger)}|g_j\rangle\langle e|\rho|e\rangle\langle g_j|e^{i\eta u(a + a^\dagger)} - \frac{\Gamma}{2}\left\{|e\rangle\langle e|, \rho\right\}, \qquad (0.2)
@@ -59,7 +59,7 @@ For a blue detuning the narrow state |+⟩, mostly bright, lies above the dark s
 \delta_+ = \frac{\sqrt{\Delta^2 + \Omega^2} - \Delta}{2} \simeq \frac{\Omega^2}{4\Delta}, \qquad (0.7)
 ```
 
-and the broad state |−⟩, mostly excited, lies δ₊ below |e⟩. When the splitting √(Δ² + Ω²) of the dressed states exceeds Γ, each dressed state decays at the rate given by its excited-state content,
+and the broad state |−⟩, mostly excited, lies δ₊ below |e⟩. When the splitting √(Δ² + Ω²) of the dressed states greatly exceeds Γ, each dressed state decays at the rate given by its excited-state content,
 
 ```math
 \gamma_+ = \Gamma\sin^2\theta = \frac{\Gamma}{2}\left(1 - \frac{\Delta}{\sqrt{\Delta^2 + \Omega^2}}\right) \simeq \Gamma\frac{\delta_+}{\Delta}, \qquad \gamma_- = \Gamma\cos^2\theta. \qquad (0.8)
@@ -76,13 +76,13 @@ The narrow state is narrower than the bare transition by the ratio of its light 
 The dressed states determine how a weak probe excites an atom prepared in |g₁⟩ while the control dresses |g₂⟩ and |e⟩. The excited state then propagates as
 
 ```math
-G(E) = \left[E + \frac{i\Gamma}{2} - \frac{\Omega_c^2/4}{E - \Delta}\right]^{-1} \simeq \frac{\sin^2\theta}{E - \Delta - \delta_+ + i\gamma_+/2} + \frac{\cos^2\theta}{E + \delta_+ + i\gamma_-/2}, \qquad (0.9)
+G_{\Omega_c}(E) = \left[E + \frac{i\Gamma}{2} - \frac{\Omega_c^2/4}{E - \Delta}\right]^{-1} \simeq \frac{\sin^2\theta}{E - \Delta - \delta_+ + i\gamma_+/2} + \frac{\cos^2\theta}{E + \delta_+ + i\gamma_-/2}, \qquad (0.9)
 ```
 
-where the second form decomposes the propagator into the two dressed states, with Ω = Ω_c and to lowest order in the widths. The initial state has the energy E = Δ + δ, and to lowest order in Ω_p the excitation rate is
+where the second form decomposes the propagator into the two dressed states, with θ, δ₊ and γ± evaluated for Ω = Ω_c and to lowest order in the widths; G_Ω denotes the same propagator for a control of Rabi frequency Ω. The initial state has the energy E = Δ + δ, and to lowest order in Ω_p the excitation rate is
 
 ```math
-R(\delta) = \Gamma\left(\frac{\Omega_p}{2}\right)^2\left|G(\Delta + \delta)\right|^2 = \frac{\Gamma\Omega_p^2}{4} \frac{\delta^2}{\left|(\Delta + \delta + i\Gamma/2) \delta - \Omega_c^2/4\right|^2}. \qquad (0.10)
+S(\delta) = \Gamma\left(\frac{\Omega_p}{2}\right)^2\left|G_{\Omega_c}(\Delta + \delta)\right|^2 = \frac{\Gamma\Omega_p^2}{4} \frac{\delta^2}{\left|(\Delta + \delta + i\Gamma/2) \delta - \Omega_c^2/4\right|^2}. \qquad (0.10)
 ```
 
 At two-photon resonance the two dressed-state amplitudes of Eq. (0.9) cancel exactly,
@@ -95,11 +95,11 @@ because sin²θ = δ₊/(Δ + 2δ₊) and cos²θ = (Δ + δ₊)/(Δ + 2δ₊). 
 
 ![Excitation spectrum of the probe](images/fig0_2_excitation_spectrum.png)
 
-*Figure 0.2. The excitation rate of an atom in |g₁⟩ by a weak probe, Eq. (0.10), in units of the rate R₀ = Ω_p²/Γ of the resonant transition without the control, at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and with Ω_c at the cooling condition, Eq. (0.19). (a) The broad and the narrow resonance. (b) The region of the motional sidebands: the spectrum vanishes on the carrier, δ = 0, and the narrow resonance lies on the red sideband, δ = +ω_z, where the cooling samples it (▼); the heating samples it on the blue sideband, δ = −ω_z (▲). Circles are the eigenvalues of the non-Hermitian Hamiltonian of the Λ system.*
+*Figure 0.2. The excitation rate of an atom in |g₁⟩ by a weak probe, Eq. (0.10), in units of S₀ = Ω_p²/Γ, the excitation rate on resonance without the control, at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and with Ω_c at the cooling condition, Eq. (0.19). (a) The broad and the narrow resonance. (b) The region of the motional sidebands: the spectrum vanishes on the carrier, δ = 0, and the narrow resonance lies on the red sideband, δ = +ω_z, where the absorption removes one motional quantum and the cooling samples it (▼); the heating samples it on the blue sideband, δ = −ω_z (▲). Circles are the eigenvalues of the non-Hermitian Hamiltonian of the Λ system.*
 
 ## 0.5 Coupling to the motion
 
-The motion enters Eq. (0.1) through the phase factors of the two fields. In the Lamb–Dicke regime, η²(2⟨n⟩ + 1) ≪ 1, they are expanded to first order, exp[∓iη(a + a†)] ≃ 1 ∓ iη(a + a†), and the coupling of the motion to the internal states is
+The motion enters Eq. (0.1) through the phase factors of the two fields. In the Lamb–Dicke regime they are expanded to first order, exp[∓iη(a + a†)] ≃ 1 ∓ iη(a + a†); since the dark state couples to the motion through the difference of the two phases, Eq. (0.13) below, the expansion requires (2η)²(2⟨n⟩ + 1) ≪ 1, and the coupling of the motion to the internal states is
 
 ```math
 \frac{H_1}{\hbar} = (a + a^\dagger) F, \qquad F = -\frac{i\eta\Omega_p}{2}|e\rangle\langle g_1| + \frac{i\eta\Omega_c}{2}|e\rangle\langle g_2| + \mathrm{h.c.} \qquad (0.12)
@@ -122,13 +122,13 @@ V^2 = \frac{(2\eta)^2\Omega_p^2\Omega_c^2}{4\Omega^2}. \qquad (0.14)
 After the transition |D, n⟩ → |e, n − 1⟩, the atom evolves within the dressed states at the energy of the initial state plus one motional quantum, E = Δ + ω_z, until it decays; after |D, n⟩ → |e, n + 1⟩ it does so at E = Δ − ω_z. To second order in H₁, the rates of the two processes are n A₋ and (n + 1) A₊, with [2, 3]
 
 ```math
-A_\mp = \Gamma V^2\left|G(\Delta \pm \omega_z)\right|^2 = \frac{(2\eta)^2\Omega_p^2\Omega_c^2}{4\Omega^2} \frac{\Gamma}{\left(\Delta \pm \omega_z \mp \Omega^2/4\omega_z\right)^2 + \Gamma^2/4}, \qquad (0.15)
+A_\mp = \Gamma V^2\left|G_\Omega(\Delta \pm \omega_z)\right|^2 = \frac{(2\eta)^2\Omega_p^2\Omega_c^2}{4\Omega^2} \frac{\Gamma}{\left(\Delta \pm \omega_z \mp \Omega^2/4\omega_z\right)^2 + \Gamma^2/4}, \qquad (0.15)
 ```
 
-where G is that of Eq. (0.9) with Ω in place of Ω_c. For a weak probe, Ω ≃ Ω_c, comparison with Eq. (0.10) gives
+where the probe contributes to the dressing through Ω² = Ω_c² + Ω_p². For a weak probe, Ω = Ω_c up to corrections of order r², and comparison with Eq. (0.10) gives
 
 ```math
-A_\mp = (2\eta)^2 R(\pm\omega_z): \qquad (0.16)
+A_\mp = (2\eta)^2 S(\pm\omega_z): \qquad (0.16)
 ```
 
 the cooling and heating rates are the excitation spectrum of the atom, scaled by the square of the effective Lamb–Dicke parameter and sampled at the red and blue motional sidebands. Because the dark state couples to the light only through the motion, the carrier does not contribute: an atom in |D, n⟩ scatters no photon without changing n, and the recoil heating by spontaneous emission, which limits Doppler cooling, does not enter at this order.
@@ -165,17 +165,17 @@ exactly. The two powers are conveniently expressed through the probe ratio r = �
 A_- = \frac{4V^2}{\Gamma} \simeq \frac{(2\eta)^2\Omega_p^2}{\Gamma}, \qquad \gamma_+ = \frac{\Gamma\omega_z}{\Delta + 2\omega_z}. \qquad (0.21)
 ```
 
-The rates of Eq. (0.15) describe a weak excitation of the narrow resonance, which requires the sideband coupling to remain below its width,
+The rates of Eq. (0.15) describe a weak excitation of the narrow resonance. An atom in |D, n⟩ is excited on the red sideband at the rate nA₋ into the narrow state, which consists mostly of |B⟩ ≃ |g₂⟩. A decay into |g₂⟩ leaves it there, and it returns to |D⟩ ≃ |g₁⟩ only by a decay into |g₁⟩, at the rate b₁γ₊. The excitation is weak when this return is faster than the excitation for every occupied level,
 
 ```math
-A_- \ll \gamma_+. \qquad (0.22)
+n A_- \ll b_1\gamma_+. \qquad (0.22)
 ```
 
-A stronger probe saturates the narrow resonance, and the cooling rate no longer increases with Ω_p. Eqs. (0.20) to (0.22) express the central trade-off of EIT cooling: a larger detuning lowers the stationary occupation as Δ⁻², but narrows the resonance as Δ⁻¹ and thereby limits the attainable cooling rate (Fig. 0.3c). For a finite cooling time, the optimal detuning is therefore finite.
+A stronger probe saturates the narrow resonance, and the cooling rate of the occupied levels no longer increases with Ω_p. Eqs. (0.20) to (0.22) express the central trade-off of EIT cooling: a larger detuning lowers the stationary occupation as Δ⁻², but narrows the resonance as Δ⁻¹ and thereby limits the attainable cooling rate (Fig. 0.3c). For a finite cooling time, the optimal detuning is therefore finite.
 
 ![Cooling and heating rates](images/fig0_3_rates.png)
 
-*Figure 0.3. (a) The cooling and heating rates, Eq. (0.15), and (b) the stationary occupation against the placement p, at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and r = <!--v:ratio-->0.015<!--/v-->; the dotted line is the limit (Γ/4Δ)². (c) The stationary occupation and the ratio γ₊/ω_z of the narrow width to the trap frequency at the cooling condition, against the detuning.*
+*Figure 0.3. (a) The cooling and heating rates, Eq. (0.15), and (b) the stationary occupation against the placement p, at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and r = <!--v:ratio-->0.015<!--/v-->; the dotted line is the limit (Γ/4Δ)². (c) At the cooling condition, against the detuning: the stationary occupation (Γ/4Δ)², Eq. (0.20), and the ratio γ₊/ω_z of the narrow width to the trap frequency, Eq. (0.21), which bounds the cooling rate through Eq. (0.22).*
 
 ## 0.8 The parameters of the lattice
 
@@ -197,19 +197,29 @@ Table 0.1 evaluates the closed forms for the lattice of this study (chapter 1, T
 
 *Table 0.1. The closed forms of this chapter at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and r = <!--v:ratio-->0.015<!--/v-->, at the cooling condition.*
 
-At these settings, the narrow resonance is resolved, γ₊/ω_z = <!--v:resolved-->0.023<!--/v-->, and the probe excites it on the red sideband with the rate (2η)²Ω_p²/Γ, nearly as efficiently as a resonant probe without the control, R(+ω_z)/R₀ = <!--v:red-->1.000<!--/v-->; on the blue sideband the excitation is suppressed to R(−ω_z)/R₀ = <!--v:blue-->3.31 × 10⁻⁵<!--/v-->. The cooling rate, A₋ = <!--v:A_minus-->3.58 × 10³<!--/v--> s⁻¹, would bring a thermal state at 30 µK to the stationary occupation <!--v:n_ss-->3.31 × 10⁻⁵<!--/v--> within a few milliseconds.
+At these settings, the narrow resonance is resolved, γ₊/ω_z = <!--v:resolved-->0.023<!--/v-->, and the probe excites it on the red sideband with the rate (2η)²Ω_p²/Γ, nearly as efficiently as a resonant probe without the control, S(+ω_z)/S₀ = <!--v:red-->1.000<!--/v-->; on the blue sideband the excitation is suppressed to S(−ω_z)/S₀ = <!--v:blue-->3.31 × 10⁻⁵<!--/v-->. With the cooling rate A₋ = <!--v:A_minus-->3.58 × 10³<!--/v--> s⁻¹, Eq. (0.18) brings a thermal state at 30 µK to twice the stationary occupation <!--v:n_ss-->3.31 × 10⁻⁵<!--/v--> in <!--v:t_cool-->3.0<!--/v--> ms.
 
-## 0.9 Validity and the chapters that follow
+## 0.9 Cooling dynamics
 
-The closed forms rest on five approximations, each of which a later chapter removes or tests:
+The rate equation (0.17) maps a thermal distribution onto a thermal distribution: P_n remains geometric, P_n ∝ [⟨n⟩/(1 + ⟨n⟩)]ⁿ, with the mean of Eq. (0.18) (Fig. 0.4b). The time needed to approach the stationary occupation therefore grows only logarithmically with the initial occupation, by ln(⟨n⟩₀′/⟨n⟩₀)/W between two starts: at the settings of Table 0.1, the hotter start of the study (⟨n⟩₀ = <!--v:nbar_hotter-->3.670<!--/v-->) reaches the stationary occupation <!--v:delay-->0.23<!--/v--> ms after the default start (⟨n⟩₀ = <!--v:nbar_default-->1.615<!--/v-->), and the colder start (⟨n⟩₀ = <!--v:nbar_colder-->0.617<!--/v-->) <!--v:advance-->0.27<!--/v--> ms before it (Fig. 0.4a). This holds to second order in η. The master equation of chapter 1 adds the higher orders, which make the cooling rate of a level depend on n, so that the distribution no longer remains thermal and a hotter start costs more than this logarithmic delay.
 
-| approximation | condition | value in Table 0.1 | tested in |
+![Cooling dynamics from the three starts](images/fig0_4_dynamics.png)
+
+*Figure 0.4. The rate equation (0.17) at the settings of Table 0.1. (a) ⟨n⟩ against time from the three starts of the study, radial/axial temperature. (b) The populations P_n of the axial levels from the default start at 0, 0.3, 1, 3 and 10 ms; the distribution remains thermal while it cools.*
+
+## 0.10 Validity and the chapters that follow
+
+The closed forms rest on seven approximations, each of which a later chapter removes or tests:
+
+| approximation | condition | value in Table 0.1 | removed or tested in |
 |---|---|---|---|
-| Lamb–Dicke regime, second order in η | η²(2⟨n⟩ + 1) ≪ 1 | <!--v:ld-->0.051<!--/v--> for the initial state | chapter 1, with the exact recoil operator |
-| weak excitation of the narrow resonance | A₋ ≪ γ₊, Eq. (0.22) | A₋/γ₊ = <!--v:saturation-->0.08<!--/v--> | chapter 1, with the master equation |
-| a closed Λ system | no decay out of \|g₁⟩, \|g₂⟩, \|e⟩ | — | chapters 2 and 4 to 6, with the D1 manifold |
-| a single motional degree of freedom at a fixed position | harmonic axial motion on the axis | — | chapters 7 to 9, with the radial motion |
-| two independent fields | Ω_c and Ω_p set separately | — | chapter 3, with one laser and its modulators |
+| Lamb–Dicke regime, second order in η | (2η)²(2⟨n⟩ + 1) ≪ 1 | <!--v:ld-->0.20<!--/v--> for the initial state | chapter 1, with the exact recoil operator |
+| weak excitation of the narrow resonance | nA₋ ≪ b₁γ₊, Eq. (0.22) | ⟨n⟩A₋/b₁γ₊ = <!--v:saturation-->0.53<!--/v--> for the initial state, with b₁ = <!--v:b1-->0.25<!--/v--> | chapter 1, with the master equation |
+| harmonic axial motion | equally spaced levels | the level spacing of the lattice site decreases by E_r/h = <!--v:recoil-->2.03<!--/v--> kHz per quantum, against γ₊/2π = <!--v:width-->6.91<!--/v--> kHz | chapter 2, with the bound states of the site |
+| a closed Λ system | \|e⟩ decays only into \|g₁⟩ and \|g₂⟩ | two thirds of the decays of \|e⟩ leave the Λ system | chapter 3, with the sixteen sublevels of the D1 line, and chapters 6 and 7, with their further dark states |
+| two independent fields | Ω_c and Ω_p set separately | — | chapter 4, with one laser and its modulators |
+| levels without shifts | no Zeeman or Stark shifts | — | chapter 5, with the magnetic field and the lattice light |
+| a single motional degree of freedom at a fixed position | atoms on the axis | — | chapters 8 to 10, with the radial distribution of the atoms |
 
 Chapter 1 solves the master equation, Eq. (0.2), with the exact recoil operator and a truncated but converged motional space, determines where the closed forms hold, and optimizes the settings for the occupation after a finite cooling time rather than for the stationary limit.
 

@@ -1,0 +1,48 @@
+# Appendix to chapter 2: the axial motion in the lattice site
+
+This appendix specifies the description of the axial motion that chapter 2 introduces and every later chapter uses ([`core/motion.py`](../core/motion.py)). The internal states, the fields and the master equation are those of chapter 1 and its [appendix](../01_three_level/APPENDIX.md).
+
+## A. The spectrum of the site
+
+Two counter-propagating beams of the same frequency and polarization form a standing wave whose intensity is largest at the antinodes, where the atoms are trapped by the red-detuned light. Measured from the bottom of one site, the potential is U sin²(k_t z), with k_t = 2π/λ_t and λ_t = 1064 nm. Near the bottom,
+
+```math
+U\sin^2(k_t z) = U k_t^2 z^2 - \frac{U k_t^4 z^4}{3} + O(z^6), \qquad (A1)
+```
+
+and the quadratic term gives the harmonic oscillator of chapter 1, with ω_z = k_t(2U/m)^{1/2}. To first order in the quartic term, with z = z₀(a + a†) and z₀ = (ħ/2mω_z)^{1/2}, the levels are
+
+```math
+E_n = \hbar\omega_z n - \frac{E_r}{2}(n^2 + n), \qquad E_r = \frac{(\hbar k_t)^2}{2m}, \qquad (A2)
+```
+
+measured from the lowest, so that the red sideband of the level n lies at E_n − E_{n−1} = ħω_z − nE_r. The ratio of the depth to the recoil energy, U/E_r = <!--v:U_Er-->5517<!--/v-->, makes the tunneling between neighboring sites negligible for the lowest levels; the site is therefore treated alone, with the potential held at U beyond |k_t z| = π/2.
+
+## B. The diagonalization
+
+The Hamiltonian (2.1) is diagonalized in the lowest N_B = <!--v:NB-->240<!--/v--> states of the harmonic oscillator of frequency ω_z, through a discrete variable representation [1]. The position operator a + a†, truncated to this basis, is diagonalized, with eigenvalues x_j and eigenvectors w_j, and any function f of the position is represented by the matrix Σ_j f(x_j) w_j w_j†. This approximates the truncated operator f(a + a†), with an error that vanishes for states well inside the basis. The kinetic energy is −(ħω_z/4)(a − a†)², and the potential is U sin²(k_t z₀ x_j) on the grid. The grid of <!--v:NB-->240<!--/v--> states reaches beyond the edges of the site, |k_t z| = π/2.
+
+The kept levels are the lowest levels below U whose energies agree within 1 Hz with those of a basis of <!--v:NB_larger-->360<!--/v--> states. Their number, N = <!--v:N-->46<!--/v-->, is close to the semiclassical count (4/π)U/ħω_z = <!--v:semi-->47.3<!--/v-->, which follows from the phase-space area of the site; the levels above it lie near the top, where the spectrum is dense and the states extend into the neighboring sites.
+
+The recoil of a photon with the projection u of its wave vector on the axis, in units of the D1 wave number k, is the operator e^{iηu(a + a†)}, and in the eigenbasis |n⟩ of the site its matrix elements are
+
+```math
+\langle n|e^{i\eta u(a + a^\dagger)}|n'\rangle = \sum_j e^{i\eta u x_j} \langle n|w_j\rangle\langle w_j|n'\rangle, \qquad (A3)
+```
+
+restricted to the N kept levels; the probability carried above them is counted as loss. The same grid reproduces the exact matrix elements of the recoil operator in the harmonic basis [2] to 10⁻¹⁰ ([`core/test_motion.py`](../core/test_motion.py)).
+
+## C. The coordinates of the search
+
+The three-level model has four settings: the detuning Δ of the control, the probe ratio r = Ω_p/Ω_c, the two-photon detuning δ and the common power, which sets Ω² = Ω_c² + Ω_p². The search uses log₁₀ Δ, log₁₀ r, δ, and the offset ε of the narrow resonance from the red sideband of the harmonic oscillator, defined by
+
+```math
+\delta_+ = \frac{\sqrt{\Delta^2 + \Omega^2} - \Delta}{2} = \omega_z + \delta + \varepsilon, \qquad (A4)
+```
+
+which fixes Ω² once Δ, δ and ε are given. In these coordinates the narrow resonance moves only with ε and δ, and a change of Δ or r at fixed ε and δ keeps it on the same sideband. The search is a parallel compass search on the logarithm of ⟨n⟩ after 10 ms: at each iteration the eight points x ± s_i e_i are evaluated, the best replaces x if it lowers log ⟨n⟩ by more than 10⁻⁴, and otherwise all steps are halved, until each step is below its tolerance. It begins at the optimum of chapter 1 for the default start, and at the default optimum, with steps four times smaller, for the colder and the hotter start.
+
+## References
+
+1. J. C. Light and T. Carrington, Adv. Chem. Phys. **114**, 263 (2000).
+2. K. E. Cahill and R. J. Glauber, Phys. Rev. **177**, 1857 (1969).

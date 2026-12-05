@@ -18,8 +18,9 @@ Units: angular frequencies in rad/us, times in us.
 """
 from dataclasses import dataclass, asdict
 import numpy as np
+from scipy.optimize import brentq
 from scipy.special import roots_legendre
-from . import constants as k, trap, structure, oscillator as osc, lindblad as LB, parameters as par, dressed
+from . import constants as k, trap, structure, oscillator as osc, lindblad as LB, parameters as par, dressed, motion as MO
 
 TWO_PI = 2 * np.pi
 GAMMA = TWO_PI * k.D1["gamma_MHz"]                              # natural linewidth of 5P1/2
@@ -72,6 +73,11 @@ class Settings:
         """the powers of the control and of the probe in the LP01 mode that give these Rabi frequencies on the axis, uW"""
         return (trap.power_W(self.Omega_c / TWO_PI, DIPOLE_CONTROL) * 1e6, trap.power_W(self.Omega_p / TWO_PI, DIPOLE_PROBE) * 1e6)
 
+    @property
+    def delta_eff_kHz(self):
+        """the two-photon detuning between the clock states, the same as delta in a model without light shifts of the clock states"""
+        return self.delta_kHz
+
     def as_dict(self):
         d = asdict(self)
         P_c, P_p = self.powers_uW()
@@ -107,11 +113,12 @@ def closed_form(s, eta=ETA):
     return dict(A_minus=Am * 1e6, A_plus=Ap * 1e6, W=W * 1e6, n_ss=n)
 
 
-def emission_kernel(N, eta, nodes=EMISSION_NODES):
-    """the recoil of one spontaneous photon as (weight, exp(-i eta u x)) over the sigma dipole pattern 3 (1 + u^2) / 8"""
+def emission_kernel(N, eta, nodes=EMISSION_NODES, motion=MO.HARMONIC):
+    """the recoil of one spontaneous photon as (weight, exp(-i eta u x)) over the sigma dipole pattern 3 (1 + u^2) / 8, in the eigenbasis
+    of the axial motion"""
     u, w = roots_legendre(nodes)
     w = w * 3 / 8 * (1 + u ** 2)
-    return [(wi, osc.recoil(N, -eta * ui)) for ui, wi in zip(u, w)]
+    return [(wi, motion.recoil(N, -eta * ui)) for ui, wi in zip(u, w)]
 
 
 def start(N=N_BOUND, nbar=NBAR_START, internal=(1.0, 0.0)):
@@ -132,21 +139,24 @@ def motional_populations(rho, N):
     return np.real(np.diag(rho).reshape(3, N).sum(axis=0) / np.trace(rho))
 
 
-@dataclass(frozen=True)
 class Model:
-    """the three-level model at the settings of a core.threelevel.Settings"""
+    """the three-level model at the settings of a core.threelevel.Settings, with the axial motion of core.motion (the harmonic oscillator by
+    default, as in chapter 1)"""
 
-    # the master equation -----------------------------------------------------------------------------------------------------------------
+    def __init__(self, motion=MO.HARMONIC):
+        self.motion = motion
+
     def build(self, s, N=N_BOUND, eta=ETA, nodes=EMISSION_NODES):
         """the generator of the master equation at the settings s, with N axial levels"""
         I3, IN = np.eye(3), np.eye(N)
         P = lambda i, j: np.outer(I3[i], I3[j])
-        H = np.kron(P(0, 0), (s.Delta + s.delta) * IN) + np.kron(P(1, 1), s.Delta * IN) + np.kron(I3, OMEGA_Z * osc.number(N))
-        probe = np.kron(P(2, 0), s.Omega_p / 2 * osc.recoil(N, -eta))
-        control = np.kron(P(2, 1), s.Omega_c / 2 * osc.recoil(N, eta))
+        H = (np.kron(P(0, 0), (s.Delta + s.delta) * IN) + np.kron(P(1, 1), s.Delta * IN)
+             + np.kron(I3, np.diag(self.motion.energies(N)))).astype(complex)
+        probe = np.kron(P(2, 0), s.Omega_p / 2 * self.motion.recoil(N, -eta))
+        control = np.kron(P(2, 1), s.Omega_c / 2 * self.motion.recoil(N, eta))
         H = H + probe + probe.conj().T + control + control.conj().T
         K = GAMMA * np.kron(P(2, 2), IN)
-        channels = [([np.sqrt(GAMMA * B1) * P(0, 2), np.sqrt(GAMMA * (1 - B1)) * P(1, 2)], emission_kernel(N, eta, nodes))]
+        channels = [([np.sqrt(GAMMA * B1) * P(0, 2), np.sqrt(GAMMA * (1 - B1)) * P(1, 2)], emission_kernel(N, eta, nodes, self.motion))]
         return LB.Lindblad(H, K, channels, (3, N))
 
     def stationary(self, s, N=N_STATIONARY, eta=ETA, direct=True, **kw):
@@ -155,16 +165,23 @@ class Model:
         rho = L.stationary_direct(start(N)) if direct else L.stationary(start(N), SHIFT_US)
         return occupation(rho, N), L.loss_rate * 1e6
 
-    def after(self, s, t_us=T_COOL_US, N=N_BOUND, eta=ETA, internal=(1.0, 0.0), m=LB.KRYLOV_DIM, **kw):
-        """<n> after the time t, and the fraction of atoms lost"""
+    def after(self, s, t_us=T_COOL_US, N=N_BOUND, eta=ETA, internal=(1.0, 0.0), m=LB.KRYLOV_DIM, nbar=NBAR_START, **kw):
+        """<n> after the time t from a thermal start of mean occupation nbar, and the fraction of atoms lost"""
         L = self.build(s, N, eta, **kw)
-        rho = L.evolve(start(N, internal=internal), [t_us], gamma=0.1 * t_us, m=m)[0]
+        rho = L.evolve(start(N, nbar, internal), [t_us], gamma=0.1 * t_us, m=m)[0]
         return occupation(rho, N), 1 - float(np.real(np.trace(rho)))
 
-    def curve(self, s, times_us, N=N_BOUND):
+    def curve(self, s, times_us, N=N_BOUND, nbar=NBAR_START):
         """<n>(t) at the given times, one Krylov space per decade"""
         L = self.build(s, N)
-        return [occupation(st, N) for st in L.evolve_many(start(N), times_us, per_decade=1, m=40, tol=1e-5)]
+        return [occupation(st, N) for st in L.evolve_many(start(N, nbar), times_us, per_decade=1, m=40, tol=1e-5)]
+
+    def populations(self, s, times_us, N=N_BOUND, nbar=NBAR_START):
+        """the populations P_n of the axial levels at the given times (t = 0 included), normalized to the atoms still trapped"""
+        L = self.build(s, N)
+        later = [t for t in times_us if t > 0]
+        out = [motional_populations(st, N) for st in L.evolve_many(start(N, nbar), later, per_decade=1, m=40, tol=1e-5)]
+        return [motional_populations(start(N, nbar), N).tolist()] * (len(times_us) - len(later)) + [p.tolist() for p in out]
 
     def relaxation_rates(self, s, N=N_STATIONARY, eta=ETA, count=3):
         """the slowest relaxation rates of the populations (1/s): the real eigenvalues of L closest to zero after the stationary one (complex
@@ -180,3 +197,65 @@ class Model:
         d["epsilon_kHz"] = epsilon_for(s.Delta_MHz, s.delta_kHz, s.placement)
         d["narrow_shift_kHz"], d["narrow_width_kHz"] = narrow_resonance(s)
         return d
+
+
+def radial_tolerance(s):
+    """the distance from the axis (um) beyond which the narrow resonance lies further from the red sideband than half its width. Off the axis
+    the Rabi frequencies scale with the square root of the 795 nm intensity and omega_z with that of the lattice intensity; both beams have
+    the LP01 profile p(r), so that the resonance lies at delta_+(r) - delta - omega_z sqrt(p(r)) from the red sideband, with the width
+    gamma_+(r)"""
+    def excess(r):
+        p = float(trap.profile(r))
+        Omega = s.Omega * np.sqrt(p)
+        offset = dressed.narrow_shift(s.Delta, Omega) - s.delta - OMEGA_Z * np.sqrt(p)
+        return abs(offset) - 0.5 * dressed.dressed_widths(s.Delta, Omega, GAMMA)[0]
+    return brentq(excess, 0.0, 0.5 * trap.core_radius_um())
+
+
+class LambdaProblem:
+    """the three-level model with the axial motion of the lattice site (chapter 2), searched in the coordinates log10 Delta, log10 r,
+    epsilon (kHz) and delta (kHz), for core.manifold; epsilon is the offset of the narrow resonance from the red sideband of the harmonic
+    oscillator, delta_+ = omega_z + delta + epsilon"""
+    names = ["log10 Delta/2pi (MHz)", "log10 r", "epsilon/2pi (kHz)", "delta/2pi (kHz)"]
+    steps = [0.04, 0.06, 2.0, 4.0]
+    tolerances = [0.002, 0.003, 0.1, 0.2]
+    lower = [np.log10(20.0), -3.0, -100.0, -300.0]
+    upper = [np.log10(3000.0), -0.3, 100.0, 300.0]
+
+    def __init__(self, motion=MO.LATTICE):
+        self.motion = motion
+        self.model = Model(motion)
+        self.N = motion.bound
+
+    def clip(self, x):
+        return np.clip(x, self.lower, self.upper)
+
+    def settings(self, x):
+        D, dk = 10 ** x[0], x[3]
+        return Settings(D, placement_for(D, dk, x[2]), 10 ** x[1], dk)
+
+    def with_power(self, x, percent):
+        s = self.settings(x)
+        y = np.array(x, float)
+        y[2] = epsilon_for(s.Delta_MHz, s.delta_kHz, s.placement * (1 + percent / 100))
+        return y
+
+    def with_delta(self, x, change_kHz):
+        y = np.array(x, float)
+        y[3] += change_kHz
+        return y
+
+    def build(self, s, N=None, nodes=None):
+        return self.model.build(s, N or self.N, nodes=nodes or EMISSION_NODES)
+
+    def initial(self, L, start):
+        """the thermal distribution over the kept levels at the axial temperature of the start, in |g1>"""
+        rho = np.zeros((3 * L.N, 3 * L.N), complex)
+        rho[:L.N, :L.N] = np.diag(MO.thermal(self.motion, L.N, par.STARTS[start][1]))
+        return rho
+
+    def describe_model(self):
+        return dict(model="three-level", motion=self.motion.name, N=self.N)
+
+    def describe(self, s):
+        return self.model.describe(s)

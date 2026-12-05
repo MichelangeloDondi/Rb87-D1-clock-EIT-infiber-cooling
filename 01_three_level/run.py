@@ -1,13 +1,17 @@
-"""The computations of chapter 1. Each stage writes one file in results/, which plots.py and checks.py read:
+"""The computations of chapter 1. Each stage writes files in results/, which plots.py and checks.py read:
 
     python run.py benchmark     results/benchmark.json      the closed forms against the master equation
-    python run.py map           results/map.json            <n> after 10 ms and stationary, over the detuning and the probe ratio
-    python run.py optimum       results/optimum.json        the optimum and the curves at it
-    python run.py validation    results/validation.json     convergence and independent routes at the optimum
-    python run.py               all four, in this order
+    python run.py map           results/map*.json           <n> after 10 ms and stationary, over the detuning and the probe ratio
+    python run.py optimum       results/optimum*.json       the optimum and the curves at it
+    python run.py validation    results/validation*.json    convergence and independent routes at the optimum
+    python run.py transfer      results/transfer.json       <n> after 10 ms from each start at the settings of the default optimum
+    python run.py slowest       results/slowest.json        the slowest relaxation rate against the number of axial levels
+    python run.py               all six, in this order
 
-The map, the optimum and the validation are those of core/optimize.py, for the three-level model of core/threelevel.py. RUN_WORKERS sets the number of
-processes (default 8; each holds less than 0.6 GB); the four stages take about 40 minutes on eight cores.
+The map, the optimum and the validation are those of core/optimize.py, for the three-level model of core/threelevel.py, and each is computed
+for the three starts of core/parameters.py (default, colder, hotter); a stage can be restricted to one start, as in "python run.py
+optimum:hotter". RUN_WORKERS sets the number of processes (default 8; each holds less than 0.6 GB); all stages take about 80 minutes on eight
+cores.
 """
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
@@ -20,10 +24,11 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from core import threelevel as T, optimize                     # noqa: E402
+from core import threelevel as T, optimize, parameters as par          # noqa: E402
 
 MODEL = T.Model()
 RESULTS = os.path.join(HERE, "results")
+STARTS = list(par.STARTS)                         # the default start first: the others take its stationary map
 BENCH_DELTA_MHZ = 200.0
 BENCH_RATIOS = list(np.round(np.logspace(np.log10(0.003), np.log10(0.3), 9), 6))
 BENCH_DETUNINGS = [25.0, 50.0, 100.0, 200.0, 400.0, 800.0, 1600.0]
@@ -47,11 +52,26 @@ def benchmark():
     optimize.save(RESULTS, "benchmark.json", dict(Delta_MHz=BENCH_DELTA_MHZ, weak_ratio=BENCH_WEAK_RATIO, eta=T.ETA, points=points))
 
 
-STAGES = dict(benchmark=benchmark, map=lambda: optimize.run_map(MODEL, RESULTS), optimum=lambda: optimize.run_optimum(MODEL, RESULTS),
-              validation=lambda: optimize.run_validation(MODEL, RESULTS))
+def slowest(levels=(12, 20, 26), ratio=0.01687):
+    """the slowest relaxation rate of the populations at the benchmark detuning, p = 1 and the given probe ratio, against the number N of
+    axial levels, at the Lamb-Dicke parameter of the lattice and at a tenth of it: beyond the Lamb-Dicke regime the levels above the lowest
+    cool more slowly, and the slowest rate then depends on how many levels are kept"""
+    s = T.Settings(BENCH_DELTA_MHZ, 1.0, ratio)
+    out = dict(Delta_MHz=BENCH_DELTA_MHZ, ratio=ratio, W_closed=T.closed_form(s)["W"], levels=list(levels))
+    for key, eta in (("W", T.ETA), ("W_weak", 0.1 * T.ETA)):
+        out[key] = [MODEL.relaxation_rates(s, N=N, eta=eta, count=1)[0] for N in levels]
+    optimize.save(RESULTS, "slowest.json", out)
+
+
+STAGES = dict(map=lambda st: optimize.run_map(MODEL, RESULTS, st), optimum=lambda st: optimize.run_optimum(MODEL, RESULTS, st),
+              validation=lambda st: optimize.run_validation(MODEL, RESULTS, st), transfer=lambda st: optimize.run_transfer(MODEL, RESULTS),
+              slowest=lambda st: slowest())
+ONCE = {"transfer", "slowest"}
 
 if __name__ == "__main__":
-    for stage in sys.argv[1:] or list(STAGES):
-        t0 = time.time()
-        STAGES[stage]()
-        print("%s done in %.0f s" % (stage, time.time() - t0), flush=True)
+    for arg in sys.argv[1:] or ["benchmark"] + list(STAGES):
+        stage, _, start = arg.partition(":")
+        for st in ([start] if start else ["default"] if stage in ONCE else STARTS if stage in STAGES else [None]):
+            t0 = time.time()
+            benchmark() if stage == "benchmark" else STAGES[stage](st)
+            print("%s%s done in %.0f s" % (stage, ":" + st if st else "", time.time() - t0), flush=True)

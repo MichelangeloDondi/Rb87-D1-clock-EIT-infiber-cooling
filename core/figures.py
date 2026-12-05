@@ -1,8 +1,10 @@
 """The figures that every chapter draws, by one function each, so that they cannot differ from chapter to chapter:
 
-    scheme(model, settings, images)                 the level scheme of the optimum, with its table of transitions
+    scheme(model, settings, images)                 the level scheme of the three-level model at the optimum, with its table
+    manifold_scheme(problem, settings, images)      the level scheme of the D1 manifold with its four tones at the optimum
     map_figure(map_results, optimum, images)        <n> after 10 ms and stationary over the detuning and the probe ratio
     optimum_figure(optimum, images, previous)       <n>(t) at the optimum, against the previous chapter's optimum, and the tolerances
+    dynamics_figure(optima, images)                 <n>(t) for the three starts, each at its own optimum, and the axial distribution
 
 save() checks a figure (core/style.py), writes it as PDF and PNG, and records in images/manifest.json the SHA-256 digest of every results
 file it was drawn from; check_manifest() refuses an image without a record or drawn from a results file that has changed since.
@@ -13,11 +15,13 @@ import os
 import numpy as np
 from matplotlib.colors import LogNorm
 from matplotlib.lines import Line2D
+from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
 from . import style, level_scheme as LS, threelevel as T
 
 ME, CF = style.COLOR["master equation"], style.COLOR["closed form"]
 PREVIOUS = style.MUTED
 DOTTED = (0, (1, 1.5))
+DASHDOT = (0, (5, 1.5, 1, 1.5))
 
 
 def _digest(path):
@@ -76,8 +80,27 @@ def scheme(model, s, images, sources, name="fig1_scheme"):
     fig = style.plt.figure(figsize=(style.WIDTH_CM["one"] * style.CM, 13.0 * style.CM))
     ax = fig.add_axes([0.02, 0.27, 0.96, 0.43])
     dr = LS.draw(ax, lv, tones, 0.0, 0.0)
+    dr.sidebands = False                                 # the two tones are independent; the modulators enter in chapter 3
     LS.table(fig, dr, [0.0, 0.0, 1.0, 0.17])
     LS.legend(fig, dr, ncol=2)
+    save(fig, images, name, sources, scheme_drawing=dr)
+    return dr
+
+
+def manifold_scheme(problem, s, images, sources, name="fig1_scheme"):
+    """the D1 manifold at the field and lattice depth of the problem, with the four tones of the settings s"""
+    from . import d1
+    S = problem.model.S
+    lv = LS.levels(S.B_G, S.U_MHz, interference=tuple(problem.model.block["excited"]))
+    refs = {"control": (d1.G2, d1.E0), "probe": (d1.G1, d1.E0), "F = 1 repumper": d1.REP1_REFERENCE, "F = 2 repumper": d1.REP2_REFERENCE}
+    tones = [LS.Tone(t.name, t.f_MHz, {t.q: 1.0}, t.rabi0_MHz, refs[t.name]) for t in s.tones(problem.model)[0]]
+    style.setup()
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 21.0 * style.CM))
+    ax = fig.add_axes([0.08, 0.36, 0.9, 0.4])
+    dr = LS.draw(ax, lv, tones, S.B_G, S.U_MHz)
+    dr.sidebands = getattr(problem, "sidebands", False)  # the tones are sidebands of the modulator only from chapter 3 on
+    LS.table(fig, dr, [0.0, 0.0, 1.0, 0.3])
+    LS.legend(fig, dr, ncol=3)
     save(fig, images, name, sources, scheme_drawing=dr)
     return dr
 
@@ -92,8 +115,8 @@ def map_figure(m, opt, images, sources, name="fig3_map"):
             grid[key][i, j] = p[key]
     edges = lambda v: np.exp(np.concatenate([[1.5 * np.log(v[0]) - 0.5 * np.log(v[1])], 0.5 * (np.log(v[1:]) + np.log(v[:-1])),
                                             [1.5 * np.log(v[-1]) - 0.5 * np.log(v[-2])]]))
-    lo = min(np.nanmin(g) for g in grid.values())
-    norm = LogNorm(vmin=10 ** np.floor(np.log10(lo)), vmax=1.0)
+    lo, hi = min(np.nanmin(g) for g in grid.values()), max(np.nanmax(g) for g in grid.values())
+    norm = LogNorm(vmin=10 ** np.floor(np.log10(lo)), vmax=10 ** np.ceil(np.log10(hi)))
     fig, axs = style.figure("two", 7.0, ncols=2)
     fig.subplots_adjust(left=0.08, right=0.88, bottom=0.17, top=0.9, wspace=0.25)
     s = opt["settings"]
@@ -103,6 +126,10 @@ def map_figure(m, opt, images, sources, name="fig3_map"):
         ax.clabel(cs, fmt={v: "10$^{%d}$" % v for v in cs.levels}, fontsize=style.TEXT_MIN_PT, inline=True, inline_spacing=2)
         ax.plot([s["Delta_MHz"]], [s["ratio"]], marker="*", ms=9, mfc="white", mec=style.INK, mew=0.8, ls="none")
         ax.set(xscale="log", yscale="log", xlabel="detuning Δ/2π (MHz)", ylabel="probe ratio Ω$_p$/Ω$_c$")
+        for axis in (ax.xaxis, ax.yaxis):                 # plain numbers at 1, 2 and 5 times a power of ten, also within one decade
+            axis.set_major_locator(LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
+            axis.set_major_formatter(FuncFormatter(lambda v, _: "%g" % v))
+            axis.set_minor_formatter(NullFormatter())
         style.panel(ax, letter)
     cax = fig.add_axes([0.9, 0.17, 0.018, 0.73], label="<colorbar>")
     fig.colorbar(mesh, cax=cax).set_label("⟨n⟩")
@@ -110,21 +137,31 @@ def map_figure(m, opt, images, sources, name="fig3_map"):
 
 
 # the optimum --------------------------------------------------------------------------------------------------------------------------------
-def optimum_figure(opt, images, sources, previous=None, closed_form=False, name="fig4_optimum"):
-    """(a) <n>(t) at the optimum, at the best settings with delta = 0 and, if given, at the previous chapter's optimum (previous is
-    (label, optimum dict)); with closed_form, the closed-form rate equation at the delta = 0 settings. (b, c) the tolerances"""
+def optimum_figure(opt, images, sources, previous=None, closed_form=False, name="fig4_optimum",
+                   delta_label="two-photon detuning δ/2π (kHz)", previous_here=None):
+    """(a) <n>(t) at the optimum, at the best settings with delta = 0 and, if given, at the previous chapter's optimum in its own model
+    (previous is (label, optimum dict)) and in the model of this chapter (previous_here is (label, dict of times_us and n_t)); with
+    closed_form, the closed-form rate equation at the delta = 0 settings. (b, c) the tolerances"""
     fig, axs = style.figure("two", 6.2, ncols=3)
     fig.subplots_adjust(left=0.08, right=0.99, bottom=0.2, top=0.8, wspace=0.42)
     t = np.array(opt["times_us"]) * 1e-3
     thin = 0.8
-    handles, labels = [Line2D([], [], color=ME, lw=1.2), Line2D([], [], color=ME, lw=thin, ls=style.DASHED)], ["optimum", "best at δ = 0"]
+    handles, labels = [Line2D([], [], color=ME, lw=1.2)], ["optimum"]
     ax = axs[0]
     ax.plot(t, opt["n_t"], color=ME, lw=1.2)
-    ax.plot(t, opt["n_t_delta_zero"], color=ME, lw=thin, ls=style.DASHED)
+    if "n_t_delta_zero" in opt:
+        ax.plot(t, opt["n_t_delta_zero"], color=ME, lw=thin, ls=style.DASHED)
+        handles.append(Line2D([], [], color=ME, lw=thin, ls=style.DASHED))
+        labels.append("best at δ = 0")
     if previous is not None:
         label, prev = previous
         ax.plot(np.array(prev["times_us"]) * 1e-3, prev["n_t"], color=PREVIOUS, lw=1.0, ls=(0, (6, 2)))
         handles.append(Line2D([], [], color=PREVIOUS, lw=1.0, ls=(0, (6, 2))))
+        labels.append(label)
+    if previous_here is not None:
+        label, here = previous_here
+        ax.plot(np.array(here["times_us"]) * 1e-3, here["n_t"], color=PREVIOUS, lw=1.0, ls=DASHDOT)
+        handles.append(Line2D([], [], color=PREVIOUS, lw=1.0, ls=DASHDOT))
         labels.append(label)
     if closed_form:
         c = opt["delta_zero"]["closed"]
@@ -136,7 +173,7 @@ def optimum_figure(opt, images, sources, previous=None, closed_form=False, name=
     handles.append(Line2D([], [], color=ME, lw=thin, ls=DOTTED))
     labels.append("stationary")
     ax.set(yscale="log", xlim=(0, 10), ylim=(1e-5, 5), xlabel="time (ms)", ylabel="⟨n⟩")
-    for ax, key, xlabel in ((axs[1], "scan_power", "change of both powers (%)"), (axs[2], "scan_delta", "two-photon detuning δ/2π (kHz)")):
+    for ax, key, xlabel in ((axs[1], "scan_power", "change of both powers (%)"), (axs[2], "scan_delta", delta_label)):
         x = [q["value"] for q in opt[key]]
         ax.plot(x, [q["n_10ms"] for q in opt[key]], color=ME, lw=1.2)
         ax.plot(x, [q["n_ss"] for q in opt[key]], color=ME, lw=thin, ls=DOTTED)
@@ -145,3 +182,66 @@ def optimum_figure(opt, images, sources, previous=None, closed_form=False, name=
         style.panel(ax, letter)
     fig.legend(handles, labels, loc="upper center", ncol=len(labels), bbox_to_anchor=(0.5, 1.0))
     save(fig, images, name, sources)
+
+
+# the dynamics ------------------------------------------------------------------------------------------------------------------------
+START_STYLE = {"colder": (0, (1, 1.5)), "default": "-", "hotter": style.DASHED}
+
+
+def dynamics_figure(optima, images, sources, name="fig5_dynamics"):
+    """(a) <n>(t) from each start, each at its own optimum (optima maps a start name to its optimum); (b) the axial distribution P_n at a
+    few times, from the default start"""
+    from matplotlib import colormaps
+    fig, axs = style.figure("two", 6.4, ncols=2)
+    fig.subplots_adjust(left=0.08, right=0.98, bottom=0.2, top=0.8, wspace=0.3)
+    ax = axs[0]
+    handles, labels = [], []
+    shade = lambda i, n: cmap(0.78 * i / max(n - 1, 1))                # the dark end of cividis, readable on white
+    for start in ("colder", "default", "hotter"):
+        if start not in optima:
+            continue
+        o = optima[start]
+        ax.plot(np.array(o["times_us"]) * 1e-3, o["n_t"], color=ME, lw=1.2, ls=START_STYLE[start])
+        handles.append(Line2D([], [], color=ME, lw=1.2, ls=START_STYLE[start]))
+        labels.append("%g/%g µK" % (o["start"]["T_radial_uK"], o["start"]["T_axial_uK"]))
+    ax.set(yscale="log", xlim=(0, 10), xlabel="time (ms)", ylabel="⟨n⟩")
+    fig.legend(handles, labels, loc="upper left", ncol=len(labels), bbox_to_anchor=(0.04, 1.0), handlelength=1.8, columnspacing=0.9)
+    ax = axs[1]
+    o = optima["default"]
+    cmap = colormaps["cividis"]
+    times = o["dynamics_times_us"]
+    handles, labels = [], []
+    for i, (t, p) in enumerate(zip(times, o["populations"])):
+        p = np.array(p)
+        n = np.arange(len(p))
+        keep = p > 1e-12
+        ax.plot(n[keep], p[keep], color=shade(i, len(times)), lw=1.0, marker="o", ms=2.5)
+        handles.append(Line2D([], [], color=shade(i, len(times)), lw=1.0, marker="o", ms=2.5))
+        labels.append("%g ms" % (1e-3 * t))
+    ax.set(yscale="log", ylim=(1e-12, 1.5), xlabel="axial level n", ylabel="population P$_n$")
+    for ax, letter in zip(axs, "ab"):
+        style.panel(ax, letter, y=1.06)
+    fig.legend(handles, labels, loc="upper right", ncol=len(labels), bbox_to_anchor=(0.99, 1.0), handlelength=1.4, columnspacing=0.7)
+    save(fig, images, name, sources)
+
+
+# the figures of a chapter on the D1 manifold ----------------------------------------------------------------------------------------------
+def manifold_figures(problem, results, images, previous=None, scheme=True):
+    """the four figures of every chapter after chapter 1 (core.manifold): the scheme of the optimum, the map, the optimum against the
+    previous chapter (previous is (label, path of its optimum.json)), and the dynamics from the three starts. A chapter whose first figure is
+    its own passes scheme=False"""
+    from . import optimize as O, parameters as par
+    path = lambda name: os.path.join(results, name)
+    opt = O.load(results, "optimum.json")
+    if scheme:
+        manifold_scheme(problem, problem.settings(np.array(opt["refinement"]["x"])), images, [path("optimum.json")])
+    map_figure(O.load(results, "map.json"), opt, images, [path("map.json"), path("optimum.json")], name="fig2_map")
+    prev = None if previous is None else (previous[0], O.load(os.path.dirname(previous[1]), os.path.basename(previous[1])))
+    here = None
+    if previous is not None and os.path.exists(path("previous.json")):
+        here = (previous[0] + ", this model", O.load(results, "previous.json"))
+    optimum_figure(opt, images, [path("optimum.json")] + ([previous[1]] if previous else []) + ([path("previous.json")] if here else []),
+                   previous=prev, name="fig3_optimum", previous_here=here,
+                   delta_label="two-photon detuning δ$_{eff}$/2π (kHz)" if "delta_eff_kHz" in opt["settings"] else "two-photon detuning δ/2π (kHz)")
+    optima = {s: O.load(results, O.filename("optimum", s)) for s in par.STARTS if os.path.exists(path(O.filename("optimum", s)))}
+    dynamics_figure(optima, images, [path(O.filename("optimum", s)) for s in optima], name="fig4_dynamics")

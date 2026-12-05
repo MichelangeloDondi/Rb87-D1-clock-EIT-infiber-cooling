@@ -1,0 +1,19 @@
+{
+ "fig1_sidebands": {
+  "../results/sidebands.json": "8c204a3d831a6a0a0e27b1fcd83d0aa584ba0a37ccadec22d6a4d9c3acf8e4fa"
+ },
+ "fig2_map": {
+  "../results/map.json": "149696333ab282b39deb9cefa7ddee8bffde6ae0b2f7356aedda105c2ee6cfb0",
+  "../results/optimum.json": "9c437450fbacab0554357d840022ab4d9fccc730efd9ffa71b15f10f2def13b3"
+ },
+ "fig3_optimum": {
+  "../../01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
+  "../results/optimum.json": "9c437450fbacab0554357d840022ab4d9fccc730efd9ffa71b15f10f2def13b3",
+  "../results/previous.json": "1f7a2be906068c0760a4547a525827012fe3ac1a425cb302c8adc0c14b22dd85"
+ },
+ "fig4_dynamics": {
+  "../results/optimum.json": "9c437450fbacab0554357d840022ab4d9fccc730efd9ffa71b15f10f2def13b3",
+  "../results/optimum_colder.json": "72e6f652ea82587ee07324df96428b10249c7b915e30ae1baa4c769c9aa9311c",
+  "../results/optimum_hotter.json": "cd0a9cd7aabf3507029546e21197995d7b755ef21dc5c8562def7b47e2c8f09d"
+ }
+}

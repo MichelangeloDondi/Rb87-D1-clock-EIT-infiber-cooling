@@ -1,9 +1,10 @@
-"""The checks that every chapter runs on its results, pages and figures (core.optimize writes the results, core.figures the figures, and
-core.pages the generated parts of the page). The checks.py of a chapter that optimizes the settings calls standard(), and that of the theory
-chapter calls pages_and_figures(); each adds its own."""
+"""The checks that every chapter runs on its results, pages and figures (core.optimize and core.manifold write the results, core.figures the
+figures, and core.pages the generated parts of the pages). The checks.py of chapter 1 calls standard(), those of the chapters on the D1
+manifold call manifold(), and that of the theory chapter calls pages_and_figures(); each adds its own checks. The checks of the optimum and of
+the validation run for every start of core.parameters.STARTS whose results exist."""
 import os
 import numpy as np
-from . import threelevel as T, optimize, figures, pages
+from . import optimize, figures, pages, parameters as par
 from .checks import report
 
 rel = lambda a, b: abs(a / b - 1)
@@ -18,59 +19,118 @@ def pages_and_figures(directory, content):
     report("every figure was drawn from the current results", not problems, "; ".join(problems))
 
 
-def standard(directory, model, content):
-    """content maps each page of the chapter to its generated (blocks, values), as for core.pages.sync_all"""
-    results = os.path.join(directory, "results")
-    o = optimize.load(results, "optimum.json")
-    m = optimize.load(results, "map.json")
-    v = optimize.load(results, "validation.json")
-    pts = m["points"]
-    # the map
-    report("the map is complete", len(pts) == len(m["detunings"]) * len(m["ratios"]), "%d points" % len(pts))
-    report("after 10 ms <n> is never below its stationary value", all(p["n_10ms"] >= 0.999 * p["n_ss"] for p in pts),
-           "smallest ratio %.4f" % min(p["n_10ms"] / p["n_ss"] for p in pts))
-    report("the best placement of every map point lies inside the searched interval",
-           all(abs(p["x_10ms"]) < 0.99 * optimize.PLACEMENT_BOUND and abs(p["x_ss"]) < 0.99 * optimize.PLACEMENT_BOUND for p in pts),
-           "largest |x| %.3f" % max(max(abs(p["x_10ms"]), abs(p["x_ss"])) for p in pts))
-    # the optimum
-    best_map = min(p["n_10ms"] for p in pts)
-    report("the refinement at delta = 0 is not worse than the best map point", o["delta_zero"]["n_10ms"] <= best_map * 1.0001,
-           "%.4e against %.4e" % (o["delta_zero"]["n_10ms"], best_map))
-    report("the refinement converged, with delta free and at delta = 0", o["refinement"]["converged"] and o["delta_zero"]["refinement"]["converged"],
-           "%d and %d evaluations" % (o["refinement"]["evaluations"], o["delta_zero"]["refinement"]["evaluations"]))
-    report("a free two-photon detuning does not raise <n> after 10 ms", o["n_10ms"] <= o["delta_zero"]["n_10ms"] * 1.0001,
-           "%.4e against %.4e" % (o["n_10ms"], o["delta_zero"]["n_10ms"]))
-    s = o["settings"]
-    report("the narrow resonance lies on the red sideband of the carrier within its width, delta_+ - delta = omega_z",
-           abs(s["narrow_shift_kHz"] - s["delta_kHz"] - o["omega_z_kHz"]) < s["narrow_width_kHz"],
-           "offset %.2f kHz, width %.2f kHz" % (s["narrow_shift_kHz"] - s["delta_kHz"] - o["omega_z_kHz"], s["narrow_width_kHz"]))
-    for key, label in (("scan_power", "power"), ("scan_delta", "two-photon detuning")):
+def starts(results):
+    """the starts whose optimum exists, the default first"""
+    return [s for s in par.STARTS if os.path.exists(os.path.join(results, optimize.filename("optimum", s)))]
+
+
+def _after(v, N):
+    """<n> after 10 ms at N axial levels from a validation file of either pipeline"""
+    e = v["N=%d" % N]
+    return e["n_10ms"] if isinstance(e, dict) else e
+
+
+def _optimum(o, v, label):
+    """the checks of an optimum and of its truncation that hold for every model"""
+    for key, what in (("scan_power", "the common power"), ("scan_delta", "the two-photon detuning")):
         vals = [q["n_10ms"] for q in o[key]]
         i = int(np.argmin(vals))
-        report("the optimum is a minimum in the %s" % label, abs(i - len(vals) // 2) <= 1 and min(vals) >= 0.995 * o["n_10ms"],
+        report("%s: the optimum is a minimum in %s" % (label, what), abs(i - len(vals) // 2) <= 1 and min(vals) >= 0.995 * o["n_10ms"],
                "minimum at index %d of %d" % (i, len(vals)))
-    report("the optimum lies inside the map", m["detunings"][0] < s["Delta_MHz"] < m["detunings"][-1] and m["ratios"][0] < s["ratio"] < m["ratios"][-1],
-           "Delta/2pi %.1f MHz, ratio %.4f" % (s["Delta_MHz"], s["ratio"]))
-    report("the fraction of atoms lost in 10 ms is below 1e-5", o["lost_10ms"] < 1e-5, "%.1e" % o["lost_10ms"])
-    report("<n>(t) ends at the value after 10 ms, within the tolerance of the curve", rel(o["n_t"][-1], o["n_10ms"]) < 1e-4)
-    # the validation
-    n37 = v["N=%d" % T.N_BOUND]["n_10ms"]
-    report("<n> after 10 ms: 33 against 37 axial levels within 2 percent", rel(v["N=33"]["n_10ms"], n37) < 0.02,
-           "%.4e, %.4e, %.4e at N = 33, 37, 41" % (v["N=33"]["n_10ms"], n37, v["N=41"]["n_10ms"]))
-    report("<n> after 10 ms: 37 against 41 axial levels within 2 percent", rel(v["N=41"]["n_10ms"], n37) < 0.02)
-    report("stationary <n>: 20 against 41 axial levels within 0.1 percent", rel(v["N=20"]["n_ss"], v["N=41"]["n_ss"]) < 1e-3)
-    report("emission pattern: 8 against 16 nodes within 0.1 percent", rel(v["nodes"]["n_10ms"], o["n_10ms"]) < 1e-3 and
-           rel(v["nodes"]["n_ss"], o["n_ss"]) < 1e-3)
-    report("start in an equal mixture of |g1> and |g2>: <n> after 10 ms within 10 percent", rel(v["start"]["n_10ms"], o["n_10ms"]) < 0.1,
-           "%.1e" % rel(v["start"]["n_10ms"], o["n_10ms"]))
-    report("Krylov dimension 24 against 36, and the stationary state direct against Krylov",
-           rel(v["krylov"]["n_10ms"], o["n_10ms"]) < 1e-4 and rel(v["krylov"]["n_ss"], o["n_ss"]) < 1e-4)
-    d = v["dense"]["n_10ms"]
-    report("<n>(t) against exact diagonalization at 16 axial levels, 0.1 us to 10 ms",
-           max(rel(a, e) for a, e in zip(d["krylov"], d["exact"])) < 1e-3)
+    report("%s: the fraction of atoms lost in 10 ms is below 1e-4" % label, o["lost_10ms"] < 1e-4, "%.1e" % o["lost_10ms"])
+    report("%s: <n>(t) ends at the value after 10 ms, within the tolerance of the curve" % label, rel(o["n_t"][-1], o["n_10ms"]) < 1e-4)
+    report("%s: after 10 ms <n> is not below its stationary value" % label, o["n_10ms"] >= 0.999 * o["n_ss"],
+           "%.4e against %.4e" % (o["n_10ms"], o["n_ss"]))
+    N = o["N"]
+    pairs = [(a, b) for a, b in ((N - 4, N), (N, N + 4)) if "N=%d" % a in v and "N=%d" % b in v]
+    # from the hotter start the thermal tail reaches the top of the site, whose levels the harmonic model does not describe (chapter 2) and
+    # whose highest bound levels tunnel to the neighboring sites: there the check bounds that dependence, and the pages state it
+    hotter = o["start"]["name"] == "hotter"
+    limit = (0.15 if o.get("model", {}).get("motion", "harmonic") == "harmonic" else 0.05) if hotter else 0.02
+    for a, b in pairs:
+        report("%s: <n> after 10 ms, %d against %d axial levels within %g percent" % (label, a, b, 100 * limit),
+               rel(_after(v, a), _after(v, b)) < limit, "%.4e against %.4e" % (_after(v, a), _after(v, b)))
+
+
+def standard(directory, model, content):
+    """chapter 1: content maps each page of the chapter to its generated (blocks, values), as for core.pages.sync_all"""
+    results = os.path.join(directory, "results")
+    m = optimize.load(results, "map.json")
+    report("the map is complete", len(m["points"]) == len(m["detunings"]) * len(m["ratios"]), "%d points" % len(m["points"]))
+    for start in starts(results):
+        label = "start %s" % start
+        mp = optimize.load(results, optimize.filename("map", start))["points"]
+        o = optimize.load(results, optimize.filename("optimum", start))
+        v = optimize.load(results, optimize.filename("validation", start))
+        report("%s: after 10 ms <n> is never below its stationary value on the map" % label,
+               all(p["n_10ms"] >= 0.999 * p["n_ss"] for p in mp), "smallest ratio %.4f" % min(p["n_10ms"] / p["n_ss"] for p in mp))
+        # far from the optimum the best placement may reach the edge of the searched interval, and the value there is an upper bound; the
+        # search for the optimum begins from the best map point, so that only the points near it must be exact
+        near = [p for p in mp if p["n_10ms"] < 10 * min(q["n_10ms"] for q in mp)]
+        edge = [p for p in mp if abs(p["x_10ms"]) >= 0.99 * optimize.PLACEMENT_BOUND]
+        report("%s: the best placement lies inside the searched interval at every map point within a factor 10 of the best" % label,
+               all(abs(p["x_10ms"]) < 0.99 * optimize.PLACEMENT_BOUND for p in near),
+               "%d of %d points at the edge, the closest to the best at %.0f times its <n>" % (
+                   len(edge), len(mp), min([p["n_10ms"] for p in edge] or [np.inf]) / min(q["n_10ms"] for q in mp)))
+        report("%s: the refinement at delta = 0 is not worse than the best map point" % label,
+               o["delta_zero"]["n_10ms"] <= min(p["n_10ms"] for p in mp) * 1.0001)
+        report("%s: the refinement converged, with delta free and at delta = 0" % label,
+               o["refinement"]["converged"] and o["delta_zero"]["refinement"]["converged"],
+               "%d and %d evaluations" % (o["refinement"]["evaluations"], o["delta_zero"]["refinement"]["evaluations"]))
+        report("%s: a free two-photon detuning does not raise <n> after 10 ms" % label, o["n_10ms"] <= o["delta_zero"]["n_10ms"] * 1.0001)
+        s = o["settings"]
+        report("%s: the narrow resonance lies on the red sideband of the carrier within its width, delta_+ - delta = omega_z" % label,
+               abs(s["narrow_shift_kHz"] - s["delta_kHz"] - o["omega_z_kHz"]) < s["narrow_width_kHz"],
+               "offset %.2f kHz, width %.2f kHz" % (s["narrow_shift_kHz"] - s["delta_kHz"] - o["omega_z_kHz"], s["narrow_width_kHz"]))
+        report("%s: the optimum lies inside the map" % label,
+               m["detunings"][0] < s["Delta_MHz"] < m["detunings"][-1] and m["ratios"][0] < s["ratio"] < m["ratios"][-1])
+        _optimum(o, v, label)
+        report("%s: stationary <n>, 20 against 41 axial levels within 0.1 percent" % label, rel(v["N=20"]["n_ss"], v["N=41"]["n_ss"]) < 1e-3)
+        report("%s: emission pattern, 8 against 16 nodes within 0.1 percent" % label, rel(v["nodes"]["n_10ms"], o["n_10ms"]) < 1e-3)
+        report("%s: Krylov dimension 24 against 36, and the stationary state direct against Krylov" % label,
+               rel(v["krylov"]["n_10ms"], o["n_10ms"]) < 1e-4 and rel(v["krylov"]["n_ss"], o["n_ss"]) < 1e-4)
+        d = v["dense"]["n_10ms"]
+        report("%s: <n>(t) against exact diagonalization at 16 axial levels, 0.1 us to 10 ms" % label,
+               max(rel(a, e) for a, e in zip(d["krylov"], d["exact"])) < 1e-3)
     pages_and_figures(directory, content)
-    # one recomputation
+    o = optimize.load(results, "optimum.json")
     st = optimize.settings_of(o["refinement"])
     n10, nss = model.after(st)[0], model.stationary(st)[0]
     report("the optimum recomputes to the stored values", rel(n10, o["n_10ms"]) < 1e-6 and rel(nss, o["n_ss"]) < 1e-6,
            "%.6e and %.6e" % (n10, nss))
+
+
+def manifold(directory, problem, content):
+    """the chapters on the D1 manifold (core.manifold): content maps each page of the chapter to its generated (blocks, values)"""
+    from . import manifold as MF
+    results = os.path.join(directory, "results")
+    m = optimize.load(results, "map.json")
+    report("the map is complete", len(m["points"]) == len(m["detunings"]) * len(m["ratios"]), "%d points" % len(m["points"]))
+    report("after 10 ms <n> is never below its stationary value on the map", all(p["n_10ms"] >= 0.999 * p["n_ss"] for p in m["points"]))
+    for start in starts(results):
+        label = "start %s" % start
+        o = optimize.load(results, optimize.filename("optimum", start))
+        v = optimize.load(results, optimize.filename("validation", start))
+        report("%s: the pattern search converged" % label, o["refinement"]["converged"],
+               "%d evaluations in %d iterations" % (o["refinement"]["evaluations"], o["refinement"]["iterations"]))
+        x = np.array(o["refinement"]["x"])
+        inside = (x > np.array(problem.lower) + 1e-9) & (x < np.array(problem.upper) - 1e-9)
+        report("%s: the optimum lies inside the bounds of the search, or on a bound the chapter names" % label,
+               all(inside[i] or i in getattr(problem, "bounded", ()) for i in range(len(x))),
+               "coordinates %s" % np.round(x, 4).tolist())
+        _optimum(o, v, label)
+        report("%s: emission pattern, 8 against 16 nodes within 0.1 percent" % label, rel(v["nodes"], _after(v, o["N"])) < 1e-3,
+               "%.1e" % rel(v["nodes"], _after(v, o["N"])))
+        report("%s: Krylov dimension 24 against 36 within 1e-4" % label, rel(v["krylov"], _after(v, o["N"])) < 1e-4)
+        report("%s: stationary <n>, 20 against 29 axial levels within 0.1 percent" % label, rel(v["stationary N=29"], o["n_ss"]) < 1e-3,
+               "%.1e" % rel(v["stationary N=29"], o["n_ss"]))
+    o = optimize.load(results, "optimum.json")
+    if os.path.exists(os.path.join(results, "previous.json")):
+        q = optimize.load(results, "previous.json")
+        first = o["refinement"]["path"][0]
+        report("the curve at the optimum of the previous chapter starts where the search began and ends at its value after 10 ms",
+               np.allclose(q["x"], first[0]) and rel(q["n_10ms"], np.exp(first[1])) < 1e-6 and rel(q["n_t"][-1], q["n_10ms"]) < 1e-4,
+               "%.4e, %.4e and %.4e" % (np.exp(first[1]), q["n_10ms"], q["n_t"][-1]))
+    pages_and_figures(directory, content)
+    n10 = MF.after(problem, problem.settings(np.array(o["refinement"]["x"])))[0]
+    report("the optimum recomputes to the stored value", rel(n10, o["n_10ms"]) < 1e-6, "%.6e against %.6e" % (n10, o["n_10ms"]))

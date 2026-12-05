@@ -9,11 +9,12 @@ beam. The ground-state depth is U = alpha(5S1/2) I / (2 eps0 c) [R. Grimm, M. We
 import numpy as np
 from scipy.optimize import brentq
 from scipy.special import j0, j1
+import config
 from . import constants as k
 
 U01 = 2.404825557695773            # first zero of J0
-MODE_RADIUS_UM = 19.0              # 1/e^2 intensity radius of the LP01 mode of the fiber
-TRAP_POWER_W = 0.5                 # power of each trap beam
+MODE_RADIUS_UM = config.MODE_RADIUS_UM
+TRAP_POWER_W = config.TRAP_POWER_W
 
 
 def core_radius_um(radius_um=MODE_RADIUS_UM):
@@ -47,9 +48,15 @@ def depth_uK(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):
 
 def axial_frequency_kHz(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):
     """omega_z / 2 pi at the bottom of the lattice, kHz"""
-    kt = 2 * np.pi / (k.TRAP_WAVELENGTH_NM * 1e-9)
+    kt = 2 * np.pi / (config.TRAP_WAVELENGTH_NM * 1e-9)
     U = depth_MHz(power_W, radius_um) * 1e6 * k.H
     return kt * np.sqrt(2 * U / k.MASS) / (2 * np.pi) / 1e3
+
+
+def radial_spread(T_uK, power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):
+    """the rms distance (um) of a thermal cloud from the axis along one transverse direction, in the harmonic approximation of the radial
+    potential U J0(u01 r / a)^2, whose curvature gives m omega_r^2 = U u01^2 / a^2: sigma = (a / u01) (k_B T / U)^(1/2)"""
+    return core_radius_um(radius_um) / U01 * np.sqrt(T_uK / depth_uK(power_W, radius_um))
 
 
 def recoil_kHz(wavelength_nm=k.D1["wavelength_nm"]):

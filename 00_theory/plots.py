@@ -14,7 +14,8 @@ from matplotlib.lines import Line2D
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from core import style, figures, pages, optimize, dressed as Dm          # noqa: E402
+import config                                                            # noqa: E402
+from core import style, figures, pages, optimize, trap, threelevel as T, dressed as Dm    # noqa: E402
 from run import RESULTS                                    # noqa: E402
 
 IMAGES = os.path.join(HERE, "images")
@@ -67,7 +68,7 @@ def fano_figure(t):
     ax.plot(f["wide_MHz"], masked(f["wide"]), color=CF)
     chk = [c for c in f["check"] if abs(c["delta_MHz"]) > 1]
     _exact(ax, [c["delta_MHz"] for c in chk], [c["eigen"] for c in chk])
-    ax.set(yscale="log", xlabel="two-photon detuning δ/2π (MHz)", ylabel="excitation rate R/R$_0$")
+    ax.set(yscale="log", xlabel="two-photon detuning δ/2π (MHz)", ylabel="excitation rate S/S$_0$")
     ax = axs[1]
     x = np.array(f["zoom_MHz"]) * 1e3
     ax.plot(x, masked(f["zoom"]), color=CF)
@@ -78,7 +79,7 @@ def fano_figure(t):
         ax.axvline(xm, color=GUIDE, lw=0.8, ls=style.DASHED)
         ax.plot([xm], [marks[key]], marker=mk, ms=5, color=CF, ls="none")
     ax.axvline(0.0, color=GUIDE, lw=0.8)
-    ax.set(yscale="log", xlabel="two-photon detuning δ/2π (kHz)", ylabel="excitation rate R/R$_0$", xlim=(x[0], x[-1]))
+    ax.set(yscale="log", xlabel="two-photon detuning δ/2π (kHz)", ylabel="excitation rate S/S$_0$", xlim=(x[0], x[-1]))
     for ax, letter in zip(axs, "ab"):
         style.panel(ax, letter, y=1.06)
     handles = [Line2D([], [], color=CF), Line2D([], [], ls="none", marker="o", ms=3.2, mfc="none", mec=EX, mew=0.7),
@@ -128,7 +129,13 @@ def page_content():
         shift="%.2f" % a["shift_kHz"], width="%.2f" % a["width_kHz"], A_minus=pages.sci(a["A_minus"]), A_plus=pages.sci(a["A_plus"]),
         W=pages.sci(a["W"]), n_ss=pages.sci(a["n_ss"]), floor=pages.sci(t["rates"]["floor"]),
         red="%.3f" % f["marks"]["red"], blue=pages.sci(f["marks"]["blue"]), resolved="%.3f" % (a["width_kHz"] / t["omega_z_kHz"]),
-        ld="%.3f" % (t["eta"] ** 2 * (2 * t["nbar_start"] + 1)), saturation="%.2f" % (a["A_minus"] / (2 * np.pi * 1e3 * a["width_kHz"])))
+        ld="%.2f" % ((2 * t["eta"]) ** 2 * (2 * t["nbar_start"] + 1)), b1="%.2f" % T.B1,
+        nbar_default="%.3f" % t["dynamics"]["starts"]["default"]["nbar"], nbar_colder="%.3f" % t["dynamics"]["starts"]["colder"]["nbar"],
+        nbar_hotter="%.3f" % t["dynamics"]["starts"]["hotter"]["nbar"],
+        delay="%.2f" % (1e3 * np.log(t["dynamics"]["starts"]["hotter"]["nbar"] / t["dynamics"]["starts"]["default"]["nbar"]) / a["W"]),
+        advance="%.2f" % (1e3 * np.log(t["dynamics"]["starts"]["default"]["nbar"] / t["dynamics"]["starts"]["colder"]["nbar"]) / a["W"]), saturation="%.2f" % (t["nbar_start"] * a["A_minus"] / (T.B1 * 2 * np.pi * 1e3 * a["width_kHz"])),
+        t_cool="%.1f" % (1e3 * np.log((t["nbar_start"] - a["n_ss"]) / a["n_ss"]) / a["W"]),
+        recoil="%.2f" % trap.recoil_kHz(config.TRAP_WAVELENGTH_NM))
     illustration = "\n".join([
         "| quantity | value |", "|---|---|",
         "| natural linewidth Γ/2π | %s MHz |" % readme["Gamma"], "| axial trap frequency ω_z/2π | %s kHz |" % readme["omega_z"],
@@ -138,7 +145,7 @@ def page_content():
         "| narrow dressed state: δ₊/2π, γ₊/2π | %s kHz, %s kHz |" % (readme["shift"], readme["width"]),
         "| cooling and heating rates A₋, A₊ | %s s⁻¹, %s s⁻¹ |" % (readme["A_minus"], readme["A_plus"]),
         "| stationary ⟨n⟩ = (Γ/4Δ)² | %s |" % readme["n_ss"]])
-    for key in ("eta", "eta2", "Omega_c", "Omega_p", "shift", "width", "A_plus", "W", "floor"):     # quoted in the table only
+    for key in ("eta", "eta2", "Omega_c", "Omega_p", "shift", "A_plus", "W", "floor"):     # quoted in the table only
         readme.pop(key)
     vrows = ["| Ω/2π (MHz) | δ₊/2π, Eq. (0.7) (MHz) | δ₊/2π, diagonalization (MHz) | γ₊/2π, Eq. (0.8) (MHz) | γ₊/2π, diagonalization (MHz) |",
              "|---|---|---|---|---|"]
@@ -149,26 +156,34 @@ def page_content():
                                                       pages.sci(c["shift_MHz"], 4),
                                                       pages.sci(Dm.dressed_widths(Dl, O, 2 * np.pi * t["Gamma_MHz"])[0] / (2 * np.pi), 4),
                                                       pages.sci(c["width_plus_MHz"], 4)))
-    frows = ["| δ/2π (MHz) | R/R₀, Eq. (0.10) | R/R₀, diagonalization |", "|---|---|---|"]
+    frows = ["| δ/2π (MHz) | S/S₀, Eq. (0.10) | S/S₀, diagonalization |", "|---|---|---|"]
     frows += ["| %s | %s | %s |" % (pages.signed(c["delta_MHz"], 3), pages.sci(c["closed"], 4) if c["closed"] > 0 else "0",
                                     pages.sci(c["eigen"], 4)) for c in f["check"]]
     rrows = ["| p | A₋, Eq. (0.15) (s⁻¹) | A₋, diagonalization (s⁻¹) | A₊, Eq. (0.15) (s⁻¹) | A₊, diagonalization (s⁻¹) |", "|---|---|---|---|---|"]
     rrows += ["| %.3f | %s | %s | %s | %s |" % (c["placement"], pages.sci(c["A_minus_closed"], 4), pages.sci(c["A_minus"], 4),
                                                 pages.sci(c["A_plus_closed"], 4), pages.sci(c["A_plus"], 4)) for c in t["rates"]["check"]]
-    wrows = ["| r | A₋ / (2η)² R(+ω_z) | A₊ / (2η)² R(−ω_z) |", "|---|---|---|"]
+    wrows = ["| r | A₋ / (2η)² S(+ω_z) | A₊ / (2η)² S(−ω_z) |", "|---|---|---|"]
     wrows += ["| %.4f | %.5f | %.5f |" % (c["ratio"], c["minus"], c["plus"]) for c in t["weak_probe"]]
     fano_dev = max(rel(c["eigen"], c["closed"]) for c in f["check"] if c["closed"] > 0)
     validation = dict(
         Delta=readme["Delta"], weak_ratio="%g" % t["weak_ratio"], eta_check="%.4f" % t["eta_check"], N_check="%d" % t["N_check"],
-        shift_dev=pages.sci(max(rel(c["shift_MHz"], Dm.narrow_shift(Dl, 2 * np.pi * c["Omega_MHz"]) / (2 * np.pi)) for c in dr["check"]), 0),
-        width_dev=pages.sci(max(rel(c["width_plus_MHz"], Dm.dressed_widths(Dl, 2 * np.pi * c["Omega_MHz"], 2 * np.pi * t["Gamma_MHz"])[0]
-                                    / (2 * np.pi)) for c in dr["check"]), 0),
-        fano_dev=pages.sci(fano_dev, 0), dark=pages.sci(max(c["eigen"] for c in f["check"] if c["closed"] == 0), 0),
-        rates_dev=pages.sci(max(max(rel(c["A_minus"], c["A_minus_closed"]), rel(c["A_plus"], c["A_plus_closed"]))
-                                for c in t["rates"]["check"]), 0))
+        shift_dev=pages.bound(max(rel(c["shift_MHz"], Dm.narrow_shift(Dl, 2 * np.pi * c["Omega_MHz"]) / (2 * np.pi)) for c in dr["check"])),
+        width_dev=pages.bound(max(rel(c["width_plus_MHz"], Dm.dressed_widths(Dl, 2 * np.pi * c["Omega_MHz"], 2 * np.pi * t["Gamma_MHz"])[0]
+                                    / (2 * np.pi)) for c in dr["check"])),
+        fano_dev=pages.bound(fano_dev), dark=pages.sci(max(c["eigen"] for c in f["check"] if c["closed"] == 0), 0),
+        rates_dev=pages.bound(max(max(rel(c["A_minus"], c["A_minus_closed"]), rel(c["A_plus"], c["A_plus_closed"]))
+                                for c in t["rates"]["check"])))
     return {"README.md": (dict(illustration=illustration), readme),
             "VALIDATION.md": (dict(dressed="\n".join(vrows), fano="\n".join(frows), rates="\n".join(rrows), weak_probe="\n".join(wrows)),
                               validation)}
+
+
+def dynamics_figure(t):
+    """the shared dynamics figure, from the rate equation at the cooling condition"""
+    dyn = t["dynamics"]
+    optima = {k: dict(times_us=dyn["times_us"], n_t=v["n_t"], start=dict(T_radial_uK=v["T_radial_uK"], T_axial_uK=v["T_axial_uK"]),
+                      dynamics_times_us=dyn["dynamics_times_us"], populations=v["populations"]) for k, v in dyn["starts"].items()}
+    figures.dynamics_figure(optima, IMAGES, SOURCE, name="fig0_4_dynamics")
 
 
 if __name__ == "__main__":
@@ -176,5 +191,6 @@ if __name__ == "__main__":
     dressed_figure(t)
     fano_figure(t)
     rates_figure(t)
+    dynamics_figure(t)
     pages.sync_all(HERE, page_content())
     print("figures and pages written")
