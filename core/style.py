@@ -173,5 +173,7 @@ def save(fig, stem):
     """check the figure, then write stem.pdf and stem.png (300 dpi) with a white margin of 0.25 inch"""
     check(fig)
     for ext in ("pdf", "png"):
-        fig.savefig("%s.%s" % (stem, ext), dpi=300, bbox_inches="tight", pad_inches=0.25, facecolor="white")
+        # no creation date in the file, so that a figure drawn again from the same results is the same file
+        meta = {"CreationDate": None} if ext == "pdf" else {}
+        fig.savefig("%s.%s" % (stem, ext), dpi=300, bbox_inches="tight", pad_inches=0.25, facecolor="white", metadata=meta)
     plt.close(fig)

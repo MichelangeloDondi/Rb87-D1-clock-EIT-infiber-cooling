@@ -99,6 +99,7 @@ The optimum moves from Δ/2π = <!--v:Delta_prev-->244.1<!--/v--> MHz and r = <!
 | narrow width γ₊/2π (kHz) | 9.55 | 17.73 | 26.49 |
 | ⟨n⟩ after 10 ms | 2.28 × 10⁻⁴ | 8.25 × 10⁻⁴ | 1.70 × 10⁻³ |
 | stationary ⟨n⟩ | 1.82 × 10⁻⁴ | 6.79 × 10⁻⁴ | 1.56 × 10⁻³ |
+| fraction lost in 10 ms | 2.2 × 10⁻⁹ | 5.7 × 10⁻⁸ | 8.7 × 10⁻⁵ |
 <!-- end starts -->
 
 *Table 2.3. The optimum for each starting temperature, radial/axial.*
