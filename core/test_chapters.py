@@ -1,6 +1,6 @@
-"""Tests of the structure of every chapter folder, so that a chapter cannot bypass the shared code: it holds the six files of the layout,
-its figures are saved through core/figures.py (which records the results they were drawn from), its pages are synchronized through
-core/pages.py, its checks call core/chapter.py, and its page carries the generated parameter and optimum tables."""
+"""Tests of the structure of every chapter folder, so that a chapter cannot bypass the shared code: it holds the six files of the layout, its
+figures are saved through core/figures.py (which records the results they were drawn from) and its level scheme is drawn there, its pages
+are synchronized through core/pages.py, its checks call core/chapter.py, and its page carries the generated parameter and optimum tables."""
 import ast
 import os
 import sys
@@ -39,6 +39,8 @@ def problems(folder):
     if "plots.py" not in missing:
         c = calls(os.path.join(folder, "plots.py"))
         p += ["plots.py saves a figure with %s instead of core.figures.save" % s for s in c & {"style.save", "LS.save", "savefig", "fig.savefig"}]
+        p += ["plots.py draws a level scheme with %s instead of core.figures, which composes every scheme through core.level_scheme.figure"
+              % s for s in c & {"LS.draw", "LS.table", "LS.legend", "LS.zoom", "LS.figure"}]
         if "pages.sync_all" not in c:
             p.append("plots.py does not synchronize its pages through core.pages.sync_all")
     required = {"chapter.pages_and_figures"} if theory else {"chapter.standard", "chapter.manifold"}

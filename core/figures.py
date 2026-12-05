@@ -74,15 +74,9 @@ def scheme_tones(model, s):
 
 def scheme(model, s, images, sources, name="fig1_scheme"):
     """the three levels of the model at the settings s, without field and trap light, with the tones of the model"""
-    lv = LS.levels(0.0, 0.0, keep=LS.LAMBDA, interference=((2, 0),))
-    tones = scheme_tones(model, s)
-    style.setup()
-    fig = style.plt.figure(figsize=(style.WIDTH_CM["one"] * style.CM, 13.0 * style.CM))
-    ax = fig.add_axes([0.02, 0.27, 0.96, 0.43])
-    dr = LS.draw(ax, lv, tones, 0.0, 0.0)
-    dr.sidebands = False                                 # the two tones are independent; the modulators enter in chapter 4
-    LS.table(fig, dr, [0.0, 0.0, 1.0, 0.17])
-    LS.legend(fig, dr, ncol=2)
+    lv = LS.levels(0.0, 0.0, keep=LS.LAMBDA, blocks=[LS.CLOCK])
+    # the two tones are independent; the modulators enter in chapter 4
+    fig, dr = LS.figure(lv, scheme_tones(model, s), 0.0, 0.0, sidebands=False)
     save(fig, images, name, sources, scheme_drawing=dr)
     return dr
 
@@ -91,16 +85,17 @@ def manifold_scheme(problem, s, images, sources, name="fig1_scheme"):
     """the D1 manifold at the field and lattice depth of the problem, with the four tones of the settings s"""
     from . import d1
     S = problem.model.S
-    lv = LS.levels(S.B_G, S.U_MHz, interference=tuple(problem.model.block["excited"]))
+    lv = LS.levels(S.B_G, S.U_MHz, blocks=problem.model.coherent)
     refs = {"control": (d1.G2, d1.E0), "probe": (d1.G1, d1.E0), "F = 1 repumper": d1.REP1_REFERENCE, "F = 2 repumper": d1.REP2_REFERENCE}
     tones = [LS.Tone(t.name, t.f_MHz, {t.q: 1.0}, t.rabi0_MHz, refs[t.name]) for t in s.tones(problem.model)[0]]
-    style.setup()
-    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 21.0 * style.CM))
-    ax = fig.add_axes([0.08, 0.36, 0.9, 0.4])
-    dr = LS.draw(ax, lv, tones, S.B_G, S.U_MHz)
-    dr.sidebands = getattr(problem, "sidebands", False)  # the tones are sidebands of the modulator only from chapter 4 on
-    LS.table(fig, dr, [0.0, 0.0, 1.0, 0.3])
-    LS.legend(fig, dr, ncol=3)
+    # the tones are sidebands of the modulator only from chapter 4 on
+    fig, dr = LS.figure(lv, tones, S.B_G, S.U_MHz, sidebands=getattr(problem, "sidebands", False))
+    # the scheme is the model: every transition drawn or listed has the Rabi frequency and the detuning of the model's own couplings
+    model = {(j, g, e): (abs(Om) / d1.TWO_PI, D / d1.TWO_PI) for j, g, e, Om, D in problem.model.couplings(s.tones(problem.model)[0])}
+    drawn = {(a.tone, (a.g.F, a.g.m), (a.e.F, a.e.m)): (a.rabi, a.detuning) for a in dr.arrows + dr.outside}
+    if set(drawn) != set(model) or any(abs(drawn[k][0] - model[k][0]) > 1e-9 * model[k][0] or abs(drawn[k][1] - model[k][1]) > 1e-9
+                                       for k in model):
+        raise AssertionError("the level scheme does not show the couplings of the model at these settings")
     save(fig, images, name, sources, scheme_drawing=dr)
     return dr
 
