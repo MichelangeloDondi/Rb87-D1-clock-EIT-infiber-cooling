@@ -47,7 +47,7 @@ GAMMA_MHZ = k.D1["gamma_MHz"]
 TWO_PHOTON_MHZ = 0.5               # two tones are marked as two-photon resonant within this detuning
 HF_GAP = 0.25                      # the drawn gap of a cut hyperfine splitting, as a share of the excited span
 OPTICAL_GAP_MIN = 0.25             # the drawn optical gap is at least this share of the drawn height
-W_MAX_PT = 3.2                     # width of the strongest arrow, points
+W_MAX_PT = 2.0                     # width of the strongest arrow, points
 OMEGA_REF_MHZ = 0.01               # the Rabi frequency Omega/2pi (MHz) at which the logarithmic arrow width would vanish
 LEVEL_PT, CLOCK_PT, RED_PT, FREE_PT = 1.1, 2.6, 2.6, 0.6
 HALF_WIDTH = 0.3                   # half the drawn length of a sublevel, in units of m
@@ -428,15 +428,19 @@ def _place_tags(dr):
         tag = dr.tags[i]
         if tag not in dr.tag_texts:
             dr.tag_texts[tag] = ax.text(a.tip[0], a.tip[1], tag, color=dr.tones[a.tone].color, fontsize=style.TEXT_MIN_PT,
-                                        fontweight="bold", ha="left", va="center", zorder=8)
+                                        fontweight="bold", ha="left", va="center", zorder=8,
+                                        bbox=dict(facecolor="white", edgecolor="none", pad=0.4, alpha=0.85))
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
     _place_kets(dr)
     fig.canvas.draw()
     to_data = ax.transData.inverted()
     placed = [t.get_window_extent(r) for t in dr.name_texts + [k_ for _, k_ in dr.dots.values()] + list(dr.kets.values())]
+    placed += [m[1].get_window_extent(r) for m in dr.markers]                 # the markers of the resonances
+    bars = {key: line.get_window_extent(r) for key, line in dr.bars.items()}   # the virtual levels, which a tag should not cover
     segments = [(ax.transData.transform(a.start), ax.transData.transform(a.tip), a.patch.get_linewidth()) for a in dr.arrows]
     tip_of = {tag: dr.arrows[i].tip for i, tag in dr.tags.items()}
+    own_bars = {tag: {(dr.arrows[i].tone, dr.arrows[i].e) for i, g in dr.tags.items() if g == tag} for tag in dr.tag_texts}
     for tag in sorted(dr.tag_texts):
         txt = dr.tag_texts[tag]
         cx, cy = ax.transData.transform(tip_of[tag])
@@ -444,6 +448,9 @@ def _place_tags(dr):
         candidates = [(cx + bar + 2, cy, "left", "center"), (cx - bar - 2, cy, "right", "center"), (cx + bar + 2, cy + 4, "left", "bottom"),
                       (cx - bar - 2, cy + 4, "right", "bottom"), (cx + bar + 2, cy - 4, "left", "top"), (cx - bar - 2, cy - 4, "right", "top")]
         candidates += [(cx + bar + 2 + 9 * n, cy + dy, "left", "center") for n in range(1, 8) for dy in (0, 9, -9)]
+        candidates += [(cx - bar - 2 - 9 * n, cy + dy, "right", "center") for n in range(1, 8) for dy in (0, 9, -9)]
+        candidates += [(cx + sx * (bar + 2 + 9 * n), cy + dy, "left" if sx > 0 else "right", "center") for n in range(0, 8)
+                       for dy in (18, -18) for sx in (1, -1)]
         best = None
         for x, y, ha, va in candidates:
             txt.set_ha(ha)
@@ -452,7 +459,7 @@ def _place_tags(dr):
             b = txt.get_window_extent(r)
             if any(style._overlap(b.expanded(1.15, 1.15), o) > 0 for o in placed):
                 continue
-            cost = 0.0
+            cost = sum(1.0 for key, bb in bars.items() if key not in own_bars[tag] and style._overlap(b, bb) > 0)
             for p0, p1, lw in segments:
                 pts = p0 + np.linspace(0, 1, 200)[:, None] * (p1 - p0)
                 if np.any((pts[:, 0] > b.x0) & (pts[:, 0] < b.x1) & (pts[:, 1] > b.y0) & (pts[:, 1] < b.y1)):
