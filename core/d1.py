@@ -113,12 +113,13 @@ class Model:
                                     self.S.Eg[self.S.g[g]] + tones[j].f_MHz - self.S.Eg[self.S.g[g2]] - tones[k2].f_MHz))
         return out
 
-    def build(self, tones, probe, control, N=None, eta=T.ETA, nodes=None):
+    def build(self, tones, probe, control, N=None, eta=T.ETA, nodes=None, secular=True):
         """the generator for the tones, with tones[probe] on g_a -> e and tones[control] on g_b -> e coherent; the others eliminated. A pair
-        of other tones within SECULAR_MIN_MHZ of a two-photon resonance is refused (SecularError)"""
+        of other tones within SECULAR_MIN_MHZ of a two-photon resonance is refused (SecularError), unless secular is False, which only a
+        validation that quantifies the neglected coherence may use"""
         N, nodes = N or self.motion.bound, nodes or EMISSION_NODES
         near = [r for r in self.raman_detunings(tones, probe, control) if abs(r[-1]) < SECULAR_MIN_MHZ]
-        if near:
+        if near and secular:
             raise SecularError("two tones within %.0f MHz of a two-photon resonance: %s and %s, %s -> %s via %s, %.2f MHz"
                                % ((SECULAR_MIN_MHZ,) + near[0]))
         ga, gb = self.block["ground"]
@@ -385,7 +386,7 @@ class CombProblem(IndependentProblem):
     def __init__(self, model):
         super().__init__(model)
         hfs = model.S.transition_MHz(G1, E0) - model.S.transition_MHz(G2, E0)
-        self.lower = [np.log10(30.0), -3.0, -50.0, -300.0, hfs - 1e3 * par.EOM_MAX_GHZ, -4.0]
+        self.lower = [np.log10(10.0), -3.0, -50.0, -300.0, hfs - 1e3 * par.EOM_MAX_GHZ, -4.0]
         self.upper = [np.log10(3000.0), -0.5, 50.0, 300.0, hfs - 10.0, np.log10(par.R_MAX)]
 
     def settings(self, x):
@@ -433,7 +434,10 @@ def clock_rates(model, tones, probe, control):
 
 def all_sidebands(problem, s, start, orders=(-2, -1, 2)):
     """<n> after 10 ms with the sidebands of the electro-optic modulator that the comb omits (n = -2, -1, 2 in both beams) added as tones,
-    against the comb alone; None where two tones would sit at a two-photon resonance"""
+    against the comb alone. The forward sideband n and the backward sideband n + 1 differ in frequency as the control and the probe do, so
+    that each such pair is two-photon resonant like the probe-control pair; these pairs are added incoherently, and the largest of their
+    Raman couplings, Omega_a Omega_b / 2 (D_a + D_b) through a common excited sublevel, is returned relative to that of the probe and the
+    control through |2',0>, as the measure of the coherence this neglects"""
     from scipy.special import jv
     from . import manifold as MF
     tones, probe, control = s.tones(problem.model)
@@ -445,9 +449,21 @@ def all_sidebands(problem, s, start, orders=(-2, -1, 2)):
         scale = abs(jv(n, beta)) / jv(0, beta)
         extra += [Tone("control", c.f_MHz + n * f_eom, c.q, c.direction, c.rabi0_MHz * scale),
                   Tone("probe", b.f_MHz + n * f_eom, b.q, b.direction, b.rabi0_MHz * scale)]
-    try:
-        L = problem.model.build(tones + extra, probe, control, problem.N)
-    except SecularError:
-        return dict(n_10ms_all=None, n_10ms=MF.after(problem, s, start=start)[0])
+    every = tones + extra
+    model = problem.model
+    by_e = {}
+    for j, g, e, Om, D in model.couplings(every):
+        by_e.setdefault(e, []).append((j, g, Om, D))
+    raman = lambda Om, D, Om2, D2: abs(Om * Om2 / (2 * (D + D2)))
+    main = [raman(Om, D, Om2, D2) for j, g, Om, D in by_e[E0] for k, g2, Om2, D2 in by_e[E0] if (j, g, k, g2) == (probe, G1, control, G2)][0]
+    largest = 0.0
+    for e, lst in by_e.items():
+        for j, g, Om, D in lst:
+            for k, g2, Om2, D2 in lst:
+                if j < k and g != g2 and {j, k} != {probe, control}:
+                    detuning = model.S.Eg[model.S.g[g]] + every[j].f_MHz - model.S.Eg[model.S.g[g2]] - every[k].f_MHz
+                    if abs(detuning) < SECULAR_MIN_MHZ:
+                        largest = max(largest, raman(Om, D, Om2, D2))
+    L = model.build(every, probe, control, problem.N, secular=False)
     x = L.evolve(problem.initial(L, start), [T.T_COOL_US], gamma=0.1 * T.T_COOL_US)[0]
-    return dict(n_10ms_all=MF.occupation(L, x), n_10ms=MF.after(problem, s, start=start)[0])
+    return dict(n_10ms_all=MF.occupation(L, x), n_10ms=MF.after(problem, s, start=start)[0], raman_ratio=largest / main)

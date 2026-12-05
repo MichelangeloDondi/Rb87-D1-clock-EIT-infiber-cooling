@@ -129,23 +129,39 @@ def start_record(problem, start):
     return dict(name=start, T_radial_uK=O.par.STARTS[start][0], T_axial_uK=O.par.STARTS[start][1], nbar=float(p @ np.arange(problem.N)))
 
 
-def run_optimum(problem, directory, x0, start="default", workers=WORKERS, resume=False, expand=1.0):
+def run_optimum(problem, directory, x0, start="default", workers=WORKERS, resume=False, expand=1.0, restart_from=None):
     """the optimum for the named start, searched from the coordinates x0 (see pattern_search for expand). A start other than the default
     begins at the default optimum, and its search begins with steps four times smaller. With resume, a search that ended at its limit of
     iterations continues from its last point with steps four times smaller, and the stored path keeps its beginning; a search that
-    converged is left as it is"""
+    converged is left as it is. With restart_from, a second search begins at those coordinates, with steps four times smaller, and the
+    better of the two optima is kept, with the other recorded in it; x0 then remains the start of the first search"""
     t0 = time.time()
-    prior = O.load(directory, O.filename("optimum", start))["refinement"] if resume else None
+    stored = O.load(directory, O.filename("optimum", start)) if resume or restart_from is not None else None
+    prior = stored["refinement"] if resume else None
     if prior is not None and prior["converged"]:
         return
     if prior is not None:
         x0 = prior["x"]
     with Pool(workers) as pool:
-        x, fx, info = pattern_search(problem, x0, start, pool, scale=1.0 if start == "default" and prior is None else 0.25, expand=expand)
+        begin = x0 if restart_from is None else np.array(restart_from, float)
+        smaller = prior is not None or restart_from is not None or start != "default"
+        x, fx, info = pattern_search(problem, begin, start, pool, scale=0.25 if smaller else 1.0, expand=expand)
         if prior is not None:
             info.update(path=prior["path"] + info["path"][1:], evaluations=prior["evaluations"] + info["evaluations"],
                         iterations=prior["iterations"] + info["iterations"], resumed_after=prior["iterations"])
             x0 = prior["path"][0][0]
+        if restart_from is not None:
+            old = stored["refinement"]
+            other = dict(x=list(map(float, x)), n_10ms=float(np.exp(fx)), converged=info["converged"], iterations=info["iterations"],
+                         start=list(map(float, restart_from)))
+            if fx >= np.log(old["n_10ms"]):                       # the first optimum stays: record the second search in it
+                stored["refinement"].setdefault("other_searches", []).append(other)
+                O.save(directory, O.filename("optimum", start), stored)
+                return
+            info["other_searches"] = old.get("other_searches", []) + [dict(x=old["x"], n_10ms=old["n_10ms"], converged=old["converged"],
+                                                                             iterations=old["iterations"], start=old["path"][0][0])]
+            info["first_start"] = old.get("first_start", old["path"][0])
+            x0 = stored["x0"]
         s = problem.settings(x)
         power = np.linspace(-8.0, 8.0, 21)
         detuning = np.linspace(-12.0, 12.0, 21)

@@ -18,8 +18,9 @@ drawing breaking a rule. Each rule has a test in selftest().
     overlap.
  7. A single-photon resonance (|Delta| < Gamma) and a two-photon resonance of two tones (|delta| < TWO_PHOTON_MHZ) are marked.
  8. One color per sideband of the electro-optic modulator, kept before and after the acousto-optic modulator (core.style.TONES).
- 9. Arrow width in points = k |Omega| / 2 pi, with one k for the figure, no offset and no minimum; the legend shows the widths of round
-    values of Omega/2pi in one entry.
+ 9. Arrow width in points = k log10(|Omega| / Omega_ref), proportional to the logarithm of the Rabi frequency, with one k for the
+    figure and Omega_ref / 2 pi = 10 kHz, so that tones whose Rabi frequencies differ by decades remain visible; the legend shows the widths
+    of round values of Omega/2pi in one entry.
 10. Light traveling forward (+z) is solid, backward (-z) is dashed.
 11. The legend names each tone with its sideband, direction and polarization, and the table gives its Omega/2pi on each transition; the
     clock states are drawn thicker.
@@ -47,6 +48,7 @@ TWO_PHOTON_MHZ = 0.5               # two tones are marked as two-photon resonant
 HF_GAP = 0.25                      # the drawn gap of a cut hyperfine splitting, as a share of the excited span
 OPTICAL_GAP_MIN = 0.25             # the drawn optical gap is at least this share of the drawn height
 W_MAX_PT = 3.2                     # width of the strongest arrow, points
+OMEGA_REF_MHZ = 0.01               # the Rabi frequency Omega/2pi (MHz) at which the logarithmic arrow width would vanish
 LEVEL_PT, CLOCK_PT, RED_PT, FREE_PT = 1.1, 2.6, 2.6, 0.6
 HALF_WIDTH = 0.3                   # half the drawn length of a sublevel, in units of m
 POL_NAME = {1: "σ⁺", 0: "π", -1: "σ⁻"}
@@ -134,7 +136,7 @@ class Drawing:
     dots: dict = field(default_factory=dict)         # clock level -> (Line2D marker, Text ket)
     kets: dict = field(default_factory=dict)         # interference level -> Text ket
     name_texts: list = field(default_factory=list)
-    width_per_MHz: float = 0.0
+    width_per_decade: float = 0.0
     excited_offset: float = 0.0
     tags: dict = field(default_factory=dict)         # arrow index -> tag number
     tag_texts: dict = field(default_factory=dict)    # tag number -> Text
@@ -309,12 +311,14 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
         dr.lines[l] = (solid, gray)
     # rules 4, 5, 8, 9, 10: the arrows and the virtual levels
     om_max = max(a.rabi for a in inside)
-    dr.width_per_MHz = W_MAX_PT / om_max
+    if min(a.rabi for a in inside) <= OMEGA_REF_MHZ:
+        _refuse(9, "an arrow's Rabi frequency is not above the reference of the logarithmic width")
+    dr.width_per_decade = W_MAX_PT / np.log10(om_max / OMEGA_REF_MHZ)
     for a in inside:
         t = tones[a.tone]
         a.start = (float(a.g.m), y[a.g])
         a.tip = (float(a.e.m), a.g.E + t.freq + dr.excited_offset)
-        a.patch = FancyArrowPatch(a.start, a.tip, arrowstyle="-|>", mutation_scale=7, lw=dr.width_per_MHz * a.rabi,
+        a.patch = FancyArrowPatch(a.start, a.tip, arrowstyle="-|>", mutation_scale=7, lw=arrow_width(dr, a.rabi),
                                   linestyle="-" if t.direction > 0 else style.DASHED, color=t.color, shrinkA=0, shrinkB=0,
                                   zorder=5 - a.rabi / om_max)
         ax.add_patch(a.patch)
@@ -693,9 +697,9 @@ def check(dr, with_legend=False):
                 matplotlib.colors.to_hex(dr.bars[(a.tone, a.e)].get_color()) != t.color.lower():
             _refuse(8, "an arrow does not have the color of its sideband")
     # rules 9 and 10
-    ratio = np.array([a.patch.get_linewidth() / a.rabi for a in dr.arrows])
-    if np.ptp(ratio) > 1e-12 * ratio.max() or abs(ratio[0] - dr.width_per_MHz) > 1e-12 * ratio[0]:
-        _refuse(9, "an arrow width is not proportional to its Rabi frequency")
+    ratio = np.array([a.patch.get_linewidth() / np.log10(a.rabi / OMEGA_REF_MHZ) for a in dr.arrows])
+    if np.ptp(ratio) > 1e-12 * ratio.max() or abs(ratio[0] - dr.width_per_decade) > 1e-12 * ratio[0]:
+        _refuse(9, "an arrow width is not proportional to the logarithm of its Rabi frequency")
     for a in dr.arrows:
         if (a.patch.get_linestyle() in ("-", "solid")) != (dr.tones[a.tone].direction > 0):
             _refuse(10, "an arrow's line style does not match its direction")
@@ -753,6 +757,11 @@ def _legend_entry(dr, t):
     return "%s: %s" % (t.name, ", ".join(side + ["+z" if t.direction > 0 else "−z", pol]))
 
 
+def arrow_width(dr, rabi_MHz):
+    """the width in points of an arrow of Rabi frequency Omega/2pi = rabi_MHz, rule 9"""
+    return dr.width_per_decade * np.log10(rabi_MHz / OMEGA_REF_MHZ)
+
+
 def width_key(dr):
     """the round values of Omega/2pi whose widths the legend shows: the smallest and the largest at or below the drawn range, and one between"""
     lo, hi = min(a.rabi for a in dr.arrows), max(a.rabi for a in dr.arrows)
@@ -783,7 +792,7 @@ def legend(fig, dr, ncol=1, wrap=None):
         hs.append(Line2D([], [], color=t.color, lw=1.6, ls="-" if t.direction > 0 else style.DASHED))
         labs.append(_legend_entry(dr, t))
     values = width_key(dr)
-    hs.append(tuple(Line2D([], [], color=style.INK, lw=dr.width_per_MHz * v) for v in values))
+    hs.append(tuple(Line2D([], [], color=style.INK, lw=arrow_width(dr, v)) for v in values))
     labs.append("Ω/2π = %s MHz" % ", ".join("%g" % v for v in values))
     if any(l.interference for l in dr.levels):
         hs.append(Line2D([], [], color=RED, lw=RED_PT))

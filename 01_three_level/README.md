@@ -2,6 +2,10 @@
 
 This chapter applies the theory of chapter 0 to the Λ system formed by the clock states of ⁸⁷Rb and one excited sublevel of the D1 line, in the 1064 nm lattice of the fiber. It solves the master equation with the exact recoil operator, establishes where the closed forms of chapter 0 hold at the Lamb–Dicke parameter of the lattice, and determines the detuning, the two-photon detuning and the two powers that minimize the mean axial occupation ⟨n⟩ after 10 ms.
 
+![The three levels of the model at the optimum](images/fig1_scheme.png)
+
+*Figure 1.1. The optimum of Table 1.1 on a common frequency axis. The control (a2) and the probe (b2) are detuned by Δ/2π = <!--v:Delta-->244.1<!--/v--> MHz above the excited sublevel at which the two excitation paths interfere (red). The table lists the detuning of each transition with its Stark and Zeeman shifts, both zero in this chapter. Arrow widths are proportional to the Rabi frequencies, so that the probe arrow is <!--v:probe_width-->1.4<!--/v--> percent as wide as the control arrow.*
+
 **Result.** With the four settings free and optimized with the master equation, the axial motion cools from ⟨n⟩ = <!--v:nstart-->1.615<!--/v--> to <!--v:n10-->1.04 × 10⁻⁴<!--/v--> in 10 ms, when the axial ground level holds a fraction <!--v:P0-->0.9999<!--/v--> of the atoms, and to <!--v:nss-->8.42 × 10⁻⁵<!--/v--> in the stationary state (Table 1.1, Fig. 1.4a). The closed forms place the narrow resonance where the master equation places it (at δ = 0 the best placement is p = <!--v:p0-->1.0003<!--/v-->), but at the Lamb–Dicke parameter of the lattice they overestimate the cooling rate and underestimate the stationary occupation. The axial motion is taken here as a harmonic oscillator; chapter 2 shows that the anharmonicity of the lattice site raises ⟨n⟩ after 10 ms substantially, both at these settings and at the settings re-optimized for the site.
 
 <!-- begin optimum -->
@@ -60,10 +64,6 @@ The clock states |g₁⟩ = |F = 1, m_F = −1⟩ and |g₂⟩ = |F = 2, m_F = +
 * The levels carry no Zeeman or Stark shifts; these enter in chapter 5, and the lattice enters here only through the axial oscillator.
 * The state |e⟩ decays into |g₁⟩ and |g₂⟩ in the ratio b₁ : b₂ = 1 : 3 of the squared dipole matrix elements of the two legs, and the emitted photon follows the σ dipole pattern about the fiber axis, 𝒩(u) = 3(1 + u²)/8 (Appendix A).
 * The axial motion is the harmonic oscillator of frequency ω_z, the curvature of the site at its bottom. It retains the N = <!--v:N_kept-->37<!--/v--> levels below the lattice depth, and a recoil into higher levels is counted as loss; the recoil operator is not expanded in η (Appendix C). In the site itself the level spacing decreases by about the recoil energy of a lattice photon, E_r/h = <!--v:recoil-->2.03<!--/v--> kHz, per quantum, which chapter 2 includes.
-
-![The three levels of the model at the optimum](images/fig1_scheme.png)
-
-*Figure 1.1. The optimum of Table 1.1 on a common frequency axis. The control (a2) and the probe (b2) are detuned by Δ/2π = <!--v:Delta-->244.1<!--/v--> MHz above the excited sublevel at which the two excitation paths interfere (red). The table lists the detuning of each transition with its Stark and Zeeman shifts, both zero in this chapter. Arrow widths are proportional to the Rabi frequencies, so that the probe arrow is <!--v:probe_width-->1.4<!--/v--> percent as wide as the control arrow.*
 
 ## 1.3 Validity of the closed forms
 

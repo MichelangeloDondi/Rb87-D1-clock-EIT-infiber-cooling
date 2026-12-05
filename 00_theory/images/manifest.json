@@ -1,8 +1,8 @@
 {
- "fig0_1_dressed_states": {
+ "fig0_1_excitation_spectrum": {
   "../results/theory.json": "e0867e967a9c7d76fd38ca1cc68eabbb6dcd4db6ea35534356853ca1d225795b"
  },
- "fig0_2_excitation_spectrum": {
+ "fig0_2_dressed_states": {
   "../results/theory.json": "e0867e967a9c7d76fd38ca1cc68eabbb6dcd4db6ea35534356853ca1d225795b"
  },
  "fig0_3_rates": {
