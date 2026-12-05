@@ -54,6 +54,19 @@ for t in (0.5, 5.0, 50.0, 500.0):
     dn = abs(np.trace(nop @ st) / np.trace(st) - np.trace(nop @ ref) / np.trace(ref)) / abs(np.trace(nop @ ref) / np.trace(ref))
     report("Krylov populations against the dense exponential at t = %g / Gamma" % t, dpop < 1e-4 and dn < 1e-4,
            "largest population difference %.1e, <n> relative %.1e" % (dpop, dn))
+# the propagation in steps, which evolve_many uses where one Krylov space fails: with 12 vectors one space fails at t = 50 / Gamma, and the
+# steps reach the dense result
+t = 50.0
+try:
+    lam.evolve(rho0, [t], gamma=0.1 * t, m=12, tol=1e-6)
+    single = "passes"
+except LB.SolverError:
+    single = "fails"
+st = lam.march(rho0, t, m=12, tol=1e-6)
+ref = (expm(t * Gd) @ rho0.ravel()).reshape(3 * N, 3 * N)
+dpop = np.abs(np.diag(st) - np.diag(ref)).max()
+report("propagation in steps against the dense exponential at t = %g / Gamma, where one space of 12 vectors fails" % t,
+       single == "fails" and dpop < 1e-6, "one space %s; largest population difference in steps %.1e" % (single, dpop))
 lam_s = LB.Lindblad(H, K, [([np.sqrt(0.25) * P(0, 2), np.sqrt(0.75) * P(1, 2)], kernel)], (3, N))
 Gd = dense(lam_s)
 w, v = np.linalg.eig(Gd)
@@ -76,4 +89,38 @@ big = osc.recoil(60, eta)
 p_out = 0.5 * np.sum(np.abs(big[N:, N - 1]) ** 2) + 0.5 * np.sum(np.abs(osc.recoil(60, -eta)[N:, N - 1]) ** 2)
 report("a recoil out of the kept levels is loss", abs((1 - np.trace(end).real) - p_out) < 1e-9,
        "lost %.6f, expected %.6f" % (1 - np.trace(end).real, p_out))
+
+# the block-diagonal solver against the full one: a Lambda system with motion whose excited state also decays to a fourth sublevel, from
+# which a repumping jump returns the atom to |g2> with a recoil; the fourth sublevel is a block of its own
+N, eta = 6, 0.3
+I4 = np.eye(4)
+P4 = lambda i, j: np.outer(I4[i], I4[j])
+wz, D, Om_p, Om_c, G, Rr = 0.7, 6.0, 0.4, 2.0, 1.0, 0.3
+probe = np.kron(P4(2, 0), Om_p / 2 * osc.recoil(N, -eta))
+control = np.kron(P4(2, 1), Om_c / 2 * osc.recoil(N, eta))
+H4 = (np.kron(np.diag([D + wz, D, 0.0, 0.0]), np.eye(N)) + np.kron(I4, wz * osc.number(N)) + probe + probe.conj().T + control
+      + control.conj().T).astype(complex)
+K4 = np.kron(np.diag([0.0, 0.0, G, Rr]), np.eye(N)).astype(complex)
+kern = [(0.5, osc.recoil(N, -eta)), (0.5, osc.recoil(N, eta))]
+kern_r = [(0.5, osc.recoil(N, 0.5 * eta)), (0.5, osc.recoil(N, 1.5 * eta))]
+full = LB.Lindblad(H4, K4, [([np.sqrt(0.25 * G) * P4(0, 2), np.sqrt(0.5 * G) * P4(1, 2), np.sqrt(0.25 * G) * P4(3, 2)], kern),
+                            ([np.sqrt(Rr) * P4(1, 3)], kern_r)], (4, N))
+sub = lambda M, idx: M[np.ix_(np.concatenate([np.arange(i * N, (i + 1) * N) for i in idx]),
+                              np.concatenate([np.arange(i * N, (i + 1) * N) for i in idx]))]
+blocks = LB.BlockLindblad([3, 1], [sub(H4, [0, 1, 2]), sub(H4, [3])], [sub(K4, [0, 1, 2]), sub(K4, [3])],
+                          [(0, 0, np.sqrt(0.25 * G) * np.outer(np.eye(3)[0], np.eye(3)[2]), 0),
+                           (0, 0, np.sqrt(0.5 * G) * np.outer(np.eye(3)[1], np.eye(3)[2]), 0),
+                           (1, 0, np.sqrt(0.25 * G) * np.eye(3)[2][None, :], 0),
+                           (0, 1, np.sqrt(Rr) * np.eye(3)[1][:, None], 1)],
+                          [([w for w, M in kern], [M for w, M in kern]), ([w for w, M in kern_r], [M for w, M in kern_r])], N)
+rho_full = np.zeros((4 * N, 4 * N), complex)
+rho_full[:N, :N] = np.diag(osc.thermal(N, 0.8))
+x0 = blocks.from_blocks([sub(rho_full, [0, 1, 2]), sub(rho_full, [3])])
+for t in (3.0, 30.0, 300.0):
+    a_full = full.evolve(rho_full, [t], gamma=0.1 * t, m=40, tol=1e-4)[0]
+    a_blk = blocks.evolve(x0, [t], gamma=0.1 * t, m=40, tol=1e-4)[0]
+    diff = max(np.abs(sub(a_full, [0, 1, 2]) - blocks.block(a_blk, 0)).max(), np.abs(sub(a_full, [3]) - blocks.block(a_blk, 1)).max())
+    off = np.abs(a_full[:3 * N, 3 * N:]).max()
+    report("block-diagonal solver against the full solver at t = %g / Gamma, the off-diagonal blocks staying zero" % t, diff < 1e-9 and off < 1e-12,
+           "largest difference %.1e, largest off-diagonal element %.1e" % (diff, off))
 finish()

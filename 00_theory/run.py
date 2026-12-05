@@ -10,6 +10,7 @@ eigenvalues of the non-Hermitian Hamiltonian H - i Gamma |e><e| / 2, which conta
     rates       the cooling and heating rates and the stationary <n> against the placement (Eqs. 0.15 to 0.18)
     detuning    the floor, the narrow width and the control at the cooling condition against the detuning (Eqs. 0.19 to 0.21)
     weak_probe  the cooling and heating rates against the excitation spectrum sampled at the motional sidebands (Eq. 0.16)
+    dynamics    <n>(t) and the populations P_n(t) from the rate equation (Eq. 0.17) for the three starts of config.py
 
 The run takes a few seconds on one core.
 """
@@ -22,7 +23,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from core import dressed as D, threelevel as T, optimize          # noqa: E402
+from scipy.linalg import expm                                     # noqa: E402
+from core import dressed as D, threelevel as T, optimize, oscillator as osc          # noqa: E402
 
 RESULTS = os.path.join(HERE, "results")
 DELTA_MHZ = 250.0                  # the detuning of the illustration, close to the optimum of chapter 1
@@ -75,7 +77,7 @@ def fano():
         lam = lam[np.argmin(np.abs(lam - (Delta + d)))]        # the eigenstate that continues |g1>
         return -2 * lam.imag / unit(Op)
     Op = WEAK_RATIO * Oc
-    points = np.unique(np.round(np.concatenate([np.linspace(-300.0, 30.0, 12), np.linspace(-0.8, 0.8, 17)]), 9))
+    points = np.unique(np.round(np.concatenate([np.linspace(-300.0, 30.0, 12), np.linspace(-0.8, 0.8, 17), [-WZ / MHZ, WZ / MHZ]]), 9))
     for d in MHZ * points:
         # extrapolated to a vanishing probe from Omega_p and 2 Omega_p, which removes the power broadening to fourth order in Omega_p
         check.append(dict(delta_MHz=d / MHZ, eigen=(4 * eigen(d, Op) - eigen(d, 2 * Op)) / 3,
@@ -144,8 +146,31 @@ def weak_probe():
     return out
 
 
+def dynamics():
+    """the rate equation (0.17) over the bound axial levels at the cooling condition, from each start of config.py: <n>(t), and P_n at the
+    times of core.optimize.DYNAMICS_TIMES_US. The level N - 1 has no level above it, so that the truncation conserves the atoms"""
+    Delta = DELTA_MHZ * MHZ
+    Oc, Op = at_condition(Delta)
+    Am, Ap, _, _ = D.rates(Delta, Oc, Op, WZ, G, 2 * ETA)
+    N = T.N_BOUND
+    n = np.arange(N)
+    M = np.zeros((N, N))
+    M[n[:-1], n[1:]] = Am * n[1:]                 # cooling, n -> n - 1
+    M[n[1:], n[:-1]] = Ap * n[1:]                 # heating, n - 1 -> n
+    M -= np.diag(M.sum(axis=0))
+    times = optimize.CURVE_TIMES_US
+    out = {}
+    for start in optimize.par.STARTS:
+        p0 = osc.thermal(N, optimize.nbar_of(start))
+        out[start] = dict(nbar=optimize.nbar_of(start), T_radial_uK=optimize.par.STARTS[start][0], T_axial_uK=optimize.par.STARTS[start][1],
+                          n_t=[float(n @ expm(M * t) @ p0) for t in times],
+                          populations=[(expm(M * t) @ p0).tolist() for t in optimize.DYNAMICS_TIMES_US])
+    return dict(times_us=times.tolist(), dynamics_times_us=optimize.DYNAMICS_TIMES_US, A_minus=Am * 1e6, A_plus=Ap * 1e6, starts=out)
+
+
 if __name__ == "__main__":
     optimize.save(RESULTS, "theory.json", dict(Gamma_MHz=G / MHZ, omega_z_kHz=WZ / MHZ * 1e3, eta=ETA, nbar_start=T.NBAR_START, Delta_MHz=DELTA_MHZ, ratio=RATIO,
                                                weak_ratio=WEAK_RATIO, eta_check=ETA_SCALE * ETA, N_check=N_CHECK, dressed=dressed(),
-                                               fano=fano(), rates=rates(), detuning=detuning(), weak_probe=weak_probe()))
+                                               fano=fano(), rates=rates(), detuning=detuning(), weak_probe=weak_probe(),
+                                               dynamics=dynamics()))
     print("results/theory.json written")
