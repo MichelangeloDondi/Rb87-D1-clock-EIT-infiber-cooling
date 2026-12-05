@@ -1,0 +1,253 @@
+"""A matrix-free solver of the master equation of an atom with internal levels and one motional mode.
+
+The density matrix rho lives in the product of n internal states and N motional levels, dimension d = n N, and obeys
+
+    d rho / dt = L rho = -i (H_eff rho - rho H_eff^dagger) + sum_k L_k rho L_k^dagger,      H_eff = H - (i/2) K.
+
+Each jump operator is L_k = A_k (x) M_k, an internal operator times a motional one. K is the total decay operator sum_k L_k^dagger L_k of the
+untruncated jumps, so a jump that would carry population out of the N kept levels removes it: the trace of rho then measures the population
+that has left, and nothing is redistributed inside the kept levels.
+
+For small dimensions the stationary state and the slowest eigenvalues are also obtained directly from the sparse matrix of L
+(stationary_direct, slow_eigenvalues). For any dimension, two quantities are computed from the resolvent (1 - gamma L)^(-1):
+  - the stationary state, as the eigenvector of L whose eigenvalue is closest to zero (a Ritz vector of the Krylov space below, polished
+    by inverse iteration); with loss it is the quasi-stationary state, normalized to unit trace;
+  - rho(t) = exp(L t) rho(0), by a shift-and-invert Krylov method [J. van den Eshof and M. Hochbruck, SIAM J. Sci. Comput. 27, 1438 (2006)]:
+    the Arnoldi process on (1 - gamma L)^(-1) gives V_m and H_m, and exp(L t) rho(0) = |rho(0)| V_m exp(t (1 - H_m^(-1)) / gamma) e_1.
+Each resolvent is applied by GMRES, preconditioned by the no-jump part: (1 - gamma L_0) X = B with L_0 X = -i (H_eff X - X H_eff^dagger) is
+the Sylvester equation (1/2 + i gamma H_eff) X + X (1/2 - i gamma H_eff^dagger) = B, solved exactly: elementwise in the eigenbasis of H_eff
+when that basis is well conditioned, by a triangular solve in its Schur basis otherwise. Every
+solve is checked by its backward error on the unpreconditioned equation, and every Krylov result against a smaller Krylov space.
+"""
+import numpy as np
+import scipy.linalg as sla
+import scipy.sparse as sp
+import scipy.sparse.linalg as spla
+
+SOLVE_TOL = 1e-12          # relative tolerance of each preconditioned GMRES solve
+KRYLOV_DIM = 24            # dimension of the shift-and-invert Krylov space
+KRYLOV_CHECK = 6           # the result is compared with the one from KRYLOV_DIM - KRYLOV_CHECK vectors
+EIGENBASIS_MAX_CONDITION = 1e6     # above this condition number of the eigenvectors of H_eff, the Schur basis is used
+BACKWARD_ERROR_MAX = 1e-13         # largest accepted normwise backward error |X - gamma L X - B| / (|B| + |1 - gamma L| |X|) of a solve,
+                                   # with |1 - gamma L| estimated as 1 + 2 gamma max|eig(H_eff)|
+STATIONARY_RESIDUAL_MAX = 1e-11    # largest accepted |L rho - lambda rho| / (|L| |rho|) of a stationary state
+
+
+class SolverError(RuntimeError):
+    pass
+
+
+class Lindblad:
+    """the generator L for H (d x d), the decay operator K (d x d) and the jump channels.
+
+    channels is a list of (internal operators, kernel): each kernel is a list of (weight, M) motional pieces, and each internal operator A of the
+    channel forms the jumps sqrt(weight) A (x) M with every piece of the kernel. dims = (n, N)."""
+
+    def __init__(self, H, K, channels, dims):
+        self.n, self.N = dims
+        self.d = self.n * self.N
+        assert H.shape == (self.d, self.d) and K.shape == (self.d, self.d)
+        self.H = np.asarray(H, complex)
+        self.Heff = self.H - 0.5j * np.asarray(K, complex)
+        self.channels = []
+        for As, kernel in channels:
+            Ms = np.array([M for w, M in kernel], complex)
+            self.channels.append(([np.asarray(A, complex) for A in As], np.array([w for w, M in kernel], float), Ms, Ms.conj().transpose(0, 2, 1)))
+        # the no-jump resolvent is applied in the eigenbasis of H_eff when that basis is well conditioned, and in its Schur basis otherwise
+        lam, S = np.linalg.eig(self.Heff)
+        self.condition = float(np.linalg.cond(S))
+        if self.condition < EIGENBASIS_MAX_CONDITION:
+            self._lam, self._S, self._Si = lam, S, np.linalg.inv(S)
+        else:
+            T, U = sla.schur(self.Heff, output="complex")
+            flip = np.arange(self.d)[::-1]
+            self._T, self._U = T, U
+            self._R, self._W = T.conj().T[np.ix_(flip, flip)], U[:, flip]       # the Schur form of H_eff^dagger, upper triangular
+            self._trsyl = sla.get_lapack_funcs("trsyl", (T,))
+
+    # the action of the generator ---------------------------------------------------------------------------------------------------------
+    def _blocks(self, rho):
+        return rho.reshape(self.n, self.N, self.n, self.N)
+
+    def jumps(self, rho):
+        """sum_k L_k rho L_k^dagger"""
+        R = self._blocks(rho)
+        out = np.zeros((self.n, self.N, self.n, self.N), complex)
+        for As, w, Ms, Msd in self.channels:
+            pairs = {(b, c) for A in As for b in np.nonzero(A)[1] for c in np.nonzero(A)[1]}
+            S = {(b, c): np.einsum("k,kij->ij", w, Ms @ R[b, :, c, :] @ Msd) for b, c in pairs}
+            for A in As:
+                rows, cols = np.nonzero(A)
+                for a, b in zip(rows, cols):
+                    for dd, c in zip(rows, cols):
+                        out[a, :, dd, :] += A[a, b] * np.conj(A[dd, c]) * S[(b, c)]
+        return out.reshape(self.d, self.d)
+
+    def apply(self, rho):
+        """L rho"""
+        return -1j * (self.Heff @ rho - rho @ self.Heff.conj().T) + self.jumps(rho)
+
+    # the resolvent ---------------------------------------------------------------------------------------------------------------------
+    def _no_jump_resolvent(self, B, gamma):
+        """(1 - gamma L_0)^(-1) B: elementwise in the eigenbasis of H_eff, or by a triangular Sylvester solve in its Schur basis"""
+        if hasattr(self, "_lam"):
+            Bt = self._Si @ B @ self._Si.conj().T
+            return self._S @ (Bt / (1 + 1j * gamma * (self._lam[:, None] - self._lam.conj()[None, :]))) @ self._S.conj().T
+        a = 0.5 * np.eye(self.d) + 1j * gamma * self._T
+        b = 0.5 * np.eye(self.d) - 1j * gamma * self._R
+        c = self._U.conj().T @ B @ self._W
+        y, scale, info = self._trsyl(a, b, c)
+        if info < 0:
+            raise SolverError("the Sylvester solve failed")
+        return self._U @ (y / scale) @ self._W.conj().T
+
+    def resolvent(self, B, gamma, tol=SOLVE_TOL, refinements=2):
+        """X = (1 - gamma L)^(-1) B by GMRES on X - gamma P^(-1) J(X) = P^(-1) B, with P = 1 - gamma L_0 and J the jump term, followed by up
+        to two steps of iterative refinement on the unpreconditioned equation"""
+        shape = (self.d, self.d)
+
+        def matvec(x):
+            X = x.reshape(shape)
+            return (X - gamma * self._no_jump_resolvent(self.jumps(X), gamma)).ravel()
+        op = spla.LinearOperator((self.d ** 2, self.d ** 2), matvec=matvec, dtype=complex)
+        B = np.asarray(B, complex)
+        X = np.zeros(shape, complex)
+        R = B
+        for step in range(refinements + 1):
+            count = [0]
+            x, info = spla.gmres(op, self._no_jump_resolvent(R, gamma).ravel(), rtol=tol, atol=0.0, restart=min(200, self.d ** 2),
+                                 maxiter=50, callback=lambda r: count.__setitem__(0, count[0] + 1), callback_type="pr_norm")
+            self.iterations = getattr(self, "iterations", 0) + count[0]
+            X = X + x.reshape(shape)
+            LX = gamma * self.apply(X)
+            R = B - (X - LX)
+            residual = np.linalg.norm(R) / (np.linalg.norm(B) + (1 + 2 * gamma * self.scale()) * np.linalg.norm(X))
+            if residual <= BACKWARD_ERROR_MAX:
+                return X
+        raise SolverError("GMRES did not converge: info %d, backward error %.1e" % (info, residual))
+
+    def scale(self):
+        """a rate that bounds the generator: the largest |eigenvalue| of H_eff, used to normalize residuals"""
+        if not hasattr(self, "_scale"):
+            self._scale = float(np.abs(self._lam if hasattr(self, "_lam") else np.diag(self._T)).max())
+        return self._scale
+
+    # the two results -------------------------------------------------------------------------------------------------------------------
+    def stationary(self, start, gamma, m=KRYLOV_DIM, polish=3):
+        """the (quasi-)stationary state of unit trace: the Ritz vector of the eigenvalue of L closest to zero, from the Krylov space of
+        (1 - gamma L)^(-1) built on start, polished by inverse iteration; gamma is a time of the order of the slowest relaxation"""
+        beta, V, Hm = self.krylov(start, gamma, m)
+        theta, Y = np.linalg.eig(Hm)
+        i = int(np.argmax(np.abs(theta)))                         # theta = 1 / (1 - gamma lambda) is largest for lambda closest to zero
+        x = sum(c * V[j] for j, c in enumerate(Y[:, i]))
+        x = x / np.trace(x)
+        for _ in range(polish):
+            x = self.resolvent(x, gamma)
+            x = x / np.trace(x)
+        x = 0.5 * (x + x.conj().T)
+        Lx = self.apply(x)
+        self.loss_rate = -float(np.real(np.vdot(x, Lx) / np.vdot(x, x)))       # zero without loss
+        self.stationary_residual = np.linalg.norm(Lx + self.loss_rate * x) / (self.scale() * np.linalg.norm(x))
+        if self.stationary_residual > STATIONARY_RESIDUAL_MAX:
+            raise SolverError("the stationary state did not converge: |L rho - lambda rho| / (|L| |rho|) = %.1e" % self.stationary_residual)
+        return x
+
+    # direct solutions, for dimensions d^2 up to a few thousand ------------------------------------------------------------------------
+    def matrix(self):
+        """the generator as a sparse d^2 x d^2 matrix acting on rho.ravel() (rows stacked): vec(A X B) = (A (x) B^T) vec(X)"""
+        Id = sp.identity(self.d, format="csr")
+        Hs = sp.csr_matrix(self.Heff)
+        G = -1j * (sp.kron(Hs, Id) - sp.kron(Id, Hs.conj()))
+        for As, w, Ms, _ in self.channels:
+            for A in As:
+                for wk, M in zip(w, Ms):
+                    Lk = sp.csr_matrix(np.sqrt(wk) * np.kron(A, M))
+                    G = G + sp.kron(Lk, Lk.conj())
+        return G.tocsc()
+
+    def stationary_direct(self, start, iterations=3):
+        """the (quasi-)stationary state by inverse iteration with the dense LU factorization of L itself"""
+        G = self.matrix().toarray()
+        lu = sla.lu_factor(G, check_finite=False)
+        x = np.asarray(start, complex).ravel()
+        for _ in range(iterations):
+            x = sla.lu_solve(lu, x, check_finite=False)
+            x = x / np.trace(x.reshape(self.d, self.d))
+        x = x.reshape(self.d, self.d)
+        x = 0.5 * (x + x.conj().T)
+        Lx = self.apply(x)
+        self.loss_rate = -float(np.real(np.vdot(x, Lx) / np.vdot(x, x)))
+        self.stationary_residual = np.linalg.norm(Lx + self.loss_rate * x) / (self.scale() * np.linalg.norm(x))
+        if self.stationary_residual > STATIONARY_RESIDUAL_MAX:
+            raise SolverError("the stationary state did not converge: |L rho - lambda rho| / (|L| |rho|) = %.1e" % self.stationary_residual)
+        return x
+
+    def slow_eigenvalues(self, count=8, sigma=0.0):
+        """the count eigenvalues of L closest to sigma, by shift-and-invert Arnoldi on the sparse generator. A sigma just right of zero,
+        of the order of the slowest rate sought, keeps the factorization away from the zero eigenvalue of the stationary state"""
+        vals = spla.eigs(self.matrix(), k=count, sigma=sigma, which="LM", return_eigenvectors=False)
+        return vals[np.argsort(np.abs(vals))]
+
+    def krylov(self, rho0, gamma, m=KRYLOV_DIM):
+        """the Arnoldi process on (1 - gamma L)^(-1) from rho0: returns (norm, basis, Hessenberg matrix)"""
+        beta = np.linalg.norm(rho0)
+        V = [np.asarray(rho0, complex) / beta]
+        Hm = np.zeros((m + 1, m), complex)
+        for j in range(m):
+            w = self.resolvent(V[j], gamma)
+            for _ in range(2):                                    # Gram-Schmidt, repeated once for orthogonality
+                for i in range(j + 1):
+                    c = np.vdot(V[i], w)
+                    Hm[i, j] += c
+                    w = w - c * V[i]
+            Hm[j + 1, j] = np.linalg.norm(w)
+            if Hm[j + 1, j] < 1e-14 * beta:
+                return beta, V, Hm[:j + 1, :j + 1]
+            V.append(w / Hm[j + 1, j])
+        return beta, V[:m], Hm[:m, :m]
+
+    def rates(self, rho0, gamma, m=KRYLOV_DIM):
+        """the eigenvalues of L closest to the shift, from the Ritz values of the Krylov space of (1 - gamma L)^(-1) built on rho0"""
+        _, _, Hm = self.krylov(rho0, gamma, m)
+        return (1 - 1 / np.linalg.eigvals(Hm)) / gamma
+
+    def evolve_many(self, rho0, times, per_decade=1, m=KRYLOV_DIM, tol=1e-6):
+        """rho(t) at times spanning several decades: one Krylov space for each group of times within a factor 10^(1/per_decade)"""
+        times = np.asarray(times, float)
+        out = [None] * len(times)
+        groups = {}
+        for i, t in enumerate(times):
+            groups.setdefault(int(np.floor(np.log10(t) * per_decade)), []).append(i)
+        for _, idx in sorted(groups.items()):
+            ts = times[idx]
+            for i, st in zip(idx, self.evolve(rho0, ts, gamma=0.25 * np.sqrt(ts.min() * ts.max()), m=m, tol=tol)):
+                out[i] = st
+        return out
+
+    def evolve(self, rho0, times, gamma=None, m=KRYLOV_DIM, tol=1e-6):
+        """[rho(t) for t in times] from rho0, all from one Krylov space with the shift gamma (default: a tenth of the largest time). The
+        populations from m vectors are compared with those from m - KRYLOV_CHECK, and the largest difference must stay below tol.
+
+        The space resolves the modes of L whose eigenvalues lambda keep |1 - gamma lambda| moderate. Coherences between motional levels
+        oscillate at multiples of the trap frequency omega_z and decay slowly; when gamma omega_z >> 1 they are not resolved. They do not enter the
+        populations, and so the mean occupation, beyond a relative 1e-5 in the tests of core/test_lindblad.py; quantities that depend on
+        those coherences must not be taken from this method"""
+        times = np.atleast_1d(np.asarray(times, float))
+        gamma = 0.1 * times.max() if gamma is None else gamma
+        beta, V, Hm = self.krylov(rho0, gamma, m)
+
+        def states(mm):
+            G = (np.eye(mm) - np.linalg.inv(Hm[:mm, :mm])) / gamma
+            out = []
+            for t in times:
+                c = beta * sla.expm(t * G)[:, 0]
+                out.append(sum(ci * V[i] for i, ci in enumerate(c)))
+            return out
+        full = states(len(V))
+        less = states(len(V) - KRYLOV_CHECK)
+        self.krylov_error = max(np.abs(np.diag(a) - np.diag(b)).max() / np.abs(np.trace(a)) for a, b in zip(full, less))
+        if self.krylov_error > tol:
+            raise SolverError("the Krylov space is too small: difference %.1e at gamma %.3g" % (self.krylov_error, gamma))
+        self.ritz = 1 - 1 / np.linalg.eigvals(Hm)                 # gamma times the eigenvalues of L closest to zero
+        self.ritz = self.ritz / gamma
+        return full

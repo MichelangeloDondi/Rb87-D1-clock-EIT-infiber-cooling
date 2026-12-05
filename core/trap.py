@@ -1,0 +1,93 @@
+"""The 1064 nm lattice in the hollow-core fiber and the 795 nm light in the same fiber.
+
+Each guided beam is in the LP01 mode, whose intensity is J0(u01 r / a)^2 inside the core of radius a and zero outside, with u01 the first zero
+of J0. The mode is labeled by its 1/e^2 intensity radius w; for this profile the radius does not depend on the wavelength. Two
+counter-propagating trap beams of power P each form a standing wave, whose intensity at an antinode is four times the peak intensity of one
+beam. The ground-state depth is U = alpha(5S1/2) I / (2 eps0 c) [R. Grimm, M. Weidemueller, and Y. B. Ovchinnikov, Adv. At. Mol. Opt. Phys.
+42, 95 (2000)]. Near an antinode the axial potential -U cos^2(k_t z) is harmonic with omega_z = k_t (2U/m)^(1/2).
+"""
+import numpy as np
+from scipy.optimize import brentq
+from scipy.special import j0, j1
+from . import constants as k
+
+U01 = 2.404825557695773            # first zero of J0
+MODE_RADIUS_UM = 19.0              # 1/e^2 intensity radius of the LP01 mode of the fiber
+TRAP_POWER_W = 0.5                 # power of each trap beam
+
+
+def core_radius_um(radius_um=MODE_RADIUS_UM):
+    """the core radius a of the LP01 mode whose intensity J0(u01 r / a)^2 falls to exp(-2) at r = radius_um"""
+    x = brentq(lambda x: j0(x) - np.exp(-1), 1.0, U01)
+    return U01 * radius_um / x
+
+
+def profile(r_um, radius_um=MODE_RADIUS_UM):
+    """intensity at the radius r over that on the axis"""
+    r = np.asarray(r_um, float)
+    a = core_radius_um(radius_um)
+    return np.where(r < a, j0(U01 * r / a) ** 2, 0.0)
+
+
+def peak_intensity(power_W, radius_um=MODE_RADIUS_UM):
+    """intensity on the axis (W/m^2) of one running beam of the given power: the mode carries pi a^2 J1(u01)^2 I_0"""
+    a = core_radius_um(radius_um) * 1e-6
+    return power_W / (np.pi * a ** 2 * j1(U01) ** 2)
+
+
+def depth_MHz(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):
+    """the ground-state depth U/h of the lattice at an antinode on the axis, MHz"""
+    I = 4 * peak_intensity(power_W, radius_um)
+    return k.ALPHA_5S_1064 * k.AU_POLARIZABILITY * I / (2 * k.EPS0 * k.C) / k.H / 1e6
+
+
+def depth_uK(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):
+    return depth_MHz(power_W, radius_um) * 1e3 / k.KHZ_PER_UK
+
+
+def axial_frequency_kHz(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):
+    """omega_z / 2 pi at the bottom of the lattice, kHz"""
+    kt = 2 * np.pi / (k.TRAP_WAVELENGTH_NM * 1e-9)
+    U = depth_MHz(power_W, radius_um) * 1e6 * k.H
+    return kt * np.sqrt(2 * U / k.MASS) / (2 * np.pi) / 1e3
+
+
+def recoil_kHz(wavelength_nm=k.D1["wavelength_nm"]):
+    """the recoil frequency hbar k^2 / (2 m) / 2 pi of one photon, kHz"""
+    return k.H / (2 * k.MASS * (wavelength_nm * 1e-9) ** 2) / 1e3
+
+
+def lamb_dicke(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM, wavelength_nm=k.D1["wavelength_nm"]):
+    """eta = k z0, z0 = (hbar / 2 m omega_z)^(1/2), for one photon along the axis"""
+    return np.sqrt(recoil_kHz(wavelength_nm) / axial_frequency_kHz(power_W, radius_um))
+
+
+def bound_levels(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):
+    """the number of harmonic levels whose energy hbar omega_z (n + 1/2) lies below the depth U"""
+    ratio = depth_MHz(power_W, radius_um) * 1e3 / axial_frequency_kHz(power_W, radius_um)
+    return int(np.floor(ratio - 0.5)) + 1
+
+
+def thermal_occupation(T_uK, power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):
+    """mean occupation 1 / (exp(hbar omega_z / k_B T) - 1) of the axial oscillator at the temperature T"""
+    x = axial_frequency_kHz(power_W, radius_um) / (k.KHZ_PER_UK * T_uK)
+    return 1.0 / np.expm1(x)
+
+
+def field_amplitude(power_W, radius_um=MODE_RADIUS_UM):
+    """the amplitude E0 (V/m) on the axis of a running beam of the given power, I = eps0 c E0^2 / 2"""
+    return np.sqrt(2 * peak_intensity(power_W, radius_um) / (k.EPS0 * k.C))
+
+
+def rabi_MHz(power_W, dipole_factor, radius_um=MODE_RADIUS_UM):
+    """Omega / 2 pi (MHz) on the axis of a D1 transition whose matrix element is dipole_factor <J||er||J'>"""
+    return abs(dipole_factor) * k.D1["dipole_Cm"] * field_amplitude(power_W, radius_um) / k.H / 1e6
+
+
+def power_W(rabi_MHz_value, dipole_factor, radius_um=MODE_RADIUS_UM):
+    """the power of a running beam that gives Omega / 2 pi = rabi_MHz_value on the axis: the inverse of rabi_MHz"""
+    return power_W_per_rabi2(dipole_factor, radius_um) * rabi_MHz_value ** 2
+
+
+def power_W_per_rabi2(dipole_factor, radius_um=MODE_RADIUS_UM):
+    return 1.0 / rabi_MHz(1.0, dipole_factor, radius_um) ** 2
