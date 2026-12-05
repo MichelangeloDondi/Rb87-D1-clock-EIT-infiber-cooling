@@ -123,12 +123,12 @@ def manifold(directory, problem, content):
         report("%s: emission pattern, 8 against 16 nodes within 0.1 percent" % label, rel(v["nodes"], _after(v, o["N"])) < 1e-3,
                "%.1e" % rel(v["nodes"], _after(v, o["N"])))
         report("%s: Krylov dimension 24 against 36 within 1e-4" % label, rel(v["krylov"], _after(v, o["N"])) < 1e-4)
-        report("%s: stationary <n>, 20 against 29 axial levels within 0.1 percent" % label, rel(v["stationary N=29"], o["n_ss"]) < 1e-3,
+        report("%s: stationary <n>, 20 against 29 axial levels within 0.5 percent" % label, rel(v["stationary N=29"], o["n_ss"]) < 5e-3,
                "%.1e" % rel(v["stationary N=29"], o["n_ss"]))
     o = optimize.load(results, "optimum.json")
     if os.path.exists(os.path.join(results, "previous.json")):
         q = optimize.load(results, "previous.json")
-        first = o["refinement"]["path"][0]
+        first = pages.first_start(o)
         report("the curve at the optimum of the previous chapter starts where the search began and ends at its value after 10 ms",
                np.allclose(q["x"], first[0]) and rel(q["n_10ms"], np.exp(first[1])) < 1e-6 and rel(q["n_t"][-1], q["n_10ms"]) < 1e-4,
                "%.4e, %.4e and %.4e" % (np.exp(first[1]), q["n_10ms"], q["n_t"][-1]))

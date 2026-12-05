@@ -41,8 +41,15 @@ def bound(x):
 
 
 def factor(x):
-    """a ratio quoted as a factor: two significant digits below 100, an integer above"""
+    """a ratio quoted as a factor: three significant digits between 1 and 2, two otherwise below 100, an integer above"""
+    if 1 <= x < 2:
+        return "%.2f" % x
     return "%.0f" % x if x >= 99.5 else "%.*f" % (max(0, 1 - int(np.floor(np.log10(abs(x))))), x)
+
+
+def _fraction(x):
+    """a population: two decimals above 0.01, and in scientific notation below"""
+    return "%.2f" % x if x >= 0.01 else sci(x, 1)
 
 
 def up(x, decimals=1):
@@ -62,7 +69,7 @@ def optimum_table(opt):
     rows = ["| setting | value |", "|---|---|", start_row(opt),
             "| detuning of the control Δ/2π | %.1f MHz |" % s["Delta_MHz"]]
     if "delta_eff_kHz" in s:
-        rows.append("| two-photon detuning δ/2π: of the tones, between the light-shifted clock states | %s kHz, %s kHz |"
+        rows.append("| two-photon detuning of the tones δ/2π, and between the light-shifted clock states δ_eff/2π | %s kHz, %s kHz |"
                     % (signed(s["delta_kHz"], 1), signed(s["delta_eff_kHz"], 1)))
     else:
         rows.append("| two-photon detuning δ/2π | %s kHz |" % signed(s["delta_kHz"], 1))
@@ -98,7 +105,7 @@ def starts_table(optima):
     rows.append("| initial ⟨n⟩ | %s |" % col(lambda o: "%.3f" % o["start"]["nbar"]))
     rows.append("| Δ/2π (MHz) | %s |" % col(lambda o: "%.1f" % o["settings"]["Delta_MHz"]))
     key = "delta_eff_kHz" if "delta_eff_kHz" in optima[order[0]]["settings"] else "delta_kHz"
-    rows.append("| δ/2π (kHz)%s | %s |" % (" between the light-shifted clock states" if key == "delta_eff_kHz" else "",
+    rows.append("| %s/2π (kHz) | %s |" % ("δ_eff" if key == "delta_eff_kHz" else "δ",
                                            col(lambda o: signed(o["settings"][key], 1))))
     rows.append("| Ω_c/2π (MHz) | %s |" % col(lambda o: "%.2f" % o["settings"]["Omega_c_MHz"]))
     rows.append("| probe ratio r | %s |" % col(lambda o: "%.4f" % o["settings"]["ratio"]))
@@ -201,8 +208,11 @@ def sync_all(directory, content):
     repository, which collects the optimum of every chapter, is rewritten with it"""
     for name, (blocks, values) in content.items():
         sync(os.path.join(directory, name), blocks, values)
+    from . import figures
     root = os.path.dirname(os.path.abspath(directory))
     sync(os.path.join(root, "README.md"), *headline_content(root))
+    figures.headline_figure(root)
+    figures.setup_figure(root)
 
 
 def headline_content(root):
@@ -219,12 +229,50 @@ def headline_content(root):
         o = O.load(results, "optimum.json")
         with open(os.path.join(root, chapter, "README.md"), encoding="utf-8") as f:
             number, title = f.readline().lstrip("# ").strip().split(". ", 1)
-        path = o["refinement"].get("path")
-        before = sci(np.exp(path[0][1])) if path else "—"
+        before = sci(np.exp(first_start(o)[1])) if "path" in o["refinement"] else "—"
         P0 = o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0]
         rows.append("| [%s. %s](%s/README.md) | %s | %s | %.4f | %.1f | %.4f |" % (number, title, chapter, before, sci(o["n_10ms"]), P0,
                                                                               o["settings"]["Delta_MHz"], o["settings"]["ratio"]))
-    return {"headline": "\n".join(rows)}, {}
+    blocks = {"headline": "\n".join(rows)}
+    values, blocks["approximations"] = _setup_content(root)
+    return blocks, values
+
+
+def _setup_content(root):
+    """the numbers of the experiment behind the simulation and the table of the approximations for the three starts (core.trap, core.motion,
+    config.py, and the results of the last chapter of the axis)"""
+    import config
+    from . import trap, motion, parameters as par, optimize as O, constants as k
+    ld = trap.loading()
+    starts = [("colder", par.STARTS["colder"]), ("default", par.STARTS["default"]), ("hotter", par.STARTS["hotter"])]
+    eta = trap.lamb_dicke()
+    site = motion.LATTICE
+    lattice_n = lambda T: float(motion.thermal(site, site.bound, T) @ np.arange(site.bound))
+    top = site.E[site.bound - 1] * 1e3                                    # kHz, the highest bound level
+    wr = trap.radial_frequency_kHz()
+    values = dict(power="%g" % (1e3 * config.TRAP_POWER_W), aom="%g" % config.CONVEYOR_AOM_MHZ, T_mol="%g" % config.MOLASSES_TEMPERATURE_UK,
+                  height="%g" % config.LOADING_HEIGHT_MM, w0="%g" % config.MODE_RADIUS_UM, zR="%.2f" % ld["zR_mm"], w_load="%.0f" % ld["w_um"],
+                  compression="%.1f" % ld["compression"], depth_load="%.0f" % ld["depth_uK"], T_ax="%.0f" % ld["T_axial_uK"],
+                  T_rad="%.0f" % ld["T_radial_uK"], omega_z="%.1f" % trap.axial_frequency_kHz(), omega_r="%.2f" % wr, eta="%.3f" % eta,
+                  nbar_z="%.1f" % lattice_n(par.STARTS["default"][1]), nbar_r="%.0f" % (k.KHZ_PER_UK * par.STARTS["default"][0] / wr))
+    last = max([d for d in os.listdir(root) if d[:2].isdigit() and os.path.exists(os.path.join(root, d, "results", "optimum.json"))])
+    lost = {st: O.load(os.path.join(root, last, "results"), O.filename("optimum", st))["lost_10ms"] for st, _ in starts}
+    col = lambda f: " | ".join(f(st, T) for st, T in starts)
+    lost_text = lambda x: sci(x, 1) if x > 1e-9 else "< 10⁻⁹"
+    rows = ["| approximation | where it holds | " + " | ".join("%s, %g/%g µK" % (st, T[0], T[1]) for st, T in starts) + " |",
+            "|---|---|---|---|---|",
+            "| harmonic axial motion, %d levels below the depth | chapter 1; the %d bound states of the site from chapter 2 | %s |"
+            % (trap.bound_levels(), site.bound, col(lambda st, T: "⟨n⟩ = %.3f, in the site %.3f" % (trap.thermal_occupation(T[1]), lattice_n(T[1])))),
+            "| Lamb–Dicke expansion, (2η)²(2⟨n⟩ + 1) ≪ 1 | the closed forms of chapter 0; the master equation from chapter 1 does not expand | %s |"
+            % col(lambda st, T: "%.2f" % ((2 * eta) ** 2 * (2 * lattice_n(T[1]) + 1))),
+            "| only the bound levels: the start restricted to them, an atom recoiled above them lost | every chapter | %s |"
+            % col(lambda st, T: "highest bound level populated at %s of the lowest; lost in 10 ms: %s" % (sci(np.exp(-top / (k.KHZ_PER_UK * T[1])), 0),
+                                                                                       lost_text(lost[st]))),
+            "| atoms on the fiber axis, at the bottom of a site | chapters 1 to 7; distributed from chapter 8 | %s |"
+            % col(lambda st, T: "radial rms size %.1f µm" % trap.radial_spread(T[0])),
+            "| radial motion not cooled | every chapter; radial cooling with the LP11 and LP21 modes is studied separately | %s |"
+            % col(lambda st, T: "about %.0f radial quanta" % (k.KHZ_PER_UK * T[0] / wr))]
+    return values, "\n".join(rows) + "\n\n*Table. The approximations of the model and their weight for each start. The losses are those of the optimum of chapter %d.*" % int(last[:2])
 
 
 def check_all(directory, content):
@@ -253,6 +301,12 @@ def check(path, blocks, values):
     return problems
 
 
+def first_start(opt):
+    """(coordinates, log <n> after 10 ms) where the first search for an optimum began: for the chapters after chapter 1, the optimum of the
+    previous chapter in the coordinates of this one"""
+    return opt["refinement"].get("first_start", opt["refinement"]["path"][0])
+
+
 def _scan(opt, key, value):
     """<n> after 10 ms at the point of a tolerance scan of the optimum whose value is the given one"""
     return next(e["n_10ms"] for e in opt[key] if abs(e["value"] - value) < 1e-6)
@@ -267,8 +321,7 @@ def chapter_content(problem, results, previous, chapter):
     s = o["settings"]
     readme = dict(
         nstart="%.3f" % o["nbar_start"], n10=sci(o["n_10ms"]), nss=sci(o["n_ss"]), n10_prev=sci(prev["n_10ms"]),
-        n10_previous_config=sci(np.exp(o["refinement"]["path"][0][1])),
-        gain=factor(np.exp(o["refinement"]["path"][0][1]) / o["n_10ms"]),
+        n10_previous_config=sci(np.exp(first_start(o)[1])), gain=factor(np.exp(first_start(o)[1]) / o["n_10ms"]),
         factor=factor(o["n_10ms"] / prev["n_10ms"]), Delta="%.1f" % s["Delta_MHz"], Delta_prev="%.1f" % prev["settings"]["Delta_MHz"],
         ratio="%.4f" % s["ratio"], ratio_prev="%.4f" % prev["settings"]["ratio"], delta=signed(s["delta_kHz"], 1),
         Omega_c="%.2f" % s["Omega_c_MHz"], width="%.2f" % s["narrow_width_kHz"], P0="%.4f" % o["P0_10ms"])
@@ -277,12 +330,12 @@ def chapter_content(problem, results, previous, chapter):
     # the tolerances: <n> after 10 ms at a common change of both powers by 1.6 percent, and its largest rise over the scan of the two-photon
     # detuning, at this optimum and at that of the previous chapter when it has the same scans
     tol = lambda q: 100 * (0.5 * (_scan(q, "scan_power", -1.6) + _scan(q, "scan_power", 1.6)) / q["n_10ms"] - 1)
-    readme.update(power_tol="%.0f" % tol(o), delta_flat=up(100 * (max(e["n_10ms"] for e in o["scan_delta"]) / o["n_10ms"] - 1), 0))
+    readme.update(power_tol="%.1f" % tol(o), delta_flat=up(100 * (max(e["n_10ms"] for e in o["scan_delta"]) / o["n_10ms"] - 1), 0))
     # the limit (Gamma / 4 Delta)^2 of the narrow resonance, and how far the stationary state and <n> after 10 ms lie above it
     floor = (o["Gamma_MHz"] / (4 * s["Delta_MHz"])) ** 2
     readme.update(floor=sci(floor, 1), above_floor=factor(o["n_ss"] / floor), close="%.0f" % (100 * (o["n_10ms"] / o["n_ss"] - 1)))
     if "path" in prev["refinement"]:
-        readme["power_tol_prev"] = "%.0f" % tol(prev)
+        readme["power_tol_prev"] = "%.1f" % tol(prev)
     for st in ("colder", "hotter"):
         if st in optima:
             readme["n10_" + st] = sci(optima[st]["n_10ms"])
@@ -329,7 +382,13 @@ def manifold_content(problem, results, previous, chapter):
     dominant = max(rates[d1.G1], key=rates[d1.G1].get)
     readme.update(shift_g1=signed(s["shift_g1_kHz"], 1), shift_g2=signed(s["shift_g2_kHz"], 1),
                   rate_g1=sci(sum(rates[d1.G1].values()), 1), dominant=dominant, rate_dominant=sci(rates[d1.G1][dominant], 1),
-                  outside=sci(max(1 - sum(inside[:2]) - inside[2], 1e-30), 1), secular="%.0f" % secular)
+                  outside=_fraction(max(1 - sum(inside[:2]) - inside[2], 1e-30)), secular="%.0f" % secular)
+    # the two most populated ground sublevels outside the clock pair after 10 ms
+    from . import structure
+    others = [g for g in structure.STATES if g not in problem.model.block["ground"]]      # the order of the blocks of core.d1.Model.build
+    pops = sorted(((o["internal_10ms"][1 + i][0], g) for i, g in enumerate(others)), reverse=True)
+    ket = lambda g: "|%d,%s⟩" % (g[0], ("%+d" % g[1]).replace("-", "−") if g[1] else "0")
+    readme.update(outside_1=ket(pops[0][1]), outside_1_pop=_fraction(pops[0][0]), outside_2=ket(pops[1][1]), outside_2_pop=_fraction(pops[1][0]))
     blocks["processes"] = "\n".join(rows)
     vvalues.update(secular=readme["secular"])
     return blocks, readme, vblocks, vvalues

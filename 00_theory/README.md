@@ -2,6 +2,10 @@
 
 This chapter derives the theory of cooling by electromagnetically induced transparency (EIT) that the remaining chapters test, extend and apply. The derivation uses the dressed states of the Λ system throughout: the dark state, which does not absorb light, and the narrow and broad dressed states, which shape the excitation spectrum of the atom. Its results are closed forms for the cooling and heating rates, the cooling condition and the lowest attainable occupation. Each closed form is implemented once, in [`core/dressed.py`](../core/dressed.py), and each is checked against an exact numerical computation in the [validation](VALIDATION.md).
 
+![Excitation spectrum of the probe](images/fig0_1_excitation_spectrum.png)
+
+*Figure 0.1. The excitation rate of an atom in |g₁⟩ by a weak probe, Eq. (0.10), in units of S₀ = Ω_p²/Γ, the excitation rate on resonance without the control, at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and with Ω_c at the cooling condition, Eq. (0.19). (a) The broad and the narrow resonance. (b) The region of the motional sidebands: the spectrum vanishes on the carrier, δ = 0, and the narrow resonance lies on the red sideband, δ = +ω_z, where the absorption removes one motional quantum and the cooling samples it (▼); the heating samples it on the blue sideband, δ = −ω_z (▲). Circles are the eigenvalues of the non-Hermitian Hamiltonian of the Λ system.*
+
 **Result.** For an atom in the dark state of the Λ system, the cooling and heating rates are the excitation spectrum of the atom, scaled by the square of the effective Lamb–Dicke parameter and sampled at the red and blue motional sidebands, Eq. (0.16). The spectrum vanishes at two-photon resonance by destructive interference between the two dressed states, Eq. (0.11), and it peaks at the narrow dressed state, whose width is reduced below Γ by the ratio of its light shift to the detuning. Placing the narrow state on the red sideband, Eq. (0.19), suppresses the heating relative to the cooling by (Γ/4Δ)², which is the stationary occupation, Eq. (0.20). An atom excited on the red sideband returns to the dark state at a rate set by the width of the narrow state, Γω_z/(Δ + 2ω_z) at this condition, and this rate bounds the cooling rate, Eq. (0.22): a larger detuning lowers the stationary occupation but slows the cooling.
 
 ## 0.1 Motivation
@@ -65,11 +69,11 @@ and the broad state |−⟩, mostly excited, lies δ₊ below |e⟩. When the sp
 \gamma_+ = \Gamma\sin^2\theta = \frac{\Gamma}{2}\left(1 - \frac{\Delta}{\sqrt{\Delta^2 + \Omega^2}}\right) \simeq \Gamma\frac{\delta_+}{\Delta}, \qquad \gamma_- = \Gamma\cos^2\theta. \qquad (0.8)
 ```
 
-The narrow state is narrower than the bare transition by the ratio of its light shift to the detuning (Fig. 0.1). It is this narrow resonance, displaced from the dark state by an amount that the control sets, that EIT cooling places on a motional sideband.
+The narrow state is narrower than the bare transition by the ratio of its light shift to the detuning (Fig. 0.2). It is this narrow resonance, displaced from the dark state by an amount that the control sets, that EIT cooling places on a motional sideband.
 
-![Light shift and widths of the dressed states](images/fig0_1_dressed_states.png)
+![Light shift and widths of the dressed states](images/fig0_2_dressed_states.png)
 
-*Figure 0.1. The dressed states against the Rabi frequency, at Δ/2π = <!--v:Delta-->250<!--/v--> MHz. (a) The light shift δ₊ of the narrow state, Eq. (0.7), and its limit Ω²/4Δ. (b) The widths of the narrow and broad states, Eq. (0.8). Circles are the eigenvalues of the non-Hermitian Hamiltonian of |B⟩ and |e⟩; the horizontal line marks ω_z and the vertical line the cooling condition, Eq. (0.19).*
+*Figure 0.2. The dressed states against the Rabi frequency, at Δ/2π = <!--v:Delta-->250<!--/v--> MHz. (a) The light shift δ₊ of the narrow state, Eq. (0.7), and its limit Ω²/4Δ. (b) The widths of the narrow and broad states, Eq. (0.8). Circles are the eigenvalues of the non-Hermitian Hamiltonian of |B⟩ and |e⟩; the horizontal line marks ω_z and the vertical line the cooling condition, Eq. (0.19).*
 
 ## 0.4 The excitation spectrum
 
@@ -91,11 +95,7 @@ At two-photon resonance the two dressed-state amplitudes of Eq. (0.9) cancel exa
 \frac{\sin^2\theta}{-\delta_+} + \frac{\cos^2\theta}{\Delta + \delta_+} = 0, \qquad (0.11)
 ```
 
-because sin²θ = δ₊/(Δ + 2δ₊) and cos²θ = (Δ + δ₊)/(Δ + 2δ₊). The spectrum therefore has a zero at δ = 0, the dark resonance, a narrow peak of width γ₊ at δ = δ₊, and a broad peak of width γ₋ near δ = −Δ (Fig. 0.2). The asymmetric shape of the zero and the narrow peak is a Fano profile [7, 8].
-
-![Excitation spectrum of the probe](images/fig0_2_excitation_spectrum.png)
-
-*Figure 0.2. The excitation rate of an atom in |g₁⟩ by a weak probe, Eq. (0.10), in units of S₀ = Ω_p²/Γ, the excitation rate on resonance without the control, at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and with Ω_c at the cooling condition, Eq. (0.19). (a) The broad and the narrow resonance. (b) The region of the motional sidebands: the spectrum vanishes on the carrier, δ = 0, and the narrow resonance lies on the red sideband, δ = +ω_z, where the absorption removes one motional quantum and the cooling samples it (▼); the heating samples it on the blue sideband, δ = −ω_z (▲). Circles are the eigenvalues of the non-Hermitian Hamiltonian of the Λ system.*
+because sin²θ = δ₊/(Δ + 2δ₊) and cos²θ = (Δ + δ₊)/(Δ + 2δ₊). The spectrum therefore has a zero at δ = 0, the dark resonance, a narrow peak of width γ₊ at δ = δ₊, and a broad peak of width γ₋ near δ = −Δ (Fig. 0.1). The asymmetric shape of the zero and the narrow peak is a Fano profile [7, 8].
 
 ## 0.5 Coupling to the motion
 

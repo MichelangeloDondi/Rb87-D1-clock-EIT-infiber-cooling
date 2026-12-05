@@ -55,7 +55,7 @@ def dressed_figure(t):
                Line2D([], [], color=GUIDE, lw=0.8, ls=style.DASHED), Line2D([], [], color=GUIDE, lw=0.8)]
     fig.legend(handles, ["narrow state", "broad state", "Ω²/4Δ", "diagonalization", "ω$_z$/2π", "cooling condition"], loc="upper center",
                ncol=6, bbox_to_anchor=(0.5, 1.0), handlelength=2.0, columnspacing=1.0)
-    figures.save(fig, IMAGES, "fig0_1_dressed_states", SOURCE)
+    figures.save(fig, IMAGES, "fig0_2_dressed_states", SOURCE)
 
 
 def fano_figure(t):
@@ -87,7 +87,7 @@ def fano_figure(t):
                Line2D([], [], marker="v", ms=5, color=CF, ls="none"), Line2D([], [], marker="^", ms=5, color=CF, ls="none")]
     fig.legend(handles, ["Eq. (0.10)", "diagonalization", "carrier", "sidebands, δ = ±ω$_z$", "cooling", "heating"],
                loc="upper center", ncol=6, bbox_to_anchor=(0.5, 1.0), handlelength=2.0, columnspacing=1.0)
-    figures.save(fig, IMAGES, "fig0_2_excitation_spectrum", SOURCE)
+    figures.save(fig, IMAGES, "fig0_1_excitation_spectrum", SOURCE)
 
 
 def rates_figure(t):
