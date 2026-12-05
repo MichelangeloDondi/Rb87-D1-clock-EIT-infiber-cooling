@@ -254,7 +254,7 @@ def _label(dr, i):
 
 
 def _row(dr, i):
-    """the table row of arrow i: label, tone, transition, Omega/2pi (MHz), Delta/2pi (MHz) as X(+S+Z=Y)"""
+    """the table row of arrow i: label, tone, transition, Omega/2pi (MHz), D/2pi (MHz) as X(+S+Z=Y)"""
     a = dr.arrows[i]
     return [_label(dr, i), dr.tones[a.tone].name, _transition(a), "%.2f" % a.rabi, _decomposition(a)]
 
@@ -272,9 +272,9 @@ def _notes(dr):
         if kind == "two":
             out.append("δ/2π = %s kHz is the detuning of %s minus that of %s." % (_signed(delta * 1e3, 2), _label(dr, idx[0]),
                                                                                      _label(dr, idx[1])))
-    out.append("Ω/2π and Δ/2π in MHz. Δ/2π is given as X(+S+Z=Y): the detuning X from the shifted transition, its Stark shift S and "
-               "Zeeman shift Z, and the detuning Y from the unshifted transition. Each label gives the letter of the arrow and the "
-               "excited hyperfine level F′ that it addresses.")
+    out.append("Ω/2π and D/2π in MHz. The detuning D/2π of each tone is given as X(+S+Z=Y): the detuning X from the transition in the "
+               "field and the trap light, the Stark shift S and the Zeeman shift Z of the transition, and the detuning Y from the transition "
+               "without them. Each label gives the letter of the arrow and the excited hyperfine level F′ that it addresses.")
     return out
 
 
@@ -472,7 +472,7 @@ def table(fig, dr, rect, blocks=1):
     ax.set_gid("decoration")
     ax.axis("off")
     order = sorted(range(len(dr.arrows)), key=lambda i: (len(dr.tags[i]), dr.tags[i], dr.arrows[i].e.F))
-    header = ["", "tone", "transition", "Ω/2π", "Δ/2π"]
+    header = ["", "tone", "transition", "Ω/2π", "D/2π"]
     kw = dict(fontsize=style.TEXT_MIN_PT, transform=ax.transAxes, va="top")
     cells, heads, outside = {}, [], {}
     for b in range(blocks):

@@ -80,7 +80,7 @@ def scheme(model, s, images, sources, name="fig1_scheme"):
     fig = style.plt.figure(figsize=(style.WIDTH_CM["one"] * style.CM, 13.0 * style.CM))
     ax = fig.add_axes([0.02, 0.27, 0.96, 0.43])
     dr = LS.draw(ax, lv, tones, 0.0, 0.0)
-    dr.sidebands = False                                 # the two tones are independent; the modulators enter in chapter 3
+    dr.sidebands = False                                 # the two tones are independent; the modulators enter in chapter 4
     LS.table(fig, dr, [0.0, 0.0, 1.0, 0.17])
     LS.legend(fig, dr, ncol=2)
     save(fig, images, name, sources, scheme_drawing=dr)
@@ -98,7 +98,7 @@ def manifold_scheme(problem, s, images, sources, name="fig1_scheme"):
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 21.0 * style.CM))
     ax = fig.add_axes([0.08, 0.36, 0.9, 0.4])
     dr = LS.draw(ax, lv, tones, S.B_G, S.U_MHz)
-    dr.sidebands = getattr(problem, "sidebands", False)  # the tones are sidebands of the modulator only from chapter 3 on
+    dr.sidebands = getattr(problem, "sidebands", False)  # the tones are sidebands of the modulator only from chapter 4 on
     LS.table(fig, dr, [0.0, 0.0, 1.0, 0.3])
     LS.legend(fig, dr, ncol=3)
     save(fig, images, name, sources, scheme_drawing=dr)

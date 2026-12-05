@@ -80,9 +80,7 @@ def page_content():
     p1 = O.load(PREVIOUS, "optimum.json")
     r_tol, sigma = T.radial_tolerance(PROBLEM.settings(np.array(o["refinement"]["x"]))), trap.radial_spread(par.STARTS["default"][0])
     readme.update(U="%.2f" % trap.depth_MHz(), probe_gain="%.1f" % ((o["settings"]["Omega_p_MHz"] / p1["settings"]["Omega_p_MHz"]) ** 2),
-                  power_tol="%.0f" % (100 * (0.5 * (scan(o, "scan_power", -1.6) + scan(o, "scan_power", 1.6)) / o["n_10ms"] - 1)),
                   power_rise_prev="%.0f" % (0.5 * (scan(p1, "scan_power", -1.6) + scan(p1, "scan_power", 1.6)) / p1["n_10ms"]),
-                  delta_flat=pages.up(100 * (max(e["n_10ms"] for e in o["scan_delta"]) / o["n_10ms"] - 1), 0),
                   r_tol="%.1f" % r_tol, r_tol_prev="%.1f" % T.radial_tolerance(O.settings_of(p1["refinement"])),
                   inside="%.0f" % (100 * (1 - np.exp(-r_tol ** 2 / (2 * sigma ** 2)))))
     Er = trap.recoil_kHz(config.TRAP_WAVELENGTH_NM)

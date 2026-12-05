@@ -112,6 +112,7 @@ def starts_table(optima):
         rows.append("| f_A (MHz), R | %s |" % col(lambda o: "%s, %.4f" % (signed(o["settings"]["aom_MHz"], 1), o["settings"]["R"])))
     rows.append("| ⟨n⟩ after 10 ms | %s |" % col(lambda o: sci(o["n_10ms"])))
     rows.append("| stationary ⟨n⟩ | %s |" % col(lambda o: sci(o["n_ss"])))
+    rows.append("| fraction lost in 10 ms | %s |" % col(lambda o: sci(o["lost_10ms"], 1) if o["lost_10ms"] > 1e-9 else "< 10⁻⁹"))
     return "\n".join(rows)
 
 
@@ -252,6 +253,11 @@ def check(path, blocks, values):
     return problems
 
 
+def _scan(opt, key, value):
+    """<n> after 10 ms at the point of a tolerance scan of the optimum whose value is the given one"""
+    return next(e["n_10ms"] for e in opt[key] if abs(e["value"] - value) < 1e-6)
+
+
 def chapter_content(problem, results, previous, chapter):
     """the generated tables and the quoted numbers that every chapter after chapter 1 shares (core.manifold): (README blocks, README values,
     VALIDATION blocks, VALIDATION values). previous is the results folder of the previous chapter"""
@@ -268,6 +274,15 @@ def chapter_content(problem, results, previous, chapter):
         Omega_c="%.2f" % s["Omega_c_MHz"], width="%.2f" % s["narrow_width_kHz"], P0="%.4f" % o["P0_10ms"])
     if "delta_eff_kHz" in s:
         readme["delta_eff"] = signed(s["delta_eff_kHz"], 1)
+    # the tolerances: <n> after 10 ms at a common change of both powers by 1.6 percent, and its largest rise over the scan of the two-photon
+    # detuning, at this optimum and at that of the previous chapter when it has the same scans
+    tol = lambda q: 100 * (0.5 * (_scan(q, "scan_power", -1.6) + _scan(q, "scan_power", 1.6)) / q["n_10ms"] - 1)
+    readme.update(power_tol="%.0f" % tol(o), delta_flat=up(100 * (max(e["n_10ms"] for e in o["scan_delta"]) / o["n_10ms"] - 1), 0))
+    # the limit (Gamma / 4 Delta)^2 of the narrow resonance, and how far the stationary state and <n> after 10 ms lie above it
+    floor = (o["Gamma_MHz"] / (4 * s["Delta_MHz"])) ** 2
+    readme.update(floor=sci(floor, 1), above_floor=factor(o["n_ss"] / floor), close="%.0f" % (100 * (o["n_10ms"] / o["n_ss"] - 1)))
+    if "path" in prev["refinement"]:
+        readme["power_tol_prev"] = "%.0f" % tol(prev)
     for st in ("colder", "hotter"):
         if st in optima:
             readme["n10_" + st] = sci(optima[st]["n_10ms"])

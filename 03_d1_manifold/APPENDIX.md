@@ -1,0 +1,65 @@
+# Appendix to chapter 3: the model of the D1 manifold
+
+## A. The sublevels and the couplings
+
+The ground level 5S₁/₂ has the eight sublevels |F, m_F⟩ with F = 1, 2, and the excited level 5P₁/₂ the eight sublevels |F′, m_F′⟩ with F′ = 1, 2. Their energies E_g and E_e and the dipole matrix elements
+
+```math
+A_q[e, g] = \frac{\langle e|d_q|g\rangle}{\langle J\|er\|J'\rangle} \qquad (A1)
+```
+
+follow from the diagonalization of the hyperfine, Zeeman and Stark terms in the basis |m_J⟩|m_I⟩ ([`core/structure.py`](../core/structure.py)); in this chapter the field and the lattice light are absent, so that the sublevels of each hyperfine level are degenerate. The decay rate from e to g is Γ Σ_q |A_q[e, g]|², and these rates sum to Γ over g.
+
+A tone of frequency f, measured from the D1 line between the hyperfine centers of gravity, with polarization q (+1 for σ⁺, −1 for σ⁻), direction s = ±1 along the axis and reduced Rabi frequency Ω₀ = ⟨J‖er‖J′⟩E₀/ħ drives every transition g → e with A_q[e, g] ≠ 0, with the Rabi frequency and the detuning, both angular frequencies,
+
+```math
+\Omega_{ge} = \Omega_0 A_q[e, g], \qquad D_{ge} = 2\pi f - \frac{E_e - E_g}{\hbar}, \qquad (A2)
+```
+
+and imparts the recoil exp[isη(a + a†)] on absorption.
+
+## B. The coherent block
+
+The probe on |1,−1⟩ → |2′,0⟩ and the control on |2,+1⟩ → |2′,0⟩ form the Λ system of chapters 0 to 2. These two couplings enter the Hamiltonian, in the frame rotating with the two tones, exactly as in Eq. (0.1), with the recoil of the absorbed photon. The three states form the coherent block: its density matrix, including all motional coherences, is evolved by the master equation.
+
+## C. The adiabatic elimination of the other couplings
+
+Every other coupling of a tone to a transition is detuned from resonance, or drives a sublevel that is only transiently populated. Each is eliminated adiabatically as a driven two-level transition from g to e in the steady state [1]. It shifts the energy of g by
+
+```math
+\delta E_g = \frac{\hbar\Omega_{ge}^2 D_{ge}}{\Gamma^2 + 2\Omega_{ge}^2 + 4D_{ge}^2} \qquad (A3)
+```
+
+and excites it at the rate
+
+```math
+\kappa_{ge} = \frac{\Gamma\Omega_{ge}^2}{\Gamma^2 + 2\Omega_{ge}^2 + 4D_{ge}^2}, \qquad (A4)
+```
+
+after which e decays to each ground sublevel g′ with the branching ratio |A_{q′}[e, g′]|², through a photon of polarization q′. The emitted photon imparts the recoil exp[−iηu(a + a†)], with the projection u of its direction on the axis distributed as 3(1 + u²)/8 for σ photons and 3(1 − u²)/4 for π photons. Each eliminated process is a jump of the master equation from g to g′ with the rate κ_ge|A_{q′}[e, g′]|² and the recoil exp[i(s − u)η(a + a†)]; the shifts of |1,−1⟩ and |2,+1⟩ enter the Hamiltonian of the coherent block, and the rates enter its decay operator.
+
+The eliminated couplings also shift the excited sublevel |2′,0⟩ of the coherent block, through the tones that couple it to the other ground sublevels, each by −ħΩ_ge²/4D_ge for a large detuning. At the optimum the largest of these shifts comes from the <!--v:e_dominant-->control<!--/v-->, and their sum, h × <!--v:e_shift-->+1.4<!--/v--> kHz, changes Δ by the opposite amount and so moves the narrow resonance, through dδ₊/dΔ = [Δ/(Δ² + Ω²)^{1/2} − 1]/2, by <!--v:e_narrow-->5.6<!--/v--> Hz, far below its width γ₊/2π = <!--v:width-->22.63<!--/v--> kHz; it is neglected.
+
+The shifts of Eq. (A3) move the two clock states by different amounts and change the two-photon detuning between them to
+
+```math
+\delta_\mathrm{eff} = \delta + \frac{\delta E_{|1,-1\rangle} - \delta E_{|2,+1\rangle}}{\hbar}, \qquad (A5)
+```
+
+The narrow resonance lies on the red sideband of the carrier when δ₊ − δ_eff = ω_z, so that the settings are expressed through δ_eff rather than δ.
+
+## D. The block-diagonal density matrix
+
+Two tones that couple two ground sublevels through a common excited sublevel form a two-photon resonance between them unless their frequency difference departs from the splitting of the two sublevels by much more than the Raman coupling of the pair and the optical pumping rates of the two sublevels. Every pair of tones other than the probe–control pair is held away from such a resonance, so that the processes they drive add incoherently, and the probe–control pair forms the coherent block. Under this condition no term of the master equation creates coherences between the coherent block and any other ground sublevel, or between two other ground sublevels: the Hamiltonian is block diagonal, and every jump carries the population of one sublevel into one sublevel. A spontaneous photon of given polarization can also leave a coherence between two ground sublevels of different hyperfine levels; that coherence rotates at the hyperfine frequency, 6.8 GHz, and is dropped (the secular approximation). The density matrix stays block diagonal, with one block for the three states of the Λ system and one for each of the six other ground sublevels, each carrying its full motional density matrix. [`core/lindblad.py`](../core/lindblad.py) evolves only these blocks (`BlockLindblad`), at a cost close to that of chapter 1.
+
+The condition is checked for every evaluation: [`core/d1.py`](../core/d1.py) refuses settings at which any pair of tones other than the probe–control pair comes within 5 MHz of a two-photon resonance; at the optimum the smallest such detuning is reported in the validation. Without this check, the two repumpers tuned to their transitions to F′ = 1 form such a resonance between F = 1 and F = 2, and atoms would be pumped into a dark superposition that the incoherent treatment cannot describe.
+
+At zero field, the probe and the control also form a second Λ system, |1,0⟩ → |2′,1⟩ ← |2,+2⟩, and both Λ systems interfere through |1′,0⟩ and |1′,1⟩. The probe and the control are two-photon resonant on these paths as well, at the same δ; this chapter treats them incoherently, by construction: chapter 5 detunes the second Λ system with the magnetic field, chapter 6 adds its dark resonance, and chapter 7 the interference through F′ = 1. The [validation](VALIDATION.md) quantifies the interference through |1′,0⟩ at the optimum.
+
+## E. The search for the optimum
+
+The eight settings are searched in the coordinates log₁₀Δ, log₁₀r, ε, δ_eff, and the detuning and log₁₀ of the Rabi frequency of each repumper, where ε is the offset of the narrow resonance from the red sideband, δ₊ = ω_z + δ_eff + ε. At each iteration, the parallel pattern search of [`core/manifold.py`](../core/manifold.py) evaluates ⟨n⟩ after 10 ms at the sixteen points x ± h_i e_i, moves to the best of them if it lowers log⟨n⟩ by more than 10⁻⁴, and otherwise halves every step h_i, until each step is below its tolerance. The search for the default start begins at the optimum of chapter 2, with the starting repumpers: the F = 1 repumper 10 MHz below and the F = 2 repumper 10 MHz above their transitions to F′ = 1, both at Ω₀/2π = 1 MHz. The searches for the colder and hotter starts begin at the optimum of the default start, with steps four times smaller.
+
+## References
+
+1. C. Cohen-Tannoudji, J. Dupont-Roc, and G. Grynberg, *Atom–Photon Interactions* (Wiley, New York, 1992).

@@ -106,6 +106,7 @@ The optimum depends on the initial axial distribution: a hotter cloud carries mo
 | narrow width γ₊/2π (kHz) | 4.72 | 7.80 | 12.19 |
 | ⟨n⟩ after 10 ms | 4.35 × 10⁻⁵ | 1.04 × 10⁻⁴ | 2.43 × 10⁻⁴ |
 | stationary ⟨n⟩ | 3.56 × 10⁻⁵ | 8.42 × 10⁻⁵ | 2.05 × 10⁻⁴ |
+| fraction lost in 10 ms | < 10⁻⁹ | 1.2 × 10⁻⁷ | 7.2 × 10⁻⁵ |
 <!-- end starts -->
 
 *Table 1.3. The optimum for each starting temperature, radial/axial. The radial temperature acts from chapter 8.*
