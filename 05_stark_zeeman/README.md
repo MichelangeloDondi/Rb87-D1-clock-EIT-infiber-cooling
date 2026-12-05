@@ -4,7 +4,7 @@ Chapters 1 to 4 take the sublevels without magnetic field and without the light 
 
 ![The D1 manifold with the Zeeman and Stark shifts at the optimum](images/fig1_scheme.png)
 
-*Figure 5.1. The optimum of Table 5.1, with the sublevels shifted by the field and the lattice light.*
+*Figure 5.1. The optimum of Table 5.1, with the sublevels shifted by the field and the lattice light. (a) The scheme. (b–e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted): the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones, whose distances from the sublevels are the detunings of the table; a tag at the edge of a panel names a virtual level beyond it.*
 
 **Result.** With the field and the lattice light, the axial motion cools from ⟨n⟩ = <!--v:nstart-->1.680<!--/v--> to <!--v:n10-->2.53 × 10⁻²<!--/v--> in 10 ms, <!--v:factor-->0.78<!--/v--> times the value of chapter 4, and the axial ground level then holds a fraction <!--v:P0-->0.9823<!--/v--> of the atoms. The optimum of chapter 4, with its detuning referred to the shifted transition, already gives <!--v:n10_previous_config-->2.65 × 10⁻²<!--/v--> in this model, <!--v:self_change-->0.81<!--/v--> times its value in chapter 4, and re-optimizing gains a further factor of <!--v:gain-->1.05<!--/v-->: the Zeeman and Stark shifts at the clock field lower ⟨n⟩ slightly, and leave the optimum of chapter 4 nearly in place. At the optimum the backward beam is shifted by f_A = <!--v:aom-->−900.0<!--/v--> MHz and carries R = <!--v:R-->0.5<!--/v--> of the forward power; the modulator runs at f_EOM = <!--v:eom-->7734.7<!--/v--> MHz with the index β = <!--v:beta-->0.451<!--/v-->.
 

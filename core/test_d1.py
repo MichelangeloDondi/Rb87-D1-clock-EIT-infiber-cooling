@@ -84,4 +84,38 @@ try:
 except d1.SecularError:
     accepted = False
 report("two repumpers 20 MHz from the two-photon resonance are accepted", accepted)
+# the second Lambda system |1,0> - |2',+1> - |2,+2> as a further coherent block: the order of the blocks does not change the populations,
+# and the coherence of the second Lambda system traps population in its dark state at zero field, where the probe and the control are
+# two-photon resonant on it, more than at the clock field, where they are 4.5 MHz from that resonance
+from core import trap  # noqa: E402
+U = trap.depth_MHz()
+
+
+def ground(B, block, extra, N=6, t=200.0):
+    m = d1.Model(d1.Structure(B, U), block=block, extra_blocks=extra)
+    S2 = m.S
+    tns = [d1.Tone("control", S2.frequency((2, 1), (2, 0), 30.0), -1, 1, 12.0), d1.Tone("probe", S2.frequency((1, -1), (2, 0), 30.0), 1, -1, 1.4),
+           d1.Tone("F = 1 repumper", S2.frequency((1, 1), (1, 0), -10.0), -1, 1, 1.0),
+           d1.Tone("F = 2 repumper", S2.frequency((2, -1), (1, 0), 10.0), 1, -1, 1.0)]
+    L = m.build(tns, 1, 0, N=N)
+    x = L.evolve(m.start(L, 30.0), [t], gamma=0.1 * t, m=30)[0]
+    out = {}
+    for g in states:
+        b, i = m.where[("ground", g)]
+        out[g] = float(np.real(np.trace(L.block(x, b)[i * N:(i + 1) * N, i * N:(i + 1) * N])))
+    return out
+
+
+excess = {}
+for B in (0.0, structure.clock_field(U)):
+    a, b, c = ground(B, d1.CLOCK_BLOCK, (d1.SECOND_BLOCK,)), ground(B, d1.SECOND_BLOCK, (d1.CLOCK_BLOCK,)), ground(B, d1.CLOCK_BLOCK, ())
+    report("two coherent blocks in either order give the same populations, at B = %.3f G" % B, max(abs(a[g] - b[g]) for g in a) < 1e-10,
+           "largest difference %.1e" % max(abs(a[g] - b[g]) for g in a))
+    excess[B] = (a[(1, 0)] + a[(2, 2)]) / (c[(1, 0)] + c[(2, 2)]) - 1
+B = structure.clock_field(U)
+a, b = ground(B, d1.CLOCK_F1_BLOCK, (d1.SECOND_F1_BLOCK,)), ground(B, d1.SECOND_F1_BLOCK, (d1.CLOCK_F1_BLOCK,))
+report("two coherent blocks with two excited sublevels each, in either order, give the same populations",
+       max(abs(a[g] - b[g]) for g in a) < 1e-10, "largest difference %.1e" % max(abs(a[g] - b[g]) for g in a))
+report("the coherent second Lambda system traps more population at zero field than at the clock field",
+       excess[0.0] > 2 * excess[structure.clock_field(U)] > 0, "excess %.3f at zero field, %.3f at the clock field" % tuple(excess.values()))
 finish()

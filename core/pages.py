@@ -384,9 +384,7 @@ def manifold_content(problem, results, previous, chapter):
                   rate_g1=sci(sum(rates[d1.G1].values()), 1), dominant=dominant, rate_dominant=sci(rates[d1.G1][dominant], 1),
                   outside=_fraction(max(1 - sum(inside[:2]) - inside[2], 1e-30)), secular="%.0f" % secular)
     # the two most populated ground sublevels outside the clock pair after 10 ms
-    from . import structure
-    others = [g for g in structure.STATES if g not in problem.model.block["ground"]]      # the order of the blocks of core.d1.Model.build
-    pops = sorted(((o["internal_10ms"][1 + i][0], g) for i, g in enumerate(others)), reverse=True)
+    pops = sorted(((o["internal_10ms"][b][i], g) for g, b, i in problem.model.layout()), reverse=True)
     ket = lambda g: "|%d,%s⟩" % (g[0], ("%+d" % g[1]).replace("-", "−") if g[1] else "0")
     readme.update(outside_1=ket(pops[0][1]), outside_1_pop=_fraction(pops[0][0]), outside_2=ket(pops[1][1]), outside_2_pop=_fraction(pops[1][0]))
     blocks["processes"] = "\n".join(rows)
