@@ -1,0 +1,15 @@
+{
+ "fig1_scheme": {
+  "../results/optimum.json": "609069bb60c4dc9097362636abfe5db7ed106d5699fb581cc057c284f594dbee"
+ },
+ "fig2_benchmark": {
+  "../results/benchmark.json": "6b55ef729cd8e904e4f81b07c20c0a12734d884ff1b3f14d6b7c916256de226f"
+ },
+ "fig3_map": {
+  "../results/map.json": "9741814148f6bbbcbd61b7ac5aa9a7a4b7d78ac9c89ffbeb8a0da7d1248d2219",
+  "../results/optimum.json": "609069bb60c4dc9097362636abfe5db7ed106d5699fb581cc057c284f594dbee"
+ },
+ "fig4_optimum": {
+  "../results/optimum.json": "609069bb60c4dc9097362636abfe5db7ed106d5699fb581cc057c284f594dbee"
+ }
+}
