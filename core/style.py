@@ -27,7 +27,7 @@ OKABE_ITO = dict(black="#000000", orange="#E69F00", sky_blue="#56B4E9", bluish_g
 
 # one meaning per color, in every figure of the repository. In level schemes the color of a tone names its sideband of the fiber
 # electro-optic modulator, and a sideband keeps its color before and after the pass through the acousto-optic modulator; the line style
-# tells the forward from the backward beam. Red marks the excited sublevels of the interference.
+# tells the forward from the backward beam. Vermilion marks the dark states: their ground sublevels shaded, their excited sublevels drawn.
 COLOR = {
     "carrier": OKABE_ITO["blue"],
     "+1 sideband": OKABE_ITO["bluish_green"],

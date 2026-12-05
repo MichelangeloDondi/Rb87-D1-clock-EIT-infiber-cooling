@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import config                                                                                    # noqa: E402
-from core import style, figures, pages, parameters, threelevel as T, optimize, trap, dressed, constants          # noqa: E402
+from core import style, figures, pages, parameters, threelevel as T, optimize, trap, dressed, constants, level_scheme as LS  # noqa: E402
 from run import MODEL, RESULTS                                                         # noqa: E402
 
 CHAPTER = 1
@@ -48,7 +48,8 @@ def page_content():
         p0="%.4f" % z["settings"]["placement"], power_rise="%.0f" % power, delta_rise="%.0f" % (100 * (detuning - 1)),
         Delta0="%.1f" % z["settings"]["Delta_MHz"], ratio0="%.4f" % z["settings"]["ratio"], n10_0=pages.sci(z["n_10ms"]),
         W_closed=pages.sci(z["closed"]["W"], 1), nss_closed=pages.sci(z["closed"]["n_ss"], 1), nss0=pages.sci(z["n_ss"], 1),
-        probe_width="%.1f" % (100 * s["ratio"]),
+        # the width of an arrow is proportional to log10(Omega / Omega_ref) (core/level_scheme.py, rule 9)
+        probe_width="%.0f" % (100 * np.log10(s["ratio"] * s["Omega_c_MHz"] / LS.OMEGA_REF_MHZ) / np.log10(s["Omega_c_MHz"] / LS.OMEGA_REF_MHZ)),
         bench_nss=pages.up(100 * max(abs(p["n_ss"] / p["n_ss_closed"] - 1) for p in weak(0.017))),
         bench_W=pages.up(100 * max(abs(p["W"] / p["W_closed"] - 1) for p in weak(0.03))),
         excess_real="%.0f" % (100 * (real[0]["n_ss"] / real[0]["n_ss_closed"] - 1)), r_min="%.3f" % real[0]["value"])

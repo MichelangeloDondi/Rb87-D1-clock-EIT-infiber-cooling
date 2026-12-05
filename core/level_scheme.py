@@ -6,29 +6,36 @@ drawing breaking a rule. Each rule has a test in selftest().
  2. Light shifts. Each level is drawn twice: its light-free position as a thin gray line, its position in the trap light as a solid line.
     A dotted gray line marks each bare hyperfine level, without field and without trap light.
  3. One frequency scale, with a scale bar. A gap larger than max_gap_MHz (the ground hyperfine splitting) is cut, and the optical gap between
-    5S1/2 and 5P1/2 is always cut and drawn large; each cut is marked and labeled with its true size.
+    5S1/2 and 5P1/2 is always cut and drawn large; each cut is marked and labeled with its true size. The scale bar and the cuts stand on
+    the right, in the column of the level names.
  4. One arrow per transition: one tone, one ground sublevel, one excited sublevel. Every transition with a nonzero dipole between drawn
     sublevels whose virtual level lies within window_MHz of the excited levels is drawn; the others are returned for the caption.
  5. The tip of an arrow is at the center of its excited sublevel in x and at the tone's frequency in y, where a short dashed bar of the
     tone's color marks the virtual level; the arrow starts at the center of its ground sublevel.
  6. Every arrow carries a letter at its virtual level, in the color of its tone; arrows of one tone from one ground sublevel that end at
-    one point share it. The table of the figure lists each arrow as the letter and the excited hyperfine level it addresses (a1, a2), with
-    its tone, transition, Rabi frequency and detuning in MHz as X(+S+Z=Y): X from the shifted transition, S its Stark shift, Z its Zeeman
-    shift, and Y = X + S + Z from the unshifted transition. Transitions beyond the drawn range are listed below the arrows. No two texts
-    overlap.
+    one point share it. The table of the figure lists each arrow under its tone as the letter and the excited hyperfine level it addresses
+    (a1, a2), with its transition, Rabi frequency and detuning in MHz as X(+S+Z=Y): X from the shifted transition, S its Stark shift, Z its
+    Zeeman shift, and Y = X + S + Z from the unshifted transition. Transitions beyond the drawn range are listed below the arrows. No two
+    texts overlap.
  7. A single-photon resonance (|Delta| < Gamma) and a two-photon resonance of two tones (|delta| < TWO_PHOTON_MHZ) are marked.
  8. One color per sideband of the electro-optic modulator, kept before and after the acousto-optic modulator (core.style.TONES).
  9. Arrow width in points = k log10(|Omega| / Omega_ref), proportional to the logarithm of the Rabi frequency, with one k for the
-    figure and Omega_ref / 2 pi = 10 kHz, so that tones whose Rabi frequencies differ by decades remain visible; the legend shows the widths
-    of round values of Omega/2pi in one entry.
-10. Light traveling forward (+z) is solid, backward (-z) is dashed.
-11. The legend names each tone with its sideband, direction and polarization, and the table gives its Omega/2pi on each transition; the
-    clock states are drawn thicker.
+    figure, at most W_MAX_PT, and Omega_ref / 2 pi = 10 kHz, so that tones whose Rabi frequencies differ by decades remain visible; the
+    arrows are half transparent, and the legend shows the widths of round values of Omega/2pi in one entry.
+10. Light traveling forward (+z) is solid, backward (-z) is dashed, with dashes and gaps of DASH_PT whatever the width of the arrow.
+11. The legend names each tone with its sideband, direction and polarization, and states the conventions: the color of the band of the
+    modulator, the line style of the direction, and the width of the Rabi frequency; the table gives Omega/2pi on each transition.
 12. White margins: the figure is saved through core.style.save.
-13. Filled circles on |1,-1> and |2,+1>, the clock states held in superposition, with their kets.
-14. The excited sublevels of the interference, as declared by the caller, are drawn in red, and each is the vertex of a marked two-photon
-    resonance.
+13. The dark states: the two ground sublevels of each coherent Lambda system, as declared by the caller, are shaded in vermilion, all
+    sublevels are drawn with one width, and the kets of the shaded sublevels are written in vermilion.
+14. The excited sublevels of each coherent Lambda system are drawn in vermilion with their kets; the first system's vertex is a marked
+    two-photon resonance, and the two-photon detuning of every further system is stated in the notes.
 15. All transitions are shown: a sigma+ probe on F = 1 draws 2 + 3 arrows (to F' = 1 and F' = 2), a sigma- control on F = 2 draws 3 + 4.
+16. A column at the right zooms on each hyperfine level, with its energies relative to the level without field and trap light (dotted):
+    5P1/2 over ZOOM_SHARES[0] of the height, on one scale for its hyperfine levels, and each ground hyperfine level over ZOOM_SHARES[1].
+    Each panel draws the light-free and the light-shifted sublevels and states the Stark shift and the Zeeman shift per unit of m; the
+    5P1/2 panels draw the virtual levels within ZOOM_WINDOW_MHZ with their tags, and name at their edge the tags of the virtual levels
+    beyond it.
 
 Frequencies are in MHz. A ground level's energy is measured from the light-free center of gravity of 5S1/2, an excited level's from that of
 5P1/2, and a tone's frequency from the D1 line (the difference of the two centers of gravity), so a tone of frequency f drives g -> e at the
@@ -39,6 +46,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch
 from . import structure, style, constants as k
@@ -47,9 +55,14 @@ GAMMA_MHZ = k.D1["gamma_MHz"]
 TWO_PHOTON_MHZ = 0.5               # two tones are marked as two-photon resonant within this detuning
 HF_GAP = 0.25                      # the drawn gap of a cut hyperfine splitting, as a share of the excited span
 OPTICAL_GAP_MIN = 0.25             # the drawn optical gap is at least this share of the drawn height
-W_MAX_PT = 2.0                     # width of the strongest arrow, points
+W_MAX_PT = 1.2                     # width of the strongest arrow, points
+ARROW_ALPHA = 0.5                  # the opacity of the arrows
+DASH_PT = (3.0, 2.0)               # the dash and the gap of a backward arrow, points, whatever its width
+HALO_PT, HALO_ALPHA = 6.0, 0.3     # the shading of the ground sublevels of a dark state: its width in points and its opacity
+ZOOM_SHARES = (0.70, 0.10)         # the shares of the height of the zoom column for 5P1/2 and for each ground hyperfine level
+ZOOM_WINDOW_MHZ = 300.0            # the zoom of 5P1/2 draws the virtual levels within this distance of the sublevels
 OMEGA_REF_MHZ = 0.01               # the Rabi frequency Omega/2pi (MHz) at which the logarithmic arrow width would vanish
-LEVEL_PT, CLOCK_PT, RED_PT, FREE_PT = 1.1, 2.6, 2.6, 0.6
+LEVEL_PT, FREE_PT = 1.1, 0.6
 HALF_WIDTH = 0.3                   # half the drawn length of a sublevel, in units of m
 POL_NAME = {1: "σ⁺", 0: "π", -1: "σ⁻"}
 RED = style.COLOR["interference sublevel"]
@@ -73,7 +86,12 @@ class Level:
     E_free: float       # energy in the field, without the trap light
     E_bare: float       # energy without field and trap light: the hyperfine level
     clock: bool = False
-    interference: bool = False
+    dark: int = -1      # the index of the coherent Lambda system the sublevel belongs to, or -1
+
+    @property
+    def interference(self):
+        """an excited sublevel of a coherent Lambda system"""
+        return self.block == "excited" and self.dark >= 0
 
 
 @dataclass
@@ -133,14 +151,18 @@ class Drawing:
     cuts: list = field(default_factory=list)         # dict(y0, y1, size, kind, text)
     scale: tuple = None                              # (Line2D, Text, MHz)
     markers: list = field(default_factory=list)      # (kind, artist, delta, arrow indices)
-    dots: dict = field(default_factory=dict)         # clock level -> (Line2D marker, Text ket)
-    kets: dict = field(default_factory=dict)         # interference level -> Text ket
+    halos: dict = field(default_factory=dict)        # ground level of a dark state -> Line2D shading
+    kets: dict = field(default_factory=dict)         # level of a coherent Lambda system -> Text ket
     name_texts: list = field(default_factory=list)
     width_per_decade: float = 0.0
     excited_offset: float = 0.0
     tags: dict = field(default_factory=dict)         # arrow index -> tag number
     tag_texts: dict = field(default_factory=dict)    # tag number -> Text
+    panel_label: object = None
     table: dict = None                               # the table panel: axes, rows of Texts, notes
+    zoom: dict = None                                # the zoom column: panels, lines, bars, texts
+    sidebands: bool = True                           # the tones are bands of the electro-optic modulator
+    blocks: list = field(default_factory=list)       # the coherent Lambda systems, as for levels()
     legend: object = None
 
 
@@ -149,9 +171,12 @@ def _ket(F, m, excited):
 
 
 # the levels ------------------------------------------------------------------------------------------------------------------------------
-def levels(B_G, depth_MHz, keep=None, interference=()):
+def levels(B_G, depth_MHz, keep=None, blocks=()):
     """the sublevels of 5S1/2 ('ground') and 5P1/2 ('excited') at the field B and the ground-state depth U, from core.structure. keep, if given,
-    is a set of ('ground' | 'excited', F, m) to draw; interference lists the (F', m') of the excited sublevels of the interference"""
+    is a set of ('ground' | 'excited', F, m) to draw; blocks lists the coherent Lambda systems, each a dict of its two ground sublevels
+    'ground' (probe, control) and its excited sublevels 'excited', as (F, m), the clock system first"""
+    def dark(block, F, m):
+        return next((k for k, b in enumerate(blocks) if (F, m) in b[block]), -1)
     out = []
     for block, name in (("ground", "5S1/2"), ("excited", "5P1/2")):
         E = structure.eigenstates(name, B_G, depth_MHz)[0]
@@ -160,8 +185,7 @@ def levels(B_G, depth_MHz, keep=None, interference=()):
         for i, (F, m) in enumerate(structure.STATES):
             if keep is None or (block, F, m) in keep:
                 out.append(Level(block, F, m, float(E[i]), float(E0[i]), float(Eb[i]),
-                                 clock=block == "ground" and (F, m) in structure.CLOCK_PAIR,
-                                 interference=block == "excited" and (F, m) in set(interference)))
+                                 clock=block == "ground" and (F, m) in structure.CLOCK_PAIR, dark=dark(block, F, m)))
     return out
 
 
@@ -236,8 +260,12 @@ def _decomposition(a):
     return "%s(%s%s=%s)" % (_signed(a.detuning), _signed(a.stark), _signed(a.zeeman), _signed(a.detuning + a.stark + a.zeeman))
 
 
+def _transition_of(g, e):
+    return "%s→%s" % (_ket(g.F, g.m, False), _ket(e.F, e.m, True))
+
+
 def _transition(a):
-    return "%s→%s" % (_ket(a.g.F, a.g.m, False), _ket(a.e.F, a.e.m, True))
+    return _transition_of(a.g, a.e)
 
 
 def _letters(n):
@@ -256,15 +284,30 @@ def _label(dr, i):
 
 
 def _row(dr, i):
-    """the table row of arrow i: label, tone, transition, Omega/2pi (MHz), D/2pi (MHz) as X(+S+Z=Y)"""
+    """the table row of arrow i, under the row of its tone: label, transition, Omega/2pi (MHz), D/2pi (MHz) as X(+S+Z=Y)"""
     a = dr.arrows[i]
-    return [_label(dr, i), dr.tones[a.tone].name, _transition(a), "%.2f" % a.rabi, _decomposition(a)]
+    return [_label(dr, i), _transition(a), "%.2f" % a.rabi, _decomposition(a)]
 
 
 def _row_outside(dr, j):
-    """the table row of a transition driven beyond the drawn range, which has no arrow"""
+    """the table row of a transition driven beyond the drawn range, which has no arrow, under the row of its tone"""
     a = dr.outside[j]
-    return ["", dr.tones[a.tone].name, _transition(a), "%.2f" % a.rabi, _decomposition(a)]
+    return ["", _transition(a), "%.2f" % a.rabi, _decomposition(a)]
+
+
+def _further_deltas(dr):
+    """(index, ground sublevels, vertex, delta MHz) for each coherent Lambda system after the first: the two-photon detuning of the probe on
+    its F = 1 sublevel and the control on its F = 2 sublevel, through its excited sublevel of F' = 2 (or its only one)"""
+    names = [t.name for t in dr.tones]
+    if "probe" not in names or "control" not in names:
+        return []
+    fp, fc = dr.tones[names.index("probe")].freq, dr.tones[names.index("control")].freq
+    out = []
+    for k_ in sorted({l.dark for l in dr.levels if l.dark > 0}):
+        g = sorted((l for l in dr.levels if l.dark == k_ and l.block == "ground"), key=lambda l: l.F)
+        e = max((l for l in dr.levels if l.dark == k_ and l.block == "excited"), key=lambda l: l.F)
+        out.append((k_, g, e, (g[0].E + fp) - (g[1].E + fc)))
+    return out
 
 
 def _notes(dr):
@@ -274,6 +317,10 @@ def _notes(dr):
         if kind == "two":
             out.append("δ/2π = %s kHz is the detuning of %s minus that of %s." % (_signed(delta * 1e3, 2), _label(dr, idx[0]),
                                                                                      _label(dr, idx[1])))
+    for k_, g, e, delta in _further_deltas(dr):
+        out.append("The dark state of %s and %s through %s lies δ/2π = %s MHz from two-photon resonance: the detuning of the probe on %s "
+                   "minus that of the control on %s." % (_ket(g[0].F, g[0].m, False), _ket(g[1].F, g[1].m, False), _ket(e.F, e.m, True),
+                                                         _signed(delta, 2), _transition_of(g[0], e), _transition_of(g[1], e)))
     out.append("Ω/2π and D/2π in MHz. The detuning D/2π of each tone is given as X(+S+Z=Y): the detuning X from the transition in the "
                "field and the trap light, the Stark shift S and the Zeeman shift Z of the transition, and the detuning Y from the transition "
                "without them. Each label gives the letter of the arrow and the excited hyperfine level F′ that it addresses.")
@@ -296,7 +343,8 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
         _refuse(4, "no transition lies within the window")
     y, dr.excited_offset, cuts = _layout(lv, [a.g.E + tones[a.tone].freq for a in inside], max_gap_MHz)
     dr.y = y
-    # rules 1, 2, 11, 14: each level twice, the hyperfine levels dotted, the clock states thicker, the interference sublevels red
+    # rules 1, 2, 13, 14: each level twice, the hyperfine levels dotted, the dark states shaded, the excited sublevels of the Lambda systems
+    # in vermilion
     for blk, F in sorted({(l.block, l.F) for l in lv}):
         ls = [l for l in lv if l.block == blk and l.F == F]
         yb = y[ls[0]] - ls[0].E + ls[0].E_bare
@@ -305,10 +353,15 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
     for l in lv:
         gray, = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [l.E_free - l.E + y[l]] * 2, color=style.LIGHT, lw=FREE_PT,
                         solid_capstyle="butt", zorder=2)
-        lw = RED_PT if l.interference else CLOCK_PT if l.clock else LEVEL_PT
-        solid, = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [y[l]] * 2, color=RED if l.interference else style.INK, lw=lw,
+        solid, = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [y[l]] * 2, color=RED if l.interference else style.INK, lw=LEVEL_PT,
                          solid_capstyle="butt", zorder=3)
         dr.lines[l] = (solid, gray)
+        if l.dark >= 0 and l.block == "ground":
+            dr.halos[l], = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [y[l]] * 2, color=RED, lw=HALO_PT, alpha=HALO_ALPHA,
+                                   solid_capstyle="round", zorder=1.5)
+        if l.dark >= 0:
+            dr.kets[l] = ax.text(l.m, y[l], _ket(l.F, l.m, l.block == "excited"), color=RED, fontsize=style.TEXT_MIN_PT, ha="center",
+                                 va="top", zorder=6)
     # rules 4, 5, 8, 9, 10: the arrows and the virtual levels
     om_max = max(a.rabi for a in inside)
     if min(a.rabi for a in inside) <= OMEGA_REF_MHZ:
@@ -318,41 +371,36 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
         t = tones[a.tone]
         a.start = (float(a.g.m), y[a.g])
         a.tip = (float(a.e.m), a.g.E + t.freq + dr.excited_offset)
-        a.patch = FancyArrowPatch(a.start, a.tip, arrowstyle="-|>", mutation_scale=7, lw=arrow_width(dr, a.rabi),
-                                  linestyle="-" if t.direction > 0 else style.DASHED, color=t.color, shrinkA=0, shrinkB=0,
-                                  zorder=5 - a.rabi / om_max)
+        lw = arrow_width(dr, a.rabi)
+        a.patch = FancyArrowPatch(a.start, a.tip, arrowstyle="-|>", mutation_scale=6, lw=lw, linestyle="-" if t.direction > 0 else
+                                  dashes(lw), color=t.color, alpha=ARROW_ALPHA, shrinkA=0, shrinkB=0, zorder=5 - a.rabi / om_max)
         ax.add_patch(a.patch)
         if (a.tone, a.e) not in dr.bars:
             dr.bars[(a.tone, a.e)], = ax.plot([a.tip[0] - 0.22, a.tip[0] + 0.22], [a.tip[1]] * 2, color=t.color, lw=0.9,
                                               ls=(0, (2.0, 1.2)), zorder=4)
     dr.arrows = inside
-    # rule 13: the clock states in superposition, each in the color of the tone that couples it to an interference sublevel
-    for l in lv:
-        if l.clock:
-            towards = [a for a in inside if a.g == l and a.e.interference]
-            color = tones[max(towards, key=lambda a: a.rabi).tone].color if towards else style.INK
-            dot, = ax.plot([l.m], [y[l]], marker="o", ms=4.5, mfc=color, mec=color, ls="none", zorder=6)
-            ket = ax.text(l.m, y[l], _ket(l.F, l.m, False), color=color, fontsize=style.TEXT_MIN_PT, ha="center", va="top", zorder=6)
-            dr.dots[l] = (dot, ket)
-        if l.interference:
-            dr.kets[l] = ax.text(l.m, y[l], _ket(l.F, l.m, True), color=RED, fontsize=style.TEXT_MIN_PT, ha="center", va="top", zorder=6)
-    # rule 3: the cuts and the scale bar
+    # rule 3: the cuts and the scale bar, in the column of the level names at the right
     ex = [y[l] for l in lv if l.block == "excited"]
-    x_left = min(l.m for l in lv) - 0.75
+    x_name = max(l.m for l in lv) + HALF_WIDTH + 0.3
     for c in cuts:
         mid, h = 0.5 * (c["y0"] + c["y1"]), c["y1"] - c["y0"]
         for dy in (-0.06, 0.06):
-            ax.plot([x_left - 0.1, x_left + 0.1], [mid + (dy - 0.03) * h, mid + (dy + 0.03) * h], color=style.MUTED, lw=0.8)
-        c["text"] = ax.text(x_left - 0.18, mid, _cut_text(c), fontsize=style.TEXT_MIN_PT, color=style.MUTED, ha="right", va="center")
+            ax.plot([x_name, x_name + 0.2], [mid + (dy - 0.03) * h, mid + (dy + 0.03) * h], color=style.MUTED, lw=0.8)
+        c["text"] = ax.text(x_name + 0.3, mid, _cut_text(c), fontsize=style.TEXT_MIN_PT, color=style.MUTED, ha="left", va="center")
     dr.cuts = cuts
+    top = max(ex + [a.tip[1] for a in inside])
     if scale_MHz is None:
-        span = max(ex + [a.tip[1] for a in inside]) - min(ex + [a.tip[1] for a in inside])
+        span = top - min(ex)
         scale_MHz = float(min((v for v in (10, 20, 50, 100, 200, 500) if v >= 0.15 * max(span, 50)), default=500))
-    bar, = ax.plot([x_left, x_left], [min(ex), min(ex) + scale_MHz], color=style.INK, lw=1.4, solid_capstyle="butt")
-    bar_text = ax.text(x_left - 0.18, min(ex) + scale_MHz / 2, "%g MHz" % scale_MHz, fontsize=style.TEXT_MIN_PT, ha="right", va="center")
+    # the bar in the widest interval of the excited block free of level names
+    names_y = sorted({float(np.mean([y[l] for l in lv if l.block == "excited" and l.F == F])) for F in {l.F for l in lv if l.block == "excited"}})
+    edges = [min(ex) - 0.5 * scale_MHz] + names_y + [top]
+    lo, hi = max(zip(edges, edges[1:]), key=lambda p: p[1] - p[0])
+    y0 = 0.5 * (lo + hi) - 0.5 * scale_MHz
+    bar, = ax.plot([x_name + 0.1, x_name + 0.1], [y0, y0 + scale_MHz], color=style.INK, lw=1.4, solid_capstyle="butt")
+    bar_text = ax.text(x_name + 0.3, y0 + scale_MHz / 2, "%g MHz" % scale_MHz, fontsize=style.TEXT_MIN_PT, ha="left", va="center")
     dr.scale = (bar, bar_text, scale_MHz)
     # level names, in one column at the right
-    x_name = max(l.m for l in lv) + HALF_WIDTH + 0.3
     for blk, F in sorted({(l.block, l.F) for l in lv}):
         ls = [l for l in lv if l.block == blk and l.F == F]
         default = ("5P₁/₂ F′ = %d" if blk == "excited" else "5S₁/₂ F = %d") % F
@@ -372,7 +420,9 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
     ys = list(y.values()) + [a.tip[1] for a in inside] + [l.E_free - l.E + y[l] for l in lv]
     lo, hi = min(ys), max(ys)
     ax.set_ylim(lo - 0.09 * (hi - lo), hi + 0.06 * (hi - lo))
-    ax.set_xlim(x_left - 2.6, max(ms) + 4.4)
+    ax.set_xlim(min(ms) - 0.7, max(ms) + 4.4)
+    dr.panel_label = ax.text(min(ms) - 0.7, hi + 0.06 * (hi - lo), "(a)", fontsize=style.TEXT_MIN_PT + 1, fontweight="bold", ha="left",
+                             va="top", gid="panel")
     # rule 6: the tags at the virtual levels
     _place_tags(dr)
     check(dr)
@@ -435,7 +485,8 @@ def _place_tags(dr):
     _place_kets(dr)
     fig.canvas.draw()
     to_data = ax.transData.inverted()
-    placed = [t.get_window_extent(r) for t in dr.name_texts + [k_ for _, k_ in dr.dots.values()] + list(dr.kets.values())]
+    placed = [t.get_window_extent(r) for t in dr.name_texts + list(dr.kets.values()) + [c["text"] for c in dr.cuts] + [dr.scale[1]] +
+              [dr.panel_label]]
     placed += [m[1].get_window_extent(r) for m in dr.markers]                 # the markers of the resonances
     bars = {key: line.get_window_extent(r) for key, line in dr.bars.items()}   # the virtual levels, which a tag should not cover
     segments = [(ax.transData.transform(a.start), ax.transData.transform(a.tip), a.patch.get_linewidth()) for a in dr.arrows]
@@ -477,77 +528,98 @@ def _place_tags(dr):
         placed.append(txt.get_window_extent(r))
 
 
-def table(fig, dr, rect, blocks=1):
-    """the table of the arrows in the axes rect (figure fraction), in one or two blocks side by side, with its notes"""
+def table(fig, dr, rect):
+    """the table of the arrows in the axes rect (figure fraction), grouped under the rows of their tones, with its notes; refused if it is
+    wider than rect"""
     ax = fig.add_axes(rect)
     ax.set_gid("decoration")
     ax.axis("off")
-    order = sorted(range(len(dr.arrows)), key=lambda i: (len(dr.tags[i]), dr.tags[i], dr.arrows[i].e.F))
-    header = ["", "tone", "transition", "Ω/2π", "D/2π"]
+    header = ["", "transition", "Ω/2π", "D/2π"]
     kw = dict(fontsize=style.TEXT_MIN_PT, transform=ax.transAxes, va="top")
-    cells, heads, outside = {}, [], {}
-    for b in range(blocks):
-        heads.append([ax.text(0, 1, h, ha="left", fontweight="bold", **kw) for h in header])
-    for i in order:
-        color = dr.tones[dr.arrows[i].tone].color
-        cells[i] = [ax.text(0, 1, c, ha="left", color=color if k_ < 2 else style.INK, fontweight="bold" if k_ == 0 else "normal", **kw)
-                    for k_, c in enumerate(_row(dr, i))]
-    rows_out = []
+    cells, groups, outside, body = {}, [], {}, []
+    heads = [ax.text(0, 1, h, ha="left", fontweight="bold", **kw) for h in header]
+
+    def group(it, beyond=False):
+        t = dr.tones[it]
+        g = ax.text(0, 1, _legend_entry(dr, t), ha="left", color=t.color, fontweight="bold", **kw)
+        groups.append((it, beyond, g))
+        body.append([g])
+    for it in range(len(dr.tones)):
+        mine = sorted((i for i in range(len(dr.arrows)) if dr.arrows[i].tone == it), key=lambda i: (len(dr.tags[i]), dr.tags[i],
+                                                                                                    dr.arrows[i].e.F))
+        if mine:
+            group(it)
+        for i in mine:
+            cells[i] = [ax.text(0, 1, c, ha="left", color=dr.tones[it].color if k_ == 0 else style.INK,
+                                fontweight="bold" if k_ == 0 else "normal", **kw) for k_, c in enumerate(_row(dr, i))]
+            body.append(cells[i])
     if dr.outside:
-        rows_out.append([ax.text(0, 1, "", **kw), ax.text(0, 1, "beyond the drawn range", ha="left", style="italic", **kw)] +
-                        [ax.text(0, 1, "", **kw) for _ in range(3)])
-        for j in range(len(dr.outside)):
-            color = dr.tones[dr.outside[j].tone].color
-            outside[j] = [ax.text(0, 1, c, ha="left", color=color if k_ < 2 else style.INK, **kw) for k_, c in enumerate(_row_outside(dr, j))]
-            rows_out.append(outside[j])
+        body.append([ax.text(0, 1, "beyond the drawn range", ha="left", style="italic", **kw)])
+        for it in range(len(dr.tones)):
+            mine = [j for j in range(len(dr.outside)) if dr.outside[j].tone == it]
+            if mine:
+                group(it, beyond=True)
+            for j in mine:
+                outside[j] = [ax.text(0, 1, c, ha="left", color=style.INK, **kw) for c in _row_outside(dr, j)]
+                body.append(outside[j])
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
     box = ax.get_window_extent(r)
-    every = [cells[i] for i in order] + [row for row in rows_out[1:]]
-    widths = [max([heads[0][c].get_window_extent(r).width] + [row[c].get_window_extent(r).width for row in every]) for c in range(5)]
-    height = heads[0][1].get_window_extent(r).height * 1.3
+    rows = [row for row in body if len(row) == 4] + [heads]
+    widths = [max(row[c].get_window_extent(r).width for row in rows) for c in range(4)]
+    height = heads[1].get_window_extent(r).height * 1.3
     gap = 6.0
-    block_width = sum(widths) + gap * 4
-    body = [cells[i] for i in order] + rows_out
-    per_block = int(np.ceil(len(body) / blocks))
-    for b in range(blocks):
-        x0 = box.x0 + b * (block_width + 3 * gap)
-        rows = [heads[b]] + body[b * per_block:(b + 1) * per_block]
-        for k_, row in enumerate(rows):
-            x = x0
-            for c, t in enumerate(row):
-                t.set_position(((x - box.x0) / box.width, 1 - k_ * height / box.height))
-                x += widths[c] + gap
-    y_notes = 1 - (per_block + 1) * height / box.height - 0.2 * height / box.height
+    if sum(widths) + 3 * gap > box.width:
+        _refuse(6, "the table is wider than its place")
+    for k_, row in enumerate([heads] + body):
+        x = box.x0 + (12.0 if len(row) == 1 else 0.0)
+        for c, t in enumerate(row):
+            t.set_position(((x - box.x0) / box.width, 1 - k_ * height / box.height))
+            x += widths[c] + gap
+    y_notes = 1 - (len(body) + 1) * height / box.height - 0.2 * height / box.height
     import textwrap
-    width_chars = max(20, int((box.width if blocks == 1 else 2 * block_width) / (0.55 * style.TEXT_MIN_PT * fig.dpi / 72)))
-    notes = [ax.text(0, y_notes, "\n".join(textwrap.wrap(n, width_chars)), ha="left", color=style.INK, **kw) for n in _notes(dr)]
+    notes = []
+    for n in _notes(dr):                    # each note wrapped at the most characters that fit the width
+        width_chars = max(20, int(box.width / (0.45 * style.TEXT_MIN_PT * fig.dpi / 72)))
+        t = ax.text(0, y_notes, "\n".join(textwrap.wrap(n, width_chars)), ha="left", color=style.INK, **kw)
+        while t.get_window_extent(r).x1 > box.x1 and width_chars > 20:
+            width_chars -= 2
+            t.set_text("\n".join(textwrap.wrap(n, width_chars)))
+        notes.append(t)
     fig.canvas.draw()
     for k_ in range(1, len(notes)):
         prev = notes[k_ - 1].get_window_extent(r)
         notes[k_].set_position((0, (prev.y0 - 2 - box.y0) / box.height))
-    dr.table = dict(ax=ax, heads=heads, cells=cells, outside=outside, notes=notes)
+    fig.canvas.draw()
+    for n in notes:
+        if n.get_window_extent(r).x1 > box.x1 + 1:
+            _refuse(6, "a note of the table is wider than its place")
+    dr.table = dict(ax=ax, heads=heads, cells=cells, outside=outside, notes=notes, groups=groups, body=body)
     return ax
 
 
 def _place_kets(dr):
-    """the kets of the clock states and of the interference sublevels, next to their lines: below, below right, below left, right or left,
+    """the kets of the sublevels of the coherent Lambda systems, next to their lines: below, below right, below left, right or left,
     the first of these that no arrow crosses (or the one the thinnest arrows cross)"""
     ax = dr.ax
     r = ax.figure.canvas.get_renderer()
     to_data = ax.transData.inverted()
     segments = [(ax.transData.transform(a.start), ax.transData.transform(a.tip), a.patch.get_linewidth()) for a in dr.arrows]
-    for l, txt in [(l, ket) for l, (_, ket) in dr.dots.items()] + list(dr.kets.items()):
+    placed = [t.get_window_extent(r) for t in dr.name_texts + [c["text"] for c in dr.cuts] + [dr.scale[1]]]
+    for l, txt in dr.kets.items():
         cx, cy = ax.transData.transform((l.m, dr.y[l]))
         half = ax.transData.transform((l.m + HALF_WIDTH, dr.y[l]))[0] - cx
         candidates = [(cx, cy - 4, "center", "top"), (cx + half + 2, cy - 3, "left", "top"), (cx - half - 2, cy - 3, "right", "top"),
-                      (cx + half + 3, cy, "left", "center"), (cx - half - 3, cy, "right", "center")]
+                      (cx + half + 3, cy, "left", "center"), (cx - half - 3, cy, "right", "center"), (cx, cy + 4, "center", "bottom"),
+                      (cx, cy - 13, "center", "top"), (cx + half + 2, cy + 3, "left", "bottom"), (cx - half - 2, cy + 3, "right", "bottom")]
         best = None
         for k_, (x, y, ha, va) in enumerate(candidates):
             txt.set_ha(ha)
             txt.set_va(va)
             txt.set_position(tuple(to_data.transform((x, y))))
             b = txt.get_window_extent(r).expanded(1.1, 1.2)
+            if any(style._overlap(b, o) > 0 for o in placed):
+                continue
             cost = 0.0
             for p0, p1, lw in segments:
                 pts = p0 + np.linspace(0, 1, 200)[:, None] * (p1 - p0)
@@ -557,10 +629,13 @@ def _place_kets(dr):
                 best = (cost, x, y, ha, va)
             if cost == 0.0:
                 break
+        if best is None:
+            _refuse(6, "no free place for the ket %s" % txt.get_text())
         _, x, y, ha, va = best
         txt.set_ha(ha)
         txt.set_va(va)
         txt.set_position(tuple(to_data.transform((x, y))))
+        placed.append(txt.get_window_extent(r))
 
 
 # the checks ------------------------------------------------------------------------------------------------------------------------------
@@ -665,7 +740,7 @@ def check(dr, with_legend=False):
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
     texts = list(dr.tag_texts.values()) + dr.name_texts + [c["text"] for c in dr.cuts] + [dr.scale[1]] + \
-        [ket for _, ket in dr.dots.values()] + list(dr.kets.values())
+        list(dr.kets.values()) + [dr.panel_label]
     boxes = [t.get_window_extent(r) for t in texts]
     for i in range(len(boxes)):
         for j in range(i + 1, len(boxes)):
@@ -708,31 +783,37 @@ def check(dr, with_legend=False):
     if np.ptp(ratio) > 1e-12 * ratio.max() or abs(ratio[0] - dr.width_per_decade) > 1e-12 * ratio[0]:
         _refuse(9, "an arrow width is not proportional to the logarithm of its Rabi frequency")
     for a in dr.arrows:
-        if (a.patch.get_linestyle() in ("-", "solid")) != (dr.tones[a.tone].direction > 0):
+        ls = a.patch.get_linestyle()
+        if (ls in ("-", "solid")) != (dr.tones[a.tone].direction > 0):
             _refuse(10, "an arrow's line style does not match its direction")
-    # rule 11: the clock states thicker
-    plain = [dr.lines[o][0].get_linewidth() for o in dr.levels if not o.clock and not o.interference]
+        if ls not in ("-", "solid") and (not isinstance(ls, tuple) or
+                                         np.max(np.abs(np.array(ls[1]) * a.patch.get_linewidth() - np.array(DASH_PT))) > 1e-9):
+            _refuse(10, "the dashes of a backward arrow do not have their length in points")
+    # rule 13: the ground sublevels of each coherent Lambda system shaded, every sublevel drawn with one width, the kets in vermilion
     for l in dr.levels:
-        if l.clock and plain and not dr.lines[l][0].get_linewidth() > max(plain):
-            _refuse(11, "a clock state is not drawn thicker")
-    # rule 13: filled circles on the clock states
-    for l in dr.levels:
-        if l.clock:
-            dot = dr.dots.get(l, (None, None))[0]
-            if dot is None or dot.get_marker() != "o" or dot.get_markerfacecolor() in ("none", None) or \
-                    abs(dot.get_xdata()[0] - l.m) > 1e-12 or abs(dot.get_ydata()[0] - dr.y[l]) > 1e-9:
-                _refuse(13, "a clock state has no filled circle")
-            if dr.dots[l][1].get_text() != _ket(l.F, l.m, False):
-                _refuse(13, "a clock state's circle has no ket")
-    # rule 14: the interference sublevels in red, each the vertex of a marked two-photon resonance
+        if abs(dr.lines[l][0].get_linewidth() - LEVEL_PT) > 1e-9:
+            _refuse(13, "a sublevel is not drawn with the common width")
+        if l.dark >= 0 and l.block == "ground":
+            halo = dr.halos.get(l)
+            if halo is None or matplotlib.colors.to_hex(halo.get_color()) != RED.lower() or abs(halo.get_ydata()[0] - dr.y[l]) > 1e-9 \
+                    or not 0 < (halo.get_alpha() or 1.0) < 1:
+                _refuse(13, "a ground sublevel of a dark state is not shaded")
+        elif l in dr.halos:
+            _refuse(13, "a sublevel outside the dark states is shaded")
+        if l.dark >= 0 and (l not in dr.kets or dr.kets[l].get_text() != _ket(l.F, l.m, l.block == "excited") or
+                            matplotlib.colors.to_hex(dr.kets[l].get_color()) != RED.lower()):
+            _refuse(13, "a sublevel of a dark state has no ket in vermilion")
+    for k_ in {l.dark for l in dr.levels if l.dark >= 0}:
+        if sorted(l.F for l in dr.levels if l.dark == k_ and l.block == "ground") != [1, 2]:
+            _refuse(13, "a dark state does not have one ground sublevel in each hyperfine level")
+    # rule 14: the excited sublevels of the Lambda systems in vermilion; the first system's vertex a marked two-photon resonance, the
+    # two-photon detunings of the others in the notes
     for l in dr.levels:
         red = matplotlib.colors.to_hex(dr.lines[l][0].get_color()) == RED.lower()
         if red != l.interference:
-            _refuse(14, "an excited sublevel is red without being declared an interference sublevel, or the reverse")
-        if l.interference and l not in vertices:
-            _refuse(14, "a red sublevel is not the vertex of a marked two-photon resonance")
-        if l.interference and (l not in dr.kets or dr.kets[l].get_text() != _ket(l.F, l.m, True)):
-            _refuse(14, "a red sublevel has no ket")
+            _refuse(14, "an excited sublevel is in vermilion without belonging to a Lambda system, or the reverse")
+        if l.interference and l.dark == 0 and l.F == max(o.F for o in dr.levels if o.interference and o.dark == 0) and l not in vertices:
+            _refuse(14, "the vertex of the first Lambda system is not a marked two-photon resonance")
     if with_legend:
         if dr.legend is None:
             _refuse(11, "the scheme has no legend")
@@ -740,8 +821,14 @@ def check(dr, with_legend=False):
         for t in dr.tones:
             if not any(_same(_legend_entry(dr, t), x) for x in texts):
                 _refuse(11, "the legend does not name the tone %r with its direction, polarization and Omega" % t.name)
-        if not any(_same(x, "Ω/2π = %s MHz" % ", ".join("%g" % v for v in width_key(dr))) for x in texts):
+        if not any(_same(x, _width_label(dr)) for x in texts):
             _refuse(9, "the legend does not show sample widths")
+        for label in _conventions(dr):
+            if not any(_same(x, label) for x in texts):
+                _refuse(11, "the legend does not state the convention %r" % label)
+        dark = _dark_labels(dr)
+        if any(not any(_same(x, d) for x in texts) for d in dark):
+            _refuse(13, "the legend does not name a dark state")
         if dr.table is None or sorted(dr.table["cells"]) != list(range(len(dr.arrows))):
             _refuse(6, "the table does not list every arrow once")
         for i, cells in dr.table["cells"].items():
@@ -753,7 +840,246 @@ def check(dr, with_legend=False):
         notes = [" ".join(n.get_text().split()) for n in dr.table["notes"]]
         if notes != [" ".join(n.split()) for n in _notes(dr)]:
             _refuse(6, "the notes of the table do not state the two-photon detunings and the key of the detunings")
+        # each row stands under the row of its tone, among the arrows or beyond the drawn range
+        owner = {id(g): (it, beyond) for it, beyond, g in dr.table["groups"]}
+        rows = {id(c[0]): ("arrow", i) for i, c in dr.table["cells"].items()}
+        rows.update({id(c[0]): ("beyond", j) for j, c in dr.table["outside"].items()})
+        current = None
+        for row in dr.table["body"]:
+            if id(row[0]) in owner:
+                current = owner[id(row[0])]
+                it, beyond = current
+                if row[0].get_text() != _legend_entry(dr, dr.tones[it]):
+                    _refuse(6, "a row of a tone does not name the tone")
+            elif id(row[0]) in rows:
+                kind, i = rows[id(row[0])]
+                a = dr.arrows[i] if kind == "arrow" else dr.outside[i]
+                if current != (a.tone, kind == "beyond"):
+                    _refuse(6, "a row of the table does not stand under its tone")
+            else:
+                current = None
+        if dr.zoom is None:
+            _refuse(16, "the scheme has no zoom column")
+        check_zoom(dr)
     return True
+
+
+# the zoom column, rule 16 -----------------------------------------------------------------------------------------------------------------
+def _virtual(dr):
+    """{tag: (tone index, x, energy)}: each virtual level of the scheme, at the m of its excited sublevel, with its energy on the scale of
+    the excited levels (MHz)"""
+    out = {}
+    for i, a in enumerate(dr.arrows):
+        out.setdefault(dr.tags[i], (a.tone, float(a.e.m), a.g.E + dr.tones[a.tone].freq))
+    return out
+
+
+def _zoom_plan(dr):
+    """the panels of the zoom column, top to bottom: (block, F, levels, low, high, {tag: energy relative to the hyperfine level} inside,
+    {tag: +1 above or -1 below} beyond). Each virtual level belongs to the excited hyperfine level nearest to it"""
+    hf = sorted({(l.block, l.F) for l in dr.levels}, key=lambda k_: (k_[0] != "excited", -np.mean([l.E for l in dr.levels
+                                                                                               if (l.block, l.F) == k_])))
+    virtual = _virtual(dr)
+    centers = {k_: float(np.mean([l.E for l in dr.levels if (l.block, l.F) == k_])) for k_ in hf if k_[0] == "excited"}
+    plan = []
+    for blk, F in hf:
+        ls = [l for l in dr.levels if (l.block, l.F) == (blk, F)]
+        bare = ls[0].E_bare
+        vals = [0.0] + [l.E - bare for l in ls] + [l.E_free - bare for l in ls]
+        inside, beyond = {}, {}
+        if blk == "excited":
+            lo, hi = min(vals), max(vals)
+            for tag, (it, x, E) in virtual.items():
+                if min(centers, key=lambda k_: abs(E - centers[k_])) != (blk, F):
+                    continue
+                if lo - ZOOM_WINDOW_MHZ <= E - bare <= hi + ZOOM_WINDOW_MHZ:
+                    inside[tag] = E - bare
+                else:
+                    beyond[tag] = 1 if E - bare > hi else -1
+        vals += list(inside.values())
+        lo, hi = min(vals), max(vals)
+        pad = max(0.1 * (hi - lo), 1.0)
+        if hi - lo + 2 * pad < 15.0 and blk == "excited":
+            pad = 0.5 * (15.0 - (hi - lo))
+        plan.append((blk, F, ls, lo - pad, hi + pad, inside, beyond))
+    return plan
+
+
+def _shifts(ls):
+    """the mean Stark shift (MHz) of the sublevels ls, and their Zeeman shift per unit of m from a linear fit"""
+    stark = float(np.mean([l.E - l.E_free for l in ls]))
+    ms = np.array([l.m for l in ls], float)
+    z = np.array([l.E_free - l.E_bare for l in ls])
+    zeeman = float(np.polyfit(ms, z, 1)[0]) if len(ls) > 1 else (float(z[0] / ms[0]) if ms[0] else 0.0)
+    return stark, zeeman
+
+
+def _zoom_title(blk, F, ls):
+    name = ("5P₁/₂ F′ = %d" if blk == "excited" else "5S₁/₂ F = %d") % F
+    stark, zeeman = _shifts(ls)
+    if abs(stark) < 5e-3 and abs(zeeman) < 5e-3:
+        return "%s\nwithout field and trap light" % name
+    return "%s\nStark shift %s MHz, Zeeman shift %s MHz per m" % (name, _signed(stark, 2), _signed(zeeman, 2))
+
+
+def zoom(fig, dr, rect, first_label="b"):
+    """the zoom column in rect (figure fraction): one panel per hyperfine level, rule 16, labeled from first_label on"""
+    plan = _zoom_plan(dr)
+    x0, y0, w, h = rect
+    gap_sub, gap_5p, gap_g = 0.035 * h, 0.05 * h, 0.035 * h
+    ex = [p for p in plan if p[0] == "excited"]
+    gr = [p for p in plan if p[0] == "ground"]
+    per_mhz = (ZOOM_SHARES[0] * h - gap_sub * (len(ex) - 1)) / sum(p[4] - p[3] for p in ex)
+    heights = [per_mhz * (p[4] - p[3]) for p in ex] + [ZOOM_SHARES[1] * h] * len(gr)
+    gaps = [gap_sub] * (len(ex) - 1) + [gap_5p] + [gap_g] * (len(gr) - 1)
+    ms = sorted({l.m for l in dr.levels})
+    panels, top = [], y0 + h
+    r = fig.canvas.get_renderer()
+    for k_, ((blk, F, ls, lo, hi, inside, beyond), hk) in enumerate(zip(plan, heights)):
+        ax = fig.add_axes([x0, top - hk, w, hk])
+        top -= hk + (gaps[k_] if k_ < len(gaps) else 0.0)
+        bare = ls[0].E_bare
+        panel = dict(ax=ax, block=blk, F=F, levels=ls, lines={}, halos={}, bars={}, tags={}, edges={}, low=lo, high=hi)
+        ax.set_xlim(min(ms) - 0.75, max(ms) + 1.0)
+        ax.set_ylim(lo, hi)
+        ax.plot([min(ms) - 0.55, max(ms) + 0.55], [0.0, 0.0], color=style.LIGHT, lw=0.6, ls=BARE_STYLE, zorder=1)
+        for l in ls:
+            gray, = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [l.E_free - bare] * 2, color=style.LIGHT, lw=FREE_PT,
+                            solid_capstyle="butt", zorder=2)
+            solid, = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [l.E - bare] * 2, color=RED if l.interference else style.INK,
+                             lw=LEVEL_PT, solid_capstyle="butt", zorder=3)
+            panel["lines"][l] = (solid, gray)
+            if l.dark >= 0 and blk == "ground":
+                panel["halos"][l], = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [l.E - bare] * 2, color=RED, lw=HALO_PT,
+                                             alpha=HALO_ALPHA, solid_capstyle="round", zorder=1.5)
+        stark, _ = _shifts(ls)
+        if abs(stark) > 0.03 * (hi - lo):                     # the Stark shift as an arrow from the light-free to the shifted mean
+            ax.annotate("", xy=(min(ms) - 0.55, float(np.mean([l.E - bare for l in ls]))),
+                        xytext=(min(ms) - 0.55, float(np.mean([l.E_free - bare for l in ls]))),
+                        arrowprops=dict(arrowstyle="-|>", color=style.MUTED, lw=0.7, mutation_scale=6, shrinkA=0, shrinkB=0))
+        virtual = _virtual(dr)
+        for tag, E in inside.items():
+            it, x, _ = virtual[tag]
+            panel["bars"][tag], = ax.plot([x - 0.22, x + 0.22], [E, E], color=dr.tones[it].color, lw=0.9, ls=(0, (2.0, 1.2)), zorder=4)
+        for tag in inside:
+            it = virtual[tag][0]
+            panel["tags"][tag] = ax.text(0, 0, tag, color=dr.tones[it].color, fontsize=style.TEXT_MIN_PT, fontweight="bold", ha="left",
+                                         va="center", zorder=8, bbox=dict(facecolor="white", edgecolor="none", pad=0.3, alpha=0.85))
+        for tag, side in beyond.items():
+            it = virtual[tag][0]
+            panel["edges"][tag] = ax.text(0, 0, ("↑" if side > 0 else "↓") + tag, color=dr.tones[it].color, fontsize=style.TEXT_MIN_PT,
+                                          fontweight="bold", ha="left", va="top" if side > 0 else "bottom", zorder=8)
+        title = ax.text(0.07, 1.0, _zoom_title(blk, F, ls), transform=ax.transAxes, fontsize=style.TEXT_MIN_PT, ha="left", va="bottom")
+        label = ax.text(0.0, 1.0, "(%s)" % chr(ord(first_label) + k_), transform=ax.transAxes, fontsize=style.TEXT_MIN_PT + 1,
+                        fontweight="bold", ha="left", va="bottom", gid="panel")
+        panel.update(title=title, label=label)
+        ax.set_xticks(ms)
+        last = k_ == len(plan) - 1
+        ax.set_xticklabels([("%+d" % m).replace("+0", "0").replace("-", "−") for m in ms] if last else [])
+        if last:
+            ax.set_xlabel("magnetic quantum number m")
+        ax.set_ylabel("MHz")
+        ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(nbins=4 if blk == "ground" else 8, steps=[1, 2, 2.5, 5, 10]))
+        for sp in ("right", "top"):
+            ax.spines[sp].set_visible(False)
+        panels.append(panel)
+    fig.canvas.draw()
+    # the tags: a column of virtual levels at one m is labeled to the right of its bars, tags closer than a line chained to the right
+    for panel in panels:
+        ax = panel["ax"]
+        to_data = ax.transData.inverted()
+        virtual = _virtual(dr)
+        for x in sorted({virtual[t][1] for t in panel["tags"]}):
+            tags = sorted((t for t in panel["tags"] if virtual[t][1] == x), key=lambda t: panel["bars"][t].get_ydata()[0])
+            prev = None
+            for t in tags:
+                txt = panel["tags"][t]
+                px, py = ax.transData.transform((x + 0.24, panel["bars"][t].get_ydata()[0]))
+                if prev is not None and abs(py - prev[1]) < prev[3]:
+                    px, py = prev[2] + 2, prev[1]
+                txt.set_position(tuple(to_data.transform((px, py))))
+                b = txt.get_window_extent(r)
+                prev = (px, py, b.x1, b.height)
+        for side in (1, -1):
+            px = None
+            for t in sorted((t for t in panel["edges"] if (panel["edges"][t].get_text()[0] == "↑") == (side > 0)),
+                            key=lambda t: (virtual[t][1], t)):
+                txt = panel["edges"][t]
+                x, y = ax.transData.transform((virtual[t][1] - 0.2, panel["high"] if side > 0 else panel["low"]))
+                if px is not None and x < px + 2:
+                    x = px + 2
+                txt.set_position(tuple(to_data.transform((x, y - 2 * side))))
+                px = txt.get_window_extent(r).x1
+    dr.zoom = dict(panels=panels, plan=plan, per_mhz=per_mhz, rect=rect)
+    return panels
+
+
+def check_zoom(dr):
+    """rule 16: the zoom column draws every hyperfine level at the energies of the diagonalization, 5P1/2 on one scale over its share of the
+    height and each ground level over its own, every virtual level inside a panel or named at its edge, and nothing overlapping"""
+    z = dr.zoom
+    plan = _zoom_plan(dr)
+    if [(p[0], p[1]) for p in plan] != [(p["block"], p["F"]) for p in z["panels"]]:
+        _refuse(16, "the zoom does not have one panel per hyperfine level")
+    fig = dr.ax.figure
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    h = z["rect"][3]
+    rates = []
+    seen = {}
+    virtual = _virtual(dr)
+    for panel, (blk, F, ls, lo, hi, inside, beyond) in zip(z["panels"], plan):
+        ax = panel["ax"]
+        bare = ls[0].E_bare
+        for l in ls:
+            solid, gray = panel["lines"].get(l, (None, None))
+            if solid is None or abs(solid.get_ydata()[0] - (l.E - bare)) > 1e-9 or abs(gray.get_ydata()[0] - (l.E_free - bare)) > 1e-9 \
+                    or abs(np.mean(solid.get_xdata()) - l.m) > 1e-12:
+                _refuse(16, "a sublevel of the zoom is not at its energy relative to its hyperfine level")
+            if (l.dark >= 0 and blk == "ground") != (l in panel["halos"]):
+                _refuse(16, "the zoom does not shade the dark states as the scheme does")
+            if (matplotlib.colors.to_hex(solid.get_color()) == RED.lower()) != l.interference:
+                _refuse(16, "the zoom does not color the Lambda systems as the scheme does")
+        if panel["title"].get_text() != _zoom_title(blk, F, ls):
+            _refuse(16, "a panel of the zoom does not state its Stark and Zeeman shifts")
+        height = ax.get_position().height
+        if blk == "excited":
+            rates.append(height / (hi - lo))
+        elif abs(height - ZOOM_SHARES[1] * h) > 1e-9:
+            _refuse(16, "a ground hyperfine level does not have its share of the zoom")
+        for tag, E in inside.items():
+            bar, txt = panel["bars"].get(tag), panel["tags"].get(tag)
+            it, x, _ = virtual[tag]
+            if bar is None or abs(bar.get_ydata()[0] - E) > 1e-9 or abs(np.mean(bar.get_xdata()) - x) > 1e-12 or \
+                    matplotlib.colors.to_hex(bar.get_color()) != dr.tones[it].color.lower():
+                _refuse(16, "a virtual level of the zoom is not at the tone's frequency, at its sublevel, in its color")
+            if txt is None or txt.get_text() != tag:
+                _refuse(16, "a virtual level of the zoom has no tag")
+            seen[tag] = seen.get(tag, 0) + 1
+        for tag, side in beyond.items():
+            txt = panel["edges"].get(tag)
+            if txt is None or txt.get_text() != ("↑" if side > 0 else "↓") + tag:
+                _refuse(16, "a virtual level beyond the zoom is not named at its edge")
+            seen[tag] = seen.get(tag, 0) + 1
+    if rates and np.ptp(rates) > 1e-6 * max(rates):
+        _refuse(16, "the panels of 5P1/2 are not on one scale")
+    if rates and abs(sum(p["ax"].get_position().height for p in z["panels"] if p["block"] == "excited") - (ZOOM_SHARES[0] * h - 0.035 * h *
+                                                                                                         (len(rates) - 1))) > 1e-9:
+        _refuse(16, "5P1/2 does not have its share of the zoom")
+    if seen != {tag: 1 for tag in virtual}:
+        _refuse(16, "a virtual level is missing from the zoom, or appears twice")
+    texts = [t for p in z["panels"] for t in list(p["tags"].values()) + list(p["edges"].values()) + [p["title"], p["label"]]]
+    boxes = [t.get_window_extent(r) for t in texts]
+    for i in range(len(boxes)):
+        for j in range(i + 1, len(boxes)):
+            if style._overlap(boxes[i], boxes[j]) > 1.0:
+                _refuse(16, "the texts %r and %r of the zoom overlap" % (texts[i].get_text(), texts[j].get_text()))
+    left = [dr.ax.get_tightbbox(r)] + ([dr.legend.get_window_extent(r)] if dr.legend else []) + \
+        ([dr.table["ax"].get_tightbbox(r)] if dr.table else [])
+    for p in z["panels"]:
+        b = p["ax"].get_tightbbox(r)
+        if any(style._overlap(b, o) > 0 for o in left):
+            _refuse(16, "the zoom overlaps the scheme, its legend or its table")
 
 
 def _legend_entry(dr, t):
@@ -762,6 +1088,12 @@ def _legend_entry(dr, t):
     pol = POL_NAME[next(iter(t.pol))] if len(t.pol) == 1 else "elliptical"
     side = [style.SIDEBAND[t.sideband].replace("-", "−")] if getattr(dr, "sidebands", True) else []
     return "%s: %s" % (t.name, ", ".join(side + ["+z" if t.direction > 0 else "−z", pol]))
+
+
+def dashes(lw):
+    """the dash pattern of a backward arrow of width lw (points), whose dashes and gaps are DASH_PT however wide the arrow: matplotlib
+    scales a dash pattern by the width of the line"""
+    return (0, (DASH_PT[0] / lw, DASH_PT[1] / lw))
 
 
 def arrow_width(dr, rabi_MHz):
@@ -788,25 +1120,55 @@ def _same(a, b):
     return " ".join(a.split()) == " ".join(b.split())
 
 
-def legend(fig, dr, ncol=1, wrap=None):
-    """the legend of the scheme, placed above everything the axes draws, with entries wrapped at wrap characters (default: what fits the
-    printed width of the figure in ncol columns)"""
+def _width_label(dr):
+    return "width ∝ log₁₀ of Ω/2π, shown for Ω/2π = %s MHz" % ", ".join("%g" % v for v in width_key(dr))
+
+
+def _conventions(dr):
+    """the legend entries that state the conventions of the arrows: the color of each band of the modulator (when the tones are bands),
+    and the line style of each direction"""
+    out = []
+    if dr.sidebands:
+        bands = sorted({t.sideband for t in dr.tones})
+        out.append("color: the band of the electro-optic modulator (%s), the same before and after the acousto-optic modulator"
+                   % ", ".join(style.SIDEBAND[b].replace("-", "−") for b in bands))
+    out.append("solid: forward, along +z; dashed: backward, along −z" + (", after the acousto-optic modulator and the mirror"
+                                                                     if dr.sidebands else ""))
+    return out
+
+
+def _dark_labels(dr):
+    """one legend entry per coherent Lambda system: its two ground sublevels, shaded, and its excited sublevels, in vermilion"""
+    out = []
+    for k_ in sorted({l.dark for l in dr.levels if l.dark >= 0}):
+        g = sorted((l for l in dr.levels if l.dark == k_ and l.block == "ground"), key=lambda l: l.F)
+        e = sorted((l for l in dr.levels if l.dark == k_ and l.block == "excited"), key=lambda l: -l.F)
+        out.append("dark state of %s and %s (shaded), through %s (vermilion)" % (_ket(g[0].F, g[0].m, False), _ket(g[1].F, g[1].m, False),
+                                                                             " and ".join(_ket(x.F, x.m, True) for x in e)))
+    return out
+
+
+def legend(fig, dr, x=0.01, wrap=None):
+    """the legend of the scheme in one column, placed above everything the axes draws from the figure fraction x, with entries wrapped at
+    wrap characters (default: what fits half the printed width of the figure)"""
     if wrap is None:
-        wrap = int(fig.get_figwidth() / style.CM / ncol * 6.3) - 1
+        wrap = int(0.5 * fig.get_figwidth() / style.CM * 6.3) - 8
     from matplotlib.legend_handler import HandlerTuple
     hs, labs = [], []
     for t in dr.tones:
-        hs.append(Line2D([], [], color=t.color, lw=1.6, ls="-" if t.direction > 0 else style.DASHED))
+        hs.append(Line2D([], [], color=t.color, lw=1.2, ls="-" if t.direction > 0 else (0, DASH_PT), alpha=ARROW_ALPHA + 0.2))
         labs.append(_legend_entry(dr, t))
-    values = width_key(dr)
-    hs.append(tuple(Line2D([], [], color=style.INK, lw=arrow_width(dr, v)) for v in values))
-    labs.append("Ω/2π = %s MHz" % ", ".join("%g" % v for v in values))
-    if any(l.interference for l in dr.levels):
-        hs.append(Line2D([], [], color=RED, lw=RED_PT))
-        labs.append("interference sublevel")
-    if dr.dots:
-        hs.append(Line2D([], [], marker="o", ms=4.5, mfc=style.INK, mec=style.INK, ls="none"))
-        labs.append("clock states")
+    conv = _conventions(dr)
+    if dr.sidebands:
+        hs.append(tuple(Line2D([], [], color=style.COLOR[style.SIDEBAND[b]], lw=1.2) for b in sorted({t.sideband for t in dr.tones})))
+        labs.append(conv.pop(0))
+    hs.append((Line2D([], [], color=style.INK, lw=1.0), Line2D([], [], color=style.INK, lw=1.0, ls=(0, DASH_PT))))
+    labs.append(conv.pop(0))
+    hs.append(tuple(Line2D([], [], color=style.INK, lw=arrow_width(dr, v), alpha=ARROW_ALPHA) for v in width_key(dr)))
+    labs.append(_width_label(dr))
+    for label in _dark_labels(dr):
+        hs.append((Line2D([], [], color=RED, lw=HALO_PT, alpha=HALO_ALPHA, solid_capstyle="round"), Line2D([], [], color=RED, lw=LEVEL_PT)))
+        labs.append(label)
     if any(m[0] == "single" for m in dr.markers):
         hs.append(Line2D([], [], marker="*", ms=7, mfc="white", mec=style.INK, ls="none"))
         labs.append("single-photon resonance")
@@ -814,18 +1176,41 @@ def legend(fig, dr, ncol=1, wrap=None):
         hs.append(Line2D([], [], marker="o", ms=6, mfc="none", mec=style.INK, ls="none"))
         labs.append("two-photon resonance")
     hs.append(Line2D([], [], color=style.INK, lw=0.9, ls=(0, (2.0, 1.2))))
-    labs.append("virtual level")
+    labs.append("virtual level: the energy of the ground sublevel plus that of the photon")
     hs.append(Line2D([], [], color=style.LIGHT, lw=FREE_PT))
-    labs.append("light-free level")
+    labs.append("light-free level, in the field without the trap light")
     hs.append(Line2D([], [], color=style.LIGHT, lw=0.6, ls=BARE_STYLE))
-    labs.append("bare level")
+    labs.append("hyperfine level without field and trap light")
     labs = [_wrap(t, wrap) for t in labs]
     fig.canvas.draw()
     box = dr.ax.get_tightbbox(fig.canvas.get_renderer()).transformed(fig.transFigure.inverted())
-    dr.legend = fig.legend(hs, labs, loc="lower center", bbox_to_anchor=(0.5 * (box.x0 + box.x1), box.y1 + 0.01), ncol=ncol,
-                           fontsize=style.TEXT_MIN_PT, frameon=False, handlelength=2.6, columnspacing=1.4,
-                           handler_map={tuple: HandlerTuple(ndivide=None, pad=0.6)})
+    dr.legend = fig.legend(hs, labs, loc="lower left", bbox_to_anchor=(x, box.y1 + 0.005), ncol=1, fontsize=style.TEXT_MIN_PT,
+                           frameon=False, handlelength=3.2, handler_map={tuple: HandlerTuple(ndivide=None, pad=0.4)})
     return dr.legend
+
+
+def figure(lv, tones, B_G, depth_MHz, sidebands=True, names=None):
+    """the whole figure of a scheme, the same for every chapter: in the left half the legend, the scheme and its table; in the right half the
+    zoom column. Returns (fig, dr); save it with save()"""
+    inside, outside = transitions(lv, tones, B_G, depth_MHz, 1500.0)
+    rows = 1 + len(inside) + len(tones) + (1 + len(outside) + len(tones) if outside else 0) + 10
+    row_cm = 1.3 * style.TEXT_MIN_PT / 72 * 2.54
+    table_cm, scheme_cm, legend_cm, bottom_cm = rows * row_cm, 13.0, 8.0, 0.4
+    H = bottom_cm + table_cm + 1.4 + scheme_cm + legend_cm
+    style.setup()
+    fig = plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, H * style.CM))
+    ax = fig.add_axes([0.0, (bottom_cm + table_cm + 1.4) / H, 0.47, scheme_cm / H])
+    dr = draw(ax, lv, tones, B_G, depth_MHz, names=names)
+    dr.sidebands = sidebands
+    table(fig, dr, [0.0, bottom_cm / H, 0.49, table_cm / H])
+    legend(fig, dr, x=0.0)
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    inv = fig.transFigure.inverted()
+    top = inv.transform((0, dr.legend.get_window_extent(r).y1))[1]
+    low = inv.transform((0, min(n.get_window_extent(r).y0 for n in dr.table["notes"])))[1]
+    zoom(fig, dr, [0.58, low + 0.015, 0.40, top - low - 0.03])
+    return fig, dr
 
 
 def save(fig, dr, stem):
@@ -836,6 +1221,7 @@ def save(fig, dr, stem):
 
 # the self-test: one test per rule --------------------------------------------------------------------------------------------------------
 LAMBDA = {("ground", 1, -1), ("ground", 2, 1), ("excited", 2, 0)}
+CLOCK = dict(ground=((1, -1), (2, 1)), excited=((2, 0),))   # the clock Lambda system, as a block of levels()
 
 
 def comb(Delta_MHz, B_G, depth_MHz, aom_MHz, rabi_reduced=(20.0, 2.0, 3.6, 11.0)):
@@ -853,13 +1239,16 @@ def comb(Delta_MHz, B_G, depth_MHz, aom_MHz, rabi_reduced=(20.0, 2.0, 3.6, 11.0)
             Tone("F = 2 repumper", f_control + aom_MHz, {1: 1.0}, r2, ((2, -1), (1, 0)))]
 
 
-def _example(tones=None, keep=None, interference=((2, 0),), bare=False):
+SECOND = dict(ground=((1, 0), (2, 2)), excited=((2, 1),))         # the second Lambda system of the probe and the control
+
+
+def _example(tones=None, keep=None, blocks=(CLOCK,), bare=False):
     """the D1 clock pair at the clock field in a 500 mW lattice (or without field and trap light), with the four tones of comb() 200 MHz
     above |2',0>; with keep, only the control and the probe"""
     from . import trap
     U = 0.0 if bare else trap.depth_MHz()
     B = 0.0 if bare else structure.clock_field(U)
-    lv = levels(B, U, keep, interference)
+    lv = levels(B, U, keep, blocks)
     if tones is None:
         tones = comb(200.0, B, U, aom_MHz=-800.0)             # an illustrative shift; the shift is a setting of chapter 3
         if keep is not None:
@@ -886,11 +1275,9 @@ def selftest(verbose=True):
     results = []
 
     def fresh(**kw):
-        fig, ax, lv, tn, B, U = _example(**kw)
-        dr = draw(ax, lv, tn, B, U)
-        table(fig, dr, [0.03, 0.01, 0.94, 0.2], blocks=2)
-        legend(fig, dr, ncol=2)
-        return fig, dr
+        _, _, lv, tn, B, U = _example(**kw)
+        plt.close("all")
+        return figure(lv, tn, B, U)
 
     # 1. full structure: a phantom sublevel, and an energy not from the diagonalization, are refused
     fig, ax, lv, tn, B, U = _example()
@@ -959,7 +1346,7 @@ def selftest(verbose=True):
     fig, dr = fresh()
     ok = all(abs(a.stark) > 1.0 and a.zeeman != 0.0 for a in dr.arrows)
     ok &= len(dr.tag_texts) < len(dr.arrows) and check(dr, with_legend=True)
-    dr.table["cells"][0][4].set_text(dr.table["cells"][0][4].get_text() + "1")
+    dr.table["cells"][0][3].set_text(dr.table["cells"][0][3].get_text() + "1")
     ok &= _expect_refusal(6, lambda: check(dr, with_legend=True))
     fig, dr = fresh()
     dr.tag_texts["a"].set_text("b")
@@ -1009,23 +1396,29 @@ def selftest(verbose=True):
     ok &= _expect_refusal(9, lambda: check(dr))
     plt.close("all")
     results.append(("9 widths proportional to |Omega|", ok))
-    # 10. direction: a backward tone drawn solid is refused
+    # 10. direction: a backward tone drawn solid, and dashes that scale with the width, are refused
     fig, dr = fresh()
-    a = next(a for a in dr.arrows if dr.tones[a.tone].direction < 0)
+    a = next(a for a in dr.arrows if dr.tones[a.tone].direction < 0 and abs(a.patch.get_linewidth() - 1.0) > 0.05)
     a.patch.set_linestyle("-")
-    results.append(("10 forward solid, backward dashed", _expect_refusal(10, lambda: check(dr))))
+    ok = _expect_refusal(10, lambda: check(dr))
+    fig, dr = fresh()
+    a = next(a for a in dr.arrows if dr.tones[a.tone].direction < 0 and abs(a.patch.get_linewidth() - 1.0) > 0.05)
+    a.patch.set_linestyle((0, DASH_PT))
+    ok &= _expect_refusal(10, lambda: check(dr))
+    results.append(("10 forward solid, backward dashed with dashes of fixed length", ok))
     plt.close("all")
-    # 11. names: a legend missing a tone, and a clock state drawn thin, are refused
+    # 11. names and conventions: a legend missing a tone, or the convention of the colors or of the directions, is refused
     fig, dr = fresh()
     ok = check(dr, with_legend=True)
     dr.legend.get_texts()[0].set_text("control")
     ok &= _expect_refusal(11, lambda: check(dr, with_legend=True))
-    fig, dr = fresh()
-    l = next(l for l in dr.levels if l.clock)
-    dr.lines[l][0].set_linewidth(LEVEL_PT)
-    ok &= _expect_refusal(11, lambda: check(dr))
+    for k_ in range(2):
+        fig, dr = fresh()
+        t = next(t for t in dr.legend.get_texts() if _same(t.get_text(), _conventions(dr)[k_]))
+        t.set_text("solid and dashed")
+        ok &= _expect_refusal(11, lambda: check(dr, with_legend=True))
     plt.close("all")
-    results.append(("11 names in the legend, clock states thicker", ok))
+    results.append(("11 names and conventions in the legend", ok))
     # 12. margins: the saved image has a white border
     fig, dr = fresh()
     with tempfile.TemporaryDirectory() as tmp:
@@ -1037,26 +1430,33 @@ def selftest(verbose=True):
         ok = bool(np.all(border[:, :3] > 0.999)) and os.path.exists(stem + ".pdf")
     plt.close("all")
     results.append(("12 white margins", ok))
-    # 13. the clock states carry filled circles and kets; a hollow circle is refused
+    # 13. the dark state: the two clock states shaded, every sublevel of one width; a lost shading, a thicker sublevel and a ket out of
+    # vermilion are refused
     fig, dr = fresh()
-    ok = len(dr.dots) == 2
-    next(iter(dr.dots.values()))[0].set_markerfacecolor("none")
+    ok = len(dr.halos) == 2 and check(dr, with_legend=True)
+    dr.halos.pop(next(iter(dr.halos)))
+    ok &= _expect_refusal(13, lambda: check(dr))
+    fig, dr = fresh()
+    dr.lines[next(l for l in dr.levels if l.clock)][0].set_linewidth(2.6)
+    ok &= _expect_refusal(13, lambda: check(dr))
+    fig, dr = fresh()
+    dr.kets[next(l for l in dr.levels if l.clock)].set_color(style.INK)
     ok &= _expect_refusal(13, lambda: check(dr))
     plt.close("all")
-    results.append(("13 filled circles on |1,-1> and |2,+1>", ok))
-    # 14. one red sublevel for one interference, two for two; a red sublevel that is no vertex, or a lost red, is refused
+    results.append(("13 the dark state shaded, one width for every sublevel", ok))
+    # 14. one vermilion sublevel for one Lambda system, two for two; at the clock field the second system is 4.5 MHz from two-photon
+    # resonance and the notes state it; a lost vermilion is refused
     fig, dr = fresh()
     ok = sum(l.interference for l in dr.levels) == 1
-    fig, dr = fresh(interference=((2, 0), (2, 1)), bare=True)
-    ok &= sum(matplotlib.colors.to_hex(dr.lines[l][0].get_color()) == RED.lower() for l in dr.levels) == 2
-    fig, ax, lv, tn, B, U = _example(interference=((2, 0), (2, 1)))
-    ok &= _expect_refusal(14, lambda: draw(ax, lv, tn, B, U))          # at the clock field |1,0>, |2,+2> is 4.5 MHz off Raman resonance
-    fig, dr = fresh()
+    fig, dr = fresh(blocks=(CLOCK, SECOND))
+    ok &= sum(matplotlib.colors.to_hex(dr.lines[l][0].get_color()) == RED.lower() for l in dr.levels) == 2 and len(dr.halos) == 4
+    delta = _further_deltas(dr)
+    ok &= len(delta) == 1 and 4.0 < abs(delta[0][3]) < 5.0 and check(dr, with_legend=True)
     l = next(l for l in dr.levels if l.interference)
     dr.lines[l][0].set_color(style.INK)
     ok &= _expect_refusal(14, lambda: check(dr))
     plt.close("all")
-    results.append(("14 the interference sublevels in red", ok))
+    results.append(("14 the excited sublevels of the Lambda systems in vermilion", ok))
     # 15. all transitions: the sigma+ probe draws 2 + 3 arrows from F = 1, the sigma- control 3 + 4 from F = 2
     fig, dr = fresh()
     count = {}
@@ -1067,6 +1467,24 @@ def selftest(verbose=True):
                    ("F = 1 repumper", 1, 1): 2, ("F = 1 repumper", 1, 2): 3, ("F = 2 repumper", 2, 1): 3, ("F = 2 repumper", 2, 2): 4}
     plt.close("all")
     results.append(("15 all transitions of the four tones: 2 + 3 from F = 1, 3 + 4 from F = 2", ok))
+    # 16. the zoom: a sublevel moved, a virtual level removed, and a ground level given another share are refused
+    fig, dr = fresh()
+    ok = check(dr, with_legend=True)
+    panel = dr.zoom["panels"][0]
+    line = next(iter(panel["lines"].values()))[0]
+    line.set_ydata(line.get_ydata() + 0.3)
+    ok &= _expect_refusal(16, lambda: check(dr, with_legend=True))
+    fig, dr = fresh()
+    panel = next(p for p in dr.zoom["panels"] if p["bars"])
+    panel["bars"].pop(next(iter(panel["bars"])))
+    ok &= _expect_refusal(16, lambda: check(dr, with_legend=True))
+    fig, dr = fresh()
+    ax = dr.zoom["panels"][-1]["ax"]
+    x0, y0, w, h = ax.get_position().bounds
+    ax.set_position([x0, y0, w, 0.5 * h])
+    ok &= _expect_refusal(16, lambda: check(dr, with_legend=True))
+    plt.close("all")
+    results.append(("16 the zoom of each hyperfine level", ok))
     if verbose:
         for name, good in results:
             print("%s level scheme rule %s" % ("PASS" if good else "FAIL", name))

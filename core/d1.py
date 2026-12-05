@@ -28,6 +28,10 @@ EMISSION_NODES = 8
 GROUND = [("ground",) + s for s in structure.STATES]
 EXCITED = [("excited",) + s for s in structure.STATES]
 CLOCK_BLOCK = dict(ground=((1, -1), (2, 1)), excited=((2, 0),))     # the clock Lambda system through |2',0>
+SECOND_BLOCK = dict(ground=((1, 0), (2, 2)), excited=((2, 1),))   # the second Lambda system of the probe and the control
+# chapter 7: both Lambda systems with the interference through F' = 1 as well as F' = 2
+CLOCK_F1_BLOCK = dict(ground=CLOCK_BLOCK["ground"], excited=((2, 0), (1, 0)))
+SECOND_F1_BLOCK = dict(ground=SECOND_BLOCK["ground"], excited=((2, 1), (1, 1)))
 
 
 @dataclass(frozen=True)
@@ -81,10 +85,23 @@ class Model:
     """the D1 manifold driven by tones, with the coherent block of core.d1.CLOCK_BLOCK (or another one) and the axial motion of core.motion
     (the lattice site by default)"""
 
-    def __init__(self, structure_, block=CLOCK_BLOCK, motion=MO.LATTICE):
+    def __init__(self, structure_, block=CLOCK_BLOCK, motion=MO.LATTICE, extra_blocks=()):
         self.S = structure_
-        self.block = block
+        self.block = block                       # the coherent block of the clock Lambda system
+        self.extra_blocks = tuple(extra_blocks)  # further coherent Lambda systems of the probe and the control (chapter 6)
         self.motion = motion
+
+    @property
+    def coherent(self):
+        """the coherent blocks, the clock block first: each the ground sublevels (probe, control) and the excited sublevels"""
+        return [self.block] + list(self.extra_blocks)
+
+    def layout(self):
+        """(sublevel, block, index) of every ground sublevel outside the clock pair, in the order of the blocks of build"""
+        out = [(g, 1 + k, r) for k, blk in enumerate(self.extra_blocks) for r, g in enumerate(blk["ground"])]
+        inside = [g for blk in self.coherent for g in blk["ground"]]
+        singles = [s for s in structure.STATES if s not in inside]
+        return out + [(g, len(self.coherent) + i, 0) for i, g in enumerate(singles)]
 
     def couplings(self, tones):
         """every coupling of a tone to a transition: (tone index, g, e, Omega in rad/us, detuning D in rad/us)"""
@@ -122,28 +139,31 @@ class Model:
         if near and secular:
             raise SecularError("two tones within %.0f MHz of a two-photon resonance: %s and %s, %s -> %s via %s, %.2f MHz"
                                % ((SECULAR_MIN_MHZ,) + near[0]))
-        ga, gb = self.block["ground"]
-        es = list(self.block["excited"])
-        inside = [ga, gb]                                                  # the ground sublevels of the coherent block
+        coherent = self.coherent
+        inside = [g for blk in coherent for g in blk["ground"]]              # the ground sublevels of the coherent blocks
         outside = [s for s in structure.STATES if s not in inside]
-        nb = 2 + len(es)
-        where = {("ground", ga): (0, 0), ("ground", gb): (0, 1)}
-        where.update({("excited", e): (0, 2 + i) for i, e in enumerate(es)})
-        where.update({("ground", s): (1 + i, 0) for i, s in enumerate(outside)})
-        blocks = [nb] + [1] * len(outside)
+        nbs = [2 + len(blk["excited"]) for blk in coherent]
+        where = {}
+        for k, blk in enumerate(coherent):
+            where.update({("ground", g): (k, r) for r, g in enumerate(blk["ground"])})
+            where.update({("excited", e): (k, 2 + i) for i, e in enumerate(blk["excited"])})
+        where.update({("ground", s): (len(coherent) + i, 0) for i, s in enumerate(outside)})
+        blocks = nbs + [1] * len(outside)
         kernels, kix = _kernels(N, eta, nodes, self.motion)
         IN, a_n = np.eye(N), np.diag(self.motion.energies(N))
-        e0 = es[0]
         fp, fc = tones[probe].f_MHz, tones[control].f_MHz
         Ee = lambda e: self.S.Ee[self.S.g[e]]
         Eg = lambda g: self.S.Eg[self.S.g[g]]
-        frame = np.zeros(nb)                                               # the frame of the probe on g_a and the control on g_b
-        frame[0] = TWO_PI * (Eg(ga) + fp - Ee(e0))
-        frame[1] = TWO_PI * (Eg(gb) + fc - Ee(e0))
-        for i, e in enumerate(es):
-            frame[2 + i] = TWO_PI * (Ee(e) - Ee(e0))
-        H0 = np.kron(np.diag(frame), IN).astype(complex) + np.kron(np.eye(nb), a_n)
-        K0 = np.zeros((nb * N, nb * N), complex)
+        Hc, Kc = [], []
+        for blk, nb in zip(coherent, nbs):                                 # each block in the frame of the probe on g_a, the control on g_b
+            (ga, gb), es = blk["ground"], list(blk["excited"])
+            frame = np.zeros(nb)
+            frame[0] = TWO_PI * (Eg(ga) + fp - Ee(es[0]))
+            frame[1] = TWO_PI * (Eg(gb) + fc - Ee(es[0]))
+            for i, e in enumerate(es):
+                frame[2 + i] = TWO_PI * (Ee(e) - Ee(es[0]))
+            Hc.append(np.kron(np.diag(frame), IN).astype(complex) + np.kron(np.eye(nb), a_n))
+            Kc.append(np.zeros((nb * N, nb * N), complex))
         Hs = [a_n.astype(complex) for _ in outside]
         Ks = [np.zeros((N, N), complex) for _ in outside]
         jumps = []
@@ -159,14 +179,14 @@ class Model:
             A[it, is_] = amp
             jumps.append((bt, bs, A, kernel))
         for j, g, e, Om, D in self.couplings(tones):
-            coherent = e in es and ((j == probe and g == ga) or (j == control and g == gb))
-            if coherent:
-                i = 2 + es.index(e)
-                r = 0 if g == ga else 1
-                C = np.zeros((nb, nb))
-                C[i, r] = 1.0
+            k = next((k for k, blk in enumerate(coherent) if e in blk["excited"] and
+                      ((j == probe and g == blk["ground"][0]) or (j == control and g == blk["ground"][1]))), None)
+            if k is not None:
+                i = 2 + list(coherent[k]["excited"]).index(e)
+                C = np.zeros((nbs[k], nbs[k]))
+                C[i, 0 if g == coherent[k]["ground"][0] else 1] = 1.0
                 term = np.kron(C, 0.5 * Om * self.motion.recoil(N, tones[j].direction * eta))
-                H0 = H0 + term + term.conj().T
+                Hc[k] = Hc[k] + term + term.conj().T
                 continue
             den = GAMMA ** 2 + 2 * Om ** 2 + 4 * D ** 2
             R, shift = GAMMA * Om ** 2 / den, Om ** 2 * D / den
@@ -174,20 +194,22 @@ class Model:
             shifts[g] += shift
             for g2, q, b in decay[e]:
                 jump(where[("ground", g)], g2, np.sqrt(R * b), kix[(tones[j].direction, kind(q))])
-        # the eliminated couplings shift and empty the ground sublevels of the coherent block
-        for r, g in enumerate(inside):
-            H0 = H0 + np.kron(np.diag(np.eye(nb)[r]), shifts[g] * IN)
-            K0 = K0 + np.kron(np.diag(np.eye(nb)[r]), rate_out[g] * IN)
+        # the eliminated couplings shift and empty the ground sublevels of the coherent blocks
+        for g in inside:
+            k, r = where[("ground", g)]
+            Hc[k] = Hc[k] + np.kron(np.diag(np.eye(nbs[k])[r]), shifts[g] * IN)
+            Kc[k] = Kc[k] + np.kron(np.diag(np.eye(nbs[k])[r]), rate_out[g] * IN)
         for i, s in enumerate(outside):
             Ks[i] = Ks[i] + rate_out[s] * IN
-        # the excited sublevels of the block decay at Gamma into every ground sublevel
-        for i, e in enumerate(es):
-            K0 = K0 + np.kron(np.diag(np.eye(nb)[2 + i]), GAMMA * IN)
-            for g2, q, b in decay[e]:
-                jump((0, 2 + i), g2, np.sqrt(GAMMA * b), kix[(0, kind(q))])
+        # the excited sublevels of the blocks decay at Gamma into every ground sublevel
+        for k, blk in enumerate(coherent):
+            for i, e in enumerate(blk["excited"]):
+                Kc[k] = Kc[k] + np.kron(np.diag(np.eye(nbs[k])[2 + i]), GAMMA * IN)
+                for g2, q, b in decay[e]:
+                    jump((k, 2 + i), g2, np.sqrt(GAMMA * b), kix[(0, kind(q))])
         self.where, self.blocks, self.outside = where, blocks, outside
         self.rates_out, self.shifts = rate_out, shifts
-        return LB.BlockLindblad(blocks, [H0] + Hs, [K0] + Ks, jumps, kernels, N)
+        return LB.BlockLindblad(blocks, Hc + Hs, Kc + Ks, jumps, kernels, N)
 
     def start(self, L, T_uK, state=(1, -1)):
         """the thermal axial distribution over the kept levels at the temperature T, in the given ground sublevel"""
@@ -420,6 +442,60 @@ class CombProblem(IndependentProblem):
         d["narrow_shift_kHz"] = dp / TWO_PI * 1e3
         d["narrow_width_kHz"] = GAMMA * 0.5 * (1 - TWO_PI * s.Delta_MHz / np.sqrt((TWO_PI * s.Delta_MHz) ** 2 + s.Omega ** 2)) / TWO_PI * 1e3
         d["tones"] = [dict(name=t.name, f_MHz=t.f_MHz, q=t.q, direction=t.direction, rabi0_MHz=t.rabi0_MHz) for t in tones]
+        return d
+
+
+@dataclass(frozen=True)
+class FieldComb(Comb):
+    """the settings of chapter 6: those of chapter 4 and the magnetic field B_G (G) along the fiber axis"""
+    B_G: float = 0.0
+
+
+class FieldProblem(CombProblem):
+    """chapter 6 and the chapters that follow it: the comb of chapter 4 at a magnetic field that is itself a setting, explored for both of its
+    signs, in the lattice of depth U, with the coherent blocks given (the clock Lambda system and the second one, |1,0> - |2',+1> - |2,+2>,
+    by default). The model, whose sublevels depend on the field, is built for each field; problem.model is the model at the field of the
+    settings last computed"""
+    names = CombProblem.names + ["B (G)"]
+    steps = CombProblem.steps + [0.5]
+    tolerances = CombProblem.tolerances + [0.01]
+    B_RANGE_G = 10.0
+
+    def __init__(self, U_MHz, blocks=(CLOCK_BLOCK, SECOND_BLOCK)):
+        self.U_MHz, self.blocks_spec = U_MHz, tuple(blocks)
+        self._models = {}
+        super().__init__(self.model_at(structure.clock_field(U_MHz)))
+        self.lower = self.lower + [-self.B_RANGE_G]
+        self.upper = self.upper + [self.B_RANGE_G]
+
+    def model_at(self, B_G):
+        key = round(float(B_G), 12)
+        if key not in self._models:
+            if len(self._models) > 64:
+                self._models.clear()
+            self._models[key] = Model(Structure(key, self.U_MHz), block=self.blocks_spec[0], extra_blocks=self.blocks_spec[1:])
+        return self._models[key]
+
+    def settings(self, x):
+        D, dk = 10 ** x[0], x[3]
+        self.model = self.model_at(x[6])
+        return FieldComb(D, T.placement_for(D, dk, x[2]), 10 ** x[1], dk, x[4], 10 ** x[5], float(x[6]))
+
+    def coordinates(self, s):
+        return np.append(super().coordinates(s), s.B_G)
+
+    def build(self, s, N=None, nodes=None):
+        self.model = self.model_at(s.B_G)
+        return super().build(s, N, nodes)
+
+    def describe_model(self):
+        return dict(field="optimized", U_MHz=self.U_MHz, motion=self.motion.name, N=self.N,
+                    blocks=[dict(ground=list(b["ground"]), excited=list(b["excited"])) for b in self.blocks_spec])
+
+    def describe(self, s):
+        self.model = self.model_at(s.B_G)
+        d = super().describe(s)
+        d["B_G"] = s.B_G
         return d
 
 

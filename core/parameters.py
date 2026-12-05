@@ -75,7 +75,7 @@ PARAMETERS = [
               "R ≤ %.1f" % R_MAX, "optimized with the detuning and the forward power", 4),
     Parameter("magnetic field", "%s G along the fiber axis, at which the clock frequency in the lattice is stationary in the field"
               % _fmt(CLOCK_FIELD_G, 3), "the Zeeman shifts, diagonalized with the hyperfine and Stark terms", 5, 5),
-    Parameter("magnetic field, optimized", "along the fiber axis", "a fifth setting, which places the second dark resonance", 6),
+    Parameter("magnetic field, optimized", "along the fiber axis", "a setting of the search, which shifts the second dark resonance against the first", 6),
     Parameter("trap polarization", "linear, transverse to the axis", "no vector light shift; the Stark shift is diagonalized with the "
               "hyperfine and Zeeman terms", 5),
     Parameter("position of the atoms", "on the fiber axis, at the bottom of a lattice site", "all atoms share the same dynamics", 1, 7),
