@@ -21,11 +21,11 @@ Chapters 0 to 3 are complete; the folders of the later chapters are added as eac
 | 8 | `08_frozen_cloud` | The atoms distributed in three dimensions at the radial and axial temperatures of each start, frozen at their positions across the transverse profiles of the lattice and of the 795 nm light, so that the settings are optimized for the whole cloud rather than for an atom on the axis. |
 | 9 | `09_semiclassical_monte_carlo` | Radial motion through these profiles, with the internal and axial dynamics treated quantum mechanically. |
 | 10 | `10_quantum_monte_carlo` | Quantum trajectories in which each spontaneous emission carries the quantum jump, the axial recoil and the radial recoil together. |
-| 11 | `11_cooling_beam_mode` | The guided mode of the 795 nm light in a fiber whose 1064 nm mode has a radius of 19 µm, in place of the assumption of equal radii. |
-| 12 | `12_two_tone_aom` | Two radio-frequency tones of slightly different frequency and free relative amplitude on the acousto-optic modulator, to address the radial spread of the light shift. |
+| 11 | `11_cooling_beam_mode` | Going beyond the assumption of the wavelenght independence of the waists in the guided mode of the hollow core fiber. |
+| 12 | `12_two_tone_aom` | Two radio-frequency tones of slightly different frequency and free relative amplitude on the acousto-optic modulator, to mitigate the degradation of the cooling due to the non homogeneous optical intensity on the guided mode. |
 | 13 | `13_second_eom_sideband` | The lower first-order and the second-order sidebands of the electro-optic modulator. |
 | 14 | `14_trap_power` | A lattice of 1 W per beam instead of 500 mW: a deeper trap, a higher axial frequency and a smaller Lamb–Dicke parameter. |
-| 15 | `15_lp02_trap` | A lattice in the LP02 mode of the fiber. |
+| 15 | `15_lp02_trap` | A lattice in the LP02 mode of the fiber, to increase confinement and . |
 | 16 | `16_trap_scattering` | The photons scattered from the lattice light. |
 | 17 | `17_trap_wavelength` | A lattice wavelength between 820 and 900 nm, where multi-watt sources are available: the larger polarizability lowers the power needed for a given depth, at the cost of stronger scattering and larger differential light shifts. |
 | 18 | `18_intensity_noise` | The relative intensity noise of the cooling light and of the lattice light, which moves the narrow resonance and heats the axial motion parametrically. |
