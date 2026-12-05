@@ -4,7 +4,7 @@ drawing breaking a rule. Each rule has a test in selftest().
  1. Full structure. Every level is an exact eigenstate of the hyperfine, Zeeman and trap Stark terms, taken from core.structure, the same
     diagonalization the computations use; only sublevels that exist are drawn.
  2. Light shifts. Each level is drawn twice: its light-free position as a thin gray line, its position in the trap light as a solid line.
-    A dotted gray line marks each hyperfine level without field and without trap light.
+    A dotted gray line marks each bare hyperfine level, without field and without trap light.
  3. One frequency scale, with a scale bar. A gap larger than max_gap_MHz (the ground hyperfine splitting) is cut, and the optical gap between
     5S1/2 and 5P1/2 is always cut and drawn large; each cut is marked and labeled with its true size.
  4. One arrow per transition: one tone, one ground sublevel, one excited sublevel. Every transition with a nonzero dipole between drawn
@@ -17,9 +17,11 @@ drawing breaking a rule. Each rule has a test in selftest().
     No two texts overlap.
  7. A single-photon resonance (|Delta| < Gamma) and a two-photon resonance of two tones (|delta| < TWO_PHOTON_MHZ) are marked.
  8. One color per sideband of the electro-optic modulator, kept before and after the acousto-optic modulator (core.style.TONES).
- 9. Arrow width in points = k |Omega| / 2 pi, with one k for the figure, no offset and no minimum; the legend shows widths of round values.
+ 9. Arrow width in points = k |Omega| / 2 pi, with one k for the figure, no offset and no minimum; the legend shows the widths of round
+    values of Omega/2pi in one entry.
 10. Light traveling forward (+z) is solid, backward (-z) is dashed.
-11. The legend names each tone with its direction, polarization and Omega/2pi; the clock states are drawn thicker.
+11. The legend names each tone with its sideband, direction and polarization, and the table gives its Omega/2pi on each transition; the
+    clock states are drawn thicker.
 12. White margins: the figure is saved through core.style.save.
 13. Filled circles on |1,-1> and |2,+1>, the clock states held in superposition, with their kets.
 14. The excited sublevels of the interference, as declared by the caller, are drawn in red, and each is the vertex of a marked two-photon
@@ -694,7 +696,7 @@ def check(dr, with_legend=False):
         for t in dr.tones:
             if not any(_same(_legend_entry(dr, t), x) for x in texts):
                 _refuse(11, "the legend does not name the tone %r with its direction, polarization and Omega" % t.name)
-        if len([t for t in texts if t.startswith("width for")]) < 2:
+        if not any(_same(x, "Ω/2π = %s MHz" % ", ".join("%g" % v for v in width_key(dr))) for x in texts):
             _refuse(9, "the legend does not show sample widths")
         if dr.table is None or sorted(dr.table["cells"]) != list(range(len(dr.arrows))):
             _refuse(6, "the table does not list every arrow once")
@@ -708,15 +710,19 @@ def check(dr, with_legend=False):
 
 
 def _legend_entry(dr, t):
-    A = structure.absorption(dr.B_G, dr.depth_MHz)
-    (Fg, mg), (Fe, me) = t.reference
-    full = levels(dr.B_G, dr.depth_MHz)
-    g = next(l for l in full if l.block == "ground" and (l.F, l.m) == (Fg, mg))
-    e = next(l for l in full if l.block == "excited" and (l.F, l.m) == (Fe, me))
+    """name, sideband, direction and polarization of a tone; its Rabi frequency on each transition is in the table"""
     pol = POL_NAME[next(iter(t.pol))] if len(t.pol) == 1 else "elliptical"
-    return "%s (%s): %s, %s, Ω/2π = %.2f MHz on %s→%s" % (t.name, style.SIDEBAND[t.sideband].replace("-", "−"),
-                                                         "+z" if t.direction > 0 else "−z", pol, rabi(t, g, e, A),
-                                                         _ket(Fg, mg, False), _ket(Fe, me, True))
+    return "%s: %s, %s, %s" % (t.name, style.SIDEBAND[t.sideband].replace("-", "−"), "+z" if t.direction > 0 else "−z", pol)
+
+
+def width_key(dr):
+    """the round values of Omega/2pi whose widths the legend shows: the smallest and the largest at or below the drawn range, and one between"""
+    lo, hi = min(a.rabi for a in dr.arrows), max(a.rabi for a in dr.arrows)
+    grid = (0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50)
+    small = max([v for v in grid if v <= max(lo, 0.1)], default=0.1)
+    large = max([v for v in grid if v <= hi], default=grid[0])
+    middle = [v for v in grid if small < v < large]
+    return sorted({small, large} | ({middle[len(middle) // 2]} if middle else set()))
 
 
 def _wrap(text, width):
@@ -732,42 +738,39 @@ def legend(fig, dr, ncol=1, wrap=None):
     """the legend of the scheme, placed above everything the axes draws, with entries wrapped at wrap characters (default: what fits the
     printed width of the figure in ncol columns)"""
     if wrap is None:
-        wrap = int(fig.get_figwidth() / style.CM / ncol * 6.3) - 8
+        wrap = int(fig.get_figwidth() / style.CM / ncol * 6.3) - 1
+    from matplotlib.legend_handler import HandlerTuple
     hs, labs = [], []
     for t in dr.tones:
         hs.append(Line2D([], [], color=t.color, lw=1.6, ls="-" if t.direction > 0 else style.DASHED))
         labs.append(_legend_entry(dr, t))
-    lo, hi = min(a.rabi for a in dr.arrows), max(a.rabi for a in dr.arrows)
-    grid = (0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50)
-    small = max([v for v in grid if v <= max(lo, 0.1)], default=0.1)
-    large = max([v for v in grid if v <= hi], default=grid[0])
-    middle = [v for v in grid if small < v < large]
-    for v in sorted({small, large} | ({middle[len(middle) // 2]} if middle else set())):
-        hs.append(Line2D([], [], color=style.INK, lw=dr.width_per_MHz * v))
-        labs.append("width for Ω/2π = %g MHz" % v)
+    values = width_key(dr)
+    hs.append(tuple(Line2D([], [], color=style.INK, lw=dr.width_per_MHz * v) for v in values))
+    labs.append("Ω/2π = %s MHz" % ", ".join("%g" % v for v in values))
     if any(l.interference for l in dr.levels):
         hs.append(Line2D([], [], color=RED, lw=RED_PT))
-        labs.append("excited sublevel of the interference")
+        labs.append("interference sublevel")
     if dr.dots:
         hs.append(Line2D([], [], marker="o", ms=4.5, mfc=style.INK, mec=style.INK, ls="none"))
-        labs.append("clock states, in superposition")
+        labs.append("clock states")
     if any(m[0] == "single" for m in dr.markers):
         hs.append(Line2D([], [], marker="*", ms=7, mfc="white", mec=style.INK, ls="none"))
-        labs.append("single-photon resonance, |Δ| < Γ")
+        labs.append("single-photon resonance")
     if any(m[0] == "two" for m in dr.markers):
         hs.append(Line2D([], [], marker="o", ms=6, mfc="none", mec=style.INK, ls="none"))
-        labs.append("two-photon resonance, |δ|/2π < %g MHz" % TWO_PHOTON_MHZ)
+        labs.append("two-photon resonance")
     hs.append(Line2D([], [], color=style.INK, lw=0.9, ls=(0, (2.0, 1.2))))
-    labs.append("virtual level of a tone")
+    labs.append("virtual level")
     hs.append(Line2D([], [], color=style.LIGHT, lw=FREE_PT))
-    labs.append("level without the trap light")
+    labs.append("light-free level")
     hs.append(Line2D([], [], color=style.LIGHT, lw=0.6, ls=BARE_STYLE))
-    labs.append("hyperfine level without field and trap light")
+    labs.append("bare level")
     labs = [_wrap(t, wrap) for t in labs]
     fig.canvas.draw()
     box = dr.ax.get_tightbbox(fig.canvas.get_renderer()).transformed(fig.transFigure.inverted())
     dr.legend = fig.legend(hs, labs, loc="lower center", bbox_to_anchor=(0.5 * (box.x0 + box.x1), box.y1 + 0.01), ncol=ncol,
-                           fontsize=style.TEXT_MIN_PT, frameon=False, handlelength=2.6, columnspacing=1.4)
+                           fontsize=style.TEXT_MIN_PT, frameon=False, handlelength=2.6, columnspacing=1.4,
+                           handler_map={tuple: HandlerTuple(ndivide=None, pad=0.6)})
     return dr.legend
 
 
