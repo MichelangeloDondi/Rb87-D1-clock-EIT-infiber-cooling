@@ -11,10 +11,11 @@ drawing breaking a rule. Each rule has a test in selftest().
     sublevels whose virtual level lies within window_MHz of the excited levels is drawn; the others are returned for the caption.
  5. The tip of an arrow is at the center of its excited sublevel in x and at the tone's frequency in y, where a short dashed bar of the
     tone's color marks the virtual level; the arrow starts at the center of its ground sublevel.
- 6. Every arrow carries a numbered tag at its virtual level, in the color of its tone, and the table of the figure lists each arrow with its
-    tag, tone, transition, Rabi frequency and detuning in MHz as X(+S+Z=Y): X from the shifted transition, S its Stark shift, Z its Zeeman
-    shift, and Y = X + S + Z from the unshifted transition. Arrows of one tone from one ground sublevel that end at one point share a tag.
-    No two texts overlap.
+ 6. Every arrow carries a letter at its virtual level, in the color of its tone; arrows of one tone from one ground sublevel that end at
+    one point share it. The table of the figure lists each arrow as the letter and the excited hyperfine level it addresses (a1, a2), with
+    its tone, transition, Rabi frequency and detuning in MHz as X(+S+Z=Y): X from the shifted transition, S its Stark shift, Z its Zeeman
+    shift, and Y = X + S + Z from the unshifted transition. Transitions beyond the drawn range are listed below the arrows. No two texts
+    overlap.
  7. A single-photon resonance (|Delta| < Gamma) and a two-photon resonance of two tones (|delta| < TWO_PHOTON_MHZ) are marked.
  8. One color per sideband of the electro-optic modulator, kept before and after the acousto-optic modulator (core.style.TONES).
  9. Arrow width in points = k |Omega| / 2 pi, with one k for the figure, no offset and no minimum; the legend shows the widths of round
@@ -237,10 +238,31 @@ def _transition(a):
     return "%s→%s" % (_ket(a.g.F, a.g.m, False), _ket(a.e.F, a.e.m, True))
 
 
+def _letters(n):
+    """a, b, ..., z, aa, ab, ...: the n-th tag"""
+    out = ""
+    n += 1
+    while n:
+        n, r = divmod(n - 1, 26)
+        out = chr(97 + r) + out
+    return out
+
+
+def _label(dr, i):
+    """the label of arrow i in the table: its tag and the excited hyperfine level it addresses, as a1 or a2"""
+    return "%s%d" % (dr.tags[i], dr.arrows[i].e.F)
+
+
 def _row(dr, i):
-    """the table row of arrow i: tag, tone, transition, Omega/2pi (MHz), Delta/2pi (MHz) as X(+S+Z=Y)"""
+    """the table row of arrow i: label, tone, transition, Omega/2pi (MHz), Delta/2pi (MHz) as X(+S+Z=Y)"""
     a = dr.arrows[i]
-    return [str(dr.tags[i]), dr.tones[a.tone].name, _transition(a), "%.2f" % a.rabi, _decomposition(a)]
+    return [_label(dr, i), dr.tones[a.tone].name, _transition(a), "%.2f" % a.rabi, _decomposition(a)]
+
+
+def _row_outside(dr, j):
+    """the table row of a transition driven beyond the drawn range, which has no arrow"""
+    a = dr.outside[j]
+    return ["", dr.tones[a.tone].name, _transition(a), "%.2f" % a.rabi, _decomposition(a)]
 
 
 def _notes(dr):
@@ -248,10 +270,11 @@ def _notes(dr):
     out = []
     for kind, mk, delta, idx in dr.markers:
         if kind == "two":
-            out.append("δ/2π = %s kHz: the detuning of tag %d less that of tag %d" % (_signed(delta * 1e3, 2), dr.tags[idx[0]],
-                                                                                        dr.tags[idx[1]]))
-    out.append("Ω/2π and Δ/2π in MHz; Δ/2π as X(+S+Z=Y): the detuning from the shifted transition, its Stark and Zeeman shifts, and the "
-               "detuning from the unshifted transition")
+            out.append("δ/2π = %s kHz is the detuning of %s minus that of %s." % (_signed(delta * 1e3, 2), _label(dr, idx[0]),
+                                                                                     _label(dr, idx[1])))
+    out.append("Ω/2π and Δ/2π in MHz. Δ/2π is given as X(+S+Z=Y): the detuning X from the shifted transition, its Stark shift S and "
+               "Zeeman shift Z, and the detuning Y from the unshifted transition. Each label gives the letter of the arrow and the "
+               "excited hyperfine level F′ that it addresses.")
     return out
 
 
@@ -388,7 +411,7 @@ def _assign_tags(dr):
     for i in sorted(range(len(dr.arrows)), key=lambda i: (dr.arrows[i].tone, dr.arrows[i].g.F, dr.arrows[i].g.m, dr.arrows[i].e.m)):
         a = dr.arrows[i]
         key = (a.tone, a.g, a.e.m)
-        key_to_tag.setdefault(key, len(key_to_tag) + 1)
+        key_to_tag.setdefault(key, _letters(len(key_to_tag)))
         dr.tags[i] = key_to_tag[key]
 
 
@@ -400,7 +423,7 @@ def _place_tags(dr):
     for i, a in enumerate(dr.arrows):
         tag = dr.tags[i]
         if tag not in dr.tag_texts:
-            dr.tag_texts[tag] = ax.text(a.tip[0], a.tip[1], str(tag), color=dr.tones[a.tone].color, fontsize=style.TEXT_MIN_PT,
+            dr.tag_texts[tag] = ax.text(a.tip[0], a.tip[1], tag, color=dr.tones[a.tone].color, fontsize=style.TEXT_MIN_PT,
                                         fontweight="bold", ha="left", va="center", zorder=8)
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
@@ -435,7 +458,7 @@ def _place_tags(dr):
             if cost == 0.0:
                 break
         if best is None:
-            _refuse(6, "no free place for the tag %d" % tag)
+            _refuse(6, "no free place for the tag %s" % tag)
         _, x, y, ha, va = best
         txt.set_ha(ha)
         txt.set_va(va)
@@ -448,27 +471,37 @@ def table(fig, dr, rect, blocks=1):
     ax = fig.add_axes(rect)
     ax.set_gid("decoration")
     ax.axis("off")
-    order = sorted(range(len(dr.arrows)), key=lambda i: (dr.tags[i], -dr.arrows[i].e.F))
+    order = sorted(range(len(dr.arrows)), key=lambda i: (len(dr.tags[i]), dr.tags[i], dr.arrows[i].e.F))
     header = ["", "tone", "transition", "Ω/2π", "Δ/2π"]
     kw = dict(fontsize=style.TEXT_MIN_PT, transform=ax.transAxes, va="top")
-    cells, heads = {}, []
+    cells, heads, outside = {}, [], {}
     for b in range(blocks):
         heads.append([ax.text(0, 1, h, ha="left", fontweight="bold", **kw) for h in header])
     for i in order:
         color = dr.tones[dr.arrows[i].tone].color
         cells[i] = [ax.text(0, 1, c, ha="left", color=color if k_ < 2 else style.INK, fontweight="bold" if k_ == 0 else "normal", **kw)
                     for k_, c in enumerate(_row(dr, i))]
+    rows_out = []
+    if dr.outside:
+        rows_out.append([ax.text(0, 1, "", **kw), ax.text(0, 1, "beyond the drawn range", ha="left", style="italic", **kw)] +
+                        [ax.text(0, 1, "", **kw) for _ in range(3)])
+        for j in range(len(dr.outside)):
+            color = dr.tones[dr.outside[j].tone].color
+            outside[j] = [ax.text(0, 1, c, ha="left", color=color if k_ < 2 else style.INK, **kw) for k_, c in enumerate(_row_outside(dr, j))]
+            rows_out.append(outside[j])
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
     box = ax.get_window_extent(r)
-    widths = [max([heads[0][c].get_window_extent(r).width] + [cells[i][c].get_window_extent(r).width for i in order]) for c in range(5)]
+    every = [cells[i] for i in order] + [row for row in rows_out[1:]]
+    widths = [max([heads[0][c].get_window_extent(r).width] + [row[c].get_window_extent(r).width for row in every]) for c in range(5)]
     height = heads[0][1].get_window_extent(r).height * 1.3
     gap = 6.0
     block_width = sum(widths) + gap * 4
-    per_block = int(np.ceil(len(order) / blocks))
+    body = [cells[i] for i in order] + rows_out
+    per_block = int(np.ceil(len(body) / blocks))
     for b in range(blocks):
         x0 = box.x0 + b * (block_width + 3 * gap)
-        rows = [heads[b]] + [cells[i] for i in order[b * per_block:(b + 1) * per_block]]
+        rows = [heads[b]] + body[b * per_block:(b + 1) * per_block]
         for k_, row in enumerate(rows):
             x = x0
             for c, t in enumerate(row):
@@ -482,7 +515,7 @@ def table(fig, dr, rect, blocks=1):
     for k_ in range(1, len(notes)):
         prev = notes[k_ - 1].get_window_extent(r)
         notes[k_].set_position((0, (prev.y0 - 2 - box.y0) / box.height))
-    dr.table = dict(ax=ax, heads=heads, cells=cells, notes=notes)
+    dr.table = dict(ax=ax, heads=heads, cells=cells, outside=outside, notes=notes)
     return ax
 
 
@@ -608,7 +641,7 @@ def check(dr, with_legend=False):
         _refuse(6, "an arrow has no tag")
     for i, a in enumerate(dr.arrows):
         t = dr.tag_texts.get(dr.tags[i])
-        if t is None or t.get_text() != str(dr.tags[i]) or matplotlib.colors.to_hex(t.get_color()) != dr.tones[a.tone].color.lower():
+        if t is None or t.get_text() != dr.tags[i] or matplotlib.colors.to_hex(t.get_color()) != dr.tones[a.tone].color.lower():
             _refuse(6, "an arrow's tag is missing or not in the color of its tone")
         b = dr.tags[i]
         if any(dr.tags[j] == b and (dr.arrows[j].tone, dr.arrows[j].g, dr.arrows[j].tip) != (a.tone, a.g, a.tip) for j in dr.tags):
@@ -631,7 +664,7 @@ def check(dr, with_legend=False):
         tip = next(dr.arrows[i].tip for i, g in dr.tags.items() if g == tag)
         if np.hypot(*(dr.ax.transData.transform(tip) - np.array([t.get_window_extent(r).x0 + t.get_window_extent(r).x1,
                                                                     t.get_window_extent(r).y0 + t.get_window_extent(r).y1]) / 2)) > 90:
-            _refuse(6, "the tag %d is far from its virtual level" % tag)
+            _refuse(6, "the tag %s is far from its virtual level" % tag)
     # rule 7
     need_single = {i for i, a in enumerate(dr.arrows) if abs(a.detuning) < GAMMA_MHZ}
     if need_single != {m[3][0] for m in dr.markers if m[0] == "single"}:
@@ -703,6 +736,9 @@ def check(dr, with_legend=False):
         for i, cells in dr.table["cells"].items():
             if [c.get_text() for c in cells] != _row(dr, i):
                 _refuse(6, "a row of the table does not state its arrow")
+        if sorted(dr.table["outside"]) != list(range(len(dr.outside))) or \
+                any([c.get_text() for c in cells] != _row_outside(dr, j) for j, cells in dr.table["outside"].items()):
+            _refuse(4, "the table does not list every transition beyond the drawn range")
         notes = [" ".join(n.get_text().split()) for n in dr.table["notes"]]
         if notes != [" ".join(n.split()) for n in _notes(dr)]:
             _refuse(6, "the notes of the table do not state the two-photon detunings and the key of the detunings")
@@ -784,7 +820,7 @@ def save(fig, dr, stem):
 LAMBDA = {("ground", 1, -1), ("ground", 2, 1), ("excited", 2, 0)}
 
 
-def comb(Delta_MHz, B_G, depth_MHz, aom_MHz=-800.0, rabi_reduced=(20.0, 2.0, 3.6, 11.0)):
+def comb(Delta_MHz, B_G, depth_MHz, aom_MHz, rabi_reduced=(20.0, 2.0, 3.6, 11.0)):
     """the four tones of one laser, one electro-optic modulator and one double-passed acousto-optic modulator in back-reflection: the
     carrier and the +1 sideband travel forward (sigma-); after the modulator's shift aom_MHz and the reflection both travel backward
     (sigma+). The control is the forward carrier, Delta_MHz above |2,+1> -> |2',0>; the probe is the backward +1 sideband, two-photon
@@ -807,7 +843,7 @@ def _example(tones=None, keep=None, interference=((2, 0),), bare=False):
     B = 0.0 if bare else structure.clock_field(U)
     lv = levels(B, U, keep, interference)
     if tones is None:
-        tones = comb(200.0, B, U)
+        tones = comb(200.0, B, U, aom_MHz=-800.0)             # an illustrative shift; the shift is a setting of chapter 3
         if keep is not None:
             tones = tones[:2]
     style.setup()
@@ -908,12 +944,12 @@ def selftest(verbose=True):
     dr.table["cells"][0][4].set_text(dr.table["cells"][0][4].get_text() + "1")
     ok &= _expect_refusal(6, lambda: check(dr, with_legend=True))
     fig, dr = fresh()
-    dr.tag_texts[1].set_text("2")
+    dr.tag_texts["a"].set_text("b")
     ok &= _expect_refusal(6, lambda: check(dr))
     fig, dr = fresh()
-    dr.tag_texts[2].set_position(dr.tag_texts[1].get_position())
-    dr.tag_texts[2].set_ha(dr.tag_texts[1].get_ha())
-    dr.tag_texts[2].set_va(dr.tag_texts[1].get_va())
+    dr.tag_texts["b"].set_position(dr.tag_texts["a"].get_position())
+    dr.tag_texts["b"].set_ha(dr.tag_texts["a"].get_ha())
+    dr.tag_texts["b"].set_va(dr.tag_texts["a"].get_va())
     ok &= _expect_refusal(6, lambda: check(dr))
     plt.close("all")
     results.append(("6 every arrow tagged, every detuning in the table as X(+S+Z=Y)", ok))

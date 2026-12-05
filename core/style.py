@@ -33,7 +33,8 @@ COLOR = {
     "+1 sideband": OKABE_ITO["bluish_green"],
     "-1 sideband": OKABE_ITO["reddish_purple"],
     "interference sublevel": OKABE_ITO["vermilion"],
-    "master equation": OKABE_ITO["black"],
+    "master equation": OKABE_ITO["black"],        # an exact numerical solution: the master equation or a diagonalization
+    "diagonalization": OKABE_ITO["black"],
     "closed form": OKABE_ITO["orange"],
     "reduced recoil": OKABE_ITO["sky_blue"],
 }
