@@ -39,7 +39,7 @@ def scheme(opt):
     ax = fig.add_axes([0.02, 0.27, 0.96, 0.43])
     dr = LS.draw(ax, lv, tones, B, U)
     LS.table(fig, dr, [0.0, 0.0, 1.0, 0.17])
-    LS.legend(fig, dr, ncol=1)
+    LS.legend(fig, dr, ncol=2)
     LS.save(fig, dr, os.path.join(IMAGES, "fig1_scheme"))
 
 
@@ -112,8 +112,8 @@ def opt_map(m, opt):
 
 
 def optimum(opt):
-    fig, axs = style.figure("two", 6.6, ncols=3)
-    fig.subplots_adjust(left=0.08, right=0.99, bottom=0.19, top=0.76, wspace=0.42)
+    fig, axs = style.figure("two", 6.2, ncols=3)
+    fig.subplots_adjust(left=0.08, right=0.99, bottom=0.2, top=0.8, wspace=0.42)
     t = np.array(opt["times_us"]) * 1e-3
     dotted, thin = (0, (1, 1.5)), 0.8
     c = opt["delta_zero"]["closed"]                       # the closed-form rate equation at the best settings with delta = 0
@@ -122,7 +122,7 @@ def optimum(opt):
     ax.plot(t, opt["n_t"], color=ME, lw=1.2)
     ax.plot(t, opt["n_t_delta_zero"], color=ME, lw=thin, ls=style.DASHED)
     ax.plot(t, closed, color=CF, lw=thin, ls=style.DASHED)
-    ax.axhline(opt["n_ss"], color=style.MUTED, lw=0.6, ls=dotted)
+    ax.axhline(opt["n_ss"], color=ME, lw=thin, ls=dotted)
     ax.set(yscale="log", xlim=(0, 10), ylim=(1e-5, 5), xlabel="time (ms)", ylabel="⟨n⟩")
     ax = axs[1]
     x = [q["value"] for q in opt["scan_power"]]
@@ -137,11 +137,9 @@ def optimum(opt):
     for ax, letter in zip(axs, "abc"):
         style.panel(ax, letter)
     handles = [Line2D([], [], color=ME, lw=1.2), Line2D([], [], color=ME, lw=thin, ls=style.DASHED),
-               Line2D([], [], color=CF, lw=thin, ls=style.DASHED), Line2D([], [], color=ME, lw=thin, ls=dotted),
-               Line2D([], [], color=style.MUTED, lw=0.6, ls=dotted)]
-    fig.legend(handles, ["master equation at the optimum: ⟨n⟩(t) in (a), after 10 ms in (b, c)", "master equation, best settings at δ = 0",
-                         "closed-form rate equation, best settings at δ = 0", "master equation, stationary ⟨n⟩",
-                         "stationary ⟨n⟩ at the optimum"], loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.04))
+               Line2D([], [], color=CF, lw=thin, ls=style.DASHED), Line2D([], [], color=ME, lw=thin, ls=dotted)]
+    fig.legend(handles, ["optimum", "best at δ = 0", "closed form, best at δ = 0", "stationary"], loc="upper center", ncol=4,
+               bbox_to_anchor=(0.5, 1.0))
     style.save(fig, os.path.join(IMAGES, "fig4_optimum"))
 
 
