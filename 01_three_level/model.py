@@ -9,7 +9,7 @@ fields, with energies in units of hbar,
 
 where Delta is the detuning of the control from g2 -> e, delta the two-photon detuning (the probe's detuning minus the control's), omega_z the axial
 trap frequency and eta the Lamb-Dicke parameter of one 795 nm photon. In this chapter the internal levels carry neither Zeeman nor Stark
-shifts, which enter in chapter 3: the detunings are measured from the transitions without field and trap light, and the dipoles of the two
+shifts, which enter in chapter 4: the detunings are measured from the transitions without field and trap light, and the dipoles of the two
 legs are those of core/structure.py at zero field. The trap light enters only through the axial motion. The excited state decays at Gamma into
 g1 and g2 in the ratio of the squared dipoles of the two legs, 1/12 : 1/4, so b1 = 1/4 and b2 = 3/4, and each emitted photon kicks the atom by
 exp(-i eta u x), with

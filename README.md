@@ -9,15 +9,19 @@ Each chapter adds one refinement of the model, places the settings again with th
 | chapter | folder | question |
 |---|---|---|
 | 1 | [`01_three_level`](01_three_level/README.md) | What do the closed forms of EIT cooling predict for a three-level atom with a harmonic axial motion, where do they hold, and which settings give the lowest ⟨n⟩? |
-| 2 | `02_d1_manifold` | How do the sixteen sublevels of the D1 line and the light of one laser, a fiber electro-optic modulator and a double-passed acousto-optic modulator move the optimum, without Zeeman and Stark shifts and with the dark state through \|2′,0⟩ alone? |
-| 3 | `03_stark_zeeman` | What do the Zeeman shifts and the trap's Stark shifts, diagonalized together with the hyperfine structure, change, with the dark state through \|2′,0⟩? |
-| 4 | `04_second_dark_state` | What changes when the dark state through \|2′,1⟩ joins the one through \|2′,0⟩? |
-| 5 | `05_leakage` | Where does the atom leave the clock pair, how do the companion tones bring it back, and what do the dark states through \|1′,0⟩ and \|1′,1⟩ add? |
-| 6 | `06_frozen_cloud` | What does a cloud at 200 µK radial and 30 µK axial reach when its atoms sit at fixed radii across the LP01 profiles of the trap and the 795 nm light? |
-| 7 | `07_semiclassical_monte_carlo` | What changes when the atoms move radially through these profiles, with quantum internal and axial dynamics? |
-| 8 | `08_quantum_monte_carlo` | What changes when each spontaneous emission gives the quantum jump, the axial kick and the radial recoil together? |
-| 9 | `09_two_tone_aom` | Can a second radio-frequency tone on the acousto-optic modulator compensate the radial spread of the light shift? |
-| 10 | `10_lp02_trap` | What does a 1064 nm trap in the LP02 mode change? |
+| 2 | `02_eom_aom` | How do one laser, a fiber electro-optic modulator and a 200 MHz acousto-optic modulator double-passed in second order tie the frequencies and powers of the control and the probe together, and which repumpers come with them? |
+| 3 | `03_d1_manifold` | How do the sixteen sublevels of the D1 line, driven by these four tones, move the optimum, without Zeeman and Stark shifts and with the dark state through \|2′,0⟩ alone? |
+| 4 | `04_stark_zeeman` | What do the Zeeman shifts and the trap's Stark shifts, diagonalized together with the hyperfine structure, change? |
+| 5 | `05_second_dark_state` | What changes when the dark state through \|2′,1⟩ joins the one through \|2′,0⟩? |
+| 6 | `06_leakage` | Where does the atom leave the clock pair, how do the repumpers bring it back, and what do the dark states through \|1′,0⟩ and \|1′,1⟩ add? |
+| 7 | `07_frozen_cloud` | What does a cloud at 200 µK radial and 30 µK axial reach when its atoms sit at fixed radii across the LP01 profiles of the trap and the 795 nm light? |
+| 8 | `08_semiclassical_monte_carlo` | What changes when the atoms move radially through these profiles, with quantum internal and axial dynamics? |
+| 9 | `09_quantum_monte_carlo` | What changes when each spontaneous emission gives the quantum jump, the axial kick and the radial recoil together? |
+| 10 | `10_two_tone_aom` | Can a second radio-frequency tone on the acousto-optic modulator compensate the radial spread of the light shift? |
+| 11 | `11_second_eom_sideband` | What does the other first-order sideband of the electro-optic modulator add? |
+| 12 | `12_lp02_trap` | What does a 1064 nm trap in the LP02 mode change? |
+| 13 | `13_trap_scattering` | What do the photons scattered from the trapping light cost? |
+| 14 | `14_trap_wavelength` | What does a trap at 820 to 900 nm, where cheap lasers of several watts exist, change? |
 
 ## Notation
 
