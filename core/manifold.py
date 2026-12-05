@@ -87,24 +87,31 @@ def _log_after(args):
         return BAD
 
 
-def pattern_search(problem, x0, start, pool, max_iterations=60, scale=1.0):
+def pattern_search(problem, x0, start, pool, max_iterations=60, scale=1.0, expand=1.0):
     """a parallel compass search on log <n> after 10 ms: at each iteration the 2n points x +- step_i e_i are evaluated together; the best
-    replaces x if it lowers log <n> by more than 1e-4, and otherwise every step is halved, until each step is below its tolerance"""
+    replaces x if it lowers log <n> by more than 1e-4, and otherwise every step is halved, until each step is below its tolerance. With
+    expand > 1, a move that repeats the previous one, along the same coordinate and in the same direction, doubles the step of that
+    coordinate, up to expand times its initial value, so that a long valley is followed in few iterations"""
     x = np.array(x0, float)
-    steps = scale * np.array(problem.steps, float)
+    first = scale * np.array(problem.steps, float)
+    steps = first.copy()
     fx = pool.map(_log_after, [(problem, x, start)])[0]
-    evaluations, iterations, path = 1, 0, [(x.tolist(), fx)]
+    evaluations, iterations, path, last = 1, 0, [(x.tolist(), fx)], None
     while iterations < max_iterations:
         iterations += 1
         cands = [problem.clip(x + sgn * steps[i] * np.eye(len(x))[i]) for i in range(len(x)) for sgn in (1, -1)]
         vals = pool.map(_log_after, [(problem, c, start) for c in cands], chunksize=1)
         evaluations += len(cands)
-        i = int(np.argmin(vals))
-        if vals[i] < fx - 1e-4:
-            x, fx = cands[i], vals[i]
+        k = int(np.argmin(vals))
+        if vals[k] < fx - 1e-4:
+            x, fx = cands[k], vals[k]
             path.append((x.tolist(), fx))
+            if k == last:
+                steps[k // 2] = min(2 * steps[k // 2], expand * first[k // 2])
+            last = k
         else:
             steps = steps / 2
+            last = None
         if np.all(steps < problem.tolerances):
             return x, fx, dict(evaluations=evaluations, iterations=iterations, converged=True, path=path)
     return x, fx, dict(evaluations=evaluations, iterations=iterations, converged=False, path=path)
@@ -122,12 +129,23 @@ def start_record(problem, start):
     return dict(name=start, T_radial_uK=O.par.STARTS[start][0], T_axial_uK=O.par.STARTS[start][1], nbar=float(p @ np.arange(problem.N)))
 
 
-def run_optimum(problem, directory, x0, start="default", workers=WORKERS):
-    """the optimum for the named start, searched from the coordinates x0. A start other than the default begins at the default optimum, and
-    its search begins with steps four times smaller"""
+def run_optimum(problem, directory, x0, start="default", workers=WORKERS, resume=False, expand=1.0):
+    """the optimum for the named start, searched from the coordinates x0 (see pattern_search for expand). A start other than the default
+    begins at the default optimum, and its search begins with steps four times smaller. With resume, a search that ended at its limit of
+    iterations continues from its last point with steps four times smaller, and the stored path keeps its beginning; a search that
+    converged is left as it is"""
     t0 = time.time()
+    prior = O.load(directory, O.filename("optimum", start))["refinement"] if resume else None
+    if prior is not None and prior["converged"]:
+        return
+    if prior is not None:
+        x0 = prior["x"]
     with Pool(workers) as pool:
-        x, fx, info = pattern_search(problem, x0, start, pool, scale=1.0 if start == "default" else 0.25)
+        x, fx, info = pattern_search(problem, x0, start, pool, scale=1.0 if start == "default" and prior is None else 0.25, expand=expand)
+        if prior is not None:
+            info.update(path=prior["path"] + info["path"][1:], evaluations=prior["evaluations"] + info["evaluations"],
+                        iterations=prior["iterations"] + info["iterations"], resumed_after=prior["iterations"])
+            x0 = prior["path"][0][0]
         s = problem.settings(x)
         power = np.linspace(-8.0, 8.0, 21)
         detuning = np.linspace(-12.0, 12.0, 21)
@@ -144,7 +162,7 @@ def run_optimum(problem, directory, x0, start="default", workers=WORKERS):
     L = problem.build(s, problem.N)
     pops = [motional_populations(L, problem.initial(L, start)).tolist()] * (len(O.DYNAMICS_TIMES_US) - len(later)) + pops
     rec = start_record(problem, start)
-    refinement = dict(x=x.tolist(), n_10ms=float(np.exp(fx)), seconds=time.time() - t0, **info)
+    refinement = dict(x=x.tolist(), n_10ms=float(np.exp(fx)), seconds=time.time() - t0 + (prior["seconds"] if prior else 0.0), **info)
     O.save(directory, O.filename("optimum", start), dict(
         start=rec, model=problem.describe_model(), settings=problem.describe(s), coordinates=problem.names, refinement=refinement,
         x0=list(map(float, x0)), n_10ms=n10, lost_10ms=lost, n_ss=nss, loss_rate_per_s=loss_rate, P0_10ms=pops[-1][0],

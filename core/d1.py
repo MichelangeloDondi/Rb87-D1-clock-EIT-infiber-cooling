@@ -5,7 +5,7 @@ the full diagonalization of the hyperfine, Zeeman and Stark terms. Each tone has
 polarization q (+1 for sigma+, -1 for sigma-), a direction (+1 along +z, -1 along -z) and a reduced Rabi frequency Omega_0/2pi = d E_0/h,
 so that it drives g -> e with Omega = Omega_0 A_q[e, g] at the detuning D = f - (E_e - E_g).
 
-The couplings are treated in two ways (chapter 2, appendix A):
+The couplings are treated in two ways (chapter 3, Appendix C):
   - the coherent block: the probe on |g_a> -> |e> and the control on |g_b> -> |e>, for the excited sublevels e of the block, enter the
     Hamiltonian with the recoil of the absorbed photon, in the frame rotating with the two tones, as in chapter 1;
   - every other coupling of a tone to a transition is eliminated adiabatically: it shifts the ground sublevel by Omega^2 D / (Gamma^2 +
@@ -213,7 +213,7 @@ def clock_shifts(model, tones, probe, control):
 
 @dataclass(frozen=True)
 class Independent:
-    """the settings of chapter 2, four tones set independently: the control detuning Delta (MHz) from |2,+1> -> |2',0>, the placement p and
+    """the settings of chapter 3, four tones set independently: the control detuning Delta (MHz) from |2,+1> -> |2',0>, the placement p and
     the probe ratio r of chapter 1, the two-photon detuning delta_eff (kHz) between the light-shifted clock states, and for each repumper
     its detuning (MHz) from its reference transition and its Rabi frequency (MHz) on it"""
     Delta_MHz: float
@@ -255,7 +255,7 @@ class Independent:
 
 
 class IndependentProblem:
-    """chapter 2: the D1 manifold with the four tones set independently, searched in the coordinates
+    """chapter 3: the D1 manifold with the four tones set independently, searched in the coordinates
     log10 Delta, log10 r, epsilon (kHz), delta_eff (kHz), the F = 1 repumper detuning (MHz) and log10 Rabi frequency, and the same for the
     F = 2 repumper. epsilon is the offset of the narrow resonance from the red sideband, delta_+ = omega_z + delta_eff + epsilon, so that
     the valley of <n> runs along a coordinate (chapter 1)"""
@@ -329,10 +329,10 @@ class IndependentProblem:
         return d
 
 
-# the four tones of one laser, an electro-optic and an acousto-optic modulator (chapter 3) ---------------------------------------------------
+# the four tones of one laser, an electro-optic and an acousto-optic modulator (chapter 4) ---------------------------------------------------
 @dataclass(frozen=True)
 class Comb:
-    """the settings of chapter 3: Delta, the placement, the probe ratio and delta_eff as in chapter 2, the frequency shift f_A (MHz) of the
+    """the settings of chapter 4: Delta, the placement, the probe ratio and delta_eff as in chapter 3, the frequency shift f_A (MHz) of the
     backward beam by the acousto-optic modulator, and the back-reflection R. The forward beam carries the carrier of the electro-optic
     modulator (the control) and its +1 sideband (the F = 1 repumper), both sigma-; the backward beam carries the same two tones shifted by
     f_A, sigma+, with the power fraction R: the carrier is the F = 2 repumper and the +1 sideband the probe"""
@@ -375,7 +375,7 @@ class Comb:
 
 
 class CombProblem(IndependentProblem):
-    """chapter 3 and the chapters that follow it: the D1 manifold driven by the four tones of one laser, searched in the coordinates
+    """chapter 4 and the chapters that follow it: the D1 manifold driven by the four tones of one laser, searched in the coordinates
     log10 Delta, log10 r, epsilon (kHz), delta_eff (kHz), f_A (MHz) and log10 R, with 0 < R <= R_MAX and f_EOM within the range of the
     modulator"""
     names = ["log10 Delta/2pi (MHz)", "log10 r", "epsilon/2pi (kHz)", "delta_eff/2pi (kHz)", "f_A (MHz)", "log10 R"]

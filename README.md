@@ -6,14 +6,14 @@ The study proceeds in chapters. Chapter 0 derives the theory of EIT cooling in t
 
 ## Chapters
 
-Chapters 0 to 2 are complete; the folders of the later chapters are added as each is completed.
+Chapters 0 to 3 are complete; the folders of the later chapters are added as each is completed.
 
 | chapter | folder | subject |
 |---|---|---|
 | 0 | [`00_theory`](00_theory/README.md) | The theory of EIT cooling: the dark and dressed states, the excitation spectrum, the cooling and heating rates and the limit of cooling, each checked against an exact diagonalization. |
 | 1 | [`01_three_level`](01_three_level/README.md) | The three-level model: the validity of the closed-form cooling rates, and the optimum of four independent settings. |
 | 2 | [`02_lattice_motion`](02_lattice_motion/README.md) | The axial motion in one site of the lattice in place of the harmonic oscillator: the sideband frequencies decrease by about the recoil energy of a lattice photon per quantum, so that the narrow resonance no longer addresses every level. |
-| 3 | `03_d1_manifold` | The sixteen sublevels of the D1 line driven by the control, the probe and two repumping tones set independently, without Zeeman and Stark shifts, with the dark resonance through \|2′,0⟩. |
+| 3 | [`03_d1_manifold`](03_d1_manifold/README.md) | The sixteen sublevels of the D1 line driven by the control, the probe and two repumping tones set independently, without Zeeman and Stark shifts, with the dark resonance through \|2′,0⟩. |
 | 4 | `04_eom_aom` | One laser, a fiber electro-optic modulator and a double-passed acousto-optic modulator: the four tones tied together, with the modulation frequency and index, the acousto-optic shift and the back-reflection (0 < R ≤ 0.5) as settings. |
 | 5 | `05_stark_zeeman` | The Zeeman shifts at the field of 3.23 G at which the clock transition in the lattice is insensitive to the field to first order, and the Stark shifts of the lattice, diagonalized together with the hyperfine structure. |
 | 6 | `06_second_dark_state` | The second dark resonance, through \|2′,1⟩ on the same excited level F′ = 2, with the magnetic field as an additional setting, explored for both signs of the field. |
@@ -41,6 +41,9 @@ Chapters 0 to 2 are complete; the folders of the later chapters are added as eac
 |---|---|---|---|---|---|
 | [1. The three-level model](01_three_level/README.md) | — | 1.04 × 10⁻⁴ | 0.9999 | 244.1 | 0.0136 |
 | [2. The lattice site](02_lattice_motion/README.md) | 9.82 × 10⁻² | 8.25 × 10⁻⁴ | 0.9994 | 104.1 | 0.0447 |
+| [3. The D1 manifold](03_d1_manifold/README.md) | 3.56 × 10⁻³ | 1.67 × 10⁻³ | 0.9987 | 80.8 | 0.0527 |
+| [4. One laser, an electro-optic and an acousto-optic modulator](04_eom_aom/README.md) | 1.55 × 10⁻¹ | 9.31 × 10⁻² | 0.9283 | 92.8 | 0.0564 |
+| [5. Zeeman and Stark shifts](05_stark_zeeman/README.md) | 9.52 × 10⁻² | 9.36 × 10⁻² | 0.9283 | 95.0 | 0.0584 |
 <!-- end headline -->
 
 *For an atom on the fiber axis up to chapter 7, each chapter reports ⟨n⟩ after 10 ms from the default start at the optimum of the previous chapter, evaluated in its own model, and at its own optimum, which shows the significance of each refinement and the move of the best configuration. P₀ is the population of the axial ground level after 10 ms at the optimum. Chapter 1 starts its search from a map of the detuning and the probe ratio.*
@@ -49,6 +52,7 @@ Chapters 0 to 2 are complete; the folders of the later chapters are added as eac
 
 * **Starting temperatures.** Every chapter, from chapter 1 on, optimizes the settings for three clouds: the default one at 200 µK radially and 30 µK axially, a colder one at 100/15 µK and a hotter one at 400/60 µK (radial/axial). Each starts in \|F = 1, m_F = −1⟩ with thermal distributions in the trap: a Boltzmann distribution over the bound axial levels, which sets the cooling dynamics in every chapter, and, from chapter 8 on, a Maxwell–Boltzmann distribution of the positions in three dimensions.
 * **Refinements.** Each chapter adds one refinement to the model and optimizes the settings again. It reports ⟨n⟩ at the optimum of the previous chapter evaluated in the refined model, and at the new optimum, so that the significance of the refinement and the move of the best configuration are both explicit.
+* **Trapped atoms.** ⟨n⟩ is the mean axial occupation of the atoms that remain bound in the site. A recoil above the bound levels removes the atom from the site, and the fraction removed in 10 ms is reported with every optimum.
 * **Heating.** Up to chapter 17 the axial motion is heated only by the photons of the cooling light; the technical heating by intensity noise of the lattice and of the cooling light enters in chapter 18.
 * **Position of the atoms.** Up to chapter 7, every atom sits on the fiber axis at the bottom of a lattice site, and all atoms share the same cooling dynamics. From chapter 8 the atoms are distributed in three dimensions, and the light shifts and Rabi frequencies vary across the cloud.
 * **Numbering.** Equations, figures and tables are numbered by chapter: Eq. (0.15) is the fifteenth equation of chapter 0, and Table V1.2 the second table of the validation of chapter 1.
@@ -69,6 +73,7 @@ Each symbol keeps one meaning in every chapter.
 | Ω_c, Ω_p, Ω | Rabi frequencies of the control (on \|g₂⟩ → \|e⟩) and of the probe (on \|g₁⟩ → \|e⟩), and Ω² = Ω_c² + Ω_p² |
 | r | probe ratio Ω_p/Ω_c |
 | Δ | detuning of the control from \|g₂⟩ → \|e⟩, positive above resonance |
+| D | detuning of a tone from any other transition, positive above resonance, from chapter 3 on |
 | δ | two-photon detuning: the detuning of the probe minus that of the control |
 | p | placement Ω²/[4ω_z(Δ + ω_z)]; p = 1 places the narrow resonance on the red sideband in the closed forms |
 | ε | offset of the narrow resonance from the red sideband of the harmonic oscillator, δ₊ = ω_z + δ + ε |
@@ -125,7 +130,7 @@ cd 01_three_level && ../.venv/bin/python run.py && ../.venv/bin/python plots.py 
 | 0 | a few seconds | 1 | 0.1 GB |
 | 1 | about 80 minutes | 8 | below 0.6 GB |
 | 2 | about 25 minutes | 8 | below 0.2 GB |
-| 3, 4, 5 | about two hours each | 8 | below 0.2 GB |
+| 3 | about four hours | 6 | below 0.2 GB |
 
 The number of processes is set by the environment variable `RUN_WORKERS` (default 8). The linear algebra must run on one thread per process; `run.py` sets `OPENBLAS_NUM_THREADS`, `OMP_NUM_THREADS` and `VECLIB_MAXIMUM_THREADS` to 1.
 
