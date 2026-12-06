@@ -81,6 +81,10 @@ PARAMETERS = [
     Parameter("position of the atoms", "on the fiber axis, at the bottom of a lattice site", "all atoms share the same dynamics", 1, 7),
     Parameter("position of the atoms, distributed", "Maxwell–Boltzmann in the radial and axial potential at the temperatures of the start",
               "the light shifts and Rabi frequencies vary across the cloud", 8),
+    Parameter("radial motion", "classical, thermal at the radial temperature of the start, a hundred times slower than the axial motion",
+              "each atom sees the cooling averaged over the area of the core that its radial energy reaches", 9),
+    Parameter("spontaneous emission", "quantum jumps, each with the axial recoil and the transverse recoil of the emitted photon",
+              "trajectories of single atoms, and the radial heating by the transverse recoil", 10),
 ]
 
 

@@ -1,8 +1,8 @@
-# Validation of chapter 0
+# Chapter 0 validation
 
-Each closed form of the chapter is compared with a computation that does not use the dressed-state approximations: the eigenvalues of the non-Hermitian Hamiltonian H − iΓ|e⟩⟨e|/2, obtained by numerical diagonalization. The decay rate of an eigenstate of this Hamiltonian is the rate at which the atom leaves it by excitation and spontaneous emission. The tables below are generated from [`results/`](results/) by [`plots.py`](plots.py), and [`checks.py`](checks.py) asserts every comparison.
+Each closed form of the chapter is compared with a computation that avoids the dressed-state approximations: the eigenvalues of the non-Hermitian Hamiltonian H − iΓ|e⟩⟨e|/2, obtained by numerical diagonalization. The decay rate of an eigenstate of this Hamiltonian is the rate at which the atom leaves it through excitation and spontaneous emission. [`plots.py`](plots.py) generates the tables below from [`results/`](results/), and [`checks.py`](checks.py) asserts every comparison.
 
-## The dressed states
+## Dressed states
 
 The light shift and the width of the narrow state, Eqs. (0.7) and (0.8), against the eigenvalues of the 2 × 2 non-Hermitian Hamiltonian of |B⟩ and |e⟩, at Δ/2π = <!--v:Delta-->250<!--/v--> MHz:
 
@@ -22,11 +22,11 @@ The light shift and the width of the narrow state, Eqs. (0.7) and (0.8), against
 
 *Table V0.1. The narrow dressed state against the Rabi frequency.*
 
-The light shift agrees within <!--v:shift_dev-->2 × 10⁻⁴<!--/v--> and the width within <!--v:width_dev-->2 × 10⁻⁴<!--/v--> in relative terms; both differences are of second order in Γ/√(Δ² + Ω²), the parameter of the secular approximation behind Eq. (0.8).
+The light shift agrees within <!--v:shift_dev-->2 × 10⁻⁴<!--/v--> and the width within <!--v:width_dev-->2 × 10⁻⁴<!--/v--> in relative terms. Both differences are of second order in Γ/√(Δ² + Ω²), the parameter of the secular approximation behind Eq. (0.8).
 
-## The excitation spectrum
+## Excitation spectrum
 
-The excitation rate of Eq. (0.10) against the decay rate of the eigenstate of the 3 × 3 non-Hermitian Hamiltonian that continues |g₁⟩, with Ω_c at the cooling condition, both in units of Ω_p²/Γ. The decay rate is computed at the probe ratios r = <!--v:weak_ratio-->0.001<!--/v--> and 2r and extrapolated to a vanishing probe, which removes the power broadening of the narrow resonance to fourth order in r:
+The excitation rate of Eq. (0.10) is compared with the decay rate of the eigenstate of the 3 × 3 non-Hermitian Hamiltonian that continues |g₁⟩, with Ω_c at the cooling condition, both in units of Ω_p²/Γ. The decay rate is computed at the probe ratios r = <!--v:weak_ratio-->0.001<!--/v--> and 2r and extrapolated to a vanishing probe, which removes the power broadening of the narrow resonance to fourth order in r:
 
 <!-- begin fano -->
 | δ/2π (MHz) | S/S₀, Eq. (0.10) | S/S₀, diagonalization |
@@ -65,11 +65,11 @@ The excitation rate of Eq. (0.10) against the decay rate of the eigenstate of th
 
 *Table V0.2. The excitation spectrum of a weak probe.*
 
-Where the closed form is nonzero the two agree within <!--v:fano_dev-->6 × 10⁻⁴<!--/v-->; on the dark resonance the closed form vanishes, and the numerical decay rate, <!--v:dark-->3 × 10⁻¹¹<!--/v--> in the same units, is set by rounding.
+Where the closed form is nonzero the two agree within <!--v:fano_dev-->6 × 10⁻⁴<!--/v-->. On the dark resonance the closed form vanishes, and the numerical decay rate, <!--v:dark-->3 × 10⁻¹¹<!--/v--> in the same units, reflects rounding.
 
-## The cooling and heating rates
+## Cooling and heating rates
 
-The rates of Eq. (0.15) against the decay rates of the two slowest eigenstates of the non-Hermitian Hamiltonian of Eq. (0.1), with the motion included and N = <!--v:N_check-->8<!--/v--> motional levels. These eigenstates continue |D, 0⟩ and |D, 1⟩ and decay at A₊ and at A₋ + 2A₊ to second order in η; the comparison is made at η = <!--v:eta_check-->0.0110<!--/v-->, a tenth of the Lamb–Dicke parameter of the lattice, so that higher orders are negligible:
+The rates of Eq. (0.15) are compared with the decay rates of the two slowest eigenstates of the non-Hermitian Hamiltonian of Eq. (0.1), with the motion included and N = <!--v:N_check-->8<!--/v--> motional levels. These eigenstates continue |D, 0⟩ and |D, 1⟩ and decay at A₊ and at A₋ + 2A₊ to second order in η. The comparison uses η = <!--v:eta_check-->0.0110<!--/v-->, a tenth of the lattice Lamb–Dicke parameter, so that higher orders are negligible:
 
 <!-- begin rates -->
 | p | A₋, Eq. (0.15) (s⁻¹) | A₋, diagonalization (s⁻¹) | A₊, Eq. (0.15) (s⁻¹) | A₊, diagonalization (s⁻¹) |
@@ -89,9 +89,9 @@ The rates of Eq. (0.15) against the decay rates of the two slowest eigenstates o
 
 The two agree within <!--v:rates_dev-->9 × 10⁻⁴<!--/v--> in relative terms at every placement.
 
-## The weak-probe form of the rates
+## Weak-probe rates
 
-Eq. (0.16) identifies the rates with the excitation spectrum sampled at the motional sidebands. The ratios below compare the two at the cooling condition, against the probe ratio:
+Eq. (0.16) identifies the rates with the excitation spectrum sampled at the motional sidebands. The ratios below compare the two at the cooling condition as a function of the probe ratio:
 
 <!-- begin weak_probe -->
 | r | A₋ / (2η)² S(+ω_z) | A₊ / (2η)² S(−ω_z) |
@@ -113,4 +113,4 @@ Eq. (0.16) identifies the rates with the excitation spectrum sampled at the moti
 
 *Table V0.4. The rates of Eq. (0.15) over (2η)² times the excitation spectrum of Eq. (0.10) at δ = ±ω_z.*
 
-The identity is exact for a vanishing probe. The probe contributes to the dressing, Ω² = Ω_c² + Ω_p², so that at the cooling condition, p = 1, Eqs. (0.10) and (0.15) give A₋/(2η)²S(+ω_z) = [1 + (2r²(Δ + ω_z)/Γ(1 + r²))²]/(1 + r²): the identity requires r² ≪ Γ/2Δ, the condition that the probe's share of the light shift remain small compared with the width of the narrow resonance.
+The identity is exact for a vanishing probe. The probe contributes to the dressing, Ω² = Ω_c² + Ω_p², so that at the cooling condition, p = 1, Eqs. (0.10) and (0.15) give A₋/(2η)²S(+ω_z) = [1 + (2r²(Δ + ω_z)/Γ(1 + r²))²]/(1 + r²): the identity requires r² ≪ Γ/2Δ, the condition that the probe's share of the light shift stay small compared with the width of the narrow resonance.

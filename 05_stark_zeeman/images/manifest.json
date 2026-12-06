@@ -15,5 +15,8 @@
   "../results/optimum.json": "800930b0d5c38e2dbfe56cda71aab3054cafbf919863c8097ca0ebd115075b21",
   "../results/optimum_colder.json": "d884714a4dc91421bded75178874eabbb4005986eebb1cf896338aaaedae83bc",
   "../results/optimum_hotter.json": "c62969c3b9d7edc74b6d515b8ca8ec4bcabfe2e5288903574a0fd79211f20f8c"
+ },
+ "fig5_fano": {
+  "../results/optimum.json": "800930b0d5c38e2dbfe56cda71aab3054cafbf919863c8097ca0ebd115075b21"
  }
 }

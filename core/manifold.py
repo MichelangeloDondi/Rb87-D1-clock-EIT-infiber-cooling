@@ -57,22 +57,56 @@ def internal_populations(L, x):
     return [o / tot for o in out]
 
 
+def _cloud(problem, start):
+    """the sites and weights of a cloud (core.cloud) for the start, or None for an atom on the axis"""
+    c = getattr(problem, "cloud", None)
+    return None if c is None else c[start]
+
+
+def _local_N(problem, site, N, cap=False):
+    """the number of levels of a site for a number N asked of the cloud: as many fewer than the site keeps as N is below problem.N, or N
+    itself capped by the site, for a fixed number such as that of the stationary state"""
+    if N is None:
+        return None
+    return min(N, site.N) if cap else site.N - (problem.N - N)
+
+
 def after(problem, s, N=None, start="default", nodes=None, m=LB.KRYLOV_DIM, t_us=TIME_US):
-    """<n> after the time t from the named start, and the fraction of atoms lost"""
+    """<n> after the time t from the named start, and the fraction of atoms lost; for a cloud, the mean over the atoms still trapped"""
+    c = _cloud(problem, start)
+    if c is not None:
+        out = np.array([after(site, s, _local_N(problem, site, N), start, nodes, m, t_us) for site in c["sites"]])
+        kept = c["weights"] * (1 - out[:, 1])
+        return float(kept @ out[:, 0] / kept.sum()), float(c["weights"] @ out[:, 1])
     L = problem.build(s, N or problem.N, nodes)
     x = L.evolve(problem.initial(L, start), [t_us], gamma=0.1 * t_us, m=m)[0]
     return occupation(L, x), 1 - float(np.real(L.trace(x)))
 
 
 def stationary(problem, s, N=N_STATIONARY):
-    """<n> in the (quasi-)stationary state and the loss rate (1/s)"""
+    """<n> in the (quasi-)stationary state and the loss rate (1/s); for a cloud, the means over its sites"""
+    c = _cloud(problem, "default")
+    if c is not None:
+        out = np.array([stationary(site, s, _local_N(problem, site, N, cap=True)) for site in c["sites"]])
+        return float(c["weights"] @ out[:, 0]), float(c["weights"] @ out[:, 1])
     L = problem.build(s, N)
     x = L.stationary(problem.initial(L, "default"), SHIFT_US)
     return occupation(L, x), L.loss_rate * 1e6
 
 
 def evolution(problem, s, times_us, start="default"):
-    """<n>(t), the axial populations and the internal populations at the given times (t > 0)"""
+    """<n>(t), the axial populations and the internal populations at the given times (t > 0); for a cloud, the means over its sites, the
+    axial populations of each site padded to problem.N levels"""
+    c = _cloud(problem, start)
+    if c is not None:
+        parts = [evolution(site, s, times_us, start) for site in c["sites"]]
+        w = c["weights"]
+        n_t = list(np.einsum("k,kt->t", w, np.array([p[0] for p in parts])))
+        pad = lambda v: np.pad(np.array(v), (0, problem.N - len(v)))
+        pops = [list(sum(wk * pad(p[1][t]) for wk, p in zip(w, parts))) for t in range(len(times_us))]
+        internal = [[list(sum(wk * np.array(p[2][t][b]) for wk, p in zip(w, parts))) for b in range(len(parts[0][2][t]))]
+                    for t in range(len(times_us))]
+        return [float(v) for v in n_t], [[float(v) for v in row] for row in pops], internal
     L = problem.build(s, problem.N)
     states = L.evolve_many(problem.initial(L, start), times_us, per_decade=1, m=40, tol=1e-5)
     return ([occupation(L, x) for x in states], [motional_populations(L, x).tolist() for x in states],
@@ -124,17 +158,34 @@ def _scan_point(args):
 
 
 def start_record(problem, start):
-    """the start of config.py with the mean occupation of its thermal distribution over the kept levels of the problem's motion"""
-    p = MO.thermal(problem.motion, problem.N, O.par.STARTS[start][1])
-    return dict(name=start, T_radial_uK=O.par.STARTS[start][0], T_axial_uK=O.par.STARTS[start][1], nbar=float(p @ np.arange(problem.N)))
+    """the start of config.py with the mean occupation of its thermal distribution over the kept levels of the problem's motion (for a cloud,
+    the mean over its sites)"""
+    c = _cloud(problem, start)
+    if c is not None:
+        nbar = sum(w * float(site.thermal(O.par.STARTS[start][1]) @ np.arange(site.N)) for w, site in zip(c["weights"], c["sites"]))
+    else:
+        p = MO.thermal(problem.motion, problem.N, O.par.STARTS[start][1])
+        nbar = float(p @ np.arange(problem.N))
+    return dict(name=start, T_radial_uK=O.par.STARTS[start][0], T_axial_uK=O.par.STARTS[start][1], nbar=nbar)
 
 
-def run_optimum(problem, directory, x0, start="default", workers=WORKERS, resume=False, expand=1.0, restart_from=None):
+def initial_populations(problem, s, start):
+    """the axial populations of the start at t = 0 (for a cloud, the mean over its sites, padded to problem.N levels)"""
+    c = _cloud(problem, start)
+    if c is not None:
+        return list(sum(w * np.pad(np.array(initial_populations(site, s, start)), (0, problem.N - site.N))
+                        for w, site in zip(c["weights"], c["sites"])))
+    L = problem.build(s, problem.N)
+    return motional_populations(L, problem.initial(L, start)).tolist()
+
+
+def run_optimum(problem, directory, x0, start="default", workers=WORKERS, resume=False, expand=1.0, restart_from=None, small_steps=False):
     """the optimum for the named start, searched from the coordinates x0 (see pattern_search for expand). A start other than the default
     begins at the default optimum, and its search begins with steps four times smaller. With resume, a search that ended at its limit of
     iterations continues from its last point with steps four times smaller, and the stored path keeps its beginning; a search that
     converged is left as it is. With restart_from, a second search begins at those coordinates, with steps four times smaller, and the
-    better of the two optima is kept, with the other recorded in it; x0 then remains the start of the first search"""
+    better of the two optima is kept, with the other recorded in it; x0 then remains the start of the first search. With small_steps, the
+    search for the default start also begins with steps four times smaller, for a refinement that moves the optimum little"""
     t0 = time.time()
     stored = O.load(directory, O.filename("optimum", start)) if resume or restart_from is not None else None
     prior = stored["refinement"] if resume else None
@@ -144,11 +195,12 @@ def run_optimum(problem, directory, x0, start="default", workers=WORKERS, resume
         x0 = prior["x"]
     with Pool(workers) as pool:
         begin = x0 if restart_from is None else np.array(restart_from, float)
-        smaller = prior is not None or restart_from is not None or start != "default"
+        smaller = prior is not None or restart_from is not None or start != "default" or small_steps
         x, fx, info = pattern_search(problem, begin, start, pool, scale=0.25 if smaller else 1.0, expand=expand)
         if prior is not None:
             info.update(path=prior["path"] + info["path"][1:], evaluations=prior["evaluations"] + info["evaluations"],
                         iterations=prior["iterations"] + info["iterations"], resumed_after=prior["iterations"])
+            info.update({key: prior[key] for key in ("other_searches", "first_start") if key in prior})   # the record of a restart
             x0 = prior["path"][0][0]
         if restart_from is not None:
             old = stored["refinement"]
@@ -175,8 +227,7 @@ def run_optimum(problem, directory, x0, start="default", workers=WORKERS, resume
     n_t, _, _ = evolution(problem, s, O.CURVE_TIMES_US, start)
     later = [t for t in O.DYNAMICS_TIMES_US if t > 0]
     _, pops, internal = evolution(problem, s, later, start)
-    L = problem.build(s, problem.N)
-    pops = [motional_populations(L, problem.initial(L, start)).tolist()] * (len(O.DYNAMICS_TIMES_US) - len(later)) + pops
+    pops = [[float(v) for v in initial_populations(problem, s, start)]] * (len(O.DYNAMICS_TIMES_US) - len(later)) + pops
     rec = start_record(problem, start)
     refinement = dict(x=x.tolist(), n_10ms=float(np.exp(fx)), seconds=time.time() - t0 + (prior["seconds"] if prior else 0.0), **info)
     O.save(directory, O.filename("optimum", start), dict(
@@ -259,6 +310,106 @@ def run_previous(problem, directory, x0):
     n_t, _, _ = evolution(problem, s, O.CURVE_TIMES_US, "default")
     O.save(directory, "previous.json", dict(x=list(map(float, x0)), times_us=O.CURVE_TIMES_US.tolist(), n_t=n_t,
                                             n_10ms=after(problem, s)[0]))
+
+
+FIELD_NOISE_MG = (0.1, 0.3, 1.0, 3.0, 10.0, 30.0)   # rms values of a quasi-static field noise, along the axis or in each component, mG
+FIELD_SCANS = (("wide", 4.0, 0.25), ("fine", 0.25, 0.01), ("finest", 0.03, 0.001))   # (name, half-range, step) of the axial scans, G;
+                                                                                     # the wide one about zero, the others about the optimum
+TRANSVERSE_MG = (0.0, 0.3, 1.0, 2.0, 3.0, 5.0, 10.0, 20.0, 30.0, 50.0, 100.0, 200.0)   # the transverse fields of the scan, mG
+
+
+def _field_point(args):
+    problem, x, Bz, Bt, index = args
+    y = np.array(x, float)
+    y[index] = Bz
+    problem.transverse_G = Bt
+    try:
+        return after(problem, problem.settings(y))[0]
+    except (LB.SolverError, ValueError):                         # core.d1.SecularError is a ValueError
+        return float("nan")
+
+
+def _noise_points(Bz0, sigma_G):
+    """the quadrature of a quasi-static Gaussian field noise: along the axis alone, nine Gauss-Hermite nodes; isotropic, with rms sigma in
+    each Cartesian component, seven Gauss-Hermite nodes in the axial component times five Gauss-Laguerre nodes in s = B_t^2 / 2 sigma^2,
+    whose distribution is exp(-s). Returns (axial nodes, axial weights, isotropic (Bz, Bt) nodes, isotropic weights)"""
+    u9, w9 = np.polynomial.hermite_e.hermegauss(9)
+    u7, w7 = np.polynomial.hermite_e.hermegauss(7)
+    s5, w5 = np.polynomial.laguerre.laggauss(5)
+    axial = [(Bz0 + sigma_G * u, 0.0) for u in u9]
+    iso = [(Bz0 + sigma_G * u, sigma_G * np.sqrt(2 * t)) for u in u7 for t in s5]
+    return axial, w9 / w9.sum(), iso, np.outer(w7 / w7.sum(), w5 / w5.sum()).ravel()
+
+
+def run_field(problem, directory, index=-1, workers=WORKERS):
+    """<n> after 10 ms from the default start at the settings of the default optimum against the magnetic field, whose axial component is
+    the coordinate index of the problem: along the axis over the scans of FIELD_SCANS, the wide one about zero and the finer ones about
+    the optimum; against a transverse field of TRANSVERSE_MG; and averaged over a quasi-static Gaussian field noise of each rms in
+    FIELD_NOISE_MG, along the axis alone and isotropic. The same averages are computed at the other optimum of a restarted search, when
+    there is one. A field at which two tones treated incoherently come within core.d1.SECULAR_MIN_MHZ of a two-photon resonance is outside
+    the model and gives nan"""
+    opt = O.load(directory, "optimum.json")
+    x = np.array(opt["refinement"]["x"], float)
+    others = sorted(opt["refinement"].get("other_searches", []), key=lambda q: q["n_10ms"])
+    B0 = float(x[index])
+    scans = {name: (0.0 if name == "wide" else B0) + np.linspace(-half, half, int(round(2 * half / step)) + 1)
+             for name, half, step in FIELD_SCANS}
+    jobs, layout = [], []
+
+    def add(label, xs, points):
+        layout.append((label, len(points)))
+        jobs.extend((problem, xs, bz, bt, index) for bz, bt in points)
+    for name, B in scans.items():
+        add(name, x, [(b, 0.0) for b in B])
+    add("transverse", x, [(B0, 1e-3 * t) for t in TRANSVERSE_MG])
+    points = [("optimum", x)] + ([("other", np.array(others[0]["x"], float))] if others else [])
+    quad = {}
+    for name, xs in points:
+        for sigma in FIELD_NOISE_MG:
+            axial, wa, iso, wi = _noise_points(float(xs[index]), 1e-3 * sigma)
+            quad[(name, sigma)] = (axial, wa, iso, wi)
+            add((name, sigma, "axial"), xs, axial)
+            add((name, sigma, "isotropic"), xs, iso)
+    vals = _resumable(directory, "field_partial.json", jobs, _field_point, workers)
+    part, k_ = {}, 0
+    for label, n in layout:
+        part[label] = vals[k_:k_ + n]
+        k_ += n
+    rows = lambda B, v: [dict(B_G=float(b), n_10ms=float(n)) for b, n in zip(B, v)]
+    out = dict(B_opt_G=B0, **{name: rows(B, part[name]) for name, B in scans.items()},
+               transverse=[dict(B_t_mG=t, n_10ms=float(n)) for t, n in zip(TRANSVERSE_MG, part["transverse"])], noise={})
+    for name, xs in points:
+        out["noise"][name] = dict(x=list(map(float, xs)), B_G=float(xs[index]), averages=[])
+        for sigma in FIELD_NOISE_MG:
+            axial, wa, iso, wi = quad[(name, sigma)]
+            va, vi = part[(name, sigma, "axial")], part[(name, sigma, "isotropic")]
+            out["noise"][name]["averages"].append(dict(sigma_mG=sigma, axial=float(np.dot(wa, va)), isotropic=float(np.dot(wi, vi)),
+                                                       nan_nodes=int(np.sum(~np.isfinite(va)) + np.sum(~np.isfinite(vi)))))
+    O.save(directory, "field.json", out)
+    os.remove(os.path.join(directory, "field_partial.json"))
+
+
+def _resumable(directory, name, jobs, function, workers, every=20):
+    """function over the jobs in a pool, with the values finished so far saved every so many to the file name in directory, so that a run
+    stopped midway resumes where it stopped; the file is reused only for the same list of jobs (their arguments after the problem)"""
+    import hashlib
+    import json
+    key = hashlib.sha1(repr([j[1:] for j in jobs]).encode()).hexdigest()
+    path = os.path.join(directory, name)
+    done = {}
+    if os.path.exists(path):
+        saved = O.load(directory, name)
+        if saved.get("key") == key:
+            done = {int(i): v for i, v in saved["values"].items()}
+    todo = [i for i in range(len(jobs)) if i not in done]
+    with Pool(workers) as pool:
+        for n, (i, v) in enumerate(zip(todo, pool.imap(function, [jobs[i] for i in todo], chunksize=1)), 1):
+            done[i] = v
+            if n % every == 0 or n == len(todo):                    # written whole, then renamed, so that a stop never leaves half a file
+                with open(path + ".tmp", "w") as fh:
+                    json.dump(dict(key=key, values={str(k): float(x) for k, x in done.items()}), fh)
+                os.replace(path + ".tmp", path)
+    return [done[i] for i in range(len(jobs))]
 
 
 def run_transfer(problem, directory):

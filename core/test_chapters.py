@@ -43,7 +43,7 @@ def problems(folder):
               % s for s in c & {"LS.draw", "LS.table", "LS.legend", "LS.zoom", "LS.figure"}]
         if "pages.sync_all" not in c:
             p.append("plots.py does not synchronize its pages through core.pages.sync_all")
-    required = {"chapter.pages_and_figures"} if theory else {"chapter.standard", "chapter.manifold"}
+    required = {"chapter.pages_and_figures"} if theory else {"chapter.standard", "chapter.manifold", "chapter.trajectories"}
     if "checks.py" not in missing and not required & calls(os.path.join(folder, "checks.py")):
         p.append("checks.py does not call core.%s" % " or core.".join(sorted(required)))
     if "README.md" not in missing and not theory:

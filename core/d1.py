@@ -43,14 +43,29 @@ class Tone:
     rabi0_MHz: float          # reduced Rabi frequency Omega_0/2pi = d E_0 / h
 
 
-class Structure:
-    """the energies (MHz) and the dipole matrix elements A_q[e, g] of the D1 line at the field B (G) and the lattice depth U/h (MHz)"""
+def wigner_d1(theta):
+    """the rotation matrix d^1_{q' q}(theta) about an axis perpendicular to z, indexed [q' + 1, q + 1]: the component q' along the tilted
+    axis of a unit spherical vector of component q along z"""
+    c, s = np.cos(theta), np.sin(theta)
+    r = np.sqrt(0.5) * s
+    return np.array([[0.5 * (1 + c), r, 0.5 * (1 - c)],
+                     [-r, c, r],
+                     [0.5 * (1 - c), -r, 0.5 * (1 + c)]])
 
-    def __init__(self, B_G=0.0, U_MHz=0.0):
-        self.B_G, self.U_MHz = B_G, U_MHz
+
+class Structure:
+    """the energies (MHz) and the dipole matrix elements A_q[e, g] of the D1 line at the field B (G) and the lattice depth U/h (MHz). The
+    sublevels are quantized along the field. A field tilted by the angle tilt from the fiber axis turns the polarization q of a tone, defined
+    along the fiber axis, into the components sum_q' d^1_{q' q}(tilt) along the field: L[q] is the dipole matrix of a tone of polarization
+    q along the fiber axis, and L = A without tilt"""
+
+    def __init__(self, B_G=0.0, U_MHz=0.0, tilt=0.0):
+        self.B_G, self.U_MHz, self.tilt = B_G, U_MHz, tilt
         self.Eg = structure.eigenstates("5S1/2", B_G, U_MHz)[0]
         self.Ee = structure.eigenstates("5P1/2", B_G, U_MHz)[0]
         self.A = structure.absorption(B_G, U_MHz)
+        d = wigner_d1(tilt)
+        self.L = {q: sum(d[qp + 1, q + 1] * self.A[qp] for qp in (-1, 0, 1)) for q in (-1, 1)}
         self.g = {s: i for i, s in enumerate(structure.STATES)}
 
     def transition_MHz(self, g, e):
@@ -107,7 +122,7 @@ class Model:
         """every coupling of a tone to a transition: (tone index, g, e, Omega in rad/us, detuning D in rad/us)"""
         out = []
         for j, t in enumerate(tones):
-            A = self.S.A[t.q]
+            A = self.S.L[t.q]
             for e in structure.STATES:
                 for g in structure.STATES:
                     a = A[self.S.g[e], self.S.g[g]]
@@ -468,24 +483,28 @@ class FieldProblem(CombProblem):
         self.lower = self.lower + [-self.B_RANGE_G]
         self.upper = self.upper + [self.B_RANGE_G]
 
-    def model_at(self, B_G):
-        key = round(float(B_G), 12)
+    def model_at(self, B_G, transverse_G=0.0):
+        """the model at the field B_G along the fiber axis and transverse_G perpendicular to it: the sublevels are quantized along the total
+        field, of magnitude (B_G^2 + transverse_G^2)^1/2 and the sign of B_G, tilted from the axis by atan(transverse_G / |B_G|)"""
+        key = (round(float(B_G), 12), round(float(transverse_G), 12))
         if key not in self._models:
             if len(self._models) > 64:
                 self._models.clear()
-            self._models[key] = Model(Structure(key, self.U_MHz), block=self.blocks_spec[0], extra_blocks=self.blocks_spec[1:])
+            size = np.hypot(B_G, transverse_G)
+            S = Structure(size if B_G >= 0 else -size, self.U_MHz, np.arctan2(abs(transverse_G), abs(B_G)))
+            self._models[key] = Model(S, block=self.blocks_spec[0], extra_blocks=self.blocks_spec[1:])
         return self._models[key]
 
     def settings(self, x):
         D, dk = 10 ** x[0], x[3]
-        self.model = self.model_at(x[6])
+        self.model = self.model_at(x[6], getattr(self, "transverse_G", 0.0))
         return FieldComb(D, T.placement_for(D, dk, x[2]), 10 ** x[1], dk, x[4], 10 ** x[5], float(x[6]))
 
     def coordinates(self, s):
         return np.append(super().coordinates(s), s.B_G)
 
     def build(self, s, N=None, nodes=None):
-        self.model = self.model_at(s.B_G)
+        self.model = self.model_at(s.B_G, getattr(self, "transverse_G", 0.0))
         return super().build(s, N, nodes)
 
     def describe_model(self):
@@ -493,7 +512,7 @@ class FieldProblem(CombProblem):
                     blocks=[dict(ground=list(b["ground"]), excited=list(b["excited"])) for b in self.blocks_spec])
 
     def describe(self, s):
-        self.model = self.model_at(s.B_G)
+        self.model = self.model_at(s.B_G, getattr(self, "transverse_G", 0.0))
         d = super().describe(s)
         d["B_G"] = s.B_G
         return d
