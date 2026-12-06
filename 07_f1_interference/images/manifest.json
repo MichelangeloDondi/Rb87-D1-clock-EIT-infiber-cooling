@@ -1,0 +1,25 @@
+{
+ "fig1_scheme": {
+  "../results/optimum.json": "c7a217f5e6013ca0be1180c3ff16857000259e9f0491fefa5a45d1299804b4b0"
+ },
+ "fig2_map": {
+  "../results/map.json": "e08f737102c8fcb0839bf100188ea29b8ccf379688eee05f318b1297c4670f45",
+  "../results/optimum.json": "c7a217f5e6013ca0be1180c3ff16857000259e9f0491fefa5a45d1299804b4b0"
+ },
+ "fig3_optimum": {
+  "../../06_second_dark_state/results/optimum.json": "23fe2b22b249127a42013318a5255f2cced97511d0ccb5d44e61ca69626131cb",
+  "../results/optimum.json": "c7a217f5e6013ca0be1180c3ff16857000259e9f0491fefa5a45d1299804b4b0",
+  "../results/previous.json": "ac4bde7013f2940c4ddb10d3229c3ba2dc1d47543811d787b77ae4513f7bb5c9"
+ },
+ "fig4_dynamics": {
+  "../results/optimum.json": "c7a217f5e6013ca0be1180c3ff16857000259e9f0491fefa5a45d1299804b4b0",
+  "../results/optimum_colder.json": "05f92504cd8358546b9f1bec6500b5e15d7fc02ca005102babb8332d5aae73af",
+  "../results/optimum_hotter.json": "e4143a504076fcd007973563af415f3ac61612957e3391f54596fbf84043bbf0"
+ },
+ "fig5_fano": {
+  "../results/optimum.json": "c7a217f5e6013ca0be1180c3ff16857000259e9f0491fefa5a45d1299804b4b0"
+ },
+ "fig6_field": {
+  "../results/field.json": "d2b77327223fb6c9bdb8210dcb3b3db63bcebb867ba4a9ec575e715c151f30fb"
+ }
+}
