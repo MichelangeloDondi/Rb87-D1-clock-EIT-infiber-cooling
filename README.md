@@ -2,7 +2,7 @@
 
 ![EIT cooling of an atom in a fiber lattice](images/concept.png)
 
-*(a) ⁸⁷Rb atoms in a 1064 nm optical lattice inside a hollow-core fiber, cooled on the D1 line by a control beam (+z, σ⁻) and a probe beam (−z, σ⁺), with the magnetic field B along the fiber; not to scale. (b) Excitation spectrum of the dark state at the optimum of chapter <!--v:concept_chapter-->6<!--/v-->: quantum interference suppresses absorption on the carrier and places a narrow peak on the red motional sideband, where each absorbed photon removes a motional quantum. (c) The mean axial occupation ⟨n⟩ against time at that optimum, from the default initial temperature.*
+*(a) ⁸⁷Rb atoms in a 1064 nm optical lattice inside a hollow-core fiber, cooled on the D1 line by a control beam (+z, σ⁻) and a probe beam (−z, σ⁺), with the magnetic field B along the fiber; not to scale. (b) Excitation spectrum of the dark state at the optimum of chapter <!--v:concept_chapter-->7<!--/v-->: quantum interference suppresses absorption on the carrier and places a narrow peak on the red motional sideband, where each absorbed photon removes a motional quantum. (c) The mean axial occupation ⟨n⟩ against time at that optimum, from the default initial temperature.*
 
 This repository models electromagnetically induced transparency (EIT) cooling of the axial motion of ⁸⁷Rb atoms in a 1064 nm optical lattice inside a hollow-core fiber. The cooling uses the D1 line and the Λ system formed by the clock states |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ of 5S₁/₂ with |F′ = 2, m_F′ = 0⟩ of 5P₁/₂. The figure of merit is the mean axial occupation ⟨n⟩ after 10 ms of cooling from a thermal state. Atoms loaded into a hollow-core fiber couple strongly to the guided light [1], and a lattice inside the fiber holds them in the Lamb–Dicke regime [2]; ground-state cooling of their axial motion is the aim of this study.
 
@@ -94,6 +94,7 @@ Part I refines the model step by step for an atom on the fiber axis and is compl
 | [4. Single-laser tone generation](04_eom_aom/README.md) | 1.55 × 10⁻¹ | 3.26 × 10⁻² | 0.9778 | 28.5 | 0.1167 |
 | [5. Zeeman and Stark shifts](05_stark_zeeman/README.md) | 2.65 × 10⁻² | 2.53 × 10⁻² | 0.9823 | 23.7 | 0.0948 |
 | [6. Second dark resonance](06_second_dark_state/README.md) | 2.72 × 10⁻² | 4.97 × 10⁻³ | 0.9955 | 49.0 | 0.0707 |
+| [7. F′ = 1 interference](07_f1_interference/README.md) | 7.63 × 10⁻³ | 5.17 × 10⁻³ | 0.9953 | 45.4 | 0.0689 |
 <!-- end headline -->
 
 *⟨n⟩ after 10 ms from the default initial temperature, at the optimum of the previous chapter evaluated in the model of this chapter, and at this chapter's own optimum; the difference measures the weight of the refinement. P₀ is the axial ground-state population after 10 ms at the optimum. Up to chapter 7 the atom sits on the fiber axis.*
@@ -107,11 +108,11 @@ The approximations weigh differently for the three initial temperatures, since a
 |---|---|---|---|---|
 | harmonic axial motion, 37 levels below the depth | chapter 1; the 46 bound states of the site from chapter 2 | ⟨n⟩ = 0.617, in the site 0.632 | ⟨n⟩ = 1.615, in the site 1.680 | ⟨n⟩ = 3.670, in the site 3.969 |
 | Lamb–Dicke expansion, (2η)²(2⟨n⟩ + 1) ≪ 1 | the closed forms of chapter 0; the master equation from chapter 1 does not expand | 0.11 | 0.21 | 0.43 |
-| only the bound levels: the start restricted to them, an atom recoiled above them lost | every chapter | highest bound level populated at 9 × 10⁻¹⁶ of the lowest; lost in 10 ms: < 10⁻⁹ | highest bound level populated at 3 × 10⁻⁸ of the lowest; lost in 10 ms: 6.0 × 10⁻⁸ | highest bound level populated at 2 × 10⁻⁴ of the lowest; lost in 10 ms: 9.0 × 10⁻⁵ |
+| only the bound levels: the start restricted to them, an atom recoiled above them lost | every chapter | highest bound level populated at 9 × 10⁻¹⁶ of the lowest; lost in 10 ms: < 10⁻⁹ | highest bound level populated at 3 × 10⁻⁸ of the lowest; lost in 10 ms: 6.2 × 10⁻⁸ | highest bound level populated at 2 × 10⁻⁴ of the lowest; lost in 10 ms: 9.4 × 10⁻⁵ |
 | atoms on the fiber axis, at the bottom of a site | chapters 1 to 7; distributed from chapter 8 | radial rms size 4.7 µm | radial rms size 6.6 µm | radial rms size 9.4 µm |
 | radial motion not cooled | every chapter; radial cooling with the LP11 and LP21 modes is studied separately | about 626 radial quanta | about 1253 radial quanta | about 2506 radial quanta |
 
-*Table. The approximations of the model and their weight for each start. The losses are those of the optimum of chapter 6.*
+*Table. The approximations of the model and their weight for each start. The losses are those of the optimum of chapter 7.*
 <!-- end approximations -->
 
 *Chapter 1 keeps harmonic levels up to the trap depth, which the real site does not have; from chapter 2 the bound states of the site replace them. In every chapter the thermal state is restricted to the bound levels, an atom recoiled above them counts as lost, and ⟨n⟩ refers to the atoms still trapped.*
@@ -216,6 +217,7 @@ cd 01_three_level && ../.venv/bin/python run.py && ../.venv/bin/python plots.py 
 | 3 | about four hours | 6 | below 0.2 GB |
 | 4, 5 | about six hours each | 6 to 12 | below 0.2 GB |
 | 6 | about seven hours, one of them for the field study | 14 | below 0.2 GB |
+| 7 | about six hours, one of them for the field study | 14 | below 0.3 GB |
 
 `RUN_WORKERS` sets the number of processes (default 8). Each `run.py` lists its stages in its docstring and, without arguments, runs them in the order that produced the stored results; a single stage runs as `python run.py optimum:hotter`. The linear algebra must use one thread per process, which `run.py` enforces through `OPENBLAS_NUM_THREADS`, `OMP_NUM_THREADS` and `VECLIB_MAXIMUM_THREADS`.
 

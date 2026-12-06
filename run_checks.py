@@ -13,6 +13,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+# one thread of linear algebra per process, as in run.py, so that a check never competes with a computation for every core
+ENV = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1")
 only = sys.argv[1:]
 failed = 0
 
@@ -20,7 +22,7 @@ failed = 0
 def run(label, path, cwd):
     global failed
     t = time.time()
-    r = subprocess.run([sys.executable, path], cwd=cwd, capture_output=True, text=True)
+    r = subprocess.run([sys.executable, path], cwd=cwd, capture_output=True, text=True, env=ENV)
     lines = [l for l in r.stdout.splitlines() if l.startswith(("PASS", "FAIL"))]
     bad = r.returncode != 0 or not lines or any(l.startswith("FAIL") for l in lines)
     failed += bad

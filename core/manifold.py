@@ -125,28 +125,31 @@ def pattern_search(problem, x0, start, pool, max_iterations=60, scale=1.0, expan
     """a parallel compass search on log <n> after 10 ms: at each iteration the 2n points x +- step_i e_i are evaluated together; the best
     replaces x if it lowers log <n> by more than 1e-4, and otherwise every step is halved, until each step is below its tolerance. With
     expand > 1, a move that repeats the previous one, along the same coordinate and in the same direction, doubles the step of that
-    coordinate, up to expand times its initial value, so that a long valley is followed in few iterations"""
+    coordinate, up to expand times its initial value, so that a long valley is followed in few iterations. The coordinates listed in
+    problem.frozen, if any, stay at their values in x0"""
     x = np.array(x0, float)
     first = scale * np.array(problem.steps, float)
     steps = first.copy()
+    free = [i for i in range(len(x)) if i not in getattr(problem, "frozen", ())]     # the coordinates searched; the others stay at x0
     fx = pool.map(_log_after, [(problem, x, start)])[0]
     evaluations, iterations, path, last = 1, 0, [(x.tolist(), fx)], None
     while iterations < max_iterations:
         iterations += 1
-        cands = [problem.clip(x + sgn * steps[i] * np.eye(len(x))[i]) for i in range(len(x)) for sgn in (1, -1)]
+        cands = [problem.clip(x + sgn * steps[i] * np.eye(len(x))[i]) for i in free for sgn in (1, -1)]
         vals = pool.map(_log_after, [(problem, c, start) for c in cands], chunksize=1)
         evaluations += len(cands)
         k = int(np.argmin(vals))
         if vals[k] < fx - 1e-4:
             x, fx = cands[k], vals[k]
             path.append((x.tolist(), fx))
+            i = free[k // 2]
             if k == last:
-                steps[k // 2] = min(2 * steps[k // 2], expand * first[k // 2])
+                steps[i] = min(2 * steps[i], expand * first[i])
             last = k
         else:
             steps = steps / 2
             last = None
-        if np.all(steps < problem.tolerances):
+        if np.all(steps[free] < np.array(problem.tolerances)[free]):
             return x, fx, dict(evaluations=evaluations, iterations=iterations, converged=True, path=path)
     return x, fx, dict(evaluations=evaluations, iterations=iterations, converged=False, path=path)
 

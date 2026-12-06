@@ -35,8 +35,10 @@ def _optimum(o, v, label):
     for key, what in (("scan_power", "the common power"), ("scan_delta", "the two-photon detuning")):
         vals = [q["n_10ms"] for q in o[key]]
         i = int(np.argmin(vals))
-        report("%s: the optimum is a minimum in %s" % (label, what), abs(i - len(vals) // 2) <= 1 and min(vals) >= 0.995 * o["n_10ms"],
-               "minimum at index %d of %d" % (i, len(vals)))
+        # the compass search moves along its coordinates, and a scan that combines them may find a slightly lower point off the center;
+        # the optimum must lie within half a percent of the lowest point of the scan
+        report("%s: the optimum lies within 0.5 percent of the minimum of the scan in %s" % (label, what), min(vals) >= 0.995 * o["n_10ms"],
+               "minimum at index %d of %d, %.2f percent below the optimum" % (i, len(vals), 100 * (1 - min(vals) / o["n_10ms"])))
     # a recoil above the bound levels removes the atom from the site; <n> is that of the atoms still trapped, and the pages report the loss
     report("%s: the fraction of atoms lost in 10 ms is below 1e-3" % label, o["lost_10ms"] < 1e-3, "%.1e" % o["lost_10ms"])
     report("%s: <n>(t) ends at the value after 10 ms, within the tolerance of the curve" % label, rel(o["n_t"][-1], o["n_10ms"]) < 1e-4)

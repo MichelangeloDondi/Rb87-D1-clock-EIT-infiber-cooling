@@ -103,7 +103,7 @@ def manifold_scheme(problem, s, images, sources, name="fig1_scheme"):
 
 
 # the Fano profile ---------------------------------------------------------------------------------------------------------------------------
-FANO_STYLES = [dict(color=style.MUTED, ls="-"), dict(color=style.MUTED, ls=(0, (1.0, 1.5)))]   # the broad resonances, in the order of poles()
+FANO_STYLES = [dict(color=style.MUTED, ls="-"), dict(color=style.LIGHT, ls="-")]   # the broad resonances, the nearest to the narrow one first
 FANO_NARROW = dict(color=style.COLOR["interference sublevel"], ls="-")                       # the narrow resonance
 FANO_SUM = dict(color=ME, ls=style.DASHED)                                                    # their sum, the Fano profile
 SECOND = dict(color=style.MUTED, ls=(0, (6.0, 1.5, 1.0, 1.5)))                                # the spectrum of a second Lambda system
@@ -117,10 +117,12 @@ def _phase(A):
 
 
 def _resonances(f, nu):
-    """the amplitude of each dressed state, Eq. (2) of core.spectrum, at the frequencies nu, with its line style, the narrow one last"""
+    """the amplitude of each dressed state, Eq. (2) of core.spectrum, at the frequencies nu, with its line style and its name: the broad
+    ones by their distance from the narrow one, which comes last"""
     lam, res, names = f.poles()
+    order = sorted(range(len(lam) - 1), key=lambda j: abs(np.real(lam[j] - lam[-1]))) + [len(lam) - 1]
     styles = FANO_STYLES[:len(lam) - 1] + [FANO_NARROW]
-    return [(r / (nu - l), st, nm) for l, r, st, nm in zip(lam, res, styles, names)]
+    return [(res[j] / (nu - lam[j]), st, names[j]) for j, st in zip(order, styles)]
 
 
 def fano_figure(f, images, sources, name, second=None):
@@ -321,6 +323,8 @@ def orbits_figure(orbits, images, sources, name):
     styles = {"colder": (0, (1.0, 1.5)), "default": "-", "hotter": style.DASHED}
     for start in ("colder", "default", "hotter"):
         rows = [q for q in orbits["orbits"] if q["start"] == start]
+        if not rows:
+            continue
         ax.plot([q["r_max_um"] for q in rows], [q["n_10ms"] for q in rows], color=ME, lw=1.0, marker="o", ms=2.5, ls=styles[start],
                 label=start)
     ax.set(yscale="log", xlabel="largest radius of the orbit (µm)", ylabel="⟨n⟩ after 10 ms")
