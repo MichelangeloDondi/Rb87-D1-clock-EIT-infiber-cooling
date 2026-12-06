@@ -1,8 +1,8 @@
-# Validation of chapter 1
+# Chapter 1 validation
 
-Each number of the chapter is compared with an independent route or with a refined computation. The tables below are generated from [`results/`](results/) by [`plots.py`](plots.py), and [`checks.py`](checks.py) asserts every comparison. Unless stated otherwise, the values refer to the optimum after 10 ms.
+Each number of the chapter is compared with an independent route or with a refined computation. [`plots.py`](plots.py) generates the tables below from [`results/`](results/), and [`checks.py`](checks.py) asserts every comparison. Unless stated otherwise, the values refer to the optimum after 10 ms.
 
-## The closed forms against the master equation
+## Closed forms versus master equation
 
 With the Lamb–Dicke parameter reduced tenfold, η/10 = <!--v:eta_weak-->0.0110<!--/v-->, at p = 1, δ = 0 and Δ/2π = <!--v:bench_Delta-->200<!--/v--> MHz, the master equation and the closed forms of chapter 0, Eq. (0.15), give:
 
@@ -22,7 +22,7 @@ With the Lamb–Dicke parameter reduced tenfold, η/10 = <!--v:eta_weak-->0.0110
 
 *Table V1.1. The stationary ⟨n⟩ and the three slowest decay rates of the populations against the probe ratio.*
 
-The three slowest decay rates of the master equation are those of the rate equation, W, 2W and 3W, within <!--v:ladder-->1.2<!--/v--> percent for r ≤ 0.03, and W agrees with Eq. (0.15) within <!--v:bench_W-->0.6<!--/v--> percent. At r = <!--v:weak_ratio-->0.003<!--/v--> the detuning is varied:
+The three slowest decay rates of the master equation equal those of the rate equation, W, 2W and 3W, within <!--v:ladder-->1.2<!--/v--> percent for r ≤ 0.03, and W agrees with Eq. (0.15) within <!--v:bench_W-->0.6<!--/v--> percent. At r = <!--v:weak_ratio-->0.003<!--/v--> the detuning is varied:
 
 <!-- begin benchmark_detuning -->
 | Δ/2π (MHz) | stationary ⟨n⟩ / (Γ/4Δ)² | W / W(Eq. 0.15) |
@@ -40,9 +40,9 @@ The three slowest decay rates of the master equation are those of the rate equat
 
 Over Tables V1.1 (r ≤ 0.017) and V1.2, the stationary ⟨n⟩ agrees with (Γ/4Δ)² within <!--v:bench_nss-->2.1<!--/v--> percent.
 
-## The slowest relaxation rate
+## Slowest relaxation rate
 
-At the Lamb–Dicke parameter of the lattice the relaxation of ⟨n⟩ is not a single exponential, and its slowest rate depends on the number of axial levels retained; at η/10 it does not. The table gives the slowest decay rate of the populations at Δ/2π = <!--v:slow_Delta-->200<!--/v--> MHz, p = 1, δ = 0 and r = <!--v:slow_ratio-->0.0169<!--/v-->, where Eq. (0.15) gives <!--v:slow_closed-->3618<!--/v--> s⁻¹ at η and a hundredth of it at η/10.
+At the lattice Lamb–Dicke parameter the relaxation of ⟨n⟩ is not a single exponential, and its slowest rate depends on the number of axial levels retained; at η/10 it does not. The table gives the slowest decay rate of the populations at Δ/2π = <!--v:slow_Delta-->200<!--/v--> MHz, p = 1, δ = 0 and r = <!--v:slow_ratio-->0.0169<!--/v-->, where Eq. (0.15) gives <!--v:slow_closed-->3618<!--/v--> s⁻¹ at η and a hundredth of it at η/10.
 
 <!-- begin slowest -->
 | N | slowest rate at η (s⁻¹) | slowest rate at η/10 (s⁻¹) |
@@ -54,9 +54,9 @@ At the Lamb–Dicke parameter of the lattice the relaxation of ⟨n⟩ is not a 
 
 *Table V1.3. The slowest relaxation rate against the number N of axial levels.*
 
-## Truncation of the axial motion
+## Axial-motion truncation
 
-The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->37<!--/v--> harmonic levels below the lattice depth; a recoil into higher levels is counted as loss. The stationary state is computed with 20 levels.
+The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->37<!--/v--> harmonic levels below the lattice depth; a recoil into higher levels counts as loss. The stationary state is computed with 20 levels.
 
 <!-- begin truncation -->
 | N | ⟨n⟩ after 10 ms | stationary ⟨n⟩ |
@@ -71,7 +71,7 @@ The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->37<!--/v--> harmon
 
 *Table V1.4. ⟨n⟩ after 10 ms and in the stationary state against the number of axial levels.*
 
-Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->1.3<!--/v--> percent, and adding four changes it by <!--v:change_above-->0.6<!--/v--> percent; the stationary ⟨n⟩ varies by less than <!--v:ss_spread-->1 × 10⁻⁵<!--/v--> of its value over the table. The fraction of atoms lost in 10 ms is <!--v:lost-->1.2 × 10⁻⁷<!--/v-->.
+Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->1.3<!--/v--> percent, and adding four changes it by <!--v:change_above-->0.6<!--/v--> percent. The stationary ⟨n⟩ varies by less than <!--v:ss_spread-->1 × 10⁻⁵<!--/v--> of its value over the table. The fraction of atoms lost in 10 ms is <!--v:lost-->1.2 × 10⁻⁷<!--/v-->.
 
 ## Numerical routes
 

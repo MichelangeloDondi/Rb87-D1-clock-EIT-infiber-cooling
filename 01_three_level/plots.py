@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import config                                                                                    # noqa: E402
-from core import style, figures, pages, parameters, threelevel as T, optimize, trap, dressed, constants, level_scheme as LS  # noqa: E402
+from core import style, figures, pages, parameters, threelevel as T, optimize, trap, dressed, constants, spectrum  # noqa: E402
 from run import MODEL, RESULTS                                                         # noqa: E402
 
 CHAPTER = 1
@@ -48,8 +48,7 @@ def page_content():
         p0="%.4f" % z["settings"]["placement"], power_rise="%.0f" % power, delta_rise="%.0f" % (100 * (detuning - 1)),
         Delta0="%.1f" % z["settings"]["Delta_MHz"], ratio0="%.4f" % z["settings"]["ratio"], n10_0=pages.sci(z["n_10ms"]),
         W_closed=pages.sci(z["closed"]["W"], 1), nss_closed=pages.sci(z["closed"]["n_ss"], 1), nss0=pages.sci(z["n_ss"], 1),
-        # the width of an arrow is proportional to log10(Omega / Omega_ref) (core/level_scheme.py, rule 9)
-        probe_width="%.0f" % (100 * np.log10(s["ratio"] * s["Omega_c_MHz"] / LS.OMEGA_REF_MHZ) / np.log10(s["Omega_c_MHz"] / LS.OMEGA_REF_MHZ)),
+        probe_width="%.1f" % (100 * s["ratio"]),
         bench_nss=pages.up(100 * max(abs(p["n_ss"] / p["n_ss_closed"] - 1) for p in weak(0.017))),
         bench_W=pages.up(100 * max(abs(p["W"] / p["W_closed"] - 1) for p in weak(0.03))),
         excess_real="%.0f" % (100 * (real[0]["n_ss"] / real[0]["n_ss_closed"] - 1)), r_min="%.3f" % real[0]["value"])
@@ -94,7 +93,8 @@ def page_content():
         readme.update({"n10_" + st: pages.sci(q["n_10ms"]), "Delta_" + st: "%.1f" % q["settings"]["Delta_MHz"],
                        "ratio_" + st: "%.4f" % q["settings"]["ratio"], "nstart_" + st: "%.3f" % q["nbar_start"],
                        "at_default_" + st: pages.sci(_at_default(st))})
-    blocks = dict(parameters=parameters.table(CHAPTER), optimum=pages.optimum_table(o), starts=pages.starts_table(optima))
+    blocks = dict(parameters=parameters.table(CHAPTER), optimum=pages.optimum_table(o), starts=pages.starts_table(optima),
+                  fano=pages.fano_block(spectrum.threelevel(optimize.settings_of(o["refinement"]), MODEL.motion), CHAPTER, 6, "fig6_fano"))
     appendix = dict(power="%g" % (1e3 * config.TRAP_POWER_W), a_c="%.2f" % trap.core_radius_um(), w="%g" % config.MODE_RADIUS_UM,
                     alpha="%.1f" % constants.ALPHA_5S_1064, U="%.2f" % trap.depth_MHz(), U_uK="%.1f" % trap.depth_uK(),
                     omega_z="%.2f" % trap.axial_frequency_kHz(), N="%d" % N, eta="%.3f" % trap.lamb_dicke(), omega_R="%.3f" % trap.recoil_kHz(),
@@ -143,5 +143,7 @@ if __name__ == "__main__":
     figures.optimum_figure(opt, IMAGES, [source("optimum.json")], closed_form=True)
     figures.dynamics_figure({st: optimize.load(RESULTS, optimize.filename("optimum", st)) for st in parameters.STARTS}, IMAGES,
                             [source(optimize.filename("optimum", st)) for st in parameters.STARTS])
+    figures.fano_figure(spectrum.threelevel(optimize.settings_of(opt["refinement"]), MODEL.motion), IMAGES, [source("optimum.json")],
+                        "fig6_fano")
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

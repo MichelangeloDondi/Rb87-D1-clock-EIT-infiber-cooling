@@ -53,6 +53,34 @@ def _optimum(o, v, label):
                rel(_after(v, a), _after(v, b)) < limit, "%.4e against %.4e" % (_after(v, a), _after(v, b)))
 
 
+def fano(f):
+    """the checks of the Fano profile at the optimum (core.spectrum): its dressed-state contributions add up to the spectrum, and its narrow
+    peak lies on the red sideband within its width"""
+    nu = np.linspace(-3.0, 3.0, 61) * f.sideband
+    S = f.spectrum(nu)
+    report("the dressed-state contributions add up to the excitation spectrum", np.max(np.abs(f.contributions(nu).sum(0) - S)) < 1e-9 * S.max())
+    nu0, w, _ = f.narrow()
+    report("the narrow dressed state lies on the red sideband within its width", abs(nu0 - f.sideband) < w,
+           "offset %.2f kHz, width %.2f kHz" % ((nu0 - f.sideband) / (2e-3 * np.pi), w / (2e-3 * np.pi)))
+
+
+def field(directory):
+    """chapters 6 and 7 (core.manifold.run_field): the scan through the field of the default optimum reproduces <n> after 10 ms there, every
+    node of the noise averages lies inside the model, and no noise average falls below <n> at the exact field"""
+    results = os.path.join(directory, "results")
+    if not os.path.exists(os.path.join(results, "field.json")):
+        report("the field study exists", False, "results/field.json is missing")
+        return
+    fd, o = optimize.load(results, "field.json"), optimize.load(results, "optimum.json")
+    at = min(fd["finest"], key=lambda r: abs(r["B_G"] - fd["B_opt_G"]))
+    report("the field scan reproduces <n> after 10 ms at the optimum", abs(at["n_10ms"] / o["n_10ms"] - 1) < 1e-6,
+           "%.6e against %.6e" % (at["n_10ms"], o["n_10ms"]))
+    rows = [r for d in fd["noise"].values() for r in d["averages"]]
+    report("every node of the noise averages lies inside the model", all(r["nan_nodes"] == 0 for r in rows))
+    lowest = min(min(r["axial"], r["isotropic"]) for r in fd["noise"]["optimum"]["averages"])
+    report("no noise average falls below <n> at the exact field", lowest >= (1 - 1e-6) * o["n_10ms"], "%.4e" % lowest)
+
+
 def standard(directory, model, content):
     """chapter 1: content maps each page of the chapter to its generated (blocks, values), as for core.pages.sync_all"""
     results = os.path.join(directory, "results")
@@ -96,6 +124,8 @@ def standard(directory, model, content):
     pages_and_figures(directory, content)
     o = optimize.load(results, "optimum.json")
     st = optimize.settings_of(o["refinement"])
+    from . import spectrum
+    fano(spectrum.threelevel(st, model.motion))
     n10, nss = model.after(st)[0], model.stationary(st)[0]
     report("the optimum recomputes to the stored values", rel(n10, o["n_10ms"]) < 1e-6 and rel(nss, o["n_ss"]) < 1e-6,
            "%.6e and %.6e" % (n10, nss))
@@ -133,5 +163,22 @@ def manifold(directory, problem, content):
                np.allclose(q["x"], first[0]) and rel(q["n_10ms"], np.exp(first[1])) < 1e-6 and rel(q["n_t"][-1], q["n_10ms"]) < 1e-4,
                "%.4e, %.4e and %.4e" % (np.exp(first[1]), q["n_10ms"], q["n_t"][-1]))
     pages_and_figures(directory, content)
+    from . import spectrum
+    fano(spectrum.of(problem, problem.settings(np.array(o["refinement"]["x"]))))
     n10 = MF.after(problem, problem.settings(np.array(o["refinement"]["x"])))[0]
     report("the optimum recomputes to the stored value", rel(n10, o["n_10ms"]) < 1e-6, "%.6e against %.6e" % (n10, o["n_10ms"]))
+
+
+def trajectories(directory, content):
+    """chapter 10: the trajectories reproduce the master equation of each orbit and of the cloud within three standard errors after 10 ms,
+    and the pages and figures are those of the results"""
+    results = os.path.join(directory, "results")
+    tr = optimize.load(results, "trajectories.json")
+    for start, d in tr["starts"].items():
+        for k, o in enumerate(d["orbits"]):
+            report("start %s, orbit %d: the trajectories reproduce the master equation after 10 ms within three standard errors" % (start, k),
+                   abs(o["mean"][-1] - o["master"][-1]) < 3 * o["sem"][-1], "%.4e +- %.1e against %.4e" % (o["mean"][-1], o["sem"][-1],
+                                                                                                      o["master"][-1]))
+        report("start %s: the cloud of trajectories reproduces the master equation after 10 ms within three standard errors" % start,
+               abs(d["mean"][-1] - d["master"][-1]) < 3 * d["sem"][-1], "%.4e +- %.1e against %.4e" % (d["mean"][-1], d["sem"][-1], d["master"][-1]))
+    pages_and_figures(directory, content)

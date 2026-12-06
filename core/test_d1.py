@@ -118,4 +118,13 @@ report("two coherent blocks with two excited sublevels each, in either order, gi
        max(abs(a[g] - b[g]) for g in a) < 1e-10, "largest difference %.1e" % max(abs(a[g] - b[g]) for g in a))
 report("the coherent second Lambda system traps more population at zero field than at the clock field",
        excess[0.0] > 2 * excess[structure.clock_field(U)] > 0, "excess %.3f at zero field, %.3f at the clock field" % tuple(excess.values()))
+# a field tilted from the fiber axis: without tilt the couplings are those of the axial field; perpendicular to the beams, each sigma beam
+# along the axis is half pi and a quarter of each sigma along the field, so that every ground sublevel couples with one third of the strength
+S0, St = d1.Structure(0.05, U), d1.Structure(0.05, U, 0.0)
+report("a field without tilt gives the couplings of the axial field", all(np.array_equal(St.L[q], S0.A[q]) for q in (-1, 1)))
+Sp = d1.Structure(0.05, U, np.pi / 2)
+strength = [np.sum(np.abs(Sp.L[q]) ** 2, axis=0) for q in (-1, 1)]
+report("a field perpendicular to the beams: every ground sublevel couples with one third of the strength",
+       max(np.max(np.abs(x - 1 / 3)) for x in strength) < 1e-12)
+report("the rotation of the polarization is orthogonal", np.allclose(d1.wigner_d1(0.4) @ d1.wigner_d1(0.4).T, np.eye(3)))
 finish()

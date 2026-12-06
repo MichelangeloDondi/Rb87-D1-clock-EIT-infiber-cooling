@@ -1,6 +1,6 @@
-# Appendix to chapter 4: the modulators and the four tones
+# Appendix 4. Modulators and tones
 
-## A. The sidebands of a phase modulator
+## A. Phase-modulator sidebands
 
 An electro-optic phase modulator driven at the frequency $`f_\mathrm{EOM}`$ imprints the phase $`-\beta\sin(2\pi f_\mathrm{EOM}t)`$ on a field of frequency $`\nu_L`$, where the modulation index $`\beta`$ is proportional to the amplitude of the radio-frequency drive. By the Jacobi–Anger expansion,
 
@@ -14,9 +14,9 @@ the output is a comb of sidebands at $`\nu_L + n f_\mathrm{EOM}`$ with the ampli
 2. A phase modulator produces the lower and the upper sideband of each order with the same power. For a small index, $`J_0 \simeq 1 - \beta^2/4`$, $`J_{\pm 1} \simeq \pm\beta/2`$ and $`J_{\pm 2} \simeq \beta^2/8`$, so that the second-order sidebands carry the fraction $`\beta^4/64`$ of the carrier power.
 3. The ratio $`J_1(\beta)/J_0(\beta)`$ increases monotonically from 0 to infinity as $`\beta`$ increases from 0 to 2.405, so that any ratio of the first sideband to the carrier corresponds to one index.
 
-This chapter retains the carrier and the upper first-order sideband, $`n = 0`$ and $`n = +1`$. The lower first-order and the second-order sidebands drive every transition far from resonance, but at a large modulation index they carry as much power as the retained sidebands; chapter 13 includes them, and the [validation](VALIDATION.md) evaluates their effect at the optimum.
+This chapter retains the carrier and the upper first-order sideband, $`n = 0`$ and $`n = +1`$. The lower first-order and the second-order sidebands drive every transition far from resonance, but at a large modulation index they carry as much power as the retained sidebands. Chapter 13 includes them, and the [validation](VALIDATION.md) evaluates their effect at the optimum.
 
-## B. The acousto-optic modulator and the back-reflection
+## B. Acousto-optic modulator and back-reflection
 
 The forward beam propagates along $`+z`$ with σ⁻ polarization. After leaving the fiber, it passes an acousto-optic modulator twice, so that its frequency is shifted by $`f_A`$; for a double pass in diffraction order $`m`$, the modulator is driven at $`|f_A|/2|m|`$, and the sign of $`f_A`$ is set by the choice of the diffraction order. A quarter-wave plate before the retro-reflecting mirror makes the returning beam σ⁺ polarized with respect to the fiber axis. The fraction $`R`$ of the forward power that returns to the atoms is set by the diffraction efficiency of the double pass and by the coupling into the fiber; it is a setting, limited to $`0 < R \le 0.5`$. The four tones are
 
@@ -29,7 +29,7 @@ The forward beam propagates along $`+z`$ with σ⁻ polarization. After leaving 
 
 where $`P`$ is the forward power at the atoms.
 
-## C. The settings of the apparatus
+## C. Apparatus settings
 
 The probe and the control are placed as in chapter 3, by the detuning $`\Delta`$ of the control, the two-photon detuning between the light-shifted clock states, and their Rabi frequencies. The difference of their frequencies fixes the modulation frequency,
 
@@ -47,10 +47,10 @@ and the control fixes the forward power through its carrier. Given $`f_A`$ and $
 
 The two repumpers cannot both lie on their best transitions. Tuning the F = 2 repumper to $`|2,-1\rangle \to |1',0\rangle`$ requires $`f_A \simeq -(\Delta + \Delta_\mathrm{hfs}')`$, where $`\Delta_\mathrm{hfs}' = 816.66`$ MHz is the excited hyperfine interval; the F = 1 repumper then lies near $`\Delta + \Delta_\mathrm{hfs}' - f_A \simeq 2(\Delta + \Delta_\mathrm{hfs}')`$ above $`|1,+1\rangle \to |1',0\rangle`$, about 1.8 GHz for $`\Delta/2\pi = 100`$ MHz, and therefore about 1 GHz above the transitions from F = 1 to F′ = 2. The optimum places the F = 2 repumper near its transition and accepts the F = 1 repumper there (section 4.2).
 
-## D. The search for the optimum
+## D. Optimum search
 
 The six settings are searched in the coordinates log₁₀Δ, log₁₀r, ε, δ_eff, $`f_A`$ and log₁₀R by the parallel pattern search of chapter 3, appendix E, within $`0 < R \le 0.5`$ and $`0 < f_\mathrm{EOM} \le 10`$ GHz. The search for the default start begins at the optimum of chapter 3: $`f_A`$ places the F = 2 repumper where chapter 3 placed it, and $`R`$ gives it the Rabi frequency chapter 3 found, limited to $`R \le 0.5`$. The searches for the colder and hotter starts begin at the optimum of the default start, with steps four times smaller.
 
-Each search runs for at most 60 iterations. Where ⟨n⟩ after 10 ms falls slowly along one coordinate, as it does along δ_eff in this chapter, the search reaches that limit before its steps fall below their tolerances; it is then continued from its last point (`python run.py resume`) with steps four times smaller, and a move that repeats the previous one, along the same coordinate and in the same direction, doubles the step of that coordinate, up to eight times its initial value. The stored path of each search records both parts.
+Each search runs for at most 60 iterations. Where ⟨n⟩ after 10 ms falls slowly along one coordinate, as it does along δ_eff in this chapter, the search reaches that limit before its steps fall below their tolerances. It is then continued from its last point (`python run.py resume`) with steps four times smaller, and a move that repeats the previous one, along the same coordinate and in the same direction, doubles the step of that coordinate, up to eight times its initial value. The stored path of each search records both parts.
 
-⟨n⟩ after 10 ms has two basins in these coordinates. In the first, the back-reflection is small and the modulation index large, so that the probe takes its power from the upper sideband of a strong forward beam and the F = 1 repumper is strong; in the second, the back-reflection is at its bound R = 0.5 and the modulation index small, so that the F = 1 repumper is weak and the F = 2 repumper strong. The searches begun at the optimum of chapter 3 stay in the first basin, while the search of the colder start crossed into the second after 180 iterations. Every start is therefore searched again from the second basin (`python run.py restart`): the default start from the coordinates the colder start reached, and the colder and hotter starts from the default optimum that results. Each start keeps the better of its two optima, and the stored optimum records the other.
+⟨n⟩ after 10 ms has two basins in these coordinates. In the first, the back-reflection is small and the modulation index large, so the probe takes its power from the upper sideband of a strong forward beam and the F = 1 repumper is strong. In the second, the back-reflection is at its bound R = 0.5 and the modulation index small, so the F = 1 repumper is weak and the F = 2 repumper strong. The searches begun at the optimum of chapter 3 stay in the first basin, while the search of the colder start crossed into the second after 180 iterations. Every start is therefore searched again from the second basin (`python run.py restart`), the default start from the coordinates the colder start reached, and the colder and hotter starts from the resulting default optimum. Each start keeps the better of its two optima, and the stored optimum records the other.

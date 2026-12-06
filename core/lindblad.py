@@ -335,6 +335,7 @@ class BlockLindblad(Generator):
     untruncated jumps, as for Lindblad."""
 
     def __init__(self, blocks, H, K, jumps, kernels, N):
+        self.inputs = (list(blocks), H, K, list(jumps), list(kernels), N)          # kept for averaged() of core.cloud
         self.N, self.n = N, list(blocks)
         self.dims = [n * N for n in self.n]
         self.offsets = np.concatenate([[0], np.cumsum([d * d for d in self.dims])])

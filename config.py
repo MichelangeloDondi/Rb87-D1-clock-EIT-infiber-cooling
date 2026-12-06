@@ -16,6 +16,7 @@ MODE_RADIUS_UM = 19.0                # 1/e^2 intensity radius of the LP01 mode o
 # lattice (an optical conveyor belt) that two acousto-optic modulators detuned from each other create
 MOLASSES_TEMPERATURE_UK = 4.0        # temperature of the molasses
 LOADING_HEIGHT_MM = 7.0              # height of the molasses above the fiber tip
+MOLASSES_RADIUS_MM = 1.5             # radius of the molasses
 CONVEYOR_AOM_MHZ = 110.0             # drive frequency of the two acousto-optic modulators of the lattice beams
 
 # the clouds ------------------------------------------------------------------------------------------------------------------------------

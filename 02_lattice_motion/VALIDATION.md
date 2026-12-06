@@ -1,14 +1,14 @@
-# Validation of chapter 2
+# Chapter 2 validation
 
-Each number of the chapter is compared with a refined computation or with an independent one. The tables below are generated from [`results/`](results/) by [`plots.py`](plots.py), and [`checks.py`](checks.py) asserts every comparison. Unless stated otherwise, the values refer to the optimum of the default start after 10 ms.
+Each number of the chapter is compared with a refined computation or with an independent one. [`plots.py`](plots.py) generates the tables below from [`results/`](results/), and [`checks.py`](checks.py) asserts every comparison. Unless stated otherwise, the values refer to the optimum of the default start after 10 ms.
 
-## The spectrum of the site
+## Site spectrum
 
-The tests of [`core/test_motion.py`](../core/test_motion.py) compare the spectrum of the site with perturbation theory and with a larger basis. For n ≤ 6 the red sidebands agree with ħω_z − nE_r, Eq. (A2), within <!--v:pert_dev-->0.40<!--/v--> kHz. The N = <!--v:N_lattice-->46<!--/v--> kept levels, selected as those converged within 1 Hz in a basis one and a half times as large as the one used, remain so in a basis twice as large, their number agrees with the semiclassical count within two, and the recoil operator of the position grid reproduces the exact matrix elements in the harmonic basis to 10⁻¹⁰.
+The tests of [`core/test_motion.py`](../core/test_motion.py) compare the spectrum of the site with perturbation theory and with a larger basis. For n ≤ 6 the red sidebands agree with ħω_z − nE_r, Eq. (A2), within <!--v:pert_dev-->0.40<!--/v--> kHz. The N = <!--v:N_lattice-->46<!--/v--> kept levels, selected as those converged within 1 Hz in a basis one and a half times as large as the one used, remain converged in a basis twice as large. Their number agrees with the semiclassical count within two, and the recoil operator of the position grid reproduces the exact matrix elements in the harmonic basis to 10⁻¹⁰.
 
-## Truncation of the axial motion
+## Axial-motion truncation
 
-The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->46<!--/v--> bound levels of the site; a recoil into higher levels is counted as loss. The test removes levels and never adds them, since added levels would lie above the top of the site.
+The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->46<!--/v--> bound levels of the site; a recoil into higher levels counts as loss. The test removes levels and never adds them, since added levels would lie above the top of the site.
 
 <!-- begin truncation -->
 | N | ⟨n⟩ after 10 ms |
@@ -20,7 +20,7 @@ The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->46<!--/v--> bound 
 
 *Table V2.1. ⟨n⟩ after 10 ms against the number of axial levels.*
 
-Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->0.3<!--/v--> percent, and removing eight by <!--v:change_below8-->1.1<!--/v--> percent. The fraction of atoms lost in 10 ms is <!--v:lost-->5.7 × 10⁻⁸<!--/v-->. From the hotter start, whose thermal distribution reaches the top of the site, removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below_hotter-->2.8<!--/v--> percent; this measures the weight of the highest bound levels, which lie close to the top of the site and tunnel to the neighboring sites, rather than a truncation of the basis.
+Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->0.3<!--/v--> percent, and removing eight by <!--v:change_below8-->1.1<!--/v--> percent. The fraction of atoms lost in 10 ms is <!--v:lost-->5.7 × 10⁻⁸<!--/v-->. From the hotter start, whose thermal distribution reaches the top of the site, removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below_hotter-->2.8<!--/v--> percent; this measures the weight of the highest bound levels, which lie close to the top of the site and tunnel to the neighboring sites, rather than a basis truncation.
 
 ## Numerical routes
 

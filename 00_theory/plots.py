@@ -119,6 +119,18 @@ def rates_figure(t):
     figures.save(fig, IMAGES, "fig0_3_rates", SOURCE)
 
 
+def radial(t):
+    """the radial counterparts of the axial Lamb-Dicke numbers, for the default start: omega_r, eta_r = eta (omega_z / omega_r)^1/2,
+    the thermal occupation of the radial levels and eta_r^2 (2 <n_r> + 1)"""
+    from core import constants, parameters
+    w_r = trap.radial_frequency_kHz()
+    eta_r = t["eta"] * np.sqrt(t["omega_z_kHz"] / w_r)
+    T_r = parameters.STARTS["default"][0]
+    n_r = 1 / np.expm1(constants.H * w_r * 1e3 / (constants.KB * T_r * 1e-6))
+    return dict(omega_r="%.1f" % w_r, ratio_r="%.0f" % (t["omega_z_kHz"] / w_r), eta_r="%.2f" % eta_r, T_r="%.0f" % T_r,
+                n_r="%.0f" % n_r, ld_r="%.0f" % (eta_r ** 2 * (2 * n_r + 1)))
+
+
 def page_content():
     t = optimize.load(RESULTS, "theory.json")
     a, f, dr = t["rates"]["at_condition"], t["fano"], t["dressed"]
@@ -135,7 +147,7 @@ def page_content():
         delay="%.2f" % (1e3 * np.log(t["dynamics"]["starts"]["hotter"]["nbar"] / t["dynamics"]["starts"]["default"]["nbar"]) / a["W"]),
         advance="%.2f" % (1e3 * np.log(t["dynamics"]["starts"]["default"]["nbar"] / t["dynamics"]["starts"]["colder"]["nbar"]) / a["W"]), saturation="%.2f" % (t["nbar_start"] * a["A_minus"] / (T.B1 * 2 * np.pi * 1e3 * a["width_kHz"])),
         t_cool="%.1f" % (1e3 * np.log((t["nbar_start"] - a["n_ss"]) / a["n_ss"]) / a["W"]),
-        recoil="%.2f" % trap.recoil_kHz(config.TRAP_WAVELENGTH_NM))
+        recoil="%.2f" % trap.recoil_kHz(config.TRAP_WAVELENGTH_NM), **radial(t))
     illustration = "\n".join([
         "| quantity | value |", "|---|---|",
         "| natural linewidth Γ/2π | %s MHz |" % readme["Gamma"], "| axial trap frequency ω_z/2π | %s kHz |" % readme["omega_z"],
