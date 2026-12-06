@@ -1,12 +1,12 @@
 # 5. Zeeman and Stark shifts
 
-Chapters 1 to 4 take the sublevels without magnetic field and without the light of the lattice. This chapter adds both. A field of B = <!--v:B-->3.229<!--/v--> G along the fiber axis is the field at which the frequency of the clock pair |1,−1⟩ ↔ |2,+1⟩ in the lattice is stationary in B, so that field noise does not shift it to first order; the lattice of depth U/h = <!--v:U-->11.19<!--/v--> MHz shifts the ground and excited sublevels by different amounts and the two ground hyperfine levels by slightly different amounts. The hyperfine, Zeeman and Stark terms are diagonalized together, and every energy and dipole matrix element of the model of chapter 4 is taken from the diagonalization (Appendix A). The four tones remain those of one laser, with the settings of chapter 4.
+Chapters 1 to 4 take the sublevels without magnetic field and without lattice light. This chapter adds both. A field of B = <!--v:B-->3.229<!--/v--> G along the fiber axis is the field at which the clock-pair frequency |1,−1⟩ ↔ |2,+1⟩ in the lattice is stationary in B, so field noise does not shift it to first order. The lattice of depth U/h = <!--v:U-->11.19<!--/v--> MHz shifts the ground and excited sublevels by different amounts, and the two ground hyperfine levels by slightly different amounts. The hyperfine, Zeeman and Stark terms are diagonalized together, and every energy and dipole matrix element of the chapter 4 model is taken from the diagonalization (Appendix A). The four tones remain those of one laser, with the settings of chapter 4.
 
 ![The D1 manifold with the Zeeman and Stark shifts at the optimum](images/fig1_scheme.png)
 
 *Figure 5.1. The optimum of Table 5.1, with the sublevels shifted by the field and the lattice light. (a) The scheme. (b–e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted): the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones, whose distances from the sublevels are the detunings of the table; a tag at the edge of a panel names a virtual level beyond it.*
 
-**Result.** With the field and the lattice light, the axial motion cools from ⟨n⟩ = <!--v:nstart-->1.680<!--/v--> to <!--v:n10-->2.53 × 10⁻²<!--/v--> in 10 ms, <!--v:factor-->0.78<!--/v--> times the value of chapter 4, and the axial ground level then holds a fraction <!--v:P0-->0.9823<!--/v--> of the atoms. The optimum of chapter 4, with its detuning referred to the shifted transition, already gives <!--v:n10_previous_config-->2.65 × 10⁻²<!--/v--> in this model, <!--v:self_change-->0.81<!--/v--> times its value in chapter 4, and re-optimizing gains a further factor of <!--v:gain-->1.05<!--/v-->: the Zeeman and Stark shifts at the clock field lower ⟨n⟩ slightly, and leave the optimum of chapter 4 nearly in place. At the optimum the backward beam is shifted by f_A = <!--v:aom-->−900.0<!--/v--> MHz and carries R = <!--v:R-->0.5<!--/v--> of the forward power; the modulator runs at f_EOM = <!--v:eom-->7734.7<!--/v--> MHz with the index β = <!--v:beta-->0.451<!--/v-->.
+**Result.** With the field and the lattice light, the axial motion cools from ⟨n⟩ = <!--v:nstart-->1.680<!--/v--> to <!--v:n10-->2.53 × 10⁻²<!--/v--> in 10 ms, <!--v:factor-->0.78<!--/v--> times the value of chapter 4, and the axial ground level then holds a fraction <!--v:P0-->0.9823<!--/v--> of the atoms. The optimum of chapter 4, with its detuning referred to the shifted transition, already gives <!--v:n10_previous_config-->2.65 × 10⁻²<!--/v--> in this model, <!--v:self_change-->0.81<!--/v--> times its value in chapter 4, and re-optimizing gains a further factor of <!--v:gain-->1.05<!--/v-->. The Zeeman and Stark shifts at the clock field thus lower ⟨n⟩ slightly and leave the chapter 4 optimum nearly in place. At the optimum the backward beam is shifted by f_A = <!--v:aom-->−900.0<!--/v--> MHz and carries R = <!--v:R-->0.5<!--/v--> of the forward power; the modulator runs at f_EOM = <!--v:eom-->7734.7<!--/v--> MHz with the index β = <!--v:beta-->0.451<!--/v-->.
 
 <!-- begin optimum -->
 | setting | value |
@@ -56,15 +56,17 @@ Chapters 1 to 4 take the sublevels without magnetic field and without the light 
 | trap polarization | linear, transverse to the axis | no vector light shift; the Stark shift is diagonalized with the hyperfine and Zeeman terms |
 | position of the atoms | on the fiber axis, at the bottom of a lattice site | all atoms share the same dynamics |
 | position of the atoms, distributed | Maxwell–Boltzmann in the radial and axial potential at the temperatures of the start | enters in chapter 8 |
+| radial motion | classical, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 9 |
+| spontaneous emission | quantum jumps, each with the axial recoil and the transverse recoil of the emitted photon | enters in chapter 10 |
 <!-- end parameters -->
 
 *Table 5.2. The parameters of the apparatus and of the study. A row marked with a later chapter does not enter the present model.*
 
-## 5.2 The shifted sublevels
+## 5.2 Shifted sublevels
 
-The field splits the sublevels of each hyperfine level by about 0.7 MHz/G in the ground state and 0.23 MHz/G in F′ = 2, and the lattice shifts the ground state down by U and the excited state up by |α(5P₁/₂)/α(5S₁/₂)|U (Appendix A). The detuning Δ is referred to the shifted transition |2,+1⟩ → |2′,0⟩, and the tables of Fig. 5.1 give each detuning with its Stark and Zeeman parts. At the clock field the two clock states shift by the same amount to first order, while the second Λ system of chapter 3, |1,0⟩ → |2′,1⟩ ← |2,+2⟩, is detuned from two-photon resonance by <!--v:second-->4.5<!--/v--> MHz, far outside the narrow resonance.
+The field splits the sublevels of each hyperfine level by about 0.7 MHz/G in the ground state and 0.23 MHz/G in F′ = 2. The lattice shifts the ground state down by U and the excited state up by |α(5P₁/₂)/α(5S₁/₂)|U (Appendix A). The detuning Δ is referred to the shifted transition |2,+1⟩ → |2′,0⟩, and the tables of Fig. 5.1 give each detuning with its Stark and Zeeman parts. At the clock field the two clock states shift by the same amount to first order, while the second Λ system of chapter 3, |1,0⟩ → |2′,1⟩ ← |2,+2⟩, is detuned from two-photon resonance by <!--v:second-->4.5<!--/v--> MHz, far outside the narrow resonance.
 
-## 5.3 Light shifts and scattering of the clock states
+## 5.3 Clock-state light shifts and scattering
 
 <!-- begin processes -->
 | tone | light shift of \\|1,−1⟩/2π (kHz) | light shift of \\|2,+1⟩/2π (kHz) | rate out of \\|1,−1⟩ (s⁻¹) | rate out of \\|2,+1⟩ (s⁻¹) |
@@ -77,7 +79,7 @@ The field splits the sublevels of each hyperfine level by about 0.7 MHz/G in the
 
 *Table 5.3. The light shift and the rate at which each tone empties each clock state, at the optimum.*
 
-The clock states are shifted by <!--v:shift_g1-->−1.6<!--/v--> kHz and <!--v:shift_g2-->+6.3<!--/v--> kHz by the tones. Photons are scattered from the dark state at <!--v:rate_g1-->5.1 × 10¹<!--/v--> s⁻¹, against <!--v:rate4-->8.1 × 10¹<!--/v--> s⁻¹ at the optimum of chapter 4, mostly by the <!--v:dominant-->F = 1 repumper<!--/v--> (<!--v:rate_dominant-->3.4 × 10¹<!--/v--> s⁻¹).
+The clock states are shifted by <!--v:shift_g1-->−1.6<!--/v--> kHz and <!--v:shift_g2-->+6.3<!--/v--> kHz by the tones. The dark state scatters photons at <!--v:rate_g1-->5.1 × 10¹<!--/v--> s⁻¹, against <!--v:rate4-->8.1 × 10¹<!--/v--> s⁻¹ at the optimum of chapter 4, mostly from the <!--v:dominant-->F = 1 repumper<!--/v--> (<!--v:rate_dominant-->3.4 × 10¹<!--/v--> s⁻¹).
 
 ## 5.4 Optimum
 
@@ -85,13 +87,13 @@ The clock states are shifted by <!--v:shift_g1-->−1.6<!--/v--> kHz and <!--v:s
 
 *Figure 5.2. ⟨n⟩ after 10 ms (a) and in the stationary state (b) on a grid of 7 × 7 detunings and probe ratios around the optimum (star), with ε, δ_eff, f_A and R held, so that the powers follow the detuning; white lines are contours.*
 
-The optimum lies at Δ/2π = <!--v:Delta-->23.7<!--/v--> MHz and r = <!--v:ratio-->0.0948<!--/v-->, against Δ/2π = <!--v:Delta_prev-->28.5<!--/v--> MHz and r = <!--v:ratio_prev-->0.1167<!--/v--> in chapter 4. After 10 ms a fraction <!--v:outside-->0.02<!--/v--> of the atoms is outside the clock pair, mostly in <!--v:outside_1-->|1,0⟩<!--/v--> (<!--v:outside_1_pop-->0.01<!--/v-->) and <!--v:outside_2-->|1,+1⟩<!--/v--> (<!--v:outside_2_pop-->5.4 × 10⁻³<!--/v-->). A common change of the powers of the control and the probe by 1.6 percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.5<!--/v--> percent, against <!--v:power_tol_prev-->0.4<!--/v--> percent in chapter 4, and over ±12 kHz around the optimum in δ_eff it rises by at most <!--v:delta_flat-->2<!--/v--> percent (Fig. 5.3b, c).
+The optimum lies at Δ/2π = <!--v:Delta-->23.7<!--/v--> MHz and r = <!--v:ratio-->0.0948<!--/v-->, against Δ/2π = <!--v:Delta_prev-->28.5<!--/v--> MHz and r = <!--v:ratio_prev-->0.1167<!--/v--> in chapter 4. After 10 ms a fraction <!--v:outside-->0.02<!--/v--> of the atoms lies outside the clock pair, mostly in <!--v:outside_1-->|1,0⟩<!--/v--> (<!--v:outside_1_pop-->0.01<!--/v-->) and <!--v:outside_2-->|1,+1⟩<!--/v--> (<!--v:outside_2_pop-->5.4 × 10⁻³<!--/v-->). A common change of the powers of the control and the probe by 1.6 percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.5<!--/v--> percent, against <!--v:power_tol_prev-->0.4<!--/v--> percent in chapter 4, and over ±12 kHz around the optimum in δ_eff it rises by at most <!--v:delta_flat-->2<!--/v--> percent (Fig. 5.3b, c).
 
 ![Cooling at the optimum and its tolerances](images/fig3_optimum.png)
 
 *Figure 5.3. (a) ⟨n⟩ against time at the optimum, and at the optimum of chapter 4 in its own model and in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning between the light-shifted clock states, around the optimum.*
 
-## 5.5 Starting temperature
+## 5.5 Initial temperature
 
 <!-- begin starts -->
 | | 100/15 µK | 200/30 µK | 400/60 µK |
@@ -110,19 +112,31 @@ The optimum lies at Δ/2π = <!--v:Delta-->23.7<!--/v--> MHz and r = <!--v:ratio
 
 *Table 5.4. The optimum for each starting temperature, radial/axial.*
 
-At its own optimum the narrow resonance is γ₊/2π = <!--v:width_colder-->69.82<!--/v--> kHz wide for the colder cloud and <!--v:width_hotter-->80.17<!--/v--> kHz for the hotter one, against <!--v:width-->74.54<!--/v--> kHz for the default one. After 10 ms the colder start reaches ⟨n⟩ = <!--v:n10_colder-->2.34 × 10⁻²<!--/v--> and the hotter start <!--v:n10_hotter-->2.72 × 10⁻²<!--/v-->. At the settings of the default optimum the two clouds would reach <!--v:at_default_colder-->2.46 × 10⁻²<!--/v--> and <!--v:at_default_hotter-->3.41 × 10⁻²<!--/v-->, so that re-optimizing for the start lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain_colder-->1.05<!--/v--> for the colder cloud and <!--v:gain_hotter-->1.26<!--/v--> for the hotter one.
+At its own optimum the narrow resonance is γ₊/2π = <!--v:width_colder-->69.82<!--/v--> kHz wide for the colder cloud and <!--v:width_hotter-->80.17<!--/v--> kHz for the hotter one, against <!--v:width-->74.54<!--/v--> kHz for the default one. After 10 ms the colder start reaches ⟨n⟩ = <!--v:n10_colder-->2.34 × 10⁻²<!--/v--> and the hotter start <!--v:n10_hotter-->2.72 × 10⁻²<!--/v-->. At the settings of the default optimum the two clouds would reach <!--v:at_default_colder-->2.46 × 10⁻²<!--/v--> and <!--v:at_default_hotter-->3.41 × 10⁻²<!--/v-->, so re-optimizing for the start lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain_colder-->1.05<!--/v--> for the colder cloud and <!--v:gain_hotter-->1.26<!--/v--> for the hotter one.
 
 ![Cooling dynamics from the three starts](images/fig4_dynamics.png)
 
-*Figure 5.4. (a) ⟨n⟩ against time from the three starts, each at its own optimum. (b) The populations P_n of the axial levels from the default start at its optimum, at 0, 0.3, 1, 3 and 10 ms. The small rise at the highest kept level is an effect of the truncation of the motion at that level, whose weight the [validation](VALIDATION.md) bounds.*
+*Figure 5.4. (a) ⟨n⟩ against time from the three starts, each at its own optimum. (b) The populations P_n of the axial levels from the default start at its optimum, at 0, 0.3, 1, 3 and 10 ms. The small rise at the highest kept level results from truncating the motion at that level, whose weight the [validation](VALIDATION.md) bounds.*
 
-## 5.6 Discussion
+## 5.6 Fano profile
 
-At the clock field the Zeeman and Stark shifts lower ⟨n⟩ after 10 ms by a factor of <!--v:factor-->0.78<!--/v-->. The clock states shift together to first order in the field, and the lattice light shifts the two ground hyperfine levels nearly equally, so that the clock Λ system and its narrow resonance are those of chapter 4 with the detuning referred to the shifted transition, and the optimum stays at the largest back-reflection with a small modulation index. The shifts of the other sublevels move the off-resonant couplings of the tones, and at the optimum the scattering from the dark state is <!--v:rate_g1-->5.1 × 10¹<!--/v--> s⁻¹ against <!--v:rate4-->8.1 × 10¹<!--/v--> s⁻¹ in chapter 4. The field also detunes the second Λ system of chapter 3 from two-photon resonance by <!--v:second-->4.5<!--/v--> MHz, far outside the narrow resonance, so that the incoherent treatment of that system, imposed by construction in chapters 3 and 4, becomes an approximation that holds.
+<!-- begin fano -->
+![Fano profile of the dark state at the optimum](images/fig5_fano.png)
+
+*Figure 5.5. The Fano profile of the dark state at the optimum, built from its resonances. The probe, at the offset ν from its frequency at the optimum, excites the atom through each dressed state with the amplitude A_j(ν) = r_j/(ν − λ_j) (Eq. 2 of [`core/spectrum.py`](../core/spectrum.py)); the amplitudes add to A(ν), and the excitation rate is S(ν) = −2 Im A(ν). (a) Modulus of the amplitude of each resonance and of their sum over the whole spectrum, in units of S₀/2, with S₀ = Ω_p²/Γ the peak rate of the probe transition alone (dotted); the shaded band is the range of (c)–(e). (b) Their phases, those of the response −A_j, which turn by π across each resonance. (c, d) The same around the carrier and the motional sidebands, on a modulus scale that shows the cancellation at the carrier. (e) The spectrum S(ν)/S₀ there, on a logarithmic scale, with its values at the carrier (ν = 0), at the red sideband (ν = +(E₁ − E₀)/ħ, which cools) and at the blue sideband (ν = −(E₁ − E₀)/ħ, which heats); the arrow marks the full width at half maximum of the narrow peak.*
+
+The broad resonance (mostly |2′,0⟩) is the probe transition, shifted by the control; the narrow one (mostly |2,+1⟩) is the F = 2 sublevel of the Λ system, which the control mixes with the excited state. The probe drives all of them from the same state and back, so their amplitudes add before the rate is taken, as those of two resonances do in a Fano profile (a, b). Below the narrow resonance its amplitude and that of the broad one have nearly opposite phases (d). Where their moduli are equal they cancel (c): the atom is dark, and the probe does not excite the carrier. Above the narrow resonance its phase has turned by π, the amplitudes add, and the narrow peak appears. The best cancellation lies at ν/2π = −6.8 kHz, where the moduli are in the ratio 1.000 and the phases 1.000 π apart, and 2|A|/S₀ falls to 1.5 × 10⁻⁵.
+
+The narrow peak lies at ν/2π = +305.9 kHz, +6.7 kHz from the red sideband at +299.2 kHz. It is 1.00 S₀ high and γ/2π = 73.0 kHz wide (full width at half maximum), 0.013 Γ, whereas the probe transition alone is S₀ high and Γ wide. The spectrum is 0.97 S₀ at the red sideband, 3.4 × 10⁻³ S₀ at the blue sideband, a ratio of 282, and 2.3 × 10⁻⁵ S₀ at the carrier (e).
+<!-- end fano -->
+
+## 5.7 Discussion
+
+At the clock field the Zeeman and Stark shifts lower ⟨n⟩ after 10 ms by a factor of <!--v:factor-->0.78<!--/v-->. The clock states shift together to first order in the field, and the lattice light shifts the two ground hyperfine levels nearly equally. The clock Λ system and its narrow resonance are therefore those of chapter 4 with the detuning referred to the shifted transition, and the optimum stays at the largest back-reflection with a small modulation index. The shifts of the other sublevels move the off-resonant couplings of the tones, and at the optimum the dark-state scattering is <!--v:rate_g1-->5.1 × 10¹<!--/v--> s⁻¹ against <!--v:rate4-->8.1 × 10¹<!--/v--> s⁻¹ in chapter 4. The field also detunes the second Λ system of chapter 3 from two-photon resonance by <!--v:second-->4.5<!--/v--> MHz, far outside the narrow resonance. The incoherent treatment of that system, imposed by construction in chapters 3 and 4, thus becomes a valid approximation.
 
 Chapter 6 adds the dark resonance of the second Λ system, with the magnetic field as a further setting, explored for both of its signs.
 
-The derivations are given in the [appendix](APPENDIX.md), and each number is verified in the [validation](VALIDATION.md).
+The [appendix](APPENDIX.md) gives the derivations, and the [validation](VALIDATION.md) verifies each number.
 
 ## Reproduction
 
