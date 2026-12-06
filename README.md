@@ -52,7 +52,7 @@ The chapters of Part I refine the model step by step, on the fiber axis; they ar
 * 14. A lattice of 1 W per beam instead of 500 mW: a deeper trap, a higher axial frequency and a smaller Lamb–Dicke parameter.
 * 15. A lattice in the LP02 mode of the fiber, to increase the confinement.
 * 16. The photons scattered from the lattice light.
-* 17. A lattice wavelength between 820 and 900 nm, where multi-watt sources are available: a larger polarizability, at the cost of stronger scattering and larger differential light shifts.
+* 17. A shorter lattice wavelength, where multi-watt sources are available: a larger polarizability, at the cost of stronger scattering and larger differential light shifts.
 
 **Part V. Imperfections**, from the best configuration of Part IV
 
