@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.1 (2026-12-07)
+
+Corrections to the pages and the code of 0.2.0; no stored optimum changes.
+
+* The README lists every chapter from 0 to 10 with its folder, reports the frozen cloud (chapter 8) and the cloud with radial motion
+  (chapter 9) side by side with their ground-state fractions and exclusions, adds chapter 10 to the table of results, and states the
+  loading sequence as the one the model assumes: trapping in the lattice is demonstrated, the transport into the hollow core is under
+  test.
+* The scans in the two-photon detuning are labeled as scans along the search coordinates, in which the optical powers change, and the
+  shielding estimate as computed with the tones following the field.
+* The fiber face under the microscope and the alignment of the fluorescence readout have their own sections.
+* Chapter 10 combines its orbits over the atoms still trapped, as chapters 8 and 9 do; the Krylov propagation handles a space that
+  closes early; the loading estimate uses the mode radius it is given; the summary figure takes its open squares from the stored
+  evaluations of the previous settings.
+* The continuous integration runs every test and every check.
+
 ## 0.2.0 (2026-12-07)
 
 The three-dimensional cloud, Part III, for the default initial temperature, 200/30 µK.

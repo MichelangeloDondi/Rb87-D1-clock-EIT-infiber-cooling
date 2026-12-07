@@ -148,7 +148,7 @@ def run_trajectories(problem, previous, directory, count=COUNT, chunks=CHUNKS, w
             jobs = [(problem, start, k, x, times, count // chunks, 1000 * k + j + 100000 * list(par.STARTS).index(start))
                     for k in range(len(c["sites"])) for j in range(chunks)]
             results = pool.map(_chunk, jobs, chunksize=1)
-            master = pool.starmap(MF.evolution, [(orbit, problem.settings(np.asarray(x)), list(times), start) for orbit in c["sites"]])
+            master = pool.starmap(MF.evolution, [(orbit, problem.settings(np.asarray(x)), list(times), start, True) for orbit in c["sites"]])
             orbits = []
             for k, orbit in enumerate(c["sites"]):
                 rows = [r for part in results[k * chunks:(k + 1) * chunks] for r in part]
@@ -157,11 +157,18 @@ def run_trajectories(problem, previous, directory, count=COUNT, chunks=CHUNKS, w
                 mean = np.array([np.nanmean(n[:, j]) for j in range(len(times))])
                 sem = np.array([np.nanstd(n[:, j]) / np.sqrt(max(kept[:, j].sum(), 1)) for j in range(len(times))])
                 orbits.append(dict(E_uK=orbit.E_uK, N=orbit.N, mean=mean.tolist(), sem=sem.tolist(), master=list(map(float, master[k][0])),
+                                   kept=kept.mean(axis=0).tolist(),
                                    lost=float(1 - kept[:, -1].mean()), jumps=[int(r[1]) for r in rows], radial=[float(r[2]) for r in rows],
                                    final=[float(v) for v in n[:, -1]], samples=n[:5].tolist()))
-            w = c["weights"]
+            # the cloud is the mean over the atoms still trapped, as in core.manifold.after and evolution: each orbit weighted by its
+            # initial weight times the fraction of its trajectories (or of its master-equation trace) still trapped at each time
+            w = np.asarray(c["weights"], float)
+            kept_traj = np.array([o["kept"] for o in orbits])
+            kept_master = np.array([master[k][3] for k in range(len(orbits))])
+            share = w[:, None] * kept_traj / (w[:, None] * kept_traj).sum(axis=0)
+            share_m = w[:, None] * kept_master / (w[:, None] * kept_master).sum(axis=0)
             out["starts"][start] = dict(weights=list(map(float, w)), orbits=orbits,
-                                        mean=list(np.einsum("k,kt->t", w, np.array([o["mean"] for o in orbits]))),
-                                        sem=list(np.sqrt(np.einsum("k,kt->t", w ** 2, np.array([o["sem"] for o in orbits]) ** 2))),
-                                        master=list(np.einsum("k,kt->t", w, np.array([o["master"] for o in orbits]))))
+                                        mean=list(np.einsum("kt,kt->t", share, np.array([o["mean"] for o in orbits]))),
+                                        sem=list(np.sqrt(np.einsum("kt,kt->t", share ** 2, np.array([o["sem"] for o in orbits]) ** 2))),
+                                        master=list(np.einsum("kt,kt->t", share_m, np.array([o["master"] for o in orbits]))))
     O.save(directory, "trajectories.json", out)

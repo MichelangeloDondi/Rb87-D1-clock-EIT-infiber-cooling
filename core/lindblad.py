@@ -193,8 +193,11 @@ class Generator:
                 out.append(sum(ci * V[i] for i, ci in enumerate(c)))
             return out
         full = states(len(V))
-        less = states(len(V) - KRYLOV_CHECK)
-        self.krylov_error = max(np.abs(self.populations(a) - self.populations(b)).max() / np.abs(self.trace(a)) for a, b in zip(full, less))
+        if len(V) < m:               # the space closed before m vectors: it is invariant under the resolvent, and the result is exact
+            self.krylov_error = 0.0
+        else:
+            less = states(len(V) - KRYLOV_CHECK)
+            self.krylov_error = max(np.abs(self.populations(a) - self.populations(b)).max() / np.abs(self.trace(a)) for a, b in zip(full, less))
         if self.krylov_error > tol:
             raise SolverError("the Krylov space is too small: difference %.1e at gamma %.3g" % (self.krylov_error, gamma))
         self.ritz = 1 - 1 / np.linalg.eigvals(Hm)                 # gamma times the eigenvalues of L closest to zero

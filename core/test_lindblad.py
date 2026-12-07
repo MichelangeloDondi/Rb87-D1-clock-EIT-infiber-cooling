@@ -123,4 +123,15 @@ for t in (3.0, 30.0, 300.0):
     off = np.abs(a_full[:3 * N, 3 * N:]).max()
     report("block-diagonal solver against the full solver at t = %g / Gamma, the off-diagonal blocks staying zero" % t, diff < 1e-9 and off < 1e-12,
            "largest difference %.1e, largest off-diagonal element %.1e" % (diff, off))
+
+# a Krylov space that closes before its full size is invariant, and the evolution is then exact: a stationary state, and a coherence
+# that only rotates, of a two-level system without decay
+L2 = LB.Lindblad(np.diag([0.0, 1.0]).astype(complex), np.zeros((2, 2), complex), [], (2, 1))
+still = np.diag([1.0, 0.0]).astype(complex)
+report("a stationary state stays where it is when the Krylov space closes after one vector",
+       all(np.allclose(x, still, atol=1e-12) for x in L2.evolve(still, [0.5, 1.0, 2.0])))
+turn = np.full((2, 2), 0.5, complex)
+exact = [np.array([[0.5, 0.5 * np.exp(1j * t)], [0.5 * np.exp(-1j * t), 0.5]]) for t in (0.5, 1.0)]
+gap = max(np.abs(x - y).max() for x, y in zip(L2.evolve(turn, [0.5, 1.0]), exact))
+report("a rotating coherence agrees with the exact evolution when the Krylov space closes early", gap < 1e-10, "%.1e" % gap)
 finish()

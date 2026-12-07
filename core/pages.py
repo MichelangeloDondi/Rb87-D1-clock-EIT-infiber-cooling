@@ -213,7 +213,6 @@ def sync_all(directory, content):
     sync(os.path.join(root, "README.md"), *headline_content(root))
     figures.headline_figure(root)
     figures.setup_figure(root)
-    figures.apparatus_figure(root)
     figures.concept_figure(root)
 
 
@@ -235,17 +234,28 @@ def headline_content(root):
         P0 = o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0]
         rows.append("| [%s. %s](%s/README.md) | %s | %s | %.4f | %.1f | %.4f |" % (number, title, chapter, before, sci(o["n_10ms"]), P0,
                                                                               o["settings"]["Delta_MHz"], o["settings"]["ratio"]))
+    tr_path = os.path.join(root, "10_trajectories", "results", "trajectories.json")
+    if os.path.exists(tr_path):                           # chapter 10 recomputes chapter 9 by trajectories, at its optimum
+        tr = O.load(os.path.dirname(tr_path), "trajectories.json")["starts"]["default"]
+        q = O.load(os.path.join(root, "09_radial_motion", "results"), "optimum.json")
+        with open(os.path.join(root, "10_trajectories", "README.md"), encoding="utf-8") as f:
+            number, title = f.readline().lstrip("# ").strip().split(". ", 1)
+        rows.append("| [%s. %s](10_trajectories/README.md) | — | %s ± %s, trajectories at the optimum of chapter 9 | — | %.1f | %.4f |"
+                    % (number, title, sci(tr["mean"][-1]), sci(tr["sem"][-1], 1), q["settings"]["Delta_MHz"], q["settings"]["ratio"]))
     blocks = {"headline": "\n".join(rows)}
     from . import figures
     latest = figures.latest_chapter(root, on_axis=True)
     values, blocks["approximations"] = _setup_content(root)
     c = O.load(os.path.join(root, latest, "results"), "optimum.json")
-    clouds = [d for d in sorted(os.listdir(root)) if d[:2].isdigit() and os.path.exists(os.path.join(root, d, "results", "optimum.json"))
-              and "cloud." in open(os.path.join(root, d, "run.py")).read()]
-    if clouds:                                            # the latest chapter of a cloud, reported beside the atom on the axis
-        q = O.load(os.path.join(root, clouds[-1], "results"), "optimum.json")
-        values.update(cloud_chapter=str(int(clouds[-1][:2])), cloud_nstart="%.2f" % q["nbar_start"],
-                      cloud_n10=sci(q["n_10ms"]))
+    # the clouds of Part III, each with its own model, beside the atom on the axis: the frozen cloud (chapter 8) and the cloud with the
+    # radial motion (chapter 9), each with the fraction of its initial distribution beyond the cut, which its average leaves out
+    for key, folder, beyond in (("c8", "08_cloud", lambda r: O.load(r, "sites.json")["distributions"]["default"]["beyond"]),
+                                ("c9", "09_radial_motion", lambda r: O.load(r, "orbits.json")["beyond"]["default"])):
+        r = os.path.join(root, folder, "results")
+        if os.path.exists(os.path.join(r, "optimum.json")):
+            q = O.load(r, "optimum.json")
+            values.update({key + "_nstart": "%.2f" % q["nbar_start"], key + "_n10": sci(q["n_10ms"]), key + "_P0": "%.4f" % q["P0_10ms"],
+                           key + "_beyond": "%.1f" % (100 * beyond(r))})
     values.update(concept_chapter=str(int(latest[:2])), concept_nstart="%.2f" % c["nbar_start"], concept_n10=sci(c["n_10ms"]),
                   concept_nss=sci(c["n_ss"]), concept_T="%g" % c["start"]["T_axial_uK"], concept_P0="%.4f" % c["P0_10ms"])
     return blocks, values

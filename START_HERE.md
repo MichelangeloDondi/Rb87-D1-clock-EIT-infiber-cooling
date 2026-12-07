@@ -19,7 +19,7 @@ A chapter page opens with its result and the table of its optimal settings. From
 1. **Level scheme** of the optimum: the sublevels with their shifts, each tone as an arrow whose width is proportional to its Rabi frequency, and the dark state shaded. The legend states the conventions.
 2. **Map**: ⟨n⟩ after 10 ms and in the stationary state against the detuning Δ and the probe ratio r around the optimum.
 3. **Optimum**: ⟨n⟩ against time at the optimum and at the optimum of the previous chapter, and the tolerance to the beam powers and to the two-photon detuning.
-4. **Initial temperature**: the cooling from the three initial temperatures, and the populations of the axial levels.
+4. **Initial temperature**: the cooling from each initial temperature computed (three up to chapter 7, the default one in chapters 8 to 10 for now), and the populations of the axial levels.
 5. **Fano profile**: the resonances of the dark state, the modulus and phase of their amplitudes and of their sum, and the spectrum at the carrier and the two motional sidebands.
 
 Chapters 6 and 7 add a sixth figure: the cooling against the magnetic field, along the axis and across it, and averaged over field noise.

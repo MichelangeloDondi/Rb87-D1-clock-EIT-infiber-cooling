@@ -646,7 +646,9 @@ def headline_figure(root):
                 title = f.readline().lstrip("# ").strip().split(". ", 1)[1]
             with open(os.path.join(root, chapter, "run.py")) as f:
                 cloud = "cloud." in f.read()
-            rows.append((int(chapter[:2]), o["n_10ms"], np.exp(first[1]) if first else np.nan, path, title, cloud))
+            prev = os.path.join(os.path.dirname(path), "previous.json")     # the previous optimum evaluated in this model, when stored
+            before = O.load(os.path.dirname(path), "previous.json")["n_10ms"] if os.path.exists(prev) else np.exp(first[1]) if first else np.nan
+            rows.append((int(chapter[:2]), o["n_10ms"], before, path, title, cloud))
     x, n, before = (np.array([r[i] for r in rows], float) for i in range(3))
     blue, light_blue = style.OKABE_ITO["blue"], "#9CC5E3"
     fig, ax = style.figure("two", 8.6)
@@ -677,26 +679,9 @@ def headline_figure(root):
                ["optimum of the chapter", "optimum of the previous chapter, evaluated in this model",
                 "gain from optimizing the settings again"], loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), handlelength=1.6,
                columnspacing=1.4)
-    save(fig, os.path.join(root, "images"), "headline", [r[3] for r in rows])
-
-
-def apparatus_figure(root):
-    """the fiber and the vacuum chamber in the laboratory, from the photographs in images/apparatus: (a) the cross section of the fiber,
-    (b, c) its end face under the microscope, (d) the chamber through a viewport"""
-    import matplotlib.image as mpimg
-    names = ["fiber_cross_section.jpg", "fiber_facet_wide.jpg", "fiber_facet_core.jpg", "mot_chamber_viewport.jpg"]
-    paths = [os.path.join(root, "images", "apparatus", n) for n in names]
-    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 14.6 * style.CM))
-    style.setup()
-    rects = [[0.04, 0.52, 0.29, 0.44], [0.365, 0.52, 0.29, 0.44], [0.69, 0.52, 0.29, 0.44], [0.19, 0.02, 0.62, 0.46]]
-    for k, (path, rect) in enumerate(zip(paths, rects)):
-        ax = fig.add_axes(rect)
-        img = mpimg.imread(path)
-        ax.imshow(img, cmap="gray" if img.ndim == 2 else None)
-        ax.axis("off")
-        ax.set_gid("decoration")
-        style.panel(ax, "abcd"[k], x=0.0, y=1.0)
-    save(fig, os.path.join(root, "images"), "apparatus", paths)
+    sources = [r[3] for r in rows] + [os.path.join(os.path.dirname(r[3]), "previous.json") for r in rows
+                                      if os.path.exists(os.path.join(os.path.dirname(r[3]), "previous.json"))]
+    save(fig, os.path.join(root, "images"), "headline", sources)
 
 
 # the figures of a chapter on the D1 manifold ----------------------------------------------------------------------------------------------
