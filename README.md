@@ -11,7 +11,7 @@
 * **Question.** Can a realizable optical configuration, one laser with an electro-optic and an acousto-optic modulator, cool the axial motion of ⁸⁷Rb held in a lattice inside a hollow-core fiber to its ground state through the D1 clock-state Λ system, and which laboratory settings control the outcome?
 * **Apparatus constraint.** Inside the fiber the light can only travel along the axis, so the probe and the control counter-propagate along the fiber, the field lies along it and every tone is σ polarized ([`DESIGN.md`](DESIGN.md)).
 * **Prediction.** For one atom on the axis, the full D1 model with all sixteen sublevels, the real tone generation, the Zeeman and Stark shifts and both coherent Λ systems cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/v--> to <!--v:concept_n10-->5.17 × 10⁻³<!--/v--> in 10 ms, with a fraction <!--v:concept_P0-->0.9953<!--/v--> of the atoms in the axial ground level ([chapter <!--v:concept_chapter-->7<!--/v-->](07_f1_interference/README.md)). Every number is generated from stored results and checked by [`run_checks.py`](run_checks.py).
-* **The cloud.** Averaged over a thermal cloud frozen at its radial positions, where atoms away from the axis see a shallower site and weaker beams, the cooling goes from ⟨n⟩ = <!--v:cloud_nstart-->2.58<!--/v--> to <!--v:cloud_n10-->1.29 × 10⁻¹<!--/v--> in 10 ms, with the settings optimized for the cloud ([Part III](08_cloud/README.md), chapter <!--v:cloud_chapter-->8<!--/v-->).
+* **The cloud.** Averaged over a thermal cloud frozen at its radial positions, where atoms away from the axis see a shallower site and weaker beams, the cooling goes from ⟨n⟩ = <!--v:cloud_nstart-->2.24<!--/v--> to <!--v:cloud_n10-->8.12 × 10⁻²<!--/v--> in 10 ms, with the settings optimized for the cloud ([Part III](08_cloud/README.md), chapter <!--v:cloud_chapter-->9<!--/v-->).
 * **Strongest assumption.** The size and centering of the guided mode, which set every Rabi frequency and the trap ([Apparatus](#apparatus)).
 * **First measurement.** The axial trap frequency by motional sideband spectroscopy at two lattice powers and two launch settings, which tests the mode model before any cooling run ([From prediction to measurement](#from-prediction-to-measurement)).
 
@@ -115,6 +115,7 @@ Part I refines the model step by step for an atom on the fiber axis and is compl
 | [6. Second dark resonance](06_second_dark_state/README.md) | 2.72 × 10⁻² | 4.97 × 10⁻³ | 0.9955 | 49.0 | 0.0707 |
 | [7. F′ = 1 interference](07_f1_interference/README.md) | 7.63 × 10⁻³ | 5.17 × 10⁻³ | 0.9953 | 45.4 | 0.0689 |
 | [8. Frozen three-dimensional cloud](08_cloud/README.md) | 1.19 × 10⁰ | 1.29 × 10⁻¹ | 0.9116 | 34.1 | 0.2661 |
+| [9. Radial motion](09_radial_motion/README.md) | 1.40 × 10⁻¹ | 8.12 × 10⁻² | 0.9368 | 38.5 | 0.2505 |
 <!-- end headline -->
 
 *⟨n⟩ after 10 ms from the default initial temperature, at the optimum of the previous chapter evaluated in the model of this chapter, and at this chapter's own optimum; the difference measures the weight of the refinement. P₀ is the axial ground-state population after 10 ms at the optimum. Up to chapter 7 the atom sits on the fiber axis.*

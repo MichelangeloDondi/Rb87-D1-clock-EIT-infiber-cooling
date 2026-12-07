@@ -16,7 +16,8 @@
   "../05_stark_zeeman/results/optimum.json": "800930b0d5c38e2dbfe56cda71aab3054cafbf919863c8097ca0ebd115075b21",
   "../06_second_dark_state/results/optimum.json": "23fe2b22b249127a42013318a5255f2cced97511d0ccb5d44e61ca69626131cb",
   "../07_f1_interference/results/optimum.json": "c7a217f5e6013ca0be1180c3ff16857000259e9f0491fefa5a45d1299804b4b0",
-  "../08_cloud/results/optimum.json": "b24eca0494d20b4c3d86c861ea374ae7d35c211fe58173ec31c3da7d00bd837b"
+  "../08_cloud/results/optimum.json": "b24eca0494d20b4c3d86c861ea374ae7d35c211fe58173ec31c3da7d00bd837b",
+  "../09_radial_motion/results/optimum.json": "b876a123240ae5b8c9a32007bb03512261b651db19f39984be321d9351fb4337"
  },
  "setup": {}
 }

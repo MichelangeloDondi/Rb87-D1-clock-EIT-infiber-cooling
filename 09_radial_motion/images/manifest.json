@@ -1,0 +1,23 @@
+{
+ "fig1_scheme": {
+  "../results/optimum.json": "b876a123240ae5b8c9a32007bb03512261b651db19f39984be321d9351fb4337"
+ },
+ "fig2_map": {
+  "../results/map.json": "23020c93898d48329778cb6bb8bace6c8572a435951bec500e0a5465bdfb5be5",
+  "../results/optimum.json": "b876a123240ae5b8c9a32007bb03512261b651db19f39984be321d9351fb4337"
+ },
+ "fig3_optimum": {
+  "../../08_cloud/results/optimum.json": "b24eca0494d20b4c3d86c861ea374ae7d35c211fe58173ec31c3da7d00bd837b",
+  "../results/optimum.json": "b876a123240ae5b8c9a32007bb03512261b651db19f39984be321d9351fb4337",
+  "../results/previous.json": "5b8f9699ce7af1c946b94259662f91d98bdce95d0a3d4934fb4aef0320e1a281"
+ },
+ "fig4_dynamics": {
+  "../results/optimum.json": "b876a123240ae5b8c9a32007bb03512261b651db19f39984be321d9351fb4337"
+ },
+ "fig5_fano": {
+  "../results/optimum.json": "b876a123240ae5b8c9a32007bb03512261b651db19f39984be321d9351fb4337"
+ },
+ "fig6_orbits": {
+  "../results/orbits.json": "983e2ddc99be9e4c695b99a3aefad3892f8211ee4ac58bcb0046951960d3b7e3"
+ }
+}

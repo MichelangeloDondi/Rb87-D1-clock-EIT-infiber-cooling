@@ -587,8 +587,8 @@ def trajectories_block(tr, chapter, number, image):
                "that each trajectory gains in 10 ms from the transverse recoil.*" % (chapter, number, chapter - 1, count))
     text = ("After 10 ms the trajectories give ⟨n⟩ = %s ± %s for the cloud, against %s from the master equation. An atom scatters %.1f "
             "spontaneous photons in 10 ms on average, and the transverse recoil of these photons raises its radial energy by %.2f µK on "
-            "average, against a radial temperature of %g µK. Since ⟨n⟩ after 10 ms grows with the radial energy of an orbit at the rate given "
-            "by the orbits of chapter %d, this heating changes ⟨n⟩ after 10 ms of the cloud by about %s, %.1f times the standard error of the "
+            "average, against a radial temperature of %g µK. With the slope of ⟨n⟩ after 10 ms against the radial energy taken from the "
+            "orbits of chapter %d, this heating changes ⟨n⟩ after 10 ms of the cloud by about %s, %.1f times the standard error of the "
             "trajectories."
             % (sci(d["mean"][-1]), sci(d["sem"][-1], 1), sci(d["master"][-1]), float(jumps.mean()), float(np.dot(d["weights"], gain)),
                par.STARTS["default"][0], chapter - 1, ("+" if effect >= 0 else "−") + sci(abs(effect), 1), abs(effect) / d["sem"][-1]))
