@@ -240,6 +240,12 @@ def headline_content(root):
     latest = figures.latest_chapter(root, on_axis=True)
     values, blocks["approximations"] = _setup_content(root)
     c = O.load(os.path.join(root, latest, "results"), "optimum.json")
+    clouds = [d for d in sorted(os.listdir(root)) if d[:2].isdigit() and os.path.exists(os.path.join(root, d, "results", "optimum.json"))
+              and "cloud." in open(os.path.join(root, d, "run.py")).read()]
+    if clouds:                                            # the latest chapter of a cloud, reported beside the atom on the axis
+        q = O.load(os.path.join(root, clouds[-1], "results"), "optimum.json")
+        values.update(cloud_chapter=str(int(clouds[-1][:2])), cloud_nstart="%.2f" % q["nbar_start"],
+                      cloud_n10=sci(q["n_10ms"]))
     values.update(concept_chapter=str(int(latest[:2])), concept_nstart="%.2f" % c["nbar_start"], concept_n10=sci(c["n_10ms"]),
                   concept_nss=sci(c["n_ss"]), concept_T="%g" % c["start"]["T_axial_uK"], concept_P0="%.4f" % c["P0_10ms"])
     return blocks, values

@@ -656,7 +656,7 @@ def headline_figure(root):
     if any(r[5] for r in rows):                                   # the chapters of a cloud, which a reader must not compare with the axis
         x0 = min(r[0] for r in rows if r[5]) - 0.5
         ax.axvspan(x0, x[-1] + 0.5, color=style.LIGHT, alpha=0.18, lw=0, zorder=0)
-        ax.text(x0 + 0.1, 0.03, "Part III: a cloud,\nnot one atom on the axis", fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="bottom",
+        ax.text(x0 + 0.1, 0.03, "Part III:\nthe cloud", fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="bottom",
                 transform=matplotlib.transforms.blended_transform_factory(ax.transData, ax.transAxes))
     ax.plot(x, n, color=light_blue, lw=1.0, zorder=2)
     for xi, a, b in zip(x, n, before):
