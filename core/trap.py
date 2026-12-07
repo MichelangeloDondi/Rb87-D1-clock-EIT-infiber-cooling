@@ -68,7 +68,7 @@ def loading(T_uK=config.MOLASSES_TEMPERATURE_UK, height_mm=config.LOADING_HEIGHT
     axial and radial temperatures in the fiber (uK)"""
     zR_mm = np.pi * (radius_um * 1e-6) ** 2 / (config.TRAP_WAVELENGTH_NM * 1e-9) * 1e3
     c = np.sqrt(1 + (height_mm / zR_mm) ** 2)
-    return dict(zR_mm=zR_mm, w_um=radius_um * c, compression=c, depth_uK=depth_uK() / c ** 2, T_axial_uK=T_uK * c, T_radial_uK=T_uK * c ** 2)
+    return dict(zR_mm=zR_mm, w_um=radius_um * c, compression=c, depth_uK=depth_uK(radius_um=radius_um) / c ** 2, T_axial_uK=T_uK * c, T_radial_uK=T_uK * c ** 2)
 
 
 def radial_frequency_kHz(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):

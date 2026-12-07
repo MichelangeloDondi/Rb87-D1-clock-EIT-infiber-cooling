@@ -11,7 +11,7 @@
 * **Question.** Can a realizable optical configuration, one laser with an electro-optic and an acousto-optic modulator, cool the axial motion of ⁸⁷Rb held in a lattice inside a hollow-core fiber to its ground state through the D1 clock-state Λ system, and which laboratory settings control the outcome?
 * **Apparatus constraint.** Inside the fiber the light can only travel along the axis, so the probe and the control counter-propagate along the fiber, the field lies along it and every tone is σ polarized ([`DESIGN.md`](DESIGN.md)).
 * **Prediction.** For one atom on the axis, the full D1 model with all sixteen sublevels, the real tone generation, the Zeeman and Stark shifts and both coherent Λ systems cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/v--> to <!--v:concept_n10-->5.17 × 10⁻³<!--/v--> in 10 ms, with a fraction <!--v:concept_P0-->0.9953<!--/v--> of the atoms in the axial ground level ([chapter <!--v:concept_chapter-->7<!--/v-->](07_f1_interference/README.md)). Every number is generated from stored results and checked by [`run_checks.py`](run_checks.py).
-* **The cloud.** Averaged over a thermal cloud frozen at its radial positions, where atoms away from the axis see a shallower site and weaker beams, the cooling goes from ⟨n⟩ = <!--v:cloud_nstart-->2.24<!--/v--> to <!--v:cloud_n10-->8.12 × 10⁻²<!--/v--> in 10 ms, with the settings optimized for the cloud ([Part III](08_cloud/README.md), chapter <!--v:cloud_chapter-->9<!--/v-->).
+* **The cloud.** Averaged over a thermal cloud at 200/30 µK, with the settings optimized for each model. Frozen at its radial positions ([chapter 8](08_cloud/README.md)), the cloud cools from ⟨n⟩ = <!--v:c8_nstart-->2.58<!--/v--> to <!--v:c8_n10-->1.29 × 10⁻¹<!--/v--> in 10 ms, with a fraction <!--v:c8_P0-->0.9116<!--/v--> of the atoms in the axial ground level; the average leaves out the <!--v:c8_beyond-->15.5<!--/v--> percent of the initial distribution beyond the cut of the cloud. With the radial motion averaged over each radial energy ([chapter 9](09_radial_motion/README.md)), it cools from <!--v:c9_nstart-->2.24<!--/v--> to <!--v:c9_n10-->8.12 × 10⁻²<!--/v-->, with <!--v:c9_P0-->0.9368<!--/v--> in the axial ground level, leaving out <!--v:c9_beyond-->9.6<!--/v--> percent. The two models select different parts of the initial phase space, so their difference is not a pure effect of the motion.
 * **Strongest assumption.** The size and centering of the guided mode, which set every Rabi frequency and the trap ([Apparatus](#apparatus)).
 * **First measurement.** The axial trap frequency by motional sideband spectroscopy at two lattice powers and two launch settings, which tests the mode model before any cooling run ([From prediction to measurement](#from-prediction-to-measurement)).
 
@@ -29,19 +29,31 @@ New readers should begin with [`START_HERE.md`](START_HERE.md), and the reasons 
 
 *(a) Loading geometry, to scale: the molasses (radius 1.5 mm) above the fiber tip, and the 1/e² radius w(z) of the lattice beams (shaded cone) along which the moving lattice carries the atoms into the hollow core. The fiber is drawn with its measured cladding diameter of 316 µm and the 48 µm diameter of the circle inscribed in its hollow core. (b) Path of the 795 nm light. The forward beam carries the carrier and the upper sideband of a fiber electro-optic modulator; after a double pass through an acousto-optic modulator and a quarter-wave plate, a fraction R of its power returns through the fiber. (c) The cross section of the fiber to scale: cladding, kagome region and hollow core, with the 1/e² diameter of the mode that the model assumes (dashed).*
 
-The lattice is the standing wave of two counter-propagating 1064 nm beams of <!--v:power-->500<!--/v--> mW each, with a 532 nm period. Each beam passes an acousto-optic modulator driven near <!--v:aom-->110<!--/v--> MHz; a small difference Δf between the two drive frequencies moves the lattice at λΔf/2, which makes it an optical conveyor belt. The atoms are cooled in a molasses to <!--v:T_mol-->4<!--/v--> µK, <!--v:height-->7<!--/v--> mm above the fiber tip, loaded into the lattice there and transported into the fiber.
+The lattice is the standing wave of two counter-propagating 1064 nm beams of <!--v:power-->500<!--/v--> mW each, with a 532 nm period. Each beam passes an acousto-optic modulator driven near <!--v:aom-->110<!--/v--> MHz; a small difference Δf between the two drive frequencies moves the lattice at λΔf/2, which makes it an optical conveyor belt. In the loading sequence the model assumes, the atoms are cooled in a molasses to <!--v:T_mol-->4<!--/v--> µK, <!--v:height-->7<!--/v--> mm above the fiber tip, loaded into the lattice there, and carried by the moving lattice into the fiber. In the apparatus, trapping in the lattice is demonstrated; the transport into the hollow core is under test.
 
-Outside the fiber the lattice beams are Gaussian beams with their waist at the fiber tip, w₀ = <!--v:w0-->19<!--/v--> µm, the 1/e² radius of the guided mode. With the Rayleigh length z_R = πw₀²/λ = <!--v:zR-->1.07<!--/v--> mm, the beam radius at the molasses is <!--v:w_load-->126<!--/v--> µm, <!--v:compression-->6.6<!--/v--> times w₀, and the trap depth there is <!--v:depth_load-->12<!--/v--> µK. On the way into the fiber the axial trap frequency, which scales as 1/w, grows by this factor, and the radial one, which scales as 1/w², by its square. Adiabatic compression conserves T/ω along each direction, so the atoms arrive at about <!--v:T_ax-->27<!--/v--> µK axially and <!--v:T_rad-->177<!--/v--> µK radially. The default initial temperature of every chapter, 200/30 µK (radial/axial), describes this cloud.
+Outside the fiber the lattice beams are Gaussian beams with their waist at the fiber tip, w₀ = <!--v:w0-->19<!--/v--> µm, the 1/e² radius of the guided mode. With the Rayleigh length z_R = πw₀²/λ = <!--v:zR-->1.07<!--/v--> mm, the beam radius at the molasses is <!--v:w_load-->126<!--/v--> µm, <!--v:compression-->6.6<!--/v--> times w₀, and the trap depth there is <!--v:depth_load-->12<!--/v--> µK. On the way into the fiber the axial trap frequency, which scales as 1/w, grows by this factor, and the radial one, which scales as 1/w², by its square. Adiabatic compression conserves T/ω along each direction, so the atoms would arrive at about <!--v:T_ax-->27<!--/v--> µK axially and <!--v:T_rad-->177<!--/v--> µK radially. The default initial temperature of every chapter, 200/30 µK (radial/axial), is a model input chosen to describe this estimated cloud.
 
 In the fiber, ω_z/2π = <!--v:omega_z-->301.2<!--/v--> kHz and ω_r/2π = <!--v:omega_r-->3.33<!--/v--> kHz. Along the axis the Lamb–Dicke parameter of a 795 nm photon is η = <!--v:eta-->0.110<!--/v-->, and a 30 µK cloud has ⟨n⟩ = <!--v:nbar_z-->1.7<!--/v-->. Radially, a 200 µK cloud occupies about <!--v:nbar_r-->1253<!--/v--> quanta of the much weaker confinement, far from the Lamb–Dicke regime. This study therefore cools the axial motion only; radial cooling with the LP11 and LP21 fiber modes is under study in our group.
 
-**The guided mode is the strongest assumption.** Every chapter takes the lattice and the cooling light in the fundamental mode of the hollow core, with the 1/e² radius w₀ = <!--v:w0-->19<!--/v--> µm. The fiber has a kagome-lattice cladding with a negative-curvature core contour: the circle inscribed in the core is 48 µm in diameter, the kagome region 122 µm and the cladding 316 µm, and the core guides many modes. In a 50 cm test fiber outside vacuum, 1064 nm light coupled into a nearly Gaussian mode with a transmission of 96 to 97 percent left the fiber with an intensity that was nearly flat over a wide part of the core. In the fiber that holds the atoms, under operating conditions, the most efficient coupling of nearly Gaussian modes was usually reached for a guided mode smaller than the fundamental one and displaced by a few micrometers from the axis. To center the guided mode, the fiber is touched outside the vacuum chamber, which perturbs the guided light; circles drawn on the live camera image around the perturbed modes, and the envelope of a few of them, locate the center of the core and the kagome walls. The trap depth, the axial and radial frequencies and every Rabi frequency follow from w₀, and Part III shows how strongly the cooling depends on the local intensity; chapter 11 takes up the size of the guided mode.
+**The guided mode is the strongest assumption.** Every chapter takes the lattice and the cooling light in the fundamental mode of the hollow core, with the 1/e² radius w₀ = <!--v:w0-->19<!--/v--> µm. The fiber has a kagome-lattice cladding with a negative-curvature core contour: the circle inscribed in the core is 48 µm in diameter, the kagome region 122 µm and the cladding 316 µm, and the core guides many modes. In a 50 cm test fiber outside vacuum, 1064 nm light coupled into a nearly Gaussian mode with a transmission of 96 to 97 percent left the fiber with an intensity that was nearly flat over a wide part of the core. In the fiber that holds the atoms, under operating conditions, the most efficient coupling of nearly Gaussian modes was usually reached for a guided mode smaller than the fundamental one and displaced by a few micrometers from the axis. The trap depth, the axial and radial frequencies and every Rabi frequency follow from w₀, and Part III shows how strongly the cooling depends on the local intensity; chapter 11 takes up the size of the guided mode.
 
-![The fiber and the vacuum chamber in the laboratory](images/apparatus.png)
+### Imaging the fiber face to align the launch
 
-*__The fiber and the chamber in the laboratory.__ (a) The cross section of the hollow-core fiber, with the radii of the cladding (158 µm) and of the kagome region (61 µm). (b) The end face of the fiber imaged with a home-built microscope; the hollow core and the kagome cells around it are lit from behind. (c) A closer view of the core: an LED, tilted by about 20° and coupled into the fiber from the far end, reveals the negative-curvature contour of the core, the surrounding cells, and fringes produced by this illumination. (d) The vacuum chamber through a viewport, during the alignment of the fluorescence detection: an added beam registers the collection lens and the photodiode with the region of the magneto-optical trap. Images: M. Dondi.*
+A microscope built for this apparatus by the author images the end face of the fiber during the alignment. The wide view locates the microstructured region within the cladding; for the closer view, LED light coupled into the far end of the fiber at about 20° makes the negative-curvature contour of the core and the surrounding kagome cells visible on the camera.
 
-These images document the geometry that the model idealizes. The facet images give the center of the core and the position of the kagome walls, against which the launch of the lattice and cooling beams is registered; the cross section gives the dimensions of the setup figure. A calibrated near-field image of the guided light at 1064 nm and at 795 nm, which these images are not, would test the mode the model assumes.
+<p><img src="images/apparatus/fiber_facet_wide.jpg" alt="Wide microscope view of the fiber face: the cladding and the central kagome structure" width="31%"> &nbsp; <img src="images/apparatus/fiber_facet_core.jpg" alt="Closer microscope view resolving the negative-curvature core boundary and the kagome cells" width="60%"></p>
+
+*__The fiber face under the microscope.__ Left, the whole facet; right, the core under oblique illumination, whose fringes belong to this imaging arrangement. Mapping the guided intensity at 1064 nm and at 795 nm requires separate near-field measurements. The [annotated cross section](images/apparatus/fiber_cross_section.jpg) gives the radii of the cladding, 158 µm, and of the kagome region, 61 µm. Images: M. Dondi.*
+
+To center the launch, the accessible segment of the fiber outside the vacuum chamber is touched, which perturbs the guided light; circles traced on the live camera image around the successive spots, and their envelope, estimate the center of the core and the position of the kagome walls. The spot of highest transmission could sit a few micrometers off that center. The axial trap frequency measured at two launch settings with equal delivered power would test how much the alignment changes the confinement ([From prediction to measurement](#from-prediction-to-measurement)).
+
+### Aligning the fluorescence readout of the trap
+
+<img src="images/apparatus/mot_chamber_viewport.jpg" alt="The vacuum chamber through a viewport during the alignment of the fluorescence collection" width="340">
+
+*An auxiliary beam registers the collection lens and the photodiode with the region of the magneto-optical trap; this photograph through a viewport records the alignment step. Image: M. Dondi.*
+
+The photodiode counts the atoms through their fluorescence. An atom number measured with the axial temperature separates cooling from the selective loss of hot atoms.
 
 ## Applications
 
@@ -49,29 +61,24 @@ Cold atoms in a hollow-core fiber interact with guided light over centimeters, i
 
 ## Chapters
 
-Part I refines the model step by step for an atom on the fiber axis and is complete. Each later part starts from the model at the end of the previous part; the options of Part IV can be combined. Chapter folders are added as the chapters are completed.
-
-**Part I. On-axis EIT cooling**
+Parts I to III are complete: Parts I and II for the three initial temperatures, Part III for the default one, 200/30 µK (the colder and hotter starts follow). Each part starts from the model at the end of the previous part; the options of Part IV can be combined. Chapters 11 onward are planned.
 
 | chapter | folder | subject |
 |---|---|---|
+| | | **Part I. On-axis EIT cooling** |
 | 0 | [`00_theory`](00_theory/README.md) | Dark and dressed states, excitation spectrum, cooling and heating rates and the cooling limit, each checked against exact diagonalization. |
 | 1 | [`01_three_level`](01_three_level/README.md) | Three-level model: validity of the closed-form rates, and optimization of four independent settings. |
 | 2 | [`02_lattice_motion`](02_lattice_motion/README.md) | Bound states of one lattice site instead of a harmonic oscillator: the red sideband drops by about one lattice recoil per quantum, so the narrow resonance no longer matches every level. |
 | 3 | [`03_d1_manifold`](03_d1_manifold/README.md) | All sixteen D1 sublevels, driven by the control, the probe and two independent repumpers; no Zeeman or Stark shifts. |
 | 4 | [`04_eom_aom`](04_eom_aom/README.md) | One laser, a fiber electro-optic modulator and a double-passed acousto-optic modulator generate all four tones; modulation frequency and index, acoustic shift and back-reflection (0 < R ≤ 0.5) become the settings. |
 | 5 | [`05_stark_zeeman`](05_stark_zeeman/README.md) | Zeeman shifts at the 3.23 G field where the clock transition in the lattice is first-order field-insensitive, and lattice Stark shifts, diagonalized together with the hyperfine structure. |
-
-**Part II. Dark states and magnetic field**, starting from chapter 5
-
-* 6. Second dark resonance, through |2′,+1⟩, with the magnetic field as a free setting of either sign, and the sensitivity to field noise.
-* 7. Interference through the F′ = 1 sublevels |1′,0⟩ and |1′,+1⟩, its effect on the scattering out of the dark state, and the field-noise sensitivity.
-
-**Part III. Three-dimensional cloud**, starting from Part II
-
-* 8. Atoms frozen at thermal positions across the transverse profiles of the lattice and of the 795 nm light, so that the settings are optimized for the whole cloud.
-* 9. Semiclassical radial motion through these profiles, with the internal and axial dynamics treated quantum mechanically.
-* 10. Quantum trajectories in which each spontaneous emission carries the quantum jump together with the axial and radial recoil.
+| | | **Part II. Dark states and magnetic field**, starting from chapter 5 |
+| 6 | [`06_second_dark_state`](06_second_dark_state/README.md) | Second dark resonance, through \|2′,+1⟩, with the magnetic field as a free setting of either sign, and the sensitivity to the axial and transverse field and to field noise. |
+| 7 | [`07_f1_interference`](07_f1_interference/README.md) | Interference through the F′ = 1 sublevels \|1′,0⟩ and \|1′,+1⟩: no exact dark state, its effect on the cooling, and the field sensitivity. |
+| | | **Part III. Three-dimensional cloud**, starting from Part II; default start |
+| 8 | [`08_cloud`](08_cloud/README.md) | Atoms frozen at thermal positions across the transverse profiles of the lattice and of the 795 nm light, with the settings optimized for the whole cloud. |
+| 9 | [`09_radial_motion`](09_radial_motion/README.md) | Semiclassical radial motion through these profiles, each radial energy averaged over the region of the core it reaches, with the internal and axial dynamics quantum mechanical. |
+| 10 | [`10_trajectories`](10_trajectories/README.md) | Quantum trajectories of single atoms, in which each spontaneous emission carries the quantum jump with its axial and transverse recoil; they reproduce the master equation of chapter 9 and give the radial heating. |
 
 **Part IV. Apparatus options**, each added to Part III and combinable
 
@@ -116,9 +123,10 @@ Part I refines the model step by step for an atom on the fiber axis and is compl
 | [7. F′ = 1 interference](07_f1_interference/README.md) | 7.63 × 10⁻³ | 5.17 × 10⁻³ | 0.9953 | 45.4 | 0.0689 |
 | [8. Frozen three-dimensional cloud](08_cloud/README.md) | 1.19 × 10⁰ | 1.29 × 10⁻¹ | 0.9116 | 34.1 | 0.2661 |
 | [9. Radial motion](09_radial_motion/README.md) | 1.40 × 10⁻¹ | 8.12 × 10⁻² | 0.9368 | 38.5 | 0.2505 |
+| [10. Quantum trajectories](10_trajectories/README.md) | — | 9.26 × 10⁻² ± 6.9 × 10⁻³, trajectories at the optimum of chapter 9 | — | 38.5 | 0.2505 |
 <!-- end headline -->
 
-*⟨n⟩ after 10 ms from the default initial temperature, at the optimum of the previous chapter evaluated in the model of this chapter, and at this chapter's own optimum; the difference measures the weight of the refinement. P₀ is the axial ground-state population after 10 ms at the optimum. Up to chapter 7 the atom sits on the fiber axis.*
+*⟨n⟩ after 10 ms from the default initial temperature, at the optimum of the previous chapter evaluated in the model of this chapter, and at this chapter's own optimum; the difference measures the weight of the refinement. P₀ is the axial ground-state population after 10 ms at the optimum. Up to chapter 7 the atom sits on the fiber axis; chapters 8 and 9 give means over the cloud of the default start, and chapter 10 the mean of its trajectories with their standard error.*
 
 ## Approximations and initial temperatures
 
@@ -150,7 +158,7 @@ Each prediction of the study depends on settings and calibrations that an experi
 |---|---|---|
 | size and centering of the guided mode (the model assumes w₀ = 19 µm) | the axial trap frequency by motional sideband spectroscopy, at two lattice powers and at two launch settings including the one of best transmission; near-field images of both beams (to be measured) | whether the trap depth, ω_z and the Rabi frequencies of the model hold; a change of ω_z at equal delivered power discriminates between mode assumptions |
 | two-photon detuning and optical powers at the atoms | the modulator frequencies and the in-fiber powers calibrated independently (to be measured); a scan of the two-photon detuning at fixed powers, with a motional observable before and after the cooling pulse | whether the measured width and optimum are those of the narrow resonance (the Fano figure of each chapter) or the effect of a power drift |
-| axial field and field noise | the field calibrated on the clock pair or on the second Λ system by microwave or Raman spectroscopy; the field noise recorded over the 10 ms of cooling and between calibrations (to be measured) | the shielding the optimum near zero field needs (chapters 6 and 7: ⟨n⟩ doubles for about 30 mG rms along the axis or 10 mG in every direction), or the choice of the optimum at high field |
+| axial field and field noise | the field calibrated on the clock pair or on the second Λ system by microwave or Raman spectroscopy; the field noise recorded over the 10 ms of cooling and between calibrations (to be measured) | the shielding the optimum near zero field needs (chapters 6 and 7, computed with the tones following the field, see [Known limitations](#known-limitations): ⟨n⟩ doubles for about 30 mG rms along the axis or 10 mG in every direction), or the choice of the optimum at high field |
 | axial state and survival | axial thermometry by sideband asymmetry together with the number of surviving atoms | whether an apparent cooling is cooling, or the loss of hot atoms or optical pumping |
 | radial extent of the cloud | the radial temperature after transport and the atom number in the fiber (to be measured) | which part of the cloud the prediction for an atom on the axis describes (chapters 8 to 10) |
 
@@ -258,6 +266,9 @@ cd 01_three_level && ../.venv/bin/python run.py && ../.venv/bin/python plots.py 
 | 4, 5 | about six hours each | 6 to 12 | below 0.2 GB |
 | 6 | about seven hours, one of them for the field study | 14 | below 0.2 GB |
 | 7 | about six hours, one of them for the field study | 14 | below 0.3 GB |
+| 8 | about eight hours for the default start | 10 | below 0.3 GB |
+| 9 | about seven hours for the default start | 4 to 6 | below 0.3 GB |
+| 10 | about forty minutes for the default start | 6 | below 0.3 GB |
 
 `RUN_WORKERS` sets the number of processes (default 8). Each `run.py` lists its stages in its docstring and, without arguments, runs them in the order that produced the stored results; a single stage runs as `python run.py optimum:hotter`. The linear algebra must use one thread per process, which `run.py` enforces through `OPENBLAS_NUM_THREADS`, `OMP_NUM_THREADS` and `VECLIB_MAXIMUM_THREADS`.
 
