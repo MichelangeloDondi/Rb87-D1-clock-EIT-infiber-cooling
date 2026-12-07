@@ -32,9 +32,9 @@ def page_content():
     blocks, readme, vblocks, vvalues = pages.manifold_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER)
     s = o["settings"]
     other = min(o["refinement"].get("other_searches", []), key=lambda q: q["n_10ms"])
-    readme.update(B="%+.3f" % s["B_G"], B_clock="%.3f" % par.CLOCK_FIELD_G, aom=pages.signed(s["aom_MHz"], 1), R="%.2g" % s["R"],
+    readme.update(B=pages.signed(s["B_G"], 3), B_clock="%.3f" % par.CLOCK_FIELD_G, aom=pages.signed(s["aom_MHz"], 1), R="%.2g" % s["R"],
                   eom="%.1f" % s["eom_MHz"], beta="%.3f" % s["beta"], second="%.0f" % (1e3 * abs(second_detuning(PROBLEM.model))),
-                  B_other="%+.3f" % other["x"][6], n10_other=pages.sci(other["n_10ms"]), other_factor=pages.factor(other["n_10ms"] / o["n_10ms"]))
+                  B_other=pages.signed(other["x"][6], 3), n10_other=pages.sci(other["n_10ms"]), other_factor=pages.factor(other["n_10ms"] / o["n_10ms"]))
     f = spectrum.of(PROBLEM, PROBLEM.settings(np.array(o["refinement"]["x"])))
     f2 = spectrum.d1(PROBLEM, PROBLEM.settings(np.array(o["refinement"]["x"])), 1)
     readme.update(depth=pages.sci(f.cancellation()["depth"], 1), depth2=pages.sci(f2.cancellation()["depth"], 1),

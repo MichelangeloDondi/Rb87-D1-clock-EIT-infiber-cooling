@@ -33,7 +33,7 @@ def page_content():
     blocks, readme, vblocks, vvalues = pages.manifold_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER)
     s = o["settings"]
     prev = O.load(PREVIOUS, "optimum.json")
-    readme.update(B="%+.3f" % s["B_G"], B_prev="%+.3f" % prev["settings"]["B_G"], aom=pages.signed(s["aom_MHz"], 1), R="%.2g" % s["R"],
+    readme.update(B=pages.signed(s["B_G"], 3), B_prev=pages.signed(prev["settings"]["B_G"], 3), aom=pages.signed(s["aom_MHz"], 1), R="%.2g" % s["R"],
                   eom="%.1f" % s["eom_MHz"], beta="%.3f" % s["beta"], second="%.0f" % (1e3 * abs(second_detuning(PROBLEM.model))))
     if os.path.exists(os.path.join(RESULTS, "sites.json")):
         blocks["sites"] = pages.sites_block(O.load(RESULTS, "sites.json"), o, CHAPTER, 6, "fig6_sites")

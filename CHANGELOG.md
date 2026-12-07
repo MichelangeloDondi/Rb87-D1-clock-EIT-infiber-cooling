@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (2026-12-07)
+
+The three-dimensional cloud, Part III, for the default initial temperature, 200/30 µK.
+
+* Chapter 8: the cloud frozen at its thermal radial positions, each atom in the site and the light of its local intensity; the
+  optimum places the narrow resonance for the atoms away from the axis.
+* Chapter 9: the radial motion, each radial energy averaged over the region of the core it reaches.
+* Chapter 10: quantum trajectories of single atoms, which reproduce the master equation of chapter 9 and give the radial heating
+  by the transverse recoil of the scattered photons.
+* The colder and hotter initial temperatures of chapters 8 to 10 are computed with the same code and will follow.
+
 ## 0.1.0 (2026-12-07)
 
 The theory and the single atom on the fiber axis, Parts I and II.
