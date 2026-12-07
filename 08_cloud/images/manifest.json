@@ -1,0 +1,23 @@
+{
+ "fig1_scheme": {
+  "../results/optimum.json": "b24eca0494d20b4c3d86c861ea374ae7d35c211fe58173ec31c3da7d00bd837b"
+ },
+ "fig2_map": {
+  "../results/map.json": "cc9575fe85f9426d89a94ff48df6ae6cfcf4069731c1fbbf1f014e5d2b471587",
+  "../results/optimum.json": "b24eca0494d20b4c3d86c861ea374ae7d35c211fe58173ec31c3da7d00bd837b"
+ },
+ "fig3_optimum": {
+  "../../07_f1_interference/results/optimum.json": "c7a217f5e6013ca0be1180c3ff16857000259e9f0491fefa5a45d1299804b4b0",
+  "../results/optimum.json": "b24eca0494d20b4c3d86c861ea374ae7d35c211fe58173ec31c3da7d00bd837b",
+  "../results/previous.json": "07dd75d45ac11afa8cf8509ecf81d8648baeed3afbd3ac8a4608b55aa29aaaa6"
+ },
+ "fig4_dynamics": {
+  "../results/optimum.json": "b24eca0494d20b4c3d86c861ea374ae7d35c211fe58173ec31c3da7d00bd837b"
+ },
+ "fig5_fano": {
+  "../results/optimum.json": "b24eca0494d20b4c3d86c861ea374ae7d35c211fe58173ec31c3da7d00bd837b"
+ },
+ "fig6_sites": {
+  "../results/sites.json": "9f8b80cf1502005c3dc6fc4c5c0b185f469f515b67ce878a2cdcca9f24e5a214"
+ }
+}
