@@ -30,8 +30,10 @@ def _after(v, N):
     return e["n_10ms"] if isinstance(e, dict) else e
 
 
-def _optimum(o, v, label):
-    """the checks of an optimum and of its truncation that hold for every model"""
+def _optimum(o, v, label, cloud=False):
+    """the checks of an optimum and of its truncation that hold for every model. For a cloud (core.cloud), whose outer sites are shallow,
+    the atoms recoiled above the few bound levels of those sites are a physical loss, and removing levels from every site raises that loss
+    rather than testing the convergence of a basis, which keeps every bound level of every site"""
     for key, what in (("scan_power", "the common power"), ("scan_delta", "the two-photon detuning")):
         vals = [q["n_10ms"] for q in o[key]]
         i = int(np.argmin(vals))
@@ -40,8 +42,14 @@ def _optimum(o, v, label):
         report("%s: the optimum lies within 0.5 percent of the minimum of the scan in %s" % (label, what), min(vals) >= 0.995 * o["n_10ms"],
                "minimum at index %d of %d, %.2f percent below the optimum" % (i, len(vals), 100 * (1 - min(vals) / o["n_10ms"])))
     # a recoil above the bound levels removes the atom from the site; <n> is that of the atoms still trapped, and the pages report the loss
-    report("%s: the fraction of atoms lost in 10 ms is below 1e-3" % label, o["lost_10ms"] < 1e-3, "%.1e" % o["lost_10ms"])
+    limit_lost = 0.05 if cloud else 1e-3
+    report("%s: the fraction of atoms lost in 10 ms is below %g" % (label, limit_lost), o["lost_10ms"] < limit_lost, "%.1e" % o["lost_10ms"])
     report("%s: <n>(t) ends at the value after 10 ms, within the tolerance of the curve" % label, rel(o["n_t"][-1], o["n_10ms"]) < 1e-4)
+    if "populations" in o:                             # the populations after 10 ms describe the same atoms as <n> after 10 ms
+        P = np.array(o["populations"][-1])
+        report("%s: the axial populations after 10 ms sum to one and give <n> after 10 ms" % label,
+               abs(P.sum() - 1) < 1e-6 and rel(float(P @ np.arange(len(P))), o["n_10ms"]) < 1e-3,
+               "sum %.6f, <n> %.5e against %.5e" % (P.sum(), P @ np.arange(len(P)), o["n_10ms"]))
     report("%s: after 10 ms <n> is not below its stationary value" % label, o["n_10ms"] >= 0.999 * o["n_ss"],
            "%.4e against %.4e" % (o["n_10ms"], o["n_ss"]))
     N = o["N"]
@@ -50,7 +58,7 @@ def _optimum(o, v, label):
     # whose highest bound levels tunnel to the neighboring sites: there the check bounds that dependence, and the pages state it
     hotter = o["start"]["name"] == "hotter"
     limit = (0.15 if o.get("model", {}).get("motion", "harmonic") == "harmonic" else 0.05) if hotter else 0.02
-    for a, b in pairs:
+    for a, b in [] if cloud else pairs:
         report("%s: <n> after 10 ms, %d against %d axial levels within %g percent" % (label, a, b, 100 * limit),
                rel(_after(v, a), _after(v, b)) < limit, "%.4e against %.4e" % (_after(v, a), _after(v, b)))
 
@@ -151,7 +159,7 @@ def manifold(directory, problem, content):
         report("%s: the optimum lies inside the bounds of the search, or on a bound the chapter names" % label,
                all(inside[i] or i in getattr(problem, "bounded", ()) for i in range(len(x))),
                "coordinates %s" % np.round(x, 4).tolist())
-        _optimum(o, v, label)
+        _optimum(o, v, label, cloud=getattr(problem, "cloud", None) is not None)
         report("%s: emission pattern, 8 against 16 nodes within 0.1 percent" % label, rel(v["nodes"], _after(v, o["N"])) < 1e-3,
                "%.1e" % rel(v["nodes"], _after(v, o["N"])))
         report("%s: Krylov dimension 24 against 36 within 1e-4" % label, rel(v["krylov"], _after(v, o["N"])) < 1e-4)
@@ -166,7 +174,12 @@ def manifold(directory, problem, content):
                "%.4e, %.4e and %.4e" % (np.exp(first[1]), q["n_10ms"], q["n_t"][-1]))
     pages_and_figures(directory, content)
     from . import spectrum
-    fano(spectrum.of(problem, problem.settings(np.array(o["refinement"]["x"]))))
+    f = spectrum.of(problem, problem.settings(np.array(o["refinement"]["x"])))
+    if getattr(problem, "cloud", None) is None:
+        fano(f)
+    else:                  # the optimum of a cloud places the narrow resonance of the atom on the axis for the whole cloud, not for it alone
+        m = f.metrics()
+        report("on the axis the red sideband is excited at least ten times more than the blue one", m["asymmetry"] > 10, "%.0f" % m["asymmetry"])
     n10 = MF.after(problem, problem.settings(np.array(o["refinement"]["x"])))[0]
     report("the optimum recomputes to the stored value", rel(n10, o["n_10ms"]) < 1e-6, "%.6e against %.6e" % (n10, o["n_10ms"]))
 

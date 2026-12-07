@@ -213,6 +213,7 @@ def sync_all(directory, content):
     sync(os.path.join(root, "README.md"), *headline_content(root))
     figures.headline_figure(root)
     figures.setup_figure(root)
+    figures.apparatus_figure(root)
     figures.concept_figure(root)
 
 
@@ -236,9 +237,11 @@ def headline_content(root):
                                                                               o["settings"]["Delta_MHz"], o["settings"]["ratio"]))
     blocks = {"headline": "\n".join(rows)}
     from . import figures
-    latest = figures.latest_chapter(root)
+    latest = figures.latest_chapter(root, on_axis=True)
     values, blocks["approximations"] = _setup_content(root)
-    values["concept_chapter"] = str(int(latest[:2]))
+    c = O.load(os.path.join(root, latest, "results"), "optimum.json")
+    values.update(concept_chapter=str(int(latest[:2])), concept_nstart="%.2f" % c["nbar_start"], concept_n10=sci(c["n_10ms"]),
+                  concept_nss=sci(c["n_ss"]), concept_T="%g" % c["start"]["T_axial_uK"], concept_P0="%.4f" % c["P0_10ms"])
     return blocks, values
 
 
@@ -259,7 +262,8 @@ def _setup_content(root):
                   compression="%.1f" % ld["compression"], depth_load="%.0f" % ld["depth_uK"], T_ax="%.0f" % ld["T_axial_uK"],
                   T_rad="%.0f" % ld["T_radial_uK"], omega_z="%.1f" % trap.axial_frequency_kHz(), omega_r="%.2f" % wr, eta="%.3f" % eta,
                   nbar_z="%.1f" % lattice_n(par.STARTS["default"][1]), nbar_r="%.0f" % (k.KHZ_PER_UK * par.STARTS["default"][0] / wr))
-    last = max([d for d in os.listdir(root) if d[:2].isdigit() and os.path.exists(os.path.join(root, d, "results", "optimum.json"))])
+    last = max([d for d in os.listdir(root) if d[:2].isdigit()                  # the latest chapter with the optimum of every start
+                and all(os.path.exists(os.path.join(root, d, "results", O.filename("optimum", st))) for st, _ in starts)])
     lost = {st: O.load(os.path.join(root, last, "results"), O.filename("optimum", st))["lost_10ms"] for st, _ in starts}
     col = lambda f: " | ".join(f(st, T) for st, T in starts)
     lost_text = lambda x: sci(x, 1) if x > 1e-9 else "< 10⁻⁹"
@@ -482,7 +486,7 @@ def field_block(field, f, clock_field_G, chapter, number, image):
     steps = {name: (half, step) for name, half, step in manifold.FIELD_SCANS}
     caption = ("*Figure %d.%d. ⟨n⟩ after 10 ms from the default initial temperature at the settings of the optimum, against the magnetic "
                "field. (a) Along the fiber axis, over ±%g G in steps of %g G (dots), with the scans around the optimum merged; the dotted "
-               "lines mark the clock field of chapter 5, ±%.3f G, and the star the optimum. (b) Along the axis within ±%g mG of the "
+               "line marks the clock field of chapter 5, +%.3f G, where the clock transition is stationary in the field (it is not at the opposite sign), and the star the optimum. (b) Along the axis within ±%g mG of the "
                "optimum, in steps of %g mG. (c) Against a transverse field at the axial field of the optimum; the dotted line is ⟨n⟩ without "
                "it. (d) Averaged over a quasi-static Gaussian field noise, along the axis (filled) or isotropic with the same rms in each "
                "Cartesian component (open), against the rms; the dotted line is ⟨n⟩ without noise.*"
@@ -533,7 +537,7 @@ def sites_block(sites, opt, chapter, number, image):
                % (chapter, number))
     text = ("An atom off the axis sees a shallower site, with a lower axial frequency and a larger Lamb–Dicke parameter, and weaker cooling "
             "beams, while the laser frequencies stay those set on the axis: the narrow resonance moves away from the red sideband. At the "
-            "default optimum, ⟨n⟩ after 10 ms is %s on the axis%s, and %s at r = %.1f µm, where the intensity is %.2f of its value on the "
+            "default optimum, ⟨n⟩ after 10 ms is %s on the axis%s, and reaches %s at r = %.1f µm, where the intensity is %.2f of its value on the "
             "axis. The cloud of the default initial temperature has a fraction %.2f of its atoms beyond the cut at %.1f µm (%.2f for the "
             "colder and %.2f for the hotter cloud), which the average leaves out. Averaged over the cloud, ⟨n⟩ after 10 ms is %s, %s times "
             "its value on the axis."

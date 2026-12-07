@@ -253,8 +253,7 @@ def field_figure(field, clock_field_G, images, sources, name):
     w = np.array([[r["B_G"], r["n_10ms"]] for r in field["wide"]])
     ax1.plot(w[:, 0], w[:, 1], ls="none", marker="o", ms=2.0, color=ME)
     ax1.plot([B0], [n0], **star)
-    for b in (-clock_field_G, clock_field_G):
-        ax1.axvline(b, color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5)), zorder=0)
+    ax1.axvline(clock_field_G, color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5)), zorder=0)   # stationary for this sign of the field only
     ax1.set(yscale="log", xlabel="axial field B (G)", ylabel="⟨n⟩ after 10 ms", xlim=(w[0, 0], w[-1, 0]))
     style.panel(ax1, "a")
     f = np.array([[r["B_G"], r["n_10ms"]] for r in field["finest"]])
@@ -279,7 +278,7 @@ def field_figure(field, clock_field_G, images, sources, name):
     style.panel(ax4, "d")
     handles = [Line2D([], [], color=ME, lw=1.0), Line2D([], [], **star), Line2D([], [], color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5))),
                Line2D([], [], color=ME, lw=1.0, marker="o", ms=2.5), Line2D([], [], color=ME, lw=1.0, marker="s", ms=2.5, mfc="white")]
-    labels = ["⟨n⟩ at the optimum settings", "optimum", "(a) clock field, ±%.3f G; (c, d) unperturbed" % clock_field_G,
+    labels = ["⟨n⟩ at the optimum settings", "optimum", "(a) clock field, +%.3f G; (c, d) unperturbed" % clock_field_G,
               "(d) axial noise", "(d) isotropic noise"]
     if "other" in field["noise"]:
         handles.append(Line2D([], [], color=PREVIOUS, lw=1.0, ls=style.DASHED))
@@ -400,16 +399,17 @@ def optimum_figure(opt, images, sources, previous=None, closed_form=False, name=
     """(a) <n>(t) at the optimum, at the best settings with delta = 0 and, if given, at the previous chapter's optimum in its own model
     (previous is (label, optimum dict)) and in the model of this chapter (previous_here is (label, dict of times_us and n_t)); with
     closed_form, the closed-form rate equation at the delta = 0 settings. (b, c) the tolerances"""
+    OPT = style.OKABE_ITO["blue"]                          # this chapter's optimum, as in the headline figure; earlier optima in gray
     fig, axs = style.figure("two", 6.2, ncols=3)
     fig.subplots_adjust(left=0.08, right=0.99, bottom=0.2, top=0.8, wspace=0.42)
     t = np.array(opt["times_us"]) * 1e-3
     thin = 0.8
-    handles, labels = [Line2D([], [], color=ME, lw=1.2)], ["optimum"]
+    handles, labels = [Line2D([], [], color=OPT, lw=1.2)], ["optimum"]
     ax = axs[0]
-    ax.plot(t, opt["n_t"], color=ME, lw=1.2)
+    ax.plot(t, opt["n_t"], color=OPT, lw=1.2)
     if "n_t_delta_zero" in opt:
-        ax.plot(t, opt["n_t_delta_zero"], color=ME, lw=thin, ls=style.DASHED)
-        handles.append(Line2D([], [], color=ME, lw=thin, ls=style.DASHED))
+        ax.plot(t, opt["n_t_delta_zero"], color=OPT, lw=thin, ls=style.DASHED)
+        handles.append(Line2D([], [], color=OPT, lw=thin, ls=style.DASHED))
         labels.append("best at δ = 0")
     if previous is not None:
         label, prev = previous
@@ -427,15 +427,18 @@ def optimum_figure(opt, images, sources, previous=None, closed_form=False, name=
         ax.plot(tc, c["n_ss"] + (opt["nbar_start"] - c["n_ss"]) * np.exp(-c["W"] * tc * 1e-3), color=CF, lw=thin, ls=style.DASHED)
         handles.append(Line2D([], [], color=CF, lw=thin, ls=style.DASHED))
         labels.append("closed form, best at δ = 0")
-    ax.axhline(opt["n_ss"], color=ME, lw=thin, ls=DOTTED)
-    handles.append(Line2D([], [], color=ME, lw=thin, ls=DOTTED))
+    ax.axhline(opt["n_ss"], color=OPT, lw=thin, ls=DOTTED)
+    handles.append(Line2D([], [], color=OPT, lw=thin, ls=DOTTED))
     labels.append("stationary")
-    ax.set(yscale="log", xlim=(0, 10), ylim=(1e-5, 5), xlabel="time (ms)", ylabel="⟨n⟩")
+    # the axis spans the curves, with the stationary level near the bottom
+    shown = [v for line in ax.get_lines() for v in np.asarray(line.get_ydata(), float).ravel() if np.isfinite(v) and v > 0]
+    lo, hi = min(shown + [opt["n_ss"]]), max(shown)
+    ax.set(yscale="log", xlim=(0, 10), ylim=(0.5 * lo, 2.0 * hi), xlabel="time (ms)", ylabel="⟨n⟩")
     for ax, key, xlabel in ((axs[1], "scan_power", "change of both powers (%)"), (axs[2], "scan_delta", delta_label)):
         x = [q["value"] for q in opt[key]]
         y = [q["n_10ms"] for q in opt[key]] + [q["n_ss"] for q in opt[key]]
-        ax.plot(x, [q["n_10ms"] for q in opt[key]], color=ME, lw=1.2)
-        ax.plot(x, [q["n_ss"] for q in opt[key]], color=ME, lw=thin, ls=DOTTED)
+        ax.plot(x, [q["n_10ms"] for q in opt[key]], color=OPT, lw=1.2)
+        ax.plot(x, [q["n_ss"] for q in opt[key]], color=OPT, lw=thin, ls=DOTTED)
         # a logarithmic axis for a variation of more than a decade, and a linear one, in units of 10^-k, for a flatter optimum
         if max(y) / min(y) > 10:
             ax.set(yscale="log", xlabel=xlabel, ylabel="⟨n⟩")
@@ -492,9 +495,6 @@ def dynamics_figure(optima, images, sources, name="fig5_dynamics"):
 
 
 # the figures of the README of the repository --------------------------------------------------------------------------------------------
-FIBER_DRAWN_RADIUS_UM = 170.0       # the outer radius of the fiber in the drawing of the setup, for illustration only
-
-
 def setup_figure(root):
     """the apparatus behind the simulation, from config.py: (a) the loading of the atoms from the molasses into the fiber by the moving
     lattice, with the Gaussian envelope w(z) of the lattice beams above the fiber tip; (b) the path of the 795 nm light"""
@@ -513,7 +513,7 @@ def setup_figure(root):
     ax.fill_betweenx(z, -w, w, color=style.COLOR["closed form"], alpha=0.5, lw=0)
     ax.plot(w, z, color=style.COLOR["closed form"], lw=0.6)
     ax.plot(-w, z, color=style.COLOR["closed form"], lw=0.6)
-    a_c, outer = trap.core_radius_um() * mm, FIBER_DRAWN_RADIUS_UM * mm
+    a_c, outer = 0.5 * config.FIBER_CORE_DIAMETER_UM * mm, 0.5 * config.FIBER_CLADDING_DIAMETER_UM * mm     # the measured fiber
     for x0 in (-outer, a_c):
         ax.add_patch(Rectangle((x0, -1.0), outer - a_c, 1.0, color=style.LIGHT, lw=0))
     ax.add_patch(FancyArrowPatch((0.45, h - 1.0), (0.45, 1.0), arrowstyle="-|>", mutation_scale=8, color=style.INK, lw=0.8))
@@ -544,13 +544,32 @@ def setup_figure(root):
     ax2.text(5.0, 1.6, "backward, −z, σ⁺, shifted by f$_A$, power R:\ncarrier = F = 2 repumper, upper sideband = probe",
              fontsize=style.TEXT_MIN_PT, ha="center", va="top")
     style.panel(ax2, "b", x=0.0, y=1.03)
+    # (c) the cross section of the fiber, to scale, with the profile of the optical model
+    ax3 = fig.add_axes([0.45, 0.02, 0.22, 0.25])
+    ax3.set_gid("decoration")
+    ax3.axis("off")
+    ax3.set_aspect("equal")
+    for d, color in ((config.FIBER_CLADDING_DIAMETER_UM, style.LIGHT), (config.FIBER_KAGOME_DIAMETER_UM, style.MUTED),
+                     (config.FIBER_CORE_DIAMETER_UM, "white")):
+        ax3.add_patch(Circle((0, 0), d / 2, color=color, alpha=0.6 if color == style.MUTED else 1.0, lw=0))
+    ax3.add_patch(Circle((0, 0), config.MODE_RADIUS_UM, fill=False, ec=style.COLOR["closed form"], lw=1.0, ls=style.DASHED))
+    r = 0.5 * config.FIBER_CLADDING_DIAMETER_UM
+    ax3.set(xlim=(-r * 1.05, r * 1.05), ylim=(-r * 1.05, r * 1.05))
+    style.panel(ax3, "c", x=0.0, y=1.0)
+    fig.text(0.69, 0.145, "cladding %g µm\nkagome region %g µm\nhollow core %g µm (inscribed circle)\nmodel mode 1/e² diameter %g µm (dashed)"
+             % (config.FIBER_CLADDING_DIAMETER_UM, config.FIBER_KAGOME_DIAMETER_UM, config.FIBER_CORE_DIAMETER_UM, 2 * config.MODE_RADIUS_UM),
+             fontsize=style.TEXT_MIN_PT, va="center", linespacing=1.5)
     save(fig, os.path.join(root, "images"), "setup", [])
 
 
 # the figure of the README of the repository ---------------------------------------------------------------------------------------------
-def latest_chapter(root):
-    """the folder of the highest chapter with a stored optimum"""
-    return max(d for d in os.listdir(root) if d[:2].isdigit() and os.path.exists(os.path.join(root, d, "results", "optimum.json")))
+def latest_chapter(root, on_axis=False):
+    """the folder of the highest chapter with a stored optimum; with on_axis, of an atom on the fiber axis rather than a cloud"""
+    def axis(d):
+        with open(os.path.join(root, d, "run.py")) as f:
+            return "cloud." not in f.read()
+    return max(d for d in os.listdir(root) if d[:2].isdigit() and os.path.exists(os.path.join(root, d, "results", "optimum.json"))
+               and (not on_axis or axis(d)))
 
 
 def concept_figure(root):
@@ -559,7 +578,7 @@ def concept_figure(root):
     import importlib.util
     from matplotlib.patches import FancyArrowPatch, Rectangle, Ellipse
     from . import optimize as O, spectrum as SP
-    chapter = latest_chapter(root)
+    chapter = latest_chapter(root, on_axis=True)
     spec = importlib.util.spec_from_file_location("chapter_run", os.path.join(root, chapter, "run.py"))
     run = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(run)
@@ -597,18 +616,24 @@ def concept_figure(root):
                  fontsize=style.TEXT_MIN_PT, ha="center", va="bottom")
     ax2.set(xlabel="probe offset ν/2π (kHz)", ylabel="S(ν)/S₀", xlim=(-w / kHz, w / kHz), ylim=(0, 1.1))
     style.panel(ax2, "b", y=1.1)
-    ax3 = fig.add_axes([0.79, 0.2, 0.2, 0.62])
+    ax3 = fig.add_axes([0.79, 0.2, 0.18, 0.62])
     t = np.array(o["times_us"]) * 1e-3
-    ax3.plot(t[t > 0], np.array(o["n_t"])[t > 0], color=ME, lw=1.0)
-    ax3.set(xscale="log", yscale="log", xlabel="time (ms)", ylabel="⟨n⟩")
+    keep = t >= 1e-2
+    ax3.plot(t[keep], np.array(o["n_t"])[keep], color=ME, lw=1.2)
+    ax3.axhline(o["n_ss"], color=PREVIOUS, lw=0.8, ls=style.DASHED)
+    ax3.text(0.012, o["n_ss"] * 1.4, "stationary", fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="bottom")
+    ax3.set(xscale="log", yscale="log", xlabel="time (ms)", ylabel="⟨n⟩", xlim=(1e-2, 10.0), ylim=(0.4 * o["n_ss"], 2.5 * o["n_t"][0]),
+            xticks=[1e-2, 1e-1, 1.0, 10.0], xticklabels=["10⁻²", "10⁻¹", "10⁰", "10¹"])
     style.panel(ax3, "c", y=1.1)
     save(fig, os.path.join(root, "images"), "concept", [os.path.join(root, chapter, "results", "optimum.json")])
 
 
 def headline_figure(root):
-    """<n> after 10 ms from the default start through the chapters: at the optimum of each chapter, and at the optimum of the previous
-    chapter evaluated in the model of the chapter, which shows the effect of each refinement before and after the settings are optimized
-    again; drawn from the optimum of every chapter into images/ of the repository"""
+    """what each refinement of the model costs and what optimizing the settings again recovers: <n> after 10 ms from the default start at
+    the optimum of each chapter (filled), and at the optimum of the previous chapter evaluated in the model of the chapter (open), with the
+    factor gained by optimizing again; drawn from the optimum of every chapter into images/ of the repository"""
+    import textwrap
+    from matplotlib.patches import FancyArrowPatch
     from . import optimize as O
     rows = []
     for chapter in sorted(d for d in os.listdir(root) if d[:2].isdigit() and os.path.isdir(os.path.join(root, d))):
@@ -617,20 +642,61 @@ def headline_figure(root):
             o = O.load(os.path.dirname(path), "optimum.json")
             r = o["refinement"]
             first = r.get("first_start", r["path"][0]) if "path" in r else None
-            rows.append((int(chapter[:2]), o["n_10ms"], np.exp(first[1]) if first else np.nan, path))
+            with open(os.path.join(root, chapter, "README.md"), encoding="utf-8") as f:
+                title = f.readline().lstrip("# ").strip().split(". ", 1)[1]
+            with open(os.path.join(root, chapter, "run.py")) as f:
+                cloud = "cloud." in f.read()
+            rows.append((int(chapter[:2]), o["n_10ms"], np.exp(first[1]) if first else np.nan, path, title, cloud))
     x, n, before = (np.array([r[i] for r in rows], float) for i in range(3))
-    fig, ax = style.figure("one", 7.0)
-    fig.subplots_adjust(left=0.2, right=0.96, bottom=0.17, top=0.76)
+    blue, light_blue = style.OKABE_ITO["blue"], "#9CC5E3"
+    fig, ax = style.figure("two", 8.6)
+    fig.subplots_adjust(left=0.08, right=0.99, bottom=0.3, top=0.86)
+    ax.yaxis.grid(True, which="major", color=style.LIGHT, lw=0.4)
+    ax.set_axisbelow(True)
+    if any(r[5] for r in rows):                                   # the chapters of a cloud, which a reader must not compare with the axis
+        x0 = min(r[0] for r in rows if r[5]) - 0.5
+        ax.axvspan(x0, x[-1] + 0.5, color=style.LIGHT, alpha=0.18, lw=0, zorder=0)
+        ax.text(x0 + 0.1, 0.03, "Part III: a cloud,\nnot one atom on the axis", fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="bottom",
+                transform=matplotlib.transforms.blended_transform_factory(ax.transData, ax.transAxes))
+    ax.plot(x, n, color=light_blue, lw=1.0, zorder=2)
     for xi, a, b in zip(x, n, before):
-        if np.isfinite(b):
-            ax.plot([xi, xi], [b, a], color=style.LIGHT, lw=1.0, zorder=1)
-    ax.plot(x, before, ls="none", marker="s", ms=4.5, mfc="white", mec=PREVIOUS, zorder=2)
-    ax.plot(x, n, color=ME, lw=1.0, marker="o", ms=4.0, zorder=3)
-    ax.set(yscale="log", xlabel="chapter", ylabel="⟨n⟩ after 10 ms", xticks=x, xlim=(x[0] - 0.5, x[-1] + 0.5))
-    fig.legend([Line2D([], [], color=ME, lw=1.0, marker="o", ms=4.0), Line2D([], [], ls="none", marker="s", ms=4.5, mfc="white", mec=PREVIOUS)],
-               ["optimum of the chapter", "optimum of the previous chapter, in this model"], loc="upper center", ncol=1,
-               bbox_to_anchor=(0.55, 1.0), handlelength=1.6)
+        if np.isfinite(b) and b > 1.02 * a:
+            ax.add_patch(FancyArrowPatch((xi, b), (xi, a), arrowstyle="-|>", mutation_scale=6, color=PREVIOUS, lw=0.7, shrinkA=3,
+                                         shrinkB=3, zorder=3))
+            g = b / a
+            ax.text(xi + 0.12, np.sqrt(a * b), "×%s" % ("%.0f" % g if g >= 10 else "%.1f" % g if g >= 1.1 else "%.2f" % g),
+                    fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="center", ha="left")
+    ax.plot(x, before, ls="none", marker="s", ms=5.0, mfc="white", mec=PREVIOUS, mew=0.9, zorder=4)
+    ax.plot(x, n, ls="none", marker="o", ms=5.5, color=blue, zorder=5)
+    ax.set_xticks(x)
+    ax.set_xticklabels(["%d\n%s" % (r[0], textwrap.fill(r[4], 13)) for r in rows], fontsize=style.TEXT_MIN_PT)
+    ax.set(yscale="log", ylabel="⟨n⟩ after 10 ms", xlabel="chapter", xlim=(x[0] - 0.5, x[-1] + 0.5))
+    fig.legend([Line2D([], [], ls="none", marker="o", ms=5.5, color=blue),
+                Line2D([], [], ls="none", marker="s", ms=5.0, mfc="white", mec=PREVIOUS, mew=0.9),
+                Line2D([], [], color=PREVIOUS, lw=0.7, marker=">", ms=3)],
+               ["optimum of the chapter", "optimum of the previous chapter, evaluated in this model",
+                "gain from optimizing the settings again"], loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), handlelength=1.6,
+               columnspacing=1.4)
     save(fig, os.path.join(root, "images"), "headline", [r[3] for r in rows])
+
+
+def apparatus_figure(root):
+    """the fiber and the vacuum chamber in the laboratory, from the photographs in images/apparatus: (a) the cross section of the fiber,
+    (b, c) its end face under the microscope, (d) the chamber through a viewport"""
+    import matplotlib.image as mpimg
+    names = ["fiber_cross_section.jpg", "fiber_facet_wide.jpg", "fiber_facet_core.jpg", "mot_chamber_viewport.jpg"]
+    paths = [os.path.join(root, "images", "apparatus", n) for n in names]
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 14.6 * style.CM))
+    style.setup()
+    rects = [[0.04, 0.52, 0.29, 0.44], [0.365, 0.52, 0.29, 0.44], [0.69, 0.52, 0.29, 0.44], [0.19, 0.02, 0.62, 0.46]]
+    for k, (path, rect) in enumerate(zip(paths, rects)):
+        ax = fig.add_axes(rect)
+        img = mpimg.imread(path)
+        ax.imshow(img, cmap="gray" if img.ndim == 2 else None)
+        ax.axis("off")
+        ax.set_gid("decoration")
+        style.panel(ax, "abcd"[k], x=0.0, y=1.0)
+    save(fig, os.path.join(root, "images"), "apparatus", paths)
 
 
 # the figures of a chapter on the D1 manifold ----------------------------------------------------------------------------------------------

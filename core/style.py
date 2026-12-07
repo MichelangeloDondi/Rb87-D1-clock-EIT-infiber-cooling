@@ -32,7 +32,8 @@ COLOR = {
     "carrier": OKABE_ITO["blue"],
     "+1 sideband": OKABE_ITO["bluish_green"],
     "-1 sideband": OKABE_ITO["reddish_purple"],
-    "interference sublevel": OKABE_ITO["vermilion"],
+    "interference sublevel": OKABE_ITO["vermilion"],     # the first (clock) Lambda system and its dark state
+    "second dark state": OKABE_ITO["reddish_purple"],   # the second Lambda system and its dark state, from chapter 6
     "master equation": OKABE_ITO["black"],        # an exact numerical solution: the master equation or a diagonalization
     "diagonalization": OKABE_ITO["black"],
     "closed form": OKABE_ITO["orange"],

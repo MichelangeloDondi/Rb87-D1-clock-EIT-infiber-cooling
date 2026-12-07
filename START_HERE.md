@@ -4,7 +4,7 @@ This page is for someone who takes over the project: what to read first, how to 
 
 ## Reading order
 
-1. **[`README.md`](README.md)**: the opening figure, the apparatus and the results of every chapter in one table.
+1. **[`README.md`](README.md)**: the opening figure, the question and the prediction at a glance, the apparatus, the results of every chapter in one table, the measurements that would test the predictions, and the known limitations.
 2. **[Chapter 0](00_theory/README.md)**: EIT cooling derived for a three-level atom: dark and dressed states, the Fano profile, the cooling and heating rates, and why the beams counter-propagate and the field lies along the fiber.
 3. **[Chapter 1](01_three_level/README.md)**: the same physics solved numerically with the master equation. Every later chapter uses this pipeline.
 4. **[Chapters 3 and 4](03_d1_manifold/README.md)**: the real atom (all sixteen D1 sublevels) and the real optics (one laser, an electro-optic and an acousto-optic modulator).
