@@ -1,4 +1,10 @@
 {
+ "apparatus": {
+  "apparatus/fiber_cross_section.jpg": "08ba8b450950690776014f83ddf1b5b545355f664ac027e951ad2444c81dd654",
+  "apparatus/fiber_facet_core.jpg": "ef1c9074be5074593e4639a72831c83d892546e7dcc94b053c74c138fcd8b638",
+  "apparatus/fiber_facet_wide.jpg": "5686641350b4625f4419f5e98f4e27d0fbda1b84f876a5399fc7856455059250",
+  "apparatus/mot_chamber_viewport.jpg": "6bdf2eed274e792d414f58ed34f66cb8ae620103a00216bfe9678066f649c987"
+ },
  "concept": {
   "../07_f1_interference/results/optimum.json": "c7a217f5e6013ca0be1180c3ff16857000259e9f0491fefa5a45d1299804b4b0"
  },

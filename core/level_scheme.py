@@ -58,7 +58,7 @@ HF_GAP = 0.25                      # the drawn gap of a cut hyperfine splitting,
 OPTICAL_GAP_MIN = 0.25             # the drawn optical gap is at least this share of the drawn height
 W_MAX_PT = 1.6                     # width of the strongest arrow, points
 ARROW_ALPHA = 0.5                  # the opacity of the arrows
-TAG_PT, TAG_GAP_PT = 7.5, 1.5      # the size of the tags, and their distance from the virtual level or the ground sublevel, points
+TAG_PT, TAG_GAP_PT = 7.5, 3.0      # the size of the tags, and their distance from the virtual level or the ground sublevel, points
 DASH_PT = (3.0, 2.0)               # the dash and the gap of a backward arrow, points, whatever its width
 HALO_PT, HALO_ALPHA = 6.0, 0.3     # the shading of the ground sublevels of a dark state: its width in points and its opacity
 ZOOM_SHARES = (0.70, 0.10)         # the shares of the height of the zoom column for 5P1/2 and for each ground hyperfine level
@@ -67,6 +67,12 @@ LEVEL_PT, FREE_PT = 1.1, 0.6
 HALF_WIDTH = 0.3                   # half the drawn length of a sublevel, in units of m
 POL_NAME = {1: "σ⁺", 0: "π", -1: "σ⁻"}
 RED = style.COLOR["interference sublevel"]
+DARK_COLORS = (RED, style.COLOR["second dark state"])   # the color of each coherent Lambda system, in the order of the model's blocks
+
+
+def dark_color(k):
+    """the color of the coherent Lambda system k"""
+    return DARK_COLORS[min(k, len(DARK_COLORS) - 1)]
 BARE_STYLE = (0, (1.0, 1.5))
 
 
@@ -250,8 +256,8 @@ def _layout(lv, virtual, max_gap_MHz):
 
 def _cut_text(c):
     if c["kind"] == "optical":
-        return "cut\n%.3f THz" % (c["size"] / 1e6)
-    return "cut\n%.3f GHz" % (c["size"] / 1e3)
+        return "cut %.0f THz" % (c["size"] / 1e6)
+    return "cut %.1f GHz" % (c["size"] / 1e3)
 
 
 def _signed(x, digits=1):
@@ -357,14 +363,14 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
     for l in lv:
         gray, = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [l.E_free - l.E + y[l]] * 2, color=style.LIGHT, lw=FREE_PT,
                         solid_capstyle="butt", zorder=2)
-        solid, = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [y[l]] * 2, color=RED if l.interference else style.INK, lw=LEVEL_PT,
+        solid, = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [y[l]] * 2, color=dark_color(l.dark) if l.interference else style.INK, lw=LEVEL_PT,
                          solid_capstyle="butt", zorder=3)
         dr.lines[l] = (solid, gray)
         if l.dark >= 0 and l.block == "ground":
-            dr.halos[l], = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [y[l]] * 2, color=RED, lw=HALO_PT, alpha=HALO_ALPHA,
+            dr.halos[l], = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [y[l]] * 2, color=dark_color(l.dark), lw=HALO_PT, alpha=HALO_ALPHA,
                                    solid_capstyle="round", zorder=1.5)
         if l.dark >= 0:
-            dr.kets[l] = ax.text(l.m, y[l], _ket(l.F, l.m, l.block == "excited"), color=RED, fontsize=style.TEXT_MIN_PT, ha="center",
+            dr.kets[l] = ax.text(l.m, y[l], _ket(l.F, l.m, l.block == "excited"), color=dark_color(l.dark), fontsize=style.TEXT_MIN_PT, ha="center",
                                  va="top", zorder=6)
     # rules 4, 5, 8, 9, 10, 13: one arrow per path, a tone from a ground sublevel to the virtual level above the excited sublevels of one m,
     # shared by its transitions to F' = 1 and F' = 2; its width is proportional to the quadrature sum of their Rabi frequencies
@@ -386,7 +392,7 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
         for a in v:
             a.patch = patch
         if any(_coherent(a, tones) for a in v):
-            dr.path_halos[key], = ax.plot([v[0].start[0], v[0].tip[0]], [v[0].start[1], v[0].tip[1]], color=RED, lw=HALO_PT,
+            dr.path_halos[key], = ax.plot([v[0].start[0], v[0].tip[0]], [v[0].start[1], v[0].tip[1]], color=dark_color(v[0].g.dark), lw=HALO_PT,
                                           alpha=HALO_ALPHA, solid_capstyle="round", zorder=1.6)
         for a in v:
             if (a.tone, a.e) not in dr.bars:
@@ -434,7 +440,7 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
     ys = list(y.values()) + [a.tip[1] for a in inside] + [l.E_free - l.E + y[l] for l in lv]
     lo, hi = min(ys), max(ys)
     ax.set_ylim(lo - 0.09 * (hi - lo), hi + 0.06 * (hi - lo))
-    ax.set_xlim(min(ms) - 0.7, max(ms) + 3.3)
+    ax.set_xlim(min(ms) - 0.7, max(ms) + 1.8)
     dr.panel_label = ax.text(min(ms) - 0.7, hi + 0.06 * (hi - lo), "(a)", fontsize=style.TEXT_MIN_PT + 1, fontweight="bold", ha="left",
                              va="top", gid="panel")
     # rule 6: the tags at the virtual levels
@@ -826,16 +832,16 @@ def check(dr, with_legend=False):
             _refuse(13, "a sublevel is not drawn with the common width")
         if l.dark >= 0 and l.block == "ground":
             halo = dr.halos.get(l)
-            if halo is None or matplotlib.colors.to_hex(halo.get_color()) != RED.lower() or abs(halo.get_ydata()[0] - dr.y[l]) > 1e-9 \
+            if halo is None or matplotlib.colors.to_hex(halo.get_color()) != dark_color(l.dark).lower() or abs(halo.get_ydata()[0] - dr.y[l]) > 1e-9 \
                     or not 0 < (halo.get_alpha() or 1.0) < 1:
                 _refuse(13, "a ground sublevel of a dark state is not shaded")
         elif l in dr.halos:
             _refuse(13, "a sublevel outside the dark states is shaded")
         if l.dark >= 0 and (l not in dr.kets or dr.kets[l].get_text() != _ket(l.F, l.m, l.block == "excited") or
-                            matplotlib.colors.to_hex(dr.kets[l].get_color()) != RED.lower()):
-            _refuse(13, "a sublevel of a dark state has no ket in vermilion")
+                            matplotlib.colors.to_hex(dr.kets[l].get_color()) != dark_color(l.dark).lower()):
+            _refuse(13, "a sublevel of a dark state has no ket in the color of its Lambda system")
     coherent = {_path(a) for a in dr.arrows if _coherent(a, dr.tones)}
-    if set(dr.path_halos) != coherent or any(matplotlib.colors.to_hex(h.get_color()) != RED.lower() or
+    if set(dr.path_halos) != coherent or any(matplotlib.colors.to_hex(h.get_color()) not in [c.lower() for c in DARK_COLORS] or
                                              abs(h.get_ydata()[-1] - next(a.tip[1] for a in dr.arrows if _path(a) == key)) > 1e-9
                                              for key, h in dr.path_halos.items()):
         _refuse(13, "the arrows of the Lambda systems are not shaded, or another arrow is")
@@ -845,9 +851,9 @@ def check(dr, with_legend=False):
     # rule 14: the excited sublevels of the Lambda systems in vermilion; the first system's vertex a marked two-photon resonance, the
     # two-photon detunings of the others in the notes
     for l in dr.levels:
-        red = matplotlib.colors.to_hex(dr.lines[l][0].get_color()) == RED.lower()
+        red = matplotlib.colors.to_hex(dr.lines[l][0].get_color()) == dark_color(l.dark).lower() and l.dark >= 0
         if red != l.interference:
-            _refuse(14, "an excited sublevel is in vermilion without belonging to a Lambda system, or the reverse")
+            _refuse(14, "an excited sublevel is in the color of a Lambda system without belonging to it, or the reverse")
         if l.interference and l.dark == 0 and l.F == max(o.F for o in dr.levels if o.interference and o.dark == 0) and l not in vertices:
             _refuse(14, "the vertex of the first Lambda system is not a marked two-photon resonance")
     if with_legend:
@@ -958,7 +964,9 @@ def _zoom_title(blk, F, ls):
     stark, zeeman = _shifts(ls)
     if abs(stark) < 5e-3 and abs(zeeman) < 5e-3:
         return "%s\nwithout field and trap light" % name
-    return "%s\nStark shift %s MHz\nZeeman shift %s MHz per m" % (name, _signed(stark, 2), _signed(zeeman, 2))
+    # a Zeeman shift below 1 MHz per m in kHz, so that two decimals still resolve it
+    z = ("%s MHz" % _signed(zeeman, 2)) if abs(zeeman) >= 1.0 else ("%s kHz" % _signed(1e3 * zeeman, 2))
+    return "%s\nStark %s MHz\nZeeman %s per m" % (name, _signed(stark, 2), z)
 
 
 def zoom(fig, dr, rect, first_label="b"):
@@ -985,11 +993,11 @@ def zoom(fig, dr, rect, first_label="b"):
         for l in ls:
             gray, = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [l.E_free - bare] * 2, color=style.LIGHT, lw=FREE_PT,
                             solid_capstyle="butt", zorder=2)
-            solid, = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [l.E - bare] * 2, color=RED if l.interference else style.INK,
+            solid, = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [l.E - bare] * 2, color=dark_color(l.dark) if l.interference else style.INK,
                              lw=LEVEL_PT, solid_capstyle="butt", zorder=3)
             panel["lines"][l] = (solid, gray)
             if l.dark >= 0 and blk == "ground":
-                panel["halos"][l], = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [l.E - bare] * 2, color=RED, lw=HALO_PT,
+                panel["halos"][l], = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [l.E - bare] * 2, color=dark_color(l.dark), lw=HALO_PT,
                                              alpha=HALO_ALPHA, solid_capstyle="round", zorder=1.5)
         stark, _ = _shifts(ls)
         if abs(stark) > 0.03 * (hi - lo):                     # the Stark shift as an arrow from the light-free to the shifted mean
@@ -1017,7 +1025,7 @@ def zoom(fig, dr, rect, first_label="b"):
         last = k_ == len(plan) - 1
         ax.set_xticklabels([("%+d" % m).replace("+0", "0").replace("-", "−") for m in ms] if last else [])
         if last:
-            ax.set_xlabel("magnetic quantum number m")
+            ax.set_xlabel("quantum number m")
         ax.set_ylabel("MHz")
         ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(nbins=4 if blk == "ground" else 8, steps=[1, 2, 2.5, 5, 10]))
         for sp in ("right", "top"):
@@ -1076,7 +1084,7 @@ def check_zoom(dr):
                 _refuse(16, "a sublevel of the zoom is not at its energy relative to its hyperfine level")
             if (l.dark >= 0 and blk == "ground") != (l in panel["halos"]):
                 _refuse(16, "the zoom does not shade the dark states as the scheme does")
-            if (matplotlib.colors.to_hex(solid.get_color()) == RED.lower()) != l.interference:
+            if (l.dark >= 0 and matplotlib.colors.to_hex(solid.get_color()) == dark_color(l.dark).lower()) != l.interference:
                 _refuse(16, "the zoom does not color the Lambda systems as the scheme does")
         if panel["title"].get_text() != _zoom_title(blk, F, ls):
             _refuse(16, "a panel of the zoom does not state its Stark and Zeeman shifts")
@@ -1190,13 +1198,14 @@ def _conventions(dr):
 
 
 def _dark_labels(dr):
-    """one legend entry per coherent Lambda system: its two ground sublevels, shaded, and its excited sublevels, in vermilion"""
+    """one legend entry per coherent Lambda system: its two ground sublevels, shaded, and its excited sublevels, in its color"""
     out = []
     for k_ in sorted({l.dark for l in dr.levels if l.dark >= 0}):
         g = sorted((l for l in dr.levels if l.dark == k_ and l.block == "ground"), key=lambda l: l.F)
         e = sorted((l for l in dr.levels if l.dark == k_ and l.block == "excited"), key=lambda l: -l.F)
-        out.append("dark state of %s and %s through %s (vermilion): its ground sublevels and its two arrows shaded" % (_ket(g[0].F, g[0].m, False), _ket(g[1].F, g[1].m, False),
-                                                                             " and ".join(_ket(x.F, x.m, True) for x in e)))
+        out.append("dark state of %s and %s through %s (%s): its ground sublevels and its two arrows shaded"
+                   % (_ket(g[0].F, g[0].m, False), _ket(g[1].F, g[1].m, False), " and ".join(_ket(x.F, x.m, True) for x in e),
+                      "vermilion" if k_ == 0 else "purple"))
     return out
 
 
@@ -1218,8 +1227,9 @@ def legend(fig, dr, x=0.01, wrap=None):
     labs.append(conv.pop(0))
     hs.append(tuple(Line2D([], [], color=style.INK, lw=max(arrow_width(dr, v), 0.05), alpha=ARROW_ALPHA) for v in width_key(dr)))
     labs.append(_width_label(dr))
-    for label in _dark_labels(dr):
-        hs.append((Line2D([], [], color=RED, lw=HALO_PT, alpha=HALO_ALPHA, solid_capstyle="round"), Line2D([], [], color=RED, lw=LEVEL_PT)))
+    for k_, label in enumerate(_dark_labels(dr)):
+        c = dark_color(k_)
+        hs.append((Line2D([], [], color=c, lw=HALO_PT, alpha=HALO_ALPHA, solid_capstyle="round"), Line2D([], [], color=c, lw=LEVEL_PT)))
         labs.append(label)
     if any(m[0] == "single" for m in dr.markers):
         hs.append(Line2D([], [], marker="*", ms=7, mfc="white", mec=style.INK, ls="none"))
@@ -1251,7 +1261,7 @@ def figure(lv, tones, B_G, depth_MHz, sidebands=True, names=None):
     H = bottom_cm + table_cm + 1.4 + scheme_cm + legend_cm
     style.setup()
     fig = plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, H * style.CM))
-    ax = fig.add_axes([0.0, (bottom_cm + table_cm + 1.4) / H, 0.63, scheme_cm / H])
+    ax = fig.add_axes([0.0, (bottom_cm + table_cm + 1.4) / H, 0.67, scheme_cm / H])
     dr = draw(ax, lv, tones, B_G, depth_MHz, names=names)
     dr.sidebands = sidebands
     table(fig, dr, [0.0, bottom_cm / H, 0.49, table_cm / H])
@@ -1261,7 +1271,7 @@ def figure(lv, tones, B_G, depth_MHz, sidebands=True, names=None):
     inv = fig.transFigure.inverted()
     top = inv.transform((0, dr.legend.get_window_extent(r).y1))[1]
     low = inv.transform((0, min(n.get_window_extent(r).y0 for n in dr.table["notes"])))[1]
-    zoom(fig, dr, [0.715, low + 0.015, 0.275, top - low - 0.03])
+    zoom(fig, dr, [0.775, low + 0.015, 0.215, top - low - 0.03])
     return fig, dr
 
 
@@ -1512,7 +1522,8 @@ def selftest(verbose=True):
     fig, dr = fresh()
     ok = sum(l.interference for l in dr.levels) == 1
     fig, dr = fresh(blocks=(CLOCK, SECOND))
-    ok &= sum(matplotlib.colors.to_hex(dr.lines[l][0].get_color()) == RED.lower() for l in dr.levels) == 2 and len(dr.halos) == 4
+    ok &= sum(matplotlib.colors.to_hex(dr.lines[l][0].get_color()) in [c.lower() for c in DARK_COLORS] for l in dr.levels) == 2 \
+        and len(dr.halos) == 4 and len({matplotlib.colors.to_hex(h.get_color()) for h in dr.halos.values()}) == 2
     delta = _further_deltas(dr)
     ok &= len(delta) == 1 and 4.0 < abs(delta[0][3]) < 5.0 and check(dr, with_legend=True)
     l = next(l for l in dr.levels if l.interference)

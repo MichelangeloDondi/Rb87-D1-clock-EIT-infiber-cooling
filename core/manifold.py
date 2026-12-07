@@ -94,23 +94,27 @@ def stationary(problem, s, N=N_STATIONARY):
     return occupation(L, x), L.loss_rate * 1e6
 
 
-def evolution(problem, s, times_us, start="default"):
-    """<n>(t), the axial populations and the internal populations at the given times (t > 0); for a cloud, the means over its sites, the
-    axial populations of each site padded to problem.N levels"""
+def evolution(problem, s, times_us, start="default", kept=False):
+    """<n>(t), the axial populations and the internal populations at the given times (t > 0), and with kept the fraction of atoms still
+    trapped; for a cloud, the means over the atoms of its sites still trapped, as in after(), the axial populations of each site padded
+    to problem.N levels, so that <n>, the populations and the internal populations describe the same atoms"""
     c = _cloud(problem, start)
     if c is not None:
-        parts = [evolution(site, s, times_us, start) for site in c["sites"]]
+        parts = [evolution(site, s, times_us, start, kept=True) for site in c["sites"]]
         w = c["weights"]
-        n_t = list(np.einsum("k,kt->t", w, np.array([p[0] for p in parts])))
+        trapped = np.asarray(w)[:, None] * np.array([p[3] for p in parts])                     # the weight of each site's atoms still trapped
+        n_t = list(np.einsum("kt,kt->t", trapped, np.array([p[0] for p in parts])) / trapped.sum(axis=0))
         pad = lambda v: np.pad(np.array(v), (0, problem.N - len(v)))
-        pops = [list(sum(wk * pad(p[1][t]) for wk, p in zip(w, parts))) for t in range(len(times_us))]
-        internal = [[list(sum(wk * np.array(p[2][t][b]) for wk, p in zip(w, parts))) for b in range(len(parts[0][2][t]))]
+        share = trapped / trapped.sum(axis=0)                     # each site's share of the atoms still trapped, at each time
+        pops = [list(sum(share[k, t] * pad(p[1][t]) for k, p in enumerate(parts))) for t in range(len(times_us))]
+        internal = [[list(sum(share[k, t] * np.array(p[2][t][b]) for k, p in enumerate(parts))) for b in range(len(parts[0][2][t]))]
                     for t in range(len(times_us))]
         return [float(v) for v in n_t], [[float(v) for v in row] for row in pops], internal
     L = problem.build(s, problem.N)
     states = L.evolve_many(problem.initial(L, start), times_us, per_decade=1, m=40, tol=1e-5)
-    return ([occupation(L, x) for x in states], [motional_populations(L, x).tolist() for x in states],
-            [[p.tolist() for p in internal_populations(L, x)] for x in states])
+    out = ([occupation(L, x) for x in states], [motional_populations(L, x).tolist() for x in states],
+           [[p.tolist() for p in internal_populations(L, x)] for x in states])
+    return out + ([float(np.real(L.trace(x))) for x in states],) if kept else out
 
 
 def _log_after(args):
@@ -303,6 +307,19 @@ def run_validation(problem, directory, start="default", workers=WORKERS, extra=(
 def _extra(args):
     f, problem, s, start = args
     return f(problem, s, start)
+
+
+def run_curves(problem, directory, start="default"):
+    """<n>(t), the populations and the internal populations after 10 ms at a stored optimum, computed again with the present code"""
+    name = O.filename("optimum", start)
+    o = O.load(directory, name)
+    s = problem.settings(np.array(o["refinement"]["x"]))
+    n_t, _, _ = evolution(problem, s, O.CURVE_TIMES_US, start)
+    later = [t for t in O.DYNAMICS_TIMES_US if t > 0]
+    _, pops, internal = evolution(problem, s, later, start)
+    o["populations"] = [[float(v) for v in initial_populations(problem, s, start)]] * (len(O.DYNAMICS_TIMES_US) - len(later)) + pops
+    o.update(n_t=n_t, P0_10ms=o["populations"][-1][0], internal_10ms=internal[-1])
+    O.save(directory, name, o)
 
 
 def run_previous(problem, directory, x0):
