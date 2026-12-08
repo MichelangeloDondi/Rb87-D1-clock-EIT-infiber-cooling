@@ -12,7 +12,7 @@ The decay rates of $`|e\rangle`$ into $`|g_1\rangle`$ and $`|g_2\rangle`$ are $`
 
 ## B. Rabi frequencies and powers
 
-A guided beam of power $`P`$ has the field amplitude $`E_0 = \sqrt{2I_0/\epsilon_0 c}`$ on the axis, with I₀ = P/[πa_c²J₁²(j₀₁)], and drives a leg at $`\Omega = |d|\langle J\|er\|J'\rangle E_0/\hbar`$, with $`\langle J\|er\|J'\rangle = 2.537 \times 10^{-29}`$ C m [3]. The 795 nm light is assumed to occupy an LP01 mode with the radius of the trap mode; chapter 13 revises this assumption.
+A guided beam of power $`P`$ has the field amplitude $`E_0 = \sqrt{2I_0/\epsilon_0 c}`$ on the axis, with I₀ = P/[πa_c²J₁²(j₀₁)], and drives a leg at $`\Omega = |d|\langle J\|er\|J'\rangle E_0/\hbar`$, with $`\langle J\|er\|J'\rangle = 2.537 \times 10^{-29}`$ C m [3]. The 795 nm light is assumed to occupy an LP01 mode with the radius of the trap mode.
 
 ## C. Numerical method
 

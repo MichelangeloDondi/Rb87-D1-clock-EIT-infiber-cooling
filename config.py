@@ -8,7 +8,7 @@ values. Physical constants and atomic data are not choices: they are in core/con
 # the lattice -----------------------------------------------------------------------------------------------------------------------------
 TRAP_WAVELENGTH_NM = 1064.0          # wavelength of the lattice light
 TRAP_POWER_W = 0.5                   # power of each of the two counter-propagating lattice beams, at the atoms
-TRAP_POWER_STRONG_W = 1.0            # the power of each beam in chapter 16
+TRAP_POWER_STRONG_W = 1.0            # the stronger lattice, for a later refinement
 MODE_RADIUS_UM = 19.0                # 1/e^2 intensity radius of the LP01 mode of the fiber at the lattice wavelength
 # the geometry of the fiber, measured on its cross section (images/apparatus); the optical model uses only MODE_RADIUS_UM
 FIBER_CORE_DIAMETER_UM = 49.0        # diameter of the circle inscribed in the core contour, (49 +- 1) um from the manufacturer

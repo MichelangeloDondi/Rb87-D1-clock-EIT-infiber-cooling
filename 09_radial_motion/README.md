@@ -4,9 +4,9 @@ Chapter 8 freezes the atoms at their radial positions. In the trap the radial fr
 
 ![The D1 manifold with the paths through F′ = 1 at the optimum](images/fig1_scheme.png)
 
-*Figure 9.1. The optimum of Table 9.1. (a) Both Λ systems of the probe and the control are coherent through both excited hyperfine levels: the clock pair through |2′,0⟩ and |1′,0⟩ (vermilion), and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple), each with the dark state of its two shaded ground sublevels. The settings of the modulators stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum, averaged over the atoms of the cloud; an excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it, evaluated with the couplings on the fiber axis. (b–e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right: the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement; the distances of the virtual levels from the sublevels are the detunings of the table, and a tag at the edge of a panel names a virtual level beyond it.*
+*Figure 9.1. The optimum of Table 9.1. (a) Both Λ systems of the probe and the control are coherent through both excited hyperfine levels: the clock pair through |2′,0⟩ and |1′,0⟩ (vermilion), and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple), each with the dark state of its two shaded ground sublevels. The settings of the modulators stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum, averaged over the atoms of the cloud; an excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it, evaluated with the couplings on the fiber axis. (b–e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right: the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement; the distances of the virtual levels from the sublevels are the detunings of the table, and a label at the edge of a panel names a virtual level that lies beyond the panel.*
 
-**Result.** With the radial motion, the cloud cools from ⟨n⟩ = <!--v:nstart-->2.217<!--/v--> to <!--v:n10-->2.12 × 10⁻²<!--/v--> in 10 ms, <!--v:factor-->0.16<!--/v--> times the value of the frozen cloud of chapter 8, and the axial ground level then holds a fraction <!--v:P0-->0.9837<!--/v--> of the atoms; at the same settings, the same atoms at rest reach <!--v:frozen-->2.82 × 10⁻¹<!--/v--> (Sect. 9.7). The optimum of chapter 8 gives <!--v:n10_previous_config-->8.87 × 10⁻²<!--/v--> in this model, and re-optimizing gains a factor of <!--v:gain-->4.2<!--/v-->. The optimum lies at B = <!--v:B-->+0.055<!--/v--> G, against <!--v:B_prev-->+0.059<!--/v--> G in chapter 8. At the optimum the backward beam is shifted by f_A = <!--v:aom-->−975.0<!--/v--> MHz and carries R = <!--v:R-->0.5<!--/v--> of the forward power; the modulator runs at f_EOM = <!--v:eom-->7809.7<!--/v--> MHz with the index β = <!--v:beta-->0.452<!--/v-->.
+**Result.** With the radial motion, the cloud cools from ⟨n⟩ = <!--v:nstart-->2.217<!--/v--> to <!--v:n10-->2.12 × 10⁻²<!--/v--> in 10 ms, <!--v:factor-->0.16<!--/v--> times the value of the frozen cloud of chapter 8, and the axial ground level then holds <!--v:P0-->98 percent<!--/v--> of the atoms; at the same settings, the same atoms at rest reach <!--v:frozen-->2.82 × 10⁻¹<!--/v--> (Sect. 9.7). The optimum of chapter 8 gives <!--v:n10_previous_config-->8.87 × 10⁻²<!--/v--> in this model, and re-optimizing gains a factor of <!--v:gain-->4.2<!--/v-->. The optimum lies at B = <!--v:B-->+0.055<!--/v--> G, against <!--v:B_prev-->+0.059<!--/v--> G in chapter 8. At the optimum the backward beam is shifted by f_A = <!--v:aom-->−975.0<!--/v--> MHz and carries R = <!--v:R-->0.5<!--/v--> of the forward power; the modulator runs at f_EOM = <!--v:eom-->7809.7<!--/v--> MHz with the index β = <!--v:beta-->0.452<!--/v-->.
 
 <!-- begin optimum -->
 | setting | value |
@@ -16,7 +16,7 @@ Chapter 8 freezes the atoms at their radial positions. In the trap the radial fr
 | two-photon detuning of the tones δ/2π, and between the light-shifted clock states δ_eff/2π | +9.2 kHz, +10.8 kHz |
 | control: Ω_c/2π | 7.60 MHz |
 | probe: Ω_p/2π | 0.721 MHz |
-| probe ratio r = Ω_p/Ω_c, placement p | 0.0948, 1.2338 |
+| probe ratio r = Ω_p/Ω_c; placement p = (Ω_c² + Ω_p²)/[4ω_z(Δ + ω_z)], 1 on the cooling condition of the three-level atom | 0.0948; 1.2338 |
 | magnetic field along the fiber axis B | +0.055 G |
 | acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −975.0 MHz, 487.5 MHz, −1, held |
 | back-reflection R, a setting of at most 0.5 | 0.5000, at this bound, held |
@@ -35,33 +35,11 @@ Chapter 8 freezes the atoms at their radial positions. In the trap the radial fr
 <!-- begin parameters -->
 | quantity | value | in this chapter |
 |---|---|---|
-| trap wavelength | 1064 nm | the lattice depth, the axial frequency and the Lamb–Dicke parameter |
-| trap beams | two counter-propagating beams of 500 mW each, with the same linear polarization | a standing wave with an antinode intensity of four times the peak intensity of one beam |
-| trap beams, stronger | two counter-propagating beams of 1 W each, with the same linear polarization | enters in chapter 16 |
-| trap mode | LP01, 1/e² intensity radius 19 µm | the intensity on the fiber axis |
-| lattice depth U/h on the axis | 11.19 MHz (536.9 µK) | derived |
-| axial trap frequency ω_z/2π | 301.24 kHz | derived from the curvature of the site at its bottom |
-| Lamb–Dicke parameter η of one 795 nm photon | 0.110 | derived |
 | axial motion, lattice site, truncated | the lowest 20 bound states of the site where the atom is, or all of them where the site holds fewer | a recoil above them is loss |
-| cooling transition | D1 line, 794.98 nm, Γ/2π = 5.75 MHz | the Λ system \|1,−1⟩, \|2,+1⟩, \|2′,0⟩ |
-| control and probe | control σ⁻ along +z on \|2,+1⟩ → \|2′,0⟩; probe σ⁺ along −z on \|1,−1⟩ → \|2′,0⟩ | the two fields of the Λ system; their detunings and powers are the four settings |
-| 795 nm mode | LP01 with the 1/e² intensity radius of the 1064 nm mode, 19 µm, as an assumption | the Rabi frequency per unit power |
-| 795 nm mode, revised | LP01 of the fiber whose 1064 nm mode has a 1/e² intensity radius of 19 µm | enters in chapter 13 |
-| start: internal state, radial/axial temperature, in the lattice site | all atoms in \|1,−1⟩, every other sublevel empty; default 200/30 µK (⟨n⟩ = 1.680); colder 100/15 µK (⟨n⟩ = 0.632); hotter 400/60 µK (⟨n⟩ = 3.969) | the internal state is that of a complete optical pumping, which chapter 12 adds to the model; the axial temperature sets the thermal distribution over the bound levels of the site; the radial temperature acts from chapter 8 |
-| cooling time | 10 ms | the figure of merit ⟨n⟩ after this time |
-| excited hyperfine interval | 816.66 MHz | the sixteen sublevels of the D1 line |
-| repumping tones | F = 1 repumper σ⁻ along +z; F = 2 repumper σ⁺ along −z | return the atom to the clock pair; their detunings and powers are settings |
-| optical setup | one laser; a fiber electro-optic modulator, up to 10 GHz; an acousto-optic modulator passed twice by the backward beam; a quarter-wave plate before the retro-reflecting mirror | the frequencies, powers and polarizations of the four tones |
-| settings of the setup | modulation frequency f_EOM and index β, acousto-optic shift f_A of either sign, back-reflection R ≤ 0.5 | optimized with the detuning and the forward power |
-| magnetic field, optimized | along the fiber axis | a setting of the search, which shifts the second dark resonance against the first |
-| trap polarization | linear, transverse to the axis | no vector light shift; the Stark shift is diagonalized with the hyperfine and Zeeman terms |
-| position of the atoms, distributed | Maxwell–Boltzmann in the radial and axial potential at the temperatures of the start | the light shifts and Rabi frequencies vary across the cloud |
 | radial motion | classical orbits of the bound atoms, thermal at the radial temperature of the start, a hundred times slower than the axial motion | each atom cools along its orbit as an atom at rest at its present radius would |
-| radial motion, followed | classical orbits of the bound atoms, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 10 |
-| spontaneous emission | quantum jumps, each with the axial recoil and the transverse recoil of the emitted photon | enters in chapter 10 |
 <!-- end parameters -->
 
-*Table 9.2. The parameters of the apparatus and of the study. A row marked with a later chapter does not enter the present model.*
+*Table 9.2. The parameters that this chapter adds or changes; every other parameter keeps its value from the previous chapters.*
 
 ## 9.2 Quasi-static radial motion
 
@@ -149,7 +127,7 @@ At the optimum an atom at rest cools best 6.7 µm from the axis, to n_s = 6.35 �
 
 ## 9.8 Discussion
 
-The radial motion carries each atom through sites that cool very differently, and a moving atom averages them along its orbit, weighted by their cooling rates, so that the moving cloud ends below the same atoms at rest, which stay in the sites that cool worst. Re-optimizing for the moving atoms gains a factor of <!--v:gain-->4.2<!--/v--> over the optimum of chapter 8, with Δ/2π = <!--v:Delta-->38.9<!--/v--> MHz and r = <!--v:ratio-->0.0948<!--/v--> against <!--v:Delta_prev-->34.1<!--/v--> MHz and <!--v:ratio_prev-->0.2661<!--/v-->, and the field moves from <!--v:B_prev-->+0.059<!--/v--> G to <!--v:B-->+0.055<!--/v--> G. The description is quasi-static: it neglects the lag of the internal state behind the fields along the orbit, and the departure of the axial distribution of a moving atom from that of an atom at rest with the same ⟨n⟩. Chapter 10 follows single atoms along their orbits with the explicit time-dependent dynamics and finds that these approximations overestimate ⟨n⟩ by far more than the two percent to which the chapters converge their results; its quantum trajectories therefore replace this description, and they add the radial recoil of every spontaneous photon. The inhomogeneous intensity of the guided mode remains the limit, which chapter 14 addresses with a second radio-frequency tone.
+The radial motion carries each atom through sites that cool very differently, and a moving atom averages them along its orbit, weighted by their cooling rates, so that the moving cloud ends below the same atoms at rest, which stay in the sites that cool worst. Re-optimizing for the moving atoms gains a factor of <!--v:gain-->4.2<!--/v--> over the optimum of chapter 8, with Δ/2π = <!--v:Delta-->38.9<!--/v--> MHz and r = <!--v:ratio-->0.0948<!--/v--> against <!--v:Delta_prev-->34.1<!--/v--> MHz and <!--v:ratio_prev-->0.2661<!--/v-->, and the field moves from <!--v:B_prev-->+0.059<!--/v--> G to <!--v:B-->+0.055<!--/v--> G. The description is quasi-static: it neglects the lag of the internal state behind the fields along the orbit, and the departure of the axial distribution of a moving atom from that of an atom at rest with the same ⟨n⟩. Chapter 10 follows single atoms along their orbits with the explicit time-dependent dynamics and finds that these approximations overestimate ⟨n⟩ by far more than the two percent to which the chapters converge their results; its quantum trajectories therefore replace this description, and they add the radial recoil of every spontaneous photon. The inhomogeneous intensity of the guided mode remains the limit, which a second radio-frequency tone on the acousto-optic modulator may compensate.
 
 The derivations are given in the [appendix](APPENDIX.md), and each number is verified in the [validation](VALIDATION.md).
 

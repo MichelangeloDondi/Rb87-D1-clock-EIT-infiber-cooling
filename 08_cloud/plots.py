@@ -39,6 +39,7 @@ def page_content():
         blocks["sites"] = pages.sites_block(O.load(RESULTS, "sites.json"), o, CHAPTER, 6, "fig6_sites")
         readme["n_axis"] = pages.sci(O.load(RESULTS, "sites.json")["sites"][0]["n_10ms"])
     readme["eps"] = "%.0f" % s["epsilon_kHz"]
+    readme["change_below"] = vvalues["change_below"]           # the four highest bound levels of every site removed
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     return pages.restrict(HERE, {"README.md": (blocks, readme), "VALIDATION.md": (vblocks, vvalues)})
 

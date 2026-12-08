@@ -4,9 +4,9 @@ The probe and the control drive a second Λ system, |1,0⟩ → |2′,+1⟩ ← 
 
 ![The D1 manifold with both dark resonances at the optimum](images/fig1_scheme.png)
 
-*Figure 6.1. The optimum of Table 6.1. (a) Both Λ systems of the probe and the control are coherent: the clock Λ system through |2′,0⟩ (vermilion) and the second one through |2′,+1⟩ (purple), each with the dark state of its two shaded ground sublevels. The settings of the modulators stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum; an excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it. (b–e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right: the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement; the distances of the virtual levels from the sublevels are the detunings of the table, and a tag at the edge of a panel names a virtual level beyond it.*
+*Figure 6.1. The optimum of Table 6.1. (a) Both Λ systems of the probe and the control are coherent: the clock Λ system through |2′,0⟩ (vermilion) and the second one through |2′,+1⟩ (purple), each with the dark state of its two shaded ground sublevels. The settings of the modulators stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum; an excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it. (b–e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right: the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement; the distances of the virtual levels from the sublevels are the detunings of the table, and a label at the edge of a panel names a virtual level that lies beyond the panel.*
 
-**Result.** With the second dark resonance and the field optimized, the axial motion cools from ⟨n⟩ = <!--v:nstart-->1.680<!--/v--> to <!--v:n10-->4.97 × 10⁻³<!--/v--> in 10 ms, <!--v:factor-->0.20<!--/v--> times the value of chapter 5, and the axial ground level then holds a fraction <!--v:P0-->0.9955<!--/v--> of the atoms. The optimum of chapter 5 gives <!--v:n10_previous_config-->2.72 × 10⁻²<!--/v--> in this model, and re-optimizing gains a factor of <!--v:gain-->5.5<!--/v-->. The optimum lies at B = <!--v:B-->+0.052<!--/v--> G, close to zero field. The search that begins at the optimum of chapter 5, at the clock field <!--v:B_clock-->3.229<!--/v--> G, ends at B = <!--v:B_other-->+10.000<!--/v--> G<!--v:other_note-->, the bound of the searched range,<!--/v--> with ⟨n⟩ after 10 ms = <!--v:n10_other-->1.47 × 10⁻²<!--/v-->, <!--v:other_factor-->3.0<!--/v--> times the optimum, which the search from the opposite field reaches. At the optimum the backward beam is shifted by f_A = <!--v:aom-->−984.4<!--/v--> MHz and carries R = <!--v:R-->0.5<!--/v--> of the forward power; the modulator runs at f_EOM = <!--v:eom-->7819.1<!--/v--> MHz with the index β = <!--v:beta-->0.341<!--/v-->.
+**Result.** With the second dark resonance and the field optimized, the axial motion cools from ⟨n⟩ = <!--v:nstart-->1.680<!--/v--> to <!--v:n10-->4.97 × 10⁻³<!--/v--> in 10 ms, <!--v:factor-->0.20<!--/v--> times the value of chapter 5, and the axial ground level then holds <!--v:P0-->99.6 percent<!--/v--> of the atoms. The optimum of chapter 5 gives <!--v:n10_previous_config-->2.72 × 10⁻²<!--/v--> in this model, and re-optimizing gains a factor of <!--v:gain-->5.5<!--/v-->. The optimum lies at B = <!--v:B-->+0.052<!--/v--> G, close to zero field. The search that begins at the optimum of chapter 5, at the clock field <!--v:B_clock-->3.229<!--/v--> G, ends at B = <!--v:B_other-->+10.000<!--/v--> G<!--v:other_note-->, the bound of the searched range,<!--/v--> with ⟨n⟩ after 10 ms = <!--v:n10_other-->1.47 × 10⁻²<!--/v-->, <!--v:other_factor-->3.0<!--/v--> times the optimum, which the search from the opposite field reaches. At the optimum the backward beam is shifted by f_A = <!--v:aom-->−984.4<!--/v--> MHz and carries R = <!--v:R-->0.5<!--/v--> of the forward power; the modulator runs at f_EOM = <!--v:eom-->7819.1<!--/v--> MHz with the index β = <!--v:beta-->0.341<!--/v-->.
 
 <!-- begin optimum -->
 | setting | value |
@@ -16,7 +16,7 @@ The probe and the control drive a second Λ system, |1,0⟩ → |2′,+1⟩ ← 
 | two-photon detuning of the tones δ/2π, and between the light-shifted clock states δ_eff/2π | +11.6 kHz, −4.2 kHz |
 | control: Ω_c/2π | 7.64 MHz |
 | probe: Ω_p/2π | 0.540 MHz |
-| probe ratio r = Ω_p/Ω_c, placement p | 0.0707, 0.9874 |
+| probe ratio r = Ω_p/Ω_c; placement p = (Ω_c² + Ω_p²)/[4ω_z(Δ + ω_z)], 1 on the cooling condition of the three-level atom | 0.0707; 0.9874 |
 | magnetic field along the fiber axis B | +0.052 G |
 | acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −984.4 MHz, 492.2 MHz, −1 |
 | back-reflection R, a setting of at most 0.5 | 0.5000, at this bound |
@@ -35,35 +35,11 @@ The probe and the control drive a second Λ system, |1,0⟩ → |2′,+1⟩ ← 
 <!-- begin parameters -->
 | quantity | value | in this chapter |
 |---|---|---|
-| trap wavelength | 1064 nm | the lattice depth, the axial frequency and the Lamb–Dicke parameter |
-| trap beams | two counter-propagating beams of 500 mW each, with the same linear polarization | a standing wave with an antinode intensity of four times the peak intensity of one beam |
-| trap beams, stronger | two counter-propagating beams of 1 W each, with the same linear polarization | enters in chapter 16 |
-| trap mode | LP01, 1/e² intensity radius 19 µm | the intensity on the fiber axis |
-| lattice depth U/h on the axis | 11.19 MHz (536.9 µK) | derived |
-| axial trap frequency ω_z/2π | 301.24 kHz | derived from the curvature of the site at its bottom |
-| Lamb–Dicke parameter η of one 795 nm photon | 0.110 | derived |
-| axial motion, lattice site | bound states of the site U sin²(k_t z) of the standing wave | 46 levels kept; a recoil above them is loss |
-| axial motion, lattice site, truncated | the lowest 20 bound states of the site where the atom is, or all of them where the site holds fewer | enters in chapter 9 |
-| cooling transition | D1 line, 794.98 nm, Γ/2π = 5.75 MHz | the Λ system \|1,−1⟩, \|2,+1⟩, \|2′,0⟩ |
-| control and probe | control σ⁻ along +z on \|2,+1⟩ → \|2′,0⟩; probe σ⁺ along −z on \|1,−1⟩ → \|2′,0⟩ | the two fields of the Λ system; their detunings and powers are the four settings |
-| 795 nm mode | LP01 with the 1/e² intensity radius of the 1064 nm mode, 19 µm, as an assumption | the Rabi frequency per unit power |
-| 795 nm mode, revised | LP01 of the fiber whose 1064 nm mode has a 1/e² intensity radius of 19 µm | enters in chapter 13 |
-| start: internal state, radial/axial temperature, in the lattice site | all atoms in \|1,−1⟩, every other sublevel empty; default 200/30 µK (⟨n⟩ = 1.680); colder 100/15 µK (⟨n⟩ = 0.632); hotter 400/60 µK (⟨n⟩ = 3.969) | the internal state is that of a complete optical pumping, which chapter 12 adds to the model; the axial temperature sets the thermal distribution over the bound levels of the site; the radial temperature acts from chapter 8 |
-| cooling time | 10 ms | the figure of merit ⟨n⟩ after this time |
-| excited hyperfine interval | 816.66 MHz | the sixteen sublevels of the D1 line |
-| repumping tones | F = 1 repumper σ⁻ along +z; F = 2 repumper σ⁺ along −z | return the atom to the clock pair; their detunings and powers are settings |
-| optical setup | one laser; a fiber electro-optic modulator, up to 10 GHz; an acousto-optic modulator passed twice by the backward beam; a quarter-wave plate before the retro-reflecting mirror | the frequencies, powers and polarizations of the four tones |
-| settings of the setup | modulation frequency f_EOM and index β, acousto-optic shift f_A of either sign, back-reflection R ≤ 0.5 | optimized with the detuning and the forward power |
+| coherent Λ systems, two | the clock pair through \|2′,0⟩, and \|1,0⟩ with \|2,+2⟩ through \|2′,+1⟩ | two blocks of the master equation, each with its dark state |
 | magnetic field, optimized | along the fiber axis | a setting of the search, which shifts the second dark resonance against the first |
-| trap polarization | linear, transverse to the axis | no vector light shift; the Stark shift is diagonalized with the hyperfine and Zeeman terms |
-| position of the atoms | on the fiber axis, at the bottom of a lattice site | all atoms share the same dynamics |
-| position of the atoms, distributed | Maxwell–Boltzmann in the radial and axial potential at the temperatures of the start | enters in chapter 8 |
-| radial motion | classical orbits of the bound atoms, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 9 |
-| radial motion, followed | classical orbits of the bound atoms, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 10 |
-| spontaneous emission | quantum jumps, each with the axial recoil and the transverse recoil of the emitted photon | enters in chapter 10 |
 <!-- end parameters -->
 
-*Table 6.2. The parameters of the apparatus and of the study. A row marked with a later chapter does not enter the present model.*
+*Table 6.2. The parameters that this chapter adds or changes; every other parameter keeps its value from the previous chapters.*
 
 ## 6.2 Two dark resonances
 

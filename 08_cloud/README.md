@@ -4,9 +4,9 @@ Up to chapter 7 every atom sits on the fiber axis. A thermal cloud fills the cor
 
 ![The D1 manifold with the paths through F′ = 1 at the optimum](images/fig1_scheme.png)
 
-*Figure 8.1. The optimum of Table 8.1. (a) Both Λ systems of the probe and the control are coherent through both excited hyperfine levels: the clock pair through |2′,0⟩ and |1′,0⟩ (vermilion), and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple), each with the dark state of its two shaded ground sublevels. The settings of the modulators stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum, averaged over the atoms of the cloud; an excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it, evaluated with the couplings on the fiber axis. (b–e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right: the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement; the distances of the virtual levels from the sublevels are the detunings of the table, and a tag at the edge of a panel names a virtual level beyond it.*
+*Figure 8.1. The optimum of Table 8.1. (a) Both Λ systems of the probe and the control are coherent through both excited hyperfine levels: the clock pair through |2′,0⟩ and |1′,0⟩ (vermilion), and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple), each with the dark state of its two shaded ground sublevels. The settings of the modulators stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum, averaged over the atoms of the cloud; an excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it, evaluated with the couplings on the fiber axis. (b–e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right: the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement; the distances of the virtual levels from the sublevels are the detunings of the table, and a label at the edge of a panel names a virtual level that lies beyond the panel.*
 
-**Result.** Averaged over the frozen cloud, the axial motion cools from ⟨n⟩ = <!--v:nstart-->2.576<!--/v--> to <!--v:n10-->1.29 × 10⁻¹<!--/v--> in 10 ms, <!--v:factor-->25<!--/v--> times the value of chapter 7 on the axis, and the axial ground level then holds a fraction <!--v:P0-->0.9116<!--/v--> of the atoms. The optimum of chapter 7 gives <!--v:n10_previous_config-->1.19 × 10⁰<!--/v--> for the cloud, and re-optimizing gains a factor of <!--v:gain-->9.2<!--/v-->. The optimum lies at B = <!--v:B-->+0.059<!--/v--> G, against <!--v:B_prev-->+0.059<!--/v--> G in chapter 7. At the optimum the backward beam is shifted by f_A = <!--v:aom-->−975.0<!--/v--> MHz and carries R = <!--v:R-->0.5<!--/v--> of the forward power; the modulator runs at f_EOM = <!--v:eom-->7809.7<!--/v--> MHz with the index β = <!--v:beta-->1.097<!--/v-->.
+**Result.** Averaged over the frozen cloud, the axial motion cools from ⟨n⟩ = <!--v:nstart-->2.576<!--/v--> to <!--v:n10-->1.29 × 10⁻¹<!--/v--> in 10 ms, <!--v:factor-->25<!--/v--> times the value of chapter 7 on the axis, and the axial ground level then holds <!--v:P0-->91 percent<!--/v--> of the atoms. The optimum of chapter 7 gives <!--v:n10_previous_config-->1.19 × 10⁰<!--/v--> for the cloud, and re-optimizing gains a factor of <!--v:gain-->9.2<!--/v-->. The optimum lies at B = <!--v:B-->+0.059<!--/v--> G, against <!--v:B_prev-->+0.059<!--/v--> G in chapter 7. At the optimum the backward beam is shifted by f_A = <!--v:aom-->−975.0<!--/v--> MHz and carries R = <!--v:R-->0.5<!--/v--> of the forward power; the modulator runs at f_EOM = <!--v:eom-->7809.7<!--/v--> MHz with the index β = <!--v:beta-->1.097<!--/v-->.
 
 <!-- begin optimum -->
 | setting | value |
@@ -16,7 +16,7 @@ Up to chapter 7 every atom sits on the fiber axis. A thermal cloud fills the cor
 | two-photon detuning of the tones δ/2π, and between the light-shifted clock states δ_eff/2π | +12.2 kHz, +26.8 kHz |
 | control: Ω_c/2π | 8.91 MHz |
 | probe: Ω_p/2π | 2.370 MHz |
-| probe ratio r = Ω_p/Ω_c, placement p | 0.2661, 2.0500 |
+| probe ratio r = Ω_p/Ω_c; placement p = (Ω_c² + Ω_p²)/[4ω_z(Δ + ω_z)], 1 on the cooling condition of the three-level atom | 0.2661; 2.0500 |
 | magnetic field along the fiber axis B | +0.059 G |
 | acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −975.0 MHz, 487.5 MHz, −1, held |
 | back-reflection R, a setting of at most 0.5 | 0.5000, at this bound, held |
@@ -35,38 +35,14 @@ Up to chapter 7 every atom sits on the fiber axis. A thermal cloud fills the cor
 <!-- begin parameters -->
 | quantity | value | in this chapter |
 |---|---|---|
-| trap wavelength | 1064 nm | the lattice depth, the axial frequency and the Lamb–Dicke parameter |
-| trap beams | two counter-propagating beams of 500 mW each, with the same linear polarization | a standing wave with an antinode intensity of four times the peak intensity of one beam |
-| trap beams, stronger | two counter-propagating beams of 1 W each, with the same linear polarization | enters in chapter 16 |
-| trap mode | LP01, 1/e² intensity radius 19 µm | the intensity on the fiber axis |
-| lattice depth U/h on the axis | 11.19 MHz (536.9 µK) | derived |
-| axial trap frequency ω_z/2π | 301.24 kHz | derived from the curvature of the site at its bottom |
-| Lamb–Dicke parameter η of one 795 nm photon | 0.110 | derived |
-| axial motion, lattice site | bound states of the site U sin²(k_t z) of the standing wave | 46 levels kept; a recoil above them is loss |
-| axial motion, lattice site, truncated | the lowest 20 bound states of the site where the atom is, or all of them where the site holds fewer | enters in chapter 9 |
-| cooling transition | D1 line, 794.98 nm, Γ/2π = 5.75 MHz | the Λ system \|1,−1⟩, \|2,+1⟩, \|2′,0⟩ |
-| control and probe | control σ⁻ along +z on \|2,+1⟩ → \|2′,0⟩; probe σ⁺ along −z on \|1,−1⟩ → \|2′,0⟩ | the two fields of the Λ system; their detunings and powers are the four settings |
-| 795 nm mode | LP01 with the 1/e² intensity radius of the 1064 nm mode, 19 µm, as an assumption | the Rabi frequency per unit power |
-| 795 nm mode, revised | LP01 of the fiber whose 1064 nm mode has a 1/e² intensity radius of 19 µm | enters in chapter 13 |
-| start: internal state, radial/axial temperature, in the lattice site | all atoms in \|1,−1⟩, every other sublevel empty; default 200/30 µK (⟨n⟩ = 1.680); colder 100/15 µK (⟨n⟩ = 0.632); hotter 400/60 µK (⟨n⟩ = 3.969) | the internal state is that of a complete optical pumping, which chapter 12 adds to the model; the axial temperature sets the thermal distribution over the bound levels of the site; the radial temperature acts from chapter 8 |
-| cooling time | 10 ms | the figure of merit ⟨n⟩ after this time |
-| excited hyperfine interval | 816.66 MHz | the sixteen sublevels of the D1 line |
-| repumping tones | F = 1 repumper σ⁻ along +z; F = 2 repumper σ⁺ along −z | return the atom to the clock pair; their detunings and powers are settings |
-| optical setup | one laser; a fiber electro-optic modulator, up to 10 GHz; an acousto-optic modulator passed twice by the backward beam; a quarter-wave plate before the retro-reflecting mirror | the frequencies, powers and polarizations of the four tones |
-| settings of the setup | modulation frequency f_EOM and index β, acousto-optic shift f_A of either sign, back-reflection R ≤ 0.5 | optimized with the detuning and the forward power |
-| magnetic field, optimized | along the fiber axis | a setting of the search, which shifts the second dark resonance against the first |
-| trap polarization | linear, transverse to the axis | no vector light shift; the Stark shift is diagonalized with the hyperfine and Zeeman terms |
 | position of the atoms, distributed | Maxwell–Boltzmann in the radial and axial potential at the temperatures of the start | the light shifts and Rabi frequencies vary across the cloud |
-| radial motion | classical orbits of the bound atoms, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 9 |
-| radial motion, followed | classical orbits of the bound atoms, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 10 |
-| spontaneous emission | quantum jumps, each with the axial recoil and the transverse recoil of the emitted photon | enters in chapter 10 |
 <!-- end parameters -->
 
-*Table 8.2. The parameters of the apparatus and of the study. A row marked with a later chapter does not enter the present model.*
+*Table 8.2. The parameters that this chapter adds or changes; every other parameter keeps its value from the previous chapters.*
 
 ## 8.2 Cloud model
 
-The atoms are distributed in r as in thermal equilibrium in the radial potential of the lattice, Eq. (1) of [`core/cloud.py`](../core/cloud.py), and the average is a Gauss–Legendre quadrature over six radii. The cloud is cut where the local depth falls to a tenth of its value on the axis, since a site that shallow holds only a few axial levels; the atoms beyond the cut are reported and left out of the average. The radial motion is frozen here, and chapter 9 adds it.
+The atoms are distributed in r as in thermal equilibrium in the radial potential of the lattice, Eq. (1) of [`core/cloud.py`](../core/cloud.py), and the average is a Gauss–Legendre quadrature over six radii. The cloud is cut where the local depth falls to a tenth of its value on the axis, since a site that shallow holds only a few axial levels; the atoms beyond the cut count as lost, and ⟨n⟩ is the mean over the atoms within it. The radial motion is frozen here, and chapter 9 adds it.
 
 ## 8.3 Clock-state light shifts and scattering
 
@@ -144,7 +120,7 @@ An atom off the axis sees a shallower site, with a lower axial frequency and a l
 
 ## 8.8 Discussion
 
-Freezing the atoms across the core exposes how strongly the cooling depends on the local intensity: the narrow resonance is set for the axial frequency on the axis, and moves away from the red sideband as the lattice and the cooling beams weaken off the axis. Re-optimizing for the cloud gains a factor of <!--v:gain-->9.2<!--/v-->. The optimum places the narrow resonance of an atom on the axis <!--v:eps-->284<!--/v--> kHz above its red sideband: the light shift falls in proportion to the local intensity and the axial frequency only as its square root, so that the resonance meets the red sideband of the atoms away from the axis, where most of the cloud lies. An atom on the axis then reaches ⟨n⟩ = <!--v:n_axis-->1.60 × 10⁻¹<!--/v--> after 10 ms, against <!--v:n10_prev-->5.17 × 10⁻³<!--/v--> at the optimum of chapter 7. The search also moves the probe ratio from <!--v:ratio_prev-->0.0689<!--/v--> to <!--v:ratio-->0.2661<!--/v--> and the detuning from <!--v:Delta_prev-->45.4<!--/v--> MHz to <!--v:Delta-->34.1<!--/v--> MHz. The frozen cloud is the pessimistic limit, since each atom stays where it is. Chapter 9 adds the radial motion, which carries every atom across the core during the cooling.
+Freezing the atoms across the core exposes how strongly the cooling depends on the local intensity: the narrow resonance is set for the axial frequency on the axis, and moves away from the red sideband as the lattice and the cooling beams weaken off the axis. Re-optimizing for the cloud gains a factor of <!--v:gain-->9.2<!--/v-->. The optimum places the narrow resonance of an atom on the axis <!--v:eps-->284<!--/v--> kHz above its red sideband: the light shift falls in proportion to the local intensity and the axial frequency only as its square root, so that the resonance meets the red sideband of the atoms away from the axis, where most of the cloud lies. An atom on the axis then reaches ⟨n⟩ = <!--v:n_axis-->1.60 × 10⁻¹<!--/v--> after 10 ms, against <!--v:n10_prev-->5.17 × 10⁻³<!--/v--> at the optimum of chapter 7. The search also moves the probe ratio from <!--v:ratio_prev-->0.0689<!--/v--> to <!--v:ratio-->0.2661<!--/v--> and the detuning from <!--v:Delta_prev-->45.4<!--/v--> MHz to <!--v:Delta-->34.1<!--/v--> MHz. The highest bound levels of the shallow outer sites lie near the barrier of the site, where the model has neither tunneling to the neighboring sites nor the continuum above the barrier; removing the four highest bound levels of every site changes ⟨n⟩ after 10 ms by <!--v:change_below-->6.8<!--/v--> percent ([validation](VALIDATION.md)), which measures how much the result depends on these levels. The frozen cloud is the pessimistic limit, since each atom stays where it is. Chapter 9 adds the radial motion, which carries every atom across the core during the cooling.
 
 The derivations are given in the [appendix](APPENDIX.md), and each number is verified in the [validation](VALIDATION.md).
 

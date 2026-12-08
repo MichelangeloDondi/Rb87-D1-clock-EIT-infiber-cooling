@@ -67,17 +67,25 @@ PARAMETERS = [
     Parameter("start: internal state, radial/axial temperature", "all atoms in \\|1,−1⟩, every other sublevel empty; %s" % "; ".join(
         "%s %g/%g µK (⟨n⟩ = %s)" % (k, STARTS[k][0], STARTS[k][1], _fmt(trap.thermal_occupation(STARTS[k][1]), 3))
         for k in ("default", "colder", "hotter")),
-        "the internal state is that of a complete optical pumping, which chapter 12 adds to the model; the axial temperature sets the "
+        "the internal state is that of a complete optical pumping, which the model assumes; the axial temperature sets the "
         "thermal distribution over the harmonic levels; the radial temperature acts from chapter 8", 1, 1),
     Parameter("start: internal state, radial/axial temperature, in the lattice site", "all atoms in \\|1,−1⟩, every other sublevel empty; %s" % "; ".join(
         "%s %g/%g µK (⟨n⟩ = %s)" % (k, STARTS[k][0], STARTS[k][1], _fmt(_lattice_occupation(STARTS[k][1]), 3))
         for k in ("default", "colder", "hotter")),
-        "the internal state is that of a complete optical pumping, which chapter 12 adds to the model; the axial temperature sets the "
+        "the internal state is that of a complete optical pumping, which the model assumes; the axial temperature sets the "
         "thermal distribution over the bound levels of the site; the radial temperature acts from chapter 8", 2),
     Parameter("cooling time", "%g ms" % COOLING_TIME_MS, "the figure of merit ⟨n⟩ after this time", 1),
     Parameter("excited hyperfine interval", "%s MHz" % _fmt(k.EXCITED_HFS_MHZ, 2), "the sixteen sublevels of the D1 line", 3),
     Parameter("repumping tones", "F = 1 repumper σ⁻ along +z; F = 2 repumper σ⁺ along −z", "return the atom to the clock pair; their "
               "detunings and powers are settings", 3),
+    Parameter("coherent Λ systems", "the clock pair through \\|2′,0⟩", "one block of the master equation; every other coupling enters "
+              "through its light shift and its scattering rate", 3, 5),
+    Parameter("coherent Λ systems, two", "the clock pair through \\|2′,0⟩, and \\|1,0⟩ with \\|2,+2⟩ through \\|2′,+1⟩",
+              "two blocks of the master equation, each with its dark state", 6),
+    Parameter("paths through F′ = 1", "eliminated: the scattering of each ground sublevel through F′ = 1 added separately",
+              "no interference between the paths through F′ = 1 and F′ = 2", 3, 6),
+    Parameter("paths through F′ = 1, coherent", "each Λ system also through \\|1′,0⟩ or \\|1′,+1⟩",
+              "each block holds both excited sublevels, and the two paths interfere", 7),
     Parameter("optical setup", "one laser; a fiber electro-optic modulator, up to %g GHz; an acousto-optic modulator passed twice by the "
               "backward beam; a quarter-wave plate before the retro-reflecting mirror" % EOM_MAX_GHZ,
               "the frequencies, powers and polarizations of the four tones", 4),
@@ -101,15 +109,12 @@ PARAMETERS = [
 ]
 
 
-def table(chapter):
-    """the markdown table of the parameters for the given chapter: each with its value and how it enters, or the chapter it enters in"""
+def table(chapter, first=1):
+    """the markdown table of the parameters for the given chapter: in the first chapter of the model, every parameter it uses with its
+    value and how it enters; in each later chapter, only the parameters that the chapter adds or changes"""
     rows = ["| quantity | value | in this chapter |", "|---|---|---|"]
     for p in PARAMETERS:
-        if p.since <= chapter <= p.until:
-            role = p.enters
-        elif chapter < p.since:
-            role = "enters in chapter %d" % p.since
-        else:
-            continue
-        rows.append("| %s | %s | %s |" % (p.quantity, p.value.replace("{levels}", str(_levels())), role))
+        if (p.since <= chapter <= p.until) if chapter == first else p.since == chapter:
+            rows.append("| %s | %s | %s |" % (p.quantity, p.value.replace("{levels}", str(_levels())), p.enters))
+    assert len(rows) > 2, "chapter %d adds no parameter" % chapter
     return "\n".join(rows)

@@ -292,12 +292,12 @@ def field_figure(field, clock_field_G, images, sources, name):
     f = f[np.isfinite(f[:, 1])]
     ax2.plot(1e3 * (f[:, 0] - B0), f[:, 1], color=ME, lw=1.0, marker="o", ms=1.2)
     ax2.plot([0.0], [n0], **star)
-    ax2.set(yscale="log", xlabel="B − B_opt (mG)", ylabel="⟨n⟩ after 10 ms", xlim=(1e3 * (f[0, 0] - B0), 1e3 * (f[-1, 0] - B0)))
+    ax2.set(yscale="log", xlabel=r"$B - B_\mathrm{opt}$ (mG)", ylabel="⟨n⟩ after 10 ms", xlim=(1e3 * (f[0, 0] - B0), 1e3 * (f[-1, 0] - B0)))
     style.panel(ax2, "b")
     t = np.array([[r["B_t_mG"], r["n_10ms"]] for r in field["transverse"]])
     ax3.plot(t[1:, 0], t[1:, 1], color=ME, lw=1.0, marker="o", ms=2.0)
     ax3.axhline(t[0, 1], color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5)), zorder=0)
-    ax3.set(xscale="log", yscale="log", xlabel="transverse field B_t (mG)", ylabel="⟨n⟩ after 10 ms", xlim=(t[1, 0], t[-1, 0]))
+    ax3.set(xscale="log", yscale="log", xlabel=r"transverse field $B_\mathrm{t}$ (mG)", ylabel="⟨n⟩ after 10 ms", xlim=(t[1, 0], t[-1, 0]))
     style.panel(ax3, "c")
     styles = {"optimum": "-", "other": style.DASHED}
     for point, d in field["noise"].items():
@@ -543,8 +543,10 @@ def trajectories_figure(tr, images, sources, name="fig6_trajectories"):
     ax.set(xscale="log", yscale="log", xlabel="time (ms)", ylabel="⟨n⟩", xlim=(t[0], t[-1]))
     ax = axs[1]
     h = np.array(tr["photon_histogram"])
-    ax.bar(np.arange(len(h)), h, width=1.0, color=TRAJ, alpha=0.8, lw=0)
-    ax.set(xlabel="spontaneous photons in 10 ms", ylabel="fraction of the atoms", xlim=(-0.5, len(h) - 0.5))
+    w = 5                                                         # bins of five photons
+    hb = np.add.reduceat(h, np.arange(0, len(h), w))
+    ax.bar(w * np.arange(len(hb)) + 0.5 * (w - 1), hb, width=w, color=TRAJ, alpha=0.8, lw=0)
+    ax.set(xlabel="spontaneous photons in 10 ms", ylabel="fraction of the atoms per %d photons" % w, xlim=(-0.5, len(h) - 0.5))
     ax = axs[2]
     _band(ax, t, tr["radial_gain_uK"], tr["radial_gain_sem_uK"], TRAJ)
     ax.plot(t, tr["recoil_sum_uK"], color=style.INK, lw=0.9, ls=style.DASHED)
@@ -611,6 +613,7 @@ def map_figure(m, opt, images, sources, name="fig3_map"):
             axis.set_minor_formatter(NullFormatter())
         if not single:
             style.panel(ax, letter, y=1.04)               # above a tick label at the top of the axis
+            ax.set_title("after 10 ms" if key == "n_10ms" else "stationary", fontsize=8)
     cax = fig.add_axes([0.83 if single else 0.9, 0.17, 0.035 if single else 0.018, 0.73], label="<colorbar>")
     fig.colorbar(mesh, cax=cax).set_label("⟨n⟩")
     save(fig, images, name, sources)
@@ -697,6 +700,11 @@ def dynamics_figure(optima, images, sources, name="fig5_dynamics"):
         handles.append(Line2D([], [], color=ME, lw=1.2, ls=START_STYLE[start]))
         labels.append("%g/%g µK" % (o["start"]["T_radial_uK"], o["start"]["T_axial_uK"]))
     ax.set(yscale="log", xlim=(0, 10), xlabel="time (ms)", ylabel="⟨n⟩")
+    lo, hi = ax.get_ylim()
+    if np.log10(hi / lo) < 2:                                     # within two decades, ticks at 1, 2 and 5 times a power of ten
+        ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: "%g" % v))
+        ax.yaxis.set_minor_formatter(NullFormatter())
     fig.legend(handles, labels, loc="upper left", ncol=len(labels), bbox_to_anchor=(0.04, 1.0), handlelength=1.8, columnspacing=0.9)
     ax = axs[1]
     o = optima["default"]
@@ -752,14 +760,14 @@ def setup_figure(root):
     ax2.xaxis.set_visible(False)
     ax2.yaxis.set_visible(False)
     ax2.set(xlim=(0, 10), ylim=(0, 6))
-    boxes = [(0.2, "laser\n795 nm"), (2.2, "fiber EOM\nf$_{EOM}$, β"), (4.4, "hollow-core\nfiber, atoms"), (6.6, "AOM, twice\nf$_A$ in all"),
-             (8.6, "λ/4 and\nmirror")]
-    for x0, label in boxes:
-        ax2.add_patch(FancyBboxPatch((x0, 2.4), 1.3, 1.2, boxstyle="round,pad=0.05", fc="white", ec=style.INK, lw=0.8))
-        ax2.text(x0 + 0.65, 3.0, label, fontsize=style.TEXT_MIN_PT, ha="center", va="center")
-    for x0, x1 in ((1.55, 2.15), (3.55, 4.35), (5.75, 6.55), (7.95, 8.55)):
+    boxes = [(0.2, 1.3, "laser\n795 nm"), (2.2, 1.3, "fiber EOM\nf$_{EOM}$, β"), (4.2, 1.7, "hollow-core\nfiber, atoms"),
+             (6.6, 1.3, "AOM, twice\nf$_A$ in all"), (8.6, 1.3, "λ/4 and\nmirror")]
+    for x0, wd, label in boxes:
+        ax2.add_patch(FancyBboxPatch((x0, 2.4), wd, 1.2, boxstyle="round,pad=0.05", fc="white", ec=style.INK, lw=0.8))
+        ax2.text(x0 + wd / 2, 3.0, label, fontsize=style.TEXT_MIN_PT, ha="center", va="center")
+    for x0, x1 in ((1.55, 2.15), (3.55, 4.15), (5.95, 6.55), (7.95, 8.55)):
         ax2.add_patch(FancyArrowPatch((x0, 3.3), (x1, 3.3), arrowstyle="-|>", mutation_scale=7, color=style.INK, lw=1.0))
-    for x0, x1 in ((8.55, 7.95), (6.55, 5.75)):
+    for x0, x1 in ((8.55, 7.95), (6.55, 5.95)):
         ax2.add_patch(FancyArrowPatch((x0, 2.7), (x1, 2.7), arrowstyle="-|>", mutation_scale=7, color=style.INK, lw=1.0,
                                       linestyle=style.DASHED))
     ax2.text(5.0, 4.4, "forward, +z, σ⁻: carrier = control,\nupper sideband = F = 1 repumper", fontsize=style.TEXT_MIN_PT, ha="center",
@@ -884,7 +892,7 @@ def headline_figure(root):
     if any(r[5] for r in rows):                                   # the chapters of a cloud, which a reader must not compare with the axis
         x0 = min(r[0] for r in rows if r[5]) - 0.5
         ax.axvspan(x0, x[-1] + 0.5, color=style.LIGHT, alpha=0.18, lw=0, zorder=0)
-        ax.text(x0 + 0.1, 0.03, "Part III:\nthe cloud", fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="bottom",
+        ax.text(x0 + 0.1, 0.03, "the cloud", fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="bottom",
                 transform=matplotlib.transforms.blended_transform_factory(ax.transData, ax.transAxes))
     ax.plot(x, n, color=light_blue, lw=1.0, zorder=2)
     for xi, a, b in zip(x, n, before):
@@ -897,7 +905,7 @@ def headline_figure(root):
     ax.plot(x, before, ls="none", marker="s", ms=5.0, mfc="white", mec=PREVIOUS, mew=0.9, zorder=4)
     ax.plot(x, n, ls="none", marker="o", ms=5.5, color=blue, zorder=5)
     ax.set_xticks(x)
-    ax.set_xticklabels(["%d\n%s" % (r[0], textwrap.fill(r[4], 13)) for r in rows], fontsize=style.TEXT_MIN_PT)
+    ax.set_xticklabels(["%d\n%s" % (r[0], textwrap.fill(r[4], 12)) for r in rows], fontsize=style.TEXT_MIN_PT)
     ax.set(yscale="log", ylabel="⟨n⟩ after 10 ms", xlabel="chapter", xlim=(x[0] - 0.5, x[-1] + 0.5))
     fig.legend([Line2D([], [], ls="none", marker="o", ms=5.5, color=blue),
                 Line2D([], [], ls="none", marker="s", ms=5.0, mfc="white", mec=PREVIOUS, mew=0.9),
@@ -1015,7 +1023,7 @@ def tracking_figure(root):
     fig.legend([Line2D([], [], ls="none", marker="o", ms=4, color=blue),
                 Line2D([], [], ls="none", marker="o", ms=4, mfc="white", mec=blue, mew=0.9),
                 Patch(color=style.LIGHT, alpha=0.18 * 2.5, lw=0), hc, hp, ht, he],
-               ["optimized in the chapter", "held in the chapter", "Part III, the cloud", "(b) control Ω$_c$", "(b) probe Ω$_p$",
+               ["optimized in the chapter", "held in the chapter", "the cloud", "(b) control Ω$_c$", "(b) probe Ω$_p$",
                 "(c) δ of the tones", r"(c) δ$_{\rm eff}$ of the clock states"], loc="upper center", ncol=4,
                bbox_to_anchor=(0.5, 1.0), handlelength=1.4, columnspacing=1.6)
     save(fig, os.path.join(root, "images"), "tracking", [r["path"] for r in rows])
