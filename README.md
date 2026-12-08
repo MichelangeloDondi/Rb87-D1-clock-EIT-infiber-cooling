@@ -12,6 +12,8 @@ This study designs electromagnetically induced transparency (EIT) cooling of ⁸
 * **The field** is optimal at <!--v:track_B_low-->52<!--/v--> to <!--v:track_B_high-->59<!--/v--> mG along the fiber, not at the 3.23 G clock field; a field noise of <!--v:noise_iso-->10<!--/v--> mG rms in every direction doubles ⟨n⟩.
 * **A thermal cloud** at 200 µK radially, as quantum trajectories on radial orbits ([chapter 10](10_trajectories/README.md)): ⟨n⟩ = <!--v:c10_n10-->(1.454 ± 0.029) × 10⁻²<!--/v--> for the <!--v:c10_survival-->58<!--/v--> percent of the atoms still trapped, <!--v:c10_clock-->85<!--/v--> percent in the clock pair.
 
+> **Correction.** The cloud numbers of chapters 8 to 10 and the field-noise factor on this page are being recomputed with corrected models; see the notes of [release 0.2.2](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases/tag/v0.2.2).
+
 **Status.** Atoms are trapped in the lattice; their transport into the core is under test. The first measurement, the axial trap frequency, tests the size of the guided mode, the strongest assumption.
 
 | chapter | refinement |
