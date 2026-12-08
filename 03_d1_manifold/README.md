@@ -4,7 +4,7 @@ Chapters 1 and 2 treat a closed Λ system. In the real atom, |2′,0⟩ decays t
 
 ![The D1 manifold with the four tones at the optimum](images/fig1_scheme.png)
 
-*Figure 3.1. The optimum of Table 3.1. (a) The control and the probe drive the clock Λ system through |2′,0⟩ (vermilion), whose dark state is the superposition of the shaded clock states, and every other transition allowed by their polarizations; the repumpers lie near the transitions to F′ = 1. The open circles mark the two-photon resonances of the probe and the control: on the clock Λ system through |2′,0⟩ and on the second Λ system through |2′,+1⟩, which this chapter treats incoherently. The colors anticipate chapter 4, in which the tones become the carriers and sidebands of one modulator. The table lists every transition with its Rabi frequency and detuning, those beyond the drawn range included. (b–e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted): the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones, whose distances from the sublevels are the detunings of the table; a tag at the edge of a panel names a virtual level beyond it.*
+*Figure 3.1. The optimum of Table 3.1. (a) The control and the probe drive the clock Λ system through |2′,0⟩ (vermilion), whose dark state is the superposition of the shaded clock states, and every other transition allowed by their polarizations; the repumpers lie near the transitions to F′ = 1. The open circles mark the two-photon resonances of the probe and the control: on the clock Λ system through |2′,0⟩ and on the second Λ system through |2′,+1⟩, which this chapter treats incoherently. Each tone has its own color, the same in every chapter, and the breaks of the frequency axis are visual cuts labeled with the intervals they remove. The gray figures next to the sublevels are their populations after 10 ms at the optimum; an excited sublevel outside the coherent Λ system holds the population that the adiabatically eliminated couplings drive into it. The table lists every transition with its dipole factor, Rabi frequency, detuning and saturation parameter s, those beyond the drawn range included. (b–e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right: the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement; the distances of the virtual levels from the sublevels are the detunings of the table, and a tag at the edge of a panel names a virtual level beyond it.*
 
 **Result.** With the four tones optimized, the axial motion cools from ⟨n⟩ = <!--v:nstart-->1.680<!--/v--> to <!--v:n10-->1.67 × 10⁻³<!--/v--> in 10 ms, <!--v:factor-->2.0<!--/v--> times the value of chapter 2, and the axial ground level then holds a fraction <!--v:P0-->0.9987<!--/v--> of the atoms. The optimum of chapter 2, completed by the starting repumpers of Appendix E, gives <!--v:n10_previous_config-->3.56 × 10⁻³<!--/v--> in this model. Most of the factor of <!--v:gain-->2.1<!--/v--> that re-optimizing gains comes from the repumpers: the settings of chapter 2 with the optimum repumpers already give <!--v:prev_reps-->2.02 × 10⁻³<!--/v-->. The main cost of the manifold is the off-resonant scattering of the dark state: the <!--v:dominant-->control<!--/v--> scatters photons from |1,−1⟩ at <!--v:rate_dominant-->4.1 × 10¹<!--/v--> s⁻¹, out of <!--v:rate_g1-->5.4 × 10¹<!--/v--> s⁻¹ in total, and these photons heat the motion. The interference through |1′,0⟩, which chapter 7 adds, would raise ⟨n⟩ after 10 ms by <!--v:f1_change-->+19<!--/v--> percent ([validation](VALIDATION.md)).
 
@@ -19,6 +19,7 @@ Chapters 1 and 2 treat a closed Λ system. In the real atom, |2′,0⟩ decays t
 | probe ratio r = Ω_p/Ω_c, placement p | 0.0527, 1.0645 |
 | F = 1 repumper: detuning from \|1,+1⟩ → \|1′,0⟩, Ω/2π, power | +0.00 MHz, 0.340 MHz, 0.72 nW |
 | F = 2 repumper: detuning from \|2,−1⟩ → \|1′,0⟩, Ω/2π, power | +10.00 MHz, 0.708 MHz, 1.05 nW |
+| magnetic field along the fiber axis B | none |
 | ⟨n⟩ after 10 ms | 1.67 × 10⁻³ |
 | population of the axial ground level after 10 ms | 0.9987 |
 | stationary ⟨n⟩ | 1.56 × 10⁻³ |
@@ -33,17 +34,18 @@ Chapters 1 and 2 treat a closed Λ system. In the real atom, |2′,0⟩ decays t
 |---|---|---|
 | trap wavelength | 1064 nm | the lattice depth, the axial frequency and the Lamb–Dicke parameter |
 | trap beams | two counter-propagating beams of 500 mW each, with the same linear polarization | a standing wave with an antinode intensity of four times the peak intensity of one beam |
-| trap beams, stronger | two counter-propagating beams of 1 W each, with the same linear polarization | enters in chapter 14 |
+| trap beams, stronger | two counter-propagating beams of 1 W each, with the same linear polarization | enters in chapter 16 |
 | trap mode | LP01, 1/e² intensity radius 19 µm | the intensity on the fiber axis |
 | lattice depth U/h on the axis | 11.19 MHz (536.9 µK) | derived |
 | axial trap frequency ω_z/2π | 301.24 kHz | derived from the curvature of the site at its bottom |
 | Lamb–Dicke parameter η of one 795 nm photon | 0.110 | derived |
 | axial motion, lattice site | bound states of the site U sin²(k_t z) of the standing wave | 46 levels kept; a recoil above them is loss |
+| axial motion, lattice site, truncated | the lowest 20 bound states of the site where the atom is, or all of them where the site holds fewer | enters in chapter 9 |
 | cooling transition | D1 line, 794.98 nm, Γ/2π = 5.75 MHz | the Λ system \|1,−1⟩, \|2,+1⟩, \|2′,0⟩ |
 | control and probe | control σ⁻ along +z on \|2,+1⟩ → \|2′,0⟩; probe σ⁺ along −z on \|1,−1⟩ → \|2′,0⟩ | the two fields of the Λ system; their detunings and powers are the four settings |
 | 795 nm mode | LP01 with the 1/e² intensity radius of the 1064 nm mode, 19 µm, as an assumption | the Rabi frequency per unit power |
-| 795 nm mode, revised | LP01 of the fiber whose 1064 nm mode has a 1/e² intensity radius of 19 µm | enters in chapter 11 |
-| start, radial/axial temperature, in the lattice site | \|1,−1⟩; default 200/30 µK (⟨n⟩ = 1.680); colder 100/15 µK (⟨n⟩ = 0.632); hotter 400/60 µK (⟨n⟩ = 3.969) | the axial temperature sets the thermal distribution over the bound levels of the site; the radial temperature acts from chapter 8 |
+| 795 nm mode, revised | LP01 of the fiber whose 1064 nm mode has a 1/e² intensity radius of 19 µm | enters in chapter 13 |
+| start: internal state, radial/axial temperature, in the lattice site | all atoms in \|1,−1⟩, every other sublevel empty; default 200/30 µK (⟨n⟩ = 1.680); colder 100/15 µK (⟨n⟩ = 0.632); hotter 400/60 µK (⟨n⟩ = 3.969) | the internal state is that of a complete optical pumping, which chapter 12 adds to the model; the axial temperature sets the thermal distribution over the bound levels of the site; the radial temperature acts from chapter 8 |
 | cooling time | 10 ms | the figure of merit ⟨n⟩ after this time |
 | excited hyperfine interval | 816.66 MHz | the sixteen sublevels of the D1 line |
 | repumping tones | F = 1 repumper σ⁻ along +z; F = 2 repumper σ⁺ along −z | return the atom to the clock pair; their detunings and powers are settings |
@@ -54,7 +56,8 @@ Chapters 1 and 2 treat a closed Λ system. In the real atom, |2′,0⟩ decays t
 | trap polarization | linear, transverse to the axis | enters in chapter 5 |
 | position of the atoms | on the fiber axis, at the bottom of a lattice site | all atoms share the same dynamics |
 | position of the atoms, distributed | Maxwell–Boltzmann in the radial and axial potential at the temperatures of the start | enters in chapter 8 |
-| radial motion | classical, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 9 |
+| radial motion | classical orbits of the bound atoms, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 9 |
+| radial motion, followed | classical orbits of the bound atoms, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 10 |
 | spontaneous emission | quantum jumps, each with the axial recoil and the transverse recoil of the emitted photon | enters in chapter 10 |
 <!-- end parameters -->
 

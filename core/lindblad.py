@@ -30,7 +30,17 @@ KRYLOV_CHECK = 6           # the result is compared with the one from KRYLOV_DIM
 EIGENBASIS_MAX_CONDITION = 1e6     # above this condition number of the eigenvectors of H_eff, the Schur basis is used
 BACKWARD_ERROR_MAX = 1e-13         # largest accepted normwise backward error |X - gamma L X - B| / (|B| + |1 - gamma L| |X|) of a solve,
                                    # with |1 - gamma L| estimated as 1 + 2 gamma max|eig(H_eff)|
-STATIONARY_RESIDUAL_MAX = 1e-11    # largest accepted |L rho - lambda rho| / (|L| |rho|) of a stationary state
+STATIONARY_RESIDUAL_MAX = 5e-11    # largest accepted |L rho - lambda rho| / (|L| |rho|) of a stationary state, which is then the exact one
+                                   # of a generator changed by this relative amount; with a weak probe the inverse iteration stops
+                                   # improving near 1e-11, the precision of its solves
+POLISH_MORE = 12                   # inverse iterations added, one at a time, to a stationary state whose residual is still above it
+SLOW_SHIFT_US = 1.0e6              # the shift of the last inverse iterations, for a stationary state still above it after POLISH_MORE: where the
+                                   # light is weak, at the edge of the beam with a weak probe, relaxations of a few per second separate from the
+                                   # stationary state only at a shift of their own time scale. The error of the state is then the residual
+                                   # times |L| over the gap to the next relaxation rate, a factor near 1e9 there, so these iterations continue
+                                   # to the precision of the solves
+SLOW_POLISH = 30                   # the most of these iterations, each of which divides the residual by about the ratio of the two slowest
+                                   # relaxation rates, near three at the edge of the beam
 
 
 class SolverError(RuntimeError):
@@ -84,10 +94,13 @@ class Generator:
         raise SolverError("GMRES did not converge: info %d, backward error %.1e" % (info, residual))
 
     # the two results -------------------------------------------------------------------------------------------------------------------
-    def stationary(self, start, gamma, m=KRYLOV_DIM, polish=3):
+    def stationary(self, start, gamma, m=KRYLOV_DIM, polish=3, space=None):
         """the (quasi-)stationary state of unit trace: the Ritz vector of the eigenvalue of L closest to zero, from the Krylov space of
-        (1 - gamma L)^(-1) built on start, polished by inverse iteration; gamma is a time of the order of the slowest relaxation"""
-        beta, V, Hm = self.krylov(start, gamma, m)
+        (1 - gamma L)^(-1) built on start (or space, that space as krylov() returns it), polished by polish inverse iterations, by up to
+        POLISH_MORE more while its residual is above STATIONARY_RESIDUAL_MAX, which a slow relaxation can require, and then, if it is still
+        above, by up to SLOW_POLISH at the shift SLOW_SHIFT_US until the residual stops halving, which a relaxation slower than 1 / gamma
+        requires; gamma is a time of the order of the slowest relaxation"""
+        beta, V, Hm = self.krylov(start, gamma, m) if space is None else space
         theta, Y = np.linalg.eig(Hm)
         i = int(np.argmax(np.abs(theta)))                         # theta = 1 / (1 - gamma lambda) is largest for lambda closest to zero
         x = sum(c * V[j] for j, c in enumerate(Y[:, i]))
@@ -95,13 +108,28 @@ class Generator:
         for _ in range(polish):
             x = self.resolvent(x, gamma)
             x = x / self.trace(x)
-        x = self.hermitize(x)
-        Lx = self.apply(x)
-        self.loss_rate = -float(np.real(np.vdot(x, Lx) / np.vdot(x, x)))       # zero without loss
-        self.stationary_residual = np.linalg.norm(Lx + self.loss_rate * x) / (self.scale() * np.linalg.norm(x))
-        if self.stationary_residual > STATIONARY_RESIDUAL_MAX:
-            raise SolverError("the stationary state did not converge: |L rho - lambda rho| / (|L| |rho|) = %.1e" % self.stationary_residual)
-        return x
+
+        def residual(x):
+            Lx = self.apply(x)
+            self.loss_rate = -float(np.real(np.vdot(x, Lx) / np.vdot(x, x)))       # zero without loss
+            self.stationary_residual = np.linalg.norm(Lx + self.loss_rate * x) / (self.scale() * np.linalg.norm(x))
+            return self.stationary_residual
+        for extra in range(POLISH_MORE + 1):
+            if extra:
+                x = self.resolvent(x, gamma)
+                x = x / self.trace(x)
+            x = self.hermitize(x)
+            if residual(x) <= STATIONARY_RESIDUAL_MAX:
+                return x
+        for _ in range(SLOW_POLISH):
+            last = self.stationary_residual
+            x = self.hermitize(self.resolvent(x, max(gamma, SLOW_SHIFT_US)))
+            x = x / self.trace(x)
+            if residual(x) > last / 2:
+                break
+        if self.stationary_residual <= STATIONARY_RESIDUAL_MAX:
+            return x
+        raise SolverError("the stationary state did not converge: |L rho - lambda rho| / (|L| |rho|) = %.1e" % self.stationary_residual)
 
     def krylov(self, rho0, gamma, m=KRYLOV_DIM):
         """the Arnoldi process on (1 - gamma L)^(-1) from rho0: returns (norm, basis, Hessenberg matrix)"""
@@ -338,7 +366,7 @@ class BlockLindblad(Generator):
     untruncated jumps, as for Lindblad."""
 
     def __init__(self, blocks, H, K, jumps, kernels, N):
-        self.inputs = (list(blocks), H, K, list(jumps), list(kernels), N)          # kept for averaged() of core.cloud
+        self.inputs = (list(blocks), H, K, list(jumps), list(kernels), N)          # kept for the trajectories of core.trajectories
         self.N, self.n = N, list(blocks)
         self.dims = [n * N for n in self.n]
         self.offsets = np.concatenate([[0], np.cumsum([d * d for d in self.dims])])

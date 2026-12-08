@@ -31,6 +31,21 @@ def signed(x, digits):
     return ("%+.*f" % (digits, x)).replace("-", "−")
 
 
+def pm(x, e, sign=False):
+    """x with its standard error e at two significant digits, with a common power of ten: (7.62 ± 0.20) × 10⁻², and the sign of x if asked"""
+    k = int(np.floor(np.log10(abs(x)))) if x != 0 else int(np.floor(np.log10(e)))
+    d = max(0, 1 - int(np.floor(np.log10(e / 10 ** k))))
+    m = ("%+.*f" if sign else "%.*f") % (d, x / 10 ** k)
+    body = "%s ± %.*f" % (m.replace("-", "−"), d, e / 10 ** k)
+    return "(%s) × 10%s" % (body, str(k).translate(SUPERSCRIPT)) if k else body
+
+
+def quantity(x, e, unit):
+    """x with its standard error e at two significant digits and its unit, without a power of ten: (2.31 ± 0.04) µK"""
+    d = max(0, 1 - int(np.floor(np.log10(e))))
+    return "(%s ± %.*f) %s" % (("%.*f" % (d, x)).replace("-", "−"), d, e, unit)
+
+
 def bound(x):
     """the smallest m × 10^e with a one-digit m that is not below x, as 2 × 10⁻⁵"""
     e = int(np.floor(np.log10(abs(x))))
@@ -48,7 +63,9 @@ def factor(x):
 
 
 def _fraction(x):
-    """a population: two decimals above 0.01, and in scientific notation below"""
+    """a population: two decimals above 0.01, in scientific notation below, and 0 when none"""
+    if x == 0:
+        return "0"
     return "%.2f" % x if x >= 0.01 else sci(x, 1)
 
 
@@ -62,10 +79,13 @@ def start_row(opt):
     return "| start: radial and axial temperature, ⟨n⟩ | %g µK, %g µK, %.3f |" % (st["T_radial_uK"], st["T_axial_uK"], st["nbar"])
 
 
-def optimum_table(opt):
+def optimum_table(opt, held=()):
     """the table of an optimum, the same in every chapter: the start, the settings and the results. The two-photon detuning is that of
-    the tones, and, with the D1 manifold, also that between the light-shifted clock states"""
+    the tones, and, with the D1 manifold, also that between the light-shifted clock states. held names the coordinates that the chapter
+    keeps at the values of the previous chapter (PROBLEM.frozen); their settings are marked as held"""
+    from . import parameters as par
     s = opt["settings"]
+    hold = lambda name: ", held" if name in held else ""
     rows = ["| setting | value |", "|---|---|", start_row(opt),
             "| detuning of the control Δ/2π | %.1f MHz |" % s["Delta_MHz"]]
     if "delta_eff_kHz" in s:
@@ -83,17 +103,38 @@ def optimum_table(opt):
                  % (signed(s["rep1_MHz"], 2), s["rep1_rabi_MHz"], 1e3 * s["P_rep1_uW"]),
                  "| F = 2 repumper: detuning from \\|2,−1⟩ → \\|1′,0⟩, Ω/2π, power | %s MHz, %.3f MHz, %.2f nW |"
                  % (signed(s["rep2_MHz"], 2), s["rep2_rabi_MHz"], 1e3 * s["P_rep2_uW"])]
+    B = s.get("B_G", opt.get("model", {}).get("B_G"))
+    if B is not None:                    # a setting from chapter 6 on; zero, or held at the clock field, before
+        rows.append("| magnetic field along the fiber axis B | %s |" % ("%s G" % signed(B, 3) if "B_G" in s else
+                                                                     "%s G, held at the clock field" % signed(B, 3) if B else "none"))
     if "aom_MHz" in s:
-        rows += ["| acousto-optic shift f_A, back-reflection R | %s MHz, %.4f |" % (signed(s["aom_MHz"], 1), s["R"]),
+        f_A = s["aom_MHz"]
+        rows += ["| acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \\|f_A\\|/2, diffraction order "
+                 "| %s MHz, %.1f MHz, %s%s |" % (signed(f_A, 1), abs(f_A) / 2, "−1" if f_A < 0 else "+1", hold("f_A (MHz)")),
+                 "| back-reflection R, a setting of at most %g | %.4f%s%s |" % (par.R_MAX, s["R"], ", at this bound"
+                                                                               if s["R"] >= par.R_MAX * (1 - 1e-6) else "", hold("log10 R")),
                  "| electro-optic modulator: f_EOM, index β | %.1f MHz, %.4f |" % (s["eom_MHz"], s["beta"]),
                  "| forward power at the atoms | %.3f µW |" % s["P_forward_uW"],
                  "| repumpers: detunings from \\|1,+1⟩ → \\|1′,0⟩ and \\|2,−1⟩ → \\|1′,0⟩ | %s MHz, %s MHz |"
                  % (signed(s["rep1_detuning_MHz"], 1), signed(s["rep2_detuning_MHz"], 1))]
-    rows += ["| ⟨n⟩ after %g ms | %s |" % (1e-3 * opt["times_us"][-1], sci(opt["n_10ms"]))]
+    if "n_10ms_sem" in opt:            # trajectories: the mean of the trajectories at 10 ms with its standard error, and at 20 ms
+        rows += ["| ⟨n⟩ after 10 ms | %s |" % pm(opt["n_10ms"], opt["n_10ms_sem"])]
+    else:
+        rows += ["| ⟨n⟩ after %g ms | %s |" % (1e-3 * opt["times_us"][-1], sci(opt["n_10ms"]))]
     if "P0_10ms" in opt:
-        rows.append("| population of the axial ground level after %g ms | %.4f |" % (1e-3 * opt["times_us"][-1], opt["P0_10ms"]))
-    rows += ["| stationary ⟨n⟩ | %s |" % sci(opt["n_ss"])]
+        rows.append("| population of the axial ground level after 10 ms | %.4f |" % opt["P0_10ms"])
+    if "n_ss" in opt:
+        rows += ["| stationary ⟨n⟩ | %s |" % sci(opt["n_ss"])]
+    if "n_20ms" in opt:
+        rows += ["| ⟨n⟩ after 20 ms, and its mean over %g to %g ms | %s, %s |" % (1e-3 * opt["late_us"][0], 1e-3 * opt["late_us"][1],
+                                                                              pm(opt["n_20ms"], opt["sem_20ms"]), pm(opt["n_late"], opt["sem_late"]))]
     return "\n".join(rows)
+
+
+def held_names(problem, opt):
+    """the names of the coordinates that the problem holds at the values of the previous chapter (PROBLEM.frozen)"""
+    names = opt.get("coordinates") or []
+    return {names[i] for i in getattr(problem, "frozen", ()) if i < len(names)}
 
 
 def starts_table(optima):
@@ -155,8 +196,16 @@ def validation_content(opt, v):
 
 def manifold_validation(opt, v):
     """the tables and numbers of the validation of every chapter on the D1 manifold: the truncation of the axial motion and the numerical
-    routes"""
+    routes; for the moving cloud of chapter 9 (core.orbits.VALIDATION), its numerical parameters"""
     rel = lambda a, b: abs(a / b - 1)
+    if "radii" in v:
+        from . import orbits
+        rows = ["| change | relative change of ⟨n⟩ after 10 ms | relative change of the stationary ⟨n⟩ |", "|---|---|---|"]
+        rows += ["| %s | %s | %s |" % (what, sci(rel(v[key]["n_10ms"], opt["n_10ms"]), 1), sci(rel(v[key]["n_ss"], opt["n_ss"]), 1))
+                 for key, what, _, _ in orbits.VALIDATION]
+        worst = max(rel(v[key][q], opt[q]) for key, _, _, _ in orbits.VALIDATION for q in ("n_10ms", "n_ss"))
+        return dict(routes="\n".join(rows)), dict(levels="%d" % orbits.LEVELS, krylov_curves=sci(v["krylov_curves"], 1),
+                                                   lost=sci(opt["lost_10ms"], 1), worst="%.1f" % (100 * worst))
     levels = sorted(int(key[2:]) for key in v if key.startswith("N="))
     kept = opt["N"]
     rows = ["| N | ⟨n⟩ after 10 ms |", "|---|---|"] + ["| %d | %s |" % (N, sci(v["N=%d" % N], 4)) for N in levels]
@@ -212,6 +261,7 @@ def sync_all(directory, content):
     root = os.path.dirname(os.path.abspath(directory))
     sync(os.path.join(root, "README.md"), *headline_content(root))
     figures.headline_figure(root)
+    figures.tracking_figure(root)
     figures.setup_figure(root)
     figures.concept_figure(root)
 
@@ -231,34 +281,66 @@ def headline_content(root):
         with open(os.path.join(root, chapter, "README.md"), encoding="utf-8") as f:
             number, title = f.readline().lstrip("# ").strip().split(". ", 1)
         before = sci(np.exp(first_start(o)[1])) if "path" in o["refinement"] else "—"
+        n10 = sci(o["n_10ms"])
+        if "n_10ms_sem" in o:                             # the trajectories of chapter 10: means with their standard errors
+            n10 = pm(o["n_10ms"], o["n_10ms_sem"])
+            here = O.load(results, "previous.json")["with_recoil"]
+            before = pm(here["n_10ms"], here["sem_10ms"])
         P0 = o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0]
-        rows.append("| [%s. %s](%s/README.md) | %s | %s | %.4f | %.1f | %.4f |" % (number, title, chapter, before, sci(o["n_10ms"]), P0,
+        rows.append("| [%s. %s](%s/README.md) | %s | %s | %.4f | %.1f | %.4f |" % (number, title, chapter, before, n10, P0,
                                                                               o["settings"]["Delta_MHz"], o["settings"]["ratio"]))
-    tr_path = os.path.join(root, "10_trajectories", "results", "trajectories.json")
-    if os.path.exists(tr_path):                           # chapter 10 recomputes chapter 9 by trajectories, at its optimum
-        tr = O.load(os.path.dirname(tr_path), "trajectories.json")["starts"]["default"]
-        q = O.load(os.path.join(root, "09_radial_motion", "results"), "optimum.json")
-        with open(os.path.join(root, "10_trajectories", "README.md"), encoding="utf-8") as f:
-            number, title = f.readline().lstrip("# ").strip().split(". ", 1)
-        rows.append("| [%s. %s](10_trajectories/README.md) | — | %s ± %s, trajectories at the optimum of chapter 9 | — | %.1f | %.4f |"
-                    % (number, title, sci(tr["mean"][-1]), sci(tr["sem"][-1], 1), q["settings"]["Delta_MHz"], q["settings"]["ratio"]))
     blocks = {"headline": "\n".join(rows)}
     from . import figures
     latest = figures.latest_chapter(root, on_axis=True)
     values, blocks["approximations"] = _setup_content(root)
     c = O.load(os.path.join(root, latest, "results"), "optimum.json")
-    # the clouds of Part III, each with its own model, beside the atom on the axis: the frozen cloud (chapter 8) and the cloud with the
-    # radial motion (chapter 9), each with the fraction of its initial distribution beyond the cut, which its average leaves out
-    for key, folder, beyond in (("c8", "08_cloud", lambda r: O.load(r, "sites.json")["distributions"]["default"]["beyond"]),
-                                ("c9", "09_radial_motion", lambda r: O.load(r, "orbits.json")["beyond"]["default"])):
+    # the clouds of Part III, each with its own model, beside the atom on the axis: the frozen cloud (chapter 8), with the fraction of its
+    # initial distribution beyond the cut, and the cloud with the radial motion (chapter 9), with the fraction of the bound atoms whose
+    # orbits cross the cut and that of the thermal distribution above the depth of the trap, which their averages leave out
+    for key, folder, beyond in (("c8", "08_cloud", lambda r: dict(beyond=O.load(r, "sites.json")["distributions"]["default"]["beyond"])),
+                                ("c9", "09_radial_motion", lambda r: O.load(r, "orbits.json")["starts"]["default"]["left_out"])):
         r = os.path.join(root, folder, "results")
         if os.path.exists(os.path.join(r, "optimum.json")):
             q = O.load(r, "optimum.json")
-            values.update({key + "_nstart": "%.2f" % q["nbar_start"], key + "_n10": sci(q["n_10ms"]), key + "_P0": "%.4f" % q["P0_10ms"],
-                           key + "_beyond": "%.1f" % (100 * beyond(r))})
+            values.update({key + "_nstart": "%.2f" % q["nbar_start"], key + "_n10": sci(q["n_10ms"]), key + "_P0": "%.4f" % q["P0_10ms"]})
+            values.update({key + "_" + k: "%.1f" % (100 * v) for k, v in beyond(r).items()})
+    r = os.path.join(root, "10_trajectories", "results")
+    if os.path.exists(os.path.join(r, "optimum.json")):
+        q = O.load(r, "optimum.json")
+        values.update(c10_n10=pm(q["n_10ms"], q["n_10ms_sem"]), c10_P0="%.4f" % q["P0_10ms"])
+        # the quasi-static description of chapter 9 at its optimum, against the trajectories with the radial recoil at the same settings
+        full, q9 = O.load(r, "previous.json")["with_recoil"], O.load(os.path.join(root, "09_radial_motion", "results"), "optimum.json")
+        excess = 100 * (q9["n_10ms"] / full["n_10ms"] - 1)
+        values.update(c10_qs="%s ⟨n⟩ after 10 ms by %.0f percent" % ("overestimates" if excess > 0 else "underestimates", abs(excess)),
+                      c10_where="its own optimum" + ("" if any(it["moved"] for it in q["search"]["iterations"]) else ", which is that of chapter 9"))
+    values.update(tracking_values(root))
     values.update(concept_chapter=str(int(latest[:2])), concept_nstart="%.2f" % c["nbar_start"], concept_n10=sci(c["n_10ms"]),
                   concept_nss=sci(c["n_ss"]), concept_T="%g" % c["start"]["T_axial_uK"], concept_P0="%.4f" % c["P0_10ms"])
     return blocks, values
+
+
+def chapter_ranges(chapters):
+    """a sorted list of chapters as prose: 4 to 7, or 4, 5 and 9, or 4 to 6 and 8"""
+    runs = []
+    for c in sorted(chapters):
+        if runs and c == runs[-1][1] + 1:
+            runs[-1][1] = c
+        else:
+            runs.append([c, c])
+    parts = [p for a, b in runs for p in (["%d to %d" % (a, b)] if b > a + 1 else ["%d" % c for c in range(a, b + 1)])]
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def tracking_values(root):
+    """the numbers of the README of the repository on the settings from chapter to chapter (core.figures.tracking_figure): the range of
+    the optimal field where it is a setting, and the chapters that optimize the back-reflection, all of which take it at its bound"""
+    from . import figures, parameters as par
+    rows = figures.tracking_rows(root)
+    B = [1e3 * r["B"] for r in rows if r["B_free"]]
+    free = [r["chapter"] for r in rows if r["R_free"]]
+    at_bound = [r["chapter"] for r in rows if r["R_free"] and r["s"]["R"] >= par.R_MAX * (1 - 1e-6)]
+    assert at_bound == free, "the README states that every chapter that optimizes R takes it at its bound: %s against %s" % (at_bound, free)
+    return dict(track_B_low="%.0f" % min(B), track_B_high="%.0f" % max(B), track_R=chapter_ranges(free), R_max="%g" % par.R_MAX)
 
 
 def _setup_content(root):
@@ -372,14 +454,15 @@ def chapter_content(problem, results, previous, chapter):
         readme.update({"at_default_" + st: sci(transfer[st]) for st in ("colder", "hotter") if st in transfer})
         readme.update({"gain_" + st: factor(transfer[st] / optima[st]["n_10ms"]) for st in ("colder", "hotter") if st in transfer and st in optima})
     from . import spectrum as SP
-    blocks = dict(parameters=par_table(chapter), optimum=optimum_table(o), starts=starts_table(optima),
+    blocks = dict(parameters=par_table(chapter), optimum=optimum_table(o, held_names(problem, o)), starts=starts_table(optima),
                   fano=fano_block(SP.of(problem, problem.settings(np.array(o["refinement"]["x"]))), chapter, 5, "fig5_fano",
                                   SP.d1(problem, problem.settings(np.array(o["refinement"]["x"])), block=1)
                                   if len(getattr(problem.model, "coherent", [])) > 1 else None))
     vblocks, vvalues = manifold_validation(o, v)
     vvalues.update(n10=readme["n10"])
-    if os.path.exists(os.path.join(results, O.filename("validation", "hotter"))):
-        vh, N = O.load(results, O.filename("validation", "hotter")), optima["hotter"]["N"]
+    vh = O.load(results, O.filename("validation", "hotter")) if os.path.exists(os.path.join(results, O.filename("validation", "hotter"))) else {}
+    if "N=%d" % optima.get("hotter", {}).get("N", 0) in vh:
+        N = optima["hotter"]["N"]
         vvalues["change_below_hotter"] = "%.1f" % (100 * abs(vh["N=%d" % (N - 4)] / vh["N=%d" % N] - 1))
     return blocks, readme, vblocks, vvalues
 
@@ -563,46 +646,247 @@ def sites_block(sites, opt, chapter, number, image):
     return "![Cooling across the fiber core](images/%s.png)\n\n%s\n\n%s" % (image, caption, text)
 
 
-def orbits_block(orbits, opt, chapter, number, image):
-    """the generated section on the radial motion of chapter 9: the figure of core.figures.orbits_figure, its caption and its numbers"""
-    rows = [q for q in orbits["orbits"] if q["start"] == "default"]
-    caption = ("*Figure %d.%d. ⟨n⟩ after 10 ms of the atoms of each radial energy, against the largest distance from the axis that they "
-               "reach, from each initial temperature at its own optimum.*" % (chapter, number))
-    text = ("The radial motion carries every atom across the core many times during the cooling: an atom of radial energy E fills the area "
-            "of the core that E reaches, and its cooling is that of the generator averaged over this area. At the default optimum, ⟨n⟩ after "
-            "10 ms is %s for the atoms that stay within %.1f µm of the axis and %s for those that reach %.1f µm. Averaged over the cloud it is "
-            "%s, against %s for the same atoms frozen at their thermal positions (chapter 8) at the same settings; the atoms whose radial "
-            "energy exceeds that of the cut, a fraction %.2f of the default cloud, are left out."
-            % (sci(rows[0]["n_10ms"]), rows[0]["r_max_um"], sci(rows[-1]["n_10ms"]), rows[-1]["r_max_um"], sci(opt["n_10ms"]),
-               sci(orbits["frozen"]["default"]), orbits["beyond"]["default"]))
-    return "![Cooling of the atoms of each radial energy](images/%s.png)\n\n%s\n\n%s" % (image, caption, text)
+def orbits_block(orbits, opt, chapter, number, image, start="default"):
+    """the generated section on the radial motion of chapter 9: the figure of core.figures.orbits_figure, its caption and the numbers it
+    shows, at the optimum of the start"""
+    d = orbits["starts"][start]
+    local = d["local"]
+    best = min(local, key=lambda q: q["n_s"])
+    e = d["examples"][-1]
+    caption = ("*Figure %d.%d. The radial motion at the optimum. (a) The stationary ⟨n⟩ n_s of an atom at rest at the distance r from the "
+               "axis, and its ⟨n⟩ after 10 ms from the start, up to the cut of the cloud. (b) ⟨n⟩ of the cloud against time, for the moving "
+               "atoms and for the same atoms at rest at their starting positions. (c) ⟨n⟩ of one atom against time on an orbit that reaches "
+               "%.1f µm from the axis and passes %.1f µm from it, with n_s of the site where the atom is. (d) ⟨n⟩ after 10 ms of the atoms "
+               "of each orbit, moving and at rest at their starting positions, against the largest distance of the orbit from the axis.*"
+               % (chapter, number, e["r_max_um"], min(e["r_um"])))
+    text = ("At the optimum an atom at rest cools best %.1f µm from the axis, to n_s = %s, against %s on the axis and %s at the cut, %.1f µm "
+            "from the axis, where it relaxes at %.2f ms⁻¹ instead of %.1f ms⁻¹ (a). A moving atom passes through these sites in turn: its "
+            "⟨n⟩ falls fastest while it crosses the region of best cooling and follows n_s of the site where it is with a delay set by the "
+            "cooling rate (c). Averaged over the cloud, ⟨n⟩ after 10 ms is %s for the moving atoms, against %s for the same atoms at rest "
+            "at their starting positions (b), and every orbit that reaches beyond the region of best cooling gains from the motion (d). "
+            "The cloud counts the bound atoms whose orbits stay inside the cut; it leaves out those whose orbits cross it, a fraction %.2f "
+            "of the bound atoms, and the atoms above the depth of the trap, a fraction %.2f of the thermal distribution at %g µK."
+            % (best["r_um"], sci(best["n_s"]), sci(local[0]["n_s"]), sci(local[-1]["n_s"]), local[-1]["r_um"], local[-1]["w_slow_per_ms"],
+               max(q["w_slow_per_ms"] for q in local), sci(d["n_10ms"]), sci(d["frozen_10ms"]), d["left_out"]["beyond"],
+               d["left_out"]["unbound"], _radial_temperature(start)))
+    return "![The radial motion at the optimum](images/%s.png)\n\n%s\n\n%s" % (image, caption, text)
 
 
-def trajectories_block(tr, chapter, number, image):
-    """the generated section on the trajectories of chapter 10: the figure of core.figures.trajectories_figure, its caption and its
-    numbers, with the estimated effect of the radial heating on <n> after 10 ms"""
-    import numpy as np
+def _radial_temperature(start):
     from . import parameters as par
-    d = tr["starts"]["default"]
-    count = sum(len(o["jumps"]) for o in d["orbits"])
-    jumps = np.concatenate([o["jumps"] for o in d["orbits"]])
-    gain = [np.mean(o["radial"]) * tr["recoil_uK"] for o in d["orbits"]]
-    E = np.array([o["E_uK"] for o in d["orbits"]])
-    n = np.array([o["master"][-1] for o in d["orbits"]])
-    slope = np.gradient(n, E)
-    effect = float(np.dot(d["weights"], slope * np.array(gain)))
-    caption = ("*Figure %d.%d. Trajectories from the default initial temperature at the default optimum of chapter %d. (a) ⟨n⟩ against time: "
-               "the mean of %d trajectories over the cloud, with its standard error (band), the master equation (dashed), and five single "
-               "trajectories of the innermost orbit. (b) The number of spontaneous photons of each trajectory in 10 ms. (c) The radial energy "
-               "that each trajectory gains in 10 ms from the transverse recoil.*" % (chapter, number, chapter - 1, count))
-    text = ("After 10 ms the trajectories give ⟨n⟩ = %s ± %s for the cloud, against %s from the master equation. An atom scatters %.1f "
-            "spontaneous photons in 10 ms on average, and the transverse recoil of these photons raises its radial energy by %.2f µK on "
-            "average, against a radial temperature of %g µK. With the slope of ⟨n⟩ after 10 ms against the radial energy taken from the "
-            "orbits of chapter %d, this heating changes ⟨n⟩ after 10 ms of the cloud by about %s, %.1f times the standard error of the "
-            "trajectories."
-            % (sci(d["mean"][-1]), sci(d["sem"][-1], 1), sci(d["master"][-1]), float(jumps.mean()), float(np.dot(d["weights"], gain)),
-               par.STARTS["default"][0], chapter - 1, ("+" if effect >= 0 else "−") + sci(abs(effect), 1), abs(effect) / d["sem"][-1]))
-    return "![Quantum trajectories](images/%s.png)\n\n%s\n\n%s" % (image, caption, text)
+    return par.STARTS[start][0]
+
+
+def trajectories_content(problem, results, previous, chapter):
+    """the generated tables and numbers of chapter 10 (core.trajectories): (README blocks, README values, VALIDATION blocks, VALIDATION
+    values). previous is the results folder of chapter 9"""
+    from . import constants as C, optimize as O, orbits as OB, parameters as par, spectrum as SP, trajectories as TR
+    o, tr, prev = O.load(results, "optimum.json"), O.load(results, "trajectories.json"), O.load(results, "previous.json")
+    fixed, v, qs = O.load(results, "fixed.json"), O.load(results, "validation.json"), O.load(previous, "optimum.json")
+    qs_orbits = O.load(previous, "orbits.json")["starts"]["default"]["orbits"]
+    s, sq = o["settings"], qs["settings"]
+    bare, full = prev["without_recoil"], prev["with_recoil"]
+    its = o["search"]["iterations"]
+    moved = sum(it["moved"] for it in its)
+    last = its[-1]
+    resolution = 100 * SIGNIFICANCE_OF(o) * float(np.median([p["difference_sem"] for p in last["points"]])) / last["n_10ms"]
+    k10 = TR.at_10ms(np.array(tr["times_us"]))
+    lost = o["lost_by_10ms"]
+    mp = O.load(results, "map.json")
+    ratios = np.array([p["n_10ms"] / p["n_10ms_qs"] for p in mp["points"] if np.isfinite(p["n_10ms_qs"])])
+    center = [p["n_10ms"] / p["n_10ms_qs"] for p in mp["points"]
+              if np.isclose(p["Delta_MHz"], s["Delta_MHz"]) and np.isclose(p["ratio"], s["ratio"])]
+    readme = dict(
+        n10=pm(o["n_10ms"], o["n_10ms_sem"]), count="%d" % tr["trajectories"], nstart="%.3f" % o["nbar_start"],
+        n10_qs=sci(qs["n_10ms"]), n10_without=pm(bare["n_10ms"], bare["sem_10ms"]), n10_with=pm(full["n_10ms"], full["sem_10ms"]),
+        qs_excess="%.0f" % (100 * (qs["n_10ms"] / full["n_10ms"] - 1)), recoil=pm(prev["recoil_difference"], prev["recoil_difference_sem"], True),
+        recoil_late=pm(prev["recoil_difference_late"], prev["recoil_difference_late_sem"], True),
+        previous_count="%d" % prev["trajectories"], search_count="%d" % TR.SEARCH_COUNT, iterations="%d" % len(its), moves="%d" % moved,
+        evaluations="%d" % o["refinement"]["evaluations"], resolution="%.0f" % resolution, significance="%g" % TR.SIGNIFICANCE,
+        Delta="%.1f" % s["Delta_MHz"], Delta_prev="%.1f" % sq["Delta_MHz"], ratio="%.4f" % s["ratio"], ratio_prev="%.4f" % sq["ratio"],
+        delta_eff=signed(s["delta_eff_kHz"], 1), delta_eff_prev=signed(sq["delta_eff_kHz"], 1), B=signed(s["B_G"], 3),
+        B_prev=signed(sq["B_G"], 3), photons="%.0f" % tr["photons"],
+        heating=quantity(tr["radial_gain_uK"][k10], tr["radial_gain_sem_uK"][k10], "µK"), T_radial="%g" % par.STARTS["default"][0],
+        P0="%.4f" % o["P0_10ms"], lost=_fraction(o["lost_10ms"]), lost_wall=_fraction(lost["wall"]), lost_spill=_fraction(lost["spill"]),
+        lost_recoil=_fraction(lost["recoil"]), n20=pm(o["n_20ms"], o["sem_20ms"]), n_late=pm(o["n_late"], o["sem_late"]),
+        late_change=pm(100 * o["late_minus_10ms"] / o["n_10ms"], 100 * o["late_minus_10ms_sem"] / o["n_10ms"], True),
+        lost_20ms=_fraction(o["lost_20ms"]), wall_20ms=_fraction(o["lost_by_20ms"]["wall"]),
+        late_from="%g" % (1e-3 * o["late_us"][0]), late_to="%g" % (1e-3 * o["late_us"][1]),
+        map_points="%d" % len(ratios), map_low="%.2f" % ratios.min(), map_high="%.2f" % ratios.max(),
+        map_center="%.2f" % center[0] if center else "", map_count="%d" % mp["count"],
+        spacing="%.2f" % (OB.cut_radius_um() / (TR.NODES - 1)), cut="%.1f" % OB.cut_radius_um(), wall="%.1f" % TR.wall_radius_um(),
+        step="%g" % TR.STEP_US, spread="%.0f" % (o["n_10ms_sem"] * np.sqrt(tr["trajectories"]) / o["n_10ms"]),
+        E_R="%.3f" % tr["recoil_uK"],
+        count_2pct=sci((o["n_10ms_sem"] * np.sqrt(tr["trajectories"]) / o["n_10ms"] / 0.02) ** 2, 0))
+    readme["search_outcome"] = search_outcome(o, sq, chapter)
+    readme["kept"] = "" if moved else ", which is also the optimum of this chapter,"
+    readme["recoil_z"] = "%.1f" % abs(prev["recoil_difference"] / prev["recoil_difference_sem"])
+    # the lowest point of the map, for the trajectories and for the quasi-static description
+    lowest = {key: min((p for p in mp["points"] if np.isfinite(p[key])), key=lambda p: p[key]) for key in ("n_10ms", "n_10ms_qs")}
+    here = lambda p: bool(np.isclose(p["Delta_MHz"], s["Delta_MHz"]) and np.isclose(p["ratio"], s["ratio"]))
+    where = lambda p: "Δ/2π = %.1f MHz and r = %.4f" % (p["Delta_MHz"], p["ratio"])
+    readme["map_lowest"] = (", where both are lowest" if here(lowest["n_10ms"]) and here(lowest["n_10ms_qs"]) else
+                            "; the trajectories are lowest at %s, the quasi-static description at %s"
+                            % (where(lowest["n_10ms"]), where(lowest["n_10ms_qs"])))
+    if moved:
+        readme["discussion_optimum"] = ("The search moves the optimum away from that of chapter %d (Sect. %d.4), so that the quasi-static "
+                                        "description misjudges both ⟨n⟩ and the settings that minimize it." % (chapter - 1, chapter))
+    else:
+        higher = all(p["difference"] > 0 for p in last["points"])
+        readme["discussion_optimum"] = (
+            "The quasi-static description misjudges ⟨n⟩, which the trajectories put at %s to %s times its value over the map, but, within "
+            "the resolution of the search, not the settings that minimize it: %s, and the trajectories of the map are lowest %s (Sect. %d.4)."
+            % (readme["map_low"], readme["map_high"],
+               "every neighbor of the optimum of chapter %d in the search raises ⟨n⟩ after 10 ms" % (chapter - 1) if higher else
+               "no neighbor of the optimum of chapter %d lowers ⟨n⟩ after 10 ms by more than the resolution of the search, %s percent"
+               % (chapter - 1, readme["resolution"]),
+               "at the same settings" if here(lowest["n_10ms"]) else "at " + where(lowest["n_10ms"]), chapter))
+    # the steps of the search in epsilon, delta_eff and the field; a step in the field moves the two-photon resonance of the second Lambda
+    # system, |1,0> - |2,+2>, by mu_B B / h against that of the clock pair, whose linear Zeeman shift is a thousand times smaller
+    assert problem.steps[2] == problem.steps[3]
+    readme.update(step_eps="%g" % problem.steps[2], step_B="%g" % problem.steps[6],
+                  step_B_kHz="%.0f" % (1e3 * C.MU_B_MHZ_PER_G * problem.steps[6]),
+                  step_B_width="%.2f" % (1e3 * C.MU_B_MHZ_PER_G * problem.steps[6] / sq["narrow_width_kHz"]))
+    q9 = O.load(previous, "map.json")                                      # the quasi-static map of chapter 9, one step around its center
+    grid = {(p["Delta_MHz"], p["ratio"]): p["n_10ms"] for p in q9["points"]}
+    D9, R9 = q9["detunings"], q9["ratios"]
+    i0, j0 = int(np.argmin(np.abs(np.log(np.array(D9) / sq["Delta_MHz"])))), int(np.argmin(np.abs(np.log(np.array(R9) / sq["ratio"]))))
+    rises = [100 * (grid[(D9[i], R9[j])] / grid[(D9[i0], R9[j0])] - 1) for i, j in ((i0 + 1, j0), (i0 - 1, j0), (i0, j0 + 1), (i0, j0 - 1))
+             if 0 <= i < len(D9) and 0 <= j < len(R9)]
+    rises = [x for x in rises if np.isfinite(x)]
+    readme.update(qs_step_low="%.0f" % min(rises), qs_step_high="%.0f" % max(rises))
+    blocks = dict(parameters=par_table(chapter), optimum=optimum_table(o, held_names(problem, o)),
+                  check=check_block(fixed, prev, qs, qs_orbits, chapter, 2, "fig2_check"),
+                  trajectories=trajectory_block(tr, o, chapter, 6, "fig6_trajectories"),
+                  fano=fano_block(SP.of(problem, problem.settings(np.array(o["refinement"]["x"]))), chapter, 5, "fig5_fano",
+                                  SP.d1(problem, problem.settings(np.array(o["refinement"]["x"])), block=1)))
+    # the validation: the atoms at rest against the master equation, and the numerical parameters
+    times = np.array(fixed["times_us"])
+    at = lambda q, key, t: q[key][int(np.argmin(np.abs(times - t)))]
+    rows = ["| atom at rest | ⟨n⟩ after 0.1 ms | after 1 ms | after 10 ms | fraction lost in 10 ms | largest deviation |",
+            "|---|---|---|---|---|---|"]
+    for a in fixed["atoms"]:
+        cells = ["%s / %s" % (pm(at(a, "mean", t), at(a, "sem", t)), sci(at(a, "master", t))) for t in (100.0, 1e3, 1e4)]
+        lost_a = 1 - a["kept"][-1]
+        cells.append("%s / %s" % (_fraction(lost_a), _fraction(1 - a["master_kept"][-1])))
+        cells.append("%.1f at %s ms" % (a["z_max"], "%.3g" % (1e-3 * a["z_max_us"])))
+        rows.append("| r = %.1f µm, p = %.3f | %s |" % (a["r_um"], a["p"], " | ".join(cells)))
+    vblocks = dict(fixed="\n".join(rows))
+    rows = ["| change | ⟨n⟩ after 10 ms | difference from the reference | in standard errors |", "|---|---|---|---|",
+            "| none, the reference | %s | | |" % pm(v["reference"]["n_10ms"], v["reference"]["sem"])]
+    worst = 0.0
+    for key, what, _ in TR.VALIDATION:
+        q = v[key]
+        z = abs(q["difference"]) / q["difference_sem"]
+        worst = max(worst, z)
+        rows.append("| %s | %s | %s | %.1f |" % (what, pm(q["n_10ms"], q["sem"]), pm(q["difference"], q["difference_sem"], True), z))
+    vblocks["numerics"] = "\n".join(rows)
+    sems = [100 * v[key]["difference_sem"] / v["reference"]["n_10ms"] for key, _, _ in TR.VALIDATION]
+    bal, bal_sem = tr["balance_10ms_uK"], tr["balance_10ms_sem_uK"]
+    vvalues = dict(count="%d" % fixed["count"], validation_count="%d" % v["trajectories"], worst="%.1f" % worst,
+                   balance=quantity(bal, bal_sem, "µK"), balance_z="%.1f" % (abs(bal) / bal_sem),
+                   recoil_sum="%.2f" % tr["recoil_sum_uK"][k10], trajectories="%d" % tr["trajectories"], step=readme["step"],
+                   spacing=readme["spacing"], move="%.2f" % (np.sqrt(C.KB * par.STARTS["default"][0] * 1e-6 / C.MASS) * TR.STEP_US),
+                   significance="%g" % TR.SIGNIFICANCE, sem_low="%.1f" % min(sems), sem_high="%.1f" % max(sems),
+                   reference=pm(v["reference"]["n_10ms"], v["reference"]["sem"]), n10=readme["n10"],
+                   z_max="%.1f" % max(a["z_max"] for a in fixed["atoms"]))
+    return blocks, readme, vblocks, vvalues
+
+
+def search_outcome(o, start, chapter):
+    """the sentence that reports the path of the search of the trajectories: where it ended, and how far each coordinate moved from the
+    settings start of the previous optimum"""
+    its = o["search"]["iterations"]
+    moved = sum(it["moved"] for it in its)
+    evaluations = o["refinement"]["evaluations"]
+    if not moved:
+        z = [p["difference"] / p["difference_sem"] for p in its[-1]["points"]]
+        if min(z) > 0:
+            return ("The search ended at its first iteration, after %d evaluations: every neighbor of the optimum of chapter %d raises ⟨n⟩ "
+                    "after 10 ms, by %.1f to %.1f standard errors of the difference, and that optimum is the optimum of this chapter "
+                    "(Fig. %d.4b)." % (evaluations, chapter - 1, min(z), max(z), chapter))
+        return ("The search ended at its first iteration, after %d evaluations: no neighbor of the optimum of chapter %d lowers ⟨n⟩ after "
+                "10 ms by more than the resolution, and that optimum is the optimum of this chapter (Fig. %d.4b)."
+                % (evaluations, chapter - 1, chapter))
+    names = {0: ("Δ/2π", "%.1f", " MHz"), 1: ("r", "%.4f", ""), 2: ("ε/2π", "%+.1f", " kHz"), 3: ("δ_eff/2π", "%+.1f", " kHz"),
+             6: ("B", "%+.3f", " G")}
+    x0, x = start, o["settings"]
+    keys = {0: "Delta_MHz", 1: "ratio", 2: "epsilon_kHz", 3: "delta_eff_kHz", 6: "B_G"}
+    changes = ["%s from %s to %s%s" % (n, (f % x0[keys[i]]).replace("-", "−"), (f % x[keys[i]]).replace("-", "−"), unit)
+               for i, (n, f, unit) in names.items() if not np.isclose(o["x0"][i], o["refinement"]["x"][i])]
+    changes[0] = changes[0].replace(" from ", " moves from ", 1)
+    times = {1: "once", 2: "twice"}.get(moved, "%d times" % moved)
+    return ("The search moved %s in %d iterations, %d evaluations in all, away from the optimum of chapter %d: %s (Fig. %d.4b)."
+            % (times, len(its), evaluations, chapter - 1, ", ".join(changes[:-1]) + (" and " if len(changes) > 1 else "") + changes[-1],
+               chapter))
+
+
+def SIGNIFICANCE_OF(o):
+    """the significance of the search of an optimum of the trajectories"""
+    return o["model"]["trajectories"]["significance"]
+
+
+def check_block(fixed, prev, qs, qs_orbits, chapter, number, image):
+    """the generated section on the tests of the quasi-static description of chapter 9: the figure of core.figures.quasistatic_figure, its
+    caption and the numbers it shows"""
+    from . import trajectories as TR
+    bare, full = prev["without_recoil"], prev["with_recoil"]
+    a0, a1 = fixed["atoms"]
+    k = TR.at_10ms(np.array(fixed["times_us"]))
+    z = lambda a: abs(a["mean"][k] - a["master"][k]) / a["sem"][k]
+    # the quasi-static description against the trajectories without the radial recoil, at 1 ms and after 10 ms
+    at = lambda q, t: float(np.interp(np.log(t), np.log(np.array(q["times_us"])[np.array(q["times_us"]) > 0]),
+                                      np.array(q["n_t"])[np.array(q["times_us"]) > 0]))
+    over_1ms = 100 * (at(qs, 1e3) / at(dict(bare, times_us=prev["times_us"]), 1e3) - 1)
+    caption = ("*Figure %d.%d. The quasi-static description of chapter %d tested. (a) ⟨n⟩ against time of %d trajectories of an atom at rest "
+               "at r = %.1f µm (solid) and at r = %.1f µm (dash-dotted), with their standard errors (bands), and the master equation of chapter 8 "
+               "at the same distances from the axis (dotted). (b) ⟨n⟩ of the cloud at the optimum of chapter %d: the quasi-static description of "
+               "that chapter (dashed), and %d trajectories without and with the radial recoil (bands). (c) ⟨n⟩ after 10 ms of the atoms of each "
+               "orbit at that optimum, against the largest distance of the orbit from the axis: quasi-static (open circles), and the "
+               "trajectories without and with the radial recoil, with their standard errors.*"
+               % (chapter, number, chapter - 1, fixed["count"], a0["r_um"], a1["r_um"], chapter - 1, prev["trajectories"]))
+    text = ("The trajectories of an atom at rest reproduce the master equation of chapter 8 at its distance from the axis: after 10 ms they give "
+            "%s on the axis and %s at r = %.1f µm, %.1f and %.1f standard errors from the master equation, and along the whole curve they "
+            "stay within %.1f standard errors of it (a). At the optimum of chapter %d, the trajectories without the radial recoil follow the "
+            "atoms of that chapter with the full state of each atom instead of its ⟨n⟩ alone. They give ⟨n⟩ after 10 ms = %s for the cloud, "
+            "where the quasi-static description gives %s, %.0f percent more, while after 1 ms it gives %.0f percent %s (b). The quasi-static "
+            "description therefore overestimates ⟨n⟩ by far more than the two percent to which the chapters converge their results, and "
+            "this chapter keeps the explicit trajectories. The radial recoil, which chapter %d neglects, changes ⟨n⟩ after 10 ms by %s, and "
+            "its mean over %g to %g ms by %s (b, c)."
+            % (pm(a0["mean"][k], a0["sem"][k]), pm(a1["mean"][k], a1["sem"][k]), a1["r_um"], z(a0), z(a1),
+               max(a0["z_max"], a1["z_max"]), chapter - 1, pm(bare["n_10ms"], bare["sem_10ms"]), sci(qs["n_10ms"]),
+               100 * (qs["n_10ms"] / bare["n_10ms"] - 1), abs(over_1ms), "more" if over_1ms > 0 else "less", chapter - 1,
+               pm(prev["recoil_difference"], prev["recoil_difference_sem"], True), 1e-3 * full["late_us"][0], 1e-3 * full["late_us"][1],
+               pm(prev["recoil_difference_late"], prev["recoil_difference_late_sem"], True)))
+    return "![The quasi-static description tested](images/%s.png)\n\n%s\n\n%s" % (image, caption, text)
+
+
+def trajectory_block(tr, opt, chapter, number, image):
+    """the generated section on the trajectories at the optimum: the figure of core.figures.trajectories_figure, its caption and its numbers"""
+    from . import parameters as par, trajectories as TR
+    h = np.array(tr["photon_histogram"])
+    k = TR.at_10ms(np.array(tr["times_us"]))
+    gain, gain_sem, kicks = tr["radial_gain_uK"][k], tr["radial_gain_sem_uK"][k], tr["recoil_sum_uK"][k]
+    lost = opt["lost_by_10ms"]
+    caption = ("*Figure %d.%d. The trajectories at the optimum. (a) ⟨n⟩ against time of %d single trajectories of the most populated atom of "
+               "the cloud (gray), and of the cloud, the mean of %d trajectories with its standard error (band). (b) The distribution of the "
+               "number of spontaneous photons that an atom scatters in 10 ms, over the cloud. (c) The mean radial energy gained since the start "
+               "by the atoms still trapped, with its standard error (band), and the mean sum of the recoil energies E_R(1 − u²) of the "
+               "photons they emitted (dashed).*" % (chapter, number, len(tr["samples"]), tr["trajectories"]))
+    text = ("A single atom does not relax smoothly: each spontaneous photon moves it between the axial levels, and its ⟨n⟩ jumps and relaxes "
+            "again in the dark state (a). Most of the time a trajectory is in the axial ground level, and the mean of the cloud comes from "
+            "the few atoms that a recent photon has heated; the standard deviation of ⟨n⟩ over the trajectories is therefore several times "
+            "its mean, and the standard error of the cloud falls only as the inverse square root of their number. An atom scatters %.0f "
+            "photons in 10 ms on average, and a fraction %s of the atoms scatters none (b). The transverse recoil of the photons raises the "
+            "mean radial energy of the atoms still trapped by %s in 10 ms (c), %.1f percent of the radial temperature of %g µK, so that "
+            "the radial heating is slow during the cooling; the recoil energies E_R(1 − u²) of their photons sum to %.2f µK on average. "
+            "After 10 ms a fraction %.4f of the atoms is in the axial ground level, and a "
+            "fraction %s has been lost: %s on the wall of the core, %s by a recoil above the bound levels of its site, and %s on entering a "
+            "site that binds fewer levels than the atom occupies."
+            % (tr["photons"], _fraction(h[0]), quantity(gain, gain_sem, "µK"), 100 * gain / par.STARTS["default"][0], par.STARTS["default"][0],
+               kicks, opt["P0_10ms"],
+               _fraction(opt["lost_10ms"]), _fraction(lost["wall"]), _fraction(lost["recoil"]), _fraction(lost["spill"])))
+    return "![The trajectories at the optimum](images/%s.png)\n\n%s\n\n%s" % (image, caption, text)
 
 
 def par_table(chapter):

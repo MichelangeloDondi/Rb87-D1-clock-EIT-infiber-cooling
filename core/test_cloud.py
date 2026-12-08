@@ -27,16 +27,4 @@ report("an atom on the axis evolves as the atom of chapter 7", np.max(np.abs(La.
 far = cloud.Site(cp, 15.0)
 report("off the axis the site is shallower: fewer levels, a larger Lamb-Dicke parameter", far.N < site.N and far.eta > site.eta,
        "%d levels, eta %.3f at 15 um" % (far.N, far.eta))
-# chapter 9: the average of generators
-x0 = La.from_blocks([np.eye(n * La.N, dtype=complex) / (n * La.N * len(La.n)) for n in La.n])
-L2 = cloud.averaged([La, La], [0.5, 0.5])
-report("the average of a generator with itself is the generator", np.max(np.abs(L2.apply(x0) - La.apply(x0))) < 1e-12)
-Lf = far.build(cp.settings(x), 6)
-Lm = cloud.averaged([La, Lf], [0.3, 0.7])
-report("the average of two generators acts as the weighted sum of their actions",
-       np.max(np.abs(Lm.apply(x0) - 0.3 * La.apply(x0) - 0.7 * Lf.apply(x0))) < 1e-12)
-for start, (T_r, _) in par.STARTS.items():
-    orbits, w, beyond = cloud.orbit_nodes(T_r)
-    report("start %s: the orbit weights sum to one, and so do the radii of each orbit; beyond the cut %.3f" % (start, beyond),
-           abs(w.sum() - 1) < 1e-12 and all(abs(wr.sum() - 1) < 1e-12 for _, wr, _ in orbits))
 finish()

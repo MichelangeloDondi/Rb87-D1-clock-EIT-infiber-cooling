@@ -39,4 +39,38 @@ report("a recoil from the five lowest levels stays within the bound levels to 1e
 p = motion.thermal(motion.HARMONIC, 37, 30.0)
 nbar = trap.thermal_occupation(30.0)
 report("harmonic thermal populations against the geometric distribution", np.abs(p - osc.thermal(37, nbar)).max() < 1e-12)
+# the sign convention of the eigenvectors: independent of the signs that the eigensolver returns, and smooth in the depth of the site, so
+# that the generators of sites of different depth, which chapter 9 adds level by level, share it
+E0, vec0 = motion._site.__wrapped__(float(config.TRAP_POWER_W))[:2]
+flipped = vec0 * np.random.default_rng(1).choice([-1.0, 1.0], vec0.shape[1])[None, :]
+report("the sign convention does not depend on the signs the eigensolver returns", np.array_equal(motion._fix_signs(flipped), vec0))
+# the overlaps of each bound state with itself at the next depth, computed on a common grid of the phase k_t z of the lattice: the state
+# sum_n c_n phi_n(x) with x = z / (2^1/2 z_0) and k_t z_0 = eta_t, as in core.motion._site
+theta = np.linspace(-np.pi, np.pi, 4001)
+
+
+def wavefunctions(power_W):
+    E1, vec1 = motion._site.__wrapped__(power_W)[:2]
+    eta_t = k.D1["wavelength_nm"] / config.TRAP_WAVELENGTH_NM * trap.lamb_dicke(power_W)
+    x = theta / (np.sqrt(2) * eta_t)
+    phi = np.zeros((vec1.shape[0], len(x)))
+    phi[0] = np.pi ** -0.25 * np.exp(-x ** 2 / 2)
+    phi[1] = np.sqrt(2) * x * phi[0]
+    for n in range(1, vec1.shape[0] - 1):
+        phi[n + 1] = np.sqrt(2 / (n + 1)) * x * phi[n] - np.sqrt(n / (n + 1)) * phi[n - 1]
+    psi = vec1.T @ phi / np.sqrt(np.sqrt(2) * eta_t)
+    return psi[:motion.Lattice(power_W).bound]                     # the kept levels: converged, and below the depth
+
+
+flips, worst, previous = 0, 1.0, None
+for scale in np.linspace(0.1, 1.0, 40):
+    psi = wavefunctions(scale * float(config.TRAP_POWER_W))
+    if previous is not None:
+        m = min(len(psi), len(previous))
+        overlap = np.trapz(previous[:m] * psi[:m], theta, axis=1)
+        flips += int(np.sum(overlap < 0))
+        worst = min(worst, float(overlap.min()))
+    previous = psi
+report("the bound states keep their sign from one depth to the next, over 40 depths from 0.1 to 1 times the trap power", flips == 0,
+       "%d sign changes; smallest overlap of a level with itself at the next depth %.3f" % (flips, worst))
 finish()

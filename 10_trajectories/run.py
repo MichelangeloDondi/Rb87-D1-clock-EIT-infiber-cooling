@@ -1,12 +1,21 @@
-"""The computations of chapter 10. One stage writes results/trajectories.json, which plots.py and checks.py read:
+"""The computations of chapter 10. Each stage writes files in results/, which plots.py and checks.py read:
 
-    python run.py [START ...]   quantum trajectories of each orbit of the starts named (default: every start whose optimum chapter 9
-                                has) at the optima of chapter 9, with the master equation
+    python run.py fixed         results/fixed.json          atoms at rest on the axis and off it, against the master equation of chapter 8
+    python run.py previous      results/previous.json       the cloud at the optimum of chapter 9, without and with the radial recoil
+    python run.py optimum       results/optimum.json        the search for the optimum of the trajectories, and the trajectories there
+                                results/trajectories.json
+    python run.py validation    results/validation.json     the numerical parameters of the trajectories, at the optimum
+    python run.py map           results/map.json            <n> after 10 ms over the detuning and the probe ratio, on the grid of chapter 9
+    python run.py               all of them, in this order
 
-The model is that of chapter 9 (core.cloud.OrbitProblem), unraveled into trajectories of single atoms (core.trajectories): each spontaneous
-photon is a quantum jump that carries the axial recoil of the master equation and a transverse recoil that heats the radial motion. The
-settings are the optima of chapter 9: the unraveling reproduces the master equation, so that the optimum moves only by the radial heating,
-which the chapter shows to be smaller than the statistical error of the trajectories. RUN_WORKERS sets the number of processes (default 8).
+The model is that of chapter 9 (core.orbits.OrbitProblem) with each atom followed explicitly as a quantum trajectory on its radial orbit
+(core.trajectories): each spontaneous photon is a quantum jump that carries the axial recoil of the master equation and a transverse recoil
+that heats the radial motion. The search begins at the optimum of chapter 9 and holds, as that chapter does, the acousto-optic shift and the
+back-reflection, within the bounds of chapter 9. Its steps are the spacings of the map of chapter 9 in the detuning and the probe ratio, 20 kHz
+in epsilon and delta_eff, and 0.02 G in the field, which moves the two-photon resonance of the second Lambda system against that of the clock
+pair by 28 kHz, about half the width of the narrow resonance. RUN_WORKERS sets the number of processes (default 8; each holds up to 0.8 GB).
+On one performance core of an Apple M4 a trajectory takes about 0.035 s for each 10 ms of the motion, and about 0.09 s on an efficiency
+core at background priority; the whole chapter takes about three hours with four to six processes.
 """
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
@@ -14,17 +23,30 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import time
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from core import cloud, trajectories, trap          # noqa: E402
+from core import orbits, trajectories as TR, trap          # noqa: E402
 
-PROBLEM = cloud.OrbitProblem(trap.depth_MHz())
+PROBLEM = orbits.OrbitProblem(trap.depth_MHz())
 PROBLEM.sidebands = True
+PROBLEM.bounded = (5,)                            # as in chapter 9: the back-reflection may sit at its engineering bound R = 0.5
+PROBLEM.frozen = (4, 5)                           # the acousto-optic shift and the back-reflection stay at the optimum of chapter 8
+PROBLEM.upper[1], PROBLEM.lower[2], PROBLEM.upper[2] = 0.0, -500.0, 500.0
+PROBLEM.steps = [np.log10(2.0 / 0.5) / 6, np.log10(2.5 / 0.4) / 6, 20.0, 20.0, 50.0, 0.3, 0.02]   # log10 Delta and log10 r: the grid of the map of chapter 9;
+                                                                                     # epsilon, delta_eff (kHz); f_A, log10 R (held); B (G)
 RESULTS = os.path.join(HERE, "results")
 PREVIOUS = os.path.join(os.path.dirname(HERE), "09_radial_motion", "results")
 
+STAGES = dict(fixed=lambda: TR.run_fixed(PROBLEM, PREVIOUS, RESULTS), previous=lambda: TR.run_previous(PROBLEM, PREVIOUS, RESULTS),
+              optimum=lambda: TR.run_optimum(PROBLEM, PREVIOUS, RESULTS), validation=lambda: TR.run_validation(PROBLEM, RESULTS),
+              map=lambda: TR.run_map(PROBLEM, RESULTS, PREVIOUS))
+ORDER = ["fixed", "previous", "optimum", "validation", "map"]
+
 if __name__ == "__main__":
-    t0 = time.time()
-    trajectories.run_trajectories(PROBLEM, PREVIOUS, RESULTS, starts=sys.argv[1:] or None)
-    print("trajectories done in %.0f s" % (time.time() - t0), flush=True)
+    os.makedirs(RESULTS, exist_ok=True)
+    for stage in sys.argv[1:] or ORDER:
+        t0 = time.time()
+        STAGES[stage]()
+        print("%s done in %.0f s" % (stage, time.time() - t0), flush=True)

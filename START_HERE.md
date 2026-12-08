@@ -7,14 +7,14 @@ This page is for someone who takes over the project: what to read first, how to 
 1. **[`README.md`](README.md)**: the opening figure, the question and the prediction at a glance, the apparatus, the results of every chapter in one table, the measurements that would test the predictions, and the known limitations.
 2. **[Chapter 0](00_theory/README.md)**: EIT cooling derived for a three-level atom: dark and dressed states, the Fano profile, the cooling and heating rates, and why the beams counter-propagate and the field lies along the fiber.
 3. **[Chapter 1](01_three_level/README.md)**: the same physics solved numerically with the master equation. Every later chapter uses this pipeline.
-4. **[Chapters 3 and 4](03_d1_manifold/README.md)**: the real atom (all sixteen D1 sublevels) and the real optics (one laser, an electro-optic and an acousto-optic modulator).
+4. **Chapters [3](03_d1_manifold/README.md) and [4](04_eom_aom/README.md)**: the real atom (all sixteen D1 sublevels) and the real optics (one laser, an electro-optic and an acousto-optic modulator).
 5. **[`DESIGN.md`](DESIGN.md)**: why the apparatus and the model are set up as they are, and which alternatives are left for later chapters.
 
-Each chapter has three pages: `README.md` (result, model, figures), `APPENDIX.md` (derivations and model details) and `VALIDATION.md` (how each number was checked).
+Each chapter has three pages (chapter 0 has no appendix): `README.md` (result, model, figures), `APPENDIX.md` (derivations and model details) and `VALIDATION.md` (how each number was checked).
 
 ## Reading a chapter page
 
-A chapter page opens with its result and the table of its optimal settings. From chapter 3 on, the same five figures follow, drawn by the same code; chapters 1 and 2 share the last four and open with figures of their own.
+A chapter page opens with its result and the table of its optimal settings. From chapter 3 to chapter 9, the same five figures follow, drawn by the same code; chapters 1 and 2 share the last four and open with figures of their own.
 
 1. **Level scheme** of the optimum: the sublevels with their shifts, each tone as an arrow whose width is proportional to its Rabi frequency, and the dark state shaded. The legend states the conventions.
 2. **Map**: ⟨n⟩ after 10 ms and in the stationary state against the detuning Δ and the probe ratio r around the optimum.
@@ -22,7 +22,7 @@ A chapter page opens with its result and the table of its optimal settings. From
 4. **Initial temperature**: the cooling from each initial temperature computed (three up to chapter 7, the default one in chapters 8 to 10 for now), and the populations of the axial levels.
 5. **Fano profile**: the resonances of the dark state, the modulus and phase of their amplitudes and of their sum, and the spectrum at the carrier and the two motional sidebands.
 
-Chapters 6 and 7 add a sixth figure: the cooling against the magnetic field, along the axis and across it, and averaged over field noise.
+Chapters 6 and 7 add a sixth figure: the cooling against the magnetic field, along the axis and across it, and averaged over field noise; chapter 9 adds the radial motion at the optimum. Chapter 10 follows single atoms as quantum trajectories and has figures of its own: the level scheme, the test of the description of chapter 9, the map, the optimum, the Fano profile and single trajectories at the optimum.
 
 ## Running it
 

@@ -145,9 +145,13 @@ def manifold(directory, problem, content):
     """the chapters on the D1 manifold (core.manifold): content maps each page of the chapter to its generated (blocks, values)"""
     from . import manifold as MF
     results = os.path.join(directory, "results")
+    moving = getattr(problem, "quasistatic", False)      # the moving cloud of chapter 9 (core.orbits)
+    cloud = moving or getattr(problem, "cloud", None) is not None
     m = optimize.load(results, "map.json")
-    report("the map is complete", len(m["points"]) == len(m["detunings"]) * len(m["ratios"]), "%d points" % len(m["points"]))
-    if getattr(problem, "cloud", None) is None:          # for a cloud <n> after 10 ms counts the atoms still trapped, the stationary value every site
+    finite = sum(bool(np.isfinite(p["n_10ms"]) and np.isfinite(p["n_ss"])) for p in m["points"])
+    report("the map is complete", len(m["points"]) == len(m["detunings"]) * len(m["ratios"]) == finite,
+           "%d points, %d of them with both values" % (len(m["points"]), finite))
+    if not cloud:          # for a cloud <n> after 10 ms counts the atoms still trapped, the stationary value all of them
         report("after 10 ms <n> is never below its stationary value on the map", all(p["n_10ms"] >= 0.999 * p["n_ss"] for p in m["points"]))
     for start in starts(results):
         label = "start %s" % start
@@ -160,7 +164,15 @@ def manifold(directory, problem, content):
         report("%s: the optimum lies inside the bounds of the search, or on a bound the chapter names" % label,
                all(inside[i] or i in getattr(problem, "bounded", ()) for i in range(len(x))),
                "coordinates %s" % np.round(x, 4).tolist())
-        _optimum(o, v, label, cloud=getattr(problem, "cloud", None) is not None)
+        _optimum(o, v, label, cloud=cloud)
+        if moving:
+            from . import orbits
+            for key, what, _, tol in orbits.VALIDATION:
+                worst = max(rel(v[key]["n_10ms"], o["n_10ms"]), rel(v[key]["n_ss"], o["n_ss"]))
+                report("%s: %s, <n> after 10 ms and stationary within %g percent" % (label, what, 100 * tol), worst < tol, "%.1e" % worst)
+            report("%s: the local relaxation curves, Krylov dimension 24 against 18, within %g percent from %g us on"
+                   % (label, 100 * orbits.CURVES_TOL, orbits.CHECKED_US), v["krylov_curves"] < orbits.CURVES_TOL, "%.1e" % v["krylov_curves"])
+            continue
         report("%s: emission pattern, 8 against 16 nodes within 0.1 percent" % label, rel(v["nodes"], _after(v, o["N"])) < 1e-3,
                "%.1e" % rel(v["nodes"], _after(v, o["N"])))
         report("%s: Krylov dimension 24 against 36 within 1e-4" % label, rel(v["krylov"], _after(v, o["N"])) < 1e-4)
@@ -171,12 +183,14 @@ def manifold(directory, problem, content):
         q = optimize.load(results, "previous.json")
         first = pages.first_start(o)
         report("the curve at the optimum of the previous chapter starts where the search began and ends at its value after 10 ms",
-               np.allclose(q["x"], first[0]) and rel(q["n_10ms"], np.exp(first[1])) < 1e-6 and rel(q["n_t"][-1], q["n_10ms"]) < 1e-4,
+               # 1e-3 on the first value: a search resumed with a later version of the code keeps the value of its first point as first
+               # computed, while previous.json evaluates that point with the present code
+               np.allclose(q["x"], first[0]) and rel(q["n_10ms"], np.exp(first[1])) < 1e-3 and rel(q["n_t"][-1], q["n_10ms"]) < 1e-4,
                "%.4e, %.4e and %.4e" % (np.exp(first[1]), q["n_10ms"], q["n_t"][-1]))
     pages_and_figures(directory, content)
     from . import spectrum
     f = spectrum.of(problem, problem.settings(np.array(o["refinement"]["x"])))
-    if getattr(problem, "cloud", None) is None:
+    if not cloud:
         fano(f)
     else:                  # the optimum of a cloud places the narrow resonance of the atom on the axis for the whole cloud, not for it alone
         m = f.metrics()
@@ -186,16 +200,74 @@ def manifold(directory, problem, content):
     report("the optimum recomputes to the stored value", rel(n10, o["n_10ms"]) < 1e-6, "%.6e against %.6e" % (n10, o["n_10ms"]))
 
 
-def trajectories(directory, content):
-    """chapter 10: the trajectories reproduce the master equation of each orbit and of the cloud within three standard errors after 10 ms,
-    and the pages and figures are those of the results"""
+def trajectories(directory, problem, content):
+    """chapter 10 (core.trajectories): the atoms at rest reproduce the master equation, the search for the optimum converged inside its
+    bounds, the numerical parameters leave <n> after 10 ms within SIGNIFICANCE standard errors, a second run reproduces <n> after 10 ms of the
+    optimum, the map is complete, and the pages and figures are those of the results; content maps each page to its generated (blocks,
+    values)"""
+    from . import trajectories as TR
     results = os.path.join(directory, "results")
+    fixed = optimize.load(results, "fixed.json")
+    t = np.array(fixed["times_us"])
+    for a in fixed["atoms"]:
+        label = "atom at rest at r = %.1f um" % a["r_um"]
+        for time in (100.0, 1e3, 1e4):
+            k = int(np.argmin(np.abs(t - time)))
+            report("%s: the trajectories reproduce the master equation at %g ms within three standard errors" % (label, 1e-3 * time),
+                   abs(a["mean"][k] - a["master"][k]) < 3 * a["sem"][k], "%.4e +- %.1e against %.4e" % (a["mean"][k], a["sem"][k], a["master"][k]))
+        report("%s: along the whole curve the trajectories stay within four standard errors of the master equation" % label, a["z_max"] < 4,
+               "largest deviation %.1f standard errors, at %.3g ms" % (a["z_max"], 1e-3 * a["z_max_us"]))
+        lost, master = 1 - a["kept"][-1], 1 - a["master_kept"][-1]
+        # with no trajectory lost, the binomial standard error vanishes: one lost trajectory more is then the resolution
+        report("%s: the fraction lost in 10 ms agrees with the master equation within three standard errors" % label,
+               abs(lost - master) < 3 * max(a["kept_sem"][-1], 1.0 / fixed["count"]), "%.2e against %.2e" % (lost, master))
+    o = optimize.load(results, "optimum.json")
+    report("the search for the optimum converged", o["refinement"]["converged"],
+           "%d evaluations in %d iterations" % (o["refinement"]["evaluations"], o["refinement"]["iterations"]))
+    x = np.array(o["refinement"]["x"])
+    inside = (x > np.array(problem.lower) + 1e-9) & (x < np.array(problem.upper) - 1e-9)
+    report("the optimum lies inside the bounds of the search, or on a bound the chapter names",
+           all(inside[i] or i in getattr(problem, "bounded", ()) for i in range(len(x))), "coordinates %s" % np.round(x, 4).tolist())
+    last = o["search"]["iterations"][-1]
+    report("no neighbor of the last center of the search lowers <n> after 10 ms by more than %g standard errors" % TR.SIGNIFICANCE,
+           all(p["difference"] >= -TR.SIGNIFICANCE * p["difference_sem"] for p in last["points"]),
+           "smallest %.1f standard errors" % min(p["difference"] / p["difference_sem"] for p in last["points"]))
+    report("the fraction of atoms lost in 10 ms is below 0.05", o["lost_10ms"] < 0.05, "%.1e" % o["lost_10ms"])
+    report("the losses by cause add up to the atoms lost in 10 ms", abs(sum(o["lost_by_10ms"].values()) - o["lost_10ms"]) < 1e-9,
+           "%.3e against %.3e" % (sum(o["lost_by_10ms"].values()), o["lost_10ms"]))
     tr = optimize.load(results, "trajectories.json")
-    for start, d in tr["starts"].items():
-        for k, o in enumerate(d["orbits"]):
-            report("start %s, orbit %d: the trajectories reproduce the master equation after 10 ms within three standard errors" % (start, k),
-                   abs(o["mean"][-1] - o["master"][-1]) < 3 * o["sem"][-1], "%.4e +- %.1e against %.4e" % (o["mean"][-1], o["sem"][-1],
-                                                                                                      o["master"][-1]))
-        report("start %s: the cloud of trajectories reproduces the master equation after 10 ms within three standard errors" % start,
-               abs(d["mean"][-1] - d["master"][-1]) < 3 * d["sem"][-1], "%.4e +- %.1e against %.4e" % (d["mean"][-1], d["sem"][-1], d["master"][-1]))
+    k = TR.at_10ms(np.array(tr["times_us"]))
+    bal, sem = tr["balance_10ms_uK"], tr["balance_10ms_sem_uK"]
+    report("over every trajectory, each up to its loss, the radial energy gained in 10 ms less the recoil energies of its photons is zero "
+           "within three standard errors", abs(bal) < 3 * sem, "%+.3f +- %.3f uK, against a recoil sum of %.3f uK" % (bal, sem,
+                                                                                                                     tr["recoil_sum_uK"][k]))
+    v = optimize.load(results, optimize.filename("validation", "default"))
+    for key, what, _ in TR.VALIDATION:
+        q = v[key]
+        report("%s: <n> after 10 ms stays within %g standard errors of the paired difference" % (what, TR.SIGNIFICANCE),
+               abs(q["difference"]) < TR.SIGNIFICANCE * q["difference_sem"], "%+.2e +- %.1e, %.1f percent of <n>" % (
+                   q["difference"], q["difference_sem"], 100 * q["difference_sem"] / v["reference"]["n_10ms"]))
+    ref = v["reference"]
+    report("a second run of the trajectories of the validation reproduces <n> after 10 ms of the optimum within three standard errors",
+           abs(ref["n_10ms"] - o["n_10ms"]) < 3 * np.hypot(ref["sem"], o["n_10ms_sem"]),
+           "%.4e +- %.1e against %.4e +- %.1e" % (ref["n_10ms"], ref["sem"], o["n_10ms"], o["n_10ms_sem"]))
+    m = optimize.load(results, "map.json")
+    report("the map is complete", len(m["points"]) == len(m["detunings"]) * len(m["ratios"]) and all(np.isfinite(p["n_10ms"]) for p in m["points"]),
+           "%d points" % len(m["points"]))
+    report("the map carries the quasi-static description of chapter 9 at every point", all(np.isfinite(p["n_10ms_qs"]) for p in m["points"]),
+           "%d of %d points, %s" % (sum(np.isfinite(p["n_10ms_qs"]) for p in m["points"]), len(m["points"]), m["quasi_static"]))
+    prev = optimize.load(results, "previous.json")
+    previous = optimize.load(os.path.join(os.path.dirname(directory), "09_radial_motion", "results"), "optimum.json")
+    report("the cloud at the optimum of the previous chapter uses its settings", np.allclose(prev["x"], previous["refinement"]["x"]))
+    for key, what in (("without_recoil", "without"), ("with_recoil", "with")):
+        q = prev[key]
+        excess = previous["n_10ms"] - q["n_10ms"]
+        report("the quasi-static description of the previous chapter overestimates <n> after 10 ms of the trajectories %s the radial recoil by "
+               "more than two percent and three standard errors, as the pages state" % what,
+               excess > max(0.02 * q["n_10ms"], 3 * q["sem_10ms"]),
+               "%.1f percent, %.1f standard errors" % (100 * excess / q["n_10ms"], excess / q["sem_10ms"]))
     pages_and_figures(directory, content)
+    from . import spectrum
+    f = spectrum.of(problem, problem.settings(x))
+    report("on the axis the red sideband is excited more than the blue one, so that the atom on the axis is cooled",
+           f.metrics()["asymmetry"] > 1, "ratio %.1f" % f.metrics()["asymmetry"])

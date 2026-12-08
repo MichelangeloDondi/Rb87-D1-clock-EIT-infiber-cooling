@@ -1,6 +1,7 @@
-"""The checks of chapter 10: the emission nodes give the exact mean transverse recoil of each polarization, the trajectories of each orbit
-and of the cloud reproduce the master equation after 10 ms within three standard errors, and the pages and the figure are those of the
-results (core/chapter.py). One line PASS or FAIL per check.
+"""The checks of chapter 10: the emission nodes give the exact mean transverse recoil of each polarization, the incoherent treatment of the
+tones outside the coherent blocks, the field inside its range of search, and the checks of the trajectories (core/chapter.py): the atoms at
+rest against the master equation, the search, the numerical parameters, the estimate of <n> after 10 ms, the map, the pages and the figures.
+One line PASS or FAIL per check.
 
     python checks.py
 """
@@ -12,7 +13,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import numpy as np                                               # noqa: E402
 from scipy.special import roots_legendre                         # noqa: E402
-from core import chapter, d1                                     # noqa: E402
+from core import chapter, d1, optimize as O                      # noqa: E402
 from core.checks import report, finish                           # noqa: E402
 import plots                                                     # noqa: E402
 
@@ -23,5 +24,14 @@ for kind, pattern, exact in (("sigma", 3 / 8 * (1 + u ** 2), 0.6), ("pi", 3 / 4 
     mean = float(np.sum(w * pattern * (1 - u ** 2)))
     report("the emission nodes give the mean transverse recoil of a %s photon, %.1f E_R" % (kind, exact), abs(mean - exact) < 1e-12,
            "%.15f" % mean)
-chapter.trajectories(HERE, plots.page_content())
+o = O.load(plots.RESULTS, "optimum.json")
+s = plots.PROBLEM.settings(np.array(o["refinement"]["x"]))
+tones, probe, control = s.tones(plots.PROBLEM.model)
+near = min(abs(r[-1]) for r in plots.PROBLEM.model.raman_detunings(tones, probe, control))
+report("no two tones treated incoherently are within %g MHz of a two-photon resonance" % d1.SECULAR_MIN_MHZ, near >= d1.SECULAR_MIN_MHZ,
+       "smallest two-photon detuning %.1f MHz" % near)
+inside = sum(o["internal_10ms"][0]) + sum(o["internal_10ms"][1])        # the two coherent blocks, both of which cool
+report("after 10 ms at least 95 percent of the atoms are in the clock pair and the second pair", inside > 0.95, "%.4f" % inside)
+report("the field lies within its range of search", abs(s.B_G) < plots.PROBLEM.B_RANGE_G - 1e-6, "%+.3f G" % s.B_G)
+chapter.trajectories(plots.HERE, plots.PROBLEM, plots.page_content())
 finish()

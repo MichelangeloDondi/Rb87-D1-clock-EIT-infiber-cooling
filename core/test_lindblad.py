@@ -75,6 +75,20 @@ ref = v[:, i].reshape(3 * N, 3 * N)
 ref = ref / np.trace(ref)
 ss = lam_s.stationary(rho0, gamma=1e3)
 report("quasi-stationary state against the dense eigenvector, with loss", np.linalg.norm(ss - ref) < 1e-9 and abs(lam_s.loss_rate + w[i].real) < 1e-12, "difference %.1e, loss rate %.3e" % (np.linalg.norm(ss - ref), lam_s.loss_rate))
+# a Krylov shift far shorter than the slowest relaxation, as at the edge of the beam with a weak probe: inverse iterations at that shift
+# cannot separate the stationary state, and the solver refuses it without the iterations at SLOW_SHIFT_US, which reach it
+slow = LB.SLOW_POLISH
+LB.SLOW_POLISH = 0
+try:
+    lam_s.stationary(rho0, gamma=1e-3)
+    without = "accepts it"
+except LB.SolverError:
+    without = "refuses it"
+LB.SLOW_POLISH = slow
+ss = lam_s.stationary(rho0, gamma=1e-3)
+report("quasi-stationary state from a Krylov shift far shorter than the slowest relaxation, against the dense eigenvector",
+       without == "refuses it" and np.linalg.norm(ss - ref) < 1e-9, "without the slow iterations the solver %s; difference %.1e"
+       % (without, np.linalg.norm(ss - ref)))
 
 # loss: an excited atom in the top kept level decays once; the trace lost is the recoil probability out of the kept levels
 N, eta = 8, 0.4
