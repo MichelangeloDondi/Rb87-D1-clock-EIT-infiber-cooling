@@ -1,6 +1,7 @@
 {
   "units": "cycles per pixel; fx along the columns, fy along the rows",
   "width": 0.008,
+  "method": "notch",
   "peaks": [
     [
       0.0225,
