@@ -2,9 +2,9 @@
 
     python plots.py
 
-The first five figures are those of every chapter on the D1 manifold (core.figures.manifold_figures), the sixth shows the cooling of the atoms of
-each radial energy, and the tables and numbers they share come from core.pages.manifold_content; the pages are rewritten from page_content(),
-which checks.py compares with the pages.
+The first five figures are those of every chapter on the D1 manifold (core.figures.manifold_figures), the sixth shows the radial motion at the
+optimum (core.figures.orbits_figure), and the tables and numbers they share come from core.pages.manifold_content; the pages are rewritten
+from page_content(), which checks.py compares with the pages.
 """
 import os
 import sys
@@ -36,10 +36,9 @@ def page_content():
     readme.update(B=pages.signed(s["B_G"], 3), B_prev=pages.signed(prev["settings"]["B_G"], 3), aom=pages.signed(s["aom_MHz"], 1), R="%.2g" % s["R"],
                   eom="%.1f" % s["eom_MHz"], beta="%.3f" % s["beta"], second="%.0f" % (1e3 * abs(second_detuning(PROBLEM.model))))
     if os.path.exists(os.path.join(RESULTS, "orbits.json")):
-        blocks["orbits"] = pages.orbits_block(O.load(RESULTS, "orbits.json"), o, CHAPTER, 6, "fig6_orbits")
-        rows = sorted((q for q in O.load(RESULTS, "orbits.json")["orbits"] if q["start"] == "default"), key=lambda q: q["r_max_um"])
-        readme.update(r_inner="%.1f" % rows[0]["r_max_um"], n_inner=pages.sci(rows[0]["n_10ms"]), r_outer="%.1f" % rows[-1]["r_max_um"],
-                      n_outer=pages.sci(rows[-1]["n_10ms"]))
+        orbits = O.load(RESULTS, "orbits.json")
+        blocks["orbits"] = pages.orbits_block(orbits, o, CHAPTER, 6, "fig6_orbits")
+        readme.update(frozen=pages.sci(orbits["starts"]["default"]["frozen_10ms"]))
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     return pages.restrict(HERE, {"README.md": (blocks, readme), "VALIDATION.md": (vblocks, vvalues)})
 

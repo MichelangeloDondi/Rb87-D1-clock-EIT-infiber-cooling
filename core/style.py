@@ -4,7 +4,7 @@ breaks a rule:
   - the printed width is 8.6 cm (one column) or 17.8 cm (two columns), everything drawn fits in it, and no text is smaller than 6.5 pt;
   - every visible axis carries a label, and a figure of several panels labels them (a), (b), ...;
   - no two pieces of text overlap, and no legend lies over plotted data;
-  - colors come from the Okabe-Ito palette, and each color keeps one meaning in the whole repository (COLOR below);
+  - colors come from the Okabe-Ito palette with the meanings of COLOR below, the same in every figure of the repository;
   - the files are PDF and a 300 dpi PNG, cut tight with a white margin of 0.25 inch.
 """
 import itertools
@@ -25,13 +25,16 @@ INK, MUTED, LIGHT = "#000000", "#555555", "#B0B0B0"
 OKABE_ITO = dict(black="#000000", orange="#E69F00", sky_blue="#56B4E9", bluish_green="#009E73", yellow="#F0E442", blue="#0072B2",
                  vermilion="#D55E00", reddish_purple="#CC79A7")
 
-# one meaning per color, in every figure of the repository. In level schemes the color of a tone names its sideband of the fiber
-# electro-optic modulator, and a sideband keeps its color before and after the pass through the acousto-optic modulator; the line style
-# tells the forward from the backward beam. Vermilion marks the dark states: their ground sublevels shaded, their excited sublevels drawn.
+# the meaning of each color, the same in every figure of the repository. In level schemes each of the four tones has its own color, the
+# same in every chapter, and the line style tells the forward from the backward beam. Vermilion and reddish purple mark the dark states:
+# their ground sublevels shaded, their excited sublevels drawn. The tones take the four other colors of the palette that read on white
+# (yellow does not, and black is the ink), so orange and sky blue also mark the closed forms and the reduced recoil in the plots of
+# results, which never show a tone.
 COLOR = {
-    "carrier": OKABE_ITO["blue"],
-    "+1 sideband": OKABE_ITO["bluish_green"],
-    "-1 sideband": OKABE_ITO["reddish_purple"],
+    "control": OKABE_ITO["blue"],                 # the forward carrier of the electro-optic modulator
+    "probe": OKABE_ITO["bluish_green"],           # the backward +1 sideband
+    "F = 1 repumper": OKABE_ITO["orange"],        # the forward +1 sideband
+    "F = 2 repumper": OKABE_ITO["sky_blue"],      # the backward carrier
     "interference sublevel": OKABE_ITO["vermilion"],     # the first (clock) Lambda system and its dark state
     "second dark state": OKABE_ITO["reddish_purple"],   # the second Lambda system and its dark state, from chapter 6
     "master equation": OKABE_ITO["black"],        # an exact numerical solution: the master equation or a diagonalization
@@ -40,12 +43,13 @@ COLOR = {
     "reduced recoil": OKABE_ITO["sky_blue"],
 }
 SIDEBAND = {0: "carrier", 1: "+1 sideband", -1: "-1 sideband"}
-# each tone of the repository: its sideband and its direction (+1 forward along +z, -1 backward along -z)
+# each tone of the repository: its sideband of the electro-optic modulator and its direction (+1 forward along +z, -1 backward along -z)
 TONES = {"control": (0, +1), "probe": (1, -1), "F = 1 repumper": (1, +1), "F = 2 repumper": (0, -1)}
 
 
 def tone_color(name):
-    return COLOR[SIDEBAND[TONES[name][0]]]
+    """the color of a tone of TONES, one per tone"""
+    return COLOR[name]
 DASHED = (0, (4.0, 2.0))
 LINESTYLE = {"master equation": "-", "closed form": DASHED, "reduced recoil": (0, (1.0, 1.5))}
 MARKER = {"master equation": "o", "closed form": "s", "reduced recoil": "^"}

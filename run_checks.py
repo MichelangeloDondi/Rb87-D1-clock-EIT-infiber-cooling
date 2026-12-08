@@ -1,7 +1,7 @@
 """Every test and check of the study in one command:
 
     python run_checks.py          all of them
-    python run_checks.py core     the tests of the shared code in core/
+    python run_checks.py core     the tests of the shared code in core/ and the self-tests of the tools in tools/
     python run_checks.py 01       the checks of the chapters whose folder starts with 01
 
 Each test prints one line PASS or FAIL per check, with its numbers. The command ends with the number of failures and exits with 1 if there
@@ -19,10 +19,10 @@ only = sys.argv[1:]
 failed = 0
 
 
-def run(label, path, cwd):
+def run(label, path, cwd, *args):
     global failed
     t = time.time()
-    r = subprocess.run([sys.executable, path], cwd=cwd, capture_output=True, text=True, env=ENV)
+    r = subprocess.run([sys.executable, path, *args], cwd=cwd, capture_output=True, text=True, env=ENV)
     lines = [l for l in r.stdout.splitlines() if l.startswith(("PASS", "FAIL"))]
     bad = r.returncode != 0 or not lines or any(l.startswith("FAIL") for l in lines)
     failed += bad
@@ -37,6 +37,9 @@ core = os.path.join(ROOT, "core")
 if not only or "core" in only:
     for name in sorted(f for f in os.listdir(core) if f.startswith("test_") and f.endswith(".py")):
         run("core/" + name, os.path.join(core, name), ROOT)
+    tools = os.path.join(ROOT, "tools")
+    for name in sorted(f for f in os.listdir(tools) if f.endswith(".py")):
+        run("tools/" + name, os.path.join(tools, name), ROOT, "--self-test")
 for chapter in sorted(d for d in os.listdir(ROOT) if d[:2].isdigit() and os.path.isdir(os.path.join(ROOT, d))):
     if only and not any(chapter.startswith(o) for o in only):
         continue

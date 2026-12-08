@@ -4,7 +4,7 @@ In the apparatus, a single laser supplies the four tones of chapter 3. A fiber e
 
 ![The D1 manifold with the four tones of one laser at the optimum](images/fig1_scheme.png)
 
-*Figure 4.1. The optimum of Table 4.1. (a) The colors of the arrows identify the sideband of the electro-optic modulator, and the line styles the forward and the backward beam. (b–e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted): the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones, whose distances from the sublevels are the detunings of the table; a tag at the edge of a panel names a virtual level beyond it.*
+*Figure 4.1. The optimum of Table 4.1. (a) Each tone has its own color, the same in every chapter, and the line style distinguishes the forward beam (solid) from the backward beam (dashed); the breaks of the frequency axis are visual cuts labeled with the intervals they remove. The settings of the modulators stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum; an excited sublevel outside the coherent Λ system holds the population that the adiabatically eliminated couplings drive into it. The table lists every transition with its dipole factor, Rabi frequency, detuning and saturation parameter s, those beyond the drawn range included. (b–e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right: the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement; the distances of the virtual levels from the sublevels are the detunings of the table, and a tag at the edge of a panel names a virtual level beyond it.*
 
 **Result.** With one laser, the axial motion cools from ⟨n⟩ = <!--v:nstart-->1.680<!--/v--> to <!--v:n10-->3.26 × 10⁻²<!--/v--> in 10 ms, <!--v:factor-->20<!--/v--> times the value of chapter 3, and the axial ground level then holds a fraction <!--v:P0-->0.9778<!--/v--> of the atoms. The configuration of chapter 3, realized with one laser, gives <!--v:n10_previous_config-->1.55 × 10⁻¹<!--/v-->, and re-optimizing lowers it by a factor of <!--v:gain-->4.8<!--/v-->. The optimum takes the largest back-reflection, R = <!--v:R-->0.5<!--/v-->, and a small modulation index, β = <!--v:beta-->0.550<!--/v-->. There the F = 1 repumper, which the comb ties to the probe, is as weak as the comb allows, and <!--v:inside-->0.96<!--/v--> of the atoms remain in the clock pair. The backward beam is shifted by f_A = <!--v:aom-->−925.0<!--/v--> MHz, and the modulator runs at f_EOM = <!--v:eom-->7759.7<!--/v--> MHz.
 
@@ -17,7 +17,9 @@ In the apparatus, a single laser supplies the four tones of chapter 3. A fiber e
 | control: Ω_c/2π | 6.02 MHz |
 | probe: Ω_p/2π | 0.702 MHz |
 | probe ratio r = Ω_p/Ω_c, placement p | 0.1167, 1.0582 |
-| acousto-optic shift f_A, back-reflection R | −925.0 MHz, 0.5000 |
+| magnetic field along the fiber axis B | none |
+| acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −925.0 MHz, 462.5 MHz, −1 |
+| back-reflection R, a setting of at most 0.5 | 0.5000, at this bound |
 | electro-optic modulator: f_EOM, index β | 7759.7 MHz, 0.5497 |
 | forward power at the atoms | 0.088 µW |
 | repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1770.2 MHz, −79.8 MHz |
@@ -35,17 +37,18 @@ In the apparatus, a single laser supplies the four tones of chapter 3. A fiber e
 |---|---|---|
 | trap wavelength | 1064 nm | the lattice depth, the axial frequency and the Lamb–Dicke parameter |
 | trap beams | two counter-propagating beams of 500 mW each, with the same linear polarization | a standing wave with an antinode intensity of four times the peak intensity of one beam |
-| trap beams, stronger | two counter-propagating beams of 1 W each, with the same linear polarization | enters in chapter 14 |
+| trap beams, stronger | two counter-propagating beams of 1 W each, with the same linear polarization | enters in chapter 16 |
 | trap mode | LP01, 1/e² intensity radius 19 µm | the intensity on the fiber axis |
 | lattice depth U/h on the axis | 11.19 MHz (536.9 µK) | derived |
 | axial trap frequency ω_z/2π | 301.24 kHz | derived from the curvature of the site at its bottom |
 | Lamb–Dicke parameter η of one 795 nm photon | 0.110 | derived |
 | axial motion, lattice site | bound states of the site U sin²(k_t z) of the standing wave | 46 levels kept; a recoil above them is loss |
+| axial motion, lattice site, truncated | the lowest 20 bound states of the site where the atom is, or all of them where the site holds fewer | enters in chapter 9 |
 | cooling transition | D1 line, 794.98 nm, Γ/2π = 5.75 MHz | the Λ system \|1,−1⟩, \|2,+1⟩, \|2′,0⟩ |
 | control and probe | control σ⁻ along +z on \|2,+1⟩ → \|2′,0⟩; probe σ⁺ along −z on \|1,−1⟩ → \|2′,0⟩ | the two fields of the Λ system; their detunings and powers are the four settings |
 | 795 nm mode | LP01 with the 1/e² intensity radius of the 1064 nm mode, 19 µm, as an assumption | the Rabi frequency per unit power |
-| 795 nm mode, revised | LP01 of the fiber whose 1064 nm mode has a 1/e² intensity radius of 19 µm | enters in chapter 11 |
-| start, radial/axial temperature, in the lattice site | \|1,−1⟩; default 200/30 µK (⟨n⟩ = 1.680); colder 100/15 µK (⟨n⟩ = 0.632); hotter 400/60 µK (⟨n⟩ = 3.969) | the axial temperature sets the thermal distribution over the bound levels of the site; the radial temperature acts from chapter 8 |
+| 795 nm mode, revised | LP01 of the fiber whose 1064 nm mode has a 1/e² intensity radius of 19 µm | enters in chapter 13 |
+| start: internal state, radial/axial temperature, in the lattice site | all atoms in \|1,−1⟩, every other sublevel empty; default 200/30 µK (⟨n⟩ = 1.680); colder 100/15 µK (⟨n⟩ = 0.632); hotter 400/60 µK (⟨n⟩ = 3.969) | the internal state is that of a complete optical pumping, which chapter 12 adds to the model; the axial temperature sets the thermal distribution over the bound levels of the site; the radial temperature acts from chapter 8 |
 | cooling time | 10 ms | the figure of merit ⟨n⟩ after this time |
 | excited hyperfine interval | 816.66 MHz | the sixteen sublevels of the D1 line |
 | repumping tones | F = 1 repumper σ⁻ along +z; F = 2 repumper σ⁺ along −z | return the atom to the clock pair; their detunings and powers are settings |
@@ -56,7 +59,8 @@ In the apparatus, a single laser supplies the four tones of chapter 3. A fiber e
 | trap polarization | linear, transverse to the axis | enters in chapter 5 |
 | position of the atoms | on the fiber axis, at the bottom of a lattice site | all atoms share the same dynamics |
 | position of the atoms, distributed | Maxwell–Boltzmann in the radial and axial potential at the temperatures of the start | enters in chapter 8 |
-| radial motion | classical, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 9 |
+| radial motion | classical orbits of the bound atoms, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 9 |
+| radial motion, followed | classical orbits of the bound atoms, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 10 |
 | spontaneous emission | quantum jumps, each with the axial recoil and the transverse recoil of the emitted photon | enters in chapter 10 |
 <!-- end parameters -->
 
@@ -64,7 +68,7 @@ In the apparatus, a single laser supplies the four tones of chapter 3. A fiber e
 
 ## 4.2 Modulator sidebands as tones
 
-Given the probe and the control, the acousto-optic shift places both repumpers: the F = 2 repumper at the control frequency plus f_A, and the F = 1 repumper at the probe frequency minus f_A. Their powers follow from R: the F = 2 repumper carries R times the control power, and the F = 1 repumper carries the probe power divided by R. The two repumpers cannot both lie on their transitions to F′ = 1 (Appendix C). The optimum places the F = 2 repumper <!--v:rep2-->−79.8<!--/v--> MHz from |2,−1⟩ → |1′,0⟩, and the F = 1 repumper then lies <!--v:rep1-->+1770.2<!--/v--> MHz from |1,+1⟩ → |1′,0⟩, about 1 GHz above the transitions from F = 1 to F′ = 2. The back-reflection trades the F = 1 repumper power, which falls as 1/R, against the F = 2 repumper power, which grows as R. The optimum takes R at its bound, where the F = 1 repumper is weakest, Ω₀/2π = <!--v:rabi_rep1-->3.4<!--/v--> MHz. The forward power at the atoms is <!--v:forward-->0.088<!--/v--> µW. At the modulation index of the optimum the lower first-order sideband carries <!--v:lower-->7.0<!--/v--> percent of the forward power, as much as the upper one, and each second-order sideband <!--v:second-->0.14<!--/v--> percent. This chapter omits them. Adding them as further tones changes ⟨n⟩ after 10 ms by <!--v:sidebands_change-->+0.02<!--/v--> percent ([validation](VALIDATION.md)), and chapter 13 includes them.
+Given the probe and the control, the acousto-optic shift places both repumpers: the F = 2 repumper at the control frequency plus f_A, and the F = 1 repumper at the probe frequency minus f_A. Their powers follow from R: the F = 2 repumper carries R times the control power, and the F = 1 repumper carries the probe power divided by R. The two repumpers cannot both lie on their transitions to F′ = 1 (Appendix C). The optimum places the F = 2 repumper <!--v:rep2-->−79.8<!--/v--> MHz from |2,−1⟩ → |1′,0⟩, and the F = 1 repumper then lies <!--v:rep1-->+1770.2<!--/v--> MHz from |1,+1⟩ → |1′,0⟩, about 1 GHz above the transitions from F = 1 to F′ = 2. The back-reflection trades the F = 1 repumper power, which falls as 1/R, against the F = 2 repumper power, which grows as R. The optimum takes R at its bound, where the F = 1 repumper is weakest, Ω₀/2π = <!--v:rabi_rep1-->3.4<!--/v--> MHz. The forward power at the atoms is <!--v:forward-->0.088<!--/v--> µW. At the modulation index of the optimum the lower first-order sideband carries <!--v:lower-->7.0<!--/v--> percent of the forward power, as much as the upper one, and each second-order sideband <!--v:second-->0.14<!--/v--> percent. This chapter omits them. Adding them as further tones changes ⟨n⟩ after 10 ms by <!--v:sidebands_change-->+0.02<!--/v--> percent ([validation](VALIDATION.md)), and chapter 15 includes them.
 
 ## 4.3 Clock-state light shifts and scattering
 

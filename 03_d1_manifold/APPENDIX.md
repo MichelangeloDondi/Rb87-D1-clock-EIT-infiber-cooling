@@ -10,7 +10,7 @@ A_q[e, g] = \frac{\langle e|d_q|g\rangle}{\langle J\|er\|J'\rangle} \qquad (A1)
 
 follow from the diagonalization of the hyperfine, Zeeman and Stark terms in the basis |m_J⟩|m_I⟩ ([`core/structure.py`](../core/structure.py)); in this chapter the field and the lattice light are absent, so the sublevels of each hyperfine level are degenerate. The decay rate from e to g is Γ Σ_q |A_q[e, g]|², and these rates sum to Γ over g.
 
-A tone of frequency f, measured from the D1 line between the hyperfine centers of gravity, with polarization q (+1 for σ⁺, −1 for σ⁻), direction s = ±1 along the axis and reduced Rabi frequency Ω₀ = ⟨J‖er‖J′⟩E₀/ħ drives every transition g → e with A_q[e, g] ≠ 0, with the Rabi frequency and the detuning, both angular frequencies,
+A tone of frequency f, measured from the D1 line between the hyperfine centers of gravity, with polarization q (+1 for σ⁺, −1 for σ⁻), direction ζ = ±1 along the axis and reduced Rabi frequency Ω₀ = ⟨J‖er‖J′⟩E₀/ħ drives every transition g → e with A_q[e, g] ≠ 0, with the Rabi frequency and the detuning, both angular frequencies,
 
 ```math
 \Omega_{ge} = \Omega_0 A_q[e, g], \qquad D_{ge} = 2\pi f - \frac{E_e - E_g}{\hbar}, \qquad (A2)
@@ -36,7 +36,7 @@ and excites it at the rate
 \kappa_{ge} = \frac{\Gamma\Omega_{ge}^2}{\Gamma^2 + 2\Omega_{ge}^2 + 4D_{ge}^2}, \qquad (A4)
 ```
 
-after which e decays to each ground sublevel g′ with the branching ratio |A_{q′}[e, g′]|², through a photon of polarization q′. The emitted photon imparts the recoil exp[−iηu(a + a†)], with the projection u of its direction on the axis distributed as 3(1 + u²)/8 for σ photons and 3(1 − u²)/4 for π photons. Each eliminated process is a jump of the master equation from g to g′ with the rate κ_ge|A_{q′}[e, g′]|² and the recoil exp[i(s − u)η(a + a†)]; the shifts of |1,−1⟩ and |2,+1⟩ enter the Hamiltonian of the coherent block, and the rates enter its decay operator.
+after which e decays to each ground sublevel g′ with the branching ratio |A_{q′}[e, g′]|², through a photon of polarization q′. The emitted photon imparts the recoil exp[−iηu(a + a†)], with the projection u of its direction on the axis distributed as 3(1 + u²)/8 for σ photons and 3(1 − u²)/4 for π photons. Each eliminated process is a jump of the master equation from g to g′ with the rate κ_ge|A_{q′}[e, g′]|² and the recoil exp[i(ζ − u)η(a + a†)]; the shifts of |1,−1⟩ and |2,+1⟩ enter the Hamiltonian of the coherent block, and the rates enter its decay operator.
 
 The eliminated couplings also shift the excited sublevel |2′,0⟩ of the coherent block, through the tones that couple it to the other ground sublevels, each by −ħΩ_ge²/4D_ge for a large detuning. At the optimum the largest of these shifts comes from the <!--v:e_dominant-->control<!--/v-->. Their sum, h × <!--v:e_shift-->+1.4<!--/v--> kHz, changes Δ by the opposite amount and so moves the narrow resonance, through dδ₊/dΔ = [Δ/(Δ² + Ω²)^{1/2} − 1]/2, by <!--v:e_narrow-->5.6<!--/v--> Hz, far below its width γ₊/2π = <!--v:width-->22.63<!--/v--> kHz. The model neglects this shift.
 

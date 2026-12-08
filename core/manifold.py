@@ -57,6 +57,11 @@ def internal_populations(L, x):
     return [o / tot for o in out]
 
 
+def _moving(problem):
+    """whether the problem is a cloud with the radial motion of its atoms (core.orbits), which computes its own results"""
+    return getattr(problem, "quasistatic", False)
+
+
 def _cloud(problem, start):
     """the sites and weights of a cloud (core.cloud) for the start, or None for an atom on the axis"""
     c = getattr(problem, "cloud", None)
@@ -73,6 +78,8 @@ def _local_N(problem, site, N, cap=False):
 
 def after(problem, s, N=None, start="default", nodes=None, m=LB.KRYLOV_DIM, t_us=TIME_US):
     """<n> after the time t from the named start, and the fraction of atoms lost; for a cloud, the mean over the atoms still trapped"""
+    if _moving(problem):
+        return problem.variant(**{k: v for k, v in dict(levels=N, nodes=nodes, m=m).items() if v is not None}).after(s, start, t_us)
     c = _cloud(problem, start)
     if c is not None:
         out = np.array([after(site, s, _local_N(problem, site, N), start, nodes, m, t_us) for site in c["sites"]])
@@ -83,9 +90,12 @@ def after(problem, s, N=None, start="default", nodes=None, m=LB.KRYLOV_DIM, t_us
     return occupation(L, x), 1 - float(np.real(L.trace(x)))
 
 
-def stationary(problem, s, N=N_STATIONARY):
-    """<n> in the (quasi-)stationary state and the loss rate (1/s); for a cloud, the means over its sites"""
-    c = _cloud(problem, "default")
+def stationary(problem, s, N=N_STATIONARY, start="default"):
+    """<n> in the (quasi-)stationary state and the loss rate (1/s); for a cloud, the means over the sites of the cloud of the start, with
+    its initial weights (the quasi-stationary state of each site, which a site with losses only approaches)"""
+    if _moving(problem):
+        return problem.stationary(s, start)
+    c = _cloud(problem, start)
     if c is not None:
         out = np.array([stationary(site, s, _local_N(problem, site, N, cap=True)) for site in c["sites"]])
         return float(c["weights"] @ out[:, 0]), float(c["weights"] @ out[:, 1])
@@ -98,6 +108,8 @@ def evolution(problem, s, times_us, start="default", kept=False):
     """<n>(t), the axial populations and the internal populations at the given times (t > 0), and with kept the fraction of atoms still
     trapped; for a cloud, the means over the atoms of its sites still trapped, as in after(), the axial populations of each site padded
     to problem.N levels, so that <n>, the populations and the internal populations describe the same atoms"""
+    if _moving(problem):
+        return problem.evolution(s, times_us, start, kept)
     c = _cloud(problem, start)
     if c is not None:
         parts = [evolution(site, s, times_us, start, kept=True) for site in c["sites"]]
@@ -161,14 +173,16 @@ def pattern_search(problem, x0, start, pool, max_iterations=60, scale=1.0, expan
 def _scan_point(args):
     problem, x, start = args
     s = problem.settings(x)
-    return dict(n_10ms=after(problem, s, start=start)[0], n_ss=stationary(problem, s)[0])
+    return dict(n_10ms=after(problem, s, start=start)[0], n_ss=stationary(problem, s, start=start)[0])
 
 
 def start_record(problem, start):
     """the start of config.py with the mean occupation of its thermal distribution over the kept levels of the problem's motion (for a cloud,
     the mean over its sites)"""
     c = _cloud(problem, start)
-    if c is not None:
+    if _moving(problem):
+        nbar = problem.nbar(start)
+    elif c is not None:
         nbar = sum(w * float(site.thermal(O.par.STARTS[start][1]) @ np.arange(site.N)) for w, site in zip(c["weights"], c["sites"]))
     else:
         p = MO.thermal(problem.motion, problem.N, O.par.STARTS[start][1])
@@ -178,6 +192,8 @@ def start_record(problem, start):
 
 def initial_populations(problem, s, start):
     """the axial populations of the start at t = 0 (for a cloud, the mean over its sites, padded to problem.N levels)"""
+    if _moving(problem):
+        return problem.initial_populations(start)
     c = _cloud(problem, start)
     if c is not None:
         return list(sum(w * np.pad(np.array(initial_populations(site, s, start)), (0, problem.N - site.N))
@@ -230,7 +246,7 @@ def run_optimum(problem, directory, x0, start="default", workers=WORKERS, resume
     search = O.filename("search", start)
     O.save(directory, search, dict(x=x.tolist(), n_10ms=float(np.exp(fx)), seconds=time.time() - t0, **info))
     n10, lost = after(problem, s, start=start)
-    nss, loss_rate = stationary(problem, s)
+    nss, loss_rate = stationary(problem, s, start=start)
     n_t, _, _ = evolution(problem, s, O.CURVE_TIMES_US, start)
     later = [t for t in O.DYNAMICS_TIMES_US if t > 0]
     _, pops, internal = evolution(problem, s, later, start)
@@ -286,7 +302,7 @@ def _validate(args):
     if name == "krylov":
         return name, after(problem, s, m=36, start=start)[0]
     if name == "stationary N=29":
-        return name, stationary(problem, s, N=29)[0]
+        return name, stationary(problem, s, N=29, start=start)[0]
 
 
 def run_validation(problem, directory, start="default", workers=WORKERS, extra=()):
@@ -295,6 +311,13 @@ def run_validation(problem, directory, start="default", workers=WORKERS, extra=(
     state with more levels; extra is a list of (name, function(problem, s, start)) computed in parallel with it"""
     opt = O.load(directory, O.filename("optimum", start))
     s = problem.settings(np.array(opt["refinement"]["x"]))
+    if _moving(problem):
+        with Pool(workers) as pool:
+            out = pool.map(_validate_moving, [(problem, key, s, start) for key in problem.validation_keys()], chunksize=1)
+        data = dict(out)
+        data["krylov_curves"] = max(q["krylov_error"] for q in problem.tables(s, start))
+        O.save(directory, O.filename("validation", start), data)
+        return
     names = ["N=%d" % N for N in (problem.N - 8, problem.N - 4, problem.N)] + ["nodes", "krylov", "stationary N=29"]
     with Pool(workers) as pool:
         out = pool.map(_validate, [(problem, n, s, start) for n in names], chunksize=1)
@@ -304,13 +327,19 @@ def run_validation(problem, directory, start="default", workers=WORKERS, extra=(
     O.save(directory, O.filename("validation", start), data)
 
 
+def _validate_moving(args):
+    problem, key, s, start = args
+    return key, problem.validate(key, s, start)
+
+
 def _extra(args):
     f, problem, s, start = args
     return f(problem, s, start)
 
 
 def run_curves(problem, directory, start="default"):
-    """<n>(t), the populations and the internal populations after 10 ms at a stored optimum, computed again with the present code"""
+    """<n>(t), the populations, the internal populations after 10 ms and the stationary <n> at a stored optimum, computed again with the
+    present code"""
     name = O.filename("optimum", start)
     o = O.load(directory, name)
     s = problem.settings(np.array(o["refinement"]["x"]))
@@ -318,7 +347,8 @@ def run_curves(problem, directory, start="default"):
     later = [t for t in O.DYNAMICS_TIMES_US if t > 0]
     _, pops, internal = evolution(problem, s, later, start)
     o["populations"] = [[float(v) for v in initial_populations(problem, s, start)]] * (len(O.DYNAMICS_TIMES_US) - len(later)) + pops
-    o.update(n_t=n_t, P0_10ms=o["populations"][-1][0], internal_10ms=internal[-1])
+    nss, loss_rate = stationary(problem, s, start=start)
+    o.update(n_t=n_t, P0_10ms=o["populations"][-1][0], internal_10ms=internal[-1], n_ss=nss, loss_rate_per_s=loss_rate)
     O.save(directory, name, o)
 
 

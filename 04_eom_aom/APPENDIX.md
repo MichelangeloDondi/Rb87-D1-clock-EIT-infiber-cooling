@@ -14,7 +14,7 @@ the output is a comb of sidebands at $`\nu_L + n f_\mathrm{EOM}`$ with the ampli
 2. A phase modulator produces the lower and the upper sideband of each order with the same power. For a small index, $`J_0 \simeq 1 - \beta^2/4`$, $`J_{\pm 1} \simeq \pm\beta/2`$ and $`J_{\pm 2} \simeq \beta^2/8`$, so that the second-order sidebands carry the fraction $`\beta^4/64`$ of the carrier power.
 3. The ratio $`J_1(\beta)/J_0(\beta)`$ increases monotonically from 0 to infinity as $`\beta`$ increases from 0 to 2.405, so that any ratio of the first sideband to the carrier corresponds to one index.
 
-This chapter retains the carrier and the upper first-order sideband, $`n = 0`$ and $`n = +1`$. The lower first-order and the second-order sidebands drive every transition far from resonance, but at a large modulation index they carry as much power as the retained sidebands. Chapter 13 includes them, and the [validation](VALIDATION.md) evaluates their effect at the optimum.
+This chapter retains the carrier and the upper first-order sideband, $`n = 0`$ and $`n = +1`$. The lower first-order and the second-order sidebands drive every transition far from resonance, but at a large modulation index they carry as much power as the retained sidebands. Chapter 15 includes them, and the [validation](VALIDATION.md) evaluates their effect at the optimum.
 
 ## B. Acousto-optic modulator and back-reflection
 

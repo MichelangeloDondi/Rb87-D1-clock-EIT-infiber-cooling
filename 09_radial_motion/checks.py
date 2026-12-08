@@ -1,6 +1,6 @@
-"""The checks of chapter 9: the incoherent treatment of the tones outside the coherent blocks, the field inside its range of search, and the
-checks that every chapter on the D1 manifold runs (core/chapter.py) on the optimum of each start, the map, the validation, the pages and the
-figures, with one recomputation of the optimum.
+"""The checks of chapter 9: the incoherent treatment of the tones outside the coherent blocks, the field inside its range of search, the radial
+motion at the optimum, and the checks that every chapter on the D1 manifold runs (core/chapter.py) on the optimum of each start, the map, the
+validation, the pages and the figures, with one recomputation of the optimum.
 One line PASS or FAIL per check.
 
     python checks.py
@@ -28,6 +28,11 @@ for start in chapter.starts(plots.RESULTS):
            "%.4f" % inside)
     report("start %s: the field lies within its range of search" % start, abs(s.B_G) < plots.PROBLEM.B_RANGE_G - 1e-6, "%+.3f G" % s.B_G)
 o = O.load(plots.RESULTS, "optimum.json")
+orbits = O.load(plots.RESULTS, "orbits.json")["starts"]["default"]
+report("the radial motion at the optimum gives the stored <n> after 10 ms of the cloud", abs(orbits["n_10ms"] / o["n_10ms"] - 1) < 1e-6,
+       "%.6e against %.6e" % (orbits["n_10ms"], o["n_10ms"]))
+report("the fractions of atoms left out are those of the model stored with the optimum",
+       orbits["left_out"] == o["model"]["radial"]["left_out"]["default"])
 plots.PROBLEM.settings(np.array(o["refinement"]["x"]))
 chapter.manifold(HERE, plots.PROBLEM, plots.page_content())
 finish()

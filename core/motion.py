@@ -69,7 +69,24 @@ def _site(power_W, scale=1.0):
     V = np.where(np.abs(phase) <= np.pi / 2, U * np.sin(phase) ** 2, U)
     kinetic = -(wz / 4) * ((a - a.T) @ (a - a.T))                  # p^2 / 2m in units of h x MHz
     E, vec = np.linalg.eigh(kinetic + (W * V[None, :]) @ W.T)
-    return E - E[0], vec, lam, W
+    return E - E[0], _fix_signs(vec), lam, W
+
+
+def _fix_signs(vec):
+    """the bound states with a fixed sign, which eigh leaves free: an even state positive at the center of the site, an odd state with a
+    positive slope there. The value and the slope at the center follow from the harmonic components through phi_k(0), with
+    phi_(k+2)(0) / phi_k(0) = -((k + 1) / (k + 2))^(1/2), and phi_k'(0) proportional to k^(1/2) phi_(k-1)(0) - (k + 1)^(1/2) phi_(k+1)(0).
+    The convention is smooth in the depth of the site, so that sites of different depth, whose generators chapter 9 adds level by level,
+    share it, on every platform"""
+    K = vec.shape[0]
+    f0 = np.zeros(K + 1)
+    f0[0] = 1.0
+    for j in range(0, K - 1, 2):
+        f0[j + 2] = -f0[j] * np.sqrt((j + 1) / (j + 2))
+    f1 = np.array([np.sqrt(j) * f0[j - 1] - np.sqrt(j + 1) * f0[j + 1] if j % 2 else 0.0 for j in range(K)])
+    even = (vec[0::2, :] ** 2).sum(axis=0) > 0.5
+    value = np.where(even, f0[:K] @ vec, f1 @ vec)
+    return vec * np.where(value < 0, -1.0, 1.0)[None, :]
 
 
 def thermal(motion, N, T_uK):

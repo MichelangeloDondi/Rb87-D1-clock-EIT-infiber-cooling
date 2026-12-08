@@ -26,8 +26,8 @@ The probe is the upper sideband of the backward beam and the control the carrier
 
 ## Sidebands of the electro-optic modulator
 
-Chapters 4 to 7 keep the carrier and the upper first-order sideband, which carry the four tones. The lower first-order and the second-order sidebands (±2) add tones that the model omits; chapter 13 includes them and reports their relative weight.
+Chapters 4 to 7 keep the carrier and the upper first-order sideband, which carry the four tones. The lower first-order and the second-order sidebands (±2) add tones that the model omits; chapter 15 includes them and reports their relative weight.
 
 ## Back-reflection and the acoustic shift
 
-A single laser, one electro-optic modulator and a retro-reflection through an acousto-optic modulator generate all four tones, which ties the repumpers to the probe and the control through f_EOM, f_A and R. A fiber Bragg grating that separates the probe from the control would remove the back-reflection and the acoustic shift and free the Rabi frequencies and detunings of the tones, at the cost of stabilizing the grating and of generating the repumpers separately, for instance from further acousto-optic modulators or from a second radio-frequency tone on the modulator. Chapter 18 computes what this freedom gains.
+A single laser, one electro-optic modulator and a retro-reflection through an acousto-optic modulator generate all four tones, which ties the repumpers to the probe and the control through f_EOM, f_A and R. A fiber Bragg grating that separates the probe from the control would remove the back-reflection and the acoustic shift and free the Rabi frequencies and detunings of the tones, at the cost of stabilizing the grating and of generating the repumpers separately, for instance from further acousto-optic modulators or from a second radio-frequency tone on the modulator. Chapter 20 computes what this freedom gains.

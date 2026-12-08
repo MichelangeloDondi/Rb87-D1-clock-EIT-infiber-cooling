@@ -1,5 +1,26 @@
 {
- "fig1_trajectories": {
-  "../results/trajectories.json": "cf8594ce134f9fae631e8ac9e2e79fc8a7fd0bda8e53485665da0e730a578e27"
+ "fig1_scheme": {
+  "../results/optimum.json": "587d36fe31640fcfd44aaffd92a26dcff1f9e587b2164b44105f3c38b3d8d086"
+ },
+ "fig2_check": {
+  "../../09_radial_motion/results/optimum.json": "ac64e8063781949f1b82de0b804ff069b23a4417b1bbbe5ec4af716d2abe81c5",
+  "../../09_radial_motion/results/orbits.json": "baf9a78f3789032aaa73d7e0e09723f2ea5f8614e435411cec2ea5574e14af0d",
+  "../results/fixed.json": "edcd081932007343587533e0d51f3733a78aa077e004753d15484d23ff94c6e3",
+  "../results/previous.json": "dc2080b97d005fab893f3128925d669b7f589cd7d00f1efe599ec4e94bea4935"
+ },
+ "fig3_map": {
+  "../results/map.json": "e8489c5582dcf8bb521c0262cceb2964f65bc89b9025a1e598ee0433f3ef1ee8",
+  "../results/optimum.json": "587d36fe31640fcfd44aaffd92a26dcff1f9e587b2164b44105f3c38b3d8d086"
+ },
+ "fig4_optimum": {
+  "../../09_radial_motion/results/optimum.json": "ac64e8063781949f1b82de0b804ff069b23a4417b1bbbe5ec4af716d2abe81c5",
+  "../results/optimum.json": "587d36fe31640fcfd44aaffd92a26dcff1f9e587b2164b44105f3c38b3d8d086",
+  "../results/previous.json": "dc2080b97d005fab893f3128925d669b7f589cd7d00f1efe599ec4e94bea4935"
+ },
+ "fig5_fano": {
+  "../results/optimum.json": "587d36fe31640fcfd44aaffd92a26dcff1f9e587b2164b44105f3c38b3d8d086"
+ },
+ "fig6_trajectories": {
+  "../results/trajectories.json": "41ac6870b57d2d99433fc3df7e2dc86e033d3d9f234aef8c2379aae8fb09ffd0"
  }
 }

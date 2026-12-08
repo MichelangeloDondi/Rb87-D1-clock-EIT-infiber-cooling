@@ -24,6 +24,12 @@ class Parameter:
     until: int = 99      # the last chapter in which it is used with this value
 
 
+def _levels():
+    """the axial levels kept at each distance from the axis by the radial motion (core.orbits, imported here late: it imports this module)"""
+    from . import orbits
+    return orbits.LEVELS
+
+
 def _fmt(x, digits):
     return "%.*f" % (digits, x)
 
@@ -37,9 +43,9 @@ def _lattice_occupation(T_uK):
 PARAMETERS = [
     Parameter("trap wavelength", "%g nm" % config.TRAP_WAVELENGTH_NM, "the lattice depth, the axial frequency and the Lamb–Dicke parameter", 1),
     Parameter("trap beams", "two counter-propagating beams of %g mW each, with the same linear polarization" % (1e3 * trap.TRAP_POWER_W),
-              "a standing wave with an antinode intensity of four times the peak intensity of one beam", 1, 13),
+              "a standing wave with an antinode intensity of four times the peak intensity of one beam", 1, 15),
     Parameter("trap beams, stronger", "two counter-propagating beams of %g W each, with the same linear polarization" % config.TRAP_POWER_STRONG_W,
-              "a deeper lattice, a higher axial frequency and a smaller Lamb–Dicke parameter", 14, 14),
+              "a deeper lattice, a higher axial frequency and a smaller Lamb–Dicke parameter", 16, 16),
     Parameter("trap mode", "LP01, 1/e² intensity radius %g µm" % trap.MODE_RADIUS_UM, "the intensity on the fiber axis", 1),
     Parameter("lattice depth U/h on the axis", "%s MHz (%s µK)" % (_fmt(trap.depth_MHz(), 2), _fmt(trap.depth_uK(), 1)), "derived", 1),
     Parameter("axial trap frequency ω_z/2π", "%s kHz" % _fmt(trap.axial_frequency_kHz(), 2), "derived from the curvature of the site at its bottom", 1),
@@ -47,23 +53,27 @@ PARAMETERS = [
     Parameter("axial motion", "harmonic oscillator of frequency ω_z, the curvature of the site", "%d levels below the depth kept; a recoil "
               "above them is loss" % trap.bound_levels(), 1, 1),
     Parameter("axial motion, lattice site", "bound states of the site U sin²(k_t z) of the standing wave",
-              "%d levels kept; a recoil above them is loss" % motion.LATTICE.bound, 2),
+              "%d levels kept; a recoil above them is loss" % motion.LATTICE.bound, 2, 8),
+    Parameter("axial motion, lattice site, truncated", "the lowest {levels} bound states of the site where the atom is, or all of them where "
+              "the site holds fewer", "a recoil above them is loss", 9),
     Parameter("cooling transition", "D1 line, %s nm, Γ/2π = %s MHz" % (_fmt(k.D1["wavelength_nm"], 2), _fmt(k.D1["gamma_MHz"], 2)),
               "the Λ system \\|1,−1⟩, \\|2,+1⟩, \\|2′,0⟩", 1),
     Parameter("control and probe", "control σ⁻ along +z on \\|2,+1⟩ → \\|2′,0⟩; probe σ⁺ along −z on \\|1,−1⟩ → \\|2′,0⟩",
               "the two fields of the Λ system; their detunings and powers are the four settings", 1),
     Parameter("795 nm mode", "LP01 with the 1/e² intensity radius of the 1064 nm mode, %g µm, as an assumption" % trap.MODE_RADIUS_UM,
-              "the Rabi frequency per unit power", 1, 10),
+              "the Rabi frequency per unit power", 1, 12),
     Parameter("795 nm mode, revised", "LP01 of the fiber whose 1064 nm mode has a 1/e² intensity radius of %g µm" % trap.MODE_RADIUS_UM,
-              "the Rabi frequency per unit power", 11),
-    Parameter("start, radial/axial temperature", "\\|1,−1⟩; %s" % "; ".join(
+              "the Rabi frequency per unit power", 13),
+    Parameter("start: internal state, radial/axial temperature", "all atoms in \\|1,−1⟩, every other sublevel empty; %s" % "; ".join(
         "%s %g/%g µK (⟨n⟩ = %s)" % (k, STARTS[k][0], STARTS[k][1], _fmt(trap.thermal_occupation(STARTS[k][1]), 3))
         for k in ("default", "colder", "hotter")),
-        "the axial temperature sets the thermal distribution over the harmonic levels; the radial temperature acts from chapter 8", 1, 1),
-    Parameter("start, radial/axial temperature, in the lattice site", "\\|1,−1⟩; %s" % "; ".join(
+        "the internal state is that of a complete optical pumping, which chapter 12 adds to the model; the axial temperature sets the "
+        "thermal distribution over the harmonic levels; the radial temperature acts from chapter 8", 1, 1),
+    Parameter("start: internal state, radial/axial temperature, in the lattice site", "all atoms in \\|1,−1⟩, every other sublevel empty; %s" % "; ".join(
         "%s %g/%g µK (⟨n⟩ = %s)" % (k, STARTS[k][0], STARTS[k][1], _fmt(_lattice_occupation(STARTS[k][1]), 3))
         for k in ("default", "colder", "hotter")),
-        "the axial temperature sets the thermal distribution over the bound levels of the site; the radial temperature acts from chapter 8", 2),
+        "the internal state is that of a complete optical pumping, which chapter 12 adds to the model; the axial temperature sets the "
+        "thermal distribution over the bound levels of the site; the radial temperature acts from chapter 8", 2),
     Parameter("cooling time", "%g ms" % COOLING_TIME_MS, "the figure of merit ⟨n⟩ after this time", 1),
     Parameter("excited hyperfine interval", "%s MHz" % _fmt(k.EXCITED_HFS_MHZ, 2), "the sixteen sublevels of the D1 line", 3),
     Parameter("repumping tones", "F = 1 repumper σ⁻ along +z; F = 2 repumper σ⁺ along −z", "return the atom to the clock pair; their "
@@ -81,8 +91,11 @@ PARAMETERS = [
     Parameter("position of the atoms", "on the fiber axis, at the bottom of a lattice site", "all atoms share the same dynamics", 1, 7),
     Parameter("position of the atoms, distributed", "Maxwell–Boltzmann in the radial and axial potential at the temperatures of the start",
               "the light shifts and Rabi frequencies vary across the cloud", 8),
-    Parameter("radial motion", "classical, thermal at the radial temperature of the start, a hundred times slower than the axial motion",
-              "each atom sees the cooling averaged over the area of the core that its radial energy reaches", 9),
+    Parameter("radial motion", "classical orbits of the bound atoms, thermal at the radial temperature of the start, a hundred times slower "
+              "than the axial motion", "each atom cools along its orbit as an atom at rest at its present radius would", 9, 9),
+    Parameter("radial motion, followed", "classical orbits of the bound atoms, thermal at the radial temperature of the start, a hundred "
+              "times slower than the axial motion", "the state of each atom evolves with the fields of the site where the atom is; the axial "
+              "levels keep their index, and a level that the site no longer binds is loss", 10),
     Parameter("spontaneous emission", "quantum jumps, each with the axial recoil and the transverse recoil of the emitted photon",
               "trajectories of single atoms, and the radial heating by the transverse recoil", 10),
 ]
@@ -98,5 +111,5 @@ def table(chapter):
             role = "enters in chapter %d" % p.since
         else:
             continue
-        rows.append("| %s | %s | %s |" % (p.quantity, p.value, role))
+        rows.append("| %s | %s | %s |" % (p.quantity, p.value.replace("{levels}", str(_levels())), role))
     return "\n".join(rows)

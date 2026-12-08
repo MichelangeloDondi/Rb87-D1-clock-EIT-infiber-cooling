@@ -31,17 +31,18 @@ Chapter 1 treats the axial motion as a harmonic oscillator of frequency ω_z, se
 |---|---|---|
 | trap wavelength | 1064 nm | the lattice depth, the axial frequency and the Lamb–Dicke parameter |
 | trap beams | two counter-propagating beams of 500 mW each, with the same linear polarization | a standing wave with an antinode intensity of four times the peak intensity of one beam |
-| trap beams, stronger | two counter-propagating beams of 1 W each, with the same linear polarization | enters in chapter 14 |
+| trap beams, stronger | two counter-propagating beams of 1 W each, with the same linear polarization | enters in chapter 16 |
 | trap mode | LP01, 1/e² intensity radius 19 µm | the intensity on the fiber axis |
 | lattice depth U/h on the axis | 11.19 MHz (536.9 µK) | derived |
 | axial trap frequency ω_z/2π | 301.24 kHz | derived from the curvature of the site at its bottom |
 | Lamb–Dicke parameter η of one 795 nm photon | 0.110 | derived |
 | axial motion, lattice site | bound states of the site U sin²(k_t z) of the standing wave | 46 levels kept; a recoil above them is loss |
+| axial motion, lattice site, truncated | the lowest 20 bound states of the site where the atom is, or all of them where the site holds fewer | enters in chapter 9 |
 | cooling transition | D1 line, 794.98 nm, Γ/2π = 5.75 MHz | the Λ system \|1,−1⟩, \|2,+1⟩, \|2′,0⟩ |
 | control and probe | control σ⁻ along +z on \|2,+1⟩ → \|2′,0⟩; probe σ⁺ along −z on \|1,−1⟩ → \|2′,0⟩ | the two fields of the Λ system; their detunings and powers are the four settings |
 | 795 nm mode | LP01 with the 1/e² intensity radius of the 1064 nm mode, 19 µm, as an assumption | the Rabi frequency per unit power |
-| 795 nm mode, revised | LP01 of the fiber whose 1064 nm mode has a 1/e² intensity radius of 19 µm | enters in chapter 11 |
-| start, radial/axial temperature, in the lattice site | \|1,−1⟩; default 200/30 µK (⟨n⟩ = 1.680); colder 100/15 µK (⟨n⟩ = 0.632); hotter 400/60 µK (⟨n⟩ = 3.969) | the axial temperature sets the thermal distribution over the bound levels of the site; the radial temperature acts from chapter 8 |
+| 795 nm mode, revised | LP01 of the fiber whose 1064 nm mode has a 1/e² intensity radius of 19 µm | enters in chapter 13 |
+| start: internal state, radial/axial temperature, in the lattice site | all atoms in \|1,−1⟩, every other sublevel empty; default 200/30 µK (⟨n⟩ = 1.680); colder 100/15 µK (⟨n⟩ = 0.632); hotter 400/60 µK (⟨n⟩ = 3.969) | the internal state is that of a complete optical pumping, which chapter 12 adds to the model; the axial temperature sets the thermal distribution over the bound levels of the site; the radial temperature acts from chapter 8 |
 | cooling time | 10 ms | the figure of merit ⟨n⟩ after this time |
 | excited hyperfine interval | 816.66 MHz | enters in chapter 3 |
 | repumping tones | F = 1 repumper σ⁻ along +z; F = 2 repumper σ⁺ along −z | enters in chapter 3 |
@@ -52,7 +53,8 @@ Chapter 1 treats the axial motion as a harmonic oscillator of frequency ω_z, se
 | trap polarization | linear, transverse to the axis | enters in chapter 5 |
 | position of the atoms | on the fiber axis, at the bottom of a lattice site | all atoms share the same dynamics |
 | position of the atoms, distributed | Maxwell–Boltzmann in the radial and axial potential at the temperatures of the start | enters in chapter 8 |
-| radial motion | classical, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 9 |
+| radial motion | classical orbits of the bound atoms, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 9 |
+| radial motion, followed | classical orbits of the bound atoms, thermal at the radial temperature of the start, a hundred times slower than the axial motion | enters in chapter 10 |
 | spontaneous emission | quantum jumps, each with the axial recoil and the transverse recoil of the emitted photon | enters in chapter 10 |
 <!-- end parameters -->
 
@@ -126,7 +128,7 @@ The narrow peak lies at ν/2π = +296.7 kHz, −2.5 kHz from the red sideband at
 
 ## 2.7 Discussion
 
-The anharmonicity of the site is a large correction to the model of chapter 1. At the optimum of chapter 1 the narrow resonance addresses only the lowest red sidebands, and the levels above them, which hold much of a thermal cloud at 30 µK, cool slowly. Re-optimizing recovers most of this loss by widening the resonance; the remaining cost is the higher limit (Γ/4Δ)² of a wider resonance at a smaller detuning. The resonance width is therefore set by the spread of the red sidebands over the occupied levels, about nE_r for the level n, and no longer by the cooling time alone. At a fixed temperature about k_BT/ħω_z levels are occupied, so the spread of their red sidebands, about k_BT E_r/ħω_z, falls as the inverse square root of the lattice power, which chapter 14 doubles. The wider resonance also tolerates more of the radial variation of the light shift: it stays within half its width of the red sideband out to r_⊥ = <!--v:r_tol-->2.6<!--/v--> µm from the axis, against <!--v:r_tol_prev-->2.3<!--/v--> µm in chapter 1, and <!--v:inside-->7<!--/v--> percent of a cloud at 200 µK lie within that distance. Chapters 8 to 12 address the radial distribution of the atoms.
+The anharmonicity of the site is a large correction to the model of chapter 1. At the optimum of chapter 1 the narrow resonance addresses only the lowest red sidebands, and the levels above them, which hold much of a thermal cloud at 30 µK, cool slowly. Re-optimizing recovers most of this loss by widening the resonance; the remaining cost is the higher limit (Γ/4Δ)² of a wider resonance at a smaller detuning. The resonance width is therefore set by the spread of the red sidebands over the occupied levels, about nE_r for the level n, and no longer by the cooling time alone. At a fixed temperature about k_BT/ħω_z levels are occupied, so the spread of their red sidebands, about k_BT E_r/ħω_z, falls as the inverse square root of the lattice power, which chapter 16 doubles. The wider resonance also tolerates more of the radial variation of the light shift: it stays within half its width of the red sideband out to r_⊥ = <!--v:r_tol-->2.6<!--/v--> µm from the axis, against <!--v:r_tol_prev-->2.3<!--/v--> µm in chapter 1, and <!--v:inside-->7<!--/v--> percent of a cloud at 200 µK lie within that distance. Chapters 8 to 10 and 14 address the radial distribution of the atoms.
 
 From chapter 3 on, the axial motion is that of the site. Chapter 3 replaces the Λ system by the sixteen sublevels of the D1 line.
 
