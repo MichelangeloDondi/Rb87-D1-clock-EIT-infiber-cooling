@@ -103,6 +103,17 @@ class SchemeError(AssertionError):
     pass
 
 
+def _phantom(dr, m, y_tip):
+    """whether a virtual level at the height y_tip, at the m of its excited sublevel, lies nearest to an excited hyperfine level that has no
+    sublevel of that m, where a bar would read as a sublevel that does not exist (rule 1)"""
+    exc = {}
+    for l in dr.levels:
+        if l.block == "excited":
+            exc.setdefault(l.F, []).append(l)
+    F = min(exc, key=lambda F_: abs(y_tip - float(np.mean([dr.y[l] for l in exc[F_]]))))
+    return m not in {l.m for l in exc[F]}
+
+
 def _refuse(rule, message):
     raise SchemeError("rule %d: %s" % (rule, message))
 
@@ -178,6 +189,7 @@ class Drawing:
     bare: dict = field(default_factory=dict)         # (block, F) -> dotted line of the hyperfine level
     arrows: list = field(default_factory=list)
     bars: dict = field(default_factory=dict)         # (tone, excited level) -> dashed bar at the virtual level
+    phantoms: set = field(default_factory=set)       # (tone, excited level) whose virtual level has no bar: no sublevel of its m there
     outside: list = field(default_factory=list)
     cuts: list = field(default_factory=list)         # dict(y0, y1, size, kind, text)
     scale: tuple = None                              # (Line2D, Text, MHz)
@@ -494,9 +506,13 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
             dr.path_halos[key], = ax.plot([v[0].start[0], v[0].tip[0]], [v[0].start[1], v[0].tip[1]], color=dark_color(v[0].g.dark), lw=HALO_PT,
                                           alpha=HALO_ALPHA, solid_capstyle="round", zorder=1.6)
         for a in v:
-            if (a.tone, a.e) not in dr.bars:
-                dr.bars[(a.tone, a.e)], = ax.plot([a.tip[0] - 0.22, a.tip[0] + 0.22], [a.tip[1]] * 2, color=t.color, lw=0.9,
-                                                  ls=(0, (2.0, 1.2)), zorder=4)
+            if (a.tone, a.e) in dr.bars or (a.tone, a.e) in dr.phantoms:
+                continue
+            if _phantom(dr, a.e.m, a.tip[1]):                   # rule 1: no bar where it would read as a sublevel that does not exist
+                dr.phantoms.add((a.tone, a.e))
+                continue
+            dr.bars[(a.tone, a.e)], = ax.plot([a.tip[0] - 0.22, a.tip[0] + 0.22], [a.tip[1]] * 2, color=t.color, lw=0.9,
+                                              ls=(0, (2.0, 1.2)), zorder=4)
     dr.arrows = inside
     # rule 3: the cuts and the scale bar, in the column of the level names at the right, and the cut marks between it and the sublevels
     ex = [y[l] for l in lv if l.block == "excited"]
@@ -723,7 +739,7 @@ def _obstacles(dr, skip=()):
     out = [(_line_box(dr.ax, line), 5.0) for l in dr.levels for line in dr.lines[l]]
     first = _first(dr)
     for tag, a in first.items():
-        if tag not in skip:
+        if tag not in skip and (a.tone, a.e) in dr.bars:
             out.append((_line_box(dr.ax, dr.bars[(a.tone, a.e)]), 2.0))
     return out
 
@@ -1026,8 +1042,12 @@ def check(dr, with_legend=False):
         if abs(x0 - a.g.m) > 1e-12 or abs(y0 - dr.y[a.g]) > 1e-9:
             _refuse(5, "an arrow does not start at the center of its ground sublevel")
         vb = dr.bars.get((a.tone, a.e))
+        if (a.tone, a.e) in dr.phantoms and vb is None and _phantom(dr, a.e.m, y1):
+            continue                                          # rule 1: the virtual level would read as a sublevel that does not exist
         if vb is None or abs(np.mean(vb.get_xdata()) - a.e.m) > 1e-12 or abs(vb.get_ydata()[0] - y1) > 1e-9:
             _refuse(5, "the virtual level of an arrow is not marked at its tip")
+        if _phantom(dr, a.e.m, y1):
+            _refuse(1, "a virtual level is marked where the excited hyperfine level nearest to it has no sublevel of its m")
     # rule 6: tags at the virtual levels, all texts apart
     if sorted(dr.tags) != list(range(len(dr.arrows))):
         _refuse(6, "an arrow has no tag")
@@ -1113,8 +1133,8 @@ def check(dr, with_legend=False):
         t = dr.tones[a.tone]
         if style.TONES[t.name] != (t.sideband, t.direction):
             _refuse(8, "the tone %r does not have its sideband and direction" % t.name)
-        if matplotlib.colors.to_hex(a.patch.get_edgecolor()) != t.color.lower() or \
-                matplotlib.colors.to_hex(dr.bars[(a.tone, a.e)].get_color()) != t.color.lower():
+        if matplotlib.colors.to_hex(a.patch.get_edgecolor()) != t.color.lower() or ((a.tone, a.e) in dr.bars and
+                matplotlib.colors.to_hex(dr.bars[(a.tone, a.e)].get_color()) != t.color.lower()):
             _refuse(8, "an arrow does not have the color of its tone")
     # rules 9 and 10
     shared = {}
@@ -1808,6 +1828,15 @@ def selftest(verbose=True):
     ok &= _expect_refusal(1, lambda: draw(ax, lv + [Level("excited", 1, 2, 0.0, 0.0, 0.0)], tn, B, U))
     bad = [Level(l.block, l.F, l.m, l.E + 0.5, l.E_free, l.E_bare) if (l.block, l.F, l.m) == ("ground", 2, 2) else l for l in lv]
     ok &= _expect_refusal(1, lambda: draw(ax, bad, tn, B, U))
+    plt.close("all")
+    fig, dr = fresh()                       # the example has a virtual level nearest to F' = 1 at m = +2: its bar is refused, and it needs one
+    ok &= bool(dr.phantoms)
+    key = next(iter(dr.phantoms))
+    a = next(a for a in dr.arrows if (a.tone, a.e) == key)
+    dr.phantoms.discard(key)
+    ok &= _expect_refusal(5, lambda: check(dr))
+    dr.bars[key], = dr.ax.plot([a.tip[0] - 0.22, a.tip[0] + 0.22], [a.tip[1]] * 2, color=dr.tones[a.tone].color, lw=0.9)
+    ok &= _expect_refusal(1, lambda: check(dr))
     plt.close("all")
     results.append(("1 full structure, no phantom sublevel", ok))
     # 2. light shifts: the gray line moved onto the solid line, and the dotted hyperfine level moved, are refused

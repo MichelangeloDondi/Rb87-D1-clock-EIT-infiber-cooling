@@ -41,7 +41,7 @@ def page_content():
     power = 0.5 * (_scan_value(o, "scan_power", -1.6) + _scan_value(o, "scan_power", 1.6)) / o["n_10ms"]
     detuning = 0.5 * (_scan_value(o, "scan_delta", s["delta_kHz"] - 2.4) + _scan_value(o, "scan_delta", s["delta_kHz"] + 2.4)) / o["n_10ms"]
     readme = dict(
-        nstart="%.3f" % o["nbar_start"], n10=pages.sci(o["n_10ms"]), nss=pages.sci(o["n_ss"]), P0="%.4f" % o["populations"][-1][0],
+        nstart="%.3f" % o["nbar_start"], n10=pages.sci(o["n_10ms"]), nss=pages.sci(o["n_ss"]), P0=pages.ground(o["populations"][-1][0]),
         floor=pages.sci((T.GAMMA / (4 * T.TWO_PI * s["Delta_MHz"])) ** 2), Delta="%.1f" % s["Delta_MHz"],
         delta=pages.signed(s["delta_kHz"], 2), shift="%.2f" % s["narrow_shift_kHz"], width="%.2f" % s["narrow_width_kHz"],
         gain="%.0f" % (100 * (1 - o["n_10ms"] / z["n_10ms"])), excess="%.0f" % (100 * (s["placement"] - 1)),

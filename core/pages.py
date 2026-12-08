@@ -69,6 +69,14 @@ def _fraction(x):
     return "%.2f" % x if x >= 0.01 else sci(x, 1)
 
 
+def ground(P0):
+    """the fraction of the atoms in the axial ground level, in prose: 99.5 percent above 0.99, two significant figures below, and more than
+    99.9 percent above it"""
+    if P0 > 0.999:
+        return "more than 99.9 percent"
+    return ("%.1f percent" if P0 >= 0.99 else "%.0f percent") % (100 * P0)
+
+
 def up(x, decimals=1):
     """x rounded up to the given decimals, for a bound stated on a page, as in: within 2.1 percent"""
     return "%.*f" % (decimals, np.ceil(x * 10 ** decimals - 1e-9) / 10 ** decimals)
@@ -97,7 +105,7 @@ def optimum_table(opt, held=()):
              "| control: Ω_c/2π | %.2f MHz |" % s["Omega_c_MHz"],
              "| probe: Ω_p/2π, power | %.3f MHz, %.2f nW |" % (s["Omega_p_MHz"], 1e3 * s["P_probe_uW"]) if "P_probe_uW" in s else
              "| probe: Ω_p/2π | %.3f MHz |" % s["Omega_p_MHz"],
-             "| probe ratio r = Ω_p/Ω_c, placement p | %.4f, %.4f |" % (s["ratio"], s["placement"])]
+             "| probe ratio r = Ω_p/Ω_c; placement p = (Ω_c² + Ω_p²)/[4ω_z(Δ + ω_z)], 1 on the cooling condition of the three-level atom | %.4f; %.4f |" % (s["ratio"], s["placement"])]
     if "rep1_rabi_MHz" in s:
         rows += ["| F = 1 repumper: detuning from \\|1,+1⟩ → \\|1′,0⟩, Ω/2π, power | %s MHz, %.3f MHz, %.2f nW |"
                  % (signed(s["rep1_MHz"], 2), s["rep1_rabi_MHz"], 1e3 * s["P_rep1_uW"]),
@@ -294,7 +302,7 @@ def headline_content(root):
     latest = figures.latest_chapter(root, on_axis=True)
     values, blocks["approximations"] = _setup_content(root)
     c = O.load(os.path.join(root, latest, "results"), "optimum.json")
-    # the clouds of Part III, each with its own model, beside the atom on the axis: the frozen cloud (chapter 8), with the fraction of its
+    # the clouds of chapters 8 to 10, each with its own model, beside the atom on the axis: the frozen cloud (chapter 8), with the fraction of its
     # initial distribution beyond the cut, and the cloud with the radial motion (chapter 9), with the fraction of the bound atoms whose
     # orbits cross the cut and that of the thermal distribution above the depth of the trap, which their averages leave out
     for key, folder, beyond in (("c8", "08_cloud", lambda r: dict(beyond=O.load(r, "sites.json")["distributions"]["default"]["beyond"])),
@@ -302,21 +310,41 @@ def headline_content(root):
         r = os.path.join(root, folder, "results")
         if os.path.exists(os.path.join(r, "optimum.json")):
             q = O.load(r, "optimum.json")
-            values.update({key + "_nstart": "%.2f" % q["nbar_start"], key + "_n10": sci(q["n_10ms"]), key + "_P0": "%.4f" % q["P0_10ms"]})
+            values.update({key + "_nstart": "%.2f" % q["nbar_start"], key + "_n10": sci(q["n_10ms"]), key + "_P0": ground(q["P0_10ms"])})
             values.update({key + "_" + k: "%.1f" % (100 * v) for k, v in beyond(r).items()})
     r = os.path.join(root, "10_trajectories", "results")
     if os.path.exists(os.path.join(r, "optimum.json")):
         q = O.load(r, "optimum.json")
-        values.update(c10_n10=pm(q["n_10ms"], q["n_10ms_sem"]), c10_P0="%.4f" % q["P0_10ms"])
+        # the atoms still trapped after 10 ms, as a fraction of the thermal distribution: those above the depth of the trap and those on
+        # orbits that cross the cut count as lost, with the atoms the trajectories lose
+        left = O.load(os.path.join(root, "09_radial_motion", "results"), "orbits.json")["starts"]["default"]["left_out"]
+        kept = (1 - left["unbound"]) * (1 - left["beyond"]) * (1 - q["lost_10ms"])
+        values.update(c10_n10=pm(q["n_10ms"], q["n_10ms_sem"]), c10_P0=ground(q["P0_10ms"]), c10_survival="%.0f" % (100 * kept),
+                      c10_clock="%.0f" % (100 * clock_pair(q)))
         # the quasi-static description of chapter 9 at its optimum, against the trajectories with the radial recoil at the same settings
         full, q9 = O.load(r, "previous.json")["with_recoil"], O.load(os.path.join(root, "09_radial_motion", "results"), "optimum.json")
         excess = 100 * (q9["n_10ms"] / full["n_10ms"] - 1)
         values.update(c10_qs="%s ⟨n⟩ after 10 ms by %.0f percent" % ("overestimates" if excess > 0 else "underestimates", abs(excess)),
                       c10_where="its own optimum" + ("" if any(it["moved"] for it in q["search"]["iterations"]) else ", which is that of chapter 9"))
     values.update(tracking_values(root))
-    values.update(concept_chapter=str(int(latest[:2])), concept_nstart="%.2f" % c["nbar_start"], concept_n10=sci(c["n_10ms"]),
-                  concept_nss=sci(c["n_ss"]), concept_T="%g" % c["start"]["T_axial_uK"], concept_P0="%.4f" % c["P0_10ms"])
+    values.update(concept_chapter=str(int(latest[:2])), concept_nstart="%.2f" % c["nbar_start"], concept_n10=sci(c["n_10ms"], 1),
+                  concept_clock="%.0f" % (100 * clock_pair(c)),
+                  noise_iso="%.0f" % noise_doubling(O.load(os.path.join(root, latest, "results"), "field.json"), c["n_10ms"]))
     return blocks, values
+
+
+def clock_pair(opt):
+    """the fraction of the atoms still trapped that is in the clock pair after 10 ms, from the internal populations of an optimum"""
+    return float(sum(opt["internal_10ms"][0][:2]))
+
+
+def noise_doubling(field, n0, key="isotropic"):
+    """the rms of a quasi-static field noise, isotropic or along the axis (mG), at which <n> after 10 ms at the optimum is twice its value
+    without noise, interpolated in log-log between the noise levels of the field study"""
+    rows = field["noise"]["optimum"]["averages"]
+    s, r = np.array([q["sigma_mG"] for q in rows]), np.array([q[key] for q in rows]) / n0
+    assert r[-1] >= 2 > r[0], "the noise levels of the field study do not bracket a doubling"
+    return float(np.exp(np.interp(np.log(2), np.log(r), np.log(s))))
 
 
 def chapter_ranges(chapters):
@@ -376,7 +404,7 @@ def _setup_content(root):
                                                                                        lost_text(lost[st]))),
             "| atoms on the fiber axis, at the bottom of a site | chapters 1 to 7; distributed from chapter 8 | %s |"
             % col(lambda st, T: "radial rms size %.1f µm" % trap.radial_spread(T[0])),
-            "| radial motion not cooled | every chapter; radial cooling with the LP11 and LP21 modes is studied separately | %s |"
+            "| radial motion not cooled | every chapter | %s |"
             % col(lambda st, T: "about %.0f radial quanta" % (k.KHZ_PER_UK * T[0] / wr))]
     return values, "\n".join(rows) + "\n\n*Table. The approximations of the model and their weight for each start. The losses are those of the optimum of chapter %d.*" % int(last[:2])
 
@@ -430,7 +458,7 @@ def chapter_content(problem, results, previous, chapter):
         n10_previous_config=sci(np.exp(first_start(o)[1])), gain=factor(np.exp(first_start(o)[1]) / o["n_10ms"]),
         factor=factor(o["n_10ms"] / prev["n_10ms"]), Delta="%.1f" % s["Delta_MHz"], Delta_prev="%.1f" % prev["settings"]["Delta_MHz"],
         ratio="%.4f" % s["ratio"], ratio_prev="%.4f" % prev["settings"]["ratio"], delta=signed(s["delta_kHz"], 1),
-        Omega_c="%.2f" % s["Omega_c_MHz"], width="%.2f" % s["narrow_width_kHz"], P0="%.4f" % o["P0_10ms"])
+        Omega_c="%.2f" % s["Omega_c_MHz"], width="%.2f" % s["narrow_width_kHz"], P0=ground(o["P0_10ms"]))
     if "delta_eff_kHz" in s:
         readme["delta_eff"] = signed(s["delta_eff_kHz"], 1)
     # the tolerances: <n> after 10 ms at a common change of both powers by 1.6 percent, and its largest rise over the scan of the two-photon
@@ -707,7 +735,7 @@ def trajectories_content(problem, results, previous, chapter):
         delta_eff=signed(s["delta_eff_kHz"], 1), delta_eff_prev=signed(sq["delta_eff_kHz"], 1), B=signed(s["B_G"], 3),
         B_prev=signed(sq["B_G"], 3), photons="%.0f" % tr["photons"],
         heating=quantity(tr["radial_gain_uK"][k10], tr["radial_gain_sem_uK"][k10], "µK"), T_radial="%g" % par.STARTS["default"][0],
-        P0="%.4f" % o["P0_10ms"], lost=_fraction(o["lost_10ms"]), lost_wall=_fraction(lost["wall"]), lost_spill=_fraction(lost["spill"]),
+        P0=ground(o["P0_10ms"]), lost=_fraction(o["lost_10ms"]), lost_wall=_fraction(lost["wall"]), lost_spill=_fraction(lost["spill"]),
         lost_recoil=_fraction(lost["recoil"]), n20=pm(o["n_20ms"], o["sem_20ms"]), n_late=pm(o["n_late"], o["sem_late"]),
         late_change=pm(100 * o["late_minus_10ms"] / o["n_10ms"], 100 * o["late_minus_10ms_sem"] / o["n_10ms"], True),
         lost_20ms=_fraction(o["lost_20ms"]), wall_20ms=_fraction(o["lost_by_20ms"]["wall"]),
@@ -880,11 +908,11 @@ def trajectory_block(tr, opt, chapter, number, image):
             "photons in 10 ms on average, and a fraction %s of the atoms scatters none (b). The transverse recoil of the photons raises the "
             "mean radial energy of the atoms still trapped by %s in 10 ms (c), %.1f percent of the radial temperature of %g µK, so that "
             "the radial heating is slow during the cooling; the recoil energies E_R(1 − u²) of their photons sum to %.2f µK on average. "
-            "After 10 ms a fraction %.4f of the atoms is in the axial ground level, and a "
+            "After 10 ms %s of the atoms are in the axial ground level, and a "
             "fraction %s has been lost: %s on the wall of the core, %s by a recoil above the bound levels of its site, and %s on entering a "
             "site that binds fewer levels than the atom occupies."
             % (tr["photons"], _fraction(h[0]), quantity(gain, gain_sem, "µK"), 100 * gain / par.STARTS["default"][0], par.STARTS["default"][0],
-               kicks, opt["P0_10ms"],
+               kicks, ground(opt["P0_10ms"]),
                _fraction(opt["lost_10ms"]), _fraction(lost["wall"]), _fraction(lost["recoil"]), _fraction(lost["spill"])))
     return "![The trajectories at the optimum](images/%s.png)\n\n%s\n\n%s" % (image, caption, text)
 
