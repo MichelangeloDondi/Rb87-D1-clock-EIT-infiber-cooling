@@ -73,9 +73,9 @@ The lattice is the standing wave of two counter-propagating 1064 nm beams of <!-
 
 Outside the fiber the lattice beams are Gaussian beams with their waist at the fiber tip, w₀ = <!--v:w0-->19<!--/v--> µm, the 1/e² radius of the guided mode. With the Rayleigh length z_R = πw₀²/λ = <!--v:zR-->1.07<!--/v--> mm, the beam radius at the molasses is <!--v:w_load-->126<!--/v--> µm, <!--v:compression-->6.6<!--/v--> times w₀, and the trap depth there is <!--v:depth_load-->12<!--/v--> µK. On the way into the fiber the axial trap frequency, which scales as 1/w, grows by this factor, and the radial one, which scales as 1/w², by its square. Adiabatic compression conserves T/ω along each direction, so the atoms would arrive at about <!--v:T_ax-->27<!--/v--> µK axially and <!--v:T_rad-->177<!--/v--> µK radially. The default initial temperature of every chapter, 200/30 µK (radial/axial), is a model input chosen to describe this estimated cloud.
 
-In the fiber, ω_z/2π = <!--v:omega_z-->301.2<!--/v--> kHz and ω_r/2π = <!--v:omega_r-->3.33<!--/v--> kHz. Along the axis the Lamb–Dicke parameter of a 795 nm photon is η = <!--v:eta-->0.110<!--/v-->, and a 30 µK cloud has ⟨n⟩ = <!--v:nbar_z-->1.7<!--/v-->. Radially, a 200 µK cloud occupies about <!--v:nbar_r-->1253<!--/v--> quanta of the much weaker confinement, far from the Lamb–Dicke regime. This study therefore cools the axial motion only.
+In the fiber, ω_z/2π = <!--v:omega_z-->301.2<!--/v--> kHz and ω_r/2π = <!--v:omega_r-->3.33<!--/v--> kHz. Along the axis the Lamb–Dicke parameter of a 795 nm photon is η = <!--v:eta-->0.110<!--/v-->, and a 30 µK cloud has ⟨n⟩ = <!--v:nbar_z-->1.7<!--/v-->. Radially, a 200 µK cloud occupies about <!--v:nbar_r-->1253<!--/v--> quanta of the much weaker confinement, far from the Lamb–Dicke regime. This study therefore cools the axial motion only; radial cooling with the LP11 and LP21 fiber modes is under study in our group.
 
-**The guided mode is the strongest assumption.** Every chapter takes the lattice and the cooling light in the fundamental mode of the hollow core, with the 1/e² radius w₀ = <!--v:w0-->19<!--/v--> µm, from which the trap depth, the axial and radial frequencies and every Rabi frequency follow; the axial trap frequency tests it ([From prediction to measurement](#from-prediction-to-measurement)).
+**The guided mode is the strongest assumption.** Every chapter takes the lattice and the cooling light in the fundamental mode of the hollow core, with the 1/e² radius w₀ = <!--v:w0-->19<!--/v--> µm. The fiber has a kagome-lattice cladding with a negative-curvature core contour: the circle inscribed in the core is 49 µm in diameter, the kagome region 122 µm and the cladding 316 µm, and the core guides many modes. In a 50 cm test fiber outside vacuum, 1064 nm light coupled into a nearly Gaussian mode with a transmission of 96 to 97 percent left the fiber with an intensity that was nearly flat over a wide part of the core. In the fiber that holds the atoms, under operating conditions, the most efficient coupling of nearly Gaussian modes was usually reached for a guided mode smaller than the fundamental one and displaced by a few micrometers from the axis. The trap depth, the axial and radial frequencies and every Rabi frequency follow from w₀, and chapters 8 to 10 show how strongly the cooling depends on the local intensity; the axial trap frequency tests the assumption ([From prediction to measurement](#from-prediction-to-measurement)).
 
 ### Imaging the fiber face to align the launch
 
@@ -89,6 +89,14 @@ A microscope built for this apparatus by the author images the end face of the f
 
 *__Light guided in the hollow core__, imaged at the end face of the fiber. Left, with the kagome region lit around the core; the camera renders the brightest part of the image in false colors. Right, a closer image of the guided light. A reflecting surface in the imaging path superimposed straight interference fringes on both images, which a two-dimensional Fourier notch filter suppressed ([`tools/fringe_filter.py`](tools/fringe_filter.py)); the [unfiltered images](images/apparatus/unfiltered/) and the fringe frequencies removed are stored beside them. Images: M. Dondi.*
 
+### Aligning the fluorescence readout of the trap
+
+<img src="images/apparatus/mot_chamber_viewport.jpg" alt="The vacuum chamber through a viewport during the alignment of the fluorescence collection" width="340">
+
+*An auxiliary beam registers the collection lens and the photodiode with the region of the magneto-optical trap; this photograph through a viewport records the alignment step. Image: M. Dondi.*
+
+The photodiode counts the atoms through their fluorescence. An atom number measured with the axial temperature separates cooling from the selective loss of hot atoms.
+
 ## Approximations and initial temperatures
 
 The approximations weigh differently for the three initial temperatures, since a hotter cloud fills higher levels of the site and spreads further from the axis.
@@ -100,7 +108,7 @@ The approximations weigh differently for the three initial temperatures, since a
 | Lamb–Dicke expansion, (2η)²(2⟨n⟩ + 1) ≪ 1 | the closed forms of chapter 0; the master equation from chapter 1 does not expand | 0.11 | 0.21 | 0.43 |
 | only the bound levels: the start restricted to them, an atom recoiled above them lost | every chapter | highest bound level populated at 9 × 10⁻¹⁶ of the lowest; lost in 10 ms: < 10⁻⁹ | highest bound level populated at 3 × 10⁻⁸ of the lowest; lost in 10 ms: 6.2 × 10⁻⁸ | highest bound level populated at 2 × 10⁻⁴ of the lowest; lost in 10 ms: 9.4 × 10⁻⁵ |
 | atoms on the fiber axis, at the bottom of a site | chapters 1 to 7; distributed from chapter 8 | radial rms size 4.7 µm | radial rms size 6.6 µm | radial rms size 9.4 µm |
-| radial motion not cooled | every chapter | about 626 radial quanta | about 1253 radial quanta | about 2506 radial quanta |
+| radial motion not cooled | every chapter; radial cooling with the LP11 and LP21 modes is studied separately | about 626 radial quanta | about 1253 radial quanta | about 2506 radial quanta |
 
 *Table. The approximations of the model and their weight for each start. The losses are those of the optimum of chapter 7.*
 <!-- end approximations -->
