@@ -168,7 +168,7 @@ The shared code:
 | [`core/level_scheme.py`](core/level_scheme.py) | level-scheme drawing, which refuses a scheme that breaks one of its rules |
 | [`core/style.py`](core/style.py) | figure style, which refuses a figure that breaks one of its rules |
 | [`tools/fringe_filter.py`](tools/fringe_filter.py) | removal of periodic interference fringes from a camera image by a two-dimensional Fourier notch filter, applied to the image divided by its envelope at the points of the fringe lattice of the camera, with a self-test |
-| [`tools/fiber_figures.py`](tools/fiber_figures.py) | the figures of the fiber photographs: the fiber face beside the manufacturer's cross section, and the profiles of the guided light against a Gaussian mode and a flat mode filling the hexagonal core |
+| [`tools/fiber_figures.py`](tools/fiber_figures.py) | the figures of the fiber photographs: the fiber face and the guided light under the microscope, and the profiles of the guided light against a Gaussian mode and a hexagonal frustum, a flat top that falls linearly to zero on a larger hexagon |
 
 ## Extending the study
 

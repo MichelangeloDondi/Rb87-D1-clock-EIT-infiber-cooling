@@ -20,9 +20,9 @@
 | control: Ω_c/2π, power | 11.61 MHz, 0.28 µW |
 | probe: Ω_p/2π, power | 0.519 MHz, 1.68 nW |
 | probe ratio Ω_p/Ω_c | 0.0447 |
-| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.0727 |
+| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.07 |
 | ⟨n⟩ after 10 ms | 8.3 × 10⁻⁴ |
-| population of the axial ground level after 10 ms | 0.9994 |
+| population outside the axial ground level after 10 ms, 1 − P₀ | 5.6 × 10⁻⁴ |
 | stationary ⟨n⟩ | 6.8 × 10⁻⁴ |
 <!-- end optimum -->
 

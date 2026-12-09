@@ -20,7 +20,7 @@
 | control: Ω_c/2π, power | 18.02 MHz, 0.68 µW |
 | probe: Ω_p/2π, power | 0.245 MHz, 0.37 nW |
 | probe ratio Ω_p/Ω_c | 0.0136 |
-| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.1025 |
+| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.10 |
 | ⟨n⟩ after 10 ms | 1.0 × 10⁻⁴ |
 | stationary ⟨n⟩ | 8.4 × 10⁻⁵ |
 <!-- end optimum -->
@@ -56,7 +56,7 @@ The optimum depends on the initial axial distribution: a hotter cloud has more m
 | Δ/2π (MHz) | 401.4 | 244.1 | 155.6 |
 | δ/2π (kHz) | +28.6 | +30.8 | +29.6 |
 | Ω_c/2π (MHz) | 23.02 | 18.02 | 14.37 |
-| probe ratio Ω_p/Ω_c | 0.0095 | 0.0136 | 0.0212 |
+| probe ratio Ω_p/Ω_c | 0.00951 | 0.0136 | 0.0212 |
 | narrow width γ₊/2π (kHz) | 4.72 | 7.80 | 12.19 |
 | ⟨n⟩ after 10 ms | 4.3 × 10⁻⁵ | 1.0 × 10⁻⁴ | 2.4 × 10⁻⁴ |
 | stationary ⟨n⟩ | 3.6 × 10⁻⁵ | 8.4 × 10⁻⁵ | 2.1 × 10⁻⁴ |

@@ -172,8 +172,8 @@ def optimum_table(opt, held=(), split=False):
              "| control: Ω_c/2π | %.2f MHz |" % s["Omega_c_MHz"],
              "| probe: Ω_p/2π, power | %.3f MHz, %.2f nW |" % (s["Omega_p_MHz"], 1e3 * s["P_probe_uW"]) if "P_probe_uW" in s else
              "| probe: Ω_p/2π | %.3f MHz |" % s["Omega_p_MHz"],
-             "| probe ratio Ω_p/Ω_c | %.4f |" % s["ratio"],
-             "| %s | %.4f |" % (RATIO_ROW_SPLIT if split else RATIO_ROW, s["placement"])]
+             "| probe ratio Ω_p/Ω_c | %s |" % ratio3(s["ratio"]),
+             "| %s | %s |" % (RATIO_ROW_SPLIT if split else RATIO_ROW, ratio3(s["placement"]))]
     if "rep1_rabi_MHz" in s:
         rows += ["| F = 1 repumper: detuning from \\|1,+1⟩ → \\|1′,0⟩, Ω/2π, power | %s MHz, %.3f MHz, %.2f nW |"
                  % (signed(s["rep1_MHz"], 2), s["rep1_rabi_MHz"], 1e3 * s["P_rep1_uW"]),
@@ -198,7 +198,7 @@ def optimum_table(opt, held=(), split=False):
     else:
         rows += ["| ⟨n⟩ after %g ms | %s |" % (1e-3 * opt["times_us"][-1], nval(opt["n_10ms"]))]
     if "P0_10ms" in opt:
-        rows.append("| population of the axial ground level after 10 ms | %.4f |" % opt["P0_10ms"])
+        rows.append("| population outside the axial ground level after 10 ms, 1 − P₀ | %s |" % excited(opt["P0_10ms"]))
     if "n_ss" in opt:
         rows += ["| stationary ⟨n⟩ | %s |" % nval(opt["n_ss"])]
     if "n_20ms" in opt:
@@ -225,7 +225,7 @@ def starts_table(optima):
     rows.append("| %s/2π (kHz) | %s |" % ("δ_eff" if key == "delta_eff_kHz" else "δ",
                                            col(lambda o: signed(o["settings"][key], 1))))
     rows.append("| Ω_c/2π (MHz) | %s |" % col(lambda o: "%.2f" % o["settings"]["Omega_c_MHz"]))
-    rows.append("| probe ratio Ω_p/Ω_c | %s |" % col(lambda o: "%.4f" % o["settings"]["ratio"]))
+    rows.append("| probe ratio Ω_p/Ω_c | %s |" % col(lambda o: ratio3(o["settings"]["ratio"])))
     rows.append("| narrow width γ₊/2π (kHz) | %s |" % col(lambda o: "%.2f" % o["settings"]["narrow_width_kHz"]))
     if "rep1_rabi_MHz" in optima[order[0]]["settings"]:
         rows.append("| F = 1 repumper: detuning, Ω/2π (MHz) | %s |" % col(lambda o: "%s, %.3f" % (signed(o["settings"]["rep1_MHz"], 1),
@@ -520,54 +520,139 @@ def _with_kept(left):
     return dict(left, kept=left.get("kept", (1 - left["unbound"]) * (1 - left["beyond"])))
 
 
-# what each chapter adds to the model, for the table of the chapters in the README of the repository (chapters_block), by folder
-CHAPTER_ADDS = {
-    "00_theory": "closed forms of EIT cooling",
-    "01_three_level": "three-level atom, master equation",
-    "02_lattice_motion": "bound states of the lattice site",
-    "03_d1_manifold": "sixteen D1 sublevels",
-    "04_eom_aom": "one laser and two modulators",
-    "05_stark_zeeman": "Zeeman and Stark shifts",
-    "06_second_dark_state": "second dark resonance, field as a setting",
-    "07_f1_interference": "coherent paths through F′ = 1",
-    "08_cloud": "thermal cloud, frozen",
-    "09_radial_motion": "radial orbits",
-    "10_trajectories": "quantum trajectories with photon recoil",
-}
-# the chapters that follow, in their order, each with the refinement it adds; the README lists them as planned
-PLANNED = (
-    ("Transverse stretched Λ system", "field across the fiber, stretched states, acousto-optic tones only"),
-    ("Flat profile of one 795 nm beam", "forward or backward cooling beam flat"),
-    ("Fiber with a 10 µm mode", "smaller mode at 500 mW per lattice beam"),
-    ("Flat profiles of both 795 nm beams", "both cooling beams flat"),
-    ("Flat lattice", "1064 nm lattice flat as well"),
-    ("Degenerate Raman sideband cooling", "Raman transitions between Zeeman sublevels"),
-    ("Anti-trapped excited state", "excited sublevels in their repulsive potential"),
-    ("Optical pumping with the cooling", "preparation of \\|1,−1⟩ optimized with the cooling"),
-    ("Elliptical polarization", "opposite circular polarization in each beam"),
-    ("Interference of the decay channels", "decays of \\|2′⟩ and \\|1′⟩ into one sublevel"),
-    ("Radial cooling with LP11 and LP21", "higher-order modes of the fiber"),
+# The chapters in parts, for the table of the chapters in the README of the repository (chapters_block). A part is (title, the sentence
+# that says what it does and from which model it starts, its chapters). A chapter done is its folder, a planned chapter its title; each
+# carries the sentence that says what it adds to the model and why. Planned chapters are numbered in order after the last folder.
+PARTS = (
+    ("Part I. EIT cooling of one atom on the fiber axis",
+     "From the closed forms of a three-level atom to the sixteen D1 sublevels, driven by the tones of one laser, in the field and the "
+     "lattice light.",
+     (("00_theory", "The closed forms of EIT cooling in a Λ system: the dark and dressed states, the Fano profile of the excitation "
+                    "spectrum, the cooling and heating rates and the cooling limit, each checked against an exact diagonalization."),
+      ("01_three_level", "A master equation for the three-level atom and its harmonic axial motion tests the closed forms and finds the "
+                         "detuning, the Rabi frequencies and the two-photon detuning that minimize ⟨n⟩ after 10 ms."),
+      ("02_lattice_motion", "The bound states of the lattice site replace the harmonic oscillator. The red-sideband frequency falls by about "
+                            "one lattice recoil per quantum, so that the narrow resonance can match only part of the levels."),
+      ("03_d1_manifold", "All sixteen D1 sublevels, with the control, the probe and two repumping tones set independently. The atoms "
+                         "leak out of the clock pair, and the repumpers bring them back."),
+      ("04_eom_aom", "One laser makes every tone: a fiber electro-optic modulator adds a sideband, and a double-passed acousto-optic "
+                     "modulator shifts the back-reflected light. The modulation, the shift and the back-reflection become the settings."),
+      ("05_stark_zeeman", "The Zeeman shifts at the 3.23 G clock field and the Stark shifts of the lattice light, diagonalized together "
+                          "with the hyperfine structure, move every transition that the tones drive."))),
+    ("Part II. Dark states and the magnetic field",
+     "From chapter 5, the magnetic field becomes a setting and the D1 structure is kept coherent.",
+     (("06_second_dark_state", "A second Λ system, \\|1,0⟩ and \\|2,+2⟩ through \\|2′,+1⟩, cools as well once the field is free. The "
+                               "optimum leaves the clock field for a field near 50 mG, and a second configuration appears at 30 G."),
+      ("07_f1_interference", "The paths through \\|1′,0⟩ and \\|1′,+1⟩ interfere with those through F′ = 2, so that neither Λ system "
+                             "keeps an exact dark state. The chapter measures the cost and the sensitivity to the field and its noise."))),
+    ("Part III. A thermal cloud in the core",
+     "From Part II, the atoms spread across the core, where the lattice is shallower and the cooling light weaker, from the default "
+     "initial temperature.",
+     (("08_cloud", "The atoms frozen at thermal positions across the core, with the settings optimized for the whole cloud."),
+      ("09_radial_motion", "The atoms move on classical radial orbits and cool at every instant as an atom at rest at their present "
+                           "radius would."),
+      ("10_trajectories", "Each atom followed as a quantum trajectory along its orbit, every spontaneous photon a quantum jump with its "
+                          "axial and transverse recoil. The trajectories test chapter 9 and add the radial heating."))),
+    ("Part IV. The model completed",
+     "From chapter 10, the reference design: the physics that every later number depends on.",
+     (("Anti-trapped excited state", "The excited sublevels move in their own potential, which the 1064 nm light makes repulsive, in "
+                                     "place of the potential of the ground state."),
+      ("Interference of the decay channels", "The decays of \\|2′⟩ and \\|1′⟩ into the same ground sublevel interfere, where every "
+                                             "chapter so far adds them as independent channels."),
+      ("Optical pumping with the cooling", "The atoms start spread over the ground sublevels and are pumped into \\|1,−1⟩ while they "
+                                           "cool, by tones optimized together with the cooling."),
+      ("The other sidebands of the modulator", "The lower first order and the second orders of the electro-optic modulator, which the "
+                                               "model omits, as coherent tones."),
+      ("Photon scattering from the lattice", "The heating and the dephasing of the clock pair by the 1064 nm photons that the atoms "
+                                             "scatter."))),
+    ("Part V. Shaping the guided light",
+     "In the cloud ⟨n⟩ after 10 ms is {cloud_factor} times that of one atom on the axis, because the light varies across the core. "
+     "Each variant of the apparatus starts from Part IV.",
+     (("The measured guided mode", "The intensity profile measured in the photographs of the guided 1064 nm light, and its size at "
+                                   "795 nm, in place of the assumed mode of 19 µm radius."),
+      ("Flat profile of one cooling beam", "The forward or the backward 795 nm beam flat across the core, so that the light shift of "
+                                           "the narrow resonance varies less across the cloud."),
+      ("Flat profiles of both cooling beams", "Both 795 nm beams flat across the core."),
+      ("Flat lattice", "The 1064 nm lattice flat as well, a box potential across the core, at 500 mW per beam."),
+      ("Two tones on the acousto-optic modulator", "Two radio-frequency tones of slightly different frequency and free relative "
+                                                    "amplitude, which address the atoms at different radii."),
+      ("Fiber with a 10 µm mode", "A fiber whose fundamental 1064 nm mode has a 10 µm radius, at 500 mW per lattice beam."),
+      ("Lattice of 1 W per beam", "A deeper trap, a higher axial frequency and a smaller Lamb–Dicke parameter."),
+      ("Lattice in the LP02 mode", "A lattice in the second radial mode of the fiber, for a tighter radial confinement."),
+      ("Shorter lattice wavelength", "A lattice between 820 and 900 nm, where multi-watt sources exist: a larger polarizability, at "
+                                     "the cost of more scattering and larger differential light shifts."))),
+    ("Part VI. Other cooling schemes in the same apparatus",
+     "Each scheme starts from Part IV and is optimized with its own settings, independently of Part V.",
+     (("Transverse stretched Λ system", "A field across the fiber, the control π on \\|2,+2⟩ → \\|2′,+2⟩ and the probe from \\|1,+1⟩, "
+                                        "with tones from acousto-optic modulators only, without back-reflection."),
+      ("Stretched states and swapped roles", "EIT cooling on the stretched states along the fiber, on D1 and D2, and the clock scheme "
+                                             "with the roles of the control and the probe swapped."),
+      ("Elliptical polarization", "One ellipticity for the forward and one for the backward tones, as settings. Each tone then drives "
+                                  "σ⁺ and σ⁻ transitions, which opens further Λ systems."),
+      ("Probe and control separated by a fiber Bragg grating", "Without the back-reflection and the frequency shift, the Rabi "
+                                                               "frequencies and the detunings of the tones become free."),
+      ("Raman and degenerate Raman sideband cooling", "With one or two lasers and the Zeeman splitting tuned to the axial frequency, "
+                                                      "with their sensitivity to field noise."),
+      ("The D2 line, ⁸⁵Rb and Cs", "The same scheme on the D2 line and in the other alkali atoms of the same apparatus."))),
+    ("Part VII. Imperfections and tolerances",
+     "From the best configuration of Parts V and VI.",
+     (("Intensity noise", "The intensity noise of the cooling and lattice light, which moves the narrow resonance and heats the axial "
+                          "motion parametrically."),
+      ("Polarization errors", "Drifts of the polarization of the cooling light, and an elliptical lattice whose vector light shift acts "
+                              "as a fictitious magnetic field."),
+      ("Unequal lattice beams", "A running-wave component and a reduced lattice contrast."),
+      ("Field noise during the cooling", "Noise at the line frequency, which changes the field within one cooling, in a master equation "
+                                         "with a field that varies in time."),
+      ("All imperfections combined", "The expected performance of the apparatus and the tolerance on each of its settings."))),
+    ("Part VIII. Beyond axial cooling",
+     "The steps before and after the cooling, and its place among other methods.",
+     (("Radial cooling with LP11 and LP21", "The cooling of the radial motion with the higher-order modes of the fiber."),
+      ("Loading and transport", "The loading of the lattice from the molasses and the transport by the moving lattice into the core, "
+                                "which set the initial temperatures that every chapter assumes."),
+      ("Delta-kick cooling", "After the cooling, the atoms released along the fiber, and a brief harmonic potential that narrows their "
+                             "axial momentum spread, as atom interferometry in the fiber requires."),
+      ("Comparisons", "EIT cooling in free space, and the laser cooling achieved experimentally inside hollow-core fibers."))),
 )
 
 
+def excited(P0):
+    """the population outside the axial ground level, 1 - P0, to two significant figures, the digits of <n> at an optimum"""
+    return sci(1 - P0, 1)
+
+
+def ratio3(x):
+    """a ratio of Rabi frequencies, or another searched dimensionless setting, to three significant figures, the resolution of a search"""
+    return "%.*f" % (max(0, 2 - int(np.floor(np.log10(abs(x))))), x)
+
+
 def chapters_block(root):
-    """the table of the chapters in the README of the repository: each chapter with what it adds, <n> after 10 ms at its own optimum
-    from the default initial temperature, the population of the axial ground level there, and its status; then the planned chapters"""
+    """the table of the chapters in the README of the repository, in parts: each chapter with what it adds, <n> after 10 ms at its own
+    optimum from the default initial temperature, the population outside the axial ground level there, 1 - P0, and its status. The
+    planned chapters are numbered after the last folder"""
     from . import optimize as O
-    rows = ["| chapter | what it adds | ⟨n⟩ after 10 ms | P₀ | status |", "|---|---|---|---|---|"]
-    for chapter in _chapter_folders(root):
-        with open(os.path.join(root, chapter, "README.md"), encoding="utf-8") as f:
-            title = f.readline().lstrip("# ").strip()
-        results = os.path.join(root, chapter, "results")
-        n10 = P0 = ""
-        status = "theory"
-        if os.path.exists(os.path.join(results, "optimum.json")):
-            o = O.load(results, "optimum.json")
-            n10 = pm(o["n_10ms"], o["n_10ms_sem"]) if "n_10ms_sem" in o else nval(o["n_10ms"])
-            P0 = "%.4f" % (o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0])
-            status = "optimized"
-        rows.append("| [%s](%s/README.md) | %s | %s | %s | %s |" % (title, chapter, CHAPTER_ADDS[chapter], n10, P0, status))
-    rows += ["| %s | %s | | | planned |" % (title, adds) for title, adds in PLANNED]
+    rows = ["| chapter | what it adds | ⟨n⟩ after 10 ms | 1 − P₀ | status |", "|---|---|---|---|---|"]
+    folders = _chapter_folders(root)
+    number = int(folders[-1][:2])
+    axis, cloud = (O.load(os.path.join(root, ch, "results"), "optimum.json")["n_10ms"] for ch in ("07_f1_interference", "10_trajectories"))
+    for title, intro, chapters in PARTS:
+        rows.append("| | **%s.** %s | | | |" % (title, intro.replace("{cloud_factor}", factor(cloud / axis))))
+        for chapter, adds in chapters:
+            if chapter in folders:
+                with open(os.path.join(root, chapter, "README.md"), encoding="utf-8") as f:
+                    head = f.readline().lstrip("# ").strip().split(". ", 1)[1]
+                results = os.path.join(root, chapter, "results")
+                n10 = P0 = ""
+                status = "done"
+                if os.path.exists(os.path.join(results, "optimum.json")):
+                    o = O.load(results, "optimum.json")
+                    n10 = pm(o["n_10ms"], o["n_10ms_sem"]) if "n_10ms_sem" in o else nval(o["n_10ms"])
+                    P0 = excited(o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0])
+                    three = all(os.path.exists(os.path.join(results, O.filename("optimum", st))) for st in ("colder", "hotter"))
+                    status = "done, three initial temperatures" if three else "done, default initial temperature"
+                rows.append("| [%d](%s/README.md) | **%s.** %s | %s | %s | %s |" % (int(chapter[:2]), chapter, head, adds, n10, P0, status))
+            else:
+                number += 1
+                rows.append("| %d | **%s.** %s | | | planned |" % (number, chapter, adds))
     return "\n".join(rows)
 
 
@@ -604,7 +689,7 @@ def headline_content(root):
     after 10 ms at the optimum of the previous chapter evaluated in its own model, and at its own optimum, with the population of the axial
     ground level and the detuning and probe ratio of the optimum, all for the default start"""
     from . import optimize as O
-    rows = ["| chapter | ⟨n⟩ after 10 ms, optimum of the previous chapter | ⟨n⟩ after 10 ms, optimum | P₀ after 10 ms | Δ/2π (MHz) | Ω_p/Ω_c |",
+    rows = ["| chapter | ⟨n⟩ after 10 ms, optimum of the previous chapter | ⟨n⟩ after 10 ms, optimum | 1 − P₀ after 10 ms | Δ/2π (MHz) | Ω_p/Ω_c |",
             "|---|---|---|---|---|---|"]
     for chapter in sorted(d for d in os.listdir(root) if d[:2].isdigit() and os.path.isdir(os.path.join(root, d))):
         results = os.path.join(root, chapter, "results")
@@ -624,8 +709,8 @@ def headline_content(root):
             moved = any(it["moved"] for it in o["search"]["iterations"])
             before = pm(here["n_10ms"], here["sem_10ms"]) if moved else n10
         P0 = o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0]
-        rows.append("| [%s. %s](%s/README.md) | %s | %s | %.4f | %.1f | %.4f |" % (number, title, chapter, before, n10, P0,
-                                                                              o["settings"]["Delta_MHz"], o["settings"]["ratio"]))
+        rows.append("| [%s. %s](%s/README.md) | %s | %s | %s | %.1f | %s |" % (number, title, chapter, before, n10, excited(P0),
+                                                                          o["settings"]["Delta_MHz"], ratio3(o["settings"]["ratio"])))
     blocks = {"headline": "\n".join(rows), "chapters": chapters_block(root)}
     from . import figures
     latest = figures.latest_chapter(root, on_axis=True)
@@ -660,6 +745,22 @@ def headline_content(root):
                                  "%.0f percent, did not move" % search_resolution(q)))
     r7 = os.path.join(root, "07_f1_interference", "results")
     o7 = O.load(r7, "optimum.json")
+    r8 = os.path.join(root, "08_cloud", "results")
+    if os.path.exists(os.path.join(r8, "optimum.json")):          # the frozen cloud at the optimum of chapter 7 and at its own
+        o8 = O.load(r8, "optimum.json")
+        values.update(c8_prev=nval(previous_value(r8, o8)), c8_n10=nval(o8["n_10ms"]))
+    import glob
+    import json
+    widths = sorted(glob.glob(os.path.join(root, "images", "apparatus", "profiles", "*_widths.json")))
+    if widths:                       # the fits of the photograph of the guided light that the README shows (tools/fiber_figures.py)
+        with open(widths[0], encoding="utf-8") as f:
+            w = json.load(f)
+        values.update(mode_photo="`%s`" % w["photograph"][:-4], mode_rms_g="%.1f" % w["rms_residual_percent_of_peak"]["gaussian"],
+                      mode_rms_f="%.1f" % w["rms_residual_percent_of_peak"]["frustum"], mode_hratio="%.2f" % w["hV_over_hS"],
+                      mode_top="%.0f" % w["frustum"]["inscribed_radius_top_um"], mode_base="%.0f" % w["frustum"]["inscribed_radius_base_um"])
+    r10 = os.path.join(root, "10_trajectories", "results")
+    if os.path.exists(os.path.join(r10, "optimum.json")):         # the cloud as trajectories against one atom on the axis
+        values["cloud_factor"] = factor(O.load(r10, "optimum.json")["n_10ms"] / o7["n_10ms"])
     if os.path.exists(os.path.join(r7, "start_states.json")):
         ch = start_state_changes(O.load(r7, "start_states.json"))
         values.update(start_F1=signed(ch["F = 1, equal"], 0), start_F2=signed(ch["F = 2, equal"], 0), start_all=signed(ch["all eight, equal"], 0))
@@ -775,10 +876,10 @@ def start_states_table(st, chapter, number, cloud=False):
     ref = next(r for r in rows if r["state"] == "|1,-1>")["n_t"][-1]
     names = {"|1,-1>": "\\|1,−1⟩, the start of every chapter", "F = 1, equal": "equal over the three sublevels of F = 1",
              "F = 2, equal": "equal over the five sublevels of F = 2", "all eight, equal": "equal over all eight ground sublevels"}
-    lines = ["| initial internal state | ⟨n⟩ after 10 ms | change | P₀ after 10 ms | clock pair after 10 ms |", "|---|---|---|---|---|"]
+    lines = ["| initial internal state | ⟨n⟩ after 10 ms | change | 1 − P₀ after 10 ms | clock pair after 10 ms |", "|---|---|---|---|---|"]
     for r in rows:
         change = "—" if r["state"] == "|1,-1>" else "%s percent" % signed(100 * (r["n_t"][-1] / ref - 1), 0)
-        lines.append("| %s | %s | %s | %.4f | %.2f |" % (names[r["state"]], nval(r["n_t"][-1]), change, r["P0_10ms"], r["clock_pair_10ms"]))
+        lines.append("| %s | %s | %s | %s | %.2f |" % (names[r["state"]], nval(r["n_t"][-1]), change, excited(r["P0_10ms"]), r["clock_pair_10ms"]))
     caption = ("*Table %d.%d. ⟨n⟩ after 10 ms at the default optimum from four internal states, each a mixture without coherence with the thermal "
                "%s of the default initial temperature (`python run.py start_states`, core.manifold.run_start_states).*"
                % (chapter, number, "distribution of the cloud" if cloud else "axial distribution"))
@@ -933,7 +1034,7 @@ def chapter_content(problem, results, previous, chapter, split=False):
         nstart="%.3f" % o["nbar_start"], n10=nval(o["n_10ms"]), nss=nval(o["n_ss"]), n10_prev=nval(prev["n_10ms"]),
         n10_previous_config=nval(previous_value(results, o)), gain=factor(previous_value(results, o) / o["n_10ms"]),
         factor=factor(o["n_10ms"] / prev["n_10ms"]), Delta="%.1f" % s["Delta_MHz"], Delta_prev="%.1f" % prev["settings"]["Delta_MHz"],
-        ratio="%.4f" % s["ratio"], ratio_prev="%.4f" % prev["settings"]["ratio"], delta=signed(s["delta_kHz"], 1),
+        ratio=ratio3(s["ratio"]), ratio_prev=ratio3(prev["settings"]["ratio"]), delta=signed(s["delta_kHz"], 1),
         Omega_c="%.2f" % s["Omega_c_MHz"], width="%.2f" % s["narrow_width_kHz"], P0=ground(o["P0_10ms"]))
     if "delta_eff_kHz" in s:
         readme["delta_eff"] = signed(s["delta_eff_kHz"], 1)
@@ -950,8 +1051,8 @@ def chapter_content(problem, results, previous, chapter, split=False):
         if st in optima:
             readme["n10_" + st] = nval(optima[st]["n_10ms"])
             readme["Delta_" + st] = "%.1f" % optima[st]["settings"]["Delta_MHz"]
-            readme["ratio_" + st] = "%.4f" % optima[st]["settings"]["ratio"]
-            readme["P0_" + st] = "%.4f" % optima[st]["P0_10ms"]
+            readme["ratio_" + st] = ratio3(optima[st]["settings"]["ratio"])
+            readme["P0_" + st] = excited(optima[st]["P0_10ms"])
             readme["width_" + st] = "%.2f" % optima[st]["settings"]["narrow_width_kHz"]
     if os.path.exists(os.path.join(results, "transfer.json")):
         transfer = O.load(results, "transfer.json")
@@ -1515,7 +1616,7 @@ def trajectories_content(problem, results, previous, chapter, split=False):
         recoil_late=pm(prev["recoil_difference_late"], prev["recoil_difference_late_sem"], True),
         previous_count="%d" % prev["trajectories"], search_count="%d" % TR.SEARCH_COUNT, iterations="%d" % len(its), moves="%d" % moved,
         evaluations="%d" % o["refinement"]["evaluations"], resolution="%.0f" % resolution, significance="%g" % TR.SIGNIFICANCE,
-        Delta="%.1f" % s["Delta_MHz"], Delta_prev="%.1f" % sq["Delta_MHz"], ratio="%.4f" % s["ratio"], ratio_prev="%.4f" % sq["ratio"],
+        Delta="%.1f" % s["Delta_MHz"], Delta_prev="%.1f" % sq["Delta_MHz"], ratio=ratio3(s["ratio"]), ratio_prev=ratio3(sq["ratio"]),
         delta_eff=signed(s["delta_eff_kHz"], 1), delta_eff_prev=signed(sq["delta_eff_kHz"], 1), B=signed(s["B_G"], 3),
         B_prev=signed(sq["B_G"], 3), photons="%.0f" % tr["photons"],
         heating=quantity(tr["radial_gain_uK"][k10], tr["radial_gain_sem_uK"][k10], "µK"), T_radial="%g" % par.STARTS["default"][0],
@@ -1537,7 +1638,7 @@ def trajectories_content(problem, results, previous, chapter, split=False):
     # the lowest point of the map, for the trajectories and for the quasi-static description
     lowest = {key: min((p for p in mp["points"] if np.isfinite(p[key])), key=lambda p: p[key]) for key in ("n_10ms", "n_10ms_qs")}
     here = lambda p: bool(np.isclose(p["Delta_MHz"], s["Delta_MHz"]) and np.isclose(p["ratio"], s["ratio"]))
-    where = lambda p: "Δ/2π = %.1f MHz and Ω_p/Ω_c = %.4f" % (p["Delta_MHz"], p["ratio"])
+    where = lambda p: "Δ/2π = %.1f MHz and Ω_p/Ω_c = %s" % (p["Delta_MHz"], ratio3(p["ratio"]))
     readme["map_lowest"] = (", where both are lowest" if here(lowest["n_10ms"]) and here(lowest["n_10ms_qs"]) else
                             ". The trajectories are lowest at %s, the quasi-static description at %s"
                             % (where(lowest["n_10ms"]), where(lowest["n_10ms_qs"])))
@@ -1673,7 +1774,7 @@ def search_outcome(o, start, chapter):
         return ("The search ended at its first iteration, after %d evaluations: no neighbor of the optimum of chapter %d lowers ⟨n⟩ after "
                 "10 ms by more than the resolution, so that the trajectories keep the settings of chapter %d (Fig. %d.4b)."
                 % (evaluations, chapter - 1, chapter - 1, chapter))
-    names = {0: ("Δ/2π", "%.1f", " MHz"), 1: ("Ω_p/Ω_c", "%.4f", ""), 2: ("ε/2π", "%+.1f", " kHz"), 3: ("δ_eff/2π", "%+.1f", " kHz"),
+    names = {0: ("Δ/2π", "%.1f", " MHz"), 1: ("Ω_p/Ω_c", "%.3g", ""), 2: ("ε/2π", "%+.1f", " kHz"), 3: ("δ_eff/2π", "%+.1f", " kHz"),
              6: ("B", "%+.3f", " G")}
     x0, x = start, o["settings"]
     keys = {0: "Delta_MHz", 1: "ratio", 2: "epsilon_kHz", 3: "delta_eff_kHz", 6: "B_G"}

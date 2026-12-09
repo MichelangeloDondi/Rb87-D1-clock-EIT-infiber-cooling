@@ -19,8 +19,8 @@
 | two-photon detuning of the tones δ/2π, and between the light-shifted clock states δ_eff/2π | +15.7 kHz, +6.8 kHz |
 | control: Ω_c/2π | 6.02 MHz |
 | probe: Ω_p/2π | 0.702 MHz |
-| probe ratio Ω_p/Ω_c | 0.1167 |
-| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.0582 |
+| probe ratio Ω_p/Ω_c | 0.117 |
+| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.06 |
 | magnetic field along the fiber axis B | none |
 | acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −925 MHz, 462 MHz, −1 |
 | back-reflection R, a setting of at most 0.5 | 0.50, at this bound |
@@ -28,7 +28,7 @@
 | forward power at the atoms | 0.088 µW |
 | repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1770 MHz, −80 MHz |
 | ⟨n⟩ after 10 ms | 3.3 × 10⁻² |
-| population of the axial ground level after 10 ms | 0.9778 |
+| population outside the axial ground level after 10 ms, 1 − P₀ | 2.2 × 10⁻² |
 | stationary ⟨n⟩ | 3.1 × 10⁻² |
 <!-- end optimum -->
 
@@ -42,7 +42,7 @@ The optimum takes the largest back-reflection, R = <!--v:R-->0.5<!--/v-->, and a
 
 *__Fig. 4.2. Optimization maps.__ ⟨n⟩ after 10 ms (a) and in the stationary state (b) on a grid of <!--v:map_grid-->7 × 7<!--/v--> detunings and probe ratios around the optimum (star). The offset ε of the narrow resonance from the red sideband, δ_eff, f_A and R are held, so that the powers follow the detuning. White lines are contours.*
 
-The optimum lies at Δ/2π = <!--v:Delta-->28.5<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.1167<!--/v-->, against Δ/2π = <!--v:Delta_prev-->80.8<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio_prev-->0.0527<!--/v--> in chapter 3.
+The optimum lies at Δ/2π = <!--v:Delta-->28.5<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.117<!--/v-->, against Δ/2π = <!--v:Delta_prev-->80.8<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio_prev-->0.0527<!--/v--> in chapter 3.
 
 ## Comparison with chapter 3, and tolerances
 
@@ -63,7 +63,7 @@ A common change of the powers of the control and the probe by <!--v:power_step--
 | Δ/2π (MHz) | 32.0 | 28.5 | 26.0 |
 | δ_eff/2π (kHz) | +5.8 | +6.8 | +6.8 |
 | Ω_c/2π (MHz) | 6.34 | 6.02 | 5.74 |
-| probe ratio Ω_p/Ω_c | 0.0878 | 0.1167 | 0.1423 |
+| probe ratio Ω_p/Ω_c | 0.0878 | 0.117 | 0.142 |
 | narrow width γ₊/2π (kHz) | 55.28 | 62.85 | 68.87 |
 | f_A, drive \|f_A\|/2 (MHz) | −950, 475 | −925, 462 | −908, 454 |
 | back-reflection R | 0.50 | 0.50 | 0.50 |

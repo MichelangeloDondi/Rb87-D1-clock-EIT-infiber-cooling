@@ -20,7 +20,7 @@
 | control: Ω_c/2π | 5.48 MHz |
 | probe: Ω_p/2π | 0.520 MHz |
 | probe ratio Ω_p/Ω_c | 0.0948 |
-| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.0482 |
+| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.05 |
 | magnetic field along the fiber axis B | +3.229 G, held at the clock field |
 | acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −900 MHz, 450 MHz, −1 |
 | back-reflection R, a setting of at most 0.5 | 0.50, at this bound |
@@ -28,7 +28,7 @@
 | forward power at the atoms | 0.070 µW |
 | repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1736 MHz, −64 MHz |
 | ⟨n⟩ after 10 ms | 2.5 × 10⁻² |
-| population of the axial ground level after 10 ms | 0.9823 |
+| population outside the axial ground level after 10 ms, 1 − P₀ | 1.8 × 10⁻² |
 | stationary ⟨n⟩ | 2.4 × 10⁻² |
 <!-- end optimum -->
 
@@ -42,7 +42,7 @@ The optimum stays at the largest back-reflection with a small modulation index, 
 
 *__Fig. 5.2. Optimization maps.__ ⟨n⟩ after 10 ms (a) and in the stationary state (b) on a grid of <!--v:map_grid-->7 × 7<!--/v--> detunings and probe ratios around the optimum (star). The offset ε of the narrow resonance from the red sideband, δ_eff, f_A and R are held, so that the powers follow the detuning. White lines are contours.*
 
-The optimum lies at Δ/2π = <!--v:Delta-->23.7<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.0948<!--/v-->, against Δ/2π = <!--v:Delta_prev-->28.5<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio_prev-->0.1167<!--/v--> in chapter 4.
+The optimum lies at Δ/2π = <!--v:Delta-->23.7<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.0948<!--/v-->, against Δ/2π = <!--v:Delta_prev-->28.5<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio_prev-->0.117<!--/v--> in chapter 4.
 
 ## Comparison with chapter 4, and tolerances
 
@@ -63,7 +63,7 @@ A common change of the powers of the control and the probe by <!--v:power_step--
 | Δ/2π (MHz) | 25.1 | 23.7 | 22.0 |
 | δ_eff/2π (kHz) | +5.8 | +6.8 | +6.8 |
 | Ω_c/2π (MHz) | 5.62 | 5.48 | 5.27 |
-| probe ratio Ω_p/Ω_c | 0.0719 | 0.0948 | 0.1147 |
+| probe ratio Ω_p/Ω_c | 0.0719 | 0.0948 | 0.115 |
 | narrow width γ₊/2π (kHz) | 69.82 | 74.54 | 80.17 |
 | f_A, drive \|f_A\|/2 (MHz) | −914, 457 | −900, 450 | −887, 444 |
 | back-reflection R | 0.50 | 0.50 | 0.50 |

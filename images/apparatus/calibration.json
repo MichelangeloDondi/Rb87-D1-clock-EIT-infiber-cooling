@@ -1,0 +1,38 @@
+{
+  "about": "the scale of each photograph of the fiber face, read by core/figures.py and tools/fiber_figures.py. center_px is (column, row) from the top left pixel",
+  "cladding_radius_um": 158.0,
+  "core_inscribed_radius_um": 24.5,
+  "fiber_cross_section.jpg": {
+    "size_px": [561, 555],
+    "credit": "M. Popenda, GLOphotonics",
+    "center_px": [280.88, 265.55],
+    "cladding_radius_px": 225.81,
+    "method": "least-squares circle through the edge of the cladding, found along rays"
+  },
+  "fiber_facet_wide.jpg": {
+    "size_px": [876, 910],
+    "center_px": [437.81, 468.85],
+    "cladding_radius_px": 397.22,
+    "core_center_px": [430.63, 474.03],
+    "method": "least-squares circle through the edge of the cladding, found along rays"
+  },
+  "fiber_facet_core.jpg": {
+    "size_px": [1024, 1024],
+    "px_per_um": 5.4524,
+    "core_center_px": [510.88, 526.85],
+    "method": "the circle through the six nearest apices of the core contour is 49 um across, in the 1280 x 1024 frame of which the file holds columns 128 to 1151"
+  },
+  "guided_mode_in_core.png": {
+    "size_px": [900, 900],
+    "px_per_um": 5.5470,
+    "px_per_um_relative_uncertainty": 0.024,
+    "px_per_um_method": "the scale of the low-magnification photographs of the whole kagome region (10W__2 to 10W__6, Thorlabs camera), from the period of the kagome lattice, 14.3 um, in their Fourier transforms",
+    "source": "10W__3.png, a photograph of 1064 nm light guided in the core at 10 W, 1280 x 1024 pixels",
+    "source_size_px": [1280, 1024],
+    "crop_origin_px": [194, 60],
+    "crop_method": "unfiltered/guided_mode_in_core.png equals columns 194 to 1093 and rows 60 to 959 of 10W__3.png pixel for pixel (normalized cross-correlation 1.00000 against at most 0.976 in 10W__2, 10W__4 and 10W__6), so the image is a crop at the scale of its source",
+    "kagome_center_px": [455.65, 447.70],
+    "kagome_radius_px": 354.11,
+    "kagome_method": "least-squares circle through the edge of the kagome region, found along rays in the logarithm of the photograph"
+  }
+}

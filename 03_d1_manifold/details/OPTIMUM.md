@@ -20,12 +20,12 @@
 | control: Ω_c/2π, power | 10.19 MHz, 0.22 µW |
 | probe: Ω_p/2π, power | 0.537 MHz, 1.80 nW |
 | probe ratio Ω_p/Ω_c | 0.0527 |
-| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.0645 |
+| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.06 |
 | F = 1 repumper: detuning from \|1,+1⟩ → \|1′,0⟩, Ω/2π, power | +0.00 MHz, 0.340 MHz, 0.72 nW |
 | F = 2 repumper: detuning from \|2,−1⟩ → \|1′,0⟩, Ω/2π, power | +10.00 MHz, 0.708 MHz, 1.05 nW |
 | magnetic field along the fiber axis B | none |
 | ⟨n⟩ after 10 ms | 1.7 × 10⁻³ |
-| population of the axial ground level after 10 ms | 0.9987 |
+| population outside the axial ground level after 10 ms, 1 − P₀ | 1.3 × 10⁻³ |
 | stationary ⟨n⟩ | 1.6 × 10⁻³ |
 <!-- end optimum -->
 
