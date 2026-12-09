@@ -28,14 +28,17 @@ shell = [OB.orbit(E, 0.5 * (x + 1) * ell_max) for x in u]
 mean_r2 = sum(w * T * np.mean(r ** 2) for w, (T, r) in zip(wu, shell)) / sum(w * T for w, (T, _) in zip(wu, shell))
 report("the orbits of one energy fill the area that the energy reaches uniformly, <r^2> = r_E^2 / 2 within 0.5 percent",
        abs(mean_r2 / (0.5 * r_E ** 2) - 1) < 5e-3, "%.3f against %.3f um^2" % (mean_r2, 0.5 * r_E ** 2))
-# the thermal weights: positive, normalized, and with the mean energy of the thermal distribution inside the cut
+# the thermal weights: positive, normalized, and below V(r_cut), where every orbit stays inside the cut, with the mean energy of the thermal
+# distribution there (core/test_population.py tests the orbits above it)
 rows, left = OB.thermal_orbits(T_uK)
 w = np.array([q["weight"] for q in rows])
+E = np.array([q["E_uK"] for q in rows])
+below = E < V(r_cut)
 dens = lambda e: brentq(lambda r: V(r) - e, 0.0, a) ** 2 * np.exp(-e / T_uK)
 mean_E = quad(lambda e: e * dens(e), 0, V(r_cut), limit=200)[0] / quad(dens, 0, V(r_cut), limit=200)[0]
-report("the orbit weights are positive, sum to one and give the mean thermal energy inside the cut within 0.1 percent",
-       np.all(w > 0) and abs(w.sum() - 1) < 1e-12 and abs(w @ [q["E_uK"] for q in rows] / mean_E - 1) < 1e-3,
-       "%.2f against %.2f uK" % (w @ [q["E_uK"] for q in rows], mean_E))
+report("the orbit weights are positive and sum to one, and those below V(r_cut) give the mean thermal energy there within 0.1 percent",
+       np.all(w > 0) and abs(w.sum() - 1) < 1e-12 and abs(w[below] @ E[below] / w[below].sum() / mean_E - 1) < 1e-3,
+       "%.2f against %.2f uK" % (w[below] @ E[below] / w[below].sum(), mean_E))
 report("the fractions left out lie between zero and one half", 0 < left["beyond"] < 0.5 and 0 < left["unbound"] < 0.5, str(left))
 
 # the rates of Eq. (1): a relaxation curve with two exponentials and a loss, as local() tabulates it, is reproduced step by step
@@ -80,8 +83,9 @@ report("the axial populations of the closure sum to one and give the <n> of the 
        np.max(np.abs(P.sum(axis=1) - 1)) < 1e-9 and np.max(np.abs(P @ np.arange(14) - occ)) < 1e-6 * max(1.0, occ.max()),
        "largest differences %.1e and %.1e" % (np.max(np.abs(P.sum(axis=1) - 1)), np.max(np.abs(P @ np.arange(14) - occ))))
 
-# the integration along the orbits: when every distance has the same site, a moving atom relaxes as the atom at rest
-problem = OB.OrbitProblem(trap.depth_MHz(), levels=8)
+# the integration along the orbits: when every distance has the same site, a moving atom relaxes as the atom at rest, whatever its orbit
+# (here those of V alone; core/test_force.py tests the force of Eq. (2))
+problem = OB.OrbitProblem(trap.depth_MHz(), levels=8, force=None)
 x = np.array([1.70, -1.15, 1.0, -8.0, -990.0, -0.301, 0.05])
 s = problem.settings(x)
 local = OB.local(problem, s, 0.0, "default", 8)

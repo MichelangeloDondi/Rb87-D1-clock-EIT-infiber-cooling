@@ -1,14 +1,14 @@
 {
- "fig0_1_excitation_spectrum": {
-  "../results/theory.json": "e0867e967a9c7d76fd38ca1cc68eabbb6dcd4db6ea35534356853ca1d225795b"
+ "fig1_excitation_spectrum": {
+  "../results/theory.json": "4e6386660a6b68289f432690bf638d5247428ac64cc4fe5f3cf529f8f799f8c5"
  },
- "fig0_2_dressed_states": {
-  "../results/theory.json": "e0867e967a9c7d76fd38ca1cc68eabbb6dcd4db6ea35534356853ca1d225795b"
+ "fig2_dressed_states": {
+  "../results/theory.json": "4e6386660a6b68289f432690bf638d5247428ac64cc4fe5f3cf529f8f799f8c5"
  },
- "fig0_3_rates": {
-  "../results/theory.json": "e0867e967a9c7d76fd38ca1cc68eabbb6dcd4db6ea35534356853ca1d225795b"
+ "fig3_rates": {
+  "../results/theory.json": "4e6386660a6b68289f432690bf638d5247428ac64cc4fe5f3cf529f8f799f8c5"
  },
- "fig0_4_dynamics": {
-  "../results/theory.json": "e0867e967a9c7d76fd38ca1cc68eabbb6dcd4db6ea35534356853ca1d225795b"
+ "fig4_dynamics": {
+  "../results/theory.json": "4e6386660a6b68289f432690bf638d5247428ac64cc4fe5f3cf529f8f799f8c5"
  }
 }

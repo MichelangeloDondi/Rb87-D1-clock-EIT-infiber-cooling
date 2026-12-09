@@ -7,13 +7,15 @@
     python run.py transfer      results/transfer.json       <n> after 10 ms from each start at the settings of the default optimum
     python run.py previous      results/previous.json       <n>(t) at the optimum of the previous chapter, in the model of this chapter
     python run.py sites         results/sites.json          <n> after 10 ms against the distance from the axis, at the default optimum
+                                                            and at the optimum of chapter 7, with the narrow resonance at each radius
+    python run.py quadrature    results/quadrature.json     <n> at the default optimum with twelve radii instead of six
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 7 for a cloud of atoms frozen at thermal radial positions across the core (core.cloud.CloudProblem): <n> is
 the mean over six radii, each atom seeing the lattice and the 795 nm light at the local intensity of the LP01 mode. Each evaluation of the
 cloud is six evaluations of chapter 7, so that the search for the default start begins at the optimum of chapter 7 with steps four times
-smaller. The search holds the acousto-optic shift and the back-reflection at their values there and stops at tolerances four times those
-of chapters 3 to 7, which locate the optimum well within the changes this chapter makes. Without arguments, run.py computes the
+smaller. Every setting is free, the acousto-optic shift included, and the back-reflection may sit at its bound R = 0.5; the search stops at
+tolerances four times those of chapters 3 to 7, which locate the optimum well within the changes this chapter makes. Without arguments, run.py computes the
 default start; the colder and hotter starts run as `python run.py optimum:colder optimum:hotter`. RUN_WORKERS sets the number of processes (default 8; each
 holds less than 0.5 GB).
 """
@@ -32,7 +34,7 @@ from core import cloud, manifold as MF, optimize as O, parameters as par, trap  
 PROBLEM = cloud.CloudProblem(trap.depth_MHz())
 PROBLEM.sidebands = True
 PROBLEM.bounded = (5,)                            # the back-reflection may sit at its engineering bound R = 0.5
-PROBLEM.frozen = (4, 5)                           # the acousto-optic shift and the back-reflection stay at the optimum of chapter 7
+PROBLEM.frozen = ()                               # every setting free: the cloud moves the best acousto-optic shift away from chapter 7
 PROBLEM.tolerances = [4 * t for t in PROBLEM.tolerances]   # the optimum to the precision that the comparison of methods needs
 PROBLEM.upper[1], PROBLEM.lower[2], PROBLEM.upper[2] = 0.0, -500.0, 500.0   # the cloud asks for a stronger probe and a larger light
                                                                            # shift than an atom on the axis: r up to 1, epsilon +-500 kHz
@@ -54,9 +56,10 @@ STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st
               curves=lambda st: MF.run_curves(PROBLEM, RESULTS, st),
               map=lambda st: MF.run_map(PROBLEM, RESULTS), validation=lambda st: MF.run_validation(PROBLEM, RESULTS, st, extra=()),
               transfer=lambda st: MF.run_transfer(PROBLEM, RESULTS), previous=lambda st: MF.run_previous(PROBLEM, RESULTS, first_point("default")),
-              sites=lambda st: cloud.run_sites(PROBLEM, RESULTS))
-ONCE = {"map", "transfer", "previous", "sites"}
-ORDER = ["optimum:default", "resume:default", "map", "validation:default", "previous", "sites"]
+              sites=lambda st: cloud.run_sites(PROBLEM, RESULTS, previous=first_point("default")),
+              quadrature=lambda st: cloud.run_quadrature(PROBLEM, RESULTS))
+ONCE = {"map", "transfer", "previous", "sites", "quadrature"}
+ORDER = ["optimum:default", "resume:default", "map", "validation:default", "previous", "sites", "quadrature"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

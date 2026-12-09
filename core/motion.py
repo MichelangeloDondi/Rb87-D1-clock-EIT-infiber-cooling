@@ -13,6 +13,12 @@ beyond, so that the neighboring sites, which tunneling at this depth does not re
 where they also tunnel to the neighboring sites. The kept levels are the lowest levels below U whose energies agree within 1 Hz with those of
 a basis 1.5 times larger; their number is close to the semiclassical count (4/pi) U / hbar omega_z. The level spacing decreases from omega_z by about E_r / hbar per quantum, E_r = (hbar k_t)^2 / 2m, and a perturbative expansion of the potential
 to fourth order gives E_n = hbar omega_z n - E_r (n^2 + n) / 2 (core/test_motion.py).
+
+The energies of the levels are given from the ground level, E_n - E_0, which is what the axial dynamics needs; the same eigensolve also
+gives the zero-point energy E_0 above the bottom of the potential, so that the absolute energies E_n are available for the radial motion
+(core.orbits). Written as H = p^2 / 2m + U S(z), with S(z) = sin^2(k_t z) for |k_t z| <= pi / 2 and S = 1 beyond, the Hamiltonian depends
+on the depth U through the depth operator S alone, and by the theorem of Hellmann and Feynman dE_n / dU = <n|S|n>: depth_operator gives the
+matrix of S between the levels, whose diagonal is the sensitivity of each absolute energy to the depth.
 """
 from functools import lru_cache
 import numpy as np
@@ -43,13 +49,27 @@ class Lattice:
     def __init__(self, power_W=config.TRAP_POWER_W):
         self.power_W = power_W
         self.wz = TWO_PI * trap.axial_frequency_kHz(power_W) * 1e-3
-        self.E, self.V, self.lam, self.W = _site(float(power_W))
+        self.U_MHz = trap.depth_MHz(power_W)
+        self.eta_t = k.D1["wavelength_nm"] / config.TRAP_WAVELENGTH_NM * trap.lamb_dicke(power_W)       # k_t z_0
+        self.E, self.V, self.lam, self.W, self.E0 = _site(float(power_W))
         larger = _site(float(power_W), 1.5)[0]
-        ok = (np.abs(self.E - larger[:len(self.E)]) < 1e-6) & (self.E < trap.depth_MHz(power_W))
+        ok = (np.abs(self.E - larger[:len(self.E)]) < 1e-6) & (self.E < self.U_MHz)
         self.bound = int(np.argmin(ok))                            # the first level that is not converged, or above U
 
     def energies(self, N):
         return TWO_PI * self.E[:N]
+
+    def absolute(self, N):
+        """the energies (MHz) of the N lowest levels above the bottom of the potential, E_0 + (E_n - E_0), from one eigensolve"""
+        return self.E0 + self.E[:N]
+
+    def depth_operator(self, N):
+        """the matrix of the depth operator S(z) between the N lowest levels: dE_n / dU = S_nn, and the force of the depth on an axial state
+        psi is -<psi|S|psi> dU (Hellmann and Feynman)"""
+        Vk = self.V[:, :N]
+        phase = self.eta_t * self.lam
+        S = np.where(np.abs(phase) <= np.pi / 2, np.sin(phase) ** 2, 1.0)
+        return Vk.T @ (self.W * S[None, :]) @ self.W.T @ Vk
 
     def recoil(self, N, eta):
         Vk = self.V[:, :N]
@@ -58,8 +78,8 @@ class Lattice:
 
 @lru_cache(maxsize=4)
 def _site(power_W, scale=1.0):
-    """the energies (MHz, from the bottom of the site) and the eigenvectors of the site in the harmonic basis of scale x NB states, with the
-    position grid"""
+    """the energies (MHz) from the ground level, the eigenvectors of the site in the harmonic basis of scale x NB states, the position grid
+    and its weights, and the zero-point energy E_0 (MHz) above the bottom of the potential, all from one eigensolve"""
     wz = trap.axial_frequency_kHz(power_W) * 1e-3
     U = trap.depth_MHz(power_W)
     eta_t = k.D1["wavelength_nm"] / config.TRAP_WAVELENGTH_NM * trap.lamb_dicke(power_W)      # k_t z_0
@@ -69,7 +89,7 @@ def _site(power_W, scale=1.0):
     V = np.where(np.abs(phase) <= np.pi / 2, U * np.sin(phase) ** 2, U)
     kinetic = -(wz / 4) * ((a - a.T) @ (a - a.T))                  # p^2 / 2m in units of h x MHz
     E, vec = np.linalg.eigh(kinetic + (W * V[None, :]) @ W.T)
-    return E - E[0], _fix_signs(vec), lam, W
+    return E - E[0], _fix_signs(vec), lam, W, float(E[0])
 
 
 def _fix_signs(vec):

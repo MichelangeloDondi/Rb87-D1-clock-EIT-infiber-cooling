@@ -1,29 +1,29 @@
 {
- "trajectories": 30000,
+ "trajectories": 30044,
  "significance": 2.5,
  "reference": {
-  "n_10ms": 0.015395614326038523,
-  "sem": 0.0005831576627799052
+  "n_10ms": 0.018174206548153354,
+  "sem": 0.0005627908350588717
  },
  "nodes": {
   "what": "256 instead of 128 radii of the local generators",
-  "n_10ms": 0.014661654047491915,
-  "sem": 0.0005613870951169079,
-  "difference": -0.0007084583923509069,
-  "difference_sem": 0.0006576540902975041
+  "n_10ms": 0.01808910411946153,
+  "sem": 0.0006244405339865866,
+  "difference": -0.00021047601975479407,
+  "difference_sem": 0.0007750448149861544
  },
  "step": {
   "what": "time step of 0.5 instead of 1 \u00b5s",
-  "n_10ms": 0.014694440884803747,
-  "sem": 0.0005688692834939534,
-  "difference": -0.0007434161045819398,
-  "difference_sem": 0.0006140473382620467
+  "n_10ms": 0.017314347747202988,
+  "sem": 0.0005717331257875776,
+  "difference": -0.0008101107158083945,
+  "difference_sem": 0.0006957876277575625
  },
  "levels": {
-  "what": "26 instead of 20 axial levels of each site, from the same starting levels",
-  "n_10ms": 0.015104603225051414,
-  "sem": 0.0006171759870782224,
-  "difference": -0.00032593708141772867,
-  "difference_sem": 0.0005910084186303362
+  "what": "38 instead of 32 axial levels of each site, the start included",
+  "n_10ms": 0.016907098029036942,
+  "sem": 0.0005626118237044109,
+  "difference": -0.0011119860095711062,
+  "difference_sem": 0.0007283440880262462
  }
 }

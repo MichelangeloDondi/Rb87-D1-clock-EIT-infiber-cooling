@@ -2,8 +2,12 @@
 
     python plots.py
 
-The four figures are those of every chapter on the D1 manifold (core.figures.manifold_figures), and the tables and numbers they share come
-from core.pages.manifold_content; the pages are rewritten from page_content(), which checks.py compares with the pages.
+The five figures are those of every chapter on the D1 manifold (core.figures.manifold_figures), the scheme without its table and with the
+annotations of what this chapter adds (ANNOTATIONS), and the tables and numbers they share come from core.pages.manifold_content. The page
+is split (core.pages, split=True): README.md holds the result, the table of the two optima and every figure with a short caption, and the
+pages of details/ hold the rest (PAGES), the table of the transitions of the level scheme among them; core.pages.form_content adds the
+navigation, the result, the bar of the details pages and their contents. The pages are rewritten from page_content(), which checks.py
+compares with the pages.
 """
 import os
 import sys
@@ -12,15 +16,33 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
-from core import figures, pages, optimize as O, d1                 # noqa: E402
+from core import figures, pages, optimize as O, d1, level_scheme as LS, structure   # noqa: E402
 from run import PROBLEM, RESULTS, PREVIOUS                         # noqa: E402
 
 CHAPTER = 3
 IMAGES = os.path.join(HERE, "images")
+# what Fig. 3.1 marks as added to the three-level model of chapters 1 and 2 (core.level_scheme, rule 21): the thirteen further sublevels,
+# one outline for each hyperfine level and side of the clock Lambda system; and F' = 1, whose |1',0> the probe and the control also reach
+# from the clock states (core.level_scheme.SECOND_RESONANCE), a second resonance through which the dark state is no longer fully dark
+ANNOTATIONS = (LS.Annotation("13 added sublevels", sublevels=LS.ADDED_SUBLEVELS),
+               LS.Annotation("F′\u00a0=\u00a01: a second resonance", sublevels=(("excited", 1, (-1, 0, 1)),)))   # no-break spaces
+
+
+def annotation_clauses():
+    """the clauses of the caption of Fig. 3.1 that name its annotations, with the interval between |2',0> and |1',0> at the field and the
+    depth of the chapter, from the diagonalization (core.structure)"""
+    S = PROBLEM.model.S
+    E = structure.eigenstates("5P1/2", S.B_G, S.U_MHz)[0]
+    gap = E[structure.STATES.index((2, 0))] - E[structure.STATES.index((1, 0))]
+    return ["the 13 further sublevels", "F′ = 1, where the probe and the control drive the clock states to |1′,0⟩, %.0f MHz below |2′,0⟩: "
+            "a second resonance, through which the dark state is no longer fully dark" % gap]
+# the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
+PAGES = {"README.md": ("summary", "fano"), "details/MODEL.md": ("parameters", "processes"), "details/OPTIMUM.md": ("optimum", "starts"),
+         "details/FANO.md": ("fano_text",)}
 
 
 def page_content():
-    blocks, readme, vblocks, vvalues = pages.manifold_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER)
+    blocks, readme, vblocks, vvalues = pages.manifold_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER, split=True)
     o, v = O.load(RESULTS, "optimum.json"), O.load(RESULTS, "validation.json")
     s, f1 = o["settings"], v["interference_f1"]
     readme.update(rep1=pages.signed(s["rep1_MHz"], 1), rep1_rabi="%.3f" % s["rep1_rabi_MHz"], rep2=pages.signed(s["rep2_MHz"], 1),
@@ -44,7 +66,14 @@ def page_content():
                   factor_colder=pages.factor(here["colder"]["n_10ms"] / prev["colder"]["n_10ms"]),
                   factor_hotter=pages.factor(here["hotter"]["n_10ms"] / prev["hotter"]["n_10ms"]),
                   close_colder="%.0f" % pages_ceil(100 * (here["colder"]["n_10ms"] / here["colder"]["n_ss"] - 1)))
-    return pages.restrict(HERE, {"README.md": (blocks, readme), "VALIDATION.md": (vblocks, vvalues), "APPENDIX.md": ({}, excited_shift(o))})
+    # the table of the two optima with the Rabi frequencies and powers of the tones, which the chapter sets independently
+    blocks["summary"] = pages.summary_table(o, O.load(PREVIOUS, "optimum.json"), pages.previous_value(RESULTS, o), CHAPTER, extra=("tones",))
+    readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig1_scheme", annotation_clauses())
+    content = {page: ({name: blocks[name] for name in names}, readme) for page, names in PAGES.items()}
+    content["details/VALIDATION.md"] = (vblocks, vvalues)
+    content["details/APPENDIX.md"] = ({"atomic_data": pages.atomic_data_block()}, excited_shift(o))   # the atomic data, Sect. F
+    content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER, unshifted=True)   # navigation, result, details bar, contents; no field, no trap light
+    return pages.restrict(HERE, content)
 
 
 def pages_ceil(x):
@@ -72,6 +101,7 @@ def excited_shift(o):
 
 
 if __name__ == "__main__":
-    figures.manifold_figures(PROBLEM, RESULTS, IMAGES, previous=("optimum of chapter 2", os.path.join(PREVIOUS, "optimum.json")))
+    figures.manifold_figures(PROBLEM, RESULTS, IMAGES, previous=("optimum of chapter 2", os.path.join(PREVIOUS, "optimum.json")),
+                             table_apart=True, annotations=ANNOTATIONS)
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

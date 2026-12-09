@@ -1,0 +1,21 @@
+# 10. Quantum trajectories: the quasi-static description tested
+
+<!-- begin nav -->
+[← 9. Radial motion](../../09_radial_motion/README.md) · [10. Quantum trajectories](../README.md) · [All chapters](../../README.md#the-refinements-chapter-by-chapter) · [Index](../../INDEX.md)
+<!-- end nav -->
+
+<!-- begin contents -->
+**Contents:** [The quasi-static description tested](#the-quasi-static-description-tested)
+<!-- end contents -->
+
+## The quasi-static description tested
+
+<!-- begin check_text -->
+![The quasi-static description tested](../images/fig2_check.png)
+
+*Figure 10.2. The quasi-static description of chapter 9 tested. (a) ⟨n⟩ against time of 10000 trajectories of an atom at rest at r = 0.0 µm (solid) and at r = 11.9 µm (dash-dotted), with their standard errors (bands), and the master equation of chapter 8 at the same distances from the axis (dotted). (b) ⟨n⟩ of the cloud at the optimum of chapter 9: the quasi-static description of that chapter (dashed), and 40008 trajectories without and with the radial recoil (bands). (c) ⟨n⟩ after 10 ms of the atoms of each orbit at that optimum, against the largest distance of the orbit from the axis: quasi-static (open circles), and the trajectories without and with the radial recoil, with their standard errors.*
+
+The trajectories of an atom at rest reproduce the master equation of chapter 8 at its distance from the axis: after 10 ms they give (3.97 ± 0.12) × 10⁻² on the axis and (6.90 ± 0.22) × 10⁻² at r = 11.9 µm, 0.5 and 0.1 standard errors from the master equation, and along the whole curve they stay within 2.3 standard errors of it (a). At the optimum of chapter 9, the trajectories without the radial recoil follow the atoms of that chapter with the full state of each atom instead of its ⟨n⟩ alone. They give ⟨n⟩ after 10 ms = (1.687 ± 0.047) × 10⁻² for the cloud, where the description of that chapter gives 2.92 × 10⁻², 73 percent more, while after 1 ms the two differ by less than 1 percent (b). The difference lies far above the two percent to which the chapters converge their results, and this chapter keeps the explicit trajectories; it combines the three ways in which they differ from that description, named below. The radial recoil, which chapter 9 neglects, changes ⟨n⟩ after 10 ms by (+8.2 ± 6.7) × 10⁻⁴, and its mean over 15 to 20 ms by (+1.0 ± 2.7) × 10⁻⁴ (b, c). In the radial force of chapter 9, with the populations of each atom's thermal start held fixed, the orbits stay those of that chapter, and the trajectories without the radial recoil give (1.876 ± 0.054) × 10⁻²: the quasi-static description accounts for 85 percent of the difference after 10 ms, and the force of each atom's own state, with the losses that its changing orbit brings, for the rest. With that force 1.1 × 10⁻² of the cloud is lost by 10 ms on entering a site that binds fewer levels than it occupies, against 2.7 × 10⁻³ in the force of chapter 9.
+<!-- end check_text -->
+
+Followed with the full state of each atom, the cloud at the optimum of chapter 9 cools further than the description of that chapter predicts: <!--v:previous_count-->40008<!--/v--> trajectories with the radial recoil give ⟨n⟩ after 10 ms = <!--v:n10_with-->(1.755 ± 0.055) × 10⁻²<!--/v-->, where chapter 9 gives <!--v:n10_qs-->2.92 × 10⁻²<!--/v-->, <!--v:qs_excess-->67<!--/v--> percent more. The trajectories of an atom at rest reproduce the master equation of chapter 8 (Fig. 10.2a), so that the difference comes from the description of a moving atom, in which the trajectories differ from chapter 9 in three ways. They carry the axial distribution and the internal state of each atom from one region of the core into the next, where chapter 9 keeps only its ⟨n⟩, which relaxes at each instant as that of an atom at rest at the same radius would. Their radial force takes each atom's own axial state, where chapter 9 takes the populations of its thermal start, so that only here do the orbits shrink as the atoms cool. And they lose an atom that enters a site binding fewer axial levels than it occupies, which chapter 9 keeps; these are hot atoms, whose loss lowers the mean of the atoms still trapped. The difference comes from the orbits that reach the weakly lit edge of the cloud (Fig. 10.2c), where all three act, and the difference given here combines them.

@@ -8,9 +8,10 @@ Each level has J = 1/2 and I = 3/2. Its Hamiltonian is written in the eight-dime
 with the magnetic field B along the quantization axis z, which is the fiber axis. The trap light shifts 5S1/2 by
 H_Stark = -U (1 + eps_1 P_1 + eps_2 P_2), where U is the depth of the lattice at the atom, P_F the projector on F written through I.J,
 and eps_F the hyperfine part of the polarizability (from the D1 and D2 lines, whose detunings from 1064 nm differ for F = 1 and F = 2 by the
-hyperfine energy). It shifts 5P1/2 by +|alpha_5P| / alpha_5S U. Both levels have J = 1/2, so the trap light has no tensor part, and its vector
-part vanishes for the linear polarization assumed here. B along z and this Stark term conserve m = m_J + m_I, so each block of one m (at most
-two states) is diagonalized exactly; nothing is expanded in B or U.
+hyperfine energy). It shifts 5P1/2 by +|alpha_5P| / alpha_5S U, the same for every sublevel. Both levels have J = 1/2, so the electronic
+part of the polarizability has no tensor term; the tensor term that the hyperfine interaction admits for F >= 1 is neglected, and the vector
+term vanishes for the linear polarization assumed here (circular_field_G gives its size for circular light). B along z and this Stark term
+conserve m = m_J + m_I, so each block of one m (at most two states) is diagonalized exactly; nothing is expanded in B or U.
 
 Each eigenstate is named (F, m) after the field-free state it overlaps most, and that squared overlap is returned as its purity.
 The dipole matrix elements between eigenstates follow from <J' m_J'| d_q |J m_J> = <J'||d||J> <J m_J; 1 q | J' m_J'> in the product basis
@@ -64,6 +65,19 @@ def _alpha_d_lines(wavelength_nm, offset_Hz=0.0):
         wt = 2 * np.pi * (line["f_Hz"] - offset_Hz)
         s += 2 * wt * line["dipole_Cm"] ** 2 / (3 * k.HBAR * (wt ** 2 - w ** 2))
     return s / k.AU_POLARIZABILITY
+
+
+def circular_field_G(depth_MHz, wavelength_nm=config.TRAP_WAVELENGTH_NM):
+    """the magnetic field (G) along the beam that splits m_J = +-1/2 of 5S1/2 as trap light of depth U = depth_MHz does when it is circularly
+    polarized, sigma+ about the beam. From the D1 and D2 lines with the counter-rotating terms, as _alpha_d_lines: the splitting
+    E(+1/2) - E(-1/2) over the scalar shift is [(d2^2/6)(r2 - c2) - (d1^2/3)(r1 - c1)] / [(d1^2/6)(r1 + c1) + (d2^2/6)(r2 + c2)], with
+    r = 1/(omega_t - omega) and c = 1/(omega_t + omega) for each line, and the field is that splitting over g_J mu_B. Light with a degree of
+    circular polarization A gives A times this field; linear light, which the model assumes, gives none"""
+    w = 2 * np.pi * k.C / (wavelength_nm * 1e-9)
+    (S1, r1, c1), (S2, r2, c2) = [(line["dipole_Cm"] ** 2, 1 / (2 * np.pi * line["f_Hz"] - w), 1 / (2 * np.pi * line["f_Hz"] + w))
+                                  for line in (k.D1, k.D2)]
+    ratio = (S2 / 6 * (r2 - c2) - S1 / 3 * (r1 - c1)) / (S1 / 6 * (r1 + c1) + S2 / 6 * (r2 + c2))
+    return -depth_MHz * ratio / (k.LEVELS["5S1/2"]["g_J"] * k.MU_B_MHZ_PER_G)
 
 
 @lru_cache(maxsize=None)

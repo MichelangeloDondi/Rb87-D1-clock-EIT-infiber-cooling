@@ -2,8 +2,12 @@
 
     python plots.py
 
-The four figures are those of every chapter on the D1 manifold (core.figures.manifold_figures), and the tables and numbers they share come
-from core.pages.manifold_content; the pages are rewritten from page_content(), which checks.py compares with the pages.
+The five figures are those of every chapter after chapter 1 (core.figures.manifold_figures), the scheme without its table, and the tables
+and numbers they share come from core.pages.manifold_content. The page is split (core.pages, split=True): README.md holds the result, the
+table of the two optima, with the settings of the modulators and the detunings of the repumpers, and every figure with a short caption, and
+the pages of details/ hold the rest (PAGES), the table of the transitions of the level scheme among them; core.pages.form_content adds the
+navigation, the result, the bar of the details pages and their contents. The pages are rewritten from page_content(), which checks.py
+compares with the pages.
 """
 import os
 import sys
@@ -12,17 +16,27 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
-from core import figures, pages, optimize as O, d1, dressed, threelevel as T          # noqa: E402
+from core import figures, pages, optimize as O, d1, dressed, threelevel as T, level_scheme as LS          # noqa: E402
 from run import PROBLEM, RESULTS, PREVIOUS                         # noqa: E402
 
 CHAPTER = 4
 IMAGES = os.path.join(HERE, "images")
+# what Fig. 4.1 marks as added to the model of chapter 3 (core.level_scheme, rule 21): the virtual levels of the F = 1 repumper, which the
+# settings of the two modulators of one laser, stated above the scheme, now fix together with the other three tones
+ANNOTATIONS = (LS.Annotation("one laser, two modulators", tips=(("F = 1 repumper", None, 2),)),)
+CLAUSES = ["the F = 1 repumper, now tied to the probe by the two modulators of one laser"]
+# the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
+PAGES = {"README.md": ("summary", "fano"), "details/MODEL.md": ("parameters", "processes"), "details/OPTIMUM.md": ("optimum", "starts"),
+         "details/FANO.md": ("fano_text",)}
 
 
 def page_content():
-    blocks, readme, vblocks, vvalues = pages.manifold_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER)
+    blocks, readme, vblocks, vvalues = pages.manifold_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER, split=True)
     o, v = O.load(RESULTS, "optimum.json"), O.load(RESULTS, "validation.json")
     s, sb = o["settings"], v["all_sidebands"]
+    # the table of the two optima, with the settings of the modulators, which chapter 3 does not have, and the detunings of the repumpers
+    blocks["summary"] = pages.summary_table(o, O.load(PREVIOUS, "optimum.json"), pages.previous_value(RESULTS, o), CHAPTER,
+                                            extra=("modulators", "repumpers"))
     readme.update(aom=pages.signed(s["aom_MHz"], 1), R="%.2g" % s["R"], eom="%.1f" % s["eom_MHz"], beta="%.3f" % s["beta"],
                   forward="%.3f" % s["P_forward_uW"], rep1=pages.signed(s["rep1_detuning_MHz"], 1), rep2=pages.signed(s["rep2_detuning_MHz"], 1),
                   lower="%.1f" % (100 * s["sidebands"]["-1"]), second="%.2f" % (100 * s["sidebands"]["2"]), Delta="%.1f" % s["Delta_MHz"])
@@ -48,10 +62,20 @@ def page_content():
     readme.update(heat_ratio="%.2f" % (abs(G(s["delta_eff_kHz"] - wz)) ** 2 / abs(G(-wz)) ** 2),
                   carrier=pages.sci(T.GAMMA ** 2 * abs(G(s["delta_eff_kHz"])) ** 2 / 4, 1), placement="%.2f" % s["placement"],
                   carrier_rate=pages.sci(1e6 * T.GAMMA * abs(G(s["delta_eff_kHz"])) ** 2 * (T.TWO_PI * s["Omega_p_MHz"]) ** 2 / 4, 1))
-    return pages.restrict(HERE, {"README.md": (blocks, readme), "VALIDATION.md": (vblocks, vvalues)})
+    # the grid of the map and the times of the axial populations of Fig. 4.4b
+    m = O.load(RESULTS, "map.json")
+    times = ["%g" % (1e-3 * t) for t in o["dynamics_times_us"]]
+    readme.update(map_grid="%d × %d" % (len(m["detunings"]), len(m["ratios"])), dynamics_times=", ".join(times[:-1]) + " and " + times[-1])
+    readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig1_scheme", CLAUSES)
+    content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}
+    content["details/VALIDATION.md"] = (vblocks, vvalues)
+    # navigation, result, details bar, contents, and the table of the transitions, which this chapter takes without field and trap light
+    content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER, unshifted=True)
+    return pages.restrict(HERE, content)
 
 
 if __name__ == "__main__":
-    figures.manifold_figures(PROBLEM, RESULTS, IMAGES, previous=("optimum of chapter 3", os.path.join(PREVIOUS, "optimum.json")))
+    figures.manifold_figures(PROBLEM, RESULTS, IMAGES, previous=("optimum of chapter 3", os.path.join(PREVIOUS, "optimum.json")),
+                             table_apart=True, annotations=ANNOTATIONS)
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

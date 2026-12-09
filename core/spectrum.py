@@ -35,6 +35,7 @@ class Fano:
     names: list             # the names of the states of H, as kets
     sideband: float         # E_1 - E_0 of the axial motion
     Omega_p: float          # the probe Rabi frequency on the transition of the first excited sublevel, which sets S_0
+    ground: tuple = ()      # the kets of the two ground sublevels, that of the probe first
 
     @property
     def S0(self):
@@ -45,6 +46,24 @@ class Fano:
         nu = np.atleast_1d(np.asarray(nu, float))
         n = len(self.b)
         return np.array([-2 * np.imag(self.b @ np.linalg.solve(v * np.eye(n) - self.H, self.b)) for v in nu])
+
+    def amplitude(self, nu):
+        """the amplitude A(nu) = b^T (nu - H)^(-1) b of Eq. (1), whose imaginary part is -S/2"""
+        nu = np.atleast_1d(np.asarray(nu, float))
+        n = len(self.b)
+        return np.array([self.b @ np.linalg.solve(v * np.eye(n) - self.H, self.b) for v in nu])
+
+    def paths(self, nu):
+        """the amplitude of each path of the probe photon, through one excited sublevel e_k: A_k(nu) = b_k [(nu - H)^(-1) b]_k, so that the
+        sum over the excited sublevels is A(nu). Rows in the order of the excited sublevels of H"""
+        nu = np.atleast_1d(np.asarray(nu, float))
+        n = len(self.b)
+        return np.array([self.b * np.linalg.solve(v * np.eye(n) - self.H, self.b) for v in nu])[:, :-1].T
+
+    def only(self, k):
+        """the profile with the excited sublevel k of H alone, as if the probe and the control reached no other, in the units S_0 of this one"""
+        keep = [k, len(self.b) - 1]
+        return Fano(self.H[np.ix_(keep, keep)], self.b[keep], [self.names[i] for i in keep], self.sideband, self.Omega_p, self.ground)
 
     def poles(self):
         """the eigenvalues lambda_j, the residues r_j of Eq. (2) and the name of the state each dressed state holds most of, broadest first"""
@@ -95,7 +114,7 @@ class Fano:
         """the same profile with the decay of the F = 2 sublevel g_b removed, so that its amplitudes cancel exactly when a dark state exists"""
         H = self.H.copy()
         H[-1, -1] = H[-1, -1].real
-        return Fano(H, self.b, self.names, self.sideband, self.Omega_p)
+        return Fano(H, self.b, self.names, self.sideband, self.Omega_p, self.ground)
 
     def ratios(self):
         """the ratio of the probe to the control coupling on the path through each excited sublevel, b_k / H[k, g_b]"""
@@ -120,7 +139,7 @@ def threelevel(s, motion):
     """the Fano profile of the three-level model at the settings s (core.threelevel.Settings), with the axial motion of the model"""
     H = np.array([[-(s.Delta + s.delta) - 0.5j * GAMMA, 0.5 * s.Omega_c], [0.5 * s.Omega_c, -s.delta]], complex)
     E = motion.energies(2)
-    return Fano(H, np.array([0.5 * s.Omega_p, 0.0]), ["|2′,0⟩", "|2,+1⟩"], float(E[1] - E[0]), float(s.Omega_p))
+    return Fano(H, np.array([0.5 * s.Omega_p, 0.0]), ["|2′,0⟩", "|2,+1⟩"], float(E[1] - E[0]), float(s.Omega_p), ("|1,−1⟩", "|2,+1⟩"))
 
 
 def d1(problem, s, block=0):
@@ -149,7 +168,8 @@ def d1(problem, s, block=0):
         delta = D_p - D_c
     H[n, n] = -(delta + shift[ga] - shift[gb]) - 0.5j * rate[gb]
     E = problem.motion.energies(2)
-    return Fano(H, b, [_ket(e, True) for e in es] + [_ket(gb, False)], float(E[1] - E[0]), float(abs(2 * b[0])))
+    return Fano(H, b, [_ket(e, True) for e in es] + [_ket(gb, False)], float(E[1] - E[0]), float(abs(2 * b[0])),
+                (_ket(ga, False), _ket(gb, False)))
 
 
 def of(problem, s):

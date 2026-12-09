@@ -48,11 +48,15 @@ def motional_populations(L, x):
 
 
 def internal_populations(L, x):
-    """the population of each internal state of each block, normalized to the atoms still trapped"""
+    """the population of each internal state of each block, normalized to the atoms still trapped. For the one density matrix of
+    core.d1.CoherentModel, the populations of its sublevels in the groups of L.sublevel_groups: the blocks of the block model in their
+    order, then the single ground sublevels, then the excited sublevels outside the blocks"""
     pops, out, i = L.populations(x), [], 0
     for nb in _blocks(L):
         out.append(pops[i:i + nb * L.N].reshape(nb, L.N).sum(axis=1))
         i += nb * L.N
+    if hasattr(L, "sublevel_groups"):
+        out = [out[0][idx] for idx in L.sublevel_groups]
     tot = sum(o.sum() for o in out)
     return [o / tot for o in out]
 
@@ -352,14 +356,35 @@ def run_curves(problem, directory, start="default"):
     O.save(directory, name, o)
 
 
-def run_previous(problem, directory, x0):
-    """<n>(t) from the default start at the coordinates x0 of the optimum of the previous chapter, in the model of this chapter: with the
+def previous_settings(problem, x0, previous=None):
+    """(settings, held tones) of the optimum of the previous chapter, whose coordinates are x0, for the model of this chapter: read as
+    coordinates of this chapter's problem without previous, and with previous, the problem of the previous chapter, its tones in its own
+    model held at their laboratory frequencies, powers and polarizations (core.d1.FixedTones) at its field (see run_previous)"""
+    if previous is None:
+        return problem.settings(np.array(x0, float)), None
+    from . import d1
+    sp = previous.settings(np.array(x0, float))
+    tones = tuple(sp.tones(previous.model)[0])
+    s = d1.FixedTones(sp.Delta_MHz, sp.placement, sp.ratio, sp.delta_eff_kHz, getattr(sp, "aom_MHz", 0.0), getattr(sp, "R", 1.0),
+                      float(getattr(sp, "B_G", previous.model.S.B_G)), tones)
+    problem.settings(np.array(x0, float))                          # the model of this chapter at the field of x0, which the tones need
+    return s, tones
+
+
+def run_previous(problem, directory, x0, previous=None):
+    """<n>(t) from the default start at the optimum of the previous chapter, whose coordinates are x0, in the model of this chapter: with the
     optimum of this chapter, it shows how much the refinement of the model moves the result before and after the settings are optimized
-    again"""
-    s = problem.settings(np.array(x0, float))
+    again. Without previous, the coordinates x0 are read in this chapter's model, which places the tones by its own light shifts. With
+    previous, the problem of the previous chapter, the tones are those of its optimum in its own model, held at their laboratory
+    frequencies, powers and polarizations (core.d1.FixedTones) at its field: the refinement then changes the model and not the lasers,
+    which matters when the refinement moves a coupling into the coherent blocks, whose light shift then leaves the two-photon detuning
+    delta_eff between the light-shifted clock states through which the settings place the probe"""
+    s, tones = previous_settings(problem, x0, previous)
     n_t, _, _ = evolution(problem, s, O.CURVE_TIMES_US, "default")
-    O.save(directory, "previous.json", dict(x=list(map(float, x0)), times_us=O.CURVE_TIMES_US.tolist(), n_t=n_t,
-                                            n_10ms=after(problem, s)[0]))
+    record = dict(x=list(map(float, x0)), times_us=O.CURVE_TIMES_US.tolist(), n_t=n_t, n_10ms=after(problem, s)[0])
+    if tones is not None:
+        record["held_tones"] = [dict(name=t.name, f_MHz=t.f_MHz, q=t.q, direction=t.direction, rabi0_MHz=t.rabi0_MHz) for t in tones]
+    O.save(directory, "previous.json", record)
 
 
 FIELD_NOISE_MG = (0.1, 0.3, 1.0, 3.0, 10.0, 30.0)   # rms values of a quasi-static field noise, along the axis or in each component, mG
@@ -369,12 +394,14 @@ TRANSVERSE_MG = (0.0, 0.3, 1.0, 2.0, 3.0, 5.0, 10.0, 20.0, 30.0, 50.0, 100.0, 20
 
 
 def _field_point(args):
-    problem, x, Bz, Bt, index = args
+    """<n> after 10 ms at the coordinates x with the axial field Bz in place of the coordinate index and the field Bt across the axis, the
+    tones re-tuned to that field; with the problem's axial levels, or with N, a sixth argument (run_field with levels)"""
+    problem, x, Bz, Bt, index = args[:5]
     y = np.array(x, float)
     y[index] = Bz
     problem.transverse_G = Bt
     try:
-        return after(problem, problem.settings(y))[0]
+        return after(problem, problem.settings(y), N=args[5] if len(args) > 5 else None)[0]
     except (LB.SolverError, ValueError):                         # core.d1.SecularError is a ValueError
         return float("nan")
 
@@ -391,13 +418,16 @@ def _noise_points(Bz0, sigma_G):
     return axial, w9 / w9.sum(), iso, np.outer(w7 / w7.sum(), w5 / w5.sum()).ravel()
 
 
-def run_field(problem, directory, index=-1, workers=WORKERS):
+def run_field(problem, directory, index=-1, workers=WORKERS, levels=None):
     """<n> after 10 ms from the default start at the settings of the default optimum against the magnetic field, whose axial component is
     the coordinate index of the problem: along the axis over the scans of FIELD_SCANS, the wide one about zero and the finer ones about
     the optimum; against a transverse field of TRANSVERSE_MG; and averaged over a quasi-static Gaussian field noise of each rms in
     FIELD_NOISE_MG, along the axis alone and isotropic. The same averages are computed at the other optimum of a restarted search, when
     there is one. A field at which two tones treated incoherently come within core.d1.SECULAR_MIN_MHZ of a two-photon resonance is outside
-    the model and gives nan"""
+    the model and gives nan. With levels, only the entries computed across the axis are computed again, with that number of axial levels
+    and the zero-tilt ratio (tilted_again); every other entry of field.json is kept"""
+    if levels is not None:
+        return tilted_again(problem, directory, levels, index, workers, fixed=False)
     opt = O.load(directory, "optimum.json")
     x = np.array(opt["refinement"]["x"], float)
     others = sorted(opt["refinement"].get("other_searches", []), key=lambda q: q["n_10ms"])
@@ -439,25 +469,213 @@ def run_field(problem, directory, index=-1, workers=WORKERS):
     os.remove(os.path.join(directory, "field_partial.json"))
 
 
+def _fixed_point(args):
+    """<n> after 10 ms with the tones of the coordinates x held in the laboratory (problem.held) at the field (Bz, Bt); with the problem's
+    axial levels, or with N, a fifth argument (run_field_fixed with levels)"""
+    problem, x, Bz, Bt = args[:4]
+    try:
+        s = problem.held(x, Bz)
+        problem.transverse_G = Bt
+        value = after(problem, s, N=args[4] if len(args) > 4 else None)[0]
+    except (LB.SolverError, ValueError):                         # core.d1.SecularError is a ValueError
+        value = float("nan")
+    problem.transverse_G = 0.0
+    return value
+
+
+def run_field_fixed(problem, directory, index=-1, workers=WORKERS, levels=None):
+    """The field dependence of run_field for an experiment whose lasers do not follow the field: the four tones keep the frequencies,
+    powers and polarizations of the default optimum while the field changes. Adds to field.json, under "fixed": the axial scan within
+    +-30 mG of the optimum, the transverse scan, the field of the optimum reversed (B_z -> -B_z) and the averages over the quasi-static
+    Gaussian field noise of FIELD_NOISE_MG, along the axis and isotropic, as in run_field, whose tones are re-tuned at every field. With
+    levels, only the entries computed across the axis are computed again, as run_field does with levels"""
+    if levels is not None:
+        return tilted_again(problem, directory, levels, index, workers, fixed=True)
+    opt = O.load(directory, "optimum.json")
+    field = O.load(directory, "field.json")
+    x = np.array(opt["refinement"]["x"], float)
+    B0 = float(x[index])
+    half, step = FIELD_SCANS[-1][1], FIELD_SCANS[-1][2]
+    finest = B0 + np.linspace(-half, half, int(round(2 * half / step)) + 1)
+    jobs, layout = [], []
+
+    def add(label, points):
+        layout.append((label, len(points)))
+        jobs.extend((problem, x, bz, bt) for bz, bt in points)
+    add("finest", [(b, 0.0) for b in finest])
+    add("transverse", [(B0, 1e-3 * t) for t in TRANSVERSE_MG])
+    add("reversed", [(-B0, 0.0)])
+    quad = {}
+    for sigma in FIELD_NOISE_MG:
+        axial, wa, iso, wi = _noise_points(B0, 1e-3 * sigma)
+        quad[sigma] = (wa, wi)
+        add((sigma, "axial"), axial)
+        add((sigma, "isotropic"), iso)
+    vals = _resumable(directory, "field_fixed_partial.json", jobs, _fixed_point, workers)
+    part, k_ = {}, 0
+    for label, n in layout:
+        part[label] = vals[k_:k_ + n]
+        k_ += n
+    field["fixed"] = dict(B_opt_G=B0, finest=[dict(B_G=float(b), n_10ms=float(v)) for b, v in zip(finest, part["finest"])],
+                          transverse=[dict(B_t_mG=t, n_10ms=float(v)) for t, v in zip(TRANSVERSE_MG, part["transverse"])],
+                          reversed=dict(B_G=-B0, n_10ms=float(part["reversed"][0])), averages=[])
+    for sigma in FIELD_NOISE_MG:
+        wa, wi = quad[sigma]
+        va, vi = part[(sigma, "axial")], part[(sigma, "isotropic")]
+        field["fixed"]["averages"].append(dict(sigma_mG=sigma, axial=float(np.dot(wa, va)), isotropic=float(np.dot(wi, vi)),
+                                               nan_nodes=int(np.sum(~np.isfinite(va)) + np.sum(~np.isfinite(vi)))))
+    O.save(directory, "field.json", field)
+    os.remove(os.path.join(directory, "field_fixed_partial.json"))
+
+
+def tilted_plan(problem, directory, levels, index=-1, fixed=False):
+    """the evaluations that tilted_again needs: (the sets of coordinates, {(set, entry): tilted nodes (Bz, Bt)}, jobs, their keys). The
+    entries are the transverse scan, without its point along the axis, and the isotropic noise averages, at the optimum and, for run_field,
+    at the other optimum of a restarted search; every tilted node is evaluated with levels axial levels, and every axial field among them
+    along the axis with levels and with the problem's own levels"""
+    opt = O.load(directory, "optimum.json")
+    x = np.array(opt["refinement"]["x"], float)
+    others = sorted(opt["refinement"].get("other_searches", []), key=lambda q: q["n_10ms"])
+    sets = dict([("optimum", x)] + ([("other", np.array(others[0]["x"], float))] if others and not fixed else []))
+    entries = {}
+    for name, xs in sets.items():
+        if name == "optimum":
+            entries[(name, "transverse")] = [(float(xs[index]), 1e-3 * t) for t in TRANSVERSE_MG if t > 0]
+        for sigma in FIELD_NOISE_MG:
+            entries[(name, sigma)] = _noise_points(float(xs[index]), 1e-3 * sigma)[2]
+    job = (lambda xs, bz, bt, N: (problem, xs, bz, bt, N)) if fixed else (lambda xs, bz, bt, N: (problem, xs, bz, bt, index, N))
+    jobs, keys = [], []
+    for (name, entry), nodes in entries.items():
+        for k, (bz, bt) in enumerate(nodes):
+            jobs.append(job(sets[name], bz, bt, levels))
+            keys.append(("tilted", name, entry, k))
+    for name, bz in sorted({(name, bz) for (name, entry), nodes in entries.items() for bz, bt in nodes}):
+        for N in (levels, None):
+            jobs.append(job(sets[name], bz, 0.0, N))
+            keys.append(("axial", name, bz, N))
+    return sets, entries, jobs, keys
+
+
+def tilted_rescaled(field, problem, levels, entries, values, fixed=False):
+    """field.json with its entries computed across the axis replaced: each tilted value, computed with levels axial levels, is multiplied
+    by the zero-tilt ratio n(Bz, 0; N) / n(Bz, 0; levels) at its axial field, N the problem's axial levels, and the transverse scan and the
+    isotropic averages are formed from the products. values maps the keys of tilted_plan to <n> after 10 ms. The record "tilted" (under
+    "fixed" for run_field_fixed) states the levels and the scaling; every entry it changed carries its levels"""
+    ratio = lambda name, bz: values[("axial", name, bz, None)] / values[("axial", name, bz, levels)]
+    scaled = {key: values[("tilted",) + key] * ratio(key[0], entries[key[:2]][key[2]][0]) for key in
+              [(name, entry, k) for (name, entry), nodes in entries.items() for k in range(len(nodes))]}
+    target = field["fixed"] if fixed else field
+    rows, nodes = target["transverse"], entries[("optimum", "transverse")]
+    tilted = [r for r in rows if r["B_t_mG"] > 0]
+    assert len(tilted) == len(nodes)
+    for k, r in enumerate(tilted):
+        bz = nodes[k][0]
+        r.update(n_10ms=float(scaled[("optimum", "transverse", k)]), n_10ms_levels=float(values[("tilted", "optimum", "transverse", k)]),
+                 zero_tilt_ratio=float(ratio("optimum", bz)), levels=levels)
+    averages = {"optimum": target["averages"]} if fixed else {name: q["averages"] for name, q in field["noise"].items()}
+    for name, rows in averages.items():
+        for r in rows:
+            nodes = entries[(name, r["sigma_mG"])]
+            w = _noise_points(0.0, 1e-3 * r["sigma_mG"])[3]
+            v = np.array([scaled[(name, r["sigma_mG"], k)] for k in range(len(nodes))])
+            r.update(isotropic=float(np.dot(w, v)), isotropic_levels=levels, nan_nodes=int(r.get("nan_nodes", 0)) if np.all(np.isfinite(v))
+                     else int(np.sum(~np.isfinite(v))))
+    target["tilted"] = dict(levels=levels, N=problem.N, scaling="n(Bz, Bt; levels) n(Bz, 0; N) / n(Bz, 0; levels), Bz the axial field of "
+                            "each tilted node", entries="the transverse scan without its point along the axis, and the isotropic averages")
+    return field
+
+
+def tilted_again(problem, directory, levels, index=-1, workers=WORKERS, fixed=False):
+    """the entries of field.json computed across the axis (by run_field, or by run_field_fixed when fixed) computed again with levels axial
+    levels, which cost less than the problem's own in the coherent model of a tilted field, and multiplied by the zero-tilt ratio at the
+    axial field of each, from evaluations along the axis with both numbers of levels (tilted_rescaled). At the optimum of chapter 7, with
+    its tones held, the ratio of the tilted value to the value without noise agrees between 20 and 46 axial levels within 0.1 percent, and
+    the scaled value within 0.2 percent, at eight nodes of the noise quadrature and transverse fields up to 200 mG, where <n> reaches 1.8;
+    every other entry of field.json is kept"""
+    sets, entries, jobs, keys = tilted_plan(problem, directory, levels, index, fixed)
+    problem.tilted_levels = levels
+    values = dict(zip(keys, _resumable(directory, "field_tilted_partial.json", jobs, _fixed_point if fixed else _field_point, workers)))
+    field = tilted_rescaled(O.load(directory, "field.json"), problem, levels, entries, values, fixed)
+    O.save(directory, "field.json", field)
+    os.remove(os.path.join(directory, "field_tilted_partial.json"))
+
+
+def configuration(problem):
+    """the configuration of the model to which computed values belong, which a checkpoint of _resumable records: the problem and the class
+    of its present model, the coherent blocks, the treatment of a field across the axis (core.d1.CoherentModel) and the size of the basis
+    (internal sublevels and axial levels, the axial levels of the tilted evaluations, the nodes of the emission pattern)"""
+    from . import d1
+    model = getattr(problem, "model", None)
+    blocks = [dict(ground=[list(g) for g in b["ground"]], excited=[list(e) for e in b["excited"]]) for b in getattr(model, "coherent", [])]
+    tilted = "%s (%s)" % (d1.CoherentModel.__name__, d1.CoherentModel.TREATMENT) if hasattr(problem, "model_at") else None
+    return dict(problem=type(problem).__name__, model=type(model).__name__, blocks=blocks, transverse=tilted,
+                sublevels=2 * len(d1.structure.STATES), levels=getattr(problem, "N", None), tilted_levels=getattr(problem, "tilted_levels", None),
+                motion=getattr(getattr(problem, "motion", None), "name", None), U_MHz=getattr(problem, "U_MHz", None), nodes=d1.EMISSION_NODES)
+
+
+NOISE_SAMPLER = ("_noise_points 1: along the axis 9 Gauss-Hermite nodes; isotropic 7 Gauss-Hermite nodes in the axial component times 5 "
+                 "Gauss-Laguerre nodes in B_t^2 / 2 sigma^2")         # the version of the sampler of the field noise, changed with it
+CODE = ("config.py", "core/constants.py", "core/structure.py", "core/trap.py", "core/oscillator.py", "core/motion.py", "core/lindblad.py",
+        "core/dressed.py", "core/threelevel.py", "core/parameters.py", "core/d1.py", "core/manifold.py")   # the modules that compute <n>
+
+
+def code_hash(files=CODE):
+    """the SHA-1 of the source of the modules that compute <n> (CODE), relative to the root of the repository"""
+    import hashlib
+    h = hashlib.sha1()
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for name in files:
+        with open(os.path.join(root, name), "rb") as fh:
+            h.update(name.encode() + b"\0" + fh.read())
+    return h.hexdigest()
+
+
+def fingerprint(jobs):
+    """what the values of a checkpoint depend on besides the arguments of each job: the code (code_hash), the configuration of the model
+    (configuration, with the size of the basis), the settings of the optimum from which the jobs start (the parent: the coordinates of
+    each job), the start (the temperatures of the default start of config.py and the internal state of core.d1.Model.start), and the
+    sampler of the field noise and the Krylov dimension of the evolution"""
+    from . import d1
+    import inspect
+    parents = sorted({tuple(float(v) for v in np.ravel(j[1])) for j in jobs})
+    internal = inspect.signature(d1.Model.start).parameters["state"].default
+    return dict(code=code_hash(), configuration=configuration(jobs[0][0]), parents=[list(q) for q in parents],
+                start=dict(name="default", T_uK=list(O.par.STARTS["default"]), internal=list(internal)), sampler=NOISE_SAMPLER,
+                krylov=LB.KRYLOV_DIM)
+
+
+def checkpoint_key(jobs):
+    """the key of a checkpoint of _resumable: the fingerprint of the jobs and their arguments after the problem"""
+    import hashlib
+    return hashlib.sha1(repr((fingerprint(jobs), [j[1:] for j in jobs])).encode()).hexdigest()
+
+
+def checkpoint_values(path, key):
+    """the values of the checkpoint at path, {job index: value}, if it was written for the key, that is for the same jobs with the same
+    fingerprint; a checkpoint written for another model, code, parent, start, basis or sampler is rejected and gives none"""
+    if os.path.exists(path):
+        saved = O.load(os.path.dirname(path), os.path.basename(path))
+        if saved.get("key") == key:
+            return {int(i): v for i, v in saved["values"].items()}
+    return {}
+
+
 def _resumable(directory, name, jobs, function, workers, every=20):
     """function over the jobs in a pool, with the values finished so far saved every so many to the file name in directory, so that a run
-    stopped midway resumes where it stopped; the file is reused only for the same list of jobs (their arguments after the problem)"""
-    import hashlib
+    stopped midway resumes where it stopped; the file is reused only for the same list of jobs (their arguments after the problem) and the
+    same fingerprint (checkpoint_key: the code, the model, the parent settings, the start, the basis and the sampler), so that values
+    computed otherwise are never mixed in; the file records the fingerprint"""
     import json
-    key = hashlib.sha1(repr([j[1:] for j in jobs]).encode()).hexdigest()
+    key = checkpoint_key(jobs)
     path = os.path.join(directory, name)
-    done = {}
-    if os.path.exists(path):
-        saved = O.load(directory, name)
-        if saved.get("key") == key:
-            done = {int(i): v for i, v in saved["values"].items()}
+    done = checkpoint_values(path, key)
     todo = [i for i in range(len(jobs)) if i not in done]
     with Pool(workers) as pool:
         for n, (i, v) in enumerate(zip(todo, pool.imap(function, [jobs[i] for i in todo], chunksize=1)), 1):
             done[i] = v
             if n % every == 0 or n == len(todo):                    # written whole, then renamed, so that a stop never leaves half a file
                 with open(path + ".tmp", "w") as fh:
-                    json.dump(dict(key=key, values={str(k): float(x) for k, x in done.items()}), fh)
+                    json.dump(dict(key=key, fingerprint=fingerprint(jobs), values={str(k): float(x) for k, x in done.items()}), fh)
                 os.replace(path + ".tmp", path)
     return [done[i] for i in range(len(jobs))]
 

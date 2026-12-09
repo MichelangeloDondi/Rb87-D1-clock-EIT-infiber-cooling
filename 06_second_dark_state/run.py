@@ -8,6 +8,7 @@
     python run.py transfer      results/transfer.json       <n> after 10 ms from each start at the settings of the default optimum
     python run.py previous      results/previous.json       <n>(t) at the optimum of the previous chapter, in the model of this chapter
     python run.py field         results/field.json          <n> after 10 ms against the magnetic field, and averaged over field noise
+    python run.py fixed         results/field.json          the same with the four tones held at their frequencies at the optimum
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 5 with the second Lambda system of the probe and the control, |1,0> - |2',+1> - |2,+2>, treated coherently as a
@@ -51,10 +52,10 @@ STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st
               resume=lambda st: MF.run_optimum(PROBLEM, RESULTS, None, st, resume=True, expand=8.0),
               map=lambda st: MF.run_map(PROBLEM, RESULTS), validation=lambda st: MF.run_validation(PROBLEM, RESULTS, st, extra=()),
               transfer=lambda st: MF.run_transfer(PROBLEM, RESULTS), previous=lambda st: MF.run_previous(PROBLEM, RESULTS, first_point("default")),
-              field=lambda st: MF.run_field(PROBLEM, RESULTS))
-ONCE = {"restart", "map", "transfer", "previous", "field"}
+              field=lambda st: MF.run_field(PROBLEM, RESULTS), fixed=lambda st: MF.run_field_fixed(PROBLEM, RESULTS))
+ONCE = {"restart", "map", "transfer", "previous", "field", "fixed"}
 ORDER = ["optimum:default", "restart", "resume:default", "optimum:colder", "optimum:hotter", "resume", "map", "validation", "transfer",
-         "previous", "field"]
+         "previous", "field", "fixed"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

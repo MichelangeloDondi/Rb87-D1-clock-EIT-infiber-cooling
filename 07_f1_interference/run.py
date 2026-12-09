@@ -6,8 +6,12 @@
     python run.py map           results/map.json            <n> after 10 ms and stationary over the detuning and the probe ratio
     python run.py validation    results/validation*.json    convergence
     python run.py transfer      results/transfer.json       <n> after 10 ms from each start at the settings of the default optimum
-    python run.py previous      results/previous.json       <n>(t) at the optimum of the previous chapter, in the model of this chapter
+    python run.py previous      results/previous.json       <n>(t) with the laboratory tones of the optimum of chapter 6, in the model of
+                                                            this chapter
     python run.py field         results/field.json          <n> after 10 ms against the magnetic field, and averaged over field noise
+    python run.py fixed         results/field.json          the same with the four tones held at their frequencies at the optimum
+    python run.py sidebands     results/sidebands.json      <n> after 10 ms at the default optimum with the sidebands of the electro-optic
+                                                            modulator that the model omits (orders -2, -1 and +2) added as tones
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 6 with the excited sublevels |1',0> and |1',+1> added to the two coherent blocks (core.d1.CLOCK_F1_BLOCK and
@@ -46,6 +50,31 @@ def first_point(start):
     return np.array(O.load(PREVIOUS, "optimum.json")["refinement"]["x"])
 
 
+def chapter6():
+    """the problem of chapter 6, with its blocks, sidebands and bounds, in whose model the tones of its optimum are placed. The paths through
+    F' = 1 that this chapter makes coherent leave the light shifts by which the settings place the probe (core.d1.clock_shifts), so that the
+    coordinates of that optimum place the probe of this chapter elsewhere; the previous stage therefore holds the tones themselves"""
+    p = d1.FieldProblem(trap.depth_MHz())
+    p.sidebands = True
+    p.bounded = (5,)
+    return p
+
+
+def run_sidebands():
+    """<n> after 10 ms at the default optimum without and with the sidebands of the electro-optic modulator that the model omits, added as
+    tones (core.d1.all_sidebands), the largest Raman coupling of their two-photon resonant pairs relative to that of the probe and the
+    control, and the share of the power of each beam in the orders the model omits, 1 - J0(beta)^2 - J1(beta)^2: written to sidebands.json"""
+    from scipy.special import jv
+    x = np.array(O.load(RESULTS, "optimum.json")["refinement"]["x"])
+    s = PROBLEM.settings(x)
+    mod = s.modulator(PROBLEM.model)
+    r = d1.all_sidebands(PROBLEM, s, "default")
+    O.save(RESULTS, "sidebands.json", dict(
+        x=x.tolist(), beta=float(mod["beta"]), f_eom_MHz=float(mod["f_eom_MHz"]), orders=[-2, -1, 2],
+        omitted_power_share=float(1 - jv(0, mod["beta"]) ** 2 - jv(1, mod["beta"]) ** 2), n_10ms=float(r["n_10ms"]),
+        n_10ms_all=float(r["n_10ms_all"]), change=float(r["n_10ms_all"] / r["n_10ms"] - 1), raman_ratio=float(r["raman_ratio"])))
+
+
 def mirrored():
     """the default optimum with the acousto-optic shift of the opposite sign, where the search with f_A > 0 begins"""
     x = np.array(O.load(RESULTS, "optimum.json")["refinement"]["x"])
@@ -57,11 +86,13 @@ STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st
               restart=lambda st: MF.run_optimum(PROBLEM, RESULTS, None, "default", expand=8.0, restart_from=mirrored()),
               resume=lambda st: MF.run_optimum(PROBLEM, RESULTS, None, st, resume=True, expand=8.0),
               map=lambda st: MF.run_map(PROBLEM, RESULTS), validation=lambda st: MF.run_validation(PROBLEM, RESULTS, st, extra=()),
-              transfer=lambda st: MF.run_transfer(PROBLEM, RESULTS), previous=lambda st: MF.run_previous(PROBLEM, RESULTS, first_point("default")),
-              field=lambda st: MF.run_field(PROBLEM, RESULTS))
-ONCE = {"restart", "map", "transfer", "previous", "field"}
+              transfer=lambda st: MF.run_transfer(PROBLEM, RESULTS),
+              previous=lambda st: MF.run_previous(PROBLEM, RESULTS, first_point("default"), previous=chapter6()),
+              field=lambda st: MF.run_field(PROBLEM, RESULTS), fixed=lambda st: MF.run_field_fixed(PROBLEM, RESULTS),
+              sidebands=lambda st: run_sidebands())
+ONCE = {"restart", "map", "transfer", "previous", "field", "fixed", "sidebands"}
 ORDER = ["optimum:default", "resume:default", "optimum:colder", "optimum:hotter", "resume", "map", "validation", "transfer", "previous",
-         "restart", "field"]
+         "restart", "field", "fixed", "sidebands"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

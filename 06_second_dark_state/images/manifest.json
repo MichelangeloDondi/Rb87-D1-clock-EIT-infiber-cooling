@@ -19,7 +19,10 @@
  "fig5_fano": {
   "../results/optimum.json": "23fe2b22b249127a42013318a5255f2cced97511d0ccb5d44e61ca69626131cb"
  },
- "fig6_field": {
-  "../results/field.json": "1e7f53f3764d96de94f17803eb77e7db41321c160daa8db67bc61cadda7a2dab"
+ "fig6_interference": {
+  "../results/optimum.json": "23fe2b22b249127a42013318a5255f2cced97511d0ccb5d44e61ca69626131cb"
+ },
+ "fig7_field": {
+  "../results/field.json": "4137bd68b5a946bfb3728ca9f883d34e0b6377541abcfcc73dcefc52b779eec2"
  }
 }

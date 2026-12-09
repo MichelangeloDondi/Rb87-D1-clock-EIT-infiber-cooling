@@ -1,5 +1,5 @@
-"""Tests of core/style.py: each figure rule that save() enforces refuses a figure that breaks it, and a clean figure is written with a white
-margin."""
+"""Tests of core/style.py: each figure rule that save() enforces refuses a figure that breaks it, the annotations of what a chapter adds
+among them, and a clean figure is written with a white margin."""
 import os
 import sys
 import tempfile
@@ -7,6 +7,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core import style
 from core.checks import report, finish
+import matplotlib.colors
 import matplotlib.pyplot as plt
 
 
@@ -81,7 +82,86 @@ def unlabeled_panels():
     return fig
 
 
+def arrow_profile(make):
+    """the colors along the axis of a dashed, half-transparent horizontal arrow drawn by make(posA, posB, lw), rendered at 300 dpi: those
+    inside its head, from a fifth to four fifths of the head's length back from the tip, and those along the middle of its line"""
+    style.setup()
+    fig = plt.figure(figsize=(8.6 * style.CM, 2.0 * style.CM), dpi=300)
+    ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
+    ax.set(xlim=(0.0, 10.0), ylim=(-1.0, 1.0))
+    ax.axis("off")
+    lw = 2.0
+    ax.add_patch(make((1.0, 0.0), (9.0, 0.0), lw))
+    fig.canvas.draw()
+    img = np.asarray(fig.canvas.buffer_rgba())[..., :3].astype(float)
+    (x0, y), (x1, _) = ax.transData.transform([(1.0, 0.0), (9.0, 0.0)])
+    row = int(round(img.shape[0] - y))
+    length = style.HEAD_PT[0] + style.HEAD_PT[1] * lw
+    head = img[row, [int(round(x1 - f * length * 300 / 72)) for f in np.linspace(0.2, 0.8, 12)]]
+    line = img[row, int(x0 + 0.2 * (x1 - x0)):int(x0 + 0.6 * (x1 - x0))]
+    plt.close(fig)
+    return head, line
+
+
+def even_head(make):
+    """the head of the arrow is one even shade, and its line keeps its dashes"""
+    head, line = arrow_profile(make)
+    return np.ptp(head, axis=0).max() < 4.0 and line.min() < 200.0 and line.max() > 250.0
+
+
+def annotated(size=None, over=None, outline_style=None, name="the new part"):
+    """the clean figure with an annotation: a dashed outline around a stretch of the curve, and a block arrow of the given size pointing at
+    it from the left with its name behind the tail; over moves the arrow's point onto the center of a text ('xlabel', 'legend') or of the
+    outline ('outline'), and outline_style replaces the dashes of the outline"""
+    fig = clean()
+    ax = fig.axes[0]
+    fig.canvas.draw()
+    (x0, y0), (x1, y1) = ax.transData.transform([(0.72, 0.42), (0.92, 0.58)])
+    o = style.outline(ax, style.stadium(x0, y0, x1, y1))
+    if outline_style is not None:
+        o.set_linestyle(outline_style)
+    tip = np.array([x0 - 3.0 * fig.dpi / 72, 0.5 * (y0 + y1)])
+    if over == "outline":
+        tip = np.array([0.5 * (x0 + x1), 0.5 * (y0 + y1)])
+    elif over is not None:
+        r = fig.canvas.get_renderer()
+        box = (ax.xaxis.label if over == "xlabel" else ax.get_legend().get_texts()[0]).get_window_extent(r)
+        tip = np.array([0.5 * (box.x0 + box.x1), 0.5 * (box.y0 + box.y1)])
+    style.block_arrow(ax, tip, (1.0, 0.0), name, size=size)
+    return fig
+
+
+def raises(fn):
+    try:
+        fn()
+    except style.FigureError:
+        return True
+    finally:
+        plt.close("all")
+    return False
+
+
+def lab(color):
+    """CIELAB of an sRGB color, D65 white"""
+    c = np.array(matplotlib.colors.to_rgb(color))
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    xyz = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]]) @ c / np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > (6 / 29) ** 3, np.cbrt(xyz), xyz / (3 * (6 / 29) ** 2) + 4 / 29)
+    return np.array([116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])])
+
+
+def red_line():
+    fig = clean()
+    fig.axes[0].plot([0.2, 0.4], [0.8, 0.8], color=style.ANNOTATION)
+    return fig
+
+
+new_arrow = lambda a, b, lw: style.Arrow(a, b, lw=lw, color=style.COLOR["control"], alpha=0.5, linestyle=(0, (3.0 / lw, 2.0 / lw)))
+old_arrow = lambda a, b, lw: style.FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=6, lw=lw, color=style.COLOR["control"], alpha=0.5,
+                                                   linestyle=(0, (3.0 / lw, 2.0 / lw)), shrinkA=0, shrinkB=0)
 report("a clean figure passes", not refused(clean))
+report("a dashed, half-transparent arrow has a head of one even shade (style.Arrow), which the plain matplotlib arrow does not",
+       even_head(new_arrow) and not even_head(old_arrow))
 report("text below 6.5 pt is refused", refused(small_font))
 report("a printed width other than 8.6 or 17.8 cm is refused", refused(wrong_width))
 report("a drawing wider than its printed width is refused", refused(too_wide))
@@ -89,6 +169,88 @@ report("an axis without a label is refused", refused(no_label))
 report("overlapping texts are refused", refused(overlap))
 report("a legend over plotted data is refused", refused(legend_on_data))
 report("panels without (a), (b) labels are refused", refused(unlabeled_panels))
+others = [style.OKABE_ITO["vermilion"], style.OKABE_ITO["reddish_purple"]] + list(style.OKABE_ITO.values()) + list(style.TOL_MUTED.values())
+report("the annotation red is a red that no color of the figures takes, far from the vermilion and the reddish purple of the dark states",
+       style.ANNOTATION.lower() not in {c.lower() for c in list(style.COLOR.values()) + others} and
+       min(np.linalg.norm(lab(style.ANNOTATION) - lab(c)) for c in others) > 25.0 and
+       abs(np.degrees(np.arctan2(lab(style.ANNOTATION)[2], lab(style.ANNOTATION)[1]))) < 30.0,
+       "CIE76 distance to the vermilion %.0f, to the reddish purple %.0f" % (np.linalg.norm(lab(style.ANNOTATION) - lab(others[0])),
+                                                                          np.linalg.norm(lab(style.ANNOTATION) - lab(others[1]))))
+report("an annotation, a dashed outline and a short, wide block arrow with its name, passes; without a name the block arrow is refused",
+       not refused(annotated) and raises(lambda: annotated(name=" ")))
+outside = (dict(length=style.BLOCK_LENGTH_PT[1] + 5.0), dict(length=style.BLOCK_LENGTH_PT[0] - 3.0, head=5.0),
+           dict(width=style.BLOCK_WIDTH_PT[0] - 3.0, body=4.0), dict(width=style.BLOCK_WIDTH_PT[1] + 4.0))
+report("a block arrow longer, shorter, narrower or wider than the bounds is refused",
+       all(refused(lambda s=s: annotated(size=s)) for s in outside))
+report("a block arrow over the label of an axis or a legend, or over another annotation, is refused",
+       refused(lambda: annotated(over="xlabel")) and refused(lambda: annotated(over="legend")) and refused(lambda: annotated(over="outline")))
+report("an outline that is not dashed, and a line of another kind in the annotation red, are refused",
+       refused(lambda: annotated(outline_style="-")) and refused(red_line))
+
+
+def bare(part):
+    """the annotated figure with the black border of its outline ('border') or the black edge of its block arrow ('edge') taken off"""
+    fig = annotated()
+    ax = fig.axes[0]
+    o = next(p for p in ax.patches if p.get_gid() == style.GID_OUTLINE)
+    a = next(p for p in ax.patches if p.get_gid() == style.GID_ARROW)
+    (o.annotation_parts[0] if part == "border" else a.annotation_parts[2]).set_visible(False)
+    (o.annotation_parts[0] if part == "border" else a.annotation_parts[2]).set_linewidth(0.0)
+    return fig
+
+
+def gray_contrast():
+    """the gray levels (0 black, 1 white) of the red of a block arrow, of its light band over that red, and of the vermilion of the dark
+    states, as a grayscale print renders them (luma of the sRGB values)"""
+    luma = lambda c: float(np.dot(matplotlib.colors.to_rgb(c), (0.299, 0.587, 0.114)))
+    red, white = luma(style.ANNOTATION), 1.0
+    return red, red + style.LIGHT_ALPHA * (white - red), luma(style.OKABE_ITO["vermilion"])
+
+
+report("an outline without its black border, and a block arrow without its black edge, are refused",
+       refused(lambda: bare("border")) and refused(lambda: bare("edge")))
+
+
+def cut():
+    """the annotated figure with its block arrow moved left until its tail reaches out of the axes, which cut it"""
+    fig = annotated()
+    ax = fig.axes[0]
+    a = next(p for p in ax.patches if p.get_gid() == style.GID_ARROW)
+    v = style._display(a)
+    style.move_block(a, v - np.array([v[:, 0].min() - ax.get_window_extent().x0 + 4.0, 0.0]))
+    return fig
+
+
+def free():
+    """the clean figure annotated by core.style.annotate around a stretch of its curve, the arrow placed in free space"""
+    fig = clean()
+    ax = fig.axes[0]
+    fig.canvas.draw()
+    to = ax.transData.transform
+    style.annotate(ax, [style.stadium_along(to((0.3, 0.3)), to((0.5, 0.5)), 6.0 * fig.dpi / 72)], "a stretch of the curve")
+    return fig
+
+
+def crowded():
+    """a small axes filled with text, where annotate finds no free place for the block arrow"""
+    fig = clean()
+    ax = fig.axes[0]
+    for x in np.linspace(0.05, 0.95, 7):
+        for y in np.linspace(0.05, 0.95, 9):
+            ax.text(x, y, "text", transform=ax.transAxes, ha="center", va="center", fontsize=style.TEXT_MIN_PT)
+    fig.canvas.draw()
+    to = ax.transData.transform
+    style.annotate(ax, [style.stadium_along(to((0.3, 0.3)), to((0.5, 0.5)), 6.0 * fig.dpi / 72)], "a stretch of the curve")
+    return fig
+
+
+report("a block arrow cut by the edge of its axes is refused, the same arrow inside them passes",
+       refused(cut) and not refused(annotated))
+report("core.style.annotate places the block arrow in free space and passes, and refuses where there is none",
+       not refused(free) and raises(crowded))
+red, lit, verm = gray_contrast()
+report("in grayscale the light band reads apart from the red of a block arrow, and the red apart from the vermilion",
+       lit - red > 0.2 and verm - red > 0.15, "gray %.2f, lit %.2f, vermilion %.2f" % (red, lit, verm))
 with tempfile.TemporaryDirectory() as tmp:
     style.save(clean(), os.path.join(tmp, "f"))
     img = plt.imread(os.path.join(tmp, "f.png"))

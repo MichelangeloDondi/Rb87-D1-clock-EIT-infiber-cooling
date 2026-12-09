@@ -100,6 +100,23 @@ def thermal_occupation(T_uK, power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):
     return 1.0 / np.expm1(x)
 
 
+STANDARD_GRAVITY = 9.80665          # standard acceleration of gravity, m/s^2
+
+
+def gravity(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM, g=STANDARD_GRAVITY):
+    """gravity along the lattice of a vertical fiber, which adds m g z to the potential -U cos^2(k_t z) of each site: the energy step
+    m g d / h between neighboring sites, with d = lambda_t / 2 the lattice period (kHz); the downward displacement g / omega_z^2 of the
+    minimum of a site (pm); the zero-point amplitude x0 = (hbar / 2 m omega_z)^(1/2) (nm) and the coupling m g x0 / h of neighboring axial
+    levels, which is <n + 1| m g z |n> / h divided by (n + 1)^(1/2) (Hz); and the lowering m g d / 2 of the barrier toward the site below,
+    relative to the depth U"""
+    d = config.TRAP_WAVELENGTH_NM * 1e-9 / 2
+    wz = 2 * np.pi * axial_frequency_kHz(power_W, radius_um) * 1e3
+    U = depth_MHz(power_W, radius_um) * 1e6 * k.H
+    F = k.MASS * g
+    x0 = np.sqrt(k.HBAR / (2 * k.MASS * wz))
+    return dict(site_kHz=F * d / k.H / 1e3, sag_pm=g / wz ** 2 * 1e12, x0_nm=x0 * 1e9, coupling_Hz=F * x0 / k.H, barrier=F * d / (2 * U))
+
+
 def field_amplitude(power_W, radius_um=MODE_RADIUS_UM):
     """the amplitude E0 (V/m) on the axis of a running beam of the given power, I = eps0 c E0^2 / 2"""
     return np.sqrt(2 * peak_intensity(power_W, radius_um) / (k.EPS0 * k.C))

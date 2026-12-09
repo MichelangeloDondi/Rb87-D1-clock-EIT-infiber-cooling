@@ -4,7 +4,9 @@
 
 The first figure, the red sidebands of the lattice site against the narrow resonance, is specific to this chapter; the map, the optimum and
 the dynamics are those of every chapter after chapter 1 (core.figures.manifold_figures), and the tables and numbers they share come from
-core.pages.chapter_content. The pages are rewritten from page_content(), which checks.py compares with the pages.
+core.pages.chapter_content. The page is split (core.pages, split=True): README.md holds the result, the table of the two optima and every
+figure with a short caption, and the pages of details/ hold the rest (PAGES); core.pages.form_content adds the navigation, the result, the
+bar of the details pages and their contents. The pages are rewritten from page_content(), which checks.py compares with the pages.
 """
 import os
 import sys
@@ -23,6 +25,13 @@ CHAPTER = 2
 IMAGES = os.path.join(HERE, "images")
 ME, CF = style.COLOR["master equation"], style.COLOR["closed form"]
 EARLIER = style.MUTED                                                  # the settings of chapter 1
+# the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
+# what Fig. 2.1 marks as added to the harmonic model of chapter 1 (core.style.annotate): the red sideband of the site, which falls with n,
+# and its last bound levels, above which an atom is lost
+ANNOTATION_LABELS = ("anharmonic site", "loss above the bound levels")
+CLAUSES = ["the red sideband of the anharmonic site", "the loss above its bound levels"]
+PAGES = {"README.md": ("summary", "fano"), "details/MODEL.md": ("parameters",), "details/OPTIMUM.md": ("optimum", "starts"),
+         "details/FANO.md": ("fano_text",), "details/SIDEBANDS.md": ()}
 
 
 def source(name):
@@ -57,12 +66,24 @@ def sideband_figure(sb, shown=20):
                Patch(facecolor="none", edgecolor=EARLIER, hatch="////", lw=0)]
     labels = ["harmonic oscillator", "site, optimum of chapter 2", "site, optimum of chapter 1", "narrow resonance, chapter 2",
               "narrow resonance, chapter 1"]
-    fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0))
+    key, entry, handler = style.legend_entry(wrap=44)            # the annotations of what this chapter adds (core.style.annotate)
+    fig.legend(handles + [key], labels + [entry], loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), handler_map=handler)
+    fig.canvas.draw()
+    # (a) the red sideband of the site, falling with n along the drawn levels; (b) the last bound levels, above which an atom is lost
+    to = axs[0].transData.transform
+    lat = np.array(sb["lattice_kHz"])
+    style.annotate(axs[0], [style.stadium_along(to((n[k][0], lat[k][0])), to((n[k][-1], lat[k][-1])), 7.0 * fig.dpi / 72)],
+                   ANNOTATION_LABELS[0])
+    to = axs[1].transData.transform
+    tail = [sb["chapter1"]["lattice"][-1], sb["chapter2"]["lattice"][-1]]
+    (x0, y0), (x1, y1) = to((n[-3], min(tail))), to((n[-1], max(tail)))
+    pad = 6.0 * fig.dpi / 72
+    style.annotate(axs[1], [style.stadium(x0 - pad, y0 - pad, x1 + pad, y1 + pad)], ANNOTATION_LABELS[1])
     figures.save(fig, IMAGES, "fig1_sidebands", [source("sidebands.json")])
 
 
 def page_content():
-    blocks, readme, vblocks, vvalues = pages.chapter_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER)
+    blocks, readme, vblocks, vvalues = pages.chapter_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER, split=True)
     sb = O.load(RESULTS, "sidebands.json")
     lat, harm = np.array(sb["lattice_kHz"]), np.array(sb["harmonic_kHz"])
     c1, c2 = sb["chapter1"], sb["chapter2"]
@@ -89,7 +110,16 @@ def page_content():
     # the spacings near the bottom of the site against perturbation theory, hbar omega_z - n E_r
     pert = harm[:6] - trap.recoil_kHz(config.TRAP_WAVELENGTH_NM) * np.arange(1, 7)
     vvalues.update(pert_dev=pages.up(np.abs(lat[:6] - pert).max(), 2), N_lattice=readme["N_lattice"])
-    return pages.restrict(HERE, {"README.md": (blocks, readme), "VALIDATION.md": (vblocks, vvalues), "APPENDIX.md": ({}, appendix)})
+    # the wording of the split page: the initial state and temperatures in the table of the parameters, and the Rabi frequencies and powers
+    # of the two tones, which the chapter sets independently, in the table of the two optima
+    blocks.update(parameters=pages.par_table(CHAPTER, split=True),
+                  summary=pages.summary_table(o, prev, pages.previous_value(RESULTS, o), CHAPTER, extra=("tones",)))
+    readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig1_sidebands", CLAUSES)
+    content = {page: ({name: blocks[name] for name in names}, readme) for page, names in PAGES.items()}
+    content["details/VALIDATION.md"] = (vblocks, vvalues)
+    content["details/APPENDIX.md"] = ({}, appendix)
+    content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER)       # navigation, result, details bar, contents
+    return pages.restrict(HERE, content)
 
 
 if __name__ == "__main__":

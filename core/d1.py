@@ -13,7 +13,13 @@ The couplings are treated in two ways (chapter 3, Appendix C):
     to every ground sublevel with its branching ratio sum_q |A_q[e, g']|^2 and with the emission pattern of its polarization.
 The tones differ in frequency by much more than the widths of the resonances they drive, so that no other two-photon resonance links the
 sublevels and the processes add incoherently. The density matrix is then block diagonal: the coherent block, and one block for each other
-ground sublevel, each with its full motional density matrix (core.lindblad.BlockLindblad).
+ground sublevel, each with its full motional density matrix (core.lindblad.BlockLindblad). Model.raman_detunings lists every pair of
+couplings that this treatment assumes incoherent, and Model.build refuses settings at which one of them is near a two-photon resonance.
+
+A magnetic field tilted from the fiber axis gives each beam a pi and an opposite-sigma component along the field, which link Zeeman
+sublevels of one hyperfine level, and the sublevels of different Lambda systems, a few Zeeman splittings from two-photon resonance. The
+block model refuses such settings, and CoherentModel describes them: the probe and the control coherent on every transition they drive,
+in one density matrix of the sixteen sublevels (core.lindblad.Lindblad).
 
 Units: angular frequencies in rad/us, times in us; frequencies in the arguments in MHz.
 """
@@ -96,6 +102,24 @@ class SecularError(ValueError):
     pass
 
 
+def start_weights(state):
+    """the ground sublevels of a start and their weights: one sublevel (F, m), with the weight one, or a dict {(F, m): weight} of
+    non-negative weights, normalized to one"""
+    if isinstance(state, dict):
+        assert all(w >= 0 for w in state.values()) and sum(state.values()) > 0
+        total = float(sum(state.values()))
+        return {tuple(g): float(w) / total for g, w in state.items() if w > 0}
+    return {tuple(state): 1.0}
+
+
+def _refuse_near(pairs, secular=True):
+    """SecularError for the first pair of raman_detunings within SECULAR_MIN_MHZ of a two-photon resonance, unless secular is False"""
+    near = [r for r in pairs if abs(r[-1]) < SECULAR_MIN_MHZ]
+    if near and secular:
+        raise SecularError("two couplings treated incoherently within %.0f MHz of a two-photon resonance: %s and %s, %s -> %s via %s, "
+                           "%.4f MHz" % ((SECULAR_MIN_MHZ,) + near[0]))
+
+
 class Model:
     """the D1 manifold driven by tones, with the coherent block of core.d1.CLOCK_BLOCK (or another one) and the axial motion of core.motion
     (the lattice site by default)"""
@@ -131,29 +155,54 @@ class Model:
         return out
 
     def raman_detunings(self, tones, probe, control):
-        """the two-photon detunings (MHz) of every pair of tones other than the probe and the control that couple two ground sublevels
-        through a common excited sublevel: (E_g + f_j) - (E_g' + f_k). The incoherent treatment requires all of them to be large"""
+        """the two-photon detunings (MHz), (E_g + f_j) - (E_g' + f_k), of every pair of couplings (j, g, e) and (k, g', e) of the tones that
+        link two ground sublevels g != g' through a common excited sublevel e and that the model treats incoherently, the pairs of a single
+        tone (j = k) included. The incoherent treatment requires all of them to be large. Two kinds of pairs are left out: those that the
+        model holds coherent, and those of the probe and the control that it treats incoherently by construction (by_construction). With
+        the field along the axis, every pair left in lies about a ground hyperfine splitting, or the shift of the acousto-optic modulator,
+        from resonance. A field tilted from the axis gives each beam a pi and an opposite-sigma component along the field, whose pairs link
+        sublevels of one hyperfine level, or of different Lambda systems, a few Zeeman splittings from resonance"""
         by_e = {}
         for j, g, e, Om, D in self.couplings(tones):
             by_e.setdefault(e, []).append((j, g))
+        Eg = lambda g: self.S.Eg[self.S.g[g]]
         out = []
         for e, lst in by_e.items():
-            for j, g in lst:
-                for k2, g2 in lst:
-                    if j < k2 and g != g2 and {j, k2} != {probe, control}:
-                        out.append((tones[j].name, tones[k2].name, g, g2, e,
-                                    self.S.Eg[self.S.g[g]] + tones[j].f_MHz - self.S.Eg[self.S.g[g2]] - tones[k2].f_MHz))
+            for i, (j, g) in enumerate(lst):
+                for k2, g2 in lst[i + 1:]:
+                    if g != g2 and not self._left_out(tones, probe, control, (j, g), (k2, g2), e):
+                        out.append((tones[j].name, tones[k2].name, g, g2, e, Eg(g) + tones[j].f_MHz - Eg(g2) - tones[k2].f_MHz))
         return out
+
+    def held_levels(self):
+        """the excited hyperfine levels F' of which the coherent blocks hold sublevels"""
+        return {e[0] for blk in self.coherent for e in blk["excited"]}
+
+    def by_construction(self, tones, probe, control, a, b, e):
+        """whether the pair of couplings a = (j, g) and b = (k, g') through e belongs to the probe and the control and is treated
+        incoherently by the construction of the model, as the chapters state: a pair through an excited hyperfine level of which no
+        coherent block holds a sublevel (the paths through F' = 1 before chapter 7), or a pair on the two ground sublevels of a Lambda system
+        that the polarizations of the two tones form along the axis, |1, m> and |2, m + q_probe - q_control> (the second Lambda system
+        before chapter 6)"""
+        (j, g), (k, g2) = a, b
+        if {j, k} != {probe, control}:
+            return False
+        gp, gc = (g, g2) if j == probe else (g2, g)
+        return e[0] not in self.held_levels() or (gp[0] == 1 and gc[0] == 2 and gc[1] - gp[1] == tones[probe].q - tones[control].q)
+
+    def _left_out(self, tones, probe, control, a, b, e):
+        """the pairs that raman_detunings leaves out of the block model: the probe on g_a and the control on g_b of one coherent block,
+        through one of its excited sublevels, and the pairs incoherent by construction"""
+        if any(e in blk["excited"] and {a, b} == {(probe, blk["ground"][0]), (control, blk["ground"][1])} for blk in self.coherent):
+            return True
+        return self.by_construction(tones, probe, control, a, b, e)
 
     def build(self, tones, probe, control, N=None, eta=T.ETA, nodes=None, secular=True):
         """the generator for the tones, with tones[probe] on g_a -> e and tones[control] on g_b -> e coherent; the others eliminated. A pair
-        of other tones within SECULAR_MIN_MHZ of a two-photon resonance is refused (SecularError), unless secular is False, which only a
-        validation that quantifies the neglected coherence may use"""
+        of couplings treated incoherently (raman_detunings) within SECULAR_MIN_MHZ of a two-photon resonance is refused (SecularError),
+        unless secular is False, which only a validation that quantifies the neglected coherence may use"""
         N, nodes = N or self.motion.bound, nodes or EMISSION_NODES
-        near = [r for r in self.raman_detunings(tones, probe, control) if abs(r[-1]) < SECULAR_MIN_MHZ]
-        if near and secular:
-            raise SecularError("two tones within %.0f MHz of a two-photon resonance: %s and %s, %s -> %s via %s, %.2f MHz"
-                               % ((SECULAR_MIN_MHZ,) + near[0]))
+        _refuse_near(self.raman_detunings(tones, probe, control), secular)
         coherent = self.coherent
         inside = [g for blk in coherent for g in blk["ground"]]              # the ground sublevels of the coherent blocks
         outside = [s for s in structure.STATES if s not in inside]
@@ -227,11 +276,144 @@ class Model:
         return LB.BlockLindblad(blocks, Hc + Hs, Kc + Ks, jumps, kernels, N)
 
     def start(self, L, T_uK, state=(1, -1)):
-        """the thermal axial distribution over the kept levels at the temperature T, in the given ground sublevel"""
-        b, i = self.where[("ground", state)]
+        """the thermal axial distribution over the kept levels at the temperature T, in the given ground sublevel (F, m), or distributed
+        over the ground sublevels with the weights of a dict {(F, m): weight}, normalized to one (start_weights): a mixture, without
+        coherence between the sublevels, each with the same axial distribution"""
+        p = np.diag(MO.thermal(self.motion, L.N, T_uK))
         out = [np.zeros((n * L.N, n * L.N), complex) for n in L.n]
-        out[b][i * L.N:(i + 1) * L.N, i * L.N:(i + 1) * L.N] = np.diag(MO.thermal(self.motion, L.N, T_uK))
+        for g, w in start_weights(state).items():
+            b, i = self.where[("ground", g)]
+            out[b][i * L.N:(i + 1) * L.N, i * L.N:(i + 1) * L.N] += w * p
         return L.from_blocks(out)
+
+
+class CoherentModel(Model):
+    """the D1 manifold with the probe and the control coherent on every transition they drive to the excited hyperfine levels of which
+    the coherent blocks hold sublevels: the probe from every F = 1 sublevel and the control from every F = 2 sublevel, through every
+    component of their polarizations along the field. It describes a field tilted from the fiber axis, at which the pi and opposite-sigma
+    components of the beams link Zeeman sublevels of one hyperfine level, and the two Lambda systems, near two-photon resonance, so that the
+    density matrix is no longer block diagonal (core.d1.FieldProblem uses it whenever the transverse field is not zero).
+
+    The sixteen sublevels and the axial motion form one density matrix (core.lindblad.Lindblad), in one frame in which every retained
+    coupling is time independent: the F = 1 sublevels rotate with the probe, the F = 2 sublevels with the control, and the excited sublevels
+    together. Every coupling is either retained, in the Hamiltonian, or eliminated (classify). An eliminated tone of frequency f drives each
+    ground sublevel g of one hyperfine level into an excited sublevel e with the amplitude c_g = (Omega_g / 2) / (D_g + i Gamma_g / 2),
+    D_g its detuning and Gamma_g = (Gamma^2 + 2 Omega_g^2)^(1/2) the width saturated by the coupling; since absorption and emission are of
+    one tone, the sublevels g and g' that it drives into one e are coupled in the frame, through
+
+        light shift   S_gg' = [Omega_g^* c_g' + c_g^* Omega_g'] / 4,        decay   K_gg' = Gamma c_g^* c_g',
+
+    and e then decays into each ground sublevel g'' with the polarization q, through the jump sqrt(Gamma) A_q[e, g''] sum_g c_g |g''><g|
+    with the recoil of the absorbed and the emitted photon, so that the decay matrix is the sum of J^dagger J over the jumps. On the
+    diagonal these are the light shift and the rate of Model, which they extend to the Raman couplings that a tilt opens between the Zeeman
+    sublevels of one hyperfine level; between the two hyperfine levels the coupling rotates at the ground hyperfine frequency in the frame,
+    and is dropped. Every excited sublevel decays through one jump per final sublevel and polarization, as in Model. The blocks of Model are
+    part of this description, and the settings refer to them in the same way (clock_shifts). With the field along the axis no two sublevels
+    of one hyperfine level share an excited sublevel through one tone, the matrices are diagonal, and the model differs from Model only in
+    the couplings of single ground sublevels outside the blocks, which it retains in the Hamiltonian"""
+    TREATMENT = ("probe and control retained on every transition to the excited levels that the blocks hold; every other coupling "
+                 "eliminated into the light-shift and decay matrices of its tone within each ground hyperfine level")
+    PARTS = ("full", "hermitian", "diagonal")
+
+    def coherent_coupling(self, j, g, e, probe, control):
+        """whether the coupling of tone j from g to e is retained in the Hamiltonian"""
+        return ((j == probe and g[0] == 1) or (j == control and g[0] == 2)) and e[0] in self.held_levels()
+
+    def classify(self, tones, probe, control):
+        """every coupling (tone index, ground sublevel, excited sublevel) of the tones, classified as "retained", in the Hamiltonian, or
+        "eliminated", into the light-shift and decay matrices of its tone"""
+        return {(j, g, e): "retained" if self.coherent_coupling(j, g, e, probe, control) else "eliminated"
+                for j, g, e, Om, D in self.couplings(tones)}
+
+    def _left_out(self, tones, probe, control, a, b, e):
+        """the pairs that raman_detunings leaves out, whose coherence the model represents: two retained couplings, and two eliminated
+        couplings of one tone from one ground hyperfine level, which the light-shift and decay matrices of that tone hold; and the pairs
+        incoherent by construction. Every other pair, of two tones or of two hyperfine levels, is treated incoherently and listed"""
+        ca, cb = self.coherent_coupling(*a, e, probe, control), self.coherent_coupling(*b, e, probe, control)
+        if (ca and cb) or (a[0] == b[0] and a[1][0] == b[1][0] and not ca and not cb):
+            return True
+        return self.by_construction(tones, probe, control, a, b, e)
+
+    def build(self, tones, probe, control, N=None, eta=T.ETA, nodes=None, secular=True, parts="full"):
+        """the generator for the tones (core.lindblad.Lindblad, the sixteen sublevels in the order ground, then excited, each in the order of
+        core.structure.STATES, times the N axial levels); the refusal of Model.build applies to the pairs of raman_detunings. parts selects
+        the eliminated couplings: "full", the model; "hermitian" (the off-diagonal light shifts, the decay and the jumps diagonal) and
+        "diagonal" (the light shift and the rate of each sublevel alone, as in Model) only for a validation that quantifies the
+        off-diagonal elements"""
+        assert parts in self.PARTS
+        N, nodes = N or self.motion.bound, nodes or EMISSION_NODES
+        _refuse_near(self.raman_detunings(tones, probe, control), secular)
+        states, ix = structure.STATES, self.S.g
+        n = 2 * len(states)
+        kernels, kix = _kernels(N, eta, nodes, self.motion)
+        IN, a_n = np.eye(N), np.diag(self.motion.energies(N))
+        f = {1: tones[probe].f_MHz, 2: tones[control].f_MHz}
+        ref = self.S.Ee[ix[self.block["excited"][0]]]
+        frame = [TWO_PI * (self.S.Eg[ix[g]] + f[g[0]] - ref) for g in states] + [TWO_PI * (self.S.Ee[ix[e]] - ref) for e in states]
+        H = np.kron(np.diag(frame), IN).astype(complex) + np.kron(np.eye(n), a_n)
+        unit = lambda r, c: np.outer(np.eye(n)[r], np.eye(n)[c])
+        decay = {e: [(g, q, abs(self.S.A[q][ix[e], ix[g]]) ** 2) for g in states for q in (-1, 0, 1)
+                     if abs(self.S.A[q][ix[e], ix[g]]) > 1e-12] for e in states}
+        kind = lambda q: "pi" if q == 0 else "sigma"
+        jumps = {}                                                         # kernel -> the internal operators of its jumps
+        eliminated = {}                                                    # (tone, excited sublevel, ground hyperfine level) -> couplings
+        kinds = self.classify(tones, probe, control)
+        for j, g, e, Om, D in self.couplings(tones):
+            if kinds[(j, g, e)] == "retained":
+                term = np.kron(unit(8 + ix[e], ix[g]), 0.5 * Om * self.motion.recoil(N, tones[j].direction * eta))
+                H = H + term + term.conj().T
+            else:
+                eliminated.setdefault((j, e, g[0]), []).append((g, Om, D))
+        shift, K = np.zeros((n, n), complex), np.zeros((n, n), complex)
+        for (j, e, F), lst in eliminated.items():
+            idx = [ix[g] for g, Om, D in lst]
+            half = np.array([0.5 * Om for g, Om, D in lst], complex)
+            amp = np.array([0.5 * Om / (D + 0.5j * np.sqrt(GAMMA ** 2 + 2 * Om ** 2)) for g, Om, D in lst])
+            S_jeF = 0.5 * (np.outer(half.conj(), amp) + np.outer(amp.conj(), half))
+            K_jeF = GAMMA * np.outer(amp.conj(), amp)
+            if parts == "diagonal":
+                S_jeF = np.diag(np.diag(S_jeF))
+            if parts != "full":
+                K_jeF = np.diag(np.diag(K_jeF))
+            shift[np.ix_(idx, idx)] += S_jeF
+            K[np.ix_(idx, idx)] += K_jeF
+            for g2, q, b in decay[e]:
+                kernel = jumps.setdefault(kix[(tones[j].direction, kind(q))], [])
+                if parts == "full":
+                    J = np.zeros((n, n), complex)
+                    J[ix[g2], idx] = np.sqrt(GAMMA * b) * amp
+                    kernel.append(J)
+                else:
+                    kernel.extend(np.sqrt(GAMMA * b) * abs(a) * unit(ix[g2], i) for i, a in zip(idx, amp))
+        for e in states:                                                   # the excited sublevels decay at Gamma into every ground sublevel
+            K[8 + ix[e], 8 + ix[e]] = GAMMA
+            for g2, q, b in decay[e]:
+                jumps.setdefault(kix[(0, kind(q))], []).append(np.sqrt(GAMMA * b) * unit(ix[g2], 8 + ix[e]))
+        H = H + np.kron(shift, IN)
+        L = LB.Lindblad(H, np.kron(K, IN), [(As, list(zip(*kernels[q]))) for q, As in jumps.items()], (n, N))
+        # the populations of the sublevels grouped as the blocks of Model (core.manifold.internal_populations), the excited sublevels
+        # outside the blocks last
+        inside = [g for blk in self.coherent for g in blk["ground"]]
+        held = [e for blk in self.coherent for e in blk["excited"]]
+        L.sublevel_groups = ([[ix[blk["ground"][0]], ix[blk["ground"][1]]] + [8 + ix[e] for e in blk["excited"]] for blk in self.coherent]
+                             + [[ix[s]] for s in states if s not in inside] + [[8 + ix[e] for e in states if e not in held]])
+        self.where = {("ground", g): (0, ix[g]) for g in states}
+        self.where.update({("excited", e): (0, 8 + ix[e]) for e in states})
+        self.blocks, self.outside = [n], []
+        self.rates_out = {g: float(np.real(K[ix[g], ix[g]])) for g in states}
+        self.shifts = {g: float(np.real(shift[ix[g], ix[g]])) for g in states}
+        self.shift_matrix, self.decay_matrix = shift[:8, :8], K[:8, :8]
+        return L
+
+    def start(self, L, T_uK, state=(1, -1)):
+        """the thermal axial distribution over the kept levels at the temperature T, in the given ground sublevel, or distributed over the
+        ground sublevels as Model.start describes"""
+        p = np.diag(MO.thermal(self.motion, L.N, T_uK))
+        rho = np.zeros((L.d, L.d), complex)
+        for g, w in start_weights(state).items():
+            i = self.S.g[g]
+            rho[i * L.N:(i + 1) * L.N, i * L.N:(i + 1) * L.N] += w * p
+        return rho
 
 
 # the settings of the four tones ------------------------------------------------------------------------------------------------------------
@@ -466,11 +648,24 @@ class FieldComb(Comb):
     B_G: float = 0.0
 
 
+@dataclass(frozen=True)
+class FixedTones(FieldComb):
+    """settings whose four tones keep the laboratory frequencies, powers and polarizations they have at another field, while the field is B_G:
+    a change of the field then moves the transitions and leaves the lasers where they are, as in an experiment with fixed laser settings.
+    The settings of a FieldComb re-tune the tones to the shifted transitions at every field instead"""
+    fixed: tuple = ()
+
+    def tones(self, model, delta_kHz=None):
+        return list(self.fixed), 1, 0
+
+
+
 class FieldProblem(CombProblem):
     """chapter 6 and the chapters that follow it: the comb of chapter 4 at a magnetic field that is itself a setting, explored for both of its
     signs, in the lattice of depth U, with the coherent blocks given (the clock Lambda system and the second one, |1,0> - |2',+1> - |2,+2>,
     by default). The model, whose sublevels depend on the field, is built for each field; problem.model is the model at the field of the
-    settings last computed"""
+    settings last computed. The attribute transverse_G (G, zero unless set) adds a field across the axis, at which the model is
+    CoherentModel (model_at)"""
     names = CombProblem.names + ["B (G)"]
     steps = CombProblem.steps + [0.5]
     tolerances = CombProblem.tolerances + [0.01]
@@ -485,14 +680,17 @@ class FieldProblem(CombProblem):
 
     def model_at(self, B_G, transverse_G=0.0):
         """the model at the field B_G along the fiber axis and transverse_G perpendicular to it: the sublevels are quantized along the total
-        field, of magnitude (B_G^2 + transverse_G^2)^1/2 and the sign of B_G, tilted from the axis by atan(transverse_G / |B_G|)"""
+        field, of magnitude (B_G^2 + transverse_G^2)^1/2 and the sign of B_G, tilted from the axis by atan(transverse_G / |B_G|). With the
+        field along the axis it is the block model (Model); with a transverse field, whose tilt links the blocks and the other sublevels
+        near two-photon resonance, it is CoherentModel with the same blocks"""
         key = (round(float(B_G), 12), round(float(transverse_G), 12))
         if key not in self._models:
             if len(self._models) > 64:
                 self._models.clear()
             size = np.hypot(B_G, transverse_G)
             S = Structure(size if B_G >= 0 else -size, self.U_MHz, np.arctan2(abs(transverse_G), abs(B_G)))
-            self._models[key] = Model(S, block=self.blocks_spec[0], extra_blocks=self.blocks_spec[1:])
+            kind = CoherentModel if transverse_G != 0 else Model
+            self._models[key] = kind(S, block=self.blocks_spec[0], extra_blocks=self.blocks_spec[1:])
         return self._models[key]
 
     def settings(self, x):
@@ -502,6 +700,19 @@ class FieldProblem(CombProblem):
 
     def coordinates(self, s):
         return np.append(super().coordinates(s), s.B_G)
+
+    def held(self, x, B_G):
+        """the settings of the coordinates x with the tones they have at their own field, x[6] along the axis, held fixed while the field
+        is B_G along the axis and self.transverse_G across it (FixedTones). The transverse field and the model of the problem are restored,
+        whatever happens in between"""
+        saved, model = getattr(self, "transverse_G", 0.0), self.model
+        self.transverse_G = 0.0
+        try:
+            s = self.settings(np.asarray(x, float))
+            tones = tuple(s.tones(self.model)[0])
+        finally:
+            self.transverse_G, self.model = saved, model
+        return FixedTones(s.Delta_MHz, s.placement, s.ratio, s.delta_eff_kHz, s.aom_MHz, s.R, float(B_G), tones)
 
     def build(self, s, N=None, nodes=None):
         self.model = self.model_at(s.B_G, getattr(self, "transverse_G", 0.0))

@@ -6,12 +6,12 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core import cloud, d1, parameters as par, trap                    # noqa: E402
 from core.checks import report, finish                                   # noqa: E402
 
-for start, (T_r, _) in par.STARTS.items():
-    r, w, beyond = cloud.radial_nodes(T_r)
-    report("start %s: the radial weights are positive and sum to one, the cut leaves out %.3f" % (start, beyond),
-           np.all(w > 0) and abs(w.sum() - 1) < 1e-12 and 0 < beyond < 0.5)
-r1, w1, b1 = cloud.radial_nodes(par.STARTS["default"][0], 6)
-r2, w2, b2 = cloud.radial_nodes(par.STARTS["default"][0], 12)
+for start in par.STARTS:
+    r, w, left = cloud.radial_nodes(start)
+    report("start %s: the radial weights are positive and sum to one, the population leaves out %.3f of the thermal distribution" % (start, left),
+           np.all(w > 0) and abs(w.sum() - 1) < 1e-12 and 0 < left < 1)
+r1, w1, b1 = cloud.radial_nodes("default", 6)
+r2, w2, b2 = cloud.radial_nodes("default", 12)
 report("the mean radius of the cloud converges in the number of nodes", abs(w1 @ r1 / (w2 @ r2) - 1) < 1e-3, "%.4f against %.4f um" % (w1 @ r1, w2 @ r2))
 
 cp = cloud.CloudProblem(trap.depth_MHz())
