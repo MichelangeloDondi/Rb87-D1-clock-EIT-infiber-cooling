@@ -28,10 +28,10 @@ Where to find each result of the study: the chapters with their pages, the pages
 | Light shifts and scattering rates | [3](03_d1_manifold/details/MODEL.md#clock-state-light-shifts-and-scattering) · [4](04_eom_aom/details/MODEL.md#clock-state-light-shifts-and-scattering) · [5](05_stark_zeeman/details/MODEL.md#clock-state-light-shifts-and-scattering) · [6](06_second_dark_state/details/MODEL.md#clock-state-light-shifts-and-scattering) · [7](07_f1_interference/details/MODEL.md#clock-state-light-shifts-and-scattering) · [8](08_cloud/details/MODEL.md#clock-state-light-shifts-and-scattering) · [9](09_radial_motion/details/MODEL.md#clock-state-light-shifts-and-scattering) |
 | Fano profile and the two Λ systems | [0](00_theory/details/VALIDATION.md#excitation-spectrum) · [1](01_three_level/details/FANO.md#fano-profile) · [2](02_lattice_motion/details/FANO.md#fano-profile) · [3](03_d1_manifold/details/FANO.md#fano-profile) · [4](04_eom_aom/details/FANO.md#fano-profile) · [5](05_stark_zeeman/details/FANO.md#fano-profile) · [6](06_second_dark_state/details/FANO.md#fano-profile) · [7](07_f1_interference/details/FANO.md#fano-profile) · [8](08_cloud/details/FANO.md#fano-profile) · [9](09_radial_motion/details/FANO.md#fano-profile) · [10](10_trajectories/details/FANO.md#fano-profile) |
 | Magnetic field and field noise | [6](06_second_dark_state/details/FIELD.md#magnetic-field-robustness) · [7](07_f1_interference/details/FIELD.md#magnetic-field-robustness) |
-| Initial temperatures and initial states | [1](01_three_level/details/OPTIMUM.md#initial-temperature) · [2](02_lattice_motion/details/OPTIMUM.md#initial-temperature) · [3](03_d1_manifold/details/OPTIMUM.md#initial-temperature) · [4](04_eom_aom/details/OPTIMUM.md#initial-temperature) · [5](05_stark_zeeman/details/OPTIMUM.md#initial-temperature) · [6](06_second_dark_state/details/OPTIMUM.md#initial-temperature) · [7](07_f1_interference/details/OPTIMUM.md#initial-temperature) · [8](08_cloud/details/OPTIMUM.md#cooling-dynamics) · [9](09_radial_motion/details/OPTIMUM.md#cooling-dynamics) · [approximations](README.md#approximations-and-initial-temperatures) |
+| Initial temperatures and initial states | [1](01_three_level/details/OPTIMUM.md#initial-temperature) · [2](02_lattice_motion/details/OPTIMUM.md#initial-temperature) · [3](03_d1_manifold/details/OPTIMUM.md#initial-temperature) · [4](04_eom_aom/details/OPTIMUM.md#initial-temperature) · [5](05_stark_zeeman/details/OPTIMUM.md#initial-temperature) · [6](06_second_dark_state/details/OPTIMUM.md#initial-temperature) · [7](07_f1_interference/details/OPTIMUM.md#initial-temperature) · [8](08_cloud/details/OPTIMUM.md#cooling-dynamics) · [9](09_radial_motion/details/OPTIMUM.md#cooling-dynamics) · [approximations](docs/APPROXIMATIONS.md) |
 | Convergence and numerical checks | [1](01_three_level/details/VALIDATION.md#axial-motion-truncation) · [2](02_lattice_motion/details/VALIDATION.md#axial-motion-truncation) · [3](03_d1_manifold/details/VALIDATION.md#axial-motion-truncation) · [4](04_eom_aom/details/VALIDATION.md#axial-motion-truncation) · [5](05_stark_zeeman/details/VALIDATION.md#axial-motion-truncation) · [6](06_second_dark_state/details/VALIDATION.md#axial-motion-truncation) · [7](07_f1_interference/details/VALIDATION.md#axial-motion-truncation) · [8](08_cloud/details/VALIDATION.md#axial-motion-truncation) · [9](09_radial_motion/details/VALIDATION.md#numerical-parameters) |
-| Reproduction commands | [0](00_theory/details/VALIDATION.md#reproduction) · [1](01_three_level/details/VALIDATION.md#reproduction) · [2](02_lattice_motion/details/VALIDATION.md#reproduction) · [3](03_d1_manifold/details/VALIDATION.md#reproduction) · [4](04_eom_aom/details/VALIDATION.md#reproduction) · [5](05_stark_zeeman/details/VALIDATION.md#reproduction) · [6](06_second_dark_state/details/VALIDATION.md#reproduction) · [7](07_f1_interference/details/VALIDATION.md#reproduction) · [8](08_cloud/details/VALIDATION.md#reproduction) · [9](09_radial_motion/details/VALIDATION.md#reproduction) · [10](10_trajectories/details/VALIDATION.md#reproduction) · [all chapters](README.md#reproduction) |
-| Apparatus parameters | [1](01_three_level/details/MODEL.md#parameters) · [2](02_lattice_motion/details/MODEL.md#parameters) · [3](03_d1_manifold/details/MODEL.md#parameters) · [4](04_eom_aom/details/MODEL.md#parameters) · [5](05_stark_zeeman/details/MODEL.md#parameters) · [6](06_second_dark_state/details/MODEL.md#parameters) · [7](07_f1_interference/details/MODEL.md#parameters) · [8](08_cloud/details/MODEL.md#parameters) · [9](09_radial_motion/details/MODEL.md#parameters) · [10](10_trajectories/details/MODEL.md#parameters) · [apparatus](README.md#apparatus) |
+| Reproduction commands | [0](00_theory/details/VALIDATION.md#reproduction) · [1](01_three_level/details/VALIDATION.md#reproduction) · [2](02_lattice_motion/details/VALIDATION.md#reproduction) · [3](03_d1_manifold/details/VALIDATION.md#reproduction) · [4](04_eom_aom/details/VALIDATION.md#reproduction) · [5](05_stark_zeeman/details/VALIDATION.md#reproduction) · [6](06_second_dark_state/details/VALIDATION.md#reproduction) · [7](07_f1_interference/details/VALIDATION.md#reproduction) · [8](08_cloud/details/VALIDATION.md#reproduction) · [9](09_radial_motion/details/VALIDATION.md#reproduction) · [10](10_trajectories/details/VALIDATION.md#reproduction) · [all chapters](docs/REPRODUCTION.md) |
+| Apparatus parameters | [1](01_three_level/details/MODEL.md#parameters) · [2](02_lattice_motion/details/MODEL.md#parameters) · [3](03_d1_manifold/details/MODEL.md#parameters) · [4](04_eom_aom/details/MODEL.md#parameters) · [5](05_stark_zeeman/details/MODEL.md#parameters) · [6](06_second_dark_state/details/MODEL.md#parameters) · [7](07_f1_interference/details/MODEL.md#parameters) · [8](08_cloud/details/MODEL.md#parameters) · [9](09_radial_motion/details/MODEL.md#parameters) · [10](10_trajectories/details/MODEL.md#parameters) · [apparatus](docs/APPARATUS.md) |
 <!-- end questions -->
 
 ## Figures
@@ -39,69 +39,69 @@ Where to find each result of the study: the chapters with their pages, the pages
 <!-- begin figures -->
 | figure | caption |
 |---|---|
-| [0.1](00_theory/README.md#0-eit-cooling-theory) | The excitation rate of an atom in \|g₁⟩ by a weak probe against the two-photon detuning δ, in units of S₀ = Ω_p²/Γ, at the settings of Table 0.1: the broad and the narrow resonance (a), and the motional sidebands (b). |
-| [0.2](00_theory/README.md#0-eit-cooling-theory) | The light shift δ₊ of the narrow state (a) and the widths of the two dressed states (b) against the Rabi frequency, at Δ/2π = 250 MHz. |
-| [0.3](00_theory/README.md#0-eit-cooling-theory) | The cooling and heating rates (a) and the stationary ⟨n⟩ (b) against Ω²/[4ω_z(Δ + ω_z)], and the stationary ⟨n⟩ and the ratio γ₊/ω_z at the cooling condition against the detuning (c). |
-| [0.4](00_theory/README.md#0-eit-cooling-theory) | ⟨n⟩ against time from the three initial temperatures (a), and the populations P_n of the axial levels from the default one (b), from the rate equation at the settings of Table 0.1. |
-| [1.1](01_three_level/README.md#1-three-level-model) | The three levels of the model and the two tones at the optimum, with the dipole factor, Rabi frequency, detuning and saturation parameter of each transition in the table below the scheme. |
-| [1.2](01_three_level/README.md#1-three-level-model) | The closed forms (dashed) against the master equation at η = 0.110 (circles) and at η/10 (triangles): the stationary ⟨n⟩ (a) and the relaxation rate (b) against the probe ratio, and the stationary ⟨n⟩ against the detuning (c). |
-| [1.3](01_three_level/README.md#1-three-level-model) | ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c at δ = 0, around the optimum (star). |
-| [1.4](01_three_level/README.md#1-three-level-model) | ⟨n⟩ against time at the optimum, at the best settings with δ = 0 and from the closed forms at those settings (a), against a common change of the two powers (b) and against δ (c). |
-| [1.5](01_three_level/README.md#1-three-level-model) | ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). |
-| [1.6](01_three_level/README.md#1-three-level-model) | The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. |
-| [2.1](02_lattice_motion/README.md#2-lattice-site-motion) | The red sideband of each axial level in the harmonic oscillator and in the lattice site, with the narrow resonance at the optima of chapters 1 and 2 (a), and the cooling rate per quantum that the narrow resonance gives each level of the site (b). |
-| [2.2](02_lattice_motion/README.md#2-lattice-site-motion) | ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). |
-| [2.3](02_lattice_motion/README.md#2-lattice-site-motion) | ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 1, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ (c). |
-| [2.4](02_lattice_motion/README.md#2-lattice-site-motion) | ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). |
-| [2.5](02_lattice_motion/README.md#2-lattice-site-motion) | The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. |
-| [3.1](03_d1_manifold/README.md#3-d1-manifold) | The sixteen D1 sublevels and the four tones at the optimum, with the population of each sublevel after 10 ms. |
-| [3.2](03_d1_manifold/README.md#3-d1-manifold) | ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). |
-| [3.3](03_d1_manifold/README.md#3-d1-manifold) | ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 2, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff between the light-shifted clock states (c). |
-| [3.4](03_d1_manifold/README.md#3-d1-manifold) | ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). |
-| [3.5](03_d1_manifold/README.md#3-d1-manifold) | The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. |
-| [4.1](04_eom_aom/README.md#4-single-laser-tone-generation) | The sixteen D1 sublevels and the four tones of one laser at the optimum: the control and the F = 1 repumper in the forward beam (solid), the F = 2 repumper and the probe in the backward beam (dashed). |
-| [4.2](04_eom_aom/README.md#4-single-laser-tone-generation) | ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). |
-| [4.3](04_eom_aom/README.md#4-single-laser-tone-generation) | ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 3, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff between the light-shifted clock states (c). |
-| [4.4](04_eom_aom/README.md#4-single-laser-tone-generation) | ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). |
-| [4.5](04_eom_aom/README.md#4-single-laser-tone-generation) | The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. |
-| [5.1](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) | The sixteen D1 sublevels at the clock field and in the lattice light, with the four tones of one laser at the optimum. |
-| [5.2](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) | ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). |
-| [5.3](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) | ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 4, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff between the light-shifted clock states (c). |
-| [5.4](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) | ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). |
-| [5.5](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) | The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. |
-| [6.1](06_second_dark_state/README.md#6-second-dark-resonance) | The D1 sublevels and the four tones at the optimum near zero field, with both Λ systems coherent: the clock system (vermilion) and the second (purple). |
-| [6.2](06_second_dark_state/README.md#6-second-dark-resonance) | ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). |
-| [6.3](06_second_dark_state/README.md#6-second-dark-resonance) | ⟨n⟩ against time at the optimum and at that of chapter 5, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff (c). |
-| [6.4](06_second_dark_state/README.md#6-second-dark-resonance) | ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). |
-| [6.5](06_second_dark_state/README.md#6-second-dark-resonance) | The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) of each Λ system (e), against the offset ν of the probe frequency from its value at the optimum. |
-| [6.6](06_second_dark_state/README.md#6-second-dark-resonance) | The clock (vermilion) and the second (purple) Λ system at the optimum: moduli (a, b) and phases (c, d) of the amplitudes of the broad and the narrow resonance and of their sum, excitation rates (e), and rates weighted by the populations of the systems (f). |
-| [6.7](06_second_dark_state/README.md#6-second-dark-resonance) | ⟨n⟩ after 10 ms against the axial field B (a, b) and a transverse field B_t (c), and averaged over a quasi-static field noise, against its rms (d). |
-| [6.8](06_second_dark_state/README.md#6-second-dark-resonance) | The optimum at high field, B = +30.0 G, ⟨n⟩ after 10 ms = 7.8 × 10⁻³: red marks the transitions out of the leak sublevels that the Zeeman shifts bring near the tones (details). |
+| [0.1](00_theory/README.md#0-eit-cooling-theory) | Excitation spectrum of the probe. |
+| [0.2](00_theory/README.md#0-eit-cooling-theory) | Light shift and widths of the dressed states. |
+| [0.3](00_theory/README.md#0-eit-cooling-theory) | Cooling and heating rates. |
+| [0.4](00_theory/README.md#0-eit-cooling-theory) | Cooling dynamics from the three initial temperatures. |
+| [1.1](01_three_level/README.md#1-three-level-model) | The three levels of the model at the optimum. |
+| [1.2](01_three_level/README.md#1-three-level-model) | Closed forms against the master equation. |
+| [1.3](01_three_level/README.md#1-three-level-model) | Optimization maps. |
+| [1.4](01_three_level/README.md#1-three-level-model) | Cooling at the optimum and its tolerances. |
+| [1.5](01_three_level/README.md#1-three-level-model) | Cooling dynamics from the three initial temperatures. |
+| [1.6](01_three_level/README.md#1-three-level-model) | The Fano profile at the optimum. |
+| [2.1](02_lattice_motion/README.md#2-lattice-site-motion) | Red sidebands of the lattice site. |
+| [2.2](02_lattice_motion/README.md#2-lattice-site-motion) | Optimization maps. |
+| [2.3](02_lattice_motion/README.md#2-lattice-site-motion) | Cooling at the optimum and its tolerances. |
+| [2.4](02_lattice_motion/README.md#2-lattice-site-motion) | Cooling dynamics from the three initial temperatures. |
+| [2.5](02_lattice_motion/README.md#2-lattice-site-motion) | The Fano profile at the optimum. |
+| [3.1](03_d1_manifold/README.md#3-d1-manifold) | The D1 manifold with the four tones at the optimum. |
+| [3.2](03_d1_manifold/README.md#3-d1-manifold) | Optimization maps. |
+| [3.3](03_d1_manifold/README.md#3-d1-manifold) | Cooling at the optimum and its tolerances. |
+| [3.4](03_d1_manifold/README.md#3-d1-manifold) | Cooling dynamics from the three initial temperatures. |
+| [3.5](03_d1_manifold/README.md#3-d1-manifold) | The Fano profile at the optimum. |
+| [4.1](04_eom_aom/README.md#4-single-laser-tone-generation) | The D1 manifold with the four tones of one laser at the optimum. |
+| [4.2](04_eom_aom/README.md#4-single-laser-tone-generation) | Optimization maps. |
+| [4.3](04_eom_aom/README.md#4-single-laser-tone-generation) | Cooling at the optimum and its tolerances. |
+| [4.4](04_eom_aom/README.md#4-single-laser-tone-generation) | Cooling from the three initial temperatures. |
+| [4.5](04_eom_aom/README.md#4-single-laser-tone-generation) | The Fano profile at the optimum. |
+| [5.1](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) | The D1 manifold with the Zeeman and Stark shifts at the optimum. |
+| [5.2](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) | Optimization maps. |
+| [5.3](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) | Cooling at the optimum and its tolerances. |
+| [5.4](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) | Cooling from the three initial temperatures. |
+| [5.5](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) | The Fano profile at the optimum. |
+| [6.1](06_second_dark_state/README.md#6-second-dark-resonance) | The D1 manifold with both dark resonances at the optimum. |
+| [6.2](06_second_dark_state/README.md#6-second-dark-resonance) | Optimization maps. |
+| [6.3](06_second_dark_state/README.md#6-second-dark-resonance) | Cooling at the optimum and its tolerances. |
+| [6.4](06_second_dark_state/README.md#6-second-dark-resonance) | Cooling from the three initial temperatures. |
+| [6.5](06_second_dark_state/README.md#6-second-dark-resonance) | The Fano profile at the optimum. |
+| [6.6](06_second_dark_state/README.md#6-second-dark-resonance) | The two Λ systems at the optimum. |
+| [6.7](06_second_dark_state/README.md#6-second-dark-resonance) | Cooling against the magnetic field. |
+| [6.8](06_second_dark_state/README.md#6-second-dark-resonance) | The optimum at high field. |
 | [7.1](07_f1_interference/README.md#7-f--1-interference) | The sixteen D1 sublevels and the four tones at the optimum. |
-| [7.2](07_f1_interference/README.md#7-f--1-interference) | ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). |
-| [7.3](07_f1_interference/README.md#7-f--1-interference) | ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 6, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff between the light-shifted clock states (c). |
-| [7.4](07_f1_interference/README.md#7-f--1-interference) | ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). |
-| [7.5](07_f1_interference/README.md#7-f--1-interference) | The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) of each Λ system (e), against the offset ν of the probe frequency from its value at the optimum. |
-| [7.6](07_f1_interference/README.md#7-f--1-interference) | The clock (vermilion) and the second (purple) Λ system at the optimum: moduli (a, b) and phases (c, d) of the amplitudes through F′ = 2, through F′ = 1 and of their sum, excitation rates (e), and rates weighted by the populations of the systems (f). |
-| [7.7](07_f1_interference/README.md#7-f--1-interference) | ⟨n⟩ after 10 ms against the axial field B (a, b) and a transverse field B_t (c), and averaged over a quasi-static field noise, against its rms (d). |
+| [7.2](07_f1_interference/README.md#7-f--1-interference) | Optimization maps. |
+| [7.3](07_f1_interference/README.md#7-f--1-interference) | Cooling at the optimum and its tolerances. |
+| [7.4](07_f1_interference/README.md#7-f--1-interference) | Cooling from the three initial temperatures. |
+| [7.5](07_f1_interference/README.md#7-f--1-interference) | The Fano profile at the optimum. |
+| [7.6](07_f1_interference/README.md#7-f--1-interference) | The two Λ systems at the optimum. |
+| [7.7](07_f1_interference/README.md#7-f--1-interference) | Cooling against the magnetic field. |
 | [8.1](08_cloud/README.md#8-frozen-three-dimensional-cloud) | The sixteen D1 sublevels and the four tones at the optimum, on the fiber axis. |
-| [8.2](08_cloud/README.md#8-frozen-three-dimensional-cloud) | ⟨n⟩ of the cloud after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). |
-| [8.3](08_cloud/README.md#8-frozen-three-dimensional-cloud) | ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 7, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff between the light-shifted clock states (c). |
-| [8.4](08_cloud/README.md#8-frozen-three-dimensional-cloud) | ⟨n⟩ of the cloud against time from the default initial temperature at its optimum (a), and the populations P_n of the axial levels (b). |
-| [8.5](08_cloud/README.md#8-frozen-three-dimensional-cloud) | The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) of each Λ system (e), against the offset ν of the probe frequency from its value at the optimum. |
-| [8.6](08_cloud/README.md#8-frozen-three-dimensional-cloud) | ⟨n⟩ after 10 ms of an atom frozen at the distance r from the axis (a), the offset of its narrow resonance from the local red sideband (b), and the radial distribution of the atoms for the three initial temperatures (c). |
+| [8.2](08_cloud/README.md#8-frozen-three-dimensional-cloud) | Optimization maps. |
+| [8.3](08_cloud/README.md#8-frozen-three-dimensional-cloud) | Cooling at the optimum and its tolerances. |
+| [8.4](08_cloud/README.md#8-frozen-three-dimensional-cloud) | Cooling dynamics. |
+| [8.5](08_cloud/README.md#8-frozen-three-dimensional-cloud) | The Fano profile at the optimum. |
+| [8.6](08_cloud/README.md#8-frozen-three-dimensional-cloud) | Cooling across the fiber core. |
 | [9.1](09_radial_motion/README.md#9-radial-motion) | The sixteen D1 sublevels and the four tones at the optimum, on the fiber axis. |
-| [9.2](09_radial_motion/README.md#9-radial-motion) | ⟨n⟩ of the moving cloud after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). |
-| [9.3](09_radial_motion/README.md#9-radial-motion) | ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 8, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff between the light-shifted clock states (c). |
-| [9.4](09_radial_motion/README.md#9-radial-motion) | ⟨n⟩ of the moving cloud against time from the default initial temperature (a), and the populations P_n of the axial levels (b). |
-| [9.5](09_radial_motion/README.md#9-radial-motion) | The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) of each Λ system (e), against the offset ν of the probe frequency from its value at the optimum. |
-| [9.6](09_radial_motion/README.md#9-radial-motion) | The stationary ⟨n⟩ of an atom at rest against its distance from the axis (a), and ⟨n⟩ of the cloud against time (b), of one atom along its orbit (c) and of the atoms of each orbit after 10 ms (d), moving and at rest. |
-| [10.1](10_trajectories/README.md#10-quantum-trajectories) | The sixteen D1 sublevels and the four tones at the optimum, on the fiber axis, with the clock (vermilion) and the second (purple) Λ system, each coherent through both excited hyperfine levels. |
-| [10.2](10_trajectories/README.md#10-quantum-trajectories) | Trajectories of atoms at rest against the master equation of chapter 8 (a), and the cloud at the optimum of chapter 9, quasi-static and as trajectories, against time (b) and orbit by orbit (c). |
-| [10.3](10_trajectories/README.md#10-quantum-trajectories) | ⟨n⟩ after 10 ms of the trajectories against the detuning Δ of the control and the probe ratio Ω_p/Ω_c around the optimum (star) (a), and against the quasi-static description of chapter 9 at the same settings (b). |
-| [10.4](10_trajectories/README.md#10-quantum-trajectories) | ⟨n⟩ against time at the optimum, as trajectories and in the quasi-static description of chapter 9 (a), and the change of ⟨n⟩ after 10 ms one step from the optimum in each coordinate of the search (b). |
-| [10.5](10_trajectories/README.md#10-quantum-trajectories) | The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) of each Λ system (e), against the offset ν of the probe frequency from its value at the optimum. |
-| [10.6](10_trajectories/README.md#10-quantum-trajectories) | ⟨n⟩ against time of single trajectories and of the cloud (a), the number of spontaneous photons that an atom scatters in 10 ms (b), and the radial energy gained by the atoms still trapped (c). |
+| [9.2](09_radial_motion/README.md#9-radial-motion) | Optimization maps. |
+| [9.3](09_radial_motion/README.md#9-radial-motion) | Cooling at the optimum and its tolerances. |
+| [9.4](09_radial_motion/README.md#9-radial-motion) | Cooling dynamics. |
+| [9.5](09_radial_motion/README.md#9-radial-motion) | The Fano profile at the optimum. |
+| [9.6](09_radial_motion/README.md#9-radial-motion) | The radial motion at the optimum. |
+| [10.1](10_trajectories/README.md#10-quantum-trajectories) | The D1 manifold with the paths through F′ = 1 at the optimum. |
+| [10.2](10_trajectories/README.md#10-quantum-trajectories) | The quasi-static description tested. |
+| [10.3](10_trajectories/README.md#10-quantum-trajectories) | Optimization map. |
+| [10.4](10_trajectories/README.md#10-quantum-trajectories) | Cooling at the optimum. |
+| [10.5](10_trajectories/README.md#10-quantum-trajectories) | The Fano profile at the optimum. |
+| [10.6](10_trajectories/README.md#10-quantum-trajectories) | The trajectories at the optimum. |
 <!-- end figures -->
 
 ## Tables
@@ -116,56 +116,56 @@ Where to find each result of the study: the chapters with their pages, the pages
 | [1.3](01_three_level/details/OPTIMUM.md#optimum) | The optimum of the three-level model for the default initial temperature. |
 | [1.4](01_three_level/details/OPTIMUM.md#initial-temperature) | The optimum for each initial temperature, radial/axial. |
 | [2.1](02_lattice_motion/README.md#2-lattice-site-motion) | The optima of chapters 1 and 2 for the default initial temperature, 200 µK radial and 30 µK axial, with every atom initially in \|F = 1, m_F = −1⟩. |
-| [2.2](02_lattice_motion/details/MODEL.md#parameters) | The parameters that this chapter adds or changes; every other parameter keeps its value from the previous chapters, beginning with Table 1.2. |
+| [2.2](02_lattice_motion/details/MODEL.md#parameters) | The parameters that this chapter adds or changes. |
 | [2.3](02_lattice_motion/details/OPTIMUM.md#optimum) | The optimum of the three-level model with the axial motion of the lattice site, for the default initial temperature. |
 | [2.4](02_lattice_motion/details/OPTIMUM.md#initial-temperature) | The optimum for each initial temperature, radial/axial. |
 | [3.1](03_d1_manifold/README.md#3-d1-manifold) | The optima of chapters 2 and 3 for the default initial temperature, 200 µK radial and 30 µK axial, with every atom initially in \|F = 1, m_F = −1⟩. |
 | [3.2](03_d1_manifold/details/MODEL.md#level-scheme-and-transitions) | The transitions of Fig. 3.1, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, and below them the transitions beyond the drawn range. |
-| [3.3](03_d1_manifold/details/MODEL.md#parameters) | The parameters that this chapter adds or changes; every other parameter keeps its value from the previous chapters, beginning with Table 1.2. |
+| [3.3](03_d1_manifold/details/MODEL.md#parameters) | The parameters that this chapter adds or changes. |
 | [3.4](03_d1_manifold/details/MODEL.md#clock-state-light-shifts-and-scattering) | The light shift and the rate at which each tone empties each clock state, through the couplings eliminated from the coherent block, at the optimum. |
 | [3.5](03_d1_manifold/details/OPTIMUM.md#optimum) | The optimum with the sixteen sublevels and four independent tones, for the default initial temperature. |
 | [3.6](03_d1_manifold/details/OPTIMUM.md#initial-temperature) | The optimum for each initial temperature, radial/axial. |
 | [4.1](04_eom_aom/README.md#4-single-laser-tone-generation) | The optima of chapters 3 and 4 for the default initial temperature, 200 µK radial and 30 µK axial, with every atom initially in \|F = 1, m_F = −1⟩. |
 | [4.2](04_eom_aom/details/MODEL.md#level-scheme-and-transitions) | The transitions of Fig. 4.1, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, and below them the transitions beyond the drawn range. |
-| [4.3](04_eom_aom/details/MODEL.md#parameters) | The parameters that this chapter adds or changes; every other parameter keeps its value from the previous chapters, beginning with Table 1.2. |
+| [4.3](04_eom_aom/details/MODEL.md#parameters) | The parameters that this chapter adds or changes. |
 | [4.4](04_eom_aom/details/MODEL.md#clock-state-light-shifts-and-scattering) | The light shift of each clock state by each tone, and the rate at which the tone excites it, through the couplings that the master equation eliminates, at the optimum. |
 | [4.5](04_eom_aom/details/OPTIMUM.md#optimum) | The optimum for the default initial temperature, and the settings of the apparatus that realize it. |
 | [4.6](04_eom_aom/details/OPTIMUM.md#initial-temperature) | The optimum for each initial temperature, radial/axial. |
 | [5.1](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) | The optima of chapters 4 and 5 for the default initial temperature, 200 µK radial and 30 µK axial, with every atom initially in \|F = 1, m_F = −1⟩. |
 | [5.2](05_stark_zeeman/details/MODEL.md#level-scheme-and-transitions) | The transitions of Fig. 5.1, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, and below them the transitions beyond the drawn range. |
-| [5.3](05_stark_zeeman/details/MODEL.md#parameters) | The parameters that this chapter adds or changes; every other parameter keeps its value from the previous chapters, beginning with Table 1.2. |
+| [5.3](05_stark_zeeman/details/MODEL.md#parameters) | The parameters that this chapter adds or changes. |
 | [5.4](05_stark_zeeman/details/MODEL.md#clock-state-light-shifts-and-scattering) | The light shift of each clock state by each tone, and the rate at which the tone excites it, through the couplings that the master equation eliminates, at the optimum. |
 | [5.5](05_stark_zeeman/details/OPTIMUM.md#optimum) | The optimum for the default initial temperature, and the settings of the apparatus that realize it. |
 | [5.6](05_stark_zeeman/details/OPTIMUM.md#initial-temperature) | The optimum for each initial temperature, radial/axial. |
 | [6.1](06_second_dark_state/README.md#6-second-dark-resonance) | The optima of chapters 5 and 6 for the default initial temperature, 200 µK radial and 30 µK axial, with every atom initially in \|F = 1, m_F = −1⟩. |
 | [6.2](06_second_dark_state/details/MODEL.md#level-scheme-and-transitions) | The transitions of Fig. 6.1, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, and below them the transitions beyond the drawn range. |
-| [6.3](06_second_dark_state/details/MODEL.md#parameters) | The parameters that this chapter adds or changes; every other parameter keeps its value from the previous chapters, beginning with Table 1.2. |
+| [6.3](06_second_dark_state/details/MODEL.md#parameters) | The parameters that this chapter adds or changes. |
 | [6.4](06_second_dark_state/details/MODEL.md#clock-state-light-shifts-and-scattering) | The light shift of each clock state by each tone, and the rate at which the tone excites it, through the couplings that the master equation eliminates, at the optimum. |
 | [6.5](06_second_dark_state/details/OPTIMUM.md#optimum) | The optimum for the default initial temperature, with both dark resonances and the field as a setting, and the settings of the apparatus that realize it. |
 | [6.6](06_second_dark_state/details/OPTIMUM.md#initial-temperature) | The optimum for each initial temperature, radial/axial. |
 | [7.1](07_f1_interference/README.md#7-f--1-interference) | The optima of chapters 6 and 7 for the default initial temperature, 200 µK radial and 30 µK axial, with every atom initially in \|F = 1, m_F = −1⟩. |
 | [7.2](07_f1_interference/details/MODEL.md#level-scheme-and-transitions) | The transitions of Fig. 7.1, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, and below them the transitions beyond the drawn range. |
-| [7.3](07_f1_interference/details/MODEL.md#parameters) | The parameters that this chapter adds or changes; every other parameter keeps its value from the previous chapters, beginning with Table 1.2. |
+| [7.3](07_f1_interference/details/MODEL.md#parameters) | The parameters that this chapter adds or changes. |
 | [7.4](07_f1_interference/details/MODEL.md#clock-state-light-shifts-and-scattering) | The light shift of each clock state by each tone, and the rate at which the tone excites it, through the couplings that the master equation eliminates, at the optimum. |
 | [7.5](07_f1_interference/details/OPTIMUM.md#optimum) | The optimum for the default initial temperature, and the settings of the apparatus that realize it. |
 | [7.6](07_f1_interference/details/OPTIMUM.md#initial-temperature) | The optimum for each initial temperature, radial/axial. |
 | [7.7](07_f1_interference/details/OPTIMUM.md#initial-internal-state) | ⟨n⟩ after 10 ms at the default optimum from four internal states, each a mixture without coherence with the thermal axial distribution of the default initial temperature (`python run.py start_states`, core.manifold.run_start_states). |
-| [8.1](08_cloud/README.md#8-frozen-three-dimensional-cloud) | The optima of chapters 7 and 8 for the default initial temperature, 200 µK radial and 30 µK axial, with every atom initially in \|F = 1, m_F = −1⟩; ⟨n⟩ is the mean over the atoms still trapped within the cut of the cloud. |
+| [8.1](08_cloud/README.md#8-frozen-three-dimensional-cloud) | The optima of chapters 7 and 8 for the default initial temperature, 200 µK radial and 30 µK axial, with every atom initially in \|F = 1, m_F = −1⟩. |
 | [8.2](08_cloud/details/MODEL.md#level-scheme-and-transitions) | The transitions of Fig. 8.1 for an atom on the fiber axis, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, and below them the transitions beyond the drawn range. |
-| [8.3](08_cloud/details/MODEL.md#parameters) | The parameters that this chapter adds or changes; every other parameter keeps its value from the previous chapters, beginning with Table 1.2. |
+| [8.3](08_cloud/details/MODEL.md#parameters) | The parameters that this chapter adds or changes. |
 | [8.4](08_cloud/details/MODEL.md#clock-state-light-shifts-and-scattering) | The light shift of each clock state by each tone, and the rate at which the tone excites it, through the couplings that the master equation eliminates, at the optimum, for an atom on the fiber axis. |
 | [8.5](08_cloud/details/OPTIMUM.md#optimum) | The optimum for the cloud from the default initial temperature, and the settings of the apparatus that realize it. |
 | [8.6](08_cloud/details/OPTIMUM.md#cooling-dynamics) | The optimum for the default initial temperature, radial/axial. |
 | [8.7](08_cloud/details/OPTIMUM.md#initial-internal-state) | ⟨n⟩ after 10 ms at the default optimum from four internal states, each a mixture without coherence with the thermal distribution of the cloud of the default initial temperature (`python run.py start_states`, core.manifold.run_start_states). |
-| [9.1](09_radial_motion/README.md#9-radial-motion) | ⟨n⟩ after 10 ms and the settings of chapters 8 and 9 for the default initial temperature, 200 µK radial and 30 µK axial, with every atom initially in \|F = 1, m_F = −1⟩; ⟨n⟩ is the mean over the atoms still trapped. |
+| [9.1](09_radial_motion/README.md#9-radial-motion) | ⟨n⟩ after 10 ms and the settings of chapters 8 and 9 for the default initial temperature, 200 µK radial and 30 µK axial, with every atom initially in \|F = 1, m_F = −1⟩. |
 | [9.2](09_radial_motion/details/MODEL.md#level-scheme-and-transitions) | The transitions of Fig. 9.1 for an atom on the fiber axis, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, and below them the transitions beyond the drawn range. |
-| [9.3](09_radial_motion/details/MODEL.md#parameters) | The parameters that this chapter adds or changes; every other parameter keeps its value from the previous chapters, beginning with Table 1.2. |
+| [9.3](09_radial_motion/details/MODEL.md#parameters) | The parameters that this chapter adds or changes. |
 | [9.4](09_radial_motion/details/MODEL.md#clock-state-light-shifts-and-scattering) | The light shift of each clock state by each tone, and the rate at which the tone excites it, through the couplings that the master equation eliminates, at the optimum, for an atom on the fiber axis. |
 | [9.5](09_radial_motion/details/OPTIMUM.md#optimum) | The optimum for the moving cloud from the default initial temperature, and the settings of the apparatus that realize it. |
 | [9.6](09_radial_motion/details/OPTIMUM.md#cooling-dynamics) | The optimum for the default initial temperature, radial/axial. |
-| [10.1](10_trajectories/README.md#10-quantum-trajectories) | ⟨n⟩ after 10 ms and the settings of chapters 9 and 10 for the default initial temperature, 200 µK radial and 30 µK axial, with every atom initially in \|F = 1, m_F = −1⟩; ⟨n⟩ is the mean over the atoms still trapped, for the trajectories with its standard error. |
+| [10.1](10_trajectories/README.md#10-quantum-trajectories) | ⟨n⟩ after 10 ms and the settings of chapters 9 and 10 for the default initial temperature, 200 µK radial and 30 µK axial, with every atom initially in \|F = 1, m_F = −1⟩. |
 | [10.2](10_trajectories/details/MODEL.md#level-scheme-and-transitions) | The transitions of Fig. 10.1 for an atom on the fiber axis, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, and below them the transitions beyond the drawn range. |
-| [10.3](10_trajectories/details/MODEL.md#parameters) | The parameters that this chapter adds or changes; every other parameter keeps its value from the previous chapters, beginning with Table 1.2. |
+| [10.3](10_trajectories/details/MODEL.md#parameters) | The parameters that this chapter adds or changes. |
 | [10.4](10_trajectories/details/OPTIMUM.md#optimum) | The optimum of the trajectories, and the settings of the apparatus that realize it. |
 | [V0.1](00_theory/details/VALIDATION.md#dressed-states) | The narrow dressed state against the Rabi frequency. |
 | [V0.2](00_theory/details/VALIDATION.md#excitation-spectrum) | The excitation spectrum of a weak probe. |
@@ -191,7 +191,7 @@ Where to find each result of the study: the chapters with their pages, the pages
 | [V8.1](08_cloud/details/VALIDATION.md#axial-motion-truncation) | ⟨n⟩ after 10 ms against the number of axial levels. |
 | [V8.2](08_cloud/details/VALIDATION.md#numerical-routes) | Independent numerical routes at the optimum. |
 | [V9.1](09_radial_motion/details/VALIDATION.md#numerical-parameters) | The numerical parameters of the moving cloud at the optimum. |
-| [V10.1](10_trajectories/details/VALIDATION.md#atoms-at-rest) | ⟨n⟩ of the trajectories of an atom at rest, with its standard error, against the master equation of chapter 8 (trajectories / master equation); the fraction lost in 10 ms; and the largest deviation along the curve, in standard errors, with its time. p is the intensity of the guided mode relative to its value on the axis. |
+| [V10.1](10_trajectories/details/VALIDATION.md#atoms-at-rest) | ⟨n⟩ of the trajectories of an atom at rest, with its standard error, against the master equation of chapter 8 (trajectories / master equation), the fraction lost in 10 ms, and the largest deviation along the curve in standard errors, with its time. p is the intensity of the guided mode relative to its value on the axis. |
 | [V10.2](10_trajectories/details/VALIDATION.md#numerical-parameters) | ⟨n⟩ after 10 ms of the subset at the optimum with each change, and its paired difference from the reference, with their standard errors. |
 <!-- end tables -->
 

@@ -30,24 +30,24 @@ Chapter 1 treats the axial motion as a harmonic oscillator. In the lattice site,
 
 ![Red sidebands of the lattice site](images/fig1_sidebands.png)
 
-*Figure 2.1. The red sideband of each axial level in the harmonic oscillator and in the lattice site, with the narrow resonance at the optima of chapters 1 and 2 (a), and the cooling rate per quantum that the narrow resonance gives each level of the site (b). The resonance of chapter 1 covers only the lowest red sidebands. <!--v:annotations-->Red marks what this chapter adds: the red sideband of the anharmonic site and the loss above its bound levels.<!--/v-->*
+*__Fig. 2.1. Red sidebands of the lattice site.__ The red-sideband frequency of each axial level in the harmonic oscillator and in the lattice site, with the narrow resonance at the optima of chapters 1 and 2 (a), and the cooling rate per quantum that the narrow resonance gives each level of the site (b). The resonance of chapter 1 covers only the lowest red sidebands. <!--v:annotations-->Red marks what this chapter adds: the red sideband of the anharmonic site and the loss above its bound levels.<!--/v-->*
 
 ![Optimization maps](images/fig2_map.png)
 
-*Figure 2.2. ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star).*
+*__Fig. 2.2. Optimization maps.__ ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star).*
 
 ![Cooling at the optimum and its tolerances](images/fig3_optimum.png)
 
-*Figure 2.3. ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 1, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->10.7<!--/v--> percent.*
+*__Fig. 2.3. Cooling at the optimum and its tolerances.__ ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 1, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->10.7<!--/v--> percent.*
 
 ![Cooling dynamics from the three initial temperatures](images/fig4_dynamics.png)
 
-*Figure 2.4. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->2.3 × 10⁻⁴<!--/v--> (colder) and <!--v:n10_hotter-->1.7 × 10⁻³<!--/v--> (hotter).*
+*__Fig. 2.4. Cooling dynamics from the three initial temperatures.__ ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->2.3 × 10⁻⁴<!--/v--> (colder) and <!--v:n10_hotter-->1.7 × 10⁻³<!--/v--> (hotter).*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)
 
-*Figure 2.5. The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies 2.5 kHz below the red sideband, where S is 5.8 × 10³ times its value at the blue sideband.*
+*__Fig. 2.5. The Fano profile at the optimum.__ Moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies 2.5 kHz below the red sideband, where S is 5.8 × 10³ times its value at the blue sideband.*
 <!-- end fano -->
 
-[Chapter 3](../03_d1_manifold/README.md) replaces the Λ system with the sixteen sublevels of the D1 line; from chapter 3 on, the axial motion is that of the site.
+[Chapter 3](../03_d1_manifold/README.md) replaces the Λ system with the sixteen sublevels of the D1 line. From chapter 3 on, the axial motion is that of the site.

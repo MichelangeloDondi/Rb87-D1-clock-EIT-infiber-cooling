@@ -38,7 +38,7 @@ The recoil of a photon with the projection u of its wave vector on the axis, in 
 \langle n|e^{i\eta u(a + a^\dagger)}|n'\rangle = \sum_j e^{i\eta u x_j} \langle n|w_j\rangle\langle w_j|n'\rangle, \qquad (A3)
 ```
 
-restricted to the N kept levels; the probability carried above them counts as loss. The same grid reproduces the exact matrix elements of the recoil operator in the harmonic basis [2] to 10⁻¹⁰ ([`core/test_motion.py`](../../core/test_motion.py)).
+restricted to the N kept levels, and the probability carried above them counts as loss. The same grid reproduces the exact matrix elements of the recoil operator in the harmonic basis [2] to 10⁻¹⁰ ([`core/test_motion.py`](../../core/test_motion.py)).
 
 ## C. Search coordinates
 

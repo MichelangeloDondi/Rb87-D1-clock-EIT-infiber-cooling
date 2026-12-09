@@ -32,24 +32,24 @@ Chapters 1 and 2 treat a closed Λ system, while |2′,0⟩ decays to three furt
 
 ![The D1 manifold with the four tones at the optimum](images/fig1_scheme.png)
 
-*Figure 3.1. The sixteen D1 sublevels and the four tones at the optimum, with the population of each sublevel after 10 ms. The control and the probe drive the clock Λ system through |2′,0⟩ (vermilion), whose dark state is shaded, and every other transition their polarizations allow; the repumpers lie near the transitions to F′ = 1. <!--v:annotations-->Red marks what this chapter adds: the 13 further sublevels; and F′ = 1, where the probe and the control drive the clock states to |1′,0⟩, 817 MHz below |2′,0⟩: a second resonance, through which the dark state is no longer fully dark.<!--/v-->*
+*__Fig. 3.1. The D1 manifold with the four tones at the optimum.__ Each of the sixteen D1 sublevels carries its population after 10 ms. The control and the probe drive the clock Λ system through |2′,0⟩ (vermilion), whose dark state is shaded, and every other transition their polarizations allow. The repumpers lie near the transitions to F′ = 1. <!--v:annotations-->Red marks what this chapter adds: (i) the 13 further sublevels and (ii) F′ = 1, where the probe and the control drive the clock states to |1′,0⟩, 817 MHz below |2′,0⟩: a second resonance, through which the dark state is no longer fully dark.<!--/v-->*
 
 ![Optimization maps](images/fig2_map.png)
 
-*Figure 3.2. ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star).*
+*__Fig. 3.2. Optimization maps.__ ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star).*
 
 ![Cooling at the optimum and its tolerances](images/fig3_optimum.png)
 
-*Figure 3.3. ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 2, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff between the light-shifted clock states (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->8.7<!--/v--> percent.*
+*__Fig. 3.3. Cooling at the optimum and its tolerances.__ ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 2, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff between the light-shifted clock states (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->8.7<!--/v--> percent.*
 
 ![Cooling dynamics from the three initial temperatures](images/fig4_dynamics.png)
 
-*Figure 3.4. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->1.4 × 10⁻³<!--/v--> (colder) and <!--v:n10_hotter-->2.3 × 10⁻³<!--/v--> (hotter).*
+*__Fig. 3.4. Cooling dynamics from the three initial temperatures.__ ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->1.4 × 10⁻³<!--/v--> (colder) and <!--v:n10_hotter-->2.3 × 10⁻³<!--/v--> (hotter).*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)
 
-*Figure 3.5. The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies 1.4 kHz below the red sideband, where S is 3.5 × 10³ times its value at the blue sideband.*
+*__Fig. 3.5. The Fano profile at the optimum.__ Moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies 1.4 kHz below the red sideband, where S is 3.5 × 10³ times its value at the blue sideband.*
 <!-- end fano -->
 
 [Chapter 4](../04_eom_aom/README.md) derives the four tones from one laser, which ties their frequencies and powers together.

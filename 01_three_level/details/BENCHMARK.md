@@ -14,7 +14,7 @@ The closed forms of chapter 0 hold to second order in η and for a weak excitati
 
 ![Closed forms against the master equation](../images/fig2_benchmark.png)
 
-*Figure 1.2. The closed forms agree with the master equation only when both η and the probe are small. Closed forms (dashed) and master equation at η = <!--v:eta-->0.110<!--/v--> (circles) and at η/10 (triangles), at the cooling condition, Eq. (0.19), and δ = 0: (a) stationary ⟨n⟩ and (b) relaxation rate W at η/10, the slowest decay rate of the populations, against r at Δ/2π = <!--v:bench_Delta-->200<!--/v--> MHz; (c) stationary ⟨n⟩ against Δ at r = <!--v:weak_ratio-->0.003<!--/v-->.*
+*__Fig. 1.2. Closed forms against the master equation.__ The closed forms agree with the master equation only when both η and the probe are small. Closed forms (dashed) and master equation at η = <!--v:eta-->0.110<!--/v--> (circles) and at η/10 (triangles), at the cooling condition, Eq. (0.19), and δ = 0. (a) Stationary ⟨n⟩ and (b) relaxation rate W at η/10, the slowest decay rate of the populations, against r at Δ/2π = <!--v:bench_Delta-->200<!--/v--> MHz. (c) Stationary ⟨n⟩ against Δ at r = <!--v:weak_ratio-->0.003<!--/v-->.*
 
 With η reduced tenfold, the master equation reproduces the closed forms: the stationary ⟨n⟩ agrees within <!--v:bench_nss-->2.1<!--/v--> percent, for Ω_p/Ω_c ≤ 0.017 at Δ/2π = 200 MHz and for Δ/2π from 25 MHz to 1.6 GHz at r = 0.003, and W agrees with Eq. (0.15) within <!--v:bench_W-->0.6<!--/v--> percent up to r = 0.03, with the next decay rates at 2W and 3W, as the rate equation (0.17) predicts. At larger r the rate falls below Eq. (0.15), to <!--v:W_sat-->0.57<!--/v--> of it at r = 0.3, where ⟨n⟩A₋ approaches b₁γ₊ and the probe saturates the narrow resonance, Eq. (0.22).
 

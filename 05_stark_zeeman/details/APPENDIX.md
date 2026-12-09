@@ -22,12 +22,12 @@ with α_s, α_v and α_t the scalar, vector and tensor polarizabilities of the l
 |---|---|---|
 | scalar | −U = <!--v:U_ground-->−11.19<!--/v--> MHz | +\|α(5P₁/₂)/α(5S₁/₂)\|U = <!--v:U_excited-->+20.10<!--/v--> MHz |
 | scalar, dependence on F | −Uε_F, from the D1 and D2 lines: the hyperfine interval changes by <!--v:U_hfs-->−0.67<!--/v--> kHz | omitted |
-| tensor | zero in the electronic part, since J = 1/2; the part that the hyperfine interaction admits for F ≥ 1 is neglected | the same |
+| tensor | zero in the electronic part, since J = 1/2. The part that the hyperfine interaction admits for F ≥ 1 is neglected | the same |
 | vector | zero for the linear polarization assumed | the same |
 
 *Table A5.1. The light shift of the lattice at the antinode on the axis, and how the model treats each part.*
 
-The D1 transition therefore moves up by <!--v:U_D1-->31.29<!--/v--> MHz at the antinode; an error of 1 percent in α(5P₁/₂) would move it by <!--v:U_err-->0.20<!--/v--> MHz, small against the detuning Δ. A circular component of the lattice light at the atoms would add a vector shift: light with a degree of circular polarization A splits the sublevels of 5S₁/₂ as a magnetic field of A × <!--v:circ-->0.169<!--/v--> G along the fiber, acting on the electron spin, would (from the D1 and D2 lines with the counter-rotating terms, `circular_field_G`), that is, by <!--v:circ_pc-->1.7<!--/v--> mG for A = 1 percent. The polarization of the lattice light therefore enters the field budget of chapters 6 and 7.
+The D1 transition therefore moves up by <!--v:U_D1-->31.29<!--/v--> MHz at the antinode. An error of 1 percent in α(5P₁/₂) would move it by <!--v:U_err-->0.20<!--/v--> MHz, small against the detuning Δ. A circular component of the lattice light at the atoms would add a vector shift: light with a degree of circular polarization A splits the sublevels of 5S₁/₂ as a magnetic field of A × <!--v:circ-->0.169<!--/v--> G along the fiber, acting on the electron spin, would (from the D1 and D2 lines with the counter-rotating terms, `circular_field_G`), that is, by <!--v:circ_pc-->1.7<!--/v--> mG for A = 1 percent. The polarization of the lattice light therefore enters the field budget of chapters 6 and 7.
 
 The hyperfine, Zeeman and Stark terms commute with the total projection m_F, so the Hamiltonian is diagonalized in each subspace of fixed m_F. Each eigenstate keeps the name |F, m_F⟩ of the field-free state with which it overlaps most, and the dipole matrix elements A_q[e, g] of chapter 3, Eq. (A1), are computed between these eigenstates.
 

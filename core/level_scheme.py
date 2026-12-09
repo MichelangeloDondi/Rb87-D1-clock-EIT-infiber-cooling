@@ -462,12 +462,12 @@ def _settings_text(st):
     (core.figures.scheme_drawing with table_apart), the wording of the page form, each quantity joined to its value by no-break spaces, so
     that the wrapping of the text never separates them"""
     if not st.get("split"):
-        return ("electro-optic modulator: f$_{EOM}$ = %.0f MHz, index β = %.3f; acousto-optic frequency shift f$_A$ = %s MHz in a double pass, "
-                "at the drive frequency |f$_A$|/2 = %.0f MHz; back-reflection R = %.2f" % (st["eom_MHz"], st["beta"], _signed(st["aom_MHz"], 0),
+        return ("Electro-optic modulator: f$_{EOM}$ = %.0f MHz, index β = %.3f. Acousto-optic frequency shift f$_A$ = %s MHz in a double pass, "
+                "at the drive frequency |f$_A$|/2 = %.0f MHz. Back-reflection R = %.2f" % (st["eom_MHz"], st["beta"], _signed(st["aom_MHz"], 0),
                                                                                          0.5 * abs(st["aom_MHz"]), st["R"]))
     pair = lambda s: s.replace(" ", "\u00a0")
-    return ("electro-optic modulator: %s, index %s; acousto-optic frequency shift %s in a double pass, at the drive frequency %s; "
-            "back-reflection %s" % (pair("f$_{EOM}$ = %.0f MHz" % st["eom_MHz"]), pair("β = %.3f" % st["beta"]),
+    return ("Electro-optic modulator: %s, index %s. Acousto-optic frequency shift %s in a double pass, at the drive frequency %s. "
+            "Back-reflection %s" % (pair("f$_{EOM}$ = %.0f MHz" % st["eom_MHz"]), pair("β = %.3f" % st["beta"]),
                                     pair("f$_A$ = %s MHz" % _signed(st["aom_MHz"], 0)), pair("|f$_A$|/2 = %.0f MHz" % (0.5 * abs(st["aom_MHz"]))),
                                     pair("R = %.2f" % st["R"])))
 
@@ -502,7 +502,7 @@ def _notes(dr):
                "field and the trap light, the Stark shift S and the Zeeman shift Z of the transition, and the detuning Y from the transition "
                "without them. Each label gives the letter of the arrow and the excited hyperfine level F′ that it addresses.")
     out.append("Dipole: the line strength |⟨e|er_q|g⟩|² of the transition between the eigenstates, for the polarization of the tone, in "
-               "units of |⟨J = 1/2‖er‖J′ = 1/2⟩|²; without field, the squared Clebsch–Gordan coefficient times the hyperfine factor of "
+               "units of |⟨J = 1/2‖er‖J′ = 1/2⟩|². Without field, it is the squared Clebsch–Gordan coefficient times the hyperfine factor of "
                "Steck's tables. It is written as a fraction of denominator 12 or of a divisor of 12 where one lies within 10⁻³ of it, and "
                "otherwise as a decimal number. The Rabi frequency of a tone on a transition is proportional to its square root. "
                "s = 2Ω²/(Γ² + 4X²): the saturation parameter of the transition at its detuning X (C. J. Foot, Atomic Physics, 2005).")
@@ -2422,21 +2422,21 @@ def _same(a, b):
 
 
 def _width_label(dr):
-    return ("width ∝ Ω/2π, shown for %s MHz; an arrow to F′ = 1 and F′ = 2 has the quadrature sum of their Ω"
+    return ("width ∝ Ω/2π, shown for %s MHz. An arrow to F′ = 1 and F′ = 2 has the quadrature sum of their Ω"
             % ", ".join("%g" % v for v in width_key(dr)))
 
 
 def _conventions(dr):
     """the legend entries that state the conventions of the arrows: one color per tone, and the line style of each direction"""
     return ["color: one per tone, the same in every figure of the study",
-            "solid: forward, along +z; dashed: backward, along −z" + (", after the acousto-optic modulator and the mirror" if dr.sidebands
+            "solid: forward, along +z. Dashed: backward, along −z" + (", after the acousto-optic modulator and the mirror" if dr.sidebands
                                                                        else "")]
 
 
 def _virtual_entry(dr):
     """the legend entry of the virtual levels, which says how a virtual level shared by several tones is drawn when the scheme has one"""
     return "virtual level: the energy of the ground sublevel plus that of the photon" + \
-        ("; where tones share one, their colors alternate along it" if dr.shared else "")
+        (". Where tones share one, their colors alternate along it" if dr.shared else "")
 
 
 def _pop_entry(dr):

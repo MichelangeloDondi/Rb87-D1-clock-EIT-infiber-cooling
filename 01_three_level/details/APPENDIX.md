@@ -16,7 +16,7 @@ Two counter-propagating trap beams of power P = <!--v:power-->500<!--/v--> mW ea
 
 The photon emitted in either decay changes $`m_F`$ by one unit, so that its direction follows the σ dipole pattern $`(3/16\pi)(1 + \cos^2\vartheta)`$ about the quantization axis, which is the fiber axis. Its projection $`u = \cos\vartheta`$ on the axis is distributed as $`\mathcal{N}(u) = 3(1 + u^2)/8`$ on $`[-1, 1]`$, with $`\langle u^2\rangle = 2/5`$, and the recoil is $`e^{-i\eta u(a + a^\dagger)}`$. The master equation integrates over $`u`$ with eight Gauss–Legendre nodes.
 
-The decay rates of $`|e\rangle`$ into $`|g_1\rangle`$ and $`|g_2\rangle`$ are $`\Gamma|d_1|^2`$ and $`\Gamma|d_2|^2`$, where $`d_{1,2}`$ are the dipole matrix elements of the two legs in units of the reduced matrix element $`\langle J\|er\|J'\rangle`$; without field and trap light, $`|d_1|^2 = 1/12`$ and $`|d_2|^2 = 1/4`$ [3]. The remaining two thirds of the decays leave the Λ system; chapter 3 includes them through the sixteen sublevels of the D1 line. The closed model distributes the decay between the two ground states in this ratio, $`b_1 = 1/4`$ and $`b_2 = 3/4`$.
+The decay rates of $`|e\rangle`$ into $`|g_1\rangle`$ and $`|g_2\rangle`$ are $`\Gamma|d_1|^2`$ and $`\Gamma|d_2|^2`$, where $`d_{1,2}`$ are the dipole matrix elements of the two legs in units of the reduced matrix element $`\langle J\|er\|J'\rangle`$. Without field and trap light, $`|d_1|^2 = 1/12`$ and $`|d_2|^2 = 1/4`$ [3]. The remaining two thirds of the decays leave the Λ system. Chapter 3 includes them through the sixteen sublevels of the D1 line. The closed model distributes the decay between the two ground states in this ratio, $`b_1 = 1/4`$ and $`b_2 = 3/4`$.
 
 ## B. Rabi frequencies and powers
 
@@ -24,7 +24,7 @@ A guided beam of power $`P`$ has the field amplitude $`E_0 = \sqrt{2I_0/\epsilon
 
 ## C. Numerical method
 
-The density matrix of the three internal states and the $`N`$ axial levels has dimension (3N)² = <!--v:dimension-->12321<!--/v--> for N = <!--v:N-->37<!--/v-->. The master equation is solved without forming its generator as a matrix. The time evolution uses the shift-and-invert Krylov method of van den Eshof and Hochbruck [4], and the stationary state is computed directly with N = <!--v:N_stationary-->20<!--/v--> levels; [`core/lindblad.py`](../../core/lindblad.py) describes both, and the [validation](VALIDATION.md) checks them against dense solutions. The recoil operator $`e^{i\eta(a + a^\dagger)}`$ is computed exactly in the harmonic basis from its Laguerre form [5]; a recoil that would take the atom above the kept levels removes it from the trace, which is counted as loss.
+The density matrix of the three internal states and the $`N`$ axial levels has dimension (3N)² = <!--v:dimension-->12321<!--/v--> for N = <!--v:N-->37<!--/v-->. The master equation is solved without forming its generator as a matrix. The time evolution uses the shift-and-invert Krylov method of van den Eshof and Hochbruck [4], and the stationary state is computed directly with N = <!--v:N_stationary-->20<!--/v--> levels. Both are described in [`core/lindblad.py`](../../core/lindblad.py), and the [validation](VALIDATION.md) checks them against dense solutions. The recoil operator $`e^{i\eta(a + a^\dagger)}`$ is computed exactly in the harmonic basis from its Laguerre form [5]. A recoil that would take the atom above the kept levels removes it from the trace, which is counted as loss.
 
 ## References
 

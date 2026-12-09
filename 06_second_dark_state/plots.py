@@ -99,8 +99,8 @@ def page_content():
     readme.update(second_other="%.0f" % abs(second_detuning(PROBLEM.model)), B_range="%g" % PROBLEM.B_RANGE_G)
     D = leak_detunings(PROBLEM.settings(np.array(other["x"])))
     leaks = [D[("probe", 1, 1)], D[("probe", 1, 0)], D[("control", 2, -1)], D[("control", 2, 0)]]
-    blocks["highfield"] = ("![The optimum at high field](images/fig8_highfield.png)\n\n*Figure %d.8. The optimum at high field, B = %s, ⟨n⟩ after "
-                           "10 ms = %s: red marks the transitions out of the leak sublevels that the Zeeman shifts bring near the tones "
+    blocks["highfield"] = ("![The optimum at high field](images/fig8_highfield.png)\n\n*__Fig. %d.8. The optimum at high field.__ At B = %s, ⟨n⟩ after "
+                           "10 ms is %s. Red marks the transitions out of the leak sublevels that the Zeeman shifts bring near the tones "
                            "([details](details/OPTIMUM.md#the-optimum-at-high-field)).*"
                            % (CHAPTER, pages.field_text(other["x"][6]), pages.nval(other["n_10ms"])))
     readme.update(leak_p1=pages.signed(leaks[0], 1), leak_p0=pages.signed(leaks[1], 1), leak_c1=pages.signed(leaks[2], 1),

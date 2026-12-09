@@ -10,7 +10,7 @@
 
 ## Model
 
-The internal states, the fields and the master equation are those of chapter 1 ([model](../../01_three_level/details/MODEL.md#model)); only the axial motion changes. Its Hamiltonian describes one lattice site,
+The internal states, the fields and the master equation are those of chapter 1 ([model](../../01_three_level/details/MODEL.md#model)). Only the axial motion changes. Its Hamiltonian describes one lattice site,
 
 ```math
 H_z = \frac{p_z^2}{2m} + U\sin^2(k_t z), \qquad |k_t z| \le \frac{\pi}{2}, \qquad (2.1)
@@ -25,8 +25,8 @@ The search runs in four coordinates ([Appendix C](APPENDIX.md#c-search-coordinat
 <!-- begin parameters -->
 | quantity | value | in this chapter |
 |---|---|---|
-| axial motion, lattice site | bound states of the site U sin²(k_t z) of the standing wave | 46 levels kept; a recoil above them is loss |
-| initial internal state and initial temperature, radial/axial, in the lattice site | all atoms in \|1,−1⟩, every other sublevel empty; default 200/30 µK (⟨n⟩ = 1.680); colder 100/15 µK (⟨n⟩ = 0.632); hotter 400/60 µK (⟨n⟩ = 3.969) | the internal state is that of a complete optical pumping, which the model assumes; the axial temperature sets the thermal distribution over the bound levels of the site; the radial temperature acts from chapter 8 |
+| axial motion, lattice site | bound states of the site U sin²(k_t z) of the standing wave | 46 levels kept, and a recoil above them is loss |
+| initial internal state and initial temperature, radial/axial, in the lattice site | all atoms in \|1,−1⟩, every other sublevel empty. Default 200/30 µK (⟨n⟩ = 1.680), colder 100/15 µK (⟨n⟩ = 0.632), hotter 400/60 µK (⟨n⟩ = 3.969) | the internal state is that of a complete optical pumping, which the model assumes. The axial temperature sets the thermal distribution over the bound levels of the site, and the radial temperature acts from chapter 8 |
 <!-- end parameters -->
 
-*Table 2.2. The parameters that this chapter adds or changes; every other parameter keeps its value from the previous chapters, beginning with [Table 1.2](../../01_three_level/details/MODEL.md#parameters).*
+*Table 2.2. The parameters that this chapter adds or changes. Every other parameter keeps its value from the previous chapters, beginning with [Table 1.2](../../01_three_level/details/MODEL.md#parameters).*

@@ -50,7 +50,7 @@ Over Tables V1.1 (Ω_p/Ω_c ≤ 0.017) and V1.2, the stationary ⟨n⟩ agrees w
 
 ## Slowest relaxation rate
 
-At the lattice Lamb–Dicke parameter the relaxation of ⟨n⟩ is not a single exponential, and its slowest rate depends on the number of axial levels retained; at η/10 it does not. The table gives the slowest decay rate of the populations at Δ/2π = <!--v:slow_Delta-->200<!--/v--> MHz, the cooling condition, δ = 0 and r = <!--v:slow_ratio-->0.0169<!--/v-->, where Eq. (0.15) gives <!--v:slow_closed-->3618<!--/v--> s⁻¹ at η and a hundredth of it at η/10.
+At the lattice Lamb–Dicke parameter the relaxation of ⟨n⟩ is not a single exponential, and its slowest rate depends on the number of axial levels retained, whereas at η/10 it does not. The table gives the slowest decay rate of the populations at Δ/2π = <!--v:slow_Delta-->200<!--/v--> MHz, the cooling condition, δ = 0 and r = <!--v:slow_ratio-->0.0169<!--/v-->, where Eq. (0.15) gives <!--v:slow_closed-->3618<!--/v--> s⁻¹ at η and a hundredth of it at η/10.
 
 <!-- begin slowest -->
 | N | slowest rate at η (s⁻¹) | slowest rate at η/10 (s⁻¹) |
@@ -64,7 +64,7 @@ At the lattice Lamb–Dicke parameter the relaxation of ⟨n⟩ is not a single 
 
 ## Axial-motion truncation
 
-The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->37<!--/v--> harmonic levels below the lattice depth; a recoil into higher levels counts as loss. The stationary state is computed with 20 levels.
+The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->37<!--/v--> harmonic levels below the lattice depth, and a recoil into higher levels counts as loss. The stationary state is computed with 20 levels.
 
 <!-- begin truncation -->
 | N | ⟨n⟩ after 10 ms | stationary ⟨n⟩ |
@@ -102,7 +102,7 @@ The solver itself is tested in [`core/test_lindblad.py`](../../core/test_lindbla
 
 ```bash
 cd 01_three_level
-python run.py      # results/*.json for the three initial temperatures; below 0.6 GB per process
+python run.py      # results/*.json for the three initial temperatures, below 0.6 GB per process
 python plots.py    # images/ and the generated tables and numbers of README.md and of the pages in details/
 python checks.py   # one line PASS or FAIL per check
 ```

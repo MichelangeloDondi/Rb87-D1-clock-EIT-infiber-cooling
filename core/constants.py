@@ -67,13 +67,14 @@ KHZ_PER_UK = KB * 1e-6 / H / 1e3        # one microkelvin over h, in kHz (20.836
 # and as the model uses it, and source; the values are those above, and core/test_docs.py checks the table against them
 ATOMIC_DATA = [
     ("mass of ⁸⁷Rb", "86.909 180 520(15) u", "[Steck], Table 2"),
-    ("nuclear spin I; nuclear g-factor g_I", "3/2; −0.000 995 141 4(10)", "[Steck], Tables 2 and 6"),
-    ("D1 line, 5S₁/₂ → 5P₁/₂: frequency of the hyperfine centers of gravity", D1_F_TEXT, "[Steck], Table 4; [Barwood]"),
+    ("nuclear spin I", "3/2", "[Steck], Table 2"),
+    ("nuclear g-factor g_I", "−0.000 995 141 4(10)", "[Steck], Table 6"),
+    ("D1 line, 5S₁/₂ → 5P₁/₂: frequency of the hyperfine centers of gravity", D1_F_TEXT, "[Steck], Table 4, and [Barwood]"),
     ("D1 line: vacuum wavelength", D1_WAVELENGTH_TEXT, "[Steck], Table 4"),
     ("natural linewidth Γ/2π of 5P₁/₂", "5.7500(56) MHz", "[Steck], Table 4"),
     ("reduced dipole matrix element ⟨J = 1/2‖er‖J′ = 1/2⟩", "2.5377(12) × 10⁻²⁹ C m, used as 2.537 × 10⁻²⁹ C m", "[Steck], Table 7"),
-    ("ground hyperfine splitting, 2A(5S₁/₂)", GROUND_HFS_TEXT, "[Steck], Table 5; [Bize]"),
-    ("hyperfine constant A(5P₁/₂)", "408.330(56) MHz; 407.25(63) MHz in [Steck], Table 5; 406.147(15) MHz in [Banerjee]", "[Maric]"),
+    ("ground hyperfine splitting, 2A(5S₁/₂)", GROUND_HFS_TEXT, "[Steck], Table 5, and [Bize]"),
+    ("hyperfine constant A(5P₁/₂)", "408.330(56) MHz, against 407.25(63) MHz in [Steck], Table 5, and 406.147(15) MHz in [Banerjee]", "[Maric]"),
     ("electronic g-factors g_J(5S₁/₂) and g_J(5P₁/₂)", "2.002 331 070(26) and 0.666", "[Steck], Table 6"),
     ("D2 line, for the light shifts of the lattice: frequency, Γ/2π, reduced dipole", "384.230 484 468 THz, 6.0666 MHz, 3.584 × 10⁻²⁹ C m",
      "[Steck]"),

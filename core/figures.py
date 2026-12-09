@@ -264,7 +264,7 @@ def fano_figure(f, images, sources, name, second=None):
         handles.append(Line2D([], [], lw=PART_LW, **st))
         labels.append("resonance %d: %s dressed state, mostly %s" % (k + 1, "narrow" if k == len(lam) - 1 else "broad", nm))
     handles += [Line2D([], [], lw=SUM_LW, **FANO_SUM), Line2D([], [], color=style.LIGHT, lw=0.9, ls=(0, (1.0, 1.5)))]
-    labels += ["sum of the resonances, the Fano profile; (e) its spectrum", "probe transition alone"]
+    labels += ["sum of the resonances, the Fano profile, and in (e) its spectrum", "probe transition alone"]
     if second is not None:
         handles.append(Line2D([], [], lw=SUM_LW, marker="s", ms=3.0, **SECOND))
         labels.append("(e) spectrum of the second Λ system, in units of its own S₀")
@@ -314,7 +314,7 @@ def interference_figure(f, second, weights, images, sources, name, paths=False):
             ax_ph[k].plot(nu / kHz, _phase(A), color=color, ls=ls, lw=PART_LW)
         ax_mod[k].plot(nu / kHz, np.maximum(2 * np.abs(total) / S0, 1e-30), color=color, lw=SUM_LW)
         ax_ph[k].plot(nu / kHz, _phase(total), color=color, lw=SUM_LW)
-        ax_mod[k].set_title("%s %s – %s – %s" % (title, g.ground[0], ", ".join(g.names[:-1]), g.ground[1]), fontsize=7.5, color=color)
+        ax_mod[k].set_title("%s %s–%s–%s" % (title, g.ground[0], ", ".join(g.names[:-1]), g.ground[1]), fontsize=7.5, color=color)
         ax_mod[k].set(yscale="log", ylim=(1e-5, 5.0), ylabel="modulus 2|A|/S₀")
         ax_mod[k].yaxis.set_major_locator(LogLocator(numticks=7))
         ax_mod[k].yaxis.set_minor_formatter(NullFormatter())
@@ -453,7 +453,7 @@ def field_figure(field, clock_field_G, images, sources, name):
     style.panel(ax4, noise)
     handles = [Line2D([], [], color=ME, lw=1.0), Line2D([], [], **star), Line2D([], [], color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5)))]
     labels = ["tones re-tuned at each field" if fixed else "⟨n⟩ at the optimum settings", "optimum",
-              "(a) clock field, +%.3f G; (c, d) unperturbed" % clock_field_G if tilt else "(a) clock field, +%.3f G; (c) without noise" % clock_field_G]
+              "(a) clock field, +%.3f G, and (c, d) unperturbed" % clock_field_G if tilt else "(a) clock field, +%.3f G, and (c) without noise" % clock_field_G]
     if tilt:
         handles += [Line2D([], [], color=ME, lw=1.0, marker="o", ms=2.5), Line2D([], [], color=ME, lw=1.0, marker="s", ms=2.5, mfc="white")]
         labels += ["(d) axial noise", "(d) isotropic noise"]
@@ -1101,7 +1101,7 @@ def concept_figure(root):
     ax.text(0.4, 2.6, "hollow-core fiber", fontsize=style.TEXT_MIN_PT, va="center")
     ax.text(5.0, 0.95, "control, +z, σ⁻", fontsize=style.TEXT_MIN_PT, color=style.COLOR["control"], ha="center", va="bottom")
     ax.text(5.0, -0.95, "probe, −z, σ⁺", fontsize=style.TEXT_MIN_PT, color=style.COLOR["probe"], ha="center", va="top")
-    ax.text(5.0, -2.75, "1064 nm lattice; ⁸⁷Rb atom in one site", fontsize=style.TEXT_MIN_PT, ha="center", va="center")
+    ax.text(5.0, -2.75, "1064 nm lattice, ⁸⁷Rb atom in one site", fontsize=style.TEXT_MIN_PT, ha="center", va="center")
     style.panel(ax, "a", x=0.02, y=0.98)
     ax2 = fig.add_axes([0.45, 0.2, 0.24, 0.62])
     w = 2.3 * f.sideband

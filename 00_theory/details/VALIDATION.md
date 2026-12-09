@@ -127,7 +127,7 @@ The identity is exact for a vanishing probe. The probe contributes to the dressi
 
 ```bash
 cd 00_theory
-python run.py      # results/theory.json; a few seconds on one core
+python run.py      # results/theory.json, a few seconds on one core
 python plots.py    # images/ and the generated tables and numbers of README.md and of the pages in details/
 python checks.py   # one line PASS or FAIL per check
 ```

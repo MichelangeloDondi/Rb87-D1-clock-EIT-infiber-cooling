@@ -148,8 +148,8 @@ def start_row(opt, split=False):
 
 
 # the probe ratio and Omega^2 / [4 omega_z (Delta + omega_z)] (core.threelevel.Settings.placement), in the wording of each form of the page
-RATIO_ROW = "probe ratio Ω_p/Ω_c; light-shift ratio (Ω_c² + Ω_p²)/[4ω_z(Δ + ω_z)], 1 on the cooling condition of the three-level atom"
-RATIO_ROW_SPLIT = ("probe ratio Ω_p/Ω_c; Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow "
+RATIO_ROW = "light-shift ratio (Ω_c² + Ω_p²)/[4ω_z(Δ + ω_z)], 1 on the cooling condition of the three-level atom"
+RATIO_ROW_SPLIT = ("Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow "
                    "dressed state of the three-level atom equals ω_z")
 
 
@@ -172,7 +172,8 @@ def optimum_table(opt, held=(), split=False):
              "| control: Ω_c/2π | %.2f MHz |" % s["Omega_c_MHz"],
              "| probe: Ω_p/2π, power | %.3f MHz, %.2f nW |" % (s["Omega_p_MHz"], 1e3 * s["P_probe_uW"]) if "P_probe_uW" in s else
              "| probe: Ω_p/2π | %.3f MHz |" % s["Omega_p_MHz"],
-             "| %s | %.4f; %.4f |" % (RATIO_ROW_SPLIT if split else RATIO_ROW, s["ratio"], s["placement"])]
+             "| probe ratio Ω_p/Ω_c | %.4f |" % s["ratio"],
+             "| %s | %.4f |" % (RATIO_ROW_SPLIT if split else RATIO_ROW, s["placement"])]
     if "rep1_rabi_MHz" in s:
         rows += ["| F = 1 repumper: detuning from \\|1,+1⟩ → \\|1′,0⟩, Ω/2π, power | %s MHz, %.3f MHz, %.2f nW |"
                  % (signed(s["rep1_MHz"], 2), s["rep1_rabi_MHz"], 1e3 * s["P_rep1_uW"]),
@@ -232,8 +233,9 @@ def starts_table(optima):
         rows.append("| F = 2 repumper: detuning, Ω/2π (MHz) | %s |" % col(lambda o: "%s, %.3f" % (signed(o["settings"]["rep2_MHz"], 1),
                                                                                                 o["settings"]["rep2_rabi_MHz"])))
     if "aom_MHz" in optima[order[0]]["settings"]:
-        rows.append("| f_A, drive \\|f_A\\|/2 (MHz); R | %s |" % col(lambda o: "%s, %.0f; %.2f" % (signed(o["settings"]["aom_MHz"], 0),
-                                                                                         abs(o["settings"]["aom_MHz"]) / 2, o["settings"]["R"])))
+        rows.append("| f_A, drive \\|f_A\\|/2 (MHz) | %s |" % col(lambda o: "%s, %.0f" % (signed(o["settings"]["aom_MHz"], 0),
+                                                                                    abs(o["settings"]["aom_MHz"]) / 2)))
+        rows.append("| back-reflection R | %s |" % col(lambda o: "%.2f" % o["settings"]["R"]))
     rows.append("| ⟨n⟩ after 10 ms | %s |" % col(lambda o: nval(o["n_10ms"])))
     rows.append("| stationary ⟨n⟩ | %s |" % col(lambda o: nval(o["n_ss"])))
     rows.append("| fraction lost in 10 ms | %s |" % col(lambda o: lost_fraction(o["lost_10ms"])))
@@ -270,8 +272,9 @@ def summary_table(opt, prev, previous_n10, chapter, extra=()):
             return field_text(B) if "B_G" in q["settings"] else "%s G, held at the clock field" % signed(B, 3) if B else "none"
         rows.append("| axial magnetic field B | %s | %s |" % (field(prev), field(opt)))
     modulators = [("electro-optic modulator: frequency f_EOM, index β", lambda s: "%.0f MHz, %.3f" % (s["eom_MHz"], s["beta"])),
-                  ("frequency shift f_A of the acousto-optic modulator, its drive frequency \\|f_A\\|/2; back-reflection R",
-                   lambda s: "%s MHz, %.0f MHz; %.2f" % (signed(s["aom_MHz"], 0), abs(s["aom_MHz"]) / 2, s["R"])),
+                  ("frequency shift f_A of the acousto-optic modulator, its drive frequency \\|f_A\\|/2",
+                   lambda s: "%s MHz, %.0f MHz" % (signed(s["aom_MHz"], 0), abs(s["aom_MHz"]) / 2)),
+                  ("back-reflection R", lambda s: "%.2f" % s["R"]),
                   ("forward power at the atoms", lambda s: "%.3f µW" % s["P_forward_uW"])]
     if "aom_MHz" in a and "aom_MHz" in b:
         rows += ["| %s | %s |" % (label, both(f)) for label, f in modulators]
@@ -408,17 +411,22 @@ def annotation_caption(directory, pages, image, clauses, blocks=None, name="anno
     """the caption sentence of a figure with annotations of what the chapter adds (core.level_scheme, rule 21; core.style.annotate):
     "Red marks what this chapter adds: CLAUSES.", one short clause per annotation, the model it refines being named by the legend entry of
     the figure (core.style.ANNOTATION_ENTRY). In the pages of directory named in pages, a caption of
-    images/IMAGE.png written in the page itself (the paragraph that follows the figure and opens with *Figure) is given the value marker NAME
+    images/IMAGE.png written in the page itself (the paragraph that follows the figure and opens with *__Fig.) is given the value marker NAME
     at its end when it has none, which the chapter's content then sets to the returned sentence; in a generated block of blocks that shows
     the figure, drawn anew at every sync, the sentence is written at the end of the caption"""
-    sep = "; " if any("," in c for c in clauses) else ", "            # clauses with commas of their own are set off by semicolons
-    listed = clauses[0] if len(clauses) == 1 else "%s%sand %s" % (sep.join(clauses[:-1]), sep if sep == "; " else " ", clauses[-1])
+    if len(clauses) == 1:
+        listed = clauses[0]
+    elif any("," in c for c in clauses):           # clauses with commas of their own are numbered (i), (ii), ...
+        marked = ["(%s) %s" % ("i ii iii iv v vi vii viii".split()[k], c) for k, c in enumerate(clauses)]
+        listed = "%s and %s" % (", ".join(marked[:-1]), marked[-1])
+    else:
+        listed = "%s and %s" % (", ".join(clauses[:-1]), clauses[-1])
     sentence = "Red marks what this chapter adds: %s." % listed
 
     def end(text):
         """the index of the asterisk that closes the caption right below the figure in text, or -1"""
         i = text.find("images/%s.png)" % image)
-        j = text.find("\n\n*Figure", i) if i >= 0 else -1
+        j = text.find("\n\n*__Fig.", i) if i >= 0 else -1
         j = j if j >= 0 and j == text.find("\n", i) else -1                  # the caption follows the line of the figure
         k = text.find("\n", j + 2) if j >= 0 else -1
         k = len(text) if j >= 0 and k < 0 else k
@@ -446,7 +454,8 @@ def sync_all(directory, content):
         sync(os.path.join(directory, name), blocks, values)
     from . import figures
     root = os.path.dirname(os.path.abspath(directory))
-    sync(os.path.join(root, "README.md"), *headline_content(root))
+    for page, (blocks, values) in root_content(root).items():        # the README and the pages of docs/ that it links to
+        sync(os.path.join(root, page), blocks, values)
     sync(os.path.join(root, "DESIGN.md"), *design_content(root))
     if os.path.exists(os.path.join(root, INDEX)):          # the index of the repository, after the pages it lists
         sync(os.path.join(root, INDEX), *index_content(root))
@@ -511,6 +520,85 @@ def _with_kept(left):
     return dict(left, kept=left.get("kept", (1 - left["unbound"]) * (1 - left["beyond"])))
 
 
+# what each chapter adds to the model, for the table of the chapters in the README of the repository (chapters_block), by folder
+CHAPTER_ADDS = {
+    "00_theory": "closed forms of EIT cooling",
+    "01_three_level": "three-level atom, master equation",
+    "02_lattice_motion": "bound states of the lattice site",
+    "03_d1_manifold": "sixteen D1 sublevels",
+    "04_eom_aom": "one laser and two modulators",
+    "05_stark_zeeman": "Zeeman and Stark shifts",
+    "06_second_dark_state": "second dark resonance, field as a setting",
+    "07_f1_interference": "coherent paths through F′ = 1",
+    "08_cloud": "thermal cloud, frozen",
+    "09_radial_motion": "radial orbits",
+    "10_trajectories": "quantum trajectories with photon recoil",
+}
+# the chapters that follow, in their order, each with the refinement it adds; the README lists them as planned
+PLANNED = (
+    ("Transverse stretched Λ system", "field across the fiber, stretched states, acousto-optic tones only"),
+    ("Flat profile of one 795 nm beam", "forward or backward cooling beam flat"),
+    ("Fiber with a 10 µm mode", "smaller mode at 500 mW per lattice beam"),
+    ("Flat profiles of both 795 nm beams", "both cooling beams flat"),
+    ("Flat lattice", "1064 nm lattice flat as well"),
+    ("Degenerate Raman sideband cooling", "Raman transitions between Zeeman sublevels"),
+    ("Anti-trapped excited state", "excited sublevels in their repulsive potential"),
+    ("Optical pumping with the cooling", "preparation of \\|1,−1⟩ optimized with the cooling"),
+    ("Elliptical polarization", "opposite circular polarization in each beam"),
+    ("Interference of the decay channels", "decays of \\|2′⟩ and \\|1′⟩ into one sublevel"),
+    ("Radial cooling with LP11 and LP21", "higher-order modes of the fiber"),
+)
+
+
+def chapters_block(root):
+    """the table of the chapters in the README of the repository: each chapter with what it adds, <n> after 10 ms at its own optimum
+    from the default initial temperature, the population of the axial ground level there, and its status; then the planned chapters"""
+    from . import optimize as O
+    rows = ["| chapter | what it adds | ⟨n⟩ after 10 ms | P₀ | status |", "|---|---|---|---|---|"]
+    for chapter in _chapter_folders(root):
+        with open(os.path.join(root, chapter, "README.md"), encoding="utf-8") as f:
+            title = f.readline().lstrip("# ").strip()
+        results = os.path.join(root, chapter, "results")
+        n10 = P0 = ""
+        status = "theory"
+        if os.path.exists(os.path.join(results, "optimum.json")):
+            o = O.load(results, "optimum.json")
+            n10 = pm(o["n_10ms"], o["n_10ms_sem"]) if "n_10ms_sem" in o else nval(o["n_10ms"])
+            P0 = "%.4f" % (o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0])
+            status = "optimized"
+        rows.append("| [%s](%s/README.md) | %s | %s | %s | %s |" % (title, chapter, CHAPTER_ADDS[chapter], n10, P0, status))
+    rows += ["| %s | %s | | | planned |" % (title, adds) for title, adds in PLANNED]
+    return "\n".join(rows)
+
+
+# the pages of the repository that hold the generated parts of the README content (headline_content), each holding those it marks
+ROOT_PAGES = ("README.md", "docs/CHAPTERS.md", "docs/APPARATUS.md", "docs/APPROXIMATIONS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md")
+
+
+def root_content(root):
+    """the generated parts of headline_content split over ROOT_PAGES: each page gets the blocks and values it marks. Every block and value
+    must be on one of them at least, which root_missing checks"""
+    blocks, values = headline_content(root)
+    out = {}
+    for page in ROOT_PAGES:
+        with open(os.path.join(root, page), encoding="utf-8") as f:
+            text = f.read()
+        marked = {m.group(2) for m in BLOCK.finditer(text)} | {m.group(2) for m in VALUE.finditer(text)}
+        out[page] = ({k: v for k, v in blocks.items() if k in marked}, {k: v for k, v in values.items() if k in marked})
+    return out
+
+
+def root_missing(root):
+    """the generated blocks and values of headline_content that no page of ROOT_PAGES marks"""
+    blocks, values = headline_content(root)
+    marked = set()
+    for page in ROOT_PAGES:
+        with open(os.path.join(root, page), encoding="utf-8") as f:
+            text = f.read()
+        marked |= {m.group(2) for m in BLOCK.finditer(text)} | {m.group(2) for m in VALUE.finditer(text)}
+    return sorted((set(blocks) | set(values)) - marked)
+
+
 def headline_content(root):
     """the table of the README of the repository that follows the optimum through the chapters: for every chapter with an optimum, <n>
     after 10 ms at the optimum of the previous chapter evaluated in its own model, and at its own optimum, with the population of the axial
@@ -538,7 +626,7 @@ def headline_content(root):
         P0 = o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0]
         rows.append("| [%s. %s](%s/README.md) | %s | %s | %.4f | %.1f | %.4f |" % (number, title, chapter, before, n10, P0,
                                                                               o["settings"]["Delta_MHz"], o["settings"]["ratio"]))
-    blocks = {"headline": "\n".join(rows)}
+    blocks = {"headline": "\n".join(rows), "chapters": chapters_block(root)}
     from . import figures
     latest = figures.latest_chapter(root, on_axis=True)
     values, blocks["approximations"] = _setup_content(root)
@@ -618,7 +706,7 @@ def atomic_data_block():
     rows += ["| %s | %s | %s |" % (q, v, src) for q, v, src in k.ATOMIC_DATA]
     cited = [key for key in k.ATOMIC_SOURCES if any("[%s]" % key in v + src for _, v, src in k.ATOMIC_DATA)]
     note = ("*Table A3.1. The atomic data of the study, with the value each source gives and, where it differs, the value the model "
-            "uses ([`core/constants.py`](../../core/constants.py)). Sources: %s.*" % "; ".join("[%s] %s" % (key, k.ATOMIC_SOURCES[key]) for key in cited))
+            "uses ([`core/constants.py`](../../core/constants.py)). Sources: %s.*" % ". ".join("[%s] %s" % (key, k.ATOMIC_SOURCES[key]) for key in cited))
     return "\n".join(rows) + "\n\n" + note
 
 
@@ -768,16 +856,16 @@ def _setup_content(root):
     lost_text = lost_fraction
     rows = ["| approximation | where it holds | " + " | ".join("%s, %g/%g µK" % (st, T[0], T[1]) for st, T in starts) + " |",
             "|---|---|---|---|---|",
-            "| harmonic axial motion, %d levels below the depth | chapter 1; the %d bound states of the site from chapter 2 | %s |"
+            "| harmonic axial motion, %d levels below the depth | chapter 1, replaced by the %d bound states of the site from chapter 2 on | %s |"
             % (trap.bound_levels(), site.bound, col(lambda st, T: "⟨n⟩ = %.3f, in the site %.3f" % (trap.thermal_occupation(T[1]), lattice_n(T[1])))),
-            "| Lamb–Dicke expansion, (2η)²(2⟨n⟩ + 1) ≪ 1, at the thermal ⟨n⟩ of the lattice site | the closed forms of chapter 0; the master equation from chapter 1 does not expand | %s |"
+            "| Lamb–Dicke expansion, (2η)²(2⟨n⟩ + 1) ≪ 1, at the thermal ⟨n⟩ of the lattice site | the closed forms of chapter 0, while the master equation from chapter 1 on does not expand | %s |"
             % col(lambda st, T: "%.2f" % ((2 * eta) ** 2 * (2 * lattice_n(T[1]) + 1))),
             "| only the bound levels: the start restricted to them, an atom recoiled above them lost | every chapter | %s |"
-            % col(lambda st, T: "highest bound level populated at %s of the lowest; lost in 10 ms: %s" % (sci(np.exp(-top / (k.KHZ_PER_UK * T[1])), 0),
+            % col(lambda st, T: "highest bound level populated at %s of the lowest. Lost in 10 ms: %s" % (sci(np.exp(-top / (k.KHZ_PER_UK * T[1])), 0),
                                                                                        lost_text(lost[st]))),
-            "| atoms on the fiber axis, at the bottom of a site | chapters 1 to 7; distributed from chapter 8 | %s |"
+            "| atoms on the fiber axis, at the bottom of a site | chapters 1 to 7, while chapters 8 to 10 distribute the atoms across the core | %s |"
             % col(lambda st, T: "radial rms size %.1f µm" % trap.radial_spread(T[0])),
-            "| radial motion not cooled | every chapter; radial cooling with the LP11 and LP21 modes is studied separately | %s |"
+            "| radial motion not cooled | every chapter. Radial cooling with the LP11 and LP21 modes is studied separately | %s |"
             % col(lambda st, T: "about %.0f radial quanta" % radial_occupation(T[0], wr))]
     return values, "\n".join(rows) + "\n\n*Table. The approximations of the model and their weight for each initial temperature. The losses are those of the optimum of chapter %d.*" % int(last[:2])
 
@@ -976,17 +1064,17 @@ def fano_block(f, chapter, number, image, second=None, split=False, second_line=
     else:
         second_caption = ("" if second is None else " In (e) the spectrum of the second Λ system is drawn in units of its own S₀." if split
                           else " The dash-dotted line is the spectrum of the second Λ system.")
-    caption = ("*Figure %d.%d. The Fano profile of the dark state at the optimum, built from its resonances. The probe, at the offset ν from "
-               "its frequency at the optimum, excites the atom through each dressed state with the amplitude A_j(ν) = r_j/(ν − λ_j) (Eq. 2 "
-               "of [`core/spectrum.py`](../core/spectrum.py)); the amplitudes add to A(ν), and the excitation rate is S(ν) = −2 Im A(ν). "
-               "(a) Modulus of the amplitude of each resonance and of their sum over the whole spectrum, in units of S₀/2, with "
-               "S₀ = Ω_p²/Γ the peak rate of the probe transition alone (dotted); the shaded band is the range of (c)–(e). (b) Their phases, "
-               "those of the response −A_j, which turn by π across each resonance. (c, d) The same around the carrier and the motional "
-               "sidebands, on a modulus scale that shows the cancellation at the carrier. (e) The spectrum S(ν)/S₀ there, on a logarithmic "
-               "scale, with its values at the carrier (ν = 0), at the red sideband (ν = +(E₁ − E₀)/ħ, which cools) and at the blue sideband "
-               "(ν = −(E₁ − E₀)/ħ, which heats); the arrow marks the full width at half maximum of the narrow peak.%s*"
+    caption = ("*__Fig. %d.%d. The Fano profile of the dark state at the optimum, built from its resonances.__ The probe, at the offset ν "
+               "from its frequency at the optimum, excites the atom through each dressed state with the amplitude A_j(ν) = r_j/(ν − λ_j) "
+               "(Eq. 2 of [`core/spectrum.py`](../core/spectrum.py)). The amplitudes add to A(ν), and the excitation rate is "
+               "S(ν) = −2 Im A(ν). (a) Modulus of the amplitude of each resonance and of their sum over the whole spectrum, in units of "
+               "S₀/2, with S₀ = Ω_p²/Γ the peak rate of the probe transition alone (dotted). The shaded band is the range of (c) to (e). "
+               "(b) Their phases, those of the response −A_j, which turn by π across each resonance. (c, d) The same around the carrier and "
+               "the motional sidebands, on a modulus scale that shows the cancellation at the carrier. (e) The spectrum S(ν)/S₀ there, on a "
+               "logarithmic scale, with its values at the carrier (ν = 0), at the red sideband (ν = +(E₁ − E₀)/ħ, which cools) and at the "
+               "blue sideband (ν = −(E₁ − E₀)/ħ, which heats). The arrow marks the full width at half maximum of the narrow peak.%s*"
                % (chapter, number, second_caption))
-    text = ("The broad resonance%s (mostly %s) %s the probe transition, shifted by the control; the narrow one (mostly %s) is the F = 2 "
+    text = ("The broad resonance%s (mostly %s) %s the probe transition, shifted by the control. The narrow one (mostly %s) is the F = 2 "
             "sublevel of the Λ system, which the control mixes with the excited state. The probe drives all of them from the same state "
             "and back, so their amplitudes add before the rate is taken, as those of two resonances do in a Fano profile (a, b). Below the "
             "narrow resonance its amplitude and that of the broad one%s have nearly opposite phases (d). Where their moduli are equal they "
@@ -1011,18 +1099,18 @@ def fano_block(f, chapter, number, image, second=None, split=False, second_line=
                     m2["red"], _small(m2["blue"])))
     short = None
     if split:
-        short = ("*Figure %d.%d. The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their "
-                 "sum, and the excitation rate S(ν) %s(e), against the offset ν of the probe frequency from its value at the optimum. "
+        short = ("*__Fig. %d.%d. The Fano profile at the optimum.__ Moduli (a, c) and phases (b, d) of the dressed-state amplitudes and "
+                 "their sum, and the excitation rate S(ν) %s(e), against the offset ν of the probe frequency from its value at the optimum. "
                  "The narrow peak lies %s, where S is %s times its value at the blue sideband.*"
                  % (chapter, number, "" if second is None else "of each Λ system ", _from_red(m["peak_kHz"] - m["sideband_kHz"]),
                     ratio_text(m["asymmetry"])))
         # the values of the spectrum that panel (e) writes are left to the figure: the second paragraph gives the width and the ratio
         text = text.split("\n\n")[0] + "\n\n" + (
-            "The narrow peak lies %s kHz from the red sideband at %s kHz and is γ/2π = %.1f kHz wide (full width at half maximum), %s Γ; "
-            "the red sideband is excited %s times as strongly as the blue one (e)."
+            "The narrow peak lies %s kHz from the red sideband at %s kHz and is γ/2π = %.1f kHz wide (full width at half maximum), %s Γ. "
+            "The red sideband is excited %s times as strongly as the blue one (e)."
             % (signed(m["peak_kHz"] - m["sideband_kHz"], 1), signed(m["sideband_kHz"], 1), m["width_kHz"], _small(m["width_rel"]), ratio_text(m["asymmetry"])))
         if second is not None:
-            text += (" The narrow peak of the second Λ system, through %s, lies %s kHz from the red sideband and is %.1f kHz wide; it excites the "
+            text += (" The narrow peak of the second Λ system, through %s, lies %s kHz from the red sideband and is %.1f kHz wide. It excites the "
                      "red sideband %s times as strongly as the blue one." % (through2, signed(m2["peak_kHz"] - m2["sideband_kHz"], 1),
                                                                                m2["width_kHz"], ratio_text(m2["asymmetry"])))
     return _section("fano", "Fano profile of the dark state at the optimum", image, caption, text, short)
@@ -1047,8 +1135,8 @@ def interference_block(f, second, weights, chapter, number, image, paths=False, 
     states = ("the clock system |1,−1⟩–|2′,0⟩–|2,+1⟩ and the second system |1,0⟩–|2′,+1⟩–|2,+2⟩, the same three sublevels translated "
               "by one unit of m")
     if paths:
-        caption = ("*Figure %d.%d. The two Λ systems of the probe and the control at the optimum, in the representation of Fano and in the colors "
-                   "of the level scheme: the clock system (vermilion) and the second system, translated by one unit of m (reddish purple), each "
+        caption = ("*__Fig. %d.%d. The two Λ systems of the probe and the control at the optimum, in the representation of Fano.__ The colors "
+                   "are those of the level scheme: the clock system (vermilion) and the second system, translated by one unit of m (reddish purple), each "
                    "reaching its excited state through F′ = 2 and through F′ = 1. (a, b) The modulus of the amplitude of the path of each system "
                    "through each excited sublevel, A_k(ν) = b_k[(ν − H)⁻¹b]_k with the Hamiltonian H and the probe couplings b of Eq. (1) of "
                    "[`core/spectrum.py`](../core/spectrum.py), and of their sum A(ν), in units of S₀/2 of the probe transition of the clock "
@@ -1060,17 +1148,17 @@ def interference_block(f, second, weights, chapter, number, image, paths=False, 
         alone = max(h.only(k).cancellation()["depth"] for h in (g1, g2) for k in range(len(h.b) - 1))
         first = ("The probe and the control drive two Λ systems at once, %s, and each reaches its excited state through two paths, through F′ = 2 "
                  "and through F′ = 1. The two paths of one system start and end in the same ground sublevels: their amplitudes add before the "
-                 "rate is taken, and they interfere (a–d). The ratio of the probe to the control coupling is %s and %s on the two paths of the "
+                 "rate is taken, and they interfere (a to d). The ratio of the probe to the control coupling is %s and %s on the two paths of the "
                  "clock system, and %s and %s on those of the second: of opposite signs, so that the superposition of the two ground sublevels "
                  "that is dark on one path is bright on the other. Each path alone, without the decay of the F = 2 sublevel, has an exact dark "
-                 "state, where 2|A|/S₀ falls to %s; with both paths the sum falls at best to %s for the clock system, at ν/2π = %s kHz, "
+                 "state, where 2|A|/S₀ falls to %s. With both paths, the sum falls at best to %s for the clock system, at ν/2π = %s kHz, "
                  "and to %s for the second, at %s kHz."
                  % (states, signed(r1[0], 4), signed(r1[1], 4), signed(r2[0], 4), signed(r2[1], 4), depth_text(alone),
                     _small(g1.cancellation()["depth"]), signed(d1["nu_kHz"], 1), _small(g2.cancellation()["depth"]),
                     signed(d2["nu_kHz"], 1)))
     else:
-        caption = ("*Figure %d.%d. The two Λ systems of the probe and the control at the optimum, in the representation of Fano and in the colors "
-                   "of the level scheme: the clock system (vermilion) and the second system, translated by one unit of m (reddish purple). (a, b) "
+        caption = ("*__Fig. %d.%d. The two Λ systems of the probe and the control at the optimum, in the representation of Fano.__ The colors "
+                   "are those of the level scheme: the clock system (vermilion) and the second system, translated by one unit of m (reddish purple). (a, b) "
                    "The modulus of the amplitude of the broad and the narrow resonance of each system (Eq. 2 of "
                    "[`core/spectrum.py`](../core/spectrum.py)) and of their sum A(ν), in units of S₀/2 of the probe transition of the clock "
                    "system, around the carrier and the motional sidebands, and (c, d) their phases. (e) The spectrum S(ν) = −2 Im A(ν) of each "
@@ -1079,7 +1167,7 @@ def interference_block(f, second, weights, chapter, number, image, paths=False, 
         offset = d2["nu_kHz"] - d1["nu_kHz"]
         first = ("The probe and the control drive two Λ systems at once, %s. Each has a Fano profile of its own: below its narrow resonance the "
                  "broad and the narrow amplitude have nearly opposite phases, and they cancel where their moduli are equal, at the two-photon "
-                 "resonance of the system, ν/2π = %s kHz for the clock system and %s kHz for the second (a–d). The two resonances lie %.0f kHz "
+                 "resonance of the system, ν/2π = %s kHz for the clock system and %s kHz for the second (a to d). The two resonances lie %.0f kHz "
                  "apart: %.0f kHz from the Zeeman shifts at the field of the optimum, B = %s mG, and %.0f kHz from the light shifts of the two "
                  "pairs of ground sublevels by the other tones."
                  % (states, signed(d1["nu_kHz"], 1), signed(d2["nu_kHz"], 1), offset, zeeman_kHz, signed(1e3 * B_G, 0), offset - zeeman_kHz))
@@ -1101,8 +1189,8 @@ def interference_block(f, second, weights, chapter, number, image, paths=False, 
     if split:
         caption = caption.replace("(reddish purple)", "(purple)")        # the name of the color in the level scheme and its caption
         parts = "through F′ = 2, through F′ = 1" if paths else "of the broad and the narrow resonance"
-        short = ("*Figure %d.%d. The clock (vermilion) and the second (purple) Λ system at the optimum: moduli (a, b) and phases (c, d) of the "
-                 "amplitudes %s and of their sum, excitation rates (e), and rates weighted by the populations of the systems (f). %s*"
+        short = ("*__Fig. %d.%d. The two Λ systems at the optimum.__ The clock (vermilion) and the second (purple) Λ system: moduli (a, b) "
+                 "and phases (c, d) of the amplitudes %s and of their sum, excitation rates (e), and rates weighted by the populations of the systems (f). %s*"
                  % (chapter, number, parts, "The path through F′ = 1 leaves neither system an exact dark state." if paths else
                     "Both narrow peaks lie within %.1f kHz of the red sideband." % (max(abs(k1[0] - sb), abs(k2[0] - sb)) / kHz)))
     return _section("interference", "The two Λ systems", image, caption, "%s\n\n%s\n\n%s" % (first, second_par, third), short)
@@ -1156,18 +1244,18 @@ def field_block(field, f, clock_field_G, chapter, number, image, split=False):
                 % (steps["wide"][0], factor(min(far) / n0), factor(max(far) / n0), chapter, number))
         tilted = ("a transverse field of 10 mG raises ⟨n⟩ after 10 ms by %s percent, and one of 50 mG by a factor of %s"
                   % (_percent(100 * (transverse[10.0] / n0 - 1)), factor(transverse[50.0] / n0)) if tilt else None)
-    caption = ("*Figure %d.%d. ⟨n⟩ after 10 ms from the default initial temperature at the settings of the optimum, against the magnetic "
-               "field. (a) Along the fiber axis, over ±%g G in steps of %g G (dots), with the scans around the optimum merged; the dotted "
-               "line marks the clock field of chapter 5, +%.3f G, where the clock transition is stationary in the field (it is not at the opposite sign), and the star the optimum. (b) Along the axis within ±%g mG of the "
+    caption = ("*__Fig. %d.%d. Cooling against the magnetic field.__ ⟨n⟩ after 10 ms from the default initial temperature at the settings "
+               "of the optimum. (a) Along the fiber axis, over ±%g G in steps of %g G (dots), with the scans around the optimum merged. The "
+               "dotted line marks the clock field of chapter 5, +%.3f G, where the clock transition is stationary in the field (it is not at the opposite sign), and the star the optimum. (b) Along the axis within ±%g mG of the "
                "optimum, in steps of %g mG. %s*"
                % (chapter, number, steps["wide"][0], steps["wide"][1], clock_field_G, 1e3 * steps["finest"][0], 1e3 * steps["finest"][1],
-                  "(c) Against a transverse field at the axial field of the optimum; the dotted line is ⟨n⟩ without it. (d) Averaged over a "
+                  "(c) Against a transverse field at the axial field of the optimum. The dotted line is ⟨n⟩ without it. (d) Averaged over a "
                   "quasi-static Gaussian field noise, along the axis (filled) or isotropic with the same rms in each Cartesian component "
-                  "(open), against the rms; the dotted line is ⟨n⟩ without noise." if tilt else
-                  "(c) Averaged over a quasi-static Gaussian field noise along the axis, against its rms; the dotted line is ⟨n⟩ without "
+                  "(open), against the rms. The dotted line is ⟨n⟩ without noise." if tilt else
+                  "(c) Averaged over a quasi-static Gaussian field noise along the axis, against its rms. The dotted line is ⟨n⟩ without "
                   "noise."))
     text = ("Along the axis, the field moves the two-photon resonance of the second Λ system against that of the clock pair by %.2f MHz/G, "
-            "while the narrow peak of the excitation spectrum is γ/2π = %.1f kHz wide at half maximum, so that the cooling changes on a field scale of about %.0f mG; the scans "
+            "while the narrow peak of the excitation spectrum is γ/2π = %.1f kHz wide at half maximum, so that the cooling changes on a field scale of about %.0f mG. The scans "
             "around the optimum resolve it in steps of %g mG within ±%g mG and of %g mG within ±%g mG. At the settings of the optimum, "
             "%s Around the optimum, B = %s G, it %s, and %s (b).%s\n\n"
             "Field noise slower than the 10 ms of cooling is quasi-static for each atom, and the averages of panel (%s) treat all noise in "
@@ -1175,13 +1263,13 @@ def field_block(field, f, clock_field_G, chapter, number, image, split=False):
             "calibration of the field on the atoms, for instance by maximizing the cooling itself, removes them between runs. Noise at the "
             "line frequency, 50 or 60 Hz, changes the field within one cooling, so that for it the quasi-static average is an "
             "approximation. For scale, an unshielded laboratory typically shows field noise of order 1 to 10 mG at the line frequency, "
-            "and a magnetic shield with active stabilization brings it to the order of 0.1 mG or below; the rms values of the averages, "
+            "and a magnetic shield with active stabilization brings it to the order of 0.1 mG or below. The rms values of the averages, "
             "%s mG, span this range. The table gives ⟨n⟩ after 10 ms averaged over the noise, with its ratio to the value at the exact "
             "field%s."
             % (abs(slope), width, abs(width / slope), 1e3 * steps["finest"][1], 1e3 * steps["finest"][0], 1e3 * steps["fine"][1],
                1e3 * steps["fine"][0], wide, signed(B0, 3), within(1.1), within(2),
                (" A transverse field B_t tilts the quantization axis by arctan(B_t/|B|), so that each beam, σ along the fiber, acquires a π "
-                "component and a component of the opposite σ along the field, which open transitions out of the dark state; %s (c)." % tilted)
+                "component and a component of the opposite σ along the field, which open transitions out of the dark state. In panel (c), %s." % tilted)
                if tilt else "", noise_panel, sigmas,
                ", and the same averages at the other optimum of the search, B = %s G" % signed(field["noise"]["other"]["B_G"], 3)
                if "other" in field["noise"] else ""))
@@ -1210,11 +1298,11 @@ def field_block(field, f, clock_field_G, chapter, number, image, split=False):
                  "recalibrated at each field would. Noise faster than any recalibration leaves the tones at their laboratory frequencies "
                  "instead. With the tones held at their frequencies, powers and polarizations at the optimum (dash-dotted in %s), ⟨n⟩ after "
                  "10 ms differs from its re-tuned value by at most %s percent within ±%g mG%s, and the averages over a noise of up to %g mG "
-                 "rms by at most %s percent, so that the table holds for both protocols up to there; at larger rms, where ⟨n⟩ has grown "
+                 "rms by at most %s percent, so that the table holds for both protocols up to there. At larger rms, where ⟨n⟩ has grown "
                  "several times, they differ by up to %s percent. With the tones held and the field reversed, B = %s G, ⟨n⟩ after 10 ms is "
                  "%s, %s times its value at the optimum: the two-photon resonance of the second Λ system then lies on the other side of that "
                  "of the clock pair ([Design choices](../DESIGN.md#sign-of-the-field))."
-                 % ("b–d" if tilt else "b and c", _percent(held["scan"]), 1e3 * steps["finest"][0],
+                 % ("b to d" if tilt else "b and c", _percent(held["scan"]), 1e3 * steps["finest"][0],
                     " and %s percent against a transverse field of up to %g mG" % (_percent(held["transverse"]), max(manifold.TRANSVERSE_MG))
                     if tilt else "", HELD_NOISE_MG, _percent(held["noise"]), _percent(held["noise_beyond"]),
                     signed(fixed["reversed"]["B_G"], 3), sci(n_rev), factor(n_rev / n0)))
@@ -1227,9 +1315,10 @@ def field_block(field, f, clock_field_G, chapter, number, image, split=False):
         if noise:
             what += (", and by a factor of %.2f under an isotropic noise of %g mG rms" % (noise[0]["isotropic"] / n0, HELD_NOISE_MG) if tilt else
                      ", and by a factor of %.2f under an axial noise of %g mG rms" % (noise[0]["axial"] / n0, HELD_NOISE_MG))
-        short = ("*Figure %d.%d. ⟨n⟩ after 10 ms against the axial field B (a, b) and a transverse field B_t (c), and averaged over a "
-                 "quasi-static field noise, against its rms (d). %s.*" % (chapter, number, what) if tilt else
-                 "*Figure %d.%d. ⟨n⟩ after 10 ms against the axial field B (a, b), and averaged over a quasi-static axial field noise, "
+        short = ("*__Fig. %d.%d. Cooling against the magnetic field.__ ⟨n⟩ after 10 ms against the axial field B (a, b) and a transverse "
+                 "field B_t (c), and averaged over a quasi-static field noise, against its rms (d). %s.*" % (chapter, number, what) if tilt else
+                 "*__Fig. %d.%d. Cooling against the magnetic field.__ ⟨n⟩ after 10 ms against the axial field B (a, b), and averaged over a "
+                 "quasi-static axial field noise, "
                  "against its rms (c). %s.*" % (chapter, number, what))
     return _section("field", "Cooling against the magnetic field", image, caption, text, short)
 
@@ -1292,10 +1381,10 @@ def sites_block(sites, opt, chapter, number, image, previous_n=None, split=False
     P = np.array(sites["distributions"]["default"]["P"])
     r_half = float(np.interp(0.5, np.concatenate([[0.0], np.cumsum(0.5 * (P[1:] + P[:-1]) * np.diff(g))]), g))
     beyond = {start: d["beyond"] for start, d in sites["distributions"].items()}
-    caption = ("*Figure %d.%d. (a) ⟨n⟩ after 10 ms from the default initial temperature for an atom frozen at the distance r from the axis, at "
+    caption = ("*__Fig. %d.%d. Cooling across the fiber core.__ (a) ⟨n⟩ after 10 ms from the default initial temperature for an atom frozen at the distance r from the axis, at "
                "the default optimum%s. (b) The offset ε(r) = δ₊ − ω_z − δ_eff of the narrow resonance from the local red sideband, from "
                "Eq. (0.7) at the local detuning, Rabi frequency, axial frequency and two-photon detuning between the light-shifted clock "
-               "states (`local_resonance` in [`core/cloud.py`](../core/cloud.py)); the band is ±γ₊/2 at the default optimum. (c) The "
+               "states (`local_resonance` in [`core/cloud.py`](../core/cloud.py)). The band is ±γ₊/2 at the default optimum. (c) The "
                "radial distribution of the atoms of the cloud for the three initial temperatures, Eq. (2) of [`core/cloud.py`](../core/cloud.py). The dotted "
                "lines mark the cut of the cloud, where the local depth falls to a tenth of its value on the axis.*"
                % (chapter, number, "" if prev is None else " and at the optimum of chapter %d" % (chapter - 1)))
@@ -1306,9 +1395,9 @@ def sites_block(sites, opt, chapter, number, image, previous_n=None, split=False
             % (rows[0]["Delta_MHz"], rows[-1]["Delta_MHz"]))
     if r_star is not None:
         text += ("At the default optimum the closed form places it ε/2π = %.0f kHz above the red sideband on the axis (the coordinate ε of "
-                 "the search; the Fano profile of Sect. %d.6 gives the peak of the full model), more than the half-width of the narrow "
+                 "the search, while the Fano profile of Sect. %d.6 gives the peak of the full model), more than the half-width of the narrow "
                  "resonance, %.0f kHz, and it reaches the red sideband at r = %.1f µm, where p(r) = %.2f. Near this radius an atom cools best, to "
-                 "⟨n⟩ = %s after 10 ms at r = %.1f µm, against %s on the axis (a); half of the atoms of the default cloud lie within %.1f µm "
+                 "⟨n⟩ = %s after 10 ms at r = %.1f µm, against %s on the axis (a). Half of the atoms of the default cloud lie within %.1f µm "
                  "of the axis (c), so that the optimum gives up the cooling on the axis, where few atoms are, for the cooling where most of "
                  "them are. "
                  % (eps[0], chapter, 0.5 * rows[0]["gamma_plus_kHz"], r_star, float(np.interp(r_star, r, [q["p"] for q in rows])),
@@ -1323,7 +1412,7 @@ def sites_block(sites, opt, chapter, number, image, previous_n=None, split=False
                  % ("stays above the red sideband inside the cut, by at least %.0f kHz" % eps_u.min() if r_u is None else
                     "reaches the red sideband only at r = %.1f µm" % r_u, best["r_um"], sci(at_best)))
     else:
-        text += ("At the default optimum it lies %s the red sideband on the axis and does not cross it inside the cut; ⟨n⟩ after 10 ms is "
+        text += ("At the default optimum it lies %s the red sideband on the axis and does not cross it inside the cut. ⟨n⟩ after 10 ms is "
                  "lowest at r = %.1f µm, %s, against %s on the axis (a). " % (_offset(eps[0]), best["r_um"], nval(best["n_10ms"]), sci(n[0])))
     if prev is not None:
         n_prev = np.array([q["n_10ms"] for q in prev])
@@ -1341,13 +1430,13 @@ def sites_block(sites, opt, chapter, number, image, previous_n=None, split=False
     # sites.json gives for each start the fraction of the thermal distribution in the core that the population leaves out (core.cloud.left_out)
     text += ("The population leaves out a fraction %.2f of the thermal distribution of the default initial temperature in the core, the atoms "
              "above the depth of the trap and the bound atoms whose orbits reach beyond the cut at %.1f µm (%.2f for the colder and %.2f for "
-             "the hotter initial temperature); averaged over the cloud, ⟨n⟩ after 10 ms is %s, %s times its value on the axis."
+             "the hotter initial temperature). Averaged over the cloud, ⟨n⟩ after 10 ms is %s, %s times its value on the axis."
              % (beyond["default"], sites["r_cut_um"], beyond["colder"], beyond["hotter"], nval(opt["n_10ms"]), factor(opt["n_10ms"] / n[0])))
     if split:
         # a split page has no numbered sections: the Fano profile is named by its figure; the short caption states where an atom cools
         # best, and where the closed form brings the narrow resonance onto the red sideband
         text = text.replace("the Fano profile of Sect. %d.6" % chapter, "the Fano profile of Fig. %d.5" % chapter)
-        short = ("*Figure %d.%d. ⟨n⟩ after 10 ms of an atom frozen at the distance r from the axis (a), the offset of its narrow resonance "
+        short = ("*__Fig. %d.%d. Cooling across the fiber core.__ ⟨n⟩ after 10 ms of an atom frozen at the distance r from the axis (a), the offset of its narrow resonance "
                  "from the local red sideband (b), and the radial distribution of the atoms for the three initial temperatures (c). An atom "
                  "cools best at r = %.1f µm%s.*" % (chapter, number, best["r_um"], "" if r_star is None else
                                                     ", and the narrow resonance reaches the red sideband at r = %.1f µm" % r_star))
@@ -1362,7 +1451,7 @@ def orbits_block(orbits, opt, chapter, number, image, start="default", split=Fal
     local = d["local"]
     best = min(local, key=lambda q: q["n_s"])
     e = d["examples"][-1]
-    caption = ("*Figure %d.%d. The radial motion at the optimum. (a) The stationary ⟨n⟩ n_s of an atom at rest at the distance r from the "
+    caption = ("*__Fig. %d.%d. The radial motion at the optimum.__ (a) The stationary ⟨n⟩ n_s of an atom at rest at the distance r from the "
                "axis, and its ⟨n⟩ after 10 ms from the start, up to the cut of the cloud. (b) ⟨n⟩ of the cloud against time, for the moving "
                "atoms and for the same atoms at rest at their starting positions. (c) ⟨n⟩ of one atom against time on an orbit that reaches "
                "%.1f µm from the axis and passes %.1f µm from it, with n_s of the site where the atom is. (d) ⟨n⟩ after 10 ms of the atoms "
@@ -1383,7 +1472,7 @@ def orbits_block(orbits, opt, chapter, number, image, start="default", split=Fal
     if split:
         # the initial temperature named as the split form of the page names it; the short caption states what the motion gains
         caption = caption.replace("after 10 ms from the start,", "after 10 ms from the %s initial temperature," % start)
-        short = ("*Figure %d.%d. The stationary ⟨n⟩ of an atom at rest against its distance from the axis (a), and ⟨n⟩ of the cloud against "
+        short = ("*__Fig. %d.%d. The radial motion at the optimum.__ The stationary ⟨n⟩ of an atom at rest against its distance from the axis (a), and ⟨n⟩ of the cloud against "
                  "time (b), of one atom along its orbit (c) and of the atoms of each orbit after 10 ms (d), moving and at rest. Moving through "
                  "the region of best cooling, the atoms end %s times below the same atoms at rest.*"
                  % (chapter, number, factor(d["frozen_10ms"] / d["n_10ms"])))
@@ -1450,7 +1539,7 @@ def trajectories_content(problem, results, previous, chapter, split=False):
     here = lambda p: bool(np.isclose(p["Delta_MHz"], s["Delta_MHz"]) and np.isclose(p["ratio"], s["ratio"]))
     where = lambda p: "Δ/2π = %.1f MHz and Ω_p/Ω_c = %.4f" % (p["Delta_MHz"], p["ratio"])
     readme["map_lowest"] = (", where both are lowest" if here(lowest["n_10ms"]) and here(lowest["n_10ms_qs"]) else
-                            "; the trajectories are lowest at %s, the quasi-static description at %s"
+                            ". The trajectories are lowest at %s, the quasi-static description at %s"
                             % (where(lowest["n_10ms"]), where(lowest["n_10ms_qs"])))
     if moved:
         readme["discussion_optimum"] = ("The search moves the optimum away from that of chapter %d (Sect. %d.4), so that the quasi-static "
@@ -1628,7 +1717,7 @@ def check_block(fixed, prev, qs, qs_orbits, chapter, number, image, split=False)
     at = lambda q, t: float(np.interp(np.log(t), np.log(np.array(q["times_us"])[np.array(q["times_us"]) > 0]),
                                       np.array(q["n_t"])[np.array(q["times_us"]) > 0]))
     over_1ms = 100 * (at(qs, 1e3) / at(dict(bare, times_us=prev["times_us"]), 1e3) - 1)
-    caption = ("*Figure %d.%d. The quasi-static description of chapter %d tested. (a) ⟨n⟩ against time of %d trajectories of an atom at rest "
+    caption = ("*__Fig. %d.%d. The quasi-static description of chapter %d tested.__ (a) ⟨n⟩ against time of %d trajectories of an atom at rest "
                "at r = %.1f µm (solid) and at r = %.1f µm (dash-dotted), with their standard errors (bands), and the master equation of chapter 8 "
                "at the same distances from the axis (dotted). (b) ⟨n⟩ of the cloud at the optimum of chapter %d: the quasi-static description of "
                "that chapter (dashed), and %d trajectories without and with the radial recoil (bands). (c) ⟨n⟩ after 10 ms of the atoms of each "
@@ -1640,8 +1729,8 @@ def check_block(fixed, prev, qs, qs_orbits, chapter, number, image, split=False)
             "stay within %.1f standard errors of it (a). At the optimum of chapter %d, the trajectories without the radial recoil follow the "
             "atoms of that chapter with the full state of each atom instead of its ⟨n⟩ alone. They give ⟨n⟩ after 10 ms = %s for the cloud, "
             "where the description of that chapter gives %s, %.0f percent more, while after 1 ms %s (b). The difference "
-            "lies far above the two percent to which the chapters converge their results, and this chapter keeps the explicit trajectories; "
-            "it combines the three ways in which they differ from that description, named below. The radial recoil, which chapter %d "
+            "lies far above the two percent to which the chapters converge their results, and this chapter keeps the explicit trajectories. "
+            "The difference combines the three ways in which they differ from that description, named below. The radial recoil, which chapter %d "
             "neglects, changes ⟨n⟩ after 10 ms by %s, and "
             "its mean over %g to %g ms by %s (b, c)."
             % (pm(a0["mean"][k], a0["sem"][k]), pm(a1["mean"][k], a1["sem"][k]), a1["r_um"], z(a0), z(a1),
@@ -1663,7 +1752,7 @@ def check_block(fixed, prev, qs, qs_orbits, chapter, number, image, split=False)
                     sci(bare["lost_by_10ms"]["spill"], 1) if bare["lost_by_10ms"]["spill"] > 0 else "none",
                     sci(shared["lost_by_10ms"]["spill"], 1) if shared["lost_by_10ms"]["spill"] > 0 else "none", chapter - 1))
     if split:
-        short = ("*Figure %d.%d. Trajectories of atoms at rest against the master equation of chapter 8 (a), and the cloud at the optimum of "
+        short = ("*__Fig. %d.%d. The quasi-static description tested.__ Trajectories of atoms at rest against the master equation of chapter 8 (a), and the cloud at the optimum of "
                  "chapter %d, quasi-static and as trajectories, against time (b) and orbit by orbit (c). After 10 ms the description of "
                  "chapter %d gives %.0f percent more than the trajectories without the radial recoil.*"
                  % (chapter, number, chapter - 1, chapter - 1, 100 * (qs["n_10ms"] / bare["n_10ms"] - 1)))
@@ -1683,14 +1772,14 @@ def trajectory_block(tr, opt, chapter, number, image, split=False):
     early = tr["radial_gain_uK"][int(np.argmin(abs(times - 100.0)))]                 # the change within the first 0.1 ms
     lowest = int(np.argmin(tr["radial_gain_uK"]))
     lost = opt["lost_by_10ms"]
-    caption = ("*Figure %d.%d. The trajectories at the optimum. (a) ⟨n⟩ against time of %d single trajectories of the most populated atom of "
+    caption = ("*__Fig. %d.%d. The trajectories at the optimum.__ (a) ⟨n⟩ against time of %d single trajectories of the most populated atom of "
                "the cloud (gray), and of the cloud, the mean of %d trajectories with its standard error (band). (b) The distribution of the "
                "number of spontaneous photons that an atom scatters in 10 ms, over the cloud. (c) The mean radial energy gained since the start "
                "by the atoms still trapped, with its standard error (band), and the mean sum of the recoil energies E_R(1 − u²) of the "
                "photons they emitted (dashed).*" % (chapter, number, len(tr["samples"]), tr["trajectories"]))
     text = ("A single atom does not relax smoothly: each spontaneous photon moves it between the axial levels, and its ⟨n⟩ jumps and relaxes "
             "again in the dark state (a). Most of the time a trajectory is in the axial ground level, and the mean of the cloud comes from "
-            "the few atoms that a recent photon has heated; the standard deviation of ⟨n⟩ over the trajectories is therefore several times "
+            "the few atoms that a recent photon has heated. The standard deviation of ⟨n⟩ over the trajectories is therefore several times "
             "its mean, and the standard error of the cloud falls only as the inverse square root of their number. An atom scatters %.0f "
             "photons in 10 ms on average, and a fraction %s of the atoms scatters none (b). The mean radial energy of the atoms still "
             "trapped changes by %s in 10 ms (c), %s percent of the radial temperature of %g µK. It falls by %.2f µK within the first 0.1 ms, "
@@ -1708,9 +1797,9 @@ def trajectory_block(tr, opt, chapter, number, image, split=False):
         caption = caption.replace("gained since the start by", "gained since the beginning of the cooling by")
         text = text.replace("fraction %s has been lost:" % _loss(opt["lost_10ms"]),
                             "fraction %s of the atoms of the cloud has been lost:" % _loss(opt["lost_10ms"]))
-        short = ("*Figure %d.%d. ⟨n⟩ against time of single trajectories and of the cloud (a), the number of spontaneous photons that an atom "
+        short = ("*__Fig. %d.%d. The trajectories at the optimum.__ ⟨n⟩ against time of single trajectories and of the cloud (a), the number of spontaneous photons that an atom "
                  "scatters in 10 ms (b), and the radial energy gained by the atoms still trapped (c). An atom scatters %.0f photons in 10 ms on "
-                 "average; the radial energy of the trapped atoms changes by %s.*"
+                 "average, and the radial energy of the trapped atoms changes by %s.*"
                  % (chapter, number, tr["photons"], quantity(gain, gain_sem, "µK")))
         return _section("trajectories", "The trajectories at the optimum", image, caption, text, short)
     return "![The trajectories at the optimum](images/%s.png)\n\n%s\n\n%s" % (image, caption, text)
@@ -1758,12 +1847,12 @@ def transitions_block(problem, s, chapter, internal=None, unshifted=False):
         lines += [row(t, label, tr, dip, rabi, D, sat) for t, label, tr, dip, rabi, D, _, _, sat in beyond] + ["", "</details>"]
     stark = sorted({round(r[6], 1) for r in rows})
     zeeman = [min(r[7] for r in rows), max(r[7] for r in rows)]
-    notes = ["The arrow names the letter of Fig. %d.1 and the excited hyperfine level F′ that it reaches; — marks the %d transitions beyond the "
-             "drawn range. D is the detuning of the tone from the transition in the field and the trap light, which shift it by %s MHz "
+    notes = ["The arrow names the letter of Fig. %d.1 and the excited hyperfine level F′ that it reaches. A dash (—) marks the %d transitions "
+             "beyond the drawn range. D is the detuning of the tone from the transition in the field and the trap light, which shift it by %s MHz "
              "(Stark) and by %s to %s MHz (Zeeman). The dipole factor is the line strength |⟨e|er_q|g⟩|² between the eigenstates for the "
              "polarization of the tone, in units of |⟨J = 1/2‖er‖J′ = 1/2⟩|², and s = 2Ω²/(Γ² + 4D²) is the saturation parameter."
              % (chapter, len(beyond), " and ".join(num(x) for x in stark), num(zeeman[0]), num(zeeman[1])),
-             "The tones: %s." % "; ".join(LS.tone_entry(dr, t) for t in dr.tones)] + LS.pair_notes(dr)
+             "The tones: %s." % _listed(["%s (%s)" % tuple(LS.tone_entry(dr, t).split(": ", 1)) for t in dr.tones])] + LS.pair_notes(dr)
     notes.append("The visual cuts of Fig. %d.1 remove the D1 frequency, %s (%s in vacuum), and the ground hyperfine splitting, %s, the "
                  "literature values with their uncertainties in the last digits [D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 "
                  "(2025), Tables 4 and 5, from G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991) and S. Bize et al., Europhys. Lett. "
@@ -1775,6 +1864,11 @@ def transitions_block(problem, s, chapter, internal=None, unshifted=False):
                                                                                   num(zeeman[1])),
                                     "D is the detuning of the tone from the transition, which this chapter takes without field and trap light.")
     return "\n".join(lines) + "\n\n" + " ".join(notes)
+
+
+def _listed(items):
+    """items as a list in prose, the last two joined by and"""
+    return items[0] if len(items) == 1 else "%s and %s" % (", ".join(items[:-1]), items[-1])
 
 
 def _chapter_folders(root):
@@ -1886,17 +1980,17 @@ def chapter_pages(directory):
     return ["README.md"] + rest
 
 
-CAPTION = re.compile(r"^\*(Figure|Table) (V?\d+\.\d+)\. (.*?)\*?$")
+CAPTION = re.compile(r"^\*(?:__)?(Fig\.|Table) (V?\d+\.\d+)\. (.*?)\*?$")     # a figure's caption opens with its bold title
 QUESTIONS = (            # (question, the generated blocks or headings that answer it, in order of preference, and a page of the repository)
     ("optimum settings", ("optimum",), None),
     ("Rabi frequencies and detunings of every transition", ("transitions", "optimum"), None),
     ("light shifts and scattering rates", ("processes",), None),
     ("Fano profile and the two Λ systems", ("fano_text", "fano"), None),
     ("magnetic field and field noise", ("field_text", "field"), None),
-    ("initial temperatures and initial states", ("starts",), ("README.md#approximations-and-initial-temperatures", "approximations")),
+    ("initial temperatures and initial states", ("starts",), ("docs/APPROXIMATIONS.md", "approximations")),
     ("convergence and numerical checks", ("truncation", "routes"), None),
-    ("reproduction commands", ("#reproduction",), ("README.md#reproduction", "all chapters")),
-    ("apparatus parameters", ("parameters",), ("README.md#apparatus", "apparatus")),
+    ("reproduction commands", ("#reproduction",), ("docs/REPRODUCTION.md", "all chapters")),
+    ("apparatus parameters", ("parameters",), ("docs/APPARATUS.md", "apparatus")),
 )
 
 
@@ -1936,9 +2030,11 @@ def index_content(root):
                     found.setdefault(m.group(1), (p, anchor))
                 c = CAPTION.match(re.sub(r"<!--v:\S+?-->(.*?)<!--/v-->", r"\1", line).strip())      # the values of a caption as text
                 if c:
-                    target = figures if c.group(1) == "Figure" else tables
-                    # the first sentence of the caption, its links reduced to their text: their targets are relative to the page
-                    target.setdefault(c.group(2), (re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", _first_sentence(c.group(3).strip("*"))),
+                    target = figures if c.group(1) == "Fig." else tables
+                    # the title of a figure, or the first sentence of the caption of a table, its links reduced to their text: their
+                    # targets are relative to the page
+                    first = c.group(3).split(".__")[0] + "." if ".__" in c.group(3) else _first_sentence(c.group(3).strip("*"))
+                    target.setdefault(c.group(2), (re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", first),
                                                    "%s/%s%s" % (ch, p, anchor)))
         labels = [details_label(d, p) if p.startswith(DETAILS) else p[:-3].capitalize() for p in pages[1:]]
         chapters.append("- [%s](%s/README.md)%s" % (_title(os.path.join(d, "README.md")), ch, ": " + " · ".join(

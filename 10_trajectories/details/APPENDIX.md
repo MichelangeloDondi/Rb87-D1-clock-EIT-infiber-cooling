@@ -22,21 +22,21 @@ which [`core/trajectories.py`](../../core/trajectories.py) evaluates through the
 p_k = \frac{w_k \lVert (A \otimes M_k)\psi \rVert^2}{\langle\psi|K_b|\psi\rangle},
 ```
 
-and the state becomes (A ⊗ M_k)ψ, normalized, in the target block t. The probabilities sum to one less the probability of a recoil above the kept axial levels, which removes the atom. At a fixed radius the mean over the trajectories of the normalized projector |ψ⟩⟨ψ|/⟨ψ|ψ⟩ obeys the master equation [1, 2], so that the mean of ⟨n⟩ converges to the value of the master equation as the inverse square root of the number of trajectories; Fig. 10.2a tests it for two atoms at rest ([The quasi-static description tested](CHECK.md)).
+and the state becomes (A ⊗ M_k)ψ, normalized, in the target block t. The probabilities sum to one less the probability of a recoil above the kept axial levels, which removes the atom. At a fixed radius the mean over the trajectories of the normalized projector |ψ⟩⟨ψ|/⟨ψ|ψ⟩ obeys the master equation [1, 2], so that the mean of ⟨n⟩ converges to the value of the master equation as the inverse square root of the number of trajectories. Fig. 10.2a tests it for two atoms at rest ([The quasi-static description tested](CHECK.md)).
 
 Each trajectory starts in |1,−1⟩ with an axial level drawn from the thermal distribution of its starting site at the initial axial temperature. The mean over these pure initial states is the thermal density matrix of chapters 8 and 9.
 
 ## B. Radial motion and transverse recoil
 
-The atoms start at the positions and velocities of the orbits and starting phases of chapter 9 and move in the plane of the core under the force F(r) = −V′(r)[1 − ⟨ψ|sin²(k_t z)|ψ⟩] of Eq. (3) of chapter 9, with V(r) = U[1 − p(r)] and the expectation taken in the axial state ψ of the trajectory, its coherences between axial levels included (the Hellmann–Feynman theorem, with the state held fixed over a step), integrated by the velocity Verlet method [3]. A photon replaces the axial state, and the force follows the new state from the next step on; the radial velocity is not adjusted, so that the energy a cooling photon takes from the axial motion is not returned to the radial motion. A photon emitted with the cosine u on the fiber axis carries the transverse momentum ħk√(1 − u²). The emission pattern of every channel is symmetric about the axis, which is the direction of the magnetic field, so that the azimuth φ of the photon is uniform, and the atom recoils by the velocity
+The atoms start at the positions and velocities of the orbits and starting phases of chapter 9 and move in the plane of the core under the force F(r) = −V′(r)[1 − ⟨ψ|sin²(k_t z)|ψ⟩] of Eq. (3) of chapter 9, with V(r) = U[1 − p(r)] and the expectation taken in the axial state ψ of the trajectory, its coherences between axial levels included (the Hellmann–Feynman theorem, with the state held fixed over a step), integrated by the velocity Verlet method [3]. A photon replaces the axial state, and the force follows the new state from the next step on. The radial velocity is not adjusted, so that the energy a cooling photon takes from the axial motion is not returned to the radial motion. A photon emitted with the cosine u on the fiber axis carries the transverse momentum ħk√(1 − u²). The emission pattern of every channel is symmetric about the axis, which is the direction of the magnetic field, so that the azimuth φ of the photon is uniform, and the atom recoils by the velocity
 
 ```math
 \Delta\mathbf{v} = -v_R \sqrt{1 - u^2} (\cos\varphi, \sin\varphi), \qquad v_R = \frac{h}{m\lambda}.
 ```
 
-Its kinetic energy changes by m**v**·Δ**v** + m|Δ**v**|²/2. The first term vanishes on average over φ, and the second is E_R(1 − u²), with E_R = mv_R²/2 = h²/(2mλ²). The emission pattern of a σ photon is 3(1 + u²)/8 and that of a π photon 3(1 − u²)/4, so that the mean transverse recoil is 3E_R/5 and 4E_R/5; the eight Gauss–Legendre nodes of the kernels give both exactly, and [`checks.py`](../checks.py) verifies it. The absorbed photons of the guided beams travel along the axis and add no transverse momentum.
+Its kinetic energy changes by m**v**·Δ**v** + m|Δ**v**|²/2. The first term vanishes on average over φ, and the second is E_R(1 − u²), with E_R = mv_R²/2 = h²/(2mλ²). The emission pattern of a σ photon is 3(1 + u²)/8 and that of a π photon 3(1 − u²)/4, so that the mean transverse recoil is 3E_R/5 and 4E_R/5. The eight Gauss–Legendre nodes of the kernels give both exactly, and [`checks.py`](../checks.py) verifies it. The absorbed photons of the guided beams travel along the axis and add no transverse momentum.
 
-Between photons the radial energy, the kinetic energy plus V(r), changes only by the work of the axial term V′(r)⟨ψ|sin²(k_t z)|ψ⟩ of the force ([Model](MODEL.md)), which the integration accumulates; its error is of the order of (ω_r Δt)², with ω_r the radial frequency and Δt the step. Over every trajectory, the radial energy gained less the sum of E_R(1 − u²) over its photons and less that work therefore averages to zero, which the validation tests ([Validation](VALIDATION.md)).
+Between photons the radial energy, the kinetic energy plus V(r), changes only by the work of the axial term V′(r)⟨ψ|sin²(k_t z)|ψ⟩ of the force ([Model](MODEL.md)), which the integration accumulates. Its error is of the order of (ω_r Δt)², with ω_r the radial frequency and Δt the step. Over every trajectory, the radial energy gained less the sum of E_R(1 − u²) over its photons and less that work therefore averages to zero, which the validation tests ([Validation](VALIDATION.md)).
 
 ## C. Losses
 
@@ -50,7 +50,7 @@ The atoms of the cloud are the orbits and starting phases of chapter 9, with the
 \bar n(t) = \frac{\sum_a w_a f_a \bar n_a}{\sum_a w_a f_a}, \qquad \sigma^2(t) = \frac{\sum_a w_a^2 f_a^2 s_a^2 / k_a}{\left(\sum_a w_a f_a\right)^2},
 ```
 
-with n̄_a, s_a² and k_a the mean, the variance and the number of the trajectories of atom a still trapped at t, and f_a = k_a/N_a. The random numbers of each trajectory come from a seed fixed by the run and the index of the trajectory. A run repeated on one machine gives identical results; on another machine the last digits of the linear algebra can move the times of some jumps, which changes the results within their standard errors.
+with n̄_a, s_a² and k_a the mean, the variance and the number of the trajectories of atom a still trapped at t, and f_a = k_a/N_a. The random numbers of each trajectory come from a seed fixed by the run and the index of the trajectory. A run repeated on one machine gives identical results, whereas on another machine the last digits of the linear algebra can move the times of some jumps, which changes the results within their standard errors.
 
 ## References
 

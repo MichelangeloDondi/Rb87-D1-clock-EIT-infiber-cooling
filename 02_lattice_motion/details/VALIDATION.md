@@ -16,7 +16,7 @@ The tests of [`core/test_motion.py`](../../core/test_motion.py) compare the spec
 
 ## Axial-motion truncation
 
-The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->46<!--/v--> bound levels of the site; a recoil into higher levels counts as loss. The test removes levels and never adds them, since added levels would lie above the top of the site.
+The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->46<!--/v--> bound levels of the site, and a recoil into higher levels counts as loss. The test removes levels and never adds them, since added levels would lie above the top of the site.
 
 <!-- begin truncation -->
 | N | ⟨n⟩ after 10 ms |
@@ -28,7 +28,7 @@ The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->46<!--/v--> bound 
 
 *Table V2.1. ⟨n⟩ after 10 ms against the number of axial levels.*
 
-Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->0.3<!--/v--> percent, and removing eight by <!--v:change_below8-->1.1<!--/v--> percent. The fraction of atoms lost in 10 ms is <!--v:lost-->5.7 × 10⁻⁸<!--/v-->. From the hotter initial temperature, whose thermal distribution reaches the top of the site, removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below_hotter-->2.8<!--/v--> percent; this measures the weight of the highest bound levels, which lie close to the top of the site and tunnel to the neighboring sites, and not a truncation of the basis.
+Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->0.3<!--/v--> percent, and removing eight by <!--v:change_below8-->1.1<!--/v--> percent. The fraction of atoms lost in 10 ms is <!--v:lost-->5.7 × 10⁻⁸<!--/v-->. From the hotter initial temperature, whose thermal distribution reaches the top of the site, removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below_hotter-->2.8<!--/v--> percent. This measures the weight of the highest bound levels, which lie close to the top of the site and tunnel to the neighboring sites, and not a truncation of the basis.
 
 ## Numerical routes
 
@@ -49,7 +49,7 @@ For the curves ⟨n⟩(t) of Figs. 2.3 and 2.4, where one shift-and-invert Krylo
 
 ```bash
 cd 02_lattice_motion
-python run.py      # results/*.json for the three initial temperatures; below 0.2 GB per process; needs the results of chapter 1
+python run.py      # results/*.json for the three initial temperatures, below 0.2 GB per process, needs the results of chapter 1
 python plots.py    # images/ and the generated tables and numbers of README.md and of the pages in details/
 python checks.py   # one line PASS or FAIL per check
 ```
