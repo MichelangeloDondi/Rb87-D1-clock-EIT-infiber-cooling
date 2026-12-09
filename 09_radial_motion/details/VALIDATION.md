@@ -8,7 +8,7 @@
 **Contents:** [Numerical parameters](#numerical-parameters) · [The model](#the-model) · [Reproduction](#reproduction)
 <!-- end contents -->
 
-Each number of the chapter is compared with a refined computation. The table below is generated from [`results/`](../results/) by [`plots.py`](../plots.py), and [`checks.py`](../checks.py) asserts every comparison. Unless stated otherwise, the values refer to the optimum for the default initial temperature, for the whole cloud, where ⟨n⟩ after 10 ms is <!--v:n10-->2.92 × 10⁻²<!--/v-->.
+Each number of the chapter is compared with a refined computation. The table below is generated from [`results/`](../results/) by [`plots.py`](../plots.py), and [`checks.py`](../checks.py) asserts every comparison. Unless stated otherwise, the values refer to the optimum for the default initial temperature, for the whole cloud, where ⟨n⟩ after 10 ms is <!--v:n10-->2.9 × 10⁻²<!--/v-->.
 
 ## Numerical parameters
 

@@ -3,6 +3,10 @@
     python run.py optimum       results/optimum*.json       the optimum for each start, and the curves at it
     python run.py resume        results/optimum*.json       continues a search that ended at its limit of iterations
     python run.py restart       results/optimum.json        the default start searched again with the acousto-optic shift of opposite sign
+    python run.py continue      results/optimum.json        continues a recorded search from another start until it converges
+    python run.py highfield     results/optimum.json        the default start searched again from the optimum at high field of chapter 6
+    python run.py tolerance     results/highfield.json      at the optimum at high field: <n> with the tones held against the axial field
+                                                            and a field across the axis, and with the field reversed
     python run.py map           results/map.json            <n> after 10 ms and stationary over the detuning and the probe ratio
     python run.py validation    results/validation*.json    convergence
     python run.py transfer      results/transfer.json       <n> after 10 ms from each start at the settings of the default optimum
@@ -12,6 +16,8 @@
     python run.py fixed         results/field.json          the same with the four tones held at their frequencies at the optimum
     python run.py sidebands     results/sidebands.json      <n> after 10 ms at the default optimum with the sidebands of the electro-optic
                                                             modulator that the model omits (orders -2, -1 and +2) added as tones
+    python run.py start_states  results/start_states.json  <n>(t) at the default optimum from four internal states: |1,-1> and
+                                                            equal mixtures over F = 1, F = 2 and all eight ground sublevels
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 6 with the excited sublevels |1',0> and |1',+1> added to the two coherent blocks (core.d1.CLOCK_F1_BLOCK and
@@ -19,7 +25,8 @@ SECOND_F1_BLOCK), so that the probe and the control drive each Lambda system thr
 setting as in chapter 6. The paths through F' = 1 are 840 MHz from resonance and move the optimum little, so that the search for the default
 start begins at the optimum of chapter 6 with steps four times smaller, as those for the colder and hotter starts do from the default
 optimum; each search doubles the step of a coordinate along which it moves twice in a row. The default search is repeated from its optimum
-with the acousto-optic shift f_A of the opposite sign, and the better optimum is kept with the other recorded. RUN_WORKERS sets the number of processes (default
+with the acousto-optic shift f_A of the opposite sign, and from the optimum at high field of chapter 6, within +-50 G; the better optimum is
+kept with the others recorded. RUN_WORKERS sets the number of processes (default
 8; each holds less than 0.5 GB); fourteen, the number of evaluations of one iteration, use all the cores of a ten-core processor.
 """
 import os
@@ -37,6 +44,8 @@ from core import d1, manifold as MF, optimize as O, parameters as par, trap     
 PROBLEM = d1.FieldProblem(trap.depth_MHz(), blocks=(d1.CLOCK_F1_BLOCK, d1.SECOND_F1_BLOCK))
 PROBLEM.sidebands = True
 PROBLEM.bounded = (5,)                            # the back-reflection may sit at its engineering bound R = 0.5
+PROBLEM.B_RANGE_G = 50.0                          # the field ranges over +-50 G, as in chapter 6, for the search from its optimum at high field
+PROBLEM.lower[6], PROBLEM.upper[6] = -PROBLEM.B_RANGE_G, PROBLEM.B_RANGE_G
 RESULTS = os.path.join(HERE, "results")
 PREVIOUS = os.path.join(os.path.dirname(HERE), "06_second_dark_state", "results")
 STARTS = list(par.STARTS)
@@ -75,6 +84,13 @@ def run_sidebands():
         n_10ms_all=float(r["n_10ms_all"]), change=float(r["n_10ms_all"] / r["n_10ms"] - 1), raman_ratio=float(r["raman_ratio"])))
 
 
+def high_field():
+    """the optimum at high field of chapter 6, the best of its searches recorded beside its optimum with a field above 10 G, where the search
+    that begins at chapter 6's optimum at high field starts"""
+    o = O.load(PREVIOUS, "optimum.json")
+    return np.array(min((q for q in o["refinement"]["other_searches"] if abs(q["x"][6]) > 10.0), key=lambda q: q["n_10ms"])["x"])
+
+
 def mirrored():
     """the default optimum with the acousto-optic shift of the opposite sign, where the search with f_A > 0 begins"""
     x = np.array(O.load(RESULTS, "optimum.json")["refinement"]["x"])
@@ -85,14 +101,19 @@ def mirrored():
 STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st), st, expand=8.0, small_steps=True),
               restart=lambda st: MF.run_optimum(PROBLEM, RESULTS, None, "default", expand=8.0, restart_from=mirrored()),
               resume=lambda st: MF.run_optimum(PROBLEM, RESULTS, None, st, resume=True, expand=8.0),
+              continue_=lambda st: MF.run_continue(PROBLEM, RESULTS, st),
+              highfield=lambda st: MF.run_optimum(PROBLEM, RESULTS, None, "default", expand=8.0, restart_from=high_field()),
               map=lambda st: MF.run_map(PROBLEM, RESULTS), validation=lambda st: MF.run_validation(PROBLEM, RESULTS, st, extra=()),
               transfer=lambda st: MF.run_transfer(PROBLEM, RESULTS),
               previous=lambda st: MF.run_previous(PROBLEM, RESULTS, first_point("default"), previous=chapter6()),
               field=lambda st: MF.run_field(PROBLEM, RESULTS), fixed=lambda st: MF.run_field_fixed(PROBLEM, RESULTS),
               sidebands=lambda st: run_sidebands())
-ONCE = {"restart", "map", "transfer", "previous", "field", "fixed", "sidebands"}
+STAGES["continue"] = STAGES.pop("continue_")
+STAGES["start_states"] = lambda st: MF.run_start_states(PROBLEM, RESULTS)
+STAGES["tolerance"] = lambda st: MF.run_highfield_tolerance(PROBLEM, RESULTS)
+ONCE = {"start_states", "tolerance", "restart", "continue", "highfield", "map", "transfer", "previous", "field", "fixed", "sidebands"}
 ORDER = ["optimum:default", "resume:default", "optimum:colder", "optimum:hotter", "resume", "map", "validation", "transfer", "previous",
-         "restart", "field", "fixed", "sidebands"]
+         "restart", "highfield", "continue", "field", "fixed", "sidebands", "start_states", "tolerance"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

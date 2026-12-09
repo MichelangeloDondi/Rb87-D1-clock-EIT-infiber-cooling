@@ -39,8 +39,8 @@ def page_content():
     Eg = lambda g: S.Eg[S.g[g]]
     second = (Eg((2, 2)) - Eg((1, 0))) - (Eg((2, 1)) - Eg((1, -1)))      # the two-photon detuning of the second Lambda system
     readme.update(second="%.1f" % abs(second), B0="%.3f" % S.B_G)
-    readme.update(B="%.3f" % PROBLEM.model.S.B_G, U="%.2f" % PROBLEM.model.S.U_MHz, aom=pages.signed(s["aom_MHz"], 1), R="%.2g" % s["R"],
-                  eom="%.1f" % s["eom_MHz"], beta="%.3f" % s["beta"])
+    readme.update(B="%.3f" % PROBLEM.model.S.B_G, U="%.2f" % PROBLEM.model.S.U_MHz, aom=pages.signed(s["aom_MHz"], 0), R="%.2g" % s["R"],
+                  eom="%.0f" % s["eom_MHz"], beta="%.3f" % s["beta"])
     # the scattering out of |1,-1> at the optimum of chapter 4, in its model without field and lattice light
     p4 = d1.CombProblem(d1.Model(d1.Structure(0.0, 0.0)))
     t4, pr4, c4 = p4.settings(np.array(O.load(PREVIOUS, "optimum.json")["refinement"]["x"])).tones(p4.model)

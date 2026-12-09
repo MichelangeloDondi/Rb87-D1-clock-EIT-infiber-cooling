@@ -108,7 +108,7 @@ def scheme_populations(problem, s, internal):
     return out
 
 
-def scheme_drawing(problem, s, internal=None, table_apart=False, annotations=None, zoom_marks=()):
+def scheme_drawing(problem, s, internal=None, table_apart=False, annotations=None, zoom_marks=(), annotation_meaning=None):
     """(fig, dr): the D1 manifold at the field and lattice depth of the problem, with the four tones of the settings s; with the internal
     populations of the optimum (internal), the population of every sublevel after 10 ms, and, when the tones are bands of the modulators,
     their settings. With table_apart, the table of the transitions is drawn in a figure of its own, dr.table_figure, which a split page
@@ -128,7 +128,7 @@ def scheme_drawing(problem, s, internal=None, table_apart=False, annotations=Non
     populations = None if internal is None else scheme_populations(problem, s, internal)
     fig, dr = LS.figure(lv, tones, S.B_G, S.U_MHz, sidebands=sidebands, populations=populations, settings=settings,
                         pop_label="the population of each sublevel after 10 ms at the optimum", separate_table=table_apart,
-                        annotations=annotations, zoom_marks=zoom_marks)
+                        annotations=annotations, zoom_marks=zoom_marks, annotation_meaning=annotation_meaning)
     # the scheme is the model: every transition drawn or listed has the Rabi frequency and the detuning of the model's own couplings
     model = {(j, g, e): (abs(Om) / d1.TWO_PI, D / d1.TWO_PI) for j, g, e, Om, D in problem.model.couplings(s.tones(problem.model)[0])}
     drawn = {(a.tone, (a.g.F, a.g.m), (a.e.F, a.e.m)): (a.rabi, a.detuning) for a in dr.arrows + dr.outside}
@@ -138,9 +138,11 @@ def scheme_drawing(problem, s, internal=None, table_apart=False, annotations=Non
     return fig, dr
 
 
-def manifold_scheme(problem, s, images, sources, name="fig1_scheme", internal=None, table_apart=False, annotations=None, zoom_marks=()):
-    """the figure of scheme_drawing(), saved; with table_apart the scheme without its table, whose figure is not saved"""
-    fig, dr = scheme_drawing(problem, s, internal, table_apart, annotations, zoom_marks)
+def manifold_scheme(problem, s, images, sources, name="fig1_scheme", internal=None, table_apart=False, annotations=None, zoom_marks=(),
+                    annotation_meaning=None):
+    """the figure of scheme_drawing(), saved; with table_apart the scheme without its table, whose figure is not saved. annotation_meaning
+    says what the red marks show when it is not what the chapter adds"""
+    fig, dr = scheme_drawing(problem, s, internal, table_apart, annotations, zoom_marks, annotation_meaning)
     save(fig, images, name, sources, scheme_drawing=dr)
     return dr
 
@@ -446,6 +448,8 @@ def field_figure(field, clock_field_G, images, sources, name):
     ax4.axhline(n0, color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5)), zorder=0)
     ax4.set(xscale="log", yscale="log", xlabel="rms of the field noise (mG)" if tilt else "rms of the axial noise (mG)",
             ylabel="mean ⟨n⟩ after 10 ms")
+    for ax in (ax2, ax3, ax4) if tilt else (ax2, ax4):
+        _clear_top_log(ax)
     style.panel(ax4, noise)
     handles = [Line2D([], [], color=ME, lw=1.0), Line2D([], [], **star), Line2D([], [], color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5)))]
     labels = ["tones re-tuned at each field" if fixed else "⟨n⟩ at the optimum settings", "optimum",
@@ -461,6 +465,20 @@ def field_figure(field, clock_field_G, images, sources, name):
         labels.append("(%s) the other optimum, B = %.2f G" % (noise, field["noise"]["other"]["B_G"]))
     fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), handlelength=2.0, columnspacing=1.0)
     save(fig, images, name, sources)
+
+
+def _clear_top_log(ax, room=0.12):
+    """raises the top of the logarithmic y range of ax until every labeled tick lies at least the fraction room of the range, in the logarithm,
+    below it, so that the tick labels stay clear of the panel label above the top left corner"""
+    fig = ax.figure
+    for _ in range(6):
+        fig.canvas.draw()
+        lo, hi = np.log10(ax.get_ylim())
+        labeled = [t.get_loc() for t in ax.yaxis.get_major_ticks() + ax.yaxis.get_minor_ticks()
+                   if t.label1.get_visible() and t.label1.get_text() and lo <= np.log10(t.get_loc()) <= hi]
+        if not labeled or hi - np.log10(max(labeled)) >= room * (hi - lo):
+            return
+        ax.set_ylim(top=10 ** (hi + room * (hi - lo)))
 
 
 # the cloud ----------------------------------------------------------------------------------------------------------------------------------

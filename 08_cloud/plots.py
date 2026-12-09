@@ -26,7 +26,7 @@ MARK = "atoms across the core"
 CLAUSES = ["r₊ and the cut of the cloud"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
 PAGES = {"README.md": ("summary", "fano", "sites"), "details/MODEL.md": ("parameters", "processes"),
-         "details/OPTIMUM.md": ("optimum", "starts"), "details/FANO.md": ("fano_text",), "details/SITES.md": ("sites_text",)}
+         "details/OPTIMUM.md": ("optimum", "starts", "start_states"), "details/FANO.md": ("fano_text",), "details/SITES.md": ("sites_text",)}
 
 
 def second_detuning(model):
@@ -43,19 +43,21 @@ def page_content():
     blocks["parameters"] = pages.cloud_par_table(CHAPTER)             # in the words of the split page
     s = o["settings"]
     prev = O.load(PREVIOUS, "optimum.json")
-    readme.update(B=pages.signed(s["B_G"], 3), B_prev=pages.signed(prev["settings"]["B_G"], 3),
+    readme.update(B=pages.field_text(s["B_G"]), B_prev=pages.field_text(prev["settings"]["B_G"]),
                   second="%.0f" % (1e3 * abs(second_detuning(PROBLEM.model))))
     if os.path.exists(os.path.join(RESULTS, "sites.json")):
         sites = O.load(RESULTS, "sites.json")
         blocks.update(pages.sites_block(sites, o, CHAPTER, 6, "fig6_sites", O.load(RESULTS, "previous.json")["n_10ms"], split=True))
         readme["n_axis"] = pages.sci(sites["sites"][0]["n_10ms"])
     readme["eps"] = "%.0f" % s["epsilon_kHz"]
+    if os.path.exists(os.path.join(RESULTS, "start_states.json")):         # Table 8.7: the initial internal state
+        blocks["start_states"] = pages.start_states_table(O.load(RESULTS, "start_states.json"), CHAPTER, 7, cloud=True)
     readme["change_below"] = vvalues["change_below"]           # the four highest bound levels of every site removed
     # the map (its grid and its lowest stationary <n>) and the times of the axial populations of Fig. 8.4b
     m = O.load(RESULTS, "map.json")
     low = min(m["points"], key=lambda p: p["n_ss"])
     times = ["%g" % (1e-3 * t) for t in o["dynamics_times_us"]]
-    readme.update(map_grid="%d × %d" % (len(m["detunings"]), len(m["ratios"])), ss_low=pages.sci(low["n_ss"]), ss_low_ratio="%.4f" % low["ratio"],
+    readme.update(map_grid="%d × %d" % (len(m["detunings"]), len(m["ratios"])), ss_low=pages.nval(low["n_ss"]), ss_low_ratio="%.4f" % low["ratio"],
                   dynamics_times=", ".join(times[:-1]) + " and " + times[-1])
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     text = {"sites_text": blocks["sites_text"]}          # on its page in details/ only: README.md stands at its 700 words

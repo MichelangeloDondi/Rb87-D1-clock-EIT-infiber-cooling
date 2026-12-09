@@ -20,15 +20,15 @@
 | control: Ω_c/2π | 7.65 MHz |
 | probe: Ω_p/2π | 0.862 MHz |
 | probe ratio Ω_p/Ω_c; Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 0.1127; 1.2994 |
-| magnetic field along the fiber axis B | +0.055 G |
-| acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −956.2 MHz, 478.1 MHz, −1 |
-| back-reflection R, a setting of at most 0.5 | 0.5000, at this bound |
-| electro-optic modulator: f_EOM, index β | 7790.9 MHz, 0.5322 |
+| magnetic field along the fiber axis B | +55 mG |
+| acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −956 MHz, 478 MHz, −1 |
+| back-reflection R, a setting of at most 0.5 | 0.50, at this bound |
+| electro-optic modulator: f_EOM, index β | 7791 MHz, 0.532 |
 | forward power at the atoms | 0.141 µW |
-| repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1810.4 MHz, −102.1 MHz |
-| ⟨n⟩ after 10 ms | 2.92 × 10⁻² |
+| repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1810 MHz, −102 MHz |
+| ⟨n⟩ after 10 ms | 2.9 × 10⁻² |
 | population of the axial ground level after 10 ms | 0.9787 |
-| stationary ⟨n⟩ | 2.76 × 10⁻² |
+| stationary ⟨n⟩ | 2.8 × 10⁻² |
 <!-- end optimum -->
 
 *Table 9.5. The optimum for the moving cloud from the default initial temperature, and the settings of the apparatus that realize it.*
@@ -39,11 +39,11 @@
 
 *Figure 9.2. ⟨n⟩ of the moving cloud after 10 ms (a) and in the stationary state (b) on a grid of <!--v:map_grid-->7 × 7<!--/v--> detunings and probe ratios around the optimum (star). The offset ε of the narrow resonance from the red sideband, δ_eff, f_A, R and B are held, so that the powers follow the detuning; white lines are contours.*
 
-At small probe ratios the cooling does not reach its stationary value within 10 ms: the lowest stationary ⟨n⟩ of the map, <!--v:ss_low-->2.49 × 10⁻²<!--/v-->, lies at r = <!--v:ss_low_ratio-->0.0612<!--/v-->, a weaker probe than at the optimum after 10 ms, Ω_p/Ω_c = <!--v:ratio-->0.1127<!--/v-->.
+At small probe ratios the cooling does not reach its stationary value within 10 ms: the lowest stationary ⟨n⟩ of the map, <!--v:ss_low-->2.5 × 10⁻²<!--/v-->, lies at r = <!--v:ss_low_ratio-->0.0612<!--/v-->, a weaker probe than at the optimum after 10 ms, Ω_p/Ω_c = <!--v:ratio-->0.1127<!--/v-->.
 
 ## Comparison with chapter 8, and tolerances
 
-At the settings of the optimum of chapter 8, the model of this chapter gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->7.03 × 10⁻²<!--/v--> for the moving cloud (Fig. 9.3a). The optimum lies at Δ/2π = <!--v:Delta-->37.6<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.1127<!--/v-->, against <!--v:Delta_prev-->32.4<!--/v--> MHz and <!--v:ratio_prev-->0.2516<!--/v--> at the optimum of chapter 8, and at the axial field B = <!--v:B-->+0.055<!--/v--> G, against <!--v:B_prev-->+0.059<!--/v--> G; there ⟨n⟩ after 10 ms is <!--v:factor-->0.28<!--/v--> times the value of the frozen cloud of chapter 8.
+At the settings of the optimum of chapter 8, the model of this chapter gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->7.0 × 10⁻²<!--/v--> for the moving cloud (Fig. 9.3a). The optimum lies at Δ/2π = <!--v:Delta-->37.6<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.1127<!--/v-->, against <!--v:Delta_prev-->32.4<!--/v--> MHz and <!--v:ratio_prev-->0.2516<!--/v--> at the optimum of chapter 8, and at the axial field B = <!--v:B-->+55 mG<!--/v-->, against <!--v:B_prev-->+59 mG<!--/v-->; there ⟨n⟩ after 10 ms is <!--v:factor-->0.28<!--/v--> times the value of the frozen cloud of chapter 8.
 
 A common change of the powers of the control and the probe by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.3<!--/v--> percent, against <!--v:power_tol_prev-->0.1<!--/v--> percent in chapter 8 (Fig. 9.3b). Over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ_eff, ⟨n⟩ after 10 ms rises by at most <!--v:delta_flat-->9<!--/v--> percent (Fig. 9.3c). Along this scan the other coordinates of the search, ε among them, are held, so that the optical powers change with δ_eff; it is not a scan at fixed laboratory powers ([Known limitations](../../README.md#known-limitations)).
 
@@ -64,9 +64,9 @@ This chapter reports the default initial temperature, 200/30 µK (radial/axial).
 | Ω_c/2π (MHz) | 7.65 |
 | probe ratio Ω_p/Ω_c | 0.1127 |
 | narrow width γ₊/2π (kHz) | 58.53 |
-| f_A, drive \|f_A\|/2 (MHz); R | −956.2, 478.1; 0.5000 |
-| ⟨n⟩ after 10 ms | 2.92 × 10⁻² |
-| stationary ⟨n⟩ | 2.76 × 10⁻² |
+| f_A, drive \|f_A\|/2 (MHz); R | −956, 478; 0.50 |
+| ⟨n⟩ after 10 ms | 2.9 × 10⁻² |
+| stationary ⟨n⟩ | 2.8 × 10⁻² |
 | fraction lost in 10 ms | < 10⁻⁴ |
 <!-- end starts -->
 

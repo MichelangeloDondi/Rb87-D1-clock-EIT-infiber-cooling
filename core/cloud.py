@@ -178,7 +178,7 @@ class Site:
         return self._model.build(tones, probe, control, N or self.N, eta=self.eta, nodes=nodes)
 
     def initial(self, L, start):
-        return self._model.start(L, par.STARTS[start][1])
+        return self._model.start(L, par.STARTS[start][1], state=getattr(self.problem, "start_state", (1, -1)))
 
     def thermal(self, T_uK):
         return MO.thermal(self.motion, self.N, T_uK)

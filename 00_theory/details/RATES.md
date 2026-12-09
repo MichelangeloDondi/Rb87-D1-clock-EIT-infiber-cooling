@@ -72,7 +72,7 @@ A stronger probe saturates the narrow resonance, and the cooling rate of the occ
 
 [Table 0.1](../README.md) evaluates the closed forms for the lattice of this study ([chapter 1, Table 1.2](../../01_three_level/details/MODEL.md#parameters)) at a detuning close to the optimum found in chapter 1.
 
-At these settings the narrow resonance is resolved, γ₊/ω_z = <!--v:resolved-->0.023<!--/v-->, and the probe excites it on the red sideband at the rate (2η)²Ω_p²/Γ, nearly as efficiently as a resonant probe without the control, S(+ω_z)/S₀ = <!--v:red-->1.000<!--/v-->. On the blue sideband the excitation is suppressed to S(−ω_z)/S₀ = <!--v:blue-->3.31 × 10⁻⁵<!--/v-->. With the cooling rate A₋ = <!--v:A_minus-->3.58 × 10³<!--/v--> s⁻¹, Eq. (0.18) brings a thermal state at 30 µK to twice the stationary occupation <!--v:n_ss-->3.31 × 10⁻⁵<!--/v--> in <!--v:t_cool-->3.0<!--/v--> ms.
+At these settings the narrow resonance is resolved, γ₊/ω_z = <!--v:resolved-->0.023<!--/v-->, and the probe excites it on the red sideband at the rate (2η)²Ω_p²/Γ, nearly as efficiently as a resonant probe without the control, S(+ω_z)/S₀ = <!--v:red-->1.000<!--/v-->. On the blue sideband the excitation is suppressed to S(−ω_z)/S₀ = <!--v:blue-->3.31 × 10⁻⁵<!--/v-->. With the cooling rate A₋ = <!--v:A_minus-->3.58 × 10³<!--/v--> s⁻¹, Eq. (0.18) brings a thermal state at 30 µK to twice the stationary occupation <!--v:n_ss-->3.3 × 10⁻⁵<!--/v--> in <!--v:t_cool-->3.0<!--/v--> ms.
 
 ## 0.9 Cooling dynamics
 

@@ -20,9 +20,9 @@
 | control: Ω_c/2π, power | 11.61 MHz, 0.28 µW |
 | probe: Ω_p/2π, power | 0.519 MHz, 1.68 nW |
 | probe ratio Ω_p/Ω_c; Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 0.0447; 1.0727 |
-| ⟨n⟩ after 10 ms | 8.25 × 10⁻⁴ |
+| ⟨n⟩ after 10 ms | 8.3 × 10⁻⁴ |
 | population of the axial ground level after 10 ms | 0.9994 |
-| stationary ⟨n⟩ | 6.79 × 10⁻⁴ |
+| stationary ⟨n⟩ | 6.8 × 10⁻⁴ |
 <!-- end optimum -->
 
 *Table 2.3. The optimum of the three-level model with the axial motion of the lattice site, for the default initial temperature. The powers are those of a guided LP01 beam that produces the stated Rabi frequency on the fiber axis ([chapter 1, Appendix B](../../01_three_level/details/APPENDIX.md#b-rabi-frequencies-and-powers)).*
@@ -35,7 +35,7 @@
 
 ## Comparison with chapter 1, and tolerances
 
-At the settings of the optimum of chapter 1, the lattice site gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->9.82 × 10⁻²<!--/v-->, against <!--v:n10_prev-->1.04 × 10⁻⁴<!--/v--> in the harmonic model of chapter 1 (Fig. 2.3a). The optimum moves from Δ/2π = <!--v:Delta_prev-->244.1<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio_prev-->0.0136<!--/v--> in chapter 1 to Δ/2π = <!--v:Delta-->104.1<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.0447<!--/v-->, and brings ⟨n⟩ after 10 ms to <!--v:n10-->8.25 × 10⁻⁴<!--/v-->, a factor of <!--v:gain-->119<!--/v--> below the value at the settings of chapter 1 and <!--v:factor-->7.9<!--/v--> times the value of chapter 1 in its own model. The lower detuning widens the narrow resonance from γ₊/2π = <!--v:width1-->7.80<!--/v--> kHz to <!--v:width2-->17.73<!--/v--> kHz, Eq. (0.8), so that it covers the red sidebands of more levels ([anharmonic red sidebands](SIDEBANDS.md#anharmonic-red-sidebands)), and the stronger probe raises the on-resonance cooling rate, (2η)²Ω_p²/Γ, Eq. (0.21), by a factor of <!--v:probe_gain-->4.5<!--/v-->. The limit (Γ/4Δ)² rises from <!--v:floor_prev-->3.5 × 10⁻⁵<!--/v--> to <!--v:floor-->1.9 × 10⁻⁴<!--/v-->, and the stationary ⟨n⟩ is <!--v:nss-->6.79 × 10⁻⁴<!--/v-->.
+At the settings of the optimum of chapter 1, the lattice site gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->9.8 × 10⁻²<!--/v-->, against <!--v:n10_prev-->1.0 × 10⁻⁴<!--/v--> in the harmonic model of chapter 1 (Fig. 2.3a). The optimum moves from Δ/2π = <!--v:Delta_prev-->244.1<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio_prev-->0.0136<!--/v--> in chapter 1 to Δ/2π = <!--v:Delta-->104.1<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.0447<!--/v-->, and brings ⟨n⟩ after 10 ms to <!--v:n10-->8.3 × 10⁻⁴<!--/v-->, a factor of <!--v:gain-->119<!--/v--> below the value at the settings of chapter 1 and <!--v:factor-->7.9<!--/v--> times the value of chapter 1 in its own model. The lower detuning widens the narrow resonance from γ₊/2π = <!--v:width1-->7.80<!--/v--> kHz to <!--v:width2-->17.73<!--/v--> kHz, Eq. (0.8), so that it covers the red sidebands of more levels ([anharmonic red sidebands](SIDEBANDS.md#anharmonic-red-sidebands)), and the stronger probe raises the on-resonance cooling rate, (2η)²Ω_p²/Γ, Eq. (0.21), by a factor of <!--v:probe_gain-->4.5<!--/v-->. The limit (Γ/4Δ)² rises from <!--v:floor_prev-->3.5 × 10⁻⁵<!--/v--> to <!--v:floor-->1.9 × 10⁻⁴<!--/v-->, and the stationary ⟨n⟩ is <!--v:nss-->6.8 × 10⁻⁴<!--/v-->.
 
 The optimum is also broader than that of chapter 1: a common change of both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->10.7<!--/v--> percent, against a factor of <!--v:power_rise_prev-->13<!--/v--> in chapter 1, and over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ it rises by at most <!--v:delta_flat-->3<!--/v--> percent (Fig. 2.3b, c). Along the scan in the two-photon detuning the other coordinates of the search, ε among them, are held, so that the optical powers change with δ; it is not a scan at fixed laboratory powers ([Known limitations](../../README.md#known-limitations)). The two-photon detuning is therefore determined only to a few kilohertz.
 
@@ -54,14 +54,14 @@ The optimum is also broader than that of chapter 1: a common change of both powe
 | Ω_c/2π (MHz) | 15.93 | 11.61 | 9.49 |
 | probe ratio Ω_p/Ω_c | 0.0216 | 0.0447 | 0.0694 |
 | narrow width γ₊/2π (kHz) | 9.55 | 17.73 | 26.49 |
-| ⟨n⟩ after 10 ms | 2.28 × 10⁻⁴ | 8.25 × 10⁻⁴ | 1.70 × 10⁻³ |
-| stationary ⟨n⟩ | 1.82 × 10⁻⁴ | 6.79 × 10⁻⁴ | 1.56 × 10⁻³ |
+| ⟨n⟩ after 10 ms | 2.3 × 10⁻⁴ | 8.3 × 10⁻⁴ | 1.7 × 10⁻³ |
+| stationary ⟨n⟩ | 1.8 × 10⁻⁴ | 6.8 × 10⁻⁴ | 1.6 × 10⁻³ |
 | fraction lost in 10 ms | 2.2 × 10⁻⁹ | 5.7 × 10⁻⁸ | 8.7 × 10⁻⁵ |
 <!-- end starts -->
 
 *Table 2.4. The optimum for each initial temperature, radial/axial.*
 
-The optimum follows the thermal distribution of each initial temperature. The hotter cloud occupies more levels, whose red sidebands spread further, and its optimum widens the narrow resonance to γ₊/2π = <!--v:width_hotter-->26.49<!--/v--> kHz at Δ/2π = <!--v:Delta_hotter-->69.6<!--/v--> MHz. The colder cloud occupies fewer levels, and its optimum narrows the resonance to <!--v:width_colder-->9.55<!--/v--> kHz at Δ/2π = <!--v:Delta_colder-->195.0<!--/v--> MHz, which lowers the limit (Γ/4Δ)². After 10 ms the colder cloud reaches ⟨n⟩ = <!--v:n10_colder-->2.28 × 10⁻⁴<!--/v--> and the hotter one <!--v:n10_hotter-->1.70 × 10⁻³<!--/v-->. At the settings of the default optimum the two clouds would reach <!--v:at_default_colder-->6.79 × 10⁻⁴<!--/v--> and <!--v:at_default_hotter-->3.28 × 10⁻²<!--/v-->, so re-optimizing for the initial temperature lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain_colder-->3.0<!--/v--> for the colder cloud and <!--v:gain_hotter-->19<!--/v--> for the hotter one. The settings must therefore match the temperature of the cloud that the preceding cooling stage delivers.
+The optimum follows the thermal distribution of each initial temperature. The hotter cloud occupies more levels, whose red sidebands spread further, and its optimum widens the narrow resonance to γ₊/2π = <!--v:width_hotter-->26.49<!--/v--> kHz at Δ/2π = <!--v:Delta_hotter-->69.6<!--/v--> MHz. The colder cloud occupies fewer levels, and its optimum narrows the resonance to <!--v:width_colder-->9.55<!--/v--> kHz at Δ/2π = <!--v:Delta_colder-->195.0<!--/v--> MHz, which lowers the limit (Γ/4Δ)². After 10 ms the colder cloud reaches ⟨n⟩ = <!--v:n10_colder-->2.3 × 10⁻⁴<!--/v--> and the hotter one <!--v:n10_hotter-->1.7 × 10⁻³<!--/v-->. At the settings of the default optimum the two clouds would reach <!--v:at_default_colder-->6.79 × 10⁻⁴<!--/v--> and <!--v:at_default_hotter-->3.28 × 10⁻²<!--/v-->, so re-optimizing for the initial temperature lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain_colder-->3.0<!--/v--> for the colder cloud and <!--v:gain_hotter-->19<!--/v--> for the hotter one. The settings must therefore match the temperature of the cloud that the preceding cooling stage delivers.
 
 ![Cooling dynamics from the three initial temperatures](../images/fig4_dynamics.png)
 

@@ -6,7 +6,7 @@
 
 <!-- begin result -->
 > [!NOTE]
-> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 1.680 to 1.67 × 10⁻³ in 10 ms, and 99.9 percent of the atoms end in the axial ground level. At the settings of the optimum of chapter 2, this model gives 3.56 × 10⁻³, against 8.25 × 10⁻⁴ in the model of chapter 2.
+> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 1.680 to 1.7 × 10⁻³ in 10 ms, and 99.9 percent of the atoms end in the axial ground level. At the settings of the optimum of chapter 2, this model gives 3.6 × 10⁻³, against 8.3 × 10⁻⁴ in the model of chapter 2.
 <!-- end result -->
 
 <!-- begin bar -->
@@ -18,8 +18,8 @@ Chapters 1 and 2 treat a closed Λ system, while |2′,0⟩ decays to three furt
 <!-- begin summary -->
 | | chapter 2 | chapter 3 |
 |---|---|---|
-| ⟨n⟩ after 10 ms, model of chapter 2 | 8.25 × 10⁻⁴ | — |
-| ⟨n⟩ after 10 ms, model of chapter 3 | 3.56 × 10⁻³ | 1.67 × 10⁻³ |
+| ⟨n⟩ after 10 ms, model of chapter 2 | 8.3 × 10⁻⁴ | — |
+| ⟨n⟩ after 10 ms, model of chapter 3 | 3.6 × 10⁻³ | 1.7 × 10⁻³ |
 | detuning of the control Δ/2π | 104.1 MHz | 80.8 MHz |
 | two-photon detuning of the tones δ/2π | +25.8 kHz | +58.4 kHz |
 | control: Ω_c/2π, power | 11.61 MHz, 0.28 µW | 10.19 MHz, 0.22 µW |
@@ -44,7 +44,7 @@ Chapters 1 and 2 treat a closed Λ system, while |2′,0⟩ decays to three furt
 
 ![Cooling dynamics from the three initial temperatures](images/fig4_dynamics.png)
 
-*Figure 3.4. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->1.43 × 10⁻³<!--/v--> (colder) and <!--v:n10_hotter-->2.26 × 10⁻³<!--/v--> (hotter).*
+*Figure 3.4. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->1.4 × 10⁻³<!--/v--> (colder) and <!--v:n10_hotter-->2.3 × 10⁻³<!--/v--> (hotter).*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)

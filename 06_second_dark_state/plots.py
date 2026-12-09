@@ -25,8 +25,13 @@ IMAGES = os.path.join(HERE, "images")
 # now coherent, the outline of |2',+1> taking in its two-photon resonance just above it
 ANNOTATIONS = (LS.Annotation("second dark resonance", sublevels=(("ground", 1, (0,)), ("excited", 2, (1,)), ("ground", 2, (2,)))),)
 CLAUSES = ["the second Λ system, |1,0⟩–|2′,+1⟩–|2,+2⟩, now coherent, and its dark resonance"]
+# Fig. 6.8, the optimum at high field: red marks the excited sublevels that the probe and the control reach from the sublevels into which the
+# atoms leak from the clock pair, the transitions that the Zeeman shifts bring near the tones (a mechanism, not what the chapter adds)
+LEAKS = (("probe", (1, 1), 2), ("probe", (1, 0), 2), ("control", (2, -1), 2), ("control", (2, 0), 2))
+HIGH_ANNOTATIONS = (LS.Annotation("the tones empty the leak sublevels", arrows=LEAKS),)
+HIGH_MEANING = "the transitions out of the sublevels that leak from the clock pair, which the field brings near the tones"
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano", "interference", "field"), "details/MODEL.md": ("parameters", "processes"),
+PAGES = {"README.md": ("summary", "fano", "interference", "field", "highfield"), "details/MODEL.md": ("parameters", "processes"),
          "details/OPTIMUM.md": ("optimum", "starts"), "details/FANO.md": ("fano_text", "interference_text"), "details/FIELD.md": ("field_text",)}
 # how core.figures.fano_figure draws the spectrum of the second Lambda system in panel (e) (core.figures.SECOND and SYSTEM_MARKS)
 SECOND_LINE = "solid purple line with square markers"
@@ -39,6 +44,38 @@ def second_detuning(model):
     return (Eg((2, 2)) - Eg((1, 0))) - (Eg((2, 1)) - Eg((1, -1)))
 
 
+def high_field(o):
+    """the optimum at high field: the best of the searches recorded beside the optimum with a field above 10 G"""
+    return min((q for q in o["refinement"].get("other_searches", []) if abs(q["x"][6]) > 10.0), key=lambda q: q["n_10ms"])
+
+
+def field():
+    """the field study, without the noise averages at another search when they belong to a search point that is no longer the recorded
+    one (the averages at the optimum at high field are those of its own field study)"""
+    fd = O.load(RESULTS, "field.json")
+    other = fd["noise"].get("other")
+    best = min(O.load(RESULTS, "optimum.json")["refinement"].get("other_searches", []), key=lambda q: q["n_10ms"], default=None)
+    if other is not None and (best is None or abs(other["B_G"] - best["x"][6]) > 1e-9):
+        fd["noise"].pop("other")
+    return fd
+
+
+def leak_detunings(s):
+    """the detunings (MHz) of the transitions of LEAKS, and of the clock transitions, from the tones at the settings s, as the transition
+    table of the scheme gives them (core.pages.transitions_block)"""
+    import matplotlib.pyplot as plt
+    _, dr = figures.scheme_drawing(PROBLEM, s, None, table_apart=True)
+    rows = LS.transition_rows(dr)
+    plt.close("all")
+    ket = lambda F, m, e="": "|%d%s,%s⟩" % (F, e, ("%+d" % m).replace("+0", "0").replace("-", "−"))
+    out = {}
+    for tone, (F, m), Fe in LEAKS + (("probe", (1, -1), 2), ("control", (2, 1), 2)):
+        me = m + (1 if tone == "probe" else -1)
+        name = "%s→%s" % (ket(F, m), ket(Fe, me, "′"))
+        out[(tone, F, m)] = next(r[5] for r in rows if r[0].name == tone and r[2] == name)
+    return out
+
+
 def page_content():
     o = O.load(RESULTS, "optimum.json")
     PROBLEM.settings(np.array(o["refinement"]["x"]))                 # the model at the field of the optimum
@@ -47,27 +84,36 @@ def page_content():
     # the table of the two optima, with the field of each: held at the clock field in chapter 5, a setting here
     blocks["summary"] = pages.summary_table(o, O.load(PREVIOUS, "optimum.json"), pages.previous_value(RESULTS, o), CHAPTER, extra=("field",))
     other = min(o["refinement"].get("other_searches", []), key=lambda q: q["n_10ms"])
-    readme.update(B=pages.signed(s["B_G"], 3), B_clock="%.3f" % par.CLOCK_FIELD_G, aom=pages.signed(s["aom_MHz"], 1), R="%.2g" % s["R"],
-                  eom="%.1f" % s["eom_MHz"], beta="%.3f" % s["beta"], second="%.0f" % (1e3 * abs(second_detuning(PROBLEM.model))),
-                  B_other=pages.signed(other["x"][6], 3), n10_other=pages.sci(other["n_10ms"]), other_factor=pages.factor(other["n_10ms"] / o["n_10ms"]))
+    readme.update(B=pages.field_text(s["B_G"]), B_clock="%.3f" % par.CLOCK_FIELD_G, aom=pages.signed(s["aom_MHz"], 0), R="%.2g" % s["R"],
+                  eom="%.0f" % s["eom_MHz"], beta="%.3f" % s["beta"], second="%.0f" % (1e3 * abs(second_detuning(PROBLEM.model))),
+                  B_other=pages.field_text(other["x"][6]), n10_other=pages.nval(other["n_10ms"]), other_factor=pages.factor(other["n_10ms"] / o["n_10ms"]))
     f = spectrum.of(PROBLEM, PROBLEM.settings(np.array(o["refinement"]["x"])))
     f2 = spectrum.d1(PROBLEM, PROBLEM.settings(np.array(o["refinement"]["x"])), 1)
     # the Fano profile, whose caption names the line of the second Lambda system in panel (e)
     blocks.update(pages.fano_block(f, CHAPTER, 5, "fig5_fano", f2, split=True, second_line=SECOND_LINE))
     readme.update(depth=pages.sci(f.cancellation()["depth"], 1), depth2=pages.sci(f2.cancellation()["depth"], 1),
-                  depth_closed=pages.sci(f.without_decay().cancellation()["depth"], 1),
-                  other_note=", the bound of the searched range," if abs(other["x"][6]) >= PROBLEM.B_RANGE_G - 1e-9 else "")
+                  depth_closed=pages.sci(f.without_decay().cancellation()["depth"], 1))
     blocks.update(pages.interference_block(f, f2, weights(o), CHAPTER, 6, "fig6_interference",
                                            zeeman_kHz=1e3 * second_detuning(PROBLEM.model), B_G=s["B_G"], split=True))
     PROBLEM.settings(np.array(other["x"]))                          # the model at the field of the other optimum
-    readme.update(second_other="%.0f" % abs(second_detuning(PROBLEM.model)))
+    readme.update(second_other="%.0f" % abs(second_detuning(PROBLEM.model)), B_range="%g" % PROBLEM.B_RANGE_G)
+    D = leak_detunings(PROBLEM.settings(np.array(other["x"])))
+    leaks = [D[("probe", 1, 1)], D[("probe", 1, 0)], D[("control", 2, -1)], D[("control", 2, 0)]]
+    blocks["highfield"] = ("![The optimum at high field](images/fig8_highfield.png)\n\n*Figure %d.8. The optimum at high field, B = %s, ⟨n⟩ after "
+                           "10 ms = %s: red marks the transitions out of the leak sublevels that the Zeeman shifts bring near the tones "
+                           "([details](details/OPTIMUM.md#the-optimum-at-high-field)).*"
+                           % (CHAPTER, pages.field_text(other["x"][6]), pages.nval(other["n_10ms"])))
+    readme.update(leak_p1=pages.signed(leaks[0], 1), leak_p0=pages.signed(leaks[1], 1), leak_c1=pages.signed(leaks[2], 1),
+                  leak_c0=pages.signed(leaks[3], 1), leak_low="%.0f" % min(abs(x) for x in leaks), leak_high="%.0f" % max(abs(x) for x in leaks),
+                  Delta_other="%.1f" % D[("probe", 1, -1)])
     if os.path.exists(os.path.join(RESULTS, "field.json")):
-        fd = O.load(RESULTS, "field.json")
+        fd = field()
         blocks.update(pages.field_block(fd, f, par.CLOCK_FIELD_G, CHAPTER, 7, "fig7_field", split=True))
         # the optimum near zero field under the strongest noise along the axis of the field study, against the optimum at high field
-        noisy = fd["noise"]["optimum"]["averages"][-1]
-        readme.update(noisy_sigma="%g" % noisy["sigma_mG"], noisy_n=pages.sci(noisy["axial"]),
-                      noisy_compare="still below" if noisy["axial"] < other["n_10ms"] else "above")
+        noisy = fd["fixed"]["averages"][-1]                       # with the tones held at their frequencies, as in a laboratory
+        readme.update(noisy_sigma="%g" % noisy["sigma_mG"], noisy_n=pages.nval(noisy["axial"]),
+                      noisy_compare="still below" if noisy["axial"] < other["n_10ms"] else "above",
+                      cross_axial="%.0f" % pages.noise_crossing(fd, o["n_10ms"], other["n_10ms"], "axial"))
     # the grid of the map and the times of the axial populations of Fig. 6.4b
     m = O.load(RESULTS, "map.json")
     times = ["%g" % (1e-3 * t) for t in o["dynamics_times_us"]]
@@ -101,6 +147,10 @@ if __name__ == "__main__":
                              table_apart=True, annotations=ANNOTATIONS)
     interference()
     if os.path.exists(os.path.join(RESULTS, "field.json")):
-        figures.field_figure(O.load(RESULTS, "field.json"), par.CLOCK_FIELD_G, IMAGES, [os.path.join(RESULTS, "field.json")], "fig7_field")
+        figures.field_figure(field(), par.CLOCK_FIELD_G, IMAGES, [os.path.join(RESULTS, "field.json")], "fig7_field")
+    o = O.load(RESULTS, "optimum.json")
+    figures.manifold_scheme(PROBLEM, PROBLEM.settings(np.array(high_field(o)["x"])), IMAGES, [os.path.join(RESULTS, "optimum.json")],
+                            name="fig8_highfield", table_apart=True, annotations=HIGH_ANNOTATIONS, annotation_meaning=HIGH_MEANING)
+    PROBLEM.settings(np.array(o["refinement"]["x"]))
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

@@ -43,7 +43,7 @@ Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->0.4<!--
 
 The incoherent treatment of the tones outside the coherent block requires every pair of them, other than the probe–control pair, to be far from a two-photon resonance ([Appendix D](APPENDIX.md#d-block-diagonal-density-matrix)). At the optimum, the smallest two-photon detuning among these pairs is <!--v:secular-->10<!--/v--> MHz, above the 5 MHz threshold that the model enforces.
 
-The interference through |1′,0⟩, which chapter 7 adds, is evaluated by placing |1′,0⟩ in the coherent block at the same tones: ⟨n⟩ after 10 ms becomes <!--v:f1_n10-->1.98 × 10⁻³<!--/v-->, against <!--v:n10-->1.67 × 10⁻³<!--/v--> in the model of the chapter, a change of <!--v:f1_change-->+19<!--/v--> percent. The second Λ system, |1,0⟩–|2′,+1⟩–|2,+2⟩, on which the probe and the control are also two-photon resonant at zero field, is not tested in this chapter; chapters 5 and 6 add the field and its dark resonance.
+The interference through |1′,0⟩, which chapter 7 adds, is evaluated by placing |1′,0⟩ in the coherent block at the same tones: ⟨n⟩ after 10 ms becomes <!--v:f1_n10-->1.98 × 10⁻³<!--/v-->, against <!--v:n10-->1.7 × 10⁻³<!--/v--> in the model of the chapter, a change of <!--v:f1_change-->+19<!--/v--> percent. The second Λ system, |1,0⟩–|2′,+1⟩–|2,+2⟩, on which the probe and the control are also two-photon resonant at zero field, is not tested in this chapter; chapters 5 and 6 add the field and its dark resonance.
 
 The solver for the block-diagonal density matrix is tested in [`core/test_lindblad.py`](../../core/test_lindblad.py) against the solver for the full density matrix.
 

@@ -492,8 +492,9 @@ class IndependentProblem:
         self.N = model.motion.bound
 
     def initial(self, L, start):
-        """the thermal distribution at the axial temperature of the start of config.py, in |1,-1>"""
-        return self.model.start(L, par.STARTS[start][1])
+        """the thermal distribution at the axial temperature of the start of config.py, in |1,-1>, or in the internal state start_state when
+        the problem carries one (a sublevel (F, m) or a mixture {(F, m): weight}, Model.start), as core.manifold.run_start_states sets"""
+        return self.model.start(L, par.STARTS[start][1], state=getattr(self, "start_state", (1, -1)))
 
     def clip(self, x):
         return np.clip(x, self.lower, self.upper)

@@ -6,7 +6,7 @@
 
 <!-- begin result -->
 > [!NOTE]
-> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 1.615 to 1.04 × 10⁻⁴ in 10 ms, and more than 99.9 percent of the atoms end in the axial ground level.
+> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 1.615 to 1.0 × 10⁻⁴ in 10 ms, and more than 99.9 percent of the atoms end in the axial ground level.
 <!-- end result -->
 
 <!-- begin bar -->
@@ -18,7 +18,7 @@ This chapter applies the theory of [chapter 0](../00_theory/README.md) to the Λ
 <!-- begin summary -->
 | | chapter 1 |
 |---|---|
-| ⟨n⟩ after 10 ms, model of chapter 1 | 1.04 × 10⁻⁴ |
+| ⟨n⟩ after 10 ms, model of chapter 1 | 1.0 × 10⁻⁴ |
 | detuning of the control Δ/2π | 244.1 MHz |
 | two-photon detuning of the tones δ/2π | +30.8 kHz |
 | control: Ω_c/2π, power | 18.02 MHz, 0.68 µW |
@@ -45,7 +45,7 @@ This chapter applies the theory of [chapter 0](../00_theory/README.md) to the Λ
 
 ![Cooling dynamics from the three initial temperatures](images/fig5_dynamics.png)
 
-*Figure 1.5. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->4.35 × 10⁻⁵<!--/v--> (colder) and <!--v:n10_hotter-->2.43 × 10⁻⁴<!--/v--> (hotter).*
+*Figure 1.5. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->4.3 × 10⁻⁵<!--/v--> (colder) and <!--v:n10_hotter-->2.4 × 10⁻⁴<!--/v--> (hotter).*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig6_fano.png)

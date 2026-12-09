@@ -1,28 +1,31 @@
 {
  "fig1_scheme": {
-  "../results/optimum.json": "23fe2b22b249127a42013318a5255f2cced97511d0ccb5d44e61ca69626131cb"
+  "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1"
  },
  "fig2_map": {
   "../results/map.json": "62b3c9a90387620d0d27501451765f08145847ebf66956e3d312797977c9f243",
-  "../results/optimum.json": "23fe2b22b249127a42013318a5255f2cced97511d0ccb5d44e61ca69626131cb"
+  "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1"
  },
  "fig3_optimum": {
   "../../05_stark_zeeman/results/optimum.json": "800930b0d5c38e2dbfe56cda71aab3054cafbf919863c8097ca0ebd115075b21",
-  "../results/optimum.json": "23fe2b22b249127a42013318a5255f2cced97511d0ccb5d44e61ca69626131cb",
+  "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
   "../results/previous.json": "1ad9b3d5c2ee17de35fee0c264b5571f2efcf273b023310e06f2bb59fe466cea"
  },
  "fig4_dynamics": {
-  "../results/optimum.json": "23fe2b22b249127a42013318a5255f2cced97511d0ccb5d44e61ca69626131cb",
+  "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
   "../results/optimum_colder.json": "8e142e1c9b53b7c090c57fc08a46bace8620dc3a5f7049f2a5612d4d9684499e",
   "../results/optimum_hotter.json": "4b65eb1452514694e00d8580401622a17789cf11feb86a2d0b97dc2d8dcbe873"
  },
  "fig5_fano": {
-  "../results/optimum.json": "23fe2b22b249127a42013318a5255f2cced97511d0ccb5d44e61ca69626131cb"
+  "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1"
  },
  "fig6_interference": {
-  "../results/optimum.json": "23fe2b22b249127a42013318a5255f2cced97511d0ccb5d44e61ca69626131cb"
+  "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1"
  },
  "fig7_field": {
-  "../results/field.json": "4137bd68b5a946bfb3728ca9f883d34e0b6377541abcfcc73dcefc52b779eec2"
+  "../results/field.json": "77d09348e124885578e82329085fa9c581964405e9386aa8d0d20d44b8be93e4"
+ },
+ "fig8_highfield": {
+  "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1"
  }
 }

@@ -36,7 +36,7 @@ The atoms start at the positions and velocities of the orbits and starting phase
 
 Its kinetic energy changes by m**v**·Δ**v** + m|Δ**v**|²/2. The first term vanishes on average over φ, and the second is E_R(1 − u²), with E_R = mv_R²/2 = h²/(2mλ²). The emission pattern of a σ photon is 3(1 + u²)/8 and that of a π photon 3(1 − u²)/4, so that the mean transverse recoil is 3E_R/5 and 4E_R/5; the eight Gauss–Legendre nodes of the kernels give both exactly, and [`checks.py`](../checks.py) verifies it. The absorbed photons of the guided beams travel along the axis and add no transverse momentum.
 
-Between photons the integration conserves the radial energy up to an error of the order of (ω_r Δt)², with ω_r the radial frequency and Δt the step. Over every trajectory, the radial energy gained less the sum of E_R(1 − u²) over its photons therefore averages to zero, which the validation tests.
+Between photons the radial energy, the kinetic energy plus V(r), changes only by the work of the axial term V′(r)⟨ψ|sin²(k_t z)|ψ⟩ of the force ([Model](MODEL.md)), which the integration accumulates; its error is of the order of (ω_r Δt)², with ω_r the radial frequency and Δt the step. Over every trajectory, the radial energy gained less the sum of E_R(1 − u²) over its photons and less that work therefore averages to zero, which the validation tests ([Validation](VALIDATION.md)).
 
 ## C. Losses
 

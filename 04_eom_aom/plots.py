@@ -37,7 +37,7 @@ def page_content():
     # the table of the two optima, with the settings of the modulators, which chapter 3 does not have, and the detunings of the repumpers
     blocks["summary"] = pages.summary_table(o, O.load(PREVIOUS, "optimum.json"), pages.previous_value(RESULTS, o), CHAPTER,
                                             extra=("modulators", "repumpers"))
-    readme.update(aom=pages.signed(s["aom_MHz"], 1), R="%.2g" % s["R"], eom="%.1f" % s["eom_MHz"], beta="%.3f" % s["beta"],
+    readme.update(aom=pages.signed(s["aom_MHz"], 0), R="%.2g" % s["R"], eom="%.0f" % s["eom_MHz"], beta="%.3f" % s["beta"],
                   forward="%.3f" % s["P_forward_uW"], rep1=pages.signed(s["rep1_detuning_MHz"], 1), rep2=pages.signed(s["rep2_detuning_MHz"], 1),
                   lower="%.1f" % (100 * s["sidebands"]["-1"]), second="%.2f" % (100 * s["sidebands"]["2"]), Delta="%.1f" % s["Delta_MHz"])
     readme["sidebands_change"] = pages.signed(100 * (sb["n_10ms_all"] / sb["n_10ms"] - 1), 2)

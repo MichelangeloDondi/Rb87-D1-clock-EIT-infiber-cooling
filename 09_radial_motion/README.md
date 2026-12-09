@@ -6,7 +6,7 @@
 
 <!-- begin result -->
 > [!NOTE]
-> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 2.498 to 2.92 × 10⁻² in 10 ms, and 98 percent of the atoms end in the axial ground level. At the settings of the optimum of chapter 8, this model gives 7.03 × 10⁻², against 1.04 × 10⁻¹ in the model of chapter 8.
+> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 2.498 to 2.9 × 10⁻² in 10 ms, and 98 percent of the atoms end in the axial ground level. At the settings of the optimum of chapter 8, this model gives 7.0 × 10⁻², against 1.0 × 10⁻¹ in the model of chapter 8.
 <!-- end result -->
 
 <!-- begin bar -->
@@ -18,13 +18,13 @@ Chapter 8 freezes the atoms at their radial positions, but the radial motion, a 
 <!-- begin summary -->
 | | chapter 8 | chapter 9 |
 |---|---|---|
-| ⟨n⟩ after 10 ms, model of chapter 8 | 1.04 × 10⁻¹ | — |
-| ⟨n⟩ after 10 ms, model of chapter 9 | 7.03 × 10⁻² | 2.92 × 10⁻² |
+| ⟨n⟩ after 10 ms, model of chapter 8 | 1.0 × 10⁻¹ | — |
+| ⟨n⟩ after 10 ms, model of chapter 9 | 7.0 × 10⁻² | 2.9 × 10⁻² |
 | detuning of the control Δ/2π | 32.4 MHz | 37.6 MHz |
 | two-photon detuning of the tones δ/2π | +9.6 kHz | +5.5 kHz |
-| axial magnetic field B | +0.059 G | +0.055 G |
-| electro-optic modulator: frequency f_EOM, index β | 7770.6 MHz, 1.053 | 7790.9 MHz, 0.532 |
-| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2; back-reflection R | −935.9 MHz, 468.0 MHz; 0.50 | −956.2 MHz, 478.1 MHz; 0.50 |
+| axial magnetic field B | +59 mG | +55 mG |
+| electro-optic modulator: frequency f_EOM, index β | 7771 MHz, 1.053 | 7791 MHz, 0.532 |
+| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2; back-reflection R | −936 MHz, 468 MHz; 0.50 | −956 MHz, 478 MHz; 0.50 |
 | forward power at the atoms | 0.262 µW | 0.141 µW |
 <!-- end summary -->
 

@@ -6,7 +6,7 @@
 
 <!-- begin result -->
 > [!NOTE]
-> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 1.680 to 8.25 × 10⁻⁴ in 10 ms, and more than 99.9 percent of the atoms end in the axial ground level. At the settings of the optimum of chapter 1, this model gives 9.82 × 10⁻², against 1.04 × 10⁻⁴ in the model of chapter 1.
+> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 1.680 to 8.3 × 10⁻⁴ in 10 ms, and more than 99.9 percent of the atoms end in the axial ground level. At the settings of the optimum of chapter 1, this model gives 9.8 × 10⁻², against 1.0 × 10⁻⁴ in the model of chapter 1.
 <!-- end result -->
 
 <!-- begin bar -->
@@ -18,8 +18,8 @@ Chapter 1 treats the axial motion as a harmonic oscillator. In the lattice site,
 <!-- begin summary -->
 | | chapter 1 | chapter 2 |
 |---|---|---|
-| ⟨n⟩ after 10 ms, model of chapter 1 | 1.04 × 10⁻⁴ | — |
-| ⟨n⟩ after 10 ms, model of chapter 2 | 9.82 × 10⁻² | 8.25 × 10⁻⁴ |
+| ⟨n⟩ after 10 ms, model of chapter 1 | 1.0 × 10⁻⁴ | — |
+| ⟨n⟩ after 10 ms, model of chapter 2 | 9.8 × 10⁻² | 8.3 × 10⁻⁴ |
 | detuning of the control Δ/2π | 244.1 MHz | 104.1 MHz |
 | two-photon detuning of the tones δ/2π | +30.8 kHz | +25.8 kHz |
 | control: Ω_c/2π, power | 18.02 MHz, 0.68 µW | 11.61 MHz, 0.28 µW |
@@ -42,7 +42,7 @@ Chapter 1 treats the axial motion as a harmonic oscillator. In the lattice site,
 
 ![Cooling dynamics from the three initial temperatures](images/fig4_dynamics.png)
 
-*Figure 2.4. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->2.28 × 10⁻⁴<!--/v--> (colder) and <!--v:n10_hotter-->1.70 × 10⁻³<!--/v--> (hotter).*
+*Figure 2.4. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->2.3 × 10⁻⁴<!--/v--> (colder) and <!--v:n10_hotter-->1.7 × 10⁻³<!--/v--> (hotter).*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)
