@@ -12,7 +12,7 @@ Each number of the chapter is compared with a refined computation or with a mode
 
 ## Axial-motion truncation
 
-The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->46<!--/v--> bound levels of the lattice site (chapter 2); a recoil into higher levels counts as loss. The test removes levels and never adds them, since added levels would lie above the top of the site.
+The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->46<!--/v--> bound levels of the lattice site (chapter 2), and a recoil into higher levels counts as loss. The test removes levels and never adds them, since added levels would lie above the top of the site.
 
 <!-- begin truncation -->
 | N | ⟨n⟩ after 10 ms |
@@ -24,7 +24,7 @@ The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->46<!--/v--> bound 
 
 *Table V4.1. ⟨n⟩ after 10 ms against the number of axial levels.*
 
-Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->0.1<!--/v--> percent, and removing eight by <!--v:change_below8-->0.4<!--/v--> percent. The fraction of atoms lost in 10 ms is <!--v:lost-->8.5 × 10⁻⁶<!--/v-->. From the hotter initial temperature, whose thermal distribution reaches the top of the site, removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below_hotter-->0.5<!--/v--> percent; this measures the weight of the highest bound levels, which lie close to the top of the site and tunnel to the neighboring sites, and not a truncation of the basis.
+Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->0.1<!--/v--> percent, and removing eight by <!--v:change_below8-->0.4<!--/v--> percent. The fraction of atoms lost in 10 ms is <!--v:lost-->8.5 × 10⁻⁶<!--/v-->. From the hotter initial temperature, whose thermal distribution reaches the top of the site, removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below_hotter-->0.5<!--/v--> percent. This measures the weight of the highest bound levels, which lie close to the top of the site and tunnel to the neighboring sites, and not a truncation of the basis.
 
 ## Numerical routes
 
@@ -51,7 +51,7 @@ The solver for the block-diagonal density matrix is tested in [`core/test_lindbl
 
 ```bash
 cd 04_eom_aom
-python run.py      # results/*.json for the three initial temperatures; below 0.2 GB per process; needs the results of chapter 3
+python run.py      # results/*.json for the three initial temperatures, below 0.2 GB per process, needs the results of chapter 3
 python plots.py    # images/ and the generated tables and numbers of README.md and of the pages in details/
 python checks.py   # one line PASS or FAIL per check
 ```

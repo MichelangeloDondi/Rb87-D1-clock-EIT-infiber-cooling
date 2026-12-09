@@ -19,7 +19,8 @@
 | two-photon detuning of the tones δ/2π, and between the light-shifted clock states δ_eff/2π | +15.7 kHz, +6.8 kHz |
 | control: Ω_c/2π | 6.02 MHz |
 | probe: Ω_p/2π | 0.702 MHz |
-| probe ratio Ω_p/Ω_c; Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 0.1167; 1.0582 |
+| probe ratio Ω_p/Ω_c | 0.1167 |
+| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.0582 |
 | magnetic field along the fiber axis B | none |
 | acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −925 MHz, 462 MHz, −1 |
 | back-reflection R, a setting of at most 0.5 | 0.50, at this bound |
@@ -39,7 +40,7 @@ The optimum takes the largest back-reflection, R = <!--v:R-->0.5<!--/v-->, and a
 
 ![Optimization maps](../images/fig2_map.png)
 
-*Figure 4.2. ⟨n⟩ after 10 ms (a) and in the stationary state (b) on a grid of <!--v:map_grid-->7 × 7<!--/v--> detunings and probe ratios around the optimum (star). The offset ε of the narrow resonance from the red sideband, δ_eff, f_A and R are held, so that the powers follow the detuning; white lines are contours.*
+*__Fig. 4.2. Optimization maps.__ ⟨n⟩ after 10 ms (a) and in the stationary state (b) on a grid of <!--v:map_grid-->7 × 7<!--/v--> detunings and probe ratios around the optimum (star). The offset ε of the narrow resonance from the red sideband, δ_eff, f_A and R are held, so that the powers follow the detuning. White lines are contours.*
 
 The optimum lies at Δ/2π = <!--v:Delta-->28.5<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.1167<!--/v-->, against Δ/2π = <!--v:Delta_prev-->80.8<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio_prev-->0.0527<!--/v--> in chapter 3.
 
@@ -47,11 +48,11 @@ The optimum lies at Δ/2π = <!--v:Delta-->28.5<!--/v--> MHz and Ω_p/Ω_c = <!-
 
 The optimum of chapter 3, realized with one laser, gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->1.5 × 10⁻¹<!--/v--> in the model of this chapter, against <!--v:n10_prev-->1.7 × 10⁻³<!--/v--> in the model of chapter 3 (Fig. 4.3a): there the frequency shift f_A puts the F = 2 repumper where chapter 3 has it, and R gives it the Rabi frequency of chapter 3 within R ≤ 0.5 ([Appendix D](APPENDIX.md#d-optimum-search)). Re-optimizing lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain-->4.8<!--/v-->, to <!--v:n10-->3.3 × 10⁻²<!--/v-->, <!--v:factor-->20<!--/v--> times the value of chapter 3.
 
-A common change of the powers of the control and the probe by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.4<!--/v--> percent, against <!--v:power_tol_prev-->8.7<!--/v--> percent in chapter 3 (Fig. 4.3b). Over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ_eff, ⟨n⟩ after 10 ms rises by at most <!--v:delta_flat-->2<!--/v--> percent (Fig. 4.3c). Along this scan the other coordinates of the search, ε among them, are held, so that the optical powers change with δ_eff; it is not a scan at fixed laboratory powers ([Known limitations](../../README.md#known-limitations)).
+A common change of the powers of the control and the probe by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.4<!--/v--> percent, against <!--v:power_tol_prev-->8.7<!--/v--> percent in chapter 3 (Fig. 4.3b). Over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ_eff, ⟨n⟩ after 10 ms rises by at most <!--v:delta_flat-->2<!--/v--> percent (Fig. 4.3c). Along this scan the other coordinates of the search, ε among them, are held, so that the optical powers change with δ_eff. It is not a scan at fixed laboratory powers ([Known limitations](../../docs/LIMITATIONS.md)).
 
 ![Cooling at the optimum and its tolerances](../images/fig3_optimum.png)
 
-*Figure 4.3. (a) ⟨n⟩ against time from the default initial temperature, at the optimum, and at the optimum of chapter 3 in its own model and, realized with one laser, in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning between the light-shifted clock states, around the optimum.*
+*__Fig. 4.3. Cooling at the optimum and its tolerances.__ (a) ⟨n⟩ against time from the default initial temperature, at the optimum, and at the optimum of chapter 3 in its own model and, realized with one laser, in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning between the light-shifted clock states, around the optimum.*
 
 ## Initial temperature
 
@@ -64,7 +65,8 @@ A common change of the powers of the control and the probe by <!--v:power_step--
 | Ω_c/2π (MHz) | 6.34 | 6.02 | 5.74 |
 | probe ratio Ω_p/Ω_c | 0.0878 | 0.1167 | 0.1423 |
 | narrow width γ₊/2π (kHz) | 55.28 | 62.85 | 68.87 |
-| f_A, drive \|f_A\|/2 (MHz); R | −950, 475; 0.50 | −925, 462; 0.50 | −908, 454; 0.50 |
+| f_A, drive \|f_A\|/2 (MHz) | −950, 475 | −925, 462 | −908, 454 |
+| back-reflection R | 0.50 | 0.50 | 0.50 |
 | ⟨n⟩ after 10 ms | 3.0 × 10⁻² | 3.3 × 10⁻² | 3.6 × 10⁻² |
 | stationary ⟨n⟩ | 2.9 × 10⁻² | 3.1 × 10⁻² | 3.4 × 10⁻² |
 | fraction lost in 10 ms | 8.8 × 10⁻⁸ | 8.5 × 10⁻⁶ | 6.3 × 10⁻⁴ |
@@ -72,11 +74,11 @@ A common change of the powers of the control and the probe by <!--v:power_step--
 
 *Table 4.6. The optimum for each initial temperature, radial/axial.*
 
-At the settings of the default optimum, the colder and the hotter initial temperatures reach ⟨n⟩ after 10 ms = <!--v:at_default_colder-->3.15 × 10⁻²<!--/v--> and <!--v:at_default_hotter-->4.50 × 10⁻²<!--/v-->; their own optima lower these by factors of <!--v:gain_colder-->1.06<!--/v--> and <!--v:gain_hotter-->1.27<!--/v-->, to <!--v:n10_colder-->3.0 × 10⁻²<!--/v--> and <!--v:n10_hotter-->3.6 × 10⁻²<!--/v-->. At its own optimum the narrow resonance is γ₊/2π = <!--v:width_colder-->55.28<!--/v--> kHz wide for the colder initial temperature and <!--v:width_hotter-->68.87<!--/v--> kHz for the hotter one, against <!--v:width-->62.85<!--/v--> kHz for the default one.
+At the settings of the default optimum, the colder and the hotter initial temperatures reach ⟨n⟩ after 10 ms = <!--v:at_default_colder-->3.15 × 10⁻²<!--/v--> and <!--v:at_default_hotter-->4.50 × 10⁻²<!--/v-->, and their own optima lower these by factors of <!--v:gain_colder-->1.06<!--/v--> and <!--v:gain_hotter-->1.27<!--/v-->, to <!--v:n10_colder-->3.0 × 10⁻²<!--/v--> and <!--v:n10_hotter-->3.6 × 10⁻²<!--/v-->. At its own optimum the narrow resonance is γ₊/2π = <!--v:width_colder-->55.28<!--/v--> kHz wide for the colder initial temperature and <!--v:width_hotter-->68.87<!--/v--> kHz for the hotter one, against <!--v:width-->62.85<!--/v--> kHz for the default one.
 
 ![Cooling from the three initial temperatures](../images/fig4_dynamics.png)
 
-*Figure 4.4. (a) ⟨n⟩ against time from the three initial temperatures, each at its own optimum. (b) The populations P_n of the axial levels from the default initial temperature at its optimum, at <!--v:dynamics_times-->0, 0.3, 1, 3 and 10<!--/v--> ms.*
+*__Fig. 4.4. Cooling from the three initial temperatures.__ (a) ⟨n⟩ against time from the three initial temperatures, each at its own optimum. (b) The populations P_n of the axial levels from the default initial temperature at its optimum, at <!--v:dynamics_times-->0, 0.3, 1, 3 and 10<!--/v--> ms.*
 
 ## Two basins of the search
 

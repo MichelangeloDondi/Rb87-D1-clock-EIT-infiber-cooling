@@ -24,38 +24,39 @@ Chapter 8 freezes the atoms at their radial positions, but the radial motion, a 
 | two-photon detuning of the tones δ/2π | +9.6 kHz | +5.5 kHz |
 | axial magnetic field B | +59 mG | +55 mG |
 | electro-optic modulator: frequency f_EOM, index β | 7771 MHz, 1.053 | 7791 MHz, 0.532 |
-| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2; back-reflection R | −936 MHz, 468 MHz; 0.50 | −956 MHz, 478 MHz; 0.50 |
+| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2 | −936 MHz, 468 MHz | −956 MHz, 478 MHz |
+| back-reflection R | 0.50 | 0.50 |
 | forward power at the atoms | 0.262 µW | 0.141 µW |
 <!-- end summary -->
 
-*Table 9.1. ⟨n⟩ after 10 ms and the settings of chapters 8 and 9 for the default initial temperature, <!--v:T_radial-->200<!--/v--> µK radial and <!--v:T_axial-->30<!--/v--> µK axial, with every atom initially in |F = 1, m_F = −1⟩; ⟨n⟩ is the mean over the atoms still trapped.*
+*Table 9.1. ⟨n⟩ after 10 ms and the settings of chapters 8 and 9 for the default initial temperature, <!--v:T_radial-->200<!--/v--> µK radial and <!--v:T_axial-->30<!--/v--> µK axial, with every atom initially in |F = 1, m_F = −1⟩. ⟨n⟩ is the mean over the atoms still trapped.*
 
 ![The D1 manifold with the paths through F′ = 1 at the optimum](images/fig1_scheme.png)
 
-*Figure 9.1. The sixteen D1 sublevels and the four tones at the optimum, on the fiber axis. Each Λ system is coherent through both excited hyperfine levels: the clock system (vermilion) through |2′,0⟩ and |1′,0⟩, the second (purple) through |2′,+1⟩ and |1′,+1⟩.*
+*__Fig. 9.1. The sixteen D1 sublevels and the four tones at the optimum, on the fiber axis.__ Each Λ system is coherent through both excited hyperfine levels: the clock system (vermilion) through |2′,0⟩ and |1′,0⟩, the second (purple) through |2′,+1⟩ and |1′,+1⟩.*
 
 ![Optimization maps](images/fig2_map.png)
 
-*Figure 9.2. ⟨n⟩ of the moving cloud after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). At a small probe ratio, ⟨n⟩ does not reach its stationary value within 10 ms.*
+*__Fig. 9.2. Optimization maps.__ ⟨n⟩ of the moving cloud after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). At a small probe ratio, ⟨n⟩ does not reach its stationary value within 10 ms.*
 
 ![Cooling at the optimum and its tolerances](images/fig3_optimum.png)
 
-*Figure 9.3. ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 8, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff between the light-shifted clock states (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.3<!--/v--> percent.*
+*__Fig. 9.3. Cooling at the optimum and its tolerances.__ ⟨n⟩ against time at the optimum and at that of chapter 8, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.3<!--/v--> percent.*
 
 ![Cooling dynamics](images/fig4_dynamics.png)
 
-*Figure 9.4. ⟨n⟩ of the moving cloud against time from the default initial temperature (a), and the populations P_n of the axial levels (b). After 10 ms, ⟨n⟩ lies <!--v:close-->6<!--/v--> percent above its stationary value.*
+*__Fig. 9.4. Cooling dynamics.__ ⟨n⟩ of the moving cloud against time from the default initial temperature (a), and the populations P_n of the axial levels (b). After 10 ms, ⟨n⟩ lies <!--v:close-->6<!--/v--> percent above its stationary value.*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)
 
-*Figure 9.5. The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) of each Λ system (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies 95.8 kHz above the red sideband, where S is 33 times its value at the blue sideband.*
+*__Fig. 9.5. The Fano profile at the optimum.__ Moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) of each Λ system (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies 95.8 kHz above the red sideband, where S is 33 times its value at the blue sideband.*
 <!-- end fano -->
 
 <!-- begin orbits -->
 ![The radial motion at the optimum](images/fig6_orbits.png)
 
-*Figure 9.6. The stationary ⟨n⟩ of an atom at rest against its distance from the axis (a), and ⟨n⟩ of the cloud against time (b), of one atom along its orbit (c) and of the atoms of each orbit after 10 ms (d), moving and at rest. Moving through the region of best cooling, the atoms end 14 times below the same atoms at rest.*
+*__Fig. 9.6. The radial motion at the optimum.__ The stationary ⟨n⟩ of an atom at rest against its distance from the axis (a), and ⟨n⟩ of the cloud against time (b), of one atom along its orbit (c) and of the atoms of each orbit after 10 ms (d), moving and at rest. Moving through the region of best cooling, the atoms end 14 times below the same atoms at rest.*
 <!-- end orbits -->
 
 [Chapter 10](../10_trajectories/README.md) follows each atom with its full internal and axial state as quantum trajectories, which test this quasi-static description and add the transverse recoil of every spontaneous photon.

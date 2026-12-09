@@ -76,7 +76,7 @@ for q, f, tol in expect:
 g = table["electronic g-factors g_J(5S₁/₂) and g_J(5P₁/₂)"].replace(" ", "").split("and")
 if abs(float(re.sub(r"\(\d+\)", "", g[0])) - K.LEVELS["5S1/2"]["g_J"]) > 1e-12 or abs(float(g[1]) - K.LEVELS["5P1/2"]["g_J"]) > 1e-12:
     bad.append("g_J against LEVELS")
-gi = table["nuclear spin I; nuclear g-factor g_I"].split(";")[1].strip()
+gi = table["nuclear g-factor g_I"].strip()
 if abs(float(re.sub(r"\(\d+\)", "", gi).replace(" ", "").replace("−", "-")) - K.G_I) > 1e-15:
     bad.append("g_I against G_I")
 if "2.537 × 10⁻²⁹" not in table["reduced dipole matrix element ⟨J = 1/2‖er‖J′ = 1/2⟩"] or abs(K.D1["dipole_Cm"] - 2.537e-29) > 1e-33:

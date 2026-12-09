@@ -19,12 +19,13 @@
 | two-photon detuning δ/2π | +30.8 kHz |
 | control: Ω_c/2π, power | 18.02 MHz, 0.68 µW |
 | probe: Ω_p/2π, power | 0.245 MHz, 0.37 nW |
-| probe ratio Ω_p/Ω_c; Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 0.0136; 1.1025 |
+| probe ratio Ω_p/Ω_c | 0.0136 |
+| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.1025 |
 | ⟨n⟩ after 10 ms | 1.0 × 10⁻⁴ |
 | stationary ⟨n⟩ | 8.4 × 10⁻⁵ |
 <!-- end optimum -->
 
-*Table 1.3. The optimum of the three-level model for the default initial temperature. The powers are those of a guided LP01 beam that produces the stated Rabi frequency on the fiber axis ([Appendix B](APPENDIX.md#b-rabi-frequencies-and-powers)); the probe ratio Ω_p/Ω_c and Ω²/[4ω_z(Δ + ω_z)] are defined in [section 0.7](../../00_theory/details/RATES.md#07-cooling-condition-and-cooling-limit).*
+*Table 1.3. The optimum of the three-level model for the default initial temperature. The powers are those of a guided LP01 beam that produces the stated Rabi frequency on the fiber axis ([Appendix B](APPENDIX.md#b-rabi-frequencies-and-powers)). The probe ratio Ω_p/Ω_c and Ω²/[4ω_z(Δ + ω_z)] are defined in [section 0.7](../../00_theory/details/RATES.md#07-cooling-condition-and-cooling-limit).*
 
 The settings are optimized with the master equation. At every point (Δ, r) of Fig. 1.3, at δ = 0, the common power is optimized through Ω²/[4ω_z(Δ + ω_z)], and the best point is then refined in all four settings simultaneously. The closed forms place the narrow resonance where the master equation places it: at δ = 0 the best value of Ω²/[4ω_z(Δ + ω_z)] is <!--v:p0-->1.0003<!--/v-->. At the lattice Lamb–Dicke parameter, however, they overestimate the cooling rate and underestimate the stationary occupation ([closed-form validity](BENCHMARK.md#closed-form-validity)).
 
@@ -32,7 +33,7 @@ The settings are optimized with the master equation. At every point (Δ, r) of F
 
 ![Optimization maps](../images/fig3_map.png)
 
-*Figure 1.3. ⟨n⟩ after 10 ms (a) and in the stationary state (b) over the detuning and the probe ratio, each at its best common power and at δ = 0; white lines are contours. The optimum after 10 ms (star) lies at finite settings, whereas the stationary ⟨n⟩ decreases monotonically toward a weak probe and a large detuning.*
+*__Fig. 1.3. Optimization maps.__ ⟨n⟩ after 10 ms (a) and in the stationary state (b) over the detuning and the probe ratio, each at its best common power and at δ = 0. White lines are contours. The optimum after 10 ms (star) lies at finite settings, whereas the stationary ⟨n⟩ decreases monotonically toward a weak probe and a large detuning.*
 
 The stationary ⟨n⟩ has no minimum at finite settings (Fig. 1.3b): it falls as the probe weakens and Δ grows, yet it exceeds (Γ/4Δ)² by a factor that grows with Δ, from <!--v:excess_low-->1.19<!--/v--> at Δ/2π = 25 MHz to <!--v:excess_high-->3.37<!--/v--> at 1.6 GHz for r = 0.003 (Fig. 1.2c). At the same time the cooling slows, because the narrow width decreases as Δ⁻¹, Eq. (0.21), and a weak probe drives the red sideband slowly. The optimum after 10 ms therefore lies where the cooling is just complete within that time (Fig. 1.4a), and its stationary ⟨n⟩, <!--v:nss-->8.4 × 10⁻⁵<!--/v-->, stays above the limit (Γ/4Δ)² = <!--v:floor-->3.47 × 10⁻⁵<!--/v-->.
 
@@ -42,7 +43,7 @@ A nonzero two-photon detuning lowers ⟨n⟩ after 10 ms by <!--v:gain-->8<!--/v
 
 ![Cooling at the optimum and its tolerances](../images/fig4_optimum.png)
 
-*Figure 1.4. (a) ⟨n⟩ against time from the default initial temperature, at the optimum, at the best settings with δ = 0 (Δ/2π = <!--v:Delta0-->226.3<!--/v--> MHz, Ω_p/Ω_c = <!--v:ratio0-->0.0150<!--/v-->, ⟨n⟩ = <!--v:n10_0-->1.1 × 10⁻⁴<!--/v--> after 10 ms), and from the closed-form rate equation at those settings, which relaxes at W = <!--v:W_closed-->3.2 × 10³<!--/v--> s⁻¹ toward <!--v:nss_closed-->4.0 × 10⁻⁵<!--/v-->, whereas the master equation reaches <!--v:nss0-->9.2 × 10⁻⁵<!--/v--> in the stationary state. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of both powers and against δ, around the optimum.*
+*__Fig. 1.4. Cooling at the optimum and its tolerances.__ (a) ⟨n⟩ against time from the default initial temperature, at the optimum, at the best settings with δ = 0 (Δ/2π = <!--v:Delta0-->226.3<!--/v--> MHz, Ω_p/Ω_c = <!--v:ratio0-->0.0150<!--/v-->, ⟨n⟩ = <!--v:n10_0-->1.1 × 10⁻⁴<!--/v--> after 10 ms), and from the closed-form rate equation at those settings, which relaxes at W = <!--v:W_closed-->3.2 × 10³<!--/v--> s⁻¹ toward <!--v:nss_closed-->4.0 × 10⁻⁵<!--/v-->, whereas the master equation reaches <!--v:nss0-->9.2 × 10⁻⁵<!--/v--> in the stationary state. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of both powers and against δ, around the optimum.*
 
 ## Initial temperature
 
@@ -68,7 +69,7 @@ From the colder initial temperature (⟨n⟩ = <!--v:nstart_colder-->0.617<!--/v
 
 ![Cooling dynamics from the three initial temperatures](../images/fig5_dynamics.png)
 
-*Figure 1.5. (a) ⟨n⟩ against time from the three initial temperatures, each at its own optimum. (b) The populations P_n of the axial levels from the default initial temperature at its optimum, at 0, 0.3, 1, 3 and 10 ms: the low levels empty within a few milliseconds, while the levels above n ≈ 5, for which the Lamb–Dicke expansion fails, cool slowly and leave a long tail. The small rise at the highest kept level, at populations below 10⁻⁷, results from truncating the motion at that level, and the [validation](VALIDATION.md) bounds its weight.*
+*__Fig. 1.5. Cooling dynamics from the three initial temperatures.__ (a) ⟨n⟩ against time from the three initial temperatures, each at its own optimum. (b) The populations P_n of the axial levels from the default initial temperature at its optimum, at 0, 0.3, 1, 3 and 10 ms: the low levels empty within a few milliseconds, while the levels above n ≈ 5, for which the Lamb–Dicke expansion fails, cool slowly and leave a long tail. The small rise at the highest kept level, at populations below 10⁻⁷, results from truncating the motion at that level, and the [validation](VALIDATION.md) bounds its weight.*
 
 ## Discussion
 

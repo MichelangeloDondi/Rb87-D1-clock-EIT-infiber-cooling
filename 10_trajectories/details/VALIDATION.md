@@ -8,11 +8,11 @@
 **Contents:** [Atoms at rest](#atoms-at-rest) · [Radial energy](#radial-energy) · [Numerical parameters](#numerical-parameters) · [Reproduction](#reproduction)
 <!-- end contents -->
 
-The trajectories are tested in three ways: atoms at rest against the master equation, which the trajectories unravel exactly; the radial energy against the recoil of the photons; and the numerical parameters, changed one at a time. [`checks.py`](../checks.py) asserts each test.
+The trajectories are tested in three ways: (i) atoms at rest against the master equation, which the trajectories unravel exactly, (ii) the radial energy against the recoil of the photons, and (iii) the numerical parameters, changed one at a time. [`checks.py`](../checks.py) asserts each test.
 
 ## Atoms at rest
 
-An atom at rest at a fixed radius obeys the master equation of chapter 8 at that radius, so that the mean of its trajectories must agree with that equation within the statistical error. Table V10.1 compares <!--v:count-->10000<!--/v--> trajectories of an atom on the axis and of one off the axis with the master equation, at the optimum of chapter 9; along the whole curve they stay within <!--v:z_max-->2.3<!--/v--> standard errors of it.
+An atom at rest at a fixed radius obeys the master equation of chapter 8 at that radius, so that the mean of its trajectories must agree with that equation within the statistical error. Table V10.1 compares <!--v:count-->10000<!--/v--> trajectories of an atom on the axis and of one off the axis with the master equation, at the optimum of chapter 9. Along the whole curve they stay within <!--v:z_max-->2.3<!--/v--> standard errors of it.
 
 <!-- begin fixed -->
 | atom at rest | ⟨n⟩ after 0.1 ms | after 1 ms | after 10 ms | fraction lost in 10 ms | largest deviation |
@@ -21,7 +21,7 @@ An atom at rest at a fixed radius obeys the master equation of chapter 8 at that
 | r = 11.9 µm, p = 0.517 | 2.403 ± 0.030 / 2.46 | 1.436 ± 0.022 / 1.47 | (6.90 ± 0.22) × 10⁻² / 6.86 × 10⁻² | 2.0 × 10⁻⁴ / 2.7 × 10⁻⁴ | 2.3 at 0.01 ms |
 <!-- end fixed -->
 
-*Table V10.1. ⟨n⟩ of the trajectories of an atom at rest, with its standard error, against the master equation of chapter 8 (trajectories / master equation); the fraction lost in 10 ms; and the largest deviation along the curve, in standard errors, with its time. p is the intensity of the guided mode relative to its value on the axis.*
+*Table V10.1. ⟨n⟩ of the trajectories of an atom at rest, with its standard error, against the master equation of chapter 8 (trajectories / master equation), the fraction lost in 10 ms, and the largest deviation along the curve in standard errors, with its time. p is the intensity of the guided mode relative to its value on the axis.*
 
 ## Radial energy
 
@@ -29,7 +29,7 @@ Between photons the radial energy, the kinetic energy plus V(r), changes only by
 
 ## Numerical parameters
 
-At the optimum, a stratified subset of <!--v:validation_count-->30044<!--/v--> trajectories, the first ones of each atom, is run again with one numerical parameter changed and the same random numbers. Every change leaves ⟨n⟩ after 10 ms within <!--v:significance-->2.5<!--/v--> standard errors of the paired difference, the largest at <!--v:worst-->1.5<!--/v--> (Table V10.2). The standard errors of the differences, <!--v:sem_low-->3.8<!--/v--> to <!--v:sem_high-->4.3<!--/v--> percent of ⟨n⟩, bound the effects that these tests resolve; chapter 9 converges the same axial levels within two percent.
+At the optimum, a stratified subset of <!--v:validation_count-->30044<!--/v--> trajectories, the first ones of each atom, is run again with one numerical parameter changed and the same random numbers. Every change leaves ⟨n⟩ after 10 ms within <!--v:significance-->2.5<!--/v--> standard errors of the paired difference, the largest at <!--v:worst-->1.5<!--/v--> (Table V10.2). The standard errors of the differences, <!--v:sem_low-->3.8<!--/v--> to <!--v:sem_high-->4.3<!--/v--> percent of ⟨n⟩, bound the effects that these tests resolve. Chapter 9 converges the same axial levels within two percent.
 
 <!-- begin numerics -->
 | change | ⟨n⟩ after 10 ms | difference from the reference | in standard errors |
@@ -48,7 +48,7 @@ The reference run repeats these trajectories with the random numbers of the opti
 
 ```bash
 cd 10_trajectories
-python run.py      # results/*.json; up to 0.8 GB per process; needs the results of chapter 9
+python run.py      # results/*.json, up to 0.8 GB per process, needs the results of chapter 9
 python plots.py    # images/ and the generated tables and numbers of README.md and of the pages in details/
 python checks.py   # one line PASS or FAIL per check
 ```

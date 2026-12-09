@@ -50,7 +50,7 @@ The narrow state is narrower than the bare transition by the ratio of its light 
 
 ![Light shift and widths of the dressed states](../images/fig2_dressed_states.png)
 
-*Figure 0.2. The dressed states against the Rabi frequency, at Δ/2π = <!--v:Delta-->250<!--/v--> MHz. (a) The light shift δ₊ of the narrow state, Eq. (0.7), and its limit Ω²/4Δ. (b) The widths of the narrow and broad states, Eq. (0.8). Circles are the eigenvalues of the non-Hermitian Hamiltonian of |B⟩ and |e⟩; the horizontal line marks ω_z and the vertical line the cooling condition, Eq. (0.19).*
+*__Fig. 0.2. Light shift and widths of the dressed states.__ The dressed states against the Rabi frequency, at Δ/2π = <!--v:Delta-->250<!--/v--> MHz. (a) The light shift δ₊ of the narrow state, Eq. (0.7), and its limit Ω²/4Δ. (b) The widths of the narrow and broad states, Eq. (0.8). Circles are the eigenvalues of the non-Hermitian Hamiltonian of |B⟩ and |e⟩. The horizontal line marks ω_z and the vertical line the cooling condition, Eq. (0.19).*
 
 ## 0.4 Excitation spectrum
 
@@ -76,7 +76,7 @@ because sin²θ = δ₊/(Δ + 2δ₊) and cos²θ = (Δ + δ₊)/(Δ + 2δ₊). 
 
 ![Excitation spectrum of the probe](../images/fig1_excitation_spectrum.png)
 
-*Figure 0.1. The excitation rate of an atom in |g₁⟩ by a weak probe, Eq. (0.10), in units of S₀ = Ω_p²/Γ, the excitation rate on resonance without the control, at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and with Ω_c at the cooling condition, Eq. (0.19). (a) The broad and the narrow resonance. (b) The region of the motional sidebands: the spectrum vanishes on the carrier, δ = 0, and the narrow resonance lies on the red sideband, δ = +ω_z, where the absorption removes one motional quantum and the cooling samples it (▼); the heating samples it on the blue sideband, δ = −ω_z (▲). Circles are the eigenvalues of the non-Hermitian Hamiltonian of the Λ system.*
+*__Fig. 0.1. Excitation spectrum of the probe.__ The excitation rate of an atom in |g₁⟩ by a weak probe, Eq. (0.10), in units of S₀ = Ω_p²/Γ, the excitation rate on resonance without the control, at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and with Ω_c at the cooling condition, Eq. (0.19). (a) The broad and the narrow resonance. (b) The region of the motional sidebands: the spectrum vanishes on the carrier, δ = 0, and the narrow resonance lies on the red sideband, δ = +ω_z, where the absorption removes one motional quantum and the cooling samples it (▼), while the heating samples it on the blue sideband, δ = −ω_z (▲). Circles are the eigenvalues of the non-Hermitian Hamiltonian of the Λ system.*
 
 ## References
 

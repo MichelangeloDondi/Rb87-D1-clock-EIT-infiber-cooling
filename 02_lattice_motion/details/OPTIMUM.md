@@ -19,7 +19,8 @@
 | two-photon detuning δ/2π | +25.8 kHz |
 | control: Ω_c/2π, power | 11.61 MHz, 0.28 µW |
 | probe: Ω_p/2π, power | 0.519 MHz, 1.68 nW |
-| probe ratio Ω_p/Ω_c; Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 0.0447; 1.0727 |
+| probe ratio Ω_p/Ω_c | 0.0447 |
+| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.0727 |
 | ⟨n⟩ after 10 ms | 8.3 × 10⁻⁴ |
 | population of the axial ground level after 10 ms | 0.9994 |
 | stationary ⟨n⟩ | 6.8 × 10⁻⁴ |
@@ -31,17 +32,17 @@
 
 ![Optimization maps](../images/fig2_map.png)
 
-*Figure 2.2. ⟨n⟩ after 10 ms (a) and in the stationary state (b) over the detuning and the probe ratio around the optimum (star), with ε and δ held; white lines are contours.*
+*__Fig. 2.2. Optimization maps.__ ⟨n⟩ after 10 ms (a) and in the stationary state (b) over the detuning and the probe ratio around the optimum (star), with ε and δ held. White lines are contours.*
 
 ## Comparison with chapter 1, and tolerances
 
 At the settings of the optimum of chapter 1, the lattice site gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->9.8 × 10⁻²<!--/v-->, against <!--v:n10_prev-->1.0 × 10⁻⁴<!--/v--> in the harmonic model of chapter 1 (Fig. 2.3a). The optimum moves from Δ/2π = <!--v:Delta_prev-->244.1<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio_prev-->0.0136<!--/v--> in chapter 1 to Δ/2π = <!--v:Delta-->104.1<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.0447<!--/v-->, and brings ⟨n⟩ after 10 ms to <!--v:n10-->8.3 × 10⁻⁴<!--/v-->, a factor of <!--v:gain-->119<!--/v--> below the value at the settings of chapter 1 and <!--v:factor-->7.9<!--/v--> times the value of chapter 1 in its own model. The lower detuning widens the narrow resonance from γ₊/2π = <!--v:width1-->7.80<!--/v--> kHz to <!--v:width2-->17.73<!--/v--> kHz, Eq. (0.8), so that it covers the red sidebands of more levels ([anharmonic red sidebands](SIDEBANDS.md#anharmonic-red-sidebands)), and the stronger probe raises the on-resonance cooling rate, (2η)²Ω_p²/Γ, Eq. (0.21), by a factor of <!--v:probe_gain-->4.5<!--/v-->. The limit (Γ/4Δ)² rises from <!--v:floor_prev-->3.5 × 10⁻⁵<!--/v--> to <!--v:floor-->1.9 × 10⁻⁴<!--/v-->, and the stationary ⟨n⟩ is <!--v:nss-->6.8 × 10⁻⁴<!--/v-->.
 
-The optimum is also broader than that of chapter 1: a common change of both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->10.7<!--/v--> percent, against a factor of <!--v:power_rise_prev-->13<!--/v--> in chapter 1, and over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ it rises by at most <!--v:delta_flat-->3<!--/v--> percent (Fig. 2.3b, c). Along the scan in the two-photon detuning the other coordinates of the search, ε among them, are held, so that the optical powers change with δ; it is not a scan at fixed laboratory powers ([Known limitations](../../README.md#known-limitations)). The two-photon detuning is therefore determined only to a few kilohertz.
+The optimum is also broader than that of chapter 1: a common change of both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->10.7<!--/v--> percent, against a factor of <!--v:power_rise_prev-->13<!--/v--> in chapter 1, and over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ it rises by at most <!--v:delta_flat-->3<!--/v--> percent (Fig. 2.3b, c). Along the scan in the two-photon detuning the other coordinates of the search, ε among them, are held, so that the optical powers change with δ. It is not a scan at fixed laboratory powers ([Known limitations](../../docs/LIMITATIONS.md)). The two-photon detuning is therefore determined only to a few kilohertz.
 
 ![Cooling at the optimum and its tolerances](../images/fig3_optimum.png)
 
-*Figure 2.3. (a) ⟨n⟩ against time from the default initial temperature, at the optimum, and at the optimum of chapter 1 in its harmonic model and in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning, around the optimum.*
+*__Fig. 2.3. Cooling at the optimum and its tolerances.__ (a) ⟨n⟩ against time from the default initial temperature, at the optimum, and at the optimum of chapter 1 in its harmonic model and in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning, around the optimum.*
 
 ## Initial temperature
 
@@ -65,10 +66,10 @@ The optimum follows the thermal distribution of each initial temperature. The ho
 
 ![Cooling dynamics from the three initial temperatures](../images/fig4_dynamics.png)
 
-*Figure 2.4. (a) ⟨n⟩ against time from the three initial temperatures, each at its own optimum. (b) The populations P_n of the axial levels from the default initial temperature at its optimum, at 0, 0.3, 1, 3 and 10 ms. After 10 ms the levels from n = 5 up keep populations of a few 10⁻⁷ each, the remainder of the thermal tail, which together make up <!--v:tail-->18<!--/v--> percent of ⟨n⟩. The small rise at the highest kept level, at populations below 10⁻⁷, results from truncating the motion at that level, and the [validation](VALIDATION.md) bounds its weight.*
+*__Fig. 2.4. Cooling dynamics from the three initial temperatures.__ (a) ⟨n⟩ against time from the three initial temperatures, each at its own optimum. (b) The populations P_n of the axial levels from the default initial temperature at its optimum, at 0, 0.3, 1, 3 and 10 ms. After 10 ms the levels from n = 5 up keep populations of a few 10⁻⁷ each, the remainder of the thermal tail, which together make up <!--v:tail-->18<!--/v--> percent of ⟨n⟩. The small rise at the highest kept level, at populations below 10⁻⁷, results from truncating the motion at that level, and the [validation](VALIDATION.md) bounds its weight.*
 
 ## Discussion
 
-The anharmonicity of the site is a large correction to the model of chapter 1. At the optimum of chapter 1 the narrow resonance addresses only the lowest red sidebands, and the levels above them, which hold much of a thermal cloud at 30 µK, cool slowly. Re-optimizing recovers most of this loss by widening the resonance; the remaining cost is the higher limit (Γ/4Δ)² of a wider resonance at a smaller detuning. The resonance width is therefore set by the spread of the red sidebands over the occupied levels, about nE_r for the level n, and no longer by the cooling time alone. At a fixed temperature about k_BT/ħω_z levels are occupied, so the spread of their red sidebands, about k_BT E_r/ħω_z, falls as the inverse square root of the lattice power. The wider resonance also tolerates more of the radial variation of the light shift: it stays within half its width of the red sideband out to r = <!--v:r_tol-->2.6<!--/v--> µm from the axis, against <!--v:r_tol_prev-->2.3<!--/v--> µm in chapter 1, and <!--v:inside-->7<!--/v--> percent of a cloud at 200 µK lie within that distance. Chapters 8 to 10 address the radial distribution of the atoms.
+The anharmonicity of the site is a large correction to the model of chapter 1. At the optimum of chapter 1 the narrow resonance addresses only the lowest red sidebands, and the levels above them, which hold much of a thermal cloud at 30 µK, cool slowly. Re-optimizing recovers most of this loss by widening the resonance. The remaining cost is the higher limit (Γ/4Δ)² of a wider resonance at a smaller detuning. The resonance width is therefore set by the spread of the red sidebands over the occupied levels, about nE_r for the level n, and no longer by the cooling time alone. At a fixed temperature about k_BT/ħω_z levels are occupied, so the spread of their red sidebands, about k_BT E_r/ħω_z, falls as the inverse square root of the lattice power. The wider resonance also tolerates more of the radial variation of the light shift: it stays within half its width of the red sideband out to r = <!--v:r_tol-->2.6<!--/v--> µm from the axis, against <!--v:r_tol_prev-->2.3<!--/v--> µm in chapter 1, and <!--v:inside-->7<!--/v--> percent of a cloud at 200 µK lie within that distance. Chapters 8 to 10 address the radial distribution of the atoms.
 
 From chapter 3 on, the axial motion is that of the site. Chapter 3 replaces the Λ system by the sixteen sublevels of the D1 line.

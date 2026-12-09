@@ -10,7 +10,7 @@
 
 ## 0.6 Cooling and heating rates
 
-After the transition |D, n⟩ → |e, n − 1⟩, the atom evolves within the dressed states at the initial energy plus one motional quantum, E = Δ + ω_z, until it decays; after |D, n⟩ → |e, n + 1⟩ it does so at E = Δ − ω_z. To second order in H₁, Eq. (0.12), the rates of the two processes are n A₋ and (n + 1) A₊, with [1, 2]
+After the transition |D, n⟩ → |e, n − 1⟩, the atom evolves within the dressed states at the initial energy plus one motional quantum, E = Δ + ω_z, until it decays. After |D, n⟩ → |e, n + 1⟩, it does so at E = Δ − ω_z. To second order in H₁, Eq. (0.12), the rates of the two processes are n A₋ and (n + 1) A₊, with [1, 2]
 
 ```math
 A_\mp = \Gamma V^2\left|G_\Omega(\Delta \pm \omega_z)\right|^2 = \frac{(2\eta)^2\Omega_p^2\Omega_c^2}{4\Omega^2} \frac{\Gamma}{\left(\Delta \pm \omega_z \mp \Omega^2/4\omega_z\right)^2 + \Gamma^2/4}, \qquad (0.15)
@@ -66,7 +66,7 @@ A stronger probe saturates the narrow resonance, and the cooling rate of the occ
 
 ![Cooling and heating rates](../images/fig3_rates.png)
 
-*Figure 0.3. (a) The cooling and heating rates, Eq. (0.15), and (b) the stationary occupation against Ω²/[4ω_z(Δ + ω_z)], which is 1 at the cooling condition, Eq. (0.19), at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.015<!--/v-->; the dotted line is the limit (Γ/4Δ)². (c) At the cooling condition, against the detuning: the stationary occupation (Γ/4Δ)², Eq. (0.20), and the ratio γ₊/ω_z of the narrow width to the trap frequency, Eq. (0.21), which bounds the cooling rate through Eq. (0.22).*
+*__Fig. 0.3. Cooling and heating rates.__ (a) The two rates, Eq. (0.15), and (b) the stationary occupation against Ω²/[4ω_z(Δ + ω_z)], which is 1 at the cooling condition, Eq. (0.19), at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.015<!--/v-->. The dotted line is the limit (Γ/4Δ)². (c) At the cooling condition, against the detuning: the stationary occupation (Γ/4Δ)², Eq. (0.20), and the ratio γ₊/ω_z of the narrow width to the trap frequency, Eq. (0.21), which bounds the cooling rate through Eq. (0.22).*
 
 ## 0.8 Lattice parameters
 
@@ -80,7 +80,7 @@ The rate equation (0.17) maps a thermal distribution onto a thermal distribution
 
 ![Cooling dynamics from the three initial temperatures](../images/fig4_dynamics.png)
 
-*Figure 0.4. The rate equation (0.17) at the settings of Table 0.1. (a) ⟨n⟩ against time from the three initial temperatures of the study, radial/axial. (b) The populations P_n of the axial levels from the default initial temperature at 0, 0.3, 1, 3 and 10 ms; the distribution remains thermal while it cools.*
+*__Fig. 0.4. Cooling dynamics from the three initial temperatures.__ The rate equation (0.17) at the settings of Table 0.1. (a) ⟨n⟩ against time from the three initial temperatures of the study, radial/axial. (b) The populations P_n of the axial levels from the default initial temperature at 0, 0.3, 1, 3 and 10 ms. The distribution remains thermal while it cools.*
 
 ## 0.10 Validity and outlook
 

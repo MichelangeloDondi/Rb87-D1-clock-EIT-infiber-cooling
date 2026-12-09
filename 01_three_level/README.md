@@ -29,28 +29,28 @@ This chapter applies the theory of [chapter 0](../00_theory/README.md) to the Λ
 
 ![The three levels of the model at the optimum](images/fig1_scheme.png)
 
-*Figure 1.1. The three levels of the model and the two tones at the optimum, with the dipole factor, Rabi frequency, detuning and saturation parameter of each transition in the table below the scheme. The control (a2) and the probe (b2) reach |2′,0⟩ from the clock states, whose dark state is shaded (vermilion). <!--v:annotations-->Red marks what this chapter adds: the axial levels n of each clock state.<!--/v-->*
+*__Fig. 1.1. The three levels of the model at the optimum.__ The two tones drive the three levels, and the table below the scheme gives the dipole factor, Rabi frequency, detuning and saturation parameter of each transition. The control (a2) and the probe (b2) reach |2′,0⟩ from the clock states, whose dark state is shaded (vermilion). <!--v:annotations-->Red marks what this chapter adds: the axial levels n of each clock state.<!--/v-->*
 
 ![Closed forms against the master equation](images/fig2_benchmark.png)
 
-*Figure 1.2. The closed forms (dashed) against the master equation at η = <!--v:eta-->0.110<!--/v--> (circles) and at η/10 (triangles): the stationary ⟨n⟩ (a) and the relaxation rate (b) against the probe ratio, and the stationary ⟨n⟩ against the detuning (c). They agree only when both η and the probe are small.*
+*__Fig. 1.2. Closed forms against the master equation.__ Dashed curves show the closed forms, circles the master equation at η = <!--v:eta-->0.110<!--/v--> and triangles the master equation at η/10, for the stationary ⟨n⟩ (a) and the relaxation rate (b) against the probe ratio, and the stationary ⟨n⟩ against the detuning (c). They agree only when both η and the probe are small.*
 
 ![Optimization maps](images/fig3_map.png)
 
-*Figure 1.3. ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c at δ = 0, around the optimum (star). The optimum after 10 ms lies at finite settings, whereas the stationary ⟨n⟩ falls toward a weak probe and a large detuning.*
+*__Fig. 1.3. Optimization maps.__ ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c at δ = 0, around the optimum (star). The optimum after 10 ms lies at finite settings, whereas the stationary ⟨n⟩ falls toward a weak probe and a large detuning.*
 
 ![Cooling at the optimum and its tolerances](images/fig4_optimum.png)
 
-*Figure 1.4. ⟨n⟩ against time at the optimum, at the best settings with δ = 0 and from the closed forms at those settings (a), against a common change of the two powers (b) and against δ (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by a factor of <!--v:power_rise-->13<!--/v-->.*
+*__Fig. 1.4. Cooling at the optimum and its tolerances.__ ⟨n⟩ against time at the optimum, at the best settings with δ = 0 and from the closed forms at those settings (a), against a common change of the two powers (b) and against δ (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by a factor of <!--v:power_rise-->13<!--/v-->.*
 
 ![Cooling dynamics from the three initial temperatures](images/fig5_dynamics.png)
 
-*Figure 1.5. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->4.3 × 10⁻⁵<!--/v--> (colder) and <!--v:n10_hotter-->2.4 × 10⁻⁴<!--/v--> (hotter).*
+*__Fig. 1.5. Cooling dynamics from the three initial temperatures.__ ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->4.3 × 10⁻⁵<!--/v--> (colder) and <!--v:n10_hotter-->2.4 × 10⁻⁴<!--/v--> (hotter).*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig6_fano.png)
 
-*Figure 1.6. The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies on the red sideband, within 0.05 kHz, where S is 3.6 × 10⁴ times its value at the blue sideband.*
+*__Fig. 1.6. The Fano profile at the optimum.__ Moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies on the red sideband, within 0.05 kHz, where S is 3.6 × 10⁴ times its value at the blue sideband.*
 <!-- end fano -->
 
 [Chapter 2](../02_lattice_motion/README.md) replaces the harmonic oscillator with the bound states of the lattice site, whose anharmonicity raises ⟨n⟩ after 10 ms substantially, both at these settings and at the settings re-optimized for the site.

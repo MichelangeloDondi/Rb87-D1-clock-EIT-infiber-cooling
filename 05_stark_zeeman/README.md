@@ -13,7 +13,7 @@
 **Details:** [Model and parameters](details/MODEL.md) · [Optimum, tolerances and initial temperatures](details/OPTIMUM.md) · [Fano profile](details/FANO.md) · [Appendix](details/APPENDIX.md) · [Validation](details/VALIDATION.md)
 <!-- end bar -->
 
-Chapters 1 to 4 take the sublevels without magnetic field and lattice light; this chapter adds both, and diagonalizes the hyperfine, Zeeman and Stark terms together. A field of B = <!--v:B-->3.229<!--/v--> G along the fiber axis makes the frequency of the clock pair |1,−1⟩ ↔ |2,+1⟩ in the lattice stationary in B, and the lattice of depth U/h = <!--v:U-->11.19<!--/v--> MHz shifts the ground and excited sublevels by different amounts. The optimum of chapter 4 stays nearly in place: re-optimizing lowers the detuning Δ/2π of the control from <!--v:Delta_prev-->28.5<!--/v--> to <!--v:Delta-->23.7<!--/v--> MHz, and ⟨n⟩ after 10 ms by a further factor of <!--v:gain-->1.05<!--/v--> (Table 5.1).
+Chapters 1 to 4 take the sublevels without magnetic field and lattice light. This chapter adds both, and diagonalizes the hyperfine, Zeeman and Stark terms together. A field of B = <!--v:B-->3.229<!--/v--> G along the fiber axis makes the frequency of the clock pair |1,−1⟩ ↔ |2,+1⟩ in the lattice stationary in B, and the lattice of depth U/h = <!--v:U-->11.19<!--/v--> MHz shifts the ground and excited sublevels by different amounts. The optimum of chapter 4 stays nearly in place: re-optimizing lowers the detuning Δ/2π of the control from <!--v:Delta_prev-->28.5<!--/v--> to <!--v:Delta-->23.7<!--/v--> MHz, and ⟨n⟩ after 10 ms by a further factor of <!--v:gain-->1.05<!--/v--> (Table 5.1).
 
 <!-- begin summary -->
 | | chapter 4 | chapter 5 |
@@ -24,7 +24,8 @@ Chapters 1 to 4 take the sublevels without magnetic field and lattice light; thi
 | two-photon detuning of the tones δ/2π | +15.7 kHz | +14.7 kHz |
 | axial magnetic field B | none | +3.229 G, held at the clock field |
 | electro-optic modulator: frequency f_EOM, index β | 7760 MHz, 0.550 | 7735 MHz, 0.451 |
-| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2; back-reflection R | −925 MHz, 462 MHz; 0.50 | −900 MHz, 450 MHz; 0.50 |
+| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2 | −925 MHz, 462 MHz | −900 MHz, 450 MHz |
+| back-reflection R | 0.50 | 0.50 |
 | forward power at the atoms | 0.088 µW | 0.070 µW |
 <!-- end summary -->
 
@@ -32,24 +33,24 @@ Chapters 1 to 4 take the sublevels without magnetic field and lattice light; thi
 
 ![The D1 manifold with the Zeeman and Stark shifts at the optimum](images/fig1_scheme.png)
 
-*Figure 5.1. The sixteen D1 sublevels at the clock field and in the lattice light, with the four tones of one laser at the optimum. Each level stands at its shifted energy beside its light-free position, and the enlarged panels show the Zeeman splitting and the Stark shift of each hyperfine level. <!--v:annotations-->Red marks what this chapter adds: the Stark shift of F′ = 1 in panel (c) and the Zeeman splitting of its sublevels.<!--/v-->*
+*__Fig. 5.1. The D1 manifold with the Zeeman and Stark shifts at the optimum.__ The scheme shows all sixteen D1 sublevels at the clock field and in the lattice light, with the four tones of one laser. Each level stands at its shifted energy beside its light-free position, and the enlarged panels show the Zeeman splitting and the Stark shift of each hyperfine level. <!--v:annotations-->Red marks what this chapter adds: the Stark shift of F′ = 1 in panel (c) and the Zeeman splitting of its sublevels.<!--/v-->*
 
 ![Optimization maps](images/fig2_map.png)
 
-*Figure 5.2. ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). With a weak probe far from resonance, ⟨n⟩ does not reach its stationary value within 10 ms.*
+*__Fig. 5.2. Optimization maps.__ ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). With a weak probe far from resonance, ⟨n⟩ does not reach its stationary value within 10 ms.*
 
 ![Cooling at the optimum and its tolerances](images/fig3_optimum.png)
 
-*Figure 5.3. ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 4, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff between the light-shifted clock states (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.5<!--/v--> percent.*
+*__Fig. 5.3. Cooling at the optimum and its tolerances.__ ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 4, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff between the light-shifted clock states (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.5<!--/v--> percent.*
 
 ![Cooling from the three initial temperatures](images/fig4_dynamics.png)
 
-*Figure 5.4. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->2.3 × 10⁻²<!--/v--> (colder) and <!--v:n10_hotter-->2.7 × 10⁻²<!--/v--> (hotter).*
+*__Fig. 5.4. Cooling from the three initial temperatures.__ ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->2.3 × 10⁻²<!--/v--> (colder) and <!--v:n10_hotter-->2.7 × 10⁻²<!--/v--> (hotter).*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)
 
-*Figure 5.5. The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies 6.7 kHz above the red sideband, where S is 282 times its value at the blue sideband.*
+*__Fig. 5.5. The Fano profile at the optimum.__ Moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies 6.7 kHz above the red sideband, where S is 282 times its value at the blue sideband.*
 <!-- end fano -->
 
 [Chapter 6](../06_second_dark_state/README.md) treats the second Λ system of the probe and the control coherently, with the magnetic field as a further setting of either sign.

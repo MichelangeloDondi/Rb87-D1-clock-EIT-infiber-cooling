@@ -24,7 +24,9 @@ README_WORDS = 700              # the length of the README.md of a split page, c
 
 def words(text):
     """the number of words a reader sees on a page: without the markers of the generated parts, the images and the targets of the links,
-    and counting only the tokens with a letter or a digit"""
+    and counting only the tokens with a letter or a digit. The bold title that opens the caption of a figure ("Fig. 7.2. Optimization
+    maps.") is a label, like the alt text of the image, and is not counted"""
+    text = re.sub(r"__Fig\. [^_]*?\.__", "", text)
     text = re.sub(r"<!--.*?-->", "", text)
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
     text = re.sub(r"\]\([^)]*\)", "]", text)

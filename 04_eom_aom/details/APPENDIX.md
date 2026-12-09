@@ -26,7 +26,7 @@ This chapter retains the carrier and the upper first-order sideband, $`n = 0`$ a
 
 ## B. Acousto-optic modulator and back-reflection
 
-The forward beam propagates along $`+z`$ with σ⁻ polarization. After leaving the fiber, it passes an acousto-optic modulator twice, so that its frequency is shifted by $`f_A`$; for a double pass in diffraction order $`m`$, the modulator is driven at $`|f_A|/2|m|`$, and the sign of $`f_A`$ is set by the choice of the diffraction order. A quarter-wave plate before the retro-reflecting mirror makes the returning beam σ⁺ polarized with respect to the fiber axis. The fraction $`R`$ of the forward power that returns to the atoms is set by the diffraction efficiency of the double pass and by the coupling into the fiber; it is a setting, limited to $`0 < R \le 0.5`$. The four tones are
+The forward beam propagates along $`+z`$ with σ⁻ polarization. After leaving the fiber, it passes an acousto-optic modulator twice, so that its frequency is shifted by $`f_A`$. For a double pass in diffraction order $`m`$, the modulator is driven at $`|f_A|/2|m|`$, and the sign of $`f_A`$ is set by the choice of the diffraction order. A quarter-wave plate before the retro-reflecting mirror makes the returning beam σ⁺ polarized with respect to the fiber axis. The fraction $`R`$ of the forward power that returns to the atoms is set by the diffraction efficiency of the double pass and by the coupling into the fiber. It is a setting, limited to $`0 < R \le 0.5`$. The four tones are
 
 | tone | frequency | power | polarization, direction |
 |---|---|---|---|
@@ -53,7 +53,7 @@ which must lie within the range of the modulator, 10 GHz. The ratio of their red
 
 and the control fixes the forward power through its carrier. Given $`f_A`$ and $`R`$, the two repumpers are therefore determined: the F = 1 repumper lies at $`\nu_\mathrm{probe} - f_A`$ with the reduced Rabi frequency $`\Omega_{0,p}/\sqrt{R}`$, and the F = 2 repumper lies at $`\nu_\mathrm{control} + f_A`$ with $`\sqrt{R} \Omega_{0,c}`$. The eight independent settings of chapter 3 reduce to six: $`\Delta`$, the two Rabi frequencies, the two-photon detuning, $`f_A`$ and $`R`$.
 
-The two repumpers cannot both lie on their best transitions. Tuning the F = 2 repumper to $`|2,-1\rangle \to |1',0\rangle`$ requires $`f_A \simeq -(\Delta + \Delta_\mathrm{hfs}')`$, where $`\Delta_\mathrm{hfs}' = 816.66`$ MHz is the excited hyperfine interval; the F = 1 repumper then lies near $`\Delta + \Delta_\mathrm{hfs}' - f_A \simeq 2(\Delta + \Delta_\mathrm{hfs}')`$ above $`|1,+1\rangle \to |1',0\rangle`$, about 1.8 GHz for $`\Delta/2\pi = 100`$ MHz, and therefore about 1 GHz above the transitions from F = 1 to F′ = 2. The optimum puts the F = 2 repumper near its transition and accepts the F = 1 repumper there ([model](MODEL.md#modulator-sidebands-as-tones)).
+The two repumpers cannot both lie on their best transitions. Tuning the F = 2 repumper to $`|2,-1\rangle \to |1',0\rangle`$ requires $`f_A \simeq -(\Delta + \Delta_\mathrm{hfs}')`$, where $`\Delta_\mathrm{hfs}' = 816.66`$ MHz is the excited hyperfine interval. The F = 1 repumper then lies near $`\Delta + \Delta_\mathrm{hfs}' - f_A \simeq 2(\Delta + \Delta_\mathrm{hfs}')`$ above $`|1,+1\rangle \to |1',0\rangle`$, about 1.8 GHz for $`\Delta/2\pi = 100`$ MHz, and therefore about 1 GHz above the transitions from F = 1 to F′ = 2. The optimum puts the F = 2 repumper near its transition and accepts the F = 1 repumper there ([model](MODEL.md#modulator-sidebands-as-tones)).
 
 ## D. Optimum search
 

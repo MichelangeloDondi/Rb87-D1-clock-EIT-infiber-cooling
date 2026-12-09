@@ -13,7 +13,7 @@
 **Details:** [Model and parameters](details/MODEL.md) · [Optimum, map and cooling beyond 10 ms](details/OPTIMUM.md) · [The quasi-static description tested](details/CHECK.md) · [Fano profile](details/FANO.md) · [Trajectories at the optimum](details/TRAJECTORIES.md) · [Appendix](details/APPENDIX.md) · [Validation](details/VALIDATION.md)
 <!-- end bar -->
 
-Chapter 9 describes a moving atom by its ⟨n⟩ alone, relaxing as at rest at its present radius. Here each atom is a quantum trajectory of its internal and axial state: each photon is a jump with its axial and transverse recoil, the radial force follows the atom's own axial state, and an atom entering a site that binds fewer levels than it occupies is lost. At chapter 9's optimum, chapter 9 gives an ⟨n⟩ after 10 ms <!--v:qs_excess_main-->61<!--/v--> percent above the trajectories ([comparison](details/CHECK.md)); the transverse recoil changes it by <!--v:recoil-->(+8.2 ± 6.7) × 10⁻⁴<!--/v-->, <!--v:recoil_z-->1.2<!--/v--> standard errors from zero. The sideband asymmetry measures ⟨n⟩, and 1 − ⟨n⟩ bounds the ground-level population from below.
+Chapter 9 describes a moving atom by its ⟨n⟩ alone, relaxing as at rest at its present radius. Here each atom is a quantum trajectory of its internal and axial state: each photon is a jump with its axial and transverse recoil, the radial force follows the atom's own axial state, and an atom entering a site that binds fewer levels than it occupies is lost. At its optimum, chapter 9 gives an ⟨n⟩ after 10 ms <!--v:qs_excess_main-->61<!--/v--> percent above the trajectories ([comparison](details/CHECK.md)). The transverse recoil changes it by <!--v:recoil-->(+8.2 ± 6.7) × 10⁻⁴<!--/v-->, <!--v:recoil_z-->1.2<!--/v--> standard errors from zero. The sideband asymmetry measures ⟨n⟩, and 1 − ⟨n⟩ bounds the ground-level population from below.
 
 <!-- begin summary -->
 | | chapter 9 | chapter 10 |
@@ -24,40 +24,41 @@ Chapter 9 describes a moving atom by its ⟨n⟩ alone, relaxing as at rest at i
 | two-photon detuning of the tones δ/2π | +5.5 kHz | +5.5 kHz |
 | axial magnetic field B | +55 mG | +55 mG |
 | electro-optic modulator: frequency f_EOM, index β | 7791 MHz, 0.532 | 7791 MHz, 0.532 |
-| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2; back-reflection R | −956 MHz, 478 MHz; 0.50 | −956 MHz, 478 MHz; 0.50 |
+| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2 | −956 MHz, 478 MHz | −956 MHz, 478 MHz |
+| back-reflection R | 0.50 | 0.50 |
 | forward power at the atoms | 0.141 µW | 0.141 µW |
 <!-- end summary -->
 
-*Table 10.1. ⟨n⟩ after 10 ms and the settings of chapters 9 and 10 for the default initial temperature, <!--v:T_radial-->200<!--/v--> µK radial and <!--v:T_axial-->30<!--/v--> µK axial, with every atom initially in |F = 1, m_F = −1⟩; ⟨n⟩ is the mean over the atoms still trapped, for the trajectories with its standard error.*
+*Table 10.1. ⟨n⟩ after 10 ms and the settings of chapters 9 and 10 for the default initial temperature, <!--v:T_radial-->200<!--/v--> µK radial and <!--v:T_axial-->30<!--/v--> µK axial, with every atom initially in |F = 1, m_F = −1⟩. ⟨n⟩ is the mean over the atoms still trapped, for the trajectories with its standard error.*
 
 ![The D1 manifold with the paths through F′ = 1 at the optimum](images/fig1_scheme.png)
 
-*Figure 10.1. The sixteen D1 sublevels and the four tones at the optimum, on the fiber axis, with the clock (vermilion) and the second (purple) Λ system, each coherent through both excited hyperfine levels.*
+*__Fig. 10.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ On the fiber axis, the four tones drive the clock (vermilion) and the second (purple) Λ system, each coherent through both excited hyperfine levels.*
 
 <!-- begin check -->
 ![The quasi-static description tested](images/fig2_check.png)
 
-*Figure 10.2. Trajectories of atoms at rest against the master equation of chapter 8 (a), and the cloud at the optimum of chapter 9, quasi-static and as trajectories, against time (b) and orbit by orbit (c). After 10 ms the description of chapter 9 gives 73 percent more than the trajectories without the radial recoil.*
+*__Fig. 10.2. The quasi-static description tested.__ Trajectories of atoms at rest against the master equation of chapter 8 (a), and the cloud at the optimum of chapter 9, quasi-static and as trajectories, against time (b) and orbit by orbit (c). After 10 ms the description of chapter 9 gives 73 percent more than the trajectories without the radial recoil.*
 <!-- end check -->
 
 ![Optimization map](images/fig3_map.png)
 
-*Figure 10.3. ⟨n⟩ after 10 ms of the trajectories against the detuning Δ of the control and the probe ratio Ω_p/Ω_c around the optimum (star) (a), and against the quasi-static description of chapter 9 at the same settings (b). Over the map the trajectories give <!--v:map_low-->0.45<!--/v--> to <!--v:map_high-->0.79<!--/v--> times the quasi-static value.*
+*__Fig. 10.3. Optimization map.__ ⟨n⟩ after 10 ms of the trajectories against the detuning Δ of the control and the probe ratio Ω_p/Ω_c around the optimum (star) (a), and against the quasi-static description of chapter 9 at the same settings (b). Over the map the trajectories give <!--v:map_low-->0.45<!--/v--> to <!--v:map_high-->0.79<!--/v--> times the quasi-static value.*
 
 ![Cooling at the optimum](images/fig4_optimum.png)
 
-*Figure 10.4. ⟨n⟩ against time at the optimum, as trajectories and in the quasi-static description of chapter 9 (a), and the change of ⟨n⟩ after 10 ms one step from the optimum in each coordinate of the search (b). The cloud still cools after 10 ms and reaches <!--v:n20-->(1.605 ± 0.029) × 10⁻²<!--/v--> after 20 ms.*
+*__Fig. 10.4. Cooling at the optimum.__ ⟨n⟩ against time, as trajectories and in the quasi-static description of chapter 9 (a), and the change of ⟨n⟩ after 10 ms one step from the optimum in each coordinate of the search (b). The cloud still cools after 10 ms and reaches <!--v:n20-->(1.605 ± 0.029) × 10⁻²<!--/v--> after 20 ms.*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)
 
-*Figure 10.5. The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) of each Λ system (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies 95.8 kHz above the red sideband, where S is 33 times its value at the blue sideband.*
+*__Fig. 10.5. The Fano profile at the optimum.__ Moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) of each Λ system (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies 95.8 kHz above the red sideband, where S is 33 times its value at the blue sideband.*
 <!-- end fano -->
 
 <!-- begin trajectories -->
 ![The trajectories at the optimum](images/fig6_trajectories.png)
 
-*Figure 10.6. ⟨n⟩ against time of single trajectories and of the cloud (a), the number of spontaneous photons that an atom scatters in 10 ms (b), and the radial energy gained by the atoms still trapped (c). An atom scatters 23 photons in 10 ms on average; the radial energy of the trapped atoms changes by (−2.842 ± 0.095) µK.*
+*__Fig. 10.6. The trajectories at the optimum.__ ⟨n⟩ against time of single trajectories and of the cloud (a), the number of spontaneous photons that an atom scatters in 10 ms (b), and the radial energy gained by the atoms still trapped (c). An atom scatters 23 photons in 10 ms on average, and the radial energy of the trapped atoms changes by (−2.842 ± 0.095) µK.*
 <!-- end trajectories -->
 
 The inhomogeneous intensity of the guided mode remains the limit ([Fig. 9.6a](../09_radial_motion/details/ORBITS.md)).

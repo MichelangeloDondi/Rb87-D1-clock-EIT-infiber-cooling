@@ -13,7 +13,7 @@
 **Details:** [Model and parameters](details/MODEL.md) · [Optimum, tolerances and initial temperatures](details/OPTIMUM.md) · [Fano profile](details/FANO.md) · [Appendix](details/APPENDIX.md) · [Validation](details/VALIDATION.md)
 <!-- end bar -->
 
-One laser supplies the four tones of chapter 3: a fiber electro-optic modulator adds a sideband at the frequency f_EOM to the forward beam, which returns through an acousto-optic modulator passed twice, shifted in frequency by f_A, with the fraction R of its power. The probe and the control then fix the two repumpers, and the eight settings of chapter 3 reduce to six. Re-optimizing moves the detuning Δ/2π of the control from <!--v:Delta_prev-->80.8<!--/v--> to <!--v:Delta-->28.5<!--/v--> MHz and takes R at its bound; ⟨n⟩ after 10 ms is then <!--v:factor-->20<!--/v--> times that of chapter 3 (Table 4.1).
+One laser supplies the four tones of chapter 3: a fiber electro-optic modulator adds a sideband at the frequency f_EOM to the forward beam, which returns through an acousto-optic modulator passed twice, shifted in frequency by f_A, with the fraction R of its power. The probe and the control then fix the two repumpers, and the eight settings of chapter 3 reduce to six. Re-optimizing moves the detuning Δ/2π of the control from <!--v:Delta_prev-->80.8<!--/v--> to <!--v:Delta-->28.5<!--/v--> MHz and takes R at its bound. With these settings, ⟨n⟩ after 10 ms is <!--v:factor-->20<!--/v--> times that of chapter 3 (Table 4.1).
 
 <!-- begin summary -->
 | | chapter 3 | chapter 4 |
@@ -23,7 +23,8 @@ One laser supplies the four tones of chapter 3: a fiber electro-optic modulator 
 | detuning of the control Δ/2π | 80.8 MHz | 28.5 MHz |
 | two-photon detuning of the tones δ/2π | +58.4 kHz | +15.7 kHz |
 | electro-optic modulator: frequency f_EOM, index β | — | 7760 MHz, 0.550 |
-| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2; back-reflection R | — | −925 MHz, 462 MHz; 0.50 |
+| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2 | — | −925 MHz, 462 MHz |
+| back-reflection R | — | 0.50 |
 | forward power at the atoms | — | 0.088 µW |
 | repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +0.0 MHz, +10.0 MHz | +1770.2 MHz, −79.8 MHz |
 <!-- end summary -->
@@ -32,24 +33,24 @@ One laser supplies the four tones of chapter 3: a fiber electro-optic modulator 
 
 ![The D1 manifold with the four tones of one laser at the optimum](images/fig1_scheme.png)
 
-*Figure 4.1. The sixteen D1 sublevels and the four tones of one laser at the optimum: the control and the F = 1 repumper in the forward beam (solid), the F = 2 repumper and the probe in the backward beam (dashed). The F = 1 repumper, tied to the probe, lies <!--v:rep1-->+1770.2<!--/v--> MHz from |1,+1⟩ → |1′,0⟩. <!--v:annotations-->Red marks what this chapter adds: the F = 1 repumper, now tied to the probe by the two modulators of one laser.<!--/v-->*
+*__Fig. 4.1. The D1 manifold with the four tones of one laser at the optimum.__ The scheme shows all sixteen D1 sublevels, with the control and the F = 1 repumper in the forward beam (solid) and the F = 2 repumper and the probe in the backward beam (dashed). The F = 1 repumper, tied to the probe, lies <!--v:rep1-->+1770.2<!--/v--> MHz from |1,+1⟩ → |1′,0⟩. <!--v:annotations-->Red marks what this chapter adds: the F = 1 repumper, now tied to the probe by the two modulators of one laser.<!--/v-->*
 
 ![Optimization maps](images/fig2_map.png)
 
-*Figure 4.2. ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). With a weak probe far from resonance, ⟨n⟩ does not reach its stationary value within 10 ms.*
+*__Fig. 4.2. Optimization maps.__ ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). With a weak probe far from resonance, ⟨n⟩ does not reach its stationary value within 10 ms.*
 
 ![Cooling at the optimum and its tolerances](images/fig3_optimum.png)
 
-*Figure 4.3. ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 3, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff between the light-shifted clock states (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.4<!--/v--> percent.*
+*__Fig. 4.3. Cooling at the optimum and its tolerances.__ ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 3, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff between the light-shifted clock states (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.4<!--/v--> percent.*
 
 ![Cooling from the three initial temperatures](images/fig4_dynamics.png)
 
-*Figure 4.4. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->3.0 × 10⁻²<!--/v--> (colder) and <!--v:n10_hotter-->3.6 × 10⁻²<!--/v--> (hotter).*
+*__Fig. 4.4. Cooling from the three initial temperatures.__ ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->3.0 × 10⁻²<!--/v--> (colder) and <!--v:n10_hotter-->3.6 × 10⁻²<!--/v--> (hotter).*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)
 
-*Figure 4.5. The Fano profile at the optimum: moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies 8.2 kHz above the red sideband, where S is 394 times its value at the blue sideband.*
+*__Fig. 4.5. The Fano profile at the optimum.__ Moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies 8.2 kHz above the red sideband, where S is 394 times its value at the blue sideband.*
 <!-- end fano -->
 
 [Chapter 5](../05_stark_zeeman/README.md) adds the Zeeman and Stark shifts of the sublevels, at the field where the frequency of the clock transition is stationary.

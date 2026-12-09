@@ -1,0 +1,23 @@
+# Approximations and initial temperatures
+
+[← README](../README.md) · [Known limitations](LIMITATIONS.md) · [Index](../INDEX.md)
+
+The approximations weigh differently for the three initial temperatures, since a hotter cloud fills higher levels of the site and spreads further from the axis.
+
+<!-- begin approximations -->
+| approximation | where it holds | colder, 100/15 µK | default, 200/30 µK | hotter, 400/60 µK |
+|---|---|---|---|---|
+| harmonic axial motion, 37 levels below the depth | chapter 1, replaced by the 46 bound states of the site from chapter 2 on | ⟨n⟩ = 0.617, in the site 0.632 | ⟨n⟩ = 1.615, in the site 1.680 | ⟨n⟩ = 3.670, in the site 3.969 |
+| Lamb–Dicke expansion, (2η)²(2⟨n⟩ + 1) ≪ 1, at the thermal ⟨n⟩ of the lattice site | the closed forms of chapter 0, while the master equation from chapter 1 on does not expand | 0.11 | 0.21 | 0.43 |
+| only the bound levels: the start restricted to them, an atom recoiled above them lost | every chapter | highest bound level populated at 9 × 10⁻¹⁶ of the lowest. Lost in 10 ms: < 10⁻⁹ | highest bound level populated at 3 × 10⁻⁸ of the lowest. Lost in 10 ms: 6.2 × 10⁻⁸ | highest bound level populated at 2 × 10⁻⁴ of the lowest. Lost in 10 ms: 9.4 × 10⁻⁵ |
+| atoms on the fiber axis, at the bottom of a site | chapters 1 to 7, while chapters 8 to 10 distribute the atoms across the core | radial rms size 4.7 µm | radial rms size 6.6 µm | radial rms size 9.4 µm |
+| radial motion not cooled | every chapter. Radial cooling with the LP11 and LP21 modes is studied separately | about 626 radial quanta | about 1252 radial quanta | about 2505 radial quanta |
+
+*Table. The approximations of the model and their weight for each initial temperature. The losses are those of the optimum of chapter 7.*
+<!-- end approximations -->
+
+*Chapter 1 keeps harmonic levels up to the trap depth, which the real site does not have. From chapter 2 on, the bound states of the site replace them. In every chapter the thermal state is restricted to the bound levels, an atom recoiled above them counts as lost, and ⟨n⟩ refers to the atoms still trapped.*
+
+**Independent atoms.** Every chapter computes one atom at a time. The model assumes at most one atom per lattice site, so that the atoms do not collide, and it neglects their interaction through the light they scatter into the guided mode, which grows with the number of atoms per unit length. The results therefore hold for a dilute filling of the lattice.
+
+**Initial state.** Every atom starts in the sublevel \|F = 1, m_F = −1⟩, with every other sublevel empty, as after a complete optical pumping, which the model does not include. Its motion starts in the thermal distributions that the adiabatic loading of the molasses gives ([Apparatus](APPARATUS.md)): a thermal occupation of the axial levels at the axial temperature and, from chapter 8, a thermal radial distribution at the radial temperature. Nothing thermalizes the atoms afterwards, since they do not collide. The radial and axial motions are coupled only through the local depth of the site, which sets the axial levels at each radius and adds their energy to the radial potential ([chapter 9](../09_radial_motion/README.md)). The three initial temperatures test how much the results depend on this starting point.
