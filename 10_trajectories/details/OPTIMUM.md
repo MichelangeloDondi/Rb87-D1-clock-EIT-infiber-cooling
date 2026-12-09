@@ -19,8 +19,8 @@
 | two-photon detuning of the tones δ/2π, and between the light-shifted clock states δ_eff/2π | +5.5 kHz, +7.8 kHz |
 | control: Ω_c/2π | 7.65 MHz |
 | probe: Ω_p/2π | 0.862 MHz |
-| probe ratio Ω_p/Ω_c | 0.1127 |
-| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.2994 |
+| probe ratio Ω_p/Ω_c | 0.113 |
+| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.30 |
 | magnetic field along the fiber axis B | +55 mG |
 | acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −956 MHz, 478 MHz, −1, held |
 | back-reflection R, a setting of at most 0.5 | 0.50, at this bound, held |
@@ -28,7 +28,7 @@
 | forward power at the atoms | 0.141 µW |
 | repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1810 MHz, −102 MHz |
 | ⟨n⟩ after 10 ms | (1.817 ± 0.033) × 10⁻² |
-| population of the axial ground level after 10 ms | 0.9846 |
+| population outside the axial ground level after 10 ms, 1 − P₀ | 1.5 × 10⁻² |
 | ⟨n⟩ after 20 ms, and its mean over 15 to 20 ms | (1.605 ± 0.029) × 10⁻², (1.613 ± 0.013) × 10⁻² |
 <!-- end optimum -->
 

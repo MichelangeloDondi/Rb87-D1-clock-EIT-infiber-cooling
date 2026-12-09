@@ -20,7 +20,7 @@
 | control: Ω_c/2π | 7.51 MHz |
 | probe: Ω_p/2π | 0.518 MHz |
 | probe ratio Ω_p/Ω_c | 0.0689 |
-| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.0291 |
+| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.03 |
 | magnetic field along the fiber axis B | +59 mG |
 | acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −975 MHz, 487 MHz, −1 |
 | back-reflection R, a setting of at most 0.5 | 0.50, at this bound |
@@ -28,7 +28,7 @@
 | forward power at the atoms | 0.125 µW |
 | repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1837 MHz, −113 MHz |
 | ⟨n⟩ after 10 ms | 5.2 × 10⁻³ |
-| population of the axial ground level after 10 ms | 0.9953 |
+| population outside the axial ground level after 10 ms, 1 − P₀ | 4.7 × 10⁻³ |
 | stationary ⟨n⟩ | 4.5 × 10⁻³ |
 <!-- end optimum -->
 
@@ -83,12 +83,12 @@ At the settings of the default optimum, the colder and the hotter initial temper
 Every chapter starts each atom in \|1,−1⟩, one state of the clock pair, as after a complete optical pumping, which the model does not include. The tones themselves pump an atom from the other sublevels: the control empties \|2,−1⟩, \|2,0⟩ and \|2,+2⟩, the probe \|1,+1⟩, and the F = 2 repumper \|2,−2⟩, while \|1,0⟩ is cooled by the second Λ system where it is ([Design choices](../../DESIGN.md#sign-of-the-acousto-optic-frequency-shift)). Started from mixtures over several sublevels, at the default optimum the atom reaches a ⟨n⟩ after 10 ms <!--v:start_low-->+8<!--/v--> to <!--v:start_high-->+10<!--/v--> percent higher (Table 7.7): the pumping slows the first millisecond of the cooling, and the clock pair holds a few percent fewer atoms after 10 ms.
 
 <!-- begin start_states -->
-| initial internal state | ⟨n⟩ after 10 ms | change | P₀ after 10 ms | clock pair after 10 ms |
+| initial internal state | ⟨n⟩ after 10 ms | change | 1 − P₀ after 10 ms | clock pair after 10 ms |
 |---|---|---|---|---|
-| \|1,−1⟩, the start of every chapter | 5.2 × 10⁻³ | — | 0.9953 | 0.83 |
-| equal over the three sublevels of F = 1 | 5.7 × 10⁻³ | +10 percent | 0.9949 | 0.79 |
-| equal over the five sublevels of F = 2 | 5.6 × 10⁻³ | +8 percent | 0.9950 | 0.80 |
-| equal over all eight ground sublevels | 5.6 × 10⁻³ | +9 percent | 0.9949 | 0.80 |
+| \|1,−1⟩, the start of every chapter | 5.2 × 10⁻³ | — | 4.7 × 10⁻³ | 0.83 |
+| equal over the three sublevels of F = 1 | 5.7 × 10⁻³ | +10 percent | 5.1 × 10⁻³ | 0.79 |
+| equal over the five sublevels of F = 2 | 5.6 × 10⁻³ | +8 percent | 5.0 × 10⁻³ | 0.80 |
+| equal over all eight ground sublevels | 5.6 × 10⁻³ | +9 percent | 5.1 × 10⁻³ | 0.80 |
 
 *Table 7.7. ⟨n⟩ after 10 ms at the default optimum from four internal states, each a mixture without coherence with the thermal axial distribution of the default initial temperature (`python run.py start_states`, core.manifold.run_start_states).*
 <!-- end start_states -->

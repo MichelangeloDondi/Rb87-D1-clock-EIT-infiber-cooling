@@ -5,21 +5,21 @@
 The table follows the optimum from chapter to chapter, with the value that the optimum of the previous chapter reaches in the model of each chapter and the main settings. [Fig. 2 of the README](../README.md#the-refinements-chapter-by-chapter) draws its first two columns.
 
 <!-- begin headline -->
-| chapter | ⟨n⟩ after 10 ms, optimum of the previous chapter | ⟨n⟩ after 10 ms, optimum | P₀ after 10 ms | Δ/2π (MHz) | Ω_p/Ω_c |
+| chapter | ⟨n⟩ after 10 ms, optimum of the previous chapter | ⟨n⟩ after 10 ms, optimum | 1 − P₀ after 10 ms | Δ/2π (MHz) | Ω_p/Ω_c |
 |---|---|---|---|---|---|
-| [1. Three-level model](01_three_level/README.md) | — | 1.0 × 10⁻⁴ | 0.9999 | 244.1 | 0.0136 |
-| [2. Lattice-site motion](02_lattice_motion/README.md) | 9.8 × 10⁻² | 8.3 × 10⁻⁴ | 0.9994 | 104.1 | 0.0447 |
-| [3. D1 manifold](03_d1_manifold/README.md) | 3.6 × 10⁻³ | 1.7 × 10⁻³ | 0.9987 | 80.8 | 0.0527 |
-| [4. Single-laser tone generation](04_eom_aom/README.md) | 1.5 × 10⁻¹ | 3.3 × 10⁻² | 0.9778 | 28.5 | 0.1167 |
-| [5. Zeeman and Stark shifts](05_stark_zeeman/README.md) | 2.6 × 10⁻² | 2.5 × 10⁻² | 0.9823 | 23.7 | 0.0948 |
-| [6. Second dark resonance](06_second_dark_state/README.md) | 2.7 × 10⁻² | 5.0 × 10⁻³ | 0.9955 | 49.0 | 0.0707 |
-| [7. F′ = 1 interference](07_f1_interference/README.md) | 5.4 × 10⁻³ | 5.2 × 10⁻³ | 0.9953 | 45.4 | 0.0689 |
-| [8. Frozen three-dimensional cloud](08_cloud/README.md) | 1.1 | 1.0 × 10⁻¹ | 0.9285 | 32.4 | 0.2516 |
-| [9. Radial motion](09_radial_motion/README.md) | 7.0 × 10⁻² | 2.9 × 10⁻² | 0.9787 | 37.6 | 0.1127 |
-| [10. Quantum trajectories](10_trajectories/README.md) | (1.817 ± 0.033) × 10⁻² | (1.817 ± 0.033) × 10⁻² | 0.9846 | 37.6 | 0.1127 |
+| [1. Three-level model](01_three_level/README.md) | — | 1.0 × 10⁻⁴ | 7.7 × 10⁻⁵ | 244.1 | 0.0136 |
+| [2. Lattice-site motion](02_lattice_motion/README.md) | 9.8 × 10⁻² | 8.3 × 10⁻⁴ | 5.6 × 10⁻⁴ | 104.1 | 0.0447 |
+| [3. D1 manifold](03_d1_manifold/README.md) | 3.6 × 10⁻³ | 1.7 × 10⁻³ | 1.3 × 10⁻³ | 80.8 | 0.0527 |
+| [4. Single-laser tone generation](04_eom_aom/README.md) | 1.5 × 10⁻¹ | 3.3 × 10⁻² | 2.2 × 10⁻² | 28.5 | 0.117 |
+| [5. Zeeman and Stark shifts](05_stark_zeeman/README.md) | 2.6 × 10⁻² | 2.5 × 10⁻² | 1.8 × 10⁻² | 23.7 | 0.0948 |
+| [6. Second dark resonance](06_second_dark_state/README.md) | 2.7 × 10⁻² | 5.0 × 10⁻³ | 4.5 × 10⁻³ | 49.0 | 0.0707 |
+| [7. F′ = 1 interference](07_f1_interference/README.md) | 5.4 × 10⁻³ | 5.2 × 10⁻³ | 4.7 × 10⁻³ | 45.4 | 0.0689 |
+| [8. Frozen three-dimensional cloud](08_cloud/README.md) | 1.1 | 1.0 × 10⁻¹ | 7.1 × 10⁻² | 32.4 | 0.252 |
+| [9. Radial motion](09_radial_motion/README.md) | 7.0 × 10⁻² | 2.9 × 10⁻² | 2.1 × 10⁻² | 37.6 | 0.113 |
+| [10. Quantum trajectories](10_trajectories/README.md) | (1.817 ± 0.033) × 10⁻² | (1.817 ± 0.033) × 10⁻² | 1.5 × 10⁻² | 37.6 | 0.113 |
 <!-- end headline -->
 
-*⟨n⟩ after 10 ms from the default initial temperature, at the optimum of the previous chapter evaluated in the model of this chapter, and at this chapter's own optimum. The difference measures the weight of the refinement. P₀ is the axial ground-state population after 10 ms at the optimum, Δ the detuning of the control from its transition, positive above resonance, and Ω_p/Ω_c the ratio of the Rabi frequencies of the probe and the control. Up to chapter 7 the atom sits on the fiber axis. Chapters 8 and 9 give means over the cloud from the default initial temperature, and chapter 10 the mean of its trajectories with their standard error. Its search kept the settings of chapter 9, so that both columns give the trajectories there.*
+*⟨n⟩ after 10 ms from the default initial temperature, at the optimum of the previous chapter evaluated in the model of this chapter, and at this chapter's own optimum. The difference measures the weight of the refinement. 1 − P₀ is the population outside the axial ground level after 10 ms at the optimum, Δ the detuning of the control from its transition, positive above resonance, and Ω_p/Ω_c the ratio of the Rabi frequencies of the probe and the control. Up to chapter 7 the atom sits on the fiber axis. Chapters 8 and 9 give means over the cloud from the default initial temperature, and chapter 10 the mean of its trajectories with their standard error. Its search kept the settings of chapter 9, so that both columns give the trajectories there.*
 
 ## The settings
 

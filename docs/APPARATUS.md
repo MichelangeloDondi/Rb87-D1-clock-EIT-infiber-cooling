@@ -21,7 +21,11 @@ A reflecting surface in the imaging path superimposed straight interference frin
 <p><img src="../images/apparatus/unfiltered/guided_mode_in_core.png" alt="1064 nm light guided in the hollow core, before the fringe filter" width="45%"> <img src="../images/apparatus/guided_mode_in_core.png" alt="1064 nm light guided in the hollow core, after the fringe filter" width="45%"></p>
 <p><img src="../images/apparatus/unfiltered/guided_mode_closeup.jpg" alt="A closer image of the guided light, before the fringe filter" width="45%"> <img src="../images/apparatus/guided_mode_closeup.jpg" alt="A closer image of the guided light, after the fringe filter" width="45%"></p>
 
-*__Fig. 8. The images of the guided light before and after the fringe filter.__ Left, the images as recorded. Right, the same images after the notch filter, as Fig. 5 of the README shows them. Top, 1064 nm light guided in the core with the kagome region lit around it, in the false colors of the camera. Bottom, a closer image of the guided light. Images: M. Dondi.*
+*__Fig. 8. The images of the guided light before and after the fringe filter.__ Left, the images as recorded. Right, the same images after the notch filter. The top one is Fig. 4a of the README. Top, 1064 nm light guided in the core with the kagome region lit around it, in the false colors of the camera. Bottom, a closer image of the guided light. Images: M. Dondi.*
+
+## The profile of the guided light
+
+Fig. 5 of the README compares one photograph of the guided 1064 nm light, taken at 96 to 97 percent transmission, with two models fitted by least squares to the image freed of its fringes: a two-dimensional elliptical Gaussian, and a hexagonal frustum, a flat top on a regular hexagon that falls linearly to zero on a larger, concentric hexagon of the same orientation. The center, the height, the sides of the two hexagons and their orientation are free. The cuts run through the center of the frustum, along the directions of its vertices and of the midpoints of its sides, and the half-width h of each cut is taken at 1/e² of its own maximum. For a uniformly lit regular hexagon the ratio of the mean half-widths along the vertex and the side cuts is 2/√3 = 1.155, and for a circle it is 1. The scale of each photograph comes from the fiber itself: the circle inscribed in the core, 49 µm across, or the period of the kagome lattice. [`tools/fiber_figures.py`](../tools/fiber_figures.py) prepares the data of a photograph and draws its figure, and its self-test checks both fits on synthetic images.
 
 ## References
 

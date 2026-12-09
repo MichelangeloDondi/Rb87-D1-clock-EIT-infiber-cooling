@@ -20,7 +20,7 @@
 | control: Ω_c/2π | 7.64 MHz |
 | probe: Ω_p/2π | 0.540 MHz |
 | probe ratio Ω_p/Ω_c | 0.0707 |
-| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 0.9874 |
+| Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 0.987 |
 | magnetic field along the fiber axis B | +52 mG |
 | acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −984 MHz, 492 MHz, −1 |
 | back-reflection R, a setting of at most 0.5 | 0.50, at this bound |
@@ -28,7 +28,7 @@
 | forward power at the atoms | 0.129 µW |
 | repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1850 MHz, −119 MHz |
 | ⟨n⟩ after 10 ms | 5.0 × 10⁻³ |
-| population of the axial ground level after 10 ms | 0.9955 |
+| population outside the axial ground level after 10 ms, 1 − P₀ | 4.5 × 10⁻³ |
 | stationary ⟨n⟩ | 4.2 × 10⁻³ |
 <!-- end optimum -->
 
