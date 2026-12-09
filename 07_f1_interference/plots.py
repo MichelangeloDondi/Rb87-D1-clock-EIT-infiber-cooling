@@ -28,7 +28,8 @@ ANNOTATIONS = (LS.Annotation("through F′\u00a0=\u00a01, now coherent", subleve
 CLAUSES = ["the paths through |1′,0⟩ and |1′,+1⟩, now coherent"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
 PAGES = {"README.md": ("summary", "fano", "interference", "field"), "details/MODEL.md": ("parameters", "processes"),
-         "details/OPTIMUM.md": ("optimum", "starts"), "details/FANO.md": ("fano_text", "interference_text"), "details/FIELD.md": ("field_text",)}
+         "details/OPTIMUM.md": ("optimum", "starts", "start_states"), "details/FANO.md": ("fano_text", "interference_text"),
+         "details/FIELD.md": ("field_text",)}
 
 
 def second_detuning(model):
@@ -76,7 +77,7 @@ def page_content():
     blocks, readme, vblocks, vvalues = pages.manifold_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER, split=True)
     s = o["settings"]
     prev = O.load(PREVIOUS, "optimum.json")
-    readme.update(B=pages.signed(s["B_G"], 3), B_prev=pages.signed(prev["settings"]["B_G"], 3), delta_prev=pages.signed(prev["settings"]["delta_kHz"], 1),
+    readme.update(B=pages.field_text(s["B_G"]), B_prev=pages.field_text(prev["settings"]["B_G"]), delta_prev=pages.signed(prev["settings"]["delta_kHz"], 1),
                   second="%.0f" % (1e3 * abs(second_detuning(PROBLEM.model))), hfs="%.2f" % constants.EXCITED_HFS_MHZ)
     f = spectrum.of(PROBLEM, PROBLEM.settings(np.array(o["refinement"]["x"])))
     r2, r1 = f.ratios()                                          # the coupling ratios of the paths through F' = 2 and F' = 1
@@ -84,12 +85,20 @@ def page_content():
     detuning, coupling = f1_path(PROBLEM.settings(np.array(o["refinement"]["x"])))
     readme.update(f1_detuning="%.0f" % detuning, coupling_cut="%.1f" % (100 * abs(coupling)))
     x6 = np.array(O.load(PREVIOUS, "optimum.json")["refinement"]["x"])
-    other = o["refinement"]["other_searches"][0]                 # the search with the shift f_A of the opposite sign
+    others = o["refinement"]["other_searches"]
+    other = next(q for q in others if q["x"][4] > 0)            # the search with the shift f_A of the opposite sign
+    high = min((q for q in others if abs(q["x"][6]) > 10.0), key=lambda q: q["n_10ms"])   # the search from chapter 6's optimum at high field
     readme.update(depth_closed=pages.sci(f.without_decay().cancellation()["depth"], 1),
                   depth_closed_prev=pages.depth_text(previous_fano().without_decay().cancellation()["depth"]),
                   red="%.3f" % f.metrics()["red"], red_prev_here="%.3f" % spectrum.of(PROBLEM, MF.previous_settings(PROBLEM, x6, chapter6())[0]).metrics()["red"],
-                  aom_other=pages.signed(other["x"][4], 1), drive_other="%.1f" % (abs(other["x"][4]) / 2), n10_other=pages.sci(other["n_10ms"]),
-                  other_factor=pages.factor(other["n_10ms"] / o["n_10ms"]))
+                  aom_other=pages.signed(other["x"][4], 0), drive_other="%.0f" % (abs(other["x"][4]) / 2), n10_other=pages.nval(other["n_10ms"]),
+                  other_factor=pages.factor(other["n_10ms"] / o["n_10ms"]), other_iterations="%d" % other["iterations"],
+                  eps_other=pages.signed(other["x"][2], 0), deff_other=pages.signed(other["x"][3], 0),
+                  deff_gap="%.1f" % (o["omega_z_kHz"] - other["x"][3]), omega_z="%.2f" % o["omega_z_kHz"],
+                  hf_B=pages.field_text(high["x"][6]), hf_n10=pages.nval(high["n_10ms"]), hf_factor=pages.factor(high["n_10ms"] / o["n_10ms"]),
+                  hf_iterations="%d" % high["iterations"], B_range="%g" % PROBLEM.B_RANGE_G)
+    # the searches of the opposite sign end on the bounds of epsilon and delta_eff, which the text names
+    assert abs(other["x"][2] - PROBLEM.lower[2]) < 1e-9 and abs(other["x"][3] - PROBLEM.upper[3]) < 1e-9, other["x"]
     p6 = chapter6()                                              # the probe that the coordinates of chapter 6 place in each model
     probe = lambda p: (lambda t: t[0][t[1]].f_MHz)(p.settings(x6).tones(p.model))
     readme.update(delta_shift="%.0f" % (1e3 * (probe(p6) - probe(PROBLEM))))
@@ -97,10 +106,15 @@ def page_content():
     m = O.load(RESULTS, "map.json")
     low = min(m["points"], key=lambda p: p["n_ss"])
     times = ["%g" % (1e-3 * t) for t in o["dynamics_times_us"]]
-    readme.update(map_grid="%d × %d" % (len(m["detunings"]), len(m["ratios"])), ss_low=pages.sci(low["n_ss"]), ss_low_ratio="%.4f" % low["ratio"],
+    readme.update(map_grid="%d × %d" % (len(m["detunings"]), len(m["ratios"])), ss_low=pages.nval(low["n_ss"]), ss_low_ratio="%.4f" % low["ratio"],
                   dynamics_times=", ".join(times[:-1]) + " and " + times[-1])
     f2 = spectrum.d1(PROBLEM, PROBLEM.settings(np.array(o["refinement"]["x"])), 1)
     blocks.update(pages.interference_block(f, f2, weights(o), CHAPTER, 6, "fig6_interference", paths=True, split=True))
+    if os.path.exists(os.path.join(RESULTS, "start_states.json")):
+        st = O.load(RESULTS, "start_states.json")
+        blocks["start_states"] = pages.start_states_table(st, CHAPTER, 7)
+        ch = pages.start_state_changes(st)
+        readme.update(start_low=pages.signed(min(ch.values()), 0), start_high=pages.signed(max(ch.values()), 0))
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     if os.path.exists(os.path.join(RESULTS, "field.json")):
         blocks.update(pages.field_block(field(), f, par.CLOCK_FIELD_G, CHAPTER, 7, "fig7_field", split=True))

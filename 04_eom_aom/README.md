@@ -6,7 +6,7 @@
 
 <!-- begin result -->
 > [!NOTE]
-> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 1.680 to 3.26 × 10⁻² in 10 ms, and 98 percent of the atoms end in the axial ground level. At the settings of the optimum of chapter 3, this model gives 1.55 × 10⁻¹, against 1.67 × 10⁻³ in the model of chapter 3.
+> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 1.680 to 3.3 × 10⁻² in 10 ms, and 98 percent of the atoms end in the axial ground level. At the settings of the optimum of chapter 3, this model gives 1.5 × 10⁻¹, against 1.7 × 10⁻³ in the model of chapter 3.
 <!-- end result -->
 
 <!-- begin bar -->
@@ -18,12 +18,12 @@ One laser supplies the four tones of chapter 3: a fiber electro-optic modulator 
 <!-- begin summary -->
 | | chapter 3 | chapter 4 |
 |---|---|---|
-| ⟨n⟩ after 10 ms, model of chapter 3 | 1.67 × 10⁻³ | — |
-| ⟨n⟩ after 10 ms, model of chapter 4 | 1.55 × 10⁻¹ | 3.26 × 10⁻² |
+| ⟨n⟩ after 10 ms, model of chapter 3 | 1.7 × 10⁻³ | — |
+| ⟨n⟩ after 10 ms, model of chapter 4 | 1.5 × 10⁻¹ | 3.3 × 10⁻² |
 | detuning of the control Δ/2π | 80.8 MHz | 28.5 MHz |
 | two-photon detuning of the tones δ/2π | +58.4 kHz | +15.7 kHz |
-| electro-optic modulator: frequency f_EOM, index β | — | 7759.7 MHz, 0.550 |
-| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2; back-reflection R | — | −925.0 MHz, 462.5 MHz; 0.50 |
+| electro-optic modulator: frequency f_EOM, index β | — | 7760 MHz, 0.550 |
+| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2; back-reflection R | — | −925 MHz, 462 MHz; 0.50 |
 | forward power at the atoms | — | 0.088 µW |
 | repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +0.0 MHz, +10.0 MHz | +1770.2 MHz, −79.8 MHz |
 <!-- end summary -->
@@ -44,7 +44,7 @@ One laser supplies the four tones of chapter 3: a fiber electro-optic modulator 
 
 ![Cooling from the three initial temperatures](images/fig4_dynamics.png)
 
-*Figure 4.4. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->2.96 × 10⁻²<!--/v--> (colder) and <!--v:n10_hotter-->3.55 × 10⁻²<!--/v--> (hotter).*
+*Figure 4.4. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->3.0 × 10⁻²<!--/v--> (colder) and <!--v:n10_hotter-->3.6 × 10⁻²<!--/v--> (hotter).*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)

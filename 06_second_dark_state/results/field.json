@@ -593,47 +593,80 @@
   },
   {
    "B_t_mG": 0.3,
-   "n_10ms": 0.004967164290034509
+   "n_10ms": 0.004972390947508612,
+   "n_10ms_levels": 0.004965626558589078,
+   "zero_tilt_ratio": 1.0013622427783728,
+   "levels": 20
   },
   {
    "B_t_mG": 1.0,
-   "n_10ms": 0.004978628118733584
+   "n_10ms": 0.004973566875375076,
+   "n_10ms_levels": 0.004966800886735505,
+   "zero_tilt_ratio": 1.0013622427783728,
+   "levels": 20
   },
   {
    "B_t_mG": 2.0,
-   "n_10ms": 0.005016436306800089
+   "n_10ms": 0.004977492193606589,
+   "n_10ms_levels": 0.004970720865004929,
+   "zero_tilt_ratio": 1.0013622427783728,
+   "levels": 20
   },
   {
    "B_t_mG": 3.0,
-   "n_10ms": 0.005079513804033184
+   "n_10ms": 0.004984209578323013,
+   "n_10ms_levels": 0.004977429111461062,
+   "zero_tilt_ratio": 1.0013622427783728,
+   "levels": 20
   },
   {
    "B_t_mG": 5.0,
-   "n_10ms": 0.005282152810372312
+   "n_10ms": 0.005007354354451878,
+   "n_10ms_levels": 0.005000542401677246,
+   "zero_tilt_ratio": 1.0013622427783728,
+   "levels": 20
   },
   {
    "B_t_mG": 10.0,
-   "n_10ms": 0.006265928191621305
+   "n_10ms": 0.005157727955103034,
+   "n_10ms_levels": 0.0051507114356463424,
+   "zero_tilt_ratio": 1.0013622427783728,
+   "levels": 20
   },
   {
    "B_t_mG": 20.0,
-   "n_10ms": 0.01150202337310695
+   "n_10ms": 0.0064882143288165555,
+   "n_10ms_levels": 0.006479387829537491,
+   "zero_tilt_ratio": 1.0013622427783728,
+   "levels": 20
   },
   {
    "B_t_mG": 30.0,
-   "n_10ms": 0.027042026949151487
+   "n_10ms": 0.010528815722618342,
+   "n_10ms_levels": 0.010514492431235636,
+   "zero_tilt_ratio": 1.0013622427783728,
+   "levels": 20
   },
   {
    "B_t_mG": 50.0,
-   "n_10ms": 0.14338356321053203
+   "n_10ms": 0.03470147268271818,
+   "n_10ms_levels": 0.03465426516026379,
+   "zero_tilt_ratio": 1.0013622427783728,
+   "levels": 20
   },
   {
    "B_t_mG": 100.0,
-   "n_10ms": 1.415005407239757
+   "n_10ms": 0.17556250683058777,
+   "n_10ms_levels": 0.17532367342259006,
+   "zero_tilt_ratio": 1.0013622427783728,
+   "levels": 20
   },
   {
    "B_t_mG": 200.0,
-   "n_10ms": 2.286712494309542
+   "n_10ms": 0.44392847210935393,
+   "n_10ms_levels": 0.4433245564338765,
+   "zero_tilt_ratio": 1.0013622427783728,
+   "levels": 20
   }
  ],
  "noise": {
@@ -652,38 +685,44 @@
     {
      "sigma_mG": 0.1,
      "axial": 0.004966081818992621,
-     "isotropic": 0.00496633374287336,
-     "nan_nodes": 0
+     "isotropic": 0.0049723519624850394,
+     "nan_nodes": 0,
+     "isotropic_levels": 20
     },
     {
      "sigma_mG": 0.3,
      "axial": 0.004966491107278447,
-     "isotropic": 0.004968758817395353,
-     "nan_nodes": 0
+     "isotropic": 0.004972967048486106,
+     "nan_nodes": 0,
+     "isotropic_levels": 20
     },
     {
      "sigma_mG": 1.0,
      "axial": 0.0049711479412958655,
-     "isotropic": 0.00499638832957814,
-     "nan_nodes": 0
+     "isotropic": 0.004979905718522995,
+     "nan_nodes": 0,
+     "isotropic_levels": 20
     },
     {
      "sigma_mG": 3.0,
      "axial": 0.005012174517473535,
-     "isotropic": 0.005243726398203785,
-     "nan_nodes": 0
+     "isotropic": 0.005036770332912373,
+     "nan_nodes": 0,
+     "isotropic_levels": 20
     },
     {
      "sigma_mG": 10.0,
      "axial": 0.005489304291382091,
-     "isotropic": 0.009573969980961588,
-     "nan_nodes": 0
+     "isotropic": 0.0061134804472938375,
+     "nan_nodes": 0,
+     "isotropic_levels": 20
     },
     {
      "sigma_mG": 30.0,
      "axial": 0.01116946603556416,
-     "isotropic": 0.17653879205639694,
-     "nan_nodes": 0
+     "isotropic": 0.035942146775469246,
+     "nan_nodes": 0,
+     "isotropic_levels": 20
     }
    ]
   },
@@ -702,38 +741,44 @@
     {
      "sigma_mG": 0.1,
      "axial": 0.014651163663241838,
-     "isotropic": 0.014651163616211665,
-     "nan_nodes": 0
+     "isotropic": 0.01505126271385496,
+     "nan_nodes": 0,
+     "isotropic_levels": 20
     },
     {
      "sigma_mG": 0.3,
      "axial": 0.014651163680536254,
-     "isotropic": 0.014651163246745539,
-     "nan_nodes": 0
+     "isotropic": 0.01505126254771589,
+     "nan_nodes": 0,
+     "isotropic_levels": 20
     },
     {
      "sigma_mG": 1.0,
      "axial": 0.014651163834175475,
-     "isotropic": 0.01465115914993896,
-     "nan_nodes": 0
+     "isotropic": 0.015051260624962745,
+     "nan_nodes": 0,
+     "isotropic_levels": 20
     },
     {
      "sigma_mG": 3.0,
      "axial": 0.01465116519195348,
-     "isotropic": 0.014651123046511564,
-     "nan_nodes": 0
+     "isotropic": 0.01505124380635608,
+     "nan_nodes": 0,
+     "isotropic_levels": 20
     },
     {
      "sigma_mG": 10.0,
      "axial": 0.014651180660308225,
-     "isotropic": 0.014650712678946298,
-     "nan_nodes": 0
+     "isotropic": 0.015051052586138376,
+     "nan_nodes": 0,
+     "isotropic_levels": 20
     },
     {
      "sigma_mG": 30.0,
      "axial": 0.014651316699573048,
-     "isotropic": 0.014647126034946438,
-     "nan_nodes": 0
+     "isotropic": 0.015049382644110819,
+     "nan_nodes": 0,
+     "isotropic_levels": 20
     }
    ]
   }
@@ -993,47 +1038,80 @@
    },
    {
     "B_t_mG": 0.3,
-    "n_10ms": 0.004967163627758659
+    "n_10ms": 0.004972390155122524,
+    "n_10ms_levels": 0.004965625767280944,
+    "zero_tilt_ratio": 1.0013622427783728,
+    "levels": 20
    },
    {
     "B_t_mG": 1.0,
-    "n_10ms": 0.004978620356212743
+    "n_10ms": 0.004973559506943829,
+    "n_10ms_levels": 0.004966793528328195,
+    "zero_tilt_ratio": 1.0013622427783728,
+    "levels": 20
    },
    {
     "B_t_mG": 2.0,
-    "n_10ms": 0.0050164038555693576
+    "n_10ms": 0.004977481503324455,
+    "n_10ms_levels": 0.004970710189265743,
+    "zero_tilt_ratio": 1.0013622427783728,
+    "levels": 20
    },
    {
     "B_t_mG": 3.0,
-    "n_10ms": 0.005079435267175911
+    "n_10ms": 0.004984254267550308,
+    "n_10ms_levels": 0.004977473739893597,
+    "zero_tilt_ratio": 1.0013622427783728,
+    "levels": 20
    },
    {
     "B_t_mG": 5.0,
-    "n_10ms": 0.00528186958182989
+    "n_10ms": 0.005008056471159953,
+    "n_10ms_levels": 0.0050012435632330555,
+    "zero_tilt_ratio": 1.0013622427783728,
+    "levels": 20
    },
    {
     "B_t_mG": 10.0,
-    "n_10ms": 0.006262613802238385
+    "n_10ms": 0.005169374317428377,
+    "n_10ms_levels": 0.0051623419543815295,
+    "zero_tilt_ratio": 1.0013622427783728,
+    "levels": 20
    },
    {
     "B_t_mG": 20.0,
-    "n_10ms": 0.01144106950368023
+    "n_10ms": 0.0066237013618969335,
+    "n_10ms_levels": 0.006614690547467475,
+    "zero_tilt_ratio": 1.0013622427783728,
+    "levels": 20
    },
    {
     "B_t_mG": 30.0,
-    "n_10ms": 0.027085371190953396
+    "n_10ms": 0.011077988826469851,
+    "n_10ms_levels": 0.011062918445709457,
+    "zero_tilt_ratio": 1.0013622427783728,
+    "levels": 20
    },
    {
     "B_t_mG": 50.0,
-    "n_10ms": 0.15815436880664138
+    "n_10ms": 0.034090992060697295,
+    "n_10ms_levels": 0.03404461502973056,
+    "zero_tilt_ratio": 1.0013622427783728,
+    "levels": 20
    },
    {
     "B_t_mG": 100.0,
-    "n_10ms": 1.4261315610270893
+    "n_10ms": 0.11628436794559219,
+    "n_10ms_levels": 0.11612617590109088,
+    "zero_tilt_ratio": 1.0013622427783728,
+    "levels": 20
    },
    {
     "B_t_mG": 200.0,
-    "n_10ms": 2.1036693609206605
+    "n_10ms": 2.0407052634463994,
+    "n_10ms_levels": 2.037929109234509,
+    "zero_tilt_ratio": 1.0013622427783728,
+    "levels": 20
    }
   ],
   "reversed": {
@@ -1044,39 +1122,57 @@
    {
     "sigma_mG": 0.1,
     "axial": 0.004966081396745743,
-    "isotropic": 0.004966333162205893,
-    "nan_nodes": 0
+    "isotropic": 0.004972351351564147,
+    "nan_nodes": 0,
+    "isotropic_levels": 20
    },
    {
     "sigma_mG": 0.3,
     "axial": 0.004966487325002561,
-    "isotropic": 0.004968753642246292,
-    "nan_nodes": 0
+    "isotropic": 0.004972961747093278,
+    "nan_nodes": 0,
+    "isotropic_levels": 20
    },
    {
     "sigma_mG": 1.0,
     "axial": 0.004971105893738471,
-    "isotropic": 0.004996327463092279,
-    "nan_nodes": 0
+    "isotropic": 0.004979856840856177,
+    "nan_nodes": 0,
+    "isotropic_levels": 20
    },
    {
     "sigma_mG": 3.0,
     "axial": 0.005011795466374857,
-    "isotropic": 0.005242823474926236,
-    "nan_nodes": 0
+    "isotropic": 0.005037250059801001,
+    "nan_nodes": 0,
+    "isotropic_levels": 20
    },
    {
     "sigma_mG": 10.0,
     "axial": 0.00548502651014914,
-    "isotropic": 0.009444634467133357,
-    "nan_nodes": 0
+    "isotropic": 0.006175820596932675,
+    "nan_nodes": 0,
+    "isotropic_levels": 20
    },
    {
     "sigma_mG": 30.0,
     "axial": 0.011119796318104393,
-    "isotropic": 0.21710315585094198,
-    "nan_nodes": 0
+    "isotropic": 0.036322787429429126,
+    "nan_nodes": 0,
+    "isotropic_levels": 20
    }
-  ]
+  ],
+  "tilted": {
+   "levels": 20,
+   "N": 46,
+   "scaling": "n(Bz, Bt; levels) n(Bz, 0; N) / n(Bz, 0; levels), Bz the axial field of each tilted node",
+   "entries": "the transverse scan without its point along the axis, and the isotropic averages"
+  }
+ },
+ "tilted": {
+  "levels": 20,
+  "N": 46,
+  "scaling": "n(Bz, Bt; levels) n(Bz, 0; N) / n(Bz, 0; levels), Bz the axial field of each tilted node",
+  "entries": "the transverse scan without its point along the axis, and the isotropic averages"
  }
 }

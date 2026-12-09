@@ -3,6 +3,7 @@
     python run.py optimum       results/optimum*.json       the optimum for each start, with the field as a setting, and the curves at it
     python run.py restart       results/optimum.json        the default start searched again from the opposite sign of the field
     python run.py resume        results/optimum*.json       continues a search that ended at its limit of iterations
+    python run.py continue      results/optimum.json        continues the recorded search from the other start until it converges
     python run.py map           results/map.json            <n> after 10 ms and stationary over the detuning and the probe ratio
     python run.py validation    results/validation*.json    convergence
     python run.py transfer      results/transfer.json       <n> after 10 ms from each start at the settings of the default optimum
@@ -14,8 +15,8 @@
 The model is that of chapter 5 with the second Lambda system of the probe and the control, |1,0> - |2',+1> - |2,+2>, treated coherently as a
 second block (core.d1.SECOND_BLOCK), and with the magnetic field as a seventh setting (core.d1.FieldProblem). The two signs of the field are
 not equivalent: the search for the default start begins at the optimum of chapter 5, at the clock field +3.229 G, and is repeated from the
-same settings at -3.229 G; the better optimum is kept and the other recorded. The colder and hotter starts begin at the default optimum. Each
-search doubles the step of a coordinate along which it moves twice in a row. RUN_WORKERS sets the number of processes (default 8; each holds
+same settings at -3.229 G, each within +-50 G; the better optimum is kept and the other recorded, continued until it converges. The
+colder and hotter starts begin at the default optimum. Each search doubles the step of a coordinate along which it moves twice in a row. RUN_WORKERS sets the number of processes (default 8; each holds
 less than 0.3 GB); fourteen, the number of evaluations of one iteration, use all the cores of a ten-core processor.
 """
 import os
@@ -31,6 +32,8 @@ sys.path.insert(0, os.path.dirname(HERE))
 from core import d1, manifold as MF, optimize as O, parameters as par, structure, trap          # noqa: E402
 
 PROBLEM = d1.FieldProblem(trap.depth_MHz())
+PROBLEM.B_RANGE_G = 50.0                          # the field ranges over +-50 G, so that the search from the clock field ends inside it
+PROBLEM.lower[6], PROBLEM.upper[6] = -PROBLEM.B_RANGE_G, PROBLEM.B_RANGE_G
 PROBLEM.sidebands = True
 PROBLEM.bounded = (5,)                            # the back-reflection may sit at its engineering bound R = 0.5
 RESULTS = os.path.join(HERE, "results")
@@ -50,12 +53,14 @@ def first_point(start, sign=1):
 STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st), st, expand=8.0),
               restart=lambda st: MF.run_optimum(PROBLEM, RESULTS, None, "default", expand=8.0, restart_from=first_point("default", -1)),
               resume=lambda st: MF.run_optimum(PROBLEM, RESULTS, None, st, resume=True, expand=8.0),
+              continue_=lambda st: MF.run_continue(PROBLEM, RESULTS, st),
               map=lambda st: MF.run_map(PROBLEM, RESULTS), validation=lambda st: MF.run_validation(PROBLEM, RESULTS, st, extra=()),
               transfer=lambda st: MF.run_transfer(PROBLEM, RESULTS), previous=lambda st: MF.run_previous(PROBLEM, RESULTS, first_point("default")),
               field=lambda st: MF.run_field(PROBLEM, RESULTS), fixed=lambda st: MF.run_field_fixed(PROBLEM, RESULTS))
-ONCE = {"restart", "map", "transfer", "previous", "field", "fixed"}
-ORDER = ["optimum:default", "restart", "resume:default", "optimum:colder", "optimum:hotter", "resume", "map", "validation", "transfer",
-         "previous", "field", "fixed"]
+STAGES["continue"] = STAGES.pop("continue_")
+ONCE = {"restart", "continue", "map", "transfer", "previous", "field", "fixed"}
+ORDER = ["optimum:default", "restart", "resume:default", "continue", "optimum:colder", "optimum:hotter", "resume", "map", "validation",
+         "transfer", "previous", "field", "fixed"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

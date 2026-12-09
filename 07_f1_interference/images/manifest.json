@@ -1,28 +1,28 @@
 {
  "fig1_scheme": {
-  "../results/optimum.json": "c7a217f5e6013ca0be1180c3ff16857000259e9f0491fefa5a45d1299804b4b0"
+  "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8"
  },
  "fig2_map": {
   "../results/map.json": "e08f737102c8fcb0839bf100188ea29b8ccf379688eee05f318b1297c4670f45",
-  "../results/optimum.json": "c7a217f5e6013ca0be1180c3ff16857000259e9f0491fefa5a45d1299804b4b0"
+  "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8"
  },
  "fig3_optimum": {
-  "../../06_second_dark_state/results/optimum.json": "23fe2b22b249127a42013318a5255f2cced97511d0ccb5d44e61ca69626131cb",
-  "../results/optimum.json": "c7a217f5e6013ca0be1180c3ff16857000259e9f0491fefa5a45d1299804b4b0",
+  "../../06_second_dark_state/results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
+  "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
   "../results/previous.json": "aa3ab40971d28d1ded3c6a645c37a8852ee4adbb694376c5d6d26de3a3fe6375"
  },
  "fig4_dynamics": {
-  "../results/optimum.json": "c7a217f5e6013ca0be1180c3ff16857000259e9f0491fefa5a45d1299804b4b0",
+  "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
   "../results/optimum_colder.json": "05f92504cd8358546b9f1bec6500b5e15d7fc02ca005102babb8332d5aae73af",
   "../results/optimum_hotter.json": "e4143a504076fcd007973563af415f3ac61612957e3391f54596fbf84043bbf0"
  },
  "fig5_fano": {
-  "../results/optimum.json": "c7a217f5e6013ca0be1180c3ff16857000259e9f0491fefa5a45d1299804b4b0"
+  "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8"
  },
  "fig6_interference": {
-  "../results/optimum.json": "c7a217f5e6013ca0be1180c3ff16857000259e9f0491fefa5a45d1299804b4b0"
+  "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8"
  },
  "fig7_field": {
-  "../results/field.json": "9937507578d694b4e6a4ece64a9a7ca4cfe60c35d2dbf280549822a3c9b7d3e4"
+  "../results/field.json": "47cf4e1150631a0be0ebdb704f15a1756399c38f77606464df70bb2cabdbb3bb"
  }
 }

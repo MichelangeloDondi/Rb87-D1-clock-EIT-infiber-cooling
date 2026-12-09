@@ -44,7 +44,7 @@ def page_content():
     blocks["parameters"] = pages.cloud_par_table(CHAPTER)             # in the words of the split page
     s = o["settings"]
     prev = O.load(PREVIOUS, "optimum.json")
-    readme.update(B=pages.signed(s["B_G"], 3), B_prev=pages.signed(prev["settings"]["B_G"], 3),
+    readme.update(B=pages.field_text(s["B_G"]), B_prev=pages.field_text(prev["settings"]["B_G"]),
                   second="%.0f" % (1e3 * abs(second_detuning(PROBLEM.model))))
     if os.path.exists(os.path.join(RESULTS, "orbits.json")):
         orbits = O.load(RESULTS, "orbits.json")
@@ -54,7 +54,7 @@ def page_content():
     m = O.load(RESULTS, "map.json")
     low = min(m["points"], key=lambda p: p["n_ss"])
     times = ["%g" % (1e-3 * t) for t in o["dynamics_times_us"]]
-    readme.update(map_grid="%d × %d" % (len(m["detunings"]), len(m["ratios"])), ss_low=pages.sci(low["n_ss"]), ss_low_ratio="%.4f" % low["ratio"],
+    readme.update(map_grid="%d × %d" % (len(m["detunings"]), len(m["ratios"])), ss_low=pages.nval(low["n_ss"]), ss_low_ratio="%.4f" % low["ratio"],
                   dynamics_times=", ".join(times[:-1]) + " and " + times[-1])
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     text = {"orbits_text": blocks["orbits_text"]}          # on its page in details/ only: README.md stands at its 700 words

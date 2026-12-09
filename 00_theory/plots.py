@@ -157,7 +157,7 @@ def page_content():
         Gamma="%.2f" % t["Gamma_MHz"], omega_z="%.2f" % t["omega_z_kHz"], eta="%.3f" % t["eta"], eta2="%.3f" % (2 * t["eta"]),
         Delta="%.0f" % t["Delta_MHz"], ratio="%.3f" % t["ratio"], Omega_c="%.2f" % a["Omega_c_MHz"], Omega_p="%.3f" % a["Omega_p_MHz"],
         shift="%.2f" % a["shift_kHz"], width="%.2f" % a["width_kHz"], A_minus=pages.sci(a["A_minus"]), A_plus=pages.sci(a["A_plus"]),
-        W=pages.sci(a["W"]), n_ss=pages.sci(a["n_ss"]), floor=pages.sci(t["rates"]["floor"]),
+        W=pages.sci(a["W"]), n_ss=pages.nval(a["n_ss"]), floor=pages.sci(t["rates"]["floor"]),
         red="%.3f" % f["marks"]["red"], blue=pages.sci(f["marks"]["blue"]), resolved="%.3f" % (a["width_kHz"] / t["omega_z_kHz"]),
         ld="%.2f" % ((2 * t["eta"]) ** 2 * (2 * t["nbar_start"] + 1)), b1="%.2f" % T.B1,
         nbar_default="%.3f" % t["dynamics"]["starts"]["default"]["nbar"], nbar_colder="%.3f" % t["dynamics"]["starts"]["colder"]["nbar"],

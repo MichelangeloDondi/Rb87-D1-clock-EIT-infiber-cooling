@@ -52,12 +52,12 @@ def page_content():
     power = 0.5 * (_scan_value(o, "scan_power", -pages.POWER_STEP) + _scan_value(o, "scan_power", pages.POWER_STEP)) / o["n_10ms"]
     detuning = 0.5 * (_scan_value(o, "scan_delta", s["delta_kHz"] - 2.4) + _scan_value(o, "scan_delta", s["delta_kHz"] + 2.4)) / o["n_10ms"]
     readme = dict(
-        nstart="%.3f" % o["nbar_start"], n10=pages.sci(o["n_10ms"]), nss=pages.sci(o["n_ss"]), P0=pages.ground(o["populations"][-1][0]),
+        nstart="%.3f" % o["nbar_start"], n10=pages.nval(o["n_10ms"]), nss=pages.nval(o["n_ss"]), P0=pages.ground(o["populations"][-1][0]),
         floor=pages.sci((T.GAMMA / (4 * T.TWO_PI * s["Delta_MHz"])) ** 2), Delta="%.1f" % s["Delta_MHz"],
         delta=pages.signed(s["delta_kHz"], 2), shift="%.2f" % s["narrow_shift_kHz"], width="%.2f" % s["narrow_width_kHz"],
         gain="%.0f" % (100 * (1 - o["n_10ms"] / z["n_10ms"])), excess="%.0f" % (100 * (s["placement"] - 1)),
         p0="%.4f" % z["settings"]["placement"], power_rise="%.0f" % power, delta_rise="%.0f" % (100 * (detuning - 1)),
-        Delta0="%.1f" % z["settings"]["Delta_MHz"], ratio0="%.4f" % z["settings"]["ratio"], n10_0=pages.sci(z["n_10ms"]),
+        Delta0="%.1f" % z["settings"]["Delta_MHz"], ratio0="%.4f" % z["settings"]["ratio"], n10_0=pages.nval(z["n_10ms"]),
         W_closed=pages.sci(z["closed"]["W"], 1), nss_closed=pages.sci(z["closed"]["n_ss"], 1), nss0=pages.sci(z["n_ss"], 1),
         probe_width="%.1f" % (100 * s["ratio"]), power_step="%g" % pages.POWER_STEP, T_radial="%g" % o["start"]["T_radial_uK"],
         T_axial="%g" % o["start"]["T_axial_uK"],
@@ -102,7 +102,7 @@ def page_content():
     optima = {st: optimize.load(RESULTS, optimize.filename("optimum", st)) for st in parameters.STARTS}
     for st in ("colder", "hotter"):
         q = optima[st]
-        readme.update({"n10_" + st: pages.sci(q["n_10ms"]), "Delta_" + st: "%.1f" % q["settings"]["Delta_MHz"],
+        readme.update({"n10_" + st: pages.nval(q["n_10ms"]), "Delta_" + st: "%.1f" % q["settings"]["Delta_MHz"],
                        "ratio_" + st: "%.4f" % q["settings"]["ratio"], "nstart_" + st: "%.3f" % q["nbar_start"],
                        "at_default_" + st: pages.sci(_at_default(st))})
     blocks = dict(parameters=pages.par_table(CHAPTER, split=True), optimum=pages.optimum_table(o, split=True), starts=pages.starts_table(optima),

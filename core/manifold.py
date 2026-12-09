@@ -267,6 +267,85 @@ def run_optimum(problem, directory, x0, start="default", workers=WORKERS, resume
     os.remove(os.path.join(directory, search))
 
 
+# the internal states in which run_start_states starts the atoms: the start of every chapter and three mixtures without coherence
+START_STATES = {"|1,-1>": (1, -1),
+                "F = 1, equal": {(1, m): 1.0 for m in (-1, 0, 1)},
+                "F = 2, equal": {(2, m): 1.0 for m in (-2, -1, 0, 1, 2)},
+                "all eight, equal": dict([((1, m), 1.0) for m in (-1, 0, 1)] + [((2, m), 1.0) for m in (-2, -1, 0, 1, 2)])}
+START_STATE_TIMES_US = (10.0, 100.0, 1000.0, 3000.0, 10000.0)
+
+
+def _start_state_point(args):
+    problem, x, label = args
+    problem.start_state = START_STATES[label]
+    n_t, pops, internal = evolution(problem, problem.settings(np.array(x, float)), list(START_STATE_TIMES_US), "default")
+    return dict(state=label, n_t=[float(v) for v in n_t], P0_10ms=float(pops[-1][0]), clock_pair_10ms=float(sum(internal[-1][0][:2])))
+
+
+def run_start_states(problem, directory, workers=WORKERS):
+    """<n> at START_STATE_TIMES_US, the population of the axial ground level and that of the clock pair after 10 ms at the default optimum,
+    from each internal state of START_STATES with the thermal axial distribution of the default start: the cost of the start in |1,-1>, which
+    every chapter assumes, against an incomplete optical pumping. Written to start_states.json"""
+    o = O.load(directory, "optimum.json")
+    with Pool(min(workers, len(START_STATES))) as pool:
+        rows = pool.map(_start_state_point, [(problem, o["refinement"]["x"], label) for label in START_STATES], chunksize=1)
+    O.save(directory, "start_states.json", dict(times_us=list(START_STATE_TIMES_US), x=o["refinement"]["x"], rows=rows))
+
+
+HIGH_FIELD_AXIAL_G = (-1.0, -0.5, -0.2, -0.1, -0.03, 0.0, 0.03, 0.1, 0.2, 0.5, 1.0)   # changes of the axial field at the optimum at high field
+HIGH_FIELD_TRANSVERSE_G = (1e-6, 0.03, 0.1, 0.3, 1.0)                              # fields across the axis there; the first the reference
+HIGH_FIELD_LEVELS = 20                       # axial levels of the coherent model of a tilted field, against the same model at 1 uG
+
+
+def _highfield_point(args):
+    kind, problem, x, Bz, Bt = args
+    if kind == "held":
+        return _fixed_point((problem, x, Bz, Bt) if Bt == 0.0 else (problem, x, Bz, Bt, HIGH_FIELD_LEVELS))
+    return _field_point((problem, x, Bz, Bt, -1))
+
+
+def run_highfield_tolerance(problem, directory, workers=WORKERS):
+    """at the optimum at high field, the best search recorded beside the optimum with a field above 10 G: <n> after 10 ms with the four
+    tones held at their laboratory frequencies, against the axial field moved by HIGH_FIELD_AXIAL_G (the problem's own axial levels) and
+    against a field across the axis (the coherent model of a tilted field, HIGH_FIELD_LEVELS axial levels, against its value at 1 uG), and
+    with the field reversed and every other coordinate held, referred to the shifted transitions. Written to highfield.json"""
+    o = O.load(directory, "optimum.json")
+    q = min((r for r in o["refinement"].get("other_searches", []) if abs(r["x"][6]) > 10.0), key=lambda r: r["n_10ms"])
+    x = np.array(q["x"], float)
+    B = float(x[6])
+    jobs = ([("held", problem, x, B, bt) for bt in HIGH_FIELD_TRANSVERSE_G] + [("held", problem, x, B + d, 0.0) for d in HIGH_FIELD_AXIAL_G]
+            + [("reversed", problem, x, -B, 0.0)])
+    with Pool(workers) as pool:
+        vals = pool.map(_highfield_point, jobs, chunksize=1)
+    k = len(HIGH_FIELD_TRANSVERSE_G)
+    out = dict(B_G=B, n_10ms=q["n_10ms"], x=list(map(float, x)), transverse_levels=HIGH_FIELD_LEVELS,
+               transverse=[dict(B_t_G=bt, n_10ms=float(v)) for bt, v in zip(HIGH_FIELD_TRANSVERSE_G, vals[:k])],
+               axial=[dict(dB_G=d, n_10ms=float(v)) for d, v in zip(HIGH_FIELD_AXIAL_G, vals[k:k + len(HIGH_FIELD_AXIAL_G)])],
+               reversed=dict(B_G=-B, n_10ms=float(vals[-1])))
+    O.save(directory, "highfield.json", out)
+
+
+def run_continue(problem, directory, start="default", workers=WORKERS, expand=8.0):
+    """continue every search recorded beside the optimum (other_searches) that ended at its limit of iterations, from its last point with
+    steps four times smaller, until it converges, and record it as that search: its first start and its total number of iterations. The
+    optimum is kept; a continued search that would replace it raises, to be inspected by hand"""
+    while True:
+        o = O.load(directory, O.filename("optimum", start))
+        stuck = [q for q in o["refinement"].get("other_searches", []) if not q["converged"]]
+        if not stuck:
+            return
+        q, n = stuck[0], o["n_10ms"]
+        run_optimum(problem, directory, None, start, workers, expand=expand, restart_from=q["x"])
+        o = O.load(directory, O.filename("optimum", start))
+        if abs(o["n_10ms"] - n) > 1e-15 * n:
+            raise RuntimeError("a continued search replaced the optimum (%.6e -> %.6e): inspect it" % (n, o["n_10ms"]))
+        others = o["refinement"]["other_searches"]
+        new = others[-1]
+        new["start"], new["iterations"] = q["start"], q["iterations"] + new["iterations"]
+        others[:] = [r for r in others if r is new or r["converged"] or not np.allclose(r["x"], q["x"])]
+        O.save(directory, O.filename("optimum", start), o)
+
+
 def _map_point(args):
     problem, x, i, j, which = args
     s = problem.settings(x)

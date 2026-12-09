@@ -6,25 +6,25 @@
 
 <!-- begin result -->
 > [!NOTE]
-> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 1.680 to 4.97 × 10⁻³ in 10 ms, and 99.6 percent of the atoms end in the axial ground level. At the settings of the optimum of chapter 5, this model gives 2.72 × 10⁻², against 2.53 × 10⁻² in the model of chapter 5.
+> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 1.680 to 5.0 × 10⁻³ in 10 ms, and 99.6 percent of the atoms end in the axial ground level. At the settings of the optimum of chapter 5, this model gives 2.7 × 10⁻², against 2.5 × 10⁻² in the model of chapter 5.
 <!-- end result -->
 
 <!-- begin bar -->
 **Details:** [Model and parameters](details/MODEL.md) · [Optimum, tolerances and initial temperatures](details/OPTIMUM.md) · [Fano profile and the two Λ systems](details/FANO.md) · [Magnetic field](details/FIELD.md) · [Appendix](details/APPENDIX.md) · [Validation](details/VALIDATION.md)
 <!-- end bar -->
 
-The probe and the control drive a second Λ system, |1,0⟩ → |2′,+1⟩ ← |2,+2⟩, which chapters 3 to 5 treat incoherently. This chapter treats it as a second coherent block and makes the axial magnetic field a setting of either sign. The field moves the second two-photon resonance against that of the clock pair, so that near zero field, at B = <!--v:B-->+0.052<!--/v--> G, the narrow resonances of both Λ systems lie on the red sideband and the atoms in either pair are cooled. Re-optimizing lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain-->5.5<!--/v--> (Table 6.1).
+The probe and the control drive a second Λ system, |1,0⟩ → |2′,+1⟩ ← |2,+2⟩, which chapters 3 to 5 treat incoherently; this chapter treats it coherently and makes the axial field a setting of either sign. The field moves the second two-photon resonance against that of the clock pair, so that near zero field, at B = <!--v:B-->+52 mG<!--/v-->, the narrow resonances of both Λ systems lie on the red sideband and both pairs cool. Re-optimizing lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain-->5.5<!--/v--> (Table 6.1).
 
 <!-- begin summary -->
 | | chapter 5 | chapter 6 |
 |---|---|---|
-| ⟨n⟩ after 10 ms, model of chapter 5 | 2.53 × 10⁻² | — |
-| ⟨n⟩ after 10 ms, model of chapter 6 | 2.72 × 10⁻² | 4.97 × 10⁻³ |
+| ⟨n⟩ after 10 ms, model of chapter 5 | 2.5 × 10⁻² | — |
+| ⟨n⟩ after 10 ms, model of chapter 6 | 2.7 × 10⁻² | 5.0 × 10⁻³ |
 | detuning of the control Δ/2π | 23.7 MHz | 49.0 MHz |
 | two-photon detuning of the tones δ/2π | +14.7 kHz | +11.6 kHz |
-| axial magnetic field B | +3.229 G, held at the clock field | +0.052 G |
-| electro-optic modulator: frequency f_EOM, index β | 7734.7 MHz, 0.451 | 7819.1 MHz, 0.341 |
-| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2; back-reflection R | −900.0 MHz, 450.0 MHz; 0.50 | −984.4 MHz, 492.2 MHz; 0.50 |
+| axial magnetic field B | +3.229 G, held at the clock field | +52 mG |
+| electro-optic modulator: frequency f_EOM, index β | 7735 MHz, 0.451 | 7819 MHz, 0.341 |
+| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2; back-reflection R | −900 MHz, 450 MHz; 0.50 | −984 MHz, 492 MHz; 0.50 |
 | forward power at the atoms | 0.070 µW | 0.129 µW |
 <!-- end summary -->
 
@@ -32,19 +32,19 @@ The probe and the control drive a second Λ system, |1,0⟩ → |2′,+1⟩ ← 
 
 ![The D1 manifold with both dark resonances at the optimum](images/fig1_scheme.png)
 
-*Figure 6.1. The sixteen D1 sublevels and the four tones at the optimum, near zero field, with both Λ systems coherent: the clock system (vermilion) through |2′,0⟩, and the second (purple) through |2′,+1⟩.*
+*Figure 6.1. The D1 sublevels and the four tones at the optimum near zero field, with both Λ systems coherent: the clock system (vermilion) and the second (purple).*
 
 ![Optimization maps](images/fig2_map.png)
 
-*Figure 6.2. ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star). At a small probe ratio, ⟨n⟩ does not reach its stationary value within 10 ms.*
+*Figure 6.2. ⟨n⟩ after 10 ms (a) and in the stationary state (b) against the detuning Δ of the control and the probe ratio Ω_p/Ω_c, around the optimum (star).*
 
 ![Cooling at the optimum and its tolerances](images/fig3_optimum.png)
 
-*Figure 6.3. ⟨n⟩ against time from the default initial temperature, at the optimum and at that of chapter 5, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff between the light-shifted clock states (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->1.9<!--/v--> percent.*
+*Figure 6.3. ⟨n⟩ against time at the optimum and at that of chapter 5, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->1.9<!--/v--> percent.*
 
 ![Cooling from the three initial temperatures](images/fig4_dynamics.png)
 
-*Figure 6.4. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->4.28 × 10⁻³<!--/v--> (colder) and <!--v:n10_hotter-->5.33 × 10⁻³<!--/v--> (hotter).*
+*Figure 6.4. ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->4.3 × 10⁻³<!--/v--> (colder) and <!--v:n10_hotter-->5.3 × 10⁻³<!--/v--> (hotter).*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)
@@ -61,7 +61,13 @@ The probe and the control drive a second Λ system, |1,0⟩ → |2′,+1⟩ ← 
 <!-- begin field -->
 ![Cooling against the magnetic field](images/fig7_field.png)
 
-*Figure 6.7. ⟨n⟩ after 10 ms against the axial field B (a, b), and averaged over a quasi-static axial field noise, against its rms (c). ⟨n⟩ rises by 10 percent at −9 mG and +12 mG from the optimum, and by a factor of 1.11 under an axial noise of 10 mG rms.*
+*Figure 6.7. ⟨n⟩ after 10 ms against the axial field B (a, b) and a transverse field B_t (c), and averaged over a quasi-static field noise, against its rms (d). ⟨n⟩ rises by 10 percent at −9 mG and +12 mG from the optimum, and by a factor of 1.23 under an isotropic noise of 10 mG rms.*
 <!-- end field -->
+
+<!-- begin highfield -->
+![The optimum at high field](images/fig8_highfield.png)
+
+*Figure 6.8. The optimum at high field, B = +30.0 G, ⟨n⟩ after 10 ms = 7.8 × 10⁻³: red marks the transitions out of the leak sublevels that the Zeeman shifts bring near the tones ([details](details/OPTIMUM.md#the-optimum-at-high-field)).*
+<!-- end highfield -->
 
 [Chapter 7](../07_f1_interference/README.md) adds the paths of both Λ systems through F′ = 1, which interfere with those through F′ = 2.

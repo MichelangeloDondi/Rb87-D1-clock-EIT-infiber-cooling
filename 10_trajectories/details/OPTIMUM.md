@@ -20,12 +20,12 @@
 | control: Ω_c/2π | 7.65 MHz |
 | probe: Ω_p/2π | 0.862 MHz |
 | probe ratio Ω_p/Ω_c; Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 0.1127; 1.2994 |
-| magnetic field along the fiber axis B | +0.055 G |
-| acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −956.2 MHz, 478.1 MHz, −1, held |
-| back-reflection R, a setting of at most 0.5 | 0.5000, at this bound, held |
-| electro-optic modulator: f_EOM, index β | 7790.9 MHz, 0.5322 |
+| magnetic field along the fiber axis B | +55 mG |
+| acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −956 MHz, 478 MHz, −1, held |
+| back-reflection R, a setting of at most 0.5 | 0.50, at this bound, held |
+| electro-optic modulator: f_EOM, index β | 7791 MHz, 0.532 |
 | forward power at the atoms | 0.141 µW |
-| repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1810.4 MHz, −102.1 MHz |
+| repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1810 MHz, −102 MHz |
 | ⟨n⟩ after 10 ms | (1.817 ± 0.033) × 10⁻² |
 | population of the axial ground level after 10 ms | 0.9846 |
 | ⟨n⟩ after 20 ms, and its mean over 15 to 20 ms | (1.605 ± 0.029) × 10⁻², (1.613 ± 0.013) × 10⁻² |
@@ -43,7 +43,7 @@ Over the <!--v:map_points-->49<!--/v--> points of the map the trajectories give 
 
 ## Search around the optimum of chapter 9
 
-The search is a compass search from the optimum of chapter 9 over the detuning, the probe ratio, ε, δ_eff and the field, with the frequency shift f_A of the acousto-optic modulator and the back-reflection held. Its steps are the spacings of the map in Δ and r, over which the quasi-static ⟨n⟩ of chapter 9 rises by <!--v:qs_step_low-->7<!--/v--> to <!--v:qs_step_high-->23<!--/v--> percent around its optimum ([Fig. 9.2](../../09_radial_motion/details/OPTIMUM.md)); <!--v:step_eps-->20<!--/v--> kHz in ε and δ_eff; and <!--v:step_B-->0.02<!--/v--> G in the field, which moves the two-photon resonance of the second Λ system against that of the clock pair by <!--v:step_B_kHz-->28<!--/v--> kHz, <!--v:step_B_width-->0.48<!--/v--> times the width of the narrow resonance at the optimum of chapter 9. At each iteration the center and its ten neighbors, one step up and one step down in each coordinate, are each evaluated with the same <!--v:search_count-->20000<!--/v--> trajectories. The best neighbor becomes the center if it lowers ⟨n⟩ after 10 ms by more than <!--v:significance-->2.5<!--/v--> standard errors of the difference, about <!--v:resolution-->14<!--/v--> percent; otherwise the search ends, because a smaller step would change ⟨n⟩ by less than this resolution. <!--v:search_outcome-->The search ended at its first iteration, after 11 evaluations: every neighbor of the optimum of chapter 9 raises ⟨n⟩ after 10 ms, by 0.1 to 3.0 standard errors of the difference, and that optimum is the optimum of this chapter (Fig. 10.4b).<!--/v-->
+The search is a compass search from the optimum of chapter 9 over the detuning, the probe ratio, ε, δ_eff and the field, with the frequency shift f_A of the acousto-optic modulator and the back-reflection held. Its steps are the spacings of the map in Δ and r, over which the quasi-static ⟨n⟩ of chapter 9 rises by <!--v:qs_step_low-->7<!--/v--> to <!--v:qs_step_high-->23<!--/v--> percent around its optimum ([Fig. 9.2](../../09_radial_motion/details/OPTIMUM.md)); <!--v:step_eps-->20<!--/v--> kHz in ε and δ_eff; and <!--v:step_B-->0.02<!--/v--> G in the field, which moves the two-photon resonance of the second Λ system against that of the clock pair by <!--v:step_B_kHz-->28<!--/v--> kHz, <!--v:step_B_width-->0.48<!--/v--> times the width of the narrow resonance at the optimum of chapter 9. At each iteration the center and its ten neighbors, one step up and one step down in each coordinate, are each evaluated with the same <!--v:search_count-->20000<!--/v--> trajectories. The best neighbor becomes the center if it lowers ⟨n⟩ after 10 ms by more than <!--v:significance-->2.5<!--/v--> standard errors of the difference, about <!--v:resolution-->14<!--/v--> percent; otherwise the search ends, because a smaller step would change ⟨n⟩ by less than this resolution. <!--v:search_outcome-->The search ended at its first iteration, after 11 evaluations: every neighbor of the optimum of chapter 9 raises ⟨n⟩ after 10 ms, by 0.1 to 3.0 standard errors of the difference, so that the trajectories keep the settings of chapter 9, within the resolution of the search (Fig. 10.4b).<!--/v-->
 
 ![Cooling at the optimum](../images/fig4_optimum.png)
 

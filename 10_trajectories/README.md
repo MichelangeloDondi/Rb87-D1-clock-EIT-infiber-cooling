@@ -6,25 +6,25 @@
 
 <!-- begin result -->
 > [!NOTE]
-> At the optimum of chapter 9 and from the default initial temperature, the mean axial occupation ⟨n⟩ of 99993 quantum trajectories falls from 2.498 to (1.817 ± 0.033) × 10⁻² in 10 ms, and 98 percent of the atoms end in the axial ground level. At the same settings, a separate run of 40008 trajectories gives (1.755 ± 0.055) × 10⁻², and the quasi-static description of chapter 9 gives 2.92 × 10⁻².
+> At the optimum of chapter 9 and from the default initial temperature, the mean axial occupation ⟨n⟩ of 99993 quantum trajectories falls from 2.498 to (1.817 ± 0.033) × 10⁻² in 10 ms, and 98 percent of the atoms end in the axial ground level. At the same settings, a separate run of 40008 trajectories gives (1.755 ± 0.055) × 10⁻², and the quasi-static description of chapter 9 gives 2.9 × 10⁻².
 <!-- end result -->
 
 <!-- begin bar -->
 **Details:** [Model and parameters](details/MODEL.md) · [Optimum, map and cooling beyond 10 ms](details/OPTIMUM.md) · [The quasi-static description tested](details/CHECK.md) · [Fano profile](details/FANO.md) · [Trajectories at the optimum](details/TRAJECTORIES.md) · [Appendix](details/APPENDIX.md) · [Validation](details/VALIDATION.md)
 <!-- end bar -->
 
-Chapter 9 describes a moving atom by its ⟨n⟩ alone, relaxing as at rest at its present radius. Here each atom is a quantum trajectory of its internal and axial state: each photon is a jump with its axial and transverse recoil, the radial force follows the atom's own axial state, and an atom entering a site that binds fewer levels than it occupies is lost. At chapter 9's optimum, chapter 9 gives an ⟨n⟩ after 10 ms <!--v:qs_excess-->67<!--/v--> percent above the trajectories ([comparison](details/CHECK.md)); the transverse recoil changes it by <!--v:recoil-->(+8.2 ± 6.7) × 10⁻⁴<!--/v-->, <!--v:recoil_z-->1.2<!--/v--> standard errors from zero. The sideband asymmetry measures ⟨n⟩, and 1 − ⟨n⟩ bounds the ground-level population from below.
+Chapter 9 describes a moving atom by its ⟨n⟩ alone, relaxing as at rest at its present radius. Here each atom is a quantum trajectory of its internal and axial state: each photon is a jump with its axial and transverse recoil, the radial force follows the atom's own axial state, and an atom entering a site that binds fewer levels than it occupies is lost. At chapter 9's optimum, chapter 9 gives an ⟨n⟩ after 10 ms <!--v:qs_excess_main-->61<!--/v--> percent above the trajectories ([comparison](details/CHECK.md)); the transverse recoil changes it by <!--v:recoil-->(+8.2 ± 6.7) × 10⁻⁴<!--/v-->, <!--v:recoil_z-->1.2<!--/v--> standard errors from zero. The sideband asymmetry measures ⟨n⟩, and 1 − ⟨n⟩ bounds the ground-level population from below.
 
 <!-- begin summary -->
 | | chapter 9 | chapter 10 |
 |---|---|---|
-| ⟨n⟩ after 10 ms, quasi-static description of chapter 9 | 2.92 × 10⁻² | — |
+| ⟨n⟩ after 10 ms, quasi-static description of chapter 9 | 2.9 × 10⁻² | — |
 | ⟨n⟩ after 10 ms, quantum trajectories | (1.755 ± 0.055) × 10⁻² | (1.817 ± 0.033) × 10⁻² |
 | detuning of the control Δ/2π | 37.6 MHz | 37.6 MHz |
 | two-photon detuning of the tones δ/2π | +5.5 kHz | +5.5 kHz |
-| axial magnetic field B | +0.055 G | +0.055 G |
-| electro-optic modulator: frequency f_EOM, index β | 7790.9 MHz, 0.532 | 7790.9 MHz, 0.532 |
-| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2; back-reflection R | −956.2 MHz, 478.1 MHz; 0.50 | −956.2 MHz, 478.1 MHz; 0.50 |
+| axial magnetic field B | +55 mG | +55 mG |
+| electro-optic modulator: frequency f_EOM, index β | 7791 MHz, 0.532 | 7791 MHz, 0.532 |
+| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2; back-reflection R | −956 MHz, 478 MHz; 0.50 | −956 MHz, 478 MHz; 0.50 |
 | forward power at the atoms | 0.141 µW | 0.141 µW |
 <!-- end summary -->
 
@@ -57,7 +57,7 @@ Chapter 9 describes a moving atom by its ⟨n⟩ alone, relaxing as at rest at i
 <!-- begin trajectories -->
 ![The trajectories at the optimum](images/fig6_trajectories.png)
 
-*Figure 10.6. ⟨n⟩ against time of single trajectories and of the cloud (a), the number of spontaneous photons that an atom scatters in 10 ms (b), and the radial energy gained by the atoms still trapped (c). An atom scatters 23 photons in 10 ms on average, and their transverse recoil raises the radial energy by (−2.842 ± 0.095) µK.*
+*Figure 10.6. ⟨n⟩ against time of single trajectories and of the cloud (a), the number of spontaneous photons that an atom scatters in 10 ms (b), and the radial energy gained by the atoms still trapped (c). An atom scatters 23 photons in 10 ms on average; the radial energy of the trapped atoms changes by (−2.842 ± 0.095) µK.*
 <!-- end trajectories -->
 
 The inhomogeneous intensity of the guided mode remains the limit ([Fig. 9.6a](../09_radial_motion/details/ORBITS.md)).

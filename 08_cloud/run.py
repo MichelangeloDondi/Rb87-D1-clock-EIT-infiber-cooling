@@ -9,6 +9,8 @@
     python run.py sites         results/sites.json          <n> after 10 ms against the distance from the axis, at the default optimum
                                                             and at the optimum of chapter 7, with the narrow resonance at each radius
     python run.py quadrature    results/quadrature.json     <n> at the default optimum with twelve radii instead of six
+    python run.py start_states  results/start_states.json  <n>(t) at the default optimum from four internal states: |1,-1> and
+                                                            equal mixtures over F = 1, F = 2 and all eight ground sublevels
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 7 for a cloud of atoms frozen at thermal radial positions across the core (core.cloud.CloudProblem): <n> is
@@ -58,8 +60,9 @@ STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st
               transfer=lambda st: MF.run_transfer(PROBLEM, RESULTS), previous=lambda st: MF.run_previous(PROBLEM, RESULTS, first_point("default")),
               sites=lambda st: cloud.run_sites(PROBLEM, RESULTS, previous=first_point("default")),
               quadrature=lambda st: cloud.run_quadrature(PROBLEM, RESULTS))
-ONCE = {"map", "transfer", "previous", "sites", "quadrature"}
-ORDER = ["optimum:default", "resume:default", "map", "validation:default", "previous", "sites", "quadrature"]
+STAGES["start_states"] = lambda st: MF.run_start_states(PROBLEM, RESULTS)
+ONCE = {"start_states", "map", "transfer", "previous", "sites", "quadrature"}
+ORDER = ["optimum:default", "resume:default", "map", "validation:default", "previous", "sites", "quadrature", "start_states"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

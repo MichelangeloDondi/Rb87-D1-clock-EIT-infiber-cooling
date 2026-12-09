@@ -21,19 +21,19 @@
 | probe: Ω_p/2π | 0.520 MHz |
 | probe ratio Ω_p/Ω_c; Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 0.0948; 1.0482 |
 | magnetic field along the fiber axis B | +3.229 G, held at the clock field |
-| acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −900.0 MHz, 450.0 MHz, −1 |
-| back-reflection R, a setting of at most 0.5 | 0.5000, at this bound |
-| electro-optic modulator: f_EOM, index β | 7734.7 MHz, 0.4508 |
+| acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −900 MHz, 450 MHz, −1 |
+| back-reflection R, a setting of at most 0.5 | 0.50, at this bound |
+| electro-optic modulator: f_EOM, index β | 7735 MHz, 0.451 |
 | forward power at the atoms | 0.070 µW |
-| repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1735.8 MHz, −64.1 MHz |
-| ⟨n⟩ after 10 ms | 2.53 × 10⁻² |
+| repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1736 MHz, −64 MHz |
+| ⟨n⟩ after 10 ms | 2.5 × 10⁻² |
 | population of the axial ground level after 10 ms | 0.9823 |
-| stationary ⟨n⟩ | 2.45 × 10⁻² |
+| stationary ⟨n⟩ | 2.4 × 10⁻² |
 <!-- end optimum -->
 
 *Table 5.5. The optimum for the default initial temperature, and the settings of the apparatus that realize it.*
 
-The optimum stays at the largest back-reflection with a small modulation index, as in chapter 4: the backward beam is shifted by f_A = <!--v:aom-->−900.0<!--/v--> MHz and carries R = <!--v:R-->0.5<!--/v--> of the forward power, and the electro-optic modulator runs at f_EOM = <!--v:eom-->7734.7<!--/v--> MHz with the index β = <!--v:beta-->0.451<!--/v-->.
+The optimum stays at the largest back-reflection with a small modulation index, as in chapter 4: the backward beam is shifted by f_A = <!--v:aom-->−900<!--/v--> MHz and carries R = <!--v:R-->0.5<!--/v--> of the forward power, and the electro-optic modulator runs at f_EOM = <!--v:eom-->7735<!--/v--> MHz with the index β = <!--v:beta-->0.451<!--/v-->.
 
 ## Map
 
@@ -45,7 +45,7 @@ The optimum lies at Δ/2π = <!--v:Delta-->23.7<!--/v--> MHz and Ω_p/Ω_c = <!-
 
 ## Comparison with chapter 4, and tolerances
 
-The optimum of chapter 4, with its detuning referred to the shifted transition, already gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->2.65 × 10⁻²<!--/v--> in this model, <!--v:self_change-->0.81<!--/v--> times its value in chapter 4 (Fig. 5.3a), and re-optimizing gains a further factor of <!--v:gain-->1.05<!--/v-->, to <!--v:n10-->2.53 × 10⁻²<!--/v-->, <!--v:factor-->0.78<!--/v--> times the value of chapter 4. The Zeeman and Stark shifts at the clock field thus lower ⟨n⟩ slightly and leave the optimum of chapter 4 nearly in place.
+The optimum of chapter 4, with its detuning referred to the shifted transition, already gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->2.6 × 10⁻²<!--/v--> in this model, <!--v:self_change-->0.81<!--/v--> times its value in chapter 4 (Fig. 5.3a), and re-optimizing gains a further factor of <!--v:gain-->1.05<!--/v-->, to <!--v:n10-->2.5 × 10⁻²<!--/v-->, <!--v:factor-->0.78<!--/v--> times the value of chapter 4. The Zeeman and Stark shifts at the clock field thus lower ⟨n⟩ slightly and leave the optimum of chapter 4 nearly in place.
 
 A common change of the powers of the control and the probe by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.5<!--/v--> percent, against <!--v:power_tol_prev-->0.4<!--/v--> percent in chapter 4 (Fig. 5.3b). Over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ_eff, ⟨n⟩ after 10 ms rises by at most <!--v:delta_flat-->2<!--/v--> percent (Fig. 5.3c). Along this scan the other coordinates of the search, ε among them, are held, so that the optical powers change with δ_eff; it is not a scan at fixed laboratory powers ([Known limitations](../../README.md#known-limitations)).
 
@@ -64,15 +64,15 @@ A common change of the powers of the control and the probe by <!--v:power_step--
 | Ω_c/2π (MHz) | 5.62 | 5.48 | 5.27 |
 | probe ratio Ω_p/Ω_c | 0.0719 | 0.0948 | 0.1147 |
 | narrow width γ₊/2π (kHz) | 69.82 | 74.54 | 80.17 |
-| f_A, drive \|f_A\|/2 (MHz); R | −914.0, 457.0; 0.5000 | −900.0, 450.0; 0.5000 | −887.5, 443.7; 0.5000 |
-| ⟨n⟩ after 10 ms | 2.34 × 10⁻² | 2.53 × 10⁻² | 2.72 × 10⁻² |
-| stationary ⟨n⟩ | 2.29 × 10⁻² | 2.45 × 10⁻² | 2.63 × 10⁻² |
+| f_A, drive \|f_A\|/2 (MHz); R | −914, 457; 0.50 | −900, 450; 0.50 | −887, 444; 0.50 |
+| ⟨n⟩ after 10 ms | 2.3 × 10⁻² | 2.5 × 10⁻² | 2.7 × 10⁻² |
+| stationary ⟨n⟩ | 2.3 × 10⁻² | 2.4 × 10⁻² | 2.6 × 10⁻² |
 | fraction lost in 10 ms | 1.3 × 10⁻⁷ | 9.1 × 10⁻⁶ | 6.5 × 10⁻⁴ |
 <!-- end starts -->
 
 *Table 5.6. The optimum for each initial temperature, radial/axial.*
 
-At the settings of the default optimum, the colder and the hotter initial temperatures reach ⟨n⟩ after 10 ms = <!--v:at_default_colder-->2.46 × 10⁻²<!--/v--> and <!--v:at_default_hotter-->3.41 × 10⁻²<!--/v-->; their own optima lower these by factors of <!--v:gain_colder-->1.05<!--/v--> and <!--v:gain_hotter-->1.26<!--/v-->, to <!--v:n10_colder-->2.34 × 10⁻²<!--/v--> and <!--v:n10_hotter-->2.72 × 10⁻²<!--/v-->. At its own optimum the narrow resonance is γ₊/2π = <!--v:width_colder-->69.82<!--/v--> kHz wide for the colder initial temperature and <!--v:width_hotter-->80.17<!--/v--> kHz for the hotter one, against <!--v:width-->74.54<!--/v--> kHz for the default one.
+At the settings of the default optimum, the colder and the hotter initial temperatures reach ⟨n⟩ after 10 ms = <!--v:at_default_colder-->2.46 × 10⁻²<!--/v--> and <!--v:at_default_hotter-->3.41 × 10⁻²<!--/v-->; their own optima lower these by factors of <!--v:gain_colder-->1.05<!--/v--> and <!--v:gain_hotter-->1.26<!--/v-->, to <!--v:n10_colder-->2.3 × 10⁻²<!--/v--> and <!--v:n10_hotter-->2.7 × 10⁻²<!--/v-->. At its own optimum the narrow resonance is γ₊/2π = <!--v:width_colder-->69.82<!--/v--> kHz wide for the colder initial temperature and <!--v:width_hotter-->80.17<!--/v--> kHz for the hotter one, against <!--v:width-->74.54<!--/v--> kHz for the default one.
 
 ![Cooling from the three initial temperatures](../images/fig4_dynamics.png)
 

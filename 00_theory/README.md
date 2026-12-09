@@ -28,7 +28,7 @@ This chapter derives cooling by electromagnetically induced transparency (EIT) f
 | control and probe at the cooling condition, Ω_c/2π and Ω_p/2π | 17.36 MHz, 0.260 MHz |
 | narrow dressed state: δ₊/2π, γ₊/2π | 301.24 kHz, 6.91 kHz |
 | cooling and heating rates A₋, A₊ | 3.58 × 10³ s⁻¹, 1.18 × 10⁻¹ s⁻¹ |
-| stationary ⟨n⟩ = (Γ/4Δ)² | 3.31 × 10⁻⁵ |
+| stationary ⟨n⟩ = (Γ/4Δ)² | 3.3 × 10⁻⁵ |
 <!-- end illustration -->
 
 *Table 0.1. The closed forms of this chapter at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.015<!--/v-->, at the cooling condition, for an atom in the dark state |D⟩, Eq. (0.3), which at this probe ratio is |g₁⟩ = |F = 1, m_F = −1⟩ but for a population r²/(1 + r²) in |g₂⟩.*

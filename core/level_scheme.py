@@ -230,6 +230,7 @@ class Drawing:
     pop_label: str = "the population of each sublevel"   # what the populations are, as the legend states it
     pop_texts: dict = field(default_factory=dict)    # level -> Text of its population
     settings: dict = None                            # the settings of the modulators, when given: eom_MHz, beta, aom_MHz, R
+    annotation_meaning: str = None                   # rule 21: what the red marks mean, when not what the chapter adds (core.style)
     header: object = None                            # the Text of the settings above the scheme
     name_texts: list = field(default_factory=list)
     width_per_mhz: float = 0.0                       # the width of an arrow per MHz of its Rabi frequency, points
@@ -456,18 +457,19 @@ def _row_outside(dr, j):
 
 
 def _settings_text(st):
-    """the settings of the modulators as the scheme states them above its drawing (rule 19). With st["split"], the scheme of a split page
+    """the settings of the modulators as the scheme states them above its drawing (rule 19), to the digits the searches resolve and the
+    pages give (core.pages): the modulator frequencies in MHz, β to 0.001 and R to 0.01. With st["split"], the scheme of a split page
     (core.figures.scheme_drawing with table_apart), the wording of the page form, each quantity joined to its value by no-break spaces, so
     that the wrapping of the text never separates them"""
     if not st.get("split"):
-        return ("electro-optic modulator: f$_{EOM}$ = %.1f MHz, index β = %.4f; acousto-optic shift f$_A$ = %s MHz in a double pass, at the "
-                "drive frequency |f$_A$|/2 = %.1f MHz; back-reflection R = %.4f" % (st["eom_MHz"], st["beta"], _signed(st["aom_MHz"]),
-                                                                                  0.5 * abs(st["aom_MHz"]), st["R"]))
+        return ("electro-optic modulator: f$_{EOM}$ = %.0f MHz, index β = %.3f; acousto-optic frequency shift f$_A$ = %s MHz in a double pass, "
+                "at the drive frequency |f$_A$|/2 = %.0f MHz; back-reflection R = %.2f" % (st["eom_MHz"], st["beta"], _signed(st["aom_MHz"], 0),
+                                                                                         0.5 * abs(st["aom_MHz"]), st["R"]))
     pair = lambda s: s.replace(" ", "\u00a0")
     return ("electro-optic modulator: %s, index %s; acousto-optic frequency shift %s in a double pass, at the drive frequency %s; "
-            "back-reflection %s" % (pair("f$_{EOM}$ = %.1f MHz" % st["eom_MHz"]), pair("β = %.4f" % st["beta"]),
-                                    pair("f$_A$ = %s MHz" % _signed(st["aom_MHz"])), pair("|f$_A$|/2 = %.1f MHz" % (0.5 * abs(st["aom_MHz"]))),
-                                    pair("R = %.4f" % st["R"])))
+            "back-reflection %s" % (pair("f$_{EOM}$ = %.0f MHz" % st["eom_MHz"]), pair("β = %.3f" % st["beta"]),
+                                    pair("f$_A$ = %s MHz" % _signed(st["aom_MHz"], 0)), pair("|f$_A$|/2 = %.0f MHz" % (0.5 * abs(st["aom_MHz"]))),
+                                    pair("R = %.2f" % st["R"])))
 
 
 def _further_deltas(dr):
@@ -508,7 +510,7 @@ def _notes(dr):
 
 
 def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, scale_MHz=None, names=None, populations=None,
-         settings=None, pop_label="the population of each sublevel", annotations=()):
+         settings=None, pop_label="the population of each sublevel", annotations=(), annotation_meaning=None):
     """draw the scheme of the levels lv (from levels()) and the tones on ax, and return the Drawing, already checked. populations maps
     (block, F, m) to the population written next to each sublevel (rule 18), settings holds the settings of the modulators stated above
     the scheme (rule 19), pop_label says in the legend what the populations are, and annotations lists the Annotations of what the chapter
@@ -523,6 +525,7 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
     _check_colors(tones)
     dr = Drawing(ax, list(lv), list(tones), B_G, depth_MHz)
     dr.populations, dr.settings, dr.pop_label, dr.annotations = populations, settings, pop_label, list(annotations or ())
+    dr.annotation_meaning = annotation_meaning
     _check_levels(dr)
     inside, dr.outside = transitions(lv, tones, B_G, depth_MHz, window_MHz)
     if not inside:
@@ -1520,8 +1523,10 @@ def _check_zoom_marks(dr, r):
 
 
 def _annotation_entry(dr):
-    """the legend entry of the annotations, the same in every figure (core.style.ANNOTATION_ENTRY)"""
-    return style.ANNOTATION_ENTRY
+    """the legend entry of the annotations, the same in every figure (core.style.ANNOTATION_ENTRY), unless the drawing marks something else
+    than what the chapter adds and says so (dr.annotation_meaning), as a figure of a mechanism does"""
+    meaning = getattr(dr, "annotation_meaning", None)
+    return style.ANNOTATION_ENTRY if not meaning else "dashed red outline and red block arrow: %s, named beside the arrow" % meaning
 
 
 def _check_annotations(dr, r, with_legend):
@@ -2502,7 +2507,7 @@ def legend(fig, dr, x=0.01, wrap=None):
 
 
 def figure(lv, tones, B_G, depth_MHz, sidebands=True, names=None, populations=None, settings=None,
-           pop_label="the population of each sublevel", separate_table=False, annotations=(), zoom_marks=()):
+           pop_label="the population of each sublevel", separate_table=False, annotations=(), zoom_marks=(), annotation_meaning=None):
     """the whole figure of a scheme, the same for every chapter: on the left the legend, the scheme with the settings of the modulators
     above it (rule 19) and the table; on the right the zoom column, from where the scheme and its labels end to the printed width.
     populations, pop_label and annotations are those of draw(); core.figures passes those of a chapter through (annotations=). With
@@ -2523,7 +2528,7 @@ def figure(lv, tones, B_G, depth_MHz, sidebands=True, names=None, populations=No
     fig = plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, H * style.CM))
     ax = fig.add_axes([0.0, (bottom_cm + below_cm + 1.4) / H, 0.67, scheme_cm / H])
     dr = draw(ax, lv, tones, B_G, depth_MHz, names=names, populations=populations, settings=settings, pop_label=pop_label,
-              annotations=annotations)
+              annotations=annotations, annotation_meaning=annotation_meaning)
     dr.sidebands = sidebands
     dr.zoom_marks = tuple(zoom_marks)
     fig.canvas.draw()
@@ -3224,8 +3229,9 @@ def selftest(verbose=True):
     st = dict(eom_MHz=7809.68, beta=0.5562, aom_MHz=-974.984, R=0.5)
     fig, dr = figure(lv, tn, B, U, settings=st)
     words = " ".join(dr.header.get_text().split()) if dr.header is not None else ""     # the no-break spaces read as spaces
-    ok = dr.header is not None and check(dr, with_legend=True) and "f$_{EOM}$ = 7809.7 MHz" in words and "|f$_A$|/2 = 487.5 MHz" in words
-    dr.header.set_text(dr.header.get_text().replace("0.5562", "0.5563"))
+    ok = dr.header is not None and check(dr, with_legend=True) and all(w in words for w in (
+        "f$_{EOM}$ = 7810 MHz", "β = 0.556", "f$_A$ = −975 MHz", "|f$_A$|/2 = 487 MHz", "R = 0.50"))    # to the digits of the pages
+    dr.header.set_text(dr.header.get_text().replace("0.556", "0.557"))
     ok &= _expect_refusal(19, lambda: check(dr, with_legend=True))
     fig, dr = figure(lv, tn, B, U, settings=st)
     t = dr.header
