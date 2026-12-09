@@ -3,11 +3,16 @@ choice of the study and nothing here is to be edited; the choices (the lattice, 
 repository.
 
 Sources:
-    [CODATA]  E. Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021), the 2018 CODATA values.
-    [Steck]   D. A. Steck, "Rubidium 87 D Line Data", revision 2.3.3.
-    [Maric]   M. Maric, J. J. McFerran, and A. N. Luiten, Phys. Rev. A 77, 032502 (2008).
-    [Chen]    Y.-J. Chen, L. F. Goncalves, and G. Raithel, Phys. Rev. A 92, 060501(R) (2015).
-    [Arora]   B. Arora and B. K. Sahoo, Phys. Rev. A 86, 033416 (2012).
+    [CODATA]   E. Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021), the 2018 CODATA values.
+    [Steck]    D. A. Steck, "Rubidium 87 D Line Data", revision 2.3.4 (8 August 2025), https://steck.us/alkalidata; the table of each
+               value is named beside it, and the primary measurement where the compilation takes one value from one source.
+    [Barwood]  G. P. Barwood, P. Gill, and W. R. C. Rowley, Appl. Phys. B 53, 142 (1991): the D1 frequency.
+    [Bize]     S. Bize, Y. Sortais, M. S. Santos, C. Mandache, A. Clairon, and C. Salomon, Europhys. Lett. 45, 558 (1999): the ground
+               hyperfine splitting.
+    [Maric]    M. Maric, J. J. McFerran, and A. N. Luiten, Phys. Rev. A 77, 032502 (2008): A(5P1/2).
+    [Banerjee] A. Banerjee, D. Das, and V. Natarajan, Europhys. Lett. 65, 172 (2004): A(5P1/2).
+    [Chen]     Y.-J. Chen, L. F. Goncalves, and G. Raithel, Phys. Rev. A 92, 060501(R) (2015).
+    [Arora]    B. Arora and B. K. Sahoo, Phys. Rev. A 86, 033416 (2012).
 """
 import math
 
@@ -23,27 +28,65 @@ AU_POLARIZABILITY = 1.64877727436e-41   # atomic unit of polarizability, C^2 m^2
 MU_B_MHZ_PER_G = 1.39962449361  # Bohr magneton over h, MHz/G
 
 # 87Rb [Steck]
-MASS = 86.909180520 * AMU       # atomic mass, kg
+MASS = 86.909180520 * AMU       # atomic mass, kg: 86.909 180 520(15) u [Steck, Table 2]
 I_NUCLEAR = 1.5                 # nuclear spin
-G_I = -0.0009951414             # nuclear g-factor (total, Steck's sign convention)
+G_I = -0.0009951414             # nuclear g-factor (total, Steck's sign convention): -0.000 995 141 4(10) [Steck, Table 6]
 
 # the 5S1/2 and 5P1/2 levels: magnetic-dipole hyperfine constant A (MHz) and electronic g-factor g_J.
-# A(5P1/2) = 408.330 MHz [Maric], so the excited hyperfine interval 2A is 816.66 MHz.
+# A(5S1/2) = 3.417 341 305 452 145(45) GHz [Steck, Table 5; Bize]. g_J(5S1/2) = 2.002 331 070(26) and g_J(5P1/2) = 0.666 [Steck, Table 6].
+# A(5P1/2) = 408.330(56) MHz [Maric], in agreement with 408.326(15) MHz [Barwood]; Banerjee et al. measured 406.147(15) MHz [Banerjee],
+# and Steck's Table 5 gives 407.25(63) MHz from these measurements. At the optimum of chapter 7 the choice moves <n> after 10 ms by at
+# most 0.2 percent with the tones placed on the resonances of the model, and by up to 8.6 percent with the laboratory tones held.
 LEVELS = {
-    "5S1/2": dict(A_MHz=3417.341305452145, g_J=2.00233113),
+    "5S1/2": dict(A_MHz=3417.341305452145, g_J=2.002331070),
     "5P1/2": dict(A_MHz=408.330, g_J=0.666),
 }
-GROUND_HFS_MHZ = 2 * LEVELS["5S1/2"]["A_MHz"]          # 6834.68261 MHz
+GROUND_HFS_MHZ = 2 * LEVELS["5S1/2"]["A_MHz"]          # 6834.68261 MHz: 6.834 682 610 904 290(90) GHz [Steck, Table 5; Bize]
 EXCITED_HFS_MHZ = 2 * LEVELS["5P1/2"]["A_MHz"]         # 816.66 MHz
 
 # the D lines [Steck]: transition frequency of the hyperfine centers of gravity (Hz), vacuum wavelength (nm),
-# natural linewidth over 2 pi (MHz), and reduced dipole matrix element <J||er||J'> (C m)
+# natural linewidth over 2 pi (MHz), and reduced dipole matrix element <J||er||J'> (C m). D1: 377.107 463 380(11) THz [Steck, Table 4;
+# Barwood], 794.978 851 156(23) nm, 5.7500(56) MHz [Steck, Table 4], and 2.5377(12) x 10^-29 C m [Steck, Table 7], used as 2.537.
 D1 = dict(f_Hz=377.107463380e12, wavelength_nm=794.978851156, gamma_MHz=5.7500, dipole_Cm=2.537e-29)
+# the literature values of the intervals that the level schemes cut, as the source writes them: digits grouped by three and the
+# uncertainty in the last digits [Steck, Tables 4 and 5]; core.level_scheme checks that they equal D1 and GROUND_HFS_MHZ
+D1_F_TEXT = "377.107 463 380(11) THz"
+D1_WAVELENGTH_TEXT = "794.978 851 156(23) nm"
+GROUND_HFS_TEXT = "6.834 682 610 904 290(90) GHz"
 D2 = dict(f_Hz=384.230484468e12, wavelength_nm=780.241209686, gamma_MHz=6.0666, dipole_Cm=3.584e-29)
 
 # the scalar polarizabilities at 1064 nm in atomic units. 5S1/2 from [Chen]; 5P1/2 from a sum over states with the reduced matrix
-# elements of [Arora]. Both are scalar: J = 1/2 has no tensor part, and the vector part vanishes for linear polarization.
+# elements of [Arora]. The model keeps only these scalar parts: for J = 1/2 the electronic tensor part vanishes, the tensor part that the
+# hyperfine interaction admits for F >= 1 is neglected, and the vector part vanishes for linear polarization (core/structure.py).
 ALPHA_5S_1064 = 687.3
 ALPHA_5P12_1064 = -1235.05
 
 KHZ_PER_UK = KB * 1e-6 / H / 1e3        # one microkelvin over h, in kHz (20.8366 kHz)
+
+# the atomic data of the study as the pages list them (core.pages.atomic_data_block, Appendix 3): quantity, value as the source writes it
+# and as the model uses it, and source; the values are those above, and core/test_docs.py checks the table against them
+ATOMIC_DATA = [
+    ("mass of ⁸⁷Rb", "86.909 180 520(15) u", "[Steck], Table 2"),
+    ("nuclear spin I; nuclear g-factor g_I", "3/2; −0.000 995 141 4(10)", "[Steck], Tables 2 and 6"),
+    ("D1 line, 5S₁/₂ → 5P₁/₂: frequency of the hyperfine centers of gravity", D1_F_TEXT, "[Steck], Table 4; [Barwood]"),
+    ("D1 line: vacuum wavelength", D1_WAVELENGTH_TEXT, "[Steck], Table 4"),
+    ("natural linewidth Γ/2π of 5P₁/₂", "5.7500(56) MHz", "[Steck], Table 4"),
+    ("reduced dipole matrix element ⟨J = 1/2‖er‖J′ = 1/2⟩", "2.5377(12) × 10⁻²⁹ C m, used as 2.537 × 10⁻²⁹ C m", "[Steck], Table 7"),
+    ("ground hyperfine splitting, 2A(5S₁/₂)", GROUND_HFS_TEXT, "[Steck], Table 5; [Bize]"),
+    ("hyperfine constant A(5P₁/₂)", "408.330(56) MHz; 407.25(63) MHz in [Steck], Table 5; 406.147(15) MHz in [Banerjee]", "[Maric]"),
+    ("electronic g-factors g_J(5S₁/₂) and g_J(5P₁/₂)", "2.002 331 070(26) and 0.666", "[Steck], Table 6"),
+    ("D2 line, for the light shifts of the lattice: frequency, Γ/2π, reduced dipole", "384.230 484 468 THz, 6.0666 MHz, 3.584 × 10⁻²⁹ C m",
+     "[Steck]"),
+    ("scalar polarizability α(5S₁/₂) at 1064 nm", "687.3 a.u.", "[Chen]"),
+    ("scalar polarizability α(5P₁/₂) at 1064 nm", "−1235 a.u., a sum over states with the reduced matrix elements of [Arora]", "[Arora]"),
+]
+# the references of ATOMIC_DATA, as the pages cite them
+ATOMIC_SOURCES = {
+    "Steck": "D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), available online at https://steck.us/alkalidata",
+    "Barwood": "G. P. Barwood, P. Gill, and W. R. C. Rowley, Appl. Phys. B **53**, 142 (1991)",
+    "Bize": "S. Bize, Y. Sortais, M. S. Santos, C. Mandache, A. Clairon, and C. Salomon, Europhys. Lett. **45**, 558 (1999)",
+    "Maric": "M. Maric, J. J. McFerran, and A. N. Luiten, Phys. Rev. A **77**, 032502 (2008)",
+    "Banerjee": "A. Banerjee, D. Das, and V. Natarajan, Europhys. Lett. **65**, 172 (2004)",
+    "Chen": "Y.-J. Chen, L. F. Gonçalves, and G. Raithel, Phys. Rev. A **92**, 060501(R) (2015)",
+    "Arora": "B. Arora and B. K. Sahoo, Phys. Rev. A **86**, 033416 (2012)",
+}

@@ -66,4 +66,26 @@ estimate = 2 * np.pi * k.GROUND_HFS_MHZ * 1e6 * num / den * alpha_lines / k.ALPH
 exact = S.hyperfine_polarizability(2) - S.hyperfine_polarizability(1)
 report("eps_2 - eps_1 against the first-order expansion in the hyperfine splitting", abs(exact / estimate - 1) < 0.01,
        "%.4e against %.4e" % (exact, estimate))
+
+# the field equivalent to circular trap light, against the sum over the excited sublevels of the D1 and D2 lines with sympy
+# Clebsch-Gordan coefficients: the shift of |1/2 m> in light of spherical component q is -sum |<J' m+q| d_q |1/2 m>|^2 r + |<J' m-q| d_-q
+# |1/2 m>|^2 c, up to a common factor, and the shift of either m in linear (q = 0) light is the scalar shift -U
+from sympy import Rational as Q                                     # noqa: E402
+from sympy.physics.wigner import clebsch_gordan as cg               # noqa: E402
+
+
+def shift(m, q):
+    total = 0.0
+    for line, Jp in ((k.D1, Q(1, 2)), (k.D2, Q(3, 2))):
+        wt = 2 * np.pi * line["f_Hz"]
+        for qq, den in ((q, 1 / (wt - w)), (-q, 1 / (wt + w))):
+            mp = m + qq
+            if abs(mp) <= Jp:
+                total -= line["dipole_Cm"] ** 2 * float(cg(Q(1, 2), 1, Jp, m, qq, mp)) ** 2 / (2 * Jp + 1) * den
+    return total
+
+
+split = -U * (shift(Q(1, 2), 1) - shift(-Q(1, 2), 1)) / shift(Q(1, 2), 0) / (k.LEVELS["5S1/2"]["g_J"] * k.MU_B_MHZ_PER_G)
+report("field equivalent to circular trap light against the sum over excited sublevels", abs(S.circular_field_G(U) / split - 1) < 1e-9,
+       "%.4f G against %.4f G, %.2f mG per percent of circular polarization" % (S.circular_field_G(U), split, 10 * S.circular_field_G(U)))
 finish()

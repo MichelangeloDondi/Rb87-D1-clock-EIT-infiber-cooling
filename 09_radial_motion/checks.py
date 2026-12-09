@@ -12,7 +12,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from core import chapter, d1, optimize as O                     # noqa: E402
+from core import chapter, cloud, d1, optimize as O              # noqa: E402
 from core.checks import report, finish                          # noqa: E402
 import plots                                                     # noqa: E402
 
@@ -33,6 +33,13 @@ report("the radial motion at the optimum gives the stored <n> after 10 ms of the
        "%.6e against %.6e" % (orbits["n_10ms"], o["n_10ms"]))
 report("the fractions of atoms left out are those of the model stored with the optimum",
        orbits["left_out"] == o["model"]["radial"]["left_out"]["default"])
+if os.path.exists(os.path.join(plots.RESULTS, "cut.json")):
+    here, wall = O.load(plots.RESULTS, "cut.json")["rows"][0], O.load(plots.RESULTS, "cut.json")["rows"][-1]
+    report("the population built again in a fresh process with the cut of the chapter gives the stored <n> after 10 ms",
+           abs(here["n_10ms"] / o["n_10ms"] - 1) < 1e-6 and here["x"] == o["refinement"]["x"], "%.6e against %.6e" % (here["n_10ms"], o["n_10ms"]))
+    report("the cut moved toward the wall lies inside the wall and keeps more of the thermal distribution than the cut of the chapter",
+           here["r_cut_um"] < wall["r_cut_um"] < cloud.wall_radius_um() and wall["left_out"]["kept"] > here["left_out"]["kept"],
+           "%.2f um, %.4f against %.4f" % (wall["r_cut_um"], wall["left_out"]["kept"], here["left_out"]["kept"]))
 plots.PROBLEM.settings(np.array(o["refinement"]["x"]))
 chapter.manifold(HERE, plots.PROBLEM, plots.page_content())
 finish()

@@ -3,7 +3,9 @@
     python plots.py
 
 Closed forms are drawn in the color of core.style for closed forms, and the eigenvalues of the non-Hermitian Hamiltonian, which check
-them, as black markers. The tables and the numbers quoted on README.md and VALIDATION.md are rewritten by core/pages.py from
+them, as black markers. The page is split (core.pages.form_content): README.md holds what the theory establishes, the table of the closed
+forms at the settings of the illustration and every figure with a short caption, and the pages of details/ hold the derivations, each with
+its full captions (PAGES), and the validation. The tables and the numbers quoted on the pages are rewritten by core/pages.py from
 page_content(), which checks.py compares with the pages.
 """
 import os
@@ -20,8 +22,12 @@ from run import RESULTS                                    # noqa: E402
 
 IMAGES = os.path.join(HERE, "images")
 SOURCE = [os.path.join(RESULTS, "theory.json")]
+# the pages of the chapter and the generated blocks of each; every page also quotes the values it marks (core.pages.restrict)
+PAGES = {"README.md": ("illustration",), "details/MODEL.md": (), "details/DRESSED_STATES.md": (), "details/MOTION.md": (),
+         "details/RATES.md": ()}
 CF, EX, GUIDE = style.COLOR["closed form"], style.COLOR["diagonalization"], style.MUTED
 DOTTED = (0, (1, 1.5))
+RATIO_LABEL = "Ω$^2$/[4ω$_z$(Δ + ω$_z$)]"          # 1 at the cooling condition, Eq. (0.19), where the light shift of the narrow state is omega_z
 
 
 def _exact(ax, x, y):
@@ -55,7 +61,7 @@ def dressed_figure(t):
                Line2D([], [], color=GUIDE, lw=0.8, ls=style.DASHED), Line2D([], [], color=GUIDE, lw=0.8)]
     fig.legend(handles, ["narrow state", "broad state", "Ω²/4Δ", "diagonalization", "ω$_z$/2π", "cooling condition"], loc="upper center",
                ncol=6, bbox_to_anchor=(0.5, 1.0), handlelength=2.0, columnspacing=1.0)
-    figures.save(fig, IMAGES, "fig0_2_dressed_states", SOURCE)
+    figures.save(fig, IMAGES, "fig2_dressed_states", SOURCE)
 
 
 def fano_figure(t):
@@ -87,7 +93,7 @@ def fano_figure(t):
                Line2D([], [], marker="v", ms=5, color=CF, ls="none"), Line2D([], [], marker="^", ms=5, color=CF, ls="none")]
     fig.legend(handles, ["Eq. (0.10)", "diagonalization", "carrier", "sidebands, δ = ±ω$_z$", "cooling", "heating"],
                loc="upper center", ncol=6, bbox_to_anchor=(0.5, 1.0), handlelength=2.0, columnspacing=1.0)
-    figures.save(fig, IMAGES, "fig0_1_excitation_spectrum", SOURCE)
+    figures.save(fig, IMAGES, "fig1_excitation_spectrum", SOURCE)
 
 
 def rates_figure(t):
@@ -101,26 +107,26 @@ def rates_figure(t):
     ax.plot(p, r["A_plus"], color=CF, ls=style.DASHED)
     ax.text(0.81, 300.0, "A$_-$", **label)
     ax.text(0.81, 0.3, "A$_+$", **label)
-    ax.set(yscale="log", xlabel="placement p", ylabel="rate (s$^{-1}$)")
+    ax.set(yscale="log", xlabel=RATIO_LABEL, ylabel="rate (s$^{-1}$)")
     ax = axs[1]
     ax.plot(p, r["n_ss"], color=CF)
     ax.axhline(r["floor"], color=GUIDE, lw=0.8, ls=DOTTED)
     ax.text(0.81, 1.6 * r["floor"], "(Γ/4Δ)$^2$", fontsize=7, color=GUIDE)
-    ax.set(yscale="log", xlabel="placement p", ylabel="stationary ⟨n⟩")
+    ax.set(yscale="log", xlabel=RATIO_LABEL, ylabel="stationary ⟨n⟩")
     ax = axs[2]
     D = np.array(d["Delta_MHz"])
     ax.plot(D, d["n_ss"], color=CF)
     ax.plot(D, np.array(d["width_kHz"]) / t["omega_z_kHz"], color=CF, ls=style.DASHED)
     ax.text(25.0, 4e-6, "stationary ⟨n⟩", **label)
     ax.text(150.0, 0.12, "γ$_+$/ω$_z$", **label)
-    ax.set(xscale="log", yscale="log", xlabel="detuning Δ/2π (MHz)", ylabel="value at p = 1")
+    ax.set(xscale="log", yscale="log", xlabel="detuning Δ/2π (MHz)", ylabel="value at the cooling condition")
     for ax, letter in zip(axs, "abc"):
         style.panel(ax, letter, y=1.06)
-    figures.save(fig, IMAGES, "fig0_3_rates", SOURCE)
+    figures.save(fig, IMAGES, "fig3_rates", SOURCE)
 
 
 def radial(t):
-    """the radial counterparts of the axial Lamb-Dicke numbers, for the default start: omega_r, eta_r = eta (omega_z / omega_r)^1/2,
+    """the radial counterparts of the axial Lamb-Dicke numbers, for the default initial temperature: omega_r, eta_r = eta (omega_z / omega_r)^1/2,
     the thermal occupation of the radial levels and eta_r^2 (2 <n_r> + 1)"""
     from core import constants, parameters
     w_r = trap.radial_frequency_kHz()
@@ -129,6 +135,18 @@ def radial(t):
     n_r = 1 / np.expm1(constants.H * w_r * 1e3 / (constants.KB * T_r * 1e-6))
     return dict(omega_r="%.1f" % w_r, ratio_r="%.0f" % (t["omega_z_kHz"] / w_r), eta_r="%.2f" % eta_r, T_r="%.0f" % T_r,
                 n_r="%.0f" % n_r, ld_r="%.0f" % (eta_r ** 2 * (2 * n_r + 1)))
+
+
+def co_propagating(W):
+    """the fraction of k that co-propagating probe and control fields leave as k_p - k_c, the ratio of the ground hyperfine splitting to the
+    optical frequency, the square of half of it, by which the cooling rate W (1/s) of counter-propagating fields falls, the rate that remains
+    and its time constant in days"""
+    from core import constants
+    frac = constants.GROUND_HFS_MHZ * 1e6 / constants.D1["f_Hz"]
+    factor = (frac / 2) ** 2
+    return dict(co_fraction=pages.sci(frac, 1), co_factor=pages.sci(factor, 1), W_counter=pages.sci(W, 1), W_co=pages.sci(W * factor, 1),
+                co_days="%.0f" % (1 / (W * factor) / 86400), hfs_GHz="%.2f" % (constants.GROUND_HFS_MHZ / 1e3),
+                optical_THz="%.0f" % (constants.D1["f_Hz"] / 1e12))
 
 
 def page_content():
@@ -147,12 +165,14 @@ def page_content():
         delay="%.2f" % (1e3 * np.log(t["dynamics"]["starts"]["hotter"]["nbar"] / t["dynamics"]["starts"]["default"]["nbar"]) / a["W"]),
         advance="%.2f" % (1e3 * np.log(t["dynamics"]["starts"]["default"]["nbar"] / t["dynamics"]["starts"]["colder"]["nbar"]) / a["W"]), saturation="%.2f" % (t["nbar_start"] * a["A_minus"] / (T.B1 * 2 * np.pi * 1e3 * a["width_kHz"])),
         t_cool="%.1f" % (1e3 * np.log((t["nbar_start"] - a["n_ss"]) / a["n_ss"]) / a["W"]),
-        recoil="%.2f" % trap.recoil_kHz(config.TRAP_WAVELENGTH_NM), **radial(t))
+        recoil="%.2f" % trap.recoil_kHz(config.TRAP_WAVELENGTH_NM), **radial(t), **co_propagating(a["W"]),
+        dir_start="%.2f" % t["directions"]["nbar"], dir_counter=pages.sci(t["directions"]["counter"]["n_10ms"], 1),
+        dir_co="%.2f" % t["directions"]["co"]["n_10ms"])
     illustration = "\n".join([
         "| quantity | value |", "|---|---|",
         "| natural linewidth Γ/2π | %s MHz |" % readme["Gamma"], "| axial trap frequency ω_z/2π | %s kHz |" % readme["omega_z"],
         "| Lamb–Dicke parameter η, and 2η for the counter-propagating fields | %s, %s |" % (readme["eta"], readme["eta2"]),
-        "| detuning Δ/2π | %s MHz |" % readme["Delta"], "| probe ratio r = Ω_p/Ω_c | %s |" % readme["ratio"],
+        "| detuning Δ/2π | %s MHz |" % readme["Delta"], "| probe ratio Ω_p/Ω_c | %s |" % readme["ratio"],
         "| control and probe at the cooling condition, Ω_c/2π and Ω_p/2π | %s MHz, %s MHz |" % (readme["Omega_c"], readme["Omega_p"]),
         "| narrow dressed state: δ₊/2π, γ₊/2π | %s kHz, %s kHz |" % (readme["shift"], readme["width"]),
         "| cooling and heating rates A₋, A₊ | %s s⁻¹, %s s⁻¹ |" % (readme["A_minus"], readme["A_plus"]),
@@ -171,10 +191,11 @@ def page_content():
     frows = ["| δ/2π (MHz) | S/S₀, Eq. (0.10) | S/S₀, diagonalization |", "|---|---|---|"]
     frows += ["| %s | %s | %s |" % (pages.signed(c["delta_MHz"], 3), pages.sci(c["closed"], 4) if c["closed"] > 0 else "0",
                                     pages.sci(c["eigen"], 4)) for c in f["check"]]
-    rrows = ["| p | A₋, Eq. (0.15) (s⁻¹) | A₋, diagonalization (s⁻¹) | A₊, Eq. (0.15) (s⁻¹) | A₊, diagonalization (s⁻¹) |", "|---|---|---|---|---|"]
+    rrows = ["| Ω²/[4ω_z(Δ + ω_z)] | A₋, Eq. (0.15) (s⁻¹) | A₋, diagonalization (s⁻¹) | A₊, Eq. (0.15) (s⁻¹) | A₊, diagonalization (s⁻¹) |",
+             "|---|---|---|---|---|"]
     rrows += ["| %.3f | %s | %s | %s | %s |" % (c["placement"], pages.sci(c["A_minus_closed"], 4), pages.sci(c["A_minus"], 4),
                                                 pages.sci(c["A_plus_closed"], 4), pages.sci(c["A_plus"], 4)) for c in t["rates"]["check"]]
-    wrows = ["| r | A₋ / (2η)² S(+ω_z) | A₊ / (2η)² S(−ω_z) |", "|---|---|---|"]
+    wrows = ["| Ω_p/Ω_c | A₋ / (2η)² S(+ω_z) | A₊ / (2η)² S(−ω_z) |", "|---|---|---|"]
     wrows += ["| %.4f | %.5f | %.5f |" % (c["ratio"], c["minus"], c["plus"]) for c in t["weak_probe"]]
     fano_dev = max(rel(c["eigen"], c["closed"]) for c in f["check"] if c["closed"] > 0)
     validation = dict(
@@ -185,9 +206,12 @@ def page_content():
         fano_dev=pages.bound(fano_dev), dark=pages.sci(max(c["eigen"] for c in f["check"] if c["closed"] == 0), 0),
         rates_dev=pages.bound(max(max(rel(c["A_minus"], c["A_minus_closed"]), rel(c["A_plus"], c["A_plus_closed"]))
                                 for c in t["rates"]["check"])))
-    return {"README.md": (dict(illustration=illustration), readme),
-            "VALIDATION.md": (dict(dressed="\n".join(vrows), fano="\n".join(frows), rates="\n".join(rrows), weak_probe="\n".join(wrows)),
-                              validation)}
+    blocks = dict(illustration=illustration)
+    content = {page: ({name: blocks[name] for name in names}, readme) for page, names in PAGES.items()}
+    content["details/VALIDATION.md"] = (dict(dressed="\n".join(vrows), fano="\n".join(frows), rates="\n".join(rrows),
+                                             weak_probe="\n".join(wrows)), validation)
+    content = pages.form_content(HERE, content, None, None, None, 0)          # navigation, details bar, contents; no optimum
+    return pages.restrict(HERE, content)
 
 
 def dynamics_figure(t):
@@ -195,7 +219,7 @@ def dynamics_figure(t):
     dyn = t["dynamics"]
     optima = {k: dict(times_us=dyn["times_us"], n_t=v["n_t"], start=dict(T_radial_uK=v["T_radial_uK"], T_axial_uK=v["T_axial_uK"]),
                       dynamics_times_us=dyn["dynamics_times_us"], populations=v["populations"]) for k, v in dyn["starts"].items()}
-    figures.dynamics_figure(optima, IMAGES, SOURCE, name="fig0_4_dynamics")
+    figures.dynamics_figure(optima, IMAGES, SOURCE, name="fig4_dynamics")
 
 
 if __name__ == "__main__":

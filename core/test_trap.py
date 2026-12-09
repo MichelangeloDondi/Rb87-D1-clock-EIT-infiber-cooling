@@ -1,9 +1,10 @@
 """Tests of core/trap.py: the LP01 mode, the power it carries, the axial frequency from the curvature of the lattice, the Lamb-Dicke
-parameter, the bound levels, and the Rabi frequency against the power."""
+parameter, the bound levels, the Rabi frequency against the power, and gravity along a vertical fiber."""
 import os
 import sys
 import numpy as np
 from scipy.integrate import quad
+from scipy.optimize import brentq
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import config  # noqa: E402
 from core import trap as T, constants as k
@@ -37,4 +38,20 @@ report("power and Rabi frequency are inverse", abs(T.power_W(om, 0.5) - 1e-6) < 
 
 report("thermal occupation at 30 uK", abs(T.thermal_occupation(30.0) - 1 / np.expm1(T.axial_frequency_kHz() / (k.KHZ_PER_UK * 30))) < 1e-12,
        "nbar = %.4f" % T.thermal_occupation(30.0))
+
+# gravity along a vertical fiber: the minimum of the site at z = 0 and the barrier toward the site below, found as the zeros of the derivative
+# of -U cos^2(k z) + m g z, against the closed forms of trap.gravity, which hold to first order in m g / (U k) = 3e-5
+G = T.gravity()
+F = k.MASS * T.STANDARD_GRAVITY
+V = lambda z: -U * np.cos(kt * z) ** 2 + F * z
+dV = lambda z: U * kt * np.sin(2 * kt * z) + F
+zmin = brentq(dV, -0.1 / kt, 0.1 / kt, xtol=1e-24)
+zmax = brentq(dV, -(np.pi / 2 + 0.1) / kt, -(np.pi / 2 - 0.1) / kt, xtol=1e-24)
+lowering = 1 - (V(zmax) - V(zmin)) / U
+report("gravity moves the minimum of a site down by g / omega_z^2", abs(-zmin * 1e12 / G["sag_pm"] - 1) < 1e-6,
+       "%.4f pm against %.4f pm" % (-zmin * 1e12, G["sag_pm"]))
+report("gravity lowers the barrier toward the site below by m g d / 2", abs(lowering / G["barrier"] - 1) < 1e-4,
+       "%.6e against %.6e of the depth" % (lowering, G["barrier"]))
+report("the zero-point amplitude of the gravity coupling is that of the Lamb-Dicke parameter",
+       abs(G["x0_nm"] * 1e-9 * 2 * np.pi / (k.D1["wavelength_nm"] * 1e-9) / eta - 1) < 1e-12, "x0 = %.3f nm" % G["x0_nm"])
 finish()

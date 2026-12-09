@@ -11,8 +11,10 @@ eigenvalues of the non-Hermitian Hamiltonian H - i Gamma |e><e| / 2, which conta
     detuning    the floor, the narrow width and the control at the cooling condition against the detuning (Eqs. 0.19 to 0.21)
     weak_probe  the cooling and heating rates against the excitation spectrum sampled at the motional sidebands (Eq. 0.16)
     dynamics    <n>(t) and the populations P_n(t) from the rate equation (Eq. 0.17) for the three starts of config.py
+    directions  <n> after 10 ms from the master equation of the three-level atom with its motion (core.threelevel, the model of chapter 1)
+                at the settings of the illustration, with the probe against the control and with the probe along it
 
-The run takes a few seconds on one core.
+The run takes about a minute on one core.
 """
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
@@ -168,9 +170,21 @@ def dynamics():
     return dict(times_us=times.tolist(), dynamics_times_us=optimize.DYNAMICS_TIMES_US, A_minus=Am * 1e6, A_plus=Ap * 1e6, starts=out)
 
 
+def directions():
+    """<n> after 10 ms from the default start in the master equation of the three-level atom with its axial motion, at the cooling condition
+    of the illustration, with the probe and the control counter-propagating and co-propagating, and the fraction of atoms lost"""
+    s = T.Settings(DELTA_MHZ, 1.0, RATIO, 0.0)
+    model = T.Model()
+    out = dict(nbar=T.NBAR_START)
+    for name, d in (("counter", -1), ("co", +1)):
+        n, lost = model.after(s, probe_direction=d)
+        out[name] = dict(n_10ms=float(n), lost=float(lost))
+    return out
+
+
 if __name__ == "__main__":
     optimize.save(RESULTS, "theory.json", dict(Gamma_MHz=G / MHZ, omega_z_kHz=WZ / MHZ * 1e3, eta=ETA, nbar_start=T.NBAR_START, Delta_MHz=DELTA_MHZ, ratio=RATIO,
                                                weak_ratio=WEAK_RATIO, eta_check=ETA_SCALE * ETA, N_check=N_CHECK, dressed=dressed(),
                                                fano=fano(), rates=rates(), detuning=detuning(), weak_probe=weak_probe(),
-                                               dynamics=dynamics()))
+                                               dynamics=dynamics(), directions=directions()))
     print("results/theory.json written")

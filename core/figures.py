@@ -75,11 +75,12 @@ def scheme_tones(model, s):
     return [LS.Tone("control", f_control, {-1: 1.0}, reduced_c, ((2, 1), (2, 0))), LS.Tone("probe", f_probe, {1: 1.0}, reduced_p, ((1, -1), (2, 0)))]
 
 
-def scheme(model, s, images, sources, name="fig1_scheme"):
-    """the three levels of the model at the settings s, without field and trap light, with the tones of the model"""
+def scheme(model, s, images, sources, name="fig1_scheme", annotations=None):
+    """the three levels of the model at the settings s, without field and trap light, with the tones of the model, and the annotations of
+    what the chapter adds (core.level_scheme.Annotation)"""
     lv = LS.levels(0.0, 0.0, keep=LS.LAMBDA, blocks=[LS.CLOCK])
     # the two tones are independent; the modulators enter in chapter 4
-    fig, dr = LS.figure(lv, scheme_tones(model, s), 0.0, 0.0, sidebands=False)
+    fig, dr = LS.figure(lv, scheme_tones(model, s), 0.0, 0.0, sidebands=False, annotations=annotations)
     save(fig, images, name, sources, scheme_drawing=dr)
     return dr
 
@@ -107,9 +108,12 @@ def scheme_populations(problem, s, internal):
     return out
 
 
-def manifold_scheme(problem, s, images, sources, name="fig1_scheme", internal=None):
-    """the D1 manifold at the field and lattice depth of the problem, with the four tones of the settings s; with the internal populations
-    of the optimum (internal), the population of every sublevel after 10 ms, and, when the tones are bands of the modulators, their settings"""
+def scheme_drawing(problem, s, internal=None, table_apart=False, annotations=None, zoom_marks=()):
+    """(fig, dr): the D1 manifold at the field and lattice depth of the problem, with the four tones of the settings s; with the internal
+    populations of the optimum (internal), the population of every sublevel after 10 ms, and, when the tones are bands of the modulators,
+    their settings. With table_apart, the table of the transitions is drawn in a figure of its own, dr.table_figure, which a split page
+    replaces with a generated table (core.pages.transitions_block), and the scheme stops below its axis. annotations are the Annotations of
+    what the chapter adds (core.level_scheme, rule 21), and zoom_marks those of the zoom column"""
     from . import d1
     S = problem.model.S
     lv = LS.levels(S.B_G, S.U_MHz, blocks=problem.model.coherent)
@@ -120,25 +124,40 @@ def manifold_scheme(problem, s, images, sources, name="fig1_scheme", internal=No
     settings = None
     if sidebands:
         mod = s.modulator(problem.model)
-        settings = dict(eom_MHz=mod["f_eom_MHz"], beta=mod["beta"], aom_MHz=s.aom_MHz, R=s.R)
+        settings = dict(eom_MHz=mod["f_eom_MHz"], beta=mod["beta"], aom_MHz=s.aom_MHz, R=s.R, split=table_apart)   # the wording of a split page
     populations = None if internal is None else scheme_populations(problem, s, internal)
     fig, dr = LS.figure(lv, tones, S.B_G, S.U_MHz, sidebands=sidebands, populations=populations, settings=settings,
-                        pop_label="the population of each sublevel after 10 ms at the optimum")
+                        pop_label="the population of each sublevel after 10 ms at the optimum", separate_table=table_apart,
+                        annotations=annotations, zoom_marks=zoom_marks)
     # the scheme is the model: every transition drawn or listed has the Rabi frequency and the detuning of the model's own couplings
     model = {(j, g, e): (abs(Om) / d1.TWO_PI, D / d1.TWO_PI) for j, g, e, Om, D in problem.model.couplings(s.tones(problem.model)[0])}
     drawn = {(a.tone, (a.g.F, a.g.m), (a.e.F, a.e.m)): (a.rabi, a.detuning) for a in dr.arrows + dr.outside}
     if set(drawn) != set(model) or any(abs(drawn[k][0] - model[k][0]) > 1e-9 * model[k][0] or abs(drawn[k][1] - model[k][1]) > 1e-9
                                        for k in model):
         raise AssertionError("the level scheme does not show the couplings of the model at these settings")
+    return fig, dr
+
+
+def manifold_scheme(problem, s, images, sources, name="fig1_scheme", internal=None, table_apart=False, annotations=None, zoom_marks=()):
+    """the figure of scheme_drawing(), saved; with table_apart the scheme without its table, whose figure is not saved"""
+    fig, dr = scheme_drawing(problem, s, internal, table_apart, annotations, zoom_marks)
     save(fig, images, name, sources, scheme_drawing=dr)
     return dr
 
 
 # the Fano profile ---------------------------------------------------------------------------------------------------------------------------
-FANO_STYLES = [dict(color=style.MUTED, ls="-"), dict(color=style.LIGHT, ls="-")]   # the broad resonances, the nearest to the narrow one first
-FANO_NARROW = dict(color=style.COLOR["interference sublevel"], ls="-")                       # the narrow resonance
-FANO_SUM = dict(color=ME, ls=style.DASHED)                                                    # their sum, the Fano profile
-SECOND = dict(color=style.MUTED, ls=(0, (6.0, 1.5, 1.0, 1.5)))                                # the spectrum of a second Lambda system
+# the Fano figures draw each Lambda system in its color of the level schemes, vermilion for the clock system and reddish purple for the one
+# translated by one unit of m; within a system the line style tells its components apart, and black is the sum of the two systems
+SYSTEM_COLORS = LS.DARK_COLORS                                       # the colors of the Lambda systems in the level schemes
+COMPONENT_LS = (style.DASHED, (0, (6.0, 1.5, 1.0, 1.5)))           # the broad resonances, or the paths through F' = 2 and F' = 1
+NARROW_LS = (0, (1.0, 1.3))                                         # the narrow resonance
+FANO_STYLES = [dict(color=SYSTEM_COLORS[0], ls=ls) for ls in COMPONENT_LS]   # the broad resonances, the nearest to the narrow one first
+FANO_NARROW = dict(color=SYSTEM_COLORS[0], ls=NARROW_LS)                       # the narrow resonance
+FANO_SUM = dict(color=SYSTEM_COLORS[0], ls="-")                                 # their sum, the Fano profile
+SECOND = dict(color=SYSTEM_COLORS[1], ls="-")                                   # the spectrum of the second Lambda system
+SUM_LW, PART_LW = 1.5, 1.0
+SYSTEM_MARKS = (dict(marker="o", ms=3.0, markevery=(0.0, 0.08)), dict(marker="s", ms=3.0, markevery=(0.04, 0.08)))   # a second cue
+SYSTEM_HATCH = (None, "////")                                      # beside the color, for the bars of the two systems
 
 
 def _phase(A):
@@ -183,10 +202,10 @@ def fano_figure(f, images, sources, name, second=None):
     total = 0
     for A, st, _ in _resonances(f, nu):
         total = total + A
-        ax1.plot(nu / MHz, 2 * np.abs(A) / S0, lw=1.0, **st)
-        ax2.plot(nu / MHz, _phase(A), lw=1.0, **st)
-    ax1.plot(nu / MHz, 2 * np.abs(total) / S0, lw=1.0, **FANO_SUM)
-    ax2.plot(nu / MHz, _phase(total), lw=1.0, **FANO_SUM)
+        ax1.plot(nu / MHz, 2 * np.abs(A) / S0, lw=PART_LW, **st)
+        ax2.plot(nu / MHz, _phase(A), lw=PART_LW, **st)
+    ax1.plot(nu / MHz, 2 * np.abs(total) / S0, lw=SUM_LW, **FANO_SUM)
+    ax2.plot(nu / MHz, _phase(total), lw=SUM_LW, **FANO_SUM)
     w = 2.3 * f.sideband
     for ax in (ax1, ax2):
         ax.axvspan(-w / MHz, w / MHz, color=style.LIGHT, alpha=0.35, lw=0, zorder=0)
@@ -203,10 +222,10 @@ def fano_figure(f, images, sources, name, second=None):
     total = sum(A for A, _, _ in terms)
     tail = 2 * abs(sum(A[len(nu) // 2] for A, _, _ in terms[:-1])) / S0
     for A, st, _ in terms:
-        ax3.plot(nu / kHz, 2 * np.abs(A) / S0, lw=1.0, **st)
-        ax4.plot(nu / kHz, _phase(A), lw=1.0, **st)
-    ax3.plot(nu / kHz, 2 * np.abs(total) / S0, lw=1.0, **FANO_SUM)
-    ax4.plot(nu / kHz, _phase(total), lw=1.0, **FANO_SUM)
+        ax3.plot(nu / kHz, 2 * np.abs(A) / S0, lw=PART_LW, **st)
+        ax4.plot(nu / kHz, _phase(A), lw=PART_LW, **st)
+    ax3.plot(nu / kHz, 2 * np.abs(total) / S0, lw=SUM_LW, **FANO_SUM)
+    ax4.plot(nu / kHz, _phase(total), lw=SUM_LW, **FANO_SUM)
     top = 3.0 * tail
     nu_peak, S_peak = f.peak()
     ax3.text(0.03, 0.96, "narrow peak above the scale:\n2|A|/S₀ = %.2f" % (2 * np.max(np.abs(total)) / S0), transform=ax3.transAxes,
@@ -216,22 +235,22 @@ def fano_figure(f, images, sources, name, second=None):
     # (e) the spectrum
     ax5.plot(nu / kHz, 0.25 * SP.GAMMA ** 2 / ((nu - ref) ** 2 + 0.25 * SP.GAMMA ** 2), color=style.LIGHT, lw=0.9, ls=(0, (1.0, 1.5)))
     S = f.spectrum(nu) / S0
-    ax5.plot(nu / kHz, S, color=ME, lw=1.2)
+    ax5.plot(nu / kHz, S, lw=SUM_LW, **FANO_SUM)
     if second is not None:
-        ax5.plot(nu / kHz, second.spectrum(nu) / second.S0, lw=0.9, **SECOND)
+        ax5.plot(nu / kHz, second.spectrum(nu) / second.S0, lw=SUM_LW, **SECOND, **SYSTEM_MARKS[1])
     marks = ((0.0, "carrier"), (f.sideband, "red"), (-f.sideband, "blue"))
-    where = {"carrier": ((-5, 0), "right", "center"), "red": ((6, 0), "left", "center"), "blue": ((-5, 3), "right", "bottom")}
+    where = {"carrier": ((-5, 0), "right", "center"), "red": ((6, 0), "left", "center"), "blue": ((-5, -4), "right", "top")}
     for x, label in marks:
         y = float(f.spectrum([x])[0] / S0)
-        ax5.plot([x / kHz], [y], ls="none", marker="o", ms=3.0, color=ME, zorder=5)
+        ax5.plot([x / kHz], [y], ls="none", marker="o", ms=3.0, color=SYSTEM_COLORS[0], zorder=5)
         off, ha, va = where[label]
         ax5.annotate(_sci_mpl(y), xy=(x / kHz, y), xytext=off, textcoords="offset points", fontsize=style.TEXT_MIN_PT, ha=ha, va=va,
                      bbox=dict(fc="white", ec="none", pad=0.4), zorder=6)
         ax5.text(x / kHz, 1.02, label, transform=matplotlib.transforms.blended_transform_factory(ax5.transData, ax5.transAxes),
                  fontsize=style.TEXT_MIN_PT, ha="center", va="bottom")
     _, width, _ = f.narrow()
-    ax5.annotate("", xy=((nu_peak + 0.5 * width) / kHz, 0.5 * S_peak / S0), xytext=((nu_peak - 0.5 * width) / kHz, 0.5 * S_peak / S0),
-                 arrowprops=dict(arrowstyle="<->", color=ME, lw=0.6, shrinkA=0, shrinkB=0, mutation_scale=5))
+    ax5.add_patch(style.Arrow(((nu_peak - 0.5 * width) / kHz, 0.5 * S_peak / S0), ((nu_peak + 0.5 * width) / kHz, 0.5 * S_peak / S0),
+                              head="both", color=SYSTEM_COLORS[0], lw=0.6))
     ax5.set(yscale="log", ylim=(max(1e-7, 0.3 * np.min(S)), 3.0), ylabel="spectrum S(ν)/S₀")
     for ax, letter in ((ax3, "c"), (ax4, "d"), (ax5, "e")):
         for x, _ in marks:
@@ -240,15 +259,109 @@ def fano_figure(f, images, sources, name, second=None):
         style.panel(ax, letter, y=1.05)                   # above a tick label at the top of the axis
     handles, labels = [], []
     for k, (_, st, nm) in enumerate(_resonances(f, np.array([0.0]))):
-        handles.append(Line2D([], [], lw=1.0, **st))
+        handles.append(Line2D([], [], lw=PART_LW, **st))
         labels.append("resonance %d: %s dressed state, mostly %s" % (k + 1, "narrow" if k == len(lam) - 1 else "broad", nm))
-    handles += [Line2D([], [], lw=1.0, **FANO_SUM), Line2D([], [], color=style.LIGHT, lw=0.9, ls=(0, (1.0, 1.5))),
-                Line2D([], [], color=ME, lw=1.2)]
-    labels += ["sum of the resonances: the Fano profile", "probe transition alone", "(e) spectrum of the clock Λ system"]
+    handles += [Line2D([], [], lw=SUM_LW, **FANO_SUM), Line2D([], [], color=style.LIGHT, lw=0.9, ls=(0, (1.0, 1.5)))]
+    labels += ["sum of the resonances, the Fano profile; (e) its spectrum", "probe transition alone"]
     if second is not None:
-        handles.append(Line2D([], [], lw=0.9, **SECOND))
-        labels.append("(e) spectrum of the second Λ system")
+        handles.append(Line2D([], [], lw=SUM_LW, marker="s", ms=3.0, **SECOND))
+        labels.append("(e) spectrum of the second Λ system, in units of its own S₀")
     fig.legend(handles, labels, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.0), handlelength=2.4, columnspacing=1.6)
+    save(fig, images, name, sources)
+
+
+def _components(f, nu, paths):
+    """the components of the amplitude of the Lambda system f at nu, with their line styles and names: with paths, its paths through its
+    excited sublevels (core.spectrum.Fano.paths); otherwise its dressed states (Eq. 2 of core.spectrum), the broad ones first"""
+    if paths:
+        P = f.paths(nu)
+        return [(P[k], COMPONENT_LS[k], "path through %s" % f.names[k]) for k in range(len(P))]
+    out = []
+    for k, (A, st, nm) in enumerate(_resonances(f, nu)):
+        narrow = k == len(f.b) - 1
+        out.append((A, NARROW_LS if narrow else COMPONENT_LS[min(k, len(COMPONENT_LS) - 1)],
+                    "%s resonance, mostly %s" % ("narrow" if narrow else "broad", nm)))
+    return out
+
+
+def interference_figure(f, second, weights, images, sources, name, paths=False):
+    """the two Lambda systems of the probe and the control side by side, in the representation of Fano and in the colors of the level
+    schemes: the clock system f and the second one, translated by one unit of m (core.spectrum.Fano). (a, b) The modulus and (c, d) the
+    phase of the amplitude of each component of each system and of their sum, the components being its dressed states or, with paths, its
+    paths through its excited sublevels of F' = 2 and F' = 1; (e) the spectra of the two systems and the sum of their rates weighted by the
+    populations of the two systems after 10 ms (weights); (f) the weighted rates at the blue sideband, the carrier and the red sideband.
+    Every amplitude and rate is in units of S_0 of the probe transition of f"""
+    from . import spectrum as SP
+    S0, kHz = f.S0, SP.TWO_PI * 1e-3
+    w = 2.3 * f.sideband
+    nu = np.linspace(-w, w, 3001)
+    style.setup()
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 16.5 * style.CM))
+    gs = fig.add_gridspec(3, 6, height_ratios=[1.0, 0.8, 1.15], left=0.085, right=0.985, bottom=0.065, top=0.835, wspace=1.6, hspace=0.62)
+    ax_mod = [fig.add_subplot(gs[0, 0:3]), fig.add_subplot(gs[0, 3:6])]
+    ax_ph = [fig.add_subplot(gs[1, 0:3]), fig.add_subplot(gs[1, 3:6])]
+    ax_s, ax_b = fig.add_subplot(gs[2, 0:4]), fig.add_subplot(gs[2, 4:6])
+    systems = ((f, "clock Λ system"), (second, "second Λ system"))
+    marks = ((-f.sideband, "blue"), (0.0, "carrier"), (f.sideband, "red"))
+    for k, (g, title) in enumerate(systems):
+        color = SYSTEM_COLORS[k]
+        total = 0
+        for A, ls, _ in _components(g, nu, paths):
+            total = total + A
+            ax_mod[k].plot(nu / kHz, 2 * np.abs(A) / S0, color=color, ls=ls, lw=PART_LW)
+            ax_ph[k].plot(nu / kHz, _phase(A), color=color, ls=ls, lw=PART_LW)
+        ax_mod[k].plot(nu / kHz, np.maximum(2 * np.abs(total) / S0, 1e-30), color=color, lw=SUM_LW)
+        ax_ph[k].plot(nu / kHz, _phase(total), color=color, lw=SUM_LW)
+        ax_mod[k].set_title("%s %s – %s – %s" % (title, g.ground[0], ", ".join(g.names[:-1]), g.ground[1]), fontsize=7.5, color=color)
+        ax_mod[k].set(yscale="log", ylim=(1e-5, 5.0), ylabel="modulus 2|A|/S₀")
+        ax_mod[k].yaxis.set_major_locator(LogLocator(numticks=7))
+        ax_mod[k].yaxis.set_minor_formatter(NullFormatter())
+        ax_ph[k].set(ylim=(-0.15, 2.15), yticks=[0, 0.5, 1, 1.5, 2], yticklabels=["0", "0.5", "1", "1.5", "2"],
+                     ylabel="phase (π)")
+    S = [g.spectrum(nu) / S0 for g, _ in systems]
+    p = weights
+    for k in range(2):
+        ax_s.plot(nu / kHz, np.maximum(S[k], 1e-30), color=SYSTEM_COLORS[k], lw=SUM_LW, **SYSTEM_MARKS[k])
+    ax_s.plot(nu / kHz, p[0] * S[0] + p[1] * S[1], color=ME, lw=1.2)
+    ax_s.set(yscale="log", ylim=(1e-6, 10.0), ylabel="spectrum S(ν)/S₀")
+    ax_s.yaxis.set_major_locator(LogLocator(numticks=8))
+    ax_s.yaxis.set_minor_formatter(NullFormatter())
+    for ax in ax_mod + ax_ph + [ax_s]:
+        for x, _ in marks:
+            ax.axvline(x / kHz, color=style.LIGHT, lw=0.6, zorder=0)
+        ax.set(xlim=(-w / kHz, w / kHz), xlabel="probe offset ν/2π (kHz)")
+    for x, label in marks:
+        ax_s.text(x / kHz, 1.02, label, transform=matplotlib.transforms.blended_transform_factory(ax_s.transData, ax_s.transAxes),
+                  fontsize=style.TEXT_MIN_PT, ha="center", va="bottom")
+    # (f) the weighted rates at the three motional frequencies: what each system gives to the cooling and to the heating
+    at = [x for x, _ in marks]
+    vals = [[p[k] * float(g.spectrum([x])[0]) / S0 for x in at] for k, (g, _) in enumerate(systems)]
+    rows = np.arange(3)[::-1]
+    h = 0.26
+    for k in range(2):
+        ax_b.barh(rows + (1 - k) * h, vals[k], height=h, left=1e-7, color=SYSTEM_COLORS[k], hatch=SYSTEM_HATCH[k], edgecolor="white",
+                  linewidth=0)
+    ax_b.barh(rows - h, [vals[0][i] + vals[1][i] for i in range(3)], height=h, left=1e-7, color=ME)
+    for k_, (label, y) in enumerate((("clock", rows[0] + h), ("second", rows[0]), ("sum", rows[0] - h))):   # the order in each group
+        v = [vals[0][0], vals[1][0], vals[0][0] + vals[1][0]][k_]
+        ax_b.text(v * 1.6, y, label, fontsize=style.TEXT_MIN_PT, va="center", ha="left")
+    ax_b.set(xscale="log", xlim=(1e-6, 10.0), xlabel="weighted rate pS/S₀", yticks=rows, yticklabels=[lab for _, lab in marks],
+             ylim=(-0.6, 2.6), ylabel="motional transition")
+    ax_b.xaxis.set_major_locator(LogLocator(numticks=4))
+    ax_b.xaxis.set_minor_formatter(NullFormatter())
+    for ax, letter in zip(ax_mod + ax_ph + [ax_s, ax_b], "abcdef"):
+        style.panel(ax, letter, y=1.05)
+    kind = (("sum of the two paths", "path through F′ = 2", "path through F′ = 1") if paths else
+            ("sum of the two resonances", "broad resonance, mostly the excited sublevel", "narrow resonance, mostly the F = 2 sublevel"))
+    neutral = style.MUTED
+    handles = [Line2D([], [], color=neutral, lw=SUM_LW), Line2D([], [], color=neutral, lw=PART_LW, ls=COMPONENT_LS[0]),
+               Line2D([], [], color=neutral, lw=PART_LW, ls=COMPONENT_LS[1] if paths else NARROW_LS),
+               Line2D([], [], color=SYSTEM_COLORS[0], lw=SUM_LW, marker="o", ms=3.0),
+               Line2D([], [], color=SYSTEM_COLORS[1], lw=SUM_LW, marker="s", ms=3.0),
+               Line2D([], [], color=ME, lw=1.2)]
+    labels = list(kind) + ["clock Λ system, population %.2f after 10 ms" % p[0], "second Λ system, population %.2f after 10 ms" % p[1],
+                           "(e, f) the two rates weighted by the populations and added"]
+    fig.legend(handles, labels, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.0), handlelength=2.6, columnspacing=1.6)
     save(fig, images, name, sources)
 
 
@@ -273,10 +386,20 @@ def axial_scan(field):
 def field_figure(field, clock_field_G, images, sources, name):
     """<n> after 10 ms at the settings of the optimum against the magnetic field (core.manifold.run_field): (a) along the axis, the scans
     merged, with the clock field of chapter 5 of either sign; (b) along the axis within +-30 mG of the optimum, in steps of 1 mG;
-    (c) against a transverse field; (d) averaged over a quasi-static Gaussian field noise, against its rms"""
-    fig, axes = style.figure("two", 11.0, ncols=2, nrows=2)
-    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.09, top=0.88, wspace=0.28, hspace=0.42)
-    (ax1, ax2), (ax3, ax4) = axes
+    (c) against a transverse field; (d) averaged over a quasi-static Gaussian field noise, against its rms. In (b) to (d), the same with
+    the tones held at their frequencies at the optimum (core.manifold.run_field_fixed), when computed. The transverse field and the isotropic
+    noise are drawn only when computed with the coherent model of a tilted field (core.pages.tilt_coherent); otherwise the figure is one
+    row, (a), (b) and the averages over the noise along the axis as (c)"""
+    from .pages import tilt_coherent
+    tilt = tilt_coherent(field)
+    if tilt:
+        fig, axes = style.figure("two", 11.0, ncols=2, nrows=2)
+        fig.subplots_adjust(left=0.09, right=0.98, bottom=0.09, top=0.86 if "fixed" in field else 0.88, wspace=0.28, hspace=0.42)
+        (ax1, ax2), (ax3, ax4) = axes
+    else:
+        fig, axes = style.figure("two", 6.6, ncols=3, nrows=1)
+        fig.subplots_adjust(left=0.07, right=0.98, bottom=0.18, top=0.76 if "fixed" in field else 0.80, wspace=0.42)
+        (ax1, ax2, ax4), ax3 = axes, None
     B0 = field["B_opt_G"]
     a = axial_scan(field)
     n0 = float(np.interp(B0, a[:, 0], a[:, 1]))
@@ -288,68 +411,152 @@ def field_figure(field, clock_field_G, images, sources, name):
     ax1.axvline(clock_field_G, color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5)), zorder=0)   # stationary for this sign of the field only
     ax1.set(yscale="log", xlabel="axial field B (G)", ylabel="⟨n⟩ after 10 ms", xlim=(w[0, 0], w[-1, 0]))
     style.panel(ax1, "a")
+    fixed = field.get("fixed")
+    held = dict(color=ME, lw=0.9, ls=DASHDOT)
     f = np.array([[r["B_G"], r["n_10ms"]] for r in field["finest"]])
     f = f[np.isfinite(f[:, 1])]
     ax2.plot(1e3 * (f[:, 0] - B0), f[:, 1], color=ME, lw=1.0, marker="o", ms=1.2)
+    if fixed:
+        h = np.array([[r["B_G"], r["n_10ms"]] for r in fixed["finest"]])
+        h = h[np.isfinite(h[:, 1])]
+        ax2.plot(1e3 * (h[:, 0] - B0), h[:, 1], **held)
     ax2.plot([0.0], [n0], **star)
     ax2.set(yscale="log", xlabel=r"$B - B_\mathrm{opt}$ (mG)", ylabel="⟨n⟩ after 10 ms", xlim=(1e3 * (f[0, 0] - B0), 1e3 * (f[-1, 0] - B0)))
     style.panel(ax2, "b")
-    t = np.array([[r["B_t_mG"], r["n_10ms"]] for r in field["transverse"]])
-    ax3.plot(t[1:, 0], t[1:, 1], color=ME, lw=1.0, marker="o", ms=2.0)
-    ax3.axhline(t[0, 1], color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5)), zorder=0)
-    ax3.set(xscale="log", yscale="log", xlabel=r"transverse field $B_\mathrm{t}$ (mG)", ylabel="⟨n⟩ after 10 ms", xlim=(t[1, 0], t[-1, 0]))
-    style.panel(ax3, "c")
+    if tilt:
+        t = np.array([[r["B_t_mG"], r["n_10ms"]] for r in field["transverse"]])
+        ax3.plot(t[1:, 0], t[1:, 1], color=ME, lw=1.0, marker="o", ms=2.0)
+        if fixed:
+            ax3.plot([r["B_t_mG"] for r in fixed["transverse"]][1:], [r["n_10ms"] for r in fixed["transverse"]][1:], **held)
+        ax3.axhline(t[0, 1], color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5)), zorder=0)
+        ax3.set(xscale="log", yscale="log", xlabel=r"transverse field $B_\mathrm{t}$ (mG)", ylabel="⟨n⟩ after 10 ms", xlim=(t[1, 0], t[-1, 0]))
+        style.panel(ax3, "c")
+    kinds = (("axial", "o"), ("isotropic", "s")) if tilt else (("axial", "o"),)
+    noise = "d" if tilt else "c"
     styles = {"optimum": "-", "other": style.DASHED}
     for point, d in field["noise"].items():
         sig = np.array([r["sigma_mG"] for r in d["averages"]])
-        for kind, marker in (("axial", "o"), ("isotropic", "s")):
+        for kind, marker in kinds:
             ax4.plot(sig, [r[kind] for r in d["averages"]], color=ME if point == "optimum" else PREVIOUS, lw=1.0, ls=styles[point],
                      marker=marker, ms=2.5, mfc="white" if kind == "isotropic" else None)
+    if fixed:
+        sig = [r["sigma_mG"] for r in fixed["averages"]]
+        for kind, marker in kinds:
+            ax4.plot(sig, [r[kind] for r in fixed["averages"]], marker=marker, ms=2.5, mfc="white" if kind == "isotropic" else None, **held)
     ax4.axhline(n0, color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5)), zorder=0)
-    ax4.set(xscale="log", yscale="log", xlabel="rms of the field noise (mG)", ylabel="mean ⟨n⟩ after 10 ms")
-    style.panel(ax4, "d")
-    handles = [Line2D([], [], color=ME, lw=1.0), Line2D([], [], **star), Line2D([], [], color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5))),
-               Line2D([], [], color=ME, lw=1.0, marker="o", ms=2.5), Line2D([], [], color=ME, lw=1.0, marker="s", ms=2.5, mfc="white")]
-    labels = ["⟨n⟩ at the optimum settings", "optimum", "(a) clock field, +%.3f G; (c, d) unperturbed" % clock_field_G,
-              "(d) axial noise", "(d) isotropic noise"]
+    ax4.set(xscale="log", yscale="log", xlabel="rms of the field noise (mG)" if tilt else "rms of the axial noise (mG)",
+            ylabel="mean ⟨n⟩ after 10 ms")
+    style.panel(ax4, noise)
+    handles = [Line2D([], [], color=ME, lw=1.0), Line2D([], [], **star), Line2D([], [], color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5)))]
+    labels = ["tones re-tuned at each field" if fixed else "⟨n⟩ at the optimum settings", "optimum",
+              "(a) clock field, +%.3f G; (c, d) unperturbed" % clock_field_G if tilt else "(a) clock field, +%.3f G; (c) without noise" % clock_field_G]
+    if tilt:
+        handles += [Line2D([], [], color=ME, lw=1.0, marker="o", ms=2.5), Line2D([], [], color=ME, lw=1.0, marker="s", ms=2.5, mfc="white")]
+        labels += ["(d) axial noise", "(d) isotropic noise"]
+    if fixed:
+        handles.insert(1, Line2D([], [], **held))
+        labels.insert(1, "(%s) tones held as at the optimum" % ("b–d" if tilt else "b, c"))
     if "other" in field["noise"]:
         handles.append(Line2D([], [], color=PREVIOUS, lw=1.0, ls=style.DASHED))
-        labels.append("(d) the other optimum, B = %.2f G" % field["noise"]["other"]["B_G"])
+        labels.append("(%s) the other optimum, B = %.2f G" % (noise, field["noise"]["other"]["B_G"]))
     fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), handlelength=2.0, columnspacing=1.0)
     save(fig, images, name, sources)
 
 
 # the cloud ----------------------------------------------------------------------------------------------------------------------------------
-def sites_figure(sites, images, sources, name):
-    """the cloud of chapter 8 (core.cloud.run_sites): (a) <n> after 10 ms against the distance from the axis at the default optimum, with
-    the cut of the cloud; (b) the radial distribution of each start, Eq. (1) of core.cloud"""
+def _clear_top(ax, room=0.1):
+    """raises the top of the linear y range of ax until its highest tick lies at least the fraction room of the range below it, so that
+    the tick label stays clear of the panel label above the top left corner"""
+    for _ in range(4):
+        lo, hi = ax.get_ylim()
+        ticks = [t for t in ax.get_yticks() if lo <= t <= hi]
+        if not ticks or hi - max(ticks) >= room * (hi - lo):
+            return
+        ax.set_ylim(lo, max(ticks) + room / (1 - room) * (max(ticks) - lo))
+
+
+def sites_figure(sites, images, sources, name, mark=None):
+    """the cloud of chapter 8 (core.cloud.run_sites): (a) <n> after 10 ms against the distance from the axis at the default optimum, with the
+    795 nm intensity of the axis at every radius, and at the optimum of the previous chapter when computed; (b) the offset epsilon(r) of the
+    narrow resonance from the local red sideband in the closed form (core.cloud.local_resonance) for the same three, with the half-width of
+    the narrow resonance at the default optimum; (c) the radial distribution of each start, Eq. (1) of core.cloud. The cut of the cloud in
+    every panel. With mark, the name of what the chapter adds (core.style.annotate): in (b), the radius r+ where the narrow resonance meets
+    the red sideband and the cut of the cloud, outlined"""
     from . import parameters as par
-    fig, (ax1, ax2) = style.figure("two", 6.4, ncols=2)
-    fig.subplots_adjust(left=0.08, right=0.98, bottom=0.18, top=0.8, wspace=0.3)
-    r = np.array([q["r_um"] for q in sites["sites"]])
-    n = np.array([q["n_10ms"] for q in sites["sites"]])
-    ax1.plot(r, n, color=ME, lw=1.0, marker="o", ms=2.5)
-    ax1.axvline(sites["r_cut_um"], color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5)))
-    ax1.set(yscale="log", xlabel="distance from the axis r (µm)", ylabel="⟨n⟩ after 10 ms", xlim=(0, sites["grid_um"][-1]))
-    style.panel(ax1, "a")
+    fig, (ax1, ax2, ax3) = style.figure("two", 7.0, ncols=3)
+    fig.subplots_adjust(left=0.07, right=0.985, bottom=0.17, top=0.78, wspace=0.42)
+    rows, uniform, prev = sites["sites"], sites["uniform"], sites.get("previous", {}).get("sites")
+    r = np.array([q["r_um"] for q in rows])
+    xlim = (0, sites["grid_um"][-1])
+    cut = dict(color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5)))
+    previous = dict(color=PREVIOUS, lw=1.0, ls=(0, (6, 2)))
+    ax1.plot(r, [q["n_10ms"] for q in rows], color=ME, lw=1.0, marker="o", ms=2.5)
+    ax1.plot(r, [q["n_10ms"] for q in uniform], color=ME, lw=1.0, ls=DASHDOT)
+    if prev:
+        ax1.plot([q["r_um"] for q in prev], [q["n_10ms"] for q in prev], marker="o", ms=2.5, mfc="white", mec=PREVIOUS, mew=0.8, **previous)
+    ax1.axvline(sites["r_cut_um"], **cut)
+    ax1.set(yscale="log", xlabel="distance from the axis r (µm)", ylabel="⟨n⟩ after 10 ms", xlim=xlim)
+    eps = np.array([q["epsilon_kHz"] for q in rows])
+    half = 0.5 * np.array([q["gamma_plus_kHz"] for q in rows])
+    ax2.fill_between(r, -half, half, color=CF, alpha=0.18, lw=0)
+    ax2.axhline(0.0, color=style.LIGHT, lw=0.8)
+    ax2.plot(r, eps, color=CF, lw=1.0, ls=style.LINESTYLE["closed form"])
+    ax2.plot(r, [q["epsilon_kHz"] for q in uniform], color=CF, lw=1.0, ls=DASHDOT)
+    if prev:
+        ax2.plot([q["r_um"] for q in prev], [q["epsilon_kHz"] for q in prev], **previous)
+    ax2.axvline(sites["r_cut_um"], **cut)
+    values = np.concatenate([eps, half, -half, [q["epsilon_kHz"] for q in uniform]] + ([[q["epsilon_kHz"] for q in prev]] if prev else []))
+    lo, hi = values.min(), values.max()
+    ax2.set(xlabel="distance from the axis r (µm)", ylabel="ε(r)/2π (kHz)", xlim=xlim, ylim=(lo - 0.05 * (hi - lo), hi + 0.05 * (hi - lo)))
+    _clear_top(ax2)
     g = np.array(sites["grid_um"])
     styles = {"colder": (0, (1.0, 1.5)), "default": "-", "hotter": style.DASHED}
     for start, d in sites["distributions"].items():
-        ax2.plot(g, d["P"], color=ME, lw=1.0, ls=styles.get(start, "-"), label="%s, %g µK radially" % (start, par.STARTS[start][0]))
-    ax2.axvline(sites["r_cut_um"], color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5)))
-    ax2.set(xlabel="distance from the axis r (µm)", ylabel="P(r) (1/µm)", xlim=(0, g[-1]), ylim=(0, None))
-    style.panel(ax2, "b")
-    handles, labels = ax2.get_legend_handles_labels()
-    handles.append(Line2D([], [], color=style.LIGHT, lw=0.8, ls=(0, (1.0, 1.5))))
-    labels.append("cut of the cloud, where the depth falls to a tenth")
-    fig.legend(handles, labels, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.0), handlelength=2.4, columnspacing=1.4)
+        ax3.plot(g, d["P"], color=ME, lw=1.0, ls=styles.get(start, "-"), label="%s, %g µK" % (start, par.STARTS[start][0]))
+    ax3.axvline(sites["r_cut_um"], **cut)
+    top = max(max(d["P"]) for d in sites["distributions"].values())
+    ax3.set(xlabel="distance from the axis r (µm)", ylabel="P(r) (1/µm)", xlim=xlim, ylim=(0, 1.75 * top))  # room for the legend
+    ax3.legend(loc="upper left", handlelength=1.8)                          # the starts, left of the cut
+    for ax, letter in zip((ax1, ax2, ax3), "abc"):
+        style.panel(ax, letter)
+    # the legend fills its two columns in turn, so that each row pairs an entry with its counterpart
+    left = [(Line2D([], [], color=ME, lw=1.0, marker="o", ms=2.5), "(a) default optimum"),
+            (Line2D([], [], color=CF, lw=1.0, ls=style.LINESTYLE["closed form"]), "(b) default optimum, closed form")]
+    right = [(Line2D([], [], color=ME, lw=1.0, ls=DASHDOT), "(a) the same with the 795 nm intensity of the axis at every radius"),
+             (Line2D([], [], color=CF, lw=1.0, ls=DASHDOT), "(b) the same, closed form")]
+    if prev:
+        left.append((Line2D([], [], marker="o", ms=2.5, mfc="white", mec=PREVIOUS, mew=0.8, **previous), "(a, b) optimum of the previous chapter"))
+        right.append((Line2D([], [], **cut), "cut of the cloud, where the depth falls to a tenth"))
+    else:
+        left.append((Line2D([], [], **cut), "cut of the cloud, where the depth falls to a tenth"))
+    handler = {}
+    if mark:
+        key, entry, handler = style.legend_entry(wrap=70)
+        right.append((key, entry))
+        fig.subplots_adjust(top=0.66)                     # room for the fourth row of the legend
+    while len(left) < len(right):                         # an empty entry, so that each row still pairs an entry with its counterpart
+        left.append((Line2D([], [], lw=0), ""))
+    handles, labels = zip(*(left + right))
+    fig.legend(handles, labels, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.0), handlelength=2.4, columnspacing=2.0, handler_map=handler)
+    if mark:
+        fig.canvas.draw()
+        to, px = ax2.transData.transform, fig.dpi / 72
+        k = int(np.argmin(np.abs(eps)))                   # the radius where the narrow resonance meets the red sideband
+        cross = [i for i in range(len(eps) - 1) if eps[i] * eps[i + 1] <= 0]
+        r_plus = (r[cross[0]] - eps[cross[0]] * (r[cross[0] + 1] - r[cross[0]]) / (eps[cross[0] + 1] - eps[cross[0]])) if cross else r[k]
+        x, y = to((r_plus, 0.0))
+        (_, y0), (_, y1) = to((sites["r_cut_um"], ax2.get_ylim()[0])), to((sites["r_cut_um"], ax2.get_ylim()[1]))
+        xc = to((sites["r_cut_um"], 0.0))[0]
+        style.annotate(ax2, [style.stadium(x - 9 * px, y - 7 * px, x + 9 * px, y + 7 * px),
+                             style.stadium(xc - 4 * px, y0 + 4 * px, xc + 4 * px, y1 - 4 * px)], mark)
     save(fig, images, name, sources)
 
 
-def orbits_figure(orbits, images, sources, name, start="default"):
+def orbits_figure(orbits, images, sources, name, start="default", mark=None):
     """the radial motion of chapter 9 (core.orbits.run_orbits) at the optimum of the start: (a) the stationary <n> and <n> after 10 ms of an
     atom at rest against its distance from the axis; (b) <n>(t) of the cloud, moving and at rest; (c) <n>(t) of one atom on the outermost of
-    the example orbits, with the stationary <n> of the site where it is; (d) <n> after 10 ms of each orbit, moving and at rest"""
+    the example orbits, with the stationary <n> of the site where it is; (d) <n> after 10 ms of each orbit, moving and at rest. With mark,
+    the name of what the chapter adds (core.style.annotate): in (c), one passage of the atom through the region of best cooling, outlined"""
     MOVING = style.OKABE_ITO["blue"]                       # the moving atoms, the model of this chapter, as for its optimum in Fig. 3
     d = orbits["starts"][start]
     fig, axs = style.figure("two", 11.0, nrows=2, ncols=2)
@@ -371,8 +578,13 @@ def orbits_figure(orbits, images, sources, name, start="default"):
     ax3.plot(te, e["n"], color=MOVING, lw=1.2, label="⟨n⟩ of the atom")
     ax3.set(yscale="log", xlabel="time (ms)", ylabel="⟨n⟩", xlim=(0, te[-1]))
     low, high = ax3.get_ylim()
-    ax3.set_ylim(low, high * 30)                           # room above the curves for the legend
-    ax3.legend(loc="upper right")
+    ax3.set_ylim(low, high * (30 if mark is None else 3000))   # room above the curves for the legend
+    handles, labels = ax3.get_legend_handles_labels()
+    handler = {}
+    if mark:
+        key, entry, handler = style.legend_entry(wrap=52)
+        handles, labels = handles + [key], labels + [entry]
+    ax3.legend(handles, labels, loc="upper right", handler_map=handler)
     rows = d["orbits"]
     rmax = [q["r_max_um"] for q in rows]
     ax4.plot(rmax, [q["n_10ms"] for q in rows], ls="none", marker="o", ms=3.0, color=MOVING, label="moving")
@@ -382,6 +594,20 @@ def orbits_figure(orbits, images, sources, name, start="default"):
     ax4.legend(loc="upper left")
     for ax, letter in zip((ax1, ax2, ax3, ax4), "abcd"):
         style.panel(ax, letter, y=1.05)
+    if mark:                       # the first deep passage of the atom through the region of best cooling, after the first tenth of the time
+        fig.canvas.draw()
+        ns = np.array(e["n_s"], float)
+        late = te > 0.1 * te[-1]
+        i0 = int(np.flatnonzero(late)[np.argmin(ns[late][:max(2, late.sum() // 3)])])
+        cut = np.sqrt(ns[i0] * ns[late].max())
+        lo_, hi_ = i0, i0
+        while lo_ > 0 and ns[lo_ - 1] < cut:
+            lo_ -= 1
+        while hi_ < len(ns) - 1 and ns[hi_ + 1] < cut:
+            hi_ += 1
+        pts = ax3.transData.transform(np.column_stack([te[lo_:hi_ + 1], ns[lo_:hi_ + 1]]))
+        pad = 4.0 * fig.dpi / 72
+        style.annotate(ax3, [style.stadium(*(pts.min(0) - pad), *(pts.max(0) + pad))], mark)
     save(fig, images, name, sources)
 
 
@@ -429,7 +655,7 @@ def trajectory_optimum_figure(opt, images, sources, previous=None, previous_here
     ax = axs[1]
     last = opt["search"]["iterations"][-1]
     coords = sorted({p["coordinate"] for p in last["points"]})
-    symbol = {0: "Δ", 1: "r", 2: "ε", 3: "δ$_\\mathrm{eff}$", 6: "B"}
+    symbol = {0: "Δ", 1: "Ω$_p$/Ω$_c$", 2: "ε", 3: "δ$_\\mathrm{eff}$", 6: "B"}
     for p in last["points"]:
         x = coords.index(p["coordinate"]) + 0.12 * p["sign"]
         mark = dict(marker="^", mfc=TRAJ) if p["sign"] > 0 else dict(marker="v", mfc="white")
@@ -528,10 +754,11 @@ def quasistatic_figure(fixed, previous, qs, qs_orbits, images, sources, name="fi
     save(fig, images, name, sources)
 
 
-def trajectories_figure(tr, images, sources, name="fig6_trajectories"):
+def trajectories_figure(tr, images, sources, name="fig6_trajectories", mark=None):
     """the trajectories at the optimum (core.trajectories.run_optimum): (a) <n>(t) of single trajectories of the most populated atom of the
     cloud and of the cloud; (b) the distribution of the number of spontaneous photons in 10 ms; (c) the mean radial energy gained since
-    the start by the atoms still trapped, with its standard error, and the mean sum of the recoil energies of their photons"""
+    the start by the atoms still trapped, with its standard error, and the mean sum of the recoil energies of their photons. With mark, the
+    name of what the chapter adds (core.style.annotate): in (a), the earliest quantum jump of a single trajectory, outlined"""
     fig, axs = style.figure("two", 6.4, ncols=3)
     fig.subplots_adjust(left=0.07, right=0.99, bottom=0.19, top=0.8, wspace=0.42)
     ax = axs[0]
@@ -553,20 +780,40 @@ def trajectories_figure(tr, images, sources, name="fig6_trajectories"):
     ax.set(xlabel="time (ms)", ylabel="radial energy gained (µK)", xlim=(0, t[-1]))
     for ax, letter in zip(axs, "abc"):
         style.panel(ax, letter, y=1.05)
-    fig.legend([Line2D([], [], color=style.LIGHT, lw=0.6), Line2D([], [], color=TRAJ, lw=1.2), Line2D([], [], color=style.INK, lw=0.9, ls=style.DASHED)],
-               ["single trajectories", "mean of the cloud, with its standard error", "sum of the recoil energies E$_R$(1 − u²)"],
-               loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), columnspacing=1.2)
+    handles = [Line2D([], [], color=style.LIGHT, lw=0.6), Line2D([], [], color=TRAJ, lw=1.2),
+               Line2D([], [], color=style.INK, lw=0.9, ls=style.DASHED)]
+    labels = ["single trajectories", "mean of the cloud, with its standard error", "sum of the recoil energies E$_R$(1 − u²)"]
+    handler = {}
+    if mark:
+        key, entry, handler = style.legend_entry(wrap=44)
+        handles, labels = handles + [key], labels + [entry]
+        fig.subplots_adjust(top=0.7)                                   # room for the second row of the legend, in two columns
+    fig.legend(handles, labels, loc="upper center", ncol=2 if mark else 3, bbox_to_anchor=(0.5, 1.0), columnspacing=1.2, handler_map=handler)
+    if mark:                       # the earliest jump of a single trajectory by more than a factor of 100, from one sample to the next
+        fig.canvas.draw()
+        ax = axs[0]
+        best = None
+        for row in tr["samples"]:
+            row = np.array(row, float)
+            for j in range(len(row) - 1):
+                if row[j] > 0 and row[j + 1] > 100 * row[j] and (best is None or t[j] < best[0]):
+                    best = (t[j], (t[j], row[j]), (t[j + 1], row[j + 1]))
+                    break
+        if best is not None:
+            to = ax.transData.transform
+            style.annotate(ax, [style.stadium_along(to(best[1]), to(best[2]), 6.0 * fig.dpi / 72)], mark)
     save(fig, images, name, sources)
 
 
-def trajectory_figures(problem, results, previous, images):
+def trajectory_figures(problem, results, previous, images, annotations=None, mark=None):
     """the six figures of chapter 10: the scheme of the optimum, the tests of the quasi-static description, the map, the optimum against
-    the previous chapter, the Fano profile and the trajectories at the optimum. previous is the results folder of chapter 9"""
+    the previous chapter, the Fano profile and the trajectories at the optimum. previous is the results folder of chapter 9; annotations
+    are those of the scheme (core.level_scheme.Annotation), and mark names the annotation of the trajectories (trajectories_figure)"""
     from . import optimize as O, spectrum as SP
     path = lambda name: os.path.join(results, name)
     opt = O.load(results, "optimum.json")
     s = problem.settings(np.array(opt["refinement"]["x"]))
-    manifold_scheme(problem, s, images, [path("optimum.json")], internal=opt.get("internal_10ms"))
+    manifold_scheme(problem, s, images, [path("optimum.json")], internal=opt.get("internal_10ms"), annotations=annotations)
     trajectory_map_figure(O.load(results, "map.json"), opt, images, [path("map.json"), path("optimum.json")])
     qs = O.load(previous, "optimum.json")
     here = O.load(results, "previous.json")["with_recoil"]
@@ -578,7 +825,7 @@ def trajectory_figures(problem, results, previous, images):
                                 os.path.join(previous, "orbits.json")])
     s = problem.settings(np.array(opt["refinement"]["x"]))
     fano_figure(SP.of(problem, s), images, [path("optimum.json")], "fig5_fano", second=SP.d1(problem, s, block=1))
-    trajectories_figure(O.load(results, "trajectories.json"), images, [path("trajectories.json")])
+    trajectories_figure(O.load(results, "trajectories.json"), images, [path("trajectories.json")], mark=mark)
 
 
 # the map ------------------------------------------------------------------------------------------------------------------------------------
@@ -730,7 +977,7 @@ def setup_figure(root):
     """the apparatus behind the simulation, from config.py: (a) the loading of the atoms from the molasses into the fiber by the moving
     lattice, with the Gaussian envelope w(z) of the lattice beams above the fiber tip; (b) the path of the 795 nm light"""
     import config
-    from matplotlib.patches import FancyArrowPatch, Rectangle, FancyBboxPatch, Circle
+    from matplotlib.patches import Rectangle, FancyBboxPatch, Circle
     from . import trap
     ld = trap.loading()
     style.setup()
@@ -747,7 +994,7 @@ def setup_figure(root):
     a_c, outer = 0.5 * config.FIBER_CORE_DIAMETER_UM * mm, 0.5 * config.FIBER_CLADDING_DIAMETER_UM * mm     # the measured fiber
     for x0 in (-outer, a_c):
         ax.add_patch(Rectangle((x0, -1.0), outer - a_c, 1.0, color=style.LIGHT, lw=0))
-    ax.add_patch(FancyArrowPatch((0.45, h - 1.0), (0.45, 1.0), arrowstyle="-|>", mutation_scale=8, color=style.INK, lw=0.8))
+    ax.add_patch(style.Arrow((0.45, h - 1.0), (0.45, 1.0), color=style.INK, lw=0.8))
     ax.text(0.25, h + R + 0.2, "molasses, %g µK,\nradius %g mm" % (config.MOLASSES_TEMPERATURE_UK, R), fontsize=style.TEXT_MIN_PT,
             va="bottom")
     ax.text(0.6, 3.0, "moving\nlattice", fontsize=style.TEXT_MIN_PT, va="center")
@@ -766,10 +1013,9 @@ def setup_figure(root):
         ax2.add_patch(FancyBboxPatch((x0, 2.4), wd, 1.2, boxstyle="round,pad=0.05", fc="white", ec=style.INK, lw=0.8))
         ax2.text(x0 + wd / 2, 3.0, label, fontsize=style.TEXT_MIN_PT, ha="center", va="center")
     for x0, x1 in ((1.55, 2.15), (3.55, 4.15), (5.95, 6.55), (7.95, 8.55)):
-        ax2.add_patch(FancyArrowPatch((x0, 3.3), (x1, 3.3), arrowstyle="-|>", mutation_scale=7, color=style.INK, lw=1.0))
+        ax2.add_patch(style.Arrow((x0, 3.3), (x1, 3.3), color=style.INK, lw=1.0))
     for x0, x1 in ((8.55, 7.95), (6.55, 5.95)):
-        ax2.add_patch(FancyArrowPatch((x0, 2.7), (x1, 2.7), arrowstyle="-|>", mutation_scale=7, color=style.INK, lw=1.0,
-                                      linestyle=style.DASHED))
+        ax2.add_patch(style.Arrow((x0, 2.7), (x1, 2.7), color=style.INK, lw=1.0, linestyle=style.DASHED))
     ax2.text(5.0, 4.4, "forward, +z, σ⁻: carrier = control,\nupper sideband = F = 1 repumper", fontsize=style.TEXT_MIN_PT, ha="center",
              va="bottom")
     ax2.text(5.0, 1.6, "backward, −z, σ⁺, shifted by f$_A$, power R:\ncarrier = F = 2 repumper, upper sideband = probe",
@@ -811,7 +1057,7 @@ def concept_figure(root):
     """the opening figure of the README of the repository: (a) the geometry, not to scale; (b) the Fano profile of the dark state and (c)
     <n> against time, at the default optimum of the latest chapter"""
     import importlib.util
-    from matplotlib.patches import FancyArrowPatch, Rectangle, Ellipse
+    from matplotlib.patches import Rectangle, Ellipse
     from . import optimize as O, spectrum as SP
     chapter = latest_chapter(root, on_axis=True)
     spec = importlib.util.spec_from_file_location("chapter_run", os.path.join(root, chapter, "run.py"))
@@ -830,10 +1076,9 @@ def concept_figure(root):
     for z in np.arange(0.6, 9.5, 0.55):                                      # the sites of the lattice, not to scale
         ax.add_patch(Ellipse((z, 0.0), 0.32, 1.6, color=style.COLOR["closed form"], alpha=0.35, lw=0))
     ax.plot([4.45], [0.0], marker="o", ms=5, color=style.INK, zorder=5)
-    ax.add_patch(FancyArrowPatch((0.6, 0.65), (9.4, 0.65), arrowstyle="-|>", mutation_scale=8, color=style.COLOR["control"], lw=1.2))
-    ax.add_patch(FancyArrowPatch((9.4, -0.65), (0.6, -0.65), arrowstyle="-|>", mutation_scale=8, color=style.COLOR["probe"], lw=1.2,
-                                 linestyle=style.DASHED))
-    ax.add_patch(FancyArrowPatch((6.8, 2.6), (9.4, 2.6), arrowstyle="-|>", mutation_scale=8, color=style.INK, lw=1.0))
+    ax.add_patch(style.Arrow((0.6, 0.65), (9.4, 0.65), color=style.COLOR["control"], lw=1.2))
+    ax.add_patch(style.Arrow((9.4, -0.65), (0.6, -0.65), color=style.COLOR["probe"], lw=1.2, linestyle=style.DASHED))
+    ax.add_patch(style.Arrow((6.8, 2.6), (9.4, 2.6), color=style.INK, lw=1.0))
     ax.text(6.6, 2.6, "B", fontsize=style.TEXT_MIN_PT + 1, ha="right", va="center")
     ax.text(0.4, 2.6, "hollow-core fiber", fontsize=style.TEXT_MIN_PT, va="center")
     ax.text(5.0, 0.95, "control, +z, σ⁻", fontsize=style.TEXT_MIN_PT, color=style.COLOR["control"], ha="center", va="bottom")
@@ -868,7 +1113,6 @@ def headline_figure(root):
     the optimum of each chapter (filled), and at the optimum of the previous chapter evaluated in the model of the chapter (open), with the
     factor gained by optimizing again; drawn from the optimum of every chapter into images/ of the repository"""
     import textwrap
-    from matplotlib.patches import FancyArrowPatch
     from . import optimize as O
     rows = []
     for chapter in sorted(d for d in os.listdir(root) if d[:2].isdigit() and os.path.isdir(os.path.join(root, d))):
@@ -897,8 +1141,7 @@ def headline_figure(root):
     ax.plot(x, n, color=light_blue, lw=1.0, zorder=2)
     for xi, a, b in zip(x, n, before):
         if np.isfinite(b) and b > 1.02 * a:
-            ax.add_patch(FancyArrowPatch((xi, b), (xi, a), arrowstyle="-|>", mutation_scale=6, color=PREVIOUS, lw=0.7, shrinkA=3,
-                                         shrinkB=3, zorder=3))
+            ax.add_patch(style.Arrow((xi, b), (xi, a), color=PREVIOUS, lw=0.7, shrinkA=3, shrinkB=3, zorder=3))
             g = b / a
             ax.text(xi + 0.12, np.sqrt(a * b), "×%s" % ("%.0f" % g if g >= 10 else "%.1f" % g if g >= 1.1 else "%.2f" % g),
                     fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="center", ha="left")
@@ -1015,6 +1258,8 @@ def tracking_figure(root):
     for i, a in enumerate(ax):
         a.set_xlim(ch[0] - 0.5, ch[-1] + 0.5)
         a.set_xticks(ch)
+        # every chapter has a tick, and the even ones a label, so that the labels of two-digit chapters do not run together
+        a.set_xticklabels([str(c) if c % 2 == 0 else "" for c in ch])
         if first_cloud is not None:
             a.axvspan(first_cloud - 0.5, ch[-1] + 0.5, color=style.LIGHT, alpha=0.18, lw=0, zorder=0)
         if i >= 4:
@@ -1030,16 +1275,17 @@ def tracking_figure(root):
 
 
 # the figures of a chapter on the D1 manifold ----------------------------------------------------------------------------------------------
-def manifold_figures(problem, results, images, previous=None, scheme=True):
+def manifold_figures(problem, results, images, previous=None, scheme=True, table_apart=False, annotations=None, zoom_marks=()):
     """the five figures of every chapter after chapter 1 (core.manifold): the scheme of the optimum, the map, the optimum against the
     previous chapter (previous is (label, path of its optimum.json)), the dynamics from the three starts, and the Fano profile. A chapter whose first figure is
-    its own passes scheme=False"""
+    its own passes scheme=False; a split page draws the scheme without its table (table_apart, manifold_scheme). annotations and zoom_marks
+    are those of the scheme (core.level_scheme, rule 21)"""
     from . import optimize as O, parameters as par
     path = lambda name: os.path.join(results, name)
     opt = O.load(results, "optimum.json")
     if scheme:
         manifold_scheme(problem, problem.settings(np.array(opt["refinement"]["x"])), images, [path("optimum.json")],
-                        internal=opt.get("internal_10ms"))
+                        internal=opt.get("internal_10ms"), table_apart=table_apart, annotations=annotations, zoom_marks=zoom_marks)
     map_figure(O.load(results, "map.json"), opt, images, [path("map.json"), path("optimum.json")], name="fig2_map")
     prev = None if previous is None else (previous[0], O.load(os.path.dirname(previous[1]), os.path.basename(previous[1])))
     here = None

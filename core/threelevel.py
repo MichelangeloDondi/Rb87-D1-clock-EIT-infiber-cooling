@@ -146,13 +146,14 @@ class Model:
     def __init__(self, motion=MO.HARMONIC):
         self.motion = motion
 
-    def build(self, s, N=N_BOUND, eta=ETA, nodes=EMISSION_NODES):
-        """the generator of the master equation at the settings s, with N axial levels"""
+    def build(self, s, N=N_BOUND, eta=ETA, nodes=EMISSION_NODES, probe_direction=-1):
+        """the generator of the master equation at the settings s, with N axial levels; the probe travels along -z, against the control,
+        unless probe_direction is +1"""
         I3, IN = np.eye(3), np.eye(N)
         P = lambda i, j: np.outer(I3[i], I3[j])
         H = (np.kron(P(0, 0), (s.Delta + s.delta) * IN) + np.kron(P(1, 1), s.Delta * IN)
              + np.kron(I3, np.diag(self.motion.energies(N)))).astype(complex)
-        probe = np.kron(P(2, 0), s.Omega_p / 2 * self.motion.recoil(N, -eta))
+        probe = np.kron(P(2, 0), s.Omega_p / 2 * self.motion.recoil(N, probe_direction * eta))
         control = np.kron(P(2, 1), s.Omega_c / 2 * self.motion.recoil(N, eta))
         H = H + probe + probe.conj().T + control + control.conj().T
         K = GAMMA * np.kron(P(2, 2), IN)

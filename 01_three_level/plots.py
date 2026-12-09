@@ -3,8 +3,11 @@
     python plots.py
 
 The level scheme, the map and the optimum figure are those of core/figures.py, and the benchmark figure is specific to this chapter. The
-tables and the numbers quoted on README.md and VALIDATION.md are rewritten by core/pages.py from page_content(), which checks.py compares
-with the pages.
+page is split (core.pages, split=True): README.md holds the result, the table of the optimum and every figure with a short caption, and the
+pages of details/ hold the rest (PAGES); core.pages.form_content adds the navigation, the result, the bar of the details pages and their
+contents. The chapter has no previous chapter, and its results come from core.optimize, not core.manifold, so that it composes the blocks
+of core.pages.chapter_content itself. The tables and the numbers quoted on the pages are rewritten by core/pages.py from page_content(),
+which checks.py compares with the pages.
 """
 import os
 import sys
@@ -16,11 +19,19 @@ sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import config                                                                                    # noqa: E402
 from core import style, figures, pages, parameters, threelevel as T, optimize, trap, dressed, constants, spectrum  # noqa: E402
+from core import level_scheme as LS                                # noqa: E402
 from run import MODEL, RESULTS                                                         # noqa: E402
 
 CHAPTER = 1
 IMAGES = os.path.join(HERE, "images")
+# what Fig. 1.1 marks as added to the closed forms of chapter 0 (core.level_scheme, rule 21): the axial motion of the atom, whose levels n
+# each clock state now carries
+ANNOTATIONS = (LS.Annotation("axial motion", sublevels=(("ground", 1, (-1,)), ("ground", 2, (1,)))),)
+CLAUSES = ["the axial levels n of each clock state"]
 ME, CF, RR = style.COLOR["master equation"], style.COLOR["closed form"], style.COLOR["reduced recoil"]
+# the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
+PAGES = {"README.md": ("summary", "fano"), "details/MODEL.md": ("parameters",), "details/BENCHMARK.md": (),
+         "details/OPTIMUM.md": ("optimum", "starts"), "details/FANO.md": ("fano_text",)}
 
 
 def source(name):
@@ -38,7 +49,7 @@ def page_content():
     pts = b["points"]
     weak = lambda limit: [p for p in pts if p["eta_scale"] == 0.1 and (p["kind"] == "detuning" or p["value"] <= limit)]
     real = sorted([p for p in pts if p["eta_scale"] == 1.0 and p["kind"] == "ratio"], key=lambda p: p["value"])
-    power = 0.5 * (_scan_value(o, "scan_power", -1.6) + _scan_value(o, "scan_power", 1.6)) / o["n_10ms"]
+    power = 0.5 * (_scan_value(o, "scan_power", -pages.POWER_STEP) + _scan_value(o, "scan_power", pages.POWER_STEP)) / o["n_10ms"]
     detuning = 0.5 * (_scan_value(o, "scan_delta", s["delta_kHz"] - 2.4) + _scan_value(o, "scan_delta", s["delta_kHz"] + 2.4)) / o["n_10ms"]
     readme = dict(
         nstart="%.3f" % o["nbar_start"], n10=pages.sci(o["n_10ms"]), nss=pages.sci(o["n_ss"]), P0=pages.ground(o["populations"][-1][0]),
@@ -48,7 +59,8 @@ def page_content():
         p0="%.4f" % z["settings"]["placement"], power_rise="%.0f" % power, delta_rise="%.0f" % (100 * (detuning - 1)),
         Delta0="%.1f" % z["settings"]["Delta_MHz"], ratio0="%.4f" % z["settings"]["ratio"], n10_0=pages.sci(z["n_10ms"]),
         W_closed=pages.sci(z["closed"]["W"], 1), nss_closed=pages.sci(z["closed"]["n_ss"], 1), nss0=pages.sci(z["n_ss"], 1),
-        probe_width="%.1f" % (100 * s["ratio"]),
+        probe_width="%.1f" % (100 * s["ratio"]), power_step="%g" % pages.POWER_STEP, T_radial="%g" % o["start"]["T_radial_uK"],
+        T_axial="%g" % o["start"]["T_axial_uK"],
         bench_nss=pages.up(100 * max(abs(p["n_ss"] / p["n_ss_closed"] - 1) for p in weak(0.017))),
         bench_W=pages.up(100 * max(abs(p["W"] / p["W_closed"] - 1) for p in weak(0.03))),
         excess_real="%.0f" % (100 * (real[0]["n_ss"] / real[0]["n_ss_closed"] - 1)), r_min="%.3f" % real[0]["value"])
@@ -70,8 +82,8 @@ def page_content():
                   gain_hotter="%.0f" % (_at_default("hotter") / optimize.load(RESULTS, optimize.filename("optimum", "hotter"))["n_10ms"]),
                   hot_trunc="%.0f" % (100 * (1 - hot["N=%d" % (N - 4)]["n_10ms"] / hot["N=%d" % N]["n_10ms"])),
                   r_tol="%.1f" % r_tol, sigma_r="%.1f" % sigma, N_kept="%d" % N, recoil="%.2f" % trap.recoil_kHz(config.TRAP_WAVELENGTH_NM))
-    vblocks, vvalues = pages.validation_content(o, v)
-    rows = ["| r | stationary ⟨n⟩ / (Γ/4Δ)² | W / W(Eq. 0.15) | second rate / W | third rate / W |", "|---|---|---|---|---|"]
+    vblocks, vvalues = pages.validation_content(o, v, split=True)
+    rows = ["| Ω_p/Ω_c | stationary ⟨n⟩ / (Γ/4Δ)² | W / W(Eq. 0.15) | second rate / W | third rate / W |", "|---|---|---|---|---|"]
     rows += ["| %.4f | %.4f | %.4f | %.3f | %.3f |" % (p["value"], p["n_ss"] / p["n_ss_closed"], p["W"] / p["W_closed"], p["rates"][1] / p["W"],
                                                      p["rates"][2] / p["W"])
              for p in sorted([p for p in pts if p["eta_scale"] == 0.1 and p["kind"] == "ratio"], key=lambda p: p["value"])]
@@ -93,17 +105,23 @@ def page_content():
         readme.update({"n10_" + st: pages.sci(q["n_10ms"]), "Delta_" + st: "%.1f" % q["settings"]["Delta_MHz"],
                        "ratio_" + st: "%.4f" % q["settings"]["ratio"], "nstart_" + st: "%.3f" % q["nbar_start"],
                        "at_default_" + st: pages.sci(_at_default(st))})
-    blocks = dict(parameters=parameters.table(CHAPTER), optimum=pages.optimum_table(o), starts=pages.starts_table(optima),
-                  fano=pages.fano_block(spectrum.threelevel(optimize.settings_of(o["refinement"]), MODEL.motion), CHAPTER, 6, "fig6_fano"))
+    blocks = dict(parameters=pages.par_table(CHAPTER, split=True), optimum=pages.optimum_table(o, split=True), starts=pages.starts_table(optima),
+                  summary=pages.summary_table(o, None, None, CHAPTER, extra=("tones",)))
+    blocks.update(pages.fano_block(spectrum.threelevel(optimize.settings_of(o["refinement"]), MODEL.motion), CHAPTER, 6, "fig6_fano", split=True))
     appendix = dict(power="%g" % (1e3 * config.TRAP_POWER_W), a_c="%.2f" % trap.core_radius_um(), w="%g" % config.MODE_RADIUS_UM,
                     alpha="%.1f" % constants.ALPHA_5S_1064, U="%.2f" % trap.depth_MHz(), U_uK="%.1f" % trap.depth_uK(),
                     omega_z="%.2f" % trap.axial_frequency_kHz(), N="%d" % N, eta="%.3f" % trap.lamb_dicke(), omega_R="%.3f" % trap.recoil_kHz(),
                     dimension="%d" % (3 * N) ** 2, N_stationary="%d" % T.N_STATIONARY)
-    return {"README.md": (blocks, readme), "VALIDATION.md": (vblocks, vvalues), "APPENDIX.md": ({}, appendix)}
+    readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig1_scheme", CLAUSES)
+    content = {page: ({name: blocks[name] for name in names}, readme) for page, names in PAGES.items()}
+    content["details/VALIDATION.md"] = (vblocks, vvalues)
+    content["details/APPENDIX.md"] = ({}, appendix)
+    content = pages.form_content(HERE, content, MODEL, RESULTS, None, CHAPTER)       # navigation, result, details bar, contents
+    return pages.restrict(HERE, content)
 
 
 def _at_default(start):
-    """<n> after 10 ms from the given start at the settings of the default optimum"""
+    """<n> after 10 ms from the given initial temperature at the settings of the default optimum"""
     return optimize.load(RESULTS, "transfer.json")[start]
 
 
@@ -137,7 +155,7 @@ def benchmark(b):
 
 if __name__ == "__main__":
     opt = optimize.load(RESULTS, "optimum.json")
-    figures.scheme(MODEL, optimize.settings_of(opt["refinement"]), IMAGES, [source("optimum.json")])
+    figures.scheme(MODEL, optimize.settings_of(opt["refinement"]), IMAGES, [source("optimum.json")], annotations=ANNOTATIONS)
     benchmark(optimize.load(RESULTS, "benchmark.json"))
     figures.map_figure(optimize.load(RESULTS, "map.json"), opt, IMAGES, [source("map.json"), source("optimum.json")])
     figures.optimum_figure(opt, IMAGES, [source("optimum.json")], closed_form=True)

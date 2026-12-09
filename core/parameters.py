@@ -56,6 +56,8 @@ PARAMETERS = [
               "%d levels kept; a recoil above them is loss" % motion.LATTICE.bound, 2, 8),
     Parameter("axial motion, lattice site, truncated", "the lowest {levels} bound states of the site where the atom is, or all of them where "
               "the site holds fewer", "a recoil above them is loss", 9),
+    Parameter("magnetic field", "none", "no Zeeman shifts; the polarizations are labeled about the fiber axis z. The field enters in chapter 5",
+              1, 4),
     Parameter("cooling transition", "D1 line, %s nm, Γ/2π = %s MHz" % (_fmt(k.D1["wavelength_nm"], 2), _fmt(k.D1["gamma_MHz"], 2)),
               "the Λ system \\|1,−1⟩, \\|2,+1⟩, \\|2′,0⟩", 1),
     Parameter("control and probe", "control σ⁻ along +z on \\|2,+1⟩ → \\|2′,0⟩; probe σ⁺ along −z on \\|1,−1⟩ → \\|2′,0⟩",
@@ -85,11 +87,11 @@ PARAMETERS = [
     Parameter("paths through F′ = 1", "eliminated: the scattering of each ground sublevel through F′ = 1 added separately",
               "no interference between the paths through F′ = 1 and F′ = 2", 3, 6),
     Parameter("paths through F′ = 1, coherent", "each Λ system also through \\|1′,0⟩ or \\|1′,+1⟩",
-              "each block holds both excited sublevels, and the two paths interfere", 7),
+              "the master equation keeps both excited sublevels of each Λ system, and the two paths interfere", 7),
     Parameter("optical setup", "one laser; a fiber electro-optic modulator, up to %g GHz; an acousto-optic modulator passed twice by the "
               "backward beam; a quarter-wave plate before the retro-reflecting mirror" % EOM_MAX_GHZ,
               "the frequencies, powers and polarizations of the four tones", 4),
-    Parameter("settings of the setup", "modulation frequency f_EOM and index β, acousto-optic shift f_A of either sign, back-reflection "
+    Parameter("settings of the setup", "modulation frequency f_EOM and index β, acousto-optic frequency shift f_A of either sign, back-reflection "
               "R ≤ %.1f" % R_MAX, "optimized with the detuning and the forward power", 4),
     Parameter("magnetic field", "%s G along the fiber axis, at which the clock frequency in the lattice is stationary in the field"
               % _fmt(CLOCK_FIELD_G, 3), "the Zeeman shifts, diagonalized with the hyperfine and Stark terms", 5, 5),

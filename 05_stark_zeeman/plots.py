@@ -2,8 +2,11 @@
 
     python plots.py
 
-The four figures are those of every chapter on the D1 manifold (core.figures.manifold_figures), and the tables and numbers they share come
-from core.pages.manifold_content; the pages are rewritten from page_content(), which checks.py compares with the pages.
+The five figures are those of every chapter after chapter 1 (core.figures.manifold_figures), the scheme without its table, and the tables
+and numbers they share come from core.pages.manifold_content. The page is split (core.pages, split=True): README.md holds the result, the
+table of the two optima, with the field of each, and every figure with a short caption, and the pages of details/ hold the rest (PAGES), the
+table of the transitions of the level scheme among them; core.pages.form_content adds the navigation, the result, the bar of the details
+pages and their contents. The pages are rewritten from page_content(), which checks.py compares with the pages.
 """
 import os
 import sys
@@ -12,17 +15,26 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
-from core import figures, pages, optimize as O, d1                     # noqa: E402
+from core import figures, pages, optimize as O, d1, structure, constants as k  # noqa: E402
 from run import PROBLEM, RESULTS, PREVIOUS                         # noqa: E402
 
 CHAPTER = 5
 IMAGES = os.path.join(HERE, "images")
+# what Fig. 5.1 marks as added to the model of chapter 4, in the panels of its zoom column (core.level_scheme, rule 21): the Stark shift of
+# the lattice light, from the light-free to the shifted sublevels, and the Zeeman splitting at the clock field
+ZOOM_MARKS = (("excited", 1, "stark", "Stark shift"), ("excited", 1, "zeeman", "Zeeman splitting"))   # in the panel of F' = 1, which has room
+CLAUSES = ["the Stark shift of F′ = 1 in panel (c)", "the Zeeman splitting of its sublevels"]
+# the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
+PAGES = {"README.md": ("summary", "fano"), "details/MODEL.md": ("parameters", "processes"), "details/OPTIMUM.md": ("optimum", "starts"),
+         "details/FANO.md": ("fano_text",)}
 
 
 def page_content():
-    blocks, readme, vblocks, vvalues = pages.manifold_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER)
+    blocks, readme, vblocks, vvalues = pages.manifold_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER, split=True)
     o = O.load(RESULTS, "optimum.json")
     s = o["settings"]
+    # the table of the two optima, with the field of each: none in chapter 4, held at the clock field here
+    blocks["summary"] = pages.summary_table(o, O.load(PREVIOUS, "optimum.json"), pages.previous_value(RESULTS, o), CHAPTER, extra=("field",))
     S = PROBLEM.model.S
     Eg = lambda g: S.Eg[S.g[g]]
     second = (Eg((2, 2)) - Eg((1, 0))) - (Eg((2, 1)) - Eg((1, -1)))      # the two-photon detuning of the second Lambda system
@@ -34,10 +46,25 @@ def page_content():
     t4, pr4, c4 = p4.settings(np.array(O.load(PREVIOUS, "optimum.json")["refinement"]["x"])).tones(p4.model)
     readme.update(rate4=pages.sci(sum(d1.clock_rates(p4.model, t4, pr4, c4)[d1.G1].values()), 1),
                   self_change=pages.factor(np.exp(pages.first_start(o)[1]) / O.load(PREVIOUS, "optimum.json")["n_10ms"]))
-    return pages.restrict(HERE, {"README.md": (blocks, readme), "VALIDATION.md": (vblocks, vvalues)})
+    # the grid of the map and the times of the axial populations of Fig. 5.4b
+    m = O.load(RESULTS, "map.json")
+    times = ["%g" % (1e-3 * t) for t in o["dynamics_times_us"]]
+    readme.update(map_grid="%d × %d" % (len(m["detunings"]), len(m["ratios"])), dynamics_times=", ".join(times[:-1]) + " and " + times[-1])
+    U, ratio = PROBLEM.model.S.U_MHz, -k.ALPHA_5P12_1064 / k.ALPHA_5S_1064
+    hfs = structure.hyperfine_polarizability(2) - structure.hyperfine_polarizability(1)
+    appendix = dict(U_ground=pages.signed(-U, 2), U_excited=pages.signed(ratio * U, 2), U_D1="%.2f" % ((1 + ratio) * U),
+                    U_hfs=pages.signed(-1e3 * U * hfs, 2), U_err="%.2f" % (0.01 * ratio * U), circ="%.3f" % structure.circular_field_G(U),
+                    circ_pc="%.1f" % (10 * structure.circular_field_G(U)))
+    readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig1_scheme", CLAUSES)
+    content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}
+    content["details/VALIDATION.md"] = (vblocks, vvalues)
+    content["details/APPENDIX.md"] = ({}, appendix)
+    content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER)        # navigation, result, details bar, contents
+    return pages.restrict(HERE, content)
 
 
 if __name__ == "__main__":
-    figures.manifold_figures(PROBLEM, RESULTS, IMAGES, previous=("optimum of chapter 4", os.path.join(PREVIOUS, "optimum.json")))
+    figures.manifold_figures(PROBLEM, RESULTS, IMAGES, previous=("optimum of chapter 4", os.path.join(PREVIOUS, "optimum.json")),
+                             table_apart=True, zoom_marks=ZOOM_MARKS)
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

@@ -182,11 +182,20 @@ def manifold(directory, problem, content):
     if os.path.exists(os.path.join(results, "previous.json")):
         q = optimize.load(results, "previous.json")
         first = pages.first_start(o)
-        report("the curve at the optimum of the previous chapter starts where the search began and ends at its value after 10 ms",
-               # 1e-3 on the first value: a search resumed with a later version of the code keeps the value of its first point as first
-               # computed, while previous.json evaluates that point with the present code
-               np.allclose(q["x"], first[0]) and rel(q["n_10ms"], np.exp(first[1])) < 1e-3 and rel(q["n_t"][-1], q["n_10ms"]) < 1e-4,
-               "%.4e, %.4e and %.4e" % (np.exp(first[1]), q["n_10ms"], q["n_t"][-1]))
+        if "x0" in o and not np.allclose(q["x"], first[0]):
+            # a search begun at a stored start x0 (run.py refine), not at the optimum of the previous chapter: the curve of that optimum
+            # is checked for its end, and the search for its start
+            report("the curve at the optimum of the previous chapter ends at its value after 10 ms, and the search began at the stored "
+                   "start x0, not at that optimum", np.allclose(o["x0"], first[0]) and rel(q["n_t"][-1], q["n_10ms"]) < 1e-4,
+                   "%.4e and %.4e; the search from x0 at %.4e" % (q["n_10ms"], q["n_t"][-1], np.exp(first[1])))
+        else:
+            report("the curve at the optimum of the previous chapter starts where the search began and ends at its value after 10 ms",
+                   # 1e-3 on the first value: a search resumed with a later version of the code keeps the value of its first point as first
+                   # computed, while previous.json evaluates that point with the present code; with the previous laboratory tones held
+                   # (core.manifold.run_previous) the first point of the search is the coordinates, not those tones, and is not compared
+                   np.allclose(q["x"], first[0]) and ("held_tones" in q or rel(q["n_10ms"], np.exp(first[1])) < 1e-3) and
+                   rel(q["n_t"][-1], q["n_10ms"]) < 1e-4,
+                   "%.4e, %.4e and %.4e" % (np.exp(first[1]), q["n_10ms"], q["n_t"][-1]))
     pages_and_figures(directory, content)
     from . import spectrum
     f = spectrum.of(problem, problem.settings(np.array(o["refinement"]["x"])))
@@ -238,8 +247,8 @@ def trajectories(directory, problem, content):
     tr = optimize.load(results, "trajectories.json")
     k = TR.at_10ms(np.array(tr["times_us"]))
     bal, sem = tr["balance_10ms_uK"], tr["balance_10ms_sem_uK"]
-    report("over every trajectory, each up to its loss, the radial energy gained in 10 ms less the recoil energies of its photons is zero "
-           "within three standard errors", abs(bal) < 3 * sem, "%+.3f +- %.3f uK, against a recoil sum of %.3f uK" % (bal, sem,
+    report("over every trajectory, each up to its loss, the radial energy gained in 10 ms less the recoil energies of its photons and the "
+           "work of the axial term of the force is zero within three standard errors", abs(bal) < 3 * sem, "%+.3f +- %.3f uK, against a recoil sum of %.3f uK" % (bal, sem,
                                                                                                                      tr["recoil_sum_uK"][k]))
     v = optimize.load(results, optimize.filename("validation", "default"))
     for key, what, _ in TR.VALIDATION:
@@ -262,8 +271,8 @@ def trajectories(directory, problem, content):
     for key, what in (("without_recoil", "without"), ("with_recoil", "with")):
         q = prev[key]
         excess = previous["n_10ms"] - q["n_10ms"]
-        report("the quasi-static description of the previous chapter overestimates <n> after 10 ms of the trajectories %s the radial recoil by "
-               "more than two percent and three standard errors, as the pages state" % what,
+        report("the description of the previous chapter gives <n> after 10 ms above that of the trajectories %s the radial recoil by more "
+               "than two percent and three standard errors, as the pages state" % what,
                excess > max(0.02 * q["n_10ms"], 3 * q["sem_10ms"]),
                "%.1f percent, %.1f standard errors" % (100 * excess / q["n_10ms"], excess / q["sem_10ms"]))
     pages_and_figures(directory, content)
