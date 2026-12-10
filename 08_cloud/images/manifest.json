@@ -1,37 +1,37 @@
 {
  "fig1_scheme": {
-  "../results/optimum.json": "bc2d80f3de1c6254dd926d150fef3ba75532faedb5a8d0591ae325bc44ecd700"
+  "../results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9"
  },
  "fig2_map": {
   "../results/map.json": "0b2e2a7906263cca23ce8b1dbffe948dca1996d8013f85abdf9b1ae307f0998b",
-  "../results/optimum.json": "bc2d80f3de1c6254dd926d150fef3ba75532faedb5a8d0591ae325bc44ecd700"
+  "../results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9"
  },
  "fig3_optimum": {
   "../../07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
-  "../results/optimum.json": "bc2d80f3de1c6254dd926d150fef3ba75532faedb5a8d0591ae325bc44ecd700",
+  "../results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9",
   "../results/previous.json": "c9b3dc7c2d97f960e973ef2bf63027ac83291bccad14bb0e9e430a9d4126a010"
  },
  "fig4_dynamics": {
-  "../results/optimum.json": "bc2d80f3de1c6254dd926d150fef3ba75532faedb5a8d0591ae325bc44ecd700"
+  "../results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9"
  },
  "fig5_fano": {
-  "../results/optimum.json": "bc2d80f3de1c6254dd926d150fef3ba75532faedb5a8d0591ae325bc44ecd700"
+  "../results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9"
  },
  "fig6_sites": {
   "../results/sites.json": "efcc6c4b49a78470c5fdc695192ebf56bef8a4cc9b564b3b413c0da9455dc2e3"
  },
  "fig7_shifts": {
-  "../results/optimum.json": "bc2d80f3de1c6254dd926d150fef3ba75532faedb5a8d0591ae325bc44ecd700"
+  "../results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9"
  },
  "fig8_start_states": {
   "../results/start_states.json": "b10cf132bb917d0af33a737c2a426539c0858a946483144de83dfce0dfa58ebd"
  },
  "figV1_truncation": {
-  "../results/optimum.json": "bc2d80f3de1c6254dd926d150fef3ba75532faedb5a8d0591ae325bc44ecd700",
+  "../results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9",
   "../results/validation.json": "39c524558a00a64e35d9dc156647e788637e4ea5b8d4c6fa58877a806db48c9f"
  },
  "figV2_routes": {
-  "../results/optimum.json": "bc2d80f3de1c6254dd926d150fef3ba75532faedb5a8d0591ae325bc44ecd700",
+  "../results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9",
   "../results/quadrature.json": "c72b1cb972f1b302d8084f73b7e562f3c5571c641dd7f13926771a02968a2c01",
   "../results/validation.json": "39c524558a00a64e35d9dc156647e788637e4ea5b8d4c6fa58877a806db48c9f"
  }
