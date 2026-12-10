@@ -1,0 +1,17 @@
+# 22. Probe and control separated by a fiber Bragg grating
+
+[← All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [Planned chapters](README.md)
+
+**The question.** One laser, one electro-optic modulator and a retro-reflection through an acousto-optic modulator make all four tones, tied together through f_EOM, f_A and the back-reflection R ≤ 0.5. A fiber Bragg grating that separates the probe from the control would free their powers and frequencies. How much of the cost of the tied tones would it recover for the cloud?
+
+**The physics.** With the tones of [chapter 4, Appendix B](../04_eom_aom/details/APPENDIX.md#b-acousto-optic-modulator-and-back-reflection) and the line strengths 1/12 and 1/4 of the probe and control legs ([chapter 0, Sect. 0.17](../00_theory/details/SUBLEVELS.md#017-light-along-the-fiber-and-its-selection-rules)), the probe ratio is fixed by the index and the back-reflection,
+
+```math
+\frac{\Omega_p}{\Omega_c} \simeq \left(\frac{R}{3}\right)^{1/2}\frac{J_1(\beta)}{J_0(\beta)}, \qquad (P1)
+```
+
+and each repumper is a copy of the probe or of the control, displaced by f_EOM or f_A. In [chapter 4](../04_eom_aom/README.md), which introduced these ties, ⟨n⟩ after 10 ms rose to 20 times that of chapter 3, whose four tones were free, and from chapter 4 on every optimum sits at the bound R = 0.5, so that the bound, and not the cooling, sets the back-reflection ([The optimum through the chapters](../docs/CHAPTERS.md#the-settings)). A grating that reflects the carrier of the modulated beam and transmits its sideband sends the control into one end of the fiber and the probe into the other, each with its own power, without the back-reflection and the acousto-optic frequency shift ([Design choices](../DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift)). The repumpers must then be made separately, by further acousto-optic modulators or a second radio-frequency tone on the electro-optic modulator. Control light that leaks into the backward beam travels with the probe, and a co-propagating pair scatters without cooling ([Sect. 0.8](../00_theory/details/MOTION.md#08-the-coupling-of-the-dark-state-to-the-motion)).
+
+**The plan.** The base is the model completed in Part IV. The control and the probe have independent powers, and each repumper is a tone of free frequency and power. The settings, Δ, Ω_c, Ω_p, the two-photon detuning, the field and the frequency and power of each repumper, are searched from the optimum of the base. The search reports ⟨n⟩ after 10 ms, 1 − P₀, the fraction in the clock pair, the fraction of atoms lost, and the tolerance to a leak of each tone into the other beam. With the tones that the modulators give at the optimum of the base, Eq. (P1), the code must reproduce the base.
+
+**What it will tell the experiment.** Whether the grating, the further modulators and the launch of the probe into the far end of the fiber are worth their cost. The grating must be held in temperature so that its reflection band stays on the carrier. The test is the extinction of each tone in the wrong beam, on a scanning Fabry–Pérot cavity, and ⟨n⟩ against the probe power at a fixed control.

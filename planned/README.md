@@ -1,0 +1,36 @@
+# Planned chapters
+
+[← All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md)
+
+Chapters 0 to 10 refine the model of one apparatus from a three-level atom to quantum trajectories of a thermal cloud, and [chapter 10](../10_trajectories/README.md) is the reference design. The planned chapters continue in three parts. Part IV completes the model: each of its chapters adds to chapter 10 one effect that the model still omits and optimizes the settings again, and chapter 10 with every effect of Part IV that changes its result is the model completed, the base of the two parts that follow. Part V changes one element of the light or of the trap at a time, against a stated base in Part IV, because in the cloud ⟨n⟩ after 10 ms is several times its value for one atom on the fiber axis, the cost of light and a lattice that vary across the core. Part VI optimizes other cooling schemes in the same apparatus, each with its own settings, studies the step after the cooling, and compares the results with other methods. Each page states the question, the physics behind it, the plan of the computation with its checks, and what the result will tell the experiment. Its numbers are those of the chapters already done, and none of its outcomes is computed yet.
+
+**Part IV. The model completed** (each from chapter 10, the reference design)
+
+- [11. Anti-trapped excited state](11_anti_trapped_excited_state.md)
+- [12. Interference of the decay channels](12_decay_interference.md)
+- [13. Optical pumping with the cooling](13_optical_pumping.md)
+- [14. The other sidebands of the modulator](14_modulator_sidebands.md)
+- [15. Photon scattering from the lattice](15_lattice_scattering.md)
+
+**Part V. Engineering the light and the trap** (each one change of the apparatus against a stated base in Part IV)
+
+- [16. The measured guided mode](16_measured_mode.md)
+- [17. Flat profile of one cooling beam](17_flat_one_beam.md)
+- [18. Flat profiles of both cooling beams](18_flat_both_beams.md)
+- [19. Flat lattice](19_flat_lattice.md)
+- [20. Two tones on the acousto-optic modulator](20_two_aom_tones.md)
+- [21. Elliptical polarization](21_elliptical_polarization.md)
+- [22. Probe and control separated by a fiber Bragg grating](22_bragg_grating.md)
+- [23. Fiber with a 10 µm mode](23_fiber_10um.md)
+- [24. Lattice of 1 W per beam](24_lattice_1w.md)
+- [25. Lattice in the LP02 mode](25_lattice_lp02.md)
+- [26. Shorter lattice wavelength](26_shorter_lattice_wavelength.md)
+
+**Part VI. Other cooling schemes, and the step after the cooling** (each optimized with its own settings, from Part IV)
+
+- [27. Transverse stretched Λ system](27_transverse_stretched.md)
+- [28. Stretched states and swapped roles](28_stretched_swapped.md)
+- [29. Raman and degenerate Raman sideband cooling](29_raman_sideband.md)
+- [30. The D2 line, ⁸⁵Rb and Cs](30_d2_rb85_cs.md)
+- [31. Delta-kick cooling](31_delta_kick.md)
+- [32. Comparison with free space and with other fiber experiments](32_comparisons.md)

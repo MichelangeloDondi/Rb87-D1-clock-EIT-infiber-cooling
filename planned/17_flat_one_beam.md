@@ -1,0 +1,17 @@
+# 17. Flat profile of one cooling beam
+
+[← All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [Planned chapters](README.md)
+
+**The question.** In the cloud ⟨n⟩ after 10 ms is several times that of one atom on the axis, because the light varies across the core. With one 795 nm beam flat across the core, does the cooling condition hold over more radii? And should it be the forward beam, with the control and the F = 1 repumper, or the backward one, with the probe and the F = 2 repumper?
+
+**The physics.** In the LP01 mode the light shift of the narrow resonance falls off the axis faster than the red sideband, so that the cooling condition δ₊ = ω_z holds on one circle at most ([chapter 8](../08_cloud/details/MODEL.md#the-dressed-states-across-the-core)). With p_c(r) the profile of the control, p(r) that of the lattice and ω_S the Stark shift of the D1 line on the axis, Eq. (2) of chapter 8 gives
+
+```math
+\frac{\delta_+(r)}{\omega_z(r)} \simeq \frac{\Omega_c^2}{4\omega_z}\frac{p_c(r)}{p(r)^{1/2}\left\{\Delta + \omega_S\left[1 - p(r)\right]\right\}}. \qquad (P1)
+```
+
+For p_c = p the ratio falls monotonically with r. With the forward beam flat, p_c = 1, it falls near the axis only if ω_S exceeds Δ/2, and it rises toward the wall, where p(r) vanishes, so that the narrow resonance ends above the red sideband there, the opposite of chapter 8. Ω_p/Ω_c then falls off the axis as p(r)^{1/2}, and the dark state of [Eq. (0.6)](../00_theory/details/DRESSED_STATES.md#04-dark-and-bright-states-and-the-interference-of-two-paths) changes along the orbit of a moving atom. With the backward beam flat the light shift falls as in chapter 8, while Ω_p/Ω_c grows as p(r)^{−1/2}, which raises the cooling rate toward the wall and saturates the narrow resonance sooner, [Eq. (0.29)](../00_theory/details/RATES.md#011-cooling-condition-and-cooling-limit). Which effect wins is not computed yet.
+
+**The plan.** The base is the model completed in Part IV, every beam in the LP01 mode. In two cases the forward or the backward beam takes the flat profile photographed at 1064 nm ([The measured guided mode](16_measured_mode.md)). Each case is searched from the optimum of the base and reports ⟨n⟩ after 10 ms, 1 − P₀, the fraction of atoms lost and the offset ε(r) of the narrow resonance against the band ±γ₊(r)/2 of [Fig. 8.6](../08_cloud/details/SITES.md). For an atom on the axis, with the flat beam normalized to the intensity of the base there, the code must reproduce the base, and for atoms at rest the trajectories are compared with the master equation of the frozen cloud.
+
+**What it will tell the experiment.** Which of the two launches is worth shaping, if either. The test is ⟨n⟩ from the sideband asymmetry against the launch of one 795 nm beam, with its profile photographed at the fiber output. The cost is a shaped launch held stable, since a flat top made of several guided modes changes along the fiber.
