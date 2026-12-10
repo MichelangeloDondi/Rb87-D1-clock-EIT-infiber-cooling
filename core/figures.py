@@ -1168,55 +1168,43 @@ def setup_figure(root):
     guided[..., :3] = red
     guided[..., 3] = (column_core / top)[None, :]
     ax.imshow(guided, extent=(-a_c, a_c, -1.0, 0.0), origin="lower", interpolation="bilinear", aspect="auto", zorder=1)
-    ax.add_patch(style.Arrow((0.55, h - 0.5 * D - 0.2), (0.55, 1.0), color=style.INK, lw=0.8))
+    ax.add_patch(style.Arrow((0.55, h - 0.5 * D - 0.2), (0.55, 3.0), color=style.INK, lw=0.8))
     ax.text(-2.9, h - 0.5 * D - 0.55, "molasses,\nabout %g µK" % config.MOLASSES_TEMPERATURE_UK, fontsize=style.TEXT_MIN_PT, va="top")
     ax.text(0.3, h + 0.5 * D + 0.35, "lattice depth\nabout %s µK\nthere" % ("%.0f" % float("%.1g" % ld["depth_uK"])), fontsize=style.TEXT_MIN_PT,
             va="bottom")
-    ax.text(0.7, 3.0, "moving\nlattice", fontsize=style.TEXT_MIN_PT, va="center")
+    ax.text(0.7, 3.9, "moving\nlattice", fontsize=style.TEXT_MIN_PT, va="center")
     ax.text(0.35, -0.5, "fiber, lattice depth\nabout %s µK" % ("%.0f" % float("%.1g" % U0)), fontsize=style.TEXT_MIN_PT, va="center")
     ax.set(xlim=(-3.0, 3.0), ylim=(-1.0, 10.8), xlabel="distance from the axis (mm)", ylabel="height above the fiber tip (mm)")
     ax.set_aspect("equal")
     style.panel(ax, "b", y=1.01)
-    # the zoom on the lattice near the fiber tip, which the scale of the panel cannot resolve: a three-dimensional view, at the true
-    # proportions, of the sites at z0, each a pancake of the 1/e^2 radius w(z0) of the beams, 532 nm from the next, the lattice light in
-    # red with its depth U0 (w0 / w)^2 exp(-2 r^2 / w^2) cos^2(k_t z) as opacity, and the trapped gas as dots
-    from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
-    z0, nsites = 0.5, 8
+    # the zoom on the lattice near the fiber tip, which the scale of the panel cannot resolve: the depth in a plane through the axis at
+    # z0, U0 (w0 / w)^2 exp(-2 x^2 / w^2) cos^2(k_t z) normalized, as the opacity of the red, with x and z drawn at the same scale, as
+    # the panel itself, so that the sheets of the lattice, 532 nm apart, keep their true proportions to the 1/e^2 radius w(z0) of the beams
+    z0, xr = 0.5, 30.0                                                                # mm, and the half width of the zoom in um
     wz = config.MODE_RADIUS_UM * np.sqrt(1 + (z0 / ld["zR_mm"]) ** 2)                 # um
     d_um = config.TRAP_WAVELENGTH_NM / 2 * 1e-3                                       # the period, um
-    fig.canvas.draw()
-    to_fig = (ax.transData + fig.transFigure.inverted()).transform
-    (fx0, fy0), (fx1, fy1) = to_fig([(-3.0, 0.3), (-0.2, 3.1)])
-    zax = fig.add_axes([fx0, fy0, fx1 - fx0, fy1 - fy0], projection="3d")
+    zx0, zy0, zw, zh = -2.9, 1.2, 5.8, 0.75                                          # the zoom in the coordinates of the panel
+    zr = 2 * xr * zh / zw                                                             # its height in um, at the scale of its width
+    zax = ax.inset_axes([zx0, zy0, zw, zh], transform=ax.transData)
     zax.set_gid("decoration")
-    zax.set_axis_off()
-    zax.patch.set_alpha(0.0)                                                         # the panel shows through around the sites
-    zax.set_zorder(0.5)
-    R3 = 1.25 * wz
-    rr, th = np.meshgrid(np.linspace(0.0, R3, 25), np.linspace(0.0, 2 * np.pi, 49))
-    face = np.zeros(rr.shape + (4,))
-    face[..., :3] = red
-    face[..., 3] = 0.12 * np.exp(-2 * rr ** 2 / wz ** 2)
-    rng = np.random.default_rng(5)
-    for k in range(nsites):
-        zk = k * d_um
-        zax.plot_surface(rr * np.cos(th), rr * np.sin(th), np.full(rr.shape, zk), facecolors=face, shade=False, linewidth=0,
-                         antialiased=False)
-        zax.plot(wz * np.cos(th[:, 0]), wz * np.sin(th[:, 0]), np.full(th.shape[0], zk), color=style.COLOR["lattice light"], lw=0.4)
-        r_at = np.abs(rng.normal(0.0, 0.3 * wz, 8))
-        a_at = rng.uniform(0.0, 2 * np.pi, 8)
-        zax.scatter(r_at * np.cos(a_at), r_at * np.sin(a_at), np.full(8, zk), s=3.0, color=style.COLOR["reduced recoil"], lw=0,
-                    depthshade=False)
-    zax.set_xlim(-R3, R3)
-    zax.set_ylim(-R3, R3)
-    zax.set_zlim(0, (nsites - 1) * d_um)
-    zax.set_box_aspect((2 * R3, 2 * R3, (nsites - 1) * d_um), zoom=1.45)                # the true proportions
-    zax.view_init(elev=8, azim=-60)
-    ax.text(-1.55, 2.3, "the sites at z₀ = %g mm,\nto scale: %g nm apart,\n1/e² radius %.0f µm" % (z0, 1e3 * d_um, wz),
-            fontsize=style.TEXT_MIN_PT, ha="center", va="bottom")
+    ZX, ZZ = np.meshgrid(np.linspace(-xr, xr, 481), np.linspace(0.0, zr, 801))
+    sheet = np.zeros(ZX.shape + (4,), np.float32)
+    sheet[..., :3] = red
+    sheet[..., 3] = np.exp(-2 * ZX ** 2 / wz ** 2) * np.cos(np.pi * (ZZ - 0.5 * zr) / d_um) ** 2
+    zax.imshow(sheet, extent=(-xr, xr, 0.0, zr), origin="lower", interpolation="bilinear", aspect="auto")
+    zax.set(xlim=(-xr, xr), ylim=(0.0, zr), xticks=[], yticks=[])
+    zax.patch.set(facecolor="white", alpha=1.0)                                      # the zoom hides the panel behind it
+    for spine in zax.spines.values():
+        spine.set(visible=True, color=style.FRAME, lw=0.6)
     ax.add_patch(Circle((0.0, z0), 0.09, fill=False, ec=style.INK, lw=0.6, zorder=3))           # where the zoom looks
-    ax.plot([-0.08, -0.4], [z0 + 0.05, 1.6], color=style.INK, lw=0.4, zorder=3)
-    cax = ax.inset_axes([2.1, 0.4, 0.17, 2.2], transform=ax.transData)                        # the scale of the opacity
+    for s in (-1, 1):
+        ax.plot([0.07 * s, (zx0 + 0.5 * zw) + 0.5 * zw * s], [z0 + 0.06, zy0], color=style.INK, lw=0.4, zorder=3)
+    bar = 10.0 * zw / (2 * xr)                                                        # a scale bar of 10 um
+    ax.plot([zx0 + 0.05, zx0 + 0.05 + bar], [zy0 + zh + 0.17, zy0 + zh + 0.17], color=style.INK, lw=1.0, solid_capstyle="butt")
+    ax.text(zx0 + 0.15 + bar, zy0 + zh + 0.17, "10 µm", fontsize=style.TEXT_MIN_PT, va="center")
+    ax.text(zx0 + 0.05, zy0 + zh + 0.4, "0.5 mm above\nthe tip, to scale", fontsize=style.TEXT_MIN_PT, va="bottom")
+    ax.text(0.3, zy0 + zh + 0.1, "period %g nm,\n1/e² radius %.0f µm" % (1e3 * d_um, wz), fontsize=style.TEXT_MIN_PT, va="bottom")
+    cax = ax.inset_axes([2.1, 3.1, 0.17, 2.0], transform=ax.transData)                        # the scale of the opacity
     cax.set_label("<colorbar>")
     scale = np.zeros((256, 1, 4))
     scale[..., :3] = red
