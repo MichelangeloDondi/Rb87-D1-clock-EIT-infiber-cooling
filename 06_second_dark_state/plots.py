@@ -32,7 +32,7 @@ IMAGES = os.path.join(HERE, "images")
 ANNOTATIONS = (LS.Annotation("second dark resonance", sublevels=(("ground", 1, (0,)), ("excited", 2, (1,)), ("ground", 2, (2,)))),)
 CLAUSES = ["the second Λ system, |1,0⟩–|2′,+1⟩–|2,+2⟩, now coherent, and its dark resonance"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano", "interference", "field", "processes", "starts", "highfield"),
+PAGES = {"README.md": ("far", "far_note", "summary", "fano", "interference", "field", "processes", "starts", "highfield"),
          "details/MODEL.md": ("parameters", "processes_text"), "details/OPTIMUM.md": ("optimum", "starts_text"),
          "details/FANO.md": ("fano_text", "interference_text"), "details/FIELD.md": ("field_text",)}
 # the figures that take the place of tables: their numbers and image names
@@ -100,6 +100,10 @@ def page_content():
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     # the caption of the level scheme, in the section on the model
     readme["annotations"] = pages.annotation_caption(HERE, ["details/MODEL.md"], "fig1_scheme", CLAUSES)
+    if os.path.exists(os.path.join(RESULTS, "far.json")):        # the couplings to the other ground hyperfine level (run.py far)
+        PROBLEM.settings(np.array(O.load(RESULTS, "optimum.json")["refinement"]["x"]))
+        blocks["far"] = pages.far_block(PROBLEM, RESULTS, CHAPTER, FIGURES["processes"][0])
+    blocks["far_note"] = pages.far_note(PROBLEM, RESULTS, CHAPTER)      # the couplings the scheme lists and does not draw
     content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}
     if os.path.exists(os.path.join(RESULTS, "refined_field.json")):         # the field and delta_eff refined (run.py refine)
         vvalues.update(pages.refine_values(RESULTS))

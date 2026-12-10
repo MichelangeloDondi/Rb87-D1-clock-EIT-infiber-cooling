@@ -33,7 +33,7 @@ IMAGES = os.path.join(HERE, "images")
 MARK = "atoms across the core"
 CLAUSES = ["r₊ and the cut of the cloud"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano", "sites", "processes", "start_states"), "details/MODEL.md": ("parameters", "processes_text"),
+PAGES = {"README.md": ("far_note", "summary", "fano", "sites", "processes", "start_states"), "details/MODEL.md": ("parameters", "processes_text"),
          "details/OPTIMUM.md": ("optimum", "start_states_text"), "details/FANO.md": ("fano_text",), "details/SITES.md": ("sites_text",)}
 # the figures that take the place of tables: their numbers and image names
 FIGURES = dict(processes=(7, "fig7_shifts"), start_states=(8, "fig8_start_states"), cloud=True, truncation="figV1_truncation",
@@ -77,6 +77,7 @@ def page_content():
     text = {"sites_text": blocks["sites_text"]}          # the full text of the section, beside its short form
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig6_sites", CLAUSES, blocks=text)
     blocks.update(text)
+    blocks["far_note"] = pages.far_note(PROBLEM, RESULTS, CHAPTER)      # the couplings the scheme lists and does not draw
     content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}
     content["details/VALIDATION.md"] = (vblocks, vvalues)
     content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER)        # navigation, result, contents

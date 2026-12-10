@@ -4,9 +4,9 @@ This page is for someone who takes over the project: what to read first, how to 
 
 ## The study in three figures
 
-<img src="images/setup.png" alt="The loading of the atoms into the fiber, the optics of the cooling light and the end face of the fiber" width="760">
+<img src="images/setup.png" alt="The optics of the cooling light, the loading of the atoms into the fiber and the end face of the fiber" width="760">
 
-*__README, Fig. 1. The loading of the atoms and the path of the cooling light.__ The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber and carried into it by a moving 1064 nm lattice (a). One 795 nm laser, a fiber electro-optic modulator and a double pass through an acousto-optic modulator give the four tones of the cooling (b), [explained from the start](docs/MODULATORS.md). The fiber guides the light and the atoms in its hollow core (c).*
+*__README, Fig. 1. The path of the cooling light and the loading of the atoms.__ One 795 nm laser, a fiber electro-optic modulator and a double pass through an acousto-optic modulator give the four tones of the cooling (a, c), [explained from the start](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber and carried into it by a moving 1064 nm lattice (b). The fiber guides the light and the atoms in its hollow core (d).*
 
 <img src="images/concept.png" alt="EIT cooling of one atom in a site of the fiber lattice" width="760">
 

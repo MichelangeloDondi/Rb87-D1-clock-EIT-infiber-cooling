@@ -1119,20 +1119,21 @@ def dynamics_figure(optima, images, sources, name="fig5_dynamics"):
 
 # the figures of the README of the repository --------------------------------------------------------------------------------------------
 def setup_figure(root):
-    """the apparatus behind the simulation, from config.py: (a) the loading of the atoms from the molasses into the fiber by the moving
-    lattice, the lattice beams drawn with an opacity proportional to their depth U(x, z) above the fiber tip; (b) the optics of the 795 nm
-    light, and the spectra of the forward and backward beams at the optimum of chapter 7, with the orders of the modulator that the model
-    omits in gray; (c) the end face of the fiber under my microscope, with its dimensions and the size of the mode of the model"""
+    """the apparatus behind the simulation, from config.py: (a) the optics of the 795 nm light, across the width of the figure; (b) the
+    loading of the atoms from the molasses into the fiber by the moving lattice, the lattice beams drawn with an opacity proportional to
+    their depth U(x, z) above the fiber tip; (c) the spectra of the forward and backward beams at the optimum of chapter 7, with the orders of
+    the modulator that the model omits in gray; (d) the end face of the fiber under my microscope, with its dimensions and the size of the
+    mode of the model"""
     import config
     from matplotlib.patches import Rectangle, FancyBboxPatch, Ellipse
     from . import trap, optimize as O
     ld = trap.loading()
     U0 = trap.depth_uK()
     style.setup()
-    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 16.0 * style.CM))
-    # (a) the loading: the molasses, a cloud without a sharp edge, as a Gaussian whose 1/e^2 diameter is the middle of its range, and the
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 18.5 * style.CM))
+    # (b) the loading: the molasses, a cloud without a sharp edge, as a Gaussian whose 1/e^2 diameter is the middle of its range, and the
     # lattice beams as their depth U(x, z) = U0 (w0 / w)^2 exp(-2 x^2 / w^2), opaque where the lattice is deepest
-    ax = fig.add_axes([0.065, 0.05, 0.29, 0.91])
+    ax = fig.add_axes([0.07, 0.035, 0.27, 0.63])
     mm = 1e-3                                                             # um to mm
     h, R = config.LOADING_HEIGHT_MM, 0.25 * sum(config.MOLASSES_DIAMETER_MM)
     gx = np.linspace(-3.0, 3.0, 401)
@@ -1159,7 +1160,7 @@ def setup_figure(root):
     ax.text(0.35, -0.5, "fiber, lattice\ndepth %.0f µK" % U0, fontsize=style.TEXT_MIN_PT, va="center")
     ax.set(xlim=(-2.0, 2.0), ylim=(-1.0, 10.0), xlabel="distance from the axis (mm)", ylabel="height above the fiber tip (mm)")
     ax.set_aspect("equal")
-    style.panel(ax, "a", y=1.01)
+    style.panel(ax, "b", y=1.01)
     cax = ax.inset_axes([1.45, 0.4, 0.13, 2.2], transform=ax.transData)                       # the scale of the opacity
     cax.set_label("<colorbar>")
     scale = np.zeros((256, 1, 4))
@@ -1176,10 +1177,10 @@ def setup_figure(root):
         cax.spines[side].set_visible(True)
     # (b) the optics: one laser, a fiber electro-optic modulator, the hollow-core fiber, and the double pass through an acousto-optic
     # modulator and a quarter-wave plate to a mirror. The forward tones are drawn solid, the backward ones dashed, each in its color
-    ax2 = fig.add_axes([0.40, 0.735, 0.59, 0.235])
+    ax2 = fig.add_axes([0.02, 0.715, 0.96, 0.275])
     ax2.set_gid("decoration")
     ax2.set_axis_off()
-    ax2.set(xlim=(-0.05, 11.2), ylim=(-0.45, 3.35))
+    ax2.set(xlim=(-0.05, 11.2), ylim=(-0.3, 3.3))
     ax2.set_aspect("equal")
     yc = 2.0
     kw = dict(boxstyle="round,pad=0.04", lw=0.8, ec=style.INK)
@@ -1222,17 +1223,17 @@ def setup_figure(root):
     ax2.plot([9.55, 10.85], [yc - 0.12, yc - 0.12], color=style.MUTED, lw=1.1, ls=style.DASHED)
     ax2.add_patch(style.Arrow((7.36, yc + 0.38), (7.56, yc + 0.38), color=style.INK, lw=0.8))      # the directions of the beams
     ax2.add_patch(style.Arrow((4.44, yc - 0.38), (4.24, yc - 0.38), color=style.INK, lw=0.8))
-    for y, ls, label in ((0.55, "-", "forward, +z, σ⁻: the control and the F = 1 repumper"),
-                         (0.1, style.DASHED, "backward, −z, σ⁺, a fraction R, shifted by f$_A$: the probe and the F = 2 repumper")):
+    for y, ls, label in ((0.45, "-", "forward, +z, σ⁻: the control and the F = 1 repumper"),
+                         (0.05, style.DASHED, "backward, −z, σ⁺, a fraction R, shifted by f$_A$: the probe and the F = 2 repumper")):
         ax2.plot([0.1, 0.7], [y, y], color=style.INK, lw=0.9, ls=ls)
         ax2.text(0.85, y, label, fontsize=style.TEXT_MIN_PT, ha="left", va="center")
-    style.panel(ax2, "b", x=0.0, y=0.95)
+    style.panel(ax2, "a", x=0.02, y=0.97)
     # the spectra of the two beams at the optimum of chapter 7: the orders n of the modulator, of power J_n(beta)^2 in the forward beam
     # and R J_n(beta)^2 in the backward one, shifted by f_A; the carrier and the +1 order carry the four tones, the others are omitted
     source = os.path.join(root, "07_f1_interference", "results", "optimum.json")
     s = O.load(os.path.dirname(source), "optimum.json")["settings"]
     feom, fa, Rb = s["eom_MHz"] / 1e3, s["aom_MHz"] / 1e3, s["R"]
-    ax4 = fig.add_axes([0.47, 0.57, 0.36, 0.125])
+    ax4 = fig.add_axes([0.46, 0.52, 0.36, 0.14])
     tones = {(0, 1): "control", (1, 1): "F = 1 repumper", (0, -1): "F = 2 repumper", (1, -1): "probe"}
     for direction, shift, power, ls in ((1, 0.0, 1.0, "-"), (-1, fa, Rb, style.DASHED)):
         for order, p in s["sidebands"].items():
@@ -1248,7 +1249,8 @@ def setup_figure(root):
     ax4.set(xlim=(-18, 18), ylim=(1e-5, 3.0), xlabel="frequency from the control (GHz)", ylabel="relative power")
     ax4.yaxis.set_major_locator(LogLocator(base=10, numticks=6))
     ax4.yaxis.set_minor_formatter(NullFormatter())
-    fig.text(0.845, 0.632, "the spectra of the two\nbeams at the optimum\nof chapter 7, with the\norders of the modulator\nthat the model omits\nin gray",
+    style.panel(ax4, "c", y=1.04)
+    fig.text(0.845, 0.59, "the spectra of the two\nbeams at the optimum\nof chapter 7, with the\norders of the modulator\nthat the model omits\nin gray",
              fontsize=style.TEXT_MIN_PT, va="center", linespacing=1.3)
     # (c) the end face of the fiber under my microscope (images/apparatus/calibration.json gives its scale, from the 158 um radius of the
     # cladding, and the center of the core), with its dimensions and that of the mode of the model beside it
@@ -1260,7 +1262,7 @@ def setup_figure(root):
     image = np.asarray(Image.open(os.path.join(apparatus, "fiber_facet_wide.jpg")).convert("RGB"))
     pix = c["cladding_radius_px"] / cal["cladding_radius_um"]                                       # pixels per micrometer
     cx, cy = c["core_center_px"]
-    ax3 = fig.add_axes([0.40, 0.015, 0.42, 0.465])
+    ax3 = fig.add_axes([0.41, 0.02, 0.4, 0.39])
     ax3.set_anchor("W")
     ax3.set_gid("decoration")
     ax3.axis("off")
@@ -1270,8 +1272,8 @@ def setup_figure(root):
     ax3.set_aspect("equal")
     ax3.plot([-r + 10, -r + 110], [r - 14, r - 14], color=style.INK, lw=1.8, solid_capstyle="butt")
     ax3.text(-r + 60, r - 22, "100 µm", color=style.INK, fontsize=style.TEXT_MIN_PT, ha="center", va="top")
-    style.panel(ax3, "c", x=0.0, y=1.0)
-    fig.text(0.83, 0.25, "end face of the fiber\n\ncladding %g µm\nkagome region %g µm\nhollow core %g µm\n(inscribed circle)\n\n"
+    style.panel(ax3, "d", x=0.0, y=1.0)
+    fig.text(0.83, 0.21, "end face of the fiber\n\ncladding %g µm\nkagome region %g µm\nhollow core %g µm\n(inscribed circle)\n\n"
              "mode of the model:\n1/e² diameter %g µm"
              % (config.FIBER_CLADDING_DIAMETER_UM, config.FIBER_KAGOME_DIAMETER_UM, config.FIBER_CORE_DIAMETER_UM, 2 * config.MODE_RADIUS_UM),
              fontsize=style.TEXT_MIN_PT, va="center", linespacing=1.4)
