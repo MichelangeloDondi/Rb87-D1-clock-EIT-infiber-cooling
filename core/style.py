@@ -69,7 +69,8 @@ COLOR = {
     "carrier, one AOM pass": "#DDCC77",           # in the drawings of the optics, between the acousto-optic modulator and the mirror,
     "sideband, one AOM pass": "#882255",          # the carrier and the +1 sideband shifted by f_A/2 (P. Tol's sand and wine)
 }
-BEAM_HEAD = dict(ms=5.5, alpha=0.55, ls="none", zorder=4)     # the arrowheads that give the direction of a beam in the drawings of the optics
+BEAM_HEAD = dict(ms=5.5, ls="none", zorder=4)     # the arrowheads that give the direction of a beam in the drawings of the optics,
+                                                # as opaque as the beams
 # The annotations of a figure mark what its chapter adds to the model of the previous chapter, and nothing else. They take one red, a
 # crimson used for nothing else, apart from the vermilion and the reddish purple of the dark states (CIEDE2000 differences 23 and 29, still
 # 12 and 33 under deuteranopia, G. M. Machado et al., IEEE Trans. Vis. Comput. Graph. 15, 1291 (2009)) and from every tone; and two shapes

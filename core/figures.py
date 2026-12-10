@@ -1234,12 +1234,11 @@ def setup_figure(root):
     ax2.text(0.48, yc, "laser\n795 nm", va="center", **text)
     ax2.add_patch(FancyBboxPatch((1.4, yc - 0.3), 0.95, 0.6, fc="white", **kw))      # the isolator, which stops the light that returns
     ax2.text(1.875, yc, "isolator", va="center", **text)                              # through the fiber before the laser
-    for x0, x1 in ((0.96, 1.37), (2.38, 2.65)):                                        # the light from the laser to the modulator
-        ax2.plot([x0, x1], [yc, yc], color=style.MUTED, lw=0.9)
-        ax2.plot([0.5 * (x0 + x1)], [yc], marker=">", color=style.MUTED, **head)
+    for x0, x1 in ((0.96, 1.37), (2.38, 2.65)):     # the light from the laser to the modulator: the carrier alone, at the height of the
+        ax2.plot([x0, x1], [yc + 0.17, yc + 0.17], color=style.COLOR["control"], lw=1.1)     # control inside the fiber
+        ax2.plot([0.5 * (x0 + x1)], [yc + 0.17], marker=">", color=style.COLOR["control"], **head)
     ax2.add_patch(FancyBboxPatch((2.68, yc - 0.4), 1.2, 0.8, fc="white", **kw))
     ax2.text(3.28, yc, "fiber EOM\nf$_{EOM}$, β", va="center", **text)
-    ax2.plot([3.94, 4.12], [yc, yc], color=style.MUTED, lw=0.8)
     lens = dict(width=0.16, height=1.2, fc="#DDEEF8", ec=style.FRAME, lw=0.6)
     xl1, xf0, xf1, xl2, xd1, xd2 = 4.95, 5.3, 7.55, 7.9, 4.35, 8.5
     for x in (xl1, xl2):
@@ -1249,7 +1248,7 @@ def setup_figure(root):
         c = np.array([x, yc])
         ax2.add_patch(Polygon([c + a * 0.42 * u + b * 0.06 * n for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True,
                               fc="#C8D8E8", ec=style.FRAME, lw=0.7, zorder=3))
-        ax2.plot([x, x], [yc - 1.05, yc - 0.3], color=style.COLOR["lattice light"], lw=1.1)
+        ax2.plot([x, x], [yc - 1.05, yc], color=style.COLOR["lattice light"], lw=1.1, zorder=4)     # up to the axis of the fiber
         ax2.plot([x], [yc - 0.62], marker="^", color=style.COLOR["lattice light"], **head)
         ax2.text(x, yc + 0.72, "dichroic\nmirror", va="bottom", **text)
     ax2.text(xd1 - 0.1, yc - 1.0, "1064 nm", ha="right", va="center", fontsize=style.TEXT_MIN_PT)
@@ -1263,7 +1262,7 @@ def setup_figure(root):
     filled = rng.choice(len(sites), 14, replace=False)
     ax2.scatter(sites[filled], yc + rng.uniform(-0.12, 0.12, filled.size), s=5, color=style.COLOR["reduced recoil"], lw=0, zorder=5)
     ax2.text(0.5 * (xf0 + xf1), yc - 0.68, "hollow-core fiber, atoms in the 532 nm lattice", va="top", **text)
-    ax2.plot([xd1, xd2], [yc, yc], color=style.COLOR["lattice light"], lw=0.7, zorder=2)          # the two lattice beams along the axis
+    ax2.plot([xd1, xd2], [yc, yc], color=style.COLOR["lattice light"], lw=0.7, zorder=4)          # the two lattice beams along the axis
     ax2.plot([xf0 + 0.15], [yc], marker=">", color=style.COLOR["lattice light"], **head)
     ax2.plot([xf1 - 0.15], [yc], marker="<", color=style.COLOR["lattice light"], **head)
     xa0, xa1, xq, xm = 9.0, 9.85, 10.45, 11.0
@@ -1278,10 +1277,10 @@ def setup_figure(root):
     ax2.text(xm, yc + 0.55, "mirror", va="bottom", **text)
     fw, bw = (yc + 0.08, yc + 0.17), (yc - 0.08, yc - 0.17)                                     # the heights of the 795 nm beams
     for y, tone in zip(fw, ("F = 1 repumper", "control")):
-        ax2.plot([4.12, xa0], [y, y], color=style.COLOR[tone], lw=1.1, solid_capstyle="butt", zorder=3)
+        ax2.plot([3.91, xa0], [y, y], color=style.COLOR[tone], lw=1.1, solid_capstyle="butt", zorder=3)
         ax2.plot([5.9, 7.05], [y, y], marker=">", color=style.COLOR[tone], **head)
     for y, tone in zip(bw, ("probe", "F = 2 repumper")):
-        ax2.plot([4.12, xa0], [y, y], color=style.COLOR[tone], lw=1.1, ls=style.DASHED, zorder=3)
+        ax2.plot([3.91, xa0], [y, y], color=style.COLOR[tone], lw=1.1, ls=style.DASHED, zorder=3)
         ax2.plot([5.75, 6.9], [y, y], marker="<", color=style.COLOR[tone], **head)
     # between the modulator and the mirror, after one pass, the carrier and the sideband shifted by f_A/2, the same two frequencies on
     # the way to the mirror (solid) and back (dashed)
