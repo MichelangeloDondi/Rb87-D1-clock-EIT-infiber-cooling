@@ -481,7 +481,7 @@ def design_content(root):
     diagonalization at the depth of the lattice, and <n> after 10 ms at both fields with the tones held at their frequencies at the optimum
     (core.manifold.run_field_fixed); the effect of the sidebands of the electro-optic modulator that the model omits (sidebands.json); and
     those of gravity along the vertical fiber (core.trap.gravity)"""
-    from . import optimize as O, structure, trap
+    from . import optimize as O, structure, trap, constants
     results = os.path.join(root, "07_f1_interference", "results")
     B0 = O.load(results, "optimum.json")["settings"]["B_G"]
     fixed = O.load(results, "field.json")["fixed"]
@@ -515,6 +515,12 @@ def design_content(root):
     if os.path.exists(os.path.join(results, "highfield.json")):         # its tolerance with the tones held, and the field reversed
         hf = O.load(results, "highfield.json")
         values.update(highfield_values(hf))
+    r8 = os.path.join(root, "08_cloud", "results")                    # the two optima for the cloud across the core, chapter 8
+    if os.path.exists(os.path.join(r8, "optimum_highfield.json")):
+        low8, high8 = O.load(r8, "optimum.json"), O.load(r8, "optimum_highfield.json")
+        values.update(low8_n="%.2f" % low8["n_10ms"], high8_n="%.2f" % high8["n_10ms"], high8_B=field_text(high8["settings"]["B_G"]),
+                      high8_factor=factor(high8["n_10ms"] / low8["n_10ms"]),
+                      high8_ratio="%.2f" % (constants.MU_B_MHZ_PER_G * abs(high8["settings"]["B_G"]) / high8["settings"]["Delta_MHz"]))
     sb = O.load(results, "sidebands.json")           # the sidebands of the electro-optic modulator that the model omits (run.py sidebands)
     values.update(sb_beta="%.3f" % sb["beta"], sb_share="%.1f" % (100 * sb["omitted_power_share"]), sb_change=signed(100 * sb["change"], 2),
                   sb_raman="%.2f" % (100 * sb["raman_ratio"]))
@@ -1871,24 +1877,41 @@ def highfield_block(problem, results, chapter, numbers, names, start_label):
             y = [q["n_10ms"] / o["n_10ms"] for q in o[scan]]
             tol[(k, scan)] = _range_text(_crossing(x, y, 1.1, -1), _crossing(x, y, 1.1, +1), "percent" if scan == "scan_power" else "kHz")
     paths = numbers.get("fano_section", "#fano-profile-and-the-two-λ-systems")
+    # where the minimum lies: near mu_B B = hbar Delta the probe stands midway between the transitions out of |1,0> and |1,+1>
+    # (Sect. 0.23); farther from it, the tones meet the transitions out of the leak sublevels that lie nearest to them
+    ratio = muB / s_high["Delta_MHz"]
+    if abs(ratio - 1.0) < 0.1:
+        match = "matches"
+        minimum = ("The minimum lies near μ_B B = ħΔ, where the probe stands midway between the transitions out of |1,0⟩ and |1,+1⟩ and "
+                   "empties both quickly ([Sect. 0.23](%s))." % HIGH_FIELD_ANCHOR)
+    else:
+        match = "is %.2f times" % ratio
+        near = sorted((("probe", 1, 1), ("probe", 1, 0), ("control", 2, -1), ("control", 2, 0)), key=lambda q: abs(D[q]))[:2]
+        det = lambda q: ("%+.1f MHz" % D[q]).replace("-", "−")
+        state = lambda q: "|%d,%s⟩" % (q[1], ("%+d" % q[2]).replace("+0", "0").replace("-", "−"))
+        minimum = ("The minimum lies at μ_B B = %.2f ħΔ, and not near μ_B B = ħΔ, where the probe would stand midway between the transitions "
+                   "out of |1,0⟩ and |1,+1⟩ ([Sect. 0.23](%s)). There the %s lies %s from the transition out of %s and the %s %s from that "
+                   "out of %s, within the natural width Γ/2π = %.2f MHz, so that both empty these sublevels on resonance."
+                   % (ratio, HIGH_FIELD_ANCHOR, near[0][0], det(near[0]), state(near[0]), near[1][0], det(near[1]), state(near[1]),
+                      high["Gamma_MHz"]))
     p1 = ("The magnetic field has two optima, and the second one cools by another mechanism (%sa). The difference lies in what happens to "
           "the atoms that leave the clock pair:\n\n"
           "* **Where the atoms leak.** Every photon that the clock pair scatters leaves the atom in |2′,0⟩, which decays out of the clock "
           "pair two times in three, into |1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. 0.18](%s)). An atom there is not cooled, and the photons that "
           "return it to the clock pair heat it.\n"
           "* **Near zero field, at %s,** |1,0⟩ is a ground sublevel of the second Λ system, whose narrow resonance the field places on the "
-          "red sideband ([Fano profile and the two Λ systems](%s)). The atoms that land there are cooled where they are.\n"
-          "* **At %s,** the Zeeman energy μ_B B/h = %.1f MHz matches the detuning Δ/2π = %.1f MHz of the probe and the control. The Zeeman "
+          "red sideband ([%s](%s)). The atoms that land there are cooled where they are.\n"
+          "* **At %s,** the Zeeman energy μ_B B/h = %.1f MHz %s the detuning Δ/2π = %.1f MHz of the probe and the control. The Zeeman "
           "shifts then bring the tones within %.0f to %.0f MHz of the transitions out of the three sublevels, while both stay %.1f MHz "
           "from the transitions of the clock pair, and the cooling light itself returns the leaked atoms to the clock pair.\n"
           "* **In between, at 1 G,** neither happens. With the settings of the optimum near zero field and of the optimum at high field, "
           "⟨n⟩ after 10 ms is %s and %s times its value at the optimum, and %s and %s of the atoms are outside the clock pair after 10 ms "
           "(%sa, b).\n\n"
-          "The minimum lies near μ_B B = ħΔ, where the probe stands midway between the transitions out of |1,0⟩ and |1,+1⟩ and empties "
-          "both quickly ([Sect. 0.23](%s))."
-          % (fig("cooling"), LEAKS_ANCHOR, field_text(s_low["B_G"]), paths, field_text(s_high["B_G"]), muB, s_high["Delta_MHz"],
+          "%s"
+          % (fig("cooling"), LEAKS_ANCHOR, field_text(s_low["B_G"]), numbers.get("fano_title", "Fano profile and the two Λ systems"), paths,
+             field_text(s_high["B_G"]), muB, match, s_high["Delta_MHz"],
              min(abs(x) for x in leaks), max(abs(x) for x in leaks), D[("probe", 1, -1)], factor(n1["low"] / low["n_10ms"]),
-             factor(n1["high"] / high["n_10ms"]), pct(out1["low"]), pct(out1["high"]), fig("cooling"), HIGH_FIELD_ANCHOR))
+             factor(n1["high"] / high["n_10ms"]), pct(out1["low"]), pct(out1["high"]), fig("cooling"), minimum))
     p2 = ("The search %s converges at B = %s, with ⟨n⟩ after 10 ms = %s, %s times that of the optimum near zero field, and %s of the atoms "
           "in the axial ground level (Table %d.%d). Apart from the field, its settings differ little from those of the optimum near zero field: "
           "the control is detuned by Δ/2π = %.1f MHz, against %.1f MHz."

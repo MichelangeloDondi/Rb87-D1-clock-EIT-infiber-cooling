@@ -2509,7 +2509,9 @@ def _place_zoom_tags(dr, panel, r, placed, segments, lines):
     ZOOM_TAG_STEP_PT until it overlaps no text and crosses no arrow, line of a sublevel or virtual level other than its own, within
     ZOOM_TAG_REACH_PT of the tip. Where no such place is in reach, it joins the row of a higher virtual level of its sublevel within
     ZOOM_JOIN_PT above it, as the tags of one sublevel stand in the scheme, if the joined row then stands free within reach of its highest
-    tip; otherwise it stands at the free place of least cost within reach above its tips or, where none is free, below them. placed are the
+    tip; otherwise it stands at the free place of least cost within reach above its tips or, where none is free, below them, and where
+    neither is free, as when its tip lies inside the outline of an annotation, at the same places moved sideways in steps of
+    ZOOM_TAG_STEP_PT, nearest first, still within reach of the tip. placed are the
     boxes of the texts it keeps off, segments {tag: sampled arrow} the arrows of the panel and lines [(box, cost)] the lines of its
     sublevels. Returns the rows as placed, or None when a row has no free place within reach"""
     ax = panel["ax"]
@@ -2525,10 +2527,11 @@ def _place_zoom_tags(dr, panel, r, placed, segments, lines):
         return _crossing(b, segs) + sum(w for o, w in lines + [(_line_box(ax, panel["bars"][t]), 2.0) for t in panel["bars"] if t not in row]
                                         if style._overlap(b, o) > 0)
 
-    def search(row, taken, below=False):
-        """(cost, y, va) of the first free place of no cost, from TAG_GAP_PT above the tip of the row (below its lowest tip) away from
-        it, or else of the free place of least cost, within reach; or None"""
+    def search(row, taken, below=False, dx=0.0):
+        """(cost, y, va, dx) of the first free place of no cost, from TAG_GAP_PT above the tip of the row (below its lowest tip) away
+        from it, moved sideways by dx, or else of the free place of least cost, within reach; or None"""
         x, top = _zoom_anchor(dr, panel, row)
+        x += dx
         best = None
         for k_ in range(10 ** 4):
             y, va = (min(tip(t)[1] for t in row) - g - k_ * step, "top") if below else (top + g + k_ * step, "bottom")
@@ -2539,13 +2542,13 @@ def _place_zoom_tags(dr, panel, r, placed, segments, lines):
                 continue
             c = cost(row, b, below)
             if best is None or c < best[0] - 1e-9:
-                best = (c, y, va)
+                best = (c, y, va, dx)
             if c == 0.0:
                 break
         return best
 
     def put(row, at):
-        return _set_row([panel["tags"][t] for t in row], tip(row[0])[0], at[1], "center", at[2], ax, r)
+        return _set_row([panel["tags"][t] for t in row], tip(row[0])[0] + at[3], at[1], "center", at[2], ax, r)
 
     done = []                                                    # [(row, (cost, y, va), box)]
     for row in sorted(_zoom_rows(dr, panel), key=lambda row: (-_zoom_anchor(dr, panel, row)[1], tip(row[0])[0])):
@@ -2567,6 +2570,11 @@ def _place_zoom_tags(dr, panel, r, placed, segments, lines):
                 put(d[0], d[1])                                  # the row above stays where it was
             if at is None:
                 at = search(row, taken, below=True)
+        for k_ in range(1, int(ZOOM_TAG_REACH_PT / ZOOM_TAG_STEP_PT) + 2):   # sideways, nearest first, as far as the reach allows
+            if at is not None:
+                break
+            at = search(row, taken, dx=k_ * step) or search(row, taken, dx=-k_ * step) or \
+                search(row, taken, below=True, dx=k_ * step) or search(row, taken, below=True, dx=-k_ * step)
         if at is None:
             return None
         done.append((row, at, put(row, at)))
