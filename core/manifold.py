@@ -506,6 +506,47 @@ def run_highfield_curves(problem, directory, start="default", workers=WORKERS):
         near_zero=dict(x=o["refinement"]["x"], n_t=n_t0, internal_t=internal_t0), seconds=time.time() - t0))
 
 
+FAR_TEST_MHZ = 3000.0        # every coupling of a tone to its own ground hyperfine level lies within this of resonance, and to the other
+                             # one beyond it
+
+
+def _far_point(problem, tones, probe, control, start, far):
+    """<n> after 10 ms, the fraction lost, the stationary <n> and the population outside the clock pair after 10 ms, with the given
+    tones, every coupling kept (far None) or those beyond far MHz left out (core.d1.FAR_MHZ)"""
+    from . import d1
+    d1.FAR_MHZ = far
+    try:
+        L = problem.model.build(tones, probe, control, problem.N)
+        x = L.evolve(problem.initial(L, start), [TIME_US], gamma=0.1 * TIME_US, m=LB.KRYLOV_DIM)[0]
+        ground = ground_populations(problem.model, internal_populations(L, x))
+        Ls = problem.model.build(tones, probe, control, N_STATIONARY)
+        xs = Ls.stationary(problem.initial(Ls, "default"), SHIFT_US)
+        rates = d1.clock_rates(problem.model, tones, probe, control)
+        return dict(n_10ms=occupation(L, x), lost_10ms=1 - float(np.real(L.trace(x))), n_ss=occupation(Ls, xs),
+                    outside_10ms=1.0 - ground[(1, -1)] - ground[(2, 1)],
+                    rate_g1_per_s=float(sum(rates[d1.G1].values())), rate_g2_per_s=float(sum(rates[d1.G2].values())))
+    finally:
+        d1.FAR_MHZ = None
+
+
+def run_far(problem, directory, start="default"):
+    """what the couplings of each tone to the other ground hyperfine level, 6 to 9 GHz from resonance, contribute at the optimum: <n> after
+    10 ms and stationary, the population outside the clock pair and the rates out of the clock states, with the laboratory tones of the
+    optimum held, once with every coupling and once without those beyond FAR_TEST_MHZ, as a model that neglected them would compute. The
+    tones are those of the full model, so that the difference is that of the couplings alone. Written to far.json"""
+    o = O.load(directory, "optimum.json")
+    x = np.array(o["refinement"]["x"], float)
+    s = problem.settings(x)
+    tones, probe, control = s.tones(problem.model)
+    t0 = time.time()
+    full = _far_point(problem, tones, probe, control, start, None)
+    near = _far_point(problem, tones, probe, control, start, FAR_TEST_MHZ)
+    count = len([c for c in problem.model.couplings(tones) if abs(c[4]) > 2 * np.pi * FAR_TEST_MHZ])
+    O.save(directory, "far.json", dict(x=list(map(float, x)), far_MHz=FAR_TEST_MHZ, couplings=len(problem.model.couplings(tones)),
+                                       far_couplings=count, full=full, without_far=near, stored_n_10ms=o["n_10ms"],
+                                       seconds=time.time() - t0))
+
+
 def run_continue(problem, directory, start="default", workers=WORKERS, expand=8.0):
     """continue every search recorded beside the optimum (other_searches) that ended at its limit of iterations, from its last point with
     steps four times smaller, until it converges, and record it as that search: its first start and its total number of iterations. The

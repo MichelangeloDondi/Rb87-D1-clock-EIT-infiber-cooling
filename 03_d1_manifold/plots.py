@@ -43,7 +43,7 @@ def annotation_clauses():
     return ["the 13 further sublevels", "F′ = 1, where the probe and the control drive the clock states to |1′,0⟩, %.0f MHz below |2′,0⟩: "
             "a second resonance, through which the dark state is no longer fully dark" % gap]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano", "processes", "starts"), "details/MODEL.md": ("parameters", "processes_text"),
+PAGES = {"README.md": ("summary", "fano", "processes", "starts", "far"), "details/MODEL.md": ("parameters", "processes_text"),
          "details/OPTIMUM.md": ("optimum", "starts_text"), "details/FANO.md": ("fano_text",)}
 # the figures that take the place of tables: their numbers and image names
 FIGURES = dict(processes=(6, "fig6_shifts"), starts=(7, "fig7_starts"), truncation="figV1_truncation", routes="figV2_routes")
@@ -56,6 +56,9 @@ def page_content():
     vblocks.update(vtables)
     vvalues.update(vbounds)
     o, v = O.load(RESULTS, "optimum.json"), O.load(RESULTS, "validation.json")
+    if os.path.exists(os.path.join(RESULTS, "far.json")):        # the couplings to the other ground hyperfine level (run.py far)
+        PROBLEM.settings(np.array(o["refinement"]["x"]))
+        blocks["far"] = pages.far_block(PROBLEM, RESULTS, CHAPTER, FIGURES["processes"][0])
     s, f1 = o["settings"], v["interference_f1"]
     readme.update(rep1=pages.signed(s["rep1_MHz"], 1), rep1_rabi="%.3f" % s["rep1_rabi_MHz"], rep2=pages.signed(s["rep2_MHz"], 1),
                   rep2_rabi="%.3f" % s["rep2_rabi_MHz"], f1_change=pages.signed(100 * (f1["n_10ms_with_f1"] / f1["n_10ms"] - 1), 0))

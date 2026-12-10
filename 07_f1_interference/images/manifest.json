@@ -1,20 +1,21 @@
 {
- "fig10_start_states": {
-  "../results/start_states.json": "e2d418476e81f25db41d1d63b3d18a021adfe937654b1ff782fe19978d3fd3b3"
- },
- "fig11_highfield": {
+ "fig10_highfield_fano": {
   "../results/optimum_highfield.json": "b75b9f2cc3f585f2d569185cf56d9ed5fb99dc096f0c6c6734f79da92748d059"
  },
- "fig12_two_optima": {
-  "../results/field_sweep.json": "2c625a01ded28bbe18e4ef46e75f6497ba5d9b1c3381a58a36fad047139c6a83",
+ "fig11_highfield_shifts": {
+  "../results/optimum_highfield.json": "b75b9f2cc3f585f2d569185cf56d9ed5fb99dc096f0c6c6734f79da92748d059"
+ },
+ "fig12_shifts": {
+  "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8"
+ },
+ "fig13_starts": {
   "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
-  "../results/optimum_highfield.json": "b75b9f2cc3f585f2d569185cf56d9ed5fb99dc096f0c6c6734f79da92748d059"
+  "../results/optimum_colder.json": "05f92504cd8358546b9f1bec6500b5e15d7fc02ca005102babb8332d5aae73af",
+  "../results/optimum_hotter.json": "e4143a504076fcd007973563af415f3ac61612957e3391f54596fbf84043bbf0",
+  "../results/transfer.json": "850add4f9c81da24e69ac5605e6dfef762c867f4881046a1fd8ce39e5a3d88d7"
  },
- "fig13_highfield_fano": {
-  "../results/optimum_highfield.json": "b75b9f2cc3f585f2d569185cf56d9ed5fb99dc096f0c6c6734f79da92748d059"
- },
- "fig14_highfield_shifts": {
-  "../results/optimum_highfield.json": "b75b9f2cc3f585f2d569185cf56d9ed5fb99dc096f0c6c6734f79da92748d059"
+ "fig14_start_states": {
+  "../results/start_states.json": "e2d418476e81f25db41d1d63b3d18a021adfe937654b1ff782fe19978d3fd3b3"
  },
  "fig1_scheme": {
   "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8"
@@ -42,14 +43,13 @@
  "fig7_field": {
   "../results/field.json": "73775c2ceb4ccd76794593cf4effbc05993446b540adb5a1f994762b2ee82cf3"
  },
- "fig8_shifts": {
-  "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8"
- },
- "fig9_starts": {
+ "fig8_two_optima": {
+  "../results/field_sweep.json": "2c625a01ded28bbe18e4ef46e75f6497ba5d9b1c3381a58a36fad047139c6a83",
   "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
-  "../results/optimum_colder.json": "05f92504cd8358546b9f1bec6500b5e15d7fc02ca005102babb8332d5aae73af",
-  "../results/optimum_hotter.json": "e4143a504076fcd007973563af415f3ac61612957e3391f54596fbf84043bbf0",
-  "../results/transfer.json": "850add4f9c81da24e69ac5605e6dfef762c867f4881046a1fd8ce39e5a3d88d7"
+  "../results/optimum_highfield.json": "b75b9f2cc3f585f2d569185cf56d9ed5fb99dc096f0c6c6734f79da92748d059"
+ },
+ "fig9_highfield": {
+  "../results/optimum_highfield.json": "b75b9f2cc3f585f2d569185cf56d9ed5fb99dc096f0c6c6734f79da92748d059"
  },
  "figV1_truncation": {
   "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",

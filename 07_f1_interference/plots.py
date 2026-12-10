@@ -32,15 +32,15 @@ IMAGES = os.path.join(HERE, "images")
 ANNOTATIONS = (LS.Annotation("through F′\u00a0=\u00a01, now coherent", sublevels=(("excited", 1, (0, 1)),)),)   # no-break spaces
 CLAUSES = ["the paths through |1′,0⟩ and |1′,+1⟩, now coherent"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano", "interference", "field", "processes", "starts", "start_states", "highfield"),
+PAGES = {"README.md": ("summary", "fano", "interference", "field", "processes", "starts", "start_states", "highfield", "far"),
          "details/MODEL.md": ("parameters", "processes_text"), "details/OPTIMUM.md": ("optimum", "starts_text", "start_states_text"),
          "details/FANO.md": ("fano_text", "interference_text"), "details/FIELD.md": ("field_text",)}
 # the figures that take the place of tables (core.figures and core.pages): their numbers and image names
-FIGURES = dict(processes=(8, "fig8_shifts"), starts=(9, "fig9_starts"), start_states=(10, "fig10_start_states"),
+FIGURES = dict(processes=(12, "fig12_shifts"), starts=(13, "fig13_starts"), start_states=(14, "fig14_start_states"),
                truncation="figV1_truncation", routes="figV2_routes")
 # the section on the optimum at high field (core.pages.highfield_block): the numbers of its tables and figures, and the names of its images
-HIGH_NUMBERS = dict(table=5, transitions=6, scheme=11, cooling=12, fano=13, shifts=14)
-HIGH_NAMES = dict(scheme="fig11_highfield", cooling="fig12_two_optima", fano="fig13_highfield_fano", shifts="fig14_highfield_shifts")
+HIGH_NUMBERS = dict(table=4, cooling=8, scheme=9, fano=10, shifts=11)
+HIGH_NAMES = dict(cooling="fig8_two_optima", scheme="fig9_highfield", fano="fig10_highfield_fano", shifts="fig11_highfield_shifts")
 
 
 def optima_and_validations():
@@ -134,6 +134,9 @@ def page_content():
     blocks.update(pages.interference_block(f, f2, weights(o), CHAPTER, 6, "fig6_interference", paths=True, split=True))
     # the figures in place of the tables of the light shifts, of the optima of the initial temperatures and of the validation
     blocks.update(pages.processes_block(pages.clock_processes(PROBLEM, o), CHAPTER, *FIGURES["processes"]))
+    if os.path.exists(os.path.join(RESULTS, "far.json")):        # the couplings to the other ground hyperfine level (run.py far)
+        PROBLEM.settings(np.array(o["refinement"]["x"]))
+        blocks["far"] = pages.far_block(PROBLEM, RESULTS, CHAPTER, FIGURES["processes"][0])
     optima, validations = optima_and_validations()
     blocks.update(pages.starts_block(optima, CHAPTER, *FIGURES["starts"]))
     convergence, bounds = pages.convergence_blocks(optima, validations, CHAPTER, FIGURES["truncation"], FIGURES["routes"])

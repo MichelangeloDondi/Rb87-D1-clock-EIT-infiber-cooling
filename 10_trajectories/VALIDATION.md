@@ -34,7 +34,7 @@ At the optimum, a cloud of <!--v:validation_count-->120012<!--/v--> trajectories
 *__Fig. V10.2. Numerical parameters.__ The paired difference of ⟨n⟩ after 10 ms of the cloud of the validation with each change from the reference, on the same trajectories, in percent of the reference, with its standard error (bar) and 2.5 standard errors (dotted).*
 <!-- end numerics -->
 
-The reference run draws other random numbers than the trajectories at the optimum, so that it is an independent estimate of ⟨n⟩ after 10 ms there. It gives <!--v:reference-->(1.724 ± 0.029) × 10⁻²<!--/v-->, against <!--v:n10-->(1.817 ± 0.033) × 10⁻²<!--/v--> for the trajectories at the optimum ([Table 10.4](README.md#optimum-map-and-cooling-beyond-10-ms)), <!--v:ref_z-->2.1<!--/v--> standard errors apart.
+The reference run draws other random numbers than the trajectories at the optimum, so that it is an independent estimate of ⟨n⟩ after 10 ms there. It gives <!--v:reference-->(1.724 ± 0.029) × 10⁻²<!--/v-->, against <!--v:n10-->(1.817 ± 0.033) × 10⁻²<!--/v--> for the trajectories at the optimum ([Table 10.3](README.md#optimum-map-and-cooling-beyond-10-ms)), <!--v:ref_z-->2.1<!--/v--> standard errors apart.
 
 ## Reproduction
 

@@ -95,6 +95,8 @@ def _kernels(N, eta, nodes=EMISSION_NODES, motion=MO.LATTICE):
     return out, index
 
 
+FAR_MHZ = None                # None keeps every coupling; a number leaves out those farther from resonance (Model.couplings), for the
+                              # test of the couplings of each tone to the other ground hyperfine level, 6 to 9 GHz away
 SECULAR_MIN_MHZ = 5.0         # the smallest two-photon detuning, between tones treated incoherently, at which the treatment is accepted
 
 
@@ -143,15 +145,18 @@ class Model:
         return out + [(g, len(self.coherent) + i, 0) for i, g in enumerate(singles)]
 
     def couplings(self, tones):
-        """every coupling of a tone to a transition: (tone index, g, e, Omega in rad/us, detuning D in rad/us)"""
+        """every coupling of a tone to a transition: (tone index, g, e, Omega in rad/us, detuning D in rad/us). With the module setting
+        FAR_MHZ, the couplings farther than it from resonance, those of each tone to the other ground hyperfine level, are left out, for the
+        test of what they contribute (core.manifold.run_far); by default every coupling is kept"""
         out = []
         for j, t in enumerate(tones):
             A = self.S.L[t.q]
             for e in structure.STATES:
                 for g in structure.STATES:
                     a = A[self.S.g[e], self.S.g[g]]
-                    if abs(a) > 1e-12:
-                        out.append((j, g, e, TWO_PI * t.rabi0_MHz * a, TWO_PI * (t.f_MHz - self.S.transition_MHz(g, e))))
+                    D = TWO_PI * (t.f_MHz - self.S.transition_MHz(g, e))
+                    if abs(a) > 1e-12 and (FAR_MHZ is None or abs(D) <= TWO_PI * FAR_MHZ):
+                        out.append((j, g, e, TWO_PI * t.rabi0_MHz * a, D))
         return out
 
     def raman_detunings(self, tones, probe, control):

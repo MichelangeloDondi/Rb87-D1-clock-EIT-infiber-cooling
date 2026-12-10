@@ -92,12 +92,12 @@ Where to find each result of the study: the chapters with their pages, the pages
 | [6.5](06_second_dark_state/README.md#fano-profile) | The Fano profile of the dark state at the optimum, built from its resonances. |
 | [6.6](06_second_dark_state/README.md#the-two-λ-systems) | The two Λ systems of the probe and the control at the optimum, in the representation of Fano. |
 | [6.7](06_second_dark_state/README.md#magnetic-field-robustness) | Cooling against the magnetic field. |
-| [6.8](06_second_dark_state/README.md#clock-state-light-shifts-and-scattering) | Light shifts and scattering of the clock states by each tone. |
-| [6.9](06_second_dark_state/README.md#the-optimum-against-the-initial-temperature) | The optimum against the initial temperature. |
-| [6.10](06_second_dark_state/README.md#the-optimum-at-high-field) | The level scheme at the optimum at high field. |
-| [6.11](06_second_dark_state/README.md#the-optimum-at-high-field) | The two optima of the field. |
-| [6.12](06_second_dark_state/README.md#the-optimum-at-high-field) | The Fano profile of the dark state at the optimum at high field, built from its resonances. |
-| [6.13](06_second_dark_state/README.md#the-optimum-at-high-field) | Light shifts and scattering of the clock states by each tone. |
+| [6.8](06_second_dark_state/README.md#the-optimum-at-high-field) | The two optima of the field. |
+| [6.9](06_second_dark_state/README.md#the-optimum-at-high-field) | The level scheme at the optimum at high field. |
+| [6.10](06_second_dark_state/README.md#the-optimum-at-high-field) | The Fano profile of the dark state at the optimum at high field, built from its resonances. |
+| [6.11](06_second_dark_state/README.md#the-optimum-at-high-field) | Light shifts and scattering of the clock states by each tone. |
+| [6.12](06_second_dark_state/README.md#clock-state-light-shifts-and-scattering) | Light shifts and scattering of the clock states by each tone. |
+| [6.13](06_second_dark_state/README.md#the-optimum-against-the-initial-temperature) | The optimum against the initial temperature. |
 | [7.1](07_f1_interference/README.md#level-scheme-and-transitions) | The D1 manifold with the paths through F′ = 1 at the optimum. |
 | [7.2](07_f1_interference/README.md#map) | Optimization maps. |
 | [7.3](07_f1_interference/README.md#comparison-with-chapter-6-and-tolerances) | Cooling at the optimum and its tolerances. |
@@ -105,13 +105,13 @@ Where to find each result of the study: the chapters with their pages, the pages
 | [7.5](07_f1_interference/README.md#fano-profile) | The Fano profile of the dark state at the optimum, built from its resonances. |
 | [7.6](07_f1_interference/README.md#the-two-paths-of-each-λ-system) | The two Λ systems of the probe and the control at the optimum, in the representation of Fano. |
 | [7.7](07_f1_interference/README.md#magnetic-field-robustness) | Cooling against the magnetic field. |
-| [7.8](07_f1_interference/README.md#clock-state-light-shifts-and-scattering) | Light shifts and scattering of the clock states by each tone. |
-| [7.9](07_f1_interference/README.md#the-optimum-against-the-initial-temperature) | The optimum against the initial temperature. |
-| [7.10](07_f1_interference/README.md#initial-internal-state) | Four initial internal states. |
-| [7.11](07_f1_interference/README.md#the-optimum-at-high-field) | The level scheme at the optimum at high field. |
-| [7.12](07_f1_interference/README.md#the-optimum-at-high-field) | The two optima of the field. |
-| [7.13](07_f1_interference/README.md#the-optimum-at-high-field) | The Fano profile of the dark state at the optimum at high field, built from its resonances. |
-| [7.14](07_f1_interference/README.md#the-optimum-at-high-field) | Light shifts and scattering of the clock states by each tone. |
+| [7.8](07_f1_interference/README.md#the-optimum-at-high-field) | The two optima of the field. |
+| [7.9](07_f1_interference/README.md#the-optimum-at-high-field) | The level scheme at the optimum at high field. |
+| [7.10](07_f1_interference/README.md#the-optimum-at-high-field) | The Fano profile of the dark state at the optimum at high field, built from its resonances. |
+| [7.11](07_f1_interference/README.md#the-optimum-at-high-field) | Light shifts and scattering of the clock states by each tone. |
+| [7.12](07_f1_interference/README.md#clock-state-light-shifts-and-scattering) | Light shifts and scattering of the clock states by each tone. |
+| [7.13](07_f1_interference/README.md#the-optimum-against-the-initial-temperature) | The optimum against the initial temperature. |
+| [7.14](07_f1_interference/README.md#initial-internal-state) | Four initial internal states. |
 | [8.1](08_cloud/README.md#level-scheme-and-transitions) | The D1 manifold with the paths through F′ = 1 at the optimum. |
 | [8.2](08_cloud/README.md#map) | Optimization maps. |
 | [8.3](08_cloud/README.md#comparison-with-chapter-7-and-tolerances) | Cooling at the optimum and its tolerances. |
@@ -175,41 +175,31 @@ Where to find each result of the study: the chapters with their pages, the pages
 | [2.2](02_lattice_motion/README.md#parameters) | The parameters that this chapter adds or changes. |
 | [2.3](02_lattice_motion/README.md#optimum) | The optimum of the three-level model with the axial motion of the lattice site, for the initial temperature of 200/30 µK. |
 | [3.1](03_d1_manifold/README.md#3-d1-manifold) | The optima of chapters 2 and 3 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [3.2](03_d1_manifold/README.md#level-scheme-and-transitions) | The transitions of Fig. 3.1, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, the couplings 6 to 9 GHz from resonance to the other ground hyperfine level included. |
-| [3.3](03_d1_manifold/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [3.4](03_d1_manifold/README.md#optimum) | The optimum with the sixteen sublevels and four independent tones, for the initial temperature of 200/30 µK. |
+| [3.2](03_d1_manifold/README.md#parameters) | The parameters that this chapter adds or changes. |
+| [3.3](03_d1_manifold/README.md#optimum) | The optimum with the sixteen sublevels and four independent tones, for the initial temperature of 200/30 µK. |
 | [4.1](04_eom_aom/README.md#4-single-laser-tone-generation) | The optima of chapters 3 and 4 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [4.2](04_eom_aom/README.md#level-scheme-and-transitions) | The transitions of Fig. 4.1, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, the couplings 6 to 9 GHz from resonance to the other ground hyperfine level included. |
-| [4.3](04_eom_aom/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [4.4](04_eom_aom/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
+| [4.2](04_eom_aom/README.md#parameters) | The parameters that this chapter adds or changes. |
+| [4.3](04_eom_aom/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
 | [5.1](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) | The optima of chapters 4 and 5 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [5.2](05_stark_zeeman/README.md#level-scheme-and-transitions) | The transitions of Fig. 5.1, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, the couplings 6 to 9 GHz from resonance to the other ground hyperfine level included. |
-| [5.3](05_stark_zeeman/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [5.4](05_stark_zeeman/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
+| [5.2](05_stark_zeeman/README.md#parameters) | The parameters that this chapter adds or changes. |
+| [5.3](05_stark_zeeman/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
 | [6.1](06_second_dark_state/README.md#6-second-dark-resonance) | The optima of chapters 5 and 6 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [6.2](06_second_dark_state/README.md#level-scheme-and-transitions) | The transitions of Fig. 6.1, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, the couplings 6 to 9 GHz from resonance to the other ground hyperfine level included. |
-| [6.3](06_second_dark_state/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [6.4](06_second_dark_state/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, with both dark resonances and the field as a setting, and the settings of the apparatus that realize it. |
-| [6.5](06_second_dark_state/README.md#the-optimum-at-high-field) | The optimum near zero field and the optimum at high field, for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [6.6](06_second_dark_state/README.md#the-optimum-at-high-field) | The transitions of Fig. 6.10 at the optimum at high field, as Table 6.2 gives them near zero field. |
+| [6.2](06_second_dark_state/README.md#parameters) | The parameters that this chapter adds or changes. |
+| [6.3](06_second_dark_state/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, with both dark resonances and the field as a setting, and the settings of the apparatus that realize it. |
+| [6.4](06_second_dark_state/README.md#the-optimum-at-high-field) | The optimum near zero field and the optimum at high field, for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
 | [7.1](07_f1_interference/README.md#7-f--1-interference) | The optima of chapters 6 and 7 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [7.2](07_f1_interference/README.md#level-scheme-and-transitions) | The transitions of Fig. 7.1, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, the couplings 6 to 9 GHz from resonance to the other ground hyperfine level included. |
-| [7.3](07_f1_interference/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [7.4](07_f1_interference/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
-| [7.5](07_f1_interference/README.md#the-optimum-at-high-field) | The optimum near zero field and the optimum at high field, for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [7.6](07_f1_interference/README.md#the-optimum-at-high-field) | The transitions of Fig. 7.11 at the optimum at high field, as Table 7.2 gives them near zero field. |
+| [7.2](07_f1_interference/README.md#parameters) | The parameters that this chapter adds or changes. |
+| [7.3](07_f1_interference/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
+| [7.4](07_f1_interference/README.md#the-optimum-at-high-field) | The optimum near zero field and the optimum at high field, for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
 | [8.1](08_cloud/README.md#8-frozen-three-dimensional-cloud) | The optima of chapters 7 and 8 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [8.2](08_cloud/README.md#level-scheme-and-transitions) | The transitions of Fig. 8.1 for an atom on the fiber axis, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, the couplings 6 to 9 GHz from resonance to the other ground hyperfine level included. |
-| [8.3](08_cloud/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [8.4](08_cloud/README.md#optimum) | The optimum for the cloud from the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
+| [8.2](08_cloud/README.md#parameters) | The parameters that this chapter adds or changes. |
+| [8.3](08_cloud/README.md#optimum) | The optimum for the cloud from the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
 | [9.1](09_radial_motion/README.md#9-radial-motion) | ⟨n⟩ after 10 ms and the settings of chapters 8 and 9 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [9.2](09_radial_motion/README.md#level-scheme-and-transitions) | The transitions of Fig. 9.1 for an atom on the fiber axis, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, the couplings 6 to 9 GHz from resonance to the other ground hyperfine level included. |
-| [9.3](09_radial_motion/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [9.4](09_radial_motion/README.md#optimum) | The optimum for the moving cloud from the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
+| [9.2](09_radial_motion/README.md#parameters) | The parameters that this chapter adds or changes. |
+| [9.3](09_radial_motion/README.md#optimum) | The optimum for the moving cloud from the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
 | [10.1](10_trajectories/README.md#10-quantum-trajectories) | ⟨n⟩ after 10 ms and the settings of chapters 9 and 10 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [10.2](10_trajectories/README.md#level-scheme-and-transitions) | The transitions of Fig. 10.1 for an atom on the fiber axis, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, the couplings 6 to 9 GHz from resonance to the other ground hyperfine level included. |
-| [10.3](10_trajectories/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [10.4](10_trajectories/README.md#optimum) | The optimum of the trajectories, and the settings of the apparatus that realize it. |
+| [10.2](10_trajectories/README.md#parameters) | The parameters that this chapter adds or changes. |
+| [10.3](10_trajectories/README.md#optimum) | The optimum of the trajectories, and the settings of the apparatus that realize it. |
 <!-- end tables -->
 
 ## Headings

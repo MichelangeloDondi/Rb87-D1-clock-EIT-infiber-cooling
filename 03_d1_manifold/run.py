@@ -5,7 +5,9 @@
     python run.py validation    results/validation*.json    convergence, and the interference through |1',0> that chapter 7 adds
     python run.py transfer      results/transfer.json       <n> after 10 ms from each start at the settings of the default optimum
     python run.py previous      results/previous.json       <n>(t) at the optimum of the previous chapter, in the model of this chapter
-    python run.py               all five, in this order
+    python run.py far           results/far.json            <n> at the optimum with the laboratory tones held, with and without the
+                                                            couplings of the tones to the other ground hyperfine level
+    python run.py               all of them, in this order
 
 The model is the D1 manifold of core/d1.py without field and trap light, with the coherent block of the clock Lambda system through |2',0>,
 the axial motion of the lattice site, and the four tones set independently (core.d1.IndependentProblem). The search for the default start
@@ -72,7 +74,8 @@ STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st
 STAGES["transfer"] = lambda st: MF.run_transfer(PROBLEM, RESULTS)
 STAGES["previous"] = lambda st: MF.run_previous(PROBLEM, RESULTS, first_point("default"))
 STAGES["comparison"] = lambda st: comparison()
-ONCE = {"map", "transfer", "previous", "comparison"}
+STAGES["far"] = lambda st: MF.run_far(PROBLEM, RESULTS)
+ONCE = {"map", "transfer", "previous", "comparison", "far"}
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or list(STAGES):
