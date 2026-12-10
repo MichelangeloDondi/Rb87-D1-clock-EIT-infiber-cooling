@@ -3,11 +3,11 @@
     python plots.py
 
 The level scheme, the map and the optimum figure are those of core/figures.py, and the benchmark figure is specific to this chapter. The
-page is split (core.pages, split=True): README.md holds the result, the table of the optimum and every figure with a short caption, and the
-pages of details/ hold the rest (PAGES); core.pages.form_content adds the navigation, the result, the bar of the details pages and their
-contents. The chapter has no previous chapter, and its results come from core.optimize, not core.manifold, so that it composes the blocks
-of core.pages.chapter_content itself. The tables and the numbers quoted on the pages are rewritten by core/pages.py from page_content(),
-which checks.py compares with the pages.
+content is written topic by topic, each part as the page details/X.md of its topic (PAGES), and core.pages.fold places every part in
+README.md, as one of its sections with its figures and text, and the appendix and the validation beside it. core.pages.form_content adds the
+navigation, the result and the contents of each page. The chapter has no previous chapter, and its results come from core.optimize, not
+core.manifold, so that it composes the blocks of core.pages.chapter_content itself. The tables and the numbers quoted on the pages are
+rewritten by core/pages.py from page_content(), which checks.py compares with the pages.
 
 Where a figure shows the content of a table better, the figure takes its place (FIGURES): the seventh figure shows the optimum against the
 initial temperature, and the four figures of the validation the closed forms against the master equation at a reduced Lamb-Dicke
@@ -160,7 +160,7 @@ def page_content():
     content = {page: ({name: blocks[name] for name in names}, readme) for page, names in PAGES.items()}
     content["details/VALIDATION.md"] = (vblocks, vvalues)
     content["details/APPENDIX.md"] = ({}, appendix)
-    content = pages.form_content(HERE, content, MODEL, RESULTS, None, CHAPTER)       # navigation, result, details bar, contents
+    content = pages.form_content(HERE, content, MODEL, RESULTS, None, CHAPTER)       # navigation, result, contents
     return pages.restrict(HERE, content)
 
 

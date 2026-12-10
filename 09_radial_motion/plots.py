@@ -2,12 +2,12 @@
 
     python plots.py
 
-The first five figures are those of every chapter on the D1 manifold (core.figures.manifold_figures), the scheme without its table, the sixth
-shows the radial motion at the optimum (core.figures.orbits_figure), and the tables and numbers they share come from
-core.pages.manifold_content. The page is split (core.pages, split=True): README.md holds the result, the table of the two optima and every
-figure with a short caption, and the pages of details/ hold the rest (PAGES), the table of the transitions of the level scheme among them;
-core.pages.form_content adds the navigation, the result, the bar of the details pages and their contents. The pages are rewritten from
-page_content(), which checks.py compares with the pages.
+The first five figures are those of every chapter on the D1 manifold (core.figures.manifold_figures), the scheme without its table, the
+sixth shows the radial motion at the optimum (core.figures.orbits_figure), and the tables and numbers they share come from
+core.pages.manifold_content. The content is written topic by topic, each part as the page details/X.md of its topic (PAGES), and
+core.pages.fold places every part in README.md, as one of its sections with its figures and text, the table of the transitions of the level
+scheme among them, and the appendix and the validation beside it. core.pages.form_content adds the navigation, the result and the contents
+of each page. The pages are rewritten from page_content(), which checks.py compares with the pages.
 
 Where a figure shows the content of a table better, the figure takes its place (FIGURES): the seventh figure shows the light shifts and the
 scattering of the clock states by each tone (core.pages.table_figure_blocks and core.figures.table_figures), and the figure of the
@@ -77,12 +77,12 @@ def page_content():
     readme.update(map_grid="%d × %d" % (len(m["detunings"]), len(m["ratios"])), ss_low=pages.nval(low["n_ss"]), ss_low_ratio="%.4f" % low["ratio"],
                   dynamics_times=", ".join(times[:-1]) + " and " + times[-1])
     PROBLEM.settings(np.array(o["refinement"]["x"]))
-    text = {"orbits_text": blocks["orbits_text"]}          # on its page in details/ only: README.md stands at its 700 words
+    text = {"orbits_text": blocks["orbits_text"]}          # the full text of the section, beside its short form
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig6_orbits", CLAUSES, blocks=text)
     blocks.update(text)
     content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}
     content["details/VALIDATION.md"] = (vblocks, vvalues)
-    content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER)        # navigation, result, details bar, contents
+    content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER)        # navigation, result, contents
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     return pages.restrict(HERE, content)
 

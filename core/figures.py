@@ -973,6 +973,104 @@ def optimum_figure(opt, images, sources, previous=None, closed_form=False, name=
     save(fig, images, name, sources)
 
 
+# the two optima of the field ---------------------------------------------------------------------------------------------------------
+# the sublevels into which |2',0> decays out of the clock pair, in the colors of chapter 0 (Fig. 0.10): |1,0> in the color of the second
+# Lambda system, whose ground sublevel it is, |1,+1> in that of the probe and |2,-1> in that of the control, which empty them
+LEAK_STYLES = (("outside", "outside the clock pair", style.COLOR["diagonalization"]), ("1,0", "|1,0⟩", style.COLOR["second dark state"]),
+               ("1,+1", "|1,+1⟩", style.COLOR["probe"]), ("2,-1", "|2,−1⟩", style.COLOR["control"]))
+OPTIMUM_LS = {"low": "-", "high": style.DASHED}        # the optimum near zero field and the optimum at high field
+
+
+def leak_populations(ground):
+    """the populations outside the clock pair, of |1,0>, |1,+1> and |2,-1>, from those of the ground sublevels, rows in the order of
+    core.structure.STATES (None for a point that failed)"""
+    from . import structure
+    g = np.array([[np.nan] * len(structure.STATES) if row is None else row for row in ground], float)
+    k = {s: n for n, s in enumerate(structure.STATES)}
+    return {"outside": 1.0 - g[:, k[(1, -1)]] - g[:, k[(2, 1)]], "1,0": g[:, k[(1, 0)]], "1,+1": g[:, k[(1, 1)]], "2,-1": g[:, k[(2, -1)]]}
+
+
+def two_optima_figure(curves, sweep, images, sources, name):
+    """the two optima of the field. curves maps "low" (near zero field) and "high" (at high field) to their optimum records with the ground
+    populations against time added (ground_t, rows in the order of core.structure.STATES); sweep is the field sweep of
+    core.manifold.run_field_sweep. (a) <n> after 10 ms against the field with the settings of either optimum held, and the two optima
+    (stars); (b) the population outside the clock pair after 10 ms against the field, the same way; (c) <n> against time at each optimum,
+    with its stationary value; (d) the populations of the sublevels into which the atoms leak, against time, at each optimum; (e, f) <n>
+    after 10 ms, relative to its value at each optimum, against a common change of the powers of the control and the probe, and against the
+    two-photon detuning between the light-shifted clock states"""
+    OPT = style.COLOR["diagonalization"]                 # black, so that the blue of the control marks |2,-1> alone
+    fig, axs = style.figure("two", 11.6, ncols=3, nrows=2)
+    fig.subplots_adjust(left=0.08, right=0.99, bottom=0.09, top=0.88, wspace=0.5, hspace=0.55)
+    thin = 0.8
+    Bs = np.array(sweep["fields_G"])
+    ax = axs[0, 0]
+    for key in ("low", "high"):
+        n = np.array([np.nan if v is None else v for v in sweep["curves"][key]])
+        ax.plot(Bs, n, color=OPT, ls=OPTIMUM_LS[key], lw=1.2)
+    for key in ("low", "high"):
+        ax.plot([abs(curves[key]["settings"]["B_G"])], [curves[key]["n_10ms"]], marker="*", ms=8, color=OPT, ls="none", zorder=5)
+    ax.set(xscale="log", yscale="log", xlim=(Bs[0], Bs[-1]), xlabel="field B (G)", ylabel="⟨n⟩ after 10 ms")
+    ax = axs[0, 1]
+    for key in ("low", "high"):
+        ax.plot(Bs, np.maximum(leak_populations(sweep["ground"][key])["outside"], 1e-5), color=OPT, ls=OPTIMUM_LS[key], lw=1.2)
+    ax.set(xscale="log", yscale="log", xlim=(Bs[0], Bs[-1]), xlabel="field B (G)",
+           ylabel="outside the clock pair\nafter 10 ms")
+    ax = axs[0, 2]
+    for key in ("low", "high"):
+        o = curves[key]
+        ax.plot(np.array(o["times_us"]) * 1e-3, o["n_t"], color=OPT, ls=OPTIMUM_LS[key], lw=1.2)
+        ax.axhline(o["n_ss"], color=OPT, lw=thin, ls=DOTTED)
+    ax.set(yscale="log", xlim=(0, 10), xlabel="time (ms)", ylabel="⟨n⟩")
+    ax = axs[1, 0]
+    for key in ("low", "high"):
+        o = curves[key]
+        pops = leak_populations(o["ground_t"])
+        t = np.array(o["times_us"]) * 1e-3
+        for leak, _, color in LEAK_STYLES[1:]:
+            ax.plot(t, np.maximum(pops[leak], 1e-6), color=color, ls=OPTIMUM_LS[key], lw=1.0)
+    ax.set(xscale="log", yscale="log", xlim=(1e-3, 10), ylim=(1e-5, 1.0), xlabel="time (ms)", ylabel="population")
+    for ax, scan, xlabel in ((axs[1, 1], "scan_power", "change of both powers (%)"),
+                             (axs[1, 2], "scan_delta", "change of δ$_{eff}$/2π (kHz)")):
+        for key in ("low", "high"):
+            o = curves[key]
+            x = np.array([q["value"] for q in o[scan]])
+            if scan == "scan_delta":
+                x = x - o["settings"]["delta_eff_kHz"]
+            ax.plot(x, np.array([q["n_10ms"] for q in o[scan]]) / o["n_10ms"], color=OPT, ls=OPTIMUM_LS[key], lw=1.2)
+        ax.axhline(1.1, color=style.LIGHT, lw=thin, zorder=0)
+        ax.set(xlabel=xlabel, ylabel="⟨n⟩ after 10 ms, relative")
+    for ax, letter in zip(axs.ravel(), "abcdef"):
+        style.panel(ax, letter, y=1.06)
+    handles = ([Line2D([], [], color=OPT, ls=OPTIMUM_LS[k], lw=1.2) for k in ("low", "high")]
+               + [Line2D([], [], color=OPT, lw=thin, ls=DOTTED), Line2D([], [], color=OPT, marker="*", ms=8, ls="none")]
+               + [Line2D([], [], color=c, lw=1.0) for _, _, c in LEAK_STYLES[1:]])
+    labels = (["settings of the optimum near zero field", "settings of the optimum at high field", "stationary", "optimum"]
+              + [label for _, label, _ in LEAK_STYLES[1:]])
+    fig.legend(handles, labels, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.0))
+    save(fig, images, name, sources)
+
+
+def highfield_figures(problem, results, images, names):
+    """the figures of the section on the optimum at high field (core.pages.highfield_block), under the image names of names: the level
+    scheme there with the population of each sublevel after 10 ms and the transitions out of the leak sublevels marked (scheme), the two
+    optima of the field (cooling, two_optima_figure), and the Fano profile of the clock system (fano) and the light shifts and scattering of
+    the clock states (shifts) there"""
+    from . import optimize as O, pages, spectrum as SP
+    path = lambda name: os.path.join(results, name)
+    low, high = pages.two_optima(problem, results)
+    x = np.array(high["refinement"]["x"])
+    s = problem.settings(x)
+    here = [path("optimum_highfield.json")]
+    manifold_scheme(problem, s, images, here, name=names["scheme"], internal=high.get("internal_10ms"), table_apart=True,
+                    annotations=pages.high_annotations(), annotation_meaning=pages.HIGH_MEANING)
+    two_optima_figure({"low": low, "high": high}, O.load(results, "field_sweep.json"), images,
+                      [path("optimum.json"), path("optimum_highfield.json"), path("field_sweep.json")], names["cooling"])
+    s = problem.settings(x)
+    fano_figure(SP.of(problem, s), images, here, names["fano"])          # the second Lambda system lies tens of MHz from two-photon resonance
+    processes_figure(pages.clock_processes(problem, high), images, here, names["shifts"])
+    problem.settings(np.array(low["refinement"]["x"]))
+
+
 # the dynamics ------------------------------------------------------------------------------------------------------------------------
 START_STYLE = {"colder": (0, (1, 1.5)), "default": "-", "hotter": style.DASHED}
 
@@ -1069,7 +1167,7 @@ def setup_figure(root):
     ax2.text(5.0, 1.6, "backward, −z, σ⁺, shifted by f$_A$, power R:\ncarrier = F = 2 repumper, upper sideband = probe",
              fontsize=style.TEXT_MIN_PT, ha="center", va="top")
     style.panel(ax2, "b", x=0.0, y=1.03)
-    # (c) the end face of the fiber under the author's microscope, the image of Fig. 4b of the README (images/apparatus/calibration.json gives
+    # (c) the end face of the fiber under the author's microscope, the image of Fig. 5b of the README (images/apparatus/calibration.json gives
     # its scale, from the 158 um radius of the cladding, and the center of the core), with its dimensions and the size of the model mode
     import json
     from PIL import Image

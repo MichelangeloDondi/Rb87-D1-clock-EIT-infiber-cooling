@@ -4,12 +4,11 @@ chapters 6 and 7, whose optima the pages on the magnetic field and on the four p
     python plots.py
 
 Closed forms are drawn in the color of core.style for closed forms, an exact computation in black, the clock Lambda system in vermilion and
-the second one in reddish purple, as in the level schemes, and the probe and the control in their colors. The page is split
-(core.pages.form_content): README.md holds what the theory establishes, the table of the closed forms at the settings of the illustration
-and every figure with a short caption, and the pages of details/ hold the derivations with the full captions, the appendix and the
-validation. The tables and the numbers quoted on the pages are rewritten by core/pages.py from page_content(), which checks.py compares with
-the pages.
-"""
+the second one in reddish purple, as in the level schemes, and the probe and the control in their colors. README.md holds what the theory
+establishes, the table of the closed forms at the settings of the illustration, and the derivations with their figures, topic by topic: each
+part is written as the page details/X.md of its topic (PAGES), and core.pages.fold places it in README.md as one of its sections, with the
+appendix and the validation beside it. The tables and the numbers quoted on the pages are rewritten by core/pages.py from page_content(),
+which checks.py compares with the pages."""
 import os
 import sys
 import numpy as np
@@ -1045,7 +1044,7 @@ def page_content():
         "| stationary ⟨n⟩ = (Γ/4Δ)² | %s |" % v["n_ss"]])
     blocks = dict(illustration=illustration)
     content = {page: ({name: blocks[name] for name in names}, v) for page, names in PAGES.items()}
-    content = pages.form_content(HERE, content, None, None, None, 0)          # navigation, details bar, contents; no optimum
+    content = pages.form_content(HERE, content, None, None, None, 0)          # navigation, contents; no optimum
     return pages.restrict(HERE, content)
 
 

@@ -2,13 +2,12 @@
 
     python plots.py
 
-The first five figures are those of every chapter after chapter 1 (core.figures.manifold_figures), the scheme without its table, the
-sixth shows the two Lambda systems, each through its two paths, in the representation of Fano, the seventh the cooling against the
-magnetic field, and the tables and numbers they share come from core.pages.manifold_content. The page is split (core.pages,
-split=True): README.md holds the result, the table of the two optima and every figure with a short caption, and the pages of details/
-hold the rest (PAGES), the table of the transitions of the level scheme among them; core.pages.form_content adds the navigation, the
-result, the bar of the details pages and their contents. The pages are rewritten from page_content(), which checks.py compares with the
-pages.
+The first five figures are those of every chapter after chapter 1 (core.figures.manifold_figures), the scheme without its table, the sixth
+shows the two Lambda systems, each through its two paths, in the representation of Fano, the seventh the cooling against the magnetic field,
+and the tables and numbers they share come from core.pages.manifold_content. The content is written topic by topic, each part as the page
+details/X.md of its topic (PAGES), and core.pages.fold places every part in README.md, as one of its sections with its figures and text, the
+table of the transitions of the level scheme among them, and the appendix and the validation beside it. core.pages.form_content adds the
+navigation, the result and the contents of each page. The pages are rewritten from page_content(), which checks.py compares with the pages.
 
 Where a figure shows the content of a table better, the figure takes its place (FIGURES): the eighth figure shows the light shifts and
 the scattering of the clock states by each tone, the ninth the optimum against the initial temperature, the tenth the four initial
@@ -33,12 +32,15 @@ IMAGES = os.path.join(HERE, "images")
 ANNOTATIONS = (LS.Annotation("through F′\u00a0=\u00a01, now coherent", sublevels=(("excited", 1, (0, 1)),)),)   # no-break spaces
 CLAUSES = ["the paths through |1′,0⟩ and |1′,+1⟩, now coherent"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano", "interference", "field", "processes", "starts", "start_states"),
+PAGES = {"README.md": ("summary", "fano", "interference", "field", "processes", "starts", "start_states", "highfield"),
          "details/MODEL.md": ("parameters", "processes_text"), "details/OPTIMUM.md": ("optimum", "starts_text", "start_states_text"),
          "details/FANO.md": ("fano_text", "interference_text"), "details/FIELD.md": ("field_text",)}
 # the figures that take the place of tables (core.figures and core.pages): their numbers and image names
 FIGURES = dict(processes=(8, "fig8_shifts"), starts=(9, "fig9_starts"), start_states=(10, "fig10_start_states"),
                truncation="figV1_truncation", routes="figV2_routes")
+# the section on the optimum at high field (core.pages.highfield_block): the numbers of its tables and figures, and the names of its images
+HIGH_NUMBERS = dict(table=5, transitions=6, scheme=11, cooling=12, fano=13, shifts=14)
+HIGH_NAMES = dict(scheme="fig11_highfield", cooling="fig12_two_optima", fano="fig13_highfield_fano", shifts="fig14_highfield_shifts")
 
 
 def optima_and_validations():
@@ -167,13 +169,16 @@ def page_content():
                                        "noise of %.1f mG rms along the axis, against %.1f mG in %s: the paths through F′ = 1 change the tolerance "
                                        "to field noise along the axis by less than %s percent." % (doubling["axial"], doubling["axial_prev"], link6,
                                                                                                    change))
+    if os.path.exists(os.path.join(RESULTS, "optimum_highfield.json")):
+        blocks.update(pages.highfield_block(PROBLEM, RESULTS, CHAPTER, HIGH_NUMBERS, HIGH_NAMES,
+                                            "that begins at the optimum at high field of chapter 6, within ±%g G," % PROBLEM.B_RANGE_G))
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig1_scheme", CLAUSES)
     content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}
     if os.path.exists(os.path.join(RESULTS, "refined_field.json")):         # the field and delta_eff refined (run.py refine)
         vvalues.update(pages.refine_values(RESULTS))
     content["details/VALIDATION.md"] = (vblocks, vvalues)
-    content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER)        # navigation, result, details bar, contents
+    content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER)        # navigation, result, contents
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     return pages.restrict(HERE, content)
 
@@ -198,5 +203,7 @@ if __name__ == "__main__":
     sources = [path(O.filename(kind, st)) for st in optima for kind in ("optimum", "validation")]
     figures.truncation_figure(optima, validations, IMAGES, sources, FIGURES["truncation"])
     figures.routes_figure(optima, validations, IMAGES, sources, FIGURES["routes"])
+    if os.path.exists(os.path.join(RESULTS, "optimum_highfield.json")):
+        figures.highfield_figures(PROBLEM, RESULTS, IMAGES, HIGH_NAMES)
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

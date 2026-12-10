@@ -1,9 +1,10 @@
 """Tests of the structure of every chapter folder, so that a chapter cannot bypass the shared code: it holds the six files of the layout, its
 figures are saved through core/figures.py (which records the results they were drawn from) and its level scheme is drawn there, its pages
 are synchronized through core/pages.py, its checks call core/chapter.py, and its pages carry the generated parameter and optimum tables.
-A chapter whose page is split (core.pages, split=True) keeps its appendix, its validation and its other pages in its folder details/, and its
-README.md shows every figure of images/ in the order of their numbers, in at most README_WORDS words with the captions; every relative link
-of its pages leads to a file."""
+Every chapter holds its text in README.md, one section per topic with its figures, and its appendix and validation beside it: README.md
+shows every figure of images/ in the order of their numbers, and VALIDATION.md the figures of the validation; every relative link of its
+pages leads to a file. A chapter whose page is split (a folder details/) keeps its appendix, its validation and its other pages there, and
+its README.md shows every figure of images/ in order, in at most README_WORDS words with the captions."""
 import ast
 import os
 import re
@@ -83,6 +84,30 @@ def split_problems(folder):
     return p
 
 
+def merged_problems(folder):
+    """the problems of a chapter whose text stands in README.md: a figure of images/ that README.md does not show, or shows out of order, a
+    figure of the validation that VALIDATION.md does not show, and a relative link of its pages that leads to no file"""
+    p = []
+    number = lambda name: int(re.match(r"fig(\d+)", name).group(1))
+    images = os.listdir(os.path.join(folder, "images"))
+    figures = sorted((f[:-4] for f in images if re.match(r"fig\d+.*\.png$", f)), key=number)
+    pages = [f for f in ("README.md", "APPENDIX.md", "VALIDATION.md") if os.path.exists(os.path.join(folder, f))]
+    text = {f: open(os.path.join(folder, f), encoding="utf-8").read() for f in pages}
+    shown = [m.group(1) for m in re.finditer(r"!\[[^\]]*\]\(images/(fig\d+[^)]*)\.png\)", text["README.md"])]
+    p += ["README.md does not show %s" % name for name in figures if name not in shown]
+    if [name for name in shown if name in figures] != figures:
+        p.append("README.md shows the figures out of order: %s" % ", ".join(shown))
+    for name in sorted(f[:-4] for f in images if re.match(r"figV\d+.*\.png$", f)):
+        if "images/%s.png" % name not in text.get("VALIDATION.md", ""):
+            p.append("VALIDATION.md does not show %s" % name)
+    for page in pages:
+        for target in LINK.findall(re.sub(r"```.*?```", "", text[page], flags=re.S)):
+            path = target.split("#")[0]
+            if path and "://" not in path and not os.path.exists(os.path.join(folder, path)):
+                p.append("%s links to %s, which does not exist" % (page, target))
+    return p
+
+
 def problems(folder):
     theory = os.path.basename(folder) == THEORY
     split = os.path.isdir(os.path.join(folder, DETAILS))
@@ -115,6 +140,8 @@ def problems(folder):
               if "<!-- begin %s -->" % b not in text]
     if split and "README.md" not in missing:
         p += split_problems(folder)
+    elif "README.md" not in missing and os.path.isdir(os.path.join(folder, "images")):
+        p += merged_problems(folder)
     return p
 
 
@@ -150,6 +177,22 @@ found = problems(plant)
 shutil.rmtree(plant)
 report("the structure test refuses a split page that is too long, hides a figure, shows two out of order, keeps its appendix outside "
        "details/ and links to a missing page", len(found) == 5, "; ".join(found))
+
+# and a chapter whose text stands in README.md that hides a figure, shows two out of order, hides a figure of its validation and links to a
+# missing page
+plant = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_plant_merged")
+os.makedirs(os.path.join(plant, "images"), exist_ok=True)
+for name in ("fig1_scheme", "fig2_map", "fig3_optimum", "figV1_truncation"):
+    open(os.path.join(plant, "images", name + ".png"), "w").close()
+for name, text in {"README.md": tables + "![a](images/fig2_map.png)\n![b](images/fig1_scheme.png)\n[c](MISSING.md)\n", "APPENDIX.md": "# page\n",
+                   "VALIDATION.md": "# page\n", "run.py": "\n", "plots.py": "pages.sync_all(HERE, c)\n",
+                   "checks.py": "chapter.manifold(HERE, P, c)\n"}.items():
+    with open(os.path.join(plant, name), "w") as f:
+        f.write(text)
+found = problems(plant)
+shutil.rmtree(plant)
+report("the structure test refuses a chapter page that hides a figure, shows two out of order, hides a figure of its validation and links to "
+       "a missing page", len(found) == 4, "; ".join(found))
 
 for chapter in sorted(d for d in os.listdir(ROOT) if d[:2].isdigit() and os.path.isdir(os.path.join(ROOT, d))):
     found = problems(os.path.join(ROOT, chapter))
