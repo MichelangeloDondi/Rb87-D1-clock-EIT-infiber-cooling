@@ -22,6 +22,8 @@
                                                             modulator that the model omits (orders -2, -1 and +2) added as tones
     python run.py start_states  results/start_states.json  <n>(t) at the default optimum from four internal states: |1,-1> and
                                                             equal mixtures over F = 1, F = 2 and all eight ground sublevels
+    python run.py far           results/far.json            <n> at the optimum with the laboratory tones held, with and without the
+                                                            couplings of the tones to the other ground hyperfine level
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 6 with the excited sublevels |1',0> and |1',+1> added to the two coherent blocks (core.d1.CLOCK_F1_BLOCK and
@@ -118,9 +120,10 @@ STAGES["tolerance"] = lambda st: MF.run_highfield_tolerance(PROBLEM, RESULTS)
 STAGES["sweep"] = lambda st: MF.run_field_sweep(PROBLEM, RESULTS)
 STAGES["refine"] = lambda st: MF.run_refine_field(PROBLEM, RESULTS)
 STAGES["highcurves"] = lambda st: MF.run_highfield_curves(PROBLEM, RESULTS)
-ONCE = {"refine", "highcurves", "start_states", "tolerance", "sweep", "restart", "continue", "highfield", "map", "transfer", "previous", "field", "fixed", "sidebands"}
+STAGES["far"] = lambda st: MF.run_far(PROBLEM, RESULTS)
+ONCE = {"far", "refine", "highcurves", "start_states", "tolerance", "sweep", "restart", "continue", "highfield", "map", "transfer", "previous", "field", "fixed", "sidebands"}
 ORDER = ["optimum:default", "resume:default", "optimum:colder", "optimum:hotter", "resume", "map", "validation", "transfer", "previous",
-         "restart", "highfield", "continue", "field", "fixed", "sidebands", "start_states", "tolerance", "sweep", "refine", "highcurves"]
+         "restart", "highfield", "continue", "field", "fixed", "sidebands", "start_states", "tolerance", "sweep", "refine", "highcurves", "far"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

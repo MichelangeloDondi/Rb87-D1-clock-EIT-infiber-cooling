@@ -27,7 +27,7 @@ With the settings optimized for the initial temperature of 200/30 µK (radial/ax
 *Table 7.1. The optima of chapters 6 and 7 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
 
 <!-- begin contents -->
-**Contents:** [Model and parameters](#model-and-parameters) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile and the two Λ systems](#fano-profile-and-the-two-λ-systems) · [Magnetic field](#magnetic-field) · [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) · [The optimum against the initial temperature](#the-optimum-against-the-initial-temperature) · [Initial internal state](#initial-internal-state) · [Search with the opposite sign of f_A](#search-with-the-opposite-sign-of-f_a) · [The optimum at high field](#the-optimum-at-high-field)
+**Contents:** [Model and parameters](#model-and-parameters) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile and the two Λ systems](#fano-profile-and-the-two-λ-systems) · [Magnetic field](#magnetic-field) · [The optimum at high field](#the-optimum-at-high-field) · [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) · [The optimum against the initial temperature](#the-optimum-against-the-initial-temperature) · [Initial internal state](#initial-internal-state) · [Search with the opposite sign of f_A](#search-with-the-opposite-sign-of-f_a)
 <!-- end contents -->
 
 ## Model and parameters
@@ -42,64 +42,11 @@ At the optimum the control is detuned to the blue by Δ/2π = <!--v:Delta-->45.4
 
 ![The D1 manifold with the paths through F′ = 1 at the optimum](images/fig1_scheme.png)
 
-*__Fig. 7.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ The optimum of [Table 7.4](#optimum-tolerances-and-initial-temperatures). (a) Both Λ systems of the probe and the control are coherent through both excited hyperfine levels: the clock pair through |2′,0⟩ and |1′,0⟩ (vermilion), and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple), each with the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum. An excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it. Each tone also drives the other ground hyperfine level, about 6.8 GHz from resonance: the arrows of these couplings end in the bands beyond the cuts above and below 5P₁/₂. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right: the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of Table 7.2, and a label at the edge of a panel names a virtual level that lies beyond the panel. <!--v:annotations-->Red marks what this chapter adds: the paths through |1′,0⟩ and |1′,+1⟩, now coherent.<!--/v-->*
+*__Fig. 7.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ The optimum of [Table 7.3](#optimum-tolerances-and-initial-temperatures). (a) Both Λ systems of the probe and the control are coherent through both excited hyperfine levels: the clock pair through |2′,0⟩ and |1′,0⟩ (vermilion), and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple), each with the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum. An excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it. Each tone also drives the other ground hyperfine level, about 6.8 GHz from resonance: the model includes these couplings, which the legend names and the scheme does not draw. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right: the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of the table under (a), and a label at the edge of a panel names a virtual level that lies beyond the panel. <!--v:annotations-->Red marks what this chapter adds: the paths through |1′,0⟩ and |1′,+1⟩, now coherent.<!--/v-->*
 
 <!-- begin transitions -->
-| arrow | tone | transition | dipole | Ω/2π (MHz) | D/2π (MHz) | s |
-|---|---|---|---|---|---|---|
-| a2 | control | \|2,−1⟩→\|2′,−2⟩ | 1/6 | 6.14 | +45.4 | 9.1 × 10⁻³ |
-| b1 | control | \|2,0⟩→\|1′,−1⟩ | 1/12 | 4.34 | +862.1 | 1.3 × 10⁻⁵ |
-| b2 | control | \|2,0⟩→\|2′,−1⟩ | 1/4 | 7.51 | +45.4 | 1.4 × 10⁻² |
-| c1 | control | \|2,+1⟩→\|1′,0⟩ | 1/4 | 7.51 | +862.1 | 3.8 × 10⁻⁵ |
-| c2 | control | \|2,+1⟩→\|2′,0⟩ | 1/4 | 7.51 | +45.4 | 1.4 × 10⁻² |
-| d1 | control | \|2,+2⟩→\|1′,+1⟩ | 1/2 | 10.63 | +862.2 | 7.6 × 10⁻⁵ |
-| d2 | control | \|2,+2⟩→\|2′,+1⟩ | 1/6 | 6.14 | +45.5 | 9.1 × 10⁻³ |
-| w2 | control | \|1,−1⟩→\|2′,−2⟩ | 1/2 | 10.63 | −6789.2 | 1.2 × 10⁻⁶ |
-| x1 | control | \|1,0⟩→\|1′,−1⟩ | 1/12 | 4.34 | −5972.6 | 2.6 × 10⁻⁷ |
-| x2 | control | \|1,0⟩→\|2′,−1⟩ | 1/4 | 7.51 | −6789.3 | 6.1 × 10⁻⁷ |
-| y1 | control | \|1,+1⟩→\|1′,0⟩ | 1/12 | 4.34 | −5972.7 | 2.6 × 10⁻⁷ |
-| y2 | control | \|1,+1⟩→\|2′,0⟩ | 1/12 | 4.34 | −6789.3 | 2.0 × 10⁻⁷ |
-| e1 | probe | \|1,−1⟩→\|1′,0⟩ | 1/12 | 0.52 | +862.1 | 1.8 × 10⁻⁷ |
-| e2 | probe | \|1,−1⟩→\|2′,0⟩ | 1/12 | 0.52 | +45.5 | 6.5 × 10⁻⁵ |
-| f1 | probe | \|1,0⟩→\|1′,+1⟩ | 1/12 | 0.52 | +862.1 | 1.8 × 10⁻⁷ |
-| f2 | probe | \|1,0⟩→\|2′,+1⟩ | 1/4 | 0.90 | +45.4 | 1.9 × 10⁻⁴ |
-| g2 | probe | \|1,+1⟩→\|2′,+2⟩ | 1/2 | 1.27 | +45.4 | 3.9 × 10⁻⁴ |
-| o1 | probe | \|2,−2⟩→\|1′,−1⟩ | 1/2 | 1.27 | +7696.7 | 1.4 × 10⁻⁸ |
-| o2 | probe | \|2,−2⟩→\|2′,−1⟩ | 1/6 | 0.73 | +6880.0 | 5.7 × 10⁻⁹ |
-| p1 | probe | \|2,−1⟩→\|1′,0⟩ | 1/4 | 0.90 | +7696.7 | 6.8 × 10⁻⁹ |
-| p2 | probe | \|2,−1⟩→\|2′,0⟩ | 1/4 | 0.90 | +6880.1 | 8.5 × 10⁻⁹ |
-| q1 | probe | \|2,0⟩→\|1′,+1⟩ | 1/12 | 0.52 | +7696.8 | 2.3 × 10⁻⁹ |
-| q2 | probe | \|2,0⟩→\|2′,+1⟩ | 1/4 | 0.90 | +6880.1 | 8.5 × 10⁻⁹ |
-| r2 | probe | \|2,+1⟩→\|2′,+2⟩ | 1/6 | 0.73 | +6880.1 | 5.7 × 10⁻⁹ |
-| h2 | F = 1 repumper | \|1,−1⟩→\|2′,−2⟩ | 1/2 | 1.79 | +1020.5 | 1.5 × 10⁻⁶ |
-| i1 | F = 1 repumper | \|1,0⟩→\|1′,−1⟩ | 1/12 | 0.73 | +1837.1 | 7.9 × 10⁻⁸ |
-| i2 | F = 1 repumper | \|1,0⟩→\|2′,−1⟩ | 1/4 | 1.27 | +1020.4 | 7.7 × 10⁻⁷ |
-| j1 | F = 1 repumper | \|1,+1⟩→\|1′,0⟩ | 1/12 | 0.73 | +1837.0 | 7.9 × 10⁻⁸ |
-| j2 | F = 1 repumper | \|1,+1⟩→\|2′,0⟩ | 1/12 | 0.73 | +1020.4 | 2.6 × 10⁻⁷ |
-| s2 | F = 1 repumper | \|2,−1⟩→\|2′,−2⟩ | 1/6 | 1.04 | +7855.1 | 8.7 × 10⁻⁹ |
-| t1 | F = 1 repumper | \|2,0⟩→\|1′,−1⟩ | 1/12 | 0.73 | +8671.7 | 3.6 × 10⁻⁹ |
-| t2 | F = 1 repumper | \|2,0⟩→\|2′,−1⟩ | 1/4 | 1.27 | +7855.1 | 1.3 × 10⁻⁸ |
-| u1 | F = 1 repumper | \|2,+1⟩→\|1′,0⟩ | 1/4 | 1.27 | +8671.8 | 1.1 × 10⁻⁸ |
-| u2 | F = 1 repumper | \|2,+1⟩→\|2′,0⟩ | 1/4 | 1.27 | +7855.1 | 1.3 × 10⁻⁸ |
-| v1 | F = 1 repumper | \|2,+2⟩→\|1′,+1⟩ | 1/2 | 1.79 | +8671.9 | 2.1 × 10⁻⁸ |
-| v2 | F = 1 repumper | \|2,+2⟩→\|2′,+1⟩ | 1/6 | 1.04 | +7855.2 | 8.7 × 10⁻⁹ |
-| k1 | F = 2 repumper | \|2,−2⟩→\|1′,−1⟩ | 1/2 | 7.51 | −113.0 | 2.2 × 10⁻³ |
-| k2 | F = 2 repumper | \|2,−2⟩→\|2′,−1⟩ | 1/6 | 4.34 | −929.6 | 1.1 × 10⁻⁵ |
-| l1 | F = 2 repumper | \|2,−1⟩→\|1′,0⟩ | 1/4 | 5.31 | −113.0 | 1.1 × 10⁻³ |
-| l2 | F = 2 repumper | \|2,−1⟩→\|2′,0⟩ | 1/4 | 5.31 | −929.6 | 1.6 × 10⁻⁵ |
-| m1 | F = 2 repumper | \|2,0⟩→\|1′,+1⟩ | 1/12 | 3.07 | −112.9 | 3.7 × 10⁻⁴ |
-| m2 | F = 2 repumper | \|2,0⟩→\|2′,+1⟩ | 1/4 | 5.31 | −929.6 | 1.6 × 10⁻⁵ |
-| n2 | F = 2 repumper | \|2,+1⟩→\|2′,+2⟩ | 1/6 | 4.34 | −929.6 | 1.1 × 10⁻⁵ |
-| z1 | F = 2 repumper | \|1,−1⟩→\|1′,0⟩ | 1/12 | 3.07 | −6947.6 | 9.7 × 10⁻⁸ |
-| z2 | F = 2 repumper | \|1,−1⟩→\|2′,0⟩ | 1/12 | 3.07 | −7764.2 | 7.8 × 10⁻⁸ |
-| aa1 | F = 2 repumper | \|1,0⟩→\|1′,+1⟩ | 1/12 | 3.07 | −6947.6 | 9.7 × 10⁻⁸ |
-| aa2 | F = 2 repumper | \|1,0⟩→\|2′,+1⟩ | 1/4 | 5.31 | −7764.3 | 2.3 × 10⁻⁷ |
-| ab2 | F = 2 repumper | \|1,+1⟩→\|2′,+2⟩ | 1/2 | 7.51 | −7764.3 | 4.7 × 10⁻⁷ |
-
-The arrow names the letter of Fig. 7.1 and the excited hyperfine level F′ that it reaches. D is the detuning of the tone from the transition in the field and the trap light, which shift it by +31.3 MHz (Stark) and by −0.1 to +0.1 MHz (Zeeman). The dipole factor is the line strength |⟨e|er_q|g⟩|² between the eigenstates for the polarization of the tone, in units of |⟨J = 1/2‖er‖J′ = 1/2⟩|², and s = 2Ω²/(Γ² + 4D²) is the saturation parameter. The tones: control (carrier, +z, σ⁻), probe (+1 sideband, −z, σ⁺), F = 1 repumper (+1 sideband, +z, σ⁻) and F = 2 repumper (carrier, −z, σ⁺). δ/2π = +24.84 kHz is the detuning of e2 minus that of c2. δ/2π = −57.43 kHz is the detuning of f2 minus that of d2. The dark state of |1,0⟩ and |2,+2⟩ through |2′,+1⟩ lies δ/2π = −0.06 MHz from two-photon resonance: the detuning of the probe on |1,0⟩→|2′,+1⟩ minus that of the control on |2,+2⟩→|2′,+1⟩. The visual cuts of Fig. 7.1 remove the D1 frequency, 377.107 463 380(11) THz (794.978 851 156(23) nm in vacuum), and the ground hyperfine splitting, 6.834 682 610 904 290(90) GHz, the literature values with their uncertainties in the last digits [D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), Tables 4 and 5, from G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991) and S. Bize et al., Europhys. Lett. **45**, 558 (1999)].
+The visual cuts of Fig. 7.1 remove the D1 frequency, 377.107 463 380(11) THz (794.978 851 156(23) nm in vacuum), and the ground hyperfine splitting, 6.834 682 610 904 290(90) GHz, the literature values with their uncertainties in the last digits [D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), Tables 4 and 5, from G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991) and S. Bize et al., Europhys. Lett. **45**, 558 (1999)].
 <!-- end transitions -->
-
-*Table 7.2. The transitions of Fig. 7.1, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, the couplings 6 to 9 GHz from resonance to the other ground hyperfine level included.*
 
 ### Parameters
 
@@ -109,7 +56,7 @@ The arrow names the letter of Fig. 7.1 and the excited hyperfine level F′ that
 | paths through F′ = 1, coherent | each Λ system also through \|1′,0⟩ or \|1′,+1⟩ | the master equation keeps both excited sublevels of each Λ system, and the two paths interfere |
 <!-- end parameters -->
 
-*Table 7.3. The parameters that this chapter adds or changes. Every other parameter keeps its value from the previous chapters, beginning with [Table 1.2](../01_three_level/README.md#parameters).*
+*Table 7.2. The parameters that this chapter adds or changes. Every other parameter keeps its value from the previous chapters, beginning with [Table 1.2](../01_three_level/README.md#parameters).*
 
 ## Optimum, tolerances and initial temperatures
 
@@ -137,7 +84,7 @@ The arrow names the letter of Fig. 7.1 and the excited hyperfine level F′ that
 | stationary ⟨n⟩ | 4.5 × 10⁻³ |
 <!-- end optimum -->
 
-*Table 7.4. The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it.*
+*Table 7.3. The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it.*
 
 ### Map
 
@@ -211,48 +158,25 @@ These scans and averages re-tune the four tones at each field, so that the contr
 
 <!--v:doubling_text-->With the tones held at their frequencies at the optimum, ⟨n⟩ after 10 ms doubles under a quasi-static field noise of 13.6 mG rms in each Cartesian component or 24.9 mG rms along the axis, against 13.4 and 25.2 mG in [chapter 6](../06_second_dark_state/README.md): the paths through F′ = 1 change the tolerance to field noise by less than 2 percent.<!--/v-->
 
-## Clock-state light shifts and scattering
-
-<!-- begin processes_text -->
-![Light shifts and scattering of the clock states](images/fig8_shifts.png)
-
-*__Fig. 7.8. Light shifts and scattering of the clock states by each tone.__ At the optimum, through the couplings that the master equation eliminates. (a) The light shift of |1,−1⟩ (filled) and of |2,+1⟩ (hatched) by each tone and by the four together, and (b) the rate at which each tone excites them, on a logarithmic scale. A 0 marks a tone whose couplings to a clock state all lie in its coherent block, which the master equation keeps.*
-<!-- end processes_text -->
-
-Together the tones shift |1,−1⟩ by <!--v:shift_g1-->−4.0<!--/v--> kHz and |2,+1⟩ by <!--v:shift_g2-->−4.9<!--/v--> kHz (Fig. 7.8a). Through the same couplings the tones empty |1,−1⟩, the main component of the dark state, at <!--v:rate_g1-->5.3 × 10¹<!--/v--> s⁻¹, the largest share through the <!--v:dominant-->F = 1 repumper<!--/v-->, <!--v:rate_dominant-->2.8 × 10¹<!--/v--> s⁻¹ (Fig. 7.8b). After 10 ms a fraction <!--v:outside-->0.17<!--/v--> of the atoms is outside the clock pair, mostly in <!--v:outside_1-->|1,0⟩<!--/v--> (<!--v:outside_1_pop-->0.15<!--/v-->) and <!--v:outside_2-->|1,+1⟩<!--/v--> (<!--v:outside_2_pop-->0.01<!--/v-->).
-
-## The optimum against the initial temperature
-
-At the settings of the optimum for 200/30 µK, the initial temperatures of 100/15 and 400/60 µK reach ⟨n⟩ after 10 ms = <!--v:at_default_colder-->4.79 × 10⁻³<!--/v--> and <!--v:at_default_hotter-->6.29 × 10⁻³<!--/v-->. Their own optima lower these by factors of <!--v:gain_colder-->1.06<!--/v--> and <!--v:gain_hotter-->1.14<!--/v--> (Fig. 7.9b).
-
-From 400/60 µK, which has more quanta to remove in 10 ms, the search chooses a stronger probe, which cools faster: from 100/15 to 400/60 µK the probe ratio rises from <!--v:ratio_colder-->0.0488<!--/v--> to <!--v:ratio_hotter-->0.0805<!--/v-->, and the width γ₊/2π of the narrow dressed state from <!--v:width_colder-->35.15<!--/v--> through <!--v:width-->38.69<!--/v--> to <!--v:width_hotter-->42.29<!--/v--> kHz (Fig. 7.9f, g).
-
-<!-- begin starts_text -->
-![The optimum against the initial temperature](images/fig9_starts.png)
-
-*__Fig. 7.9. The optimum against the initial temperature.__ The optimum of each initial temperature, radial/axial, found by its own search. (a) The initial ⟨n⟩. (b) ⟨n⟩ after 10 ms and in the stationary state, and after 10 ms at the settings of the optimum for 200/30 µK (squares). (c) The fraction of atoms lost in 10 ms, with an upper bound where it lies below the resolution of the master equation. (d to i) The detuning Δ/2π of the control, its Rabi frequency Ω_c/2π, the probe ratio Ω_p/Ω_c, the width γ₊/2π of the narrow dressed state, the two-photon detuning δ_eff/2π between the light-shifted clock states and the frequency shift f_A of the backward beam. The back-reflection R is 0.50, at its bound, at every initial temperature.*
-<!-- end starts_text -->
-
-## Initial internal state
-
-Every chapter starts each atom in \|1,−1⟩, one state of the clock pair, as after a complete optical pumping, which the model does not include. The tones themselves pump an atom from the other sublevels: the control empties \|2,−1⟩, \|2,0⟩ and \|2,+2⟩, the probe \|1,+1⟩, and the F = 2 repumper \|2,−2⟩, while \|1,0⟩ is cooled by the second Λ system where it is ([Design choices](../DESIGN.md#sign-of-the-acousto-optic-frequency-shift)). Started from mixtures over several sublevels, at the optimum for 200/30 µK the atom reaches a ⟨n⟩ after 10 ms <!--v:start_low-->+8<!--/v--> to <!--v:start_high-->+10<!--/v--> percent higher (Fig. 7.10b): the pumping slows the first millisecond of the cooling (a), and the clock pair holds a few percent fewer atoms after 10 ms (c).
-
-<!-- begin start_states_text -->
-![Four initial internal states](images/fig10_start_states.png)
-
-*__Fig. 7.10. Four initial internal states.__ At the optimum for 200/30 µK, from |1,−1⟩ and from equal mixtures without coherence over the three sublevels of F = 1, the five of F = 2 and all eight ground sublevels, each with the thermal axial distribution of 200/30 µK (`python run.py start_states`, core.manifold.run_start_states). (a) ⟨n⟩ from each mixture relative to ⟨n⟩ from |1,−1⟩, against time. (b) The change of ⟨n⟩ (filled) and of the population 1 − P₀ outside the axial ground level (hatched) after 10 ms, against the start in |1,−1⟩. (c) The population of the clock pair after 10 ms.*
-<!-- end start_states_text -->
-
-## Search with the opposite sign of f_A
-
-The search repeated from the mirrored setting, with the frequency shift of the acousto-optic modulator (AOM) at f_A > 0, converges after <!--v:other_iterations-->165<!--/v--> iterations at f_A = <!--v:aom_other-->+980<!--/v--> MHz, driven at <!--v:drive_other-->490<!--/v--> MHz, with ⟨n⟩ after 10 ms = <!--v:n10_other-->2.1 × 10⁻²<!--/v-->, <!--v:other_factor-->4.1<!--/v--> times the optimum. Two of its settings end on the bounds of their searched ranges: ε at <!--v:eps_other-->−50<!--/v--> kHz, and δ_eff at <!--v:deff_other-->+300<!--/v--> kHz, <!--v:deff_gap-->1.2<!--/v--> kHz below the axial trap frequency ω_z/2π = <!--v:omega_z-->301.24<!--/v--> kHz, where the two tones approach the resonance of Raman sideband cooling, a scheme this study does not search. With f_A > 0 the F = 2 repumper lies above F′ = 2, far from every F = 2 transition, so that \|2,−2⟩, which only it can empty, is emptied slowly ([Design choices](../DESIGN.md#sign-of-the-acousto-optic-frequency-shift)), and f_A < 0 remains the better sign within the searched ranges.
-
 ## The optimum at high field
 
 <!-- begin highfield -->
-Every photon that the clock pair scatters leaves the atom in |2′,0⟩, which decays out of the clock pair two times in three, into |1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. 0.18](../00_theory/README.md#018-leaks-out-of-the-clock-pair-and-repumpers)). An atom in one of these sublevels is not cooled, and the photons that return it to the clock pair heat it. The magnetic field decides how fast it returns, and ⟨n⟩ after 10 ms has two minima against the field (Fig. 7.12a). Near +59 mG the second Λ system, whose ground sublevel is |1,0⟩, cools the atoms that land there where they are ([Fano profile and the two Λ systems](#fano-profile-and-the-two-λ-systems)). Near +30.0 G the Zeeman shifts bring the probe and the control close to the transitions out of the leak sublevels, and the cooling light itself returns the atoms to the clock pair. Between the two, at 1 G, neither happens: with the settings of the optimum near zero field and of the optimum at high field, ⟨n⟩ after 10 ms is 30 and 31 times its value at the optimum, and 8.7 percent and 12 percent of the atoms are outside the clock pair after 10 ms (Fig. 7.12a, b).
+The magnetic field has two optima, and the second one cools by another mechanism (Fig. 7.8a). The difference lies in what happens to the atoms that leave the clock pair:
 
-The search that begins at the optimum at high field of chapter 6, within ±50 G, converges at B = +30.0 G, with ⟨n⟩ after 10 ms = 8.2 × 10⁻³, 1.58 times that of the optimum near zero field, and 99.4 percent of the atoms in the axial ground level (Table 7.5). Apart from the field, its settings differ little from those of the optimum near zero field: the control is detuned by Δ/2π = 42.7 MHz, against 45.4 MHz, and the Zeeman energy μ_B B/h = 42.0 MHz is close to it, the condition μ_B B = ħΔ that [Sect. 0.23](../00_theory/README.md#023-the-optimum-at-high-field) derives.
+* **Where the atoms leak.** Every photon that the clock pair scatters leaves the atom in |2′,0⟩, which decays out of the clock pair two times in three, into |1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. 0.18](../00_theory/README.md#018-leaks-out-of-the-clock-pair-and-repumpers)). An atom there is not cooled, and the photons that return it to the clock pair heat it.
+* **Near zero field, at +59 mG,** |1,0⟩ is a ground sublevel of the second Λ system, whose narrow resonance the field places on the red sideband ([Fano profile and the two Λ systems](#fano-profile-and-the-two-λ-systems)). The atoms that land there are cooled where they are.
+* **At +30.0 G,** the Zeeman energy μ_B B/h = 42.0 MHz matches the detuning Δ/2π = 42.7 MHz of the probe and the control. The Zeeman shifts then bring the tones within 13 to 29 MHz of the transitions out of the three sublevels, while both stay 42.7 MHz from the transitions of the clock pair, and the cooling light itself returns the leaked atoms to the clock pair.
+* **In between, at 1 G,** neither happens. With the settings of the optimum near zero field and of the optimum at high field, ⟨n⟩ after 10 ms is 30 and 31 times its value at the optimum, and 8.7 percent and 12 percent of the atoms are outside the clock pair after 10 ms (Fig. 7.8a, b).
+
+The minimum lies near μ_B B = ħΔ, where the probe stands midway between the transitions out of |1,0⟩ and |1,+1⟩ and empties both quickly ([Sect. 0.23](../00_theory/README.md#023-the-optimum-at-high-field)).
+
+![The two optima of the field](images/fig8_two_optima.png)
+
+*__Fig. 7.8. The two optima of the field.__ (a) ⟨n⟩ after 10 ms against the axial field, with every other setting of the optimum near zero field (solid) or of the optimum at high field (dashed) held, referred to the transitions shifted at each field, and the two optima (stars). (b) The population outside the clock pair after 10 ms, the same way. (c) ⟨n⟩ against time at each optimum, and its stationary value (dotted). (d) The populations of |1,0⟩, |1,+1⟩ and |2,−1⟩, into which |2′,0⟩ decays out of the clock pair, against time at each optimum. (e, f) ⟨n⟩ after 10 ms, relative to its value at each optimum, against a common change of the powers of the control and the probe, and against the two-photon detuning δ_eff between the light-shifted clock states, every other setting held. The gray line marks a rise by 10 percent.*
+
+The populations of Fig. 7.8d show the two mechanisms. Near zero field |1,0⟩ fills to 30 percent of the atoms at 1.2 ms and keeps 15 percent after 10 ms, where the second Λ system cools them. At high field it holds at most 16 percent, at 0.13 ms, and 0.38 percent after 10 ms, and |1,+1⟩ and |2,−1⟩ stay below 6.2 percent and 0.32 percent: the tones return the atoms that leak to the clock pair instead of cooling them where they land. After 1 ms ⟨n⟩ is 2.6 × 10⁻¹ at high field and 1.4 × 10⁻¹ near zero field (Fig. 7.8c). A common change of the powers by ±3.6 percent, or of δ_eff by more than 12 kHz, raises ⟨n⟩ after 10 ms by 10 percent at high field, against −3.4/+3.3 percent and more than 12 kHz near zero field (Fig. 7.8e, f).
+
+The search that begins at the optimum at high field of chapter 6, within ±50 G, converges at B = +30.0 G, with ⟨n⟩ after 10 ms = 8.2 × 10⁻³, 1.58 times that of the optimum near zero field, and 99.4 percent of the atoms in the axial ground level (Table 7.4). Apart from the field, its settings differ little from those of the optimum near zero field: the control is detuned by Δ/2π = 42.7 MHz, against 45.4 MHz.
 
 | | near zero field | at high field |
 |---|---|---|
@@ -272,74 +196,13 @@ The search that begins at the optimum at high field of chapter 6, within ±50 G,
 | common change of the powers that raises ⟨n⟩ after 10 ms by 10 percent | −3.4/+3.3 percent | ±3.6 percent |
 | change of δ_eff that raises ⟨n⟩ after 10 ms by 10 percent | beyond ±12 kHz | beyond ±12 kHz |
 
-*Table 7.5. The optimum near zero field and the optimum at high field, for the initial temperature of 200/30 µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
+*Table 7.4. The optimum near zero field and the optimum at high field, for the initial temperature of 200/30 µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
 
-![The level scheme at the optimum at high field](images/fig11_highfield.png)
+![The level scheme at the optimum at high field](images/fig9_highfield.png)
 
-*__Fig. 7.11. The level scheme at the optimum at high field.__ At B = +30.0 G, drawn as Fig. 7.1, with the population of each sublevel after 10 ms. Red marks the transitions out of the sublevels into which the atoms leak, which the Zeeman shifts bring within 13 to 29 MHz of the tones, against 42.7 MHz for the transitions of the clock pair.*
+*__Fig. 7.9. The level scheme at the optimum at high field.__ At B = +30.0 G, drawn as Fig. 7.1, with the population of each sublevel after 10 ms. Red marks the transitions out of the sublevels into which the atoms leak, which the Zeeman shifts bring within 13 to 29 MHz of the tones, against 42.7 MHz for the transitions of the clock pair.*
 
-| arrow | tone | transition | dipole | Ω/2π (MHz) | D/2π (MHz) | s |
-|---|---|---|---|---|---|---|
-| a2 | control | \|2,−1⟩→\|2′,−2⟩ | 0.1698 | 6.22 | +14.8 | 8.4 × 10⁻² |
-| b1 | control | \|2,0⟩→\|1′,−1⟩ | 0.0888 | 4.50 | +831.8 | 1.5 × 10⁻⁵ |
-| b2 | control | \|2,0⟩→\|2′,−1⟩ | 0.2486 | 7.52 | +28.8 | 3.4 × 10⁻² |
-| c1 | control | \|2,+1⟩→\|1′,0⟩ | 0.2601 | 7.69 | +859.8 | 4.0 × 10⁻⁵ |
-| c2 | control | \|2,+1⟩→\|2′,0⟩ | 0.2429 | 7.43 | +42.7 | 1.5 × 10⁻² |
-| d1 | control | \|2,+2⟩→\|1′,+1⟩ | 0.5084 | 10.76 | +887.6 | 7.3 × 10⁻⁵ |
-| d2 | control | \|2,+2⟩→\|2′,+1⟩ | 0.1583 | 6.00 | +56.6 | 5.6 × 10⁻³ |
-| w2 | control | \|1,−1⟩→\|2′,−2⟩ | 0.4969 | 10.63 | −6778.2 | 1.2 × 10⁻⁶ |
-| x1 | control | \|1,0⟩→\|1′,−1⟩ | 0.0867 | 4.44 | −6003.4 | 2.7 × 10⁻⁷ |
-| x2 | control | \|1,0⟩→\|2′,−1⟩ | 0.2426 | 7.43 | −6806.4 | 6.0 × 10⁻⁷ |
-| y1 | control | \|1,+1⟩→\|1′,0⟩ | 0.0846 | 4.39 | −6017.3 | 2.7 × 10⁻⁷ |
-| y2 | control | \|1,+1⟩→\|2′,0⟩ | 0.0790 | 4.24 | −6834.5 | 1.9 × 10⁻⁷ |
-| e1 | probe | \|1,−1⟩→\|1′,0⟩ | 0.0820 | 0.50 | +859.8 | 1.7 × 10⁻⁷ |
-| e2 | probe | \|1,−1⟩→\|2′,0⟩ | 0.0878 | 0.52 | +42.7 | 7.3 × 10⁻⁵ |
-| f1 | probe | \|1,0⟩→\|1′,+1⟩ | 0.0801 | 0.49 | +845.7 | 1.7 × 10⁻⁷ |
-| f2 | probe | \|1,0⟩→\|2′,+1⟩ | 0.2573 | 0.88 | +14.7 | 1.8 × 10⁻³ |
-| g2 | probe | \|1,+1⟩→\|2′,+2⟩ | 0.5030 | 1.24 | −13.1 | 4.2 × 10⁻³ |
-| o1 | probe | \|2,−2⟩→\|1′,−1⟩ | 0.4912 | 1.22 | +7624.6 | 1.3 × 10⁻⁸ |
-| o2 | probe | \|2,−2⟩→\|2′,−1⟩ | 0.1755 | 0.73 | +6821.5 | 5.7 × 10⁻⁹ |
-| p1 | probe | \|2,−1⟩→\|1′,0⟩ | 0.2399 | 0.85 | +7652.9 | 6.2 × 10⁻⁹ |
-| p2 | probe | \|2,−1⟩→\|2′,0⟩ | 0.2570 | 0.88 | +6835.7 | 8.4 × 10⁻⁹ |
-| q1 | probe | \|2,0⟩→\|1′,+1⟩ | 0.0782 | 0.49 | +7680.9 | 2.0 × 10⁻⁹ |
-| q2 | probe | \|2,0⟩→\|2′,+1⟩ | 0.2510 | 0.87 | +6849.9 | 8.1 × 10⁻⁹ |
-| r2 | probe | \|2,+1⟩→\|2′,+2⟩ | 0.1636 | 0.71 | +6864.0 | 5.3 × 10⁻⁹ |
-| h2 | F = 1 repumper | \|1,−1⟩→\|2′,−2⟩ | 0.4969 | 1.74 | +952.9 | 1.7 × 10⁻⁶ |
-| i1 | F = 1 repumper | \|1,0⟩→\|1′,−1⟩ | 0.0867 | 0.73 | +1727.7 | 8.8 × 10⁻⁸ |
-| i2 | F = 1 repumper | \|1,0⟩→\|2′,−1⟩ | 0.2426 | 1.21 | +924.7 | 8.6 × 10⁻⁷ |
-| j1 | F = 1 repumper | \|1,+1⟩→\|1′,0⟩ | 0.0846 | 0.72 | +1713.8 | 8.8 × 10⁻⁸ |
-| j2 | F = 1 repumper | \|1,+1⟩→\|2′,0⟩ | 0.0790 | 0.69 | +896.6 | 3.0 × 10⁻⁷ |
-| s2 | F = 1 repumper | \|2,−1⟩→\|2′,−2⟩ | 0.1698 | 1.02 | +7745.9 | 8.6 × 10⁻⁹ |
-| t1 | F = 1 repumper | \|2,0⟩→\|1′,−1⟩ | 0.0888 | 0.74 | +8562.9 | 3.7 × 10⁻⁹ |
-| t2 | F = 1 repumper | \|2,0⟩→\|2′,−1⟩ | 0.2486 | 1.23 | +7759.9 | 1.3 × 10⁻⁸ |
-| u1 | F = 1 repumper | \|2,+1⟩→\|1′,0⟩ | 0.2601 | 1.26 | +8590.9 | 1.1 × 10⁻⁸ |
-| u2 | F = 1 repumper | \|2,+1⟩→\|2′,0⟩ | 0.2429 | 1.22 | +7773.8 | 1.2 × 10⁻⁸ |
-| v1 | F = 1 repumper | \|2,+2⟩→\|1′,+1⟩ | 0.5084 | 1.76 | +8618.7 | 2.1 × 10⁻⁸ |
-| v2 | F = 1 repumper | \|2,+2⟩→\|2′,+1⟩ | 0.1583 | 0.98 | +7787.7 | 7.9 × 10⁻⁹ |
-| k1 | F = 2 repumper | \|2,−2⟩→\|1′,−1⟩ | 0.4912 | 7.48 | −106.5 | 2.5 × 10⁻³ |
-| k2 | F = 2 repumper | \|2,−2⟩→\|2′,−1⟩ | 0.1755 | 4.47 | −909.6 | 1.2 × 10⁻⁵ |
-| l1 | F = 2 repumper | \|2,−1⟩→\|1′,0⟩ | 0.2399 | 5.23 | −78.3 | 2.2 × 10⁻³ |
-| l2 | F = 2 repumper | \|2,−1⟩→\|2′,0⟩ | 0.2570 | 5.41 | −895.4 | 1.8 × 10⁻⁵ |
-| m1 | F = 2 repumper | \|2,0⟩→\|1′,+1⟩ | 0.0782 | 2.98 | −50.2 | 1.8 × 10⁻³ |
-| m2 | F = 2 repumper | \|2,0⟩→\|2′,+1⟩ | 0.2510 | 5.34 | −881.2 | 1.8 × 10⁻⁵ |
-| n2 | F = 2 repumper | \|2,+1⟩→\|2′,+2⟩ | 0.1636 | 4.31 | −867.1 | 1.2 × 10⁻⁵ |
-| z1 | F = 2 repumper | \|1,−1⟩→\|1′,0⟩ | 0.0820 | 3.05 | −6871.3 | 9.9 × 10⁻⁸ |
-| z2 | F = 2 repumper | \|1,−1⟩→\|2′,0⟩ | 0.0878 | 3.16 | −7688.4 | 8.5 × 10⁻⁸ |
-| aa1 | F = 2 repumper | \|1,0⟩→\|1′,+1⟩ | 0.0801 | 3.02 | −6885.4 | 9.6 × 10⁻⁸ |
-| aa2 | F = 2 repumper | \|1,0⟩→\|2′,+1⟩ | 0.2573 | 5.41 | −7716.4 | 2.5 × 10⁻⁷ |
-| ab2 | F = 2 repumper | \|1,+1⟩→\|2′,+2⟩ | 0.5030 | 7.57 | −7744.2 | 4.8 × 10⁻⁷ |
-
-The arrow names the letter of Fig. 7.11 and the excited hyperfine level F′ that it reaches. D is the detuning of the tone from the transition in the field and the trap light, which shift it by +31.3 MHz (Stark) and by −49.2 to +48.8 MHz (Zeeman). The dipole factor is the line strength |⟨e|er_q|g⟩|² between the eigenstates for the polarization of the tone, in units of |⟨J = 1/2‖er‖J′ = 1/2⟩|², and s = 2Ω²/(Γ² + 4D²) is the saturation parameter. The tones: control (carrier, +z, σ⁻), probe (+1 sideband, −z, σ⁺), F = 1 repumper (+1 sideband, +z, σ⁻) and F = 2 repumper (carrier, −z, σ⁺). δ/2π = +38.56 kHz is the detuning of e2 minus that of c2. The dark state of |1,0⟩ and |2,+2⟩ through |2′,+1⟩ lies δ/2π = −41.89 MHz from two-photon resonance: the detuning of the probe on |1,0⟩→|2′,+1⟩ minus that of the control on |2,+2⟩→|2′,+1⟩. The visual cuts of Fig. 7.11 remove the D1 frequency, 377.107 463 380(11) THz (794.978 851 156(23) nm in vacuum), and the ground hyperfine splitting, 6.834 682 610 904 290(90) GHz, the literature values with their uncertainties in the last digits [D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), Tables 4 and 5, from G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991) and S. Bize et al., Europhys. Lett. **45**, 558 (1999)].
-
-*Table 7.6. The transitions of Fig. 7.11 at the optimum at high field, as Table 7.2 gives them near zero field.*
-
-Near zero field the Zeeman shifts are tens of kilohertz, and every transition of the probe and the control lies at nearly the same detuning Δ. At +30.0 G they are 21 MHz per unit of m in the ground state, μ_B B/2h, and 7 MHz in F′ = 2, μ_B B/6h (Fig. 7.11), and they separate the transitions by tens of megahertz. The probe then lies −13.1 MHz from |1,+1⟩ → |2′,+2⟩ and +14.7 MHz from |1,0⟩ → |2′,+1⟩, and the control +14.8 MHz from |2,−1⟩ → |2′,−2⟩ and +28.8 MHz from |2,0⟩ → |2′,−1⟩, while both stay 42.7 MHz from the transitions of the clock pair. Closer to resonance, the tones scatter the atoms out of the leak sublevels several times faster than near zero field, while the dark state of the clock pair keeps the detuning that sets its narrow resonance. The second Λ system, 42 MHz from its two-photon resonance, no longer cools.
-
-![The two optima of the field](images/fig12_two_optima.png)
-
-*__Fig. 7.12. The two optima of the field.__ (a) ⟨n⟩ after 10 ms against the axial field, with every other setting of the optimum near zero field (solid) or of the optimum at high field (dashed) held, referred to the transitions shifted at each field, and the two optima (stars). (b) The population outside the clock pair after 10 ms, the same way. (c) ⟨n⟩ against time at each optimum, and its stationary value (dotted). (d) The populations of |1,0⟩, |1,+1⟩ and |2,−1⟩, into which |2′,0⟩ decays out of the clock pair, against time at each optimum. (e, f) ⟨n⟩ after 10 ms, relative to its value at each optimum, against a common change of the powers of the control and the probe, and against the two-photon detuning δ_eff between the light-shifted clock states, every other setting held. The gray line marks a rise by 10 percent.*
-
-The populations of Fig. 7.12d show the two mechanisms. Near zero field |1,0⟩ fills to 30 percent of the atoms at 1.2 ms and keeps 15 percent after 10 ms, where the second Λ system cools them. At high field it holds at most 16 percent, at 0.13 ms, and 0.38 percent after 10 ms, and |1,+1⟩ and |2,−1⟩ stay below 6.2 percent and 0.32 percent: the tones return the atoms that leak to the clock pair instead of cooling them where they land. After 1 ms ⟨n⟩ is 2.6 × 10⁻¹ at high field and 1.4 × 10⁻¹ near zero field (Fig. 7.12c). A common change of the powers by ±3.6 percent, or of δ_eff by more than 12 kHz, raises ⟨n⟩ after 10 ms by 10 percent at high field, against −3.4/+3.3 percent and more than 12 kHz near zero field (Fig. 7.12e, f).
+Near zero field the Zeeman shifts are tens of kilohertz, and every transition of the probe and the control lies at nearly the same detuning Δ. At +30.0 G they are 21 MHz per unit of m in the ground state, μ_B B/2h, and 7 MHz in F′ = 2, μ_B B/6h (Fig. 7.9), and they separate the transitions by tens of megahertz. The probe then lies −13.1 MHz from |1,+1⟩ → |2′,+2⟩ and +14.7 MHz from |1,0⟩ → |2′,+1⟩, and the control +14.8 MHz from |2,−1⟩ → |2′,−2⟩ and +28.8 MHz from |2,0⟩ → |2′,−1⟩, while both stay 42.7 MHz from the transitions of the clock pair. Closer to resonance, the tones scatter the atoms out of the leak sublevels several times faster than near zero field, while the dark state of the clock pair keeps the detuning that sets its narrow resonance. The second Λ system, 42 MHz from its two-photon resonance, no longer cools.
 
 With the tones held at their frequencies, the axial field at high field may move by −0.61/+0.55 G before ⟨n⟩ after 10 ms rises by 10 percent, whereas near zero field it rises by 10 percent when the field moves by −10/+9 mG ([Magnetic field](#magnetic-field)). A field of 1 G across the axis lowers ⟨n⟩ after 10 ms at high field by 9.0 percent.
 
@@ -347,20 +210,60 @@ The sign of the field matters here as well. Reversed, at B = −30.0 G, with eve
 
 Averaged over a quasi-static field noise of up to 30 mG rms, along the axis or in every direction, ⟨n⟩ after 10 ms at high field changes by less than 0.1 percent ([Magnetic field](#magnetic-field)).
 
-At high field the dark state of the clock pair keeps its Fano profile, with its narrow peak 0.3 kHz below the red sideband (Fig. 7.13). The second Λ system, 42 MHz from its two-photon resonance, has no narrow peak near the motional sidebands of the clock pair, and the figure leaves it out. Fig. 7.14 gives the light shifts and the scattering of the clock states by each tone there.
+At high field the dark state of the clock pair keeps its Fano profile, with its narrow peak 0.3 kHz below the red sideband (Fig. 7.10). The second Λ system, 42 MHz from its two-photon resonance, has no narrow peak near the motional sidebands of the clock pair, and the figure leaves it out. Fig. 7.11 gives the light shifts and the scattering of the clock states by each tone there.
 
-![Fano profile of the dark state at the optimum at high field](images/fig13_highfield_fano.png)
+![Fano profile of the dark state at the optimum at high field](images/fig10_highfield_fano.png)
 
-*__Fig. 7.13. The Fano profile of the dark state at the optimum at high field, built from its resonances.__ The probe, at the offset ν from its frequency at the optimum, excites the atom through each dressed state with the amplitude A_j(ν) = r_j/(ν − λ_j) (Eq. 2 of [`core/spectrum.py`](../core/spectrum.py)). The amplitudes add to A(ν), and the excitation rate is S(ν) = −2 Im A(ν). (a) Modulus of the amplitude of each resonance and of their sum over the whole spectrum, in units of S₀/2, with S₀ = Ω_p²/Γ the peak rate of the probe transition alone (dotted). The shaded band is the range of (c) to (e). (b) Their phases, those of the response −A_j, which turn by π across each resonance. (c, d) The same around the carrier and the motional sidebands, on a modulus scale that shows the cancellation at the carrier. (e) The spectrum S(ν)/S₀ there, on a logarithmic scale, with its values at the carrier (ν = 0), at the red sideband (ν = +(E₁ − E₀)/ħ, which cools) and at the blue sideband (ν = −(E₁ − E₀)/ħ, which heats). The arrow marks the full width at half maximum of the narrow peak.*
+*__Fig. 7.10. The Fano profile of the dark state at the optimum at high field, built from its resonances.__ The probe, at the offset ν from its frequency at the optimum, excites the atom through each dressed state with the amplitude A_j(ν) = r_j/(ν − λ_j) (Eq. 2 of [`core/spectrum.py`](../core/spectrum.py)). The amplitudes add to A(ν), and the excitation rate is S(ν) = −2 Im A(ν). (a) Modulus of the amplitude of each resonance and of their sum over the whole spectrum, in units of S₀/2, with S₀ = Ω_p²/Γ the peak rate of the probe transition alone (dotted). The shaded band is the range of (c) to (e). (b) Their phases, those of the response −A_j, which turn by π across each resonance. (c, d) The same around the carrier and the motional sidebands, on a modulus scale that shows the cancellation at the carrier. (e) The spectrum S(ν)/S₀ there, on a logarithmic scale, with its values at the carrier (ν = 0), at the red sideband (ν = +(E₁ − E₀)/ħ, which cools) and at the blue sideband (ν = −(E₁ − E₀)/ħ, which heats). The arrow marks the full width at half maximum of the narrow peak.*
 
 The broad resonances (mostly |1′,0⟩ and |2′,0⟩) are the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel of the Λ system, which the control mixes with the excited state. The probe drives all of them from the same state and back, so their amplitudes add before the rate is taken, as those of two resonances do in a Fano profile (a, b). Below the narrow resonance its amplitude and that of the broad ones have nearly opposite phases (d). Where their moduli are equal they cancel (c): the atom is dark, and the probe does not excite the carrier. Above the narrow resonance its phase has turned by π, the amplitudes add, and the narrow peak appears. The best cancellation lies at ν/2π = +21.7 kHz, where the moduli are in the ratio 1.000 and the phases 1.000 π apart, and 2|A|/S₀ falls to 1.0 × 10⁻⁴.
 
 The narrow peak lies −0.3 kHz from the red sideband at +299.2 kHz and is γ/2π = 42.6 kHz wide (full width at half maximum), 7.4 × 10⁻³ Γ. The red sideband is excited 810 times as strongly as the blue one (e).
 
-![Light shifts and scattering of the clock states](images/fig14_highfield_shifts.png)
+![Light shifts and scattering of the clock states](images/fig11_highfield_shifts.png)
 
-*__Fig. 7.14. Light shifts and scattering of the clock states by each tone.__ At the optimum at high field, through the couplings that the master equation eliminates. (a) The light shift of |1,−1⟩ (filled) and of |2,+1⟩ (hatched) by each tone and by the four together, and (b) the rate at which each tone excites them, on a logarithmic scale. Every tone also drives the clock state of the other ground hyperfine level, 6 to 9 GHz from resonance: these couplings shift |1,−1⟩ by −4.83 kHz, through the control and the F = 2 repumper, and |2,+1⟩ by +0.11 kHz, through the probe and the F = 1 repumper. A 0 marks a tone whose couplings to a clock state all lie in its coherent block, which the master equation keeps.*
+*__Fig. 7.11. Light shifts and scattering of the clock states by each tone.__ At the optimum at high field, through the couplings that the master equation eliminates. (a) The light shift of |1,−1⟩ (filled) and of |2,+1⟩ (hatched) by each tone and by the four together, and (b) the rate at which each tone excites them, on a logarithmic scale. Every tone also drives the clock state of the other ground hyperfine level, 6 to 9 GHz from resonance: these couplings shift |1,−1⟩ by −4.83 kHz, through the control and the F = 2 repumper, and |2,+1⟩ by +0.11 kHz, through the probe and the F = 1 repumper. A 0 marks a tone whose couplings to a clock state all lie in its coherent block, which the master equation keeps.*
 <!-- end highfield -->
+
+## Clock-state light shifts and scattering
+
+<!-- begin processes_text -->
+![Light shifts and scattering of the clock states](images/fig12_shifts.png)
+
+*__Fig. 7.12. Light shifts and scattering of the clock states by each tone.__ At the optimum, through the couplings that the master equation eliminates. (a) The light shift of |1,−1⟩ (filled) and of |2,+1⟩ (hatched) by each tone and by the four together, and (b) the rate at which each tone excites them, on a logarithmic scale. A 0 marks a tone whose couplings to a clock state all lie in its coherent block, which the master equation keeps.*
+<!-- end processes_text -->
+
+<!-- begin far -->
+Each tone also drives the sublevels of the other ground hyperfine level, 6 to 9 GHz from resonance: 24 of the 48 couplings of the tones (Fig. 7.12). These couplings are weak, but the dark state lies mostly in |1,−1⟩, and there they act in two ways. They shift it: through them the control and the F = 2 repumper lower |1,−1⟩ by 4.8 kHz, against a narrow resonance 39 kHz wide, so that the probe must be placed with this shift. And they excite it: with them, the eliminated couplings excite |1,−1⟩ at 53 s⁻¹ instead of 28 s⁻¹, and every photon scattered heats the axial motion and may leave the atom outside the clock pair. A model that neglected them, with the laboratory tones of the optimum held, would give ⟨n⟩ after 10 ms = 5.0 × 10⁻³ instead of 5.2 × 10⁻³, 3.3 percent lower, and a stationary ⟨n⟩ 7.5 percent lower (`python run.py far`). The model keeps every coupling of every tone.
+<!-- end far -->
+
+Together the tones shift |1,−1⟩ by <!--v:shift_g1-->−4.0<!--/v--> kHz and |2,+1⟩ by <!--v:shift_g2-->−4.9<!--/v--> kHz (Fig. 7.12a). Through the same couplings the tones empty |1,−1⟩, the main component of the dark state, at <!--v:rate_g1-->5.3 × 10¹<!--/v--> s⁻¹, the largest share through the <!--v:dominant-->F = 1 repumper<!--/v-->, <!--v:rate_dominant-->2.8 × 10¹<!--/v--> s⁻¹ (Fig. 7.12b). After 10 ms a fraction <!--v:outside-->0.17<!--/v--> of the atoms is outside the clock pair, mostly in <!--v:outside_1-->|1,0⟩<!--/v--> (<!--v:outside_1_pop-->0.15<!--/v-->) and <!--v:outside_2-->|1,+1⟩<!--/v--> (<!--v:outside_2_pop-->0.01<!--/v-->).
+
+## The optimum against the initial temperature
+
+At the settings of the optimum for 200/30 µK, the initial temperatures of 100/15 and 400/60 µK reach ⟨n⟩ after 10 ms = <!--v:at_default_colder-->4.79 × 10⁻³<!--/v--> and <!--v:at_default_hotter-->6.29 × 10⁻³<!--/v-->. Their own optima lower these by factors of <!--v:gain_colder-->1.06<!--/v--> and <!--v:gain_hotter-->1.14<!--/v--> (Fig. 7.13b).
+
+From 400/60 µK, which has more quanta to remove in 10 ms, the search chooses a stronger probe, which cools faster: from 100/15 to 400/60 µK the probe ratio rises from <!--v:ratio_colder-->0.0488<!--/v--> to <!--v:ratio_hotter-->0.0805<!--/v-->, and the width γ₊/2π of the narrow dressed state from <!--v:width_colder-->35.15<!--/v--> through <!--v:width-->38.69<!--/v--> to <!--v:width_hotter-->42.29<!--/v--> kHz (Fig. 7.13f, g).
+
+<!-- begin starts_text -->
+![The optimum against the initial temperature](images/fig13_starts.png)
+
+*__Fig. 7.13. The optimum against the initial temperature.__ The optimum of each initial temperature, radial/axial, found by its own search. (a) The initial ⟨n⟩. (b) ⟨n⟩ after 10 ms and in the stationary state, and after 10 ms at the settings of the optimum for 200/30 µK (squares). (c) The fraction of atoms lost in 10 ms, with an upper bound where it lies below the resolution of the master equation. (d to i) The detuning Δ/2π of the control, its Rabi frequency Ω_c/2π, the probe ratio Ω_p/Ω_c, the width γ₊/2π of the narrow dressed state, the two-photon detuning δ_eff/2π between the light-shifted clock states and the frequency shift f_A of the backward beam. The back-reflection R is 0.50, at its bound, at every initial temperature.*
+<!-- end starts_text -->
+
+## Initial internal state
+
+Every chapter starts each atom in \|1,−1⟩, one state of the clock pair, as after a complete optical pumping, which the model does not include. The tones themselves pump an atom from the other sublevels: the control empties \|2,−1⟩, \|2,0⟩ and \|2,+2⟩, the probe \|1,+1⟩, and the F = 2 repumper \|2,−2⟩, while \|1,0⟩ is cooled by the second Λ system where it is ([Design choices](../DESIGN.md#sign-of-the-acousto-optic-frequency-shift)). Started from mixtures over several sublevels, at the optimum for 200/30 µK the atom reaches a ⟨n⟩ after 10 ms <!--v:start_low-->+8<!--/v--> to <!--v:start_high-->+10<!--/v--> percent higher (Fig. 7.14b): the pumping slows the first millisecond of the cooling (a), and the clock pair holds a few percent fewer atoms after 10 ms (c).
+
+<!-- begin start_states_text -->
+![Four initial internal states](images/fig14_start_states.png)
+
+*__Fig. 7.14. Four initial internal states.__ At the optimum for 200/30 µK, from |1,−1⟩ and from equal mixtures without coherence over the three sublevels of F = 1, the five of F = 2 and all eight ground sublevels, each with the thermal axial distribution of 200/30 µK (`python run.py start_states`, core.manifold.run_start_states). (a) ⟨n⟩ from each mixture relative to ⟨n⟩ from |1,−1⟩, against time. (b) The change of ⟨n⟩ (filled) and of the population 1 − P₀ outside the axial ground level (hatched) after 10 ms, against the start in |1,−1⟩. (c) The population of the clock pair after 10 ms.*
+<!-- end start_states_text -->
+
+## Search with the opposite sign of f_A
+
+The search repeated from the mirrored setting, with the frequency shift of the acousto-optic modulator (AOM) at f_A > 0, converges after <!--v:other_iterations-->165<!--/v--> iterations at f_A = <!--v:aom_other-->+980<!--/v--> MHz, driven at <!--v:drive_other-->490<!--/v--> MHz, with ⟨n⟩ after 10 ms = <!--v:n10_other-->2.1 × 10⁻²<!--/v-->, <!--v:other_factor-->4.1<!--/v--> times the optimum. Two of its settings end on the bounds of their searched ranges: ε at <!--v:eps_other-->−50<!--/v--> kHz, and δ_eff at <!--v:deff_other-->+300<!--/v--> kHz, <!--v:deff_gap-->1.2<!--/v--> kHz below the axial trap frequency ω_z/2π = <!--v:omega_z-->301.24<!--/v--> kHz, where the two tones approach the resonance of Raman sideband cooling, a scheme this study does not search. With f_A > 0 the F = 2 repumper lies above F′ = 2, far from every F = 2 transition, so that \|2,−2⟩, which only it can empty, is emptied slowly ([Design choices](../DESIGN.md#sign-of-the-acousto-optic-frequency-shift)), and f_A < 0 remains the better sign within the searched ranges.
 
 [Chapter 8](../08_cloud/README.md) spreads the atoms across the fiber core, where the lattice and the cooling beams are weaker.
 

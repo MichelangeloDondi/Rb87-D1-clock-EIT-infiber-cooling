@@ -36,10 +36,10 @@ PAGES = {"README.md": ("summary", "fano", "interference", "field", "processes", 
          "details/MODEL.md": ("parameters", "processes_text"), "details/OPTIMUM.md": ("optimum", "starts_text"),
          "details/FANO.md": ("fano_text", "interference_text"), "details/FIELD.md": ("field_text",)}
 # the figures that take the place of tables: their numbers and image names
-FIGURES = dict(processes=(8, "fig8_shifts"), starts=(9, "fig9_starts"), truncation="figV1_truncation", routes="figV2_routes")
+FIGURES = dict(processes=(12, "fig12_shifts"), starts=(13, "fig13_starts"), truncation="figV1_truncation", routes="figV2_routes")
 # the section on the optimum at high field (core.pages.highfield_block): the numbers of its tables and figures, and the names of its images
-HIGH_NUMBERS = dict(table=5, transitions=6, scheme=10, cooling=11, fano=12, shifts=13)
-HIGH_NAMES = dict(scheme="fig10_highfield", cooling="fig11_two_optima", fano="fig12_highfield_fano", shifts="fig13_highfield_shifts")
+HIGH_NUMBERS = dict(table=4, cooling=8, scheme=9, fano=10, shifts=11)
+HIGH_NAMES = dict(cooling="fig8_two_optima", scheme="fig9_highfield", fano="fig10_highfield_fano", shifts="fig11_highfield_shifts")
 # how core.figures.fano_figure draws the spectrum of the second Lambda system in panel (e) (core.figures.SECOND and SYSTEM_MARKS)
 SECOND_LINE = "solid purple line with square markers"
 

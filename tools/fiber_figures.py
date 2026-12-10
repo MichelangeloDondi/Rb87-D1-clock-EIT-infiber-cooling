@@ -16,17 +16,22 @@ Every scale of a photograph, in pixels per micrometer, and every center comes fr
 each was measured.
 
 The face. Panel (a) is the 1064 nm light guided in the core, with the kagome region lit around it, in the false colors of the camera and
-freed of its interference fringes, (b) a microscope image of the whole facet and (c) a closer image of the core under oblique
-illumination. The scale of (b) comes from the cladding, whose radius is 158 um: a circle fitted to its edge gives its radius in pixels.
-The scale of (a) is that of the photograph of which it is a crop, and the scale of (c) comes from the circle inscribed in the core, 49 um
-in diameter. Each panel has its own scale bar, and (c) is as tall as (a) and (b) together.
+freed of its interference fringes, (b) the core of the test fiber photographed with the FLIR camera, as test-fiber processes it (below),
+in a square of the full height of the frame centered on the core in x, and (c) a closer image of the core under oblique illumination. The
+scale of (a) is that of the photograph of which it is a crop, and the scales of (b) and (c) come from the circle through the six nearest
+apices of the core contour, 49 um in diameter. Each panel has its own scale bar, and (c) is as tall as (a) and (b) together. face reads the
+processed photograph that test-fiber writes.
 
 The test fiber. test-fiber processes unfiltered/test_fiber_core_flir.png, a photograph of the face of the test fiber taken with the
 FLIR camera: the 1064 nm light guided in the core, and the kagome region lit by an LED whose light reaches the face at 20 degrees. Three
 steps, each recorded with its numbers in unfiltered/test_fiber_core_flir_processing.json:
   1. The grid of fringes of the camera is removed by the method local of tools/fringe_filter.py within the disk of FLIR_REGION_FRACTION
-     times the inscribed radius of the core, where the coherent light is, with the settings of CAMERAS. The light of the LED carries no
-     fringes, so the walls and the cells outside that disk are left as they were.
+     times the inscribed radius of the core, where the coherent light is, with the settings of CAMERAS: at the wave vectors that stand out
+     of the spectrum of the disk, then in further passes, at most FLIR_PASSES, at whatever still stands out by FLIR_RESIDUAL_SIGNIFICANCE
+     within four band widths of a wave vector already removed, the part of a fringe that a drift of its amplitude or phase across the core
+     broadened, until nothing does. The record gives the significance of every wave vector in the disk before and after, and away from
+     the core and from the edges of the frame, where none stands out of the noise: the light of the LED carries no fringes, so the walls
+     and the cells outside the disk are left as they were.
   2. The uneven illumination by the LED is divided out: a plane, a + b x + c y, is fitted by least squares to the logarithm of the
      image smoothed by a Gaussian of ILLUMINATION_SMOOTH_PX pixels, over the pixels beyond ILLUMINATION_OUTSIDE times the inscribed radius,
      lit by the LED alone, and the image is divided by its exponential, which is 1 at the center of the core.
@@ -40,25 +45,34 @@ pixels), NAME_mode.json (the scale, the vertex direction of the hexagonal core, 
 (the record of the fringe filter) and calib.json (the calibration of the scale). It writes a crop of +-40 um around the center of the
 light as a 16-bit PNG, the counts times 100 clipped at 0, with 65535 at the pixels left out, and a JSON record.
 
-profile reads only these two files. Two models are fitted by least squares to the image, background subtracted, averaged over blocks of
+profile reads only these two files. Three models are fitted by least squares to the image, background subtracted, averaged over blocks of
 about BIN_UM, on the blocks within FIT_RADIUS_UM of the center that hold no pixel left out:
   - a two-dimensional elliptical Gaussian: amplitude, center, two 1/e^2 radii and the direction of the first,
-  - a logistic hexagon, a flat top on a regular hexagon whose edge falls as a logistic function of the hexagonal distance d from the
-    center, the largest projection on the three directions of the midpoints of the sides: I = H / (1 + exp((d - r0) / s)). Every line of
-    constant intensity is a regular hexagon, of inscribed radius r0 at half of H, r0 - s ln 9 at 90 percent and r0 + s ln 9 at 10 percent.
-    Free are the center, H, r0, the edge width s and the direction theta of one vertex. The fit starts from the vertex direction of the
-    core, and from 20 degrees on either side of it, and keeps the best of the three.
-The figure shows the photograph with the hexagons at 90 and 10 percent of H and with six cuts through the center of the logistic hexagon,
-V1 to V3 through opposite vertices of its hexagons and S1 to S3 through the midpoints of opposite sides, the residual of each model in
-percent of the peak, and the data, the sections of both models and both residuals along the six cuts. The half-width h of a cut is half
-the distance between its outermost crossings of 1/e^2 of its own maximum. For a hexagon the ratio hV/hS of the mean half-widths along the
-two kinds of cut is 2/sqrt(3) = 1.155, and for a circle it is 1. A second figure, NAME_3d, shows the shape at a glance in four panels:
-(a) the photograph, its intensity averaged over blocks of SURFACE_BIN_UM, as a surface over a disk of radius SURFACE_RADIUS_UM around the
-center of the logistic hexagon, cut where the frame of the photograph is nearer, in the colors of a perceptually uniform color map whose
-top is bright, with its color bar in units of the peak, (b) the lines of the photograph and of both models at LEVELS of the peak, seen
-from above, and (c) and (d) the Gaussian and the logistic hexagon as surfaces in the colors of their lines, orange and blue. A light from the
-front left of the viewer shades every surface: a face that slopes toward it is lightened toward white and one that slopes away is
-darkened, by SHADE times the change of its Lambertian reflectance from that of a level face, so that a level face keeps its color.
+  - the rounded logistic hexagon, a flat top on a regular hexagon with rounded corners whose edge falls as a logistic function:
+    I = H / (1 + exp((d - r0) / s)), d the inscribed radius of the rounded regular hexagon through the point, whose corners are circular
+    arcs of kappa times its inscribed radius (rounded_hexagon_distance). Every line of constant intensity is the same rounded hexagon,
+    scaled: of inscribed radius r0 and corner radius rho = kappa r0 at half of H, of inscribed radius r0 - s ln 9 at 90 percent and
+    r0 + s ln 9 at 10 percent. kappa = 0 gives the regular hexagon with sharp corners and kappa = 1 a disk. Free are the center, H, r0,
+    the edge width s, the direction theta of one vertex and kappa. The fit starts from the fit with sharp corners and from the roundings
+    KAPPA_STARTS, and keeps the best,
+  - the same model with sharp corners, kappa = 0, for comparison. Its fit starts from the vertex direction of the core, and from 20
+    degrees on either side of it, and keeps the best of the three.
+The uncertainty of every parameter is its jackknife standard error over JACKKNIFE_SECTORS equal sectors of angle around the center, each
+left out in turn, which measures how consistently the sides of the photograph determine it; the uncertainty of the scale comes on top. The
+correlations of the parameters of the rounded logistic hexagon come from the Jacobian of its fit. The figure shows the photograph with the
+rounded hexagons at 90 and 10 percent of H and with six cuts through the center of the rounded logistic hexagon, V1 to V3 through opposite
+vertices of its hexagons and S1 to S3 through the midpoints of opposite sides, the residual of the Gaussian and of the rounded logistic
+hexagon in percent of the peak, and the data, the sections of both models and both residuals along the six cuts. The half-width h of a cut
+is half the distance between its outermost crossings of 1/e^2 of its own maximum. For a hexagon the ratio hV/hS of the mean half-widths
+along the two kinds of cut is 2/sqrt(3) = 1.155, and for a circle it is 1. A second figure, NAME_3d, shows the shape at a glance in seven
+panels, all centered on the center of the rounded logistic hexagon: (a) the photograph in two dimensions, in the colors of a perceptually
+uniform color map whose top is bright, with its color bar in units of the peak, (b) the lines of the photograph and of both models at
+LEVELS of the peak, (c) the photograph, its intensity averaged over blocks of SURFACE_BIN_UM, as a surface over a disk of radius
+SURFACE_RADIUS_UM, cut where the frame of the photograph is nearer, in the colors of (a), (d) and (e) the Gaussian and the rounded logistic
+hexagon as surfaces in the colors of their lines, orange and blue, and (f) and (g) the photograph minus each of them as a surface, both on
+one height and color scale, in a diverging color map with its color bar. A light from the front left of the viewer shades every surface: a
+face that slopes toward it is lightened toward white and one that slopes away is darkened, by SHADE (RESIDUAL_SHADE for the residuals)
+times the change of its Lambertian reflectance from that of a level face, so that a level face keeps its color.
 
 Angles are measured in the photograph, from its x axis (the columns, to the right) toward its y axis (the rows, downward). The
 figures show the photographs as taken, with y pointing up on their axes.
@@ -96,14 +110,19 @@ def calibration():
 
 # the face ---------------------------------------------------------------------------------------------------------------------------------
 MODE_FILE = "guided_mode_in_core.png"            # (a), the guided light with the kagome region lit, de-fringed, in false colors
-WIDE_FILE = "fiber_facet_wide.jpg"               # (b), the whole facet
 CORE_FILE = "fiber_facet_core.jpg"               # (c), the core under oblique illumination
-WIDE_HALF_UM = 174.0             # half the field of (b), centered on the cladding: the largest square inside the image
+WIDE_FILE = "fiber_facet_wide.jpg"               # the whole facet, under the author's microscope, whose calibration the self-test checks
 CORE_HALF_UM = 90.0              # half the field of (c), centered on the core
 
 # the test fiber, photographed with the FLIR camera ------------------------------------------------------------------------------------------
 FLIR_FILE = "test_fiber_core_flir.png"           # the processed photograph, and in unfiltered/ the photograph as recorded
 FLIR_REGION_FRACTION = 0.92      # the fringes are sought and removed within this fraction of the inscribed radius of the core
+FLIR_PASSES = 6                  # after the first pass of the fringe filter, at most this many passes, each removing what still stands out of
+FLIR_RESIDUAL_SIGNIFICANCE = 5.0 # the spectrum by this factor within four band widths of a wave vector already removed, until nothing does.
+                                 # Below 5 the passes take the edge of the guided light, along whose normal the spectrum of the ratio of the
+                                 # image to its envelope is strong, for a fringe, and darken a band along it
+FLIR_EDGE_PX = 50                # the significance of the fringes away from the core is measured this far from the edges of the frame, where
+                                 # the walls cut by the frame put power at every frequency
 ILLUMINATION_SMOOTH_PX = 12.0    # the image is smoothed by a Gaussian of this many pixels before the illumination is fitted
 ILLUMINATION_OUTSIDE = 1.08      # beyond this many inscribed radii of the core the face is lit by the LED alone
 STRETCH_PERCENTILES = (0.5, 99.9)   # the levels of the processed image that the contrast stretch maps to 0 and 255
@@ -118,6 +137,9 @@ BIN_UM = 0.3                     # the fits use the image averaged over square b
 PEAK_SMOOTH_UM = 0.5             # the peak is the maximum of the image smoothed by a Gaussian of this width
 BAND_UM = 0.5                    # each cut is the mean of parallel lines one pixel apart across this width
 THETA_STARTS_DEG = (-20.0, 0.0, 20.0)   # the starts of the orientation of the logistic hexagon, from the vertex direction of the core
+KAPPA_STARTS = (0.2, 0.5, 0.8)   # the starts of the rounding of the corners of the rounded logistic hexagon, in units of the inscribed radius
+JACKKNIFE_SECTORS = 12           # the uncertainty of each fitted parameter is the jackknife spread over this many equal sectors around the
+                                 # center, each left out in turn
 SURFACE_BIN_UM = 1.0             # the surfaces of the three-dimensional figure are sampled about this far apart, the photograph averaged
                                  # over square blocks of about this side
 SURFACE_RADIUS_UM = 28.0         # and span a disk of this radius around the center of the logistic hexagon, cut by the frame of the
@@ -136,7 +158,7 @@ CAMERAS = {
                                  lattice_hint_cycles_per_px=[[0.0340, -0.0020], [0.0115, 0.0970]])),
     "flir": dict(description="FLIR Blackfly S camera, 720 x 540 pixels, 8 bits",
                  fringe=dict(method="local", envelope_px=20.0, significance=5.0, free_significance=5.5, band_width_cycles_per_px=0.006,
-                             floor=0.02, protect=1.5, refine=1, lattice_hint_cycles_per_px=None)),
+                             floor=0.02, protect=1.5, refine=2, lattice_hint_cycles_per_px=None)),
 }
 GAUSSIAN_COLOR, HEXAGON_COLOR = style.OKABE_ITO["orange"], style.OKABE_ITO["blue"]
 GAUSSIAN_STYLE, HEXAGON_STYLE = style.DASHED, (0, (5.0, 1.6, 1.0, 1.6))
@@ -148,6 +170,16 @@ SHADE = 1.2                      # the shading changes a face by SHADE times the
 LIGHT_DEG = (45.0, -15.0)        # the elevation and the azimuth of the light, in front of the viewer and to the left
 BOX_ASPECT = (1.0, 1.0, 0.8)     # the box of each panel of the three-dimensional figure, x, y and intensity
 VIEW_DEG = (32.0, -60.0)         # and the elevation and the azimuth from which it is seen, which show the top and the edges together
+RESIDUAL_CMAP = "RdBu_r"         # the diverging color map of the residuals, red where the photograph lies above the model, blue below
+LEFT_OUT_COLOR_3D = style.OKABE_ITO["sky_blue"]   # a pixel left out, in the photograph of the three-dimensional figure, apart from its colors
+FIG3D_HEIGHT_CM = 18.6           # the height of the three-dimensional figure, and its layout in cm from its lower left corner: the side of
+                                 # the two maps of the first row, their left edges, the gap and the width of the color bar of the first, the
+                                 # left edge of the legend, the box of each surface (larger than the surface it holds), its zoom, the left
+                                 # edges of the three columns of boxes, the lower edges of the two rows of boxes, and the color bar of the
+                                 # residuals (left, bottom, width, height)
+FIG3D_LAYOUT = dict(side=4.5, row1_y=13.0, a_x=1.15, cbar_gap=0.15, cbar_w=0.2, b_x=8.45, legend_x=13.2, box_w=7.0, box_h=5.4,
+                    zoom=1.15, box_x=(-0.9, 5.0, 10.9), box_y=(6.5, 0.2), res_cbar=(4.4, 1.2, 0.2, 3.6))
+RESIDUAL_SHADE = 0.5             # the shading of the surfaces of the residuals, weaker than SHADE so that their colors read on the color bar
 
 
 # geometry ---------------------------------------------------------------------------------------------------------------------------------
@@ -172,10 +204,48 @@ def hexagon_vertices(side, theta_deg):
     return side * np.cos(t), side * np.sin(t)
 
 
-def logistic_hexagon_image(x, y, height, x0, y0, r0, s, theta_deg):
-    """the logistic hexagon at the points (x, y): height / (1 + exp((d - r0) / s)), d the hexagonal distance from (x0, y0) of a regular
-    hexagon with a vertex along theta_deg"""
-    d = hexagon_distance(x - x0, y - y0, theta_deg)
+def rounded_hexagon_distance(dx, dy, vertex_deg, kappa=0.0):
+    """the inscribed radius r of the rounded regular hexagon through (dx, dy) whose vertices point along vertex_deg (and every 60 degrees
+    from it) and whose corners are circular arcs of radius kappa r: the regular hexagon of inscribed radius (1 - kappa) r widened by
+    kappa r, whose sides lie on those of the regular hexagon of inscribed radius r. Every rounded hexagon of the family is the same shape
+    scaled, so r is a norm of (dx, dy): kappa = 0 gives hexagon_distance, kappa = 1 the distance from the center. In the sector between a
+    vertex direction and the normal of the next side, at (x, y) from the center along and across the vertex direction with
+    0 <= y <= x tan 30, the side gives r = x sqrt(3)/2 + y/2 where y >= kappa r/2, and the arc of the corner, centered at beta r along the
+    vertex direction, beta = 2 (1 - kappa)/sqrt(3), gives r = (x^2 + y^2) / (beta x + sqrt(kappa^2 (x^2 + y^2) - beta^2 y^2)) elsewhere"""
+    t = np.radians(vertex_deg)
+    u = dx * np.cos(t) + dy * np.sin(t)
+    v = -dx * np.sin(t) + dy * np.cos(t)
+    r = np.hypot(u, v)
+    a = np.abs((np.arctan2(v, u) + np.pi / 6.0) % (np.pi / 3.0) - np.pi / 6.0)
+    x, y = r * np.cos(a), r * np.sin(a)
+    side = 0.5 * SQRT3 * x + 0.5 * y
+    if kappa <= 0.0:
+        return side
+    beta = 2.0 * (1.0 - kappa) / SQRT3
+    corner = r * r / np.maximum(beta * x + np.sqrt(np.maximum((kappa * r) ** 2 - (beta * y) ** 2, 0.0)), 1e-300)
+    return np.where(y < 0.5 * kappa * side, corner, side)
+
+
+def rounded_hexagon_vertices(r, kappa, theta_deg, n=31):
+    """points along the rounded regular hexagon of inscribed radius r and corners of radius kappa r, one vertex along theta_deg, centered
+    at the origin, in the photograph's axes, the first point repeated at the end: n points on the arc of each corner, joined by the sides"""
+    if kappa <= 0.0:
+        return hexagon_vertices(2.0 * r / SQRT3, theta_deg)
+    xs, ys = [], []
+    for j in range(6):
+        t = np.radians(theta_deg + 60.0 * j)
+        a = t + np.radians(np.linspace(-30.0, 30.0, n))
+        xs.append(2.0 * (1.0 - kappa) * r / SQRT3 * np.cos(t) + kappa * r * np.cos(a))
+        ys.append(2.0 * (1.0 - kappa) * r / SQRT3 * np.sin(t) + kappa * r * np.sin(a))
+    x, y = np.concatenate(xs), np.concatenate(ys)
+    return np.r_[x, x[:1]], np.r_[y, y[:1]]
+
+
+def logistic_hexagon_image(x, y, height, x0, y0, r0, s, theta_deg, kappa=0.0):
+    """the rounded logistic hexagon at the points (x, y): height / (1 + exp((d - r0) / s)), d the inscribed radius of the rounded regular
+    hexagon through the point, centered at (x0, y0), with a vertex along theta_deg and corners of kappa times its inscribed radius
+    (rounded_hexagon_distance). kappa = 0 is the logistic hexagon with sharp corners"""
+    d = rounded_hexagon_distance(x - x0, y - y0, theta_deg, kappa)
     return height * special.expit((r0 - d) / max(s, 1e-9))
 
 
@@ -335,11 +405,11 @@ def block(scale):
     return max(1, int(round(BIN_UM * scale)))
 
 
-def fit_gaussian(xb, yb, z, peak, center, scale):
+def fit_gaussian(xb, yb, z, peak, center, scale, p0=None):
     """the Gaussian (amplitude, x0, y0, w1, w2, phi) fitted by least squares to the values z at the points (xb, yb), lengths in pixels,
-    w1 >= w2 and phi in (-90, 90] degrees"""
+    w1 >= w2 and phi in (-90, 90] degrees, from p0 or else from a round Gaussian of radius 20 um at center"""
     w0 = 20.0 * scale
-    p0 = [peak, center[0], center[1], w0, 0.8 * w0, 0.3]
+    p0 = [peak, center[0], center[1], w0, 0.8 * w0, 0.3] if p0 is None else list(p0)
     g = optimize.least_squares(lambda p: gaussian_image(xb, yb, *p) - z, p0,
                                x_scale=[peak, 0.1 * w0, 0.1 * w0, 0.1 * w0, 0.1 * w0, 0.1], method="lm").x
     if g[3] < g[4]:
@@ -349,29 +419,89 @@ def fit_gaussian(xb, yb, z, peak, center, scale):
     return g
 
 
-def fit_logistic_hexagon(xb, yb, z, peak, g, scale, vertex_deg, b):
-    """the logistic hexagon (H, x0, y0, r0, s, theta_deg) fitted by least squares to the values z, the means of b x b pixel blocks
-    centered at (xb, yb), lengths in pixels. The model is averaged over the four quarters of each block of more than one pixel. The fit
-    starts from the center and the size of the Gaussian g and from the orientations vertex_deg + THETA_STARTS_DEG, and keeps the best.
-    Theta is returned within 30 degrees of vertex_deg. Returns the parameters and, for each start, (start, theta, rms of the fit)"""
+def hexagon_model(xb, yb, b):
+    """the rounded logistic hexagon of parameters p = (H, x0, y0, r0, s, theta_deg, kappa) averaged over the four quarters of each of the
+    b x b pixel blocks centered at (xb, yb), or at their centers when b = 1"""
     q = 0.25 * b
     sub = [(dx, dy) for dx in (-q, q) for dy in (-q, q)] if b > 1 else [(0.0, 0.0)]
 
     def model(p):
         return np.mean([logistic_hexagon_image(xb + dx, yb + dy, *p) for dx, dy in sub], axis=0)
+    return model
+
+
+def hexagon_fit(model, z, p0, peak, scale, rounded):
+    """least squares of the rounded logistic hexagon model to z from p0 = (H, x0, y0, r0, s, theta_deg, kappa): all seven free when
+    rounded, kappa held at 0 otherwise. The center may move 10 um and theta 40 degrees from p0. Returns the seven parameters, the rms of
+    the fit and the Jacobian of the free ones"""
+    p0 = np.asarray(p0, dtype=float)
+    lo = [0.0, p0[1] - 10 * scale, p0[2] - 10 * scale, 0.0, 0.02 * scale, p0[5] - 40.0, 0.0]
+    hi = [5 * peak, p0[1] + 10 * scale, p0[2] + 10 * scale, 60 * scale, 30 * scale, p0[5] + 40.0, 1.0]
+    k = 7 if rounded else 6
+    start = np.clip(p0[:k], np.array(lo[:k]) + 1e-12, np.array(hi[:k]) - 1e-12)
+    r = optimize.least_squares(lambda q: model(np.r_[q, [0.0] * (7 - k)]) - z, start, bounds=(lo[:k], hi[:k]),
+                               x_scale=[peak, scale, scale, scale, scale, 1.0, 0.1][:k])
+    return np.r_[r.x, [0.0] * (7 - k)], float(np.sqrt(np.mean(r.fun ** 2))), r.jac
+
+
+def turn(p, vertex_deg):
+    """the parameters p with theta, p[5], within 30 degrees of vertex_deg, which the hexagonal symmetry allows"""
+    p = np.array(p, dtype=float)
+    p[5] = vertex_deg + (p[5] - vertex_deg + 30.0) % 60.0 - 30.0
+    return p
+
+
+def fit_logistic_hexagon(xb, yb, z, peak, g, scale, vertex_deg, b):
+    """the logistic hexagon with sharp corners (H, x0, y0, r0, s, theta_deg, 0) fitted by least squares to the values z, the means of
+    b x b pixel blocks centered at (xb, yb), lengths in pixels. The model is averaged over the four quarters of each block of more than
+    one pixel. The fit starts from the center and the size of the Gaussian g and from the orientations vertex_deg + THETA_STARTS_DEG, and
+    keeps the best. Theta is returned within 30 degrees of vertex_deg. Returns the parameters and, for each start, (start, theta, rms of
+    the fit)"""
+    model = hexagon_model(xb, yb, b)
     w = np.sqrt(g[3] * g[4])
     runs = []
     for start in THETA_STARTS_DEG:
-        t0 = vertex_deg + start
-        p0 = [0.9 * g[0], g[1], g[2], 0.5 * w, 0.15 * w, t0]
-        lo = [0.0, g[1] - 10 * scale, g[2] - 10 * scale, 0.0, 0.02 * scale, t0 - 40.0]
-        hi = [5 * peak, g[1] + 10 * scale, g[2] + 10 * scale, 60 * scale, 30 * scale, t0 + 40.0]
-        r = optimize.least_squares(lambda p: model(p) - z, p0, bounds=(lo, hi), x_scale=[peak, scale, scale, scale, scale, 1.0])
-        p = r.x.copy()
-        p[5] = vertex_deg + (p[5] - vertex_deg + 30.0) % 60.0 - 30.0
-        runs.append((start, p, float(np.sqrt(np.mean(r.fun ** 2)))))
+        p, rms, _ = hexagon_fit(model, z, [0.9 * g[0], g[1], g[2], 0.5 * w, 0.15 * w, vertex_deg + start, 0.0], peak, scale, False)
+        runs.append((start, turn(p, vertex_deg), rms))
     best = min(runs, key=lambda run: run[2])[1]
     return best, [(s, float(p[5]), rms) for s, p, rms in runs]
+
+
+def fit_rounded_hexagon(xb, yb, z, peak, sharp, scale, vertex_deg, b):
+    """the rounded logistic hexagon (H, x0, y0, r0, s, theta_deg, kappa) fitted by least squares as fit_logistic_hexagon, from the fit
+    with sharp corners and from the roundings KAPPA_STARTS, keeping the best. Returns the parameters, for each start (start, kappa, rms of
+    the fit), and the correlation matrix of (H, x0, y0, r0, s, theta, rho = kappa r0) from the Jacobian at the best fit"""
+    model = hexagon_model(xb, yb, b)
+    runs = [(k0,) + hexagon_fit(model, z, np.r_[sharp[:6], k0], peak, scale, True) for k0 in KAPPA_STARTS]
+    k0, best, rms, jac = min(runs, key=lambda run: run[2])
+    cov = np.linalg.pinv(jac.T @ jac)
+    # from kappa to rho = kappa r0: d rho = r0 d kappa + kappa d r0
+    t = np.eye(7)
+    t[6, 3], t[6, 6] = best[6], best[3]
+    cov = t @ cov @ t.T
+    sd = np.sqrt(np.diag(cov))
+    return turn(best, vertex_deg), [(k, float(p[6]), r) for k, p, r, _ in runs], cov / np.outer(sd, sd)
+
+
+def jackknife(xb, yb, z, peak, center, g, sharp, rounded, scale, vertex_deg, b):
+    """the jackknife over JACKKNIFE_SECTORS equal sectors of angle around center: each sector is left out in turn and the three models
+    fitted again from their fits to the whole image. Returns, for each model, the parameters of every fit, one row per sector left out"""
+    phi = np.degrees(np.arctan2(yb - center[1], xb - center[0])) % 360.0
+    sector = np.minimum((phi * JACKKNIFE_SECTORS / 360.0).astype(int), JACKKNIFE_SECTORS - 1)
+    out = dict(gaussian=[], sharp=[], rounded=[])
+    for k in range(JACKKNIFE_SECTORS):
+        keep = sector != k
+        model = hexagon_model(xb[keep], yb[keep], b)
+        out["gaussian"].append(fit_gaussian(xb[keep], yb[keep], z[keep], peak, center, scale, g))
+        out["sharp"].append(turn(hexagon_fit(model, z[keep], sharp, peak, scale, False)[0], vertex_deg))
+        out["rounded"].append(turn(hexagon_fit(model, z[keep], rounded, peak, scale, True)[0], vertex_deg))
+    return {k: np.array(v) for k, v in out.items()}
+
+
+def jackknife_error(values):
+    """the jackknife standard error of a quantity from its values with one sector left out in turn"""
+    v = np.asarray(values, dtype=float)
+    return float(np.sqrt((len(v) - 1) / len(v) * np.sum((v - v.mean()) ** 2)))
 
 
 def image_peak(data, valid, center, scale):
@@ -384,21 +514,25 @@ def image_peak(data, valid, center, scale):
     return float(np.max(num[inside] / den[inside]))
 
 
-def fit_models(data, valid, center, scale, vertex_deg):
-    """the Gaussian and the logistic hexagon fitted to data (background subtracted) on the blocks within FIT_RADIUS_UM of center that hold
-    no pixel left out, lengths in pixels. Returns the Gaussian, the logistic hexagon, the record of its starts, and the peak"""
+def fit_models(data, valid, center, scale, vertex_deg, errors=True):
+    """the Gaussian, the logistic hexagon with sharp corners and the rounded logistic hexagon fitted to data (background subtracted) on
+    the blocks within FIT_RADIUS_UM of center that hold no pixel left out, lengths in pixels, and with errors their jackknife. Returns a
+    dict: g, sharp, f (the rounded one), the records of the starts of both hexagons, the correlation matrix of the rounded one, the peak
+    and the jackknife (None without errors)"""
     b = block(scale)
     mean, ok, xb, yb = binned(data, valid, b)
     region = ok & (np.hypot(xb - center[0], yb - center[1]) < FIT_RADIUS_UM * scale)
-    z = mean[region]
+    xb, yb, z = xb[region], yb[region], mean[region]
     peak = image_peak(data, valid, center, scale)
-    g = fit_gaussian(xb[region], yb[region], z, peak, center, scale)
-    f, starts = fit_logistic_hexagon(xb[region], yb[region], z, peak, g, scale, vertex_deg, b)
-    return g, f, starts, peak
+    g = fit_gaussian(xb, yb, z, peak, center, scale)
+    sharp, starts_sharp = fit_logistic_hexagon(xb, yb, z, peak, g, scale, vertex_deg, b)
+    f, starts, corr = fit_rounded_hexagon(xb, yb, z, peak, sharp, scale, vertex_deg, b)
+    jack = jackknife(xb, yb, z, peak, center, g, sharp, f, scale, vertex_deg, b) if errors else None
+    return dict(g=g, sharp=sharp, f=f, starts_sharp=starts_sharp, starts=starts, corr=corr, peak=peak, jack=jack)
 
 
 def model_images(shape, g, f):
-    """the two fitted models on every pixel of the crop"""
+    """the Gaussian g and the rounded logistic hexagon f on every pixel of the crop"""
     y, x = np.indices(shape, dtype=float)
     return gaussian_image(x, y, *g), logistic_hexagon_image(x, y, *f)
 
@@ -414,16 +548,19 @@ def analyze(name, data_dir=DATA):
     return analysis(counts - info["background_counts"], valid, info)
 
 
-def analysis(data, valid, info):
+def analysis(data, valid, info, errors=True):
     """the fits, the cuts and the widths of the image data (background subtracted), whose pixels valid are not left out, described by the
-    record info (px_per_um, vertex_deg and center_px are read)"""
+    record info (px_per_um, vertex_deg and center_px are read). The hexagonal model of the figures and of the cuts is the rounded logistic
+    hexagon. With errors, the jackknife of every fit"""
     scale, vertex = info["px_per_um"], info["vertex_deg"]
-    g, f, starts, peak = fit_models(data, valid, info["center_px"], scale, vertex)
+    fits = fit_models(data, valid, info["center_px"], scale, vertex, errors)
+    g, f, peak = fits["g"], fits["f"], fits["peak"]
     gauss, hexagon = model_images(data.shape, g, f)
+    sharp = model_images(data.shape, g, fits["sharp"])[1]
     y, x = np.indices(data.shape)
     region = np.hypot(x - info["center_px"][0], y - info["center_px"][1]) < FIT_RADIUS_UM * scale
     rms = {k: float(100.0 * np.sqrt(np.mean((data - m)[region & valid] ** 2)) / peak)
-           for k, m in (("gaussian", gauss), ("logistic_hexagon", hexagon))}
+           for k, m in (("gaussian", gauss), ("logistic_hexagon", hexagon), ("logistic_hexagon_sharp", sharp))}
     left_out = float(100.0 * np.mean(~valid[region]))
     center, theta = (f[1], f[2]), f[5]
     band = int(round(0.5 * BAND_UM * scale))
@@ -438,8 +575,9 @@ def analysis(data, valid, info):
         cuts.append(dict(label=label, theta_deg=float(t), s_um=s / scale, data=v / peak, gaussian=vg / peak, hexagon=vh / peak,
                          h_um=half_width(s, v) / scale, h_gaussian_um=half_width(s, vg) / scale,
                          h_logistic_hexagon_um=half_width(s, vh) / scale))
-    return dict(info=info, data=data, valid=valid, scale=scale, vertex=vertex, g=g, f=f, starts=starts, peak=peak, gauss=gauss,
-                hexagon=hexagon, rms=rms, left_out=left_out, center=center, cuts=cuts)
+    return dict(info=info, data=data, valid=valid, scale=scale, vertex=vertex, g=g, f=f, sharp=fits["sharp"], starts=fits["starts"],
+                starts_sharp=fits["starts_sharp"], corr=fits["corr"], jack=fits["jack"], peak=peak, gauss=gauss, hexagon=hexagon, rms=rms,
+                left_out=left_out, center=center, cuts=cuts)
 
 
 def widths_record(name, a):
@@ -459,13 +597,22 @@ def widths_record(name, a):
             "cuts": "V1 to V3 through opposite vertices of the hexagons of the logistic hexagon, S1 to S3 through the midpoints of "
                     "opposite sides, through its center, theta_deg from the x axis of the photograph toward its y axis (rows, downward)",
             "peak": "maximum of the photograph, background subtracted, smoothed by a Gaussian of %g um" % PEAK_SMOOTH_UM,
-            "logistic_hexagon": "intensity H / (1 + exp((d - r0) / s)), d the hexagonal distance from the center, the largest "
-                                "projection on the three directions of the midpoints of the sides of a regular hexagon with a vertex "
-                                "along theta_deg. Every line of constant intensity is a regular hexagon: of inscribed radius r0 at half "
-                                "of H, and r0 - s ln 9 and r0 + s ln 9 at 90 and 10 percent of H (null where the profile never reaches "
-                                "90 percent). The side of a regular hexagon is its inscribed radius times 2/sqrt(3)",
+            "logistic_hexagon": "the rounded logistic hexagon: intensity H / (1 + exp((d - r0) / s)), d the inscribed radius of the "
+                                "rounded regular hexagon through the point, centered at the center, with a vertex along theta_deg and "
+                                "corners that are circular arcs of kappa times its inscribed radius: the regular hexagon of inscribed "
+                                "radius (1 - kappa) d widened by kappa d. Every line of constant intensity is this rounded hexagon, "
+                                "scaled: of inscribed radius r0 and corner radius rho = kappa r0 at half of H, and of inscribed radii "
+                                "r0 - s ln 9 and r0 + s ln 9 at 90 and 10 percent of H (null where the profile never reaches 90 "
+                                "percent). kappa = 0 gives the regular hexagon with sharp corners, kappa = 1 a disk. The side of a "
+                                "regular hexagon is its inscribed radius times 2/sqrt(3)",
+            "logistic_hexagon_sharp": "the same model with sharp corners, kappa = 0, fitted on its own",
             "rms_residual_percent_of_peak": "rms of the photograph minus the model over the pixels within %g um of the center that are "
                                             "not left out" % FIT_RADIUS_UM,
+            "err": "the jackknife standard error of the fit: the models are fitted again with each of %d equal sectors of angle around "
+                   "the center left out in turn, so that it measures how consistently the sides of the photograph determine the "
+                   "parameter. It leaves out the uncertainty of the scale" % JACKKNIFE_SECTORS,
+            "correlation": "correlation of the parameters of the rounded logistic hexagon from the Jacobian of its fit, (J^T J)^-1 "
+                           "normalized, with rho = kappa r0 in place of kappa",
             "scale": "every length carries the relative uncertainty of the scale, %.1f percent"
                      % (100.0 * info["px_per_um_relative_uncertainty"]),
         },
@@ -478,19 +625,48 @@ def widths_record(name, a):
     for key, suffix in (("h_um", ""), ("h_gaussian_um", "_gaussian"), ("h_logistic_hexagon_um", "_logistic_hexagon")):
         hv, hs = mean(key, "V"), mean(key, "S")
         out.update({"hV_um" + suffix: round(hv, 3), "hS_um" + suffix: round(hs, 3), "hV_over_hS" + suffix: round(hv / hs, 4)})
-    out["gaussian"] = {"amplitude_over_peak": round(g[0] / a["peak"], 4), "w1_um": round(g[3] / s, 3), "w2_um": round(g[4] / s, 3),
-                       "w1_direction_deg": round(float(np.degrees(g[5])), 2),
+    jack = a["jack"]
+
+    def err(values, digits=3):
+        return None if jack is None else round(jackknife_error(values), digits)
+
+    def hexagon(p, rows, rounded):
+        """the record of a fitted logistic hexagon p and of its jackknife rows"""
+        rows = np.zeros((2, 7)) if rows is None else rows
+        rec = {"H_counts": round(p[0], 3), "H_over_peak": round(p[0] / a["peak"], 4),
+               "r0_um": round(p[3] / s, 3), "r0_um_err": err(rows[:, 3] / s),
+               "s_um": round(p[4] / s, 3), "s_um_err": err(rows[:, 4] / s)}
+        if rounded:
+            rec.update({"rho_um": round(p[6] * p[3] / s, 3), "rho_um_err": err(rows[:, 6] * rows[:, 3] / s),
+                        "kappa": round(p[6], 4), "kappa_err": err(rows[:, 6], 4)})
+        r90, r10 = ([level_radius(q[3], q[4], v) for q in rows] for v in (0.9, 0.1))
+        rec.update({"inscribed_radius_90_um": um(level_radius(p[3], p[4], 0.9)),
+                    "inscribed_radius_90_um_err": err(np.array(r90) / s) if np.all(np.isfinite(r90)) else None,
+                    "inscribed_radius_10_um": um(level_radius(p[3], p[4], 0.1)), "inscribed_radius_10_um_err": err(np.array(r10) / s),
+                    "theta_deg": round(p[5], 3), "theta_deg_err": err(rows[:, 5], 2),
+                    "center_px": [round(p[1] + origin[0], 2), round(p[2] + origin[1], 2)],
+                    "center_from_gaussian_um": [round((p[1] - g[1]) / s, 3), round((p[2] - g[2]) / s, 3)]})
+        return rec
+    gj = None if jack is None else jack["gaussian"]
+    out["gaussian"] = {"amplitude_over_peak": round(g[0] / a["peak"], 4), "w1_um": round(g[3] / s, 3),
+                       "w1_um_err": None if gj is None else err(gj[:, 3] / s), "w2_um": round(g[4] / s, 3),
+                       "w2_um_err": None if gj is None else err(gj[:, 4] / s), "w1_direction_deg": round(float(np.degrees(g[5])), 2),
                        "geometric_mean_um": round(float(np.sqrt(g[3] * g[4])) / s, 3),
                        "center_px": [round(g[1] + origin[0], 2), round(g[2] + origin[1], 2)]}
-    out["logistic_hexagon"] = {"H_counts": round(f[0], 3), "H_over_peak": round(f[0] / a["peak"], 4),
-                               "r0_um": round(f[3] / s, 3), "s_um": round(f[4] / s, 3),
-                               "inscribed_radius_90_um": um(level_radius(f[3], f[4], 0.9)),
-                               "inscribed_radius_10_um": um(level_radius(f[3], f[4], 0.1)),
-                               "theta_deg": round(f[5], 3),
-                               "center_px": [round(f[1] + origin[0], 2), round(f[2] + origin[1], 2)],
-                               "center_from_gaussian_um": [round((f[1] - g[1]) / s, 3), round((f[2] - g[2]) / s, 3)],
-                               "starts": [{"theta_start_deg": round(a["vertex"] + st, 3), "theta_deg": round(t, 3), "rms_percent_of_peak":
-                                           round(100.0 * rms / a["peak"], 4)} for st, t, rms in a["starts"]]}
+    out["logistic_hexagon"] = dict(hexagon(f, None if jack is None else jack["rounded"], True),
+                                   starts=[{"kappa_start": k0, "kappa": round(k, 4), "rms_percent_of_peak": round(100.0 * rms / a["peak"], 4)}
+                                           for k0, k, rms in a["starts"]],
+                                   correlation={"parameters": ["H", "x0", "y0", "r0", "s", "theta", "rho"],
+                                                "matrix": [[round(float(v), 3) + 0.0 for v in row] for row in a["corr"]]})
+    if jack is not None:
+        rows = jack["rounded"]
+        jc = np.corrcoef(np.column_stack([rows[:, 6] * rows[:, 3], rows[:, 3], rows[:, 4], rows[:, 0]]), rowvar=False)
+        out["logistic_hexagon"]["jackknife_correlation_of_rho"] = {"r0": round(float(jc[0, 1]), 3), "s": round(float(jc[0, 2]), 3),
+                                                                   "H": round(float(jc[0, 3]), 3)}
+    out["logistic_hexagon_sharp"] = dict(hexagon(a["sharp"], None if jack is None else jack["sharp"], False),
+                                         starts=[{"theta_start_deg": round(a["vertex"] + st, 3), "theta_deg": round(t, 3),
+                                                  "rms_percent_of_peak": round(100.0 * rms / a["peak"], 4)}
+                                                 for st, t, rms in a["starts_sharp"]])
     out["center_meaning"] = "column and row in the photograph"
     out["rms_residual_percent_of_peak"] = {k: round(v, 3) for k, v in a["rms"].items()}
     out["left_out_percent"] = round(a["left_out"], 3)
@@ -530,12 +706,19 @@ def scale_bar(ax, image, center, scale, length, x0, y0):
                 color=color, fontsize=style.TICK_PT)
 
 
+def test_fiber_crop(cal, shape):
+    """the square of panel (b) of the figure of the face in the photograph of the test fiber of the given shape (rows, columns), with the
+    calibration cal: the full height of the frame, centered on the core in x. Returns its center (column, row) and its half side, um"""
+    half = 0.5 * shape[0] / cal["px_per_um"]
+    return (cal["core_center_px"][0], 0.5 * (shape[0] - 1)), half
+
+
 def face():
-    """the figure of the face of the fiber"""
+    """the figure of the face of the fiber. Panel (b) is the photograph of the test fiber as test-fiber processes it"""
     cal = calibration()
-    mode_cal, wide_cal, core_cal = cal[MODE_FILE], cal[WIDE_FILE], cal[CORE_FILE]
+    mode_cal, flir_cal, core_cal = cal[MODE_FILE], cal[FLIR_FILE], cal[CORE_FILE]
     mode = np.asarray(Image.open(APPARATUS / MODE_FILE).convert("RGB"))
-    wide = np.asarray(Image.open(APPARATUS / WIDE_FILE).convert("L"))
+    flir = np.asarray(Image.open(APPARATUS / FLIR_FILE).convert("L"))
     core = np.asarray(Image.open(APPARATUS / CORE_FILE).convert("L"))
     left, gap_h, gap_v, right, top, bottom = 0.6, 0.55, 0.5, 0.05, 0.4, 0.05
     width = style.WIDTH_CM["two"]
@@ -553,12 +736,12 @@ def face():
     s_mode = mode_cal["px_per_um"]
     c_mode = (0.5 * (mode.shape[1] - 1), 0.5 * (mode.shape[0] - 1))
     half_mode = 0.5 * min(mode.shape[:2]) / s_mode
-    s_wide = wide_cal["cladding_radius_px"] / cal["cladding_radius_um"]
+    c_flir, half_flir = test_fiber_crop(flir_cal, flir.shape)
     show(ax_a, mode, c_mode, s_mode, half_mode)
-    show(ax_b, wide, wide_cal["center_px"], s_wide, WIDE_HALF_UM, cmap="gray", vmin=0, vmax=255)
+    show(ax_b, flir, c_flir, flir_cal["px_per_um"], half_flir, cmap="gray", vmin=0, vmax=255)
     show(ax_c, core, core_cal["core_center_px"], core_cal["px_per_um"], CORE_HALF_UM, cmap="gray", vmin=0, vmax=255)
     scale_bar(ax_a, mode, c_mode, s_mode, 50.0, -0.93 * half_mode, 0.9 * half_mode)
-    scale_bar(ax_b, wide, wide_cal["center_px"], s_wide, 100.0, -0.954 * WIDE_HALF_UM, 0.92 * WIDE_HALF_UM)
+    scale_bar(ax_b, flir, c_flir, flir_cal["px_per_um"], 20.0, -0.93 * half_flir, 0.9 * half_flir)
     scale_bar(ax_c, core, core_cal["core_center_px"], core_cal["px_per_um"], 20.0, -0.93 * CORE_HALF_UM, 0.9 * CORE_HALF_UM)
     for ax, letter in ((ax_a, "a"), (ax_b, "b"), (ax_c, "c")):
         frameless(ax)
@@ -576,6 +759,14 @@ def compact_json(obj):
     return re.sub(r"\[\s*((?:\[[^\[\]]*\],?\s*)+)\]", lambda m: "[" + ", ".join(re.findall(r"\[[^\[\]]*\]", m.group(1))) + "]", text)
 
 
+def fringe_significance(image, valid, select, peaks, sigma):
+    """the height of the spectrum of the ratio of image to its envelope at each wave vector of peaks over its local level, the spectrum
+    taken over the valid pixels where select is true (tools/fringe_filter.py, RatioSpectrum): about 1 to 3 where nothing stands out"""
+    import fringe_filter
+    spectrum = fringe_filter.RatioSpectrum(image, valid & select, sigma)
+    return [round(spectrum.peak(k, 0.0015)[1] / max(spectrum.level(k), 1e-300), 2) for k in peaks]
+
+
 def test_fiber_processing(raw, cal):
     """the three steps of the processing of the photograph raw of the test fiber (module docstring), with the calibration cal of
     calibration.json. Returns the processed image (0 to 255), the image after each step and a record of every step"""
@@ -586,10 +777,30 @@ def test_fiber_processing(raw, cal):
     c, r_in = cal["core_center_px"], cal["core_inscribed_radius_px"]
     region = fringe_filter.region_disk(raw.shape, c[0], c[1], FLIR_REGION_FRACTION * r_in)
     valid = raw < 254.5
-    defringed, rec = fringe_filter.local_filter(raw, valid, None, None, settings["envelope_px"], width=settings["band_width_cycles_per_px"],
-                                                floor=settings["floor"], protect=settings["protect"], region=region,
-                                                refine=settings["refine"], significance=settings["significance"],
-                                                free_significance=settings["free_significance"], lattice=False)
+    sigma, width = settings["envelope_px"], settings["band_width_cycles_per_px"]
+    common = dict(width=width, sigma=sigma, floor=settings["floor"], protect=settings["protect"], region=region, refine=settings["refine"])
+    # the first pass at the wave vectors found in the disk, then the passes at what still stands out of the spectrum beside them
+    peaks, found = fringe_filter.find_fringes(raw, valid, sigma, None, significance=settings["significance"],
+                                              free_significance=settings["free_significance"], region=region, width=width, lattice=False)
+    defringed, bands = fringe_filter.local_notch(raw, valid, peaks, **common)
+    passes, gains = [list(peaks)], [b["gain"] for b in bands]
+    for _ in range(FLIR_PASSES):
+        more = fringe_filter.residual_peaks(defringed, valid, [k for p in passes for k in p], sigma, width, FLIR_RESIDUAL_SIGNIFICANCE,
+                                            region)
+        if not more:
+            break
+        defringed, bands = fringe_filter.local_notch(defringed, valid, more, **common)
+        passes.append(list(more))
+        gains += [b["gain"] for b in bands]
+    every = [k for p in passes for k in p]
+    rows_, cols_ = np.indices(raw.shape)
+    radius = np.hypot(cols_ - c[0], rows_ - c[1])
+    disk = radius < FLIR_REGION_FRACTION * r_in
+    away = (radius > ILLUMINATION_OUTSIDE * r_in) & (rows_ >= FLIR_EDGE_PX) & (rows_ < raw.shape[0] - FLIR_EDGE_PX) \
+        & (cols_ >= FLIR_EDGE_PX) & (cols_ < raw.shape[1] - FLIR_EDGE_PX)
+    significance = dict(disk_before=fringe_significance(raw, valid, disk, every, sigma),
+                        disk_after=fringe_significance(defringed, valid, disk, every, sigma),
+                        away_from_the_core=fringe_significance(raw, valid, away, every, sigma))
     rows, cols = np.indices(raw.shape, dtype=float)
     x, y = (cols - c[0]) / r_in, (rows - c[1]) / r_in
     outside = np.hypot(x, y) > ILLUMINATION_OUTSIDE
@@ -605,14 +816,23 @@ def test_fiber_processing(raw, cal):
         "photograph": "unfiltered/%s, the photograph as recorded: 720 x 540 pixels, 8 bits" % FLIR_FILE,
         "camera": CAMERAS["flir"]["description"],
         "processed": "%s, 8 bits" % FLIR_FILE,
-        "step_1_fringes": dict(settings, program="tools/fringe_filter.py, method local (local_filter)", lattice="none: free peaks only",
+        "step_1_fringes": dict(settings, program="tools/fringe_filter.py, method local (find_fringes, local_notch, residual_peaks)",
+                               lattice="none: free peaks only", further_passes_at_most=FLIR_PASSES,
+                               further_passes_significance=FLIR_RESIDUAL_SIGNIFICANCE,
                                region_disk_px=[round(c[0], 2), round(c[1], 2), round(FLIR_REGION_FRACTION * r_in, 2)],
                                region_meaning="center (column, row) and radius of the disk where the fringes are sought and removed",
-                               removed_wave_vectors_cycles_per_px=[[round(u, 5), round(v, 5)] for u, v in rec["peaks"]],
-                               removed_periods_px=[round(1.0 / np.hypot(u, v), 2) for u, v in rec["peaks"]],
-                               removed_heights_over_local_spectrum=[round(h, 2) for h in rec["heights"]],
-                               second_pass_wave_vectors_cycles_per_px=[[round(u, 5), round(v, 5)] for u, v in rec["second"]],
-                               median_gain=[round(b["gain"], 3) for b in rec["bands"] + rec["bands_second"]],
+                               passes_wave_vectors_cycles_per_px=[[[round(u, 5), round(v, 5)] for u, v in p] for p in passes],
+                               passes_periods_px=[[round(1.0 / np.hypot(u, v), 2) for u, v in p] for p in passes],
+                               first_pass_heights_over_local_spectrum=[round(h, 2) for h in found["heights"]],
+                               median_gain=[round(g, 3) for g in gains],
+                               significance_meaning="height of the spectrum of the ratio of the image to its envelope at each wave "
+                                                    "vector, in the order of the passes, over its local level (1 to 3 where nothing "
+                                                    "stands out): in the disk before and after the removal, and in the photograph as "
+                                                    "recorded beyond %g inscribed radii of the core and %d pixels from the edges of "
+                                                    "the frame" % (ILLUMINATION_OUTSIDE, FLIR_EDGE_PX),
+                               significance_in_the_disk_before=significance["disk_before"],
+                               significance_in_the_disk_after=significance["disk_after"],
+                               significance_away_from_the_core=significance["away_from_the_core"],
                                rms_change_in_the_region_counts=round(float(np.sqrt(np.mean(removed[region > 0.5] ** 2))), 3),
                                largest_change_outside_the_region_counts=round(float(np.abs(removed[region == 0]).max()), 4),
                                frequency_convention="cycles per pixel, fx along the columns and fy along the rows"),
@@ -661,10 +881,12 @@ def test_fiber():
     stem = APPARATUS / FLIR_FILE.replace(".png", "_figure")
     style.save(fig, str(stem))
     st = record["step_1_fringes"]
-    print("wrote %s, %s and %s.pdf and .png: %d wave vectors removed (periods %s pixels) and %d in the second pass, illumination factor "
-          "%.2f to %.2f, levels %.1f and %.1f stretched to 0 and 255"
-          % (APPARATUS / FLIR_FILE, FLIR_FILE.replace(".png", "_processing.json"), stem, len(st["removed_wave_vectors_cycles_per_px"]),
-             ", ".join("%.1f" % v for v in st["removed_periods_px"]), len(st["second_pass_wave_vectors_cycles_per_px"]),
+    print("wrote %s, %s and %s.pdf and .png: wave vectors removed in %d passes, %s (periods %s pixels), significance in the disk "
+          "from %s to %s, away from the core %s, illumination factor %.2f to %.2f, levels %.1f and %.1f stretched to 0 and 255"
+          % (APPARATUS / FLIR_FILE, FLIR_FILE.replace(".png", "_processing.json"), stem, len(st["passes_wave_vectors_cycles_per_px"]),
+             " + ".join(str(len(q)) for q in st["passes_wave_vectors_cycles_per_px"]),
+             " / ".join(", ".join("%.1f" % v for v in q) for q in st["passes_periods_px"]), st["significance_in_the_disk_before"],
+             st["significance_in_the_disk_after"], st["significance_away_from_the_core"],
              *record["step_2_illumination"]["factor_range_over_the_frame"], *record["step_3_stretch"]["levels_mapped_to_0_and_255"]))
 
 
@@ -696,16 +918,23 @@ def profile(name, data_dir=DATA, out_dir=PROFILES):
     stem = out_dir / name
     draw_profile(a, str(stem))
     draw_3d(a, str(stem) + "_3d")
-    (out_dir / ("%s_widths.json" % name)).write_text(json.dumps(record, indent=1) + "\n")
-    lh = record["logistic_hexagon"]
+    (out_dir / ("%s_widths.json" % name)).write_text(compact_json(record) + "\n")
+    lh, sh, rms = record["logistic_hexagon"], record["logistic_hexagon_sharp"], record["rms_residual_percent_of_peak"]
     print("wrote %s.pdf, %s.png, %s_3d.pdf, %s_3d.png and %s" % (stem, stem, stem, stem, out_dir / ("%s_widths.json" % name)))
-    print("hV/hS %.3f (Gaussian %.3f, logistic hexagon %.3f), hV %.2f um, hS %.2f um, Gaussian radii %.2f and %.2f um, rms %.1f %%, "
-          "logistic hexagon r0 %.2f um, s %.2f um, inscribed radii %s and %s um at 90 and 10 percent, H %.3f of the peak, theta %.1f deg "
-          "(starts %s), rms %.1f %%"
+    print("hV/hS %.3f (Gaussian %.3f, rounded hexagon %.3f), hV %.2f um, hS %.2f um, Gaussian radii %.2f and %.2f um, rms %.2f %%"
           % (record["hV_over_hS"], record["hV_over_hS_gaussian"], record["hV_over_hS_logistic_hexagon"], record["hV_um"], record["hS_um"],
-             record["gaussian"]["w1_um"], record["gaussian"]["w2_um"], record["rms_residual_percent_of_peak"]["gaussian"],
-             lh["r0_um"], lh["s_um"], lh["inscribed_radius_90_um"], lh["inscribed_radius_10_um"], lh["H_over_peak"], lh["theta_deg"],
-             "/".join("%.1f" % s["theta_deg"] for s in lh["starts"]), record["rms_residual_percent_of_peak"]["logistic_hexagon"]))
+             record["gaussian"]["w1_um"], record["gaussian"]["w2_um"], rms["gaussian"]))
+    print("rounded logistic hexagon: r0 %.3f +- %s um, s %.3f +- %s um, rho %.3f +- %s um (kappa %.4f +- %s), inscribed radii %s and "
+          "%s um at 90 and 10 percent, H %.3f of the peak, theta %.2f deg (kappa from the starts %s), rms %.2f %%"
+          % (lh["r0_um"], lh["r0_um_err"], lh["s_um"], lh["s_um_err"], lh["rho_um"], lh["rho_um_err"], lh["kappa"], lh["kappa_err"],
+             lh["inscribed_radius_90_um"], lh["inscribed_radius_10_um"], lh["H_over_peak"], lh["theta_deg"],
+             "/".join("%.3f" % s["kappa"] for s in lh["starts"]), rms["logistic_hexagon"]))
+    c = lh["correlation"]["matrix"][6]
+    print("   correlation of rho with H %.2f, x0 %.2f, y0 %.2f, r0 %.2f, s %.2f, theta %.2f; jackknife correlation of rho with %s"
+          % (c[0], c[1], c[2], c[3], c[4], c[5], lh.get("jackknife_correlation_of_rho")))
+    print("sharp logistic hexagon: r0 %.3f +- %s um, s %.3f +- %s um, inscribed radii %s and %s um, theta %.2f deg, rms %.2f %%"
+          % (sh["r0_um"], sh["r0_um_err"], sh["s_um"], sh["s_um_err"], sh["inscribed_radius_90_um"], sh["inscribed_radius_10_um"],
+             sh["theta_deg"], rms["logistic_hexagon_sharp"]))
 
 
 def draw_profile(a, stem):
@@ -715,7 +944,7 @@ def draw_profile(a, stem):
     from matplotlib.lines import Line2D
     scale, center, data, valid, peak = a["scale"], a["center"], a["data"], a["valid"], a["peak"]
     width = style.WIDTH_CM["two"]
-    left, p, gap, cbar_gap, cbar_w = 1.55, 4.4, 0.5, 0.25, 0.25
+    left, p, gap, cbar_gap, cbar_w = 1.55, 4.3, 0.65, 0.25, 0.25
     q = (width - left - 2 * gap - 0.1) / 3.0
     qh, rh, inner = 2.7, 1.35, 0.12                    # the heights of a profile and of its residual, and the gap between them
     bottom, xlab, top, legend_band, letter_band = 0.95, 0.95, 0.75, 0.5, 0.4
@@ -752,7 +981,7 @@ def draw_profile(a, stem):
     cb.set_label("residual (% of peak)")
     cb.outline.set_linewidth(style.FRAME_PT)
     cb.outline.set_edgecolor(style.FRAME)
-    titles = ("de-fringed photograph", "photograph minus Gaussian", "photograph minus logistic hexagon")
+    titles = ("de-fringed photograph", "photograph minus Gaussian", "photograph minus rounded hexagon")
     for k, (ax, title) in enumerate(zip(img_axes, titles)):
         ax.set_title(title, fontsize=style.TICK_PT)
         ax.set_xlabel("x (µm)")
@@ -764,15 +993,15 @@ def draw_profile(a, stem):
             ax.set_ylabel("y (µm)")
         else:
             ax.tick_params(labelleft=False)
-        style.panel(ax, "abc"[k])
-    # the hexagons at 90 and 10 percent of H and the cuts on the photograph: a direction in the photograph, y down, is mirrored in the
-    # axes, y up
+        style.panel(ax, "abc"[k], x=-0.07)
+    # the rounded hexagons at 90 and 10 percent of H and the cuts on the photograph: a direction in the photograph, y down, is mirrored in
+    # the axes, y up
     f = a["f"]
     halo = [pe.withStroke(linewidth=1.9, foreground="white")]
     for level in (0.9, 0.1):
         r = level_radius(f[3], f[4], level)
         if np.isfinite(r):
-            hx, hy = hexagon_vertices(2.0 * r / SQRT3 / scale, f[5])
+            hx, hy = rounded_hexagon_vertices(r / scale, f[6], f[5])
             img_axes[0].plot(hx, -hy, color=HEXAGON_COLOR, lw=0.8, solid_joinstyle="miter", path_effects=halo)
     outline = [pe.withStroke(linewidth=2.0, foreground="black")]
     # the frame of the photograph in the axes, um, within which the cuts are drawn
@@ -829,7 +1058,7 @@ def draw_profile(a, stem):
     handles = [Line2D([], [], color=style.INK, lw=0.7), Line2D([], [], color=GAUSSIAN_COLOR, ls=GAUSSIAN_STYLE, lw=style.DATA_PT),
                Line2D([], [], color=HEXAGON_COLOR, ls=HEXAGON_STYLE, lw=style.DATA_PT)]
     fig.legend(handles, ["photograph, de-fringed", "2D Gaussian fit, its section and residual",
-                         "2D logistic-hexagon fit, its section and residual"], ncol=3,
+                         "2D rounded-hexagon fit, its section and residual"], ncol=3,
                loc="center", bbox_to_anchor=(0.5, (y_v + rh + inner + qh + letter_band + 0.5 * legend_band) / height),
                handlelength=3.2, columnspacing=2.0)
     clear_of_data(fig, cut_axes)
@@ -898,23 +1127,25 @@ def light_vector():
     return np.array([np.cos(e) * np.cos(z), np.cos(e) * np.sin(z), np.sin(e)])
 
 
-def face_colors(x, y, z, z_top, cmap=None, tint=None):
-    """the colors of the faces of the surface of heights z (units of the peak) over the grid (x, y) (um), in the box of the
-    three-dimensional figure: the color map at the mean height of the four corners of a face over 0 to z_top, or the one color tint,
-    shaded by d = SHADE times the change of the Lambertian reflectance of the face, under the light of light_vector(), from that of a level
-    face: the color map multiplied by 1 + d, the tint lightened toward white by the fraction d where d > 0 and multiplied by 1 + d where
-    d < 0, so that a level face keeps the color of the color bar. A face with a corner left out is transparent. Face (i, j), between corners (i, j) and (i + 1, j + 1), is at
-    [i, j] of the returned array, the shape of z, as plot_surface reads it"""
+def face_colors(x, y, z, z_top, cmap=None, tint=None, shade=SHADE):
+    """the colors of the faces of the surface of heights z over the grid (x, y) (um), in the box of the three-dimensional figure, whose
+    height spans 0 to z_top, or z_top[0] to z_top[1] when z_top is a pair: the color map at the mean height of the four corners of a face
+    over that span, or the one color tint, shaded by d = SHADE times the change of the Lambertian reflectance of the face, under the light
+    of light_vector(), from that of a level face: the color map multiplied by 1 + d, the tint lightened toward white by the fraction d
+    where d > 0 and multiplied by 1 + d where d < 0, so that a level face keeps the color of the color bar. A face with a corner left out
+    is transparent. Face (i, j), between corners (i, j) and (i + 1, j + 1), is at [i, j] of the returned array, the shape of z, as
+    plot_surface reads it"""
+    z_low, z_high = (0.0, float(z_top)) if np.isscalar(z_top) else (float(z_top[0]), float(z_top[1]))
     p = np.stack([x * BOX_ASPECT[0] / (2.0 * SURFACE_RADIUS_UM), y * BOX_ASPECT[1] / (2.0 * SURFACE_RADIUS_UM),
-                  np.nan_to_num(z) * BOX_ASPECT[2] / z_top], axis=-1)
+                  np.nan_to_num(z) * BOX_ASPECT[2] / (z_high - z_low)], axis=-1)
     normal = np.cross(p[1:, 1:] - p[:-1, :-1], p[:-1, 1:] - p[1:, :-1])          # across the two diagonals of each face
     normal /= np.maximum(np.linalg.norm(normal, axis=-1, keepdims=True), 1e-15)
     normal *= np.where(normal[..., 2:] < 0.0, -1.0, 1.0)
     light = light_vector()
-    d = np.clip(SHADE * (np.clip(normal @ light, 0.0, 1.0) - light[2]), -1.0, 1.0)[..., None]
+    d = np.clip(shade * (np.clip(normal @ light, 0.0, 1.0) - light[2]), -1.0, 1.0)[..., None]
     mean = 0.25 * (z[1:, 1:] + z[:-1, :-1] + z[1:, :-1] + z[:-1, 1:])
     if tint is None:
-        rgba = cmap(np.clip(np.nan_to_num(mean) / z_top, 0.0, 1.0))
+        rgba = cmap(np.clip((np.nan_to_num(mean) - z_low) / (z_high - z_low), 0.0, 1.0))
     else:
         rgba = np.broadcast_to(matplotlib.colors.to_rgba(tint), mean.shape + (4,)).copy()
     if tint is None:                                  # a dark face of the color map stays dark, so that noise on the floor is not lit up
@@ -927,26 +1158,28 @@ def face_colors(x, y, z, z_top, cmap=None, tint=None):
     return out
 
 
-def surface_panel(fig, rect, x, y, z, z_top, title, letter, cmap=None, tint=None):
+def surface_panel(fig, rect, x, y, z, z_top, title, letter, cmap=None, tint=None, zoom=1.2, shade=SHADE):
     """an axes of the three-dimensional figure at rect (figure fraction) with the surface z over (x, y) and its title, panel letter and
-    axes in micrometers. The vertical axis carries no scale: the color bar gives the intensity of the photograph, panel (b) that of the
-    models. The axes have no background, so that a neighbor overlapping their box hides nothing"""
+    axes in micrometers, its height from 0 to z_top, or from z_top[0] to z_top[1] when z_top is a pair. The vertical axis carries no
+    scale: a color bar gives the heights of the surfaces colored by a color map, the lines of constant intensity those of the models. The
+    axes have no background, so that a neighbor overlapping their box hides nothing"""
+    z_low, z_high = (0.0, float(z_top)) if np.isscalar(z_top) else (float(z_top[0]), float(z_top[1]))
     ax = fig.add_axes(rect, projection="3d", computed_zorder=False)
     ax.patch.set_alpha(0.0)
-    surf = ax.plot_surface(x, y, z, facecolors=face_colors(x, y, z, z_top, cmap, tint), shade=False, rstride=1, cstride=1, linewidth=0,
+    surf = ax.plot_surface(x, y, z, facecolors=face_colors(x, y, z, z_top, cmap, tint, shade), shade=False, rstride=1, cstride=1, linewidth=0,
                            antialiased=False)
     surf.set_rasterized(True)
     ax.set_xlim(-SURFACE_RADIUS_UM, SURFACE_RADIUS_UM)
     ax.set_ylim(-SURFACE_RADIUS_UM, SURFACE_RADIUS_UM)
-    ax.set_zlim(0.0, z_top)
+    ax.set_zlim(z_low, z_high)
     ax.set_xticks([-20, 0, 20])
     ax.set_yticks([-20, 0, 20])
-    ax.set_zticks([0.0, 1.0])
+    ax.set_zticks([0.0, 1.0] if z_low == 0.0 else [z_low, 0.0, z_high])
     ax.zaxis.set_ticklabels([])
     ax.set_xlabel("x (µm)", labelpad=-5)
     ax.set_ylabel("y (µm)", labelpad=-5)
     ax.tick_params(axis="both", pad=-2, labelsize=style.LABEL_PT)
-    ax.set_box_aspect(BOX_ASPECT, zoom=1.2)
+    ax.set_box_aspect(BOX_ASPECT, zoom=zoom)
     ax.view_init(elev=VIEW_DEG[0], azim=VIEW_DEG[1])
     for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
         axis.set_pane_color((1.0, 1.0, 1.0, 0.0))
@@ -964,50 +1197,85 @@ def surface_panel(fig, rect, x, y, z, z_top, title, letter, cmap=None, tint=None
     return ax
 
 
+def residual_surfaces(tops):
+    """the residuals of the two models on the plate of the three-dimensional figure, the photograph minus each, in percent of the peak,
+    from the surfaces tops of the photograph and of the models in units of the peak (surfaces), and the half span of their common height
+    and color scale: the smallest of nice_limit's values at or above the largest of them"""
+    res = tuple(100.0 * (tops[0] - m) for m in tops[1:])
+    lim = nice_limit(max(float(np.nanmax(np.abs(r))) for r in res))
+    return res, lim
+
+
 def draw_3d(a, stem):
-    """the photograph of the analysis a as a surface colored by its intensity, the lines of constant intensity of the photograph and of its
-    two fitted models seen from above, and the two models as surfaces in the colors of their lines"""
+    """the photograph of the analysis a in two dimensions and as a surface colored by its intensity, the lines of constant intensity of
+    the photograph and of its two fitted models seen from above, the two models as surfaces in the colors of their lines, and the
+    photograph minus each model as a surface on one common height and color scale"""
     import matplotlib
     from matplotlib.lines import Line2D
     from matplotlib.ticker import FormatStrFormatter, MultipleLocator
     x, y, tops = surfaces(a)
     xf, yf, maps = floor_maps(a)
     z_top = max(1.0, *(float(np.nanmax(z)) for z in tops))
+    res, r_lim = residual_surfaces(tops)
     cmap = matplotlib.colormaps[SURFACE_CMAP]
-    width, height = style.WIDTH_CM["two"], 15.0
+    div = matplotlib.colormaps[RESIDUAL_CMAP]
+    width, height = style.WIDTH_CM["two"], FIG3D_HEIGHT_CM
     fig, ax0 = style.figure("two", height_cm=height)
     ax0.remove()
 
     def rect(x0, y0, w, h):
         return [x0 / width, y0 / height, w / width, h / height]
-    pw, ph = 9.3, 6.7                                  # the box of a surface panel, cm, larger than the drawing it holds
-    surface_panel(fig, rect(-0.6, 8.0, pw, ph), x, y, tops[0], z_top, "de-fringed photograph", "a", cmap=cmap)
-    surface_panel(fig, rect(-0.6, 0.15, pw, ph), x, y, tops[1], z_top, "2D Gaussian fit", "c", tint=GAUSSIAN_COLOR)
-    surface_panel(fig, rect(8.4, 0.15, pw, ph), x, y, tops[2], z_top, "2D logistic-hexagon fit", "d", tint=HEXAGON_COLOR)
-    cax = fig.add_axes(rect(8.0, 9.3, 0.22, 4.4))
+    lay = FIG3D_LAYOUT
+    # row 1: the photograph in two dimensions, its color bar, the lines of constant intensity and the legend
+    side, y_top = lay["side"], lay["row1_y"]
+    ax_a = fig.add_axes(rect(lay["a_x"], y_top, side, side))
+    scale, center, peak = a["scale"], a["center"], a["peak"]
+    photo = np.where(a["valid"], a["data"] / peak, np.nan)
+    im = show(ax_a, photo, center, scale, SURFACE_RADIUS_UM, cmap=cmap.with_extremes(bad=LEFT_OUT_COLOR_3D), vmin=0.0, vmax=z_top)
+    ax_b = fig.add_axes(rect(lay["b_x"], y_top, side, side))
+    lines = ((style.INK, "-", 1.0), (GAUSSIAN_COLOR, GAUSSIAN_STYLE, style.DATA_PT), (HEXAGON_COLOR, HEXAGON_STYLE, style.DATA_PT))
+    for m, (color, ls, lw) in zip(maps, lines):
+        ax_b.contour(xf, yf, np.ma.masked_invalid(m), levels=LEVELS, colors=[color], linewidths=lw, linestyles=[ls])
+    for ax, title in ((ax_a, "de-fringed photograph"),
+                      (ax_b, "lines of constant intensity\nat %s and %g of the peak" % (", ".join("%g" % v for v in LEVELS[:-1]),
+                                                                                       LEVELS[-1]))):
+        ax.set(xlim=(-SURFACE_RADIUS_UM, SURFACE_RADIUS_UM), ylim=(-SURFACE_RADIUS_UM, SURFACE_RADIUS_UM), aspect="equal",
+               xlabel="x (µm)", ylabel="y (µm)")
+        ax.set_xticks([-20, 0, 20])
+        ax.set_yticks([-20, 0, 20])
+        for edge in ("top", "right"):
+            ax.spines[edge].set_visible(True)
+        ax.set_title(title)
+    style.panel(ax_a, "a")
+    style.panel(ax_b, "b")
+    cax = fig.add_axes(rect(lay["a_x"] + side + lay["cbar_gap"], y_top, lay["cbar_w"], side))
     cax.set_label("<colorbar>")
-    cb = fig.colorbar(matplotlib.cm.ScalarMappable(matplotlib.colors.Normalize(0.0, z_top), cmap), cax=cax)
+    cb = fig.colorbar(im, cax=cax)
     cb.set_label("intensity / peak")
     cb.locator, cb.formatter = MultipleLocator(0.2), FormatStrFormatter("%.1f")
     cb.update_ticks()
     cb.outline.set_linewidth(style.FRAME_PT)
     cb.outline.set_edgecolor(style.FRAME)
-    # (b) the lines of constant intensity, seen from above
-    ax = fig.add_axes(rect(11.75, 9.4, 4.6, 4.6))
-    lines = ((style.INK, "-", 1.0), (GAUSSIAN_COLOR, GAUSSIAN_STYLE, style.DATA_PT), (HEXAGON_COLOR, HEXAGON_STYLE, style.DATA_PT))
-    for m, (color, ls, lw) in zip(maps, lines):
-        ax.contour(xf, yf, np.ma.masked_invalid(m), levels=LEVELS, colors=[color], linewidths=lw, linestyles=[ls])
-    reach = 26.0
-    ax.set(xlim=(-reach, reach), ylim=(-reach, reach), aspect="equal", xlabel="x (µm)", ylabel="y (µm)")
-    ax.set_xticks([-20, 0, 20])
-    ax.set_yticks([-20, 0, 20])
-    for side in ("top", "right"):
-        ax.spines[side].set_visible(True)
-    ax.set_title("lines of constant intensity\nat %s and %g of the peak" % (", ".join("%g" % v for v in LEVELS[:-1]), LEVELS[-1]))
-    style.panel(ax, "b")
     handles = [Line2D([], [], color=c, ls=ls, lw=lw) for c, ls, lw in lines]
-    fig.legend(handles, ["photograph, de-fringed", "2D Gaussian fit", "2D logistic-hexagon fit"], loc="upper left",
-               bbox_to_anchor=(11.0 / width, 8.2 / height), ncol=1, handlelength=3.2)
+    fig.legend(handles, ["photograph, de-fringed", "2D Gaussian fit", "2D rounded-hexagon fit"], loc="center left",
+               bbox_to_anchor=(lay["legend_x"] / width, (y_top + 0.5 * side) / height), ncol=1, handlelength=3.2)
+    # rows 2 and 3: the surfaces, and under each model the photograph minus it
+    pw, ph, zoom = lay["box_w"], lay["box_h"], lay["zoom"]
+    cols, (y2, y3) = lay["box_x"], lay["box_y"]
+    surface_panel(fig, rect(cols[0], y2, pw, ph), x, y, tops[0], z_top, "de-fringed photograph", "c", cmap=cmap, zoom=zoom)
+    surface_panel(fig, rect(cols[1], y2, pw, ph), x, y, tops[1], z_top, "2D Gaussian fit", "d", tint=GAUSSIAN_COLOR, zoom=zoom)
+    surface_panel(fig, rect(cols[2], y2, pw, ph), x, y, tops[2], z_top, "2D rounded-hexagon fit", "e", tint=HEXAGON_COLOR, zoom=zoom)
+    surface_panel(fig, rect(cols[1], y3, pw, ph), x, y, res[0], (-r_lim, r_lim), "photograph minus Gaussian", "f", cmap=div, zoom=zoom,
+                  shade=RESIDUAL_SHADE)
+    surface_panel(fig, rect(cols[2], y3, pw, ph), x, y, res[1], (-r_lim, r_lim), "photograph minus rounded hexagon", "g", cmap=div,
+                  zoom=zoom, shade=RESIDUAL_SHADE)
+    rax = fig.add_axes(rect(*lay["res_cbar"]))
+    rax.set_label("<colorbar>")
+    rb = fig.colorbar(matplotlib.cm.ScalarMappable(matplotlib.colors.Normalize(-r_lim, r_lim), div), cax=rax)
+    rb.set_label("photograph minus fit (% of peak)")
+    rb.set_ticks([-r_lim, -0.5 * r_lim, 0.0, 0.5 * r_lim, r_lim])
+    rb.outline.set_linewidth(style.FRAME_PT)
+    rb.outline.set_edgecolor(style.FRAME)
     style.save(fig, stem)
 
 
@@ -1063,31 +1331,61 @@ def self_test():
     back, ok = decode(Image.open(buf))
     results.append((np.allclose(back, [[0.0, 12.35], [296.33, 0.0]]) and ok.tolist() == [[True, True], [True, False]],
                     "the stored image keeps the counts to 0.01, clips them at 0 and marks a pixel left out"))
-    # the logistic hexagon, on a noisy synthetic one whose orientation lies 12 degrees from the start
+    # the rounded hexagon: kappa = 0 is the regular hexagon and kappa = 1 the circle, the norm is continuous and scales with the point, and
+    # its outline lies on it, with its corners at (1 - kappa) r 2/sqrt(3) + kappa r along the vertex directions
+    gx, gy = np.meshgrid(np.linspace(-40.0, 40.0, 801), np.linspace(-40.0, 40.0, 801))
+    ends = [abs(rounded_hexagon_distance(gx, gy, vertex, 0.0) - hexagon_distance(gx, gy, vertex)).max(),
+            abs(rounded_hexagon_distance(gx, gy, vertex, 1.0) - np.hypot(gx, gy)).max()]
+    step = gx[0, 1] - gx[0, 0]
+    jumps, homogeneous, on_outline, corner = [], [], [], []
+    for k in (0.2, 0.536, 0.8):
+        d = rounded_hexagon_distance(gx, gy, vertex, k)
+        jumps.append(max(np.abs(np.diff(d, axis=0)).max(), np.abs(np.diff(d, axis=1)).max()) / step)
+        homogeneous.append(abs(rounded_hexagon_distance(2.5 * gx, 2.5 * gy, vertex, k) - 2.5 * d).max())
+        ox, oy = rounded_hexagon_vertices(17.0, k, vertex)
+        on_outline.append(abs(rounded_hexagon_distance(ox, oy, vertex, k) - 17.0).max())
+        reach = 17.0 * (2.0 * (1.0 - k) / SQRT3 + k)
+        corner.append(abs(rounded_hexagon_distance(reach * np.cos(np.radians(vertex)), reach * np.sin(np.radians(vertex)), vertex, k) - 17.0))
+    results.append((max(ends + homogeneous + on_outline + corner) < 1e-9 and max(jumps) < 1.0 + 1e-9,
+                    "the rounded hexagon gives the regular hexagon at kappa = 0 and the circle at kappa = 1 to %.0e, changes by at most %.3f "
+                    "of the step between neighboring points, scales with the point and lies on its outline and its corners to %.0e"
+                    % (max(ends), max(jumps), max(homogeneous + on_outline + corner))))
+    # the logistic hexagon, on a noisy synthetic one with rounded corners whose orientation lies 12 degrees from the start
     scale = 3.0
     n = int(2 * CROP_HALF_UM * scale) + 1
     cen = (0.5 * n + 2.3, 0.5 * n - 1.6)
-    truth = (150.0, cen[0], cen[1], 14.0 * scale, 1.5 * scale, vertex + 12.0)
+    truth = (150.0, cen[0], cen[1], 14.0 * scale, 1.5 * scale, vertex + 12.0, 0.4)
     rng = np.random.default_rng(5)
     yy, xx = np.indices((n, n), dtype=float)
     img = logistic_hexagon_image(xx, yy, *truth) + rng.normal(0.0, 3.0, (n, n))
     valid = np.ones((n, n), bool)
     valid[150:154, 160:166] = False
     synthetic = analysis(img, valid, dict(px_per_um=scale, vertex_deg=vertex, center_px=(0.5 * n, 0.5 * n)))
-    f, starts = synthetic["f"], synthetic["starts"]
+    f, starts, jack = synthetic["f"], synthetic["starts_sharp"], synthetic["jack"]
     dc = np.hypot(f[1] - cen[0], f[2] - cen[1]) / scale
     spread = max(t for _, t, _ in starts) - min(t for _, t, _ in starts)
+    rho_err = jackknife_error(jack["rounded"][:, 6] * jack["rounded"][:, 3]) / scale
+    rms = synthetic["rms"]
     results.append((abs(f[0] / truth[0] - 1) < 0.01 and dc < 0.05 and abs(f[3] / truth[3] - 1) < 0.01 and abs(f[4] / truth[4] - 1) < 0.03
-                    and abs(f[5] - truth[5]) < 0.2 and spread < 0.2,
-                    "the logistic hexagon fitted to a noisy synthetic one returns H %.2f (150), r0 %.3f um (14), s %.3f um (1.5), "
-                    "orientation %.2f degrees (%.2f), its center within %.3f um, and the same orientation from the three starts to %.2f "
-                    "degrees" % (f[0], f[3] / scale, f[4] / scale, f[5], truth[5], dc, spread)))
+                    and abs(f[5] - truth[5]) < 0.2 and abs(f[6] - truth[6]) < 0.03 and spread < 0.2 and rho_err < 0.3
+                    and rms["logistic_hexagon"] < 1.02 * 100.0 * 3.0 / 150.0 < rms["logistic_hexagon_sharp"] - 0.2,
+                    "the rounded logistic hexagon fitted to a noisy synthetic one returns H %.2f (150), r0 %.3f um (14), s %.3f um (1.5), "
+                    "kappa %.3f (0.4), rho %.2f +- %.2f um (5.6), orientation %.2f degrees (%.2f), its center within %.3f um; the sharp "
+                    "one finds the same orientation from the three starts to %.2f degrees and leaves %.2f percent of the peak against %.2f, "
+                    "the noise being 2 percent"
+                    % (f[0], f[3] / scale, f[4] / scale, f[6], f[6] * f[3] / scale, rho_err, f[5], truth[5], dc, spread,
+                       rms["logistic_hexagon_sharp"], rms["logistic_hexagon"])))
     side = np.radians(truth[5] + 30.0)
     radii = [level_radius(truth[3], truth[4], q) for q in (0.9, 0.5, 0.1)]
     levels = [logistic_hexagon_image(cen[0] + r * np.cos(side), cen[1] + r * np.sin(side), *truth) / truth[0] for r in radii]
-    results.append((np.allclose(levels, (0.9, 0.5, 0.1), atol=1e-9) and np.isnan(level_radius(1.0, 1.0, 0.9)),
-                    "the logistic hexagon is at %.3f, %.3f and %.3f of its height on the hexagons of inscribed radii r0 - s ln 9, r0 and "
-                    "r0 + s ln 9, and has no hexagon at 90 percent when r0 < s ln 9" % tuple(levels)))
+    tip = np.radians(truth[5])
+    tips = [logistic_hexagon_image(cen[0] + r * (2.0 * (1.0 - truth[6]) / SQRT3 + truth[6]) * np.cos(tip),
+                                   cen[1] + r * (2.0 * (1.0 - truth[6]) / SQRT3 + truth[6]) * np.sin(tip), *truth) / truth[0] for r in radii]
+    results.append((np.allclose(levels, (0.9, 0.5, 0.1), atol=1e-9) and np.allclose(tips, (0.9, 0.5, 0.1), atol=1e-9)
+                    and np.isnan(level_radius(1.0, 1.0, 0.9)),
+                    "the rounded logistic hexagon is at %.3f, %.3f and %.3f of its height on the rounded hexagons of inscribed radii "
+                    "r0 - s ln 9, r0 and r0 + s ln 9, along the midpoints of their sides and through their corners, and has no hexagon at 90 "
+                    "percent when r0 < s ln 9" % tuple(levels)))
     # the three-dimensional figure: its plate, cut by a frame nearer than its radius above and below the center
     fshape, fc = (90, 260), (131.0, 30.0)
     px, py, pc, pr = plate(fc, fshape, scale)
@@ -1109,7 +1407,7 @@ def self_test():
     fx, fy, (f_photo, _, f_hex) = floor_maps(clean)
 
     def in_axes(x, y, mirror=1.0):
-        return special.expit((truth[3] - hexagon_distance(x, mirror * y, -truth[5]) * scale) / truth[4])
+        return special.expit((truth[3] - rounded_hexagon_distance(x, mirror * y, -truth[5], truth[6]) * scale) / truth[4])
     orient = max(np.max(np.abs(s_hex - in_axes(sx, sy))), np.max(np.abs(f_hex - in_axes(fx, fy))))
     mirrored = np.max(np.abs(s_hex - in_axes(sx, sy, -1.0)))
     s_rms, f_rms = (float(np.sqrt(np.nanmean((p - m) ** 2))) for p, m in ((s_photo, s_hex), (f_photo, f_hex)))
@@ -1209,7 +1507,8 @@ def self_test():
     fy, fx = np.meshgrid(np.fft.fftfreq(raw.shape[0]), np.fft.fftfreq(raw.shape[1]), indexing="ij")
     bands = np.zeros(raw.shape, bool)
     width = CAMERAS["flir"]["fringe"]["band_width_cycles_per_px"]
-    for k in record["step_1_fringes"]["removed_wave_vectors_cycles_per_px"] + record["step_1_fringes"]["second_pass_wave_vectors_cycles_per_px"]:
+    every = [k for q in record["step_1_fringes"]["passes_wave_vectors_cycles_per_px"] for k in q]
+    for k in every:
         s_k = min(width, np.hypot(*k) / 6.0)
         for sign in (1, -1):
             bands |= np.hypot(fx - sign * k[0], fy - sign * k[1]) < 3.0 * s_k
@@ -1217,8 +1516,7 @@ def self_test():
     results.append((np.abs(processed - expected)[outside].max() < 1e-9 and share > 0.9,
                     "the processing of %s leaves every pixel outside the disk of the fringes as recorded but for the illumination factor "
                     "and the stretch, and inside it puts %.0f percent of the power of its change within three band widths of the %d fringes "
-                    "it removes" % (FLIR_FILE, 100 * share, len(record["step_1_fringes"]["removed_wave_vectors_cycles_per_px"])
-                                    + len(record["step_1_fringes"]["second_pass_wave_vectors_cycles_per_px"]))))
+                    "it removes" % (FLIR_FILE, 100 * share, len(every))))
     for ok, text in results:
         print(("PASS " if ok else "FAIL ") + text)
     return 0 if all(ok for ok, _ in results) else 1

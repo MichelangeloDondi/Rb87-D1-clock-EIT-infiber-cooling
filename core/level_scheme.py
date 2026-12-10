@@ -6,30 +6,20 @@ drawing breaking a rule. Each rule has a test in selftest().
  2. Light shifts. Each level is drawn twice: its light-free position as a thin gray line, its position in the trap light as a solid line.
     A dotted gray line marks each bare hyperfine level, without field and without trap light.
  3. One frequency scale, with a scale bar. A gap larger than max_gap_MHz (the ground hyperfine splitting) is cut, and the optical gap between
-    5S1/2 and 5P1/2 is always cut and drawn large. A tone near resonance from one ground hyperfine level also drives the other, about the
-    ground hyperfine splitting from resonance, and the virtual levels of these far transitions stand in two bands beyond two further cuts:
-    the band about 6.8 GHz above 5P1/2 above the excited manifold, over its highest level and its highest virtual level, and the band
-    about 6.8 GHz below 5P1/2 under its lowest level, over the optical cut, each FAR_GAP times the span of the excited manifold from it
-    (_layout); figure() makes the scheme taller for them, by at most SCHEME_GROWTH_MAX (_growth), and the cut of the ground hyperfine
-    levels widens with them, so that the sublevels keep their room. Within a band the virtual levels keep their positions relative to
-    one another on the one scale: their energies less, or plus, exactly the ground hyperfine splitting, offset together. Each cut is
-    marked, and labeled "visual cut:" with the full literature value of the interval it removes [Steck], from core.constants: the D1
-    frequency with its vacuum wavelength, or the ground hyperfine splitting, for the cut of the ground hyperfine levels and for the cuts of
-    the two bands. The scale bar and the cut labels stand on the right, in the column of the level names, and the cut marks between it and
-    the sublevels; a cut label that would cover a level name moves along its cut, off it (_clear_cut_labels).
+    5S1/2 and 5P1/2 is always cut and drawn large. Each cut is marked, and labeled "visual cut:" with the full literature value of the
+    interval it removes [Steck], from core.constants: the D1 frequency with its vacuum wavelength, or the ground hyperfine splitting. The
+    scale bar and the cut labels stand on the right, in the column of the level names, and the cut marks between it and the sublevels.
  4. One arrow per path: one tone from one ground sublevel to the excited sublevels of one m, so that the transitions of a tone to F' = 1
-    and to F' = 2, which share the path, are drawn once. Every transition with a nonzero dipole between drawn sublevels is drawn, the far
-    transitions of rule 3 included, one arrow per path as for the others (transitions). A caller that bounds the drawn range by window_MHz
-    leaves out the transitions whose virtual level lies beyond it from the excited levels, directly and once the ground hyperfine
-    splitting is removed, and the table lists them; by default the range is not bounded and nothing is left out.
+    and to F' = 2, which share the path, are drawn once. Every transition with a nonzero dipole between drawn sublevels whose virtual level
+    lies within window_MHz of the excited levels is drawn. The others, the couplings of each tone to the other ground hyperfine
+    level about 6.8 GHz from resonance, are counted under the table and named in the legend (_virtual_entry).
  5. The tip of an arrow is at the center of its excited sublevel in x and at the tone's frequency in y, where a short dashed bar of the
     tone's color marks the virtual level; the arrow starts at the center of its ground sublevel. Every arrow has its bar, also one whose
     virtual level lies nearest to an excited hyperfine level without a sublevel of its m (the bar is a virtual level, not a sublevel).
     The bars of tones that share a virtual level, as the probe and the control do on two-photon resonance, coincide; their colors then
     alternate along the bar, one dash in N for each of the N tones, starting at the left with the tone whose arrow comes from the left,
     so that no color hides another (_share). The head of an arrow is a slender filled triangle, solid whatever the line style
-    (core.style.Arrow). The arrow of a far transition ends in its band, beyond its cut, never within the excited manifold, where it
-    would read as a detuning near resonance.
+    (core.style.Arrow).
  6. Every arrow carries a letter in the color of its tone at its virtual level, and again under its ground sublevel. The letters of virtual
     levels that coincide stand side by side in one row, ordered by the m of their ground sublevels, so that each stands on the side its
     arrow comes from; a row stands above its virtual level unless a sublevel, a text or an arrow is there, and otherwise below or beside it,
@@ -37,9 +27,8 @@ drawing breaking a rule. Each rule has a test in selftest().
     letters stand in one row, ordered by the m of the excited sublevels their arrows reach. The legend says what the letters are. The table
     of the figure lists each arrow under its tone as the letter and the excited hyperfine level it addresses (a1, a2), with its transition,
     dipole factor (rule 20), Rabi frequency, detuning in MHz as X(+S+Z=Y) and saturation parameter: X from the shifted transition, S its
-    Stark shift, Z its Zeeman shift, and Y = X + S + Z from the unshifted transition, the full detuning of about 6.8 GHz for a far
-    transition. The arrows near resonance take the first letters, then those of the band above 5P1/2 and those of the band below it
-    (_assign_tags). Transitions beyond a bounded drawn range (rule 4) are listed below the arrows. No two texts overlap.
+    Stark shift, Z its Zeeman shift, and Y = X + S + Z from the unshifted transition. Transitions beyond the drawn range are listed below
+    the arrows. No two texts overlap.
  7. A single-photon resonance (|Delta| < Gamma) and a two-photon resonance of two tones (|delta| < TWO_PHOTON_MHZ) are marked.
  8. One color per tone (core.style.COLOR), the same in every figure: the four colors of core.style.TONE_PALETTE, blue and bluish green
     of the Okabe-Ito palette for the control and the probe, olive and indigo of P. Tol's muted scheme for the repumpers, distinct from each
@@ -49,26 +38,23 @@ drawing breaking a rule. Each rule has a test in selftest().
     strongest; the arrows are half transparent, and the legend shows the widths of round values of Omega/2pi in one entry.
 10. Light traveling forward (+z) is solid, backward (-z) is dashed, with dashes and gaps of DASH_PT whatever the width of the arrow.
 11. The legend names each tone with its sideband, direction and polarization, and states the conventions: one color per tone, the line
-    style of the direction, and the width of the Rabi frequency. It also says what the letters of the arrows are (rule 6), what the
-    arrows that end beyond a cut are (rule 3, _virtual_entry), and what the zoom column draws (rule 16), and, for the bands of the
-    modulators, defines the EOM and the AOM, which the settings name (rule 19). Its texts and those of the tables are KEY_PT, read at the
-    width of a page. The table gives Omega/2pi on each transition. When it stands in a figure of its own, the figure keeps the Rabi
-    frequency and the detuning D/2pi of every drawn transition, the far ones included, under the rows of their tones, in two blocks under
-    the scheme and the zoom column across the printed width, with the two-photon detunings and the key of the detunings under them
-    (compact_table), where the transitions beyond a bounded drawn range, if any, are counted there and listed in the table apart.
+    style of the direction, and the width of the Rabi frequency. It also says what the letters of the arrows are (rule 6) and what the
+    zoom column draws (rule 16), and, for the bands of the modulators, defines the EOM and the AOM, which the settings name (rule 19). Its
+    texts and those of the tables are KEY_PT, read at the width of a page. The table gives Omega/2pi on each transition. When it stands in a
+    figure of its own, the figure keeps the Rabi frequency and the detuning D/2pi of every drawn transition, under the rows of their tones,
+    in two blocks under the scheme and the zoom column across the printed width, with the two-photon detunings and the key of the
+    detunings under them (compact_table), where the transitions beyond the drawn range are counted there and listed in the table apart.
 12. White margins: the figure is saved through core.style.save.
 13. The dark states: the two ground sublevels of each coherent Lambda system, as declared by the caller, and the arrows of its probe and
     its control are shaded in vermilion, all sublevels are drawn with one width, and the kets of the shaded sublevels are in vermilion.
 14. The excited sublevels of each coherent Lambda system are drawn in vermilion with their kets, above their lines where nothing else is;
     the first system's vertex is a marked two-photon resonance, and the two-photon detuning of every further system is stated in the notes.
-15. All transitions are shown: a sigma+ probe draws 2 + 3 arrows from F = 1 (to F' = 1 and F' = 2) and 3 + 4 from F = 2, which end beyond
-    the cut above 5P1/2, and a sigma- control draws 3 + 4 from F = 2 and 2 + 3 from F = 1, which end beyond the cut below 5P1/2.
+15. All transitions are shown: a sigma+ probe on F = 1 draws 2 + 3 arrows (to F' = 1 and F' = 2), a sigma- control on F = 2 draws 3 + 4.
 16. A column at the right zooms on each hyperfine level, with its energies relative to the level without field and trap light (dotted):
     5P1/2 over ZOOM_SHARES[0] of the height, on one scale for its hyperfine levels, and each ground hyperfine level over ZOOM_SHARES[1].
     Each panel draws the light-free and the light-shifted sublevels and states the Stark shift and the Zeeman shift per unit of m; the 5P1/2
     panels draw the virtual levels within ZOOM_WINDOW_MHZ, coinciding ones in alternating colors (rule 5), and name at their edge the tags
-    of the virtual levels beyond it (as ↑h), those of the bands beyond the cuts of the scheme (rule 3) in lines of their own at the very
-    edge, the others inside them (_place_edges). A panel draws its Stark shift as a gray arrow where the shift exceeds 3 percent of its span
+    of the virtual levels beyond it (as ↑h). A panel draws its Stark shift as a gray arrow where the shift exceeds 3 percent of its span
     (_stark_drawn), and the legend explains both. Each tag of a virtual level stands just above the tip of its arrow, centered on it, and
     within ZOOM_TAG_REACH_PT of it; the tags of coinciding virtual levels stand side by side in one row, as in the scheme, and a tag without
     room under a higher virtual level of its sublevel, within ZOOM_JOIN_PT above its own, joins the row of that level, within
@@ -76,13 +62,11 @@ drawing breaking a rule. Each rule has a test in selftest().
     the right; only the lowest panel draws the axis of m, the others no frame below them.
 17. The panels of 5P1/2 draw the arrows of their virtual levels, and the panels of the ground levels the arrows that leave their
     sublevels, with the widths, colors, line styles and shading of the scheme: each a straight line through its tip, or from the center of
-    its ground sublevel, at the angle it has on the page of the scheme, cut to the window of the panel, the arrows of the far transitions
-    included. The arrow of a virtual level beyond a panel of 5P1/2 shows the part that crosses it on the true scale of the panel, if any;
-    that of a far transition, whose tip lies about 6.8 GHz away, crosses a panel only when it is nearly upright.
-18. Populations, when given: next to every sublevel, its population (after 10 ms at the optimum, in the chapters), in small gray
-    figures close to the center of the sublevel and within the span of its line, off the arrows, and covering no text, no line, no bar
-    of a virtual level and no marker of a resonance; those of one hyperfine level stand in one row, above or below its sublevels. The highest row, that of the excited
-    hyperfine level of highest energy (_top_level), stands above its sublevels with each figure centered on its sublevel, raised where
+    its ground sublevel, at the angle it has on the page of the scheme, cut to the window of the panel. The arrow of a virtual level beyond
+    a panel of 5P1/2 shows the part that crosses it.
+18. Populations, when given: above every sublevel, centered on it, its population (after 10 ms at the optimum, in the chapters), in
+    small gray figures with a white edge, over the arrows that cross the place, so that they stay readable, and covering no text, no
+    line, no bar of a virtual level and no marker of a resonance. Those of one hyperfine level stand in one row, raised together where
     something is in the way and never moved sideways.
 19. Settings, when given: above the scheme, the settings of the modulators: the frequency f_EOM and the index beta of the EOM, the shift
     f_A of the double-passed AOM and its drive frequency |f_A|/2, and the back-reflection R. The settings name the modulators EOM and AOM
@@ -128,11 +112,7 @@ from . import structure, style, constants as k
 
 GAMMA_MHZ = k.D1["gamma_MHz"]
 TWO_PHOTON_MHZ = 0.5               # two tones are marked as two-photon resonant within this detuning
-HF_GAP = 0.25                      # the drawn gap of the cut of the ground hyperfine levels, as a share of the span of the excited manifold
-                                   # with the bands of far virtual levels and their cuts (rule 3, _layout)
-FAR_GAP = 0.6                      # the drawn gap of the cut of each band of far virtual levels, as a share of the span of the excited
-                                   # manifold: room for the letters on both sides of the cut and clear space between them (rule 3)
-HFS_MHZ = k.GROUND_HFS_MHZ         # the ground hyperfine splitting, which separates a far virtual level from its band (rule 3)
+HF_GAP = 0.25                      # the drawn gap of a cut hyperfine splitting, as a share of the excited span
 OPTICAL_GAP_MIN = 0.25             # the drawn optical gap is at least this share of the drawn height
 W_MAX_PT = 2.08                    # width of the strongest arrow, points
 ARROW_ALPHA = 0.5                  # the opacity of the arrows
@@ -157,7 +137,6 @@ ZOOM_TAG_STEP_PT = 0.5             # rule 16: the step in which a tag of the zoo
 KEY_PT = style.TICK_PT             # the size of the texts of the legend and of the tables, which a reader reads at the width of a page: that
                                    # of the numbers of the axes, above the smallest of the drawing
 SCHEME_APART_CM = 18.0             # the height of the scheme when its table is a figure of its own (figure(separate_table=True)), cm
-SCHEME_GROWTH_MAX = 1.4            # rule 3: the most by which figure() makes the scheme taller for the bands of far virtual levels (_growth)
 POP_COLOR = style.MUTED            # the color of the populations next to the sublevels
 POP_REACH_PX = 45.0                # the populations stand within this distance of the center of their sublevel, pixels
 POP_REACH_TOP_PX = 66.0            # and those of the highest row, centered above their sublevels, within this distance, so that the row can
@@ -187,10 +166,7 @@ class SchemeError(AssertionError):
 
 def _beside_absent(dr, a):
     """whether the virtual level of the arrow a lies nearest to an excited hyperfine level that has no sublevel of the m of its tip, as that
-    of the F = 2 repumper from |2,+1> to |2',+2> lies nearest to F' = 1 (rule 5: its bar is drawn all the same); never for a far virtual
-    level, which lies in a band beyond a cut (rule 3)"""
-    if a.band:
-        return False
+    of the F = 2 repumper from |2,+1> to |2',+2> lies nearest to F' = 1 (rule 5: its bar is drawn all the same)"""
     exc = {}
     for l in dr.levels:
         if l.block == "excited":
@@ -252,8 +228,6 @@ class Arrow:
     tip: tuple
     patch: object = None
     dipole: float = 0.0         # the dipole factor |<e|er_q|g>|^2 for the polarization of the tone, in units of |<J||er||J'>|^2
-    band: int = 0               # rule 3: 0 for a transition near resonance, +1 for a far one whose virtual level lies about the ground
-                                # hyperfine splitting above 5P1/2, -1 for one that lies about as far below it
 
     @property
     def stark(self):
@@ -295,9 +269,6 @@ class Drawing:
     path_halos: dict = field(default_factory=dict)   # path of a coherent Lambda system -> Line2D shading
     ground_tags: dict = field(default_factory=dict)  # ground sublevel -> the Texts of the tags of its arrows
     excited_offset: float = 0.0
-    band_offset: dict = field(default_factory=dict)  # rule 3: band (0, +1, -1) -> the drawn height of a virtual level less its energy on the
-                                                     # scale of its band (_band_energy); that of band 0 is excited_offset
-    window: float = None                             # rule 4: the bound of the drawn range, MHz, or None, by default, for none
     tags: dict = field(default_factory=dict)         # arrow index -> tag number
     tag_texts: dict = field(default_factory=dict)    # tag number -> Text
     panel_label: object = None
@@ -323,8 +294,7 @@ class Drawing:
 class Annotation:
     """what a chapter adds to the model of the previous chapter, in the terms of the scheme (rule 21), named by label, the short text beside
     the tail of its block arrow. sublevels lists groups (block, F, ms): the sublevels of m in ms of one hyperfine level, outlined together.
-    arrows lists paths (tone, (F, m) of the ground sublevel or None for any near resonance, F' of an excited hyperfine level): the
-    transitions of the tone
+    arrows lists paths (tone, (F, m) of the ground sublevel or None for any, F' of an excited hyperfine level): the transitions of the tone
     from that sublevel to F', outlined where they end, at the sublevels of F' they reach, one outline for each run of consecutive m. tips
     lists paths in the same form, outlined at the tips of their arrows, the virtual levels, one outline for the tips that coincide"""
     label: str
@@ -374,27 +344,12 @@ def dipole(tone, g, e, A):
     return float(abs(_amplitude(tone, g, e, A)) ** 2)
 
 
-def _band(E, lo, hi):
-    """rule 3: the band of a virtual level of energy E (MHz) against the excited levels from lo to hi: 0 where it lies nearest to them
-    directly, +1 where it lies nearest once the ground hyperfine splitting is removed, -1 where it lies nearest once it is added; with the
-    distance from them in that band"""
-    out = (0, np.inf)
-    for band in (0, 1, -1):
-        x = E - band * HFS_MHZ
-        d = max(lo - x, x - hi, 0.0)
-        if d < out[1] - 1e-9:
-            out = (band, d)
-    return out
-
-
-def transitions(lv, tones, B_G, depth_MHz, window_MHz=None):
-    """every (tone, g, e) with a nonzero dipole, as an Arrow with its band (rule 3), split into those drawn and those beyond the drawn range:
-    a transition is drawn unless window_MHz is given and its virtual level lies farther than that from the excited levels in its band. With
-    window_MHz None, the default, every transition is drawn"""
+def transitions(lv, tones, B_G, depth_MHz, window_MHz):
+    """every (tone, g, e) with a nonzero dipole, split into those whose virtual level lies within window_MHz of the excited levels and the rest"""
     A = structure.absorption(B_G, depth_MHz)
     ground = [l for l in lv if l.block == "ground"]
     excited = [l for l in lv if l.block == "excited"]
-    lo, hi = min(l.E for l in excited), max(l.E for l in excited)
+    lo, hi = min(l.E for l in excited) - window_MHz, max(l.E for l in excited) + window_MHz
     inside, outside = [], []
     for it, t in enumerate(tones):
         for g in ground:
@@ -402,38 +357,19 @@ def transitions(lv, tones, B_G, depth_MHz, window_MHz=None):
                 om = rabi(t, g, e, A)
                 if om <= 1e-9 * max(abs(t.rabi_reduced), 1e-30):
                     continue
-                band, d = _band(g.E + t.freq, lo, hi)
-                a = Arrow(it, g, e, om, t.freq - (e.E - g.E), (0, 0), (0, 0), dipole=dipole(t, g, e, A), band=band)
-                (inside if window_MHz is None or d <= window_MHz else outside).append(a)
+                a = Arrow(it, g, e, om, t.freq - (e.E - g.E), (0, 0), (0, 0), dipole=dipole(t, g, e, A))
+                (inside if lo <= g.E + t.freq <= hi else outside).append(a)
     return inside, outside
 
 
-def _band_energy(a, tones):
-    """rule 3: the energy of the virtual level of the arrow a on the scale of its band: its energy less band times the ground hyperfine
-    splitting, which places a far virtual level next to the excited levels, MHz"""
-    return a.g.E + tones[a.tone].freq - a.band * HFS_MHZ
-
-
-def _tip_height(dr, a):
-    """the drawn height of the tip of the arrow a: its virtual level on the scale of its band, offset with the band (rule 3)"""
-    return _band_energy(a, dr.tones) + dr.band_offset[a.band]
-
-
 # the drawing -----------------------------------------------------------------------------------------------------------------------------
-def _layout(lv, virtual, max_gap_MHz, bands=None):
-    """the drawn height y of every level on one scale, the cuts, and the offsets of the excited block and of the bands of far virtual levels
-    (rule 3), as {band: offset}. virtual lists the energies of the virtual levels near resonance, and bands maps +1 and -1 to those of the
-    far ones on the scale of their band (_band_energy). From the bottom: the ground levels, the optical cut, the band below 5P1/2 and its
-    cut, the excited manifold with its virtual levels, the cut of the band above 5P1/2 and that band"""
-    bands = {b: list(v) for b, v in (bands or {}).items() if v}
+def _layout(lv, virtual, max_gap_MHz):
+    """the drawn height y of every level on one scale, the cuts, and the offset of the excited block"""
     ground = [l for l in lv if l.block == "ground"]
     excited = [l for l in lv if l.block == "excited"]
-    e_lo = min([l.E for l in excited] + [l.E_free for l in excited] + [l.E_bare for l in excited] + virtual)
-    e_hi = max([l.E for l in excited] + [l.E_free for l in excited] + [l.E_bare for l in excited] + virtual)
+    e_lo = min([l.E for l in excited] + [l.E_bare for l in excited] + virtual)
+    e_hi = max([l.E for l in excited] + virtual)
     span = max(e_hi - e_lo, 50.0)
-    far_gap = FAR_GAP * span
-    height = {b: max(v) - min(v) for b, v in bands.items()}            # the span of each band
-    extra = sum(height[b] + far_gap for b in bands)                     # what the bands and their cuts add to the drawn height
     y, cuts = {}, []
     groups = sorted({l.F for l in ground}, key=lambda F: np.mean([l.E for l in ground if l.F == F]))
     top, prev_center, shift = None, None, None
@@ -444,26 +380,17 @@ def _layout(lv, virtual, max_gap_MHz, bands=None):
         if shift is None:
             shift = -lo
         elif center - prev_center > max_gap_MHz:
-            cuts.append(dict(y0=top, y1=top + HF_GAP * (span + extra), size=center - prev_center, kind="hyperfine"))
-            shift = top + HF_GAP * (span + extra) - lo
+            cuts.append(dict(y0=top, y1=top + HF_GAP * span, size=center - prev_center, kind="hyperfine"))
+            shift = top + HF_GAP * span - lo
         for l in ls:
             y[l] = l.E + shift
         top, prev_center = max([y[l] for l in ls] + [y[l] - l.E + l.E_free for l in ls] + [y[l] - l.E + l.E_bare for l in ls]), center
-    gap = max(0.55 * span, OPTICAL_GAP_MIN / (1 - OPTICAL_GAP_MIN) * (top + span + extra) * 1.05)
+    gap = max(0.55 * span, OPTICAL_GAP_MIN / (1 - OPTICAL_GAP_MIN) * (top + span) * 1.05)
+    offset = top + gap - e_lo
     cuts.append(dict(y0=top, y1=top + gap, size=k.D1["f_Hz"] / 1e6, kind="optical"))
-    offsets, base = {}, top + gap
-    if -1 in bands:                     # the band below 5P1/2, from the optical cut up, and its cut
-        offsets[-1] = base - min(bands[-1])
-        base += height[-1]
-        cuts.append(dict(y0=base, y1=base + far_gap, size=HFS_MHZ, kind="far below"))
-        base += far_gap
-    offsets[0] = base - e_lo
-    if 1 in bands:                      # the cut of the band above 5P1/2, and the band
-        cuts.append(dict(y0=e_hi + offsets[0], y1=e_hi + offsets[0] + far_gap, size=HFS_MHZ, kind="far above"))
-        offsets[1] = e_hi + offsets[0] + far_gap - min(bands[1])
     for l in excited:
-        y[l] = l.E + offsets[0]
-    return y, offsets, cuts
+        y[l] = l.E + offset
+    return y, offset, cuts
 
 
 def _cut_text(c):
@@ -612,7 +539,7 @@ def _notes(dr):
     return out
 
 
-def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=None, max_gap_MHz=1500.0, scale_MHz=None, names=None, populations=None,
+def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, scale_MHz=None, names=None, populations=None,
          settings=None, pop_label="the population of each sublevel", annotations=(), annotation_meaning=None):
     """draw the scheme of the levels lv (from levels()) and the tones on ax, and return the Drawing, already checked. populations maps
     (block, F, m) to the population written next to each sublevel (rule 18), settings holds the settings of the modulators stated above
@@ -630,14 +557,10 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=None, max_gap_MHz=1500.0, sca
     dr.populations, dr.settings, dr.pop_label, dr.annotations = populations, settings, pop_label, list(annotations or ())
     dr.annotation_meaning = annotation_meaning
     _check_levels(dr)
-    dr.window = window_MHz
     inside, dr.outside = transitions(lv, tones, B_G, depth_MHz, window_MHz)
     if not inside:
         _refuse(4, "no transition lies within the window")
-    # rule 3: the virtual levels near resonance on the scale of the excited levels, the far ones in their bands
-    y, dr.band_offset, cuts = _layout(lv, [_band_energy(a, tones) for a in inside if a.band == 0], max_gap_MHz,
-                                      {b: [_band_energy(a, tones) for a in inside if a.band == b] for b in (1, -1)})
-    dr.excited_offset = dr.band_offset[0]
+    y, dr.excited_offset, cuts = _layout(lv, [a.g.E + tones[a.tone].freq for a in inside], max_gap_MHz)
     dr.y = y
     # rules 1, 2, 13, 14: each level twice, the hyperfine levels dotted, the dark states shaded, the excited sublevels of the Lambda systems
     # in vermilion
@@ -662,8 +585,9 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=None, max_gap_MHz=1500.0, sca
     # shared by its transitions to F' = 1 and F' = 2; its width is proportional to the quadrature sum of their Rabi frequencies
     paths = {}
     for a in inside:
+        t = tones[a.tone]
         a.start = (float(a.g.m), y[a.g])
-        a.tip = (float(a.e.m), _tip_height(dr, a))          # rule 3: a far virtual level in its band, beyond its cut
+        a.tip = (float(a.e.m), a.g.E + t.freq + dr.excited_offset)
         paths.setdefault(_path(a), []).append(a)
     dr.path_rabi = {key: float(np.sqrt(sum(a.rabi ** 2 for a in v))) for key, v in paths.items()}
     om_max = max(dr.path_rabi.values())
@@ -680,8 +604,8 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=None, max_gap_MHz=1500.0, sca
             dr.path_halos[key], = ax.plot([v[0].start[0], v[0].tip[0]], [v[0].start[1], v[0].tip[1]], color=dark_color(v[0].g.dark), lw=HALO_PT,
                                           alpha=HALO_ALPHA, solid_capstyle="round", zorder=1.6)
         for a in v:                     # rule 5: the virtual level of every arrow, whatever excited hyperfine level lies nearest to it
-            if _bar_key(a) not in dr.bars:
-                dr.bars[_bar_key(a)] = _bar(ax, a.tip[0], a.tip[1], t.color)
+            if (a.tone, a.e) not in dr.bars:
+                dr.bars[(a.tone, a.e)] = _bar(ax, a.tip[0], a.tip[1], t.color)
     dr.arrows = inside
     # rule 3: the cuts and the scale bar, in the column of the level names at the right, and the cut marks between it and the sublevels
     ex = [y[l] for l in lv if l.block == "excited"]
@@ -693,13 +617,13 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=None, max_gap_MHz=1500.0, sca
                     solid_capstyle="butt")
         c["text"] = ax.text(x_name, mid, _cut_text(c), fontsize=style.TEXT_MIN_PT, color=style.MUTED, ha="left", va="center")
     dr.cuts = cuts
-    top = max(ex + [a.tip[1] for a in inside if a.band == 0])          # the excited manifold with its virtual levels, the bands apart
+    top = max(ex + [a.tip[1] for a in inside])
     if scale_MHz is None:
         span = top - min(ex)
         scale_MHz = float(min((v for v in (10, 20, 50, 100, 200, 500) if v >= 0.15 * max(span, 50)), default=500))
     # the bar in the widest interval of the excited block free of level names
     names_y = sorted({float(np.mean([y[l] for l in lv if l.block == "excited" and l.F == F])) for F in {l.F for l in lv if l.block == "excited"}})
-    edges = [min(ex) - (0.0 if -1 in dr.band_offset else 0.5 * scale_MHz)] + names_y + [top]     # clear of the cut of a band below
+    edges = [min(ex) - 0.5 * scale_MHz] + names_y + [top]
     lo, hi = max(zip(edges, edges[1:]), key=lambda p: p[1] - p[0])
     y0 = 0.5 * (lo + hi) - 0.5 * scale_MHz
     bar, = ax.plot([x_name + 0.1, x_name + 0.1], [y0, y0 + scale_MHz], color=style.INK, lw=LEVEL_PT, solid_capstyle="butt")
@@ -726,12 +650,10 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=None, max_gap_MHz=1500.0, sca
     lo, hi = min(ys), max(ys)
     ax.set_ylim(lo - 0.09 * (hi - lo), hi + 0.06 * (hi - lo))
     ax.set_xlim(min(ms) - 0.7, max(ms) + 1.8)
-    # rule 3: on the final scale of the page, a cut label moved off the level names next to it, along its cut
-    _clear_cut_labels(dr)
     # rule 5: on the final scale of the page, the bars of virtual levels that coincide take their colors in turn, the left tone first
     first_arrow = {}
     for a in inside:
-        first_arrow.setdefault(_bar_key(a), a)
+        first_arrow.setdefault((a.tone, a.e), a)
     dr.shared = _share(ax, [(bar, (first_arrow[key].g.m, key[0]), key) for key, bar in dr.bars.items()])
     if settings is None:
         dr.panel_label = ax.text(min(ms) - 0.7, hi + 0.06 * (hi - lo), "(a)", fontsize=style.LABEL_PT, fontweight="bold", ha="left",
@@ -754,25 +676,6 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=None, max_gap_MHz=1500.0, sca
         _place_marks(dr)
     check(dr)
     return dr
-
-
-def _clear_cut_labels(dr):
-    """rule 3: a cut label that would cover the name of a level, or the text of the scale bar, as that of a band of far virtual levels can
-    where the excited manifold is drawn small, moved vertically off it by the overlap and 2 pixels, away from its center"""
-    ax, fig = dr.ax, dr.ax.figure
-    fig.canvas.draw()
-    r = fig.canvas.get_renderer()
-    others = dr.name_texts + [dr.scale[1]]
-    for c in dr.cuts:
-        t = c["text"]
-        for _ in range(4):
-            box = t.get_window_extent(r)
-            hit = next((o.get_window_extent(r) for o in others if style._overlap(box, o.get_window_extent(r)) > 0), None)
-            if hit is None:
-                break
-            x, y = ax.transData.transform(t.get_position())
-            y += (hit.y0 - box.y1 - 2.0) if 0.5 * (hit.y0 + hit.y1) > 0.5 * (box.y0 + box.y1) else (hit.y1 - box.y0 + 2.0)
-            t.set_position(tuple(ax.transData.inverted().transform((x, y))))
 
 
 def _check_colors(tones):
@@ -838,13 +741,9 @@ def _mark_resonances(dr):
 
 
 def _assign_tags(dr):
-    """one tag for each virtual level of one tone from one ground sublevel, numbered by tone and ground sublevel: first the virtual levels
-    near resonance, then those of the band above 5P1/2 and those of the band below it (rule 6), so that the letters of the arrows near
-    resonance do not depend on the far ones"""
+    """one tag for each virtual level of one tone from one ground sublevel, numbered by tone and ground sublevel"""
     key_to_tag = {}
-    order = {0: 0, 1: 1, -1: 2}
-    for i in sorted(range(len(dr.arrows)), key=lambda i: (order[dr.arrows[i].band], dr.arrows[i].tone, dr.arrows[i].g.F, dr.arrows[i].g.m,
-                                                          dr.arrows[i].e.m)):
+    for i in sorted(range(len(dr.arrows)), key=lambda i: (dr.arrows[i].tone, dr.arrows[i].g.F, dr.arrows[i].g.m, dr.arrows[i].e.m)):
         a = dr.arrows[i]
         key = (a.tone, a.g, a.e.m)
         key_to_tag.setdefault(key, _letters(len(key_to_tag)))
@@ -951,8 +850,8 @@ def _obstacles(dr, skip=()):
     out += [(_line_box(dr.ax, line), 3.0) for line in list(dr.bare.values()) + list(dr.halos.values())]
     first = _first(dr)
     for tag, a in first.items():
-        if tag not in skip and _bar_key(a) in dr.bars:
-            out.append((_line_box(dr.ax, dr.bars[_bar_key(a)]), 2.0))
+        if tag not in skip and (a.tone, a.e) in dr.bars:
+            out.append((_line_box(dr.ax, dr.bars[(a.tone, a.e)]), 2.0))
     return out
 
 
@@ -1318,7 +1217,7 @@ def _place_kets(dr):
             candidates = [(cx, cy + 4, "center", "bottom"), (cx + half + 2, cy + 3, "left", "bottom"), (cx - half - 2, cy + 3, "right", "bottom"),
                           (cx, cy - 6, "center", "top"), (cx + half + 2, cy - 3, "left", "top"), (cx - half - 2, cy - 3, "right", "top"),
                           (cx + half + 3, cy, "left", "center"), (cx - half - 3, cy, "right", "center"), (cx, cy - 13, "center", "top")]
-            if dr.populations is not None and (l.block, l.F) == _top_level(dr):   # the place above the center is that of the population
+            if dr.populations is not None:                                       # the place above the center is that of the population
                 candidates = candidates[3:] + candidates[1:3] + candidates[:1]       # of the sublevel (rule 18)
         else:
             candidates = [(cx, below, "center", "top"), (cx + half + 2, cy - 3, "left", "top"), (cx - half - 2, cy - 3, "right", "top"),
@@ -1403,7 +1302,7 @@ def _place_populations(dr, top=False):
         txt.set_position(tuple(to_data.transform((x, y))))
         return txt.get_window_extent(r)
     for (blk, F), ls in groups.items():
-        if ((blk, F) == _top_level(dr)) != top:
+        if not top:                 # every row is placed in the first call, before the tags and the kets, which keep off it
             continue
         # a white outline around the glyphs keeps a figure legible where an arrow passes under it, when no row is free of arrows
         texts = {l: ax.text(0, 0, _population_text(dr.populations[(l.block, l.F, l.m)]), fontsize=style.TEXT_MIN_PT, color=POP_COLOR,
@@ -1421,8 +1320,8 @@ def _place_populations(dr, top=False):
         step = 0.5 * place(texts[ls[0]], 0.0, 0.0, "left", "bottom").height
         # a row next to the lines puts each figure beside the arrows that leave or reach the center of its sublevel; a row under the tags
         # of the arrows, or one further out, centers it under its sublevel
-        top = (blk, F) == _top_level(dr)
-        if top:                     # the highest row: centered on the sublevels, above them, raised and never moved sideways
+        top = True                  # every row: centered on the sublevels, above them, raised and never moved sideways
+        if top:
             rows = [(up + k_ * step / 4.0, "bottom", False) for k_ in range(0, 64)]
         elif blk == "ground":
             rows = [(up, "bottom", True), (under, "top", not tags)]
@@ -1471,13 +1370,10 @@ def _place_populations(dr, top=False):
 
 # the annotations, rule 21 -------------------------------------------------------------------------------------------------------------------
 def _named_arrows(dr, n, paths):
-    """the drawn transitions of the paths (tone, (F, m) or None, F') of the annotation n, None standing for every ground sublevel from which
-    the tone is near resonance, not for those of its far transitions (rule 3), which a path names by their sublevel; refused for a path that
-    the scheme does not draw"""
+    """the drawn transitions of the paths (tone, (F, m) or None, F') of the annotation n; refused for a path that the scheme does not draw"""
     out = []
     for name, g, Fe in paths:
-        these = [a for a in dr.arrows if dr.tones[a.tone].name == name and ((g is None and a.band == 0) or (g is not None and (a.g.F, a.g.m) ==
-                                                                                                          tuple(g))) and a.e.F == Fe]
+        these = [a for a in dr.arrows if dr.tones[a.tone].name == name and (g is None or (a.g.F, a.g.m) == tuple(g)) and a.e.F == Fe]
         if not these:
             _refuse(21, "the annotation %r names arrows that the scheme does not draw" % n.label)
         out += these
@@ -1563,7 +1459,7 @@ def _core_box(dr, key):
         ls = _group_levels(dr, key)
         boxes = [_line_box(ax, line) for l in ls for line in dr.lines[l]] + [_line_box(ax, dr.halos[l]) for l in ls if l in dr.halos]
     else:
-        boxes = [_line_box(ax, dr.bars[_bar_key(a)]) for a in _group_tips(dr, key)]
+        boxes = [_line_box(ax, dr.bars[(a.tone, a.e)]) for a in _group_tips(dr, key)]
     box = matplotlib.transforms.Bbox.union(boxes)
     extra = [_line_box(ax, b) for b in dr.bars.values()] + [_marker_box(ax, m[1]) for m in dr.markers]
     pad = OUTLINE_PAD_PT * _px(ax)
@@ -2063,33 +1959,6 @@ def _check_levels(dr):
             _refuse(14, "a ground sublevel is flagged as an interference sublevel")
 
 
-def _check_bands(dr):
-    """rules 3 and 5: the far virtual levels in their two bands beyond their cuts, never within the excited manifold. The excited block keeps
-    its offset; each band has one offset, its cut, labeled with the ground hyperfine splitting, between it and the excited manifold, with
-    the levels and the virtual levels near resonance on the other side; the band below stands over the optical cut; and the tip of every far
-    arrow lies within its band, beyond its cut"""
-    ex = [dr.y[l] + E - l.E for l in dr.levels if l.block == "excited" for E in (l.E, l.E_free, l.E_bare)]
-    near = ex + [a.tip[1] for a in dr.arrows if a.band == 0]
-    if abs(dr.band_offset.get(0, np.nan) - dr.excited_offset) > 1e-9:
-        _refuse(3, "the virtual levels near resonance are not on the scale of the excited block")
-    opt = next((c for c in dr.cuts if c["kind"] == "optical"), None)
-    for band, kind in ((1, "far above"), (-1, "far below")):
-        mine = [a for a in dr.arrows if a.band == band]
-        cuts = [c for c in dr.cuts if c["kind"] == kind]
-        if not mine:
-            if cuts or band in dr.band_offset:
-                _refuse(3, "a cut of a band of far virtual levels is drawn without the band")
-            continue
-        if len(cuts) != 1 or band not in dr.band_offset:
-            _refuse(3, "the band of the far virtual levels %s 5P1/2 does not have its one cut" % ("above" if band > 0 else "below"))
-        c = cuts[0]
-        tips = [a.tip[1] for a in mine]
-        if band > 0 and (c["y0"] < max(near) - 1e-9 or min(tips) < c["y1"] - 1e-9):
-            _refuse(3, "a far arrow ends within the excited manifold, short of the cut of its band above 5P1/2")
-        if band < 0 and (c["y1"] > min(ex) + 1e-9 or max(tips) > c["y0"] + 1e-9 or opt is None or min(tips) < opt["y1"] - 1e-9):
-            _refuse(3, "a far arrow ends within the excited manifold, or not between the optical cut and the cut of its band below 5P1/2")
-
-
 def check(dr, with_legend=False):
     """refuse a drawing that breaks a rule; with_legend also checks the legend (rule 11), which is drawn after the scheme"""
     _check_levels(dr)
@@ -2128,32 +1997,25 @@ def check(dr, with_legend=False):
     bar, bar_text, mhz = dr.scale
     if abs(np.ptp(bar.get_ydata()) - mhz) > 1e-9 or bar_text.get_text() != "%g MHz" % mhz:
         _refuse(3, "the scale bar does not match its label")
-    _check_bands(dr)
-    # rule 4: the set of arrows is the set of transitions with a nonzero dipole, the far ones included, one arrow each; only a bounded
-    # drawn range leaves transitions out, to the table
-    every, _ = transitions(dr.levels, dr.tones, dr.B_G, dr.depth_MHz)
-    drawn, beyond = transitions(dr.levels, dr.tones, dr.B_G, dr.depth_MHz, dr.window)
+    # rule 4: the set of arrows is the set of transitions with a nonzero dipole in the window, one arrow each
+    inside, _ = transitions(dr.levels, dr.tones, dr.B_G, dr.depth_MHz, 1e12)
     keys = [(a.tone, a.g, a.e) for a in dr.arrows]
     if len(set(keys)) != len(keys):
         _refuse(4, "two arrows for one transition")
-    expected = {(a.tone, a.g, a.e): a for a in every}
+    expected = {(a.tone, a.g, a.e): a.rabi for a in inside}
     if set(keys) | {(a.tone, a.g, a.e) for a in dr.outside} != set(expected):
         _refuse(4, "an arrow is missing, or one is drawn without a dipole")
-    if set(keys) != {(a.tone, a.g, a.e) for a in drawn} or (dr.window is None and dr.outside):
-        _refuse(4, "a transition is left out of the drawing, the far ones included, although the drawn range does not exclude it")
     for a in dr.arrows:
-        if abs(a.rabi - expected[(a.tone, a.g, a.e)].rabi) > 1e-9 * a.rabi:
+        if abs(a.rabi - expected[(a.tone, a.g, a.e)]) > 1e-9 * a.rabi:
             _refuse(4, "an arrow's Rabi frequency is not that of the eigenstate dipoles")
-        if a.band != expected[(a.tone, a.g, a.e)].band:
-            _refuse(3, "the arrow %s is not drawn in the band of its virtual level" % _transition(a))
     # rule 5
     for a in dr.arrows:
         (x0, y0), (x1, y1) = a.patch._posA_posB
-        if abs(x1 - a.e.m) > 1e-12 or a.band not in dr.band_offset or abs(y1 - _tip_height(dr, a)) > 1e-9:
+        if abs(x1 - a.e.m) > 1e-12 or abs(y1 - (a.g.E + dr.tones[a.tone].freq + dr.excited_offset)) > 1e-9:
             _refuse(5, "an arrow does not end at the center of its sublevel at the tone's frequency")
         if abs(x0 - a.g.m) > 1e-12 or abs(y0 - dr.y[a.g]) > 1e-9:
             _refuse(5, "an arrow does not start at the center of its ground sublevel")
-        vb = dr.bars.get(_bar_key(a))
+        vb = dr.bars.get((a.tone, a.e))
         if vb is None or abs(np.mean(vb.get_xdata()) - a.e.m) > 1e-12 or abs(vb.get_ydata()[0] - y1) > 1e-9 or \
                 vb not in dr.ax.get_lines() or not vb.get_visible():
             _refuse(5, "the virtual level of the arrow %s is not marked at its tip" % _transition(a))
@@ -2162,10 +2024,6 @@ def check(dr, with_legend=False):
     # rule 6: tags at the virtual levels, all texts apart
     if sorted(dr.tags) != list(range(len(dr.arrows))):
         _refuse(6, "an arrow has no tag")
-    order = {0: 0, 1: 1, -1: 2}                     # the arrows near resonance take the first letters, then the bands above and below
-    rank = sorted((order[a.band], _tag_index(dr.tags[i])) for i, a in enumerate(dr.arrows))
-    if [r_[1] for r_ in rank] != sorted(r_[1] for r_ in rank):
-        _refuse(6, "the arrows near resonance do not take the first letters, before those of the band above and of the band below 5P1/2")
     for i, a in enumerate(dr.arrows):
         t = dr.tag_texts.get(dr.tags[i])
         if t is None or t.get_text() != dr.tags[i] or matplotlib.colors.to_hex(t.get_color()) != dr.tones[a.tone].color.lower():
@@ -2209,7 +2067,7 @@ def check(dr, with_legend=False):
                 matplotlib.colors.to_hex(txt.get_color()) != matplotlib.colors.to_hex(POP_COLOR) or txt.get_fontsize() > style.TEXT_MIN_PT + 1e-9:
             _refuse(18, "the population of %s is not written next to it in small gray figures" % _ket(l.F, l.m, l.block == "excited"))
         b = txt.get_window_extent(r)
-        if _reach(b, *dr.ax.transData.transform((l.m, dr.y[l]))) > (POP_REACH_TOP_PX if (l.block, l.F) == _top_level(dr) else POP_REACH_PX):
+        if _reach(b, *dr.ax.transData.transform((l.m, dr.y[l]))) > POP_REACH_TOP_PX:
             _refuse(18, "the population of %s is far from its sublevel" % _ket(l.F, l.m, l.block == "excited"))
         if not _at_line(dr, l, b):
             _refuse(18, "the population of %s does not stand at its line" % _ket(l.F, l.m, l.block == "excited"))
@@ -2217,8 +2075,8 @@ def check(dr, with_legend=False):
             _refuse(18, "the population of %s covers a line, the bar of a virtual level or the marker of a resonance" %
                     _ket(l.F, l.m, l.block == "excited"))
         cx, cy = dr.ax.transData.transform((l.m, dr.y[l]))
-        if (l.block, l.F) == _top_level(dr) and (abs(0.5 * (b.x0 + b.x1) - cx) > 0.5 or b.y0 < cy):
-            _refuse(18, "the population of %s, in the highest row, is not centered above its sublevel" % _ket(l.F, l.m, True))
+        if abs(0.5 * (b.x0 + b.x1) - cx) > 0.5 or b.y0 < cy:
+            _refuse(18, "the population of %s is not centered above its sublevel" % _ket(l.F, l.m, l.block == "excited"))
     for blk, F in {(l.block, l.F) for l in dr.levels} if dr.populations is not None else ():
         ys = [dr.pop_texts[l].get_window_extent(r) for l in dr.levels if (l.block, l.F) == (blk, F)]
         if np.ptp([0.5 * (b.y0 + b.y1) for b in ys]) > 0.5:
@@ -2262,7 +2120,7 @@ def check(dr, with_legend=False):
         if style.TONES[t.name] != (t.sideband, t.direction):
             _refuse(8, "the tone %r does not have its sideband and direction" % t.name)
         if matplotlib.colors.to_hex(a.patch.get_edgecolor()) != t.color.lower() or \
-                matplotlib.colors.to_hex(dr.bars[_bar_key(a)].get_color()) != t.color.lower():
+                matplotlib.colors.to_hex(dr.bars[(a.tone, a.e)].get_color()) != t.color.lower():
             _refuse(8, "an arrow does not have the color of its tone")
     # rules 9 and 10
     shared = {}
@@ -2418,7 +2276,7 @@ def _zoom_plan(dr):
     {tag: +1 above or -1 below} beyond). Each virtual level belongs to the excited hyperfine level nearest to it"""
     hf = sorted({(l.block, l.F) for l in dr.levels}, key=lambda k_: (k_[0] != "excited", -np.mean([l.E for l in dr.levels
                                                                                                if (l.block, l.F) == k_])))
-    virtual, far = _virtual(dr), _far_tags(dr)
+    virtual = _virtual(dr)
     centers = {k_: float(np.mean([l.E for l in dr.levels if (l.block, l.F) == k_])) for k_ in hf if k_[0] == "excited"}
     plan = []
     for blk, F in hf:
@@ -2440,11 +2298,9 @@ def _zoom_plan(dr):
         pad = max((0.1 if blk == "excited" else 0.2) * (hi - lo), 1.0)   # a ground panel, short, keeps room for an outline (rule 21)
         if hi - lo + 2 * pad < 15.0 and blk == "excited":
             pad = 0.5 * (15.0 - (hi - lo))
-        # room for the tags above and below the virtual levels, and for the names of those beyond the panel: a line for the virtual levels
-        # near resonance and one for the far ones, which stand apart (_place_edges)
-        lines = lambda side: len({t in far for t, v in beyond.items() if v == side})
-        up = pad + (0.12 * (hi - lo) if inside else 0.0) + 0.12 * (hi - lo) * lines(1)
-        down = pad + (0.12 * (hi - lo) if inside else 0.0) + 0.12 * (hi - lo) * lines(-1)
+        # room for the tags above and below the virtual levels, and for the names of those beyond the panel
+        up = pad + (0.12 * (hi - lo) if inside else 0.0) + (0.12 * (hi - lo) if any(v > 0 for v in beyond.values()) else 0.0)
+        down = pad + (0.12 * (hi - lo) if inside else 0.0) + (0.12 * (hi - lo) if any(v < 0 for v in beyond.values()) else 0.0)
         plan.append((blk, F, ls, lo - down, hi + up, inside, beyond))
     return plan
 
@@ -2474,8 +2330,7 @@ def _panel_letters(letters):
 
 def _zoom_legend(dr):
     """what the legend says of the zoom column, from its plan (_zoom_plan), before the column is drawn: the letters of the panels that
-    draw the arrow of a Stark shift, and (letter, tag, +1 above or -1 below) for each virtual level named at the edge of a panel, those of
-    the far transitions included (_far_tags)"""
+    draw the arrow of a Stark shift, and (letter, tag, +1 above or -1 below) for each virtual level named at the edge of a panel"""
     stark, edges = [], []
     for k_, (blk, F, ls, lo, hi, inside, beyond) in enumerate(_zoom_plan(dr)):
         letter = chr(ord("b") + k_)
@@ -2694,38 +2549,6 @@ def _place_zoom_tags(dr, panel, r, placed, segments, lines):
     return [d[0] for d in done]
 
 
-def _place_edges(dr, panel, r):
-    """rule 16: the names of the virtual levels beyond a panel of 5P1/2 at its edge, each in the color of its tone, at the m of its virtual
-    level or just after the name before it: those of the far transitions in lines of their own at the very edge, a new line where the
-    panel ends, and those near resonance in the line inside them"""
-    ax = panel["ax"]
-    to_data = ax.transData.inverted()
-    virtual, far = _virtual(dr), _far_tags(dr)
-    right = ax.get_window_extent(r).x1 - 1.0
-    step = 1.25 * style.TEXT_MIN_PT * _px(ax)
-    gap = TAG_ROW_GAP_PT * _px(ax)                  # between two names on one line, as between two tags in one row
-    for side in (1, -1):
-        level = 0
-        for group in (True, False):
-            names = sorted((t for t in panel["edges"] if (panel["edges"][t].get_text()[0] == "↑") == (side > 0) and (t in far) == group),
-                           key=lambda t: (virtual[t][1], _tag_index(t)))
-            if not names:
-                continue
-            px = None
-            for t in names:
-                txt = panel["edges"][t]
-                x, y = ax.transData.transform((virtual[t][1] - 0.2, panel["high"] if side > 0 else panel["low"]))
-                if px is not None and x < px + gap:
-                    x = px + gap
-                txt.set_position(tuple(to_data.transform((x, y - side * (2 + level * step)))))
-                if px is not None and txt.get_window_extent(r).x1 > right:      # a new line, from the m of its virtual level
-                    level += 1
-                    x = ax.transData.transform((virtual[t][1] - 0.2, 0.0))[0]
-                    txt.set_position(tuple(to_data.transform((x, y - side * (2 + level * step)))))
-                px = txt.get_window_extent(r).x1
-            level += 1
-
-
 def zoom(fig, dr, rect, first_label="b"):
     """the zoom column in rect (figure fraction): one panel per hyperfine level, rule 16, labeled from first_label on, with its energy scale
     on the right, and in the panels of 5P1/2 the arrows of their virtual levels, rule 17"""
@@ -2827,7 +2650,17 @@ def zoom(fig, dr, rect, first_label="b"):
     # the names of the virtual levels beyond each panel at its edge, then the tags just above the tips of their arrows, clear of those names
     for panel in panels:
         ax = panel["ax"]
-        _place_edges(dr, panel, r)
+        to_data = ax.transData.inverted()
+        for side in (1, -1):
+            px = None
+            for t in sorted((t for t in panel["edges"] if (panel["edges"][t].get_text()[0] == "↑") == (side > 0)),
+                            key=lambda t: (virtual[t][1], t)):
+                txt = panel["edges"][t]
+                x, y = ax.transData.transform((virtual[t][1] - 0.2, panel["high"] if side > 0 else panel["low"]))
+                if px is not None and x < px + 2:
+                    x = px + 2
+                txt.set_position(tuple(to_data.transform((x, y - 2 * side))))
+                px = txt.get_window_extent(r).x1
         segments = [_sampled(ax, p_._posA_posB[0], p_._posA_posB[1], HALO_PT if t in panel["arrow_halos"] else p_.get_linewidth())
                     for t, p_ in panel["arrows"].items()]
         lines = [(_line_box(ax, line), 5.0) for l in panel["levels"] for line in panel["lines"][l]]
@@ -2902,14 +2735,6 @@ def check_zoom(dr):
             if txt is None or txt.get_text() != ("↑" if side > 0 else "↓") + tag:
                 _refuse(16, "a virtual level beyond the zoom is not named at its edge")
             seen[tag] = seen.get(tag, 0) + 1
-        far = _far_tags(dr)
-        for side in (1, -1):                        # the names of the far virtual levels in lines of their own, at the very edge
-            mine = [t for t, sd in beyond.items() if sd == side and t in panel["edges"]]
-            fb = [panel["edges"][t].get_window_extent(r) for t in mine if t in far]
-            nb = [panel["edges"][t].get_window_extent(r) for t in mine if t not in far]
-            if fb and nb and (min(b.y0 for b in fb) < max(b.y1 for b in nb) - 0.5 if side > 0 else
-                              max(b.y1 for b in fb) > min(b.y0 for b in nb) + 0.5):
-                _refuse(16, "the names of the far virtual levels do not stand in lines of their own at the edge of the panel")
         # the tags of coinciding virtual levels side by side in one row, which may also hold the tags of the row above at the same m
         rows = panel.get("rows") or []
         if sorted(t for row in rows for t in row) != sorted(panel["tags"]) or \
@@ -3078,12 +2903,6 @@ def arrow_width(dr, rabi_MHz):
     return dr.width_per_mhz * rabi_MHz
 
 
-def _bar_key(a):
-    """the key of the bar of the virtual level of the transition a in Drawing.bars: its tone, its ground sublevel and its excited sublevel,
-    so that a tone that reaches one excited sublevel from both ground hyperfine levels, near resonance and far from it, has both bars"""
-    return (a.tone, a.g, a.e)
-
-
 def _path(a):
     """the path of a transition: its tone, its ground sublevel and the m of its excited sublevel, which its arrow shares with the
     transition of the same tone to the other excited hyperfine level"""
@@ -3131,12 +2950,13 @@ def _conventions(dr):
 
 
 def _virtual_entry(dr):
-    """the legend entry of the virtual levels, which says how a virtual level shared by several tones is drawn when the scheme has one, and,
-    when it has far transitions, what the arrows that end beyond a cut are (rule 3)"""
+    """the legend entry of the virtual levels, which says how a virtual level shared by several tones is drawn when the scheme has one, and
+    that the couplings beyond the drawn range, those of each tone to the other ground hyperfine level, are in the model and are not drawn
+    (rule 4)"""
     return "virtual level: the energy of the ground sublevel plus that of the photon" + \
         (". Where tones share one, their colors alternate along it" if dr.shared else "") + \
-        (". Arrows ending beyond a cut above or below 5P₁/₂: a tone on the other ground hyperfine level, %.1f GHz from resonance"
-         % (HFS_MHZ / 1e3) if any(a.band for a in dr.arrows) else "")
+        (". Each tone also drives the other ground hyperfine level, about %.1f GHz from resonance: the model includes these couplings, "
+         "which the scheme does not draw" % (k.GROUND_HFS_MHZ / 1e3) if dr.outside else "")
 
 
 def _tag_entry(dr):
@@ -3148,57 +2968,16 @@ def _zoom_entries(dr):
     """the legend entries of what only the zoom column draws (rule 16): the arrow of the Stark shift of a hyperfine level, and the names of
     the virtual levels beyond a panel at its edge, with the panels where they stand, as [(kind, label)]"""
     stark, edges = _zoom_legend(dr)
-    far = _far_tags(dr)
     out = []
     if stark:
         out.append(("stark", "gray arrow in %s: the mean Stark shift of the sublevels of the panel" % _panel_letters(stark)))
     for side, word in ((1, "above"), (-1, "below")):
-        mine = [(c, t) for c, t, sd in edges if sd == side and t not in far]
+        mine = [(c, t) for c, t, sd in edges if sd == side]
         if mine:
             names = ", ".join(("↑" if side > 0 else "↓") + t for _, t in mine)
             out.append(("edge", "%s in %s: these virtual levels lie %s the panel" % (names, _panel_letters(sorted({c for c, _ in mine})),
                                                                                       word)))
-    # the far virtual levels, named at the edges of the panels in runs of consecutive letters, in one entry for both bands (rule 16)
-    groups = []
-    for side in (1, -1):
-        for c in sorted({c for c, t, sd in edges if sd == side and t in far}):
-            groups.append("%s in (%s)" % (_runs([t for c_, t, sd in edges if sd == side and c_ == c and t in far], "↑" if side > 0 else "↓"), c))
-    if groups:
-        sides = {sd for c, t, sd in edges if t in far}
-        word = "above or below" if len(sides) == 2 else "above" if 1 in sides else "below"
-        out.append(("edge", "%s: these virtual levels lie %.1f GHz %s the panel, beyond the cuts of (a)" % (", ".join(groups),
-                                                                                                         HFS_MHZ / 1e3, word)))
     return out
-
-
-def _far_tags(dr):
-    """the tags of the virtual levels of the far transitions, in the bands beyond the cuts of the scheme (rule 3)"""
-    return {t for t, a in _first(dr).items() if a.band}
-
-
-def _tag_index(t):
-    """the position of the tag t in the sequence a, b, ..., z, aa, ab, ... (_letters)"""
-    n = 0
-    for c in t:
-        n = 26 * n + ord(c) - 96
-    return n - 1
-
-
-def _runs(tags, arrow):
-    """the tags as the legend names them, each after the arrow of its side: a run of three or more consecutive letters as ↑o to ↑v, the
-    others one by one"""
-    tags = sorted(tags, key=_tag_index)
-    out, run = [], []
-    for t in tags + [None]:
-        if t is not None and run and _tag_index(t) == _tag_index(run[-1]) + 1:
-            run.append(t)
-            continue
-        if len(run) >= 3:
-            out.append("%s%s to %s%s" % (arrow, run[0], arrow, run[-1]))
-        else:
-            out += [arrow + r for r in run]
-        run = [t] if t is not None else []
-    return ", ".join(out)
 
 
 class _StarkKey:
@@ -3305,23 +3084,6 @@ def legend(fig, dr, x=0.01, wrap=None):
     return dr.legend
 
 
-def _growth(lv, tones, B_G, depth_MHz):
-    """rule 3: the factor by which figure() makes the scheme taller when it draws the bands of far virtual levels: the square root of the
-    ratio of the drawn height in MHz with the bands and their cuts to that without them (_layout), at most SCHEME_GROWTH_MAX, so that the
-    excited manifold keeps most of the height it has without them and the figure stays within a page"""
-    inside, _ = transitions(lv, tones, B_G, depth_MHz)
-    near = [_band_energy(a, tones) for a in inside if a.band == 0]
-    if not near:
-        return 1.0
-    bands = {b: [_band_energy(a, tones) for a in inside if a.band == b] for b in (1, -1)}
-
-    def height(bands):
-        y, offsets, _ = _layout(lv, near, 1500.0, bands)
-        tips = [E + offsets[0] for E in near] + [E + offsets[b] for b, v in bands.items() if v for E in v]
-        return max(list(y.values()) + tips) - min(y.values())
-    return float(min(SCHEME_GROWTH_MAX, np.sqrt(height(bands) / height({}))))
-
-
 def figure(lv, tones, B_G, depth_MHz, sidebands=True, names=None, populations=None, settings=None,
            pop_label="the population of each sublevel", separate_table=False, annotations=(), zoom_marks=(), annotation_meaning=None):
     """the whole figure of a scheme, the same for every chapter: on the left the legend, the scheme with the settings of the modulators
@@ -3332,7 +3094,7 @@ def figure(lv, tones, B_G, depth_MHz, sidebands=True, names=None, populations=No
     across the printed width (compact_table, rule 11). zoom_marks lists (block, F, "stark" or "zeeman", label): the Stark shift or the Zeeman splitting
     of a hyperfine level annotated in its panel of the zoom column (rule 21). Returns (fig, dr); save it with save()"""
     annotations = annotations or ()
-    inside, outside = transitions(lv, tones, B_G, depth_MHz)              # the range of draw(), not bounded: every transition is drawn
+    inside, outside = transitions(lv, tones, B_G, depth_MHz, 1500.0)
     rows = 1 + len(inside) + len(tones) + (1 + len(outside) + len(tones) if outside else 0) + 14
     row_cm = 1.3 * KEY_PT / 72 * 2.54
     table_cm, scheme_cm, legend_cm, bottom_cm = rows * row_cm, 13.0, 11.0, 0.4
@@ -3342,7 +3104,6 @@ def figure(lv, tones, B_G, depth_MHz, sidebands=True, names=None, populations=No
     below_cm = compact_cm if separate_table else table_cm               # under the scheme, the table or the table of the drawn transitions
     if separate_table:              # the zoom column then spans the legend and the scheme alone, and its gaps, a share of its height,
         scheme_cm = SCHEME_APART_CM     # must still hold the title of each panel
-    scheme_cm *= _growth(lv, tones, B_G, depth_MHz)                     # rule 3: taller where the bands of far virtual levels take room
     H = bottom_cm + below_cm + 1.4 + scheme_cm + header_cm + legend_cm
     style.setup()
     fig = plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, H * style.CM))
@@ -3447,12 +3208,12 @@ def _test_every_virtual_level(fresh):
     drawing passes, and a scheme or a zoom without that bar is refused. fresh() draws the example"""
     fig, dr = fresh()
     far = [a for a in dr.arrows if _beside_absent(dr, a)]
-    if not far or not all(_bar_key(a) in dr.bars and dr.bars[_bar_key(a)] in dr.ax.get_lines() for a in far):
+    if not far or not all((a.tone, a.e) in dr.bars and dr.bars[(a.tone, a.e)] in dr.ax.get_lines() for a in far):
         return False
     tags = {dr.tags[i] for i, a in enumerate(dr.arrows) if _beside_absent(dr, a)}
     panels = [p for p in dr.zoom["panels"] if tags & set(p["bars"])]
     ok = bool(panels) and check(dr, with_legend=True)
-    dr.bars[_bar_key(far[0])].remove()                              # the bar of the arrow taken off the scheme
+    dr.bars[(far[0].tone, far[0].e)].remove()                       # the bar of the arrow taken off the scheme
     ok &= _expect_refusal(5, lambda: check(dr))
     fig, dr = fresh()
     panel = next(p for p in dr.zoom["panels"] if tags & set(p["bars"]))
@@ -3470,7 +3231,7 @@ def _test_shared_virtual_level(fresh):
     if not two:
         return False
     pair = [dr.arrows[i] for i in two[0][3]]
-    bars = [dr.bars.get(_bar_key(a)) for a in pair]
+    bars = [dr.bars.get((a.tone, a.e)) for a in pair]
     if any(b is None for b in bars) or len({matplotlib.colors.to_hex(b.get_color()) for b in bars}) != 2:
         return False
     tags = {dr.tags[i] for i in two[0][3]}
@@ -3915,121 +3676,6 @@ def _test_compact(fresh):
     return ok
 
 
-def _test_far(fresh):
-    """rules 3, 4, 5, 6, 11 and 16, the tests of selftest() for the far transitions, those of a tone on the other ground hyperfine level,
-    about 6.8 GHz from resonance. The example draws them all, in the band above 5P1/2 (the probe and the F = 1 repumper on F = 2) and in the
-    band below (the control and the F = 2 repumper on F = 1), each band beyond its cut, labeled with the ground hyperfine splitting, its
-    virtual levels at their energies less or plus exactly that splitting on the one scale, their letters after those near resonance, their
-    rows in the table with the full detuning, the legend saying what they are, and their names at the edges of the zoom in lines of their
-    own; and it passes. Each breach is refused next to it: a far arrow left out, or listed apart as the earlier drawing did; a band drawn into
-    the excited manifold, where its arrows would read as near resonance, or without its cut; a letter of a far arrow taken before one near
-    resonance; a legend without the clause; a name of a far virtual level among those near resonance at the edge of the zoom. A bounded drawn
-    range still lists what lies beyond it in the table. Returns [(name, ok)]"""
-    import copy
-    out = []
-    fig, dr = fresh()
-    far = [a for a in dr.arrows if a.band]
-    ex = [dr.y[l] for l in dr.levels if l.block == "excited"]
-    near_top = max(ex + [a.tip[1] for a in dr.arrows if a.band == 0])
-    opt = next(c for c in dr.cuts if c["kind"] == "optical")
-    ok = len(far) == 24 and not dr.outside and {a.band for a in far} == {1, -1} and check(dr, with_legend=True)
-    ok &= all(a.tip[1] > near_top for a in far if a.band > 0) and all(opt["y1"] <= a.tip[1] < min(ex) for a in far if a.band < 0)
-    for band in (1, -1):                                 # one offset per band: the virtual levels keep their positions relative to one another
-        off = [a.tip[1] - (a.g.E + dr.tones[a.tone].freq - band * HFS_MHZ) for a in far if a.band == band]
-        ok &= np.ptp(off) < 1e-9 and abs(off[0] - dr.band_offset[band]) < 1e-9
-    ok &= all(abs(a.detuning) > 0.7 * HFS_MHZ for a in far) and all(abs(a.detuning) < 0.35 * HFS_MHZ for a in dr.arrows if not a.band)
-    rows = {i: _row(dr, i) for i, a in enumerate(dr.arrows) if a.band}
-    ok &= all(abs(float(r_[4].split("(")[0].replace("−", "-"))) > 0.7 * HFS_MHZ for r_ in rows.values())
-    ok &= all(i in dr.table["cells"] for i in rows)
-    out.append(("3 the far transitions drawn in two bands beyond their cuts, labeled with the ground hyperfine splitting, each on the one "
-                "scale, with their full detunings in the table", ok))
-    # rule 4: a far arrow left out, or the far transitions listed apart as transitions beyond the drawn range, are refused
-    d2 = copy.copy(dr)
-    d2.arrows = [a for a in dr.arrows if not a.band]
-    d2.cuts = [c for c in dr.cuts if not c["kind"].startswith("far")]
-    d2.band_offset = {0: dr.excited_offset}
-    d2.tags = {i: dr.tags[dr.arrows.index(a)] for i, a in enumerate(d2.arrows)}
-    ok = _expect_refusal(4, lambda: check(d2), "missing")
-    d2.outside = far
-    ok &= _expect_refusal(4, lambda: check(d2), "left out of the drawing")
-    d3 = copy.copy(dr)                                   # one far arrow left out of a drawing that keeps the rest
-    d3.arrows = [a for a in dr.arrows if a is not far[0]]
-    d3.tags = {i: dr.tags[dr.arrows.index(a)] for i, a in enumerate(d3.arrows)}
-    ok &= _expect_refusal(4, lambda: check(d3), "missing")
-    # a bounded drawn range: what lies beyond it, near resonance or far, is listed apart, and the drawing passes
-    _, ax, lv, tn, B, U = _example()
-    narrow = draw(ax, lv, tn, B, U, window_MHz=400.0)
-    ok &= len(narrow.outside) > 0 and not any(abs(_band_energy(a, tn) - np.clip(_band_energy(a, tn), min(l.E for l in lv if l.block ==
-                                                                                                                "excited"),
-                                                                                 max(l.E for l in lv if l.block == "excited"))) > 400.0
-                                                     for a in narrow.arrows) and check(narrow)
-    plt.close("all")
-    out.append(("4 every transition drawn, the far ones included; a far arrow left out, or listed apart, is refused; a bounded range lists "
-                "the rest in the table", ok))
-    # rules 3 and 5: the band above drawn into the excited manifold, its arrows, bars and tags moved with it so that each ends where its
-    # offset says, is refused; so is a band without its cut, and a far arrow moved to its true energy on the scale of the excited block
-    fig, dr = fresh()
-    shift = dr.excited_offset - dr.band_offset[1]
-    dr.band_offset[1] = dr.excited_offset
-    for a in dr.arrows:
-        if a.band > 0:
-            a.tip = (a.tip[0], a.tip[1] + shift)
-            a.patch.set_positions(a.start, a.tip)
-    for key, bar in dr.bars.items():
-        if any(_bar_key(a) == key and a.band > 0 for a in dr.arrows):
-            bar.set_ydata(bar.get_ydata() + shift)
-    ok = _expect_refusal(3, lambda: check(dr), "within the excited manifold")
-    fig, dr = fresh()
-    dr.cuts = [c for c in dr.cuts if c["kind"] != "far below"]
-    ok &= _expect_refusal(3, lambda: check(dr), "one cut")
-    fig, dr = fresh()
-    a = next(a for a in dr.arrows if a.band > 0)
-    a.patch.set_positions(a.start, (a.tip[0], a.g.E + dr.tones[a.tone].freq - HFS_MHZ + dr.excited_offset))
-    ok &= _expect_refusal(5, lambda: check(dr), "does not end")
-    plt.close("all")
-    out.append(("3 a band of far virtual levels drawn into the excited manifold, or without its cut, and a far arrow ended within the "
-                "manifold, are refused", ok))
-    # rule 6: the letters near resonance first; a letter of a far arrow swapped with one near resonance, with its texts, is refused
-    fig, dr = fresh()
-    first = _first(dr)
-    ok = max(_tag_index(t) for t, a in first.items() if not a.band) < min(_tag_index(t) for t, a in first.items() if a.band)
-    tn_, tf = next(t for t, a in first.items() if not a.band), next(t for t, a in first.items() if a.band)
-    swap = {tn_: tf, tf: tn_}
-    dr.tags = {i: swap.get(t, t) for i, t in dr.tags.items()}
-    dr.tag_texts[tn_], dr.tag_texts[tf] = dr.tag_texts[tf], dr.tag_texts[tn_]
-    for t in (tn_, tf):
-        dr.tag_texts[t].set_text(t)
-    for row in dr.ground_tags.values():
-        for txt in row:
-            txt.set_text(swap.get(txt.get_text(), txt.get_text()))
-    ok &= _expect_refusal(6, lambda: check(dr), "first letters")
-    plt.close("all")
-    out.append(("6 the letters of the arrows near resonance first, then those of the bands above and below", ok))
-    # rules 5 and 11: the legend says what the arrows beyond a cut are; without the clause it is refused
-    fig, dr = fresh()
-    entry = _virtual_entry(dr)
-    ok = "beyond a cut" in entry and "6.8 GHz" in entry
-    t = next(t for t in dr.legend.get_texts() if _same(t.get_text(), entry))
-    t.set_text(entry.split(". Arrows ending")[0])
-    ok &= _expect_refusal(5, lambda: check(dr, with_legend=True), "virtual levels")
-    plt.close("all")
-    out.append(("11 the legend says what the arrows ending beyond a cut are", ok))
-    # rule 16: the far virtual levels named at the edges of the zoom, in lines of their own at the very edge; a far name moved into the line
-    # of the names near resonance is refused
-    fig, dr = fresh()
-    far_tags = _far_tags(dr)
-    edges = {t for p_ in dr.zoom["panels"] for t in p_["edges"]}
-    ok = far_tags <= edges and check(dr, with_legend=True)
-    panel = next(p_ for p_ in dr.zoom["panels"] if set(p_["edges"]) & far_tags and set(p_["edges"]) - far_tags)
-    tf = next(t for t in panel["edges"] if t in far_tags)
-    tn_ = next(t for t in panel["edges"] if t not in far_tags)
-    panel["edges"][tf].set_position((panel["edges"][tf].get_position()[0], panel["edges"][tn_].get_position()[1]))
-    ok &= _expect_refusal(16, lambda: check(dr, with_legend=True), "lines of their own")
-    plt.close("all")
-    out.append(("16 the far virtual levels named at the edges of the zoom, in lines of their own at the very edge", ok))
-    return out
-
-
 def _expect_refusal(rule, fn, words=""):
     """whether fn is refused under the rule, with a message that contains words"""
     try:
@@ -4081,8 +3727,7 @@ def selftest(verbose=True):
     dr.cuts = [c for c in dr.cuts if c["kind"] != "optical"]
     ok &= _expect_refusal(3, lambda: check(dr))
     fig, dr = fresh()
-    ok &= sorted(c["kind"] for c in dr.cuts) == ["far above", "far below", "hyperfine", "optical"]
-    ok &= all(_cut_text(c) == "visual cut:\n6.834682610904290 GHz" for c in dr.cuts if c["kind"].startswith("far"))
+    ok &= sorted(c["kind"] for c in dr.cuts) == ["hyperfine", "optical"]
     ok &= _cut_text(dict(kind="optical")) == "visual cut:\n377.107463380 THz\n(794.978851156 nm)" and \
         _cut_text(dict(kind="hyperfine")) == "visual cut:\n6.834682610904290 GHz"
     digits = lambda t: float(t.split("(")[0].replace(" ", ""))          # the value of a literature text without its uncertainty
@@ -4120,7 +3765,7 @@ def selftest(verbose=True):
     a.patch.set_positions(a.start, (a.tip[0], a.tip[1] + 2.0))
     ok &= _expect_refusal(5, lambda: check(dr))
     fig, dr = fresh()
-    dr.bars.pop(_bar_key(dr.arrows[0]))
+    dr.bars.pop((dr.arrows[0].tone, dr.arrows[0].e))
     ok &= _expect_refusal(5, lambda: check(dr))
     plt.close("all")
     results.append(("5 tips at the sublevel center, at the tone frequency", ok))
@@ -4128,8 +3773,6 @@ def selftest(verbose=True):
                     _test_every_virtual_level(fresh)))
     plt.close("all")
     results.append(("5 coinciding virtual levels in alternating colors, none hidden under another", _test_shared_virtual_level(fresh)))
-    plt.close("all")
-    results += _test_far(fresh)
     plt.close("all")
     # 6. tags and table: the decomposition X(+S+Z=Y) is nontrivial and adds up; a wrong row, a missing tag and two overlapping tags are
     # refused; arrows of one tone from one sublevel to one point share a tag
@@ -4242,10 +3885,10 @@ def selftest(verbose=True):
                     "tone, in two blocks under the scheme and the zoom column. A changed value, a missing row, a row under another tone "
                     "and a figure without them are refused", _test_compact(fresh)))
     # 6 and 16: the legend says what the letters of the arrows are, and what the zoom column draws: the arrows of the Stark shifts and
-    # the names of the virtual levels beyond a panel, near resonance and far (rule 3). A legend without one of them is refused
+    # the names of the virtual levels beyond a panel. A legend without one of them is refused
     fig, dr = fresh()
     entries = _zoom_entries(dr)
-    ok = [k_ for k_, _ in entries] == ["stark", "edge", "edge"] and check(dr, with_legend=True)     # near resonance, and far
+    ok = [k_ for k_, _ in entries] == ["stark", "edge"] and check(dr, with_legend=True)
     for rule, label in [(6, _tag_entry(dr))] + [(16, lab) for _, lab in entries]:
         t = next(t for t in dr.legend.get_texts() if _same(t.get_text(), label))
         text = t.get_text()
@@ -4301,20 +3944,16 @@ def selftest(verbose=True):
     ok &= _expect_refusal(14, lambda: check(dr))
     plt.close("all")
     results.append(("14 the excited sublevels of the Lambda systems in vermilion", ok))
-    # 15. all transitions: the sigma+ probe draws 2 + 3 arrows from F = 1 and 3 + 4 from F = 2 beyond the cut above 5P1/2, the sigma-
-    # control 3 + 4 from F = 2 and 2 + 3 from F = 1 beyond the cut below, and so the repumpers of the same polarizations
+    # 15. all transitions: the sigma+ probe draws 2 + 3 arrows from F = 1, the sigma- control 3 + 4 from F = 2
     fig, dr = fresh()
     count = {}
     for a in dr.arrows:
-        key = (dr.tones[a.tone].name, a.g.F, a.e.F, a.band)
+        key = (dr.tones[a.tone].name, a.g.F, a.e.F)
         count[key] = count.get(key, 0) + 1
-    ok = count == {("probe", 1, 1, 0): 2, ("probe", 1, 2, 0): 3, ("probe", 2, 1, 1): 3, ("probe", 2, 2, 1): 4,
-                   ("control", 2, 1, 0): 3, ("control", 2, 2, 0): 4, ("control", 1, 1, -1): 2, ("control", 1, 2, -1): 3,
-                   ("F = 1 repumper", 1, 1, 0): 2, ("F = 1 repumper", 1, 2, 0): 3, ("F = 1 repumper", 2, 1, 1): 3, ("F = 1 repumper", 2, 2, 1): 4,
-                   ("F = 2 repumper", 2, 1, 0): 3, ("F = 2 repumper", 2, 2, 0): 4, ("F = 2 repumper", 1, 1, -1): 2, ("F = 2 repumper", 1, 2, -1): 3}
+    ok = count == {("probe", 1, 1): 2, ("probe", 1, 2): 3, ("control", 2, 1): 3, ("control", 2, 2): 4,
+                   ("F = 1 repumper", 1, 1): 2, ("F = 1 repumper", 1, 2): 3, ("F = 2 repumper", 2, 1): 3, ("F = 2 repumper", 2, 2): 4}
     plt.close("all")
-    results.append(("15 all transitions of the four tones: 2 + 3 from F = 1 and 3 + 4 from F = 2 near resonance, and the far ones from the "
-                    "other ground hyperfine level beyond their cuts", ok))
+    results.append(("15 all transitions of the four tones: 2 + 3 from F = 1, 3 + 4 from F = 2", ok))
     # 16. the zoom: a sublevel moved, a virtual level removed, and a ground level given another share are refused
     fig, dr = fresh()
     ok = check(dr, with_legend=True)
@@ -4401,7 +4040,7 @@ def selftest(verbose=True):
     fig, dr = figure(lv, tn, B, U, populations=pops)
     r = fig.canvas.get_renderer()
     near = []
-    for (it, _, e), bar in dr.bars.items():
+    for (it, e), bar in dr.bars.items():
         bx, by = 0.5 * (bar.get_xdata()[0] + bar.get_xdata()[1]), bar.get_ydata()[0]
         near.append((np.hypot(*(dr.ax.transData.transform((bx, by)) - dr.ax.transData.transform((e.m, dr.y[e])))), e, bx, by))
     _, e, bx, by = min(near, key=lambda q: q[0])

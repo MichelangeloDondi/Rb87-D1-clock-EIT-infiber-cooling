@@ -74,64 +74,11 @@ In the experiment the radial temperature is that of the loading: the adiabatic c
 
 ![The D1 manifold with the paths through F′ = 1 at the optimum](images/fig1_scheme.png)
 
-*__Fig. 9.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ The optimum of [Table 9.4](#optimum-tolerances-and-cooling-dynamics), for an atom on the fiber axis. (a) Both Λ systems of the probe and the control are coherent through both excited hyperfine levels: the clock pair through |2′,0⟩ and |1′,0⟩ (vermilion), and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple), each with the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum, averaged over the atoms of the cloud. An excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it, evaluated with the couplings on the fiber axis. Each tone also drives the other ground hyperfine level, about 6.8 GHz from resonance: the arrows of these couplings end in the bands beyond the cuts above and below 5P₁/₂. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right: the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of Table 9.2, and a label at the edge of a panel names a virtual level that lies beyond the panel.*
+*__Fig. 9.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ The optimum of [Table 9.3](#optimum-tolerances-and-cooling-dynamics), for an atom on the fiber axis. (a) Both Λ systems of the probe and the control are coherent through both excited hyperfine levels: the clock pair through |2′,0⟩ and |1′,0⟩ (vermilion), and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple), each with the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum, averaged over the atoms of the cloud. An excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it, evaluated with the couplings on the fiber axis. Each tone also drives the other ground hyperfine level, about 6.8 GHz from resonance: the model includes these couplings, which the legend names and the scheme does not draw. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right: the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of the table under (a), and a label at the edge of a panel names a virtual level that lies beyond the panel.*
 
 <!-- begin transitions -->
-| arrow | tone | transition | dipole | Ω/2π (MHz) | D/2π (MHz) | s |
-|---|---|---|---|---|---|---|
-| a2 | control | \|2,−1⟩→\|2′,−2⟩ | 1/6 | 6.25 | +37.5 | 1.4 × 10⁻² |
-| b1 | control | \|2,0⟩→\|1′,−1⟩ | 1/12 | 4.42 | +854.2 | 1.3 × 10⁻⁵ |
-| b2 | control | \|2,0⟩→\|2′,−1⟩ | 1/4 | 7.65 | +37.6 | 2.1 × 10⁻² |
-| c1 | control | \|2,+1⟩→\|1′,0⟩ | 1/4 | 7.65 | +854.2 | 4.0 × 10⁻⁵ |
-| c2 | control | \|2,+1⟩→\|2′,0⟩ | 1/4 | 7.65 | +37.6 | 2.1 × 10⁻² |
-| d1 | control | \|2,+2⟩→\|1′,+1⟩ | 1/2 | 10.82 | +854.3 | 8.0 × 10⁻⁵ |
-| d2 | control | \|2,+2⟩→\|2′,+1⟩ | 1/6 | 6.25 | +37.6 | 1.4 × 10⁻² |
-| w2 | control | \|1,−1⟩→\|2′,−2⟩ | 1/2 | 10.82 | −6797.1 | 1.3 × 10⁻⁶ |
-| x1 | control | \|1,0⟩→\|1′,−1⟩ | 1/12 | 4.42 | −5980.5 | 2.7 × 10⁻⁷ |
-| x2 | control | \|1,0⟩→\|2′,−1⟩ | 1/4 | 7.65 | −6797.1 | 6.3 × 10⁻⁷ |
-| y1 | control | \|1,+1⟩→\|1′,0⟩ | 1/12 | 4.42 | −5980.5 | 2.7 × 10⁻⁷ |
-| y2 | control | \|1,+1⟩→\|2′,0⟩ | 1/12 | 4.42 | −6797.2 | 2.1 × 10⁻⁷ |
-| e1 | probe | \|1,−1⟩→\|1′,0⟩ | 1/12 | 0.86 | +854.2 | 5.1 × 10⁻⁷ |
-| e2 | probe | \|1,−1⟩→\|2′,0⟩ | 1/12 | 0.86 | +37.6 | 2.6 × 10⁻⁴ |
-| f1 | probe | \|1,0⟩→\|1′,+1⟩ | 1/12 | 0.86 | +854.2 | 5.1 × 10⁻⁷ |
-| f2 | probe | \|1,0⟩→\|2′,+1⟩ | 1/4 | 1.49 | +37.5 | 7.9 × 10⁻⁴ |
-| g2 | probe | \|1,+1⟩→\|2′,+2⟩ | 1/2 | 2.11 | +37.5 | 1.6 × 10⁻³ |
-| o1 | probe | \|2,−2⟩→\|1′,−1⟩ | 1/2 | 2.11 | +7688.8 | 3.8 × 10⁻⁸ |
-| o2 | probe | \|2,−2⟩→\|2′,−1⟩ | 1/6 | 1.22 | +6872.2 | 1.6 × 10⁻⁸ |
-| p1 | probe | \|2,−1⟩→\|1′,0⟩ | 1/4 | 1.49 | +7688.9 | 1.9 × 10⁻⁸ |
-| p2 | probe | \|2,−1⟩→\|2′,0⟩ | 1/4 | 1.49 | +6872.2 | 2.4 × 10⁻⁸ |
-| q1 | probe | \|2,0⟩→\|1′,+1⟩ | 1/12 | 0.86 | +7688.9 | 6.3 × 10⁻⁹ |
-| q2 | probe | \|2,0⟩→\|2′,+1⟩ | 1/4 | 1.49 | +6872.2 | 2.4 × 10⁻⁸ |
-| r2 | probe | \|2,+1⟩→\|2′,+2⟩ | 1/6 | 1.22 | +6872.2 | 1.6 × 10⁻⁸ |
-| h2 | F = 1 repumper | \|1,−1⟩→\|2′,−2⟩ | 1/2 | 2.99 | +993.8 | 4.5 × 10⁻⁶ |
-| i1 | F = 1 repumper | \|1,0⟩→\|1′,−1⟩ | 1/12 | 1.22 | +1810.4 | 2.3 × 10⁻⁷ |
-| i2 | F = 1 repumper | \|1,0⟩→\|2′,−1⟩ | 1/4 | 2.11 | +993.8 | 2.3 × 10⁻⁶ |
-| j1 | F = 1 repumper | \|1,+1⟩→\|1′,0⟩ | 1/12 | 1.22 | +1810.4 | 2.3 × 10⁻⁷ |
-| j2 | F = 1 repumper | \|1,+1⟩→\|2′,0⟩ | 1/12 | 1.22 | +993.7 | 7.5 × 10⁻⁷ |
-| s2 | F = 1 repumper | \|2,−1⟩→\|2′,−2⟩ | 1/6 | 1.72 | +7828.5 | 2.4 × 10⁻⁸ |
-| t1 | F = 1 repumper | \|2,0⟩→\|1′,−1⟩ | 1/12 | 1.22 | +8645.1 | 1.0 × 10⁻⁸ |
-| t2 | F = 1 repumper | \|2,0⟩→\|2′,−1⟩ | 1/4 | 2.11 | +7828.5 | 3.6 × 10⁻⁸ |
-| u1 | F = 1 repumper | \|2,+1⟩→\|1′,0⟩ | 1/4 | 2.11 | +8645.2 | 3.0 × 10⁻⁸ |
-| u2 | F = 1 repumper | \|2,+1⟩→\|2′,0⟩ | 1/4 | 2.11 | +7828.5 | 3.6 × 10⁻⁸ |
-| v1 | F = 1 repumper | \|2,+2⟩→\|1′,+1⟩ | 1/2 | 2.99 | +8645.2 | 6.0 × 10⁻⁸ |
-| v2 | F = 1 repumper | \|2,+2⟩→\|2′,+1⟩ | 1/6 | 1.72 | +7828.5 | 2.4 × 10⁻⁸ |
-| k1 | F = 2 repumper | \|2,−2⟩→\|1′,−1⟩ | 1/2 | 7.65 | −102.1 | 2.8 × 10⁻³ |
-| k2 | F = 2 repumper | \|2,−2⟩→\|2′,−1⟩ | 1/6 | 4.42 | −918.8 | 1.2 × 10⁻⁵ |
-| l1 | F = 2 repumper | \|2,−1⟩→\|1′,0⟩ | 1/4 | 5.41 | −102.1 | 1.4 × 10⁻³ |
-| l2 | F = 2 repumper | \|2,−1⟩→\|2′,0⟩ | 1/4 | 5.41 | −918.7 | 1.7 × 10⁻⁵ |
-| m1 | F = 2 repumper | \|2,0⟩→\|1′,+1⟩ | 1/12 | 3.12 | −102.0 | 4.7 × 10⁻⁴ |
-| m2 | F = 2 repumper | \|2,0⟩→\|2′,+1⟩ | 1/4 | 5.41 | −918.7 | 1.7 × 10⁻⁵ |
-| n2 | F = 2 repumper | \|2,+1⟩→\|2′,+2⟩ | 1/6 | 4.42 | −918.7 | 1.2 × 10⁻⁵ |
-| z1 | F = 2 repumper | \|1,−1⟩→\|1′,0⟩ | 1/12 | 3.12 | −6936.7 | 1.0 × 10⁻⁷ |
-| z2 | F = 2 repumper | \|1,−1⟩→\|2′,0⟩ | 1/12 | 3.12 | −7753.3 | 8.1 × 10⁻⁸ |
-| aa1 | F = 2 repumper | \|1,0⟩→\|1′,+1⟩ | 1/12 | 3.12 | −6936.7 | 1.0 × 10⁻⁷ |
-| aa2 | F = 2 repumper | \|1,0⟩→\|2′,+1⟩ | 1/4 | 5.41 | −7753.4 | 2.4 × 10⁻⁷ |
-| ab2 | F = 2 repumper | \|1,+1⟩→\|2′,+2⟩ | 1/2 | 7.65 | −7753.4 | 4.9 × 10⁻⁷ |
-
-The arrow names the letter of Fig. 9.1 and the excited hyperfine level F′ that it reaches. D is the detuning of the tone from the transition in the field and the trap light, which shift it by +31.3 MHz (Stark) and by −0.1 to +0.1 MHz (Zeeman). The dipole factor is the line strength |⟨e|er_q|g⟩|² between the eigenstates for the polarization of the tone, in units of |⟨J = 1/2‖er‖J′ = 1/2⟩|², and s = 2Ω²/(Γ² + 4D²) is the saturation parameter. The tones: control (carrier, +z, σ⁻), probe (+1 sideband, −z, σ⁺), F = 1 repumper (+1 sideband, +z, σ⁻) and F = 2 repumper (carrier, −z, σ⁺). δ/2π = +5.52 kHz is the detuning of e2 minus that of c2. δ/2π = −71.28 kHz is the detuning of f2 minus that of d2. The dark state of |1,0⟩ and |2,+2⟩ through |2′,+1⟩ lies δ/2π = −0.07 MHz from two-photon resonance: the detuning of the probe on |1,0⟩→|2′,+1⟩ minus that of the control on |2,+2⟩→|2′,+1⟩. The visual cuts of Fig. 9.1 remove the D1 frequency, 377.107 463 380(11) THz (794.978 851 156(23) nm in vacuum), and the ground hyperfine splitting, 6.834 682 610 904 290(90) GHz, the literature values with their uncertainties in the last digits [D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), Tables 4 and 5, from G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991) and S. Bize et al., Europhys. Lett. **45**, 558 (1999)].
+The visual cuts of Fig. 9.1 remove the D1 frequency, 377.107 463 380(11) THz (794.978 851 156(23) nm in vacuum), and the ground hyperfine splitting, 6.834 682 610 904 290(90) GHz, the literature values with their uncertainties in the last digits [D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), Tables 4 and 5, from G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991) and S. Bize et al., Europhys. Lett. **45**, 558 (1999)].
 <!-- end transitions -->
-
-*Table 9.2. The transitions of Fig. 9.1 for an atom on the fiber axis, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, the couplings 6 to 9 GHz from resonance to the other ground hyperfine level included.*
 
 ### Parameters
 
@@ -142,7 +89,7 @@ The arrow names the letter of Fig. 9.1 and the excited hyperfine level F′ that
 | radial motion | classical orbits of the bound atoms, thermal at the initial radial temperature, a hundred times slower than the axial motion | each atom cools along its orbit as an atom at rest at its present radius would |
 <!-- end parameters -->
 
-*Table 9.3. The parameters that this chapter adds or changes. Every other parameter keeps its value from the previous chapters, beginning with [Table 1.2](../01_three_level/README.md#parameters).*
+*Table 9.2. The parameters that this chapter adds or changes. Every other parameter keeps its value from the previous chapters, beginning with [Table 1.2](../01_three_level/README.md#parameters).*
 
 ## Optimum, tolerances and cooling dynamics
 
@@ -170,7 +117,7 @@ The arrow names the letter of Fig. 9.1 and the excited hyperfine level F′ that
 | stationary ⟨n⟩ | 2.8 × 10⁻² |
 <!-- end optimum -->
 
-*Table 9.4. The optimum for the moving cloud from the initial temperature of 200/30 µK, and the settings of the apparatus that realize it.*
+*Table 9.3. The optimum for the moving cloud from the initial temperature of 200/30 µK, and the settings of the apparatus that realize it.*
 
 ### Map
 
@@ -192,7 +139,7 @@ A common change of the powers of the control and the probe by <!--v:power_step--
 
 ### Cooling dynamics
 
-This chapter reports the initial temperature of 200/30 µK (radial/axial), with the optimum of Table 9.4. At this optimum the narrow dressed state is γ₊/2π = <!--v:width-->58.53<!--/v--> kHz wide, and a fraction <!--v:lost-->below 10⁻⁴<!--/v--> of the atoms is lost in 10 ms.
+This chapter reports the initial temperature of 200/30 µK (radial/axial), with the optimum of Table 9.3. At this optimum the narrow dressed state is γ₊/2π = <!--v:width-->58.53<!--/v--> kHz wide, and a fraction <!--v:lost-->below 10⁻⁴<!--/v--> of the atoms is lost in 10 ms.
 
 ![Cooling dynamics](images/fig4_dynamics.png)
 

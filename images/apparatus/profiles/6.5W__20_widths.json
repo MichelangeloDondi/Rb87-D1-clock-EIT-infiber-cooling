@@ -5,85 +5,140 @@
   "h": "half the distance between the outermost crossings of 1/e^2 of the maximum of a cut, the background subtracted",
   "cuts": "V1 to V3 through opposite vertices of the hexagons of the logistic hexagon, S1 to S3 through the midpoints of opposite sides, through its center, theta_deg from the x axis of the photograph toward its y axis (rows, downward)",
   "peak": "maximum of the photograph, background subtracted, smoothed by a Gaussian of 0.5 um",
-  "logistic_hexagon": "intensity H / (1 + exp((d - r0) / s)), d the hexagonal distance from the center, the largest projection on the three directions of the midpoints of the sides of a regular hexagon with a vertex along theta_deg. Every line of constant intensity is a regular hexagon: of inscribed radius r0 at half of H, and r0 - s ln 9 and r0 + s ln 9 at 90 and 10 percent of H (null where the profile never reaches 90 percent). The side of a regular hexagon is its inscribed radius times 2/sqrt(3)",
+  "logistic_hexagon": "the rounded logistic hexagon: intensity H / (1 + exp((d - r0) / s)), d the inscribed radius of the rounded regular hexagon through the point, centered at the center, with a vertex along theta_deg and corners that are circular arcs of kappa times its inscribed radius: the regular hexagon of inscribed radius (1 - kappa) d widened by kappa d. Every line of constant intensity is this rounded hexagon, scaled: of inscribed radius r0 and corner radius rho = kappa r0 at half of H, and of inscribed radii r0 - s ln 9 and r0 + s ln 9 at 90 and 10 percent of H (null where the profile never reaches 90 percent). kappa = 0 gives the regular hexagon with sharp corners, kappa = 1 a disk. The side of a regular hexagon is its inscribed radius times 2/sqrt(3)",
+  "logistic_hexagon_sharp": "the same model with sharp corners, kappa = 0, fitted on its own",
   "rms_residual_percent_of_peak": "rms of the photograph minus the model over the pixels within 32 um of the center that are not left out",
+  "err": "the jackknife standard error of the fit: the models are fitted again with each of 12 equal sectors of angle around the center left out in turn, so that it measures how consistently the sides of the photograph determine the parameter. It leaves out the uncertainty of the scale",
+  "correlation": "correlation of the parameters of the rounded logistic hexagon from the Jacobian of its fit, (J^T J)^-1 normalized, with rho = kappa r0 in place of kappa",
   "scale": "every length carries the relative uncertainty of the scale, 2.5 percent"
  },
  "cuts": {
   "V1": {
-   "theta_deg": 28.087,
-   "h_um": 21.561,
-   "h_gaussian_um": 20.501,
-   "h_logistic_hexagon_um": 23.042
+   "theta_deg": 28.055,
+   "h_um": 21.562,
+   "h_gaussian_um": 20.502,
+   "h_logistic_hexagon_um": 21.365
   },
   "V2": {
-   "theta_deg": 88.087,
-   "h_um": 20.333,
-   "h_gaussian_um": 21.743,
-   "h_logistic_hexagon_um": 23.042
+   "theta_deg": 88.055,
+   "h_um": 20.331,
+   "h_gaussian_um": 21.741,
+   "h_logistic_hexagon_um": 21.365
   },
   "V3": {
-   "theta_deg": 148.087,
-   "h_um": 21.546,
-   "h_gaussian_um": 23.202,
-   "h_logistic_hexagon_um": 23.042
+   "theta_deg": 148.055,
+   "h_um": 21.543,
+   "h_gaussian_um": 23.203,
+   "h_logistic_hexagon_um": 21.365
   },
   "S1": {
-   "theta_deg": 58.087,
-   "h_um": 20.586,
+   "theta_deg": 58.055,
+   "h_um": 20.596,
    "h_gaussian_um": 20.51,
-   "h_logistic_hexagon_um": 20.023
+   "h_logistic_hexagon_um": 20.524
   },
   "S2": {
-   "theta_deg": 118.087,
-   "h_um": 20.128,
-   "h_gaussian_um": 23.215,
-   "h_logistic_hexagon_um": 20.023
+   "theta_deg": 118.055,
+   "h_um": 20.126,
+   "h_gaussian_um": 23.214,
+   "h_logistic_hexagon_um": 20.524
   },
   "S3": {
-   "theta_deg": 178.087,
-   "h_um": 19.7,
-   "h_gaussian_um": 21.722,
-   "h_logistic_hexagon_um": 20.023
+   "theta_deg": 178.055,
+   "h_um": 19.702,
+   "h_gaussian_um": 21.723,
+   "h_logistic_hexagon_um": 20.524
   }
  },
  "hexagon_ratio": 1.1547,
- "hV_um": 21.147,
- "hS_um": 20.138,
- "hV_over_hS": 1.0501,
+ "hV_um": 21.145,
+ "hS_um": 20.142,
+ "hV_over_hS": 1.0498,
  "hV_um_gaussian": 21.816,
  "hS_um_gaussian": 21.816,
  "hV_over_hS_gaussian": 1.0,
- "hV_um_logistic_hexagon": 23.042,
- "hS_um_logistic_hexagon": 20.023,
- "hV_over_hS_logistic_hexagon": 1.1508,
+ "hV_um_logistic_hexagon": 21.365,
+ "hS_um_logistic_hexagon": 20.524,
+ "hV_over_hS_logistic_hexagon": 1.041,
  "gaussian": {
   "amplitude_over_peak": 1.1435,
   "w1_um": 23.465,
+  "w1_um_err": 0.897,
   "w2_um": 20.334,
+  "w2_um_err": 0.771,
   "w1_direction_deg": -47.11,
   "geometric_mean_um": 21.843,
-  "center_px": [
-   845.49,
-   314.07
-  ]
+  "center_px": [845.49, 314.07]
  },
  "logistic_hexagon": {
+  "H_counts": 148.48,
+  "H_over_peak": 0.8896,
+  "r0_um": 15.863,
+  "r0_um_err": 0.53,
+  "s_um": 2.51,
+  "s_um_err": 0.217,
+  "rho_um": 11.654,
+  "rho_um_err": 3.143,
+  "kappa": 0.7347,
+  "kappa_err": 0.1871,
+  "inscribed_radius_90_um": 10.348,
+  "inscribed_radius_90_um_err": 0.863,
+  "inscribed_radius_10_um": 21.378,
+  "inscribed_radius_10_um_err": 0.523,
+  "theta_deg": 28.055,
+  "theta_deg_err": 14.08,
+  "center_px": [841.56, 311.4],
+  "center_from_gaussian_um": [-0.304, -0.207],
+  "starts": [
+   {
+    "kappa_start": 0.2,
+    "kappa": 0.7346,
+    "rms_percent_of_peak": 7.0146
+   },
+   {
+    "kappa_start": 0.5,
+    "kappa": 0.7347,
+    "rms_percent_of_peak": 7.0146
+   },
+   {
+    "kappa_start": 0.8,
+    "kappa": 0.7347,
+    "rms_percent_of_peak": 7.0146
+   }
+  ],
+  "correlation": {
+   "parameters": [
+    "H",
+    "x0",
+    "y0",
+    "r0",
+    "s",
+    "theta",
+    "rho"
+   ],
+   "matrix": [[1.0, 0.0, -0.002, -0.633, 0.612, 0.0, -0.056], [0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0], [-0.002, 0.0, 1.0, 0.002, -0.004, 0.0, 0.001], [-0.633, 0.0, 0.002, 1.0, -0.364, 0.0, 0.642], [0.612, 0.0, -0.004, -0.364, 1.0, 0.0, 0.118], [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0], [-0.056, 0.0, 0.001, 0.642, 0.118, 0.0, 1.0]]
+  },
+  "jackknife_correlation_of_rho": {
+   "r0": 0.525,
+   "s": 0.182,
+   "H": -0.424
+  }
+ },
+ "logistic_hexagon_sharp": {
   "H_counts": 148.426,
   "H_over_peak": 0.8893,
   "r0_um": 15.454,
+  "r0_um_err": 0.521,
   "s_um": 2.46,
+  "s_um_err": 0.208,
   "inscribed_radius_90_um": 10.049,
+  "inscribed_radius_90_um_err": 0.885,
   "inscribed_radius_10_um": 20.86,
+  "inscribed_radius_10_um_err": 0.419,
   "theta_deg": 28.087,
-  "center_px": [
-   841.25,
-   311.42
-  ],
-  "center_from_gaussian_um": [
-   -0.328,
-   -0.205
-  ],
+  "theta_deg_err": 12.65,
+  "center_px": [841.25, 311.42],
+  "center_from_gaussian_um": [-0.328, -0.205],
   "starts": [
    {
     "theta_start_deg": 6.403,
@@ -105,7 +160,8 @@
  "center_meaning": "column and row in the photograph",
  "rms_residual_percent_of_peak": {
   "gaussian": 9.533,
-  "logistic_hexagon": 7.409
+  "logistic_hexagon": 7.107,
+  "logistic_hexagon_sharp": 7.409
  },
  "left_out_percent": 0.0,
  "peak_counts": 166.911

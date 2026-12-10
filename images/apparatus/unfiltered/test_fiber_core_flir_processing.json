@@ -10,18 +10,26 @@
   "band_width_cycles_per_px": 0.006,
   "floor": 0.02,
   "protect": 1.5,
-  "refine": 1,
+  "refine": 2,
   "lattice_hint_cycles_per_px": null,
-  "program": "tools/fringe_filter.py, method local (local_filter)",
+  "program": "tools/fringe_filter.py, method local (find_fringes, local_notch, residual_peaks)",
   "lattice": "none: free peaks only",
+  "further_passes_at_most": 6,
+  "further_passes_significance": 5.0,
   "region_disk_px": [363.29, 303.57, 214.2],
   "region_meaning": "center (column, row) and radius of the disk where the fringes are sought and removed",
-  "removed_wave_vectors_cycles_per_px": [[0.01466, -0.01724], [0.03353, 0.00074], [0.01691, 0.01736]],
-  "removed_periods_px": [44.18, 29.81, 41.26],
-  "removed_heights_over_local_spectrum": [23.6, 16.1, 6.47],
-  "second_pass_wave_vectors_cycles_per_px": [[0.04196, 0.00277]],
+  "passes_wave_vectors_cycles_per_px": [
+   [[0.01466, -0.01724], [0.03353, 0.00074], [0.01691, 0.01736]],
+   [[0.04206, 0.00234]]
+  ],
+  "passes_periods_px": [[44.18, 29.81, 41.26], [23.74]],
+  "first_pass_heights_over_local_spectrum": [23.6, 16.1, 6.47],
   "median_gain": [1.0, 1.0, 1.0, 1.0],
-  "rms_change_in_the_region_counts": 4.469,
+  "significance_meaning": "height of the spectrum of the ratio of the image to its envelope at each wave vector, in the order of the passes, over its local level (1 to 3 where nothing stands out): in the disk before and after the removal, and in the photograph as recorded beyond 1.08 inscribed radii of the core and 50 pixels from the edges of the frame",
+  "significance_in_the_disk_before": [23.6, 16.1, 6.47, 5.58],
+  "significance_in_the_disk_after": [4.85, 2.25, 2.3, 1.72],
+  "significance_away_from_the_core": [2.78, 3.14, 2.29, 2.61],
+  "rms_change_in_the_region_counts": 4.486,
   "largest_change_outside_the_region_counts": 0.0,
   "frequency_convention": "cycles per pixel, fx along the columns and fy along the rows"
  },
@@ -34,7 +42,7 @@
  },
  "step_3_stretch": {
   "percentiles": [0.5, 99.9],
-  "levels_mapped_to_0_and_255": [40.11, 167.9]
+  "levels_mapped_to_0_and_255": [40.11, 167.91]
  },
  "unchanged": "the dust specks and their rings, the scratches and the noise stay: step 1 changes the image only in the bands of the fringes and only inside the disk, step 2 multiplies it by a smooth factor and step 3 maps its levels linearly"
 }

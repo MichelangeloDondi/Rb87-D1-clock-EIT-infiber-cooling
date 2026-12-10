@@ -1233,6 +1233,42 @@ def chapter_content(problem, results, previous, chapter, split=False):
 FAR_MHZ = 3000.0    # a tone drives the other ground hyperfine level 6 to 9 GHz from resonance, and its own within 3 GHz
 
 
+def far_block(problem, results, chapter, number):
+    """the paragraph on the couplings of each tone to the other ground hyperfine level, 6 to 9 GHz from resonance, at the optimum: the light
+    shift they give the clock states, the rate at which they excite the state that holds the dark state, and what a model without them
+    would compute with the laboratory tones of the optimum held (results/far.json, core.manifold.run_far). number is that of the figure
+    of the light shifts and the scattering of the clock states"""
+    from . import optimize as O
+    o, d = O.load(results, "optimum.json"), O.load(results, "far.json")
+    far = clock_processes(problem, o, far=True)
+    shift = [sum(r[k] for r in far) for k in (1, 2)]
+    by = _listed(["the %s" % r[0] for r in far if abs(r[1]) > 1e-9])
+    full, near = d["full"], d["without_far"]
+    rel = lambda a, b: 100 * (1 - b / a)
+    width = o["settings"].get("narrow_width_kHz")
+    outside = ""
+    if abs(near["outside_10ms"] / full["outside_10ms"] - 1) > 0.05:          # where the couplings change where the atoms are
+        outside = ", and %s of the atoms outside the clock pair after 10 ms instead of %s" % (_pct_of(near["outside_10ms"]),
+                                                                                             _pct_of(full["outside_10ms"]))
+    return ("Each tone also drives the sublevels of the other ground hyperfine level, 6 to 9 GHz from resonance: %d of the %d couplings of "
+            "the tones (Fig. %d.%d). These couplings are weak, but the dark state lies mostly in |1,−1⟩, and there they act in two ways. They "
+            "shift it: through them %s %s |1,−1⟩ by %s kHz%s, so that the probe must be placed with this shift. And they excite it: with "
+            "them, the eliminated couplings excite |1,−1⟩ at %s s⁻¹ instead of %s s⁻¹, and every photon scattered heats the axial motion "
+            "and may leave the atom outside the clock pair. A model that neglected them, with the laboratory tones of the optimum held, "
+            "would give ⟨n⟩ after 10 ms = %s instead of %s, %s percent lower, %sa stationary ⟨n⟩ %s percent lower%s "
+            "(`python run.py far`). The model keeps every coupling of every tone."
+            % (d["far_couplings"], d["couplings"], chapter, number, by, "lower" if shift[0] < 0 else "raise", "%.1f" % abs(shift[0]),
+               ", against a narrow resonance %.0f kHz wide" % width if width else "", "%.0f" % full["rate_g1_per_s"],
+               "%.0f" % near["rate_g1_per_s"], nval(near["n_10ms"]), nval(full["n_10ms"]), percent_text(rel(full["n_10ms"], near["n_10ms"])),
+               "" if outside else "and ", percent_text(rel(full["n_ss"], near["n_ss"])), outside))
+
+
+def _pct_of(x):
+    """a population in percent: two significant figures"""
+    v = 100 * x
+    return "%s percent" % ("%.0f" % v if v >= 9.5 else "%.1f" % v if v >= 0.95 else "%.2f" % v)
+
+
 def clock_processes(problem, o, far=False):
     """the light shift of each clock state by each tone, and the rate at which the tone excites it, through the couplings that the master
     equation eliminates, at the optimum o: one row (tone, shift of |1,-1>/2pi (kHz), shift of |2,+1>/2pi (kHz), rate out of |1,-1> (1/s),
@@ -1756,8 +1792,8 @@ def _range_text(lo, hi, unit, digits=1):
 
 def highfield_block(problem, results, chapter, numbers, names, start_label):
     """the section on the optimum at high field: why the field has two optima, for a reader new to the subject, the table of the two optima
-    (Table chapter.numbers["table"]), the level scheme at high field with the populations after 10 ms and its table of transitions (Table
-    chapter.numbers["transitions"]), the comparison of the two optima (core.figures.two_optima_figure), the Fano profile and the light shifts
+    (Table chapter.numbers["table"]), the level scheme at high field with the populations after 10 ms and the Rabi frequencies and
+    detunings of its transitions, the comparison of the two optima (core.figures.two_optima_figure), the Fano profile and the light shifts
     and scattering of the clock states at high field, each figure as Fig. chapter.numbers[key] in images/names[key]. start_label names
     where the search at high field began. The figures and their text are one block, highfield"""
     from . import optimize as O, constants as K, spectrum as SP
@@ -1788,22 +1824,29 @@ def highfield_block(problem, results, chapter, numbers, names, start_label):
             y = [q["n_10ms"] / o["n_10ms"] for q in o[scan]]
             tol[(k, scan)] = _range_text(_crossing(x, y, 1.1, -1), _crossing(x, y, 1.1, +1), "percent" if scan == "scan_power" else "kHz")
     paths = numbers.get("fano_section", "#fano-profile-and-the-two-λ-systems")
-    p1 = ("Every photon that the clock pair scatters leaves the atom in |2′,0⟩, which decays out of the clock pair two times in three, into "
-          "|1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. 0.18](%s)). An atom in one of these sublevels is not cooled, and the photons that return it to the "
-          "clock pair heat it. The magnetic field decides how fast it returns, and ⟨n⟩ after 10 ms has two minima against the field (%sa). "
-          "Near %s the second Λ system, whose ground sublevel is |1,0⟩, cools the atoms that land there where they are ([Fano profile and the "
-          "two Λ systems](%s)). Near %s the Zeeman shifts bring the probe and the control close to the transitions out of the leak sublevels, "
-          "and the cooling light itself returns the atoms to the clock pair. Between the two, at 1 G, neither happens: with the settings of the "
-          "optimum near zero field and of the optimum at high field, ⟨n⟩ after 10 ms is %s and %s times its value at the optimum, and %s and %s "
-          "of the atoms are outside the clock pair after 10 ms (%sa, b)."
-          % (LEAKS_ANCHOR, fig("cooling"), field_text(s_low["B_G"]), paths, field_text(s_high["B_G"]), factor(n1["low"] / low["n_10ms"]),
-             factor(n1["high"] / high["n_10ms"]), pct(out1["low"]), pct(out1["high"]), fig("cooling")))
+    p1 = ("The magnetic field has two optima, and the second one cools by another mechanism (%sa). The difference lies in what happens to "
+          "the atoms that leave the clock pair:\n\n"
+          "* **Where the atoms leak.** Every photon that the clock pair scatters leaves the atom in |2′,0⟩, which decays out of the clock "
+          "pair two times in three, into |1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. 0.18](%s)). An atom there is not cooled, and the photons that "
+          "return it to the clock pair heat it.\n"
+          "* **Near zero field, at %s,** |1,0⟩ is a ground sublevel of the second Λ system, whose narrow resonance the field places on the "
+          "red sideband ([Fano profile and the two Λ systems](%s)). The atoms that land there are cooled where they are.\n"
+          "* **At %s,** the Zeeman energy μ_B B/h = %.1f MHz matches the detuning Δ/2π = %.1f MHz of the probe and the control. The Zeeman "
+          "shifts then bring the tones within %.0f to %.0f MHz of the transitions out of the three sublevels, while both stay %.1f MHz "
+          "from the transitions of the clock pair, and the cooling light itself returns the leaked atoms to the clock pair.\n"
+          "* **In between, at 1 G,** neither happens. With the settings of the optimum near zero field and of the optimum at high field, "
+          "⟨n⟩ after 10 ms is %s and %s times its value at the optimum, and %s and %s of the atoms are outside the clock pair after 10 ms "
+          "(%sa, b).\n\n"
+          "The minimum lies near μ_B B = ħΔ, where the probe stands midway between the transitions out of |1,0⟩ and |1,+1⟩ and empties "
+          "both quickly ([Sect. 0.23](%s))."
+          % (fig("cooling"), LEAKS_ANCHOR, field_text(s_low["B_G"]), paths, field_text(s_high["B_G"]), muB, s_high["Delta_MHz"],
+             min(abs(x) for x in leaks), max(abs(x) for x in leaks), D[("probe", 1, -1)], factor(n1["low"] / low["n_10ms"]),
+             factor(n1["high"] / high["n_10ms"]), pct(out1["low"]), pct(out1["high"]), fig("cooling"), HIGH_FIELD_ANCHOR))
     p2 = ("The search %s converges at B = %s, with ⟨n⟩ after 10 ms = %s, %s times that of the optimum near zero field, and %s of the atoms "
           "in the axial ground level (Table %d.%d). Apart from the field, its settings differ little from those of the optimum near zero field: "
-          "the control is detuned by Δ/2π = %.1f MHz, against %.1f MHz, and the Zeeman energy μ_B B/h = %.1f MHz is close to it, the condition "
-          "μ_B B = ħΔ that [Sect. 0.23](%s) derives."
+          "the control is detuned by Δ/2π = %.1f MHz, against %.1f MHz."
           % (start_label, field_text(s_high["B_G"]), nval(high["n_10ms"]), factor(high["n_10ms"] / low["n_10ms"]), ground(high["P0_10ms"]),
-             chapter, numbers["table"], s_high["Delta_MHz"], s_low["Delta_MHz"], muB, HIGH_FIELD_ANCHOR))
+             chapter, numbers["table"], s_high["Delta_MHz"], s_low["Delta_MHz"]))
     rows = [("field B", field_text(s_low["B_G"]), field_text(s_high["B_G"])),
             ("⟨n⟩ after 10 ms", nval(low["n_10ms"]), nval(high["n_10ms"])),
             ("⟨n⟩ in the stationary state", nval(low["n_ss"]), nval(high["n_ss"])),
@@ -1832,10 +1875,6 @@ def highfield_block(problem, results, chapter, numbers, names, start_label):
               "transitions of the clock pair.*"
               % (names["scheme"], fig("scheme"), field_text(s_high["B_G"]), chapter, min(abs(x) for x in leaks), max(abs(x) for x in leaks),
                  D[("probe", 1, -1)]))
-    transitions = transitions_block(problem, settings, chapter, high.get("internal_10ms"), figure=numbers["scheme"],
-                                    annotations=high_annotations())
-    transitions += ("\n\n*Table %d.%d. The transitions of %s at the optimum at high field, as Table %d.2 gives them near zero field.*"
-                    % (chapter, numbers["transitions"], fig("scheme"), chapter))
     p3 = ("Near zero field the Zeeman shifts are tens of kilohertz, and every transition of the probe and the control lies at nearly the same "
           "detuning Δ. At %s they are %.0f MHz per unit of m in the ground state, μ_B B/2h, and %.0f MHz in F′ = 2, μ_B B/6h (%s), and they "
           "separate the transitions by tens of megahertz. The probe then lies %s MHz from |1,+1⟩ → |2′,+2⟩ and %s MHz from |1,0⟩ → |2′,+1⟩, and "
@@ -1916,7 +1955,8 @@ def highfield_block(problem, results, chapter, numbers, names, start_label):
           "figure leaves it out. %s gives the light shifts and the scattering of the clock states by each tone there."
           % (_from_red(m_high["peak_kHz"] - m_high["sideband_kHz"]), fig("fano"), second, fig("shifts")))
     problem.settings(np.array(low["refinement"]["x"]))
-    return {"highfield": "\n\n".join([p1, p2, table, scheme, transitions, p3, cooling, p4] + p_field + [p5, fano, proc])}
+    # the two optima first, the figure that shows the two minima and the mechanism, then the optimum at high field and its scheme
+    return {"highfield": "\n\n".join([p1, cooling, p4, p2, table, scheme, p3] + p_field + [p5, fano, proc])}
 
 
 def sites_block(sites, opt, chapter, number, image, previous_n=None, split=False):
@@ -2388,46 +2428,15 @@ CHAPTER_LIST = "README.md#the-refinements-chapter-by-chapter"    # the list of t
 
 
 def transitions_block(problem, s, chapter, internal=None, unshifted=False, figure=1, annotations=None):
-    """the table of the transitions of the level scheme at the settings s, from the same drawing as the figure (core.figures.scheme_drawing):
-    every transition that a tone drives, the drawn ones under the letter of their arrow and the excited hyperfine level it reaches, with the
-    dipole factor, the Rabi frequency, the detuning from the shifted transition and the saturation parameter, then the notes of the scheme.
-    With unshifted, for a chapter without field and trap light (chapters 3 and 4), the notes say so in place of Stark and Zeeman shifts of zero.
-    figure is the number of the figure of the scheme in the chapter, and annotations those it draws"""
-    import matplotlib.pyplot as plt
-    from . import constants as k, figures, level_scheme as LS
-    _, dr = figures.scheme_drawing(problem, s, internal, table_apart=True, annotations=annotations)
-    rows = LS.transition_rows(dr)
-    plt.close("all")
-    num = lambda x: signed(x, 1)
-    head = ["| arrow | tone | transition | dipole | Ω/2π (MHz) | D/2π (MHz) | s |", "|---|---|---|---|---|---|---|"]
-    row = lambda t, label, tr, dip, rabi, D, sat: "| %s | %s | %s | %s | %.2f | %s | %s |" % (label or "—", t.name, tr.replace("|", "\\|"), dip,
-                                                                                          rabi, num(D), sci(sat, 1))
-    drawn = [r for r in rows if r[1] is not None]
-    beyond = [r for r in rows if r[1] is None]
-    # the drawn transitions in the table; those beyond the drawn range folded below it, so that the page stays short and still holds them
-    lines = head + [row(t, label, tr, dip, rabi, D, sat) for t, label, tr, dip, rabi, D, _, _, sat in drawn]
-    if beyond:
-        lines += ["", "<details>", "<summary>The %d transitions beyond the drawn range</summary>" % len(beyond), ""] + head
-        lines += [row(t, label, tr, dip, rabi, D, sat) for t, label, tr, dip, rabi, D, _, _, sat in beyond] + ["", "</details>"]
-    stark = sorted({round(r[6], 1) for r in rows})
-    zeeman = [min(r[7] for r in rows), max(r[7] for r in rows)]
-    notes = ["The arrow names the letter of Fig. %d.%d and the excited hyperfine level F′ that it reaches.%s D is the detuning of the tone from the transition in the field and the trap light, which shift it by %s MHz "
-             "(Stark) and by %s to %s MHz (Zeeman). The dipole factor is the line strength |⟨e|er_q|g⟩|² between the eigenstates for the "
-             "polarization of the tone, in units of |⟨J = 1/2‖er‖J′ = 1/2⟩|², and s = 2Ω²/(Γ² + 4D²) is the saturation parameter."
-             % (chapter, figure, " A dash (—) marks the %d transitions beyond the drawn range." % len(beyond) if beyond else "",
-                " and ".join(num(x) for x in stark), num(zeeman[0]), num(zeeman[1])),
-             "The tones: %s." % _listed(["%s (%s)" % tuple(LS.tone_entry(dr, t).split(": ", 1)) for t in dr.tones])] + LS.pair_notes(dr)
-    notes.append("The visual cuts of Fig. %d.%d remove the D1 frequency, %s (%s in vacuum), and the ground hyperfine splitting, %s, the "
-                 "literature values with their uncertainties in the last digits [D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 "
-                 "(2025), Tables 4 and 5, from G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991) and S. Bize et al., Europhys. Lett. "
-                 "**45**, 558 (1999)]." % (chapter, figure, k.D1_F_TEXT, k.D1_WAVELENGTH_TEXT, k.GROUND_HFS_TEXT))
-    if unshifted:
-        assert max(abs(x) for x in stark + zeeman) < 0.05, "the transitions are shifted by the field or the trap light"
-        notes[0] = notes[0].replace("D is the detuning of the tone from the transition in the field and the trap light, which shift it by %s "
-                                    "MHz (Stark) and by %s to %s MHz (Zeeman)." % (" and ".join(num(x) for x in stark), num(zeeman[0]),
-                                                                                  num(zeeman[1])),
-                                    "D is the detuning of the tone from the transition, which this chapter takes without field and trap light.")
-    return "\n".join(lines) + "\n\n" + " ".join(notes)
+    """the note under the level scheme of Fig. chapter.figure: the literature values of the two intervals that its visual cuts remove, with
+    their uncertainties and their sources. The Rabi frequency and the detuning of every drawn transition stand in the table of the figure
+    itself (core.level_scheme.compact_table), and the couplings beyond the drawn range are named in its legend. The other arguments are
+    those of the scheme, which the note does not need"""
+    from . import constants as k
+    return ("The visual cuts of Fig. %d.%d remove the D1 frequency, %s (%s in vacuum), and the ground hyperfine splitting, %s, the "
+            "literature values with their uncertainties in the last digits [D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 "
+            "(2025), Tables 4 and 5, from G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991) and S. Bize et al., Europhys. Lett. "
+            "**45**, 558 (1999)]." % (chapter, figure, k.D1_F_TEXT, k.D1_WAVELENGTH_TEXT, k.GROUND_HFS_TEXT))
 
 
 def _listed(items):

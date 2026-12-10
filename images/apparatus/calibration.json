@@ -2,6 +2,13 @@
   "about": "the scale of each photograph of the fiber face, read by core/figures.py and tools/fiber_figures.py. center_px is (column, row) from the top left pixel",
   "cladding_radius_um": 158.0,
   "core_inscribed_radius_um": 24.5,
+  "fiber_cross_section.jpg": {
+    "size_px": [561, 555],
+    "credit": "M. Popenda, GLOphotonics",
+    "center_px": [280.88, 265.55],
+    "cladding_radius_px": 225.81,
+    "method": "least-squares circle through the edge of the cladding, found along rays"
+  },
   "fiber_facet_wide.jpg": {
     "size_px": [876, 910],
     "center_px": [437.81, 468.85],

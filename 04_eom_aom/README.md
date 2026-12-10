@@ -48,64 +48,11 @@ The probe and the control also drive a second Λ system, |1,0⟩–|2′,+1⟩�
 
 ![The D1 manifold with the four tones of one laser at the optimum](images/fig1_scheme.png)
 
-*__Fig. 4.1. The D1 manifold with the four tones of one laser at the optimum.__ The optimum of [Table 4.4](#optimum). (a) Each tone has its own color, the same in every chapter, and the line style distinguishes the forward beam (solid) from the backward beam (dashed). The breaks of the frequency axis are visual cuts labeled with the intervals they remove. The settings of the EOM and the AOM stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum. An excited sublevel outside the coherent Λ system holds the population that the adiabatically eliminated couplings drive into it. Each tone also drives the other ground hyperfine level, about 6.8 GHz from resonance: the arrows of these couplings end in the bands beyond the cuts above and below 5P₁/₂. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right. Without field and trap light in this chapter, the sublevels lie on these levels, and the enlargement shows the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of Table 4.2, and a label at the edge of a panel names a virtual level that lies beyond the panel. <!--v:annotations-->Red marks what this chapter adds: the F = 1 repumper, now tied to the probe by the EOM and the AOM of one laser.<!--/v-->*
+*__Fig. 4.1. The D1 manifold with the four tones of one laser at the optimum.__ The optimum of [Table 4.3](#optimum). (a) Each tone has its own color, the same in every chapter, and the line style distinguishes the forward beam (solid) from the backward beam (dashed). The breaks of the frequency axis are visual cuts labeled with the intervals they remove. The settings of the EOM and the AOM stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum. An excited sublevel outside the coherent Λ system holds the population that the adiabatically eliminated couplings drive into it. Each tone also drives the other ground hyperfine level, about 6.8 GHz from resonance: the model includes these couplings, which the legend names and the scheme does not draw. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right. Without field and trap light in this chapter, the sublevels lie on these levels, and the enlargement shows the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of the table under (a), and a label at the edge of a panel names a virtual level that lies beyond the panel. <!--v:annotations-->Red marks what this chapter adds: the F = 1 repumper, now tied to the probe by the EOM and the AOM of one laser.<!--/v-->*
 
 <!-- begin transitions -->
-| arrow | tone | transition | dipole | Ω/2π (MHz) | D/2π (MHz) | s |
-|---|---|---|---|---|---|---|
-| a2 | control | \|2,−1⟩→\|2′,−2⟩ | 1/6 | 4.92 | +28.5 | 1.5 × 10⁻² |
-| b1 | control | \|2,0⟩→\|1′,−1⟩ | 1/12 | 3.48 | +845.2 | 8.5 × 10⁻⁶ |
-| b2 | control | \|2,0⟩→\|2′,−1⟩ | 1/4 | 6.02 | +28.5 | 2.2 × 10⁻² |
-| c1 | control | \|2,+1⟩→\|1′,0⟩ | 1/4 | 6.02 | +845.2 | 2.5 × 10⁻⁵ |
-| c2 | control | \|2,+1⟩→\|2′,0⟩ | 1/4 | 6.02 | +28.5 | 2.2 × 10⁻² |
-| d1 | control | \|2,+2⟩→\|1′,+1⟩ | 1/2 | 8.51 | +845.2 | 5.1 × 10⁻⁵ |
-| d2 | control | \|2,+2⟩→\|2′,+1⟩ | 1/6 | 4.92 | +28.5 | 1.5 × 10⁻² |
-| w2 | control | \|1,−1⟩→\|2′,−2⟩ | 1/2 | 8.51 | −6806.2 | 7.8 × 10⁻⁷ |
-| x1 | control | \|1,0⟩→\|1′,−1⟩ | 1/12 | 3.48 | −5989.5 | 1.7 × 10⁻⁷ |
-| x2 | control | \|1,0⟩→\|2′,−1⟩ | 1/4 | 6.02 | −6806.2 | 3.9 × 10⁻⁷ |
-| y1 | control | \|1,+1⟩→\|1′,0⟩ | 1/12 | 3.48 | −5989.5 | 1.7 × 10⁻⁷ |
-| y2 | control | \|1,+1⟩→\|2′,0⟩ | 1/12 | 3.48 | −6806.2 | 1.3 × 10⁻⁷ |
-| e1 | probe | \|1,−1⟩→\|1′,0⟩ | 1/12 | 0.70 | +845.2 | 3.5 × 10⁻⁷ |
-| e2 | probe | \|1,−1⟩→\|2′,0⟩ | 1/12 | 0.70 | +28.5 | 3.0 × 10⁻⁴ |
-| f1 | probe | \|1,0⟩→\|1′,+1⟩ | 1/12 | 0.70 | +845.2 | 3.5 × 10⁻⁷ |
-| f2 | probe | \|1,0⟩→\|2′,+1⟩ | 1/4 | 1.22 | +28.5 | 9.0 × 10⁻⁴ |
-| g2 | probe | \|1,+1⟩→\|2′,+2⟩ | 1/2 | 1.72 | +28.5 | 1.8 × 10⁻³ |
-| o1 | probe | \|2,−2⟩→\|1′,−1⟩ | 1/2 | 1.72 | +7679.9 | 2.5 × 10⁻⁸ |
-| o2 | probe | \|2,−2⟩→\|2′,−1⟩ | 1/6 | 0.99 | +6863.2 | 1.0 × 10⁻⁸ |
-| p1 | probe | \|2,−1⟩→\|1′,0⟩ | 1/4 | 1.22 | +7679.9 | 1.3 × 10⁻⁸ |
-| p2 | probe | \|2,−1⟩→\|2′,0⟩ | 1/4 | 1.22 | +6863.2 | 1.6 × 10⁻⁸ |
-| q1 | probe | \|2,0⟩→\|1′,+1⟩ | 1/12 | 0.70 | +7679.9 | 4.2 × 10⁻⁹ |
-| q2 | probe | \|2,0⟩→\|2′,+1⟩ | 1/4 | 1.22 | +6863.2 | 1.6 × 10⁻⁸ |
-| r2 | probe | \|2,+1⟩→\|2′,+2⟩ | 1/6 | 0.99 | +6863.2 | 1.0 × 10⁻⁸ |
-| h2 | F = 1 repumper | \|1,−1⟩→\|2′,−2⟩ | 1/2 | 2.43 | +953.5 | 3.3 × 10⁻⁶ |
-| i1 | F = 1 repumper | \|1,0⟩→\|1′,−1⟩ | 1/12 | 0.99 | +1770.2 | 1.6 × 10⁻⁷ |
-| i2 | F = 1 repumper | \|1,0⟩→\|2′,−1⟩ | 1/4 | 1.72 | +953.5 | 1.6 × 10⁻⁶ |
-| j1 | F = 1 repumper | \|1,+1⟩→\|1′,0⟩ | 1/12 | 0.99 | +1770.2 | 1.6 × 10⁻⁷ |
-| j2 | F = 1 repumper | \|1,+1⟩→\|2′,0⟩ | 1/12 | 0.99 | +953.5 | 5.4 × 10⁻⁷ |
-| s2 | F = 1 repumper | \|2,−1⟩→\|2′,−2⟩ | 1/6 | 1.40 | +7788.2 | 1.6 × 10⁻⁸ |
-| t1 | F = 1 repumper | \|2,0⟩→\|1′,−1⟩ | 1/12 | 0.99 | +8604.9 | 6.7 × 10⁻⁹ |
-| t2 | F = 1 repumper | \|2,0⟩→\|2′,−1⟩ | 1/4 | 1.72 | +7788.2 | 2.4 × 10⁻⁸ |
-| u1 | F = 1 repumper | \|2,+1⟩→\|1′,0⟩ | 1/4 | 1.72 | +8604.9 | 2.0 × 10⁻⁸ |
-| u2 | F = 1 repumper | \|2,+1⟩→\|2′,0⟩ | 1/4 | 1.72 | +7788.2 | 2.4 × 10⁻⁸ |
-| v1 | F = 1 repumper | \|2,+2⟩→\|1′,+1⟩ | 1/2 | 2.43 | +8604.9 | 4.0 × 10⁻⁸ |
-| v2 | F = 1 repumper | \|2,+2⟩→\|2′,+1⟩ | 1/6 | 1.40 | +7788.2 | 1.6 × 10⁻⁸ |
-| k1 | F = 2 repumper | \|2,−2⟩→\|1′,−1⟩ | 1/2 | 6.02 | −79.8 | 2.8 × 10⁻³ |
-| k2 | F = 2 repumper | \|2,−2⟩→\|2′,−1⟩ | 1/6 | 3.48 | −896.5 | 7.5 × 10⁻⁶ |
-| l1 | F = 2 repumper | \|2,−1⟩→\|1′,0⟩ | 1/4 | 4.26 | −79.8 | 1.4 × 10⁻³ |
-| l2 | F = 2 repumper | \|2,−1⟩→\|2′,0⟩ | 1/4 | 4.26 | −896.5 | 1.1 × 10⁻⁵ |
-| m1 | F = 2 repumper | \|2,0⟩→\|1′,+1⟩ | 1/12 | 2.46 | −79.8 | 4.7 × 10⁻⁴ |
-| m2 | F = 2 repumper | \|2,0⟩→\|2′,+1⟩ | 1/4 | 4.26 | −896.5 | 1.1 × 10⁻⁵ |
-| n2 | F = 2 repumper | \|2,+1⟩→\|2′,+2⟩ | 1/6 | 3.48 | −896.5 | 7.5 × 10⁻⁶ |
-| z1 | F = 2 repumper | \|1,−1⟩→\|1′,0⟩ | 1/12 | 2.46 | −6914.5 | 6.3 × 10⁻⁸ |
-| z2 | F = 2 repumper | \|1,−1⟩→\|2′,0⟩ | 1/12 | 2.46 | −7731.2 | 5.1 × 10⁻⁸ |
-| aa1 | F = 2 repumper | \|1,0⟩→\|1′,+1⟩ | 1/12 | 2.46 | −6914.5 | 6.3 × 10⁻⁸ |
-| aa2 | F = 2 repumper | \|1,0⟩→\|2′,+1⟩ | 1/4 | 4.26 | −7731.2 | 1.5 × 10⁻⁷ |
-| ab2 | F = 2 repumper | \|1,+1⟩→\|2′,+2⟩ | 1/2 | 6.02 | −7731.2 | 3.0 × 10⁻⁷ |
-
-The arrow names the letter of Fig. 4.1 and the excited hyperfine level F′ that it reaches. D is the detuning of the tone from the transition, which this chapter takes without field and trap light. The dipole factor is the line strength |⟨e|er_q|g⟩|² between the eigenstates for the polarization of the tone, in units of |⟨J = 1/2‖er‖J′ = 1/2⟩|², and s = 2Ω²/(Γ² + 4D²) is the saturation parameter. The tones: control (carrier, +z, σ⁻), probe (+1 sideband, −z, σ⁺), F = 1 repumper (+1 sideband, +z, σ⁻) and F = 2 repumper (carrier, −z, σ⁺). δ/2π = +15.72 kHz is the detuning of e2 minus that of c2. δ/2π = +15.72 kHz is the detuning of f2 minus that of d2. The visual cuts of Fig. 4.1 remove the D1 frequency, 377.107 463 380(11) THz (794.978 851 156(23) nm in vacuum), and the ground hyperfine splitting, 6.834 682 610 904 290(90) GHz, the literature values with their uncertainties in the last digits [D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), Tables 4 and 5, from G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991) and S. Bize et al., Europhys. Lett. **45**, 558 (1999)].
+The visual cuts of Fig. 4.1 remove the D1 frequency, 377.107 463 380(11) THz (794.978 851 156(23) nm in vacuum), and the ground hyperfine splitting, 6.834 682 610 904 290(90) GHz, the literature values with their uncertainties in the last digits [D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), Tables 4 and 5, from G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991) and S. Bize et al., Europhys. Lett. **45**, 558 (1999)].
 <!-- end transitions -->
-
-*Table 4.2. The transitions of Fig. 4.1, under the tone that drives each: the letter of its arrow and the excited hyperfine level it reaches, its dipole factor, Rabi frequency, detuning and saturation parameter, the couplings 6 to 9 GHz from resonance to the other ground hyperfine level included.*
 
 ### Parameters
 
@@ -116,7 +63,7 @@ The arrow names the letter of Fig. 4.1 and the excited hyperfine level F′ that
 | settings of the setup | modulation frequency f_EOM and index β, acousto-optic frequency shift f_A of either sign, back-reflection R ≤ 0.5 | optimized with the detuning and the forward power |
 <!-- end parameters -->
 
-*Table 4.3. The parameters that this chapter adds or changes. Every other parameter keeps its value from the previous chapters, beginning with [Table 1.2](../01_three_level/README.md#parameters).*
+*Table 4.2. The parameters that this chapter adds or changes. Every other parameter keeps its value from the previous chapters, beginning with [Table 1.2](../01_three_level/README.md#parameters).*
 
 ## Optimum, tolerances and initial temperatures
 
@@ -144,7 +91,7 @@ The arrow names the letter of Fig. 4.1 and the excited hyperfine level F′ that
 | stationary ⟨n⟩ | 3.1 × 10⁻² |
 <!-- end optimum -->
 
-*Table 4.4. The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it.*
+*Table 4.3. The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it.*
 
 The optimum takes the largest back-reflection, R = <!--v:R-->0.5<!--/v-->, and a small modulation index, β = <!--v:beta-->0.550<!--/v-->. There the F = 1 repumper, which the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) tie to the probe, is as weak as they allow, and <!--v:inside-->0.96<!--/v--> of the atoms remain in the clock pair after 10 ms. The backward beam is shifted by f_A = <!--v:aom-->−925<!--/v--> MHz, and the EOM runs at f_EOM = <!--v:eom-->7760<!--/v--> MHz.
 
