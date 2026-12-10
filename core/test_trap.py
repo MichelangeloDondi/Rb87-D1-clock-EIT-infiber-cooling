@@ -76,11 +76,12 @@ report("the collision time follows the axial width in both limits", abs(t_hot / 
        "%.3f s in the ground state, %.3f s in the site at 200/30 uK" % (t_ground, T.pair_collision_time_s(200.0, 30.0)))
 
 
-# the molasses: the sphere of its stated diameter holds its stated fraction of the atoms, by a numerical integral of the Gaussian density
+# the molasses: the circle of its stated diameter holds its stated fraction of the atoms in the image, by a numerical integral of the
+# density integrated along the line of sight, a two-dimensional Gaussian
 s = T.molasses_sigma_mm()
-inside = quad(lambda r: 4 * np.pi * r ** 2 * np.exp(-r ** 2 / (2 * s ** 2)) / (2 * np.pi * s ** 2) ** 1.5, 0, 0.5 * config.MOLASSES_DIAMETER_MM,
+inside = quad(lambda r: 2 * np.pi * r * np.exp(-r ** 2 / (2 * s ** 2)) / (2 * np.pi * s ** 2), 0, 0.5 * config.MOLASSES_DIAMETER_MM,
               epsrel=1e-12)[0]
-report("the sphere of the stated diameter holds the stated fraction of the molasses", abs(inside - config.MOLASSES_FRACTION) < 1e-9,
+report("the circle of the stated diameter holds the stated fraction of the molasses in its image", abs(inside - config.MOLASSES_FRACTION) < 1e-9,
        "sigma = %.4f mm, %.6f of the atoms within %g mm" % (s, inside, config.MOLASSES_DIAMETER_MM))
 
 finish()

@@ -1168,40 +1168,55 @@ def setup_figure(root):
     guided[..., :3] = red
     guided[..., 3] = (column_core / top)[None, :]
     ax.imshow(guided, extent=(-a_c, a_c, -1.0, 0.0), origin="lower", interpolation="bilinear", aspect="auto", zorder=1)
-    ax.add_patch(Circle((0.0, h), 0.5 * D, fill=False, ec=style.INK, lw=0.6, ls=(0, (2.0, 2.0)), zorder=2))   # the sphere of the fraction
-    ax.add_patch(style.Arrow((-0.5 * D, h + 0.5 * D + 0.15), (0.5 * D, h + 0.5 * D + 0.15), color=style.INK, lw=0.7, head="both"))
     ax.add_patch(style.Arrow((0.55, h - 0.5 * D - 0.2), (0.55, 1.0), color=style.INK, lw=0.8))
-    ax.text(-2.5, h - 0.5 * D - 0.35, "molasses,\nabout %g µK" % config.MOLASSES_TEMPERATURE_UK, fontsize=style.TEXT_MIN_PT, va="top")
+    ax.text(-2.9, h - 0.5 * D - 0.55, "molasses,\nabout %g µK" % config.MOLASSES_TEMPERATURE_UK, fontsize=style.TEXT_MIN_PT, va="top")
     ax.text(0.3, h + 0.5 * D + 0.35, "lattice depth\nabout %s µK\nthere" % ("%.0f" % float("%.1g" % ld["depth_uK"])), fontsize=style.TEXT_MIN_PT,
             va="bottom")
     ax.text(0.7, 3.0, "moving\nlattice", fontsize=style.TEXT_MIN_PT, va="center")
     ax.text(0.35, -0.5, "fiber, lattice depth\nabout %s µK" % ("%.0f" % float("%.1g" % U0)), fontsize=style.TEXT_MIN_PT, va="center")
-    ax.set(xlim=(-2.6, 2.6), ylim=(-1.0, 10.8), xlabel="distance from the axis (mm)", ylabel="height above the fiber tip (mm)")
+    ax.set(xlim=(-3.0, 3.0), ylim=(-1.0, 10.8), xlabel="distance from the axis (mm)", ylabel="height above the fiber tip (mm)")
     ax.set_aspect("equal")
     style.panel(ax, "b", y=1.01)
-    # the zoom on the lattice near the fiber tip, which the scale of the panel cannot resolve: the depth in the plane of the axis,
-    # U0 (w0 / w)^2 exp(-2 x^2 / w^2) cos^2(k_t z), at z0, with its period of 532 nm
-    z0 = 0.5
+    # the zoom on the lattice near the fiber tip, which the scale of the panel cannot resolve: a three-dimensional view, at the true
+    # proportions, of the sites at z0, each a pancake of the 1/e^2 radius w(z0) of the beams, 532 nm from the next, the lattice light in
+    # red with its depth U0 (w0 / w)^2 exp(-2 r^2 / w^2) cos^2(k_t z) as opacity, and the trapped gas as dots
+    from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+    z0, nsites = 0.5, 8
     wz = config.MODE_RADIUS_UM * np.sqrt(1 + (z0 / ld["zR_mm"]) ** 2)                 # um
-    zx, zz = np.linspace(-45.0, 45.0, 361), np.linspace(0.0, 2.66, 400)
-    ZX, ZZ = np.meshgrid(zx, zz)
-    site = np.zeros(ZX.shape + (4,))
-    site[..., :3] = red
-    site[..., 3] = np.exp(-2 * ZX ** 2 / wz ** 2) * np.cos(2 * np.pi * ZZ / (config.TRAP_WAVELENGTH_NM * 1e-3)) ** 2
-    zax = ax.inset_axes([-1.95, 0.6, 1.65, 2.25], transform=ax.transData)
+    d_um = config.TRAP_WAVELENGTH_NM / 2 * 1e-3                                       # the period, um
+    fig.canvas.draw()
+    to_fig = (ax.transData + fig.transFigure.inverted()).transform
+    (fx0, fy0), (fx1, fy1) = to_fig([(-3.0, 0.3), (-0.2, 3.1)])
+    zax = fig.add_axes([fx0, fy0, fx1 - fx0, fy1 - fy0], projection="3d")
     zax.set_gid("decoration")
-    zax.imshow(site, extent=(zx[0], zx[-1], zz[0], zz[-1]), origin="lower", aspect="auto", interpolation="bilinear")
-    zax.set_xticks([-40, 0, 40])
-    zax.set_yticks([1, 2])
-    zax.tick_params(labelsize=style.TEXT_MIN_PT, length=2, pad=1)
-    zax.set_xlabel("x (µm)", fontsize=style.TEXT_MIN_PT, labelpad=1)
-    zax.set_ylabel("z − z₀ (µm)", fontsize=style.TEXT_MIN_PT, labelpad=1)
-    zax.set_title("lattice at z₀ = %g mm,\nperiod %g nm" % (z0, config.TRAP_WAVELENGTH_NM / 2), fontsize=style.TEXT_MIN_PT, pad=3)
-    for side in ("top", "right"):
-        zax.spines[side].set_visible(True)
+    zax.set_axis_off()
+    zax.patch.set_alpha(0.0)                                                         # the panel shows through around the sites
+    zax.set_zorder(0.5)
+    R3 = 1.25 * wz
+    rr, th = np.meshgrid(np.linspace(0.0, R3, 25), np.linspace(0.0, 2 * np.pi, 49))
+    face = np.zeros(rr.shape + (4,))
+    face[..., :3] = red
+    face[..., 3] = 0.12 * np.exp(-2 * rr ** 2 / wz ** 2)
+    rng = np.random.default_rng(5)
+    for k in range(nsites):
+        zk = k * d_um
+        zax.plot_surface(rr * np.cos(th), rr * np.sin(th), np.full(rr.shape, zk), facecolors=face, shade=False, linewidth=0,
+                         antialiased=False)
+        zax.plot(wz * np.cos(th[:, 0]), wz * np.sin(th[:, 0]), np.full(th.shape[0], zk), color=style.COLOR["lattice light"], lw=0.4)
+        r_at = np.abs(rng.normal(0.0, 0.3 * wz, 8))
+        a_at = rng.uniform(0.0, 2 * np.pi, 8)
+        zax.scatter(r_at * np.cos(a_at), r_at * np.sin(a_at), np.full(8, zk), s=3.0, color=style.COLOR["reduced recoil"], lw=0,
+                    depthshade=False)
+    zax.set_xlim(-R3, R3)
+    zax.set_ylim(-R3, R3)
+    zax.set_zlim(0, (nsites - 1) * d_um)
+    zax.set_box_aspect((2 * R3, 2 * R3, (nsites - 1) * d_um), zoom=1.45)                # the true proportions
+    zax.view_init(elev=8, azim=-60)
+    ax.text(-1.55, 2.3, "the sites at z₀ = %g mm,\nto scale: %g nm apart,\n1/e² radius %.0f µm" % (z0, 1e3 * d_um, wz),
+            fontsize=style.TEXT_MIN_PT, ha="center", va="bottom")
     ax.add_patch(Circle((0.0, z0), 0.09, fill=False, ec=style.INK, lw=0.6, zorder=3))           # where the zoom looks
-    ax.plot([-0.09, -0.35], [z0, 1.6], color=style.INK, lw=0.4, zorder=3)
-    cax = ax.inset_axes([1.85, 0.4, 0.15, 2.2], transform=ax.transData)                       # the scale of the opacity
+    ax.plot([-0.08, -0.4], [z0 + 0.05, 1.6], color=style.INK, lw=0.4, zorder=3)
+    cax = ax.inset_axes([2.1, 0.4, 0.17, 2.2], transform=ax.transData)                        # the scale of the opacity
     cax.set_label("<colorbar>")
     scale = np.zeros((256, 1, 4))
     scale[..., :3] = red
@@ -1230,15 +1245,16 @@ def setup_figure(root):
     text = dict(fontsize=style.TEXT_MIN_PT, ha="center")
     red = matplotlib.colors.to_rgb(style.COLOR["lattice light"])
     head = style.BEAM_HEAD
-    ax2.add_patch(FancyBboxPatch((0.03, yc - 0.42), 0.9, 0.84, fc="white", **kw))
-    ax2.text(0.48, yc, "laser\n795 nm", va="center", **text)
-    ax2.add_patch(FancyBboxPatch((1.4, yc - 0.3), 0.95, 0.6, fc="white", **kw))      # the isolator, which stops the light that returns
-    ax2.text(1.875, yc, "isolator", va="center", **text)                              # through the fiber before the laser
-    for x0, x1 in ((0.96, 1.37), (2.38, 2.65)):     # the light from the laser to the modulator: the carrier alone, at the height of the
-        ax2.plot([x0, x1], [yc + 0.17, yc + 0.17], color=style.COLOR["control"], lw=1.1)     # control inside the fiber
-        ax2.plot([0.5 * (x0 + x1)], [yc + 0.17], marker=">", color=style.COLOR["control"], **head)
-    ax2.add_patch(FancyBboxPatch((2.68, yc - 0.4), 1.2, 0.8, fc="white", **kw))
-    ax2.text(3.28, yc, "fiber EOM\nf$_{EOM}$, β", va="center", **text)
+    yl = yc + 0.08                                    # the height of the control, the carrier of the laser, which the boxes center on
+    ax2.add_patch(FancyBboxPatch((0.03, yl - 0.42), 0.9, 0.84, fc="white", **kw))
+    ax2.text(0.48, yl, "laser\n795 nm", va="center", **text)
+    ax2.add_patch(FancyBboxPatch((1.4, yl - 0.3), 0.95, 0.6, fc="white", **kw))      # the isolator, which stops the light that returns
+    ax2.text(1.875, yl, "isolator", va="center", **text)                              # through the fiber before the laser
+    for x0, x1 in ((0.96, 1.37), (2.38, 2.65)):     # the light from the laser to the modulator: the carrier alone
+        ax2.plot([x0, x1], [yl, yl], color=style.COLOR["control"], lw=1.1)
+        ax2.plot([0.5 * (x0 + x1)], [yl], marker=">", color=style.COLOR["control"], **head)
+    ax2.add_patch(FancyBboxPatch((2.68, yl - 0.4), 1.2, 0.8, fc="white", **kw))
+    ax2.text(3.28, yl, "fiber EOM\nf$_{EOM}$, β", va="center", **text)
     lens = dict(width=0.16, height=1.2, fc="#DDEEF8", ec=style.FRAME, lw=0.6)
     xl1, xf0, xf1, xl2, xd1, xd2 = 4.95, 5.3, 7.55, 7.9, 4.35, 8.5
     for x in (xl1, xl2):
@@ -1265,30 +1281,44 @@ def setup_figure(root):
     ax2.plot([xd1, xd2], [yc, yc], color=style.COLOR["lattice light"], lw=0.7, zorder=4)          # the two lattice beams along the axis
     ax2.plot([xf0 + 0.15], [yc], marker=">", color=style.COLOR["lattice light"], **head)
     ax2.plot([xf1 - 0.15], [yc], marker="<", color=style.COLOR["lattice light"], **head)
-    xa0, xa1, xq, xm = 9.0, 9.85, 10.45, 11.0
+    xa0, xa1 = 9.0, 9.85
     ax2.add_patch(Rectangle((xa0, yc - 0.38), xa1 - xa0, 0.76, fc="#E8E8E8", ec=style.INK, lw=0.8))   # the acousto-optic modulator
     ax2.add_patch(Rectangle((xa0, yc + 0.38), xa1 - xa0, 0.1, fc=style.MUTED, ec="none"))
     ax2.text(0.5 * (xa0 + xa1), yc - 0.5, "AOM at |f$_A$|/2,\ndouble pass", va="top", **text)
-    ax2.add_patch(Rectangle((xq - 0.045, yc - 0.45), 0.09, 0.9, fc="#DDEEF8", ec=style.FRAME, lw=0.6))  # the quarter-wave plate
-    ax2.text(xq, yc + 0.55, "λ/4", va="bottom", **text)
-    ax2.plot([xm, xm], [yc - 0.5, yc + 0.5], color=style.INK, lw=2.0, solid_capstyle="butt")   # the mirror
-    for y in np.linspace(yc - 0.45, yc + 0.45, 7):
-        ax2.plot([xm + 0.03, xm + 0.13], [y, y + 0.08], color=style.INK, lw=0.5)
-    ax2.text(xm, yc + 0.55, "mirror", va="bottom", **text)
+    # the order -1 leaves the modulator deflected (the angle exaggerated), and the quarter-wave plate and the mirror stand perpendicular to
+    # it, so that the light returns along itself
+    tilt = np.deg2rad(12.0)
+    du, dn = np.array([np.cos(tilt), np.sin(tilt)]), np.array([-np.sin(tilt), np.cos(tilt)])
+    o = np.array([xa1, yc])
+    Q, M = o + 0.62 * du, o + 1.18 * du                                        # the centers of the plate and of the mirror
+    ax2.add_patch(Polygon([Q + a * 0.045 * du + b * 0.45 * dn for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True,
+                          fc="#DDEEF8", ec=style.FRAME, lw=0.6, zorder=3))      # the quarter-wave plate
+    ax2.text(*(Q + 0.62 * dn), "λ/4", va="bottom", **text)
+    m0, m1 = M - 0.5 * dn, M + 0.5 * dn
+    ax2.plot([m0[0], m1[0]], [m0[1], m1[1]], color=style.INK, lw=2.0, solid_capstyle="butt", zorder=4)   # the mirror
+    for f in np.linspace(-0.45, 0.45, 7):
+        p0 = M + f * dn + 0.03 * du
+        p1 = p0 + 0.1 * du + 0.08 * dn
+        ax2.plot([p0[0], p1[0]], [p0[1], p1[1]], color=style.INK, lw=0.5)
+    ax2.text(*(M + 0.62 * dn), "mirror", va="bottom", **text)
     fw, bw = (yc + 0.08, yc + 0.17), (yc - 0.08, yc - 0.17)                                     # the heights of the 795 nm beams
-    for y, tone in zip(fw, ("F = 1 repumper", "control")):
+    for y, tone in zip(fw, ("control", "F = 1 repumper")):
         ax2.plot([3.91, xa0], [y, y], color=style.COLOR[tone], lw=1.1, solid_capstyle="butt", zorder=3)
         ax2.plot([5.9, 7.05], [y, y], marker=">", color=style.COLOR[tone], **head)
-    for y, tone in zip(bw, ("probe", "F = 2 repumper")):
+    for y, tone in zip(bw, ("F = 2 repumper", "probe")):
         ax2.plot([3.91, xa0], [y, y], color=style.COLOR[tone], lw=1.1, ls=style.DASHED, zorder=3)
         ax2.plot([5.75, 6.9], [y, y], marker="<", color=style.COLOR[tone], **head)
     # between the modulator and the mirror, after one pass, the carrier and the sideband shifted by f_A/2, the same two frequencies on
-    # the way to the mirror (solid) and back (dashed)
-    for y, band, ls, mark, xh in ((yc + 0.17, "carrier", "-", ">", 10.12), (yc + 0.08, "sideband", "-", ">", 10.12),
-                                  (yc - 0.08, "sideband", style.DASHED, "<", 10.75), (yc - 0.17, "carrier", style.DASHED, "<", 10.75)):
+    # the way to the mirror (solid) and back (dashed), along the deflected beam
+    ang = np.rad2deg(tilt)
+    for off, band, ls, rot, f in ((0.17, "sideband", "-", ang - 90, 0.32), (0.08, "carrier", "-", ang - 90, 0.32),
+                                  (-0.08, "carrier", style.DASHED, ang + 90, 0.92), (-0.17, "sideband", style.DASHED, ang + 90, 0.92)):
         color = style.COLOR["%s, one AOM pass" % band]
-        ax2.plot([xa1, xm], [y, y], color=color, lw=1.1, ls=ls, solid_capstyle="butt")
-        ax2.plot([xh], [y], marker=mark, color=color, **head)
+        s0 = o + off * dn
+        s1 = s0 + (np.dot(M - s0, du)) * du                                    # up to the plane of the mirror
+        ax2.plot([s0[0], s1[0]], [s0[1], s1[1]], color=color, lw=1.1, ls=ls, solid_capstyle="butt")
+        ph = s0 + f * np.dot(M - s0, du) * du
+        ax2.plot([ph[0]], [ph[1]], marker=(3, 0, rot), color=color, **head)
     ax2.plot([7.65, 8.25], [0.45, 0.45], color=style.COLOR["lattice light"], lw=0.9)
     ax2.text(8.4, 0.45, "the two 1064 nm lattice beams", fontsize=style.TEXT_MIN_PT, ha="left", va="center")
     for x0, band in ((7.65, "carrier"), (7.97, "sideband")):

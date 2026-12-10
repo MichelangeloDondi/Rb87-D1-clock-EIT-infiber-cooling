@@ -20,8 +20,8 @@ FIBER_CLADDING_DIAMETER_UM = 316.0   # outer diameter of the fiber
 # lattice (an optical conveyor belt) that two acousto-optic modulators detuned from each other create
 MOLASSES_TEMPERATURE_UK = 4.0        # temperature of the molasses, measured
 LOADING_HEIGHT_MM = 7.0              # height of the molasses above the fiber tip
-MOLASSES_DIAMETER_MM = 3.5           # the molasses, an expanding cloud without a sharp edge: the diameter of the sphere
-MOLASSES_FRACTION = 0.68             # that holds this fraction of its atoms, for a Gaussian density
+MOLASSES_DIAMETER_MM = 3.5           # the molasses, an expanding cloud without a sharp edge: the diameter of the circle
+MOLASSES_FRACTION = 0.68             # that holds this fraction of its atoms as an image shows them, for a Gaussian density
 CONVEYOR_AOM_MHZ = 110.0             # drive frequency of the two acousto-optic modulators of the lattice beams
 
 # the clouds ------------------------------------------------------------------------------------------------------------------------------
