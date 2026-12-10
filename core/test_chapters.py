@@ -59,9 +59,19 @@ def split_problems(folder):
     number = lambda name: int(re.match(r"fig(\d+)", name).group(1))
     figures = sorted((f[:-4] for f in os.listdir(os.path.join(folder, "images")) if re.match(r"fig\d+.*\.png$", f)), key=number)
     shown = [m.group(1) for m in re.finditer(r"!\[[^\]]*\]\(images/(fig\d+[^)]*)\.png\)", readme)]
-    p += ["README.md does not show %s" % name for name in figures if name not in shown]
-    if [name for name in shown if name in figures] != figures:
-        p.append("README.md shows the figures out of order: %s" % ", ".join(shown))
+    if os.path.basename(folder) == THEORY:
+        # the theory chapter: its README.md shows its key figures, in order, and every figure is shown on one of its pages, where the text
+        # that explains it stands
+        details = "".join(open(os.path.join(folder, DETAILS, f), encoding="utf-8").read()
+                          for f in os.listdir(os.path.join(folder, DETAILS)) if f.endswith(".md"))
+        elsewhere = {m.group(1) for m in re.finditer(r"!\[[^\]]*\]\(\.\./images/(fig\d+[^)]*)\.png\)", details)}
+        p += ["no page shows %s" % name for name in figures if name not in shown and name not in elsewhere]
+        if [name for name in figures if name in shown] != [name for name in shown if name in figures]:
+            p.append("README.md shows the figures out of order: %s" % ", ".join(shown))
+    else:
+        p += ["README.md does not show %s" % name for name in figures if name not in shown]
+        if [name for name in shown if name in figures] != figures:
+            p.append("README.md shows the figures out of order: %s" % ", ".join(shown))
     pages = ["README.md"] + [os.path.join(DETAILS, f) for f in sorted(os.listdir(os.path.join(folder, DETAILS))) if f.endswith(".md")]
     for page in pages:
         with open(os.path.join(folder, page), encoding="utf-8") as f:

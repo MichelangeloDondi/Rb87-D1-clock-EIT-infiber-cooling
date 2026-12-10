@@ -76,7 +76,7 @@ and the broad state |−⟩, mostly excited, lies δ₊ below |e⟩. When the sp
 
 The narrow state is the light-shifted ground state of Sect. 0.2: its shift and its width are those of Eqs. (0.2) and (0.3) far from resonance, and its width is smaller than Γ by the ratio of its light shift to the detuning (Fig. 0.3b).
 
-Two limits frame this picture (Fig. 0.3a). On resonance, Δ = 0, the mixing angle is π/4, and the two dressed states are equal superpositions of |B⟩ and |e⟩, at ±Ω/2 from the dark state and each of width Γ/2. A weak probe from |g₁⟩ then finds two lines of equal strength split by Ω, the Autler–Townes doublet, with the dark resonance midway between them (Fig. 0.4a). Far from resonance, Δ ≫ Ω, the doublet becomes asymmetric: a broad line near the bare transition, of width close to Γ, and a narrow line near the two-photon resonance, of width γ₊ ≪ Γ (Fig. 0.4b).
+Two limits frame this picture (Fig. 0.3a). On resonance, Δ = 0, the mixing angle is π/4, and the two dressed states are equal superpositions of |B⟩ and |e⟩, at ±Ω/2 from the dark state and each of width Γ/2. A weak probe from |g₁⟩ then finds two lines of equal strength split by Ω, the Autler–Townes doublet [5], with the dark resonance midway between them (Fig. 0.4a). Far from resonance, Δ ≫ Ω, the doublet becomes asymmetric: a broad line near the bare transition, of width close to Γ, and a narrow line near the two-photon resonance, of width γ₊ ≪ Γ (Fig. 0.4b).
 
 ![Energies and widths of the dressed states](../images/fig3_dressed_states.png)
 
@@ -99,7 +99,7 @@ G_\Omega(E) = \left[E + \frac{i\Gamma}{2} - \frac{\Omega^2/4}{E - \Delta}\right]
 with Ω = Ω_c. The first two terms of the bracket are those of |e⟩ alone, with its decay, and the third is the round trip that the control makes the atom take to |g₂⟩ and back ([Appendix B](APPENDIX.md#b-the-excitation-spectrum-of-the-λ-system)). G_Ω denotes the same propagator for a control of Rabi frequency Ω. The atom starts in |g₁⟩ with the energy E = Δ + δ, and to lowest order in Ω_p it is excited at the rate
 
 ```math
-S(\delta) = -2\operatorname{Im}A(\delta) = \Gamma\left(\frac{\Omega_p}{2}\right)^2\left|G_{\Omega_c}(\Delta + \delta)\right|^2 = \frac{\Gamma\Omega_p^2}{4} \frac{\delta^2}{\left|(\Delta + \delta + i\Gamma/2) \delta - \Omega_c^2/4\right|^2}, \qquad (0.13)
+S(\delta) = -2\mathrm{Im}[A(\delta)] = \Gamma\left(\frac{\Omega_p}{2}\right)^2\left|G_{\Omega_c}(\Delta + \delta)\right|^2 = \frac{\Gamma\Omega_p^2}{4} \frac{\delta^2}{\left|(\Delta + \delta + i\Gamma/2) \delta - \Omega_c^2/4\right|^2}, \qquad (0.13)
 ```
 
 where A(δ) = (Ω_p/2)²G_{Ω_c}(Δ + δ) is the amplitude of the probe, the quantity whose modulus and phase the Fano figures of every chapter show, in units of S₀/2.
@@ -142,3 +142,4 @@ the Lorentzian of the narrow resonance, of height S₀ and full width γ₊ at �
 2. C. Cohen-Tannoudji, J. Dupont-Roc, and G. Grynberg, *Atom–Photon Interactions* (Wiley, New York, 1992).
 3. U. Fano, Phys. Rev. **124**, 1866 (1961).
 4. B. Lounis and C. Cohen-Tannoudji, J. Phys. II France **2**, 579 (1992).
+5. S. H. Autler and C. H. Townes, Phys. Rev. **100**, 703 (1955).

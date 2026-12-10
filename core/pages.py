@@ -591,6 +591,16 @@ def ratio3(x):
     return "%.*f" % (max(0, 2 - int(np.floor(np.log10(abs(x))))), x)
 
 
+def number_word(k):
+    """a count from 0 to 99 in words: eleven, twenty-two"""
+    ones = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen "
+            "nineteen").split()
+    tens = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+    if k < 20:
+        return ones[k]
+    return tens[k // 10 - 2] + ("-" + ones[k % 10] if k % 10 else "")
+
+
 def chapters_block(root):
     """the chapters of the README of the repository, one table for each part: for the parts done, each chapter with <n> after 10 ms at its
     own optimum from the default initial temperature, the population outside the axial ground level there, 1 - P0, and the initial
@@ -613,7 +623,7 @@ def chapters_block(root):
                 n10 = P0 = temps = ""
                 if os.path.exists(os.path.join(results, "optimum.json")):
                     o = O.load(results, "optimum.json")
-                    n10 = pm(o["n_10ms"], o["n_10ms_sem"]) if "n_10ms_sem" in o else nval(o["n_10ms"])
+                    n10 = nval(o["n_10ms"])
                     P0 = excited(o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0])
                     three = all(os.path.exists(os.path.join(results, O.filename("optimum", st))) for st in ("colder", "hotter"))
                     temps = "three" if three else "default"
@@ -675,12 +685,15 @@ def headline_content(root):
             moved = any(it["moved"] for it in o["search"]["iterations"])
             before = pm(here["n_10ms"], here["sem_10ms"]) if moved else n10
         P0 = o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0]
-        rows.append("| [%s. %s](%s/README.md) | %s | %s | %s | %.1f | %s |" % (number, title, chapter, before, n10, excited(P0),
+        rows.append("| [%s. %s](../%s/README.md) | %s | %s | %s | %.1f | %s |" % (number, title, chapter, before, n10, excited(P0),
                                                                           o["settings"]["Delta_MHz"], ratio3(o["settings"]["ratio"])))
     blocks = {"headline": "\n".join(rows), "chapters": chapters_block(root)}
+    done = [d for d in os.listdir(root) if d[:2].isdigit() and os.path.isdir(os.path.join(root, d))]
+    values = {"done_count": number_word(len(done)).capitalize(), "planned_count": number_word(len(planned_pages(root)))}
     from . import figures
     latest = figures.latest_chapter(root, on_axis=True)
-    values, blocks["approximations"] = _setup_content(root)
+    setup, blocks["approximations"] = _setup_content(root)
+    values.update(setup)
     c = O.load(os.path.join(root, latest, "results"), "optimum.json")
     # the cloud of chapters 8 to 10, one population in three descriptions (core.cloud): the fraction of the thermal distribution in the core
     # that it keeps and the fraction above the depth of the trap, and the cloud with the radial motion (chapter 9) beside the trajectories
@@ -697,7 +710,8 @@ def headline_content(root):
         q = O.load(r, "optimum.json")
         # the atoms the population keeps (c9_kept) and the fraction of them still trapped after 10 ms, apart, since the first is fixed by the
         # definition of the population and the second is a result of the trajectories
-        values.update(c10_n10=pm(q["n_10ms"], q["n_10ms_sem"]), c10_P0=ground(q["P0_10ms"]),
+        values.update(c10_n10=nval(q["n_10ms"]), c10_sem="%.0f" % (100 * q["n_10ms_sem"] / q["n_10ms"]),
+                      c10_P0=ground(q["P0_10ms"]),
                       c10_clock="%.0f" % (100 * clock_pair(q)), c10_trapped="%.1f" % (100 * (1 - q["lost_10ms"])),
                       c10_lost="%.1f" % (100 * q["lost_10ms"]),
                       c10_num="%.0f" % numerical_bound(O.load(r, "validation.json"), q["n_10ms"]))
@@ -721,7 +735,7 @@ def headline_content(root):
     if widths:                       # the fits of the photograph of the guided light that the README shows (tools/fiber_figures.py)
         with open(widths[0], encoding="utf-8") as f:
             w = json.load(f)
-        values.update(mode_photo="`%s`" % w["photograph"][:-4], mode_rms_g="%.1f" % w["rms_residual_percent_of_peak"]["gaussian"],
+        values.update(mode_photo="a photograph at %s W" % w["photograph"].split("W__")[0], mode_rms_g="%.1f" % w["rms_residual_percent_of_peak"]["gaussian"],
                       mode_rms_f="%.1f" % w["rms_residual_percent_of_peak"]["logistic_hexagon"], mode_hratio="%.2f" % w["hV_over_hS"],
                       mode_r0="%.1f" % w["logistic_hexagon"]["r0_um"], mode_s="%.1f" % w["logistic_hexagon"]["s_um"],
                       mode_r90="%.0f" % w["logistic_hexagon"]["inscribed_radius_90_um"],
@@ -738,8 +752,12 @@ def headline_content(root):
         low, high = signed(min(ch8), 0), signed(max(ch8), 0)
         values["start_cloud"] = low if low == high else "%s to %s" % (low, high)
     high = min((q for q in o7["refinement"].get("other_searches", []) if abs(q["x"][6]) > 10.0), key=lambda q: q["n_10ms"])
+    f7 = O.load(r7, "field.json")
+    # the noise above which the optimum at high field cools better, in the same noise model as the doubling of noise_clause
+    cross_key = "isotropic" if tilt_coherent(f7) else "axial"
     values.update(hf_B=field_text(high["x"][6]), hf_n10=nval(high["n_10ms"]), hf_factor=factor(high["n_10ms"] / o7["n_10ms"]),
-                  hf_cross="%.0f" % noise_crossing(O.load(r7, "field.json"), o7["n_10ms"], high["n_10ms"], "axial"))
+                  hf_cross="%.0f mG rms %s" % (noise_crossing(f7, o7["n_10ms"], high["n_10ms"], cross_key),
+                                               "along each axis" if cross_key == "isotropic" else "along the fiber"))
     if os.path.exists(os.path.join(r7, "highfield.json")):
         values["hf_axial10"] = highfield_values(O.load(r7, "highfield.json"))["hf_axial10"]
     values.update(tracking_values(root))

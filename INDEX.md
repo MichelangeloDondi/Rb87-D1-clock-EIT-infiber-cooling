@@ -39,24 +39,24 @@ Where to find each result of the study: the chapters with their pages, the pages
 <!-- begin figures -->
 | figure | caption |
 |---|---|
-| [0.1](00_theory/README.md#0-eit-cooling-theory) | The driven two-level atom. |
+| [0.1](00_theory/details/MODEL.md#02-the-driven-two-level-atom) | The driven two-level atom. |
 | [V0.1](00_theory/details/VALIDATION.md#the-two-level-atom) | The two-level atom. |
-| [0.2](00_theory/README.md#0-eit-cooling-theory) | The two excitation paths and their interference. |
+| [0.2](00_theory/details/DRESSED_STATES.md#04-dark-and-bright-states-and-the-interference-of-two-paths) | The two excitation paths and their interference. |
 | [V0.2](00_theory/details/VALIDATION.md#the-dressed-states) | The dressed states. |
-| [0.3](00_theory/README.md#0-eit-cooling-theory) | Energies and widths of the dressed states. |
+| [0.3](00_theory/details/DRESSED_STATES.md#05-dressed-states-and-the-autlertownes-doublet) | Energies and widths of the dressed states. |
 | [V0.3](00_theory/details/VALIDATION.md#the-excitation-spectrum) | The excitation spectrum of a weak probe. |
-| [0.4](00_theory/README.md#0-eit-cooling-theory) | From the Autler–Townes doublet to the narrow resonance. |
+| [0.4](00_theory/details/DRESSED_STATES.md#05-dressed-states-and-the-autlertownes-doublet) | From the Autler–Townes doublet to the narrow resonance. |
 | [V0.4](00_theory/details/VALIDATION.md#the-cooling-and-heating-rates) | The cooling and heating rates. |
 | [0.5](00_theory/README.md#0-eit-cooling-theory) | The Fano profile, built from its two resonances. |
 | [V0.5](00_theory/details/VALIDATION.md#the-sublevels-in-the-field) | The sublevels in the field. |
-| [0.6](00_theory/README.md#0-eit-cooling-theory) | The coupling of the dark state to the motion. |
+| [0.6](00_theory/details/MOTION.md#08-the-coupling-of-the-dark-state-to-the-motion) | The coupling of the dark state to the motion. |
 | [V0.6](00_theory/details/VALIDATION.md#the-two-paths) | The two paths of each Λ system. |
 | [0.7](00_theory/README.md#0-eit-cooling-theory) | Cooling and heating rates. |
-| [0.8](00_theory/README.md#0-eit-cooling-theory) | Cooling dynamics from the three initial temperatures. |
-| [0.9](00_theory/README.md#0-eit-cooling-theory) | The sublevels of the D1 line in a magnetic field. |
+| [0.8](00_theory/details/RATES.md#013-cooling-dynamics) | Cooling dynamics from the three initial temperatures. |
+| [0.9](00_theory/details/SUBLEVELS.md#015-hyperfine-structure-and-zeeman-sublevels) | The sublevels of the D1 line in a magnetic field. |
 | [0.10](00_theory/README.md#0-eit-cooling-theory) | The magnetic field and its two optima. |
-| [0.11](00_theory/README.md#0-eit-cooling-theory) | The four paths of the probe and the control. |
-| [0.12](00_theory/README.md#0-eit-cooling-theory) | The two paths of each Λ system. |
+| [0.11](00_theory/details/TWO_PATHS.md#025-two-excited-hyperfine-levels-four-paths) | The four paths of the probe and the control. |
+| [0.12](00_theory/details/TWO_PATHS.md#027-the-amplitude-of-two-paths) | The two paths of each Λ system. |
 | [1.1](01_three_level/README.md#1-three-level-model) | The three levels of the model at the optimum. |
 | [1.2](01_three_level/README.md#1-three-level-model) | Closed forms against the master equation. |
 | [1.3](01_three_level/README.md#1-three-level-model) | Optimization maps. |
