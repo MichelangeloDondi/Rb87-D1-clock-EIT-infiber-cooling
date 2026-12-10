@@ -117,6 +117,15 @@ def gravity(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM, g=STANDARD_GRAVITY):
     return dict(site_kHz=F * d / k.H / 1e3, sag_pm=g / wz ** 2 * 1e12, x0_nm=x0 * 1e9, coupling_Hz=F * x0 / k.H, barrier=F * d / (2 * U))
 
 
+def molasses_sigma_mm(diameter_mm=config.MOLASSES_DIAMETER_MM, fraction=config.MOLASSES_FRACTION):
+    """the rms width (mm) along each direction of a molasses of Gaussian density whose sphere of the given diameter holds the given
+    fraction of the atoms: the distance r from the center follows the chi distribution with three degrees of freedom, whose cumulative
+    probability up to q = r / sigma is erf(q / 2^(1/2)) - (2 / pi)^(1/2) q exp(-q^2 / 2)"""
+    from scipy.special import erf
+    inside = lambda q: erf(q / np.sqrt(2)) - np.sqrt(2 / np.pi) * q * np.exp(-q ** 2 / 2) - fraction
+    return 0.5 * diameter_mm / brentq(inside, 1e-3, 20.0)
+
+
 SCATTERING_LENGTH_A0 = 100.0        # s-wave scattering length of 87Rb in its ground states, about 100 a0 [van Kempen 2002]
 
 

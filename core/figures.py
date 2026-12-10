@@ -1125,120 +1125,165 @@ def setup_figure(root):
     the modulator that the model omits in gray; (d) the end face of the fiber under my microscope, with its dimensions and the size of the
     mode of the model"""
     import config
-    from matplotlib.patches import Rectangle, FancyBboxPatch, Ellipse
+    from matplotlib.patches import Rectangle, FancyBboxPatch, Ellipse, Circle
     from . import trap, optimize as O
     ld = trap.loading()
     U0 = trap.depth_uK()
     style.setup()
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 18.5 * style.CM))
-    # (b) the loading: the molasses, a cloud without a sharp edge, as a Gaussian whose 1/e^2 diameter is the middle of its range, and the
-    # lattice beams as their depth U(x, z) = U0 (w0 / w)^2 exp(-2 x^2 / w^2), opaque where the lattice is deepest
-    ax = fig.add_axes([0.07, 0.035, 0.27, 0.63])
+    # (b) the loading: the molasses, a cloud of Gaussian density whose sphere of MOLASSES_DIAMETER_MM holds MOLASSES_FRACTION of its atoms
+    # (core.trap.molasses_sigma_mm), and the lattice light as its depth integrated along the line of sight, as the eye sees a glowing
+    # beam: above the tip the Gaussian beams of radius w(z), whose integral U0 (w0^2 / w) (pi / 2)^(1/2) exp(-2 x^2 / w^2) falls as 1 / w,
+    # and inside the hollow core the guided LP01 mode U0 J0(j01 r / a)^2, integrated across the core. The opacity is proportional to it
+    ax = fig.add_axes([0.06, 0.035, 0.29, 0.63])
     mm = 1e-3                                                             # um to mm
-    h, R = config.LOADING_HEIGHT_MM, 0.25 * sum(config.MOLASSES_DIAMETER_MM)
-    gx = np.linspace(-3.0, 3.0, 401)
+    h, D = config.LOADING_HEIGHT_MM, config.MOLASSES_DIAMETER_MM
+    sigma = trap.molasses_sigma_mm()
+    red = matplotlib.colors.to_rgb(style.COLOR["lattice light"])
+    gx = np.linspace(-3.5, 3.5, 501)
     gX, gZ = np.meshgrid(gx, h + gx)
     blob = np.zeros(gX.shape + (4,))
     blob[..., :3] = matplotlib.colors.to_rgb(style.COLOR["reduced recoil"])
-    blob[..., 3] = 0.9 * np.exp(-2 * (gX ** 2 + (gZ - h) ** 2) / R ** 2)
-    ax.imshow(blob, extent=(-3.0, 3.0, h - 3.0, h + 3.0), origin="lower", interpolation="bilinear", zorder=0.5)
-    # the depth on a logarithmic scale of opacity, from U_FLOOR (transparent) to U0 at the fiber tip (opaque): above the tip the Gaussian
-    # beams, inside the hollow core the guided LP01 mode, U0 J0(j01 r / a)^2, at the same depth all along the fiber
-    U_FLOOR = 1.0                                                                       # uK
-    opacity = lambda u: np.clip(np.log10(np.maximum(u, 1e-12) * U0 / U_FLOOR) / np.log10(U0 / U_FLOOR), 0.0, 1.0)
+    blob[..., 3] = 0.9 * np.exp(-(gX ** 2 + (gZ - h) ** 2) / (2 * sigma ** 2))       # the column density of the cloud
+    ax.imshow(blob, extent=(-3.5, 3.5, h - 3.5, h + 3.5), origin="lower", interpolation="bilinear", zorder=0.5)
+    w0 = config.MODE_RADIUS_UM * mm
+    a_c, outer = 0.5 * config.FIBER_CORE_DIAMETER_UM * mm, 0.5 * config.FIBER_CLADDING_DIAMETER_UM * mm     # the measured fiber
+    a_m = trap.core_radius_um() * mm                                    # the radius of the J0 profile of the mode
+    yy = np.linspace(-a_m, a_m, 2001)
+    gx_ = np.linspace(-a_c, a_c, 201)
+    from scipy.integrate import trapezoid
+    column_core = np.array([trapezoid(trap.profile(np.hypot(x, yy) * 1e3), yy) for x in gx_])        # U / U0 integrated, mm
     bx, bz = np.linspace(-0.4, 0.4, 401), np.linspace(0.0, 10.8, 1081)
     BX, BZ = np.meshgrid(bx, bz)
-    w = config.MODE_RADIUS_UM * mm * np.sqrt(1 + (BZ / ld["zR_mm"]) ** 2)
-    depth = (config.MODE_RADIUS_UM * mm / w) ** 2 * np.exp(-2 * BX ** 2 / w ** 2)        # U / U0
+    w = w0 * np.sqrt(1 + (BZ / ld["zR_mm"]) ** 2)
+    column = w0 ** 2 / w * np.sqrt(np.pi / 2) * np.exp(-2 * BX ** 2 / w ** 2)                        # U / U0 integrated, mm
+    top = max(column.max(), column_core.max())
     beam = np.zeros(BX.shape + (4,), np.float32)
-    beam[..., :3] = matplotlib.colors.to_rgb(style.COLOR["closed form"])
-    beam[..., 3] = opacity(depth)
+    beam[..., :3] = red
+    beam[..., 3] = column / top
     ax.imshow(beam, extent=(-0.4, 0.4, 0.0, 10.8), origin="lower", interpolation="bilinear", zorder=1)
-    a_c, outer = 0.5 * config.FIBER_CORE_DIAMETER_UM * mm, 0.5 * config.FIBER_CLADDING_DIAMETER_UM * mm     # the measured fiber
     for x0 in (-outer, a_c):
         ax.add_patch(Rectangle((x0, -1.0), outer - a_c, 1.0, color=style.LIGHT, lw=0))
-    gx_ = np.linspace(-a_c, a_c, 201)
     guided = np.zeros((2, gx_.size, 4), np.float32)
-    guided[..., :3] = matplotlib.colors.to_rgb(style.COLOR["closed form"])
-    guided[..., 3] = opacity(trap.profile(np.abs(gx_) * 1e3))[None, :]
+    guided[..., :3] = red
+    guided[..., 3] = (column_core / top)[None, :]
     ax.imshow(guided, extent=(-a_c, a_c, -1.0, 0.0), origin="lower", interpolation="bilinear", aspect="auto", zorder=1)
-    ax.add_patch(style.Arrow((0.55, h - 1.6), (0.55, 1.0), color=style.INK, lw=0.8))
-    ax.add_patch(style.Arrow((-R, h + R + 0.12), (R, h + R + 0.12), color=style.INK, lw=0.7, head="both"))   # the size of the molasses
-    ax.text(-1.95, h + R + 0.3, "molasses:\ndiameter about\n%g to %g mm,\nabout %g µK" % (config.MOLASSES_DIAMETER_MM
-                                                                                        + (config.MOLASSES_TEMPERATURE_UK,)),
-            fontsize=style.TEXT_MIN_PT, va="bottom")                                   # beside the beams, which cross the panel
-    ax.text(0.3, h + R + 0.3, "lattice depth\nabout %s µK\nthere" % ("%.0f" % float("%.1g" % ld["depth_uK"])), fontsize=style.TEXT_MIN_PT,
+    ax.add_patch(Circle((0.0, h), 0.5 * D, fill=False, ec=style.INK, lw=0.6, ls=(0, (2.0, 2.0)), zorder=2))   # the sphere of the fraction
+    ax.add_patch(style.Arrow((-0.5 * D, h + 0.5 * D + 0.15), (0.5 * D, h + 0.5 * D + 0.15), color=style.INK, lw=0.7, head="both"))
+    ax.add_patch(style.Arrow((0.55, h - 0.5 * D - 0.2), (0.55, 1.0), color=style.INK, lw=0.8))
+    ax.text(-2.5, h - 0.5 * D - 0.35, "molasses,\nabout %g µK" % config.MOLASSES_TEMPERATURE_UK, fontsize=style.TEXT_MIN_PT, va="top")
+    ax.text(0.3, h + 0.5 * D + 0.35, "lattice depth\nabout %s µK\nthere" % ("%.0f" % float("%.1g" % ld["depth_uK"])), fontsize=style.TEXT_MIN_PT,
             va="bottom")
     ax.text(0.7, 3.0, "moving\nlattice", fontsize=style.TEXT_MIN_PT, va="center")
     ax.text(0.35, -0.5, "fiber, lattice depth\nabout %s µK" % ("%.0f" % float("%.1g" % U0)), fontsize=style.TEXT_MIN_PT, va="center")
-    ax.set(xlim=(-2.0, 2.0), ylim=(-1.0, 10.8), xlabel="distance from the axis (mm)", ylabel="height above the fiber tip (mm)")
+    ax.set(xlim=(-2.6, 2.6), ylim=(-1.0, 10.8), xlabel="distance from the axis (mm)", ylabel="height above the fiber tip (mm)")
     ax.set_aspect("equal")
     style.panel(ax, "b", y=1.01)
-    cax = ax.inset_axes([1.45, 0.4, 0.13, 2.2], transform=ax.transData)                       # the scale of the opacity, logarithmic
+    # the zoom on the lattice near the fiber tip, which the scale of the panel cannot resolve: the depth in the plane of the axis,
+    # U0 (w0 / w)^2 exp(-2 x^2 / w^2) cos^2(k_t z), at z0, with its period of 532 nm
+    z0 = 0.5
+    wz = config.MODE_RADIUS_UM * np.sqrt(1 + (z0 / ld["zR_mm"]) ** 2)                 # um
+    zx, zz = np.linspace(-45.0, 45.0, 361), np.linspace(0.0, 2.66, 400)
+    ZX, ZZ = np.meshgrid(zx, zz)
+    site = np.zeros(ZX.shape + (4,))
+    site[..., :3] = red
+    site[..., 3] = np.exp(-2 * ZX ** 2 / wz ** 2) * np.cos(2 * np.pi * ZZ / (config.TRAP_WAVELENGTH_NM * 1e-3)) ** 2
+    zax = ax.inset_axes([-1.95, 0.6, 1.65, 2.25], transform=ax.transData)
+    zax.set_gid("decoration")
+    zax.imshow(site, extent=(zx[0], zx[-1], zz[0], zz[-1]), origin="lower", aspect="auto", interpolation="bilinear")
+    zax.set_xticks([-40, 0, 40])
+    zax.set_yticks([1, 2])
+    zax.tick_params(labelsize=style.TEXT_MIN_PT, length=2, pad=1)
+    zax.set_xlabel("x (µm)", fontsize=style.TEXT_MIN_PT, labelpad=1)
+    zax.set_ylabel("z − z₀ (µm)", fontsize=style.TEXT_MIN_PT, labelpad=1)
+    zax.set_title("lattice at z₀ = %g mm,\nperiod %g nm" % (z0, config.TRAP_WAVELENGTH_NM / 2), fontsize=style.TEXT_MIN_PT, pad=3)
+    for side in ("top", "right"):
+        zax.spines[side].set_visible(True)
+    ax.add_patch(Circle((0.0, z0), 0.09, fill=False, ec=style.INK, lw=0.6, zorder=3))           # where the zoom looks
+    ax.plot([-0.09, -0.35], [z0, 1.6], color=style.INK, lw=0.4, zorder=3)
+    cax = ax.inset_axes([1.85, 0.4, 0.15, 2.2], transform=ax.transData)                       # the scale of the opacity
     cax.set_label("<colorbar>")
     scale = np.zeros((256, 1, 4))
-    scale[..., :3] = matplotlib.colors.to_rgb(style.COLOR["closed form"])
+    scale[..., :3] = red
     scale[:, 0, 3] = np.linspace(0.0, 1.0, 256)
-    cax.imshow(scale, extent=(0, 1, np.log10(U_FLOOR), np.log10(U0)), origin="lower", aspect="auto")
+    cax.imshow(scale, extent=(0, 1, 0, 1), origin="lower", aspect="auto")
     cax.set_xticks([])
-    ticks = [v for v in (1, 10, 100) if U_FLOOR <= v <= U0]
-    cax.set_yticks(np.log10(ticks))
-    cax.set_yticklabels(["%g" % v for v in ticks])
-    cax.set_ylim(np.log10(U_FLOOR), np.log10(U0))
+    cax.set_yticks([0, 0.5, 1])
+    cax.set_yticklabels(["0", "0.5", "1"])
     cax.yaxis.tick_right()
     cax.yaxis.set_label_position("right")
-    cax.set_ylabel("lattice depth (µK)", fontsize=style.TEXT_MIN_PT, labelpad=2)
+    cax.set_ylabel("depth integrated\nalong the view", fontsize=style.TEXT_MIN_PT, labelpad=2)
     cax.tick_params(labelsize=style.TEXT_MIN_PT)
     for side in ("top", "right"):
         cax.spines[side].set_visible(True)
-    # (b) the optics: one laser, a fiber electro-optic modulator, the hollow-core fiber, and the double pass through an acousto-optic
-    # modulator and a quarter-wave plate to a mirror. The forward tones are drawn solid, the backward ones dashed, each in its color
+    # (a) the optics: one laser, an isolator, a fiber electro-optic modulator, the hollow-core fiber with the atoms in the 532 nm lattice,
+    # and the double pass through an acousto-optic modulator and a quarter-wave plate to a mirror. The forward tones are drawn solid, the
+    # backward ones dashed, each in its color, with arrowheads along them; the 1064 nm lattice beams enter both ends of the fiber through
+    # dichroic mirrors, which pass the 795 nm light. Not to scale
     ax2 = fig.add_axes([0.02, 0.715, 0.96, 0.275])
     ax2.set_gid("decoration")
     ax2.set_axis_off()
-    ax2.set(xlim=(-0.05, 11.2), ylim=(-0.3, 3.3))
+    ax2.set(xlim=(-0.05, 11.3), ylim=(-0.3, 3.3))
     ax2.set_aspect("equal")
     yc = 2.0
-    kw = dict(boxstyle="round,pad=0.04", lw=0.8, ec=style.INK)
-    ax2.add_patch(FancyBboxPatch((0.0, yc - 0.45), 1.0, 0.9, fc="white", **kw))
-    ax2.text(0.5, yc, "laser\n795 nm", fontsize=style.TEXT_MIN_PT, ha="center", va="center")
-    ax2.add_patch(FancyBboxPatch((1.08, yc - 0.3), 1.0, 0.6, fc="white", **kw))      # the isolator that protects the laser from the
-    ax2.text(1.58, yc, "isolator", fontsize=style.TEXT_MIN_PT, ha="center", va="center")    # light that returns through the fiber
-    ax2.plot([1.0, 1.08], [yc, yc], color=style.MUTED, lw=0.8)
-    ax2.plot(np.linspace(2.1, 2.26, 30), yc + 0.06 * np.sin(np.linspace(0, 4 * np.pi, 30)), color=style.MUTED, lw=0.8)   # fiber
-    ax2.add_patch(FancyBboxPatch((2.28, yc - 0.4), 1.3, 0.8, fc="white", **kw))
-    ax2.text(2.93, yc, "fiber EOM\nf$_{EOM}$, β", fontsize=style.TEXT_MIN_PT, ha="center", va="center")
+    kw = dict(boxstyle="round,pad=0.03", lw=0.8, ec=style.INK)
+    text = dict(fontsize=style.TEXT_MIN_PT, ha="center")
+    red = matplotlib.colors.to_rgb(style.COLOR["lattice light"])
+    head = dict(ms=3.2, ls="none", zorder=4)
+    ax2.add_patch(FancyBboxPatch((0.03, yc - 0.42), 0.9, 0.84, fc="white", **kw))
+    ax2.text(0.48, yc, "laser\n795 nm", va="center", **text)
+    ax2.add_patch(style.Arrow((0.99, yc), (1.33, yc), color=style.MUTED, lw=0.8))
+    ax2.add_patch(FancyBboxPatch((1.4, yc - 0.3), 0.95, 0.6, fc="white", **kw))      # the isolator, which stops the light that returns
+    ax2.text(1.875, yc, "isolator", va="center", **text)                              # through the fiber before the laser
+    ax2.plot(np.linspace(2.41, 2.62, 30), yc + 0.06 * np.sin(np.linspace(0, 4 * np.pi, 30)), color=style.MUTED, lw=0.8)   # fiber
+    ax2.add_patch(FancyBboxPatch((2.68, yc - 0.4), 1.2, 0.8, fc="white", **kw))
+    ax2.text(3.28, yc, "fiber EOM\nf$_{EOM}$, β", va="center", **text)
+    ax2.plot([3.94, 4.12], [yc, yc], color=style.MUTED, lw=0.8)
     lens = dict(width=0.16, height=1.2, fc="#DDEEF8", ec=style.FRAME, lw=0.6)
-    for x in (4.15, 7.65):
+    xl1, xf0, xf1, xl2, xd1, xd2 = 4.65, 5.0, 7.6, 7.95, 4.3, 8.3
+    for x in (xl1, xl2):
         ax2.add_patch(Ellipse((x, yc), **lens))
-    for x, s in ((3.8, 1), (8.05, -1)):                    # the dichroic mirrors that join the 1064 nm lattice beams to the 795 nm light
-        ax2.plot([x - 0.22, x + 0.22], [yc - 0.22 * s, yc + 0.22 * s], color=style.FRAME, lw=2.2, solid_capstyle="butt")
-        ax2.add_patch(style.Arrow((x, yc - 1.05), (x, yc - 0.25), color=style.COLOR["closed form"], lw=1.1))
-        ax2.text(x + 0.12, yc - 0.95, "1064 nm", fontsize=style.TEXT_MIN_PT, ha="left", va="center")
-    ax2.add_patch(Rectangle((4.45, yc - 0.5), 2.9, 1.0, fc=style.LIGHT, ec="none"))             # the hollow-core fiber and its core
-    ax2.add_patch(Rectangle((4.45, yc - 0.27), 2.9, 0.54, fc="white", ec="none"))
+    for x, s in ((xd1, 1), (xd2, -1)):     # the dichroic mirrors: they reflect the 1064 nm lattice beams into the fiber, pass the 795 nm light
+        ax2.plot([x - 0.2, x + 0.2], [yc - 0.2 * s, yc + 0.2 * s], color=style.FRAME, lw=2.2, solid_capstyle="butt", zorder=3)
+        ax2.add_patch(style.Arrow((x, yc - 1.05), (x, yc - 0.24), color=style.COLOR["lattice light"], lw=1.1))
+        ax2.text(x, yc + 0.72, "dichroic\nmirror", va="bottom", **text)
+    ax2.text(xd1 - 0.1, yc - 0.95, "1064 nm", ha="right", va="center", fontsize=style.TEXT_MIN_PT)
+    ax2.text(xd2 - 0.1, yc - 0.95, "1064 nm", ha="right", va="center", fontsize=style.TEXT_MIN_PT)
+    ax2.add_patch(Rectangle((xf0, yc - 0.5), xf1 - xf0, 1.0, fc=style.LIGHT, ec="none"))      # the hollow-core fiber and its core
+    ax2.add_patch(Rectangle((xf0, yc - 0.27), xf1 - xf0, 0.54, fc="white", ec="none"))
+    sites = np.arange(xf0 + 0.08, xf1 - 0.04, 0.11)                      # the sites of the 532 nm lattice, not to scale
+    for x in sites:
+        ax2.add_patch(Ellipse((x, yc), 0.05, 0.5, fc=red + (0.28,), ec="none", zorder=1))
     rng = np.random.default_rng(3)
-    ax2.scatter(rng.uniform(5.1, 6.7, 22), yc + rng.uniform(-0.2, 0.2, 22), s=4, color=style.COLOR["reduced recoil"], lw=0, zorder=3)
-    ax2.text(5.9, yc + 0.6, "hollow-core fiber, atoms", fontsize=style.TEXT_MIN_PT, ha="center", va="bottom")
-    ax2.add_patch(Rectangle((8.6, yc - 0.38), 0.95, 0.76, fc="#E8E8E8", ec=style.INK, lw=0.8))   # the acousto-optic modulator
-    ax2.add_patch(Rectangle((8.6, yc + 0.38), 0.95, 0.1, fc=style.MUTED, ec="none"))
-    ax2.text(9.075, yc + 0.6, "AOM at |f$_A$|/2,\ndouble pass", fontsize=style.TEXT_MIN_PT, ha="center", va="bottom")
-    ax2.add_patch(Rectangle((10.15, yc - 0.45), 0.09, 0.9, fc="#DDEEF8", ec=style.FRAME, lw=0.6))  # the quarter-wave plate
-    ax2.text(10.195, yc - 0.55, "λ/4", fontsize=style.TEXT_MIN_PT, ha="center", va="top")
-    ax2.plot([10.85, 10.85], [yc - 0.5, yc + 0.5], color=style.INK, lw=2.0, solid_capstyle="butt")   # the mirror
+    filled = rng.choice(len(sites), 14, replace=False)
+    ax2.scatter(sites[filled], yc + rng.uniform(-0.12, 0.12, filled.size), s=5, color=style.COLOR["reduced recoil"], lw=0, zorder=5)
+    ax2.text(0.5 * (xf0 + xf1), yc - 0.68, "hollow-core fiber, atoms in the 532 nm lattice", va="top", **text)
+    ax2.plot([xd1, xd2], [yc, yc], color=style.COLOR["lattice light"], lw=0.7, zorder=2)          # the two lattice beams along the axis
+    ax2.plot([xf0 + 0.15], [yc], marker=">", color=style.COLOR["lattice light"], **head)
+    ax2.plot([xf1 - 0.15], [yc], marker="<", color=style.COLOR["lattice light"], **head)
+    xa0, xa1, xq, xm = 8.7, 9.6, 10.25, 10.9
+    ax2.add_patch(Rectangle((xa0, yc - 0.38), xa1 - xa0, 0.76, fc="#E8E8E8", ec=style.INK, lw=0.8))   # the acousto-optic modulator
+    ax2.add_patch(Rectangle((xa0, yc + 0.38), xa1 - xa0, 0.1, fc=style.MUTED, ec="none"))
+    ax2.text(0.5 * (xa0 + xa1), yc - 0.5, "AOM at |f$_A$|/2,\ndouble pass", va="top", **text)
+    ax2.add_patch(Rectangle((xq - 0.045, yc - 0.45), 0.09, 0.9, fc="#DDEEF8", ec=style.FRAME, lw=0.6))  # the quarter-wave plate
+    ax2.text(xq, yc + 0.55, "λ/4", va="bottom", **text)
+    ax2.plot([xm, xm], [yc - 0.5, yc + 0.5], color=style.INK, lw=2.0, solid_capstyle="butt")   # the mirror
     for y in np.linspace(yc - 0.45, yc + 0.45, 7):
-        ax2.plot([10.88, 10.98], [y, y + 0.08], color=style.INK, lw=0.5)
-    ax2.text(10.9, yc - 0.6, "mirror", fontsize=style.TEXT_MIN_PT, ha="center", va="top")
-    ax2.plot([3.58, 3.8], [yc, yc], color=style.MUTED, lw=0.8)
-    fw, bw = (yc + 0.07, yc + 0.17), (yc - 0.07, yc - 0.17)                                        # the heights of the beams
-    for y, tone in zip(fw, ("control", "F = 1 repumper")):
-        ax2.plot([3.8, 8.6], [y, y], color=style.COLOR[tone], lw=1.1, solid_capstyle="butt")
+        ax2.plot([xm + 0.03, xm + 0.13], [y, y + 0.08], color=style.INK, lw=0.5)
+    ax2.text(xm, yc + 0.55, "mirror", va="bottom", **text)
+    fw, bw = (yc + 0.08, yc + 0.17), (yc - 0.08, yc - 0.17)                                     # the heights of the 795 nm beams
+    for y, tone in zip(fw, ("F = 1 repumper", "control")):
+        ax2.plot([4.12, xa0], [y, y], color=style.COLOR[tone], lw=1.1, solid_capstyle="butt", zorder=3)
+        ax2.plot([5.75, 7.0], [y, y], marker=">", color=style.COLOR[tone], **head)
     for y, tone in zip(bw, ("probe", "F = 2 repumper")):
-        ax2.plot([3.8, 8.6], [y, y], color=style.COLOR[tone], lw=1.1, ls=style.DASHED)
-    ax2.plot([9.55, 10.85], [yc + 0.12, yc + 0.12], color=style.MUTED, lw=1.1, solid_capstyle="butt")
-    ax2.plot([9.55, 10.85], [yc - 0.12, yc - 0.12], color=style.MUTED, lw=1.1, ls=style.DASHED)
-    ax2.add_patch(style.Arrow((7.36, yc + 0.38), (7.56, yc + 0.38), color=style.INK, lw=0.8))      # the directions of the beams
-    ax2.add_patch(style.Arrow((4.44, yc - 0.38), (4.24, yc - 0.38), color=style.INK, lw=0.8))
+        ax2.plot([4.12, xa0], [y, y], color=style.COLOR[tone], lw=1.1, ls=style.DASHED, zorder=3)
+        ax2.plot([5.45, 6.7], [y, y], marker="<", color=style.COLOR[tone], **head)
+    ax2.plot([xa1, xm], [yc + 0.12, yc + 0.12], color=style.MUTED, lw=1.1, solid_capstyle="butt")
+    ax2.plot([xa1, xm], [yc - 0.12, yc - 0.12], color=style.MUTED, lw=1.1, ls=style.DASHED)
+    ax2.plot([9.9], [yc + 0.12], marker=">", color=style.MUTED, **head)
+    ax2.plot([10.55], [yc - 0.12], marker="<", color=style.MUTED, **head)
+    ax2.plot([6.9, 7.5], [0.45, 0.45], color=style.COLOR["lattice light"], lw=0.9)
+    ax2.text(7.65, 0.45, "the two 1064 nm lattice beams", fontsize=style.TEXT_MIN_PT, ha="left", va="center")
     for y, ls, label in ((0.45, "-", "forward, +z, σ⁻: the control and the F = 1 repumper"),
                          (0.05, style.DASHED, "backward, −z, σ⁺, a fraction R, shifted by f$_A$: the probe and the F = 2 repumper")):
         ax2.plot([0.1, 0.7], [y, y], color=style.INK, lw=0.9, ls=ls)
@@ -1449,7 +1494,7 @@ def concept_figure(root):
     for y0 in (1.3, -2.1):                                                   # the fiber wall around the hollow core
         ax.add_patch(Rectangle((0.3, y0), 9.4, 0.8, color=style.LIGHT, lw=0))
     for z in np.arange(0.6, 9.5, 0.55):                                      # the sites of the lattice, not to scale
-        ax.add_patch(Ellipse((z, 0.0), 0.32, 1.6, color=style.COLOR["closed form"], alpha=0.35, lw=0))
+        ax.add_patch(Ellipse((z, 0.0), 0.32, 1.6, color=style.COLOR["lattice light"], alpha=0.35, lw=0))
     ax.plot([4.45], [0.0], marker="o", ms=5, color=style.INK, zorder=5)
     ax.add_patch(style.Arrow((0.6, 0.65), (9.4, 0.65), color=style.COLOR["control"], lw=1.2))
     ax.add_patch(style.Arrow((9.4, -0.65), (0.6, -0.65), color=style.COLOR["probe"], lw=1.2, linestyle=style.DASHED))
