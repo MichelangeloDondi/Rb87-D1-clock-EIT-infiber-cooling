@@ -4,9 +4,10 @@
 
 The first figure, the red sidebands of the lattice site against the narrow resonance, is specific to this chapter; the map, the optimum and
 the dynamics are those of every chapter after chapter 1 (core.figures.manifold_figures), and the tables and numbers they share come from
-core.pages.chapter_content. The page is split (core.pages, split=True): README.md holds the result, the table of the two optima and every
-figure with a short caption, and the pages of details/ hold the rest (PAGES); core.pages.form_content adds the navigation, the result, the
-bar of the details pages and their contents. The pages are rewritten from page_content(), which checks.py compares with the pages.
+core.pages.chapter_content. The content is written topic by topic, each part as the page details/X.md of its topic (PAGES), and
+core.pages.fold places every part in README.md, as one of its sections with its figures and text, and the appendix and the validation beside
+it. core.pages.form_content adds the navigation, the result and the contents of each page. The pages are rewritten from page_content(),
+which checks.py compares with the pages.
 
 Where a figure shows the content of a table better, the figure takes its place (FIGURES, core.pages.table_figure_blocks and
 core.figures.table_figures): the sixth figure shows the optimum against the initial temperature, and the two figures of the validation the
@@ -129,7 +130,7 @@ def page_content():
     content = {page: ({name: blocks[name] for name in names}, readme) for page, names in PAGES.items()}
     content["details/VALIDATION.md"] = (vblocks, vvalues)
     content["details/APPENDIX.md"] = ({}, appendix)
-    content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER)       # navigation, result, details bar, contents
+    content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER)       # navigation, result, contents
     return pages.restrict(HERE, content)
 
 

@@ -10,13 +10,13 @@ and a generated number inside the text as <!--v:NAME-->1.04 × 10⁻⁴<!--/v-->
 marked part from the given tables and values; check() returns the parts that differ, and every marker that names nothing. The chapter's
 plots.py calls sync(), and its checks.py calls check() with the same content.
 
-A chapter may split its page (split=True, which chapter 7 asks for): its README.md then holds the result, a table of the settings and every
-figure with a short caption, and the pages of its folder details/ hold the tables, the full captions and the text. A generated section with a
-figure (fano_block, interference_block, field_block) is then two blocks: NAME, the figure and its short caption, for README.md, and NAME_text,
-the figure, its full caption and its text, for a page of details/, whose images and links lie one folder further up. Without split, every
-function returns what it always did. A chapter may also ask for figures in place of tables, in the same two blocks: the light shifts and
-the scattering of the clock states (processes_block), the optimum of each initial temperature (starts_block), the initial internal
-states (start_states_block) and the validation (convergence_blocks), and the field section without its table of the noise averages
+A chapter writes its content topic by topic (split=True), each part as the page details/X.md of its topic, and fold() places every part
+where it stands: the text of the topics in README.md, one section each with its figures, and the appendix and the validation beside
+README.md, with their links rewritten (relink). A generated section with a figure (fano_block, interference_block, field_block) is two
+blocks: NAME, the figure and a short caption, and NAME_text, the figure, its full caption and its text, which README.md shows. Without
+split, every function returns a single block. A chapter may also ask for figures in place of tables, in the same two blocks: the light
+shifts and the scattering of the clock states (processes_block), the optimum of each initial temperature (starts_block), the initial
+internal states (start_states_block) and the validation (convergence_blocks), and the field section without its table of the noise averages
 (field_block, table=False); core.figures draws each of them.
 """
 import json
@@ -440,7 +440,7 @@ def annotation_caption(directory, pages, image, clauses, blocks=None, name="anno
         k = text.find("\n", j + 2) if j >= 0 else -1
         k = len(text) if j >= 0 and k < 0 else k
         return k - 1 if j >= 0 and text[k - 1] == "*" else -1
-    for page in pages:
+    for page in dict.fromkeys(located(directory, p) for p in pages):
         path = os.path.join(directory, page)
         with open(path, encoding="utf-8") as f:
             text = f.read()
@@ -903,16 +903,24 @@ def _figure_blocks(name, alt, image, short, caption):
     return {name: "![%s](images/%s.png)\n\n%s" % (alt, image, short), name + "_text": "![%s](../images/%s.png)\n\n%s" % (alt, image, caption)}
 
 
-def processes_block(rows, chapter, number, image, axis=False):
+def processes_block(rows, chapter, number, image, axis=False, far=None):
     """the light shifts and the scattering of the clock states by each tone (clock_processes) as Fig. chapter.number, drawn by
-    core.figures.processes_figure; with axis, for a chapter of the cloud, whose rows are those of an atom on the fiber axis"""
+    core.figures.processes_figure; with axis, for a chapter of the cloud, whose rows are those of an atom on the fiber axis. far, the rows of
+    clock_processes with far, gives the caption the share of the couplings to the other ground hyperfine level in the light shifts"""
     total = [sum(r[k] for r in rows) for k in (1, 2)]
+    far_text = ""
+    if far is not None:
+        part = [sum(r[k] for r in far) for k in (1, 2)]
+        by = [_listed(["the %s" % r[0] for r in far if abs(r[k]) > 1e-9]) for k in (1, 2)]
+        far_text = (" Every tone also drives the clock state of the other ground hyperfine level, 6 to 9 GHz from resonance: these "
+                    "couplings shift |1,−1⟩ by %s kHz, through %s, and |2,+1⟩ by %s kHz, through %s."
+                    % (signed(part[0], 2), by[0], signed(part[1], 2), by[1]))
     title = "Light shifts and scattering of the clock states by each tone."
     short = ("*__Fig. %d.%d. %s__ Together the tones shift |1,−1⟩ by %s kHz and |2,+1⟩ by %s kHz.*"
              % (chapter, number, title, signed(total[0], 1), signed(total[1], 1)))
     caption = ("*__Fig. %d.%d. %s__ At the optimum%s, through the couplings that the master equation eliminates. (a) The light shift of |1,−1⟩ "
                "(filled) and of |2,+1⟩ (hatched) by each tone and by the four together, and (b) the rate at which each tone excites them, on "
-               "a logarithmic scale.%s*" % (chapter, number, title, ", for an atom on the fiber axis" if axis else "", " A 0 marks a tone whose couplings to a clock state all lie in its coherent "
+               "a logarithmic scale.%s%s*" % (chapter, number, title, ", for an atom on the fiber axis" if axis else "", far_text, " A 0 marks a tone whose couplings to a clock state all lie in its coherent "
                                              "block, which the master equation keeps." if any(not r[k] for r in rows for k in (1, 2, 3, 4)) else ""))
     return _figure_blocks("processes", "Light shifts and scattering of the clock states", image, short, caption)
 
@@ -1016,7 +1024,8 @@ def table_figure_blocks(problem, results, chapter, spec):
     o = O.load(results, "optimum.json")
     blocks, vblocks, vvalues = {}, {}, {}
     if "processes" in spec:
-        blocks.update(processes_block(clock_processes(problem, o), chapter, *spec["processes"], axis=spec.get("cloud", False)))
+        blocks.update(processes_block(clock_processes(problem, o), chapter, *spec["processes"], axis=spec.get("cloud", False),
+                                      far=clock_processes(problem, o, far=True)))
     optima, validations = optima_and_validations(results)
     if "starts" in spec and len(optima) > 1:
         blocks.update(starts_block(optima, chapter, *spec["starts"], transfer=os.path.exists(os.path.join(results, "transfer.json"))))
@@ -1221,15 +1230,21 @@ def chapter_content(problem, results, previous, chapter, split=False):
     return blocks, readme, vblocks, vvalues
 
 
-def clock_processes(problem, o):
+FAR_MHZ = 3000.0    # a tone drives the other ground hyperfine level 6 to 9 GHz from resonance, and its own within 3 GHz
+
+
+def clock_processes(problem, o, far=False):
     """the light shift of each clock state by each tone, and the rate at which the tone excites it, through the couplings that the master
     equation eliminates, at the optimum o: one row (tone, shift of |1,-1>/2pi (kHz), shift of |2,+1>/2pi (kHz), rate out of |1,-1> (1/s),
-    rate out of |2,+1> (1/s)) per tone, in the order of the tones, with 0 where the tone has no such coupling"""
+    rate out of |2,+1> (1/s)) per tone, in the order of the tones, with 0 where the tone has no such coupling. With far, only the couplings of
+    the tones to the clock state of the other ground hyperfine level, more than FAR_MHZ from resonance, enter the shifts"""
     from . import d1
     tones, probe, control = problem.settings(np.array(o["refinement"]["x"])).tones(problem.model)
     rates = d1.clock_rates(problem.model, tones, probe, control)
     shift = {g: {} for g in (d1.G1, d1.G2)}
     for j, g, e, Om, D in problem.model.couplings(tones):
+        if far and abs(D) < d1.TWO_PI * FAR_MHZ:
+            continue
         if g in shift and not (e in problem.model.block["excited"] and ((j == probe and g == d1.G1) or (j == control and g == d1.G2))):
             shift[g][tones[j].name] = shift[g].get(tones[j].name, 0.0) + Om ** 2 * D / (d1.GAMMA ** 2 + 2 * Om ** 2 + 4 * D ** 2)
     return [(t.name, shift[d1.G1].get(t.name, 0.0) / d1.TWO_PI * 1e3, shift[d1.G2].get(t.name, 0.0) / d1.TWO_PI * 1e3,
@@ -1667,6 +1682,243 @@ def _offset(eps_kHz):
     return "%.0f kHz %s" % (abs(eps_kHz), "above" if eps_kHz > 0 else "below")
 
 
+# the optimum at high field (chapters 6 and 7) ---------------------------------------------------------------------------------------
+# the sublevels into which |2',0> decays out of the clock pair, with the tone that empties each and the excited hyperfine level it reaches
+LEAKS = (("probe", (1, 1), 2), ("probe", (1, 0), 2), ("control", (2, -1), 2), ("control", (2, 0), 2))
+HIGH_MEANING = "the transitions out of the sublevels that leak from the clock pair, which the field brings near the tones"
+LEAKS_ANCHOR = "../00_theory/README.md#018-leaks-out-of-the-clock-pair-and-repumpers"
+HIGH_FIELD_ANCHOR = "../00_theory/README.md#023-the-optimum-at-high-field"
+
+
+def high_annotations():
+    """the red marks of the level scheme at the optimum at high field (core.level_scheme, rule 21): the transitions out of the leak sublevels"""
+    from . import level_scheme as LS
+    return (LS.Annotation("the tones empty the leak sublevels", arrows=LEAKS),)
+
+
+def second_detuning(model):
+    """the two-photon detuning (MHz) of the probe and the control on the second Lambda system relative to the clock one, at the field of
+    the model"""
+    Eg = lambda g: model.S.Eg[model.S.g[g]]
+    return (Eg((2, 2)) - Eg((1, 0))) - (Eg((2, 1)) - Eg((1, -1)))
+
+
+def leak_detunings(problem, s):
+    """the detunings (MHz) of the transitions of LEAKS, and of the clock transitions, from the tones at the settings s, as the transition
+    table of the scheme gives them (transitions_block)"""
+    import matplotlib.pyplot as plt
+    from . import figures, level_scheme as LS
+    _, dr = figures.scheme_drawing(problem, s, None, table_apart=True)
+    rows = LS.transition_rows(dr)
+    plt.close("all")
+    ket = lambda F, m, e="": "|%d%s,%s⟩" % (F, e, ("%+d" % m).replace("+0", "0").replace("-", "−"))
+    out = {}
+    for tone, (F, m), Fe in LEAKS + (("probe", (1, -1), 2), ("control", (2, 1), 2)):
+        me = m + (1 if tone == "probe" else -1)
+        name = "%s→%s" % (ket(F, m), ket(Fe, me, "′"))
+        out[(tone, F, m)] = next(r[5] for r in rows if r[0].name == tone and r[2] == name)
+    return out
+
+
+def two_optima(problem, results):
+    """the optimum near zero field (optimum.json) and the optimum at high field (optimum_highfield.json, core.manifold.run_highfield_curves),
+    each with the populations of the ground sublevels against time (ground_t, rows in the order of core.structure.STATES)"""
+    from . import optimize as O, manifold as MF, structure
+    low, high = O.load(results, "optimum.json"), O.load(results, "optimum_highfield.json")
+    low = dict(low, times_us=high["times_us"], n_t=high["near_zero"]["n_t"])
+    for o, internal in ((low, high["near_zero"]["internal_t"]), (high, high["internal_t"])):
+        problem.settings(np.array(o["refinement"]["x"]))
+        o["ground_t"] = [[MF.ground_populations(problem.model, groups)[g] for g in structure.STATES] for groups in internal]
+    return low, high
+
+
+def _crossing(x, y, level, side):
+    """the change of x from its value at the minimum of y at which y first reaches level on the given side (+1 or -1), interpolated linearly,
+    or None when y stays below it"""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    k = int(np.argmin(y))
+    idx = range(k, len(x)) if side > 0 else range(k, -1, -1)
+    prev = k
+    for i in idx:
+        if y[i] >= level:
+            return float(np.interp(level, [y[prev], y[i]], [x[prev], x[i]]) - x[k]) if y[i] != y[prev] else float(x[i] - x[k])
+        prev = i
+    return None
+
+
+def _range_text(lo, hi, unit, digits=1):
+    """a tolerance on both sides in words: −a/+b unit, or ±a unit when the two agree at the precision, or beyond the scanned range"""
+    if lo is None or hi is None:
+        return None
+    a, b = "%.*f" % (digits, abs(lo)), "%.*f" % (digits, abs(hi))
+    return "±%s %s" % (a, unit) if a == b else "−%s/+%s %s" % (a, b, unit)
+
+
+def highfield_block(problem, results, chapter, numbers, names, start_label):
+    """the section on the optimum at high field: why the field has two optima, for a reader new to the subject, the table of the two optima
+    (Table chapter.numbers["table"]), the level scheme at high field with the populations after 10 ms and its table of transitions (Table
+    chapter.numbers["transitions"]), the comparison of the two optima (core.figures.two_optima_figure), the Fano profile and the light shifts
+    and scattering of the clock states at high field, each figure as Fig. chapter.numbers[key] in images/names[key]. start_label names
+    where the search at high field began. The figures and their text are one block, highfield"""
+    from . import optimize as O, constants as K, spectrum as SP
+    low, high = two_optima(problem, results)
+    sweep = O.load(results, "field_sweep.json")
+    s_low, s_high = low["settings"], high["settings"]
+    x_high = np.array(high["refinement"]["x"])
+    settings = problem.settings(x_high)
+    D = leak_detunings(problem, settings)
+    leaks = [D[("probe", 1, 1)], D[("probe", 1, 0)], D[("control", 2, -1)], D[("control", 2, 0)]]
+    Bs = list(sweep["fields_G"])
+    one = Bs.index(1.0)
+    n1 = {k: sweep["curves"][k][one] for k in ("low", "high")}
+    from .figures import leak_populations
+    out1 = {k: float(leak_populations([sweep["ground"][k][one]])["outside"][0]) for k in ("low", "high")}
+    lp = {k: leak_populations(o["ground_t"]) for k, o in (("low", low), ("high", high))}
+    t_ms = np.array(high["times_us"]) * 1e-3
+    fig = lambda key: "Fig. %d.%d" % (chapter, numbers[key])
+    pct = lambda x: "%s percent" % ("%.0f" % (100 * x) if x >= 0.095 else "%.1f" % (100 * x) if x >= 0.0095 else "%.2f" % (100 * x))
+    muB = K.MU_B_MHZ_PER_G * abs(s_high["B_G"])
+    second = abs(second_detuning(problem.model))
+    gF = lambda F, e=False: (0.5 if F == 2 else -0.5) if not e else (1 / 6 if F == 2 else -1 / 6)
+    # the tolerances of the two optima: a common change of the powers and of delta_eff that raises <n> after 10 ms by 10 percent
+    tol = {}
+    for k, o in (("low", low), ("high", high)):
+        for scan in ("scan_power", "scan_delta"):
+            x = [q["value"] for q in o[scan]]
+            y = [q["n_10ms"] / o["n_10ms"] for q in o[scan]]
+            tol[(k, scan)] = _range_text(_crossing(x, y, 1.1, -1), _crossing(x, y, 1.1, +1), "percent" if scan == "scan_power" else "kHz")
+    paths = numbers.get("fano_section", "#fano-profile-and-the-two-λ-systems")
+    p1 = ("Every photon that the clock pair scatters leaves the atom in |2′,0⟩, which decays out of the clock pair two times in three, into "
+          "|1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. 0.18](%s)). An atom in one of these sublevels is not cooled, and the photons that return it to the "
+          "clock pair heat it. The magnetic field decides how fast it returns, and ⟨n⟩ after 10 ms has two minima against the field (%sa). "
+          "Near %s the second Λ system, whose ground sublevel is |1,0⟩, cools the atoms that land there where they are ([Fano profile and the "
+          "two Λ systems](%s)). Near %s the Zeeman shifts bring the probe and the control close to the transitions out of the leak sublevels, "
+          "and the cooling light itself returns the atoms to the clock pair. Between the two, at 1 G, neither happens: with the settings of the "
+          "optimum near zero field and of the optimum at high field, ⟨n⟩ after 10 ms is %s and %s times its value at the optimum, and %s and %s "
+          "of the atoms are outside the clock pair after 10 ms (%sa, b)."
+          % (LEAKS_ANCHOR, fig("cooling"), field_text(s_low["B_G"]), paths, field_text(s_high["B_G"]), factor(n1["low"] / low["n_10ms"]),
+             factor(n1["high"] / high["n_10ms"]), pct(out1["low"]), pct(out1["high"]), fig("cooling")))
+    p2 = ("The search %s converges at B = %s, with ⟨n⟩ after 10 ms = %s, %s times that of the optimum near zero field, and %s of the atoms "
+          "in the axial ground level (Table %d.%d). Apart from the field, its settings differ little from those of the optimum near zero field: "
+          "the control is detuned by Δ/2π = %.1f MHz, against %.1f MHz, and the Zeeman energy μ_B B/h = %.1f MHz is close to it, the condition "
+          "μ_B B = ħΔ that [Sect. 0.23](%s) derives."
+          % (start_label, field_text(s_high["B_G"]), nval(high["n_10ms"]), factor(high["n_10ms"] / low["n_10ms"]), ground(high["P0_10ms"]),
+             chapter, numbers["table"], s_high["Delta_MHz"], s_low["Delta_MHz"], muB, HIGH_FIELD_ANCHOR))
+    rows = [("field B", field_text(s_low["B_G"]), field_text(s_high["B_G"])),
+            ("⟨n⟩ after 10 ms", nval(low["n_10ms"]), nval(high["n_10ms"])),
+            ("⟨n⟩ in the stationary state", nval(low["n_ss"]), nval(high["n_ss"])),
+            ("atoms in the axial ground level after 10 ms", ground(low["P0_10ms"]), ground(high["P0_10ms"])),
+            ("atoms outside the clock pair after 10 ms", pct(lp["low"]["outside"][-1]), pct(lp["high"]["outside"][-1])),
+            ("detuning of the control Δ/2π", "%.1f MHz" % s_low["Delta_MHz"], "%.1f MHz" % s_high["Delta_MHz"]),
+            ("probe ratio Ω_p/Ω_c", ratio3(s_low["ratio"]), ratio3(s_high["ratio"])),
+            ("control and probe: Ω_c/2π, Ω_p/2π", "%.2f MHz, %.3f MHz" % (s_low["Omega_c_MHz"], s_low["Omega_p_MHz"]),
+             "%.2f MHz, %.3f MHz" % (s_high["Omega_c_MHz"], s_high["Omega_p_MHz"])),
+            ("two-photon detuning of the tones δ/2π", "%s kHz" % signed(s_low["delta_kHz"], 1), "%s kHz" % signed(s_high["delta_kHz"], 1)),
+            ("EOM: frequency f_EOM, index β", "%.0f MHz, %.3f" % (s_low["eom_MHz"], s_low["beta"]), "%.0f MHz, %.3f" % (s_high["eom_MHz"], s_high["beta"])),
+            ("frequency shift f_A of the AOM, its drive frequency \\|f_A\\|/2", "%s MHz, %.0f MHz" % (signed(s_low["aom_MHz"], 0), abs(s_low["aom_MHz"]) / 2),
+             "%s MHz, %.0f MHz" % (signed(s_high["aom_MHz"], 0), abs(s_high["aom_MHz"]) / 2)),
+            ("back-reflection R", "%.2f" % s_low["R"], "%.2f" % s_high["R"]),
+            ("forward power at the atoms", "%.3f µW" % s_low["P_forward_uW"], "%.3f µW" % s_high["P_forward_uW"]),
+            ("common change of the powers that raises ⟨n⟩ after 10 ms by 10 percent", tol[("low", "scan_power")] or "beyond ±8 percent",
+             tol[("high", "scan_power")] or "beyond ±8 percent"),
+            ("change of δ_eff that raises ⟨n⟩ after 10 ms by 10 percent", tol[("low", "scan_delta")] or "beyond ±12 kHz",
+             tol[("high", "scan_delta")] or "beyond ±12 kHz")]
+    table = "\n".join(["| | near zero field | at high field |", "|---|---|---|"] + ["| %s | %s | %s |" % r for r in rows])
+    table += ("\n\n*Table %d.%d. The optimum near zero field and the optimum at high field, for the initial temperature of %s (radial/axial), "
+              "with every atom initially in |F = 1, m_F = −1⟩.*" % (chapter, numbers["table"], temperature("default")))
+    scheme = ("![The level scheme at the optimum at high field](images/%s.png)\n\n*__%s. The level scheme at the optimum at high field.__ At "
+              "B = %s, drawn as Fig. %d.1, with the population of each sublevel after 10 ms. Red marks the transitions out of the sublevels "
+              "into which the atoms leak, which the Zeeman shifts bring within %.0f to %.0f MHz of the tones, against %.1f MHz for the "
+              "transitions of the clock pair.*"
+              % (names["scheme"], fig("scheme"), field_text(s_high["B_G"]), chapter, min(abs(x) for x in leaks), max(abs(x) for x in leaks),
+                 D[("probe", 1, -1)]))
+    transitions = transitions_block(problem, settings, chapter, high.get("internal_10ms"), figure=numbers["scheme"],
+                                    annotations=high_annotations())
+    transitions += ("\n\n*Table %d.%d. The transitions of %s at the optimum at high field, as Table %d.2 gives them near zero field.*"
+                    % (chapter, numbers["transitions"], fig("scheme"), chapter))
+    p3 = ("Near zero field the Zeeman shifts are tens of kilohertz, and every transition of the probe and the control lies at nearly the same "
+          "detuning Δ. At %s they are %.0f MHz per unit of m in the ground state, μ_B B/2h, and %.0f MHz in F′ = 2, μ_B B/6h (%s), and they "
+          "separate the transitions by tens of megahertz. The probe then lies %s MHz from |1,+1⟩ → |2′,+2⟩ and %s MHz from |1,0⟩ → |2′,+1⟩, and "
+          "the control %s MHz from |2,−1⟩ → |2′,−2⟩ and %s MHz from |2,0⟩ → |2′,−1⟩, while both stay %.1f MHz from the transitions of the "
+          "clock pair. Closer to resonance, the tones scatter the atoms out of the leak sublevels several times faster than near zero field, "
+          "while the dark state of the clock pair keeps the detuning that sets its narrow resonance. The second Λ system, %.0f MHz from its "
+          "two-photon resonance, no longer cools."
+          % (field_text(s_high["B_G"]), muB / 2, muB / 6, fig("scheme"), signed(leaks[0], 1), signed(leaks[1], 1), signed(leaks[2], 1),
+             signed(leaks[3], 1), D[("probe", 1, -1)], second))
+    # how fast the atoms that leak come back: the largest population of each leak sublevel and when, at each optimum
+    peak = {k: {leak: (float(np.nanmax(lp[k][leak])), float(t_ms[int(np.nanargmax(lp[k][leak]))])) for leak in ("1,0", "1,+1", "2,-1")}
+            for k in ("low", "high")}
+    cooling = ("![The two optima of the field](images/%s.png)\n\n*__%s. The two optima of the field.__ (a) ⟨n⟩ after 10 ms against the "
+               "axial field, with every other setting of the optimum near zero field (solid) or of the optimum at high field (dashed) held, "
+               "referred to the transitions shifted at each field, and the two optima (stars). (b) The population outside the clock pair after "
+               "10 ms, the same way. (c) ⟨n⟩ against time at each optimum, and its stationary value (dotted). (d) The populations of |1,0⟩, "
+               "|1,+1⟩ and |2,−1⟩, into which |2′,0⟩ decays out of the clock pair, against time at each optimum. (e, f) ⟨n⟩ after 10 ms, "
+               "relative to its value at each optimum, against a common change of the powers of the control and the probe, and against the "
+               "two-photon detuning δ_eff between the light-shifted clock states, every other setting held. The gray line marks a rise by 10 "
+               "percent.*" % (names["cooling"], fig("cooling")))
+    at1 = {k: float(np.exp(np.interp(np.log(1000.0), np.log(o["times_us"]), np.log(o["n_t"])))) for k, o in (("low", low), ("high", high))}
+    p4 = ("The populations of %sd show the two mechanisms. Near zero field |1,0⟩ fills to %s of the atoms at %s ms and keeps %s after 10 ms, "
+          "where the second Λ system cools them. At high field it holds at most %s, at %s ms, and %s after 10 ms, and |1,+1⟩ and |2,−1⟩ stay "
+          "below %s and %s: the tones return the atoms that leak to the clock pair instead of cooling them where they land. After 1 ms ⟨n⟩ is %s at high field and %s near zero field "
+          "(%sc). A common change of the powers by %s, or of δ_eff by %s, raises ⟨n⟩ after 10 ms by 10 percent at high field, against %s and "
+          "%s near zero field (%se, f)."
+          % (fig("cooling"), pct(peak["low"]["1,0"][0]), "%.2g" % peak["low"]["1,0"][1], pct(lp["low"]["1,0"][-1]),
+             pct(peak["high"]["1,0"][0]), "%.2g" % peak["high"]["1,0"][1], pct(lp["high"]["1,0"][-1]),
+             pct(peak["high"]["1,+1"][0]), pct(peak["high"]["2,-1"][0]), nval(at1["high"]), nval(at1["low"]), fig("cooling"),
+             tol[("high", "scan_power")] or "more than 8 percent", tol[("high", "scan_delta")] or "more than 12 kHz",
+             tol[("low", "scan_power")] or "more than 8 percent", tol[("low", "scan_delta")] or "more than 12 kHz", fig("cooling")))
+    # the field at high field: its tolerance with the tones held (results/highfield.json), its noise (results/field.json) and its sign
+    p_field = []
+    hf_path = os.path.join(results, "highfield.json")
+    if os.path.exists(hf_path):
+        hf = O.load(results, "highfield.json")
+        ax = hf["axial"]
+        x, y = [q["dB_G"] for q in ax], [q["n_10ms"] / hf["n_10ms"] for q in ax]
+        span = _range_text(_crossing(x, y, 1.1, -1), _crossing(x, y, 1.1, +1), "G", 2)
+        ref, far = hf["transverse"][0]["n_10ms"], hf["transverse"][-1]
+        near = ""
+        if os.path.exists(os.path.join(results, "field.json")):
+            fine = O.load(results, "field.json")["fixed"]["finest"]
+            xs, ys = [1e3 * q["B_G"] for q in fine], [q["n_10ms"] / low["n_10ms"] for q in fine]
+            near_span = _range_text(_crossing(xs, ys, 1.1, -1), _crossing(xs, ys, 1.1, +1), "mG", 0)
+            near = (", whereas near zero field it rises by 10 percent when the field moves by %s ([Magnetic field](#magnetic-field))"
+                    % near_span) if near_span else ""
+        p_field.append("With the tones held at their frequencies, the axial field at high field may move by %s before ⟨n⟩ after 10 ms rises "
+                       "by 10 percent%s. A field of %g G across the axis %s ⟨n⟩ after 10 ms at high field by %s percent."
+                       % (span or "more than 1 G", near, far["B_t_G"], "raises" if far["n_10ms"] > ref else "lowers",
+                          percent_text(abs(100 * (far["n_10ms"] / ref - 1)))))
+        p_field.append("The sign of the field matters here as well. Reversed, at B = %s, with every other setting referred to the shifted "
+                       "transitions, the Zeeman shifts move the tones away from the leak transitions, and ⟨n⟩ after 10 ms is %s."
+                       % (field_text(hf["reversed"]["B_G"]), nval(hf["reversed"]["n_10ms"])))
+    fd_path = os.path.join(results, "field.json")
+    if os.path.exists(fd_path):
+        other = O.load(results, "field.json")["noise"].get("other")
+        if other is not None and abs(other["B_G"] - s_high["B_G"]) < 1e-9:
+            rows = other["averages"]
+            kinds = [k for k in ("axial", "isotropic") if all(k in r for r in rows)]
+            worst = max(abs(r[k] / rows[0][k] - 1) for r in rows for k in kinds)
+            p_field.append("Averaged over a quasi-static field noise of up to %g mG rms, %s, ⟨n⟩ after 10 ms at high field changes by less "
+                           "than %s percent ([Magnetic field](#magnetic-field))."
+                           % (rows[-1]["sigma_mG"], "along the axis or in every direction" if len(kinds) == 2 else "along the axis",
+                              up(100 * worst, 1)))
+    f_high = SP.of(problem, settings)
+    fano = fano_block(f_high, chapter, numbers["fano"], names["fano"], None, split=True)["fano_text"]
+    fano = fano.replace("](../images/", "](images/").replace("The Fano profile of the dark state at the optimum, built",
+                                                              "The Fano profile of the dark state at the optimum at high field, built")
+    fano = fano.replace("![Fano profile of the dark state at the optimum]", "![Fano profile of the dark state at the optimum at high field]")
+    fano = fano.replace("](../../", "](../")
+    proc = processes_block(clock_processes(problem, high), chapter, numbers["shifts"], names["shifts"],
+                           far=clock_processes(problem, high, far=True))["processes_text"]
+    proc = proc.replace("](../images/", "](images/").replace("__ At the optimum,", "__ At the optimum at high field,")
+    m_high = f_high.metrics()
+    p5 = ("At high field the dark state of the clock pair keeps its Fano profile, with its narrow peak %s (%s). The second "
+          "Λ system, %.0f MHz from its two-photon resonance, has no narrow peak near the motional sidebands of the clock pair, and the "
+          "figure leaves it out. %s gives the light shifts and the scattering of the clock states by each tone there."
+          % (_from_red(m_high["peak_kHz"] - m_high["sideband_kHz"]), fig("fano"), second, fig("shifts")))
+    problem.settings(np.array(low["refinement"]["x"]))
+    return {"highfield": "\n\n".join([p1, p2, table, scheme, transitions, p3, cooling, p4] + p_field + [p5, fano, proc])}
+
+
 def sites_block(sites, opt, chapter, number, image, previous_n=None, split=False):
     """the generated section on the cloud of chapter 8: the figure of core.figures.sites_figure, its caption and the numbers it shows;
     previous_n is <n> of the cloud after 10 ms at the optimum of the previous chapter (results/previous.json); with split, the two blocks
@@ -1937,7 +2189,7 @@ def trajectories_summary(o, qs, prev, chapter):
 
 
 def trajectories_result(o, tr, prev, qs, chapter):
-    """the key result of chapter 10 in the alert of a split page (form_content with own_result), in the form of result_block with the standard
+    """the key result of chapter 10 in the paragraph below its introduction (form_content with own_result), as result_block gives it, with the standard
     errors of the trajectories: <n> after 10 ms from the default initial temperature, the mean over the atoms still trapped, the population of
     the axial ground level, and, at the optimum of the previous chapter, the trajectories with the radial recoil (results/previous.json)
     against the quasi-static description of that chapter. Where the search of the trajectories keeps the optimum of the previous chapter, the
@@ -1946,14 +2198,16 @@ def trajectories_result(o, tr, prev, qs, chapter):
     same = bool(np.allclose(o["refinement"]["x"], qs["refinement"]["x"]))
     head = ("At the optimum of chapter %d and from the initial temperature of %s" % (chapter - 1, temperature("default")) if same else
             "At the optimum for the initial temperature of %s" % temperature("default"))
-    text = ("> [!NOTE]\n> %s, the mean axial occupation ⟨n⟩ of %d quantum trajectories falls from %.3f to %s in 10 ms, and %s of the "
+    text = ("%s, the mean axial occupation ⟨n⟩ of %d quantum trajectories falls from %.3f to %s in 10 ms, and %s of the "
             "atoms end in the axial ground level." % (head, tr["trajectories"], o["nbar_start"], pm(o["n_10ms"], o["n_10ms_sem"]),
                                                      ground(o["P0_10ms"])))
     if same:
-        return text + (" At the same settings, a separate run of %d trajectories gives %s, and the quasi-static description of chapter %d gives %s."
-                       % (prev["trajectories"], pm(here["n_10ms"], here["sem_10ms"]), chapter - 1, nval(qs["n_10ms"])))
-    return text + (" At the optimum of chapter %d, %d trajectories give %s, against %s in the quasi-static description of that chapter."
-                   % (chapter - 1, prev["trajectories"], pm(here["n_10ms"], here["sem_10ms"]), nval(qs["n_10ms"])))
+        return text + (" A separate run of %d trajectories at the same settings gives %s, whereas the quasi-static description of chapter %d, "
+                       "which this chapter replaces, gives %s (Table %d.1)."
+                       % (prev["trajectories"], pm(here["n_10ms"], here["sem_10ms"]), chapter - 1, nval(qs["n_10ms"]), chapter))
+    return text + (" At the optimum of chapter %d, %d trajectories give %s, whereas the quasi-static description of that chapter, which this "
+                   "chapter replaces, gives %s (Table %d.1)." % (chapter - 1, prev["trajectories"], pm(here["n_10ms"], here["sem_10ms"]),
+                                                               nval(qs["n_10ms"]), chapter))
 
 
 def cloud_par_table(chapter):
@@ -2133,14 +2387,15 @@ DETAILS_LAST = ("APPENDIX.md", "VALIDATION.md")     # and these two close it
 CHAPTER_LIST = "README.md#the-refinements-chapter-by-chapter"    # the list of the chapters in the README of the repository
 
 
-def transitions_block(problem, s, chapter, internal=None, unshifted=False):
+def transitions_block(problem, s, chapter, internal=None, unshifted=False, figure=1, annotations=None):
     """the table of the transitions of the level scheme at the settings s, from the same drawing as the figure (core.figures.scheme_drawing):
     every transition that a tone drives, the drawn ones under the letter of their arrow and the excited hyperfine level it reaches, with the
     dipole factor, the Rabi frequency, the detuning from the shifted transition and the saturation parameter, then the notes of the scheme.
-    With unshifted, for a chapter without field and trap light (chapters 3 and 4), the notes say so in place of Stark and Zeeman shifts of zero"""
+    With unshifted, for a chapter without field and trap light (chapters 3 and 4), the notes say so in place of Stark and Zeeman shifts of zero.
+    figure is the number of the figure of the scheme in the chapter, and annotations those it draws"""
     import matplotlib.pyplot as plt
     from . import constants as k, figures, level_scheme as LS
-    _, dr = figures.scheme_drawing(problem, s, internal, table_apart=True)
+    _, dr = figures.scheme_drawing(problem, s, internal, table_apart=True, annotations=annotations)
     rows = LS.transition_rows(dr)
     plt.close("all")
     num = lambda x: signed(x, 1)
@@ -2156,16 +2411,16 @@ def transitions_block(problem, s, chapter, internal=None, unshifted=False):
         lines += [row(t, label, tr, dip, rabi, D, sat) for t, label, tr, dip, rabi, D, _, _, sat in beyond] + ["", "</details>"]
     stark = sorted({round(r[6], 1) for r in rows})
     zeeman = [min(r[7] for r in rows), max(r[7] for r in rows)]
-    notes = ["The arrow names the letter of Fig. %d.1 and the excited hyperfine level F′ that it reaches. A dash (—) marks the %d transitions "
-             "beyond the drawn range. D is the detuning of the tone from the transition in the field and the trap light, which shift it by %s MHz "
+    notes = ["The arrow names the letter of Fig. %d.%d and the excited hyperfine level F′ that it reaches.%s D is the detuning of the tone from the transition in the field and the trap light, which shift it by %s MHz "
              "(Stark) and by %s to %s MHz (Zeeman). The dipole factor is the line strength |⟨e|er_q|g⟩|² between the eigenstates for the "
              "polarization of the tone, in units of |⟨J = 1/2‖er‖J′ = 1/2⟩|², and s = 2Ω²/(Γ² + 4D²) is the saturation parameter."
-             % (chapter, len(beyond), " and ".join(num(x) for x in stark), num(zeeman[0]), num(zeeman[1])),
+             % (chapter, figure, " A dash (—) marks the %d transitions beyond the drawn range." % len(beyond) if beyond else "",
+                " and ".join(num(x) for x in stark), num(zeeman[0]), num(zeeman[1])),
              "The tones: %s." % _listed(["%s (%s)" % tuple(LS.tone_entry(dr, t).split(": ", 1)) for t in dr.tones])] + LS.pair_notes(dr)
-    notes.append("The visual cuts of Fig. %d.1 remove the D1 frequency, %s (%s in vacuum), and the ground hyperfine splitting, %s, the "
+    notes.append("The visual cuts of Fig. %d.%d remove the D1 frequency, %s (%s in vacuum), and the ground hyperfine splitting, %s, the "
                  "literature values with their uncertainties in the last digits [D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 "
                  "(2025), Tables 4 and 5, from G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991) and S. Bize et al., Europhys. Lett. "
-                 "**45**, 558 (1999)]." % (chapter, k.D1_F_TEXT, k.D1_WAVELENGTH_TEXT, k.GROUND_HFS_TEXT))
+                 "**45**, 558 (1999)]." % (chapter, figure, k.D1_F_TEXT, k.D1_WAVELENGTH_TEXT, k.GROUND_HFS_TEXT))
     if unshifted:
         assert max(abs(x) for x in stark + zeeman) < 0.05, "the transitions are shifted by the field or the trap light"
         notes[0] = notes[0].replace("D is the detuning of the tone from the transition in the field and the trap light, which shift it by %s "
@@ -2213,15 +2468,15 @@ def details_label(directory, page):
 
 
 def nav_block(directory, page="README.md"):
-    """the navigation line at the top of a page of a split chapter: the previous and the next chapter, the list of all chapters, the index of
-    the repository and, on a details page, the chapter page"""
+    """the navigation line at the top of a page of a chapter: the previous and the next chapter, the list of all chapters, the index of
+    the repository and, on its appendix and validation, the chapter page"""
     root = os.path.dirname(os.path.abspath(directory))
     chapters = _chapter_folders(root)
     k = chapters.index(os.path.basename(os.path.abspath(directory)))
     up = "../" * (page.count("/") + 1)
     title = lambda ch: _title(os.path.join(root, ch, "README.md"))
     parts = ["[← %s](%s%s/README.md)" % (title(chapters[k - 1]), up, chapters[k - 1])] if k > 0 else []
-    if "/" in page:
+    if page != "README.md":
         parts.append("[%s](%sREADME.md)" % (title(chapters[k]), "../" * page.count("/")))
     parts += ["[All chapters](%s%s)" % (up, CHAPTER_LIST), "[Index](%s%s)" % (up, INDEX)]
     if k + 1 < len(chapters):
@@ -2234,22 +2489,34 @@ def bar_block(directory):
     return "**Details:** " + " · ".join("[%s](%s)" % (details_label(directory, p), p) for p in details_pages(directory))
 
 
-def result_block(results, previous, chapter):
-    """the key result of a split chapter, in one alert under its title: <n> after 10 ms at the optimum from the default initial temperature,
-    the population of the axial ground level, and the optimum of the previous chapter in this chapter's model and in its own"""
+def result_block(results, previous, chapter, table=True):
+    """the key result of a chapter, in one plain paragraph below its introduction: <n> after 10 ms at the optimum from the default initial
+    temperature and the population of the axial ground level; from chapter 2 on, what the refinement of the chapter does by itself, at the
+    settings of the previous optimum, and what re-optimizing the settings then gives. With table, it points to Table N.1, which compares
+    the two optima"""
     from . import optimize as O
     o = O.load(results, "optimum.json")
-    text = ("> [!NOTE]\n> At the optimum for the initial temperature of %s, the mean axial occupation ⟨n⟩ falls from %.3f to %s in 10 ms, "
-            "and %s of the atoms end in the axial ground level." % (temperature("default"), o["nbar_start"], nval(o["n_10ms"]),
-                                                                     ground(o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0])))
+    text = ("With the settings optimized for the initial temperature of %s (radial/axial), the mean axial occupation ⟨n⟩ falls from %.3f to "
+            "%s in 10 ms, and %s of the atoms end in the axial ground level." % (temperature("default"), o["nbar_start"], nval(o["n_10ms"]),
+                                                                             ground(o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0])))
     if previous is None or not os.path.exists(os.path.join(previous, "optimum.json")):           # chapter 1 has no previous optimum
         return text
     prev = O.load(previous, "optimum.json")
     path = os.path.join(results, "previous.json")
     held = os.path.exists(path) and "held_tones" in O.load(results, "previous.json")
-    return text + (" %s of the optimum of chapter %d, this model gives %s, against %s in the model of chapter %d."
-                   % ("With the tones and the field" if held else "At the settings", chapter - 1, nval(previous_value(results, o)),
-                      nval(prev["n_10ms"]), chapter - 1))
+    before, alone = prev["n_10ms"], previous_value(results, o)
+    ratio = alone / before
+    by = ("by %s percent" % percent_text(abs(100 * (ratio - 1))) if 0.5 < ratio < 2 else
+          "by a factor of %s" % factor(ratio if ratio > 1 else 1 / ratio))
+    return text + (" The refinement of this chapter alone, at the %s of the optimum of chapter %d, %s ⟨n⟩ after 10 ms %s, from %s "
+                   "to %s, and re-optimizing the settings brings it to %s%s."
+                   % ("laser frequencies and the field" if held else "settings", chapter - 1, "raises" if ratio > 1 else "lowers",
+                      by, nval(before), nval(alone), nval(o["n_10ms"]), " (Table %d.1)" % chapter if table else ""))
+
+
+def percent_text(x):
+    """a change in percent in words: two significant figures, at least the units"""
+    return "%.0f" % x if x >= 9.5 else "%.1f" % x
 
 
 _HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
@@ -2369,25 +2636,98 @@ def index_content(root):
                 headings="\n".join(entries)), {}
 
 
+LINK_TARGET = re.compile(r"(\]\()([^)\s]+)(\))")       # the target of a markdown link or image
+_SPLIT_PAGE = re.compile(r"^(.*/\d\d_[^/]+)/%s/([^/]+\.md)$" % DETAILS)
+
+
+def located(directory, page):
+    """where a page named in the split layout of a chapter (details/X.md) stands in a chapter folder without details/: its appendix and its
+    validation in the chapter folder itself, every other page in README.md, which holds their text with the figures"""
+    if not page.startswith(DETAILS + "/") or os.path.exists(os.path.join(directory, page)):
+        return page
+    name = os.path.basename(page)
+    return name if name in DETAILS_LAST else "README.md"
+
+
+def moved_page(path):
+    """the absolute path at which a page of the split layout of any chapter now stands (located), or path itself"""
+    m = _SPLIT_PAGE.match(path)
+    if not m or os.path.exists(path):
+        return path
+    return os.path.join(m.group(1), m.group(2) if m.group(2) in DETAILS_LAST else "README.md")
+
+
+def relink(text, source, dest, anchors=None):
+    """text written for the page at the absolute path source, with its relative links and images rewritten for the page dest, and every
+    link into a details/ folder of the split layout taken to where that page now stands (moved_page). A link to the page dest itself becomes
+    a link to its anchor; a link without an anchor to a page whose text README.md now holds takes the anchor of that text's section from
+    anchors (old absolute path -> anchor), and is refused without one"""
+    def sub(m):
+        target = m.group(2)
+        if "://" in target or target.startswith(("#", "mailto:")):
+            return m.group(0)
+        path, _, anchor = target.partition("#")
+        old = os.path.normpath(os.path.join(os.path.dirname(source), path)) if path else source
+        new = moved_page(old)
+        if new != old and not anchor and new.endswith("README.md") and os.path.basename(old) != "README.md":
+            if not anchors or old not in anchors:
+                raise ValueError("a link to %s, whose text README.md now holds, needs an anchor" % old)
+            anchor = anchors[old]
+        if new == dest:
+            return m.group(1) + ("#" + anchor if anchor else os.path.basename(dest)) + m.group(3)
+        return m.group(1) + os.path.relpath(new, os.path.dirname(dest)) + ("#" + anchor if anchor else "") + m.group(3)
+    return LINK_TARGET.sub(sub, text)
+
+
+def fold(directory, content):
+    """the content of a chapter whose text stands in README.md, its appendix and its validation (no folder details/), from a content written
+    for the split layout (core.pages, split=True): every page of details/ goes to where it now stands (located), its generated parts with
+    their links rewritten (relink); on README.md, a part that a page of details/ gives in full (NAME beside NAME_text) is left out, and so is
+    the bar of the details pages. Two pages that give one value differently are refused"""
+    if is_split(directory):
+        return content
+    out, origin = {}, {}
+    full = {name for blocks, _ in content.values() for name in blocks}
+    # README.md first: a chapter that shares one dict of values among its pages writes a value with links for the page of details/ that
+    # shows it, whose rewritten value then replaces that of README.md
+    for page in sorted(content, key=lambda p: p != "README.md"):
+        blocks, values = content[page]
+        dest = located(directory, page)
+        src, dst = os.path.join(directory, page), os.path.join(directory, dest)
+        if page == "README.md":
+            blocks = {k: v for k, v in blocks.items() if k + "_text" not in full and k != "bar"}
+        moved = lambda s: relink(s, src, dst) if src != dst else s
+        b, v = out.setdefault(dest, ({}, {}))
+        for kind, have, given in (("block", b, blocks), ("value", v, values)):
+            for k, s in given.items():
+                s = moved(s)
+                if k in have and have[k] != s and origin[(dest, kind, k)] != "README.md":
+                    raise ValueError("the %s %s differs between the pages folded into %s" % (kind, k, dest))
+                have[k] = s
+                origin[(dest, kind, k)] = page
+    return out
+
+
 def form_content(directory, content, problem, results, previous, chapter, own_result=False, unshifted=False):
-    """the blocks of the page form added to the content of a split chapter (content as for sync_all): on README.md the navigation, the
-    result and the bar of the details pages; on every details page the navigation and its contents; on details/MODEL.md the table of the
-    transitions of the level scheme. With own_result, the result alert that the content of README.md already holds is kept (chapter 10,
-    trajectories_result, whose means carry their standard errors). With unshifted, the notes of the table of the transitions say that the
-    chapter takes the transitions without field and trap light (transitions_block)"""
+    """the blocks of the page form added to the content of a chapter (content as for sync_all, written for the split layout and folded into
+    the pages that stand, fold): on README.md the navigation, the contents and the result; on its appendix and validation the navigation
+    and their contents; on the page of the level scheme the table of its transitions. With own_result, the result that the content of
+    README.md already holds is kept (chapter 10, trajectories_result, whose means carry their standard errors). With unshifted, the notes of
+    the table of the transitions say that the chapter takes the transitions without field and trap light (transitions_block)"""
     from . import optimize as O
-    out = dict(content)
+    out = fold(directory, dict(content))
     optimum = results is not None and os.path.exists(os.path.join(results, "optimum.json"))   # chapter 0 has none
+    scheme = located(directory, os.path.join(DETAILS, "MODEL.md"))
     for p in chapter_pages(directory):
         blocks, values = out.get(p, ({}, {}))
         blocks = dict(blocks, nav=nav_block(directory, p))
-        if p == "README.md":
+        if p == "README.md" and is_split(directory):
             blocks["bar"] = bar_block(directory)
-            if optimum and not (own_result and "result" in blocks):
-                blocks["result"] = result_block(results, previous, chapter)
         else:
             blocks["contents"] = contents_block(os.path.join(directory, p))
-        if p == os.path.join(DETAILS, "MODEL.md") and optimum and hasattr(getattr(problem, "model", None), "coherent"):   # chapter 3 on
+        if p == "README.md" and optimum and not (own_result and "result" in blocks):
+            blocks["result"] = result_block(results, previous, chapter, table="summary" in blocks)
+        if p == scheme and optimum and hasattr(getattr(problem, "model", None), "coherent"):   # chapter 3 on
             o = O.load(results, "optimum.json")
             blocks["transitions"] = transitions_block(problem, problem.settings(np.array(o["refinement"]["x"])), chapter, o.get("internal_10ms"),
                                                       unshifted=unshifted)

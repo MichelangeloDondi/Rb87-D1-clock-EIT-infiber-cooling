@@ -3,11 +3,11 @@
     python plots.py
 
 The five figures are those of every chapter on the D1 manifold (core.figures.manifold_figures), the scheme without its table and with the
-annotations of what this chapter adds (ANNOTATIONS), and the tables and numbers they share come from core.pages.manifold_content. The page
-is split (core.pages, split=True): README.md holds the result, the table of the two optima and every figure with a short caption, and the
-pages of details/ hold the rest (PAGES), the table of the transitions of the level scheme among them; core.pages.form_content adds the
-navigation, the result, the bar of the details pages and their contents. The pages are rewritten from page_content(), which checks.py
-compares with the pages.
+annotations of what this chapter adds (ANNOTATIONS), and the tables and numbers they share come from core.pages.manifold_content. The
+content is written topic by topic, each part as the page details/X.md of its topic (PAGES), and core.pages.fold places every part in
+README.md, as one of its sections with its figures and text, the table of the transitions of the level scheme among them, and the appendix
+and the validation beside it. core.pages.form_content adds the navigation, the result and the contents of each page. The pages are rewritten
+from page_content(), which checks.py compares with the pages.
 
 Where a figure shows the content of a table better, the figure takes its place (FIGURES, core.pages.table_figure_blocks and
 core.figures.table_figures): the sixth figure shows the light shifts and the scattering of the clock states by each tone, the seventh the
@@ -84,7 +84,7 @@ def page_content():
     content = {page: ({name: blocks[name] for name in names}, readme) for page, names in PAGES.items()}
     content["details/VALIDATION.md"] = (vblocks, vvalues)
     content["details/APPENDIX.md"] = ({"atomic_data": pages.atomic_data_block()}, excited_shift(o))   # the atomic data, Sect. F
-    content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER, unshifted=True)   # navigation, result, details bar, contents; no field, no trap light
+    content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER, unshifted=True)   # navigation, result, contents; no field, no trap light
     return pages.restrict(HERE, content)
 
 

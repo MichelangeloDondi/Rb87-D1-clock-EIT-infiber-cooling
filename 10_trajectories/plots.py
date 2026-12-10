@@ -4,11 +4,11 @@ the orbits of chapter 9:
     python plots.py
 
 The six figures are drawn by core.figures.trajectory_figures, the scheme then again without its table, and the tables and numbers they share
-come from core.pages.trajectories_content. The page is split (core.pages, split=True): README.md holds the result, with the standard errors
-of the trajectories, the table of the two optima and every figure with a short caption, and the pages of details/ hold the rest (PAGES), the
-table of the transitions of the level scheme among them; core.pages.form_content adds the navigation, the bar of the details pages and their
-contents, and keeps the result of trajectories_content (own_result). The pages are rewritten from page_content(), which checks.py compares
-with the pages.
+come from core.pages.trajectories_content. The content is written topic by topic, each part as the page details/X.md of its topic (PAGES),
+and core.pages.fold places every part in README.md, as one of its sections with its figures and text, and the appendix and the validation
+beside it, the table of the transitions of the level scheme among them; core.pages.form_content adds the navigation, the bar of the details
+pages and their contents, and keeps the result of trajectories_content (own_result). The pages are rewritten from page_content(), which
+checks.py compares with the pages.
 
 Where a figure shows the content of a table better, the figure takes its place (FIGURES): the two figures of the validation show the atoms
 at rest against the master equation and the changes of the numerical parameters. The tables that stay hold numbers that no figure gives:
@@ -72,12 +72,12 @@ def page_content():
     vblocks.update(figure_blocks)
     vvalues.update(lost)
     PROBLEM.settings(np.array(o["refinement"]["x"]))
-    text = {"trajectories_text": blocks["trajectories_text"]}          # on its page in details/ only: README.md stands at its 700 words
+    text = {"trajectories_text": blocks["trajectories_text"]}          # the full text of the section, beside its short form
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig6_trajectories", CLAUSES, blocks=text)
     blocks.update(text)
     content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}
     content["details/VALIDATION.md"] = (vblocks, vvalues)
-    content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER, own_result=True)   # navigation, details bar, contents
+    content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER, own_result=True)   # navigation, contents
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     return pages.restrict(HERE, content)
 

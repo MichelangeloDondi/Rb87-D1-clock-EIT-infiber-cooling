@@ -344,18 +344,24 @@ def _sweep_point(args):
         s = problem.settings(x)
         L = problem.build(s, problem.N)
         rho = L.evolve(problem.initial(L, start), [TIME_US], gamma=0.1 * TIME_US, m=LB.KRYLOV_DIM)[0]
-        groups = internal_populations(L, rho)
-        ground, model = dict.fromkeys(structure.STATES, 0.0), problem.model
-        for k, blk in enumerate(model.coherent):                       # each coherent block: its two ground sublevels, then its excited ones
-            for r, g in enumerate(blk["ground"]):
-                ground[g] += float(groups[k][r])
-        for g, b, r in model.layout():
-            if b >= len(model.coherent):
-                ground[g] += float(groups[b][r])
-        excited = 1.0 - sum(ground.values())
-        return occupation(L, rho), [ground[g] for g in structure.STATES], excited
+        ground = ground_populations(problem.model, internal_populations(L, rho))
+        return occupation(L, rho), [ground[g] for g in structure.STATES], 1.0 - sum(ground.values())
     except (LB.SolverError, ValueError, FloatingPointError):
         return None, None, None
+
+
+def ground_populations(model, groups):
+    """the population of each ground sublevel, (F, m) -> population, from the internal populations of the blocks of a model on the axis
+    (internal_populations): each coherent block holds its two ground sublevels first, then its excited ones, and every other ground sublevel
+    is a block of its own (core.d1.Model.layout)"""
+    ground = dict.fromkeys(structure.STATES, 0.0)
+    for k, blk in enumerate(model.coherent):
+        for r, g in enumerate(blk["ground"]):
+            ground[g] += float(groups[k][r])
+    for g, b, r in model.layout():
+        if b >= len(model.coherent):
+            ground[g] += float(groups[b][r])
+    return ground
 
 
 def run_field_sweep(problem, directory, workers=WORKERS):
@@ -430,7 +436,7 @@ def run_highfield_tolerance(problem, directory, workers=WORKERS):
     against a field across the axis (the coherent model of a tilted field, HIGH_FIELD_LEVELS axial levels, against its value at 1 uG), and
     with the field reversed and every other coordinate held, referred to the shifted transitions. Written to highfield.json"""
     o = O.load(directory, "optimum.json")
-    q = min((r for r in o["refinement"].get("other_searches", []) if abs(r["x"][6]) > 10.0), key=lambda r: r["n_10ms"])
+    q = highfield_search(o)
     x = np.array(q["x"], float)
     B = float(x[6])
     jobs = ([("held", problem, x, B, bt) for bt in HIGH_FIELD_TRANSVERSE_G] + [("held", problem, x, B + d, 0.0) for d in HIGH_FIELD_AXIAL_G]
@@ -443,6 +449,61 @@ def run_highfield_tolerance(problem, directory, workers=WORKERS):
                axial=[dict(dB_G=d, n_10ms=float(v)) for d, v in zip(HIGH_FIELD_AXIAL_G, vals[k:k + len(HIGH_FIELD_AXIAL_G)])],
                reversed=dict(B_G=-B, n_10ms=float(vals[-1])))
     O.save(directory, "highfield.json", out)
+
+
+def highfield_search(o):
+    """the best search recorded beside an optimum (its optimum.json, o) with a field above 10 G, the optimum at high field, or None"""
+    found = [r for r in o["refinement"].get("other_searches", []) if abs(r["x"][6]) > 10.0]
+    return min(found, key=lambda r: r["n_10ms"]) if found else None
+
+
+def _curve_point(args):
+    """<n>(t), the axial populations and the internal populations at the times of the curve (core.optimize.CURVE_TIMES_US)"""
+    problem, x, start = args
+    return evolution(problem, problem.settings(np.array(x, float)), O.CURVE_TIMES_US, start)
+
+
+def _stationary_point(args):
+    problem, x, start = args
+    return stationary(problem, problem.settings(np.array(x, float)), start=start)
+
+
+def run_highfield_curves(problem, directory, start="default", workers=WORKERS):
+    """the record of run_optimum at the optimum at high field (highfield_search), so that the chapter shows it as fully as the optimum near
+    zero field: <n> after 10 ms and in the stationary state, <n>(t), the axial and internal populations, and the scans of the powers and of
+    delta_eff. Both records also get the internal populations at every time of the curve (internal_t), which show how fast the atoms that
+    leave the clock pair come back at each optimum. Written to optimum_highfield.json, with the curve of the optimum near zero field under
+    near_zero"""
+    o = O.load(directory, "optimum.json")
+    q = highfield_search(o)
+    x = np.array(q["x"], float)
+    s = problem.settings(x)
+    power = np.linspace(-8.0, 8.0, 21)
+    detuning = np.linspace(-12.0, 12.0, 21)
+    t0 = time.time()
+    jobs = [(problem, problem.with_power(x, v), start) for v in power] + [(problem, problem.with_delta(x, v), start) for v in detuning]
+    with Pool(workers) as pool:
+        curves = pool.map_async(_curve_point, [(problem, list(x), start), (problem, o["refinement"]["x"], start)], chunksize=1)
+        still = pool.map_async(_stationary_point, [(problem, list(x), start)], chunksize=1)
+        scans = pool.map(_scan_point, jobs, chunksize=1)
+        (n_t, pops_t, internal_t), (n_t0, _, internal_t0) = curves.get()
+        (nss, loss_rate), = still.get()
+    n10, lost = after(problem, s, start=start)
+    later = [t for t in O.DYNAMICS_TIMES_US if t > 0]
+    _, pops, internal = evolution(problem, s, later, start)
+    pops = [[float(v) for v in initial_populations(problem, s, start)]] * (len(O.DYNAMICS_TIMES_US) - len(later)) + pops
+    rec = start_record(problem, start)
+    O.save(directory, "optimum_highfield.json", dict(
+        start=rec, model=problem.describe_model(), settings=problem.describe(s), coordinates=problem.names,
+        refinement=dict(x=list(map(float, x)), n_10ms=float(q["n_10ms"]), converged=q["converged"], iterations=q["iterations"],
+                        start=q["start"], source="optimum.json, other_searches"),
+        n_10ms=n10, lost_10ms=lost, n_ss=nss, loss_rate_per_s=loss_rate, P0_10ms=pops[-1][0],
+        omega_z_kHz=T.OMEGA_Z / T.TWO_PI * 1e3, eta=T.ETA, N=problem.N, nbar_start=rec["nbar"], Gamma_MHz=T.GAMMA / T.TWO_PI,
+        times_us=O.CURVE_TIMES_US.tolist(), n_t=n_t, internal_t=internal_t, dynamics_times_us=O.DYNAMICS_TIMES_US, populations=pops,
+        internal_10ms=internal[-1],
+        scan_power=[dict(value=float(v), **r) for v, r in zip(power, scans[:21])],
+        scan_delta=[dict(value=float(s.delta_eff_kHz + v), **r) for v, r in zip(detuning, scans[21:])],
+        near_zero=dict(x=o["refinement"]["x"], n_t=n_t0, internal_t=internal_t0), seconds=time.time() - t0))
 
 
 def run_continue(problem, directory, start="default", workers=WORKERS, expand=8.0):

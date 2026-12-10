@@ -127,4 +127,21 @@ strength = [np.sum(np.abs(Sp.L[q]) ** 2, axis=0) for q in (-1, 1)]
 report("a field perpendicular to the beams: every ground sublevel couples with one third of the strength",
        max(np.max(np.abs(x - 1 / 3)) for x in strength) < 1e-12)
 report("the rotation of the polarization is orthogonal", np.allclose(d1.wigner_d1(0.4) @ d1.wigner_d1(0.4).T, np.eye(3)))
+# every tone drives both ground hyperfine levels: the sigma- control near |2,+1> -> |2',0> also drives the five sigma- transitions out of
+# F = 1, about 6.8 GHz below resonance, and the sigma+ probe near |1,-1> -> |2',0> the seven sigma+ transitions out of F = 2, about 6.8 GHz
+# above it. The model keeps all of them, with the light shift and the scattering of an eliminated coupling (Model.couplings, Model.build)
+tones = [d1.Tone("control", S.frequency((2, 1), (2, 0), 45.0), -1, 1, 15.0), d1.Tone("probe", S.frequency((1, -1), (2, 0), 45.0), 1, -1, 1.8)]
+far = [(tones[j].name, g, e, D / d1.TWO_PI) for j, g, e, Om, D in model.couplings(tones) if abs(D) > d1.TWO_PI * 3000.0]
+count = {name: sum(1 for n, g, e, D in far if n == name) for name in ("control", "probe")}
+ranges = {name: (min(D for n, g, e, D in far if n == name), max(D for n, g, e, D in far if n == name)) for name in count}
+report("every tone drives the other ground hyperfine level about 6.8 GHz from resonance, and the model keeps these couplings: the control "
+       "on the five sigma- transitions out of F = 1, the probe on the seven sigma+ transitions out of F = 2",
+       count == {"control": 5, "probe": 7} and {g[0] for n, g, e, D in far if n == "control"} == {1}
+       and {g[0] for n, g, e, D in far if n == "probe"} == {2} and -7.7e3 < ranges["control"][0] and ranges["control"][1] < -5.9e3
+       and 5.9e3 < ranges["probe"][0] and ranges["probe"][1] < 7.7e3,
+       "%s, detunings %s MHz" % (count, {k: tuple(round(x) for x in v) for k, v in ranges.items()}))
+L_far = model.build(tones, 1, 0, N=1, eta=0.0)
+report("the model built with these tones holds a block for every ground sublevel, so that the couplings out of the other hyperfine level "
+       "act on the atoms there", len(L_far.n) == 1 + 6, "%d blocks" % len(L_far.n))
+
 finish()
