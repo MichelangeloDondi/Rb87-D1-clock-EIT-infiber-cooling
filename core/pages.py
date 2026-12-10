@@ -527,93 +527,58 @@ PARTS = (
     ("Part I. EIT cooling of one atom on the fiber axis",
      "From the closed forms of a three-level atom to the sixteen D1 sublevels, driven by the tones of one laser, in the field and the "
      "lattice light.",
-     (("00_theory", "EIT sideband cooling derived step by step: the two-level atom, the dark and dressed states and the Fano profile, "
-                    "the motional sidebands and the cooling limit, the D1 sublevels of ⁸⁷Rb, the two optima of the magnetic field and the "
-                    "paths through both excited hyperfine levels, each closed form checked against an exact computation."),
-      ("01_three_level", "A master equation for the three-level atom and its harmonic axial motion tests the closed forms and finds the "
-                         "detuning, the Rabi frequencies and the two-photon detuning that minimize ⟨n⟩ after 10 ms."),
-      ("02_lattice_motion", "The bound states of the lattice site replace the harmonic oscillator. The red-sideband frequency falls by about "
-                            "one lattice recoil per quantum, so that the narrow resonance can match only part of the levels."),
-      ("03_d1_manifold", "All sixteen D1 sublevels, with the control, the probe and two repumping tones set independently. The atoms "
-                         "leak out of the clock pair, and the repumpers bring them back."),
-      ("04_eom_aom", "One laser makes every tone: a fiber electro-optic modulator adds a sideband, and a double-passed acousto-optic "
-                     "modulator shifts the back-reflected light. The modulation, the shift and the back-reflection become the settings."),
-      ("05_stark_zeeman", "The Zeeman shifts at the 3.23 G clock field and the Stark shifts of the lattice light, diagonalized together "
-                          "with the hyperfine structure, move every transition that the tones drive."))),
+     ("00_theory", "01_three_level", "02_lattice_motion", "03_d1_manifold", "04_eom_aom", "05_stark_zeeman")),
     ("Part II. Dark states and the magnetic field",
-     "From chapter 5, the magnetic field becomes a setting and the D1 structure is kept coherent.",
-     (("06_second_dark_state", "A second Λ system, \\|1,0⟩ and \\|2,+2⟩ through \\|2′,+1⟩, cools as well once the field is free. The "
-                               "optimum leaves the clock field for a field near 50 mG, and a second configuration appears at 30 G."),
-      ("07_f1_interference", "The paths through \\|1′,0⟩ and \\|1′,+1⟩ interfere with those through F′ = 2, so that neither Λ system "
-                             "keeps an exact dark state. The chapter measures the cost and the sensitivity to the field and its noise."))),
+     "From chapter 5, the magnetic field becomes a setting, and the second Λ system and the paths through F′ = 1 are kept coherent.",
+     ("06_second_dark_state", "07_f1_interference")),
     ("Part III. A thermal cloud in the core",
-     "From Part II, the atoms spread across the core, where the lattice is shallower and the cooling light weaker, from the default "
-     "initial temperature.",
-     (("08_cloud", "The atoms frozen at thermal positions across the core, with the settings optimized for the whole cloud."),
-      ("09_radial_motion", "The atoms move on classical radial orbits and cool at every instant as an atom at rest at their present "
-                           "radius would."),
-      ("10_trajectories", "Each atom followed as a quantum trajectory along its orbit, every spontaneous photon a quantum jump with its "
-                          "axial and transverse recoil. The trajectories test chapter 9 and add the radial heating."))),
+     "From Part II, the atoms spread across the core, where the lattice is shallower and the cooling light weaker.",
+     ("08_cloud", "09_radial_motion", "10_trajectories")),
     ("Part IV. The model completed",
      "From chapter 10, the reference design: the physics that every later number depends on.",
-     (("Anti-trapped excited state", "The excited sublevels move in their own potential, which the 1064 nm light makes repulsive, in "
-                                     "place of the potential of the ground state."),
-      ("Interference of the decay channels", "The decays of \\|2′⟩ and \\|1′⟩ into the same ground sublevel interfere, where every "
-                                             "chapter so far adds them as independent channels."),
-      ("Optical pumping with the cooling", "The atoms start spread over the ground sublevels and are pumped into \\|1,−1⟩ while they "
-                                           "cool, by tones optimized together with the cooling."),
-      ("The other sidebands of the modulator", "The lower first order and the second orders of the electro-optic modulator, which the "
-                                               "model omits, as coherent tones."),
-      ("Photon scattering from the lattice", "The heating and the dephasing of the clock pair by the 1064 nm photons that the atoms "
-                                             "scatter."))),
-    ("Part V. Shaping the guided light",
+     (("Anti-trapped excited state", "anti_trapped_excited_state"),
+      ("Interference of the decay channels", "decay_interference"),
+      ("Optical pumping with the cooling", "optical_pumping"),
+      ("The other sidebands of the modulator", "modulator_sidebands"),
+      ("Photon scattering from the lattice", "lattice_scattering"))),
+    ("Part V. Engineering the light and the trap",
      "In the cloud ⟨n⟩ after 10 ms is {cloud_factor} times that of one atom on the axis, because the light varies across the core. "
-     "Each variant of the apparatus starts from Part IV.",
-     (("The measured guided mode", "The intensity profile measured in the photographs of the guided 1064 nm light, and its size at "
-                                   "795 nm, in place of the assumed mode of 19 µm radius."),
-      ("Flat profile of one cooling beam", "The forward or the backward 795 nm beam flat across the core, so that the light shift of "
-                                           "the narrow resonance varies less across the cloud."),
-      ("Flat profiles of both cooling beams", "Both 795 nm beams flat across the core."),
-      ("Flat lattice", "The 1064 nm lattice flat as well, a box potential across the core, at 500 mW per beam."),
-      ("Two tones on the acousto-optic modulator", "Two radio-frequency tones of slightly different frequency and free relative "
-                                                    "amplitude, which address the atoms at different radii."),
-      ("Fiber with a 10 µm mode", "A fiber whose fundamental 1064 nm mode has a 10 µm radius, at 500 mW per lattice beam."),
-      ("Lattice of 1 W per beam", "A deeper trap, a higher axial frequency and a smaller Lamb–Dicke parameter."),
-      ("Lattice in the LP02 mode", "A lattice in the second radial mode of the fiber, for a tighter radial confinement."),
-      ("Shorter lattice wavelength", "A lattice between 820 and 900 nm, where multi-watt sources exist: a larger polarizability, at "
-                                     "the cost of more scattering and larger differential light shifts."))),
-    ("Part VI. Other cooling schemes in the same apparatus",
-     "Each scheme starts from Part IV and is optimized with its own settings, independently of Part V.",
-     (("Transverse stretched Λ system", "A field across the fiber, the control π on \\|2,+2⟩ → \\|2′,+2⟩ and the probe from \\|1,+1⟩, "
-                                        "with tones from acousto-optic modulators only, without back-reflection."),
-      ("Stretched states and swapped roles", "EIT cooling on the stretched states along the fiber, on D1 and D2, and the clock scheme "
-                                             "with the roles of the control and the probe swapped."),
-      ("Elliptical polarization", "One ellipticity for the forward and one for the backward tones, as settings. Each tone then drives "
-                                  "σ⁺ and σ⁻ transitions, which opens further Λ systems."),
-      ("Probe and control separated by a fiber Bragg grating", "Without the back-reflection and the frequency shift, the Rabi "
-                                                               "frequencies and the detunings of the tones become free."),
-      ("Raman and degenerate Raman sideband cooling", "With one or two lasers and the Zeeman splitting tuned to the axial frequency, "
-                                                      "with their sensitivity to field noise."),
-      ("The D2 line, ⁸⁵Rb and Cs", "The same scheme on the D2 line and in the other alkali atoms of the same apparatus."))),
-    ("Part VII. Imperfections and tolerances",
-     "From the best configuration of Parts V and VI.",
-     (("Intensity noise", "The intensity noise of the cooling and lattice light, which moves the narrow resonance and heats the axial "
-                          "motion parametrically."),
-      ("Polarization errors", "Drifts of the polarization of the cooling light, and an elliptical lattice whose vector light shift acts "
-                              "as a fictitious magnetic field."),
-      ("Unequal lattice beams", "A running-wave component and a reduced lattice contrast."),
-      ("Field noise during the cooling", "Noise at the line frequency, which changes the field within one cooling, in a master equation "
-                                         "with a field that varies in time."),
-      ("All imperfections combined", "The expected performance of the apparatus and the tolerance on each of its settings."))),
-    ("Part VIII. Beyond axial cooling",
-     "The steps before and after the cooling, and its place among other methods.",
-     (("Radial cooling with LP11 and LP21", "The cooling of the radial motion with the higher-order modes of the fiber."),
-      ("Loading and transport", "The loading of the lattice from the molasses and the transport by the moving lattice into the core, "
-                                "which set the initial temperatures that every chapter assumes."),
-      ("Delta-kick cooling", "After the cooling, the atoms released along the fiber, and a brief harmonic potential that narrows their "
-                             "axial momentum spread, as atom interferometry in the fiber requires."),
-      ("Comparisons", "EIT cooling in free space, and the laser cooling achieved experimentally inside hollow-core fibers."))),
+     "Each variant changes one element of the apparatus against a stated base in Part IV: first the profile, the tones and the "
+     "polarization of the cooling light, then the trap.",
+     (("The measured guided mode", "measured_mode"),
+      ("Flat profile of one cooling beam", "flat_one_beam"),
+      ("Flat profiles of both cooling beams", "flat_both_beams"),
+      ("Flat lattice", "flat_lattice"),
+      ("Two tones on the acousto-optic modulator", "two_aom_tones"),
+      ("Elliptical polarization", "elliptical_polarization"),
+      ("Probe and control separated by a fiber Bragg grating", "bragg_grating"),
+      ("Fiber with a 10 µm mode", "fiber_10um"),
+      ("Lattice of 1 W per beam", "lattice_1w"),
+      ("Lattice in the LP02 mode", "lattice_lp02"),
+      ("Shorter lattice wavelength", "shorter_lattice_wavelength"))),
+    ("Part VI. Other cooling schemes, and the step after the cooling",
+     "Each scheme is optimized with its own settings in the same apparatus, from Part IV, and compared with the clock scheme. "
+     "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
+     (("Transverse stretched Λ system", "transverse_stretched"),
+      ("Stretched states and swapped roles", "stretched_swapped"),
+      ("Raman and degenerate Raman sideband cooling", "raman_sideband"),
+      ("The D2 line, ⁸⁵Rb and Cs", "d2_rb85_cs"),
+      ("Delta-kick cooling", "delta_kick"),
+      ("Comparison with free space and with other fiber experiments", "comparisons"))),
 )
+PLANNED_DIR = "planned"       # the page of each planned chapter: what it asks and how it will answer, before its computations
+
+
+def planned_pages(root=None):
+    """(number, title, path) of every planned chapter, numbered after the last chapter folder, in the order of PARTS"""
+    number = int(_chapter_folders(root)[-1][:2]) if root else 10
+    out = []
+    for _, _, chapters in PARTS:
+        for entry in chapters:
+            if isinstance(entry, tuple):
+                number += 1
+                out.append((number, entry[0], "%s/%02d_%s.md" % (PLANNED_DIR, number, entry[1])))
+    return out
 
 
 def excited(P0):
@@ -627,34 +592,34 @@ def ratio3(x):
 
 
 def chapters_block(root):
-    """the table of the chapters in the README of the repository, in parts: each chapter with what it adds, <n> after 10 ms at its own
-    optimum from the default initial temperature, the population outside the axial ground level there, 1 - P0, and its status. The
-    planned chapters are numbered after the last folder"""
+    """the chapters of the README of the repository, one table for each part: for the parts done, each chapter with <n> after 10 ms at its
+    own optimum from the default initial temperature, the population outside the axial ground level there, 1 - P0, and the initial
+    temperatures it has been optimized for; for the planned parts, the title of each chapter, linked to its page in planned/"""
     from . import optimize as O
-    rows = ["| chapter | what it adds | ⟨n⟩ after 10 ms | 1 − P₀ | status |", "|---|---|---|---|---|"]
-    folders = _chapter_folders(root)
-    number = int(folders[-1][:2])
+    planned = {title: (number, path) for number, title, path in planned_pages(root)}
     axis, cloud = (O.load(os.path.join(root, ch, "results"), "optimum.json")["n_10ms"] for ch in ("07_f1_interference", "10_trajectories"))
+    out = []
     for title, intro, chapters in PARTS:
-        rows.append("| | **%s.** %s | | | |" % (title, intro.replace("{cloud_factor}", factor(cloud / axis))))
-        for chapter, adds in chapters:
-            if chapter in folders:
+        out += ["### %s" % title, "", "*%s*" % intro.replace("{cloud_factor}", factor(cloud / axis)), ""]
+        if all(isinstance(c, tuple) for c in chapters):
+            out += ["| | chapter |", "|--:|:--|"]
+            out += ["| %d | [%s](%s) |" % (planned[t][0], t, planned[t][1]) for t, _ in chapters]
+        else:
+            out += ["| | chapter | ⟨n⟩ after 10 ms | 1 − P₀ | initial temperatures |", "|--:|:--|--:|--:|:--|"]
+            for chapter in chapters:
                 with open(os.path.join(root, chapter, "README.md"), encoding="utf-8") as f:
                     head = f.readline().lstrip("# ").strip().split(". ", 1)[1]
                 results = os.path.join(root, chapter, "results")
-                n10 = P0 = ""
-                status = "done"
+                n10 = P0 = temps = ""
                 if os.path.exists(os.path.join(results, "optimum.json")):
                     o = O.load(results, "optimum.json")
                     n10 = pm(o["n_10ms"], o["n_10ms_sem"]) if "n_10ms_sem" in o else nval(o["n_10ms"])
                     P0 = excited(o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0])
                     three = all(os.path.exists(os.path.join(results, O.filename("optimum", st))) for st in ("colder", "hotter"))
-                    status = "done, three initial temperatures" if three else "done, default initial temperature"
-                rows.append("| [%d](%s/README.md) | **%s.** %s | %s | %s | %s |" % (int(chapter[:2]), chapter, head, adds, n10, P0, status))
-            else:
-                number += 1
-                rows.append("| %d | **%s.** %s | | | planned |" % (number, chapter, adds))
-    return "\n".join(rows)
+                    temps = "three" if three else "default"
+                out.append("| %d | [%s](%s/README.md) | %s | %s | %s |" % (int(chapter[:2]), head, chapter, n10, P0, temps))
+        out.append("")
+    return "\n".join(out).rstrip()
 
 
 # the pages of the repository that hold the generated parts of the README content (headline_content), each holding those it marks
@@ -757,8 +722,10 @@ def headline_content(root):
         with open(widths[0], encoding="utf-8") as f:
             w = json.load(f)
         values.update(mode_photo="`%s`" % w["photograph"][:-4], mode_rms_g="%.1f" % w["rms_residual_percent_of_peak"]["gaussian"],
-                      mode_rms_f="%.1f" % w["rms_residual_percent_of_peak"]["frustum"], mode_hratio="%.2f" % w["hV_over_hS"],
-                      mode_top="%.0f" % w["frustum"]["inscribed_radius_top_um"], mode_base="%.0f" % w["frustum"]["inscribed_radius_base_um"])
+                      mode_rms_f="%.1f" % w["rms_residual_percent_of_peak"]["logistic_hexagon"], mode_hratio="%.2f" % w["hV_over_hS"],
+                      mode_r0="%.1f" % w["logistic_hexagon"]["r0_um"], mode_s="%.1f" % w["logistic_hexagon"]["s_um"],
+                      mode_r90="%.0f" % w["logistic_hexagon"]["inscribed_radius_90_um"],
+                      mode_r10="%.0f" % w["logistic_hexagon"]["inscribed_radius_10_um"])
     r10 = os.path.join(root, "10_trajectories", "results")
     if os.path.exists(os.path.join(r10, "optimum.json")):         # the cloud as trajectories against one atom on the axis
         values["cloud_factor"] = factor(O.load(r10, "optimum.json")["n_10ms"] / o7["n_10ms"])

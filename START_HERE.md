@@ -4,7 +4,7 @@ This page is for someone who takes over the project: what to read first, how to 
 
 ## Reading order
 
-1. **[`README.md`](README.md)**: the results on its first screen, then the table of the chapters, done and planned, and the apparatus. The pages of [`docs/`](docs/) hold the optimum through the chapters, the apparatus and the guided mode, the approximations, the known limitations, the measurements that would test the predictions, the applications and the reproduction.
+1. **[`README.md`](README.md)**: the results on its first screen, then the chapters in six parts, done and planned, and the apparatus. Each planned chapter has a page in [`planned/`](planned/README.md) with its question and its plan. The pages of [`docs/`](docs/) hold the optimum through the chapters, the apparatus and the guided mode, the approximations, the known limitations, the measurements that would test the predictions, the applications and the reproduction.
 2. **[Chapter 0](00_theory/README.md)**: EIT sideband cooling derived step by step, as a course on the subject: the two-level atom, the dark and dressed states and the Fano profile, the motional sidebands, the rates and the cooling limit, then the D1 sublevels of ⁸⁷Rb, the two optima of the magnetic field and the four interfering paths through both excited hyperfine levels.
 3. **[Chapter 1](01_three_level/README.md)**: the same physics solved numerically with the master equation. Every later chapter uses this pipeline.
 4. **Chapters [3](03_d1_manifold/README.md) and [4](04_eom_aom/README.md)**: the real atom (all sixteen D1 sublevels) and the real optics (one laser, an electro-optic and an acousto-optic modulator).
@@ -168,7 +168,7 @@ The shared code:
 | [`core/level_scheme.py`](core/level_scheme.py) | level-scheme drawing, which refuses a scheme that breaks one of its rules |
 | [`core/style.py`](core/style.py) | figure style, which refuses a figure that breaks one of its rules |
 | [`tools/fringe_filter.py`](tools/fringe_filter.py) | removal of periodic interference fringes from a camera image by a two-dimensional Fourier notch filter, applied to the image divided by its envelope at the points of the fringe lattice of the camera, with a self-test |
-| [`tools/fiber_figures.py`](tools/fiber_figures.py) | the figures of the fiber photographs: the fiber face and the guided light under the microscope, and the profiles of the guided light against a Gaussian mode and a hexagonal frustum, a flat top that falls linearly to zero on a larger hexagon |
+| [`tools/fiber_figures.py`](tools/fiber_figures.py) | the figures of the fiber photographs: the fiber face and the guided light under the microscope, and the profiles of the guided light against a Gaussian mode and a flat-topped hexagon with logistic edges, with a three-dimensional view of the profile and both fits |
 
 ## Extending the study
 

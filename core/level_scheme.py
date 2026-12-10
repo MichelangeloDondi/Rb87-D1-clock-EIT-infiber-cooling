@@ -46,9 +46,12 @@ drawing breaking a rule. Each rule has a test in selftest().
 16. A column at the right zooms on each hyperfine level, with its energies relative to the level without field and trap light (dotted):
     5P1/2 over ZOOM_SHARES[0] of the height, on one scale for its hyperfine levels, and each ground hyperfine level over ZOOM_SHARES[1].
     Each panel draws the light-free and the light-shifted sublevels and states the Stark shift and the Zeeman shift per unit of m; the
-    5P1/2 panels draw the virtual levels within ZOOM_WINDOW_MHZ with their tags, placed as in the scheme, coinciding ones in alternating
-    colors (rule 5), and name at their edge the tags of the virtual levels beyond it. The column starts where the scheme and its labels
-    end, and its energy scales stand on the right; only the lowest panel draws the axis of m, the others no frame below them.
+    5P1/2 panels draw the virtual levels within ZOOM_WINDOW_MHZ, coinciding ones in alternating colors (rule 5), and name at their edge
+    the tags of the virtual levels beyond it. Each tag of a virtual level stands just above the tip of its arrow, centered on it, and
+    within ZOOM_TAG_REACH_PT of it; the tags of coinciding virtual levels stand side by side in one row, as in the scheme, and a tag
+    without room under a higher virtual level of its sublevel, within ZOOM_JOIN_PT above its own, joins the row of that level, within
+    ZOOM_TAG_REACH_PT of its tip (_place_zoom_tags). The column starts where the scheme and its labels end, and its energy scales stand on
+    the right; only the lowest panel draws the axis of m, the others no frame below them.
 17. The panels of 5P1/2 draw the arrows of their virtual levels, and the panels of the ground levels the arrows that leave their
     sublevels, with the widths, colors, line styles and shading of the scheme: each a straight line through its tip, or from the center of
     its ground sublevel, at the angle it has on the page of the scheme, cut to the window of the panel. The arrow of a virtual level beyond
@@ -116,6 +119,11 @@ ZOOM_WINDOW_MHZ = 300.0            # the zoom of 5P1/2 draws the virtual levels 
 ZOOM_GAP_CM = 0.3                  # the space between the scheme with its labels and the zoom column, cm
 ZOOM_STARK_X = 0.70                # the arrow of the Stark shift in a panel of the zoom stands this far left of the lowest m, clear of the
                                    # outline of a sublevel there (rule 21)
+ZOOM_TAG_REACH_PT = 8.0            # rule 16: every tag of a panel of 5P1/2 stands within this distance of the tip of its arrow, points,
+                                   # or of the tip of the highest arrow of its row
+ZOOM_JOIN_PT = 2 * TAG_GAP_PT + 1.2 * TAG_PT   # rule 16: the tag of a virtual level joins the row of a higher one of its sublevel only
+                                   # within this distance, points, below which it has no room between the two
+ZOOM_TAG_STEP_PT = 0.5             # rule 16: the step in which a tag of the zoom is raised off what it would cover, points
 SCHEME_APART_CM = 18.0             # the height of the scheme when its table is a figure of its own (figure(separate_table=True)), cm
 POP_COLOR = style.MUTED            # the color of the populations next to the sublevels
 POP_REACH_PX = 45.0                # the populations stand within this distance of the center of their sublevel, pixels
@@ -2235,6 +2243,116 @@ def _in_row(boxes):
     return all(abs(b.y0 - boxes[0].y0) < 0.5 for b in boxes) and all(b1.x0 >= b0.x1 - 0.5 for b0, b1 in zip(boxes, boxes[1:]))
 
 
+def _zoom_tip(dr, panel, tag):
+    """the display point of the tip of the arrow of the virtual level tag in a panel of 5P1/2: its excited sublevel's m, the tone's
+    frequency"""
+    return panel["ax"].transData.transform((_virtual(dr)[tag][1], panel["bars"][tag].get_ydata()[0]))
+
+
+def _zoom_anchor(dr, panel, row):
+    """the display point above which a row of tags of a panel of 5P1/2 stands: the tip of the highest of its arrows, all at one m"""
+    return max((_zoom_tip(dr, panel, t) for t in row), key=lambda p_: p_[1])
+
+
+def _zoom_reach(dr, panel, tag, r, row=None):
+    """the distance in points from the tip of the arrow of the virtual level tag to its tag in a panel of 5P1/2, or, given the row of the
+    tag, from the tip of the highest arrow of the row (_zoom_anchor)"""
+    p_ = _zoom_tip(dr, panel, tag) if row is None else _zoom_anchor(dr, panel, row)
+    return float(_reach(panel["tags"][tag].get_window_extent(r), *p_)) / _px(panel["ax"])
+
+
+def _zoom_join(panel):
+    """the distance in pixels within which the tip of a higher arrow of its sublevel takes the tag of an arrow into its row: below
+    ZOOM_JOIN_PT the tag has no room between the two virtual levels"""
+    return ZOOM_JOIN_PT * _px(panel["ax"])
+
+
+def _check_zoom_reach(dr, panel, r):
+    """rule 16: every tag of a panel of 5P1/2 stands within ZOOM_TAG_REACH_PT of the tip of its arrow or, in the row of a higher virtual
+    level of its sublevel no more than ZOOM_JOIN_PT above its own, of the tip of the highest arrow of that row"""
+    for row in panel.get("rows") or [[t] for t in panel["tags"]]:
+        top = _zoom_anchor(dr, panel, row)[1]
+        for tag in row:
+            rise = (top - _zoom_tip(dr, panel, tag)[1]) / _px(panel["ax"])
+            if rise > ZOOM_JOIN_PT + 1e-6:
+                _refuse(16, "the tag %s of the zoom panel %s stands in the row of a virtual level %.1f pt above its own, farther than %g pt"
+                        % (tag, panel["label"].get_text(), rise, ZOOM_JOIN_PT))
+            d = min(_zoom_reach(dr, panel, tag, r), _zoom_reach(dr, panel, tag, r, row))
+            if d > ZOOM_TAG_REACH_PT + 1e-6:
+                _refuse(16, "the tag %s of the zoom panel %s stands %.1f pt from the tip of its arrow, farther than %g pt" % (
+                    tag, panel["label"].get_text(), d, ZOOM_TAG_REACH_PT))
+
+
+def _place_zoom_tags(dr, panel, r, placed, segments, lines):
+    """rule 16: the tags of the virtual levels of a panel of 5P1/2, each row of them (_zoom_rows) centered on its arrows just above the tip
+    of the highest of them (_zoom_anchor), the highest rows first. A row stands TAG_GAP_PT above that tip, raised in steps of
+    ZOOM_TAG_STEP_PT until it overlaps no text and crosses no arrow, line of a sublevel or virtual level other than its own, within
+    ZOOM_TAG_REACH_PT of the tip. Where no such place is in reach, it joins the row of a higher virtual level of its sublevel within
+    ZOOM_JOIN_PT above it, as the tags of one sublevel stand in the scheme, if the joined row then stands free within reach of its highest
+    tip; otherwise it stands at the free place of least cost within reach above its tips or, where none is free, below them. placed are the
+    boxes of the texts it keeps off, segments {tag: sampled arrow} the arrows of the panel and lines [(box, cost)] the lines of its
+    sublevels. Returns the rows as placed, or None when a row has no free place within reach"""
+    ax = panel["ax"]
+    px = _px(ax)
+    g, step = TAG_GAP_PT * px, ZOOM_TAG_STEP_PT * px
+    first = _first(dr)
+    tip = lambda t: _zoom_tip(dr, panel, t)
+    order = lambda t: (first[t].g.m, first[t].tone, t)
+
+    def cost(row, b, below):
+        """what the row in the box b crosses: the arrows (its own too below its tips), the lines and the other virtual levels"""
+        segs = [q for t, q in segments.items() if below or t not in row]
+        return _crossing(b, segs) + sum(w for o, w in lines + [(_line_box(ax, panel["bars"][t]), 2.0) for t in panel["bars"] if t not in row]
+                                        if style._overlap(b, o) > 0)
+
+    def search(row, taken, below=False):
+        """(cost, y, va) of the first free place of no cost, from TAG_GAP_PT above the tip of the row (below its lowest tip) away from
+        it, or else of the free place of least cost, within reach; or None"""
+        x, top = _zoom_anchor(dr, panel, row)
+        best = None
+        for k_ in range(10 ** 4):
+            y, va = (min(tip(t)[1] for t in row) - g - k_ * step, "top") if below else (top + g + k_ * step, "bottom")
+            b = _set_row([panel["tags"][t] for t in row], x, y, "center", va, ax, r)
+            if max(min(_zoom_reach(dr, panel, t, r), _zoom_reach(dr, panel, t, r, row)) for t in row) > ZOOM_TAG_REACH_PT:
+                break
+            if any(style._overlap(b.padded(1.0), o) > 0 for o in taken):
+                continue
+            c = cost(row, b, below)
+            if best is None or c < best[0] - 1e-9:
+                best = (c, y, va)
+            if c == 0.0:
+                break
+        return best
+
+    def put(row, at):
+        return _set_row([panel["tags"][t] for t in row], tip(row[0])[0], at[1], "center", at[2], ax, r)
+
+    done = []                                                    # [(row, (cost, y, va), box)]
+    for row in sorted(_zoom_rows(dr, panel), key=lambda row: (-_zoom_anchor(dr, panel, row)[1], tip(row[0])[0])):
+        taken = placed + [d[2] for d in done]
+        at = search(row, taken)
+        if at is None or at[0] > 0.0:
+            # the row of a higher virtual level of its sublevel, as the tags of one sublevel stand in the scheme
+            x, y = _zoom_anchor(dr, panel, row)
+            above = [d for d in done if abs(tip(d[0][0])[0] - x) < 0.5 and y < min(tip(t)[1] for t in d[0]) and
+                     _zoom_anchor(dr, panel, d[0])[1] - min(tip(t)[1] for t in row) <= _zoom_join(panel)]
+            if above:
+                d = min(above, key=lambda d: min(tip(t)[1] for t in d[0]))
+                joined = sorted(d[0] + row, key=order)
+                at_j = search(joined, placed + [e[2] for e in done if e is not d])
+                if at_j is not None and at_j[0] == 0.0:
+                    done.remove(d)
+                    done.append((joined, at_j, put(joined, at_j)))
+                    continue
+                put(d[0], d[1])                                  # the row above stays where it was
+            if at is None:
+                at = search(row, taken, below=True)
+        if at is None:
+            return None
+        done.append((row, at, put(row, at)))
+    return [d[0] for d in done]
+
+
 def zoom(fig, dr, rect, first_label="b"):
     """the zoom column in rect (figure fraction): one panel per hyperfine level, rule 16, labeled from first_label on, with its energy scale
     on the right, and in the panels of 5P1/2 the arrows of their virtual levels, rule 17"""
@@ -2333,8 +2451,7 @@ def zoom(fig, dr, rect, first_label="b"):
         ax.spines["right"].set_visible(True)
         panels.append(panel)
     fig.canvas.draw()
-    # the names of the virtual levels beyond each panel at its edge, then the tags: in rows, above their virtual levels when nothing is
-    # there and otherwise below or beside them, as in the scheme, clear of those names
+    # the names of the virtual levels beyond each panel at its edge, then the tags just above the tips of their arrows, clear of those names
     for panel in panels:
         ax = panel["ax"]
         to_data = ax.transData.inverted()
@@ -2348,7 +2465,6 @@ def zoom(fig, dr, rect, first_label="b"):
                     x = px + 2
                 txt.set_position(tuple(to_data.transform((x, y - 2 * side))))
                 px = txt.get_window_extent(r).x1
-        g = TAG_GAP_PT * _px(ax)
         segments = [_sampled(ax, p_._posA_posB[0], p_._posA_posB[1], HALO_PT if t in panel["arrow_halos"] else p_.get_linewidth())
                     for t, p_ in panel["arrows"].items()]
         lines = [(_line_box(ax, line), 5.0) for l in panel["levels"] for line in panel["lines"][l]]
@@ -2358,15 +2474,12 @@ def zoom(fig, dr, rect, first_label="b"):
         # rule 21: the outlines of the groups of the annotations that appear in this panel, before its tags, which keep off them
         panel["outlines"] = _zoom_outlines(dr, panel, placed)
         placed += _bands(ax, list(panel["outlines"].values()))
-        anchor = lambda row, ax=ax, panel=panel: ax.transData.transform((virtual[row[0]][1], panel["bars"][row[0]].get_ydata()[0]))
-        for line in _lines(_zoom_rows(dr, panel), lambda row: anchor(row)[1], _row_height(ax)):
-            mine = [t for row in line for t in row]
-            obstacles = lines + [(_line_box(ax, b), 2.0) for t, b in panel["bars"].items() if t not in mine]
-            boxes = _place_line(ax, r, line, lambda row: [panel["tags"][t] for t in row], anchor, g, _row_height(ax), placed, segments,
-                                obstacles)
-            if boxes is None:
-                _refuse(16, "no free line in the zoom for the tags %s" % "; ".join(", ".join(row) for row in line))
-            placed += boxes
+        # the tags just above the tips of their arrows (_place_zoom_tags)
+        rows = _place_zoom_tags(dr, panel, r, placed, dict(zip(panel["arrows"], segments)), lines)
+        if rows is None:
+            _refuse(16, "no free place within %g pt of the tips of their arrows for the tags %s of the zoom" % (
+                ZOOM_TAG_REACH_PT, ", ".join(sorted(panel["tags"]))))
+        panel["rows"] = rows
     dr.zoom = dict(panels=panels, plan=plan, per_mhz=per_mhz, rect=rect)
     return panels
 
@@ -2426,13 +2539,14 @@ def check_zoom(dr):
             if txt is None or txt.get_text() != ("↑" if side > 0 else "↓") + tag:
                 _refuse(16, "a virtual level beyond the zoom is not named at its edge")
             seen[tag] = seen.get(tag, 0) + 1
-        for row in _zoom_rows(dr, panel):
-            if not _in_row([panel["tags"][t].get_window_extent(r) for t in row]):
-                _refuse(16, "the tags of coinciding virtual levels of the zoom are not side by side in one row")
-        anchor = lambda row, ax=ax, panel=panel: ax.transData.transform((virtual[row[0]][1], panel["bars"][row[0]].get_ydata()[0]))
-        for line in _lines(_zoom_rows(dr, panel), lambda row: anchor(row)[1], _row_height(ax)):
-            if np.ptp([panel["tags"][row[0]].get_window_extent(r).y0 for row in line]) > 0.5:
-                _refuse(16, "the tags of the virtual levels of the zoom at one height do not stand on one line")
+        # the tags of coinciding virtual levels side by side in one row, which may also hold the tags of the row above at the same m
+        rows = panel.get("rows") or []
+        if sorted(t for row in rows for t in row) != sorted(panel["tags"]) or \
+                any(not any(set(row) <= set(q) for q in rows) for row in _zoom_rows(dr, panel)) or \
+                any(len({virtual[t][1] for t in row}) > 1 or row != sorted(row, key=lambda t: (first[t].g.m, first[t].tone, t)) or
+                    not _in_row([panel["tags"][t].get_window_extent(r) for t in row]) for row in rows):
+            _refuse(16, "the tags of coinciding virtual levels of the zoom are not side by side in one row")
+        _check_zoom_reach(dr, panel, r)
         # rule 17
         want = {}
         if blk == "excited":
@@ -3116,6 +3230,67 @@ def _test_zoom_marks():
     return out
 
 
+def _test_zoom_reach(fresh):
+    """rule 16, the test of selftest() for the tags of the zoom: every tag of a panel of 5P1/2 stands above the tip of the highest arrow
+    of its row, TAG_GAP_PT above it where nothing is in the way and always within ZOOM_TAG_REACH_PT. A tag raised to half a point beyond the
+    reach is refused, and one raised to half a point within it passes. With the tones 60 MHz above |2',0>, the virtual level of the probe
+    at m' = +1 lies under that of the control there, closer than ZOOM_JOIN_PT, and its tag joins the row of the control's, whose arrow it
+    would otherwise cover; taken out of that row, back above its own tip, it is refused, and so is the row with ZOOM_JOIN_PT half a point
+    under the rise from the probe's tip to the control's, while half a point over it passes. Returns whether all hold"""
+    global ZOOM_JOIN_PT
+    fig, dr = fresh()
+    r = fig.canvas.get_renderer()
+    panels = [p for p in dr.zoom["panels"] if p["tags"]]
+    near = {t: _zoom_reach(dr, p, t, r, row) for p in panels for row in p["rows"] for t in row}
+    ok = len(near) == sum(len(p["tags"]) for p in panels) > 0 and max(near.values()) <= ZOOM_TAG_REACH_PT and check(dr, with_legend=True)
+    ok &= sum(abs(d - TAG_GAP_PT) < 0.05 for d in near.values()) > len(near) // 2         # most stand at the gap of the scheme's tags
+    ok &= all(_zoom_tip(dr, p, t)[1] < p["tags"][t].get_window_extent(r).y0 for p in panels for t in p["tags"])   # all above their tips
+    panel = panels[0]
+    ax, px = panel["ax"], _px(panel["ax"])
+    tag = next(row[0] for row in panel["rows"] if len(row) == 1)
+    txt = panel["tags"][tag]
+    x, y = ax.transData.transform(txt.get_position())
+    d0 = near[tag]
+    for extra, refused in ((ZOOM_TAG_REACH_PT - d0 + 0.5, True), (ZOOM_TAG_REACH_PT - d0 - 0.5, False)):
+        txt.set_position(tuple(ax.transData.inverted().transform((x, y + extra * px))))
+        ok &= _expect_refusal(16, lambda: _check_zoom_reach(dr, panel, r), "farther than") == refused
+    txt.set_position(tuple(ax.transData.inverted().transform((x, y + (ZOOM_TAG_REACH_PT - d0 + 0.5) * px))))
+    ok &= _expect_refusal(16, lambda: check(dr, with_legend=True), "farther than")
+    txt.set_position(tuple(ax.transData.inverted().transform((x, y))))
+    ok &= check(dr, with_legend=True)
+    # the probe's tag beside the control's at m' = +1, above the higher tip
+    _, _, lv, tn, B, U = _example()
+    fig, dr = fresh(tones=comb(60.0, B, U, aom_MHz=-800.0))
+    r = fig.canvas.get_renderer()
+    first = _first(dr)
+    panel = dr.zoom["panels"][0]
+    ax, px = panel["ax"], _px(panel["ax"])
+    joined = [row for row in panel["rows"] if row not in _zoom_rows(dr, panel)]
+    ok &= len(joined) == 1 and check(dr, with_legend=True)
+    if len(joined) == 1:
+        ok &= [dr.tones[first[t].tone].name for t in joined[0]] == ["probe", "control"] and {first[t].e.m for t in joined[0]} == {1}
+        low = min(joined[0], key=lambda t: _zoom_tip(dr, panel, t)[1])
+        rise = (_zoom_anchor(dr, panel, joined[0])[1] - _zoom_tip(dr, panel, low)[1]) / px
+        ok &= TAG_GAP_PT + TAG_PT < rise < ZOOM_JOIN_PT                  # too close for the probe's tag between the two
+        saved = ZOOM_JOIN_PT
+        try:
+            for limit, refused in ((rise - 0.5, True), (rise + 0.5, False)):
+                ZOOM_JOIN_PT = limit
+                ok &= _expect_refusal(16, lambda: _check_zoom_reach(dr, panel, r), "in the row of a virtual level") == refused
+        finally:
+            ZOOM_JOIN_PT = saved
+        txt = panel["tags"][low]
+        keep = txt.get_position()
+        tx, ty = _zoom_tip(dr, panel, low)
+        txt.set_ha("center")
+        txt.set_position(tuple(ax.transData.inverted().transform((tx, ty + TAG_GAP_PT * px))))
+        ok &= _expect_refusal(16, lambda: check(dr, with_legend=True), "side by side")
+        txt.set_ha("left")
+        txt.set_position(keep)
+        ok &= check(dr, with_legend=True)
+    return ok
+
+
 def _expect_refusal(rule, fn, words=""):
     """whether fn is refused under the rule, with a message that contains words"""
     try:
@@ -3398,6 +3573,10 @@ def selftest(verbose=True):
     ok &= dr.table["ax"].figure is dr.table_figure is not fig and check(dr, with_legend=True)
     plt.close("all")
     results.append(("16 the zoom of each hyperfine level, its energy scale on the right, with the table beside or apart", ok))
+    results.append(("16 the tags of the zoom just above the tips of their arrows, a tag that has no room joining the row of the arrow above "
+                    "it; one farther than %g pt, or joined to a tip more than %.1f pt above its own, is refused" % (ZOOM_TAG_REACH_PT,
+                                                                                                         ZOOM_JOIN_PT), _test_zoom_reach(fresh)))
+    plt.close("all")
     # 17. the arrows in the zoom: each the line of its arrow in the scheme through its tip, with the slope it has there, cut to the panel;
     # a removed, a moved and a widened zoom arrow are refused
     fig, dr = fresh()

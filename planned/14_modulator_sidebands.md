@@ -1,0 +1,17 @@
+# 14. The other sidebands of the modulator
+
+[← All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [Planned chapters](README.md)
+
+**The question.** The model keeps the carrier and the upper first-order sideband of the electro-optic modulator and omits the other orders. At the optima of the cloud the modulation index is larger than for one atom on the axis, so the omitted orders carry more power. Do they change ⟨n⟩, and does the modulator need a filter?
+
+**The physics.** A phase modulator of index β turns the laser frequency ν_L into a comb of amplitudes J_n(β) ([chapter 4, Appendix A](../04_eom_aom/details/APPENDIX.md#a-phase-modulator-sidebands)), which the backward beam returns shifted by f_A with the fraction R of the power ([Appendix B](../04_eom_aom/details/APPENDIX.md#b-acousto-optic-modulator-and-back-reflection)):
+
+```math
+\nu^\mathrm{f}_n = \nu_L + n f_\mathrm{EOM}, \qquad \nu^\mathrm{b}_n = \nu_L + f_A + n f_\mathrm{EOM}, \qquad \nu^\mathrm{b}_{n+1} - \nu^\mathrm{f}_n = f_A + f_\mathrm{EOM}, \qquad (P1)
+```
+
+with the powers J_n²(β)P forward and RJ_n²(β)P backward, P the forward power at the atoms. A forward order n and a backward order n + 1 are thus two-photon resonant with the clock pair, like the control and the probe, at another single-photon detuning. At the optimum of chapter 7, where β = 0.333, the omitted orders carry 2.7 percent of the power of each beam, change ⟨n⟩ by +0.03 percent when added incoherently, and the largest of their Raman couplings is 0.93 percent of that of the probe and the control ([Design choices](../DESIGN.md#sidebands-of-the-electro-optic-modulator)). Chapter 10 has β = 0.532 and chapter 8 has 1.053. Added coherently, each such pair is a further path, which like the path through F′ = 1 leaves no exact dark state ([chapter 0, Sect. 0.26](../00_theory/details/TWO_PATHS.md#026-no-exact-dark-state)). Its weight at the index of the cloud is not computed yet.
+
+**The plan.** The base is [chapter 10](../10_trajectories/README.md), with the orders n = −1 and ±2 added to both beams. Each pair two-photon resonant with a Λ system enters its block as an eliminated Raman coupling, and every other order acts through its light shifts and rates, as every tone outside the blocks does ([chapter 3, Appendix C](../03_d1_manifold/details/APPENDIX.md#c-adiabatic-elimination-of-off-resonant-couplings)). The search starts at the optimum of chapter 10 and reports ⟨n⟩ after 10 ms, 1 − P₀, the fraction of atoms lost, and ⟨n⟩ against β. With the added orders at zero power the code must reproduce chapter 10, the incoherent addition must return the +0.03 percent at the optimum of chapter 7, and for an atom at rest the eliminated couplings are compared with a direct integration with every tone explicit.
+
+**What it will tell the experiment.** Whether β may be set by the cooling alone, or the unwanted orders must be removed, by a filter cavity, by the grating of [Probe and control separated by a fiber Bragg grating](22_bragg_grating.md) or by a single-sideband modulator. The test is the spectrum of each beam on a scanning Fabry–Pérot cavity, which also calibrates β and R, and ⟨n⟩ against β.
