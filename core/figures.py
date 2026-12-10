@@ -1121,7 +1121,7 @@ def dynamics_figure(optima, images, sources, name="fig5_dynamics"):
 def setup_figure(root):
     """the apparatus behind the simulation, from config.py: (a) the loading of the atoms from the molasses into the fiber by the moving
     lattice, with the Gaussian envelope w(z) of the lattice beams above the fiber tip; (b) the path of the 795 nm light; (c) the cross
-    end face of the fiber under the author's microscope, with its dimensions and the size of the mode of the model"""
+    end face of the fiber under my microscope, with its dimensions and the size of the mode of the model"""
     import config
     from matplotlib.patches import Rectangle, FancyBboxPatch, Circle
     from . import trap
@@ -1167,17 +1167,17 @@ def setup_figure(root):
     ax2.text(5.0, 1.6, "backward, −z, σ⁺, shifted by f$_A$, power R:\ncarrier = F = 2 repumper, upper sideband = probe",
              fontsize=style.TEXT_MIN_PT, ha="center", va="top")
     style.panel(ax2, "b", x=0.0, y=1.03)
-    # (c) the cross section of the fiber, the image of its manufacturer, M. Popenda (GLOphotonics), whose scale images/apparatus/calibration.json
-    # gives from the 158 um radius of the cladding, with the circle inscribed in the core and the 1/e^2 radius of the mode of the model to scale
+    # (c) the end face of the fiber under my microscope (images/apparatus/calibration.json gives its scale, from the 158 um radius of the
+    # cladding, and the center of the core), with the circle inscribed in the core and the 1/e^2 radius of the mode of the model to scale
     import json
     from PIL import Image
     apparatus = os.path.join(root, "images", "apparatus")
     with open(os.path.join(apparatus, "calibration.json"), encoding="utf-8") as f:
         cal = json.load(f)
-    c = cal["fiber_cross_section.jpg"]
-    image = np.asarray(Image.open(os.path.join(apparatus, "fiber_cross_section.jpg")).convert("RGB"))
+    c = cal["fiber_facet_wide.jpg"]
+    image = np.asarray(Image.open(os.path.join(apparatus, "fiber_facet_wide.jpg")).convert("RGB"))
     scale = c["cladding_radius_px"] / cal["cladding_radius_um"]                                     # pixels per micrometer
-    cx, cy = c["center_px"]
+    cx, cy = c["core_center_px"]
     ax3 = fig.add_axes([0.41, 0.01, 0.29, 0.30])
     ax3.set_gid("decoration")
     ax3.axis("off")
@@ -1188,12 +1188,11 @@ def setup_figure(root):
     r = cal["cladding_radius_um"] * 1.08
     ax3.set(xlim=(-r, r), ylim=(-r, r))
     ax3.set_aspect("equal")
-    ax3.plot([-r + 8, -r + 108], [r - 12, r - 12], color="white", lw=1.6, solid_capstyle="butt")
-    ax3.text(-r + 58, r - 20, "100 µm", color="white", fontsize=style.TEXT_MIN_PT, ha="center", va="top",
-             bbox=dict(facecolor="black", edgecolor="none", pad=1.0))
+    ax3.plot([-r + 8, -r + 108], [r - 12, r - 12], color=style.INK, lw=1.6, solid_capstyle="butt")
+    ax3.text(-r + 58, r - 20, "100 µm", color=style.INK, fontsize=style.TEXT_MIN_PT, ha="center", va="top")
     style.panel(ax3, "c", x=0.0, y=1.0)
-    fig.text(0.715, 0.16, "cross section: courtesy of M. Popenda,\nGLOphotonics\ncladding %g µm, kagome region %g µm\nhollow core %g µm "
-             "(inscribed circle, dotted)\nmodel mode 1/e² diameter %g µm (dashed)"
+    fig.text(0.715, 0.16, "end face of the fiber\ncladding %g µm, kagome region %g µm\nhollow core %g µm (inscribed circle, "
+             "dotted)\nmodel mode 1/e² diameter %g µm (dashed)"
              % (config.FIBER_CLADDING_DIAMETER_UM, config.FIBER_KAGOME_DIAMETER_UM, config.FIBER_CORE_DIAMETER_UM, 2 * config.MODE_RADIUS_UM),
              fontsize=style.TEXT_MIN_PT, va="center", linespacing=1.5)
     save(fig, os.path.join(root, "images"), "setup", [])
@@ -1286,7 +1285,8 @@ def headline_figure(root):
             cloud = is_cloud(root, chapter)
             prev = os.path.join(os.path.dirname(path), "previous.json")     # the previous optimum evaluated in this model, when stored
             before = O.load(os.path.dirname(path), "previous.json")["n_10ms"] if os.path.exists(prev) else np.exp(first[1]) if first else np.nan
-            rows.append((int(chapter[:2]), o["n_10ms"], before, path, title, cloud))
+            kept = first is not None and bool(np.allclose(r["x"], first[0]))   # a search that ends where it began keeps the settings
+            rows.append((int(chapter[:2]), o["n_10ms"], before, path, title, cloud, kept))
     x, n, before = (np.array([r[i] for r in rows], float) for i in range(3))
     blue, light_blue = style.OKABE_ITO["blue"], "#9CC5E3"
     fig, ax = style.figure("two", 8.6)
@@ -1299,12 +1299,17 @@ def headline_figure(root):
         ax.text(x0 + 0.1, 0.03, "the cloud", fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="bottom",
                 transform=matplotlib.transforms.blended_transform_factory(ax.transData, ax.transAxes))
     ax.plot(x, n, color=light_blue, lw=1.0, zorder=2)
-    for xi, a, b in zip(x, n, before):
-        if np.isfinite(b) and b > 1.02 * a:
+    for xi, a, b, kept in zip(x, n, before, [r[6] for r in rows]):
+        if np.isfinite(b) and b > 1.02 * a and not kept:
             ax.add_patch(style.Arrow((xi, b), (xi, a), color=PREVIOUS, lw=0.7, shrinkA=3, shrinkB=3, zorder=3))
             g = b / a
             ax.text(xi + 0.12, np.sqrt(a * b), "×%s" % ("%.0f" % g if g >= 10 else "%.1f" % g if g >= 1.1 else "%.2f" % g),
                     fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="center", ha="left")
+        elif np.isfinite(b):
+            # no gain to draw: the search kept the settings of the previous chapter (chapter 10, whose two values are independent runs of
+            # the trajectories at the same settings), or moved them by less than the resolution of the figure
+            ax.text(xi, a * 0.55, "settings\nkept" if kept else "×%.2f" % (b / a), fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="top",
+                    ha="center", linespacing=1.1)
     ax.plot(x, before, ls="none", marker="s", ms=5.0, mfc="white", mec=PREVIOUS, mew=0.9, zorder=4)
     ax.plot(x, n, ls="none", marker="o", ms=5.5, color=blue, zorder=5)
     ax.set_xticks(x)

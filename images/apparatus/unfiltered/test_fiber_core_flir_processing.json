@@ -33,16 +33,43 @@
   "largest_change_outside_the_region_counts": 0.0,
   "frequency_convention": "cycles per pixel, fx along the columns and fy along the rows"
  },
- "step_2_illumination": {
+ "step_2_noise": {
+  "method": "bilateral filter of 2 sqrt(counts), in which the shot noise of the camera is nearly the same at every level, the result squared back (bilateral, denoise)",
+  "radius_px": 2,
+  "space_sigma_px": 0.7,
+  "range_sigma_in_units_of_the_noise": 1.5,
+  "noise_in_2_sqrt_counts": 0.1332,
+  "noise_counts_before_and_after": [1.27, 0.851],
+  "noise_meaning": "standard deviation of the white noise, from the mean absolute second difference of the image (J. Immerkaer, Comput. Vis. Image Underst. 64, 300 (1996))",
+  "rms_change_counts": 0.415,
+  "dust_rings_px": [[261, 248], [353, 232], [283, 304], [329, 348]],
+  "dust_ring_contrast_counts_before_and_after": [[2.016, 1.928], [2.06, 1.945], [0.874, 0.795], [1.214, 1.106]],
+  "dust_ring_contrast_meaning": "standard deviation of the mean over rings half a pixel wide around each dust speck, 3 to 40 pixels from it, about its running mean over 7.5 pixels"
+ },
+ "step_3_illumination": {
   "model": "exp(a + b x + c y), x and y from the center of the core in units of its inscribed radius, x along the columns and y along the rows",
-  "fitted_to": "the logarithm of the image after step 1, smoothed by a Gaussian of 12 pixels, beyond 1.08 inscribed radii of the core",
-  "a_b_c": [4.4215, 0.1225, -0.0995],
+  "fitted_to": "the logarithm of the image after step 2, smoothed by a Gaussian of 12 pixels, beyond 1.08 inscribed radii of the core",
+  "a_b_c": [4.4214, 0.1225, -0.0995],
   "divided_by": "exp(b x + c y), 1 at the center of the core",
-  "factor_range_over_the_frame": [0.747, 1.373]
+  "factor_range_over_the_frame": [0.747, 1.373],
+  "wall_brightness_spread_before_and_after": [0.231, 0.13],
+  "wall_brightness_spread_meaning": "relative standard deviation, over the squares of 90 pixels that hold at least 1500 pixels beyond 1.3 inscribed radii of the core, of the 95th percentile of the image there: the brightness of the walls lit by the LED"
  },
- "step_3_stretch": {
+ "step_4_stretch": {
   "percentiles": [0.5, 99.9],
-  "levels_mapped_to_0_and_255": [40.11, 167.91]
+  "levels_mapped_to_0_and_255": [40.15, 167.55]
  },
- "unchanged": "the dust specks and their rings, the scratches and the noise stay: step 1 changes the image only in the bands of the fringes and only inside the disk, step 2 multiplies it by a smooth factor and step 3 maps its levels linearly"
+ "unchanged": "the dust specks and their rings and the scratches stay: step 1 changes the image only in the bands of the fringes and only inside the disk, step 2 averages the noise where the image is flat and keeps the contrast of the rings of the dust specks, step 3 divides it by a smooth factor and step 4 maps its levels linearly",
+ "display_in_the_figure_of_the_face": {
+  "crop_px": {
+   "columns": [8, 719],
+   "rows": [0, 539]
+  },
+  "crop_um": [74.92, 56.82],
+  "crop_meaning": "the widest crop centered on the core in x, over the full height of the frame, which places the center of the core 3.6 um below the middle of the panel",
+  "colormap": "inferno",
+  "tone_curve": "((I - low) / (high - low))^0.75, clipped to 0 and 1",
+  "low_and_high_counts": [39.96, 167.61],
+  "low_and_high_percentiles": [0.5, 99.9]
+ }
 }

@@ -16,14 +16,16 @@ Every scale of a photograph, in pixels per micrometer, and every center comes fr
 each was measured.
 
 The face. Panel (a) is the 1064 nm light guided in the core, with the kagome region lit around it, in the false colors of the camera and
-freed of its interference fringes, (b) the core of the test fiber photographed with the FLIR camera, as test-fiber processes it (below),
-in a square of the full height of the frame centered on the core in x, and (c) a closer image of the core under oblique illumination. The
-scale of (a) is that of the photograph of which it is a crop, and the scales of (b) and (c) come from the circle through the six nearest
-apices of the core contour, 49 um in diameter. Each panel has its own scale bar, and (c) is as tall as (a) and (b) together. face reads the
-processed photograph that test-fiber writes.
+freed of its interference fringes, (b) the core of the test fiber photographed with the FLIR camera, processed as by test-fiber (below)
+up to the stretch, over the widest crop centered on the core in x and the full height of the frame, in the perceptually uniform color map
+FACE_CMAP through a tone curve of power FACE_TONE_POWER between the FACE_TONE_PERCENTILES of the crop, with its color bar in camera counts,
+and (c) a closer image of the core under oblique illumination. The scale of (a) is that of the photograph of which it is a crop, and the
+scales of (b) and (c) come from the circle through the six nearest apices of the core contour, 49 um in diameter. Each panel has its own
+scale bar, and (c) is as tall as (a) and (b) with its color bar. The camera palette of (a) suits (b) poorly: every level of (b) lies above
+its gray part, so that its bands of color would make the dark kagome cells red and yellow and the walls and the guided light green.
 
 The test fiber. test-fiber processes unfiltered/test_fiber_core_flir.png, a photograph of the face of the test fiber taken with the
-FLIR camera: the 1064 nm light guided in the core, and the kagome region lit by an LED whose light reaches the face at 20 degrees. Three
+FLIR camera: the 1064 nm light guided in the core, and the kagome region lit by an LED whose light reaches the face at 20 degrees. Four
 steps, each recorded with its numbers in unfiltered/test_fiber_core_flir_processing.json:
   1. The grid of fringes of the camera is removed by the method local of tools/fringe_filter.py within the disk of FLIR_REGION_FRACTION
      times the inscribed radius of the core, where the coherent light is, with the settings of CAMERAS: at the wave vectors that stand out
@@ -32,12 +34,17 @@ steps, each recorded with its numbers in unfiltered/test_fiber_core_flir_process
      broadened, until nothing does. The record gives the significance of every wave vector in the disk before and after, and away from
      the core and from the edges of the frame, where none stands out of the noise: the light of the LED carries no fringes, so the walls
      and the cells outside the disk are left as they were.
-  2. The uneven illumination by the LED is divided out: a plane, a + b x + c y, is fitted by least squares to the logarithm of the
+  2. The noise is reduced by a bilateral filter of 2 sqrt(counts), in which the shot noise of the camera is nearly the same at every
+     level: each pixel becomes the mean of the pixels within DENOISE_RADIUS_PX, weighted by a Gaussian of DENOISE_SPACE_PX in distance and
+     of DENOISE_RANGE times the noise in level, so that it averages the noise where the image is flat and leaves the walls and the rings
+     of the dust specks. The record gives the noise before and after and the contrast of four dust rings (DUST_RINGS_PX).
+  3. The uneven illumination by the LED is divided out: a plane, a + b x + c y, is fitted by least squares to the logarithm of the
      image smoothed by a Gaussian of ILLUMINATION_SMOOTH_PX pixels, over the pixels beyond ILLUMINATION_OUTSIDE times the inscribed radius,
-     lit by the LED alone, and the image is divided by its exponential, which is 1 at the center of the core.
-  3. A linear contrast stretch maps the STRETCH_PERCENTILES of the result to 0 and 255.
-Nothing else changes a pixel: the dust specks and the rings they draw, the scratches and the noise stay. The figure shows the photograph as
-recorded and as processed, with scale bars.
+     lit by the LED alone, and the image is divided by its exponential, which is 1 at the center of the core. The record gives how evenly
+     the walls are lit before and after (wall_spread).
+  4. A linear contrast stretch maps the STRETCH_PERCENTILES of the result to 0 and 255.
+Nothing else changes a pixel: the dust specks and the rings they draw and the scratches stay. The figure shows the photograph as recorded
+and as processed, with scale bars.
 
 The guided light. prepare reads the analysis of one photograph from DIR: NAME.npz (the arrays original, defringed and valid, in camera
 counts, the image freed of its interference fringes by the method local of tools/fringe_filter.py, and false at saturated or painted
@@ -65,10 +72,11 @@ vertices of its hexagons and S1 to S3 through the midpoints of opposite sides, t
 hexagon in percent of the peak, and the data, the sections of both models and both residuals along the six cuts. The half-width h of a cut
 is half the distance between its outermost crossings of 1/e^2 of its own maximum. For a hexagon the ratio hV/hS of the mean half-widths
 along the two kinds of cut is 2/sqrt(3) = 1.155, and for a circle it is 1. A second figure, NAME_3d, shows the shape at a glance in seven
-panels, all centered on the center of the rounded logistic hexagon: (a) the photograph in two dimensions, in the colors of a perceptually
-uniform color map whose top is bright, with its color bar in units of the peak, (b) the lines of the photograph and of both models at
-LEVELS of the peak, (c) the photograph, its intensity averaged over blocks of SURFACE_BIN_UM, as a surface over a disk of radius
-SURFACE_RADIUS_UM, cut where the frame of the photograph is nearer, in the colors of (a), (d) and (e) the Gaussian and the rounded logistic
+panels, all centered on the center of the rounded logistic hexagon: (a) the photograph in two dimensions, in the false colors in which
+the camera saved it (CAMERA_PALETTE, one color per count, gray to 15 counts and in bands of color above), with its color bar in units of
+the peak, (b) the lines of the photograph and of both models at LEVELS of the peak, both maps over +-SURFACE_RADIUS_UM or less, so that
+they lie within the photograph (map_half_width), (c) the photograph, its intensity averaged over blocks of SURFACE_BIN_UM, as a surface
+over a disk of radius SURFACE_RADIUS_UM, cut where the frame of the photograph is nearer, in the colors of (a), (d) and (e) the Gaussian and the rounded logistic
 hexagon as surfaces in the colors of their lines, orange and blue, and (f) and (g) the photograph minus each of them as a surface, both on
 one height and color scale, in a diverging color map with its color bar. A light from the front left of the viewer shades every surface: a
 face that slopes toward it is lightened toward white and one that slopes away is darkened, by SHADE (RESIDUAL_SHADE for the residuals)
@@ -111,8 +119,11 @@ def calibration():
 # the face ---------------------------------------------------------------------------------------------------------------------------------
 MODE_FILE = "guided_mode_in_core.png"            # (a), the guided light with the kagome region lit, de-fringed, in false colors
 CORE_FILE = "fiber_facet_core.jpg"               # (c), the core under oblique illumination
-WIDE_FILE = "fiber_facet_wide.jpg"               # the whole facet, under the author's microscope, whose calibration the self-test checks
+WIDE_FILE = "fiber_facet_wide.jpg"               # the whole facet, under my microscope, whose calibration the self-test checks
 CORE_HALF_UM = 90.0              # half the field of (c), centered on the core
+FACE_CMAP = "inferno"            # (b) in a perceptually uniform color map, dark at zero and bright at the top, with its color bar in counts,
+FACE_TONE_POWER = 0.75           # through a tone curve of this power, which lifts the dark kagome cells and keeps the guided light and the walls
+FACE_TONE_PERCENTILES = (0.5, 99.9)   # apart, between these percentiles of the crop
 
 # the test fiber, photographed with the FLIR camera ------------------------------------------------------------------------------------------
 FLIR_FILE = "test_fiber_core_flir.png"           # the processed photograph, and in unfiltered/ the photograph as recorded
@@ -126,6 +137,14 @@ FLIR_EDGE_PX = 50                # the significance of the fringes away from the
 ILLUMINATION_SMOOTH_PX = 12.0    # the image is smoothed by a Gaussian of this many pixels before the illumination is fitted
 ILLUMINATION_OUTSIDE = 1.08      # beyond this many inscribed radii of the core the face is lit by the LED alone
 STRETCH_PERCENTILES = (0.5, 99.9)   # the levels of the processed image that the contrast stretch maps to 0 and 255
+DENOISE_RADIUS_PX = 2            # the noise is reduced by a bilateral filter over the pixels within this distance in x and in y,
+DENOISE_SPACE_PX = 0.7           # weighted by a Gaussian of this width in distance
+DENOISE_RANGE = 1.5              # and by a Gaussian of this many times the noise in level, in the square root of the counts, where the shot
+                                 # noise of the camera is nearly the same at every level
+WALL_TILE_PX, WALL_TILE_MIN, WALL_TILES_OUTSIDE = 90, 1500, 1.3   # the squares, the pixels and the radius over which the record measures
+                                 # how evenly the walls are lit, before and after the illumination is divided out
+DUST_RINGS_PX = ((261, 248), (353, 232), (283, 304), (329, 348))   # four rings of dust specks inside the core (column, row), whose
+                                 # contrast the record compares before and after the reduction of the noise
 
 # the guided light -------------------------------------------------------------------------------------------------------------------------
 CROP_HALF_UM = 40.0              # half the side of the stored crop, limited by the frame
@@ -163,15 +182,16 @@ CAMERAS = {
 GAUSSIAN_COLOR, HEXAGON_COLOR = style.OKABE_ITO["orange"], style.OKABE_ITO["blue"]
 GAUSSIAN_STYLE, HEXAGON_STYLE = style.DASHED, (0, (5.0, 1.6, 1.0, 1.6))
 LEFT_OUT_COLOR = style.OKABE_ITO["yellow"]
-SURFACE_CMAP = "inferno"         # the color map of the photograph: perceptually uniform, read under the common forms of color blindness,
-                                 # dark at zero and bright at the top, where the flat top and the edges of the hexagon are
+CAMERA_PALETTE = ROOT / "tools" / "camera_palette.txt"   # the false colors in which the camera saved the photographs of the guided light,
+                                 # one RGB triple per count from 0 to 255, gray to 15 counts and in bands of color above: the colors of
+                                 # the photograph in the three-dimensional figure
 SHADE = 1.2                      # the shading changes a face by SHADE times the change of its Lambertian reflectance from that of a level
                                  # face: toward white where it grows, toward black where it falls, so that a level face keeps its color
 LIGHT_DEG = (45.0, -15.0)        # the elevation and the azimuth of the light, in front of the viewer and to the left
 BOX_ASPECT = (1.0, 1.0, 0.8)     # the box of each panel of the three-dimensional figure, x, y and intensity
 VIEW_DEG = (32.0, -60.0)         # and the elevation and the azimuth from which it is seen, which show the top and the edges together
 RESIDUAL_CMAP = "RdBu_r"         # the diverging color map of the residuals, red where the photograph lies above the model, blue below
-LEFT_OUT_COLOR_3D = style.OKABE_ITO["sky_blue"]   # a pixel left out, in the photograph of the three-dimensional figure, apart from its colors
+LEFT_OUT_COLOR_3D = "white"      # a pixel left out, in the photograph of the three-dimensional figure (none in the two photographs shown)
 FIG3D_HEIGHT_CM = 18.6           # the height of the three-dimensional figure, and its layout in cm from its lower left corner: the side of
                                  # the two maps of the first row, their left edges, the gap and the width of the color bar of the first, the
                                  # left edge of the legend, the box of each surface (larger than the surface it holds), its zoom, the left
@@ -706,49 +726,78 @@ def scale_bar(ax, image, center, scale, length, x0, y0):
                 color=color, fontsize=style.TICK_PT)
 
 
-def test_fiber_crop(cal, shape):
-    """the square of panel (b) of the figure of the face in the photograph of the test fiber of the given shape (rows, columns), with the
-    calibration cal: the full height of the frame, centered on the core in x. Returns its center (column, row) and its half side, um"""
-    half = 0.5 * shape[0] / cal["px_per_um"]
-    return (cal["core_center_px"][0], 0.5 * (shape[0] - 1)), half
+def test_fiber_panel(cal, even):
+    """panel (b) of the figure of the face: the crop of the processed photograph of the test fiber even (camera counts, its illumination
+    divided out, before the stretch), the widest centered on the core in x over the full height of the frame, and the levels and the
+    power of its tone curve (FACE_TONE_POWER). Returns the center of the crop (column, row), its half width and half height in um, the
+    levels and a record"""
+    scale, cx = cal["px_per_um"], cal["core_center_px"][0]
+    h, w = even.shape
+    half_px = min(cx + 0.5, w - 0.5 - cx)
+    c0, c1 = int(np.ceil(cx - half_px)), int(np.floor(cx + half_px)) + 1
+    low, high = np.percentile(even[:, c0:c1], FACE_TONE_PERCENTILES)
+    record = {"crop_px": {"columns": [c0, c1 - 1], "rows": [0, h - 1]},
+              "crop_um": [round((c1 - c0) / scale, 2), round(h / scale, 2)],
+              "crop_meaning": "the widest crop centered on the core in x, over the full height of the frame, which places the center of "
+                              "the core %.1f um below the middle of the panel" % ((cal["core_center_px"][1] - 0.5 * (h - 1)) / scale),
+              "colormap": FACE_CMAP, "tone_curve": "((I - low) / (high - low))^%g, clipped to 0 and 1" % FACE_TONE_POWER,
+              "low_and_high_counts": [round(float(low), 2), round(float(high), 2)], "low_and_high_percentiles": list(FACE_TONE_PERCENTILES)}
+    return (cx, 0.5 * (h - 1)), half_px / scale, 0.5 * h / scale, (low, high), record
 
 
 def face():
-    """the figure of the face of the fiber. Panel (b) is the photograph of the test fiber as test-fiber processes it"""
+    """the figure of the face of the fiber. Panel (b) is the photograph of the test fiber processed as by test-fiber, in FACE_CMAP"""
+    import matplotlib
+    from matplotlib.ticker import MultipleLocator
     cal = calibration()
     mode_cal, flir_cal, core_cal = cal[MODE_FILE], cal[FLIR_FILE], cal[CORE_FILE]
     mode = np.asarray(Image.open(APPARATUS / MODE_FILE).convert("RGB"))
-    flir = np.asarray(Image.open(APPARATUS / FLIR_FILE).convert("L"))
     core = np.asarray(Image.open(APPARATUS / CORE_FILE).convert("L"))
-    left, gap_h, gap_v, right, top, bottom = 0.6, 0.55, 0.5, 0.05, 0.4, 0.05
+    raw = np.asarray(Image.open(APPARATUS / "unfiltered" / FLIR_FILE).convert("L"), dtype=float)
+    even = test_fiber_processing(raw, flir_cal)[1]["even"]
+    c_flir, half_x, half_y, (low, high), _ = test_fiber_panel(flir_cal, even)
+    left, gap_h, gap_v, right, top, bottom, bar, under, gap_bar = 0.6, 0.55, 0.5, 0.05, 0.4, 0.05, 0.2, 1.0, 0.15
     width = style.WIDTH_CM["two"]
-    a = (width - left - gap_h - gap_v - right) / 3.0
-    height = top + 2 * a + gap_v + bottom
+    # the left column holds (a), square, and (b) with its color bar under it, and (c) is a square as tall as the column
+    aspect = half_y / half_x
+    a = (width - left - gap_h - right - gap_v - gap_bar - bar - under) / (2.0 + aspect)
+    side = a + gap_v + aspect * a + gap_bar + bar + under
+    height = top + side + bottom
     fig, ax0 = style.figure("two", height_cm=height)
     ax0.remove()
 
     def axes(x, y, w, h):
         return fig.add_axes([x / width, y / height, w / width, h / height])
-    ax_a = axes(left, bottom + a + gap_v, a, a)
-    ax_b = axes(left, bottom, a, a)
-    ax_c = axes(left + a + gap_h, bottom, 2 * a + gap_v, 2 * a + gap_v)
+    ax_a = axes(left, bottom + side - a, a, a)
+    ax_b = axes(left, bottom + under + bar + gap_bar, a, aspect * a)
+    cax = axes(left, bottom + under, a, bar)
+    ax_c = axes(left + a + gap_h, bottom, side, side)
     # (a) the whole image, at the scale of the photograph of which it is a crop
     s_mode = mode_cal["px_per_um"]
     c_mode = (0.5 * (mode.shape[1] - 1), 0.5 * (mode.shape[0] - 1))
     half_mode = 0.5 * min(mode.shape[:2]) / s_mode
-    c_flir, half_flir = test_fiber_crop(flir_cal, flir.shape)
+    norm = matplotlib.colors.PowerNorm(FACE_TONE_POWER, low, high)
     show(ax_a, mode, c_mode, s_mode, half_mode)
-    show(ax_b, flir, c_flir, flir_cal["px_per_um"], half_flir, cmap="gray", vmin=0, vmax=255)
+    im = show(ax_b, even, c_flir, flir_cal["px_per_um"], half_x, cmap=FACE_CMAP, norm=norm)
+    ax_b.set_ylim(-half_y, half_y)
     show(ax_c, core, core_cal["core_center_px"], core_cal["px_per_um"], CORE_HALF_UM, cmap="gray", vmin=0, vmax=255)
     scale_bar(ax_a, mode, c_mode, s_mode, 50.0, -0.93 * half_mode, 0.9 * half_mode)
-    scale_bar(ax_b, flir, c_flir, flir_cal["px_per_um"], 20.0, -0.93 * half_flir, 0.9 * half_flir)
+    scale_bar(ax_b, 255.0 * norm(even).filled(0.0), c_flir, flir_cal["px_per_um"], 20.0, -0.94 * half_x, 0.88 * half_y)
     scale_bar(ax_c, core, core_cal["core_center_px"], core_cal["px_per_um"], 20.0, -0.93 * CORE_HALF_UM, 0.9 * CORE_HALF_UM)
+    cax.set_label("<colorbar>")
+    cb = fig.colorbar(im, cax=cax, orientation="horizontal")
+    cb.set_label("intensity (camera counts)")
+    cb.locator = MultipleLocator(20)
+    cb.update_ticks()
+    cb.outline.set_linewidth(style.FRAME_PT)
+    cb.outline.set_edgecolor(style.FRAME)
     for ax, letter in ((ax_a, "a"), (ax_b, "b"), (ax_c, "c")):
         frameless(ax)
         style.panel(ax, letter, x=-0.02 if ax is not ax_c else -0.008)
     stem = APPARATUS / "fiber_face"
     style.save(fig, str(stem))
-    print("wrote %s.pdf and %s.png" % (stem, stem))
+    print("wrote %s.pdf and %s.png: panel (b) %.1f x %.1f um, %s with the tone curve of power %g between %.1f and %.1f counts"
+          % (stem, stem, 2 * half_x, 2 * half_y, FACE_CMAP, FACE_TONE_POWER, low, high))
 
 
 def compact_json(obj):
@@ -757,6 +806,65 @@ def compact_json(obj):
     text = json.dumps(obj, indent=1, ensure_ascii=False)
     text = re.sub(r"\[\s*(-?[\d.e+-]+(?:,\s*-?[\d.e+-]+)*)\s*\]", lambda m: "[" + ", ".join(v.strip() for v in m.group(1).split(",")) + "]", text)
     return re.sub(r"\[\s*((?:\[[^\[\]]*\],?\s*)+)\]", lambda m: "[" + ", ".join(re.findall(r"\[[^\[\]]*\]", m.group(1))) + "]", text)
+
+
+def noise_level(image, select=None):
+    """the standard deviation of the white noise of image, from the mean absolute value of its second differences along both axes
+    (J. Immerkaer, Comput. Vis. Image Underst. 64, 300 (1996)), over the pixels where select is true"""
+    kernel = np.array([[1.0, -2.0, 1.0], [-2.0, 4.0, -2.0], [1.0, -2.0, 1.0]])
+    conv = ndimage.convolve(np.asarray(image, dtype=float), kernel)[1:-1, 1:-1]
+    if select is not None:
+        conv = conv[np.asarray(select)[1:-1, 1:-1]]
+    return float(np.sqrt(0.5 * np.pi) * np.mean(np.abs(conv)) / 6.0)
+
+
+def bilateral(image, space_px, range_level, radius_px):
+    """the bilateral filter of image: each pixel the mean of the pixels within radius_px of it in x and in y, weighted by
+    exp(-r^2 / (2 space_px^2) - (difference of level)^2 / (2 range_level^2)), so that it averages the noise where the image is flat and
+    leaves an edge, whose two sides differ by many range_level, as it was"""
+    padded = np.pad(image, radius_px, mode="reflect")
+    h, w = image.shape
+    num, den = np.zeros_like(image), np.zeros_like(image)
+    for dy in range(-radius_px, radius_px + 1):
+        for dx in range(-radius_px, radius_px + 1):
+            other = padded[radius_px + dy:radius_px + dy + h, radius_px + dx:radius_px + dx + w]
+            weight = np.exp(-(dx * dx + dy * dy) / (2.0 * space_px ** 2) - (other - image) ** 2 / (2.0 * range_level ** 2))
+            num += weight * other
+            den += weight
+    return num / den
+
+
+def denoise(counts):
+    """the noise of the camera counts reduced by the bilateral filter of DENOISE_SPACE_PX and DENOISE_RANGE times the noise, applied to
+    2 sqrt(counts), in which shot noise is the same at every level, and the result squared back. Returns it and the noise in that domain"""
+    root = 2.0 * np.sqrt(np.maximum(counts, 0.0))
+    sigma = noise_level(root)
+    return (0.5 * bilateral(root, DENOISE_SPACE_PX, DENOISE_RANGE * sigma, DENOISE_RADIUS_PX)) ** 2, sigma
+
+
+def ring_contrast(image, center, r_max=40.0):
+    """the contrast of the rings around center (column, row): the standard deviation of the mean of image over rings half a pixel wide,
+    from 3 to r_max pixels, about its running mean over 7.5 pixels, over the rings that hold a pixel"""
+    y, x = np.indices(image.shape)
+    r = np.hypot(x - center[0], y - center[1])
+    inside = (r >= 3.0) & (r < r_max)
+    k = (2.0 * (r[inside] - 3.0)).astype(int)
+    count = np.bincount(k)
+    mean = (np.bincount(k, image[inside]) / np.maximum(count, 1))[count > 0]
+    trend = ndimage.uniform_filter1d(mean, 15, mode="nearest")
+    return float(np.std((mean - trend)[7:-7]))
+
+
+def wall_spread(image, walls):
+    """the relative standard deviation of the 95th percentile of image over the squares of WALL_TILE_PX pixels that hold at least
+    WALL_TILE_MIN pixels where walls is true"""
+    values = []
+    for r0 in range(0, image.shape[0], WALL_TILE_PX):
+        for c0 in range(0, image.shape[1], WALL_TILE_PX):
+            sel = walls[r0:r0 + WALL_TILE_PX, c0:c0 + WALL_TILE_PX]
+            if sel.sum() >= WALL_TILE_MIN:
+                values.append(np.percentile(image[r0:r0 + WALL_TILE_PX, c0:c0 + WALL_TILE_PX][sel], 95))
+    return float(np.std(values) / np.mean(values))
 
 
 def fringe_significance(image, valid, select, peaks, sigma):
@@ -801,17 +909,20 @@ def test_fiber_processing(raw, cal):
     significance = dict(disk_before=fringe_significance(raw, valid, disk, every, sigma),
                         disk_after=fringe_significance(defringed, valid, disk, every, sigma),
                         away_from_the_core=fringe_significance(raw, valid, away, every, sigma))
+    smooth, sigma_root = denoise(defringed)
     rows, cols = np.indices(raw.shape, dtype=float)
     x, y = (cols - c[0]) / r_in, (rows - c[1]) / r_in
     outside = np.hypot(x, y) > ILLUMINATION_OUTSIDE
-    log = np.log(np.maximum(ndimage.gaussian_filter(defringed, ILLUMINATION_SMOOTH_PX), 1e-6))
+    log = np.log(np.maximum(ndimage.gaussian_filter(smooth, ILLUMINATION_SMOOTH_PX), 1e-6))
     design = np.stack([np.ones_like(x), x, y], axis=-1)
     coef = np.linalg.lstsq(design[outside], log[outside], rcond=None)[0]
     illumination = np.exp(design[..., 1:] @ coef[1:])            # 1 at the center of the core
-    even = defringed / illumination
+    even = smooth / illumination
     low, high = np.percentile(even, STRETCH_PERCENTILES)
     processed = np.clip((even - low) / (high - low), 0.0, 1.0) * 255.0
     removed = raw - defringed
+    walls = radius > WALL_TILES_OUTSIDE * r_in
+    spread_before, spread_after = (wall_spread(img, walls) for img in (smooth, even))
     record = {
         "photograph": "unfiltered/%s, the photograph as recorded: 720 x 540 pixels, 8 bits" % FLIR_FILE,
         "camera": CAMERAS["flir"]["description"],
@@ -836,20 +947,41 @@ def test_fiber_processing(raw, cal):
                                rms_change_in_the_region_counts=round(float(np.sqrt(np.mean(removed[region > 0.5] ** 2))), 3),
                                largest_change_outside_the_region_counts=round(float(np.abs(removed[region == 0]).max()), 4),
                                frequency_convention="cycles per pixel, fx along the columns and fy along the rows"),
-        "step_2_illumination": {
+        "step_2_noise": {
+            "method": "bilateral filter of 2 sqrt(counts), in which the shot noise of the camera is nearly the same at every level, the "
+                      "result squared back (bilateral, denoise)",
+            "radius_px": DENOISE_RADIUS_PX, "space_sigma_px": DENOISE_SPACE_PX, "range_sigma_in_units_of_the_noise": DENOISE_RANGE,
+            "noise_in_2_sqrt_counts": round(sigma_root, 4),
+            "noise_counts_before_and_after": [round(noise_level(defringed), 3), round(noise_level(smooth), 3)],
+            "noise_meaning": "standard deviation of the white noise, from the mean absolute second difference of the image "
+                             "(J. Immerkaer, Comput. Vis. Image Underst. 64, 300 (1996))",
+            "rms_change_counts": round(float(np.std(smooth - defringed)), 3),
+            "dust_rings_px": [list(q) for q in DUST_RINGS_PX],
+            "dust_ring_contrast_counts_before_and_after": [[round(ring_contrast(defringed, q), 3), round(ring_contrast(smooth, q), 3)]
+                                                           for q in DUST_RINGS_PX],
+            "dust_ring_contrast_meaning": "standard deviation of the mean over rings half a pixel wide around each dust speck, 3 to 40 "
+                                          "pixels from it, about its running mean over 7.5 pixels",
+        },
+        "step_3_illumination": {
             "model": "exp(a + b x + c y), x and y from the center of the core in units of its inscribed radius, x along the columns and y "
                      "along the rows",
-            "fitted_to": "the logarithm of the image after step 1, smoothed by a Gaussian of %g pixels, beyond %g inscribed radii of the "
+            "fitted_to": "the logarithm of the image after step 2, smoothed by a Gaussian of %g pixels, beyond %g inscribed radii of the "
                          "core" % (ILLUMINATION_SMOOTH_PX, ILLUMINATION_OUTSIDE),
             "a_b_c": [round(float(v), 4) for v in coef],
             "divided_by": "exp(b x + c y), 1 at the center of the core",
             "factor_range_over_the_frame": [round(float(illumination.min()), 3), round(float(illumination.max()), 3)],
+            "wall_brightness_spread_before_and_after": [round(spread_before, 3), round(spread_after, 3)],
+            "wall_brightness_spread_meaning": "relative standard deviation, over the squares of %d pixels that hold at least %d pixels "
+                                              "beyond %g inscribed radii of the core, of the 95th percentile of the image there: the "
+                                              "brightness of the walls lit by the LED" % (WALL_TILE_PX, WALL_TILE_MIN, WALL_TILES_OUTSIDE),
         },
-        "step_3_stretch": {"percentiles": list(STRETCH_PERCENTILES), "levels_mapped_to_0_and_255": [round(float(low), 2), round(float(high), 2)]},
-        "unchanged": "the dust specks and their rings, the scratches and the noise stay: step 1 changes the image only in the bands of "
-                     "the fringes and only inside the disk, step 2 multiplies it by a smooth factor and step 3 maps its levels linearly",
+        "step_4_stretch": {"percentiles": list(STRETCH_PERCENTILES), "levels_mapped_to_0_and_255": [round(float(low), 2), round(float(high), 2)]},
+        "unchanged": "the dust specks and their rings and the scratches stay: step 1 changes the image only in the bands of the fringes "
+                     "and only inside the disk, step 2 averages the noise where the image is flat and keeps the contrast of the rings of "
+                     "the dust specks, step 3 divides it by a smooth factor and step 4 maps its levels linearly",
     }
-    return processed, dict(defringed=defringed, even=even, illumination=illumination, region=region, levels=(low, high)), record
+    return processed, dict(defringed=defringed, smooth=smooth, even=even, illumination=illumination, region=region,
+                           levels=(low, high)), record
 
 
 def test_fiber():
@@ -857,19 +989,21 @@ def test_fiber():
     cal = calibration()[FLIR_FILE]
     raw = np.asarray(Image.open(APPARATUS / "unfiltered" / FLIR_FILE).convert("L"), dtype=float)
     processed, steps, record = test_fiber_processing(raw, cal)
+    record["display_in_the_figure_of_the_face"] = test_fiber_panel(cal, steps["even"])[4]
     Image.fromarray(np.rint(processed).astype(np.uint8)).save(APPARATUS / FLIR_FILE, optimize=True)
     (APPARATUS / "unfiltered" / FLIR_FILE.replace(".png", "_processing.json")).write_text(compact_json(record) + "\n")
     width = style.WIDTH_CM["two"]
     left, gap = 0.7, 0.6                                # room for the panel letters
     w = 0.5 * (width - left - gap)
     h = w * raw.shape[0] / raw.shape[1]
-    fig, ax0 = style.figure("two", height_cm=h + 0.45)
+    fig, ax0 = style.figure("two", height_cm=h + 0.75)
     ax0.remove()
     scale = cal["px_per_um"]
     half_x, half_y = 0.5 * raw.shape[1] / scale, 0.5 * raw.shape[0] / scale
     middle = (0.5 * (raw.shape[1] - 1), 0.5 * (raw.shape[0] - 1))
-    for k, (image, title) in enumerate(((raw, "as recorded"), (processed, "fringes removed, illumination flattened, contrast stretched"))):
-        ax = fig.add_axes([(left + k * (w + gap)) / width, 0.0, w / width, h / (h + 0.45)])
+    for k, (image, title) in enumerate(((raw, "as recorded"),
+                                        (processed, "fringes removed, noise reduced,\nillumination flattened, contrast stretched"))):
+        ax = fig.add_axes([(left + k * (w + gap)) / width, 0.0, w / width, h / (h + 0.75)])
         extent = (-0.5 / scale - half_x, half_x + 0.5 / scale, -half_y - 0.5 / scale, half_y + 0.5 / scale)
         ax.imshow(image, cmap="gray", vmin=0, vmax=255, extent=extent, interpolation="antialiased")
         ax.set_xlim(-half_x, half_x)
@@ -887,7 +1021,11 @@ def test_fiber():
              " + ".join(str(len(q)) for q in st["passes_wave_vectors_cycles_per_px"]),
              " / ".join(", ".join("%.1f" % v for v in q) for q in st["passes_periods_px"]), st["significance_in_the_disk_before"],
              st["significance_in_the_disk_after"], st["significance_away_from_the_core"],
-             *record["step_2_illumination"]["factor_range_over_the_frame"], *record["step_3_stretch"]["levels_mapped_to_0_and_255"]))
+             *record["step_3_illumination"]["factor_range_over_the_frame"], *record["step_4_stretch"]["levels_mapped_to_0_and_255"]))
+    print("noise %.2f to %.2f counts, contrast of the dust rings kept %s, spread of the brightness of the walls %.3f to %.3f"
+          % (*record["step_2_noise"]["noise_counts_before_and_after"],
+             ", ".join("%.2f" % (b / a) for a, b in record["step_2_noise"]["dust_ring_contrast_counts_before_and_after"]),
+             *record["step_3_illumination"]["wall_brightness_spread_before_and_after"]))
 
 
 def nice_limit(x):
@@ -1197,6 +1335,26 @@ def surface_panel(fig, rect, x, y, z, z_top, title, letter, cmap=None, tint=None
     return ax
 
 
+def camera_colormap(peak, background, top):
+    """the false colors in which the camera saved the photographs of the guided light (CAMERA_PALETTE), one color per count, as a color
+    map of the intensity over the peak from 0 to z_top: the count of an intensity v is v peak + background. Returns the color map and
+    z_top, top or just above it, a whole number of counts over the peak"""
+    import matplotlib.colors
+    palette = np.loadtxt(CAMERA_PALETTE) / 255.0
+    n = int(min(np.ceil(top * peak), len(palette) - np.ceil(background)))
+    first = int(round(background))
+    return matplotlib.colors.ListedColormap(palette[first:first + n], name="camera"), n / peak
+
+
+def map_half_width(a):
+    """the half width, um, of the two maps of the three-dimensional figure of the analysis a, centered on the center of the rounded
+    logistic hexagon: SURFACE_RADIUS_UM, or the distance from that center to the nearest edge of the stored photograph when it is nearer,
+    rounded down to half a micrometer, so that the maps hold no point beyond the photograph"""
+    (cx, cy), (h, w) = a["center"], a["data"].shape
+    edge = min(cx + 0.5, w - 0.5 - cx, cy + 0.5, h - 0.5 - cy) / a["scale"]
+    return min(SURFACE_RADIUS_UM, 0.5 * np.floor(2.0 * edge))
+
+
 def residual_surfaces(tops):
     """the residuals of the two models on the plate of the three-dimensional figure, the photograph minus each, in percent of the peak,
     from the surfaces tops of the photograph and of the models in units of the peak (surfaces), and the half span of their common height
@@ -1215,9 +1373,8 @@ def draw_3d(a, stem):
     from matplotlib.ticker import FormatStrFormatter, MultipleLocator
     x, y, tops = surfaces(a)
     xf, yf, maps = floor_maps(a)
-    z_top = max(1.0, *(float(np.nanmax(z)) for z in tops))
+    cmap, z_top = camera_colormap(a["peak"], a["info"].get("background_counts", 0.0), max(1.0, *(float(np.nanmax(z)) for z in tops)))
     res, r_lim = residual_surfaces(tops)
-    cmap = matplotlib.colormaps[SURFACE_CMAP]
     div = matplotlib.colormaps[RESIDUAL_CMAP]
     width, height = style.WIDTH_CM["two"], FIG3D_HEIGHT_CM
     fig, ax0 = style.figure("two", height_cm=height)
@@ -1231,7 +1388,8 @@ def draw_3d(a, stem):
     ax_a = fig.add_axes(rect(lay["a_x"], y_top, side, side))
     scale, center, peak = a["scale"], a["center"], a["peak"]
     photo = np.where(a["valid"], a["data"] / peak, np.nan)
-    im = show(ax_a, photo, center, scale, SURFACE_RADIUS_UM, cmap=cmap.with_extremes(bad=LEFT_OUT_COLOR_3D), vmin=0.0, vmax=z_top)
+    half = map_half_width(a)
+    im = show(ax_a, photo, center, scale, half, cmap=cmap.with_extremes(bad=LEFT_OUT_COLOR_3D), vmin=0.0, vmax=z_top)
     ax_b = fig.add_axes(rect(lay["b_x"], y_top, side, side))
     lines = ((style.INK, "-", 1.0), (GAUSSIAN_COLOR, GAUSSIAN_STYLE, style.DATA_PT), (HEXAGON_COLOR, HEXAGON_STYLE, style.DATA_PT))
     for m, (color, ls, lw) in zip(maps, lines):
@@ -1239,8 +1397,7 @@ def draw_3d(a, stem):
     for ax, title in ((ax_a, "de-fringed photograph"),
                       (ax_b, "lines of constant intensity\nat %s and %g of the peak" % (", ".join("%g" % v for v in LEVELS[:-1]),
                                                                                        LEVELS[-1]))):
-        ax.set(xlim=(-SURFACE_RADIUS_UM, SURFACE_RADIUS_UM), ylim=(-SURFACE_RADIUS_UM, SURFACE_RADIUS_UM), aspect="equal",
-               xlabel="x (µm)", ylabel="y (µm)")
+        ax.set(xlim=(-half, half), ylim=(-half, half), aspect="equal", xlabel="x (µm)", ylabel="y (µm)")
         ax.set_xticks([-20, 0, 20])
         ax.set_yticks([-20, 0, 20])
         for edge in ("top", "right"):
@@ -1418,7 +1575,7 @@ def self_test():
     # the shading, on a flat top on a cone: a level face keeps the color of the color bar, a face that slopes toward the light is lighter
     # and one that slopes away darker, in the color map and in one color alike, and a face with a corner left out is transparent
     import matplotlib
-    cmap = matplotlib.colormaps[SURFACE_CMAP]
+    cmap = camera_colormap(150.0, 0.0, 1.0)[0]
     holed = 0.8 * np.clip((20.0 - np.hypot(sx, sy)) / 6.0, 0.0, 1.0)           # a flat top on a cone, on a flat floor
     holed[12, 40] = np.nan
     corners = np.stack([holed[1:, 1:], holed[:-1, :-1], holed[1:, :-1], holed[:-1, 1:]])
@@ -1500,7 +1657,7 @@ def self_test():
                     % (FLIR_FILE, 100 * np.max(np.abs(off)), r_in, r_in / f["px_per_um"], f["px_per_um"])))
     processed, steps, record = test_fiber_processing(raw, f)
     low, top = steps["levels"]
-    expected = np.clip((raw / steps["illumination"] - low) / (top - low), 0.0, 1.0) * 255.0
+    expected = np.clip((steps["smooth"] / steps["illumination"] - low) / (top - low), 0.0, 1.0) * 255.0
     outside = steps["region"] == 0.0
     change = steps["defringed"] - raw
     spectrum = np.abs(np.fft.fft2(np.where(steps["region"] > 0, change, 0.0))) ** 2
@@ -1513,10 +1670,20 @@ def self_test():
         for sign in (1, -1):
             bands |= np.hypot(fx - sign * k[0], fy - sign * k[1]) < 3.0 * s_k
     share = spectrum[bands].sum() / spectrum.sum()
-    results.append((np.abs(processed - expected)[outside].max() < 1e-9 and share > 0.9,
-                    "the processing of %s leaves every pixel outside the disk of the fringes as recorded but for the illumination factor "
-                    "and the stretch, and inside it puts %.0f percent of the power of its change within three band widths of the %d fringes "
-                    "it removes" % (FLIR_FILE, 100 * share, len(every))))
+    results.append((np.abs(change)[outside].max() < 1e-9 and np.abs(processed - expected).max() < 1e-9 and share > 0.9,
+                    "the fringe filter leaves every pixel of %s outside the disk of the fringes as recorded, and inside it puts %.0f percent "
+                    "of the power of its change within three band widths of the %d fringes it removes" % (FLIR_FILE, 100 * share, len(every))))
+    # the reduction of the noise, on rings of 2 counts like those of the dust specks over a level of 100 counts with the shot noise of the
+    # camera: it keeps their contrast and lowers the noise
+    yy, xx = np.indices((201, 201), dtype=float)
+    rings = 100.0 + 2.0 * np.cos(2.0 * np.pi * np.hypot(xx - 100.3, yy - 99.6) / 6.0) * np.exp(-np.hypot(xx - 100.3, yy - 99.6) / 40.0)
+    noisy = rings + np.random.default_rng(7).normal(0.0, np.sqrt(0.018 * rings))
+    clean, _ = denoise(noisy)
+    kept = ring_contrast(clean, (100.3, 99.6)) / ring_contrast(rings, (100.3, 99.6))
+    before, after = noise_level(noisy - rings), noise_level(clean - rings)
+    results.append((0.85 < kept < 1.02 and after < 0.7 * before,
+                    "the reduction of the noise keeps %.3f of the contrast of synthetic rings of 2 counts and 6 pixels over a level of 100 "
+                    "counts, and lowers their noise from %.2f to %.2f counts" % (kept, before, after)))
     for ok, text in results:
         print(("PASS " if ok else "FAIL ") + text)
     return 0 if all(ok for ok, _ in results) else 1

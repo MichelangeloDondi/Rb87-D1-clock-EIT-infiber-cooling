@@ -117,35 +117,35 @@ The chapters are grouped in six parts. <!--v:done_count-->Eleven<!--/v--> chapte
 | 32 | [Comparison with free space and with other fiber experiments](planned/32_comparisons.md) |
 <!-- end chapters -->
 
-Radial cooling with the LP11 and LP21 modes of the fiber is studied in the author's research group, and is not part of this study.
+Radial cooling with the LP11 and LP21 modes of the fiber is studied in our group, and is not part of this study.
 
 ![⟨n⟩ after 10 ms through the chapters](images/headline.png)
 
-*__Fig. 3. What each refinement costs, and what optimizing again recovers.__ ⟨n⟩ after 10 ms from 200/30 µK at the optimum of each chapter (filled circles) and at the optimum of the previous chapter in the model of the chapter (open squares). The arrow and its factor give the gain from optimizing again, and the step from a filled circle to the next open square the cost of the refinement at fixed settings.*
+*__Fig. 3. What each refinement costs, and what optimizing again recovers.__ ⟨n⟩ after 10 ms from 200/30 µK at the optimum of each chapter (filled circles) and at the optimum of the previous chapter in the model of the chapter (open squares). The arrow and its factor give the gain from optimizing again, and the step from a filled circle to the next open square the cost of the refinement at fixed settings. In chapter 10 the search keeps the settings of chapter 9, so that its two values are independent runs of the quantum trajectories at the same settings, within their statistical errors.*
 
 The settings at every optimum, and the three descriptions of the cloud in chapters 8 to 10 compared: [The optimum through the chapters](docs/CHAPTERS.md). New readers begin with [`START_HERE.md`](START_HERE.md).
 
 ## Apparatus
 
-The atoms are cooled in a magneto-optical trap and a molasses, then loaded into the 1064 nm lattice above the fiber tip and trapped there. The moving lattice is to carry them into the hollow core, a transport that is under test. The author operates this apparatus and built the microscope that images the end face of the fiber for the alignment of the launch.
+The atoms are cooled in a magneto-optical trap and a molasses, then loaded into the 1064 nm lattice above the fiber tip and trapped there. The moving lattice is to carry them into the hollow core, a transport that is under test. I operate this apparatus, and I built the microscope that images the end face of the fiber for the alignment of the launch.
 
 ![The loading of the atoms and the path of the cooling light](images/setup.png)
 
-*__Fig. 4. The loading of the atoms and the path of the cooling light.__ (a) The molasses (radius 1.5 mm, temperature assumed) above the fiber tip and the lattice beams (shaded cone, 1/e² radius w(z)) along which the moving lattice is to carry the atoms into the core, to scale. (b) The 795 nm light. The forward beam carries the carrier and the upper sideband of a fiber electro-optic modulator. After a double pass through an acousto-optic modulator and a quarter-wave plate, a fraction R of its power returns. (c) The cross section of the fiber, with the circle inscribed in the hollow core (dotted) and the 1/e² diameter of the mode that the model assumes (dashed), to scale. The images of the author's microscope in Fig. 5a and 5c agree with it. Image courtesy of M. Popenda, GLOphotonics.*
+*__Fig. 4. The loading of the atoms and the path of the cooling light.__ (a) The molasses (radius 1.5 mm, temperature assumed) above the fiber tip and the lattice beams (shaded cone, 1/e² radius w(z)) along which the moving lattice is to carry the atoms into the core, to scale. (b) The 795 nm light. The forward beam carries the carrier and the upper sideband of a fiber electro-optic modulator. After a double pass through an acousto-optic modulator and a quarter-wave plate, a fraction R of its power returns. (c) The end face of the fiber under my microscope, with the circle inscribed in the hollow core (dotted) and the 1/e² diameter of the mode that the model assumes (dashed), to scale. It agrees well with an image of the cross section that the manufacturer of the fiber sent us.*
 
-![The fiber face, under the author's microscope and a second camera](images/apparatus/fiber_face.png)
+![The fiber face, under my microscope and a second camera](images/apparatus/fiber_face.png)
 
-*__Fig. 5. The fiber face.__ (a) 1064 nm light guided in the hollow core of the 50 cm test fiber of Fig. 6, with the kagome region lit around it, the brightest part in the false colors of the camera, under the author's microscope. (b) The core of the same fiber under a second camera, with the guided 1064 nm light in the core and the kagome cells lit by LED light coupled into the far end of the fiber at about 20°. The interference fringes of the camera are removed within the core, the only place where they stand out of the noise, the uneven illumination is divided out, and the contrast is stretched, while the dust specks and their rings stay ([the processing](docs/APPARATUS.md#the-core-of-the-test-fiber-under-a-second-camera)). (c) The core under the author's microscope, lit by the same LED light, which shows the negative-curvature contour of the core and the kagome cells. The author built the microscope to align the launch of the light into the core. The scales of (b) and (c) come from the circle inscribed in the core, (49 ± 1) µm in diameter.*
+*__Fig. 5. The fiber face.__ (a) 1064 nm light guided in the hollow core of the 50 cm test fiber of Fig. 6, with the kagome region lit around it, the brightest part in the false colors of the camera, under my microscope. (b) The core of the same fiber, which I photographed with a second camera, with the guided 1064 nm light in the core and the kagome cells lit by LED light coupled into the far end of the fiber at about 20°. I removed the camera's interference fringes within the core, the only place where they stand out of the noise, reduced the noise with an edge-preserving filter that keeps the rings drawn by the dust specks, divided out the uneven LED illumination, and show the intensity in false colors through a tone curve that lifts the dark kagome cells ([the processing](docs/APPARATUS.md#the-core-of-the-test-fiber-under-a-second-camera)). (c) The core under my microscope, lit by the same LED light, which shows the negative-curvature contour of the core and the kagome cells. I built the microscope to align the launch of the light into the core. The scales of (b) and (c) come from the circle inscribed in the core, (49 ± 1) µm in diameter.*
 
-The beam of the 1064 nm fiber laser (IPG Photonics) changes its waist and divergence with the pump current, and so with the output power. The author used this dependence as a fine-tuning knob of the mode matching into the fiber. In a 50 cm test fiber outside vacuum the transmission reached 96 to 97 percent at 6.5 W, and was slightly lower at 10 W, where the flat top of the guided light is narrower, of inscribed radius <!--v:mode10_r90-->8.7<!--/v--> µm at 90 percent of its height against <!--v:mode_r90-->10.3<!--/v--> µm ([both profiles](docs/APPARATUS.md#the-profile-of-the-guided-light)).
+The beam of the 1064 nm fiber laser (IPG Photonics) changes its waist and divergence with the pump current, and so with the output power. I used this dependence as a fine-tuning knob of the mode matching into the fiber. In a 50 cm test fiber outside vacuum the transmission reached 96 to 97 percent at 6.5 W, and was slightly lower at 10 W, where the flat top of the guided light is narrower, of inscribed radius <!--v:mode10_r90-->8.7<!--/v--> µm at 90 percent of its height against <!--v:mode_r90-->10.3<!--/v--> µm ([both profiles](docs/APPARATUS.md#the-profile-of-the-guided-light)).
 
 ![The guided 1064 nm light, against a Gaussian and a rounded hexagonal mode, with the residuals of both fits](images/apparatus/profiles/6.5W__20_3d.png)
 
-*__Fig. 6. The guided 1064 nm light at 96 to 97 percent transmission, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ (a) <!--v:mode_photo-->a photograph at 6.5 W<!--/v--> in the 50 cm test fiber, freed of its interference fringes, in units of its peak, centered on the center of the hexagonal fit. (b) Its lines of constant intensity at 0.1, 0.5 and 0.9 of the peak, beside those of the two fits. (c) The photograph as a surface in the colors of (a). (d) The fit by a two-dimensional Gaussian and (e) by a flat-topped regular hexagon with rounded corners whose edge falls as a logistic function, of size r₀ = <!--v:mode_r0-->15.9<!--/v--> µm, edge width s = <!--v:mode_s-->2.5<!--/v--> µm and corner radius ρ = (11.7 ± 3.1) µm at half its height. (f, g) The photograph minus each fit, on one height and color scale. The rounded hexagon leaves an rms residual of <!--v:mode_rms_f-->7.1<!--/v--> percent of the peak, 7.4 percent with sharp corners, and the Gaussian <!--v:mode_rms_g-->9.5<!--/v--> percent ([the fits along six cuts](docs/APPARATUS.md#the-profile-of-the-guided-light)).*
+*__Fig. 6. The guided 1064 nm light at 96 to 97 percent transmission, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ (a) <!--v:mode_photo-->a photograph at 6.5 W<!--/v--> in the 50 cm test fiber, freed of its interference fringes, in the false colors in which the camera saved it, in units of its peak, centered on the center of the hexagonal fit over the largest square within the frame. (b) Its lines of constant intensity at 0.1, 0.5 and 0.9 of the peak, beside those of the two fits. (c) The photograph as a surface in the colors of (a). (d) The fit by a two-dimensional Gaussian and (e) by a flat-topped regular hexagon with rounded corners whose edge falls as a logistic function, of size r₀ = <!--v:mode_r0-->15.9<!--/v--> µm, edge width s = <!--v:mode_s-->2.5<!--/v--> µm and corner radius ρ = (11.7 ± 3.1) µm at half its height. (f, g) The photograph minus each fit, on one height and color scale. The rounded hexagon leaves an rms residual of <!--v:mode_rms_f-->7.1<!--/v--> percent of the peak, 7.4 percent with sharp corners, and the Gaussian <!--v:mode_rms_g-->9.5<!--/v--> percent ([the fits along six cuts](docs/APPARATUS.md#the-profile-of-the-guided-light)).*
 
 <img src="images/apparatus/mot_chamber_viewport.jpg" alt="The magneto-optical trap in the vacuum chamber, seen through a viewport" width="340">
 
-*__Fig. 7. The magneto-optical trap, through a viewport of the vacuum chamber.__ The photograph shows the ⁸⁷Rb fluorescence in the chamber and the magneto-optical trap (MOT), light scattered on the viewports, and the back-reflection mirror, which is the large bright spot above the MOT. The author operates this MOT, from which the atoms are loaded into the lattice.*
+*__Fig. 7. The magneto-optical trap, through a viewport of the vacuum chamber.__ The photograph shows the ⁸⁷Rb fluorescence in the chamber and the magneto-optical trap (MOT), light scattered on the viewports, and the back-reflection mirror, which is the large bright spot above the MOT. I operate this MOT, from which the atoms are loaded into the lattice.*
 
 The lattice, the loading and the guided mode that the model assumes, the strongest assumption of the study, are described in [The apparatus and the guided mode](docs/APPARATUS.md).
 
@@ -158,15 +158,15 @@ The lattice, the loading and the guided mode that the model assumes, the stronge
 * **Reproduction:** `.venv/bin/python run_checks.py` runs every check, and [Reproduction](docs/REPRODUCTION.md) gives the commands, run times and memory of each chapter.
 * **Index:** [`INDEX.md`](INDEX.md) lists every page, figure and table.
 
-## Author
+## About me
 
-Michelangelo Dondi, PhD candidate in experimental cold-atom physics at the University of Bologna (EU project CRYST³), working on transporting and cooling cold ⁸⁷Rb atoms in hollow-core fibers.
+I am Michelangelo Dondi, a PhD candidate in experimental cold-atom physics at the University of Bologna (EU project CRYST³), working on the transport and the cooling of cold ⁸⁷Rb atoms in hollow-core fibers.
 
 This repository was developed with the assistance of Claude Code for coding, documentation and workflow support. The modeling and the scientific decisions are my own.
 
 ## Acknowledgments
 
-The author thanks Francesco Minardi for PhD supervision and scientific discussions, L. Razzai and F. Nasoni for the image of Fig. 2, and M. Popenda (GLOphotonics) for the image of the fiber cross section in Fig. 4c.
+I thank Francesco Minardi for the supervision of my PhD and for scientific discussions, and L. Razzai and F. Nasoni for the image of Fig. 2.
 
 ## References
 
@@ -182,11 +182,11 @@ michelangelo.dondi@unibo.it · [ORCID 0009-0006-9050-2881](https://orcid.org/000
 
 ## Related work
 
-Two other public works by the same author:
+My two other public projects:
 
-- [Rb-5S-6S-analysis](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis): two-photon spectroscopy of the rubidium 5S→6S line at 993 nm, with the line built atom by atom and a digital twin of the experiment.
-- [twinfit](https://github.com/MichelangeloDondi/twinfit): a Python package that compares a joint fit's residuals with those of its digital twin to locate what the model is missing, with a study of a Rydberg probe atom.
+- [Rb-5S-6S-analysis](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis): two-photon spectroscopy of the rubidium 5S→6S line at 993 nm in a hot vapor cell, an experiment that I proposed, built, ran and analyzed at OIST in 2025. The line is built from the paths of the atoms through the focused beam, with the light shift that each atom sees along its path, and a digital twin of the bench tests every estimator on synthetic traces of known truth before it is applied to the recorded traces. A sum over states gives the differential polarizability of the pair at 993 nm and its magic wavelengths.
+- [twinfit](https://github.com/MichelangeloDondi/twinfit): a Python package, on PyPI, for the joint fit of one model to curves recorded at several settings, such as powers, temperatures or pressures. It compares the residuals of the fit with those of a digital twin, drawn from the fitted model with the noise of the measurement, and locates where the model misses a term, with what shape and along which setting. Its example is a simulated study of a Rydberg pair on its full fine and Zeeman structure.
 
 ## License
 
-MIT, see [`LICENSE`](LICENSE). The image of Fig. 2 and the cross section of Fig. 4c are reproduced by courtesy of their authors and are not covered by this license.
+MIT, see [`LICENSE`](LICENSE). The image of Fig. 2 is reproduced by courtesy of L. Razzai and F. Nasoni and is not covered by this license.
