@@ -15,6 +15,9 @@
                                                             chapter 7, recorded beside the optimum, the better of the two kept
     python run.py continue      results/optimum.json        continues a search recorded beside the optimum that ended at its limit
                                                             of iterations, until it converges
+    python run.py highcurves    results/optimum_highfield.json  the curves, populations and scans at the optimum at high field
+    python run.py sweep         results/field_sweep.json    <n> after 10 ms against the axial field at the two optima
+    python run.py sweep_low sweep_high                      the same in two waves, each saved when it ends
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 7 for a cloud of atoms frozen at thermal radial positions across the core (core.cloud.CloudProblem): <n> is
@@ -76,7 +79,11 @@ STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st
 STAGES["start_states"] = lambda st: MF.run_start_states(PROBLEM, RESULTS)
 STAGES["highfield"] = lambda st: MF.run_optimum(PROBLEM, RESULTS, None, "default", expand=8.0, restart_from=high_field())
 STAGES["continue"] = lambda st: MF.run_continue(PROBLEM, RESULTS, st)
-ONCE = {"continue", "highfield", "start_states", "map", "transfer", "previous", "sites", "quadrature"}
+STAGES["highcurves"] = lambda st: MF.run_highfield_curves(PROBLEM, RESULTS)
+STAGES["sweep"] = lambda st: MF.run_field_sweep(PROBLEM, RESULTS)
+STAGES["sweep_low"] = lambda st: MF.run_field_sweep(PROBLEM, RESULTS, only=("low",))      # the sweep in two waves
+STAGES["sweep_high"] = lambda st: MF.run_field_sweep(PROBLEM, RESULTS, only=("high",))
+ONCE = {"sweep", "sweep_low", "sweep_high", "highcurves", "continue", "highfield", "start_states", "map", "transfer", "previous", "sites", "quadrature"}
 ORDER = ["optimum:default", "resume:default", "map", "validation:default", "previous", "sites", "quadrature", "start_states",
          "highfield", "continue"]
 

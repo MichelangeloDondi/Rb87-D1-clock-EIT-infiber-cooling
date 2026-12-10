@@ -33,11 +33,14 @@ IMAGES = os.path.join(HERE, "images")
 MARK = "atoms across the core"
 CLAUSES = ["r₊ and the cut of the cloud"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("far_note", "summary", "fano", "sites", "processes", "start_states"), "details/MODEL.md": ("parameters", "processes_text"),
+PAGES = {"README.md": ("far_note", "summary", "fano", "sites", "processes", "start_states", "highfield"), "details/MODEL.md": ("parameters", "processes_text"),
          "details/OPTIMUM.md": ("optimum", "start_states_text"), "details/FANO.md": ("fano_text",), "details/SITES.md": ("sites_text",)}
 # the figures that take the place of tables: their numbers and image names
 FIGURES = dict(processes=(7, "fig7_shifts"), start_states=(8, "fig8_start_states"), cloud=True, truncation="figV1_truncation",
                routes="figV2_routes")
+# the section on the optimum at high field (core.pages.highfield_block): the numbers of its tables and figures, and the names of its images
+HIGH_NUMBERS = dict(table=4, cooling=9, scheme=10, fano=11, shifts=12, fano_section="#fano-profile", fano_title="Fano profile")
+HIGH_NAMES = dict(cooling="fig9_two_optima", scheme="fig10_highfield", fano="fig11_highfield_fano", shifts="fig12_highfield_shifts")
 
 
 def second_detuning(model):
@@ -77,6 +80,10 @@ def page_content():
     text = {"sites_text": blocks["sites_text"]}          # the full text of the section, beside its short form
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig6_sites", CLAUSES, blocks=text)
     blocks.update(text)
+    if os.path.exists(os.path.join(RESULTS, "optimum_highfield.json")) and os.path.exists(os.path.join(RESULTS, "field_sweep.json")):
+        blocks.update(pages.highfield_block(PROBLEM, RESULTS, CHAPTER, HIGH_NUMBERS, HIGH_NAMES,
+                                            "that begins at the optimum at high field of chapter 7, within ±%g G," % PROBLEM.B_RANGE_G))
+        PROBLEM.settings(np.array(o["refinement"]["x"]))
     blocks["far_note"] = pages.far_note(PROBLEM, RESULTS, CHAPTER)      # the couplings the scheme lists and does not draw
     content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}
     content["details/VALIDATION.md"] = (vblocks, vvalues)
@@ -91,5 +98,7 @@ if __name__ == "__main__":
     if os.path.exists(os.path.join(RESULTS, "sites.json")):
         figures.sites_figure(O.load(RESULTS, "sites.json"), IMAGES, [os.path.join(RESULTS, "sites.json")], "fig6_sites", mark=MARK)
     figures.table_figures(PROBLEM, RESULTS, IMAGES, FIGURES)
+    if os.path.exists(os.path.join(RESULTS, "optimum_highfield.json")) and os.path.exists(os.path.join(RESULTS, "field_sweep.json")):
+        figures.highfield_figures(PROBLEM, RESULTS, IMAGES, HIGH_NAMES)
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

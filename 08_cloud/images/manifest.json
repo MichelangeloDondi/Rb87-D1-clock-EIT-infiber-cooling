@@ -1,4 +1,13 @@
 {
+ "fig10_highfield": {
+  "../results/optimum_highfield.json": "466168a9d1d7c53091776c0b978de11733fbb2e7dee045fc75c220224189c4ba"
+ },
+ "fig11_highfield_fano": {
+  "../results/optimum_highfield.json": "466168a9d1d7c53091776c0b978de11733fbb2e7dee045fc75c220224189c4ba"
+ },
+ "fig12_highfield_shifts": {
+  "../results/optimum_highfield.json": "466168a9d1d7c53091776c0b978de11733fbb2e7dee045fc75c220224189c4ba"
+ },
  "fig1_scheme": {
   "../results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9"
  },
@@ -25,6 +34,11 @@
  },
  "fig8_start_states": {
   "../results/start_states.json": "b10cf132bb917d0af33a737c2a426539c0858a946483144de83dfce0dfa58ebd"
+ },
+ "fig9_two_optima": {
+  "../results/field_sweep.json": "8ca1d2fd0931e2c016403ab87b15cd7b55a495597db84fc771ca2c7bf02fc416",
+  "../results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9",
+  "../results/optimum_highfield.json": "466168a9d1d7c53091776c0b978de11733fbb2e7dee045fc75c220224189c4ba"
  },
  "figV1_truncation": {
   "../results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9",

@@ -120,6 +120,10 @@ Where to find each result of the study: the chapters with their pages, the pages
 | [8.6](08_cloud/README.md#cooling-across-the-core) | Cooling across the fiber core. |
 | [8.7](08_cloud/README.md#clock-state-light-shifts-and-scattering) | Light shifts and scattering of the clock states by each tone. |
 | [8.8](08_cloud/README.md#initial-internal-state) | Four initial internal states. |
+| [8.9](08_cloud/README.md#the-optimum-at-high-field) | The two optima of the field. |
+| [8.10](08_cloud/README.md#the-optimum-at-high-field) | The level scheme at the optimum at high field. |
+| [8.11](08_cloud/README.md#the-optimum-at-high-field) | The Fano profile of the dark state at the optimum at high field, built from its resonances. |
+| [8.12](08_cloud/README.md#the-optimum-at-high-field) | Light shifts and scattering of the clock states by each tone. |
 | [9.1](09_radial_motion/README.md#level-scheme-and-transitions) | The D1 manifold with the paths through F′ = 1 at the optimum. |
 | [9.2](09_radial_motion/README.md#map) | Optimization maps. |
 | [9.3](09_radial_motion/README.md#comparison-with-chapter-8-and-tolerances) | Cooling at the optimum and its tolerances. |
@@ -194,6 +198,7 @@ Where to find each result of the study: the chapters with their pages, the pages
 | [8.1](08_cloud/README.md#8-frozen-three-dimensional-cloud) | The optima of chapters 7 and 8 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
 | [8.2](08_cloud/README.md#parameters) | The parameters that this chapter adds or changes. |
 | [8.3](08_cloud/README.md#optimum) | The optimum for the cloud from the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
+| [8.4](08_cloud/README.md#the-optimum-at-high-field) | The optimum near zero field and the optimum at high field, for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
 | [9.1](09_radial_motion/README.md#9-radial-motion) | ⟨n⟩ after 10 ms and the settings of chapters 8 and 9 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
 | [9.2](09_radial_motion/README.md#parameters) | The parameters that this chapter adds or changes. |
 | [9.3](09_radial_motion/README.md#optimum) | The optimum for the moving cloud from the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
@@ -358,7 +363,7 @@ Where to find each result of the study: the chapters with their pages, the pages
 - The model: [9](09_radial_motion/VALIDATION.md#the-model)
 - The motion and its sidebands: [0](00_theory/README.md#the-motion-and-its-sidebands)
 - The optimum against the initial temperature: [1](01_three_level/README.md#the-optimum-against-the-initial-temperature) · [2](02_lattice_motion/README.md#the-optimum-against-the-initial-temperature) · [3](03_d1_manifold/README.md#the-optimum-against-the-initial-temperature) · [4](04_eom_aom/README.md#the-optimum-against-the-initial-temperature) · [5](05_stark_zeeman/README.md#the-optimum-against-the-initial-temperature) · [6](06_second_dark_state/README.md#the-optimum-against-the-initial-temperature) · [7](07_f1_interference/README.md#the-optimum-against-the-initial-temperature)
-- The optimum at high field: [0](00_theory/README.md#023-the-optimum-at-high-field) · [6](06_second_dark_state/README.md#the-optimum-at-high-field) · [7](07_f1_interference/README.md#the-optimum-at-high-field)
+- The optimum at high field: [0](00_theory/README.md#023-the-optimum-at-high-field) · [6](06_second_dark_state/README.md#the-optimum-at-high-field) · [7](07_f1_interference/README.md#the-optimum-at-high-field) · [8](08_cloud/README.md#the-optimum-at-high-field)
 - The optimum near zero field: [0](00_theory/README.md#021-the-optimum-near-zero-field)
 - The quasi-static description tested: [10](10_trajectories/README.md#the-quasi-static-description-tested)
 - The second Λ system: [0](00_theory/README.md#020-the-second-λ-system) · [4](04_eom_aom/README.md#the-second-λ-system)

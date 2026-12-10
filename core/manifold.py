@@ -337,11 +337,16 @@ SWEEP_FIELDS_G = (0.001, 0.002, 0.005, 0.01, 0.02, 0.03, 0.04, 0.05, 0.055, 0.05
 
 
 def _sweep_point(args):
-    """<n> after 10 ms at one setting of a problem on the axis, as after(), with the population of each ground sublevel and of the excited
-    sublevels together, in the order of core.structure.STATES, normalized to the atoms still trapped"""
+    """<n> after 10 ms at one setting of a problem, as after(), with the population of each ground sublevel and of the excited sublevels
+    together, in the order of core.structure.STATES, normalized to the atoms still trapped; for a cloud, the means over its atoms still
+    trapped (evolution())"""
     problem, x, start = args
     try:
         s = problem.settings(x)
+        if _cloud(problem, start) is not None or _moving(problem):          # a cloud: the means over its atoms still trapped
+            n_t, _, internal = evolution(problem, s, [TIME_US], start)
+            ground = ground_populations(problem.model, [np.array(g) for g in internal[0]])
+            return n_t[0], [ground[g] for g in structure.STATES], 1.0 - sum(ground.values())
         L = problem.build(s, problem.N)
         rho = L.evolve(problem.initial(L, start), [TIME_US], gamma=0.1 * TIME_US, m=LB.KRYLOV_DIM)[0]
         ground = ground_populations(problem.model, internal_populations(L, rho))
@@ -364,16 +369,21 @@ def ground_populations(model, groups):
     return ground
 
 
-def run_field_sweep(problem, directory, workers=WORKERS):
+def run_field_sweep(problem, directory, workers=WORKERS, only=None):
     """<n> after 10 ms against the axial field, SWEEP_FIELDS_G, at the two optima: the main one near zero field and the best search recorded
     beside it with a field above 10 G, with the population of each ground sublevel after 10 ms. Every other coordinate is held, referred to
     the transitions shifted at each field, so that each curve shows how the field alone moves <n> and where it leaves the atoms at one set
-    of settings, recorded with the settings of each optimum at its own field. Written to field_sweep.json"""
+    of settings, recorded with the settings of each optimum at its own field. Written to field_sweep.json. With only, a tuple of the names
+    "low" and "high", the sweep computes those curves alone and keeps the others from the file written before, so that a costly sweep,
+    that of a cloud, runs in two waves, each saved when it ends"""
     o = O.load(directory, "optimum.json")
     high = min((q for q in o["refinement"]["other_searches"] if abs(q["x"][6]) > 10.0), key=lambda q: q["n_10ms"])
     starts = {"low": np.array(o["refinement"]["x"], float), "high": np.array(high["x"], float)}
+    before = O.load(directory, "field_sweep.json") if only and os.path.exists(os.path.join(directory, "field_sweep.json")) else None
     jobs, keys = [], []
     for name, x in starts.items():
+        if only and name not in only:
+            continue
         for B in SWEEP_FIELDS_G:
             y = x.copy()
             y[6] = B
@@ -382,13 +392,20 @@ def run_field_sweep(problem, directory, workers=WORKERS):
     t0 = time.time()
     with Pool(workers) as pool:
         rows = pool.map(_sweep_point, jobs, chunksize=1)
+    computed = [name for name in starts if not only or name in only]
     pick = lambda name, i: [r[i] for k, r in zip(keys, rows) if k == name]
     out = dict(fields_G=list(SWEEP_FIELDS_G), sublevels=[list(g) for g in structure.STATES],
                optima={name: dict(x=list(map(float, x)), B_G=float(x[6]), settings=problem.describe(problem.settings(x)))
                        for name, x in starts.items()},
                n_low=o["n_10ms"], n_high=high["n_10ms"], seconds=time.time() - t0,
-               curves={name: pick(name, 0) for name in starts}, ground={name: pick(name, 1) for name in starts},
-               excited={name: pick(name, 2) for name in starts})
+               curves={name: pick(name, 0) for name in computed}, ground={name: pick(name, 1) for name in computed},
+               excited={name: pick(name, 2) for name in computed})
+    if before is not None and before["fields_G"] == out["fields_G"]:          # the curves of the other wave, at the same optima
+        for name in starts:
+            if name not in computed and name in before["curves"] and np.allclose(before["optima"][name]["x"], out["optima"][name]["x"]):
+                for key in ("curves", "ground", "excited"):
+                    out[key][name] = before[key][name]
+        out["seconds"] += before.get("seconds", 0.0)
     O.save(directory, "field_sweep.json", out)
     return out
 
