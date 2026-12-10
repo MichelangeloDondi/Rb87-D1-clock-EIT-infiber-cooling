@@ -77,7 +77,6 @@ def calibration():
 MODE_FILE = "guided_mode_in_core.png"            # (a), the guided light with the kagome region lit, de-fringed, in false colors
 WIDE_FILE = "fiber_facet_wide.jpg"               # (b), the whole facet
 CORE_FILE = "fiber_facet_core.jpg"               # (c), the core under oblique illumination
-CROSS_FILE = "fiber_cross_section.jpg"           # the manufacturer's cross section, whose stated cladding radius the self-test checks
 WIDE_HALF_UM = 174.0             # half the field of (b), centered on the cladding: the largest square inside the image
 CORE_HALF_UM = 90.0              # half the field of (c), centered on the core
 
@@ -899,10 +898,10 @@ def self_test():
     disk = (np.hypot(*(np.indices((300, 320)) - np.array([151.4, 160.2])[:, None, None])) < 97.0) * 200.0 + 20.0
     edge = steepest_edge(ndimage.gaussian_filter(disk, 1.5), (160.2, 151.4), 30.0)
     results.append((abs(edge / 97.0 - 1) < 0.01, "the steepest radial edge of a synthetic disk of radius 97 pixels is found at %.1f" % edge))
-    for label, path in (("the manufacturer's cross section", CROSS_FILE), ("the image of the whole facet", WIDE_FILE)):
+    for label, path in (("the image of the whole facet", WIDE_FILE),):
         img = np.asarray(Image.open(APPARATUS / path).convert("L"), float)
         center, radius = cal[path]["center_px"], cal[path]["cladding_radius_px"]
-        # beyond the kagome region (64 um of 158), whose edge is the steepest in the cross section
+        # beyond the kagome region (64 um of 158), whose edge is the steepest in the image of the end face
         edge = steepest_edge(img, center, 0.6 * radius)
         results.append((abs(edge / radius - 1) < 0.02, "in %s the stated cladding radius %.2f pixels lies on the steepest radial edge "
                         "beyond 0.6 of it, at %.1f pixels (%+.2f percent)" % (label, radius, edge, 100 * (edge / radius - 1))))

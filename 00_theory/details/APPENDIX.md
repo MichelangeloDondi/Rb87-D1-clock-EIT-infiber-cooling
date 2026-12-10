@@ -108,7 +108,7 @@ with E = Δ + δ. For |δ| ≪ Δ the two excited states follow the ground state
 **The depth.** Near Re δ₀, far from χ_c, the amplitude is A ≃ χ_p(δ − δ₀)/(Re δ₀ − χ_c), and its modulus is smallest at δ = Re δ₀, where |A| = |χ_p||Im δ₀|/|χ_c − δ₀|. To first order in Γ,
 
 ```math
-\operatorname{Im}\delta_0 = -\frac{\Gamma}{2}\frac{\Omega_c^2}{4}(\kappa_c - \kappa_p)^2(1 + \kappa_p^2)\frac{\Pi_2^2\Pi_1^2}{(\Pi_2 + \kappa_p^2\Pi_1)^2}, \qquad \chi_c - \delta_0 = \frac{\chi_R^2}{\chi_p} = \frac{\Omega_c^2}{4}\frac{(\Pi_2 + \kappa_c\kappa_p\Pi_1)^2}{\Pi_2 + \kappa_p^2\Pi_1}, \qquad (A11)
+\mathrm{Im}(\delta_0) = -\frac{\Gamma}{2}\frac{\Omega_c^2}{4}(\kappa_c - \kappa_p)^2(1 + \kappa_p^2)\frac{\Pi_2^2\Pi_1^2}{(\Pi_2 + \kappa_p^2\Pi_1)^2}, \qquad \chi_c - \delta_0 = \frac{\chi_R^2}{\chi_p} = \frac{\Omega_c^2}{4}\frac{(\Pi_2 + \kappa_c\kappa_p\Pi_1)^2}{\Pi_2 + \kappa_p^2\Pi_1}, \qquad (A11)
 ```
 
 and with |χ_p| = (Ω_p²/4)(Π₂ + κ_p²Π₁) and S₀ = Ω_p²/Γ,

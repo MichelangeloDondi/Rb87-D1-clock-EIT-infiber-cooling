@@ -33,52 +33,18 @@ This chapter derives cooling by electromagnetically induced transparency (EIT) o
 
 *Table 0.1. The closed forms at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.015<!--/v-->, at the cooling condition, for an atom in the dark state |D⟩, Eq. (0.6), here |g₁⟩ = |F = 1, m_F = −1⟩ but for a population (Ω_p/Ω)² in |g₂⟩.*
 
-![The driven two-level atom](images/fig1_two_level.png)
-
-*__Fig. 0.1. The driven two-level atom.__ Its dressed states (a), and its light shift and scattering rate against the detuning (b).*
-
-![The two excitation paths](images/fig2_interference.png)
-
-*__Fig. 0.2. The two excitation paths and their interference.__ They cancel in the dark state (a), which counter-propagating fields make depend on the position (b).*
-
-![Dressed states](images/fig3_dressed_states.png)
-
-*__Fig. 0.3. Energies and widths of the dressed states.__ From the light shift to the Autler–Townes doublet (a), and at the detuning of Table 0.1 (b).*
-
-![Autler–Townes doublet and narrow resonance](images/fig4_autler_townes.png)
-
-*__Fig. 0.4. From the Autler–Townes doublet to the narrow resonance.__ The probe spectrum on resonance (a) and far from it (b).*
+Three figures summarize the chapter. Each of the twelve figures stands on the page of its step, beside the text that explains it.
 
 ![Fano profile](images/fig5_fano.png)
 
-*__Fig. 0.5. The Fano profile, built from its two resonances.__ Moduli (a) and phases (b) of the two amplitudes, and the spectrum with its sidebands (c).*
-
-![Motional coupling](images/fig6_motion.png)
-
-*__Fig. 0.6. The coupling of the dark state to the motion.__ The sidebands of the dark state (a), and the cooling with counter- and co-propagating fields (b).*
+*__Fig. 0.5. The Fano profile, built from its two resonances.__ Moduli (a) and phases (b) of the two amplitudes, and the spectrum with its sidebands (c) ([the Λ system](details/DRESSED_STATES.md)).*
 
 ![Cooling and heating rates](images/fig7_rates.png)
 
-*__Fig. 0.7. Cooling and heating rates.__ The rates (a) and the stationary ⟨n⟩ (b) against the light shift, and the trade-off against the detuning (c).*
-
-![Cooling dynamics](images/fig8_dynamics.png)
-
-*__Fig. 0.8. Cooling dynamics from the three initial temperatures.__ ⟨n⟩ against time (a), and the thermal populations P_n while they cool (b).*
-
-![Sublevels in a field](images/fig9_zeeman.png)
-
-*__Fig. 0.9. The sublevels of the D1 line in a magnetic field.__ The Zeeman shifts (a, b), the clock field (c), and the field sensitivity of the two pairs (d).*
+*__Fig. 0.7. Cooling and heating rates.__ The rates (a) and the stationary ⟨n⟩ (b) against the light shift, and the trade-off against the detuning (c) ([the cooling](details/RATES.md)).*
 
 ![Magnetic field](images/fig10_field.png)
 
-*__Fig. 0.10. The magnetic field and its two optima.__ Its two frequency scales (a), the narrow resonances near zero field (b), and the leak transitions at high field (c).*
-
-![Four paths](images/fig11_paths_scheme.png)
-
-*__Fig. 0.11. The four paths of the probe and the control.__ The couplings of the clock (a) and the second (b) Λ system, with their signs.*
-
-![Two paths per system](images/fig12_paths.png)
-
-*__Fig. 0.12. The two paths of each Λ system.__ Moduli (a, b) and phases (c, d) of the paths and their sum, and the spectra (e).*
+*__Fig. 0.10. The magnetic field and its two optima.__ Its two frequency scales (a), the narrow resonances near zero field (b), and the leak transitions at high field (c) ([the magnetic field](details/TWO_FIELD_OPTIMA.md)).*
 
 [Chapter 1](../01_three_level/README.md) solves the master equation without expanding the recoil in η and optimizes the settings for ⟨n⟩ after 10 ms.

@@ -2,7 +2,8 @@
 blocks numbered with \\qquad (n), never $$ ... $$ or \\tag, inline mathematics is written $`...`$, and no spacing macro is used. And the
 prose keeps the terms of the study: the acousto-optic frequency shift, the initial temperature (default, colder, hotter), the light shift of
 the narrow dressed state; no padded contrast ("rather than", "not only", "not just"); and no reference to a chapter that does not exist.
-The table of the atomic data that the pages quote states the constants the model uses."""
+The table of the atomic data that the pages quote states the constants the model uses, and every relative link of a page leads to a
+file."""
 import os
 import re
 import subprocess
@@ -16,6 +17,10 @@ pages += [os.path.join(ROOT, f) for f in subprocess.run(["git", "ls-files", "--o
                                                         capture_output=True, text=True).stdout.split()]
 
 
+REFUSED = ("operatorname", "DeclareMathOperator", "newcommand", "renewcommand", "def", "href", "url", "class", "cssId", "style", "unicode",
+           "require", "bbox", "html", "mathchoice", "label", "ref", "eqref")
+
+
 def breaches(text):
     out = []
     if "$$" in text:
@@ -25,6 +30,10 @@ def breaches(text):
     for macro in ("\\,", "\\;", "\\!"):
         if macro in text:
             out.append("spacing macro %s" % macro)
+    # macros that the math renderer of GitHub refuses ("The following macros are not allowed"), or that it does not resolve
+    for macro in REFUSED:
+        if re.search(r"\\%s(?![A-Za-z])" % macro, text):
+            out.append("macro \\%s, which GitHub refuses" % macro)
     outside = re.sub(r"```math\n.*?\n```", "", text, flags=re.S)
     outside = re.sub(r"\$`.*?`\$", "", outside)
     outside = re.sub(r"```.*?```", "", outside, flags=re.S)
@@ -53,6 +62,8 @@ def term_breaches(text):
 
 report("the breach finder catches $$, \\tag, spacing macros and bare $ math",
        len(breaches("$$a \\tag{1}$$ and $b\\,c$")) == 4 and not breaches("```math\na \\qquad (1)\n```\nand $`b`$"))
+report("the breach finder catches a macro that GitHub refuses, and passes the allowed ones",
+       len(breaches("```math\nS = -2\\operatorname{Im}A \\qquad (1)\n```")) == 1 and not breaches("```math\nS = -2\\mathrm{Im}[A] \\qquad (1)\n```"))
 report("the term finder catches each banned expression and a chapter beyond the last, and passes the allowed ones",
        len(term_breaches("rather than; not only; not just; the acoustic shift; the acousto-optic shift; the placement; the default start; "
                          "three starts; Chapter %d includes them; chapters 8 to %d address it" % (LAST_CHAPTER + 5, LAST_CHAPTER + 2))) == 10
@@ -83,9 +94,31 @@ if "2.537 × 10⁻²⁹" not in table["reduced dipole matrix element ⟨J = 1/2�
     bad.append("the D1 dipole as used")
 report("the table of the atomic data quotes the constants of the model (mass, Γ, A(5P₁/₂), g-factors, g_I, dipole, polarizabilities)",
        not bad, "; ".join(bad))
+LINK = re.compile(r"\]\(([^)\s]+)\)|<img src=\"([^\"]+)\"")
+
+
+def dead_links(text, page):
+    """the relative links and images of a page, outside code, that lead to no file"""
+    text = re.sub(r"```.*?```", "", text, flags=re.S)
+    text = re.sub(r"`[^`\n]*`", "", text)
+    out = []
+    for m in LINK.finditer(text):
+        target = (m.group(1) or m.group(2)).split("#")[0]
+        if target and "://" not in target and not target.startswith("mailto:") and \
+                not os.path.exists(os.path.join(os.path.dirname(page), target)):
+            out.append(target)
+    return out
+
+
+report("the link finder catches a link to a missing file and passes one to an existing file and a web address",
+       dead_links("[a](missing/README.md) [b](core/pages.py) [c](https://x.org/a) <img src=\"none.png\">", os.path.join(ROOT, "x.md"))
+       == ["missing/README.md", "none.png"])
 for page in sorted(pages):
     with open(page, encoding="utf-8") as f:
         text = f.read()
+    if not page.startswith(os.path.join(ROOT, "notes")):
+        dead = dead_links(text, page)
+        report("relative links of %s" % os.path.relpath(page, ROOT), not dead, ", ".join(dead[:5]))
     found = breaches(text)
     report("GitHub math in %s" % os.path.relpath(page, ROOT), not found, "; ".join(found))
     terms = term_breaches(text)

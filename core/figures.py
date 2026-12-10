@@ -994,7 +994,7 @@ def dynamics_figure(optima, images, sources, name="fig5_dynamics"):
 def setup_figure(root):
     """the apparatus behind the simulation, from config.py: (a) the loading of the atoms from the molasses into the fiber by the moving
     lattice, with the Gaussian envelope w(z) of the lattice beams above the fiber tip; (b) the path of the 795 nm light; (c) the cross
-    section of the fiber, photographed by its manufacturer, with the core and the mode of the model drawn to scale"""
+    end face of the fiber under the author's microscope, with the core and the mode of the model drawn to scale"""
     import config
     from matplotlib.patches import Rectangle, FancyBboxPatch, Circle
     from . import trap
@@ -1014,7 +1014,7 @@ def setup_figure(root):
     for x0 in (-outer, a_c):
         ax.add_patch(Rectangle((x0, -1.0), outer - a_c, 1.0, color=style.LIGHT, lw=0))
     ax.add_patch(style.Arrow((0.45, h - 1.0), (0.45, 1.0), color=style.INK, lw=0.8))
-    ax.text(0.25, h + R + 0.2, "molasses, %g µK,\nradius %g mm" % (config.MOLASSES_TEMPERATURE_UK, R), fontsize=style.TEXT_MIN_PT,
+    ax.text(0.25, h + R + 0.2, "molasses,\nradius %g mm,\n%g µK (assumed)" % (R, config.MOLASSES_TEMPERATURE_UK), fontsize=style.TEXT_MIN_PT,
             va="bottom")
     ax.text(0.6, 3.0, "moving\nlattice", fontsize=style.TEXT_MIN_PT, va="center")
     ax.text(0.35, -0.5, "fiber", fontsize=style.TEXT_MIN_PT, va="center")
@@ -1040,17 +1040,18 @@ def setup_figure(root):
     ax2.text(5.0, 1.6, "backward, −z, σ⁺, shifted by f$_A$, power R:\ncarrier = F = 2 repumper, upper sideband = probe",
              fontsize=style.TEXT_MIN_PT, ha="center", va="top")
     style.panel(ax2, "b", x=0.0, y=1.03)
-    # (c) the cross section of the fiber, the photograph of its manufacturer (images/apparatus/calibration.json gives its scale, from the
-    # 158 um radius of the cladding), with the circle inscribed in the core and the 1/e^2 radius of the mode of the model drawn to scale
+    # (c) the end face of the fiber under the author's microscope, the image of Fig. 4b of the README (images/apparatus/calibration.json gives
+    # its scale, from the 158 um radius of the cladding, and the center of the core), with the circle inscribed in the core and the 1/e^2
+    # radius of the mode of the model drawn to scale about the center of the core
     import json
     from PIL import Image
     apparatus = os.path.join(root, "images", "apparatus")
     with open(os.path.join(apparatus, "calibration.json"), encoding="utf-8") as f:
         cal = json.load(f)
-    c = cal["fiber_cross_section.jpg"]
-    image = np.asarray(Image.open(os.path.join(apparatus, "fiber_cross_section.jpg")).convert("RGB"))
+    c = cal["fiber_facet_wide.jpg"]
+    image = np.asarray(Image.open(os.path.join(apparatus, "fiber_facet_wide.jpg")).convert("RGB"))
     scale = c["cladding_radius_px"] / cal["cladding_radius_um"]                                     # pixels per micrometer
-    cx, cy = c["center_px"]
+    cx, cy = c["core_center_px"]
     ax3 = fig.add_axes([0.41, 0.01, 0.29, 0.30])
     ax3.set_gid("decoration")
     ax3.axis("off")
@@ -1061,11 +1062,10 @@ def setup_figure(root):
     r = cal["cladding_radius_um"] * 1.08
     ax3.set(xlim=(-r, r), ylim=(-r, r))
     ax3.set_aspect("equal")
-    ax3.plot([-r + 8, -r + 108], [r - 12, r - 12], color="white", lw=1.6, solid_capstyle="butt")
-    ax3.text(-r + 58, r - 20, "100 µm", color="white", fontsize=style.TEXT_MIN_PT, ha="center", va="top",
-             bbox=dict(facecolor="black", edgecolor="none", pad=1.0))
+    ax3.plot([-r + 8, -r + 108], [r - 12, r - 12], color=style.INK, lw=1.6, solid_capstyle="butt")
+    ax3.text(-r + 58, r - 20, "100 µm", color=style.INK, fontsize=style.TEXT_MIN_PT, ha="center", va="top")
     style.panel(ax3, "c", x=0.0, y=1.0)
-    fig.text(0.715, 0.16, "cross section: M. Popenda, GLOphotonics\ncladding %g µm, kagome region %g µm\nhollow core %g µm (inscribed "
+    fig.text(0.715, 0.16, "end face under the author's microscope\ncladding %g µm, kagome region %g µm\nhollow core %g µm (inscribed "
              "circle, dotted)\nmodel mode 1/e² diameter %g µm (dashed)"
              % (config.FIBER_CLADDING_DIAMETER_UM, config.FIBER_KAGOME_DIAMETER_UM, config.FIBER_CORE_DIAMETER_UM, 2 * config.MODE_RADIUS_UM),
              fontsize=style.TEXT_MIN_PT, va="center", linespacing=1.5)
