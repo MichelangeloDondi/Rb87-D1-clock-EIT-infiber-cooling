@@ -2,7 +2,7 @@
 
 [← README](../README.md) · [Index](../INDEX.md)
 
-The table follows the optimum from chapter to chapter, with the value that the optimum of the previous chapter reaches in the model of each chapter and the main settings. [Fig. 3 of the README](../README.md#the-refinements-chapter-by-chapter) draws its first two columns.
+The table follows the optimum from chapter to chapter, with the value that the optimum of the previous chapter reaches in the model of each chapter and the main settings. [Fig. 4 of the README](../README.md#the-refinements-chapter-by-chapter) draws its first two columns.
 
 <!-- begin headline -->
 | chapter | ⟨n⟩ after 10 ms, optimum of the previous chapter | ⟨n⟩ after 10 ms, optimum | 1 − P₀ after 10 ms | Δ/2π (MHz) | Ω_p/Ω_c |

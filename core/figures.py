@@ -1132,8 +1132,13 @@ def setup_figure(root):
     mm = 1e-3                                                             # um to mm
     z = np.linspace(0.0, 10.0, 400)
     w = config.MODE_RADIUS_UM * mm * np.sqrt(1 + (z / ld["zR_mm"]) ** 2)
-    h, R = config.LOADING_HEIGHT_MM, config.MOLASSES_RADIUS_MM
-    ax.add_patch(Circle((0.0, h), R, color=style.COLOR["reduced recoil"], alpha=0.3, lw=0))
+    h, R = config.LOADING_HEIGHT_MM, 0.25 * sum(config.MOLASSES_DIAMETER_MM)       # the molasses: a cloud without a sharp edge, drawn as a
+    gx = np.linspace(-3.0, 3.0, 301)                                                 # Gaussian whose 1/e^2 diameter is the middle of its range
+    gX, gZ = np.meshgrid(gx, h + gx)
+    blob = np.zeros(gX.shape + (4,))
+    blob[..., :3] = matplotlib.colors.to_rgb(style.COLOR["reduced recoil"])
+    blob[..., 3] = 0.45 * np.exp(-2 * (gX ** 2 + (gZ - h) ** 2) / R ** 2)
+    ax.imshow(blob, extent=(-3.0, 3.0, h - 3.0, h + 3.0), origin="lower", interpolation="bilinear", zorder=0.5)
     ax.fill_betweenx(z, -w, w, color=style.COLOR["closed form"], alpha=0.5, lw=0)
     ax.plot(w, z, color=style.COLOR["closed form"], lw=0.6)
     ax.plot(-w, z, color=style.COLOR["closed form"], lw=0.6)
@@ -1141,8 +1146,8 @@ def setup_figure(root):
     for x0 in (-outer, a_c):
         ax.add_patch(Rectangle((x0, -1.0), outer - a_c, 1.0, color=style.LIGHT, lw=0))
     ax.add_patch(style.Arrow((0.45, h - 1.0), (0.45, 1.0), color=style.INK, lw=0.8))
-    ax.text(0.25, h + R + 0.2, "molasses,\nradius %g mm,\n%g µK (assumed)" % (R, config.MOLASSES_TEMPERATURE_UK), fontsize=style.TEXT_MIN_PT,
-            va="bottom")
+    ax.text(0.25, h + R + 0.2, "molasses, about %g to %g mm\nacross, about %g µK" % (config.MOLASSES_DIAMETER_MM + (config.MOLASSES_TEMPERATURE_UK,)),
+            fontsize=style.TEXT_MIN_PT, va="bottom")
     ax.text(0.6, 3.0, "moving\nlattice", fontsize=style.TEXT_MIN_PT, va="center")
     ax.text(0.35, -0.5, "fiber", fontsize=style.TEXT_MIN_PT, va="center")
     ax.set(xlim=(-2.0, 2.0), ylim=(-1.0, 10.0), xlabel="distance from the axis (mm)", ylabel="height above the fiber tip (mm)")
@@ -1168,7 +1173,7 @@ def setup_figure(root):
              fontsize=style.TEXT_MIN_PT, ha="center", va="top")
     style.panel(ax2, "b", x=0.0, y=1.03)
     # (c) the end face of the fiber under my microscope (images/apparatus/calibration.json gives its scale, from the 158 um radius of the
-    # cladding, and the center of the core), with the circle inscribed in the core and the 1/e^2 radius of the mode of the model to scale
+    # cladding, and the center of the core), with its dimensions and that of the mode of the model beside it
     import json
     from PIL import Image
     apparatus = os.path.join(root, "images", "apparatus")
@@ -1182,17 +1187,14 @@ def setup_figure(root):
     ax3.set_gid("decoration")
     ax3.axis("off")
     ax3.imshow(image, extent=(-cx / scale, (image.shape[1] - cx) / scale, -(image.shape[0] - cy) / scale, cy / scale), origin="upper")
-    ax3.add_patch(Circle((0, 0), 0.5 * config.FIBER_CORE_DIAMETER_UM, fill=False, ec=style.OKABE_ITO["sky_blue"], lw=0.9,
-                         ls=(0, (1.0, 1.2))))
-    ax3.add_patch(Circle((0, 0), config.MODE_RADIUS_UM, fill=False, ec=style.COLOR["closed form"], lw=1.0, ls=style.DASHED))
     r = cal["cladding_radius_um"] * 1.08
     ax3.set(xlim=(-r, r), ylim=(-r, r))
     ax3.set_aspect("equal")
     ax3.plot([-r + 8, -r + 108], [r - 12, r - 12], color=style.INK, lw=1.6, solid_capstyle="butt")
     ax3.text(-r + 58, r - 20, "100 µm", color=style.INK, fontsize=style.TEXT_MIN_PT, ha="center", va="top")
     style.panel(ax3, "c", x=0.0, y=1.0)
-    fig.text(0.715, 0.16, "end face of the fiber\ncladding %g µm, kagome region %g µm\nhollow core %g µm (inscribed circle, "
-             "dotted)\nmodel mode 1/e² diameter %g µm (dashed)"
+    fig.text(0.715, 0.16, "end face of the fiber\ncladding %g µm, kagome region %g µm\nhollow core %g µm (inscribed circle)\n"
+             "model mode 1/e² diameter %g µm"
              % (config.FIBER_CLADDING_DIAMETER_UM, config.FIBER_KAGOME_DIAMETER_UM, config.FIBER_CORE_DIAMETER_UM, 2 * config.MODE_RADIUS_UM),
              fontsize=style.TEXT_MIN_PT, va="center", linespacing=1.5)
     save(fig, os.path.join(root, "images"), "setup", [])
