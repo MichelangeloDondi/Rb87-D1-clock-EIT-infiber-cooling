@@ -65,6 +65,7 @@ COLOR = {
     "diagonalization": OKABE_ITO["black"],
     "closed form": OKABE_ITO["orange"],
     "reduced recoil": OKABE_ITO["sky_blue"],
+    "lattice light": "#E31A1C",                   # the 1064 nm light in the drawings of the apparatus, a red apart from the annotation
 }
 # The annotations of a figure mark what its chapter adds to the model of the previous chapter, and nothing else. They take one red, a
 # crimson used for nothing else, apart from the vermilion and the reddish purple of the dark states (CIEDE2000 differences 23 and 29, still

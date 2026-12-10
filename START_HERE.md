@@ -4,13 +4,13 @@ This page is for someone who takes over the project: what to read first, how to 
 
 ## The study in three figures
 
-<img src="images/setup.png" alt="The optics of the cooling light, the loading of the atoms into the fiber and the end face of the fiber" width="760">
-
-*__README, Fig. 1. The path of the cooling light and the loading of the atoms.__ One 795 nm laser, a fiber electro-optic modulator and a double pass through an acousto-optic modulator give the four tones of the cooling (a, c), [explained from the start](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber and carried into it by a moving 1064 nm lattice (b). The fiber guides the light and the atoms in its hollow core (d).*
-
 <img src="images/concept.png" alt="EIT cooling of one atom in a site of the fiber lattice" width="760">
 
-*__README, Fig. 2. EIT cooling of an atom in the fiber lattice.__ The control and the probe counter-propagate along the fiber (a). Their dark state leaves the carrier dark and puts a narrow resonance on the red sideband of the axial motion (b), so that ⟨n⟩ falls in a few milliseconds (c). [Chapter 0](00_theory/README.md) derives all of it.*
+*__README, Fig. 1. EIT cooling of an atom in the fiber lattice.__ The control and the probe counter-propagate along the fiber (a). Their dark state leaves the carrier dark and puts a narrow resonance on the red sideband of the axial motion (b), so that ⟨n⟩ falls in a few milliseconds (c). [Chapter 0](00_theory/README.md) derives all of it.*
+
+<img src="images/setup.png" alt="The optics of the cooling light, the loading of the atoms into the fiber and the end face of the fiber" width="760">
+
+*__README, Fig. 2. The path of the cooling light and the loading of the atoms.__ One 795 nm laser, a fiber electro-optic modulator and a double pass through an acousto-optic modulator give the four tones of the cooling (a, c), [explained from the start](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber and carried into it by a moving 1064 nm lattice (b). The fiber guides the light and the atoms in its hollow core (d).*
 
 <img src="images/headline.png" alt="The mean axial occupation after 10 ms through the chapters" width="760">
 
