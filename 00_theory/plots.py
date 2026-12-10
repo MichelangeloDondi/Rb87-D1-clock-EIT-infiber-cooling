@@ -967,7 +967,7 @@ def page_content():
     leaked = pops["1,0"] + pops["1,+1"]
     high = Bs > 10.0
     mid = (Bs > 0.12) & (Bs < 3.5)
-    v.update(p10_1mG=pct(pat("1,0", 1e-3)), p10_1G=pct(pat("1,0", 1.0)), p11_1G=pct(pat("1,+1", 1.0)),
+    v.update(nbar7="%.2f" % ch["o7"]["nbar_start"], p10_1mG=pct(pat("1,0", 1e-3)), p10_1G=pct(pat("1,0", 1.0)), p11_1G=pct(pat("1,+1", 1.0)),
              p10_hf=pct(pat("1,0", ch["hf_B"])), p11_hf=pct(pat("1,+1", ch["hf_B"])), p11_50=pct(pat("1,+1", Bs[-1])),
              leak_min=pct(leaked[high].min()), leak_min_B="%.0f" % Bs[high][np.argmin(leaked[high])],
              n_min_B="%.0f" % Bs[high][np.argmin(nh[high])], n_50=pages.nval(nh[-1]), f_50=pages.factor(nh[-1] / nh[high].min()),

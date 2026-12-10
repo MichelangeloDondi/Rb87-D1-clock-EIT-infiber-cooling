@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [Axial-motion truncation](#axial-motion-truncation) · [Numerical routes](#numerical-routes) · [Model approximations](#model-approximations) · [Reproduction](#reproduction)
+**Contents:** [Axial-motion truncation](#axial-motion-truncation) · [Numerical routes](#numerical-routes) · [Refinement of the field and the two-photon detuning](#refinement-of-the-field-and-the-two-photon-detuning) · [Model approximations](#model-approximations) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 Each number of the chapter is compared with a refined computation or with a model that removes one of its approximations. The figures below are drawn from [`results/`](../results/) by [`plots.py`](../plots.py), and [`checks.py`](../checks.py) asserts every comparison. Unless stated otherwise, the values refer to the optimum for the initial temperature of 200/30 µK after 10 ms.
@@ -31,6 +31,10 @@ Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->less th
 <!-- end routes -->
 
 The largest relative change of a route is below <!--v:routes_largest-->3 × 10⁻⁷<!--/v-->. [`checks.py`](../checks.py) also recomputes ⟨n⟩ after 10 ms at the stored settings of the optimum for 200/30 µK, and requires agreement with the stored value within 10⁻⁶.
+
+## Refinement of the field and the two-photon detuning
+
+The search of the optimum stops when its steps fall below 10 mG in the field and 0.2 kHz in δ_eff. Searched again with these two coordinates alone, from the minima of the stored scans, to <!--v:refine_B_tol-->1<!--/v--> mG and <!--v:refine_d_tol-->0.05<!--/v--> kHz (`run.py refine`, <!--v:refine_evals-->21<!--/v--> evaluations), the field moves from <!--v:refine_B0-->+59 mG<!--/v--> to <!--v:refine_B-->+59.7 mG<!--/v--> and δ_eff from <!--v:refine_d0-->+25.77<!--/v--> to <!--v:refine_d-->+29.38<!--/v--> kHz, which <!--v:refine_sign-->lowers<!--/v--> ⟨n⟩ after 10 ms by <!--v:refine_change-->0.2<!--/v--> percent. The pages quote the optimum of the search, whose ⟨n⟩ is within this change of the refined one.
 
 ## Model approximations
 

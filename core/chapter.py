@@ -257,7 +257,8 @@ def trajectories(directory, problem, content):
                abs(q["difference"]) < TR.SIGNIFICANCE * q["difference_sem"], "%+.2e +- %.1e, %.1f percent of <n>" % (
                    q["difference"], q["difference_sem"], 100 * q["difference_sem"] / v["reference"]["n_10ms"]))
     ref = v["reference"]
-    report("a second run of the trajectories of the validation reproduces <n> after 10 ms of the optimum within three standard errors",
+    report("the reference of the validation, an independent run with other random numbers, agrees with <n> after 10 ms of the optimum "
+           "within three standard errors",
            abs(ref["n_10ms"] - o["n_10ms"]) < 3 * np.hypot(ref["sem"], o["n_10ms_sem"]),
            "%.4e +- %.1e against %.4e +- %.1e" % (ref["n_10ms"], ref["sem"], o["n_10ms"], o["n_10ms_sem"]))
     m = optimize.load(results, "map.json")

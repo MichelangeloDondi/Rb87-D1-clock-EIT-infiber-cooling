@@ -135,6 +135,8 @@ def page_content():
     # on details/MODEL.md only: README.md stands at its 700 words without it (core/test_chapters.py)
     readme["annotations"] = pages.annotation_caption(HERE, ["details/MODEL.md"], "fig1_scheme", CLAUSES)
     content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}
+    if os.path.exists(os.path.join(RESULTS, "refined_field.json")):         # the field and delta_eff refined (run.py refine)
+        vvalues.update(pages.refine_values(RESULTS))
     content["details/VALIDATION.md"] = (vblocks, vvalues)
     content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER)        # navigation, result, details bar, contents
     PROBLEM.settings(np.array(o["refinement"]["x"]))

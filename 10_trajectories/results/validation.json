@@ -1,29 +1,110 @@
 {
- "trajectories": 30044,
+ "x": [
+  1.5750000000000006,
+  -0.9481250000000001,
+  81.5,
+  7.774999999999999,
+  -956.2339999999999,
+  -0.3010299956639812,
+  0.054781046439008385
+ ],
+ "start": "default",
+ "mode": 300,
+ "workers": 6,
+ "seconds": 15775.645187854767,
+ "streams": [
+  "thresholds",
+  "channels",
+  "kicks",
+  "other"
+ ],
+ "cloud": 120012,
+ "batch": 5000,
+ "groups": 25,
+ "complete_groups": 25,
+ "deadline_hours": 12.0,
+ "trajectories": 120012,
  "significance": 2.5,
  "reference": {
-  "n_10ms": 0.018174206548153354,
-  "sem": 0.0005627908350588717
+  "n_10ms": 0.017242125129727105,
+  "sem": 0.0002927965922420775,
+  "trapped": 0.979002099790021,
+  "cost": {
+   "trajectories": 120012,
+   "cpu_per_trajectory_s": 0.11845678969603039,
+   "wall_per_trajectory_s": 0.14544832297604438,
+   "builds": 16,
+   "build_cpu_s": 345.1437329999997,
+   "max_process_gb": 1.180419921875
+  }
  },
  "nodes": {
   "what": "256 instead of 128 radii of the local generators",
-  "n_10ms": 0.01808910411946153,
-  "sem": 0.0006244405339865866,
-  "difference": -0.00021047601975479407,
-  "difference_sem": 0.0007750448149861544
+  "n_10ms": 0.01721857284342792,
+  "sem": 0.0002722278353783222,
+  "difference": -8.537987811095527e-05,
+  "difference_sem": 0.00034834834147050937,
+  "difference_relative": -0.004951818727017126,
+  "difference_relative_sem": 0.0202033298592598,
+  "within": true,
+  "unpaired_sem": 0.0003997972470932489,
+  "pairs": 117027,
+  "correlation": 0.22908105650808863,
+  "correlation_pearson": 0.2425220328536724,
+  "trapped": 0.9792604072926041,
+  "cost": {
+   "trajectories": 120012,
+   "cpu_per_trajectory_s": 0.13193960663933607,
+   "wall_per_trajectory_s": 0.16756810640901762,
+   "builds": 24,
+   "build_cpu_s": 1030.5706420000015,
+   "max_process_gb": 1.180419921875
+  }
  },
  "step": {
   "what": "time step of 0.5 instead of 1 \u00b5s",
-  "n_10ms": 0.017314347747202988,
-  "sem": 0.0005717331257875776,
-  "difference": -0.0008101107158083945,
-  "difference_sem": 0.0006957876277575625
+  "n_10ms": 0.017206106308172073,
+  "sem": 0.0002775193338490472,
+  "difference": 5.9408111559179616e-05,
+  "difference_sem": 0.0003273454919813382,
+  "difference_relative": 0.00344552142570606,
+  "difference_relative_sem": 0.01898521728142215,
+  "within": true,
+  "unpaired_sem": 0.00040341892009249184,
+  "pairs": 117014,
+  "correlation": 0.27614526707739284,
+  "correlation_pearson": 0.2883015304335757,
+  "trapped": 0.9791770822917708,
+  "cost": {
+   "trajectories": 120012,
+   "cpu_per_trajectory_s": 0.228809350589941,
+   "wall_per_trajectory_s": 0.2726444137321688,
+   "builds": 19,
+   "build_cpu_s": 414.5592989999991,
+   "max_process_gb": 1.180419921875
+  }
  },
  "levels": {
   "what": "38 instead of 32 axial levels of each site, the start included",
-  "n_10ms": 0.016907098029036942,
-  "sem": 0.0005626118237044109,
-  "difference": -0.0011119860095711062,
-  "difference_sem": 0.0007283440880262462
+  "n_10ms": 0.017256447863979507,
+  "sem": 0.00028688902058250664,
+  "difference": 2.0836852974164057e-05,
+  "difference_sem": 0.0002445118286820589,
+  "difference_relative": 0.0012084851964239195,
+  "difference_relative_sem": 0.014181072625467533,
+  "within": true,
+  "unpaired_sem": 0.00040992091256651365,
+  "pairs": 117368,
+  "correlation": 0.6447110494075371,
+  "correlation_pearson": 0.652099079502053,
+  "trapped": 0.9790437622904377,
+  "cost": {
+   "trajectories": 120012,
+   "cpu_per_trajectory_s": 0.15172424318401492,
+   "wall_per_trajectory_s": 0.18381183750092323,
+   "builds": 25,
+   "build_cpu_s": 593.0144629999961,
+   "max_process_gb": 1.180419921875
+  }
  }
 }

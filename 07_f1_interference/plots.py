@@ -56,10 +56,14 @@ def second_detuning(model):
 
 
 def field():
-    """the field study without the noise averages at the other search: that search, with the acousto-optic shift of the opposite sign, ends
-    at its limit of iterations rather than at an optimum, so that its sensitivity to the field is not that of an optimum"""
+    """the field study, with the noise averages at another search only when they belong to the optimum at high field, the best of the
+    searches recorded beside the optimum with a field above 10 G"""
     fd = O.load(RESULTS, "field.json")
-    fd["noise"].pop("other", None)
+    other = fd["noise"].get("other")
+    high = [q for q in O.load(RESULTS, "optimum.json")["refinement"].get("other_searches", []) if abs(q["x"][6]) > 10.0]
+    best = min(high, key=lambda q: q["n_10ms"], default=None)
+    if other is not None and (best is None or abs(other["B_G"] - best["x"][6]) > 1e-9):
+        fd["noise"].pop("other")
     return fd
 
 
@@ -166,6 +170,8 @@ def page_content():
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig1_scheme", CLAUSES)
     content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}
+    if os.path.exists(os.path.join(RESULTS, "refined_field.json")):         # the field and delta_eff refined (run.py refine)
+        vvalues.update(pages.refine_values(RESULTS))
     content["details/VALIDATION.md"] = (vblocks, vvalues)
     content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER)        # navigation, result, details bar, contents
     PROBLEM.settings(np.array(o["refinement"]["x"]))

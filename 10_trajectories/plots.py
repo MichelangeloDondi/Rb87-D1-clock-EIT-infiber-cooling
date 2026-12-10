@@ -55,8 +55,8 @@ def validation_blocks(fixed, v):
                         "over the master equation, with its standard error (band), and (b) their difference in standard errors, with the band "
                         "of two standard errors (dotted).*" % (FIGURES["rest"], CHAPTER, fixed["count"]),
                   numerics="![Numerical parameters](../images/%s.png)\n\n*__Fig. V%d.2. Numerical parameters.__ The paired difference of ⟨n⟩ "
-                           "after 10 ms of the subset at the optimum with each change from the reference, in percent of the reference, with "
-                           "its standard error (bar) and %g standard errors (dotted).*" % (FIGURES["numerics"], CHAPTER, v["significance"]))
+                           "after 10 ms of the cloud of the validation with each change from the reference, on the same trajectories, in percent "
+                           "of the reference, with its standard error (bar) and %g standard errors (dotted).*" % (FIGURES["numerics"], CHAPTER, v["significance"]))
     lost = lambda x: pages._fraction(max(x, 0.0)) if x > 0 else "0"
     values = {}
     for k, atom in enumerate(fixed["atoms"]):
