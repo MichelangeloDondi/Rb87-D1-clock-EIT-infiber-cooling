@@ -54,4 +54,25 @@ report("gravity lowers the barrier toward the site below by m g d / 2", abs(lowe
        "%.6e against %.6e of the depth" % (lowering, G["barrier"]))
 report("the zero-point amplitude of the gravity coupling is that of the Lamb-Dicke parameter",
        abs(G["x0_nm"] * 1e-9 * 2 * np.pi / (k.D1["wavelength_nm"] * 1e-9) / eta - 1) < 1e-12, "x0 = %.3f nm" % G["x0_nm"])
+
+# the collisions of two atoms in one site: the density of one atom at the place of the other against a numerical integral of the product of
+# two Gaussian distributions, the mean relative speed against the Maxwell distribution of the relative velocity (reduced mass m / 2), and
+# the axial width against its two limits, the ground state and the classical k_B T / m omega_z^2
+sr, sz = 6.6e-6, 28e-9
+dens = np.prod([quad(lambda x, s=s: (np.exp(-x ** 2 / (2 * s ** 2)) / (np.sqrt(2 * np.pi) * s)) ** 2, -10 * s, 10 * s, epsrel=1e-12)[0]
+                for s in (sr, sr, sz)])
+report("the pair density of two Gaussian distributions is 1 / (8 pi^(3/2) s_r^2 s_z)", abs(dens * 8 * np.pi ** 1.5 * sr ** 2 * sz - 1) < 1e-9,
+       "%.4e m^-3" % dens)
+T0, mu = 200e-6, k.MASS / 2
+f = lambda v: 4 * np.pi * v ** 2 * (mu / (2 * np.pi * k.KB * T0)) ** 1.5 * np.exp(-mu * v ** 2 / (2 * k.KB * T0))
+vmean = quad(lambda v: v * f(v), 0, 5.0, epsrel=1e-12)[0]
+report("the mean relative speed is (16 k_B T / pi m)^(1/2)", abs(vmean / np.sqrt(16 * k.KB * T0 / (np.pi * k.MASS)) - 1) < 1e-9,
+       "%.4f m/s at 200 uK" % vmean)
+t_ground, t_hot = T.pair_collision_time_s(200.0, 0.0), T.pair_collision_time_s(200.0, 1e4)
+wz = 2 * np.pi * T.axial_frequency_kHz() * 1e3
+sz_ground = np.sqrt(k.HBAR / (2 * k.MASS * wz))
+sz_hot = np.sqrt(k.KB * 1e-2 / (k.MASS * wz ** 2))
+report("the collision time follows the axial width in both limits", abs(t_hot / t_ground / (sz_hot / sz_ground) - 1) < 1e-3,
+       "%.3f s in the ground state, %.3f s in the site at 200/30 uK" % (t_ground, T.pair_collision_time_s(200.0, 30.0)))
+
 finish()

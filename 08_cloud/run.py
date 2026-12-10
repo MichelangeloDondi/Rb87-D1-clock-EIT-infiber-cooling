@@ -13,6 +13,8 @@
                                                             equal mixtures over F = 1, F = 2 and all eight ground sublevels
     python run.py highfield     results/optimum.json        the default start searched again from the optimum at high field of
                                                             chapter 7, recorded beside the optimum, the better of the two kept
+    python run.py continue      results/optimum.json        continues a search recorded beside the optimum that ended at its limit
+                                                            of iterations, until it converges
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 7 for a cloud of atoms frozen at thermal radial positions across the core (core.cloud.CloudProblem): <n> is
@@ -73,8 +75,10 @@ STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st
               quadrature=lambda st: cloud.run_quadrature(PROBLEM, RESULTS))
 STAGES["start_states"] = lambda st: MF.run_start_states(PROBLEM, RESULTS)
 STAGES["highfield"] = lambda st: MF.run_optimum(PROBLEM, RESULTS, None, "default", expand=8.0, restart_from=high_field())
-ONCE = {"highfield", "start_states", "map", "transfer", "previous", "sites", "quadrature"}
-ORDER = ["optimum:default", "resume:default", "map", "validation:default", "previous", "sites", "quadrature", "start_states"]
+STAGES["continue"] = lambda st: MF.run_continue(PROBLEM, RESULTS, st)
+ONCE = {"continue", "highfield", "start_states", "map", "transfer", "previous", "sites", "quadrature"}
+ORDER = ["optimum:default", "resume:default", "map", "validation:default", "previous", "sites", "quadrature", "start_states",
+         "highfield", "continue"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

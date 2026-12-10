@@ -1,4 +1,4 @@
-# 15. Photon scattering from the lattice
+# 16. Photon scattering from the lattice
 
 [← All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
