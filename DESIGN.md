@@ -12,7 +12,7 @@ The study cools on the D1 line, 5S₁/₂ → 5P₁/₂, not on D2. The excited 
 
 ## Magnetic field along the fiber
 
-Light inside the hollow core travels along z, and the guided fundamental mode is nearly a plane wave, so that its electric field is transverse to z. With the field, and with it the quantization axis, along z, each beam can be purely σ⁺ or purely σ⁻: the backward beam drives the probe leg |1,−1⟩ → |2′,0⟩ with σ⁺, the forward beam drives the control leg |2,+1⟩ → |2′,0⟩ with σ⁻, and neither has a π component. Counter-propagation supplies the axial momentum ħ(k_p − k_c) of the two-photon transition ([below](#counter-propagating-probe-and-control)). A transverse component of the field tilts the quantization axis and gives each beam π and opposite-σ components, which open transitions out of the dark state ([chapter 0, Sect. 0.2](00_theory/details/MODEL.md#02-model)). The model of chapter 6 includes such a tilt ([Appendix 6](06_second_dark_state/details/APPENDIX.md)), and chapters 6 and 7 compute the cooling against the field and averaged over field noise. A field across the fiber is a different scheme, discussed below.
+Light inside the hollow core travels along z, and the guided fundamental mode is nearly a plane wave, so that its electric field is transverse to z. With the field, and with it the quantization axis, along z, each beam can be purely σ⁺ or purely σ⁻: the backward beam drives the probe leg |1,−1⟩ → |2′,0⟩ with σ⁺, the forward beam drives the control leg |2,+1⟩ → |2′,0⟩ with σ⁻, and neither has a π component. Counter-propagation supplies the axial momentum ħ(k_p − k_c) of the two-photon transition ([below](#counter-propagating-probe-and-control)). A transverse component of the field tilts the quantization axis and gives each beam π and opposite-σ components, which open transitions out of the dark state ([chapter 0, Sect. 0.17](00_theory/details/SUBLEVELS.md#017-light-along-the-fiber-and-its-selection-rules)). The model of chapter 6 includes such a tilt ([Appendix 6](06_second_dark_state/details/APPENDIX.md)), and chapters 6 and 7 compute the cooling against the field and averaged over field noise. A field across the fiber is a different scheme, discussed below.
 
 ## Sign of the field
 
@@ -34,7 +34,7 @@ Chapters 6 and 7 find two optima of the field along the fiber, and the choice be
 
 ## Counter-propagating probe and control
 
-The dark state depends on the atom's position through the phase difference of the two fields, e^{i(k_p − k_c)z}. Co-propagating beams have k_p − k_c ≈ 0, so the dark state does not couple to the motion and the light only heats, whereas counter-propagating beams give k_p − k_c ≈ 2k and the effective Lamb–Dicke parameter 2η that the cooling needs ([chapter 0, Sect. 0.5](00_theory/details/MOTION.md#05-motional-coupling-and-why-the-fields-counter-propagate)).
+The dark state depends on the atom's position through the phase difference of the two fields, e^{i(k_p − k_c)z}. Co-propagating beams have k_p − k_c ≈ 0, so the dark state does not couple to the motion and the light only heats, whereas counter-propagating beams give k_p − k_c ≈ 2k and the effective Lamb–Dicke parameter 2η that the cooling needs ([chapter 0, Sect. 0.8](00_theory/details/MOTION.md#08-the-coupling-of-the-dark-state-to-the-motion)).
 
 ## Which leg carries the strong field
 

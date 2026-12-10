@@ -248,6 +248,41 @@ report("a block arrow cut by the edge of its axes is refused, the same arrow ins
        refused(cut) and not refused(annotated))
 report("core.style.annotate places the block arrow in free space and passes, and refuses where there is none",
        not refused(free) and raises(crowded))
+def body_turn(v):
+    """the angle by which the body of a block arrow of vertices v turns from its tail to its head, from the direction of its axis at
+    both ends"""
+    left, right = style._sides(v)
+    axis = 0.5 * (left + right)[:style.BLOCK_SAMPLES[0]]
+    t0, t1 = axis[-2] - axis[-1], axis[0] - axis[1]
+    return abs(np.arctan2(t0[1], t0[0]) - np.arctan2(t1[1], t1[0]))
+
+
+def design():
+    """the block arrow of annotated() and the one of the legend sample of the annotations: each body turns by BLOCK_BEND from its round
+    tail to its head; the head points along the direction given; the shadow is soft, the faint copies of the arrow at its offset and
+    around it; and the light and the shade follow the curve. Returns (the turn of the arrow, of the sample, the copies of the shadow, the
+    bands of light and shade, the heading of the arrow)"""
+    fig = annotated()
+    a = next(p for p in fig.axes[0].patches if p.get_gid() == style.GID_ARROW)
+    v = style._display(a)
+    shadow, light, _ = a.annotation_parts
+    key, label, handler = style.legend_entry()
+    leg = fig.axes[0].legend([key], [label], handler_map=handler, loc="lower right")
+    fig.canvas.draw()
+    sample = next(iter(leg.findobj(lambda c: c.get_gid() == style.GID_KEY and type(c).__name__ == "Polygon" and c.get_fill() and
+                                   matplotlib.colors.to_hex(c.get_facecolor()) == style.ANNOTATION.lower())))
+    out = body_turn(v), body_turn(sample.get_xy()), len(shadow.get_paths()), len(light.get_paths()), style.block_heading(v)
+    plt.close(fig)
+    return out
+
+
+turn, sample_turn, copies, bands, heading = design()
+report("the block arrow curves: its body turns by BLOCK_BEND from its round tail to its head, which points along its direction, with a soft "
+       "shadow of faint copies and a light and a shade that follow the curve; the legend sample has the same curve",
+       abs(turn - style.BLOCK_BEND) < 0.05 and abs(sample_turn - style.BLOCK_BEND) < 0.05 and copies == 1 + 2 * style.SHADOW_RINGS and
+       bands == len(style.LIGHT_BANDS) + 1 and np.allclose(heading, (1.0, 0.0), atol=1e-6) and
+       abs(1.0 - np.prod([1.0 - b[2] for b in style.LIGHT_BANDS]) - style.LIGHT_ALPHA) < 1e-9,
+       "the body turns by %.3f rad in the figure and %.3f in the legend" % (turn, sample_turn))
 red, lit, verm = gray_contrast()
 report("in grayscale the light band reads apart from the red of a block arrow, and the red apart from the vermilion",
        lit - red > 0.2 and verm - red > 0.15, "gray %.2f, lit %.2f, vermilion %.2f" % (red, lit, verm))

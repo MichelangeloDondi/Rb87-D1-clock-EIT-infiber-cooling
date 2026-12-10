@@ -28,7 +28,7 @@ and imparts the recoil exp[isη(a + a†)] on absorption.
 
 ## B. Coherent block
 
-The probe on |1,−1⟩ → |2′,0⟩ and the control on |2,+1⟩ → |2′,0⟩ form the Λ system of chapters 0 to 2. These two couplings enter the Hamiltonian, in the frame rotating with the two tones, exactly as in Eq. (0.1), with the recoil of the absorbed photon. The three states form the coherent block: its density matrix, including all motional coherences, is evolved by the master equation.
+The probe on |1,−1⟩ → |2′,0⟩ and the control on |2,+1⟩ → |2′,0⟩ form the Λ system of chapters 0 to 2. These two couplings enter the Hamiltonian, in the frame rotating with the two tones, exactly as in Eq. (0.17), with the recoil of the absorbed photon. The three states form the coherent block: its density matrix, including all motional coherences, is evolved by the master equation.
 
 ## C. Adiabatic elimination of off-resonant couplings
 

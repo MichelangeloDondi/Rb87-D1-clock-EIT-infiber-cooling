@@ -1,5 +1,6 @@
-"""The checks of chapter 0: every closed form against the eigenvalues of the non-Hermitian Hamiltonian, the exact identities of the cooling
-condition, and the pages and figures (core/chapter.py). One line PASS or FAIL per check.
+"""The checks of chapter 0: every closed form against a computation without its approximations (the stationary state of the master
+equation, the eigenvalues of the non-Hermitian Hamiltonian, the diagonalization of core/structure.py, the spectrum of core/spectrum.py), the
+exact identities of the cooling condition, and the pages and figures (core/chapter.py). One line PASS or FAIL per check.
 
     python checks.py
 """
@@ -10,40 +11,151 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from core import chapter, optimize, dressed as D          # noqa: E402
+from core import chapter, optimize, dressed as D, structure, constants as K          # noqa: E402
 from core.checks import report, finish                     # noqa: E402
 import plots                                                # noqa: E402
 
 rel = lambda a, b: abs(a / b - 1)
 t = optimize.load(plots.RESULTS, "theory.json")
 Delta, G = 2 * np.pi * t["Delta_MHz"], 2 * np.pi * t["Gamma_MHz"]
+
+# the two-level atom, Sect. 0.2
+c = t["two_level"]["check"]
+worst = max(rel(q["rate_bloch"], q["rate_closed"]) for q in c)
+report("scattering rate of the two-level atom, Eq. (0.3), against the stationary state of its master equation, within 1e-8", worst < 1e-8,
+       "largest deviation %.1e" % worst)
+far = [q for q in c if abs(q["D_MHz"]) >= 10 * t["Gamma_MHz"]]
+worst = max(rel(q["shift_eigen"], q["shift_closed"]) for q in far)
+report("light shift of the two-level atom, Eq. (0.2), against the non-Hermitian eigenvalue within (Gamma / D)^2 for |D| >= 10 Gamma",
+       all(rel(q["shift_eigen"], q["shift_closed"]) < (t["Gamma_MHz"] / q["D_MHz"]) ** 2 for q in far), "largest deviation %.1e" % worst)
+weak = [q for q in far if abs(q["D_MHz"]) >= 100 * t["Gamma_MHz"]]
+worst = max(rel(q["width_eigen"], D.scattering_rate(2 * np.pi * q["D_MHz"], 2 * np.pi * q["Omega_MHz"], G) / (2 * np.pi)) for q in weak)
+report("far from resonance the width of the light-shifted ground state is the scattering rate, Eq. (A3), within 1e-3", worst < 1e-3,
+       "largest deviation %.1e" % worst)
+a = t["two_level"]["at_Delta"]
+report("the ground state of Table 0.1 dressed by the control alone lies omega_z above its bare energy within 1e-3",
+       rel(a["shift_kHz"], t["omega_z_kHz"]) < 1e-3, "%.3f kHz against %.3f kHz" % (a["shift_kHz"], t["omega_z_kHz"]))
+
+# the dark state, Sect. 0.4
+d = t["interference"]
+report("the sum of the two paths vanishes at the relative phase pi and is twice either path at 0, Eq. (0.5)",
+       np.min(d["total"]) < 1e-9 and abs(d["total"][0] - 2) < 1e-12 and abs(d["phi"][int(np.argmin(d["total"]))] - np.pi) < 1e-2)
+
+# the dressed states and the spectrum, Sects. 0.5 and 0.6
 dr = t["dressed"]["check"]
-bound = max((G / np.hypot(Delta, 2 * np.pi * c["Omega_MHz"])) ** 2 for c in dr)
-worst = max(rel(c["shift_MHz"], D.narrow_shift(Delta, 2 * np.pi * c["Omega_MHz"]) / (2 * np.pi)) for c in dr)
-report("light shift of the narrow state, Eq. (0.7), against diagonalization within the secular bound (Gamma / sqrt(Delta^2 + Omega^2))^2",
+bound = max((G / np.hypot(Delta, 2 * np.pi * q["Omega_MHz"])) ** 2 for q in dr)
+worst = max(rel(q["shift_MHz"], D.narrow_shift(Delta, 2 * np.pi * q["Omega_MHz"]) / (2 * np.pi)) for q in dr)
+report("light shift of the narrow state, Eq. (0.10), against diagonalization within the secular bound (Gamma / sqrt(Delta^2 + Omega^2))^2",
        worst < 2 * bound, "largest deviation %.1e, bound %.1e" % (worst, bound))
-worst = max(max(rel(c["width_plus_MHz"], D.dressed_widths(Delta, 2 * np.pi * c["Omega_MHz"], G)[0] / (2 * np.pi)),
-                rel(c["width_minus_MHz"], D.dressed_widths(Delta, 2 * np.pi * c["Omega_MHz"], G)[1] / (2 * np.pi))) for c in dr)
-report("widths of the dressed states, Eq. (0.8), against diagonalization within the secular bound (Gamma / sqrt(Delta^2 + Omega^2))^2",
+worst = max(max(rel(q["width_plus_MHz"], D.dressed_widths(Delta, 2 * np.pi * q["Omega_MHz"], G)[0] / (2 * np.pi)),
+                rel(q["width_minus_MHz"], D.dressed_widths(Delta, 2 * np.pi * q["Omega_MHz"], G)[1] / (2 * np.pi))) for q in dr)
+report("widths of the dressed states, Eq. (0.11), against diagonalization within the secular bound (Gamma / sqrt(Delta^2 + Omega^2))^2",
        worst < 2 * bound, "largest deviation %.1e, bound %.1e" % (worst, bound))
 f = t["fano"]["check"]
-worst = max(rel(c["eigen"], c["closed"]) for c in f if c["closed"] > 0)
-report("excitation spectrum, Eq. (0.10), against diagonalization extrapolated to a vanishing probe, within 1e-3", worst < 1e-3,
+worst = max(rel(q["eigen"], q["closed"]) for q in f if q["closed"] > 0)
+report("excitation spectrum, Eq. (0.13), against diagonalization extrapolated to a vanishing probe, within 1e-3", worst < 1e-3,
        "largest deviation %.1e" % worst)
-report("the excitation spectrum vanishes on the dark resonance", all(c["eigen"] < 1e-9 for c in f if c["closed"] == 0))
+report("the excitation spectrum vanishes on the dark resonance", all(q["eigen"] < 1e-9 for q in f if q["closed"] == 0))
+fz = t["fano"]
+narrow = np.array(fz["narrow_re"]) + 1j * np.array(fz["narrow_im"])
+broad = np.array(fz["broad_re"]) + 1j * np.array(fz["broad_im"])
+report("the two dressed-state amplitudes of Eq. (0.14), stored as 2A/S_0, add up to the spectrum of Eq. (0.13), S/S_0 = -Im(2A/S_0)",
+       np.max(np.abs(-np.imag(narrow + broad) - np.array(fz["zoom"]))) < 1e-9 * max(fz["zoom"]))
+at0 = fz["at_zero"]
+report("at delta = 0 the two amplitudes are equal and opposite, Eq. (0.15)",
+       abs(at0["narrow"][0] + at0["broad"][0]) < 1e-12 * abs(at0["narrow"][0]) and abs(at0["narrow"][1] + at0["broad"][1]) < 1e-12 * abs(at0["narrow"][0]))
+between = [q for q in f if q["closed"] > 0 and abs(q["delta_MHz"]) <= 1e-3 * t["omega_z_kHz"] + 1e-9]
+worst = max(rel(q["form"], q["closed"]) for q in between)
+report("the form of Fano, Eq. (0.16), against Eq. (0.13) between the two sidebands within Gamma / Delta, the order of its approximation",
+       worst < t["Gamma_MHz"] / t["Delta_MHz"], "largest deviation %.1e" % worst)
+
+# the motion and the rates, Sects. 0.8 to 0.11
+s = t["sidebands"]
+report("the dark state has no carrier coupling at any order in eta, Eq. (0.19)", max(s["carrier"]) < 1e-24)
+n = np.array(s["n"])
+low = n[(n >= 1) & (n <= 3)]
+worst = max(rel(s["red"][k], s["red_ld"][k]) for k in low)
+report("the first red sideband of the dark state is (2 eta)^2 n to order (2 eta)^2 (2n + 1) for n <= 3, Eq. (0.20)",
+       all(rel(s["red"][k], s["red_ld"][k]) < (2 * t["eta"]) ** 2 * (2 * k + 1) for k in low), "largest deviation %.1e" % worst)
+dirs = t["directions"]
+report("the master equation cools with counter-propagating fields and not with co-propagating ones (Sect. 0.8)",
+       dirs["counter"]["n_10ms"] < 1e-3 * dirs["nbar"] and rel(dirs["co"]["n_10ms"], dirs["nbar"]) < 1e-2,
+       "%.2e and %.3f from %.3f" % (dirs["counter"]["n_10ms"], dirs["co"]["n_10ms"], dirs["nbar"]))
 r = t["rates"]["check"]
-worst = max(max(rel(c["A_minus"], c["A_minus_closed"]), rel(c["A_plus"], c["A_plus_closed"])) for c in r)
-report("cooling and heating rates, Eq. (0.15), against diagonalization with the motion at eta/10 within 1e-3", worst < 1e-3,
+worst = max(max(rel(q["A_minus"], q["A_minus_closed"]), rel(q["A_plus"], q["A_plus_closed"])) for q in r)
+report("cooling and heating rates, Eq. (0.22), against diagonalization with the motion at eta/10 within 1e-3", worst < 1e-3,
        "largest deviation %.1e" % worst)
 a = t["rates"]["at_condition"]
-report("at the cooling condition the stationary <n> is (Gamma / 4 Delta)^2, Eq. (0.20)", rel(a["n_ss"], t["rates"]["floor"]) < 1e-10,
+report("at the cooling condition the stationary <n> is (Gamma / 4 Delta)^2, Eq. (0.27)", rel(a["n_ss"], t["rates"]["floor"]) < 1e-10,
        "%.12e against %.12e" % (a["n_ss"], t["rates"]["floor"]))
-report("at the cooling condition delta_+ = omega_z, Eq. (0.19)", rel(a["shift_kHz"], t["omega_z_kHz"]) < 1e-10)
-report("at the cooling condition gamma_+ = Gamma omega_z / (Delta + 2 omega_z), Eq. (0.21)",
+report("at the cooling condition delta_+ = omega_z, Eq. (0.26)", rel(a["shift_kHz"], t["omega_z_kHz"]) < 1e-10)
+report("at the cooling condition gamma_+ = Gamma omega_z / (Delta + 2 omega_z), Eq. (0.28)",
        rel(a["width_kHz"], 1e3 * t["Gamma_MHz"] * t["omega_z_kHz"] / (1e3 * t["Delta_MHz"] + 2 * t["omega_z_kHz"])) < 1e-10)
-weak = [c for c in t["weak_probe"] if c["ratio"] <= 0.02]
-worst = max(max(abs(c["minus"] - 1), abs(c["plus"] - 1)) for c in weak)
-report("Eq. (0.16): the rates are (2 eta)^2 times the spectrum at the sidebands, within 1e-3 for r <= 0.02", worst < 1e-3,
-       "largest deviation %.1e" % worst)
+weak = [q for q in t["weak_probe"] if q["ratio"] <= plots.WEAK_RMAX]
+worst = max(max(abs(q["minus"] - 1), abs(q["plus"] - 1)) for q in weak)
+report("Eq. (0.23): the rates are (2 eta)^2 times the spectrum at the sidebands, within %g for r <= %g" % (plots.WEAK_TOL, plots.WEAK_RMAX),
+       worst < plots.WEAK_TOL, "largest deviation %.1e" % worst)
+
+# the D1 line, Sects. 0.15 to 0.19
+z = t["zeeman"]
+worst = max(max(z[lv]["breit_rabi_dev_Hz"]) for lv in ("5S1/2", "5P1/2"))
+report("the formula of Breit and Rabi, Eq. (0.31), against the diagonalization of core/structure.py within 1e-3 Hz up to 40 G", worst < 1e-3,
+       "largest deviation %.1e Hz" % worst)
+report("the clock field of Eq. (0.34) against the diagonalization without the lattice light within 1e-4 G",
+       abs(z["clock_field_estimate_G"] - z["clock_field_free_G"]) < 1e-4, "%.6f G against %.6f G" % (z["clock_field_estimate_G"], z["clock_field_free_G"]))
+dev = np.max(np.abs(np.array(z["clock_expansion_kHz"]) - np.array(z["clock_kHz"])))
+report("the clock pair to second order, Eq. (0.33), against the diagonalization within 0.1 kHz up to 8 G", dev < 0.1, "%.2e kHz" % dev)
+report("the Lande factors of Eq. (0.32): +-1/2 in 5S1/2 and +-1/6 in 5P1/2 within 1 percent",
+       all(abs(abs(x) - 0.5) < 5e-3 for x in z["g_F"]["5S1/2"]) and all(abs(abs(x) - 1 / 6) < 1.7e-3 for x in z["g_F"]["5P1/2"]),
+       "%s, %s" % (z["g_F"]["5S1/2"], z["g_F"]["5P1/2"]))
+fl = t["field"]
+br = fl["branching"]
+report("|2',0> decays to the clock pair with the branching ratio 1/3 and leaves it with 2/3 (Sect. 0.18)",
+       abs(br["1,-1"] + br["2,1"] - 1 / 3) < 1e-12 and abs(sum(br.values()) - 1) < 1e-12)
+
+# the magnetic field, Sects. 0.20 to 0.24
+report("the second pair moves against the clock pair by (g_J - g_I) mu_B / 2h at zero field, Eq. (0.36), within 1e-3",
+       rel(fl["slope_kHz_per_G"], fl["linear_kHz_per_G"]) < 1e-3, "%.4f against %.4f kHz/G" % (fl["slope_kHz_per_G"], fl["linear_kHz_per_G"]))
+report("the light shift of the second system is 2/3 of that of the clock pair within 1 percent, Eq. (0.37)",
+       rel(fl["narrow2_kHz"], 2 / 3 * fl["narrow_kHz"]) < 1e-2, "%.2f against %.2f kHz" % (fl["narrow2_kHz"], fl["narrow_kHz"]))
+report("at the field of Eq. (0.38) the narrow resonance of the second system lies on the red sideband: its spectrum there is within 1 percent of S_0",
+       fl["S2_red"] > 0.99, "%.4f" % fl["S2_red"])
+B = np.array(fl["B_G"])
+worst = max(np.max(np.abs(np.array(fl["leaks_first"][key]) - np.array(fl["leaks"][key]))[B <= 30.5]) for key in fl["leaks"])
+report("the detunings from the leak transitions to first order in B, Eq. (0.39), against the diagonalization within 0.5 MHz up to 30 G", worst < 0.5,
+       "largest deviation %.2f MHz" % worst)
+ch = plots.chapter_results()
+report("mu_B B = hbar Delta, Eq. (0.40), at the detuning of the optimum at high field of chapter 7, within 5 percent of its field",
+       rel(ch["hf_Delta_MHz"] / K.MU_B_MHZ_PER_G, ch["hf_B"]) < 0.05, "%.2f G against %.2f G" % (ch["hf_Delta_MHz"] / K.MU_B_MHZ_PER_G, ch["hf_B"]))
+
+# the four paths, Sects. 0.25 to 0.27
+p = t["paths"]
+dp = fl["dipoles"]
+report("the couplings through F' = 1 have kappa_c kappa_p = -1 in both Lambda systems (Sect. 0.25)",
+       all(abs(p["kappa"][name][0] * p["kappa"][name][1] + 1) < 1e-12 for name in ("clock", "second")), "%s" % p["kappa"])
+for name in ("clock", "second"):
+    q = p[name]
+    report("%s system of Fig. 0.12: the narrow peak lies on the red sideband" % name, rel(q["narrow_kHz"], p["omega_z_kHz"]) < 1e-6)
+    report("%s system of Fig. 0.12: the minimum of |A| against Eq. (0.44) within 1e-3, its depth against Eq. (0.46) within 1e-2" % name,
+           rel(q["minimum_kHz"], q["closed"]["nu0_kHz"]) < 1e-3 and rel(q["depth"], q["closed"]["depth"]) < 1e-2,
+           "%.3f against %.3f kHz, %.4e against %.4e" % (q["minimum_kHz"], q["closed"]["nu0_kHz"], q["depth"], q["closed"]["depth"]))
+    report("%s system of Fig. 0.12: the height of the narrow peak against Eq. (0.45) within 1e-2, the path zeros within 1 percent of the closed forms"
+           % name, rel(q["peak"], q["closed"]["height"]) < 1e-2 and rel(q["zero2_kHz"], q["closed"]["zero2_kHz"]) < 1e-2
+           and (name == "second" or rel(q["zero1_kHz"], q["closed"]["zero1_kHz"]) < 1e-2))
+    A = np.array(q["path2_re"]) + 1j * np.array(q["path2_im"]) + np.array(q["path1_re"]) + 1j * np.array(q["path1_im"])
+    Acl = np.array(q["closed_re"]) + 1j * np.array(q["closed_im"])
+    nu = np.array(p["nu_kHz"])
+    near = (np.abs(nu) <= 2 * p["omega_z_kHz"]) & (np.abs(nu - q["narrow_kHz"]) > 5 * q["width_kHz"])     # away from the narrow peak, whose
+    worst = np.max(np.abs(A[near] - Acl[near])) / np.max(np.abs(A[near]))                                # position Eq. (0.43) gives to 1e-3
+    report("%s system of Fig. 0.12: the amplitude of Eq. (0.42) against core.spectrum within 2 percent, five widths from the narrow peak" % name,
+           worst < 2e-2, "largest deviation %.1e" % worst)
+sc = p["scan"]
+worst = max(rel(q["minimum_kHz"], q["closed_minimum_kHz"]) for q in sc)
+report("over the detuning from 10 MHz to 2 GHz the minimum of |A| agrees with Eq. (0.44) within 1e-3", worst < 1e-3, "largest deviation %.1e" % worst)
+worst = max(rel(q["depth"], q["closed_depth"]) for q in sc)
+report("over the detuning the depth of the minimum agrees with Eq. (0.46) within 1e-2", worst < 1e-2, "largest deviation %.1e" % worst)
+worst = max(rel(q["peak"], q["closed_height"]) for q in sc)
+report("over the detuning the height of the narrow peak agrees with Eq. (0.45) within 1e-2", worst < 1e-2, "largest deviation %.1e" % worst)
+
 chapter.pages_and_figures(HERE, plots.page_content())
 finish()

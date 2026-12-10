@@ -607,7 +607,7 @@ def profile(name, data_dir=DATA, out_dir=PROFILES):
         ax.set_yticks([0.0, 0.5, 1.0])
         ax.tick_params(labelbottom=False)
         ax.text(0.03, 0.97, c["label"], transform=ax.transAxes, ha="left", va="top", fontsize=style.LABEL_PT)
-        ax.text(0.97, 0.97, "h = %.1f µm" % c["h_um"], transform=ax.transAxes, ha="right", va="top", fontsize=style.TICK_PT)
+        ax.text(0.97, 0.97, "photograph: h = %.1f µm" % c["h_um"], transform=ax.transAxes, ha="right", va="top", fontsize=style.TICK_PT)
         rax.axhline(0.0, color=style.LIGHT, lw=style.FRAME_PT, zorder=0)
         rax.plot(c["s_um"], rg, color=GAUSSIAN_COLOR, ls=GAUSSIAN_STYLE, lw=0.9)
         rax.plot(c["s_um"], rf, color=FRUSTUM_COLOR, ls=FRUSTUM_STYLE, lw=0.9)
@@ -624,7 +624,8 @@ def profile(name, data_dir=DATA, out_dir=PROFILES):
     fig.align_ylabels([cut_axes[0], res_axes[0], cut_axes[3], res_axes[3]])
     handles = [Line2D([], [], color=style.INK, lw=0.7), Line2D([], [], color=GAUSSIAN_COLOR, ls=GAUSSIAN_STYLE, lw=style.DATA_PT),
                Line2D([], [], color=FRUSTUM_COLOR, ls=FRUSTUM_STYLE, lw=style.DATA_PT)]
-    fig.legend(handles, ["photograph, de-fringed", "Gaussian model and its residual", "hexagonal frustum and its residual"], ncol=3,
+    fig.legend(handles, ["photograph, de-fringed", "2D Gaussian fit, its section and residual",
+                         "2D frustum fit, its section and residual"], ncol=3,
                loc="center", bbox_to_anchor=(0.5, (y_v + rh + inner + qh + letter_band + 0.5 * legend_band) / height),
                handlelength=3.2, columnspacing=2.5)
     clear_of_data(fig, cut_axes)

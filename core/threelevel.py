@@ -101,13 +101,13 @@ def epsilon_for(Delta_MHz, delta_kHz, p):
 
 
 def narrow_resonance(s):
-    """the light shift delta_+ of the narrow dressed state above the dark state and its width gamma_+, Eqs. (0.7) and (0.8), both over 2 pi
+    """the light shift delta_+ of the narrow dressed state above the dark state and its width gamma_+, Eqs. (0.10) and (0.11), both over 2 pi
     in kHz"""
     return (dressed.narrow_shift(s.Delta, s.Omega) / TWO_PI * 1e3, dressed.dressed_widths(s.Delta, s.Omega, GAMMA)[0] / TWO_PI * 1e3)
 
 
 def closed_form(s, eta=ETA):
-    """the cooling and heating rates A_-, A_+ (1/s) of Eq. (0.15), with the effective Lamb-Dicke parameter 2 eta of the counter-propagating
+    """the cooling and heating rates A_-, A_+ (1/s) of Eq. (0.22), with the effective Lamb-Dicke parameter 2 eta of the counter-propagating
     fields, the relaxation rate W = A_- - A_+ and the stationary occupation A_+ / W"""
     Am, Ap, W, n = dressed.rates(s.Delta, s.Omega_c, s.Omega_p, OMEGA_Z, GAMMA, 2 * eta)
     return dict(A_minus=Am * 1e6, A_plus=Ap * 1e6, W=W * 1e6, n_ss=n)

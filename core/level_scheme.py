@@ -6,7 +6,7 @@ drawing breaking a rule. Each rule has a test in selftest().
  2. Light shifts. Each level is drawn twice: its light-free position as a thin gray line, its position in the trap light as a solid line.
     A dotted gray line marks each bare hyperfine level, without field and without trap light.
  3. One frequency scale, with a scale bar. A gap larger than max_gap_MHz (the ground hyperfine splitting) is cut, and the optical gap between
-    5S1/2 and 5P1/2 is always cut and drawn large. Each cut is marked as a visual cut and labeled with the full literature value of the
+    5S1/2 and 5P1/2 is always cut and drawn large. Each cut is marked, and labeled "visual cut:" with the full literature value of the
     interval it removes [Steck], from core.constants: the D1 frequency with its vacuum wavelength, or the ground hyperfine splitting. The
     scale bar and the cut labels stand on the right, in the column of the level names, and the cut marks between it and the sublevels.
  4. One arrow per path: one tone from one ground sublevel to the excited sublevels of one m, so that the transitions of a tone to F' = 1
@@ -54,8 +54,10 @@ drawing breaking a rule. Each rule has a test in selftest().
     its ground sublevel, at the angle it has on the page of the scheme, cut to the window of the panel. The arrow of a virtual level beyond
     a panel of 5P1/2 shows the part that crosses it.
 18. Populations, when given: next to every sublevel, its population (after 10 ms at the optimum, in the chapters), in small gray
-    figures close to the center of the sublevel and within the span of its line, off the arrows, and covering no text, no line and no bar
-    of a virtual level; those of one hyperfine level stand in one row, above or below its sublevels.
+    figures close to the center of the sublevel and within the span of its line, off the arrows, and covering no text, no line, no bar
+    of a virtual level and no marker of a resonance; those of one hyperfine level stand in one row, above or below its sublevels. The highest row, that of the excited
+    hyperfine level of highest energy (_top_level), stands above its sublevels with each figure centered on its sublevel, raised where
+    something is in the way and never moved sideways.
 19. Settings, when given: above the scheme, the settings of the modulators: the frequency f_EOM and the index beta of the electro-optic
     modulator, the shift f_A of the double-passed acousto-optic modulator and its drive frequency |f_A|/2, and the back-reflection R.
 20. The table gives the dipole factor of each transition, |<e|er_q|g>|^2 between the eigenstates for the polarization of the tone, in units
@@ -70,7 +72,11 @@ drawing breaking a rule. Each rule has a test in selftest().
     core.style.BLOCK_LENGTH_PT and BLOCK_WIDTH_PT, that points at one of its outlines from free space and carries the label of the
     annotation beside its tail. No outline, block arrow or label covers a text or the legend, none comes near another annotation, and the
     legend has one entry that says what they mean. The outlines are drawn before the tags, the kets and the populations, which keep off
-    them, and the tags of a ground hyperfine level with an outline stand under it.
+    them, and the tags of a ground hyperfine level with an outline stand under it. Each group that also appears in a panel of the zoom
+    column, its sublevels in the panel of their hyperfine level or its tips at virtual levels that the panel draws, has its outline there
+    too (_zoom_keys), drawn before the tags of the panel, which keep off it; in each panel, each annotation with an outline there has a
+    block arrow with its label in the free space of the panel, pointing at one of its outlines there, where one fits with nothing plotted
+    under it (core.style.annotate), and none otherwise.
 
 [Steck] D. A. Steck, "Rubidium 87 D Line Data", revision 2.3.4 (2025). [Foot] C. J. Foot, Atomic Physics (Oxford University Press, 2005).
 
@@ -108,9 +114,13 @@ HALO_PT, HALO_ALPHA = 6.0, 0.3     # the shading of the ground sublevels of a da
 ZOOM_SHARES = (0.70, 0.10)         # the shares of the height of the zoom column for 5P1/2 and for each ground hyperfine level
 ZOOM_WINDOW_MHZ = 300.0            # the zoom of 5P1/2 draws the virtual levels within this distance of the sublevels
 ZOOM_GAP_CM = 0.3                  # the space between the scheme with its labels and the zoom column, cm
+ZOOM_STARK_X = 0.70                # the arrow of the Stark shift in a panel of the zoom stands this far left of the lowest m, clear of the
+                                   # outline of a sublevel there (rule 21)
 SCHEME_APART_CM = 18.0             # the height of the scheme when its table is a figure of its own (figure(separate_table=True)), cm
 POP_COLOR = style.MUTED            # the color of the populations next to the sublevels
 POP_REACH_PX = 45.0                # the populations stand within this distance of the center of their sublevel, pixels
+POP_REACH_TOP_PX = 66.0            # and those of the highest row, centered above their sublevels, within this distance, so that the row can
+                                   # rise over an outline or a virtual level that stands on a sublevel
 LEVEL_PT, FREE_PT = 1.1, 0.6
 HALF_WIDTH = 0.3                   # half the drawn length of a sublevel, in units of m
 POL_NAME = {1: "σ⁺", 0: "π", -1: "σ⁻"}
@@ -119,6 +129,7 @@ OUTLINE_PAD_PT, OUTLINE_PAD_MIN_PT = 3.5, 2.2   # rule 21: from the lines an out
 TIP_GAP_PT = (2.5, 5.0, 8.0)       # rule 21: the distances from the point of a block arrow to the outline it points at, points, tried in turn
 TAG_UNDER_PT = 1.5                 # rule 21: the gap from the outline of a ground hyperfine level to the tags under its sublevels, points
 CLEAR_PT = 5.0                     # rule 21: a block arrow and its label go where the fewest arrows, lines and texts come this near, points
+ZOOM_ROUND_PT = 4.0                # rule 21: the radius of the corners of an outline in the zoom column, points
 RED = style.COLOR["interference sublevel"]
 DARK_COLORS = (RED, style.COLOR["second dark state"])   # the color of each coherent Lambda system, in the order of the model's blocks
 
@@ -253,6 +264,8 @@ class Drawing:
     marks: list = field(default_factory=list)        # rule 21: for each annotation, dict(patch, name, key): its block arrow and its name
     zoom_marks: tuple = ()                           # rule 21: (block, F, "stark" or "zeeman", label) for the panels of the zoom column
     zoom_drawn: list = field(default_factory=list)   # rule 21: for each of zoom_marks, (outlines, block arrow, name) as drawn
+    zoom_arrows: list = field(default_factory=list)  # rule 21: the block arrows of the annotations in the panels of the zoom column, each
+                                                     # dict(panel, annotation, patch, name): its panel and annotation by index
 
 
 @dataclass(frozen=True)
@@ -359,12 +372,12 @@ def _layout(lv, virtual, max_gap_MHz):
 
 
 def _cut_text(c):
-    """the label of a cut: a visual cut, and every digit of the literature value of the interval it removes [Steck, Tables 4 and 5]: the
+    """the label of a cut: "visual cut:" and every digit of the literature value of the interval it removes [Steck, Tables 4 and 5]: the
     D1 frequency and its vacuum wavelength, or the ground hyperfine splitting (core.constants D1_F_TEXT, D1_WAVELENGTH_TEXT and
     GROUND_HFS_TEXT without their grouping and uncertainty, which the table of transitions states beside the figure)"""
     if c["kind"] == "optical":
-        return "visual cut\n%s\n(%s)" % (_plain(k.D1_F_TEXT), _plain(k.D1_WAVELENGTH_TEXT))
-    return "visual cut\n%s" % _plain(k.GROUND_HFS_TEXT)
+        return "visual cut:\n%s\n(%s)" % (_plain(k.D1_F_TEXT), _plain(k.D1_WAVELENGTH_TEXT))
+    return "visual cut:\n%s" % _plain(k.GROUND_HFS_TEXT)
 
 
 def _plain(text):
@@ -634,10 +647,13 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
     if dr.annotations:
         dr.groups = [_groups(dr, n) for n in dr.annotations]
         _place_outlines(dr)
-    # rule 6: the tags at the virtual levels and under the ground sublevels, then the kets and the populations
+    # rule 18: the highest row of populations, centered above its sublevels, before the tags, which keep off it; rule 6: the tags at the
+    # virtual levels and under the ground sublevels, then the kets and the other populations
+    if populations is not None:
+        _place_populations(dr, top=True)
     _place_tags(dr)
     if populations is not None:
-        _place_populations(dr)
+        _place_populations(dr, top=False)
     # rule 21: the block arrows of the annotations and their labels, in the space left free
     if dr.annotations:
         _place_marks(dr)
@@ -1023,7 +1039,8 @@ def table(fig, dr, rect):
 
 def _place_kets(dr):
     """the kets of the sublevels of the coherent Lambda systems next to their lines: an excited one above its line, and a ground one under
-    the row of its tags, where nothing is; otherwise beside or on the other side of the line (rule 14)"""
+    the row of its tags, where nothing is; otherwise beside or on the other side of the line (rule 14). The ket of a sublevel of the
+    highest row of populations leaves the place above the center of its line to the population (rule 18) and takes it only last"""
     ax = dr.ax
     r = ax.figure.canvas.get_renderer()
     to_data = ax.transData.inverted()
@@ -1038,6 +1055,8 @@ def _place_kets(dr):
             candidates = [(cx, cy + 4, "center", "bottom"), (cx + half + 2, cy + 3, "left", "bottom"), (cx - half - 2, cy + 3, "right", "bottom"),
                           (cx, cy - 6, "center", "top"), (cx + half + 2, cy - 3, "left", "top"), (cx - half - 2, cy - 3, "right", "top"),
                           (cx + half + 3, cy, "left", "center"), (cx - half - 3, cy, "right", "center"), (cx, cy - 13, "center", "top")]
+            if dr.populations is not None and (l.block, l.F) == _top_level(dr):   # the place above the center is that of the population
+                candidates = candidates[3:] + candidates[1:3] + candidates[:1]       # of the sublevel (rule 18)
         else:
             candidates = [(cx, below, "center", "top"), (cx + half + 2, cy - 3, "left", "top"), (cx - half - 2, cy - 3, "right", "top"),
                           (cx + half + 3, cy, "left", "center"), (cx - half - 3, cy, "right", "center"), (cx, cy + 4, "center", "bottom"),
@@ -1068,10 +1087,11 @@ def _place_kets(dr):
 
 def _hard_boxes(dr):
     """the display boxes that no population may cover: the lines of the sublevels, light-shifted and light-free, their shading in a dark
-    state, the dotted hyperfine levels and the bars of the virtual levels"""
+    state, the dotted hyperfine levels, the bars of the virtual levels and the markers of the resonances"""
     ax = dr.ax
     return [_line_box(ax, line) for l in dr.levels for line in dr.lines[l]] + [_line_box(ax, line) for line in dr.bare.values()] + \
-        [_line_box(ax, bar) for bar in dr.bars.values()] + [_line_box(ax, halo) for halo in dr.halos.values()]
+        [_line_box(ax, bar) for bar in dr.bars.values()] + [_line_box(ax, halo) for halo in dr.halos.values()] + \
+        [_marker_box(ax, m[1]) for m in dr.markers]
 
 
 def _reach(box, x, y):
@@ -1086,17 +1106,26 @@ def _at_line(dr, l, box):
     return min(box.x1, x1) - max(box.x0, x0) >= min(box.width / 3.0, 0.5 * (x1 - x0)) - 1e-9
 
 
-def _place_populations(dr):
-    """rule 18: the population of every sublevel in small gray figures, those of one hyperfine level in one row: for a ground level above its
-    lines, or else under the tags of its arrows, and for an excited level below its lines, or else above them, or else further out in steps
-    of half a figure; each figure beside the arrows that leave or reach the center of its sublevel, within POP_REACH_PX of that center and
-    at its line (_at_line), off the lines, the dotted hyperfine levels, the bars of the virtual levels and the texts, and half a figure from
-    the other figures of its row. Of the rows, the first that crosses no arrow, or else the one of least cost"""
+def _top_level(dr):
+    """(block, F) of the excited hyperfine level of highest energy, whose populations form the highest row (rule 18)"""
+    exc = {l.F for l in dr.levels if l.block == "excited"}
+    return ("excited", max(exc, key=lambda F: np.mean([dr.y[l] for l in dr.levels if (l.block, l.F) == ("excited", F)])))
+
+
+def _place_populations(dr, top=False):
+    """rule 18: the population of every sublevel in small gray figures, the highest row (top) or every other one, those of one hyperfine level
+    in one row: for a ground level above its lines, or else under the tags of its arrows, and for an excited level below its lines, or else
+    above them, or else further out in steps of half a figure; each figure beside the arrows that leave or reach the center of its sublevel,
+    within POP_REACH_PX of that center and at its line (_at_line), off the lines, the dotted hyperfine levels, the bars of the virtual
+    levels and the texts, and half a figure from the other figures of its row. The highest row (_top_level) stands above its lines, each
+    figure centered on its sublevel, raised in steps of an eighth of a figure until it is free, within POP_REACH_TOP_PX of the center, the
+    first free one whatever arrows cross it; it is placed before the tags and the kets, which keep off it. Of the other rows, the first that
+    crosses no arrow, or else the one of least cost"""
     ax = dr.ax
     r = ax.figure.canvas.get_renderer()
     to_data = ax.transData.inverted()
     segments, hard = _arrow_points(dr), _hard_boxes(dr)
-    placed = _texts_placed(dr, r) + [t.get_window_extent(r) for t in dr.tag_texts.values()]
+    placed = _texts_placed(dr, r, kets=not top) + [t.get_window_extent(r) for t in dr.tag_texts.values()]
     off = 0.5 * HALO_PT * _px(ax) + 2.0                 # from the center of the line, beside the arrows and their shading
     groups = {}
     for l in sorted(dr.levels, key=lambda l: (l.block != "ground", l.F, l.m)):
@@ -1111,6 +1140,8 @@ def _place_populations(dr):
         txt.set_position(tuple(to_data.transform((x, y))))
         return txt.get_window_extent(r)
     for (blk, F), ls in groups.items():
+        if ((blk, F) == _top_level(dr)) != top:
+            continue
         # a white outline around the glyphs keeps a figure legible where an arrow passes under it, when no row is free of arrows
         texts = {l: ax.text(0, 0, _population_text(dr.populations[(l.block, l.F, l.m)]), fontsize=style.TEXT_MIN_PT, color=POP_COLOR,
                             zorder=6, path_effects=[matplotlib.patheffects.withStroke(linewidth=2.5, foreground="white")]) for l in ls}
@@ -1127,7 +1158,10 @@ def _place_populations(dr):
         step = 0.5 * place(texts[ls[0]], 0.0, 0.0, "left", "bottom").height
         # a row next to the lines puts each figure beside the arrows that leave or reach the center of its sublevel; a row under the tags
         # of the arrows, or one further out, centers it under its sublevel
-        if blk == "ground":
+        top = (blk, F) == _top_level(dr)
+        if top:                     # the highest row: centered on the sublevels, above them, raised and never moved sideways
+            rows = [(up + k_ * step / 4.0, "bottom", False) for k_ in range(0, 64)]
+        elif blk == "ground":
             rows = [(up, "bottom", True), (under, "top", not tags)]
             rows += [row for k_ in range(1, 7) for row in ((up + k_ * step, "bottom", False), (under - k_ * step, "top", False))]
         else:
@@ -1140,11 +1174,13 @@ def _place_populations(dr):
                 cx, cy = ax.transData.transform((l.m, dr.y[l]))
                 half = ax.transData.transform((l.m + HALF_WIDTH, dr.y[l]))[0] - cx
                 pick = None
-                xs = ((cx + off, "left"), (cx - off, "right"), (cx + half + 2, "left"), (cx - half - 2, "right"), (cx, "center")) if beside \
+                xs = ((cx, "center"),) if top else \
+                    ((cx + off, "left"), (cx - off, "right"), (cx + half + 2, "left"), (cx - half - 2, "right"), (cx, "center")) if beside \
                     else ((cx, "center"), (cx + off, "left"), (cx - off, "right"), (cx + half + 2, "left"), (cx - half - 2, "right"))
                 for x, ha in xs:
                     b = place(texts[l], x, y, ha, va)
-                    if _reach(b, cx, cy) > POP_REACH_PX - 1.0 or not _at_line(dr, l, b) or any(style._overlap(b, o) > 0 for o in hard) or \
+                    if _reach(b, cx, cy) > (POP_REACH_TOP_PX if top else POP_REACH_PX) - 1.0 or not _at_line(dr, l, b) or \
+                            any(style._overlap(b, o) > 0 for o in hard) or \
                             any(style._overlap(b.padded(1.0), o) > 0 for o in placed) or \
                             any(style._overlap(b.padded(step), c[1]) > 0 for c in chosen):          # the figures of a row stay apart
                         continue
@@ -1160,7 +1196,7 @@ def _place_populations(dr):
             else:
                 if best is None or cost < best[0] - 1e-9:
                     best = (cost, y, va, [c[0] for c in chosen])
-                if cost == 0.0:
+                if cost == 0.0 or top:      # the highest row: the first that is free, the nearest to its sublevels, over the arrows
                     break
         if best is None:
             _refuse(18, "no free row for the populations of %s" % ("5S₁/₂ F = %d" % F if blk == "ground" else "5P₁/₂ F′ = %d" % F))
@@ -1271,12 +1307,17 @@ def _core_box(dr, key):
 
 
 def _outline_bands(dr):
-    """the display boxes along the outlines of the annotations that a text placed after them keeps off: the two straight sides and the two
-    round ends of each, as wide as its line and ANNOTATION_GAP_PT on either side"""
+    """the display boxes along the outlines of the annotations that a text placed after them keeps off (_bands)"""
+    return _bands(dr.ax, [o["patch"] for o in dr.outlines.values()])
+
+
+def _bands(ax, patches):
+    """the display boxes along the outlines patches that a text placed after them keeps off: the two straight sides and the two round ends
+    of each, as wide as its line and ANNOTATION_GAP_PT on either side"""
     out = []
-    w = (0.5 * style.outline_width() + style.ANNOTATION_GAP_PT) * _px(dr.ax)
-    for o in dr.outlines.values():
-        (x0, y0), (x1, y1) = _poly(o["patch"]).min(0), _poly(o["patch"]).max(0)
+    w = (0.5 * style.outline_width() + style.ANNOTATION_GAP_PT) * _px(ax)
+    for o in patches:
+        (x0, y0), (x1, y1) = _poly(o).min(0), _poly(o).max(0)
         rr = 0.5 * min(x1 - x0, y1 - y0)
         out += [matplotlib.transforms.Bbox(b) for b in ([[x0 + rr, y1 - w], [x1 - rr, y1 + w]], [[x0 + rr, y0 - w], [x1 - rr, y0 + w]],
                                                         [[x0 - w, y0 - w], [x0 + rr, y1 + w]], [[x1 - rr, y0 - w], [x1 + w, y1 + w]])]
@@ -1387,8 +1428,9 @@ def _approaches(poly):
 
 def _place_marks(dr):
     """rule 21: for each annotation, a block arrow that points at one of its outlines from free space, with its label beside its tail. The
-    places tried run over its outlines, those it owns alone first, their approaches (_approaches), the distances TIP_GAP_PT, and the label
-    behind the tail or beside it, in one to four lines (_label_lines). Of the places at which the arrow and its label stay inside the
+    places tried run over its outlines, those it owns alone first, their approaches (_approaches), the distances TIP_GAP_PT, the body of
+    the arrow curving to its right or to its left (core.style.block_polygon), and the label behind the tail or beside it, in one to four
+    lines (_label_lines). Of the places at which the arrow and its label stay inside the
     axes and cover no text, no outline and no other block arrow, the one taken crosses the fewest arrows, lines and markers, then has the
     fewest of them and of the texts within CLEAR_PT, and is the first of those in this order"""
     ax, fig = dr.ax, dr.ax.figure
@@ -1398,7 +1440,7 @@ def _place_marks(dr):
     inv = ax.transData.inverted()
     frame = ax.get_window_extent(r).padded(-px)
     w, gap, near = 0.5 * style.outline_width() * px, style.ANNOTATION_GAP_PT * px, CLEAR_PT * px
-    rim = 0.5 * style.BLOCK_EDGE_PT * px
+    rim, blur = 0.5 * style.BLOCK_EDGE_PT * px, style.SHADOW_BLUR_PT * px
     segments, lines = _arrow_points(dr), _arrow_lines(dr)
     obstacles = _obstacles(dr) + [(_marker_box(ax, m[1]), 3.0) for m in dr.markers]
     owners = {}
@@ -1406,6 +1448,7 @@ def _place_marks(dr):
         for key in set(keys):
             owners[key] = owners.get(key, 0) + 1
     probe = ax.text(0, 0, "", fontsize=style.ANNOTATION_PT, fontweight="bold", multialignment="center")
+    sizes = {}
 
     def crowding(path, poly, box, margin, outlines):
         """what the arrow (path, poly) and its label (box) cross, or come within margin of: arrows, lines, markers, texts and outlines"""
@@ -1425,30 +1468,27 @@ def _place_marks(dr):
         for key in sorted(dict.fromkeys(dr.groups[k_]), key=lambda key: owners[key] > 1):
             target = _poly(dr.outlines[key]["patch"])
             others = [q for q in outlines if not np.array_equal(q, target)]
-            for (P, d), tip_gap, beside, label in ((a, g_, b, t) for a in _approaches(target) for g_ in TIP_GAP_PT for b in (0, 1, -1)
-                                                   for t in _label_lines(n.label)):
+            for (P, d), tip_gap, bend, beside, label in ((a, g_, s_, b, t) for a in _approaches(target) for g_ in TIP_GAP_PT
+                                                         for s_ in (1, -1) for b in (0, 1, -1) for t in _label_lines(n.label)):
                 order += 1
                 d = np.array(d) / np.hypot(*d)
                 tip = np.array(P) - (w + tip_gap * px) * d
-                poly = style.block_polygon(tip, d, px)
+                poly = style.block_polygon(tip, d, px, bend=bend)
                 path, shade = Path(poly), Path(style.shadow_polygon(poly, px))
-                if not all(frame.contains(*v) for v in poly) or \
-                        any(path.intersects_bbox(b.padded(gap + rim), filled=True) or shade.intersects_bbox(b.padded(gap), filled=True)
-                            for b in texts):
+                if not style.reach_inside(poly, px, frame) or \
+                        any(path.intersects_bbox(b.padded(gap + rim), filled=True) or
+                            shade.intersects_bbox(b.padded(gap + blur), filled=True) for b in texts):
                     continue
                 edge = style._dense(poly, px)
-                if any(style._segment_distance(edge, q) < w + rim + gap or Path(q).contains_point(tip) for q in outlines) or \
-                        any(path.intersects_path(Path(q), filled=True) for q in arrows):
+                if any(style.bounds_near(poly, q, w + rim + gap) and (style._segment_distance(edge, q) < w + rim + gap or
+                                                                 Path(q).contains_point(tip)) for q in outlines) or \
+                        any(style.bounds_near(poly, q, 0.0) and path.intersects_path(Path(q), filled=True) for q in arrows):
                     continue
-                x, y, ha, va = style.name_anchor(0.5 * (poly[3] + poly[4]), d, px, beside, body=style.BLOCK_PT["body"])
-                probe.set_text(label)
-                probe.set_ha(ha)
-                probe.set_va(va)
-                probe.set_position(tuple(inv.transform((x, y))))
-                box = probe.get_window_extent(r)
+                x, y, ha, va = style.name_place(poly, px, beside)
+                box = style.label_box(probe, r, inv, sizes, label, x, y, ha, va)
                 if not (frame.x0 <= box.x0 and box.x1 <= frame.x1 and frame.y0 <= box.y0 and box.y1 <= frame.y1) or \
                         any(style._overlap(box.padded(1.0), b) > 0 for b in texts) or path.intersects_bbox(box.padded(gap + rim), filled=True) or \
-                        shade.intersects_bbox(box.padded(gap), filled=True) or \
+                        shade.intersects_bbox(box.padded(gap + blur), filled=True) or \
                         any(Path(q).intersects_bbox(box.padded(w + gap), filled=False) or Path(q).contains_point(box.p0) for q in outlines) or \
                         any(Path(q).intersects_bbox(box.padded(gap), filled=True) for q in arrows):
                     continue
@@ -1457,15 +1497,15 @@ def _place_marks(dr):
                     continue
                 score = (cost, crowding(path, poly, box, near, others), order)
                 if best is None or score < best[0]:
-                    best = (score, key, tip, d, beside, label)
+                    best = (score, key, tip, d, beside, label, bend)
                 if score[:2] == (0.0, 0.0):              # nothing is crossed and nothing is near: no later place does better
                     break
             if best is not None and best[0][:2] == (0.0, 0.0):
                 break
         if best is None:
             _refuse(21, "no free place for the block arrow of %r" % n.label)
-        _, key, tip, d, beside, label = best
-        patch, name = style.block_arrow(ax, tip, d, label, beside)
+        _, key, tip, d, beside, label, bend = best
+        patch, name = style.block_arrow(ax, tip, d, label, beside, bend=bend)
         dr.marks.append(dict(patch=patch, name=name, key=key))
     probe.remove()
 
@@ -1478,7 +1518,7 @@ def _zoom_target(dr, panel, kind):
     ls = panel["levels"]
     bare = ls[0].E_bare
     if kind == "stark":
-        x = min(l.m for l in dr.levels) - 0.5
+        x = min(l.m for l in dr.levels) - ZOOM_STARK_X
         (x0, y0), (x1, y1) = ax.transData.transform([(x, float(np.mean([l.E_free - bare for l in ls]))), (x, float(np.mean([l.E - bare for l in ls])))])
         return style.stadium(x0 - 5 * px, min(y0, y1) - 4 * px, x1 + 5 * px, max(y0, y1) + 4 * px)
     boxes = [_line_box(ax, panel["lines"][l][0]) for l in ls]
@@ -1486,10 +1526,101 @@ def _zoom_target(dr, panel, kind):
     return style.stadium(b.x0 - 3 * px, b.y0 - 4 * px, b.x1 + 3 * px, b.y1 + 4 * px, radius=4 * px)
 
 
+def _zoom_keys(dr, panel):
+    """rule 21: the groups of the annotations that also appear in the panel of the zoom column, {key: (sublevels, tags)}: a group of
+    sublevels of the hyperfine level of the panel, with its sublevels, and a group of tips whose virtual levels the panel draws, with their
+    tags"""
+    out = {}
+    tag_of = {_path(a): t for t, a in _first(dr).items()}
+    for key in dict.fromkeys(k_ for keys in dr.groups for k_ in keys):
+        if key[0] == "sublevels" and key[1:3] == (panel["block"], panel["F"]):
+            out[key] = ([l for l in panel["levels"] if l.m in key[3]], [])
+        elif key[0] == "tips" and all(tag_of[p_] in panel["bars"] for p_ in key[1]):
+            out[key] = ([], [tag_of[p_] for p_ in key[1]])
+    return out
+
+
+def _zoom_core(panel, ls, tags):
+    """what the outline of a group encloses in a panel of the zoom, as (display box, obstacles): the light-shifted lines of its sublevels
+    ls with the height of their shading, or the bars of its virtual levels tags, widened to every bar of a virtual level that the outline would otherwise
+    cut and to the light-free line of a sublevel of the group that it would touch; the obstacles are [(display box, margin in pixels)] that
+    the outline keeps off: the lines of the other sublevels, light-free and light-shifted, by the half width of the outline and
+    ANNOTATION_GAP_PT, their shading by the half width of its red dashes, the light-free lines of the group that lie beyond it, and the arrow of the
+    Stark shift"""
+    ax = panel["ax"]
+    px = _px(ax)
+    w = (0.5 * style.outline_width() + style.ANNOTATION_GAP_PT) * px
+    lines = [_line_box(ax, panel["lines"][l][0]) for l in ls]
+    halos = [(_line_box(ax, panel["lines"][l][0]), _line_box(ax, panel["halos"][l])) for l in ls if l in panel["halos"]]
+    # the shading of a sublevel of a dark state with its height, and its round ends where there is room for them (_zoom_outlines)
+    core = matplotlib.transforms.Bbox.union(lines + [matplotlib.transforms.Bbox([[a.x0, h.y0], [a.x1, h.y1]]) for a, h in halos] +
+                                            [_line_box(ax, panel["bars"][t]) for t in tags])
+    bars, gray = [_line_box(ax, b) for b in panel["bars"].values()], [_line_box(ax, panel["lines"][l][1]) for l in ls]
+    for _ in range(4):
+        core = matplotlib.transforms.Bbox.union([core] + [b for b in bars if style._overlap(b, core.padded(OUTLINE_PAD_PT * px)) > 0] +
+                                                [b for b in gray if style._overlap(b, core.padded(OUTLINE_PAD_PT * px + w)) > 0])
+    obstacles = [(_line_box(ax, line), w) for l in panel["levels"] if l not in ls for line in panel["lines"][l]]
+    obstacles += [(_line_box(ax, panel["halos"][l]), 0.5 * style.OUTLINE_PT * px) for l in panel["halos"] if l not in ls]
+    obstacles += [(b, w) for b in gray if style._overlap(b, core) <= 0]
+    if panel.get("stark") is not None:              # the arrow of the Stark shift, with its head
+        (x0, y0), (x1, y1) = ax.transData.transform(np.array(panel["stark"]._posA_posB, float))
+        half = panel["stark"].head_size()[1] * px
+        obstacles.append((matplotlib.transforms.Bbox([[min(x0, x1) - half, min(y0, y1)], [max(x0, x1) + half, max(y0, y1)]]), w))
+    return core, obstacles
+
+
+def _zoom_hits(panel, poly, obstacles, texts, drawn):
+    """what the outline poly in a panel of the zoom would touch: the obstacles of its group (_zoom_core), the display boxes of the texts,
+    the frame of the energy scale and the axis of m, which it keeps twice ANNOTATION_GAP_PT off, and the outlines already drawn, inside or
+    near it"""
+    ax = panel["ax"]
+    w = (0.5 * style.outline_width() + style.ANNOTATION_GAP_PT) * _px(ax)
+    path = Path(poly)
+    hits = [b for b in texts if path.intersects_bbox(b.padded(w), filled=False)]
+    hits += [b for b, m in obstacles if path.intersects_bbox(b.padded(m), filled=True)]
+    frame = ax.get_window_extent()
+    spines = [matplotlib.transforms.Bbox([[frame.x1 - 0.5, frame.y0], [frame.x1 + 0.5, frame.y1]])]
+    if ax.spines["bottom"].get_visible():                     # the axis of m, under the lowest panel
+        spines.append(matplotlib.transforms.Bbox([[frame.x0, frame.y0 - 0.5], [frame.x1, frame.y0 + 0.5]]))
+    hits += [b for b in spines if path.intersects_bbox(b.padded(w + style.ANNOTATION_GAP_PT * _px(ax)), filled=True)]
+    for o in drawn:
+        q = _poly(o)
+        if Path(q).contains_point(poly[0]) or path.contains_point(q[0]) or style._segment_distance(style._dense(q, _px(ax)), poly) < 2 * w:
+            hits.append(matplotlib.transforms.Bbox([q.min(0), q.max(0)]))
+    return hits
+
+
+def _zoom_outlines(dr, panel, texts):
+    """rule 21: the outline in the panel of the zoom of each group of the annotations that appears there (_zoom_keys), {key: outline}: a
+    rectangle OUTLINE_PAD_PT around what it encloses (_zoom_core), rounded at its corners by ZOOM_ROUND_PT. On a side where it would touch a text, an obstacle, the frame of the energy
+    scale or another outline, it narrows in steps of a quarter point, down to OUTLINE_PAD_MIN_PT; refused if that is not enough"""
+    ax = panel["ax"]
+    px = _px(ax)
+    out = {}
+    for key, (ls, tags) in _zoom_keys(dr, panel).items():
+        core, obstacles = _zoom_core(panel, ls, tags)
+        pads = np.full(4, OUTLINE_PAD_PT * px)                               # left, bottom, right, top
+        while True:                     # a rectangle rounded at its corners, which holds the corners of a staircase of Zeeman sublevels
+            poly = style.stadium(core.x0 - pads[0], core.y0 - pads[1], core.x1 + pads[2], core.y1 + pads[3], radius=ZOOM_ROUND_PT * px)
+            hits = _zoom_hits(panel, poly, obstacles, texts, list(out.values()))
+            if not hits:
+                break
+            for b in hits:                                                   # narrow the side that faces what it touches
+                beyond = np.array([core.x0 - b.x1, core.y0 - b.y1, b.x0 - core.x1, b.y0 - core.y1])
+                if beyond.max() < -0.5 * min(b.width, b.height):
+                    _refuse(21, "the outline of %s in the zoom cannot keep off what lies on its sublevels" % _group_name(key))
+                pads[int(np.argmax(beyond))] -= 0.25 * px
+            if pads.min() < OUTLINE_PAD_MIN_PT * px - 1e-9:
+                _refuse(21, "no room for the outline of %s in the zoom" % _group_name(key))
+        out[key] = style.outline(ax, poly)
+    return out
+
+
 def _place_zoom_marks(dr):
     """rule 21: each zoom mark outlined in the panel of its hyperfine level, with its block arrow in the free space of that panel
-    (core.style.annotate)"""
-    dr.zoom_drawn, drawn = [], []
+    (core.style.annotate); then, in each panel, a block arrow for each annotation with an outline there, pointing at one of its outlines in
+    the panel, where one fits"""
+    dr.zoom_drawn, drawn, dr.zoom_arrows = [], [], []
     for block, F, kind, label in dr.zoom_marks:          # every outline first, then the block arrows, which keep off all of them
         panel = next((p for p in dr.zoom["panels"] if (p["block"], p["F"]) == (block, F)), None)
         if panel is None or kind not in ("stark", "zeeman"):
@@ -1500,6 +1631,67 @@ def _place_zoom_marks(dr):
             dr.zoom_drawn.append(style.annotate(panel["ax"], [], label, drawn=[o]))
         except style.FigureError as err:
             _refuse(21, str(err))
+    for i, panel in enumerate(dr.zoom["panels"]):
+        for k_, (n, keys) in enumerate(zip(dr.annotations, dr.groups)):
+            mine = [panel["outlines"][key] for key in dict.fromkeys(keys) if key in panel.get("outlines", {})]
+            if not mine:
+                continue
+            try:
+                _, arrow, name = style.annotate(panel["ax"], [], n.label, drawn=mine, free=True)
+            except style.FigureError:
+                continue                        # no free place in this panel: its outlines stand alone, named by the arrow of (a)
+            dr.zoom_arrows.append(dict(panel=i, annotation=k_, patch=arrow, name=name))
+
+
+def _check_zoom_annotations(dr, r):
+    """rule 21: each group of the annotations that also appears in a panel of the zoom column (_zoom_keys) has its outline in that panel,
+    which encloses its sublevels, light-free and light-shifted, or its virtual levels, and no other sublevel, and the panel outlines nothing
+    else; each block arrow of the zoom column carries the label of its annotation and points at one of its outlines in its panel; and no
+    annotation covers a text of the figure or comes near another (core.style.annotation_problems)"""
+    for panel in dr.zoom["panels"]:
+        ax = panel["ax"]
+        drawn, want = panel.get("outlines", {}), _zoom_keys(dr, panel)
+        name = panel["label"].get_text()
+        for key, (ls, tags) in want.items():
+            o = drawn.get(key)
+            if o is None or o not in ax.patches or not o.get_visible() or o.get_gid() != style.GID_OUTLINE:
+                _refuse(21, "the zoom panel %s does not outline %s, which the scheme outlines" % (name, _group_name(key)))
+            path = Path(_poly(o))
+            for l in panel["levels"]:
+                boxes = [_line_box(ax, line) for line in panel["lines"][l]]
+                corners = [np.array([b.p0, b.p1, (b.x0, b.y1), (b.x1, b.y0)]) for b in boxes]
+                if l in ls and (not path.contains_points(corners[0]).all() or
+                                not (path.contains_points(corners[1]).all() or not path.intersects_bbox(boxes[1], filled=False))):
+                    _refuse(21, "the outline of %s in the zoom panel %s does not enclose %s" % (_group_name(key), name,
+                                                                                               _ket(l.F, l.m, l.block == "excited")))
+                if l not in ls and any(path.intersects_bbox(b, filled=True) for b in boxes):
+                    _refuse(21, "the outline of %s in the zoom panel %s encloses %s, which its annotation does not name"
+                            % (_group_name(key), name, _ket(l.F, l.m, l.block == "excited")))
+            for t in tags:
+                bar = panel["bars"][t]
+                if not path.contains_point(ax.transData.transform((np.mean(bar.get_xdata()), bar.get_ydata()[0]))):
+                    _refuse(21, "the outline of %s in the zoom panel %s does not enclose its virtual levels" % (_group_name(key), name))
+        if set(drawn) - set(want):
+            _refuse(21, "the zoom panel %s outlines what the scheme does not" % name)
+    px = _px(dr.ax)
+    w = 0.5 * style.outline_width() * px
+    for m in dr.zoom_arrows:
+        panel, n = dr.zoom["panels"][m["panel"]], dr.annotations[m["annotation"]]
+        p_, t = m["patch"], m["name"]
+        if p_.axes is not panel["ax"] or getattr(p_, "annotation_name", None) is not t or not _same(t.get_text(), n.label) or \
+                not t.get_visible():
+            _refuse(21, "a block arrow of the zoom column does not carry the label of its annotation %r" % n.label)
+        v = _poly(p_)
+        ray = v[0][None] + np.linspace(0.0, w + (max(TIP_GAP_PT) + 1.0) * px, 60)[:, None] * style.block_heading(v)[None]
+        mine = [panel["outlines"][key] for key in dict.fromkeys(dr.groups[m["annotation"]]) if key in panel.get("outlines", {})]
+        if not any(Path(_poly(o)).contains_points(ray).any() for o in mine):
+            _refuse(21, "the block arrow of %r in the zoom panel %s does not point at one of its outlines" % (n.label,
+                                                                                                         panel["label"].get_text()))
+    fig = dr.ax.figure
+    boxes = [dr.legend.get_window_extent(r)] if dr.legend is not None else []
+    problems = style.annotation_problems(fig, r, style._texts(fig), boxes) + style.annotation_color_problems(fig)
+    if problems:
+        _refuse(21, problems[0])
 
 
 def _check_zoom_marks(dr, r):
@@ -1570,8 +1762,8 @@ def _check_annotations(dr, r, with_legend):
                 if not path.contains_point(ax.transData.transform(a.tip)):
                     _refuse(21, "the outline of %s does not enclose its tips" % _group_name(key))
         v = _poly(mark["patch"])
-        tip, d = v[0], v[0] - 0.5 * (v[3] + v[4])
-        ray = tip[None] + np.linspace(0.0, w + (max(TIP_GAP_PT) + 1.0) * px, 60)[:, None] * (d / np.hypot(*d))[None]
+        tip, d = v[0], style.block_heading(v)
+        ray = tip[None] + np.linspace(0.0, w + (max(TIP_GAP_PT) + 1.0) * px, 60)[:, None] * d[None]
         if not any(Path(_poly(dr.outlines[key]["patch"])).contains_points(ray).any() for key in keys):
             _refuse(21, "the block arrow of %r does not point at one of its outlines" % n.label)
 
@@ -1709,12 +1901,16 @@ def check(dr, with_legend=False):
                 matplotlib.colors.to_hex(txt.get_color()) != matplotlib.colors.to_hex(POP_COLOR) or txt.get_fontsize() > style.TEXT_MIN_PT + 1e-9:
             _refuse(18, "the population of %s is not written next to it in small gray figures" % _ket(l.F, l.m, l.block == "excited"))
         b = txt.get_window_extent(r)
-        if _reach(b, *dr.ax.transData.transform((l.m, dr.y[l]))) > POP_REACH_PX:
+        if _reach(b, *dr.ax.transData.transform((l.m, dr.y[l]))) > (POP_REACH_TOP_PX if (l.block, l.F) == _top_level(dr) else POP_REACH_PX):
             _refuse(18, "the population of %s is far from its sublevel" % _ket(l.F, l.m, l.block == "excited"))
         if not _at_line(dr, l, b):
             _refuse(18, "the population of %s does not stand at its line" % _ket(l.F, l.m, l.block == "excited"))
         if any(style._overlap(b, o) > 0.5 for o in _hard_boxes(dr)):
-            _refuse(18, "the population of %s covers a line or the bar of a virtual level" % _ket(l.F, l.m, l.block == "excited"))
+            _refuse(18, "the population of %s covers a line, the bar of a virtual level or the marker of a resonance" %
+                    _ket(l.F, l.m, l.block == "excited"))
+        cx, cy = dr.ax.transData.transform((l.m, dr.y[l]))
+        if (l.block, l.F) == _top_level(dr) and (abs(0.5 * (b.x0 + b.x1) - cx) > 0.5 or b.y0 < cy):
+            _refuse(18, "the population of %s, in the highest row, is not centered above its sublevel" % _ket(l.F, l.m, True))
     for blk, F in {(l.block, l.F) for l in dr.levels} if dr.populations is not None else ():
         ys = [dr.pop_texts[l].get_window_extent(r) for l in dr.levels if (l.block, l.F) == (blk, F)]
         if np.ptp([0.5 * (b.y0 + b.y1) for b in ys]) > 0.5:
@@ -1879,7 +2075,9 @@ def check(dr, with_legend=False):
         _check_annotations(dr, r, with_legend)
     if dr.zoom_marks:
         _check_zoom_marks(dr, r)
-    elif not (dr.annotations or dr.marks or dr.outlines) and (style.annotation_parts(fig) != ([], [], []) or
+    if dr.zoom is not None:
+        _check_zoom_annotations(dr, r)
+    if not dr.zoom_marks and not (dr.annotations or dr.marks or dr.outlines) and (style.annotation_parts(fig) != ([], [], []) or
                                                              style.annotation_color_problems(fig)):
         _refuse(21, "the scheme draws an annotation, or takes the annotation red, without annotations")
     return True
@@ -1919,7 +2117,7 @@ def _zoom_plan(dr):
                     beyond[tag] = 1 if E - bare > hi else -1
         vals += list(inside.values())
         lo, hi = min(vals), max(vals)
-        pad = max(0.1 * (hi - lo), 1.0)
+        pad = max((0.1 if blk == "excited" else 0.2) * (hi - lo), 1.0)   # a ground panel, short, keeps room for an outline (rule 21)
         if hi - lo + 2 * pad < 15.0 and blk == "excited":
             pad = 0.5 * (15.0 - (hi - lo))
         # room for the tags above and below the virtual levels, and for the names of those beyond the panel
@@ -2049,7 +2247,7 @@ def zoom(fig, dr, rect, first_label="b"):
     heights = [per_mhz * (p[4] - p[3]) for p in ex] + [ZOOM_SHARES[1] * h] * len(gr)
     gaps = [gap_sub] * (len(ex) - 1) + [gap_5p] + [gap_g] * (len(gr) - 1)
     ms = sorted({l.m for l in dr.levels})
-    xlim = (min(ms) - 0.65, max(ms) + 0.6)
+    xlim = (min(ms) - ZOOM_STARK_X - 0.16, max(ms) + 0.8)
     panels, top = [], y0 + h
     r = fig.canvas.get_renderer()
     virtual, first = _virtual(dr), _first(dr)
@@ -2061,7 +2259,7 @@ def zoom(fig, dr, rect, first_label="b"):
                      high=hi)
         ax.set_xlim(*xlim)
         ax.set_ylim(lo, hi)
-        ax.plot([min(ms) - 0.55, max(ms) + 0.55], [0.0, 0.0], color=style.LIGHT, lw=0.6, ls=BARE_STYLE, zorder=1)
+        ax.plot([min(ms) - ZOOM_STARK_X - 0.05, max(ms) + 0.65], [0.0, 0.0], color=style.LIGHT, lw=0.6, ls=BARE_STYLE, zorder=1)
         for l in ls:
             gray, = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [l.E_free - bare] * 2, color=style.LIGHT, lw=FREE_PT,
                             solid_capstyle="butt", zorder=2)
@@ -2072,9 +2270,12 @@ def zoom(fig, dr, rect, first_label="b"):
                 panel["halos"][l], = ax.plot([l.m - HALF_WIDTH, l.m + HALF_WIDTH], [l.E - bare] * 2, color=dark_color(l.dark), lw=HALO_PT,
                                              alpha=HALO_ALPHA, solid_capstyle="round", zorder=1.5)
         stark, _ = _shifts(ls)
+        panel["stark"] = None
         if abs(stark) > 0.03 * (hi - lo):                     # the Stark shift as an arrow from the light-free to the shifted mean
-            ax.add_patch(style.Arrow((min(ms) - 0.5, float(np.mean([l.E_free - bare for l in ls]))),
-                                     (min(ms) - 0.5, float(np.mean([l.E - bare for l in ls]))), color=style.MUTED, lw=style.FRAME_PT))
+            panel["stark"] = style.Arrow((min(ms) - ZOOM_STARK_X, float(np.mean([l.E_free - bare for l in ls]))),
+                                         (min(ms) - ZOOM_STARK_X, float(np.mean([l.E - bare for l in ls]))), color=style.MUTED,
+                                         lw=style.FRAME_PT)
+            ax.add_patch(panel["stark"])
         for tag, E in inside.items():
             it, x, _ = virtual[tag]
             panel["bars"][tag] = _bar(ax, x, E, dr.tones[it].color)
@@ -2154,6 +2355,9 @@ def zoom(fig, dr, rect, first_label="b"):
         placed = [panel["title"].get_window_extent(r), panel["label"].get_window_extent(r), ax.yaxis.label.get_window_extent(r)] + \
             [t.label2.get_window_extent(r) for t in ax.yaxis._update_ticks() if t.label2.get_visible() and t.label2.get_text()] + \
             [txt.get_window_extent(r) for txt in panel["edges"].values()]
+        # rule 21: the outlines of the groups of the annotations that appear in this panel, before its tags, which keep off them
+        panel["outlines"] = _zoom_outlines(dr, panel, placed)
+        placed += _bands(ax, list(panel["outlines"].values()))
         anchor = lambda row, ax=ax, panel=panel: ax.transData.transform((virtual[row[0]][1], panel["bars"][row[0]].get_ydata()[0]))
         for line in _lines(_zoom_rows(dr, panel), lambda row: anchor(row)[1], _row_height(ax)):
             mine = [t for row in line for t in row]
@@ -2558,7 +2762,7 @@ def figure(lv, tones, B_G, depth_MHz, sidebands=True, names=None, populations=No
     w = 1.0 - x_zoom - 0.05
     w += (1.0 - 0.02 / style.WIDTH_CM["two"]) - column(w)
     column(w)
-    if dr.zoom_marks:                       # rule 21: the annotations of the zoom column, once it is final
+    if dr.zoom_marks or dr.annotations:     # rule 21: the block arrows of the zoom column, once it is final
         _place_zoom_marks(dr)
     return fig, dr
 
@@ -2705,12 +2909,57 @@ def _test_annotations():
         for a in [patch] + patch.annotation_parts:
             a.set_xy(inv.transform(poly))
         return lambda: [a.set_xy(xy) for a, xy in saved]
+    # the zoom column: each group outlined again in the panel of its hyperfine level, the block arrows where they fit, and the drawing
+    # passes; the drawing as it stood before this rule, with no outline and no block arrow in the zoom column, is refused, and so are a
+    # zoom panel without one of its outlines, an outline of the zoom moved off its sublevels, and a block arrow of the zoom with another name
+    panels = {(p_["block"], p_["F"]): p_ for p_ in dr.zoom["panels"]}
+    ok = sum(len(p_["outlines"]) for p_ in dr.zoom["panels"]) == 6 and all(set(p_["outlines"]) == set(_zoom_keys(dr, p_))
+                                                                          for p_ in dr.zoom["panels"])
+    ok &= set(panels[("excited", 1)]["outlines"]) == {("sublevels", "excited", 1, (-1, 0, 1))} and len(panels[("ground", 2)]["outlines"]) == 2
+    ok &= len(dr.zoom_arrows) > 0 and check(dr, with_legend=True)
+    zoom_parts = [a for p_ in dr.zoom["panels"] for o in p_["outlines"].values() for a in [o] + o.annotation_parts] + \
+        [a for m in dr.zoom_arrows for a in [m["patch"], m["name"]] + m["patch"].annotation_parts]
+    arrows = dr.zoom_arrows
+    for a in zoom_parts:                                          # the drawing before this rule
+        a.set_visible(False)
+    dr.zoom_arrows = []
+    ok &= refused("does not outline")
+    for a in zoom_parts:
+        a.set_visible(True)
+    dr.zoom_arrows = arrows
+    ok &= check(dr, with_legend=True)
+    o = next(iter(panels[("excited", 2)]["outlines"].values()))
+    for a in [o] + o.annotation_parts:                            # one panel without one of its outlines
+        a.set_visible(False)
+    ok &= refused("does not outline")
+    for a in [o] + o.annotation_parts:
+        a.set_visible(True)
+    ok &= check(dr, with_legend=True)
+    o = panels[("ground", 1)]["outlines"][("sublevels", "ground", 1, (0, 1))]
+    saved = [(a, a.get_xy().copy()) for a in [o] + o.annotation_parts]
+    moved_xy = o.axes.transData.inverted().transform(_poly(o) + np.array([0.0, 12.0 * _px(dr.ax)]))
+    for a in [o] + o.annotation_parts:                            # an outline of the zoom moved off its sublevels
+        a.set_xy(moved_xy)
+    ok &= refused("does not enclose")
+    for a, xy in saved:
+        a.set_xy(xy)
+    ok &= check(dr, with_legend=True)
+    t = dr.zoom_arrows[0]["name"]
+    text = t.get_text()
+    t.set_text("another name")
+    ok &= refused("does not carry")
+    t.set_text(text)
+    ok &= check(dr, with_legend=True)
+    out.append(("21 each group outlined again in its panel of the zoom column, with a block arrow where one fits; the zoom column without its "
+                "outlines, as drawn before, a panel without one of them, an outline off its sublevels and a block arrow with another name "
+                "are refused", ok))
     # a missing label, at the drawing and in the drawn scheme
     ok = _expect_refusal(21, lambda: figure(lv, tn, B, U, annotations=(Annotation(" ", sublevels=ADDED_SUBLEVELS),)), "no label")
     name = dr.marks[0]["name"]
+    text = name.get_text()                                         # as broken into lines
     name.set_text("")
     ok &= refused()
-    name.set_text(marks[0].label)
+    name.set_text(text)
     ok &= check(dr, with_legend=True)
     out.append(("21 an annotation without a label is refused, with it passes", ok))
     # over every kind of text, and over another annotation
@@ -2734,7 +2983,7 @@ def _test_annotations():
     # the bounds of a block arrow: longer and narrower ones are refused, the default lies inside them and is much wider than any arrow
     p = dr.marks[0]["patch"]
     v = _poly(p)
-    tip, d = v[0], v[0] - 0.5 * (v[3] + v[4])
+    tip, d = v[0], style.block_heading(v)
     s_ = style.BLOCK_PT
     ok = style.BLOCK_LENGTH_PT[0] < s_["length"] < style.BLOCK_LENGTH_PT[1] and style.BLOCK_WIDTH_PT[0] < s_["width"] < style.BLOCK_WIDTH_PT[1]
     ok &= style.BLOCK_WIDTH_PT[0] >= 7 * W_MAX_PT and abs(style.block_size(p)[0] - s_["length"]) < 1e-6
@@ -2919,8 +3168,8 @@ def selftest(verbose=True):
     ok &= _expect_refusal(3, lambda: check(dr))
     fig, dr = fresh()
     ok &= sorted(c["kind"] for c in dr.cuts) == ["hyperfine", "optical"]
-    ok &= _cut_text(dict(kind="optical")) == "visual cut\n377.107463380 THz\n(794.978851156 nm)" and \
-        _cut_text(dict(kind="hyperfine")) == "visual cut\n6.834682610904290 GHz"
+    ok &= _cut_text(dict(kind="optical")) == "visual cut:\n377.107463380 THz\n(794.978851156 nm)" and \
+        _cut_text(dict(kind="hyperfine")) == "visual cut:\n6.834682610904290 GHz"
     digits = lambda t: float(t.split("(")[0].replace(" ", ""))          # the value of a literature text without its uncertainty
     ok &= abs(digits(k.D1_F_TEXT) - k.D1["f_Hz"] / 1e12) < 1e-12 and abs(digits(k.D1_WAVELENGTH_TEXT) - k.D1["wavelength_nm"]) < 1e-12 \
         and abs(digits(k.GROUND_HFS_TEXT) - k.GROUND_HFS_MHZ / 1e3) < 1e-14
@@ -3225,6 +3474,27 @@ def selftest(verbose=True):
     ok &= _expect_refusal(18, lambda: check(dr), "at its line")
     plt.close("all")
     results.append(("18 the population of every sublevel next to it", ok))
+    # the highest row, above the sublevels of F' = 2: each figure centered on its sublevel; one moved sideways, by a few points or to the side
+    # of the arrows where the figures of the other rows stand (as they stood in this row before), is refused
+    fig, dr = figure(lv, tn, B, U, populations=pops)
+    r = fig.canvas.get_renderer()
+    top = [l for l in dr.levels if (l.block, l.F) == _top_level(dr)]
+    centers = [(dr.pop_texts[l].get_window_extent(r), dr.ax.transData.transform((l.m, dr.y[l]))) for l in top]
+    ok = _top_level(dr) == ("excited", 2) and len(top) == 5 and check(dr, with_legend=True)
+    ok &= all(abs(0.5 * (b.x0 + b.x1) - c[0]) < 0.5 and b.y0 > c[1] for b, c in centers)
+    l = top[0]
+    t = dr.pop_texts[l]
+    x, y = dr.ax.transData.transform(t.get_position())
+    for dx, ha in ((3.0 * _px(dr.ax), "center"), (0.5 * HALO_PT * _px(dr.ax) + 2.0, "left")):
+        t.set_ha(ha)
+        t.set_position(tuple(dr.ax.transData.inverted().transform((x + dx if ha == "center" else
+                                                                       dr.ax.transData.transform((l.m, 0))[0] + dx, y))))
+        ok &= _expect_refusal(18, lambda: check(dr), "not centered")
+    t.set_ha("center")
+    t.set_position(tuple(dr.ax.transData.inverted().transform((x, y))))
+    ok &= check(dr, with_legend=True)
+    plt.close("all")
+    results.append(("18 the highest row of populations centered above the sublevels of F' = 2; a figure moved sideways is refused", ok))
     # 19. settings: stated above the scheme when given; a changed value and a missing statement are refused
     st = dict(eom_MHz=7809.68, beta=0.5562, aom_MHz=-974.984, R=0.5)
     fig, dr = figure(lv, tn, B, U, settings=st)
