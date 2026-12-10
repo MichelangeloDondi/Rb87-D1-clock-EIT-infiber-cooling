@@ -787,7 +787,8 @@ def headline_content(root):
     if os.path.exists(os.path.join(r7, "highfield.json")):
         values["hf_axial10"] = highfield_values(O.load(r7, "highfield.json"))["hf_axial10"]
     from . import trap
-    values.update(depth_tip="%.0f" % trap.depth_uK(), depth_load="%.0f" % trap.loading()["depth_uK"])     # the lattice of Fig. 1a
+    one = lambda x: "%.0f" % float("%.1g" % x)        # a depth that rests on the assumed mode and power: one significant figure
+    values.update(depth_tip=one(trap.depth_uK()), depth_load=one(trap.loading()["depth_uK"]))     # the lattice of Fig. 1b
     if os.path.exists(os.path.join(r7, "transfer.json")):          # the settings of 200/30 uK from the colder and the hotter start
         tr = O.load(r7, "transfer.json")
         values.update(transfer_nc="%.2f" % O.load(r7, "optimum_colder.json")["nbar_start"], transfer_c=nval(tr["colder"]),
@@ -1113,7 +1114,7 @@ def _setup_content(root):
                   a_c="%.1f" % a_c, r_in="%.1f" % r_in, w_in="%.1f" % w_in,
                   deeper="%.0f" % (100 * (trap.depth_MHz(radius_um=w_in) / trap.depth_MHz() - 1)),
                   height="%g" % config.LOADING_HEIGHT_MM, w0="%g" % config.MODE_RADIUS_UM, zR="%.2f" % ld["zR_mm"], w_load="%.0f" % ld["w_um"],
-                  compression="%.1f" % ld["compression"], depth_load="%.0f" % ld["depth_uK"], T_ax="%.0f" % ld["T_axial_uK"],
+                  compression="%.1f" % ld["compression"], depth_load="%.0f" % float("%.1g" % ld["depth_uK"]), T_ax="%.0f" % ld["T_axial_uK"],
                   T_rad="%.0f" % ld["T_radial_uK"], omega_z="%.1f" % trap.axial_frequency_kHz(), omega_r="%.2f" % wr, eta="%.3f" % eta,
                   nbar_z="%.1f" % lattice_n(par.STARTS["default"][1]), nbar_r="%.0f" % radial_occupation(par.STARTS["default"][0], wr))
     last = max([d for d in os.listdir(root) if d[:2].isdigit()                  # the latest chapter with the optimum of every start

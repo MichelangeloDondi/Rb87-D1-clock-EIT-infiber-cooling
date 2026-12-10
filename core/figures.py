@@ -1142,33 +1142,49 @@ def setup_figure(root):
     blob[..., :3] = matplotlib.colors.to_rgb(style.COLOR["reduced recoil"])
     blob[..., 3] = 0.9 * np.exp(-2 * (gX ** 2 + (gZ - h) ** 2) / R ** 2)
     ax.imshow(blob, extent=(-3.0, 3.0, h - 3.0, h + 3.0), origin="lower", interpolation="bilinear", zorder=0.5)
-    bx, bz = np.linspace(-0.4, 0.4, 401), np.linspace(0.0, 10.0, 1001)
+    # the depth on a logarithmic scale of opacity, from U_FLOOR (transparent) to U0 at the fiber tip (opaque): above the tip the Gaussian
+    # beams, inside the hollow core the guided LP01 mode, U0 J0(j01 r / a)^2, at the same depth all along the fiber
+    U_FLOOR = 1.0                                                                       # uK
+    opacity = lambda u: np.clip(np.log10(np.maximum(u, 1e-12) * U0 / U_FLOOR) / np.log10(U0 / U_FLOOR), 0.0, 1.0)
+    bx, bz = np.linspace(-0.4, 0.4, 401), np.linspace(0.0, 10.8, 1081)
     BX, BZ = np.meshgrid(bx, bz)
     w = config.MODE_RADIUS_UM * mm * np.sqrt(1 + (BZ / ld["zR_mm"]) ** 2)
     depth = (config.MODE_RADIUS_UM * mm / w) ** 2 * np.exp(-2 * BX ** 2 / w ** 2)        # U / U0
     beam = np.zeros(BX.shape + (4,), np.float32)
     beam[..., :3] = matplotlib.colors.to_rgb(style.COLOR["closed form"])
-    beam[..., 3] = depth
-    ax.imshow(beam, extent=(-0.4, 0.4, 0.0, 10.0), origin="lower", interpolation="bilinear", zorder=1)
+    beam[..., 3] = opacity(depth)
+    ax.imshow(beam, extent=(-0.4, 0.4, 0.0, 10.8), origin="lower", interpolation="bilinear", zorder=1)
     a_c, outer = 0.5 * config.FIBER_CORE_DIAMETER_UM * mm, 0.5 * config.FIBER_CLADDING_DIAMETER_UM * mm     # the measured fiber
     for x0 in (-outer, a_c):
         ax.add_patch(Rectangle((x0, -1.0), outer - a_c, 1.0, color=style.LIGHT, lw=0))
+    gx_ = np.linspace(-a_c, a_c, 201)
+    guided = np.zeros((2, gx_.size, 4), np.float32)
+    guided[..., :3] = matplotlib.colors.to_rgb(style.COLOR["closed form"])
+    guided[..., 3] = opacity(trap.profile(np.abs(gx_) * 1e3))[None, :]
+    ax.imshow(guided, extent=(-a_c, a_c, -1.0, 0.0), origin="lower", interpolation="bilinear", aspect="auto", zorder=1)
     ax.add_patch(style.Arrow((0.55, h - 1.6), (0.55, 1.0), color=style.INK, lw=0.8))
-    ax.text(-1.9, h + R + 0.1, "molasses, about %g to %g mm\nacross, about %g µK, lattice\ndepth %.0f µK there"
-            % (config.MOLASSES_DIAMETER_MM + (config.MOLASSES_TEMPERATURE_UK, ld["depth_uK"])), fontsize=style.TEXT_MIN_PT, va="bottom")
+    ax.add_patch(style.Arrow((-R, h + R + 0.12), (R, h + R + 0.12), color=style.INK, lw=0.7, head="both"))   # the size of the molasses
+    ax.text(-1.95, h + R + 0.3, "molasses:\ndiameter about\n%g to %g mm,\nabout %g µK" % (config.MOLASSES_DIAMETER_MM
+                                                                                        + (config.MOLASSES_TEMPERATURE_UK,)),
+            fontsize=style.TEXT_MIN_PT, va="bottom")                                   # beside the beams, which cross the panel
+    ax.text(0.3, h + R + 0.3, "lattice depth\nabout %s µK\nthere" % ("%.0f" % float("%.1g" % ld["depth_uK"])), fontsize=style.TEXT_MIN_PT,
+            va="bottom")
     ax.text(0.7, 3.0, "moving\nlattice", fontsize=style.TEXT_MIN_PT, va="center")
-    ax.text(0.35, -0.5, "fiber, lattice\ndepth %.0f µK" % U0, fontsize=style.TEXT_MIN_PT, va="center")
-    ax.set(xlim=(-2.0, 2.0), ylim=(-1.0, 10.0), xlabel="distance from the axis (mm)", ylabel="height above the fiber tip (mm)")
+    ax.text(0.35, -0.5, "fiber, lattice depth\nabout %s µK" % ("%.0f" % float("%.1g" % U0)), fontsize=style.TEXT_MIN_PT, va="center")
+    ax.set(xlim=(-2.0, 2.0), ylim=(-1.0, 10.8), xlabel="distance from the axis (mm)", ylabel="height above the fiber tip (mm)")
     ax.set_aspect("equal")
     style.panel(ax, "b", y=1.01)
-    cax = ax.inset_axes([1.45, 0.4, 0.13, 2.2], transform=ax.transData)                       # the scale of the opacity
+    cax = ax.inset_axes([1.45, 0.4, 0.13, 2.2], transform=ax.transData)                       # the scale of the opacity, logarithmic
     cax.set_label("<colorbar>")
     scale = np.zeros((256, 1, 4))
     scale[..., :3] = matplotlib.colors.to_rgb(style.COLOR["closed form"])
     scale[:, 0, 3] = np.linspace(0.0, 1.0, 256)
-    cax.imshow(scale, extent=(0, 1, 0, U0), origin="lower", aspect="auto")
+    cax.imshow(scale, extent=(0, 1, np.log10(U_FLOOR), np.log10(U0)), origin="lower", aspect="auto")
     cax.set_xticks([])
-    cax.set_yticks([v for v in (0, 200, 400, 600) if v <= U0])
+    ticks = [v for v in (1, 10, 100) if U_FLOOR <= v <= U0]
+    cax.set_yticks(np.log10(ticks))
+    cax.set_yticklabels(["%g" % v for v in ticks])
+    cax.set_ylim(np.log10(U_FLOOR), np.log10(U0))
     cax.yaxis.tick_right()
     cax.yaxis.set_label_position("right")
     cax.set_ylabel("lattice depth (µK)", fontsize=style.TEXT_MIN_PT, labelpad=2)
