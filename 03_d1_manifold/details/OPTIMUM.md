@@ -29,7 +29,7 @@
 | stationary ⟨n⟩ | 1.6 × 10⁻³ |
 <!-- end optimum -->
 
-*Table 3.5. The optimum with the sixteen sublevels and four independent tones, for the default initial temperature. The powers are those of guided LP01 beams with the stated Rabi frequencies on the axis.*
+*Table 3.4. The optimum with the sixteen sublevels and four independent tones, for the initial temperature of 200/30 µK. The powers are those of guided LP01 beams with the stated Rabi frequencies on the axis.*
 
 ## Map
 
@@ -43,37 +43,25 @@ The optimum of chapter 2, completed by the repumpers at which the search of [App
 
 ![Cooling at the optimum and its tolerances](../images/fig3_optimum.png)
 
-*__Fig. 3.3. Cooling at the optimum and its tolerances.__ (a) ⟨n⟩ against time from the default initial temperature, at the optimum, and at the optimum of chapter 2 in its own model and in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning between the light-shifted clock states, around the optimum.*
+*__Fig. 3.3. Cooling at the optimum and its tolerances.__ (a) ⟨n⟩ against time from 200/30 µK, at the optimum, and at the optimum of chapter 2 in its own model and in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning between the light-shifted clock states, around the optimum.*
 
 ## Initial temperature
 
-<!-- begin starts -->
-| | 100/15 µK | 200/30 µK | 400/60 µK |
-|---|---|---|---|
-| initial ⟨n⟩ | 0.632 | 1.680 | 3.969 |
-| Δ/2π (MHz) | 92.8 | 80.8 | 64.9 |
-| δ_eff/2π (kHz) | +2.8 | +21.8 | +27.8 |
-| Ω_c/2π (MHz) | 10.59 | 10.19 | 9.22 |
-| probe ratio Ω_p/Ω_c | 0.0414 | 0.0527 | 0.0731 |
-| narrow width γ₊/2π (kHz) | 18.57 | 22.63 | 28.67 |
-| F = 1 repumper: detuning, Ω/2π (MHz) | +0.0, 0.274 | +0.0, 0.340 | +0.0, 0.480 |
-| F = 2 repumper: detuning, Ω/2π (MHz) | +10.0, 0.622 | +10.0, 0.708 | +10.0, 0.879 |
-| ⟨n⟩ after 10 ms | 1.4 × 10⁻³ | 1.7 × 10⁻³ | 2.3 × 10⁻³ |
-| stationary ⟨n⟩ | 1.4 × 10⁻³ | 1.6 × 10⁻³ | 2.1 × 10⁻³ |
-| fraction lost in 10 ms | < 10⁻⁹ | 4.3 × 10⁻⁷ | 2.3 × 10⁻⁴ |
-<!-- end starts -->
+<!-- begin starts_text -->
+![The optimum against the initial temperature](../images/fig7_starts.png)
 
-*Table 3.6. The optimum for each initial temperature, radial/axial. ⟨n⟩ after 10 ms depends only weakly on the two-photon detuning, which the search therefore determines only to about ten kilohertz.*
+*__Fig. 3.7. The optimum against the initial temperature.__ The optimum of each initial temperature, radial/axial, found by its own search. (a) The initial ⟨n⟩. (b) ⟨n⟩ after 10 ms and in the stationary state, and after 10 ms at the settings of the optimum for 200/30 µK (squares). (c) The fraction of atoms lost in 10 ms, with an upper bound where it lies below the resolution of the master equation. (d to i) The detuning Δ/2π of the control, its Rabi frequency Ω_c/2π, the probe ratio Ω_p/Ω_c, the width γ₊/2π of the narrow dressed state, the two-photon detuning δ_eff/2π between the light-shifted clock states and the Rabi frequencies Ω/2π of the F = 1 repumper (triangles) and of the F = 2 repumper (squares). The F = 1 and F = 2 repumpers lie +0.0 and +10.0 MHz from their reference transitions at every initial temperature.*
+<!-- end starts_text -->
 
-At its own optimum the narrow resonance is γ₊/2π = <!--v:width_colder-->18.57<!--/v--> kHz wide for the colder cloud and <!--v:width_hotter-->28.67<!--/v--> kHz for the hotter one, against <!--v:width-->22.63<!--/v--> kHz for the default one. After 10 ms the colder cloud reaches ⟨n⟩ = <!--v:n10_colder-->1.4 × 10⁻³<!--/v--> and the hotter one <!--v:n10_hotter-->2.3 × 10⁻³<!--/v-->. At the settings of the default optimum the two clouds would reach <!--v:at_default_colder-->1.56 × 10⁻³<!--/v--> and <!--v:at_default_hotter-->1.30 × 10⁻²<!--/v-->, so re-optimizing for the initial temperature lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain_colder-->1.09<!--/v--> for the colder cloud and <!--v:gain_hotter-->5.8<!--/v--> for the hotter one. Compared with chapter 2, the colder cloud loses the most: its ⟨n⟩ after 10 ms rises by a factor of <!--v:factor_colder-->6.3<!--/v--> and lies within <!--v:close_colder-->1<!--/v--> percent of its stationary value, so the scattering out of the dark state, not the initial temperature, sets the result. The hotter cloud loses a factor of <!--v:factor_hotter-->1.33<!--/v-->.
+At its own optimum the narrow resonance is γ₊/2π = <!--v:width_colder-->18.57<!--/v--> kHz wide for the cloud at 100/15 µK and <!--v:width_hotter-->28.67<!--/v--> kHz for that at 400/60 µK, against <!--v:width-->22.63<!--/v--> kHz at 200/30 µK (Fig. 3.7g). After 10 ms the cloud at 100/15 µK reaches ⟨n⟩ = <!--v:n10_colder-->1.4 × 10⁻³<!--/v--> and that at 400/60 µK <!--v:n10_hotter-->2.3 × 10⁻³<!--/v--> (Fig. 3.7b). At the settings of the optimum for 200/30 µK the two clouds would reach <!--v:at_default_colder-->1.56 × 10⁻³<!--/v--> and <!--v:at_default_hotter-->1.30 × 10⁻²<!--/v-->, so re-optimizing for the initial temperature lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain_colder-->1.09<!--/v--> at 100/15 µK and <!--v:gain_hotter-->5.8<!--/v--> at 400/60 µK. Compared with chapter 2, the cloud at 100/15 µK loses the most: its ⟨n⟩ after 10 ms rises by a factor of <!--v:factor_colder-->6.3<!--/v--> and lies within <!--v:close_colder-->1<!--/v--> percent of its stationary value, so the scattering out of the dark state, not the initial temperature, sets the result. The cloud at 400/60 µK loses a factor of <!--v:factor_hotter-->1.33<!--/v-->. ⟨n⟩ after 10 ms depends only weakly on the two-photon detuning, which the search therefore determines only to about ten kilohertz (Fig. 3.7h).
 
-![Cooling dynamics from the three initial temperatures](../images/fig4_dynamics.png)
+![Cooling dynamics from each initial temperature](../images/fig4_dynamics.png)
 
-*__Fig. 3.4. Cooling dynamics from the three initial temperatures.__ (a) ⟨n⟩ against time from the three initial temperatures, each at its own optimum. (b) The populations P_n of the axial levels from the default initial temperature at its optimum, at 0, 0.3, 1, 3 and 10 ms. The levels above the lowest few keep populations of order 10⁻⁷, the remainder of the thermal tail, and the small rise at the highest kept level results from truncating the motion at that level, whose weight the [validation](VALIDATION.md) bounds.*
+*__Fig. 3.4. Cooling dynamics from 100/15, 200/30 and 400/60 µK.__ (a) ⟨n⟩ against time from each initial temperature, at its own optimum. (b) The populations P_n of the axial levels from 200/30 µK at its optimum, at 0, 0.3, 1, 3 and 10 ms. The levels above the lowest few keep populations of order 10⁻⁷, the remainder of the thermal tail, and the small rise at the highest kept level results from truncating the motion at that level, whose weight the [validation](VALIDATION.md) bounds.*
 
 ## Discussion
 
-The sixteen sublevels of the D1 line raise ⟨n⟩ after 10 ms by a factor of <!--v:factor-->2.0<!--/v--> for the default initial temperature, through two effects. In the Λ system of chapter 2 at the same detuning, Rabi frequencies and two-photon detuning δ_eff, the stationary ⟨n⟩ is <!--v:lambda_nss-->9.7 × 10⁻⁴<!--/v-->, already <!--v:lambda_above-->3.1<!--/v--> times the limit (Γ/4Δ)² = <!--v:floor-->3.2 × 10⁻⁴<!--/v--> at this smaller detuning. The manifold adds the off-resonant couplings of the control and the probe to the other transitions, which scatter photons from the dark state ([Table 3.4](MODEL.md#clock-state-light-shifts-and-scattering)), mostly the control on |1,−1⟩ → |2′,−2⟩, <!--v:dominant_D-->6.75<!--/v--> GHz below that transition. Half of these events return the atom to |1,−1⟩ with the recoil of two photons. The other half leave it in |2,−2⟩ or |2,−1⟩, from which the repumpers return it after further photons. This heating raises the stationary ⟨n⟩ by a further factor of <!--v:scatter_factor-->1.60<!--/v-->, to <!--v:nss-->1.6 × 10⁻³<!--/v-->, and after 10 ms ⟨n⟩ is within <!--v:close-->7<!--/v--> percent of it.
+The sixteen sublevels of the D1 line raise ⟨n⟩ after 10 ms by a factor of <!--v:factor-->2.0<!--/v--> for the initial temperature of 200/30 µK, through two effects. In the Λ system of chapter 2 at the same detuning, Rabi frequencies and two-photon detuning δ_eff, the stationary ⟨n⟩ is <!--v:lambda_nss-->9.7 × 10⁻⁴<!--/v-->, already <!--v:lambda_above-->3.1<!--/v--> times the limit (Γ/4Δ)² = <!--v:floor-->3.2 × 10⁻⁴<!--/v--> at this smaller detuning. The manifold adds the off-resonant couplings of the control and the probe to the other transitions, which scatter photons from the dark state ([Fig. 3.6](MODEL.md#clock-state-light-shifts-and-scattering)), mostly the control on |1,−1⟩ → |2′,−2⟩, <!--v:dominant_D-->6.75<!--/v--> GHz below that transition. Half of these events return the atom to |1,−1⟩ with the recoil of two photons. The other half leave it in |2,−2⟩ or |2,−1⟩, from which the repumpers return it after further photons. This heating raises the stationary ⟨n⟩ by a further factor of <!--v:scatter_factor-->1.60<!--/v-->, to <!--v:nss-->1.6 × 10⁻³<!--/v-->, and after 10 ms ⟨n⟩ is within <!--v:close-->7<!--/v--> percent of it.
 
 The repumpers carry most of the re-optimization gain, while their detunings matter little where the search left them, the F = 1 repumper on its reference transition and the F = 2 repumper <!--v:rep2-->+10.0<!--/v--> MHz from its own. In the last iterations of the search, no change of either detuning by <!--v:rep_step-->1.25<!--/v--> MHz lowered ⟨n⟩ after 10 ms by more than 10⁻⁴ of itself. The two repumpers then lie <!--v:secular-->10<!--/v--> MHz from their common two-photon resonance, where the model admits no less than 5 MHz.
 

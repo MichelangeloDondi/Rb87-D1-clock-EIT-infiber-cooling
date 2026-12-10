@@ -1,0 +1,123 @@
+{
+ "photograph": "10W__3.png",
+ "camera": "Thorlabs CCD camera, 1280 x 1024 pixels, 8 bits (model not recorded)",
+ "photograph_format": "saved in the false colors of the camera software, its counts recovered by inverting their color table",
+ "light": "1064 nm, guided in the hollow core",
+ "image": "10W__3.png: the de-fringed photograph in camera counts times 100, clipped at 0, 16 bits, with 65535 at a pixel left out of every estimate (saturated, or painted by the camera software)",
+ "count_scale": 100.0,
+ "left_out_value": 65535,
+ "px_per_um": 5.547023043821314,
+ "px_per_um_relative_uncertainty": 0.02362574903756067,
+ "px_per_um_source": "period of the kagome lattice in the four low-magnification photographs",
+ "vertex_deg": 36.529802061433514,
+ "vertex_source": "orientation of the kagome lattice",
+ "angle_convention": "from the x axis of the photograph (columns, to the right) toward its y axis (rows, downward)",
+ "crop_origin_px": [
+  427,
+  306
+ ],
+ "crop_origin_meaning": "column and row, in the photograph, of the first pixel of the crop",
+ "crop_size_px": [
+  445,
+  445
+ ],
+ "center_px": [
+  222.0020067216292,
+  221.63336578666326
+ ],
+ "center_meaning": "center of a two-dimensional Gaussian fitted to the light, in the crop (column, row)",
+ "background_counts": 2.9213145308577224,
+ "background_source": "median 35 to 43 um from the mode center",
+ "fringe_filter": {
+  "method": "local",
+  "envelope_px": 15.0,
+  "significance": 5.0,
+  "free_significance": 10.0,
+  "band_width_cycles_per_px": 0.008,
+  "floor": 0.02,
+  "protect": 1.5,
+  "refine": 2,
+  "lattice_hint_cycles_per_px": [
+   [
+    0.034,
+    -0.002
+   ],
+   [
+    0.0115,
+    0.097
+   ]
+  ],
+  "program": "tools/fringe_filter.py",
+  "frequency_convention": "cycles per pixel, fx along the columns and fy along the rows",
+  "lattice_a_cycles_per_px": [
+   0.03333078108003899,
+   -0.00193344790344766
+  ],
+  "lattice_b_cycles_per_px": [
+   0.010171289110124347,
+   0.09731624945578318
+  ],
+  "removed_wave_vectors_cycles_per_px": [
+   [
+    0.07539062500000004,
+    0.09364432584830262
+   ],
+   [
+    0.06523437499999996,
+    -0.003851548206297739
+   ],
+   [
+    0.05378343946865871,
+    0.19347680394799716
+   ],
+   [
+    0.043268019251473944,
+    0.09530823374347064
+   ],
+   [
+    0.03333071286723999,
+    -0.002136182681549581
+   ],
+   [
+    0.023393611121403035,
+    -0.09897239477226405
+   ],
+   [
+    0.020496186042732956,
+    0.19491174253171883
+   ],
+   [
+    0.010332243555333687,
+    0.09710963261130978
+   ],
+   [
+    0.0,
+    0.5
+   ]
+  ],
+  "removed_heights_over_local_spectrum": [
+   5.982326502641393,
+   7.628241871609237,
+   6.9529872948965155,
+   18.023016510320325,
+   15.87246228153764,
+   11.93221441853867,
+   9.691367577115985,
+   19.684394438228303,
+   35.321313334313096
+  ],
+  "second_pass_wave_vectors_cycles_per_px": [],
+  "median_gain": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "median_gain_second_pass": []
+ }
+}

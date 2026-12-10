@@ -1,6 +1,7 @@
 {
  "fig10_field": {
   "../../06_second_dark_state/results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
+  "../../07_f1_interference/results/field_sweep.json": "2c625a01ded28bbe18e4ef46e75f6497ba5d9b1c3381a58a36fad047139c6a83",
   "../../07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
   "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
  },

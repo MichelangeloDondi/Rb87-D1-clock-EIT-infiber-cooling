@@ -18,5 +18,30 @@
  },
  "fig5_fano": {
   "../results/optimum.json": "800930b0d5c38e2dbfe56cda71aab3054cafbf919863c8097ca0ebd115075b21"
+ },
+ "fig6_shifts": {
+  "../results/optimum.json": "800930b0d5c38e2dbfe56cda71aab3054cafbf919863c8097ca0ebd115075b21"
+ },
+ "fig7_starts": {
+  "../results/optimum.json": "800930b0d5c38e2dbfe56cda71aab3054cafbf919863c8097ca0ebd115075b21",
+  "../results/optimum_colder.json": "d884714a4dc91421bded75178874eabbb4005986eebb1cf896338aaaedae83bc",
+  "../results/optimum_hotter.json": "c62969c3b9d7edc74b6d515b8ca8ec4bcabfe2e5288903574a0fd79211f20f8c",
+  "../results/transfer.json": "6e86ae202810fe2be24b739e5f50778b7523df18d19b3bb52a8e5c3ae67aa9e4"
+ },
+ "figV1_truncation": {
+  "../results/optimum.json": "800930b0d5c38e2dbfe56cda71aab3054cafbf919863c8097ca0ebd115075b21",
+  "../results/optimum_colder.json": "d884714a4dc91421bded75178874eabbb4005986eebb1cf896338aaaedae83bc",
+  "../results/optimum_hotter.json": "c62969c3b9d7edc74b6d515b8ca8ec4bcabfe2e5288903574a0fd79211f20f8c",
+  "../results/validation.json": "ac2e44d68dd7bb2e87bb1e92e96184bde053ee5bbfeda87b4450ac12feb11237",
+  "../results/validation_colder.json": "8a8e65bdb638598d0a80cf68ef55a2dd5aa80d7c1640fab3419784ba6bbe6d41",
+  "../results/validation_hotter.json": "0b0db3f23755e791f2ac118ebd3cd95ac34ac7a28c222f6dffee9eb4aa978305"
+ },
+ "figV2_routes": {
+  "../results/optimum.json": "800930b0d5c38e2dbfe56cda71aab3054cafbf919863c8097ca0ebd115075b21",
+  "../results/optimum_colder.json": "d884714a4dc91421bded75178874eabbb4005986eebb1cf896338aaaedae83bc",
+  "../results/optimum_hotter.json": "c62969c3b9d7edc74b6d515b8ca8ec4bcabfe2e5288903574a0fd79211f20f8c",
+  "../results/validation.json": "ac2e44d68dd7bb2e87bb1e92e96184bde053ee5bbfeda87b4450ac12feb11237",
+  "../results/validation_colder.json": "8a8e65bdb638598d0a80cf68ef55a2dd5aa80d7c1640fab3419784ba6bbe6d41",
+  "../results/validation_hotter.json": "0b0db3f23755e791f2ac118ebd3cd95ac34ac7a28c222f6dffee9eb4aa978305"
  }
 }

@@ -26,7 +26,7 @@
 | stationary ⟨n⟩ | 6.8 × 10⁻⁴ |
 <!-- end optimum -->
 
-*Table 2.3. The optimum of the three-level model with the axial motion of the lattice site, for the default initial temperature. The powers are those of a guided LP01 beam that produces the stated Rabi frequency on the fiber axis ([chapter 1, Appendix B](../../01_three_level/details/APPENDIX.md#b-rabi-frequencies-and-powers)).*
+*Table 2.3. The optimum of the three-level model with the axial motion of the lattice site, for the initial temperature of 200/30 µK. The powers are those of a guided LP01 beam that produces the stated Rabi frequency on the fiber axis ([chapter 1, Appendix B](../../01_three_level/details/APPENDIX.md#b-rabi-frequencies-and-powers)).*
 
 ## Map
 
@@ -42,31 +42,21 @@ The optimum is also broader than that of chapter 1: a common change of both powe
 
 ![Cooling at the optimum and its tolerances](../images/fig3_optimum.png)
 
-*__Fig. 2.3. Cooling at the optimum and its tolerances.__ (a) ⟨n⟩ against time from the default initial temperature, at the optimum, and at the optimum of chapter 1 in its harmonic model and in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning, around the optimum.*
+*__Fig. 2.3. Cooling at the optimum and its tolerances.__ (a) ⟨n⟩ against time from 200/30 µK, at the optimum, and at the optimum of chapter 1 in its harmonic model and in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning, around the optimum.*
 
 ## Initial temperature
 
-<!-- begin starts -->
-| | 100/15 µK | 200/30 µK | 400/60 µK |
-|---|---|---|---|
-| initial ⟨n⟩ | 0.632 | 1.680 | 3.969 |
-| Δ/2π (MHz) | 195.0 | 104.1 | 69.6 |
-| δ/2π (kHz) | +27.8 | +25.8 | +24.8 |
-| Ω_c/2π (MHz) | 15.93 | 11.61 | 9.49 |
-| probe ratio Ω_p/Ω_c | 0.0216 | 0.0447 | 0.0694 |
-| narrow width γ₊/2π (kHz) | 9.55 | 17.73 | 26.49 |
-| ⟨n⟩ after 10 ms | 2.3 × 10⁻⁴ | 8.3 × 10⁻⁴ | 1.7 × 10⁻³ |
-| stationary ⟨n⟩ | 1.8 × 10⁻⁴ | 6.8 × 10⁻⁴ | 1.6 × 10⁻³ |
-| fraction lost in 10 ms | 2.2 × 10⁻⁹ | 5.7 × 10⁻⁸ | 8.7 × 10⁻⁵ |
-<!-- end starts -->
+<!-- begin starts_text -->
+![The optimum against the initial temperature](../images/fig6_starts.png)
 
-*Table 2.4. The optimum for each initial temperature, radial/axial.*
+*__Fig. 2.6. The optimum against the initial temperature.__ The optimum of each initial temperature, radial/axial, found by its own search. (a) The initial ⟨n⟩. (b) ⟨n⟩ after 10 ms and in the stationary state, and after 10 ms at the settings of the optimum for 200/30 µK (squares). (c) The fraction of atoms lost in 10 ms, with an upper bound where it lies below the resolution of the master equation. (d to i) The detuning Δ/2π of the control, its Rabi frequency Ω_c/2π, the probe ratio Ω_p/Ω_c, the width γ₊/2π of the narrow dressed state, the two-photon detuning δ/2π and the light-shift ratio Ω²/[4ω_z(Δ + ω_z)], with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z.*
+<!-- end starts_text -->
 
-The optimum follows the thermal distribution of each initial temperature. The hotter cloud occupies more levels, whose red sidebands spread further, and its optimum widens the narrow resonance to γ₊/2π = <!--v:width_hotter-->26.49<!--/v--> kHz at Δ/2π = <!--v:Delta_hotter-->69.6<!--/v--> MHz. The colder cloud occupies fewer levels, and its optimum narrows the resonance to <!--v:width_colder-->9.55<!--/v--> kHz at Δ/2π = <!--v:Delta_colder-->195.0<!--/v--> MHz, which lowers the limit (Γ/4Δ)². After 10 ms the colder cloud reaches ⟨n⟩ = <!--v:n10_colder-->2.3 × 10⁻⁴<!--/v--> and the hotter one <!--v:n10_hotter-->1.7 × 10⁻³<!--/v-->. At the settings of the default optimum the two clouds would reach <!--v:at_default_colder-->6.79 × 10⁻⁴<!--/v--> and <!--v:at_default_hotter-->3.28 × 10⁻²<!--/v-->, so re-optimizing for the initial temperature lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain_colder-->3.0<!--/v--> for the colder cloud and <!--v:gain_hotter-->19<!--/v--> for the hotter one. The settings must therefore match the temperature of the cloud that the preceding cooling stage delivers.
+The optimum follows the thermal distribution of each initial temperature (Fig. 2.6). The cloud at 400/60 µK occupies more levels, whose red sidebands spread further, and its optimum widens the narrow resonance to γ₊/2π = <!--v:width_hotter-->26.49<!--/v--> kHz at Δ/2π = <!--v:Delta_hotter-->69.6<!--/v--> MHz. The cloud at 100/15 µK occupies fewer levels, and its optimum narrows the resonance to <!--v:width_colder-->9.55<!--/v--> kHz at Δ/2π = <!--v:Delta_colder-->195.0<!--/v--> MHz, which lowers the limit (Γ/4Δ)². After 10 ms the cloud at 100/15 µK reaches ⟨n⟩ = <!--v:n10_colder-->2.3 × 10⁻⁴<!--/v--> and that at 400/60 µK <!--v:n10_hotter-->1.7 × 10⁻³<!--/v-->. At the settings of the optimum for 200/30 µK the two clouds would reach <!--v:at_default_colder-->6.79 × 10⁻⁴<!--/v--> and <!--v:at_default_hotter-->3.28 × 10⁻²<!--/v-->, so re-optimizing for the initial temperature lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain_colder-->3.0<!--/v--> at 100/15 µK and <!--v:gain_hotter-->19<!--/v--> at 400/60 µK (Fig. 2.6b). The settings must therefore match the temperature of the cloud that the preceding cooling stage delivers.
 
-![Cooling dynamics from the three initial temperatures](../images/fig4_dynamics.png)
+![Cooling dynamics from each initial temperature](../images/fig4_dynamics.png)
 
-*__Fig. 2.4. Cooling dynamics from the three initial temperatures.__ (a) ⟨n⟩ against time from the three initial temperatures, each at its own optimum. (b) The populations P_n of the axial levels from the default initial temperature at its optimum, at 0, 0.3, 1, 3 and 10 ms. After 10 ms the levels from n = 5 up keep populations of a few 10⁻⁷ each, the remainder of the thermal tail, which together make up <!--v:tail-->18<!--/v--> percent of ⟨n⟩. The small rise at the highest kept level, at populations below 10⁻⁷, results from truncating the motion at that level, and the [validation](VALIDATION.md) bounds its weight.*
+*__Fig. 2.4. Cooling dynamics from 100/15, 200/30 and 400/60 µK.__ (a) ⟨n⟩ against time from each initial temperature, at its own optimum. (b) The populations P_n of the axial levels from 200/30 µK at its optimum, at 0, 0.3, 1, 3 and 10 ms. After 10 ms the levels from n = 5 up keep populations of a few 10⁻⁷ each, the remainder of the thermal tail, which together make up <!--v:tail-->18<!--/v--> percent of ⟨n⟩. The small rise at the highest kept level, at populations below 10⁻⁷, results from truncating the motion at that level, and the [validation](VALIDATION.md) bounds its weight.*
 
 ## Discussion
 

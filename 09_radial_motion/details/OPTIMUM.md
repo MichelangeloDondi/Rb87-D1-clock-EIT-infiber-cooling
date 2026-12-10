@@ -22,9 +22,9 @@
 | probe ratio Ω_p/Ω_c | 0.113 |
 | Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.30 |
 | magnetic field along the fiber axis B | +55 mG |
-| acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −956 MHz, 478 MHz, −1 |
+| AOM, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −956 MHz, 478 MHz, −1 |
 | back-reflection R, a setting of at most 0.5 | 0.50, at this bound |
-| electro-optic modulator: f_EOM, index β | 7791 MHz, 0.532 |
+| EOM: f_EOM, index β | 7791 MHz, 0.532 |
 | forward power at the atoms | 0.141 µW |
 | repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1810 MHz, −102 MHz |
 | ⟨n⟩ after 10 ms | 2.9 × 10⁻² |
@@ -32,7 +32,7 @@
 | stationary ⟨n⟩ | 2.8 × 10⁻² |
 <!-- end optimum -->
 
-*Table 9.5. The optimum for the moving cloud from the default initial temperature, and the settings of the apparatus that realize it.*
+*Table 9.4. The optimum for the moving cloud from the initial temperature of 200/30 µK, and the settings of the apparatus that realize it.*
 
 ## Map
 
@@ -50,30 +50,12 @@ A common change of the powers of the control and the probe by <!--v:power_step--
 
 ![Cooling at the optimum and its tolerances](../images/fig3_optimum.png)
 
-*__Fig. 9.3. Cooling at the optimum and its tolerances.__ (a) ⟨n⟩ against time from the default initial temperature, at the optimum, and at the optimum of chapter 8 in its own model and in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning between the light-shifted clock states, around the optimum.*
+*__Fig. 9.3. Cooling at the optimum and its tolerances.__ (a) ⟨n⟩ against time from 200/30 µK, at the optimum, and at the optimum of chapter 8 in its own model and in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning between the light-shifted clock states, around the optimum.*
 
 ## Cooling dynamics
 
-This chapter reports the default initial temperature, 200/30 µK (radial/axial).
-
-<!-- begin starts -->
-| | 200/30 µK |
-|---|---|
-| initial ⟨n⟩ | 2.498 |
-| Δ/2π (MHz) | 37.6 |
-| δ_eff/2π (kHz) | +7.8 |
-| Ω_c/2π (MHz) | 7.65 |
-| probe ratio Ω_p/Ω_c | 0.113 |
-| narrow width γ₊/2π (kHz) | 58.53 |
-| f_A, drive \|f_A\|/2 (MHz) | −956, 478 |
-| back-reflection R | 0.50 |
-| ⟨n⟩ after 10 ms | 2.9 × 10⁻² |
-| stationary ⟨n⟩ | 2.8 × 10⁻² |
-| fraction lost in 10 ms | < 10⁻⁴ |
-<!-- end starts -->
-
-*Table 9.6. The optimum for the default initial temperature, radial/axial.*
+This chapter reports the initial temperature of 200/30 µK (radial/axial), with the optimum of Table 9.4. At this optimum the narrow dressed state is γ₊/2π = <!--v:width-->58.53<!--/v--> kHz wide, and a fraction <!--v:lost-->below 10⁻⁴<!--/v--> of the atoms is lost in 10 ms.
 
 ![Cooling dynamics](../images/fig4_dynamics.png)
 
-*__Fig. 9.4. Cooling dynamics.__ (a) ⟨n⟩ of the moving cloud against time from the default initial temperature at its optimum. (b) The populations P_n of the axial levels at <!--v:dynamics_times-->0, 0.3, 1, 3 and 10<!--/v--> ms.*
+*__Fig. 9.4. Cooling dynamics.__ (a) ⟨n⟩ of the moving cloud against time from 200/30 µK at its optimum. (b) The populations P_n of the axial levels at <!--v:dynamics_times-->0, 0.3, 1, 3 and 10<!--/v--> ms.*

@@ -37,7 +37,7 @@ The two clock states |1,−1⟩ and |2,+1⟩ shift with the field by nearly the 
 
 ## C. Settings
 
-The settings are those of chapter 4, with the detuning Δ referred to the shifted transition |2,+1⟩ → |2′,0⟩ and the two-photon detuning δ_eff between the clock states shifted by the field, the lattice and the eliminated couplings. The search for the default initial temperature begins at the optimum of chapter 4, and those for the colder and hotter initial temperatures at the optimum for the default one, with steps four times smaller. Every search uses the pattern search of chapter 4, Appendix D, with the doubling steps from its first iteration.
+The settings are those of chapter 4, with the detuning Δ referred to the shifted transition |2,+1⟩ → |2′,0⟩ and the two-photon detuning δ_eff between the clock states shifted by the field, the lattice and the eliminated couplings. The search for the initial temperature of 200/30 µK begins at the optimum of chapter 4, and those for 100/15 and 400/60 µK at the optimum for 200/30 µK, with steps four times smaller. Every search uses the pattern search of chapter 4, Appendix D, with the doubling steps from its first iteration.
 
 ## References
 

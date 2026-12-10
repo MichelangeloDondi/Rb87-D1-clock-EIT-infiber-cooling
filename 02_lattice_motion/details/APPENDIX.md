@@ -48,7 +48,7 @@ The three-level model has four settings: the detuning Δ of the control, the pro
 \delta_+ = \frac{\sqrt{\Delta^2 + \Omega^2} - \Delta}{2} = \omega_z + \delta + \varepsilon, \qquad (A4)
 ```
 
-which fixes Ω² once Δ, δ and ε are given. In these coordinates the narrow resonance moves only with ε and δ, and a change of Δ or r at fixed ε and δ keeps it on the same sideband. The search is a parallel compass search on the logarithm of ⟨n⟩ after 10 ms: at each iteration the eight points x ± s_i e_i are evaluated, the best replaces x if it lowers log ⟨n⟩ by more than 10⁻⁴, and otherwise all steps are halved, until each step is below its tolerance. It begins at the optimum of chapter 1 for the default initial temperature, and at the default optimum, with steps four times smaller, for the colder and the hotter initial temperature.
+which fixes Ω² once Δ, δ and ε are given. In these coordinates the narrow resonance moves only with ε and δ, and a change of Δ or r at fixed ε and δ keeps it on the same sideband. The search is a parallel compass search on the logarithm of ⟨n⟩ after 10 ms: at each iteration the eight points x ± s_i e_i are evaluated, the best replaces x if it lowers log ⟨n⟩ by more than 10⁻⁴, and otherwise all steps are halved, until each step is below its tolerance. It begins at the optimum of chapter 1 for the initial temperature of 200/30 µK, and at the optimum for 200/30 µK, with steps four times smaller, for the initial temperatures of 100/15 and 400/60 µK.
 
 ## References
 

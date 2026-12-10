@@ -12,16 +12,13 @@ The trajectories are tested in three ways: (i) atoms at rest against the master 
 
 ## Atoms at rest
 
-An atom at rest at a fixed radius obeys the master equation of chapter 8 at that radius, so that the mean of its trajectories must agree with that equation within the statistical error. Table V10.1 compares <!--v:count-->10000<!--/v--> trajectories of an atom on the axis and of one off the axis with the master equation, at the optimum of chapter 9. Along the whole curve they stay within <!--v:z_max-->2.3<!--/v--> standard errors of it.
+An atom at rest at a fixed radius obeys the master equation of chapter 8 at that radius, so that the mean of its trajectories must agree with that equation within the statistical error. Fig. V10.1 compares <!--v:count-->10000<!--/v--> trajectories of an atom on the axis and of one off the axis with the master equation, at the optimum of chapter 9. Along the whole curve they stay within <!--v:z_max-->2.3<!--/v--> standard errors of it. In 10 ms the trajectories lose a fraction <!--v:rest_lost0-->0<!--/v--> of the atom at r = <!--v:rest_r0-->0.0<!--/v--> µm and <!--v:rest_lost1-->2.0 × 10⁻⁴<!--/v--> of that at r = <!--v:rest_r1-->11.9<!--/v--> µm, against <!--v:rest_master0-->6.8 × 10⁻⁷<!--/v--> and <!--v:rest_master1-->2.7 × 10⁻⁴<!--/v--> in the master equation.
 
 <!-- begin fixed -->
-| atom at rest | ⟨n⟩ after 0.1 ms | after 1 ms | after 10 ms | fraction lost in 10 ms | largest deviation |
-|---|---|---|---|---|---|
-| r = 0.0 µm, p = 1.000 | 1.455 ± 0.019 / 1.46 | (4.153 ± 0.080) × 10⁻¹ / 4.05 × 10⁻¹ | (3.97 ± 0.12) × 10⁻² / 3.91 × 10⁻² | 0 / 6.8 × 10⁻⁷ | 2.0 at 8.25 ms |
-| r = 11.9 µm, p = 0.517 | 2.403 ± 0.030 / 2.46 | 1.436 ± 0.022 / 1.47 | (6.90 ± 0.22) × 10⁻² / 6.86 × 10⁻² | 2.0 × 10⁻⁴ / 2.7 × 10⁻⁴ | 2.3 at 0.01 ms |
-<!-- end fixed -->
+![Atoms at rest against the master equation](../images/figV1_rest.png)
 
-*Table V10.1. ⟨n⟩ of the trajectories of an atom at rest, with its standard error, against the master equation of chapter 8 (trajectories / master equation), the fraction lost in 10 ms, and the largest deviation along the curve in standard errors, with its time. p is the intensity of the guided mode relative to its value on the axis.*
+*__Fig. V10.1. Atoms at rest against the master equation.__ 10000 trajectories of an atom at rest on the axis and off it, p being the intensity of the guided mode relative to its value on the axis, against the master equation of chapter 8 at the same distance from the axis: (a) their mean over the master equation, with its standard error (band), and (b) their difference in standard errors, with the band of two standard errors (dotted).*
+<!-- end fixed -->
 
 ## Radial energy
 
@@ -29,18 +26,13 @@ Between photons the radial energy, the kinetic energy plus V(r), changes only by
 
 ## Numerical parameters
 
-At the optimum, a stratified subset of <!--v:validation_count-->30044<!--/v--> trajectories, the first ones of each atom, is run again with one numerical parameter changed and the same random numbers. Every change leaves ⟨n⟩ after 10 ms within <!--v:significance-->2.5<!--/v--> standard errors of the paired difference, the largest at <!--v:worst-->1.5<!--/v--> (Table V10.2). The standard errors of the differences, <!--v:sem_low-->3.8<!--/v--> to <!--v:sem_high-->4.3<!--/v--> percent of ⟨n⟩, bound the effects that these tests resolve. Chapter 9 converges the same axial levels within two percent.
+At the optimum, a stratified subset of <!--v:validation_count-->30044<!--/v--> trajectories, the first ones of each atom, is run again with one numerical parameter changed and the same random numbers. Every change leaves ⟨n⟩ after 10 ms within <!--v:significance-->2.5<!--/v--> standard errors of the paired difference, the largest at <!--v:worst-->1.5<!--/v--> (Fig. V10.2). The standard errors of the differences, <!--v:sem_low-->3.8<!--/v--> to <!--v:sem_high-->4.3<!--/v--> percent of ⟨n⟩, bound the effects that these tests resolve. Chapter 9 converges the same axial levels within two percent.
 
 <!-- begin numerics -->
-| change | ⟨n⟩ after 10 ms | difference from the reference | in standard errors |
-|---|---|---|---|
-| none, the reference | (1.817 ± 0.056) × 10⁻² | | |
-| 256 instead of 128 radii of the local generators | (1.809 ± 0.062) × 10⁻² | (−2.1 ± 7.8) × 10⁻⁴ | 0.3 |
-| time step of 0.5 instead of 1 µs | (1.731 ± 0.057) × 10⁻² | (−8.1 ± 7.0) × 10⁻⁴ | 1.2 |
-| 38 instead of 32 axial levels of each site, the start included | (1.691 ± 0.056) × 10⁻² | (−1.11 ± 0.73) × 10⁻³ | 1.5 |
-<!-- end numerics -->
+![Numerical parameters](../images/figV2_numerics.png)
 
-*Table V10.2. ⟨n⟩ after 10 ms of the subset at the optimum with each change, and its paired difference from the reference, with their standard errors.*
+*__Fig. V10.2. Numerical parameters.__ The paired difference of ⟨n⟩ after 10 ms of the subset at the optimum with each change from the reference, in percent of the reference, with its standard error (bar) and 2.5 standard errors (dotted).*
+<!-- end numerics -->
 
 The reference run repeats these trajectories with the random numbers of the optimum and gives <!--v:reference-->(1.817 ± 0.056) × 10⁻²<!--/v-->, against <!--v:n10-->(1.817 ± 0.033) × 10⁻²<!--/v--> for all the trajectories at the optimum ([Table 10.4](OPTIMUM.md)).
 

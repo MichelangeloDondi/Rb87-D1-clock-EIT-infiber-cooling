@@ -7,6 +7,7 @@
     python run.py highfield     results/optimum.json        the default start searched again from the optimum at high field of chapter 6
     python run.py tolerance     results/highfield.json      at the optimum at high field: <n> with the tones held against the axial field
                                                             and a field across the axis, and with the field reversed
+    python run.py sweep         results/field_sweep.json    <n> after 10 ms against the axial field, 1 mG to 50 G, at the two optima
     python run.py map           results/map.json            <n> after 10 ms and stationary over the detuning and the probe ratio
     python run.py validation    results/validation*.json    convergence
     python run.py transfer      results/transfer.json       <n> after 10 ms from each start at the settings of the default optimum
@@ -111,9 +112,10 @@ STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st
 STAGES["continue"] = STAGES.pop("continue_")
 STAGES["start_states"] = lambda st: MF.run_start_states(PROBLEM, RESULTS)
 STAGES["tolerance"] = lambda st: MF.run_highfield_tolerance(PROBLEM, RESULTS)
-ONCE = {"start_states", "tolerance", "restart", "continue", "highfield", "map", "transfer", "previous", "field", "fixed", "sidebands"}
+STAGES["sweep"] = lambda st: MF.run_field_sweep(PROBLEM, RESULTS)
+ONCE = {"start_states", "tolerance", "sweep", "restart", "continue", "highfield", "map", "transfer", "previous", "field", "fixed", "sidebands"}
 ORDER = ["optimum:default", "resume:default", "optimum:colder", "optimum:hotter", "resume", "map", "validation", "transfer", "previous",
-         "restart", "highfield", "continue", "field", "fixed", "sidebands", "start_states", "tolerance"]
+         "restart", "highfield", "continue", "field", "fixed", "sidebands", "start_states", "tolerance", "sweep"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

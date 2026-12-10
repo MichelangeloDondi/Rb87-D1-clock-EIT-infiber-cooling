@@ -7,6 +7,13 @@ shows the cooling across the fiber core, and the tables and numbers they share c
 (core.pages, split=True): README.md holds the result, the table of the two optima and every figure with a short caption, and the pages of
 details/ hold the rest (PAGES), the table of the transitions of the level scheme among them; core.pages.form_content adds the navigation, the
 result, the bar of the details pages and their contents. The pages are rewritten from page_content(), which checks.py compares with the pages.
+
+Where a figure shows the content of a table better, the figure takes its place (FIGURES, core.pages.table_figure_blocks and
+core.figures.table_figures): the seventh figure shows the light shifts and the scattering of the clock states by each tone, the eighth the
+four initial internal states, and the two figures of the validation the convergence in the axial levels and the independent numerical
+routes, the radial quadrature of the cloud among them. The optimum for the one initial temperature of the chapter is the table of the
+optimum, and the text quotes the width of its narrow resonance and its loss. The tables that stay hold numbers that no figure gives: the
+two optima, the transitions of the level scheme, the parameters and the optimum.
 """
 import os
 import sys
@@ -25,8 +32,11 @@ IMAGES = os.path.join(HERE, "images")
 MARK = "atoms across the core"
 CLAUSES = ["r₊ and the cut of the cloud"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano", "sites"), "details/MODEL.md": ("parameters", "processes"),
-         "details/OPTIMUM.md": ("optimum", "starts", "start_states"), "details/FANO.md": ("fano_text",), "details/SITES.md": ("sites_text",)}
+PAGES = {"README.md": ("summary", "fano", "sites", "processes", "start_states"), "details/MODEL.md": ("parameters", "processes_text"),
+         "details/OPTIMUM.md": ("optimum", "start_states_text"), "details/FANO.md": ("fano_text",), "details/SITES.md": ("sites_text",)}
+# the figures that take the place of tables: their numbers and image names
+FIGURES = dict(processes=(7, "fig7_shifts"), start_states=(8, "fig8_start_states"), cloud=True, truncation="figV1_truncation",
+               routes="figV2_routes")
 
 
 def second_detuning(model):
@@ -40,6 +50,10 @@ def page_content():
     o = O.load(RESULTS, "optimum.json")
     PROBLEM.settings(np.array(o["refinement"]["x"]))                 # the model at the field of the optimum
     blocks, readme, vblocks, vvalues = pages.manifold_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER, split=True)
+    tables, vtables, vbounds = pages.table_figure_blocks(PROBLEM, RESULTS, CHAPTER, FIGURES)       # the figures in place of tables
+    blocks.update(tables)
+    vblocks.update(vtables)
+    vvalues.update(vbounds)
     blocks["parameters"] = pages.cloud_par_table(CHAPTER)             # in the words of the split page
     s = o["settings"]
     prev = O.load(PREVIOUS, "optimum.json")
@@ -50,8 +64,7 @@ def page_content():
         blocks.update(pages.sites_block(sites, o, CHAPTER, 6, "fig6_sites", O.load(RESULTS, "previous.json")["n_10ms"], split=True))
         readme["n_axis"] = pages.sci(sites["sites"][0]["n_10ms"])
     readme["eps"] = "%.0f" % s["epsilon_kHz"]
-    if os.path.exists(os.path.join(RESULTS, "start_states.json")):         # Table 8.7: the initial internal state
-        blocks["start_states"] = pages.start_states_table(O.load(RESULTS, "start_states.json"), CHAPTER, 7, cloud=True)
+    readme["lost"] = pages.lost_fraction(o["lost_10ms"], prose=True)    # the loss of the optimum, which the text quotes
     readme["change_below"] = vvalues["change_below"]           # the four highest bound levels of every site removed
     # the map (its grid and its lowest stationary <n>) and the times of the axial populations of Fig. 8.4b
     m = O.load(RESULTS, "map.json")
@@ -75,5 +88,6 @@ if __name__ == "__main__":
                              table_apart=True)
     if os.path.exists(os.path.join(RESULTS, "sites.json")):
         figures.sites_figure(O.load(RESULTS, "sites.json"), IMAGES, [os.path.join(RESULTS, "sites.json")], "fig6_sites", mark=MARK)
+    figures.table_figures(PROBLEM, RESULTS, IMAGES, FIGURES)
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

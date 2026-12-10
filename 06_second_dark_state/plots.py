@@ -8,6 +8,12 @@ and numbers they share come from core.pages.manifold_content. The page is split 
 table of the two optima, with the field of each, and every figure with a short caption, and the pages of details/ hold the rest (PAGES), the
 table of the transitions of the level scheme among them; core.pages.form_content adds the navigation, the result, the bar of the details
 pages and their contents. The pages are rewritten from page_content(), which checks.py compares with the pages.
+
+Where a figure shows the content of a table better, the figure takes its place (FIGURES, core.pages.table_figure_blocks and
+core.figures.table_figures): the ninth figure shows the light shifts and the scattering of the clock states by each tone, the tenth the
+optimum against the initial temperature, and the two figures of the validation the convergence in the axial levels and the independent
+numerical routes; the averages over the field noise are left to the seventh figure, which draws them. The tables that stay hold numbers
+that no figure gives: the two optima, the transitions of the level scheme, the parameters and the optimum.
 """
 import os
 import sys
@@ -31,8 +37,11 @@ LEAKS = (("probe", (1, 1), 2), ("probe", (1, 0), 2), ("control", (2, -1), 2), ("
 HIGH_ANNOTATIONS = (LS.Annotation("the tones empty the leak sublevels", arrows=LEAKS),)
 HIGH_MEANING = "the transitions out of the sublevels that leak from the clock pair, which the field brings near the tones"
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano", "interference", "field", "highfield"), "details/MODEL.md": ("parameters", "processes"),
-         "details/OPTIMUM.md": ("optimum", "starts"), "details/FANO.md": ("fano_text", "interference_text"), "details/FIELD.md": ("field_text",)}
+PAGES = {"README.md": ("summary", "fano", "interference", "field", "highfield", "processes", "starts"),
+         "details/MODEL.md": ("parameters", "processes_text"), "details/OPTIMUM.md": ("optimum", "starts_text"),
+         "details/FANO.md": ("fano_text", "interference_text"), "details/FIELD.md": ("field_text",)}
+# the figures that take the place of tables: their numbers and image names
+FIGURES = dict(processes=(9, "fig9_shifts"), starts=(10, "fig10_starts"), truncation="figV1_truncation", routes="figV2_routes")
 # how core.figures.fano_figure draws the spectrum of the second Lambda system in panel (e) (core.figures.SECOND and SYSTEM_MARKS)
 SECOND_LINE = "solid purple line with square markers"
 
@@ -80,6 +89,10 @@ def page_content():
     o = O.load(RESULTS, "optimum.json")
     PROBLEM.settings(np.array(o["refinement"]["x"]))                 # the model at the field of the optimum
     blocks, readme, vblocks, vvalues = pages.manifold_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER, split=True)
+    tables, vtables, vbounds = pages.table_figure_blocks(PROBLEM, RESULTS, CHAPTER, FIGURES)       # the figures in place of tables
+    blocks.update(tables)
+    vblocks.update(vtables)
+    vvalues.update(vbounds)
     s = o["settings"]
     # the table of the two optima, with the field of each: held at the clock field in chapter 5, a setting here
     blocks["summary"] = pages.summary_table(o, O.load(PREVIOUS, "optimum.json"), pages.previous_value(RESULTS, o), CHAPTER, extra=("field",))
@@ -108,7 +121,7 @@ def page_content():
                   Delta_other="%.1f" % D[("probe", 1, -1)])
     if os.path.exists(os.path.join(RESULTS, "field.json")):
         fd = field()
-        blocks.update(pages.field_block(fd, f, par.CLOCK_FIELD_G, CHAPTER, 7, "fig7_field", split=True))
+        blocks.update(pages.field_block(fd, f, par.CLOCK_FIELD_G, CHAPTER, 7, "fig7_field", split=True, table=False))
         # the optimum near zero field under the strongest noise along the axis of the field study, against the optimum at high field
         noisy = fd["fixed"]["averages"][-1]                       # with the tones held at their frequencies, as in a laboratory
         readme.update(noisy_sigma="%g" % noisy["sigma_mG"], noisy_n=pages.nval(noisy["axial"]),
@@ -152,5 +165,6 @@ if __name__ == "__main__":
     figures.manifold_scheme(PROBLEM, PROBLEM.settings(np.array(high_field(o)["x"])), IMAGES, [os.path.join(RESULTS, "optimum.json")],
                             name="fig8_highfield", table_apart=True, annotations=HIGH_ANNOTATIONS, annotation_meaning=HIGH_MEANING)
     PROBLEM.settings(np.array(o["refinement"]["x"]))
+    figures.table_figures(PROBLEM, RESULTS, IMAGES, FIGURES)
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

@@ -9,6 +9,10 @@ of the trajectories, the table of the two optima and every figure with a short c
 table of the transitions of the level scheme among them; core.pages.form_content adds the navigation, the bar of the details pages and their
 contents, and keeps the result of trajectories_content (own_result). The pages are rewritten from page_content(), which checks.py compares
 with the pages.
+
+Where a figure shows the content of a table better, the figure takes its place (FIGURES): the two figures of the validation show the atoms
+at rest against the master equation and the changes of the numerical parameters. The tables that stay hold numbers that no figure gives:
+the two optima, the transitions of the level scheme, the parameters and the optimum.
 """
 import os
 import sys
@@ -30,12 +34,43 @@ CLAUSES = ["a quantum jump of one trajectory"]
 PAGES = {"README.md": ("result", "summary", "check", "fano", "trajectories"), "details/MODEL.md": ("parameters",),
          "details/OPTIMUM.md": ("optimum",), "details/CHECK.md": ("check_text",), "details/FANO.md": ("fano_text",),
          "details/TRAJECTORIES.md": ("trajectories_text",)}
+# the figures that take the place of tables: the names of the images of the validation
+FIGURES = dict(rest="figV1_rest", numerics="figV2_numerics")
 
+
+def numerics(v):
+    """the changes of the numerical parameters at the optimum (validation.json, core.trajectories.VALIDATION) as rows of
+    core.figures.deviations_figure: each paired difference and its standard error, in percent of <n> after 10 ms of the reference"""
+    from core import trajectories as TR
+    ref = v["reference"]["n_10ms"]
+    return [(what, 100 * v[key]["difference"] / ref, 100 * v[key]["difference_sem"] / ref) for key, what, _ in TR.VALIDATION]
+
+
+def validation_blocks(fixed, v):
+    """the blocks fixed and numerics of details/VALIDATION.md, Figs. V10.1 and V10.2, and the fractions of the atoms at rest lost in 10 ms in
+    the trajectories and in the master equation, which the text quotes"""
+    blocks = dict(fixed="![Atoms at rest against the master equation](../images/%s.png)\n\n*__Fig. V%d.1. Atoms at rest against the master "
+                        "equation.__ %d trajectories of an atom at rest on the axis and off it, p being the intensity of the guided mode relative "
+                        "to its value on the axis, against the master equation of chapter 8 at the same distance from the axis: (a) their mean "
+                        "over the master equation, with its standard error (band), and (b) their difference in standard errors, with the band "
+                        "of two standard errors (dotted).*" % (FIGURES["rest"], CHAPTER, fixed["count"]),
+                  numerics="![Numerical parameters](../images/%s.png)\n\n*__Fig. V%d.2. Numerical parameters.__ The paired difference of ⟨n⟩ "
+                           "after 10 ms of the subset at the optimum with each change from the reference, in percent of the reference, with "
+                           "its standard error (bar) and %g standard errors (dotted).*" % (FIGURES["numerics"], CHAPTER, v["significance"]))
+    lost = lambda x: pages._fraction(max(x, 0.0)) if x > 0 else "0"
+    values = {}
+    for k, atom in enumerate(fixed["atoms"]):
+        values.update({"rest_r%d" % k: "%.1f" % atom["r_um"], "rest_lost%d" % k: lost(1 - atom["kept"][-1]),
+                       "rest_master%d" % k: lost(1 - atom["master_kept"][-1])})
+    return blocks, values
 
 def page_content():
     o = O.load(RESULTS, "optimum.json")
     PROBLEM.settings(np.array(o["refinement"]["x"]))                 # the model at the field of the optimum
     blocks, readme, vblocks, vvalues = pages.trajectories_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER, split=True)
+    figure_blocks, lost = validation_blocks(O.load(RESULTS, "fixed.json"), O.load(RESULTS, "validation.json"))   # in place of the tables
+    vblocks.update(figure_blocks)
+    vvalues.update(lost)
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     text = {"trajectories_text": blocks["trajectories_text"]}          # on its page in details/ only: README.md stands at its 700 words
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig6_trajectories", CLAUSES, blocks=text)
@@ -53,5 +88,9 @@ if __name__ == "__main__":
     o = O.load(RESULTS, "optimum.json")
     figures.manifold_scheme(PROBLEM, PROBLEM.settings(np.array(o["refinement"]["x"])), IMAGES, [os.path.join(RESULTS, "optimum.json")],
                             internal=o.get("internal_10ms"), table_apart=True)
+    path = lambda name: os.path.join(RESULTS, name)
+    figures.rest_figure(O.load(RESULTS, "fixed.json"), IMAGES, [path("fixed.json")], FIGURES["rest"])
+    v = O.load(RESULTS, "validation.json")
+    figures.deviations_figure(numerics(v), IMAGES, [path("validation.json")], FIGURES["numerics"], significance=v["significance"])
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

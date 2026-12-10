@@ -19,7 +19,7 @@ import os
 import time
 from multiprocessing import Pool
 import numpy as np
-from . import motion as MO, threelevel as T, lindblad as LB, optimize as O
+from . import motion as MO, threelevel as T, lindblad as LB, optimize as O, structure
 
 WORKERS = O.WORKERS
 N_STATIONARY = 20
@@ -141,18 +141,38 @@ def _log_after(args):
         return BAD
 
 
-def pattern_search(problem, x0, start, pool, max_iterations=60, scale=1.0, expand=1.0):
+def pattern_search(problem, x0, start, pool, max_iterations=60, scale=1.0, expand=1.0, state=None):
     """a parallel compass search on log <n> after 10 ms: at each iteration the 2n points x +- step_i e_i are evaluated together; the best
     replaces x if it lowers log <n> by more than 1e-4, and otherwise every step is halved, until each step is below its tolerance. With
     expand > 1, a move that repeats the previous one, along the same coordinate and in the same direction, doubles the step of that
     coordinate, up to expand times its initial value, so that a long valley is followed in few iterations. The coordinates listed in
-    problem.frozen, if any, stay at their values in x0"""
+    problem.frozen, if any, stay at their values in x0. With state, the path of a file, the search writes its state after every iteration
+    and, started again with the same arguments, continues from the last one written, with the same result as a search never stopped"""
+    import json
     x = np.array(x0, float)
     first = scale * np.array(problem.steps, float)
     steps = first.copy()
     free = [i for i in range(len(x)) if i not in getattr(problem, "frozen", ())]     # the coordinates searched; the others stay at x0
-    fx = pool.map(_log_after, [(problem, x, start)])[0]
-    evaluations, iterations, path, last = 1, 0, [(x.tolist(), fx)], None
+    key = [list(map(float, x)), float(scale), float(expand), int(max_iterations), str(start), code_hash(), repr(configuration(problem))]
+    saved = None
+    if state is not None and os.path.exists(state):
+        with open(state) as fh:
+            saved = json.load(fh)
+        if saved.get("key") != key:
+            saved = None
+    if saved is not None:
+        x, fx, steps = np.array(saved["x"], float), saved["fx"], np.array(saved["steps"], float)
+        evaluations, iterations, path, last = saved["evaluations"], saved["iterations"], [tuple(q) for q in saved["path"]], saved["last"]
+    else:
+        fx = pool.map(_log_after, [(problem, x, start)])[0]
+        evaluations, iterations, path, last = 1, 0, [(x.tolist(), fx)], None
+
+    def keep():
+        if state is not None:                 # written whole, then renamed, so that a stop never leaves half a file
+            with open(state + ".tmp", "w") as fh:
+                json.dump(dict(key=key, x=x.tolist(), fx=float(fx), steps=steps.tolist(), evaluations=evaluations, iterations=iterations,
+                               path=[[list(map(float, p)), float(v)] for p, v in path], last=last), fh)
+            os.replace(state + ".tmp", state)
     while iterations < max_iterations:
         iterations += 1
         cands = [problem.clip(x + sgn * steps[i] * np.eye(len(x))[i]) for i in free for sgn in (1, -1)]
@@ -169,6 +189,7 @@ def pattern_search(problem, x0, start, pool, max_iterations=60, scale=1.0, expan
         else:
             steps = steps / 2
             last = None
+        keep()
         if np.all(steps[free] < np.array(problem.tolerances)[free]):
             return x, fx, dict(evaluations=evaluations, iterations=iterations, converged=True, path=path)
     return x, fx, dict(evaluations=evaluations, iterations=iterations, converged=False, path=path)
@@ -223,7 +244,8 @@ def run_optimum(problem, directory, x0, start="default", workers=WORKERS, resume
     with Pool(workers) as pool:
         begin = x0 if restart_from is None else np.array(restart_from, float)
         smaller = prior is not None or restart_from is not None or start != "default" or small_steps
-        x, fx, info = pattern_search(problem, begin, start, pool, scale=0.25 if smaller else 1.0, expand=expand)
+        state = os.path.join(directory, O.filename("search_state", start))      # removed when the optimum file is written
+        x, fx, info = pattern_search(problem, begin, start, pool, scale=0.25 if smaller else 1.0, expand=expand, state=state)
         if prior is not None:
             info.update(path=prior["path"] + info["path"][1:], evaluations=prior["evaluations"] + info["evaluations"],
                         iterations=prior["iterations"] + info["iterations"], resumed_after=prior["iterations"])
@@ -236,6 +258,8 @@ def run_optimum(problem, directory, x0, start="default", workers=WORKERS, resume
             if fx >= np.log(old["n_10ms"]):                       # the first optimum stays: record the second search in it
                 stored["refinement"].setdefault("other_searches", []).append(other)
                 O.save(directory, O.filename("optimum", start), stored)
+                if os.path.exists(state):
+                    os.remove(state)
                 return
             info["other_searches"] = old.get("other_searches", []) + [dict(x=old["x"], n_10ms=old["n_10ms"], converged=old["converged"],
                                                                              iterations=old["iterations"], start=old["path"][0][0])]
@@ -265,6 +289,8 @@ def run_optimum(problem, directory, x0, start="default", workers=WORKERS, resume
         scan_power=[dict(value=float(v), **q) for v, q in zip(power, scans[:21])],
         scan_delta=[dict(value=float(s.delta_eff_kHz + v), **q) for v, q in zip(detuning, scans[21:])]))
     os.remove(os.path.join(directory, search))
+    if os.path.exists(state):
+        os.remove(state)
 
 
 # the internal states in which run_start_states starts the atoms: the start of every chapter and three mixtures without coherence
@@ -302,6 +328,63 @@ def _highfield_point(args):
     if kind == "held":
         return _fixed_point((problem, x, Bz, Bt) if Bt == 0.0 else (problem, x, Bz, Bt, HIGH_FIELD_LEVELS))
     return _field_point((problem, x, Bz, Bt, -1))
+
+
+# the fields of the sweep of <n> against the axial field at the two optima (run_field_sweep), from 1 mG to 50 G
+SWEEP_FIELDS_G = (0.001, 0.002, 0.005, 0.01, 0.02, 0.03, 0.04, 0.05, 0.055, 0.059, 0.065, 0.07, 0.08, 0.1, 0.15, 0.2, 0.3, 0.5, 0.7, 1.0,
+                  1.5, 2.0, 3.0, 3.23, 4.0, 6.0, 8.0, 10.0, 13.0, 16.0, 20.0, 23.0, 26.0, 28.0, 29.0, 30.0, 31.0, 32.0, 34.0, 37.0, 40.0,
+                  45.0, 50.0)
+
+
+def _sweep_point(args):
+    """<n> after 10 ms at one setting of a problem on the axis, as after(), with the population of each ground sublevel and of the excited
+    sublevels together, in the order of core.structure.STATES, normalized to the atoms still trapped"""
+    problem, x, start = args
+    try:
+        s = problem.settings(x)
+        L = problem.build(s, problem.N)
+        rho = L.evolve(problem.initial(L, start), [TIME_US], gamma=0.1 * TIME_US, m=LB.KRYLOV_DIM)[0]
+        groups = internal_populations(L, rho)
+        ground, model = dict.fromkeys(structure.STATES, 0.0), problem.model
+        for k, blk in enumerate(model.coherent):                       # each coherent block: its two ground sublevels, then its excited ones
+            for r, g in enumerate(blk["ground"]):
+                ground[g] += float(groups[k][r])
+        for g, b, r in model.layout():
+            if b >= len(model.coherent):
+                ground[g] += float(groups[b][r])
+        excited = 1.0 - sum(ground.values())
+        return occupation(L, rho), [ground[g] for g in structure.STATES], excited
+    except (LB.SolverError, ValueError, FloatingPointError):
+        return None, None, None
+
+
+def run_field_sweep(problem, directory, workers=WORKERS):
+    """<n> after 10 ms against the axial field, SWEEP_FIELDS_G, at the two optima: the main one near zero field and the best search recorded
+    beside it with a field above 10 G, with the population of each ground sublevel after 10 ms. Every other coordinate is held, referred to
+    the transitions shifted at each field, so that each curve shows how the field alone moves <n> and where it leaves the atoms at one set
+    of settings, recorded with the settings of each optimum at its own field. Written to field_sweep.json"""
+    o = O.load(directory, "optimum.json")
+    high = min((q for q in o["refinement"]["other_searches"] if abs(q["x"][6]) > 10.0), key=lambda q: q["n_10ms"])
+    starts = {"low": np.array(o["refinement"]["x"], float), "high": np.array(high["x"], float)}
+    jobs, keys = [], []
+    for name, x in starts.items():
+        for B in SWEEP_FIELDS_G:
+            y = x.copy()
+            y[6] = B
+            jobs.append((problem, problem.clip(y), "default"))
+            keys.append(name)
+    t0 = time.time()
+    with Pool(workers) as pool:
+        rows = pool.map(_sweep_point, jobs, chunksize=1)
+    pick = lambda name, i: [r[i] for k, r in zip(keys, rows) if k == name]
+    out = dict(fields_G=list(SWEEP_FIELDS_G), sublevels=[list(g) for g in structure.STATES],
+               optima={name: dict(x=list(map(float, x)), B_G=float(x[6]), settings=problem.describe(problem.settings(x)))
+                       for name, x in starts.items()},
+               n_low=o["n_10ms"], n_high=high["n_10ms"], seconds=time.time() - t0,
+               curves={name: pick(name, 0) for name in starts}, ground={name: pick(name, 1) for name in starts},
+               excited={name: pick(name, 2) for name in starts})
+    O.save(directory, "field_sweep.json", out)
+    return out
 
 
 def run_highfield_tolerance(problem, directory, workers=WORKERS):

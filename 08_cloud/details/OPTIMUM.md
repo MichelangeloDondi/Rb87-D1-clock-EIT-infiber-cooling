@@ -22,9 +22,9 @@
 | probe ratio Ω_p/Ω_c | 0.252 |
 | Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.87 |
 | magnetic field along the fiber axis B | +59 mG |
-| acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −936 MHz, 468 MHz, −1 |
+| AOM, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −936 MHz, 468 MHz, −1 |
 | back-reflection R, a setting of at most 0.5 | 0.50, at this bound |
-| electro-optic modulator: f_EOM, index β | 7771 MHz, 1.053 |
+| EOM: f_EOM, index β | 7771 MHz, 1.053 |
 | forward power at the atoms | 0.262 µW |
 | repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1785 MHz, −87 MHz |
 | ⟨n⟩ after 10 ms | 1.0 × 10⁻¹ |
@@ -32,7 +32,7 @@
 | stationary ⟨n⟩ | 9.3 × 10⁻² |
 <!-- end optimum -->
 
-*Table 8.5. The optimum for the cloud from the default initial temperature, and the settings of the apparatus that realize it.*
+*Table 8.4. The optimum for the cloud from the initial temperature of 200/30 µK, and the settings of the apparatus that realize it.*
 
 ## Map
 
@@ -50,45 +50,22 @@ A common change of the powers of the control and the probe by <!--v:power_step--
 
 ![Cooling at the optimum and its tolerances](../images/fig3_optimum.png)
 
-*__Fig. 8.3. Cooling at the optimum and its tolerances.__ (a) ⟨n⟩ against time from the default initial temperature, at the optimum, and at the optimum of chapter 7 in its own model and in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning between the light-shifted clock states, around the optimum.*
+*__Fig. 8.3. Cooling at the optimum and its tolerances.__ (a) ⟨n⟩ against time from 200/30 µK, at the optimum, and at the optimum of chapter 7 in its own model and in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning between the light-shifted clock states, around the optimum.*
 
 ## Cooling dynamics
 
-This chapter reports the default initial temperature, 200/30 µK (radial/axial).
-
-<!-- begin starts -->
-| | 200/30 µK |
-|---|---|
-| initial ⟨n⟩ | 2.497 |
-| Δ/2π (MHz) | 32.4 |
-| δ_eff/2π (kHz) | +21.8 |
-| Ω_c/2π (MHz) | 8.32 |
-| probe ratio Ω_p/Ω_c | 0.252 |
-| narrow width γ₊/2π (kHz) | 95.92 |
-| f_A, drive \|f_A\|/2 (MHz) | −936, 468 |
-| back-reflection R | 0.50 |
-| ⟨n⟩ after 10 ms | 1.0 × 10⁻¹ |
-| stationary ⟨n⟩ | 9.3 × 10⁻² |
-| fraction lost in 10 ms | 5.7 × 10⁻³ |
-<!-- end starts -->
-
-*Table 8.6. The optimum for the default initial temperature, radial/axial.*
+This chapter reports the initial temperature of 200/30 µK (radial/axial), with the optimum of Table 8.4. At this optimum the narrow dressed state is γ₊/2π = <!--v:width-->95.92<!--/v--> kHz wide, and a fraction <!--v:lost-->5.7 × 10⁻³<!--/v--> of the atoms is lost in 10 ms.
 
 ![Cooling dynamics](../images/fig4_dynamics.png)
 
-*__Fig. 8.4. Cooling dynamics.__ (a) ⟨n⟩ of the cloud against time from the default initial temperature at its optimum. (b) The populations P_n of the axial levels at <!--v:dynamics_times-->0, 0.3, 1, 3 and 10<!--/v--> ms.*
+*__Fig. 8.4. Cooling dynamics.__ (a) ⟨n⟩ of the cloud against time from 200/30 µK at its optimum. (b) The populations P_n of the axial levels at <!--v:dynamics_times-->0, 0.3, 1, 3 and 10<!--/v--> ms.*
 
 ## Initial internal state
 
-As in chapter 7, every atom starts in \|1,−1⟩, as after a complete optical pumping, which the model does not include. Started instead with equal populations over F = 1, over F = 2 or over all eight ground sublevels, without coherence, the cloud reaches nearly the same ⟨n⟩ after 10 ms (Table 8.7), while that of an atom on the axis rises more ([chapter 7, Initial internal state](../../07_f1_interference/details/OPTIMUM.md#initial-internal-state)).
+As in chapter 7, every atom starts in \|1,−1⟩, as after a complete optical pumping, which the model does not include. Started instead with equal populations over F = 1, over F = 2 or over all eight ground sublevels, without coherence, the cloud reaches nearly the same ⟨n⟩ after 10 ms (Fig. 8.8), while that of an atom on the axis rises more ([chapter 7, Initial internal state](../../07_f1_interference/details/OPTIMUM.md#initial-internal-state)).
 
-<!-- begin start_states -->
-| initial internal state | ⟨n⟩ after 10 ms | change | 1 − P₀ after 10 ms | clock pair after 10 ms |
-|---|---|---|---|---|
-| \|1,−1⟩, the start of every chapter | 1.0 × 10⁻¹ | — | 7.1 × 10⁻² | 0.84 |
-| equal over the three sublevels of F = 1 | 1.0 × 10⁻¹ | −1 percent | 7.1 × 10⁻² | 0.84 |
-| equal over the five sublevels of F = 2 | 1.0 × 10⁻¹ | −1 percent | 7.1 × 10⁻² | 0.84 |
-| equal over all eight ground sublevels | 1.0 × 10⁻¹ | −1 percent | 7.1 × 10⁻² | 0.84 |
+<!-- begin start_states_text -->
+![Four initial internal states](../images/fig8_start_states.png)
 
-*Table 8.7. ⟨n⟩ after 10 ms at the default optimum from four internal states, each a mixture without coherence with the thermal distribution of the cloud of the default initial temperature (`python run.py start_states`, core.manifold.run_start_states).*
-<!-- end start_states -->
+*__Fig. 8.8. Four initial internal states.__ At the optimum for 200/30 µK, from |1,−1⟩ and from equal mixtures without coherence over the three sublevels of F = 1, the five of F = 2 and all eight ground sublevels, each with the thermal distribution of the cloud of 200/30 µK (`python run.py start_states`, core.manifold.run_start_states). (a) ⟨n⟩ from each mixture relative to ⟨n⟩ from |1,−1⟩, against time. (b) The change of ⟨n⟩ (filled) and of the population 1 − P₀ outside the axial ground level (hatched) after 10 ms, against the start in |1,−1⟩. (c) The population of the clock pair after 10 ms.*
+<!-- end start_states_text -->

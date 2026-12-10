@@ -1,4 +1,7 @@
 {
+ "fig10_start_states": {
+  "../results/start_states.json": "e2d418476e81f25db41d1d63b3d18a021adfe937654b1ff782fe19978d3fd3b3"
+ },
  "fig1_scheme": {
   "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8"
  },
@@ -24,5 +27,30 @@
  },
  "fig7_field": {
   "../results/field.json": "47cf4e1150631a0be0ebdb704f15a1756399c38f77606464df70bb2cabdbb3bb"
+ },
+ "fig8_shifts": {
+  "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8"
+ },
+ "fig9_starts": {
+  "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
+  "../results/optimum_colder.json": "05f92504cd8358546b9f1bec6500b5e15d7fc02ca005102babb8332d5aae73af",
+  "../results/optimum_hotter.json": "e4143a504076fcd007973563af415f3ac61612957e3391f54596fbf84043bbf0",
+  "../results/transfer.json": "850add4f9c81da24e69ac5605e6dfef762c867f4881046a1fd8ce39e5a3d88d7"
+ },
+ "figV1_truncation": {
+  "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
+  "../results/optimum_colder.json": "05f92504cd8358546b9f1bec6500b5e15d7fc02ca005102babb8332d5aae73af",
+  "../results/optimum_hotter.json": "e4143a504076fcd007973563af415f3ac61612957e3391f54596fbf84043bbf0",
+  "../results/validation.json": "79e90340c512796cd8fe16d3afac0af9f0e3eb182261b4d2c5583b66add3c3ca",
+  "../results/validation_colder.json": "b3095d1f7243ba8cdc5385851237880ca3855c70366c0a8718ceda4a3b439406",
+  "../results/validation_hotter.json": "2623eb4357e5b2b01782cc1c9daecb0763839cc86cf25d9b372ff67e4f33806d"
+ },
+ "figV2_routes": {
+  "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
+  "../results/optimum_colder.json": "05f92504cd8358546b9f1bec6500b5e15d7fc02ca005102babb8332d5aae73af",
+  "../results/optimum_hotter.json": "e4143a504076fcd007973563af415f3ac61612957e3391f54596fbf84043bbf0",
+  "../results/validation.json": "79e90340c512796cd8fe16d3afac0af9f0e3eb182261b4d2c5583b66add3c3ca",
+  "../results/validation_colder.json": "b3095d1f7243ba8cdc5385851237880ca3855c70366c0a8718ceda4a3b439406",
+  "../results/validation_hotter.json": "2623eb4357e5b2b01782cc1c9daecb0763839cc86cf25d9b372ff67e4f33806d"
  }
 }

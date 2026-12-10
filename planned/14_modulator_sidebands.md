@@ -1,8 +1,8 @@
-# 14. The other sidebands of the modulator
+# 14. The other sidebands of the EOM
 
 [← All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
-**The question.** The model keeps the carrier and the upper first-order sideband of the electro-optic modulator and omits the other orders. At the optima of the cloud the modulation index is larger than for one atom on the axis, so the omitted orders carry more power. Do they change ⟨n⟩, and does the modulator need a filter?
+**The question.** The model keeps the carrier and the upper first-order sideband of the electro-optic modulator (EOM) and omits the other orders. At the optima of the cloud the modulation index is larger than for one atom on the axis, so the omitted orders carry more power. Do they change ⟨n⟩, and does the modulator need a filter?
 
 **The physics.** A phase modulator of index β turns the laser frequency ν_L into a comb of amplitudes J_n(β) ([chapter 4, Appendix A](../04_eom_aom/details/APPENDIX.md#a-phase-modulator-sidebands)), which the backward beam returns shifted by f_A with the fraction R of the power ([Appendix B](../04_eom_aom/details/APPENDIX.md#b-acousto-optic-modulator-and-back-reflection)):
 

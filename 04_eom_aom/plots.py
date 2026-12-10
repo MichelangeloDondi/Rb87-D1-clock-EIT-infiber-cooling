@@ -8,6 +8,12 @@ table of the two optima, with the settings of the modulators and the detunings o
 the pages of details/ hold the rest (PAGES), the table of the transitions of the level scheme among them; core.pages.form_content adds the
 navigation, the result, the bar of the details pages and their contents. The pages are rewritten from page_content(), which checks.py
 compares with the pages.
+
+Where a figure shows the content of a table better, the figure takes its place (FIGURES, core.pages.table_figure_blocks and
+core.figures.table_figures): the sixth figure shows the light shifts and the scattering of the clock states by each tone, the seventh the
+optimum against the initial temperature, and the two figures of the validation the convergence in the axial levels and the independent
+numerical routes. The tables that stay hold numbers that no figure gives: the two optima, the transitions of the level scheme, the
+parameters, the optimum and the tones that the modulators make.
 """
 import os
 import sys
@@ -22,16 +28,22 @@ from run import PROBLEM, RESULTS, PREVIOUS                         # noqa: E402
 CHAPTER = 4
 IMAGES = os.path.join(HERE, "images")
 # what Fig. 4.1 marks as added to the model of chapter 3 (core.level_scheme, rule 21): the virtual levels of the F = 1 repumper, which the
-# settings of the two modulators of one laser, stated above the scheme, now fix together with the other three tones
-ANNOTATIONS = (LS.Annotation("one laser, two modulators", tips=(("F = 1 repumper", None, 2),)),)
-CLAUSES = ["the F = 1 repumper, now tied to the probe by the two modulators of one laser"]
+# settings of the EOM and the AOM of one laser, stated above the scheme, now fix together with the other three tones
+ANNOTATIONS = (LS.Annotation("one laser, an EOM and an AOM", tips=(("F = 1 repumper", None, 2),)),)
+CLAUSES = ["the F = 1 repumper, now tied to the probe by the EOM and the AOM of one laser"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano"), "details/MODEL.md": ("parameters", "processes"), "details/OPTIMUM.md": ("optimum", "starts"),
-         "details/FANO.md": ("fano_text",)}
+PAGES = {"README.md": ("summary", "fano", "processes", "starts"), "details/MODEL.md": ("parameters", "processes_text"),
+         "details/OPTIMUM.md": ("optimum", "starts_text"), "details/FANO.md": ("fano_text",)}
+# the figures that take the place of tables: their numbers and image names
+FIGURES = dict(processes=(6, "fig6_shifts"), starts=(7, "fig7_starts"), truncation="figV1_truncation", routes="figV2_routes")
 
 
 def page_content():
     blocks, readme, vblocks, vvalues = pages.manifold_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER, split=True)
+    tables, vtables, vbounds = pages.table_figure_blocks(PROBLEM, RESULTS, CHAPTER, FIGURES)       # the figures in place of tables
+    blocks.update(tables)
+    vblocks.update(vtables)
+    vvalues.update(vbounds)
     o, v = O.load(RESULTS, "optimum.json"), O.load(RESULTS, "validation.json")
     s, sb = o["settings"], v["all_sidebands"]
     # the table of the two optima, with the settings of the modulators, which chapter 3 does not have, and the detunings of the repumpers
@@ -77,5 +89,6 @@ def page_content():
 if __name__ == "__main__":
     figures.manifold_figures(PROBLEM, RESULTS, IMAGES, previous=("optimum of chapter 3", os.path.join(PREVIOUS, "optimum.json")),
                              table_apart=True, annotations=ANNOTATIONS)
+    figures.table_figures(PROBLEM, RESULTS, IMAGES, FIGURES)
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

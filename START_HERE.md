@@ -15,12 +15,12 @@ Each chapter has a short `README.md`, with its result, its settings and every fi
 
 ## Reading a chapter page
 
-A chapter page opens with its result and the table of its optimal settings. From chapter 3 to chapter 9, the same five figures follow, drawn by the same code. Chapters 1 and 2 share the last four and open with figures of their own.
+A chapter page opens with its result and the table of its optimal settings. From chapter 3 to chapter 9, the same five figures follow, drawn by the same code, and then the figures that replace tables: the light shifts and scattering of the clock states by each tone, and the optimum against the initial temperature. Chapters 1 and 2 share the last four of the five and open with figures of their own. Tables remain only where the reader needs exact numbers: the settings of the optimum, the transitions of the level scheme and the parameters of the model.
 
-1. **Level scheme** of the optimum: the sublevels with their shifts, each tone as an arrow whose width is proportional to its Rabi frequency, and the dark state shaded. The legend states the conventions.
+1. **Level scheme** of the optimum: the sublevels with their shifts, each tone as an arrow whose width is proportional to its Rabi frequency, and the dark state shaded. The legend states the conventions, and the table under the scheme gives the Rabi frequency and the detuning of every transition drawn.
 2. **Map**: ⟨n⟩ after 10 ms and in the stationary state against the detuning Δ and the probe ratio Ω_p/Ω_c around the optimum.
 3. **Optimum**: ⟨n⟩ against time at the optimum and at the optimum of the previous chapter, and the tolerance to the beam powers and to the two-photon detuning.
-4. **Initial temperature**: the cooling from each initial temperature computed (three up to chapter 7, the default one in chapters 8 to 10), and the populations of the axial levels.
+4. **Initial temperature**: the cooling from each initial temperature computed (from 100/15, 200/30 and 400/60 µK up to chapter 7, and from 200/30 µK in chapters 8 to 10), and the populations of the axial levels.
 5. **Fano profile**: the resonances of the dark state, the modulus and phase of their amplitudes and of their sum, and the spectrum at the carrier and the two motional sidebands.
 
 Chapters 6 and 7 add two figures: the Fano profiles of the two Λ systems side by side, and the cooling against the magnetic field and averaged over field noise. Chapter 8 adds the cooling at each distance from the axis, and chapter 9 the radial motion at the optimum. Chapter 10 follows single atoms as quantum trajectories and has figures of its own: the level scheme, the test of the description of chapter 9, the map, the optimum, the Fano profile and single trajectories at the optimum.
@@ -62,7 +62,7 @@ The checks of a chapter take minutes to tens of minutes, mostly for one recomput
 * **Trapped atoms.** ⟨n⟩ is the mean axial occupation of the atoms still bound in the site. A recoil above the bound levels removes the atom, and the fraction lost in 10 ms is reported with every optimum.
 * **Heating.** Only the photons of the cooling light heat the axial motion. The model has no technical heating, such as that from intensity noise.
 * **Atom position.** Up to chapter 7 every atom sits on the fiber axis at the bottom of a lattice site, whereas from chapter 8 the atoms are distributed in three dimensions.
-* **Numbering.** Equations, figures and tables are numbered by chapter: Eq. (0.22) is equation 22 of chapter 0, Table V1.2 is table 2 of the validation of chapter 1.
+* **Numbering.** Equations, figures and tables are numbered by chapter: Eq. (0.22) is equation 22 of chapter 0, Fig. V1.2 is figure 2 of the validation of chapter 1.
 * **Units.** The code uses angular frequencies in rad/µs and times in µs. Pages and figures quote frequencies as ω/2π, in MHz or kHz.
 * **Frame and signs.** Hamiltonians are written in the frame rotating with the control and the probe. Detunings are positive above resonance (blue), and the two-photon detuning δ is the probe detuning minus the control detuning.
 * **Direction and polarization.** The magnetic field is the signed component B_z along the fiber axis z, and sublevels and polarizations are labeled about +z ([DESIGN.md](DESIGN.md#laboratory-frame-and-notation)). The beams propagate along z as nearly plane waves, so they drive only σ⁺ and σ⁻ transitions. A transverse field adds π components ([chapter 0, Sect. 0.17](00_theory/details/SUBLEVELS.md#017-light-along-the-fiber-and-its-selection-rules)). The control propagates along +z with σ⁻ polarization, the probe along −z with σ⁺. Reversing B_z is equivalent to exchanging the two polarizations ([DESIGN.md](DESIGN.md#sign-of-the-field)).

@@ -6,7 +6,7 @@
 
 <!-- begin result -->
 > [!NOTE]
-> At the optimum of chapter 9 and from the default initial temperature, the mean axial occupation ⟨n⟩ of 99993 quantum trajectories falls from 2.498 to (1.817 ± 0.033) × 10⁻² in 10 ms, and 98 percent of the atoms end in the axial ground level. At the same settings, a separate run of 40008 trajectories gives (1.755 ± 0.055) × 10⁻², and the quasi-static description of chapter 9 gives 2.9 × 10⁻².
+> At the optimum of chapter 9 and from the initial temperature of 200/30 µK, the mean axial occupation ⟨n⟩ of 99993 quantum trajectories falls from 2.498 to (1.817 ± 0.033) × 10⁻² in 10 ms, and 98 percent of the atoms end in the axial ground level. At the same settings, a separate run of 40008 trajectories gives (1.755 ± 0.055) × 10⁻², and the quasi-static description of chapter 9 gives 2.9 × 10⁻².
 <!-- end result -->
 
 <!-- begin bar -->
@@ -23,13 +23,13 @@ Chapter 9 describes a moving atom by its ⟨n⟩ alone, relaxing as at rest at i
 | detuning of the control Δ/2π | 37.6 MHz | 37.6 MHz |
 | two-photon detuning of the tones δ/2π | +5.5 kHz | +5.5 kHz |
 | axial magnetic field B | +55 mG | +55 mG |
-| electro-optic modulator: frequency f_EOM, index β | 7791 MHz, 0.532 | 7791 MHz, 0.532 |
-| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2 | −956 MHz, 478 MHz | −956 MHz, 478 MHz |
+| EOM: frequency f_EOM, index β | 7791 MHz, 0.532 | 7791 MHz, 0.532 |
+| frequency shift f_A of the AOM, its drive frequency \|f_A\|/2 | −956 MHz, 478 MHz | −956 MHz, 478 MHz |
 | back-reflection R | 0.50 | 0.50 |
 | forward power at the atoms | 0.141 µW | 0.141 µW |
 <!-- end summary -->
 
-*Table 10.1. ⟨n⟩ after 10 ms and the settings of chapters 9 and 10 for the default initial temperature, <!--v:T_radial-->200<!--/v--> µK radial and <!--v:T_axial-->30<!--/v--> µK axial, with every atom initially in |F = 1, m_F = −1⟩. ⟨n⟩ is the mean over the atoms still trapped, for the trajectories with its standard error.*
+*Table 10.1. ⟨n⟩ after 10 ms and the settings of chapters 9 and 10 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩. ⟨n⟩ is the mean over the atoms still trapped, for the trajectories with its standard error.*
 
 ![The D1 manifold with the paths through F′ = 1 at the optimum](images/fig1_scheme.png)
 

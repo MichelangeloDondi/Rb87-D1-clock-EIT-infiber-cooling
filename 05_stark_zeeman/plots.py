@@ -7,6 +7,12 @@ and numbers they share come from core.pages.manifold_content. The page is split 
 table of the two optima, with the field of each, and every figure with a short caption, and the pages of details/ hold the rest (PAGES), the
 table of the transitions of the level scheme among them; core.pages.form_content adds the navigation, the result, the bar of the details
 pages and their contents. The pages are rewritten from page_content(), which checks.py compares with the pages.
+
+Where a figure shows the content of a table better, the figure takes its place (FIGURES, core.pages.table_figure_blocks and
+core.figures.table_figures): the sixth figure shows the light shifts and the scattering of the clock states by each tone, the seventh the
+optimum against the initial temperature, and the two figures of the validation the convergence in the axial levels and the independent
+numerical routes. The tables that stay hold numbers that no figure gives: the two optima, the transitions of the level scheme, the
+parameters, the optimum and the parts of the light shift of the lattice.
 """
 import os
 import sys
@@ -25,12 +31,18 @@ IMAGES = os.path.join(HERE, "images")
 ZOOM_MARKS = (("excited", 1, "stark", "Stark shift"), ("excited", 1, "zeeman", "Zeeman splitting"))   # in the panel of F' = 1, which has room
 CLAUSES = ["the Stark shift of F′ = 1 in panel (c)", "the Zeeman splitting of its sublevels"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano"), "details/MODEL.md": ("parameters", "processes"), "details/OPTIMUM.md": ("optimum", "starts"),
-         "details/FANO.md": ("fano_text",)}
+PAGES = {"README.md": ("summary", "fano", "processes", "starts"), "details/MODEL.md": ("parameters", "processes_text"),
+         "details/OPTIMUM.md": ("optimum", "starts_text"), "details/FANO.md": ("fano_text",)}
+# the figures that take the place of tables: their numbers and image names
+FIGURES = dict(processes=(6, "fig6_shifts"), starts=(7, "fig7_starts"), truncation="figV1_truncation", routes="figV2_routes")
 
 
 def page_content():
     blocks, readme, vblocks, vvalues = pages.manifold_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER, split=True)
+    tables, vtables, vbounds = pages.table_figure_blocks(PROBLEM, RESULTS, CHAPTER, FIGURES)       # the figures in place of tables
+    blocks.update(tables)
+    vblocks.update(vtables)
+    vvalues.update(vbounds)
     o = O.load(RESULTS, "optimum.json")
     s = o["settings"]
     # the table of the two optima, with the field of each: none in chapter 4, held at the clock field here
@@ -66,5 +78,6 @@ def page_content():
 if __name__ == "__main__":
     figures.manifold_figures(PROBLEM, RESULTS, IMAGES, previous=("optimum of chapter 4", os.path.join(PREVIOUS, "optimum.json")),
                              table_apart=True, zoom_marks=ZOOM_MARKS)
+    figures.table_figures(PROBLEM, RESULTS, IMAGES, FIGURES)
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

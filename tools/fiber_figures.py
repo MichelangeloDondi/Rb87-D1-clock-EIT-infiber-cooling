@@ -2,6 +2,9 @@
 """Figures of the hollow-core fiber: its face, and the profiles of the 1064 nm light it guides.
 
     python tools/fiber_figures.py face               images/apparatus/fiber_face.pdf and .png
+    python tools/fiber_figures.py test-fiber         images/apparatus/test_fiber_core_flir.png, its record
+                                                     unfiltered/test_fiber_core_flir_processing.json and its figure
+                                                     test_fiber_core_flir_figure.pdf and .png
     python tools/fiber_figures.py prepare NAME --work DIR [--data DIR]
                                                      images/apparatus/profiles/data/NAME.png and NAME.json
     python tools/fiber_figures.py profile NAME [--data DIR] [--out DIR]
@@ -18,8 +21,21 @@ illumination. The scale of (b) comes from the cladding, whose radius is 158 um: 
 The scale of (a) is that of the photograph of which it is a crop, and the scale of (c) comes from the circle inscribed in the core, 49 um
 in diameter. Each panel has its own scale bar, and (c) is as tall as (a) and (b) together.
 
+The test fiber. test-fiber processes unfiltered/test_fiber_core_flir.png, a photograph of the face of the test fiber taken with the
+FLIR camera: the 1064 nm light guided in the core, and the kagome region lit by an LED whose light reaches the face at 20 degrees. Three
+steps, each recorded with its numbers in unfiltered/test_fiber_core_flir_processing.json:
+  1. The grid of fringes of the camera is removed by the method local of tools/fringe_filter.py within the disk of FLIR_REGION_FRACTION
+     times the inscribed radius of the core, where the coherent light is, with the settings of CAMERAS. The light of the LED carries no
+     fringes, so the walls and the cells outside that disk are left as they were.
+  2. The uneven illumination by the LED is divided out: a plane, a + b x + c y, is fitted by least squares to the logarithm of the
+     image smoothed by a Gaussian of ILLUMINATION_SMOOTH_PX pixels, over the pixels beyond ILLUMINATION_OUTSIDE times the inscribed radius,
+     lit by the LED alone, and the image is divided by its exponential, which is 1 at the center of the core.
+  3. A linear contrast stretch maps the STRETCH_PERCENTILES of the result to 0 and 255.
+Nothing else changes a pixel: the dust specks and the rings they draw, the scratches and the noise stay. The figure shows the photograph as
+recorded and as processed, with scale bars.
+
 The guided light. prepare reads the analysis of one photograph from DIR: NAME.npz (the arrays original, defringed and valid, in camera
-counts, the image freed of its interference fringes by the method ratio of tools/fringe_filter.py, and false at saturated or painted
+counts, the image freed of its interference fringes by the method local of tools/fringe_filter.py, and false at saturated or painted
 pixels), NAME_mode.json (the scale, the vertex direction of the hexagonal core, the background and the center of the light), NAME.json
 (the record of the fringe filter) and calib.json (the calibration of the scale). It writes a crop of +-40 um around the center of the
 light as a 16-bit PNG, the counts times 100 clipped at 0, with 65535 at the pixels left out, and a JSON record.
@@ -36,9 +52,13 @@ The figure shows the photograph with the hexagons at 90 and 10 percent of H and 
 V1 to V3 through opposite vertices of its hexagons and S1 to S3 through the midpoints of opposite sides, the residual of each model in
 percent of the peak, and the data, the sections of both models and both residuals along the six cuts. The half-width h of a cut is half
 the distance between its outermost crossings of 1/e^2 of its own maximum. For a hexagon the ratio hV/hS of the mean half-widths along the
-two kinds of cut is 2/sqrt(3) = 1.155, and for a circle it is 1. A second figure, NAME_3d, shows the photograph as a surface over the
-plane of the image, its intensity averaged over blocks of SURFACE_BIN_UM, with both models drawn over it as cages of their lines of
-constant intensity and of twelve meridians.
+two kinds of cut is 2/sqrt(3) = 1.155, and for a circle it is 1. A second figure, NAME_3d, shows the shape at a glance in four panels:
+(a) the photograph, its intensity averaged over blocks of SURFACE_BIN_UM, as a surface over a disk of radius SURFACE_RADIUS_UM around the
+center of the logistic hexagon, cut where the frame of the photograph is nearer, in the colors of a perceptually uniform color map whose
+top is bright, with its color bar in units of the peak, (b) the lines of the photograph and of both models at LEVELS of the peak, seen
+from above, and (c) and (d) the Gaussian and the logistic hexagon as surfaces in the colors of their lines, orange and blue. A light from the
+front left of the viewer shades every surface: a face that slopes toward it is lightened toward white and one that slopes away is
+darkened, by SHADE times the change of its Lambertian reflectance from that of a level face, so that a level face keeps its color.
 
 Angles are measured in the photograph, from its x axis (the columns, to the right) toward its y axis (the rows, downward). The
 figures show the photographs as taken, with y pointing up on their axes.
@@ -55,6 +75,7 @@ os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import numpy as np                                                                       # noqa: E402
+import matplotlib.colors                                                                 # noqa: E402
 from PIL import Image                                                                    # noqa: E402
 from scipy import ndimage, optimize, special                                             # noqa: E402
 
@@ -80,6 +101,13 @@ CORE_FILE = "fiber_facet_core.jpg"               # (c), the core under oblique i
 WIDE_HALF_UM = 174.0             # half the field of (b), centered on the cladding: the largest square inside the image
 CORE_HALF_UM = 90.0              # half the field of (c), centered on the core
 
+# the test fiber, photographed with the FLIR camera ------------------------------------------------------------------------------------------
+FLIR_FILE = "test_fiber_core_flir.png"           # the processed photograph, and in unfiltered/ the photograph as recorded
+FLIR_REGION_FRACTION = 0.92      # the fringes are sought and removed within this fraction of the inscribed radius of the core
+ILLUMINATION_SMOOTH_PX = 12.0    # the image is smoothed by a Gaussian of this many pixels before the illumination is fitted
+ILLUMINATION_OUTSIDE = 1.08      # beyond this many inscribed radii of the core the face is lit by the LED alone
+STRETCH_PERCENTILES = (0.5, 99.9)   # the levels of the processed image that the contrast stretch maps to 0 and 255
+
 # the guided light -------------------------------------------------------------------------------------------------------------------------
 CROP_HALF_UM = 40.0              # half the side of the stored crop, limited by the frame
 COUNT_SCALE = 100.0              # the stored image is the counts times COUNT_SCALE
@@ -90,29 +118,36 @@ BIN_UM = 0.3                     # the fits use the image averaged over square b
 PEAK_SMOOTH_UM = 0.5             # the peak is the maximum of the image smoothed by a Gaussian of this width
 BAND_UM = 0.5                    # each cut is the mean of parallel lines one pixel apart across this width
 THETA_STARTS_DEG = (-20.0, 0.0, 20.0)   # the starts of the orientation of the logistic hexagon, from the vertex direction of the core
-SURFACE_BIN_UM = 0.8             # the surface of the three-dimensional figure is the image averaged over square blocks of about this side
-SURFACE_HALF_UM = 32.0           # and spans this distance on either side of the center of the logistic hexagon
-CAGE_LEVELS = (0.9, 0.5, 0.1)    # the lines of constant intensity drawn for each model, in fractions of its height
-CAGE_FLOOR = 0.02                # the meridians of each model reach down to this fraction of its height
+SURFACE_BIN_UM = 1.0             # the surfaces of the three-dimensional figure are sampled about this far apart, the photograph averaged
+                                 # over square blocks of about this side
+SURFACE_RADIUS_UM = 28.0         # and span a disk of this radius around the center of the logistic hexagon, cut by the frame of the
+                                 # photograph
+LEVELS = (0.1, 0.5, 0.9)         # the lines of constant intensity of panel (b) of the three-dimensional figure, in units of the peak
 SQRT3 = np.sqrt(3.0)
-# the cameras: their description, and the settings with which their photographs were freed of their fringes (tools/fringe_filter.py,
-# find_lattice and ratio_notch): the envelope, the significance of a lattice point, the notch width, the floor of the envelope and the
-# lattice hint, in cycles per pixel
+# the cameras: their description, and the settings with which their photographs were freed of their fringes by the method local of
+# tools/fringe_filter.py (local_filter): the envelope, the significance of a lattice point and of a peak of the second pass, that of a
+# free peak, the band width, the floor of the envelope, the protection of the scene, the refinements and the lattice hint, in cycles per
+# pixel. The fringes of the FLIR camera are three wave vectors that do not form a lattice of two generators: they are found as free
+# peaks within the core, lit by the coherent light (FLIR_REGION_FRACTION)
 CAMERAS = {
     "thorlabs": dict(description="Thorlabs CCD camera, 1280 x 1024 pixels, 8 bits (model not recorded)",
-                     fringe=dict(method="ratio", envelope_px=15.0, significance=5.0, notch_width_cycles_per_px=0.006, floor=0.02,
+                     fringe=dict(method="local", envelope_px=15.0, significance=5.0, free_significance=10.0,
+                                 band_width_cycles_per_px=0.008, floor=0.02, protect=1.5, refine=2,
                                  lattice_hint_cycles_per_px=[[0.0340, -0.0020], [0.0115, 0.0970]])),
-    "flir": dict(description="FLIR camera, 720 x 540 pixels, 8 bits (model not recorded)",
-                 fringe=dict(method="ratio", envelope_px=20.0, significance=5.0, notch_width_cycles_per_px=0.006, floor=0.02,
-                             lattice_hint_cycles_per_px=[[0.0190, 0.0180], [0.0180, -0.0180]])),
+    "flir": dict(description="FLIR Blackfly S camera, 720 x 540 pixels, 8 bits",
+                 fringe=dict(method="local", envelope_px=20.0, significance=5.0, free_significance=5.5, band_width_cycles_per_px=0.006,
+                             floor=0.02, protect=1.5, refine=1, lattice_hint_cycles_per_px=None)),
 }
 GAUSSIAN_COLOR, HEXAGON_COLOR = style.OKABE_ITO["orange"], style.OKABE_ITO["blue"]
 GAUSSIAN_STYLE, HEXAGON_STYLE = style.DASHED, (0, (5.0, 1.6, 1.0, 1.6))
 LEFT_OUT_COLOR = style.OKABE_ITO["yellow"]
-SURFACE_GRAYS = ("#F5F5F5", "#7A7A7A")   # the surface of the photograph in the three-dimensional figure: a neutral gray, from light at
-                                         # zero intensity to darker at the peak, shaded by a light
-BOX_ASPECT = (1.0, 1.0, 0.62)    # the box of the three-dimensional figure, x, y and intensity
-VIEW_DEG = (32.0, -62.0)         # and the elevation and the azimuth from which it is seen
+SURFACE_CMAP = "inferno"         # the color map of the photograph: perceptually uniform, read under the common forms of color blindness,
+                                 # dark at zero and bright at the top, where the flat top and the edges of the hexagon are
+SHADE = 1.2                      # the shading changes a face by SHADE times the change of its Lambertian reflectance from that of a level
+                                 # face: toward white where it grows, toward black where it falls, so that a level face keeps its color
+LIGHT_DEG = (45.0, -15.0)        # the elevation and the azimuth of the light, in front of the viewer and to the left
+BOX_ASPECT = (1.0, 1.0, 0.8)     # the box of each panel of the three-dimensional figure, x, y and intensity
+VIEW_DEG = (32.0, -60.0)         # and the elevation and the azimuth from which it is seen, which show the top and the edges together
 
 
 # geometry ---------------------------------------------------------------------------------------------------------------------------------
@@ -248,9 +283,10 @@ def prepare(name, work, data_dir=DATA):
     filt = dict(camera["fringe"], program="tools/fringe_filter.py",
                 frequency_convention="cycles per pixel, fx along the columns and fy along the rows")
     if "width" in fringe:
-        filt["notch_width_cycles_per_px"] = fringe["width"]
+        filt["band_width_cycles_per_px"] = fringe["width"]
     for key, out in (("a", "lattice_a_cycles_per_px"), ("b", "lattice_b_cycles_per_px"), ("ks", "removed_wave_vectors_cycles_per_px"),
-                     ("snr", "removed_heights_over_local_spectrum"), ("orders", "orders"), ("refined_from", "refined_from")):
+                     ("snr", "removed_heights_over_local_spectrum"), ("second", "second_pass_wave_vectors_cycles_per_px"),
+                     ("gains", "median_gain"), ("gains_second", "median_gain_second_pass")):
         if key in fringe:
             filt[out] = fringe[key]
     stored = "saved in the false colors of the camera software, its counts recovered by inverting their color table" \
@@ -532,6 +568,106 @@ def face():
     print("wrote %s.pdf and %s.png" % (stem, stem))
 
 
+def compact_json(obj):
+    """JSON with an indentation of one space and every list of numbers, or of such lists, on one line"""
+    import re
+    text = json.dumps(obj, indent=1, ensure_ascii=False)
+    text = re.sub(r"\[\s*(-?[\d.e+-]+(?:,\s*-?[\d.e+-]+)*)\s*\]", lambda m: "[" + ", ".join(v.strip() for v in m.group(1).split(",")) + "]", text)
+    return re.sub(r"\[\s*((?:\[[^\[\]]*\],?\s*)+)\]", lambda m: "[" + ", ".join(re.findall(r"\[[^\[\]]*\]", m.group(1))) + "]", text)
+
+
+def test_fiber_processing(raw, cal):
+    """the three steps of the processing of the photograph raw of the test fiber (module docstring), with the calibration cal of
+    calibration.json. Returns the processed image (0 to 255), the image after each step and a record of every step"""
+    if str(Path(__file__).resolve().parent) not in sys.path:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import fringe_filter
+    settings = CAMERAS["flir"]["fringe"]
+    c, r_in = cal["core_center_px"], cal["core_inscribed_radius_px"]
+    region = fringe_filter.region_disk(raw.shape, c[0], c[1], FLIR_REGION_FRACTION * r_in)
+    valid = raw < 254.5
+    defringed, rec = fringe_filter.local_filter(raw, valid, None, None, settings["envelope_px"], width=settings["band_width_cycles_per_px"],
+                                                floor=settings["floor"], protect=settings["protect"], region=region,
+                                                refine=settings["refine"], significance=settings["significance"],
+                                                free_significance=settings["free_significance"], lattice=False)
+    rows, cols = np.indices(raw.shape, dtype=float)
+    x, y = (cols - c[0]) / r_in, (rows - c[1]) / r_in
+    outside = np.hypot(x, y) > ILLUMINATION_OUTSIDE
+    log = np.log(np.maximum(ndimage.gaussian_filter(defringed, ILLUMINATION_SMOOTH_PX), 1e-6))
+    design = np.stack([np.ones_like(x), x, y], axis=-1)
+    coef = np.linalg.lstsq(design[outside], log[outside], rcond=None)[0]
+    illumination = np.exp(design[..., 1:] @ coef[1:])            # 1 at the center of the core
+    even = defringed / illumination
+    low, high = np.percentile(even, STRETCH_PERCENTILES)
+    processed = np.clip((even - low) / (high - low), 0.0, 1.0) * 255.0
+    removed = raw - defringed
+    record = {
+        "photograph": "unfiltered/%s, the photograph as recorded: 720 x 540 pixels, 8 bits" % FLIR_FILE,
+        "camera": CAMERAS["flir"]["description"],
+        "processed": "%s, 8 bits" % FLIR_FILE,
+        "step_1_fringes": dict(settings, program="tools/fringe_filter.py, method local (local_filter)", lattice="none: free peaks only",
+                               region_disk_px=[round(c[0], 2), round(c[1], 2), round(FLIR_REGION_FRACTION * r_in, 2)],
+                               region_meaning="center (column, row) and radius of the disk where the fringes are sought and removed",
+                               removed_wave_vectors_cycles_per_px=[[round(u, 5), round(v, 5)] for u, v in rec["peaks"]],
+                               removed_periods_px=[round(1.0 / np.hypot(u, v), 2) for u, v in rec["peaks"]],
+                               removed_heights_over_local_spectrum=[round(h, 2) for h in rec["heights"]],
+                               second_pass_wave_vectors_cycles_per_px=[[round(u, 5), round(v, 5)] for u, v in rec["second"]],
+                               median_gain=[round(b["gain"], 3) for b in rec["bands"] + rec["bands_second"]],
+                               rms_change_in_the_region_counts=round(float(np.sqrt(np.mean(removed[region > 0.5] ** 2))), 3),
+                               largest_change_outside_the_region_counts=round(float(np.abs(removed[region == 0]).max()), 4),
+                               frequency_convention="cycles per pixel, fx along the columns and fy along the rows"),
+        "step_2_illumination": {
+            "model": "exp(a + b x + c y), x and y from the center of the core in units of its inscribed radius, x along the columns and y "
+                     "along the rows",
+            "fitted_to": "the logarithm of the image after step 1, smoothed by a Gaussian of %g pixels, beyond %g inscribed radii of the "
+                         "core" % (ILLUMINATION_SMOOTH_PX, ILLUMINATION_OUTSIDE),
+            "a_b_c": [round(float(v), 4) for v in coef],
+            "divided_by": "exp(b x + c y), 1 at the center of the core",
+            "factor_range_over_the_frame": [round(float(illumination.min()), 3), round(float(illumination.max()), 3)],
+        },
+        "step_3_stretch": {"percentiles": list(STRETCH_PERCENTILES), "levels_mapped_to_0_and_255": [round(float(low), 2), round(float(high), 2)]},
+        "unchanged": "the dust specks and their rings, the scratches and the noise stay: step 1 changes the image only in the bands of "
+                     "the fringes and only inside the disk, step 2 multiplies it by a smooth factor and step 3 maps its levels linearly",
+    }
+    return processed, dict(defringed=defringed, even=even, illumination=illumination, region=region, levels=(low, high)), record
+
+
+def test_fiber():
+    """the processed photograph of the test fiber, its record and its figure"""
+    cal = calibration()[FLIR_FILE]
+    raw = np.asarray(Image.open(APPARATUS / "unfiltered" / FLIR_FILE).convert("L"), dtype=float)
+    processed, steps, record = test_fiber_processing(raw, cal)
+    Image.fromarray(np.rint(processed).astype(np.uint8)).save(APPARATUS / FLIR_FILE, optimize=True)
+    (APPARATUS / "unfiltered" / FLIR_FILE.replace(".png", "_processing.json")).write_text(compact_json(record) + "\n")
+    width = style.WIDTH_CM["two"]
+    left, gap = 0.7, 0.6                                # room for the panel letters
+    w = 0.5 * (width - left - gap)
+    h = w * raw.shape[0] / raw.shape[1]
+    fig, ax0 = style.figure("two", height_cm=h + 0.45)
+    ax0.remove()
+    scale = cal["px_per_um"]
+    half_x, half_y = 0.5 * raw.shape[1] / scale, 0.5 * raw.shape[0] / scale
+    middle = (0.5 * (raw.shape[1] - 1), 0.5 * (raw.shape[0] - 1))
+    for k, (image, title) in enumerate(((raw, "as recorded"), (processed, "fringes removed, illumination flattened, contrast stretched"))):
+        ax = fig.add_axes([(left + k * (w + gap)) / width, 0.0, w / width, h / (h + 0.45)])
+        extent = (-0.5 / scale - half_x, half_x + 0.5 / scale, -half_y - 0.5 / scale, half_y + 0.5 / scale)
+        ax.imshow(image, cmap="gray", vmin=0, vmax=255, extent=extent, interpolation="antialiased")
+        ax.set_xlim(-half_x, half_x)
+        ax.set_ylim(-half_y, half_y)
+        frameless(ax)
+        ax.set_title(title, fontsize=style.TICK_PT)
+        scale_bar(ax, image, middle, scale, 20.0, -0.92 * half_x, -0.76 * half_y)
+        style.panel(ax, "ab"[k])
+    stem = APPARATUS / FLIR_FILE.replace(".png", "_figure")
+    style.save(fig, str(stem))
+    st = record["step_1_fringes"]
+    print("wrote %s, %s and %s.pdf and .png: %d wave vectors removed (periods %s pixels) and %d in the second pass, illumination factor "
+          "%.2f to %.2f, levels %.1f and %.1f stretched to 0 and 255"
+          % (APPARATUS / FLIR_FILE, FLIR_FILE.replace(".png", "_processing.json"), stem, len(st["removed_wave_vectors_cycles_per_px"]),
+             ", ".join("%.1f" % v for v in st["removed_periods_px"]), len(st["second_pass_wave_vectors_cycles_per_px"]),
+             *record["step_2_illumination"]["factor_range_over_the_frame"], *record["step_3_stretch"]["levels_mapped_to_0_and_255"]))
+
+
 def nice_limit(x):
     """the smallest of 5, 10, 15, 20, 25, 30, 40, 50, 60, 80 and 100 at or above x"""
     return next((v for v in (5, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100) if v >= x), 100)
@@ -710,93 +846,168 @@ def block_means(image, valid, b):
     return mean, b * np.arange(w) + 0.5 * (b - 1), b * np.arange(h) + 0.5 * (b - 1)
 
 
-def cage(ax, model, height, origin, center, scale, peak, rings, theta_deg, color, ls, zorder):
-    """a model (a function of the column and row of the photograph) of the given height drawn as a cage: its lines of constant intensity
-    rings (a list of columns, rows and heights over the peak) and twelve meridians from center, along theta_deg and every 30 degrees from
-    it, from the highest level of CAGE_LEVELS down to CAGE_FLOOR of the height, so that the top inside the highest line stays open. In the
-    axes, um from origin with y up and intensity / peak, clipped at SURFACE_HALF_UM"""
-    def draw(col, row, z):
-        x, y = (col - origin[0]) / scale, -(row - origin[1]) / scale
-        out = (np.abs(x) > SURFACE_HALF_UM) | (np.abs(y) > SURFACE_HALF_UM)
-        ax.plot(np.where(out, np.nan, x), np.where(out, np.nan, y), z, color=color, ls=ls, lw=0.6, zorder=zorder, dash_capstyle="butt")
-    for col, row, level in rings:
-        draw(col, row, np.full(len(col), level))
-    t = np.linspace(0.0, 1.5 * SURFACE_HALF_UM * scale, 400)
-    for k in range(12):
-        phi = np.radians(theta_deg + 30.0 * k)
-        col, row = center[0] + t * np.cos(phi), center[1] + t * np.sin(phi)
-        z = model(col, row)
-        keep = (z >= CAGE_FLOOR * height) & (z <= max(CAGE_LEVELS) * height)
-        draw(col[keep], row[keep], z[keep] / peak)
+def plate(center, shape, scale, radius=SURFACE_RADIUS_UM, step=SURFACE_BIN_UM):
+    """the polar grid on which the three-dimensional figure draws its surfaces: rays from center (column, row) about step um apart at the
+    rim, each sampled about step um apart out to radius or to the frame of a photograph of the given shape, whichever is nearer. Returns X
+    and Y, um from the center with y up, and the column and row of each point in the photograph"""
+    phi = np.linspace(0.0, 2.0 * np.pi, int(np.ceil(2.0 * np.pi * radius / step)) + 1)
+    c, s = np.cos(phi), np.sin(phi)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        # along a ray the column grows by c scale per um and the row by -s scale (y up, rows down)
+        to_col = np.where(c > 1e-12, (shape[1] - 1 - center[0]) / (c * scale), np.where(c < -1e-12, -center[0] / (c * scale), np.inf))
+        to_row = np.where(s > 1e-12, center[1] / (s * scale), np.where(s < -1e-12, (center[1] - shape[0] + 1) / (s * scale), np.inf))
+    reach = np.clip(np.minimum(radius, np.minimum(to_col, to_row)), 0.0, None)
+    r = np.linspace(0.0, 1.0, int(np.ceil(radius / step)) + 1)[:, None] * reach[None, :]
+    x, y = r * c, r * s
+    return x, y, center[0] + x * scale, center[1] - y * scale
 
 
-def draw_3d(a, stem):
-    """the photograph of the analysis a as a surface over the plane of the image, with both fitted models drawn over it as cages"""
-    import matplotlib.colors
-    from matplotlib.colors import LightSource
-    from matplotlib.lines import Line2D
-    from matplotlib.patches import Patch
-    scale, center, data, valid, peak, g, f = a["scale"], a["center"], a["data"], a["valid"], a["peak"], a["g"], a["f"]
+def surfaces(a):
+    """the three surfaces of the three-dimensional figure of the analysis a, on the plate around its center: the photograph averaged over
+    square blocks of about SURFACE_BIN_UM (nan where fewer than half of the pixels of a block are valid), the Gaussian and the logistic
+    hexagon, in units of the peak. Returns X and Y (um, y up) and the three heights"""
+    scale, data, valid, peak = a["scale"], a["data"], a["valid"], a["peak"]
     b = max(1, int(round(SURFACE_BIN_UM * scale)))
-    mean, xc, yc = block_means(data, valid, b)
+    x, y, col, row = plate(a["center"], data.shape, scale)
+    num = ndimage.uniform_filter(np.where(valid, data, 0.0), b, mode="constant")
+    den = ndimage.uniform_filter(valid.astype(float), b, mode="constant")
+    # the mean over a block of an even side b is stored half a pixel past its center (scipy.ndimage.uniform_filter)
+    shift = 0.5 * (1 - b % 2)
+    n, d = (ndimage.map_coordinates(m, [row + shift, col + shift], order=1, mode="nearest") for m in (num, den))
+    photo = np.where(d >= 0.5, n / np.maximum(d, 1e-12), np.nan) / peak
+    return x, y, (photo, gaussian_image(col, row, *a["g"]) / peak, logistic_hexagon_image(col, row, *a["f"]) / peak)
+
+
+def floor_maps(a):
+    """the maps whose lines of constant intensity panel (b) of the three-dimensional figure of the analysis a shows: the photograph averaged
+    over square blocks of about SURFACE_BIN_UM, and the two models at the centers of the blocks, in units of the peak, on the blocks within
+    SURFACE_RADIUS_UM of the center in x and in y. Returns X and Y (um, y up) and the three maps"""
+    scale, center, peak = a["scale"], a["center"], a["peak"]
+    mean, xc, yc = block_means(a["data"], a["valid"], max(1, int(round(SURFACE_BIN_UM * scale))))
     xu, yu = (xc - center[0]) / scale, -(yc - center[1]) / scale
-    cols, rows = np.abs(xu) <= SURFACE_HALF_UM, np.abs(yu) <= SURFACE_HALF_UM
-    X, Y = np.meshgrid(xu[cols], yu[rows][::-1])                # y increasing, so that the normals of the surface point up
-    Z = mean[np.ix_(rows, cols)][::-1] / peak
-    z_top = max(1.0, float(np.nanmax(Z)))
-    fig, ax0 = style.figure("one", height_cm=6.6)
-    ax0.remove()
-    ax = fig.add_axes([-0.06, -0.09, 1.12, 1.0], projection="3d", computed_zorder=False)
-    # the gray of the surface darkens with the intensity, and a light shades its slopes, at the vertical exaggeration of the drawing
-    ramp = matplotlib.colors.LinearSegmentedColormap.from_list("surface", SURFACE_GRAYS)
-    colors = LightSource(azdeg=225.0, altdeg=35.0).shade(np.nan_to_num(Z), cmap=ramp, vmin=0.0, vmax=z_top, blend_mode="soft",
-                                                         vert_exag=BOX_ASPECT[2] * 2.0 * SURFACE_HALF_UM / z_top,
-                                                         dx=SURFACE_BIN_UM, dy=SURFACE_BIN_UM)
-    surf = ax.plot_surface(X, Y, np.ma.masked_invalid(Z), facecolors=colors, shade=False, linewidth=0, antialiased=False, rstride=1,
-                           cstride=1, zorder=1)
+    cols, rows = np.abs(xu) <= SURFACE_RADIUS_UM, np.abs(yu) <= SURFACE_RADIUS_UM
+    x, y = np.meshgrid(xu[cols], yu[rows])
+    col, row = np.meshgrid(xc[cols], yc[rows])
+    models = (gaussian_image(col, row, *a["g"]) / peak, logistic_hexagon_image(col, row, *a["f"]) / peak)
+    return x, y, (mean[np.ix_(rows, cols)] / peak,) + models
+
+
+def light_vector():
+    """the unit vector toward the light of the three-dimensional figure, at LIGHT_DEG"""
+    e, z = np.radians(LIGHT_DEG)
+    return np.array([np.cos(e) * np.cos(z), np.cos(e) * np.sin(z), np.sin(e)])
+
+
+def face_colors(x, y, z, z_top, cmap=None, tint=None):
+    """the colors of the faces of the surface of heights z (units of the peak) over the grid (x, y) (um), in the box of the
+    three-dimensional figure: the color map at the mean height of the four corners of a face over 0 to z_top, or the one color tint,
+    shaded by d = SHADE times the change of the Lambertian reflectance of the face, under the light of light_vector(), from that of a level
+    face: the color map multiplied by 1 + d, the tint lightened toward white by the fraction d where d > 0 and multiplied by 1 + d where
+    d < 0, so that a level face keeps the color of the color bar. A face with a corner left out is transparent. Face (i, j), between corners (i, j) and (i + 1, j + 1), is at
+    [i, j] of the returned array, the shape of z, as plot_surface reads it"""
+    p = np.stack([x * BOX_ASPECT[0] / (2.0 * SURFACE_RADIUS_UM), y * BOX_ASPECT[1] / (2.0 * SURFACE_RADIUS_UM),
+                  np.nan_to_num(z) * BOX_ASPECT[2] / z_top], axis=-1)
+    normal = np.cross(p[1:, 1:] - p[:-1, :-1], p[:-1, 1:] - p[1:, :-1])          # across the two diagonals of each face
+    normal /= np.maximum(np.linalg.norm(normal, axis=-1, keepdims=True), 1e-15)
+    normal *= np.where(normal[..., 2:] < 0.0, -1.0, 1.0)
+    light = light_vector()
+    d = np.clip(SHADE * (np.clip(normal @ light, 0.0, 1.0) - light[2]), -1.0, 1.0)[..., None]
+    mean = 0.25 * (z[1:, 1:] + z[:-1, :-1] + z[1:, :-1] + z[:-1, 1:])
+    if tint is None:
+        rgba = cmap(np.clip(np.nan_to_num(mean) / z_top, 0.0, 1.0))
+    else:
+        rgba = np.broadcast_to(matplotlib.colors.to_rgba(tint), mean.shape + (4,)).copy()
+    if tint is None:                                  # a dark face of the color map stays dark, so that noise on the floor is not lit up
+        rgba[..., :3] = np.clip(rgba[..., :3] * (1.0 + d), 0.0, 1.0)
+    else:
+        rgba[..., :3] = np.where(d > 0.0, rgba[..., :3] + (1.0 - rgba[..., :3]) * d, rgba[..., :3] * (1.0 + d))
+    rgba[~np.isfinite(mean), 3] = 0.0
+    out = np.zeros(z.shape + (4,))
+    out[:-1, :-1] = rgba
+    return out
+
+
+def surface_panel(fig, rect, x, y, z, z_top, title, letter, cmap=None, tint=None):
+    """an axes of the three-dimensional figure at rect (figure fraction) with the surface z over (x, y) and its title, panel letter and
+    axes in micrometers. The vertical axis carries no scale: the color bar gives the intensity of the photograph, panel (b) that of the
+    models. The axes have no background, so that a neighbor overlapping their box hides nothing"""
+    ax = fig.add_axes(rect, projection="3d", computed_zorder=False)
+    ax.patch.set_alpha(0.0)
+    surf = ax.plot_surface(x, y, z, facecolors=face_colors(x, y, z, z_top, cmap, tint), shade=False, rstride=1, cstride=1, linewidth=0,
+                           antialiased=False)
     surf.set_rasterized(True)
-    # the logistic hexagon: regular hexagons at the levels of CAGE_LEVELS, around its center
-    rings = []
-    for level in CAGE_LEVELS:
-        r = level_radius(f[3], f[4], level)
-        if np.isfinite(r):
-            hx, hy = hexagon_vertices(2.0 * r / SQRT3, f[5])
-            rings.append((f[1] + hx, f[2] + hy, level * f[0] / peak))
-    cage(ax, lambda x, y: logistic_hexagon_image(x, y, *f), f[0], center, (f[1], f[2]), scale, peak, rings, f[5], HEXAGON_COLOR,
-         HEXAGON_STYLE, 3)
-    # the Gaussian: ellipses at the same levels, around its own center, and its meridians along the same directions
-    t = np.linspace(0.0, 2.0 * np.pi, 181)
-    rings = []
-    for level in CAGE_LEVELS:
-        rho = np.sqrt(0.5 * np.log(1.0 / level))
-        u, v = g[3] * rho * np.cos(t), g[4] * rho * np.sin(t)
-        rings.append((g[1] + u * np.cos(g[5]) - v * np.sin(g[5]), g[2] + u * np.sin(g[5]) + v * np.cos(g[5]), level * g[0] / peak))
-    cage(ax, lambda x, y: gaussian_image(x, y, *g), g[0], center, (g[1], g[2]), scale, peak, rings, f[5], GAUSSIAN_COLOR, GAUSSIAN_STYLE, 2)
-    ax.set_xlim(-SURFACE_HALF_UM, SURFACE_HALF_UM)
-    ax.set_ylim(-SURFACE_HALF_UM, SURFACE_HALF_UM)
+    ax.set_xlim(-SURFACE_RADIUS_UM, SURFACE_RADIUS_UM)
+    ax.set_ylim(-SURFACE_RADIUS_UM, SURFACE_RADIUS_UM)
     ax.set_zlim(0.0, z_top)
-    ax.set_xticks([-30, -15, 0, 15, 30])
-    ax.set_yticks([-30, -15, 0, 15, 30])
-    ax.set_zticks([0.0, 0.5, 1.0])
-    ax.set_xlabel("x (µm)", labelpad=-4)
-    ax.set_ylabel("y (µm)", labelpad=-4)
-    ax.set_zlabel("intensity / peak", labelpad=-1)
-    ax.tick_params(axis="both", pad=-2)
-    ax.tick_params(axis="z", pad=0)
-    ax.set_box_aspect(BOX_ASPECT, zoom=1.0)
+    ax.set_xticks([-20, 0, 20])
+    ax.set_yticks([-20, 0, 20])
+    ax.set_zticks([0.0, 1.0])
+    ax.zaxis.set_ticklabels([])
+    ax.set_xlabel("x (µm)", labelpad=-5)
+    ax.set_ylabel("y (µm)", labelpad=-5)
+    ax.tick_params(axis="both", pad=-2, labelsize=style.LABEL_PT)
+    ax.set_box_aspect(BOX_ASPECT, zoom=1.2)
     ax.view_init(elev=VIEW_DEG[0], azim=VIEW_DEG[1])
     for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
         axis.set_pane_color((1.0, 1.0, 1.0, 0.0))
-        axis.pane.set_edgecolor(style.LIGHT)
+        axis.pane.set_edgecolor((1.0, 1.0, 1.0, 0.0))
         axis._axinfo["grid"].update(color="#E3E3E3", linewidth=0.4)
         axis._axinfo["tick"].update(inward_factor=0.0, outward_factor=0.3)
         axis.line.set_color(style.FRAME)
         axis.line.set_linewidth(style.FRAME_PT)
-    handles = [Patch(facecolor=SURFACE_GRAYS[1], edgecolor=style.FRAME, lw=0.4),
-               Line2D([], [], color=GAUSSIAN_COLOR, ls=GAUSSIAN_STYLE, lw=style.DATA_PT),
-               Line2D([], [], color=HEXAGON_COLOR, ls=HEXAGON_STYLE, lw=style.DATA_PT)]
+    ax.zaxis._axinfo["tick"].update(outward_factor=0.0)
+    ax.zaxis.line.set_visible(False)
+    ax.set_title(title, y=0.97)
+    label = ax.text2D(0.07, 0.97, "(%s)" % letter, transform=ax.transAxes, fontsize=style.LABEL_PT, fontweight="bold", va="bottom",
+                      ha="right")
+    label.set_gid("panel")
+    return ax
+
+
+def draw_3d(a, stem):
+    """the photograph of the analysis a as a surface colored by its intensity, the lines of constant intensity of the photograph and of its
+    two fitted models seen from above, and the two models as surfaces in the colors of their lines"""
+    import matplotlib
+    from matplotlib.lines import Line2D
+    from matplotlib.ticker import FormatStrFormatter, MultipleLocator
+    x, y, tops = surfaces(a)
+    xf, yf, maps = floor_maps(a)
+    z_top = max(1.0, *(float(np.nanmax(z)) for z in tops))
+    cmap = matplotlib.colormaps[SURFACE_CMAP]
+    width, height = style.WIDTH_CM["two"], 15.0
+    fig, ax0 = style.figure("two", height_cm=height)
+    ax0.remove()
+
+    def rect(x0, y0, w, h):
+        return [x0 / width, y0 / height, w / width, h / height]
+    pw, ph = 9.3, 6.7                                  # the box of a surface panel, cm, larger than the drawing it holds
+    surface_panel(fig, rect(-0.6, 8.0, pw, ph), x, y, tops[0], z_top, "de-fringed photograph", "a", cmap=cmap)
+    surface_panel(fig, rect(-0.6, 0.15, pw, ph), x, y, tops[1], z_top, "2D Gaussian fit", "c", tint=GAUSSIAN_COLOR)
+    surface_panel(fig, rect(8.4, 0.15, pw, ph), x, y, tops[2], z_top, "2D logistic-hexagon fit", "d", tint=HEXAGON_COLOR)
+    cax = fig.add_axes(rect(8.0, 9.3, 0.22, 4.4))
+    cax.set_label("<colorbar>")
+    cb = fig.colorbar(matplotlib.cm.ScalarMappable(matplotlib.colors.Normalize(0.0, z_top), cmap), cax=cax)
+    cb.set_label("intensity / peak")
+    cb.locator, cb.formatter = MultipleLocator(0.2), FormatStrFormatter("%.1f")
+    cb.update_ticks()
+    cb.outline.set_linewidth(style.FRAME_PT)
+    cb.outline.set_edgecolor(style.FRAME)
+    # (b) the lines of constant intensity, seen from above
+    ax = fig.add_axes(rect(11.75, 9.4, 4.6, 4.6))
+    lines = ((style.INK, "-", 1.0), (GAUSSIAN_COLOR, GAUSSIAN_STYLE, style.DATA_PT), (HEXAGON_COLOR, HEXAGON_STYLE, style.DATA_PT))
+    for m, (color, ls, lw) in zip(maps, lines):
+        ax.contour(xf, yf, np.ma.masked_invalid(m), levels=LEVELS, colors=[color], linewidths=lw, linestyles=[ls])
+    reach = 26.0
+    ax.set(xlim=(-reach, reach), ylim=(-reach, reach), aspect="equal", xlabel="x (µm)", ylabel="y (µm)")
+    ax.set_xticks([-20, 0, 20])
+    ax.set_yticks([-20, 0, 20])
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(True)
+    ax.set_title("lines of constant intensity\nat %s and %g of the peak" % (", ".join("%g" % v for v in LEVELS[:-1]), LEVELS[-1]))
+    style.panel(ax, "b")
+    handles = [Line2D([], [], color=c, ls=ls, lw=lw) for c, ls, lw in lines]
     fig.legend(handles, ["photograph, de-fringed", "2D Gaussian fit", "2D logistic-hexagon fit"], loc="upper left",
-               bbox_to_anchor=(0.0, 1.0), ncol=1, handlelength=3.2)
+               bbox_to_anchor=(11.0 / width, 8.2 / height), ncol=1, handlelength=3.2)
     style.save(fig, stem)
 
 
@@ -877,6 +1088,64 @@ def self_test():
     results.append((np.allclose(levels, (0.9, 0.5, 0.1), atol=1e-9) and np.isnan(level_radius(1.0, 1.0, 0.9)),
                     "the logistic hexagon is at %.3f, %.3f and %.3f of its height on the hexagons of inscribed radii r0 - s ln 9, r0 and "
                     "r0 + s ln 9, and has no hexagon at 90 percent when r0 < s ln 9" % tuple(levels)))
+    # the three-dimensional figure: its plate, cut by a frame nearer than its radius above and below the center
+    fshape, fc = (90, 260), (131.0, 30.0)
+    px, py, pc, pr = plate(fc, fshape, scale)
+    rim, rim_c, rim_r = np.hypot(px[-1], py[-1]), pc[-1], pr[-1]
+    in_frame = np.all((pc > -1e-9) & (pc < fshape[1] - 1 + 1e-9) & (pr > -1e-9) & (pr < fshape[0] - 1 + 1e-9))
+    to_edge = np.min([np.abs(rim_c), np.abs(rim_c - fshape[1] + 1), np.abs(rim_r), np.abs(rim_r - fshape[0] + 1)], axis=0)
+    on_rim = np.all((np.abs(rim - SURFACE_RADIUS_UM) < 1e-9) | (to_edge < 1e-9))
+    up = np.allclose(pc, fc[0] + px * scale) and np.allclose(pr, fc[1] - py * scale)
+    cut_share = np.mean(rim < SURFACE_RADIUS_UM - 1e-9)
+    results.append((in_frame and on_rim and up and np.hypot(px, py).max() < SURFACE_RADIUS_UM + 1e-9 and 0.2 < cut_share < 0.8,
+                    "the plate of the three-dimensional figure stays within %g um of its center and within the frame, its rim lies on its "
+                    "circle or on the frame, which cuts %.0f percent of it, and its y axis points up the photograph"
+                    % (SURFACE_RADIUS_UM, 100 * cut_share)))
+    # its surfaces and floor maps, on the noiseless synthetic logistic hexagon: the photograph shown as taken (y up) puts the vertices of
+    # the hexagons along -theta in the axes, and the photograph averaged over blocks lies on the model
+    clean = dict(synthetic, data=logistic_hexagon_image(xx, yy, *truth), valid=np.ones((n, n), bool), f=np.array(truth),
+                 center=(truth[1], truth[2]), peak=truth[0])
+    sx, sy, (s_photo, _, s_hex) = surfaces(clean)
+    fx, fy, (f_photo, _, f_hex) = floor_maps(clean)
+
+    def in_axes(x, y, mirror=1.0):
+        return special.expit((truth[3] - hexagon_distance(x, mirror * y, -truth[5]) * scale) / truth[4])
+    orient = max(np.max(np.abs(s_hex - in_axes(sx, sy))), np.max(np.abs(f_hex - in_axes(fx, fy))))
+    mirrored = np.max(np.abs(s_hex - in_axes(sx, sy, -1.0)))
+    s_rms, f_rms = (float(np.sqrt(np.nanmean((p - m) ** 2))) for p, m in ((s_photo, s_hex), (f_photo, f_hex)))
+    results.append((orient < 1e-9 and mirrored > 0.1 and s_rms < 3e-3 and f_rms < 3e-3,
+                    "the surface and the floor map of a logistic hexagon have its vertices along -theta in the axes, y up, to %.0e (the "
+                    "mirror image differs by %.2f), and the photograph averaged over blocks of %d pixels lies on the model within %.1e and "
+                    "%.1e of the peak" % (orient, mirrored, max(1, int(round(SURFACE_BIN_UM * scale))), s_rms, f_rms)))
+    # the shading, on a flat top on a cone: a level face keeps the color of the color bar, a face that slopes toward the light is lighter
+    # and one that slopes away darker, in the color map and in one color alike, and a face with a corner left out is transparent
+    import matplotlib
+    cmap = matplotlib.colormaps[SURFACE_CMAP]
+    holed = 0.8 * np.clip((20.0 - np.hypot(sx, sy)) / 6.0, 0.0, 1.0)           # a flat top on a cone, on a flat floor
+    holed[12, 40] = np.nan
+    corners = np.stack([holed[1:, 1:], holed[:-1, :-1], holed[1:, :-1], holed[:-1, 1:]])
+    level = (np.ptp(corners, axis=0) < 1e-12) & np.isfinite(corners).all(axis=0)
+    gap = np.isfinite(corners).all(axis=0)
+    slope = gap & ~level
+    light = light_vector()
+    # the slope of the cone faces the light where the face lies, seen from the center, within 25 degrees of the azimuth of the light, and
+    # faces away from it where it lies more than 120 degrees from it
+    phi = np.arctan2(sy[:-1, :-1] + sy[1:, 1:], sx[:-1, :-1] + sx[1:, 1:])
+    side = (np.cos(phi) * light[0] + np.sin(phi) * light[1]) / np.hypot(light[0], light[1])
+    toward, away = slope & (side > np.cos(np.radians(25.0))), slope & (side < np.cos(np.radians(120.0)))
+    checks = []
+    for tint in (None, HEXAGON_COLOR):
+        colors = face_colors(sx, sy, holed, 1.0, cmap, tint)[:-1, :-1]
+        bar = cmap(np.clip(np.nan_to_num(corners.mean(axis=0)), 0.0, 1.0)) if tint is None else \
+            np.broadcast_to(matplotlib.colors.to_rgba(tint), colors.shape)
+        brightness = colors[..., :3].sum(axis=-1) - bar[..., :3].sum(axis=-1)
+        checks.append(level.sum() > 100 and np.allclose(colors[level], bar[level], atol=1e-12) and np.all(brightness[toward] > 0)
+                      and np.all(brightness[away] < 0) and np.all((colors[gap][:, :3] >= 0) & (colors[gap][:, :3] <= 1))
+                      and np.all(colors[~gap][:, 3] == 0.0))
+    results.append((all(checks) and toward.sum() > 50 and away.sum() > 50,
+                    "the shading keeps the color of the color bar on %d level faces, lightens the %d faces of a cone that slope toward the "
+                    "light and darkens the %d that slope away, in the color map and in one color, and leaves transparent the %d faces "
+                    "around a point left out" % (level.sum(), toward.sum(), away.sum(), np.sum(~gap))))
     with tempfile.TemporaryDirectory() as tmp:
         stem = os.path.join(tmp, "synthetic_3d")
         draw_3d(synthetic, stem)
@@ -915,6 +1184,41 @@ def self_test():
                     "at %.3f pixels per um, lies on the steepest radial edge beyond 0.6 of it, at %.1f pixels (%+.2f percent)"
                     % (MODE_FILE, m["crop_origin_px"][0], m["crop_origin_px"][1], m["kagome_radius_px"],
                        m["kagome_radius_px"] / m["px_per_um"], m["px_per_um"], edge, 100 * (edge / m["kagome_radius_px"] - 1))))
+    # the photograph of the test fiber: its stated apices on the walls of the core, and a processing that changes nothing outside the disk
+    # of the fringes but by the illumination factor and the stretch, and inside it only in the bands of the fringes it removes
+    f = cal[FLIR_FILE]
+    raw = np.asarray(Image.open(APPARATUS / "unfiltered" / FLIR_FILE).convert("L"), float)
+    high = ndimage.gaussian_filter(raw, 2.0) - ndimage.gaussian_filter(raw, 30.0)
+    c, r_in = f["core_center_px"], f["core_inscribed_radius_px"]
+    off = []
+    for ax_, ay_ in f["core_apices_px"]:
+        t = np.arctan2(ay_ - c[1], ax_ - c[0])
+        rr = np.arange(0.8 * r_in, 1.2 * r_in, 0.25)
+        prof = ndimage.map_coordinates(high, [c[1] + rr * np.sin(t), c[0] + rr * np.cos(t)], order=1)
+        off.append(rr[np.argmax(prof)] / r_in - 1.0)
+    results.append((list(Image.open(APPARATUS / "unfiltered" / FLIR_FILE).size) == f["size_px"] and np.max(np.abs(off)) < 0.03,
+                    "in %s the bright wall of the core crosses the ray through each of the six stated apices within %.1f percent of the "
+                    "stated inscribed radius, %.1f pixels or %.2f um at %.4f pixels per um"
+                    % (FLIR_FILE, 100 * np.max(np.abs(off)), r_in, r_in / f["px_per_um"], f["px_per_um"])))
+    processed, steps, record = test_fiber_processing(raw, f)
+    low, top = steps["levels"]
+    expected = np.clip((raw / steps["illumination"] - low) / (top - low), 0.0, 1.0) * 255.0
+    outside = steps["region"] == 0.0
+    change = steps["defringed"] - raw
+    spectrum = np.abs(np.fft.fft2(np.where(steps["region"] > 0, change, 0.0))) ** 2
+    fy, fx = np.meshgrid(np.fft.fftfreq(raw.shape[0]), np.fft.fftfreq(raw.shape[1]), indexing="ij")
+    bands = np.zeros(raw.shape, bool)
+    width = CAMERAS["flir"]["fringe"]["band_width_cycles_per_px"]
+    for k in record["step_1_fringes"]["removed_wave_vectors_cycles_per_px"] + record["step_1_fringes"]["second_pass_wave_vectors_cycles_per_px"]:
+        s_k = min(width, np.hypot(*k) / 6.0)
+        for sign in (1, -1):
+            bands |= np.hypot(fx - sign * k[0], fy - sign * k[1]) < 3.0 * s_k
+    share = spectrum[bands].sum() / spectrum.sum()
+    results.append((np.abs(processed - expected)[outside].max() < 1e-9 and share > 0.9,
+                    "the processing of %s leaves every pixel outside the disk of the fringes as recorded but for the illumination factor "
+                    "and the stretch, and inside it puts %.0f percent of the power of its change within three band widths of the %d fringes "
+                    "it removes" % (FLIR_FILE, 100 * share, len(record["step_1_fringes"]["removed_wave_vectors_cycles_per_px"])
+                                    + len(record["step_1_fringes"]["second_pass_wave_vectors_cycles_per_px"]))))
     for ok, text in results:
         print(("PASS " if ok else "FAIL ") + text)
     return 0 if all(ok for ok, _ in results) else 1
@@ -922,7 +1226,7 @@ def self_test():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", nargs="?", choices=["face", "prepare", "profile"], help="the figure or the data to write")
+    parser.add_argument("command", nargs="?", choices=["face", "test-fiber", "prepare", "profile"], help="the figure or the data to write")
     parser.add_argument("name", nargs="?", help="the photograph of the guided light, for prepare and profile")
     parser.add_argument("--work", help="for prepare: the folder of the analysis of the photographs")
     parser.add_argument("--data", default=str(DATA), help="the folder of the stored photographs, written by prepare and read by profile "
@@ -934,6 +1238,8 @@ def main(argv=None):
         return self_test()
     if args.command == "face":
         face()
+    elif args.command == "test-fiber":
+        test_fiber()
     elif args.command in ("prepare", "profile"):
         if not args.name:
             parser.error("%s needs the name of a photograph" % args.command)

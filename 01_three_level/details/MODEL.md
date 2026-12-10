@@ -39,7 +39,7 @@ The clock states |g₁⟩ = |F = 1, m_F = −1⟩ and |g₂⟩ = |F = 2, m_F = +
 | cooling transition | D1 line, 794.98 nm, Γ/2π = 5.75 MHz | the Λ system \|1,−1⟩, \|2,+1⟩, \|2′,0⟩ |
 | control and probe | control σ⁻ along +z on \|2,+1⟩ → \|2′,0⟩, probe σ⁺ along −z on \|1,−1⟩ → \|2′,0⟩ | the two fields of the Λ system, whose detunings and powers are the four settings |
 | 795 nm mode | LP01 with the 1/e² intensity radius of the 1064 nm mode, 19 µm, as an assumption | the Rabi frequency per unit power |
-| initial internal state and initial temperature, radial/axial | all atoms in \|1,−1⟩, every other sublevel empty. Default 200/30 µK (⟨n⟩ = 1.615), colder 100/15 µK (⟨n⟩ = 0.617), hotter 400/60 µK (⟨n⟩ = 3.670) | the internal state is that of a complete optical pumping, which the model assumes. The axial temperature sets the thermal distribution over the harmonic levels, and the radial temperature acts from chapter 8 |
+| initial internal state and initial temperature, radial/axial | all atoms in \|1,−1⟩, every other sublevel empty. 100/15 µK (⟨n⟩ = 0.617), 200/30 µK (⟨n⟩ = 1.615) and 400/60 µK (⟨n⟩ = 3.670) | the internal state is that of a complete optical pumping, which the model assumes. The axial temperature sets the thermal distribution over the harmonic levels, and the radial temperature acts from chapter 8 |
 | cooling time | 10 ms | the figure of merit ⟨n⟩ after this time |
 | position of the atoms | on the fiber axis, at the bottom of a lattice site | all atoms share the same dynamics |
 <!-- end parameters -->

@@ -1,5 +1,5 @@
 {
- "photograph": "6.5W__57.png",
+ "photograph": "6.5W__20.png",
  "px_per_um": 12.9313,
  "definitions": {
   "h": "half the distance between the outermost crossings of 1/e^2 of the maximum of a cut, the background subtracted",
@@ -11,102 +11,102 @@
  },
  "cuts": {
   "V1": {
-   "theta_deg": 29.521,
-   "h_um": 21.571,
-   "h_gaussian_um": 19.665,
-   "h_logistic_hexagon_um": 22.843
+   "theta_deg": 28.087,
+   "h_um": 21.561,
+   "h_gaussian_um": 20.501,
+   "h_logistic_hexagon_um": 23.042
   },
   "V2": {
-   "theta_deg": 89.521,
-   "h_um": 20.209,
-   "h_gaussian_um": 21.596,
-   "h_logistic_hexagon_um": 22.842
+   "theta_deg": 88.087,
+   "h_um": 20.333,
+   "h_gaussian_um": 21.743,
+   "h_logistic_hexagon_um": 23.042
   },
   "V3": {
-   "theta_deg": 149.521,
-   "h_um": 20.995,
-   "h_gaussian_um": 23.64,
-   "h_logistic_hexagon_um": 22.843
+   "theta_deg": 148.087,
+   "h_um": 21.546,
+   "h_gaussian_um": 23.202,
+   "h_logistic_hexagon_um": 23.042
   },
   "S1": {
-   "theta_deg": 59.521,
-   "h_um": 20.787,
-   "h_gaussian_um": 19.776,
-   "h_logistic_hexagon_um": 19.851
+   "theta_deg": 58.087,
+   "h_um": 20.586,
+   "h_gaussian_um": 20.51,
+   "h_logistic_hexagon_um": 20.023
   },
   "S2": {
-   "theta_deg": 119.521,
-   "h_um": 19.842,
-   "h_gaussian_um": 23.834,
-   "h_logistic_hexagon_um": 19.851
+   "theta_deg": 118.087,
+   "h_um": 20.128,
+   "h_gaussian_um": 23.215,
+   "h_logistic_hexagon_um": 20.023
   },
   "S3": {
-   "theta_deg": 179.521,
-   "h_um": 19.807,
-   "h_gaussian_um": 21.31,
-   "h_logistic_hexagon_um": 19.851
+   "theta_deg": 178.087,
+   "h_um": 19.7,
+   "h_gaussian_um": 21.722,
+   "h_logistic_hexagon_um": 20.023
   }
  },
  "hexagon_ratio": 1.1547,
- "hV_um": 20.925,
- "hS_um": 20.145,
- "hV_over_hS": 1.0387,
- "hV_um_gaussian": 21.634,
- "hS_um_gaussian": 21.64,
- "hV_over_hS_gaussian": 0.9997,
- "hV_um_logistic_hexagon": 22.843,
- "hS_um_logistic_hexagon": 19.851,
- "hV_over_hS_logistic_hexagon": 1.1507,
+ "hV_um": 21.147,
+ "hS_um": 20.138,
+ "hV_over_hS": 1.0501,
+ "hV_um_gaussian": 21.816,
+ "hS_um_gaussian": 21.816,
+ "hV_over_hS_gaussian": 1.0,
+ "hV_um_logistic_hexagon": 23.042,
+ "hS_um_logistic_hexagon": 20.023,
+ "hV_over_hS_logistic_hexagon": 1.1508,
  "gaussian": {
-  "amplitude_over_peak": 0.9075,
-  "w1_um": 24.166,
-  "w2_um": 19.484,
-  "w1_direction_deg": -47.28,
-  "geometric_mean_um": 21.699,
+  "amplitude_over_peak": 1.1435,
+  "w1_um": 23.465,
+  "w2_um": 20.334,
+  "w1_direction_deg": -47.11,
+  "geometric_mean_um": 21.843,
   "center_px": [
-   915.74,
-   364.93
+   845.49,
+   314.07
   ]
  },
  "logistic_hexagon": {
-  "H_counts": 102.084,
-  "H_over_peak": 0.6857,
-  "r0_um": 15.64,
-  "s_um": 2.269,
-  "inscribed_radius_90_um": 10.655,
-  "inscribed_radius_10_um": 20.625,
-  "theta_deg": 29.521,
+  "H_counts": 148.426,
+  "H_over_peak": 0.8893,
+  "r0_um": 15.454,
+  "s_um": 2.46,
+  "inscribed_radius_90_um": 10.049,
+  "inscribed_radius_10_um": 20.86,
+  "theta_deg": 28.087,
   "center_px": [
-   905.91,
-   372.71
+   841.25,
+   311.42
   ],
   "center_from_gaussian_um": [
-   -0.76,
-   0.601
+   -0.328,
+   -0.205
   ],
   "starts": [
    {
     "theta_start_deg": 6.403,
-    "theta_deg": 29.521,
-    "rms_percent_of_peak": 8.0792
+    "theta_deg": 28.087,
+    "rms_percent_of_peak": 7.3202
    },
    {
     "theta_start_deg": 26.403,
-    "theta_deg": 29.521,
-    "rms_percent_of_peak": 8.0792
+    "theta_deg": 28.086,
+    "rms_percent_of_peak": 7.3202
    },
    {
     "theta_start_deg": 46.403,
-    "theta_deg": 29.895,
-    "rms_percent_of_peak": 8.0794
+    "theta_deg": 28.109,
+    "rms_percent_of_peak": 7.3202
    }
   ]
  },
  "center_meaning": "column and row in the photograph",
  "rms_residual_percent_of_peak": {
-  "gaussian": 9.246,
-  "logistic_hexagon": 8.127
+  "gaussian": 9.533,
+  "logistic_hexagon": 7.409
  },
  "left_out_percent": 0.0,
- "peak_counts": 148.87
+ "peak_counts": 166.911
 }

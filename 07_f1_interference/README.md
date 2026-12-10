@@ -6,7 +6,7 @@
 
 <!-- begin result -->
 > [!NOTE]
-> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 1.680 to 5.2 × 10⁻³ in 10 ms, and 99.5 percent of the atoms end in the axial ground level. With the tones and the field of the optimum of chapter 6, this model gives 5.4 × 10⁻³, against 5.0 × 10⁻³ in the model of chapter 6.
+> At the optimum for the initial temperature of 200/30 µK, the mean axial occupation ⟨n⟩ falls from 1.680 to 5.2 × 10⁻³ in 10 ms, and 99.5 percent of the atoms end in the axial ground level. With the tones and the field of the optimum of chapter 6, this model gives 5.4 × 10⁻³, against 5.0 × 10⁻³ in the model of chapter 6.
 <!-- end result -->
 
 <!-- begin bar -->
@@ -23,13 +23,13 @@ Chapters 3 to 6 eliminate the couplings to F′ = 1 adiabatically. This chapter 
 | detuning of the control Δ/2π | 49.0 MHz | 45.4 MHz |
 | two-photon detuning of the tones δ/2π | +11.6 kHz | +24.8 kHz |
 | axial magnetic field B | +52 mG | +59 mG |
-| electro-optic modulator: frequency f_EOM, index β | 7819 MHz, 0.341 | 7810 MHz, 0.333 |
-| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2 | −984 MHz, 492 MHz | −975 MHz, 487 MHz |
+| EOM: frequency f_EOM, index β | 7819 MHz, 0.341 | 7810 MHz, 0.333 |
+| frequency shift f_A of the AOM, its drive frequency \|f_A\|/2 | −984 MHz, 492 MHz | −975 MHz, 487 MHz |
 | back-reflection R | 0.50 | 0.50 |
 | forward power at the atoms | 0.129 µW | 0.125 µW |
 <!-- end summary -->
 
-*Table 7.1. The optima of chapters 6 and 7 for the default initial temperature, <!--v:T_radial-->200<!--/v--> µK radial and <!--v:T_axial-->30<!--/v--> µK axial, with every atom initially in |F = 1, m_F = −1⟩.*
+*Table 7.1. The optima of chapters 6 and 7 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
 
 ![The D1 manifold with the paths through F′ = 1 at the optimum](images/fig1_scheme.png)
 
@@ -43,9 +43,9 @@ Chapters 3 to 6 eliminate the couplings to F′ = 1 adiabatically. This chapter 
 
 *__Fig. 7.3. Cooling at the optimum and its tolerances.__ ⟨n⟩ against time at the optimum and at that of chapter 6, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->2.2<!--/v--> percent.*
 
-![Cooling from the three initial temperatures](images/fig4_dynamics.png)
+![Cooling from each initial temperature](images/fig4_dynamics.png)
 
-*__Fig. 7.4. Cooling from the three initial temperatures.__ ⟨n⟩ against time from each, at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->4.5 × 10⁻³<!--/v--> (colder) and <!--v:n10_hotter-->5.5 × 10⁻³<!--/v--> (hotter).*
+*__Fig. 7.4. Cooling from 100/15, 200/30 and 400/60 µK.__ ⟨n⟩ against time from each initial temperature at its own optimum (a), and the populations P_n of the axial levels from 200/30 µK (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->4.5 × 10⁻³<!--/v--> (100/15 µK) and <!--v:n10_hotter-->5.5 × 10⁻³<!--/v--> (400/60 µK).*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)
@@ -65,5 +65,22 @@ Chapters 3 to 6 eliminate the couplings to F′ = 1 adiabatically. This chapter 
 *__Fig. 7.7. Cooling against the magnetic field.__ ⟨n⟩ after 10 ms against the axial field B (a, b) and a transverse field B_t (c), and averaged over a quasi-static field noise, against its rms (d). ⟨n⟩ rises by 10 percent at −10 mG and +10 mG from the optimum, and by a factor of 1.23 under an isotropic noise of 10 mG rms.*
 <!-- end field -->
 
+<!-- begin processes -->
+![Light shifts and scattering of the clock states](images/fig8_shifts.png)
+
+*__Fig. 7.8. Light shifts and scattering of the clock states by each tone.__ Together the tones shift |1,−1⟩ by −4.0 kHz and |2,+1⟩ by −4.9 kHz.*
+<!-- end processes -->
+
+<!-- begin starts -->
+![The optimum against the initial temperature](images/fig9_starts.png)
+
+*__Fig. 7.9. The optimum against the initial temperature.__ From 100/15 to 400/60 µK, the probe ratio rises from 0.0488 to 0.0805.*
+<!-- end starts -->
+
+<!-- begin start_states -->
+![Four initial internal states](images/fig10_start_states.png)
+
+*__Fig. 7.10. Four initial internal states.__ Mixtures over several ground sublevels raise ⟨n⟩ after 10 ms by 8 to 10 percent.*
+<!-- end start_states -->
 
 [Chapter 8](../08_cloud/README.md) spreads the atoms across the fiber core, where the lattice and the cooling beams are weaker.
