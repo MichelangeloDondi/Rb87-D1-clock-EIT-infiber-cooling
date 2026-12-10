@@ -16,7 +16,7 @@
   "../06_second_dark_state/results/previous.json": "1ad9b3d5c2ee17de35fee0c264b5571f2efcf273b023310e06f2bb59fe466cea",
   "../07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
   "../07_f1_interference/results/previous.json": "aa3ab40971d28d1ded3c6a645c37a8852ee4adbb694376c5d6d26de3a3fe6375",
-  "../08_cloud/results/optimum.json": "bc2d80f3de1c6254dd926d150fef3ba75532faedb5a8d0591ae325bc44ecd700",
+  "../08_cloud/results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9",
   "../08_cloud/results/previous.json": "c9b3dc7c2d97f960e973ef2bf63027ac83291bccad14bb0e9e430a9d4126a010",
   "../09_radial_motion/results/optimum.json": "974301b8af671e9d9520288b7a2309f3e20c5f155bdfeb2de3add828aaec9a53",
   "../09_radial_motion/results/previous.json": "eaac9ff11c38557da15d76645ba9b90519e92ae0449dbe5b5c1214062dca5e4e",
@@ -26,7 +26,7 @@
  "modulator_aom": {},
  "modulator_eom": {
   "../07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
-  "../08_cloud/results/optimum.json": "bc2d80f3de1c6254dd926d150fef3ba75532faedb5a8d0591ae325bc44ecd700"
+  "../08_cloud/results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9"
  },
  "setup": {
   "../07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8"
@@ -39,7 +39,7 @@
   "../05_stark_zeeman/results/optimum.json": "800930b0d5c38e2dbfe56cda71aab3054cafbf919863c8097ca0ebd115075b21",
   "../06_second_dark_state/results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
   "../07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
-  "../08_cloud/results/optimum.json": "bc2d80f3de1c6254dd926d150fef3ba75532faedb5a8d0591ae325bc44ecd700",
+  "../08_cloud/results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9",
   "../09_radial_motion/results/optimum.json": "974301b8af671e9d9520288b7a2309f3e20c5f155bdfeb2de3add828aaec9a53",
   "../10_trajectories/results/optimum.json": "45eba04cd25c79f054f28cbc1a80fb4dc0073db0bcc4522d106ab774a2c4e78c"
  }
