@@ -1135,17 +1135,19 @@ def setup_figure(root):
     # (core.trap.molasses_sigma_mm), and the lattice light as its depth integrated along the line of sight, as the eye sees a glowing
     # beam: above the tip the Gaussian beams of radius w(z), whose integral U0 (w0^2 / w) (pi / 2)^(1/2) exp(-2 x^2 / w^2) falls as 1 / w,
     # and inside the hollow core the guided LP01 mode U0 J0(j01 r / a)^2, integrated across the core. The opacity is proportional to it
-    ax = fig.add_axes([0.06, 0.035, 0.29, 0.63])
+    ax = fig.add_axes([0.06, 0.06, 0.42, 0.63])
+    ax.set_anchor("N")
+    XB = 3.0 * 0.42 / 0.29                     # the half width (mm) that keeps the unit length of the y axis, 0.29 x 17.8 cm per 6 mm
     mm = 1e-3                                                             # um to mm
     h, D = config.LOADING_HEIGHT_MM, config.MOLASSES_DIAMETER_MM
     sigma = trap.molasses_sigma_mm()
     red = matplotlib.colors.to_rgb(style.COLOR["lattice light"])
-    gx = np.linspace(-3.5, 3.5, 501)
+    gx = np.linspace(-4.6, 4.6, 701)
     gX, gZ = np.meshgrid(gx, h + gx)
     blob = np.zeros(gX.shape + (4,))
-    blob[..., :3] = matplotlib.colors.to_rgb(style.COLOR["reduced recoil"])
-    blob[..., 3] = 0.9 * np.exp(-(gX ** 2 + (gZ - h) ** 2) / (2 * sigma ** 2))       # the column density of the cloud
-    ax.imshow(blob, extent=(-3.5, 3.5, h - 3.5, h + 3.5), origin="lower", interpolation="bilinear", zorder=0.5)
+    blob[..., :3] = 0.8 * np.array(matplotlib.colors.to_rgb(style.COLOR["reduced recoil"]))
+    blob[..., 3] = np.exp(-(gX ** 2 + (gZ - h) ** 2) / (2 * sigma ** 2))             # the column density of the cloud
+    ax.imshow(blob, extent=(-4.6, 4.6, h - 4.6, h + 4.6), origin="lower", interpolation="bilinear", zorder=0.5)
     w0 = config.MODE_RADIUS_UM * mm
     a_c, outer = 0.5 * config.FIBER_CORE_DIAMETER_UM * mm, 0.5 * config.FIBER_CLADDING_DIAMETER_UM * mm     # the measured fiber
     a_m = trap.core_radius_um() * mm                                    # the radius of the J0 profile of the mode
@@ -1168,13 +1170,13 @@ def setup_figure(root):
     guided[..., :3] = red
     guided[..., 3] = (column_core / top)[None, :]
     ax.imshow(guided, extent=(-a_c, a_c, -1.0, 0.0), origin="lower", interpolation="bilinear", aspect="auto", zorder=1)
-    ax.add_patch(style.Arrow((0.55, h - 0.5 * D - 0.2), (0.55, 3.0), color=style.INK, lw=0.8))
-    ax.text(-2.9, h - 0.5 * D - 0.55, "molasses,\nabout %g µK" % config.MOLASSES_TEMPERATURE_UK, fontsize=style.TEXT_MIN_PT, va="top")
+    ax.add_patch(style.Arrow((0.55, h - 0.5 * D - 0.2), (0.55, 3.3), color=style.INK, lw=0.8))
+    ax.text(-4.2, h, "molasses,\nabout %g µK" % config.MOLASSES_TEMPERATURE_UK, fontsize=style.TEXT_MIN_PT, va="center")
     ax.text(0.3, h + 0.5 * D + 0.35, "lattice depth\nabout %s µK\nthere" % ("%.0f" % float("%.1g" % ld["depth_uK"])), fontsize=style.TEXT_MIN_PT,
             va="bottom")
-    ax.text(0.7, 3.9, "moving\nlattice", fontsize=style.TEXT_MIN_PT, va="center")
+    ax.text(0.7, 4.2, "moving\nlattice", fontsize=style.TEXT_MIN_PT, va="center")
     ax.text(0.35, -0.5, "fiber, lattice depth\nabout %s µK" % ("%.0f" % float("%.1g" % U0)), fontsize=style.TEXT_MIN_PT, va="center")
-    ax.set(xlim=(-3.0, 3.0), ylim=(-1.0, 10.8), xlabel="distance from the axis (mm)", ylabel="height above the fiber tip (mm)")
+    ax.set(xlim=(-XB, XB), ylim=(-1.0, 10.8), xlabel="distance from the axis (mm)", ylabel="height above the fiber tip (mm)")
     ax.set_aspect("equal")
     style.panel(ax, "b", y=1.01)
     # the zoom on the lattice near the fiber tip, which the scale of the panel cannot resolve: the depth in a plane through the axis at
@@ -1183,7 +1185,7 @@ def setup_figure(root):
     z0, xr = 0.5, 30.0                                                                # mm, and the half width of the zoom in um
     wz = config.MODE_RADIUS_UM * np.sqrt(1 + (z0 / ld["zR_mm"]) ** 2)                 # um
     d_um = config.TRAP_WAVELENGTH_NM / 2 * 1e-3                                       # the period, um
-    zx0, zy0, zw, zh = -2.9, 1.2, 5.8, 0.75                                          # the zoom in the coordinates of the panel
+    zx0, zy0, zw, zh = -4.15, 1.2, 8.3, 1.1                                          # the zoom in the coordinates of the panel
     zr = 2 * xr * zh / zw                                                             # its height in um, at the scale of its width
     zax = ax.inset_axes([zx0, zy0, zw, zh], transform=ax.transData)
     zax.set_gid("decoration")
@@ -1202,9 +1204,9 @@ def setup_figure(root):
     bar = 10.0 * zw / (2 * xr)                                                        # a scale bar of 10 um
     ax.plot([zx0 + 0.05, zx0 + 0.05 + bar], [zy0 + zh + 0.17, zy0 + zh + 0.17], color=style.INK, lw=1.0, solid_capstyle="butt")
     ax.text(zx0 + 0.15 + bar, zy0 + zh + 0.17, "10 µm", fontsize=style.TEXT_MIN_PT, va="center")
-    ax.text(zx0 + 0.05, zy0 + zh + 0.4, "0.5 mm above\nthe tip, to scale", fontsize=style.TEXT_MIN_PT, va="bottom")
+    ax.text(zx0 + 0.05, zy0 + zh + 0.4, "0.5 mm above the tip,\nto scale", fontsize=style.TEXT_MIN_PT, va="bottom")
     ax.text(0.3, zy0 + zh + 0.1, "period %g nm,\n1/e² radius %.0f µm" % (1e3 * d_um, wz), fontsize=style.TEXT_MIN_PT, va="bottom")
-    cax = ax.inset_axes([2.1, 3.1, 0.17, 2.0], transform=ax.transData)                        # the scale of the opacity
+    cax = ax.inset_axes([3.0, 3.3, 0.2, 2.2], transform=ax.transData)                        # the scale of the opacity
     cax.set_label("<colorbar>")
     scale = np.zeros((256, 1, 4))
     scale[..., :3] = red
@@ -1275,13 +1277,13 @@ def setup_figure(root):
     ax2.text(0.5 * (xa0 + xa1), yc - 0.5, "AOM at |f$_A$|/2,\ndouble pass", va="top", **text)
     # the order -1 leaves the modulator deflected (the angle exaggerated), and the quarter-wave plate and the mirror stand perpendicular to
     # it, so that the light returns along itself
-    tilt = np.deg2rad(12.0)
+    tilt = np.deg2rad(5.0)
     du, dn = np.array([np.cos(tilt), np.sin(tilt)]), np.array([-np.sin(tilt), np.cos(tilt)])
     o = np.array([xa1, yc])
-    Q, M = o + 0.62 * du, o + 1.18 * du                                        # the centers of the plate and of the mirror
+    Q, M = o + 0.8 * du, o + 1.22 * du                                         # the centers of the plate and of the mirror
     ax2.add_patch(Polygon([Q + a * 0.045 * du + b * 0.45 * dn for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True,
                           fc="#DDEEF8", ec=style.FRAME, lw=0.6, zorder=3))      # the quarter-wave plate
-    ax2.text(*(Q + 0.62 * dn), "λ/4", va="bottom", **text)
+    ax2.text(*(Q - 0.6 * dn), "λ/4", va="top", **text)
     m0, m1 = M - 0.5 * dn, M + 0.5 * dn
     ax2.plot([m0[0], m1[0]], [m0[1], m1[1]], color=style.INK, lw=2.0, solid_capstyle="butt", zorder=4)   # the mirror
     for f in np.linspace(-0.45, 0.45, 7):
@@ -1289,6 +1291,10 @@ def setup_figure(root):
         p1 = p0 + 0.1 * du + 0.08 * dn
         ax2.plot([p0[0], p1[0]], [p0[1], p1[1]], color=style.INK, lw=0.5)
     ax2.text(*(M + 0.62 * dn), "mirror", va="bottom", **text)
+    v = o - 0.17 * dn                                                          # the deflection theta, from the lowest line of the
+    ax2.plot([v[0], v[0] + 0.62], [v[1], v[1]], color=style.INK, lw=0.5, ls=(0, (1.0, 1.5)))    # bundle and the direction before it
+    ax2.add_patch(matplotlib.patches.Arc(v, 1.0, 1.0, theta1=0.0, theta2=np.rad2deg(tilt), color=style.INK, lw=0.6))
+    ax2.text(v[0] + 0.56, v[1] - 0.05, "θ", va="top", **text)
     fw, bw = (yc + 0.08, yc + 0.17), (yc - 0.08, yc - 0.17)                                     # the heights of the 795 nm beams
     for y, tone in zip(fw, ("control", "F = 1 repumper")):
         ax2.plot([3.91, xa0], [y, y], color=style.COLOR[tone], lw=1.1, solid_capstyle="butt", zorder=3)
@@ -1322,14 +1328,18 @@ def setup_figure(root):
     source = os.path.join(root, "07_f1_interference", "results", "optimum.json")
     s = O.load(os.path.dirname(source), "optimum.json")["settings"]
     feom, fa, Rb = s["eom_MHz"] / 1e3, s["aom_MHz"] / 1e3, s["R"]
-    ax4 = fig.add_axes([0.46, 0.52, 0.36, 0.14])
+    ax4 = fig.add_axes([0.62, 0.56, 0.36, 0.12])
+    hw = 0.5 * 20e-3                                     # the half width (GHz) of the resolution, a scanning Fabry-Perot interferometer
+    u = np.linspace(-np.arctan(40.0 / hw), np.arctan(40.0 / hw), 4001)       # samples dense near each line, x = x0 + hw tan(u)
     tones = {(0, 1): "control", (1, 1): "F = 1 repumper", (0, -1): "F = 2 repumper", (1, -1): "probe"}
     for direction, shift, power, ls in ((1, 0.0, 1.0, "-"), (-1, fa, Rb, style.DASHED)):
         for order, p in s["sidebands"].items():
             n = int(order)
             x, y = n * feom + shift, power * p
             tone = tones.get((n, direction))
-            ax4.plot([x, x], [1e-5, y], color=style.COLOR[tone] if tone else style.LIGHT, lw=1.2, ls=ls, solid_capstyle="butt")
+            color = style.COLOR[tone] if tone else style.LIGHT
+            ax4.plot(x + hw * np.tan(u), np.maximum(y * np.cos(u) ** 2, 1e-7), color=color, lw=0.9, ls=ls)    # y / (1 + (dx / hw)^2)
+            ax4.fill_between(x + hw * np.tan(u), 1e-7, np.maximum(y * np.cos(u) ** 2, 1e-7), color=color, alpha=0.15, lw=0)
             if tone:
                 right = tone in ("control", "F = 1 repumper")
                 ax4.text(x + (0.35 if right else -0.35), y, tone, color=style.COLOR[tone], fontsize=style.TEXT_MIN_PT,
@@ -1339,8 +1349,8 @@ def setup_figure(root):
     ax4.yaxis.set_major_locator(LogLocator(base=10, numticks=6))
     ax4.yaxis.set_minor_formatter(NullFormatter())
     style.panel(ax4, "c", y=1.04)
-    fig.text(0.845, 0.59, "the spectra of the two\nbeams at the optimum\nof chapter 7, with the\norders of the modulator\nthat the model omits\nin gray",
-             fontsize=style.TEXT_MIN_PT, va="center", linespacing=1.3)
+    fig.text(0.56, 0.5, "the spectra of the two beams at the optimum of chapter 7,\nas an interferometer of 20 MHz resolution records them,\n"
+             "with the orders of the modulator that the model omits in gray", fontsize=style.TEXT_MIN_PT, va="top", linespacing=1.3)
     # (c) the end face of the fiber under my microscope (images/apparatus/calibration.json gives its scale, from the 158 um radius of the
     # cladding, and the center of the core), with its dimensions and that of the mode of the model beside it
     from PIL import Image
@@ -1351,8 +1361,8 @@ def setup_figure(root):
     image = np.asarray(Image.open(os.path.join(apparatus, "fiber_facet_wide.jpg")).convert("RGB"))
     pix = c["cladding_radius_px"] / cal["cladding_radius_um"]                                       # pixels per micrometer
     cx, cy = c["core_center_px"]
-    ax3 = fig.add_axes([0.41, 0.02, 0.4, 0.39])
-    ax3.set_anchor("W")
+    ax3 = fig.add_axes([0.56, 0.085, 0.42, 0.34])
+    ax3.set_anchor("C")
     ax3.set_gid("decoration")
     ax3.axis("off")
     ax3.imshow(image, extent=(-cx / pix, (image.shape[1] - cx) / pix, -(image.shape[0] - cy) / pix, cy / pix), origin="upper")
@@ -1362,10 +1372,10 @@ def setup_figure(root):
     ax3.plot([-r + 10, -r + 110], [r - 14, r - 14], color=style.INK, lw=1.8, solid_capstyle="butt")
     ax3.text(-r + 60, r - 22, "100 µm", color=style.INK, fontsize=style.TEXT_MIN_PT, ha="center", va="top")
     style.panel(ax3, "d", x=0.0, y=1.0)
-    fig.text(0.83, 0.21, "end face of the fiber\n\ncladding %g µm\nkagome region %g µm\nhollow core %g µm\n(inscribed circle)\n\n"
-             "mode of the model:\n1/e² diameter %g µm"
+    fig.text(0.56, 0.075, "the end face of the fiber: cladding %g µm,\nkagome region %g µm, hollow core %g µm (inscribed circle),\n"
+             "and the mode of the model, of 1/e² diameter %g µm"
              % (config.FIBER_CLADDING_DIAMETER_UM, config.FIBER_KAGOME_DIAMETER_UM, config.FIBER_CORE_DIAMETER_UM, 2 * config.MODE_RADIUS_UM),
-             fontsize=style.TEXT_MIN_PT, va="center", linespacing=1.4)
+             fontsize=style.TEXT_MIN_PT, va="top", linespacing=1.3)
     save(fig, os.path.join(root, "images"), "setup", [source])
 
 def modulators_figures(root):
