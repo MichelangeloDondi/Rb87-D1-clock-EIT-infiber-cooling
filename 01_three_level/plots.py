@@ -83,7 +83,7 @@ def page_content():
                   hot_trunc="%.0f" % (100 * (1 - hot["N=%d" % (N - 4)]["n_10ms"] / hot["N=%d" % N]["n_10ms"])),
                   r_tol="%.1f" % r_tol, sigma_r="%.1f" % sigma, N_kept="%d" % N, recoil="%.2f" % trap.recoil_kHz(config.TRAP_WAVELENGTH_NM))
     vblocks, vvalues = pages.validation_content(o, v, split=True)
-    rows = ["| Ω_p/Ω_c | stationary ⟨n⟩ / (Γ/4Δ)² | W / W(Eq. 0.15) | second rate / W | third rate / W |", "|---|---|---|---|---|"]
+    rows = ["| Ω_p/Ω_c | stationary ⟨n⟩ / (Γ/4Δ)² | W / W(Eq. 0.22) | second rate / W | third rate / W |", "|---|---|---|---|---|"]
     rows += ["| %.4f | %.4f | %.4f | %.3f | %.3f |" % (p["value"], p["n_ss"] / p["n_ss_closed"], p["W"] / p["W_closed"], p["rates"][1] / p["W"],
                                                      p["rates"][2] / p["W"])
              for p in sorted([p for p in pts if p["eta_scale"] == 0.1 and p["kind"] == "ratio"], key=lambda p: p["value"])]
@@ -91,7 +91,7 @@ def page_content():
     rows = ["| N | slowest rate at η (s⁻¹) | slowest rate at η/10 (s⁻¹) |", "|---|---|---|"]
     rows += ["| %d | %.1f | %.4f |" % (n, w, ww) for n, w, ww in zip(sl["levels"], sl["W"], sl["W_weak"])]
     vblocks["slowest"] = "\n".join(rows)
-    rows = ["| Δ/2π (MHz) | stationary ⟨n⟩ / (Γ/4Δ)² | W / W(Eq. 0.15) |", "|---|---|---|"]
+    rows = ["| Δ/2π (MHz) | stationary ⟨n⟩ / (Γ/4Δ)² | W / W(Eq. 0.22) |", "|---|---|---|"]
     rows += ["| %g | %.4f | %.4f |" % (p["value"], p["n_ss"] / p["n_ss_closed"], p["W"] / p["W_closed"])
              for p in sorted([p for p in pts if p["eta_scale"] == 0.1 and p["kind"] == "detuning"], key=lambda p: p["value"])]
     vblocks["benchmark_detuning"] = "\n".join(rows)

@@ -1,14 +1,58 @@
 {
- "fig1_excitation_spectrum": {
-  "../results/theory.json": "4e6386660a6b68289f432690bf638d5247428ac64cc4fe5f3cf529f8f799f8c5"
+ "fig10_field": {
+  "../../06_second_dark_state/results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
+  "../../07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
  },
- "fig2_dressed_states": {
-  "../results/theory.json": "4e6386660a6b68289f432690bf638d5247428ac64cc4fe5f3cf529f8f799f8c5"
+ "fig11_paths_scheme": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
  },
- "fig3_rates": {
-  "../results/theory.json": "4e6386660a6b68289f432690bf638d5247428ac64cc4fe5f3cf529f8f799f8c5"
+ "fig12_paths": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
  },
- "fig4_dynamics": {
-  "../results/theory.json": "4e6386660a6b68289f432690bf638d5247428ac64cc4fe5f3cf529f8f799f8c5"
+ "fig1_two_level": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
+ },
+ "fig2_interference": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
+ },
+ "fig3_dressed_states": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
+ },
+ "fig4_autler_townes": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
+ },
+ "fig5_fano": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
+ },
+ "fig6_motion": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
+ },
+ "fig7_rates": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
+ },
+ "fig8_dynamics": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
+ },
+ "fig9_zeeman": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
+ },
+ "figV1_two_level": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
+ },
+ "figV2_dressed": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
+ },
+ "figV3_spectrum": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
+ },
+ "figV4_rates": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
+ },
+ "figV5_zeeman": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
+ },
+ "figV6_paths": {
+  "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
  }
 }

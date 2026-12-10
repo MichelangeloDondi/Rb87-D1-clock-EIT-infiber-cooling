@@ -41,7 +41,7 @@ def first_point(start):
 
 def sidebands():
     """the red-sideband frequency (E_n - E_(n-1))/h of each axial level, in the harmonic oscillator and in the lattice site, and the cooling
-    rate per quantum that the narrow resonance gives it, Gamma V^2 |G(Delta + delta + omega_n)|^2 (chapter 0, Eq. 0.15, with the sideband
+    rate per quantum that the narrow resonance gives it, Gamma V^2 |G(Delta + delta + omega_n)|^2 (chapter 0, Eq. 0.22, with the sideband
     of level n in place of omega_z), at the optimum of chapter 1 and at that of this chapter"""
     N = PROBLEM.N
     harmonic = np.diff(MO.HARMONIC.energies(N + 1)) / T.TWO_PI * 1e3

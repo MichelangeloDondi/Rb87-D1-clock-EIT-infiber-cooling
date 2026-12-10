@@ -10,7 +10,7 @@
 
 ## Model
 
-The clock states |g₁⟩ = |F = 1, m_F = −1⟩ and |g₂⟩ = |F = 2, m_F = +1⟩ of 5S₁/₂, together with |e⟩ = |F′ = 2, m_F′ = 0⟩ of 5P₁/₂, form the Λ system of Fig. 1.1. The control drives |g₂⟩ → |e⟩ with σ⁻ polarization and propagates along +z. The probe drives |g₁⟩ → |e⟩ with σ⁺ polarization and propagates along −z. The model is that of [chapter 0](../../00_theory/details/MODEL.md#02-model), Eqs. (0.1) and (0.2), with four specifications for this atom and this lattice ([Appendix](APPENDIX.md)):
+The clock states |g₁⟩ = |F = 1, m_F = −1⟩ and |g₂⟩ = |F = 2, m_F = +1⟩ of 5S₁/₂, together with |e⟩ = |F′ = 2, m_F′ = 0⟩ of 5P₁/₂, form the Λ system of Fig. 1.1. The control drives |g₂⟩ → |e⟩ with σ⁻ polarization and propagates along +z. The probe drives |g₁⟩ → |e⟩ with σ⁺ polarization and propagates along −z. The model is that of [chapter 0](../../00_theory/details/MOTION.md#07-the-trapped-atom-and-its-motional-sidebands), Eqs. (0.17) and (0.18), with four specifications for this atom and this lattice ([Appendix](APPENDIX.md)):
 
 * The levels carry no Zeeman or Stark shifts, which enter in chapter 5. The lattice enters here only through the axial oscillator.
 * The state |e⟩ decays into |g₁⟩ and |g₂⟩ in the ratio b₁ : b₂ = 1 : 3 of the squared dipole matrix elements of the two legs, and the emitted photon follows the σ dipole pattern about the fiber axis, 𝒩(u) = 3(1 + u²)/8 (Appendix A).

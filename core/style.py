@@ -6,9 +6,10 @@ breaks a rule:
   - no two pieces of text overlap, and no legend lies over plotted data;
   - colors come from the Okabe-Ito palette with the meanings of COLOR below, the same in every figure of the repository;
   - the annotations of what a chapter adds, a dashed outline and a block arrow with its name (outline() and block_arrow()), are in
-    ANNOTATION, a red that nothing else takes: the dashes of an outline over a black border, and a block arrow with a black edge, a drop
-    shadow and a band of light; each block arrow is short and very wide, within BLOCK_LENGTH_PT and BLOCK_WIDTH_PT, and carries its name;
-    and no annotation covers a text, a legend or another annotation;
+    ANNOTATION, a red that nothing else takes: the dashes of an outline over a black border, and a block arrow, its body slightly curved and
+    tapering from its head to a round tail, with a black edge, a soft drop shadow and a highlight that follows its curve; each block arrow
+    is short and very wide, within BLOCK_LENGTH_PT and BLOCK_WIDTH_PT, and carries its name; and no annotation covers a text, a legend or
+    another annotation;
   - the files are PDF and a 300 dpi PNG, cut tight with a white margin of 0.25 inch.
 
 The look is set once, in setup(): one sans-serif face in three sizes (TEXT_MIN_PT for the smallest texts of a drawing, TICK_PT for the
@@ -16,6 +17,7 @@ numbers of the axes, LABEL_PT for the labels of the axes and the panels), frames
 data and only on the sides of an axes that carry a scale, and a small set of line weights (FRAME_PT for the frames and the finest lines,
 DATA_PT for the curves). Arrows are drawn by Arrow, whose head is a slender filled triangle, solid whatever the line style of the arrow.
 """
+import functools
 import itertools
 import matplotlib
 matplotlib.use("Agg")
@@ -68,8 +70,8 @@ COLOR = {
 # crimson used for nothing else, apart from the vermilion and the reddish purple of the dark states (CIEDE2000 differences 23 and 29, still
 # 12 and 33 under deuteranopia, G. M. Machado et al., IEEE Trans. Vis. Comput. Graph. 15, 1291 (2009)) and from every tone; and two shapes
 # that nothing else in a figure takes, so that the color is never the only cue: a dashed outline around what is added (outline()), each
-# dash bordered in black, and a short, very wide block arrow with a black edge and a drop shadow that points at it, with its name in bold
-# beside the tail (block_arrow()). The black borders also keep them apart from the vermilion marks of the dark states, which have none.
+# dash bordered in black, and a short, very wide block arrow, slightly curved, with a black edge and a soft drop shadow, that points at it,
+# with its name in bold beside the tail (block_arrow()). The black borders also keep them apart from the vermilion marks of the dark states, which have none.
 ANNOTATION = "#C8102E"
 ANNOTATION_MEANING = "what this chapter adds to the model of the previous chapter"
 SIDEBAND = {0: "carrier", 1: "+1 sideband", -1: "-1 sideband"}
@@ -174,15 +176,26 @@ class Arrow(FancyArrowPatch):
 OUTLINE_PT, OUTLINE_EDGE_PT = 2.2, 1.2              # an outline: the width of its red dashes, and how much wider the black border under them
                                                     # is, points
 OUTLINE_DASH_PT = (5.5, 5.0)                        # the dash and the gap of an outline, points; the round caps lengthen each dash by its width
-BLOCK_PT = dict(length=28.0, width=19.0, body=10.0, head=12.5)   # a block arrow: its length, the widths of its head and of its body, and
-                                                                  # the length of its head, points
+BLOCK_PT = dict(length=28.0, width=19.0, body=10.0, head=12.5)   # a block arrow: its length from its point to the end of its tail, the
+                                                                  # widths of its head and of its body at the head, and the length of its
+                                                                  # head, points
 BLOCK_LENGTH_PT, BLOCK_WIDTH_PT = (22.0, 36.0), (15.0, 24.0)     # the bounds of the length and of the width of a block arrow: short, and
                                                                   # at least seven times as wide as the widest arrow of a level scheme
-BLOCK_EDGE_PT = 0.9                                 # the black edge of a block arrow, points
-SHADOW_PT, SHADOW_COLOR, SHADOW_ALPHA = (1.5, -1.5), "#404040", 0.3   # the drop shadow of a block arrow: its offset to the right and down,
-                                                                      # points, its gray and its opacity
-LIGHT_ALPHA = 0.38                                  # the white band that lights the upper half of a block arrow, a vector polygon clipped
-                                                    # to the arrow: its opacity
+BLOCK_BEND = 0.5                                    # the turn of the body of a block arrow from its tail to its head, radians: a slight curve
+BLOCK_TAPER = 0.5                                   # the width of the body at the tail, as a share of its width at the head
+BLOCK_SWEEP = 0.22                                  # how far the corners of the head sweep back behind its base, as a share of its length
+BLOCK_SAMPLES = (28, 7)                             # the points along each side of the body, and around each half of its round tail
+BLOCK_EDGE_PT = 0.75                                # the black edge of a block arrow, points
+SHADOW_PT, SHADOW_COLOR, SHADOW_ALPHA = (1.2, -1.5), "#303030", 0.36  # the drop shadow of a block arrow: its offset to the right and down,
+                                                                      # points, its gray and its opacity where it is darkest
+SHADOW_BLUR_PT = 1.3                                # the soft edge of the shadow, over which it fades out, points
+SHADOW_RINGS = 8                                    # the shadow is the arrow drawn faintly at its offset and moved by half and by all of
+                                                    # SHADOW_BLUR_PT in SHADOW_RINGS directions: a vector blur in every file
+LIGHT_ALPHA = 0.42                                  # the highlight along the lit side of a block arrow, which follows its curve, a vector
+                                                    # band clipped to the arrow: its opacity where it is brightest
+LIGHT_BANDS = ((0.04, 0.95, 0.20), (0.22, 0.72, 0.275))   # the highlight: two bands across the lit half of the body (from its axis, as
+                                                          # shares of the half width) and their opacities, which add to LIGHT_ALPHA
+SHADE_BAND = (0.30, 1.10, 0.13)                     # the shade along the other half of the body, in black: its band and opacity
 ANNOTATION_PT = 7.5                                 # the size of the bold name of a block arrow
 ANNOTATION_GAP_PT = 0.75                            # the least distance from an annotation to a text or to another annotation, points
 NAME_GAP_PT = 3.0                                   # the distance from the tail of a block arrow to its name, beyond its shadow, points
@@ -230,18 +243,85 @@ def outline(ax, poly, zorder=7.0):
     return p
 
 
-def block_polygon(tip, direction, px, size=None):
-    """the vertices, in display coordinates, of a block arrow with its point at tip, pointing along direction: a triangular head and a
-    rectangular body, of the lengths and widths of size (default BLOCK_PT, points), px pixels per point. The order is fixed: the point, the
-    two corners of the head, the four corners of the body, and the point again"""
+@functools.lru_cache(maxsize=64)
+def _block_shape(length, width, body, head, bend):
+    """the outline of a block arrow in points, with its point at the origin and its head along +x (block_polygon). The head is a triangle
+    whose two corners sweep back BLOCK_SWEEP of its length behind its base; the body leaves the base of the head along the head and turns
+    by BLOCK_BEND toward its tail, to the right of the arrow (bend +1) or to its left (bend -1), on a circular arc, its width tapering from
+    body at the head to BLOCK_TAPER of it at the tail, which is a half circle. The length of the arc is the one that puts the end of the tail
+    at the distance length from the point"""
+    nb, nc = BLOCK_SAMPLES
+    r_tail = 0.5 * body * BLOCK_TAPER
+
+    def side(S):
+        """the axis of the body at nb points from the base of the head (sigma = 0) back to its tail (sigma = S), its unit tangent toward
+        the head, and its half width"""
+        sig = np.linspace(0.0, S, nb)
+        k = bend * BLOCK_BEND / S
+        a = k * sig
+        c = np.column_stack([-head - np.sin(a) / k, -(1.0 - np.cos(a)) / k]) if abs(k) > 1e-12 else \
+            np.column_stack([-head - sig, 0.0 * sig])
+        t = np.column_stack([np.cos(a), np.sin(a)])
+        return c, t, 0.5 * body * (1.0 - (1.0 - BLOCK_TAPER) * sig / S)
+
+    def end(S):
+        c, t, _ = side(S)
+        return c[-1] - r_tail * t[-1]
+    lo, hi = 1e-3, 4.0 * length + head
+    for _ in range(60):                               # the arc length that puts the end of the tail at the distance length
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if np.hypot(*end(mid)) < length else (lo, mid)
+    c, t, w = side(0.5 * (lo + hi))
+    n = np.column_stack([-t[:, 1], t[:, 0]])          # the normal on the left of the arrow
+    phi = np.linspace(0.0, 0.5 * np.pi, nc + 1)[1:, None]
+    cap = lambda s: c[-1] + r_tail * (s * np.cos(phi) * n[-1] - np.sin(phi) * t[-1])   # the half circle of the tail, s = +1 left, -1 right
+    left = np.concatenate([c + w[:, None] * n, cap(1.0)])
+    right = np.concatenate([c - w[:, None] * n, cap(-1.0)])
+    corner = -head - BLOCK_SWEEP * head
+    return np.concatenate([[(0.0, 0.0), (corner, 0.5 * width)], left, right[::-1], [(corner, -0.5 * width), (0.0, 0.0)]])
+
+
+def block_polygon(tip, direction, px, size=None, bend=1):
+    """the vertices, in display coordinates, of a block arrow with its point at tip and its head along direction, of the lengths and widths
+    of size (default BLOCK_PT, points), px pixels per point, its body curving back to the right of the arrow (bend +1) or to its left (-1)
+    (_block_shape). The order is fixed: the point, the corner of the head on the left, the left side of the body from the head to the end of
+    the tail, the right side back to the head, the corner of the head on the right, and the point again; the k-th point of the left side and
+    the k-th from the end of the right side lie across the body from each other"""
     s = dict(BLOCK_PT, **(size or {}))
     d = np.asarray(direction, float)
     d = d / np.hypot(*d)
-    n = np.array([-d[1], d[0]])
-    t = np.asarray(tip, float)
-    b, e = t - s["head"] * px * d, t - s["length"] * px * d
-    hw, bw = 0.5 * s["width"] * px * n, 0.5 * s["body"] * px * n
-    return np.array([t, b + hw, b + bw, e + bw, e - bw, b - bw, b - hw, t])
+    v = _block_shape(float(s["length"]), float(s["width"]), float(s["body"]), float(s["head"]), int(np.sign(bend) or 1))
+    return np.asarray(tip, float) + px * (v[:, :1] * d + v[:, 1:] * np.array([-d[1], d[0]]))
+
+
+def _sides(poly):
+    """the left and the right side of the body of a block arrow of vertices poly, as pairs of points across the body from the head to the
+    end of the tail"""
+    poly = np.asarray(poly, float)
+    k = (len(poly) - 4) // 2
+    return poly[2:2 + k], poly[len(poly) - 3 - np.arange(k)]
+
+
+def block_tail(poly):
+    """the end of the tail of a block arrow of vertices poly"""
+    poly = np.asarray(poly, float)
+    return 0.5 * (poly[len(poly) // 2 - 1] + poly[len(poly) // 2])
+
+
+def block_heading(poly):
+    """the unit direction in which the head of a block arrow of vertices poly points"""
+    poly = np.asarray(poly, float)
+    d = poly[0] - 0.5 * (poly[1] + poly[-2])
+    return d / np.hypot(*d)
+
+
+def _tail_frame(poly):
+    """(the end of the tail, the unit direction of the body at its tail toward the head, the width of the tail in the units of poly)"""
+    left, right = _sides(poly)
+    axis = 0.5 * (left + right)
+    k = len(axis)
+    d = axis[-1 - max(1, k // 4)] - axis[-1]
+    return block_tail(poly), d / np.hypot(*d), float(np.max(np.hypot(*(left - right)[-max(1, k // 3):].T)))
 
 
 def _upper(d):
@@ -250,26 +330,70 @@ def _upper(d):
     return n if (n[1], -n[0]) > (0.0, 0.0) else -n
 
 
-def light_polygon(poly):
-    """the band that lights a block arrow of vertices poly (block_polygon): its upper half, from close to its axis to beyond its edge, from
-    tail to point; clipped to the arrow, it is a vector polygon in every file"""
-    tip, tail = poly[0], 0.5 * (poly[3] + poly[4])
-    d = tip - tail
-    u = _upper(d)
-    body, width = np.hypot(*(poly[3] - poly[4])), np.hypot(*(poly[1] - poly[6]))
-    v0, v1 = 0.12 * 0.5 * body, 0.6 * width
-    return np.array([tail + v0 * u, tip + v0 * u, tip + v1 * u, tail + v1 * u, tail + v0 * u])
+def light_polygons(poly):
+    """the bands that light and shade a block arrow of vertices poly (block_polygon), each a closed polygon, white for LIGHT_BANDS and black
+    for SHADE_BAND: on the lit half of the body (_upper) and on the other half, each from its share of the half width near the axis to its
+    share near the edge, following the curve of the body from its tail, where it fades in, to the head, where it narrows toward the point;
+    clipped to the arrow, they are vector polygons in every file. Returns [(polygon, (r, g, b, opacity))]"""
+    poly = np.asarray(poly, float)
+    left, right = _sides(poly)
+    nb = min(BLOCK_SAMPLES[0], len(left))
+    left, right = left[:nb], right[:nb]                                # the body, without the half circle of the tail
+    axis, half = 0.5 * (left + right), 0.5 * (left - right)              # half: from the axis to the left side
+    lit = 1.0 if np.dot(half[0], _upper(block_heading(poly))) > 0 else -1.0
+    u = np.linspace(0.0, 1.0, nb)[:, None]                               # 0 at the head, 1 at the tail
+    fade = np.clip((1.0 - u) / 0.3, 0.0, 1.0)
+    t = np.linspace(0.0, 0.8, 12)[1:, None]                              # into the head, toward its point
+    head_axis = axis[0] + t * (poly[0] - axis[0])
+    head_half = (1.0 - t) * half[0]
+    out = []
+    for (f0, f1, alpha), side, color in [(b, lit, (1.0, 1.0, 1.0)) for b in LIGHT_BANDS] + [(SHADE_BAND, -lit, (0.0, 0.0, 0.0))]:
+        inner = np.concatenate([axis[::-1] + side * f0 * half[::-1], head_axis + side * f0 * head_half])
+        f = f0 + (f1 - f0) * np.concatenate([fade[::-1], np.ones_like(t)])
+        outer = np.concatenate([axis[::-1], head_axis]) + side * f * np.concatenate([half[::-1], head_half])
+        out.append((np.concatenate([inner, outer[::-1], inner[:1]]), color + (alpha,)))
+    return out
 
 
 def shadow_polygon(poly, px):
-    """the drop shadow of a block arrow of vertices poly: the arrow moved SHADOW_PT, to the right and down"""
+    """the drop shadow of a block arrow of vertices poly: the arrow moved SHADOW_PT, to the right and down; its soft edge reaches
+    SHADOW_BLUR_PT further (shadow_copies)"""
     return np.asarray(poly, float) + np.array(SHADOW_PT) * px
 
 
+def shadow_copies(poly, px):
+    """the faint copies of the drop shadow whose sum is the soft shadow: at the offset of the shadow, and moved by half and by all of
+    SHADOW_BLUR_PT in SHADOW_RINGS directions"""
+    base = shadow_polygon(poly, px)
+    a = 2 * np.pi * (np.arange(SHADOW_RINGS) + 0.5) / SHADOW_RINGS
+    rings = [f * SHADOW_BLUR_PT * px * np.array([np.cos(x), np.sin(x)]) for f in (0.5, 1.0) for x in a]
+    return [base] + [base + o for o in rings]
+
+
+def shadow_each():
+    """the opacity of each copy of the shadow, so that where they all overlap the shadow has SHADOW_ALPHA"""
+    return 1.0 - (1.0 - SHADOW_ALPHA) ** (1.0 / (1 + 2 * SHADOW_RINGS))
+
+
+def reach_inside(poly, px, frame):
+    """whether a block arrow of vertices poly and its soft shadow lie inside the display box frame"""
+    poly = np.asarray(poly, float)
+    off, blur = np.array(SHADOW_PT) * px, SHADOW_BLUR_PT * px
+    lo = np.minimum(poly.min(0), poly.min(0) + off - blur)
+    hi = np.maximum(poly.max(0), poly.max(0) + off + blur)
+    return frame.x0 <= lo[0] and frame.y0 <= lo[1] and hi[0] <= frame.x1 and hi[1] <= frame.y1
+
+
+def bounds_near(a, b, margin):
+    """whether the bounding boxes of the point sets a and b (N x 2) come within margin of each other"""
+    return not (a[:, 0].max() + margin < b[:, 0].min() or b[:, 0].max() + margin < a[:, 0].min() or
+                a[:, 1].max() + margin < b[:, 1].min() or b[:, 1].max() + margin < a[:, 1].min())
+
+
 def name_anchor(tail, direction, px, beside=0, body=None):
-    """where the name of a block arrow stands: NAME_GAP_PT behind the middle of its tail (beside=0), or as far beside the tail, on the left
-    (+1) or on the right (-1) of the arrow, from the edge of its body of width body (points, default that of BLOCK_PT); returns
-    (x, y, ha, va) in display coordinates"""
+    """where the name of a block arrow stands: NAME_GAP_PT behind the end of its tail (beside=0), or as far beside the tail, on the left
+    (+1) or on the right (-1) of the arrow, from the edge of its tail of width body (points, default that of BLOCK_PT); direction is that
+    of the body at its tail, toward the head; returns (x, y, ha, va) in display coordinates"""
     d = np.asarray(direction, float)
     d = d / np.hypot(*d)
     u = -d if beside == 0 else beside * np.array([-d[1], d[0]])
@@ -281,6 +405,13 @@ def name_anchor(tail, direction, px, beside=0, body=None):
     return x, y, ha, va
 
 
+def name_place(poly, px, beside=0):
+    """where the name of the block arrow of vertices poly (display coordinates) stands (name_anchor): behind or beside the end of its tail,
+    along the direction of its body there; returns (x, y, ha, va)"""
+    tail, d, width = _tail_frame(poly)
+    return name_anchor(tail, d, px, beside, body=width / px)
+
+
 def name_text(ax, x, y, text, ha="center", va="center", zorder=9.0):
     """the name of an annotation at the data point (x, y): bold, in the annotation red, with a thin white halo that keeps it legible where it
     crosses a line"""
@@ -288,27 +419,39 @@ def name_text(ax, x, y, text, ha="center", va="center", zorder=9.0):
                    zorder=zorder, gid=GID_NAME, path_effects=[matplotlib.patheffects.withStroke(linewidth=2.2, foreground="white")])
 
 
-def block_arrow(ax, tip, direction, name, beside=0, size=None, zorder=9.0):
-    """the block arrow of an annotation, with its point at tip (display coordinates of the figure of ax as drawn now) along direction, and
-    its name beside its tail (name_anchor): a red arrow with a black edge, a soft drop shadow, and a white band of light over its upper half.
-    All is stored in data coordinates. Returns (arrow, name); refused without a name"""
+def _block_artists(poly, px, to=None, zorder=9.0, edge_pt=None):
+    """the artists of a block arrow of vertices poly (display coordinates, px pixels per point), their vertices mapped by to (unchanged
+    when None): the soft shadow (a collection of its faint copies), the red body, its light and shade (a collection of bands clipped to the
+    body) and its black edge, with round joins"""
+    from matplotlib.collections import PolyCollection
     from matplotlib.patches import Polygon
+    to = to or (lambda v: v)
+    shadow = PolyCollection([to(q) for q in shadow_copies(poly, px)], facecolors=SHADOW_COLOR, edgecolors="none", linewidths=0.0,
+                            alpha=shadow_each(), zorder=zorder - 0.03, gid=GID_PART)
+    body = Polygon(to(poly), closed=True, facecolor=ANNOTATION, edgecolor="none", lw=0.0, zorder=zorder, gid=GID_ARROW)
+    bands = light_polygons(poly)
+    light = PolyCollection([to(q) for q, _ in bands], facecolors=[c for _, c in bands], edgecolors="none", linewidths=0.0,
+                           zorder=zorder + 0.01, gid=GID_PART)
+    edge = Polygon(to(poly), closed=True, fill=False, edgecolor=INK, lw=BLOCK_EDGE_PT if edge_pt is None else edge_pt, joinstyle="round",
+                   zorder=zorder + 0.02, gid=GID_PART)
+    return shadow, body, light, edge
+
+
+def block_arrow(ax, tip, direction, name, beside=0, size=None, zorder=9.0, bend=1):
+    """the block arrow of an annotation, with its point at tip (display coordinates of the figure of ax as drawn now) and its head along
+    direction, its body curving back to the right (bend +1) or to the left (-1) (block_polygon), and its name beside its tail (name_place):
+    a red arrow with a black edge, a soft drop shadow, and a highlight along its lit side. All is stored in data coordinates. Returns (arrow,
+    name); refused without a name"""
     if not name or not name.strip():
         raise FigureError("a block arrow without its name")
     px = ax.figure.dpi / 72
-    poly = block_polygon(tip, direction, px, size)
+    poly = block_polygon(tip, direction, px, size, bend)
     inv = ax.transData.inverted()
-    shadow = Polygon(inv.transform(shadow_polygon(poly, px)), closed=True, facecolor=SHADOW_COLOR, edgecolor="none", lw=0.0,
-                     alpha=SHADOW_ALPHA, zorder=zorder - 0.03, gid=GID_PART)
-    p = Polygon(inv.transform(poly), closed=True, facecolor=ANNOTATION, edgecolor="none", lw=0.0, zorder=zorder, gid=GID_ARROW)
-    light = Polygon(inv.transform(light_polygon(poly)), closed=True, facecolor="white", edgecolor="none", lw=0.0, alpha=LIGHT_ALPHA,
-                    zorder=zorder + 0.01, gid=GID_PART)
-    edge = Polygon(inv.transform(poly), closed=True, fill=False, edgecolor=INK, lw=BLOCK_EDGE_PT, joinstyle="miter", zorder=zorder + 0.02,
-                   gid=GID_PART)
+    shadow, p, light, edge = _block_artists(poly, px, inv.transform, zorder)
     for a in (shadow, p, light, edge):
-        ax.add_patch(a)
+        ax.add_artist(a) if a is shadow or a is light else ax.add_patch(a)
     light.set_clip_path(p)
-    x, y, ha, va = name_anchor(0.5 * (poly[3] + poly[4]), direction, px, beside, dict(BLOCK_PT, **(size or {}))["body"])
+    x, y, ha, va = name_place(poly, px, beside)
     t = name_text(ax, *inv.transform((x, y)), name, ha=ha, va=va, zorder=zorder)
     p.annotation_name, p.annotation_parts, t.annotation_arrow = t, [shadow, light, edge], p
     return p, t
@@ -320,8 +463,8 @@ def move_block(p, poly):
     shadow, light, edge = p.annotation_parts
     px = p.figure.dpi / 72
     p.set_xy(inv.transform(poly))
-    shadow.set_xy(inv.transform(shadow_polygon(poly, px)))
-    light.set_xy(inv.transform(light_polygon(poly)))
+    shadow.set_verts([inv.transform(q) for q in shadow_copies(poly, px)])
+    light.set_verts([inv.transform(q) for q, _ in light_polygons(poly)])
     edge.set_xy(inv.transform(poly))
 
 
@@ -332,7 +475,7 @@ class AnnotationKey:
 
 def annotation_key_handler():
     """the legend handler of AnnotationKey, for the handler_map of a legend: the sample fills the width of the handle, in points, and
-    draws the outline and the block arrow of the figure at a smaller scale"""
+    draws the outline and the block arrow of the figure, curved, shaded and lit as in the figure, at a smaller scale"""
     from matplotlib.legend_handler import HandlerBase
     from matplotlib.lines import Line2D
     from matplotlib.patches import Polygon
@@ -340,29 +483,28 @@ def annotation_key_handler():
     class Handler(HandlerBase):
         def create_artists(self, legend, orig_handle, xdescent, ydescent, width, height, fontsize, trans):
             x0, cy = -xdescent, 0.5 * height - ydescent
-            box = (x0 + 0.5 * width, cy - 3.6, x0 + width - 0.8, cy + 3.6)
-            poly = block_polygon((box[0] - 1.8, cy), (1.0, 0.0), 1.0, dict(length=min(10.5, 0.5 * width - 2.0), width=9.0, body=4.8, head=5.6))
+            box = (x0 + 0.58 * width, cy - 3.4, x0 + width - 0.8, cy + 3.4)
+            poly = block_polygon((box[0] - 1.4, cy), (1.0, 0.0), 1.0, dict(length=min(11.0, 0.55 * width - 1.5), width=7.6, body=3.8,
+                                                                            head=4.2), bend=1)
+            shadow, body, light, edge = _block_artists(poly, 0.6, edge_pt=0.5)
             edge_w, red_w = 2.0, 1.3
             dash = lambda lw: (0, (2.6 / lw, 2.4 / lw))
-            key = [Polygon(shadow_polygon(poly, 0.6), closed=True, facecolor=SHADOW_COLOR, edgecolor="none", lw=0.0, alpha=SHADOW_ALPHA),
-                   Polygon(poly, closed=True, facecolor=ANNOTATION, edgecolor="none", lw=0.0),
-                   Polygon(light_polygon(poly), closed=True, facecolor="white", edgecolor="none", lw=0.0, alpha=LIGHT_ALPHA),
-                   Polygon(poly, closed=True, fill=False, edgecolor=INK, lw=0.6, joinstyle="miter"),
+            key = [shadow, body, light, edge,
                    Polygon(stadium(*box), closed=True, fill=False, edgecolor=INK, lw=edge_w, linestyle=dash(edge_w), capstyle="round"),
                    Polygon(stadium(*box), closed=True, fill=False, edgecolor=ANNOTATION, lw=red_w, linestyle=dash(red_w), capstyle="round"),
-                   Line2D([box[0] + 3.6, box[2] - 3.6], [cy, cy], color=INK, lw=1.1, solid_capstyle="butt")]
+                   Line2D([box[0] + 2.2, box[2] - 2.2], [cy, cy], color=INK, lw=1.1, solid_capstyle="butt")]
             for a in key:
                 a.set_transform(trans)
                 a.set_gid(GID_KEY)
-            key[2].set_clip_path(key[1])
+            light.set_clip_path(body)
             return key
     return Handler()
 
 
 def block_size(patch):
-    """the length and the width of the head of a block arrow, points, from its vertices as drawn"""
+    """the length of a block arrow from its point to the end of its tail and the width of its head, points, from its vertices as drawn"""
     v = patch.get_transform().transform(patch.get_xy()) * 72 / patch.figure.dpi
-    return float(np.hypot(*(v[0] - 0.5 * (v[3] + v[4])))), float(np.hypot(*(v[1] - v[6])))
+    return float(np.hypot(*(v[0] - block_tail(v)))), float(np.hypot(*(v[1] - v[-2])))
 
 
 def _display(patch):
@@ -380,11 +522,12 @@ def _segment_distance(points, poly):
 
 def _dense(poly, step):
     """points along the polyline poly, at most step apart"""
-    out = [poly[:1]]
-    for a, b in zip(poly[:-1], poly[1:]):
-        k = max(1, int(np.ceil(np.hypot(*(b - a)) / step)))
-        out.append(a + np.linspace(0.0, 1.0, k + 1)[1:, None] * (b - a))
-    return np.concatenate(out)
+    poly = np.asarray(poly, float)
+    a, d = poly[:-1], np.diff(poly, axis=0)
+    k = np.maximum(1, np.ceil(np.hypot(d[:, 0], d[:, 1]) / step).astype(int))
+    seg = np.repeat(np.arange(len(a)), k)
+    t = (np.arange(k.sum()) - np.repeat(np.cumsum(k) - k, k) + 1.0) / np.repeat(k, k)
+    return np.concatenate([poly[:1], a[seg] + t[:, None] * d[seg]])
 
 
 def annotation_parts(fig):
@@ -398,11 +541,11 @@ def annotation_parts(fig):
 
 def _footprints(p, px):
     """[(display polygon, half width of its line in pixels, filled)]: what an annotation covers on the page. An outline: its path, as
-    wide as its black border; a block arrow: its shape with its edge, and its shadow"""
+    wide as its black border; a block arrow: its shape with its edge, and its shadow with its soft edge"""
     if p.get_gid() == GID_OUTLINE:
         return [(_display(p), 0.5 * outline_width() * px, False)]
     poly = _display(p)
-    return [(poly, 0.5 * BLOCK_EDGE_PT * px, True), (shadow_polygon(poly, px), 0.0, True)]
+    return [(poly, 0.5 * BLOCK_EDGE_PT * px, True), (shadow_polygon(poly, px), SHADOW_BLUR_PT * px, True)]
 
 
 def annotation_problems(fig, renderer, texts, boxes=()):
@@ -426,7 +569,7 @@ def annotation_problems(fig, renderer, texts, boxes=()):
         if len(parts) != 3 or parts[2].get_linewidth() < 0.5 * BLOCK_EDGE_PT or matplotlib.colors.to_hex(parts[2].get_edgecolor()) != INK:
             out.append("a block arrow without its black edge")
         frame = p.axes.get_window_extent(renderer).padded(0.5)
-        if p.get_clip_on() and not all(frame.contains(*v) for v in np.concatenate([_display(p), shadow_polygon(_display(p), px)])):
+        if p.get_clip_on() and not reach_inside(_display(p), px, frame):
             out.append("a block arrow reaches out of its axes, which cut it")
     covered = [(t.get_window_extent(renderer), repr(t.get_text())) for t in texts] + [(b, "a legend") for b in boxes]
     for kind, parts in (("an outline", outlines), ("a block arrow", arrows)):
@@ -498,6 +641,20 @@ def label_lines(label):
     return out
 
 
+def label_box(probe, r, inv, sizes, text, x, y, ha, va):
+    """the display box of the text, in the font of the probe, anchored at the display point (x, y) by ha and va: measured once for each
+    text and anchor and stored in sizes, then moved, since a box moves with its anchor"""
+    key = (text, ha, va)
+    if key not in sizes:
+        probe.set_text(text)
+        probe.set_ha(ha)
+        probe.set_va(va)
+        probe.set_position(tuple(inv.transform((x, y))))
+        sizes[key] = (probe.get_window_extent(r), x, y)
+    box, x0, y0 = sizes[key]
+    return box.translated(x - x0, y - y0)
+
+
 def approaches_around(poly, k=24):
     """the places on a closed polygon (display) at which a block arrow may point, each (point, direction): k points along it, each with
     the direction toward the middle of the polygon and two at 30 degrees from it"""
@@ -515,12 +672,15 @@ def approaches_around(poly, k=24):
     return out
 
 
-def annotate(ax, polys, label, tip_gaps=(2.5, 5.0, 8.0), clear_pt=5.0, drawn=None):
-    """the annotation of a figure other than a level scheme: an outline along each closed polygon of polys (display coordinates of the
-    figure as drawn now), and one block arrow with the label that points at one of them. Of the places at which the arrow, its shadow and
-    its label lie inside the axes and cover no text, no legend and no annotation of the figure, the one taken has the fewest plotted points
-    under it, then the fewest plotted points and texts within clear_pt; refused when there is none. drawn gives the outlines when they are
-    already drawn, as when several annotations share a panel and all outlines come first. Returns (outlines, arrow, name)"""
+def annotate(ax, polys, label, tip_gaps=(2.5, 5.0, 8.0), clear_pt=5.0, drawn=None, free=False):
+    """the annotation of a figure other than a level scheme: an outline along each closed polygon of polys (display coordinates of the figure
+    as drawn now), and one block arrow with the label that points at one of them, its body curving to either side. Of the places at which
+    the arrow, its shadow and its label lie inside the axes and cover no text, no legend and no annotation of the figure, the one taken has
+    the fewest plotted points under it (the points along its arrows, Arrow, and along the edges of its broad lines among them), then the
+    fewest plotted points and texts within clear_pt; refused when there is none. drawn gives the outlines when they are already drawn, as
+    when several annotations share a panel and all outlines come first. With free, only a place with nothing plotted under the arrow, its
+    shadow and its label, and nothing outside the outline between its point and the outline or 4 pt beyond, is taken, so that it points at
+    the outline alone; and none is refused. Returns (outlines, arrow, name)"""
     fig = ax.figure
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
@@ -529,16 +689,22 @@ def annotate(ax, polys, label, tip_gaps=(2.5, 5.0, 8.0), clear_pt=5.0, drawn=Non
     fig.canvas.draw()
     legends = [c for a in fig.axes for c in a.get_children() if isinstance(c, Legend)] + list(fig.legends)
     texts = [t.get_window_extent(r) for t in _texts(fig)] + [g.get_window_extent(r) for g in legends]
-    data = np.concatenate([_data_points(a) for a in fig.axes if a.get_visible()] + [np.zeros((0, 2))])
+    frame = ax.get_window_extent(r).padded(-px)
+    near_frame = lambda b: _overlap(b, frame.padded(40 * px)) > 0           # only what lies near the axes can meet the arrow
+    texts = [b for b in texts if near_frame(b)]
+    data = np.concatenate([_data_points(a) for a in fig.axes if a.get_visible()] + [_arrow_points(a) for a in fig.axes if a.get_visible()]
+                          + [_band_points(a) for a in fig.axes if a.get_visible()] + [np.zeros((0, 2))])
+    reach = frame.padded(40 * px)
+    data = data[(data[:, 0] > reach.x0) & (data[:, 0] < reach.x1) & (data[:, 1] > reach.y0) & (data[:, 1] < reach.y1)]
     shapes = [_display(o) for o in outlines]
     all_outlines, all_arrows, _ = annotation_parts(fig)
     shapes += [_display(o) for o in all_outlines if not any(o is q for q in outlines)]       # every other annotation of the figure
     arrows = [_display(a) for a in all_arrows]
-    frame = ax.get_window_extent(r).padded(-px)
     w, gap, rim, near = 0.5 * outline_width() * px, ANNOTATION_GAP_PT * px, 0.5 * BLOCK_EDGE_PT * px, clear_pt * px
+    blur = SHADOW_BLUR_PT * px
     probe = ax.text(0, 0, "", fontsize=ANNOTATION_PT, fontweight="bold", multialignment="center")
     inv = ax.transData.inverted()
-    best, order = None, 0
+    best, order, sizes = None, 0, {}
 
     def under(path, box, margin):
         """the plotted points under the arrow or its name, or within margin of them"""
@@ -548,47 +714,48 @@ def annotate(ax, polys, label, tip_gaps=(2.5, 5.0, 8.0), clear_pt=5.0, drawn=Non
         b = box.padded(margin)
         hit |= (data[:, 0] > b.x0) & (data[:, 0] < b.x1) & (data[:, 1] > b.y0) & (data[:, 1] < b.y1)
         return float(np.sum(hit))
-    for q in shapes:
-        for (P, d), tip_gap, beside, text in ((a, g_, b, t) for a in approaches_around(q) for g_ in tip_gaps for b in (0, 1, -1)
-                                              for t in label_lines(label)):
+    for q in shapes[:len(outlines)]:                       # the block arrow points at one of its own outlines
+        for (P, d), tip_gap, bend, beside, text in ((a, g_, s_, b, t) for a in approaches_around(q) for g_ in tip_gaps for s_ in (1, -1)
+                                                    for b in (0, 1, -1) for t in label_lines(label)):
             order += 1
             d = np.array(d)
             tip = np.array(P) - (w + tip_gap * px) * d
-            poly = block_polygon(tip, d, px)
+            poly = block_polygon(tip, d, px, bend=bend)
             path, shade = Path(poly), Path(shadow_polygon(poly, px))
-            if not all(frame.contains(*v) for v in np.concatenate([poly, shadow_polygon(poly, px)])):
+            if not reach_inside(poly, px, frame):
                 continue
-            if any(path.intersects_bbox(b.padded(gap + rim), filled=True) or shade.intersects_bbox(b.padded(gap), filled=True) for b in texts):
+            if any(path.intersects_bbox(b.padded(gap + rim), filled=True) or shade.intersects_bbox(b.padded(gap + blur), filled=True)
+                   for b in texts):
                 continue
             edge = _dense(poly, px)
-            if any(_segment_distance(edge, s) < w + rim + gap or Path(s).contains_point(tip) for s in shapes) or \
-                    any(path.intersects_path(Path(a), filled=True) or _segment_distance(edge, a) < 2 * rim + gap for a in arrows):
+            if any(bounds_near(poly, s, w + rim + gap) and (_segment_distance(edge, s) < w + rim + gap or Path(s).contains_point(tip))
+                   for s in shapes) or \
+                    any(bounds_near(poly, a, 2 * rim + gap) and (path.intersects_path(Path(a), filled=True) or
+                                                          _segment_distance(edge, a) < 2 * rim + gap) for a in arrows):
                 continue
-            x, y, ha, va = name_anchor(0.5 * (poly[3] + poly[4]), d, px, beside)
-            probe.set_text(text)
-            probe.set_ha(ha)
-            probe.set_va(va)
-            probe.set_position(tuple(inv.transform((x, y))))
-            box = probe.get_window_extent(r)
+            x, y, ha, va = name_place(poly, px, beside)
+            box = label_box(probe, r, inv, sizes, text, x, y, ha, va)
             if not (frame.x0 <= box.x0 and box.x1 <= frame.x1 and frame.y0 <= box.y0 and box.y1 <= frame.y1) or \
                     any(_overlap(box.padded(1.0), b) > 0 for b in texts) or path.intersects_bbox(box.padded(gap + rim), filled=True) or \
-                    shade.intersects_bbox(box.padded(gap), filled=True) or \
+                    shade.intersects_bbox(box.padded(gap + blur), filled=True) or \
                     any(Path(s).intersects_bbox(box.padded(w + gap), filled=False) or Path(s).contains_point(box.p0) for s in shapes) or \
                     any(Path(a).intersects_bbox(box.padded(gap + rim), filled=True) for a in arrows):
                 continue
             cost = under(path, box, 0.0)
-            if best is not None and cost > best[0][0]:
+            if (best is not None and cost > best[0][0]) or (free and (cost > 0 or len(data) and (np.any(
+                    shade.contains_points(data, radius=2 * blur) | shade.contains_points(data, radius=-2 * blur)) or
+                    np.any((np.hypot(*(data - tip).T) < w + (tip_gap + 4.0) * px) & ~Path(q).contains_points(data))))):
                 continue
             crowd = under(path, box, near) + 3.0 * sum(1 for b in texts if _overlap(box.padded(near), b) > 0 or
                                                          path.intersects_bbox(b.padded(near), filled=True))
             score = (cost, crowd, order)
             if best is None or score < best[0]:
-                best = (score, tip, d, beside, text)
+                best = (score, tip, d, beside, text, bend)
     probe.remove()
     if best is None:
         raise FigureError("no free place for the block arrow of %r" % label)
-    _, tip, d, beside, text = best
-    arrow, name = block_arrow(ax, tip, d, text, beside)
+    _, tip, d, beside, text, bend = best
+    arrow, name = block_arrow(ax, tip, d, text, beside, bend=bend)
     return outlines, arrow, name
 
 
@@ -704,6 +871,39 @@ def _data_points(ax):
             off = c.get_offsets()
             if len(off):
                 pts.append(c.get_offset_transform().transform(off))
+    return np.concatenate(pts) if pts else np.zeros((0, 2))
+
+
+def _arrow_points(ax):
+    """the display coordinates of points along the arrows (Arrow) of ax, a pixel apart, which a block arrow keeps off as it keeps off
+    plotted points (annotate)"""
+    pts = []
+    for p in ax.patches:
+        if isinstance(p, Arrow) and p.get_visible():
+            a, b = p.get_transform().transform(np.array([p._convert_xy_units(q) for q in p._posA_posB], float))
+            k = max(2, int(np.hypot(*(b - a))))
+            pts.append(a + np.linspace(0.0, 1.0, k)[:, None] * (b - a))
+    return np.concatenate(pts) if pts else np.zeros((0, 2))
+
+
+def _band_points(ax):
+    """the display coordinates of points along both edges of the lines of ax at least 2 pt wide, such as the shading of a level, a pixel
+    apart, which a block arrow keeps off as it keeps off plotted points (annotate)"""
+    pts = []
+    px = ax.figure.dpi / 72
+    for line in ax.get_lines():
+        if not line.get_visible() or line.get_linewidth() < 2.0:
+            continue
+        xy = line.get_transform().transform(np.column_stack(line.get_data()).astype(float))
+        for a, b in zip(xy[:-1], xy[1:]):
+            d = b - a
+            n = np.hypot(*d)
+            if not np.isfinite(n) or n == 0:
+                continue
+            k = max(2, int(n))
+            v = np.array([-d[1], d[0]]) / n * 0.5 * line.get_linewidth() * px
+            run = a + np.linspace(0.0, 1.0, k)[:, None] * d
+            pts += [run + v, run - v]
     return np.concatenate(pts) if pts else np.zeros((0, 2))
 
 

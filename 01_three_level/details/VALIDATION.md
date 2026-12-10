@@ -12,10 +12,10 @@ Each number of the chapter is compared with an independent route or with a refin
 
 ## Closed forms versus master equation
 
-With the Lamb–Dicke parameter reduced tenfold, η/10 = <!--v:eta_weak-->0.0110<!--/v-->, at the cooling condition, Eq. (0.19), δ = 0 and Δ/2π = <!--v:bench_Delta-->200<!--/v--> MHz, the master equation and the closed forms of chapter 0, Eq. (0.15), give:
+With the Lamb–Dicke parameter reduced tenfold, η/10 = <!--v:eta_weak-->0.0110<!--/v-->, at the cooling condition, Eq. (0.26), δ = 0 and Δ/2π = <!--v:bench_Delta-->200<!--/v--> MHz, the master equation and the closed forms of chapter 0, Eq. (0.22), give:
 
 <!-- begin benchmark_ratio -->
-| Ω_p/Ω_c | stationary ⟨n⟩ / (Γ/4Δ)² | W / W(Eq. 0.15) | second rate / W | third rate / W |
+| Ω_p/Ω_c | stationary ⟨n⟩ / (Γ/4Δ)² | W / W(Eq. 0.22) | second rate / W | third rate / W |
 |---|---|---|---|---|
 | 0.0030 | 1.0019 | 0.9988 | 1.998 | 2.993 |
 | 0.0053 | 1.0025 | 0.9987 | 1.997 | 2.992 |
@@ -30,10 +30,10 @@ With the Lamb–Dicke parameter reduced tenfold, η/10 = <!--v:eta_weak-->0.0110
 
 *Table V1.1. The stationary ⟨n⟩ and the three slowest decay rates of the populations against the probe ratio.*
 
-The three slowest decay rates of the master equation equal those of the rate equation, W, 2W and 3W, within <!--v:ladder-->1.2<!--/v--> percent for Ω_p/Ω_c ≤ 0.03, and W agrees with Eq. (0.15) within <!--v:bench_W-->0.6<!--/v--> percent. At r = <!--v:weak_ratio-->0.003<!--/v--> the detuning is varied:
+The three slowest decay rates of the master equation equal those of the rate equation, W, 2W and 3W, within <!--v:ladder-->1.2<!--/v--> percent for Ω_p/Ω_c ≤ 0.03, and W agrees with Eq. (0.22) within <!--v:bench_W-->0.6<!--/v--> percent. At r = <!--v:weak_ratio-->0.003<!--/v--> the detuning is varied:
 
 <!-- begin benchmark_detuning -->
-| Δ/2π (MHz) | stationary ⟨n⟩ / (Γ/4Δ)² | W / W(Eq. 0.15) |
+| Δ/2π (MHz) | stationary ⟨n⟩ / (Γ/4Δ)² | W / W(Eq. 0.22) |
 |---|---|---|
 | 25 | 1.0016 | 0.9988 |
 | 50 | 1.0016 | 0.9988 |
@@ -50,7 +50,7 @@ Over Tables V1.1 (Ω_p/Ω_c ≤ 0.017) and V1.2, the stationary ⟨n⟩ agrees w
 
 ## Slowest relaxation rate
 
-At the lattice Lamb–Dicke parameter the relaxation of ⟨n⟩ is not a single exponential, and its slowest rate depends on the number of axial levels retained, whereas at η/10 it does not. The table gives the slowest decay rate of the populations at Δ/2π = <!--v:slow_Delta-->200<!--/v--> MHz, the cooling condition, δ = 0 and r = <!--v:slow_ratio-->0.0169<!--/v-->, where Eq. (0.15) gives <!--v:slow_closed-->3618<!--/v--> s⁻¹ at η and a hundredth of it at η/10.
+At the lattice Lamb–Dicke parameter the relaxation of ⟨n⟩ is not a single exponential, and its slowest rate depends on the number of axial levels retained, whereas at η/10 it does not. The table gives the slowest decay rate of the populations at Δ/2π = <!--v:slow_Delta-->200<!--/v--> MHz, the cooling condition, δ = 0 and r = <!--v:slow_ratio-->0.0169<!--/v-->, where Eq. (0.22) gives <!--v:slow_closed-->3618<!--/v--> s⁻¹ at η and a hundredth of it at η/10.
 
 <!-- begin slowest -->
 | N | slowest rate at η (s⁻¹) | slowest rate at η/10 (s⁻¹) |

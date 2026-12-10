@@ -527,8 +527,9 @@ PARTS = (
     ("Part I. EIT cooling of one atom on the fiber axis",
      "From the closed forms of a three-level atom to the sixteen D1 sublevels, driven by the tones of one laser, in the field and the "
      "lattice light.",
-     (("00_theory", "The closed forms of EIT cooling in a Λ system: the dark and dressed states, the Fano profile of the excitation "
-                    "spectrum, the cooling and heating rates and the cooling limit, each checked against an exact diagonalization."),
+     (("00_theory", "EIT sideband cooling derived step by step: the two-level atom, the dark and dressed states and the Fano profile, "
+                    "the motional sidebands and the cooling limit, the D1 sublevels of ⁸⁷Rb, the two optima of the magnetic field and the "
+                    "paths through both excited hyperfine levels, each closed form checked against an exact computation."),
       ("01_three_level", "A master equation for the three-level atom and its harmonic axial motion tests the closed forms and finds the "
                          "detuning, the Rabi frequencies and the two-photon detuning that minimize ⟨n⟩ after 10 ms."),
       ("02_lattice_motion", "The bound states of the lattice site replace the harmonic oscillator. The red-sideband frequency falls by about "
@@ -1484,13 +1485,13 @@ def sites_block(sites, opt, chapter, number, image, previous_n=None, split=False
     beyond = {start: d["beyond"] for start, d in sites["distributions"].items()}
     caption = ("*__Fig. %d.%d. Cooling across the fiber core.__ (a) ⟨n⟩ after 10 ms from the default initial temperature for an atom frozen at the distance r from the axis, at "
                "the default optimum%s. (b) The offset ε(r) = δ₊ − ω_z − δ_eff of the narrow resonance from the local red sideband, from "
-               "Eq. (0.7) at the local detuning, Rabi frequency, axial frequency and two-photon detuning between the light-shifted clock "
+               "Eq. (0.10) at the local detuning, Rabi frequency, axial frequency and two-photon detuning between the light-shifted clock "
                "states (`local_resonance` in [`core/cloud.py`](../core/cloud.py)). The band is ±γ₊/2 at the default optimum. (c) The "
                "radial distribution of the atoms of the cloud for the three initial temperatures, Eq. (2) of [`core/cloud.py`](../core/cloud.py). The dotted "
                "lines mark the cut of the cloud, where the local depth falls to a tenth of its value on the axis.*"
                % (chapter, number, "" if prev is None else " and at the optimum of chapter %d" % (chapter - 1)))
     text = ("The laser frequencies and powers are set on the axis. Off the axis the light shift of the narrow resonance, δ₊ ≃ Ω²p(r)/4Δ(r) "
-            "by Eq. (0.7), falls faster than the local red sideband at ω_z √p(r): the intensity p(r) enters it linearly, and the "
+            "by Eq. (0.10), falls faster than the local red sideband at ω_z √p(r): the intensity p(r) enters it linearly, and the "
             "control detuning Δ(r) grows as the Stark shift of the lattice light on the D1 line falls, from %.1f MHz on the axis to %.1f MHz "
             "at the cut. The narrow resonance therefore moves down across the red sideband as r grows (b). "
             % (rows[0]["Delta_MHz"], rows[-1]["Delta_MHz"]))
