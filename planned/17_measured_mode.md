@@ -1,4 +1,4 @@
-# 16. The measured guided mode
+# 17. The measured guided mode
 
 [← All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

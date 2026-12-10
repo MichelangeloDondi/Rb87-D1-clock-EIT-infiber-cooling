@@ -1,4 +1,4 @@
-# 12. Interference of the decay channels
+# 13. Interference of the decay channels
 
 [← All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
@@ -14,4 +14,4 @@ with d_q normalized so that each excited sublevel decays at the rate Γ, and the
 
 **The plan.** The base is [chapter 10](../10_trajectories/README.md), in whose trajectories a decay becomes one jump per polarization and direction of the photon, acting on both excited sublevels of a block at once. The search starts at the optimum of chapter 10, moves only on differences larger than the statistical error, and reports ⟨n⟩ after 10 ms, 1 − P₀, the fraction of atoms lost and the population of each ground sublevel. In the basis |m_J⟩|m_I⟩ every jump must conserve m_I, without the cross terms the code must reproduce chapter 10 trajectory by trajectory, and for an atom at rest the trajectories are compared with the master equation of Eq. (P1).
 
-**What it will tell the experiment.** The branching decides where the atoms leak, which repumping the tones must provide, and how many stay outside the clock pair, which holds 86 percent of them in chapter 10. The test is the population of each ground sublevel after the cooling, resolved by microwave spectroscopy in the field, at two detunings of the control, since the cross terms grow with Δ. It needs no change of the apparatus, and it fixes the leaks that [Optical pumping with the cooling](13_optical_pumping.md) starts from.
+**What it will tell the experiment.** The branching decides where the atoms leak, which repumping the tones must provide, and how many stay outside the clock pair, which holds 86 percent of them in chapter 10. The test is the population of each ground sublevel after the cooling, resolved by microwave spectroscopy in the field, at two detunings of the control, since the cross terms grow with Δ. It needs no change of the apparatus, and it fixes the leaks that [Optical pumping with the cooling](14_optical_pumping.md) starts from.

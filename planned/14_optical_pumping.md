@@ -1,4 +1,4 @@
-# 13. Optical pumping with the cooling
+# 14. Optical pumping with the cooling
 
 [← All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

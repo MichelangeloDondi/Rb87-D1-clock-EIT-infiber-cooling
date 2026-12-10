@@ -471,6 +471,7 @@ def sync_all(directory, content):
     figures.headline_figure(root)
     figures.tracking_figure(root)
     figures.setup_figure(root)
+    figures.modulators_figures(root)
     figures.concept_figure(root)
 
 
@@ -517,6 +518,15 @@ def design_content(root):
     sb = O.load(results, "sidebands.json")           # the sidebands of the electro-optic modulator that the model omits (run.py sidebands)
     values.update(sb_beta="%.3f" % sb["beta"], sb_share="%.1f" % (100 * sb["omitted_power_share"]), sb_change=signed(100 * sb["change"], 2),
                   sb_raman="%.2f" % (100 * sb["raman_ratio"]))
+    import config
+    Tr, Tz = config.STARTS["default"]               # two atoms in one site, at the default initial temperature and in the axial ground state
+    values.update(pair_thermal="%.2f" % trap.pair_collision_time_s(Tr, Tz), pair_ground="%.2f" % trap.pair_collision_time_s(Tr, 0.0),
+                  pair_factor="%.0f" % (trap.pair_collision_time_s(Tr, 0.0) / (1e-3 * config.COOLING_TIME_MS)),
+                  radial_kHz="%.1f" % trap.radial_frequency_kHz())
+    tr = O.load(results, "transfer.json")           # the settings found at 200/30 uK, from the colder and the hotter start
+    values.update(transfer_nc="%.2f" % O.load(results, "optimum_colder.json")["nbar_start"], transfer_c=nval(tr["colder"]),
+                  transfer_nh="%.2f" % O.load(results, "optimum_hotter.json")["nbar_start"], transfer_h=nval(tr["hotter"]),
+                  own_c=nval(O.load(results, "optimum_colder.json")["n_10ms"]), own_h=nval(O.load(results, "optimum_hotter.json")["n_10ms"]))
     g = trap.gravity()
     values.update(gravity_site="%.2f" % g["site_kHz"], gravity_nu="%.0f" % trap.axial_frequency_kHz(), gravity_depth="%.2f" % U,
                   gravity_sag="%.1f" % g["sag_pm"], gravity_coupling="%.0f" % g["coupling_Hz"], gravity_x0="%.1f" % g["x0_nm"],
@@ -543,22 +553,23 @@ PARTS = (
     ("Part III. A thermal cloud in the core",
      "From Part II, the atoms spread across the core, where the lattice is shallower and the cooling light weaker.",
      ("08_cloud", "09_radial_motion", "10_trajectories")),
-    ("Part IV. The model completed",
-     "From chapter 10, the reference design: the physics that every later number depends on.",
-     (("Anti-trapped excited state", "anti_trapped_excited_state"),
+    ("Part IV. Two tones on the AOM, and the model completed",
+     "From chapter 10, the reference design: first two or three radio-frequency tones on the acousto-optic modulator, which may recover "
+     "part of what the cloud loses against one atom on the axis, then the physics that every later number depends on.",
+     (("Two tones on the AOM", "two_aom_tones"),
+      ("Anti-trapped excited state", "anti_trapped_excited_state"),
       ("Interference of the decay channels", "decay_interference"),
       ("Optical pumping with the cooling", "optical_pumping"),
       ("The other sidebands of the EOM", "modulator_sidebands"),
       ("Photon scattering from the lattice", "lattice_scattering"))),
     ("Part V. Engineering the light and the trap",
      "In the cloud ⟨n⟩ after 10 ms is {cloud_factor} times that of one atom on the axis, because the light varies across the core. "
-     "Each variant changes one element of the apparatus against a stated base in Part IV: first the profile, the tones and the "
-     "polarization of the cooling light, then the trap.",
+     "Each variant changes one element of the apparatus against a stated base in Part IV: first the profile and the polarization of the "
+     "cooling light, then the trap.",
      (("The measured guided mode", "measured_mode"),
       ("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
-      ("Two tones on the AOM", "two_aom_tones"),
       ("Elliptical polarization", "elliptical_polarization"),
       ("Probe and control separated by a fiber Bragg grating", "bragg_grating"),
       ("Fiber with a 10 µm mode", "fiber_10um"),
@@ -775,6 +786,12 @@ def headline_content(root):
                                                "along each axis" if cross_key == "isotropic" else "along the fiber"))
     if os.path.exists(os.path.join(r7, "highfield.json")):
         values["hf_axial10"] = highfield_values(O.load(r7, "highfield.json"))["hf_axial10"]
+    from . import trap
+    values.update(depth_tip="%.0f" % trap.depth_uK(), depth_load="%.0f" % trap.loading()["depth_uK"])     # the lattice of Fig. 1a
+    if os.path.exists(os.path.join(r7, "transfer.json")):          # the settings of 200/30 uK from the colder and the hotter start
+        tr = O.load(r7, "transfer.json")
+        values.update(transfer_nc="%.2f" % O.load(r7, "optimum_colder.json")["nbar_start"], transfer_c=nval(tr["colder"]),
+                      transfer_nh="%.2f" % O.load(r7, "optimum_hotter.json")["nbar_start"], transfer_h=nval(tr["hotter"]))
     values.update(tracking_values(root))
     values.update(concept_chapter=str(int(latest[:2])), concept_nstart="%.2f" % c["nbar_start"], concept_n10=sci(c["n_10ms"], 1),
                   concept_clock="%.0f" % (100 * clock_pair(c)),

@@ -1,4 +1,4 @@
-# 17. Flat profile of one cooling beam
+# 18. Flat profile of one cooling beam
 
 [← All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
@@ -12,6 +12,6 @@
 
 For p_c = p the ratio falls monotonically with r. With the forward beam flat, p_c = 1, it falls near the axis only if ω_S exceeds Δ/2, and it rises toward the wall, where p(r) vanishes, so that the narrow resonance ends above the red sideband there, the opposite of chapter 8. Ω_p/Ω_c then falls off the axis as p(r)^{1/2}, and the dark state of [Eq. (0.6)](../00_theory/README.md#04-dark-and-bright-states-and-the-interference-of-two-paths) changes along the orbit of a moving atom. With the backward beam flat the light shift falls as in chapter 8, while Ω_p/Ω_c grows as p(r)^{−1/2}, which raises the cooling rate toward the wall and saturates the narrow resonance sooner, [Eq. (0.29)](../00_theory/README.md#011-cooling-condition-and-cooling-limit). Which effect wins is not computed yet.
 
-**The plan.** The base is the model completed in Part IV, every beam in the LP01 mode. In two cases the forward or the backward beam takes the flat profile photographed at 1064 nm ([The measured guided mode](16_measured_mode.md)). Each case is searched from the optimum of the base and reports ⟨n⟩ after 10 ms, 1 − P₀, the fraction of atoms lost and the offset ε(r) of the narrow resonance against the band ±γ₊(r)/2 of [Fig. 8.6](../08_cloud/README.md#cooling-across-the-core). For an atom on the axis, with the flat beam normalized to the intensity of the base there, the code must reproduce the base, and for atoms at rest the trajectories are compared with the master equation of the frozen cloud.
+**The plan.** The base is the model completed in Part IV, every beam in the LP01 mode. In two cases the forward or the backward beam takes the flat profile photographed at 1064 nm ([The measured guided mode](17_measured_mode.md)). Each case is searched from the optimum of the base and reports ⟨n⟩ after 10 ms, 1 − P₀, the fraction of atoms lost and the offset ε(r) of the narrow resonance against the band ±γ₊(r)/2 of [Fig. 8.6](../08_cloud/README.md#cooling-across-the-core). For an atom on the axis, with the flat beam normalized to the intensity of the base there, the code must reproduce the base, and for atoms at rest the trajectories are compared with the master equation of the frozen cloud.
 
 **What it will tell the experiment.** Which of the two launches is worth shaping, if either. The test is ⟨n⟩ from the sideband asymmetry against the launch of one 795 nm beam, with its profile photographed at the fiber output. The cost is a shaped launch held stable, since a flat top made of several guided modes changes along the fiber.

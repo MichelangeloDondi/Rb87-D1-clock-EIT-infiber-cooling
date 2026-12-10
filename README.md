@@ -6,19 +6,21 @@ Atoms held inside a hollow-core photonic crystal fiber (HCPCF) couple collective
 
 ![The loading of the atoms and the path of the cooling light](images/setup.png)
 
-*__Fig. 1. The loading of the atoms and the path of the cooling light.__ (a) The molasses, about 3 to 4 mm across and at a measured temperature of about 4 µK, above the fiber tip and the lattice beams (shaded cone, 1/e² radius w(z)) along which the moving lattice is to carry the atoms into the core, to scale. (b) The 795 nm light. The forward beam carries the carrier and the upper sideband of a fiber electro-optic modulator. After a double pass through an acousto-optic modulator and a quarter-wave plate, a fraction R of its power returns. (c) The end face of the fiber under my microscope, with its dimensions and the 1/e² diameter of the mode that the model assumes. It agrees well with an image of the cross section that the manufacturer of the fiber sent us.*
+*__Fig. 1. The loading of the atoms and the path of the cooling light.__ (a) The molasses, about 3 to 4 mm across and at a measured temperature of about 4 µK, above the fiber tip, and the lattice beams, along which the moving lattice is to carry the atoms into the core, to scale. The opacity of the beams is proportional to the depth of the lattice, which falls from <!--v:depth_tip-->537<!--/v--> µK at the fiber tip to <!--v:depth_load-->12<!--/v--> µK at the molasses. (b) The optics of the 795 nm light, with the isolator that protects the laser from the light returning through the fiber and the dichroic mirrors that join the 1064 nm lattice beams at both ends of the fiber, and the spectra of its two beams at the optimum of chapter 7. The forward beam carries the carrier and the upper sideband of a fiber electro-optic modulator, the control and the F = 1 repumper. After a double pass through an acousto-optic modulator and a quarter-wave plate, a fraction R of its power returns, shifted by f_A: its carrier is the F = 2 repumper and its upper sideband the probe. The orders of the modulator that the model omits are drawn in gray. (c) The end face of the fiber under my microscope, with its dimensions and the 1/e² diameter of the mode that the model assumes. It agrees well with an image of the cross section that the manufacturer of the fiber sent us.*
 
 To our knowledge, only the group of S.-Y. Lan, in Singapore and now in Taipei, has reported cooling measured inside a hollow-core fiber: Raman sideband cooling of the axial motion of ⁸⁵Rb in an 821 nm lattice, from ⟨n⟩ = 3.3 to 0.25 in 120 cycles of pulses [[Leong 2020](#references)], and gray molasses with delta-kick cooling of the radial motion to 1.1 µK [[Wang 2022](#references)]. This study designs for the fiber a scheme that has not been used there, continuous cooling by electromagnetically induced transparency (EIT), with which the same group formed a quantum gas in a free-space lattice after 10 ms of cooling [[Xin 2025](#references)].
 
-The scheme studied first cools the axial motion of ⁸⁷Rb in a 1064 nm lattice by EIT on the D1 line, in the Λ system of the clock states |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩, with the magnetic field along the fiber (Fig. 1). Each of these elements was chosen among alternatives, which the [Design choices](DESIGN.md) compare in detail:
+The scheme studied first is EIT sideband cooling of ⁸⁷Rb in a 1064 nm lattice, on the D1 line, in the Λ system of the clock states |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩, with the magnetic field along the fiber (Fig. 1). Its probe and control travel along the fiber in opposite directions, so that the momentum they exchange with an atom lies along the axis, and the scheme cools the axial motion only. In our group we also study radial cooling with the LP11 and LP21 modes of the fiber, which in its simplest schemes still does not cool all three directions together, and two ways to improve the axial cooling of a cloud: a lattice in the LP02 mode, whose narrower central lobe holds the atoms where the cooling light varies little ([the planned chapter](planned/25_lattice_lp02.md)), and the flat-topped profiles of the guided light that we observed at 96 to 97 percent transmission (Fig. 6), which make the lattice and the cooling light nearly uniform across the core ([the planned chapters](planned/README.md)). Each element of the first scheme was chosen among alternatives, which the [Design choices](DESIGN.md) compare in detail:
 
-* **Cooling scheme.** EIT cooling is continuous, and its cooling resonance, tens of kilohertz wide, cools every occupied level at once, at a rate that grows with n. Resolved Raman sideband cooling must address one sideband at a time: in its pulsed form a pulse transfers one level fully and the others in part, and its degenerate form matches one trap frequency only. Raman sideband cooling, in turn, detunes its beams by gigahertz from resonance, and it has already cooled atoms in a fiber. EIT cooling is studied first, because the atoms enter the fiber warm and the axial frequency varies across the core. Both forms of Raman sideband cooling will be computed in the same apparatus ([the planned chapter](planned/29_raman_sideband.md)).
+* **Cooling scheme.** EIT cooling is continuous: one setting cools every occupied level at once, at a rate that grows with n. At the optimum of chapter 7, found at 200/30 µK, an atom on the axis that starts from ⟨n⟩ = <!--v:transfer_nc-->0.63<!--/v--> or <!--v:transfer_nh-->3.97<!--/v--> still reaches <!--v:transfer_c-->4.8 × 10⁻³<!--/v--> or <!--v:transfer_h-->6.3 × 10⁻³<!--/v--> after 10 ms. Pulsed Raman sideband cooling must instead adapt its pulses as the cloud cools, and degenerate Raman sideband cooling is resonant only where the Zeeman splitting equals the axial frequency, which falls with n in the anharmonic site. EIT cooling should therefore be the more robust to the axial temperature of the cloud. Across the core, which a radially warmer cloud explores farther, its resonance follows the red sideband only in part, and the comparison with Raman sideband cooling is left to [the planned chapter](planned/29_raman_sideband.md), which computes both its forms in the same apparatus. Two or three radio-frequency tones on the AOM give probes at several two-photon detunings, each resonant at another radius, and would widen the region that cools nearly as the axis does, for EIT and for Raman sideband cooling alike. Their beat modulates the backward beam in time without forming a standing wave, and its other effects are computed in [the next chapter](planned/11_two_aom_tones.md). Raman sideband cooling, in turn, detunes its beams by gigahertz from resonance, and it has already cooled atoms in a fiber.
 * **Transition.** The excited level of D2 has four hyperfine levels, 72 to 267 MHz apart, its transition F = 2 → F′ = 3 scatters from every atom in F = 2, and the lattice light splits its sublevels through a tensor light shift. That of D1 has two, 817 MHz apart, and none of these effects, at the cost of half the line strength of D2 and of a second path through F′ = 1, which leaves no exact dark state ([chapter 7](07_f1_interference/README.md)).
 * **Isotope.** ⁸⁵Rb is the more abundant isotope and the one cooled in a fiber so far. The ground hyperfine splitting of ⁸⁷Rb, 6.8 GHz against 3.0 GHz, keeps every tone more than twice as far from the other hyperfine level, whose couplings already give half of the scattering of the dark state, and its 8 ground sublevels against 12 leave fewer ways to leak. The apparatus therefore traps ⁸⁷Rb.
 * **Lattice wavelength.** A wavelength between 820 and 900 nm would give a deeper site per unit power and a higher axial frequency, so a smaller Lamb–Dicke parameter, at the cost of more scattering and larger differential light shifts. 1064 nm lies far to the red of both D lines, where the lattice light scatters little and shifts the two clock states nearly alike, and it is a wavelength with relatively cheap, narrow-linewidth multi-watt laser sources, which the fiber guides with little loss ([the planned chapter](planned/26_shorter_lattice_wavelength.md)).
 * **Ground states.** A stretched pair, through |F′ = 2, m_F′ = +2⟩, has a single excited state and an exact dark state, but its two-photon resonance moves by 1.40 or 2.10 kHz/mG in a field. That of the clock pair moves by 2.8 Hz/mG near zero field, five hundred times less, and the clock pair is the qubit that a memory in the fiber would use, so that the atoms are cooled in the states in which they will be used.
 * **Magnetic field direction.** With the field along the fiber, the guided light, transverse to the fiber, can be purely σ⁺ or σ⁻ about the field, with no π light to open transitions out of the dark state. A field across the fiber offers a π leg and suits a stretched pair, but every Λ system then moves with the field by 0.70 to 2.10 kHz/mG, several share the excited sublevels, and the transverse coils must be homogeneous over the fiber ([Design choices](DESIGN.md#a-field-across-the-fiber)).
-* **Frequency generation.** The scheme needs four tones: the counter-propagating probe and control, and a repumper for each ground hyperfine level. Here one laser makes them all. The forward beam carries the carrier and the +1 sideband of a fiber electro-optic modulator (EOM), the control and the F = 1 repumper. After a double pass through an acousto-optic modulator (AOM) and a quarter-wave plate, part of it returns along the fiber, shifted by the AOM: its carrier is the F = 2 repumper and its sideband the probe (Fig. 1b). Two frequencies in two directions make exactly these four tones, phase coherent by construction, with no second laser to lock to the first and no fiber Bragg grating to separate the probe from the control and to stabilize. The light returns with the opposite circular polarization and at other frequencies, so that it forms no standing wave with the forward beam: with the same polarization and no shift, each tone would form one of period 398 nm, incommensurate with the 532 nm period of the lattice. The cost is that the two modulators and the back-reflection tie the powers and frequencies of the tones together ([chapter 4](04_eom_aom/README.md), [Design choices](DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift)).
+* **Frequency generation.** The scheme needs the counter-propagating probe and control and repumpers for the sublevels into which the atoms leak. Here one laser makes them all. The forward beam carries the carrier and the +1 sideband of a fiber electro-optic modulator (EOM), the control and the F = 1 repumper. After a double pass through an acousto-optic modulator (AOM) and a quarter-wave plate, part of it returns along the fiber, shifted by the AOM: its carrier is the F = 2 repumper and its sideband the probe (Fig. 1b). Two frequencies in two directions make four tones and no others, phase coherent by construction, with no second laser to lock to the first and no fiber Bragg grating to separate the probe from the control and to stabilize. The light returns with the opposite circular polarization and at other frequencies, so that it forms no standing wave with the forward beam: with the same polarization and no shift, each tone would form one of period 398 nm, incommensurate with the 532 nm period of the lattice. At the optimum the F = 1 repumper lies far from its transitions and repumps nothing, but as the upper sideband of the forward beam it cannot be removed, and it scatters from the dark state more than any other tone (chapter 7). The cost of the scheme is that the two modulators and the back-reflection tie the powers and frequencies of the tones together ([how the modulators work](docs/MODULATORS.md), [chapter 4](04_eom_aom/README.md), [Design choices](DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift)).
+
+The depth of the lattice can also trade atoms for a lower final occupation. Lowered before the cooling, it releases the atoms of highest radial energy, which sample the light far from the axis, where the cooling is weakest, and raised again adiabatically, it confines the atoms that stay. This filters the atoms by energy, as an evaporation would, but without rethermalization: the atoms are treated as independent, since even two atoms in one lattice site would collide elastically on average only once every 0.1 to 0.3 s, more than ten times the 10 ms of the cooling, and the light-assisted collisions that the cooling light could drive between them are not modeled ([Design choices](DESIGN.md#atom-number-and-final-occupation)).
 
 The model is refined one physical effect at a time, from a three-level atom to quantum trajectories of a thermal cloud, and each chapter optimizes the laboratory settings again for the mean axial occupation ⟨n⟩ after 10 ms of cooling. The planned chapters complete the model, engineer the guided light and the trap, and compare the other schemes ([the chapters](#the-refinements-chapter-by-chapter)).
 
@@ -76,29 +78,29 @@ The chapters are grouped in six parts. <!--v:done_count-->Eleven<!--/v--> chapte
 | 9 | [Radial motion](09_radial_motion/README.md) | 2.9 × 10⁻² | 2.1 × 10⁻² | 200/30 µK |
 | 10 | [Quantum trajectories](10_trajectories/README.md) | 1.8 × 10⁻² | 1.5 × 10⁻² | 200/30 µK |
 
-### Part IV. The model completed
+### Part IV. Two tones on the AOM, and the model completed
 
-*From chapter 10, the reference design: the physics that every later number depends on.*
+*From chapter 10, the reference design: first two or three radio-frequency tones on the acousto-optic modulator, which may recover part of what the cloud loses against one atom on the axis, then the physics that every later number depends on.*
 
 | | chapter |
 |--:|:--|
-| 11 | [Anti-trapped excited state](planned/11_anti_trapped_excited_state.md) |
-| 12 | [Interference of the decay channels](planned/12_decay_interference.md) |
-| 13 | [Optical pumping with the cooling](planned/13_optical_pumping.md) |
-| 14 | [The other sidebands of the EOM](planned/14_modulator_sidebands.md) |
-| 15 | [Photon scattering from the lattice](planned/15_lattice_scattering.md) |
+| 11 | [Two tones on the AOM](planned/11_two_aom_tones.md) |
+| 12 | [Anti-trapped excited state](planned/12_anti_trapped_excited_state.md) |
+| 13 | [Interference of the decay channels](planned/13_decay_interference.md) |
+| 14 | [Optical pumping with the cooling](planned/14_optical_pumping.md) |
+| 15 | [The other sidebands of the EOM](planned/15_modulator_sidebands.md) |
+| 16 | [Photon scattering from the lattice](planned/16_lattice_scattering.md) |
 
 ### Part V. Engineering the light and the trap
 
-*In the cloud ⟨n⟩ after 10 ms is 3.5 times that of one atom on the axis, because the light varies across the core. Each variant changes one element of the apparatus against a stated base in Part IV: first the profile, the tones and the polarization of the cooling light, then the trap.*
+*In the cloud ⟨n⟩ after 10 ms is 3.5 times that of one atom on the axis, because the light varies across the core. Each variant changes one element of the apparatus against a stated base in Part IV: first the profile and the polarization of the cooling light, then the trap.*
 
 | | chapter |
 |--:|:--|
-| 16 | [The measured guided mode](planned/16_measured_mode.md) |
-| 17 | [Flat profile of one cooling beam](planned/17_flat_one_beam.md) |
-| 18 | [Flat profiles of both cooling beams](planned/18_flat_both_beams.md) |
-| 19 | [Flat lattice](planned/19_flat_lattice.md) |
-| 20 | [Two tones on the AOM](planned/20_two_aom_tones.md) |
+| 17 | [The measured guided mode](planned/17_measured_mode.md) |
+| 18 | [Flat profile of one cooling beam](planned/18_flat_one_beam.md) |
+| 19 | [Flat profiles of both cooling beams](planned/19_flat_both_beams.md) |
+| 20 | [Flat lattice](planned/20_flat_lattice.md) |
 | 21 | [Elliptical polarization](planned/21_elliptical_polarization.md) |
 | 22 | [Probe and control separated by a fiber Bragg grating](planned/22_bragg_grating.md) |
 | 23 | [Fiber with a 10 µm mode](planned/23_fiber_10um.md) |
@@ -120,8 +122,6 @@ The chapters are grouped in six parts. <!--v:done_count-->Eleven<!--/v--> chapte
 | 32 | [Comparison with free space and with other fiber experiments](planned/32_comparisons.md) |
 <!-- end chapters -->
 
-Radial cooling with the LP11 and LP21 modes of the fiber is studied in our group, and is not part of this study.
-
 ![⟨n⟩ after 10 ms through the chapters](images/headline.png)
 
 *__Fig. 4. What each refinement costs, and what optimizing again recovers.__ ⟨n⟩ after 10 ms from 200/30 µK at the optimum of each chapter (filled circles) and at the optimum of the previous chapter in the model of the chapter (open squares). The arrow and its factor give the gain from optimizing again, and the step from a filled circle to the next open square the cost of the refinement at fixed settings. In chapter 10 the search keeps the settings of chapter 9, so that its two values are independent runs of the quantum trajectories at the same settings, within their statistical errors.*
@@ -136,26 +136,39 @@ The atoms are cooled in a magneto-optical trap and a molasses, then loaded into 
 
 *__Fig. 5. The fiber face.__ (a) 1064 nm light guided in the hollow core of the 50 cm test fiber of Fig. 6, with the kagome region lit around it, the brightest part in the false colors of the camera, under my microscope. (b) The core of the same fiber, which I photographed with a second camera, with the guided 1064 nm light in the core and the kagome cells lit by LED light coupled into the far end of the fiber at about 20°. I removed the camera's interference fringes within the core, the only place where they stand out of the noise, reduced the noise with an edge-preserving filter that keeps the rings drawn by the dust specks, divided out the uneven LED illumination, and show the intensity in false colors through a tone curve that lifts the dark kagome cells ([the processing](docs/APPARATUS.md#the-core-of-the-test-fiber-under-a-second-camera)). (c) The core under my microscope, lit by the same LED light, which shows the negative-curvature contour of the core and the kagome cells. I built the microscope to align the launch of the light into the core. The scales of (b) and (c) come from the circle inscribed in the core, (49 ± 1) µm in diameter.*
 
-The beam of the 1064 nm fiber laser (IPG Photonics) changes its waist and divergence with the pump current, and so with the output power. I used this dependence as a fine-tuning knob of the mode matching into the fiber. In a 50 cm test fiber outside vacuum the transmission reached 96 to 97 percent at 6.5 W, and was slightly lower at 10 W, where the flat top of the guided light is narrower, of inscribed radius <!--v:mode10_r90-->8.7<!--/v--> µm at 90 percent of its height against <!--v:mode_r90-->10.3<!--/v--> µm ([both profiles](docs/APPARATUS.md#the-profile-of-the-guided-light)).
+The beam of the 1064 nm fiber laser (IPG Photonics) changes its waist and divergence with the pump current, and so with the output power. I used this dependence as a fine-tuning knob of the mode matching into the fiber. In a 50 cm test fiber outside vacuum the transmission reached 96 to 97 percent at 6.5 W, and was slightly lower at 10 W, where the flat top of the guided light is narrower, of inscribed radius <!--v:mode10_r90-->8.7<!--/v--> µm at 90 percent of its height against <!--v:mode_r90-->10.3<!--/v--> µm (Figs. 6 to 9, [both profiles](docs/APPARATUS.md#the-profile-of-the-guided-light)).
 
 ![The guided 1064 nm light, against a Gaussian and a rounded hexagonal mode, with the residuals of both fits](images/apparatus/profiles/6.5W__20_3d.png)
 
 *__Fig. 6. The guided 1064 nm light at 96 to 97 percent transmission, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ (a) <!--v:mode_photo-->a photograph at 6.5 W<!--/v--> in the 50 cm test fiber, freed of its interference fringes, in the false colors in which the camera saved it, in units of its peak, centered on the center of the hexagonal fit over the largest square within the frame. (b) Its lines of constant intensity at 0.1, 0.5 and 0.9 of the peak, beside those of the two fits. (c) The photograph as a surface in the colors of (a). (d) The fit by a two-dimensional Gaussian and (e) by a flat-topped regular hexagon with rounded corners whose edge falls as a logistic function, of size r₀ = <!--v:mode_r0-->15.9<!--/v--> µm, edge width s = <!--v:mode_s-->2.5<!--/v--> µm and corner radius ρ = (11.7 ± 3.1) µm at half its height. (f, g) The photograph minus each fit, on one height and color scale. The rounded hexagon leaves an rms residual of <!--v:mode_rms_f-->7.1<!--/v--> percent of the peak, 7.4 percent with sharp corners, and the Gaussian <!--v:mode_rms_g-->9.5<!--/v--> percent ([the fits along six cuts](docs/APPARATUS.md#the-profile-of-the-guided-light)).*
 
+![The profile of the guided light at 6.5 W along six cuts](images/apparatus/profiles/6.5W__20.png)
+
+*__Fig. 7. The guided light at 6.5 W along six cuts.__ (a) The photograph of Fig. 6 with the rounded hexagons of the fit at 90 and 10 percent of its height and the six cuts. (b, c) The residuals of the Gaussian and of the hexagonal fit, in percent of the peak. (d to i) The intensity along each cut with the sections of both fits, and under each the residuals of both.*
+
+![The guided light at 10 W in three dimensions](images/apparatus/profiles/10W__3_3d.png)
+
+*__Fig. 8. The guided light at 10 W, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ As Fig. 6, for <!--v:mode10_photo-->a photograph at 10 W<!--/v--> in the same fiber.*
+
+![The profile of the guided light at 10 W along six cuts](images/apparatus/profiles/10W__3.png)
+
+*__Fig. 9. The guided light at 10 W along six cuts.__ As Fig. 7.*
+
 <img src="images/apparatus/mot_chamber_viewport.jpg" alt="The magneto-optical trap in the vacuum chamber, seen through a viewport" width="340">
 
-*__Fig. 7. The magneto-optical trap, through a viewport of the vacuum chamber.__ The photograph shows the ⁸⁷Rb fluorescence in the chamber and the magneto-optical trap (MOT), light scattered on the viewports, and the back-reflection mirror, which is the large bright spot above the MOT. I operate this MOT, from which the atoms are loaded into the lattice.*
+*__Fig. 10. The magneto-optical trap, through a viewport of the vacuum chamber.__ The photograph shows the ⁸⁷Rb fluorescence in the chamber and the magneto-optical trap (MOT), light scattered on the viewports, and the back-reflection mirror, which is the large bright spot above the MOT. I operate this MOT, from which the atoms are loaded into the lattice.*
 
 The lattice, the loading and the guided mode that the model assumes, the strongest assumption of the study, are described in [The apparatus and the guided mode](docs/APPARATUS.md).
 
 ## The model, its limits and its reproduction
 
 * **The model:** [Approximations and initial temperatures](docs/APPROXIMATIONS.md), and the [Design choices](DESIGN.md) behind the settings.
+* **The modulators:** [How one laser gives four tones](docs/MODULATORS.md), the electro-optic and the acousto-optic modulator explained from the start.
 * **Limitations:** [Known limitations](docs/LIMITATIONS.md), with the effect of each where it has been computed.
 * **Measurements:** [From prediction to measurement](docs/MEASUREMENT.md), the measurement that tests each prediction.
 * **Applications:** [Cold atoms in a hollow-core fiber](docs/APPLICATIONS.md), and what axial ground-state cooling gives them.
 * **Reproduction:** `.venv/bin/python run_checks.py` runs every check, and [Reproduction](docs/REPRODUCTION.md) gives the commands, run times and memory of each chapter.
-* **Index:** [`INDEX.md`](INDEX.md) lists every page, figure and table.
+* **Index:** [`INDEX.md`](INDEX.md) lists the pages, figures, tables and sections of every chapter.
 
 ## About me
 

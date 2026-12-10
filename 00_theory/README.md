@@ -557,7 +557,7 @@ At the optimum at high field of chapter 7, Δ/2π = <!--v:hf_Delta-->42.7<!--/v-
 
 **Why the minimum lies near μ_B B = ħΔ.** The two exits are fastest at different fields. The probe reaches the transition out of |1,+1⟩ at μ_B B = 3ħΔ/4, Eq. (0.39), and that out of |1,0⟩ only at μ_B B = 3ħΔ/2, so that beyond μ_B B ≈ ħΔ the exit from |1,+1⟩ slows again while that from |1,0⟩ still speeds up (Fig. 0.10d). In the full model the two sublevels together hold the fewest atoms after 10 ms, <!--v:leak_min-->0.53<!--/v--> percent, at <!--v:leak_min_B-->31<!--/v--> G, and ⟨n⟩ after 10 ms is lowest at <!--v:n_min_B-->30<!--/v--> G (Fig. 0.10a, b). At <!--v:B_last-->50<!--/v--> G, |1,+1⟩ holds <!--v:p11_50-->2.1<!--/v--> percent of the atoms and ⟨n⟩ is <!--v:n_50-->3.0 × 10⁻²<!--/v-->, <!--v:f_50-->3.7<!--/v--> times its minimum. Eq. (0.40) is the field at which the probe lies Δ/3 from both transitions, the field that balances the two exits.
 
-**Why it is robust, and what it costs.** At high field no narrow resonance has to be placed by the field. The field sets detunings of tens of megahertz from the leak transitions, so that ⟨n⟩ after 10 ms rises by 10 percent only when the field moves by <!--v:hf_axial10-->0.6<!--/v--> G, <!--v:hf_rel10-->2<!--/v--> percent of the field, whereas near zero field about <!--v:field_scale-->19<!--/v--> mG move the narrow resonance of the second system off the red sideband (Sect. 0.24). The price is that the leaked atoms are only brought back, and no longer cooled where they land.
+**Robustness and cost.** At high field no narrow resonance has to be placed by the field. The field sets detunings of tens of megahertz from the leak transitions, so that ⟨n⟩ after 10 ms rises by 10 percent only when the field moves by <!--v:hf_axial10-->0.6<!--/v--> G, <!--v:hf_rel10-->2<!--/v--> percent of the field, whereas near zero field about <!--v:field_scale-->19<!--/v--> mG move the narrow resonance of the second system off the red sideband (Sect. 0.24). The price is that the leaked atoms are only brought back, and no longer cooled where they land.
 
 The sign of the field matters here as well. Reversed, B < 0, Eq. (0.39) moves the tones away from the leak transitions, to Δ + 2Δ/3 and beyond, and at <!--v:hf_rev_B-->−30.0 G<!--/v-->, with the settings referred to the shifted transitions, ⟨n⟩ after 10 ms is <!--v:hf_rev_n-->0.90<!--/v-->.
 
@@ -567,7 +567,7 @@ The sign of the field matters here as well. Reversed, B < 0, Eq. (0.39) moves th
 
 **Discussion.** At high field the field is no longer a fine knob: it moves the tones onto the transitions out of the leak sublevels, so that the cooling light itself repumps, and the second system is given up. The condition μ_B B ≈ ħΔ is that of Eq. (0.38) with ω_z/3 replaced by Δ: in both regimes the field matters when its Zeeman shifts reach one of the two frequency scales of the scheme (Fig. 0.10c). Chapters [6](../06_second_dark_state/README.md#the-optimum-at-high-field) and [7](../07_f1_interference/README.md#the-optimum-at-high-field) analyze this optimum as fully as the one near zero field, with its level scheme, the populations of the leak sublevels against time and its tolerances.
 
-### 0.24 Two configurations, and a choice of engineering
+### 0.24 The two configurations of the field
 
 The two optima ask different things of the field.
 

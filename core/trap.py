@@ -117,6 +117,25 @@ def gravity(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM, g=STANDARD_GRAVITY):
     return dict(site_kHz=F * d / k.H / 1e3, sag_pm=g / wz ** 2 * 1e12, x0_nm=x0 * 1e9, coupling_Hz=F * x0 / k.H, barrier=F * d / (2 * U))
 
 
+SCATTERING_LENGTH_A0 = 100.0        # s-wave scattering length of 87Rb in its ground states, about 100 a0 [van Kempen 2002]
+
+
+def pair_collision_time_s(T_radial_uK, T_axial_uK, power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM, a_a0=SCATTERING_LENGTH_A0):
+    """the mean time between elastic collisions of two atoms that share one site of the lattice, 1 / (sigma v n), with three upper bounds:
+    the cross section sigma = 8 pi a^2 of identical bosons in the s wave, the mean relative speed v = (16 k_B T / pi m)^(1/2) at the radial
+    temperature, the hotter one, and the density n = 1 / (8 pi^(3/2) s_r^2 s_z) of one atom at the place of the other for the Gaussian
+    distributions of the harmonic approximation, with the radial spread s_r of radial_spread and the axial one
+    s_z^2 = (hbar / 2 m omega_z) coth(hbar omega_z / 2 k_B T_axial), which T_axial_uK = 0 takes to the ground state. Two atoms in one site
+    are the only ones that collide, since the axial confinement keeps the atoms of different sites apart"""
+    sr = radial_spread(T_radial_uK, power_W, radius_um) * 1e-6
+    wz = 2 * np.pi * axial_frequency_kHz(power_W, radius_um) * 1e3
+    x = k.HBAR * wz / (2 * k.KB * T_axial_uK * 1e-6) if T_axial_uK > 0 else np.inf
+    sz = np.sqrt(k.HBAR / (2 * k.MASS * wz) / np.tanh(x))
+    sigma = 8 * np.pi * (a_a0 * k.A0) ** 2
+    v = np.sqrt(16 * k.KB * T_radial_uK * 1e-6 / (np.pi * k.MASS))
+    return 8 * np.pi ** 1.5 * sr ** 2 * sz / (sigma * v)
+
+
 def field_amplitude(power_W, radius_um=MODE_RADIUS_UM):
     """the amplitude E0 (V/m) on the axis of a running beam of the given power, I = eps0 c E0^2 / 2"""
     return np.sqrt(2 * peak_intensity(power_W, radius_um) / (k.EPS0 * k.C))
