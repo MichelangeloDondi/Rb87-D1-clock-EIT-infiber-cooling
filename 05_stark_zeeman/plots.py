@@ -31,7 +31,7 @@ IMAGES = os.path.join(HERE, "images")
 ZOOM_MARKS = (("excited", 1, "stark", "Stark shift"), ("excited", 1, "zeeman", "Zeeman splitting"))   # in the panel of F' = 1, which has room
 CLAUSES = ["the Stark shift of F′ = 1 in panel (c)", "the Zeeman splitting of its sublevels"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano", "processes", "starts"), "details/MODEL.md": ("parameters", "processes_text"),
+PAGES = {"README.md": ("far", "far_note", "summary", "fano", "processes", "starts"), "details/MODEL.md": ("parameters", "processes_text"),
          "details/OPTIMUM.md": ("optimum", "starts_text"), "details/FANO.md": ("fano_text",)}
 # the figures that take the place of tables: their numbers and image names
 FIGURES = dict(processes=(6, "fig6_shifts"), starts=(7, "fig7_starts"), truncation="figV1_truncation", routes="figV2_routes")
@@ -68,6 +68,10 @@ def page_content():
                     U_hfs=pages.signed(-1e3 * U * hfs, 2), U_err="%.2f" % (0.01 * ratio * U), circ="%.3f" % structure.circular_field_G(U),
                     circ_pc="%.1f" % (10 * structure.circular_field_G(U)))
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig1_scheme", CLAUSES)
+    if os.path.exists(os.path.join(RESULTS, "far.json")):        # the couplings to the other ground hyperfine level (run.py far)
+        PROBLEM.settings(np.array(O.load(RESULTS, "optimum.json")["refinement"]["x"]))
+        blocks["far"] = pages.far_block(PROBLEM, RESULTS, CHAPTER, FIGURES["processes"][0])
+    blocks["far_note"] = pages.far_note(PROBLEM, RESULTS, CHAPTER)      # the couplings the scheme lists and does not draw
     content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}
     content["details/VALIDATION.md"] = (vblocks, vvalues)
     content["details/APPENDIX.md"] = ({}, appendix)

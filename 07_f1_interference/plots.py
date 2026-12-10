@@ -32,7 +32,7 @@ IMAGES = os.path.join(HERE, "images")
 ANNOTATIONS = (LS.Annotation("through F′\u00a0=\u00a01, now coherent", sublevels=(("excited", 1, (0, 1)),)),)   # no-break spaces
 CLAUSES = ["the paths through |1′,0⟩ and |1′,+1⟩, now coherent"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano", "interference", "field", "processes", "starts", "start_states", "highfield", "far"),
+PAGES = {"README.md": ("far_note", "summary", "fano", "interference", "field", "processes", "starts", "start_states", "highfield", "far"),
          "details/MODEL.md": ("parameters", "processes_text"), "details/OPTIMUM.md": ("optimum", "starts_text", "start_states_text"),
          "details/FANO.md": ("fano_text", "interference_text"), "details/FIELD.md": ("field_text",)}
 # the figures that take the place of tables (core.figures and core.pages): their numbers and image names
@@ -177,6 +177,7 @@ def page_content():
                                             "that begins at the optimum at high field of chapter 6, within ±%g G," % PROBLEM.B_RANGE_G))
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig1_scheme", CLAUSES)
+    blocks["far_note"] = pages.far_note(PROBLEM, RESULTS, CHAPTER)      # the couplings the scheme lists and does not draw
     content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}
     if os.path.exists(os.path.join(RESULTS, "refined_field.json")):         # the field and delta_eff refined (run.py refine)
         vvalues.update(pages.refine_values(RESULTS))

@@ -7,6 +7,8 @@
     python run.py previous      results/previous.json       <n>(t) at the optimum of the previous chapter, in the model of this chapter
     python run.py resume        results/optimum*.json       continues a search that ended at its limit of iterations
     python run.py restart       results/optimum*.json       searches again from a second starting point and keeps the better optimum
+    python run.py far           results/far.json            <n> at the optimum with the laboratory tones held, with and without the
+                                                            couplings of the tones to the other ground hyperfine level
     python run.py               all five, in this order
 
 The model is the D1 manifold of chapter 3 driven by the four tones of one laser, a fiber electro-optic modulator and a double-passed
@@ -59,7 +61,8 @@ STAGES["resume"] = lambda st: MF.run_optimum(PROBLEM, RESULTS, None, st, resume=
 SECOND_START = [1.510, -1.053, 6.566, 4.775, -953.109, float(np.log10(par.R_MAX))]
 STAGES["restart"] = lambda st: MF.run_optimum(PROBLEM, RESULTS, None, st, expand=8.0, restart_from=SECOND_START if st == "default" else
                                               O.load(RESULTS, "optimum.json")["refinement"]["x"])
-ONCE = {"map", "transfer", "previous"}
+STAGES["far"] = lambda st: MF.run_far(PROBLEM, RESULTS)
+ONCE = {"far", "map", "transfer", "previous"}
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ["optimum", "resume", "resume", "restart", "resume", "map", "validation", "transfer", "previous"]:

@@ -31,7 +31,7 @@ IMAGES = os.path.join(HERE, "images")
 ANNOTATIONS = (LS.Annotation("one laser, an EOM and an AOM", tips=(("F = 1 repumper", None, 2),)),)
 CLAUSES = ["the F = 1 repumper, now tied to the probe by the EOM and the AOM of one laser"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano", "processes", "starts"), "details/MODEL.md": ("parameters", "processes_text"),
+PAGES = {"README.md": ("far", "far_note", "summary", "fano", "processes", "starts"), "details/MODEL.md": ("parameters", "processes_text"),
          "details/OPTIMUM.md": ("optimum", "starts_text"), "details/FANO.md": ("fano_text",)}
 # the figures that take the place of tables: their numbers and image names
 FIGURES = dict(processes=(6, "fig6_shifts"), starts=(7, "fig7_starts"), truncation="figV1_truncation", routes="figV2_routes")
@@ -78,6 +78,10 @@ def page_content():
     times = ["%g" % (1e-3 * t) for t in o["dynamics_times_us"]]
     readme.update(map_grid="%d × %d" % (len(m["detunings"]), len(m["ratios"])), dynamics_times=", ".join(times[:-1]) + " and " + times[-1])
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig1_scheme", CLAUSES)
+    if os.path.exists(os.path.join(RESULTS, "far.json")):        # the couplings to the other ground hyperfine level (run.py far)
+        PROBLEM.settings(np.array(O.load(RESULTS, "optimum.json")["refinement"]["x"]))
+        blocks["far"] = pages.far_block(PROBLEM, RESULTS, CHAPTER, FIGURES["processes"][0])
+    blocks["far_note"] = pages.far_note(PROBLEM, RESULTS, CHAPTER)      # the couplings the scheme lists and does not draw
     content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}
     content["details/VALIDATION.md"] = (vblocks, vvalues)
     # navigation, result, contents, and the table of the transitions, which this chapter takes without field and trap light

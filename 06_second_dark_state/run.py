@@ -16,6 +16,8 @@
     python run.py sweep         results/field_sweep.json    <n> after 10 ms against the axial field, 1 mG to 50 G, at the two optima
     python run.py tolerance     results/highfield.json      at the optimum at high field: <n> with the tones held against the axial field
                                                             and a field across the axis, and with the field reversed
+    python run.py far           results/far.json            <n> at the optimum with the laboratory tones held, with and without the
+                                                            couplings of the tones to the other ground hyperfine level
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 5 with the second Lambda system of the probe and the control, |1,0> - |2',+1> - |2,+2>, treated coherently as a
@@ -68,7 +70,8 @@ STAGES["refine"] = lambda st: MF.run_refine_field(PROBLEM, RESULTS)
 STAGES["highcurves"] = lambda st: MF.run_highfield_curves(PROBLEM, RESULTS)
 STAGES["sweep"] = lambda st: MF.run_field_sweep(PROBLEM, RESULTS)
 STAGES["tolerance"] = lambda st: MF.run_highfield_tolerance(PROBLEM, RESULTS)
-ONCE = {"refine", "highcurves", "sweep", "tolerance", "restart", "continue", "map", "transfer", "previous", "field", "fixed"}
+STAGES["far"] = lambda st: MF.run_far(PROBLEM, RESULTS)
+ONCE = {"far", "refine", "highcurves", "sweep", "tolerance", "restart", "continue", "map", "transfer", "previous", "field", "fixed"}
 ORDER = ["optimum:default", "restart", "resume:default", "continue", "optimum:colder", "optimum:hotter", "resume", "map", "validation",
          "transfer", "previous", "field", "fixed", "refine", "highcurves", "sweep", "tolerance"]
 

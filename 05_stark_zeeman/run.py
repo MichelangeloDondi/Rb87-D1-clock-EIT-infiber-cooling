@@ -6,6 +6,8 @@
     python run.py transfer      results/transfer.json       <n> after 10 ms from each start at the settings of the default optimum
     python run.py previous      results/previous.json       <n>(t) at the optimum of the previous chapter, in the model of this chapter
     python run.py resume        results/optimum*.json       continues a search that ended at its limit of iterations
+    python run.py far           results/far.json            <n> at the optimum with the laboratory tones held, with and without the
+                                                            couplings of the tones to the other ground hyperfine level
     python run.py               all five, in this order
 
 The model is that of chapter 4 at the magnetic field of 3.229 G along the fiber axis, at which the clock frequency in the lattice is
@@ -44,7 +46,8 @@ STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st
 STAGES["transfer"] = lambda st: MF.run_transfer(PROBLEM, RESULTS)
 STAGES["previous"] = lambda st: MF.run_previous(PROBLEM, RESULTS, first_point("default"))
 STAGES["resume"] = lambda st: MF.run_optimum(PROBLEM, RESULTS, None, st, resume=True, expand=8.0)
-ONCE = {"map", "transfer", "previous"}
+STAGES["far"] = lambda st: MF.run_far(PROBLEM, RESULTS)
+ONCE = {"far", "map", "transfer", "previous"}
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ["optimum", "resume", "map", "validation", "transfer", "previous"]:

@@ -31,7 +31,7 @@ IMAGES = os.path.join(HERE, "images")
 MARK = "quantum jump"
 CLAUSES = ["a quantum jump of one trajectory"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("result", "summary", "check", "fano", "trajectories"), "details/MODEL.md": ("parameters",),
+PAGES = {"README.md": ("far_note", "result", "summary", "check", "fano", "trajectories"), "details/MODEL.md": ("parameters",),
          "details/OPTIMUM.md": ("optimum",), "details/CHECK.md": ("check_text",), "details/FANO.md": ("fano_text",),
          "details/TRAJECTORIES.md": ("trajectories_text",)}
 # the figures that take the place of tables: the names of the images of the validation
@@ -75,6 +75,7 @@ def page_content():
     text = {"trajectories_text": blocks["trajectories_text"]}          # the full text of the section, beside its short form
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig6_trajectories", CLAUSES, blocks=text)
     blocks.update(text)
+    blocks["far_note"] = pages.far_note(PROBLEM, RESULTS, CHAPTER)      # the couplings the scheme lists and does not draw
     content = {page: ({name: blocks[name] for name in names if name in blocks}, readme) for page, names in PAGES.items()}
     content["details/VALIDATION.md"] = (vblocks, vvalues)
     content = pages.form_content(HERE, content, PROBLEM, RESULTS, PREVIOUS, CHAPTER, own_result=True)   # navigation, contents

@@ -43,7 +43,9 @@ drawing breaking a rule. Each rule has a test in selftest().
     texts and those of the tables are KEY_PT, read at the width of a page. The table gives Omega/2pi on each transition. When it stands in a
     figure of its own, the figure keeps the Rabi frequency and the detuning D/2pi of every drawn transition, under the rows of their tones,
     in two blocks under the scheme and the zoom column across the printed width, with the two-photon detunings and the key of the
-    detunings under them (compact_table), where the transitions beyond the drawn range are counted there and listed in the table apart.
+    detunings under them (compact_table), and the transitions beyond the drawn range, which have no arrow, in rows without a letter
+    under the rows of their tones, with the same Omega/2pi and D/2pi. The names of the columns stand centered over them, the Zeeman shift
+    Z has two decimals, and the widest space separates the Rabi frequencies from the detunings.
 12. White margins: the figure is saved through core.style.save.
 13. The dark states: the two ground sublevels of each coherent Lambda system, as declared by the caller, and the arrows of its probe and
     its control are shaded in vermilion, all sublevels are drawn with one width, and the kets of the shaded sublevels are in vermilion.
@@ -414,7 +416,7 @@ def _signed(x, digits=1):
 
 def _decomposition(a):
     """X(+S+Z=Y): the detuning from the shifted transition, its Stark and Zeeman shifts, and the detuning from the unshifted transition"""
-    return "%s(%s%s=%s)" % (_signed(a.detuning), _signed(a.stark), _signed(a.zeeman), _signed(a.detuning + a.stark + a.zeeman))
+    return "%s(%s%s=%s)" % (_signed(a.detuning), _signed(a.stark), _signed(a.zeeman, 2), _signed(a.detuning + a.stark + a.zeeman))
 
 
 def _transition_of(g, e):
@@ -1054,8 +1056,9 @@ def table(fig, dr, rect):
     return ax
 
 
-COMPACT_HEADER = ["", "transition", "Ω/2π (MHz)", "D/2π (MHz)"]
+COMPACT_HEADER = ["", "transition", "Ω/2π\n(MHz)", "D/2π\n(MHz)"]     # the units under the names, so that each name stands over its column
 COMPACT_GAP_CM = 1.0               # rule 11: the space between the two blocks of the table of the drawn transitions, cm
+COMPACT_GAPS_PT = (6.0, 8.0, 16.0)  # the spaces between its columns, pt: the widest between the Rabi frequency and the detuning
 
 
 def _compact_row(dr, i):
@@ -1065,14 +1068,23 @@ def _compact_row(dr, i):
     return [_label(dr, i), _transition(a), "%.2f" % a.rabi, _decomposition(a)]
 
 
+def _compact_outside_row(dr, j):
+    """the row of a transition beyond the drawn range in the table of the drawn transitions, without a letter since it has no arrow: its
+    transition, Omega/2pi (MHz) and D/2pi (MHz) as X(+S+Z=Y), as the rows of the arrows"""
+    a = dr.outside[j]
+    return ["", _transition(a), "%.2f" % a.rabi, _decomposition(a)]
+
+
 def _compact_notes(dr):
     """the notes under the table of the drawn transitions: the two-photon detunings of the marked pairs and of the further Lambda systems,
-    the key of the detunings and of the labels, and the number of the transitions beyond the drawn range"""
+    the key of the detunings and of the labels, and the transitions beyond the drawn range, which the rows without a letter list"""
     key = ("The detuning D/2π of each tone is given as X(+S+Z=Y): the detuning X from the transition in the field and the trap light, the "
            "Stark shift S and the Zeeman shift Z of the transition, and the detuning Y from the transition without them. Each label gives "
            "the letter of the arrow and the excited hyperfine level F′ that it addresses.")
     if dr.outside:
-        key += " The tones also drive %d transitions beyond the drawn range." % len(dr.outside)
+        far = [abs(a.detuning) / 1e3 for a in dr.outside]
+        key += (" The rows without a letter are the %d couplings of the tones to the other ground hyperfine level, %.1f to %.1f GHz from "
+                "resonance, which the scheme does not draw and the model includes." % (len(dr.outside), min(far), max(far)))
     return pair_notes(dr) + [key]
 
 
@@ -1094,20 +1106,21 @@ def compact_table(fig, dr, rect):
     ax.axis("off")
     kw = dict(fontsize=KEY_PT, transform=ax.transAxes, va="top")
     mine = _compact_rows(dr)
-    order = [it for it in range(len(dr.tones)) if mine[it]]
-    sizes = [1 + len(mine[it]) for it in order]
+    beyond = {it: [j for j in range(len(dr.outside)) if dr.outside[j].tone == it] for it in range(len(dr.tones))}
+    order = [it for it in range(len(dr.tones)) if mine[it] or beyond[it]]
+    sizes = [1 + len(mine[it]) + len(beyond[it]) for it in order]
     split = min(range(1, len(order)), key=lambda k_: max(sum(sizes[:k_]), sum(sizes[k_:])), default=len(order))
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
     box = ax.get_window_extent(r)
-    gap, indent, block_gap = 6.0, 12.0, COMPACT_GAP_CM * style.CM * fig.dpi
+    gaps, indent, block_gap = [g * fig.dpi / 72 for g in COMPACT_GAPS_PT], 12.0, COMPACT_GAP_CM * style.CM * fig.dpi
     for blocks in ([order[:split], order[split:]], [order]):
         blocks = [b for b in blocks if b]
         for t in list(ax.texts):
             t.remove()
-        heads, cells, groups, body = [], {}, [], []
+        heads, cells, outside, groups, body = [], {}, {}, [], []
         for tones in blocks:
-            heads.append([ax.text(0, 1, h, ha="right" if c == 2 else "left", fontweight="bold", **kw) for c, h in enumerate(COMPACT_HEADER)])
+            heads.append([ax.text(0, 1, h, ha="center", fontweight="bold", **kw) for c, h in enumerate(COMPACT_HEADER)])
             rows = []
             for it in tones:
                 g = ax.text(0, 1, _legend_entry(dr, dr.tones[it]), ha="left", color=dr.tones[it].color, fontweight="bold", **kw)
@@ -1117,6 +1130,10 @@ def compact_table(fig, dr, rect):
                     cells[i] = [ax.text(0, 1, c, ha="right" if k_ == 2 else "left", color=dr.tones[it].color if k_ == 0 else style.INK,
                                         fontweight="bold" if k_ == 0 else "normal", **kw) for k_, c in enumerate(_compact_row(dr, i))]
                     rows.append(cells[i])
+                for j in beyond[it]:
+                    outside[j] = [ax.text(0, 1, c, ha="right" if k_ == 2 else "left", color=style.INK, **kw)
+                                  for k_, c in enumerate(_compact_outside_row(dr, j))]
+                    rows.append(outside[j])
             body.append(rows)
         fig.canvas.draw()
         widths, spans = [], []                  # the widths of the columns of each block, and the width of the block with its tones
@@ -1124,7 +1141,7 @@ def compact_table(fig, dr, rect):
             full = [row for row in rows if len(row) == len(COMPACT_HEADER)] + [hd]
             w = [max(row[c].get_window_extent(r).width for row in full) for c in range(len(COMPACT_HEADER))]
             widths.append(w)
-            spans.append(max(sum(w) + (len(w) - 1) * gap, indent + max(row[0].get_window_extent(r).width for row in rows if len(row) == 1)))
+            spans.append(max(sum(w) + sum(gaps), indent + max(row[0].get_window_extent(r).width for row in rows if len(row) == 1)))
         if sum(spans) + block_gap * (len(spans) - 1) <= box.width:
             break
     else:
@@ -1133,12 +1150,14 @@ def compact_table(fig, dr, rect):
     x0 = box.x0
     for hd, rows, w, span in zip(heads, body, widths, spans):
         for k_, row in enumerate([hd] + rows):
+            k_ = k_ + (0.9 if k_ else 0.0)             # the second line of the names of the columns
             x = x0 + (indent if len(row) == 1 else 0.0)
             for c, t in enumerate(row):
-                t.set_position(((x + (w[c] if t.get_ha() == "right" else 0.0) - box.x0) / box.width, 1 - k_ * height / box.height))
-                x += w[c] + gap
+                shift = {"right": w[c], "center": w[c] / 2}.get(t.get_ha(), 0.0)
+                t.set_position(((x + shift - box.x0) / box.width, 1 - k_ * height / box.height))
+                x += w[c] + (gaps[c] if c < len(gaps) else 0.0)
         x0 += span + block_gap
-    y_notes = 1 - (max(len(rows) for rows in body) + 1) * height / box.height - 0.2 * height / box.height
+    y_notes = 1 - (max(len(rows) for rows in body) + 1.9) * height / box.height - 0.2 * height / box.height
     notes = []
     for n in _compact_notes(dr):                # each note wrapped at the most characters that fit the width
         width_chars = max(20, int(box.width / (0.45 * KEY_PT * fig.dpi / 72)))
@@ -1164,7 +1183,7 @@ def compact_table(fig, dr, rect):
     for t, xy in at:
         t.set_position(tuple(ax.transAxes.inverted().transform(xy)))
     fig.canvas.draw()
-    dr.compact = dict(ax=ax, heads=heads, cells=cells, groups=groups, body=body, notes=notes)
+    dr.compact = dict(ax=ax, heads=heads, cells=cells, outside=outside, groups=groups, body=body, notes=notes)
     return ax
 
 
@@ -1183,6 +1202,10 @@ def _check_compact(dr):
     for i, cells in c["cells"].items():
         if [t.get_text() for t in cells] != _compact_row(dr, i) or not all(t.get_visible() for t in cells):
             _refuse(11, "a row of the table of the drawn transitions does not state the Rabi frequency and the detuning of its arrow")
+    if sorted(c["outside"]) != list(range(len(dr.outside))) or \
+            any([t.get_text() for t in cells] != _compact_outside_row(dr, j) or not all(t.get_visible() for t in cells)
+                for j, cells in c["outside"].items()):
+        _refuse(4, "the table does not list every transition beyond the drawn range with its Rabi frequency and detuning")
     if any([h.get_text() for h in hd] != COMPACT_HEADER for hd in c["heads"]):
         _refuse(11, "the table of the drawn transitions does not name its columns")
     owner = {id(g): it for it, g in c["groups"]}
@@ -1193,7 +1216,8 @@ def _check_compact(dr):
                 current = owner[id(row[0])]
                 if row[0].get_text() != _legend_entry(dr, dr.tones[current]):
                     _refuse(11, "a row of a tone in the table of the drawn transitions does not name the tone")
-            elif current is None or not any(cells is row for i, cells in c["cells"].items() if dr.arrows[i].tone == current):
+            elif current is None or not (any(cells is row for i, cells in c["cells"].items() if dr.arrows[i].tone == current) or
+                                         any(cells is row for j, cells in c["outside"].items() if dr.outside[j].tone == current)):
                 _refuse(11, "a row of the table of the drawn transitions does not stand under its tone")
     if [" ".join(n.get_text().split()) for n in c["notes"]] != [" ".join(n.split()) for n in _compact_notes(dr)]:
         _refuse(11, "the notes of the table of the drawn transitions do not state the two-photon detunings and the key of the detunings")
@@ -3637,8 +3661,9 @@ def _test_zoom_reach(fresh):
 
 def _test_compact(fresh):
     """rule 11, the test of selftest() of the table of the drawn transitions (compact_table): with the table apart, the figure lists every
-    arrow once with its Rabi frequency and its detuning, under its tone, in two blocks, and passes. A changed Rabi frequency, a missing row,
-    a row moved under another tone, changed notes and a figure without the table are refused. Returns whether all hold"""
+    arrow once with its Rabi frequency and its detuning, under its tone, in two blocks, and every transition beyond the drawn range in a
+    row without a letter, and passes. A changed Rabi frequency, a missing row, a row moved under another tone, changed notes, a missing or
+    changed row beyond the drawn range and a figure without the table are refused. Returns whether all hold"""
     _, _, lv, tn, B, U = _example()
     plt.close("all")
     fig, dr = figure(lv, tn, B, U, separate_table=True)
@@ -3667,6 +3692,15 @@ def _test_compact(fresh):
     note.set_text(text.replace("X(+S+Z=Y)", "X"))
     ok &= refused("notes")
     note.set_text(text)
+    ok &= check(dr, with_legend=True)
+    ok &= len(c["outside"]) == len(dr.outside) > 0                # the transitions beyond the drawn range, each in its row
+    row = c["outside"].pop(0)
+    ok &= _expect_refusal(4, lambda: check(dr, with_legend=True), "beyond the drawn range")
+    c["outside"][0] = row
+    text = row[2].get_text()
+    row[2].set_text("%.2f" % (float(text) + 0.01))
+    ok &= _expect_refusal(4, lambda: check(dr, with_legend=True), "beyond the drawn range")
+    row[2].set_text(text)
     ok &= check(dr, with_legend=True)
     c["ax"].set_visible(False)
     ok &= refused("does not give")

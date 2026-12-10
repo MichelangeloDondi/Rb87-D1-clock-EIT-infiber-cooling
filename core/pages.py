@@ -1250,6 +1250,35 @@ def chapter_content(problem, results, previous, chapter, split=False):
 FAR_MHZ = 3000.0    # a tone drives the other ground hyperfine level 6 to 9 GHz from resonance, and its own within 3 GHz
 
 
+def far_note(problem, results, chapter):
+    """the paragraph under the level scheme on the couplings of the tones to the other ground hyperfine level, which the table of the
+    scheme lists in its rows without a letter and the scheme does not draw: their number at the optimum, and what a model without them
+    would compute, from the chapter's own results/far.json (core.manifold.run_far) or, where the chapter has none, from that of chapter 7,
+    the last chapter of one atom on the axis"""
+    from . import optimize as O, d1
+    o = O.load(results, "optimum.json")
+    s = problem.settings(np.array(o["refinement"]["x"]))
+    tones = s.tones(problem.model)[0]
+    total = problem.model.couplings(tones)
+    far = [c for c in total if abs(c[4]) > d1.TWO_PI * FAR_MHZ]
+    root = os.path.dirname(os.path.dirname(os.path.abspath(results)))
+    own = os.path.exists(os.path.join(results, "far.json"))
+    d = O.load(results if own else os.path.join(root, "07_f1_interference", "results"), "far.json")
+    full, near = d["full"], d["without_far"]
+    rel = 100 * (1 - near["n_10ms"] / full["n_10ms"])
+    what = ("a model without them, with the laboratory tones of the optimum held, would give ⟨n⟩ after 10 ms = %s instead of %s, %s "
+            "percent lower, because it would miss the excitation of |1,−1⟩, the main component of the dark state, through them: %.0f s⁻¹ "
+            "of the %.0f s⁻¹ at which the light excites it"
+            % (nval(near["n_10ms"]), nval(full["n_10ms"]), percent_text(rel), full["rate_g1_per_s"] - near["rate_g1_per_s"],
+               full["rate_g1_per_s"]))
+    where = ("At the optimum %s ([Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering))." % what if own else
+             "At the optimum of [chapter 7](../07_f1_interference/README.md#clock-state-light-shifts-and-scattering), for one atom on the "
+             "axis, %s." % what)
+    return ("The rows without a letter in the table under the scheme are the %d couplings of the tones to the other ground hyperfine "
+            "level, 6 to 9 GHz from resonance, of the %d that the model includes. The scheme does not draw them, since they lie far beyond "
+            "its range. They shift the clock states and excite the dark state, and so cost cooling. %s" % (len(far), len(total), where))
+
+
 def far_block(problem, results, chapter, number):
     """the paragraph on the couplings of each tone to the other ground hyperfine level, 6 to 9 GHz from resonance, at the optimum: the light
     shift they give the clock states, the rate at which they excite the state that holds the dark state, and what a model without them
