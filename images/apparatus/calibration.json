@@ -27,5 +27,16 @@
     "kagome_center_px": [455.65, 447.70],
     "kagome_radius_px": 354.11,
     "kagome_method": "least-squares circle through the edge of the kagome region, found along rays in the logarithm of the photograph"
+  },
+  "test_fiber_core_flir.png": {
+    "size_px": [720, 540],
+    "px_per_um": 9.5035,
+    "px_per_um_relative_uncertainty": 0.025,
+    "core_center_px": [363.29, 303.57],
+    "core_inscribed_radius_px": 232.83,
+    "core_apices_px": [[597.1, 315.5], [464.3, 510.0], [234.4, 502.1], [134.2, 285.2], [262.7, 92.1], [499.8, 115.6]],
+    "vertex_deg": 35.56,
+    "method": "the circle through the six nearest apices of the core contour, traced along the bright walls of the core, is 49 um across (rms distance of the apices from the circle 2.5 pixels), and the uncertainty is that of the 49 um and of the fit",
+    "source": "24067639_20251120135644.png, FLIR camera, 720 x 540 pixels, 8 bits: unfiltered/test_fiber_core_flir.png is that file"
   }
 }

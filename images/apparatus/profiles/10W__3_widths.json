@@ -1,0 +1,112 @@
+{
+ "photograph": "10W__3.png",
+ "px_per_um": 5.547,
+ "definitions": {
+  "h": "half the distance between the outermost crossings of 1/e^2 of the maximum of a cut, the background subtracted",
+  "cuts": "V1 to V3 through opposite vertices of the hexagons of the logistic hexagon, S1 to S3 through the midpoints of opposite sides, through its center, theta_deg from the x axis of the photograph toward its y axis (rows, downward)",
+  "peak": "maximum of the photograph, background subtracted, smoothed by a Gaussian of 0.5 um",
+  "logistic_hexagon": "intensity H / (1 + exp((d - r0) / s)), d the hexagonal distance from the center, the largest projection on the three directions of the midpoints of the sides of a regular hexagon with a vertex along theta_deg. Every line of constant intensity is a regular hexagon: of inscribed radius r0 at half of H, and r0 - s ln 9 and r0 + s ln 9 at 90 and 10 percent of H (null where the profile never reaches 90 percent). The side of a regular hexagon is its inscribed radius times 2/sqrt(3)",
+  "rms_residual_percent_of_peak": "rms of the photograph minus the model over the pixels within 32 um of the center that are not left out",
+  "scale": "every length carries the relative uncertainty of the scale, 2.4 percent"
+ },
+ "cuts": {
+  "V1": {
+   "theta_deg": 32.358,
+   "h_um": 21.067,
+   "h_gaussian_um": 20.228,
+   "h_logistic_hexagon_um": 22.676
+  },
+  "V2": {
+   "theta_deg": 92.358,
+   "h_um": 19.868,
+   "h_gaussian_um": 21.23,
+   "h_logistic_hexagon_um": 22.678
+  },
+  "V3": {
+   "theta_deg": 152.358,
+   "h_um": 20.844,
+   "h_gaussian_um": 21.906,
+   "h_logistic_hexagon_um": 22.675
+  },
+  "S1": {
+   "theta_deg": 62.358,
+   "h_um": 19.293,
+   "h_gaussian_um": 20.354,
+   "h_logistic_hexagon_um": 19.709
+  },
+  "S2": {
+   "theta_deg": 122.358,
+   "h_um": 21.031,
+   "h_gaussian_um": 22.066,
+   "h_logistic_hexagon_um": 19.709
+  },
+  "S3": {
+   "theta_deg": 182.358,
+   "h_um": 18.591,
+   "h_gaussian_um": 20.947,
+   "h_logistic_hexagon_um": 19.709
+  }
+ },
+ "hexagon_ratio": 1.1547,
+ "hV_um": 20.593,
+ "hS_um": 19.638,
+ "hV_over_hS": 1.0486,
+ "hV_um_gaussian": 21.122,
+ "hS_um_gaussian": 21.123,
+ "hV_over_hS_gaussian": 0.9999,
+ "hV_um_logistic_hexagon": 22.676,
+ "hS_um_logistic_hexagon": 19.709,
+ "hV_over_hS_logistic_hexagon": 1.1506,
+ "gaussian": {
+  "amplitude_over_peak": 1.1267,
+  "w1_um": 22.146,
+  "w2_um": 20.166,
+  "w1_direction_deg": -46.77,
+  "geometric_mean_um": 21.133,
+  "center_px": [
+   648.95,
+   527.66
+  ]
+ },
+ "logistic_hexagon": {
+  "H_counts": 160.207,
+  "H_over_peak": 0.9152,
+  "r0_um": 14.525,
+  "s_um": 2.784,
+  "inscribed_radius_90_um": 8.408,
+  "inscribed_radius_10_um": 20.643,
+  "theta_deg": 32.358,
+  "center_px": [
+   649.01,
+   526.03
+  ],
+  "center_from_gaussian_um": [
+   0.01,
+   -0.294
+  ],
+  "starts": [
+   {
+    "theta_start_deg": 16.53,
+    "theta_deg": 32.358,
+    "rms_percent_of_peak": 5.977
+   },
+   {
+    "theta_start_deg": 36.53,
+    "theta_deg": 32.396,
+    "rms_percent_of_peak": 5.977
+   },
+   {
+    "theta_start_deg": 56.53,
+    "theta_deg": 32.396,
+    "rms_percent_of_peak": 5.977
+   }
+  ]
+ },
+ "center_meaning": "column and row in the photograph",
+ "rms_residual_percent_of_peak": {
+  "gaussian": 7.381,
+  "logistic_hexagon": 6.044
+ },
+ "left_out_percent": 0.0,
+ "peak_counts": 175.047
+}

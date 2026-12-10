@@ -9,6 +9,12 @@ split=True): README.md holds the result, the table of the two optima and every f
 hold the rest (PAGES), the table of the transitions of the level scheme among them; core.pages.form_content adds the navigation, the
 result, the bar of the details pages and their contents. The pages are rewritten from page_content(), which checks.py compares with the
 pages.
+
+Where a figure shows the content of a table better, the figure takes its place (FIGURES): the eighth figure shows the light shifts and
+the scattering of the clock states by each tone, the ninth the optimum against the initial temperature, the tenth the four initial
+internal states, and the two figures of the validation the convergence in the axial levels and the independent numerical routes; the
+averages over the field noise are left to the seventh figure, which draws them. The tables that stay hold numbers that no figure gives:
+the two optima, the transitions of the level scheme, the parameters and the settings of the optimum.
 """
 import os
 import sys
@@ -27,9 +33,19 @@ IMAGES = os.path.join(HERE, "images")
 ANNOTATIONS = (LS.Annotation("through F′\u00a0=\u00a01, now coherent", sublevels=(("excited", 1, (0, 1)),)),)   # no-break spaces
 CLAUSES = ["the paths through |1′,0⟩ and |1′,+1⟩, now coherent"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano", "interference", "field"), "details/MODEL.md": ("parameters", "processes"),
-         "details/OPTIMUM.md": ("optimum", "starts", "start_states"), "details/FANO.md": ("fano_text", "interference_text"),
-         "details/FIELD.md": ("field_text",)}
+PAGES = {"README.md": ("summary", "fano", "interference", "field", "processes", "starts", "start_states"),
+         "details/MODEL.md": ("parameters", "processes_text"), "details/OPTIMUM.md": ("optimum", "starts_text", "start_states_text"),
+         "details/FANO.md": ("fano_text", "interference_text"), "details/FIELD.md": ("field_text",)}
+# the figures that take the place of tables (core.figures and core.pages): their numbers and image names
+FIGURES = dict(processes=(8, "fig8_shifts"), starts=(9, "fig9_starts"), start_states=(10, "fig10_start_states"),
+               truncation="figV1_truncation", routes="figV2_routes")
+
+
+def optima_and_validations():
+    """the optimum and the validation of every initial temperature computed, by its name"""
+    have = [st for st in par.STARTS if os.path.exists(os.path.join(RESULTS, O.filename("optimum", st)))]
+    return ({st: O.load(RESULTS, O.filename("optimum", st)) for st in have},
+            {st: O.load(RESULTS, O.filename("validation", st)) for st in have})
 
 
 def second_detuning(model):
@@ -110,14 +126,21 @@ def page_content():
                   dynamics_times=", ".join(times[:-1]) + " and " + times[-1])
     f2 = spectrum.d1(PROBLEM, PROBLEM.settings(np.array(o["refinement"]["x"])), 1)
     blocks.update(pages.interference_block(f, f2, weights(o), CHAPTER, 6, "fig6_interference", paths=True, split=True))
+    # the figures in place of the tables of the light shifts, of the optima of the initial temperatures and of the validation
+    blocks.update(pages.processes_block(pages.clock_processes(PROBLEM, o), CHAPTER, *FIGURES["processes"]))
+    optima, validations = optima_and_validations()
+    blocks.update(pages.starts_block(optima, CHAPTER, *FIGURES["starts"]))
+    convergence, bounds = pages.convergence_blocks(optima, validations, CHAPTER, FIGURES["truncation"], FIGURES["routes"])
+    vblocks.update(convergence)
+    vvalues.update(bounds)
     if os.path.exists(os.path.join(RESULTS, "start_states.json")):
         st = O.load(RESULTS, "start_states.json")
-        blocks["start_states"] = pages.start_states_table(st, CHAPTER, 7)
+        blocks.update(pages.start_states_block(st, CHAPTER, *FIGURES["start_states"]))
         ch = pages.start_state_changes(st)
         readme.update(start_low=pages.signed(min(ch.values()), 0), start_high=pages.signed(max(ch.values()), 0))
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     if os.path.exists(os.path.join(RESULTS, "field.json")):
-        blocks.update(pages.field_block(field(), f, par.CLOCK_FIELD_G, CHAPTER, 7, "fig7_field", split=True))
+        blocks.update(pages.field_block(field(), f, par.CLOCK_FIELD_G, CHAPTER, 7, "fig7_field", split=True, table=False))
         # the rms of a quasi-static field noise that doubles <n> after 10 ms with the tones held, here and in chapter 6, and the largest
         # relative difference between the two chapters
         # the isotropic noise only where both field studies carry the coherent model of a tilted field (core.pages.tilt_coherent)
@@ -158,5 +181,16 @@ if __name__ == "__main__":
                                 [os.path.join(RESULTS, "optimum.json")], "fig6_interference", paths=True)
     if os.path.exists(os.path.join(RESULTS, "field.json")):
         figures.field_figure(field(), par.CLOCK_FIELD_G, IMAGES, [os.path.join(RESULTS, "field.json")], "fig7_field")
+    path = lambda name: os.path.join(RESULTS, name)
+    figures.processes_figure(pages.clock_processes(PROBLEM, o), IMAGES, [path("optimum.json")], FIGURES["processes"][1])
+    optima, validations = optima_and_validations()
+    transfer = O.load(RESULTS, "transfer.json") if os.path.exists(path("transfer.json")) else None
+    figures.starts_figure(optima, transfer, IMAGES, [path(O.filename("optimum", st)) for st in optima] +
+                          ([path("transfer.json")] if transfer else []), FIGURES["starts"][1])
+    if os.path.exists(path("start_states.json")):
+        figures.start_states_figure(O.load(RESULTS, "start_states.json"), IMAGES, [path("start_states.json")], FIGURES["start_states"][1])
+    sources = [path(O.filename(kind, st)) for st in optima for kind in ("optimum", "validation")]
+    figures.truncation_figure(optima, validations, IMAGES, sources, FIGURES["truncation"])
+    figures.routes_figure(optima, validations, IMAGES, sources, FIGURES["routes"])
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

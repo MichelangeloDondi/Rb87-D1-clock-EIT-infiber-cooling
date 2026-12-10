@@ -1,4 +1,10 @@
 {
+ "fig10_starts": {
+  "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
+  "../results/optimum_colder.json": "8e142e1c9b53b7c090c57fc08a46bace8620dc3a5f7049f2a5612d4d9684499e",
+  "../results/optimum_hotter.json": "4b65eb1452514694e00d8580401622a17789cf11feb86a2d0b97dc2d8dcbe873",
+  "../results/transfer.json": "18a3d650b9ad51383a00fdf30d245bbf7f3201daca09480ab34015c1f3277a5e"
+ },
  "fig1_scheme": {
   "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1"
  },
@@ -27,5 +33,24 @@
  },
  "fig8_highfield": {
   "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1"
+ },
+ "fig9_shifts": {
+  "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1"
+ },
+ "figV1_truncation": {
+  "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
+  "../results/optimum_colder.json": "8e142e1c9b53b7c090c57fc08a46bace8620dc3a5f7049f2a5612d4d9684499e",
+  "../results/optimum_hotter.json": "4b65eb1452514694e00d8580401622a17789cf11feb86a2d0b97dc2d8dcbe873",
+  "../results/validation.json": "deef52884b914adeeaf644bd9759197e9a0fb3f562e4e7894e137218149f26d7",
+  "../results/validation_colder.json": "8721be8ee09f094f838c917cd936b7f09a747c9fd0f44da633bdf3b9eb2fa87d",
+  "../results/validation_hotter.json": "67f17ea802ac01c7bd7cf6009ac380f163f4efb885e32a7bc4468bd87d067766"
+ },
+ "figV2_routes": {
+  "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
+  "../results/optimum_colder.json": "8e142e1c9b53b7c090c57fc08a46bace8620dc3a5f7049f2a5612d4d9684499e",
+  "../results/optimum_hotter.json": "4b65eb1452514694e00d8580401622a17789cf11feb86a2d0b97dc2d8dcbe873",
+  "../results/validation.json": "deef52884b914adeeaf644bd9759197e9a0fb3f562e4e7894e137218149f26d7",
+  "../results/validation_colder.json": "8721be8ee09f094f838c917cd936b7f09a747c9fd0f44da633bdf3b9eb2fa87d",
+  "../results/validation_hotter.json": "67f17ea802ac01c7bd7cf6009ac380f163f4efb885e32a7bc4468bd87d067766"
  }
 }

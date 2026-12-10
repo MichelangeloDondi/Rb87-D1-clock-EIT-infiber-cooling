@@ -23,14 +23,14 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
 import config                                                            # noqa: E402
-from core import style, figures, pages, optimize, trap, threelevel as T, dressed as Dm, constants as K   # noqa: E402
+from core import style, figures, pages, optimize, trap, structure, threelevel as T, dressed as Dm, constants as K   # noqa: E402
 from run import RESULTS                                    # noqa: E402
 
 IMAGES = os.path.join(HERE, "images")
 SOURCE = [os.path.join(RESULTS, "theory.json")]
 CH6 = os.path.join(ROOT, "06_second_dark_state", "results")
 CH7 = os.path.join(ROOT, "07_f1_interference", "results")
-FIELD_SOURCE = SOURCE + [os.path.join(CH6, "optimum.json"), os.path.join(CH7, "optimum.json")]
+FIELD_SOURCE = SOURCE + [os.path.join(CH6, "optimum.json"), os.path.join(CH7, "optimum.json"), os.path.join(CH7, "field_sweep.json")]
 # the pages of the chapter and the generated blocks of each; every page also quotes the values it marks (core.pages.restrict)
 PAGES = {"README.md": ("illustration",), "details/MODEL.md": (), "details/DRESSED_STATES.md": (), "details/MOTION.md": (),
          "details/RATES.md": (), "details/SUBLEVELS.md": (), "details/TWO_FIELD_OPTIMA.md": (), "details/TWO_PATHS.md": (),
@@ -366,17 +366,81 @@ def zeeman_figure(t):
     figures.save(fig, IMAGES, "fig9_zeeman", SOURCE)
 
 
+def exit_rates(B, st):
+    """the closed forms of the rates (1/s) at which the tones empty the sublevels into which |2',0> decays outside the clock pair, against the
+    field B (G), at the settings st of an optimum (Omega_c, Omega_p on the transitions of the clock pair, Delta), with the detunings of
+    Eq. (0.39): |1,0> by the probe, as the ground state of the second Lambda system at its two-photon detuning -delta_Z (core.dressed.absorption),
+    |1,+1> by the probe alone, and |2,-1> by the control alone, each with the line strength of its transition"""
+    MHZ = 2 * np.pi
+    A = structure.absorption(0.0, 0.0)
+    i = {g: k for k, g in enumerate(structure.STATES)}
+    strength = lambda q, g, e: abs(A[q][i[e], i[g]] / A[q][i[(2, 0)], i[(1, -1) if q == 1 else (2, 1)]])
+    x = K.MU_B_MHZ_PER_G * np.asarray(B) * MHZ
+    Delta, Oc, Op, G = st["Delta_MHz"] * MHZ, st["Omega_c_MHz"] * MHZ, st["Omega_p_MHz"] * MHZ, T.GAMMA
+    Dp = lambda m: Delta - 2.0 / 3.0 * (m + 1) * x                    # Eq. (0.39), the probe on |1,m> -> |2',m+1>
+    Dc = lambda m: Delta - (1 - m) / 3.0 * x                          # and the control on |2,m> -> |2',m-1>
+    two = lambda D, Om: G * 0.25 * Om ** 2 / (D ** 2 + 0.25 * G ** 2)
+    out = {"1,0": Dm.absorption(Dp(0) - Dc(2), Dc(2), strength(-1, (2, 2), (2, 1)) * Oc, strength(1, (1, 0), (2, 1)) * Op, G),
+           "1,+1": two(Dp(1), strength(1, (1, 1), (2, 2)) * Op), "2,-1": two(Dc(-1), strength(-1, (2, -1), (2, -2)) * Oc)}
+    return {k: 1e6 * np.asarray(v) for k, v in out.items()}
+
+
+def _groups(ground):
+    """the populations after 10 ms of the clock pair, of |1,0>, of |1,+1> and of the other F = 2 sublevels, from the populations of the
+    ground sublevels in the order of core.structure.STATES"""
+    g = np.array([[np.nan] * 8 if row is None else row for row in ground])
+    k = {s: n for n, s in enumerate(structure.STATES)}
+    clock = g[:, k[(1, -1)]] + g[:, k[(2, 1)]]
+    return {"clock": clock, "outside": 1.0 - clock, "1,0": g[:, k[(1, 0)]], "1,+1": g[:, k[(1, 1)]],
+            "F2": sum(g[:, k[(2, m)]] for m in (-2, -1, 0, 2))}
+
+
 def field_figure(t, ch):
-    """(a) the offset delta_Z of the second two-photon resonance against the field on a logarithmic scale, with the two frequency scales it
-    reaches at the two optima; (b) near zero field, the dark resonance and the narrow peak of each system against the field; (c) at high field,
-    the detunings of the probe and the control from the transitions out of the leak sublevels"""
+    """(a) <n> after 10 ms of chapter 7 against the field, from 1 mG to 50 G, at the settings of its two optima, and (b) where the atoms are
+    after 10 ms, at the settings of the optimum at high field (results/field_sweep.json of chapter 7); (c) the offset delta_Z of the second
+    two-photon resonance against the field, with the two frequency scales it reaches at the two optima; (d) the closed forms of the rates at
+    which the tones empty the sublevels into which the atoms leak, at the settings of the optimum at high field; (e) near zero field, the
+    dark resonance and the narrow peak of each system against the field; (f) at high field, the detunings of the probe and the control from
+    the transitions out of the leak sublevels"""
+    import json
     fl, z = t["field"], t["zeeman"]
+    with open(os.path.join(CH7, "field_sweep.json"), encoding="utf-8") as f:
+        sweep = json.load(f)
     style.setup()
-    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 13.4 * style.CM))
-    gs = fig.add_gridspec(2, 2, left=0.08, right=0.98, bottom=0.08, top=0.8, wspace=0.3, hspace=0.5)
-    ax1, ax2, ax3 = fig.add_subplot(gs[0, :]), fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1])
-    # (a)
-    B = np.logspace(-3, np.log10(40.0), 300)
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 24.0 * style.CM))
+    gs = fig.add_gridspec(3, 2, left=0.08, right=0.98, bottom=0.045, top=0.815, wspace=0.3, hspace=0.45)
+    ax0, axp = fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1])
+    ax1, axr = fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1])
+    ax2, ax3 = fig.add_subplot(gs[2, 0]), fig.add_subplot(gs[2, 1])
+    Bs = np.array(sweep["fields_G"])
+    B_hf = ch["hf_Delta_MHz"] / K.MU_B_MHZ_PER_G                     # Eq. (0.40)
+    # (a) <n> against the field at the settings of the two optima
+    for name, ls in (("low", "-"), ("high", DASHED)):
+        n = np.array([np.nan if v is None else v for v in sweep["curves"][name]])
+        ax0.plot(Bs, n, color=EX, ls=ls, marker="o", ms=2.0, lw=style.DATA_PT)
+    ax0.plot([ch["B7"], ch["hf_B"]], [ch["o7"]["n_10ms"], ch["hf_n"]], marker="*", ms=8, color=EX, ls="none", zorder=5)
+    # (b) the populations after 10 ms at the settings of the optimum at high field
+    pops = _groups(sweep["ground"]["high"])
+    for key, color, ls in (("outside", EX, "-"), ("1,0", SECOND, "-"), ("1,+1", PROBE, DASHED), ("F2", CONTROL, DOTTED)):
+        axp.plot(Bs, np.maximum(pops[key], 1e-4), color=color, ls=ls, lw=style.DATA_PT)
+    axp.set(yscale="log", ylim=(1e-4, 1.0), ylabel="population after 10 ms")
+    _log_ticks(axp)
+    # (d) the closed forms of the exit rates at the settings of the optimum at high field
+    Bl = np.logspace(-3, np.log10(50.0), 400)
+    rates_hf = exit_rates(Bl, sweep["optima"]["high"]["settings"])
+    for key, color, ls in (("1,0", SECOND, "-"), ("1,+1", PROBE, DASHED), ("2,-1", CONTROL, DOTTED)):
+        axr.plot(Bl, rates_hf[key], color=color, ls=ls, lw=style.DATA_PT)
+    axr.set(yscale="log", ylabel="exit rate (s$^{-1}$)")
+    for ax in (ax0, axp, axr):
+        ax.axvline(B_hf, color=GUIDE, lw=THIN, ls=DOTTED)
+        ax.set(xscale="log", xlim=(1e-3, 50.0), xlabel="field B (G)")
+        _log_ticks(ax, "x")
+    ax0.set(yscale="log", ylabel="⟨n⟩ after 10 ms")
+    _log_ticks(ax0)
+    ax0.text(B_hf * 0.9, 0.95, "μ$_B$B = ħΔ", fontsize=style.TEXT_MIN_PT, color=GUIDE, ha="right", va="top",
+             transform=ax0.get_xaxis_transform())
+    # (c) the two frequency scales of the field
+    B = np.logspace(-3, np.log10(50.0), 300)
     dz = fl["slope_kHz_per_G"] * 1e-3 * B                    # MHz; the diagonalization gives the same within 0.6 percent up to 40 G
     ax1.plot(B, dz, color=SECOND)
     ax1.plot(z["log_G"], 1e-3 * np.maximum(np.abs(z["clock_log_kHz"]), 1e-12), color=CLOCK)
@@ -389,10 +453,10 @@ def field_figure(t, ch):
         ax1.plot([B0], [n0], marker="*", ms=7, color=EX, ls="none")
     ax1.text(1.2e-3, need * 1.3, "ω$_z$ − δ$_+^{(2)}$", fontsize=style.TEXT_MIN_PT, color=SECOND, ha="left", va="bottom")
     ax1.text(1.2e-3, ch["hf_Delta_MHz"] * 1.3, "Δ at high field", fontsize=style.TEXT_MIN_PT, color=GUIDE, ha="left", va="bottom")
-    ax1.set(xscale="log", yscale="log", xlim=(1e-3, 40.0), ylim=(1e-5, 300.0), xlabel="field B (G)", ylabel="frequency/2π (MHz)")
+    ax1.set(xscale="log", yscale="log", xlim=(1e-3, 50.0), ylim=(1e-5, 300.0), xlabel="field B (G)", ylabel="frequency/2π (MHz)")
     _log_ticks(ax1)
     _log_ticks(ax1, "x")
-    # (b)
+    # (e) near zero field
     Bl = np.array(fl["B_low_G"]) * 1e3
     dzl = np.array(fl["delta_Z_kHz"])
     wz, n1, n2, w2 = fl["omega_z_kHz"], fl["narrow_kHz"], fl["narrow2_kHz"], fl["width2_kHz"]
@@ -409,7 +473,7 @@ def field_figure(t, ch):
     for y, label in ((wz, "red"), (0.0, "carrier"), (-wz, "blue")):
         ax2.text(147, y + 22, label, fontsize=style.TEXT_MIN_PT, color=GUIDE, ha="right", va="bottom")
     ax2.set(xlim=(Bl[0], Bl[-1]), ylim=(-420, 620), xlabel="field B (mG)", ylabel="probe offset/2π (kHz)")
-    # (c)
+    # (f) at high field
     Bh = np.array(fl["B_G"])
     Dh = ch["hf_Delta_MHz"]
     styles = {"probe 1,0": (PROBE, "-"), "probe 1,1": (PROBE, DASHED), "control 2,-1": (CONTROL, "-"), "control 2,0": (CONTROL, DASHED),
@@ -421,17 +485,23 @@ def field_figure(t, ch):
     ax3.axvline(Dh / K.MU_B_MHZ_PER_G, color=GUIDE, lw=THIN, ls=DOTTED)
     ax3.plot([ch["hf_B"]], [Dh], marker="*", ms=7, color=EX, ls="none")
     ax3.set(xlim=(0, Bh[-1]), ylim=(-50, 110), xlabel="field B (G)", ylabel="detuning D/2π (MHz)")
-    for ax, letter in zip((ax1, ax2, ax3), "abc"):
+    for ax, letter in zip((ax0, axp, ax1, axr, ax2, ax3), "abcdef"):
         style.panel(ax, letter, y=1.05)
-    handles = [Line2D([], [], color=SECOND), Line2D([], [], color=CLOCK), Line2D([], [], color=SECOND, lw=THIN, ls=DOTTED),
+    handles = [Line2D([], [], color=EX, marker="o", ms=2.0), Line2D([], [], color=EX, ls=DASHED, marker="o", ms=2.0),
+               Line2D([], [], color=EX), Line2D([], [], color=SECOND), Line2D([], [], color=PROBE, ls=DASHED),
+               Line2D([], [], color=CONTROL, ls=DOTTED),
+               Line2D([], [], color=SECOND), Line2D([], [], color=CLOCK), Line2D([], [], color=SECOND, lw=THIN, ls=DOTTED),
                Line2D([], [], color=CLOCK, lw=THIN, ls=DOTTED), Line2D([], [], marker="*", ms=7, color=EX, ls="none"),
                Line2D([], [], color=PROBE, lw=2.6), Line2D([], [], color=PROBE, ls=DASHED), Line2D([], [], color=CONTROL),
                Line2D([], [], color=CONTROL, ls=DASHED), Line2D([], [], color=CONTROL, ls=DOTTED), Line2D([], [], color=GUIDE, lw=THIN)]
-    labels = ["(a) δ$_Z$/2π, (b) narrow peak of the second Λ system", "(a) shift of the clock pair, (b) its narrow peak",
-              "(b) dark resonance of the second Λ system", "(b) dark resonance of the clock Λ system", "optima of chapter 7",
-              "(c) probe on |1,0⟩ → |2′,+1⟩", "(c) probe on |1,+1⟩ → |2′,+2⟩", "(c) control on |2,−1⟩ → |2′,−2⟩",
-              "(c) control on |2,0⟩ → |2′,−1⟩", "(c) control on |2,+2⟩ → |2′,+1⟩", "(c) both on the clock pair"]
-    _legend(fig, handles, labels, 3)
+    labels = ["(a) settings of the optimum near zero field", "(a) settings of the optimum at high field",
+              "(b) outside the clock pair", "(b) |1,0⟩, (d) its exit by the probe", "(b) |1,+1⟩, (d) its exit by the probe",
+              "(b) other F = 2 sublevels, (d) exit of |2,−1⟩ by the control",
+              "(c) δ$_Z$/2π, (e) narrow peak of the second Λ system", "(c) shift of the clock pair, (e) its narrow peak",
+              "(e) dark resonance of the second Λ system", "(e) dark resonance of the clock Λ system", "optima of chapter 7",
+              "(f) probe on |1,0⟩ → |2′,+1⟩", "(f) probe on |1,+1⟩ → |2′,+2⟩", "(f) control on |2,−1⟩ → |2′,−2⟩",
+              "(f) control on |2,0⟩ → |2′,−1⟩", "(f) control on |2,+2⟩ → |2′,+1⟩", "(f) both on the clock pair"]
+    _legend(fig, handles, labels, 2)
     figures.save(fig, IMAGES, "fig10_field", FIELD_SOURCE)
 
 
@@ -884,6 +954,29 @@ def page_content():
     field7 = optimize.load(CH7, "field.json")
     dz_slope = fl["slope_kHz_per_G"] / 1e3                          # kHz/mG
     leak = lambda key: ch["hf_Delta_MHz"] + np.interp(ch["hf_B"], fl["B_G"], fl["leaks"][key])
+    # the optimum at high field: <n> and the populations against the field at the settings of each optimum (field_sweep.json of chapter 7),
+    # and the closed forms of the rates at which the tones empty the leak sublevels, at the settings of the optimum at high field
+    sweep = optimize.load(CH7, "field_sweep.json")
+    Bs = np.array(sweep["fields_G"])
+    at = lambda name, B: sweep["curves"][name][int(np.argmin(np.abs(Bs - B)))]
+    ex = lambda key, B: float(exit_rates(np.array([B]), sweep["optima"]["high"]["settings"])[key][0])
+    pops = _groups(sweep["ground"]["high"])
+    pat = lambda key, B: float(pops[key][int(np.argmin(np.abs(Bs - B)))])
+    pct = lambda x: "%.0f" % (100 * x) if x >= 0.095 else "%.1f" % (100 * x) if x >= 0.0095 else "%.2f" % (100 * x)
+    nh = np.array([np.inf if q is None else q for q in sweep["curves"]["high"]])
+    leaked = pops["1,0"] + pops["1,+1"]
+    high = Bs > 10.0
+    mid = (Bs > 0.12) & (Bs < 3.5)
+    v.update(p10_1mG=pct(pat("1,0", 1e-3)), p10_1G=pct(pat("1,0", 1.0)), p11_1G=pct(pat("1,+1", 1.0)),
+             p10_hf=pct(pat("1,0", ch["hf_B"])), p11_hf=pct(pat("1,+1", ch["hf_B"])), p11_50=pct(pat("1,+1", Bs[-1])),
+             leak_min=pct(leaked[high].min()), leak_min_B="%.0f" % Bs[high][np.argmin(leaked[high])],
+             n_min_B="%.0f" % Bs[high][np.argmin(nh[high])], n_50=pages.nval(nh[-1]), f_50=pages.factor(nh[-1] / nh[high].min()),
+             n_peak=pages.nval(nh[mid].max()), n_peak_B="%.1f" % Bs[mid][np.argmax(nh[mid])], B_last="%.0f" % Bs[-1])
+    v.update(sw_mid_factor=pages.factor(min(at("low", 1.0) / ch["o7"]["n_10ms"], at("high", 1.0) / ch["hf_n"])),
+             ex21_1G=pages.sci(ex("2,-1", 1.0), 1), ex10_1mG=pages.sci(ex("1,0", 1e-3), 1), ex10_1G=pages.sci(ex("1,0", 1.0), 1),
+             ex11_1G=pages.sci(ex("1,+1", 1.0), 1), wait10_1G="%.1f" % (1e3 / ex("1,0", 1.0)), ex10_hf=pages.sci(ex("1,0", ch["hf_B"]), 1),
+             ex11_hf=pages.sci(ex("1,+1", ch["hf_B"]), 1), ex10_gain="%.0f" % (ex("1,0", ch["hf_B"]) / ex("1,0", 1.0)),
+             ex11_gain="%.0f" % (ex("1,+1", ch["hf_B"]) / ex("1,+1", 1.0)))
     v.update(dz_slope="%.2f" % dz_slope,
              narrow2="%.0f" % fl["narrow2_kHz"], dz_need="%.0f" % (fl["omega_z_kHz"] - fl["narrow2_kHz"]), B_star=pages.field_text(fl["B_star_G"]),
              B6=pages.field_text(ch["B6"]), B7=pages.field_text(ch["B7"]), need6="%.0f" % need6, need7="%.0f" % (c7["sigma"] - s7["sigma"]),

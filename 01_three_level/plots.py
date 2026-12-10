@@ -8,6 +8,11 @@ pages of details/ hold the rest (PAGES); core.pages.form_content adds the naviga
 contents. The chapter has no previous chapter, and its results come from core.optimize, not core.manifold, so that it composes the blocks
 of core.pages.chapter_content itself. The tables and the numbers quoted on the pages are rewritten by core/pages.py from page_content(),
 which checks.py compares with the pages.
+
+Where a figure shows the content of a table better, the figure takes its place (FIGURES): the seventh figure shows the optimum against the
+initial temperature, and the four figures of the validation the closed forms against the master equation at a reduced Lamb-Dicke
+parameter, the slowest relaxation rate against the number of axial levels, the convergence in the axial levels and the independent
+numerical routes. The tables that stay hold numbers that no figure gives: the optimum, its settings and the parameters.
 """
 import os
 import sys
@@ -30,8 +35,40 @@ ANNOTATIONS = (LS.Annotation("axial motion", sublevels=(("ground", 1, (-1,)), ("
 CLAUSES = ["the axial levels n of each clock state"]
 ME, CF, RR = style.COLOR["master equation"], style.COLOR["closed form"], style.COLOR["reduced recoil"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano"), "details/MODEL.md": ("parameters",), "details/BENCHMARK.md": (),
-         "details/OPTIMUM.md": ("optimum", "starts"), "details/FANO.md": ("fano_text",)}
+PAGES = {"README.md": ("summary", "fano", "starts"), "details/MODEL.md": ("parameters",), "details/BENCHMARK.md": (),
+         "details/OPTIMUM.md": ("optimum", "starts_text"), "details/FANO.md": ("fano_text",)}
+# the figures that take the place of tables (core.figures and core.pages): their numbers and image names
+FIGURES = dict(starts=(7, "fig7_starts"), benchmark=(1, "figV1_benchmark"), slowest=(2, "figV2_slowest"), truncation=(3, "figV3_truncation"),
+               routes=(4, "figV4_routes"))
+ROUTES = (("nodes", "n_10ms", "emission pattern: 16 instead of 8 nodes, ⟨n⟩ after 10 ms"),
+          ("nodes", "n_ss", "emission pattern: 16 instead of 8 nodes, stationary ⟨n⟩"),
+          ("krylov", "n_10ms", "Krylov space: 36 instead of 24 vectors"),
+          ("krylov", "n_ss", "stationary state: Krylov space at N = %d, not direct at N = %d" % (T.N_BOUND, T.N_STATIONARY)),
+          ("dense", "n_10ms", "⟨n⟩(t) against the dense generator at N = 16"))
+
+
+def optima_and_validations():
+    """the optimum and the validation of every initial temperature, by its name"""
+    return ({st: optimize.load(RESULTS, optimize.filename("optimum", st)) for st in parameters.STARTS},
+            {st: optimize.load(RESULTS, optimize.filename("validation", st)) for st in parameters.STARTS})
+
+
+def routes(optima, validations):
+    """the independent numerical routes at the optimum of each initial temperature, as rows (text, {start: relative change}) of
+    core.figures.changes_figure: the emission pattern on 16 instead of 8 nodes, for <n> after 10 ms and stationary; a Krylov space of 36
+    instead of 24 vectors; the stationary state from the Krylov space at the N of the optimum instead of the direct solution at N = 20; and
+    the largest relative difference of <n>(t) from 0.1 us to 10 ms against the exact diagonalization of the dense generator, both at N = 16"""
+    rows = []
+    for key, q, text in ROUTES:
+        change = {}
+        for st, v in validations.items():
+            if key == "dense":
+                d = v[key][q]
+                change[st] = max(abs(a / e - 1) for a, e in zip(d["krylov"], d["exact"]))
+            else:
+                change[st] = abs(v[key][q] / optima[st][q] - 1)
+        rows.append((text, change))
+    return rows
 
 
 def source(name):
@@ -83,30 +120,37 @@ def page_content():
                   hot_trunc="%.0f" % (100 * (1 - hot["N=%d" % (N - 4)]["n_10ms"] / hot["N=%d" % N]["n_10ms"])),
                   r_tol="%.1f" % r_tol, sigma_r="%.1f" % sigma, N_kept="%d" % N, recoil="%.2f" % trap.recoil_kHz(config.TRAP_WAVELENGTH_NM))
     vblocks, vvalues = pages.validation_content(o, v, split=True)
-    rows = ["| Ω_p/Ω_c | stationary ⟨n⟩ / (Γ/4Δ)² | W / W(Eq. 0.22) | second rate / W | third rate / W |", "|---|---|---|---|---|"]
-    rows += ["| %.4f | %.4f | %.4f | %.3f | %.3f |" % (p["value"], p["n_ss"] / p["n_ss_closed"], p["W"] / p["W_closed"], p["rates"][1] / p["W"],
-                                                     p["rates"][2] / p["W"])
-             for p in sorted([p for p in pts if p["eta_scale"] == 0.1 and p["kind"] == "ratio"], key=lambda p: p["value"])]
-    vblocks["benchmark_ratio"] = "\n".join(rows)
-    rows = ["| N | slowest rate at η (s⁻¹) | slowest rate at η/10 (s⁻¹) |", "|---|---|---|"]
-    rows += ["| %d | %.1f | %.4f |" % (n, w, ww) for n, w, ww in zip(sl["levels"], sl["W"], sl["W_weak"])]
-    vblocks["slowest"] = "\n".join(rows)
-    rows = ["| Δ/2π (MHz) | stationary ⟨n⟩ / (Γ/4Δ)² | W / W(Eq. 0.22) |", "|---|---|---|"]
-    rows += ["| %g | %.4f | %.4f |" % (p["value"], p["n_ss"] / p["n_ss_closed"], p["W"] / p["W_closed"])
-             for p in sorted([p for p in pts if p["eta_scale"] == 0.1 and p["kind"] == "detuning"], key=lambda p: p["value"])]
-    vblocks["benchmark_detuning"] = "\n".join(rows)
+    # the figures in place of the tables of the validation: the closed forms at eta/10, the slowest rate, the truncation and the routes
+    optima, validations = optima_and_validations()
+    vblocks, bounds = pages.convergence_blocks(optima, validations, CHAPTER, FIGURES["truncation"][1], FIGURES["routes"][1],
+                                               numbers=(FIGURES["truncation"][0], FIGURES["routes"][0]), rows=routes(optima, validations),
+                                               routes_text="The relative change of ⟨n⟩ after 10 ms and of the stationary ⟨n⟩ with 16 instead of 8 "
+                                               "Gauss–Legendre nodes of the emission pattern, of ⟨n⟩ after 10 ms with a Krylov space of 36 "
+                                               "instead of 24 vectors, of the stationary ⟨n⟩ from the Krylov space at the N of the optimum "
+                                               "instead of the direct solution at N = 20, and the largest relative difference of ⟨n⟩(t) from 0.1 "
+                                               "µs to 10 ms against the exact diagonalization of the dense generator, both at N = 16",
+                                               stationary=True)
+    vvalues.update(bounds, start_change=pages.signed(100 * (v["start"]["n_10ms"] / o["n_10ms"] - 1), 1))
+    vblocks["benchmark"] = ("![Closed forms against the master equation at η/10](../images/%s.png)\n\n*__Fig. V1.%d. Closed forms against the "
+                            "master equation at η/10.__ The stationary ⟨n⟩ over the limit (Γ/4Δ)² and the relaxation rate W over that of Eq. "
+                            "(0.22), against the probe ratio (a) and against the detuning at r = %g (c), and the second and third slowest decay "
+                            "rates of the populations over W, against the probe ratio (b), with the values 2 and 3 of a rate equation (dotted).*"
+                            % (FIGURES["benchmark"][1], FIGURES["benchmark"][0], b["weak_ratio"]))
+    vblocks["slowest"] = ("![The slowest relaxation rate](../images/%s.png)\n\n*__Fig. V1.%d. The slowest relaxation rate.__ The slowest decay "
+                          "rate of the populations against the number N of axial levels, at the lattice Lamb–Dicke parameter η and at η/10, "
+                          "with W of Eq. (0.22) at each (dashed).*" % (FIGURES["slowest"][1], FIGURES["slowest"][0]))
     ladder = max(abs(p["rates"][k] / p["W"] - (k + 1)) / (k + 1) for p in weak(0.03) for k in range(3))
     vvalues.update(slow_Delta="%g" % sl["Delta_MHz"], slow_ratio=readme["slow_ratio"], slow_closed=readme["slow_closed"])
     vvalues.update(eta_weak="%.4f" % (0.1 * b["eta"]), bench_Delta="%g" % b["Delta_MHz"], weak_ratio="%g" % b["weak_ratio"],
                    ladder=pages.up(100 * ladder), bench_nss=readme["bench_nss"], bench_W=readme["bench_W"])
-    optima = {st: optimize.load(RESULTS, optimize.filename("optimum", st)) for st in parameters.STARTS}
     for st in ("colder", "hotter"):
         q = optima[st]
         readme.update({"n10_" + st: pages.nval(q["n_10ms"]), "Delta_" + st: "%.1f" % q["settings"]["Delta_MHz"],
                        "ratio_" + st: "%.4f" % q["settings"]["ratio"], "nstart_" + st: "%.3f" % q["nbar_start"],
                        "at_default_" + st: pages.sci(_at_default(st))})
-    blocks = dict(parameters=pages.par_table(CHAPTER, split=True), optimum=pages.optimum_table(o, split=True), starts=pages.starts_table(optima),
+    blocks = dict(parameters=pages.par_table(CHAPTER, split=True), optimum=pages.optimum_table(o, split=True),
                   summary=pages.summary_table(o, None, None, CHAPTER, extra=("tones",)))
+    blocks.update(pages.starts_block(optima, CHAPTER, *FIGURES["starts"]))
     blocks.update(pages.fano_block(spectrum.threelevel(optimize.settings_of(o["refinement"]), MODEL.motion), CHAPTER, 6, "fig6_fano", split=True))
     appendix = dict(power="%g" % (1e3 * config.TRAP_POWER_W), a_c="%.2f" % trap.core_radius_um(), w="%g" % config.MODE_RADIUS_UM,
                     alpha="%.1f" % constants.ALPHA_5S_1064, U="%.2f" % trap.depth_MHz(), U_uK="%.1f" % trap.depth_uK(),
@@ -153,6 +197,63 @@ def benchmark(b):
     figures.save(fig, IMAGES, "fig2_benchmark", [source("benchmark.json")])
 
 
+def benchmark_ratios(b):
+    """the closed forms against the master equation at eta/10, as ratios (Fig. V1.1): the stationary <n> over (Gamma/4 Delta)^2 and W over
+    Eq. (0.22) against the probe ratio (a) and the detuning (c), and the second and third slowest decay rates over W against the probe ratio
+    (b), where the rate equation gives 2 and 3"""
+    weak = lambda kind: sorted([q for q in b["points"] if q["eta_scale"] == 0.1 and q["kind"] == kind], key=lambda q: q["value"])
+    fig, axs = style.figure("two", 6.4, ncols=3)
+    fig.subplots_adjust(left=0.07, right=0.99, bottom=0.2, top=0.78, wspace=0.38)
+    nss = dict(color=RR, lw=1.0, marker="^", ms=3.5)
+    rate = dict(color=RR, lw=1.0, ls=style.DASHED, marker="s", ms=3.0, mfc="white", mew=0.8)
+    for ax, kind in ((axs[0], "ratio"), (axs[2], "detuning")):
+        p = weak(kind)
+        x = [q["value"] for q in p]
+        ax.axhline(1.0, color=style.LIGHT, lw=0.8, ls=figures.DOTTED, zorder=0)
+        ax.plot(x, [q["n_ss"] / q["n_ss_closed"] for q in p], **nss)
+        ax.plot(x, [q["W"] / q["W_closed"] for q in p], **rate)
+        ax.set(xscale="log", ylabel="ratio to the closed form")
+    p = weak("ratio")
+    x = [q["value"] for q in p]
+    second = dict(color=RR, lw=1.0, marker="o", ms=3.0)
+    third = dict(color=RR, lw=1.0, ls=(0, (1.0, 1.5)), marker="D", ms=3.0)
+    for level in (2.0, 3.0):
+        axs[1].axhline(level, color=style.LIGHT, lw=0.8, ls=figures.DOTTED, zorder=0)
+    axs[1].plot(x, [q["rates"][1] / q["W"] for q in p], **second)
+    axs[1].plot(x, [q["rates"][2] / q["W"] for q in p], **third)
+    axs[1].set(xscale="log", ylabel="decay rate / W", ylim=(0.8, 3.4))
+    for ax in axs[:2]:
+        ax.set(xlabel="probe ratio Ω$_p$/Ω$_c$")
+    axs[2].set(xlabel="detuning Δ/2π (MHz)")
+    for ax, letter in zip(axs, "abc"):
+        style.panel(ax, letter)
+    handles = [Line2D([], [], **nss), Line2D([], [], **rate), Line2D([], [], **second), Line2D([], [], **third)]
+    labels = ["(a, c) stationary ⟨n⟩ / (Γ/4Δ)²", "(a, c) W / W of Eq. (0.22)", "(b) second slowest rate", "(b) third slowest rate"]
+    fig.legend(handles, labels, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.0), handlelength=2.4, columnspacing=2.0)
+    figures.save(fig, IMAGES, FIGURES["benchmark"][1], [source("benchmark.json")])
+
+
+def slowest(sl):
+    """the slowest decay rate of the populations against the number of axial levels, at eta and at eta/10, with W of Eq. (0.22) (Fig. V1.2)"""
+    fig, ax = style.figure("one", 6.2)
+    fig.subplots_adjust(left=0.18, right=0.97, bottom=0.19, top=0.8)
+    at = dict(color=ME, lw=1.0, marker="o", ms=3.5)
+    weak = dict(color=RR, lw=1.0, marker="^", ms=3.5)
+    for W in (sl["W_closed"], 1e-2 * sl["W_closed"]):                 # Eq. (0.22) at eta and at eta/10, where W scales as eta^2
+        ax.axhline(W, color=CF, lw=1.0, ls=style.DASHED, zorder=0)
+    ax.plot(sl["levels"], sl["W"], **at)
+    ax.plot(sl["levels"], sl["W_weak"], **weak)
+    for n, w, ww in zip(sl["levels"], sl["W"], sl["W_weak"]):
+        ax.annotate("%.0f" % w, (n, w), textcoords="offset points", xytext=(0, 5), ha="center", va="bottom", fontsize=style.TEXT_MIN_PT)
+        ax.annotate("%.1f" % ww, (n, ww), textcoords="offset points", xytext=(0, -5), ha="center", va="top", fontsize=style.TEXT_MIN_PT)
+    ax.set(yscale="log", ylim=(0.3 * min(sl["W_weak"]), 3 * sl["W_closed"]), xlim=(min(sl["levels"]) - 2, max(sl["levels"]) + 2),
+           xticks=sl["levels"], xlabel="number of axial levels N", ylabel="slowest decay rate (s$^{-1}$)")
+    handles = [Line2D([], [], **at), Line2D([], [], **weak), Line2D([], [], color=CF, lw=1.0, ls=style.DASHED)]
+    fig.legend(handles, ["η = %.3f" % trap.lamb_dicke(), "η/10", "W of Eq. (0.22) at each"], loc="upper center",
+               ncol=3, bbox_to_anchor=(0.55, 1.0), handlelength=2.0, columnspacing=1.2)
+    figures.save(fig, IMAGES, FIGURES["slowest"][1], [source("slowest.json")])
+
+
 if __name__ == "__main__":
     opt = optimize.load(RESULTS, "optimum.json")
     figures.scheme(MODEL, optimize.settings_of(opt["refinement"]), IMAGES, [source("optimum.json")], annotations=ANNOTATIONS)
@@ -163,5 +264,14 @@ if __name__ == "__main__":
                             [source(optimize.filename("optimum", st)) for st in parameters.STARTS])
     figures.fano_figure(spectrum.threelevel(optimize.settings_of(opt["refinement"]), MODEL.motion), IMAGES, [source("optimum.json")],
                         "fig6_fano")
+    # the figures in place of tables: the optimum against the initial temperature, and the validation
+    optima, validations = optima_and_validations()
+    figures.starts_figure(optima, optimize.load(RESULTS, "transfer.json"), IMAGES,
+                          [source(optimize.filename("optimum", st)) for st in optima] + [source("transfer.json")], FIGURES["starts"][1])
+    benchmark_ratios(optimize.load(RESULTS, "benchmark.json"))
+    slowest(optimize.load(RESULTS, "slowest.json"))
+    sources = [source(optimize.filename(kind, st)) for st in optima for kind in ("optimum", "validation")]
+    figures.truncation_figure(optima, validations, IMAGES, sources, FIGURES["truncation"][1], stationary=True)
+    figures.routes_figure(optima, validations, IMAGES, sources, FIGURES["routes"][1], rows=routes(optima, validations))
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

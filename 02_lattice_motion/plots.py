@@ -7,6 +7,11 @@ the dynamics are those of every chapter after chapter 1 (core.figures.manifold_f
 core.pages.chapter_content. The page is split (core.pages, split=True): README.md holds the result, the table of the two optima and every
 figure with a short caption, and the pages of details/ hold the rest (PAGES); core.pages.form_content adds the navigation, the result, the
 bar of the details pages and their contents. The pages are rewritten from page_content(), which checks.py compares with the pages.
+
+Where a figure shows the content of a table better, the figure takes its place (FIGURES, core.pages.table_figure_blocks and
+core.figures.table_figures): the sixth figure shows the optimum against the initial temperature, and the two figures of the validation the
+convergence in the axial levels and the independent numerical routes. The tables that stay hold numbers that no figure gives: the two
+optima, the optimum and the parameters.
 """
 import os
 import sys
@@ -30,8 +35,10 @@ EARLIER = style.MUTED                                                  # the set
 # and its last bound levels, above which an atom is lost
 ANNOTATION_LABELS = ("anharmonic site", "loss above the bound levels")
 CLAUSES = ["the red sideband of the anharmonic site", "the loss above its bound levels"]
-PAGES = {"README.md": ("summary", "fano"), "details/MODEL.md": ("parameters",), "details/OPTIMUM.md": ("optimum", "starts"),
+PAGES = {"README.md": ("summary", "fano", "starts"), "details/MODEL.md": ("parameters",), "details/OPTIMUM.md": ("optimum", "starts_text"),
          "details/FANO.md": ("fano_text",), "details/SIDEBANDS.md": ()}
+# the figures that take the place of tables: their numbers and image names
+FIGURES = dict(starts=(6, "fig6_starts"), truncation="figV1_truncation", routes="figV2_routes")
 
 
 def source(name):
@@ -84,6 +91,10 @@ def sideband_figure(sb, shown=20):
 
 def page_content():
     blocks, readme, vblocks, vvalues = pages.chapter_content(PROBLEM, RESULTS, PREVIOUS, CHAPTER, split=True)
+    tables, vtables, vbounds = pages.table_figure_blocks(PROBLEM, RESULTS, CHAPTER, FIGURES)       # the figures in place of tables
+    blocks.update(tables)
+    vblocks.update(vtables)
+    vvalues.update(vbounds)
     sb = O.load(RESULTS, "sidebands.json")
     lat, harm = np.array(sb["lattice_kHz"]), np.array(sb["harmonic_kHz"])
     c1, c2 = sb["chapter1"], sb["chapter2"]
@@ -125,5 +136,6 @@ def page_content():
 if __name__ == "__main__":
     sideband_figure(O.load(RESULTS, "sidebands.json"))
     figures.manifold_figures(PROBLEM, RESULTS, IMAGES, previous=("optimum of chapter 1", os.path.join(PREVIOUS, "optimum.json")), scheme=False)
+    figures.table_figures(PROBLEM, RESULTS, IMAGES, FIGURES)
     pages.sync_all(HERE, page_content())
     print("figures and pages written")

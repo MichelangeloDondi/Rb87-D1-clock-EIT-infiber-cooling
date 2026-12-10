@@ -45,6 +45,6 @@ Three figures summarize the chapter. Each of the twelve figures stands on the pa
 
 ![Magnetic field](images/fig10_field.png)
 
-*__Fig. 0.10. The magnetic field and its two optima.__ Its two frequency scales (a), the narrow resonances near zero field (b), and the leak transitions at high field (c) ([the magnetic field](details/TWO_FIELD_OPTIMA.md)).*
+*__Fig. 0.10. The magnetic field and its two optima.__ ⟨n⟩ against the field at the two optima of chapter 7 (a), where the atoms are after 10 ms (b), the two frequency scales of the field (c), how fast the tones empty the sublevels into which the atoms leak (d), the narrow resonances near zero field (e), and the leak transitions at high field (f) ([the magnetic field](details/TWO_FIELD_OPTIMA.md)).*
 
 [Chapter 1](../01_three_level/README.md) solves the master equation without expanding the recoil in η and optimizes the settings for ⟨n⟩ after 10 ms.

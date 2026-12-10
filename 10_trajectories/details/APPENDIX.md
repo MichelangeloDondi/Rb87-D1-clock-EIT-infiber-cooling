@@ -50,7 +50,7 @@ The atoms of the cloud are the orbits and starting phases of chapter 9, with the
 \bar n(t) = \frac{\sum_a w_a f_a \bar n_a}{\sum_a w_a f_a}, \qquad \sigma^2(t) = \frac{\sum_a w_a^2 f_a^2 s_a^2 / k_a}{\left(\sum_a w_a f_a\right)^2},
 ```
 
-with n̄_a, s_a² and k_a the mean, the variance and the number of the trajectories of atom a still trapped at t, and f_a = k_a/N_a. The random numbers of each trajectory come from a seed fixed by the run and the index of the trajectory. A run repeated on one machine gives identical results, whereas on another machine the last digits of the linear algebra can move the times of some jumps, which changes the results within their standard errors.
+with n̄_a, s_a² and k_a the mean, the variance and the number of the trajectories of atom a still trapped at t, and f_a = k_a/N_a. The random numbers of each trajectory come from a seed fixed by the run and the index of the trajectory. A run repeated with the same seeds does not give identical results, even on one machine: the last digits of the sums of the linear algebra differ from one run to the next, and they move the times of some jumps, which changes the results within their standard errors.
 
 ## References
 

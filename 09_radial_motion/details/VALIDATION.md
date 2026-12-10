@@ -8,25 +8,17 @@
 **Contents:** [Numerical parameters](#numerical-parameters) · [The model](#the-model) · [Reproduction](#reproduction)
 <!-- end contents -->
 
-Each number of the chapter is compared with a refined computation. The table below is generated from [`results/`](../results/) by [`plots.py`](../plots.py), and [`checks.py`](../checks.py) asserts every comparison. Unless stated otherwise, the values refer to the optimum for the default initial temperature, for the whole cloud, where ⟨n⟩ after 10 ms is <!--v:n10-->2.9 × 10⁻²<!--/v-->.
+Each number of the chapter is compared with a refined computation. The figure below is drawn from [`results/`](../results/) by [`plots.py`](../plots.py), and [`checks.py`](../checks.py) asserts every comparison. Unless stated otherwise, the values refer to the optimum for the initial temperature of 200/30 µK, for the whole cloud, where ⟨n⟩ after 10 ms is <!--v:n10-->2.9 × 10⁻²<!--/v-->.
 
 ## Numerical parameters
 
 Each parameter of the computation is refined in turn: the number of distances from the axis at which the master equation of an atom at rest is solved, the number of its axial levels, the number of orbits and of starting phases, the time step of Eq. (1), and the numerical routes of chapter 8.
 
 <!-- begin routes -->
-| change | relative change of ⟨n⟩ after 10 ms | relative change of the stationary ⟨n⟩ |
-|---|---|---|
-| 28 instead of 19 distances from the axis | 1.2 × 10⁻² | 1.3 × 10⁻² |
-| 38 instead of 32 axial levels at each distance | 4.0 × 10⁻³ | 3.6 × 10⁻³ |
-| (12 + 6) × 6 instead of (8 + 4) × 4 orbits | 1.0 × 10⁻³ | 2.3 × 10⁻⁴ |
-| 32 instead of 16 starting phases of each orbit | 7.1 × 10⁻⁶ | 2.7 × 10⁻⁵ |
-| time step of 1.25 instead of 2.5 µs | 3.4 × 10⁻³ | 6.5 × 10⁻⁶ |
-| emission pattern with 16 instead of 8 Gauss–Legendre nodes | 3.0 × 10⁻¹⁰ | 3.7 × 10⁻¹⁰ |
-| Krylov space of 36 instead of 24 vectors | 1.8 × 10⁻³ | 4.9 × 10⁻⁵ |
-<!-- end routes -->
+![Numerical parameters of the moving cloud](../images/figV1_changes.png)
 
-*Table V9.1. The numerical parameters of the moving cloud at the optimum.*
+*__Fig. V9.1. Numerical parameters of the moving cloud.__ The relative change of ⟨n⟩ after 10 ms (filled) and of the stationary ⟨n⟩ (open) at the optimum when each numerical parameter is refined in turn, on a logarithmic scale.*
+<!-- end routes -->
 
 The largest change is <!--v:worst-->1.3<!--/v--> percent. Each relaxation curve of an atom at rest, computed with <!--v:levels-->32<!--/v--> axial levels, changes by at most <!--v:krylov_curves-->4.3 × 10⁻³<!--/v--> from 50 µs on when six vectors are removed from its Krylov space. Before 50 µs the coherent transient after the light is switched on is resolved less well, and Eq. (1) begins only after it. The fraction of atoms lost in 10 ms is <!--v:lost-->below 10⁻⁴<!--/v-->.
 
@@ -42,7 +34,7 @@ The cut of the population is a choice of the model ([chapter 8](../../08_cloud/d
 
 ```bash
 cd 09_radial_motion
-python run.py      # results/*.json for the default initial temperature, below 0.5 GB per process, needs the results of chapter 8
+python run.py      # results/*.json for the initial temperature of 200/30 µK, below 0.5 GB per process, needs the results of chapter 8
 python plots.py    # images/ and the generated tables and numbers of README.md and of the pages in details/
 python checks.py   # one line PASS or FAIL per check
 ```

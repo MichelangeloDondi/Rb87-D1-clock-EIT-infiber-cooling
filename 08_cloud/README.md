@@ -6,7 +6,7 @@
 
 <!-- begin result -->
 > [!NOTE]
-> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 2.497 to 1.0 × 10⁻¹ in 10 ms, and 93 percent of the atoms end in the axial ground level. At the settings of the optimum of chapter 7, this model gives 1.1, against 5.2 × 10⁻³ in the model of chapter 7.
+> At the optimum for the initial temperature of 200/30 µK, the mean axial occupation ⟨n⟩ falls from 2.497 to 1.0 × 10⁻¹ in 10 ms, and 93 percent of the atoms end in the axial ground level. At the settings of the optimum of chapter 7, this model gives 1.1, against 5.2 × 10⁻³ in the model of chapter 7.
 <!-- end result -->
 
 <!-- begin bar -->
@@ -23,13 +23,13 @@ Up to chapter 7 every atom sits on the fiber axis. This chapter spreads the atom
 | detuning of the control Δ/2π | 45.4 MHz | 32.4 MHz |
 | two-photon detuning of the tones δ/2π | +24.8 kHz | +9.6 kHz |
 | axial magnetic field B | +59 mG | +59 mG |
-| electro-optic modulator: frequency f_EOM, index β | 7810 MHz, 0.333 | 7771 MHz, 1.053 |
-| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2 | −975 MHz, 487 MHz | −936 MHz, 468 MHz |
+| EOM: frequency f_EOM, index β | 7810 MHz, 0.333 | 7771 MHz, 1.053 |
+| frequency shift f_A of the AOM, its drive frequency \|f_A\|/2 | −975 MHz, 487 MHz | −936 MHz, 468 MHz |
 | back-reflection R | 0.50 | 0.50 |
 | forward power at the atoms | 0.125 µW | 0.262 µW |
 <!-- end summary -->
 
-*Table 8.1. The optima of chapters 7 and 8 for the default initial temperature, <!--v:T_radial-->200<!--/v--> µK radial and <!--v:T_axial-->30<!--/v--> µK axial, with every atom initially in |F = 1, m_F = −1⟩. ⟨n⟩ is the mean over the atoms still trapped within the cut of the cloud.*
+*Table 8.1. The optima of chapters 7 and 8 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩. ⟨n⟩ is the mean over the atoms still trapped within the cut of the cloud.*
 
 ![The D1 manifold with the paths through F′ = 1 at the optimum](images/fig1_scheme.png)
 
@@ -45,7 +45,7 @@ Up to chapter 7 every atom sits on the fiber axis. This chapter spreads the atom
 
 ![Cooling dynamics](images/fig4_dynamics.png)
 
-*__Fig. 8.4. Cooling dynamics.__ ⟨n⟩ of the cloud against time from the default initial temperature at its optimum (a), and the populations P_n of the axial levels (b). After 10 ms, ⟨n⟩ lies <!--v:close-->11<!--/v--> percent above its stationary value.*
+*__Fig. 8.4. Cooling dynamics.__ ⟨n⟩ of the cloud against time from 200/30 µK at its optimum (a), and the populations P_n of the axial levels (b). After 10 ms, ⟨n⟩ lies <!--v:close-->11<!--/v--> percent above its stationary value.*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)
@@ -56,7 +56,19 @@ Up to chapter 7 every atom sits on the fiber axis. This chapter spreads the atom
 <!-- begin sites -->
 ![Cooling across the fiber core](images/fig6_sites.png)
 
-*__Fig. 8.6. Cooling across the fiber core.__ ⟨n⟩ after 10 ms of an atom frozen at the distance r from the axis (a), the offset of its narrow resonance from the local red sideband (b), and the radial distribution of the atoms for the three initial temperatures (c). An atom cools best at r = 10.9 µm, and the narrow resonance reaches the red sideband at r = 10.4 µm.*
+*__Fig. 8.6. Cooling across the fiber core.__ ⟨n⟩ after 10 ms of an atom frozen at the distance r from the axis (a), the offset of its narrow resonance from the local red sideband (b), and the radial distribution of the atoms for each initial temperature (c). An atom cools best at r = 10.9 µm, and the narrow resonance reaches the red sideband at r = 10.4 µm.*
 <!-- end sites -->
+
+<!-- begin processes -->
+![Light shifts and scattering of the clock states](images/fig7_shifts.png)
+
+*__Fig. 8.7. Light shifts and scattering of the clock states by each tone.__ Together the tones shift |1,−1⟩ by +7.7 kHz and |2,+1⟩ by −4.5 kHz.*
+<!-- end processes -->
+
+<!-- begin start_states -->
+![Four initial internal states](images/fig8_start_states.png)
+
+*__Fig. 8.8. Four initial internal states.__ Mixtures over several ground sublevels lower ⟨n⟩ after 10 ms by 0.8 to 1.0 percent.*
+<!-- end start_states -->
 
 [Chapter 9](../09_radial_motion/README.md) lets the atoms move on their radial orbits, through the weakly lit edge and the region of best cooling.

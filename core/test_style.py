@@ -194,17 +194,16 @@ def bare(part):
     ax = fig.axes[0]
     o = next(p for p in ax.patches if p.get_gid() == style.GID_OUTLINE)
     a = next(p for p in ax.patches if p.get_gid() == style.GID_ARROW)
-    (o.annotation_parts[0] if part == "border" else a.annotation_parts[2]).set_visible(False)
-    (o.annotation_parts[0] if part == "border" else a.annotation_parts[2]).set_linewidth(0.0)
+    (o.annotation_parts[0] if part == "border" else a.annotation_parts[-1]).set_visible(False)
+    (o.annotation_parts[0] if part == "border" else a.annotation_parts[-1]).set_linewidth(0.0)
     return fig
 
 
 def gray_contrast():
-    """the gray levels (0 black, 1 white) of the red of a block arrow, of its light band over that red, and of the vermilion of the dark
-    states, as a grayscale print renders them (luma of the sRGB values)"""
+    """the gray levels (0 black, 1 white) of the red of a block arrow, of its black edge, and of the vermilion of the dark states, as a
+    grayscale print renders them (luma of the sRGB values)"""
     luma = lambda c: float(np.dot(matplotlib.colors.to_rgb(c), (0.299, 0.587, 0.114)))
-    red, white = luma(style.ANNOTATION), 1.0
-    return red, red + style.LIGHT_ALPHA * (white - red), luma(style.OKABE_ITO["vermilion"])
+    return luma(style.ANNOTATION), luma(style.INK), luma(style.OKABE_ITO["vermilion"])
 
 
 report("an outline without its black border, and a block arrow without its black edge, are refused",
@@ -249,43 +248,81 @@ report("a block arrow cut by the edge of its axes is refused, the same arrow ins
 report("core.style.annotate places the block arrow in free space and passes, and refuses where there is none",
        not refused(free) and raises(crowded))
 def body_turn(v):
-    """the angle by which the body of a block arrow of vertices v turns from its tail to its head, from the direction of its axis at
+    """the angle by which the shaft of a block arrow of vertices v turns from its tail to its head, from the directions of its axis at
     both ends"""
     left, right = style._sides(v)
-    axis = 0.5 * (left + right)[:style.BLOCK_SAMPLES[0]]
+    axis = 0.5 * (left + right)
     t0, t1 = axis[-2] - axis[-1], axis[0] - axis[1]
     return abs(np.arctan2(t0[1], t0[0]) - np.arctan2(t1[1], t1[0]))
 
 
 def design():
-    """the block arrow of annotated() and the one of the legend sample of the annotations: each body turns by BLOCK_BEND from its round
-    tail to its head; the head points along the direction given; the shadow is soft, the faint copies of the arrow at its offset and
-    around it; and the light and the shade follow the curve. Returns (the turn of the arrow, of the sample, the copies of the shadow, the
-    bands of light and shade, the heading of the arrow)"""
+    """the block arrow of annotated() and the one of the legend sample of the annotations: each shaft is straight and of one width, the
+    head points along the direction given; the arrow is flat red, with no part but its shadow and its edge; and the shadow is soft, the
+    faint copies of the arrow at its offset and around it, beneath the arrow. Returns (the turn of the arrow, of the sample, the breaches
+    of their shapes, the copies of the shadow, the parts of the arrow, the heading of the arrow, whether the shadow lies beneath it)"""
     fig = annotated()
     a = next(p for p in fig.axes[0].patches if p.get_gid() == style.GID_ARROW)
     v = style._display(a)
-    shadow, light, _ = a.annotation_parts
+    shadow, _ = a.annotation_parts
     key, label, handler = style.legend_entry()
     leg = fig.axes[0].legend([key], [label], handler_map=handler, loc="lower right")
     fig.canvas.draw()
     sample = next(iter(leg.findobj(lambda c: c.get_gid() == style.GID_KEY and type(c).__name__ == "Polygon" and c.get_fill() and
                                    matplotlib.colors.to_hex(c.get_facecolor()) == style.ANNOTATION.lower())))
-    out = body_turn(v), body_turn(sample.get_xy()), len(shadow.get_paths()), len(light.get_paths()), style.block_heading(v)
+    out = (body_turn(v), body_turn(sample.get_xy()), style.block_shape_problems(v) + style.block_shape_problems(sample.get_xy()),
+           len(shadow.get_paths()), len(a.annotation_parts), style.block_heading(v), shadow.get_zorder() < a.get_zorder())
     plt.close(fig)
     return out
 
 
-turn, sample_turn, copies, bands, heading = design()
-report("the block arrow curves: its body turns by BLOCK_BEND from its round tail to its head, which points along its direction, with a soft "
-       "shadow of faint copies and a light and a shade that follow the curve; the legend sample has the same curve",
-       abs(turn - style.BLOCK_BEND) < 0.05 and abs(sample_turn - style.BLOCK_BEND) < 0.05 and copies == 1 + 2 * style.SHADOW_RINGS and
-       bands == len(style.LIGHT_BANDS) + 1 and np.allclose(heading, (1.0, 0.0), atol=1e-6) and
-       abs(1.0 - np.prod([1.0 - b[2] for b in style.LIGHT_BANDS]) - style.LIGHT_ALPHA) < 1e-9,
-       "the body turns by %.3f rad in the figure and %.3f in the legend" % (turn, sample_turn))
-red, lit, verm = gray_contrast()
-report("in grayscale the light band reads apart from the red of a block arrow, and the red apart from the vermilion",
-       lit - red > 0.2 and verm - red > 0.15, "gray %.2f, lit %.2f, vermilion %.2f" % (red, lit, verm))
+def changed(how):
+    """the annotated figure with its block arrow changed: 'light', a white band clipped to it, as the highlight of a glossy arrow,
+    'taper', a shaft that narrows to half its width at the tail, 'bend', a shaft that turns by twice BLOCK_BEND, 'translucent', a body
+    half transparent, or 'shadow', no shadow"""
+    from matplotlib.collections import PolyCollection
+    fig = annotated()
+    ax = fig.axes[0]
+    a = next(p for p in ax.patches if p.get_gid() == style.GID_ARROW)
+    v = style._display(a)
+    if how == "light":
+        band = PolyCollection([ax.transData.inverted().transform(v[:len(v) // 2])], facecolors=[(1.0, 1.0, 1.0, 0.4)],
+                              zorder=a.get_zorder() + 0.01)
+        ax.add_collection(band)
+        band.set_clip_path(a)
+    elif how == "taper":
+        k = (len(v) - 4) // 2
+        for j, f in enumerate(1.0 - 0.5 * np.arange(k) / (k - 1)):
+            p, q = 2 + j, len(v) - 3 - j
+            mid = 0.5 * (v[p] + v[q])
+            v[p], v[q] = mid + f * (v[p] - mid), mid + f * (v[q] - mid)
+        style.move_block(a, v)
+    elif how == "bend":
+        saved = style.BLOCK_BEND
+        try:
+            style.BLOCK_BEND = 2 * saved
+            style._block_shape.cache_clear()
+            style.move_block(a, style.block_polygon(v[0], style.block_heading(v), fig.dpi / 72, bend=1))
+        finally:
+            style.BLOCK_BEND = saved
+            style._block_shape.cache_clear()
+    elif how == "translucent":
+        a.set_alpha(0.6)
+    elif how == "shadow":
+        a.annotation_parts[0].set_visible(False)
+    return fig
+
+
+turn, sample_turn, shape, copies, parts, heading, beneath = design()
+report("the block arrow is that of a slide: a straight shaft of one width under its head, which points along its direction, flat red with "
+       "only its thin black edge and a soft shadow of faint copies beneath it; the legend sample has the same shape",
+       turn < 1e-9 and sample_turn < 1e-9 and not shape and copies == 1 + 2 * style.SHADOW_RINGS and parts == 2 and beneath and
+       np.allclose(heading, (1.0, 0.0), atol=1e-6), "the shaft turns by %.3g rad in the figure and %.3g in the legend" % (turn, sample_turn))
+report("a block arrow with a highlight, a tapered or a strongly bent shaft, a translucent body or no shadow is refused",
+       all(refused(lambda h=h: changed(h)) for h in ("light", "taper", "bend", "translucent", "shadow")) and not refused(annotated))
+red, ink, verm = gray_contrast()
+report("in grayscale the red of a block arrow reads apart from its black edge and from the vermilion",
+       red - ink > 0.2 and verm - red > 0.15, "gray %.2f, edge %.2f, vermilion %.2f" % (red, ink, verm))
 with tempfile.TemporaryDirectory() as tmp:
     style.save(clean(), os.path.join(tmp, "f"))
     img = plt.imread(os.path.join(tmp, "f.png"))

@@ -19,5 +19,33 @@
  },
  "fig6_fano": {
   "../results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390"
+ },
+ "fig7_starts": {
+  "../results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
+  "../results/optimum_colder.json": "b584432db504028e65b017d640e6a8797176d08935b02a45dd6282df4e2fdc2b",
+  "../results/optimum_hotter.json": "29cebd55e84af7cea5087c4cf6424b73de920158d3d8321c3fde27ae47e50abe",
+  "../results/transfer.json": "94cf1fa22a7a266b6103ed87303aaaa286734f1df0f8a732fae04f361a93cb22"
+ },
+ "figV1_benchmark": {
+  "../results/benchmark.json": "6b55ef729cd8e904e4f81b07c20c0a12734d884ff1b3f14d6b7c916256de226f"
+ },
+ "figV2_slowest": {
+  "../results/slowest.json": "83c7f0adfd3d41df1b8ec4e9714aa5e7ad3d2817afc4945f3648e1d991195418"
+ },
+ "figV3_truncation": {
+  "../results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
+  "../results/optimum_colder.json": "b584432db504028e65b017d640e6a8797176d08935b02a45dd6282df4e2fdc2b",
+  "../results/optimum_hotter.json": "29cebd55e84af7cea5087c4cf6424b73de920158d3d8321c3fde27ae47e50abe",
+  "../results/validation.json": "c58fb384b5158731ca709360db6c22d9c0468229660b67a7871d964e04120e9a",
+  "../results/validation_colder.json": "ab1938a4eb4bf315017fcff9bcd768372d90aeff974a9b3101cd9daa6302fb19",
+  "../results/validation_hotter.json": "311c9db98a498a50500139b6b1249ca9a01477ec31eaa732d4a40de91ded3607"
+ },
+ "figV4_routes": {
+  "../results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
+  "../results/optimum_colder.json": "b584432db504028e65b017d640e6a8797176d08935b02a45dd6282df4e2fdc2b",
+  "../results/optimum_hotter.json": "29cebd55e84af7cea5087c4cf6424b73de920158d3d8321c3fde27ae47e50abe",
+  "../results/validation.json": "c58fb384b5158731ca709360db6c22d9c0468229660b67a7871d964e04120e9a",
+  "../results/validation_colder.json": "ab1938a4eb4bf315017fcff9bcd768372d90aeff974a9b3101cd9daa6302fb19",
+  "../results/validation_hotter.json": "311c9db98a498a50500139b6b1249ca9a01477ec31eaa732d4a40de91ded3607"
  }
 }

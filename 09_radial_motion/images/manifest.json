@@ -19,5 +19,12 @@
  },
  "fig6_orbits": {
   "../results/orbits.json": "add7e76c8d0c02f93b7bf070a76808ee73ee1adef8fd47bc804e783f26fe79cc"
+ },
+ "fig7_shifts": {
+  "../results/optimum.json": "974301b8af671e9d9520288b7a2309f3e20c5f155bdfeb2de3add828aaec9a53"
+ },
+ "figV1_changes": {
+  "../results/optimum.json": "974301b8af671e9d9520288b7a2309f3e20c5f155bdfeb2de3add828aaec9a53",
+  "../results/validation.json": "2c0372d72bc9538d355c0a4b45591b593079be4faf49f1f7eaa2436e06d14eac"
  }
 }

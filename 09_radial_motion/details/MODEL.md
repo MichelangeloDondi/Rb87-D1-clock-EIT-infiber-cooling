@@ -50,7 +50,7 @@ In the experiment the radial temperature is that of the loading: the adiabatic c
 
 ![The D1 manifold with the paths through F′ = 1 at the optimum](../images/fig1_scheme.png)
 
-*__Fig. 9.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ The optimum of [Table 9.5](OPTIMUM.md), for an atom on the fiber axis. (a) Both Λ systems of the probe and the control are coherent through both excited hyperfine levels: the clock pair through |2′,0⟩ and |1′,0⟩ (vermilion), and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple), each with the dark state of its two shaded ground sublevels. The settings of the modulators stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum, averaged over the atoms of the cloud. An excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it, evaluated with the couplings on the fiber axis. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right: the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of Table 9.2, and a label at the edge of a panel names a virtual level that lies beyond the panel.*
+*__Fig. 9.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ The optimum of [Table 9.4](OPTIMUM.md), for an atom on the fiber axis. (a) Both Λ systems of the probe and the control are coherent through both excited hyperfine levels: the clock pair through |2′,0⟩ and |1′,0⟩ (vermilion), and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple), each with the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The gray figures next to the sublevels are their populations after 10 ms at the optimum, averaged over the atoms of the cloud. An excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it, evaluated with the couplings on the fiber axis. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right: the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them, drawn with the slope they have in (a) and therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of Table 9.2, and a label at the edge of a panel names a virtual level that lies beyond the panel.*
 
 <!-- begin transitions -->
 | arrow | tone | transition | dipole | Ω/2π (MHz) | D/2π (MHz) | s |
@@ -130,15 +130,10 @@ The arrow names the letter of Fig. 9.1 and the excited hyperfine level F′ that
 
 ## Clock-state light shifts and scattering
 
-<!-- begin processes -->
-| tone | light shift of \\|1,−1⟩/2π (kHz) | light shift of \\|2,+1⟩/2π (kHz) | rate out of \\|1,−1⟩ (s⁻¹) | rate out of \\|2,+1⟩ (s⁻¹) |
-|---|---|---|---|---|
-| control | −4.31 | +0.00 | 2.3 × 10¹ | 0 |
-| probe | +0.00 | +0.05 | 0 | 2.8 × 10⁻¹ |
-| F = 1 repumper | +2.24 | +0.27 | 8.2 × 10¹ | 1.2 |
-| F = 2 repumper | −0.67 | −5.31 | 3.3 | 2.1 × 10² |
-<!-- end processes -->
+<!-- begin processes_text -->
+![Light shifts and scattering of the clock states](../images/fig7_shifts.png)
 
-*Table 9.4. The light shift of each clock state by each tone, and the rate at which the tone excites it, through the couplings that the master equation eliminates, at the optimum, for an atom on the fiber axis.*
+*__Fig. 9.7. Light shifts and scattering of the clock states by each tone.__ At the optimum, for an atom on the fiber axis, through the couplings that the master equation eliminates. (a) The light shift of |1,−1⟩ (filled) and of |2,+1⟩ (hatched) by each tone and by the four together, and (b) the rate at which each tone excites them, on a logarithmic scale. A 0 marks a tone whose couplings to a clock state all lie in its coherent block, which the master equation keeps.*
+<!-- end processes_text -->
 
-The tones shift |1,−1⟩ by <!--v:shift_g1-->−2.7<!--/v--> kHz and |2,+1⟩ by <!--v:shift_g2-->−5.0<!--/v--> kHz. Through the same couplings the tones empty |1,−1⟩, the main component of the dark state, at <!--v:rate_g1-->1.1 × 10²<!--/v--> s⁻¹, the largest share through the <!--v:dominant-->F = 1 repumper<!--/v--> (<!--v:rate_dominant-->8.2 × 10¹<!--/v--> s⁻¹). After 10 ms a fraction <!--v:outside-->0.17<!--/v--> of the atoms of the cloud is outside the clock pair, mostly in <!--v:outside_1-->|1,0⟩<!--/v--> (<!--v:outside_1_pop-->0.13<!--/v-->) and <!--v:outside_2-->|1,+1⟩<!--/v--> (<!--v:outside_2_pop-->0.03<!--/v-->).
+Together the tones shift |1,−1⟩ by <!--v:shift_g1-->−2.7<!--/v--> kHz and |2,+1⟩ by <!--v:shift_g2-->−5.0<!--/v--> kHz on the axis (Fig. 9.7a). Through the same couplings the tones empty |1,−1⟩, the main component of the dark state, at <!--v:rate_g1-->1.1 × 10²<!--/v--> s⁻¹, the largest share through the <!--v:dominant-->F = 1 repumper<!--/v--> (<!--v:rate_dominant-->8.2 × 10¹<!--/v--> s⁻¹, Fig. 9.7b). After 10 ms a fraction <!--v:outside-->0.17<!--/v--> of the atoms of the cloud is outside the clock pair, mostly in <!--v:outside_1-->|1,0⟩<!--/v--> (<!--v:outside_1_pop-->0.13<!--/v-->) and <!--v:outside_2-->|1,+1⟩<!--/v--> (<!--v:outside_2_pop-->0.03<!--/v-->).

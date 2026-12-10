@@ -8,36 +8,29 @@
 **Contents:** [Axial-motion truncation](#axial-motion-truncation) · [Numerical routes](#numerical-routes) · [Model approximations](#model-approximations) · [Reproduction](#reproduction)
 <!-- end contents -->
 
-Each number of the chapter is compared with a refined computation or with a model that removes one of its approximations. The tables below are generated from [`results/`](../results/) by [`plots.py`](../plots.py), and [`checks.py`](../checks.py) asserts every comparison. Unless stated otherwise, the values refer to the optimum for the default initial temperature after 10 ms.
+Each number of the chapter is compared with a refined computation or with a model that removes one of its approximations. The figures below are drawn from [`results/`](../results/) by [`plots.py`](../plots.py), and [`checks.py`](../checks.py) asserts every comparison. Unless stated otherwise, the values refer to the optimum for the initial temperature of 200/30 µK after 10 ms.
 
 ## Axial-motion truncation
 
 The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->46<!--/v--> bound levels of the lattice site (chapter 2). A recoil into higher levels is counted as loss. The test removes levels and never adds them, since added levels would lie above the top of the site.
 
 <!-- begin truncation -->
-| N | ⟨n⟩ after 10 ms |
-|---|---|
-| 38 | 4.9654 × 10⁻³ |
-| 42 | 4.9658 × 10⁻³ |
-| 46 | 4.9660 × 10⁻³ |
+![Convergence in the axial levels](../images/figV1_truncation.png)
+
+*__Fig. V6.1. Convergence in the axial levels.__ (a) ⟨n⟩ after 10 ms at the optimum of each initial temperature with 38, 42 and 46 axial levels, and (b) its relative change from its value with N = 46.*
 <!-- end truncation -->
 
-*Table V6.1. ⟨n⟩ after 10 ms against the number of axial levels.*
-
-Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->less than 0.05<!--/v--> percent, and removing eight by <!--v:change_below8-->less than 0.05<!--/v--> percent. The fraction of atoms lost in 10 ms is <!--v:lost-->6.0 × 10⁻⁸<!--/v-->. From the hotter initial temperature, whose thermal distribution reaches the top of the site, removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below_hotter-->0.2<!--/v--> percent. This measures the weight of the highest bound levels, which lie close to the top of the site and tunnel to the neighboring sites, and not a truncation of the basis.
+Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->less than 0.05<!--/v--> percent, and removing eight by <!--v:change_below8-->less than 0.05<!--/v--> percent. The fraction of atoms lost in 10 ms is <!--v:lost-->6.0 × 10⁻⁸<!--/v-->. From the initial temperature of 400/60 µK, whose thermal distribution reaches the top of the site, removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below_hotter-->0.2<!--/v--> percent. This measures the weight of the highest bound levels, which lie close to the top of the site and tunnel to the neighboring sites, and not a truncation of the basis.
 
 ## Numerical routes
 
 <!-- begin routes -->
-| check | result |
-|---|---|
-| emission pattern with 16 instead of 8 Gauss–Legendre nodes | relative change 6.3 × 10⁻¹⁰ of ⟨n⟩ after 10 ms |
-| Krylov space of 36 instead of 24 vectors | relative change 4.9 × 10⁻⁹ of ⟨n⟩ after 10 ms |
-| stationary state at 29 instead of 20 axial levels | relative change 1.8 × 10⁻⁷ of the stationary ⟨n⟩ |
-| recomputation of the optimum from the stored settings | agreement within 10⁻⁶ |
+![Independent numerical routes](../images/figV2_routes.png)
+
+*__Fig. V6.2. Independent numerical routes.__ The relative change of ⟨n⟩ after 10 ms with 16 instead of 8 Gauss–Legendre nodes of the emission pattern and with a Krylov space of 36 instead of 24 vectors, and of the stationary ⟨n⟩ with 29 instead of 20 axial levels, at the optimum of each initial temperature, on a logarithmic scale.*
 <!-- end routes -->
 
-*Table V6.2. Independent numerical routes at the optimum.*
+The largest relative change of a route is below <!--v:routes_largest-->3 × 10⁻⁷<!--/v-->. [`checks.py`](../checks.py) also recomputes ⟨n⟩ after 10 ms at the stored settings of the optimum for 200/30 µK, and requires agreement with the stored value within 10⁻⁶.
 
 ## Model approximations
 
@@ -49,7 +42,7 @@ The two coherent blocks are tested in [`core/test_d1.py`](../../core/test_d1.py)
 
 ```bash
 cd 06_second_dark_state
-python run.py      # results/*.json for the three initial temperatures, below 0.3 GB per process, needs the results of chapter 5
+python run.py      # results/*.json for the initial temperatures of 100/15, 200/30 and 400/60 µK, below 0.3 GB per process, needs the results of chapter 5
 python plots.py    # images/ and the generated tables and numbers of README.md and of the pages in details/
 python checks.py   # one line PASS or FAIL per check
 ```

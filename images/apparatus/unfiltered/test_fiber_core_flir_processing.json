@@ -1,0 +1,40 @@
+{
+ "photograph": "unfiltered/test_fiber_core_flir.png, the photograph as recorded: 720 x 540 pixels, 8 bits",
+ "camera": "FLIR Blackfly S camera, 720 x 540 pixels, 8 bits",
+ "processed": "test_fiber_core_flir.png, 8 bits",
+ "step_1_fringes": {
+  "method": "local",
+  "envelope_px": 20.0,
+  "significance": 5.0,
+  "free_significance": 5.5,
+  "band_width_cycles_per_px": 0.006,
+  "floor": 0.02,
+  "protect": 1.5,
+  "refine": 1,
+  "lattice_hint_cycles_per_px": null,
+  "program": "tools/fringe_filter.py, method local (local_filter)",
+  "lattice": "none: free peaks only",
+  "region_disk_px": [363.29, 303.57, 214.2],
+  "region_meaning": "center (column, row) and radius of the disk where the fringes are sought and removed",
+  "removed_wave_vectors_cycles_per_px": [[0.01466, -0.01724], [0.03353, 0.00074], [0.01691, 0.01736]],
+  "removed_periods_px": [44.18, 29.81, 41.26],
+  "removed_heights_over_local_spectrum": [23.6, 16.1, 6.47],
+  "second_pass_wave_vectors_cycles_per_px": [[0.04196, 0.00277]],
+  "median_gain": [1.0, 1.0, 1.0, 1.0],
+  "rms_change_in_the_region_counts": 4.469,
+  "largest_change_outside_the_region_counts": 0.0,
+  "frequency_convention": "cycles per pixel, fx along the columns and fy along the rows"
+ },
+ "step_2_illumination": {
+  "model": "exp(a + b x + c y), x and y from the center of the core in units of its inscribed radius, x along the columns and y along the rows",
+  "fitted_to": "the logarithm of the image after step 1, smoothed by a Gaussian of 12 pixels, beyond 1.08 inscribed radii of the core",
+  "a_b_c": [4.4215, 0.1225, -0.0995],
+  "divided_by": "exp(b x + c y), 1 at the center of the core",
+  "factor_range_over_the_frame": [0.747, 1.373]
+ },
+ "step_3_stretch": {
+  "percentiles": [0.5, 99.9],
+  "levels_mapped_to_0_and_255": [40.11, 167.9]
+ },
+ "unchanged": "the dust specks and their rings, the scratches and the noise stay: step 1 changes the image only in the bands of the fringes and only inside the disk, step 2 multiplies it by a smooth factor and step 3 maps its levels linearly"
+}

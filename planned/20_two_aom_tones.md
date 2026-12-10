@@ -1,4 +1,4 @@
-# 20. Two tones on the acousto-optic modulator
+# 20. Two tones on the AOM
 
 [← All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

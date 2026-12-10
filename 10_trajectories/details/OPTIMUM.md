@@ -22,9 +22,9 @@
 | probe ratio Ω_p/Ω_c | 0.113 |
 | Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.30 |
 | magnetic field along the fiber axis B | +55 mG |
-| acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −956 MHz, 478 MHz, −1, held |
+| AOM, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −956 MHz, 478 MHz, −1, held |
 | back-reflection R, a setting of at most 0.5 | 0.50, at this bound, held |
-| electro-optic modulator: f_EOM, index β | 7791 MHz, 0.532 |
+| EOM: f_EOM, index β | 7791 MHz, 0.532 |
 | forward power at the atoms | 0.141 µW |
 | repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1810 MHz, −102 MHz |
 | ⟨n⟩ after 10 ms | (1.817 ± 0.033) × 10⁻² |
@@ -48,7 +48,7 @@ The search is a compass search from the optimum of chapter 9 over the detuning, 
 
 ![Cooling at the optimum](../images/fig4_optimum.png)
 
-*__Fig. 10.4. Cooling at the optimum.__ (a) ⟨n⟩ against time from the default initial temperature, at the optimum, the mean of <!--v:count-->99993<!--/v--> trajectories with its standard error (band), and its mean over the last 5 ms (dotted). At the optimum of chapter 9, the trajectories (dash-dotted, with band) and the quasi-static description of that chapter (dashed). (b) The change of ⟨n⟩ after 10 ms one step up and one step down in each coordinate of the search, from its last center, with the standard errors of the differences.*
+*__Fig. 10.4. Cooling at the optimum.__ (a) ⟨n⟩ against time from 200/30 µK, at the optimum, the mean of <!--v:count-->99993<!--/v--> trajectories with its standard error (band), and its mean over the last 5 ms (dotted). At the optimum of chapter 9, the trajectories (dash-dotted, with band) and the quasi-static description of that chapter (dashed). (b) The change of ⟨n⟩ after 10 ms one step up and one step down in each coordinate of the search, from its last center, with the standard errors of the differences.*
 
 ## Cooling beyond 10 ms
 

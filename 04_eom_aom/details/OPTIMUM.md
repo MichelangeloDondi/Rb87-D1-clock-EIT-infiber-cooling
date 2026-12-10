@@ -22,9 +22,9 @@
 | probe ratio Ω_p/Ω_c | 0.117 |
 | Ω²/[4ω_z(Δ + ω_z)] with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z | 1.06 |
 | magnetic field along the fiber axis B | none |
-| acousto-optic modulator, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −925 MHz, 462 MHz, −1 |
+| AOM, passed twice by the backward beam: shift f_A, drive frequency \|f_A\|/2, diffraction order | −925 MHz, 462 MHz, −1 |
 | back-reflection R, a setting of at most 0.5 | 0.50, at this bound |
-| electro-optic modulator: f_EOM, index β | 7760 MHz, 0.550 |
+| EOM: f_EOM, index β | 7760 MHz, 0.550 |
 | forward power at the atoms | 0.088 µW |
 | repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +1770 MHz, −80 MHz |
 | ⟨n⟩ after 10 ms | 3.3 × 10⁻² |
@@ -32,9 +32,9 @@
 | stationary ⟨n⟩ | 3.1 × 10⁻² |
 <!-- end optimum -->
 
-*Table 4.5. The optimum for the default initial temperature, and the settings of the apparatus that realize it.*
+*Table 4.4. The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it.*
 
-The optimum takes the largest back-reflection, R = <!--v:R-->0.5<!--/v-->, and a small modulation index, β = <!--v:beta-->0.550<!--/v-->. There the F = 1 repumper, which the modulators tie to the probe, is as weak as they allow, and <!--v:inside-->0.96<!--/v--> of the atoms remain in the clock pair after 10 ms. The backward beam is shifted by f_A = <!--v:aom-->−925<!--/v--> MHz, and the electro-optic modulator runs at f_EOM = <!--v:eom-->7760<!--/v--> MHz.
+The optimum takes the largest back-reflection, R = <!--v:R-->0.5<!--/v-->, and a small modulation index, β = <!--v:beta-->0.550<!--/v-->. There the F = 1 repumper, which the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) tie to the probe, is as weak as they allow, and <!--v:inside-->0.96<!--/v--> of the atoms remain in the clock pair after 10 ms. The backward beam is shifted by f_A = <!--v:aom-->−925<!--/v--> MHz, and the EOM runs at f_EOM = <!--v:eom-->7760<!--/v--> MHz.
 
 ## Map
 
@@ -52,34 +52,22 @@ A common change of the powers of the control and the probe by <!--v:power_step--
 
 ![Cooling at the optimum and its tolerances](../images/fig3_optimum.png)
 
-*__Fig. 4.3. Cooling at the optimum and its tolerances.__ (a) ⟨n⟩ against time from the default initial temperature, at the optimum, and at the optimum of chapter 3 in its own model and, realized with one laser, in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning between the light-shifted clock states, around the optimum.*
+*__Fig. 4.3. Cooling at the optimum and its tolerances.__ (a) ⟨n⟩ against time from 200/30 µK, at the optimum, and at the optimum of chapter 3 in its own model and, realized with one laser, in the model of this chapter. (b, c) ⟨n⟩ after 10 ms and in the stationary state against a common change of the powers of the control and the probe, and against the two-photon detuning between the light-shifted clock states, around the optimum.*
 
 ## Initial temperature
 
-<!-- begin starts -->
-| | 100/15 µK | 200/30 µK | 400/60 µK |
-|---|---|---|---|
-| initial ⟨n⟩ | 0.632 | 1.680 | 3.969 |
-| Δ/2π (MHz) | 32.0 | 28.5 | 26.0 |
-| δ_eff/2π (kHz) | +5.8 | +6.8 | +6.8 |
-| Ω_c/2π (MHz) | 6.34 | 6.02 | 5.74 |
-| probe ratio Ω_p/Ω_c | 0.0878 | 0.117 | 0.142 |
-| narrow width γ₊/2π (kHz) | 55.28 | 62.85 | 68.87 |
-| f_A, drive \|f_A\|/2 (MHz) | −950, 475 | −925, 462 | −908, 454 |
-| back-reflection R | 0.50 | 0.50 | 0.50 |
-| ⟨n⟩ after 10 ms | 3.0 × 10⁻² | 3.3 × 10⁻² | 3.6 × 10⁻² |
-| stationary ⟨n⟩ | 2.9 × 10⁻² | 3.1 × 10⁻² | 3.4 × 10⁻² |
-| fraction lost in 10 ms | 8.8 × 10⁻⁸ | 8.5 × 10⁻⁶ | 6.3 × 10⁻⁴ |
-<!-- end starts -->
+<!-- begin starts_text -->
+![The optimum against the initial temperature](../images/fig7_starts.png)
 
-*Table 4.6. The optimum for each initial temperature, radial/axial.*
+*__Fig. 4.7. The optimum against the initial temperature.__ The optimum of each initial temperature, radial/axial, found by its own search. (a) The initial ⟨n⟩. (b) ⟨n⟩ after 10 ms and in the stationary state, and after 10 ms at the settings of the optimum for 200/30 µK (squares). (c) The fraction of atoms lost in 10 ms, with an upper bound where it lies below the resolution of the master equation. (d to i) The detuning Δ/2π of the control, its Rabi frequency Ω_c/2π, the probe ratio Ω_p/Ω_c, the width γ₊/2π of the narrow dressed state, the two-photon detuning δ_eff/2π between the light-shifted clock states and the frequency shift f_A of the backward beam. The back-reflection R is 0.50, at its bound, at every initial temperature.*
+<!-- end starts_text -->
 
-At the settings of the default optimum, the colder and the hotter initial temperatures reach ⟨n⟩ after 10 ms = <!--v:at_default_colder-->3.15 × 10⁻²<!--/v--> and <!--v:at_default_hotter-->4.50 × 10⁻²<!--/v-->, and their own optima lower these by factors of <!--v:gain_colder-->1.06<!--/v--> and <!--v:gain_hotter-->1.27<!--/v-->, to <!--v:n10_colder-->3.0 × 10⁻²<!--/v--> and <!--v:n10_hotter-->3.6 × 10⁻²<!--/v-->. At its own optimum the narrow resonance is γ₊/2π = <!--v:width_colder-->55.28<!--/v--> kHz wide for the colder initial temperature and <!--v:width_hotter-->68.87<!--/v--> kHz for the hotter one, against <!--v:width-->62.85<!--/v--> kHz for the default one.
+At the settings of the optimum for 200/30 µK, the initial temperatures of 100/15 and 400/60 µK reach ⟨n⟩ after 10 ms = <!--v:at_default_colder-->3.15 × 10⁻²<!--/v--> and <!--v:at_default_hotter-->4.50 × 10⁻²<!--/v-->, and their own optima lower these (Fig. 4.7b) by factors of <!--v:gain_colder-->1.06<!--/v--> and <!--v:gain_hotter-->1.27<!--/v-->, to <!--v:n10_colder-->3.0 × 10⁻²<!--/v--> and <!--v:n10_hotter-->3.6 × 10⁻²<!--/v-->. At its own optimum the narrow resonance is γ₊/2π = <!--v:width_colder-->55.28<!--/v--> kHz wide for 100/15 µK and <!--v:width_hotter-->68.87<!--/v--> kHz for 400/60 µK, against <!--v:width-->62.85<!--/v--> kHz for 200/30 µK (Fig. 4.7g).
 
-![Cooling from the three initial temperatures](../images/fig4_dynamics.png)
+![Cooling from each initial temperature](../images/fig4_dynamics.png)
 
-*__Fig. 4.4. Cooling from the three initial temperatures.__ (a) ⟨n⟩ against time from the three initial temperatures, each at its own optimum. (b) The populations P_n of the axial levels from the default initial temperature at its optimum, at <!--v:dynamics_times-->0, 0.3, 1, 3 and 10<!--/v--> ms.*
+*__Fig. 4.4. Cooling from 100/15, 200/30 and 400/60 µK.__ (a) ⟨n⟩ against time from each initial temperature, at its own optimum. (b) The populations P_n of the axial levels from 200/30 µK at its optimum, at <!--v:dynamics_times-->0, 0.3, 1, 3 and 10<!--/v--> ms.*
 
 ## Two basins of the search
 
-⟨n⟩ after 10 ms has two basins in the settings of the modulators ([Appendix D](APPENDIX.md#d-optimum-search)). With a small back-reflection, the probe takes its power from the upper sideband of a strong forward beam at a large modulation index, and the F = 1 repumper is strong. The best optimum of this basin, which the searches begun at the optimum of chapter 3 reach, gives <!--v:other_basin-->9.19 × 10⁻²<!--/v--> after 10 ms. At the largest back-reflection the F = 1 repumper is weak and the modulation index small, and the optimum moves to a small detuning, Δ/2π = <!--v:Delta-->28.5<!--/v--> MHz, where the narrow resonance is <!--v:width-->62.85<!--/v--> kHz wide. Its stationary ⟨n⟩, <!--v:nss-->3.1 × 10⁻²<!--/v-->, lies <!--v:above_floor-->12<!--/v--> times above the limit (Γ/4Δ)² = <!--v:floor-->2.5 × 10⁻³<!--/v--> of the narrow resonance, because the scattering from the dark state and the slower repumping heat the motion.
+⟨n⟩ after 10 ms has two basins in the settings of the EOM and the AOM ([Appendix D](APPENDIX.md#d-optimum-search)). With a small back-reflection, the probe takes its power from the upper sideband of a strong forward beam at a large modulation index, and the F = 1 repumper is strong. The best optimum of this basin, which the searches begun at the optimum of chapter 3 reach, gives <!--v:other_basin-->9.19 × 10⁻²<!--/v--> after 10 ms. At the largest back-reflection the F = 1 repumper is weak and the modulation index small, and the optimum moves to a small detuning, Δ/2π = <!--v:Delta-->28.5<!--/v--> MHz, where the narrow resonance is <!--v:width-->62.85<!--/v--> kHz wide. Its stationary ⟨n⟩, <!--v:nss-->3.1 × 10⁻²<!--/v-->, lies <!--v:above_floor-->12<!--/v--> times above the limit (Γ/4Δ)² = <!--v:floor-->2.5 × 10⁻³<!--/v--> of the narrow resonance, because the scattering from the dark state and the slower repumping heat the motion.

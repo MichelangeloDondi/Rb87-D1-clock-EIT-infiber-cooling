@@ -6,7 +6,7 @@
 
 <!-- begin result -->
 > [!NOTE]
-> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 1.680 to 5.0 × 10⁻³ in 10 ms, and 99.6 percent of the atoms end in the axial ground level. At the settings of the optimum of chapter 5, this model gives 2.7 × 10⁻², against 2.5 × 10⁻² in the model of chapter 5.
+> At the optimum for the initial temperature of 200/30 µK, the mean axial occupation ⟨n⟩ falls from 1.680 to 5.0 × 10⁻³ in 10 ms, and 99.6 percent of the atoms end in the axial ground level. At the settings of the optimum of chapter 5, this model gives 2.7 × 10⁻², against 2.5 × 10⁻² in the model of chapter 5.
 <!-- end result -->
 
 <!-- begin bar -->
@@ -23,13 +23,13 @@ The probe and the control drive a second Λ system, |1,0⟩ → |2′,+1⟩ ← 
 | detuning of the control Δ/2π | 23.7 MHz | 49.0 MHz |
 | two-photon detuning of the tones δ/2π | +14.7 kHz | +11.6 kHz |
 | axial magnetic field B | +3.229 G, held at the clock field | +52 mG |
-| electro-optic modulator: frequency f_EOM, index β | 7735 MHz, 0.451 | 7819 MHz, 0.341 |
-| frequency shift f_A of the acousto-optic modulator, its drive frequency \|f_A\|/2 | −900 MHz, 450 MHz | −984 MHz, 492 MHz |
+| EOM: frequency f_EOM, index β | 7735 MHz, 0.451 | 7819 MHz, 0.341 |
+| frequency shift f_A of the AOM, its drive frequency \|f_A\|/2 | −900 MHz, 450 MHz | −984 MHz, 492 MHz |
 | back-reflection R | 0.50 | 0.50 |
 | forward power at the atoms | 0.070 µW | 0.129 µW |
 <!-- end summary -->
 
-*Table 6.1. The optima of chapters 5 and 6 for the default initial temperature, <!--v:T_radial-->200<!--/v--> µK radial and <!--v:T_axial-->30<!--/v--> µK axial, with every atom initially in |F = 1, m_F = −1⟩.*
+*Table 6.1. The optima of chapters 5 and 6 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
 
 ![The D1 manifold with both dark resonances at the optimum](images/fig1_scheme.png)
 
@@ -43,9 +43,9 @@ The probe and the control drive a second Λ system, |1,0⟩ → |2′,+1⟩ ← 
 
 *__Fig. 6.3. Cooling at the optimum and its tolerances.__ ⟨n⟩ against time at the optimum and at that of chapter 5, in either model (a), against a common change of the control and probe powers (b), and against the two-photon detuning δ_eff (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->1.9<!--/v--> percent.*
 
-![Cooling from the three initial temperatures](images/fig4_dynamics.png)
+![Cooling from each initial temperature](images/fig4_dynamics.png)
 
-*__Fig. 6.4. Cooling from the three initial temperatures.__ ⟨n⟩ against time from each, at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->4.3 × 10⁻³<!--/v--> (colder) and <!--v:n10_hotter-->5.3 × 10⁻³<!--/v--> (hotter).*
+*__Fig. 6.4. Cooling from 100/15, 200/30 and 400/60 µK.__ ⟨n⟩ against time from each initial temperature at its own optimum (a), and the populations P_n of the axial levels from 200/30 µK (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->4.3 × 10⁻³<!--/v--> (100/15 µK) and <!--v:n10_hotter-->5.3 × 10⁻³<!--/v--> (400/60 µK).*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)
@@ -70,5 +70,17 @@ The probe and the control drive a second Λ system, |1,0⟩ → |2′,+1⟩ ← 
 
 *__Fig. 6.8. The optimum at high field.__ At B = +30.0 G, ⟨n⟩ after 10 ms is 7.8 × 10⁻³. Red marks the transitions out of the leak sublevels that the Zeeman shifts bring near the tones ([details](details/OPTIMUM.md#the-optimum-at-high-field)).*
 <!-- end highfield -->
+
+<!-- begin processes -->
+![Light shifts and scattering of the clock states](images/fig9_shifts.png)
+
+*__Fig. 6.9. Light shifts and scattering of the clock states by each tone.__ Together the tones shift |1,−1⟩ by −4.0 kHz and |2,+1⟩ by +11.8 kHz.*
+<!-- end processes -->
+
+<!-- begin starts -->
+![The optimum against the initial temperature](images/fig10_starts.png)
+
+*__Fig. 6.10. The optimum against the initial temperature.__ From 100/15 to 400/60 µK, the probe ratio rises from 0.0509 to 0.0840.*
+<!-- end starts -->
 
 [Chapter 7](../07_f1_interference/README.md) adds the paths of both Λ systems through F′ = 1, which interfere with those through F′ = 2.

@@ -6,7 +6,7 @@
 
 <!-- begin result -->
 > [!NOTE]
-> At the optimum for the default initial temperature, the mean axial occupation ⟨n⟩ falls from 1.615 to 1.0 × 10⁻⁴ in 10 ms, and more than 99.9 percent of the atoms end in the axial ground level.
+> At the optimum for the initial temperature of 200/30 µK, the mean axial occupation ⟨n⟩ falls from 1.615 to 1.0 × 10⁻⁴ in 10 ms, and more than 99.9 percent of the atoms end in the axial ground level.
 <!-- end result -->
 
 <!-- begin bar -->
@@ -25,7 +25,7 @@ This chapter applies the theory of [chapter 0](../00_theory/README.md) to the Λ
 | probe: Ω_p/2π, power | 0.245 MHz, 0.37 nW |
 <!-- end summary -->
 
-*Table 1.1. The optimum of chapter 1 for the default initial temperature, <!--v:T_radial-->200<!--/v--> µK radial and <!--v:T_axial-->30<!--/v--> µK axial, with every atom initially in |F = 1, m_F = −1⟩. The powers are those of a guided LP01 beam with the stated Rabi frequency on the fiber axis.*
+*Table 1.1. The optimum of chapter 1 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩. The powers are those of a guided LP01 beam with the stated Rabi frequency on the fiber axis.*
 
 ![The three levels of the model at the optimum](images/fig1_scheme.png)
 
@@ -43,14 +43,20 @@ This chapter applies the theory of [chapter 0](../00_theory/README.md) to the Λ
 
 *__Fig. 1.4. Cooling at the optimum and its tolerances.__ ⟨n⟩ against time at the optimum, at the best settings with δ = 0 and from the closed forms at those settings (a), against a common change of the two powers (b) and against δ (c). Changing both powers by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by a factor of <!--v:power_rise-->13<!--/v-->.*
 
-![Cooling dynamics from the three initial temperatures](images/fig5_dynamics.png)
+![Cooling dynamics from each initial temperature](images/fig5_dynamics.png)
 
-*__Fig. 1.5. Cooling dynamics from the three initial temperatures.__ ⟨n⟩ against time from the three initial temperatures, each at its own optimum (a), and the populations P_n of the axial levels from the default one (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->4.3 × 10⁻⁵<!--/v--> (colder) and <!--v:n10_hotter-->2.4 × 10⁻⁴<!--/v--> (hotter).*
+*__Fig. 1.5. Cooling dynamics from 100/15, 200/30 and 400/60 µK.__ ⟨n⟩ against time from each initial temperature at its own optimum (a), and the populations P_n of the axial levels from 200/30 µK (b). After 10 ms ⟨n⟩ lies between <!--v:n10_colder-->4.3 × 10⁻⁵<!--/v--> (100/15 µK) and <!--v:n10_hotter-->2.4 × 10⁻⁴<!--/v--> (400/60 µK).*
 
 <!-- begin fano -->
 ![Fano profile of the dark state at the optimum](images/fig6_fano.png)
 
 *__Fig. 1.6. The Fano profile at the optimum.__ Moduli (a, c) and phases (b, d) of the dressed-state amplitudes and their sum, and the excitation rate S(ν) (e), against the offset ν of the probe frequency from its value at the optimum. The narrow peak lies on the red sideband, within 0.05 kHz, where S is 3.6 × 10⁴ times its value at the blue sideband.*
 <!-- end fano -->
+
+<!-- begin starts -->
+![The optimum against the initial temperature](images/fig7_starts.png)
+
+*__Fig. 1.7. The optimum against the initial temperature.__ From 100/15 to 400/60 µK, the probe ratio rises from 0.00951 to 0.0212.*
+<!-- end starts -->
 
 [Chapter 2](../02_lattice_motion/README.md) replaces the harmonic oscillator with the bound states of the lattice site, whose anharmonicity raises ⟨n⟩ after 10 ms substantially, both at these settings and at the settings re-optimized for the site.

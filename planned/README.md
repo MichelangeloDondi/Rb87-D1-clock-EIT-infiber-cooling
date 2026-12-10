@@ -9,7 +9,7 @@ Chapters 0 to 10 refine the model of one apparatus from a three-level atom to qu
 - [11. Anti-trapped excited state](11_anti_trapped_excited_state.md)
 - [12. Interference of the decay channels](12_decay_interference.md)
 - [13. Optical pumping with the cooling](13_optical_pumping.md)
-- [14. The other sidebands of the modulator](14_modulator_sidebands.md)
+- [14. The other sidebands of the EOM](14_modulator_sidebands.md)
 - [15. Photon scattering from the lattice](15_lattice_scattering.md)
 
 **Part V. Engineering the light and the trap** (each one change of the apparatus against a stated base in Part IV)
@@ -18,7 +18,7 @@ Chapters 0 to 10 refine the model of one apparatus from a three-level atom to qu
 - [17. Flat profile of one cooling beam](17_flat_one_beam.md)
 - [18. Flat profiles of both cooling beams](18_flat_both_beams.md)
 - [19. Flat lattice](19_flat_lattice.md)
-- [20. Two tones on the acousto-optic modulator](20_two_aom_tones.md)
+- [20. Two tones on the AOM](20_two_aom_tones.md)
 - [21. Elliptical polarization](21_elliptical_polarization.md)
 - [22. Probe and control separated by a fiber Bragg grating](22_bragg_grating.md)
 - [23. Fiber with a 10 µm mode](23_fiber_10um.md)

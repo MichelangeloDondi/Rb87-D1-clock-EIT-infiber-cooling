@@ -11,6 +11,8 @@
     python run.py quadrature    results/quadrature.json     <n> at the default optimum with twelve radii instead of six
     python run.py start_states  results/start_states.json  <n>(t) at the default optimum from four internal states: |1,-1> and
                                                             equal mixtures over F = 1, F = 2 and all eight ground sublevels
+    python run.py highfield     results/optimum.json        the default start searched again from the optimum at high field of
+                                                            chapter 7, recorded beside the optimum, the better of the two kept
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 7 for a cloud of atoms frozen at thermal radial positions across the core (core.cloud.CloudProblem): <n> is
@@ -42,6 +44,8 @@ PROBLEM.upper[1], PROBLEM.lower[2], PROBLEM.upper[2] = 0.0, -500.0, 500.0   # th
                                                                            # shift than an atom on the axis: r up to 1, epsilon +-500 kHz
 PROBLEM.steps = list(PROBLEM.steps)
 PROBLEM.steps[2] = 20.0                           # epsilon moves by hundreds of kHz from the axis optimum: steps of up to 40 kHz
+PROBLEM.B_RANGE_G = 50.0                          # the field ranges over +-50 G, as in chapters 6 and 7, for the search from their optimum
+PROBLEM.lower[6], PROBLEM.upper[6] = -PROBLEM.B_RANGE_G, PROBLEM.B_RANGE_G   # at high field
 RESULTS = os.path.join(HERE, "results")
 PREVIOUS = os.path.join(os.path.dirname(HERE), "07_f1_interference", "results")
 STARTS = list(par.STARTS)
@@ -53,6 +57,13 @@ def first_point(start):
     return np.array(O.load(RESULTS if start != "default" else PREVIOUS, "optimum.json")["refinement"]["x"])
 
 
+def high_field():
+    """the optimum at high field of chapter 7, the best of its searches recorded beside its optimum with a field above 10 G, where the search
+    for the cloud at high field begins"""
+    o = O.load(PREVIOUS, "optimum.json")
+    return np.array(min((q for q in o["refinement"]["other_searches"] if abs(q["x"][6]) > 10.0), key=lambda q: q["n_10ms"])["x"])
+
+
 STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st), st, expand=8.0, small_steps=True),
               resume=lambda st: MF.run_optimum(PROBLEM, RESULTS, None, st, resume=True, expand=8.0),
               curves=lambda st: MF.run_curves(PROBLEM, RESULTS, st),
@@ -61,7 +72,8 @@ STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st
               sites=lambda st: cloud.run_sites(PROBLEM, RESULTS, previous=first_point("default")),
               quadrature=lambda st: cloud.run_quadrature(PROBLEM, RESULTS))
 STAGES["start_states"] = lambda st: MF.run_start_states(PROBLEM, RESULTS)
-ONCE = {"start_states", "map", "transfer", "previous", "sites", "quadrature"}
+STAGES["highfield"] = lambda st: MF.run_optimum(PROBLEM, RESULTS, None, "default", expand=8.0, restart_from=high_field())
+ONCE = {"highfield", "start_states", "map", "transfer", "previous", "sites", "quadrature"}
 ORDER = ["optimum:default", "resume:default", "map", "validation:default", "previous", "sites", "quadrature", "start_states"]
 
 if __name__ == "__main__":
