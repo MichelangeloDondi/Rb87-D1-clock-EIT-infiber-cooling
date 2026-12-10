@@ -26,15 +26,15 @@ Between photons the radial energy, the kinetic energy plus V(r), changes only by
 
 ## Numerical parameters
 
-At the optimum, a stratified subset of <!--v:validation_count-->30044<!--/v--> trajectories, the first ones of each atom, is run again with one numerical parameter changed and the same random numbers. Every change leaves ⟨n⟩ after 10 ms within <!--v:significance-->2.5<!--/v--> standard errors of the paired difference, the largest at <!--v:worst-->1.5<!--/v--> (Fig. V10.2). The standard errors of the differences, <!--v:sem_low-->3.8<!--/v--> to <!--v:sem_high-->4.3<!--/v--> percent of ⟨n⟩, bound the effects that these tests resolve. Chapter 9 converges the same axial levels within two percent.
+At the optimum, a cloud of <!--v:validation_count-->120012<!--/v--> trajectories of its own, drawn with other random numbers than those of the optimum, is run with the parameters of the chapter, the reference, and again with one numerical parameter changed, on the same atoms and seeds. Each trajectory draws the thresholds of its jumps, the channel of each jump, the azimuth of each transverse kick and its other random numbers from four generators of its own, so that a change that alters the number of draws of one kind, such as a shorter step, leaves the others in step. The two runs of each comparison then stay correlated, with a correlation of <!--v:corr_low-->0.23<!--/v--> to <!--v:corr_high-->0.64<!--/v--> between their means, and the paired difference is more precise than the difference of two independent runs. Every change leaves ⟨n⟩ after 10 ms within <!--v:significance-->2.5<!--/v--> standard errors of the paired difference, the largest at <!--v:worst-->0.2<!--/v--> (Fig. V10.2). The standard errors of the differences, <!--v:sem_low-->1.4<!--/v--> to <!--v:sem_high-->2.0<!--/v--> percent of ⟨n⟩, bound the effects that these tests resolve, and added in quadrature they give the numerical accuracy of about <!--v:num-->3<!--/v--> percent quoted for the cloud. Chapter 9 converges the same axial levels within two percent.
 
 <!-- begin numerics -->
 ![Numerical parameters](../images/figV2_numerics.png)
 
-*__Fig. V10.2. Numerical parameters.__ The paired difference of ⟨n⟩ after 10 ms of the subset at the optimum with each change from the reference, in percent of the reference, with its standard error (bar) and 2.5 standard errors (dotted).*
+*__Fig. V10.2. Numerical parameters.__ The paired difference of ⟨n⟩ after 10 ms of the cloud of the validation with each change from the reference, on the same trajectories, in percent of the reference, with its standard error (bar) and 2.5 standard errors (dotted).*
 <!-- end numerics -->
 
-The reference run repeats these trajectories with the random numbers of the optimum and gives <!--v:reference-->(1.817 ± 0.056) × 10⁻²<!--/v-->, against <!--v:n10-->(1.817 ± 0.033) × 10⁻²<!--/v--> for all the trajectories at the optimum ([Table 10.4](OPTIMUM.md)).
+The reference run draws other random numbers than the trajectories at the optimum, so that it is an independent estimate of ⟨n⟩ after 10 ms there. It gives <!--v:reference-->(1.724 ± 0.029) × 10⁻²<!--/v-->, against <!--v:n10-->(1.817 ± 0.033) × 10⁻²<!--/v--> for the trajectories at the optimum ([Table 10.4](OPTIMUM.md)), <!--v:ref_z-->2.1<!--/v--> standard errors apart.
 
 ## Reproduction
 

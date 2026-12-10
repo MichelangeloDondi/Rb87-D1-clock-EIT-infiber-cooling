@@ -15,6 +15,7 @@
                                                             this chapter
     python run.py field         results/field.json          <n> after 10 ms against the magnetic field, and averaged over field noise
     python run.py fixed         results/field.json          the same with the four tones held at their frequencies at the optimum
+    python run.py refine        results/refined_field.json  the field and delta_eff of the optimum refined to 1 mG and 0.05 kHz
     python run.py sidebands     results/sidebands.json      <n> after 10 ms at the default optimum with the sidebands of the electro-optic
                                                             modulator that the model omits (orders -2, -1 and +2) added as tones
     python run.py start_states  results/start_states.json  <n>(t) at the default optimum from four internal states: |1,-1> and
@@ -113,9 +114,10 @@ STAGES["continue"] = STAGES.pop("continue_")
 STAGES["start_states"] = lambda st: MF.run_start_states(PROBLEM, RESULTS)
 STAGES["tolerance"] = lambda st: MF.run_highfield_tolerance(PROBLEM, RESULTS)
 STAGES["sweep"] = lambda st: MF.run_field_sweep(PROBLEM, RESULTS)
-ONCE = {"start_states", "tolerance", "sweep", "restart", "continue", "highfield", "map", "transfer", "previous", "field", "fixed", "sidebands"}
+STAGES["refine"] = lambda st: MF.run_refine_field(PROBLEM, RESULTS)
+ONCE = {"refine", "start_states", "tolerance", "sweep", "restart", "continue", "highfield", "map", "transfer", "previous", "field", "fixed", "sidebands"}
 ORDER = ["optimum:default", "resume:default", "optimum:colder", "optimum:hotter", "resume", "map", "validation", "transfer", "previous",
-         "restart", "highfield", "continue", "field", "fixed", "sidebands", "start_states", "tolerance", "sweep"]
+         "restart", "highfield", "continue", "field", "fixed", "sidebands", "start_states", "tolerance", "sweep", "refine"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

@@ -10,6 +10,7 @@
     python run.py previous      results/previous.json       <n>(t) at the optimum of the previous chapter, in the model of this chapter
     python run.py field         results/field.json          <n> after 10 ms against the magnetic field, and averaged over field noise
     python run.py fixed         results/field.json          the same with the four tones held at their frequencies at the optimum
+    python run.py refine        results/refined_field.json  the field and delta_eff of the optimum refined to 1 mG and 0.05 kHz
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 5 with the second Lambda system of the probe and the control, |1,0> - |2',+1> - |2,+2>, treated coherently as a
@@ -58,9 +59,10 @@ STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st
               transfer=lambda st: MF.run_transfer(PROBLEM, RESULTS), previous=lambda st: MF.run_previous(PROBLEM, RESULTS, first_point("default")),
               field=lambda st: MF.run_field(PROBLEM, RESULTS), fixed=lambda st: MF.run_field_fixed(PROBLEM, RESULTS))
 STAGES["continue"] = STAGES.pop("continue_")
-ONCE = {"restart", "continue", "map", "transfer", "previous", "field", "fixed"}
+STAGES["refine"] = lambda st: MF.run_refine_field(PROBLEM, RESULTS)
+ONCE = {"refine", "restart", "continue", "map", "transfer", "previous", "field", "fixed"}
 ORDER = ["optimum:default", "restart", "resume:default", "continue", "optimum:colder", "optimum:hotter", "resume", "map", "validation",
-         "transfer", "previous", "field", "fixed"]
+         "transfer", "previous", "field", "fixed", "refine"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

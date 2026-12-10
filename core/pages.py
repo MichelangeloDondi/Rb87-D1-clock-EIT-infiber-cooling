@@ -1504,7 +1504,9 @@ def field_block(field, f, clock_field_G, chapter, number, image, split=False, ta
                   1e3 * steps["finest"][1],
                   "(c) Against a transverse field at the axial field of the optimum. The dotted line is ⟨n⟩ without it. (d) Averaged over a "
                   "quasi-static Gaussian field noise, along the axis (filled) or isotropic with the same rms in each Cartesian component "
-                  "(open), against the rms. The dotted line is ⟨n⟩ without noise." if tilt else
+                  "(open), against the rms. The dotted line is ⟨n⟩ without noise." + (
+                      " The dashed line is the same average at the other optimum of the search, B = %s G." % signed(field["noise"]["other"]["B_G"], 1)
+                      if "other" in field["noise"] else "") if tilt else
                   "(c) Averaged over a quasi-static Gaussian field noise along the axis, against its rms. The dotted line is ⟨n⟩ without "
                   "noise."))
     text = ("Along the axis, the field moves the two-photon resonance of the second Λ system against that of the clock pair by %.2f MHz/G, "
@@ -1581,6 +1583,19 @@ def field_block(field, f, clock_field_G, chapter, number, image, split=False, ta
 NOISE_CLOSE = 0.05        # the averages over the field noise that noise_summary counts as close to <n> at the exact field: within 5 percent
 
 
+def refine_values(results):
+    """the field and the two-photon detuning of the optimum refined to the tolerances of core.manifold.run_refine_field
+    (refined_field.json), for the validation page: the stored and the refined values and the change of <n> after 10 ms"""
+    from . import optimize as O
+    r = O.load(results, "refined_field.json")
+    st, rf = r["stored"], r["refined"]
+    change = 100 * (rf["n_10ms"] / st["n_10ms_now"] - 1)
+    return dict(refine_B_tol="%g" % (1e3 * r["tolerances"]["6"]), refine_d_tol="%g" % r["tolerances"]["3"],
+                refine_B0=field_text(st["x"][6]), refine_d0=signed(st["x"][3], 2), refine_B="%+.1f mG" % (1e3 * rf["B_G"]),
+                refine_d=signed(rf["delta_eff_kHz"], 2), refine_change="%.1f" % abs(change), refine_sign="lowers" if change < 0 else "raises",
+                refine_evals="%d" % r["info"]["evaluations"])
+
+
 def noise_summary(field, n0, panel):
     """the averages over the field noise at the optimum in words, for a page that shows them in a panel of the field figure without a table:
     the largest rms up to which they lie within NOISE_CLOSE of <n> at the exact field n0, and their ratios to n0 at every larger rms"""
@@ -1599,6 +1614,12 @@ def noise_summary(field, n0, panel):
         text += ("At %s mG rms they are %s times that value along the axis, and %s times it for an isotropic noise (%s)."
                  % (sig, ratios["axial"], ratios["isotropic"], panel) if len(kinds) == 2 else
                  "At %s mG rms they are %s times that value (%s)." % (sig, ratios["axial"], panel))
+    other = field["noise"].get("other")
+    if other:
+        q = other["averages"]
+        dev = max(abs(r[k] / q[0][k] - 1) for r in q for k in kinds)
+        text += (" At the other optimum of the search, B = %s G, the averages stay within %s percent of their value at the smallest rms up "
+                 "to %g mG rms (dashed)." % (signed(other["B_G"], 1), up(100 * dev, 0) if dev >= 0.01 else "1", q[-1]["sigma_mG"]))
     return text.strip()
 
 
@@ -1895,7 +1916,11 @@ def trajectories_content(problem, results, previous, chapter, split=False):
                    spacing=readme["spacing"], move="%.2f" % (np.sqrt(C.KB * par.STARTS["default"][0] * 1e-6 / C.MASS) * TR.STEP_US),
                    significance="%g" % TR.SIGNIFICANCE, sem_low="%.1f" % min(sems), sem_high="%.1f" % max(sems),
                    reference=pm(v["reference"]["n_10ms"], v["reference"]["sem"]), n10=readme["n10"],
-                   z_max="%.1f" % max(a["z_max"] for a in fixed["atoms"]))
+                   z_max="%.1f" % max(a["z_max"] for a in fixed["atoms"]),
+                   corr_low="%.2f" % min(v[key]["correlation"] for key, _, _ in TR.VALIDATION),
+                   corr_high="%.2f" % max(v[key]["correlation"] for key, _, _ in TR.VALIDATION),
+                   num="%.0f" % numerical_bound(v, o["n_10ms"]),
+                   ref_z="%.1f" % (abs(v["reference"]["n_10ms"] - o["n_10ms"]) / np.hypot(v["reference"]["sem"], o["n_10ms_sem"])))
     return blocks, readme, vblocks, vvalues
 
 

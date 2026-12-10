@@ -4,7 +4,9 @@
     python run.py previous      results/previous.json       the cloud at the optimum of chapter 9, without and with the radial recoil
     python run.py optimum       results/optimum.json        the search for the optimum of the trajectories, and the trajectories there
                                 results/trajectories.json
-    python run.py validation    results/validation.json     the numerical parameters of the trajectories, at the optimum
+    python run.py validation    results/validation.json     the numerical parameters of the trajectories, at the optimum, on a cloud of its
+                                                            own with one random generator per purpose, paired, in batches saved as they
+                                                            end (about 4.4 h on six processes)
     python run.py map           results/map.json            <n> after 10 ms over the detuning and the probe ratio, on the grid of chapter 9
     python run.py evaluate      results/evaluation.json     the cloud at the settings of the optimum of chapter 8, without a search, with the
                                                             settings and atoms of the evaluation of chapter 9, in the force of each

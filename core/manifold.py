@@ -387,6 +387,43 @@ def run_field_sweep(problem, directory, workers=WORKERS):
     return out
 
 
+# the refinement of the field and the two-photon detuning at an optimum (run_refine_field): steps and tolerances in G and kHz
+REFINE_STEPS, REFINE_TOLERANCES = {3: 0.4, 6: 0.004}, {3: 0.05, 6: 0.001}
+
+
+def run_refine_field(problem, directory, workers=WORKERS):
+    """the field and the two-photon detuning delta_eff of the optimum (default initial temperature) refined to the tolerances
+    REFINE_TOLERANCES, every other coordinate held: the compass search on these two coordinates, from the minima of the scans the chapter
+    stores (the finest field scan of field.json and the scan of delta_eff of optimum.json), with the steps REFINE_STEPS. Written to
+    refined_field.json, with the start, the stored optimum and the refined point, each with <n> after 10 ms"""
+    import copy
+    o = O.load(directory, "optimum.json")
+    x_opt = np.array(o["refinement"]["x"], float)
+    B0 = min(O.load(directory, "field.json")["finest"], key=lambda q: q["n_10ms"])["B_G"]
+    d0 = min(o["scan_delta"], key=lambda q: q["n_10ms"])["value"]
+    x0 = x_opt.copy()
+    x0[6], x0[3] = B0, d0
+    p = copy.copy(problem)
+    p.frozen = tuple(i for i in range(len(x0)) if i not in REFINE_STEPS)
+    p.steps = [REFINE_STEPS.get(i, v) for i, v in enumerate(problem.steps)]
+    p.tolerances = [REFINE_TOLERANCES.get(i, v) for i, v in enumerate(problem.tolerances)]
+    t0 = time.time()
+    with Pool(workers) as pool:
+        n_opt = float(np.exp(pool.map(_log_after, [(p, x_opt, "default")])[0]))
+        x, fx, info = pattern_search(p, x0, "default", pool, max_iterations=40, expand=4.0,
+                                     state=os.path.join(directory, "refine_state.json"))
+    out = dict(stored=dict(x=list(map(float, x_opt)), n_10ms=o["n_10ms"], n_10ms_now=n_opt),
+               start=dict(x=list(map(float, x0)), B_G=float(B0), delta_eff_kHz=float(d0)),
+               refined=dict(x=list(map(float, x)), n_10ms=float(np.exp(fx)), B_G=float(x[6]), delta_eff_kHz=float(x[3]),
+                            settings=p.describe(p.settings(x))),
+               steps={str(k): v for k, v in REFINE_STEPS.items()}, tolerances={str(k): v for k, v in REFINE_TOLERANCES.items()},
+               info=info, seconds=time.time() - t0)
+    O.save(directory, "refined_field.json", out)
+    if os.path.exists(os.path.join(directory, "refine_state.json")):
+        os.remove(os.path.join(directory, "refine_state.json"))
+    return out
+
+
 def run_highfield_tolerance(problem, directory, workers=WORKERS):
     """at the optimum at high field, the best search recorded beside the optimum with a field above 10 G: <n> after 10 ms with the four
     tones held at their laboratory frequencies, against the axial field moved by HIGH_FIELD_AXIAL_G (the problem's own axial levels) and

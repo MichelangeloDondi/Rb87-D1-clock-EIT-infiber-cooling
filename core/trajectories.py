@@ -45,7 +45,11 @@ for a while after a heating jump, so that the standard deviation of the trajecto
 falls only as the inverse square root of their number. The clouds at the optimum of chapter 9 and at the optimum of this chapter are followed
 to 20 ms, and give also the mean of each trajectory over LATE_US, the last 5 ms. The random numbers of a trajectory depend only on its index
 and on the run, so that the same atom with and without the radial recoil, or at the neighboring settings of one iteration of the search,
-draws the same numbers.
+draws the same numbers. By default one generator per trajectory serves every draw, so that a change that alters the number of draws (a
+shorter step, more levels) shifts every later draw of the trajectory. With streams (a keyword of follow and of the runs, off by default),
+each trajectory has one generator per purpose of STREAMS, the thresholds of its jumps, the channel of each jump, the azimuth of each
+transverse kick and every other draw, seeded with its seed followed by the index of the purpose, so that the same trajectory draws the same
+numbers for each purpose whatever it draws for the others.
 
 The stages of chapter 10, each written to its own file: the atoms at rest against the master equation (run_fixed, fixed.json); the cloud at
 the optimum of chapter 9, without and with the radial recoil, against the quasi-static description of chapter 9 (run_previous,
@@ -85,7 +89,12 @@ VALIDATION = (                  # (key, what is changed, the change)
     ("step", "time step of 0.5 instead of 1 µs", dict(step_us=0.5)),
     ("levels", "%d instead of %d axial levels of each site, the start included" % (OB.LEVELS + 6, OB.LEVELS), dict(levels=OB.LEVELS + 6)),
 )
-VALIDATION_COUNT = 30000        # trajectories of each run of the validation
+VALIDATION_COUNT = 120000       # trajectories of each run of the validation, a cloud of its own
+VALIDATION_MODE = 300           # the run mode of the validation, whose random numbers no other run draws
+VALIDATION_BATCH = 5000         # trajectories per batch of the validation, each batch saved as soon as it ends: one process takes
+                                # 12 to 23 min for one batch, and about one hour for the four runs of the same trajectories
+STREAMS = ("thresholds", "channels", "kicks", "other")   # with streams, the purposes of the generators of a trajectory, in the order of
+                                                        # their index in its seeds
 EVALUATION_COUNT = COUNT        # trajectories of the evaluation at given settings, followed to 10 ms
 CONTROL_COUNT = SEARCH_COUNT    # of these, a stratified subset followed also in the shared force of chapter 9, with the same random numbers
 FORCE = "state"                 # the radial force of Eq. (2) of core.orbits with each trajectory's axial state
@@ -205,10 +214,12 @@ class Sites:
         new = new.ravel()
         return t, new / np.linalg.norm(new), float(self.u[k])
 
-    def within(self, j, b, psi, left, threshold, rng):
+    def within(self, j, b, psi, left, threshold, rng, channels=None):
         """the evolution of the state psi (unnormalized, embedded, block b) at the node j over the time left, with the jumps that it makes:
         (state, block, threshold of the norm, cosines of the photons emitted), with the state None after a loss. The norm decreases
-        monotonically, and the time of a jump is found by Brent's method"""
+        monotonically, and the time of a jump is found by Brent's method. The generator rng draws the new thresholds, and the channel of
+        each jump unless the generator channels is given"""
+        channels = rng if channels is None else channels
         nd = self.nodes[j]
         photons = []
         while True:
@@ -222,7 +233,7 @@ class Sites:
                 out[emb] = end
                 return out, b, threshold, photons
             tau = brentq(lambda t: np.linalg.norm(at(t)) ** 2 - threshold, 0.0, left, xtol=JUMP_TIME_US, rtol=1e-12)
-            res = self.jump(j, b, at(tau), rng)
+            res = self.jump(j, b, at(tau), channels)
             left -= tau
             if res is None:
                 return None, b, threshold, photons
@@ -247,9 +258,22 @@ def axial_force(pos, depth):
     return (np.where(r > 1e-9, dV(safe) / safe, curv) * depth)[:, None] * pos
 
 
-def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, window_us=None, force=FORCE, populations=None):
+def generators(seeds, streams=False):
+    """the random generators of the trajectories with these seeds, a list for each purpose of STREAMS: with streams, one generator for
+    each trajectory and purpose, seeded with the trajectory's seed followed by the index of the purpose; otherwise one generator for each
+    trajectory, the same in the four lists, which serves every draw"""
+    if not streams:
+        one = [np.random.default_rng(sd) for sd in seeds]
+        return [one] * len(STREAMS)
+    key = lambda sd, k: (tuple(sd) if isinstance(sd, (tuple, list)) else (sd,)) + (k,)
+    return [[np.random.default_rng(key(sd, k)) for sd in seeds] for k in range(len(STREAMS))]
+
+
+def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, window_us=None, force=FORCE, populations=None,
+           streams=False):
     """the trajectories of atoms starting in |1,-1> on the axial levels levels at the positions pos and velocities vel (M x 2, um and um/us),
-    each drawing its random numbers from its own seed; atoms not moving keep their starting radius. The radial force is that of Eq. (2) of
+    each drawing its random numbers from its own seed, with one generator for every draw or, with streams, one for each purpose of STREAMS
+    (generators); atoms not moving keep their starting radius. The radial force is that of Eq. (2) of
     core.orbits with each trajectory's axial state (force "state"), with the populations of each trajectory's thermal start (force "start",
     populations M x levels), or that of V alone (None). Returns a dict of: n, <n> at times_us (nan once the atom is lost); window, the mean
     <n> of each atom over window_us (nan if it is lost before the end of the window, or if no window is given); E, the radial energy gained
@@ -262,7 +286,7 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
     population of every internal state of every block (atoms x blocks x states)"""
     N, D, dt = sites.N, sites.D, sites.step
     M = len(levels)
-    rngs = [np.random.default_rng(sd) for sd in seeds]
+    g_threshold, g_channel, g_kick, g_other = generators(seeds, streams)
     b0, i0 = sites.where[("ground", (1, -1))]
     psi = np.zeros((M, D), complex)
     psi[np.arange(M), i0 * N + np.asarray(levels)] = 1.0
@@ -280,7 +304,7 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
     s_now = depth()
     acc = OB.acceleration(pos, s_now)
     r_rest = radius(pos)
-    threshold = np.array([g.random() for g in rngs])
+    threshold = np.array([g.random() for g in g_threshold])
     photons, beyond = np.zeros(M, int), np.zeros(M, int)
     kick, work, E_R = np.zeros(M), np.zeros(M), recoil_uK()
     lost_us, cause = np.full(M, np.inf), np.zeros(M, int)
@@ -330,7 +354,7 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
             high = (p * above).sum(axis=1)
             for q in np.nonzero(high > 0)[0]:                                # the atom leaves with the probability of the levels above
                 k, tot = few[q], p[q].sum()
-                if rngs[k].random() < high[q] / tot:
+                if g_other[k].random() < high[q] / tot:
                     alive[k], lost_us[k], cause[k] = False, (i + 0.5) * dt, 2
                     frozen[k] = gained([k])[0] - kick[k] - work[k]
                     psi[k] = new[k] = 0.0
@@ -348,10 +372,11 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
                     new[grp, d:] = 0.0
         norm = np.einsum("ij,ij->i", new.real, new.real) + np.einsum("ij,ij->i", new.imag, new.imag)
         for k in np.nonzero(alive & (norm < threshold))[0]:
-            state, block[k], threshold[k], emitted = sites.within(int(node[k]), int(block[k]), psi[k], dt, threshold[k], rngs[k])
+            state, block[k], threshold[k], emitted = sites.within(int(node[k]), int(block[k]), psi[k], dt, threshold[k], g_threshold[k],
+                                                                  g_channel[k])
             photons[k] += len(emitted)
             for u in emitted:                                                # the transverse recoil, opposite to the emitted photon
-                a = 2 * np.pi * rngs[k].random()
+                a = 2 * np.pi * g_kick[k].random()
                 if moving and recoil:
                     vel[k] += recoil_speed() * np.sqrt(max(1 - u * u, 0.0)) * np.array([np.cos(a), np.sin(a)])
                     kick[k] += E_R * (1 - u * u)
@@ -504,8 +529,10 @@ def sites_for(problem, x, nodes=NODES, levels=OB.LEVELS, step_us=STEP_US):
 
 
 def _batch(args):
-    problem, x, nodes, levels, step_us, pos, vel, lev, times, sds, moving, recoil, window_us, force, populations = args
-    return follow(sites_for(problem, x, nodes, levels, step_us), pos, vel, lev, times, sds, moving, recoil, window_us, force, populations)
+    problem, x, nodes, levels, step_us, pos, vel, lev, times, sds, moving, recoil, window_us, force, populations = args[:15]
+    streams = bool(args[15]) if len(args) > 15 else False
+    return follow(sites_for(problem, x, nodes, levels, step_us), pos, vel, lev, times, sds, moving, recoil, window_us, force, populations,
+                  streams=streams)
 
 
 def output_times(long=False):
@@ -541,15 +568,16 @@ class Runner:
         self.pool, self.problem = pool, problem
         self.workers = max(1, int(getattr(pool, "_processes", 1)))
 
-    def jobs(self, cld, x, idx, moving, recoil, mode, nodes, levels, step_us, long, force=FORCE):
+    def jobs(self, cld, x, idx, moving, recoil, mode, nodes, levels, step_us, long, force=FORCE, streams=False, batch=BATCH):
         """the batches of the trajectories idx of cld (a Cloud or a Fixed) at the settings x, recorded at output_times(long), and with
-        long over the window LATE_US, in the radial force force (with "start", the thermal start of each trajectory's atom)"""
+        long over the window LATE_US, in the radial force force (with "start", the thermal start of each trajectory's atom), with one
+        generator per purpose with streams (follow), in batches of batch trajectories"""
         out = []
-        for a in range(0, len(idx), BATCH):
-            c = idx[a:a + BATCH]
+        for a in range(0, len(idx), batch):
+            c = idx[a:a + batch]
             populations = cld.populations[cld.atom[c]] if force == "start" else None
             out.append((self.problem, np.asarray(x, float), nodes, levels, step_us, cld.pos[c], cld.vel[c], cld.levels[c], output_times(long),
-                        seeds(cld.start, c, mode), moving, recoil, LATE_US if long else None, force, populations))
+                        seeds(cld.start, c, mode), moving, recoil, LATE_US if long else None, force, populations, streams))
         return out
 
     def many(self, runs):
@@ -557,7 +585,8 @@ class Runner:
         run joined over its batches"""
         specs = []
         for spec in runs:
-            spec = dict(dict(moving=True, recoil=True, mode=1, nodes=NODES, levels=OB.LEVELS, step_us=STEP_US, long=False, force=FORCE), **spec)
+            spec = dict(dict(moving=True, recoil=True, mode=1, nodes=NODES, levels=OB.LEVELS, step_us=STEP_US, long=False, force=FORCE,
+                             streams=False), **spec)
             spec["idx"] = np.arange(len(spec["cld"])) if spec.get("idx") is None else np.asarray(spec["idx"], int)
             specs.append(spec)
         jobs, owner = [], []
@@ -775,26 +804,143 @@ def run_optimum(problem, previous, directory, start="default", workers=None):
     os.remove(os.path.join(directory, name))
 
 
-def run_validation(problem, directory, start="default", workers=None):
-    """at the optimum of the trajectories, <n> after 10 ms of a stratified subset of VALIDATION_COUNT trajectories with each change of
-    VALIDATION, against the same trajectories with the parameters of the chapter and the same random numbers; more axial levels apply to
-    the start as well, whose levels the same random numbers draw from the larger thermal distribution; written to validation.json"""
-    from . import optimize as O
+def _validation_batch(job):
+    """one batch of the validation: its index, the values of its trajectories after 10 ms, and its cost"""
+    import resource
+    i, args, k = job
+    c0, w0 = time.process_time(), time.time()
+    sites_for(*args[:5])
+    c1 = time.process_time()
+    res = _batch(args)
+    c2, w2 = time.process_time(), time.time()
+    out = dict(n=np.ascontiguousarray(res["n"][k]), photons=res["photons"], cause=res["cause"], lost_us=res["lost_us"])
+    info = dict(build_cpu=c1 - c0, follow_cpu=c2 - c1, wall=w2 - w0, count=len(args[7]),
+                maxrss_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 30)
+    return i, out, info
+
+
+def _save_batch(path, out, info, idx):
+    tmp = path + ".tmp.npz"
+    np.savez(tmp, idx=idx, **out, **{"info_" + key: np.array(value) for key, value in info.items()})
+    os.replace(tmp, path)
+
+
+def _load_batch(path, idx):
+    """a saved batch of the validation, or None if it is absent or holds other trajectories"""
+    if not os.path.exists(path):
+        return None
+    z = np.load(path)
+    if not np.array_equal(z["idx"], idx):
+        return None
+    return ({key: z[key] for key in ("n", "photons", "cause", "lost_us")},
+            {key[5:]: z[key].item() for key in z.files if key.startswith("info_")})
+
+
+def run_validation(problem, directory, start="default", workers=None, hours=None):
+    """at the optimum of the trajectories, <n> after 10 ms of a cloud of VALIDATION_COUNT trajectories of its own (the run mode
+    VALIDATION_MODE), with the parameters of the chapter (the reference) and with each change of VALIDATION, on the same atoms and seeds.
+    Each trajectory draws its random numbers from one generator per purpose (follow, streams), so that a change that alters the number of
+    draws of one purpose, such as a shorter step, leaves the others in step and the runs stay correlated. More axial levels apply to the
+    start as well, whose levels the same random numbers draw from the larger thermal distribution.
+
+    For each run, <n> after 10 ms with the standard error of the stratified mean (Cloud.mean), the fraction still trapped and the cost of its
+    trajectories; for each change, the paired difference from the reference over the trajectories trapped in both, with its standard
+    error, the standard error the two runs would give unpaired, and the correlation of the pairs: that of the two stratified means,
+    (e_a^2 + e_b^2 - e_d^2) / (2 e_a e_b), which sets the gain of the pairing, and the plain correlation. Written to validation.json.
+
+    The runs are computed in batches of VALIDATION_BATCH trajectories, queued group by group (a group: the same trajectories in every run),
+    the groups in a fixed random order, and each batch is saved in validation_parts/ as soon as it ends, so that a stopped run loses only
+    the batches in flight and, started again with the same arguments, computes only the others. With hours, no group is started after that
+    many hours, and the runs are joined over the complete groups. The batches are joined in the order of the trajectories, so that the
+    result does not depend on the order in which they ended; the saved batches are removed once every group is complete"""
+    import shutil
+    from multiprocessing import Pool
+    from . import manifold as MF, optimize as O
     x = np.array(O.load(directory, O.filename("optimum", start))["refinement"]["x"], float)
-    cld = Cloud(problem, start, COUNT)
-    idx = cld.subset(VALIDATION_COUNT)
+    workers = workers or MF.WORKERS
+    cld = Cloud(problem, start, VALIDATION_COUNT)
+    more = {}
+
+    def own(change):                                     # more axial levels apply to the start too, drawn with the same numbers
+        if "levels" not in change:
+            return cld
+        if change["levels"] not in more:
+            more[change["levels"]] = Cloud(problem, start, VALIDATION_COUNT, change["levels"])
+        return more[change["levels"]]
+    idx = np.arange(len(cld))
     k = at_10ms(output_times())
-    with _pool(workers) as pool:
-        own = lambda change: Cloud(problem, start, COUNT, change["levels"]) if "levels" in change else cld
-        runs = [dict(cld=cld, x=x, idx=idx, mode=2)] + [dict(cld=own(change), x=x, idx=idx, mode=2, **change) for _, _, change in VALIDATION]
-        res = Runner(pool, problem).many(runs)
-    ref = res[0]["n"][k]
-    out = dict(trajectories=int(len(idx)), significance=SIGNIFICANCE, reference=dict(zip(("n_10ms", "sem"), cld.mean(ref, idx))))
-    for (key, what, _), r in zip(VALIDATION, res[1:]):
-        m, e = cld.mean(r["n"][k], idx)
-        d, de = cld.mean(r["n"][k] - ref, idx)
-        out[key] = dict(what=what, n_10ms=m, sem=e, difference=d, difference_sem=de)
+    runs = [("reference", {})] + [(key, change) for key, _, change in VALIDATION]
+    parts = os.path.join(directory, "validation_parts", "%s_count%d_mode%d_batch%d" % (start, len(idx), VALIDATION_MODE, VALIDATION_BATCH))
+    os.makedirs(parts, exist_ok=True)
+    jobs, owner, group, paths, ids = [], [], [], [], []
+    runner = Runner(None, problem)
+    for r, (key, change) in enumerate(runs):
+        batches = runner.jobs(own(change), x, idx, True, True, VALIDATION_MODE, change.get("nodes", NODES), change.get("levels", OB.LEVELS),
+                              change.get("step_us", STEP_US), False, FORCE, streams=True, batch=VALIDATION_BATCH)
+        for b, job in enumerate(batches):
+            jobs.append(job)
+            owner.append(r)
+            group.append(b)
+            paths.append(os.path.join(parts, "%s_%04d.npz" % (key, b)))
+            ids.append(idx[b * VALIDATION_BATCH:(b + 1) * VALIDATION_BATCH])
+    groups = max(group) + 1
+    rank = np.argsort(np.random.default_rng(VALIDATION_MODE).permutation(groups))     # the place of each group in the queue
+    done = {}
+    for i in range(len(jobs)):
+        part = _load_batch(paths[i], ids[i])
+        if part is not None:
+            done[i] = part
+    todo = sorted((i for i in range(len(jobs)) if i not in done), key=lambda i: (rank[group[i]], owner[i]))
+    print("validation: %d runs, %d batches in %d groups, %d found in %s, %d to compute on %d processes"
+          % (len(runs), len(jobs), groups, len(done), parts, len(todo), workers), flush=True)
+    t0 = time.time()
+    started = set()
+
+    def queue():
+        for i in todo:
+            if hours and group[i] not in started and time.time() - t0 > hours * 3600:
+                print("deadline of %g h: no further group started" % hours, flush=True)
+                return
+            started.add(group[i])
+            yield i, jobs[i], k
+    if todo:
+        with Pool(workers) as pool:
+            for m, (i, out, info) in enumerate(pool.imap_unordered(_validation_batch, queue(), chunksize=1)):
+                _save_batch(paths[i], out, info, ids[i])
+                done[i] = (out, info)
+                print("validation batch %d of %d (%s, group %d): %.0f s, %.1f h elapsed" % (m + 1, len(todo), runs[owner[i]][0], group[i],
+                                                                                         info["wall"], (time.time() - t0) / 3600), flush=True)
+    complete = set(b for b in range(groups) if all(i in done for i in range(len(jobs)) if group[i] == b))
+    used = np.concatenate([ids[i] for i in range(len(jobs)) if owner[i] == 0 and group[i] in complete])
+    result = {}
+    for r, (key, _) in enumerate(runs):
+        mine = [i for i in range(len(jobs)) if owner[i] == r and group[i] in complete]
+        n = np.concatenate([done[i][0]["n"] for i in mine])
+        infos = [done[i][1] for i in mine]
+        count = sum(f["count"] for f in infos)
+        cost = dict(trajectories=count, cpu_per_trajectory_s=sum(f["follow_cpu"] for f in infos) / count,
+                    wall_per_trajectory_s=sum(f["wall"] for f in infos) / count, builds=int(sum(f["build_cpu"] > 1.0 for f in infos)),
+                    build_cpu_s=sum(f["build_cpu"] for f in infos), max_process_gb=max(f["maxrss_gb"] for f in infos))
+        result[key] = (n, cost)
+    ref, cost = result["reference"]
+    m0, e0 = cld.mean(ref, used)
+    out = dict(x=x.tolist(), start=start, mode=VALIDATION_MODE, workers=workers, seconds=time.time() - t0, streams=list(STREAMS),
+               cloud=len(cld), batch=VALIDATION_BATCH, groups=groups, complete_groups=len(complete), deadline_hours=hours,
+               trajectories=int(len(used)), significance=SIGNIFICANCE,
+               reference=dict(n_10ms=m0, sem=e0, trapped=float(np.mean(~np.isnan(ref))), cost=cost))
+    for key, what, _ in VALIDATION:
+        n, cost = result[key]
+        m, e = cld.mean(n, used)
+        d, de = cld.mean(n - ref, used)                                       # nan unless trapped in both
+        both = ~np.isnan(n) & ~np.isnan(ref)
+        ea, eb = cld.mean(np.where(both, ref, np.nan), used)[1], cld.mean(np.where(both, n, np.nan), used)[1]
+        out[key] = dict(what=what, n_10ms=m, sem=e, difference=d, difference_sem=de, difference_relative=d / m0,
+                        difference_relative_sem=de / m0, within=bool(abs(d) <= SIGNIFICANCE * de), unpaired_sem=float(np.hypot(e0, e)),
+                        pairs=int(both.sum()), correlation=float((ea ** 2 + eb ** 2 - de ** 2) / (2 * ea * eb)),
+                        correlation_pearson=float(np.corrcoef(ref[both], n[both])[0, 1]), trapped=float(np.mean(~np.isnan(n))), cost=cost)
     O.save(directory, O.filename("validation", start), out)
+    if len(complete) == groups:
+        shutil.rmtree(parts)
 
 
 def run_map(problem, directory, previous, workers=None):
