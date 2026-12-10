@@ -16,7 +16,7 @@ Atoms in a hollow-core fiber couple collectively to the guided light over millim
 
 ![⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip](images/apparatus/atoms_in_lattice_40ms.png)
 
-*__Fig. 2. ⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip.__ The atoms 40 ms after their loading into the lattice, with the background subtracted: they form the bright column along the lattice beams. The axes count the pixels of the camera, each drawn about four times taller than wide, and the color scale gives the signal in the units of the camera. Image: the group of F. Minardi, University of Bologna.*
+*__Fig. 2. ⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip.__ The atoms 40 ms after their loading into the lattice, with the background subtracted: they form the bright column along the lattice beams. The axes count the pixels of the camera, each drawn about four times taller than wide, and the color scale gives the signal in the units of the camera. Image: L. Razzai and F. Nasoni, University of Bologna.*
 
 ## What the study finds
 
