@@ -40,8 +40,8 @@ def annotation_clauses():
     S = PROBLEM.model.S
     E = structure.eigenstates("5P1/2", S.B_G, S.U_MHz)[0]
     gap = E[structure.STATES.index((2, 0))] - E[structure.STATES.index((1, 0))]
-    return ["the 13 further sublevels", "F′ = 1, where the probe and the control drive the clock states to |1′,0⟩, %.0f MHz below |2′,0⟩: "
-            "a second resonance, through which the dark state is no longer fully dark" % gap]
+    return ["the 13 further sublevels", "F′ = 1, where the probe and the control drive the clock states to |1′,0⟩ %.0f MHz below |2′,0⟩. "
+            "Through this second resonance the dark state is no longer fully dark" % gap]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
 PAGES = {"README.md": ("far_note", "summary", "fano", "processes", "starts", "far"), "details/MODEL.md": ("parameters", "processes_text"),
          "details/OPTIMUM.md": ("optimum", "starts_text"), "details/FANO.md": ("fano_text",)}

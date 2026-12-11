@@ -8,19 +8,40 @@
 **Contents:** [A. Trap, recoil and branching ratio](#a-trap-recoil-and-branching-ratio) · [B. Rabi frequencies and powers](#b-rabi-frequencies-and-powers) · [C. Numerical method](#c-numerical-method) · [References](#references)
 <!-- end contents -->
 
-The closed forms of EIT cooling are derived in [chapter 0](../00_theory/README.md). This appendix specifies what the model of chapter 1 adds to them: the trap, the recoil and the branching ratio, the relation between Rabi frequencies and powers, and the numerical method.
+The closed forms of EIT cooling are derived in [chapter 0](../00_theory/README.md). This appendix specifies what the model of chapter 1 adds to them. It covers the trap, the recoil and the branching ratio. It then gives the relation between Rabi frequencies and powers and the numerical method.
 
 ## A. Trap, recoil and branching ratio
 
-Two counter-propagating trap beams of power P = <!--v:power-->500<!--/v--> mW each in the LP01 mode form a standing wave with the peak intensity 4P/[πa_c²J₁²(j₀₁)] at an antinode. Each beam has the intensity profile J₀²(j₀₁r/a_c) at the distance r < a_c from the axis, where j₀₁ = 2.405 is the first zero of J₀ and the radius a_c = <!--v:a_c-->26.08<!--/v--> µm is chosen so that the intensity falls to e⁻² of its on-axis value at the 1/e² radius w = <!--v:w-->19<!--/v--> µm. With the polarizability α(5S₁/₂) = <!--v:alpha-->687.3<!--/v--> a.u. at 1064 nm [1], the depth is U = αI/2ε₀c = h × <!--v:U-->11.19<!--/v--> MHz (<!--v:U_uK-->536.9<!--/v--> µK) [2], and the axial frequency at the bottom of −U cos²(k_t z) is ω_z = k_t(2U/m)^{1/2} = 2π × <!--v:omega_z-->301.24<!--/v--> kHz. The <!--v:N-->37<!--/v--> harmonic levels with ħω_z(n + 1/2) < U are retained. The Lamb–Dicke parameter of one 795 nm photon along the axis is η = k(ħ/2mω_z)^{1/2} = (ω_R/ω_z)^{1/2} = <!--v:eta-->0.110<!--/v-->, with k the wave number of the photon and the recoil frequency ω_R/2π = ħk²/4πm = <!--v:omega_R-->3.632<!--/v--> kHz.
+Two counter-propagating trap beams of power P = <!--v:power-->500<!--/v--> mW each in the LP01 mode form a standing wave with the peak intensity 4P/[πa_c²J₁²(j₀₁)] at an antinode. Each beam has the intensity profile J₀²(j₀₁r/a_c) at the distance r < a_c from the axis. Here j₀₁ = 2.405 is the first zero of J₀. The radius a_c = <!--v:a_c-->26.08<!--/v--> µm is chosen so that the intensity falls to e⁻² of its on-axis value at the 1/e² radius w = <!--v:w-->19<!--/v--> µm. The polarizability is α(5S₁/₂) = <!--v:alpha-->687.3<!--/v--> a.u. at 1064 nm [1]. The depth, the axial frequency and the Lamb–Dicke parameter follow from it (Table A1.1). The <!--v:N-->37<!--/v--> harmonic levels with ħω_z(n + 1/2) < U are retained.
 
-The photon emitted in either decay changes $`m_F`$ by one unit, so that its direction follows the σ dipole pattern $`(3/16\pi)(1 + \cos^2\vartheta)`$ about the quantization axis, which is the fiber axis. Its projection $`u = \cos\vartheta`$ on the axis is distributed as $`\mathcal{N}(u) = 3(1 + u^2)/8`$ on $`[-1, 1]`$, with $`\langle u^2\rangle = 2/5`$, and the recoil is $`e^{-i\eta u(a + a^\dagger)}`$. The master equation integrates over $`u`$ with eight Gauss–Legendre nodes.
+| quantity | expression | value |
+|---|---|---|
+| depth U | αI/2ε₀c [2] | h × <!--v:U-->11.19<!--/v--> MHz (<!--v:U_uK-->536.9<!--/v--> µK) |
+| axial frequency ω_z at the bottom of −U cos²(k_t z) | k_t(2U/m)^{1/2} | 2π × <!--v:omega_z-->301.24<!--/v--> kHz |
+| recoil frequency ω_R/2π of one 795 nm photon with the wave number k | ħk²/4πm | <!--v:omega_R-->3.632<!--/v--> kHz |
+| Lamb–Dicke parameter η of one 795 nm photon along the axis | k(ħ/2mω_z)^{1/2} = (ω_R/ω_z)^{1/2} | <!--v:eta-->0.110<!--/v--> |
 
-The decay rates of $`|e\rangle`$ into $`|g_1\rangle`$ and $`|g_2\rangle`$ are $`\Gamma|d_1|^2`$ and $`\Gamma|d_2|^2`$, where $`d_{1,2}`$ are the dipole matrix elements of the two legs in units of the reduced matrix element $`\langle J\|er\|J'\rangle`$. Without field and trap light, $`|d_1|^2 = 1/12`$ and $`|d_2|^2 = 1/4`$ [3]. The remaining two thirds of the decays leave the Λ system. Chapter 3 includes them through the sixteen sublevels of the D1 line. The closed model distributes the decay between the two ground states in this ratio, $`b_1 = 1/4`$ and $`b_2 = 3/4`$.
+*Table A1.1. The quantities of the lattice that follow from the polarizability.*
+
+The photon emitted in either decay changes $`m_F`$ by one unit. Its direction therefore follows the σ dipole pattern $`(3/16\pi)(1 + \cos^2\vartheta)`$ about the quantization axis, which is the fiber axis. The projection $`u = \cos\vartheta`$ of this direction on the axis is distributed as $`\mathcal{N}(u) = 3(1 + u^2)/8`$ on $`[-1, 1]`$ with $`\langle u^2\rangle = 2/5`$. The recoil is $`e^{-i\eta u(a + a^\dagger)}`$. The master equation integrates over $`u`$ with eight Gauss–Legendre nodes.
+
+The decay rates of $`|e\rangle`$ into $`|g_1\rangle`$ and $`|g_2\rangle`$ are $`\Gamma|d_1|^2`$ and $`\Gamma|d_2|^2`$. Here $`d_{1,2}`$ are the dipole matrix elements of the two legs in units of the reduced matrix element $`\langle J\|er\|J'\rangle`$. Without field and trap light, $`|d_1|^2 = 1/12`$ and $`|d_2|^2 = 1/4`$ [3]. The remaining two thirds of the decays leave the Λ system. Chapter 3 includes them through the sixteen sublevels of the D1 line. The closed model distributes the decay between the two ground states in this ratio, $`b_1 = 1/4`$ and $`b_2 = 3/4`$.
 
 ## B. Rabi frequencies and powers
 
-A guided beam of power $`P`$ has the field amplitude $`E_0 = \sqrt{2I_0/\epsilon_0 c}`$ on the axis, with I₀ = P/[πa_c²J₁²(j₀₁)], and drives a leg at $`\Omega = |d|\langle J\|er\|J'\rangle E_0/\hbar`$, with $`\langle J\|er\|J'\rangle = 2.537 \times 10^{-29}`$ C m [3]. The 795 nm light is assumed to occupy an LP01 mode with the radius of the trap mode.
+A guided beam of power $`P`$ has the field amplitude on the axis
+
+```math
+E_0 = \sqrt{2I_0/\epsilon_0 c}, \qquad I_0 = \frac{P}{\pi a_c^2 J_1^2(j_{01})},
+```
+
+and drives a leg at
+
+```math
+\Omega = \frac{|d|\langle J\|er\|J'\rangle E_0}{\hbar},
+```
+
+with $`\langle J\|er\|J'\rangle = 2.537 \times 10^{-29}`$ C m [3]. The 795 nm light is assumed to occupy an LP01 mode with the radius of the trap mode.
 
 ## C. Numerical method
 

@@ -2,7 +2,18 @@
 
 [← README](../README.md) · [Index](../INDEX.md)
 
-Cold atoms in a hollow-core fiber interact with guided light over millimeters, in a mode a few tens of micrometers across, inside a structure that can be sealed and made compact. The platform has been used or proposed for slow light and all-optical switching at low light levels [1], a broadband optical memory in a vapor-filled hollow-core fiber at room temperature [2], Lamb–Dicke spectroscopy of atoms in a fiber lattice toward a fiber-based lattice clock [3], and atom interferometry for inertial sensing and gravimetry [4], whose sensitivity gray molasses and delta-kick cooling inside the fiber improved by three orders of magnitude [5]. Collective emission into the guided mode could also drive an active clock, whose principle has been shown with atoms in an optical cavity [6]. The guided mode also mediates superradiance and subradiance among atoms far apart along it, as observed with atoms near an optical nanofiber [7]. Cooling the axial motion to its ground state benefits each of these: it reduces motional dephasing in a memory, fixes the atoms at well-defined positions along the mode, reduces the motional effects on clock transitions, and gives an interferometer a narrow initial momentum spread, which delta-kick cooling can narrow further [8]. This work is part of the EU project CRYST³ [9], which aims at cold atoms hermetically sealed inside a microstructured optical fiber for compact quantum sensors.
+Cold atoms in a hollow-core fiber interact with guided light over millimeters. The mode is a few tens of micrometers across, and the structure can be sealed and made compact. The platform has been used or proposed for the applications of the table.
+
+| Application | Reference |
+|---|---|
+| Slow light and all-optical switching at low light levels | [1] |
+| A broadband optical memory in a vapor-filled hollow-core fiber at room temperature | [2] |
+| Lamb–Dicke spectroscopy of atoms in a fiber lattice toward a fiber-based lattice clock | [3] |
+| Atom interferometry for inertial sensing and gravimetry | [4] |
+
+Gray molasses and delta-kick cooling inside the fiber improved the sensitivity of the atom interferometry by three orders of magnitude [5]. Collective emission into the guided mode could also drive an active clock. The principle has been shown with atoms in an optical cavity [6]. The guided mode also mediates superradiance and subradiance among atoms far apart along it, as observed with atoms near an optical nanofiber [7].
+
+Cooling the axial motion to its ground state benefits each of these. It reduces motional dephasing in a memory and fixes the atoms at well-defined positions along the mode. It reduces the motional effects on clock transitions. It gives an interferometer a narrow initial momentum spread, which delta-kick cooling can narrow further [8]. This work is part of the EU project CRYST³ [9], which aims at cold atoms hermetically sealed inside a microstructured optical fiber for compact quantum sensors.
 
 ## References
 
