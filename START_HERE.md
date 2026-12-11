@@ -1,6 +1,6 @@
 # Start here
 
-This page is for someone who takes over the project: what to read first, how to run it, and how to change it without breaking it. It assumes a background in atomic physics and Python, and no knowledge of this repository.
+This page is for someone who takes over the project. It says what to read first, how to run the code and how to change it without breaking it. It assumes a background in atomic physics and Python, and no knowledge of this repository.
 
 ## The study in three figures
 
@@ -10,40 +10,44 @@ This page is for someone who takes over the project: what to read first, how to 
 
 <img src="images/setup.png" alt="The optics of the cooling light, the loading of the atoms into the fiber and the end face of the fiber" width="760">
 
-*__README, Fig. 2. The path of the cooling light and the loading of the atoms.__ One 795 nm laser, a fiber electro-optic modulator and a double pass through an acousto-optic modulator give the four tones of the cooling (a, c), [explained from the start](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber. In the design a moving 1064 nm lattice carries them into the fiber (b), which guides the light and the atoms in its hollow core (d). The transport into the fiber is under test.*
+*__README, Fig. 2. The path of the cooling light and the loading of the atoms.__ One 795 nm laser, a fiber electro-optic modulator and a double pass through an acousto-optic modulator give the four tones of the cooling (a and c). They are [explained from the start](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber. In the design a moving 1064 nm lattice carries them into the fiber (b), which guides the light and the atoms in its hollow core (d). The transport into the fiber is under test.*
 
 <img src="images/headline.png" alt="The mean axial occupation after 10 ms through the chapters" width="760">
 
-*__README, Fig. 4. What each refinement costs, and what optimizing again recovers.__ Each chapter adds one physical effect, first evaluates the optimum of the chapter before it in the refined model, then searches its own optimum. The gap between the two is the cost of the effect, and the search shows how much of it the settings recover.*
+*__README, Fig. 10. What each refinement costs, and what optimizing again recovers.__ Each chapter adds one physical effect. It first evaluates the optimum of the chapter before it in the refined model, then searches its own optimum. The gap between the two is the cost of the effect, and the search shows how much of it the settings recover.*
 
 ## Reading order
 
-1. **[`README.md`](README.md)**: the results on its first screen, then the chapters in six parts, done and planned, and the apparatus. Each planned chapter has a page in [`planned/`](planned/README.md) with its question and its plan. The pages of [`docs/`](docs) hold the optimum through the chapters, the apparatus and the guided mode, the approximations, the known limitations, the measurements that would test the predictions, the applications and the reproduction.
-2. **[Chapter 0](00_theory/README.md)**: EIT sideband cooling derived step by step, as a course on the subject: the two-level atom, the dark and dressed states and the Fano profile, the motional sidebands, the rates and the cooling limit, then the D1 sublevels of ⁸⁷Rb, the two optima of the magnetic field and the four interfering paths through both excited hyperfine levels.
-3. **[Chapter 1](01_three_level/README.md)**: the same physics solved numerically with the master equation. Every later chapter uses this pipeline.
-4. **Chapters [3](03_d1_manifold/README.md) and [4](04_eom_aom/README.md)**: the real atom (all sixteen D1 sublevels) and the real optics (one laser, an electro-optic and an acousto-optic modulator).
-5. **[`DESIGN.md`](DESIGN.md)** and **[the modulators](docs/MODULATORS.md)**: why the apparatus and the model are set up as they are, which alternatives are left for later chapters, and how one laser gives the four tones.
-6. **The other chapters**, each adding one effect: [2](02_lattice_motion/README.md) the lattice site, [5](05_stark_zeeman/README.md) the Zeeman and Stark shifts, [6](06_second_dark_state/README.md) the second dark resonance, [7](07_f1_interference/README.md) the paths through F′ = 1, [8](08_cloud/README.md) the thermal cloud frozen across the core, [9](09_radial_motion/README.md) its radial orbits and [10](10_trajectories/README.md) the quantum trajectories along them.
+| | page | what it holds |
+|--:|:--|:--|
+| 1 | [`README.md`](README.md) | the status, the apparatus and the results, then the chapters in six parts, done and planned |
+| 2 | [Chapter 0](00_theory/README.md) | EIT sideband cooling derived step by step, as a course on the subject. It starts from the two-level atom, the dark and dressed states and the Fano profile. It then treats the motional sidebands, the rates and the cooling limit. It ends with the D1 sublevels of ⁸⁷Rb, the two optima of the magnetic field and the four interfering paths through both excited hyperfine levels. |
+| 3 | [Chapter 1](01_three_level/README.md) | the same physics solved numerically with the master equation, the pipeline that every later chapter uses |
+| 4 | Chapters [3](03_d1_manifold/README.md) and [4](04_eom_aom/README.md) | the real atom (all sixteen D1 sublevels) and the real optics (one laser, an electro-optic and an acousto-optic modulator) |
+| 5 | [`DESIGN.md`](DESIGN.md) and [the modulators](docs/MODULATORS.md) | why the apparatus and the model are set up as they are, which alternatives are left for later chapters, and how one laser gives the four tones |
+| 6 | the other chapters, each adding one effect | [2](02_lattice_motion/README.md) the lattice site, [5](05_stark_zeeman/README.md) the Zeeman and Stark shifts, [6](06_second_dark_state/README.md) the second dark resonance, [7](07_f1_interference/README.md) the paths through F′ = 1, [8](08_cloud/README.md) the thermal cloud frozen across the core, [9](09_radial_motion/README.md) its radial orbits and [10](10_trajectories/README.md) the quantum trajectories along them |
+| 7 | [the next chapter](planned/11_two_aom_tones.md) and [`planned/`](planned/README.md) | two tones on the AOM, and the other planned chapters, each with a page that states its question and its plan |
+| 8 | the pages of [`docs/`](docs) | the optimum through the chapters, the apparatus and the guided mode, the approximations, the known limitations, the measurements that would test the predictions, the applications and the reproduction |
 
-7. **The next chapter**, [two tones on the AOM](planned/11_two_aom_tones.md), and the other planned chapters in [`planned/`](planned/README.md), each with its question and its plan.
-
-Each chapter is one page, its `README.md`: the result and the table of its optimal settings, then one section per topic, each with its figures and text (the model, level scheme and parameters, the optimum and its search, the excitation spectrum at the optimum, and the chapter's own results), and beside it two pages, `APPENDIX.md` (derivations and model details) and `VALIDATION.md` (how each number was checked). Chapter 0, the theory, has no optimum: its sections build the subject one step at a time, from the two-level atom to the D1 line of ⁸⁷Rb, with the longer derivations in its appendix.
+Each chapter is one page, its `README.md`. It opens with the result and the table of its optimal settings. One section per topic follows, each with its figures and text. The next section lists the topics. Beside the page stand two others. `APPENDIX.md` holds the derivations and the model details, and `VALIDATION.md` shows how each number was checked. Chapter 0 is the theory and has no optimum. Its sections build the subject one step at a time, from the two-level atom to the D1 line of ⁸⁷Rb. Its appendix holds the longer derivations.
 
 ## Reading a chapter page
 
-A chapter page opens with what the chapter adds to the model, its result and the table of its optimal settings. Sections with their figures follow, in the same order in chapters 3 to 7, drawn by the same code, and chapters 8 to 10 keep this order where their subject allows, with sections of their own for the cloud, the radial motion and the trajectories:
+A chapter page opens with what the chapter adds to the model, its result and the table of its optimal settings. Sections with their figures follow in the same order in chapters 3 to 7, drawn by the same code. Chapters 8 to 10 keep this order where their subject allows. They add sections of their own for the cloud, the radial motion and the trajectories.
 
-1. **Model and parameters**: what the chapter adds, the level scheme of the optimum (Fig. N.1) and the parameters of the model.
-2. **Optimum, tolerances and initial temperatures**: the search, the maps of ⟨n⟩ against the detuning Δ and the probe ratio Ω_p/Ω_c (Fig. N.2), the cooling at the optimum and at the optimum of the chapter before, with the tolerance to each setting (Fig. N.3), and the cooling from each initial temperature (Fig. N.4).
-3. **Fano profile**: the resonances of the dark state, the modulus and phase of their amplitudes and of their sum, and the spectrum at the carrier and at the two motional sidebands (Fig. N.5).
-4. **The chapter's own results**: the magnetic field and the optimum at high field in chapters 6 and 7, the cooling at each distance from the axis in chapter 8, the radial motion in chapter 9 and single quantum trajectories in chapter 10.
-5. **Light shifts and scattering** of the clock states by each tone, and **the optimum against the initial temperature**.
+| | section | content |
+|--:|:--|:--|
+| 1 | **Model and parameters** | what the chapter adds, the level scheme of the optimum (Fig. N.1) and the parameters of the model |
+| 2 | **Optimum, tolerances and initial temperatures** | the search, and the maps of ⟨n⟩ against the detuning Δ and the probe ratio Ω_p/Ω_c (Fig. N.2). The cooling at the optimum and at the optimum of the chapter before, with the tolerance to each setting (Fig. N.3). The cooling from each initial temperature (Fig. N.4). |
+| 3 | **Fano profile** | the resonances of the dark state, the modulus and phase of their amplitudes and of their sum, and the spectrum at the carrier and at the two motional sidebands (Fig. N.5) |
+| 4 | **The chapter's own results** | the magnetic field and the optimum at high field in chapters 6 and 7, the cooling at each distance from the axis in chapter 8, the radial motion in chapter 9 and single quantum trajectories in chapter 10 |
+| 5 | **Light shifts and scattering** and **the optimum against the initial temperature** | the light shifts and the scattering of the clock states by each tone, and the optimum for each initial temperature |
 
 <img src="07_f1_interference/images/fig1_scheme.png" alt="The level scheme of chapter 7 at its optimum" width="760">
 
-*__Fig. 7.1. A level scheme, from chapter 7.__ Each tone is an arrow of its color, of width proportional to its Rabi frequency, solid when it travels forward and dashed when it travels backward. The populations after 10 ms stand above the sublevels, the panels at the right enlarge each hyperfine level on a megahertz scale, and the table under the scheme gives the Rabi frequency and the detuning of every transition drawn. The legend states the conventions, which the list of conventions below repeats.*
+*__Fig. 7.1. A level scheme, from chapter 7.__ Each tone is an arrow of its color, of width proportional to its Rabi frequency. The arrow is solid when the tone travels forward and dashed when it travels backward. The populations after 10 ms stand above the sublevels, and the panels at the right enlarge each hyperfine level on a megahertz scale. The table under the scheme gives the Rabi frequency and the detuning of every transition drawn, and of the couplings that are not drawn. The legend states the conventions, which the list of conventions below repeats.*
 
-The appendix of each chapter, `APPENDIX.md`, holds its derivations and the specification of its model, and its validation, `VALIDATION.md`, shows how each number was checked: the convergence in every numerical parameter and the independent checks.
+The appendix of each chapter (`APPENDIX.md`) holds its derivations and the specification of its model. Its validation (`VALIDATION.md`) shows how each number was checked: the convergence in every numerical parameter and the independent checks.
 
 ## Running it
 
@@ -59,39 +63,59 @@ python3.12 -m venv .venv
 .venv/bin/python run_checks.py
 ```
 
-The checks of a chapter take minutes to tens of minutes, mostly for one recomputation of its optimum, because every chapter stores its results. A full recomputation of a chapter takes from minutes (chapters 0 to 2) to several hours (chapters 3 and later). The table in [Reproduction](docs/REPRODUCTION.md) lists the times. Before a long run, time one evaluation and check the memory per process.
+Every chapter stores its results, so its checks take 1 to 127 s on the continuous integration of the repository. The whole suite takes about 11 to 25 min. The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum. A full recomputation of every result takes much longer. One chapter takes from a few seconds (chapter 0) to about sixteen hours (chapter 8), and the table in [Reproduction](docs/REPRODUCTION.md) lists the time of each. Before a long run, time one evaluation and check the memory per process.
 
 ## Changing something safely
 
 1. Make the change in `core/` or in a chapter's `run.py`, never by editing results or generated text.
 2. Run the affected unit tests, for example `.venv/bin/python core/test_d1.py`.
 3. Recompute the affected chapters (`run.py`, then `plots.py`).
-4. Run `run_checks.py`. It refuses a page whose numbers differ from the results, a figure drawn from older results, and a chapter folder that bypasses the shared code.
+4. Run `run_checks.py`. It refuses a page whose numbers differ from the results and a figure drawn from older results. It also refuses a chapter folder that bypasses the shared code.
 
 ## Getting oriented in the physics
 
-* The atom: ⁸⁷Rb on the D1 line, cooled on the Λ system |1,−1⟩–|2′,0⟩–|2,+1⟩, whose two-photon resonance is insensitive to the magnetic field at 3.23 G.
-* The trap: one site of a 1064 nm lattice inside a hollow-core fiber, ω_z/2π ≈ 301 kHz along the axis.
-* The figure of merit: the mean axial occupation ⟨n⟩ after 10 ms from the default initial temperature, and up to chapter 7 also from a colder and a hotter one.
-* The method: each chapter adds one piece of physics, re-optimizes the settings, and reports how much the result moved.
+| topic | in this study |
+|:--|:--|
+| the atom | ⁸⁷Rb on the D1 line, cooled on the Λ system \|1,−1⟩–\|2′,0⟩–\|2,+1⟩ of the clock pair of trapped-atom clocks, whose two-photon resonance is insensitive to the magnetic field to first order at 3.23 G |
+| the trap | one site of a 1064 nm lattice inside a hollow-core fiber, ω_z/2π ≈ 301 kHz along the axis |
+| the figure of merit | the mean axial occupation ⟨n⟩ after 10 ms from the default initial temperature, and up to chapter 7 also from a colder and a hotter one |
+| the method | each chapter adds one piece of physics, re-optimizes the settings, and reports how much the result moved |
 
 ## Conventions
 
-* **Initial temperatures.** The atoms start from a thermal state defined by a radial and an axial temperature. Chapters 1 to 7 optimize the settings for three initial temperatures: the default one at 200 µK radially and 30 µK axially, a colder one at 100/15 µK and a hotter one at 400/60 µK (radial/axial). Chapters 8, 9 and 10 optimize the settings for the default one. Each atom starts in \|F = 1, m_F = −1⟩, as after a complete optical pumping, with a Boltzmann distribution over the bound axial levels at the axial temperature and, from chapter 8, a Maxwell–Boltzmann distribution of positions at the radial temperature, of which the cloud keeps the bound atoms whose orbits stay inside its cut ([Known limitations](docs/LIMITATIONS.md)).
-* **Refinements.** Each chapter reports ⟨n⟩ at the optimum of the previous chapter in the refined model, and at its own optimum.
-* **Trapped atoms.** ⟨n⟩ is the mean axial occupation of the atoms still bound in the site. A recoil above the bound levels removes the atom, and the fraction lost in 10 ms is reported with every optimum.
-* **Heating.** Only the photons of the cooling light heat the axial motion. The model has no technical heating, such as that from intensity noise.
-* **Atom position.** Up to chapter 7 every atom sits on the fiber axis at the bottom of a lattice site, whereas from chapter 8 the atoms are distributed in three dimensions.
-* **Numbering.** Equations, figures and tables are numbered by chapter: Eq. (0.22) is equation 22 of chapter 0, Fig. V1.2 is figure 2 of the validation of chapter 1.
-* **Units.** The code uses angular frequencies in rad/µs and times in µs. Pages and figures quote frequencies as ω/2π, in MHz or kHz.
-* **Frame and signs.** Hamiltonians are written in the frame rotating with the control and the probe. Detunings are positive above resonance (blue), and the two-photon detuning δ is the probe detuning minus the control detuning.
-* **Direction and polarization.** The magnetic field is the signed component B_z along the fiber axis z, and sublevels and polarizations are labeled about +z ([DESIGN.md](DESIGN.md#laboratory-frame-and-notation)). The beams propagate along z as nearly plane waves, so they drive only σ⁺ and σ⁻ transitions. A transverse field adds π components ([chapter 0, Sect. 0.17](00_theory/README.md#017-light-along-the-fiber-and-its-selection-rules)). The control propagates along +z with σ⁻ polarization, the probe along −z with σ⁺. Reversing B_z is equivalent to exchanging the two polarizations ([DESIGN.md](DESIGN.md#sign-of-the-field)).
-* **Atomic structure.** All sublevel energies and dipole matrix elements come from the full diagonalization of the hyperfine, Zeeman and Stark terms ([`core/structure.py`](core/structure.py)). A chapter that omits a term sets its field to zero instead of approximating it.
-* **Level schemes.** Panel (a) shows the scheme and its legend, and from chapter 4 on the settings of the modulators above the scheme. Panels (b) to (e) enlarge each hyperfine level on a megahertz scale, read at the right, so that the Zeeman splitting, the lattice Stark shift and the detuning of every virtual level can be read directly, and repeat the arrows that reach the virtual levels with the slope they have in (a). Each tone has one color in every chapter: the control blue, the probe bluish green, the F = 1 repumper indigo and the F = 2 repumper olive. Solid arrows are forward, dashed arrows backward. Arrow width is proportional to the Rabi frequency, and an arrow that drives both F′ = 1 and F′ = 2 has the quadrature sum of the two. Each arrow carries a letter at its virtual level and again under its ground sublevel, and the letters of coinciding virtual levels stand side by side, the shared level dashed in the colors of its tones in turn. The table under the scheme, part of the figure, lists each arrow as the letter plus the excited hyperfine level (a2: arrow a on F′ = 2), with its Rabi frequency and its detuning, split into the detuning from the transition in the field and the trap light and the shifts of the transition. From chapter 3 on, the populations of the sublevels after 10 ms at the optimum stand centered above each sublevel. The couplings of each tone to the other ground hyperfine level, 6 to 9 GHz from resonance, are in the model and named in the legend, not drawn. Each break of the frequency axis is a visual cut labeled with the interval it removes. The ground sublevels and the arrows that form a dark state are shaded, and its excited sublevels are drawn, in the color of its Λ system: vermilion for the clock Λ system, purple for the second one from chapter 6 on.
+**Initial temperatures.** The atoms start from a thermal state defined by a radial and an axial temperature. Chapters 1 to 7 optimize the settings for three initial temperatures. The default one is 200 µK radially and 30 µK axially, a colder one 100/15 µK and a hotter one 400/60 µK (radial/axial). Chapters 8, 9 and 10 optimize the settings for the default one. Each atom starts in \|F = 1, m_F = −1⟩, as after a complete optical pumping. Its axial levels follow a Boltzmann distribution over the bound levels at the axial temperature. From chapter 8 its position follows a Maxwell–Boltzmann distribution at the radial temperature, of which the cloud keeps the bound atoms whose orbits stay inside its cut ([Known limitations](docs/LIMITATIONS.md)).
+
+| convention | statement |
+|:--|:--|
+| **Refinements** | each chapter reports ⟨n⟩ at the optimum of the previous chapter in the refined model, and at its own optimum |
+| **Trapped atoms** | ⟨n⟩ is the mean axial occupation of the atoms still bound in the site. A recoil above the bound levels removes the atom, and the fraction lost in 10 ms is reported with every optimum |
+| **Heating** | only the photons of the cooling light heat the axial motion. The model has no technical heating, such as that from intensity noise |
+| **Atom position** | up to chapter 7 every atom sits on the fiber axis at the bottom of a lattice site, whereas from chapter 8 the atoms are distributed in three dimensions |
+| **Numbering** | equations, figures and tables are numbered by chapter: Eq. (0.22) is equation 22 of chapter 0, Fig. V1.2 is figure 2 of the validation of chapter 1 |
+| **Units** | the code uses angular frequencies in rad/µs and times in µs. Pages and figures quote frequencies as ω/2π, in MHz or kHz |
+| **Frame and signs** | Hamiltonians are written in the frame rotating with the control and the probe. Detunings are positive above resonance (blue), and the two-photon detuning δ is the probe detuning minus the control detuning |
+| **Atomic structure** | all sublevel energies and dipole matrix elements come from the full diagonalization of the hyperfine, Zeeman and Stark terms ([`core/structure.py`](core/structure.py)). A chapter that omits a term sets its field to zero instead of approximating it |
+
+**Direction and polarization.** The magnetic field is the signed component B_z along the fiber axis z, and sublevels and polarizations are labeled about +z ([DESIGN.md](DESIGN.md#laboratory-frame-and-notation)). The beams propagate along z as nearly plane waves, so they drive only σ⁺ and σ⁻ transitions. A transverse field adds π components ([chapter 0, Sect. 0.17](00_theory/README.md#017-light-along-the-fiber-and-its-selection-rules), [a field across the fiber](DESIGN.md#a-field-across-the-fiber)). The control propagates along +z with σ⁻ polarization, the probe along −z with σ⁺. Reversing B_z is equivalent to exchanging the two polarizations ([DESIGN.md](DESIGN.md#sign-of-the-field)).
+
+**Level schemes.** Every level scheme follows these conventions.
+
+| element | convention |
+|:--|:--|
+| panel (a) | the scheme and its legend, and from chapter 4 on the settings of the modulators above the scheme |
+| panels (b) to (e) | each hyperfine level enlarged on a megahertz scale, read at the right, so that the Zeeman splitting, the lattice Stark shift and the detuning of every virtual level can be read directly. They repeat the arrows that reach the virtual levels with the slope they have in (a) |
+| colors | each tone has one color in every chapter: the control blue, the probe bluish green, the F = 1 repumper indigo and the F = 2 repumper olive |
+| arrows | solid arrows are forward, dashed arrows backward. Arrow width is proportional to the Rabi frequency, and an arrow that drives both F′ = 1 and F′ = 2 has the quadrature sum of the two |
+| letters | each arrow carries a letter at its virtual level and again under its ground sublevel, and the letters of coinciding virtual levels stand side by side, the shared level dashed in the colors of its tones in turn |
+| table | the table under the scheme, part of the figure, lists each arrow as its letter and excited hyperfine level (a2: arrow a on F′ = 2). It gives the Rabi frequency and the detuning of each arrow. The detuning is split into that from the transition in the field and the trap light and the shifts of the transition. |
+| populations | from chapter 3 on, the populations of the sublevels after 10 ms at the optimum stand centered above each sublevel |
+| far couplings | the couplings of each tone to the other ground hyperfine level, 6 to 9 GHz from resonance, are in the model and named in the legend, not drawn |
+| breaks | each break of the frequency axis is a visual cut labeled with the interval it removes |
+| dark states | the ground sublevels and the arrows that form a dark state are shaded in the color of its Λ system, and its excited sublevels are drawn in it. The color is vermilion for the clock Λ system and purple for the second one from chapter 6 on. |
 
 ## Notation
 
-Each symbol keeps one meaning in every chapter. The table lists the symbols that more than one chapter uses. The symbols of the theory alone, such as the Breit–Rabi variables, the coupling ratios of the four paths or the Fano asymmetry, are defined in chapter 0 where they first appear.
+Each symbol keeps one meaning in every chapter. The table lists the symbols that more than one chapter uses. The symbols of the theory alone are defined in chapter 0 where they first appear. Among them are the Breit–Rabi variables, the coupling ratios of the four paths and the Fano asymmetry.
 
 | symbol | meaning |
 |---|---|
@@ -134,19 +158,19 @@ Each symbol keeps one meaning in every chapter. The table lists the symbols that
 
 ## Optimization method
 
-Each chapter from 1 to 9 minimizes ⟨n⟩ after 10 ms separately for each initial temperature it reports, using the master equation of its model. Chapter 10 searches with quantum trajectories, whose ⟨n⟩ carries a statistical error, and moves only on a difference larger than its error (chapter 10, Sect. 10.4). One evaluation propagates the density matrix over 10 ms and takes from a few seconds to about a minute.
+Each chapter from 1 to 9 minimizes ⟨n⟩ after 10 ms separately for each initial temperature it reports, using the master equation of its model. Chapter 10 searches with quantum trajectories, whose ⟨n⟩ carries a statistical error. Its search moves only on a difference larger than this error (Sect. 10.4 of chapter 10). One evaluation propagates the density matrix over 10 ms and takes from a few seconds to about a minute.
 
-* **Chapter 1** maps ⟨n⟩ over the detuning and the probe ratio, with the light shift of the narrow dressed state optimized at each point, then refines the best map point in all four settings with the Nelder–Mead method ([`core/optimize.py`](core/optimize.py)).
-* **From chapter 2 on**, a parallel compass search ([`core/manifold.py`](core/manifold.py)) works in coordinates defined in each chapter's appendix, such as log Δ, log r, the offset ε of the narrow resonance from the red sideband, and the two-photon detuning. Each iteration evaluates the 2n points x ± hᵢeᵢ in parallel, moves to the best one if it lowers log⟨n⟩ by more than 10⁻⁴, and otherwise halves all steps, until every step is below its tolerance. A step doubles while the search keeps moving along the same coordinate.
-* **Starting points.** The default search starts at the optimum of the previous chapter, expressed in the new coordinates. This point is also the comparison each chapter reports. The colder and hotter searches start at the default optimum with steps four times smaller, and so does a chapter whose refinement is small. The stored search of chapter 9 began instead at an earlier optimum of its own, recorded with its results, which `run.py refine` repeats ([Appendix 9C](09_radial_motion/APPENDIX.md#c-search)).
-* **Long valleys and second basins.** A search stops after 60 iterations. If it stopped while still moving, `run.py resume` continues it. Where ⟨n⟩ has a second basin, `run.py restart` searches again from a point in it and keeps the better optimum. Every stored optimum records its full path and the other optimum, if any.
-* **Determinism.** The searches contain no random element, and the trajectories of chapter 10 use fixed seeds: the same code, settings and starting point give the same path on the same platform, and the checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum to a relative 10⁻⁶. Those of chapter 10 compare its trajectories with the master equation within three standard errors.
+| | method |
+|:--|:--|
+| **chapter 1** | a map of ⟨n⟩ over the detuning and the probe ratio, with the light shift of the narrow dressed state optimized at each point. The best map point is then refined in all four settings with the Nelder–Mead method ([`core/optimize.py`](core/optimize.py)) |
+| **from chapter 2 on** | a parallel compass search ([`core/manifold.py`](core/manifold.py)) in d coordinates defined in each chapter's appendix, such as log Δ, the logarithm of the probe ratio, the offset ε of the narrow resonance from the red sideband, and the two-photon detuning. Each iteration evaluates the 2d points x ± hᵢeᵢ in parallel, moves to the best one if it lowers log⟨n⟩ by more than 10⁻⁴, and otherwise halves all steps, until every step is below its tolerance. A step doubles while the search keeps moving along the same coordinate |
+| **starting points** | the default search starts at the optimum of the previous chapter, expressed in the new coordinates. This point is also the comparison each chapter reports. The colder and hotter searches start at the default optimum with steps four times smaller, and so does a chapter whose refinement is small. The stored search of chapter 9 began instead at an earlier optimum of its own, recorded with its results, which `run.py refine` repeats ([Appendix 9C](09_radial_motion/APPENDIX.md#c-search)) |
+| **long valleys and second basins** | a search stops after 60 iterations. If it stopped while still moving, `run.py resume` continues it. Where ⟨n⟩ has a second basin, `run.py restart` searches again from a point in it and keeps the better optimum. Every stored optimum records its full path and the other optimum, if any |
+| **determinism** | the searches contain no random element, and the trajectories of chapter 10 use fixed seeds: the same code, settings and starting point give the same path on the same platform. The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum to a relative 10⁻⁶. Those of chapter 10 compare its trajectories with the master equation within three standard errors |
 
-The 2n evaluations of an iteration are independent, so an iteration lasts as long as its slowest evaluation. Set `RUN_WORKERS` at or above 2n and above the number of cores: on a processor with performance and efficiency cores, the processes then share all cores and the fast ones complete more evaluations.
+The 2d evaluations of an iteration are independent, so an iteration lasts as long as its slowest evaluation ([the number of processes](docs/REPRODUCTION.md)).
 
 ## Repository layout
-
-Each chapter folder contains
 
 | file | content |
 |---|---|
@@ -181,16 +205,37 @@ The shared code:
 | [`core/figures.py`](core/figures.py) | standard figures of every chapter, each with a record of the results it was drawn from |
 | [`core/pages.py`](core/pages.py) | generated tables and numbers of the chapter pages, of the README and of the pages in `docs/` |
 | [`core/chapter.py`](core/chapter.py) | checks shared by all chapters |
+| [`core/checks.py`](core/checks.py) | the reporting of every test and check: one line PASS or FAIL per check, and an exit code of 1 if any failed |
 | [`core/level_scheme.py`](core/level_scheme.py) | level-scheme drawing, which refuses a scheme that breaks one of its rules |
 | [`core/style.py`](core/style.py) | figure style, which refuses a figure that breaks one of its rules |
 | [`tools/fringe_filter.py`](tools/fringe_filter.py) | removal of periodic interference fringes from a camera image by a two-dimensional Fourier notch filter, applied to the image divided by its envelope at the points of the fringe lattice of the camera, with a self-test |
-| [`tools/fiber_figures.py`](tools/fiber_figures.py) | the figures of the fiber photographs: the fiber face and the guided light under the microscope, and the profiles of the guided light against a Gaussian mode and a flat-topped hexagon with logistic edges, with a three-dimensional view of the profile and both fits |
+| [`tools/fiber_figures.py`](tools/fiber_figures.py) | the figures of the fiber photographs: the fiber face and the guided light under the microscope. The profiles of the guided light against a Gaussian mode and a flat-topped hexagon with logistic edges, with a three-dimensional view of the profile and both fits. |
 
 ## Extending the study
 
-A new chapter reuses the shared code, so that its numbers, figures and pages cannot drift from those of the other chapters. The quickest start is a copy of the closest existing chapter.
+A new chapter reuses the shared code. Its numbers, figures and pages then cannot drift from those of the other chapters. The quickest start is a copy of the closest existing chapter. For one atom on the axis it is one of chapters 2 to 7, and for a cloud in the core it is chapter 10.
 
-1. **Physics in `core/`, never in the chapter folder.** A chapter's model is a *problem* class, such as `core.d1.CombProblem`: it maps the search coordinates to settings, and the settings to the tones the atom sees. New apparatus parameters go into `core/parameters.py`, with the chapter in which they first enter.
-2. **`run.py`** is a list of stages calling [`core/manifold.py`](core/manifold.py): `run_optimum` for each initial temperature, then `run_map`, `run_validation`, `run_transfer` and `run_previous`, plus any stage specific to the chapter. Time one evaluation and measure its memory before starting a long run.
-3. **`plots.py`** draws the standard figures with `core.figures.manifold_figures` and builds the page content with `core.pages.manifold_content`. On a page, each generated table and each generated number is enclosed in a pair of HTML comments that carry its name (see the source of any chapter page). Neither is edited by hand.
-4. **`checks.py`** calls `core.chapter.manifold` and adds the checks specific to the chapter. `run_checks.py` then refuses the chapter if a page or a figure no longer matches its results, or if the folder bypasses the shared code ([`core/test_chapters.py`](core/test_chapters.py)).
+1. **Physics in `core/`, never in the chapter folder.** A chapter's model is a *problem* class. It maps the search coordinates to settings, and the settings to the tones the atom sees. New apparatus parameters go into `core/parameters.py`, with the chapter in which they first enter.
+2. **`run.py`** is a list of stages, plus any stage specific to the chapter. Time one evaluation and measure its memory before starting a long run.
+3. **`plots.py`** draws the standard figures and builds the page content. On a page, each generated table and each generated number is enclosed in a pair of HTML comments that carry its name (see the source of any chapter page). Neither is edited by hand.
+4. **`checks.py`** calls the checks of [`core/chapter.py`](core/chapter.py) and adds the checks specific to the chapter.
+
+The two templates call these functions of the shared code.
+
+| | one atom on the axis (chapters 2 to 7) | a cloud in the core (chapter 10) |
+|:--|:--|:--|
+| the model | a problem class such as `core.d1.CombProblem` | `core.orbits.OrbitProblem` |
+| `run.py` | the stages of [`core/manifold.py`](core/manifold.py): `run_optimum` for each initial temperature, then `run_map`, `run_validation`, `run_transfer` and `run_previous` | the stages of [`core/trajectories.py`](core/trajectories.py): `run_optimum`, `run_map`, `run_validation`, `run_previous`, `run_fixed` and `run_evaluate` |
+| `plots.py` | `core.figures.manifold_figures` and `core.pages.manifold_content` | `core.figures.trajectory_figures` and `core.pages.trajectories_content` |
+| `checks.py` | `core.chapter.manifold` | `core.chapter.trajectories` |
+
+**Tests and checks.** Every test and check prints one line per check that starts with PASS or FAIL, through `report` and `finish` of [`core/checks.py`](core/checks.py). It exits with 1 if any check failed. `run_checks.py` runs every `core/test_*.py`, the self-tests of `tools/` and the `checks.py` of every chapter folder. It counts as failed a file that prints no such line. It refuses a chapter if a page or a figure no longer matches its results, or if the folder bypasses the shared code. [`core/test_chapters.py`](core/test_chapters.py) checks the structure of every chapter folder.
+
+| part | rule |
+|:--|:--|
+| files | the six files of the layout |
+| figures | saved through `core/figures.py`, which also draws the level scheme, under the rules of [`core/style.py`](core/style.py) and [`core/level_scheme.py`](core/level_scheme.py) |
+| pages | synchronized through `core/pages.py`, with the generated parameter and optimum tables. `README.md` shows every figure of `images/` in the order of their numbers, and `VALIDATION.md` the figures of the validation. Every relative link of the pages leads to a file |
+| checks | `checks.py` calls `core/chapter.py` |
+
+**Registering the chapter.** The `PARTS` list of [`core/pages.py`](core/pages.py) orders the chapters on the README. A done chapter is listed by its folder name, and a planned one by its title and the name of its page in `planned/`. A part lists either folders only or planned chapters only. The planned chapters are numbered after the last chapter folder. A new folder `NN_name` therefore counts as a chapter at once and renumbers them. Promote a planned chapter in one change: list its folder in `PARTS` in place of its title and page, and delete its page in `planned/`. The `plots.py` of any chapter (for instance `00_theory/plots.py`) rewrites the generated parts of the README and of `DESIGN.md`. It also rewrites `INDEX.md` and the pages of `docs/`.

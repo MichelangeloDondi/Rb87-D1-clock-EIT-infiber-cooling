@@ -163,9 +163,9 @@ def page_content():
         link6 = "[chapter 6](../../06_second_dark_state/README.md)"
         if "isotropic" in kinds:
             readme["doubling_text"] = ("With the tones held at their frequencies at the optimum, ⟨n⟩ after 10 ms doubles under a quasi-static field "
-                                       "noise of %.1f mG rms in each Cartesian component or %.1f mG rms along the axis, against %.1f and %.1f mG in "
-                                       "%s: the paths through F′ = 1 change the tolerance to field noise by less than %s percent."
-                                       % (doubling["isotropic"], doubling["axial"], doubling["isotropic_prev"], doubling["axial_prev"], link6,
+                                       "noise of %.1f mG rms in each Cartesian component or %.1f mG rms along the axis. In %s the values are %.1f "
+                                       "and %.1f mG. The paths through F′ = 1 thus change the tolerance to field noise by less than %s percent."
+                                       % (doubling["isotropic"], doubling["axial"], link6, doubling["isotropic_prev"], doubling["axial_prev"],
                                           change))
         else:
             readme["doubling_text"] = ("With the tones held at their frequencies at the optimum, ⟨n⟩ after 10 ms doubles under a quasi-static field "

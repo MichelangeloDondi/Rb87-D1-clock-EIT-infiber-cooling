@@ -50,13 +50,13 @@ def validation_blocks(fixed, v):
     """the blocks fixed and numerics of details/VALIDATION.md, Figs. V10.1 and V10.2, and the fractions of the atoms at rest lost in 10 ms in
     the trajectories and in the master equation, which the text quotes"""
     blocks = dict(fixed="![Atoms at rest against the master equation](../images/%s.png)\n\n*__Fig. V%d.1. Atoms at rest against the master "
-                        "equation.__ %d trajectories of an atom at rest on the axis and off it, p being the intensity of the guided mode relative "
-                        "to its value on the axis, against the master equation of chapter 8 at the same distance from the axis: (a) their mean "
-                        "over the master equation, with its standard error (band), and (b) their difference in standard errors, with the band "
+                        "equation.__ %d trajectories of an atom at rest on the axis and off it, against the master equation of chapter 8 at the "
+                        "same distance from the axis. Here p is the intensity of the guided mode relative to its value on the axis. (a) Their "
+                        "mean over the master equation with its standard error (band). (b) Their difference in standard errors, with the band "
                         "of two standard errors (dotted).*" % (FIGURES["rest"], CHAPTER, fixed["count"]),
                   numerics="![Numerical parameters](../images/%s.png)\n\n*__Fig. V%d.2. Numerical parameters.__ The paired difference of ⟨n⟩ "
-                           "after 10 ms of the cloud of the validation with each change from the reference, on the same trajectories, in percent "
-                           "of the reference, with its standard error (bar) and %g standard errors (dotted).*" % (FIGURES["numerics"], CHAPTER, v["significance"]))
+                           "after 10 ms with each change from the reference, for the cloud of the validation on the same trajectories. It is in "
+                           "percent of the reference, with its standard error (bar) and %g standard errors (dotted).*" % (FIGURES["numerics"], CHAPTER, v["significance"]))
     lost = lambda x: pages._fraction(max(x, 0.0)) if x > 0 else "0"
     values = {}
     for k, atom in enumerate(fixed["atoms"]):

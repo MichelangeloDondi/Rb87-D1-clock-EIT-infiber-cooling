@@ -124,17 +124,17 @@ def page_content():
     optima, validations = optima_and_validations()
     vblocks, bounds = pages.convergence_blocks(optima, validations, CHAPTER, FIGURES["truncation"][1], FIGURES["routes"][1],
                                                numbers=(FIGURES["truncation"][0], FIGURES["routes"][0]), rows=routes(optima, validations),
-                                               routes_text="The relative change of ⟨n⟩ after 10 ms and of the stationary ⟨n⟩ with 16 instead of 8 "
-                                               "Gauss–Legendre nodes of the emission pattern, of ⟨n⟩ after 10 ms with a Krylov space of 36 "
-                                               "instead of 24 vectors, of the stationary ⟨n⟩ from the Krylov space at the N of the optimum "
-                                               "instead of the direct solution at N = 20, and the largest relative difference of ⟨n⟩(t) from 0.1 "
-                                               "µs to 10 ms against the exact diagonalization of the dense generator, both at N = 16",
+                                               routes_text="Four relative changes of the numerical routes. (1) ⟨n⟩ after 10 ms and the stationary ⟨n⟩ "
+                                               "with 16 instead of 8 Gauss–Legendre nodes of the emission pattern. (2) ⟨n⟩ after 10 ms with a "
+                                               "Krylov space of 36 instead of 24 vectors. (3) The stationary ⟨n⟩ from the Krylov space at the N of "
+                                               "the optimum instead of the direct solution at N = 20. (4) The largest relative difference of "
+                                               "⟨n⟩(t) from 0.1 µs to 10 ms against the exact diagonalization of the dense generator at N = 16",
                                                stationary=True)
     vvalues.update(bounds, start_change=pages.signed(100 * (v["start"]["n_10ms"] / o["n_10ms"] - 1), 1))
     vblocks["benchmark"] = ("![Closed forms against the master equation at η/10](../images/%s.png)\n\n*__Fig. V1.%d. Closed forms against the "
-                            "master equation at η/10.__ The stationary ⟨n⟩ over the limit (Γ/4Δ)² and the relaxation rate W over that of Eq. "
-                            "(0.22), against the probe ratio (a) and against the detuning at r = %g (c), and the second and third slowest decay "
-                            "rates of the populations over W, against the probe ratio (b), with the values 2 and 3 of a rate equation (dotted).*"
+                            "master equation at η/10.__ (a) The stationary ⟨n⟩ over the limit (Γ/4Δ)² and the relaxation rate W over that of Eq. "
+                            "(0.22) against the probe ratio. (c) The same against the detuning at r = %g. (b) The second and third slowest decay "
+                            "rates of the populations over W against the probe ratio. A rate equation gives 2 and 3 (dotted).*"
                             % (FIGURES["benchmark"][1], FIGURES["benchmark"][0], b["weak_ratio"]))
     vblocks["slowest"] = ("![The slowest relaxation rate](../images/%s.png)\n\n*__Fig. V1.%d. The slowest relaxation rate.__ The slowest decay "
                           "rate of the populations against the number N of axial levels, at the lattice Lamb–Dicke parameter η and at η/10, "

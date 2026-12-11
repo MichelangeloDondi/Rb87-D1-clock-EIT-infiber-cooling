@@ -10,23 +10,29 @@
 
 ## A. Phase-modulator sidebands
 
-An electro-optic phase modulator driven at the frequency $`f_\mathrm{EOM}`$ imprints the phase $`-\beta\sin(2\pi f_\mathrm{EOM}t)`$ on a field of frequency $`\nu_L`$, where the modulation index $`\beta`$ is proportional to the amplitude of the radio-frequency drive. By the Jacobi–Anger expansion,
+An electro-optic phase modulator driven at the frequency $`f_\mathrm{EOM}`$ imprints the phase $`-\beta\sin(2\pi f_\mathrm{EOM}t)`$ on a field of frequency $`\nu_L`$. The modulation index $`\beta`$ is proportional to the amplitude of the radio-frequency drive. By the Jacobi–Anger expansion,
 
 ```math
 E(t) = E_0 e^{-i[2\pi\nu_L t + \beta\sin(2\pi f_\mathrm{EOM}t)]} = E_0 \sum_{n=-\infty}^{\infty} J_n(\beta) e^{-i2\pi(\nu_L + n f_\mathrm{EOM})t}, \qquad (A1)
 ```
 
-the output is a comb of sidebands at $`\nu_L + n f_\mathrm{EOM}`$ with the amplitudes $`J_n(\beta)`$, the Bessel functions of the first kind, which satisfy $`J_{-n} = (-1)^n J_n`$. Three properties determine the use of the sidebands:
+the output is a comb of sidebands at $`\nu_L + n f_\mathrm{EOM}`$ with the amplitudes $`J_n(\beta)`$. These amplitudes are the Bessel functions of the first kind, which satisfy $`J_{-n} = (-1)^n J_n`$. Three properties determine the use of the sidebands:
 
-1. The modulator conserves the power, $`\sum_n J_n^2(\beta) = 1`$, so that the sidebands draw their power from the carrier, whose fraction $`J_0^2(\beta)`$ vanishes at $`\beta = 2.405`$.
-2. A phase modulator produces the lower and the upper sideband of each order with the same power. For a small index, $`J_0 \simeq 1 - \beta^2/4`$, $`J_{\pm 1} \simeq \pm\beta/2`$ and $`J_{\pm 2} \simeq \beta^2/8`$, so that the second-order sidebands carry the fraction $`\beta^4/64`$ of the carrier power.
-3. The ratio $`J_1(\beta)/J_0(\beta)`$ increases monotonically from 0 to infinity as $`\beta`$ increases from 0 to 2.405, so that any ratio of the first sideband to the carrier corresponds to one index.
+1. The modulator conserves the power, $`\sum_n J_n^2(\beta) = 1`$. The sidebands therefore draw their power from the carrier, whose fraction $`J_0^2(\beta)`$ vanishes at $`\beta = 2.405`$.
+2. A phase modulator produces the lower and the upper sideband of each order with the same power. For a small index the amplitudes are
 
-This chapter retains the carrier and the upper first-order sideband, $`n = 0`$ and $`n = +1`$. The lower first-order and the second-order sidebands drive every transition far from resonance, but at a large modulation index they carry as much power as the retained sidebands. The [validation](VALIDATION.md) evaluates their effect at the optimum.
+   ```math
+   J_0 \simeq 1 - \beta^2/4, \qquad J_{\pm 1} \simeq \pm\beta/2, \qquad J_{\pm 2} \simeq \beta^2/8.
+   ```
+
+   The second-order sidebands then carry the fraction $`\beta^4/64`$ of the carrier power.
+3. The ratio $`J_1(\beta)/J_0(\beta)`$ increases monotonically from 0 to infinity as $`\beta`$ increases from 0 to 2.405. Any ratio of the first sideband to the carrier then corresponds to one index.
+
+This chapter retains the carrier and the upper first-order sideband, $`n = 0`$ and $`n = +1`$. The lower first-order and the second-order sidebands drive every transition far from resonance, but at a large modulation index they carry as much power as the retained sidebands. The omitted sidebands carry 2.7 percent of the power at the index of chapter 7. They change ⟨n⟩ after 10 ms there by less than a tenth of a percent ([Design choices](../DESIGN.md#sidebands-of-the-electro-optic-modulator)). At the larger indices of chapters 10 and 8 they carry about 7 and 24 percent. [A planned chapter](../planned/15_modulator_sidebands.md) adds them as tones. The [validation](VALIDATION.md) evaluates their effect at the optimum.
 
 ## B. Acousto-optic modulator and back-reflection
 
-The forward beam propagates along $`+z`$ with σ⁻ polarization. After leaving the fiber, it passes an acousto-optic modulator (AOM) twice, so that its frequency is shifted by $`f_A`$. For a double pass in diffraction order $`m`$, the modulator is driven at $`|f_A|/2|m|`$, and the sign of $`f_A`$ is set by the choice of the diffraction order. A quarter-wave plate before the retro-reflecting mirror makes the returning beam σ⁺ polarized with respect to the fiber axis. The fraction $`R`$ of the forward power that returns to the atoms is set by the diffraction efficiency of the double pass and by the coupling into the fiber. It is a setting, limited to $`0 < R \le 0.5`$. The four tones are
+The forward beam propagates along $`+z`$ with σ⁻ polarization. After leaving the fiber, it passes an acousto-optic modulator (AOM) twice. Its frequency is then shifted by $`f_A`$. For a double pass in diffraction order $`m`$, the modulator is driven at $`|f_A|/2|m|`$. The sign of $`f_A`$ is set by the choice of the diffraction order. A quarter-wave plate before the retro-reflecting mirror makes the returning beam σ⁺ polarized with respect to the fiber axis. The fraction $`R`$ of the forward power that returns to the atoms is set by the diffraction efficiency of the double pass and by the coupling into the fiber. It is a setting, limited to $`0 < R \le 0.5`$. The four tones are
 
 | tone | frequency | power | polarization, direction |
 |---|---|---|---|
@@ -39,7 +45,7 @@ where $`P`$ is the forward power at the atoms.
 
 ## C. Apparatus settings
 
-The probe and the control are placed as in chapter 3, by the detuning $`\Delta`$ of the control, the two-photon detuning between the light-shifted clock states, and their Rabi frequencies. The difference of their frequencies fixes the modulation frequency,
+The probe and the control are placed as in chapter 3. Three settings place them: the detuning $`\Delta`$ of the control, the two-photon detuning between the light-shifted clock states and their Rabi frequencies. The difference of their frequencies fixes the modulation frequency,
 
 ```math
 f_\mathrm{EOM} = \nu_\mathrm{probe} - \nu_\mathrm{control} - f_A, \qquad (C1)
@@ -51,14 +57,40 @@ which must lie within the range of the modulator, 10 GHz. The ratio of their red
 \frac{\Omega_{0,p}}{\Omega_{0,c}} = \sqrt{R} \frac{J_1(\beta)}{J_0(\beta)}, \qquad (C2)
 ```
 
-and the control fixes the forward power through its carrier. Given $`f_A`$ and $`R`$, the two repumpers are therefore determined: the F = 1 repumper lies at $`\nu_\mathrm{probe} - f_A`$ with the reduced Rabi frequency $`\Omega_{0,p}/\sqrt{R}`$, and the F = 2 repumper lies at $`\nu_\mathrm{control} + f_A`$ with $`\sqrt{R} \Omega_{0,c}`$. The eight independent settings of chapter 3 reduce to six: $`\Delta`$, the two Rabi frequencies, the two-photon detuning, $`f_A`$ and $`R`$.
+and the control fixes the forward power through its carrier. Given $`f_A`$ and $`R`$, the two repumpers are therefore determined:
 
-The two repumpers cannot both lie on their best transitions. Tuning the F = 2 repumper to $`|2,-1\rangle \to |1',0\rangle`$ requires $`f_A \simeq -(\Delta + \Delta_\mathrm{hfs}')`$, where $`\Delta_\mathrm{hfs}' = 816.66`$ MHz is the excited hyperfine interval. The F = 1 repumper then lies near $`\Delta + \Delta_\mathrm{hfs}' - f_A \simeq 2(\Delta + \Delta_\mathrm{hfs}')`$ above $`|1,+1\rangle \to |1',0\rangle`$, about 1.8 GHz for $`\Delta/2\pi = 100`$ MHz, and therefore about 1 GHz above the transitions from F = 1 to F′ = 2. The optimum puts the F = 2 repumper near its transition and accepts the F = 1 repumper there ([model](README.md#modulator-sidebands-as-tones)).
+| repumper | frequency | reduced Rabi frequency | power |
+|---|---|---|---|
+| F = 1 | $`\nu_\mathrm{probe} - f_A`$ | $`\Omega_{0,p}/\sqrt{R}`$ | the probe power divided by $`R`$ |
+| F = 2 | $`\nu_\mathrm{control} + f_A`$ | $`\sqrt{R} \Omega_{0,c}`$ | $`R`$ times the control power |
+
+The back-reflection trades the power of one against that of the other. The power of the F = 1 repumper falls as $`1/R`$, and that of the F = 2 repumper grows as $`R`$. The eight independent settings of chapter 3 reduce to six. Four of them are $`\Delta`$, the two Rabi frequencies and the two-photon detuning. The other two are $`f_A`$ and $`R`$.
+
+The two repumpers cannot both lie on their best transitions. Tuning the F = 2 repumper to $`|2,-1\rangle \to |1',0\rangle`$ requires
+
+```math
+f_A \simeq -(\Delta + \Delta_\mathrm{hfs}'), \qquad (C3)
+```
+
+where $`\Delta_\mathrm{hfs}' = 816.66`$ MHz is the excited hyperfine interval. The F = 1 repumper then lies above $`|1,+1\rangle \to |1',0\rangle`$ by about
+
+```math
+\Delta + \Delta_\mathrm{hfs}' - f_A \simeq 2(\Delta + \Delta_\mathrm{hfs}'), \qquad (C4)
+```
+
+This is about 1.8 GHz for $`\Delta/2\pi = 100`$ MHz, and therefore about 1 GHz above the transitions from F = 1 to F′ = 2. The optimum puts the F = 2 repumper near its transition and accepts the F = 1 repumper there ([model](README.md#modulator-sidebands-as-tones)).
 
 ## D. Optimum search
 
-The six settings are searched in the coordinates log₁₀Δ, log₁₀(Ω_p/Ω_c), ε, δ_eff, $`f_A`$ and log₁₀R by the parallel pattern search of chapter 3, appendix E, within $`0 < R \le 0.5`$ and $`0 < f_\mathrm{EOM} \le 10`$ GHz. The search for the initial temperature of 200/30 µK begins at the optimum of chapter 3: $`f_A`$ places the F = 2 repumper where chapter 3 placed it, and $`R`$ gives it the Rabi frequency chapter 3 found, limited to $`R \le 0.5`$. The searches for the initial temperatures of 100/15 and 400/60 µK begin at the optimum for 200/30 µK, with steps four times smaller.
+The six settings are searched by the parallel pattern search (Appendix E of chapter 3) within $`0 < R \le 0.5`$ and $`0 < f_\mathrm{EOM} \le 10`$ GHz. Three of the coordinates are log₁₀Δ, log₁₀(Ω_p/Ω_c) and ε. The other three are δ_eff, $`f_A`$ and log₁₀R. The search for the initial temperature of 200/30 µK begins at the optimum of chapter 3. The shift $`f_A`$ places the F = 2 repumper where chapter 3 placed it. The back-reflection $`R`$ gives it the Rabi frequency chapter 3 found, limited to $`R \le 0.5`$. The searches for the initial temperatures of 100/15 and 400/60 µK begin at the optimum for 200/30 µK, with steps four times smaller.
 
-Each search runs for at most 60 iterations. Where ⟨n⟩ after 10 ms falls slowly along one coordinate, as it does along δ_eff in this chapter, the search reaches that limit before its steps fall below their tolerances. It is then continued from its last point (`python run.py resume`) with steps four times smaller, and a move that repeats the previous one, along the same coordinate and in the same direction, doubles the step of that coordinate, up to eight times its initial value. The stored path of each search records both parts.
+Each search runs for at most 60 iterations. Where ⟨n⟩ after 10 ms falls slowly along one coordinate, the search reaches that limit before its steps fall below their tolerances. This is the case along δ_eff in this chapter. The search is then continued from its last point (`python run.py resume`) with steps four times smaller. A move that repeats the previous one along the same coordinate and in the same direction doubles the step of that coordinate, up to eight times its initial value. The stored path of each search records both parts.
 
-⟨n⟩ after 10 ms has two basins in these coordinates. In the first, the back-reflection is small and the modulation index large, so the probe takes its power from the upper sideband of a strong forward beam and the F = 1 repumper is strong. In the second, the back-reflection is at its bound R = 0.5 and the modulation index small, so the F = 1 repumper is weak and the F = 2 repumper strong. The searches begun at the optimum of chapter 3 stay in the first basin, while the search for the initial temperature of 100/15 µK crossed into the second after 180 iterations. The search for every initial temperature is therefore repeated from the second basin (`python run.py restart`), that for 200/30 µK from the coordinates the search for 100/15 µK reached, and those for 100/15 and 400/60 µK from the resulting optimum for 200/30 µK. Each initial temperature keeps the better of its two optima, and the stored optimum records the other.
+⟨n⟩ after 10 ms has two basins in these coordinates.
+
+| basin | back-reflection | modulation index | F = 1 repumper | F = 2 repumper |
+|---|---|---|---|---|
+| first | small | large | strong | — |
+| second | at its bound R = 0.5 | small | weak | strong |
+
+In the first basin the probe takes its power from the upper sideband of a strong forward beam. The searches begun at the optimum of chapter 3 stay in the first basin. The search for the initial temperature of 100/15 µK crossed into the second after 180 iterations. The search for every initial temperature is therefore repeated from the second basin (`python run.py restart`). That for 200/30 µK starts from the coordinates the search for 100/15 µK reached. Those for 100/15 and 400/60 µK start from the resulting optimum for 200/30 µK. Each initial temperature keeps the better of its two optima, and the stored optimum records the other.

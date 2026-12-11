@@ -30,7 +30,7 @@ IMAGES = os.path.join(HERE, "images")
 # what Fig. 6.1 marks as added to the model of chapter 5 (core.level_scheme, rule 21): the second Lambda system, |1,0> - |2',+1> - |2,+2>,
 # now coherent, the outline of |2',+1> taking in its two-photon resonance just above it
 ANNOTATIONS = (LS.Annotation("second dark resonance", sublevels=(("ground", 1, (0,)), ("excited", 2, (1,)), ("ground", 2, (2,)))),)
-CLAUSES = ["the second Λ system, |1,0⟩–|2′,+1⟩–|2,+2⟩, now coherent, and its dark resonance"]
+CLAUSES = ["the coherent second Λ system |1,0⟩–|2′,+1⟩–|2,+2⟩ and its dark resonance"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
 PAGES = {"README.md": ("far", "far_note", "summary", "fano", "interference", "field", "processes", "starts", "highfield"),
          "details/MODEL.md": ("parameters", "processes_text"), "details/OPTIMUM.md": ("optimum", "starts_text"),
