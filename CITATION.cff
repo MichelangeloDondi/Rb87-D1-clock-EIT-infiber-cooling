@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "EIT cooling of 87Rb on the D1 clock transition in a hollow-core fiber"
+title: "EIT cooling of 87Rb on the D1 line in a hollow-core fiber"
 abstract: "Numerical study of electromagnetically induced transparency cooling of the axial motion of 87Rb in a 1064 nm optical lattice inside a hollow-core fiber, on the D1 clock-state Lambda system, with one refinement of the model per chapter."
 type: software
 authors:
@@ -8,8 +8,8 @@ authors:
     given-names: Michelangelo
     affiliation: "University of Bologna"
     orcid: "https://orcid.org/0009-0006-9050-2881"
-version: 0.3.1
-date-released: 2026-12-09
+version: 0.3.2
+date-released: 2026-12-11
 license: MIT
 repository-code: "https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling"
 keywords:
