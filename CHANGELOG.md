@@ -2,7 +2,7 @@
 
 ## 0.3.2
 
-The pages state that the electro-optic modulator also makes sidebands that the model omits, where they described the four tones of the scheme. The caption of the loading figure in START_HERE.md states that the transport into the fiber is under test. The checks that recompute the stored optimum are named. Wording corrections on the README, DESIGN.md and one planned chapter.
+The pages state that the electro-optic modulator also makes sidebands that the model omits, where they described the four tones of the scheme. The caption of the loading figure in START_HERE.md states that the transport into the fiber is under test. The checks that recompute the stored optimum are named. The measured radius of the guided light is compared with the second-moment radius of the model's mode, 17.2 µm, whose 1/e² radius is 19 µm. Wording corrections on the README, DESIGN.md and one planned chapter.
 
 ## 0.3.1
 
