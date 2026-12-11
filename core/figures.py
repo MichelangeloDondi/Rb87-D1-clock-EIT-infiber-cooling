@@ -1383,9 +1383,9 @@ def setup_figure(root):
     ax3.plot([-r + 10, -r + 110], [r - 14, r - 14], color=style.INK, lw=1.8, solid_capstyle="butt")
     ax3.text(-r + 60, r - 22, "100 µm", color=style.INK, fontsize=style.TEXT_MIN_PT, ha="center", va="top")
     style.panel(ax3, "d", x=0.0, y=1.0)
-    fig.text(0.62, 0.09, "the end face of the fiber: cladding %g µm,\nkagome region %g µm, hollow core %g µm\n"
+    fig.text(0.62, 0.09, "the end face of the fiber: cladding %g µm,\nkagome region %.0f to %.0f µm, hollow core %g µm\n"
              "(inscribed circle), and the mode of the model,\nof 1/e² diameter %g µm"
-             % (config.FIBER_CLADDING_DIAMETER_UM, config.FIBER_KAGOME_DIAMETER_UM, config.FIBER_CORE_DIAMETER_UM, 2 * config.MODE_RADIUS_UM),
+             % (config.FIBER_CLADDING_DIAMETER_UM, *config.FIBER_KAGOME_MEASURED_UM, config.FIBER_CORE_DIAMETER_UM, 2 * config.MODE_RADIUS_UM),
              fontsize=style.TEXT_MIN_PT, va="top", linespacing=1.3)
     save(fig, os.path.join(root, "images"), "setup", [source])
 

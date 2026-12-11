@@ -12,7 +12,11 @@ TRAP_POWER_STRONG_W = 1.0            # the stronger lattice, for a later refinem
 MODE_RADIUS_UM = 19.0                # 1/e^2 intensity radius of the LP01 mode of the fiber at the lattice wavelength
 # the geometry of the fiber, measured on its cross section (images/apparatus); the optical model uses only MODE_RADIUS_UM
 FIBER_CORE_DIAMETER_UM = 49.0        # diameter of the circle inscribed in the core contour, (49 +- 1) um from the manufacturer
-FIBER_KAGOME_DIAMETER_UM = 122.0     # diameter of the kagome-lattice region
+FIBER_KAGOME_DIAMETER_UM = 122.0     # diameter of the kagome-lattice region, as the manufacturer's cross section quotes it
+FIBER_KAGOME_MEASURED_UM = (125.6, 128.4)   # the same, measured on my images of the end face, whose scale the core and
+                                            # the cladding set within 1 percent
+GUIDED_RADIUS_MEASURED_UM = (18.7, 0.8)     # second-moment radius of the guided 1064 nm light in the test fiber, mean and
+                                            # standard deviation over 31 frames
 FIBER_CLADDING_DIAMETER_UM = 316.0   # outer diameter of the fiber
 
 # the loading -----------------------------------------------------------------------------------------------------------------------------
