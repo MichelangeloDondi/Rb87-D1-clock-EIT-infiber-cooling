@@ -98,7 +98,15 @@ The ground hyperfine splitting of ⁸⁷Rb keeps each tone more than twice as fa
 | Backward tones | back-reflected | generated for their own direction and launched into the far end of the fiber, with no back-reflection and no bound R ≤ 0.5 ([Back-reflection and the acousto-optic frequency shift](#back-reflection-and-the-acousto-optic-frequency-shift)) |
 | Frequencies of the two directions | differ by the acousto-optic frequency shift f_A | different by construction, with no 795 nm standing wave to avoid |
 
-At 6.835 GHz the same scheme takes an electro-optic modulator, or a second laser phase-locked to the first. The planned chapter on ⁸⁵Rb will weigh the simpler light against its closer hyperfine level and its larger number of sublevels.
+At 6.835 GHz the same scheme takes an electro-optic modulator, or a second laser phase-locked to the first. The modulators and their microwave sources also depend on the frequency, as the table shows.
+
+| Frequency of the modulation | Modulator | Source |
+|---|---|---|
+| Below 1 GHz | Acousto-optic modulators, whose diffraction efficiency falls at hundreds of MHz | A standard synthesizer and an amplifier of a few watts |
+| 3.036 GHz, ⁸⁵Rb | A fiber electro-optic modulator | Synthesizers and amplifiers of the 2 to 4 GHz band, common and inexpensive |
+| 6.835 GHz, ⁸⁷Rb | A fiber electro-optic modulator, whose half-wave voltage is higher at this frequency, so that the same modulation index takes more microwave power | Costlier per watt of output. A source multiplied from the same reference carries 20 log₁₀(6.835/3.036) ≈ 7 dB more phase noise |
+
+The tones come from one laser, so its phase noise cancels in the two-photon detuning and that of the microwave source remains. The planned chapter on ⁸⁵Rb will weigh the simpler light against its closer hyperfine level and its larger number of sublevels.
 
 ## Lattice wavelength
 
