@@ -48,7 +48,7 @@ In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission at 
 
 *__Fig. 9. The guided light at 10 W along six cuts.__ As Fig. 7.*
 
-**The guided mode is the strongest assumption.** The model takes the fundamental mode of the core (1/e² radius 19 µm), while the measured light is flatter (Fig. 6). The axial trap frequency will test it ([measurements](docs/MEASUREMENT.md)). In our group we also study radial cooling with the LP11 and LP21 modes of the fiber.
+**The guided mode is the strongest assumption.** The model takes the fundamental mode of the core (1/e² radius 19 µm), while the measured light is flatter (Fig. 6). The axial trap frequency will test it ([measurements](docs/MEASUREMENT.md) and [sideband thermometry](docs/THERMOMETRY.md)). In our group we also study radial cooling with the LP11 and LP21 modes of the fiber.
 
 ## What the study finds
 
@@ -154,7 +154,7 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 
 [`START_HERE.md`](START_HERE.md) explains how to read, run and extend the code. `.venv/bin/python run_checks.py` runs every check.
 
-[Approximations](docs/APPROXIMATIONS.md) · [Modulators](docs/MODULATORS.md) · [Limitations](docs/LIMITATIONS.md) · [Applications](docs/APPLICATIONS.md) · [Reproduction](docs/REPRODUCTION.md) · [Index](INDEX.md)
+[Approximations](docs/APPROXIMATIONS.md) · [Modulators](docs/MODULATORS.md) · [Limitations](docs/LIMITATIONS.md) · [Thermometry](docs/THERMOMETRY.md) · [Applications](docs/APPLICATIONS.md) · [Reproduction](docs/REPRODUCTION.md) · [Index](INDEX.md)
 
 ## Citation
 

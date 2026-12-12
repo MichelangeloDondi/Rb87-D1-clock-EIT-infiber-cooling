@@ -662,7 +662,30 @@ def chapters_block(root):
 MODE_PHOTO, MODE_PHOTO_10W = "6.5W__20", "10W__3"
 
 # the pages of the repository that hold the generated parts of the README content (headline_content), each holding those it marks
-ROOT_PAGES = ("README.md", "docs/CHAPTERS.md", "docs/APPARATUS.md", "docs/APPROXIMATIONS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md")
+ROOT_PAGES = ("README.md", "docs/CHAPTERS.md", "docs/APPARATUS.md", "docs/APPROXIMATIONS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md",
+              "docs/THERMOMETRY.md")
+
+
+def thermometry_content(path):
+    """the values and the table of docs/THERMOMETRY.md, from the results of tools/thermometry.py: the Raman spectrum of the cloud of chapter
+    10 before the cooling and after 10 ms, the reading of <n> from the ratio of its sidebands, and the budget of the measurement"""
+    with open(path, encoding="utf-8") as f:
+        th = json.load(f)
+    small = lambda x: "%.2f" % x if x >= 0.1 else nval(x)
+    b, a, before = th["budget"], th["after"], th["before"]
+    values = dict(th_eta="%.2f" % th["eta_R"], th_wz="%.0f" % th["omega_z_kHz"], th_wz_cut="%.0f" % th["omega_z_cut_kHz"],
+                  th_tau="%.0f" % th["tau_us"], th_leak=nval(th["carrier_leak"]),
+                  th_period="%.2f to %.2f" % (th["radial_period_us"][0] * 1e-3, th["radial_period_us"][2] * 1e-3),
+                  th_n0="%.2f" % before["nbar"], th_nR0="%.2f" % before["nbar_R"], th_bias0="%.0f" % abs(100 * before["bias"]),
+                  th_n10=nval(a["nbar"]), th_nR10=nval(a["nbar_R"]), th_bias10="%.0f" % abs(100 * a["bias"]),
+                  th_r10="%.1f" % (100 * a["ratio"]), th_blue="%.1f" % b["blue_transfer"], th_red=nval(b["red_transfer"]),
+                  th_detuning="%.0f" % b["raman_detuning_GHz"], th_share="%.0f" % (100 * b["background"] / b["red_transfer"]),
+                  th_atoms=nval(b["atoms_per_point"]), th_atoms_clean=nval(b["atoms_per_point_clean"]),
+                  th_precision="%.0f" % (100 * b["precision"]), th_lost="%.1f" % (100 * th["lost_10ms"]))
+    rows = ["| Cooling time | ⟨n⟩ of chapter 10 | R = ⟨n⟩/(⟨n⟩ + 1) |", "|---|---|---|",
+            "| 0 | %s | %s |" % (small(before["nbar"]), small(before["nbar"] / (1 + before["nbar"])))]
+    rows += ["| %g ms | %s | %s |" % (q["t_ms"], small(q["nbar"]), small(q["nbar"] / (1 + q["nbar"]))) for q in th["table"]]
+    return values, "\n".join(rows)
 
 
 def root_content(root):
@@ -772,6 +795,10 @@ def headline_content(root):
                        key + "_rms_f": "%.1f" % w["rms_residual_percent_of_peak"]["logistic_hexagon"],
                        key + "_hratio": "%.2f" % w["hV_over_hS"], key + "_r0": "%.1f" % lh["r0_um"], key + "_s": "%.1f" % lh["s_um"],
                        key + "_r90": "%.1f" % lh["inscribed_radius_90_um"], key + "_r10": "%.1f" % lh["inscribed_radius_10_um"]})
+    path = os.path.join(root, "images", "thermometry.json")        # the sideband thermometry of docs/THERMOMETRY.md
+    if os.path.exists(path):
+        th_values, blocks["thermometry"] = thermometry_content(path)
+        values.update(th_values)
     r10 = os.path.join(root, "10_trajectories", "results")
     if os.path.exists(os.path.join(r10, "optimum.json")):         # the cloud as trajectories against one atom on the axis
         values["cloud_factor"] = factor(O.load(r10, "optimum.json")["n_10ms"] / o7["n_10ms"])
