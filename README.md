@@ -174,7 +174,7 @@ My other public projects are [twinfit](https://github.com/MichelangeloDondi/twin
 
 ## Acknowledgments
 
-I thank Francesco Minardi for the supervision of my PhD and for scientific discussions, and L. Razzai and F. Nasoni for the image of Fig. 3.
+I thank Francesco Minardi for the supervision of my PhD and for scientific discussions, and L. Razzai and F. Nasoni for the image of Fig. 3. The experiment is part of CRYST³, which has received funding from the European Union's Horizon 2020 research and innovation programme under grant agreement No 964531. I thank our CRYST³ partners in Bordeaux for the loan of a fiber electro-optic modulator.
 
 ## License
 
