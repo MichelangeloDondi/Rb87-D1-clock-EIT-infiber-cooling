@@ -667,25 +667,66 @@ ROOT_PAGES = ("README.md", "docs/CHAPTERS.md", "docs/APPARATUS.md", "docs/APPROX
 
 
 def thermometry_content(path):
-    """the values and the table of docs/THERMOMETRY.md, from the results of tools/thermometry.py: the Raman spectrum of the cloud of chapter
-    10 before the cooling and after 10 ms, the reading of <n> from the ratio of its sidebands, and the budget of the measurement"""
+    """the values and the tables of docs/THERMOMETRY.md, from the results of tools/thermometry.py: the Raman spectrum of the cloud of
+    chapter 10 before the cooling and after 10 ms, the reading of <n> from the ratio of its sidebands, the background of the Raman beams
+    against their detuning, and the atoms that a reading of <n> needs"""
     with open(path, encoding="utf-8") as f:
         th = json.load(f)
     small = lambda x: "%.2f" % x if x >= 0.1 else nval(x)
+    two = lambda x: ("%.2g" % x) if x < 100 else "%.0f" % float("%.2g" % x)
     b, a, before = th["budget"], th["after"], th["before"]
+    design = {r["detuning_GHz"]: r for r in th["detunings"]}[b["detuning_GHz"]]
+    clock, sigma = design["clock"], design["sigma"]
+    reach = {r["label"]: r for r in th["reach"]}
+    pred, mid = reach["prediction"], reach["0.05"]
+    atoms = lambda r, eps="0.0001": r["eps_" + eps]["atoms_per_point"]
     values = dict(th_eta="%.2f" % th["eta_R"], th_wz="%.0f" % th["omega_z_kHz"], th_wz_cut="%.0f" % th["omega_z_cut_kHz"],
                   th_tau="%.0f" % th["tau_us"], th_leak=nval(th["carrier_leak"]),
                   th_period="%.2f to %.2f" % (th["radial_period_us"][0] * 1e-3, th["radial_period_us"][2] * 1e-3),
                   th_n0="%.2f" % before["nbar"], th_nR0="%.2f" % before["nbar_R"], th_bias0="%.0f" % abs(100 * before["bias"]),
                   th_n10=nval(a["nbar"]), th_nR10=nval(a["nbar_R"]), th_bias10="%.0f" % abs(100 * a["bias"]),
                   th_r10="%.1f" % (100 * a["ratio"]), th_blue="%.1f" % b["blue_transfer"], th_red=nval(b["red_transfer"]),
-                  th_detuning="%.0f" % b["raman_detuning_GHz"], th_share="%.0f" % (100 * b["background"] / b["red_transfer"]),
-                  th_atoms=nval(b["atoms_per_point"]), th_atoms_clean=nval(b["atoms_per_point_clean"]),
-                  th_precision="%.0f" % (100 * b["precision"]), th_lost="%.1f" % (100 * th["lost_10ms"]))
+                  th_area="%.1f" % b["pulse_area"], th_rabi="%.0f" % b["raman_peak_kHz"],
+                  th_detuning="%.0f" % b["detuning_GHz"], th_b=nval(b["background"]),
+                  th_share="%.1f" % (100 * b["background"] / b["red_transfer"]),
+                  th_P1="%.0f" % b["powers_uW"][0], th_P2="%.0f" % b["powers_uW"][1],
+                  th_shift_diff="%.1f" % abs(b["light_shift_kHz"]), th_shift_sigma="%.0f" % abs(sigma["light_shift_kHz"]),
+                  th_shift_common="%.0f" % abs(b["common_shift_kHz"]), th_shift_depth="%.1f" % (100 * abs(b["common_shift_kHz"]) / b["depth_kHz"]),
+                  th_depth_MHz="%.0f" % (1e-3 * b["depth_kHz"]),
+                  th_b_clock=nval(clock["background"]), th_clock_ratio="%.0f" % (clock["background"] / b["red_transfer"]),
+                  th_clock_P="%.0f" % (1e-3 * max(clock["powers_uW"])), th_clock_common="%.0f" % abs(1e-3 * clock["common_shift_kHz"]),
+                  th_field="%.2f" % b["field_kHz_per_mG"], th_tol_kHz="%.0f" % pred["shift_tolerance_kHz"],
+                  th_tol_mG="%.0f" % (min(r["shift_tolerance_kHz"] for r in th["reach"]) / b["field_kHz_per_mG"]),
+                  th_points="%d" % pred["eps_0"]["points"], th_spacing="%.0f" % b["sample_kHz"][2],
+                  th_from="%.0f" % b["sample_kHz"][0], th_to="%.0f" % b["sample_kHz"][1],
+                  th_atoms_pred=nval(atoms(pred)), th_atoms_mid=nval(atoms(mid)),
+                  th_total_mid=nval(atoms(mid) * mid["eps_0"]["points"]),
+                  th_detect_mid="%.1f" % (1e3 * mid["eps_0.0001"]["red_mean"]) ** 0.5,
+                  th_eta_mw=sci(b["eta_microwave"], 0), th_bias_limit="%.0f" % (100 * b["bias_limit"]),
+                  th_n_side="%d" % ((pred["eps_0"]["points"] - b["background_points"]) // 2),
+                  th_res_mid="%.1f" % (atoms(mid, "0.001") / atoms(mid)), th_res_pred="%.1f" % (atoms(pred, "0.001") / atoms(pred)),
+                  th_res4_pred="%.0f" % (100 * (atoms(pred) / atoms(pred, "0") - 1)),
+                  th_clock_factor_mid="%.0f" % float("%.2g" % (mid["clock"]["atoms_per_point"] / atoms(mid, "0"))),
+                  th_clock_factor_pred="%.0f" % float("%.2g" % (pred["clock"]["atoms_per_point"] / atoms(pred, "0"))),
+                  th_red_atoms_mid="%.1f" % (1e3 * mid["eps_0.0001"]["red_mean"]), th_precision="%.0f" % (100 * b["precision"]), th_lost="%.1f" % (100 * th["lost_10ms"]))
     rows = ["| Cooling time | ⟨n⟩ of chapter 10 | R = ⟨n⟩/(⟨n⟩ + 1) |", "|---|---|---|",
             "| 0 | %s | %s |" % (small(before["nbar"]), small(before["nbar"] / (1 + before["nbar"])))]
     rows += ["| %g ms | %s | %s |" % (q["t_ms"], small(q["nbar"]), small(q["nbar"] / (1 + q["nbar"]))) for q in th["table"]]
-    return values, "\n".join(rows)
+    det = ["| Δ_R/2π (GHz) | b, crossed linear | b / red peak (%) | Power per beam (µW) | Differential light shift (kHz) | b, clock transition |",
+           "|---|---|---|---|---|---|"]
+    for r in th["detunings"]:
+        q = r[b["design"]]
+        det.append("| %.0f | %s | %s | %s and %s | %s | %s |" % (
+            r["detuning_GHz"], nval(q["background"]), two(100 * q["background"] / b["red_transfer"]), two(q["powers_uW"][0]),
+            two(q["powers_uW"][1]), two(abs(q["light_shift_kHz"])), nval(r["clock"]["background"])))
+    names = {"prediction": "prediction after 10 ms", "0.05": "a cloud at ⟨n⟩ = 0.05", "0.1": "a cloud at ⟨n⟩ = 0.1"}
+    rea = ["| Cloud | ⟨n⟩ | ⟨n⟩_R read | No atoms left in F = 2 | Residual 10⁻⁴ | Residual 10⁻³ | Clock transition, no residual |",
+           "|---|---|---|---|---|---|---|"]
+    for r in th["reach"]:
+        rea.append("| %s | %s | %s | %s | %s | %s | %s |" % (
+            names[r["label"]], "%.3f" % r["nbar"], "%.3f" % r["eps_0"]["nbar_R"], nval(atoms(r, "0")), nval(atoms(r)), nval(atoms(r, "0.001")),
+            nval(r["clock"]["atoms_per_point"])))
+    return values, {"thermometry": "\n".join(rows), "thermometry_detuning": "\n".join(det), "thermometry_reach": "\n".join(rea)}
 
 
 def root_content(root):
@@ -797,8 +838,9 @@ def headline_content(root):
                        key + "_r90": "%.1f" % lh["inscribed_radius_90_um"], key + "_r10": "%.1f" % lh["inscribed_radius_10_um"]})
     path = os.path.join(root, "images", "thermometry.json")        # the sideband thermometry of docs/THERMOMETRY.md
     if os.path.exists(path):
-        th_values, blocks["thermometry"] = thermometry_content(path)
+        th_values, th_blocks = thermometry_content(path)
         values.update(th_values)
+        blocks.update(th_blocks)
     r10 = os.path.join(root, "10_trajectories", "results")
     if os.path.exists(os.path.join(r10, "optimum.json")):         # the cloud as trajectories against one atom on the axis
         values["cloud_factor"] = factor(O.load(r10, "optimum.json")["n_10ms"] / o7["n_10ms"])
