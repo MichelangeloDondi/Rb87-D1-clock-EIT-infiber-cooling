@@ -2,9 +2,9 @@
 
 [← README](../README.md) · [Index](../INDEX.md)
 
-A hollow-core photonic crystal fiber holds cold atoms in one guided mode over millimeters to centimeters. Every atom couples to the same light, and a photon emitted into the mode is already in a fiber. Such an ensemble is a cavity-free interface between stationary atoms and flying photons. It is also a one-dimensional medium for light. What it can do is set by three things. They are the number of atoms in the mode, their internal states and their motional states.
+A hollow-core photonic crystal fiber holds cold atoms in one guided mode over millimeters to centimeters. Every atom couples to the same light, and a photon emitted into the mode is already in a fiber. The ensemble is thus a cavity-free interface between stationary atoms and traveling photons. It is also a one-dimensional medium for light. Three properties set its reach. They are the number of atoms in the mode, their internal states and their motional states.
 
-This study designs the cooling of the motion. Its quantum-trajectory model predicts that EIT cooling brings a thermal cloud at 200/30 µK (radial/axial) to ⟨n⟩ = 1.8 × 10⁻² in 10 ms ([chapter 10](../10_trajectories/README.md)). This is about fourteen times below the 0.25 measured in a fiber after Raman sideband cooling [6]. To our knowledge EIT cooling has not yet been shown inside a hollow-core fiber. This page sets out what the cooling would open and how much each use would gain. It also names what would still limit each one.
+This study designs the control of the third. Its quantum-trajectory model predicts that EIT cooling brings a thermal cloud at 200/30 µK (radial/axial) to ⟨n⟩ = 1.8 × 10⁻² in 10 ms ([chapter 10](../10_trajectories/README.md)). To our knowledge the lowest axial occupation reported inside a hollow-core fiber is 0.25, after Raman sideband cooling [6]. EIT cooling has not yet been shown there. This page sets out what an occupation lower by an order of magnitude would make possible. It also traces the path from this study to these uses and the step that decides each one.
 
 ## What atoms inside the fiber have done
 
@@ -19,7 +19,7 @@ This study designs the cooling of the motion. Its quantum-trajectory model predi
 | Gray molasses and delta-kick cooling to about 1 µK, which made the guided interferometer three orders of magnitude more sensitive | [7] |
 | Rydberg EIT with cold atoms | [8] |
 
-## The prediction against the measured benchmark
+## The prediction beside the measured benchmark
 
 | | Measured in a fiber [6] | Predicted here ([chapter 10](../10_trajectories/README.md)) |
 |---|---|---|
@@ -29,55 +29,70 @@ This study designs the cooling of the motion. Its quantum-trajectory model predi
 | ⟨n⟩ before and after | 3.3 and 0.25 | 2.5 and 1.8 × 10⁻² |
 | Atoms outside the axial ground level | 20 percent, for a thermal distribution | 1.5 percent |
 
-The comparison sets a computed number beside a measured one, in another isotope and lattice. It shows that the design aims an order of magnitude below the present benchmark. The model follows the 51.7 percent of the thermal distribution that is bound in the inner core, and 97.9 percent of them stay trapped ([which atoms](LIMITATIONS.md#the-cloud-of-chapters-8-to-10)). This share is a choice of the model and not a loading efficiency. The measurements that would test the prediction are in [From prediction to measurement](MEASUREMENT.md).
+The table sets a computed number beside a measured one, in another isotope and lattice. The design aims an order of magnitude below the present benchmark. The model follows the 51.7 percent of the thermal distribution that is bound in the inner core, and 97.9 percent of them stay trapped ([which atoms](LIMITATIONS.md#the-cloud-of-chapters-8-to-10)). This share is set by the cut of the model and is distinct from a loading efficiency. [From prediction to measurement](MEASUREMENT.md) lists the measurements that would test the prediction.
 
-## What a tenfold lower ⟨n⟩ buys
+## What a lower ⟨n⟩ buys
 
-A tenfold lower ⟨n⟩ does not improve every quantity tenfold. The table compares thermal distributions at the two occupations. For N atoms prepared independently, the probability that all of them start in the axial ground level is
+An order of magnitude in ⟨n⟩ acts very differently on different quantities. The table compares thermal distributions in a site of this lattice on the axis. It gives them before the cooling, at the benchmark and at the prediction. For N atoms prepared independently, the probability that all of them start in the axial ground level is
 
 ```math
 P_\mathrm{all} = P_0^{N}, \qquad P_0 = \frac{1}{1 + \langle n\rangle}. \qquad (1)
 ```
 
-| Quantity of a thermal distribution | ⟨n⟩ = 0.25 | ⟨n⟩ = 0.018 | Gain | What it sets |
+| Quantity of a thermal distribution | ⟨n⟩ = 2.5, as loaded | ⟨n⟩ = 0.25, benchmark | ⟨n⟩ = 0.018, predicted | What it sets |
 |---|--:|--:|--:|---|
-| Population outside the ground level, ⟨n⟩/(1 + ⟨n⟩), equal to the ratio of the red to the blue sideband | 0.20 | 0.018 | 11 | the error of a protocol that starts in the ground level |
-| All of 10 independent atoms in the ground level, Eq. (1) | 0.11 | 0.84 | 8 | protocols on several atoms at once |
-| All of 100 independent atoms in the ground level, Eq. (1) | 2 × 10⁻¹⁰ | 0.17 | 8 × 10⁸ | the same, for a larger register |
-| Standard deviation of the occupation, [⟨n⟩(1 + ⟨n⟩)]^1/2 | 0.56 | 0.14 | 4.1 | the spread of a shift linear in n, such as the part of a differential light shift set by the axial level |
-| Root-mean-square position over its zero-point value, (1 + 2⟨n⟩)^1/2 | 1.22 | 1.02 | 1.2 | how well each atom is localized along the mode |
-| Share of a stored spin wave of wave vector 2k that survives the motion, exp[−(2η)²(1 + 2⟨n⟩)] | 0.930 | 0.951 | 1.02 | the motional loss of a memory read out against the write direction |
+| Population outside the ground level, ⟨n⟩/(1 + ⟨n⟩), equal to the ratio of the red to the blue sideband | 0.71 | 0.20 | 0.018 | the error of a protocol that starts in the ground level |
+| All of 10 independent atoms in the ground level, Eq. (1) | 4 × 10⁻⁶ | 0.11 | 0.84 | protocols on several atoms at once |
+| All of 100 independent atoms in the ground level, Eq. (1) | 4 × 10⁻⁵⁵ | 2 × 10⁻¹⁰ | 0.17 | the same, for a larger register |
+| Standard deviation of the occupation, [⟨n⟩(1 + ⟨n⟩)]^1/2 | 3.0 | 0.56 | 0.14 | the spread of a shift linear in n, such as the part of a differential light shift set by the axial level |
+| Root-mean-square position over its zero-point value, (1 + 2⟨n⟩)^1/2 | 2.45 | 1.22 | 1.02 | the localization of each atom along the mode |
+| Share of a spin wave of wave vector 2k that survives storage longer than the axial period, exp[−(2η)²(1 + 2⟨n⟩)] | 0.75 | 0.93 | 0.95 | the motional efficiency of a memory written by counter-propagating beams, as in the cooling |
 
-The gain is large where the motional state itself is used, and grows with the number of atoms that must be prepared together. It is small where only the position of the atom matters. On the axis the lattice holds each atom deep in the Lamb–Dicke regime, with η = 0.11 for one photon of the D1 line. There a stored spin wave loses only a few percent to the motion even at ⟨n⟩ = 0.25. An interface gains from the cooling mainly through the internal state and the narrower spread of shifts.
+The gain grows with the number of atoms that a protocol needs in the ground level together. A register of a hundred atoms goes from out of reach at the benchmark to one success in six. Quantities set by the position alone move less, because the lattice already holds each atom deep in the Lamb–Dicke regime (η = 0.11 for one D1 photon on the axis). Against the lattice as loaded, the cooling raises the share of a counter-propagating spin wave that survives the motion from 0.75 to 0.95. Against the benchmark, a memory gains mainly through the internal state and the fourfold narrower spread of shifts.
 
 ## What it would open
 
-The directions are ordered from the one the cooling serves most directly. Each row gives what the cooling would add and what would still limit it.
+The directions are ordered from the one the cooling serves most directly. Each row gives what the cooling would add and what would remain to be solved.
 
-| Direction | What the cooling would add | What would still limit it |
+| Direction | What the cooling would add | What would remain |
 |---|---|---|
-| **Motional quantum states.** Cat states and squeezed states of the motion of each atom, on thousands of atoms in one mode [6, 9] | The preparation error from the initial state falls from about 20 to 1.5 percent. Ten independent atoms all start in the ground level with a probability of 84 instead of 11 percent. In free space imperfect ground-state cooling was one cause that kept the squeezing below its ideal value [9] | The radial motion, which changes the axial frequency of each atom. Part V of the [planned chapters](../planned/README.md) changes the profiles that cause it |
-| **The atoms as local probes of the fiber.** The atoms read the noise of the guided light at their own sites. The cooling is switched off for a wait, and ⟨n⟩ is read from the sideband ratio | Intensity noise heats at twice the axial frequency and pointing noise at the axial frequency [11]. Changing the lattice depth tunes both frequencies. From ⟨n⟩ = 0.018 a heating of 0.01 quanta raises the red sideband by half of itself, against 3 percent from 0.25 | The precision of the sideband measurement. Parametric heating grows with the energy of the atom and pointing noise does not, so the two are told apart by how the rate depends on ⟨n⟩ |
-| **An atom–photon interface in one guided mode.** EIT memories and links between stationary atoms and photons that leave in a fiber mode [5] | 85 percent of the trapped atoms end in \|1,−1⟩, the initial state of an EIT memory on the clock pair whose signal has the polarization of the probe. The spread of the light shifts set by the axial level narrows fourfold | Storage in [5] was limited by differential light shifts and stray fields. Its efficiency of a few percent lost more than half to the radial profiles of the light and of the atoms. Part V targets these profiles |
-| **Rydberg physics in the fiber.** Interactions between photons through Rydberg states | A column of atoms with its axial motion frozen and its internal state prepared, from which a Rydberg excitation would start | Rydberg EIT inside a fiber decayed faster than outside and was shifted by 2.2 MHz, which points to the fields of the wall [8]. The distance to the wall is set by the radial motion |
-| **A quantum gas in one guided mode.** In free space a quantum gas formed in less than 10 ms, starting with EIT cooling in a lattice [10] | The axial motion would start below the occupation of 0.17 reached in [10]. Inside the fiber the radial motion has been cooled to about 1 µK [7] | This design leaves the radial motion at its initial temperature. Our group studies its cooling with the LP11 and LP21 modes |
-| **Inertial sensing.** Atom interferometers guided along the fiber [3, 7] | A start with every atom localized in its site | An atom in the axial ground level is localized but not slow. Whether it is the best start for an interferometer is the question of the [planned chapter on delta-kick cooling](../planned/31_delta_kick.md) |
+| **Motional quantum states.** Cat states and squeezed states of the motion of each atom, on thousands of atoms in one mode [6, 9] | The preparation error from the initial state falls from 20 to 1.5 percent. Ten independent atoms all start in the ground level with a probability of 84 percent, against 11 percent at the benchmark. In free space imperfect ground-state cooling was one cause that kept the squeezing below its ideal value [9] | The radial motion, which changes the axial frequency of each atom. Part V of the [planned chapters](../planned/README.md) changes the profiles that cause it |
+| **The atoms as local probes of the fiber.** The atoms read the noise of the guided light at their own sites. The cooling is switched off for a wait, and ⟨n⟩ is read from the sideband ratio | Intensity noise heats at twice the axial frequency and pointing noise at the axial frequency [11]. Changing the lattice depth tunes both frequencies. From ⟨n⟩ = 0.018 a heating of 0.01 quanta raises the red sideband by half of its value, against 3 percent from 0.25 | The precision of the sideband measurement. Intensity noise heats in proportion to the energy of the atom and pointing noise at a constant rate [11]. The dependence of the rate on ⟨n⟩ separates the two |
+| **An atom–photon interface in one guided mode.** EIT memories and links between stationary atoms and photons that leave in a fiber mode [5] | 85 percent of the trapped atoms end in \|1,−1⟩, the initial state of an EIT memory on the clock pair with a signal of the polarization of the probe. The spread of the light shifts set by the axial level narrows fourfold against the benchmark | Storage in [5] was limited by differential light shifts and stray fields. The radial profiles of the light and of the atoms reduced its efficiency of a few percent more than twofold. Part V targets these profiles |
+| **Collective emission along the fiber.** Superradiance, subradiance and the transport of excitations between ensembles coupled by a waveguide [14] | Each atom holds its position within 14 nm, a ninth of the reduced wavelength λ/2π of the D1 line. The lattice as loaded spreads it over 34 nm | The radial spread of the atoms across the mode, which spreads their coupling to it |
+| **Rydberg physics in the fiber.** Interactions between photons through Rydberg states | A column of atoms with its axial motion frozen and its internal state prepared, from which a Rydberg excitation would start | Rydberg EIT inside a fiber decayed faster than outside and was shifted by 2.2 MHz, which points to the fields of the wall [8]. The radial motion sets the distance to the wall |
+| **A quantum gas in one guided mode.** In free space a quantum gas formed in less than 10 ms, starting with EIT cooling in a lattice [10] | The axial motion would start below the occupation of 0.17 reached in [10]. Inside the fiber the radial motion has been cooled to about 1 µK [7] | The radial motion, which this design leaves at its initial temperature. Our group studies its cooling with the LP11 and LP21 modes |
+| **Inertial sensing.** Atom interferometers guided along the fiber [3, 7] | Every atom localized in its site at the start | The ground level leaves each atom a momentum spread of several photon momenta. Whether it is the best start for an interferometer is the question of the [planned chapter on delta-kick cooling](../planned/31_delta_kick.md) |
+
+## From this study to a node in the fiber
+
+Each use above needs the same chain of steps. The table gives each step, where it stands and what would decide it. The open steps are also listed in [Limitations](LIMITATIONS.md).
+
+| Step | Where it stands | What would decide it |
+|---|---|---|
+| **Atoms in the lattice** | Trapped above the fiber tip ([Apparatus](APPARATUS.md)) | The transport into the core |
+| **Atoms in the core** | Transport by the moving lattice under test | The number and temperature of the atoms after the transport, which set the start of chapter 10 |
+| **Axial ground state** | Predicted, ⟨n⟩ = 1.8 × 10⁻² after 10 ms ([chapter 10](../10_trajectories/README.md)) | Sideband spectroscopy inside the fiber ([From prediction to measurement](MEASUREMENT.md)) |
+| **The same cooling across the core** | The cloud ends 3.5 times above one atom on the axis | Two tones on the AOM (Part IV) and flat profiles of the light and the lattice (Part V) of the [planned chapters](../planned/README.md) |
+| **Radial motion** | Left at its initial temperature by this design | Radial cooling with the LP11 and LP21 modes, studied in our group |
+| **A long-lived qubit** | 85 percent of the trapped atoms in \|1,−1⟩ after the cooling at +55 mG | A ramp of the field to 3.23 G, where the clock pair is insensitive to the field to first order [12] |
+| **Storage and retrieval of a photon** | Shown in a fiber with an efficiency of a few percent [5] | The radial profiles, which the two steps above address |
 
 ## The model beyond this fiber
 
-The model is not specific to one fiber. Chapters 0 to 7 describe one ⁸⁷Rb atom in a lattice site. Its hyperfine, Zeeman and lattice Stark shifts on the D1 line are diagonalized together. They carry over to any site of known depth and field, in a free-space lattice or an optical tweezer. Chapters 8 to 10 add a cloud across a beam that varies in intensity and follow it by quantum trajectories. These are also the elements of an EIT interface. They include dark states, light shifts that vary across a mode and the Raman couplings that a tilted field opens. The [planned chapters](../planned/README.md) also treat the D2 line, ⁸⁵Rb and Cs. They compare the results with free space.
+The model applies beyond one fiber. Chapters 0 to 7 describe one ⁸⁷Rb atom in a lattice site. Its hyperfine, Zeeman and lattice Stark shifts on the D1 line are diagonalized together. They carry over to any site of known depth and field, in a free-space lattice or an optical tweezer. Chapters 8 to 10 add a cloud across a beam of varying intensity and follow it by quantum trajectories. These are also the elements of an EIT interface. They include dark states, light shifts that vary across a mode and the Raman couplings that a tilted field opens. The [planned chapters](../planned/README.md) also treat the D2 line, ⁸⁵Rb and Cs. They compare the results with free space.
 
 ## Why the design aims at these uses
 
-The design cools the axial motion only. The radial motion and the transport of the atoms into the core remain open ([Limitations](LIMITATIONS.md)). This work is part of the EU project CRYST³ [13], which aims at cold atoms hermetically sealed inside a microstructured optical fiber for compact quantum sensors. Five choices aim the design at the uses above.
+This work is part of the EU project CRYST³ [13], which aims at cold atoms hermetically sealed inside a microstructured optical fiber for compact quantum sensors. Five choices aim the design at the uses above.
 
 | Choice | What it gives |
 |---|---|
-| **The clock pair** | The Λ system uses \|F = 1, m_F = −1⟩ and \|F = 2, m_F = +1⟩. At 3.23 G their splitting is insensitive to the field to first order, and their coherence has lasted more than a second on an atom chip [12]. The cooling optimum lies at +55 mG and leaves 86 percent of the trapped atoms in this pair. A ramp of the field to 3.23 G would follow the cooling |
+| **The clock pair** | The Λ system uses \|F = 1, m_F = −1⟩ and \|F = 2, m_F = +1⟩. At 3.23 G their splitting is insensitive to the field to first order, and their coherence has lasted more than a second on an atom chip [12]. The cooling at +55 mG leaves 86 percent of the trapped atoms in this pair |
 | **Continuous cooling** | One setting cools every occupied level at once, with no pulse sequence adapted to the cloud ([cooling scheme](../DESIGN.md#cooling-scheme)). The same atoms can be cooled again between measurements |
 | **One laser** | One laser and two modulators give all four tones, phase coherent by construction ([frequency generation](../DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift)). Such light suits a sealed and compact device |
-| **The radial profile as the main cost** | In chapter 10 the cloud ends 3.5 times above one atom on the axis. This is the cost of light and a lattice that vary across the core ([chapter 8](../08_cloud/README.md#cooling-across-the-core)). Similar profiles cost the memory of [5] more than half of its efficiency. Parts IV and V of the [planned chapters](../planned/README.md) address them |
-| **A testable prediction** | Sideband spectroscopy measures ⟨n⟩ and the axial frequency. The number of surviving atoms tells cooling from the loss of hot atoms ([From prediction to measurement](MEASUREMENT.md)) |
+| **The radial profile as the main cost** | In chapter 10 the cloud ends 3.5 times above one atom on the axis. This is the cost of light and a lattice that vary across the core ([chapter 8](../08_cloud/README.md#cooling-across-the-core)). Similar profiles reduced the efficiency of the memory of [5] more than twofold. Parts IV and V of the [planned chapters](../planned/README.md) address them |
+| **A testable prediction** | Sideband spectroscopy measures ⟨n⟩ and the axial frequency. The number of surviving atoms separates cooling from the escape of hot atoms ([From prediction to measurement](MEASUREMENT.md)) |
 
 ## References
 
@@ -94,3 +109,4 @@ The design cools the axial motion only. The radial motion and the transport of t
 11. T. A. Savard, K. M. O'Hara, and J. E. Thomas, Phys. Rev. A **56**, R1095 (1997).
 12. P. Treutlein, P. Hommelhoff, T. Steinmetz, T. W. Hänsch, and J. Reichel, Phys. Rev. Lett. **92**, 203005 (2004).
 13. CRYST³, EU project 964531, [cryst3.com](https://www.cryst3.com).
+14. M. Fasser, L. Ostermann, H. Ritsch, and C. Hotter, Optica Quantum **2**, 397 (2024).
