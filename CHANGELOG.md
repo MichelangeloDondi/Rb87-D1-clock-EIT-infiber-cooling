@@ -11,6 +11,8 @@ No result of chapters 0 to 10 changes.
 | The design page compares the modulators and the microwave sources for each frequency of the scheme | [Design choices](DESIGN.md) |
 | Figs. 2 and 14 resolve the optical spectra with their total power. The inset of Fig. 2b draws the depth of the lattice along the axis | README, [Modulators](docs/MODULATORS.md) |
 | The README gives the result on its first screen. The pages state the bound R ≤ 0.5 of the back-reflection and the temperatures after the transport as estimates. They state that chapters 3 to 5 treat the second Λ system incoherently | README, chapters 4 and 9, [Known limitations](docs/LIMITATIONS.md) |
+| The thermometry page sets the frequency of the modulator on the carrier at the readout field. It gives the atoms per point with a noisy count of the atoms. It counts the atoms read and the survival of the cooling in separate runs | [Sideband thermometry](docs/THERMOMETRY.md) |
+| Fig. 3 draws the image of the atoms with one scale on both axes, about 11 µm per camera pixel. The README states the share of the cloud that the result counts, and folds the planned chapters below Fig. 10 | README, [`tools/lattice_image.py`](tools/lattice_image.py) |
 | Chapter 0 separates the minimum of the amplitude from that of the excitation rate. Chapter 9 gives n_s near the cut of the cloud, where its table gave the edge of the radial grid. Chapter 10 states its differences as paired over the atoms trapped in both runs | Chapters 0, 9 and 10 |
 
 ## 0.4.0

@@ -5190,5 +5190,61 @@
   "S_phi_dB": -141.55858809799562,
   "S_nu_1m_Hz2_per_Hz": 15.900942215369332,
   "S_nu_1m_Hz_per_rtHz": 3.987598552433448
- }
+ },
+ "detection": [
+  {
+   "label": "prediction",
+   "atoms_per_shot": 1000,
+   "noise": [
+    {
+     "sigma": 0.0,
+     "atoms_per_point": 5749.037842053381
+    },
+    {
+     "sigma": 1.0,
+     "atoms_per_point": 21837.1633167446
+    },
+    {
+     "sigma": 2.0,
+     "atoms_per_point": 70101.5397408183
+    }
+   ]
+  },
+  {
+   "label": "0.05",
+   "atoms_per_shot": 1000,
+   "noise": [
+    {
+     "sigma": 0.0,
+     "atoms_per_point": 1510.544671135993
+    },
+    {
+     "sigma": 1.0,
+     "atoms_per_point": 3598.811656646553
+    },
+    {
+     "sigma": 2.0,
+     "atoms_per_point": 9863.612613178238
+    }
+   ]
+  },
+  {
+   "label": "0.1",
+   "atoms_per_shot": 1000,
+   "noise": [
+    {
+     "sigma": 0.0,
+     "atoms_per_point": 755.9339220210613
+    },
+    {
+     "sigma": 1.0,
+     "atoms_per_point": 1313.5029202901235
+    },
+    {
+     "sigma": 2.0,
+     "atoms_per_point": 2986.209915097308
+    }
+   ]
+  }
+ ]
 }

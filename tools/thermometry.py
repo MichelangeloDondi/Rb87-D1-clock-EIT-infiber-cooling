@@ -4,6 +4,7 @@ should show before and after the cooling, the ratio of its sidebands, and what l
 
     python tools/thermometry.py              images/thermometry.json, and the figure images/thermometry.pdf and .png drawn from it
     python tools/thermometry.py --draw       the figure again from images/thermometry.json
+    python tools/thermometry.py --detection  the atoms per point with a noisy count (detection) from images/thermometry.json, and the figure
     python tools/thermometry.py --self-test  the identities that the page rests on, without the model of the cloud
 
 The transition. Two counter-propagating Raman beams along the fiber, of crossed linear polarizations across the fiber, drive
@@ -26,8 +27,9 @@ F the Fourier transform of w normalized to F(0) = 1, here a Blackman window of d
 peak beyond 3 / TAU_US. The matrix element is that of the harmonic oscillator (coupling2). The spectrum is Eq. (1) summed over the atoms, in
 units of (A / 2)^2, so that the carrier of an atom on the axis in the Lamb-Dicke limit has the peak 1.
 
-The ratio. The area of a sideband, its integral over delta, is independent of the pulse shape and, by Parseval's theorem, of how the
-resonance of the atom moves during the pulse as it moves across the core: int |F|^2 d delta is the same for every line. The ratio of the
+The ratio. For a weak pulse the area of a sideband, its integral over delta, is independent of the pulse shape and, by Parseval's
+theorem, of how the resonance of the atom moves during the pulse, as long as its coupling stays fixed: int |F|^2 d delta is the same for
+every line. The ratio of the
 area of the red sideband (m = n - 1) to that of the blue one (m = n + 1) is, for one site with the populations p_n,
 
     R = sum_n p_n M_n,n-1 / sum_n p_n M_n,n+1,         M_nm = |<m| exp(i eta_R (a + a^dag)) |n>|^2 = M_mn,                         (2)
@@ -66,7 +68,9 @@ the scattering b and the fraction of the atoms that the removal of F = 2 leaves 
 <n>_R = R / (1 - R) per atom of a point from the transfers of the propagated pulse at the points, for the cloud after 10 ms and for the
 same cloud with every <n>_o scaled to the means TARGET_NBAR and REACH_NBAR, and the atoms per point that read <n> to the relative
 uncertainty PRECISION. The transition moves with the axial field by mu_B B / h (g_F = +-1/2), and a shift of every line moves the points
-against the sidebands: the tolerance on the field is the shift that changes <n>_R by BIAS_LIMIT.
+against the sidebands: the tolerance on the field is the shift that changes <n>_R by BIAS_LIMIT. A count of the atoms of one shot of
+ATOMS_PER_SHOT atoms with a noise of sigma atoms adds sigma^2 / ATOMS_PER_SHOT to the variance per atom of every point, the background
+points included; detection() gives the atoms per point for the noises COUNT_NOISE.
 
 The noise of the lattice. A fractional fluctuation epsilon(t) of the lattice depth, of one-sided spectral density S(f) per Hz, changes the
 spring constant of a motion of frequency nu by the same fraction and drives n -> n +- 2, so that d<n>/dt = Gamma_p (<n> + 1/2) with Gamma_p
@@ -120,6 +124,8 @@ SPREAD_POWERS = (0.0, -1.0, 1.0)       # <n> at each radius as p(r)^k, at the me
                                        # the edge of the cloud and toward the axis (spread_readings)
 SAMPLE_KHZ = (80.0, 320.0, 30.0)       # the points of each sideband: from, to and step of |delta|, beyond the outer edge on the axis
 BACKGROUND_POINTS = 2                  # points of the background, far from every line
+ATOMS_PER_SHOT = 1000                  # the atoms in |1,-1> at each shot, for the noise of the count (detection)
+COUNT_NOISE = (1.0, 2.0)               # the noise of the count of the atoms of one shot, in atoms (detection)
 TARGET_NBAR = (0.05, 0.1)              # mean occupations of the reach table besides the prediction after 10 ms
 TAIL_HOT = (0.5, 1.0, 2.0)              # the mean occupations of the hot part of the clouds with the ground population of chapter 10
 D2_A_MHZ, D2_B_MHZ = 84.7185, 12.4965  # the hyperfine constants A and B of 5P3/2 [Steck, Table 5]
@@ -486,6 +492,15 @@ def self_test():
     spread = np.std(R / (1 - R))
     check("the spread of <n>_R over binomial counts is that of reach() within 3 percent (%.4f against %.4f)"
           % (spread, r["sigma_unit"] / N ** 0.5), abs(spread / (r["sigma_unit"] / N ** 0.5) - 1) < 0.03)
+    shot, sigma = 300, 1.0                                          # five shots of 300 atoms per point, a count noise of 1 atom per shot
+    rn = reach(s, A, f0, count_var=sigma ** 2 / shot)
+    noisy = lambda c: c + rng.normal(0.0, sigma * (N / shot) ** 0.5 / N, c.shape)
+    c0n = noisy(rng.binomial(N, f0, (trials, BACKGROUND_POINTS)) / N).mean(axis=1)
+    Rn = ((noisy(cr).sum(1) - len(pts) * c0n) / (noisy(cb).sum(1) - len(pts) * c0n))
+    spread_n = np.std(Rn / (1 - Rn))
+    check("with a count noise of 1 atom per shot of 300 atoms, the spread is that of reach() within 3 percent (%.4f against %.4f)"
+          % (spread_n, rn["sigma_unit"] / N ** 0.5), abs(spread_n / (rn["sigma_unit"] / N ** 0.5) - 1) < 0.03)
+    check("and that spread is larger than without the noise by more than 10 percent", spread_n > 1.1 * spread)
     # the parametric excitation: the rates n -> n +- 2 of the perturbation (epsilon / 2) m w^2 x^2,
     # (pi w^2 / 16) S_w(2 w) (n + 1 +- 1)(n +- 1) with S_w = S / 2 pi per unit of angular frequency [Savard 1997], summed over a thermal
     # distribution, against Gamma (<n> + 1/2)
@@ -603,29 +618,44 @@ def sample_points():
     return np.arange(SAMPLE_KHZ[0], SAMPLE_KHZ[1] + 1e-9, SAMPLE_KHZ[2])
 
 
-def reach(s, A, background, shift_kHz=0.0):
+def reach(s, A, background, shift_kHz=0.0, count_var=0.0):
     """reach_points for the spectrum s of spectrum() read with the pulse of area A in the weak limit, Eq. (1); shift_kHz moves every line
     against the points"""
     pts = sample_points()
     red = (A / 2) ** 2 * np.interp(-pts - shift_kHz, s["delta_kHz"], s["S"])
     blue = (A / 2) ** 2 * np.interp(pts - shift_kHz, s["delta_kHz"], s["S"])
-    return reach_points(red, blue, background)
+    return reach_points(red, blue, background, count_var)
 
 
-def reach_points(red, blue, background):
+def reach_points(red, blue, background, count_var=0.0):
     """the uncertainty of <n>_R per atom of a point, for the transfers red and blue at the points of each sideband: the sums of the
     transfers less the mean of BACKGROUND_POINTS points of background, with the binomial variance of N atoms in |1,-1> at every point (the
-    result times N^(-1/2)). background is the transfer of the background points, which every point carries too"""
+    result times N^(-1/2)). background is the transfer of the background points, which every point carries too. count_var adds the
+    variance of the count per atom of a point at every point, sigma^2 / ATOMS_PER_SHOT for a count noise of sigma atoms per shot"""
     red, blue = np.asarray(red, dtype=float), np.asarray(blue, dtype=float)
     K, f0 = len(red), background
-    var0 = f0 * (1 - f0) / BACKGROUND_POINTS
-    vr = np.sum((red + f0) * (1 - red - f0)) + K ** 2 * var0
-    vb = np.sum((blue + f0) * (1 - blue - f0)) + K ** 2 * var0
+    var0 = (f0 * (1 - f0) + count_var) / BACKGROUND_POINTS
+    vr = np.sum((red + f0) * (1 - red - f0) + count_var) + K ** 2 * var0
+    vb = np.sum((blue + f0) * (1 - blue - f0) + count_var) + K ** 2 * var0
     Ar, Ab = red.sum(), blue.sum()
     R = Ar / Ab
     sR = R * np.sqrt(vr / Ar ** 2 + vb / Ab ** 2 - 2 * K ** 2 * var0 / (Ar * Ab))
     return dict(points=2 * K + BACKGROUND_POINTS, red_mean=float(np.mean(red) + f0), ratio=float(R), nbar_R=float(R / (1 - R)), sigma_unit=float(sR / (1 - R) ** 2),
                 red_peak=float(red.max()))
+
+
+def detection(rows, background):
+    """the atoms per point that read <n> to PRECISION at the residual RESIDUALS[1], for each cloud of rows (the reach table) and each
+    noise of the count COUNT_NOISE, in atoms per shot of ATOMS_PER_SHOT atoms, from the transfers of the propagated pulse"""
+    out = []
+    for r in rows:
+        f0 = background + RESIDUALS[1]
+        per = []
+        for sigma in (0.0,) + COUNT_NOISE:
+            q = reach_points(r["red_points"], r["blue_points"], f0, sigma ** 2 / ATOMS_PER_SHOT)
+            per.append(dict(sigma=sigma, atoms_per_point=float((q["sigma_unit"] / (PRECISION * q["nbar_R"])) ** 2)))
+        out.append(dict(label=r["label"], atoms_per_shot=ATOMS_PER_SHOT, noise=per))
+    return out
 
 
 def shifted_reading(cloud, A, shifts_kHz):
@@ -779,6 +809,7 @@ def run():
                                      background_counts=BACKGROUND_POINTS * n * f0, background_zero=float((1 - f0) ** (BACKGROUND_POINTS * n)))
         return r
     out["reach"] = [row("prediction", cloud_after, True)] + [row("%g" % x, after(x), True) for x in TARGET_NBAR]
+    out["detection"] = detection(out["reach"], design["background"])
     out["spread"] = spread_readings(A)
     out["tail"] = tail_readings(A, float(traj["n_10ms"]), float(opt["P0_10ms"]))
     out["reach_curve"] = [row("%g" % x, after(x)) for x in REACH_NBAR]
@@ -895,11 +926,22 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--draw", action="store_true")
+    ap.add_argument("--detection", action="store_true")
     args = ap.parse_args()
     if args.self_test:
         return self_test()
     if args.draw:
         draw()
+        return 0
+    if args.detection:
+        with open(RESULTS) as f:
+            out = json.load(f)
+        out["detection"] = detection(out["reach"], out["budget"]["background"])
+        with open(RESULTS, "w") as f:
+            json.dump(out, f, indent=1)
+            f.write("\n")
+        print(json.dumps(out["detection"], indent=1))
+        draw()                                                      # the figures record the digest of the results they are drawn from
         return 0
     out = run()
     print(json.dumps({k: v for k, v in out.items() if k not in ("table", "spectra")}, indent=1))
