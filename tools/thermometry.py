@@ -7,13 +7,15 @@ should show before and after the cooling, the ratio of its sidebands, and what l
     python tools/thermometry.py --self-test  the identities that the page rests on, without the model of the cloud
 
 The transition. Two counter-propagating Raman beams along the fiber, of crossed linear polarizations across the fiber, drive
-|1,-1> -> |2,-1> (Delta m = 0) at the detuning Delta_R below the D1 line. The clock transition |1,-1> -> |2,+1> (Delta m = +2) is not used:
+|1,-1> -> |2,-1> (Delta m = 0) at the detuning Delta_R below the D2 line, the line from F = 1 to the hyperfine centroid of 5P3/2
+(RAMAN_DETUNING_GHZ, a wavelength near 781 nm: raman_wavelength_nm). The clock transition |1,-1> -> |2,+1> (Delta m = +2) is not used:
 for a ground state of J = 1/2 the two-photon operator far from resonance is a scalar plus a vector in the electron spin, which cannot change
 m_F by two, so that its coupling arises only through the hyperfine splitting of the excited states and falls as 1/Delta_R^2, as the
 scattering does (raman_rates, and the self-test that removes the excited hyperfine splitting). The coupling of Delta m = 0 arises through
-the fine-structure splitting and falls as 1/Delta_R. The wave vectors of the two beams differ by 2k of a 795 nm photon, so that the axial
-Lamb-Dicke parameter of the transition is eta_R(r) = 2 eta p(r)^-1/4 at the distance r from the axis, with eta that of one 795 nm photon on
-the axis and p(r) the profile of the guided mode (core.trap, core.cloud). Both beams are guided, so that the two-photon Rabi frequency is
+the fine-structure splitting and falls as 1/Delta_R. The wave vectors of the two beams differ by 2k of one photon of the Raman beams, so
+that the axial Lamb-Dicke parameter of the transition is eta_R(r) = 2 eta (lambda_D1 / lambda_R) p(r)^-1/4 at the distance r from the axis,
+with eta that of one 795 nm photon on the axis and p(r) the profile of the guided mode (core.trap, core.cloud), which the hollow-core fiber
+guides alike at both wavelengths. Both beams are guided, so that the two-photon Rabi frequency is
 Omega p(r). A pulse of envelope Omega w(t) / max(w), of area A = Omega int w dt / max(w), transfers an atom from the axial level n to the
 level m with the probability, to second order in A (a weak pulse),
 
@@ -47,7 +49,8 @@ hyperfine sublevel of 5P1/2 and 5P3/2, with the dipole matrix elements of the Wi
 hyperfine constants of both levels. Each atom scattered into F = 2 adds a background b = (2 (s_1 s_2)^(1/2) / Omega_R) A to the transfer,
 with s_1 and s_2 the rates of scattering into F = 2 by each beam per unit of its Omega^2. At a fixed Omega_1 Omega_2 the scattering s_1
 Omega_1^2 + s_2 Omega_2^2 is least at Omega_1 / Omega_2 = (s_2 / s_1)^(1/2) (beam_ratio), where it equals 2 (s_1 s_2)^(1/2) Omega_1
-Omega_2. The table of the page gives b, the powers of the two beams and their differential light shift at the detunings DETUNINGS_GHZ, with
+Omega_2. The table of the page gives b, the powers of the two beams and their differential light shift at the detunings DETUNINGS_GHZ below
+the D2 line, with
 the pulse that transfers BLUE_TRANSFER at the highest point of the blue sideband after the cooling.
 
 The pulse. Eq. (1) is the limit of a weak pulse. The pulse of the design is not weak: it transfers an atom in n = 0 on the axis with a
@@ -100,8 +103,8 @@ OPTIMUM = os.path.join(ROOT, "10_trajectories", "results", "optimum.json")
 TAU_US = 50.0                          # the duration of the Blackman pulse
 BLUE_TRANSFER = 0.2                    # the transfer of the propagated pulse at the highest point of the blue sideband after the cooling
 PRECISION = 0.2                        # the relative uncertainty of <n> that the atoms per point are sized for: 0.05 +- 0.01
-RAMAN_DETUNING_GHZ = 300.0             # the design detuning of the Raman beams below the line F = 1 -> 5P1/2 (its hyperfine centroid)
-DETUNINGS_GHZ = (10.0, 30.0, 100.0, 300.0, 1000.0)   # the detunings of the table of the page
+RAMAN_DETUNING_GHZ = 500.0             # the design detuning of the Raman beams below the line F = 1 -> 5P3/2 (its hyperfine centroid)
+DETUNINGS_GHZ = (30.0, 100.0, 300.0, 500.0, 1000.0, 3000.0)   # the detunings below the D2 line of the table of the page
 SIGMA_PLUS, SIGMA_MINUS = {1: 1.0}, {-1: 1.0}           # polarizations as their components on the spherical basis e_q about the field
 X_POL = {1: -2 ** -0.5, -1: 2 ** -0.5}                  # x = (e_-1 - e_+1) / 2^(1/2) and y = i (e_-1 + e_+1) / 2^(1/2), both across
 Y_POL = {1: 1j * 2 ** -0.5, -1: 1j * 2 ** -0.5}         # the fiber
@@ -113,9 +116,12 @@ RESIDUALS = (0.0, 1e-4, 1e-3)          # fractions of the atoms left in F = 2 af
 REACH_NBAR = np.geomspace(0.01, 0.3, 11)   # the mean occupations of the curves of Fig. 17b
 BIAS_LIMIT = 0.05                      # the relative change of <n>_R that sets the tolerance on a shift of every line
 SHIFT_SCAN_KHZ = np.arange(5.0, 30.1, 5.0)   # the shifts of every line, of either sign, that shift_tolerance scans
+SPREAD_POWERS = (0.0, -1.0, 1.0)       # <n> at each radius as p(r)^k, at the mean of the cloud after 10 ms: the same mean spread evenly, toward
+                                       # the edge of the cloud and toward the axis (spread_readings)
 SAMPLE_KHZ = (80.0, 320.0, 30.0)       # the points of each sideband: from, to and step of |delta|, beyond the outer edge on the axis
 BACKGROUND_POINTS = 2                  # points of the background, far from every line
 TARGET_NBAR = (0.05, 0.1)              # mean occupations of the reach table besides the prediction after 10 ms
+TAIL_HOT = (0.5, 1.0, 2.0)              # the mean occupations of the hot part of the clouds with the ground population of chapter 10
 D2_A_MHZ, D2_B_MHZ = 84.7185, 12.4965  # the hyperfine constants A and B of 5P3/2 [Steck, Table 5]
 TABLE_MS = (0.1, 0.3, 1.0, 3.0, 10.0)  # the cooling times of the table of the page
 AREA_SCAN = (4.0, 6.0, 8.5, 10.0, 12.0)  # pulse areas of the scan of the page, besides that of the design
@@ -264,6 +270,24 @@ def dipole(F, m, J, Fp, mp, q):
     if key not in _DIPOLES:
         _DIPOLES[key] = _dipole_value(*key)
     return _DIPOLES[key]
+
+
+def fine_structure_GHz():
+    """the splitting of the D2 and D1 centroids (GHz)"""
+    from core import constants as K
+    return (K.D2["f_Hz"] - K.D1["f_Hz"]) * 1e-9
+
+
+def below_d1(below_d2_GHz):
+    """the detuning below the line F = 1 -> 5P1/2 of beam 1 that lies below_d2_GHz below the line F = 1 -> 5P3/2, the convention of
+    raman_rates (negative above it)"""
+    return below_d2_GHz - fine_structure_GHz()
+
+
+def raman_wavelength_nm(below_d2_GHz=RAMAN_DETUNING_GHZ):
+    """the vacuum wavelength of beam 1 below_d2_GHz below the line F = 1 -> 5P3/2 (nm)"""
+    from core import constants as K
+    return K.C / (K.D2["f_Hz"] - _ground_GHz(1) * 1e9 - below_d2_GHz * 1e9) * 1e9
 
 
 def raman_rates(detuning_GHz, transition, hyperfine=1.0, fine=1.0, coherent=True, equal_widths=False):
@@ -501,7 +525,8 @@ def sites():
     from core import cloud, trap
     radii, levels = cloud._axial_levels()
     p = np.array([float(trap.profile(r)) for r in radii])
-    eta = 2 * trap.lamb_dicke() * p ** -0.25
+    from core import constants as K
+    eta = 2 * trap.lamb_dicke() * K.D1["wavelength_nm"] / raman_wavelength_nm() * p ** -0.25
     return radii, [np.asarray(E) for E, _ in levels], p, eta
 
 
@@ -637,6 +662,50 @@ def shift_tolerance(cloud, A):
     return out
 
 
+def spread_readings(A):
+    """the sampled reading of clouds with the radial weights and the mean <n> of the cloud after 10 ms, but with <n> at each radius
+    proportional to p(r)^k for k in SPREAD_POWERS: the reading weights each radius by its transfer, and so depends on how <n> is spread
+    over the radii. edge_over_axis is the ratio of <n> at the outermost radius with atoms to that on the axis"""
+    W, pops = after()
+    _, levels, p, _ = sites()
+    mean = lambda q: float(sum(W[i] * (np.arange(len(x)) @ x) for i, x in enumerate(q)))
+    target = mean(pops)
+    out = []
+    for k in SPREAD_POWERS:
+        m = p ** k * target / float(W @ p ** k)
+        q = [thermal(m[i], len(E)) for i, E in enumerate(levels)]
+        nR = float(shifted_reading((W, q), A, [0.0])[0])
+        out.append(dict(power=k, edge_over_axis=float(m[W > 0][-1] / m[0]), nbar=mean(q), nbar_R=nR, bias=nR / mean(q) - 1))
+    return out
+
+
+def tail_readings(A, nbar, P0):
+    """the sampled reading of clouds with the mean <n> = nbar and the population P0 of n = 0 of chapter 10, and the radial profile of <n>
+    of the cloud after 10 ms. Each radius holds a cold thermal part and a hot thermal part of mean n_hot in TAIL_HOT, the hot share
+    proportional to the local <n> and scaled so that the population of n = 0 over the atoms is P0. The first row is thermal at every
+    radius. The thermal rebuild of after() puts 1 - P0 close to <n>, while chapter 10 holds a tail of atoms above n = 1"""
+    W, pops = after()
+    _, levels, _, _ = sites()
+    m = np.array([np.arange(len(x)) @ x for x in pops])
+    m *= nbar / float(W @ m)
+    mean = lambda c: float(sum(W[i] * (np.arange(len(x)) @ x) for i, x in enumerate(c)))
+    ground = lambda c: float(sum(W[i] * x[0] for i, x in enumerate(c)))
+
+    def cloud(q, n_hot):
+        out = []
+        for mi, E in zip(m, levels):
+            qi = q * mi / nbar                                   # the hot share at this radius, which keeps the cold mean positive
+            out.append((1 - qi) * thermal((mi - qi * n_hot) / (1 - qi), len(E)) + qi * thermal(n_hot, len(E)))
+        return out
+    out = []
+    for n_hot in (0.0,) + TAIL_HOT:
+        q = 0.0 if n_hot == 0 else brentq(lambda q: ground(cloud(q, n_hot)) - P0, 1e-9, 0.999 * nbar / n_hot, xtol=1e-12)
+        c = cloud(q, n_hot)
+        nR = float(shifted_reading((W, c), A, [0.0])[0])
+        out.append(dict(n_hot=n_hot, share=q, nbar=mean(c), P0=ground(c), nbar_R=nR, bias=nR / mean(c) - 1))
+    return out
+
+
 def run():
     """compute the two spectra, the readings and the budget, write images/thermometry.json and draw the figure"""
     from core import orbits, parameters as par, trap, cloud
@@ -674,7 +743,7 @@ def run():
     pts = sample_points()
     A = brentq(lambda area: finite_points(*cloud_after, area, pts).max() - BLUE_TRANSFER, A_weak, 2 * A_weak, xtol=1e-3)
     P_r = (A / 2) ** 2 * a["red_peak"]
-    design = raman_design(RAMAN_DETUNING_GHZ, DESIGN, A)
+    design = dict(raman_design(below_d1(RAMAN_DETUNING_GHZ), DESIGN, A), detuning_GHz=RAMAN_DETUNING_GHZ)
     from core import constants as K
     out["budget"] = dict(blue_transfer=BLUE_TRANSFER, pulse_area=float(A), pulse_area_weak=float(A_weak), red_transfer=float(P_r), design=DESIGN,
                          mean_profile=float(np.sum(cloud_after[0] * p)),   # the scattering of the mean atom relative to one on the axis
@@ -682,10 +751,11 @@ def run():
                          raman_peak_kHz=float(A / (0.42 * TAU_US * 1e-6) / (2 * np.pi) * 1e-3), precision=PRECISION,
                          residuals=list(RESIDUALS), sample_kHz=list(SAMPLE_KHZ), background_points=BACKGROUND_POINTS, bias_limit=BIAS_LIMIT,
                          field_kHz_per_mG=float(K.MU_B_MHZ_PER_G), depth_kHz=float(1e3 * trap.depth_MHz()),
-                         eta_microwave=float(out["eta_R"] / 2 * K.D1["wavelength_nm"] * 1e-9 * K.GROUND_HFS_MHZ * 1e6 / K.C), **design)
-    out["detunings"] = [dict(detuning_GHz=D, **{name: raman_design(D, name, A) for name in TRANSITIONS}) for D in DETUNINGS_GHZ]
+                         eta_microwave=float(out["eta_R"] / 2 * raman_wavelength_nm() * 1e-9 * K.GROUND_HFS_MHZ * 1e6 / K.C),
+                         wavelength_nm=float(raman_wavelength_nm()), **design)
+    out["detunings"] = [dict({name: raman_design(below_d1(D), name, A) for name in TRANSITIONS}, detuning_GHz=D) for D in DETUNINGS_GHZ]
     grid = np.geomspace(10.0, 3000.0, 31)
-    out["detuning_curve"] = dict(detuning_GHz=grid.tolist(), **{name: [raman_design(D, name, A)["background"] for D in grid]
+    out["detuning_curve"] = dict(detuning_GHz=grid.tolist(), **{name: [raman_design(below_d1(D), name, A)["background"] for D in grid]
                                                                 for name in TRANSITIONS})
 
     deltas = np.concatenate([-pts, pts])
@@ -709,6 +779,8 @@ def run():
                                      background_counts=BACKGROUND_POINTS * n * f0, background_zero=float((1 - f0) ** (BACKGROUND_POINTS * n)))
         return r
     out["reach"] = [row("prediction", cloud_after, True)] + [row("%g" % x, after(x), True) for x in TARGET_NBAR]
+    out["spread"] = spread_readings(A)
+    out["tail"] = tail_readings(A, float(traj["n_10ms"]), float(opt["P0_10ms"]))
     out["reach_curve"] = [row("%g" % x, after(x)) for x in REACH_NBAR]
     scan = []
     for area in sorted(AREA_SCAN + (float(A),)):                    # the scattering grows with the area at a fixed detuning
@@ -797,7 +869,7 @@ def draw_reach(out):
     for y, x, ha, text in ((b["red_transfer"], 12.0, "left", "red peak after 10 ms"), (1e-4, 2800.0, "right", "residual 10⁻⁴ in F = 2")):
         ax.axhline(y, color=style.LIGHT, lw=style.FRAME_PT, zorder=0)
         ax.text(x, 1.25 * y, text, fontsize=style.TEXT_MIN_PT, ha=ha, va="bottom")
-    ax.set(xscale="log", yscale="log", xlim=(10.0, 3000.0), ylim=(1e-6, 0.5), xlabel="detuning Δ$_R$/2π below the D1 line (GHz)",
+    ax.set(xscale="log", yscale="log", xlim=(10.0, 3000.0), ylim=(1e-6, 0.5), xlabel="detuning Δ$_R$/2π below the D2 line (GHz)",
            ylabel="background per atom b")
     ax.legend(loc="lower left", fontsize=style.TEXT_MIN_PT)
     style.panel(ax, "a")
