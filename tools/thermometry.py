@@ -42,18 +42,26 @@ passes in proportion to the time it spends there (core.orbits.thermal_orbits), a
 site. That distribution is an assumption: chapter 10 records the mean occupation of each orbit, and Eq. (2) holds at the order eta_R^2
 whatever the distribution.
 
-The scattering. raman_rates sums the two-photon amplitude and the scattering over every hyperfine sublevel of 5P1/2 and 5P3/2, with the
-dipole matrix elements of the Wigner-Eckart theorem in the convention of [Steck] and the hyperfine constants of both levels. Each atom
-scattered into F = 2 adds a background b = (2 (s_1 s_2)^(1/2) / Omega_R) A to the transfer, with s_1 and s_2 the rates of scattering into
-F = 2 by each beam per unit of its intensity, at the ratio of the two beams that minimizes it. The table of the page gives b, the powers of
-the two beams and their differential light shift at the detunings DETUNINGS_GHZ, with the pulse that transfers BLUE_TRANSFER at the peak of
-the blue sideband after the cooling.
+The scattering. raman_rates sums the amplitudes of the two-photon coupling and of the scattering into each sublevel of F = 2 over every
+hyperfine sublevel of 5P1/2 and 5P3/2, with the dipole matrix elements of the Wigner-Eckart theorem in the convention of [Steck] and the
+hyperfine constants of both levels. Each atom scattered into F = 2 adds a background b = (2 (s_1 s_2)^(1/2) / Omega_R) A to the transfer,
+with s_1 and s_2 the rates of scattering into F = 2 by each beam per unit of its Omega^2. At a fixed Omega_1 Omega_2 the scattering s_1
+Omega_1^2 + s_2 Omega_2^2 is least at Omega_1 / Omega_2 = (s_2 / s_1)^(1/2) (beam_ratio), where it equals 2 (s_1 s_2)^(1/2) Omega_1
+Omega_2. The table of the page gives b, the powers of the two beams and their differential light shift at the detunings DETUNINGS_GHZ, with
+the pulse that transfers BLUE_TRANSFER at the highest point of the blue sideband after the cooling.
+
+The pulse. Eq. (1) is the limit of a weak pulse. The pulse of the design is not weak: it transfers an atom in n = 0 on the axis with a
+probability near 0.7. finite_pulse therefore propagates it at each site, over |1,-1> and |2,-1> and the lowest PULSE_LEVELS axial levels,
+with the carrier and every sideband coupled by exp(i eta_R (a + a^dag)) and the Blackman envelope held over each of PULSE_STEPS steps. Each
+atom stays at one radius during the pulse, which lasts a quarter of the shortest radial period. The transfers, the area of the design and the
+reach come from this propagation. The spectra of the figure, the bias of the areas and the tolerance on the field come from Eq. (1).
 
 The reach. A sideband is sampled at the points SAMPLE_KHZ, each with N atoms in |1,-1> summed over the shots, and the background at
 BACKGROUND_POINTS points far from every line. Its area is the sum of the transfers less the background, whose variance is that of the
-binomial counts of all these points. The background holds the scattering b and the fraction of the atoms that the removal of F = 2 leaves
-behind, RESIDUALS. reach() gives the uncertainty of <n>_R = R / (1 - R) per atom of a point, for the cloud after 10 ms and for
-the same cloud with every <n>_o scaled to the means TARGET_NBAR and REACH_NBAR, and the atoms per point that read <n> to the relative
+binomial counts of all these points, with a known number of atoms at every shot: the atoms per point are lower bounds. The background holds
+the scattering b and the fraction of the atoms that the removal of F = 2 leaves behind, RESIDUALS. reach_points() gives the uncertainty of
+<n>_R = R / (1 - R) per atom of a point from the transfers of the propagated pulse at the points, for the cloud after 10 ms and for the
+same cloud with every <n>_o scaled to the means TARGET_NBAR and REACH_NBAR, and the atoms per point that read <n> to the relative
 uncertainty PRECISION. The transition moves with the axial field by mu_B B / h (g_F = +-1/2), and a shift of every line moves the points
 against the sidebands: the tolerance on the field is the shift that changes <n>_R by BIAS_LIMIT.
 
@@ -65,8 +73,8 @@ two lattice beams changes. Against the cooling, which relaxes <n> to n_ss at the
 and by m omega^3 S_x / (4 hbar W). parametric() gives, on the axis: the densities at 2 nu_z and of phi at nu_z that raise the stationary <n>
 of chapter 7 by PARAMETRIC_RISE; the density at 2 nu_z that raises it by PARAMETRIC_PROBE, a calibrated heating that reads the cooling rate;
 and the density at 2 nu_r that raises the radial energy, which the light does not cool, by PARAMETRIC_RISE in 10 ms. W is the decay rate of
-<n> - n_ss over PARAMETRIC_FIT_MS. The decay is faster before (PARAMETRIC_EARLY_MS), and the slowest rate gives the largest rise and so the
-strictest levels.
+<n> - n_ss over PARAMETRIC_FIT_MS. The decay is faster before (PARAMETRIC_EARLY_MS) and slower after (PARAMETRIC_LATE_MS): it has not
+settled to one rate. The levels are therefore estimates, with one rate and one source of noise at a time.
 """
 import argparse
 import json
@@ -78,6 +86,7 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import numpy as np                                                                       # noqa: E402
 from scipy.integrate import trapezoid                                                    # noqa: E402
+from scipy.optimize import brentq                                                        # noqa: E402
 from scipy.special import eval_genlaguerre, gammaln                                      # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -89,7 +98,7 @@ RESULTS = os.path.join(IMAGES, "thermometry.json")
 TRAJECTORIES = os.path.join(ROOT, "10_trajectories", "results", "trajectories.json")
 OPTIMUM = os.path.join(ROOT, "10_trajectories", "results", "optimum.json")
 TAU_US = 50.0                          # the duration of the Blackman pulse
-BLUE_TRANSFER = 0.2                    # the transfer at the peak of the blue sideband after the cooling, within the weak-pulse limit
+BLUE_TRANSFER = 0.2                    # the transfer of the propagated pulse at the highest point of the blue sideband after the cooling
 PRECISION = 0.2                        # the relative uncertainty of <n> that the atoms per point are sized for: 0.05 +- 0.01
 RAMAN_DETUNING_GHZ = 300.0             # the design detuning of the Raman beams below the line F = 1 -> 5P1/2 (its hyperfine centroid)
 DETUNINGS_GHZ = (10.0, 30.0, 100.0, 300.0, 1000.0)   # the detunings of the table of the page
@@ -108,13 +117,17 @@ BACKGROUND_POINTS = 2                  # points of the background, far from ever
 TARGET_NBAR = (0.05, 0.1)              # mean occupations of the reach table besides the prediction after 10 ms
 D2_A_MHZ, D2_B_MHZ = 84.7185, 12.4965  # the hyperfine constants A and B of 5P3/2 [Steck, Table 5]
 TABLE_MS = (0.1, 0.3, 1.0, 3.0, 10.0)  # the cooling times of the table of the page
+AREA_SCAN = (4.0, 6.0, 8.5, 10.0, 12.0)  # pulse areas of the scan of the page, besides that of the design
 PARAMETRIC_RISE = 0.1                  # the rise of the stationary <n> on the axis and of the radial energy in 10 ms due to lattice noise
 PARAMETRIC_PROBE = 1.0                 # the rise of the stationary <n> on the axis that a calibrated noise of the depth produces
 PARAMETRIC_FIT_MS = (5.0, 10.0)        # the times of the curve of chapter 7 over which the decay rate W of <n> - n_ss is fitted
 PARAMETRIC_EARLY_MS = (1.0, 2.0)       # the times over which its earlier, faster decay rate is fitted for comparison
+PARAMETRIC_LATE_MS = (7.0, 10.0)       # and its last rate, which shows that the decay has not settled to one rate by 10 ms
 CHAPTER7 = os.path.join(ROOT, "07_f1_interference", "results", "optimum.json")
 SPAN_KHZ, STEP_KHZ = 450.0, 0.25       # the half width and the step of the spectrum
 EDGE_KHZ = 80.0                        # the red and blue sidebands are read beyond this distance from the carrier
+PULSE_LEVELS = 10                      # the lowest axial levels of each site in the propagation of the pulse (finite_pulse)
+PULSE_STEPS = 400                      # the time steps of that propagation over the pulse
 
 
 # the identities ------------------------------------------------------------------------------------------------------------------------------
@@ -146,6 +159,55 @@ def areas(pn, eta):
     return red, blue
 
 
+def displacement(levels, eta):
+    """<m| exp(i eta (a + a^dag)) |n> of the harmonic oscillator for m, n below levels (rows m, columns n):
+    (i eta)^d exp(-eta^2 / 2) (n_< ! / n_> !)^(1/2) L_{n_<}^(d)(eta^2) with d = |m - n|, whose squared modulus is coupling2"""
+    n, m = np.meshgrid(np.arange(levels), np.arange(levels))
+    lo, d = np.minimum(n, m), np.abs(m - n)
+    x = float(eta) ** 2
+    mag = np.exp(-x / 2 + d * np.log(eta) + 0.5 * (gammaln(lo + 1) - gammaln(lo + d + 1))) * eval_genlaguerre(lo, d, x)
+    return (1j) ** d * mag
+
+
+def finite_pulse(E, eta, p, pn, A, deltas_kHz, levels=PULSE_LEVELS, steps=PULSE_STEPS, tau_us=TAU_US):
+    """the transfer to |2,-1> of one site at the two-photon detunings deltas_kHz, for the Blackman pulse whose area on the axis is A: the
+    Schrodinger equation of |1,-1> and |2,-1> with the lowest levels of the site (E in kHz above its ground level), the carrier and every
+    sideband coupled by (Omega(t) p / 2) exp(i eta (a + a^dag)), from the populations pn. The envelope is held at its value at the middle of
+    each of the steps, over which the evolution is exact. For a weak pulse the result is Eq. (1) summed over the lines"""
+    L = min(levels, len(E))
+    D = displacement(L, eta)
+    dt = tau_us / steps
+    tm = (np.arange(steps) + 0.5) * dt
+    w = 0.42 - 0.5 * np.cos(2 * np.pi * tm / tau_us) + 0.08 * np.cos(4 * np.pi * tm / tau_us)
+    omega = A / (0.42 * tau_us)                                     # the peak two-photon Rabi frequency on the axis (rad/us)
+    d = np.atleast_1d(np.asarray(deltas_kHz, dtype=float))
+    Ek = 2 * np.pi * 1e-3 * np.asarray(E[:L], dtype=float)         # rad/us
+    H0 = np.zeros((len(d), 2 * L, 2 * L), dtype=complex)
+    idx = np.arange(L)
+    H0[:, idx, idx] = Ek
+    H0[:, L + idx, L + idx] = Ek[None, :] - 2 * np.pi * 1e-3 * d[:, None]
+    V = np.zeros((2 * L, 2 * L), dtype=complex)
+    V[L:, :L] = 0.5 * p * D
+    V[:L, L:] = 0.5 * p * D.conj().T
+    psi = np.zeros((len(d), 2 * L, L), dtype=complex)
+    psi[:, idx, idx] = 1.0
+    for wk in w:
+        lam, Q = np.linalg.eigh(H0 + omega * wk * V)
+        psi = Q @ (np.exp(-1j * lam * dt)[:, :, None] * (np.conj(np.swapaxes(Q, 1, 2)) @ psi))
+    up = np.sum(np.abs(psi[:, L:, :]) ** 2, axis=1)                 # (delta, n): the transfer from each initial level
+    return up @ np.asarray(pn[:L], dtype=float)
+
+
+def finite_points(W, pops, A, deltas_kHz, levels=PULSE_LEVELS, steps=PULSE_STEPS):
+    """the transfer per atom of the cloud (W, pops) at deltas_kHz for the pulse of area A on the axis, from finite_pulse at every radius"""
+    _, levels_E, p, eta = sites()
+    out = np.zeros(len(np.atleast_1d(deltas_kHz)))
+    for i, E in enumerate(levels_E):
+        if W[i] > 0:
+            out += W[i] * finite_pulse(E, eta[i], p[i], pops[i], A, deltas_kHz, levels, steps)
+    return out
+
+
 def thermal(nbar, levels):
     """the thermal populations of mean occupation nbar over the first levels, renormalized there"""
     q = nbar / (1.0 + nbar)
@@ -154,14 +216,16 @@ def thermal(nbar, levels):
 
 
 # the Raman transition --------------------------------------------------------------------------------------------------------------------
-def _levels(hyperfine=1.0, fine=1.0):
+def _levels(hyperfine=1.0, fine=1.0, equal_widths=False):
     """the hyperfine sublevels of 5P1/2 and 5P3/2: (J', F', m', energy in GHz above the D1 centroid, Gamma / 2 pi in GHz). hyperfine scales
-    every excited hyperfine splitting and fine the fine-structure splitting, both 1 for the atom"""
+    every excited hyperfine splitting and fine the fine-structure splitting, both 1 for the atom; equal_widths gives 5P3/2 the width of
+    5P1/2, which the two would share without the fine-structure splitting, since the width scales as the cube of the frequency"""
     from core import constants as K
     I = K.I_NUCLEAR
     out = []
     for J, A, B, offset, gamma in ((0.5, K.LEVELS["5P1/2"]["A_MHz"], 0.0, 0.0, K.D1["gamma_MHz"]),
-                                   (1.5, D2_A_MHZ, D2_B_MHZ, (K.D2["f_Hz"] - K.D1["f_Hz"]) * 1e-9, K.D2["gamma_MHz"])):
+                                   (1.5, D2_A_MHZ, D2_B_MHZ, (K.D2["f_Hz"] - K.D1["f_Hz"]) * 1e-9,
+                                    K.D1["gamma_MHz"] if equal_widths else K.D2["gamma_MHz"])):
         for F in np.arange(abs(I - J), I + J + 0.5):
             k = F * (F + 1) - I * (I + 1) - J * (J + 1)
             E = A / 2 * k
@@ -201,30 +265,43 @@ def dipole(F, m, J, Fp, mp, q):
     return _DIPOLES[key]
 
 
-def raman_rates(detuning_GHz, transition, hyperfine=1.0, fine=1.0):
+def raman_rates(detuning_GHz, transition, hyperfine=1.0, fine=1.0, coherent=True, equal_widths=False):
     """for the transition of TRANSITIONS (ground g, final g', polarizations of beam 1 and beam 2), beam 1 detuned by detuning_GHz below the
     line from F = 1 to the D1 centroid and beam 2 by the ground splitting further: the two-photon Rabi frequency Omega_R = sum_e
     Omega_1 <e|d.e_1|g> Omega_2 <e|d.e_2|g'>^* / (2 Delta_e), the rates of scattering out of g into F = 2 by each beam, s_1 and s_2, and
     the light shifts of g and g' by each beam, all per unit of Omega_1 Omega_2 or of Omega^2 (Omega in GHz on a transition of unit matrix
-    element). The components on e_+1 and e_-1 of a polarization share the factor (-1)^q between <e|d_q|g> and dipole(), which is common"""
+    element). The components on e_+1 and e_-1 of a polarization share the factor (-1)^q between <e|d_q|g> and dipole(), which is common.
+    The scattering into each |2,m> with each photon polarization q sums the amplitudes of every excited path before squaring
+    (Kramers-Heisenberg), each decay amplitude (Gamma_e / sum_f,q |<f|d_q|e>|^2)^(1/2) <f|d_q|e>; coherent=False sums the probabilities"""
     g, gp, pol1, pol2 = TRANSITIONS[transition]
     split = _ground_GHz(2) - _ground_GHz(1)
 
     def amp(state, J, Fp, mp, pol):
         return sum(c * dipole(state[0], state[1], J, Fp, mp, q) for q, c in pol.items())
     out = dict(omega_R=0.0, s1=0.0, s2=0.0, shift_g=[0.0, 0.0], shift_gp=[0.0, 0.0])
-    for J, Fp, mp, E, gamma in _levels(hyperfine, fine):
+    scattered = [{}, {}]                 # beam 1 and beam 2: the amplitude of scattering into |2,m> with a photon q, summed over the paths
+    for J, Fp, mp, E, gamma in _levels(hyperfine, fine, equal_widths):
         D = -detuning_GHz - E                              # beam 1 from g -> e; beam 2 from g' -> e is the same, both in GHz
         out["omega_R"] += amp(g, J, Fp, mp, pol1) * np.conj(amp(gp, J, Fp, mp, pol2)) / (2 * D)
         branch = sum(dipole(F, m, J, Fp, mp, q) ** 2 for F in (1, 2) for m in range(-F, F + 1) for q in (-1, 0, 1))
         if branch == 0:
             continue
-        to_two = sum(dipole(2, m, J, Fp, mp, q) ** 2 for m in range(-2, 3) for q in (-1, 0, 1)) / branch
-        out["s1"] += gamma * abs(amp(g, J, Fp, mp, pol1)) ** 2 / (4 * D ** 2) * to_two
-        out["s2"] += gamma * abs(amp(g, J, Fp, mp, pol2)) ** 2 / (4 * (D - split) ** 2) * to_two
+        for k, a in enumerate((amp(g, J, Fp, mp, pol1) / (2 * D), amp(g, J, Fp, mp, pol2) / (2 * (D - split)))):
+            for m in range(-2, 3):
+                for q in (-1, 0, 1):
+                    c = dipole(2, m, J, Fp, mp, q)
+                    if c:
+                        w = np.sqrt(gamma / branch) * c * a                 # the excited amplitude times that of its decay to |2,m>
+                        if coherent:
+                            scattered[k][m, q] = scattered[k].get((m, q), 0.0) + w
+                        else:
+                            out["s%d" % (k + 1)] += abs(w) ** 2
         for k, (pol, Dg, Dgp) in enumerate(((pol1, D, D + split), (pol2, D - split, D))):
             out["shift_g"][k] += abs(amp(g, J, Fp, mp, pol)) ** 2 / (4 * Dg)
             out["shift_gp"][k] += abs(amp(gp, J, Fp, mp, pol)) ** 2 / (4 * Dgp)
+    if coherent:
+        for k in (0, 1):
+            out["s%d" % (k + 1)] = float(sum(abs(v) ** 2 for v in scattered[k].values()))
     out["omega_R"] = abs(out["omega_R"])
     return out
 
@@ -249,6 +326,7 @@ def parametric():
     n_ss, t_s = float(c7["n_ss"]), np.array(c7["times_us"]) * 1e-6
     W = decay_rate(t_s, c7["n_t"], n_ss, [1e-3 * x for x in PARAMETRIC_FIT_MS])
     W_early = decay_rate(t_s, c7["n_t"], n_ss, [1e-3 * x for x in PARAMETRIC_EARLY_MS])
+    W_late = decay_rate(t_s, c7["n_t"], n_ss, [1e-3 * x for x in PARAMETRIC_LATE_MS])
     nu_z, nu_r = 1e3 * trap.axial_frequency_kHz(), 1e3 * trap.radial_frequency_kHz()
     gamma = lambda x: W * x * n_ss / ((1 + x) * n_ss + 0.5)       # Gamma_p that raises the stationary <n> to (1 + x) n_ss
     gamma_z, gamma_probe = gamma(PARAMETRIC_RISE), gamma(PARAMETRIC_PROBE)
@@ -258,10 +336,16 @@ def parametric():
     S_phi = (2 * 2 * np.pi / (config.TRAP_WAVELENGTH_NM * 1e-9)) ** 2 * S_x
     S_nu = S_phi * (K.C / (2 * np.pi)) ** 2       # the frequency noise of the laser that gives S_phi across 1 m of optical path
     dB = lambda x: float(10 * np.log10(x))
-    return dict(rise=PARAMETRIC_RISE, probe=PARAMETRIC_PROBE, n_ss=n_ss, W_per_s=W, W_early_per_s=W_early, nu_z_kHz=nu_z * 1e-3,
+    return dict(rise=PARAMETRIC_RISE, probe=PARAMETRIC_PROBE, n_ss=n_ss, W_per_s=W, W_early_per_s=W_early, W_late_per_s=W_late, nu_z_kHz=nu_z * 1e-3,
                 nu_r_kHz=nu_r * 1e-3, gamma_z_per_s=gamma_z, gamma_probe_per_s=gamma_probe, gamma_r_per_s=float(gamma_r), S_z_per_Hz=S_z,
                 S_probe_per_Hz=S_probe, S_r_per_Hz=float(S_r), S_z_dB=dB(S_z), S_probe_dB=dB(S_probe), S_r_dB=dB(S_r), S_x_m2_per_Hz=S_x,
                 S_phi_rad2_per_Hz=S_phi, S_phi_dB=dB(S_phi), S_nu_1m_Hz2_per_Hz=S_nu, S_nu_1m_Hz_per_rtHz=float(S_nu ** 0.5))
+
+
+def beam_ratio(s1, s2):
+    """the ratio Omega_1 / Omega_2 of the single-beam Rabi frequencies that minimizes the scattering s1 Omega_1^2 + s2 Omega_2^2 at a
+    fixed two-photon coupling, that is at a fixed product Omega_1 Omega_2: (s2 / s1)^(1/2)"""
+    return (s2 / s1) ** 0.5
 
 
 def raman_design(detuning_GHz, transition, A):
@@ -270,7 +354,7 @@ def raman_design(detuning_GHz, transition, A):
     (kHz)"""
     from core import trap
     r = raman_rates(detuning_GHz, transition)
-    ratio = (r["s2"] / r["s1"]) ** 0.25                                   # Omega_1 / Omega_2
+    ratio = beam_ratio(r["s1"], r["s2"])                                  # Omega_1 / Omega_2
     peak_GHz = A / (0.42 * TAU_US * 1e-6) / (2 * np.pi) * 1e-9          # Omega_R / 2 pi at the peak of the Blackman envelope
     O2 = np.sqrt(peak_GHz / r["omega_R"] / ratio)
     O1 = ratio * O2
@@ -321,6 +405,14 @@ def self_test():
     with_fs, without_fs = raman_rates(68.0, "linear")["omega_R"], raman_rates(68.0, "linear", fine=0.0)["omega_R"]
     check("the coupling of Delta m = 0 falls below 1e-2 of its value without the fine-structure splitting", without_fs < 1e-2 * with_fs)
 
+    s_none = raman_rates(68.0, "linear", hyperfine=0.0, fine=0.0, equal_widths=True)
+    s_inco = raman_rates(68.0, "linear", hyperfine=0.0, fine=0.0, coherent=False, equal_widths=True)
+    check("without the excited splittings, and with one width, the coherent scattering into F = 2 falls below 1e-5 of the sum of "
+          "probabilities (%.1e, from the measured ratio of the two reduced matrix elements)" % (s_none["s1"] / s_inco["s1"]),
+          s_none["s1"] < 1e-5 * s_inco["s1"] and s_none["s2"] < 1e-5 * s_inco["s2"])
+    near = raman_rates(1.0, "linear")["s1"] / raman_rates(1.0, "linear", coherent=False)["s1"]
+    check("1 GHz below the line, where one excited level dominates, the two sums agree within 2 percent (ratio %.4f)" % near, abs(near - 1) < 0.02)
+
     def differential(D, name):
         r = raman_rates(D, name)
         return sum(r["shift_gp"][k] - r["shift_g"][k] for k in (0, 1)) / r["omega_R"]
@@ -328,6 +420,29 @@ def self_test():
           abs(differential(1000.0, "sigma") / differential(100.0, "sigma") - 1) < 0.1)
     check("crossed linear beams shift it as 1/Delta_R (no vector light shift)",
           abs(differential(1000.0, "linear") / differential(100.0, "linear") - 0.1) < 0.02)
+    # the beam ratio: at a fixed product of the Rabi frequencies, the scattering s1 O1^2 + s2 O2^2 is least at beam_ratio, also for unequal s
+    rho = np.geomspace(0.1, 10.0, 20001)
+    best = rho[np.argmin(1.0 * rho + 9.0 / rho)]                         # s1 = 1, s2 = 9, O1 = (C rho)^(1/2), O2 = (C / rho)^(1/2): O1 / O2 = rho
+    check("the beam ratio that minimizes the scattering is (s2 / s1)^(1/2) for s2 = 9 s1 (%.4f against %.4f)" % (beam_ratio(1.0, 9.0), best),
+          abs(beam_ratio(1.0, 9.0) / best - 1) < 1e-3)
+    check("the fourth root fails it", abs(9.0 ** 0.25 / best - 1) > 0.1)
+    # the propagated pulse: the displacement matrix, the weak limit, the area theorem, and the convergence in levels and steps
+    Dm = displacement(120, 0.22)
+    check("|<m|D|n>|^2 of displacement equals coupling2", np.allclose(np.abs(Dm[:6, :6]) ** 2, coupling2(*np.meshgrid(np.arange(6), np.arange(6)), 0.22)))
+    check("the displacement is unitary on the lowest levels of a long ladder", np.allclose((Dm.conj().T @ Dm)[:8, :8], np.eye(8), atol=1e-12))
+    E = 299.2 * np.arange(12) - 1.0 * np.arange(12) ** 2                 # an anharmonic site, kHz above its ground level
+    pn = thermal(0.3, 12)
+    dl = np.array([-299.2, -240.0, 0.0, 120.0, 297.2, 330.0])
+    weak = sum(pn[n] * coupling2(n, m, 0.22) * blackman(TAU_US, dl - (E[m] - E[n])) for n in range(12) for m in range(12))
+    small = finite_pulse(E, 0.22, 0.8, pn, 0.02, dl, levels=12) / ((0.02 / 2) ** 2 * 0.8 ** 2)
+    check("a weak propagated pulse gives Eq. (1) within 2e-3 (largest deviation %.1e)" % np.max(np.abs(small / weak - 1)),
+          np.max(np.abs(small / weak - 1)) < 2e-3)
+    one = finite_pulse(np.zeros(1), 0.22, 0.8, np.ones(1), 7.3, [0.0], levels=1)[0]
+    check("one level on resonance follows the area theorem, sin^2(A p exp(-eta^2/2) / 2)",
+          abs(one - np.sin(7.3 * 0.8 * np.exp(-0.22 ** 2 / 2) / 2) ** 2) < 1e-9)
+    ref = finite_pulse(E, 0.22, 1.0, pn, 7.3, dl, levels=12, steps=800)
+    check("the pulse of area 7.3 changes by less than 1e-4 with 8 instead of 12 levels and 400 instead of 800 steps",
+          np.max(np.abs(finite_pulse(E, 0.22, 1.0, pn, 7.3, dl, levels=8, steps=400) - ref)) < 1e-4)
     # the reach: the binomial counts of the points against the variance of reach(), on one thermal site of 1.5 x 10^3 atoms per point
     grid = np.arange(-400.0, 400.0, 0.25)
     nbar, eta, wz = 0.05, 0.22, 250.0
@@ -457,15 +572,26 @@ def spectrum(W, pops, tau_us=TAU_US):
     return dict(delta_kHz=grid, S=S, red=red, blue=blue, ratio=R, nbar=nbar, nbar_R=R / (1 - R))
 
 
+def sample_points():
+    """the detunings |delta| (kHz) at which each sideband is sampled"""
+    return np.arange(SAMPLE_KHZ[0], SAMPLE_KHZ[1] + 1e-9, SAMPLE_KHZ[2])
+
+
 def reach(s, A, background, shift_kHz=0.0):
-    """the uncertainty of <n>_R per atom of a point, for the spectrum s of spectrum() read with the pulse of area A: the sums of the
-    transfers at the points SAMPLE_KHZ of each sideband less the mean of BACKGROUND_POINTS points of background, with the binomial variance
-    of N atoms in |1,-1> at every point (the result times N^(-1/2)). background is the transfer of the background points, and shift_kHz
-    moves every line against the points"""
-    pts = np.arange(SAMPLE_KHZ[0], SAMPLE_KHZ[1] + 1e-9, SAMPLE_KHZ[2])
+    """reach_points for the spectrum s of spectrum() read with the pulse of area A in the weak limit, Eq. (1); shift_kHz moves every line
+    against the points"""
+    pts = sample_points()
     red = (A / 2) ** 2 * np.interp(-pts - shift_kHz, s["delta_kHz"], s["S"])
     blue = (A / 2) ** 2 * np.interp(pts - shift_kHz, s["delta_kHz"], s["S"])
-    K, f0 = len(pts), background
+    return reach_points(red, blue, background)
+
+
+def reach_points(red, blue, background):
+    """the uncertainty of <n>_R per atom of a point, for the transfers red and blue at the points of each sideband: the sums of the
+    transfers less the mean of BACKGROUND_POINTS points of background, with the binomial variance of N atoms in |1,-1> at every point (the
+    result times N^(-1/2)). background is the transfer of the background points, which every point carries too"""
+    red, blue = np.asarray(red, dtype=float), np.asarray(blue, dtype=float)
+    K, f0 = len(red), background
     var0 = f0 * (1 - f0) / BACKGROUND_POINTS
     vr = np.sum((red + f0) * (1 - red - f0)) + K ** 2 * var0
     vb = np.sum((blue + f0) * (1 - blue - f0)) + K ** 2 * var0
@@ -511,11 +637,18 @@ def run():
                          red_peak=float(s["S"][red_side].max()), blue_peak=float(s["S"][blue_side].max()),
                          carrier_peak=float(s["S"].max()))
     a = out["after"]
-    A = 2 * np.sqrt(BLUE_TRANSFER / a["blue_peak"])                     # the pulse area that transfers BLUE_TRANSFER at the blue peak
+    with open(TRAJECTORIES) as f:
+        traj = json.load(f)
+    a.update(nbar_chapter=float(traj["n_10ms"]), share_1m1=float(opt["internal_10ms"][0][0]))   # block 0, level 0 of the layout: |1,-1>
+    A_weak = 2 * np.sqrt(BLUE_TRANSFER / a["blue_peak"])                # the area that transfers BLUE_TRANSFER at the blue peak by Eq. (1)
+    cloud_after = after()
+    pts = sample_points()
+    A = brentq(lambda area: finite_points(*cloud_after, area, pts).max() - BLUE_TRANSFER, A_weak, 2 * A_weak, xtol=1e-3)
     P_r = (A / 2) ** 2 * a["red_peak"]
     design = raman_design(RAMAN_DETUNING_GHZ, DESIGN, A)
     from core import constants as K
-    out["budget"] = dict(blue_transfer=BLUE_TRANSFER, pulse_area=float(A), red_transfer=float(P_r), design=DESIGN,
+    out["budget"] = dict(blue_transfer=BLUE_TRANSFER, pulse_area=float(A), pulse_area_weak=float(A_weak), red_transfer=float(P_r), design=DESIGN,
+                         first_spacing_kHz=float(first[0]), pulse_levels=PULSE_LEVELS,
                          raman_peak_kHz=float(A / (0.42 * TAU_US * 1e-6) / (2 * np.pi) * 1e-3), precision=PRECISION,
                          residuals=list(RESIDUALS), sample_kHz=list(SAMPLE_KHZ), background_points=BACKGROUND_POINTS, bias_limit=BIAS_LIMIT,
                          field_kHz_per_mG=float(K.MU_B_MHZ_PER_G), depth_kHz=float(1e3 * trap.depth_MHz()),
@@ -526,16 +659,36 @@ def run():
                                                                 for name in TRANSITIONS})
     clock = raman_design(RAMAN_DETUNING_GHZ, "clock", A)["background"]
 
-    def row(label, s):
-        r = dict(label=label, nbar=s["nbar"], shift_tolerance_kHz=shift_tolerance(s, A))
+    deltas = np.concatenate([-pts, pts])
+    atoms = lambda q: (q["sigma_unit"] / (PRECISION * q["nbar_R"])) ** 2
+
+    def row(label, cloud):
+        """the reading of one cloud: in the weak limit from its spectrum, and with the pulse propagated (finite_points), which the page
+        quotes"""
+        s = spectrum(*cloud)
+        f = finite_points(*cloud, A, deltas)
+        red, blue = f[:len(pts)], f[len(pts):]
+        r = dict(label=label, nbar=s["nbar"], shift_tolerance_kHz=shift_tolerance(s, A), red_points=red.tolist(),
+                 blue_points=blue.tolist())
         for eps in RESIDUALS:
-            q = reach(s, A, design["background"] + eps)
-            r["eps_%g" % eps] = dict(q, atoms_per_point=(q["sigma_unit"] / (PRECISION * q["nbar_R"])) ** 2)
-        q = reach(s, A, clock)
-        r["clock"] = dict(q, atoms_per_point=(q["sigma_unit"] / (PRECISION * q["nbar_R"])) ** 2)
+            q = reach_points(red, blue, design["background"] + eps)
+            weak = reach(s, A, design["background"] + eps)
+            r["eps_%g" % eps] = dict(q, atoms_per_point=atoms(q), atoms_per_point_weak=atoms(weak), nbar_R_weak=weak["nbar_R"])
+        q = reach_points(red, blue, clock)
+        r["clock"] = dict(q, atoms_per_point=atoms(q))
         return r
-    out["reach"] = [row("prediction", spectrum(*after()))] + [row("%g" % x, spectrum(*after(x))) for x in TARGET_NBAR]
-    out["reach_curve"] = [row("%g" % x, spectrum(*after(x))) for x in REACH_NBAR]
+    out["reach"] = [row("prediction", cloud_after)] + [row("%g" % x, after(x)) for x in TARGET_NBAR]
+    out["reach_curve"] = [row("%g" % x, after(x)) for x in REACH_NBAR]
+    scan = []
+    for area in sorted(AREA_SCAN + (float(A),)):                    # the scattering grows with the area at a fixed detuning
+        f = finite_points(*cloud_after, area, deltas)
+        q = reach_points(f[:len(pts)], f[len(pts):], design["background"] * area / A + RESIDUALS[1])
+        scan.append(dict(area=area, blue_peak=float(f[len(pts):].max()), red_peak=float(f[:len(pts)].max()), nbar_R=q["nbar_R"],
+                         atoms_per_point=atoms(q), axis_01=float(np.sin(area * eta[0] * np.exp(-eta[0] ** 2 / 2) / 2) ** 2)))
+    out["area_scan"] = scan
+    pred = out["reach"][0]                                           # the transfers of the propagated pulse at the highest points
+    out["budget"].update(red_transfer_weak=out["budget"]["red_transfer"], red_transfer=max(pred["red_points"]),
+                         blue_transfer_pulse=max(pred["blue_points"]))
     t = np.array(opt["times_us"]) * 1e-3
     n_t, sem_t = np.array(opt["n_t"]), np.array(opt["sem_t"])
     out["spectra"] = spectra

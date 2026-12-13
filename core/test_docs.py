@@ -12,9 +12,19 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core.checks import report, finish
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-pages = [os.path.join(ROOT, f) for f in subprocess.run(["git", "ls-files", "*.md"], cwd=ROOT, capture_output=True, text=True).stdout.split()]
-pages += [os.path.join(ROOT, f) for f in subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "*.md"], cwd=ROOT,
-                                                        capture_output=True, text=True).stdout.split()]
+
+
+def git_files(*args):
+    """the files that git lists, relative to the root; none where the folder is not a repository"""
+    r = subprocess.run(["git", "ls-files", *args], cwd=ROOT, capture_output=True, text=True)
+    return r.stdout.split() if r.returncode == 0 else []
+
+
+TRACKED = git_files()
+UNTRACKED = git_files("--others", "--exclude-standard")
+pages = [os.path.join(ROOT, f) for f in TRACKED + UNTRACKED if f.endswith(".md")]
+report("git lists the pages, README.md and docs/THERMOMETRY.md among them (%d pages)" % len(pages),
+       {"README.md", "docs/THERMOMETRY.md"} <= set(TRACKED))
 
 
 REFUSED = ("operatorname", "DeclareMathOperator", "newcommand", "renewcommand", "def", "href", "url", "class", "cssId", "style", "unicode",
@@ -42,7 +52,9 @@ def breaches(text):
     return out
 
 
-LAST_CHAPTER = max(int(d[:2]) for d in os.listdir(ROOT) if re.match(r"\d\d_", d) and os.path.isdir(os.path.join(ROOT, d)))
+# the last chapter of the tracked tree, which a tracked page may name; a page not yet tracked may also name the chapters on disk
+LAST_CHAPTER = max([int(f[:2]) for f in TRACKED if re.match(r"\d\d_[^/]+/", f)] or [0])
+LAST_ON_DISK = max([LAST_CHAPTER] + [int(d[:2]) for d in os.listdir(ROOT) if re.match(r"\d\d_", d) and os.path.isdir(os.path.join(ROOT, d))])
 BANNED = [(re.compile(p, re.I), why) for p, why in (
     (r"\brather than\b", "padded contrast"), (r"\bnot only\b", "padded contrast"), (r"\bnot just\b", "padded contrast"),
     (r"\bacoustic shift\b", "the acousto-optic frequency shift"), (r"\bacousto-optic shift\b", "the acousto-optic frequency shift"),
@@ -50,13 +62,13 @@ BANNED = [(re.compile(p, re.I), why) for p, why in (
     (r"\b(default|colder|hotter|each|every|three) starts?\b", "the initial temperature"))]
 
 
-def term_breaches(text):
-    """the banned expressions of a page, and its references to chapters beyond the last one"""
+def term_breaches(text, last=LAST_CHAPTER):
+    """the banned expressions of a page, and its references to chapters beyond the chapter last"""
     text = re.sub(r"```.*?```|`[^`]*`|<!--.*?-->|\]\([^)]*\)", " ", text, flags=re.S)     # code, comments and link targets are not prose
     out = ["%s (%s)" % (m.group(0), why) for rx, why in BANNED for m in rx.finditer(text)]
     # a chapter, or a list or range of them ("chapters 8 to 10 and 14"), beyond the last one
     out += ["%s (no such chapter)" % m.group(0) for m in re.finditer(r"\b[Cc]hapters? \d+(?:(?:,| and| to| or|–)\s*\d+\b)*", text)
-            if any(int(n) > LAST_CHAPTER for n in re.findall(r"\d+", m.group(0)))]
+            if any(int(n) > last for n in re.findall(r"\d+", m.group(0)))]
     return out
 
 
@@ -121,6 +133,6 @@ for page in sorted(pages):
         report("relative links of %s" % os.path.relpath(page, ROOT), not dead, ", ".join(dead[:5]))
     found = breaches(text)
     report("GitHub math in %s" % os.path.relpath(page, ROOT), not found, "; ".join(found))
-    terms = term_breaches(text)
+    terms = term_breaches(text, LAST_CHAPTER if os.path.relpath(page, ROOT) in TRACKED else LAST_ON_DISK)
     report("terms of the study in %s" % os.path.relpath(page, ROOT), not terms, "; ".join(terms[:5]))
 finish()

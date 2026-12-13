@@ -91,7 +91,7 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 | 9 | [Radial motion](09_radial_motion/README.md) | 2.9 × 10⁻² | 2.1 × 10⁻² | 200/30 µK |
 | 10 | [Quantum trajectories](10_trajectories/README.md) | 1.8 × 10⁻² | 1.5 × 10⁻² | 200/30 µK |
 
-### Part IV. Two tones on the AOM, and the model completed
+### Part IV. Two tones on the AOM, and the effects still omitted
 
 *From chapter 10, the reference design. First come two or three radio-frequency tones on the acousto-optic modulator, which may bring the cloud closer to one atom on the axis. Then comes the physics that every later number depends on.*
 
@@ -141,7 +141,7 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 
 ## Design choices
 
-* **[Cooling scheme](DESIGN.md#cooling-scheme).** EIT cooling is continuous: one setting cools every occupied level.
+* **[Cooling scheme](DESIGN.md#cooling-scheme).** EIT cooling is continuous: all the cooling tones stay on throughout.
 * **[Transition](DESIGN.md#transition).** D1 has two excited hyperfine levels 817 MHz apart, and D2 four.
 * **[Isotope](DESIGN.md#isotope).** The ground splitting of ⁸⁷Rb (6.8 GHz against 3.0 GHz) keeps every tone more than twice as far from the other hyperfine level.
 * **[Lattice wavelength](DESIGN.md#lattice-wavelength).** At 1064 nm the lattice shifts the two clock states nearly alike.
