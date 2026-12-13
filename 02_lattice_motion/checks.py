@@ -17,7 +17,9 @@ import plots                                                           # noqa: E
 
 sb = O.load(plots.RESULTS, "sidebands.json")
 lat = np.diff(MO.LATTICE.energies(plots.PROBLEM.N + 1)) / (2 * np.pi) * 1e3
-report("the red sidebands of the results are those of the lattice site of core/motion.py", np.abs(np.array(sb["lattice_kHz"]) - lat).max() < 1e-9)
+stored = np.array(sb["lattice_kHz"])
+report("the red sidebands of the results are those of the lattice site of core/motion.py (%d stored, %d now)" % (len(stored), len(lat)),
+       len(stored) == len(lat) and np.abs(stored - lat).max() < 1e-9)
 report("the red sideband decreases monotonically with n in the site", bool(np.all(np.diff(lat) < 0)))
 report("the model keeps the %d converged bound levels of the site" % MO.LATTICE.bound, plots.PROBLEM.N == MO.LATTICE.bound)
 chapter.manifold(HERE, plots.PROBLEM, plots.page_content())
