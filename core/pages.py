@@ -684,11 +684,14 @@ def thermometry_content(path):
     scan = th["area_scan"]
     at_design = min(scan, key=lambda q: abs(q["area"] - b["pulse_area"]))
     scan_nR = [q["nbar_R"] for q in scan]
+    if any(r["shift"]["side"] != "lower" for r in th["reach"]) or [r["label"] for r in th["reach"]] != ["prediction", "0.05", "0.1"]:
+        raise ValueError("the page states the tolerance on a shift toward lower delta for the three clouds of the reach table")
+    tol = min(r["shift"]["kHz"] for r in th["reach"])               # the smallest shift of every line that biases a reading by BIAS_LIMIT
     values = dict(th_eta="%.2f" % th["eta_R"], th_wz="%.0f" % th["omega_z_kHz"], th_wz_cut="%.0f" % th["omega_z_cut_kHz"],
                   th_tau="%.0f" % th["tau_us"], th_leak=nval(th["carrier_leak"]),
                   th_period="%.2f to %.2f" % (th["radial_period_us"][0] * 1e-3, th["radial_period_us"][2] * 1e-3),
                   th_n0="%.2f" % before["nbar"], th_nR0="%.2f" % before["nbar_R"], th_bias0="%.0f" % abs(100 * before["bias"]),
-                  th_nR10=nval(nR), th_n10c=nval(a["nbar_chapter"]), th_bias10="%.0f" % abs(100 * (nR / a["nbar_chapter"] - 1)),
+                  th_nR10=sci(nR, 2), th_bias10="%.0f" % abs(100 * (nR / a["nbar_chapter"] - 1)),
                   th_n10r3=sci(a["nbar"], 2), th_n10c3=sci(a["nbar_chapter"], 2), th_bias_areas="%.0f" % abs(100 * (nR / a["nbar"] - 1)),
                   th_share1m1="%.0f" % (100 * a["share_1m1"]), th_area_weak="%.1f" % b["pulse_area_weak"],
                   th_axis01="%.2f" % at_design["axis_01"], th_levels="%d" % b["pulse_levels"], th_w01="%.0f" % b["first_spacing_kHz"],
@@ -703,9 +706,15 @@ def thermometry_content(path):
                   th_shift_common="%.0f" % abs(b["common_shift_kHz"]), th_shift_depth="%.1f" % (100 * abs(b["common_shift_kHz"]) / b["depth_kHz"]),
                   th_depth_MHz="%.0f" % (1e-3 * b["depth_kHz"]),
                   th_b_clock=nval(clock["background"]), th_b_clock_far=nval(th["detuning_curve"]["clock"][-1]), th_clock_ratio="%.0f" % (clock["background"] / b["red_transfer"]),
-                  th_clock_P="%.0f" % (1e-3 * max(clock["powers_uW"])), th_clock_common="%.0f" % abs(1e-3 * clock["common_shift_kHz"]),
-                  th_field="%.2f" % b["field_kHz_per_mG"], th_tol_kHz="%.0f" % pred["shift_tolerance_kHz"],
-                  th_tol_mG="%.0f" % (min(r["shift_tolerance_kHz"] for r in th["reach"]) / b["field_kHz_per_mG"]),
+                  th_clock_P1="%.0f" % (1e-3 * clock["powers_uW"][0]), th_clock_P2="%.0f" % (1e-3 * clock["powers_uW"][1]),
+                  th_clock_common="%.0f" % abs(1e-3 * clock["common_shift_kHz"]), th_clock_diff="%.1f" % abs(1e-3 * clock["light_shift_kHz"]),
+                  th_mean_profile="%.0f" % (100 * b["mean_profile"]),
+                  th_field="%.2f" % b["field_kHz_per_mG"], th_tol_three="%.0f, %.0f and %.0f" % tuple(r["shift"]["kHz"] for r in th["reach"]),
+                  th_tol_other="%.1f" % (np.ceil(1e3 * max(r["shift"]["bias_other"] for r in th["reach"])) / 10), th_tol_min="%.0f" % tol,
+                  th_tol_mG="%.0f" % (tol / b["field_kHz_per_mG"]),
+                  th_bg_counts_mid="%.2f" % mid["eps_0.0001"]["background_counts"],
+                  th_bg_zero_mid="%.0f" % (100 * mid["eps_0.0001"]["background_zero"]),
+                  th_nu02="%.0f" % th["nu02_kHz"], th_nu02_cut="%.0f" % th["nu02_cut_kHz"],
                   th_points="%d" % pred["eps_0"]["points"], th_spacing="%.0f" % b["sample_kHz"][2],
                   th_from="%.0f" % b["sample_kHz"][0], th_to="%.0f" % b["sample_kHz"][1],
                   th_atoms_pred=nval(atoms(pred)), th_atoms_mid=nval(atoms(mid)),
@@ -715,8 +724,6 @@ def thermometry_content(path):
                   th_n_side="%d" % ((pred["eps_0"]["points"] - b["background_points"]) // 2),
                   th_res_mid="%.1f" % (atoms(mid, "0.001") / atoms(mid)), th_res_pred="%.1f" % (atoms(pred, "0.001") / atoms(pred)),
                   th_res4_pred="%.0f" % (100 * (atoms(pred) / atoms(pred, "0") - 1)),
-                  th_clock_factor_mid="%.0f" % float("%.2g" % (mid["clock"]["atoms_per_point"] / atoms(mid, "0"))),
-                  th_clock_factor_pred="%.0f" % float("%.2g" % (pred["clock"]["atoms_per_point"] / atoms(pred, "0"))),
                   th_red_atoms_mid="%.1f" % (1e3 * mid["eps_0.0001"]["red_mean"]), th_precision="%.0f" % (100 * b["precision"]), th_lost="%.1f" % (100 * th["lost_10ms"]))
     rows = ["| Cooling time | ⟨n⟩ of chapter 10 | R = ⟨n⟩/(⟨n⟩ + 1) |", "|---|---|---|",
             "| 0 | %s | %s |" % (small(before["nbar"]), small(before["nbar"] / (1 + before["nbar"])))]
@@ -729,12 +736,10 @@ def thermometry_content(path):
             r["detuning_GHz"], nval(q["background"]), two(100 * q["background"] / b["red_transfer"]), two(q["powers_uW"][0]),
             two(q["powers_uW"][1]), two(abs(q["light_shift_kHz"])), nval(r["clock"]["background"])))
     names = {"prediction": "prediction after 10 ms", "0.05": "a cloud at ⟨n⟩ = 0.05", "0.1": "a cloud at ⟨n⟩ = 0.1"}
-    rea = ["| Cloud | ⟨n⟩ | ⟨n⟩_R read | No atoms left in F = 2 | Residual 10⁻⁴ | Residual 10⁻³ | Clock transition, no residual |",
-           "|---|---|---|---|---|---|---|"]
+    rea = ["| Cloud | ⟨n⟩ | ⟨n⟩_R read | No atoms left in F = 2 | Residual 10⁻⁴ | Residual 10⁻³ |", "|---|---|---|---|---|---|"]
     for r in th["reach"]:
-        rea.append("| %s | %s | %s | %s | %s | %s | %s |" % (
-            names[r["label"]], "%.3f" % r["nbar"], "%.3f" % r["eps_0"]["nbar_R"], nval(atoms(r, "0")), nval(atoms(r)), nval(atoms(r, "0.001")),
-            nval(r["clock"]["atoms_per_point"])))
+        rea.append("| %s | %s | %s | %s | %s | %s |" % (
+            names[r["label"]], "%.3f" % r["nbar"], "%.3f" % r["eps_0"]["nbar_R"], nval(atoms(r, "0")), nval(atoms(r)), nval(atoms(r, "0.001"))))
     par = th["parametric"]
     minus = lambda x: ("−%.0f" if x < 0 else "%.0f") % abs(x)
     values.update(th_par_2nuz="%.0f" % (2 * par["nu_z_kHz"]), th_par_nur="%.1f" % par["nu_r_kHz"],
