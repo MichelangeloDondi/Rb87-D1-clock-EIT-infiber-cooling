@@ -112,6 +112,7 @@ DESIGN = "linear"                      # the transition and polarizations of the
 RESIDUALS = (0.0, 1e-4, 1e-3)          # fractions of the atoms left in F = 2 after step 2, the requirement on the removal pulse
 REACH_NBAR = np.geomspace(0.01, 0.3, 11)   # the mean occupations of the curves of Fig. 17b
 BIAS_LIMIT = 0.05                      # the relative change of <n>_R that sets the tolerance on a shift of every line
+SHIFT_SCAN_KHZ = np.arange(5.0, 30.1, 5.0)   # the shifts of every line, of either sign, that shift_tolerance scans
 SAMPLE_KHZ = (80.0, 320.0, 30.0)       # the points of each sideband: from, to and step of |delta|, beyond the outer edge on the axis
 BACKGROUND_POINTS = 2                  # points of the background, far from every line
 TARGET_NBAR = (0.05, 0.1)              # mean occupations of the reach table besides the prediction after 10 ms
@@ -521,8 +522,8 @@ def before(start="default"):
 
 def after(target=None):
     """the weights of the radii and the populations of the bound levels at each, after 10 ms: each orbit of chapter 10 spread over its
-    radii in proportion to the time it spends there, with the thermal distribution of its mean occupation. With target, every mean
-    occupation is scaled so that the mean over the atoms is target"""
+    radii in proportion to the time it spends there, and at each radius the thermal distribution of the mean occupation of the orbits
+    there, weighted alike. With target, every mean occupation is scaled so that the mean over the atoms is target"""
     from core import orbits, parameters as par
     radii, levels, _, _ = sites()
     with open(TRAJECTORIES) as f:
@@ -602,13 +603,38 @@ def reach_points(red, blue, background):
                 red_peak=float(red.max()))
 
 
-def shift_tolerance(s, A):
-    """the smallest shift of every line (kHz), of either sign, that changes <n>_R read at the points by BIAS_LIMIT"""
-    ref = reach(s, A, 0.0)["nbar_R"]
-    for d in np.arange(0.1, 60.0, 0.1):
-        if max(abs(reach(s, A, 0.0, sign * d)["nbar_R"] / ref - 1) for sign in (-1, 1)) > BIAS_LIMIT:
-            return float(d)
-    return float("inf")
+def shifted_reading(cloud, A, shifts_kHz):
+    """<n>_R read at the points without background, with the propagated pulse of area A (finite_points), for the cloud (W, pops) with
+    every line shifted by each of shifts_kHz"""
+    pts = sample_points()
+    d = np.concatenate([-pts, pts])[None, :] - np.atleast_1d(np.asarray(shifts_kHz, dtype=float))[:, None]
+    f = finite_points(*cloud, A, d.ravel()).reshape(d.shape)
+    red, blue = f[:, :len(pts)].sum(axis=1), f[:, len(pts):].sum(axis=1)
+    return red / (blue - red)
+
+
+def shift_tolerance(cloud, A):
+    """the smallest shift of every line (kHz) that changes <n>_R read at the points with the propagated pulse by BIAS_LIMIT, toward lower
+    and toward higher two-photon detuning: scanned at SHIFT_SCAN_KHZ and refined between the steps around the first crossing; inf beyond
+    the scan. A shift toward lower detuning brings the red points nearer the carrier, which the pulse broadens"""
+    ref = shifted_reading(cloud, A, [0.0])[0]
+    scan = np.concatenate([-SHIFT_SCAN_KHZ, SHIFT_SCAN_KHZ])
+    bias = np.abs(shifted_reading(cloud, A, scan) / ref - 1).reshape(2, -1)
+    out = dict(reference=float(ref), scan_kHz=SHIFT_SCAN_KHZ.tolist(), bias_lower=bias[0].tolist(), bias_higher=bias[1].tolist())
+    for k, (side, sign) in enumerate((("lower", -1.0), ("higher", 1.0))):
+        over = np.nonzero(bias[k] > BIAS_LIMIT)[0]
+        if not len(over):
+            out[side] = float("inf")
+            continue
+        i = int(over[0])
+        lo = float(SHIFT_SCAN_KHZ[i - 1]) if i else 0.0
+        out[side] = float(brentq(lambda x: abs(shifted_reading(cloud, A, [sign * x])[0] / ref - 1) - BIAS_LIMIT, lo,
+                                 float(SHIFT_SCAN_KHZ[i]), xtol=0.05))
+    out["kHz"] = min(out["lower"], out["higher"])
+    out["side"] = "lower" if out["lower"] <= out["higher"] else "higher"
+    other = 1.0 if out["side"] == "lower" else -1.0
+    out["bias_other"] = float(abs(shifted_reading(cloud, A, [other * out["kHz"]])[0] / ref - 1)) if np.isfinite(out["kHz"]) else 0.0
+    return out
 
 
 def run():
@@ -618,8 +644,11 @@ def run():
         opt = json.load(f)
     radii, levels, p, eta = sites()
     first = np.array([E[1] - E[0] for E in levels])
+    second = np.array([E[2] - E[0] if len(E) > 2 else np.nan for E in levels])     # the transition n = 0 -> 2 of a modulated depth
+    ok = np.isfinite(second)
     out = {"tau_us": TAU_US, "eta_R": float(eta[0]), "omega_z_kHz": float(trap.axial_frequency_kHz()),
-           "omega_z_cut_kHz": float(np.interp(cloud.cut_radius_um(), radii, first)),
+           "omega_z_cut_kHz": float(np.interp(cloud.cut_radius_um(), radii, first)), "nu02_kHz": float(second[0]),
+           "nu02_cut_kHz": float(np.interp(cloud.cut_radius_um(), radii[ok], second[ok])),
            "carrier_leak": float(blackman(TAU_US, [np.interp(cloud.cut_radius_um(), radii, first)])[0])}
     paths, _ = orbits.thermal_orbits(par.STARTS["default"][0])
     w = np.array([q["weight"] for q in paths])
@@ -648,6 +677,7 @@ def run():
     design = raman_design(RAMAN_DETUNING_GHZ, DESIGN, A)
     from core import constants as K
     out["budget"] = dict(blue_transfer=BLUE_TRANSFER, pulse_area=float(A), pulse_area_weak=float(A_weak), red_transfer=float(P_r), design=DESIGN,
+                         mean_profile=float(np.sum(cloud_after[0] * p)),   # the scattering of the mean atom relative to one on the axis
                          first_spacing_kHz=float(first[0]), pulse_levels=PULSE_LEVELS,
                          raman_peak_kHz=float(A / (0.42 * TAU_US * 1e-6) / (2 * np.pi) * 1e-3), precision=PRECISION,
                          residuals=list(RESIDUALS), sample_kHz=list(SAMPLE_KHZ), background_points=BACKGROUND_POINTS, bias_limit=BIAS_LIMIT,
@@ -657,27 +687,28 @@ def run():
     grid = np.geomspace(10.0, 3000.0, 31)
     out["detuning_curve"] = dict(detuning_GHz=grid.tolist(), **{name: [raman_design(D, name, A)["background"] for D in grid]
                                                                 for name in TRANSITIONS})
-    clock = raman_design(RAMAN_DETUNING_GHZ, "clock", A)["background"]
 
     deltas = np.concatenate([-pts, pts])
     atoms = lambda q: (q["sigma_unit"] / (PRECISION * q["nbar_R"])) ** 2
 
-    def row(label, cloud):
+    def row(label, cloud, tolerance=False):
         """the reading of one cloud: in the weak limit from its spectrum, and with the pulse propagated (finite_points), which the page
-        quotes"""
+        quotes. With tolerance, the shift of every line that biases the reading by BIAS_LIMIT (shift_tolerance)"""
         s = spectrum(*cloud)
         f = finite_points(*cloud, A, deltas)
         red, blue = f[:len(pts)], f[len(pts):]
-        r = dict(label=label, nbar=s["nbar"], shift_tolerance_kHz=shift_tolerance(s, A), red_points=red.tolist(),
-                 blue_points=blue.tolist())
+        r = dict(label=label, nbar=s["nbar"], red_points=red.tolist(), blue_points=blue.tolist())
+        if tolerance:
+            r["shift"] = shift_tolerance(cloud, A)
         for eps in RESIDUALS:
-            q = reach_points(red, blue, design["background"] + eps)
-            weak = reach(s, A, design["background"] + eps)
-            r["eps_%g" % eps] = dict(q, atoms_per_point=atoms(q), atoms_per_point_weak=atoms(weak), nbar_R_weak=weak["nbar_R"])
-        q = reach_points(red, blue, clock)
-        r["clock"] = dict(q, atoms_per_point=atoms(q))
+            f0 = design["background"] + eps
+            q = reach_points(red, blue, f0)
+            weak = reach(s, A, f0)
+            n = atoms(q)                                                # the background points count BACKGROUND_POINTS n f0 atoms
+            r["eps_%g" % eps] = dict(q, atoms_per_point=n, atoms_per_point_weak=atoms(weak), nbar_R_weak=weak["nbar_R"],
+                                     background_counts=BACKGROUND_POINTS * n * f0, background_zero=float((1 - f0) ** (BACKGROUND_POINTS * n)))
         return r
-    out["reach"] = [row("prediction", cloud_after)] + [row("%g" % x, after(x)) for x in TARGET_NBAR]
+    out["reach"] = [row("prediction", cloud_after, True)] + [row("%g" % x, after(x), True) for x in TARGET_NBAR]
     out["reach_curve"] = [row("%g" % x, after(x)) for x in REACH_NBAR]
     scan = []
     for area in sorted(AREA_SCAN + (float(A),)):                    # the scattering grows with the area at a fixed detuning
