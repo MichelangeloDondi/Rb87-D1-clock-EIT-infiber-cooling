@@ -275,8 +275,9 @@ half["tilted"] = dict(levels=20)
 report("tilt_coherent admits a field study only with the record of the coherent model for both protocols",
        not pages.tilt_coherent(plain) and pages.tilt_coherent(marked) and not pages.tilt_coherent(half))
 n7 = json.load(open(os.path.join(ROOT, FOLDERS[7], "results", "optimum.json")))["n_10ms"]
-report("the README clause on the field noise is along the fiber without the record and along each axis with it",
-       "along the fiber" in pages.noise_clause(plain, n7) and "along each axis" in pages.noise_clause(marked, n7), pages.noise_clause(plain, n7))
+report("the README clause on the field noise is along the fiber without the record and in each of the three directions with it",
+       "along the fiber" in pages.noise_clause(plain, n7) and "in each of the three directions" in pages.noise_clause(marked, n7),
+       pages.noise_clause(marked, n7))
 held_plain, held_marked = pages.held_difference(plain), pages.held_difference(marked)
 report("the comparison of the two protocols leaves out the transverse scan without the record and compares it with it",
        "transverse" not in held_plain and "transverse" in held_marked)
