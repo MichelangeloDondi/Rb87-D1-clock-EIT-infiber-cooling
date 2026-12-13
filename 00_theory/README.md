@@ -448,7 +448,7 @@ The closed forms rest on seven approximations, and a later chapter removes or te
 
 
 
-[Chapter 1](../01_three_level/README.md) solves the master equation of Eq. (0.18) with the exact recoil operator and a truncated but converged motional space. It determines where the closed forms hold. It optimizes the settings for the occupation after a finite cooling time, not for the stationary limit. The next pages carry the theory to the real atom.
+[Chapter 1](../01_three_level/README.md) solves the master equation of Eq. (0.18) with the exact recoil operator and a motional space truncated at convergence. It determines where the closed forms hold. It optimizes the settings for the occupation after a finite cooling time, not for the stationary limit. The next pages carry the theory to the real atom.
 
 ### References
 
@@ -633,7 +633,7 @@ The sign is relative to the helicities of the beams, as [Appendix D](APPENDIX.md
 
 ### 0.23 The optimum at high field
 
-The searches of chapters 6 and 7 that start at the clock field (3.23 G) end at <!--v:hf_B-->+30.0 G<!--/v-->. This field is five hundred times larger than that of the optimum near zero field, with ⟨n⟩ after 10 ms only <!--v:high_factor-->1.58<!--/v--> times higher. Fig. 0.10a shows that these are two separate minima of the same landscape. With the settings of either optimum held and only the field changed, ⟨n⟩ after 10 ms has a minimum near 60 mG and another near 30 G. Between them it is about <!--v:sw_mid_factor-->30<!--/v--> times higher at 1 G. The two minima are two ways of dealing with the atoms that leave the clock pair (Fig. 0.10b).
+The searches of chapters 6 and 7 that start at the clock field (3.23 G) end at <!--v:hf_B-->+30.0 G<!--/v-->. This field is five hundred times larger than that of the optimum near zero field, with ⟨n⟩ after 10 ms <!--v:high_factor-->1.58<!--/v--> times higher. Fig. 0.10a shows that these are two separate minima of the same landscape. With the settings of either optimum held and only the field changed, ⟨n⟩ after 10 ms has a minimum near 60 mG and another near 30 G. Between them it is about <!--v:sw_mid_factor-->30<!--/v--> times higher at 1 G. The two minima are two ways of dealing with the atoms that leave the clock pair (Fig. 0.10b).
 
 **The atoms that leave the clock pair.** Every photon scattered from the clock pair on the red sideband or on the carrier leaves the atom in |2′,0⟩. The state |2′,0⟩ decays outside the clock pair two times in three. Sect. 0.18 gives the branching ratios. Each quantum removed costs at least one such photon. The atoms therefore leave the clock pair repeatedly while they are cooled from ⟨n⟩ = <!--v:nbar7-->1.68<!--/v--> at 200/30 µK in chapter 7. Outside the clock pair an atom is not cooled, and the photons that bring it back heat it. A good configuration cools these atoms where they land or brings them back fast. The strong control empties |2,−1⟩ at <!--v:ex21_1G-->1.9 × 10⁵<!--/v--> s⁻¹ at 1 G, within microseconds at any field. The atoms in |1,0⟩ and |1,+1⟩ are five twelfths of the decays. They are emptied only by the weak probe, at rates that the field sets (Fig. 0.10d).
 
@@ -678,7 +678,7 @@ At the optimum at high field of chapter 7 Δ/2π = <!--v:hf_Delta-->42.7<!--/v--
 
 **Why the minimum lies near μ_B B = ħΔ.** The two exits are fastest at different fields. The probe reaches the transition out of |1,+1⟩ at μ_B B = 3ħΔ/4 by Eq. (0.39) and that out of |1,0⟩ only at μ_B B = 3ħΔ/2. Beyond μ_B B ≈ ħΔ the exit from |1,+1⟩ therefore slows again while that from |1,0⟩ still speeds up (Fig. 0.10d). In the full model the two sublevels together hold the fewest atoms after 10 ms at <!--v:leak_min_B-->31<!--/v--> G, <!--v:leak_min-->0.53<!--/v--> percent. ⟨n⟩ after 10 ms is lowest at <!--v:n_min_B-->30<!--/v--> G (Fig. 0.10a, b). At <!--v:B_last-->50<!--/v--> G the sublevel |1,+1⟩ holds <!--v:p11_50-->2.1<!--/v--> percent of the atoms and ⟨n⟩ is <!--v:n_50-->3.0 × 10⁻²<!--/v-->, <!--v:f_50-->3.7<!--/v--> times its minimum. Eq. (0.40) is the field at which the probe lies Δ/3 from both transitions. It is the field that balances the two exits.
 
-**Robustness and cost.** At high field no narrow resonance has to be placed by the field. The field sets detunings of tens of megahertz from the leak transitions. ⟨n⟩ after 10 ms therefore rises by 10 percent only when the field moves by <!--v:hf_axial10-->0.6<!--/v--> G (<!--v:hf_rel10-->2<!--/v--> percent of the field). Near zero field about <!--v:field_scale-->19<!--/v--> mG move the narrow resonance of the second system off the red sideband (Sect. 0.24). The price is that the leaked atoms are only brought back and no longer cooled where they land.
+**Robustness and cost.** At high field no narrow resonance has to be placed by the field. The field sets detunings of tens of megahertz from the leak transitions. ⟨n⟩ after 10 ms therefore rises by 10 percent when the field moves by <!--v:hf_axial10-->0.6<!--/v--> G (<!--v:hf_rel10-->2<!--/v--> percent of the field). Near zero field about <!--v:field_scale-->19<!--/v--> mG move the narrow resonance of the second system off the red sideband (Sect. 0.24). The leaked atoms are then brought back without being cooled where they land.
 
 The sign of the field matters here as well. With B < 0 Eq. (0.39) moves the tones away from the leak transitions, to Δ + 2Δ/3 and beyond. At <!--v:hf_rev_B-->−30.0 G<!--/v--> ⟨n⟩ after 10 ms is <!--v:hf_rev_n-->0.90<!--/v-->, with the settings referred to the shifted transitions.
 
@@ -785,7 +785,7 @@ where δ is the two-photon detuning of the system. The Rabi frequencies on its p
 
 which vanishes only for κ_c = κ_p, Eq. (0.41). Equations (0.42) to (0.44) give each feature of the profile, here for Γ ≪ Δ and with κ_cκ_p = −1:
 
-* **The minimum.** δ₀ is complex. A has its zero below the real axis, so |A| has a minimum at Re δ₀ but does not vanish there. For the clock system Re δ₀ is Ω_c²/(2Δ + ω′_hfs).
+* **The minimum.** δ₀ is complex. A has its zero below the real axis, so |A| has a nonzero minimum at Re δ₀. For the clock system Re δ₀ is Ω_c²/(2Δ + ω′_hfs).
 * **The narrow peak** lies at Re χ_c = (Ω_c²/4)[1/Δ + κ_c²/(Δ + ω′_hfs)]: the path through F′ = 1 adds its own light shift to that of Eq. (0.10). For the clock system it lies (Ω_c²/4Δ)ω′_hfs²/[(Δ + ω′_hfs)(2Δ + ω′_hfs)] above the minimum, less than the δ₊ of one path.
 * **The width** is γ₊ = Γ(Ω_c²/4)[1/Δ² + κ_c²/(Δ + ω′_hfs)²]: the path through F′ = 1 adds its scattering.
 * **The zeros of the two paths.** The amplitude of each path vanishes where the ground superposition is dark on that path. For the clock system this is at Ω_c²/2(Δ + ω′_hfs) for the path through F′ = 2 and at Ω_c²/2Δ for the path through F′ = 1. They lie on the two sides of the narrow peak.
@@ -841,7 +841,7 @@ The second table gives the distance of the narrow peak above the minimum (item 3
 | distance of the narrow peak above the minimum | <!--v:sep6-->297<!--/v--> kHz | <!--v:sep7-->264<!--/v--> kHz |
 | height of the narrow peak | | <!--v:height7-->0.895<!--/v--> S₀ |
 | width of the narrow peak | | <!--v:width7-->39.2<!--/v--> kHz |
-5. **Why the peaks must sit on the red sideband.** The motion samples each spectrum at ν = +ω_z to cool and at −ω_z to heat, by Eq. (0.23). The carrier adds the recoil heating of Sect. 0.10 wherever the spectrum does not vanish there. A narrow peak on the red sideband makes A₋ as large as the probe allows. It also leaves the blue sideband in the wing of the Fano profile. A peak off the red sideband by more than its half-width loses the cooling rate as a Lorentzian by Eq. (0.16), while the heating barely changes.
+5. **Why the peaks must sit on the red sideband.** The motion samples each spectrum at ν = +ω_z to cool and at −ω_z to heat, by Eq. (0.23). The carrier adds the recoil heating of Sect. 0.10 wherever the spectrum does not vanish there. A narrow peak on the red sideband makes A₋ as large as the probe allows. It also leaves the blue sideband in the wing of the Fano profile. A peak off the red sideband by more than its half-width reduces the cooling rate as a Lorentzian by Eq. (0.16). The heating barely changes.
 6. **The weighted rates.** Panels (e, f) of Figs. 6.6 and 7.6 weight the two spectra by the populations of the two systems. The clock system dominates the cooling. The second system dominates the scattering on the carrier, being off its own dark resonance there.
 
 **Discussion.** Each feature of the figures of chapters 6 and 7 has a closed form in this chapter. The closed forms give the minimum with its depth. They give the narrow peak with its position, height and width. They give the zeros of the single paths. The full model of the chapters adds the light shifts and the scattering by the other tones. These move each feature by a few kilohertz. The model also computes the cooling that results.

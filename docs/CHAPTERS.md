@@ -37,7 +37,7 @@ Each description has its own optimum. The three cool the same atoms. These are t
 
 | Description | How the cloud cools |
 |---|---|
-| Frozen at thermal radial positions ([chapter 8](../08_cloud/README.md)) | The atoms cool as atoms at rest would, although each crosses the core tens of times in 10 ms |
+| Frozen at thermal radial positions ([chapter 8](../08_cloud/README.md)) | The atoms cool as atoms at rest would. Each of them crosses the core tens of times in 10 ms |
 | With the radial motion ([chapter 9](../09_radial_motion/README.md)) | Each atom moves on its orbit under the radial force of its axial levels and cools at every instant as an atom at rest at its present position would |
 | As quantum trajectories with the transverse recoil of the photons ([chapter 10](../10_trajectories/README.md)) | The cloud is followed trajectory by trajectory |
 

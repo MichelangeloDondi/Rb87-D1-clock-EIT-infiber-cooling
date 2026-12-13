@@ -134,10 +134,32 @@ Three methods read the axial motion without Raman beams. The table lists what ea
 | Method | What it reads |
 |---|---|
 | A microwave transition between the clock states | The carrier, since its Lamb–Dicke parameter is <!--v:th_eta_mw-->2 × 10⁻⁶<!--/v--> |
-| Modulation of the lattice power near 2ω_z | ω_z and its spread across the core, through the loss of atoms |
+| [Modulation of the lattice power](#noise-and-modulation-of-the-lattice) near 2ω_z | ω_z and its spread across the core, through the loss of atoms |
 | Lowering the lattice until the upper axial levels spill | The population of the lowest levels, mixed with the radial energy that also sets the spilling |
 
 None of them gives ⟨n⟩ of a cloud near the ground state. The modulation of the lattice gives a first value of ω_z before the Raman beams are installed. Its loss spectrum spans twice the range of the sidebands, from 2 × <!--v:th_wz_cut-->93<!--/v--> to 2 × <!--v:th_wz-->301<!--/v--> kHz. The Raman spectrum then refines the value and adds ⟨n⟩.
+
+## Noise and modulation of the lattice
+
+The depth of the lattice sets every trap frequency. Its fluctuations reach the motion in two ways [4]. Let S(f) be the one-sided spectral density of the fractional fluctuation of the depth. It equals that of the power when both beams carry the same noise. A fluctuation of the depth changes the spring constant of a motion of frequency ν and drives n → n ± 2. A displacement of the sites with the density S_x(f) drives n → n ± 1. Both densities are per hertz, and the mean occupation grows as
+
+```math
+\frac{d\langle n\rangle}{dt} = \pi^{2}\nu^{2} S(2\nu)\left(\langle n\rangle + \frac{1}{2}\right) + \frac{m (2\pi\nu)^{3}}{4\hbar} S_x(\nu), \qquad S_x = \frac{S_\varphi}{4k_{\rm L}^{2}}. \qquad (3)
+```
+
+The sites move by φ/2k_L when the relative phase φ of the two lattice beams changes, with k_L = 2π/(1064 nm) and S_φ the density of φ. The cooling relaxes ⟨n⟩ toward its stationary value n_ss. On the axis n_ss = <!--v:th_par_nss-->4.5 × 10⁻³<!--/v-->, and the decay of ⟨n⟩ − n_ss slows from <!--v:th_par_Wearly-->1400<!--/v--> s⁻¹ between 1 and 2 ms to W = <!--v:th_par_W-->260<!--/v--> s⁻¹ over the last 5 ms of [chapter 7](../07_f1_interference/README.md). Each term of Eq. (3) divided by W is the rise of the stationary ⟨n⟩. The slower rate gives the larger rise and therefore the stricter levels. The chapters leave the noise of the lattice out ([Conventions](../START_HERE.md#conventions)). The table gives the levels below which that holds and the uses of a deliberate modulation.
+
+| Modulation or noise of the lattice | What it gives |
+|---|---|
+| A weak modulation of the depth swept across 2ω_z/2π | The axial frequency on the axis, 2 × <!--v:th_wz-->301<!--/v--> kHz, and its fall across the core down to 2 × <!--v:th_wz_cut-->93<!--/v--> kHz at the cut. At resonance the atoms heat or leave the lattice. |
+| A modulation of the depth near 2ω_r/2π | The radial frequency, 2 × <!--v:th_par_nur-->3.3<!--/v--> kHz on the axis. It is lower for the atoms that reach the anharmonic edge of the core. |
+| A calibrated white noise of the depth from 2 × <!--v:th_wz_cut-->93<!--/v--> to 2 × <!--v:th_wz-->301<!--/v--> kHz | The cooling rate near the stationary state at every site, from the rise of ⟨n⟩ that the Raman spectrum reads. On the axis <!--v:th_par_Sprobe-->−116<!--/v--> dB/Hz doubles ⟨n⟩ at the rate W. |
+| Noise of the depth at <!--v:th_par_2nuz-->602<!--/v--> kHz | At most <!--v:th_par_Sz-->−126<!--/v--> dB/Hz, which raises the stationary ⟨n⟩ on the axis by <!--v:th_par_rise-->10<!--/v--> percent. |
+| Noise of the relative phase of the two beams at <!--v:th_wz-->301<!--/v--> kHz | At most <!--v:th_par_Lphi-->−145<!--/v--> dBc/Hz of single-sideband phase noise for the same rise. The drives of the two acousto-optic modulators add their phase noise. The frequency noise of the laser adds across the difference ΔL of the two optical paths. It must stay below <!--v:th_par_nu1m-->4<!--/v--> Hz/√Hz × (1 m/ΔL). |
+| Noise of the depth at <!--v:th_par_2nur-->6.7<!--/v--> kHz | At most <!--v:th_par_Sr-->−71<!--/v--> dB/Hz, which raises the radial energy by <!--v:th_par_rise-->10<!--/v--> percent in 10 ms. The light does not cool the radial motion. |
+| The beat of two tones on the acousto-optic modulator | No axial drive, since the light shifts it modulates are uniform along the fiber. Their radial gradient drives the radial motion when the beat or its double lies near 2ω_r/2π. |
+
+The fall of ω_z across the core measures the profile p(r) of the guided light. The same profile sets how far the narrow resonance moves from the red sideband across the cloud ([chapter 8](../08_cloud/README.md#the-dressed-states-across-the-core)). The two tones of [planned chapter 11](../planned/11_two_aom_tones.md) cool at these offsets. The loss spectrum therefore tests the spread that they address before the Raman beams are installed. The calibrated noise then measures the cooling rate near the stationary state, which the model predicts at every site. The noise levels are specifications for the lattice laser, the stabilization of its power and the drives of its modulators.
 
 ## Reproduction
 
@@ -148,3 +170,4 @@ None of them gives ⟨n⟩ of a cloud near the ground state. The modulation of t
 1. C. Monroe, D. M. Meekhof, B. E. King, S. R. Jefferts, W. M. Itano, D. J. Wineland, and P. Gould, Phys. Rev. Lett. **75**, 4011 (1995).
 2. A. M. Kaufman, B. J. Lester, and C. A. Regal, Phys. Rev. X **2**, 041014 (2012).
 3. D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), [steck.us/alkalidata](https://steck.us/alkalidata).
+4. T. A. Savard, K. M. O'Hara, and J. E. Thomas, Phys. Rev. A **56**, R1095 (1997).

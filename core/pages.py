@@ -561,7 +561,7 @@ PARTS = (
      ("08_cloud", "09_radial_motion", "10_trajectories")),
     ("Part IV. Two tones on the AOM, and the model completed",
      "From chapter 10, the reference design. First come two or three radio-frequency tones on the acousto-optic modulator, which may "
-     "recover part of what the cloud loses against one atom on the axis. Then comes the physics that every later number depends on.",
+     "bring the cloud closer to one atom on the axis. Then comes the physics that every later number depends on.",
      (("Two tones on the AOM", "two_aom_tones"),
       ("Anti-trapped excited state", "anti_trapped_excited_state"),
       ("Interference of the decay channels", "decay_interference"),
@@ -726,6 +726,13 @@ def thermometry_content(path):
         rea.append("| %s | %s | %s | %s | %s | %s | %s |" % (
             names[r["label"]], "%.3f" % r["nbar"], "%.3f" % r["eps_0"]["nbar_R"], nval(atoms(r, "0")), nval(atoms(r)), nval(atoms(r, "0.001")),
             nval(r["clock"]["atoms_per_point"])))
+    par = th["parametric"]
+    minus = lambda x: ("−%.0f" if x < 0 else "%.0f") % abs(x)
+    values.update(th_par_2nuz="%.0f" % (2 * par["nu_z_kHz"]), th_par_nur="%.1f" % par["nu_r_kHz"],
+                  th_par_2nur="%.1f" % (2 * par["nu_r_kHz"]), th_par_W=two(par["W_per_s"]), th_par_Wearly=two(par["W_early_per_s"]), th_par_nss=nval(par["n_ss"]),
+                  th_par_Sz=minus(par["S_z_dB"]), th_par_Sr=minus(par["S_r_dB"]), th_par_rise="%.0f" % (100 * par["rise"]),
+                  th_par_Sprobe=minus(par["S_probe_dB"]),
+                  th_par_nu1m="%.0f" % par["S_nu_1m_Hz_per_rtHz"], th_par_Lphi=minus(par["S_phi_dB"] - 10 * np.log10(2)))
     return values, {"thermometry": "\n".join(rows), "thermometry_detuning": "\n".join(det), "thermometry_reach": "\n".join(rea)}
 
 
@@ -1378,7 +1385,7 @@ def far_block(problem, results, chapter, number):
         outside = ". That model would also leave %s of the atoms outside the clock pair after 10 ms instead of %s" % (
             _pct_of(near["outside_10ms"]), _pct_of(full["outside_10ms"]))
     return ("Each tone also drives the sublevels of the other ground hyperfine level, 6 to 9 GHz from resonance: %d of the %d couplings of "
-            "the tones (Fig. %d.%d). These couplings are weak, but the dark state lies mostly in |1,−1⟩. There they act in two ways. They "
+            "the tones (Fig. %d.%d). These couplings are weak. The dark state lies mostly in |1,−1⟩, and there they act in two ways. They "
             "shift it: through them %s %s |1,−1⟩ by %s kHz%s. The probe must be placed with this shift. And they excite it: with "
             "them, the eliminated couplings excite |1,−1⟩ at %s s⁻¹ instead of %s s⁻¹. Every photon scattered heats the axial motion "
             "and may leave the atom outside the clock pair. With the laboratory tones of the optimum held, a model that neglected them "
@@ -1721,8 +1728,8 @@ def field_block(field, f, clock_field_G, chapter, number, image, split=False, ta
             "%s mG. %s"
             % (abs(slope), width, abs(width / slope), 1e3 * steps["finest"][1], 1e3 * steps["finest"][0], 1e3 * steps["fine"][1],
                1e3 * steps["fine"][0], wide, signed(B0, 3), within(1.1), within(2),
-               ("\n\nA transverse field B_t tilts the quantization axis by arctan(B_t/|B|). Each beam is σ along the fiber but acquires a π "
-                "component and a component of the opposite σ along the field. These components open transitions out of the dark state. "
+               ("\n\nA transverse field B_t tilts the quantization axis by arctan(B_t/|B|). Each beam is σ with respect to the fiber. With "
+                "respect to the field it also has a π component and a component of the opposite σ. These components open transitions out of the dark state. "
                 "In panel (c) %s." % tilted)
                if tilt else "", noise_panel, sigmas,
                ("The table gives ⟨n⟩ after 10 ms averaged over the noise, with its ratio to the value at the exact field%s."

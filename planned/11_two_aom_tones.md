@@ -41,4 +41,4 @@ The steps:
 
 If the tones lower ⟨n⟩, the later chapters of Part IV keep them in the reference design.
 
-**What it will tell the experiment.** Whether a second or a third radio-frequency tone recovers part of what the cloud loses against one atom on the axis. A tone costs a synthesizer channel and a combiner before a linear amplifier. It also tells which separations to use and which to avoid. A heterodyne beat of the backward beam with the laser on a spectrum analyzer resolves the components. It calibrates ξ, at kilohertz separations as well. The ratio of the red to the blue sideband measures ⟨n⟩ against Δf.
+**What it will tell the experiment.** Whether a second or a third radio-frequency tone brings the cloud closer to one atom on the axis. A tone costs a synthesizer channel and a combiner before a linear amplifier. It also tells which separations to use and which to avoid. A heterodyne beat of the backward beam with the laser on a spectrum analyzer resolves the components. It calibrates ξ, at kilohertz separations as well. The ratio of the red to the blue sideband measures ⟨n⟩ against Δf.
