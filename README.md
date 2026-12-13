@@ -179,7 +179,8 @@ This repository was developed with the assistance of Claude Code for coding, doc
 
 ## Related work
 
-My other public projects are [twinfit](https://github.com/MichelangeloDondi/twinfit) and [Rb-5S-6S-analysis](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis). The second is an experiment at 993 nm that I proposed and built, then ran and analyzed at OIST in 2025.
+* **[Rb-5S-6S-analysis](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis).** Two-photon spectroscopy of rubidium 5S → 6S at 993 nm in a hot vapor cell. I proposed, built and ran the experiment at OIST in 2025, and analyzed the measured line profiles.
+* **[twinfit](https://github.com/MichelangeloDondi/twinfit).** A Python package that locates the term a fitted model lacks, from the structure of its residuals read against a simulated twin of the measurement.
 
 ## Acknowledgments
 
