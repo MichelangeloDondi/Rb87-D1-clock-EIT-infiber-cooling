@@ -6,6 +6,8 @@ Here I design ground-state cooling of the axial motion of atoms in an optical la
 
 **Status.** Every cooling number here is computed, and no atoms have yet been cooled in the fiber. The atoms are loaded into the lattice above the fiber tip and trapped there (Fig. 3), and their transport into the core is under test.
 
+**Result.** Followed as quantum trajectories, a thermal cloud at 200/30 µK in the core reaches ⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> after 10 ms of EIT cooling ([chapter 10](10_trajectories/README.md)). To my knowledge the lowest axial occupation reported inside a hollow-core fiber is 0.25, after Raman sideband cooling of ⁸⁵Rb ([benchmark](docs/APPLICATIONS.md#the-prediction-beside-the-measured-benchmark)).
+
 ![EIT cooling of an atom in a fiber lattice](images/concept.png)
 
 *__Fig. 1. EIT cooling of an atom in the fiber lattice.__ (a) The control (+z and σ⁻) and the probe (−z and σ⁺) in the field B. (b) The excitation spectrum at the optimum of chapter <!--v:concept_chapter-->7<!--/v-->, with a dark carrier and a narrow peak on the red sideband. (c) ⟨n⟩ there from 200/30 µK (radial/axial) and its stationary value (dashed).*
@@ -48,20 +50,20 @@ In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission at 
 
 *__Fig. 9. The guided light at 10 W along six cuts.__ As Fig. 7.*
 
-**The guided mode is the strongest assumption.** The model takes the fundamental mode of the core (1/e² radius 19 µm), while the measured light is flatter (Fig. 6). The axial trap frequency will test it ([measurements](docs/MEASUREMENT.md) and [sideband thermometry](docs/THERMOMETRY.md)). In our group we also study radial cooling with the LP11 and LP21 modes of the fiber.
+**The guided mode is the strongest assumption.** The model takes the fundamental mode of the core (1/e² radius 19 µm), while the measured light is flat-topped and structured (Fig. 6). The axial trap frequency will test it ([measurements](docs/MEASUREMENT.md) and [sideband thermometry](docs/THERMOMETRY.md)). Through the fall of ω_z across the core, the sideband spectra of the atoms constrain the guided mode in situ. In our group we also study radial cooling with the LP11 and LP21 modes of the fiber.
 
 ## What the study finds
 
-One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/v--> to <!--v:concept_n10-->5.2 × 10⁻³<!--/v--> in 10 ms, with <!--v:concept_clock-->83<!--/v--> percent of the atoms in the clock pair ([chapter <!--v:concept_chapter-->7<!--/v-->](07_f1_interference/README.md)). Followed as quantum trajectories, a thermal cloud at 200/30 µK reaches <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> (<!--v:cloud_factor-->3.5<!--/v--> times more) ([chapter 10](10_trajectories/README.md)). Its errors are <!--v:c10_sem-->2<!--/v--> percent (statistical) and about <!--v:c10_num-->3<!--/v--> percent (numerical). It counts the <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution bound in the core, of which <!--v:c10_trapped-->97.9<!--/v--> percent stay trapped and <!--v:c10_clock-->86<!--/v--> percent end in the clock pair ([which atoms](docs/LIMITATIONS.md#the-cloud-of-chapters-8-to-10)).
+One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/v--> to <!--v:concept_n10-->5.2 × 10⁻³<!--/v--> in 10 ms, with <!--v:concept_clock-->83<!--/v--> percent of the atoms in the clock pair ([chapter <!--v:concept_chapter-->7<!--/v-->](07_f1_interference/README.md)). Followed as quantum trajectories, a thermal cloud at 200/30 µK reaches <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> (<!--v:cloud_factor-->3.5<!--/v--> times the value for one atom on the axis) ([chapter 10](10_trajectories/README.md)). Its errors are <!--v:c10_sem-->2<!--/v--> percent (statistical) and about <!--v:c10_num-->3<!--/v--> percent (numerical). It counts the <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution bound on orbits within the inner core. Of these, <!--v:c10_trapped-->97.9<!--/v--> percent stay trapped for 10 ms and <!--v:c10_clock-->86<!--/v--> percent end in the clock pair ([which atoms](docs/LIMITATIONS.md#the-cloud-of-chapters-8-to-10)).
 
 ## The refinements, chapter by chapter
 
-<!--v:done_count-->Eleven<!--/v--> chapters (0 to 10) are done and <!--v:planned_count-->twenty-two<!--/v--> are planned. The tables give ⟨n⟩ after 10 ms from 200/30 µK and 1 − P₀ (the population outside the axial ground level) at each optimum ([details](docs/CHAPTERS.md)).
+<!--v:done_count-->Eleven<!--/v--> chapters (0 to 10) are done. Part IV is next, and Parts V and VI list variants of the apparatus and of the scheme (<!--v:planned_count-->twenty-two<!--/v--> planned chapters in all). The tables give ⟨n⟩ after 10 ms from 200/30 µK and 1 − P₀ (the population outside the axial ground level) at each optimum ([details](docs/CHAPTERS.md)).
 
 <!-- begin chapters -->
 ### Part I. EIT cooling of one atom on the fiber axis
 
-*From the closed forms of a three-level atom to the sixteen D1 sublevels driven by the tones of one laser, in the field and the lattice light.*
+*From the closed forms of a three-level atom to the sixteen D1 sublevels driven by the tones of one laser, in the field and the lattice light. Chapters 3 to 5 treat the second Λ system incoherently. At the zero field of chapters 3 and 4 it is resonant with the first, and chapter 6 treats it coherently.*
 
 | | chapter | ⟨n⟩ after 10 ms | 1 − P₀ | initial temperatures |
 |--:|:--|--:|--:|:--|
@@ -74,7 +76,7 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 
 ### Part II. Dark states and the magnetic field
 
-*From chapter 5, the magnetic field becomes a setting. The second Λ system and the paths through F′ = 1 are kept coherent.*
+*From chapter 6, the magnetic field along the fiber becomes a setting of the search. The second Λ system and the paths through F′ = 1 are kept coherent.*
 
 | | chapter | ⟨n⟩ after 10 ms | 1 − P₀ | initial temperatures |
 |--:|:--|--:|--:|:--|
@@ -93,7 +95,7 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 
 ### Part IV. Two tones on the AOM, and the effects still omitted
 
-*From chapter 10, the reference design. First come two or three radio-frequency tones on the acousto-optic modulator, which may bring the cloud closer to one atom on the axis. Then comes the physics that every later number depends on.*
+*From chapter 10, the reference design. First come two or three radio-frequency tones on the acousto-optic modulator, which may bring the cloud closer to one atom on the axis. Then come the effects that the model still omits, from the anti-trapped excited state to the scattering of the lattice light. A last step assembles the model of Part IV from those that change ⟨n⟩.*
 
 | | chapter |
 |--:|:--|
@@ -106,7 +108,7 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 
 ### Part V. Engineering the light and the trap
 
-*In the cloud ⟨n⟩ after 10 ms is 3.5 times that of one atom on the axis, because the light varies across the core. Each variant changes one element of the apparatus against a stated base in Part IV: first the profile and the polarization of the cooling light, then the trap.*
+*In the cloud ⟨n⟩ after 10 ms is 3.5 times that of one atom on the axis. Most of this is expected to come from the light that varies across the core, and this part tests it. Each variant changes one element of the apparatus, first the light and then the trap. The measured mode and the flat profiles form a chain, and the other variants branch from Part IV.*
 
 | | chapter |
 |--:|:--|
@@ -170,7 +172,7 @@ This repository was developed with the assistance of Claude Code for coding, doc
 
 ## Related work
 
-My other public projects are [twinfit](https://github.com/MichelangeloDondi/twinfit) and [Rb-5S-6S-analysis](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis), an experiment at 993 nm that I proposed and built and then ran and analyzed at OIST in 2025.
+My other public projects are [twinfit](https://github.com/MichelangeloDondi/twinfit) and [Rb-5S-6S-analysis](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis). The second is an experiment at 993 nm that I proposed and built, then ran and analyzed at OIST in 2025.
 
 ## Acknowledgments
 

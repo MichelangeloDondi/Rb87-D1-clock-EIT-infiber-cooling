@@ -12,12 +12,12 @@ Frequencies are quoted as ν = ω/2π, with the symbols of the table. A detuning
 |---|---|
 | Rabi frequency | Ω/2π |
 | Detuning | Δ/2π |
-| Light shift | δ/2π |
+| Light shift of the narrow resonance | δ₊/2π |
 | Width | γ/2π |
 
 ## Cooling scheme
 
-To our knowledge only the group of S.-Y. Lan (in Singapore and now in Taipei) has reported cooling measured inside a hollow-core fiber. This study designs for the fiber a scheme that has not been used there, continuous cooling by electromagnetically induced transparency (EIT). The table lists the cooling that this group reported.
+To our knowledge the lowest axial occupation reported inside a hollow-core fiber is ⟨n⟩ = 0.25, after Raman sideband cooling of ⁸⁵Rb [Leong 2020]. This study designs for the fiber a scheme that has not been used there, continuous cooling by electromagnetically induced transparency (EIT). The table lists the cooling reported inside hollow-core fibers.
 
 | Motion and method | Result |
 |---|---|

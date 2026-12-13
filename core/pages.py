@@ -551,17 +551,20 @@ def _with_kept(left):
 PARTS = (
     ("Part I. EIT cooling of one atom on the fiber axis",
      "From the closed forms of a three-level atom to the sixteen D1 sublevels driven by the tones of one laser, in the field and the "
-     "lattice light.",
+     "lattice light. Chapters 3 to 5 treat the second Λ system incoherently. At the zero field of chapters 3 and 4 it is resonant with the "
+     "first, and chapter 6 treats it coherently.",
      ("00_theory", "01_three_level", "02_lattice_motion", "03_d1_manifold", "04_eom_aom", "05_stark_zeeman")),
     ("Part II. Dark states and the magnetic field",
-     "From chapter 5, the magnetic field becomes a setting. The second Λ system and the paths through F′ = 1 are kept coherent.",
+     "From chapter 6, the magnetic field along the fiber becomes a setting of the search. The second Λ system and the paths through F′ = 1 "
+     "are kept coherent.",
      ("06_second_dark_state", "07_f1_interference")),
     ("Part III. A thermal cloud in the core",
      "From Part II, the atoms spread across the core. There the lattice is shallower and the cooling light weaker.",
      ("08_cloud", "09_radial_motion", "10_trajectories")),
     ("Part IV. Two tones on the AOM, and the effects still omitted",
      "From chapter 10, the reference design. First come two or three radio-frequency tones on the acousto-optic modulator, which may "
-     "bring the cloud closer to one atom on the axis. Then comes the physics that every later number depends on.",
+     "bring the cloud closer to one atom on the axis. Then come the effects that the model still omits, from the anti-trapped excited state "
+     "to the scattering of the lattice light. A last step assembles the model of Part IV from those that change ⟨n⟩.",
      (("Two tones on the AOM", "two_aom_tones"),
       ("Anti-trapped excited state", "anti_trapped_excited_state"),
       ("Interference of the decay channels", "decay_interference"),
@@ -569,9 +572,9 @@ PARTS = (
       ("The other sidebands of the EOM", "modulator_sidebands"),
       ("Photon scattering from the lattice", "lattice_scattering"))),
     ("Part V. Engineering the light and the trap",
-     "In the cloud ⟨n⟩ after 10 ms is {cloud_factor} times that of one atom on the axis, because the light varies across the core. "
-     "Each variant changes one element of the apparatus against a stated base in Part IV: first the profile and the polarization of the "
-     "cooling light, then the trap.",
+     "In the cloud ⟨n⟩ after 10 ms is {cloud_factor} times that of one atom on the axis. Most of this is expected to come from the light "
+     "that varies across the core, and this part tests it. Each variant changes one element of the apparatus, first the light and then the "
+     "trap. The measured mode and the flat profiles form a chain, and the other variants branch from Part IV.",
      (("The measured guided mode", "measured_mode"),
       ("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
@@ -663,7 +666,7 @@ MODE_PHOTO, MODE_PHOTO_10W = "6.5W__20", "10W__3"
 
 # the pages of the repository that hold the generated parts of the README content (headline_content), each holding those it marks
 ROOT_PAGES = ("README.md", "docs/CHAPTERS.md", "docs/APPARATUS.md", "docs/APPROXIMATIONS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md",
-              "docs/THERMOMETRY.md")
+              "docs/THERMOMETRY.md", "docs/APPLICATIONS.md")
 
 
 def thermometry_content(path):
@@ -673,7 +676,11 @@ def thermometry_content(path):
     with open(path, encoding="utf-8") as f:
         th = json.load(f)
     small = lambda x: "%.2f" % x if x >= 0.1 else nval(x)
-    two = lambda x: ("%.2g" % x) if x < 100 else "%.0f" % float("%.2g" % x)
+    def two(x):                                                     # two significant figures, trailing zeros kept: 6.0, 0.60, 35, 120
+        x = float("%.2g" % x)
+        if x == 0 or abs(x) >= 10:
+            return "%.0f" % x
+        return "%.*f" % (1 - int(np.floor(np.log10(abs(x)))), x)
     b, a, before = th["budget"], th["after"], th["before"]
     design = {r["detuning_GHz"]: r for r in th["detunings"]}[b["detuning_GHz"]]
     clock, sigma = design["clock"], design["sigma"]
@@ -687,6 +694,12 @@ def thermometry_content(path):
     if any(r["shift"]["side"] != "lower" for r in th["reach"]) or [r["label"] for r in th["reach"]] != ["prediction", "0.05", "0.1"]:
         raise ValueError("the page states the tolerance on a shift toward lower delta for the three clouds of the reach table")
     tol = min(r["shift"]["kHz"] for r in th["reach"])               # the smallest shift of every line that biases a reading by BIAS_LIMIT
+    spread = {q["power"]: q for q in th["spread"]}                  # the same mean <n> spread as p(r)^k over the radii
+    if not (abs(spread[0.0]["bias"]) < 0.01 and spread[-1.0]["bias"] < 0 < spread[1.0]["bias"]):
+        raise ValueError("the page states that an even spread is read within 1 percent, one toward the edge low and one toward the axis high")
+    tail = th["tail"]                                               # the reading of clouds with the P0 of chapter 10: thermal, then hot parts
+    if not ([q["n_hot"] for q in tail] == [0.0, 0.5, 1.0, 2.0] and all(q["bias"] < tail[0]["bias"] < 0 for q in tail[1:])):
+        raise ValueError("the page states hot parts of mean 0.5, 1 and 2, and that each reads lower than the thermal rebuild, itself low")
     values = dict(th_eta="%.2f" % th["eta_R"], th_wz="%.0f" % th["omega_z_kHz"], th_wz_cut="%.0f" % th["omega_z_cut_kHz"],
                   th_tau="%.0f" % th["tau_us"], th_leak=nval(th["carrier_leak"]),
                   th_period="%.2f to %.2f" % (th["radial_period_us"][0] * 1e-3, th["radial_period_us"][2] * 1e-3),
@@ -699,7 +712,12 @@ def thermometry_content(path):
                   th_sat="%.1f" % (100 * (max(scan_nR) - min(scan_nR)) / min(scan_nR)),
                   th_r10="%.1f" % (100 * a["ratio"]), th_blue="%.1f" % b["blue_transfer"], th_red=nval(b["red_transfer"]),
                   th_area="%.1f" % b["pulse_area"], th_rabi="%.0f" % b["raman_peak_kHz"],
-                  th_detuning="%.0f" % b["detuning_GHz"], th_b=nval(b["background"]),
+                  th_detuning="%.0f" % b["detuning_GHz"], th_b=nval(b["background"]), th_lambda="%.2f" % b["wavelength_nm"],
+                  th_drift="%.1f" % (100.0 / b["detuning_GHz"]),
+                  th_tail="%.0f" % (100 * (a["nbar_chapter"] - (1 - th["P0_10ms"])) / a["nbar_chapter"]),
+                  th_tail_thermal="%.0f" % (100 * a["nbar_chapter"] / (1 + a["nbar_chapter"])),
+                  th_tail_0="%.0f" % abs(100 * tail[0]["bias"]), th_tail_lo="%.0f" % min(abs(100 * q["bias"]) for q in tail[1:]),
+                  th_tail_hi="%.0f" % max(abs(100 * q["bias"]) for q in tail[1:]),
                   th_share="%.1f" % (100 * b["background"] / b["red_transfer"]),
                   th_P1="%.0f" % b["powers_uW"][0], th_P2="%.0f" % b["powers_uW"][1],
                   th_shift_diff="%.1f" % abs(b["light_shift_kHz"]), th_shift_sigma="%.0f" % abs(sigma["light_shift_kHz"]),
@@ -724,11 +742,13 @@ def thermometry_content(path):
                   th_n_side="%d" % ((pred["eps_0"]["points"] - b["background_points"]) // 2),
                   th_res_mid="%.1f" % (atoms(mid, "0.001") / atoms(mid)), th_res_pred="%.1f" % (atoms(pred, "0.001") / atoms(pred)),
                   th_res4_pred="%.0f" % (100 * (atoms(pred) / atoms(pred, "0") - 1)),
-                  th_red_atoms_mid="%.1f" % (1e3 * mid["eps_0.0001"]["red_mean"]), th_precision="%.0f" % (100 * b["precision"]), th_lost="%.1f" % (100 * th["lost_10ms"]))
+                  th_red_atoms_mid="%.1f" % (1e3 * mid["eps_0.0001"]["red_mean"]),
+                  th_spread_even="%.1f" % (np.ceil(1e3 * abs(spread[0.0]["bias"])) / 10), th_spread_edge="%.0f" % spread[-1.0]["edge_over_axis"],
+                  th_spread_low="%.0f" % abs(100 * spread[-1.0]["bias"]), th_spread_high="%.0f" % (100 * spread[1.0]["bias"]), th_precision="%.0f" % (100 * b["precision"]), th_lost="%.1f" % (100 * th["lost_10ms"]))
     rows = ["| Cooling time | ⟨n⟩ of chapter 10 | R = ⟨n⟩/(⟨n⟩ + 1) |", "|---|---|---|",
             "| 0 | %s | %s |" % (small(before["nbar"]), small(before["nbar"] / (1 + before["nbar"])))]
     rows += ["| %g ms | %s | %s |" % (q["t_ms"], small(q["nbar"]), small(q["nbar"] / (1 + q["nbar"]))) for q in th["table"]]
-    det = ["| Δ_R/2π (GHz) | b, crossed linear | b / red peak (%) | Power per beam (µW) | Differential light shift (kHz) | b, clock transition |",
+    det = ["| Δ_R/2π below D2 (GHz) | b, crossed linear | b / red peak (%) | Power per beam (µW) | Differential light shift (kHz) | b, clock transition |",
            "|---|---|---|---|---|---|"]
     for r in th["detunings"]:
         q = r[b["design"]]
@@ -879,7 +899,7 @@ def headline_content(root):
     cross_key = "isotropic" if tilt_coherent(f7) else "axial"
     values.update(hf_B=field_text(high["x"][6]), hf_n10=nval(high["n_10ms"]), hf_factor=factor(high["n_10ms"] / o7["n_10ms"]),
                   hf_cross="%.0f mG rms %s" % (noise_crossing(f7, o7["n_10ms"], high["n_10ms"], cross_key),
-                                               "along each axis" if cross_key == "isotropic" else "along the fiber"))
+                                               "in each of the three directions" if cross_key == "isotropic" else "along the fiber"))
     if os.path.exists(os.path.join(r7, "highfield.json")):
         values["hf_axial10"] = highfield_values(O.load(r7, "highfield.json"))["hf_axial10"]
     from . import trap
@@ -938,7 +958,7 @@ def noise_clause(field, n0):
     """the clause of the README on the field noise that doubles <n> after 10 ms with the tones held: isotropic where the entries across the
     axis are computed with the coherent model of a tilted field (tilt_coherent), and along the fiber otherwise"""
     if tilt_coherent(field):
-        return "a quasi-static field noise of %.0f mG rms along each axis doubles ⟨n⟩ at fixed laser frequencies" % noise_doubling(field, n0)
+        return "a quasi-static field noise of %.0f mG rms in each of the three directions doubles ⟨n⟩ at fixed laser frequencies" % noise_doubling(field, n0)
     return "a quasi-static field noise of %.0f mG rms along the fiber doubles ⟨n⟩ at fixed laser frequencies" % noise_doubling(field, n0, "axial")
 
 
@@ -1372,7 +1392,7 @@ def far_note(problem, results, chapter):
              "and its ⟨n⟩ is %s percent lower. The difference comes from the excitation of |1,−1⟩ through these couplings, which that model "
              "misses. This sublevel is the main component of the dark state. These couplings give %.0f s⁻¹ of the %.0f s⁻¹ at which the "
              "light excites it%s."
-             % (place, nval(near["n_10ms"]), nval(full["n_10ms"]), percent_text(rel), full["rate_g1_per_s"] - near["rate_g1_per_s"],
+             % (place, sci(near["n_10ms"], 2), sci(full["n_10ms"], 2), percent_text(rel), full["rate_g1_per_s"] - near["rate_g1_per_s"],
                 full["rate_g1_per_s"],
                 " ([Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering))" if own else ""))
     return ("The rows without a letter in the table under the scheme are the couplings of the tones to the other ground hyperfine "
@@ -1407,7 +1427,7 @@ def far_block(problem, results, chapter, number):
             "(`python run.py far`). The model keeps every coupling of every tone."
             % (d["far_couplings"], d["couplings"], chapter, number, by, "lower" if shift[0] < 0 else "raise", "%.1f" % abs(shift[0]),
                ", against a narrow resonance %.0f kHz wide" % width if width else "", "%.0f" % full["rate_g1_per_s"],
-               "%.0f" % near["rate_g1_per_s"], nval(near["n_10ms"]), nval(full["n_10ms"]), percent_text(rel(full["n_10ms"], near["n_10ms"])),
+               "%.0f" % near["rate_g1_per_s"], sci(near["n_10ms"], 2), sci(full["n_10ms"], 2), percent_text(rel(full["n_10ms"], near["n_10ms"])),
                percent_text(rel(full["n_ss"], near["n_ss"])), outside))
 
 
@@ -2101,13 +2121,12 @@ def highfield_block(problem, results, chapter, numbers, names, start_label):
           "Near zero field the second Λ system cools the atoms in |1,0⟩. At high field the sublevels |1,+1⟩ and "
           "|2,−1⟩ stay below %s and %s. The tones return the atoms that leak to the clock pair instead of cooling them where they land. "
           "After 1 ms ⟨n⟩ is %s at high field and %s near zero field "
-          "(%sc). At high field a common change of the powers by %s or of δ_eff by %s raises ⟨n⟩ after 10 ms by 10 percent. Near zero field "
-          "the same rise needs %s in the powers and %s in δ_eff (%se, f)."
+          "(%sc). Table %d.%d gives the changes of the powers and of δ_eff that raise ⟨n⟩ after 10 ms by 10 percent within the "
+          "scanned ranges (%se, f)."
           % (fig("cooling"), pct(peak["low"]["1,0"][0]), "%.2g" % peak["low"]["1,0"][1], pct(peak["high"]["1,0"][0]),
              "%.2g" % peak["high"]["1,0"][1], pct(lp["low"]["1,0"][-1]), pct(lp["high"]["1,0"][-1]),
              pct(peak["high"]["1,+1"][0]), pct(peak["high"]["2,-1"][0]), nval(at1["high"]), nval(at1["low"]), fig("cooling"),
-             tol[("high", "scan_power")] or "more than 8 percent", tol[("high", "scan_delta")] or "more than 12 kHz",
-             tol[("low", "scan_power")] or "more than 8 percent", tol[("low", "scan_delta")] or "more than 12 kHz", fig("cooling")))
+             chapter, numbers["table"], fig("cooling")))
     # the field at high field: its tolerance with the tones held (results/highfield.json), its noise (results/field.json) and its sign
     p_field = []
     hf_path = os.path.join(results, "highfield.json")
@@ -2252,6 +2271,8 @@ def orbits_block(orbits, opt, chapter, number, image, start="default", split=Fal
     d = orbits["starts"][start]
     local = d["local"]
     best = min(local, key=lambda q: q["n_s"])
+    from . import cloud
+    edge = min(local, key=lambda q: abs(q["r_um"] - cloud.cut_radius_um()))        # the site of the local grid nearest the cut
     e = d["examples"][-1]
     caption = ("*__Fig. %d.%d. The radial motion at the optimum.__ (a) For an atom at rest at the distance r from the axis, its stationary "
                "⟨n⟩ n_s and its ⟨n⟩ after 10 ms from the start. Both are shown up to the cut of the cloud. (b) ⟨n⟩ of the cloud against "
@@ -2262,8 +2283,8 @@ def orbits_block(orbits, opt, chapter, number, image, start="default", split=Fal
                % (chapter, number, e["r_max_um"], min(e["r_um"])))
     text = ("At the optimum the stationary ⟨n⟩ n_s of an atom at rest depends on its distance from the axis (a).\n\n"
             "| atom at rest | n_s |\n|---|---|\n| on the axis | %s |\n| %.1f µm from the axis, where it cools best | %s |\n"
-            "| at the cut, %.1f µm from the axis | %s |\n\n"
-            "At the cut an atom at rest relaxes at %.2f ms⁻¹ instead of %.1f ms⁻¹. A moving atom passes through these sites "
+            "| %.1f µm from the axis, near the cut | %s |\n\n"
+            "Near the cut an atom at rest relaxes at %.2f ms⁻¹ instead of %.1f ms⁻¹. A moving atom passes through these sites "
             "in turn. Its ⟨n⟩ falls fastest while it crosses the region of best cooling. Its ⟨n⟩ follows n_s of the site where it is, with "
             "a delay set by the cooling rate (c). The table compares ⟨n⟩ after 10 ms averaged over the cloud for the moving atoms and for the "
             "same atoms at rest at their starting positions (b).\n\n"
@@ -2273,8 +2294,8 @@ def orbits_block(orbits, opt, chapter, number, image, start="default", split=Fal
             "radial potential at the cut, and those above it whose angular momentum turns them inside it. The cloud leaves out the bound "
             "atoms whose orbits cross the cut, a fraction %.2f of the bound atoms. It also leaves out the atoms above the depth of the "
             "trap, a fraction %.2f of the thermal distribution at %g µK."
-            % (sci(local[0]["n_s"]), best["r_um"], sci(best["n_s"]), local[-1]["r_um"], sci(local[-1]["n_s"]),
-               local[-1]["w_slow_per_ms"], max(q["w_slow_per_ms"] for q in local), nval(d["n_10ms"]), nval(d["frozen_10ms"]),
+            % (sci(local[0]["n_s"]), best["r_um"], sci(best["n_s"]), edge["r_um"], sci(edge["n_s"]),
+               edge["w_slow_per_ms"], max(q["w_slow_per_ms"] for q in local), nval(d["n_10ms"]), nval(d["frozen_10ms"]),
                d["left_out"]["beyond"],
                d["left_out"]["unbound"], _radial_temperature(start)))
     if split:
@@ -2286,6 +2307,12 @@ def orbits_block(orbits, opt, chapter, number, image, start="default", split=Fal
                  % (chapter, number, factor(d["frozen_10ms"] / d["n_10ms"])))
         return _section("orbits", "The radial motion at the optimum", image, caption, text, short)
     return "![The radial motion at the optimum](images/%s.png)\n\n%s\n\n%s" % (image, caption, text)
+
+
+def excess_pm(reference, value, sem):
+    """how much a reference exceeds a value of the trajectories, in percent, with the standard error that the value carries: 67 ± 5"""
+    ratio = reference / value
+    return "%.0f ± %.0f" % (100 * (ratio - 1), max(1.0, 100 * ratio * sem / value))
 
 
 def _radial_temperature(start):
@@ -2317,9 +2344,10 @@ def trajectories_content(problem, results, previous, chapter, split=False):
     readme = dict(
         n10=pm(o["n_10ms"], o["n_10ms_sem"]), count="%d" % tr["trajectories"], nstart="%.3f" % o["nbar_start"],
         n10_qs=nval(qs["n_10ms"]), n10_without=pm(bare["n_10ms"], bare["sem_10ms"]), n10_with=pm(full["n_10ms"], full["sem_10ms"]),
-        qs_excess="%.0f" % (100 * (qs["n_10ms"] / full["n_10ms"] - 1)), recoil=pm(prev["recoil_difference"], prev["recoil_difference_sem"], True),
+        qs_excess=excess_pm(qs["n_10ms"], full["n_10ms"], full["sem_10ms"]), recoil=pm(prev["recoil_difference"], prev["recoil_difference_sem"], True),
         # chapter 9 against the value this chapter quotes: the larger run at the optimum, which is chapter 9's when the search kept it
-        qs_excess_main="%.0f" % (100 * (qs["n_10ms"] / (o["n_10ms"] if not moved else full["n_10ms"]) - 1)),
+        qs_excess_main=(excess_pm(qs["n_10ms"], o["n_10ms"], o["n_10ms_sem"]) if not moved
+                        else excess_pm(qs["n_10ms"], full["n_10ms"], full["sem_10ms"])),
         recoil_late=pm(prev["recoil_difference_late"], prev["recoil_difference_late_sem"], True),
         previous_count="%d" % prev["trajectories"], search_count="%d" % TR.SEARCH_COUNT, iterations="%d" % len(its), moves="%d" % moved,
         evaluations="%d" % o["refinement"]["evaluations"], resolution="%.0f" % resolution, significance="%g" % TR.SIGNIFICANCE,
@@ -2544,13 +2572,13 @@ def check_block(fixed, prev, qs, qs_orbits, chapter, number, image, split=False)
             "| on the axis | %s | %.1f standard errors |\n| at r = %.1f µm | %s | %.1f standard errors |\n\n"
             "Along the whole curve they stay within %.1f standard errors of it (a). At the optimum of chapter %d, the trajectories without the radial "
             "recoil follow the atoms of that chapter with the full state of each atom instead of its ⟨n⟩ alone. They give ⟨n⟩ after 10 ms = "
-            "%s for the cloud. The description of that chapter gives %s, %.0f percent more. After 1 ms %s (b). The difference "
+            "%s for the cloud. The description of that chapter gives %s, %s percent more. After 1 ms %s (b). The difference "
             "lies far above the two percent to which the chapters converge their results, and this chapter keeps the explicit trajectories. "
             "The difference combines the three ways in which they differ from that description, named below. Chapter %d neglects the "
             "radial recoil. The recoil changes ⟨n⟩ after 10 ms by %s and its mean over %g to %g ms by %s (b, c)."
             % (pm(a0["mean"][k], a0["sem"][k]), z(a0), a1["r_um"], pm(a1["mean"][k], a1["sem"][k]), z(a1),
                max(a0["z_max"], a1["z_max"]), chapter - 1, pm(bare["n_10ms"], bare["sem_10ms"]), nval(qs["n_10ms"]),
-               100 * (qs["n_10ms"] / bare["n_10ms"] - 1),
+               excess_pm(qs["n_10ms"], bare["n_10ms"], bare["sem_10ms"]),
                "it gives %.0f percent %s" % (abs(over_1ms), "more" if over_1ms > 0 else "less") if abs(over_1ms) >= 0.5
                else "the two differ by less than 1 percent", chapter - 1,
                pm(prev["recoil_difference"], prev["recoil_difference_sem"], True), 1e-3 * full["late_us"][0], 1e-3 * full["late_us"][1],
