@@ -559,7 +559,7 @@ PARTS = (
     ("Part III. A thermal cloud in the core",
      "From Part II, the atoms spread across the core. There the lattice is shallower and the cooling light weaker.",
      ("08_cloud", "09_radial_motion", "10_trajectories")),
-    ("Part IV. Two tones on the AOM, and the model completed",
+    ("Part IV. Two tones on the AOM, and the effects still omitted",
      "From chapter 10, the reference design. First come two or three radio-frequency tones on the acousto-optic modulator, which may "
      "bring the cloud closer to one atom on the axis. Then comes the physics that every later number depends on.",
      (("Two tones on the AOM", "two_aom_tones"),
@@ -680,11 +680,20 @@ def thermometry_content(path):
     reach = {r["label"]: r for r in th["reach"]}
     pred, mid = reach["prediction"], reach["0.05"]
     atoms = lambda r, eps="0.0001": r["eps_" + eps]["atoms_per_point"]
+    nR = pred["eps_0"]["nbar_R"]                                    # the reading of the propagated pulse after 10 ms, without residual
+    scan = th["area_scan"]
+    at_design = min(scan, key=lambda q: abs(q["area"] - b["pulse_area"]))
+    scan_nR = [q["nbar_R"] for q in scan]
     values = dict(th_eta="%.2f" % th["eta_R"], th_wz="%.0f" % th["omega_z_kHz"], th_wz_cut="%.0f" % th["omega_z_cut_kHz"],
                   th_tau="%.0f" % th["tau_us"], th_leak=nval(th["carrier_leak"]),
                   th_period="%.2f to %.2f" % (th["radial_period_us"][0] * 1e-3, th["radial_period_us"][2] * 1e-3),
                   th_n0="%.2f" % before["nbar"], th_nR0="%.2f" % before["nbar_R"], th_bias0="%.0f" % abs(100 * before["bias"]),
-                  th_n10=nval(a["nbar"]), th_nR10=nval(a["nbar_R"]), th_bias10="%.0f" % abs(100 * a["bias"]),
+                  th_nR10=nval(nR), th_n10c=nval(a["nbar_chapter"]), th_bias10="%.0f" % abs(100 * (nR / a["nbar_chapter"] - 1)),
+                  th_n10r3=sci(a["nbar"], 2), th_n10c3=sci(a["nbar_chapter"], 2), th_bias_areas="%.0f" % abs(100 * (nR / a["nbar"] - 1)),
+                  th_share1m1="%.0f" % (100 * a["share_1m1"]), th_area_weak="%.1f" % b["pulse_area_weak"],
+                  th_axis01="%.2f" % at_design["axis_01"], th_levels="%d" % b["pulse_levels"], th_w01="%.0f" % b["first_spacing_kHz"],
+                  th_scan_lo="%.0f" % scan[0]["area"], th_scan_hi="%.0f" % scan[-1]["area"],
+                  th_sat="%.1f" % (100 * (max(scan_nR) - min(scan_nR)) / min(scan_nR)),
                   th_r10="%.1f" % (100 * a["ratio"]), th_blue="%.1f" % b["blue_transfer"], th_red=nval(b["red_transfer"]),
                   th_area="%.1f" % b["pulse_area"], th_rabi="%.0f" % b["raman_peak_kHz"],
                   th_detuning="%.0f" % b["detuning_GHz"], th_b=nval(b["background"]),
@@ -693,7 +702,7 @@ def thermometry_content(path):
                   th_shift_diff="%.1f" % abs(b["light_shift_kHz"]), th_shift_sigma="%.0f" % abs(sigma["light_shift_kHz"]),
                   th_shift_common="%.0f" % abs(b["common_shift_kHz"]), th_shift_depth="%.1f" % (100 * abs(b["common_shift_kHz"]) / b["depth_kHz"]),
                   th_depth_MHz="%.0f" % (1e-3 * b["depth_kHz"]),
-                  th_b_clock=nval(clock["background"]), th_clock_ratio="%.0f" % (clock["background"] / b["red_transfer"]),
+                  th_b_clock=nval(clock["background"]), th_b_clock_far=nval(th["detuning_curve"]["clock"][-1]), th_clock_ratio="%.0f" % (clock["background"] / b["red_transfer"]),
                   th_clock_P="%.0f" % (1e-3 * max(clock["powers_uW"])), th_clock_common="%.0f" % abs(1e-3 * clock["common_shift_kHz"]),
                   th_field="%.2f" % b["field_kHz_per_mG"], th_tol_kHz="%.0f" % pred["shift_tolerance_kHz"],
                   th_tol_mG="%.0f" % (min(r["shift_tolerance_kHz"] for r in th["reach"]) / b["field_kHz_per_mG"]),
@@ -729,7 +738,7 @@ def thermometry_content(path):
     par = th["parametric"]
     minus = lambda x: ("−%.0f" if x < 0 else "%.0f") % abs(x)
     values.update(th_par_2nuz="%.0f" % (2 * par["nu_z_kHz"]), th_par_nur="%.1f" % par["nu_r_kHz"],
-                  th_par_2nur="%.1f" % (2 * par["nu_r_kHz"]), th_par_W=two(par["W_per_s"]), th_par_Wearly=two(par["W_early_per_s"]), th_par_nss=nval(par["n_ss"]),
+                  th_par_2nur="%.1f" % (2 * par["nu_r_kHz"]), th_par_W=two(par["W_per_s"]), th_par_Wearly=two(par["W_early_per_s"]), th_par_Wlate=two(par["W_late_per_s"]), th_par_nss=nval(par["n_ss"]),
                   th_par_Sz=minus(par["S_z_dB"]), th_par_Sr=minus(par["S_r_dB"]), th_par_rise="%.0f" % (100 * par["rise"]),
                   th_par_Sprobe=minus(par["S_probe_dB"]),
                   th_par_nu1m="%.0f" % par["S_nu_1m_Hz_per_rtHz"], th_par_Lphi=minus(par["S_phi_dB"] - 10 * np.log10(2)))
