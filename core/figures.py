@@ -1188,18 +1188,19 @@ def setup_figure(root):
     # around z0. The two counter-propagating Gaussian beams of equal power share the mode of the fiber, so that their fields add to
     # 2 E (w0 / w) exp(-r^2 / w^2) cos(k_t z - psi(z) + k_t r^2 / 2 R(z)), with the Gouy phase psi and the radius of curvature R of the
     # wavefronts: the depth is sinusoidal along z, with the period lambda_t / 2, and its sheets follow the wavefronts, bent toward the tip
-    # by r^2 / 2 R. Its opacity is the depth normalized, and x and z are drawn at the same scale, as the panel itself
-    z0, xr = 0.5, 20.0                                                                # mm, and the half width of the zoom in um
+    # by r^2 / 2 R. Its opacity is the depth normalized. The heights are stretched against the widths, so that a few periods fill the zoom
+    # at the size of the page, and the strip beside it draws the depth on the axis against z, the sinusoid itself
+    z0, xr, stretch = 0.5, 24.0, 4.0                              # mm, the half width of the zoom in um, and the stretch of its heights
     zR_um = ld["zR_mm"] * 1e3
     wz = config.MODE_RADIUS_UM * np.sqrt(1 + (z0 / ld["zR_mm"]) ** 2)                 # um
     Rz = z0 * 1e3 * (1 + (zR_um / (z0 * 1e3)) ** 2)                                   # um
     kt = 2 * np.pi / (config.TRAP_WAVELENGTH_NM * 1e-3)                               # 1 / um
     d_um = config.TRAP_WAVELENGTH_NM / 2 * 1e-3                                       # the period, um
-    zx0, zy0, zw, zh = -4.9, 1.2, 9.8, 1.3                                           # the zoom in the coordinates of the panel
-    zr = 2 * xr * zh / zw                                                             # its height in um, at the scale of its width
+    zx0, zy0, zw, zh = -4.9, 1.2, 8.1, 1.3                                           # the zoom in the coordinates of the panel
+    zr = 2 * xr * zh / zw / stretch                                                   # its height in um
     zax = ax.inset_axes([zx0, zy0, zw, zh], transform=ax.transData)
     zax.set_gid("decoration")
-    ZX, ZZ = np.meshgrid(np.linspace(-xr, xr, 801), np.linspace(-0.5 * zr, 0.5 * zr, 1201))
+    ZX, ZZ = np.meshgrid(np.linspace(-xr, xr, 801), np.linspace(-0.5 * zr, 0.5 * zr, 801))
     phase = kt * ZZ - np.arctan(z0 * 1e3 / zR_um) + kt * ZX ** 2 / (2 * Rz)
     sheet = np.zeros(ZX.shape + (4,), np.float32)
     sheet[..., :3] = red
@@ -1209,13 +1210,24 @@ def setup_figure(root):
     zax.patch.set(facecolor="white", alpha=1.0)                                      # the zoom hides the panel behind it
     for spine in zax.spines.values():
         spine.set(visible=True, color=style.FRAME, lw=0.6)
+    xs = zx0 + zw + 0.3                                                               # the strip: the depth on the axis, 0 to 1
+    sax = ax.inset_axes([xs, zy0, 4.95 - xs, zh], transform=ax.transData)
+    sax.set_gid("decoration")
+    zz = np.linspace(-0.5 * zr, 0.5 * zr, 801)
+    sax.plot(np.cos(kt * zz - np.arctan(z0 * 1e3 / zR_um)) ** 2, zz, color=style.COLOR["lattice light"], lw=1.0)
+    sax.set(xlim=(0, 1.08), ylim=(-0.5 * zr, 0.5 * zr), xticks=[0, 1], yticks=[])
+    sax.tick_params(labelsize=style.TEXT_MIN_PT, length=2, pad=1)
+    sax.patch.set(facecolor="white", alpha=1.0)
+    for side, spine in sax.spines.items():
+        spine.set(visible=side in ("left", "bottom"), color=style.FRAME, lw=0.6)
+    ax.text(xs + 0.5 * (4.95 - xs), zy0 + zh + 0.08, "depth on\nthe axis", fontsize=style.TEXT_MIN_PT, ha="center", va="bottom")
     ax.add_patch(Circle((0.0, z0), 0.09, fill=False, ec=style.INK, lw=0.6, zorder=3))           # where the zoom looks
     for s in (-1, 1):
         ax.plot([0.07 * s, (zx0 + 0.5 * zw) + 0.5 * zw * s], [z0 + 0.06, zy0], color=style.INK, lw=0.4, zorder=3)
-    bar = 5.0 * zw / (2 * xr)                                                         # a scale bar of 5 um
+    bar = 10.0 * zw / (2 * xr)                                                        # a scale bar of 10 um across
     ax.plot([zx0 + 0.05, zx0 + 0.05 + bar], [zy0 + zh + 0.17, zy0 + zh + 0.17], color=style.INK, lw=1.0, solid_capstyle="butt")
-    ax.text(zx0 + 0.15 + bar, zy0 + zh + 0.17, "5 µm", fontsize=style.TEXT_MIN_PT, va="center")
-    ax.text(zx0 + 0.05, zy0 + zh + 0.4, "0.5 mm above the tip, to scale", fontsize=style.TEXT_MIN_PT, va="bottom")
+    ax.text(zx0 + 0.15 + bar, zy0 + zh + 0.17, "10 µm", fontsize=style.TEXT_MIN_PT, va="center")
+    ax.text(zx0 + 0.05, zy0 + zh + 0.4, "0.5 mm above the tip,\nheights stretched %g times" % stretch, fontsize=style.TEXT_MIN_PT, va="bottom")
     ax.text(0.3, zy0 + zh + 0.1, "period %g nm,\n1/e² radius %.0f µm" % (1e3 * d_um, wz), fontsize=style.TEXT_MIN_PT, va="bottom")
     cax = ax.inset_axes([3.5, 3.5, 0.22, 2.2], transform=ax.transData)                        # the scale of the opacity
     cax.set_label("<colorbar>")
@@ -1249,9 +1261,11 @@ def setup_figure(root):
     yl = yc + 0.08                                    # the height of the control, the carrier of the laser, which the boxes center on
     ax2.add_patch(FancyBboxPatch((0.03, yl - 0.42), 0.9, 0.84, fc="white", **kw))
     ax2.text(0.48, yl, "laser\n795 nm", va="center", **text)
-    ax2.add_patch(FancyBboxPatch((1.4, yl - 0.3), 0.95, 0.6, fc="white", **kw))      # the isolator, which stops the light that returns
-    ax2.text(1.875, yl, "isolator", va="center", **text)                              # through the fiber before the laser
-    for x0, x1 in ((0.96, 1.37), (2.38, 2.65)):     # the light from the laser to the modulator: the carrier alone
+    xL, xE, wi, pad = 0.96, 2.65, 0.95, 0.03     # the edges of the laser and the modulator boxes, the width of the isolator, the box pad
+    gap = 0.5 * (xE - xL - wi - 2 * pad)         # the isolator midway, so that the lines on its two sides are equally long
+    ax2.add_patch(FancyBboxPatch((xL + gap + pad, yl - 0.3), wi, 0.6, fc="white", **kw))      # the isolator, which stops the light that
+    ax2.text(xL + gap + pad + 0.5 * wi, yl, "isolator", va="center", **text)                   # returns through the fiber before the laser
+    for x0, x1 in ((xL, xL + gap), (xE - gap, xE)):     # the light from the laser to the modulator: the carrier alone
         ax2.plot([x0, x1], [yl, yl], color=style.COLOR["control"], lw=1.1)
         ax2.plot([0.5 * (x0 + x1)], [yl], marker=">", color=style.COLOR["control"], **head)
     ax2.add_patch(FancyBboxPatch((2.68, yl - 0.4), 1.2, 0.8, fc="white", **kw))
@@ -1343,10 +1357,12 @@ def setup_figure(root):
     hw = 0.5 * 20e-3                                     # the half width (GHz) of the resolution, a scanning Fabry-Perot interferometer
     u = np.linspace(-np.arctan(40.0 / hw), np.arctan(40.0 / hw), 4001)       # samples dense near each line, x = x0 + hw tan(u)
     tones = {(0, 1): "control", (1, 1): "F = 1 repumper", (0, -1): "F = 2 repumper", (1, -1): "probe"}
+    lines = []                                                                 # the center and the power of every line of both beams
     for direction, shift, power, ls in ((1, 0.0, 1.0, "-"), (-1, fa, Rb, style.DASHED)):
         for order, p in s["sidebands"].items():
             n = int(order)
             x, y = n * feom + shift, power * p
+            lines.append((x, y))
             tone = tones.get((n, direction))
             color = style.COLOR[tone] if tone else style.LIGHT
             ax4.plot(x + hw * np.tan(u), np.maximum(y * np.cos(u) ** 2, 1e-7), color=color, lw=0.9, ls=ls)    # y / (1 + (dx / hw)^2)
@@ -1355,6 +1371,9 @@ def setup_figure(root):
                 right = tone in ("control", "F = 1 repumper")
                 ax4.text(x + (0.35 if right else -0.35), y, tone, color=style.COLOR[tone], fontsize=style.TEXT_MIN_PT,
                          ha="left" if right else "right", va="center")
+    grid = np.unique(np.concatenate([x + hw * np.tan(u) for x, _ in lines] + [np.linspace(-18.0, 18.0, 2001)]))
+    ax4.plot(grid, sum(y / (1 + ((grid - x) / hw) ** 2) for x, y in lines), color=style.INK, lw=1.8, alpha=0.12, zorder=1.5, label="total")
+    ax4.legend(loc="upper right", fontsize=style.TEXT_MIN_PT, handlelength=1.4)
     ax4.set_yscale("log")
     ax4.set(xlim=(-18, 18), ylim=(1e-5, 3.0), xlabel="frequency from the control (GHz)", ylabel="relative power")
     ax4.yaxis.set_major_locator(LogLocator(base=10, numticks=6))
@@ -1402,7 +1421,8 @@ def modulators_figures(root):
     from . import optimize as O
     style.setup()
     sources = [os.path.join(root, ch, "results", "optimum.json") for ch in ("07_f1_interference", "08_cloud")]
-    beta7, beta8 = (O.load(os.path.dirname(s), "optimum.json")["settings"]["beta"] for s in sources)
+    s7, s8 = (O.load(os.path.dirname(s), "optimum.json")["settings"] for s in sources)
+    beta7, beta8 = s7["beta"], s8["beta"]
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 6.4 * style.CM))
     ax = fig.add_axes([0.065, 0.17, 0.24, 0.72])
     b = np.linspace(0.0, 3.0, 601)
@@ -1416,15 +1436,26 @@ def modulators_figures(root):
     ax.legend(loc="upper right", fontsize=style.TEXT_MIN_PT, handlelength=2.0, bbox_to_anchor=(1.02, 1.0))
     style.panel(ax, "a", y=1.07)
     ax2 = fig.add_axes([0.38, 0.17, 0.2, 0.72])
-    tones = {0: ("control", style.COLOR["control"]), 1: ("F = 1\nrepumper", style.COLOR["F = 1 repumper"])}
-    for n in range(-3, 4):
+    tones = {0: ("control", style.COLOR["control"]), 1: ("F = 1 repumper", style.COLOR["F = 1 repumper"])}
+    hw = 0.5 * 20.0 / s8["eom_MHz"]             # the half width of the resolution of Fig. 2c, a scanning interferometer, in units of f_EOM
+    u = np.linspace(-np.arctan(0.6 / hw), np.arctan(0.6 / hw), 4001)          # samples dense near each line, x = n + hw tan(u)
+    for n in range(-4, 5):
         name, color = tones.get(n, (None, style.LIGHT))
-        ax2.plot([n, n], [0, jv(n, beta8) ** 2], color=color, lw=2.4, solid_capstyle="butt")
+        y = jv(n, beta8) ** 2
+        ax2.plot(n + hw * np.tan(u), np.maximum(y * np.cos(u) ** 2, 1e-9), color=color, lw=0.9)          # y / (1 + (dx / hw)^2)
+        ax2.fill_between(n + hw * np.tan(u), 1e-9, np.maximum(y * np.cos(u) ** 2, 1e-9), color=color, alpha=0.15, lw=0)
         if name:
-            ax2.text(n + 0.15, jv(n, beta8) ** 2, name, color=color, fontsize=style.TEXT_MIN_PT, va="center", ha="left")
-    ax2.set(xlim=(-3.6, 3.6), ylim=(0, 0.7), xlabel="frequency from the carrier (f$_{EOM}$)", ylabel="power fraction")
+            ax2.text(n + 0.15, y, name, color=color, fontsize=style.TEXT_MIN_PT, va="center", ha="left")
+    grid = np.unique(np.concatenate([n + hw * np.tan(u) for n in range(-4, 5)] + [np.linspace(-3.6, 3.6, 2001)]))
+    ax2.plot(grid, sum(jv(n, beta8) ** 2 / (1 + ((grid - n) / hw) ** 2) for n in range(-12, 13)), color=style.INK, lw=1.8, alpha=0.12,
+             zorder=1.5, label="total")
+    ax2.legend(loc="upper right", fontsize=style.TEXT_MIN_PT, handlelength=1.4)
+    ax2.set_yscale("log")
+    ax2.set(xlim=(-3.6, 3.6), ylim=(1e-5, 3.0), xlabel="frequency from the carrier (f$_{EOM}$)", ylabel="power fraction")
+    ax2.yaxis.set_major_locator(LogLocator(base=10, numticks=6))
+    ax2.yaxis.set_minor_formatter(NullFormatter())
     ax2.set_xticks(range(-3, 4))
-    ax2.text(-3.4, 0.66, "β = %.2f\nforward beam" % beta8, fontsize=style.TEXT_MIN_PT, va="top")
+    ax2.text(-3.4, 2.0, "β = %.2f\nforward beam" % beta8, fontsize=style.TEXT_MIN_PT, va="top")
     style.panel(ax2, "b", y=1.07)
     ax3 = fig.add_axes([0.63, 0.1, 0.37, 0.8])
     ax3.set_gid("decoration")

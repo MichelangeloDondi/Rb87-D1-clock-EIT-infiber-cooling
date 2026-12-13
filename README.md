@@ -16,7 +16,7 @@ The atoms are cooled in a magneto-optical trap (Fig. 4) and a molasses, then tra
 
 ![The path of the cooling light and the loading of the atoms](images/setup.png)
 
-*__Fig. 2. The path of the cooling light and the loading of the atoms.__ (a) The optics of the four tones ([details](docs/MODULATORS.md#the-path-of-the-cooling-light)). (b) The molasses and the lattice beams above the fiber tip ([details](docs/APPARATUS.md#the-lattice-and-the-loading)). (c) The spectra of the two beams at the optimum of chapter 7. (d) The fiber face.*
+*__Fig. 2. The path of the cooling light and the loading of the atoms.__ (a) The optics of the four tones ([details](docs/MODULATORS.md#the-path-of-the-cooling-light)). (b) The molasses and the lattice beams above the fiber tip ([details](docs/APPARATUS.md#the-lattice-and-the-loading)). The inset shows the lattice 0.5 mm above the tip and its depth along the axis. (c) The spectra of the two beams at the optimum of chapter 7, with their total power as a light band. (d) The fiber face.*
 
 ![⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip](images/apparatus/atoms_in_lattice_40ms.png)
 
