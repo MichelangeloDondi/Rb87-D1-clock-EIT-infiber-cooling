@@ -1,8 +1,21 @@
 # Changelog
 
+## 0.5.0
+
+No result of chapters 0 to 10 changes.
+
+| Change | Where |
+|---|---|
+| A new page computes the Raman sideband spectrum of the cloud before and after the cooling, and the reading of ⟨n⟩ from its sidebands. It chooses the transition \|1,−1⟩ → \|2,−1⟩ with crossed linear beams from one 780 nm laser 500 GHz below the D2 line. It propagates the pulse, sums the scattering amplitudes and gives the atoms that a reading needs. It states the tolerances on the field and on the noise of the lattice | [Sideband thermometry](docs/THERMOMETRY.md) |
+| The applications page sets the prediction beside the measured benchmark inside a hollow-core fiber. It gives the quantities that a lower ⟨n⟩ improves, the directions that the cooling serves and the path from this study to a node in the fiber | [Applications](docs/APPLICATIONS.md) |
+| The design page compares the modulators and the microwave sources for each frequency of the scheme | [Design choices](DESIGN.md) |
+| Figs. 2 and 14 resolve the optical spectra with their total power. The inset of Fig. 2b draws the depth of the lattice along the axis | README, [Modulators](docs/MODULATORS.md) |
+| The README gives the result on its first screen. The pages state the bound R ≤ 0.5 of the back-reflection and the temperatures after the transport as estimates. They state that chapters 3 to 5 treat the second Λ system incoherently | README, chapters 4 and 9, [Known limitations](docs/LIMITATIONS.md) |
+| Chapter 0 separates the minimum of the amplitude from that of the excitation rate. Chapter 9 gives n_s near the cut of the cloud, where its table gave the edge of the radial grid. Chapter 10 states its differences as paired over the atoms trapped in both runs | Chapters 0, 9 and 10 |
+
 ## 0.4.0
 
-No result changes. Every page is written in sentences of at most 40 words and two commas. A figure, a table or an equation comes at least every 400 words. A test holds every page to these limits (`core/test_prose.py`). The README opens with the status and the apparatus, and its other text moved to the pages that own each subject. START_HERE.md gives the measured run times of the checks and a guide for a new chapter. The generated text of the chapter pages gives its values in tables. docs/LIMITATIONS.md adds the effect of the anti-trapped excited state through the narrow dressed state.
+No result changes. The pages are shortened and reorganized. The README opens with the status and the apparatus, and its other text moved to the pages that own each subject. START_HERE.md gives the measured run times of the checks and a guide for a new chapter. The generated text of the chapter pages gives its values in tables. docs/LIMITATIONS.md adds the effect of the anti-trapped excited state through the narrow dressed state.
 
 ## 0.3.2
 
