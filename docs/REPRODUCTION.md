@@ -2,7 +2,15 @@
 
 [← README](../README.md) · [Start here](../START_HERE.md) · [Index](../INDEX.md)
 
-The code requires Python 3.12 and the packages in [`requirements.txt`](../requirements.txt).
+The code requires Python 3.12 and the packages in [`requirements.txt`](../requirements.txt). The commands assume macOS or Linux. Clone the repository with git, since the checks list the pages through `git ls-files` and fail in a copy downloaded as a ZIP archive.
+
+```bash
+git clone https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.git
+```
+
+```bash
+cd Rb87-D1-clock-EIT-infiber-cooling
+```
 
 ```bash
 python3.12 -m venv .venv
@@ -16,15 +24,23 @@ python3.12 -m venv .venv
 .venv/bin/python run_checks.py
 ```
 
-[`run_checks.py`](../run_checks.py) runs the tests of the shared code in [`core/`](../core), the self-tests of the tools in [`tools/`](../tools) and the checks of every chapter. It prints one line per check. `run_checks.py core` or `run_checks.py 01` restricts it to the shared code and the tools, or to one chapter. Every chapter stores its results in `results/`. Its checks therefore take 1 to 127 s on the continuous integration of the repository. The whole suite takes about 11 to 25 min. The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum. The full computation takes hours. To recompute a chapter:
+The commands that run the code call the interpreter of the virtual environment, `.venv/bin/python`. The docstrings of `run.py` and `config.py` write a bare `python`. It means the same interpreter once `source .venv/bin/activate` has run in the shell.
+
+[`run_checks.py`](../run_checks.py) runs the tests of the shared code in [`core/`](../core), the self-tests of the tools in [`tools/`](../tools) and the checks of every chapter. It prints one line per check. `run_checks.py core` or `run_checks.py 01` restricts it to the shared code and the tools, or to one chapter. Every chapter stores its results in `results/`. Its checks therefore take 1 to 127 s on the continuous integration of the repository. The whole suite takes about 11 to 25 min. The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum.
+
+## Recomputing a chapter
+
+Chapter 0 is the one to try first. Its computation, figures and checks take one to two minutes:
 
 ```bash
-cd 01_three_level && ../.venv/bin/python run.py && ../.venv/bin/python plots.py && ../.venv/bin/python checks.py
+cd 00_theory && ../.venv/bin/python run.py && ../.venv/bin/python plots.py && ../.venv/bin/python checks.py
 ```
+
+The first optimization to try is chapter 2, which takes about 25 minutes on eight processes. The table lists the computation of every chapter.
 
 | chapter | computation | processes | memory per process |
 |---|---|---|---|
-| 0 | a few seconds | 1 | 0.1 GB |
+| 0 | under a minute | 1 | 0.1 GB |
 | 1 | about 80 minutes | 8 | below 0.6 GB |
 | 2 | about 25 minutes | 8 | below 0.2 GB |
 | 3 | about four hours | 6 | below 0.2 GB |
@@ -35,9 +51,29 @@ cd 01_three_level && ../.venv/bin/python run.py && ../.venv/bin/python plots.py 
 | 9 | about seven hours for the default initial temperature | 4 to 8 | below 0.5 GB |
 | 10 | about eight hours for the default initial temperature | 8 | below 0.8 GB |
 
-`RUN_WORKERS` sets the number of processes (default 8). The compass search evaluates 2d points in each iteration, for d coordinates ([Start here](../START_HERE.md#optimization-method)). Set `RUN_WORKERS` at or above 2d and above the number of cores. On a processor with performance and efficiency cores the processes then share all cores, and the fast ones complete more evaluations. Each `run.py` lists its stages in its docstring. Without arguments it runs them in the order that produced the stored results. A single stage runs as `python run.py optimum:hotter`. The linear algebra must use one thread per process. `run.py` enforces this through `OPENBLAS_NUM_THREADS`, `OMP_NUM_THREADS` and `VECLIB_MAXIMUM_THREADS`. The figures and the generated numbers of the README and of the pages in `docs/` come from the stored results through [`core/figures.py`](../core/figures.py) and [`core/pages.py`](../core/pages.py). The functions of the shared figures are `concept_figure`, `headline_figure`, `tracking_figure` and `setup_figure`. Every chapter's `plots.py` runs the page generator after drawing its own figures. The figures of the fiber photographs come from [`tools/fiber_figures.py`](../tools/fiber_figures.py), and the fringe filter of the photographs is [`tools/fringe_filter.py`](../tools/fringe_filter.py).
+The times assume the number of processes in the table. The memory of a run is the number of processes times the memory per process, for example 14 × 0.5 GB = 7 GB in chapter 7. Each search of chapters 2 to 10 starts from the stored optimum of the chapter before ([Start here](../START_HERE.md#changing-something-safely)). Recomputing every chapter therefore takes about 62 hours, one chapter after the other.
 
-The modeling choices are in [`config.py`](../config.py). They range from the lattice power to the limits of the modulators. They may be changed to explore another configuration. The chapters must then be recomputed. Physical constants and atomic data are in [`core/constants.py`](../core/constants.py), each with its source. They are not meant to be edited. [Appendix 3F](../03_d1_manifold/APPENDIX.md#f-atomic-data) lists the atomic data with their uncertainties and primary sources, most of them through Steck's compilation [1].
+`RUN_WORKERS` sets the number of processes. Its default is 8, in [`core/optimize.py`](../core/optimize.py). The compass search evaluates 2d points in each iteration, for d coordinates ([Start here](../START_HERE.md#optimization-method)). First check that the number of processes times the memory per process stays well below the free memory. Then set `RUN_WORKERS` at or above 2d and above the number of cores. On a processor with performance and efficiency cores the processes then share all cores, and the fast ones complete more evaluations. The linear algebra must use one thread per process. `run.py` enforces this through `OPENBLAS_NUM_THREADS`, `OMP_NUM_THREADS` and `VECLIB_MAXIMUM_THREADS`.
+
+## Running one stage
+
+Without arguments, `run.py` reruns the stages of its chapter in the order that produced the stored results. It overwrites the tracked files in `results/`. In chapters 1 to 10 this takes from about 25 minutes to about sixteen hours. An interrupted run leaves some of these files new and the others old. Each `run.py` lists its stages and the files they write in its docstring. Run one stage at a time:
+
+```bash
+cd 02_lattice_motion && ../.venv/bin/python run.py optimum:default
+```
+
+The part after the colon restricts a stage to one initial temperature: default, colder or hotter. Chapter 10 takes the name of a stage alone, and chapter 0 has no stages. Git restores the tracked files of a chapter folder:
+
+```bash
+git checkout -- 02_lattice_motion/
+```
+
+## Figures, pages and settings
+
+The figures and the generated numbers of the README and of the pages in `docs/` come from the stored results through [`core/figures.py`](../core/figures.py) and [`core/pages.py`](../core/pages.py). Every chapter's `plots.py` calls `core.pages.sync_all` after drawing its own figures. It rewrites the generated parts of the README, of `DESIGN.md` and `INDEX.md` and of the pages in `docs/`. It also redraws the figures of the repository in `images/`. The figures of the fiber photographs come from [`tools/fiber_figures.py`](../tools/fiber_figures.py), and the fringe filter of the photographs is [`tools/fringe_filter.py`](../tools/fringe_filter.py).
+
+The modeling choices are in [`config.py`](../config.py). They range from the lattice power to the limits of the modulators. They may be changed to explore another configuration. The chapters must then be recomputed. A few settings are outside `config.py`, and [Start here](../START_HERE.md#changing-something-safely) lists them. Physical constants and atomic data are in [`core/constants.py`](../core/constants.py), each with its source. They are not meant to be edited. [Appendix 3F](../03_d1_manifold/APPENDIX.md#f-atomic-data) lists the atomic data with their uncertainties and primary sources, most of them through Steck's compilation [1].
 
 ## References
 
