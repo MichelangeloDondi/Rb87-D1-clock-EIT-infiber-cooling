@@ -555,11 +555,11 @@ PARTS = (
      "first, and chapter 6 treats it coherently.",
      ("00_theory", "01_three_level", "02_lattice_motion", "03_d1_manifold", "04_eom_aom", "05_stark_zeeman")),
     ("Part II. Dark states and the magnetic field",
-     "From chapter 6, the magnetic field along the fiber becomes a setting of the search. The second Λ system and the paths through F′ = 1 "
-     "are kept coherent.",
+     "From chapter 6, the magnetic field along the fiber becomes a setting of the search. Chapter 6 treats the second Λ system coherently, "
+     "and chapter 7 adds the paths through F′ = 1.",
      ("06_second_dark_state", "07_f1_interference")),
     ("Part III. A thermal cloud in the core",
-     "From Part II, the atoms spread across the core. There the lattice is shallower and the cooling light weaker.",
+     "From chapter 8, the atoms spread across the core. There the lattice is shallower and the cooling light weaker.",
      ("08_cloud", "09_radial_motion", "10_trajectories")),
     ("Part IV. Two tones on the AOM, and the effects still omitted",
      "From chapter 10, the reference design. First come two or three radio-frequency tones on the acousto-optic modulator, which may "
@@ -598,9 +598,15 @@ PARTS = (
 PLANNED_DIR = "planned"       # the page of each planned chapter: what it asks and how it will answer, before its computations
 
 
-def planned_pages(root=None):
-    """(number, title, path) of every planned chapter, numbered after the last chapter folder, in the order of PARTS"""
-    number = int(_chapter_folders(root)[-1][:2]) if root else 10
+def done_chapters():
+    """the folders of the chapters done, in the order of PARTS. The counts and the numbers of the README come from PARTS alone, so that a
+    chapter folder that PARTS does not list yet changes neither"""
+    return [entry for _, _, chapters in PARTS for entry in chapters if not isinstance(entry, tuple)]
+
+
+def planned_pages():
+    """(number, title, path) of every planned chapter, numbered after the last chapter done, in the order of PARTS"""
+    number = int(done_chapters()[-1][:2])
     out = []
     for _, _, chapters in PARTS:
         for entry in chapters:
@@ -630,15 +636,18 @@ def number_word(k):
     return tens[k // 10 - 2] + ("-" + ones[k % 10] if k % 10 else "")
 
 
-def chapters_block(root):
+def chapters_block(root, planned_parts=False):
     """the chapters of the README of the repository, one table for each part: for the parts done, each chapter with <n> after 10 ms at its
     own optimum from the default initial temperature, the population outside the axial ground level there, 1 - P0, and the initial
-    temperatures it has been optimized for; for the planned parts, the title of each chapter, linked to its page in planned/"""
+    temperatures it has been optimized for; for the planned parts (planned_parts=True), the title of each chapter, linked to its page in
+    planned/"""
     from . import optimize as O, parameters as par
-    planned = {title: (number, path) for number, title, path in planned_pages(root)}
+    planned = {title: (number, path) for number, title, path in planned_pages()}
     axis, cloud = (O.load(os.path.join(root, ch, "results"), "optimum.json")["n_10ms"] for ch in ("07_f1_interference", "10_trajectories"))
     out = []
     for title, intro, chapters in PARTS:
+        if all(isinstance(c, tuple) for c in chapters) != planned_parts:
+            continue
         out += ["### %s" % title, "", "*%s*" % intro.replace("{cloud_factor}", factor(cloud / axis)), ""]
         if all(isinstance(c, tuple) for c in chapters):
             out += ["| | chapter |", "|--:|:--|"]
@@ -676,11 +685,12 @@ def thermometry_content(path):
     with open(path, encoding="utf-8") as f:
         th = json.load(f)
     small = lambda x: "%.2f" % x if x >= 0.1 else nval(x)
-    def two(x):                                                     # two significant figures, trailing zeros kept: 6.0, 0.60, 35, 120
-        x = float("%.2g" % x)
-        if x == 0 or abs(x) >= 10:
+    def figs(x, n=2):                                               # n significant figures, trailing zeros kept: 6.0, 0.60, 35, 120
+        x = float("%.*g" % (n, x))
+        if x == 0 or abs(x) >= 10 ** (n - 1):
             return "%.0f" % x
-        return "%.*f" % (1 - int(np.floor(np.log10(abs(x)))), x)
+        return "%.*f" % (n - 1 - int(np.floor(np.log10(abs(x)))), x)
+    two = figs
     b, a, before = th["budget"], th["after"], th["before"]
     design = {r["detuning_GHz"]: r for r in th["detunings"]}[b["detuning_GHz"]]
     clock, sigma = design["clock"], design["sigma"]
@@ -753,13 +763,22 @@ def thermometry_content(path):
     for r in th["detunings"]:
         q = r[b["design"]]
         det.append("| %.0f | %s | %s | %s and %s | %s | %s |" % (
-            r["detuning_GHz"], nval(q["background"]), two(100 * q["background"] / b["red_transfer"]), two(q["powers_uW"][0]),
-            two(q["powers_uW"][1]), two(abs(q["light_shift_kHz"])), nval(r["clock"]["background"])))
+            r["detuning_GHz"], nval(q["background"]), two(100 * q["background"] / b["red_transfer"]), figs(q["powers_uW"][0], 3),
+            figs(q["powers_uW"][1], 3), two(abs(q["light_shift_kHz"])), nval(r["clock"]["background"])))
     names = {"prediction": "prediction after 10 ms", "0.05": "a cloud at ⟨n⟩ = 0.05", "0.1": "a cloud at ⟨n⟩ = 0.1"}
     rea = ["| Cloud | ⟨n⟩ | ⟨n⟩_R read | No atoms left in F = 2 | Residual 10⁻⁴ | Residual 10⁻³ |", "|---|---|---|---|---|---|"]
     for r in th["reach"]:
         rea.append("| %s | %s | %s | %s | %s | %s |" % (
             names[r["label"]], "%.3f" % r["nbar"], "%.3f" % r["eps_0"]["nbar_R"], nval(atoms(r, "0")), nval(atoms(r)), nval(atoms(r, "0.001"))))
+    det_rows = {r["label"]: {q["sigma"]: q["atoms_per_point"] for q in r["noise"]} for r in th["detection"]}
+    if any(r["atoms_per_shot"] != 1000 for r in th["detection"]) or list(det_rows) != ["prediction", "0.05", "0.1"]:
+        raise ValueError("the page counts 10^3 atoms per shot for the three clouds of the reach table")
+    sigmas = list(det_rows["prediction"])
+    noise = ["| Noise of the count per shot | %s |" % " | ".join(names[k] for k in det_rows), "|---|---|---|---|"]
+    for sg in sigmas:
+        noise.append("| %s | %s |" % ("none" if sg == 0 else "%g atom%s" % (sg, "" if sg == 1 else "s"),
+                                      " | ".join(nval(det_rows[k][sg]) for k in det_rows)))
+    values.update(th_count1_factor="%.1f" % (det_rows["prediction"][1.0] / det_rows["prediction"][0.0]))
     par = th["parametric"]
     minus = lambda x: ("−%.0f" if x < 0 else "%.0f") % abs(x)
     values.update(th_par_2nuz="%.0f" % (2 * par["nu_z_kHz"]), th_par_nur="%.1f" % par["nu_r_kHz"],
@@ -767,7 +786,8 @@ def thermometry_content(path):
                   th_par_Sz=minus(par["S_z_dB"]), th_par_Sr=minus(par["S_r_dB"]), th_par_rise="%.0f" % (100 * par["rise"]),
                   th_par_Sprobe=minus(par["S_probe_dB"]),
                   th_par_nu1m="%.0f" % par["S_nu_1m_Hz_per_rtHz"], th_par_Lphi=minus(par["S_phi_dB"] - 10 * np.log10(2)))
-    return values, {"thermometry": "\n".join(rows), "thermometry_detuning": "\n".join(det), "thermometry_reach": "\n".join(rea)}
+    return values, {"thermometry": "\n".join(rows), "thermometry_detuning": "\n".join(det), "thermometry_reach": "\n".join(rea),
+                    "thermometry_detection": "\n".join(noise)}
 
 
 def root_content(root):
@@ -821,9 +841,8 @@ def headline_content(root):
         P0 = o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0]
         rows.append("| [%s. %s](../%s/README.md) | %s | %s | %s | %.1f | %s |" % (number, title, chapter, before, n10, excited(P0),
                                                                           o["settings"]["Delta_MHz"], ratio3(o["settings"]["ratio"])))
-    blocks = {"headline": "\n".join(rows), "chapters": chapters_block(root)}
-    done = [d for d in os.listdir(root) if d[:2].isdigit() and os.path.isdir(os.path.join(root, d))]
-    values = {"done_count": number_word(len(done)).capitalize(), "planned_count": number_word(len(planned_pages(root)))}
+    blocks = {"headline": "\n".join(rows), "chapters": chapters_block(root), "roadmap": chapters_block(root, planned_parts=True)}
+    values = {"done_count": number_word(len(done_chapters())).capitalize(), "planned_count": number_word(len(planned_pages()))}
     from . import figures
     latest = figures.latest_chapter(root, on_axis=True)
     setup, blocks["approximations"] = _setup_content(root)

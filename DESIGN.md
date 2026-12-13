@@ -17,7 +17,7 @@ Frequencies are quoted as ν = ω/2π, with the symbols of the table. A detuning
 
 ## Cooling scheme
 
-To our knowledge the lowest axial occupation reported inside a hollow-core fiber is ⟨n⟩ = 0.25, after Raman sideband cooling of ⁸⁵Rb [Leong 2020]. This study designs for the fiber a scheme that has not been used there, continuous cooling by electromagnetically induced transparency (EIT). The table lists the cooling reported inside hollow-core fibers.
+Raman sideband cooling of ⁸⁵Rb inside a hollow-core fiber has reached ⟨n⟩ = 0.25 [Leong 2020]. This study designs for the fiber a scheme that has not been used there, continuous cooling by electromagnetically induced transparency (EIT). The table lists the cooling reported inside hollow-core fibers.
 
 | Motion and method | Result |
 |---|---|

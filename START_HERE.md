@@ -269,6 +269,7 @@ The shared code:
 | [`core/slow_test_force.py`](core/slow_test_force.py) | the convergence of the radial force of chapters 9 and 10 in its numerical parameters. It takes several minutes, so `run_checks.py` skips it and it is run by hand |
 | [`tools/fringe_filter.py`](tools/fringe_filter.py) | removal of periodic interference fringes from a camera image by a two-dimensional Fourier notch filter, with a self-test. The filter acts on the image divided by its envelope, at the points of the fringe lattice of the camera |
 | [`tools/fiber_figures.py`](tools/fiber_figures.py) | the figures of the fiber photographs: the fiber face and the guided light under the microscope. The profiles of the guided light against a Gaussian mode and a flat-topped hexagon with logistic edges, with a three-dimensional view of the profile and both fits. |
+| [`tools/lattice_image.py`](tools/lattice_image.py) | Fig. 3 of the README, the atoms in the lattice above the fiber tip. It reads the camera frame back from the figure received, through its color bar, and draws it with one scale on both axes, with a self-test |
 | [`tools/camera_palette.txt`](tools/camera_palette.txt) | the false colors in which the camera saved the photographs of the guided light, one RGB triple per count from 0 to 255, read by `tools/fiber_figures.py` |
 | [`tools/thermometry.py`](tools/thermometry.py) | the sideband thermometry of [`docs/THERMOMETRY.md`](docs/THERMOMETRY.md): the Raman spectrum of the cloud of chapter 10 before and after the cooling, and the ratio of its sidebands, with a self-test |
 

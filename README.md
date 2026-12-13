@@ -2,11 +2,11 @@
 
 [![tests](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/actions/workflows/tests.yml/badge.svg)](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/actions/workflows/tests.yml) [![release](https://img.shields.io/github/v/release/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling)](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Here I design ground-state cooling of the axial motion of atoms in an optical lattice inside a hollow-core photonic crystal fiber. The first scheme is EIT sideband cooling of ⁸⁷Rb on the D1 line. Its Λ system uses the clock pair |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ of trapped-atom clocks (Fig. 1). Each chapter refines the model by one physical effect and optimizes the settings again for the mean axial occupation ⟨n⟩ after 10 ms.
+Here I design ground-state cooling of the axial motion of atoms in an optical lattice inside a hollow-core photonic crystal fiber. The first scheme is EIT sideband cooling of ⁸⁷Rb on the D1 line. Its Λ system uses the clock pair |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ of trapped-atom clocks (Fig. 1). After the theory of chapter 0, each chapter refines the model by one physical effect and optimizes the settings again for the mean axial occupation ⟨n⟩ after 10 ms.
 
 **Status.** Every cooling number here is computed, and no atoms have yet been cooled in the fiber. The atoms are loaded into the lattice above the fiber tip and trapped there (Fig. 3), and their transport into the core is under test.
 
-**Result.** Followed as quantum trajectories, a thermal cloud at 200/30 µK in the core reaches ⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> after 10 ms of EIT cooling ([chapter 10](10_trajectories/README.md)). To my knowledge the lowest axial occupation reported inside a hollow-core fiber is 0.25, after Raman sideband cooling of ⁸⁵Rb ([benchmark](docs/APPLICATIONS.md#the-prediction-beside-the-measured-benchmark)).
+**Result.** Followed as quantum trajectories, a thermal cloud at 200/30 µK in the core reaches ⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> after 10 ms of EIT cooling ([chapter 10](10_trajectories/README.md)). The model counts the <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution bound within the inner core, and <!--v:c10_trapped-->97.9<!--/v--> percent of these stay trapped. Raman sideband cooling of ⁸⁵Rb inside a hollow-core fiber has reached ⟨n⟩ = 0.25 ([benchmark](docs/APPLICATIONS.md#the-prediction-beside-the-measured-benchmark)).
 
 ![EIT cooling of an atom in a fiber lattice](images/concept.png)
 
@@ -22,7 +22,7 @@ The atoms are cooled in a magneto-optical trap (Fig. 4) and a molasses, then tra
 
 ![⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip](images/apparatus/atoms_in_lattice_40ms.png)
 
-*__Fig. 3. ⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip.__ The atoms form the bright column along the lattice beams 40 ms after their loading, with the background subtracted. Each camera pixel is drawn about four times taller than wide. Image courtesy of L. Razzai and F. Nasoni, University of Bologna.*
+*__Fig. 3. ⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip.__ The atoms form the bright column along the lattice beams 40 ms after their loading, with the background subtracted. Both axes have one scale of about 11 µm per camera pixel at the atoms. x runs across the lattice from the center of the column, and z along it from the bottom of the frame. The frame is cropped to 1.5 mm on each side of the column ([drawing](tools/lattice_image.py)). Image courtesy of L. Razzai and F. Nasoni, University of Bologna.*
 
 <img src="images/apparatus/mot_chamber_viewport.jpg" alt="The magneto-optical trap through a viewport" width="340">
 
@@ -76,7 +76,7 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 
 ### Part II. Dark states and the magnetic field
 
-*From chapter 6, the magnetic field along the fiber becomes a setting of the search. The second Λ system and the paths through F′ = 1 are kept coherent.*
+*From chapter 6, the magnetic field along the fiber becomes a setting of the search. Chapter 6 treats the second Λ system coherently, and chapter 7 adds the paths through F′ = 1.*
 
 | | chapter | ⟨n⟩ after 10 ms | 1 − P₀ | initial temperatures |
 |--:|:--|--:|--:|:--|
@@ -85,14 +85,23 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 
 ### Part III. A thermal cloud in the core
 
-*From Part II, the atoms spread across the core. There the lattice is shallower and the cooling light weaker.*
+*From chapter 8, the atoms spread across the core. There the lattice is shallower and the cooling light weaker.*
 
 | | chapter | ⟨n⟩ after 10 ms | 1 − P₀ | initial temperatures |
 |--:|:--|--:|--:|:--|
 | 8 | [Frozen three-dimensional cloud](08_cloud/README.md) | 1.0 × 10⁻¹ | 7.1 × 10⁻² | 200/30 µK |
 | 9 | [Radial motion](09_radial_motion/README.md) | 2.9 × 10⁻² | 2.1 × 10⁻² | 200/30 µK |
 | 10 | [Quantum trajectories](10_trajectories/README.md) | 1.8 × 10⁻² | 1.5 × 10⁻² | 200/30 µK |
+<!-- end chapters -->
 
+![⟨n⟩ after 10 ms through the chapters](images/headline.png)
+
+*__Fig. 10. What each refinement costs, and what optimizing again recovers.__ ⟨n⟩ at the optimum of each chapter (filled circles) and at the optimum of the previous chapter in the model of the chapter (open squares).*
+
+<details>
+<summary><b>Parts IV to VI, the planned chapters</b></summary>
+
+<!-- begin roadmap -->
 ### Part IV. Two tones on the AOM, and the effects still omitted
 
 *From chapter 10, the reference design. First come two or three radio-frequency tones on the acousto-optic modulator, which may bring the cloud closer to one atom on the axis. Then come the effects that the model still omits, from the anti-trapped excited state to the scattering of the lattice light. A last step assembles the model of Part IV from those that change ⟨n⟩.*
@@ -135,11 +144,9 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 | 30 | [The D2 line, ⁸⁵Rb and Cs](planned/30_d2_rb85_cs.md) |
 | 31 | [Delta-kick cooling](planned/31_delta_kick.md) |
 | 32 | [Comparison with free space and with other fiber experiments](planned/32_comparisons.md) |
-<!-- end chapters -->
+<!-- end roadmap -->
 
-![⟨n⟩ after 10 ms through the chapters](images/headline.png)
-
-*__Fig. 10. What each refinement costs, and what optimizing again recovers.__ ⟨n⟩ at the optimum of each chapter (filled circles) and at the optimum of the previous chapter in the model of the chapter (open squares).*
+</details>
 
 ## Design choices
 
@@ -166,7 +173,7 @@ michelangelo.dondi@unibo.it · [ORCID 0009-0006-9050-2881](https://orcid.org/000
 
 ## About me
 
-I am Michelangelo Dondi, a PhD candidate in experimental cold-atom physics at the University of Bologna (EU project CRYST³). I work on the transport and cooling of cold ⁸⁷Rb atoms in hollow-core fibers.
+**Michelangelo Dondi.** Probing and controlling atoms through light-shift distributions 🔹 PhD candidate in AMO physics @ University of Bologna 🔹 Incoming research fellow @ University of Florence
 
 This repository was developed with the assistance of Claude Code for coding, documentation and workflow support. The modeling and the scientific decisions are my own.
 

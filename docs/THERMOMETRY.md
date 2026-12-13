@@ -6,7 +6,7 @@ The study predicts the mean axial occupation ⟨n⟩ of the atoms held in the la
 
 ## The sequence
 
-The measurement drives the transition |1,−1⟩ → |2,−1⟩, with Δm = 0. Two Raman beams travel along the fiber in opposite directions, <!--v:th_detuning-->500<!--/v--> GHz below the D2 line at <!--v:th_lambda-->781.25<!--/v--> nm. Their linear polarizations are crossed, and both lie across the fiber. [The Raman transition](#the-raman-transition-and-its-detuning) gives the reasons for these choices. The table lists one run of the sequence.
+The measurement drives the transition |1,−1⟩ → |2,−1⟩, with Δm = 0. Two Raman beams travel along the fiber in opposite directions at <!--v:th_lambda-->781.25<!--/v--> nm. Beam 1 lies <!--v:th_detuning-->500<!--/v--> GHz below the D2 line from F = 1 to the centroid of 5P₃/₂. Their linear polarizations are crossed, and both lie across the fiber. [The Raman transition](#the-raman-transition-and-its-detuning) gives the reasons for these choices. The table lists one run of the sequence.
 
 | Step | Action | Purpose |
 |---|---|---|
@@ -14,10 +14,10 @@ The measurement drives the transition |1,−1⟩ → |2,−1⟩, with Δm = 0. T
 | 2 | Remove the atoms in F = 2 with a resonant pulse along the fiber | Start the spectroscopy from F = 1 alone |
 | 3 | Raise the axial field to a few gauss | Separate the transitions with Δm = 0 from \|1,0⟩ and \|1,+1⟩, which lie 1.40 and 2.80 MHz/G away |
 | 4 | Apply a Raman pulse at the two-photon detuning δ | Transfer atoms on the carrier or on one sideband |
-| 5 | Count the atoms in F = 2, then all the atoms | The transfer, and the survival of the cooling |
+| 5 | Count the atoms in F = 2, clear them, pump F = 1 into F = 2 and count again | The transfer, out of the atoms read in both counts |
 | 6 | Repeat across both sidebands, and twice far from every line | The spectrum and its background |
 
-The atoms are counted by the absorption of a guided 780 nm probe on the cycling transition. They can also be imaged after the moving lattice carries them back out of the fiber.
+Runs without steps 2 to 4 count all the atoms after the cooling. They give its survival and the share of the atoms in F = 1. The atoms are counted by the absorption of a guided 780 nm probe on the cycling transition. They can also be imaged after the moving lattice carries them back out of the fiber.
 
 ## The ratio of the sidebands
 
@@ -29,13 +29,13 @@ P_{n\to m}(\delta) = \frac{A^{2}}{4} p(r)^{2} M_{nm} \left|F(\delta-\delta_{nm})
 
 Both beams are guided, so that the two-photon Rabi frequency follows the profile p(r) of the guided mode ([the apparatus](APPARATUS.md#the-guided-mode)). The frequency δ_nm is that of the transition between the levels n and m of the local site. F is the Fourier transform of w, with F(0) = 1. The beams counter-propagate. The Lamb–Dicke parameter is therefore η_R = 2η(λ_D1/λ_R) p(r)^(−1/4), twice that of one photon at λ_R. Here η is that of one photon of the cooling light. On the axis η_R = <!--v:th_eta-->0.22<!--/v-->.
 
-The area of a sideband is its integral over δ. By Parseval's theorem the envelope enters it through a factor common to all lines. The motion of the resonance during the pulse does not enter it at all. The ratio of the red area (m = n − 1) to the blue area (m = n + 1) is
+The area of a sideband is its integral over δ. For a weak pulse the envelope enters it through a factor common to all lines, by Parseval's theorem. A shift of the resonance during the pulse does not enter it either, as long as the coupling stays fixed. The ratio of the red area (m = n − 1) to the blue area (m = n + 1) is
 
 ```math
 R = \frac{\sum_n p_n M_{n,n-1}}{\sum_n p_n M_{n,n+1}} = \frac{\langle n\rangle}{\langle n\rangle+1}. \qquad (2)
 ```
 
-For a thermal distribution Eq. (2) is exact at any η_R. Detailed balance gives $`p_{n+1} = q p_n`$. The matrix elements are symmetric, $`M_{n,n+1} = M_{n+1,n}`$. Hence R = q. For any other distribution Eq. (2) holds to order η_R². The self-test of [`tools/thermometry.py`](../tools/thermometry.py) checks both statements and the theorem of Parseval.
+For a thermal distribution Eq. (2) is exact at any η_R. Detailed balance gives $`p_{n+1} = q p_n`$. The matrix elements are symmetric, $`M_{n,n+1} = M_{n+1,n}`$. Hence R = q. For any other distribution Eq. (2) holds at leading order in η_R, with corrections of relative order η_R². The self-test of [`tools/thermometry.py`](../tools/thermometry.py) checks both statements and the theorem of Parseval.
 
 ## The predicted spectrum
 
@@ -87,22 +87,22 @@ At a fixed pulse the power of each beam grows as Δ_R. The table lists the backg
 <!-- begin thermometry_detuning -->
 | Δ_R/2π below D2 (GHz) | b, crossed linear | b / red peak (%) | Power per beam (µW) | Differential light shift (kHz) | b, clock transition |
 |---|---|---|---|---|---|
-| 30 | 9.4 × 10⁻⁴ | 29 | 6.0 and 9.1 | 35 | 3.3 × 10⁻¹ |
-| 100 | 3.3 × 10⁻⁴ | 10 | 23 and 26 | 10 | 3.9 × 10⁻¹ |
-| 300 | 1.2 × 10⁻⁴ | 3.6 | 70 and 73 | 3.3 | 4.4 × 10⁻¹ |
-| 500 | 7.3 × 10⁻⁵ | 2.2 | 110 and 120 | 1.9 | 4.7 × 10⁻¹ |
-| 1000 | 4.0 × 10⁻⁵ | 1.2 | 210 and 220 | 0.91 | 6.3 × 10⁻¹ |
-| 3000 | 1.9 × 10⁻⁵ | 0.60 | 430 and 430 | 0.26 | 6.7 × 10⁻¹ |
+| 30 | 9.4 × 10⁻⁴ | 29 | 6.03 and 9.09 | 35 | 3.3 × 10⁻¹ |
+| 100 | 3.3 × 10⁻⁴ | 10 | 23.0 and 26.2 | 10 | 3.9 × 10⁻¹ |
+| 300 | 1.2 × 10⁻⁴ | 3.6 | 70.0 and 73.0 | 3.3 | 4.4 × 10⁻¹ |
+| 500 | 7.3 × 10⁻⁵ | 2.2 | 114 and 117 | 1.9 | 4.7 × 10⁻¹ |
+| 1000 | 4.0 × 10⁻⁵ | 1.2 | 213 and 215 | 0.91 | 6.3 × 10⁻¹ |
+| 3000 | 1.9 × 10⁻⁵ | 0.60 | 431 and 432 | 0.26 | 6.7 × 10⁻¹ |
 <!-- end thermometry_detuning -->
 
-At <!--v:th_detuning-->500<!--/v--> GHz the background is <!--v:th_b-->7.3 × 10⁻⁵<!--/v--> per atom, <!--v:th_share-->2.2<!--/v--> percent of the red peak after 10 ms. It is then comparable with a residual of 10⁻⁴ in F = 2 after step 2. A larger detuning therefore lowers the total background little. This background is that of an atom on the axis, where the beams are most intense. Averaged over the atoms of the cloud the intensity is <!--v:th_mean_profile-->70<!--/v--> percent of that on the axis. The page keeps the value on the axis as a conservative estimate. In the model both beams follow the Blackman envelope, and at its peak they carry <!--v:th_P1-->114<!--/v--> and <!--v:th_P2-->117<!--/v--> µW. The light shift of the ground states is <!--v:th_shift_common-->141<!--/v--> kHz, <!--v:th_shift_depth-->1.3<!--/v--> percent of the depth of the lattice.
+At <!--v:th_detuning-->500<!--/v--> GHz the background is <!--v:th_b-->7.3 × 10⁻⁵<!--/v--> per atom, <!--v:th_share-->2.2<!--/v--> percent of the red peak after 10 ms. It is then comparable with a residual of 10⁻⁴ in F = 2 after step 2. A larger detuning therefore lowers the total background little. This background is that of an atom on the axis, where the beams are most intense. Averaged over the atoms of the cloud the intensity is <!--v:th_mean_profile-->70<!--/v--> percent of that on the axis. The page keeps the value on the axis as a conservative estimate. In the model both beams follow the Blackman envelope, and at its peak they carry <!--v:th_P1-->114<!--/v--> and <!--v:th_P2-->117<!--/v--> µW. The beams lower both ground states by <!--v:th_shift_common-->141<!--/v--> kHz, <!--v:th_shift_depth-->1.3<!--/v--> percent of the depth of the lattice.
 
 The table lists the light of the design and the reason for each choice.
 
 | Element | Design | Reason |
 |---|---|---|
-| Laser | One 780 nm laser at <!--v:th_lambda-->781.25<!--/v--> nm, <!--v:th_detuning-->500<!--/v--> GHz below the D2 line. Its temperature is stabilized to a few millikelvin | A drift of 1 GHz changes the pulse area by about <!--v:th_drift-->0.2<!--/v--> percent. The laser needs no lock to an atomic line |
-| Two frequencies | A fiber electro-optic modulator adds the ground splitting of 6.835 GHz plus δ as a sideband of one beam. A filter keeps this sideband alone | The difference of the two frequencies follows the microwave source. The linewidth of the laser cancels |
+| Laser | One 780 nm laser at <!--v:th_lambda-->781.25<!--/v--> nm for beam 1, <!--v:th_detuning-->500<!--/v--> GHz below the D2 line. The design stabilizes its temperature to a few millikelvin | A drift of 1 GHz changes the pulse area by about <!--v:th_drift-->0.2<!--/v--> percent at fixed powers. The laser needs no lock to an atomic line. Its tuning with temperature and current and its mode hops remain to be measured |
+| Two frequencies | Beam 1 drives F = 1 and has the higher frequency. Beam 2 is the first lower sideband of a fiber electro-optic modulator, below beam 1 by the frequency of the carrier plus δ. A filter keeps this sideband alone | At the field B of step 3 the carrier lies at 6834.683 MHz − (1.40 MHz/G) B to first order, before the light shifts. The carrier measured at that field sets the microwave frequency. The frequency noise of the laser cancels, up to that accumulated over the difference of the two optical paths |
 | Guiding | The hollow-core fiber guides 780 nm as well as 795 nm | The model gives both beams the guided mode of the cooling light |
 
 Beams 300 GHz below the D1 line and beams from the 1064 nm lattice laser are the alternatives. Their comparison is left for later.
@@ -111,7 +111,7 @@ The transition moves with the axial field by <!--v:th_field-->1.40<!--/v--> kHz/
 
 ## The coldest cloud the measurement reads
 
-Each sideband is sampled at <!--v:th_n_side-->9<!--/v--> points from <!--v:th_from-->80<!--/v--> to <!--v:th_to-->320<!--/v--> kHz, <!--v:th_spacing-->30<!--/v--> kHz apart. Two points far from every line measure the background. The sum over the points of a sideband less the background gives its area. A point with N atoms in |1,−1⟩ carries the binomial uncertainty of its count. The atoms of a point are summed over its shots. The table gives the atoms per point that read ⟨n⟩ to ±<!--v:th_precision-->20<!--/v--> percent at <!--v:th_detuning-->500<!--/v--> GHz.
+Each sideband is sampled at <!--v:th_n_side-->9<!--/v--> points from <!--v:th_from-->80<!--/v--> to <!--v:th_to-->320<!--/v--> kHz, <!--v:th_spacing-->30<!--/v--> kHz apart. Two points far from every line measure the background. The sum over the points of a sideband less the background gives its area. A point with N atoms in |1,−1⟩ carries the binomial uncertainty of its count. The atoms of a point are summed over its shots. The table gives the atoms per point for a statistical uncertainty of ±<!--v:th_precision-->20<!--/v--> percent on ⟨n⟩_R at <!--v:th_detuning-->500<!--/v--> GHz.
 
 <!-- begin thermometry_reach -->
 | Cloud | ⟨n⟩ | ⟨n⟩_R read | No atoms left in F = 2 | Residual 10⁻⁴ | Residual 10⁻³ |
@@ -123,7 +123,17 @@ Each sideband is sampled at <!--v:th_n_side-->9<!--/v--> points from <!--v:th_fr
 
 A cloud at ⟨n⟩ = 0.05 is read as 0.05 ± 0.01 with <!--v:th_atoms_mid-->1.5 × 10³<!--/v--> atoms per point at a residual of 10⁻⁴. The <!--v:th_points-->20<!--/v--> points of one spectrum then hold <!--v:th_total_mid-->3.0 × 10⁴<!--/v--> atoms. The prediction after 10 ms needs <!--v:th_atoms_pred-->5.7 × 10³<!--/v--> atoms per point. A residual of 10⁻³ multiplies these numbers by <!--v:th_res_mid-->2.2<!--/v--> and <!--v:th_res_pred-->3.5<!--/v-->. Fig. 17b gives the atoms per point against ⟨n⟩. The ±<!--v:th_precision-->20<!--/v--> percent is one standard deviation of ⟨n⟩_R under ideal binomial counting, propagated to first order. The numbers hold for atoms spread equally over the points and for a known number of atoms in |1,−1⟩ at every shot. For the cloud at ⟨n⟩ = 0.05 the two background points count <!--v:th_bg_counts_mid-->0.52<!--/v--> atoms on average. They count none in <!--v:th_bg_zero_mid-->59<!--/v--> percent of the spectra. A joint binomial likelihood of all the points then gives the interval of ⟨n⟩. Interleaved shots without the Raman pulse measure the count in F = 2 that the removal leaves. Shots that count all the atoms calibrate their number.
 
-The counting of the atoms in F = 2 must add less noise than the binomial counts. With 10³ atoms per shot the red points of a cloud at ⟨n⟩ = 0.05 transfer <!--v:th_red_atoms_mid-->2.9<!--/v--> atoms on average, background included. The noise of the count must then stay below about <!--v:th_detect_mid-->1.7<!--/v--> atoms per shot. This limit grows as the square root of the atoms per shot.
+The count of the atoms in F = 2 adds its own noise. With 10³ atoms per shot the red points of a cloud at ⟨n⟩ = 0.05 transfer <!--v:th_red_atoms_mid-->2.9<!--/v--> atoms on average, background included. A count noise of about <!--v:th_detect_mid-->1.7<!--/v--> atoms per shot equals their binomial noise. The table gives the atoms per point with a noisy count, at 10³ atoms per shot.
+
+<!-- begin thermometry_detection -->
+| Noise of the count per shot | prediction after 10 ms | a cloud at ⟨n⟩ = 0.05 | a cloud at ⟨n⟩ = 0.1 |
+|---|---|---|---|
+| none | 5.7 × 10³ | 1.5 × 10³ | 7.6 × 10² |
+| 1 atom | 2.2 × 10⁴ | 3.6 × 10³ | 1.3 × 10³ |
+| 2 atoms | 7.0 × 10⁴ | 9.9 × 10³ | 3.0 × 10³ |
+<!-- end thermometry_detection -->
+
+A noise of 1 atom per shot already multiplies the atoms per point after 10 ms by <!--v:th_count1_factor-->3.8<!--/v-->. The detector is therefore part of the design. Its additive noise is measured on shots without atoms.
 
 ## What limits the reading
 
@@ -131,7 +141,7 @@ The counting of the atoms in F = 2 must add less noise than the binomial counts.
 |---|---|---|
 | The spread of ω_z across the core | Sidebands from <!--v:th_wz_cut-->93<!--/v--> to <!--v:th_wz-->301<!--/v--> kHz | The sum over the points approximates the area. The computed reading uses the same points, so that a line shape near the computed one enters both alike |
 | The radial motion during the pulse | Radial periods of <!--v:th_period-->0.16 to 0.23<!--/v--> ms, against a pulse of <!--v:th_tau-->50<!--/v--> µs | The pulse lasts less than a third of a radial period. The propagation holds each atom at one radius, so it omits how its line and its Rabi frequency change during the pulse |
-| The wings of the carrier | \|F\|² = <!--v:th_leak-->7.5 × 10⁻⁷<!--/v--> at the inner edge of the sidebands | The Blackman envelope, whose side lobes fall below 10⁻⁵ |
+| The wings of the carrier | \|F\|² = <!--v:th_leak-->7.5 × 10⁻⁷<!--/v--> at the inner edge of the sidebands, for a weak pulse | The Blackman envelope, whose side lobes fall below 10⁻⁵. The propagated pulse includes the carrier at the full area |
 | Scattering of the Raman beams | A background of <!--v:th_b-->7.3 × 10⁻⁵<!--/v--> per atom, <!--v:th_share-->2.2<!--/v--> percent of the red peak | The detuning of <!--v:th_detuning-->500<!--/v--> GHz, and the background measured far from every line |
 | Atoms left in F = 2 after step 2 | A residual of 10⁻⁴ adds <!--v:th_res4_pred-->39<!--/v--> percent to the atoms per point after 10 ms | The removal pulse, checked with the Raman beams off |
 | The axial field | The lines move by <!--v:th_field-->1.40<!--/v--> kHz/mG | A field within about <!--v:th_tol_mG-->14<!--/v--> mG of its calibrated value, and the carrier measured between the scans |
