@@ -14,7 +14,7 @@ Every chapter states its model on its own pages. This page gathers what all of t
 
 At the optimum of chapter 8 the change is <!--v:start_cloud-->−1<!--/v--> percent. Each atom of the cloud stays at its radius there ([Initial internal state of chapter 8](../08_cloud/README.md#initial-internal-state)).
 
-* **The temperatures.** The atoms start in thermal distributions at 200 µK radially and 30 µK axially, the temperatures that the adiabatic compression of the molasses into the fiber gives ([Apparatus](APPARATUS.md)). The transport into the fiber is taken to be slow enough for the compression to be adiabatic. Chapters 1 to 7 also start from 100/15 µK and 400/60 µK.
+* **The temperatures.** The atoms start in thermal distributions at 200 µK radially and 30 µK axially, the temperatures estimated for the adiabatic compression of the molasses into the fiber ([Apparatus](APPARATUS.md)). The transport into the fiber is taken to be slow enough for the compression to be adiabatic. Chapters 1 to 7 also start from 100/15 µK and 400/60 µK.
 
 ## The cloud of chapters 8 to 10
 

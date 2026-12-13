@@ -808,17 +808,17 @@ Figure 0.12 shows the two systems at the detuning and the probe ratio of Table 0
 
 | quantity | computed | closed form |
 |---|---|---|
-| minimum of the clock system | <!--v:path_min-->185.5<!--/v--> kHz | <!--v:path_min_cf-->185.6<!--/v--> kHz, Eq. (0.44) |
-| depth of the minimum | <!--v:path_depth-->9.9 × 10⁻⁵<!--/v--> | |
+| minimum of \|A\| of the clock system | <!--v:path_min-->185.5<!--/v--> kHz | <!--v:path_min_cf-->185.6<!--/v--> kHz, Eq. (0.44) |
+| 2\|A\|/S₀ at this minimum | <!--v:path_depth-->9.9 × 10⁻⁵<!--/v--> | |
 | height of the narrow peak | <!--v:path_height-->0.555<!--/v--> S₀ | <!--v:path_height_cf-->0.556<!--/v--> S₀, Eq. (0.45) |
 
-The paths vanish at <!--v:path_zero2-->114.5<!--/v--> and <!--v:path_zero1-->488.0<!--/v--> kHz. On the carrier the clock system scatters <!--v:path_carrier-->3.8 × 10⁻⁵<!--/v--> S₀, where one path scatters nothing.
+The paths vanish at <!--v:path_zero2-->114.5<!--/v--> and <!--v:path_zero1-->488.0<!--/v--> kHz. On the carrier the clock system scatters <!--v:path_carrier-->3.8 × 10⁻⁵<!--/v--> S₀, where one path scatters nothing. The rate −2 Im A never exceeds 2|A|. Eq. (0.46) therefore bounds the rate at the minimum of |A|. The rate itself can be lower elsewhere, as on the carrier.
 
 ![The two paths of each Λ system](images/fig12_paths.png)
 
 *__Fig. 0.12. The two paths of each Λ system.__ The detuning is Δ/2π = <!--v:Delta-->250<!--/v--> MHz and the probe ratio is Ω_p/Ω_c = <!--v:ratio-->0.015<!--/v-->. The control is lowered to Ω_c/2π = <!--v:path_Oc-->15.63<!--/v--> MHz, and the offset of the second system is δ_Z/2π = <!--v:path_dz-->24<!--/v--> kHz. These place both narrow peaks on the red sideband. All panels are against the offset ν of the probe from the dark resonance of the clock pair without the path through F′ = 1. (a, b) The modulus of the amplitude of each path and of their sum. The amplitude of a path is b_k[(ν − H)⁻¹b]_k of [`core/spectrum.py`](../core/spectrum.py). The unit is S₀/2 of the probe of the clock system. (c, d) Their phases. (e) The excitation rate of each system with both paths and with the same light without the path through F′ = 1 (dotted). The unit is S₀ of the probe of the clock system.*
 
-**Discussion.** The path through F′ = 1 moves every feature of the Fano profile [1], in ways that Eqs. (0.42) to (0.46) quantify. It lifts the zero to a finite minimum of universal depth. It adds to the light shift and to the width of the narrow resonance. It lowers the height of the narrow resonance. All of these scale with Δ/(Δ + ω′_hfs), so they are a few percent at the optima of chapter 7. The settings must be found with the paths included, since the light shift through F′ = 1 alone moves the narrow peak by more than its width.
+**Discussion.** The path through F′ = 1 moves every feature of the Fano profile [1], in ways that Eqs. (0.42) to (0.46) quantify. It lifts the zero of |A| to a finite minimum of universal depth. It adds to the light shift and to the width of the narrow resonance. It lowers the height of the narrow resonance. All of these scale with Δ/(Δ + ω′_hfs), so they are a few percent at the optima of chapter 7. The settings must be found with the paths included, since the light shift through F′ = 1 alone moves the narrow peak by more than its width.
 
 ### 0.28 Reading the Fano figures of chapters 6 and 7
 
@@ -829,7 +829,7 @@ Figures 6.5 and 7.5 show the clock system. Figs. 6.6 and 7.6 show both systems. 
 | 6 | −δ_eff = <!--v:min6-->+4.2<!--/v--> kHz |
 | 7 | Ω_c²/(2Δ + ω′_hfs) − δ_eff = <!--v:min7_a-->62<!--/v--> − <!--v:min7_b-->26<!--/v--> = <!--v:min7-->36<!--/v--> kHz |
 
-1. **The minimum of the sum is the dark state.** It lies where the moduli of the broad and the narrow amplitudes are equal and their phases differ by π. In chapter 6 there is one path per system. The minimum is the dark resonance of Sect. 0.6, and its small depth comes from the rate at which the other tones empty |2,+1⟩. In chapter 7 it is the zero δ₀ of Eq. (0.44) lifted off the real axis, with the depth of Eq. (0.46). The minimum of the second system lies δ_Z higher.
+1. **The minimum of the modulus of the sum marks the dark resonance.** It lies where the moduli of the broad and the narrow amplitudes are equal and their phases differ by π. In chapter 6 there is one path per system. The minimum is the dark resonance of Sect. 0.6, and its small depth comes from the rate at which the other tones empty |2,+1⟩. In chapter 7 it is the zero δ₀ of Eq. (0.44) lifted off the real axis, with the depth of Eq. (0.46). The minimum of the second system lies δ_Z higher.
 2. **The zeros of single paths are not dark states.** In Fig. 7.6 the path through F′ = 2 alone (dashed) vanishes just below the minimum of the sum. The path through F′ = 1 alone (dash-dotted) vanishes above the narrow peak, where the sum is large. Each marks the superposition dark on that path only.
 3. **The narrow peak lies a light shift above the minimum.** The control sets the distance. With one path it is the light shift of Eq. (0.10). With two paths it is the closed form of Sect. 0.27. The second system has its peak closer to its minimum by the factor of Eq. (0.37). The field offsets its minimum by δ_Z, so that both peaks reach the red sideband (Sect. 0.21).
 4. **The height and the width of the narrow peak.** With one path the peak is S₀ high and γ₊ wide, as in Eq. (0.16). The decay of |2,+1⟩ through the other tones lowers and widens it a little. With two paths Eq. (0.45) gives the height and the width of Sect. 0.27 gives the width. The second system has a stronger probe leg. It peaks about three times higher in units of S₀ of the clock probe.
