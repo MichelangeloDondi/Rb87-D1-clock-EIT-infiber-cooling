@@ -88,7 +88,7 @@ Each emitted photon kicks the atom by ħku along the axis. In the Lamb–Dicke r
 | σ | 2/5 | 3E_R/5 |
 | π | 1/5 | 4E_R/5 |
 
-Nothing cools the radial motion (Sect. 0.9). This heating therefore accumulates, but each kick is far below the thermal radial energy (Fig. 10.6).
+Nothing cools the radial motion (Sect. 0.9). This heating therefore accumulates. Each kick is far below the thermal radial energy (Fig. 10.6).
 
 The trajectories hold the joint state of the internal sublevels, the axial levels and the radius. The quasi-static description of [chapter 9](../09_radial_motion/README.md#the-dressed-states-along-an-orbit) reduces it to ⟨n⟩ at each radius. An atom cooled into |D, 0⟩ in the region of best cooling reaches the weakly lit edge still dark and in its axial ground level. It leaves this state only through a photon, which the weak light there makes rare. Its photons, heating and kicks come where the light excites it. Its force is Eq. (3) of chapter 9 with its own axial state, which changes at each photon. The difference between the two descriptions measures these correlations (Fig. 10.2).
 

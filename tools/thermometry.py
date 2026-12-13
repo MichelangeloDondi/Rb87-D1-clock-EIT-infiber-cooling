@@ -6,7 +6,7 @@ should show before and after the cooling, the ratio of its sidebands, and what l
     python tools/thermometry.py --draw       the figure again from images/thermometry.json
     python tools/thermometry.py --self-test  the identities that the page rests on, without the model of the cloud
 
-The transition. Two counter-propagating Raman beams along the fiber, both of circular polarization sigma+ about the axial field, drive
+The transition. Two counter-propagating Raman beams along the fiber, of crossed linear polarizations across the fiber, drive
 |1,-1> -> |2,-1> (Delta m = 0) at the detuning Delta_R below the D1 line. The clock transition |1,-1> -> |2,+1> (Delta m = +2) is not used:
 for a ground state of J = 1/2 the two-photon operator far from resonance is a scalar plus a vector in the electron spin, which cannot change
 m_F by two, so that its coupling arises only through the hyperfine splitting of the excited states and falls as 1/Delta_R^2, as the
@@ -56,6 +56,17 @@ behind, RESIDUALS. reach() gives the uncertainty of <n>_R = R / (1 - R) per atom
 the same cloud with every <n>_o scaled to the means TARGET_NBAR and REACH_NBAR, and the atoms per point that read <n> to the relative
 uncertainty PRECISION. The transition moves with the axial field by mu_B B / h (g_F = +-1/2), and a shift of every line moves the points
 against the sidebands: the tolerance on the field is the shift that changes <n>_R by BIAS_LIMIT.
+
+The noise of the lattice. A fractional fluctuation epsilon(t) of the lattice depth, of one-sided spectral density S(f) per Hz, changes the
+spring constant of a motion of frequency nu by the same fraction and drives n -> n +- 2, so that d<n>/dt = Gamma_p (<n> + 1/2) with Gamma_p
+= pi^2 nu^2 S(2 nu) [Savard, O'Hara and Thomas, Phys. Rev. A 56, R1095 (1997)]. A displacement x0(t) of the sites, of one-sided density
+S_x(f), drives n -> n +- 1, so that d<n>/dt = m omega^3 S_x(nu) / (4 hbar); the sites move by phi / 2k_L when the relative phase phi of the
+two lattice beams changes. Against the cooling, which relaxes <n> to n_ss at the rate W, the stationary <n> rises by Gamma_p (<n> + 1/2) / W
+and by m omega^3 S_x / (4 hbar W). parametric() gives, on the axis: the densities at 2 nu_z and of phi at nu_z that raise the stationary <n>
+of chapter 7 by PARAMETRIC_RISE; the density at 2 nu_z that raises it by PARAMETRIC_PROBE, a calibrated heating that reads the cooling rate;
+and the density at 2 nu_r that raises the radial energy, which the light does not cool, by PARAMETRIC_RISE in 10 ms. W is the decay rate of
+<n> - n_ss over PARAMETRIC_FIT_MS. The decay is faster before (PARAMETRIC_EARLY_MS), and the slowest rate gives the largest rise and so the
+strictest levels.
 """
 import argparse
 import json
@@ -97,6 +108,11 @@ BACKGROUND_POINTS = 2                  # points of the background, far from ever
 TARGET_NBAR = (0.05, 0.1)              # mean occupations of the reach table besides the prediction after 10 ms
 D2_A_MHZ, D2_B_MHZ = 84.7185, 12.4965  # the hyperfine constants A and B of 5P3/2 [Steck, Table 5]
 TABLE_MS = (0.1, 0.3, 1.0, 3.0, 10.0)  # the cooling times of the table of the page
+PARAMETRIC_RISE = 0.1                  # the rise of the stationary <n> on the axis and of the radial energy in 10 ms due to lattice noise
+PARAMETRIC_PROBE = 1.0                 # the rise of the stationary <n> on the axis that a calibrated noise of the depth produces
+PARAMETRIC_FIT_MS = (5.0, 10.0)        # the times of the curve of chapter 7 over which the decay rate W of <n> - n_ss is fitted
+PARAMETRIC_EARLY_MS = (1.0, 2.0)       # the times over which its earlier, faster decay rate is fitted for comparison
+CHAPTER7 = os.path.join(ROOT, "07_f1_interference", "results", "optimum.json")
 SPAN_KHZ, STEP_KHZ = 450.0, 0.25       # the half width and the step of the spectrum
 EDGE_KHZ = 80.0                        # the red and blue sidebands are read beyond this distance from the carrier
 
@@ -213,6 +229,41 @@ def raman_rates(detuning_GHz, transition, hyperfine=1.0, fine=1.0):
     return out
 
 
+def decay_rate(t_s, n, n_ss, window_s):
+    """the rate W of the exponential decay of n - n_ss, fitted by least squares to its logarithm at the times within window_s"""
+    t_s, n = np.asarray(t_s, float), np.asarray(n, float)
+    keep = (t_s >= window_s[0]) & (t_s <= window_s[1])
+    return float(-np.polyfit(t_s[keep], np.log(n[keep] - n_ss), 1)[0])
+
+
+def parametric():
+    """the noise of the lattice on the axis: the axial and radial frequencies; the decay rates of <n> - n_ss at the optimum of chapter 7,
+    late (W) and early; the largest one-sided densities of the fractional noise of the depth (1/Hz and dB/Hz) at 2 nu_z and 2 nu_r that
+    raise the stationary <n> and the radial energy after 10 ms by PARAMETRIC_RISE; the density at 2 nu_z that raises the stationary <n>
+    by PARAMETRIC_PROBE; and the largest densities of the displacement of the sites (m^2/Hz), of the relative phase of the two lattice
+    beams (rad^2/Hz) and of the frequency of the laser across 1 m of optical path (Hz^2/Hz) at nu_z for the rise PARAMETRIC_RISE"""
+    import config
+    from core import constants as K, trap
+    with open(CHAPTER7) as f:
+        c7 = json.load(f)
+    n_ss, t_s = float(c7["n_ss"]), np.array(c7["times_us"]) * 1e-6
+    W = decay_rate(t_s, c7["n_t"], n_ss, [1e-3 * x for x in PARAMETRIC_FIT_MS])
+    W_early = decay_rate(t_s, c7["n_t"], n_ss, [1e-3 * x for x in PARAMETRIC_EARLY_MS])
+    nu_z, nu_r = 1e3 * trap.axial_frequency_kHz(), 1e3 * trap.radial_frequency_kHz()
+    gamma = lambda x: W * x * n_ss / ((1 + x) * n_ss + 0.5)       # Gamma_p that raises the stationary <n> to (1 + x) n_ss
+    gamma_z, gamma_probe = gamma(PARAMETRIC_RISE), gamma(PARAMETRIC_PROBE)
+    gamma_r = np.log(1 + PARAMETRIC_RISE) / 10e-3
+    S_z, S_probe, S_r = gamma_z / (np.pi * nu_z) ** 2, gamma_probe / (np.pi * nu_z) ** 2, gamma_r / (np.pi * nu_r) ** 2
+    S_x = 4 * K.HBAR * PARAMETRIC_RISE * W * n_ss / (K.MASS * (2 * np.pi * nu_z) ** 3)
+    S_phi = (2 * 2 * np.pi / (config.TRAP_WAVELENGTH_NM * 1e-9)) ** 2 * S_x
+    S_nu = S_phi * (K.C / (2 * np.pi)) ** 2       # the frequency noise of the laser that gives S_phi across 1 m of optical path
+    dB = lambda x: float(10 * np.log10(x))
+    return dict(rise=PARAMETRIC_RISE, probe=PARAMETRIC_PROBE, n_ss=n_ss, W_per_s=W, W_early_per_s=W_early, nu_z_kHz=nu_z * 1e-3,
+                nu_r_kHz=nu_r * 1e-3, gamma_z_per_s=gamma_z, gamma_probe_per_s=gamma_probe, gamma_r_per_s=float(gamma_r), S_z_per_Hz=S_z,
+                S_probe_per_Hz=S_probe, S_r_per_Hz=float(S_r), S_z_dB=dB(S_z), S_probe_dB=dB(S_probe), S_r_dB=dB(S_r), S_x_m2_per_Hz=S_x,
+                S_phi_rad2_per_Hz=S_phi, S_phi_dB=dB(S_phi), S_nu_1m_Hz2_per_Hz=S_nu, S_nu_1m_Hz_per_rtHz=float(S_nu ** 0.5))
+
+
 def raman_design(detuning_GHz, transition, A):
     """the pulse of area A at detuning_GHz on the transition: the background b per atom in |1,-1>, the powers of the two beams (uW) that
     give its peak Rabi frequency on the axis at the ratio that minimizes b, and their differential light shift of the transition there
@@ -295,6 +346,35 @@ def self_test():
     spread = np.std(R / (1 - R))
     check("the spread of <n>_R over binomial counts is that of reach() within 3 percent (%.4f against %.4f)"
           % (spread, r["sigma_unit"] / N ** 0.5), abs(spread / (r["sigma_unit"] / N ** 0.5) - 1) < 0.03)
+    # the parametric excitation: the rates n -> n +- 2 of the perturbation (epsilon / 2) m w^2 x^2,
+    # (pi w^2 / 16) S_w(2 w) (n + 1 +- 1)(n +- 1) with S_w = S / 2 pi per unit of angular frequency [Savard 1997], summed over a thermal
+    # distribution, against Gamma (<n> + 1/2)
+    nu, S, nbar = 3.0e5, 1e-12, 0.7
+    w, S_w = 2 * np.pi * nu, S / (2 * np.pi)
+    n = np.arange(600)
+    pn = thermal(nbar, 600)
+    rate = float(np.sum(pn * 2 * np.pi * w ** 2 / 16 * S_w * ((n + 1) * (n + 2) - n * (n - 1))))
+    check("the rates n -> n +- 2 give d<n>/dt = pi^2 nu^2 S(2 nu) (<n> + 1/2)",
+          abs(rate / (np.pi ** 2 * nu ** 2 * S * (nbar + 0.5)) - 1) < 1e-9)
+    check("the same with nu in rad/s instead of Hz fails", abs(rate / (np.pi ** 2 * w ** 2 * S * (nbar + 0.5)) - 1) > 0.5)
+    # the shaking of the sites: a classical oscillator x'' = -w^2 (x - x0(t)) with white x0 of one-sided density S gains the energy
+    # m w^4 S / 4 per unit time, that is m w^3 S / (4 hbar) quanta, over an ensemble of trajectories
+    w, S, dt, steps, paths = 1.0, 1e-3, 0.01, 5000, 4000
+    x, v = np.zeros(paths), np.zeros(paths)
+    noise = np.random.default_rng(2)
+    for _ in range(steps):
+        v += -w ** 2 * (x - noise.normal(0.0, (S / (2 * dt)) ** 0.5, paths)) * dt
+        x += v * dt
+    gain = np.mean(v ** 2 + w ** 2 * x ** 2) / 2 / (steps * dt)
+    check("white shaking of the sites heats a classical oscillator at m w^4 S_x / 4 within 6 percent (%.4g against %.4g)"
+          % (gain, w ** 4 * S / 4), abs(gain / (w ** 4 * S / 4) - 1) < 0.06)
+    check("the same with S_x per unit of angular frequency fails", abs(gain / (w ** 4 * S / (4 * 2 * np.pi)) - 1) > 0.5)
+    ts = np.linspace(0.0, 10e-3, 201)
+    curve = 4.5e-3 + 0.15 * np.exp(-270.0 * ts)
+    check("decay_rate returns the rate of a single exponential",
+          abs(decay_rate(ts, curve, 4.5e-3, (5e-3, 10e-3)) / 270.0 - 1) < 1e-9)
+    check("decay_rate with n_ss 10 percent high does not",
+          abs(decay_rate(ts, curve, 4.95e-3, (5e-3, 10e-3)) / 270.0 - 1) > 0.01)
     return 0 if ok else 1
 
 
@@ -461,6 +541,7 @@ def run():
     out["spectra"] = spectra
     out["table"] = [dict(t_ms=x, nbar=float(np.interp(x, t, n_t)), sem=float(np.interp(x, t, sem_t))) for x in TABLE_MS]
     out["lost_10ms"], out["P0_10ms"] = opt["lost_10ms"], opt["P0_10ms"]
+    out["parametric"] = parametric()
     with open(RESULTS, "w") as f:
         json.dump(out, f, indent=1)
         f.write("\n")

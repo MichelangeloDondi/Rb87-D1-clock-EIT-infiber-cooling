@@ -89,7 +89,7 @@ Every chapter stores its results, so its checks take 1 to 127 s on the continuou
 |:--|:--|
 | **Refinements** | each chapter reports ⟨n⟩ at the optimum of the previous chapter in the refined model, and at its own optimum |
 | **Trapped atoms** | ⟨n⟩ is the mean axial occupation of the atoms still bound in the site. A recoil above the bound levels removes the atom, and the fraction lost in 10 ms is reported with every optimum |
-| **Heating** | only the photons of the cooling light heat the axial motion. The model has no technical heating, such as that from intensity noise |
+| **Heating** | the photons of the cooling light heat the axial motion. The model has no technical heating, such as that from intensity noise. [The noise of the lattice](docs/THERMOMETRY.md#noise-and-modulation-of-the-lattice) gives the levels below which this holds |
 | **Atom position** | up to chapter 7 every atom sits on the fiber axis at the bottom of a lattice site, whereas from chapter 8 the atoms are distributed in three dimensions |
 | **Numbering** | equations, figures and tables are numbered by chapter: Eq. (0.22) is equation 22 of chapter 0, Fig. V1.2 is figure 2 of the validation of chapter 1 |
 | **Units** | the code uses angular frequencies in rad/µs and times in µs. Pages and figures quote frequencies as ω/2π, in MHz or kHz |

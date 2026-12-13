@@ -93,7 +93,7 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 
 ### Part IV. Two tones on the AOM, and the model completed
 
-*From chapter 10, the reference design. First come two or three radio-frequency tones on the acousto-optic modulator, which may recover part of what the cloud loses against one atom on the axis. Then comes the physics that every later number depends on.*
+*From chapter 10, the reference design. First come two or three radio-frequency tones on the acousto-optic modulator, which may bring the cloud closer to one atom on the axis. Then comes the physics that every later number depends on.*
 
 | | chapter |
 |--:|:--|
@@ -147,7 +147,7 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 * **[Lattice wavelength](DESIGN.md#lattice-wavelength).** At 1064 nm the lattice shifts the two clock states nearly alike.
 * **[Ground states](DESIGN.md#ground-states).** The clock resonance moves by 2.8 Hz/mG near zero field, a stretched one by 1.40 or 2.10 kHz/mG.
 * **[Magnetic field direction](DESIGN.md#magnetic-field-direction).** Along the fiber the guided light can be purely σ⁺ or σ⁻.
-* **[Two field configurations](DESIGN.md#two-field-configurations).** At <!--v:hf_B-->+30.0 G<!--/v--> ⟨n⟩ is <!--v:hf_factor-->1.58<!--/v--> times higher than near zero field and rises by 10 percent only at <!--v:hf_axial10-->0.6<!--/v--> G from it ([field noise](docs/MEASUREMENT.md#the-two-optima-of-the-field)).
+* **[Two field configurations](DESIGN.md#two-field-configurations).** At <!--v:hf_B-->+30.0 G<!--/v--> ⟨n⟩ is <!--v:hf_factor-->1.58<!--/v--> times higher than near zero field and rises by 10 percent at <!--v:hf_axial10-->0.6<!--/v--> G from it ([field noise](docs/MEASUREMENT.md#the-two-optima-of-the-field)).
 * **[Frequency generation](DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift).** One laser and two modulators give four phase-coherent tones, beside [sidebands](DESIGN.md#sidebands-of-the-electro-optic-modulator) that the model omits.
 
 ## The model, its limits and its reproduction
