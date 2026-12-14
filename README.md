@@ -177,7 +177,7 @@ I study how light can be used to control, cool and probe atoms. My experiments a
 
 Francesco Minardi coordinated the [CRYST³ consortium](https://www.unibo.it/en/research/projects-and-initiatives/research-projects-horizon-2020/586/687/8544), which co-funded my PhD. My fellowship in Florence will be funded from [TICTOCGRAV](https://cordis.europa.eu/project/id/772126), an ERC Consolidator Grant led by Nicola Poli as principal investigator.
 
-michelangelo.dondi@unibo.it · [ORCID 0009-0006-9050-2881](https://orcid.org/0009-0006-9050-2881)
+michelangelo.dondi@unibo.it · [ORCID 0009-0006-9050-2881](https://orcid.org/0009-0006-9050-2881) · [Teaching materials](https://github.com/MichelangeloDondi/Geometria_dal_piano_allo_spazio) · [Research profile](https://github.com/MichelangeloDondi)
 
 I developed the physical model and am responsible for the assumptions and interpretation. I used Claude Code and ChatGPT for programming, numerical checks and editing the documentation.
 
