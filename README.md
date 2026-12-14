@@ -2,15 +2,15 @@
 
 [![tests](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/actions/workflows/tests.yml/badge.svg)](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/actions/workflows/tests.yml) [![release](https://img.shields.io/github/v/release/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling)](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-I designed a scheme for axial ground-state cooling of ⁸⁷Rb atoms in an optical lattice inside a hollow-core photonic crystal fiber. The scheme exploits electromagnetically induced transparency (EIT) on the D1 line. The two ground states of the Λ system form the trapped-atom clock pair |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ (Fig. 1). Chapter 0 derives the cooling rates. Chapters 1–10 add physical effects in stages and optimize the settings to minimize the mean axial occupation ⟨n⟩ after 10 ms.
+I built a moving 1064 nm optical lattice to transport ⁸⁷Rb atoms into a hollow-core fiber. We have trapped atoms above the fiber tip and are testing transport into the core. I designed a cooling scheme for the atoms inside the fiber using electromagnetically induced transparency (EIT) on the D1 line.
 
-**Experimental status.** The cooling results below are predictions. In-fiber cooling remains to be demonstrated on this apparatus. The atoms are loaded into the lattice above the fiber tip and trapped there (Fig. 3), and their transport into the core is under test.
+For a cloud initially at 200 µK radially and 30 µK axially, [quantum trajectories](10_trajectories/README.md) predict **⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> after 10 ms** for the atoms that remain trapped. The calculation starts with the <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution bound within the core. Of those atoms, <!--v:c10_trapped-->97.9<!--/v--> percent survive the cooling pulse.
 
-**Quantum-trajectory prediction.** For a cloud initially at 200 µK radially and 30 µK axially, the surviving atoms reach ⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> after 10 ms of EIT cooling ([chapter 10](10_trajectories/README.md)). The calculation includes the <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution bound within the inner core, and <!--v:c10_trapped-->97.9<!--/v--> percent of these stay trapped. Raman sideband cooling of ⁸⁵Rb inside a hollow-core fiber has reached ⟨n⟩ = 0.25 ([benchmark](docs/APPLICATIONS.md#comparison-with-measured-raman-sideband-cooling)).
+The prediction assumes a Gaussian lattice mode with a 19 µm waist. In a test fiber I measured a broad intensity plateau at high transmission (Fig. 6). The [Raman sideband spectrum](docs/THERMOMETRY.md) would test the distribution of trap frequencies inside the fiber.
 
 ![EIT cooling of an atom in a fiber lattice](images/concept.png)
 
-*__Fig. 1. EIT cooling of an atom in the fiber lattice.__ (a) The control (+z and σ⁻) and the probe (−z and σ⁺) in the field B. (b) The excitation spectrum at the optimum of chapter <!--v:concept_chapter-->7<!--/v-->, with a dark carrier and a narrow peak on the red sideband. (c) ⟨n⟩ there from 200/30 µK (radial/axial) and its stationary value (dashed).*
+*__Fig. 1. EIT cooling of an atom in the fiber lattice.__ (a) The control (+z, σ⁻) and probe (−z, σ⁺) couple the clock states |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ to a common excited state. (b) The excitation spectrum at the optimum of chapter <!--v:concept_chapter-->7<!--/v-->, with a dark carrier and a narrow peak on the red sideband. (c) ⟨n⟩ there from 200/30 µK (radial/axial) and its stationary value (dashed).*
 
 ## Apparatus
 
@@ -50,9 +50,11 @@ In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission at 
 
 *__Fig. 9. The guided light at 10 W along six cuts.__ As Fig. 7.*
 
-**Guided intensity profile.** The main uncertainty is the assumed Gaussian mode with a 1/e² radius of 19 µm. Figure 6 shows a structured intensity profile with a broad central plateau. The axial trap frequency depends on the local lattice intensity. Measuring the distribution of sideband frequencies would test the Gaussian approximation in situ ([measurements](docs/MEASUREMENT.md) and [sideband thermometry](docs/THERMOMETRY.md)). In our group we also study radial cooling with the LP11 and LP21 modes of the fiber.
+**Guided intensity profile.** The main uncertainty is the assumed Gaussian mode with a 1/e² radius of 19 µm. Figure 6 shows a structured intensity profile with a broad central plateau. The axial trap frequency depends on the local lattice intensity. Measuring the distribution of sideband frequencies would test the Gaussian approximation in situ ([measurements](docs/MEASUREMENT.md) and [sideband thermometry](docs/THERMOMETRY.md)).
 
 ## Predicted axial occupation and survival
+
+For comparison, Raman sideband cooling of ⁸⁵Rb in a hollow-core fiber reached ⟨n⟩ = 0.25 ([experiment](docs/APPLICATIONS.md#comparison-with-measured-raman-sideband-cooling)).
 
 One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/v--> to <!--v:concept_n10-->5.2 × 10⁻³<!--/v--> in 10 ms, with <!--v:concept_clock-->83<!--/v--> percent of the atoms in the clock pair ([chapter <!--v:concept_chapter-->7<!--/v-->](07_f1_interference/README.md)). For a thermal cloud at 200/30 µK the trajectory calculation gives <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> (<!--v:cloud_factor-->3.5<!--/v--> times the value for one atom on the axis) ([chapter 10](10_trajectories/README.md)). The estimated relative uncertainties are <!--v:c10_sem-->2<!--/v--> percent (statistical) and about <!--v:c10_num-->3<!--/v--> percent (numerical). The calculation includes the <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution bound on orbits within the inner core. Of these, <!--v:c10_trapped-->97.9<!--/v--> percent stay trapped for 10 ms and <!--v:c10_clock-->86<!--/v--> percent end in the clock pair ([which atoms](docs/LIMITATIONS.md#cloud-selection-in-chapters-810)).
 
@@ -175,7 +177,7 @@ Cite the version used through [`CITATION.cff`](CITATION.cff) or the [releases](h
 
 **Michelangelo Dondi** · PhD candidate in experimental AMO physics at the University of Bologna in the group of Professors Francesco Minardi and Marco Prevedelli. Incoming research fellow in Professor Nicola Poli’s group at the University of Florence.
 
-I study how light can be used to control, cool and probe atoms. My experiments and numerical models examine how spatial variations in light intensity affect atomic manipulation and precision spectroscopy.
+I study how spatial variations in light intensity affect laser cooling, atomic motion and precision spectroscopy.
 
 Francesco Minardi coordinated the [CRYST³ consortium](https://www.unibo.it/en/research/projects-and-initiatives/research-projects-horizon-2020/586/687/8544), which co-funded my PhD. My fellowship in Florence will be funded from [TICTOCGRAV](https://cordis.europa.eu/project/id/772126), an ERC Consolidator Grant led by Nicola Poli as principal investigator.
 
