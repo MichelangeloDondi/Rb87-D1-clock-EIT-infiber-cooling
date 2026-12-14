@@ -1,7 +1,7 @@
 # Chapter 9 validation
 
 <!-- begin nav -->
-[← 8. Frozen three-dimensional cloud](../08_cloud/README.md) · [9. Radial motion](README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [10. Quantum trajectories →](../10_trajectories/README.md)
+[← 8. Frozen three-dimensional cloud](../08_cloud/README.md) · [9. Radial motion](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [10. Quantum trajectories →](../10_trajectories/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -40,7 +40,7 @@ The tests of [`core/test_orbits.py`](../core/test_orbits.py) check the parts of 
 | Eq. (1) integrated for an atom at rest | its relaxation curve |
 | the axial populations of the closure | the ⟨n⟩ they must give |
 
-The incoherent treatment of the tones outside the coherent blocks requires every other pair of tones to be far from a two-photon resonance (Appendix D of chapter 3). The probe–control pair is the exception. At the optimum the smallest two-photon detuning among these pairs is <!--v:secular-->956<!--/v--> MHz. This lies above the threshold of 5 MHz that the model enforces. The quasi-static description itself is tested in [chapter 10](../10_trajectories/README.md#the-quasi-static-description-tested), against single atoms followed along their orbits with the explicit time-dependent dynamics.
+The incoherent treatment of the tones outside the coherent blocks requires every other pair of tones to be far from a two-photon resonance (Appendix D of chapter 3). The probe–control pair is the exception. At the optimum the smallest two-photon detuning among these pairs is <!--v:secular-->956<!--/v--> MHz. This lies above the threshold of 5 MHz that the model enforces. The quasi-static description itself is tested in [chapter 10](../10_trajectories/README.md#validation-of-the-quasi-static-approximation), against single atoms followed along their orbits with the explicit time-dependent dynamics.
 
 The cut of the population is a choice of the model ([chapter 8](../08_cloud/README.md#model-and-parameters)) and not a numerical parameter. Consider the cut moved from <!--v:cut_r0-->20.0<!--/v--> µm to <!--v:cut_r-->24.4<!--/v--> µm. The new cut lies just inside the wall of the core, so that the population holds every bound atom whose orbit stays off the wall. It keeps <!--v:cut_kept-->57.4<!--/v--> instead of <!--v:cut_kept0-->51.7<!--/v--> percent of the thermal distribution in the core. At the settings of the optimum ⟨n⟩ after 10 ms then <!--v:cut_effect-->rises by 10 percent<!--/v-->. Also <!--v:cut_lost-->3.1<!--/v--> percent of the atoms are lost in 10 ms (`python run.py cut`).
 

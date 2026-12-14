@@ -1,7 +1,7 @@
 # 4. Single-laser tone generation
 
 <!-- begin nav -->
-[← 3. D1 manifold](../03_d1_manifold/README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [5. Zeeman and Stark shifts →](../05_stark_zeeman/README.md)
+[← 3. D1 manifold](../03_d1_manifold/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [5. Zeeman and Stark shifts →](../05_stark_zeeman/README.md)
 <!-- end nav -->
 
 One laser supplies the four tones of chapter 3. A fiber electro-optic modulator (EOM) adds a sideband at the frequency f_EOM to the forward beam. The beam returns through an acousto-optic modulator (AOM) passed twice, which shifts its frequency by f_A. The fraction R of its power reaches the atoms. The probe and the control then fix the two repumpers, and the eight settings of chapter 3 reduce to six. Re-optimizing moves the detuning Δ/2π of the control from <!--v:Delta_prev-->80.8<!--/v--> to <!--v:Delta-->28.5<!--/v--> MHz and takes R at its bound. With these settings, ⟨n⟩ after 10 ms is <!--v:factor-->20<!--/v--> times that of chapter 3 (Table 4.1).
@@ -27,7 +27,7 @@ With the settings optimized for the initial temperature of 200/30 µK (radial/ax
 *Table 4.1. The optima of chapters 3 and 4 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
 
 <!-- begin contents -->
-**Contents:** [Model and parameters](#model-and-parameters) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile](#fano-profile) · [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) · [The optimum against the initial temperature](#the-optimum-against-the-initial-temperature)
+**Contents:** [Model and parameters](#model-and-parameters) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile](#fano-profile) · [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) · [Temperature dependence of the optimum](#temperature-dependence-of-the-optimum)
 <!-- end contents -->
 
 ## Model and parameters
@@ -119,7 +119,7 @@ The optimum takes the largest back-reflection, R = <!--v:R-->0.5<!--/v-->. It al
 
 The optimum lies at Δ/2π = <!--v:Delta-->28.5<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.117<!--/v-->, against Δ/2π = <!--v:Delta_prev-->80.8<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio_prev-->0.0527<!--/v--> in chapter 3.
 
-### Comparison with chapter 3, and tolerances
+### Parameter tolerances and comparison with chapter 3
 
 The optimum of chapter 3 gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->1.5 × 10⁻¹<!--/v--> in the model of this chapter, realized with one laser (Fig. 4.3a). In the model of chapter 3 the value is <!--v:n10_prev-->1.7 × 10⁻³<!--/v-->. In this realization the frequency shift f_A puts the F = 2 repumper where chapter 3 has it. R gives it the Rabi frequency of chapter 3 within R ≤ 0.5 ([Appendix D](APPENDIX.md#d-optimum-search)). Re-optimizing lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain-->4.8<!--/v-->, to <!--v:n10-->3.3 × 10⁻²<!--/v-->. The result is <!--v:factor-->20<!--/v--> times the value of chapter 3.
 
@@ -171,10 +171,10 @@ Each tone also drives the sublevels of the other ground hyperfine level, 6 to 9 
 
 Together the tones shift |1,−1⟩ by <!--v:shift_g1-->−1.4<!--/v--> kHz and |2,+1⟩ by <!--v:shift_g2-->+7.6<!--/v--> kHz (Fig. 4.6a). Through the same couplings the tones empty |1,−1⟩ at <!--v:rate_g1-->8.1 × 10¹<!--/v--> s⁻¹. This sublevel is the main component of the dark state, and the rate is <!--v:out_ratio-->1.51<!--/v--> times that of chapter 3. The largest share comes through the <!--v:dominant-->F = 1 repumper<!--/v--> (<!--v:rate_dominant-->5.9 × 10¹<!--/v--> s⁻¹), on |1,−1⟩ → |2′,−2⟩ (Fig. 4.6b). After 10 ms a fraction <!--v:outside-->0.04<!--/v--> of the atoms is outside the clock pair, mostly in <!--v:outside_1-->|1,0⟩<!--/v--> (<!--v:outside_1_pop-->0.02<!--/v-->) and <!--v:outside_2-->|1,+1⟩<!--/v--> (<!--v:outside_2_pop-->9.8 × 10⁻³<!--/v-->).
 
-## The optimum against the initial temperature
+## Temperature dependence of the optimum
 
 <!-- begin starts_text -->
-![The optimum against the initial temperature](images/fig7_starts.png)
+![Temperature dependence of the optimum](images/fig7_starts.png)
 
 *__Fig. 4.7. The optimum against the initial temperature.__ The optimum of each initial temperature (radial/axial), found by its own search. (a) The initial ⟨n⟩. (b) ⟨n⟩ after 10 ms and in the stationary state, and after 10 ms at the settings of the optimum for 200/30 µK (squares). (c) The fraction of atoms lost in 10 ms, with an upper bound where it lies below the resolution of the master equation. (d) The detuning Δ/2π of the control. (e) Its Rabi frequency Ω_c/2π. (f) The probe ratio Ω_p/Ω_c. (g) The width γ₊/2π of the narrow dressed state. (h) The two-photon detuning δ_eff/2π between the light-shifted clock states. (i) The frequency shift f_A of the backward beam. The back-reflection R is at its bound of 0.50 at every initial temperature.*
 <!-- end starts_text -->

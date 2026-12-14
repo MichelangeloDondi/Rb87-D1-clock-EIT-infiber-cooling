@@ -1,10 +1,10 @@
 # 10. Quantum trajectories
 
 <!-- begin nav -->
-[← 9. Radial motion](../09_radial_motion/README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md)
+[← 9. Radial motion](../09_radial_motion/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md)
 <!-- end nav -->
 
-Chapter 9 describes a moving atom by its ⟨n⟩ alone, relaxing as at rest at its present radius. Here each atom is a quantum trajectory of its internal and axial state. Each photon is a jump with its axial and transverse recoil. The radial force follows the atom's own axial state. An atom entering a site that binds fewer levels than it occupies is lost. At its optimum, chapter 9 gives an ⟨n⟩ after 10 ms <!--v:qs_excess_main-->61 ± 3<!--/v--> percent above the trajectories ([comparison](#the-quasi-static-description-tested)). The transverse recoil changes it by <!--v:recoil-->(+8.2 ± 6.7) × 10⁻⁴<!--/v-->. This is <!--v:recoil_z-->1.2<!--/v--> standard errors from zero. The sideband asymmetry measures ⟨n⟩, and 1 − ⟨n⟩ bounds the ground-level population from below.
+Chapter 9 describes a moving atom by its ⟨n⟩ alone, relaxing as at rest at its present radius. Here each atom is a quantum trajectory of its internal and axial state. Each photon is a jump with its axial and transverse recoil. The radial force follows the atom's own axial state. An atom entering a site that binds fewer levels than it occupies is lost. At its optimum, chapter 9 gives an ⟨n⟩ after 10 ms <!--v:qs_excess_main-->61 ± 3<!--/v--> percent above the trajectories ([comparison](#validation-of-the-quasi-static-approximation)). The transverse recoil changes it by <!--v:recoil-->(+8.2 ± 6.7) × 10⁻⁴<!--/v-->. This is <!--v:recoil_z-->1.2<!--/v--> standard errors from zero. The sideband asymmetry measures ⟨n⟩, and 1 − ⟨n⟩ bounds the ground-level population from below.
 
 <!-- begin result -->
 This chapter runs 99993 quantum trajectories from the initial temperature of 200/30 µK at the optimum of chapter 9. Their mean axial occupation ⟨n⟩ falls from 2.498 to (1.817 ± 0.033) × 10⁻² in 10 ms, and 98 percent of the atoms end in the axial ground level. A separate run of 40008 trajectories at the same settings gives (1.755 ± 0.055) × 10⁻². The quasi-static description of chapter 9 gives 2.9 × 10⁻² (Table 10.1), and this chapter replaces it.
@@ -27,7 +27,7 @@ This chapter runs 99993 quantum trajectories from the initial temperature of 200
 *Table 10.1. ⟨n⟩ after 10 ms and the settings of chapters 9 and 10 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩. ⟨n⟩ is the mean over the atoms still trapped, for the trajectories with its standard error.*
 
 <!-- begin contents -->
-**Contents:** [Model and parameters](#model-and-parameters) · [The quasi-static description tested](#the-quasi-static-description-tested) · [Optimum, map and cooling beyond 10 ms](#optimum-map-and-cooling-beyond-10-ms) · [Fano profile](#fano-profile) · [Trajectories at the optimum](#trajectories-at-the-optimum)
+**Contents:** [Model and parameters](#model-and-parameters) · [Validation of the quasi-static approximation](#validation-of-the-quasi-static-approximation) · [Optimum, map and cooling beyond 10 ms](#optimum-map-and-cooling-beyond-10-ms) · [Fano profile](#fano-profile) · [Trajectories at the optimum](#trajectories-at-the-optimum)
 <!-- end contents -->
 
 ## Model and parameters
@@ -70,7 +70,7 @@ The trajectories unravel the master equation into quantum jumps ([Appendix A](AP
 | broad | γ₋ |
 | dark \|D⟩ | zero at two-photon resonance |
 
-A photon takes the atom from one manifold of the dressed atom ([Sect. 0.5](../00_theory/README.md#05-dressed-states-and-the-autlertownes-doublet)) to the next lower one. The recoil is e^{−iηu(a + a†)} for a photon emitted with the cosine u on the axis (Eq. (0.18)). A trajectory is thus the radiative cascade of one atom, read photon by photon. The mean of many obeys the master equation ([Fig. 10.2](#the-quasi-static-description-tested)).
+A photon takes the atom from one manifold of the dressed atom ([Sect. 0.5](../00_theory/README.md#05-dressed-states-and-the-autlertownes-doublet)) to the next lower one. The recoil is e^{−iηu(a + a†)} for a photon emitted with the cosine u on the axis (Eq. (0.18)). A trajectory is thus the radiative cascade of one atom, read photon by photon. The mean of many obeys the master equation ([Fig. 10.2](#validation-of-the-quasi-static-approximation)).
 
 In the Λ system of the probe and the control an atom in |D, n⟩ couples to the light only through its motion ([Eq. (0.21)](../00_theory/README.md#08-the-coupling-of-the-dark-state-to-the-motion)). The red and the blue sideband excite it into the narrow state at the rates of the table.
 
@@ -141,10 +141,10 @@ The rows without a letter in the table under the scheme are the couplings of the
 
 *Table 10.2. The parameters that this chapter adds or changes. Every other parameter keeps its value from the previous chapters, beginning with [Table 1.2](../01_three_level/README.md#parameters).*
 
-## The quasi-static description tested
+## Validation of the quasi-static approximation
 
 <!-- begin check_text -->
-![The quasi-static description tested](images/fig2_check.png)
+![Validation of the quasi-static approximation](images/fig2_check.png)
 
 *__Fig. 10.2. The quasi-static description of chapter 9 tested.__ (a) ⟨n⟩ against time of 10000 trajectories of an atom at rest at r = 0.0 µm (solid) and at r = 11.9 µm (dash-dotted). The bands are their standard errors. The dotted lines are the master equation of chapter 8 at the same distances from the axis. (b) ⟨n⟩ of the cloud at the optimum of chapter 9: the quasi-static description of that chapter (dashed), and 40008 trajectories without and with the radial recoil (bands). (c) ⟨n⟩ after 10 ms of the atoms of each orbit at that optimum against the largest distance of the orbit from the axis. The values are quasi-static (open circles) or from the trajectories without and with the radial recoil, with their standard errors.*
 
@@ -257,7 +257,7 @@ A single atom does not relax smoothly: each spontaneous photon moves it between 
 | on entering a site that binds fewer levels than the atom occupies | 1.4 × 10⁻² |
 <!-- end trajectories_text -->
 
-The transverse recoil adds <!--v:recoil_heating-->2.69<!--/v--> µK of radial energy in 10 ms to atoms at a radial temperature of <!--v:T_radial-->200<!--/v--> µK. It changes ⟨n⟩ after 10 ms by <!--v:recoil-->(+8.2 ± 6.7) × 10⁻⁴<!--/v-->, paired over the atoms trapped in both runs. This is <!--v:recoil_z-->1.2<!--/v--> standard errors from zero ([The quasi-static description tested](#the-quasi-static-description-tested)). The intensity of the guided mode is inhomogeneous. This inhomogeneity leaves the atoms on the axis and near the edge of the cloud with a higher stationary ⟨n⟩ than those in between ([Fig. 9.6a](../09_radial_motion/README.md#cooling-along-the-orbits)). It is expected to remain the limit. A second radio-frequency tone on the acousto-optic modulator may compensate it.
+The transverse recoil adds <!--v:recoil_heating-->2.69<!--/v--> µK of radial energy in 10 ms to atoms at a radial temperature of <!--v:T_radial-->200<!--/v--> µK. It changes ⟨n⟩ after 10 ms by <!--v:recoil-->(+8.2 ± 6.7) × 10⁻⁴<!--/v-->, paired over the atoms trapped in both runs. This is <!--v:recoil_z-->1.2<!--/v--> standard errors from zero ([Validation of the quasi-static approximation](#validation-of-the-quasi-static-approximation)). The intensity of the guided mode is inhomogeneous. This inhomogeneity leaves the atoms on the axis and near the edge of the cloud with a higher stationary ⟨n⟩ than those in between ([Fig. 9.6a](../09_radial_motion/README.md#cooling-along-the-orbits)). It is expected to remain the limit. A second radio-frequency tone on the acousto-optic modulator may compensate it.
 
 The derivations behind this chapter are in its [appendix](APPENDIX.md), and its numerical checks in its [validation](VALIDATION.md).
 

@@ -1,7 +1,7 @@
 # 7. F′ = 1 interference
 
 <!-- begin nav -->
-[← 6. Second dark resonance](../06_second_dark_state/README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [8. Frozen three-dimensional cloud →](../08_cloud/README.md)
+[← 6. Second dark resonance](../06_second_dark_state/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [8. Frozen three-dimensional cloud →](../08_cloud/README.md)
 <!-- end nav -->
 
 Chapters 3 to 6 eliminate the couplings to F′ = 1 adiabatically. This chapter adds the paths through |1′,0⟩ and |1′,+1⟩ coherently to those through |2′,0⟩ and |2′,+1⟩, in both Λ systems. The two paths of each system interfere, and neither system keeps an exact dark state. The paths through F′ = 1 lie <!--v:hfs-->816.66<!--/v--> MHz further from resonance than those through F′ = 2. Re-optimizing lowers the detuning Δ/2π of the control from <!--v:Delta_prev-->49.0<!--/v--> to <!--v:Delta-->45.4<!--/v--> MHz and raises the axial field from <!--v:B_prev-->+52 mG<!--/v--> to <!--v:B-->+59 mG<!--/v--> (Table 7.1).
@@ -27,7 +27,7 @@ With the settings optimized for the initial temperature of 200/30 µK (radial/ax
 *Table 7.1. The optima of chapters 6 and 7 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
 
 <!-- begin contents -->
-**Contents:** [Model and parameters](#model-and-parameters) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile and the two Λ systems](#fano-profile-and-the-two-λ-systems) · [Magnetic field](#magnetic-field) · [The optimum at high field](#the-optimum-at-high-field) · [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) · [The optimum against the initial temperature](#the-optimum-against-the-initial-temperature) · [Initial internal state](#initial-internal-state) · [Search with the opposite sign of f_A](#search-with-the-opposite-sign-of-f_a)
+**Contents:** [Model and parameters](#model-and-parameters) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile and the two Λ systems](#fano-profile-and-the-two-λ-systems) · [Magnetic field](#magnetic-field) · [High-field optimum](#high-field-optimum) · [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) · [Temperature dependence of the optimum](#temperature-dependence-of-the-optimum) · [Initial internal state](#initial-internal-state) · [Search with the opposite sign of f_A](#search-with-the-opposite-sign-of-f_a)
 <!-- end contents -->
 
 ## Model and parameters
@@ -110,7 +110,7 @@ The rows without a letter in the table under the scheme are the couplings of the
 
 At small probe ratios the cooling does not reach its stationary value within 10 ms. The lowest stationary ⟨n⟩ of the map is <!--v:ss_low-->4.2 × 10⁻³<!--/v--> and lies at r = <!--v:ss_low_ratio-->0.0508<!--/v-->. This probe is weaker than at the optimum after 10 ms, where Ω_p/Ω_c = <!--v:ratio-->0.0689<!--/v-->.
 
-### Comparison with chapter 6, and tolerances
+### Parameter tolerances and comparison with chapter 6
 
 The frequencies and powers of the four tones and the field are held at the optimum of chapter 6. The model of this chapter then gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->5.4 × 10⁻³<!--/v-->, against <!--v:n10_prev-->5.0 × 10⁻³<!--/v--> in the model of chapter 6 (Fig. 7.3a). The red sideband is then excited at <!--v:red_prev_here-->0.882<!--/v--> S₀, against <!--v:red-->0.893<!--/v--> S₀ at the optimum of this chapter. Here S₀ = Ω_p²/Γ is the peak rate of the probe transition alone. Re-optimizing lowers the detuning of the control from <!--v:Delta_prev-->49.0<!--/v--> to <!--v:Delta-->45.4<!--/v--> MHz and the probe ratio from <!--v:ratio_prev-->0.0707<!--/v--> to <!--v:ratio-->0.0689<!--/v-->. It raises the field from <!--v:B_prev-->+52 mG<!--/v--> to <!--v:B-->+59 mG<!--/v-->, and it brings ⟨n⟩ after 10 ms to <!--v:n10-->5.2 × 10⁻³<!--/v-->. This is a factor of <!--v:gain-->1.04<!--/v--> below the value with the tones of chapter 6 and <!--v:factor-->1.04<!--/v--> times the value of chapter 6 in its own model. The two-photon detuning δ_eff between the light-shifted clock states leaves out the light shift of the paths through F′ = 1, which this chapter makes coherent. The same probe therefore has a coordinate δ_eff <!--v:delta_shift-->17<!--/v--> kHz higher here than in chapter 6. The two-photon detuning δ of the tones does not depend on this, and the search raises it from <!--v:delta_prev-->+11.6<!--/v--> to <!--v:delta-->+24.8<!--/v--> kHz.
 
@@ -220,7 +220,7 @@ Up to 10 mG rms the averages of panel (d) hold for both protocols. At larger rms
 
 <!--v:doubling_text-->With the tones held at their frequencies at the optimum, ⟨n⟩ after 10 ms doubles under a quasi-static field noise of 13.6 mG rms in each Cartesian component or 24.9 mG rms along the axis. In [chapter 6](../06_second_dark_state/README.md) the values are 13.4 and 25.2 mG. The paths through F′ = 1 thus change the tolerance to field noise by less than 2 percent.<!--/v-->
 
-## The optimum at high field
+## High-field optimum
 
 <!-- begin highfield -->
 The magnetic field has two optima, and the second one cools by another mechanism (Fig. 7.8a). The difference lies in what happens to the atoms that leave the clock pair:
@@ -237,7 +237,7 @@ The magnetic field has two optima, and the second one cools by another mechanism
 
 The minimum lies near μ_B B = ħΔ, where the probe stands midway between the transitions out of |1,0⟩ and |1,+1⟩ and empties both quickly ([Sect. 0.23](../00_theory/README.md#023-the-optimum-at-high-field)).
 
-![The two optima of the field](images/fig8_two_optima.png)
+![Low-field and high-field operating points](images/fig8_two_optima.png)
 
 *__Fig. 7.8. The two optima of the field.__ (a) ⟨n⟩ after 10 ms against the axial field, and the two optima (stars). Every other setting of the optimum near zero field (solid) or of the optimum at high field (dashed) is held, referred to the transitions shifted at each field. (b) The population outside the clock pair after 10 ms, the same way. (c) ⟨n⟩ against time at each optimum, and its stationary value (dotted). (d) The populations of |1,0⟩, |1,+1⟩ and |2,−1⟩ against time at each optimum. These are the sublevels into which |2′,0⟩ decays out of the clock pair. (e, f) ⟨n⟩ after 10 ms relative to its value at each optimum with every other setting held. It is drawn against a common change of the powers of the control and the probe and against the two-photon detuning δ_eff between the light-shifted clock states. The gray line marks a rise by 10 percent.*
 
@@ -328,14 +328,14 @@ Each tone also drives the sublevels of the other ground hyperfine level, 6 to 9 
 
 Together the tones shift |1,−1⟩ by <!--v:shift_g1-->−4.0<!--/v--> kHz and |2,+1⟩ by <!--v:shift_g2-->−4.9<!--/v--> kHz (Fig. 7.12a). Through the same couplings the tones empty |1,−1⟩ at <!--v:rate_g1-->5.3 × 10¹<!--/v--> s⁻¹. This is the main component of the dark state. The largest share comes through the <!--v:dominant-->F = 1 repumper<!--/v-->, at <!--v:rate_dominant-->2.8 × 10¹<!--/v--> s⁻¹ (Fig. 7.12b). After 10 ms a fraction <!--v:outside-->0.17<!--/v--> of the atoms is outside the clock pair, mostly in <!--v:outside_1-->|1,0⟩<!--/v--> (<!--v:outside_1_pop-->0.15<!--/v-->) and <!--v:outside_2-->|1,+1⟩<!--/v--> (<!--v:outside_2_pop-->0.01<!--/v-->).
 
-## The optimum against the initial temperature
+## Temperature dependence of the optimum
 
 At the settings of the optimum for 200/30 µK, the initial temperatures of 100/15 and 400/60 µK reach ⟨n⟩ after 10 ms = <!--v:at_default_colder-->4.79 × 10⁻³<!--/v--> and <!--v:at_default_hotter-->6.29 × 10⁻³<!--/v-->. Their own optima lower these by factors of <!--v:gain_colder-->1.06<!--/v--> and <!--v:gain_hotter-->1.14<!--/v--> (Fig. 7.13b).
 
 The start at 400/60 µK has more quanta to remove in 10 ms. The search therefore chooses a stronger probe, which cools faster. From 100/15 to 400/60 µK the probe ratio rises from <!--v:ratio_colder-->0.0488<!--/v--> to <!--v:ratio_hotter-->0.0805<!--/v-->. The width γ₊/2π of the narrow dressed state rises from <!--v:width_colder-->35.15<!--/v--> through <!--v:width-->38.69<!--/v--> to <!--v:width_hotter-->42.29<!--/v--> kHz (Fig. 7.13f, g).
 
 <!-- begin starts_text -->
-![The optimum against the initial temperature](images/fig13_starts.png)
+![Temperature dependence of the optimum](images/fig13_starts.png)
 
 *__Fig. 7.13. The optimum against the initial temperature.__ The optimum of each initial temperature (radial/axial), found by its own search. (a) The initial ⟨n⟩. (b) ⟨n⟩ after 10 ms and in the stationary state, and after 10 ms at the settings of the optimum for 200/30 µK (squares). (c) The fraction of atoms lost in 10 ms, with an upper bound where it lies below the resolution of the master equation. (d) The detuning Δ/2π of the control. (e) Its Rabi frequency Ω_c/2π. (f) The probe ratio Ω_p/Ω_c. (g) The width γ₊/2π of the narrow dressed state. (h) The two-photon detuning δ_eff/2π between the light-shifted clock states. (i) The frequency shift f_A of the backward beam. The back-reflection R is at its bound of 0.50 at every initial temperature.*
 <!-- end starts_text -->

@@ -1,7 +1,7 @@
 # 6. Second dark resonance
 
 <!-- begin nav -->
-[← 5. Zeeman and Stark shifts](../05_stark_zeeman/README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [7. F′ = 1 interference →](../07_f1_interference/README.md)
+[← 5. Zeeman and Stark shifts](../05_stark_zeeman/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [7. F′ = 1 interference →](../07_f1_interference/README.md)
 <!-- end nav -->
 
 The probe and the control drive a second Λ system |1,0⟩ → |2′,+1⟩ ← |2,+2⟩. Chapters 3 to 5 treat it incoherently. This chapter treats it coherently and makes the axial field a setting of either sign. The field moves the second two-photon resonance against that of the clock pair. Near zero field (B = <!--v:B-->+52 mG<!--/v-->) the narrow resonances of both Λ systems lie on the red sideband and both pairs cool. Re-optimizing lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain-->5.5<!--/v--> (Table 6.1).
@@ -27,7 +27,7 @@ With the settings optimized for the initial temperature of 200/30 µK (radial/ax
 *Table 6.1. The optima of chapters 5 and 6 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
 
 <!-- begin contents -->
-**Contents:** [Model and parameters](#model-and-parameters) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile and the two Λ systems](#fano-profile-and-the-two-λ-systems) · [Magnetic field](#magnetic-field) · [The optimum at high field](#the-optimum-at-high-field) · [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) · [The optimum against the initial temperature](#the-optimum-against-the-initial-temperature)
+**Contents:** [Model and parameters](#model-and-parameters) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile and the two Λ systems](#fano-profile-and-the-two-λ-systems) · [Magnetic field](#magnetic-field) · [High-field optimum](#high-field-optimum) · [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) · [Temperature dependence of the optimum](#temperature-dependence-of-the-optimum)
 <!-- end contents -->
 
 ## Model and parameters
@@ -119,7 +119,7 @@ The optimum lies at B = <!--v:B-->+52 mG<!--/v-->, close to zero field. The back
 
 The optimum lies at Δ/2π = <!--v:Delta-->49.0<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.0707<!--/v-->, against Δ/2π = <!--v:Delta_prev-->23.7<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio_prev-->0.0948<!--/v--> in chapter 5.
 
-### Comparison with chapter 5, and tolerances
+### Parameter tolerances and comparison with chapter 5
 
 The optimum of chapter 5 gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->2.7 × 10⁻²<!--/v--> in this model (Fig. 6.3a). Re-optimizing gains a factor of <!--v:gain-->5.5<!--/v--> and brings ⟨n⟩ to <!--v:n10-->5.0 × 10⁻³<!--/v-->. This value is <!--v:factor-->0.20<!--/v--> times that of chapter 5. The second dark resonance turns from a loss channel into a second cooling channel. At an axial field of about 50 mG both Λ systems have their narrow resonance on the red sideband. The price is the sensitivity to the magnetic field ([Magnetic field](#magnetic-field)). Along the axis the second resonance moves at 1.4 MHz/G. At such a small field a transverse component of a few tens of milligauss tilts the quantization axis enough to open π transitions.
 
@@ -218,7 +218,7 @@ These scans and averages re-tune the four tones at each field, as an experiment 
 Up to 10 mG rms the averages of panel (d) hold for both protocols. At larger rms ⟨n⟩ has grown several times. With the tones held and the field reversed to B = −0.052 G, ⟨n⟩ after 10 ms is 3.00 × 10⁻². This value is 6.0 times that at the optimum. The two-photon resonance of the second Λ system then lies on the other side of that of the clock pair ([Design choices](../DESIGN.md#sign-of-the-field)).
 <!-- end field_text -->
 
-## The optimum at high field
+## High-field optimum
 
 <!-- begin highfield -->
 The magnetic field has two optima, and the second one cools by another mechanism (Fig. 6.8a). The difference lies in what happens to the atoms that leave the clock pair:
@@ -235,7 +235,7 @@ The magnetic field has two optima, and the second one cools by another mechanism
 
 The minimum lies near μ_B B = ħΔ, where the probe stands midway between the transitions out of |1,0⟩ and |1,+1⟩ and empties both quickly ([Sect. 0.23](../00_theory/README.md#023-the-optimum-at-high-field)).
 
-![The two optima of the field](images/fig8_two_optima.png)
+![Low-field and high-field operating points](images/fig8_two_optima.png)
 
 *__Fig. 6.8. The two optima of the field.__ (a) ⟨n⟩ after 10 ms against the axial field, and the two optima (stars). Every other setting of the optimum near zero field (solid) or of the optimum at high field (dashed) is held, referred to the transitions shifted at each field. (b) The population outside the clock pair after 10 ms, the same way. (c) ⟨n⟩ against time at each optimum, and its stationary value (dotted). (d) The populations of |1,0⟩, |1,+1⟩ and |2,−1⟩ against time at each optimum. These are the sublevels into which |2′,0⟩ decays out of the clock pair. (e, f) ⟨n⟩ after 10 ms relative to its value at each optimum with every other setting held. It is drawn against a common change of the powers of the control and the probe and against the two-photon detuning δ_eff between the light-shifted clock states. The gray line marks a rise by 10 percent.*
 
@@ -328,10 +328,10 @@ Each tone also drives the sublevels of the other ground hyperfine level, 6 to 9 
 
 Together the tones shift |1,−1⟩ by <!--v:shift_g1-->−4.0<!--/v--> kHz and |2,+1⟩ by <!--v:shift_g2-->+11.8<!--/v--> kHz (Fig. 6.13a). Through the same couplings the tones empty |1,−1⟩ at <!--v:rate_g1-->5.9 × 10¹<!--/v--> s⁻¹. This sublevel is the main component of the dark state. The largest share comes through the <!--v:dominant-->F = 1 repumper<!--/v--> (<!--v:rate_dominant-->3.0 × 10¹<!--/v--> s⁻¹, Fig. 6.13b). After 10 ms a fraction <!--v:outside-->0.18<!--/v--> of the atoms is outside the clock pair, mostly in <!--v:outside_1-->|1,0⟩<!--/v--> (<!--v:outside_1_pop-->0.16<!--/v-->) and <!--v:outside_2-->|1,+1⟩<!--/v--> (<!--v:outside_2_pop-->0.01<!--/v-->).
 
-## The optimum against the initial temperature
+## Temperature dependence of the optimum
 
 <!-- begin starts_text -->
-![The optimum against the initial temperature](images/fig13_starts.png)
+![Temperature dependence of the optimum](images/fig13_starts.png)
 
 *__Fig. 6.13. The optimum against the initial temperature.__ The optimum of each initial temperature (radial/axial), found by its own search. (a) The initial ⟨n⟩. (b) ⟨n⟩ after 10 ms and in the stationary state, and after 10 ms at the settings of the optimum for 200/30 µK (squares). (c) The fraction of atoms lost in 10 ms, with an upper bound where it lies below the resolution of the master equation. (d) The detuning Δ/2π of the control. (e) Its Rabi frequency Ω_c/2π. (f) The probe ratio Ω_p/Ω_c. (g) The width γ₊/2π of the narrow dressed state. (h) The two-photon detuning δ_eff/2π between the light-shifted clock states. (i) The frequency shift f_A of the backward beam. The back-reflection R is at its bound of 0.50 at every initial temperature.*
 <!-- end starts_text -->

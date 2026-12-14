@@ -1,7 +1,7 @@
 # Appendix 1. Model specification
 
 <!-- begin nav -->
-[← 0. EIT cooling theory](../00_theory/README.md) · [1. Three-level model](README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
+[← 0. EIT cooling theory](../00_theory/README.md) · [1. Three-level model](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

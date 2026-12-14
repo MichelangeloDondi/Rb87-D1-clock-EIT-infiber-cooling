@@ -1,7 +1,7 @@
 # Appendix 3. D1-manifold model
 
 <!-- begin nav -->
-[← 2. Lattice-site motion](../02_lattice_motion/README.md) · [3. D1 manifold](README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [4. Single-laser tone generation →](../04_eom_aom/README.md)
+[← 2. Lattice-site motion](../02_lattice_motion/README.md) · [3. D1 manifold](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [4. Single-laser tone generation →](../04_eom_aom/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

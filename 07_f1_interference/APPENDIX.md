@@ -1,7 +1,7 @@
 # Appendix 7. F′ = 1 interference
 
 <!-- begin nav -->
-[← 6. Second dark resonance](../06_second_dark_state/README.md) · [7. F′ = 1 interference](README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [8. Frozen three-dimensional cloud →](../08_cloud/README.md)
+[← 6. Second dark resonance](../06_second_dark_state/README.md) · [7. F′ = 1 interference](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [8. Frozen three-dimensional cloud →](../08_cloud/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

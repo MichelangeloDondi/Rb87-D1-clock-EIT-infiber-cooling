@@ -1,7 +1,7 @@
 # 2. Lattice-site motion
 
 <!-- begin nav -->
-[← 1. Three-level model](../01_three_level/README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [3. D1 manifold →](../03_d1_manifold/README.md)
+[← 1. Three-level model](../01_three_level/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [3. D1 manifold →](../03_d1_manifold/README.md)
 <!-- end nav -->
 
 Chapter 1 treats the axial motion as a harmonic oscillator. The lattice site is the potential U sin²(k_t z) of the standing wave. In this site the level spacing decreases by about one lattice-photon recoil energy per quantum, E_r/h = <!--v:recoil-->2.03<!--/v--> kHz. The red sideband of each level therefore lies at its own frequency, while the narrow resonance is only a few kilohertz wide. This chapter replaces the oscillator with the bound states of the site and re-optimizes the four settings. The optimum moves to a smaller detuning and a stronger probe. These changes widen the narrow resonance from <!--v:width1-->7.80<!--/v--> to <!--v:width2-->17.73<!--/v--> kHz so that it covers the red sidebands of more levels. This widening costs a higher limit (Γ/4Δ)² (Table 2.1).
@@ -24,7 +24,7 @@ With the settings optimized for the initial temperature of 200/30 µK (radial/ax
 *Table 2.1. The optima of chapters 1 and 2 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
 
 <!-- begin contents -->
-**Contents:** [Model and parameters](#model-and-parameters) · [Anharmonic red sidebands](#anharmonic-red-sidebands) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile](#fano-profile) · [The optimum against the initial temperature](#the-optimum-against-the-initial-temperature)
+**Contents:** [Model and parameters](#model-and-parameters) · [Anharmonic red sidebands](#anharmonic-red-sidebands) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile](#fano-profile) · [Temperature dependence of the optimum](#temperature-dependence-of-the-optimum)
 <!-- end contents -->
 
 ## Model and parameters
@@ -92,7 +92,7 @@ The narrow resonance of chapter 1 has the width <!--v:width1-->7.80<!--/v--> kHz
 
 *__Fig. 2.2. Optimization maps.__ ⟨n⟩ after 10 ms (a) and in the stationary state (b) over the detuning and the probe ratio around the optimum (star), with ε and δ held. White lines are contours.*
 
-### Comparison with chapter 1, and tolerances
+### Parameter tolerances and comparison with chapter 1
 
 At the settings of the optimum of chapter 1 the lattice site gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->9.8 × 10⁻²<!--/v--> (Fig. 2.3a). The harmonic model of chapter 1 gives <!--v:n10_prev-->1.0 × 10⁻⁴<!--/v-->. The optimum moves from Δ/2π = <!--v:Delta_prev-->244.1<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio_prev-->0.0136<!--/v--> in chapter 1 to Δ/2π = <!--v:Delta-->104.1<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.0447<!--/v-->. The new optimum brings ⟨n⟩ after 10 ms to <!--v:n10-->8.3 × 10⁻⁴<!--/v-->. This value is a factor of <!--v:gain-->119<!--/v--> below the value at the settings of chapter 1 and <!--v:factor-->7.9<!--/v--> times the value of chapter 1 in its own model. The lower detuning widens the narrow resonance from γ₊/2π = <!--v:width1-->7.80<!--/v--> kHz to <!--v:width2-->17.73<!--/v--> kHz, Eq. (0.11). The resonance then covers the red sidebands of more levels ([anharmonic red sidebands](#anharmonic-red-sidebands)). The on-resonance cooling rate (2η)²Ω_p²/Γ of Eq. (0.28) rises by a factor of <!--v:probe_gain-->4.5<!--/v--> with the stronger probe. The limit (Γ/4Δ)² rises from <!--v:floor_prev-->3.5 × 10⁻⁵<!--/v--> to <!--v:floor-->1.9 × 10⁻⁴<!--/v-->, and the stationary ⟨n⟩ is <!--v:nss-->6.8 × 10⁻⁴<!--/v-->.
 
@@ -132,10 +132,10 @@ The table gives the narrow peak and its offset from the red sideband at +299.2 k
 | excitation of the red sideband relative to the blue one | 5.8 × 10³ |
 <!-- end fano_text -->
 
-## The optimum against the initial temperature
+## Temperature dependence of the optimum
 
 <!-- begin starts_text -->
-![The optimum against the initial temperature](images/fig6_starts.png)
+![Temperature dependence of the optimum](images/fig6_starts.png)
 
 *__Fig. 2.6. The optimum against the initial temperature.__ The optimum of each initial temperature (radial/axial), found by its own search. (a) The initial ⟨n⟩. (b) ⟨n⟩ after 10 ms and in the stationary state, and after 10 ms at the settings of the optimum for 200/30 µK (squares). (c) The fraction of atoms lost in 10 ms, with an upper bound where it lies below the resolution of the master equation. (d) The detuning Δ/2π of the control. (e) Its Rabi frequency Ω_c/2π. (f) The probe ratio Ω_p/Ω_c. (g) The width γ₊/2π of the narrow dressed state. (h) The two-photon detuning δ/2π. (i) The light-shift ratio Ω²/[4ω_z(Δ + ω_z)], with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z.*
 <!-- end starts_text -->

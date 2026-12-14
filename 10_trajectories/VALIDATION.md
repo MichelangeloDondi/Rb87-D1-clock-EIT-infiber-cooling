@@ -1,7 +1,7 @@
 # Chapter 10 validation
 
 <!-- begin nav -->
-[← 9. Radial motion](../09_radial_motion/README.md) · [10. Quantum trajectories](README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md)
+[← 9. Radial motion](../09_radial_motion/README.md) · [10. Quantum trajectories](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md)
 <!-- end nav -->
 
 <!-- begin contents -->

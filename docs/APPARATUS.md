@@ -2,7 +2,7 @@
 
 [← README](../README.md) · [Approximations](APPROXIMATIONS.md) · [From prediction to measurement](MEASUREMENT.md) · [Index](../INDEX.md)
 
-## The lattice and the loading
+## Optical lattice and atom loading
 
 The lattice is the standing wave of two counter-propagating 1064 nm beams of <!--v:power-->500<!--/v--> mW each, with a 532 nm period. Each beam passes an acousto-optic modulator driven near <!--v:aom-->110<!--/v--> MHz. A small difference Δf between the two drive frequencies moves the lattice at λΔf/2. This makes the lattice an optical conveyor belt.
 
@@ -60,7 +60,7 @@ A 50 cm test fiber outside vacuum transmitted 96 to 97 percent of 1064 nm light 
 
 The trap depth, the axial and radial frequencies and every Rabi frequency follow from w. Chapters 8 to 10 show how strongly the cooling depends on the local intensity. The axial trap frequency tests the assumption ([From prediction to measurement](MEASUREMENT.md)). Fig. 2d of the README shows the end face under my microscope, with its dimensions and the 1/e² diameter of the mode that the model assumes. This image agrees well with an image of the cross section that the manufacturer of the fiber sent us.
 
-## The images of the guided light
+## Guided-mode imaging
 
 A reflecting surface in the imaging path superimposed straight interference fringes on the images of the guided light. The fringes multiply the image. The filter of [`tools/fringe_filter.py`](../tools/fringe_filter.py) therefore estimates them at each of their wave vectors and divides the image by them. It estimates each fringe from the image divided by its smooth envelope. The amplitude and the phase of each fringe vary slowly across the image.
 
@@ -71,9 +71,9 @@ Where a feature of the scene carries as much power beside a wave vector as at it
 
 *__Fig. 12. The images of the guided light before and after the fringe filter.__ Left, the images as recorded. Right, the same images after the fringe filter. The top one is Fig. 5a of the README. Top, 1064 nm light guided in the core with the kagome region lit around it in the false colors of the camera. Bottom, a closer image of the guided light.*
 
-## The profile of the guided light
+## Transverse intensity profile
 
-Figs. 6 and 7 of the README compare <!--v:mode_photo-->a photograph at 6.5 W<!--/v--> of the guided 1064 nm light with two models. The photograph was taken in the 50 cm test fiber outside vacuum at 96 to 97 percent transmission ([before and after the fringe filter](#the-images-of-the-guided-light)). The models are fitted by least squares to the image freed of its fringes. One is a two-dimensional elliptical Gaussian. The other is a flat-topped regular hexagon with rounded corners whose edge falls as a logistic function, I = H/[1 + exp((d − r₀)/s)].
+Figs. 6 and 7 of the README compare <!--v:mode_photo-->a photograph at 6.5 W<!--/v--> of the guided 1064 nm light with two models. The photograph was taken in the 50 cm test fiber outside vacuum at 96 to 97 percent transmission ([before and after the fringe filter](#guided-mode-imaging)). The models are fitted by least squares to the image freed of its fringes. One is a two-dimensional elliptical Gaussian. The other is a flat-topped regular hexagon with rounded corners whose edge falls as a logistic function, I = H/[1 + exp((d − r₀)/s)].
 
 Here d is the inscribed radius of the rounded hexagon through the point. This hexagon is a regular hexagon whose corners are circular arcs of radius κd. Every line of constant intensity is thus the same rounded hexagon, scaled. The line at half the height has the inscribed radius r₀ and the corner radius ρ = κr₀. The value κ = 0 gives sharp corners and κ = 1 a disk. Six parameters are free. They are the center, the height H and the size r₀. The others are the edge width s, the orientation and κ.
 
@@ -124,7 +124,7 @@ The corners have the same radius as at 6.5 W within the uncertainty. This photog
 
 [`tools/fiber_figures.py`](../tools/fiber_figures.py) prepares the data of a photograph, fits it and draws its figures. Its widths files hold every fitted parameter with its uncertainty and the correlations of the hexagonal fit. Its self-test checks the fits on synthetic images.
 
-## The core of the test fiber under a second camera
+## Independent imaging of the test fiber
 
 A second camera of 720 × 540 pixels imaged the core of the 50 cm test fiber at a higher magnification. The 1064 nm light was guided in the core. LED light coupled into the far end of the fiber at about 20° lit the kagome region around it. The interference fringes of the image form a two-dimensional grid of three wave vectors. These stand out of the spectrum of the image only within the core, where the coherent light is. The processing has three steps.
 

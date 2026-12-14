@@ -1,12 +1,12 @@
 # 32. Comparison with free space and with other fiber experiments
 
-[← All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
-**The question.** How do the predictions of this design compare with EIT cooling in free space, and with the cooling achieved so far with atoms inside hollow-core fibers? Where does the fiber cost? Where does the design add to what exists? Which measurement would establish it?
+**Research objective.** How do the predictions of this design compare with EIT cooling in free space, and with the cooling achieved so far with atoms inside hollow-core fibers? Where does the fiber cost? Where does the design add to what exists? Which measurement would establish it?
 
-**The physics.** EIT cooling was first demonstrated with a trapped ion. It has since cooled long strings of ions ([Sect. 0.1 of chapter 0](../00_theory/README.md#01-motivation)) and neutral atoms in an optical lattice [1]. In free space the beams cross at any angle and can cool every direction. They can carry π light along any field and are much larger than the cloud. In a hollow-core fiber the beams are only co- or counter-propagating ([Sect. 0.8](../00_theory/README.md#08-the-coupling-of-the-dark-state-to-the-motion)). Their polarization is transverse to the axis ([Sect. 0.17](../00_theory/README.md#017-light-along-the-fiber-and-its-selection-rules)). The cooling light and the lattice share the profile of the guided mode ([chapter 8](../08_cloud/README.md#the-dressed-states-across-the-core)). The radial motion is not cooled ([Sect. 0.9](../00_theory/README.md#09-why-the-radial-motion-is-not-cooled)). The cost of the shared profile is already visible. ⟨n⟩ after 10 ms of the cloud is several times that of one atom on the axis. Inside hollow-core fibers, atoms have been held in a lattice for Lamb–Dicke spectroscopy toward a fiber-based lattice clock [2]. They have also been used for atom interferometry [3]. Laser cooling inside the fiber has extended this work [4].
+**Physical model.** EIT cooling was first demonstrated with a trapped ion. It has since cooled long strings of ions ([Sect. 0.1 of chapter 0](../00_theory/README.md#01-motivation)) and neutral atoms in an optical lattice [1]. In free space the beams cross at any angle and can cool every direction. They can carry π light along any field and are much larger than the cloud. In a hollow-core fiber the beams are only co- or counter-propagating ([Sect. 0.8](../00_theory/README.md#08-the-coupling-of-the-dark-state-to-the-motion)). Their polarization is transverse to the axis ([Sect. 0.17](../00_theory/README.md#017-light-along-the-fiber-and-its-selection-rules)). The cooling light and the lattice share the profile of the guided mode ([chapter 8](../08_cloud/README.md#the-dressed-states-across-the-core)). The radial motion is not cooled ([Sect. 0.9](../00_theory/README.md#09-axial-selectivity-of-the-cooling-force)). The cost of the shared profile is already visible. ⟨n⟩ after 10 ms of the cloud is several times that of one atom on the axis. Inside hollow-core fibers, atoms have been held in a lattice for Lamb–Dicke spectroscopy toward a fiber-based lattice clock [2]. They have also been used for atom interferometry [3]. Laser cooling inside the fiber has extended this work [4].
 
-**The plan.** Three comparisons follow, each from the results of Parts IV to VI:
+**Numerical protocol.** Three comparisons follow, each from the results of Parts IV to VI:
 
 | Comparison | Content |
 | --- | --- |
@@ -16,7 +16,7 @@
 
 One table gathers ⟨n⟩ or the temperature, the cooling time, the survival and the hardware. It covers the published results and this design. Each conversion is recomputed from the parameters of its own paper, and the free-space limit must approach the result for one atom on the axis at the same depth.
 
-**What it will tell the experiment.** What the first measurement must show to establish ground-state cooling inside the fiber. It needs a sideband asymmetry that gives ⟨n⟩ well below one. It also needs the survival, which separates cooling from the loss of hot atoms ([From prediction to measurement](../docs/MEASUREMENT.md)). The chapter also states what the fiber costs against free space, which guides the design of the next apparatus. It needs no change of the present one.
+**Experimental decision.** What the first measurement must show to establish ground-state cooling inside the fiber. It needs a sideband asymmetry that gives ⟨n⟩ well below one. It also needs the survival, which separates cooling from the loss of hot atoms ([From prediction to measurement](../docs/MEASUREMENT.md)). The chapter also states what the fiber costs against free space, which guides the design of the next apparatus. It needs no change of the present one.
 
 ## References
 

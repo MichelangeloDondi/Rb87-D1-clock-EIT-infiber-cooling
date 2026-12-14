@@ -2,11 +2,11 @@
 
 [![tests](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/actions/workflows/tests.yml/badge.svg)](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/actions/workflows/tests.yml) [![release](https://img.shields.io/github/v/release/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling)](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Here I design ground-state cooling of the axial motion of atoms in an optical lattice inside a hollow-core photonic crystal fiber. The first scheme is EIT sideband cooling of ⁸⁷Rb on the D1 line. Its Λ system uses the clock pair |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ of trapped-atom clocks (Fig. 1). After the theory of chapter 0, each chapter refines the model by one physical effect and optimizes the settings again for the mean axial occupation ⟨n⟩ after 10 ms.
+I designed a scheme for axial ground-state cooling of ⁸⁷Rb atoms in an optical lattice inside a hollow-core photonic crystal fiber. It uses electromagnetically induced transparency (EIT) on the D1 line. Its Λ system uses the clock pair |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ of trapped-atom clocks (Fig. 1). Chapter 0 derives the cooling rates. Chapters 1–10 add physical effects in stages and optimize the settings to minimize the mean axial occupation ⟨n⟩ after 10 ms.
 
-**Status.** Every cooling number here is computed, and no atoms have yet been cooled in the fiber. The atoms are loaded into the lattice above the fiber tip and trapped there (Fig. 3), and their transport into the core is under test.
+**Experimental status.** The cooling results below are predictions. In-fiber cooling remains to be demonstrated on this apparatus. The atoms are loaded into the lattice above the fiber tip and trapped there (Fig. 3), and their transport into the core is under test.
 
-**Result.** Followed as quantum trajectories, a thermal cloud at 200/30 µK in the core reaches ⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> after 10 ms of EIT cooling ([chapter 10](10_trajectories/README.md)). The model counts the <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution bound within the inner core, and <!--v:c10_trapped-->97.9<!--/v--> percent of these stay trapped. Raman sideband cooling of ⁸⁵Rb inside a hollow-core fiber has reached ⟨n⟩ = 0.25 ([benchmark](docs/APPLICATIONS.md#the-prediction-beside-the-measured-benchmark)).
+**Quantum-trajectory prediction.** For a cloud initially at 200 µK radially and 30 µK axially, the surviving atoms reach ⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> after 10 ms of EIT cooling ([chapter 10](10_trajectories/README.md)). The calculation includes the <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution bound within the inner core, and <!--v:c10_trapped-->97.9<!--/v--> percent of these stay trapped. Raman sideband cooling of ⁸⁵Rb inside a hollow-core fiber has reached ⟨n⟩ = 0.25 ([benchmark](docs/APPLICATIONS.md#comparison-with-measured-raman-sideband-cooling)).
 
 ![EIT cooling of an atom in a fiber lattice](images/concept.png)
 
@@ -18,7 +18,7 @@ The atoms are cooled in a magneto-optical trap (Fig. 4) and a molasses, then tra
 
 ![The path of the cooling light and the loading of the atoms](images/setup.png)
 
-*__Fig. 2. The path of the cooling light and the loading of the atoms.__ (a) The optics of the four tones ([details](docs/MODULATORS.md#the-path-of-the-cooling-light)). (b) The molasses and the lattice beams above the fiber tip ([details](docs/APPARATUS.md#the-lattice-and-the-loading)). The inset shows the lattice 0.5 mm above the tip and its depth along the axis. Its scale bar of 10 µm is horizontal. (c) The spectra of the two beams at the optimum of chapter 7, each order with the Lorentzian profile of an interferometer of 20 MHz resolution. The light band sums these profiles over both beams. (d) The fiber face.*
+*__Fig. 2. The path of the cooling light and the loading of the atoms.__ (a) The optics of the four tones ([details](docs/MODULATORS.md#the-path-of-the-cooling-light)). (b) The molasses and the lattice beams above the fiber tip ([details](docs/APPARATUS.md#optical-lattice-and-atom-loading)). The inset shows the lattice 0.5 mm above the tip and its depth along the axis. Its scale bar of 10 µm is horizontal. (c) The spectra of the two beams at the optimum of chapter 7, each order with the Lorentzian profile of an interferometer of 20 MHz resolution. The light band sums these profiles over both beams. (d) The fiber face.*
 
 ![⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip](images/apparatus/atoms_in_lattice_40ms.png)
 
@@ -30,13 +30,13 @@ The atoms are cooled in a magneto-optical trap (Fig. 4) and a molasses, then tra
 
 ![The fiber face, under my microscope and a second camera](images/apparatus/fiber_face.png)
 
-*__Fig. 5. The fiber face.__ (a) Guided 1064 nm light in the test fiber of Fig. 6 under my microscope. (b) The core under a second camera ([processing](docs/APPARATUS.md#the-core-of-the-test-fiber-under-a-second-camera)). (c) The core in LED light under my microscope ([dimensions](docs/APPARATUS.md#the-guided-mode)).*
+*__Fig. 5. The fiber face.__ (a) Guided 1064 nm light in the test fiber of Fig. 6 under my microscope. (b) The core under a second camera ([processing](docs/APPARATUS.md#independent-imaging-of-the-test-fiber)). (c) The core in LED light under my microscope ([dimensions](docs/APPARATUS.md#the-guided-mode)).*
 
 In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission at 6.5 W (Figs. 6 to 9). I tuned the mode matching with the power of the fiber laser.
 
 ![The guided 1064 nm light, against a Gaussian and a rounded hexagonal mode, with the residuals of both fits](images/apparatus/profiles/6.5W__20_3d.png)
 
-*__Fig. 6. The guided 1064 nm light at 96 to 97 percent transmission, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ The photograph (a to c), the two fits (d and e) and their residuals (f and g) ([details](docs/APPARATUS.md#the-profile-of-the-guided-light)).*
+*__Fig. 6. The guided 1064 nm light at 96 to 97 percent transmission, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ The photograph (a to c), the two fits (d and e) and their residuals (f and g) ([details](docs/APPARATUS.md#transverse-intensity-profile)).*
 
 ![The profile of the guided light at 6.5 W along six cuts](images/apparatus/profiles/6.5W__20.png)
 
@@ -50,13 +50,13 @@ In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission at 
 
 *__Fig. 9. The guided light at 10 W along six cuts.__ As Fig. 7.*
 
-**The guided mode is the strongest assumption.** The model takes the fundamental mode of the core (1/e² radius 19 µm), while the measured light is flat-topped and structured (Fig. 6). The axial trap frequency will test it ([measurements](docs/MEASUREMENT.md) and [sideband thermometry](docs/THERMOMETRY.md)). Through the fall of ω_z across the core, the sideband spectra of the atoms constrain the guided mode in situ. In our group we also study radial cooling with the LP11 and LP21 modes of the fiber.
+**Guided intensity profile.** The main uncertainty is the assumed Gaussian mode with a 1/e² radius of 19 µm. Figure 6 shows a structured intensity profile with a broad central plateau. The axial trap frequency will test it ([measurements](docs/MEASUREMENT.md) and [sideband thermometry](docs/THERMOMETRY.md)). Through the fall of ω_z across the core, the sideband spectra of the atoms constrain the guided mode in situ. In our group we also study radial cooling with the LP11 and LP21 modes of the fiber.
 
-## What the study finds
+## Predicted axial occupation and survival
 
-One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/v--> to <!--v:concept_n10-->5.2 × 10⁻³<!--/v--> in 10 ms, with <!--v:concept_clock-->83<!--/v--> percent of the atoms in the clock pair ([chapter <!--v:concept_chapter-->7<!--/v-->](07_f1_interference/README.md)). Followed as quantum trajectories, a thermal cloud at 200/30 µK reaches <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> (<!--v:cloud_factor-->3.5<!--/v--> times the value for one atom on the axis) ([chapter 10](10_trajectories/README.md)). Its errors are <!--v:c10_sem-->2<!--/v--> percent (statistical) and about <!--v:c10_num-->3<!--/v--> percent (numerical). It counts the <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution bound on orbits within the inner core. Of these, <!--v:c10_trapped-->97.9<!--/v--> percent stay trapped for 10 ms and <!--v:c10_clock-->86<!--/v--> percent end in the clock pair ([which atoms](docs/LIMITATIONS.md#the-cloud-of-chapters-8-to-10)).
+One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/v--> to <!--v:concept_n10-->5.2 × 10⁻³<!--/v--> in 10 ms, with <!--v:concept_clock-->83<!--/v--> percent of the atoms in the clock pair ([chapter <!--v:concept_chapter-->7<!--/v-->](07_f1_interference/README.md)). For a thermal cloud at 200/30 µK the trajectory calculation gives <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> (<!--v:cloud_factor-->3.5<!--/v--> times the value for one atom on the axis) ([chapter 10](10_trajectories/README.md)). The estimated relative uncertainties are <!--v:c10_sem-->2<!--/v--> percent (statistical) and about <!--v:c10_num-->3<!--/v--> percent (numerical). The calculation includes the <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution bound on orbits within the inner core. Of these, <!--v:c10_trapped-->97.9<!--/v--> percent stay trapped for 10 ms and <!--v:c10_clock-->86<!--/v--> percent end in the clock pair ([which atoms](docs/LIMITATIONS.md#cloud-selection-in-chapters-810)).
 
-## The refinements, chapter by chapter
+## Cooling models and numerical results
 
 <!--v:done_count-->Eleven<!--/v--> chapters (0 to 10) are done. Part IV is next, and Parts V and VI list variants of the apparatus and of the scheme (<!--v:planned_count-->twenty-two<!--/v--> planned chapters in all). The tables give ⟨n⟩ after 10 ms from 200/30 µK and 1 − P₀ (the population outside the axial ground level) at each optimum ([details](docs/CHAPTERS.md)).
 
@@ -96,13 +96,13 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 
 ![⟨n⟩ after 10 ms through the chapters](images/headline.png)
 
-*__Fig. 10. What each refinement costs, and what optimizing again recovers.__ ⟨n⟩ at the optimum of each chapter (filled circles) and at the optimum of the previous chapter in the model of the chapter (open squares).*
+*__Fig. 10. Axial occupation before and after reoptimization.__ ⟨n⟩ at the optimum of each chapter (filled circles) and at the previous optimum evaluated in the current model (open squares).*
 
 <details>
-<summary><b>Parts IV to VI, the planned chapters</b></summary>
+<summary><b>Planned extensions (Parts IV–VI)</b></summary>
 
 <!-- begin roadmap -->
-### Part IV. Two tones on the AOM, and the effects still omitted
+### Part IV. Two-tone modulation and additional coupling mechanisms
 
 *From chapter 10, the reference design. First come two or three radio-frequency tones on the acousto-optic modulator, which may bring the cloud closer to one atom on the axis. Then come the effects that the model still omits, from the anti-trapped excited state to the scattering of the lattice light. A last step assembles the model of Part IV from those that change ⟨n⟩.*
 
@@ -132,7 +132,7 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 | 25 | [Lattice in the LP02 mode](planned/25_lattice_lp02.md) |
 | 26 | [Shorter lattice wavelength](planned/26_shorter_lattice_wavelength.md) |
 
-### Part VI. Other cooling schemes, and the step after the cooling
+### Part VI. Alternative cooling schemes and subsequent manipulation
 
 *Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.*
 
@@ -156,10 +156,10 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 * **[Lattice wavelength](DESIGN.md#lattice-wavelength).** At 1064 nm the lattice shifts the two clock states nearly alike.
 * **[Ground states](DESIGN.md#ground-states).** The clock resonance moves by 2.8 Hz/mG near zero field, a stretched one by 1.40 or 2.10 kHz/mG.
 * **[Magnetic field direction](DESIGN.md#magnetic-field-direction).** Along the fiber the guided light can be purely σ⁺ or σ⁻.
-* **[Two field configurations](DESIGN.md#two-field-configurations).** At <!--v:hf_B-->+30.0 G<!--/v--> ⟨n⟩ is <!--v:hf_factor-->1.58<!--/v--> times higher than near zero field and rises by 10 percent at <!--v:hf_axial10-->0.6<!--/v--> G from it ([field noise](docs/MEASUREMENT.md#the-two-optima-of-the-field)).
+* **[Two field configurations](DESIGN.md#two-field-configurations).** At <!--v:hf_B-->+30.0 G<!--/v--> ⟨n⟩ is <!--v:hf_factor-->1.58<!--/v--> times higher than near zero field and rises by 10 percent at <!--v:hf_axial10-->0.6<!--/v--> G from it ([field noise](docs/MEASUREMENT.md#low-field-and-high-field-operating-points)).
 * **[Frequency generation](DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift).** One laser and two modulators give four phase-coherent tones, beside [sidebands](DESIGN.md#sidebands-of-the-electro-optic-modulator) that the model omits.
 
-## The model, its limits and its reproduction
+## Model assumptions and reproducibility
 
 [`START_HERE.md`](START_HERE.md) explains how to read, run and extend the code. `.venv/bin/python run_checks.py` runs every check.
 
