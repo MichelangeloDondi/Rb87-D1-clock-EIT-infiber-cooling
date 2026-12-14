@@ -6,7 +6,7 @@ I built a moving 1064 nm optical lattice to transport ⁸⁷Rb atoms into a holl
 
 For a cloud initially at 200 µK radially and 30 µK axially, [quantum trajectories](10_trajectories/README.md) predict **⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> after 10 ms** for the atoms that remain trapped. The calculation starts with the <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution bound within the core. Of those atoms, <!--v:c10_trapped-->97.9<!--/v--> percent survive the cooling pulse.
 
-The prediction assumes a Gaussian lattice mode with a 19 µm waist. In a test fiber I measured a broad intensity plateau at high transmission (Fig. 6). The [Raman sideband spectrum](docs/THERMOMETRY.md) would test the distribution of trap frequencies inside the fiber.
+Inside the fiber I model both wavelengths with the same LP₀₁ intensity profile, J₀², with a 1/e² radius of 19 µm. In a test fiber I measured a broad intensity plateau at high transmission (Fig. 6). The [Raman sideband spectrum](docs/THERMOMETRY.md) would probe the distribution of trap frequencies in the chamber fiber.
 
 ![EIT cooling of an atom in a fiber lattice](images/concept.png)
 
@@ -50,7 +50,7 @@ In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission at 
 
 *__Fig. 9. The guided light at 10 W along six cuts.__ As Fig. 7.*
 
-**Guided intensity profile.** The main uncertainty is the assumed Gaussian mode with a 1/e² radius of 19 µm. Figure 6 shows a structured intensity profile with a broad central plateau. The axial trap frequency depends on the local lattice intensity. Measuring the distribution of sideband frequencies would test the Gaussian approximation in situ ([measurements](docs/MEASUREMENT.md) and [sideband thermometry](docs/THERMOMETRY.md)).
+**Guided intensity profile.** The [loading estimate](docs/APPARATUS.md) uses Gaussian beams outside the fiber. Inside the core, the model uses the LP₀₁ profile for the 1064 nm lattice and the 795 nm cooling light. The Gaussian and rounded hexagon in Figs. 6–9 are fits to images of the test fiber. The [axial trap frequencies](docs/MEASUREMENT.md) probe the local lattice intensity in the chamber fiber.
 
 ## Predicted axial occupation and survival
 
