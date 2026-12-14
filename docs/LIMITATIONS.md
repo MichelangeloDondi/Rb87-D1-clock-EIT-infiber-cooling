@@ -2,9 +2,9 @@
 
 [← README](../README.md) · [Approximations](APPROXIMATIONS.md) · [From prediction to measurement](MEASUREMENT.md) · [Index](../INDEX.md)
 
-Every chapter states its model on its own pages. This page gathers what all of them assume and what none of them yet includes. It gives the effect where it has been computed.
+The predicted occupation depends on state preparation, the initial temperature distribution and the selection of bound atoms. The final section lists effects omitted from all eleven models.
 
-## The start
+## Initial state preparation
 
 * **The internal state.** Every atom starts in \|1,−1⟩. This is one state of the clock pair, as after a complete optical pumping. The model does not include this pumping. The cooling tones pump an atom from the other sublevels themselves. The table gives the change of ⟨n⟩ after 10 ms when the atom starts instead without coherence and with equal populations over the sublevels named.
 
@@ -16,7 +16,7 @@ At the optimum of chapter 8 the change is <!--v:start_cloud-->−1<!--/v--> perc
 
 * **The temperatures.** The atoms start in thermal distributions at 200 µK radially and 30 µK axially, the temperatures estimated for the adiabatic compression of the molasses into the fiber ([Apparatus](APPARATUS.md)). The transport into the fiber is taken to be slow enough for the compression to be adiabatic. Chapters 1 to 7 also start from 100/15 µK and 400/60 µK.
 
-## The cloud of chapters 8 to 10
+## Cloud selection in chapters 8–10
 
 * **Which atoms.** Of the thermal distribution in the core, the atoms above the depth of the trap are never trapped. Of the bound atoms, the model follows those whose radial orbits stay inside the radius where the local depth falls to a tenth of its value on the axis. The bound atoms whose orbits reach beyond it are left out. They lie in the shallow edge of the core, where the cooling is weakest. Hence ⟨n⟩ describes the atoms of the inner core. An experiment would also detect those of the edge.
 
@@ -34,14 +34,14 @@ With the cut at the wall ⟨n⟩ after 10 ms of chapter 9 <!--v:c9_cut_effect-->
   3. On entering a site that binds fewer axial levels than the atom occupies. The population of the levels no longer bound is the probability of the loss.
 
   After 10 ms <!--v:c10_lost-->2.1<!--/v--> percent of the atoms are lost. Most of them are the hottest atoms of the start and are lost early. ⟨n⟩ is the mean over the atoms still trapped. A lost atom is only counted, and the model does not follow an escape.
-* **Three descriptions.** Chapter 8 freezes each atom at its radius. Chapter 9 moves it and lets its ⟨n⟩ relax as that of an atom at rest at its present radius. Chapter 10 follows its whole state ([The cloud in three descriptions](CHAPTERS.md#the-cloud-in-three-descriptions)).
+* **Three descriptions.** Chapter 8 freezes each atom at its radius. Chapter 9 moves it and lets its ⟨n⟩ relax as that of an atom at rest at its present radius. Chapter 10 follows its whole state ([Frozen, orbit-averaged and trajectory models](CHAPTERS.md#frozen-orbit-averaged-and-trajectory-models)).
 
-## What no chapter includes
+## Effects omitted from the cooling models
 
 | Limitation | What the model does and what follows |
 |---|---|
 | **The excited state and its decay** | The lattice repels the excited state, whose polarizability at 1064 nm is negative. The model includes its light shift and moves the excited atom in the potential of the ground state. This leaves out two effects. A real excitation lasts about 1/Γ, and the atom moves in the excited-state potential during it. The larger effect acts through the narrow dressed state. Its light shift follows the excited-state potential along the axis within a site. It moves the resonance by about 3 kHz per axial quantum at the optimum of chapter 7. Each excited sublevel decays on its own, without the interference between the decays of \|2′⟩ and \|1′⟩ into the same ground sublevel ([Appendix A of chapter 7](../07_f1_interference/APPENDIX.md)) |
-| **Technical heating** | The model has no technical heating. Fluctuations of the lattice intensity at twice the axial frequency heat the axial motion at the rate π²ν²S(2ν) times its energy. Here ν = ω_z/2π and S is the one-sided spectrum of the relative intensity noise [1]. At −115 dB/Hz near 600 kHz this adds about 1.5 quanta per second near the axial ground level, which the cooling must remove. [Sideband thermometry](THERMOMETRY.md#noise-and-modulation-of-the-lattice) gives the levels of intensity and phase noise that raise the stationary ⟨n⟩ by a tenth. A beat between the fundamental and higher-order guided modes of the lattice would change the depth from site to site along the fiber |
+| **Technical heating** | The model has no technical heating. Fluctuations of the lattice intensity at twice the axial frequency heat the axial motion at the rate π²ν²S(2ν) times its energy. Here ν = ω_z/2π and S is the one-sided spectrum of the relative intensity noise [1]. At −115 dB/Hz near 600 kHz this adds about 1.5 quanta per second near the axial ground level, which the cooling must remove. [Sideband thermometry](THERMOMETRY.md#lattice-noise-and-parametric-heating) gives the levels of intensity and phase noise that raise the stationary ⟨n⟩ by a tenth. A beat between the fundamental and higher-order guided modes of the lattice would change the depth from site to site along the fiber |
 | **The polarizations** | Each beam is taken as purely σ⁺ or σ⁻ about the field. A share of the opposite polarization in the probe would drive \|1,−1⟩ → \|2′,−2⟩ out of the dark state, as a field across the fiber does |
 | **The back-reflection** | Every optimum from chapter 4 on sits at the largest back-reflection allowed, R = <!--v:R_max-->0.5<!--/v-->. This rests on the efficiencies of the double pass and of the coupling back into the fiber ([Design choices](../DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift)) |
 | **The guided mode** | Every chapter assumes the fundamental mode with w = 19 µm, centered on the axis. The axial trap frequency tests this assumption ([From prediction to measurement](MEASUREMENT.md)) |

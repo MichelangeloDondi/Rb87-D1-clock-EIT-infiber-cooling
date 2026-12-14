@@ -1,7 +1,7 @@
 # Appendix 6. Second dark resonance
 
 <!-- begin nav -->
-[← 5. Zeeman and Stark shifts](../05_stark_zeeman/README.md) · [6. Second dark resonance](README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [7. F′ = 1 interference →](../07_f1_interference/README.md)
+[← 5. Zeeman and Stark shifts](../05_stark_zeeman/README.md) · [6. Second dark resonance](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [7. F′ = 1 interference →](../07_f1_interference/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -44,4 +44,4 @@ On the diagonal these are the light shift and the rate of the eliminated couplin
 
 ## C. Search
 
-The search for the initial temperature of 200/30 µK begins at the optimum of chapter 5, with B at the clock field. It is repeated from the same settings at the opposite field. The better of the two optima is kept. The other is continued until it converges and is recorded in the results ([The optimum at high field](README.md#the-optimum-at-high-field)). The searches for the initial temperatures of 100/15 and 400/60 µK begin at the optimum for 200/30 µK. No step of the field lowers their log⟨n⟩ by more than 10⁻⁴, so that they keep the field of the optimum for 200/30 µK. Every search uses the pattern search of Appendix D of chapter 4. The step of the field is 0.5 G and its tolerance is 0.01 G. The doubling steps start from the first iteration.
+The search for the initial temperature of 200/30 µK begins at the optimum of chapter 5, with B at the clock field. It is repeated from the same settings at the opposite field. The better of the two optima is kept. The other is continued until it converges and is recorded in the results ([High-field optimum](README.md#high-field-optimum)). The searches for the initial temperatures of 100/15 and 400/60 µK begin at the optimum for 200/30 µK. No step of the field lowers their log⟨n⟩ by more than 10⁻⁴, so that they keep the field of the optimum for 200/30 µK. Every search uses the pattern search of Appendix D of chapter 4. The step of the field is 0.5 G and its tolerance is 0.01 G. The doubling steps start from the first iteration.

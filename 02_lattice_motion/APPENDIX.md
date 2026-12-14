@@ -1,7 +1,7 @@
 # Appendix 2. Axial motion in a lattice site
 
 <!-- begin nav -->
-[← 1. Three-level model](../01_three_level/README.md) · [2. Lattice-site motion](README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [3. D1 manifold →](../03_d1_manifold/README.md)
+[← 1. Three-level model](../01_three_level/README.md) · [2. Lattice-site motion](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [3. D1 manifold →](../03_d1_manifold/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

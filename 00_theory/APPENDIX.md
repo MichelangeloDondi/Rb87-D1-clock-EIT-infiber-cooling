@@ -1,7 +1,7 @@
 # Appendix 0. EIT cooling theory
 
 <!-- begin nav -->
-[0. EIT cooling theory](README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [1. Three-level model →](../01_three_level/README.md)
+[0. EIT cooling theory](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [1. Three-level model →](../01_three_level/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -44,7 +44,9 @@ A weak probe drives the atom out of |g₁⟩, which stays populated to lowest or
 
 The second equation gives c₂ = (Ω_c/2)c_e/(E − Δ), the round trip to |g₂⟩. The first then gives c_e = (Ω_p/2)G_{Ω_c}(E) with the propagator of Eq. (0.12). The atom leaves through the decay of |e⟩ at the rate Γ|c_e|², which is Eq. (0.13). Only |e⟩ decays, so the same rate is −2 Im[(Ω_p/2)c_e] = −2 Im A. This is the optical theorem. Multiplying Eq. (A4) by the conjugate amplitudes and taking the imaginary part gives −2 Im[(Ω_p/2)c_e] = Γ|c_e|². Multiplying out G with E = Δ + δ gives the last form of Eq. (0.13).
 
-**The pole decomposition.** The denominator of G_Ω(E) = (E − Δ)/[(E + iΓ/2)(E − Δ) − Ω²/4] is the characteristic polynomial of the matrix with Δ and −iΓ/2 on its diagonal and Ω/2 off it. It therefore equals (E − λ₊)(E − λ₋). The partial fractions of (E − Δ)/[(E − λ₊)(E − λ₋)] are Eq. (0.14), with r₊ + r₋ = 1. At E = Δ each term is r±/(Δ − λ±) = −1/(λ± − λ∓). This gives Eq. (0.15).
+**The pole decomposition.** The denominator of G_Ω(E) = (E − Δ)/[(E + iΓ/2)(E − Δ) − Ω²/4] is the characteristic polynomial of the matrix with Δ and −iΓ/2 on its diagonal and Ω/2 off it. It therefore equals (E − λ₊)(E − λ₋). For λ₊ ≠ λ₋ the partial fractions of (E − Δ)/[(E − λ₊)(E − λ₋)] are Eq. (0.14), with r₊ + r₋ = 1. For Ω > 0 at E = Δ each term is r±/(Δ − λ±) = −1/(λ± − λ∓). This gives Eq. (0.15).
+
+The squared pole separation is (λ₊ − λ₋)² = (Δ + iΓ/2)² + Ω². At Δ = 0 and Ω = Γ/2 the denominator becomes (E + iΓ/4)². The numerator E still vanishes at resonance. For Δ = 0 the rate away from δ = 0 is S₀ divided by 1 + 4(δ − Ω²/(4δ))²/Γ². It reaches S₀ at δ = ±Ω/2.
 
 **The form of Fano.** By Eq. (0.10) Ω_c²/4 = δ₊(Δ + δ₊). Hence (Δ + δ)δ − Ω_c²/4 = (δ − δ₊)(Δ + δ + δ₊). Eq. (0.13) is therefore exactly
 

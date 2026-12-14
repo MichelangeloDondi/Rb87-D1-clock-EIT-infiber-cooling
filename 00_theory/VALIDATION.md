@@ -1,11 +1,11 @@
 # Chapter 0 validation
 
 <!-- begin nav -->
-[0. EIT cooling theory](README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [1. Three-level model →](../01_three_level/README.md)
+[0. EIT cooling theory](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [1. Three-level model →](../01_three_level/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [The two-level atom](#the-two-level-atom) · [The dressed states](#the-dressed-states) · [The excitation spectrum](#the-excitation-spectrum) · [The cooling and heating rates](#the-cooling-and-heating-rates) · [The sublevels in the field](#the-sublevels-in-the-field) · [The two paths](#the-two-paths) · [Reproduction](#reproduction)
+**Contents:** [The two-level atom](#the-two-level-atom) · [The dressed states](#the-dressed-states) · [The excitation spectrum](#the-excitation-spectrum) · [The cooling and heating rates](#the-cooling-and-heating-rates) · [Zeeman sublevels](#zeeman-sublevels) · [The two paths](#the-two-paths) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 Each closed form of the chapter is compared with a computation that avoids its approximations. The computation is one of four kinds.
@@ -49,7 +49,7 @@ Where Eq. (0.13) is nonzero the two agree within <!--v:fano_dev-->6 × 10⁻⁴<
 
 The two slowest eigenstates continue |D, 0⟩ and |D, 1⟩ and decay at A₊ and A₋ + 2A₊ to second order in η. The comparison uses η = <!--v:eta_check-->0.0110<!--/v-->, a tenth of the Lamb–Dicke parameter of the lattice. Higher orders are therefore negligible, and the two agree within <!--v:rates_dev-->1 × 10⁻³<!--/v--> in relative terms. The identity of Eq. (0.23) is exact for a vanishing probe and holds within <!--v:weak_tol-->10⁻³<!--/v--> for Ω_p/Ω_c ≤ <!--v:weak_rmax-->0.02<!--/v-->. The probe contributes to the dressing through Ω² = Ω_c² + Ω_p². At the cooling condition Eqs. (0.13) and (0.22) therefore give A₋/(2η)²S(+ω_z) = [1 + (2Ω_p²(Δ + ω_z)/ΓΩ²)²]Ω_c²/Ω². The identity requires Ω_p²/Ω_c² ≪ Γ/2Δ. This is the condition that the share of the probe in the light shift stay small compared with the width of the narrow resonance.
 
-## The sublevels in the field
+## Zeeman sublevels
 
 ![Validation of the sublevels in the field](images/figV5_zeeman.png)
 

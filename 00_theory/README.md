@@ -1,16 +1,16 @@
 # 0. EIT cooling theory
 
 <!-- begin nav -->
-[All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [1. Three-level model →](../01_three_level/README.md)
+[All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [1. Three-level model →](../01_three_level/README.md)
 <!-- end nav -->
 
 This chapter derives cooling by electromagnetically induced transparency (EIT) of the axial motion of ⁸⁷Rb on the D1 line. It has six steps for a reader who knows the two-level atom and has not met EIT. Each closed form is written once in [`core/dressed.py`](../core/dressed.py), derived in the [appendix](APPENDIX.md) and checked against an exact computation ([validation](VALIDATION.md)).
 
 1. **[The two-level atom](#motivation-and-the-two-level-atom).** Far from resonance, light shifts the ground state by Ω²/4D and broadens it only by ΓΩ²/4D².
-2. **[The Λ system](#the-λ-system-its-dark-and-dressed-states).** The two excitation paths of the dark state cancel. The control dresses the other ground state into a narrow resonance δ₊ ≃ Ω²/4Δ above the dark state, of width γ₊ ≃ Γδ₊/Δ. The probe sees a Fano profile, zero at two-photon resonance and peaked at δ₊.
+2. **[The Λ system](#dark-and-dressed-states-of-the-λ-system).** The two excitation paths of the dark state cancel. The control dresses the other ground state into a narrow resonance δ₊ ≃ Ω²/4Δ above the dark state, of width γ₊ ≃ Γδ₊/Δ. The probe sees a Fano profile, zero at two-photon resonance and peaked at δ₊.
 3. **[The motion](#the-motion-and-its-sidebands) and [the cooling](#cooling-rates-limit-and-dynamics).** Counter-propagating beams couple the dark state to the motion. The cooling and heating rates are the spectrum at the motional sidebands, A∓ = (2η)²S(±ω_z). With δ₊ = ω_z the stationary ⟨n⟩ is (Γ/4Δ)².
 4. **[The D1 line](#the-d1-line-of-⁸⁷rb).** The clock pair |1,−1⟩ and |2,+1⟩ moves alike in a field. Two thirds of the decays of |2′,0⟩ leave it. The lattice light shifts the line by <!--v:U_D1-->31.29<!--/v--> MHz.
-5. **[The magnetic field](#the-magnetic-field-and-its-two-optima).** The tones drive a second Λ system, whose two-photon resonance moves by <!--v:dz_slope-->1.40<!--/v--> kHz/mG. Near <!--v:B7-->+59 mG<!--/v--> both narrow resonances lie on the red sideband. At <!--v:high_B-->+30.0 G<!--/v--> (μ_B B ≈ ħΔ) the tones empty the sublevels into which the atoms leak, with <!--v:high_factor-->1.58<!--/v--> times the ⟨n⟩ and a robust field. The choice is one of engineering.
+5. **[The magnetic field](#magnetic-field-optimization).** The tones drive a second Λ system, whose two-photon resonance moves by <!--v:dz_slope-->1.40<!--/v--> kHz/mG. Near <!--v:B7-->+59 mG<!--/v--> both narrow resonances lie on the red sideband. At <!--v:high_B-->+30.0 G<!--/v--> (μ_B B ≈ ħΔ) the tones empty the sublevels into which the atoms leak, with <!--v:high_factor-->1.58<!--/v--> times the ⟨n⟩ and a robust field. The choice is one of engineering.
 6. **[Four paths](#four-paths-in-two-λ-systems).** Each Λ system reaches its excited state through F′ = 2 and F′ = 1 with opposite coupling ratios, which leaves no exact dark state. Closed forms explain the Fano figures of chapters 6 and 7.
 
 <!-- begin illustration -->
@@ -30,7 +30,7 @@ This chapter derives cooling by electromagnetically induced transparency (EIT) o
 *Table 0.1. The closed forms at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.015<!--/v-->, at the cooling condition. They are for an atom in the dark state |D⟩, Eq. (0.6). Here |D⟩ equals |g₁⟩ = |F = 1, m_F = −1⟩, except for a population (Ω_p/Ω)² in |g₂⟩.*
 
 <!-- begin contents -->
-**Contents:** [Motivation and the two-level atom](#motivation-and-the-two-level-atom) · [The Λ system, its dark and dressed states](#the-λ-system-its-dark-and-dressed-states) · [The motion and its sidebands](#the-motion-and-its-sidebands) · [Cooling rates, limit and dynamics](#cooling-rates-limit-and-dynamics) · [The D1 line of ⁸⁷Rb](#the-d1-line-of-⁸⁷rb) · [The magnetic field and its two optima](#the-magnetic-field-and-its-two-optima) · [Four paths in two Λ systems](#four-paths-in-two-λ-systems)
+**Contents:** [Motivation and the two-level atom](#motivation-and-the-two-level-atom) · [Dark and dressed states of the Λ system](#dark-and-dressed-states-of-the-λ-system) · [The motion and its sidebands](#the-motion-and-its-sidebands) · [Cooling rates, limit and dynamics](#cooling-rates-limit-and-dynamics) · [The D1 line of ⁸⁷Rb](#the-d1-line-of-⁸⁷rb) · [Magnetic-field optimization](#magnetic-field-optimization) · [Four paths in two Λ systems](#four-paths-in-two-λ-systems)
 <!-- end contents -->
 
 ## Motivation and the two-level atom
@@ -43,11 +43,11 @@ The chapter builds the theory in six steps, for a reader who knows quantum mecha
 
 | content | sections |
 |---|---|
-| The Λ system, with its dark and dressed states and its Fano profile | [Sects. 0.3 to 0.6](#the-λ-system-its-dark-and-dressed-states) |
+| The Λ system, with its dark and dressed states and its Fano profile | [Sects. 0.3 to 0.6](#dark-and-dressed-states-of-the-λ-system) |
 | The coupling of the dark state to the motion | [Sects. 0.7 to 0.9](#the-motion-and-its-sidebands) |
 | The cooling that the coupling produces | [Sects. 0.10 to 0.14](#cooling-rates-limit-and-dynamics) |
 | The sublevels of the D1 line of ⁸⁷Rb | [Sects. 0.15 to 0.19](#the-d1-line-of-⁸⁷rb) |
-| The magnetic field and the second Λ system that the same light drives | [Sects. 0.20 to 0.24](#the-magnetic-field-and-its-two-optima) |
+| The magnetic field and the second Λ system that the same light drives | [Sects. 0.20 to 0.24](#magnetic-field-optimization) |
 | The interference of the paths through the two excited hyperfine levels | [Sects. 0.25 to 0.28](#four-paths-in-two-λ-systems) |
 
 ### 0.2 The driven two-level atom
@@ -100,7 +100,7 @@ EIT cooling uses such a level as its narrow resonance. In the Λ system of the n
 9. D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), available online at https://steck.us/alkalidata.
 10. R. Grimm, M. Weidemüller, and Y. B. Ovchinnikov, Adv. At. Mol. Opt. Phys. **42**, 95 (2000).
 
-## The Λ system, its dark and dressed states
+## Dark and dressed states of the Λ system
 
 ### 0.3 The Λ system
 
@@ -170,7 +170,7 @@ and the mostly excited broad state |−⟩ lies δ₊ below |e⟩. When the spli
 
 The narrow state is the light-shifted ground state of Sect. 0.2. Its shift and its width are those of Eqs. (0.2) and (0.3) far from resonance. Its width is smaller than Γ by the ratio of its light shift to the detuning (Fig. 0.3b).
 
-Two limits frame this picture (Fig. 0.3a). On resonance (Δ = 0) the mixing angle is π/4. The two dressed states are then equal superpositions of |B⟩ and |e⟩, at ±Ω/2 from the dark state and each of width Γ/2. A weak probe from |g₁⟩ finds two lines of equal strength split by Ω. This is the Autler–Townes doublet [5], with the dark resonance midway between the lines (Fig. 0.4a). Far from resonance (Δ ≫ Ω) the doublet becomes asymmetric. It has a broad line near the bare transition, of width close to Γ. It has a narrow line near the two-photon resonance, of width γ₊ ≪ Γ (Fig. 0.4b).
+Two limits frame this picture (Fig. 0.3a). For a strong resonant control (Δ = 0 and Ω ≫ Γ) the mixing angle is π/4. The two dressed states are then equal superpositions of |B⟩ and |e⟩, at ±Ω/2 from the dark state and each of width Γ/2. A weak probe from |g₁⟩ finds two lines of equal strength split by Ω. This is the Autler–Townes doublet [5], with the dark resonance midway between the lines (Fig. 0.4a). Far from resonance (Δ ≫ Ω) the doublet becomes asymmetric. It has a broad line near the bare transition, of width close to Γ. It has a narrow line near the two-photon resonance, of width γ₊ ≪ Γ (Fig. 0.4b).
 
 ![Energies and widths of the dressed states](images/fig3_dressed_states.png)
 
@@ -198,23 +198,25 @@ S(\delta) = -2\mathrm{Im}[A(\delta)] = \Gamma\left(\frac{\Omega_p}{2}\right)^2\l
 
 where A(δ) = (Ω_p/2)²G_{Ω_c}(Δ + δ) is the amplitude of the probe. The Fano figures of every chapter show its modulus and phase in units of S₀/2.
 
-**Two resonances, two amplitudes.** The propagator is exactly a sum over the two dressed states,
+**Two resonances, two amplitudes.** For distinct poles the propagator has the exact expansion
 
 ```math
 G_\Omega(E) = \frac{r_+}{E - \lambda_+} + \frac{r_-}{E - \lambda_-}, \qquad r_\pm = \frac{\lambda_\pm - \Delta}{\lambda_\pm - \lambda_\mp}, \qquad (0.14)
 ```
 
-where λ± are the complex eigenvalues of the non-Hermitian Hamiltonian of |g₂⟩ and |e⟩. It has Δ and −iΓ/2 on its diagonal and Ω/2 off it. To lowest order in the widths, λ₊ = Δ + δ₊ − iγ₊/2 and λ₋ = −δ₊ − iγ₋/2. The strengths are r₊ = sin²θ and r₋ = cos²θ. Each term is the amplitude of one dressed state, a resonance of complex energy λ and strength r. The probe adds the two amplitudes before the rate is taken (Fig. 0.5a).
+where λ± are the complex eigenvalues of the non-Hermitian Hamiltonian of |g₂⟩ and |e⟩. It has Δ and −iΓ/2 on its diagonal and Ω/2 off it. To lowest order in the widths, λ₊ = Δ + δ₊ − iγ₊/2 and λ₋ = −δ₊ − iγ₋/2. In the limit of weak decay the residues approach r₊ = sin²θ and r₋ = cos²θ. Each term is the amplitude of one dressed state, a resonance of complex energy λ and strength r. The probe adds the two amplitudes before the rate is taken (Fig. 0.5a).
 
-At two-photon resonance (E = Δ) the two terms of Eq. (0.14) are
+For Ω > 0 and distinct poles the two terms of Eq. (0.14) at two-photon resonance (E = Δ) are
 
 ```math
 \frac{r_+}{\Delta - \lambda_+} = -\frac{1}{\lambda_+ - \lambda_-}, \qquad \frac{r_-}{\Delta - \lambda_-} = +\frac{1}{\lambda_+ - \lambda_-}, \qquad (0.15)
 ```
 
-equal in modulus and opposite in sign. This is exact for every Ω, Δ and Γ. The spectrum therefore vanishes at δ = 0. This is the dark state of Sect. 0.4 seen from the probe. An atom in |g₁⟩ at δ = 0 is driven into |D⟩, which the light does not excite.
+equal in modulus and opposite in sign. Equation (0.13) gives zero excitation at δ = 0 for every nonzero control. This is the dark state of Sect. 0.4 seen from the probe. An atom in |g₁⟩ at δ = 0 is driven into |D⟩, which the light does not excite.
 
-The phase of each amplitude turns by π as the probe crosses its resonance, as the phase of a driven oscillator does (Fig. 0.5b). Between the broad and the narrow resonance the probe lies above the first and below the second. The two amplitudes then have opposite phases and interfere destructively. They cancel where their moduli are equal, at δ = 0. Above the narrow resonance both phases have turned. The amplitudes add, and the absorption is enhanced. A zero on one side of a narrow resonance and an enhancement on the other is the profile that Fano derived for a discrete state coupled to a continuum [3]. Dark resonances show it [4].
+On resonance (Δ = 0) the two poles merge at Ω = Γ/2. At this exceptional point Eq. (0.14) fails and Eq. (0.12) gives G_Ω(E) = E/(E + iΓ/4)². Even at this point the peaks remain separate. For any Ω > 0 the ideal resonant spectrum in Eq. (0.13) has maxima at δ = ±Ω/2.
+
+For the detuned control in Fig. 0.5 the phase of each amplitude turns by π as the probe crosses its resonance, as the phase of a driven oscillator does (Fig. 0.5b). Between the broad and the narrow resonance the probe lies above the first and below the second. The two amplitudes then have opposite phases and interfere destructively. They cancel where their moduli are equal, at δ = 0. Above the narrow resonance both phases have turned. The amplitudes add, and the absorption is enhanced. A zero on one side of a narrow resonance and an enhancement on the other is the profile that Fano derived for a discrete state coupled to a continuum [3]. Dark resonances show it [4]. Chow et al. resolved the asymmetric line in the fluorescence of a single trapped ⁸⁷Rb atom and measured the temperature over the same resonance [6].
 
 Near the narrow resonance (|δ| ≪ Δ) Eq. (0.13) takes the form ([Appendix B](APPENDIX.md#b-the-excitation-spectrum-of-the-λ-system))
 
@@ -247,6 +249,7 @@ the Lorentzian of the narrow resonance, of height S₀ and full width γ₊ at �
 3. U. Fano, Phys. Rev. **124**, 1866 (1961).
 4. B. Lounis and C. Cohen-Tannoudji, J. Phys. II France **2**, 579 (1992).
 5. S. H. Autler and C. H. Townes, Phys. Rev. **100**, 703 (1955).
+6. C. H. Chow, B. L. Ng, V. Prakash, and C. Kurtsiefer, [Phys. Rev. Research **6**, 023154 (2024)](https://doi.org/10.1103/PhysRevResearch.6.023154).
 
 ## The motion and its sidebands
 
@@ -315,7 +318,7 @@ and F|D⟩ = −i(2ηΩ_pΩ_c/2Ω)|e⟩. The two terms of F add when F acts on t
 
 **Discussion.** The dark state is dark only for an atom at rest at its reference position. The motion makes it bright on the motional sidebands and nowhere else, through the momentum 2ħk of the two-photon transition. Every transition out of it therefore changes the motional state. The narrow resonance decides in which direction (Sect. 0.10). The parity argument holds for any trap symmetric under z → −z, the lattice site of chapter 2 included.
 
-### 0.9 Why the radial motion is not cooled
+### 0.9 Axial selectivity of the cooling force
 
 The lattice confines the atom along the axis within a fraction of its <!--v:period-->532<!--/v--> nm period. Across the fiber the confinement is only the intensity profile of the guided mode. This gives the radial trap frequency ω_r/2π = <!--v:omega_r-->3.3<!--/v--> kHz, <!--v:ratio_r-->91<!--/v--> times lower than ω_z. The cladding of a hollow-core fiber does not admit beams crossing the fiber. Such beams would still not cool this motion, for two reasons. First, the radial motion is far from the Lamb–Dicke regime. The table gives the numbers.
 
@@ -401,7 +404,7 @@ A stronger probe saturates the narrow resonance, and the cooling rate of the occ
 
 **Discussion.** Equations (0.27) to (0.29) express the central trade-off of EIT cooling. A larger detuning lowers the stationary occupation as Δ⁻², because the blue sideband moves deeper into the wing of the Fano profile. It also narrows the resonance as Δ⁻¹, which limits the cooling rate that Eq. (0.29) allows (Fig. 0.7c). For a finite cooling time the optimal detuning is therefore finite.
 
-### 0.12 The closed forms at the lattice of this study
+### 0.12 Analytical rates for the 1064 nm lattice
 
 [Table 0.1](README.md) evaluates the closed forms for the lattice of this study ([Table 1.2 of chapter 1](../01_three_level/README.md#parameters)) at a detuning close to the optimum found in chapter 1. The table gives the values at these settings.
 
@@ -471,7 +474,7 @@ with I and J in units of ħ and ω_hfs the hyperfine splitting of the level. It 
 E(F = I \pm \tfrac{1}{2}, m_F) = -\frac{\hbar\omega_\mathrm{hfs}}{2(2I + 1)} + g_I\mu_B m_F B \pm \frac{\hbar\omega_\mathrm{hfs}}{2}\sqrt{1 + \frac{4m_F x}{2I + 1} + x^2}, \qquad x = \frac{(g_J - g_I)\mu_B B}{\hbar\omega_\mathrm{hfs}}. \qquad (0.31)
 ```
 
-The shared code diagonalizes the same Hamiltonian with the Stark term of the lattice light ([`core/structure.py`](../core/structure.py)). Its energies agree with Eq. (0.31) without the lattice light to <!--v:br_dev-->2 × 10⁻⁶<!--/v--> Hz up to <!--v:B_max-->40<!--/v--> G ([validation](VALIDATION.md#the-sublevels-in-the-field)). For x ≪ 1 (up to tens of gauss in both levels) each sublevel moves linearly with the field,
+The shared code diagonalizes the same Hamiltonian with the Stark term of the lattice light ([`core/structure.py`](../core/structure.py)). Its energies agree with Eq. (0.31) without the lattice light to <!--v:br_dev-->2 × 10⁻⁶<!--/v--> Hz up to <!--v:B_max-->40<!--/v--> G ([validation](VALIDATION.md#zeeman-sublevels)). For x ≪ 1 (up to tens of gauss in both levels) each sublevel moves linearly with the field,
 
 ```math
 E(F, m_F) \simeq E_F + g_F\mu_B m_F B, \qquad g_{F = I \pm 1/2} = g_I \pm \frac{g_J - g_I}{2I + 1}, \qquad (0.32)
@@ -565,7 +568,7 @@ Both levels have J = 1/2, so the electronic part of the polarizability has no te
 3. R. Grimm, M. Weidemüller, and Y. B. Ovchinnikov, Adv. At. Mol. Opt. Phys. **42**, 95 (2000).
 4. F. Le Kien, P. Schneeweiss, and A. Rauschenbeutel, Eur. Phys. J. D **67**, 92 (2013).
 
-## The magnetic field and its two optima
+## Magnetic-field optimization
 
 ### 0.20 The second Λ system
 
@@ -676,7 +679,7 @@ At the optimum at high field of chapter 7 Δ/2π = <!--v:hf_Delta-->42.7<!--/v--
 
 ⟨n⟩ after 10 ms is <!--v:high_n-->8.2 × 10⁻³<!--/v-->, <!--v:high_factor-->1.58<!--/v--> times that of the optimum near zero field.
 
-**Why the minimum lies near μ_B B = ħΔ.** The two exits are fastest at different fields. The probe reaches the transition out of |1,+1⟩ at μ_B B = 3ħΔ/4 by Eq. (0.39) and that out of |1,0⟩ only at μ_B B = 3ħΔ/2. Beyond μ_B B ≈ ħΔ the exit from |1,+1⟩ therefore slows again while that from |1,0⟩ still speeds up (Fig. 0.10d). In the full model the two sublevels together hold the fewest atoms after 10 ms at <!--v:leak_min_B-->31<!--/v--> G, <!--v:leak_min-->0.53<!--/v--> percent. ⟨n⟩ after 10 ms is lowest at <!--v:n_min_B-->30<!--/v--> G (Fig. 0.10a, b). At <!--v:B_last-->50<!--/v--> G the sublevel |1,+1⟩ holds <!--v:p11_50-->2.1<!--/v--> percent of the atoms and ⟨n⟩ is <!--v:n_50-->3.0 × 10⁻²<!--/v-->, <!--v:f_50-->3.7<!--/v--> times its minimum. Eq. (0.40) is the field at which the probe lies Δ/3 from both transitions. It is the field that balances the two exits.
+**Minimum near μ_B B = ħΔ.** The two exits are fastest at different fields. The probe reaches the transition out of |1,+1⟩ at μ_B B = 3ħΔ/4 by Eq. (0.39) and that out of |1,0⟩ only at μ_B B = 3ħΔ/2. Beyond μ_B B ≈ ħΔ the exit from |1,+1⟩ therefore slows again while that from |1,0⟩ still speeds up (Fig. 0.10d). In the full model the two sublevels together hold the fewest atoms after 10 ms at <!--v:leak_min_B-->31<!--/v--> G, <!--v:leak_min-->0.53<!--/v--> percent. ⟨n⟩ after 10 ms is lowest at <!--v:n_min_B-->30<!--/v--> G (Fig. 0.10a, b). At <!--v:B_last-->50<!--/v--> G the sublevel |1,+1⟩ holds <!--v:p11_50-->2.1<!--/v--> percent of the atoms and ⟨n⟩ is <!--v:n_50-->3.0 × 10⁻²<!--/v-->, <!--v:f_50-->3.7<!--/v--> times its minimum. Eq. (0.40) is the field at which the probe lies Δ/3 from both transitions. It is the field that balances the two exits.
 
 **Robustness and cost.** At high field no narrow resonance has to be placed by the field. The field sets detunings of tens of megahertz from the leak transitions. ⟨n⟩ after 10 ms therefore rises by 10 percent when the field moves by <!--v:hf_axial10-->0.6<!--/v--> G (<!--v:hf_rel10-->2<!--/v--> percent of the field). Near zero field about <!--v:field_scale-->19<!--/v--> mG move the narrow resonance of the second system off the red sideband (Sect. 0.24). The leaked atoms are then brought back without being cooled where they land.
 
@@ -693,7 +696,7 @@ The sign of the field matters here as well. With B < 0 Eq. (0.39) moves the tone
 | role of the field | a fine knob that moves the dark resonance of the second system | moves the tones onto the transitions out of the leak sublevels, so that the cooling light itself repumps, and the second system is given up |
 | frequency scale that the Zeeman shifts reach | ω_z/3, Eq. (0.38) | Δ, Eq. (0.40) |
 
-In both regimes the field matters when its Zeeman shifts reach one of the two frequency scales of the scheme (Fig. 0.10c). The condition μ_B B ≈ ħΔ is that of Eq. (0.38) with ω_z/3 replaced by Δ. Chapters [6](../06_second_dark_state/README.md#the-optimum-at-high-field) and [7](../07_f1_interference/README.md#the-optimum-at-high-field) analyze this optimum as fully as the one near zero field. They give its level scheme, the populations of the leak sublevels against time and its tolerances.
+In both regimes the field matters when its Zeeman shifts reach one of the two frequency scales of the scheme (Fig. 0.10c). The condition μ_B B ≈ ħΔ is that of Eq. (0.38) with ω_z/3 replaced by Δ. Chapters [6](../06_second_dark_state/README.md#high-field-optimum) and [7](../07_f1_interference/README.md#high-field-optimum) analyze this optimum as fully as the one near zero field. They give its level scheme, the populations of the leak sublevels against time and its tolerances.
 
 ### 0.24 The two configurations of the field
 

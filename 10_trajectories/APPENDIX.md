@@ -1,7 +1,7 @@
 # Appendix 10. Quantum trajectories
 
 <!-- begin nav -->
-[← 9. Radial motion](../09_radial_motion/README.md) · [10. Quantum trajectories](README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md)
+[← 9. Radial motion](../09_radial_motion/README.md) · [10. Quantum trajectories](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -22,7 +22,7 @@ which [`core/trajectories.py`](../core/trajectories.py) evaluates through the ei
 p_k = \frac{w_k \lVert (A \otimes M_k)\psi \rVert^2}{\langle\psi|K_b|\psi\rangle},
 ```
 
-and the state becomes the normalized (A ⊗ M_k)ψ in the target block t. The probabilities sum to one less the probability of a recoil above the kept axial levels, which removes the atom. At a fixed radius the mean over the trajectories of the normalized projector |ψ⟩⟨ψ|/⟨ψ|ψ⟩ obeys the master equation [1, 2]. The mean of ⟨n⟩ therefore converges to the value of the master equation as the inverse square root of the number of trajectories. Fig. 10.2a tests it for two atoms at rest ([The quasi-static description tested](README.md#the-quasi-static-description-tested)).
+and the state becomes the normalized (A ⊗ M_k)ψ in the target block t. The probabilities sum to one less the probability of a recoil above the kept axial levels, which removes the atom. At a fixed radius the mean over the trajectories of the normalized projector |ψ⟩⟨ψ|/⟨ψ|ψ⟩ obeys the master equation [1, 2]. The mean of ⟨n⟩ therefore converges to the value of the master equation as the inverse square root of the number of trajectories. Fig. 10.2a tests it for two atoms at rest ([Validation of the quasi-static approximation](README.md#validation-of-the-quasi-static-approximation)).
 
 Each trajectory starts in |1,−1⟩ with an axial level drawn from the thermal distribution of its starting site at the initial axial temperature. The mean over these pure initial states is the thermal density matrix of chapters 8 and 9.
 

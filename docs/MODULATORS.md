@@ -1,4 +1,4 @@
-# The modulators: how one laser gives four tones
+# Four-tone generation from a single laser
 
 [← README](../README.md) · [Design choices](../DESIGN.md) · [The apparatus and the guided mode](APPARATUS.md) · [Index](../INDEX.md)
 
@@ -51,7 +51,7 @@ With the mirror at the focus of the lens, the returning beam retraces the incomi
 
 Several radio-frequency tones on one AOM diffract each into its own beam, at its own frequency and at a slightly different angle. In a double pass each passage can diffract on any of the tones, so that two tones give three backward frequencies and three equally spaced tones give five (Fig. 15c). The [planned chapter on two tones on the AOM](../planned/11_two_aom_tones.md) uses them to give the probe several two-photon detunings across the core, and checks what their beats do to the atoms.
 
-The 1064 nm lattice also uses AOMs, one in each beam. They run near 110 MHz. A small difference between their drive frequencies moves the standing wave and carries the atoms into the fiber ([The apparatus and the guided mode](APPARATUS.md#the-lattice-and-the-loading)).
+The 1064 nm lattice also uses AOMs, one in each beam. They run near 110 MHz. A small difference between their drive frequencies moves the standing wave and carries the atoms into the fiber ([The apparatus and the guided mode](APPARATUS.md#optical-lattice-and-atom-loading)).
 
 ## The path of the cooling light
 

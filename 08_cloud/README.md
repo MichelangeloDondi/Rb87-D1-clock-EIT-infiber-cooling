@@ -1,7 +1,7 @@
 # 8. Frozen three-dimensional cloud
 
 <!-- begin nav -->
-[← 7. F′ = 1 interference](../07_f1_interference/README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [9. Radial motion →](../09_radial_motion/README.md)
+[← 7. F′ = 1 interference](../07_f1_interference/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [9. Radial motion →](../09_radial_motion/README.md)
 <!-- end nav -->
 
 Up to chapter 7 every atom sits on the fiber axis. This chapter spreads the atoms of the thermal cloud across the core and freezes them there. An atom at the distance r from the axis sees the LP01 intensity profile p(r) in every beam. It sees a shallower lattice site and weaker cooling beams, while the tones keep the frequencies set on the axis. Optimized for the cloud, the detuning Δ/2π of the control falls from <!--v:Delta_prev-->45.4<!--/v--> to <!--v:Delta-->32.4<!--/v--> MHz. The probe ratio Ω_p/Ω_c rises from <!--v:ratio_prev-->0.0689<!--/v--> to <!--v:ratio-->0.252<!--/v-->. Therefore the narrow resonance meets the red sideband away from the axis, where most atoms are (Table 8.1). In the experiment the powers, the field and the laser and modulator frequencies are common to all atoms of the cloud.
@@ -27,7 +27,7 @@ With the settings optimized for the initial temperature of 200/30 µK (radial/ax
 *Table 8.1. The optima of chapters 7 and 8 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩. ⟨n⟩ is the mean over the atoms still trapped within the cut of the cloud.*
 
 <!-- begin contents -->
-**Contents:** [Model and parameters](#model-and-parameters) · [Optimum, tolerances and cooling dynamics](#optimum-tolerances-and-cooling-dynamics) · [Fano profile](#fano-profile) · [Cooling across the core](#cooling-across-the-core) · [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) · [Initial internal state](#initial-internal-state) · [The optimum at high field](#the-optimum-at-high-field)
+**Contents:** [Model and parameters](#model-and-parameters) · [Optimum, tolerances and cooling dynamics](#optimum-tolerances-and-cooling-dynamics) · [Fano profile](#fano-profile) · [Cooling across the core](#cooling-across-the-core) · [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) · [Initial internal state](#initial-internal-state) · [High-field optimum](#high-field-optimum)
 <!-- end contents -->
 
 ## Model and parameters
@@ -67,7 +67,7 @@ It falls monotonically with r as Δ(r)/J₀ grows. Where it exceeds 1 on the axi
 
 The local Fano profile shows what the offset costs. An atom at r has the spectrum of [Eq. (0.13)](../00_theory/README.md#06-the-excitation-spectrum-and-the-fano-profile) at the local values. It is sampled at the local sidebands ±ω_z(r) with the Lamb–Dicke parameter 2η p(r)^{−1/4} ([Eq. (0.23)](../00_theory/README.md#010-cooling-and-heating-rates)). On the narrow resonance Eq. (0.28) gives the cooling rate (2η)²Ω_p²p(r)^{1/2}/Γ. Near it the narrow term of Eq. (0.12) dominates, and the rate falls as a Lorentzian of half-width γ₊(r)/2 in ε(r). An atom therefore cools at nearly its full local rate only within the band of Fig. 8.6. Inside r₊ the red sideband lies on the lower flank of the narrow peak. Outside it the peak moves toward the carrier. The asymmetry between the two sidebands shrinks. The stationary ⟨n⟩ of the site rises. The width γ₊(r) ∝ p(r)/Δ(r)² also falls faster than the cooling rate. The narrow resonance therefore saturates sooner off the axis (Eq. (0.29)).
 
-The settings are common to all atoms. The ⟨n⟩ of the cloud is the mean over their radial distribution. This distribution vanishes on the axis with the area element 2πr dr. In the harmonic approximation it peaks at r = (k_B T_r/mω_r²)^{1/2}. Here T_r is the radial temperature and ω_r is the radial frequency of [Sect. 0.9](../00_theory/README.md#09-why-the-radial-motion-is-not-cooled). Few atoms lie near the axis, and those near the cut cool slowly in the weak light. The optimum of the cloud therefore puts r₊ off the axis, where most atoms are. It leaves the atoms on the axis with the narrow resonance above their red sideband ([Fig. 8.5](#fano-profile)).
+The settings are common to all atoms. The ⟨n⟩ of the cloud is the mean over their radial distribution. This distribution vanishes on the axis with the area element 2πr dr. In the harmonic approximation it peaks at r = (k_B T_r/mω_r²)^{1/2}. Here T_r is the radial temperature and ω_r is the radial frequency of [Sect. 0.9](../00_theory/README.md#09-axial-selectivity-of-the-cooling-force). Few atoms lie near the axis, and those near the cut cool slowly in the weak light. The optimum of the cloud therefore puts r₊ off the axis, where most atoms are. It leaves the atoms on the axis with the narrow resonance above their red sideband ([Fig. 8.5](#fano-profile)).
 
 In the experiment the settings are common to all atoms of the cloud, and Eq. (1) carries them to every radius. No setting acts on one radius alone ([Appendix A](APPENDIX.md#a-local-parameters)).
 
@@ -143,7 +143,7 @@ The rows without a letter in the table under the scheme are the couplings of the
 
 At small probe ratios the cooling does not reach its stationary value within 10 ms. The lowest stationary ⟨n⟩ of the map is <!--v:ss_low-->8.3 × 10⁻²<!--/v--> at r = <!--v:ss_low_ratio-->0.1006<!--/v-->. This is a weaker probe than the one at the optimum after 10 ms, where Ω_p/Ω_c = <!--v:ratio-->0.252<!--/v-->.
 
-### Comparison with chapter 7, and tolerances
+### Parameter tolerances and comparison with chapter 7
 
 The optimum of chapter 7 was found for an atom on the axis. At its settings the model of this chapter gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->1.1<!--/v--> for the cloud (Fig. 8.3a). The narrow resonance then falls below the red sideband everywhere off the axis ([Cooling across the core](#cooling-across-the-core)). Re-optimizing for the cloud gains a factor of <!--v:gain-->10<!--/v--> and brings ⟨n⟩ after 10 ms to <!--v:n10-->1.0 × 10⁻¹<!--/v-->. This is <!--v:factor-->20<!--/v--> times the value of chapter 7 on the axis, <!--v:n10_prev-->5.2 × 10⁻³<!--/v-->. The search lowers the detuning of the control from <!--v:Delta_prev-->45.4<!--/v--> to <!--v:Delta-->32.4<!--/v--> MHz. It raises the probe ratio from <!--v:ratio_prev-->0.0689<!--/v--> to <!--v:ratio-->0.252<!--/v-->. The axial field lies at <!--v:B-->+59 mG<!--/v-->. In chapter 7 it lay at <!--v:B_prev-->+59 mG<!--/v-->.
 
@@ -228,7 +228,7 @@ Every atom starts in \|1,−1⟩ as in chapter 7. This is the state after a comp
 *__Fig. 8.8. Four initial internal states.__ At the optimum for 200/30 µK, the atoms start from |1,−1⟩ or from equal mixtures without coherence. The mixtures are over the three sublevels of F = 1, the five of F = 2 and all eight ground sublevels. In each case the atoms have the thermal distribution of the cloud of 200/30 µK (`python run.py start_states`, core.manifold.run_start_states). (a) ⟨n⟩ from each mixture relative to ⟨n⟩ from |1,−1⟩, against time. (b) The change of ⟨n⟩ (filled) and of the population 1 − P₀ outside the axial ground level (hatched) after 10 ms, against the start in |1,−1⟩. (c) The population of the clock pair after 10 ms.*
 <!-- end start_states_text -->
 
-## The optimum at high field
+## High-field optimum
 
 <!-- begin highfield -->
 The magnetic field has two optima, and the second one cools by another mechanism (Fig. 8.9a). The difference lies in what happens to the atoms that leave the clock pair:
@@ -245,7 +245,7 @@ The magnetic field has two optima, and the second one cools by another mechanism
 
 The minimum lies at μ_B B = 1.48 ħΔ and not near μ_B B = ħΔ, where the probe would stand midway between the transitions out of |1,0⟩ and |1,+1⟩ ([Sect. 0.23](../00_theory/README.md#023-the-optimum-at-high-field)). There the probe lies +0.4 MHz from the transition out of |1,0⟩ and the control +0.7 MHz from that out of |2,−1⟩. Both lie within the natural width Γ/2π = 5.75 MHz and so empty these sublevels on resonance.
 
-![The two optima of the field](images/fig9_two_optima.png)
+![Low-field and high-field operating points](images/fig9_two_optima.png)
 
 *__Fig. 8.9. The two optima of the field.__ (a) ⟨n⟩ after 10 ms against the axial field, and the two optima (stars). Every other setting of the optimum near zero field (solid) or of the optimum at high field (dashed) is held, referred to the transitions shifted at each field. (b) The population outside the clock pair after 10 ms, the same way. (c) ⟨n⟩ against time at each optimum, and its stationary value (dotted). (d) The populations of |1,0⟩, |1,+1⟩ and |2,−1⟩ against time at each optimum. These are the sublevels into which |2′,0⟩ decays out of the clock pair. (e, f) ⟨n⟩ after 10 ms relative to its value at each optimum with every other setting held. It is drawn against a common change of the powers of the control and the probe and against the two-photon detuning δ_eff between the light-shifted clock states. The gray line marks a rise by 10 percent.*
 

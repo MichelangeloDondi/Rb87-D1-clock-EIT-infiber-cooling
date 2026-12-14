@@ -1,7 +1,7 @@
 # 1. Three-level model
 
 <!-- begin nav -->
-[← 0. EIT cooling theory](../00_theory/README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
+[← 0. EIT cooling theory](../00_theory/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
 <!-- end nav -->
 
 This chapter applies the theory of [chapter 0](../00_theory/README.md) to the Λ system of the clock states |1,−1⟩ and |2,+1⟩ of ⁸⁷Rb and |2′,0⟩ of the D1 line. The axial motion of the atom is a harmonic oscillator in a site of the lattice. The master equation with the exact recoil operator replaces the closed forms. The closed forms overestimate the cooling rate and underestimate the stationary ⟨n⟩ at the lattice Lamb–Dicke parameter η = <!--v:eta-->0.110<!--/v-->. The four settings are the detuning of the control, the two-photon detuning and the two powers. They are optimized for ⟨n⟩ after 10 ms. The optimum lies where the cooling is just complete within that time (Table 1.1).
@@ -23,7 +23,7 @@ With the settings optimized for the initial temperature of 200/30 µK (radial/ax
 *Table 1.1. The optimum of chapter 1 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩. The powers are those of a guided LP01 beam with the stated Rabi frequency on the fiber axis.*
 
 <!-- begin contents -->
-**Contents:** [Model and parameters](#model-and-parameters) · [Closed forms against the master equation](#closed-forms-against-the-master-equation) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile](#fano-profile) · [The optimum against the initial temperature](#the-optimum-against-the-initial-temperature)
+**Contents:** [Model and parameters](#model-and-parameters) · [Analytical rates and master-equation solutions](#analytical-rates-and-master-equation-solutions) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile](#fano-profile) · [Temperature dependence of the optimum](#temperature-dependence-of-the-optimum)
 <!-- end contents -->
 
 ## Model and parameters
@@ -66,13 +66,13 @@ The clock states |g₁⟩ = |F = 1, m_F = −1⟩ and |g₂⟩ = |F = 2, m_F = +
 
 *Table 1.2. The parameters of the apparatus and of the study.*
 
-## Closed forms against the master equation
+## Analytical rates and master-equation solutions
 
 ### Closed-form validity
 
 The closed forms of chapter 0 hold to second order in η and for a weak excitation of the narrow resonance, [Eq. (0.29)](../00_theory/README.md#011-cooling-condition-and-cooling-limit). Fig. 1.2 compares them with the master equation at the lattice Lamb–Dicke parameter η = <!--v:eta-->0.110<!--/v--> and at a tenth of it.
 
-![Closed forms against the master equation](images/fig2_benchmark.png)
+![Analytical rates and master-equation solutions](images/fig2_benchmark.png)
 
 *__Fig. 1.2. Closed forms against the master equation.__ The closed forms agree with the master equation only when both η and the probe are small. Closed forms (dashed) and master equation at η = <!--v:eta-->0.110<!--/v--> (circles) and at η/10 (triangles). All curves are at the cooling condition of Eq. (0.26) and at δ = 0. (a) Stationary ⟨n⟩ and (b) relaxation rate W at η/10 against r at Δ/2π = <!--v:bench_Delta-->200<!--/v--> MHz. W is the slowest decay rate of the populations. (c) Stationary ⟨n⟩ against Δ at r = <!--v:weak_ratio-->0.003<!--/v-->.*
 
@@ -149,12 +149,12 @@ The table gives the narrow peak and its offset from the red sideband at +301.2 k
 | excitation of the red sideband relative to the blue one | 3.6 × 10⁴ |
 <!-- end fano_text -->
 
-## The optimum against the initial temperature
+## Temperature dependence of the optimum
 
 The optimum depends on the initial axial distribution. A hotter cloud has more motional quanta to remove in the same time. A colder one leaves more of the 10 ms to approach the stationary state. Fig. 1.7 compares the optima for the initial temperatures of 100/15, 200/30 and 400/60 µK (radial/axial) of [Table 1.2](#parameters). The radial part acts only from chapter 8. Each optimum is found by the same map and refinement. Fig. 1.5 shows the cooling from each at its own optimum.
 
 <!-- begin starts_text -->
-![The optimum against the initial temperature](images/fig7_starts.png)
+![Temperature dependence of the optimum](images/fig7_starts.png)
 
 *__Fig. 1.7. The optimum against the initial temperature.__ The optimum of each initial temperature (radial/axial), found by its own search. (a) The initial ⟨n⟩. (b) ⟨n⟩ after 10 ms and in the stationary state, and after 10 ms at the settings of the optimum for 200/30 µK (squares). (c) The fraction of atoms lost in 10 ms, with an upper bound where it lies below the resolution of the master equation. (d) The detuning Δ/2π of the control. (e) Its Rabi frequency Ω_c/2π. (f) The probe ratio Ω_p/Ω_c. (g) The width γ₊/2π of the narrow dressed state. (h) The two-photon detuning δ/2π. (i) The light-shift ratio Ω²/[4ω_z(Δ + ω_z)], with Ω² = Ω_c² + Ω_p², which is 1 where the light shift δ₊ of the narrow dressed state of the three-level atom equals ω_z.*
 <!-- end starts_text -->

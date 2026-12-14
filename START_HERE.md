@@ -1,22 +1,22 @@
 # Start here
 
-This page is for someone who takes over the project. It says what to read first, how to run the code and how to change it without breaking it. It assumes a background in atomic physics and Python, and no knowledge of this repository.
+This guide covers the cooling model, the numerical workflow and the checks required after a parameter change. It assumes familiarity with atomic physics and Python.
 
-## The study in three figures
+## Optical configuration and cooling dynamics
 
 <img src="images/concept.png" alt="EIT cooling of one atom in a site of the fiber lattice" width="760">
 
-*__README, Fig. 1. EIT cooling of an atom in the fiber lattice.__ The control and the probe counter-propagate along the fiber (a). Their dark state leaves the carrier dark and puts a narrow resonance on the red sideband of the axial motion (b), so that ⟨n⟩ falls in a few milliseconds (c). [Chapter 0](00_theory/README.md) derives all of it.*
+*__README, Fig. 1. EIT cooling of an atom in the fiber lattice.__ The control and the probe counter-propagate along the fiber (a). Their dark state leaves the carrier dark and puts a narrow resonance on the red sideband of the axial motion (b), so that ⟨n⟩ falls in a few milliseconds (c). [Chapter 0](00_theory/README.md) derives the excitation spectrum and cooling rates.*
 
 <img src="images/setup.png" alt="The optics of the cooling light, the loading of the atoms into the fiber and the end face of the fiber" width="760">
 
-*__README, Fig. 2. The path of the cooling light and the loading of the atoms.__ One 795 nm laser, a fiber electro-optic modulator and a double pass through an acousto-optic modulator give the four tones of the cooling (a and c). They are [explained from the start](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber. In the design a moving 1064 nm lattice carries them into the fiber (b), which guides the light and the atoms in its hollow core (d). The transport into the fiber is under test.*
+*__README, Fig. 2. The path of the cooling light and the loading of the atoms.__ One 795 nm laser, a fiber electro-optic modulator and a double pass through an acousto-optic modulator give the four tones of the cooling (a and c). The frequency shifts are [derived](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber. In the design a moving 1064 nm lattice carries them into the fiber (b), which guides the light and the atoms in its hollow core (d). The transport into the fiber is under test.*
 
 <img src="images/headline.png" alt="The mean axial occupation after 10 ms through the chapters" width="760">
 
-*__README, Fig. 10. What each refinement costs, and what optimizing again recovers.__ Each chapter adds one physical effect. It first evaluates the optimum of the chapter before it in the refined model, then searches its own optimum. The gap between the two is the cost of the effect, and the search shows how much of it the settings recover.*
+*__README, Fig. 10. Axial occupation before and after reoptimization.__ Each pair compares the previous settings with the new optimum in the same model. Their separation measures the change in occupation due to reoptimization.*
 
-## Reading order
+## Chapter dependencies
 
 | | page | what it holds |
 |--:|:--|:--|
@@ -31,7 +31,7 @@ This page is for someone who takes over the project. It says what to read first,
 
 Each chapter is one page, its `README.md`. It opens with the result and the table of its optimal settings. One section per topic follows, each with its figures and text. The next section lists the topics. Beside the page stand two others. `APPENDIX.md` holds the derivations and the model details, and `VALIDATION.md` shows how each number was checked. Chapter 0 is the theory and has no optimum. Its sections build the subject one step at a time, from the two-level atom to the D1 line of ⁸⁷Rb. Its appendix holds the longer derivations.
 
-## Reading a chapter page
+## Chapter structure
 
 A chapter page opens with what the chapter adds to the model, its result and the table of its optimal settings. Sections with their figures follow in the same order in chapters 3 to 7, drawn by the same code. Chapters 8 to 10 keep this order where their subject allows. They add sections of their own for the cloud, the radial motion and the trajectories.
 
@@ -49,7 +49,7 @@ A chapter page opens with what the chapter adds to the model, its result and the
 
 The appendix of each chapter (`APPENDIX.md`) holds its derivations and the specification of its model. Its validation (`VALIDATION.md`) shows how each number was checked: the convergence in every numerical parameter and the independent checks.
 
-## Running it
+## Numerical reproduction
 
 The commands assume macOS or Linux. Clone the repository with git, since the checks list the pages through `git ls-files` and fail in a copy downloaded as a ZIP archive.
 
@@ -83,7 +83,7 @@ Every chapter stores its results, so its checks take 1 to 127 s on the continuou
 git checkout -- 07_f1_interference/
 ```
 
-## Changing something safely
+## Parameter changes and regression tests
 
 1. Make the change where it belongs, never in the results or in generated text. The modeling settings are in [`config.py`](config.py), and its docstring says what to recompute after a change. A change of the code goes into `core/` or into a chapter's `run.py`.
 2. Run the affected unit tests, for example `.venv/bin/python core/test_d1.py`.
@@ -129,7 +129,7 @@ The stored optimum was computed in a lattice of 0.5 W per beam, so every chapter
 git checkout -- config.py
 ```
 
-## Getting oriented in the physics
+## Physical model
 
 | topic | in this study |
 |:--|:--|
@@ -146,14 +146,14 @@ git checkout -- config.py
 |:--|:--|
 | **Refinements** | each chapter reports ⟨n⟩ at the optimum of the previous chapter in the refined model, and at its own optimum |
 | **Trapped atoms** | ⟨n⟩ is the mean axial occupation of the atoms still bound in the site. A recoil above the bound levels removes the atom, and the fraction lost in 10 ms is reported with every optimum |
-| **Heating** | the photons of the cooling light heat the axial motion. The model has no technical heating, such as that from intensity noise. [The noise of the lattice](docs/THERMOMETRY.md#noise-and-modulation-of-the-lattice) gives the levels below which this holds |
+| **Heating** | the photons of the cooling light heat the axial motion. The model has no technical heating, such as that from intensity noise. [The noise of the lattice](docs/THERMOMETRY.md#lattice-noise-and-parametric-heating) gives the levels below which this holds |
 | **Atom position** | up to chapter 7 every atom sits on the fiber axis at the bottom of a lattice site, whereas from chapter 8 the atoms are distributed in three dimensions |
 | **Numbering** | equations, figures and tables are numbered by chapter: Eq. (0.22) is equation 22 of chapter 0, Fig. V1.2 is figure 2 of the validation of chapter 1 |
 | **Units** | the code uses angular frequencies in rad/µs and times in µs. Pages and figures quote frequencies as ω/2π, in MHz or kHz |
 | **Frame and signs** | Hamiltonians are written in the frame rotating with the control and the probe. Detunings are positive above resonance (blue), and the two-photon detuning δ is the probe detuning minus the control detuning |
 | **Atomic structure** | all sublevel energies and dipole matrix elements come from the full diagonalization of the hyperfine, Zeeman and Stark terms ([`core/structure.py`](core/structure.py)). A chapter that omits a term sets its field to zero instead of approximating it |
 
-**Direction and polarization.** The magnetic field is the signed component B_z along the fiber axis z, and sublevels and polarizations are labeled about +z ([DESIGN.md](DESIGN.md#laboratory-frame-and-notation)). The beams propagate along z as nearly plane waves, so they drive only σ⁺ and σ⁻ transitions. A transverse field adds π components ([chapter 0, Sect. 0.17](00_theory/README.md#017-light-along-the-fiber-and-its-selection-rules), [a field across the fiber](DESIGN.md#a-field-across-the-fiber)). The control propagates along +z with σ⁻ polarization, the probe along −z with σ⁺. Reversing B_z is equivalent to exchanging the two polarizations ([DESIGN.md](DESIGN.md#sign-of-the-field)).
+**Direction and polarization.** The magnetic field is the signed component B_z along the fiber axis z, and sublevels and polarizations are labeled about +z ([DESIGN.md](DESIGN.md#laboratory-frame-and-notation)). The beams propagate along z as nearly plane waves, so they drive only σ⁺ and σ⁻ transitions. A transverse field adds π components ([chapter 0, Sect. 0.17](00_theory/README.md#017-light-along-the-fiber-and-its-selection-rules), [a field across the fiber](DESIGN.md#transverse-magnetic-field)). The control propagates along +z with σ⁻ polarization, the probe along −z with σ⁺. Reversing B_z is equivalent to exchanging the two polarizations ([DESIGN.md](DESIGN.md#sign-of-the-field)).
 
 **Level schemes.** Every level scheme follows these conventions.
 

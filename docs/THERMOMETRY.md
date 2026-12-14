@@ -2,11 +2,11 @@
 
 [← README](../README.md) · [From prediction to measurement](MEASUREMENT.md) · [The apparatus](APPARATUS.md) · [Index](../INDEX.md)
 
-The study predicts the mean axial occupation ⟨n⟩ of the atoms held in the lattice inside the fiber ([chapter 10](../10_trajectories/README.md)). Inside the core the cloud cannot be imaged after a free expansion. Raman sideband spectroscopy reads ⟨n⟩ from the trapped atoms [1, 2]. This page computes the spectrum that the apparatus should record before and after the cooling. It chooses the Raman transition and its detuning. It then states the coldest cloud that the measurement can read, the atoms that the reading needs and the requirements on the apparatus.
+The study predicts the mean axial occupation ⟨n⟩ of the atoms held in the lattice inside the fiber ([chapter 10](../10_trajectories/README.md)). Inside the core the cloud cannot be imaged after a free expansion. Raman sideband spectroscopy estimates ⟨n⟩ in the trap [1, 2]. The estimate depends on the state distribution and the spatial variation of the Raman coupling. This page computes the spectrum that the apparatus should record before and after the cooling. It chooses the Raman transition and its detuning. It then states the coldest cloud that the measurement can read, the atoms that the reading needs and the requirements on the apparatus.
 
-## The sequence
+## Raman pulse sequence
 
-The measurement drives the transition |1,−1⟩ → |2,−1⟩, with Δm = 0. Two Raman beams travel along the fiber in opposite directions at <!--v:th_lambda-->781.25<!--/v--> nm. Beam 1 lies <!--v:th_detuning-->500<!--/v--> GHz below the D2 line from F = 1 to the centroid of 5P₃/₂. Their linear polarizations are crossed, and both lie across the fiber. [The Raman transition](#the-raman-transition-and-its-detuning) gives the reasons for these choices. The table lists one run of the sequence.
+The measurement drives the transition |1,−1⟩ → |2,−1⟩, with Δm = 0. Two Raman beams travel along the fiber in opposite directions at <!--v:th_lambda-->781.25<!--/v--> nm. Beam 1 lies <!--v:th_detuning-->500<!--/v--> GHz below the D2 line from F = 1 to the centroid of 5P₃/₂. Their linear polarizations are crossed, and both lie across the fiber. [The Raman transition](#raman-transition-and-optical-detuning) gives the reasons for these choices. The table lists one run of the sequence.
 
 | Step | Action | Purpose |
 |---|---|---|
@@ -19,7 +19,7 @@ The measurement drives the transition |1,−1⟩ → |2,−1⟩, with Δm = 0. T
 
 Runs without steps 2 to 4 count all the atoms after the cooling. They give its survival and the share of the atoms in F = 1. The atoms are counted by the absorption of a guided 780 nm probe on the cycling transition. They can also be imaged after the moving lattice carries them back out of the fiber.
 
-## The ratio of the sidebands
+## Red-to-blue sideband ratio
 
 A Raman pulse of envelope w(t) and area A transfers an atom at the distance r from the axis from the axial level n to the level m. For a weak pulse the probability is
 
@@ -37,7 +37,7 @@ R = \frac{\sum_n p_n M_{n,n-1}}{\sum_n p_n M_{n,n+1}} = \frac{\langle n\rangle}{
 
 For a thermal distribution Eq. (2) is exact at any η_R. Detailed balance gives $`p_{n+1} = q p_n`$. The matrix elements are symmetric, $`M_{n,n+1} = M_{n+1,n}`$. Hence R = q. For any other distribution Eq. (2) holds at leading order in η_R, with corrections of relative order η_R². The self-test of [`tools/thermometry.py`](../tools/thermometry.py) checks both statements and the theorem of Parseval.
 
-## The predicted spectrum
+## Predicted Raman spectrum
 
 ![The Raman spectrum of the trapped cloud before and after the cooling, and the ratio of its sidebands against the cooling time](../images/thermometry.png)
 
@@ -70,7 +70,7 @@ The reading therefore depends on how ⟨n⟩ is distributed over the radii and o
 
 The reading addresses the atoms in |1,−1⟩, <!--v:th_share1m1-->85<!--/v--> percent of those trapped after 10 ms. It assumes that their axial motion is that of the whole cloud. A test of the model therefore compares the measured areas with the computed ones.
 
-## The Raman transition and its detuning
+## Raman transition and optical detuning
 
 The pulse that transfers <!--v:th_blue-->0.2<!--/v--> at the highest point of the blue sideband after the cooling has the area A = <!--v:th_area-->9.1<!--/v-->. Its two-photon Rabi frequency peaks at <!--v:th_rabi-->69<!--/v--> kHz on the axis. It transfers <!--v:th_red-->3.2 × 10⁻³<!--/v--> at the highest red point. An atom in n = 0 on the axis goes to n = 1 with the probability <!--v:th_axis01-->0.70<!--/v--> on resonance, so the pulse is far from weak. The transfers therefore come from propagating the pulse at each site, over both internal states and the lowest <!--v:th_levels-->10<!--/v--> axial levels. Eq. (1) is its weak limit, which would give the area <!--v:th_area_weak-->7.2<!--/v-->. Each Raman beam also scatters photons, and an atom scattered into F = 2 adds to the transfer.
 
@@ -109,7 +109,7 @@ Beams 300 GHz below the D1 line and beams from the 1064 nm lattice laser are the
 
 The transition moves with the axial field by <!--v:th_field-->1.40<!--/v--> kHz/mG. A static shift of every line toward lower δ changes the reading of ⟨n⟩ by <!--v:th_bias_limit-->5<!--/v--> percent at <!--v:th_tol_three-->19, 22 and 25<!--/v--> kHz for the three clouds of the table below. It brings the inner red points toward the carrier, which the strong pulse broadens. A shift of the same size toward higher δ changes the reading by less than <!--v:th_tol_other-->0.2<!--/v--> percent. The field must therefore stay within about <!--v:th_tol_mG-->14<!--/v--> mG of its calibrated value. The carrier measured between the scans tracks a slow drift of the field.
 
-## The coldest cloud the measurement reads
+## Counting statistics and occupation sensitivity
 
 Each sideband is sampled at <!--v:th_n_side-->9<!--/v--> points from <!--v:th_from-->80<!--/v--> to <!--v:th_to-->320<!--/v--> kHz, <!--v:th_spacing-->30<!--/v--> kHz apart. Two points far from every line measure the background. The sum over the points of a sideband less the background gives its area. A point with N atoms in |1,−1⟩ carries the binomial uncertainty of its count. The atoms of a point are summed over its shots. The table gives the atoms per point for a statistical uncertainty of ±<!--v:th_precision-->20<!--/v--> percent on ⟨n⟩_R at <!--v:th_detuning-->500<!--/v--> GHz.
 
@@ -135,9 +135,9 @@ The count of the atoms in F = 2 adds its own noise. With 10³ atoms per shot the
 
 A noise of 1 atom per shot already multiplies the atoms per point after 10 ms by <!--v:th_count1_factor-->3.8<!--/v-->. The detector is therefore part of the design. Its additive noise is measured on shots without atoms.
 
-## What limits the reading
+## Systematic uncertainties in sideband thermometry
 
-| Effect | Size in this design | What keeps it small |
+| Effect | Size in this design | Mitigation |
 |---|---|---|
 | The spread of ω_z across the core | Sidebands from <!--v:th_wz_cut-->93<!--/v--> to <!--v:th_wz-->301<!--/v--> kHz | The sum over the points approximates the area. The computed reading uses the same points, so that a line shape near the computed one enters both alike |
 | The radial motion during the pulse | Radial periods of <!--v:th_period-->0.16 to 0.23<!--/v--> ms, against a pulse of <!--v:th_tau-->50<!--/v--> µs | The pulse lasts less than a third of a radial period. The propagation holds each atom at one radius, so it omits how its line and its Rabi frequency change during the pulse |
@@ -149,30 +149,30 @@ A noise of 1 atom per shot already multiplies the atoms per point after 10 ms by
 | Saturation | The pulse transfers <!--v:th_axis01-->0.70<!--/v--> on the axis from n = 0 | The transfers come from the propagated pulse. Near the ground state M₁₀ = M₀₁, so that both sidebands saturate alike. ⟨n⟩_R changes by <!--v:th_sat-->1.3<!--/v--> percent between A = <!--v:th_scan_lo-->4<!--/v--> and <!--v:th_scan_hi-->12<!--/v--> |
 | Shot noise | <!--v:th_atoms_pred-->5.7 × 10³<!--/v--> atoms per point after 10 ms under ideal counting | Repeated shots at each point |
 
-## What the spectrum tests
+## Spectral observables and model predictions
 
-| Reading | Prediction | What it decides |
+| Observable | Prediction | Experimental constraint |
 |---|---|---|
 | The outer edge of the blue sideband | The spacing of the two lowest levels on the axis is <!--v:th_w01-->299<!--/v--> kHz. The harmonic site gives ω_z/2π = <!--v:th_wz-->301<!--/v--> kHz, which grows as the square root of the lattice power | Whether the guided mode of the model holds. A weaker or smaller mode moves the edge. A displaced mode need not, and the near-field images test its position |
 | The shape of the sidebands | The spread of p(r) over the atoms | It constrains the intensity profile across the core, together with the near-field images of the mode. A flatter mode, as measured ([README, Fig. 6](../README.md#apparatus)), sharpens the edge |
 | R against the cooling time | The table above | The cooling rate, and the level at which ⟨n⟩ settles |
 | The survival after 10 ms | <!--v:th_lost-->2.1<!--/v--> percent of the atoms lost | Cooling against the loss of hot atoms, which also lowers R |
 | R against the two-photon detuning of the cooling | The narrow resonance of the Fano figure of each chapter | Whether the measured optimum and width are those of this resonance |
-| R against the axial field | The [two optima of the field](MEASUREMENT.md#the-two-optima-of-the-field) | The shielding that the optimum near zero field needs |
+| R against the axial field | The [two optima of the field](MEASUREMENT.md#low-field-and-high-field-operating-points) | The shielding that the optimum near zero field needs |
 
-## Other readings of the axial motion
+## Alternative measurements of axial motion
 
 Three methods read the axial motion without Raman beams. The table lists what each one gives.
 
 | Method | What it reads |
 |---|---|
 | A microwave transition with Δm = 0, such as \|1,−1⟩ → \|2,−1⟩ | The carrier alone, since its Lamb–Dicke parameter is <!--v:th_eta_mw-->2 × 10⁻⁶<!--/v-->. It calibrates the axial field. The clock pair itself differs by Δm = 2 and needs a microwave and a radio-frequency photon. |
-| [Modulation of the lattice power](#noise-and-modulation-of-the-lattice) near 2ω_z | ω_z and its spread across the core, through the loss of atoms |
+| [Modulation of the lattice power](#lattice-noise-and-parametric-heating) near 2ω_z | ω_z and its spread across the core, through the loss of atoms |
 | Lowering the lattice until the upper axial levels spill | The population of the lowest levels, mixed with the radial energy that also sets the spilling |
 
 None of them gives ⟨n⟩ of a cloud near the ground state. The modulation of the lattice gives a first value of ω_z before the Raman beams are installed. Near the ground state it drives the transition n = 0 → 2, at <!--v:th_nu02_cut-->184<!--/v--> kHz at the edge of the trapped population and <!--v:th_nu02-->596<!--/v--> kHz on the axis. The sites are anharmonic, so these lie a few kHz below twice the spacing of n = 0 → 1. They are spacings of the levels. The loss spectrum also depends on the depth and the duration of the modulation. The Raman spectrum then refines the value and adds ⟨n⟩.
 
-## Noise and modulation of the lattice
+## Lattice noise and parametric heating
 
 The depth of the lattice sets every trap frequency. Its fluctuations reach the motion in two ways [4]. Let S(f) be the one-sided spectral density of the fractional fluctuation of the depth. It equals that of the power when both beams carry the same noise. A fluctuation of the depth changes the spring constant of a motion of frequency ν and drives n → n ± 2. A displacement of the sites with the density S_x(f) drives n → n ± 1. Both densities are per hertz, and the mean occupation grows as
 

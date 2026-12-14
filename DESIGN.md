@@ -122,7 +122,7 @@ The dark state is a superposition of the two ground sublevels of the Λ system. 
 | Stretched pair | 1.40 or 2.10 kHz/mG |
 | Second Λ system | 1.40 kHz/mG |
 
-The clock pair is also the qubit that a quantum memory in the fiber would use. The atoms are thus cooled in the states in which they will be used.
+An EIT memory on this pair could use |1,−1⟩ as its initial state. The cooling calculation predicts the population available in that state. Storage efficiency and coherence time require separate measurements.
 
 ## Transition
 
@@ -134,7 +134,9 @@ The study cools on the D1 line 5S₁/₂ → 5P₁/₂ and not on D2. The table 
 | Excited hyperfine levels | F′ = 1 and 2 | F′ = 0 to 3 |
 | Their spacing | 817 MHz | 72 to 267 MHz |
 
-A Λ system detuned by tens of megahertz from one excited hyperfine level of D1 therefore stays far from the other, whose paths leave no exact dark state (chapter 7). D2 also has the transition F = 2 → F′ = 3, for which no superposition of the F = 2 sublevels is dark. Light near it therefore scatters from every atom in F = 2. And 5P₁/₂ has J = 1/2, so that the lattice light shifts all its sublevels alike. Its light shift has none of the tensor part that splits the sublevels of 5P₃/₂. The cost is a line strength half that of D2, and the second path through F′ = 1 that chapter 7 computes.
+A Λ system detuned by tens of megahertz from one excited hyperfine level of D1 therefore stays far from the other, whose paths leave no exact dark state (chapter 7). D2 also has the transition F = 2 → F′ = 3, for which no superposition of the F = 2 sublevels is dark. Light near it therefore scatters from every atom in F = 2. The electronic tensor polarizability vanishes for 5P₁/₂ because J = 1/2. The model neglects the much smaller tensor contribution from hyperfine coupling. The cost is a line strength half that of D2, and the second path through F′ = 1 that chapter 7 computes.
+
+Qiu et al. cooled ⁸⁷Rb in optical tweezers on D2 [Qiu 2026]. A σ⁺ control and a π probe coupled m_F = 1 and 2 within F = 2. With the magnetic field along the fiber a π probe would need an electric field along the fiber. The transverse mode assumed here lacks that component. The two circular polarizations instead connect the clock states through m_F′ = 0.
 
 ## Magnetic field direction
 
@@ -171,15 +173,15 @@ Chapters 6 to 8 find two optima of the field along the fiber. The choice between
 | ⟨n⟩ after 10 ms, chapter 7 | <!--v:low_n-->5.2 × 10⁻³<!--/v--> | <!--v:high_n-->8.2 × 10⁻³<!--/v-->, <!--v:high_factor-->1.58<!--/v--> times higher |
 | ⟨n⟩ after 10 ms, cloud of chapter 8 | <!--v:low8_n-->0.10<!--/v--> | <!--v:high8_n-->0.20<!--/v-->, <!--v:high8_factor-->1.94<!--/v--> times higher |
 
-* **Near zero field** the second Λ system \|1,0⟩–\|2′,+1⟩–\|2,+2⟩ lies near two-photon resonance with the clock pair. The atoms that decay into \|1,0⟩ are therefore cooled there as well ([chapter 6](06_second_dark_state/README.md)), and ⟨n⟩ after 10 ms is lowest. This resonance moves against that of the clock pair by 1.40 kHz per milligauss ([Sign of the field](#sign-of-the-field)). The field must therefore be held to a few milligauss in every direction. With the tones held at their frequencies, a quasi-static noise of <!--v:noise_axial7-->25<!--/v--> mG rms along the fiber doubles ⟨n⟩. A field across the fiber tilts the quantization axis by the ratio of the two fields. At <!--v:low_B-->+59 mG<!--/v--> this ratio is large for a stray field of a few milligauss ([A field across the fiber](#a-field-across-the-fiber)).
+* **Near zero field** the second Λ system \|1,0⟩–\|2′,+1⟩–\|2,+2⟩ lies near two-photon resonance with the clock pair. The atoms that decay into \|1,0⟩ are therefore cooled there as well ([chapter 6](06_second_dark_state/README.md)), and ⟨n⟩ after 10 ms is lowest. This resonance moves against that of the clock pair by 1.40 kHz per milligauss ([Sign of the field](#sign-of-the-field)). The field must therefore be held to a few milligauss in every direction. With the tones held at their frequencies, a quasi-static noise of <!--v:noise_axial7-->25<!--/v--> mG rms along the fiber doubles ⟨n⟩. A field across the fiber tilts the quantization axis by the ratio of the two fields. At <!--v:low_B-->+59 mG<!--/v--> this ratio is large for a stray field of a few milligauss ([Transverse magnetic field](#transverse-magnetic-field)).
 * **At high field** the field plays another part. Five twelfths of the decays of \|2′,0⟩ leave the atom in \|1,0⟩ or \|1,+1⟩, which only the weak probe empties. Near zero field the probe lies Δ from their transitions and empties them slowly. The second Λ system makes up for it by cooling the atoms in \|1,0⟩ where they are. Near the field at which
 
   ```math
   \mu_B B = \hbar\Delta
   ```
 
-  the Zeeman shifts bring the probe within about Δ/3 of both transitions, while it stays Δ from that of the clock pair. The cooling light itself thus returns these atoms to the clock pair about ten times faster than at 1 G. The second Λ system no longer cools ([Sect. 0.23 of chapter 0](00_theory/README.md#023-the-optimum-at-high-field), [chapter 6](06_second_dark_state/README.md#the-optimum-at-high-field)). ⟨n⟩ after 10 ms is higher than near zero field. A field noise of tens of milligauss is a relative change of 10⁻³ there. Such a noise moves every transition by tens of kilohertz, against detunings of tens of megahertz. It also tilts the quantization axis by milliradians.
-* **For the cloud.** With the atoms spread across the core ([chapter 8](08_cloud/README.md#the-optimum-at-high-field)), the search at high field ends at <!--v:high8_B-->+35.9 G<!--/v-->. There μ_B B is <!--v:high8_ratio-->1.48<!--/v--> times ħΔ, and the probe and the control meet the transitions out of two of the sublevels into which the atoms leak. The cloud thus widens the gap between the two optima.
+  the Zeeman shifts bring the probe within about Δ/3 of both transitions, while it stays Δ from that of the clock pair. The cooling light itself thus returns these atoms to the clock pair about ten times faster than at 1 G. The second Λ system no longer cools ([Sect. 0.23 of chapter 0](00_theory/README.md#023-the-optimum-at-high-field), [chapter 6](06_second_dark_state/README.md#high-field-optimum)). ⟨n⟩ after 10 ms is higher than near zero field. A field noise of tens of milligauss is a relative change of 10⁻³ there. Such a noise moves every transition by tens of kilohertz, against detunings of tens of megahertz. It also tilts the quantization axis by milliradians.
+* **For the cloud.** With the atoms spread across the core ([chapter 8](08_cloud/README.md#high-field-optimum)), the search at high field ends at <!--v:high8_B-->+35.9 G<!--/v-->. There μ_B B is <!--v:high8_ratio-->1.48<!--/v--> times ħΔ, and the probe and the control meet the transitions out of two of the sublevels into which the atoms leak. The cloud thus widens the gap between the two optima.
 
 **The tolerance at high field.** With the tones held at their frequencies, the table gives the change of ⟨n⟩ after 10 ms at the optimum at high field.
 
@@ -205,7 +207,7 @@ With the tones held, the optimum near zero field cools better below about <!--v:
 
 The dark state depends on the atom's position through the phase difference e^{i(k_p − k_c)z} of the two fields. Co-propagating beams have k_p − k_c ≈ 0, so that the dark state does not couple to the motion and the light only heats. Counter-propagating beams give k_p − k_c ≈ 2k and the effective Lamb–Dicke parameter 2η that the cooling needs ([Sect. 0.8 of chapter 0](00_theory/README.md#08-the-coupling-of-the-dark-state-to-the-motion)).
 
-## Which leg carries the strong field
+## Control and probe power allocation
 
 The control (strong) drives |2,+1⟩ → |2′,0⟩ and the probe (weak) drives |1,−1⟩ → |2′,0⟩. The dark state is close to the state of the weak field and so mostly |1,−1⟩.
 
@@ -277,7 +279,7 @@ From chapter 4 on the model keeps the carrier and the upper first-order sideband
 | Change of ⟨n⟩ after 10 ms when added as tones | <!--v:sb_change-->+0.03<!--/v--> percent |
 | Largest Raman coupling of a pair, against that of the probe and the control through \|2′,0⟩ | <!--v:sb_raman-->0.93<!--/v--> percent |
 
-## A field across the fiber
+## Transverse magnetic field
 
 With the field along x across the fiber, the quantization axis is x. A beam traveling along z can then drive two kinds of transitions. Light polarized along the field drives π transitions. Light polarized across it along y drives σ⁺ and σ⁻ transitions in equal parts and with a fixed relative phase. No polarization of a beam along z is purely σ⁺ or purely σ⁻ about x, since that would need an electric field along z. Light circularly polarized about z splits into π with half its intensity and σ⁺ and σ⁻ with a quarter each. With the sublevels labeled about x, the table lists the Λ systems that a probe from F = 1 and a control from F = 2 can drive.
 
@@ -349,4 +351,5 @@ Two frequencies in two directions thus give the counter-propagating probe and co
 - [Vuletić 1998] V. Vuletić, C. Chin, A. J. Kerman, and S. Chu, Phys. Rev. Lett. **81**, 5768 (1998).
 - [Kerman 2000] A. J. Kerman, V. Vuletić, C. Chin, and S. Chu, Phys. Rev. Lett. **84**, 439 (2000).
 - [van Kempen 2002] E. G. M. van Kempen, S. J. J. M. F. Kokkelmans, D. J. Heinzen, and B. J. Verhaar, Phys. Rev. Lett. **88**, 093201 (2002).
+- [Qiu 2026] E. H. Qiu et al., [PRX Quantum **7**, 020358 (2026)](https://doi.org/10.1103/fd15-4g1n).
 - [Steck] D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), available online at https://steck.us/alkalidata.

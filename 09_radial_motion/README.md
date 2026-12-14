@@ -1,7 +1,7 @@
 # 9. Radial motion
 
 <!-- begin nav -->
-[← 8. Frozen three-dimensional cloud](../08_cloud/README.md) · [All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md) · [10. Quantum trajectories →](../10_trajectories/README.md)
+[← 8. Frozen three-dimensional cloud](../08_cloud/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [10. Quantum trajectories →](../10_trajectories/README.md)
 <!-- end nav -->
 
 Chapter 8 freezes the atoms at their radial positions. The radial motion is a hundred times slower than the axial one and carries an atom across the core many times during the cooling. This chapter lets every bound atom move on its classical orbit and cool at each instant as an atom at rest at its present position would. The moving cloud crosses the region of best cooling. It ends at <!--v:factor-->0.28<!--/v--> times the ⟨n⟩ of the frozen cloud of chapter 8, while the same atoms held at their starting positions reach <!--v:frozen-->4.24 × 10⁻¹<!--/v-->. In the design the adiabatic compression during the transport into the core is estimated to bring the atoms to about the initial temperature of 200/30 µK. The heating is stronger radially than axially. The cooling light does not lower the radial temperature.
@@ -46,7 +46,7 @@ where n_s(r) is the stationary ⟨n⟩ of an atom at rest at the distance r from
 
 ### The dressed states along an orbit
 
-The radial potential V(r) = U[1 − p(r)] is harmonic near the axis with the radial frequency ω_r of [Sect. 0.9](../00_theory/README.md#09-why-the-radial-motion-is-not-cooled). It is softer farther out, where the period grows ([Appendix B](APPENDIX.md)). Every atom therefore completes many radial periods in the 10 ms of cooling and meets in turn the local quantities of [chapter 8](../08_cloud/README.md#the-dressed-states-across-the-core). Its dark state keeps its composition on the way, since Ω_p/Ω_c is the same at every radius. What moves is the narrow resonance. Its offset ε(r(t)) from the local red sideband sweeps back and forth along the orbit. It passes through zero wherever the orbit crosses the circle r₊ of chapter 8. The atom cools at nearly its full local rate only while |ε(r(t))| ≲ γ₊(r(t))/2. An atom spends the time dr/|ṙ| in each interval dr. An orbit turning near r₊ therefore lingers where it cools best. An orbit turning at the weakly lit edge lingers there.
+The radial potential V(r) = U[1 − p(r)] is harmonic near the axis with the radial frequency ω_r of [Sect. 0.9](../00_theory/README.md#09-axial-selectivity-of-the-cooling-force). It is softer farther out, where the period grows ([Appendix B](APPENDIX.md)). Every atom therefore completes many radial periods in the 10 ms of cooling and meets in turn the local quantities of [chapter 8](../08_cloud/README.md#the-dressed-states-across-the-core). Its dark state keeps its composition on the way, since Ω_p/Ω_c is the same at every radius. What moves is the narrow resonance. Its offset ε(r(t)) from the local red sideband sweeps back and forth along the orbit. It passes through zero wherever the orbit crosses the circle r₊ of chapter 8. The atom cools at nearly its full local rate only while |ε(r(t))| ≲ γ₊(r(t))/2. An atom spends the time dr/|ṙ| in each interval dr. An orbit turning near r₊ therefore lingers where it cools best. An orbit turning at the weakly lit edge lingers there.
 
 Eq. (1) can be averaged over the period when ⟨n⟩ changes little over one radial period and the rate w does not depend on the excess:
 
@@ -143,7 +143,7 @@ The rows without a letter in the table under the scheme are the couplings of the
 
 At small probe ratios the cooling does not reach its stationary value within 10 ms. The lowest stationary ⟨n⟩ of the map is <!--v:ss_low-->2.5 × 10⁻²<!--/v-->. It lies at r = <!--v:ss_low_ratio-->0.0612<!--/v-->, a weaker probe than at the optimum after 10 ms (Ω_p/Ω_c = <!--v:ratio-->0.113<!--/v-->).
 
-### Comparison with chapter 8, and tolerances
+### Parameter tolerances and comparison with chapter 8
 
 At the settings of the optimum of chapter 8, the model of this chapter gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->7.0 × 10⁻²<!--/v--> for the moving cloud (Fig. 9.3a). The optimum lies at Δ/2π = <!--v:Delta-->37.6<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.113<!--/v-->, with the axial field B = <!--v:B-->+55 mG<!--/v-->. The optimum of chapter 8 lies at <!--v:Delta_prev-->32.4<!--/v--> MHz and <!--v:ratio_prev-->0.252<!--/v-->, with B = <!--v:B_prev-->+59 mG<!--/v-->. At the optimum of this chapter ⟨n⟩ after 10 ms is <!--v:factor-->0.28<!--/v--> times the value of the frozen cloud of chapter 8.
 

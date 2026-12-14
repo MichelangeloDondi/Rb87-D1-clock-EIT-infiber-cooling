@@ -1,10 +1,12 @@
 # Planned chapters
 
-[← All chapters](../README.md#the-refinements-chapter-by-chapter) · [Index](../INDEX.md)
+[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md)
 
-Chapters 0 to 10 refine the model of one apparatus from a three-level atom to quantum trajectories of a thermal cloud, and [chapter 10](../10_trajectories/README.md) is the reference design. The planned chapters continue in three parts. Part IV opens with two or three radio-frequency tones on the acousto-optic modulator. They give the backward beam probes at several two-photon detunings. They may bring the cloud closer to one atom on the axis. Each of its other chapters adds to chapter 10 one effect that the model still omits and optimizes the settings again. Chapter 10 with every effect of Part IV that changes its result, and with the tones on the AOM if they help, is the model of Part IV. A last step of Part IV assembles and optimizes it. It is the base of the two parts that follow. Part V changes one element of the light or of the trap at a time, against a stated base in Part IV. The reason is that in the cloud ⟨n⟩ after 10 ms is several times its value for one atom on the fiber axis. Light and a lattice that vary across the core are expected to cause most of this. The measured mode and the flat profiles form a chain, and the other variants branch from Part IV. Part VI optimizes other cooling schemes in the same apparatus, each with its own settings. It also studies the step after the cooling and compares the results with other methods. Each page states the question and the physics behind it. It also states the plan of the computation with its checks and what the result will tell the experiment. Its numbers are those of the chapters already done. None of its outcomes is computed yet.
+[Chapter 10](../10_trajectories/README.md) provides the reference trajectory model. Part IV will test additional coupling and loss mechanisms. Part V will examine how the transverse profiles of the lattice and cooling beams affect the cloud. Part VI will compare cooling schemes and assess subsequent manipulation of the atoms.
 
-**Part IV. Two tones on the AOM, and the effects still omitted** (each from chapter 10, the reference design)
+Each proposal specifies a calculation, its numerical checks and the measurement it would inform. Numerical values from completed chapters serve as reference conditions.
+
+**Part IV. Two-tone modulation and additional coupling mechanisms** (each from chapter 10, the reference design)
 
 | Chapter |
 | --- |
@@ -30,7 +32,7 @@ Chapters 0 to 10 refine the model of one apparatus from a three-level atom to qu
 | [25. Lattice in the LP02 mode](25_lattice_lp02.md) |
 | [26. Shorter lattice wavelength](26_shorter_lattice_wavelength.md) |
 
-**Part VI. Other cooling schemes, and the step after the cooling** (each optimized with its own settings, from Part IV)
+**Part VI. Alternative cooling schemes and subsequent manipulation** (each optimized with its own settings, from Part IV)
 
 | Chapter |
 | --- |

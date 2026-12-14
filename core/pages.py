@@ -561,7 +561,7 @@ PARTS = (
     ("Part III. A thermal cloud in the core",
      "From chapter 8, the atoms spread across the core. There the lattice is shallower and the cooling light weaker.",
      ("08_cloud", "09_radial_motion", "10_trajectories")),
-    ("Part IV. Two tones on the AOM, and the effects still omitted",
+    ("Part IV. Two-tone modulation and additional coupling mechanisms",
      "From chapter 10, the reference design. First come two or three radio-frequency tones on the acousto-optic modulator, which may "
      "bring the cloud closer to one atom on the axis. Then come the effects that the model still omits, from the anti-trapped excited state "
      "to the scattering of the lattice light. A last step assembles the model of Part IV from those that change ⟨n⟩.",
@@ -585,7 +585,7 @@ PARTS = (
       ("Lattice of 1 W per beam", "lattice_1w"),
       ("Lattice in the LP02 mode", "lattice_lp02"),
       ("Shorter lattice wavelength", "shorter_lattice_wavelength"))),
-    ("Part VI. Other cooling schemes, and the step after the cooling",
+    ("Part VI. Alternative cooling schemes and subsequent manipulation",
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
      (("Transverse stretched Λ system", "transverse_stretched"),
@@ -1109,7 +1109,7 @@ def starts_block(optima, chapter, number, image, transfer=True):
                "below the resolution of the master equation. %s%s*"
                % (chapter, number, title, ", and after 10 ms at the settings of the optimum for %s (squares)" % temperature("default")
                   if transfer else "", listed, notes))
-    return _figure_blocks("starts", "The optimum against the initial temperature", image, short, caption)
+    return _figure_blocks("starts", "Temperature dependence of the optimum", image, short, caption)
 
 
 def start_states_block(st, chapter, number, image, cloud=False):
@@ -2125,7 +2125,7 @@ def highfield_block(problem, results, chapter, numbers, names, start_label):
     # how fast the atoms that leak come back: the largest population of each leak sublevel and when, at each optimum
     peak = {k: {leak: (float(np.nanmax(lp[k][leak])), float(t_ms[int(np.nanargmax(lp[k][leak]))])) for leak in ("1,0", "1,+1", "2,-1")}
             for k in ("low", "high")}
-    cooling = ("![The two optima of the field](images/%s.png)\n\n*__%s. The two optima of the field.__ (a) ⟨n⟩ after 10 ms against the "
+    cooling = ("![Low-field and high-field operating points](images/%s.png)\n\n*__%s. The two optima of the field.__ (a) ⟨n⟩ after 10 ms against the "
                "axial field, and the two optima (stars). Every other setting of the optimum near zero field (solid) or of the optimum at high "
                "field (dashed) is held, referred to the transitions shifted at each field. (b) The population outside the clock pair after "
                "10 ms, the same way. (c) ⟨n⟩ against time at each optimum, and its stationary value (dotted). (d) The populations of |1,0⟩, "
@@ -2619,8 +2619,8 @@ def check_block(fixed, prev, qs, qs_orbits, chapter, number, image, split=False)
                  "chapter %d, quasi-static and as trajectories, against time (b) and orbit by orbit (c). After 10 ms the description of "
                  "chapter %d gives %.0f percent more than the trajectories without the radial recoil.*"
                  % (chapter, number, chapter - 1, chapter - 1, 100 * (qs["n_10ms"] / bare["n_10ms"] - 1)))
-        return _section("check", "The quasi-static description tested", image, caption, text, short)
-    return "![The quasi-static description tested](images/%s.png)\n\n%s\n\n%s" % (image, caption, text)
+        return _section("check", "Validation of the quasi-static approximation", image, caption, text, short)
+    return "![Validation of the quasi-static approximation](images/%s.png)\n\n%s\n\n%s" % (image, caption, text)
 
 
 def trajectory_block(tr, opt, chapter, number, image, split=False):
@@ -2689,7 +2689,7 @@ INDEX = "INDEX.md"
 DETAILS = "details"
 DETAILS_FIRST = ("MODEL.md", "OPTIMUM.md")          # the details pages that open the bar of a chapter; the others follow alphabetically,
 DETAILS_LAST = ("APPENDIX.md", "VALIDATION.md")     # and these two close it
-CHAPTER_LIST = "README.md#the-refinements-chapter-by-chapter"    # the list of the chapters in the README of the repository
+CHAPTER_LIST = "README.md#cooling-models-and-numerical-results"    # the list of the chapters in the README of the repository
 
 
 def transitions_block(problem, s, chapter, internal=None, unshifted=False, figure=1, annotations=None):
