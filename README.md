@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/actions/workflows/tests.yml/badge.svg)](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/actions/workflows/tests.yml) [![release](https://img.shields.io/github/v/release/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling)](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-I designed a scheme for axial ground-state cooling of ⁸⁷Rb atoms in an optical lattice inside a hollow-core photonic crystal fiber. It uses electromagnetically induced transparency (EIT) on the D1 line. Its Λ system uses the clock pair |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ of trapped-atom clocks (Fig. 1). Chapter 0 derives the cooling rates. Chapters 1–10 add physical effects in stages and optimize the settings to minimize the mean axial occupation ⟨n⟩ after 10 ms.
+I designed a scheme for axial ground-state cooling of ⁸⁷Rb atoms in an optical lattice inside a hollow-core photonic crystal fiber. The scheme exploits electromagnetically induced transparency (EIT) on the D1 line. The two ground states of the Λ system form the trapped-atom clock pair |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ (Fig. 1). Chapter 0 derives the cooling rates. Chapters 1–10 add physical effects in stages and optimize the settings to minimize the mean axial occupation ⟨n⟩ after 10 ms.
 
 **Experimental status.** The cooling results below are predictions. In-fiber cooling remains to be demonstrated on this apparatus. The atoms are loaded into the lattice above the fiber tip and trapped there (Fig. 3), and their transport into the core is under test.
 
@@ -50,7 +50,7 @@ In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission at 
 
 *__Fig. 9. The guided light at 10 W along six cuts.__ As Fig. 7.*
 
-**Guided intensity profile.** The main uncertainty is the assumed Gaussian mode with a 1/e² radius of 19 µm. Figure 6 shows a structured intensity profile with a broad central plateau. The axial trap frequency will test it ([measurements](docs/MEASUREMENT.md) and [sideband thermometry](docs/THERMOMETRY.md)). Through the fall of ω_z across the core, the sideband spectra of the atoms constrain the guided mode in situ. In our group we also study radial cooling with the LP11 and LP21 modes of the fiber.
+**Guided intensity profile.** The main uncertainty is the assumed Gaussian mode with a 1/e² radius of 19 µm. Figure 6 shows a structured intensity profile with a broad central plateau. The axial trap frequency depends on the local lattice intensity. Measuring the distribution of sideband frequencies would test the Gaussian approximation in situ ([measurements](docs/MEASUREMENT.md) and [sideband thermometry](docs/THERMOMETRY.md)). In our group we also study radial cooling with the LP11 and LP21 modes of the fiber.
 
 ## Predicted axial occupation and survival
 
@@ -171,9 +171,11 @@ Cite the version used through [`CITATION.cff`](CITATION.cff) or the [releases](h
 
 ## About me
 
-**Michelangelo Dondi** · PhD candidate in experimental AMO physics at the University of Bologna and incoming research fellow at the University of Florence.
+**Michelangelo Dondi** · PhD candidate in experimental AMO physics at the University of Bologna in the group of Professors Francesco Minardi and Marco Prevedelli. Incoming research fellow in Professor Nicola Poli’s group at the University of Florence.
 
-I study how light confines, cools and probes rubidium atoms. My experiments and numerical models examine how spatial variations in light intensity affect atomic motion and precision spectroscopy.
+I study how light can be used to control, cool and probe atoms. My experiments and numerical models examine how spatial variations in light intensity affect atomic manipulation and precision spectroscopy.
+
+Francesco Minardi coordinated the [CRYST³ consortium](https://www.unibo.it/en/research/projects-and-initiatives/research-projects-horizon-2020/586/687/8544), which co-funded my PhD. My fellowship in Florence will be funded from [TICTOCGRAV](https://cordis.europa.eu/project/id/772126), an ERC Consolidator Grant led by Nicola Poli as principal investigator.
 
 michelangelo.dondi@unibo.it · [ORCID 0009-0006-9050-2881](https://orcid.org/0009-0006-9050-2881)
 
@@ -181,7 +183,7 @@ I used Claude Code for programming, documentation and workflow support. I develo
 
 ## Related work
 
-- **[Rubidium 5S → 6S spectroscopy](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis)** — I proposed, built and operated a Doppler-free two-photon experiment at OIST. I used the measured spectra and simulations to study how uncertainty in the beam waist affects estimates of collisional broadening.
+- **[Rubidium 5S → 6S spectroscopy](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis)** — I proposed, built and operated a Doppler-free two-photon experiment at OIST. I developed a digital twin to design a return campaign, from beam preparation and frequency calibration to uncertainty forecasts.
 - **[Twinfit](https://github.com/MichelangeloDondi/twinfit)** — I developed a Python package that automates joint fitting, residual diagnostics and tests of proposed physical corrections. It grew out of the difficulty of separating broadening mechanisms in rubidium spectra.
 
 ## Acknowledgments
