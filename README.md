@@ -169,18 +169,20 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 
 Cite the version used through [`CITATION.cff`](CITATION.cff) or the [releases](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases), whose contents [`CHANGELOG.md`](CHANGELOG.md) lists.
 
-michelangelo.dondi@unibo.it · [ORCID 0009-0006-9050-2881](https://orcid.org/0009-0006-9050-2881)
-
 ## About me
 
-**Michelangelo Dondi.** Probing and controlling atoms through light-shift distributions 🔹 PhD candidate in AMO physics @ University of Bologna 🔹 Incoming research fellow @ University of Florence
+**Michelangelo Dondi** · PhD candidate in experimental AMO physics at the University of Bologna and incoming research fellow at the University of Florence.
 
-This repository was developed with the assistance of Claude Code for coding, documentation and workflow support. The modeling and the scientific decisions are my own.
+I study how light confines, cools and probes rubidium atoms. My experiments and numerical models examine how spatial variations in light intensity affect atomic motion and precision spectroscopy.
+
+michelangelo.dondi@unibo.it · [ORCID 0009-0006-9050-2881](https://orcid.org/0009-0006-9050-2881)
+
+I used Claude Code for programming, documentation and workflow support. I developed the physical model and made the scientific decisions.
 
 ## Related work
 
-* **[Rb-5S-6S-analysis](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis).** Two-photon spectroscopy of rubidium 5S → 6S at 993 nm in a hot vapor cell. I proposed, built and ran the experiment at OIST in 2025, and analyzed the measured line profiles.
-* **[twinfit](https://github.com/MichelangeloDondi/twinfit).** A Python package that locates the term a fitted model lacks, from the structure of its residuals read against a simulated twin of the measurement.
+- **[Rubidium 5S → 6S spectroscopy](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis)** — I proposed, built and operated a Doppler-free two-photon experiment at OIST. I used the measured spectra and simulations to study how uncertainty in the beam waist affects estimates of collisional broadening.
+- **[Twinfit](https://github.com/MichelangeloDondi/twinfit)** — I developed a Python package that automates joint fitting, residual diagnostics and tests of proposed physical corrections. It grew out of the difficulty of separating broadening mechanisms in rubidium spectra.
 
 ## Acknowledgments
 
