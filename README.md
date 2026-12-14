@@ -150,14 +150,16 @@ One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/
 
 ## Design choices
 
-* **[Cooling scheme](DESIGN.md#cooling-scheme).** EIT cooling is continuous: all the cooling tones stay on throughout.
-* **[Transition](DESIGN.md#transition).** D1 has two excited hyperfine levels 817 MHz apart, and D2 four.
-* **[Isotope](DESIGN.md#isotope).** The ground splitting of ⁸⁷Rb (6.8 GHz against 3.0 GHz) keeps every tone more than twice as far from the other hyperfine level.
-* **[Lattice wavelength](DESIGN.md#lattice-wavelength).** At 1064 nm the lattice shifts the two clock states nearly alike.
-* **[Ground states](DESIGN.md#ground-states).** The clock resonance moves by 2.8 Hz/mG near zero field, a stretched one by 1.40 or 2.10 kHz/mG.
-* **[Magnetic field direction](DESIGN.md#magnetic-field-direction).** Along the fiber the guided light can be purely σ⁺ or σ⁻.
-* **[Two field configurations](DESIGN.md#two-field-configurations).** At <!--v:hf_B-->+30.0 G<!--/v--> ⟨n⟩ is <!--v:hf_factor-->1.58<!--/v--> times higher than near zero field and rises by 10 percent at <!--v:hf_axial10-->0.6<!--/v--> G from it ([field noise](docs/MEASUREMENT.md#low-field-and-high-field-operating-points)).
-* **[Frequency generation](DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift).** One laser and two modulators give four phase-coherent tones, beside [sidebands](DESIGN.md#sidebands-of-the-electro-optic-modulator) that the model omits.
+| Design parameter | Physical basis |
+|---|---|
+| [Cooling scheme](DESIGN.md#cooling-scheme) | The cooling fields remain on throughout the EIT pulse. |
+| [Transition](DESIGN.md#transition) | The D1 line has two excited hyperfine levels separated by 817 MHz. The D2 line has four. |
+| [Isotope](DESIGN.md#isotope) | The ground-state hyperfine splitting is 6.8 GHz in ⁸⁷Rb and 3.0 GHz in ⁸⁵Rb. The larger splitting reduces off-resonant coupling to the other ground manifold. |
+| [Lattice wavelength](DESIGN.md#lattice-wavelength) | At 1064 nm the two clock states have nearly equal lattice light shifts. |
+| [Ground states](DESIGN.md#ground-states) | The clock transition shifts by 2.8 Hz/mG near zero field. The stretched-state alternatives shift by 1.40 or 2.10 kHz/mG. |
+| [Magnetic field direction](DESIGN.md#magnetic-field-direction) | An axial field allows the transverse guided fields to drive σ⁺ or σ⁻ transitions in the ideal polarization limit. |
+| [Two field configurations](DESIGN.md#two-field-configurations) | At <!--v:hf_B-->+30.0 G<!--/v--> ⟨n⟩ is <!--v:hf_factor-->1.58<!--/v--> times the low-field value. A field change of <!--v:hf_axial10-->0.6<!--/v--> G raises ⟨n⟩ by 10 percent ([field noise](docs/MEASUREMENT.md#low-field-and-high-field-operating-points)). |
+| [Frequency generation](DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift) | One laser and two modulators produce four phase-coherent tones and additional [sidebands](DESIGN.md#sidebands-of-the-electro-optic-modulator) that the model omits. |
 
 ## Model assumptions and reproducibility
 
