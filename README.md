@@ -179,7 +179,7 @@ Francesco Minardi coordinated the [CRYST³ consortium](https://www.unibo.it/en/r
 
 michelangelo.dondi@unibo.it · [ORCID 0009-0006-9050-2881](https://orcid.org/0009-0006-9050-2881)
 
-I used Claude Code for programming, documentation and workflow support. I developed the physical model and made the scientific decisions.
+I developed the physical model and am responsible for the assumptions and interpretation. I used Claude Code and ChatGPT for programming, numerical checks and editing the documentation.
 
 ## Related work
 
