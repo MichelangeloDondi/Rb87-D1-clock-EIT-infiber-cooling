@@ -8,6 +8,7 @@ No result of chapters 0 to 10 changes.
 |---|---|
 | The section headings of the pages name their subjects | All pages |
 | The README opens with the experiment and the prediction. It gives the design choices in a table with their physical basis, including the field tolerance at both optima | README |
+| Chapter 0 states the conditions of the Autler–Townes doublet, of the expansion over the two poles and of the Fano profile of Fig. 0.5 | [Chapter 0](00_theory/README.md) |
 | The fraction of atoms lost in 10 ms at the optimum of chapter 9 is computed as negative. Chapter 9 therefore sets no bound on the loss | [Known limitations](docs/LIMITATIONS.md#cloud-selection-in-chapters-810), [chapter 9](09_radial_motion/README.md#cooling-dynamics) |
 | The survival and the initial occupations bound how much the loss of hot atoms lowers ⟨n⟩. The ratio of the sidebands is stated with its conditions | [From prediction to measurement](docs/MEASUREMENT.md#selective-loss-and-the-axial-occupation), [chapter 10](10_trajectories/README.md) |
 | The application page compares the prediction with measured Raman sideband cooling in a table | [Applications](docs/APPLICATIONS.md) |
