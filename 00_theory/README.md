@@ -214,7 +214,7 @@ For Ω > 0 and distinct poles the two terms of Eq. (0.14) at two-photon resonanc
 
 equal in modulus and opposite in sign. Equation (0.13) gives zero excitation at δ = 0 for every nonzero control. This is the dark state of Sect. 0.4 seen from the probe. An atom in |g₁⟩ at δ = 0 is driven into |D⟩, which the light does not excite.
 
-On resonance (Δ = 0) the two poles merge at Ω = Γ/2. At this exceptional point Eq. (0.14) fails and Eq. (0.12) gives G_Ω(E) = E/(E + iΓ/4)². Even at this point the peaks remain separate. For any Ω > 0 the ideal resonant spectrum in Eq. (0.13) has maxima at δ = ±Ω/2.
+The poles are distinct for every Δ ≠ 0. For Δ = 0 they coincide at Ω = Γ/2, where Eq. (0.14) does not apply ([Appendix B](APPENDIX.md#b-the-excitation-spectrum-of-the-λ-system)).
 
 For the detuned control in Fig. 0.5 the phase of each amplitude turns by π as the probe crosses its resonance, as the phase of a driven oscillator does (Fig. 0.5b). Between the broad and the narrow resonance the probe lies above the first and below the second. The two amplitudes then have opposite phases and interfere destructively. They cancel where their moduli are equal, at δ = 0. Above the narrow resonance both phases have turned. The amplitudes add, and the absorption is enhanced. A zero on one side of a narrow resonance and an enhancement on the other is the profile that Fano derived for a discrete state coupled to a continuum [3]. Dark resonances show it [4]. Chow et al. resolved the asymmetric line in the fluorescence of a single trapped ⁸⁷Rb atom and measured the temperature over the same resonance [6].
 
