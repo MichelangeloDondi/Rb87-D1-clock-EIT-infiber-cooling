@@ -155,7 +155,7 @@ A common change of the powers of the control and the probe by <!--v:power_step--
 
 ### Cooling dynamics
 
-This chapter reports the initial temperature of 200/30 µK (radial/axial), with the optimum of Table 9.3. At this optimum the narrow dressed state is γ₊/2π = <!--v:width-->58.53<!--/v--> kHz wide. A fraction <!--v:lost-->below 10⁻⁴<!--/v--> of the atoms is lost in 10 ms.
+This chapter reports the initial temperature of 200/30 µK (radial/axial), with the optimum of Table 9.3. At this optimum the narrow dressed state is γ₊/2π = <!--v:width-->58.53<!--/v--> kHz wide. The computed fraction of atoms lost in 10 ms is negative, and its magnitude is <!--v:lost-->below 10⁻⁴<!--/v-->. A negative loss is unphysical, and this chapter sets no bound on the loss ([Known limitations](../docs/LIMITATIONS.md#cloud-selection-in-chapters-810)).
 
 ![Cooling dynamics](images/fig4_dynamics.png)
 

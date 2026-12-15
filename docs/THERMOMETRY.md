@@ -140,7 +140,7 @@ A noise of 1 atom per shot already multiplies the atoms per point after 10 ms by
 | Effect | Size in this design | Mitigation |
 |---|---|---|
 | The spread of ω_z across the core | Sidebands from <!--v:th_wz_cut-->93<!--/v--> to <!--v:th_wz-->301<!--/v--> kHz | The sum over the points approximates the area. The computed reading uses the same points, so that a line shape near the computed one enters both alike |
-| The radial motion during the pulse | Radial periods of <!--v:th_period-->0.16 to 0.23<!--/v--> ms, against a pulse of <!--v:th_tau-->50<!--/v--> µs | The pulse lasts less than a third of a radial period. The propagation holds each atom at one radius, so it omits how its line and its Rabi frequency change during the pulse |
+| The radial motion during the pulse | Radial periods of <!--v:th_period-->0.16 to 0.23<!--/v--> ms for the central 80 percent of the atoms, against a pulse of <!--v:th_tau-->50<!--/v--> µs | For these atoms the pulse lasts less than a third of a radial period. The propagation holds each atom at one radius, so it omits how its line and its Rabi frequency change during the pulse |
 | The wings of the carrier | \|F\|² = <!--v:th_leak-->7.5 × 10⁻⁷<!--/v--> at the inner edge of the sidebands, for a weak pulse | The Blackman envelope, whose side lobes fall below 10⁻⁵. The propagated pulse includes the carrier at the full area |
 | Scattering of the Raman beams | A background of <!--v:th_b-->7.3 × 10⁻⁵<!--/v--> per atom, <!--v:th_share-->2.2<!--/v--> percent of the red peak | The detuning of <!--v:th_detuning-->500<!--/v--> GHz, and the background measured far from every line |
 | Atoms left in F = 2 after step 2 | A residual of 10⁻⁴ adds <!--v:th_res4_pred-->39<!--/v--> percent to the atoms per point after 10 ms | The removal pulse, checked with the Raman beams off |
@@ -156,7 +156,7 @@ A noise of 1 atom per shot already multiplies the atoms per point after 10 ms by
 | The outer edge of the blue sideband | The spacing of the two lowest levels on the axis is <!--v:th_w01-->299<!--/v--> kHz. The harmonic site gives ω_z/2π = <!--v:th_wz-->301<!--/v--> kHz, which grows as the square root of the lattice power | Whether the guided mode of the model holds. A weaker or smaller mode moves the edge. A displaced mode need not, and the near-field images test its position |
 | The shape of the sidebands | The spread of p(r) over the atoms | It constrains the intensity profile across the core, together with the near-field images of the mode. A flatter mode, as measured ([README, Fig. 6](../README.md#apparatus)), sharpens the edge |
 | R against the cooling time | The table above | The cooling rate, and the level at which ⟨n⟩ settles |
-| The survival after 10 ms | <!--v:th_lost-->2.1<!--/v--> percent of the atoms lost | Cooling against the loss of hot atoms, which also lowers R |
+| The survival after 10 ms | <!--v:th_lost-->2.1<!--/v--> percent of the atoms lost | With the initial occupations, a bound on how much the loss of hot atoms lowers R |
 | R against the two-photon detuning of the cooling | The narrow resonance of the Fano figure of each chapter | Whether the measured optimum and width are those of this resonance |
 | R against the axial field | The [two optima of the field](MEASUREMENT.md#low-field-and-high-field-operating-points) | The shielding that the optimum near zero field needs |
 
