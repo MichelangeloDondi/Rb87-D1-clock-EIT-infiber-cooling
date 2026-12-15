@@ -175,20 +175,18 @@ Cite the version used through [`CITATION.cff`](CITATION.cff) or the [releases](h
 
 ## About me
 
-**Michelangelo Dondi** · PhD candidate in experimental AMO physics at the University of Bologna in the group of Professors Francesco Minardi and Marco Prevedelli. Incoming research fellow in Professor Nicola Poli’s group at the University of Florence.
+**Michelangelo Dondi.** Probing and controlling atoms through light-shift distributions 🔹 PhD candidate in AMO physics @ University of Bologna 🔹 Incoming research fellow @ University of Florence
 
-I study how spatial variations in light intensity affect laser cooling, atomic motion and precision spectroscopy.
-
-Francesco Minardi coordinated the [CRYST³ consortium](https://www.unibo.it/en/research/projects-and-initiatives/research-projects-horizon-2020/586/687/8544), which co-funded my PhD. My fellowship in Florence will be funded from [TICTOCGRAV](https://cordis.europa.eu/project/id/772126), an ERC Consolidator Grant led by Nicola Poli as principal investigator.
+I study how spatial variations in light intensity affect laser cooling, atomic motion and precision spectroscopy. My PhD with Francesco Minardi and Marco Prevedelli is co-funded by [CRYST³](https://www.unibo.it/en/research/projects-and-initiatives/research-projects-horizon-2020/586/687/8544). Francesco Minardi coordinated this EU Horizon 2020 project on cold atoms in hollow-core fibers. My fellowship in Nicola Poli's group in Florence will be funded by TICTOCGRAV, his ERC Consolidator Grant.
 
 michelangelo.dondi@unibo.it · [ORCID 0009-0006-9050-2881](https://orcid.org/0009-0006-9050-2881) · [Teaching materials](https://github.com/MichelangeloDondi/Geometria_dal_piano_allo_spazio) · [Research profile](https://github.com/MichelangeloDondi)
 
-I developed the physical model and am responsible for the assumptions and interpretation. I used Claude Code and ChatGPT for programming, numerical checks and editing the documentation.
+This repository was developed with the assistance of Claude Code and ChatGPT for coding, documentation and workflow support. The model, the analysis and the scientific decisions are my own.
 
 ## Related work
 
-- **[Rubidium 5S → 6S spectroscopy](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis)** — I proposed, built and operated a Doppler-free two-photon experiment at OIST. I developed a digital twin to design a return campaign, from beam preparation and frequency calibration to uncertainty forecasts.
-- **[Twinfit](https://github.com/MichelangeloDondi/twinfit)** — I developed a Python package that automates joint fitting, residual diagnostics and tests of proposed physical corrections. It grew out of the difficulty of separating broadening mechanisms in rubidium spectra.
+- [Rubidium 5S → 6S spectroscopy](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis): I proposed, built and ran a Doppler-free two-photon experiment at 993 nm at OIST in 2025. Its digital twin designs the next measurement, from beam preparation and frequency calibration to uncertainty forecasts.
+- [Twinfit](https://github.com/MichelangeloDondi/twinfit): I developed a Python package that automates joint fitting, residual diagnostics and tests of proposed physical corrections. It grew out of the difficulty of separating broadening mechanisms in rubidium spectra.
 
 ## Acknowledgments
 
