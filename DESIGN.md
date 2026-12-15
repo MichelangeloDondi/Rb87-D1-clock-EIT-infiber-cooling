@@ -122,7 +122,7 @@ The dark state is a superposition of the two ground sublevels of the Λ system. 
 | Stretched pair | 1.40 or 2.10 kHz/mG |
 | Second Λ system | 1.40 kHz/mG |
 
-An EIT memory on this pair could use |1,−1⟩ as its initial state. The cooling calculation predicts the population available in that state. Storage efficiency and coherence time require separate measurements.
+An EIT memory on this pair could use |1,−1⟩ as its initial state. The [applications page](docs/APPLICATIONS.md#applications-of-axial-cooling) gives the fraction of the trapped atoms that chapter 10 leaves in that state. Storage efficiency and coherence time require separate measurements.
 
 ## Transition
 
@@ -340,6 +340,18 @@ Two frequencies in two directions thus give the counter-propagating probe and co
 | **No fiber Bragg grating** separates the probe from the control. | None has to be stabilized against temperature and strain. |
 | **No standing wave of the cooling light.** | The quarter-wave plate returns the light with the opposite circular polarization about the field, σ⁺ against σ⁻. The AOM returns it at other frequencies. With polarizations of the same kind and no shift, each tone would return at its own frequency. Each tone would form a standing wave of period 398 nm, incommensurate with the 532 nm period of the lattice. Every site would then see another intensity and another light shift. |
 | **The tones are tied together** through f_EOM, f_A and R. | A fiber Bragg grating that separated the probe from the control would free their Rabi frequencies and detunings. The cost would be its stabilization and repumpers generated separately ([a fiber Bragg grating](planned/22_bragg_grating.md)). Further AOMs or a second radio-frequency tone on the AOM could generate them, for instance ([two tones on the AOM](planned/11_two_aom_tones.md)). Every chapter that optimizes the back-reflection takes it at its bound R = 0.5, which a smaller double-pass efficiency would lower. |
+
+The back-reflection is demanding to build. The light must cross the AOM twice and couple back into the hollow core at the far end of the fiber. Its bound R ≤ 0.5 rests on the efficiencies of both steps ([Known limitations](docs/LIMITATIONS.md#effects-omitted-from-the-cooling-models)). The design therefore also considers configurations that separate the probe and the control before the fiber. Each beam then enters its own end of the fiber, and each repumper is a separate tone. [The planned chapter on these separations](planned/22_bragg_grating.md) optimizes each configuration of the table in the same model as the back-reflection and compares their optima.
+
+| Configuration | Principle | What it requires |
+|---|---|---|
+| Back-reflection, chapters 4 to 10 | A fraction R ≤ 0.5 of the forward beam returns along −z, shifted by f_A. Its +1 sideband is the probe | A double pass through the AOM and the coupling back into the hollow core |
+| EOM at the first zero of J₀, β ≈ 2.405 | The laser is split before the EOM. On the modulated branch this index leaves no carrier, and the +1 sideband is the probe. The other branch is the control | A microwave power held at the zero. An error in β restores part of the carrier |
+| Fiber Bragg grating | After the EOM a narrow grating reflects the carrier toward one end of the fiber as the control. It transmits the +1 sideband toward the other end as the probe | A grating stabilized against temperature and strain, so that its reflection band stays on the carrier |
+| Single-sideband modulator | The laser is split before the modulator. On the modulated branch two Mach–Zehnder modulators in parallel are driven in quadrature. They suppress the carrier, the second orders and the −1 sideband. The +1 sideband is the probe | Its three biases locked at their working points |
+| Unbalanced Mach–Zehnder interferometer | After the EOM a path difference of c/(2 f_EOM) sends the carrier to one port and the first sidebands to the other. The carrier is the control and the +1 sideband the probe | A path difference locked to a small fraction of a wavelength, and a high visibility |
+| Filter cavity | After the EOM a Fabry–Pérot cavity resonant with the +1 sideband transmits it as the probe. It reflects the carrier as the control | A cavity locked to the sideband, with a linewidth far below f_EOM and no other order of the EOM at a resonance |
+| Injection lock | The laser is split before the EOM. On the modulated branch a second laser is injection locked to the +1 sideband, and its output is the probe. The other branch is the control | A second laser whose free-running frequency stays within the locking range of the sideband |
 
 - [Leong 2020] W. S. Leong, M. Xin, Z. Chen, S. Chai, Y. Wang, and S.-Y. Lan, Nat. Commun. **11**, 5295 (2020).
 - [Wang 2022] Y. Wang, S. Chai, T. Billotte, Z. Chen, M. Xin, W. S. Leong, F. Amrani, B. Debord, F. Benabid, and S.-Y. Lan, Phys. Rev. Research **4**, L022058 (2022).

@@ -16,7 +16,7 @@
 
 One table gathers ⟨n⟩ or the temperature, the cooling time, the survival and the hardware. It covers the published results and this design. Each conversion is recomputed from the parameters of its own paper, and the free-space limit must approach the result for one atom on the axis at the same depth.
 
-**Experimental decision.** What the first measurement must show to establish ground-state cooling inside the fiber. It needs a sideband asymmetry that gives ⟨n⟩ well below one. It also needs the survival, which separates cooling from the loss of hot atoms ([From prediction to measurement](../docs/MEASUREMENT.md)). The chapter also states what the fiber costs against free space, which guides the design of the next apparatus. It needs no change of the present one.
+**Experimental decision.** What the first measurement must show to establish ground-state cooling inside the fiber. It needs a sideband asymmetry that gives ⟨n⟩ well below one. It also needs the survival, which with the initial occupations bounds the effect of losing hot atoms ([From prediction to measurement](../docs/MEASUREMENT.md#selective-loss-and-the-axial-occupation)). The chapter also states what the fiber costs against free space, which guides the design of the next apparatus. It needs no change of the present one.
 
 ## References
 

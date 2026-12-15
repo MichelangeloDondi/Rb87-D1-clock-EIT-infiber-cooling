@@ -4,7 +4,7 @@
 [← 9. Radial motion](../09_radial_motion/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md)
 <!-- end nav -->
 
-Chapter 9 describes a moving atom by its ⟨n⟩ alone, relaxing as at rest at its present radius. Here each atom is a quantum trajectory of its internal and axial state. Each photon is a jump with its axial and transverse recoil. The radial force follows the atom's own axial state. An atom entering a site that binds fewer levels than it occupies is lost. At its optimum, chapter 9 gives an ⟨n⟩ after 10 ms <!--v:qs_excess_main-->61 ± 3<!--/v--> percent above the trajectories ([comparison](#validation-of-the-quasi-static-approximation)). The transverse recoil changes it by <!--v:recoil-->(+8.2 ± 6.7) × 10⁻⁴<!--/v-->. This is <!--v:recoil_z-->1.2<!--/v--> standard errors from zero. The sideband asymmetry measures ⟨n⟩, and 1 − ⟨n⟩ bounds the ground-level population from below.
+Chapter 9 describes a moving atom by its ⟨n⟩ alone, relaxing as at rest at its present radius. Here each atom is a quantum trajectory of its internal and axial state. Each photon is a jump with its axial and transverse recoil. The radial force follows the atom's own axial state. An atom entering a site that binds fewer levels than it occupies is lost. At its optimum, chapter 9 gives an ⟨n⟩ after 10 ms <!--v:qs_excess_main-->61 ± 3<!--/v--> percent above the trajectories ([comparison](#validation-of-the-quasi-static-approximation)). The transverse recoil changes it by <!--v:recoil-->(+8.2 ± 6.7) × 10⁻⁴<!--/v-->. This is <!--v:recoil_z-->1.2<!--/v--> standard errors from zero. For a weak probe and one coupling for all atoms, the ratio of the areas of the first red and blue sidebands gives ⟨n⟩ in the Lamb–Dicke regime ([sideband thermometry](../docs/THERMOMETRY.md)). The ground-level population is at least 1 − ⟨n⟩.
 
 <!-- begin result -->
 This chapter runs 99993 quantum trajectories from the initial temperature of 200/30 µK at the optimum of chapter 9. Their mean axial occupation ⟨n⟩ falls from 2.498 to (1.817 ± 0.033) × 10⁻² in 10 ms, and 98 percent of the atoms end in the axial ground level. A separate run of 40008 trajectories at the same settings gives (1.755 ± 0.055) × 10⁻². The quasi-static description of chapter 9 gives 2.9 × 10⁻² (Table 10.1), and this chapter replaces it.
@@ -94,7 +94,7 @@ The trajectories hold the joint state of the internal sublevels, the axial level
 
 ⟨n⟩ of the cloud is the mean over the atoms still trapped, and the survival is the fraction of the modeled thermal distribution that they form. A thermal distribution at the initial temperature places atoms in the core. Those above the depth of the trap and the bound atoms whose orbits reach beyond the cut count as lost at the outset. Those that the trajectories lose count when they are lost ([Appendix C](APPENDIX.md)). The survival is therefore not a loading efficiency: the model follows neither the molasses nor the transport, and no transport brings the atoms above the depth into the core.
 
-In the experiment axial motional sideband spectroscopy tests these predictions. The table relates the ratio of the red to the blue sideband and the population P₀ of the axial ground level to ⟨n⟩.
+In the experiment axial motional sideband spectroscopy tests these predictions. The table relates the ratio of the red to the blue sideband and the population P₀ of the axial ground level to ⟨n⟩. The ratio assumes a weak probe and one coupling for all atoms. Across the core the coupling varies with the radius ([sideband thermometry](../docs/THERMOMETRY.md)).
 
 | quantity | in terms of ⟨n⟩ | distribution of the levels |
 |---|---|---|
@@ -102,7 +102,7 @@ In the experiment axial motional sideband spectroscopy tests these predictions. 
 | population P₀ of the axial ground level | 1/(1 + ⟨n⟩) | thermal |
 | population P₀ of the axial ground level | at least 1 − ⟨n⟩ | any |
 
-The number of atoms still trapped after the same time with and without the cooling light measures the loss. This comparison separates cooling from the selective loss of hot atoms, which also lowers ⟨n⟩ of the remaining atoms.
+The number of atoms still trapped after the same time with and without the cooling light measures the loss. The selective loss of hot atoms also lowers ⟨n⟩ of the remaining atoms. With the initial distribution known, the measured loss bounds this effect ([from prediction to measurement](../docs/MEASUREMENT.md#selective-loss-and-the-axial-occupation)).
 
 ### Level scheme and transitions
 

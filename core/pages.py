@@ -580,7 +580,7 @@ PARTS = (
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
       ("Elliptical polarization", "elliptical_polarization"),
-      ("Probe and control separated by a fiber Bragg grating", "bragg_grating"),
+      ("Probe and control separated before the fiber", "bragg_grating"),
       ("Fiber with a 10 µm mode", "fiber_10um"),
       ("Lattice of 1 W per beam", "lattice_1w"),
       ("Lattice in the LP02 mode", "lattice_lp02"),

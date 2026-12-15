@@ -140,7 +140,7 @@ git checkout -- config.py
 
 ## Conventions
 
-**Initial temperatures.** The atoms start from a thermal state defined by a radial and an axial temperature. Chapters 1 to 7 optimize the settings for three initial temperatures. The default one is 200 µK radially and 30 µK axially, a colder one 100/15 µK and a hotter one 400/60 µK (radial/axial). Chapters 8, 9 and 10 optimize the settings for the default one. Each atom starts in \|F = 1, m_F = −1⟩, as after a complete optical pumping. Its axial levels follow a Boltzmann distribution over the bound levels at the axial temperature. From chapter 8 its position follows a Maxwell–Boltzmann distribution at the radial temperature, of which the cloud keeps the bound atoms whose orbits stay inside its cut ([Known limitations](docs/LIMITATIONS.md)).
+**Initial temperatures.** The atoms start from a thermal state defined by a radial and an axial temperature. Chapters 1 to 7 optimize the settings for three initial temperatures. The default one is 200 µK radially and 30 µK axially, a colder one 100/15 µK and a hotter one 400/60 µK (radial/axial). Chapters 8, 9 and 10 optimize the settings for the default one. Their optimization for the colder and the hotter initial temperature comes after the planned chapters. Each atom starts in \|F = 1, m_F = −1⟩, as after a complete optical pumping. Its axial levels follow a Boltzmann distribution over the bound levels at the axial temperature. From chapter 8 its position follows a Maxwell–Boltzmann distribution at the radial temperature, of which the cloud keeps the bound atoms whose orbits stay inside its cut ([Known limitations](docs/LIMITATIONS.md)).
 
 | convention | statement |
 |:--|:--|

@@ -26,7 +26,7 @@ Each proposal specifies a calculation, its numerical checks and the measurement 
 | [19. Flat profiles of both cooling beams](19_flat_both_beams.md) |
 | [20. Flat lattice](20_flat_lattice.md) |
 | [21. Elliptical polarization](21_elliptical_polarization.md) |
-| [22. Probe and control separated by a fiber Bragg grating](22_bragg_grating.md) |
+| [22. Probe and control separated before the fiber](22_bragg_grating.md) |
 | [23. Fiber with a 10 µm mode](23_fiber_10um.md) |
 | [24. Lattice of 1 W per beam](24_lattice_1w.md) |
 | [25. Lattice in the LP02 mode](25_lattice_lp02.md) |
