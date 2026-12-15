@@ -2,7 +2,7 @@
 
 [← README](../README.md) · [Index](../INDEX.md)
 
-In a hollow-core fiber, a guided mode overlaps a cold atomic ensemble over millimeters to centimeters. The guided mode can thus couple the ensemble to traveling photons without a cavity. The atom number and transverse distribution determine the optical depth. Internal-state preparation and motional dephasing affect the storage and retrieval of light.
+In a hollow-core fiber, a guided mode overlaps a cold atomic ensemble over millimeters to centimeters. The atom number and transverse distribution determine the optical depth. Internal-state preparation and motional dephasing affect the storage and retrieval of light.
 
 The quantum-trajectory model predicts that EIT cooling brings a thermal cloud at 200/30 µK (radial/axial) to ⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> in 10 ms ([chapter 10](../10_trajectories/README.md)). Raman sideband cooling inside a hollow-core fiber has reached ⟨n⟩ = 0.25 [6]. The comparison below separates the quantities set by the motional populations from those set by the spatial confinement. Under ideal counting and a residual of 10⁻⁴ in F = 2, the proposed Raman spectroscopy needs about <!--v:th_atoms_pred-->5.7 × 10³<!--/v--> atoms per point of its spectrum. Its reading ⟨n⟩_R of this cloud then has a statistical uncertainty of ±<!--v:th_precision-->20<!--/v--> percent ([sideband thermometry](THERMOMETRY.md)). The distribution of motional populations and detector noise also affect the estimate.
 
@@ -60,15 +60,12 @@ The directions are ordered from the one the cooling serves most directly. Each r
 | **The atoms as in-situ probes of the fiber.** The atoms read the noise of the guided light where they sit, averaged over the cloud. The cooling is switched off for a wait, and ⟨n⟩ is read from the sideband ratio | Intensity noise heats at twice the axial frequency and pointing noise at the axial frequency [11]. The atoms also see the relative phase of the two lattice beams, which moves the sites. Changing the lattice depth tunes both frequencies. From ⟨n⟩ = 0.018 a heating of 0.01 quanta raises the red sideband by half of its value, against 3 percent from 0.25 | The precision of the sideband measurement ([sideband thermometry](THERMOMETRY.md#counting-statistics-and-occupation-sensitivity)). Intensity noise heats in proportion to the energy of the atom and pointing noise at a constant rate [11]. The dependence of the rate on ⟨n⟩ separates the two |
 | **An atom–photon interface in one guided mode.** EIT memories and links between stationary atoms and photons that leave in a fiber mode [5] | 85 percent of the trapped atoms end in \|1,−1⟩, the initial state of an EIT memory on the clock pair with a signal of the polarization of the probe. The spread of a light shift linear in the axial level narrows fourfold against the benchmark | Storage in [5] was limited by differential light shifts and stray fields. The radial profiles of the light and of the atoms reduced its efficiency, a few percent, by more than a factor of two. Part V targets these profiles |
 | **Collective emission along the fiber.** Superradiance, subradiance and the transport of excitations between ensembles coupled by a waveguide [14] | On the axis the rms spread of the axial position is 14 nm, a ninth of the reduced wavelength λ/2π of the D1 line. The lattice as loaded spreads it over 34 nm | The radial spread of the atoms across the mode, which spreads their coupling to it. The lattice period of 532 nm is not a multiple of half the D1 wavelength, so the column has no Bragg order along the fiber |
-| **Rydberg physics in the fiber.** Interactions between photons through Rydberg states | Axial cooling narrows the initial distribution of positions within each lattice site. The lifetime of a stored excitation also depends on the motion after excitation | The 1064 nm lattice can expel a Rydberg atom from a site, since the ponderomotive energy of its electron is highest at an intensity maximum. A 1064 nm lattice inverted right after the excitation trapped Rydberg atoms of ⁸⁵Rb [16]. Rydberg EIT inside a fiber decayed faster than outside and was shifted by 2.2 MHz, which points to the fields of the wall [8]. The radial motion sets the distance to the wall. The effect of one excitation on transmission depends on its overlap with the atoms sampled by the guided mode |
 | **A quantum gas in one guided mode.** In free space a quantum gas formed in less than 10 ms, starting with EIT cooling in a lattice [10] | The axial motion would start below the occupation of 0.17 reached in [10]. Inside the fiber the radial motion has been cooled to about 1 µK [7] | The radial motion, which this design leaves at its initial temperature. Our group studies its cooling with the LP11 and LP21 modes |
 | **Inertial sensing.** Atom interferometers guided along the fiber [3, 7] | Every atom localized in its site at the start | The ground level leaves each atom a momentum spread of several photon momenta. Whether it is the best start for an interferometer is the question of the [planned chapter on delta-kick cooling](../planned/31_delta_kick.md) |
 
-**Conditional transmission and retrieval.** Šumarac et al. observed coherent exchange beyond the blockade radius for a resonant pair of Rydberg states in adjacent ensembles [15]. Exchange can move the stored excitation. A test in the fiber would compare probe transmission with and without a stored excitation as the control power varies. A second comparison would measure retrieval into the original mode with the probe on and off, at equal storage time under the same control light. A dark hold of the same length measures the decay during storage. A change of retrieval can also come from dephasing or from a mismatch of the modes. A prediction for this geometry requires the radial atomic density and the measured probe and control profiles.
+## Experimental steps and their status
 
-## Experimental requirements for a fiber node
-
-The table lists the measurements needed to evaluate a fiber node. The open steps are also listed in [Limitations](LIMITATIONS.md).
+The table lists each experimental step, where it stands and the measurement that would decide it. The open steps are also listed in [Limitations](LIMITATIONS.md).
 
 | Step | Where it stands | What would decide it |
 |---|---|---|
@@ -82,9 +79,9 @@ The table lists the measurements needed to evaluate a fiber node. The open steps
 
 ## Transfer to other trapping geometries
 
-The model applies beyond one fiber. Chapters 0 to 7 describe one ⁸⁷Rb atom in a lattice site. Its hyperfine, Zeeman and lattice Stark shifts on the D1 line are diagonalized together. They carry over to any site of known depth and field, in a free-space lattice or an optical tweezer. Chapters 8 to 10 add a cloud across a beam of varying intensity and follow it by quantum trajectories. These are also the elements of an EIT interface. They include dark states, light shifts that vary across a mode and the Raman couplings that a tilted field opens. The [planned chapters](../planned/README.md) also treat the D2 line, ⁸⁵Rb and Cs. They compare the results with free space.
+The model applies beyond one fiber. Chapters 0 to 7 describe one ⁸⁷Rb atom in a lattice site. Its hyperfine, Zeeman and lattice Stark shifts on the D1 line are diagonalized together. They carry over to any site of known depth and field, in a free-space lattice or an optical tweezer. Chapters 8 to 10 add a cloud across a beam of varying intensity and follow it by quantum trajectories. The [planned chapters](../planned/README.md) also treat the D2 line, ⁸⁵Rb and Cs. They compare the results with free space.
 
-## Design constraints for atom–photon interfaces
+## Design choices for these applications
 
 This work is part of the EU project CRYST³ [13], which aims at cold atoms hermetically sealed inside a microstructured optical fiber for compact quantum sensors. Five choices aim the design at the uses above.
 
@@ -112,5 +109,3 @@ This work is part of the EU project CRYST³ [13], which aims at cold atoms herme
 12. P. Treutlein, P. Hommelhoff, T. Steinmetz, T. W. Hänsch, and J. Reichel, Phys. Rev. Lett. **92**, 203005 (2004).
 13. CRYST³, EU project 964531, [cryst3.com](https://www.cryst3.com).
 14. M. Fasser, L. Ostermann, H. Ritsch, and C. Hotter, Optica Quantum **2**, 397 (2024).
-15. T. Šumarac et al., [Phys. Rev. X, accepted (2026)](https://doi.org/10.1103/bm5h-5jpx).
-16. S. E. Anderson, K. C. Younge, and G. Raithel, Phys. Rev. Lett. **107**, 263001 (2011).
