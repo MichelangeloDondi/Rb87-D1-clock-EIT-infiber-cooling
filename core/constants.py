@@ -12,7 +12,7 @@ Sources:
     [Maric]    M. Maric, J. J. McFerran, and A. N. Luiten, Phys. Rev. A 77, 032502 (2008): A(5P1/2).
     [Banerjee] A. Banerjee, D. Das, and V. Natarajan, Europhys. Lett. 65, 172 (2004): A(5P1/2).
     [Chen]     Y.-J. Chen, L. F. Goncalves, and G. Raithel, Phys. Rev. A 92, 060501(R) (2015).
-    [Arora]    B. Arora and B. K. Sahoo, Phys. Rev. A 86, 033416 (2012).
+    [Arora]    B. Arora and B. K. Sahoo, Phys. Rev. A 86, 033416 (2012); 99, 049901(E) (2019).
 """
 import math
 
@@ -58,6 +58,7 @@ D2 = dict(f_Hz=384.230484468e12, wavelength_nm=780.241209686, gamma_MHz=6.0666, 
 # the scalar polarizabilities at 1064 nm in atomic units. 5S1/2 from [Chen]; 5P1/2 from a sum over states with the reduced matrix
 # elements of [Arora]. The model keeps only these scalar parts: for J = 1/2 the electronic tensor part vanishes, the tensor part that the
 # hyperfine interaction admits for F >= 1 is neglected, and the vector part vanishes for linear polarization (core/structure.py).
+# The erratum of [Arora] corrects only the vector part for circular polarization, so its scalar values stand.
 ALPHA_5S_1064 = 687.3
 ALPHA_5P12_1064 = -1235.05
 
@@ -89,5 +90,5 @@ ATOMIC_SOURCES = {
     "Maric": "M. Maric, J. J. McFerran, and A. N. Luiten, Phys. Rev. A **77**, 032502 (2008)",
     "Banerjee": "A. Banerjee, D. Das, and V. Natarajan, Europhys. Lett. **65**, 172 (2004)",
     "Chen": "Y.-J. Chen, L. F. Gonçalves, and G. Raithel, Phys. Rev. A **92**, 060501(R) (2015)",
-    "Arora": "B. Arora and B. K. Sahoo, Phys. Rev. A **86**, 033416 (2012)",
+    "Arora": "B. Arora and B. K. Sahoo, Phys. Rev. A **86**, 033416 (2012); **99**, 049901(E) (2019)",
 }

@@ -171,7 +171,7 @@ SQRT3 = np.sqrt(3.0)
 # pixel. The fringes of the FLIR camera are three wave vectors that do not form a lattice of two generators: they are found as free
 # peaks within the core, lit by the coherent light (FLIR_REGION_FRACTION)
 CAMERAS = {
-    "thorlabs": dict(description="Thorlabs CCD camera, 1280 x 1024 pixels, 8 bits (model not recorded)",
+    "manta": dict(description="Allied Vision Manta G-419 NIR camera, frames of 1280 x 1024 pixels, 8 bits, automatic gain and exposure off",
                      fringe=dict(method="local", envelope_px=15.0, significance=5.0, free_significance=10.0,
                                  band_width_cycles_per_px=0.008, floor=0.02, protect=1.5, refine=2,
                                  lattice_hint_cycles_per_px=[[0.0340, -0.0020], [0.0115, 0.0970]])),
@@ -359,7 +359,7 @@ def prepare(name, work, data_dir=DATA):
     mode = json.loads((work / ("%s_mode.json" % name)).read_text())
     record = json.loads((work / ("%s.json" % name)).read_text())
     calib = json.loads((work / "calib.json").read_text())["photos"][name]
-    camera = CAMERAS[calib.get("camera", "thorlabs")]
+    camera = CAMERAS[calib.get("camera", "manta")]
     counts, valid = arrays["defringed"].astype(float), arrays["valid"].astype(bool)
     scale = float(mode["scale"])
     cx, cy = mode["center"]
