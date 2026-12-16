@@ -2,7 +2,7 @@
 
 [← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
-**Research objective.** In the cloud ⟨n⟩ after 10 ms is several times that of one atom on the axis, because the light varies across the core. With one 795 nm beam flat across the core, does the cooling condition hold over more radii? Should it be the forward beam or the backward one? The forward beam carries the control and the F = 1 repumper. The backward beam carries the probe and the F = 2 repumper.
+**Research objective.** In chapter 8 an atom at rest away from the axis cools much less with the light of the axis than with the light at its own radius. With one 795 nm beam flat across the core, does the cooling condition hold over more radii? Should it be the forward beam or the backward one? The forward beam carries the control and the F = 1 repumper. The backward beam carries the probe and the F = 2 repumper.
 
 **Physical model.** In the LP01 mode the light shift of the narrow resonance falls off the axis faster than the red sideband. The cooling condition δ₊ = ω_z then holds on one circle at most ([chapter 8](../08_cloud/README.md#the-dressed-states-across-the-core)). With p_c(r) the profile of the control, p(r) that of the lattice and ω_S the Stark shift of the D1 line on the axis, Eq. (2) of chapter 8 gives
 

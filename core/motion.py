@@ -53,8 +53,8 @@ class Lattice:
         self.eta_t = k.D1["wavelength_nm"] / config.TRAP_WAVELENGTH_NM * trap.lamb_dicke(power_W)       # k_t z_0
         self.E, self.V, self.lam, self.W, self.E0 = _site(float(power_W))
         larger = _site(float(power_W), 1.5)[0]
-        ok = (np.abs(self.E - larger[:len(self.E)]) < 1e-6) & (self.E < self.U_MHz)
-        self.bound = int(np.argmin(ok))                            # the first level that is not converged, or above U
+        ok = (np.abs(self.E - larger[:len(self.E)]) < 1e-6) & (self.E0 + self.E < self.U_MHz)    # converged, and below U above the bottom
+        self.bound = int(np.argmin(ok)) if not ok.all() else len(ok)   # the first level that is not converged, or above U
 
     def energies(self, N):
         return TWO_PI * self.E[:N]
@@ -96,8 +96,8 @@ def _fix_signs(vec):
     """the bound states with a fixed sign, which eigh leaves free: an even state positive at the center of the site, an odd state with a
     positive slope there. The value and the slope at the center follow from the harmonic components through phi_k(0), with
     phi_(k+2)(0) / phi_k(0) = -((k + 1) / (k + 2))^(1/2), and phi_k'(0) proportional to k^(1/2) phi_(k-1)(0) - (k + 1)^(1/2) phi_(k+1)(0).
-    The convention is smooth in the depth of the site, so that sites of different depth, whose generators chapter 9 adds level by level,
-    share it, on every platform"""
+    The convention is smooth in the depth of the site, so that sites of different depth, between which chapter 10 carries the axial state
+    of an atom level by level, share it, on every platform"""
     K = vec.shape[0]
     f0 = np.zeros(K + 1)
     f0[0] = 1.0

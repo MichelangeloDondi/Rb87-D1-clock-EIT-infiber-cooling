@@ -41,8 +41,9 @@ def sci(x, digits=2):
 
 def lost_fraction(x, prose=False):
     """the fraction of atoms lost in 10 ms, in powers of ten. A negative value, which only the numerical error of the survival gives, reads
-    as below the power of ten above its size, and at least below 10⁻⁹ (the quasi-static description of chapter 9 has an error of 2 × 10⁻⁵,
-    the master equation of 10⁻¹⁰); in a table, a value below 10⁻⁹ as < 10⁻⁹"""
+    as below the power of ten above its size, and at least below 10⁻⁹ (the master equation of chapter 8 has an error of 10⁻¹⁰; the
+    relaxation curves of chapter 9 never let the fraction lost fall, core.orbits.FALL_TOL and LOST_FLOOR); in a table, a value below 10⁻⁹ as
+    < 10⁻⁹"""
     if x < 0:
         return ("below " if prose else "< ") + "10" + str(max(int(np.ceil(np.log10(-x))), -9)).translate(SUPERSCRIPT)
     return sci(x, 1) if prose or x > 1e-9 else "< 10⁻⁹"
@@ -50,6 +51,11 @@ def lost_fraction(x, prose=False):
 
 def signed(x, digits):
     return ("%+.*f" % (digits, x)).replace("-", "−")
+
+
+def sci_signed(x, digits=1):
+    """x as +6.8 × 10⁻⁴, with its sign"""
+    return ("+" if x >= 0 else "") + sci(x, digits).replace("-", "−")
 
 
 # The digits a page gives a searched result: no more than the search and the model resolve. The searches stop when a step changes log<n>
@@ -524,6 +530,17 @@ def design_content(root):
     sb = O.load(results, "sidebands.json")           # the sidebands of the electro-optic modulator that the model omits (run.py sidebands)
     values.update(sb_beta="%.3f" % sb["beta"], sb_share="%.1f" % (100 * sb["omitted_power_share"]), sb_change=signed(100 * sb["change"], 2),
                   sb_raman="%.2f" % (100 * sb["raman_ratio"]))
+    # the radio frequency of the acousto-optic modulator in a double pass, |f_A| / 2, over the optima that carry it
+    rf = [abs(O.load(os.path.join(root, d, "results"), "optimum.json")["settings"]["aom_MHz"]) / 2 for d in sorted(os.listdir(root))
+          if d[:2].isdigit() and os.path.exists(os.path.join(root, d, "results", "optimum.json"))
+          and "aom_MHz" in O.load(os.path.join(root, d, "results"), "optimum.json")["settings"]]
+    if rf:
+        values.update(aom_rf_low="%.0f" % min(rf), aom_rf_high="%.0f" % max(rf))
+    from scipy.special import jv                     # the share of the power in the omitted orders at the optima of chapters 8 and 9
+    for key, chapter in (("8", "08_cloud"), ("9", "09_radial_motion")):
+        if os.path.exists(os.path.join(root, chapter, "results", "optimum.json")):
+            beta = O.load(os.path.join(root, chapter, "results"), "optimum.json")["settings"]["beta"]
+            values.update({"sb_beta" + key: "%.2f" % beta, "sb_share" + key: "%.0f" % (100 * (1 - jv(0, beta) ** 2 - jv(1, beta) ** 2))})
     import config
     Tr, Tz = config.STARTS["default"]               # two atoms in one site, at the default initial temperature and in the axial ground state
     values.update(pair_thermal="%.2f" % trap.pair_collision_time_s(Tr, Tz), pair_ground="%.2f" % trap.pair_collision_time_s(Tr, 0.0),
@@ -573,9 +590,11 @@ PARTS = (
       ("The other sidebands of the EOM", "modulator_sidebands"),
       ("Photon scattering from the lattice", "lattice_scattering"))),
     ("Part V. Engineering the light and the trap",
-     "In the cloud ⟨n⟩ after 10 ms is {cloud_factor} times that of one atom on the axis. Most of this is expected to come from the light "
-     "that varies across the core, and this part tests it. Each variant changes one element of the apparatus, first the light and then the "
-     "trap. The measured mode and the flat profiles form a chain, and the other variants branch from Part IV.",
+     "In the cloud ⟨n⟩ after 10 ms is {cloud_factor} times that of one atom on the axis. The two differ in their start, their motion and "
+     "their settings. The profile of the light matters at fixed settings. At the optimum of chapter 8 an atom at rest {c8_r} µm off the "
+     "axis reaches ⟨n⟩ = {c8_n} after 10 ms. With the light of the axis there it reaches {c8_uniform}. "
+     "Each variant changes one element of the apparatus, first the light and then the trap. The measured mode and the flat profiles form "
+     "a chain, and the other variants branch from Part IV.",
      (("The measured guided mode", "measured_mode"),
       ("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
@@ -645,11 +664,17 @@ def chapters_block(root, planned_parts=False):
     from . import optimize as O, parameters as par
     planned = {title: (number, path) for number, title, path in planned_pages()}
     axis, cloud = (O.load(os.path.join(root, ch, "results"), "optimum.json")["n_10ms"] for ch in ("07_f1_interference", "10_trajectories"))
+    sites = O.load(os.path.join(root, "08_cloud", "results"), "sites.json")       # the site of chapter 8 that cools best, and the same
+    k = int(np.argmin([q["n_10ms"] for q in sites["sites"]]))                         # site with the light of the axis at every radius
+    fill = {"{cloud_factor}": factor(cloud / axis), "{c8_r}": "%.1f" % sites["sites"][k]["r_um"],
+            "{c8_n}": "%.2g" % sites["sites"][k]["n_10ms"], "{c8_uniform}": "%.2g" % sites["uniform"][k]["n_10ms"]}
     out = []
     for title, intro, chapters in PARTS:
         if all(isinstance(c, tuple) for c in chapters) != planned_parts:
             continue
-        out += ["### %s" % title, "", "*%s*" % intro.replace("{cloud_factor}", factor(cloud / axis)), ""]
+        for key, value in fill.items():
+            intro = intro.replace(key, value)
+        out += ["### %s" % title, "", "*%s*" % intro, ""]
         if all(isinstance(c, tuple) for c in chapters):
             out += ["| | chapter |", "|--:|:--|"]
             out += ["| %d | [%s](%s) |" % (planned[t][0], t, planned[t][1]) for t, _ in chapters]
@@ -868,7 +893,9 @@ def headline_content(root):
                       c10_P0=ground(q["P0_10ms"]),
                       c10_clock="%.0f" % (100 * clock_pair(q)), c10_trapped="%.1f" % (100 * (1 - q["lost_10ms"])),
                       c10_lost="%.1f" % (100 * q["lost_10ms"]),
-                      c10_num="%.0f" % numerical_bound(O.load(r, "validation.json"), q["n_10ms"]))
+                      c10_wall="%.2f" % (100 * q["lost_by_10ms"]["wall"]),
+                      c10_wall_free="%.3f" % (100 * O.load(r, "previous.json")["without_recoil"]["lost_by_10ms"]["wall"]),
+                      **numerical_errors(O.load(r, "validation.json"), "c10_"))
         # the quasi-static description of chapter 9 at its optimum, against the trajectories at the same settings: the value beside it when
         # the search of the trajectories kept the settings of chapter 9, and otherwise the trajectories with the radial recoil at them
         full, q9 = O.load(r, "previous.json")["with_recoil"], O.load(os.path.join(root, "09_radial_motion", "results"), "optimum.json")
@@ -1259,7 +1286,7 @@ def _setup_content(root):
                   deeper="%.0f" % (100 * (trap.depth_MHz(radius_um=w_in) / trap.depth_MHz() - 1)),
                   height="%g" % config.LOADING_HEIGHT_MM, w0="%g" % config.MODE_RADIUS_UM, zR="%.2f" % ld["zR_mm"], w_load="%.0f" % ld["w_um"],
                   compression="%.1f" % ld["compression"], depth_load="%.0f" % float("%.1g" % ld["depth_uK"]), T_ax="%.0f" % ld["T_axial_uK"],
-                  T_rad="%.0f" % ld["T_radial_uK"], omega_z="%.1f" % trap.axial_frequency_kHz(), omega_r="%.2f" % wr, eta="%.3f" % eta,
+                  T_rad="%.0f" % ld["T_radial_uK"], T_ax_mode="%.0f" % ld["T_axial_mode_uK"], T_rad_mode="%.0f" % ld["T_radial_mode_uK"], omega_z="%.1f" % trap.axial_frequency_kHz(), omega_r="%.2f" % wr, eta="%.3f" % eta,
                   nbar_z="%.1f" % lattice_n(par.STARTS["default"][1]), nbar_r="%.0f" % radial_occupation(par.STARTS["default"][0], wr))
     last = max([d for d in os.listdir(root) if d[:2].isdigit()                  # the latest chapter with the optimum of every start
                 and all(os.path.exists(os.path.join(root, d, "results", O.filename("optimum", st))) for st, _ in starts)])
@@ -1353,6 +1380,10 @@ def chapter_content(problem, results, previous, chapter, split=False):
     # detuning, at this optimum and at that of the previous chapter when it has the same scans
     tol = lambda q: 100 * (0.5 * (_scan(q, "scan_power", -POWER_STEP) + _scan(q, "scan_power", POWER_STEP)) / q["n_10ms"] - 1)
     readme.update(power_tol="%.1f" % tol(o), delta_flat=up(100 * (max(e["n_10ms"] for e in o["scan_delta"]) / o["n_10ms"] - 1), 0))
+    if os.path.exists(os.path.join(results, "fixed_power.json")):     # the same scan with the powers of the four tones held (chapter 7)
+        held = O.load(results, "fixed_power.json")["points"]
+        rise = lambda q: "%.0f" % (100 * (q["n_10ms"] / o["n_10ms"] - 1))
+        readme.update(delta_held_low=rise(held[0]), delta_held_high=rise(held[-1]), delta_held_span="%.0f" % held[-1]["offset_kHz"])
     # the limit (Gamma / 4 Delta)^2 of the narrow resonance, and how far the stationary state and <n> after 10 ms lie above it
     floor = (o["Gamma_MHz"] / (4 * s["Delta_MHz"])) ** 2
     readme.update(floor=sci(floor, 1), above_floor=factor(o["n_ss"] / floor), close="%.0f" % (100 * (o["n_10ms"] / o["n_ss"] - 1)))
@@ -2369,11 +2400,12 @@ def trajectories_content(problem, results, previous, chapter, split=False):
     readme = dict(
         n10=pm(o["n_10ms"], o["n_10ms_sem"]), count="%d" % tr["trajectories"], nstart="%.3f" % o["nbar_start"],
         n10_qs=nval(qs["n_10ms"]), n10_without=pm(bare["n_10ms"], bare["sem_10ms"]), n10_with=pm(full["n_10ms"], full["sem_10ms"]),
-        qs_excess=excess_pm(qs["n_10ms"], full["n_10ms"], full["sem_10ms"]), recoil=pm(prev["recoil_difference"], prev["recoil_difference_sem"], True),
+        qs_excess=excess_pm(qs["n_10ms"], full["n_10ms"], full["sem_10ms"]), recoil=pm(*recoil_contrasts(prev)[2:], True),
+        recoil_means=means_text(*recoil_contrasts(prev)[:2]), recoil_late_means=means_text(*recoil_contrasts(prev, True)[:2]),
         # chapter 9 against the value this chapter quotes: the larger run at the optimum, which is chapter 9's when the search kept it
         qs_excess_main=(excess_pm(qs["n_10ms"], o["n_10ms"], o["n_10ms_sem"]) if not moved
                         else excess_pm(qs["n_10ms"], full["n_10ms"], full["sem_10ms"])),
-        recoil_late=pm(prev["recoil_difference_late"], prev["recoil_difference_late_sem"], True),
+        recoil_late=pm(*recoil_contrasts(prev, True)[2:], True),
         previous_count="%d" % prev["trajectories"], search_count="%d" % TR.SEARCH_COUNT, iterations="%d" % len(its), moves="%d" % moved,
         evaluations="%d" % o["refinement"]["evaluations"], resolution="%.0f" % resolution, significance="%g" % TR.SIGNIFICANCE,
         Delta="%.1f" % s["Delta_MHz"], Delta_prev="%.1f" % sq["Delta_MHz"], ratio=ratio3(s["ratio"]), ratio_prev=ratio3(sq["ratio"]),
@@ -2383,7 +2415,8 @@ def trajectories_content(problem, results, previous, chapter, split=False):
         recoil_heating="%.2f" % tr["recoil_sum_uK"][k10],
         P0=ground(o["P0_10ms"]), lost=_fraction(o["lost_10ms"]), lost_wall=_fraction(lost["wall"]), lost_spill=_fraction(lost["spill"]),
         lost_recoil=_fraction(lost["recoil"]), n20=pm(o["n_20ms"], o["sem_20ms"]), n_late=pm(o["n_late"], o["sem_late"]),
-        late_change=pm(100 * o["late_minus_10ms"] / o["n_10ms"], 100 * o["late_minus_10ms_sem"] / o["n_10ms"], True),
+        late_change=pm(100 * late_common(o)[0] / o["n_10ms"], 100 * late_common(o)[1] / o["n_10ms"], True),
+        late_means=signed_percent(late_means(o) / o["n_10ms"]),
         lost_20ms=_fraction(o["lost_20ms"]), wall_20ms=_fraction(o["lost_by_20ms"]["wall"]),
         late_from="%g" % (1e-3 * o["late_us"][0]), late_to="%g" % (1e-3 * o["late_us"][1]),
         map_points="%d" % len(ratios), map_low="%.2f" % ratios.min(), map_high="%.2f" % ratios.max(),
@@ -2394,7 +2427,7 @@ def trajectories_content(problem, results, previous, chapter, split=False):
         count_2pct=sci((o["n_10ms_sem"] * np.sqrt(tr["trajectories"]) / o["n_10ms"] / 0.02) ** 2, 0))
     readme["search_outcome"] = search_outcome(o, sq, chapter)
     readme["kept"] = "" if moved else ", which is also the optimum of this chapter,"
-    readme["recoil_z"] = "%.1f" % abs(prev["recoil_difference"] / prev["recoil_difference_sem"])
+    readme["recoil_z"] = "%.1f" % abs(recoil_contrasts(prev)[2] / recoil_contrasts(prev)[3])
     # the lowest point of the map, for the trajectories and for the quasi-static description
     lowest = {key: min((p for p in mp["points"] if np.isfinite(p[key])), key=lambda p: p[key]) for key in ("n_10ms", "n_10ms_qs")}
     here = lambda p: bool(np.isclose(p["Delta_MHz"], s["Delta_MHz"]) and np.isclose(p["ratio"], s["ratio"]))
@@ -2406,7 +2439,7 @@ def trajectories_content(problem, results, previous, chapter, split=False):
         readme["discussion_optimum"] = ("The search moves the optimum away from that of chapter %d (Sect. %d.4), so that the quasi-static "
                                         "description misjudges both ⟨n⟩ and the settings that minimize it." % (chapter - 1, chapter))
     else:
-        higher = all(p["difference"] > 0 for p in last["points"])
+        higher = all(p["difference"] > 0 and p["n_10ms"] > last["n_10ms"] for p in last["points"])
         readme["discussion_optimum"] = (
             "The quasi-static description misjudges ⟨n⟩, which the trajectories put at %s to %s times its value over the map. Within "
             "the resolution of the search, the description does not misjudge the settings that minimize ⟨n⟩. %s. The trajectories of the "
@@ -2459,27 +2492,29 @@ def trajectories_content(problem, results, previous, chapter, split=False):
         cells.append("%.1f at %s ms" % (a["z_max"], "%.3g" % (1e-3 * a["z_max_us"])))
         rows.append("| r = %.1f µm, p = %.3f | %s |" % (a["r_um"], a["p"], " | ".join(cells)))
     vblocks = dict(fixed="\n".join(rows))
-    rows = ["| change | ⟨n⟩ after 10 ms | difference from the reference | in standard errors |", "|---|---|---|---|",
+    paired = all(validation_contrasts(v, key)[2] for key, _, _ in TR.VALIDATION)
+    rows = ["| change | ⟨n⟩ after 10 ms | difference of the two means (%s error) | difference over the trajectories trapped in both runs |"
+            % ("paired" if paired else "unpaired"), "|---|---|---|---|",
             "| none, the reference | %s | | |" % pm(v["reference"]["n_10ms"], v["reference"]["sem"])]
     worst = 0.0
     for key, what, _ in TR.VALIDATION:
         q = v[key]
-        z = abs(q["difference"]) / q["difference_sem"]
-        worst = max(worst, z)
-        rows.append("| %s | %s | %s | %.1f |" % (what, pm(q["n_10ms"], q["sem"]), pm(q["difference"], q["difference_sem"], True), z))
+        means, means_sem, _, common, common_sem = validation_contrasts(v, key)
+        worst = max(worst, abs(means) / means_sem, abs(common) / common_sem)
+        rows.append("| %s | %s | %s | %s |" % (what, pm(q["n_10ms"], q["sem"]), pm(means, means_sem, True), pm(common, common_sem, True)))
     vblocks["numerics"] = "\n".join(rows)
-    sems = [100 * v[key]["difference_sem"] / v["reference"]["n_10ms"] for key, _, _ in TR.VALIDATION]
+    errors = numerical_errors(v)
     bal, bal_sem = tr["balance_10ms_uK"], tr["balance_10ms_sem_uK"]
     vvalues = dict(count="%d" % fixed["count"], validation_count="%d" % v["trajectories"], worst="%.1f" % worst,
                    balance=quantity(bal, bal_sem, "µK"), balance_z="%.1f" % (abs(bal) / bal_sem),
                    recoil_sum="%.2f" % tr["recoil_sum_uK"][k10], trajectories="%d" % tr["trajectories"], step=readme["step"],
                    spacing=readme["spacing"], move="%.2f" % (np.sqrt(C.KB * par.STARTS["default"][0] * 1e-6 / C.MASS) * TR.STEP_US),
-                   significance="%g" % TR.SIGNIFICANCE, sem_low="%.1f" % min(sems), sem_high="%.1f" % max(sems),
+                   significance="%g" % TR.SIGNIFICANCE, sem_low=errors["err_low"], sem_high=errors["err_high"],
                    reference=pm(v["reference"]["n_10ms"], v["reference"]["sem"]), n10=readme["n10"],
                    z_max="%.1f" % max(a["z_max"] for a in fixed["atoms"]),
                    corr_low="%.2f" % min(v[key]["correlation"] for key, _, _ in TR.VALIDATION),
                    corr_high="%.2f" % max(v[key]["correlation"] for key, _, _ in TR.VALIDATION),
-                   num="%.0f" % numerical_bound(v, o["n_10ms"]),
+                   change_max=errors["change_max"],
                    ref_z="%.1f" % (abs(v["reference"]["n_10ms"] - o["n_10ms"]) / np.hypot(v["reference"]["sem"], o["n_10ms_sem"])))
     return blocks, readme, vblocks, vvalues
 
@@ -2534,10 +2569,14 @@ def search_outcome(o, start, chapter):
     moved = sum(it["moved"] for it in its)
     evaluations = o["refinement"]["evaluations"]
     if not moved:
-        z = [p["difference"] / p["difference_sem"] for p in its[-1]["points"]]
-        if min(z) > 0:
+        pts = its[-1]["points"]
+        common = [(p["common_difference"], p["common_difference_sem"]) if "common_difference" in p else (p["difference"], p["difference_sem"])
+                  for p in pts]
+        z = [d / e for d, e in common]
+        if min(z) > 0 and all(p["n_10ms"] > its[-1]["n_10ms"] for p in pts):
             return ("The search ended at its first iteration, after %d evaluations. Every neighbor of the optimum of chapter %d raises ⟨n⟩ "
-                    "after 10 ms by %.1f to %.1f standard errors of the difference (Fig. %d.4b). The trajectories therefore keep the settings "
+                    "after 10 ms. It does so in the difference of the two means and over the trajectories trapped in both runs. The second "
+                    "rise is %.1f to %.1f standard errors (Fig. %d.4b). Among these neighbors the trajectories therefore keep the settings "
                     "of chapter %d within the resolution of the search." % (evaluations, chapter - 1, min(z), max(z), chapter, chapter - 1))
         return ("The search ended at its first iteration, after %d evaluations. No neighbor of the optimum of chapter %d lowers ⟨n⟩ after "
                 "10 ms by more than the resolution, so that the trajectories keep the settings of chapter %d (Fig. %d.4b)."
@@ -2565,11 +2604,64 @@ def search_resolution(o):
     return 100 * SIGNIFICANCE_OF(o) * float(np.median([p["difference_sem"] for p in last["points"]])) / last["n_10ms"]
 
 
-def numerical_bound(v, n):
-    """the numerical uncertainty of <n> of the trajectories, in percent: the standard errors of the paired differences of the numerical tests
-    (validation.json) added in quadrature, over <n>; the tests find no change beyond them, so that the numerical error is not resolved below
-    this bound"""
-    return 100 * float(np.sqrt(sum(r["difference_sem"] ** 2 for r in v.values() if isinstance(r, dict) and "difference_sem" in r))) / n
+def signed_percent(x):
+    """a relative change as a signed percentage of two significant figures"""
+    return ("%+.2g percent" % (100 * x)).replace("-", "−")
+
+
+def validation_contrasts(v, key):
+    """one numerical test of validation.json as (means, means_sem, paired, common, common_sem): the difference of the two means, each over the
+    atoms still trapped in its own run, with its standard error, paired when the file stores it, and the mean difference over the trajectories
+    trapped in both runs with its paired standard error. A file that stores only the second holds it as difference, and the standard error of
+    the first is then that of two independent runs (unpaired_sem), larger than the paired one when the runs are correlated"""
+    q, ref = v[key], v["reference"]["n_10ms"]
+    if "common_difference" in q:
+        return q["difference"], q["difference_sem"], True, q["common_difference"], q["common_difference_sem"]
+    return q["n_10ms"] - ref, q["unpaired_sem"], False, q["difference"], q["difference_sem"]
+
+
+def means_text(value, sem):
+    """a difference of two means, with its standard error when it is known"""
+    return pm(value, sem, True) if sem is not None else sci_signed(value)
+
+
+def late_common(o):
+    """the mean over LATE_US less <n> after 10 ms over the trajectories trapped to the end of the window, with its standard error, from an
+    optimum.json of either format (validation_contrasts)"""
+    if "late_minus_10ms_common" in o:
+        return o["late_minus_10ms_common"], o["late_minus_10ms_common_sem"]
+    return o["late_minus_10ms"], o["late_minus_10ms_sem"]
+
+
+def late_means(o):
+    """the mean over LATE_US less <n> after 10 ms, each a mean over the atoms still trapped at its own time"""
+    return o["late_minus_10ms"] if "late_minus_10ms_common" in o else o["n_late"] - o["n_10ms"]
+
+
+def recoil_contrasts(prev, late=False):
+    """the change that the radial recoil makes (previous.json), after 10 ms or over LATE_US with late, as (means, means_sem, common,
+    common_sem): the difference of the two means, each over the atoms still trapped in its own run, with its paired standard error (None when
+    the file stores only the second), and the mean difference over the trajectories trapped in both runs with its own"""
+    key = "recoil_difference_late" if late else "recoil_difference"
+    if key + "_common" in prev:
+        return prev[key], prev[key + "_sem"], prev[key + "_common"], prev[key + "_common_sem"]
+    bare, full = prev["without_recoil"], prev["with_recoil"]
+    means = full["n_late"] - bare["n_late"] if late else full["n_10ms"] - bare["n_10ms"]
+    return means, None, prev[key], prev[key + "_sem"]
+
+
+def numerical_errors(v, prefix=""):
+    """the numerical tests of the trajectories (validation.json) as the values of a page: the smallest and the largest standard error of
+    their paired differences, in percent of the reference (err_low, err_high), and the largest change they find, in percent of the reference,
+    over the two differences that the tests record, that over the trajectories trapped in both runs and that of the two means (change_max).
+    The paired differences are both of them when the file stores the second with its paired standard error, else the first alone
+    (validation_contrasts). The tests find no change beyond their errors, and so bound no numerical error below a few of them"""
+    from . import trajectories as TR
+    ref = v["reference"]["n_10ms"]
+    tests = [validation_contrasts(v, key) for key, _, _ in TR.VALIDATION]
+    sems = [100 * t[4] / ref for t in tests] + [100 * t[1] / ref for t in tests if t[2]]
+    change = max(max(abs(t[0]), abs(t[3])) for t in tests)
+    return {prefix + "err_low": "%.1f" % min(sems), prefix + "err_high": "%.1f" % max(sems), prefix + "change_max": "%.1f" % (100 * change / ref)}
 
 
 def check_block(fixed, prev, qs, qs_orbits, chapter, number, image, split=False):
@@ -2600,26 +2692,34 @@ def check_block(fixed, prev, qs, qs_orbits, chapter, number, image, split=False)
             "%s for the cloud. The description of that chapter gives %s, %s percent more. After 1 ms %s (b). The difference "
             "lies far above the two percent to which the chapters converge their results, and this chapter keeps the explicit trajectories. "
             "The difference combines the three ways in which they differ from that description, named below. Chapter %d neglects the "
-            "radial recoil. The recoil changes ⟨n⟩ after 10 ms by %s and its mean over %g to %g ms by %s (b, c)."
+            "radial recoil. Over the trajectories trapped in both runs the recoil changes ⟨n⟩ after 10 ms by %s. It changes the mean over %g "
+            "to %g ms by %s (b, c). The differences of the two means over the atoms still trapped in each run are %s and %s."
             % (pm(a0["mean"][k], a0["sem"][k]), z(a0), a1["r_um"], pm(a1["mean"][k], a1["sem"][k]), z(a1),
                max(a0["z_max"], a1["z_max"]), chapter - 1, pm(bare["n_10ms"], bare["sem_10ms"]), nval(qs["n_10ms"]),
                excess_pm(qs["n_10ms"], bare["n_10ms"], bare["sem_10ms"]),
                "it gives %.0f percent %s" % (abs(over_1ms), "more" if over_1ms > 0 else "less") if abs(over_1ms) >= 0.5
                else "the two differ by less than 1 percent", chapter - 1,
-               pm(prev["recoil_difference"], prev["recoil_difference_sem"], True), 1e-3 * full["late_us"][0], 1e-3 * full["late_us"][1],
-               pm(prev["recoil_difference_late"], prev["recoil_difference_late_sem"], True)))
+               pm(*recoil_contrasts(prev)[2:], True), 1e-3 * full["late_us"][0], 1e-3 * full["late_us"][1],
+               pm(*recoil_contrasts(prev, True)[2:], True), means_text(*recoil_contrasts(prev)[:2]),
+               means_text(*recoil_contrasts(prev, True)[:2])))
     shared = prev.get("without_recoil_shared_force")
     if shared is not None:                     # the difference split: the quasi-static description, and the force with its losses
-        total, quasi = qs["n_10ms"] - bare["n_10ms"], qs["n_10ms"] - shared["n_10ms"]
+        frac = lambda v: sci(v, 1) if v > 0 else "none"
         text += (" In the radial force of chapter %d the populations of each atom's thermal start are held fixed. In this force the orbits "
-                 "stay those of that chapter, and the trajectories without the radial recoil give %s. The quasi-static description thus "
-                 "accounts for %.0f percent of the difference after 10 ms. The force of each atom's own state accounts for the rest, with "
-                 "the losses that its changing orbit brings. The table gives the fraction of the cloud lost by 10 ms on entering a site that "
-                 "binds fewer levels than it occupies.\n\n"
-                 "| radial force | fraction of the cloud lost |\n|---|---|\n| of each atom's own state | %s |\n| of chapter %d | %s |"
-                 % (chapter - 1, pm(shared["n_10ms"], shared["sem_10ms"]), 100 * quasi / total,
-                    sci(bare["lost_by_10ms"]["spill"], 1) if bare["lost_by_10ms"]["spill"] > 0 else "none", chapter - 1,
-                    sci(shared["lost_by_10ms"]["spill"], 1) if shared["lost_by_10ms"]["spill"] > 0 else "none"))
+                 "stay those of that chapter, and the trajectories without the radial recoil give %s. From the description of chapter %d "
+                 "to these trajectories ⟨n⟩ after 10 ms changes by %s. From this force to that of each atom's own state it changes by %s. "
+                 "These two steps follow one order of the changes. The trajectories also lose atoms that the description of chapter %d "
+                 "keeps, and they use another time grid and another interpolation in r. The two steps therefore do not divide the "
+                 "difference among single causes. The table gives the fractions of the cloud lost by 10 ms in the three runs without the "
+                 "radial recoil.\n\n"
+                 "| model | on entering a site that binds fewer levels | on the wall of the core | by a recoil above the bound levels |\n"
+                 "|---|---|---|---|\n| trajectories, radial force of each atom's own state | %s | %s | %s |\n"
+                 "| trajectories, radial force of chapter %d | %s | %s | %s |\n| quasi-static description of chapter %d | none | none | %s |"
+                 % (chapter - 1, pm(shared["n_10ms"], shared["sem_10ms"]), chapter - 1,
+                    signed_percent(shared["n_10ms"] / qs["n_10ms"] - 1), signed_percent(bare["n_10ms"] / shared["n_10ms"] - 1), chapter - 1,
+                    frac(bare["lost_by_10ms"]["spill"]), frac(bare["lost_by_10ms"]["wall"]), frac(bare["lost_by_10ms"]["recoil"]), chapter - 1,
+                    frac(shared["lost_by_10ms"]["spill"]), frac(shared["lost_by_10ms"]["wall"]), frac(shared["lost_by_10ms"]["recoil"]),
+                    chapter - 1, frac(qs["lost_10ms"])))
     if split:
         short = ("*__Fig. %d.%d. The quasi-static description tested.__ Trajectories of atoms at rest against the master equation of chapter 8 (a), and the cloud at the optimum of "
                  "chapter %d, quasi-static and as trajectories, against time (b) and orbit by orbit (c). After 10 ms the description of "

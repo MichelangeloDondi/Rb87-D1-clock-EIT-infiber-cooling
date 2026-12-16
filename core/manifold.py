@@ -16,6 +16,7 @@ start writes the files above, the others optimum_colder.json, and so on (core.op
 (default 8).
 """
 import os
+import sys
 import time
 from multiprocessing import Pool
 import numpy as np
@@ -193,6 +194,44 @@ def pattern_search(problem, x0, start, pool, max_iterations=60, scale=1.0, expan
         if np.all(steps[free] < np.array(problem.tolerances)[free]):
             return x, fx, dict(evaluations=evaluations, iterations=iterations, converged=True, path=path)
     return x, fx, dict(evaluations=evaluations, iterations=iterations, converged=False, path=path)
+
+
+def _saved_point(args):
+    """function(job), written whole to path as soon as it ends with the key of what it depends on, and read back in place of being computed
+    when path holds the same key, so that a stage stopped midway resumes with the points it had finished"""
+    import json
+    path, key, function, job = args
+    if os.path.exists(path):
+        with open(path) as fh:
+            saved = json.load(fh)
+        if saved.get("key") == key:
+            return saved["value"]
+    value = json.loads(json.dumps(function(job), default=float))
+    with open(path + ".tmp", "w") as fh:
+        json.dump(dict(key=key, value=value), fh)
+    os.replace(path + ".tmp", path)
+    return value
+
+
+def _saved_map(directory, name, function, jobs, workers):
+    """function over the jobs in a pool, each value saved in its own file under directory/name_points (_saved_point). The key of a point is
+    the source of config.py and of every module of core, the configuration of the model (configuration), the Krylov dimension and the
+    arguments of the job after the problem, so that a value computed otherwise is never read back"""
+    import glob
+    import hashlib
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    files = ["config.py"] + sorted(os.path.relpath(f, root) for f in glob.glob(os.path.join(root, "core", "*.py"))
+                                   if not os.path.basename(f).startswith("test_"))
+    base = (code_hash(files), repr(configuration(jobs[0][0])), LB.KRYLOV_DIM)
+    folder = os.path.join(directory, name + "_points")
+    os.makedirs(folder, exist_ok=True)
+
+    def plain(a):
+        return np.asarray(a).tolist() if isinstance(a, np.ndarray) else a
+    args = [(os.path.join(folder, "%04d.json" % k), hashlib.sha1(repr(base + tuple(plain(a) for a in j[1:])).encode()).hexdigest(), function, j)
+            for k, j in enumerate(jobs)]
+    with Pool(workers) as pool:
+        return pool.map(_saved_point, args, chunksize=1)
 
 
 def _scan_point(args):
@@ -590,7 +629,8 @@ def _map_point(args):
     s = problem.settings(x)
     try:
         return i, j, (after(problem, s)[0] if which == "10ms" else stationary(problem, s)[0])
-    except (LB.SolverError, ValueError):
+    except (LB.SolverError, ValueError) as e:                 # no value at this point, and the reason in the log
+        print("map point (%d, %d) %s: %s: %s" % (i, j, which, type(e).__name__, e), file=sys.stderr, flush=True)
         return i, j, float("nan")
 
 
@@ -606,8 +646,7 @@ def run_map(problem, directory, factors_Delta=(0.5, 2.0), factors_ratio=(0.4, 2.
             y = x.copy()
             y[0], y[1] = np.log10(d), np.log10(r)
             jobs += [(problem, y, i, j, "10ms"), (problem, y, i, j, "ss")]
-    with Pool(workers) as pool:
-        out = pool.map(_map_point, jobs, chunksize=1)
+    out = _saved_map(directory, "map", _map_point, jobs, workers)              # each point in its own file as soon as it ends
     grid = {}
     for (i, j, v), (_, _, _, _, which) in zip(out, jobs):
         grid.setdefault((i, j), {})["n_10ms" if which == "10ms" else "n_ss"] = v
@@ -671,6 +710,41 @@ def run_curves(problem, directory, start="default"):
     o["populations"] = [[float(v) for v in initial_populations(problem, s, start)]] * (len(O.DYNAMICS_TIMES_US) - len(later)) + pops
     nss, loss_rate = stationary(problem, s, start=start)
     o.update(n_t=n_t, P0_10ms=o["populations"][-1][0], internal_10ms=internal[-1], n_ss=nss, loss_rate_per_s=loss_rate)
+    O.save(directory, name, o)
+
+
+def run_refresh(problem, directory, start="default", workers=WORKERS):
+    """the stored optimum computed again with the present code, without a new search: <n> after 10 ms, the fraction lost, the stationary
+    <n>, the curves, the populations and the scans of the power and of the two-photon detuning, as run_optimum writes them. The record of
+    the search is kept, and beside it the stencil of its last steps: each free coordinate moved by its tolerance in both directions, with
+    <n> after 10 ms there (refinement["stencil"]). No point of the stencil below the optimum by more than the search's own criterion, 1e-4
+    in log <n>, means that the optimum stands at the resolution of the search"""
+    name = O.filename("optimum", start)
+    o = O.load(directory, name)
+    x = np.array(o["refinement"]["x"], float)
+    s = problem.settings(x)
+    n10, lost = after(problem, s, start=start)                  # first, so that a problem that computes its radii in parallel does so here
+    nss, loss_rate = stationary(problem, s, start=start)
+    n_t, _, _ = evolution(problem, s, O.CURVE_TIMES_US, start)
+    later = [t for t in O.DYNAMICS_TIMES_US if t > 0]
+    _, pops, internal = evolution(problem, s, later, start)
+    pops = [[float(v) for v in initial_populations(problem, s, start)]] * (len(O.DYNAMICS_TIMES_US) - len(later)) + pops
+    power, detuning = np.linspace(-8.0, 8.0, 21), np.linspace(-12.0, 12.0, 21)
+    free = [i for i in range(len(x)) if i not in getattr(problem, "frozen", ())]
+    tol = np.array(problem.tolerances, float)
+    moves = [(i, sgn, problem.clip(x + sgn * tol[i] * np.eye(len(x))[i])) for i in free for sgn in (1, -1)]
+    moves = [(i, sgn, y) for i, sgn, y in moves if np.any(y != x)]                # a coordinate at its bound moves one way only
+    jobs = ([(problem, problem.with_power(x, v), start) for v in power] + [(problem, problem.with_delta(x, v), start) for v in detuning]
+            + [(problem, y, start) for _, _, y in moves])
+    scans = _saved_map(directory, "refresh", _scan_point, jobs, workers)      # each point in its own file as soon as it ends
+    stencil = [dict(coordinate=int(i), sign=int(sgn), step=float(tol[i]), x=list(map(float, y)), n_10ms=float(q["n_10ms"]))
+               for (i, sgn, y), q in zip(moves, scans[42:])]
+    o["refinement"]["stencil"] = dict(n_10ms=float(n10), points=stencil,
+                                      lowest=float(min(q["n_10ms"] for q in stencil) / n10) if stencil else 1.0)
+    o.update(n_10ms=n10, lost_10ms=lost, n_ss=nss, loss_rate_per_s=loss_rate, P0_10ms=pops[-1][0], times_us=O.CURVE_TIMES_US.tolist(),
+             n_t=n_t, dynamics_times_us=O.DYNAMICS_TIMES_US, populations=pops, internal_10ms=internal[-1],
+             scan_power=[dict(value=float(v), **q) for v, q in zip(power, scans[:21])],
+             scan_delta=[dict(value=float(s.delta_eff_kHz + v), **q) for v, q in zip(detuning, scans[21:42])])
     O.save(directory, name, o)
 
 

@@ -2,12 +2,12 @@
 
     python plots.py
 
-The first five figures are those of every chapter on the D1 manifold (core.figures.manifold_figures), the scheme without its table, the
-sixth shows the radial motion at the optimum (core.figures.orbits_figure), and the tables and numbers they share come from
-core.pages.manifold_content. The content is written topic by topic, each part as the page details/X.md of its topic (PAGES), and
-core.pages.fold places every part in README.md, as one of its sections with its figures and text, the table of the transitions of the level
-scheme among them, and the appendix and the validation beside it. core.pages.form_content adds the navigation, the result and the contents
-of each page. The pages are rewritten from page_content(), which checks.py compares with the pages.
+The first five figures are those of every chapter on the D1 manifold (core.figures.manifold_figures), the scheme without its table and
+the maps with their surfaces, the sixth shows the radial motion at the optimum (core.figures.orbits_figure), and the tables and numbers
+they share come from core.pages.manifold_content. The content is written topic by topic, each part as the page details/X.md of its topic
+(PAGES), and core.pages.fold places every part in README.md, as one of its sections with its figures and text, the table of the
+transitions of the level scheme among them, and the appendix and the validation beside it. core.pages.form_content adds the navigation,
+the result and the contents of each page. The pages are rewritten from page_content(), which checks.py compares with the pages.
 
 Where a figure shows the content of a table better, the figure takes its place (FIGURES): the seventh figure shows the light shifts and the
 scattering of the clock states by each tone (core.pages.table_figure_blocks and core.figures.table_figures), and the figure of the
@@ -90,7 +90,7 @@ def page_content():
 
 if __name__ == "__main__":
     figures.manifold_figures(PROBLEM, RESULTS, IMAGES, previous=("optimum of chapter 8", os.path.join(PREVIOUS, "optimum.json")),
-                             table_apart=True)
+                             table_apart=True, surfaces=True)
     if os.path.exists(os.path.join(RESULTS, "orbits.json")):
         figures.orbits_figure(O.load(RESULTS, "orbits.json"), IMAGES, [os.path.join(RESULTS, "orbits.json")], "fig6_orbits", mark=MARK)
     figures.table_figures(PROBLEM, RESULTS, IMAGES, FIGURES)

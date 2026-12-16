@@ -15,6 +15,9 @@ from . import constants as k
 U01 = 2.404825557695773            # first zero of J0
 MODE_RADIUS_UM = config.MODE_RADIUS_UM
 TRAP_POWER_W = config.TRAP_POWER_W
+if abs(config.TRAP_WAVELENGTH_NM - 1064.0) > 1e-6:
+    raise ValueError("the polarizabilities of core.constants and core.structure hold for a lattice at 1064 nm, not at %g nm"
+                     % config.TRAP_WAVELENGTH_NM)
 
 
 def core_radius_um(radius_um=MODE_RADIUS_UM):
@@ -65,10 +68,19 @@ def loading(T_uK=config.MOLASSES_TEMPERATURE_UK, height_mm=config.LOADING_HEIGHT
     At the power P the depth scales as P / w^2, the axial frequency as U^(1/2) ~ 1 / w and the radial frequency as U^(1/2) / w ~ 1 / w^2.
     An adiabatic compression of a harmonic trap keeps T / omega constant, so that the axial temperature grows by w(z) / w_0 and the radial
     one by (w(z) / w_0)^2. Returns the Rayleigh length (mm), w(z) (um), the compression w(z) / w_0, the depth at the molasses (uK) and the
-    axial and radial temperatures in the fiber (uK)"""
+    axial and radial temperatures in the fiber (uK).
+
+    This scaling takes the trap in the fiber as the Gaussian beam at its waist. Inside, the lattice is the guided mode J0(u01 r / a)^2 of the
+    same 1/e^2 radius, whose peak intensity at equal power is that of the Gaussian beam divided by G = 2 a^2 J1(u01)^2 / w_0^2, and whose
+    radial curvature U u01^2 / a^2 differs from the Gaussian 4 U / w_0^2. With this mode inside, the axial temperature grows by c / G^(1/2)
+    and the radial one by c^2 u01 w_0 / (2 a G^(1/2)) (T_axial_mode_uK, T_radial_mode_uK): the effect of the shape of the mode alone, for
+    matched standing waves of equal power"""
     zR_mm = np.pi * (radius_um * 1e-6) ** 2 / (config.TRAP_WAVELENGTH_NM * 1e-9) * 1e3
     c = np.sqrt(1 + (height_mm / zR_mm) ** 2)
-    return dict(zR_mm=zR_mm, w_um=radius_um * c, compression=c, depth_uK=depth_uK(radius_um=radius_um) / c ** 2, T_axial_uK=T_uK * c, T_radial_uK=T_uK * c ** 2)
+    a = core_radius_um(radius_um)
+    G = 2 * a ** 2 * j1(U01) ** 2 / radius_um ** 2
+    return dict(zR_mm=zR_mm, w_um=radius_um * c, compression=c, depth_uK=depth_uK(radius_um=radius_um) / c ** 2, T_axial_uK=T_uK * c,
+                T_radial_uK=T_uK * c ** 2, T_axial_mode_uK=T_uK * c / np.sqrt(G), T_radial_mode_uK=T_uK * c ** 2 * U01 * radius_um / (2 * a * np.sqrt(G)))
 
 
 def radial_frequency_kHz(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):

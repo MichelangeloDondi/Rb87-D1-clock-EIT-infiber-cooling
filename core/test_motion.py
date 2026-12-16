@@ -73,4 +73,21 @@ for scale in np.linspace(0.1, 1.0, 40):
     previous = psi
 report("the bound states keep their sign from one depth to the next, over 40 depths from 0.1 to 1 times the trap power", flips == 0,
        "%d sign changes; smallest overlap of a level with itself at the next depth %.3f" % (flips, worst))
+
+# the kept levels lie below the depth U measured from the bottom of the potential: E_0 + (E_n - E_0) < U, with E_0 the zero-point energy,
+# which the level spacing alone, E_n - E_0 < U, would miss by E_0; and every kept level is converged in the basis, at depths down to the
+# shallow sites at the wall of the core
+bad = []
+for scale in (0.006, 0.02, 0.1, 0.5, 1.0):
+    site = motion.Lattice(scale * float(config.TRAP_POWER_W))
+    absolute = site.E0 + site.E[:site.bound]
+    larger = motion._site(scale * float(config.TRAP_POWER_W), 1.5)[0][:site.bound]
+    if np.any(absolute >= site.U_MHz) or np.any(np.abs(site.E[:site.bound] - larger) >= 1e-6):
+        bad.append(scale)
+    first = site.bound < len(site.E) and (site.E0 + site.E[site.bound] >= site.U_MHz or abs(site.E[site.bound] - motion._site(
+        scale * float(config.TRAP_POWER_W), 1.5)[0][site.bound]) >= 1e-6)
+    if site.bound < len(site.E) and not first:
+        bad.append(scale)
+report("the kept levels of a site lie below the depth from the bottom of the potential and are converged, from 0.006 to 1 times the trap "
+       "power, and the first level left out is not both", not bad, "failing at %s times the power" % bad if bad else "")
 finish()

@@ -84,4 +84,9 @@ inside = quad(lambda r: 2 * np.pi * r * np.exp(-r ** 2 / (2 * s ** 2)) / (2 * np
 report("the circle of the stated diameter holds the stated fraction of the molasses in its image", abs(inside - config.MOLASSES_FRACTION) < 1e-9,
        "sigma = %.4f mm, %.6f of the atoms within %g mm" % (s, inside, config.MOLASSES_DIAMETER_MM))
 
+from core import cloud  # noqa: E402
+a, wall = T.core_radius_um(), cloud.wall_radius_um()
+report("the zero of the guided mode lies beyond the wall of the core, where the mode is still %.2g of its intensity on the axis"
+       % float(T.profile(wall)), a > wall and float(T.profile(wall)) > 0, "zero at %.3f um, wall at %.2f um" % (a, wall))
+
 finish()

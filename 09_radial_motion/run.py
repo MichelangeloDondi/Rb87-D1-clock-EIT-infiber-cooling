@@ -10,6 +10,8 @@
     python run.py previous      results/previous.json       <n>(t) at the optimum of the previous chapter, in the model of this chapter
     python run.py orbits        results/orbits.json         <n> of each orbit, moving and at rest, and the local quantities, at the optima
     python run.py orbits:all    results/orbits.json         the orbits of every start whose optimum exists
+    python run.py refresh       results/optimum.json        the stored optimum computed again with the present code, without a search:
+                                                            its curves and scans, and <n> at the stencil of the last steps of the search
     python run.py evaluate      results/evaluation.json     <n> of the cloud at the settings of the optimum of chapter 8, without a search,
                                                             with the same settings and atoms as the evaluation of chapter 10
     python run.py cut           results/cut.json            <n> after 10 ms at the default optimum with the cut of the population moved to
@@ -22,7 +24,7 @@ chapter 8 at nineteen radii between the axis and the wall of the core. One evalu
 default start begins at the optimum of chapter 8 with steps four times smaller. Every setting is free, the acousto-optic shift included,
 and the back-reflection may sit at its bound R = 0.5; the search stops at tolerances four times those of chapters 3 to 7, which locate the
 optimum well within the changes this chapter makes. Without arguments, run.py computes the default start; the colder and hotter starts run as
-`python run.py optimum:colder optimum:hotter`. RUN_WORKERS sets the number of processes (default 8; each holds less than 0.5 GB).
+`python run.py optimum:colder optimum:hotter`. RUN_WORKERS sets the number of processes (default 8; each holds about 1 GB).
 """
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
@@ -48,6 +50,7 @@ PROBLEM.steps[2] = 20.0                           # epsilon moves by hundreds of
 RESULTS = os.path.join(HERE, "results")
 PREVIOUS = os.path.join(os.path.dirname(HERE), "08_cloud", "results")
 STARTS = list(par.STARTS)
+PROBLEM.radial_workers = O.WORKERS               # the nineteen radii of a single evaluation in parallel (core.orbits.OrbitProblem.tables)
 
 
 def stored_start(start):
@@ -65,7 +68,7 @@ def first_point(start):
 STAGES = dict(optimum=lambda st: MF.run_optimum(PROBLEM, RESULTS, first_point(st), st, expand=8.0, small_steps=True),
               refine=lambda st: MF.run_optimum(PROBLEM, RESULTS, stored_start(st), st, expand=8.0, small_steps=True),
               resume=lambda st: MF.run_optimum(PROBLEM, RESULTS, None, st, resume=True, expand=8.0),
-              curves=lambda st: MF.run_curves(PROBLEM, RESULTS, st),
+              curves=lambda st: MF.run_curves(PROBLEM, RESULTS, st), refresh=lambda st: MF.run_refresh(PROBLEM, RESULTS, st),
               map=lambda st: MF.run_map(PROBLEM, RESULTS), validation=lambda st: MF.run_validation(PROBLEM, RESULTS, st, extra=()),
               transfer=lambda st: MF.run_transfer(PROBLEM, RESULTS), previous=lambda st: MF.run_previous(PROBLEM, RESULTS, first_point("default")),
               orbits=lambda st: orbits.run_orbits(PROBLEM, RESULTS, starts=None if st == "all" else [st]),

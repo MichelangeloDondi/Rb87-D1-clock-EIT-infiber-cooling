@@ -226,7 +226,7 @@ class Generator:
         else:
             less = states(len(V) - KRYLOV_CHECK)
             self.krylov_error = max(np.abs(self.populations(a) - self.populations(b)).max() / np.abs(self.trace(a)) for a, b in zip(full, less))
-        if self.krylov_error > tol:
+        if not self.krylov_error <= tol:                   # a NaN difference fails too
             raise SolverError("the Krylov space is too small: difference %.1e at gamma %.3g" % (self.krylov_error, gamma))
         self.ritz = 1 - 1 / np.linalg.eigvals(Hm)                 # gamma times the eigenvalues of L closest to zero
         self.ritz = self.ritz / gamma
@@ -297,6 +297,12 @@ class Lindblad(Generator):
     def apply(self, rho):
         """L rho"""
         return -1j * (self.Heff @ rho - rho @ self.Heff.conj().T) + self.jumps(rho)
+
+    def outflow(self, rho):
+        """the rate -d Tr(rho)/dt = Tr(K rho) - Tr(sum_k L_k rho L_k^dagger) at which population leaves the kept levels. It is linear in rho
+        and, for a density matrix, not negative: K minus the kept jumps is the decay into the motional levels that are not kept"""
+        K = 1j * (self.Heff - self.Heff.conj().T)
+        return np.sum(K * rho.T) - np.trace(self.jumps(rho))
 
     # the resolvent ---------------------------------------------------------------------------------------------------------------------
     def _no_jump_resolvent(self, B, gamma):
@@ -428,6 +434,11 @@ class BlockLindblad(Generator):
     def apply(self, x):
         rho = [self.block(x, b) for b in range(len(self.n))]
         return self.from_blocks([-1j * (h @ r - r @ h.conj().T) for h, r in zip(self.Heff, rho)]) + self.jumps(x)
+
+    def outflow(self, x):
+        """the rate -d Tr(rho)/dt at which population leaves the kept levels, as for Lindblad"""
+        decay = sum(np.sum(1j * (h - h.conj().T) * self.block(x, b).T) for b, h in enumerate(self.Heff))
+        return decay - self.trace(self.jumps(x))
 
     def _no_jump_resolvent(self, x, gamma):
         out = []

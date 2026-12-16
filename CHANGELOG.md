@@ -1,5 +1,97 @@
 # Changelog
 
+## 0.5.2
+
+The results of chapters 9 and 10 change, and with them the thermometry page. Each number that changes is given with its old and its new value.
+
+| Change | Where |
+|---|---|
+| Chapter 9 marches the relaxation curve of each atom at rest in spans, each with a Krylov space of its own. The fraction lost is the integral of the flux out of the kept levels. At the optimum ⟨n⟩ after 10 ms changes from 2.92 × 10⁻² to 2.93 × 10⁻². The fraction lost in 10 ms changes from −2.0 × 10⁻⁵ to 2.9 × 10⁻⁴ | [Chapter 9](09_radial_motion/README.md#cooling-dynamics), [Appendix A](09_radial_motion/APPENDIX.md#a-the-quasi-static-equation), [Limitations](docs/LIMITATIONS.md#cloud-selection-in-chapters-810) |
+| In each span of chapter 9 six fewer Krylov vectors change the populations by at most 1.0 × 10⁻⁵ of the trace. The single Krylov space of a curve changed it by up to 4.3 × 10⁻³ | [Validation of chapter 9](09_radial_motion/VALIDATION.md) |
+| The rise of ⟨n⟩ after 10 ms in chapter 9 for a common change of both powers by 1.6 percent changes from 0.3 to 0.4 percent. Its largest rise over ±12 kHz in δ_eff changes from 9 to 8 percent | [Chapter 9](09_radial_motion/README.md#parameter-tolerances-and-comparison-with-chapter-8) |
+| The map of chapter 9 is computed with the same curves. ⟨n⟩ after 10 ms changes by up to 9 percent at the two smallest probe ratios and by at most 1.4 percent at the others. The stationary ⟨n⟩ changes by at most 0.1 percent. Fig. 9.2 adds both maps as surfaces | [Chapter 9](09_radial_motion/README.md#map) |
+| Chapter 10 runs again on the repaired code. Its search keeps the settings of chapter 9, as before. At these settings ⟨n⟩ after 10 ms changes from (1.817 ± 0.033) × 10⁻² to (1.751 ± 0.036) × 10⁻². The change is 1.4 times the two standard errors added in quadrature. The atoms at rest, the map and the numerical tests run again on the same code. The first table below gives each number of chapter 10 that changes | [Chapter 10](10_trajectories/README.md), [Validation of chapter 10](10_trajectories/VALIDATION.md) |
+| Recomputing chapter 9 takes about two days on eight processes instead of about seven hours, since an evaluation with the relaxation in spans costs about nine times as much CPU as before. Chapter 10 takes about ten hours instead of about eight, and every chapter about 105 hours instead of 62. Each process of chapter 9 holds about 1 GB instead of below 0.5 GB, and each of chapter 10 up to 1.1 GB instead of 0.8 GB | [Reproduction](docs/REPRODUCTION.md#recomputing-a-chapter) |
+| In chapter 10 a mean over the cloud is a ratio of two stratified means. Its standard error now includes the fluctuation of the number of atoms still trapped. On the cloud of the validation this changes the error by 5 × 10⁻⁴ of itself | [Appendix of chapter 10](10_trajectories/APPENDIX.md) |
+| A comparison of two runs of chapter 10 gives the difference of their two means and the mean difference over the trajectories trapped in both. The page no longer divides the difference from chapter 9 among causes | [Chapter 10](10_trajectories/README.md#validation-of-the-quasi-static-approximation), [Validation of chapter 10](10_trajectories/VALIDATION.md) |
+| The table of the losses in the comparison with chapter 9 adds the atoms lost on the wall and by a recoil above the bound levels. It adds the quasi-static description of chapter 9, which loses atoms only by such a recoil | [Chapter 10](10_trajectories/README.md#validation-of-the-quasi-static-approximation) |
+| An atom that crosses the wall in the second half of a step is lost at its end. Each campaign draws the random numbers of its trajectories and the starting levels of its cloud from streams of its own | [Appendix of chapter 10](10_trajectories/APPENDIX.md) |
+| The README gives the standard error of the prediction and the largest change that the numerical tests find, 2 and 1.7 percent. The errors of the tests are 1.2 to 2.1 percent. The README gave 2 percent (statistical) and about 3 percent (numerical) before. The known limitations give the atoms that reach the wall of the core by 10 ms, 0.66 percent of the cloud and 0.010 percent without the transverse recoil | [README](README.md#predicted-axial-occupation-and-survival), [Limitations](docs/LIMITATIONS.md#cloud-selection-in-chapters-810) |
+| The thermometry page is computed again from the cloud of chapter 10, and with it the atoms per point that the applications page quotes. The second table below gives each of its numbers that changes | [Sideband thermometry](docs/THERMOMETRY.md), [Applications](docs/APPLICATIONS.md) |
+| Fig. 7.3c adds the scan of the two-photon detuning at fixed laboratory powers. Along it ⟨n⟩ after 10 ms rises by 19 percent at −12 kHz and by 14 percent at +12 kHz | [Chapter 7](07_f1_interference/README.md#parameter-tolerances-and-comparison-with-chapter-6), [Limitations](docs/LIMITATIONS.md#effects-omitted-from-the-cooling-models) |
+| With both beams polarized across a transverse field, the clock pair and its mirror stay two-photon resonant and are driven together through \|F′,0⟩. The design page said before that every Λ system then moves with the field, against the last row of its own table | [Design choices](DESIGN.md#transverse-magnetic-field) |
+| Every search from chapter 4 on ends at the bound R = 0.5 of the back-reflection, which the design page now states. The optima place the radio frequency of the AOM between 450 and 492 MHz | [Design choices](DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift) |
+| The design page gives the power in the orders of the modulator that the model omits. They carry 24 percent of each beam at the optimum of chapter 8 and 7 percent at that of chapters 9 and 10 | [Design choices](DESIGN.md#sidebands-of-the-electro-optic-modulator) |
+| The known limitations add the emission pattern in a field across the fiber and the axial state of a moving atom. Chapter 7 states that its tolerances to field noise are model estimates. Across the fiber its model keeps the emission pattern of an axial field and computes 20 axial levels, scaled to 46 | [Limitations](docs/LIMITATIONS.md#effects-omitted-from-the-cooling-models), [Chapter 7](07_f1_interference/README.md#magnetic-field-robustness) |
+| The apparatus page also gives the loading estimate with the guided J₀² mode inside the fiber, 26 µK axially and 153 µK radially. The count of the free parameters of the fit of the guided mode changes from six to seven, since its center has two coordinates | [Apparatus](docs/APPARATUS.md#optical-lattice-and-atom-loading) |
+| The introduction to the variants of the apparatus quotes chapter 8 at fixed settings. An atom at rest 10.9 µm off the axis reaches ⟨n⟩ = 0.026 after 10 ms, and 0.17 with the light of the axis there | [Chapters](README.md#chapters), [Planned chapter on the flat profile of one beam](planned/18_flat_one_beam.md) |
+| The model refuses a cloud in a field across the fiber and a lattice wavelength other than 1064 nm. The axial levels kept at a site lie below its depth above the bottom of the potential. No stored level changes | [core/cloud.py](core/cloud.py), [core/trap.py](core/trap.py), [core/motion.py](core/motion.py) |
+
+The first table gives the numbers of chapter 10 that change, in the order of its pages.
+
+| Number | 0.5.1 | 0.5.2 |
+|---|---|---|
+| ⟨n⟩ after 10 ms at the optimum | (1.817 ± 0.033) × 10⁻² | (1.751 ± 0.036) × 10⁻² |
+| atoms in the axial ground level after 10 ms | 98 percent | 99 percent |
+| ⟨n⟩ after 20 ms | (1.605 ± 0.029) × 10⁻² | (1.584 ± 0.028) × 10⁻² |
+| mean of ⟨n⟩ over 15 to 20 ms | (1.613 ± 0.013) × 10⁻² | (1.638 ± 0.013) × 10⁻² |
+| that mean less ⟨n⟩ after 10 ms, over the trajectories trapped to 20 ms | −9.2 ± 1.8 percent | −3.9 ± 1.9 percent |
+| the same, between the means over the atoms trapped at each time | not given | −6.4 percent |
+| ⟨n⟩ after 10 ms of chapter 9 above that of the trajectories at the optimum | 61 ± 3 percent | 68 ± 3 percent |
+| trajectories for a standard error of two percent of ⟨n⟩ | about 8 × 10⁴ | about 1 × 10⁵ |
+| resolution of the search | about 14 percent | about 16 percent |
+| rise of ⟨n⟩ after 10 ms at the neighbors of the optimum | 0.1 to 3.0 standard errors of the difference of the two means | 1.9 to 4.1 standard errors over the trajectories trapped in both runs |
+| ⟨n⟩ after 10 ms of 10000 trajectories of an atom at rest on the axis, and its distance from the master equation | (3.97 ± 0.12) × 10⁻², 0.5 standard errors | (3.78 ± 0.11) × 10⁻², 1.2 standard errors |
+| the same at r = 11.9 µm | (6.90 ± 0.22) × 10⁻², 0.1 standard errors | (6.93 ± 0.31) × 10⁻², 0.2 standard errors |
+| largest distance of either atom from the master equation along the whole curve | 2.3 standard errors | 1.9 standard errors |
+| fraction lost in 10 ms by an atom at rest on the axis, master equation | 6.8 × 10⁻⁷ | 8.3 × 10⁻⁷ |
+| ⟨n⟩ after 10 ms of 40008 trajectories with the radial recoil, at the optimum of chapter 9 | (1.755 ± 0.055) × 10⁻² | (1.710 ± 0.049) × 10⁻² |
+| ⟨n⟩ after 10 ms of chapter 9 above these trajectories | 67 ± 5 percent | 72 ± 5 percent |
+| the same trajectories without the radial recoil | (1.687 ± 0.047) × 10⁻² | (1.736 ± 0.054) × 10⁻² |
+| ⟨n⟩ of chapter 9 above these, after 10 ms and after 1 ms | 73 ± 5 percent, less than 1 percent | 69 ± 5 percent, 9 percent |
+| change of ⟨n⟩ by the radial recoil over the trajectories trapped in both runs, after 10 ms and over 15 to 20 ms | (+8.2 ± 6.7) × 10⁻⁴, (+1.0 ± 2.7) × 10⁻⁴ | (−1.1 ± 7.0) × 10⁻⁴, (−4.7 ± 2.6) × 10⁻⁴ |
+| distance of the change after 10 ms from zero | 1.2 standard errors | 0.2 standard errors |
+| the same changes between the means over the atoms still trapped in each run | not given | (−2.6 ± 6.9) × 10⁻⁴, (−5.5 ± 2.6) × 10⁻⁴ |
+| ⟨n⟩ after 10 ms without the radial recoil in the radial force of chapter 9 | (1.876 ± 0.054) × 10⁻² | (1.827 ± 0.051) × 10⁻² |
+| fraction lost by 10 ms on entering a site that binds fewer levels, without the radial recoil, in the force of each atom's state and in that of chapter 9 | 1.1 × 10⁻², 2.7 × 10⁻³ | 1.0 × 10⁻², 2.5 × 10⁻³ |
+| change of the mean radial energy of the atoms still trapped in 10 ms | (−2.842 ± 0.095) µK, −1.4 percent of 200 µK | (−2.628 ± 0.096) µK, −1.3 percent of 200 µK |
+| fall of that energy within the first 0.1 ms, and work of the axial term of the force in 10 ms | 2.35 µK, −5.33 µK | 2.37 µK, −5.38 µK |
+| fraction of the cloud lost by 10 ms on the wall of the core, and by a recoil above the bound levels of its site | 6.4 × 10⁻³, 2.3 × 10⁻⁴ | 6.6 × 10⁻³, 2.0 × 10⁻⁴ |
+| ⟨n⟩ after 10 ms of the reference of the numerical tests | (1.724 ± 0.029) × 10⁻² | (1.761 ± 0.030) × 10⁻² |
+| distance of the reference from the optimum | 2.1 standard errors | 0.2 standard errors |
+| largest change of ⟨n⟩ after 10 ms in the numerical tests | 0.2 standard errors | 1.7 percent, 1.4 standard errors |
+| paired standard errors of the numerical tests | 1.4 to 2.0 percent of ⟨n⟩ | 1.2 to 2.1 percent of ⟨n⟩ |
+| correlation between the means of the two runs of each numerical test | 0.23 to 0.64 | 0.24 to 0.74 |
+| mean radial energy gained in 10 ms less the recoil energies and the work of the axial term | (−0.200 ± 0.091) µK, 2.2 standard errors from zero | (0.057 ± 0.092) µK, 0.6 standard errors from zero |
+| ⟨n⟩ of the cloud over that of one atom on the axis, in the README and the applications | 3.5 | 3.4 |
+| probability that 100 independent atoms all start in the axial ground level, from the P₀ of chapter 10 | 0.21 | 0.22 |
+
+The second table gives the numbers of the thermometry page that change, in the order of the page.
+
+| Number | 0.5.1 | 0.5.2 |
+|---|---|---|
+| area of the red sideband over that of the blue one after 10 ms | 1.6 percent | 1.5 percent |
+| R = ⟨n⟩/(⟨n⟩ + 1) after 3 ms and after 10 ms | 6.5 × 10⁻², 1.8 × 10⁻² | 6.4 × 10⁻², 1.7 × 10⁻² |
+| ⟨n⟩_R read after 10 ms by the pulse of the design | 1.65 × 10⁻² | 1.57 × 10⁻² |
+| mean of the rebuilt cloud and ⟨n⟩ of chapter 10 after 10 ms | 1.76 × 10⁻², 1.82 × 10⁻² | 1.69 × 10⁻², 1.75 × 10⁻² |
+| ⟨n⟩_R below these two means | 6 and 9 percent | 7 and 10 percent |
+| ⟨n⟩_R below the mean for the radial profile of the rebuilt cloud, thermal and with a hot part | 6 percent, 14 to 17 percent | 7 percent, 15 to 18 percent |
+| transfer at the highest red point after 10 ms | 3.2 × 10⁻³ | 3.0 × 10⁻³ |
+| background of the clock transition at 500 GHz over the red peak | 146 times | 156 times |
+| power of each of its two beams at 500 GHz | 1209 and 551 mW | 1210 and 552 mW |
+| background of crossed linear beams over the red peak at 30, 100, 300, 500, 1000 and 3000 GHz | 29, 10, 3.6, 2.2, 1.2 and 0.60 percent | 31, 11, 3.8, 2.4, 1.3 and 0.64 percent |
+| power of one of these beams at 30, 300 and 3000 GHz | 6.03, 73.0 and 431 µW | 6.04, 73.1 and 432 µW |
+| ⟨n⟩ of the prediction after 10 ms in the table of the reach | 0.018 | 0.017 |
+| atoms per point for the prediction after 10 ms without atoms left in F = 2 and with residuals of 10⁻⁴ and 10⁻³ | 4.1 × 10³, 5.7 × 10³, 2.0 × 10⁴ | 4.4 × 10³, 6.2 × 10³, 2.2 × 10⁴ |
+| ⟨n⟩_R read for a cloud at ⟨n⟩ = 0.05 | 0.047 | 0.046 |
+| factor by which a residual of 10⁻³ multiplies the atoms per point after 10 ms | 3.5 | 3.6 |
+| atoms that the two background points count for the cloud at ⟨n⟩ = 0.05 | 0.52 | 0.53 |
+| atoms per point after 10 ms with a count noise of none, 1 and 2 atoms per shot | 5.7 × 10³, 2.2 × 10⁴, 7.0 × 10⁴ | 6.2 × 10³, 2.4 × 10⁴, 7.7 × 10⁴ |
+| the same for a cloud at ⟨n⟩ = 0.05 with a count noise of 2 atoms per shot | 9.9 × 10³ | 1.0 × 10⁴ |
+| factor by which a count noise of 1 atom per shot multiplies the atoms per point after 10 ms | 3.8 | 3.9 |
+| atoms per point that a residual of 10⁻⁴ adds after 10 ms | 39 percent | 40 percent |
+| change of ⟨n⟩_R between the pulse areas 4 and 12 | 1.3 percent | 1.6 percent |
+
 ## 0.5.1
 
 No result of chapters 0 to 10 changes.

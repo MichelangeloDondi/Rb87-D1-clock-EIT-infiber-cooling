@@ -24,6 +24,8 @@
                                                             equal mixtures over F = 1, F = 2 and all eight ground sublevels
     python run.py far           results/far.json            <n> at the optimum with the laboratory tones held, with and without the
                                                             couplings of the tones to the other ground hyperfine level
+    python run.py fixed_power   results/fixed_power.json    <n> against the effective two-photon detuning with the powers of the four
+                                                            tones held
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 6 with the excited sublevels |1',0> and |1',+1> added to the two coherent blocks (core.d1.CLOCK_F1_BLOCK and
@@ -90,6 +92,32 @@ def run_sidebands():
         n_10ms_all=float(r["n_10ms_all"]), change=float(r["n_10ms_all"] / r["n_10ms"] - 1), raman_ratio=float(r["raman_ratio"])))
 
 
+def run_fixed_power(workers=None):
+    """<n> after 10 ms and stationary against the effective two-photon detuning with the powers of the four tones held. delta_eff changes by
+    d and epsilon by -d, which leaves the Rabi frequency of every tone unchanged (checked to 1e-12) and moves the frequencies of the
+    tones; the scan of the optimum (core.manifold.run_optimum) holds epsilon instead, so that its powers change with delta_eff. Written to
+    fixed_power.json with the settings of each point"""
+    from concurrent.futures import ProcessPoolExecutor
+    x = np.array(O.load(RESULTS, "optimum.json")["refinement"]["x"])
+    s = PROBLEM.settings(x)
+    nominal = PROBLEM.describe(s)
+    rabi = [k for k in nominal if k.startswith("rabi0_")]
+    points = []
+    for d in np.linspace(-12.0, 12.0, 21):
+        y = PROBLEM.with_delta(x, d)
+        y[2] -= d
+        here = PROBLEM.describe(PROBLEM.settings(y))
+        if max(abs(here[k] / nominal[k] - 1) for k in rabi) > 1e-12:
+            raise ValueError("a Rabi frequency changes at %+.1f kHz" % d)
+        points.append((float(d), y, here))
+    with ProcessPoolExecutor(workers or os.cpu_count()) as pool:
+        scans = list(pool.map(MF._scan_point, [(PROBLEM, y, "default") for _, y, _ in points], chunksize=1))
+    O.save(RESULTS, "fixed_power.json", dict(
+        x=x.tolist(), n_10ms=float(O.load(RESULTS, "optimum.json")["n_10ms"]),
+        points=[dict(offset_kHz=d, value=float(s.delta_eff_kHz + d), x=y.tolist(), settings=here, **q)
+                for (d, y, here), q in zip(points, scans)]))
+
+
 def high_field():
     """the optimum at high field of chapter 6, the best of its searches recorded beside its optimum with a field above 10 G, where the search
     that begins at chapter 6's optimum at high field starts"""
@@ -121,9 +149,10 @@ STAGES["sweep"] = lambda st: MF.run_field_sweep(PROBLEM, RESULTS)
 STAGES["refine"] = lambda st: MF.run_refine_field(PROBLEM, RESULTS)
 STAGES["highcurves"] = lambda st: MF.run_highfield_curves(PROBLEM, RESULTS)
 STAGES["far"] = lambda st: MF.run_far(PROBLEM, RESULTS)
-ONCE = {"far", "refine", "highcurves", "start_states", "tolerance", "sweep", "restart", "continue", "highfield", "map", "transfer", "previous", "field", "fixed", "sidebands"}
+STAGES["fixed_power"] = lambda st: run_fixed_power()
+ONCE = {"far", "refine", "highcurves", "start_states", "tolerance", "sweep", "restart", "continue", "highfield", "map", "transfer", "previous", "field", "fixed", "sidebands", "fixed_power"}
 ORDER = ["optimum:default", "resume:default", "optimum:colder", "optimum:hotter", "resume", "map", "validation", "transfer", "previous",
-         "restart", "highfield", "continue", "field", "fixed", "sidebands", "start_states", "tolerance", "sweep", "refine", "highcurves", "far"]
+         "restart", "highfield", "continue", "field", "fixed", "sidebands", "start_states", "tolerance", "sweep", "refine", "highcurves", "far", "fixed_power"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

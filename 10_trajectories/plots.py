@@ -40,10 +40,17 @@ FIGURES = dict(rest="figV1_rest", numerics="figV2_numerics")
 
 def numerics(v):
     """the changes of the numerical parameters at the optimum (validation.json, core.trajectories.VALIDATION) as rows of
-    core.figures.deviations_figure: each paired difference and its standard error, in percent of <n> after 10 ms of the reference"""
+    core.figures.deviations_figure, two for each change (core.pages.validation_contrasts): the difference of the two means with its standard
+    error, and the mean difference over the trajectories trapped in both runs with its paired standard error, in percent of <n> after 10 ms
+    of the reference"""
     from core import trajectories as TR
     ref = v["reference"]["n_10ms"]
-    return [(what, 100 * v[key]["difference"] / ref, 100 * v[key]["difference_sem"] / ref) for key, what, _ in TR.VALIDATION]
+    rows = []
+    for key, what, _ in TR.VALIDATION:
+        means, means_sem, paired, common, common_sem = pages.validation_contrasts(v, key)
+        rows += [(what, 100 * means / ref, 100 * means_sem / ref), ("the same, over the trajectories trapped in both runs", 100 * common / ref,
+                                                                    100 * common_sem / ref)]
+    return rows
 
 
 def validation_blocks(fixed, v):
@@ -54,9 +61,14 @@ def validation_blocks(fixed, v):
                         "same distance from the axis. Here p is the intensity of the guided mode relative to its value on the axis. (a) Their "
                         "mean over the master equation with its standard error (band). (b) Their difference in standard errors, with the band "
                         "of two standard errors (dotted).*" % (FIGURES["rest"], CHAPTER, fixed["count"]),
-                  numerics="![Numerical parameters](../images/%s.png)\n\n*__Fig. V%d.2. Numerical parameters.__ The paired difference of ⟨n⟩ "
-                           "after 10 ms with each change from the reference, for the cloud of the validation on the same trajectories. It is in "
-                           "percent of the reference, with its standard error (bar) and %g standard errors (dotted).*" % (FIGURES["numerics"], CHAPTER, v["significance"]))
+                  numerics="![Numerical parameters](../images/%s.png)\n\n*__Fig. V%d.2. Numerical parameters.__ The change of ⟨n⟩ after 10 ms "
+                           "with each numerical parameter, from the reference. Each change is given twice. The first is the difference of the two "
+                           "means, each over the atoms still trapped in its own run. The second is the mean difference over the trajectories "
+                           "trapped in both runs. Each is in percent of the reference, with its standard error (bar) and %g standard errors "
+                           "(dotted). %s*"
+                           % (FIGURES["numerics"], CHAPTER, v["significance"],
+                              "Both standard errors are paired." if all(pages.validation_contrasts(v, key)[2] for key in ("nodes", "step", "levels"))
+                              else "The standard error of the first is unpaired and that of the second paired."))
     lost = lambda x: pages._fraction(max(x, 0.0)) if x > 0 else "0"
     values = {}
     for k, atom in enumerate(fixed["atoms"]):

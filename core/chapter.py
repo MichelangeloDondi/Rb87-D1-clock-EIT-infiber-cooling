@@ -170,8 +170,9 @@ def manifold(directory, problem, content):
             for key, what, _, tol in orbits.VALIDATION:
                 worst = max(rel(v[key]["n_10ms"], o["n_10ms"]), rel(v[key]["n_ss"], o["n_ss"]))
                 report("%s: %s, <n> after 10 ms and stationary within %g percent" % (label, what, 100 * tol), worst < tol, "%.1e" % worst)
-            report("%s: the local relaxation curves, Krylov dimension 24 against 18, within %g percent from %g us on"
-                   % (label, 100 * orbits.CURVES_TOL, orbits.CHECKED_US), v["krylov_curves"] < orbits.CURVES_TOL, "%.1e" % v["krylov_curves"])
+            report("%s: the local relaxation curves, each span against %d fewer Krylov vectors, within %g of the populations"
+                   % (label, orbits.LB.KRYLOV_CHECK, orbits.CURVE_TOL), v["krylov_curves"] <= orbits.CURVE_TOL, "%.1e" % v["krylov_curves"])
+            report("%s: the fraction lost after 10 ms lies in [0, 1)" % label, 0.0 <= o["lost_10ms"] < 1.0, "%.3e" % o["lost_10ms"])
             continue
         report("%s: emission pattern, 8 against 16 nodes within 0.1 percent" % label, rel(v["nodes"], _after(v, o["N"])) < 1e-3,
                "%.1e" % rel(v["nodes"], _after(v, o["N"])))
@@ -266,6 +267,13 @@ def trajectories(directory, problem, content):
            "%d points" % len(m["points"]))
     report("the map carries the quasi-static description of chapter 9 at every point", all(np.isfinite(p["n_10ms_qs"]) for p in m["points"]),
            "%d of %d points, %s" % (sum(np.isfinite(p["n_10ms_qs"]) for p in m["points"]), len(m["points"]), m["quasi_static"]))
+    if m["quasi_static"] == "the map of chapter 9":
+        q9 = optimize.load(os.path.join(os.path.dirname(directory), "09_radial_motion", "results"), "map.json")["points"]
+        pairs = list(zip(m["points"], q9)) if len(q9) == len(m["points"]) else []
+        report("the quasi-static column of the map is the stored map of chapter 9, point by point",
+               bool(pairs) and all(np.isclose(p["Delta_MHz"], q["Delta_MHz"]) and np.isclose(p["ratio"], q["ratio"]) and p["n_10ms_qs"] == q["n_10ms"]
+                                   for p, q in pairs),
+               "largest difference %.1e of the value of chapter 9" % max((abs(p["n_10ms_qs"] / q["n_10ms"] - 1) for p, q in pairs), default=np.inf))
     prev = optimize.load(results, "previous.json")
     previous = optimize.load(os.path.join(os.path.dirname(directory), "09_radial_motion", "results"), "optimum.json")
     report("the cloud at the optimum of the previous chapter uses its settings", np.allclose(prev["x"], previous["refinement"]["x"]))

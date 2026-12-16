@@ -1,30 +1,30 @@
 {
  "fig1_scheme": {
-  "../results/optimum.json": "974301b8af671e9d9520288b7a2309f3e20c5f155bdfeb2de3add828aaec9a53"
+  "../results/optimum.json": "c918aad2d5306e2ff4eb79f2e4c5f77e168a073b5cd1a0cd71ff5080d13fc92a"
  },
  "fig2_map": {
-  "../results/map.json": "fa558ea9cd85586a7f687b674da28ce248ea49519e8d7eef5b586d46cd9145ef",
-  "../results/optimum.json": "974301b8af671e9d9520288b7a2309f3e20c5f155bdfeb2de3add828aaec9a53"
+  "../results/map.json": "c24760abd9a1be9b714c1e34086f8f6b06ba8b5cfdb38826c1d4815be65e2e6e",
+  "../results/optimum.json": "c918aad2d5306e2ff4eb79f2e4c5f77e168a073b5cd1a0cd71ff5080d13fc92a"
  },
  "fig3_optimum": {
   "../../08_cloud/results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9",
-  "../results/optimum.json": "974301b8af671e9d9520288b7a2309f3e20c5f155bdfeb2de3add828aaec9a53",
-  "../results/previous.json": "eaac9ff11c38557da15d76645ba9b90519e92ae0449dbe5b5c1214062dca5e4e"
+  "../results/optimum.json": "c918aad2d5306e2ff4eb79f2e4c5f77e168a073b5cd1a0cd71ff5080d13fc92a",
+  "../results/previous.json": "7e6552a729f320c1140d4b056727c0a19d5910689bc3bae4fa2484f618d59cdb"
  },
  "fig4_dynamics": {
-  "../results/optimum.json": "974301b8af671e9d9520288b7a2309f3e20c5f155bdfeb2de3add828aaec9a53"
+  "../results/optimum.json": "c918aad2d5306e2ff4eb79f2e4c5f77e168a073b5cd1a0cd71ff5080d13fc92a"
  },
  "fig5_fano": {
-  "../results/optimum.json": "974301b8af671e9d9520288b7a2309f3e20c5f155bdfeb2de3add828aaec9a53"
+  "../results/optimum.json": "c918aad2d5306e2ff4eb79f2e4c5f77e168a073b5cd1a0cd71ff5080d13fc92a"
  },
  "fig6_orbits": {
-  "../results/orbits.json": "add7e76c8d0c02f93b7bf070a76808ee73ee1adef8fd47bc804e783f26fe79cc"
+  "../results/orbits.json": "b42242d9eeaba039cd5988fe28b99bc2e8fe81c9972d07c3e23374d0c4f63afb"
  },
  "fig7_shifts": {
-  "../results/optimum.json": "974301b8af671e9d9520288b7a2309f3e20c5f155bdfeb2de3add828aaec9a53"
+  "../results/optimum.json": "c918aad2d5306e2ff4eb79f2e4c5f77e168a073b5cd1a0cd71ff5080d13fc92a"
  },
  "figV1_changes": {
-  "../results/optimum.json": "974301b8af671e9d9520288b7a2309f3e20c5f155bdfeb2de3add828aaec9a53",
-  "../results/validation.json": "2c0372d72bc9538d355c0a4b45591b593079be4faf49f1f7eaa2436e06d14eac"
+  "../results/optimum.json": "c918aad2d5306e2ff4eb79f2e4c5f77e168a073b5cd1a0cd71ff5080d13fc92a",
+  "../results/validation.json": "cd08538cd04e54bb042001191e092fae153db55fb582ccdaf334b0fcd443d727"
  }
 }

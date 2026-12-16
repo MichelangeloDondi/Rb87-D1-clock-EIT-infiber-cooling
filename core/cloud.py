@@ -55,8 +55,12 @@ def cut_radius_um():
 
 
 def wall_radius_um():
-    """the radius of the wall of the core: that of the circle inscribed in its contour (config.FIBER_CORE_DIAMETER_UM)"""
-    return 0.5 * config.FIBER_CORE_DIAMETER_UM
+    """the radius of the wall of the core: that of the circle inscribed in its contour (config.FIBER_CORE_DIAMETER_UM). It must lie inside
+    the zero of the guided mode, beyond which trap.profile is set to zero"""
+    r = 0.5 * config.FIBER_CORE_DIAMETER_UM
+    if r >= trap.core_radius_um():
+        raise ValueError("the wall of the core, %.2f um, lies beyond the zero of the mode, %.2f um" % (r, trap.core_radius_um()))
+    return r
 
 
 def radial_potential_uK(r_um):
@@ -164,9 +168,12 @@ class Site:
         return self.motion.bound
 
     def model(self, s):
+        """the model of the site at the settings s. A field across the axis is refused: its coherent model (core.d1.CoherentModel), its
+        initial states and its populations are tested for one atom on the axis only (core.d1.FieldProblem.model_at)"""
         B, Bt = s.B_G, getattr(self.problem, "transverse_G", 0.0)
-        size = np.hypot(B, Bt)
-        S = d1.Structure(size if B >= 0 else -size, self.U_MHz, np.arctan2(abs(Bt), abs(B)))
+        if Bt != 0:
+            raise NotImplementedError("the cloud is computed with a field along the axis only, not with %g G across it" % Bt)
+        S = d1.Structure(B, self.U_MHz, 0.0)
         spec = self.problem.blocks_spec
         return d1.Model(S, block=spec[0], motion=self.motion, extra_blocks=spec[1:])
 
