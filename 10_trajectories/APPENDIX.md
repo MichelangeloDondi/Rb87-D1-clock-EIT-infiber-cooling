@@ -57,16 +57,29 @@ An atom is lost in three ways, each counted with its cause. It reaches the wall 
 
 ## D. Statistics
 
-The atoms of the cloud are the orbits and starting phases of chapter 9, with the weights w_a. Atom a receives N_a trajectories in proportion to w_a and at least two. The ⟨n⟩ of the cloud at the time t is the stratified mean over the trajectories still trapped,
+The atoms of the cloud are the orbits and starting phases of chapter 9, with the weights w_a. Atom a receives N_a trajectories in proportion to w_a and at least two. Let S_aj be 1 while the trajectory j of atom a is still trapped and 0 after its loss. Let X_aj be its ⟨n⟩ while it is trapped and 0 after. The ⟨n⟩ of the cloud at the time t is the ratio of two stratified means [4],
 
 ```math
-\bar n(t) = \frac{\sum_a w_a f_a \bar n_a}{\sum_a w_a f_a}, \qquad \sigma^2(t) = \frac{\sum_a w_a^2 f_a^2 s_a^2 / k_a}{\left(\sum_a w_a f_a\right)^2},
+\bar n(t) = \frac{1}{D}\sum_a w_a \bar X_a, \qquad D = \sum_a w_a \bar S_a, \qquad \sigma^2(t) = \sum_a \frac{w_a^2 s_a^2(Z)}{N_a}, \qquad Z_{aj} = \frac{X_{aj} - \bar n S_{aj}}{D}.
 ```
 
-Here n̄_a is the mean and s_a² the variance of the trajectories of atom a still trapped at t, and k_a is their number. The fraction f_a equals k_a/N_a. The random numbers of each trajectory come from a seed fixed by the run and the index of the trajectory. Each trajectory draws the thresholds of its jumps, the channel of each jump, the azimuth of each transverse kick and its other random numbers from four generators of its own. A change that alters the number of draws of one kind leaves the others in step, as a shorter step does. A run repeated with the same seeds does not give identical results, even on one machine. The last digits of the sums of the linear algebra differ from one run to the next. They move the times of some jumps. This changes the results within their standard errors.
+The bars are means over the N_a trajectories of atom a. The variance s_a²(Z) runs over the same trajectories, the lost ones included. The standard error σ follows from the first-order expansion of the ratio. It includes the fluctuation of the number of atoms still trapped. Every mean of the cloud stored in this chapter uses this estimator and this standard error.
+
+Two runs A and B of the same trajectories are compared by the difference of their means. Each mean is over the atoms still trapped in its own run. The difference has the paired standard error
+
+```math
+\sigma_{B-A}^2 = \sum_a \frac{w_a^2 s_a^2(Z^B - Z^A)}{N_a},
+```
+
+with each Z formed from the mean and the denominator of its own run. The mean difference over the trajectories trapped in both runs is a second comparison. It answers a narrower question, since it leaves out the atoms that one run loses and the other keeps. The stored comparisons of this chapter give both, each with its paired standard error.
+
+The random numbers of each trajectory come from a seed fixed by its campaign, its run and its index. Within one run mode of a campaign the same trajectory draws the same numbers. The validation draws the thresholds of the jumps, the channel of each jump, the azimuth of each transverse kick and its other random numbers from four generators per trajectory. A change that alters the number of draws of one kind then leaves the others in step, as a shorter step does. Every other run draws all numbers of a trajectory from one generator. Each campaign also draws the starting axial levels of its cloud from a stream of its own. No two campaigns therefore share random numbers.
+
+A run repeated with the same seeds does not give identical results, even on one machine. The last digits of the sums of the linear algebra differ from one run to the next. They move the times of some jumps. This changes the results within their standard errors.
 
 ## References
 
 1. J. Dalibard, Y. Castin, and K. Mølmer, Phys. Rev. Lett. **68**, 580 (1992).
 2. M. B. Plenio and P. L. Knight, Rev. Mod. Phys. **70**, 101 (1998).
 3. W. C. Swope, H. C. Andersen, P. H. Berens, and K. R. Wilson, J. Chem. Phys. **76**, 637 (1982).
+4. W. G. Cochran, *Sampling Techniques*, 3rd ed. (Wiley, New York, 1977), Chap. 6.

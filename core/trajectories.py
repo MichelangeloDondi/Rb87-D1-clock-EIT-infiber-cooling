@@ -39,17 +39,34 @@ From then on the cut has no role: an atom is followed wherever its orbit goes, t
 only, on the wall of the core, on entering a site that binds fewer levels than its state occupies (the population of the levels that are no
 longer bound is the probability of the loss, and a survivor is projected onto the bound ones), and by a recoil above the bound levels of its
 site; an atom that its motion carries beyond the cut and back is still trapped. The trajectories are shared among these
-atoms in proportion to their weights, and <n> of the cloud at a time is the weighted mean over the atoms still trapped, with the standard
-error of a stratified mean; <n> after 10 ms is this mean at AFTER_US. The <n> of one trajectory is near zero most of the time and near one
-for a while after a heating jump, so that the standard deviation of the trajectories is several times their mean, and the standard error
-falls only as the inverse square root of their number. The clouds at the optimum of chapter 9 and at the optimum of this chapter are followed
-to 20 ms, and give also the mean of each trajectory over LATE_US, the last 5 ms. The random numbers of a trajectory depend only on its index
-and on the run, so that the same atom with and without the radial recoil, or at the neighboring settings of one iteration of the search,
-draws the same numbers. By default one generator per trajectory serves every draw, so that a change that alters the number of draws (a
-shorter step, more levels) shifts every later draw of the trajectory. With streams (a keyword of follow and of the runs, off by default),
-each trajectory has one generator per purpose of STREAMS, the thresholds of its jumps, the channel of each jump, the azimuth of each
-transverse kick and every other draw, seeded with its seed followed by the index of the purpose, so that the same trajectory draws the same
-numbers for each purpose whatever it draws for the others.
+atoms in proportion to their weights, and <n> of the cloud at a time is the mean over the atoms still trapped, each atom weighted by its
+weight times the fraction of its trajectories still there. This mean is a ratio of two stratified means, and its standard error, from the
+first-order linearization of the ratio (ratio, spread), includes the fluctuation of the number of atoms still trapped; <n> after 10 ms is
+this mean at AFTER_US. The <n> of one trajectory is near zero most of the time and near one for a while after a heating jump, so that the
+standard deviation of the trajectories is several times their mean, and the standard error falls only as the inverse square root of their
+number. Two runs of the same trajectories are compared (contrast) by the difference of their two means, each over the atoms still trapped
+in its own run, with the standard error of the pairs, and, as a secondary diagnostic, by the mean difference over the trajectories trapped
+in both runs. The clouds at the optimum of chapter 9 and at the optimum of this chapter are followed to 20 ms, and give also the mean of
+each trajectory over LATE_US, the last 5 ms.
+
+The random numbers. Each campaign of the chapter (CAMPAIGNS) draws from a stream of its own: its label enters the seed of the axial level
+that starts each trajectory (Cloud, Fixed) and, with the run mode and the index of the trajectory, the seed of the trajectory (seeds), so
+that no two campaigns share random numbers. Within a campaign, the runs of one mode draw the same numbers for the same trajectory: the cloud
+at the optimum of chapter 9 without and with the radial recoil and in the shared force (campaign previous, mode 1), the center and the
+neighbors of one iteration of the search (search, mode 100 plus the iteration, so that every iteration draws new numbers), the reference
+and the changes of the validation (validation, mode VALIDATION_MODE), the points of the map (map, mode 200), and the cloud in the two forces
+of the evaluation (evaluation, mode 4); the cloud at the optimum (optimum, mode 2) and the atoms at rest (fixed, mode 3 plus the index of
+the atom) stand alone. A trajectory draws the same numbers whatever the batch that carries it and the number of processes. The validation
+alone draws with streams: each trajectory has one generator per purpose of STREAMS, the thresholds of its jumps, the channel of each jump,
+the azimuth of each transverse kick and every other draw, seeded with its seed followed by the index of the purpose, so that the same
+trajectory draws the same numbers for each purpose whatever it draws for the others. Every other campaign draws every number of a
+trajectory from one generator, so that a change that alters the number of draws (a shorter step, more levels) shifts every later draw of
+the trajectory. A Cloud or a Fixed without a label carries none in its seeds, and every such cloud draws the same starting levels.
+
+The saved work. The validation saves each batch of trajectories as soon as it ends, with the fingerprint of its inputs (fingerprint: the
+settings, the problem, the start, the seeds, the force, the numerical parameters, the output times, the run, and the sources
+FINGERPRINT_SOURCES of the model), in a folder named by the fingerprint of the whole validation, and loads a batch only if its fingerprint
+matches; the search keeps its record in the same way. A run with other inputs writes to another folder and leaves the earlier one in place.
 
 The stages of chapter 10, each written to its own file: the atoms at rest against the master equation (run_fixed, fixed.json); the cloud at
 the optimum of chapter 9, without and with the radial recoil, against the quasi-static description of chapter 9 (run_previous,
@@ -59,6 +76,8 @@ the probe ratio (run_map, map.json); and the cloud at the settings of another ch
 trajectory's axial state and, for a stratified subset of the trajectories with the same random numbers, the shared force of chapter 9
 (run_evaluate, evaluation.json).
 """
+import dataclasses
+import hashlib
 import os
 import time
 import numpy as np
@@ -98,6 +117,83 @@ STREAMS = ("thresholds", "channels", "kicks", "other")   # with streams, the pur
 EVALUATION_COUNT = COUNT        # trajectories of the evaluation at given settings, followed to 10 ms
 CONTROL_COUNT = SEARCH_COUNT    # of these, a stratified subset followed also in the shared force of chapter 9, with the same random numbers
 FORCE = "state"                 # the radial force of Eq. (2) of core.orbits with each trajectory's axial state
+CAMPAIGNS = ("fixed", "previous", "search", "optimum", "validation", "map", "evaluation")   # the labels of the streams of the stages
+FINGERPRINT_SOURCES = ("trajectories.py", "cloud.py", "orbits.py", "lindblad.py")          # the modules of core whose source enters every
+                                                                                            # fingerprint of saved work
+
+
+# the fingerprints of saved work --------------------------------------------------------------------------------------------------------------
+def _encode(value):
+    """the bytes of a value of a fingerprint, distinct for distinct values: None, flags, integers, floats (by their exact representation),
+    strings, arrays (type, shape and bytes), lists, tuples and dicts of them, and dataclasses by their name and fields; anything else is
+    refused with a TypeError"""
+    if value is None:
+        return b"N"
+    if isinstance(value, (bool, np.bool_)):
+        return b"B1" if value else b"B0"
+    if isinstance(value, (int, np.integer)):
+        return b"I%d;" % int(value)
+    if isinstance(value, (float, np.floating)):
+        return b"F" + repr(float(value)).encode() + b";"
+    if isinstance(value, str):
+        text = value.encode()
+        return b"S%d:" % len(text) + text
+    if isinstance(value, np.ndarray):
+        if value.dtype.hasobject:
+            raise TypeError("a fingerprint takes no array of objects")
+        a = np.ascontiguousarray(value)
+        return b"A" + _encode(a.dtype.str) + _encode(list(a.shape)) + a.tobytes()
+    if isinstance(value, (list, tuple)):
+        return b"L%d:" % len(value) + b"".join(_encode(v) for v in value)
+    if isinstance(value, dict):
+        items = sorted(_encode(k) + _encode(v) for k, v in value.items())
+        return b"D%d:" % len(items) + b"".join(items)
+    if dataclasses.is_dataclass(value) and not isinstance(value, type):
+        return b"C" + _encode(type(value).__qualname__) + _encode(dataclasses.asdict(value))
+    raise TypeError("a fingerprint takes numbers, strings, arrays and containers of them, not %s" % type(value).__name__)
+
+
+def _sources():
+    """the digest of the sources FINGERPRINT_SOURCES, read when this module is imported, so that it describes the code of this process"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    h = hashlib.sha256()
+    for name in FINGERPRINT_SOURCES:
+        with open(os.path.join(here, name), "rb") as f:
+            h.update(_encode(name) + _encode(hashlib.sha256(f.read()).hexdigest()))
+    return h.hexdigest()
+
+
+SOURCES = _sources()
+
+
+def fingerprint(*parts):
+    """the fingerprint (hexadecimal SHA-256 digest) of saved work: of the parts, which _encode takes, and of the sources
+    FINGERPRINT_SOURCES as this process imported them"""
+    return hashlib.sha256(_encode(["sources", SOURCES, list(parts)])).hexdigest()
+
+
+def problem_identity(problem):
+    """the digest of what the local generators take from the problem: its class and each of its attributes that _encode takes (numbers,
+    flags, strings, arrays and containers of them), the models that it caches being left out"""
+    items = []
+    for key, value in sorted(getattr(problem, "__dict__", {}).items()):
+        try:
+            items.append(_encode(key) + _encode(value))
+        except TypeError:
+            continue
+    return hashlib.sha256(_encode(type(problem).__module__ + "." + type(problem).__qualname__) + b"".join(items)).hexdigest()
+
+
+def batch_fingerprint(args, *more):
+    """the fingerprint of one batch of trajectories: the arguments of _batch, the problem by its identity, with the precision of the
+    jump times, and more"""
+    return fingerprint(problem_identity(args[0]), list(args[1:]), JUMP_TIME_US, list(more))
+
+
+def campaign_code(label):
+    """the integer that the label of a campaign adds to the seeds of its trajectories: the first eight bytes of the SHA-256 digest of
+    the label"""
+    return int.from_bytes(hashlib.sha256(label.encode()).digest()[:8], "big")
 
 
 def recoil_speed():
@@ -279,11 +375,14 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
     <n> of each atom over window_us (nan if it is lost before the end of the window, or if no window is given); E, the radial energy gained
     since the start, kinetic energy and V(r), at times_us (uK); K, the sum of the recoil energies E_R (1 - u^2) of the photons emitted until
     times_us (uK); W, the work of the axial part of the force since the start (uK); B, E less K and W for an atom still trapped, and for an
-    atom lost the same at its loss; R, the distance from the axis at times_us (um); beyond, the number of steps spent beyond the cut;
+    atom lost the same at its loss; R, the distance from the axis at times_us (um); beyond, the time spent beyond the cut (us);
     lost_us and cause, the time at which each atom was lost (inf if it was not) and how: 1 on the wall of the core, 2 on entering a site
     that binds fewer levels than it occupies, 3 by a recoil above the bound levels of its site; and at AFTER_US, or at the last of times_us
-    if it comes first, photons, the number of photons emitted until then, P0, the population of the axial ground level, and internal, the
-    population of every internal state of every block (atoms x blocks x states)"""
+    if it comes first, photons, the number of photons emitted until then, P0, the population of the axial ground level, axial, the
+    population of every axial level (atoms x levels, nan for an atom lost), and internal, the population of every internal state of every
+    block (atoms x blocks x states). An atom is lost on the wall when its position at the middle
+    or at the end of a drift lies on it or beyond, at the middle or at the end of the step: a drift is a straight segment from a point inside
+    the wall, which is a circle, so that it stays inside if its end does"""
     N, D, dt = sites.N, sites.D, sites.step
     M = len(levels)
     g_threshold, g_channel, g_kick, g_other = generators(seeds, streams)
@@ -323,13 +422,15 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
     occupation = lambda rows: (np.abs(psi[rows]) ** 2 @ sites.level) / np.sum(np.abs(psi[rows]) ** 2, axis=1)
 
     def snapshot():
-        """the number of photons emitted, the population of the axial ground level and the internal populations of every atom now"""
+        """the number of photons emitted, the populations of the axial levels (nan for an atom lost), that of the axial ground level and
+        the internal populations of every atom now"""
         p = np.abs(psi) ** 2
         total = np.where(alive, p.sum(axis=1), 1.0)
         internal = np.zeros((M, blocks, max(sites.n)))
         internal[np.arange(M), block] = p.reshape(M, max(sites.n), N).sum(axis=2) / total[:, None]
         internal[~alive] = 0.0
-        return photons.copy(), np.where(alive, p.reshape(M, max(sites.n), N)[:, :, 0].sum(axis=1) / total, np.nan), internal
+        axial = np.where(alive[:, None], p.reshape(M, max(sites.n), N).sum(axis=1) / total[:, None], np.nan)
+        return photons.copy(), axial, axial[:, 0].copy(), internal
 
     for i in range(end):
         if moving:                                                           # velocity Verlet: the first half of the kick, and the drift
@@ -337,12 +438,12 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
             mid = pos + 0.5 * dt * vel
             before, push = pos.copy(), axial_force(pos, s_now)
             pos += dt * vel
-            r = radius(mid)
+            r, outside = radius(mid), radius(pos) >= sites.r_wall           # the end of the drift too: a crossing in its second half
         else:
-            r = r_rest
-        hit = np.nonzero(alive & (r >= sites.r_wall))[0]                  # an atom that reaches the wall of the core is lost on it
+            r, outside = r_rest, np.zeros(M, bool)
+        hit = np.nonzero(alive & ((r >= sites.r_wall) | outside))[0]      # an atom that reaches the wall of the core is lost on it
         if len(hit):
-            alive[hit], lost_us[hit], cause[hit] = False, (i + 0.5) * dt, 1
+            alive[hit], lost_us[hit], cause[hit] = False, np.where(r[hit] >= sites.r_wall, i + 0.5, i + 1.0) * dt, 1
             frozen[hit] = gained(hit) - kick[hit] - work[hit]
             psi[hit] = new[hit] = 0.0
         node = sites.node(r)
@@ -406,10 +507,10 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
             R_out[row, rows] = radius(pos[rows]) if moving else r_rest[rows]
             B_out[row] = np.where(alive, E_out[row] - K_out[row] - W_out[row], frozen)
         if i + 1 == snap:
-            photons_after, P0, internal = snapshot()
+            photons_after, axial, P0, internal = snapshot()
     window = np.where(alive, wsum / max(last - first, 1), np.nan) if window_us is not None else np.full(M, np.nan)
-    return dict(n=n_out, window=window, photons=photons_after, E=E_out, K=K_out, W=W_out, B=B_out, R=R_out, beyond=beyond, lost_us=lost_us,
-                cause=cause, P0=P0, internal=internal)
+    return dict(n=n_out, window=window, photons=photons_after, E=E_out, K=K_out, W=W_out, B=B_out, R=R_out, beyond=beyond * sites.step, lost_us=lost_us,
+                cause=cause, P0=P0, axial=axial, internal=internal)
 
 
 # the cloud -----------------------------------------------------------------------------------------------------------------------------------
@@ -435,21 +536,75 @@ def allocate(weights, count):
     return np.maximum(2, np.rint(count * w / w.sum()).astype(int))
 
 
-def stratified(n, atom, weights, counts):
-    """the mean of n over the trajectories (a row per time, a column per trajectory, nan once lost), each atom weighted by its weight times
-    the fraction of its trajectories still there: the mean, the standard error of this stratified mean, and the fraction still there"""
-    n = np.atleast_2d(n)
-    A = len(weights)
+def ratio(n, atom, weights, counts):
+    """the mean of n over the trajectories still trapped, as a ratio estimator, and its linearization. The values n have a row per time and
+    a column per trajectory (nan once lost), atom gives the stratum (the atom of the cloud) of each trajectory, weights the weight w_a of
+    each stratum and counts its number N_a of trajectories, each of which must be a column of n. With S the indicator of a trajectory still
+    trapped, X its n (zero once lost) and the weights normalized to sum to one, the mean is mu = sum_a w_a mean_a(X) / D, where
+    D = sum_a w_a mean_a(S) is the weighted fraction still trapped and each mean_a runs over the N_a trajectories of the stratum: the mean
+    over the atoms still trapped, each weighted by its weight times the fraction of its trajectories still there. To first order in the
+    stratum means, mu moves by the mean over the strata of Z = (X - mu S) / D, the influence of each trajectory, so that the variance of mu
+    over repeated draws of the trajectories, survival included, is sum_a w_a^2 var_a(Z) / N_a (spread). Returns mu and D, a value per row,
+    and Z, a value per element of n. Where they are undefined, mu and D are nan: on a row with no trajectory still trapped (D = 0), and on
+    every row if a stratum of positive weight has no trajectory"""
+    n = np.atleast_2d(np.asarray(n, float))
+    atom, w, N = np.asarray(atom, int), np.asarray(weights, float), np.asarray(counts)
+    A = len(w)
+    if not np.array_equal(np.bincount(atom, minlength=A), N):
+        raise ValueError("the counts are not the numbers of trajectories of the strata")
     kept = ~np.isnan(n)
     x = np.where(kept, n, 0.0)
     k = np.array([np.bincount(atom, row, A) for row in kept.astype(float)])
     s1 = np.array([np.bincount(atom, row, A) for row in x])
-    s2 = np.array([np.bincount(atom, row, A) for row in x * x])
-    W = np.asarray(weights)[None, :] * k / np.asarray(counts)[None, :]
-    m = s1 / np.maximum(k, 1)
-    var = np.where(k > 1, np.maximum(s2 - k * m * m, 0.0) / np.maximum(k - 1, 1), 0.0)     # rounding can make it slightly negative
-    total = W.sum(axis=1)
-    return (W * m).sum(axis=1) / total, np.sqrt((W * W * var / np.maximum(k, 1)).sum(axis=1)) / total, total / np.sum(weights)
+    present = N > 0
+    with np.errstate(divide="ignore", invalid="ignore"):
+        W = np.where(present, w[None, :] * k / np.where(present, N, 1)[None, :], np.where(w > 0, np.nan, 0.0))
+        m = s1 / np.maximum(k, 1)
+        total = W.sum(axis=1)
+        mu = (W * m).sum(axis=1) / total
+        D = total / np.sum(w)
+        Z = (x - mu[:, None] * kept) / D[:, None]
+    return mu, D, Z
+
+
+def spread(Z, atom, weights, counts):
+    """the standard error (sum_a w_a^2 var_a(Z) / N_a)^1/2 of the mean over the strata of the influences Z (a row per time and a column per
+    trajectory, as ratio returns them), with the weights w_a normalized to sum to one and the sample variance var_a over the N_a trajectories
+    of each stratum; nan on every row if a stratum of positive weight has fewer than two trajectories, whose variance is undefined"""
+    Z = np.atleast_2d(Z)
+    atom, w, N = np.asarray(atom, int), np.asarray(weights, float) / np.sum(weights), np.asarray(counts, float)
+    A = len(w)
+    ss = np.zeros((len(Z), A))
+    for i, row in enumerate(Z):
+        dev = row - (np.bincount(atom, row, A) / np.maximum(N, 1))[atom]      # two passes: the deviations from the mean of each stratum
+        ss[i] = np.bincount(atom, dev * dev, A)
+    var = ss / np.maximum(N - 1, 1)
+    se = np.sqrt((w * w * var / np.maximum(N, 1)).sum(axis=1))
+    return np.where(np.any((w > 0) & (N < 2)), np.nan, se)
+
+
+def stratified(n, atom, weights, counts):
+    """the mean of n over the trajectories still trapped (ratio, with the arguments of ratio), each atom weighted by its weight times the
+    fraction of its trajectories still there: the mean, its standard error, which includes the fluctuation of the fraction still trapped
+    (spread), and the weighted fraction still trapped, each a value per row of n and nan where it is undefined (ratio, spread)"""
+    mu, D, Z = ratio(n, atom, weights, counts)
+    return mu, spread(Z, atom, weights, counts), D
+
+
+def contrast(b, a, atom, weights, counts):
+    """the comparison of two runs b and a of the same trajectories, on the same atoms with the same seeds, each with a row per time and a
+    column per trajectory as in ratio: a dict of values per row. difference is mu_b - mu_a, the difference of the two means, each over the
+    atoms still trapped in its own run (ratio): the difference of the quantity that the search minimizes. difference_sem is its standard
+    error from the pairs, (sum_a w_a^2 var_a(Z_b - Z_a) / N_a)^1/2, each influence Z with the mean and the fraction still trapped of its own
+    run. common and common_sem are the mean of b - a over the trajectories trapped in both runs and its standard error (stratified), a
+    secondary diagnostic that weights each atom by the fraction of its trajectories trapped in both. survival_a, survival_b and survival_both
+    are the weighted fractions still trapped in a, in b and in both"""
+    a, b = np.atleast_2d(np.asarray(a, float)), np.atleast_2d(np.asarray(b, float))
+    mu_a, D_a, Z_a = ratio(a, atom, weights, counts)
+    mu_b, D_b, Z_b = ratio(b, atom, weights, counts)
+    common, common_sem, both = stratified(b - a, atom, weights, counts)
+    return dict(difference=mu_b - mu_a, difference_sem=spread(Z_b - Z_a, atom, weights, counts), common=common, common_sem=common_sem,
+                survival_a=D_a, survival_b=D_b, survival_both=both)
 
 
 def thermal_levels(problem, r_um, T_uK, levels=OB.LEVELS):
@@ -463,11 +618,13 @@ class Cloud:
     """the atoms of the cloud of chapter 9 for a start, with count trajectories shared among them in proportion to their weights: the orbit,
     weight and number of trajectories of each atom, and the atom, position, velocity and axial level at t = 0 of each trajectory. The axial
     level is drawn from the axial start of the atom (core.orbits.start_levels, the thermal distribution over the kept levels, at most levels
-    of them, of the site at its starting radius), which populations holds for the force of chapter 9; the same random numbers draw the level
-    for any number of levels"""
+    of them, of the site at its starting radius), which populations holds for the force of chapter 9. The draws of the atom a come from the
+    seed (7, index of the start, a), followed by campaign_code(campaign) for a cloud of a campaign, whose trajectories carry the same code in
+    their seeds (seeds): the clouds of two campaigns draw independent levels, while the clouds of one campaign draw the same random numbers,
+    which give the same level for any number of trajectories of the atom and the matched level for any number of levels"""
 
-    def __init__(self, problem, start, count, levels=OB.LEVELS):
-        self.start = start
+    def __init__(self, problem, start, count, levels=OB.LEVELS, campaign=None):
+        self.start, self.campaign = start, campaign
         self.orbits, rows = atoms(start)
         self.orbit = np.array([i for i, _, _, _ in rows])
         self.weights = np.array([w for _, w, _, _ in rows])
@@ -476,19 +633,36 @@ class Cloud:
         self.pos = np.array([rows[a][2] for a in self.atom], float)
         self.vel = np.array([rows[a][3] for a in self.atom], float)
         index = list(par.STARTS).index(start)
+        code = () if campaign is None else (campaign_code(campaign),)
         self.populations = OB.start_levels(start, levels).reshape(len(rows), levels)
-        self.levels = np.concatenate([np.random.default_rng((7, index, a)).choice(levels, size=m, p=P / P.sum())
+        self.levels = np.concatenate([np.random.default_rng((7, index, a) + code).choice(levels, size=m, p=P / P.sum())
                                       for a, (P, m) in enumerate(zip(self.populations, self.counts))])
 
     def __len__(self):
         return len(self.atom)
 
-    def mean(self, values, idx=None):
-        """the stratified mean and standard error of values (one per trajectory of idx, or of all)"""
-        idx = np.arange(len(self)) if idx is None else idx
+    def fingerprint(self):
+        """the fingerprint of the trajectories of the cloud: its start, campaign, atoms, weights, counts, and the starting state of every
+        trajectory"""
+        return fingerprint(self.start, self.campaign, self.weights, self.counts, self.atom, self.pos, self.vel, self.levels)
+
+    def estimate(self, values, idx=None):
+        """the mean over the atoms still trapped of values (one per trajectory of idx, or of all, nan once lost), its standard error and the
+        weighted fraction still trapped (stratified), the trajectories of idx being the draws of each atom: nan if an atom has none"""
+        idx = np.arange(len(self)) if idx is None else np.asarray(idx, int)
         take = np.bincount(self.atom[idx], minlength=len(self.weights))
-        m, e, _ = stratified(values, self.atom[idx], self.weights, np.maximum(take, 1))
-        return float(m[0]), float(e[0])
+        m, e, f = stratified(values, self.atom[idx], self.weights, take)
+        return float(m[0]), float(e[0]), float(f[0])
+
+    def mean(self, values, idx=None):
+        """the mean over the atoms still trapped of values and its standard error (estimate)"""
+        return self.estimate(values, idx)[:2]
+
+    def contrast(self, b, a, idx=None):
+        """the comparison of the values b and a of two runs of the trajectories idx, or of all, with the same random numbers (contrast)"""
+        idx = np.arange(len(self)) if idx is None else np.asarray(idx, int)
+        take = np.bincount(self.atom[idx], minlength=len(self.weights))
+        return {key: float(value[0]) for key, value in contrast(b, a, self.atom[idx], self.weights, take).items()}
 
     def subset(self, size):
         """the indices of a stratified subset of about size trajectories: the first ones of each atom, in proportion to its count, at least
@@ -499,29 +673,34 @@ class Cloud:
 
 
 class Fixed:
-    """count trajectories of one atom at rest at the radius r_um, with axial levels drawn from the thermal distribution of its site"""
+    """count trajectories of one atom at rest at the radius r_um, with axial levels drawn from the thermal distribution of its site with the
+    seed, followed by campaign_code(campaign) for an atom of a campaign"""
 
-    def __init__(self, problem, start, r_um, count, seed):
-        self.start, self.r_um = start, float(r_um)
+    def __init__(self, problem, start, r_um, count, seed, campaign=None):
+        self.start, self.r_um, self.campaign = start, float(r_um), campaign
         self.pos, self.vel = np.tile((r_um, 0.0), (count, 1)), np.zeros((count, 2))
         P = thermal_levels(problem, r_um, par.STARTS[start][1])
-        self.levels = np.random.default_rng(seed).choice(len(P), size=count, p=P)
+        code = () if campaign is None else (campaign_code(campaign),)
+        self.levels = np.random.default_rng(tuple(np.atleast_1d(seed).tolist()) + code).choice(len(P), size=count, p=P)
 
     def __len__(self):
         return len(self.levels)
 
 
-def seeds(start, indices, mode):
-    """the seeds of the trajectories of the start with these indices in the run mode: shared by every run of the same atoms in one mode"""
-    return [(mode, list(par.STARTS).index(start), int(i)) for i in indices]
+def seeds(start, indices, mode, campaign=None):
+    """the seeds of the trajectories of the start with these indices in the run mode, (mode, index of the start, index of the trajectory),
+    followed by campaign_code(campaign) for a campaign: shared by every run of the same trajectories in one mode of one campaign, and
+    independent of the batch that carries a trajectory"""
+    code = () if campaign is None else (campaign_code(campaign),)
+    return [(mode, list(par.STARTS).index(start), int(i)) + code for i in indices]
 
 
 _SITES = {}
 
 
 def sites_for(problem, x, nodes=NODES, levels=OB.LEVELS, step_us=STEP_US):
-    """the Sites of the settings x, kept for the last settings used in this process"""
-    key = (tuple(np.round(np.asarray(x, float), 12)), nodes, levels, step_us)
+    """the Sites of the settings x for the problem, kept for the last settings and problem (problem_identity) used in this process"""
+    key = (problem_identity(problem), tuple(np.round(np.asarray(x, float), 12)), nodes, levels, step_us)
     if key not in _SITES:
         _SITES.clear()
         _SITES[key] = Sites(problem, problem.settings(np.asarray(x)), nodes, levels, step_us)
@@ -571,13 +750,15 @@ class Runner:
     def jobs(self, cld, x, idx, moving, recoil, mode, nodes, levels, step_us, long, force=FORCE, streams=False, batch=BATCH):
         """the batches of the trajectories idx of cld (a Cloud or a Fixed) at the settings x, recorded at output_times(long), and with
         long over the window LATE_US, in the radial force force (with "start", the thermal start of each trajectory's atom), with one
-        generator per purpose with streams (follow), in batches of batch trajectories"""
+        generator per purpose with streams (follow), in batches of batch trajectories. Each trajectory carries the seed of its index, its
+        mode and the campaign of cld (seeds), whatever its batch"""
         out = []
         for a in range(0, len(idx), batch):
             c = idx[a:a + batch]
             populations = cld.populations[cld.atom[c]] if force == "start" else None
             out.append((self.problem, np.asarray(x, float), nodes, levels, step_us, cld.pos[c], cld.vel[c], cld.levels[c], output_times(long),
-                        seeds(cld.start, c, mode), moving, recoil, LATE_US if long else None, force, populations, streams))
+                        seeds(cld.start, c, mode, getattr(cld, "campaign", None)), moving, recoil, LATE_US if long else None, force,
+                        populations, streams))
         return out
 
     def many(self, runs):
@@ -630,7 +811,7 @@ def run_fixed(problem, previous, directory, start="default", workers=None):
     s = problem.settings(x)
     times = output_times()
     radii = np.linspace(0.0, OB.cut_radius_um(), NODES)
-    atoms_at_rest = [Fixed(problem, start, float(radii[int(np.rint(f * (NODES - 1)))]), FIXED_COUNT, (5, k))
+    atoms_at_rest = [Fixed(problem, start, float(radii[int(np.rint(f * (NODES - 1)))]), FIXED_COUNT, (5, k), campaign="fixed")
                      for k, f in enumerate(FIXED_RADII)]
     with _pool(workers) as pool:
         res = Runner(pool, problem).many([dict(cld=a, x=x, moving=False, recoil=False, mode=3 + k) for k, a in enumerate(atoms_at_rest)])
@@ -649,14 +830,41 @@ def run_fixed(problem, previous, directory, start="default", workers=None):
     O.save(directory, "fixed.json", out)
 
 
+def _local_fixed(args):
+    problem, s, r_um, start, levels = args
+    return OB.local(problem, s, r_um, start, levels)
+
+
+def run_fixed_master(problem, directory, start="default", workers=None):
+    """the master-equation columns of fixed.json (master, master_kept, z_max) computed again with the relaxation curves of core.orbits, the
+    trajectories kept as they are: they do not depend on these curves. The columns they replace stay in the file under master_before"""
+    from . import optimize as O
+    out = O.load(directory, "fixed.json")
+    s = problem.settings(np.array(out["x"], float))
+    times = np.array(out["times_us"])
+    with _pool(workers or len(out["atoms"])) as pool:
+        qs = pool.map(_local_fixed, [(problem, s, a["r_um"], start, OB.LEVELS) for a in out["atoms"]], chunksize=1)
+    for a, q in zip(out["atoms"], qs):
+        at = lambda key: np.interp(np.log(times), np.log(OB.CURVE_US), q[key])
+        master = at("n_t")
+        z = np.abs(np.array(a["mean"]) - master) / np.array(a["sem"])
+        a["master_before"] = {k: a[k] for k in ("master", "master_kept", "z_max", "z_max_us")}
+        a.update(master=master.tolist(), master_kept=(1 - at("lost_t")).tolist(), z_max=float(np.max(z)),
+                 z_max_us=float(times[int(np.argmax(z))]))
+    O.save(directory, "fixed.json", out)
+
+
 def _summary(cld, res, times, details=False):
     """the cloud of the trajectories res: <n> against time with its standard error and the fraction still trapped; <n> after 10 ms with its
-    standard error, the same for each orbit, and the fractions of the atoms lost by then on the wall of the core (wall), on entering a site
-    that binds fewer levels (spill) and by a recoil above the bound levels of the site (recoil); the mean number of photons in 10 ms, the
+    standard error, the same for each orbit (with its weight in the starting distribution, before any loss) with the mean populations of
+    its axial levels over its atoms still trapped (P_n, whose mean level is its <n>), and the fractions of the
+    atoms lost by then on the wall of the core (wall), on entering a site that binds fewer levels (spill) and by a recoil above the bound levels of the site (recoil); the mean number of photons in 10 ms, the
     radial energy gained since the start against time with its standard error, the mean sum of the recoil energies of the photons emitted,
     the mean over every trajectory, each up to its loss, of the radial energy gained less these recoil energies and the work of the axial
     force after 10 ms, and the fraction of the time spent beyond the cut. For a cloud followed to 20 ms, also <n> at 20 ms and the mean over
-    LATE_US, each with its standard error, the mean over LATE_US less <n> after 10 ms, and the fractions lost by 20 ms. With details, also
+    LATE_US, each with its standard error, the mean over LATE_US less <n> after 10 ms (contrast: the difference of the two means with the
+    standard error of the pairs, and the mean difference over the trajectories trapped to the end of the window, labeled common), and the
+    fractions lost by 20 ms. With details, also
     single trajectories of the heaviest atom, the distribution of the number of photons in 10 ms, the population of the axial ground level
     and the internal populations after 10 ms"""
     mean, sem, kept = stratified(res["n"], cld.atom, cld.weights, cld.counts)
@@ -670,21 +878,23 @@ def _summary(cld, res, times, details=False):
         sel = np.nonzero(cld.orbit[cld.atom] == i)[0]
         mine = np.unique(cld.atom[sel])
         m, s, _ = stratified(res["n"][k, sel], np.searchsorted(mine, cld.atom[sel]), cld.weights[mine], cld.counts[mine])
+        P, _, _ = stratified(res["axial"][sel].T, np.searchsorted(mine, cld.atom[sel]), cld.weights[mine], cld.counts[mine])
         orbits.append(dict(E_uK=o["E_uK"], L=o["L"], r_max_um=o["r_max_um"], weight=o["weight"], n_10ms=float(m[0]), sem=float(s[0]),
-                           count=int(len(sel))))
+                           count=int(len(sel)), P_n=[float(q) for q in P]))
     lost = lambda t: {name: float(per @ ((res["cause"] == c) & (res["lost_us"] <= t)) / per.sum())
                       for c, name in ((1, "wall"), (2, "spill"), (3, "recoil"))}
     out = dict(n_t=mean.tolist(), sem_t=sem.tolist(), kept_t=kept.tolist(), n_10ms=float(mean[k]), sem_10ms=float(sem[k]),
                lost_10ms=float(1 - kept[k]), lost_by_10ms=lost(AFTER_US),
                radial_gain_uK=gain.tolist(), radial_gain_sem_uK=gain_sem.tolist(), recoil_sum_uK=kicks.tolist(),
                balance_10ms_uK=float(balance[k]), balance_10ms_sem_uK=float(balance_sem[k]),
-               photons=float(per @ res["photons"] / per.sum()), beyond=float(per @ res["beyond"] / per.sum() * STEP_US / times[-1]),
+               photons=float(per @ res["photons"] / per.sum()), beyond=float(per @ res["beyond"] / per.sum() / times[-1]),
                orbits=orbits)
     if times[-1] > AFTER_US:
         w, e = cld.mean(res["window"])
-        d, de = cld.mean(res["window"] - res["n"][k])
+        c = cld.contrast(res["window"], res["n"][k])
         out.update(n_20ms=float(mean[-1]), sem_20ms=float(sem[-1]), lost_20ms=float(1 - kept[-1]), lost_by_20ms=lost(times[-1]),
-                   late_us=list(LATE_US), n_late=w, sem_late=e, late_minus_10ms=d, late_minus_10ms_sem=de)
+                   late_us=list(LATE_US), n_late=w, sem_late=e, late_minus_10ms=c["difference"], late_minus_10ms_sem=c["difference_sem"],
+                   late_minus_10ms_common=c["common"], late_minus_10ms_common_sem=c["common_sem"])
     if details:
         heaviest = np.nonzero(cld.atom == int(np.argmax(cld.weights)))[0][:SAMPLES]
         here = per * ~np.isnan(res["P0"])
@@ -700,41 +910,56 @@ def run_previous(problem, previous, directory, start="default", workers=None):
     recoil in the radial force of chapter 9 (force "start": the populations of each atom's thermal start, held fixed), whose orbits are those
     of chapter 9 and stay inside the cut, separate the parts of the difference from chapter 9: the quasi-static description alone, between
     chapter 9 and these, and the force of each trajectory's own state with the losses that its orbits bring, between these and the bare
-    trajectories. Written to previous.json"""
+    trajectories. The difference with and without the recoil, after 10 ms and over LATE_US, is the difference of the two means with the
+    standard error of the pairs, and, labeled common, the mean difference over the trajectories trapped in both runs (contrast). The
+    trajectories draw from the stream of the campaign previous in mode 1. Written to previous.json"""
     from . import optimize as O
     x = _start_x(previous, start)
-    cld = Cloud(problem, start, PREVIOUS_COUNT)
+    cld = Cloud(problem, start, PREVIOUS_COUNT, campaign="previous")
     times = output_times(True)
     k = at_10ms(times)
     with _pool(workers) as pool:
         bare, full, shared = Runner(pool, problem).many([dict(cld=cld, x=x, recoil=False, mode=1, long=True),
                                                          dict(cld=cld, x=x, recoil=True, mode=1, long=True),
                                                          dict(cld=cld, x=x, recoil=False, mode=1, long=True, force="start")])
-    d, e = cld.mean(full["n"][k] - bare["n"][k])
-    dl, el = cld.mean(full["window"] - bare["window"])
+    c, cl = cld.contrast(full["n"][k], bare["n"][k]), cld.contrast(full["window"], bare["window"])
     full_summary = _summary(cld, full, times)
-    O.save(directory, "previous.json", dict(x=x.tolist(), times_us=times.tolist(), trajectories=len(cld),
+    O.save(directory, "previous.json", dict(x=x.tolist(), times_us=times.tolist(), trajectories=len(cld), campaign=cld.campaign,
                                             without_recoil=_summary(cld, bare, times), with_recoil=full_summary,
                                             without_recoil_shared_force=_summary(cld, shared, times),
-                                            recoil_difference=d, recoil_difference_sem=e, recoil_difference_late=dl,
-                                            recoil_difference_late_sem=el, n_t=full_summary["n_t"], n_10ms=full_summary["n_10ms"]))
+                                            recoil_difference=c["difference"], recoil_difference_sem=c["difference_sem"],
+                                            recoil_difference_common=c["common"], recoil_difference_common_sem=c["common_sem"],
+                                            recoil_difference_late=cl["difference"], recoil_difference_late_sem=cl["difference_sem"],
+                                            recoil_difference_late_common=cl["common"], recoil_difference_late_common_sem=cl["common_sem"],
+                                            n_t=full_summary["n_t"], n_10ms=full_summary["n_10ms"]))
 
 
 def search(runner, problem, x0, cld, directory, name, steps, floor, max_iterations=MAX_ITERATIONS):
     """a compass search on <n> after 10 ms of the trajectories, whose values carry a statistical error: at each iteration the center and the
-    2n points x +- step_i e_i are evaluated with the same trajectories of cld, with random numbers new at every iteration; the best point
-    replaces the center if its <n> is lower by more than SIGNIFICANCE standard errors of the paired difference, and otherwise every step is
-    halved, until each step is below its floor. The record is written to directory/name after every iteration and the search resumes from
-    it. The coordinates listed in problem.frozen stay at their values in x0"""
+    2n points x +- step_i e_i are evaluated with the same trajectories of cld, with random numbers new at every iteration. Each point is
+    compared with the center by the difference of their two means, each over its own atoms still trapped, with the standard error of the
+    pairs (contrast), which the record keeps with the mean difference over the trajectories trapped in both, labeled common. The point of
+    lowest <n> replaces the center if its <n> is lower by more than SIGNIFICANCE standard errors of that difference, and otherwise every step
+    is halved, until each step is below its floor. The coordinates listed in problem.frozen stay at their values in x0. The record is written
+    after every iteration to directory/name, with the fingerprint of the inputs of the search (fingerprint: the problem, x0, the steps and
+    floors, the trajectories of cld and the numerical parameters) added to its file name, and the search resumes from the record of the same
+    fingerprint only"""
     from . import optimize as O
     free = [i for i in range(len(x0)) if i not in getattr(problem, "frozen", ())]
-    k = at_10ms(output_times())
+    times = output_times()
+    k = at_10ms(times)
+    fp = fingerprint("search", problem_identity(problem), np.asarray(x0, float), np.asarray(steps, float), np.asarray(floor, float),
+                     max_iterations, free, cld.fingerprint(), SIGNIFICANCE, times, NODES, STEP_US, OB.LEVELS, FORCE)
+    base, ext = os.path.splitext(name)
+    name = "%s_%s%s" % (base, fp[:16], ext or ".json")
     if os.path.exists(os.path.join(directory, name)):
         rec = O.load(directory, name)
+        if rec.get("fingerprint") != fp:
+            raise RuntimeError("the record %s holds another search: it is kept, and the search is not resumed from it" % name)
         x, steps = np.array(rec["x"], float), np.array(rec["steps"], float)
     else:
         rec = dict(x0=list(map(float, x0)), x=list(map(float, x0)), steps=list(map(float, steps)), iterations=[], evaluations=0,
-                   seconds=0.0, converged=False)
+                   seconds=0.0, converged=False, fingerprint=fp, file=name)
         x, steps = np.array(x0, float), np.array(steps, float)
     while len(rec["iterations"]) < max_iterations and not rec["converged"]:
         t0 = time.time()
@@ -742,16 +967,18 @@ def search(runner, problem, x0, cld, directory, name, steps, floor, max_iteratio
         moves = [(i, sgn) for i in free for sgn in (1, -1)]
         cands = [x] + [problem.clip(x + sgn * steps[i] * np.eye(len(x))[i]) for i, sgn in moves]
         res = runner.many([dict(cld=cld, x=c, mode=100 + it) for c in cands])
-        center = cld.mean(res[0]["n"][k])
+        center = cld.estimate(res[0]["n"][k])
         points = []
         for (i, sgn), c, r in zip(moves, cands[1:], res[1:]):
-            m, e = cld.mean(r["n"][k])
-            d, de = cld.mean(r["n"][k] - res[0]["n"][k])
-            points.append(dict(coordinate=i, sign=sgn, x=list(map(float, c)), n_10ms=m, sem=e, difference=d, difference_sem=de))
+            m, e, f = cld.estimate(r["n"][k])
+            q = cld.contrast(r["n"][k], res[0]["n"][k])
+            points.append(dict(coordinate=i, sign=sgn, x=list(map(float, c)), n_10ms=m, sem=e, trapped=f, difference=q["difference"],
+                               difference_sem=q["difference_sem"], common_difference=q["common"], common_difference_sem=q["common_sem"],
+                               trapped_both=q["survival_both"]))
         best = int(np.argmin([p["difference"] for p in points]))
         moved = bool(points[best]["difference"] < -SIGNIFICANCE * points[best]["difference_sem"])
-        rec["iterations"].append(dict(x=list(map(float, x)), n_10ms=center[0], sem=center[1], steps=list(map(float, steps)), points=points,
-                                      moved=moved))
+        rec["iterations"].append(dict(x=list(map(float, x)), n_10ms=center[0], sem=center[1], trapped=center[2], steps=list(map(float, steps)),
+                                      points=points, moved=moved))
         if moved:
             x = np.array(points[best]["x"])
         else:
@@ -766,7 +993,8 @@ def run_optimum(problem, previous, directory, start="default", workers=None):
     """the optimum of the trajectories for the start, searched from the optimum of chapter 9 with steps SEARCH_SCALE times those of the
     problem, halved SEARCH_HALVINGS times at most, and COUNT trajectories there, followed to 20 ms: written to optimum.json, in the format of
     core.manifold with <n> after 10 ms and its standard error, and to trajectories.json, with the orbits, single trajectories, the photons,
-    the radial energy and the internal populations"""
+    the radial energy and the internal populations. The search draws from the stream of the campaign search, and the trajectories at the
+    optimum from that of the campaign optimum, in mode 2"""
     from . import manifold as MF, optimize as O, threelevel as T
     t0 = time.time()
     x0 = _start_x(previous, start)
@@ -775,9 +1003,10 @@ def run_optimum(problem, previous, directory, start="default", workers=None):
     times = output_times(True)
     with _pool(workers) as pool:
         runner = Runner(pool, problem)
-        x, rec = search(runner, problem, x0, Cloud(problem, start, SEARCH_COUNT), directory, name, steps,
+        x, rec = search(runner, problem, x0, Cloud(problem, start, SEARCH_COUNT, campaign="search"), directory, name, steps,
                         steps / 2 ** SEARCH_HALVINGS * (1 + 1e-9))
-        cld = Cloud(problem, start, COUNT)
+        t0 = time.time()                                # the search records its own time, over every resumption
+        cld = Cloud(problem, start, COUNT, campaign="optimum")
         res = runner.run(cld=cld, x=x, mode=2, long=True)
     summary = _summary(cld, res, times, details=True)
     s = problem.settings(x)
@@ -791,7 +1020,7 @@ def run_optimum(problem, previous, directory, start="default", workers=None):
                       path=[(it["x"], float(np.log(it["n_10ms"]))) for it in rec["iterations"]], iterations=len(rec["iterations"]),
                       evaluations=rec["evaluations"], converged=rec["converged"], seconds=rec["seconds"] + time.time() - t0)
     late = {key: summary[key] for key in ("n_20ms", "sem_20ms", "lost_20ms", "lost_by_20ms", "late_us", "n_late", "sem_late",
-                                          "late_minus_10ms", "late_minus_10ms_sem")}
+                                          "late_minus_10ms", "late_minus_10ms_sem", "late_minus_10ms_common", "late_minus_10ms_common_sem")}
     O.save(directory, O.filename("optimum", start), dict(
         start=first, model=model, settings=problem.describe(s), coordinates=problem.names, refinement=refinement, search=rec,
         x0=x0.tolist(), n_10ms=summary["n_10ms"], n_10ms_sem=summary["sem_10ms"], lost_10ms=summary["lost_10ms"],
@@ -800,8 +1029,8 @@ def run_optimum(problem, previous, directory, start="default", workers=None):
         internal_10ms=internal, **late))
     O.save(directory, O.filename("trajectories", start), dict(
         start=start, x=x.tolist(), times_us=times.tolist(), trajectories=len(cld), recoil_uK=recoil_uK(),
-        recoil_speed_um_per_us=recoil_speed(), nodes=NODES, step_us=STEP_US, **summary))
-    os.remove(os.path.join(directory, name))
+        recoil_speed_um_per_us=recoil_speed(), nodes=NODES, step_us=STEP_US, campaign=cld.campaign, **summary))
+    os.remove(os.path.join(directory, rec["file"]))
 
 
 def _validation_batch(job):
@@ -819,60 +1048,74 @@ def _validation_batch(job):
     return i, out, info
 
 
-def _save_batch(path, out, info, idx):
+def _save_batch(path, out, info, idx, fingerprint):
+    """a batch of the validation written to path at once (through a temporary file), with the indices of its trajectories and the
+    fingerprint of its inputs (batch_fingerprint)"""
     tmp = path + ".tmp.npz"
-    np.savez(tmp, idx=idx, **out, **{"info_" + key: np.array(value) for key, value in info.items()})
+    np.savez(tmp, idx=idx, fingerprint=np.array(fingerprint), **out, **{"info_" + key: np.array(value) for key, value in info.items()})
     os.replace(tmp, path)
 
 
-def _load_batch(path, idx):
-    """a saved batch of the validation, or None if it is absent or holds other trajectories"""
+def _load_batch(path, idx, fingerprint):
+    """a saved batch of the validation, or None if it is absent, holds other trajectories, or was computed from other inputs: its
+    fingerprint, written with it, differs from fingerprint or is missing"""
     if not os.path.exists(path):
         return None
     z = np.load(path)
-    if not np.array_equal(z["idx"], idx):
+    if not np.array_equal(z["idx"], idx) or "fingerprint" not in z.files or str(z["fingerprint"]) != fingerprint:
         return None
     return ({key: z[key] for key in ("n", "photons", "cause", "lost_us")},
             {key[5:]: z[key].item() for key in z.files if key.startswith("info_")})
 
 
-def run_validation(problem, directory, start="default", workers=None, hours=None):
-    """at the optimum of the trajectories, <n> after 10 ms of a cloud of VALIDATION_COUNT trajectories of its own (the run mode
-    VALIDATION_MODE), with the parameters of the chapter (the reference) and with each change of VALIDATION, on the same atoms and seeds.
-    Each trajectory draws its random numbers from one generator per purpose (follow, streams), so that a change that alters the number of
-    draws of one purpose, such as a shorter step, leaves the others in step and the runs stay correlated. More axial levels apply to the
-    start as well, whose levels the same random numbers draw from the larger thermal distribution.
+def validation_folder(directory, start, count, runs, prints):
+    """the folder of the saved batches of a validation of count trajectories with these runs, in directory/validation_parts: named by the
+    fingerprint of its batches prints (batch_fingerprint), so that a validation with other inputs takes another folder"""
+    signature = fingerprint(start, count, VALIDATION_MODE, VALIDATION_BATCH, list(runs), list(prints))
+    name = "%s_count%d_mode%d_batch%d_%s" % (start, count, VALIDATION_MODE, VALIDATION_BATCH, signature[:16])
+    return os.path.join(directory, "validation_parts", name), signature
 
-    For each run, <n> after 10 ms with the standard error of the stratified mean (Cloud.mean), the fraction still trapped and the cost of its
-    trajectories; for each change, the paired difference from the reference over the trajectories trapped in both, with its standard
-    error, the standard error the two runs would give unpaired, and the correlation of the pairs: that of the two stratified means,
-    (e_a^2 + e_b^2 - e_d^2) / (2 e_a e_b), which sets the gain of the pairing, and the plain correlation. Written to validation.json.
+
+def run_validation(problem, directory, start="default", workers=None, hours=None):
+    """at the optimum of the trajectories, <n> after 10 ms of a cloud of VALIDATION_COUNT trajectories of its own (the campaign validation,
+    in the run mode VALIDATION_MODE), with the parameters of the chapter (the reference) and with each change of VALIDATION, on the same
+    atoms and seeds. Each trajectory draws its random numbers from one generator per purpose (follow, streams), so that a change that alters
+    the number of draws of one purpose, such as a shorter step, leaves the others in step and the runs stay correlated. More axial levels
+    apply to the start as well, whose levels the same random numbers draw from the larger thermal distribution.
+
+    For each run, <n> after 10 ms with its standard error (Cloud.estimate), the weighted fraction still trapped, as the mean weights the
+    atoms, with the plain fraction of the trajectories as trapped_unweighted, and the cost of its trajectories. For each change, its
+    comparison with the reference (contrast): the difference of the two means, with the standard error of the pairs, which the test of the
+    change uses, and the mean difference over the trajectories trapped in both runs (common) with its standard error; the standard error
+    that two independent runs would give; the correlation of the two means, (e_a^2 + e_b^2 - e_d^2) / (2 e_a e_b), which sets the gain of
+    the pairing, the same for the common difference, and the plain correlation of the pairs trapped in both. Written to validation.json, with
+    the number of atoms of the cloud that the complete groups represent: an atom without any trajectory there leaves every mean undefined.
 
     The runs are computed in batches of VALIDATION_BATCH trajectories, queued group by group (a group: the same trajectories in every run),
-    the groups in a fixed random order, and each batch is saved in validation_parts/ as soon as it ends, so that a stopped run loses only
-    the batches in flight and, started again with the same arguments, computes only the others. With hours, no group is started after that
-    many hours, and the runs are joined over the complete groups. The batches are joined in the order of the trajectories, so that the
-    result does not depend on the order in which they ended; the saved batches are removed once every group is complete"""
-    import shutil
+    the groups in a fixed random order. Each batch is saved as soon as it ends, with the fingerprint of its inputs (batch_fingerprint), in a
+    folder of validation_parts/ named by the fingerprint of every batch, so that a stopped run loses only the batches in flight and, started
+    again with the same inputs, computes only the others, while a run with other inputs takes another folder. A batch is loaded only if its
+    fingerprint matches, and a file of the folder that does not match is left in place and stops the run. With hours, no group is started
+    after that many hours, and the runs are joined over the complete groups. The batches are joined in the order of the trajectories, so
+    that the result does not depend on the order in which they ended. The saved batches are kept: they hold the values of every trajectory
+    after 10 ms, from which every statistic of the file can be computed again"""
     from multiprocessing import Pool
     from . import manifold as MF, optimize as O
     x = np.array(O.load(directory, O.filename("optimum", start))["refinement"]["x"], float)
     workers = workers or MF.WORKERS
-    cld = Cloud(problem, start, VALIDATION_COUNT)
+    cld = Cloud(problem, start, VALIDATION_COUNT, campaign="validation")
     more = {}
 
     def own(change):                                     # more axial levels apply to the start too, drawn with the same numbers
         if "levels" not in change:
             return cld
         if change["levels"] not in more:
-            more[change["levels"]] = Cloud(problem, start, VALIDATION_COUNT, change["levels"])
+            more[change["levels"]] = Cloud(problem, start, VALIDATION_COUNT, change["levels"], campaign="validation")
         return more[change["levels"]]
     idx = np.arange(len(cld))
     k = at_10ms(output_times())
     runs = [("reference", {})] + [(key, change) for key, _, change in VALIDATION]
-    parts = os.path.join(directory, "validation_parts", "%s_count%d_mode%d_batch%d" % (start, len(idx), VALIDATION_MODE, VALIDATION_BATCH))
-    os.makedirs(parts, exist_ok=True)
-    jobs, owner, group, paths, ids = [], [], [], [], []
+    jobs, owner, group, names, ids, prints = [], [], [], [], [], []
     runner = Runner(None, problem)
     for r, (key, change) in enumerate(runs):
         batches = runner.jobs(own(change), x, idx, True, True, VALIDATION_MODE, change.get("nodes", NODES), change.get("levels", OB.LEVELS),
@@ -881,15 +1124,21 @@ def run_validation(problem, directory, start="default", workers=None, hours=None
             jobs.append(job)
             owner.append(r)
             group.append(b)
-            paths.append(os.path.join(parts, "%s_%04d.npz" % (key, b)))
+            names.append("%s_%04d.npz" % (key, b))
             ids.append(idx[b * VALIDATION_BATCH:(b + 1) * VALIDATION_BATCH])
+            prints.append(batch_fingerprint(job, key, change, k, ids[-1]))
+    parts, signature = validation_folder(directory, start, len(idx), [run for run, _ in runs], prints)
+    os.makedirs(parts, exist_ok=True)
+    paths = [os.path.join(parts, name) for name in names]
     groups = max(group) + 1
     rank = np.argsort(np.random.default_rng(VALIDATION_MODE).permutation(groups))     # the place of each group in the queue
     done = {}
     for i in range(len(jobs)):
-        part = _load_batch(paths[i], ids[i])
+        part = _load_batch(paths[i], ids[i], prints[i])
         if part is not None:
             done[i] = part
+        elif os.path.exists(paths[i]):
+            raise RuntimeError("%s holds a batch of other inputs: it is kept, and the validation stops" % paths[i])
     todo = sorted((i for i in range(len(jobs)) if i not in done), key=lambda i: (rank[group[i]], owner[i]))
     print("validation: %d runs, %d batches in %d groups, %d found in %s, %d to compute on %d processes"
           % (len(runs), len(jobs), groups, len(done), parts, len(todo), workers), flush=True)
@@ -906,7 +1155,7 @@ def run_validation(problem, directory, start="default", workers=None, hours=None
     if todo:
         with Pool(workers) as pool:
             for m, (i, out, info) in enumerate(pool.imap_unordered(_validation_batch, queue(), chunksize=1)):
-                _save_batch(paths[i], out, info, ids[i])
+                _save_batch(paths[i], out, info, ids[i], prints[i])
                 done[i] = (out, info)
                 print("validation batch %d of %d (%s, group %d): %.0f s, %.1f h elapsed" % (m + 1, len(todo), runs[owner[i]][0], group[i],
                                                                                          info["wall"], (time.time() - t0) / 3600), flush=True)
@@ -923,24 +1172,28 @@ def run_validation(problem, directory, start="default", workers=None, hours=None
                     build_cpu_s=sum(f["build_cpu"] for f in infos), max_process_gb=max(f["maxrss_gb"] for f in infos))
         result[key] = (n, cost)
     ref, cost = result["reference"]
-    m0, e0 = cld.mean(ref, used)
-    out = dict(x=x.tolist(), start=start, mode=VALIDATION_MODE, workers=workers, seconds=time.time() - t0, streams=list(STREAMS),
-               cloud=len(cld), batch=VALIDATION_BATCH, groups=groups, complete_groups=len(complete), deadline_hours=hours,
+    m0, e0, f0 = cld.estimate(ref, used)
+    represented = int(np.count_nonzero(np.bincount(cld.atom[used], minlength=len(cld.weights))))
+    out = dict(x=x.tolist(), start=start, campaign=cld.campaign, mode=VALIDATION_MODE, workers=workers, seconds=time.time() - t0,
+               streams=list(STREAMS), cloud=len(cld), batch=VALIDATION_BATCH, groups=groups, complete_groups=len(complete),
+               deadline_hours=hours, fingerprint=signature, atoms=len(cld.weights), atoms_represented=represented,
                trajectories=int(len(used)), significance=SIGNIFICANCE,
-               reference=dict(n_10ms=m0, sem=e0, trapped=float(np.mean(~np.isnan(ref))), cost=cost))
+               reference=dict(n_10ms=m0, sem=e0, trapped=f0, trapped_unweighted=float(np.mean(~np.isnan(ref))), cost=cost))
     for key, what, _ in VALIDATION:
         n, cost = result[key]
-        m, e = cld.mean(n, used)
-        d, de = cld.mean(n - ref, used)                                       # nan unless trapped in both
+        m, e, f = cld.estimate(n, used)
+        c = cld.contrast(n, ref, used)
+        d, de = c["difference"], c["difference_sem"]
         both = ~np.isnan(n) & ~np.isnan(ref)
         ea, eb = cld.mean(np.where(both, ref, np.nan), used)[1], cld.mean(np.where(both, n, np.nan), used)[1]
         out[key] = dict(what=what, n_10ms=m, sem=e, difference=d, difference_sem=de, difference_relative=d / m0,
-                        difference_relative_sem=de / m0, within=bool(abs(d) <= SIGNIFICANCE * de), unpaired_sem=float(np.hypot(e0, e)),
-                        pairs=int(both.sum()), correlation=float((ea ** 2 + eb ** 2 - de ** 2) / (2 * ea * eb)),
-                        correlation_pearson=float(np.corrcoef(ref[both], n[both])[0, 1]), trapped=float(np.mean(~np.isnan(n))), cost=cost)
+                        difference_relative_sem=de / m0, within=bool(abs(d) <= SIGNIFICANCE * de), common_difference=c["common"],
+                        common_difference_sem=c["common_sem"], unpaired_sem=float(np.hypot(e0, e)), pairs=int(both.sum()),
+                        trapped_both=c["survival_both"], correlation=float((e0 ** 2 + e ** 2 - de ** 2) / (2 * e0 * e)),
+                        common_correlation=float((ea ** 2 + eb ** 2 - c["common_sem"] ** 2) / (2 * ea * eb)),
+                        correlation_pearson=float(np.corrcoef(ref[both], n[both])[0, 1]), trapped=f,
+                        trapped_unweighted=float(np.mean(~np.isnan(n))), cost=cost)
     O.save(directory, O.filename("validation", start), out)
-    if len(complete) == groups:
-        shutil.rmtree(parts)
 
 
 def run_map(problem, directory, previous, workers=None):
@@ -953,7 +1206,7 @@ def run_map(problem, directory, previous, workers=None):
     x, x9 = np.array(opt["refinement"]["x"]), np.array(q9["refinement"]["x"])
     D = opt["settings"]["Delta_MHz"] / q9["settings"]["Delta_MHz"] * np.array(qs["detunings"])
     R = opt["settings"]["ratio"] / q9["settings"]["ratio"] * np.array(qs["ratios"])
-    cld = Cloud(problem, "default", MAP_COUNT)
+    cld = Cloud(problem, "default", MAP_COUNT, campaign="map")
     k = at_10ms(output_times())
     same = bool(np.array_equal(x, x9))
     runs, where, ys = [], [], []
@@ -984,12 +1237,13 @@ def run_evaluate(problem, directory, source, chapter=8, start="default", workers
     """the cloud at the settings of the optimum of chapter chapter (results folder source), without a search, from the start and with the
     atoms of chapter 9: count trajectories to 10 ms in the force of each trajectory's axial state, and a stratified subset of about control
     of them (all of them with control None), with the same random numbers, in the force of chapter 9 shared by the trajectories of an atom;
-    <n>(t) with its standard error, the survival and the losses, the internal populations after 10 ms, the paired difference of the two forces
-    after 10 ms, and the time each run took; written to directory/evaluation.json"""
+    <n>(t) with its standard error, the survival and the losses, the internal populations after 10 ms, the difference of the two forces after
+    10 ms (contrast), and the time each run took; the trajectories draw from the stream of the campaign evaluation, in mode 4. Written to
+    directory/evaluation.json"""
     import contextlib
     from . import optimize as O
     x, record = OB.evaluation_settings(problem, source, chapter)
-    cld = Cloud(problem, start, count)
+    cld = Cloud(problem, start, count, campaign="evaluation")
     sub = np.arange(len(cld)) if control is None else cld.subset(control)
     times = output_times()
     k = at_10ms(times)
@@ -1001,22 +1255,26 @@ def run_evaluate(problem, directory, source, chapter=8, start="default", workers
         shared = runner.run(cld=cld, x=x, idx=sub, mode=4, force="start")
         t2 = time.time()
     summary = _summary(cld, state, times, details=True)
-    take = np.maximum(np.bincount(cld.atom[sub], minlength=len(cld.weights)), 1)
+    take = np.bincount(cld.atom[sub], minlength=len(cld.weights))
     n_shared, sem_shared, kept_shared = stratified(shared["n"], cld.atom[sub], cld.weights, take)
-    d, de = cld.mean(shared["n"][k] - state["n"][k][sub], sub)
+    c = cld.contrast(shared["n"][k], state["n"][k][sub], sub)
     out = OB.evaluation_record(problem, x, record, start, files)
     model = problem.describe_model()
     model["trajectories"] = dict(nodes=NODES, step_us=STEP_US, force=FORCE, count=len(cld))
     out.update(chapter=10, model=model, trajectories=len(cld), times_us=times.tolist(), n_t=summary["n_t"], sem_t=summary["sem_t"],
                survival_t=summary["kept_t"], n_10ms=summary["n_10ms"], n_10ms_uncertainty=summary["sem_10ms"],
-               uncertainty="the standard error of the stratified mean of the trajectories", survival_10ms=1 - summary["lost_10ms"],
+               uncertainty="the standard error of the mean over the atoms still trapped, the fluctuation of their number included",
+               survival_10ms=1 - summary["lost_10ms"],
                lost_by_10ms=summary["lost_by_10ms"], P0_10ms=summary["P0_10ms"], internal_10ms=summary["internal"],
                photons=summary["photons"], balance_10ms_uK=summary["balance_10ms_uK"], balance_10ms_sem_uK=summary["balance_10ms_sem_uK"],
                shared_force=dict(force="start", trajectories=int(len(sub)), n_t=n_shared.tolist(), sem_t=sem_shared.tolist(),
                                  survival_t=kept_shared.tolist(), n_10ms=float(n_shared[k]), sem_10ms=float(sem_shared[k]),
-                                 survival_10ms=float(kept_shared[k]), difference_10ms=d, difference_10ms_sem=de,
-                                 difference="<n> after 10 ms in the shared force less that in the force of each axial state, over the same "
-                                            "trajectories"),
+                                 survival_10ms=float(kept_shared[k]), difference_10ms=c["difference"],
+                                 difference_10ms_sem=c["difference_sem"], difference_10ms_common=c["common"],
+                                 difference_10ms_common_sem=c["common_sem"],
+                                 difference="<n> after 10 ms in the shared force less that in the force of each axial state, each over the "
+                                            "atoms still trapped in its own run, on the same trajectories, with the standard error of the "
+                                            "pairs; common: the mean difference over the trajectories trapped in both"),
                seconds=dict(state=t1 - t0, shared=t2 - t1))
     O.save(directory, "evaluation.json", out)
     return out

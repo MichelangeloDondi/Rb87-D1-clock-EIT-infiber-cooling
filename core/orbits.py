@@ -31,11 +31,13 @@ the atoms of the loaded cloud on the orbits of V alone, each weighted with the a
 
 The local quantities. At each of RADII radii from the axis to the wall of the core, which the orbits of Eq. (2) can reach, local() solves the
 master equation of chapter 8 for an atom at rest there, on LEVELS axial levels (fewer where the site keeps fewer), from the start of chapter
-8. Its relaxation, from one Krylov space of
-core.lindblad, gives w = -(d<n>/dt) / e along the curve <n>(t) as a function of the excess, from where the excess first falls to where it
+8. Its relaxation, marched in time with a Krylov space of core.lindblad for each span of the curve (relaxation), or computed in the whole
+space of the density matrices where the site keeps at most seven levels (exact_curve), gives w = -(d<n>/dt) / e along the curve <n>(t) as a
+function of the excess, from where the excess first falls to where it
 reaches FLOOR of its initial value, so that Eq. (1) reproduces the relaxation of an atom at rest, including its departures from a single
 exponential; below that, and for an atom below n_s(r), w is the rate at the smallest excess tabulated. The fraction of atoms lost, recoiled
-above the bound levels, follows in the same way the local loss rate at the same excess. Between the radii, n_s and the rates are interpolated
+above the bound levels, is the integral of the outgoing flux, which is never negative; it gives in the same way the local loss rate at the
+same excess. Between the radii, n_s and the rates are interpolated
 linearly. The axial populations of an atom are those of the atom at rest at the same <n>: along the curve of its site between n_s and the
 start, a mixture of the stationary distribution with the ground level below n_s, and the thermal distribution of its <n> above the start of
 the site (an atom from the edge of the cloud passing the axis). Its internal populations, which hardly vary across the core, are those of
@@ -75,10 +77,34 @@ SAMPLES = 512                       # points of each orbit over one radial perio
 FINE_US = 0.2                       # time step of the velocity Verlet integration of the orbits in the force of Eq. (2)
 FORCE = "start"                     # Eq. (2) closed with the thermal start of each atom; None: the force of V alone
 TABLE_POINTS = 257                  # radii of the table of the axial levels of Eq. (2), uniform from the axis to the wall, 0.09 um apart
-SHIFT_US = 1.0e3                    # shift of the Krylov space of the local relaxation (core.manifold.SHIFT_US)
-CHECKED_US = 50.0                   # the Krylov difference of the curves is taken from this time on, after the fastest transients
+SHIFT_US = 1.0e3                    # shift of the Krylov space of the stationary state and the slowest rates (core.manifold.SHIFT_US)
+CURVE_TOL = 1e-5                    # largest difference of the populations of the curve, relative to its trace, from KRYLOV_CHECK fewer vectors
+FALL_TOL = 1e-3                     # largest fall of the fraction lost along a relaxation curve, relative to its largest value until then,
+LOST_FLOOR = CURVE_TOL              # beyond an absolute CURVE_TOL. The fraction lost is one minus the trace of the kept levels, so it is
+                                    # resolved only to the tolerance of the populations. The start of each span carries their error, and its
+                                    # smallest eigenvalue reaches -8e-5 of the trace near the axis. The fraction lost then falls by up to 1.5e-7
+                                    # at the optimum of chapter 9 and 1.4e-6 at a point of its scans, in spaces that agree with 6 fewer vectors
+                                    # within 1e-8, an error common to both. Projecting each start onto the density matrices removes the falls
+                                    # but adds up to 1e-3 to the trace
+CURVE_GROWTH = 4                    # the largest Krylov space of a span that keeps a single time, in units of the dimension m
+CURVE_LAST_TOL = 1e-4               # the largest difference of the populations accepted at a single time in that space, where
+                                    # CURVE_TOL fails at outer radii: 1.5e-5 with 2m vectors at 1.87 ms, 1.1e-5 with 4m at 1.47 ms
 SETTLE_MAX_US = 50.0                # the longest coherent transient after the light is switched on, during which an atom follows its start
 CURVE_US = np.geomspace(1.0, 1.0e5, 241)          # times of the local relaxation curves
+TRACE_TOL = 1e-2                    # the largest departure from one of the trace of the levels plus the fraction lost, at every time of a
+                                    # span: far above the errors accumulated along the curves of the maps (below 1e-3), and far below the
+                                    # values of a space whose projected generator grows, which a closed space is not compared to reject
+CURVE_HALVINGS = 6                  # the step to a time of the curve that no space keeps is halved up to this many times, the state
+                                    # advancing by internal steps of that length on spaces built at each: at the wall of the core in the
+                                    # corner (6, 5) of chapter 9's map the space of 90 vectors grows over a step of 106 us at 2.26 ms
+EXACT_DIM = 1764                    # the largest density matrix (stored entries) whose curve is computed in the whole space (exact_curve):
+                                    # seven axial levels, the two outer radii of the core. At the corner (6, 5) of chapter 9's map the marched
+                                    # curves there miss the trace plus the fraction lost by 2e-4 and 3e-4, the whole space by 6e-9 and 3e-8,
+                                    # in about the same time; ten levels (3600 entries) would take several times longer than the marched curve
+EXACT_CHECK_US = (1.0e5,)           # the times at which the exponential of the whole generator checks exact_curve: the last one, where the
+                                    # error of the expansion in eigenvectors grows most (5e-9 at the wall, 1e-11 at 100 us)
+EXACT_TOL = 1e-6                    # the largest difference of exact_curve from that exponential, in the populations relative to the trace
+                                    # and in the fraction lost, and the largest departure from one of the trace plus the fraction lost
 EXCESS = np.geomspace(1e-8, 1e2, 2001)            # the excesses at which w and the loss rate are tabulated
 FLOOR = 1e-4                        # the tables follow the relaxation down to this fraction of the initial excess
 OCCUPATIONS = np.concatenate([[0.0], np.geomspace(1e-6, 30.0, 400)])   # the <n> at which the axial populations are tabulated
@@ -330,11 +356,192 @@ def _monotone(e, dn, floor):
     return np.array(rows[::-1], int)                                         # in increasing excess
 
 
+def propagate(G, beta, times):
+    """the coefficients exp(t G) beta e_1 of the states of a Krylov space at the times t, and their integrals from 0 to t, from the
+    exponential of the matrix augmented by beta e_1. Each time is exponentiated on its own, so that the result at a time does not depend on
+    the other times asked for. A space whose projected generator grows, or whose exponential leaves the range of floating point, returns
+    values that are not finite or that differ from those of fewer vectors, and relaxation() rejects it"""
+    kk = len(G)
+    A = np.zeros((kk + 1, kk + 1), complex)
+    A[:kk, :kk], A[0, kk] = G, beta
+    with np.errstate(over="ignore", invalid="ignore"):
+        E = [sla.expm(tt * A) for tt in times]
+    return np.array([e[:kk, 0] * beta for e in E]), np.array([e[:kk, kk] for e in E])
+
+
+def relaxation(L, rho0, m=LB.KRYLOV_DIM):
+    """the relaxation curve at CURVE_US: the populations, their time derivatives, the outgoing flux and the fraction lost, marched in
+    time. Each span of the curve has its own Krylov space of core.lindblad, built on the state at the end of the previous span, with
+    the shift a quarter of the geometric mean of its times counted from there: one space built on the start with a long shift
+    misrepresents the transients of the first hundred microseconds, where the motional coherences oscillate at the axial frequency, and
+    so does a larger space, through spurious Ritz values. The span keeps the times, from its first one, at which its space agrees with
+    KRYLOV_CHECK fewer vectors within CURVE_TOL in the populations (relative to the trace). The fraction lost is the outgoing flux
+    (Lindblad.outflow), which is not negative for a density matrix, integrated exactly along the curve of each space (propagate); the
+    span also ends before the fraction lost turns negative or falls by more than FALL_TOL of itself, or the trace plus the fraction
+    lost leaves one by more than TRACE_TOL. The next span is planned twice as long as the times kept, at most a decade; a space that
+    keeps no time is built again on half as many, and at a single time with twice and then CURVE_GROWTH times the vectors, which keeps
+    it within CURVE_LAST_TOL. Where no space keeps the time, the step to it is halved, up to CURVE_HALVINGS times, and the state
+    advances by internal steps of that length, each on a space built at its start that must pass the same checks, a halving more where
+    one fails; the loss along them joins that of the next time of the curve. The loss of the trace and the difference of the fraction
+    lost from fewer vectors are kept as checks, the second also at every time (lost_err_t), accumulated over the spans. spans records
+    every space kept, with its halvings, whether CURVE_LAST_TOL was used and whether its time is internal"""
+    t = CURVE_US
+    decade = int(round((len(t) - 1) / np.log10(t[-1] / t[0])))
+    pops = dpops = None
+    flux, gain, lost_err = np.zeros(len(t)), np.zeros(len(t)), np.zeros(len(t))
+    err_before = 0.0
+    spans = []
+    x, t_x, k, width, mm = rho0, 0.0, 0, decade, m
+    sub, h, carry, inner = 0, 0.0, 0.0, 0                  # the halvings of the step to t[k], the internal step, the loss along them, their number
+    while k < len(t):
+        idx = np.arange(k, min(k + width, len(t)))
+        ts = t[idx] - t_x if not sub else np.array([h])
+        gamma = 0.25 * np.sqrt(ts[0] * ts[-1])
+        beta, V, Hm = L.krylov(x, gamma, mm)
+        n = len(V)
+        D = np.array([np.concatenate([np.diag(L.block(v, b)) for b in range(len(L.n))]) for v in V])
+        F = np.array([L.outflow(v) for v in V])
+
+        def part(kk):
+            """populations, derivatives, flux, the fraction lost since the previous time and the coefficients of the states, from the
+            first kk vectors; a singular projection returns values that are not finite, which the checks reject"""
+            try:
+                G = (np.eye(kk) - np.linalg.inv(Hm[:kk, :kk])) / gamma
+            except np.linalg.LinAlgError:
+                nan = np.full((len(ts), D.shape[1]), np.nan)
+                return nan, nan, np.full(len(ts), np.nan), np.full(len(ts), np.nan), np.full((len(ts), kk), np.nan)
+            C, I = propagate(G, beta, np.concatenate([[0.0], ts]))
+            C = C[1:]                                      # the coefficients of the states, and I their integrals from the start of the span
+            return (np.real(C @ D[:kk]), np.real(C @ G.T @ D[:kk]), np.real(C @ F[:kk]), np.real(np.diff(I, axis=0) @ F[:kk]), C)
+        p, dp, fl, lost, C = part(n)
+        tr = p.sum(axis=1)
+        sound = np.isfinite(p).all(axis=1) & np.isfinite(dp).all(axis=1) & np.isfinite(fl) & np.isfinite(lost) & (tr > 0)
+        if n < mm:                                         # the space closed: it is invariant under the resolvent, and the curve exact
+            err_p, err_l = np.where(sound, 0.0, np.inf), np.zeros(len(ts))
+        else:
+            p2, _, _, lost2, _ = part(n - LB.KRYLOV_CHECK)
+            with np.errstate(invalid="ignore", divide="ignore"):
+                err_p = np.where(sound, np.max(np.abs(p - p2), axis=1) / np.where(sound, tr, 1.0), np.inf)
+            err_l = np.abs(np.cumsum(lost - lost2))
+        before = gain[:k].sum() + carry
+        cum = before + np.cumsum(lost)                     # the fraction lost along the span
+        top = np.maximum.accumulate(np.concatenate([[before], cum]))[1:]
+        lost_ok = (cum >= -LOST_FLOOR) & (top - cum <= FALL_TOL * top + LOST_FLOOR) & (np.abs(p.sum(axis=1) + cum - 1) <= TRACE_TOL)
+        good = (err_p <= CURVE_TOL) & lost_ok
+        keep = len(good) if good.all() else int(np.argmin(good))          # the times kept, from the first one
+        if keep == 0 and (width > 1 or mm < CURVE_GROWTH * m):
+            width, mm = (width // 2, mm) if width > 1 else (1, 2 * mm)
+            continue
+        last = keep == 0 and err_p[0] <= CURVE_LAST_TOL and lost_ok[0]
+        if last:
+            keep = 1                                       # a single time in the largest space, within CURVE_LAST_TOL
+        if keep == 0 and sub < CURVE_HALVINGS and inner < 4 * 2 ** CURVE_HALVINGS:
+            sub, h, width, mm = sub + 1, 0.5 * ts[0], 1, m  # the step halved: internal steps, on spaces built from the present state
+            continue
+        if keep == 0:
+            raise LB.SolverError("the relaxation curve at %.3g us differs by %.1e in the populations and %.1e in the fraction lost from "
+                                 "%d fewer of %d Krylov vectors, at a single time after %d halvings of the step, where the fraction lost is "
+                                 "%.3e after %.3e at most" % (t[k], err_p[0], err_l[0], LB.KRYLOV_CHECK, mm, sub, cum[0], top[0]))
+        span = dict(shift_us=float(gamma), vectors=n, populations=float(err_p[:keep].max()), lost=float(err_l[keep - 1]),
+                    flux_min=float(fl[:keep].min()), last_tol=bool(last), halvings=sub)
+        x = L.hermitize(sum(c * v for c, v in zip(C[keep - 1], V)))
+        err_before += float(err_l[keep - 1])
+        if sub:                                            # an internal time: the state advances and nothing is stored
+            spans.append(dict(from_us=float(t_x + h), to_us=float(t_x + h), internal=True, **span))
+            carry += float(lost[0])
+            t_x, width, mm, inner = float(t_x + h), 1, m, inner + 1
+            if t[k] - t_x <= h * (1 + 1e-9):
+                sub = 0                                    # the time of the curve is within one internal step
+            continue
+        idx = idx[:keep]
+        if pops is None:
+            pops, dpops = np.zeros((len(t), p.shape[1])), np.zeros((len(t), p.shape[1]))
+        pops[idx], dpops[idx], flux[idx], gain[idx] = p[:keep], dp[:keep], fl[:keep], lost[:keep]
+        gain[idx[0]] += carry                              # with the loss at the internal times since the previous time
+        lost_err[idx] = err_before - float(err_l[keep - 1]) + err_l[:keep]   # the error of the fraction lost, accumulated along the curve
+        spans.append(dict(from_us=float(t[idx[0]]), to_us=float(t[idx[-1]]), internal=False, **span))
+        t_x, k, width, mm, carry, inner = float(t[idx[-1]]), int(idx[-1]) + 1, min(2 * keep, decade), m, 0.0, 0
+    lost_t = np.cumsum(gain)
+    return dict(pops=pops, dpops=dpops, flux=flux, lost_t=lost_t, lost_err_t=lost_err, krylov_error=max(sp["populations"] for sp in spans),
+                lost_error=float(sum(sp["lost"] for sp in spans)), trace_error=float(np.max(np.abs(1 - pops.sum(axis=1) - lost_t))),
+                spans=spans, method="krylov")
+
+
+def exact_curve(L, rho0):
+    """the relaxation curve at CURVE_US of a site with few levels, in the whole space of its density matrices, with the quantities of
+    relaxation(). The generator A and the outgoing flux F are matrices, from L.apply and L.outflow on the basis vectors. With A U = U Lambda
+    and U w = rho0, exp(t A) rho0 = U exp(t Lambda) w at every time at once, and the fraction lost is F U (t phi(t Lambda) w), with
+    phi(z) = (exp(z) - 1)/z, every mode kept. The exponential of A augmented by F (scipy's Pade, another algorithm on the same matrix)
+    checks the populations and the fraction lost at EXACT_CHECK_US within EXACT_TOL. U w must give rho0 back and the trace plus the
+    fraction lost must stay one, both within EXACT_TOL. The fraction lost must not fall, and every block of the density matrix must stay
+    Hermitian and positive within EXACT_TOL of the trace. A failed check raises. krylov_error and lost_error hold the differences from the
+    Pade exponential, trace_error the larger departure of the two identities"""
+    t = CURVE_US
+    n = len(rho0)
+    basis = np.eye(n, dtype=complex)
+    A = np.column_stack([L.apply(e) for e in basis])
+    F = np.array([L.outflow(e) for e in basis])
+    if not (np.isfinite(A).all() and np.isfinite(F).all() and abs(L.trace(rho0) - 1) < 1e-10):
+        raise LB.SolverError("the generator of a site of %d entries is not finite, or its start not of unit trace" % n)
+    lam, U = sla.eig(A)
+    w = sla.solve(U, rho0)
+    z = t[:, None] * lam
+    with np.errstate(over="ignore", invalid="ignore"):
+        X = (np.exp(z) * w) @ U.T
+        phi = np.ones_like(z)
+        np.divide(np.expm1(z), z, out=phi, where=z != 0)
+        lost = np.real((t[:, None] * phi * w) @ (F @ U))
+        pops = np.array([L.populations(x) for x in X])
+        dpops = np.array([L.populations(x) for x in X @ A.T])
+        flux = np.real(X @ F)
+    tr = pops.sum(axis=1)
+    if not (np.isfinite(pops).all() and np.isfinite(dpops).all() and np.isfinite(lost).all() and (tr > 0).all()):
+        raise LB.SolverError("the curve of a site of %d entries in its whole space is not finite, or its trace not positive" % n)
+    M = np.zeros((n + 1, n + 1), complex)
+    M[:n, :n], M[n, :n] = A, F
+    err_p, err_l = 0.0, 0.0
+    for tt in EXACT_CHECK_US:
+        k = int(np.argmin(np.abs(t - tt)))
+        y = sla.expm(t[k] * M)[:, :n] @ rho0
+        err_p = max(err_p, float(np.max(np.abs(L.populations(y[:n]) - pops[k])) / tr[k]))
+        err_l = max(err_l, float(abs(np.real(y[n]) - lost[k])))
+    closure = max(float(np.max(np.abs(tr + lost - 1))), float(np.max(np.abs(U @ w - rho0))))
+    herm = max(float(np.max(np.abs(x - L.hermitize(x)))) for x in X)
+    low = min(float(np.linalg.eigvalsh(L.block(L.hermitize(x), b))[0] / tr[i]) for i, x in enumerate(X) for b in range(len(L.n)))
+    fall = float(np.max(np.maximum.accumulate(lost) - lost))
+    if not (err_p <= EXACT_TOL and err_l <= EXACT_TOL and closure <= EXACT_TOL and fall <= EXACT_TOL and herm <= EXACT_TOL
+            and low >= -EXACT_TOL and lost[0] >= -EXACT_TOL):
+        raise LB.SolverError("the curve of a site of %d entries in its whole space differs from the Pade exponential by %.1e and %.1e, "
+                             "misses the trace plus the fraction lost by %.1e, or has a fall of %.1e, a Hermitian defect of %.1e or an "
+                             "eigenvalue of %.1e" % (n, err_p, err_l, closure, fall, herm, low))
+    return dict(pops=pops, dpops=dpops, flux=flux, lost_t=lost, lost_err_t=np.full(len(t), err_l), krylov_error=err_p, lost_error=err_l,
+                trace_error=closure, spans=[dict(dimension=n, hermitian=herm, smallest=low)],
+                method="exact")
+
+
+def lost_checked(lost_t, err_t, r_um):
+    """the fraction lost along a relaxation curve with its falls removed, so that it never falls, and its largest fall beyond LOST_FLOOR
+    relative to itself, the lost_fall of local(). The fraction lost must start above -LOST_FLOOR, stay
+    below 1, and fall by at most FALL_TOL of its largest value until then, beyond LOST_FLOOR and err_t, its difference from KRYLOV_CHECK
+    fewer vectors accumulated along the curve: a fall within that error is numerical. Near the wall of the core the fraction lost is
+    2e-5 after 50 us at the detunings and probe ratios of the lower corner of chapter 9's map, and it falls by 1.3e-5, within its
+    error of 1.1e-5 plus LOST_FLOOR. Without err_t that fall raised, and those settings gave no value. Wherever it did not raise,
+    the curve is the same"""
+    top = np.maximum.accumulate(lost_t)
+    fall = float(np.max(np.maximum(top - lost_t - LOST_FLOOR, 0.0) / np.maximum(top, LOST_FLOOR)))
+    beyond = float(np.max(np.maximum(top - lost_t - LOST_FLOOR - err_t, 0.0) / np.maximum(top, LOST_FLOOR)))
+    if lost_t[0] < -LOST_FLOOR or lost_t[-1] >= 1 or beyond > FALL_TOL:
+        raise LB.SolverError("the fraction lost at %.2f um leaves [0, 1) or falls by %.1e of itself beyond its error" % (r_um, beyond))
+    return np.maximum(top, 0.0), fall
+
+
 def local(problem, s, r_um, start="default", levels=LEVELS, m=LB.KRYLOV_DIM, nodes=None):
     """the quantities of Eq. (1) at the radius r_um for the settings s: the stationary <n> n_s with its loss rate (1/us) and populations, the
-    start n0, the relaxation curve (<n>, the fraction lost, the axial and internal populations at CURVE_US), the rates w and g (1/us) of
-    Eq. (1) and of the loss at the excesses EXCESS, the largest relative difference of <n> from CHECKED_US on with KRYLOV_CHECK fewer Krylov
-    vectors, and the slowest eigenvalues (1/ms)"""
+    start n0, the relaxation curve (<n>, the fraction lost, the axial and internal populations at CURVE_US, from relaxation()), the rates w
+    and g (1/us) of Eq. (1) and of the loss at the excesses EXCESS, the differences of the curve from fewer Krylov vectors, and the slowest
+    eigenvalues (1/ms). A site of at most EXACT_DIM entries has its curve from exact_curve(), the others from relaxation(), and curve
+    names which. The fraction lost must stay in [0, 1) and fall by at most FALL_TOL of itself beyond its own error along the curve
+    (lost_checked); those falls are then removed, so that it never falls"""
     from . import manifold as MF
     site = cloud.Site(problem, r_um)
     L = site.build(s, min(levels, site.N), nodes)
@@ -346,25 +553,15 @@ def local(problem, s, r_um, start="default", levels=LEVELS, m=LB.KRYLOV_DIM, nod
     state = np.concatenate([np.repeat(np.arange(nb) + sum(blocks[:b]), N) for b, nb in enumerate(blocks)])   # its internal state
     to_level = (level[:, None] == np.arange(N)[None, :]).astype(float)
     to_state = (state[:, None] == np.arange(sum(blocks))[None, :]).astype(float)
-    D = np.array([np.concatenate([np.diag(L.block(v, b)) for b in range(len(blocks))]) for v in V])   # the populations of the basis
-
-    def curve(mm):
-        """the populations along the curve and their derivatives, from the first mm vectors: x(t) = beta V exp(t G) e_1"""
-        G = (np.eye(mm) - np.linalg.inv(Hm[:mm, :mm])) / SHIFT_US
-        Y = np.array([beta * sla.expm(t * G)[:, 0] for t in CURVE_US])
-        return np.real(Y @ D[:mm]), np.real(Y @ G.T @ D[:mm])
-    pops, dpops = curve(len(V))
+    c = exact_curve(L, rho0) if len(rho0) <= EXACT_DIM else relaxation(L, rho0, m)
+    pops, dpops, lost_t = c["pops"], c["dpops"], c["lost_t"]
+    lost_t, fall = lost_checked(lost_t, c["lost_err_t"], r_um)   # its falls removed: an atom is never gained (step_rates)
     tr, dtr = pops.sum(axis=1), dpops.sum(axis=1)
     n_t = pops @ level / tr
     dn = (dpops @ level - n_t * dtr) / tr
-    if len(V) < m:                                     # the space closed: it is invariant under the resolvent, and the curve exact
-        error = 0.0
-    else:
-        less = curve(len(V) - LB.KRYLOV_CHECK)[0]
-        late = CURVE_US >= CHECKED_US
-        error = float(np.max(np.abs(less @ level / less.sum(axis=1) - n_t)[late] / n_t[late]))
     p0 = MO.thermal(site.motion, N, par.STARTS[start][1])
-    n0, n_s, loss = float(p0 @ np.arange(N)), MF.occupation(L, x), L.loss_rate
+    n0, n_s = float(p0 @ np.arange(N)), MF.occupation(L, x)
+    loss = float(np.real(L.outflow(x) / L.trace(x)))                    # the loss rate of the stationary state, from its outgoing flux
     # the transient after the light is switched on: <n> oscillates, at the axial frequency, for some microseconds; the tables begin where
     # <n> falls for good, or at SETTLE_MAX_US
     late = np.nonzero(n_t - n_s <= FLOOR * (n0 - n_s))[0]
@@ -375,15 +572,19 @@ def local(problem, s, r_um, start="default", levels=LEVELS, m=LB.KRYLOV_DIM, nod
     if len(rows) >= 2:
         ek = (n_t - n_s)[rows]
         w = np.interp(np.log(EXCESS), np.log(ek), -dn[rows] / ek)
-        g = np.interp(np.log(EXCESS), np.log(ek), -dtr[rows] / tr[rows])
+        g = np.interp(np.log(EXCESS), np.log(ek), np.maximum(c["flux"][rows], 0.0) / (1 - lost_t[rows]))
     else:                                              # no relaxation from above: the slowest rate of the site, and its loss rate
         rates = -lam.real[np.abs(lam) > 1e-12]
         w, g = np.full(len(EXCESS), rates.min() if len(rates) else 0.0), np.full(len(EXCESS), loss)
     return dict(r_um=float(r_um), p=site.p, N=N, blocks=blocks, n0=n0, P_start=p0, n_s=n_s, loss_per_us=loss,
-                P_s=MF.motional_populations(L, x), I_s=np.concatenate(MF.internal_populations(L, x)), n_t=n_t, lost_t=1 - tr,
-                P_t=(pops @ to_level) / tr[:, None], I_t=(pops @ to_state) / tr[:, None], rows=rows, settle_us=float(CURVE_US[k0]), w=w,
-                g=g, krylov_error=error,
-                energies_kHz=site.motion.energies(N) / T.TWO_PI * 1e3, slowest_per_ms=(lam[:8] * 1e3).tolist())
+                loss_rayleigh_per_us=float(L.loss_rate), P_s=MF.motional_populations(L, x), I_s=np.concatenate(MF.internal_populations(L, x)),
+                n_t=n_t, lost_t=lost_t, P_t=(pops @ to_level) / tr[:, None], I_t=(pops @ to_state) / tr[:, None], rows=rows,
+                settle_us=float(CURVE_US[k0]), w=w, g=g, curve=c["method"], krylov_error=c["krylov_error"], lost_error=c["lost_error"],
+                trace_error=c["trace_error"], lost_fall=fall, energies_kHz=site.motion.energies(N) / T.TWO_PI * 1e3, slowest_per_ms=(lam[:8] * 1e3).tolist())
+
+
+def _local_job(args):
+    return local(*args)
 
 
 def step_rates(q, dt):
@@ -446,7 +647,6 @@ VALIDATION = (     # (key, what is compared, the change of the problem, the tole
     ("nodes", "emission pattern with 16 instead of 8 Gauss–Legendre nodes", dict(nodes=16), 2e-2),
     ("krylov", "Krylov space of 36 instead of 24 vectors", dict(m=36), 2e-2),
 )
-CURVES_TOL = 2e-2  # the largest relative change of a local relaxation curve, from CHECKED_US on, with the Krylov space of 18 vectors
 
 
 class OrbitProblem(d1.FieldProblem):
@@ -499,7 +699,15 @@ class OrbitProblem(d1.FieldProblem):
         if key not in _TABLES:
             if len(_TABLES) >= 4:
                 _TABLES.clear()
-            _TABLES[key] = [local(self, s, r, start, self.levels, self.m, self.nodes) for r in self.radii]
+            jobs = [(self, s, r, start, self.levels, self.m, self.nodes) for r in self.radii]
+            workers = getattr(self, "radial_workers", 1)
+            import multiprocessing as mp
+            if workers > 1 and mp.current_process().name == "MainProcess":     # the radii in parallel, for one evaluation at a time
+                from concurrent.futures import ProcessPoolExecutor
+                with ProcessPoolExecutor(min(workers, len(jobs))) as pool:
+                    _TABLES[key] = list(pool.map(_local_job, jobs))
+            else:
+                _TABLES[key] = [_local_job(job) for job in jobs]
         return _TABLES[key]
 
     def _geometry(self, start):
@@ -688,7 +896,7 @@ def run_orbits(problem, directory, starts=None):
                            n_10ms=float(np.interp(np.log(T.T_COOL_US), np.log(CURVE_US), q["n_t"])),
                            w_first_per_ms=float(-np.log(max(np.interp(np.log(1e3), np.log(CURVE_US), q["n_t"]) - q["n_s"], 1e-12)
                                                         / (q["n0"] - q["n_s"]))),
-                           w_slow_per_ms=float(q["w"][0] * 1e3), krylov_error=q["krylov_error"]) for q in tables]
+                           w_slow_per_ms=float(q["w"][0] * 1e3), curve=q["curve"], krylov_error=q["krylov_error"]) for q in tables]
         # three orbits of the smallest angular momentum, which pass closest to the axis, reaching from the axis to 0.3, 0.6 and 0.9 times
         # the cut, each from its first phase, at the outer turning point, on the atom's own orbit in the force of the problem
         n_s = np.array([q["n_s"] for q in tables])

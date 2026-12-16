@@ -139,7 +139,7 @@ The rows without a letter in the table under the scheme are the couplings of the
 
 ![Optimization maps](images/fig2_map.png)
 
-*__Fig. 9.2. Optimization maps.__ ⟨n⟩ of the moving cloud after 10 ms (a) and in the stationary state (b) on a grid of <!--v:map_grid-->7 × 7<!--/v--> detunings and probe ratios around the optimum (star). The offset ε of the narrow resonance from the red sideband is held, as are δ_eff and f_A. R and B are held too. The powers therefore follow the detuning. White lines are contours.*
+*__Fig. 9.2. Optimization maps.__ ⟨n⟩ of the moving cloud after 10 ms (a) and in the stationary state (b) on a grid of <!--v:map_grid-->7 × 7<!--/v--> detunings and probe ratios around the optimum (star). The offset ε of the narrow resonance from the red sideband is held, as are δ_eff and f_A. R and B are held too. The powers therefore follow the detuning. White lines are contours. Panels (c) and (d) show the same maps as surfaces, with the computed points as dots. Each face interpolates bilinearly between its four corners on logarithmic axes. Its color is that of (a) and (b) for its mean ⟨n⟩, shaded by its slope.*
 
 At small probe ratios the cooling does not reach its stationary value within 10 ms. The lowest stationary ⟨n⟩ of the map is <!--v:ss_low-->2.5 × 10⁻²<!--/v-->. It lies at r = <!--v:ss_low_ratio-->0.0612<!--/v-->, a weaker probe than at the optimum after 10 ms (Ω_p/Ω_c = <!--v:ratio-->0.113<!--/v-->).
 
@@ -147,7 +147,7 @@ At small probe ratios the cooling does not reach its stationary value within 10 
 
 At the settings of the optimum of chapter 8, the model of this chapter gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->7.0 × 10⁻²<!--/v--> for the moving cloud (Fig. 9.3a). The optimum lies at Δ/2π = <!--v:Delta-->37.6<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.113<!--/v-->, with the axial field B = <!--v:B-->+55 mG<!--/v-->. The optimum of chapter 8 lies at <!--v:Delta_prev-->32.4<!--/v--> MHz and <!--v:ratio_prev-->0.252<!--/v-->, with B = <!--v:B_prev-->+59 mG<!--/v-->. At the optimum of this chapter ⟨n⟩ after 10 ms is <!--v:factor-->0.28<!--/v--> times the value of the frozen cloud of chapter 8.
 
-A common change of the powers of the control and the probe by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.3<!--/v--> percent (Fig. 9.3b). In chapter 8 the rise is <!--v:power_tol_prev-->0.1<!--/v--> percent. Over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ_eff, ⟨n⟩ after 10 ms rises by at most <!--v:delta_flat-->9<!--/v--> percent (Fig. 9.3c). Along this scan the other coordinates of the search are held, ε among them. The optical powers therefore change with δ_eff. This scan is not one at fixed laboratory powers ([Limitations](../docs/LIMITATIONS.md)).
+A common change of the powers of the control and the probe by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.4<!--/v--> percent (Fig. 9.3b). In chapter 8 the rise is <!--v:power_tol_prev-->0.1<!--/v--> percent. Over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ_eff, ⟨n⟩ after 10 ms rises by at most <!--v:delta_flat-->8<!--/v--> percent (Fig. 9.3c). Along this scan the other coordinates of the search are held, ε among them. The optical powers therefore change with δ_eff. This scan is not one at fixed laboratory powers ([Limitations](../docs/LIMITATIONS.md)).
 
 ![Cooling at the optimum and its tolerances](images/fig3_optimum.png)
 
@@ -155,11 +155,11 @@ A common change of the powers of the control and the probe by <!--v:power_step--
 
 ### Cooling dynamics
 
-This chapter reports the initial temperature of 200/30 µK (radial/axial), with the optimum of Table 9.3. At this optimum the narrow dressed state is γ₊/2π = <!--v:width-->58.53<!--/v--> kHz wide. The computed fraction of atoms lost in 10 ms is negative, and its magnitude is <!--v:lost-->below 10⁻⁴<!--/v-->. This chapter therefore sets no bound on the loss ([Limitations](../docs/LIMITATIONS.md#cloud-selection-in-chapters-810)).
+This chapter reports the initial temperature of 200/30 µK (radial/axial), with the optimum of Table 9.3. At this optimum the narrow dressed state is γ₊/2π = <!--v:width-->58.53<!--/v--> kHz wide. A fraction <!--v:lost-->2.9 × 10⁻⁴<!--/v--> of the atoms is lost in 10 ms.
 
 ![Cooling dynamics](images/fig4_dynamics.png)
 
-*__Fig. 9.4. Cooling dynamics.__ (a) ⟨n⟩ of the moving cloud against time from 200/30 µK at its optimum. (b) The populations P_n of the axial levels at <!--v:dynamics_times-->0, 0.3, 1, 3 and 10<!--/v--> ms.*
+*__Fig. 9.4. Cooling dynamics.__ (a) ⟨n⟩ of the moving cloud against time from 200/30 µK at its optimum. (b) The populations P_n of the axial levels at <!--v:dynamics_times-->0, 0.3, 1, 3 and 10<!--/v--> ms, reconstructed from the ⟨n⟩ of each atom ([Appendix A](APPENDIX.md)).*
 
 ## Fano profile
 

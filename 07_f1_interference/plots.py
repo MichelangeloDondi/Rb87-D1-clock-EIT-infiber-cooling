@@ -164,9 +164,12 @@ def page_content():
         if "isotropic" in kinds:
             readme["doubling_text"] = ("With the tones held at their frequencies at the optimum, ⟨n⟩ after 10 ms doubles under a quasi-static field "
                                        "noise of %.1f mG rms in each Cartesian component or %.1f mG rms along the axis. In %s the values are %.1f "
-                                       "and %.1f mG. The paths through F′ = 1 thus change the tolerance to field noise by less than %s percent."
+                                       "and %.1f mG. The paths through F′ = 1 thus change the tolerance to field noise by less than %s percent. "
+                                       "These tolerances are model estimates. Across the fiber the model keeps the emission pattern of an axial "
+                                       "field and computes %d axial levels, scaled to %d by their ratio at zero tilt "
+                                       "([Known limitations](../../docs/LIMITATIONS.md#effects-omitted-from-the-cooling-models))."
                                        % (doubling["isotropic"], doubling["axial"], link6, doubling["isotropic_prev"], doubling["axial_prev"],
-                                          change))
+                                          change, O.load(RESULTS, "field.json")["tilted"]["levels"], O.load(RESULTS, "field.json")["tilted"]["N"]))
         else:
             readme["doubling_text"] = ("With the tones held at their frequencies at the optimum, ⟨n⟩ after 10 ms doubles under a quasi-static field "
                                        "noise of %.1f mG rms along the axis, against %.1f mG in %s: the paths through F′ = 1 change the tolerance "
