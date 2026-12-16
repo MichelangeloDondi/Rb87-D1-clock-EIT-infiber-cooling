@@ -37,7 +37,7 @@ This chapter derives cooling by electromagnetically induced transparency (EIT) o
 
 ### 0.1 Motivation
 
-An atom confined in a harmonic potential of frequency ω_z absorbs light on a carrier and on motional sidebands. The carrier leaves its motional state unchanged. The sidebands are displaced by multiples of ω_z and add or remove motional quanta. Resolved-sideband cooling drives the red sideband selectively and requires a transition narrower than the trap frequency [1, 2]. In the lattice of this study the natural linewidth of the D1 line of ⁸⁷Rb is Γ/2π = <!--v:Gamma-->5.75<!--/v--> MHz. It exceeds the axial trap frequency ω_z/2π = <!--v:omega_z-->301.24<!--/v--> kHz by a factor of <!--v:Gamma_over_wz-->19<!--/v-->, so the sidebands are not resolved. Cooling by electromagnetically induced transparency (EIT) creates a resolved resonance on this broad transition through the interference of two excitation paths [3–5]. It was first demonstrated with a trapped ion [6] and has since cooled long strings of ions [7] and neutral atoms in an optical lattice [8].
+An atom confined in a harmonic potential of frequency ω_z absorbs light on a carrier and on motional sidebands. The carrier leaves its motional state unchanged. The sidebands are displaced by multiples of ω_z and add or remove motional quanta. Resolved-sideband cooling drives the red sideband selectively and requires a transition narrower than the trap frequency [1, 2]. In the lattice of this study the natural linewidth of the D1 line of ⁸⁷Rb is Γ/2π = <!--v:Gamma-->5.75<!--/v--> MHz. It exceeds the axial trap frequency ω_z/2π = <!--v:omega_z-->301.24<!--/v--> kHz by a factor of <!--v:Gamma_over_wz-->19<!--/v-->, so the sidebands are not resolved. Cooling by electromagnetically induced transparency (EIT) creates a resolved resonance on this broad transition through the interference of two excitation paths [3–5]. It was first demonstrated with a trapped ion [6] and has since cooled long strings of ions [7]. With neutral atoms it has cooled a single atom in a dipole trap to the ground state of its axial motion [8] and atoms in an optical lattice [9].
 
 The chapter builds the theory in six steps, for a reader who knows quantum mechanics and the two-level atom and has not met EIT. This section recalls the driven two-level atom (Sect. 0.2). Each section ends with a short discussion, and the [appendix](APPENDIX.md) derives what the sections state as results. The table lists the sections that follow Sect. 0.2. The last three carry the theory to ⁸⁷Rb.
 
@@ -66,13 +66,13 @@ E_\pm = \hbar\frac{D \pm \sqrt{D^2 + \Omega^2}}{2}. \qquad (0.2)
 
 The coupling pushes the two levels apart, and at D = 0 they are split by ħΩ (Fig. 0.1a). Far from resonance, for |D| ≫ Ω the dressed state that continues |g⟩ is shifted by ħ(√(D² + Ω²) − |D|)/2 ≃ ħΩ²/4D. The shift is upward for a blue detuning and downward for a red one. This dressed state holds the excited-state population (Ω/2D)². The shift is the light shift, or AC Stark shift. The lattice light shifts every sublevel of the study in this way. Every off-resonant tone shifts the sublevels it couples.
 
-The excited state decays at the rate Γ. The optical Bloch equations add this decay to Eq. (0.1). In their stationary state the atom scatters photons at the rate [9]
+The excited state decays at the rate Γ. The optical Bloch equations add this decay to Eq. (0.1). In their stationary state the atom scatters photons at the rate [10]
 
 ```math
 \Gamma_\mathrm{sc} = \Gamma\rho_{ee} = \frac{\Gamma}{2}\frac{s}{1 + s}, \qquad s = \frac{2\Omega^2}{\Gamma^2 + 4D^2}, \qquad (0.3)
 ```
 
-with ρ_ee the excited-state population and s the saturation parameter. For a weak drive (s ≪ 1) the scattering rate is the Lorentzian Γ(Ω/2)²/(D² + Γ²/4) of full width Γ. Its peak Ω²/Γ on resonance is the unit S₀ of the excitation spectra of this study. Far from resonance the rate falls as ΓΩ²/4D², faster than the light shift. The ratio of the two is |D|/Γ (Fig. 0.1b). A far-detuned drive therefore shifts the ground state by much more than it broadens it [10].
+with ρ_ee the excited-state population and s the saturation parameter. For a weak drive (s ≪ 1) the scattering rate is the Lorentzian Γ(Ω/2)²/(D² + Γ²/4) of full width Γ. Its peak Ω²/Γ on resonance is the unit S₀ of the excitation spectra of this study. Far from resonance the rate falls as ΓΩ²/4D², faster than the light shift. The ratio of the two is |D|/Γ (Fig. 0.1b). A far-detuned drive therefore shifts the ground state by much more than it broadens it [11].
 
 ![The driven two-level atom](images/fig1_two_level.png)
 
@@ -96,9 +96,10 @@ EIT cooling uses such a level as its narrow resonance. In the Λ system of the n
 5. M. Fleischhauer, A. Imamoglu, and J. P. Marangos, Rev. Mod. Phys. **77**, 633 (2005).
 6. C. F. Roos, D. Leibfried, A. Mundt, F. Schmidt-Kaler, J. Eschner, and R. Blatt, Phys. Rev. Lett. **85**, 5547 (2000).
 7. R. Lechner, C. Maier, C. Hempel, P. Jurcevic, B. P. Lanyon, T. Monz, M. Brownnutt, R. Blatt, and C. F. Roos, Phys. Rev. A **93**, 053401 (2016).
-8. E. Haller, J. Hudson, A. Kelly, D. A. Cotta, B. Peaudecerf, G. D. Bruce, and S. Kuhr, Nat. Phys. **11**, 738 (2015).
-9. D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), available online at https://steck.us/alkalidata.
-10. R. Grimm, M. Weidemüller, and Y. B. Ovchinnikov, Adv. At. Mol. Opt. Phys. **42**, 95 (2000).
+8. T. Kampschulte, W. Alt, S. Manz, M. Martinez-Dorantes, R. Reimann, S. Yoon, D. Meschede, M. Bienert, and G. Morigi, Phys. Rev. A **89**, 033404 (2014).
+9. E. Haller, J. Hudson, A. Kelly, D. A. Cotta, B. Peaudecerf, G. D. Bruce, and S. Kuhr, Nat. Phys. **11**, 738 (2015).
+10. D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), available online at https://steck.us/alkalidata.
+11. R. Grimm, M. Weidemüller, and Y. B. Ovchinnikov, Adv. At. Mol. Opt. Phys. **42**, 95 (2000).
 
 ## Dark and dressed states of the Λ system
 
