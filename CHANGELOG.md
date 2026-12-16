@@ -8,6 +8,8 @@ No result of chapters 0 to 10 changes.
 |---|---|
 | The section headings and the titles of the pages name their subjects | All pages |
 | The README lists the sources of the residual heating at the optimum of chapter 7, with the lever and the cost of each | README |
+| The apparatus page cites the optical conveyor belt and the transport of cold atoms into a hollow-core fiber. It cites the laser system at 780 nm and the mode of a hollow waveguide. It states that no pixel of the photographs of the guided light is saturated | [Apparatus](docs/APPARATUS.md), [`tools/fiber_figures.py`](tools/fiber_figures.py) |
+| The README cites the laser system at 780 nm and points to the validation pages. The planned chapter on two tones on the AOM cites EIT cooling with four-level schemes. Chapter 0 cites the source of its g-factors, and one author list of the planned comparisons is corrected | README, [chapter 0](00_theory/README.md), [planned chapters](planned/README.md) |
 | The README opens with the experiment and the prediction. It gives the design choices in a table with their physical basis, including the field tolerance at both optima | README |
 | Chapter 0 states the conditions of the Autler–Townes doublet, of the expansion over the two poles and of the Fano profile of Fig. 0.5 | [Chapter 0](00_theory/README.md) |
 | The fraction of atoms lost in 10 ms at the optimum of chapter 9 is computed as negative. Chapter 9 therefore sets no bound on the loss | [Limitations](docs/LIMITATIONS.md#cloud-selection-in-chapters-810), [chapter 9](09_radial_motion/README.md#cooling-dynamics) |
