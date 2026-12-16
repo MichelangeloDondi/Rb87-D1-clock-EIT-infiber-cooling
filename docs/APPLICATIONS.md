@@ -29,7 +29,7 @@ The quantum-trajectory model predicts that EIT cooling brings a thermal cloud at
 | ⟨n⟩ before and after | 3.3 and 0.25 | 2.5 and 1.8 × 10⁻² |
 | Atoms outside the axial ground level | 20 percent, for a thermal distribution | 1.5 percent |
 
-The table sets a computed number beside a measured one, in another isotope and lattice. The design aims an order of magnitude below the present benchmark. The model follows the 51.7 percent of the thermal distribution that is bound in the inner core, and 97.9 percent of them stay trapped ([which atoms](LIMITATIONS.md#cloud-selection-in-chapters-810)). This share is set by the cut of the model and is distinct from a loading efficiency. [From prediction to measurement](MEASUREMENT.md) lists the measurements that would test the prediction.
+The table sets a computed number beside a measured one, in another isotope and lattice. The design aims an order of magnitude below the present benchmark. The model follows the 51.7 percent of the thermal distribution that is bound in the inner core, and 97.9 percent of them stay trapped ([which atoms](LIMITATIONS.md#cloud-selection-in-chapters-810)). This share is set by the cut of the model and is distinct from a loading efficiency. [Measurements](MEASUREMENT.md) lists the measurements that would test the prediction.
 
 ## Motional populations and spatial confinement
 
@@ -63,7 +63,7 @@ The directions are ordered from the one the cooling serves most directly. Each r
 | **A quantum gas in one guided mode.** In free space a quantum gas formed in less than 10 ms, starting with EIT cooling in a lattice [10] | The axial motion would start below the occupation of 0.17 reached in [10]. Inside the fiber the radial motion has been cooled to about 1 µK [7] | The radial motion, which this design leaves at its initial temperature. Our group studies its cooling with the LP11 and LP21 modes |
 | **Inertial sensing.** Atom interferometers guided along the fiber [3, 7] | Every atom localized in its site at the start | The ground level leaves each atom a momentum spread of several photon momenta. Whether it is the best start for an interferometer is the question of the [planned chapter on delta-kick cooling](../planned/31_delta_kick.md) |
 
-## Experimental steps and their status
+## Experimental steps
 
 The table lists each experimental step, where it stands and the measurement that would decide it. The open steps are also listed in [Limitations](LIMITATIONS.md).
 
@@ -71,7 +71,7 @@ The table lists each experimental step, where it stands and the measurement that
 |---|---|---|
 | **Atoms in the lattice** | Trapped above the fiber tip ([Apparatus](APPARATUS.md)) | The transport into the core |
 | **Atoms in the core** | Transport by the moving lattice under test | The number and temperature of the atoms after the transport, which set the start of chapter 10 |
-| **Axial ground state** | Predicted, ⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> after 10 ms ([chapter 10](../10_trajectories/README.md)) | Raman sideband spectroscopy inside the fiber ([sideband thermometry](THERMOMETRY.md), [from prediction to measurement](MEASUREMENT.md)) |
+| **Axial ground state** | Predicted, ⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> after 10 ms ([chapter 10](../10_trajectories/README.md)) | Raman sideband spectroscopy inside the fiber ([sideband thermometry](THERMOMETRY.md), [measurements](MEASUREMENT.md)) |
 | **The same cooling across the core** | The cloud ends <!--v:cloud_factor-->3.5<!--/v--> times above one atom on the axis | Two tones on the AOM (Part IV) and flat profiles of the light and the lattice (Part V) of the [planned chapters](../planned/README.md) |
 | **Radial motion** | Left at its initial temperature by this design | Radial cooling with the LP11 and LP21 modes, studied in our group |
 | **A long-lived qubit** | 85 percent of the trapped atoms in \|1,−1⟩ after the cooling at +55 mG | A ramp of the field to 3.23 G, where the clock pair is insensitive to the field to first order [12] |
@@ -91,7 +91,7 @@ This work is part of the EU project CRYST³ [13], which aims at cold atoms herme
 | **Continuous cooling** | All the cooling tones stay on throughout the cooling, with no pulse sequence adapted to the cloud ([cooling scheme](../DESIGN.md#cooling-scheme)). The same atoms can be cooled again between measurements |
 | **One laser** | One laser and two modulators give all four tones, phase coherent by construction ([frequency generation](../DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift)). Such light suits a sealed and compact device |
 | **The radial profile as the main cost** | In chapter 10 the cloud ends <!--v:cloud_factor-->3.5<!--/v--> times above one atom on the axis, from a higher initial temperature. Light and a lattice that vary across the core are expected to cause most of this ([chapter 8](../08_cloud/README.md#cooling-across-the-core)). Similar profiles reduced the efficiency of the memory of [5] by more than a factor of two. Parts IV and V of the [planned chapters](../planned/README.md) address them |
-| **A testable prediction** | The proposed Raman sideband spectroscopy compares the spectra of the atoms in \|1,−1⟩ with those the model computes, which give ⟨n⟩ and the axial frequency ([sideband thermometry](THERMOMETRY.md)). With the initial occupations, the number of surviving atoms bounds how much the escape of hot atoms lowers ⟨n⟩ ([from prediction to measurement](MEASUREMENT.md#selective-loss-and-the-axial-occupation)) |
+| **A testable prediction** | The proposed Raman sideband spectroscopy compares the spectra of the atoms in \|1,−1⟩ with those the model computes, which give ⟨n⟩ and the axial frequency ([sideband thermometry](THERMOMETRY.md)). With the initial occupations, the number of surviving atoms bounds how much the escape of hot atoms lowers ⟨n⟩ ([measurements](MEASUREMENT.md#selective-loss-and-the-axial-occupation)) |
 
 ## References
 

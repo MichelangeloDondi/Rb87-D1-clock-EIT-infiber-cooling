@@ -1,7 +1,7 @@
 # 10. Quantum trajectories
 
 <!-- begin nav -->
-[← 9. Radial motion](../09_radial_motion/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md)
+[← 9. Radial motion](../09_radial_motion/README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md)
 <!-- end nav -->
 
 Chapter 9 describes a moving atom by its ⟨n⟩ alone, relaxing as at rest at its present radius. Here each atom is a quantum trajectory of its internal and axial state. Each photon is a jump with its axial and transverse recoil. The radial force follows the atom's own axial state. An atom entering a site that binds fewer levels than it occupies is lost. At its optimum, chapter 9 gives an ⟨n⟩ after 10 ms <!--v:qs_excess_main-->61 ± 3<!--/v--> percent above the trajectories ([comparison](#validation-of-the-quasi-static-approximation)). The transverse recoil changes it by <!--v:recoil-->(+8.2 ± 6.7) × 10⁻⁴<!--/v-->. This is <!--v:recoil_z-->1.2<!--/v--> standard errors from zero. For a weak probe and one coupling for all atoms, the ratio of the areas of the first red and blue sidebands gives ⟨n⟩ in the Lamb–Dicke regime ([sideband thermometry](../docs/THERMOMETRY.md)). The ground-level population is at least 1 − ⟨n⟩.
@@ -102,7 +102,7 @@ In the experiment axial motional sideband spectroscopy tests these predictions. 
 | population P₀ of the axial ground level | 1/(1 + ⟨n⟩) | thermal |
 | population P₀ of the axial ground level | at least 1 − ⟨n⟩ | any |
 
-The number of atoms still trapped after the same time with and without the cooling light measures the loss. The selective loss of hot atoms also lowers ⟨n⟩ of the remaining atoms. With the initial distribution known, the measured loss bounds this effect ([from prediction to measurement](../docs/MEASUREMENT.md#selective-loss-and-the-axial-occupation)).
+The number of atoms still trapped after the same time with and without the cooling light measures the loss. The selective loss of hot atoms also lowers ⟨n⟩ of the remaining atoms. With the initial distribution known, the measured loss bounds this effect ([measurements](../docs/MEASUREMENT.md#selective-loss-and-the-axial-occupation)).
 
 ### Level scheme and transitions
 

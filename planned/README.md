@@ -1,6 +1,6 @@
 # Planned chapters
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md)
 
 [Chapter 10](../10_trajectories/README.md) provides the reference trajectory model. Part IV will test additional coupling and loss mechanisms. Part V will examine how the transverse profiles of the lattice and cooling beams affect the cloud. Part VI will compare cooling schemes and assess subsequent manipulation of the atoms.
 
@@ -12,8 +12,8 @@ Each proposal specifies a calculation, its numerical checks and the measurement 
 | --- |
 | [11. Two tones on the AOM](11_two_aom_tones.md) |
 | [12. Anti-trapped excited state](12_anti_trapped_excited_state.md) |
-| [13. Interference of the decay channels](13_decay_interference.md) |
-| [14. Optical pumping with the cooling](14_optical_pumping.md) |
+| [13. Optical pumping by a second tone on the EOM](13_optical_pumping.md) |
+| [14. Interference of the decay channels](14_decay_interference.md) |
 | [15. The other sidebands of the EOM](15_modulator_sidebands.md) |
 | [16. Photon scattering from the lattice](16_lattice_scattering.md) |
 

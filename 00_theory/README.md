@@ -1,7 +1,7 @@
 # 0. EIT cooling theory
 
 <!-- begin nav -->
-[All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [1. Three-level model →](../01_three_level/README.md)
+[All chapters](../README.md#chapters) · [Index](../INDEX.md) · [1. Three-level model →](../01_three_level/README.md)
 <!-- end nav -->
 
 This chapter derives cooling by electromagnetically induced transparency (EIT) of the axial motion of ⁸⁷Rb on the D1 line. It has six steps for a reader who knows the two-level atom and has not met EIT. Each closed form is written once in [`core/dressed.py`](../core/dressed.py), derived in the [appendix](APPENDIX.md) and checked against an exact computation ([validation](VALIDATION.md)).
@@ -128,7 +128,7 @@ The light excites the atom with a probability proportional to the squared modulu
 |D\rangle = \frac{\Omega_c|g_1\rangle - \Omega_p|g_2\rangle}{\Omega}, \qquad |B\rangle = \frac{\Omega_p|g_1\rangle + \Omega_c|g_2\rangle}{\Omega}, \qquad \Omega^2 = \Omega_c^2 + \Omega_p^2. \qquad (0.6)
 ```
 
-In the dark state the two amplitudes of Eq. (0.5) are equal in modulus, Ω_pΩ_c/2Ω. They are opposite in sign and cancel (Fig. 0.2a). Interference makes the atom transparent, not an absence of light. The probe and the control both act on it, and their actions cancel. In the basis of Eq. (0.6) at δ = 0, Eq. (0.4) reads
+In the dark state the two amplitudes of Eq. (0.5) are equal in modulus, Ω_pΩ_c/2Ω. They are opposite in sign and cancel (Fig. 0.2a). Interference makes the atom transparent. The probe and the control both act on it, and their actions cancel. In the basis of Eq. (0.6) at δ = 0, Eq. (0.4) reads
 
 ```math
 \frac{H_A}{\hbar} = \Delta|D\rangle\langle D| + \Delta|B\rangle\langle B| + \frac{\Omega}{2}\left(|e\rangle\langle B| + |B\rangle\langle e|\right). \qquad (0.7)
@@ -240,7 +240,7 @@ the Lorentzian of the narrow resonance, of height S₀ and full width γ₊ at �
 | δ₊ = +ω_z at the settings of Table 0.1 | <!--v:red-->1.000<!--/v--> S₀ |
 | −ω_z at the settings of Table 0.1 | <!--v:blue-->3.31 × 10⁻⁵<!--/v--> S₀ |
 
-[Section 0.10](#010-cooling-and-heating-rates) shows that the motion samples the spectrum exactly at these two points. The chapters on the D1 line compute the same profile for the full atom, with more resonances. They draw it in the representation of Fig. 0.5 ([Sect. 0.28](#028-reading-the-fano-figures-of-chapters-6-and-7)).
+[Section 0.10](#010-cooling-and-heating-rates) shows that the motion samples the spectrum exactly at these two points. The chapters on the D1 line compute the same profile for the full atom, with more resonances. They draw it in the representation of Fig. 0.5 ([Sect. 0.28](#028-closed-forms-of-the-fano-profiles-of-chapters-6-and-7)).
 
 ### References
 
@@ -429,7 +429,7 @@ The rate equation (0.24) maps a thermal distribution onto a thermal distribution
 
 **Discussion.** This holds to second order in η and for a weak excitation. The master equation of chapter 1 adds the higher orders and the saturation of the narrow resonance, Eq. (0.29). The higher orders make the cooling rate of a level depend on n. The distribution then no longer remains thermal. A hotter initial temperature costs more than this logarithmic delay. At the settings of Table 0.1 the master equation gives ⟨n⟩ = <!--v:dir_counter-->1.2 × 10⁻⁴<!--/v--> after 10 ms (Fig. 0.6b). This is above the stationary <!--v:n_ss-->3.3 × 10⁻⁵<!--/v--> that the rate equation reaches within <!--v:t_cool-->3.0<!--/v--> ms.
 
-### 0.14 Validity and outlook
+### 0.14 Approximations of the closed forms
 
 The closed forms rest on seven approximations, and a later chapter removes or tests each of them. The table lists them.
 
@@ -451,7 +451,7 @@ The closed forms rest on seven approximations, and a later chapter removes or te
 
 
 
-[Chapter 1](../01_three_level/README.md) solves the master equation of Eq. (0.18) with the exact recoil operator and a motional space truncated at convergence. It determines where the closed forms hold. It optimizes the settings for the occupation after a finite cooling time, not for the stationary limit. The next pages carry the theory to the real atom.
+[Chapter 1](../01_three_level/README.md) solves the master equation of Eq. (0.18) with the exact recoil operator and a motional space truncated at convergence. It determines where the closed forms hold. It optimizes the settings for the occupation after a finite cooling time of 10 ms. The next pages carry the theory to the real atom.
 
 ### References
 
@@ -764,7 +764,7 @@ the same ratio of probe to control coupling on both paths. On the D1 line κ_c =
 
 The two paths also share the two-photon coupling between the ground states. This is the amplitude of the Raman transition |g₁⟩ → |g₂⟩. It is a sum over the excited states of Ω_pΩ_c/2D for each, with its signs. With κ_cκ_p = −1 the path through F′ = 1 lowers it by the fraction Δ/(Δ + ω′_hfs). This is <!--v:raman_cut0-->23<!--/v--> percent at the detuning of Table 0.1 and <!--v:raman_cut7-->5.3<!--/v--> percent at the optimum of chapter 7. For Δ ≫ ω′_hfs the two paths cancel and the Raman coupling vanishes.
 
-**Discussion.** The path through F′ = 1 is not a small perturbation of the dark state that one can tune away. Eq. (0.41) fails for every setting. The settings control only its size, through the ratio of the two detunings Δ/(Δ + ω′_hfs). This is a second reason for which the optima of the D1 line lie at Δ/2π of tens of megahertz. The first reason is the cooling rate that Eq. (0.29) allows.
+**Discussion.** Eq. (0.41) fails for every setting, so no setting removes the path through F′ = 1. The settings control only its weight, through the ratio of the two detunings Δ/(Δ + ω′_hfs). This is a second reason for which the optima of the D1 line lie at Δ/2π of tens of megahertz. The first is the cooling rate that Eq. (0.29) allows.
 
 ### 0.27 The amplitude of two paths
 
@@ -823,7 +823,7 @@ The paths vanish at <!--v:path_zero2-->114.5<!--/v--> and <!--v:path_zero1-->488
 
 **Discussion.** The path through F′ = 1 moves every feature of the Fano profile [1], in ways that Eqs. (0.42) to (0.46) quantify. It lifts the zero of |A| to a finite minimum of universal depth. It adds to the light shift and to the width of the narrow resonance. It lowers the height of the narrow resonance. All of these scale with Δ/(Δ + ω′_hfs), so they are a few percent at the optima of chapter 7. The settings must be found with the paths included, since the light shift through F′ = 1 alone moves the narrow peak by more than its width.
 
-### 0.28 Reading the Fano figures of chapters 6 and 7
+### 0.28 Closed forms of the Fano profiles of chapters 6 and 7
 
 Figures 6.5 and 7.5 show the clock system. Figs. 6.6 and 7.6 show both systems. They use the representation of Fig. 0.5. The modulus of each amplitude is in units of S₀/2. The phase is that of the response −A. Both are against the offset ν of the probe from its frequency at the optimum. Their zero of ν is the probe at the optimum. The two-photon detuning of the clock pair is therefore ν + δ_eff. Here δ_eff is the two-photon detuning between the light-shifted clock states at the optimum ([Fano profile in chapter 6](../06_second_dark_state/README.md#fano-profile-and-the-two-λ-systems) and [Fano profile in chapter 7](../07_f1_interference/README.md#fano-profile-and-the-two-λ-systems)). Read them in this order. The first table gives the position of the minimum of the clock system (item 1).
 
@@ -847,7 +847,7 @@ The second table gives the distance of the narrow peak above the minimum (item 3
 5. **Why the peaks must sit on the red sideband.** The motion samples each spectrum at ν = +ω_z to cool and at −ω_z to heat, by Eq. (0.23). The carrier adds the recoil heating of Sect. 0.10 wherever the spectrum does not vanish there. A narrow peak on the red sideband makes A₋ as large as the probe allows. It also leaves the blue sideband in the wing of the Fano profile. A peak off the red sideband by more than its half-width reduces the cooling rate as a Lorentzian by Eq. (0.16). The heating barely changes.
 6. **The weighted rates.** Panels (e, f) of Figs. 6.6 and 7.6 weight the two spectra by the populations of the two systems. The clock system dominates the cooling. The second system dominates the scattering on the carrier, being off its own dark resonance there.
 
-**Discussion.** Each feature of the figures of chapters 6 and 7 has a closed form in this chapter. The closed forms give the minimum with its depth. They give the narrow peak with its position, height and width. They give the zeros of the single paths. The full model of the chapters adds the light shifts and the scattering by the other tones. These move each feature by a few kilohertz. The model also computes the cooling that results.
+**Discussion.** The full model of chapters 6 and 7 adds the light shifts and the scattering by the other tones to these closed forms. They move each feature by a few kilohertz.
 
 ### References
 

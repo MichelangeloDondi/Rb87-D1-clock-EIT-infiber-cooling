@@ -1,7 +1,7 @@
 # 6. Second dark resonance
 
 <!-- begin nav -->
-[← 5. Zeeman and Stark shifts](../05_stark_zeeman/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [7. F′ = 1 interference →](../07_f1_interference/README.md)
+[← 5. Zeeman and Stark shifts](../05_stark_zeeman/README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [7. F′ = 1 interference →](../07_f1_interference/README.md)
 <!-- end nav -->
 
 The probe and the control drive a second Λ system |1,0⟩ → |2′,+1⟩ ← |2,+2⟩. Chapters 3 to 5 treat it incoherently. This chapter treats it coherently and makes the axial field a setting of either sign. The field moves the second two-photon resonance against that of the clock pair. Near zero field (B = <!--v:B-->+52 mG<!--/v-->) the narrow resonances of both Λ systems lie on the red sideband and both pairs cool. Re-optimizing lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain-->5.5<!--/v--> (Table 6.1).
@@ -123,7 +123,7 @@ The optimum lies at Δ/2π = <!--v:Delta-->49.0<!--/v--> MHz and Ω_p/Ω_c = <!-
 
 The optimum of chapter 5 gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->2.7 × 10⁻²<!--/v--> in this model (Fig. 6.3a). Re-optimizing gains a factor of <!--v:gain-->5.5<!--/v--> and brings ⟨n⟩ to <!--v:n10-->5.0 × 10⁻³<!--/v-->. This value is <!--v:factor-->0.20<!--/v--> times that of chapter 5. The second dark resonance turns from a loss channel into a second cooling channel. At an axial field of about 50 mG both Λ systems have their narrow resonance on the red sideband. The price is the sensitivity to the magnetic field ([Magnetic field](#magnetic-field)). Along the axis the second resonance moves at 1.4 MHz/G. At such a small field a transverse component of a few tens of milligauss tilts the quantization axis enough to open π transitions.
 
-A common change of the powers of the control and the probe by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->1.9<!--/v--> percent (Fig. 6.3b). In chapter 5 the rise is <!--v:power_tol_prev-->0.5<!--/v--> percent. Over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ_eff, ⟨n⟩ after 10 ms rises by at most <!--v:delta_flat-->2<!--/v--> percent (Fig. 6.3c). Along this scan the other coordinates of the search are held, ε among them. The optical powers therefore change with δ_eff. This scan is not one at fixed laboratory powers ([Known limitations](../docs/LIMITATIONS.md)).
+A common change of the powers of the control and the probe by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->1.9<!--/v--> percent (Fig. 6.3b). In chapter 5 the rise is <!--v:power_tol_prev-->0.5<!--/v--> percent. Over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ_eff, ⟨n⟩ after 10 ms rises by at most <!--v:delta_flat-->2<!--/v--> percent (Fig. 6.3c). Along this scan the other coordinates of the search are held, ε among them. The optical powers therefore change with δ_eff. This scan is not one at fixed laboratory powers ([Limitations](../docs/LIMITATIONS.md)).
 
 ![Cooling at the optimum and its tolerances](images/fig3_optimum.png)
 

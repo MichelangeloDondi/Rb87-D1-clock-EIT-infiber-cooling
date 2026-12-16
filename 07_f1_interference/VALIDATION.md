@@ -1,7 +1,7 @@
 # Chapter 7 validation
 
 <!-- begin nav -->
-[← 6. Second dark resonance](../06_second_dark_state/README.md) · [7. F′ = 1 interference](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [8. Frozen three-dimensional cloud →](../08_cloud/README.md)
+[← 6. Second dark resonance](../06_second_dark_state/README.md) · [7. F′ = 1 interference](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [8. Frozen three-dimensional cloud →](../08_cloud/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -20,7 +20,7 @@ The quoted ⟨n⟩ after 10 ms retains the N = <!--v:N_kept-->46<!--/v--> bound 
 *__Fig. V7.1. Convergence in the axial levels.__ (a) ⟨n⟩ after 10 ms at the optimum of each initial temperature with 38, 42 and 46 axial levels. (b) Its relative change from its value with N = 46.*
 <!-- end truncation -->
 
-Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->less than 0.05<!--/v--> percent, and removing eight by <!--v:change_below8-->less than 0.05<!--/v--> percent (Fig. V7.1b). The fraction of atoms lost in 10 ms is <!--v:lost-->6.2 × 10⁻⁸<!--/v-->. The thermal distribution from the initial temperature of 400/60 µK reaches the top of the site. For this start, removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below_hotter-->0.2<!--/v--> percent. This measures the weight of the highest bound levels, and not a truncation of the basis. These levels lie close to the top of the site and tunnel to the neighboring sites.
+Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->less than 0.05<!--/v--> percent, and removing eight by <!--v:change_below8-->less than 0.05<!--/v--> percent (Fig. V7.1b). The fraction of atoms lost in 10 ms is <!--v:lost-->6.2 × 10⁻⁸<!--/v-->. The thermal distribution from the initial temperature of 400/60 µK reaches the top of the site. For this start, removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below_hotter-->0.2<!--/v--> percent. This change measures the weight of the highest bound levels. These levels lie close to the top of the site and tunnel to the neighboring sites.
 
 ## Numerical routes
 

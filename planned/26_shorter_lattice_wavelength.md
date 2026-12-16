@@ -1,6 +1,6 @@
 # 26. Shorter lattice wavelength
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** A lattice between 820 and 900 nm lies closer to the D lines than 1064 nm. It gives a larger polarizability per unit power, a shorter period and a higher axial frequency at the same depth. The cost is more scattering and larger differential light shifts. Where in this range does the cloud cool better than at 1064 nm, if anywhere?
 

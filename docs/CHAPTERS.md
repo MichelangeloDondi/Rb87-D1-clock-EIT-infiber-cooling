@@ -1,8 +1,8 @@
-# The optimum through the chapters
+# Optima of the chapters
 
 [← README](../README.md) · [Index](../INDEX.md)
 
-The table follows the optimum from chapter to chapter, with the value that the optimum of the previous chapter reaches in the model of each chapter and the main settings. [Fig. 10 of the README](../README.md#cooling-models-and-numerical-results) draws its first two columns. There the arrow and its factor give the gain from optimizing again. The step from a filled circle to the next open square is the cost of the refinement at fixed settings. In chapter 10 the search keeps the settings of chapter 9, and both columns give its run at these settings.
+The table follows the optimum from chapter to chapter, with the value that the optimum of the previous chapter reaches in the model of each chapter and the main settings. [Fig. 10 of the README](../README.md#chapters) draws its first two columns. There the arrow and its factor give the gain from optimizing again. The step from a filled circle to the next open square is the cost of the refinement at fixed settings. In chapter 10 the search keeps the settings of chapter 9, and both columns give its run at these settings.
 
 The README groups the chapters in six parts. Each part starts from the model at the end of the part before it. Parts V and VI are the exceptions and branch independently from Part IV. Each chapter adds one physical effect or one change of the apparatus and optimizes the settings again. Each planned chapter has a page that states its question and its plan. The tables of the README give ⟨n⟩ and 1 − P₀ to two significant figures. Up to chapter 7 one atom sits on the fiber axis, and chapters 1 to 7 are also optimized from 100/15 and 400/60 µK. Chapters 8 to 10 give means over the cloud. Chapter 10 gives them at the settings of chapter 9, which its search kept. Chapter 7 is the full model of one atom on the axis. It includes the tones of one laser, the Zeeman and Stark shifts and both coherent Λ systems.
 
@@ -25,7 +25,7 @@ The README groups the chapters in six parts. Each part starts from the model at 
 
 ## Optimized control parameters
 
-The settings themselves move with each refinement (Fig. 11). Once the second dark resonance enters in chapter 6, the optimal field leaves the clock field of chapter 5. It moves to <!--v:track_B_low-->52<!--/v--> to <!--v:track_B_high-->59<!--/v--> mG along the axis. This shifts the two-photon resonance of the second Λ system. Its narrow resonance then lies on the red sideband, like that of the clock pair. The back-reflection reaches its upper bound R = <!--v:R_max-->0.5<!--/v--> in every chapter that optimizes it (chapters <!--v:track_R-->4 to 9<!--/v-->). The bound sets it, not the cooling. The chapters of the cloud hold it there with the acousto-optic frequency shift.
+The settings themselves move with each refinement (Fig. 11). Once the second dark resonance enters in chapter 6, the optimal field leaves the clock field of chapter 5. It moves to <!--v:track_B_low-->52<!--/v--> to <!--v:track_B_high-->59<!--/v--> mG along the axis. This shifts the two-photon resonance of the second Λ system. Its narrow resonance then lies on the red sideband, like that of the clock pair. The back-reflection reaches its upper bound R = <!--v:R_max-->0.5<!--/v--> in every chapter that optimizes it (chapters <!--v:track_R-->4 to 9<!--/v-->). The chapters of the cloud hold it there with the acousto-optic frequency shift.
 
 ![The optimal settings from chapter to chapter](../images/tracking.png)
 

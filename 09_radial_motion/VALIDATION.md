@@ -1,7 +1,7 @@
 # Chapter 9 validation
 
 <!-- begin nav -->
-[← 8. Frozen three-dimensional cloud](../08_cloud/README.md) · [9. Radial motion](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [10. Quantum trajectories →](../10_trajectories/README.md)
+[← 8. Frozen three-dimensional cloud](../08_cloud/README.md) · [9. Radial motion](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [10. Quantum trajectories →](../10_trajectories/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -26,7 +26,7 @@ Each parameter of the computation is refined in turn. The parameters are:
 *__Fig. V9.1. Numerical parameters of the moving cloud.__ The relative change of ⟨n⟩ after 10 ms (filled) and of the stationary ⟨n⟩ (open) at the optimum when each numerical parameter is refined in turn, on a logarithmic scale.*
 <!-- end routes -->
 
-The largest change is <!--v:worst-->1.3<!--/v--> percent. Each relaxation curve of an atom at rest is computed with <!--v:levels-->32<!--/v--> axial levels. It changes by at most <!--v:krylov_curves-->4.3 × 10⁻³<!--/v--> from 50 µs on when six vectors are removed from its Krylov space. Before 50 µs the coherent transient after the light is switched on is resolved less well, and Eq. (1) begins only after it. The computed fraction of atoms lost in 10 ms is negative, and its magnitude is <!--v:lost-->below 10⁻⁴<!--/v-->. A negative loss is unphysical, so the numerical error of this loss is at least its magnitude ([Known limitations](../docs/LIMITATIONS.md#cloud-selection-in-chapters-810)).
+The largest change is <!--v:worst-->1.3<!--/v--> percent. Each relaxation curve of an atom at rest is computed with <!--v:levels-->32<!--/v--> axial levels. It changes by at most <!--v:krylov_curves-->4.3 × 10⁻³<!--/v--> from 50 µs on when six vectors are removed from its Krylov space. Before 50 µs the coherent transient after the light is switched on is resolved less well, and Eq. (1) begins only after it. The computed fraction of atoms lost in 10 ms is negative, and its magnitude is <!--v:lost-->below 10⁻⁴<!--/v-->. The numerical error of this loss is therefore at least its magnitude ([Limitations](../docs/LIMITATIONS.md#cloud-selection-in-chapters-810)).
 
 ## The model
 

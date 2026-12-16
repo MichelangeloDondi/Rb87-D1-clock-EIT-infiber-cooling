@@ -6,15 +6,16 @@ No result of chapters 0 to 10 changes.
 
 | Change | Where |
 |---|---|
-| The section headings of the pages name their subjects | All pages |
+| The section headings and the titles of the pages name their subjects | All pages |
+| The README lists the sources of the residual heating at the optimum of chapter 7, with the lever and the cost of each | README |
 | The README opens with the experiment and the prediction. It gives the design choices in a table with their physical basis, including the field tolerance at both optima | README |
 | Chapter 0 states the conditions of the Autler–Townes doublet, of the expansion over the two poles and of the Fano profile of Fig. 0.5 | [Chapter 0](00_theory/README.md) |
-| The fraction of atoms lost in 10 ms at the optimum of chapter 9 is computed as negative. Chapter 9 therefore sets no bound on the loss | [Known limitations](docs/LIMITATIONS.md#cloud-selection-in-chapters-810), [chapter 9](09_radial_motion/README.md#cooling-dynamics) |
-| The survival and the initial occupations bound how much the loss of hot atoms lowers ⟨n⟩. The ratio of the sidebands is stated with its conditions | [From prediction to measurement](docs/MEASUREMENT.md#selective-loss-and-the-axial-occupation), [chapter 10](10_trajectories/README.md) |
+| The fraction of atoms lost in 10 ms at the optimum of chapter 9 is computed as negative. Chapter 9 therefore sets no bound on the loss | [Limitations](docs/LIMITATIONS.md#cloud-selection-in-chapters-810), [chapter 9](09_radial_motion/README.md#cooling-dynamics) |
+| The survival and the initial occupations bound how much the loss of hot atoms lowers ⟨n⟩. The ratio of the sidebands is stated with its conditions | [Measurements](docs/MEASUREMENT.md#selective-loss-and-the-axial-occupation), [chapter 10](10_trajectories/README.md) |
 | The application page compares the prediction with measured Raman sideband cooling in a table | [Applications](docs/APPLICATIONS.md) |
 | The design page adds EIT cooling of ⁸⁷Rb in optical tweezers on the D2 line and the polarizations it uses. It states the configurations that separate the probe and the control before the fiber, beside the back-reflection | [Design choices](DESIGN.md), README |
 | The thermometry page states how its reading depends on the distribution over the internal states and on the Raman coupling across the core | [Sideband thermometry](docs/THERMOMETRY.md) |
-| The planned chapter on two tones on the AOM compares their optimum with that of one tone in the same model. The planned chapter on optical pumping tests a pump kept on during the cooling, also from a second radio-frequency tone on the EOM. The chapter on the other sidebands of the EOM adds the orders of that tone. The chapter on the Bragg grating now compares the configurations that separate the probe and the control before the fiber. Beside the grating they are the EOM at the first zero of J₀, a single-sideband modulator and an unbalanced Mach–Zehnder interferometer. The chapter also compares a filter cavity and a second laser injection locked to the +1 sideband. The chapter on elliptical polarization compares pure polarizations with an extinction ratio of 10 dB | Planned chapters |
+| The planned chapter on two tones on the AOM compares their optimum with that of one tone in the same model. The planned chapter on optical pumping now comes before that on the decay channels. It pumps the atoms into the clock pair with a second radio-frequency tone on the EOM, first on the fiber axis and then in the cloud. The chapter on the other sidebands of the EOM adds the orders of that tone. The chapter on the Bragg grating now compares the configurations that separate the probe and the control before the fiber. Beside the grating they are the EOM at the first zero of J₀, a single-sideband modulator and an unbalanced Mach–Zehnder interferometer. The chapter also compares a filter cavity and a second laser injection locked to the +1 sideband. The chapter on elliptical polarization compares pure polarizations with an extinction ratio of 10 dB | Planned chapters |
 
 ## 0.5.0
 

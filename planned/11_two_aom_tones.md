@@ -1,6 +1,6 @@
 # 11. Two tones on the AOM
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** With one probe frequency common to all atoms, the narrow resonance meets the red sideband only where its offset ε(r) of the next paragraph is zero. At the optimum of chapter 10 this is one circle. The cloud of [chapter 10](../10_trajectories/README.md) then cools to several times the occupation of one atom on the axis. Two or three radio-frequency tones of nearby frequencies and free relative amplitudes on the acousto-optic modulator (AOM) of the back-reflection give probes at several two-photon detunings. Can they cool the atoms at several distances from the axis at once? The tones may lie a few kilohertz to a few hundred kilohertz apart. That spans the width of the narrow resonance (tens of kilohertz) and the spread of its offset from the red sideband across the cloud. They may also lie a few megahertz apart. Do the beats of the tones cause any unwanted effect?
 

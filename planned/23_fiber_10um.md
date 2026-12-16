@@ -1,6 +1,6 @@
 # 23. Fiber with a 10 µm mode
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** A fiber with a smaller core concentrates the same power into a smaller mode. With every beam in the fundamental mode of 1/e² radius w = 10 µm and 500 mW per lattice beam, does the cloud cool better? What does the smaller core cost in loading?
 

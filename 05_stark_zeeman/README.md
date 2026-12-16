@@ -1,7 +1,7 @@
 # 5. Zeeman and Stark shifts
 
 <!-- begin nav -->
-[← 4. Single-laser tone generation](../04_eom_aom/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [6. Second dark resonance →](../06_second_dark_state/README.md)
+[← 4. Single-laser tone generation](../04_eom_aom/README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [6. Second dark resonance →](../06_second_dark_state/README.md)
 <!-- end nav -->
 
 Chapters 1 to 4 take the sublevels without magnetic field and lattice light. This chapter adds both. It diagonalizes the hyperfine, Zeeman and Stark terms together. A field of B = <!--v:B-->3.229<!--/v--> G along the fiber axis makes the frequency of the clock pair |1,−1⟩ ↔ |2,+1⟩ in the lattice stationary in B. The lattice of depth U/h = <!--v:U-->11.19<!--/v--> MHz shifts the ground and excited sublevels by different amounts. The optimum of chapter 4 stays nearly in place. Re-optimizing lowers the detuning Δ/2π of the control from <!--v:Delta_prev-->28.5<!--/v--> to <!--v:Delta-->23.7<!--/v--> MHz. It lowers ⟨n⟩ after 10 ms by a further factor of <!--v:gain-->1.05<!--/v--> (Table 5.1).
@@ -119,7 +119,7 @@ The optimum lies at Δ/2π = <!--v:Delta-->23.7<!--/v--> MHz and Ω_p/Ω_c = <!-
 
 With its detuning referred to the shifted transition, the optimum of chapter 4 already gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->2.6 × 10⁻²<!--/v--> in this model (Fig. 5.3a). This is <!--v:self_change-->0.81<!--/v--> times its value in chapter 4. Re-optimizing gains a further factor of <!--v:gain-->1.05<!--/v-->, to <!--v:n10-->2.5 × 10⁻²<!--/v-->. The result is <!--v:factor-->0.78<!--/v--> times the value of chapter 4. The Zeeman and Stark shifts at the clock field thus lower ⟨n⟩ slightly and leave the optimum of chapter 4 nearly in place.
 
-A common change of the powers of the control and the probe by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.5<!--/v--> percent (Fig. 5.3b). In chapter 4 the rise is <!--v:power_tol_prev-->0.4<!--/v--> percent. Over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ_eff, ⟨n⟩ after 10 ms rises by at most <!--v:delta_flat-->2<!--/v--> percent (Fig. 5.3c). Along this scan the other coordinates of the search are held, ε among them. The optical powers therefore change with δ_eff. It is not a scan at fixed laboratory powers ([Known limitations](../docs/LIMITATIONS.md)).
+A common change of the powers of the control and the probe by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.5<!--/v--> percent (Fig. 5.3b). In chapter 4 the rise is <!--v:power_tol_prev-->0.4<!--/v--> percent. Over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ_eff, ⟨n⟩ after 10 ms rises by at most <!--v:delta_flat-->2<!--/v--> percent (Fig. 5.3c). Along this scan the other coordinates of the search are held, ε among them. The optical powers therefore change with δ_eff. It is not a scan at fixed laboratory powers ([Limitations](../docs/LIMITATIONS.md)).
 
 ![Cooling at the optimum and its tolerances](images/fig3_optimum.png)
 

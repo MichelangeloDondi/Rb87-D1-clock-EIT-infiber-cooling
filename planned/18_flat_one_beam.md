@@ -1,6 +1,6 @@
 # 18. Flat profile of one cooling beam
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** In the cloud ⟨n⟩ after 10 ms is several times that of one atom on the axis, because the light varies across the core. With one 795 nm beam flat across the core, does the cooling condition hold over more radii? Should it be the forward beam or the backward one? The forward beam carries the control and the F = 1 repumper. The backward beam carries the probe and the F = 2 repumper.
 

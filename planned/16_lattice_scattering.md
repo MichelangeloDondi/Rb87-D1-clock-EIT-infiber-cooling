@@ -1,6 +1,6 @@
 # 16. Photon scattering from the lattice
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** The atoms also scatter photons of the 1064 nm lattice, which the model omits. How much do the lattice photons heat the axial motion and empty the clock pair in 10 ms at 500 mW per lattice beam? Could they set the floor of ⟨n⟩?
 

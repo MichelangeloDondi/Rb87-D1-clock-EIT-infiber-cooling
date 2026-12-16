@@ -122,7 +122,7 @@ The dark state is a superposition of the two ground sublevels of the Λ system. 
 | Stretched pair | 1.40 or 2.10 kHz/mG |
 | Second Λ system | 1.40 kHz/mG |
 
-An EIT memory on this pair could use |1,−1⟩ as its initial state. The [applications page](docs/APPLICATIONS.md#applications-of-axial-cooling) gives the fraction of the trapped atoms that chapter 10 leaves in that state. Storage efficiency and coherence time require separate measurements.
+An EIT memory on this pair could use |1,−1⟩ as its initial state. The [applications page](docs/APPLICATIONS.md#applications-of-axial-cooling) gives the fraction of the trapped atoms that chapter 10 leaves in that state.
 
 ## Transition
 
@@ -222,7 +222,7 @@ Two considerations favor this assignment, though neither is decisive on its own.
 * In the optics of chapter 4 the strong field is the carrier of the forward beam, which carries the full power. The backward beam returns at most R = 0.5 of it.
 * The strong field is 6.8 GHz from every transition of the F = 1 sublevel that holds the dark state, which keeps its scattering of the dark state small. The swapped assignment has the same detuning from the F = 2 transitions, so this point favors neither.
 
-A fair comparison with the swapped assignment must re-optimize every setting in the same apparatus, not swap two at the optimum found here. This comparison is left for later, with the stretched states below.
+A comparison with the swapped assignment re-optimizes every setting in the same apparatus. The planned chapter on [stretched states and swapped roles](planned/28_stretched_swapped.md) makes it.
 
 ## A vertical fiber
 
@@ -341,7 +341,7 @@ Two frequencies in two directions thus give the counter-propagating probe and co
 | **No standing wave of the cooling light.** | The quarter-wave plate returns the light with the opposite circular polarization about the field, σ⁺ against σ⁻. The AOM returns it at other frequencies. With polarizations of the same kind and no shift, each tone would return at its own frequency. Each tone would form a standing wave of period 398 nm, incommensurate with the 532 nm period of the lattice. Every site would then see another intensity and another light shift. |
 | **The tones are tied together** through f_EOM, f_A and R. | A fiber Bragg grating that separated the probe from the control would free their Rabi frequencies and detunings. The cost would be its stabilization and repumpers generated separately ([a fiber Bragg grating](planned/22_bragg_grating.md)). Further AOMs or a second radio-frequency tone on the AOM could generate them, for instance ([two tones on the AOM](planned/11_two_aom_tones.md)). Every chapter that optimizes the back-reflection takes it at its bound R = 0.5, which a smaller double-pass efficiency would lower. |
 
-The back-reflection is demanding to build. The light must cross the AOM twice and couple back into the hollow core at the far end of the fiber. Its bound R ≤ 0.5 rests on the efficiencies of both steps ([Known limitations](docs/LIMITATIONS.md#effects-omitted-from-the-cooling-models)). The design therefore also considers configurations that separate the probe and the control before the fiber. Each beam then enters its own end of the fiber, and each repumper is a separate tone. [The planned chapter on these separations](planned/22_bragg_grating.md) optimizes each configuration of the table in the same model as the back-reflection and compares their optima.
+The back-reflection needs a double pass through the AOM and a coupling back into the hollow core at the far end of the fiber. Its bound R ≤ 0.5 rests on the efficiencies of both steps ([Limitations](docs/LIMITATIONS.md#effects-omitted-from-the-cooling-models)). The design therefore also considers configurations that separate the probe and the control before the fiber. Each beam then enters its own end of the fiber, and each repumper is a separate tone. [The planned chapter on these separations](planned/22_bragg_grating.md) optimizes each configuration of the table in the same model as the back-reflection and compares their optima.
 
 | Configuration | Principle | What it requires |
 |---|---|---|

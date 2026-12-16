@@ -1,6 +1,6 @@
 # Sideband thermometry inside the fiber
 
-[← README](../README.md) · [From prediction to measurement](MEASUREMENT.md) · [The apparatus](APPARATUS.md) · [Index](../INDEX.md)
+[← README](../README.md) · [Measurements](MEASUREMENT.md) · [The apparatus](APPARATUS.md) · [Index](../INDEX.md)
 
 The study predicts the mean axial occupation ⟨n⟩ of the atoms held in the lattice inside the fiber ([chapter 10](../10_trajectories/README.md)). Inside the core the cloud cannot be imaged after a free expansion. Raman sideband spectroscopy estimates ⟨n⟩ in the trap [1, 2]. The estimate depends on the state distribution and the spatial variation of the Raman coupling. This page computes the spectrum that the apparatus should record before and after the cooling. It chooses the Raman transition and its detuning. It then states the coldest cloud that the measurement can read, the atoms that the reading needs and the requirements on the apparatus.
 
@@ -105,7 +105,7 @@ The table lists the light of the design and the reason for each choice.
 | Two frequencies | Beam 1 drives F = 1 and has the higher frequency. Beam 2 is the first lower sideband of a fiber electro-optic modulator, below beam 1 by the frequency of the carrier plus δ. A filter keeps this sideband alone | At the field B of step 3 the carrier lies at 6834.683 MHz − (1.40 MHz/G) B to first order, before the light shifts. The carrier measured at that field sets the microwave frequency. The frequency noise of the laser cancels, up to that accumulated over the difference of the two optical paths |
 | Guiding | The hollow-core fiber guides 780 nm as well as 795 nm | The model gives both beams the guided mode of the cooling light |
 
-Beams 300 GHz below the D1 line and beams from the 1064 nm lattice laser are the alternatives. Their comparison is left for later.
+Beams 300 GHz below the D1 line and beams from the 1064 nm lattice laser are the alternatives.
 
 The transition moves with the axial field by <!--v:th_field-->1.40<!--/v--> kHz/mG. A static shift of every line toward lower δ changes the reading of ⟨n⟩ by <!--v:th_bias_limit-->5<!--/v--> percent at <!--v:th_tol_three-->19, 22 and 25<!--/v--> kHz for the three clouds of the table below. It brings the inner red points toward the carrier, which the strong pulse broadens. A shift of the same size toward higher δ changes the reading by less than <!--v:th_tol_other-->0.2<!--/v--> percent. The field must therefore stay within about <!--v:th_tol_mG-->14<!--/v--> mG of its calibrated value. The carrier measured between the scans tracks a slow drift of the field.
 

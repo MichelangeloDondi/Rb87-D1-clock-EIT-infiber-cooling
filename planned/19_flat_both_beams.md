@@ -1,6 +1,6 @@
 # 19. Flat profiles of both cooling beams
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** With both 795 nm beams flat across the core, every Rabi frequency is the same at every radius. So is the dark state. Only the lattice still varies. How much of the gap between the cloud and one atom on the axis does this recover? How much of it belongs to the lattice alone?
 

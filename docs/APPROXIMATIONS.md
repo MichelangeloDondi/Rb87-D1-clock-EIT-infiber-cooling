@@ -1,6 +1,6 @@
 # Approximations and initial temperatures
 
-[← README](../README.md) · [Known limitations](LIMITATIONS.md) · [Index](../INDEX.md)
+[← README](../README.md) · [Limitations](LIMITATIONS.md) · [Index](../INDEX.md)
 
 The approximations weigh differently for the three initial temperatures, since a hotter cloud fills higher levels of the site and spreads further from the axis.
 

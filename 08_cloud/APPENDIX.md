@@ -1,7 +1,7 @@
 # Appendix 8. Frozen cloud
 
 <!-- begin nav -->
-[← 7. F′ = 1 interference](../07_f1_interference/README.md) · [8. Frozen three-dimensional cloud](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [9. Radial motion →](../09_radial_motion/README.md)
+[← 7. F′ = 1 interference](../07_f1_interference/README.md) · [8. Frozen three-dimensional cloud](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [9. Radial motion →](../09_radial_motion/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

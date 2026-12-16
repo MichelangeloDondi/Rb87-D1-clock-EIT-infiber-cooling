@@ -1,6 +1,6 @@
 # 20. Flat lattice
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** With the lattice flat as well at 500 mW per beam, every local quantity inside the flat region takes one value. The radial potential becomes a box. Does the cloud then cool as one atom on the axis does, at the depth of the flat lattice?
 

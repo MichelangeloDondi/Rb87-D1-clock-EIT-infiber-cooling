@@ -562,13 +562,14 @@ PARTS = (
      "From chapter 8, the atoms spread across the core. There the lattice is shallower and the cooling light weaker.",
      ("08_cloud", "09_radial_motion", "10_trajectories")),
     ("Part IV. Two-tone modulation and additional coupling mechanisms",
-     "From chapter 10, the reference design. First come two or three radio-frequency tones on the acousto-optic modulator, which may "
-     "bring the cloud closer to one atom on the axis. Then come the effects that the model still omits, from the anti-trapped excited state "
-     "to the scattering of the lattice light. A last step assembles the model of Part IV from those that change ⟨n⟩.",
+     "From chapter 10, the reference design. Two chapters add radio-frequency tones. Two or three tones on the acousto-optic modulator "
+     "may bring the cloud closer to one atom on the axis. A second tone on the EOM may pump the atoms out of |1,0⟩ and |1,+1⟩ into the clock "
+     "pair. The other chapters add the effects that the model still omits, from the anti-trapped excited state to the scattering of the "
+     "lattice light. A last step assembles the model of Part IV from those that change ⟨n⟩.",
      (("Two tones on the AOM", "two_aom_tones"),
       ("Anti-trapped excited state", "anti_trapped_excited_state"),
+      ("Optical pumping by a second tone on the EOM", "optical_pumping"),
       ("Interference of the decay channels", "decay_interference"),
-      ("Optical pumping with the cooling", "optical_pumping"),
       ("The other sidebands of the EOM", "modulator_sidebands"),
       ("Photon scattering from the lattice", "lattice_scattering"))),
     ("Part V. Engineering the light and the trap",
@@ -935,6 +936,11 @@ def headline_content(root):
                   noise_axial="%.0f" % noise_doubling(O.load(os.path.join(root, latest, "results"), "field.json"), c["n_10ms"], "axial"),
                   held_max=_percent(max(max(h["scan"], h["noise"]) for h in (held_difference(fd) for fd in field_studies(root)
                                                                                          if "fixed" in fd))))
+    # the residual heating of the README: the stationary <n> of the latest optimum on the axis against the limit (Gamma/4 Delta)^2 of a
+    # three-level atom at its detuning, and the atoms outside the clock pair and in the second Lambda system after 10 ms
+    values.update(heat_nss=sci(c["n_ss"], 1), heat_floor=sci((c["Gamma_MHz"] / (4 * c["settings"]["Delta_MHz"])) ** 2, 1),
+                  heat_delta="%.1f" % c["settings"]["Delta_MHz"], heat_out="%.0f" % (100 * (1 - clock_pair(c))),
+                  heat_second="%.0f" % (100 * sum(c["internal_10ms"][1][:2])))
     return blocks, values
 
 
@@ -2689,7 +2695,7 @@ INDEX = "INDEX.md"
 DETAILS = "details"
 DETAILS_FIRST = ("MODEL.md", "OPTIMUM.md")          # the details pages that open the bar of a chapter; the others follow alphabetically,
 DETAILS_LAST = ("APPENDIX.md", "VALIDATION.md")     # and these two close it
-CHAPTER_LIST = "README.md#cooling-models-and-numerical-results"    # the list of the chapters in the README of the repository
+CHAPTER_LIST = "README.md#chapters"    # the list of the chapters in the README of the repository
 
 
 def transitions_block(problem, s, chapter, internal=None, unshifted=False, figure=1, annotations=None):

@@ -1,6 +1,6 @@
 # 27. Transverse stretched Λ system
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** With the field across the fiber, a control polarized along the field drives π on |2,+2⟩ → |2′,+2⟩, and a probe polarized across it drives |1,+1⟩ → |2′,+2⟩. Can this stretched Λ system, made with two tones from acousto-optic modulators only, cool the cloud as well as the clock scheme? What field stability does it ask?
 
