@@ -62,7 +62,7 @@ The trap depth, the axial and radial frequencies and every Rabi frequency follow
 
 ## Guided-mode imaging
 
-A reflecting surface in the imaging path superimposed straight interference fringes on the images of the guided light. The fringes multiply the image. The filter of [`tools/fringe_filter.py`](../tools/fringe_filter.py) therefore estimates them at each of their wave vectors and divides the image by them. It estimates each fringe from the image divided by its smooth envelope. The amplitude and the phase of each fringe vary slowly across the image.
+The guided light was photographed with an Allied Vision Manta G-419 NIR camera, with its automatic gain and exposure off. A reflecting surface in the imaging path superimposed straight interference fringes on the images of the guided light. The fringes multiply the image. The filter of [`tools/fringe_filter.py`](../tools/fringe_filter.py) therefore estimates them at each of their wave vectors and divides the image by them. It estimates each fringe from the image divided by its smooth envelope. The amplitude and the phase of each fringe vary slowly across the image.
 
 Where a feature of the scene carries as much power beside a wave vector as at it, the filter removes nothing. Such features are a dust ring or the edge of the light. No real feature is thus painted over. On synthetic images with known fringes the filter leaves an error of 0.5 to 1 percent of the peak. On the photographs it lowers the fringe amplitude from 16 to 21 percent to 0.5 to 1.6 percent. Fig. 12 shows each image before and after the filter. The fringe frequencies removed from each image are stored beside the unfiltered one, in [`images/apparatus/unfiltered/`](../images/apparatus/unfiltered).
 
@@ -126,7 +126,7 @@ The corners have the same radius as at 6.5 W within the uncertainty. This photog
 
 ## Independent imaging of the test fiber
 
-A second camera of 720 × 540 pixels imaged the core of the 50 cm test fiber at a higher magnification. The 1064 nm light was guided in the core. LED light coupled into the far end of the fiber at about 20° lit the kagome region around it. The interference fringes of the image form a two-dimensional grid of three wave vectors. These stand out of the spectrum of the image only within the core, where the coherent light is. The processing has three steps.
+A FLIR Blackfly S camera of 720 × 540 pixels imaged the core of the 50 cm test fiber at a higher magnification. The 1064 nm light was guided in the core. LED light coupled into the far end of the fiber at about 20° lit the kagome region around it. The interference fringes of the image form a two-dimensional grid of three wave vectors. These stand out of the spectrum of the image only within the core, where the coherent light is. The processing has three steps.
 
 | Step | Operation | Result |
 |---|---|---|

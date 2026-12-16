@@ -874,7 +874,7 @@ def self_test():
 
 def synthetic_mode(kind, seed=3):
     """A hexagonal mode with sharp edges times a fringe lattice with slowly drifting phases, with shot and read noise:
-    kind "dashes" has periods of 29 and 10 pixels and a non-sinusoidal factor, as the Thorlabs camera of the photographs;
+    kind "dashes" has periods of 29 and 10 pixels and a non-sinusoidal factor, as the Manta camera of the photographs;
     kind "grid" has two periods of 38 pixels at +-45 degrees, as the FLIR camera. Returns truth, image, generators, center,
     size."""
     rng = np.random.default_rng(seed)
@@ -954,7 +954,7 @@ SCENE_HINTS = {"dashes": ((0.0340, -0.0020), (0.0115, 0.0970)), "grid": ((0.0190
 
 def synthetic_scene(name, seed=3):
     """A synthetic photograph with a known truth, for each failure of the notch seen on the real photographs: "dashes", a hexagonal
-    mode under the fringes of the Thorlabs camera (synthetic_mode, below the full scale), "frame", the same mode cut by the top of
+    mode under the fringes of the Manta camera (synthetic_mode, below the full scale), "frame", the same mode cut by the top of
     the frame, "dust", the same with the Fresnel rings of four dust specks, which the coherent light carries and the fringes multiply,
     "grid", the mode under the grid of the FLIR camera, and "lamp", a mode under three chirped fringes that are not a lattice of two
     generators, with dust rings, on a face whose walls a lamp lights without fringes. Returns the truth, the image, its valid pixels,

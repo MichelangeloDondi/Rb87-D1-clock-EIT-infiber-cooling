@@ -19,7 +19,7 @@
     "size_px": [900, 900],
     "px_per_um": 5.5470,
     "px_per_um_relative_uncertainty": 0.024,
-    "px_per_um_method": "the scale of the low-magnification photographs of the whole kagome region (10W__2 to 10W__6, Thorlabs camera), from the period of the kagome lattice, 14.3 um, in their Fourier transforms",
+    "px_per_um_method": "the scale of the low-magnification photographs of the whole kagome region (10W__2 to 10W__6, Manta camera), from the period of the kagome lattice, 14.3 um, in their Fourier transforms",
     "source": "10W__3.png, a photograph of 1064 nm light guided in the core at 10 W, 1280 x 1024 pixels",
     "source_size_px": [1280, 1024],
     "crop_origin_px": [194, 60],

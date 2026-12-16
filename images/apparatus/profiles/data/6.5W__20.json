@@ -1,6 +1,6 @@
 {
  "photograph": "6.5W__20.png",
- "camera": "Thorlabs CCD camera, 1280 x 1024 pixels, 8 bits (model not recorded)",
+ "camera": "Allied Vision Manta G-419 NIR camera, frames of 1280 x 1024 pixels, 8 bits, automatic gain and exposure off",
  "photograph_format": "saved in the false colors of the camera software, its counts recovered by inverting their color table",
  "light": "1064 nm, guided in the hollow core",
  "image": "6.5W__20.png: the de-fringed photograph in camera counts times 100, clipped at 0, 16 bits, with 65535 at a pixel left out of every estimate (saturated, or painted by the camera software)",

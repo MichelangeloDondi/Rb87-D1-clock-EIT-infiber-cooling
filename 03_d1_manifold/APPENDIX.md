@@ -123,7 +123,7 @@ Sources of Table A3.1:
 - [Maric] M. Maric, J. J. McFerran, and A. N. Luiten, Phys. Rev. A **77**, 032502 (2008).
 - [Banerjee] A. Banerjee, D. Das, and V. Natarajan, Europhys. Lett. **65**, 172 (2004).
 - [Chen] Y.-J. Chen, L. F. Gonçalves, and G. Raithel, Phys. Rev. A **92**, 060501(R) (2015).
-- [Arora] B. Arora and B. K. Sahoo, Phys. Rev. A **86**, 033416 (2012).
+- [Arora] B. Arora and B. K. Sahoo, Phys. Rev. A **86**, 033416 (2012); **99**, 049901(E) (2019).
 <!-- end atomic_data -->
 
 ## References
