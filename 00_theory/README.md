@@ -660,7 +660,7 @@ The optimum near zero field cools the leaked atoms where they land, and the opti
 D_\mathrm{probe}(|1, m\rangle \to |2', m + 1\rangle) \simeq \Delta - \frac{2}{3}(m + 1)\frac{\mu_B B}{\hbar}, \qquad D_\mathrm{control}(|2, m\rangle \to |2', m - 1\rangle) \simeq \Delta - \frac{1}{3}(1 - m)\frac{\mu_B B}{\hbar}, \qquad (0.39)
 ```
 
-from the g-factors g_F = −1/2 for F = 1, +1/2 for F = 2 and +1/6 for F′ = 2 (Fig. 0.10f). For B > 0 the probe approaches the transitions out of |1,0⟩ and |1,+1⟩. The control approaches those out of |2,−1⟩ and |2,0⟩. These are the sublevels into which |2′,0⟩ decays (Sect. 0.18). Both tones stay Δ from the transitions of the clock pair. At the field
+from the g-factors g_F = −1/2 for F = 1, +1/2 for F = 2 and +1/6 for F′ = 2 [1] (Fig. 0.10f). For B > 0 the probe approaches the transitions out of |1,0⟩ and |1,+1⟩. The control approaches those out of |2,−1⟩ and |2,0⟩. These are the sublevels into which |2′,0⟩ decays (Sect. 0.18). Both tones stay Δ from the transitions of the clock pair. At the field
 
 ```math
 \mu_B B = \hbar\Delta, \qquad (0.40)

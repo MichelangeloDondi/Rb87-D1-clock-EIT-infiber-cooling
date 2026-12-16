@@ -1684,6 +1684,13 @@ def self_test():
     results.append((0.85 < kept < 1.02 and after < 0.7 * before,
                     "the reduction of the noise keeps %.3f of the contrast of synthetic rings of 2 counts and 6 pixels over a level of 100 "
                     "counts, and lowers their noise from %.2f to %.2f counts" % (kept, before, after)))
+    # the stored photographs of the guided light: no pixel saturated, so that the flat top of the light is not a clipping by the camera
+    for path in sorted(DATA.glob("*.json")):
+        record = json.loads(path.read_text())
+        counts, valid = decode(Image.open(DATA / record["photograph"]))
+        results.append((valid.all() and counts.max() < 255.0,
+                        "the stored photograph %s of the guided light has no saturated pixel, and its brightest pixel after the "
+                        "fringe filter reads %.1f of 255 counts" % (record["photograph"], counts.max())))
     for ok, text in results:
         print(("PASS " if ok else "FAIL ") + text)
     return 0 if all(ok for ok, _ in results) else 1

@@ -14,7 +14,7 @@ Inside the fiber I model both wavelengths with the same LP₀₁ intensity profi
 
 ## Apparatus
 
-The atoms are cooled in a magneto-optical trap (Fig. 4) and a molasses, then trapped in the 1064 nm lattice above the fiber tip (Figs. 2b and 3). I operate this apparatus and built the microscope that images the fiber face to align the launch (Figs. 2d and 5).
+The atoms are cooled in a magneto-optical trap (Fig. 4) and a molasses, then trapped in the 1064 nm lattice above the fiber tip (Figs. 2b and 3). The magneto-optical trap and the molasses use light at 780 nm from an all-fiber laser system ([Marchesini et al. 2024](https://doi.org/10.1364/OPTCON.525738)). I operate this apparatus and built the microscope that images the fiber face to align the launch (Figs. 2d and 5).
 
 ![The path of the cooling light and the loading of the atoms](images/setup.png)
 
@@ -178,7 +178,7 @@ At the optimum of chapter <!--v:concept_chapter-->7<!--/v--> one atom on the axi
 
 ## Code and documentation
 
-[`START_HERE.md`](START_HERE.md) explains how to read, run and extend the code. `.venv/bin/python run_checks.py` runs every check.
+[`START_HERE.md`](START_HERE.md) explains how to read, run and extend the code. `.venv/bin/python run_checks.py` runs every check. Each chapter has a validation page that compares its model with a limit, an independent route or a refined computation. In chapter 1 the master equation reproduces the closed forms of the cooling rate and the cooling limit ([Fig. V1.1](01_three_level/VALIDATION.md#closed-forms-versus-master-equation)).
 
 [Approximations](docs/APPROXIMATIONS.md) · [Modulators](docs/MODULATORS.md) · [Limitations](docs/LIMITATIONS.md) · [Thermometry](docs/THERMOMETRY.md) · [Applications](docs/APPLICATIONS.md) · [Reproduction](docs/REPRODUCTION.md) · [Index](INDEX.md)
 

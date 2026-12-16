@@ -23,4 +23,4 @@ One table gathers ⟨n⟩ or the temperature, the cooling time, the survival and
 1. E. Haller, J. Hudson, A. Kelly, D. A. Cotta, B. Peaudecerf, G. D. Bruce, and S. Kuhr, Nat. Phys. **11**, 738 (2015).
 2. S. Okaba, T. Takano, F. Benabid, T. Bradley, L. Vincetti, Z. Maizelis, V. Yampol'skii, F. Nori, and H. Katori, Nat. Commun. **5**, 4096 (2014).
 3. M. Xin, W. S. Leong, Z. Chen, and S.-Y. Lan, Sci. Adv. **4**, e1701723 (2018).
-4. Y. Wang, W. S. Leong, M. Xin, S. Chai, Z. Chen, S.-Y. Lan, T. Billotte, F. Amrani, B. Debord, and F. Benabid, Phys. Rev. Research **4**, L022058 (2022).
+4. Y. Wang, S. Chai, T. Billotte, Z. Chen, M. Xin, W. S. Leong, F. Amrani, B. Debord, F. Benabid, and S.-Y. Lan, Phys. Rev. Research **4**, L022058 (2022).

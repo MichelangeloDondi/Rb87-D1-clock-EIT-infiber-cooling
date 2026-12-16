@@ -4,9 +4,9 @@
 
 ## Optical lattice and atom loading
 
-The lattice is the standing wave of two counter-propagating 1064 nm beams of <!--v:power-->500<!--/v--> mW each, with a 532 nm period. Each beam passes an acousto-optic modulator driven near <!--v:aom-->110<!--/v--> MHz. A small difference Δf between the two drive frequencies moves the lattice at λΔf/2. This makes the lattice an optical conveyor belt.
+The lattice is the standing wave of two counter-propagating 1064 nm beams of <!--v:power-->500<!--/v--> mW each, with a 532 nm period. Each beam passes an acousto-optic modulator driven near <!--v:aom-->110<!--/v--> MHz. A small difference Δf between the two drive frequencies moves the lattice at λΔf/2. This makes the lattice an optical conveyor belt [1].
 
-The atoms are cooled in a molasses about 3 to 4 mm across, <!--v:height-->7<!--/v--> mm above the fiber tip. The measured temperature of the molasses is about <!--v:T_mol-->4<!--/v--> µK. The atoms are loaded into the lattice there and carried by the moving lattice into the fiber. In the apparatus, trapping in the lattice is demonstrated. The transport into the hollow core is under test.
+The atoms are cooled in a molasses about 3 to 4 mm across, <!--v:height-->7<!--/v--> mm above the fiber tip. The light at 780 nm of the magneto-optical trap and of the molasses comes from an all-fiber laser system [2]. The measured temperature of the molasses is about <!--v:T_mol-->4<!--/v--> µK. The atoms are loaded into the lattice there and carried by the moving lattice into the fiber. In the apparatus, trapping in the lattice is demonstrated. The transport into the hollow core is under test. An optical conveyor belt has carried cold atoms into a hollow-core fiber with an efficiency of about 40 percent [3].
 
 Outside the fiber the lattice beams are Gaussian beams with their waist at the fiber tip. The waist is w₀ = <!--v:w0-->19<!--/v--> µm, the 1/e² radius of the guided mode. The Rayleigh length is z_R = πw₀²/λ = <!--v:zR-->1.07<!--/v--> mm. At the molasses the trap depth is about <!--v:depth_load-->10<!--/v--> µK. On the way into the fiber the axial trap frequency scales as 1/w and grows by the compression factor of the table. The radial one scales as 1/w² and grows by its square. Adiabatic compression conserves T/ω along each direction. The atoms would therefore arrive at the temperatures of the table.
 
@@ -36,9 +36,9 @@ The radial confinement is much weaker, which leaves the 200 µK cloud far from t
 
 ## The guided mode
 
-Every chapter takes the lattice and the cooling light in the fundamental mode of the hollow core. The 1/e² radius is w = <!--v:w0-->19<!--/v--> µm and the intensity profile is J₀²(j₀₁r/a_c) for a circular hollow core of radius a_c. The radius w sets a_c = <!--v:a_c-->26.1<!--/v--> µm. This exceeds the <!--v:r_in-->24.5<!--/v--> µm radius of the circle inscribed in the core, where the model places the wall on which atoms are lost. A profile that vanishes on the inscribed circle would have w = <!--v:w_in-->17.8<!--/v--> µm and a lattice <!--v:deeper-->13<!--/v--> percent deeper at the same power.
+Every chapter takes the lattice and the cooling light in the fundamental mode of the hollow core. The 1/e² radius is w = <!--v:w0-->19<!--/v--> µm and the intensity profile is J₀²(j₀₁r/a_c) for a circular hollow core of radius a_c [4]. The radius w sets a_c = <!--v:a_c-->26.1<!--/v--> µm. This exceeds the <!--v:r_in-->24.5<!--/v--> µm radius of the circle inscribed in the core, where the model places the wall on which atoms are lost. A profile that vanishes on the inscribed circle would have w = <!--v:w_in-->17.8<!--/v--> µm and a lattice <!--v:deeper-->13<!--/v--> percent deeper at the same power.
 
-The fiber is an inhibited-coupling hollow-core photonic crystal fiber with a kagome-lattice cladding and a negative-curvature (hypocycloid) core contour [1]. The core guides many modes. Its dimensions are in the table.
+The fiber is an inhibited-coupling hollow-core photonic crystal fiber with a kagome-lattice cladding and a negative-curvature (hypocycloid) core contour [5]. The core guides many modes. Its dimensions are in the table.
 
 | Part | Size |
 |---|---|
@@ -73,7 +73,7 @@ Where a feature of the scene carries as much power beside a wave vector as at it
 
 ## Transverse intensity profile
 
-Figs. 6 and 7 of the README compare <!--v:mode_photo-->a photograph at 6.5 W<!--/v--> of the guided 1064 nm light with two models. The photograph was taken in the 50 cm test fiber outside vacuum at 96 to 97 percent transmission ([before and after the fringe filter](#guided-mode-imaging)). The models are fitted by least squares to the image freed of its fringes. One is a two-dimensional elliptical Gaussian. The other is a flat-topped regular hexagon with rounded corners whose edge falls as a logistic function, I = H/[1 + exp((d − r₀)/s)].
+Figs. 6 and 7 of the README compare <!--v:mode_photo-->a photograph at 6.5 W<!--/v--> of the guided 1064 nm light with two models. The photograph was taken in the 50 cm test fiber outside vacuum at 96 to 97 percent transmission ([before and after the fringe filter](#guided-mode-imaging)). The models are fitted by least squares to the image freed of its fringes. No pixel of the photographs at 6.5 and 10 W is saturated. The fits take the counts of the camera as proportional to the intensity. One is a two-dimensional elliptical Gaussian. The other is a flat-topped regular hexagon with rounded corners whose edge falls as a logistic function, I = H/[1 + exp((d − r₀)/s)].
 
 Here d is the inscribed radius of the rounded hexagon through the point. This hexagon is a regular hexagon whose corners are circular arcs of radius κd. Every line of constant intensity is thus the same rounded hexagon, scaled. The line at half the height has the inscribed radius r₀ and the corner radius ρ = κr₀. The value κ = 0 gives sharp corners and κ = 1 a disk. Six parameters are free. They are the center, the height H and the size r₀. The others are the edge width s, the orientation and κ.
 
@@ -142,4 +142,8 @@ The contrast is then stretched linearly between the 0.5th and the 99.9th percent
 
 ## References
 
-1. B. Debord, M. Alharbi, T. Bradley, C. Fourcade-Dutin, Y. Y. Wang, L. Vincetti, F. Gérôme, and F. Benabid, Opt. Express **21**, 28597 (2013).
+1. D. Schrader, S. Kuhr, W. Alt, M. Müller, V. Gomer, and D. Meschede, Appl. Phys. B **73**, 819 (2001).
+2. M. Marchesini, M. Dondi, L. Rossi, G. Bolognini, M. Prevedelli, and F. Minardi, Opt. Continuum **3**, 1868 (2024).
+3. M. Langbecker, R. Wirtz, F. Knoch, M. Noaman, T. Speck, and P. Windpassinger, New J. Phys. **20**, 083038 (2018).
+4. E. A. J. Marcatili and R. A. Schmeltzer, Bell Syst. Tech. J. **43**, 1783 (1964).
+5. B. Debord, M. Alharbi, T. Bradley, C. Fourcade-Dutin, Y. Y. Wang, L. Vincetti, F. Gérôme, and F. Benabid, Opt. Express **21**, 28597 (2013).
