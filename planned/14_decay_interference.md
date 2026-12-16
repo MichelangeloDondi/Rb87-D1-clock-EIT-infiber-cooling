@@ -1,6 +1,6 @@
-# 13. Interference of the decay channels
+# 14. Interference of the decay channels
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** Every chapter adds the decays of |2′,m⟩ and |1′,m⟩ into the same ground sublevel as independent channels. With the cross terms of the decay restored, how do the leaks out of the clock pair, the scattering from the dark state and ⟨n⟩ change?
 
@@ -14,4 +14,4 @@ with d_q normalized so that each excited sublevel decays at the rate Γ. Each te
 
 **Numerical protocol.** The base is [chapter 10](../10_trajectories/README.md), in whose trajectories a decay becomes one jump per polarization and direction of the photon. The jump acts on both excited sublevels of a block at once. The search starts at the optimum of chapter 10 and moves only on differences larger than the statistical error. It reports ⟨n⟩ after 10 ms, 1 − P₀, the fraction of atoms lost and the population of each ground sublevel. In the basis |m_J⟩|m_I⟩ every jump must conserve m_I. Without the cross terms the code must reproduce chapter 10 trajectory by trajectory. For an atom at rest the trajectories are compared with the master equation of Eq. (P1).
 
-**Experimental decision.** The branching decides where the atoms leak. It decides which repumping the tones must provide and how many atoms stay outside the clock pair, which holds 86 percent of them in chapter 10. The test is the population of each ground sublevel after the cooling, resolved by microwave spectroscopy in the field. It uses two detunings of the control, since the cross terms grow with Δ. The test needs no change of the apparatus. It fixes the leaks that [Optical pumping with the cooling](14_optical_pumping.md) starts from.
+**Experimental decision.** The branching decides where the atoms leak. It decides which repumping the tones must provide and how many atoms stay outside the clock pair, which holds 86 percent of them in chapter 10. The test is the population of each ground sublevel after the cooling, resolved by microwave spectroscopy in the field. It uses two detunings of the control, since the cross terms grow with Δ. The test needs no change of the apparatus. It fixes the leaks that the pump of [Optical pumping by a second tone on the EOM](13_optical_pumping.md) must empty.

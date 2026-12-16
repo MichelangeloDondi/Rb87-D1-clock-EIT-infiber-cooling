@@ -1,7 +1,7 @@
 # 1. Three-level model
 
 <!-- begin nav -->
-[← 0. EIT cooling theory](../00_theory/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
+[← 0. EIT cooling theory](../00_theory/README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
 <!-- end nav -->
 
 This chapter applies the theory of [chapter 0](../00_theory/README.md) to the Λ system of the clock states |1,−1⟩ and |2,+1⟩ of ⁸⁷Rb and |2′,0⟩ of the D1 line. The axial motion of the atom is a harmonic oscillator in a site of the lattice. The master equation with the exact recoil operator replaces the closed forms. The closed forms overestimate the cooling rate and underestimate the stationary ⟨n⟩ at the lattice Lamb–Dicke parameter η = <!--v:eta-->0.110<!--/v-->. The four settings are the detuning of the control, the two-photon detuning and the two powers. They are optimized for ⟨n⟩ after 10 ms. The optimum lies where the cooling is just complete within that time (Table 1.1).
@@ -125,7 +125,7 @@ A nonzero two-photon detuning lowers ⟨n⟩ after 10 ms by <!--v:gain-->8<!--/v
 
 *__Fig. 1.5. Cooling dynamics from 100/15, 200/30 and 400/60 µK.__ (a) ⟨n⟩ against time from each initial temperature, at its own optimum. (b) The populations P_n of the axial levels from 200/30 µK at its optimum at 0 and 0.3 ms and at 1, 3 and 10 ms. The low levels empty within a few milliseconds. The levels above n ≈ 5 cool slowly and leave a long tail, because the Lamb–Dicke expansion fails for them. The small rise at the highest kept level results from truncating the motion at that level. The rise occurs at populations below 10⁻⁷. The [validation](VALIDATION.md) bounds its weight.*
 
-### Discussion
+### Radial range of the optimum
 
 The optimum is narrow in the powers ([tolerances](#two-photon-detuning-and-tolerances)), because the narrow resonance must stay on the red sideband within its width. For the same reason the optimum holds only near the fiber axis. Off the axis the light shift of the narrow state follows the intensity of the 795 nm light. The trap frequency follows the square root of the lattice intensity. The resonance then moves off the red sideband by more than half its width beyond a distance r = <!--v:r_tol-->2.3<!--/v--> µm from the axis. A cloud at 200 µK has a radial spread of <!--v:sigma_r-->6.6<!--/v--> µm, and <!--v:inside-->6<!--/v--> percent of its atoms lie within that distance. Chapters 8 to 10 address the radial distribution of the atoms.
 

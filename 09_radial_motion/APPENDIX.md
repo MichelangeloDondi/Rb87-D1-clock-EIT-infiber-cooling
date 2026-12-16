@@ -1,7 +1,7 @@
 # Appendix 9. Radial motion
 
 <!-- begin nav -->
-[← 8. Frozen three-dimensional cloud](../08_cloud/README.md) · [9. Radial motion](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [10. Quantum trajectories →](../10_trajectories/README.md)
+[← 8. Frozen three-dimensional cloud](../08_cloud/README.md) · [9. Radial motion](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [10. Quantum trajectories →](../10_trajectories/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

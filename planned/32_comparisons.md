@@ -1,6 +1,6 @@
 # 32. Comparison with free space and with other fiber experiments
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** How do the predictions of this design compare with EIT cooling in free space, and with the cooling achieved so far with atoms inside hollow-core fibers? Where does the fiber cost? Where does the design add to what exists? Which measurement would establish it?
 
@@ -16,7 +16,7 @@
 
 One table gathers ⟨n⟩ or the temperature, the cooling time, the survival and the hardware. It covers the published results and this design. Each conversion is recomputed from the parameters of its own paper, and the free-space limit must approach the result for one atom on the axis at the same depth.
 
-**Experimental decision.** What the first measurement must show to establish ground-state cooling inside the fiber. It needs a sideband asymmetry that gives ⟨n⟩ well below one. It also needs the survival, which with the initial occupations bounds the effect of losing hot atoms ([From prediction to measurement](../docs/MEASUREMENT.md#selective-loss-and-the-axial-occupation)). The chapter also states what the fiber costs against free space, which guides the design of the next apparatus. It needs no change of the present one.
+**Experimental decision.** What the first measurement must show to establish ground-state cooling inside the fiber. It needs a sideband asymmetry that gives ⟨n⟩ well below one. It also needs the survival, which with the initial occupations bounds the effect of losing hot atoms ([Measurements](../docs/MEASUREMENT.md#selective-loss-and-the-axial-occupation)). The chapter also states what the fiber costs against free space, which guides the design of the next apparatus. It needs no change of the present one.
 
 ## References
 

@@ -1,7 +1,7 @@
 # Chapter 6 validation
 
 <!-- begin nav -->
-[← 5. Zeeman and Stark shifts](../05_stark_zeeman/README.md) · [6. Second dark resonance](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [7. F′ = 1 interference →](../07_f1_interference/README.md)
+[← 5. Zeeman and Stark shifts](../05_stark_zeeman/README.md) · [6. Second dark resonance](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [7. F′ = 1 interference →](../07_f1_interference/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

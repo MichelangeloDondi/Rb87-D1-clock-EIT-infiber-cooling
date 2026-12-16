@@ -181,7 +181,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | [3.1](03_d1_manifold/README.md#3-d1-manifold) | The optima of chapters 2 and 3 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
 | [3.2](03_d1_manifold/README.md#parameters) | The parameters that this chapter adds or changes. |
 | [3.3](03_d1_manifold/README.md#optimum) | The optimum with the sixteen sublevels and four independent tones, for the initial temperature of 200/30 µK. |
-| [3.4](03_d1_manifold/README.md#discussion) | The two approximations of this chapter tested at the optimum. |
+| [3.4](03_d1_manifold/README.md#cost-of-the-sixteen-sublevels) | The two approximations of this chapter tested at the optimum. |
 | [4.1](04_eom_aom/README.md#4-single-laser-tone-generation) | The optima of chapters 3 and 4 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
 | [4.2](04_eom_aom/README.md#parameters) | The parameters that this chapter adds or changes. |
 | [4.3](04_eom_aom/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
@@ -227,6 +227,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Analytical rates and master-equation solutions | [1](01_three_level/README.md#analytical-rates-and-master-equation-solutions) |
 | Analytical rates for the 1064 nm lattice | [0](00_theory/README.md#012-analytical-rates-for-the-1064-nm-lattice) |
 | Anharmonic red sidebands | [2](02_lattice_motion/README.md#anharmonic-red-sidebands) |
+| Anharmonicity and resonance width | [2](02_lattice_motion/README.md#anharmonicity-and-resonance-width) |
 | Appendix 0. EIT cooling theory | [0](00_theory/APPENDIX.md#appendix-0-eit-cooling-theory) |
 | Appendix 1. Model specification | [1](01_three_level/APPENDIX.md#appendix-1-model-specification) |
 | Appendix 10. Quantum trajectories | [10](10_trajectories/APPENDIX.md#appendix-10-quantum-trajectories) |
@@ -238,6 +239,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Appendix 7. F′ = 1 interference | [7](07_f1_interference/APPENDIX.md#appendix-7-f--1-interference) |
 | Appendix 8. Frozen cloud | [8](08_cloud/APPENDIX.md#appendix-8-frozen-cloud) |
 | Appendix 9. Radial motion | [9](09_radial_motion/APPENDIX.md#appendix-9-radial-motion) |
+| Approximations of the closed forms | [0](00_theory/README.md#014-approximations-of-the-closed-forms) |
 | Atoms at rest | [10](10_trajectories/VALIDATION.md#atoms-at-rest) |
 | Axial selectivity of the cooling force | [0](00_theory/README.md#09-axial-selectivity-of-the-cooling-force) |
 | Axial-motion truncation | [1](01_three_level/VALIDATION.md#axial-motion-truncation) · [2](02_lattice_motion/VALIDATION.md#axial-motion-truncation) · [3](03_d1_manifold/VALIDATION.md#axial-motion-truncation) · [4](04_eom_aom/VALIDATION.md#axial-motion-truncation) · [5](05_stark_zeeman/VALIDATION.md#axial-motion-truncation) · [6](06_second_dark_state/VALIDATION.md#axial-motion-truncation) · [7](07_f1_interference/VALIDATION.md#axial-motion-truncation) · [8](08_cloud/VALIDATION.md#axial-motion-truncation) |
@@ -272,6 +274,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Chapter 8 validation | [8](08_cloud/VALIDATION.md#chapter-8-validation) |
 | Chapter 9 validation | [9](09_radial_motion/VALIDATION.md#chapter-9-validation) |
 | Clock-state light shifts and scattering | [3](03_d1_manifold/README.md#clock-state-light-shifts-and-scattering) · [4](04_eom_aom/README.md#clock-state-light-shifts-and-scattering) · [5](05_stark_zeeman/README.md#clock-state-light-shifts-and-scattering) · [6](06_second_dark_state/README.md#clock-state-light-shifts-and-scattering) · [7](07_f1_interference/README.md#clock-state-light-shifts-and-scattering) · [8](08_cloud/README.md#clock-state-light-shifts-and-scattering) · [9](09_radial_motion/README.md#clock-state-light-shifts-and-scattering) |
+| Closed forms of the Fano profiles of chapters 6 and 7 | [0](00_theory/README.md#028-closed-forms-of-the-fano-profiles-of-chapters-6-and-7) |
 | Closed forms versus master equation | [1](01_three_level/VALIDATION.md#closed-forms-versus-master-equation) |
 | Closed-form validity | [1](01_three_level/README.md#closed-form-validity) |
 | Cloud model | [8](08_cloud/README.md#cloud-model) |
@@ -285,6 +288,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Cooling from 100/15, 200/30 and 400/60 µK | [4](04_eom_aom/README.md#cooling-from-10015-20030-and-40060-µk) · [5](05_stark_zeeman/README.md#cooling-from-10015-20030-and-40060-µk) · [6](06_second_dark_state/README.md#cooling-from-10015-20030-and-40060-µk) |
 | Cooling from each initial temperature | [7](07_f1_interference/README.md#cooling-from-each-initial-temperature) |
 | Cooling rates, limit and dynamics | [0](00_theory/README.md#cooling-rates-limit-and-dynamics) |
+| Cost of the sixteen sublevels | [3](03_d1_manifold/README.md#cost-of-the-sixteen-sublevels) |
 | D. Block-diagonal density matrix | [3](03_d1_manifold/APPENDIX.md#d-block-diagonal-density-matrix) |
 | D. Optimum search | [4](04_eom_aom/APPENDIX.md#d-optimum-search) |
 | D. Statistics | [10](10_trajectories/APPENDIX.md#d-statistics) |
@@ -292,7 +296,6 @@ This index shows where to find each result of the study. It lists the chapters w
 | D1 manifold | [3](03_d1_manifold/README.md#3-d1-manifold) |
 | Dark and bright states, and the interference of two paths | [0](00_theory/README.md#04-dark-and-bright-states-and-the-interference-of-two-paths) |
 | Dark and dressed states of the Λ system | [0](00_theory/README.md#dark-and-dressed-states-of-the-λ-system) |
-| Discussion | [1](01_three_level/README.md#discussion) · [2](02_lattice_motion/README.md#discussion) · [3](03_d1_manifold/README.md#discussion) |
 | Dressed states and the Autler–Townes doublet | [0](00_theory/README.md#05-dressed-states-and-the-autlertownes-doublet) |
 | E. Optimum search | [3](03_d1_manifold/APPENDIX.md#e-optimum-search) |
 | E. Two excited states | [0](00_theory/APPENDIX.md#e-two-excited-states) |
@@ -343,7 +346,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Quasi-static radial motion | [9](09_radial_motion/README.md#quasi-static-radial-motion) |
 | Radial energy | [10](10_trajectories/VALIDATION.md#radial-energy) |
 | Radial motion | [9](09_radial_motion/README.md#9-radial-motion) |
-| Reading the Fano figures of chapters 6 and 7 | [0](00_theory/README.md#028-reading-the-fano-figures-of-chapters-6-and-7) |
+| Radial range of the optimum | [1](01_three_level/README.md#radial-range-of-the-optimum) |
 | References | [0](00_theory/README.md#references) · [0](00_theory/README.md#references-1) · [0](00_theory/README.md#references-2) · [0](00_theory/README.md#references-3) · [0](00_theory/README.md#references-4) · [0](00_theory/README.md#references-5) · [0](00_theory/README.md#references-6) · [1](01_three_level/APPENDIX.md#references) · [2](02_lattice_motion/APPENDIX.md#references) · [3](03_d1_manifold/APPENDIX.md#references) · [5](05_stark_zeeman/APPENDIX.md#references) · [10](10_trajectories/APPENDIX.md#references) |
 | Refinement of the field and the two-photon detuning | [6](06_second_dark_state/VALIDATION.md#refinement-of-the-field-and-the-two-photon-detuning) · [7](07_f1_interference/VALIDATION.md#refinement-of-the-field-and-the-two-photon-detuning) |
 | Reproduction | [0](00_theory/VALIDATION.md#reproduction) · [1](01_three_level/VALIDATION.md#reproduction) · [2](02_lattice_motion/VALIDATION.md#reproduction) · [3](03_d1_manifold/VALIDATION.md#reproduction) · [4](04_eom_aom/VALIDATION.md#reproduction) · [5](05_stark_zeeman/VALIDATION.md#reproduction) · [6](06_second_dark_state/VALIDATION.md#reproduction) · [7](07_f1_interference/VALIDATION.md#reproduction) · [8](08_cloud/VALIDATION.md#reproduction) · [9](09_radial_motion/VALIDATION.md#reproduction) · [10](10_trajectories/VALIDATION.md#reproduction) |
@@ -388,7 +391,6 @@ This index shows where to find each result of the study. It lists the chapters w
 | Two excited hyperfine levels, four paths | [0](00_theory/README.md#025-two-excited-hyperfine-levels-four-paths) |
 | Two-photon detuning and tolerances | [1](01_three_level/README.md#two-photon-detuning-and-tolerances) |
 | Validation of the quasi-static approximation | [10](10_trajectories/README.md#validation-of-the-quasi-static-approximation) |
-| Validity and outlook | [0](00_theory/README.md#014-validity-and-outlook) |
 | Zeeman and Stark shifts | [5](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) |
 | Zeeman sublevels | [0](00_theory/VALIDATION.md#zeeman-sublevels) |
 <!-- end headings -->

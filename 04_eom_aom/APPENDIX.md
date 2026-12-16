@@ -1,7 +1,7 @@
 # Appendix 4. Modulators and tones
 
 <!-- begin nav -->
-[← 3. D1 manifold](../03_d1_manifold/README.md) · [4. Single-laser tone generation](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [5. Zeeman and Stark shifts →](../05_stark_zeeman/README.md)
+[← 3. D1 manifold](../03_d1_manifold/README.md) · [4. Single-laser tone generation](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [5. Zeeman and Stark shifts →](../05_stark_zeeman/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

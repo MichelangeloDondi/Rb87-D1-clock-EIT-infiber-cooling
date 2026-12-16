@@ -1,7 +1,7 @@
 # 9. Radial motion
 
 <!-- begin nav -->
-[← 8. Frozen three-dimensional cloud](../08_cloud/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [10. Quantum trajectories →](../10_trajectories/README.md)
+[← 8. Frozen three-dimensional cloud](../08_cloud/README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [10. Quantum trajectories →](../10_trajectories/README.md)
 <!-- end nav -->
 
 Chapter 8 freezes the atoms at their radial positions. The radial motion is a hundred times slower than the axial one and carries an atom across the core many times during the cooling. This chapter lets every bound atom move on its classical orbit and cool at each instant as an atom at rest at its present position would. The moving cloud crosses the region of best cooling. It ends at <!--v:factor-->0.28<!--/v--> times the ⟨n⟩ of the frozen cloud of chapter 8, while the same atoms held at their starting positions reach <!--v:frozen-->4.24 × 10⁻¹<!--/v-->. In the design the adiabatic compression during the transport into the core is estimated to bring the atoms to about the initial temperature of 200/30 µK. The heating is stronger radially than axially. The cooling light does not lower the radial temperature.
@@ -147,7 +147,7 @@ At small probe ratios the cooling does not reach its stationary value within 10 
 
 At the settings of the optimum of chapter 8, the model of this chapter gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->7.0 × 10⁻²<!--/v--> for the moving cloud (Fig. 9.3a). The optimum lies at Δ/2π = <!--v:Delta-->37.6<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.113<!--/v-->, with the axial field B = <!--v:B-->+55 mG<!--/v-->. The optimum of chapter 8 lies at <!--v:Delta_prev-->32.4<!--/v--> MHz and <!--v:ratio_prev-->0.252<!--/v-->, with B = <!--v:B_prev-->+59 mG<!--/v-->. At the optimum of this chapter ⟨n⟩ after 10 ms is <!--v:factor-->0.28<!--/v--> times the value of the frozen cloud of chapter 8.
 
-A common change of the powers of the control and the probe by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.3<!--/v--> percent (Fig. 9.3b). In chapter 8 the rise is <!--v:power_tol_prev-->0.1<!--/v--> percent. Over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ_eff, ⟨n⟩ after 10 ms rises by at most <!--v:delta_flat-->9<!--/v--> percent (Fig. 9.3c). Along this scan the other coordinates of the search are held, ε among them. The optical powers therefore change with δ_eff. This scan is not one at fixed laboratory powers ([Known limitations](../docs/LIMITATIONS.md)).
+A common change of the powers of the control and the probe by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.3<!--/v--> percent (Fig. 9.3b). In chapter 8 the rise is <!--v:power_tol_prev-->0.1<!--/v--> percent. Over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ_eff, ⟨n⟩ after 10 ms rises by at most <!--v:delta_flat-->9<!--/v--> percent (Fig. 9.3c). Along this scan the other coordinates of the search are held, ε among them. The optical powers therefore change with δ_eff. This scan is not one at fixed laboratory powers ([Limitations](../docs/LIMITATIONS.md)).
 
 ![Cooling at the optimum and its tolerances](images/fig3_optimum.png)
 
@@ -155,7 +155,7 @@ A common change of the powers of the control and the probe by <!--v:power_step--
 
 ### Cooling dynamics
 
-This chapter reports the initial temperature of 200/30 µK (radial/axial), with the optimum of Table 9.3. At this optimum the narrow dressed state is γ₊/2π = <!--v:width-->58.53<!--/v--> kHz wide. The computed fraction of atoms lost in 10 ms is negative, and its magnitude is <!--v:lost-->below 10⁻⁴<!--/v-->. A negative loss is unphysical, and this chapter sets no bound on the loss ([Known limitations](../docs/LIMITATIONS.md#cloud-selection-in-chapters-810)).
+This chapter reports the initial temperature of 200/30 µK (radial/axial), with the optimum of Table 9.3. At this optimum the narrow dressed state is γ₊/2π = <!--v:width-->58.53<!--/v--> kHz wide. The computed fraction of atoms lost in 10 ms is negative, and its magnitude is <!--v:lost-->below 10⁻⁴<!--/v-->. This chapter therefore sets no bound on the loss ([Limitations](../docs/LIMITATIONS.md#cloud-selection-in-chapters-810)).
 
 ![Cooling dynamics](images/fig4_dynamics.png)
 

@@ -1,6 +1,6 @@
 # 31. Delta-kick cooling
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** An atom in the axial ground level is localized within z₀ of its site, which does not make it slow. Released along the fiber for interferometry ([Applications](../docs/APPLICATIONS.md)), what axial velocity spread does the cooled cloud have? How much can delta-kick cooling gain inside the fiber? It is a brief harmonic potential that narrows the spread [1].
 

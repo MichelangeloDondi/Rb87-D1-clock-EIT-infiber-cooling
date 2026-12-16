@@ -1,6 +1,6 @@
 # The apparatus and the guided mode
 
-[← README](../README.md) · [Approximations](APPROXIMATIONS.md) · [From prediction to measurement](MEASUREMENT.md) · [Index](../INDEX.md)
+[← README](../README.md) · [Approximations](APPROXIMATIONS.md) · [Measurements](MEASUREMENT.md) · [Index](../INDEX.md)
 
 ## Optical lattice and atom loading
 
@@ -36,7 +36,7 @@ The radial confinement is much weaker, which leaves the 200 µK cloud far from t
 
 ## The guided mode
 
-**The guided mode is the strongest assumption.** Every chapter takes the lattice and the cooling light in the fundamental mode of the hollow core. The 1/e² radius is w = <!--v:w0-->19<!--/v--> µm and the intensity profile is J₀²(j₀₁r/a_c) for a circular hollow core of radius a_c. The radius w sets a_c = <!--v:a_c-->26.1<!--/v--> µm. This exceeds the <!--v:r_in-->24.5<!--/v--> µm radius of the circle inscribed in the core, where the model places the wall on which atoms are lost. A profile that vanishes on the inscribed circle would have w = <!--v:w_in-->17.8<!--/v--> µm and a lattice <!--v:deeper-->13<!--/v--> percent deeper at the same power.
+Every chapter takes the lattice and the cooling light in the fundamental mode of the hollow core. The 1/e² radius is w = <!--v:w0-->19<!--/v--> µm and the intensity profile is J₀²(j₀₁r/a_c) for a circular hollow core of radius a_c. The radius w sets a_c = <!--v:a_c-->26.1<!--/v--> µm. This exceeds the <!--v:r_in-->24.5<!--/v--> µm radius of the circle inscribed in the core, where the model places the wall on which atoms are lost. A profile that vanishes on the inscribed circle would have w = <!--v:w_in-->17.8<!--/v--> µm and a lattice <!--v:deeper-->13<!--/v--> percent deeper at the same power.
 
 The fiber is an inhibited-coupling hollow-core photonic crystal fiber with a kagome-lattice cladding and a negative-curvature (hypocycloid) core contour [1]. The core guides many modes. Its dimensions are in the table.
 
@@ -58,7 +58,7 @@ The measured light is therefore about 9 percent wider, and its profiles are flat
 
 A 50 cm test fiber outside vacuum transmitted 96 to 97 percent of 1064 nm light coupled into a nearly Gaussian mode. The light left the fiber with an intensity that was nearly flat over a wide part of the core. In the fiber in the vacuum chamber under operating conditions, the most efficient coupling of nearly Gaussian modes was usually reached for a guided mode smaller than the fundamental one. This mode was displaced by a few micrometers from the axis.
 
-The trap depth, the axial and radial frequencies and every Rabi frequency follow from w. Chapters 8 to 10 show how strongly the cooling depends on the local intensity. The axial trap frequency tests the assumption ([From prediction to measurement](MEASUREMENT.md)). Fig. 2d of the README shows the end face under my microscope, with its dimensions and the 1/e² diameter of the mode that the model assumes. This image agrees well with an image of the cross section that the manufacturer of the fiber sent us.
+The trap depth, the axial and radial frequencies and every Rabi frequency follow from w. Chapters 8 to 10 show how strongly the cooling depends on the local intensity. The axial trap frequency tests the assumption ([Measurements](MEASUREMENT.md)). Fig. 2d of the README shows the end face under my microscope, with its dimensions and the 1/e² diameter of the mode that the model assumes. This image agrees well with an image of the cross section that the manufacturer of the fiber sent us.
 
 ## Guided-mode imaging
 

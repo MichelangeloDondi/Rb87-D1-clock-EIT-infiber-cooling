@@ -1,6 +1,6 @@
 # 29. Raman and degenerate Raman sideband cooling
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** Raman sideband cooling drives the red sideband of a two-photon transition and returns the atom by optical pumping [1, 2]. Degenerate Raman sideband cooling does so between Zeeman sublevels that the field makes degenerate with the motion. Vuletić, Chin, Kerman and Chu introduced it for cesium in an optical lattice [3, 4]. With one or two lasers besides the lattice, can either cool the cloud as well as EIT cooling? How sensitive is each to the field?
 

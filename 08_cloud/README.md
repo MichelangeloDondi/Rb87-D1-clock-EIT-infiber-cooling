@@ -1,7 +1,7 @@
 # 8. Frozen three-dimensional cloud
 
 <!-- begin nav -->
-[← 7. F′ = 1 interference](../07_f1_interference/README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [9. Radial motion →](../09_radial_motion/README.md)
+[← 7. F′ = 1 interference](../07_f1_interference/README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [9. Radial motion →](../09_radial_motion/README.md)
 <!-- end nav -->
 
 Up to chapter 7 every atom sits on the fiber axis. This chapter spreads the atoms of the thermal cloud across the core and freezes them there. An atom at the distance r from the axis sees the LP01 intensity profile p(r) in every beam. It sees a shallower lattice site and weaker cooling beams, while the tones keep the frequencies set on the axis. Optimized for the cloud, the detuning Δ/2π of the control falls from <!--v:Delta_prev-->45.4<!--/v--> to <!--v:Delta-->32.4<!--/v--> MHz. The probe ratio Ω_p/Ω_c rises from <!--v:ratio_prev-->0.0689<!--/v--> to <!--v:ratio-->0.252<!--/v-->. Therefore the narrow resonance meets the red sideband away from the axis, where most atoms are (Table 8.1). In the experiment the powers, the field and the laser and modulator frequencies are common to all atoms of the cloud.
@@ -147,7 +147,7 @@ At small probe ratios the cooling does not reach its stationary value within 10 
 
 The optimum of chapter 7 was found for an atom on the axis. At its settings the model of this chapter gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config-->1.1<!--/v--> for the cloud (Fig. 8.3a). The narrow resonance then falls below the red sideband everywhere off the axis ([Cooling across the core](#cooling-across-the-core)). Re-optimizing for the cloud gains a factor of <!--v:gain-->10<!--/v--> and brings ⟨n⟩ after 10 ms to <!--v:n10-->1.0 × 10⁻¹<!--/v-->. This is <!--v:factor-->20<!--/v--> times the value of chapter 7 on the axis, <!--v:n10_prev-->5.2 × 10⁻³<!--/v-->. The search lowers the detuning of the control from <!--v:Delta_prev-->45.4<!--/v--> to <!--v:Delta-->32.4<!--/v--> MHz. It raises the probe ratio from <!--v:ratio_prev-->0.0689<!--/v--> to <!--v:ratio-->0.252<!--/v-->. The axial field lies at <!--v:B-->+59 mG<!--/v-->. In chapter 7 it lay at <!--v:B_prev-->+59 mG<!--/v-->.
 
-A common change of the powers of the control and the probe by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.1<!--/v--> percent (Fig. 8.3b). In chapter 7 the rise is <!--v:power_tol_prev-->2.2<!--/v--> percent. Over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ_eff, ⟨n⟩ after 10 ms rises by at most <!--v:delta_flat-->18<!--/v--> percent (Fig. 8.3c). Along this scan the other coordinates of the search are held, ε among them. The optical powers change with δ_eff. The scan is not at fixed laboratory powers ([Known limitations](../docs/LIMITATIONS.md)).
+A common change of the powers of the control and the probe by <!--v:power_step-->1.6<!--/v--> percent raises ⟨n⟩ after 10 ms by <!--v:power_tol-->0.1<!--/v--> percent (Fig. 8.3b). In chapter 7 the rise is <!--v:power_tol_prev-->2.2<!--/v--> percent. Over ±<!--v:delta_span-->12<!--/v--> kHz around the optimum in δ_eff, ⟨n⟩ after 10 ms rises by at most <!--v:delta_flat-->18<!--/v--> percent (Fig. 8.3c). Along this scan the other coordinates of the search are held, ε among them. The optical powers change with δ_eff. The scan is not at fixed laboratory powers ([Limitations](../docs/LIMITATIONS.md)).
 
 ![Cooling at the optimum and its tolerances](images/fig3_optimum.png)
 

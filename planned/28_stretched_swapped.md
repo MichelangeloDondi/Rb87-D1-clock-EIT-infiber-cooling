@@ -1,6 +1,6 @@
 # 28. Stretched states and swapped roles
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** Two variants with the field along the fiber remain. One is a stretched Λ system through |2′,+2⟩ with both beams σ⁺. The other is the clock scheme with the roles of the control and the probe swapped. Does either cool the cloud better than the clock scheme of Part IV once every setting is searched again?
 

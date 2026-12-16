@@ -1,7 +1,7 @@
 # Chapter 0 validation
 
 <!-- begin nav -->
-[0. EIT cooling theory](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [1. Three-level model →](../01_three_level/README.md)
+[0. EIT cooling theory](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [1. Three-level model →](../01_three_level/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

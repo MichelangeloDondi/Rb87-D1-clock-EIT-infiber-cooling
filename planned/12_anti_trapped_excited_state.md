@@ -1,6 +1,6 @@
 # 12. Anti-trapped excited state
 
-[← All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md) · [Planned chapters](README.md)
+[← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** The lattice attracts the ground state and repels the excited state, while every chapter moves an excited atom in the potential of the ground state. How much does the true potential of the excited state heat the motion, and does it move the optimum of [chapter 10](../10_trajectories/README.md)?
 

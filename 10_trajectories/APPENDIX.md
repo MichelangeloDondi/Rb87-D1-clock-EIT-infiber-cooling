@@ -1,7 +1,7 @@
 # Appendix 10. Quantum trajectories
 
 <!-- begin nav -->
-[← 9. Radial motion](../09_radial_motion/README.md) · [10. Quantum trajectories](README.md) · [All chapters](../README.md#cooling-models-and-numerical-results) · [Index](../INDEX.md)
+[← 9. Radial motion](../09_radial_motion/README.md) · [10. Quantum trajectories](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md)
 <!-- end nav -->
 
 <!-- begin contents -->
