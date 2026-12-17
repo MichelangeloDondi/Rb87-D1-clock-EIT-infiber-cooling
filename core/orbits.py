@@ -924,7 +924,7 @@ def code_digests(extra=()):
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     files = sorted(f for f in glob.glob(os.path.join(root, "core", "*.py")) if not os.path.basename(f).startswith("test_"))
     files += [os.path.join(root, "config.py")] + [os.path.abspath(f) for f in extra]
-    return {os.path.relpath(f, root): hashlib.sha256(open(f, "rb").read()).hexdigest() for f in files}
+    return {os.path.relpath(f, root).replace(os.sep, "/"): hashlib.sha256(open(f, "rb").read()).hexdigest() for f in files}
 
 
 def evaluation_settings(problem, source, chapter):
@@ -943,7 +943,8 @@ def evaluation_settings(problem, source, chapter):
     if not same:
         raise ValueError("the settings of %s do not give the same tones in this chapter" % path)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    return x, dict(chapter=chapter, file=os.path.relpath(path, root), sha256=hashlib.sha256(open(path, "rb").read()).hexdigest())
+    file = os.path.relpath(path, root).replace(os.sep, "/")
+    return x, dict(chapter=chapter, file=file, sha256=hashlib.sha256(open(path, "rb").read()).hexdigest())
 
 
 def evaluation_record(problem, x, source_record, start, files=()):
@@ -1020,7 +1021,7 @@ def run_cut(script, directory, profile_mins, start="default"):
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     code = "import json, sys; sys.path.insert(0, %r); from core import orbits; print(json.dumps(orbits.cut_point(%r, %r, %r)))"
     jobs = [subprocess.Popen([sys.executable, "-c", code % (root, os.path.abspath(script), float(p), start)], stdout=subprocess.PIPE,
-                             text=True) for p in profile_mins]
+                             encoding="utf-8") for p in profile_mins]
     rows = []
     for p, job in zip(profile_mins, jobs):
         out, _ = job.communicate()

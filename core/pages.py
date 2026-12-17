@@ -462,7 +462,7 @@ def annotation_caption(directory, pages, image, clauses, blocks=None, name="anno
         k = end(text)
         if k < 0 or any(m.start() < k < m.end() for m in BLOCK.finditer(text)) or "<!--v:%s-->" % name in text[text.rfind("\n", 0, k):k]:
             continue
-        with open(path, "w", encoding="utf-8") as f:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(text[:k] + " <!--v:%s--><!--/v-->" % name + text[k:])
     for key, text in (blocks or {}).items():
         k = end(text)
@@ -602,10 +602,11 @@ PARTS = (
      "In the cloud ⟨n⟩ after 10 ms is {cloud_factor} times that of one atom on the axis. The two differ in their start, their motion and "
      "their settings. The profile of the light matters at fixed settings. At the optimum of chapter 8 an atom at rest {c8_r} µm off the "
      "axis reaches ⟨n⟩ = {c8_n} after 10 ms. With the light of the axis there it reaches {c8_uniform}. "
-     "The first chapter varies the initial temperature of the cloud, which the transport sets and no measurement fixes yet. Each later "
-     "variant changes one element of the apparatus, first the light and then the trap. The measured mode and the flat profiles form "
-     "a chain, and the other variants branch from Part IV.",
+     "The first two chapters vary the initial temperature of the cloud and the back-reflection of the cooling light, which no "
+     "measurement fixes yet. Each later variant changes one element of the apparatus, first the light and then the trap. The measured "
+     "mode and the flat profiles form a chain, and the other variants branch from Part IV.",
      (("Initial temperature of the cloud", "initial_temperature"),
+      ("Back-reflection of the cooling light", "back_reflection"),
       ("The measured guided mode", "measured_mode"),
       ("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
@@ -613,7 +614,7 @@ PARTS = (
       ("Elliptical polarization", "elliptical_polarization"),
       ("Probe and control separated before the fiber", "separated_probe_control"),
       ("Fiber with a 10 µm mode", "fiber_10um"),
-      ("Lattice of 1 W per beam", "lattice_1w"),
+      ("Lattice power", "lattice_power"),
       ("Lattice in the LP02 mode", "lattice_lp02"),
       ("Shorter lattice wavelength", "shorter_lattice_wavelength"))),
     ("Part VI. Alternative cooling schemes and subsequent manipulation",
@@ -629,7 +630,8 @@ PARTS = (
 PLANNED_DIR = "planned"       # the page of each planned chapter: what it asks and how it will answer, before its computations
 # the base of each planned part, in the list of planned/README.md
 PLANNED_BASES = {"Part IV": "each from chapter 10, the reference design",
-                 "Part V": "the initial temperature and then one change of the apparatus each, against a stated base in Part IV",
+                 "Part V": "the initial temperature and the back-reflection, then one change of the apparatus each against a stated base "
+                           "in Part IV",
                  "Part VI": "each optimized with its own settings, from Part IV"}
 
 
@@ -1396,7 +1398,7 @@ def sync(path, blocks, values):
         text, unknown = render(f.read(), blocks, values)
     if unknown:
         raise KeyError("unknown markers in %s: %s" % (path, ", ".join(unknown)))
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
 
 
@@ -1418,7 +1420,7 @@ def previous_value(results, opt):
     laboratory tones where the chapter's run.py asks for them (core.manifold.run_previous), or else the first point of the search"""
     path = os.path.join(results, "previous.json")
     if os.path.exists(path):
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             return json.load(f)["n_10ms"]
     return float(np.exp(first_start(opt)[1]))
 
@@ -3167,7 +3169,9 @@ _SPLIT_PAGE = re.compile(r"^(.*/\d\d_[^/]+)/%s/([^/]+\.md)$" % DETAILS)
 
 def located(directory, page):
     """where a page named in the split layout of a chapter (details/X.md) stands in a chapter folder without details/: its appendix and its
-    validation in the chapter folder itself, every other page in README.md, which holds their text with the figures"""
+    validation in the chapter folder itself, every other page in README.md, which holds their text with the figures. A page joined with
+    the separator of Windows is read with /"""
+    page = page.replace(os.sep, "/")
     if not page.startswith(DETAILS + "/") or os.path.exists(os.path.join(directory, page)):
         return page
     name = os.path.basename(page)
@@ -3176,10 +3180,10 @@ def located(directory, page):
 
 def moved_page(path):
     """the absolute path at which a page of the split layout of any chapter now stands (located), or path itself"""
-    m = _SPLIT_PAGE.match(path)
+    m = _SPLIT_PAGE.match(path.replace(os.sep, "/"))
     if not m or os.path.exists(path):
         return path
-    return os.path.join(m.group(1), m.group(2) if m.group(2) in DETAILS_LAST else "README.md")
+    return os.path.normpath(os.path.join(m.group(1), m.group(2) if m.group(2) in DETAILS_LAST else "README.md"))
 
 
 def relink(text, source, dest, anchors=None):
@@ -3187,6 +3191,8 @@ def relink(text, source, dest, anchors=None):
     link into a details/ folder of the split layout taken to where that page now stands (moved_page). A link to the page dest itself becomes
     a link to its anchor; a link without an anchor to a page whose text README.md now holds takes the anchor of that text's section from
     anchors (old absolute path -> anchor), and is refused without one"""
+    dest = os.path.normpath(dest)
+
     def sub(m):
         target = m.group(2)
         if "://" in target or target.startswith(("#", "mailto:")):
@@ -3200,7 +3206,8 @@ def relink(text, source, dest, anchors=None):
             anchor = anchors[old]
         if new == dest:
             return m.group(1) + ("#" + anchor if anchor else os.path.basename(dest)) + m.group(3)
-        return m.group(1) + os.path.relpath(new, os.path.dirname(dest)) + ("#" + anchor if anchor else "") + m.group(3)
+        link = os.path.relpath(new, os.path.dirname(dest)).replace(os.sep, "/")      # a link of the page, also when written on Windows
+        return m.group(1) + link + ("#" + anchor if anchor else "") + m.group(3)
     return LINK_TARGET.sub(sub, text)
 
 

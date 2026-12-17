@@ -728,13 +728,13 @@ def write_peaks(path, peaks, width, method="notch", sigma=None, local=None):
         for key in ("bands", "bands_second"):
             if local.get(key):
                 record["median_gain" + ("_second_pass" if key == "bands_second" else "")] = [round(b["gain"], 3) for b in local[key]]
-    Path(path).write_text(json.dumps(record, indent=2) + "\n")
+    Path(path).write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def read_peaks(path):
     """The peaks, the width, the method and the whole record written by --save-peaks. A record without a method was made by the
     notch."""
-    record = json.loads(Path(path).read_text())
+    record = json.loads(Path(path).read_text(encoding="utf-8"))
     return [canonical(p) for p in record["peaks"]], record.get("width"), record.get("method", "notch"), record
 
 

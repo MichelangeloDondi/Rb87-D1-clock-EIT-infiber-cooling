@@ -42,9 +42,9 @@ def save(fig, images, name, sources, scheme_drawing=None):
     else:
         style.save(fig, os.path.join(images, name))
     path = os.path.join(images, "manifest.json")
-    manifest = json.load(open(path)) if os.path.exists(path) else {}
-    manifest[name] = {os.path.relpath(src, images): _digest(src) for src in sources}
-    with open(path, "w") as f:
+    manifest = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    manifest[name] = {os.path.relpath(src, images).replace(os.sep, "/"): _digest(src) for src in sources}
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=1, sort_keys=True)
 
 
@@ -52,7 +52,7 @@ def check_manifest(images):
     """the problems of a folder of figures: an image without a record, or a record whose sources changed"""
     problems = []
     path = os.path.join(images, "manifest.json")
-    manifest = json.load(open(path)) if os.path.exists(path) else {}
+    manifest = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     for f in sorted(os.listdir(images)):
         if f.endswith(".png") and f[:-4] not in manifest:
             problems.append("%s has no record of its sources" % f)
@@ -1720,7 +1720,7 @@ def modulators_figures(root):
 # the figure of the README of the repository ---------------------------------------------------------------------------------------------
 def is_cloud(root, chapter):
     """whether the chapter describes a cloud of atoms across the core (core.cloud, core.orbits) rather than one atom on the fiber axis"""
-    with open(os.path.join(root, chapter, "run.py")) as f:
+    with open(os.path.join(root, chapter, "run.py"), encoding="utf-8") as f:
         text = f.read()
     return "PROBLEM = cloud." in text or "PROBLEM = orbits." in text
 
@@ -1862,7 +1862,7 @@ def tracking_rows(root, name="optimum.json"):
         if not os.path.exists(path):
             continue
         o = O.load(os.path.dirname(path), name)
-        with open(os.path.join(root, chapter, "run.py")) as f:
+        with open(os.path.join(root, chapter, "run.py"), encoding="utf-8") as f:
             m = re.search(r"^PROBLEM\.frozen\s*=\s*\(([\d,\s]*)\)", f.read(), re.M)
         coords = o.get("coordinates") or []
         frozen = {coords[int(i)] for i in m.group(1).split(",") if i.strip()} if m else set()

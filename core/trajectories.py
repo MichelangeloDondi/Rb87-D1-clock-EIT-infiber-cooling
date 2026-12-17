@@ -1035,7 +1035,10 @@ def run_optimum(problem, previous, directory, start="default", workers=None):
 
 def _validation_batch(job):
     """one batch of the validation: its index, the values of its trajectories after 10 ms, and its cost"""
-    import resource
+    try:
+        import resource                                     # absent on Windows, where the peak memory is not recorded
+    except ImportError:
+        resource = None
     i, args, k = job
     c0, w0 = time.process_time(), time.time()
     sites_for(*args[:5])
@@ -1044,7 +1047,7 @@ def _validation_batch(job):
     c2, w2 = time.process_time(), time.time()
     out = dict(n=np.ascontiguousarray(res["n"][k]), photons=res["photons"], cause=res["cause"], lost_us=res["lost_us"])
     info = dict(build_cpu=c1 - c0, follow_cpu=c2 - c1, wall=w2 - w0, count=len(args[7]),
-                maxrss_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 30)
+                maxrss_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 30 if resource else None)
     return i, out, info
 
 

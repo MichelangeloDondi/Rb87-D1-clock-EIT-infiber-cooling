@@ -2,7 +2,7 @@
 
 [← README](../README.md) · [Start here](../START_HERE.md) · [Index](../INDEX.md)
 
-The code requires Python 3.12 and the packages in [`requirements.txt`](../requirements.txt). The commands assume macOS or Linux. Clone the repository with git, since the checks list the pages through `git ls-files` and fail in a copy downloaded as a ZIP archive.
+The code requires Python 3.12 and the packages in [`requirements.txt`](../requirements.txt). The commands are those of macOS and Linux. On Windows the interpreter of the environment is `.venv\Scripts\python`. The checks also run in a copy downloaded as a ZIP archive.
 
 ```bash
 git clone https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.git

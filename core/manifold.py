@@ -164,7 +164,7 @@ def pattern_search(problem, x0, start, pool, max_iterations=60, scale=1.0, expan
     key = [list(map(float, x)), float(scale), float(expand), int(max_iterations), str(start), code_hash(), repr(configuration(problem))]
     saved = None
     if state is not None and os.path.exists(state):
-        with open(state) as fh:
+        with open(state, encoding="utf-8") as fh:
             saved = json.load(fh)
         if saved.get("key") != key:
             saved = None
@@ -177,7 +177,7 @@ def pattern_search(problem, x0, start, pool, max_iterations=60, scale=1.0, expan
 
     def keep():
         if state is not None:                 # written whole, then renamed, so that a stop never leaves half a file
-            with open(state + ".tmp", "w") as fh:
+            with open(state + ".tmp", "w", encoding="utf-8", newline="\n") as fh:
                 json.dump(dict(key=key, x=x.tolist(), fx=float(fx), steps=steps.tolist(), evaluations=evaluations, iterations=iterations,
                                path=[[list(map(float, p)), float(v)] for p, v in path], last=last), fh)
             os.replace(state + ".tmp", state)
@@ -209,12 +209,12 @@ def _saved_point(args):
     import json
     path, key, function, job = args
     if os.path.exists(path):
-        with open(path) as fh:
+        with open(path, encoding="utf-8") as fh:
             saved = json.load(fh)
         if saved.get("key") == key:
             return saved["value"]
     value = json.loads(json.dumps(function(job), default=float))
-    with open(path + ".tmp", "w") as fh:
+    with open(path + ".tmp", "w", encoding="utf-8", newline="\n") as fh:
         json.dump(dict(key=key, value=value), fh)
     os.replace(path + ".tmp", path)
     return value
@@ -227,7 +227,7 @@ def _saved_map(directory, name, function, jobs, workers):
     import glob
     import hashlib
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    files = ["config.py"] + sorted(os.path.relpath(f, root) for f in glob.glob(os.path.join(root, "core", "*.py"))
+    files = ["config.py"] + sorted(os.path.relpath(f, root).replace(os.sep, "/") for f in glob.glob(os.path.join(root, "core", "*.py"))
                                    if not os.path.basename(f).startswith("test_"))
     base = (code_hash(files), repr(configuration(jobs[0][0])), LB.KRYLOV_DIM)
     folder = os.path.join(directory, name + "_points")
@@ -1170,7 +1170,7 @@ def _resumable(directory, name, jobs, function, workers, every=20):
         for n, (i, v) in enumerate(zip(todo, pool.imap(function, [jobs[i] for i in todo], chunksize=1)), 1):
             done[i] = v
             if n % every == 0 or n == len(todo):                    # written whole, then renamed, so that a stop never leaves half a file
-                with open(path + ".tmp", "w") as fh:
+                with open(path + ".tmp", "w", encoding="utf-8", newline="\n") as fh:
                     json.dump(dict(key=key, fingerprint=fingerprint(jobs), values={str(k): float(x) for k, x in done.items()}), fh)
                 os.replace(path + ".tmp", path)
     return [done[i] for i in range(len(jobs))]

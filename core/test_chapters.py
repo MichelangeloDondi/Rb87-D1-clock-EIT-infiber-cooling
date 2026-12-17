@@ -175,9 +175,9 @@ def problems(folder):
 plant = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_plant_chapter")
 os.makedirs(plant, exist_ok=True)
 for name in FILES:
-    with open(os.path.join(plant, name), "w") as f:
+    with open(os.path.join(plant, name), "w", encoding="utf-8", newline="\n") as f:
         f.write({"plots.py": "import matplotlib\nfig.savefig('x.png')\n", "checks.py": "print(1)\n"}.get(name, "# page\n"))
-with open(os.path.join(plant, "model.py"), "w") as f:
+with open(os.path.join(plant, "model.py"), "w", encoding="utf-8", newline="\n") as f:
     f.write("\n")
 found = problems(plant)
 for name in os.listdir(plant):
@@ -191,13 +191,13 @@ plant = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_plant_split")
 for sub in ("images", DETAILS):
     os.makedirs(os.path.join(plant, sub), exist_ok=True)
 for name in ("fig1_scheme", "fig2_map", "fig3_optimum"):
-    open(os.path.join(plant, "images", name + ".png"), "w").close()
+    open(os.path.join(plant, "images", name + ".png"), "w", encoding="utf-8", newline="\n").close()
 tables = "<!-- begin parameters -->\n\n<!-- end parameters -->\n<!-- begin optimum -->\n\n<!-- end optimum -->\n"
 for name, text in {"README.md": "![a](images/fig2_map.png)\n![b](images/fig1_scheme.png)\n[c](details/MISSING.md)\n" + "word " * README_WORDS,
                    "APPENDIX.md": "# page\n", os.path.join(DETAILS, "APPENDIX.md"): "# page\n", os.path.join(DETAILS, "VALIDATION.md"): "# page\n",
                    os.path.join(DETAILS, "MODEL.md"): tables + "[d](../README.md)\n", "run.py": "\n", "plots.py": "pages.sync_all(HERE, c)\n",
                    "checks.py": "chapter.manifold(HERE, P, c)\n"}.items():
-    with open(os.path.join(plant, name), "w") as f:
+    with open(os.path.join(plant, name), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
 found = problems(plant)
 shutil.rmtree(plant)
@@ -209,11 +209,11 @@ report("the structure test refuses a split page that is too long, hides a figure
 plant = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_plant_merged")
 os.makedirs(os.path.join(plant, "images"), exist_ok=True)
 for name in ("fig1_scheme", "fig2_map", "fig3_optimum", "figV1_truncation"):
-    open(os.path.join(plant, "images", name + ".png"), "w").close()
+    open(os.path.join(plant, "images", name + ".png"), "w", encoding="utf-8", newline="\n").close()
 for name, text in {"README.md": tables + "![a](images/fig2_map.png)\n![b](images/fig1_scheme.png)\n[c](MISSING.md)\n", "APPENDIX.md": "# page\n",
                    "VALIDATION.md": "# page\n", "run.py": "\n", "plots.py": "pages.sync_all(HERE, c)\n",
                    "checks.py": "chapter.manifold(HERE, P, c)\n"}.items():
-    with open(os.path.join(plant, name), "w") as f:
+    with open(os.path.join(plant, name), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
 found = problems(plant)
 shutil.rmtree(plant)
@@ -226,12 +226,12 @@ os.makedirs(plant, exist_ok=True)
 for name, text in {"README.md": "# 10. Quantum trajectories\n", "APPENDIX.md": "# Appendix 10. Quantum trajectories\n",
                    "VALIDATION.md": "# Chapter 10 validation\n", "plots.py": "CHAPTER = 10\n",
                    "run.py": 'PREVIOUS = os.path.join(os.path.dirname(HERE), "09_radial_motion", "results")\n'}.items():
-    with open(os.path.join(plant, name), "w") as f:
+    with open(os.path.join(plant, name), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
 found = numbering_problems(plant)
 for name, text in {"README.md": "# 11. Two tones\n", "APPENDIX.md": "# Appendix 11. Two tones\n", "VALIDATION.md": "# Chapter 11 validation\n",
                    "plots.py": "CHAPTER = 11\n", "run.py": 'PREVIOUS = os.path.join(os.path.dirname(HERE), "10_trajectories", "results")\n'}.items():
-    with open(os.path.join(plant, name), "w") as f:
+    with open(os.path.join(plant, name), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
 renumbered = numbering_problems(plant)
 shutil.rmtree(os.path.dirname(plant))

@@ -49,12 +49,12 @@ def start_record(start):
 
 def save(directory, name, data):
     os.makedirs(directory, exist_ok=True)
-    with open(os.path.join(directory, name), "w") as f:
+    with open(os.path.join(directory, name), "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, indent=1)
 
 
 def load(directory, name):
-    with open(os.path.join(directory, name)) as f:
+    with open(os.path.join(directory, name), encoding="utf-8") as f:
         return json.load(f)
 
 
