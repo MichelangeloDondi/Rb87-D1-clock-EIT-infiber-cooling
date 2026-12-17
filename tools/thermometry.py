@@ -30,13 +30,13 @@ units of (A / 2)^2, so that the carrier of an atom on the axis in the Lamb-Dicke
 The ratio. For a weak pulse the area of a sideband, its integral over delta, is independent of the pulse shape and, by Parseval's
 theorem, of how the resonance of the atom moves during the pulse, as long as its coupling stays fixed: int |F|^2 d delta is the same for
 every line. The ratio of the
-area of the red sideband (m = n - 1) to that of the blue one (m = n + 1) is, for one site with the populations p_n,
+area of the red sideband (m = n - 1) to that of the blue one (m = n + 1), R_sb, is, for one site with the populations p_n,
 
     R = sum_n p_n M_n,n-1 / sum_n p_n M_n,n+1,         M_nm = |<m| exp(i eta_R (a + a^dag)) |n>|^2 = M_mn,                         (2)
 
-and for a thermal distribution p_n+1 = q p_n detailed balance gives R = q = <n> / (<n> + 1) exactly, at every eta_R. For other
-distributions R = <n> / (<n> + 1) to order eta_R^2. Across the cloud the areas sum over the sites, each weighted by p(r)^2 eta_R(r)^2, so that
-<n>_R = R / (1 - R) is a weighted mean of the local <n>; its bias against the mean over the atoms is computed for the cloud before the
+and for a thermal distribution p_n+1 = q p_n detailed balance gives R_sb = q = <n> / (<n> + 1) exactly, at every eta_R. For other
+distributions R_sb = <n> / (<n> + 1) to order eta_R^2. Across the cloud the areas sum over the sites, each weighted by p(r)^2 eta_R(r)^2, so that
+<n>_R = R_sb / (1 - R_sb) is a weighted mean of the local <n>; its bias against the mean over the atoms is computed for the cloud before the
 cooling and after 10 ms.
 
 The populations. Before the cooling the atoms are those of Eq. (2) of core.cloud for the default start: at the radius r with the weight
@@ -65,7 +65,7 @@ The reach. A sideband is sampled at the points SAMPLE_KHZ, each with N atoms in 
 BACKGROUND_POINTS points far from every line. Its area is the sum of the transfers less the background, whose variance is that of the
 binomial counts of all these points, with a known number of atoms at every shot: the atoms per point are lower bounds. The background holds
 the scattering b and the fraction of the atoms that the removal of F = 2 leaves behind, RESIDUALS. reach_points() gives the uncertainty of
-<n>_R = R / (1 - R) per atom of a point from the transfers of the propagated pulse at the points, for the cloud after 10 ms and for the
+<n>_R = R_sb / (1 - R_sb) per atom of a point from the transfers of the propagated pulse at the points, for the cloud after 10 ms and for the
 same cloud with every <n>_o scaled to the means TARGET_NBAR and REACH_NBAR, and the atoms per point that read <n> to the relative
 uncertainty PRECISION. The transition moves with the axial field by mu_B B / h (g_F = +-1/2), and a shift of every line moves the points
 against the sidebands: the tolerance on the field is the shift that changes <n>_R by BIAS_LIMIT. A count of the atoms of one shot of

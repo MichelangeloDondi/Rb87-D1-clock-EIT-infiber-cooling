@@ -813,7 +813,7 @@ def thermometry_content(path):
                   th_red_atoms_mid="%.1f" % (1e3 * mid["eps_0.0001"]["red_mean"]),
                   th_spread_even="%.1f" % (np.ceil(1e3 * abs(spread[0.0]["bias"])) / 10), th_spread_edge="%.0f" % spread[-1.0]["edge_over_axis"],
                   th_spread_low="%.0f" % abs(100 * spread[-1.0]["bias"]), th_spread_high="%.0f" % (100 * spread[1.0]["bias"]), th_precision="%.0f" % (100 * b["precision"]), th_lost="%.1f" % (100 * th["lost_10ms"]))
-    rows = ["| Cooling time | ⟨n⟩ of chapter 10 | R = ⟨n⟩/(⟨n⟩ + 1) |", "|---|---|---|",
+    rows = ["| Cooling time | ⟨n⟩ of chapter 10 | R_sb = ⟨n⟩/(⟨n⟩ + 1) |", "|---|---|---|",
             "| 0 | %s | %s |" % (small(before["nbar"]), small(before["nbar"] / (1 + before["nbar"])))]
     rows += ["| %g ms | %s | %s |" % (q["t_ms"], small(q["nbar"]), small(q["nbar"] / (1 + q["nbar"]))) for q in th["table"]]
     det = ["| Δ_R/2π below D2 (GHz) | b, crossed linear | b / red peak (%) | Power per beam (µW) | Differential light shift (kHz) | b, clock transition |",
@@ -1164,7 +1164,7 @@ def _figure_blocks(name, alt, image, short, caption):
     return {name: "![%s](images/%s.png)\n\n%s" % (alt, image, short), name + "_text": "![%s](../images/%s.png)\n\n%s" % (alt, image, caption)}
 
 
-def processes_block(rows, chapter, number, image, axis=False, far=None):
+def processes_block(rows, chapter, number, image, axis=False, far=None, span=None):
     """the light shifts and the scattering of the clock states by each tone (clock_processes) as Fig. chapter.number, drawn by
     core.figures.processes_figure; with axis, for a chapter of the cloud, whose rows are those of an atom on the fiber axis. far, the rows of
     clock_processes with far, gives the caption the share of the couplings to the other ground hyperfine level in the light shifts"""
@@ -1173,9 +1173,9 @@ def processes_block(rows, chapter, number, image, axis=False, far=None):
     if far is not None:
         part = [sum(r[k] for r in far) for k in (1, 2)]
         by = [_listed(["the %s" % r[0] for r in far if abs(r[k]) > 1e-9]) for k in (1, 2)]
-        far_text = (" Every tone also drives the clock state of the other ground hyperfine level, 6 to 9 GHz from resonance. Through %s "
+        far_text = (" Every tone also drives the clock state of the other ground hyperfine level, %s GHz from resonance. Through %s "
                     "these couplings shift |1,−1⟩ by %s kHz. Through %s they shift |2,+1⟩ by %s kHz."
-                    % (by[0], signed(part[0], 2), by[1], signed(part[1], 2)))
+                    % (span, by[0], signed(part[0], 2), by[1], signed(part[1], 2)))
     title = "Light shifts and scattering of the clock states by each tone."
     short = ("*__Fig. %d.%d. %s__ Together the tones shift |1,−1⟩ by %s kHz and |2,+1⟩ by %s kHz.*"
              % (chapter, number, title, signed(total[0], 1), signed(total[1], 1)))
@@ -1291,7 +1291,7 @@ def table_figure_blocks(problem, results, chapter, spec):
     blocks, vblocks, vvalues = {}, {}, {}
     if "processes" in spec:
         blocks.update(processes_block(clock_processes(problem, o), chapter, *spec["processes"], axis=spec.get("cloud", False),
-                                      far=clock_processes(problem, o, far=True)))
+                                      far=clock_processes(problem, o, far=True), span=far_range(problem, o)))
     optima, validations = optima_and_validations(results)
     if "starts" in spec and len(optima) > 1:
         blocks.update(starts_block(optima, chapter, *spec["starts"], transfer=os.path.exists(os.path.join(results, "transfer.json")),
@@ -1501,7 +1501,22 @@ def chapter_content(problem, results, previous, chapter, split=False):
     return blocks, readme, vblocks, vvalues
 
 
-FAR_MHZ = 3000.0    # a tone drives the other ground hyperfine level 6 to 9 GHz from resonance, and its own within 3 GHz
+FAR_MHZ = 3000.0    # a tone drives the other ground hyperfine level several GHz from resonance (far_range), and its own within 3 GHz
+
+
+def far_couplings(problem, o):
+    """the couplings of the tones at the optimum o as problem.model.couplings lists them (tone, ground, excited, Omega, D), those to the
+    other ground hyperfine level, more than FAR_MHZ from resonance, and all of them"""
+    from . import d1
+    total = problem.model.couplings(problem.settings(np.array(o["refinement"]["x"])).tones(problem.model)[0])
+    return [c for c in total if abs(c[4]) > d1.TWO_PI * FAR_MHZ], total
+
+
+def far_range(problem, o):
+    """the detunings of the couplings to the other ground hyperfine level at the optimum o, as the text gives them: 'X to Y' in GHz rounded
+    outward to one decimal (core.level_scheme.ghz_range), as the legend and the notes of the level scheme give them"""
+    from . import d1, level_scheme
+    return level_scheme.ghz_range([abs(c[4]) / d1.TWO_PI for c in far_couplings(problem, o)[0]])
 
 
 def far_note(problem, results, chapter):
@@ -1509,12 +1524,10 @@ def far_note(problem, results, chapter):
     scheme lists in its rows without a letter and the scheme does not draw: their number at the optimum, and what a model without them
     would compute, from the chapter's own results/far.json (core.manifold.run_far) or, where the chapter has none, from that of chapter 7,
     the last chapter of one atom on the axis"""
-    from . import optimize as O, d1
+    from . import optimize as O
     o = O.load(results, "optimum.json")
-    s = problem.settings(np.array(o["refinement"]["x"]))
-    tones = s.tones(problem.model)[0]
-    total = problem.model.couplings(tones)
-    far = [c for c in total if abs(c[4]) > d1.TWO_PI * FAR_MHZ]
+    far, total = far_couplings(problem, o)
+    span = far_range(problem, o)
     root = os.path.dirname(os.path.dirname(os.path.abspath(results)))
     own = os.path.exists(os.path.join(results, "far.json"))
     d = O.load(results if own else os.path.join(root, "07_f1_interference", "results"), "far.json")
@@ -1524,9 +1537,9 @@ def far_note(problem, results, chapter):
         where = ("[Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) gives what they cost at the "
                  "optimum.")
         return ("The rows without a letter in the table under the scheme are the couplings of the tones to the other ground hyperfine "
-                "level, 6 to 9 GHz from resonance. These are %d of the %d couplings that the model includes. The scheme does not draw "
+                "level, %s GHz from resonance. These are %d of the %d couplings that the model includes. The scheme does not draw "
                 "them, since they lie far beyond its range. They shift the clock states and excite the dark state. %s"
-                % (len(far), len(total), where))
+                % (span, len(far), len(total), where))
     place = "At the optimum of [chapter 7](../07_f1_interference/README.md#clock-state-light-shifts-and-scattering) for one atom on the axis"
     where = ("%s, a model without them would give ⟨n⟩ after 10 ms = %s instead of %s. That model keeps the laboratory tones of the optimum, "
              "and its ⟨n⟩ is %s percent lower. The difference comes from the excitation of |1,−1⟩ through these couplings, which that model "
@@ -1536,13 +1549,13 @@ def far_note(problem, results, chapter):
                 full["rate_g1_per_s"],
                 " ([Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering))" if own else ""))
     return ("The rows without a letter in the table under the scheme are the couplings of the tones to the other ground hyperfine "
-            "level, 6 to 9 GHz from resonance. These are %d of the %d couplings that the model includes. The scheme does not draw them, "
+            "level, %s GHz from resonance. These are %d of the %d couplings that the model includes. The scheme does not draw them, "
             "since they lie far beyond its range. They shift the clock states and excite the dark state, and so cost cooling. %s"
-            % (len(far), len(total), where))
+            % (span, len(far), len(total), where))
 
 
 def far_block(problem, results, chapter, number):
-    """the paragraph on the couplings of each tone to the other ground hyperfine level, 6 to 9 GHz from resonance, at the optimum: the light
+    """the paragraph on the couplings of each tone to the other ground hyperfine level (far_range), at the optimum: the light
     shift they give the clock states, the rate at which they excite the state that holds the dark state, and what a model without them
     would compute with the laboratory tones of the optimum held (results/far.json, core.manifold.run_far). number is that of the figure
     of the light shifts and the scattering of the clock states"""
@@ -1558,14 +1571,14 @@ def far_block(problem, results, chapter, number):
     if abs(near["outside_10ms"] / full["outside_10ms"] - 1) > 0.05:          # where the couplings change where the atoms are
         outside = ". That model would also leave %s of the atoms outside the clock pair after 10 ms instead of %s" % (
             _pct_of(near["outside_10ms"]), _pct_of(full["outside_10ms"]))
-    return ("Each tone also drives the sublevels of the other ground hyperfine level, 6 to 9 GHz from resonance: %d of the %d couplings of "
+    return ("Each tone also drives the sublevels of the other ground hyperfine level, %s GHz from resonance: %d of the %d couplings of "
             "the tones (Fig. %d.%d). The dark state lies mostly in |1,−1⟩, and there these weak couplings act in two ways. They "
             "shift it: through them %s %s |1,−1⟩ by %s kHz%s. The probe must be placed with this shift. And they excite it: with "
             "them, the eliminated couplings excite |1,−1⟩ at %s s⁻¹ instead of %s s⁻¹. Every photon scattered heats the axial motion "
             "and may leave the atom outside the clock pair. With the laboratory tones of the optimum held, a model that neglected them "
             "would give ⟨n⟩ after 10 ms = %s instead of %s. This value is %s percent lower, and the stationary ⟨n⟩ is %s percent lower%s "
             "(`python run.py far`). The model keeps every coupling of every tone."
-            % (d["far_couplings"], d["couplings"], chapter, number, by, "lower" if shift[0] < 0 else "raise", "%.1f" % abs(shift[0]),
+            % (far_range(problem, o), d["far_couplings"], d["couplings"], chapter, number, by, "lower" if shift[0] < 0 else "raise", "%.1f" % abs(shift[0]),
                ", against a narrow resonance %.0f kHz wide" % width if width else "", "%.0f" % full["rate_g1_per_s"],
                "%.0f" % near["rate_g1_per_s"], sci(near["n_10ms"], 2), sci(full["n_10ms"], 2), percent_text(rel(full["n_10ms"], near["n_10ms"])),
                percent_text(rel(full["n_ss"], near["n_ss"])), outside))
@@ -2334,7 +2347,7 @@ def highfield_block(problem, results, chapter, numbers, names, start_label):
     fano = fano.replace("![Fano profile of the dark state at the optimum]", "![Fano profile of the dark state at the optimum at high field]")
     fano = fano.replace("](../../", "](../")
     proc = processes_block(clock_processes(problem, high), chapter, numbers["shifts"], names["shifts"],
-                           far=clock_processes(problem, high, far=True))["processes_text"]
+                           far=clock_processes(problem, high, far=True), span=far_range(problem, high))["processes_text"]
     proc = proc.replace("](../images/", "](images/").replace("__ At the optimum,", "__ At the optimum at high field,")
     m_high = f_high.metrics()
     p5 = ("At high field the dark state of the clock pair keeps its Fano profile (%s). Its narrow peak lies %s. The second Λ system lies "
