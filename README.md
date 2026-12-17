@@ -88,7 +88,7 @@ The initial temperature of 200/30 µK is assumed, since the temperature after th
 
 ## Chapters
 
-<!--v:done_count-->Eleven<!--/v--> chapters (0 to 10) are done. Part IV is next, and Parts V and VI list variants of the apparatus and of the scheme (<!--v:planned_count-->twenty-three<!--/v--> planned chapters in all). The tables give ⟨n⟩ after 10 ms from 200/30 µK and 1 − P₀ (the population outside the axial ground level) at each optimum ([details](docs/CHAPTERS.md)).
+<!--v:done_count-->Eleven<!--/v--> chapters (<!--v:done_range-->0 to 10<!--/v-->) are done. <!--v:next_part-->Part IV<!--/v--> is next, and the parts after it list variants of the apparatus and of the scheme (<!--v:planned_count-->twenty-three<!--/v--> planned chapters in all). The tables give ⟨n⟩ after 10 ms from 200/30 µK and 1 − P₀ (the population outside the axial ground level) at each optimum ([details](docs/CHAPTERS.md)).
 
 <!-- begin chapters -->
 ### Part I. EIT cooling of one atom on the fiber axis
@@ -130,7 +130,7 @@ The initial temperature of 200/30 µK is assumed, since the temperature after th
 
 ### Optimal settings through the chapters
 
-The settings move with each refinement (Fig. 11). Once the second dark resonance enters in chapter 6, the optimal field leaves the clock field of 3.229 G that chapter 5 holds. It moves to <!--v:track_B_low-->52<!--/v--> to <!--v:track_B_high-->59<!--/v--> mG along the axis. This shifts the two-photon resonance of the second Λ system. Its narrow resonance then lies on the red sideband, like that of the clock pair. The back-reflection reaches its upper bound R = <!--v:R_max-->0.5<!--/v--> in every chapter that optimizes it (chapters <!--v:track_R-->4 to 9<!--/v-->). Chapter 10 holds it there together with the acousto-optic frequency shift. A lower initial temperature moves the optimum to a larger detuning and a weaker probe in every chapter where it is computed. The optimum at high field keeps nearly the detuning and the Rabi frequencies of the optimum near zero field. It moves the frequencies of the two modulators.
+The settings move with each refinement (Fig. 11). Once the second dark resonance enters in chapter 6, the optimal field leaves the clock field of <!--v:clock_field3-->3.229<!--/v--> G that chapter 5 holds. It moves to <!--v:track_B_low-->52<!--/v--> to <!--v:track_B_high-->59<!--/v--> mG along the axis. This shifts the two-photon resonance of the second Λ system. Its narrow resonance then lies on the red sideband, like that of the clock pair. The back-reflection reaches its upper bound R = <!--v:R_max-->0.5<!--/v--> in every chapter that optimizes it (chapters <!--v:track_R-->4 to 9<!--/v-->). Chapter 10 holds it there together with the acousto-optic frequency shift. A lower initial temperature moves the optimum to a larger detuning and a weaker probe in every chapter where it is computed. The optimum at high field keeps nearly the detuning and the Rabi frequencies of the optimum near zero field. It moves the frequencies of the two modulators.
 
 ![The optimal settings from chapter to chapter](images/tracking.png)
 

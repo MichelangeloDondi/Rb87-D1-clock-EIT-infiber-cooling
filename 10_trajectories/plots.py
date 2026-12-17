@@ -15,6 +15,9 @@ at rest against the master equation and the changes of the numerical parameters.
 the two optima, the transitions of the level scheme, the parameters and the optimum.
 """
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads, so that a redraw is byte-identical
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

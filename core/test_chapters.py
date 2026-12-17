@@ -1,6 +1,7 @@
 """Tests of the structure of every chapter folder, so that a chapter cannot bypass the shared code: it holds the six files of the layout, its
 figures are saved through core/figures.py (which records the results they were drawn from) and its level scheme is drawn there, its pages
 are synchronized through core/pages.py, its checks call core/chapter.py, and its pages carry the generated parameter and optimum tables.
+Its number is that of its folder on the first line of its three pages and in CHAPTER of plots.py.
 Every chapter holds its text in README.md, one section per topic with its figures, and its appendix and validation beside it: README.md
 shows every figure of images/ in the order of their numbers, and VALIDATION.md the figures of the validation; every relative link of its
 pages leads to a file. A chapter whose page is split (a folder details/) keeps its appendix, its validation and its other pages there, and
@@ -108,6 +109,29 @@ def merged_problems(folder):
     return p
 
 
+HEADINGS = {"README.md": r"# (\d+)\. ", "APPENDIX.md": r"# Appendix (\d+)\. ", "VALIDATION.md": r"# Chapter (\d+) validation"}
+
+
+def numbering_problems(folder):
+    """the places that carry the number of a chapter and disagree with its folder NN_name: the first line of each of its three pages, and
+    CHAPTER in plots.py, which numbers its figures. A chapter copied from another keeps all of them, and no other check sees it. PREVIOUS in
+    run.py names the chapter whose optimum it starts from, which need not be chapter NN - 1, so it is not checked here"""
+    number = int(os.path.basename(folder)[:2])
+    p = []
+    for page, pattern in HEADINGS.items():
+        if os.path.exists(os.path.join(folder, page)):
+            with open(os.path.join(folder, page), encoding="utf-8") as f:
+                m = re.match(pattern, f.readline())
+            if not m or int(m.group(1)) != number:
+                p.append("the first line of %s does not carry the number %d" % (page, number))
+    if os.path.exists(os.path.join(folder, "plots.py")):
+        with open(os.path.join(folder, "plots.py"), encoding="utf-8") as f:
+            m = re.search(r"^CHAPTER = (\d+)\s*$", f.read(), re.M)
+        if m and int(m.group(1)) != number:
+            p.append("plots.py gives CHAPTER = %s for chapter %d" % (m.group(1), number))
+    return p
+
+
 def problems(folder):
     theory = os.path.basename(folder) == THEORY
     split = os.path.isdir(os.path.join(folder, DETAILS))
@@ -138,6 +162,8 @@ def problems(folder):
                 text += f.read()
         p += ["%s the generated %s table" % ("the pages lack" if split else "README.md lacks", b) for b in ("parameters", "optimum")
               if "<!-- begin %s -->" % b not in text]
+    if os.path.basename(folder)[:2].isdigit():
+        p += numbering_problems(folder)
     if split and "README.md" not in missing:
         p += split_problems(folder)
     elif "README.md" not in missing and os.path.isdir(os.path.join(folder, "images")):
@@ -193,6 +219,24 @@ found = problems(plant)
 shutil.rmtree(plant)
 report("the structure test refuses a chapter page that hides a figure, shows two out of order, hides a figure of its validation and links to "
        "a missing page", len(found) == 4, "; ".join(found))
+
+# and a chapter copied from chapter 10 into a folder 11_ that keeps the number 10 on its three pages and in CHAPTER
+plant = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_plant_numbering", "11_copy")
+os.makedirs(plant, exist_ok=True)
+for name, text in {"README.md": "# 10. Quantum trajectories\n", "APPENDIX.md": "# Appendix 10. Quantum trajectories\n",
+                   "VALIDATION.md": "# Chapter 10 validation\n", "plots.py": "CHAPTER = 10\n",
+                   "run.py": 'PREVIOUS = os.path.join(os.path.dirname(HERE), "09_radial_motion", "results")\n'}.items():
+    with open(os.path.join(plant, name), "w") as f:
+        f.write(text)
+found = numbering_problems(plant)
+for name, text in {"README.md": "# 11. Two tones\n", "APPENDIX.md": "# Appendix 11. Two tones\n", "VALIDATION.md": "# Chapter 11 validation\n",
+                   "plots.py": "CHAPTER = 11\n", "run.py": 'PREVIOUS = os.path.join(os.path.dirname(HERE), "10_trajectories", "results")\n'}.items():
+    with open(os.path.join(plant, name), "w") as f:
+        f.write(text)
+renumbered = numbering_problems(plant)
+shutil.rmtree(os.path.dirname(plant))
+report("the structure test refuses a copied chapter that keeps the number of its source on its three pages and in CHAPTER, and accepts "
+       "it renumbered", len(found) == 4 and not renumbered, "; ".join(found + renumbered))
 
 for chapter in sorted(d for d in os.listdir(ROOT) if d[:2].isdigit() and os.path.isdir(os.path.join(ROOT, d))):
     found = problems(os.path.join(ROOT, chapter))
