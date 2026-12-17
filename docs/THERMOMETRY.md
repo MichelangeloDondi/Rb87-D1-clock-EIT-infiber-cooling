@@ -29,13 +29,13 @@ P_{n\to m}(\delta) = \frac{A^{2}}{4} p(r)^{2} M_{nm} \left|F(\delta-\delta_{nm})
 
 Both beams are guided, so that the two-photon Rabi frequency follows the profile p(r) of the guided mode ([the apparatus](APPARATUS.md#the-guided-mode)). The frequency δ_nm is that of the transition between the levels n and m of the local site. F is the Fourier transform of w, with F(0) = 1. The beams counter-propagate. The Lamb–Dicke parameter is therefore η_R = 2η(λ_D1/λ_R) p(r)^(−1/4), twice that of one photon at λ_R. Here η is that of one photon of the cooling light. On the axis η_R = <!--v:th_eta-->0.22<!--/v-->.
 
-The area of a sideband is its integral over δ. For a weak pulse the envelope enters it through a factor common to all lines, by Parseval's theorem. A shift of the resonance during the pulse does not enter it either, as long as the coupling stays fixed. The ratio of the red area (m = n − 1) to the blue area (m = n + 1) is
+The area of a sideband is its integral over δ. For a weak pulse the envelope enters it through a factor common to all lines, by Parseval's theorem. A shift of the resonance during the pulse does not enter it either, as long as the coupling stays fixed. The ratio R_sb of the red area (m = n − 1) to the blue area (m = n + 1) is
 
 ```math
-R = \frac{\sum_n p_n M_{n,n-1}}{\sum_n p_n M_{n,n+1}} = \frac{\langle n\rangle}{\langle n\rangle+1}. \qquad (2)
+R_\mathrm{sb} = \frac{\sum_n p_n M_{n,n-1}}{\sum_n p_n M_{n,n+1}} = \frac{\langle n\rangle}{\langle n\rangle+1}. \qquad (2)
 ```
 
-For a thermal distribution Eq. (2) is exact at any η_R. Detailed balance gives $`p_{n+1} = q p_n`$. The matrix elements are symmetric, $`M_{n,n+1} = M_{n+1,n}`$. Hence R = q. For any other distribution Eq. (2) holds at leading order in η_R, with corrections of relative order η_R². The self-test of [`tools/thermometry.py`](../tools/thermometry.py) checks both statements and the theorem of Parseval.
+For a thermal distribution Eq. (2) is exact at any η_R. Detailed balance gives $`p_{n+1} = q p_n`$. The matrix elements are symmetric, $`M_{n,n+1} = M_{n+1,n}`$. Hence R_sb = q. For any other distribution Eq. (2) holds at leading order in η_R, with corrections of relative order η_R². The self-test of [`tools/thermometry.py`](../tools/thermometry.py) checks both statements and the theorem of Parseval.
 
 ## Predicted Raman spectrum
 
@@ -46,7 +46,7 @@ For a thermal distribution Eq. (2) is exact at any η_R. Detailed balance gives 
 The axial frequency of a site follows the local depth as p(r)^(1/2). It falls from <!--v:th_wz-->301<!--/v--> kHz on the axis to <!--v:th_wz_cut-->93<!--/v--> kHz at the edge of the trapped population. Each sideband therefore spreads over this range, and its outer edge comes from the atoms on the axis. The carrier stays narrow, since the lattice shifts the two ground states nearly alike. Before the cooling the red sideband is nearly as strong as the blue one. After 10 ms its area is <!--v:th_r10-->1.5<!--/v--> percent of the blue area. The table gives the ratio of Eq. (2) for the mean ⟨n⟩ of chapter 10 along the cooling, the line of Fig. 16b. The reading at the sampled points follows.
 
 <!-- begin thermometry -->
-| Cooling time | ⟨n⟩ of chapter 10 | R = ⟨n⟩/(⟨n⟩ + 1) |
+| Cooling time | ⟨n⟩ of chapter 10 | R_sb = ⟨n⟩/(⟨n⟩ + 1) |
 |---|---|---|
 | 0 | 2.50 | 0.71 |
 | 0.1 ms | 1.91 | 0.66 |
@@ -56,7 +56,7 @@ The axial frequency of a site follows the local depth as p(r)^(1/2). It falls fr
 | 10 ms | 1.8 × 10⁻² | 1.7 × 10⁻² |
 <!-- end thermometry -->
 
-The areas weight each site by p(r)² M, which is largest near the axis. The sites off the axis are hotter, so that ⟨n⟩_R = R/(1 − R) falls below the mean over the atoms. For a weak pulse it reads <!--v:th_nR0-->2.03<!--/v--> before the cooling against <!--v:th_n0-->2.50<!--/v-->, which is <!--v:th_bias0-->19<!--/v--> percent low. After 10 ms the pulse of the design reads ⟨n⟩_R = <!--v:th_nR10-->1.57 × 10⁻²<!--/v--> from the sums over the sampled points, the quantity that the detector measures. The page rebuilds the cloud from the orbits of chapter 10, each with its weight at the start. At each radius it takes the atoms as thermal at the mean ⟨n⟩ of the orbits that pass there. Chapter 10 records no survival per orbit. The mean of the rebuilt cloud is therefore <!--v:th_n10r3-->1.69 × 10⁻²<!--/v--> against <!--v:th_n10c3-->1.75 × 10⁻²<!--/v--> in chapter 10. The reading lies <!--v:th_bias_areas-->7<!--/v--> percent below the first and <!--v:th_bias10-->10<!--/v--> percent below the second.
+The areas weight each site by p(r)² M, which is largest near the axis. The sites off the axis are hotter, so that ⟨n⟩_R = R_sb/(1 − R_sb) falls below the mean over the atoms. For a weak pulse it reads <!--v:th_nR0-->2.03<!--/v--> before the cooling against <!--v:th_n0-->2.50<!--/v-->, which is <!--v:th_bias0-->19<!--/v--> percent low. After 10 ms the pulse of the design reads ⟨n⟩_R = <!--v:th_nR10-->1.57 × 10⁻²<!--/v--> from the sums over the sampled points, the quantity that the detector measures. The page rebuilds the cloud from the orbits of chapter 10, each with its weight at the start. At each radius it takes the atoms as thermal at the mean ⟨n⟩ of the orbits that pass there. Chapter 10 records no survival per orbit. The mean of the rebuilt cloud is therefore <!--v:th_n10r3-->1.69 × 10⁻²<!--/v--> against <!--v:th_n10c3-->1.75 × 10⁻²<!--/v--> in chapter 10. The reading lies <!--v:th_bias_areas-->7<!--/v--> percent below the first and <!--v:th_bias10-->10<!--/v--> percent below the second.
 
 The reading therefore depends on how ⟨n⟩ is distributed over the radii and over the levels. In chapter 10 the population 1 − P₀ outside n = 0 is <!--v:th_tail-->15<!--/v--> percent below ⟨n⟩. For a thermal distribution of the same mean it is <!--v:th_tail_thermal-->2<!--/v--> percent below. The table reads clouds with the radial weights of the rebuilt cloud. Its last row gives each site a hot part that reproduces P₀ of chapter 10.
 
@@ -155,10 +155,10 @@ A noise of 1 atom per shot already multiplies the atoms per point after 10 ms by
 |---|---|---|
 | The outer edge of the blue sideband | The spacing of the two lowest levels on the axis is <!--v:th_w01-->299<!--/v--> kHz. The harmonic site gives ω_z/2π = <!--v:th_wz-->301<!--/v--> kHz, which grows as the square root of the lattice power | Whether the guided mode of the model holds. A weaker or smaller mode moves the edge. A displaced mode need not, and the near-field images test its position |
 | The shape of the sidebands | The spread of p(r) over the atoms | It constrains the intensity profile across the core, together with the near-field images of the mode. A flatter mode, as measured ([README, Fig. 6](../README.md#apparatus)), sharpens the edge |
-| R against the cooling time | The table above | The cooling rate, and the level at which ⟨n⟩ settles |
-| The survival after 10 ms | <!--v:th_lost-->2.1<!--/v--> percent of the atoms lost | With the initial occupations, a bound on how much the loss of hot atoms lowers R |
-| R against the two-photon detuning of the cooling | The narrow resonance of the Fano figure of each chapter | Whether the measured optimum and width are those of this resonance |
-| R against the axial field | The [two optima of the field](MEASUREMENT.md#low-field-and-high-field-operating-points) | The shielding that the optimum near zero field needs |
+| R_sb against the cooling time | The table above | The cooling rate, and the level at which ⟨n⟩ settles |
+| The survival after 10 ms | <!--v:th_lost-->2.1<!--/v--> percent of the atoms lost | With the initial occupations, a bound on how much the loss of hot atoms lowers R_sb |
+| R_sb against the two-photon detuning of the cooling | The narrow resonance of the Fano figure of each chapter | Whether the measured optimum and width are those of this resonance |
+| R_sb against the axial field | The [two optima of the field](MEASUREMENT.md#low-field-and-high-field-operating-points) | The shielding that the optimum near zero field needs |
 
 ## Alternative measurements of axial motion
 

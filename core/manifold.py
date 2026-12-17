@@ -593,7 +593,7 @@ def _far_point(problem, tones, probe, control, start, far):
 
 
 def run_far(problem, directory, start="default"):
-    """what the couplings of each tone to the other ground hyperfine level, 6 to 9 GHz from resonance, contribute at the optimum: <n> after
+    """what the couplings of each tone to the other ground hyperfine level, several GHz from resonance, contribute at the optimum: <n> after
     10 ms and stationary, the population outside the clock pair and the rates out of the clock states, with the laboratory tones of the
     optimum held, once with every coupling and once without those beyond FAR_TEST_MHZ, as a model that neglected them would compute. The
     tones are those of the full model, so that the difference is that of the couplings alone. Written to far.json"""

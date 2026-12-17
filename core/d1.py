@@ -96,7 +96,7 @@ def _kernels(N, eta, nodes=EMISSION_NODES, motion=MO.LATTICE):
 
 
 FAR_MHZ = None                # None keeps every coupling; a number leaves out those farther from resonance (Model.couplings), for the
-                              # test of the couplings of each tone to the other ground hyperfine level, 6 to 9 GHz away
+                              # test of the couplings of each tone to the other ground hyperfine level, several GHz away
 SECULAR_MIN_MHZ = 5.0         # the smallest two-photon detuning, between tones treated incoherently, at which the treatment is accepted
 
 

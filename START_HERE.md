@@ -170,7 +170,7 @@ git checkout -- config.py
 | letters | each arrow carries a letter at its virtual level and again under its ground sublevel. The letters of coinciding virtual levels stand side by side, the shared level dashed in the colors of its tones in turn |
 | table | the table under the scheme, part of the figure, lists each arrow as its letter and excited hyperfine level (a2: arrow a on F′ = 2). It gives the Rabi frequency and the detuning of each arrow. The detuning has two parts. One is the detuning from the transition shifted by the field and the trap light. The other is that shift. |
 | populations | from chapter 3 on, the populations of the sublevels after 10 ms at the optimum stand centered above each sublevel |
-| far couplings | the couplings of each tone to the other ground hyperfine level lie 6 to 9 GHz from resonance. The model includes them and the legend names them |
+| far couplings | the couplings of each tone to the other ground hyperfine level lie several GHz from resonance. Each chapter gives their range at its optimum. The model includes them and the legend names them with that range |
 | breaks | each break of the frequency axis is a visual cut labeled with the interval it removes |
 | dark states | the ground sublevels and the arrows that form a dark state are shaded in the color of its Λ system, and its excited sublevels are drawn in it. The color is vermilion for the clock Λ system and purple for the second one from chapter 6 on. |
 
@@ -283,7 +283,7 @@ The slow test of the radial force runs with:
 .venv/bin/python core/slow_test_force.py
 ```
 
-## Extending the study
+## Extension of the study
 
 A new chapter reuses the shared code. Its numbers, figures and pages then cannot drift from those of the other chapters. The quickest start is a copy of the closest existing chapter. For one atom on the axis it is one of chapters 2 to 7, and for a cloud in the core it is chapter 10.
 

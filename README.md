@@ -38,12 +38,12 @@ In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission at 
 
 *__Fig. 6. The guided 1064 nm light at 96 to 97 percent transmission, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ The photograph (a to c), the two fits (d and e) and their residuals (f and g) ([details](docs/APPARATUS.md#transverse-intensity-profile)).*
 
+<details>
+<summary><b>The guided light along six cuts, and at 10 W (Figs. 7 to 9)</b></summary>
+
 ![The profile of the guided light at 6.5 W along six cuts](images/apparatus/profiles/6.5W__20.png)
 
 *__Fig. 7. The guided light at 6.5 W along six cuts.__ (a) The fitted hexagons and the cuts. (b to i) The residuals and the intensity along each cut.*
-
-<details>
-<summary><b>The guided light at 10 W (Figs. 8 and 9)</b></summary>
 
 ![The guided light at 10 W in three dimensions](images/apparatus/profiles/10W__3_3d.png)
 
@@ -205,7 +205,7 @@ Every chapter stores its results, and [`run_checks.py`](run_checks.py) checks th
 
 Each chapter has a validation page ([list](INDEX.md)) that compares its model with a limit, an independent method or a refined computation. In chapter 1 the master equation reproduces the closed forms of the cooling rate and the cooling limit ([Fig. V1.1](01_three_level/VALIDATION.md#closed-forms-versus-master-equation)). In chapter 10 the trajectories of atoms at rest reproduce the master equation ([Fig. V10.1](10_trajectories/VALIDATION.md#atoms-at-rest)).
 
-[`START_HERE.md`](START_HERE.md) explains how to read, run and extend the code. It changes [one setting](START_HERE.md#parameter-changes-and-regression-tests) and shows the check that fails, and it gives the steps that [add a chapter](START_HERE.md#extending-the-study). `run_checks.py 01` runs the checks of chapter 1 alone in about 10 s. Chapter 0 recomputes with its figures and checks in one to two minutes, and [Reproduction](docs/REPRODUCTION.md) gives the time and memory of every chapter. The commands assume macOS or Linux and a git clone, since the checks list the pages through `git ls-files`. From a fresh clone with Python 3.12:
+[`START_HERE.md`](START_HERE.md) explains how to read, run and extend the code. It changes [one setting](START_HERE.md#parameter-changes-and-regression-tests) and shows the check that fails, and it gives the steps that [add a chapter](START_HERE.md#extension-of-the-study). `run_checks.py 01` runs the checks of chapter 1 alone in about 10 s. Chapter 0 recomputes with its figures and checks in one to two minutes, and [Reproduction](docs/REPRODUCTION.md) gives the time and memory of every chapter. The commands assume macOS or Linux and a git clone, since the checks list the pages through `git ls-files`. From a fresh clone with Python 3.12:
 
 ```bash
 git clone https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.git

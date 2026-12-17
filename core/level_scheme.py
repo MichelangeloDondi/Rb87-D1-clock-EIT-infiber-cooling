@@ -12,7 +12,7 @@ drawing breaking a rule. Each rule has a test in selftest().
  4. One arrow per path: one tone from one ground sublevel to the excited sublevels of one m, so that the transitions of a tone to F' = 1
     and to F' = 2, which share the path, are drawn once. Every transition with a nonzero dipole between drawn sublevels whose virtual level
     lies within window_MHz of the excited levels is drawn. The others, the couplings of each tone to the other ground hyperfine
-    level about 6.8 GHz from resonance, are counted under the table and named in the legend (_virtual_entry).
+    level several GHz from resonance, are counted under the table and named in the legend with their range (_virtual_entry).
  5. The tip of an arrow is at the center of its excited sublevel in x and at the tone's frequency in y, where a short dashed bar of the
     tone's color marks the virtual level; the arrow starts at the center of its ground sublevel. Every arrow has its bar, also one whose
     virtual level lies nearest to an excited hyperfine level without a sublevel of its m (the bar is a virtual level, not a sublevel).
@@ -1082,9 +1082,9 @@ def _compact_notes(dr):
            "Stark shift S and the Zeeman shift Z of the transition, and the detuning Y from the transition without them. Each label gives "
            "the letter of the arrow and the excited hyperfine level F′ that it addresses.")
     if dr.outside:
-        far = [abs(a.detuning) / 1e3 for a in dr.outside]
-        key += (" The rows without a letter are the %d couplings of the tones to the other ground hyperfine level, %.1f to %.1f GHz from "
-                "resonance, which the scheme does not draw and the model includes." % (len(dr.outside), min(far), max(far)))
+        key += (" The rows without a letter are the %d couplings of the tones to the other ground hyperfine level, %s GHz from "
+                "resonance, which the scheme does not draw and the model includes." % (len(dr.outside),
+                                                                                         ghz_range([abs(a.detuning) for a in dr.outside])))
     return pair_notes(dr) + [key]
 
 
@@ -2981,14 +2981,22 @@ def _conventions(dr):
                                                                        if dr.sidebands else "")]
 
 
+def ghz_range(mhz):
+    """the range of detunings given in MHz, as 'X to Y' in GHz rounded outward to one decimal, so that it holds every one of them. The
+    legend and the notes of a scheme and the text of the pages (core.pages.far_range) give the couplings to the other ground hyperfine
+    level with it. Two lists that differ by less than 0.1 GHz give the same range unless a multiple of 0.1 GHz lies between them"""
+    lo, hi = min(mhz) / 1e3, max(mhz) / 1e3
+    return "%.1f to %.1f" % (np.floor(10 * lo + 1e-9) / 10, np.ceil(10 * hi - 1e-9) / 10)
+
+
 def _virtual_entry(dr):
     """the legend entry of the virtual levels, which says how a virtual level shared by several tones is drawn when the scheme has one, and
     that the couplings beyond the drawn range, those of each tone to the other ground hyperfine level, are in the model and are not drawn
-    (rule 4)"""
+    (rule 4), with the range of their detunings as the notes under the table give it (ghz_range)"""
     return "virtual level: the energy of the ground sublevel plus that of the photon" + \
         (". Where tones share one, their colors alternate along it" if dr.shared else "") + \
-        (". Each tone also drives the other ground hyperfine level, about %.1f GHz from resonance: the model includes these couplings, "
-         "which the scheme does not draw" % (k.GROUND_HFS_MHZ / 1e3) if dr.outside else "")
+        (". Each tone also drives the other ground hyperfine level, %s GHz from resonance: the model includes these couplings, "
+         "which the scheme does not draw" % ghz_range([abs(a.detuning) for a in dr.outside]) if dr.outside else "")
 
 
 def _tag_entry(dr):
