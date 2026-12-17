@@ -1,6 +1,8 @@
 """The reporting of every test and check: one line PASS or FAIL per check, with its numbers, and an exit code of 1 if any failed."""
 import sys
 
+if hasattr(sys.stdout, "reconfigure"):                      # the symbols of the checks print on Windows too
+    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
 _results = []
 
 

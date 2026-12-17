@@ -1,0 +1,9 @@
+# every text file keeps the line ends of the repository on every system, so that the checks and the hashes of the results
+# read the same bytes on Windows
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.npz binary
+*.npy binary
+*.gz binary

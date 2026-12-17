@@ -29,15 +29,15 @@ REFERENCE = re.compile(r"\((19|20)\d\d\)|doi|arXiv|Phys\. Rev|Opt\. Lett|Nature|
 def pages(root=ROOT):
     """every Markdown page of the repository: the pages git tracks, or in a copy without git every page outside the hidden folders"""
     try:
-        out = subprocess.run(["git", "-C", root, "ls-files", "*.md"], capture_output=True, text=True, check=True).stdout.split()
+        out = subprocess.run(["git", "-C", root, "ls-files", "*.md"], capture_output=True, encoding="utf-8", check=True).stdout.split()
         if out:
             return sorted(out)
     except (OSError, subprocess.CalledProcessError):
         pass
     found = []
     for d, dirs, names in os.walk(root):
-        dirs[:] = [x for x in dirs if not x.startswith(".")]
-        found += [os.path.relpath(os.path.join(d, n), root) for n in names if n.endswith(".md")]
+        dirs[:] = [x for x in dirs if not x.startswith(".") and not os.path.exists(os.path.join(d, x, "pyvenv.cfg"))]
+        found += [os.path.relpath(os.path.join(d, n), root).replace(os.sep, "/") for n in names if n.endswith(".md")]
     return sorted(found)
 
 

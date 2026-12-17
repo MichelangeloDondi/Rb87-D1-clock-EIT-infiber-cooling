@@ -1,4 +1,4 @@
-# 27. Shorter lattice wavelength
+# 28. Shorter lattice wavelength
 
 [← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

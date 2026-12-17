@@ -58,7 +58,13 @@ The radii of the light guided in the test fiber and of the mode of the model are
 
 The measured light is therefore about 9 percent wider, and its profiles are flatter than a Gaussian.
 
-A 50 cm test fiber outside vacuum transmitted 96 to 97 percent of 1064 nm light coupled into a nearly Gaussian mode. The light left the fiber with an intensity that was nearly flat over a wide part of the core. In the fiber in the vacuum chamber under operating conditions, the most efficient coupling of nearly Gaussian modes was usually reached for a guided mode smaller than the fundamental one. This mode was displaced by a few micrometers from the axis.
+A 50 cm test fiber outside vacuum transmitted 96 to 97 percent of 1064 nm light coupled into a nearly Gaussian mode. The light left the fiber with an intensity that was nearly flat over a wide part of the core. In the fiber in the vacuum chamber under operating conditions, the most efficient coupling of nearly Gaussian modes was usually reached for a guided mode smaller than the fundamental one. This mode was displaced by a few micrometers from the axis. The table lists the instruments with which I aligned the coupling into this fiber.
+
+| Instrument | Role in the alignment |
+|---|---|
+| Horizontal microscope of about 40× magnification | It views the fiber in the vacuum chamber. I built it from two stages in 4f configuration, which keep the aberrations low |
+| Mirror on the upper breadboard | It turns the collimated vertical beam horizontal. It is dichroic, so that the 795 nm cooling light can be sent into the fiber along the same path. A small fraction of the 1064 nm light passes it |
+| Powermeter behind this mirror | It reads the transmitted 1064 nm power in real time during the alignment. Its reading is calibrated with the polarization optimized |
 
 The trap depth, the axial and radial frequencies and every Rabi frequency follow from w. Chapters 8 to 10 show how strongly the cooling depends on the local intensity. The axial trap frequency tests the assumption ([Measurements](MEASUREMENT.md)). Fig. 2d of the README shows the end face under my microscope, with its dimensions and the 1/e² diameter of the mode that the model assumes. This image agrees well with an image of the cross section that the manufacturer of the fiber sent us.
 
@@ -110,7 +116,7 @@ The panels of the two figures show the following.
 | Fig. 7 | (b), (c) | The residuals of the Gaussian and of the hexagonal fit, in percent of the peak |
 | Fig. 7 | (d) to (i) | The intensity along each cut with the sections of both fits, and under each the residuals of both |
 
-The beam of the 1064 nm fiber laser (IPG Photonics) changes its waist and divergence with the pump current, and so with the output power. The power is thus a fine-tuning knob of the mode matching. At 10 W the transmission of the same fiber was slightly lower, and the guided light is rounder at the top. Figs. 8 and 9 of the README show it in <!--v:mode10_photo-->a photograph at 10 W<!--/v-->, as Figs. 6 and 7 show the light at 6.5 W. Its outer size is the same, the inscribed radius at 10 percent being <!--v:mode10_r10-->21.2<!--/v--> µm against <!--v:mode_r10-->21.4<!--/v--> µm. Its flat top is narrower, <!--v:mode10_r90-->8.7<!--/v--> µm at 90 percent against <!--v:mode_r90-->10.3<!--/v--> µm.
+The waist and the divergence of the beam of the 1064 nm fiber laser (IPG Photonics) change with its pump current, and so with its output power. I used this dependence to fine-tune the transmission of the test fiber. At 10 W the transmission of the same fiber was slightly lower, and the guided light is rounder at the top. Figs. 8 and 9 of the README show it in <!--v:mode10_photo-->a photograph at 10 W<!--/v-->, as Figs. 6 and 7 show the light at 6.5 W. Its outer size is the same, the inscribed radius at 10 percent being <!--v:mode10_r10-->21.2<!--/v--> µm against <!--v:mode_r10-->21.4<!--/v--> µm. Its flat top is narrower, <!--v:mode10_r90-->8.7<!--/v--> µm at 90 percent against <!--v:mode_r90-->10.3<!--/v--> µm.
 
 | Quantity at 10 W | Value |
 |---|---|

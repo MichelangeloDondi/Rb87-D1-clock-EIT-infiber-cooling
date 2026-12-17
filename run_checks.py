@@ -13,8 +13,11 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-# one thread of linear algebra per process, as in run.py, so that a check never competes with a computation for every core
-ENV = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1")
+# one thread of linear algebra per process, as in run.py, so that a check never competes with a computation for every core. The tests
+# write and read their output in UTF-8 on every system, Windows included, whose default encoding is that of the locale
+ENV = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1", PYTHONIOENCODING="utf-8")
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
 TRACEBACK = 20          # the lines of stderr printed for a file that stops on an error
 only = sys.argv[1:]
 failed = 0
@@ -24,7 +27,7 @@ ran = 0
 def run(label, path, cwd, *args):
     global failed, ran
     t = time.time()
-    r = subprocess.run([sys.executable, path, *args], cwd=cwd, capture_output=True, text=True, env=ENV)
+    r = subprocess.run([sys.executable, path, *args], cwd=cwd, capture_output=True, encoding="utf-8", errors="replace", env=ENV)
     lines = [l for l in r.stdout.splitlines() if l.startswith(("PASS", "FAIL"))]
     bad = r.returncode != 0 or not lines or any(l.startswith("FAIL") for l in lines)
     failed += bad

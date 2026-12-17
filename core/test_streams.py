@@ -169,10 +169,10 @@ with tempfile.TemporaryDirectory() as tmp:
     TR.search(runs, Line(2.0), *args)
     report("a search of other inputs keeps its record in another file and leaves the first in place",
            runs.calls > calls and len(os.listdir(tmp)) == 2 and rec["file"] in os.listdir(tmp))
-    with open(os.path.join(tmp, rec["file"])) as f:
+    with open(os.path.join(tmp, rec["file"]), encoding="utf-8") as f:
         stored = json.load(f)
     stored["fingerprint"] = "0" * 64
-    with open(os.path.join(tmp, rec["file"]), "w") as f:
+    with open(os.path.join(tmp, rec["file"]), "w", encoding="utf-8", newline="\n") as f:
         json.dump(stored, f)
     try:
         TR.search(runs, Line(), *args)

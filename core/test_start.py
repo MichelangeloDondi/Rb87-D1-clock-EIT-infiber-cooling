@@ -13,7 +13,7 @@ from core import d1, structure, trap, motion as MO  # noqa: E402
 from core.checks import report, finish  # noqa: E402
 
 T_UK = 30.0
-x = np.array(json.load(open(os.path.join(ROOT, "07_f1_interference", "results", "optimum.json")))["refinement"]["x"])
+x = np.array(json.load(open(os.path.join(ROOT, "07_f1_interference", "results", "optimum.json"), encoding="utf-8"))["refinement"]["x"])
 STARTS = {"|1,-1>": (1, -1), "equal over F = 1": {(1, m): 1.0 for m in (-1, 0, 1)}, "equal over F = 2": {(2, m): 1.0 for m in range(-2, 3)},
           "equal over the eight": {g: 1.0 for g in structure.STATES}, "unequal": {(1, -1): 0.7, (2, 1): 0.2, (2, -2): 0.1}}
 

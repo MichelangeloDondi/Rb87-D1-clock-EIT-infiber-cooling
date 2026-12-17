@@ -113,7 +113,7 @@ CALIBRATION = APPARATUS / "calibration.json"
 
 def calibration():
     """the scales and centers of the photographs of the fiber, as measured and stated in CALIBRATION"""
-    return json.loads(CALIBRATION.read_text())
+    return json.loads(CALIBRATION.read_text(encoding="utf-8"))
 
 
 # the face ---------------------------------------------------------------------------------------------------------------------------------
@@ -356,9 +356,9 @@ def prepare(name, work, data_dir=DATA):
     """write the crop of the de-fringed photograph NAME and its record into data_dir, from the analysis in the folder work"""
     work, data_dir = Path(work), Path(data_dir)
     arrays = np.load(work / ("%s.npz" % name))
-    mode = json.loads((work / ("%s_mode.json" % name)).read_text())
-    record = json.loads((work / ("%s.json" % name)).read_text())
-    calib = json.loads((work / "calib.json").read_text())["photos"][name]
+    mode = json.loads((work / ("%s_mode.json" % name)).read_text(encoding="utf-8"))
+    record = json.loads((work / ("%s.json" % name)).read_text(encoding="utf-8"))
+    calib = json.loads((work / "calib.json").read_text(encoding="utf-8"))["photos"][name]
     camera = CAMERAS[calib.get("camera", "manta")]
     counts, valid = arrays["defringed"].astype(float), arrays["valid"].astype(bool)
     scale = float(mode["scale"])
@@ -405,7 +405,7 @@ def prepare(name, work, data_dir=DATA):
         "background_source": mode.get("background_source"),
         "fringe_filter": filt,
     }
-    (data_dir / ("%s.json" % name)).write_text(json.dumps(info, indent=1) + "\n")
+    (data_dir / ("%s.json" % name)).write_text(json.dumps(info, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("wrote %s and %s: %d x %d pixels, %.4f pixels per um" % (data_dir / ("%s.png" % name), data_dir / ("%s.json" % name),
                                                                    c1 - c0, r1 - r0, scale))
 
@@ -563,7 +563,7 @@ CUTS = [("V%d" % (k + 1), 60.0 * k) for k in range(3)] + [("S%d" % (k + 1), 30.0
 def analyze(name, data_dir=DATA):
     """the fits, the cuts and the widths of the stored photograph NAME"""
     data_dir = Path(data_dir)
-    info = json.loads((data_dir / ("%s.json" % name)).read_text())
+    info = json.loads((data_dir / ("%s.json" % name)).read_text(encoding="utf-8"))
     counts, valid = decode(Image.open(data_dir / ("%s.png" % name)))
     return analysis(counts - info["background_counts"], valid, info)
 
@@ -991,7 +991,8 @@ def test_fiber():
     processed, steps, record = test_fiber_processing(raw, cal)
     record["display_in_the_figure_of_the_face"] = test_fiber_panel(cal, steps["even"])[4]
     Image.fromarray(np.rint(processed).astype(np.uint8)).save(APPARATUS / FLIR_FILE, optimize=True)
-    (APPARATUS / "unfiltered" / FLIR_FILE.replace(".png", "_processing.json")).write_text(compact_json(record) + "\n")
+    (APPARATUS / "unfiltered" / FLIR_FILE.replace(".png", "_processing.json")).write_text(compact_json(record) + "\n", encoding="utf-8",
+                                                                                         newline="\n")
     width = style.WIDTH_CM["two"]
     left, gap = 0.7, 0.6                                # room for the panel letters
     w = 0.5 * (width - left - gap)
@@ -1056,7 +1057,7 @@ def profile(name, data_dir=DATA, out_dir=PROFILES):
     stem = out_dir / name
     draw_profile(a, str(stem))
     draw_3d(a, str(stem) + "_3d")
-    (out_dir / ("%s_widths.json" % name)).write_text(compact_json(record) + "\n")
+    (out_dir / ("%s_widths.json" % name)).write_text(compact_json(record) + "\n", encoding="utf-8", newline="\n")
     lh, sh, rms = record["logistic_hexagon"], record["logistic_hexagon_sharp"], record["rms_residual_percent_of_peak"]
     print("wrote %s.pdf, %s.png, %s_3d.pdf, %s_3d.png and %s" % (stem, stem, stem, stem, out_dir / ("%s_widths.json" % name)))
     print("hV/hS %.3f (Gaussian %.3f, rounded hexagon %.3f), hV %.2f um, hS %.2f um, Gaussian radii %.2f and %.2f um, rms %.2f %%"
@@ -1686,7 +1687,7 @@ def self_test():
                     "counts, and lowers their noise from %.2f to %.2f counts" % (kept, before, after)))
     # the stored photographs of the guided light: no pixel saturated, so that the flat top of the light is not a clipping by the camera
     for path in sorted(DATA.glob("*.json")):
-        record = json.loads(path.read_text())
+        record = json.loads(path.read_text(encoding="utf-8"))
         counts, valid = decode(Image.open(DATA / record["photograph"]))
         results.append((valid.all() and counts.max() < 255.0,
                         "the stored photograph %s of the guided light has no saturated pixel, and its brightest pixel after the "

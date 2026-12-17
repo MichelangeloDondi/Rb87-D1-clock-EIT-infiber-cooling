@@ -51,7 +51,7 @@ The appendix of each chapter (`APPENDIX.md`) holds its derivations and the speci
 
 ## Numerical reproduction
 
-The commands assume macOS or Linux. Clone the repository with git, since the checks list the pages through `git ls-files` and fail in a copy downloaded as a ZIP archive.
+The commands are those of macOS and Linux. The checks also run on Windows and in a copy downloaded as a ZIP archive.
 
 ```bash
 git clone https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.git
@@ -73,7 +73,7 @@ python3.12 -m venv .venv
 .venv/bin/python run_checks.py
 ```
 
-The commands that run the code call the interpreter of the virtual environment, `.venv/bin/python`. The docstrings of `run.py` and `config.py` write a bare `python`. It means the same interpreter once `source .venv/bin/activate` has run in the shell.
+The commands that run the code call the interpreter of the virtual environment, `.venv/bin/python`. On Windows `py -3.12 -m venv .venv` creates it, and its interpreter is `.venv\Scripts\python`. The docstrings of `run.py` and `config.py` write a bare `python`. It means the same interpreter once `source .venv/bin/activate` has run in the shell.
 
 Every chapter stores its results, so its checks take 1 to 127 s on the continuous integration of the repository. The whole suite takes about 11 to 25 min. The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum. A full recomputation of every result takes about 104 hours, since the chapters run one after the other. One chapter takes from under a minute (chapter 0) to about two days (chapter 9), and the table in [Reproduction](docs/REPRODUCTION.md) lists the time of each. Before a long run, time one evaluation and check the memory. A run holds the number of processes times the memory per process.
 
@@ -127,7 +127,7 @@ FAIL the optimum recomputes to the stored values: 1.121149e-04 and 9.931220e-05 
 
 The command ends with `1 of 1 files failed`, since it counts the files that failed and not the checks. A file that stops on an error prints the end of its traceback.
 
-The stored optimum was computed in a lattice of 0.5 W per beam, so every chapter would have to be recomputed in order. Restore the setting:
+The stored optimum was computed in a lattice of 0.5 W per beam, so every chapter would have to be recomputed in order. Set it back to 0.5 W by hand, or with git:
 
 ```bash
 git checkout -- config.py
@@ -227,7 +227,7 @@ Each chapter from 1 to 9 minimizes ⟨n⟩ after 10 ms separately for each initi
 | **from chapter 2 on** | a parallel compass search ([`core/manifold.py`](core/manifold.py)) in d coordinates defined in each chapter's appendix. Among them are log Δ, the logarithm of the probe ratio, the offset ε of the narrow resonance from the red sideband and the two-photon detuning. Each iteration evaluates the 2d points x ± hᵢeᵢ in parallel. It moves to the best one if it lowers log⟨n⟩ by more than 10⁻⁴, and otherwise halves all steps. The search ends when every step is below its tolerance. From chapter 5 on, a step doubles when a move repeats the previous one along the same coordinate and in the same direction. It grows up to eight times its first value |
 | **starting points** | the default search starts at the optimum of the previous chapter, expressed in the new coordinates. This point is also the comparison each chapter reports. The colder and hotter searches start at the default optimum with steps four times smaller, and so does a chapter whose refinement is small. The stored search of chapter 9 began instead at an earlier optimum of its own, recorded with its results, which `run.py refine` repeats ([Appendix 9C](09_radial_motion/APPENDIX.md#c-search)) |
 | **long valleys and second basins** | a search stops after 60 iterations. If it stopped while still moving, `run.py resume` continues it. Where ⟨n⟩ has a second basin, `run.py restart` searches again from a point in it and keeps the better optimum. Every stored optimum records its full path and the other optimum, if any |
-| **determinism** | the searches of chapters 1 to 9 contain no random element: the same code, settings and starting point give the same path on the same platform. The trajectories of chapter 10 use fixed seeds, yet a repeated run differs within its standard errors ([Appendix 10D](10_trajectories/APPENDIX.md#d-statistics)). The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum to a relative 10⁻⁶. Those of chapter 10 compare its trajectories with the master equation within three standard errors |
+| **determinism** | the searches of chapters 1 to 9 contain no random element: the same code, settings and starting point give the same path on the same platform. The trajectories of chapter 10 draw their random numbers from fixed seeds. A repeated run agrees with the stored one within its standard errors, since rounding moves the times of some jumps ([Appendix 10D](10_trajectories/APPENDIX.md#d-statistics)). The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum to a relative 10⁻⁶. Those of chapter 10 compare its trajectories with the master equation within three standard errors |
 
 The 2d evaluations of an iteration are independent. With at least 2d processes an iteration lasts as long as its slowest evaluation ([the number of processes](docs/REPRODUCTION.md)).
 

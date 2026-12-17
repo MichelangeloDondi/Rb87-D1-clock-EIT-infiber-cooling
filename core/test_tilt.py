@@ -30,7 +30,7 @@ def problem(chapter, transverse_G=0.0):
         p = d1.CombProblem(d1.Model(d1.Structure(0.0, 0.0)))
     else:
         p = d1.IndependentProblem(d1.Model(d1.Structure(0.0, 0.0)))
-    x = json.load(open(os.path.join(ROOT, FOLDERS[chapter], "results", "optimum.json")))["refinement"]["x"]
+    x = json.load(open(os.path.join(ROOT, FOLDERS[chapter], "results", "optimum.json"), encoding="utf-8"))["refinement"]["x"]
     return p, p.settings(np.array(x))
 
 
@@ -265,7 +265,7 @@ for fixed in (False, True):
 # protocols (core.pages.tilt_coherent): planted both ways on the stored study of chapter 7 and on the same study with the records
 from core import pages  # noqa: E402
 import copy  # noqa: E402
-stored7 = json.load(open(os.path.join(ROOT, FOLDERS[7], "results", "field.json")))
+stored7 = json.load(open(os.path.join(ROOT, FOLDERS[7], "results", "field.json"), encoding="utf-8"))
 plain = {k: v for k, v in stored7.items() if k != "tilted"}
 plain["fixed"] = {k: v for k, v in stored7["fixed"].items() if k != "tilted"}
 marked = copy.deepcopy(plain)
@@ -274,7 +274,7 @@ half = copy.deepcopy(plain)
 half["tilted"] = dict(levels=20)
 report("tilt_coherent admits a field study only with the record of the coherent model for both protocols",
        not pages.tilt_coherent(plain) and pages.tilt_coherent(marked) and not pages.tilt_coherent(half))
-n7 = json.load(open(os.path.join(ROOT, FOLDERS[7], "results", "optimum.json")))["n_10ms"]
+n7 = json.load(open(os.path.join(ROOT, FOLDERS[7], "results", "optimum.json"), encoding="utf-8"))["n_10ms"]
 report("the README clause on the field noise is along the fiber without the record and in each of the three directions with it",
        "along the fiber" in pages.noise_clause(plain, n7) and "in each of the three directions" in pages.noise_clause(marked, n7),
        pages.noise_clause(marked, n7))

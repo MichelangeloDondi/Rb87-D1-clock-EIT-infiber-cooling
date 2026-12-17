@@ -75,7 +75,7 @@ with each Z formed from the mean and the denominator of its own run. The mean di
 
 The random numbers of each trajectory come from a seed fixed by its campaign, its run and its index. Within one run mode of a campaign the same trajectory draws the same numbers. The validation draws the thresholds of the jumps, the channel of each jump, the azimuth of each transverse kick and its other random numbers from four generators per trajectory. A change that alters the number of draws of one kind then leaves the others in step, as a shorter step does. Every other run draws all numbers of a trajectory from one generator. Each campaign also draws the starting axial levels of its cloud from a stream of its own. No two campaigns therefore share random numbers.
 
-A run repeated with the same seeds does not give identical results, even on one machine. The last digits of the sums of the linear algebra differ from one run to the next. They move the times of some jumps. This changes the results within their standard errors.
+The seeds are fixed in the code, so that a repeated run draws the same random numbers. The last digits of the sums of the linear algebra still differ between runs, even on one machine. They move the times of some jumps, and the results of a repeated run agree with the stored ones within their standard errors.
 
 ## References
 

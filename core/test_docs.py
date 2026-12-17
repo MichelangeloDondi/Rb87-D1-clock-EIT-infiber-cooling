@@ -15,15 +15,29 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def git_files(*args):
-    """the files that git lists, relative to the root; none where the folder is not a repository"""
-    r = subprocess.run(["git", "ls-files", *args], cwd=ROOT, capture_output=True, text=True)
+    """the files that git lists, relative to the root; none where git is absent or the folder is not a repository"""
+    try:
+        r = subprocess.run(["git", "ls-files", *args], cwd=ROOT, capture_output=True, encoding="utf-8")
+    except OSError:
+        return []
     return r.stdout.split() if r.returncode == 0 else []
 
 
+def files_on_disk():
+    """in a copy without git, such as a ZIP archive: every file outside the hidden folders and the virtual environments, relative to
+    the root with / between folders, as git writes them"""
+    found = []
+    for d, dirs, names in os.walk(ROOT):
+        dirs[:] = [x for x in dirs if not x.startswith(".") and not os.path.exists(os.path.join(d, x, "pyvenv.cfg"))]
+        found += [os.path.relpath(os.path.join(d, n), ROOT).replace(os.sep, "/") for n in names]
+    return sorted(found)
+
+
 TRACKED = git_files()
-UNTRACKED = git_files("--others", "--exclude-standard")
+UNTRACKED = git_files("--others", "--exclude-standard") if TRACKED else []
+TRACKED = TRACKED or files_on_disk()
 pages = [os.path.join(ROOT, f) for f in TRACKED + UNTRACKED if f.endswith(".md")]
-report("git lists the pages, README.md and docs/THERMOMETRY.md among them (%d pages)" % len(pages),
+report("the pages are listed, README.md and docs/THERMOMETRY.md among them (%d pages)" % len(pages),
        {"README.md", "docs/THERMOMETRY.md"} <= set(TRACKED))
 
 HELD = re.compile(r"<!--v:(\w+)-->\s*\?\s*<!--/v-->")                     # a generated value held as "?" until its result exists
@@ -144,6 +158,6 @@ for page in sorted(pages):
         report("relative links of %s" % os.path.relpath(page, ROOT), not dead, ", ".join(dead[:5]))
     found = breaches(text)
     report("GitHub math in %s" % os.path.relpath(page, ROOT), not found, "; ".join(found))
-    terms = term_breaches(text, LAST_CHAPTER if os.path.relpath(page, ROOT) in TRACKED else LAST_ON_DISK)
+    terms = term_breaches(text, LAST_CHAPTER if os.path.relpath(page, ROOT).replace(os.sep, "/") in TRACKED else LAST_ON_DISK)
     report("terms of the study in %s" % os.path.relpath(page, ROOT), not terms, "; ".join(terms[:5]))
 finish()

@@ -352,7 +352,7 @@ def parametric():
     beams (rad^2/Hz) and of the frequency of the laser across 1 m of optical path (Hz^2/Hz) at nu_z for the rise PARAMETRIC_RISE"""
     import config
     from core import constants as K, trap
-    with open(CHAPTER7) as f:
+    with open(CHAPTER7, encoding="utf-8") as f:
         c7 = json.load(f)
     n_ss, t_s = float(c7["n_ss"]), np.array(c7["times_us"]) * 1e-6
     W = decay_rate(t_s, c7["n_t"], n_ss, [1e-3 * x for x in PARAMETRIC_FIT_MS])
@@ -566,7 +566,7 @@ def after(target=None):
     there, weighted alike. With target, every mean occupation is scaled so that the mean over the atoms is target"""
     from core import orbits, parameters as par
     radii, levels, _, _ = sites()
-    with open(TRAJECTORIES) as f:
+    with open(TRAJECTORIES, encoding="utf-8") as f:
         done = json.load(f)
     paths, _ = orbits.thermal_orbits(par.STARTS[done["start"]][0])
     W = np.zeros(len(radii))
@@ -739,7 +739,7 @@ def tail_readings(A, nbar, P0):
 def run():
     """compute the two spectra, the readings and the budget, write images/thermometry.json and draw the figure"""
     from core import orbits, parameters as par, trap, cloud
-    with open(OPTIMUM) as f:
+    with open(OPTIMUM, encoding="utf-8") as f:
         opt = json.load(f)
     radii, levels, p, eta = sites()
     first = np.array([E[1] - E[0] for E in levels])
@@ -765,7 +765,7 @@ def run():
                          red_peak=float(s["S"][red_side].max()), blue_peak=float(s["S"][blue_side].max()),
                          carrier_peak=float(s["S"].max()))
     a = out["after"]
-    with open(TRAJECTORIES) as f:
+    with open(TRAJECTORIES, encoding="utf-8") as f:
         traj = json.load(f)
     a.update(nbar_chapter=float(traj["n_10ms"]), share_1m1=float(opt["internal_10ms"][0][0]))   # block 0, level 0 of the layout: |1,-1>
     A_weak = 2 * np.sqrt(BLUE_TRANSFER / a["blue_peak"])                # the area that transfers BLUE_TRANSFER at the blue peak by Eq. (1)
@@ -829,7 +829,7 @@ def run():
     out["table"] = [dict(t_ms=x, nbar=float(np.interp(x, t, n_t)), sem=float(np.interp(x, t, sem_t))) for x in TABLE_MS]
     out["lost_10ms"], out["P0_10ms"] = opt["lost_10ms"], opt["P0_10ms"]
     out["parametric"] = parametric()
-    with open(RESULTS, "w") as f:
+    with open(RESULTS, "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, indent=1)
         f.write("\n")
     draw()
@@ -840,9 +840,9 @@ def draw():
     """the figure of docs/THERMOMETRY.md, from images/thermometry.json and the curve <n>(t) of chapter 10: (a) the spectra before and
     after 10 ms, (b) the ratio of the areas against the cooling time"""
     from core import figures
-    with open(RESULTS) as f:
+    with open(RESULTS, encoding="utf-8") as f:
         out = json.load(f)
-    with open(OPTIMUM) as f:
+    with open(OPTIMUM, encoding="utf-8") as f:
         opt = json.load(f)
     spectra = {k: {q: np.array(v) for q, v in s.items()} for k, s in out["spectra"].items()}
     t, n_t, sem_t = np.array(opt["times_us"]) * 1e-3, np.array(opt["n_t"]), np.array(opt["sem_t"])
@@ -934,10 +934,10 @@ def main():
         draw()
         return 0
     if args.detection:
-        with open(RESULTS) as f:
+        with open(RESULTS, encoding="utf-8") as f:
             out = json.load(f)
         out["detection"] = detection(out["reach"], out["budget"]["background"])
-        with open(RESULTS, "w") as f:
+        with open(RESULTS, "w", encoding="utf-8", newline="\n") as f:
             json.dump(out, f, indent=1)
             f.write("\n")
         print(json.dumps(out["detection"], indent=1))

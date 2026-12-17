@@ -1,4 +1,4 @@
-# 33. Comparison with free space and with other fiber experiments
+# 34. Comparison with free space and with other fiber experiments
 
 [← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

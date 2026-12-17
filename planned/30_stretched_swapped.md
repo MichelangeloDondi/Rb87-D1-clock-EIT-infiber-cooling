@@ -1,10 +1,10 @@
-# 29. Stretched states and swapped roles
+# 30. Stretched states and swapped roles
 
 [← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
 **Research objective.** Two variants with the field along the fiber remain. One is a stretched Λ system through |2′,+2⟩ with both beams σ⁺. The other is the clock scheme with the roles of the control and the probe swapped. Does either cool the cloud better than the clock scheme of Part IV once every setting is searched again?
 
-**Physical model.** Along the field, a σ⁺ probe and a σ⁺ control form a Λ system with an exact dark state, as in [Transverse stretched Λ system](28_transverse_stretched.md). The legs and their dipole factors are:
+**Physical model.** Along the field, a σ⁺ probe and a σ⁺ control form a Λ system with an exact dark state, as in [Transverse stretched Λ system](29_transverse_stretched.md). The legs and their dipole factors are:
 
 | Leg | Transition | Dipole factor |
 | --- | --- | --- |
