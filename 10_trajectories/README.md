@@ -220,7 +220,7 @@ Over the steps in Δ and Ω_p/Ω_c the quasi-static ⟨n⟩ of chapter 9 rises b
 
 ### Cooling beyond 10 ms
 
-The cloud is still cooling after 10 ms. After 20 ms ⟨n⟩ = <!--v:n20-->(1.584 ± 0.028) × 10⁻²<!--/v-->. Over the trajectories trapped to 20 ms, its mean over <!--v:late_from-->15<!--/v--> to <!--v:late_to-->20<!--/v--> ms differs from its value after 10 ms by <!--v:late_change-->−3.9 ± 1.9<!--/v--> percent (Fig. 10.4a). The two means over the atoms trapped at each time differ by <!--v:late_means-->−6.4 percent<!--/v-->. The trajectories therefore give no stationary value within 20 ms, and the chapter keeps ⟨n⟩ after 10 ms as its figure of merit. In 20 ms a fraction <!--v:lost_20ms-->0.03<!--/v--> of the atoms of the cloud is lost, <!--v:wall_20ms-->0.01<!--/v--> on the wall of the core.
+The cloud is still cooling after 10 ms. After 20 ms ⟨n⟩ = <!--v:n20-->(1.584 ± 0.028) × 10⁻²<!--/v-->. Over the trajectories trapped to 20 ms, its mean over <!--v:late_from-->15<!--/v--> to <!--v:late_to-->20<!--/v--> ms differs from its value after 10 ms by <!--v:late_change-->−3.9 ± 1.9<!--/v--> percent (Fig. 10.4a). The two means over the atoms trapped at each time differ by <!--v:late_means-->−6.4 ± 2.1 percent<!--/v-->. The trajectories therefore give no stationary value within 20 ms, and the chapter keeps ⟨n⟩ after 10 ms as its figure of merit. In 20 ms a fraction <!--v:lost_20ms-->0.03<!--/v--> of the atoms of the cloud is lost, <!--v:wall_20ms-->0.01<!--/v--> on the wall of the core.
 
 ## Fano profile
 
