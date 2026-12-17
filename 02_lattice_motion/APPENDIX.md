@@ -44,7 +44,7 @@ restricted to the N kept levels, and the probability carried above them counts a
 
 ## C. Search coordinates
 
-The three-level model has four settings. The first is the detuning Δ of the control. The second is the probe ratio Ω_p/Ω_c. The third is the two-photon detuning δ. The fourth is the common power, which sets Ω² = Ω_c² + Ω_p². The search uses log₁₀ Δ, log₁₀ r and δ. Its fourth coordinate is the offset ε of the narrow resonance from the red sideband of the harmonic oscillator, defined by
+The three-level model has four settings. The first is the detuning Δ of the control. The second is the probe ratio Ω_p/Ω_c. The third is the two-photon detuning δ. The fourth is the common power, which sets Ω² = Ω_c² + Ω_p². The search uses log₁₀ Δ, log₁₀(Ω_p/Ω_c) and δ. Its fourth coordinate is the offset ε of the narrow resonance from the red sideband of the harmonic oscillator, defined by
 
 ```math
 \delta_+ = \frac{\sqrt{\Delta^2 + \Omega^2} - \Delta}{2} = \omega_z + \delta + \varepsilon, \qquad (A4)

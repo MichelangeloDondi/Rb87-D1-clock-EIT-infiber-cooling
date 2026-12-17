@@ -138,7 +138,7 @@ def page_content():
         PROBLEM.settings(np.array(o["refinement"]["x"]))
         blocks["far"] = pages.far_block(PROBLEM, RESULTS, CHAPTER, FIGURES["processes"][0])
     optima, validations = optima_and_validations()
-    blocks.update(pages.starts_block(optima, CHAPTER, *FIGURES["starts"]))
+    blocks.update(pages.starts_block(optima, CHAPTER, *FIGURES["starts"], high=os.path.exists(os.path.join(RESULTS, "optimum_highfield.json"))))
     convergence, bounds = pages.convergence_blocks(optima, validations, CHAPTER, FIGURES["truncation"], FIGURES["routes"])
     vblocks.update(convergence)
     vvalues.update(bounds)
@@ -162,14 +162,16 @@ def page_content():
         change = pages.up(100 * max(abs(doubling[k] / doubling[k + "_prev"] - 1) for k in kinds), 0)
         link6 = "[chapter 6](../../06_second_dark_state/README.md)"
         if "isotropic" in kinds:
+            tilted = O.load(RESULTS, "field.json")["tilted"]
             readme["doubling_text"] = ("With the tones held at their frequencies at the optimum, ⟨n⟩ after 10 ms doubles under a quasi-static field "
                                        "noise of %.1f mG rms in each Cartesian component or %.1f mG rms along the axis. In %s the values are %.1f "
                                        "and %.1f mG. The paths through F′ = 1 thus change the tolerance to field noise by less than %s percent. "
-                                       "These tolerances are model estimates. Across the fiber the model keeps the emission pattern of an axial "
-                                       "field and computes %d axial levels, scaled to %d by their ratio at zero tilt "
+                                       "These tolerances are model estimates. With a field across the fiber the model keeps the axial emission "
+                                       "pattern and computes %d axial levels. The result is scaled by the ratio of the results with %d and %d "
+                                       "levels at zero tilt "
                                        "([Known limitations](../../docs/LIMITATIONS.md#effects-omitted-from-the-cooling-models))."
                                        % (doubling["isotropic"], doubling["axial"], link6, doubling["isotropic_prev"], doubling["axial_prev"],
-                                          change, O.load(RESULTS, "field.json")["tilted"]["levels"], O.load(RESULTS, "field.json")["tilted"]["N"]))
+                                          change, tilted["levels"], tilted["N"], tilted["levels"]))
         else:
             readme["doubling_text"] = ("With the tones held at their frequencies at the optimum, ⟨n⟩ after 10 ms doubles under a quasi-static field "
                                        "noise of %.1f mG rms along the axis, against %.1f mG in %s: the paths through F′ = 1 change the tolerance "
@@ -203,8 +205,10 @@ if __name__ == "__main__":
     figures.processes_figure(pages.clock_processes(PROBLEM, o), IMAGES, [path("optimum.json")], FIGURES["processes"][1])
     optima, validations = optima_and_validations()
     transfer = O.load(RESULTS, "transfer.json") if os.path.exists(path("transfer.json")) else None
+    high = O.load(RESULTS, "optimum_highfield.json") if os.path.exists(path("optimum_highfield.json")) else None
     figures.starts_figure(optima, transfer, IMAGES, [path(O.filename("optimum", st)) for st in optima] +
-                          ([path("transfer.json")] if transfer else []), FIGURES["starts"][1])
+                          ([path("transfer.json")] if transfer else []) + ([path("optimum_highfield.json")] if high else []),
+                          FIGURES["starts"][1], high=high)
     if os.path.exists(path("start_states.json")):
         figures.start_states_figure(O.load(RESULTS, "start_states.json"), IMAGES, [path("start_states.json")], FIGURES["start_states"][1])
     sources = [path(O.filename(kind, st)) for st in optima for kind in ("optimum", "validation")]

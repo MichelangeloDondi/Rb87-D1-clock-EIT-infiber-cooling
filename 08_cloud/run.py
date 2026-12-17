@@ -18,6 +18,8 @@
     python run.py highcurves    results/optimum_highfield.json  the curves, populations and scans at the optimum at high field
     python run.py sweep         results/field_sweep.json    <n> after 10 ms against the axial field at the two optima
     python run.py sweep_low sweep_high                      the same in two waves, each saved when it ends
+    python run.py populations   results/populations.json    the populations of the ground sublevels against time to 1 s and stationary,
+                                                            at the default optimum
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 7 for a cloud of atoms frozen at thermal radial positions across the core (core.cloud.CloudProblem): <n> is
@@ -83,9 +85,10 @@ STAGES["highcurves"] = lambda st: MF.run_highfield_curves(PROBLEM, RESULTS)
 STAGES["sweep"] = lambda st: MF.run_field_sweep(PROBLEM, RESULTS)
 STAGES["sweep_low"] = lambda st: MF.run_field_sweep(PROBLEM, RESULTS, only=("low",))      # the sweep in two waves
 STAGES["sweep_high"] = lambda st: MF.run_field_sweep(PROBLEM, RESULTS, only=("high",))
-ONCE = {"sweep", "sweep_low", "sweep_high", "highcurves", "continue", "highfield", "start_states", "map", "transfer", "previous", "sites", "quadrature"}
+STAGES["populations"] = lambda st: MF.run_populations(PROBLEM, RESULTS)
+ONCE = {"populations", "sweep", "sweep_low", "sweep_high", "highcurves", "continue", "highfield", "start_states", "map", "transfer", "previous", "sites", "quadrature"}
 ORDER = ["optimum:default", "resume:default", "map", "validation:default", "previous", "sites", "quadrature", "start_states",
-         "highfield", "continue"]
+         "highfield", "continue", "populations"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

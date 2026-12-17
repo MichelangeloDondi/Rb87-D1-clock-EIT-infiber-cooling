@@ -18,7 +18,7 @@ Outside the fiber the lattice beams are Gaussian beams with their waist at the f
 
 This scaling takes the trap inside the fiber as the Gaussian beam at its waist. Inside the fiber the lattice is the guided J₀² mode of the same 1/e² radius. Its radial curvature is smaller. With this mode inside and equal powers, the same compression gives about <!--v:T_ax_mode-->26<!--/v--> µK axially and <!--v:T_rad_mode-->153<!--/v--> µK radially (`loading` in [`core/trap.py`](../core/trap.py)). This shows the effect of the shape of the mode alone. Neither estimate includes a finite capture, the loss of the hottest atoms at the core or a transport that is not adiabatic.
 
-The default initial temperature of every chapter is 200/30 µK (radial/axial). It is a model input chosen to describe this estimated cloud, and it does not follow either estimate.
+The default initial temperature of every chapter is 200/30 µK (radial/axial). It is a default value of the model, since both estimates are uncertain. Chapters 1 to 7 also start from 100/15 and 400/60 µK.
 
 [Fig. 2b of the README](../README.md#apparatus) draws the molasses above the fiber tip and the lattice beams along which the moving lattice is to carry the atoms into the core. It is to scale, with the same unit length on both axes. The opacity of the red light is proportional to the depth of the lattice integrated along the line of sight. Above the tip this depth falls as the inverse of the radius of the beams. On the axis the depth falls from about <!--v:depth_tip-->500<!--/v--> µK inside the fiber and at its tip to about <!--v:depth_load-->10<!--/v--> µK at the molasses. The lattice itself is too fine for this scale.
 

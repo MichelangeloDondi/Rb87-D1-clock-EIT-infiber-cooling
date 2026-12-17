@@ -138,7 +138,7 @@ def standard(directory, model, content):
     fano(spectrum.threelevel(st, model.motion))
     n10, nss = model.after(st)[0], model.stationary(st)[0]
     report("the optimum recomputes to the stored values", rel(n10, o["n_10ms"]) < 1e-6 and rel(nss, o["n_ss"]) < 1e-6,
-           "%.6e and %.6e" % (n10, nss))
+           "%.6e and %.6e against %.6e and %.6e" % (n10, nss, o["n_10ms"], o["n_ss"]))
 
 
 def manifold(directory, problem, content):
@@ -197,6 +197,8 @@ def manifold(directory, problem, content):
                    np.allclose(q["x"], first[0]) and ("held_tones" in q or rel(q["n_10ms"], np.exp(first[1])) < 1e-3) and
                    rel(q["n_t"][-1], q["n_10ms"]) < 1e-4,
                    "%.4e, %.4e and %.4e" % (np.exp(first[1]), q["n_10ms"], q["n_t"][-1]))
+    if os.path.exists(os.path.join(results, "populations.json")):
+        populations(optimize.load(results, "populations.json"), o, cloud)
     pages_and_figures(directory, content)
     from . import spectrum
     f = spectrum.of(problem, problem.settings(np.array(o["refinement"]["x"])))
@@ -208,6 +210,32 @@ def manifold(directory, problem, content):
                "ratio %.1f" % m["asymmetry"])
     n10 = MF.after(problem, problem.settings(np.array(o["refinement"]["x"])))[0]
     report("the optimum recomputes to the stored value", rel(n10, o["n_10ms"]) < 1e-6, "%.6e against %.6e" % (n10, o["n_10ms"]))
+
+
+def populations(q, o, cloud):
+    """the populations of the ground sublevels against time (core.manifold.run_populations) at the stored default optimum o: the same
+    settings, <n> after 10 ms and the stationary <n> of the optimum, and populations that sum to the atoms still trapped. For an atom on the
+    axis the populations at the last time equal the stationary ones, so that the curve reaches the stationary state. A cloud weights its
+    curve by the atoms still trapped and its stationary state by the initial atoms (core.manifold.stationary), and is not compared there"""
+    from . import manifold as MF
+    grid = MF.population_times(q["times_us"][-1])
+    first, last, step = MF.POPULATION_RING_US
+    report("the populations are sampled %d times per decade, uniformly in log t from 0.1 us, and every %g us from %g to %g us, where they "
+           "oscillate while the dark state forms, so that the curves have no kinks of sampling" % (MF.POPULATION_PER_DECADE, step, first, last),
+           len(grid) == len(q["times_us"]) and np.allclose(q["times_us"], grid, rtol=1e-12), "%d times" % len(q["times_us"]))
+    i10 = int(np.argmin(np.abs(np.array(q["times_us"]) - 1e4)))
+    report("the populations against time belong to the optimum: its settings, <n> after 10 ms and stationary within 1e-4",
+           np.allclose(q["x"], o["refinement"]["x"]) and rel(q["n_t"][i10], o["n_10ms"]) < 1e-4 and rel(q["n_ss"], o["n_ss"]) < 1e-4,
+           "%.6e against %.6e, %.6e against %.6e" % (q["n_t"][i10], o["n_10ms"], q["n_ss"], o["n_ss"]))
+    total = np.sum(q["ground_t"], axis=1)
+    report("the ground populations sum to at most the atoms still trapped, and to at least 0.99 of them",
+           bool(np.all(total <= 1 + 1e-9) and np.all(total >= 0.99)), "from %.4f to %.4f" % (total.min(), total.max()))
+    if not cloud:
+        f = 1e3 * MF.ring_frequency(q["times_us"], q["ground_t"])
+        report("while the dark state forms the populations oscillate at the trap frequency within 10 percent, where the cooling condition "
+               "places the narrow dressed state (Sect. 0.11)", abs(f / o["omega_z_kHz"] - 1) < 0.1, "%.0f kHz against %.0f kHz" % (f, o["omega_z_kHz"]))
+        gap = float(np.max(np.abs(np.array(q["ground_t"][-1]) - np.array(q["ground_ss"]))))
+        report("the populations at %.0f ms equal the stationary ones within 1e-4" % (1e-3 * q["times_us"][-1]), gap < 1e-4, "%.1e" % gap)
 
 
 def trajectories(directory, problem, content):

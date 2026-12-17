@@ -25,11 +25,7 @@ The README groups the chapters in six parts. Each part starts from the model at 
 
 ## Optimized control parameters
 
-The settings themselves move with each refinement (Fig. 11). Once the second dark resonance enters in chapter 6, the optimal field leaves the clock field of chapter 5. It moves to <!--v:track_B_low-->52<!--/v--> to <!--v:track_B_high-->59<!--/v--> mG along the axis. This shifts the two-photon resonance of the second Λ system. Its narrow resonance then lies on the red sideband, like that of the clock pair. The back-reflection reaches its upper bound R = <!--v:R_max-->0.5<!--/v--> in every chapter that optimizes it (chapters <!--v:track_R-->4 to 9<!--/v-->). The chapters of the cloud hold it there with the acousto-optic frequency shift.
-
-![The optimal settings from chapter to chapter](../images/tracking.png)
-
-*__Fig. 11. The optimal settings from chapter to chapter.__ The optimum of each chapter for the default initial temperature. (a) The detuning of the control. (b) The Rabi frequencies of the control and the probe. (c) The two-photon detunings of the tones and between the light-shifted clock states. (d) The magnetic field along the fiber axis. (e) The frequency and (f) the index of the electro-optic modulator. (g) The forward power at the atoms. (h) The shift f_A of the acousto-optic modulator. The backward beam passes it twice in the order −1. Its drive frequency −f_A/2 is on the right axis. Open markers are settings a chapter holds. One is the field of chapters 3 and 4, which have no Zeeman shifts. Another is the field of chapter 5, at the clock field. The last is the acousto-optic frequency shift of chapter 10, at its value of chapter 9. The back-reflection is at its bound in every chapter from 4 on and is not drawn.*
+[Fig. 11 of the README](../README.md#optimal-settings-through-the-chapters) follows the optimal settings from chapter to chapter, for the three initial temperatures and at high field.
 
 ## Frozen, orbit-averaged and trajectory models
 

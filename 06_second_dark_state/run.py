@@ -18,6 +18,8 @@
                                                             and a field across the axis, and with the field reversed
     python run.py far           results/far.json            <n> at the optimum with the laboratory tones held, with and without the
                                                             couplings of the tones to the other ground hyperfine level
+    python run.py populations   results/populations.json    the populations of the ground sublevels against time to 1 s and stationary,
+                                                            at the default optimum
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 5 with the second Lambda system of the probe and the control, |1,0> - |2',+1> - |2,+2>, treated coherently as a
@@ -71,9 +73,10 @@ STAGES["highcurves"] = lambda st: MF.run_highfield_curves(PROBLEM, RESULTS)
 STAGES["sweep"] = lambda st: MF.run_field_sweep(PROBLEM, RESULTS)
 STAGES["tolerance"] = lambda st: MF.run_highfield_tolerance(PROBLEM, RESULTS)
 STAGES["far"] = lambda st: MF.run_far(PROBLEM, RESULTS)
-ONCE = {"far", "refine", "highcurves", "sweep", "tolerance", "restart", "continue", "map", "transfer", "previous", "field", "fixed"}
+STAGES["populations"] = lambda st: MF.run_populations(PROBLEM, RESULTS)
+ONCE = {"populations", "far", "refine", "highcurves", "sweep", "tolerance", "restart", "continue", "map", "transfer", "previous", "field", "fixed"}
 ORDER = ["optimum:default", "restart", "resume:default", "continue", "optimum:colder", "optimum:hotter", "resume", "map", "validation",
-         "transfer", "previous", "field", "fixed", "refine", "highcurves", "sweep", "tolerance"]
+         "transfer", "previous", "field", "fixed", "refine", "highcurves", "sweep", "tolerance", "populations"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

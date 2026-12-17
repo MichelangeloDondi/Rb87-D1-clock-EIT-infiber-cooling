@@ -1174,12 +1174,79 @@ def highfield_figures(problem, results, images, names):
 START_STYLE = {"colder": (0, (1, 1.5)), "default": "-", "hotter": style.DASHED}
 
 
-def dynamics_figure(optima, images, sources, name="fig5_dynamics"):
+# one color per ground sublevel, the same in every figure. |1,0>, |1,+1> and |2,-1> keep the colors of LEAK_STYLES (chapter 0, Fig. 0.10),
+# |1,-1> the vermilion of the clock Lambda system, and |2,+1>, |2,+2>, |2,0> and |2,-2> take sky blue, orange, black and olive
+SUBLEVEL_COLORS = (((1, -1), "|1,−1⟩", style.OKABE_ITO["vermilion"]), ((2, 1), "|2,+1⟩", style.OKABE_ITO["sky_blue"]),
+                   ((1, 0), "|1,0⟩", style.COLOR["second dark state"]), ((2, 2), "|2,+2⟩", style.OKABE_ITO["orange"]),
+                   ((1, 1), "|1,+1⟩", style.COLOR["probe"]), ((2, -1), "|2,−1⟩", style.COLOR["control"]),
+                   ((2, 0), "|2,0⟩", style.OKABE_ITO["black"]), ((2, -2), "|2,−2⟩", style.TOL_MUTED["olive"]))
+
+
+def sublevel_styles(record):
+    """(key, label, color, line style) of each ground sublevel, in the order of its stationary population in the record of
+    core.manifold.run_populations, the largest first. Color names the sublevel and line style its level and the parity of m_F: F = 1
+    solid, F = 2 dashed for odd m_F and dotted for even m_F"""
+    states = [tuple(k) for k in record["states"]]
+    order = sorted(SUBLEVEL_COLORS, key=lambda q: -record["ground_ss"][states.index(q[0])])
+    line = lambda F, m: "-" if F == 1 else style.DASHED if m % 2 else style.DOTTED
+    return [(key, label, color, line(*key)) for key, label, color in order]
+
+
+STATES_ORDER = [(1, -1), (1, 0), (1, 1), (2, -2), (2, -1), (2, 0), (2, 1), (2, 2)]        # core.structure.STATES
+
+
+KINK_LW = 0.5      # a drawn sample stays within half the width of its line from the chord of its two neighbors (drawn_kink)
+POPULATIONS_HEIGHT_CM, POPULATIONS_RECT = 12.8, [0.08, 0.1, 0.6, 0.33]    # the figure of dynamics_figure with panel (c), and that panel
+
+
+def drawn_kink(ax, t, p, lw):
+    """the largest distance, in widths of a line of lw points, between a sample of the curve (t, p) as drawn on ax and the chord of its
+    two neighbors, over the samples inside the axes. Straight segments join the samples, so where the samples do not resolve the curve
+    they draw a corner that the curve does not have: a distance of half the line width is a corner that the eye sees"""
+    (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
+    t, p = np.asarray(t, float), np.asarray(p, float)
+    k = (t >= x0) & (t <= x1) & (p >= y0) & (p <= y1)
+    if k.sum() < 3:
+        return 0.0
+    xy = ax.transData.transform(np.column_stack([t[k], p[k]])) * 72.0 / ax.figure.dpi          # points on the page
+    a, b, c = xy[:-2], xy[1:-1], xy[2:]
+    u = c - a
+    d = np.abs(u[:, 0] * (b - a)[:, 1] - u[:, 1] * (b - a)[:, 0]) / np.maximum(np.hypot(u[:, 0], u[:, 1]), 1e-12)
+    return float(d.max()) / lw
+
+
+def populations_panel(ax, record):
+    """the populations of the eight ground sublevels against time from the start to the end of the record of
+    core.manifold.run_populations, and their stationary values as dots beyond the right edge of the axes, in the colors and line styles of
+    sublevel_styles"""
+    t = np.array(record["times_us"]) * 1e-3
+    g = np.array(record["ground_t"])
+    states = [tuple(k) for k in record["states"]]
+    assert states == STATES_ORDER, states
+    edge = matplotlib.transforms.blended_transform_factory(ax.transAxes, ax.transData)
+    for key, _, color, ls in sublevel_styles(record):
+        j = states.index(key)
+        ax.plot(t, np.maximum(g[:, j], 1e-6), color=color, ls=ls, lw=1.0)
+        ax.plot([1.04], [max(record["ground_ss"][j], 1e-6)], marker="o", ms=3.0, color=color, ls="none", transform=edge, clip_on=False)
+    ax.axvline(10.0, color=style.LIGHT, lw=0.8, zorder=0)
+    ax.set(xscale="log", yscale="log", xlim=(1e-3, t[-1]), ylim=(1e-5, 1.5), xlabel="time (ms)", ylabel="population")
+    for key, label, _, _ in sublevel_styles(record):            # the times resolve every curve, so that none is drawn with a corner
+        kink = drawn_kink(ax, t, np.maximum(g[:, states.index(key)], 1e-6), 1.0)
+        if kink > KINK_LW:
+            raise style.FigureError("the curve of %s is drawn with a corner of %.2f line widths: its times do not resolve it" % (label, kink))
+
+
+def dynamics_figure(optima, images, sources, name="fig5_dynamics", populations=None):
     """(a) <n>(t) from each start, each at its own optimum (optima maps a start name to its optimum); (b) the axial distribution P_n at a
-    few times, from the default start"""
+    few times, from the default start; with the record of core.manifold.run_populations, (c) the populations of the ground sublevels
+    against time from the default start to the stationary state (populations_panel)"""
     from matplotlib import colormaps
-    fig, axs = style.figure("two", 6.4, ncols=2)
-    fig.subplots_adjust(left=0.08, right=0.98, bottom=0.2, top=0.8, wspace=0.3)
+    if populations is None:
+        fig, axs = style.figure("two", 6.4, ncols=2)
+        fig.subplots_adjust(left=0.08, right=0.98, bottom=0.2, top=0.8, wspace=0.3)
+    else:                                               # the two panels of the upper 6.4 cm as above, and (c) below them
+        fig, axs = style.figure("two", POPULATIONS_HEIGHT_CM, ncols=2)
+        fig.subplots_adjust(left=0.08, right=0.98, bottom=0.6, top=0.9, wspace=0.3)
     ax = axs[0]
     handles, labels = [], []
     shade = lambda i, n: cmap(0.78 * i / max(n - 1, 1))                # the dark end of cividis, readable on white
@@ -1213,6 +1280,15 @@ def dynamics_figure(optima, images, sources, name="fig5_dynamics"):
     for ax, letter in zip(axs, "ab"):
         style.panel(ax, letter, y=1.06)
     fig.legend(handles, labels, loc="upper right", ncol=len(labels), bbox_to_anchor=(0.99, 1.0), handlelength=1.4, columnspacing=0.7)
+    if populations is not None:
+        ax = fig.add_axes(POPULATIONS_RECT)
+        populations_panel(ax, populations)
+        style.panel(ax, "c", y=1.06)
+        styles = sublevel_styles(populations)             # the legend lists the sublevels from the largest stationary population down
+        handles = [Line2D([], [], color=c, ls=ls, lw=1.0) for _, _, c, ls in styles]
+        handles.append(Line2D([], [], color=style.MUTED, marker="o", ms=3.0, ls="none"))
+        fig.legend(handles, [label for _, label, _, _ in styles] + ["stationary"], loc="center left", ncol=1,
+                   bbox_to_anchor=(0.74, 0.265), handlelength=2.2, labelspacing=0.35)
     save(fig, images, name, sources)
 
 
@@ -1340,7 +1416,7 @@ def setup_figure(root):
     cax.tick_params(labelsize=style.TEXT_MIN_PT)
     for side in ("top", "right"):
         cax.spines[side].set_visible(True)
-    # (a) the optics: one laser, an isolator, a fiber electro-optic modulator, the hollow-core fiber with the atoms in the 532 nm lattice,
+    # (a) the optics: one laser, an isolator, a fiber electro-optic modulator, the hollow-core fiber with the atoms in the 1064 nm lattice of period 532 nm,
     # and the double pass through an acousto-optic modulator and a quarter-wave plate to a mirror. The forward tones are drawn solid, the
     # backward ones dashed, each in its color, with arrowheads along them; the 1064 nm lattice beams enter both ends of the fiber through
     # dichroic mirrors, which pass the 795 nm light. Not to scale
@@ -1382,13 +1458,13 @@ def setup_figure(root):
     ax2.text(xd2 + 0.1, yc - 1.0, "1064 nm", ha="left", va="center", fontsize=style.TEXT_MIN_PT)
     ax2.add_patch(Rectangle((xf0, yc - 0.5), xf1 - xf0, 1.0, fc=style.LIGHT, ec="none"))      # the hollow-core fiber and its core
     ax2.add_patch(Rectangle((xf0, yc - 0.27), xf1 - xf0, 0.54, fc="white", ec="none"))
-    sites = np.arange(xf0 + 0.08, xf1 - 0.04, 0.11)                      # the sites of the 532 nm lattice, not to scale
+    sites = np.arange(xf0 + 0.08, xf1 - 0.04, 0.11)                      # the sites of the lattice, 532 nm apart, not to scale
     for x in sites:
         ax2.add_patch(Ellipse((x, yc), 0.05, 0.5, fc=red + (0.28,), ec="none", zorder=1))
     rng = np.random.default_rng(3)
     filled = rng.choice(len(sites), 14, replace=False)
     ax2.scatter(sites[filled], yc + rng.uniform(-0.12, 0.12, filled.size), s=5, color=style.COLOR["reduced recoil"], lw=0, zorder=5)
-    ax2.text(0.5 * (xf0 + xf1), yc - 0.68, "hollow-core fiber, atoms in the 532 nm lattice", va="top", **text)
+    ax2.text(0.5 * (xf0 + xf1), yc - 0.68, "hollow-core fiber, lattice sites 532 nm apart", va="top", **text)
     ax2.plot([xd1, xd2], [yc, yc], color=style.COLOR["lattice light"], lw=0.7, zorder=4)          # the two lattice beams along the axis
     ax2.plot([xf0 + 0.15], [yc], marker=">", color=style.COLOR["lattice light"], **head)
     ax2.plot([xf1 - 0.15], [yc], marker="<", color=style.COLOR["lattice light"], **head)
@@ -1770,17 +1846,22 @@ def headline_figure(root):
 
 
 
-def tracking_rows(root):
-    """the optimum of the default start in every chapter that has one, with the coordinates that the chapter holds at the values of the
-    previous chapter (PROBLEM.frozen in its run.py) and whether the field is a setting of its search"""
+TRACKING_VARIANTS = (("optimum.json", "o", "200/30 µK"), ("optimum_colder.json", "v", "100/15 µK"),
+                     ("optimum_hotter.json", "^", "400/60 µK"), ("optimum_highfield.json", "D", "200/30 µK at high field"))
+
+
+def tracking_rows(root, name="optimum.json"):
+    """the optimum stored in the file name (the default start; optimum_colder.json, optimum_hotter.json or optimum_highfield.json for the
+    other optima) in every chapter that has one, with the coordinates that the chapter holds at the values of the previous chapter
+    (PROBLEM.frozen in its run.py) and whether the field is a setting of its search"""
     import re
     from . import optimize as O
     rows = []
     for chapter in sorted(d for d in os.listdir(root) if d[:2].isdigit() and os.path.isdir(os.path.join(root, d))):
-        path = os.path.join(root, chapter, "results", "optimum.json")
+        path = os.path.join(root, chapter, "results", name)
         if not os.path.exists(path):
             continue
-        o = O.load(os.path.dirname(path), "optimum.json")
+        o = O.load(os.path.dirname(path), name)
         with open(os.path.join(root, chapter, "run.py")) as f:
             m = re.search(r"^PROBLEM\.frozen\s*=\s*\(([\d,\s]*)\)", f.read(), re.M)
         coords = o.get("coordinates") or []
@@ -1793,29 +1874,57 @@ def tracking_rows(root):
 
 
 def tracking_figure(root):
-    """how the optimal settings move from chapter to chapter, for the default start: (a) the detuning of the control, (b) the Rabi
-    frequencies, (c) the two-photon detunings of the tones and between the light-shifted clock states, (d) the magnetic field, (e, f) the
-    frequency and the index of the electro-optic modulator, (g) the forward power at the atoms and (h) the shift of the acousto-optic
-    modulator, with its drive frequency on the right axis. A filled marker is a setting optimized in the chapter, an open one a setting the
-    chapter holds: the field before it becomes a setting, and the coordinates a chapter keeps at the values of the previous one"""
+    """how the optimal settings move from chapter to chapter: (a) the detuning of the control, (b) the Rabi frequencies, (c) the two-photon
+    detunings of the tones and between the light-shifted clock states, (d) the magnetic field, (e, f) the frequency and the index of the
+    electro-optic modulator, (g) the forward power at the atoms and (h) the shift of the acousto-optic modulator, with its drive frequency
+    on the right axis. The optimum of the default start is drawn as circles joined by a line, those of the colder and the hotter starts as
+    triangles beside it and the optimum at high field as diamonds (TRACKING_VARIANTS). A filled marker is a setting optimized in the
+    chapter, an open one a setting the chapter holds: the field before it becomes a setting, and the coordinates a chapter keeps at the
+    values of the previous one"""
     from matplotlib.patches import Patch
     rows = tracking_rows(root)
+    variants = [(tracking_rows(root, name), marker) for name, marker, _ in TRACKING_VARIANTS[1:]]
     ch = np.array([r["chapter"] for r in rows])
-    get = lambda key: np.array([r["s"].get(key, np.nan) for r in rows], float)
     blue = style.OKABE_ITO["blue"]
     c_control, c_probe = style.tone_color("control"), style.tone_color("probe")
-    fig, axes = style.figure("two", 10.2, nrows=2, ncols=4, sharex=True)
-    fig.subplots_adjust(left=0.065, right=0.91, bottom=0.10, top=0.80, wspace=0.6, hspace=0.42)
+    fig, axes = style.figure("two", 11.0, nrows=2, ncols=4, sharex=True)
+    fig.subplots_adjust(left=0.065, right=0.91, bottom=0.09, top=0.78, wspace=0.6, hspace=0.42)
     ax = axes.ravel()
     plain = matplotlib.ticker.FuncFormatter(lambda v, _: "%g" % v)
+    OFFSET = {"v": -0.27, "^": 0.27, "D": 0.0}       # the colder and the hotter optima beside the default one, the optimum at high field on it
+    VARIANT_LINE = {"v": style.DOTTED, "^": (0, (3.0, 1.2, 1.0, 1.2))}
+    high = style.OKABE_ITO["vermilion"]               # the edge of the optimum at high field, and the line that joins its chapters
 
-    def series(a, y, color, marker="o", held=None, label=None):
+    def series(a, key, color, marker="o", held=None, label=None, scale=1.0):
+        """the setting key (times scale) of the default optimum, joined by a line, with the other optima of TRACKING_VARIANTS beside it;
+        held(row) tells whether the chapter holds the setting. Returns the legend handle and every value drawn, for the axis limits"""
+        held = held or (lambda r: False)
+        value = lambda r: scale * (r["B"] if key == "B" else r["s"].get(key, np.nan)) if not (key == "B" and r["B"] is None) else np.nan
+        y = np.array([value(r) for r in rows], float)
         ok = np.isfinite(y)
         a.plot(ch[ok], y[ok], color=color, lw=0.8, alpha=0.45, zorder=2)
-        held = np.zeros(len(ch), bool) if held is None else np.asarray(held)
-        for xi, yi, h in zip(ch[ok], y[ok], held[ok]):
-            a.plot([xi], [yi], ls="none", marker=marker, ms=4.0, mec=color, mew=0.9, mfc="white" if h else color, zorder=4)
-        return Line2D([], [], color=color, lw=0.8, marker=marker, ms=4.0, mfc=color, mec=color, label=label)
+        for xi, yi, r in zip(ch[ok], y[ok], [r for r, k in zip(rows, ok) if k]):
+            a.plot([xi], [yi], ls="none", marker=marker, ms=4.0, mec=color, mew=0.9, mfc="white" if held(r) else color, zorder=4)
+        drawn = list(y[ok])
+        for other, m in variants:
+            xs, vs = [], []
+            for r in other:
+                v = value(r)
+                if np.isfinite(v):
+                    if m == "D":             # larger than the circle and under it, so that an equal value shows as a ring around it
+                        a.plot([r["chapter"]], [v], ls="none", marker="D", ms=5.6, mec=high, mew=1.0, mfc="white" if held(r) else color,
+                               zorder=3)
+                    else:
+                        a.plot([r["chapter"] + OFFSET[m]], [v], ls="none", marker=m, ms=3.2, mec=color, mew=0.8,
+                               mfc="white" if held(r) else color, alpha=0.6, zorder=3)
+                    xs.append(r["chapter"])
+                    vs.append(v)
+            if m == "D" and len(xs) > 1:
+                a.plot(xs, vs, color=high, lw=0.7, ls=style.DASHED, alpha=0.7, zorder=2)
+            elif len(xs) > 1:                # the colder and the hotter optima joined by their own lines, so that their trends read
+                a.plot(np.array(xs) + OFFSET[m], vs, color=color, lw=0.6, ls=VARIANT_LINE[m], alpha=0.45, zorder=2)
+            drawn += vs
+        return Line2D([], [], color=color, lw=0.8, marker=marker, ms=4.0, mfc=color, mec=color, label=label), np.array(drawn)
 
     def log_axis(a, y, label):
         y = y[np.isfinite(y) & (y > 0)]
@@ -1835,30 +1944,30 @@ def tracking_figure(root):
         pad = 0.12 * (hi - lo) if hi > lo else 0.05 * max(abs(hi), 1e-9)
         a.set(ylabel=label, ylim=(lo - pad, hi + pad))
 
-    series(ax[0], get("Delta_MHz"), blue)
-    log_axis(ax[0], get("Delta_MHz"), "Δ/2π (MHz)")
-    hc = series(ax[1], get("Omega_c_MHz"), c_control, label="control Ω$_c$")
-    hp = series(ax[1], get("Omega_p_MHz"), c_probe, marker="s", label="probe Ω$_p$")
-    log_axis(ax[1], np.concatenate([get("Omega_c_MHz"), get("Omega_p_MHz")]), "Rabi frequency/2π (MHz)")
-    ht = series(ax[2], get("delta_kHz"), style.MUTED, marker="s", label="δ, tones")
-    he = series(ax[2], get("delta_eff_kHz"), blue, label=r"δ$_{\rm eff}$, clock states")
+    _, y = series(ax[0], "Delta_MHz", blue)
+    log_axis(ax[0], y, "Δ/2π (MHz)")
+    hc, yc = series(ax[1], "Omega_c_MHz", c_control, label="control Ω$_c$")
+    hp, yp = series(ax[1], "Omega_p_MHz", c_probe, marker="s", label="probe Ω$_p$")
+    log_axis(ax[1], np.concatenate([yc, yp]), "Rabi frequency/2π (MHz)")
+    ht, yt = series(ax[2], "delta_kHz", style.MUTED, marker="s", label="δ, tones")
+    he, ye = series(ax[2], "delta_eff_kHz", blue, label=r"δ$_{\rm eff}$, clock states")
     ax[2].axhline(0, color=style.LIGHT, lw=0.6, zorder=1)
-    linear_axis(ax[2], np.concatenate([get("delta_kHz"), get("delta_eff_kHz")]), "two-photon detuning/2π (kHz)", zero=True)
-    B = np.array([np.nan if r["B"] is None else r["B"] for r in rows], float)
-    series(ax[3], B, blue, held=[not r["B_free"] for r in rows])
+    linear_axis(ax[2], np.concatenate([yt, ye]), "two-photon detuning/2π (kHz)", zero=True)
+    _, B = series(ax[3], "B", blue, held=lambda r: not r["B_free"])
     ax[3].set_yscale("symlog", linthresh=0.01, linscale=0.5)
     ax[3].set_ylim(-0.003, 2.5 * np.nanmax(B))
-    ax[3].set_yticks([0, 0.01, 0.1, 1])
-    ax[3].set_yticklabels(["0", "0.01", "0.1", "1"])
+    ticks = [v for v in (0, 0.01, 0.1, 1, 10) if v <= 2.5 * np.nanmax(B)]
+    ax[3].set_yticks(ticks)
+    ax[3].set_yticklabels(["%g" % v for v in ticks])
     ax[3].set(ylabel="field along the axis B (G)")
-    series(ax[4], 1e-3 * get("eom_MHz"), blue)
-    linear_axis(ax[4], 1e-3 * get("eom_MHz"), r"$f_{\rm EOM}$ (GHz)")
-    series(ax[5], get("beta"), blue)
-    linear_axis(ax[5], get("beta"), "modulation index β", zero=True)
-    series(ax[6], get("P_forward_uW"), blue)
-    linear_axis(ax[6], get("P_forward_uW"), "forward power (µW)", zero=True)
-    series(ax[7], get("aom_MHz"), blue, held=[not r["aom_free"] for r in rows])
-    linear_axis(ax[7], get("aom_MHz"), r"shift $f_{\rm A}$ (MHz)")
+    _, y = series(ax[4], "eom_MHz", blue, scale=1e-3)
+    linear_axis(ax[4], y, r"$f_{\rm EOM}$ (GHz)")
+    _, y = series(ax[5], "beta", blue)
+    linear_axis(ax[5], y, "modulation index β", zero=True)
+    _, y = series(ax[6], "P_forward_uW", blue)
+    linear_axis(ax[6], y, "forward power (µW)", zero=True)
+    _, y = series(ax[7], "aom_MHz", blue, held=lambda r: not r["aom_free"])
+    linear_axis(ax[7], y, r"shift $f_{\rm A}$ (MHz)")
     sec = ax[7].secondary_yaxis("right", functions=(lambda y: -y / 2, lambda d: -2 * d))
     sec.set_ylabel(r"drive $-f_{\rm A}/2$ (MHz)")
     first_cloud = min((r["chapter"] for r in rows if is_cloud(root, os.path.basename(os.path.dirname(os.path.dirname(r["path"]))))),
@@ -1873,13 +1982,16 @@ def tracking_figure(root):
         if i >= 4:
             a.set_xlabel("chapter")
         style.panel(a, "abcdefgh"[i], y=1.08)
-    fig.legend([Line2D([], [], ls="none", marker="o", ms=4, color=blue),
-                Line2D([], [], ls="none", marker="o", ms=4, mfc="white", mec=blue, mew=0.9),
-                Patch(color=style.LIGHT, alpha=0.18 * 2.5, lw=0), hc, hp, ht, he],
-               ["optimized in the chapter", "held in the chapter", "the cloud", "(b) control Ω$_c$", "(b) probe Ω$_p$",
+    starts = [Line2D([], [], ls="none", marker="o", ms=4.0, color=blue)] + \
+        [Line2D([], [], ls=VARIANT_LINE[m], lw=0.6, marker=m, ms=3.4, color=blue, alpha=0.6) for _, m, _ in TRACKING_VARIANTS[1:3]] + \
+        [Line2D([], [], ls=style.DASHED, lw=0.7, marker="D", ms=5.0, mfc=blue, mec=high, mew=1.0, color=high)]
+    fig.legend(starts + [Line2D([], [], ls="none", marker="o", ms=4, mfc="white", mec=blue, mew=0.9),
+                         Patch(color=style.LIGHT, alpha=0.18 * 2.5, lw=0), hc, hp, ht, he],
+               ["optimum from %s" % label for _, _, label in TRACKING_VARIANTS] +
+               ["held in the chapter", "the cloud", "(b) control Ω$_c$", "(b) probe Ω$_p$",
                 "(c) δ of the tones", r"(c) δ$_{\rm eff}$ of the clock states"], loc="upper center", ncol=4,
                bbox_to_anchor=(0.5, 1.0), handlelength=1.4, columnspacing=1.6)
-    save(fig, os.path.join(root, "images"), "tracking", [r["path"] for r in rows])
+    save(fig, os.path.join(root, "images"), "tracking", [r["path"] for r in rows] + [r["path"] for other, _ in variants for r in other])
 
 
 # the figures that take the place of tables on a split page (core.pages: processes_block, starts_block, start_states_block and
@@ -2031,11 +2143,13 @@ def _scale(values):
     return int(np.floor(np.log10(max(abs(v) for v in values))))
 
 
-def starts_figure(optima, transfer, images, sources, name):
+def starts_figure(optima, transfer, images, sources, name, high=None):
     """the optimum of each initial temperature (optima maps a start name to its optimum; transfer, <n> after 10 ms from each start at the
     settings of the optimum for the initial temperature of core.parameters.STARTS["default"], or None) against the initial temperature:
     (a) the initial <n>; (b) <n> after 10 ms and stationary, and after 10 ms at those settings; (c) the fraction lost in 10 ms; (d to i)
-    the settings of starts_panels; each point of its own optimum with its value"""
+    the settings of starts_panels; each point of its own optimum with its value. high, the optimum at high field from the default start
+    where the chapter has one, is drawn as a diamond at that start, outlined in vermilion as in the figure of the optimal settings through
+    the chapters (tracking_figure)"""
     order = [k for k in STARTS if k in optima]
     x = np.arange(len(order))
     ticks = ["%g/%g" % (optima[k]["start"]["T_radial_uK"], optima[k]["start"]["T_axial_uK"]) for k in order]
@@ -2059,6 +2173,15 @@ def starts_figure(optima, transfer, images, sources, name):
     handles = [Line2D([], [], **line), Line2D([], [], color=ME, lw=1.0, ls=style.DASHED, marker="D", ms=2.8)]
     labels = ["(b) ⟨n⟩ after 10 ms", "(b) stationary ⟨n⟩"]
     shown = n10 + nss
+    edge = style.OKABE_ITO["vermilion"]
+    xh = x[order.index("default")] if high is not None and "default" in order else None
+    hmark = lambda filled: dict(ls="none", marker="D", ms=4.6, mec=edge, mew=1.0, mfc=ME if filled else "white", zorder=1)
+    if xh is not None:
+        for key, filled in (("n_10ms", True), ("n_ss", False)):
+            b.plot([xh], [high[key] / 10 ** e], **hmark(filled))
+            shown = shown + [high[key] / 10 ** e]
+        handles.append(Line2D([], [], **hmark(True)))
+        labels.append("optimum at high field")
     if transfer:
         at = [transfer[k] / 10 ** e for k in order]
         shown += at
@@ -2080,6 +2203,9 @@ def starts_figure(optima, transfer, images, sources, name):
         if v <= floor:
             c.plot([x[i]], [floor], ls="none", marker="v", ms=4.0, color=ME)
     shown = [max(v, floor) for v in lost]
+    if xh is not None:
+        c.plot([xh], [max(high["lost_10ms"], floor)], **hmark(True))
+        shown.append(max(high["lost_10ms"], floor))
     _value_labels(c, x, shown, ["< 10$^{-9}$" if v <= floor else _sci_mpl(v) for v in lost])
     _trend_limits(c, shown, log=True, room=0.3)
     c.set(yscale="log", ylabel="fraction lost in 10 ms")
@@ -2089,7 +2215,11 @@ def starts_figure(optima, transfer, images, sources, name):
         if len(keys) == 1:
             y = s(keys[0])
             ax.plot(x, y, **line)
-            _trend_limits(ax, y)
+            yh = []
+            if xh is not None and keys[0] in high["settings"]:
+                yh = [high["settings"][keys[0]]]
+                ax.plot([xh], yh, **hmark(True))
+            _trend_limits(ax, y + yh)
             _value_labels(ax, x, y, [fmt(v) for v in y])
         else:                     # the two repumpers, each in the color of its tone and with its own marker
             ys = [s(key) for key in keys]
@@ -2111,6 +2241,13 @@ def starts_figure(optima, transfer, images, sources, name):
         ax.set(xlabel="initial temperature (µK)")
     for ax, letter in zip(axs.flat, "abcdefghi"):
         style.panel(ax, letter, y=1.04)
+    if xh is not None:                    # two rows: <n> after 10 ms and stationary, then the transfer and the optimum at high field
+        fig.subplots_adjust(top=0.87)
+        pairs = list(zip(handles, labels))
+        handles, labels = zip(*[pairs[i] for i in (0, 3, 1, 2) if i < len(pairs)]) if len(pairs) == 4 else zip(*pairs)
+        fig.legend(handles, labels, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.0), handlelength=2.6, columnspacing=1.6)
+        save(fig, images, name, sources)
+        return
     if len(labels) > 3:                   # the entries of (b) in the first row, those of (i) in the second, read along the rows
         fig.subplots_adjust(top=0.87)
         blank = (Line2D([], [], lw=0), "")
@@ -2326,8 +2463,10 @@ def table_figures(problem, results, images, spec):
     optima, validations = pages.optima_and_validations(results)
     if "starts" in spec and len(optima) > 1:
         transfer = O.load(results, "transfer.json") if os.path.exists(path("transfer.json")) else None
+        high = O.load(results, "optimum_highfield.json") if os.path.exists(path("optimum_highfield.json")) else None
         starts_figure(optima, transfer, images, [path(O.filename("optimum", st)) for st in optima] +
-                      ([path("transfer.json")] if transfer else []), spec["starts"][1])
+                      ([path("transfer.json")] if transfer else []) + ([path("optimum_highfield.json")] if high else []), spec["starts"][1],
+                      high=high)
     if "start_states" in spec and os.path.exists(path("start_states.json")):
         start_states_figure(O.load(results, "start_states.json"), images, [path("start_states.json")], spec["start_states"][1])
     if "truncation" in spec:
@@ -2362,7 +2501,9 @@ def manifold_figures(problem, results, images, previous=None, scheme=True, table
                    previous=prev, name="fig3_optimum", previous_here=here, fixed_power=held,
                    delta_label="two-photon detuning δ$_{eff}$/2π (kHz)" if "delta_eff_kHz" in opt["settings"] else "two-photon detuning δ/2π (kHz)")
     optima = {s: O.load(results, O.filename("optimum", s)) for s in par.STARTS if os.path.exists(path(O.filename("optimum", s)))}
-    dynamics_figure(optima, images, [path(O.filename("optimum", s)) for s in optima], name="fig4_dynamics")
+    pops = O.load(results, "populations.json") if os.path.exists(path("populations.json")) else None
+    dynamics_figure(optima, images, [path(O.filename("optimum", s)) for s in optima] + ([path("populations.json")] if pops else []),
+                    name="fig4_dynamics", populations=pops)
     from . import spectrum as SP
     s = problem.settings(np.array(opt["refinement"]["x"]))
     second = SP.d1(problem, s, block=1) if len(getattr(problem.model, "coherent", [])) > 1 else None

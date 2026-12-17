@@ -11,6 +11,7 @@
  "fig13_starts": {
   "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
   "../results/optimum_colder.json": "8e142e1c9b53b7c090c57fc08a46bace8620dc3a5f7049f2a5612d4d9684499e",
+  "../results/optimum_highfield.json": "fc377a674aeb27a1a97967035d6f0417db069332d2be62406a4b7c1b810f14c5",
   "../results/optimum_hotter.json": "4b65eb1452514694e00d8580401622a17789cf11feb86a2d0b97dc2d8dcbe873",
   "../results/transfer.json": "18a3d650b9ad51383a00fdf30d245bbf7f3201daca09480ab34015c1f3277a5e"
  },
@@ -29,7 +30,8 @@
  "fig4_dynamics": {
   "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
   "../results/optimum_colder.json": "8e142e1c9b53b7c090c57fc08a46bace8620dc3a5f7049f2a5612d4d9684499e",
-  "../results/optimum_hotter.json": "4b65eb1452514694e00d8580401622a17789cf11feb86a2d0b97dc2d8dcbe873"
+  "../results/optimum_hotter.json": "4b65eb1452514694e00d8580401622a17789cf11feb86a2d0b97dc2d8dcbe873",
+  "../results/populations.json": "63accc730c905a452ea48d58d4b5577c4aa99393eee19dbd39407c76be288861"
  },
  "fig5_fano": {
   "../results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1"

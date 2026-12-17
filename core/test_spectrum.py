@@ -33,4 +33,15 @@ report("each path alone, without decay, has an exact dark state", max(alone) < 1
 both, same = profile(-1).cancellation()["depth"], profile(+1).cancellation()["depth"]
 report("two paths with ratios of opposite sign leave no dark state, of the same sign they do", both > 1e3 * max(alone) and same < 1e-9,
        "2|A|/S0 = %.1e with opposite and %.1e with equal ratios" % (both, same))
+# the lowest rate against a fine scan: S <= 2|A|, so it lies at or below the value at the minimum of |A|, and with two paths A has a real part
+# there, so that the two minima part
+g = profile(-1, decay=2 * np.pi * 1e-3)
+low, can = g.lowest(), g.cancellation()
+fine = np.linspace(-g.sideband, g.sideband, 200001)
+S = g.spectrum(fine) / g.S0
+at_can = g.spectrum([can["nu_kHz"] * 2 * np.pi * 1e-3])[0] / g.S0
+report("the lowest rate is that of a fine scan, and lies at or below the rate and 2|A|/S0 at the minimum of |A|",
+       abs(low["S"] - S.min()) <= 1e-9 * S.max() and low["S"] <= at_can * (1 + 1e-9) and low["S"] <= can["depth"] * (1 + 1e-9),
+       "S/S0 = %.3e at %+.2f kHz, against %.3e (scan), %.3e and 2|A|/S0 = %.3e at the minimum of |A|, %+.2f kHz"
+       % (low["S"], low["nu_kHz"], S.min(), at_can, can["depth"], can["nu_kHz"]))
 finish()

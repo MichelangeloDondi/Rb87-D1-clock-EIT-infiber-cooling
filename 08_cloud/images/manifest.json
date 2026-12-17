@@ -21,7 +21,8 @@
   "../results/previous.json": "c9b3dc7c2d97f960e973ef2bf63027ac83291bccad14bb0e9e430a9d4126a010"
  },
  "fig4_dynamics": {
-  "../results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9"
+  "../results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9",
+  "../results/populations.json": "6e2ebfb4e8f37016efd6039b762f6fc8170e08ef9ff864bfaf446e3aa1884554"
  },
  "fig5_fano": {
   "../results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9"

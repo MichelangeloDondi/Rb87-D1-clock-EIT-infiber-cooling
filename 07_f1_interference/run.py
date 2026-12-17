@@ -26,6 +26,8 @@
                                                             couplings of the tones to the other ground hyperfine level
     python run.py fixed_power   results/fixed_power.json    <n> against the effective two-photon detuning with the powers of the four
                                                             tones held
+    python run.py populations   results/populations.json    the populations of the ground sublevels against time to 1 s and stationary,
+                                                            at the default optimum
     python run.py               all of them, in the order that produced the stored results
 
 The model is that of chapter 6 with the excited sublevels |1',0> and |1',+1> added to the two coherent blocks (core.d1.CLOCK_F1_BLOCK and
@@ -150,9 +152,10 @@ STAGES["refine"] = lambda st: MF.run_refine_field(PROBLEM, RESULTS)
 STAGES["highcurves"] = lambda st: MF.run_highfield_curves(PROBLEM, RESULTS)
 STAGES["far"] = lambda st: MF.run_far(PROBLEM, RESULTS)
 STAGES["fixed_power"] = lambda st: run_fixed_power()
-ONCE = {"far", "refine", "highcurves", "start_states", "tolerance", "sweep", "restart", "continue", "highfield", "map", "transfer", "previous", "field", "fixed", "sidebands", "fixed_power"}
+STAGES["populations"] = lambda st: MF.run_populations(PROBLEM, RESULTS)
+ONCE = {"populations", "far", "refine", "highcurves", "start_states", "tolerance", "sweep", "restart", "continue", "highfield", "map", "transfer", "previous", "field", "fixed", "sidebands", "fixed_power"}
 ORDER = ["optimum:default", "resume:default", "optimum:colder", "optimum:hotter", "resume", "map", "validation", "transfer", "previous",
-         "restart", "highfield", "continue", "field", "fixed", "sidebands", "start_states", "tolerance", "sweep", "refine", "highcurves", "far", "fixed_power"]
+         "restart", "highfield", "continue", "field", "fixed", "sidebands", "start_states", "tolerance", "sweep", "refine", "highcurves", "far", "fixed_power", "populations"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

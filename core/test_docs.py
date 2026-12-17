@@ -26,6 +26,17 @@ pages = [os.path.join(ROOT, f) for f in TRACKED + UNTRACKED if f.endswith(".md")
 report("git lists the pages, README.md and docs/THERMOMETRY.md among them (%d pages)" % len(pages),
        {"README.md", "docs/THERMOMETRY.md"} <= set(TRACKED))
 
+HELD = re.compile(r"<!--v:(\w+)-->\s*\?\s*<!--/v-->")                     # a generated value held as "?" until its result exists
+held = []
+for page in pages:
+    with open(page, encoding="utf-8") as f:
+        keys = HELD.findall(f.read())
+    if keys:
+        held.append("%s: %s" % (os.path.relpath(page, ROOT), ", ".join(keys)))
+report("the placeholder finder catches a value held as a question mark and passes a number",
+       bool(HELD.search("are <!--v:x-->?<!--/v--> percent")) and not HELD.search("are <!--v:x-->17<!--/v--> percent? Yes"))
+report("no page shows a generated value held as a question mark", not held, "; ".join(held))
+
 
 REFUSED = ("operatorname", "DeclareMathOperator", "newcommand", "renewcommand", "def", "href", "url", "class", "cssId", "style", "unicode",
            "require", "bbox", "html", "mathchoice", "label", "ref", "eqref")
