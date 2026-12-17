@@ -10,6 +10,9 @@ part is written as the page details/X.md of its topic (PAGES), and core.pages.fo
 appendix and the validation beside it. The tables and the numbers quoted on the pages are rewritten by core/pages.py from page_content(),
 which checks.py compares with the pages."""
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads, so that a redraw is byte-identical
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 import matplotlib.ticker

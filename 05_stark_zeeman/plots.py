@@ -15,6 +15,9 @@ numerical routes. The tables that stay hold numbers that no figure gives: the tw
 parameters, the optimum and the parts of the light shift of the lattice.
 """
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads, so that a redraw is byte-identical
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

@@ -478,7 +478,7 @@ def sync_all(directory, content):
         sync(os.path.join(directory, name), blocks, values)
     from . import figures
     root = os.path.dirname(os.path.abspath(directory))
-    for page, (blocks, values) in root_content(root).items():        # the README and the pages of docs/ that it links to
+    for page, (blocks, values) in root_content(root).items():        # the README, START_HERE.md and the pages of docs/ that it links to
         sync(os.path.join(root, page), blocks, values)
     sync(os.path.join(root, "DESIGN.md"), *design_content(root))
     if os.path.exists(os.path.join(root, INDEX)):          # the index of the repository, after the pages it lists
@@ -627,6 +627,10 @@ PARTS = (
       ("Comparison with free space and with other fiber experiments", "comparisons"))),
 )
 PLANNED_DIR = "planned"       # the page of each planned chapter: what it asks and how it will answer, before its computations
+# the base of each planned part, in the list of planned/README.md
+PLANNED_BASES = {"Part IV": "each from chapter 10, the reference design",
+                 "Part V": "the initial temperature and then one change of the apparatus each, against a stated base in Part IV",
+                 "Part VI": "each optimized with its own settings, from Part IV"}
 
 
 def done_chapters():
@@ -645,6 +649,20 @@ def planned_pages():
                 number += 1
                 out.append((number, entry[0], "%s/%02d_%s.md" % (PLANNED_DIR, number, entry[1])))
     return out
+
+
+def planned_index():
+    """the list of planned/README.md: each planned part of PARTS with its base (PLANNED_BASES) and its chapters, numbered and linked as on
+    the README, so that the two lists cannot differ"""
+    planned = {title: (number, path) for number, title, path in planned_pages()}
+    out = []
+    for title, _, chapters in PARTS:
+        if not all(isinstance(c, tuple) for c in chapters):
+            continue
+        base = PLANNED_BASES.get(title.split(". ", 1)[0])
+        out += ["**%s**%s" % (title, " (%s)" % base if base else ""), "", "| Chapter |", "| --- |"]
+        out += ["| [%d. %s](%s) |" % (planned[t][0], t, os.path.basename(planned[t][1])) for t, _ in chapters] + [""]
+    return "\n".join(out[:-1])
 
 
 def excited(P0):
@@ -714,7 +732,7 @@ def chapters_block(root, planned_parts=False):
 MODE_PHOTO, MODE_PHOTO_10W = "6.5W__20", "10W__3"
 
 # the pages of the repository that hold the generated parts of the README content (headline_content), each holding those it marks
-ROOT_PAGES = ("README.md", "docs/CHAPTERS.md", "docs/APPARATUS.md", "docs/APPROXIMATIONS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md",
+ROOT_PAGES = ("README.md", "START_HERE.md", "planned/README.md", "docs/CHAPTERS.md", "docs/APPARATUS.md", "docs/APPROXIMATIONS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md",
               "docs/THERMOMETRY.md", "docs/APPLICATIONS.md")
 
 
@@ -881,8 +899,18 @@ def headline_content(root):
         P0 = o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0]
         rows.append("| [%s. %s](../%s/README.md) | %s | %s | %s | %.1f | %s |" % (number, title, chapter, before, n10, excited(P0),
                                                                           o["settings"]["Delta_MHz"], ratio3(o["settings"]["ratio"])))
-    blocks = {"headline": "\n".join(rows), "chapters": chapters_block(root), "roadmap": chapters_block(root, planned_parts=True)}
-    values = {"done_count": number_word(len(done_chapters())).capitalize(), "planned_count": number_word(len(planned_pages()))}
+    blocks = {"headline": "\n".join(rows), "chapters": chapters_block(root), "roadmap": chapters_block(root, planned_parts=True),
+              "planned_index": planned_index()}
+    # the range of the chapters done and the first planned part, from PARTS, so that a promoted chapter moves both with the count
+    first_planned = next(title for title, _, chapters in PARTS if all(isinstance(c, tuple) for c in chapters))
+    values = {"done_count": number_word(len(done_chapters())).capitalize(), "planned_count": number_word(len(planned_pages())),
+              "done_range": "%d to %d" % (int(done_chapters()[0][:2]), int(done_chapters()[-1][:2])),
+              "next_part": first_planned.split(". ", 1)[0]}
+    # the model values that START_HERE.md and the pages quote in their text: the axial trap frequency of config.py, the clock field at the
+    # depth of the lattice and the natural linewidth of 5P1/2, so that a change of config.py fails their check (START_HERE.md, Try one change)
+    from . import trap as trap_mod, parameters as par_mod, constants as const_mod
+    values.update(start_wz="%.0f" % trap_mod.axial_frequency_kHz(), clock_field2="%.2f" % par_mod.CLOCK_FIELD_G,
+                  clock_field3="%.3f" % par_mod.CLOCK_FIELD_G, gamma_d1="%.2f" % const_mod.D1["gamma_MHz"])
     from . import figures
     latest = figures.latest_chapter(root, on_axis=True)
     setup, blocks["approximations"] = _setup_content(root)

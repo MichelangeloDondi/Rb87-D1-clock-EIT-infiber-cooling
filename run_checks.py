@@ -4,8 +4,8 @@
     python run_checks.py core     the tests of the shared code in core/ and the self-tests of the tools in tools/
     python run_checks.py 01       the checks of the chapters whose folder starts with 01
 
-Each test prints one line PASS or FAIL per check, with its numbers. The command ends with the number of failures and exits with 1 if there
-is any.
+Each test prints one line PASS or FAIL per check, with its numbers. A file that stops on an error prints the last lines of its traceback.
+The command ends with the number of files (test files and chapters) that failed, and exits with 1 if there is any.
 """
 import os
 import subprocess
@@ -15,22 +15,26 @@ import time
 ROOT = os.path.dirname(os.path.abspath(__file__))
 # one thread of linear algebra per process, as in run.py, so that a check never competes with a computation for every core
 ENV = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1")
+TRACEBACK = 20          # the lines of stderr printed for a file that stops on an error
 only = sys.argv[1:]
 failed = 0
+ran = 0
 
 
 def run(label, path, cwd, *args):
-    global failed
+    global failed, ran
     t = time.time()
     r = subprocess.run([sys.executable, path, *args], cwd=cwd, capture_output=True, text=True, env=ENV)
     lines = [l for l in r.stdout.splitlines() if l.startswith(("PASS", "FAIL"))]
     bad = r.returncode != 0 or not lines or any(l.startswith("FAIL") for l in lines)
     failed += bad
+    ran += 1
     print("%s %s (%.0f s)" % ("FAIL" if bad else "PASS", label, time.time() - t))
     for l in lines:
         print("    " + l)
     if r.returncode != 0 and not any(l.startswith("FAIL") for l in lines):
-        print("    " + (r.stderr.strip().splitlines() or ["no output"])[-1])
+        for l in (r.stderr.strip().splitlines() or ["no output"])[-TRACEBACK:]:      # the end of the traceback of a file that stopped
+            print("    " + l)
 
 
 core = os.path.join(ROOT, "core")
@@ -45,5 +49,5 @@ for chapter in sorted(d for d in os.listdir(ROOT) if d[:2].isdigit() and os.path
         continue
     if os.path.exists(os.path.join(ROOT, chapter, "checks.py")):
         run("chapter " + chapter, "checks.py", os.path.join(ROOT, chapter))
-print("all checks passed" if not failed else "%d failed" % failed)
+print("all checks passed" if not failed else "%d of %d files failed" % (failed, ran))
 sys.exit(1 if failed else 0)

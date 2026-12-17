@@ -6,6 +6,7 @@
 
 Each proposal specifies a calculation, its numerical checks and the measurement it would inform. Numerical values from completed chapters serve as reference conditions.
 
+<!-- begin planned_index -->
 **Part IV. Two-tone modulation and additional coupling mechanisms** (each from chapter 10, the reference design)
 
 | Chapter |
@@ -43,3 +44,4 @@ Each proposal specifies a calculation, its numerical checks and the measurement 
 | [31. The D2 line, ⁸⁵Rb and Cs](31_d2_rb85_cs.md) |
 | [32. Delta-kick cooling](32_delta_kick.md) |
 | [33. Comparison with free space and with other fiber experiments](33_comparisons.md) |
+<!-- end planned_index -->

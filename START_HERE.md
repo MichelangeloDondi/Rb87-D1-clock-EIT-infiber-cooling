@@ -109,6 +109,8 @@ A few settings of the model are outside `config.py`.
 | the stage `evaluate` of chapter 10 | the optimum of chapter 8 | `CHAPTER8` in [`10_trajectories/run.py`](10_trajectories/run.py) |
 | the README, `DESIGN.md` and the pages in `docs/` | the results of chapters 7 to 10 in their text, and the optimum of every chapter in the README's table and figures | [`core/pages.py`](core/pages.py) |
 
+The stage `evaluate` of chapters 9 and 10 writes `results/evaluation.json`. The repository does not store this file, so the stage runs before its result can be read.
+
 A change to one of chapters 1 to 9 therefore leaves every later chapter out of date. The figure checks of the next chapter fail, because its figures record the optimum they were drawn from. Redrawing them clears this failure. The results of that chapter still belong to the old optimum. Only chapter 10 compares its stored results with the current optimum of the chapter before ([`core/chapter.py`](core/chapter.py)). After a change to chapter k, recompute chapters k to 10 in order. Redraw chapter 0 with its `plots.py` when chapter 6 or 7 has changed.
 
 **Try one change.** Set `TRAP_POWER_W` in `config.py` to 0.6 W instead of 0.5 W. Then run the checks of chapter 1, which take about 10 s:
@@ -123,6 +125,8 @@ Two checks of the chapter fail, those of the generated numbers of its pages and 
 FAIL the optimum recomputes to the stored values: 1.121149e-04 and 9.931220e-05 against 1.042975e-04 and 8.416679e-05
 ```
 
+The command ends with `1 of 1 files failed`, since it counts the files that failed and not the checks. A file that stops on an error prints the end of its traceback.
+
 The stored optimum was computed in a lattice of 0.5 W per beam, so every chapter would have to be recomputed in order. Restore the setting:
 
 ```bash
@@ -133,8 +137,8 @@ git checkout -- config.py
 
 | topic | in this study |
 |:--|:--|
-| the atom | ⁸⁷Rb on the D1 line, cooled on the Λ system \|1,−1⟩–\|2′,0⟩–\|2,+1⟩ of the clock pair used in trapped-atom clocks. The two-photon resonance of this pair is insensitive to the magnetic field to first order at 3.23 G |
-| the trap | one site of a 1064 nm lattice inside a hollow-core fiber, ω_z/2π ≈ 301 kHz along the axis |
+| the atom | ⁸⁷Rb on the D1 line, cooled on the Λ system \|1,−1⟩–\|2′,0⟩–\|2,+1⟩ of the clock pair used in trapped-atom clocks. The two-photon resonance of this pair is insensitive to the magnetic field to first order at <!--v:clock_field2-->3.23<!--/v--> G |
+| the trap | one site of a 1064 nm lattice inside a hollow-core fiber, ω_z/2π ≈ <!--v:start_wz-->301<!--/v--> kHz along the axis |
 | the figure of merit | the mean axial occupation ⟨n⟩ after 10 ms from the default initial temperature, and up to chapter 7 also from a colder and a hotter one |
 | the method | each chapter adds one piece of physics, re-optimizes the settings, and reports how much the result moved |
 
@@ -177,7 +181,7 @@ Each symbol keeps one meaning in every chapter. The table lists the symbols that
 | symbol | meaning |
 |---|---|
 | \|g₁⟩, \|g₂⟩, \|e⟩ | the clock states \|F = 1, m_F = −1⟩ and \|F = 2, m_F = +1⟩, and the excited state \|F′ = 2, m_F′ = 0⟩ |
-| Γ | natural linewidth of 5P₁/₂, Γ/2π = 5.75 MHz |
+| Γ | natural linewidth of 5P₁/₂, Γ/2π = <!--v:gamma_d1-->5.75<!--/v--> MHz |
 | Ω_c, Ω_p, Ω | Rabi frequencies of the control (on \|g₂⟩ → \|e⟩) and of the probe (on \|g₁⟩ → \|e⟩), and Ω² = Ω_c² + Ω_p² |
 | Ω_p/Ω_c | probe ratio |
 | Δ | detuning of the control from \|g₂⟩ → \|e⟩, positive above resonance |
@@ -284,7 +288,7 @@ The slow test of the radial force runs with:
 A new chapter reuses the shared code. Its numbers, figures and pages then cannot drift from those of the other chapters. The quickest start is a copy of the closest existing chapter. For one atom on the axis it is one of chapters 2 to 7, and for a cloud in the core it is chapter 10.
 
 1. **Physics in `core/`, never in the chapter folder.** A chapter's model is a *problem* class. It maps the search coordinates to settings, and the settings to the tones the atom sees. A new apparatus value goes into `config.py`, and its entry into `core/parameters.py` with the chapter in which it first enters.
-2. **`run.py`** is a list of stages, plus any stage specific to the chapter. Time one evaluation and measure its memory before starting a long run.
+2. **`run.py`** is a list of stages, plus any stage specific to the chapter. Time one evaluation and measure its memory before starting a long run ([the command](docs/REPRODUCTION.md#recomputing-a-chapter)).
 3. **`plots.py`** draws the standard figures and builds the page content. On a page, each generated table and each generated number is enclosed in a pair of HTML comments that carry its name (see the source of any chapter page). Neither is edited by hand.
 4. **`checks.py`** calls the checks of [`core/chapter.py`](core/chapter.py) and adds the checks specific to the chapter.
 
@@ -297,6 +301,8 @@ The two templates call these functions of the shared code.
 | `plots.py` | `core.figures.manifold_figures` and `core.pages.manifold_content` | `core.figures.trajectory_figures` and `core.pages.trajectories_content` |
 | `checks.py` | `core.chapter.manifold` | `core.chapter.trajectories` |
 
+**The parts of a page.** `PAGES` in each `plots.py` names the parts of its content as the pages `details/X.md` of a split layout. No folder `details/` exists. [`core.pages.fold`](core/pages.py) places every part in `README.md`, `APPENDIX.md` or `VALIDATION.md` and rewrites its links.
+
 **Tests and checks.** Every test and check prints one line per check that starts with PASS or FAIL, through `report` and `finish` of [`core/checks.py`](core/checks.py). It exits with 1 if any check failed. `run_checks.py` runs every `core/test_*.py`, the self-tests of `tools/` and the `checks.py` of every chapter folder. It counts as failed a file that prints no such line. It refuses a chapter if a page or a figure no longer matches its results, or if the folder bypasses the shared code. [`core/test_chapters.py`](core/test_chapters.py) checks the structure of every chapter folder.
 
 | part | rule |
@@ -305,11 +311,12 @@ The two templates call these functions of the shared code.
 | figures | saved through `core/figures.py`, which also draws the level scheme, under the rules of [`core/style.py`](core/style.py) and [`core/level_scheme.py`](core/level_scheme.py) |
 | pages | synchronized through `core/pages.py`, with the generated parameter and optimum tables. `README.md` shows every figure of `images/` in the order of their numbers, and `VALIDATION.md` the figures of the validation. Every relative link of the pages leads to a file |
 | checks | `checks.py` calls `core/chapter.py` |
+| number | the number of the folder `NN_name` on the first line of its three pages and in `CHAPTER` of its `plots.py` |
 
 **Registering the chapter.** The `PARTS` list of [`core/pages.py`](core/pages.py) orders the chapters on the README. A done chapter is listed by its folder name, and a planned one by its title and the name of its page without number or extension, such as `two_aom_tones`. A part lists either folders only or planned chapters only, and `core/pages.py` refuses a part that mixes them. The planned chapters are numbered after the last folder that `PARTS` lists. A planned chapter is promoted in five steps.
 
 1. List its folder in a part of its own just before its planned part, with the same title. Remove its entry from the planned part.
-2. Delete its page in `planned/` and its row in `planned/README.md`. Point every link to that page at the new folder. `grep -rn NN_name.md` finds them.
+2. Delete its page in `planned/`. The list of `planned/README.md` follows `PARTS`. Point every link to that page at the new folder. `grep -rn NN_name.md` finds them.
 3. Set the chapter number in the first line of its three pages and in `CHAPTER` of its `plots.py`. `PREVIOUS` in its `run.py` names the chapter it starts from.
 4. Stage the folder with `git add`, since the page checks list the pages through `git ls-files`.
-5. Run its `plots.py` and the `plots.py` of the chapter before, whose navigation gains a link to it. The `plots.py` of any chapter rewrites the generated parts of the README and of `DESIGN.md`. It also rewrites `INDEX.md` and the pages of `docs/`.
+5. Run its `plots.py` and the `plots.py` of the chapter before, whose navigation gains a link to it. The `plots.py` of any chapter rewrites the generated parts of the README and of `DESIGN.md`. It also rewrites `INDEX.md`, this page and the pages of `docs/` and redraws the figures of `images/`. A run takes under a minute.

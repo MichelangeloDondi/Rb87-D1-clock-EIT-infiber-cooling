@@ -54,3 +54,5 @@ python run.py      # results/*.json for the initial temperature of 200/30 µK, a
 python plots.py    # images/ and the generated tables and numbers of README.md, APPENDIX.md and VALIDATION.md
 python checks.py   # one line PASS or FAIL per check
 ```
+
+The convergence of the radial force in its numerical parameters takes several minutes, so `run_checks.py` skips it. It runs from the root of the repository with `python core/slow_test_force.py`.

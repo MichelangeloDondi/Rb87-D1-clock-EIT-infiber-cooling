@@ -15,6 +15,9 @@ convergence in the axial levels and the independent numerical routes. The tables
 optima, the optimum and the parameters.
 """
 import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads, so that a redraw is byte-identical
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
 import numpy as np
 from matplotlib.lines import Line2D

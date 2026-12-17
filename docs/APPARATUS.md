@@ -124,7 +124,7 @@ The beam of the 1064 nm fiber laser (IPG Photonics) changes its waist and diverg
 
 The corners have the same radius as at 6.5 W within the uncertainty. This photograph has a coarser scale than that at 6.5 W, so part of the softer edge may come from the imaging. The scales of both are 2.4 to 2.5 percent uncertain. They come from the fiber itself. The reference is either the circle inscribed in the core (49 µm across) or the period of the kagome lattice.
 
-[`tools/fiber_figures.py`](../tools/fiber_figures.py) prepares the data of a photograph, fits it and draws its figures. Its widths files hold every fitted parameter with its uncertainty and the correlations of the hexagonal fit. Its self-test checks the fits on synthetic images.
+[`tools/fiber_figures.py`](../tools/fiber_figures.py) prepares the data of a photograph, fits it and draws its figures. Its widths files hold every fitted parameter with its uncertainty and the correlations of the hexagonal fit. Its self-test checks the fits on synthetic images. The repository stores the prepared crops in [`images/apparatus/profiles/data/`](../images/apparatus/profiles/data), from which `profile` repeats every fit and figure. The step `prepare` cuts these crops from the full photographs and the analysis of their fringes. It needs files that the repository does not store.
 
 ## Independent imaging of the test fiber
 

@@ -74,7 +74,7 @@ The table lists each experimental step, where it stands and the measurement that
 | **Axial ground state** | Predicted, ⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> after 10 ms ([chapter 10](../10_trajectories/README.md)) | Raman sideband spectroscopy inside the fiber ([sideband thermometry](THERMOMETRY.md), [measurements](MEASUREMENT.md)) |
 | **The same cooling across the core** | The cloud ends <!--v:cloud_factor-->3.4<!--/v--> times above one atom on the axis | Two tones on the AOM (Part IV) and flat profiles of the light and the lattice (Part V) of the [planned chapters](../planned/README.md) |
 | **Radial motion** | Left at its initial temperature by this design | Radial cooling with the LP11 and LP21 modes, studied in our group |
-| **A long-lived qubit** | 85 percent of the trapped atoms in \|1,−1⟩ after the cooling at +55 mG | A ramp of the field to 3.23 G, where the clock pair is insensitive to the field to first order [12] |
+| **A long-lived qubit** | 85 percent of the trapped atoms in \|1,−1⟩ after the cooling at +55 mG | A ramp of the field to <!--v:clock_field2-->3.23<!--/v--> G, where the clock pair is insensitive to the field to first order [12] |
 | **Storage and retrieval of a photon** | Shown in a fiber with an efficiency of a few percent [5] | The radial profiles, which the two steps above address |
 
 ## Transfer to other trapping geometries
@@ -87,7 +87,7 @@ This work is part of the EU project CRYST³ [13], which aims at cold atoms herme
 
 | Choice | What it gives |
 |---|---|
-| **The clock pair** | The Λ system uses \|F = 1, m_F = −1⟩ and \|F = 2, m_F = +1⟩. At 3.23 G their splitting is insensitive to the field to first order, and their coherence has lasted more than a second on an atom chip [12]. The cooling at +55 mG leaves 86 percent of the trapped atoms in this pair |
+| **The clock pair** | The Λ system uses \|F = 1, m_F = −1⟩ and \|F = 2, m_F = +1⟩. At <!--v:clock_field2-->3.23<!--/v--> G their splitting is insensitive to the field to first order, and their coherence has lasted more than a second on an atom chip [12]. The cooling at +55 mG leaves 86 percent of the trapped atoms in this pair |
 | **Continuous cooling** | All the cooling tones stay on throughout the cooling, with no pulse sequence adapted to the cloud ([cooling scheme](../DESIGN.md#cooling-scheme)). The same atoms can be cooled again between measurements |
 | **One laser** | One laser and two modulators give all four tones, phase coherent by construction ([frequency generation](../DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift)). Such light suits a sealed and compact device |
 | **The radial profile as the main cost** | In chapter 10 the cloud ends <!--v:cloud_factor-->3.4<!--/v--> times above one atom on the axis, from a higher initial temperature. Light and a lattice that vary across the core are expected to cause most of this ([chapter 8](../08_cloud/README.md#cooling-across-the-core)). Similar profiles reduced the efficiency of the memory of [5] by more than a factor of two. Parts IV and V of the [planned chapters](../planned/README.md) address them |
