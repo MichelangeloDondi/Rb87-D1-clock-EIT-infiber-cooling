@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.4
+
+No result changes. The first lines of the README state what the sideband ratio reads and what the count of the atoms adds. Several statements now agree with the pages and the figures they cite.
+
+| Change | Where |
+|---|---|
+| The first lines of the README give the occupation that the ratio of the sideband areas reads, below the mean since the areas favor the colder atoms near the axis. The atoms per point are stated for an ideal count, with the factor that a count noise of one atom per shot adds. A sentence points to the noise and the heating that would raise ⟨n⟩ | [README](README.md), [Sideband thermometry](docs/THERMOMETRY.md) |
+| The standard error of the prediction is named as that of ⟨n⟩ | [README](README.md#predicted-axial-occupation-and-survival) |
+| The sideband that the EOM adds above the control is named as the F = 1 repumper, which repumps nothing at the optimum | [README](README.md#residual-heating), [Design choices](DESIGN.md#sign-of-the-acousto-optic-frequency-shift) |
+| The comparison of chapter 1 with the closed forms is stated at a tenth of the real Lamb–Dicke parameter, as on its validation page | [README](README.md#reproduction-and-tests), [Validation of chapter 1](01_three_level/VALIDATION.md#closed-forms-versus-master-equation) |
+| The times of the checks on the continuous integration are those of the current runs: from 1 s to about 18 min for a chapter, and about 20 to 40 min for the whole suite | [Start here](START_HERE.md), [Reproduction](docs/REPRODUCTION.md) |
+| The apparatus page states that the zoom of Fig. 2b stretches the heights 4 times, as the figure does | [Apparatus](docs/APPARATUS.md#optical-lattice-and-atom-loading) |
+
 ## 0.5.3
 
 No result changes. A student's start is checked at more points, on Windows too. The far couplings and the sideband ratio are stated exactly, and two planned chapters map the cooling against the back-reflection and the lattice power.
