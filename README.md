@@ -224,8 +224,8 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Related work
 
-- [Rubidium 5S → 6S two-photon spectroscopy](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis): I proposed, built and ran this experiment during a six-month visit to the unit of Prof. Síle Nic Chormaic at OIST in 2025. Its analysis fits all the spectra jointly and plans the next measurement with a digital twin of the setup.
-- [Twinfit](https://github.com/MichelangeloDondi/twinfit): a Python package that tests a physical model against measurements. It fits all the records of a design jointly, checks by simulation that the fit returns what was put in and ranks the terms that the model may lack. I wrote it for the 5S → 6S spectra.
+- [Rubidium 5S → 6S two-photon spectroscopy](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis): I designed, built and ran this experiment during a six-month visit to the unit of Professor Síle Nic Chormaic at OIST in 2025. Its analysis fits all the spectra jointly and plans with simulations how new measurements can improve and extend the results.
+- [Twinfit](https://github.com/MichelangeloDondi/twinfit): a Python package that tests a physical model against measurements. It fits all the records of a design jointly and ranks the terms that the model may lack. I wrote it for the analysis of the 5S → 6S spectra of Rb.
 
 ## Citation
 
