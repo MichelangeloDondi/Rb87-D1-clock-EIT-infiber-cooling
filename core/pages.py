@@ -908,6 +908,7 @@ def headline_content(root):
                       c10_clock="%.0f" % (100 * clock_pair(q)), c10_trapped="%.1f" % (100 * (1 - q["lost_10ms"])),
                       c10_lost="%.1f" % (100 * q["lost_10ms"]),
                       c10_wall="%.2f" % (100 * q["lost_by_10ms"]["wall"]),
+                      c10_wall_with="%.2f" % (100 * O.load(r, "previous.json")["with_recoil"]["lost_by_10ms"]["wall"]),
                       c10_wall_free="%.3f" % (100 * O.load(r, "previous.json")["without_recoil"]["lost_by_10ms"]["wall"]),
                       **numerical_errors(O.load(r, "validation.json"), "c10_"))
         # the quasi-static description of chapter 9 at its optimum, against the trajectories at the same settings: the value beside it when
@@ -2499,7 +2500,8 @@ def trajectories_content(problem, results, previous, chapter, split=False):
         P0=ground(o["P0_10ms"]), lost=_fraction(o["lost_10ms"]), lost_wall=_fraction(lost["wall"]), lost_spill=_fraction(lost["spill"]),
         lost_recoil=_fraction(lost["recoil"]), n20=pm(o["n_20ms"], o["sem_20ms"]), n_late=pm(o["n_late"], o["sem_late"]),
         late_change=pm(100 * late_common(o)[0] / o["n_10ms"], 100 * late_common(o)[1] / o["n_10ms"], True),
-        late_means=signed_percent(late_means(o) / o["n_10ms"]),
+        late_means=(pm(100 * late_means(o)[0] / o["n_10ms"], 100 * late_means(o)[1] / o["n_10ms"], True) + " percent"
+                    if late_means(o)[1] is not None else signed_percent(late_means(o)[0] / o["n_10ms"])),
         lost_20ms=_fraction(o["lost_20ms"]), wall_20ms=_fraction(o["lost_by_20ms"]["wall"]),
         late_from="%g" % (1e-3 * o["late_us"][0]), late_to="%g" % (1e-3 * o["late_us"][1]),
         map_points="%d" % len(ratios), map_low="%.2f" % ratios.min(), map_high="%.2f" % ratios.max(),
@@ -2724,8 +2726,11 @@ def late_common(o):
 
 
 def late_means(o):
-    """the mean over LATE_US less <n> after 10 ms, each a mean over the atoms still trapped at its own time"""
-    return o["late_minus_10ms"] if "late_minus_10ms_common" in o else o["n_late"] - o["n_10ms"]
+    """the mean over LATE_US less <n> after 10 ms, each a mean over the atoms still trapped at its own time, with its standard error, or None
+    for the format that stores only the difference over the trajectories trapped to the end of the window (late_common)"""
+    if "late_minus_10ms_common" in o:
+        return o["late_minus_10ms"], o["late_minus_10ms_sem"]
+    return o["n_late"] - o["n_10ms"], None
 
 
 def recoil_contrasts(prev, late=False):

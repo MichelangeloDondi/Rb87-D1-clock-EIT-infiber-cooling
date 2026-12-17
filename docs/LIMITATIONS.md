@@ -36,7 +36,7 @@ At the optimum of chapter 8 the change is <!--v:start_cloud-->−1<!--/v--> perc
 With the cut at the wall ⟨n⟩ after 10 ms of chapter 9 <!--v:c9_cut_effect-->rises by 10 percent<!--/v--> ([Validation of chapter 9](../09_radial_motion/VALIDATION.md#the-model)).
 
 * **The wall and the losses.** Chapter 10 follows each of these atoms wherever its orbit goes. It counts an atom as lost in three ways.
-  1. On the wall of the core. After 10 ms <!--v:c10_wall-->0.66<!--/v--> percent of the atoms have reached it, mostly after the transverse recoil of their photons has raised their radial energy. Without this recoil <!--v:c10_wall_free-->0.010<!--/v--> percent still reach it. None do without this recoil and with the force of chapter 9, which holds the axial populations of the start.
+  1. On the wall of the core. After 10 ms <!--v:c10_wall-->0.66<!--/v--> percent of the atoms have reached it, mostly after the transverse recoil of their photons has raised their radial energy. In a paired run <!--v:c10_wall_with-->0.61<!--/v--> percent reach it with this recoil and <!--v:c10_wall_free-->0.010<!--/v--> percent without it. None do without this recoil and with the force of chapter 9, which holds the axial populations of the start.
   2. By a recoil above the bound axial levels of its site.
   3. On entering a site that binds fewer axial levels than the atom occupies. The population of the levels no longer bound is the probability of the loss.
 

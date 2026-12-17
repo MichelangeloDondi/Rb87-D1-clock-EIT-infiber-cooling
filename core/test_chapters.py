@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ("README.md", "APPENDIX.md", "VALIDATION.md", "run.py", "plots.py", "checks.py")
 MOVED = ("APPENDIX.md", "VALIDATION.md")       # the pages that a split chapter keeps in details/
 DETAILS = "details"
-THEORY = "00_theory"            # the theory chapter: no appendix, no optimum, and its checks call pages_and_figures; the others call
+THEORY = "00_theory"            # the theory chapter: its appendix optional, no optimum, and its checks call pages_and_figures; the others call
                                 # standard (chapter 1) or manifold (the chapters on the D1 manifold)
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 README_WORDS = 700              # the length of the README.md of a split page, captions and tables included
