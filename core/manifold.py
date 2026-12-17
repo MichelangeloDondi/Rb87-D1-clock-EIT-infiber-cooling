@@ -109,15 +109,17 @@ def stationary(problem, s, N=N_STATIONARY, start="default"):
     return occupation(L, x), L.loss_rate * 1e6
 
 
-def evolution(problem, s, times_us, start="default", kept=False):
+def evolution(problem, s, times_us, start="default", kept=False, tol=1e-5, pool=None):
     """<n>(t), the axial populations and the internal populations at the given times (t > 0), and with kept the fraction of atoms still
     trapped; for a cloud, the means over the atoms of its sites still trapped, as in after(), the axial populations of each site padded
-    to problem.N levels, so that <n>, the populations and the internal populations describe the same atoms"""
+    to problem.N levels, so that <n>, the populations and the internal populations describe the same atoms. tol is that of the Krylov
+    spaces (core.lindblad evolve_many), and a pool computes the sites of a cloud in parallel"""
     if _moving(problem):
         return problem.evolution(s, times_us, start, kept)
     c = _cloud(problem, start)
     if c is not None:
-        parts = [evolution(site, s, times_us, start, kept=True) for site in c["sites"]]
+        jobs = [(site, s, times_us, start, tol) for site in c["sites"]]
+        parts = pool.map(_site_evolution, jobs, chunksize=1) if pool is not None else [_site_evolution(j) for j in jobs]
         w = c["weights"]
         trapped = np.asarray(w)[:, None] * np.array([p[3] for p in parts])                     # the weight of each site's atoms still trapped
         n_t = list(np.einsum("kt,kt->t", trapped, np.array([p[0] for p in parts])) / trapped.sum(axis=0))
@@ -128,10 +130,15 @@ def evolution(problem, s, times_us, start="default", kept=False):
                     for t in range(len(times_us))]
         return [float(v) for v in n_t], [[float(v) for v in row] for row in pops], internal
     L = problem.build(s, problem.N)
-    states = L.evolve_many(problem.initial(L, start), times_us, per_decade=1, m=40, tol=1e-5)
+    states = L.evolve_many(problem.initial(L, start), times_us, per_decade=1, m=40, tol=tol)
     out = ([occupation(L, x) for x in states], [motional_populations(L, x).tolist() for x in states],
            [[p.tolist() for p in internal_populations(L, x)] for x in states])
     return out + ([float(np.real(L.trace(x))) for x in states],) if kept else out
+
+
+def _site_evolution(args):
+    site, s, times_us, start, tol = args
+    return evolution(site, s, times_us, start, kept=True, tol=tol)
 
 
 def _log_after(args):
@@ -711,6 +718,103 @@ def run_curves(problem, directory, start="default"):
     nss, loss_rate = stationary(problem, s, start=start)
     o.update(n_t=n_t, P0_10ms=o["populations"][-1][0], internal_10ms=internal[-1], n_ss=nss, loss_rate_per_s=loss_rate)
     O.save(directory, name, o)
+
+
+POPULATION_T_MAX_US = 1.0e6       # the populations of the ground sublevels are followed to 1 s, where the atom of every chapter from 3 to 8
+                                  # is in its stationary state: there they equal those of stationary_ground to 1e-4
+POPULATION_PER_DECADE = 24        # times per decade, uniform in log t from 0.1 us. The times of the curve of <n> (8 per decade, and every
+                                  # 0.25 ms from 0.25 to 10 ms) are not uniform on the logarithmic axis of the figure, and the straight
+                                  # segments between them drew kinks into the populations, which change on every scale from 1 us to 1 s
+POPULATION_RING_US = (2.5, 50.0, 0.25)  # and every 0.25 us from 2.5 to 50 us. While the dark state forms, the populations oscillate at the
+                                  # light shift of the bright state, which the optimum of every chapter from 3 to 7 places near the trap
+                                  # frequency: the slowest oscillating modes of the generator without motion lie at 0.295 to 0.305 MHz and
+                                  # decay in 4 to 14 us. At 24 per decade the spacing exceeds a third of their period beyond 10 us, and the
+                                  # curves drew the oscillation as kinks; at 0.25 us a period holds 13 times. At 2.5 us the two spacings meet
+
+
+POPULATION_TOL = 1e-7             # the tolerance of the Krylov spaces of the populations. At 1e-5 they differ by up to 1.4e-5 from the
+                                  # state carried step by step with tol 1e-9 (chapter 6, to 30 us), and at 1e-7 by 1.2e-7. A difference
+                                  # of 1e-5 is a large part of a population of 1e-4 on the logarithmic axis of the figure
+
+
+def population_times(t_max_us=POPULATION_T_MAX_US, per_decade=POPULATION_PER_DECADE, ring_us=POPULATION_RING_US):
+    """the times of run_populations: 10^(k/per_decade) us from 0.1 us to t_max_us, exact at every power of ten, so that 10 ms is one of
+    them, and every ring_us[2] from ring_us[0] to ring_us[1]"""
+    k = np.arange(-per_decade, int(round(per_decade * np.log10(t_max_us))) + 1)
+    first, last, step = ring_us
+    ring = first + step * np.arange(int(round((min(last, t_max_us) - first) / step)) + 1)
+    return np.unique(np.round(np.concatenate([10.0 ** (k / per_decade), ring]), 9))
+
+
+def ring_frequency(times_us, ground_t, ring_us=POPULATION_RING_US):
+    """the frequency in MHz at which the populations oscillate while the dark state forms: the largest peak of the periodogram of their
+    second differences on the uniform times of ring_us, each population relative to its mean there, summed over the sublevels. The second
+    difference removes the slow change of the populations. Raises ValueError when the times do not hold the uniform segment"""
+    first, last, step = ring_us
+    t = np.asarray(times_us, float)
+    u = (t - first) / step
+    k = (t >= first - 1e-9) & (t <= last + 1e-9) & (np.abs(u - np.round(u)) < 1e-6)    # the uniform times, without those per decade
+    if k.sum() != int(round((last - first) / step)) + 1:
+        raise ValueError("the times do not hold every %g us from %g to %g us" % (step, first, last))
+    p = np.asarray(ground_t, float)[k]
+    d2 = np.diff(p, 2, axis=0) / np.maximum(p.mean(axis=0), 1e-300)
+    n = 1 << 14
+    power = (np.abs(np.fft.rfft(d2, n=n, axis=0)) ** 2).sum(axis=1)
+    return float(np.fft.rfftfreq(n, step)[np.argmax(power)])
+
+
+def _stationary_internal(problem, s, N):
+    """<n> and the internal populations (internal_populations) in the (quasi-)stationary state of one atom on the axis or one site"""
+    L = problem.build(s, N)
+    x = L.stationary(problem.initial(L, "default"), SHIFT_US)
+    return occupation(L, x), internal_populations(L, x)
+
+
+def stationary_ground(problem, s, N=N_STATIONARY, start="default", pool=None):
+    """<n> and the populations of the ground sublevels, (F, m) -> population, in the (quasi-)stationary state of stationary(); for a cloud,
+    the means over its sites with their initial weights, its sites having the layout of problem.model as in evolution(), computed in
+    parallel with a pool"""
+    c = _cloud(problem, start)
+    if c is None:
+        n, groups = _stationary_internal(problem, s, N)
+        return n, ground_populations(problem.model, groups)
+    jobs = [(site, s, _local_N(problem, site, N, cap=True)) for site in c["sites"]]
+    parts = pool.map(_site_stationary, jobs, chunksize=1) if pool is not None else [_site_stationary(j) for j in jobs]
+    w = c["weights"]
+    grounds = [ground_populations(problem.model, groups) for _, groups in parts]
+    return (float(sum(wk * n for wk, (n, _) in zip(w, parts))),
+            {k: float(sum(wk * g[k] for wk, g in zip(w, grounds))) for k in structure.STATES})
+
+
+def _site_stationary(args):
+    return _stationary_internal(*args)
+
+
+def run_populations(problem, directory, start="default", t_max_us=POPULATION_T_MAX_US, workers=WORKERS):
+    """the populations of the eight ground sublevels against time at the stored optimum of the start, to t_max_us, and in the stationary
+    state. They show whether the atoms that leave the clock pair come back with a longer cooling or stay outside it. The times are
+    population_times(t_max_us), and the Krylov spaces have the tolerance POPULATION_TOL. The sites of a cloud are computed on up to workers
+    processes. Written to populations.json (populations_<start>.json) with <n>(t) and the stationary <n>, which equal those of the optimum
+    record at 10 ms and in the stationary state"""
+    if _moving(problem):
+        raise ValueError("run_populations treats an atom on the axis or a frozen cloud")
+    o = O.load(directory, O.filename("optimum", start))
+    s = problem.settings(np.array(o["refinement"]["x"]))
+    times = population_times(t_max_us)
+    t0 = time.time()
+    c = _cloud(problem, start)
+    if c is not None and workers > 1:
+        with Pool(min(workers, len(c["sites"]))) as pool:
+            n_ss, ground_ss = stationary_ground(problem, s, start=start, pool=pool)
+            n_t, _, internal = evolution(problem, s, times, start, tol=POPULATION_TOL, pool=pool)
+    else:
+        n_ss, ground_ss = stationary_ground(problem, s, start=start)
+        n_t, _, internal = evolution(problem, s, times, start, tol=POPULATION_TOL)
+    ground_t = [[ground_populations(problem.model, g)[k] for k in structure.STATES] for g in internal]
+    O.save(directory, O.filename("populations", start), dict(
+        start=start, x=list(map(float, o["refinement"]["x"])), states=[list(k) for k in structure.STATES], times_us=times.tolist(),
+        n_t=[float(v) for v in n_t], ground_t=ground_t, n_ss=n_ss, ground_ss=[ground_ss[k] for k in structure.STATES],
+        seconds=time.time() - t0))
 
 
 def run_refresh(problem, directory, start="default", workers=WORKERS):

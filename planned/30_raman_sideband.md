@@ -1,4 +1,4 @@
-# 29. Raman and degenerate Raman sideband cooling
+# 30. Raman and degenerate Raman sideband cooling
 
 [← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

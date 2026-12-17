@@ -1,4 +1,4 @@
-# 24. Lattice of 1 W per beam
+# 25. Lattice of 1 W per beam
 
 [← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

@@ -8,7 +8,9 @@
     python run.py resume        results/optimum*.json       continues a search that ended at its limit of iterations
     python run.py far           results/far.json            <n> at the optimum with the laboratory tones held, with and without the
                                                             couplings of the tones to the other ground hyperfine level
-    python run.py               all five, in this order
+    python run.py populations   results/populations.json    the populations of the ground sublevels against time to 1 s and stationary,
+                                                            at the default optimum
+    python run.py               every stage but far, in the order that produced the stored results
 
 The model is that of chapter 4 at the magnetic field of 3.229 G along the fiber axis, at which the clock frequency in the lattice is
 stationary in the field, and in the 1064 nm lattice: the energies and the dipole matrix elements come from the full diagonalization of the
@@ -47,10 +49,11 @@ STAGES["transfer"] = lambda st: MF.run_transfer(PROBLEM, RESULTS)
 STAGES["previous"] = lambda st: MF.run_previous(PROBLEM, RESULTS, first_point("default"))
 STAGES["resume"] = lambda st: MF.run_optimum(PROBLEM, RESULTS, None, st, resume=True, expand=8.0)
 STAGES["far"] = lambda st: MF.run_far(PROBLEM, RESULTS)
-ONCE = {"far", "map", "transfer", "previous"}
+STAGES["populations"] = lambda st: MF.run_populations(PROBLEM, RESULTS)
+ONCE = {"populations", "far", "map", "transfer", "previous"}
 
 if __name__ == "__main__":
-    for arg in sys.argv[1:] or ["optimum", "resume", "map", "validation", "transfer", "previous"]:
+    for arg in sys.argv[1:] or ["optimum", "resume", "map", "validation", "transfer", "previous", "populations"]:
         stage, _, start = arg.partition(":")
         for st in [start] if start else (["default"] if stage in ONCE else STARTS):
             t0 = time.time()

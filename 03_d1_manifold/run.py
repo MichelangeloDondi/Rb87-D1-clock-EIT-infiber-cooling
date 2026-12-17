@@ -7,6 +7,8 @@
     python run.py previous      results/previous.json       <n>(t) at the optimum of the previous chapter, in the model of this chapter
     python run.py far           results/far.json            <n> at the optimum with the laboratory tones held, with and without the
                                                             couplings of the tones to the other ground hyperfine level
+    python run.py populations   results/populations.json    the populations of the ground sublevels against time to 1 s and stationary,
+                                                            at the default optimum
     python run.py               all of them, in this order
 
 The model is the D1 manifold of core/d1.py without field and trap light, with the coherent block of the clock Lambda system through |2',0>,
@@ -75,7 +77,8 @@ STAGES["transfer"] = lambda st: MF.run_transfer(PROBLEM, RESULTS)
 STAGES["previous"] = lambda st: MF.run_previous(PROBLEM, RESULTS, first_point("default"))
 STAGES["comparison"] = lambda st: comparison()
 STAGES["far"] = lambda st: MF.run_far(PROBLEM, RESULTS)
-ONCE = {"map", "transfer", "previous", "comparison", "far"}
+STAGES["populations"] = lambda st: MF.run_populations(PROBLEM, RESULTS)
+ONCE = {"populations", "map", "transfer", "previous", "comparison", "far"}
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or list(STAGES):

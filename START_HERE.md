@@ -117,10 +117,10 @@ A change to one of chapters 1 to 9 therefore leaves every later chapter out of d
 .venv/bin/python run_checks.py 01
 ```
 
-Two checks of the chapter fail, those of the generated numbers of its pages and of the recomputed optimum. The second reads:
+Two checks of the chapter fail, those of the generated numbers of its pages and of the recomputed optimum. The second gives the recomputed ⟨n⟩ after 10 ms and the stationary ⟨n⟩ against the stored ones:
 
 ```text
-FAIL the optimum recomputes to the stored values: 1.121149e-04 and 9.931220e-05
+FAIL the optimum recomputes to the stored values: 1.121149e-04 and 9.931220e-05 against 1.042975e-04 and 8.416679e-05
 ```
 
 The stored optimum was computed in a lattice of 0.5 W per beam, so every chapter would have to be recomputed in order. Restore the setting:
@@ -133,14 +133,14 @@ git checkout -- config.py
 
 | topic | in this study |
 |:--|:--|
-| the atom | ⁸⁷Rb on the D1 line, cooled on the Λ system \|1,−1⟩–\|2′,0⟩–\|2,+1⟩ of the clock pair of trapped-atom clocks. The two-photon resonance of this pair is insensitive to the magnetic field to first order at 3.23 G |
+| the atom | ⁸⁷Rb on the D1 line, cooled on the Λ system \|1,−1⟩–\|2′,0⟩–\|2,+1⟩ of the clock pair used in trapped-atom clocks. The two-photon resonance of this pair is insensitive to the magnetic field to first order at 3.23 G |
 | the trap | one site of a 1064 nm lattice inside a hollow-core fiber, ω_z/2π ≈ 301 kHz along the axis |
 | the figure of merit | the mean axial occupation ⟨n⟩ after 10 ms from the default initial temperature, and up to chapter 7 also from a colder and a hotter one |
 | the method | each chapter adds one piece of physics, re-optimizes the settings, and reports how much the result moved |
 
 ## Conventions
 
-**Initial temperatures.** The atoms start from a thermal state defined by a radial and an axial temperature. Chapters 1 to 7 optimize the settings for three initial temperatures. The default one is 200 µK radially and 30 µK axially, a colder one 100/15 µK and a hotter one 400/60 µK (radial/axial). Chapters 8, 9 and 10 optimize the settings for the default one. Their optimization for the colder and the hotter initial temperature comes after the planned chapters. Each atom starts in \|F = 1, m_F = −1⟩, as after a complete optical pumping. Its axial levels follow a Boltzmann distribution over the bound levels at the axial temperature. From chapter 8 its position follows a Maxwell–Boltzmann distribution at the radial temperature, of which the cloud keeps the bound atoms whose orbits stay inside its cut ([cloud selection](docs/LIMITATIONS.md#cloud-selection-in-chapters-810)).
+**Initial temperatures.** The atoms start from a thermal state defined by a radial and an axial temperature. Chapters 1 to 7 optimize the settings for three initial temperatures. The default one is 200 µK radially and 30 µK axially, a colder one 100/15 µK and a hotter one 400/60 µK (radial/axial). Chapters 8, 9 and 10 optimize the settings for the default one. The [planned chapter on the initial temperature](planned/17_initial_temperature.md) optimizes them over a grid of radial and axial temperatures. Each atom starts in \|F = 1, m_F = −1⟩, as after a complete optical pumping. Its axial levels follow a Boltzmann distribution over the bound levels at the axial temperature. From chapter 8 the atoms are thermal in the radial potential at the radial temperature. The cloud keeps the bound atoms whose orbits stay inside its cut ([cloud selection](docs/LIMITATIONS.md#cloud-selection-in-chapters-810)).
 
 | convention | statement |
 |:--|:--|
@@ -164,9 +164,9 @@ git checkout -- config.py
 | colors | each tone has one color in every chapter: the control blue, the probe bluish green, the F = 1 repumper indigo and the F = 2 repumper olive |
 | arrows | solid arrows are forward, dashed arrows backward. Arrow width is proportional to the Rabi frequency, and an arrow that drives both F′ = 1 and F′ = 2 has the quadrature sum of the two |
 | letters | each arrow carries a letter at its virtual level and again under its ground sublevel. The letters of coinciding virtual levels stand side by side, the shared level dashed in the colors of its tones in turn |
-| table | the table under the scheme, part of the figure, lists each arrow as its letter and excited hyperfine level (a2: arrow a on F′ = 2). It gives the Rabi frequency and the detuning of each arrow. The detuning is split into that from the transition in the field and the trap light and the shifts of the transition. |
+| table | the table under the scheme, part of the figure, lists each arrow as its letter and excited hyperfine level (a2: arrow a on F′ = 2). It gives the Rabi frequency and the detuning of each arrow. The detuning has two parts. One is the detuning from the transition shifted by the field and the trap light. The other is that shift. |
 | populations | from chapter 3 on, the populations of the sublevels after 10 ms at the optimum stand centered above each sublevel |
-| far couplings | the couplings of each tone to the other ground hyperfine level, 6 to 9 GHz from resonance, are in the model and named in the legend, not drawn |
+| far couplings | the couplings of each tone to the other ground hyperfine level lie 6 to 9 GHz from resonance. The model includes them and the legend names them |
 | breaks | each break of the frequency axis is a visual cut labeled with the interval it removes |
 | dark states | the ground sublevels and the arrows that form a dark state are shaded in the color of its Λ system, and its excited sublevels are drawn in it. The color is vermilion for the clock Λ system and purple for the second one from chapter 6 on. |
 
@@ -184,7 +184,7 @@ Each symbol keeps one meaning in every chapter. The table lists the symbols that
 | D | detuning of a tone from a transition, positive above resonance: of the two-level atom in chapter 0, and from chapter 3 on of any transition outside the Λ system |
 | s | saturation parameter 2Ω²/(Γ² + 4D²) of a transition of Rabi frequency Ω and detuning D, in the tables of the level schemes |
 | δ | two-photon detuning: the detuning of the probe minus that of the control |
-| Ω²/[4ω_z(Δ + ω_z)] | light-shift ratio: the light shift of the narrow dressed state over ω_z. A ratio of 1 places the narrow resonance on the red sideband in the closed forms |
+| Ω²/[4ω_z(Δ + ω_z)] | light-shift ratio, equal to 1 where the light shift δ₊ of the narrow dressed state equals ω_z. A ratio of 1 places the narrow resonance on the red sideband in the closed forms |
 | ε | offset of the narrow resonance from the red sideband of the harmonic oscillator, δ₊ = ω_z + δ + ε |
 | δ_eff | two-photon detuning between the light-shifted clock states, from chapter 3 on |
 | ω_z | axial trap frequency |
@@ -204,7 +204,7 @@ Each symbol keeps one meaning in every chapter. The table lists the symbols that
 | u, ϑ, 𝒩(u) | projection u = cos ϑ of the direction of an emitted photon on the fiber axis, and its distribution |
 | ζ | direction of propagation of a tone along the fiber axis, ±1 |
 | U | ground-state depth of the lattice at an antinode on the axis |
-| r, p(r) | distance from the fiber axis, and the LP01 intensity profile p(r) = J₀²(j₀₁r/a_c) relative to the axis |
+| r, p(r) | distance from the fiber axis, and the LP01 intensity profile p(r) = J₀²(j₀₁r/a_c) relative to the axis, with a_c the radius at which it vanishes |
 | a_c, w | radius of the LP01 profile, and its 1/e² intensity radius |
 | k_t, E_r | wave number of the lattice light, and the recoil energy (ħk_t)²/2m of one lattice photon |
 | m | mass of ⁸⁷Rb |
@@ -215,17 +215,17 @@ Each symbol keeps one meaning in every chapter. The table lists the symbols that
 
 ## Optimization method
 
-Each chapter from 1 to 9 minimizes ⟨n⟩ after 10 ms separately for each initial temperature it reports, using the master equation of its model. Chapter 10 searches with quantum trajectories, whose ⟨n⟩ carries a statistical error. Its search moves only on a difference larger than this error (Sect. 10.4 of chapter 10). One evaluation propagates the density matrix over 10 ms and takes from a few seconds to about a minute.
+Each chapter from 1 to 9 minimizes ⟨n⟩ after 10 ms separately for each initial temperature it reports, using the master equation of its model. Chapter 10 searches with quantum trajectories, whose ⟨n⟩ carries a statistical error. Its search moves only when a neighbor lowers ⟨n⟩ by more than 2.5 standard errors of the difference ([Search around the optimum of chapter 9](10_trajectories/README.md#search-around-the-optimum-of-chapter-9)). In chapters 1 to 9 one evaluation propagates the density matrix over 10 ms. It takes from seconds in chapter 2 to several minutes in chapters 7 to 9 ([Reproduction](docs/REPRODUCTION.md#recomputing-a-chapter)).
 
 | | method |
 |:--|:--|
 | **chapter 1** | a map of ⟨n⟩ over the detuning and the probe ratio, with the light shift of the narrow dressed state optimized at each point. The best map point is then refined in all four settings with the Nelder–Mead method ([`core/optimize.py`](core/optimize.py)) |
-| **from chapter 2 on** | a parallel compass search ([`core/manifold.py`](core/manifold.py)) in d coordinates defined in each chapter's appendix. Among them are log Δ, the logarithm of the probe ratio, the offset ε of the narrow resonance from the red sideband and the two-photon detuning. Each iteration evaluates the 2d points x ± hᵢeᵢ in parallel. It moves to the best one if it lowers log⟨n⟩ by more than 10⁻⁴, and otherwise halves all steps. The search ends when every step is below its tolerance. A step doubles while the search keeps moving along the same coordinate |
+| **from chapter 2 on** | a parallel compass search ([`core/manifold.py`](core/manifold.py)) in d coordinates defined in each chapter's appendix. Among them are log Δ, the logarithm of the probe ratio, the offset ε of the narrow resonance from the red sideband and the two-photon detuning. Each iteration evaluates the 2d points x ± hᵢeᵢ in parallel. It moves to the best one if it lowers log⟨n⟩ by more than 10⁻⁴, and otherwise halves all steps. The search ends when every step is below its tolerance. From chapter 5 on, a step doubles when a move repeats the previous one along the same coordinate and in the same direction. It grows up to eight times its first value |
 | **starting points** | the default search starts at the optimum of the previous chapter, expressed in the new coordinates. This point is also the comparison each chapter reports. The colder and hotter searches start at the default optimum with steps four times smaller, and so does a chapter whose refinement is small. The stored search of chapter 9 began instead at an earlier optimum of its own, recorded with its results, which `run.py refine` repeats ([Appendix 9C](09_radial_motion/APPENDIX.md#c-search)) |
 | **long valleys and second basins** | a search stops after 60 iterations. If it stopped while still moving, `run.py resume` continues it. Where ⟨n⟩ has a second basin, `run.py restart` searches again from a point in it and keeps the better optimum. Every stored optimum records its full path and the other optimum, if any |
-| **determinism** | the searches contain no random element, and the trajectories of chapter 10 use fixed seeds: the same code, settings and starting point give the same path on the same platform. The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum to a relative 10⁻⁶. Those of chapter 10 compare its trajectories with the master equation within three standard errors |
+| **determinism** | the searches of chapters 1 to 9 contain no random element: the same code, settings and starting point give the same path on the same platform. The trajectories of chapter 10 use fixed seeds, yet a repeated run differs within its standard errors ([Appendix 10D](10_trajectories/APPENDIX.md#d-statistics)). The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum to a relative 10⁻⁶. Those of chapter 10 compare its trajectories with the master equation within three standard errors |
 
-The 2d evaluations of an iteration are independent, so an iteration lasts as long as its slowest evaluation ([the number of processes](docs/REPRODUCTION.md)).
+The 2d evaluations of an iteration are independent. With at least 2d processes an iteration lasts as long as its slowest evaluation ([the number of processes](docs/REPRODUCTION.md)).
 
 ## Repository layout
 
@@ -268,8 +268,8 @@ The shared code:
 | [`core/prose.py`](core/prose.py) | the limits of the prose of every page: the words and commas of a sentence, and the words between two figures, tables, displayed equations or code blocks. [`core/test_prose.py`](core/test_prose.py) applies them |
 | [`core/slow_test_force.py`](core/slow_test_force.py) | the convergence of the radial force of chapters 9 and 10 in its numerical parameters. It takes several minutes, so `run_checks.py` skips it and it is run by hand |
 | [`tools/fringe_filter.py`](tools/fringe_filter.py) | removal of periodic interference fringes from a camera image by a two-dimensional Fourier notch filter, with a self-test. The filter acts on the image divided by its envelope, at the points of the fringe lattice of the camera |
-| [`tools/fiber_figures.py`](tools/fiber_figures.py) | the figures of the fiber photographs: the fiber face and the guided light under the microscope. The profiles of the guided light against a Gaussian mode and a flat-topped hexagon with logistic edges, with a three-dimensional view of the profile and both fits. |
-| [`tools/lattice_image.py`](tools/lattice_image.py) | Fig. 3 of the README, the atoms in the lattice above the fiber tip. It reads the camera frame back from the figure received, through its color bar, and draws it with one scale on both axes, with a self-test |
+| [`tools/fiber_figures.py`](tools/fiber_figures.py) | the figures of the fiber photographs: the fiber face and the guided light under the microscope. It fits the profiles of the guided light with a Gaussian mode and a flat-topped hexagon with logistic edges. It draws the profile and both fits in three dimensions and has a self-test. |
+| [`tools/lattice_image.py`](tools/lattice_image.py) | Fig. 3 of the README, the atoms in the lattice above the fiber tip. It reads the camera frame through the color bar of the supplied figure. It redraws the frame with one scale on both axes and has a self-test |
 | [`tools/camera_palette.txt`](tools/camera_palette.txt) | the false colors in which the camera saved the photographs of the guided light, one RGB triple per count from 0 to 255, read by `tools/fiber_figures.py` |
 | [`tools/thermometry.py`](tools/thermometry.py) | the sideband thermometry of [`docs/THERMOMETRY.md`](docs/THERMOMETRY.md): the Raman spectrum of the cloud of chapter 10 before and after the cooling, and the ratio of its sidebands, with a self-test |
 
@@ -283,7 +283,7 @@ The slow test of the radial force runs with:
 
 A new chapter reuses the shared code. Its numbers, figures and pages then cannot drift from those of the other chapters. The quickest start is a copy of the closest existing chapter. For one atom on the axis it is one of chapters 2 to 7, and for a cloud in the core it is chapter 10.
 
-1. **Physics in `core/`, never in the chapter folder.** A chapter's model is a *problem* class. It maps the search coordinates to settings, and the settings to the tones the atom sees. New apparatus parameters go into `core/parameters.py`, with the chapter in which they first enter.
+1. **Physics in `core/`, never in the chapter folder.** A chapter's model is a *problem* class. It maps the search coordinates to settings, and the settings to the tones the atom sees. A new apparatus value goes into `config.py`, and its entry into `core/parameters.py` with the chapter in which it first enters.
 2. **`run.py`** is a list of stages, plus any stage specific to the chapter. Time one evaluation and measure its memory before starting a long run.
 3. **`plots.py`** draws the standard figures and builds the page content. On a page, each generated table and each generated number is enclosed in a pair of HTML comments that carry its name (see the source of any chapter page). Neither is edited by hand.
 4. **`checks.py`** calls the checks of [`core/chapter.py`](core/chapter.py) and adds the checks specific to the chapter.
@@ -306,4 +306,10 @@ The two templates call these functions of the shared code.
 | pages | synchronized through `core/pages.py`, with the generated parameter and optimum tables. `README.md` shows every figure of `images/` in the order of their numbers, and `VALIDATION.md` the figures of the validation. Every relative link of the pages leads to a file |
 | checks | `checks.py` calls `core/chapter.py` |
 
-**Registering the chapter.** The `PARTS` list of [`core/pages.py`](core/pages.py) orders the chapters on the README. A done chapter is listed by its folder name, and a planned one by its title and the name of its page in `planned/`. A part lists either folders only or planned chapters only. The planned chapters are numbered after the last chapter folder. A new folder `NN_name` therefore counts as a chapter at once and renumbers them. Promote a planned chapter in one change: list its folder in `PARTS` in place of its title and page, and delete its page in `planned/`. The `plots.py` of any chapter (for instance `00_theory/plots.py`) rewrites the generated parts of the README and of `DESIGN.md`. It also rewrites `INDEX.md` and the pages of `docs/`.
+**Registering the chapter.** The `PARTS` list of [`core/pages.py`](core/pages.py) orders the chapters on the README. A done chapter is listed by its folder name, and a planned one by its title and the name of its page without number or extension, such as `two_aom_tones`. A part lists either folders only or planned chapters only, and `core/pages.py` refuses a part that mixes them. The planned chapters are numbered after the last folder that `PARTS` lists. A planned chapter is promoted in five steps.
+
+1. List its folder in a part of its own just before its planned part, with the same title. Remove its entry from the planned part.
+2. Delete its page in `planned/` and its row in `planned/README.md`. Point every link to that page at the new folder. `grep -rn NN_name.md` finds them.
+3. Set the chapter number in the first line of its three pages and in `CHAPTER` of its `plots.py`. `PREVIOUS` in its `run.py` names the chapter it starts from.
+4. Stage the folder with `git add`, since the page checks list the pages through `git ls-files`.
+5. Run its `plots.py` and the `plots.py` of the chapter before, whose navigation gains a link to it. The `plots.py` of any chapter rewrites the generated parts of the README and of `DESIGN.md`. It also rewrites `INDEX.md` and the pages of `docs/`.

@@ -110,6 +110,17 @@ class Fano:
         return dict(nu_kHz=v / TWO_PI * 1e3, depth=2 * abs(A.sum()) / self.S0, ratio=abs(narrow) / abs(broad),
                     phase=abs(np.angle(narrow / broad)) / np.pi)
 
+    def lowest(self):
+        """where the excitation rate S = -2 Im A is lowest between the blue and the red sideband: its position in kHz and S/S_0 there. S <= 2|A|,
+        and the two minima coincide only where A is nearly imaginary there: with the paths through F' = 1 (chapter 7 on) A gains a real
+        part, and the minimum of S lies away from that of |A| (cancellation)"""
+        from scipy.optimize import minimize_scalar
+        nu = np.linspace(-self.sideband, self.sideband, 4001)
+        i = int(np.argmin(self.spectrum(nu)))
+        h = nu[1] - nu[0]
+        v = minimize_scalar(lambda v: float(self.spectrum([v])[0]), bounds=(nu[i] - h, nu[i] + h), method="bounded", options=dict(xatol=1e-9)).x
+        return dict(nu_kHz=v / TWO_PI * 1e3, S=float(self.spectrum([v])[0]) / self.S0)
+
     def without_decay(self):
         """the same profile with the decay of the F = 2 sublevel g_b removed, so that its amplitudes cancel exactly when a dark state exists"""
         H = self.H.copy()

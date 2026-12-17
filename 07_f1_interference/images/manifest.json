@@ -11,6 +11,7 @@
  "fig13_starts": {
   "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
   "../results/optimum_colder.json": "05f92504cd8358546b9f1bec6500b5e15d7fc02ca005102babb8332d5aae73af",
+  "../results/optimum_highfield.json": "b75b9f2cc3f585f2d569185cf56d9ed5fb99dc096f0c6c6734f79da92748d059",
   "../results/optimum_hotter.json": "e4143a504076fcd007973563af415f3ac61612957e3391f54596fbf84043bbf0",
   "../results/transfer.json": "850add4f9c81da24e69ac5605e6dfef762c867f4881046a1fd8ce39e5a3d88d7"
  },
@@ -26,13 +27,15 @@
  },
  "fig3_optimum": {
   "../../06_second_dark_state/results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
+  "../results/fixed_power.json": "289828a0d7ed605cb548730e4a637c1f9e79e17db5f55e1befab2b3d8292be5d",
   "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
   "../results/previous.json": "aa3ab40971d28d1ded3c6a645c37a8852ee4adbb694376c5d6d26de3a3fe6375"
  },
  "fig4_dynamics": {
   "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
   "../results/optimum_colder.json": "05f92504cd8358546b9f1bec6500b5e15d7fc02ca005102babb8332d5aae73af",
-  "../results/optimum_hotter.json": "e4143a504076fcd007973563af415f3ac61612957e3391f54596fbf84043bbf0"
+  "../results/optimum_hotter.json": "e4143a504076fcd007973563af415f3ac61612957e3391f54596fbf84043bbf0",
+  "../results/populations.json": "a898d480e5a54fa637e384b88f5f03f6252887a9ed69a21c8085f199d0817fb6"
  },
  "fig5_fano": {
   "../results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8"

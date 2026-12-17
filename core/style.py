@@ -90,6 +90,7 @@ def tone_color(name):
     """the color of a tone of TONES, one per tone"""
     return COLOR[name]
 DASHED = (0, (4.0, 2.0))
+DOTTED = (0, (1.0, 1.5))
 LINESTYLE = {"master equation": "-", "closed form": DASHED, "reduced recoil": (0, (1.0, 1.5))}
 MARKER = {"master equation": "o", "closed form": "s", "reduced recoil": "^"}
 
