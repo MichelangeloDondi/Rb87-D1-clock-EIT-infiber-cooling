@@ -55,17 +55,24 @@ The 1064 nm lattice also uses AOMs, one in each beam. They run near 110 MHz. A s
 
 ## The path of the cooling light
 
-The cooling light follows a designed path from one 795 nm laser to the fiber.
+The cooling light follows a designed path from one 795 nm laser to the fiber. The table lists the elements in the order of the forward beam.
 
 | element | role |
 |:--|:--|
 | isolator | protects the laser from the light returning through the fiber |
+| fiber EOM | adds the sidebands. Its carrier is the control and its upper sideband the F = 1 repumper |
+| turning mirror | sends the beam along the axis of the fiber |
+| half-wave and quarter-wave plates | make the forward beam σ⁻ at the atoms. Together they can compensate the birefringence of the dichroic mirror and of the fiber. They stand before the dichroic mirror, so that the lattice light stays linear |
 | dichroic mirrors | send the two 1064 nm lattice beams into both ends of the fiber, where they form the lattice of period 532 nm that holds the atoms, and pass the 795 nm light |
+| lenses at the ends of the fiber | couple both wavelengths into the hollow core and collimate the light that leaves it |
+| magnetic field | lies along the axis +z of the fiber. It defines σ⁻ and σ⁺ |
 | forward beam | carries the carrier and the upper sideband of the EOM, the control and the F = 1 repumper |
-| backward beam | after a double pass through the AOM and a quarter-wave plate, a fraction R of the forward power returns, shifted by f_A. Its carrier is the F = 2 repumper and its upper sideband the probe |
-| AOM | deflects the beam by the angle θ |
-| quarter-wave plate and mirror | stand perpendicular to the deflected beam, so that the light returns along itself |
+| AOM | deflects the beam by the angle θ and shifts it by f_A/2 at each pass |
+| lens of the double pass | stands one focal length from the AOM and one from the mirror. It focuses the deflected beam on the mirror, which returns each ray along the mirror image of its path |
+| block | stops the light that the AOM does not diffract, in the focal plane, where the two orders are apart. Otherwise this light would return the forward tones unshifted along −z |
+| quarter-wave plate and mirror | stand perpendicular to the deflected beam, so that the light returns along itself. Crossed twice, the plate returns the light with the opposite circular polarization |
 | light between the AOM and the mirror | has passed the modulator once. Its carrier and its sideband, each shifted by f_A/2, have the same two frequencies on the way to the mirror and back, drawn in two colors of their own |
+| backward beam | after a double pass through the AOM and a quarter-wave plate, a fraction R of the forward power returns, shifted by f_A. Its carrier is the F = 2 repumper and its upper sideband the probe |
 
 [Fig. 2a of the README](../README.md#apparatus) draws these elements, not to scale. Its arrowheads give the direction of each beam.
 
