@@ -624,7 +624,9 @@ PARTS = (
       ("Stretched states and swapped roles", "stretched_swapped"),
       ("Double EIT in a tripod and a quadrupod", "double_eit"),
       ("Raman and degenerate Raman sideband cooling", "raman_sideband"),
-      ("The D2 line, ⁸⁵Rb and Cs", "d2_rb85_cs"),
+      ("The D2 line of ⁸⁷Rb", "d2_line"),
+      ("⁸⁵Rb on the D1 line", "rb85"),
+      ("Cesium on the D1 line", "cs"),
       ("Delta-kick cooling", "delta_kick"),
       ("Comparison with free space and with other fiber experiments", "comparisons"))),
 )

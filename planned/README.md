@@ -4,7 +4,7 @@
 
 [Chapter 10](../10_trajectories/README.md) provides the reference trajectory model. Part IV will test additional coupling and loss mechanisms. Part V will examine how the initial temperature and the transverse profiles of the lattice and cooling beams affect the cloud. Part VI will compare cooling schemes and assess subsequent manipulation of the atoms.
 
-Each of the <!--v:planned_count-->twenty-five<!--/v--> proposals specifies a calculation, its numerical checks and the measurement it would inform. Numerical values from completed chapters serve as reference conditions.
+Each of the <!--v:planned_count-->twenty-seven<!--/v--> proposals specifies a calculation, its numerical checks and the measurement it would inform. Numerical values from completed chapters serve as reference conditions.
 
 <!-- begin planned_index -->
 **Part IV. Two-tone modulation and additional coupling mechanisms** (each from chapter 10, the reference design)
@@ -43,7 +43,9 @@ Each of the <!--v:planned_count-->twenty-five<!--/v--> proposals specifies a cal
 | [30. Stretched states and swapped roles](30_stretched_swapped.md) |
 | [31. Double EIT in a tripod and a quadrupod](31_double_eit.md) |
 | [32. Raman and degenerate Raman sideband cooling](32_raman_sideband.md) |
-| [33. The D2 line, ⁸⁵Rb and Cs](33_d2_rb85_cs.md) |
-| [34. Delta-kick cooling](34_delta_kick.md) |
-| [35. Comparison with free space and with other fiber experiments](35_comparisons.md) |
+| [33. The D2 line of ⁸⁷Rb](33_d2_line.md) |
+| [34. ⁸⁵Rb on the D1 line](34_rb85.md) |
+| [35. Cesium on the D1 line](35_cs.md) |
+| [36. Delta-kick cooling](36_delta_kick.md) |
+| [37. Comparison with free space and with other fiber experiments](37_comparisons.md) |
 <!-- end planned_index -->

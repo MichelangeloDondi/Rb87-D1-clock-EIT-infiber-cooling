@@ -1,4 +1,4 @@
-# 34. Delta-kick cooling
+# 36. Delta-kick cooling
 
 [← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

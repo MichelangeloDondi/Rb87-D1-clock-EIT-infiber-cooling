@@ -182,9 +182,11 @@ The settings move with each refinement (Fig. 11). Once the second dark resonance
 | 30 | [Stretched states and swapped roles](planned/30_stretched_swapped.md) |
 | 31 | [Double EIT in a tripod and a quadrupod](planned/31_double_eit.md) |
 | 32 | [Raman and degenerate Raman sideband cooling](planned/32_raman_sideband.md) |
-| 33 | [The D2 line, ⁸⁵Rb and Cs](planned/33_d2_rb85_cs.md) |
-| 34 | [Delta-kick cooling](planned/34_delta_kick.md) |
-| 35 | [Comparison with free space and with other fiber experiments](planned/35_comparisons.md) |
+| 33 | [The D2 line of ⁸⁷Rb](planned/33_d2_line.md) |
+| 34 | [⁸⁵Rb on the D1 line](planned/34_rb85.md) |
+| 35 | [Cesium on the D1 line](planned/35_cs.md) |
+| 36 | [Delta-kick cooling](planned/36_delta_kick.md) |
+| 37 | [Comparison with free space and with other fiber experiments](planned/37_comparisons.md) |
 <!-- end roadmap -->
 
 </details>
