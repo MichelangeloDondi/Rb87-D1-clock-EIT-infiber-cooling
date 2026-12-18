@@ -1,4 +1,4 @@
-# EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber
+# A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber
 
 [![tests](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/actions/workflows/tests.yml/badge.svg)](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/actions/workflows/tests.yml) [![release](https://img.shields.io/github/v/release/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling)](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -230,7 +230,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 0.6.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 0.6.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 
