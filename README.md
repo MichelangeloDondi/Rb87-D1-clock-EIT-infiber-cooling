@@ -207,7 +207,7 @@ The settings move with each refinement (Fig. 11). Once the second dark resonance
 
 ## Reproduction and tests
 
-Every chapter stores its results, and [`run_checks.py`](run_checks.py) checks that the code still gives them and that every page and figure shows them. The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum, and a page whose numbers differ from the results fails. The same checks run on GitHub at every push to the main branch, where the whole suite takes about 20 to 40 min.
+Every chapter stores its results, and [`run_checks.py`](run_checks.py) checks that the code still gives them and that every page and figure shows them. The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum, and a page whose numbers differ from the results fails. The same checks run on GitHub at every push to the main branch, where the whole suite takes from about 20 min to an hour, depending on the load of the runners.
 
 Each chapter has a validation page ([list](INDEX.md)) that compares its model with a limit, an independent method or a refined computation. In chapter 1 the master equation reproduces the closed forms of the cooling rate and the cooling limit deep in the Lamb–Dicke regime, at a tenth of the real η ([Fig. V1.1](01_three_level/VALIDATION.md#closed-forms-versus-master-equation)). In chapter 10 the trajectories of atoms at rest reproduce the master equation ([Fig. V10.1](10_trajectories/VALIDATION.md#atoms-at-rest)).
 
