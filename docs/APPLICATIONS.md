@@ -73,7 +73,7 @@ The table lists each experimental step, where it stands and the measurement that
 | **Atoms in the core** | Transport by the moving lattice under test | The number and temperature of the atoms after the transport, which set the start of chapter 10 |
 | **Axial ground state** | Predicted, ⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> after 10 ms ([chapter 10](../10_trajectories/README.md)) | Raman sideband spectroscopy inside the fiber ([sideband thermometry](THERMOMETRY.md), [measurements](MEASUREMENT.md)) |
 | **The same cooling across the core** | The cloud ends <!--v:cloud_factor-->3.4<!--/v--> times above one atom on the axis | Two tones on the AOM (Part IV) and flat profiles of the light and the lattice (Part V) of the [planned chapters](../planned/README.md) |
-| **Radial motion** | Left at its initial temperature by this design | Radial cooling with LP11 and LP21 trapping modes, which our group is studying |
+| **Radial motion** | Left at its initial temperature by this design | Radial cooling with the control beam in the LP11 and LP21 modes, which our group is studying. The low radial trap frequency makes the Lamb–Dicke regime harder to reach |
 | **A long-lived qubit** | 85 percent of the trapped atoms in \|1,−1⟩ after the cooling at +55 mG | A ramp of the field to <!--v:clock_field2-->3.23<!--/v--> G, where the clock pair is insensitive to the field to first order [12] |
 | **Storage and retrieval of a photon** | Shown in a fiber with an efficiency of a few percent [5] | The radial profiles, which the two steps above address |
 

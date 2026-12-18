@@ -34,7 +34,7 @@ In the fiber the trap frequencies, the Lamb–Dicke parameter and the occupation
 | Axial ⟨n⟩ of a 30 µK cloud | <!--v:nbar_z-->1.7<!--/v--> |
 | Radial quanta of a 200 µK cloud | about <!--v:nbar_r-->1252<!--/v--> |
 
-The radial confinement is much weaker, which leaves the 200 µK cloud far from the Lamb–Dicke regime. This study therefore cools the axial motion only. Our group is also studying radial cooling, with LP11 and LP21 trapping modes.
+The radial trap frequency is much lower than the axial one. It leaves the 200 µK cloud far from the Lamb–Dicke regime, which is much harder to reach radially. This study therefore cools the axial motion only. Our group is also studying radial cooling with the control beam in the LP11 and LP21 modes of the fiber. The low radial frequency is one of its challenges.
 
 ## The guided mode
 
