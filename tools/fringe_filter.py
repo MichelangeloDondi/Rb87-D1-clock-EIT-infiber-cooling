@@ -181,7 +181,7 @@ def pair_distance(f, g):
 
 def log_spectrum(image):
     """log10 |F| on the half plane fx >= 0, with fy increasing along axis 0, and the axes fx, fy. The image minus the median
-    of its outer eighth is tapered to zero over that eighth rather than mirrored, so that mirrored fringes and the edges of
+    of its outer eighth is tapered to zero over that eighth, and not mirrored, so that mirrored fringes and the edges of
     the window do not appear as peaks of their own."""
     shape = tuple(fft.next_fast_len(n, real=True) for n in image.shape)
     window = taper(image.shape, min(image.shape) // 8)

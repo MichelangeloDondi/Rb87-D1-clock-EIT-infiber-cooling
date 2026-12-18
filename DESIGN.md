@@ -37,7 +37,7 @@ Both EIT cooling and Raman sideband cooling remove motional quanta through a two
 
 This condition holds at one trap frequency only. The axial frequency of the anharmonic site falls with n, and that of the guided lattice falls across the core.
 
-EIT cooling should therefore be the more robust to the axial temperature of the cloud. One setting serves a wide range of axial temperatures. The optimum of chapter 7 was found at 200/30 µK. For an atom on the axis that starts from another ⟨n⟩, the table compares this optimum with the optimum found for that start ([chapter 7](07_f1_interference/README.md)).
+EIT cooling should therefore be the more robust to the axial temperature of the cloud. One setting serves many axial temperatures. The optimum of chapter 7 was found at 200/30 µK. For an atom on the axis that starts from another ⟨n⟩, the table compares this optimum with the optimum found for that start ([chapter 7](07_f1_interference/README.md)).
 
 | Initial ⟨n⟩ | ⟨n⟩ after 10 ms, optimum of chapter 7 | ⟨n⟩ after 10 ms, optimum found for this start |
 |---|---|---|

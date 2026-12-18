@@ -10,7 +10,7 @@ quasi-static: at every instant it cools as an atom at rest at its present radius
     d<n>/dt = -w(r, e) e,    e = <n> - n_s(r),                                                                                  (1)
 
 with n_s(r) the stationary <n> of the site at r and w(r, e) the rate at which that site relaxes an excess e of <n> over n_s(r). Averaging the
-generators of the sites over the orbit would instead let the internal state follow the mean of fields that it in fact follows one by one.
+generators of the sites over the orbit would instead let the internal state follow the mean of fields that it follows one by one.
 
 The radial force, the same in chapters 9 and 10. An atom at the distance r with the axial state psi has the energy V(r) + <psi|H_ax(r)|psi>.
 V(r) = U (1 - p(r)) is the bottom of the local site, the light shift of the ground state by the lattice, counted once; H_ax(r) is the axial

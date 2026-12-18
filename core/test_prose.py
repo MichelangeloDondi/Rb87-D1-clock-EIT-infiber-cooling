@@ -1,6 +1,6 @@
 """Test of the rule of the prose (core/prose.py): each rule refuses a text that breaks it and passes one that keeps it, notation is not
 counted as punctuation, and every page of the repository keeps the limits. The warnings of each page are counted and printed, since each is
-weighed case by case rather than refused."""
+weighed case by case and not refused."""
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

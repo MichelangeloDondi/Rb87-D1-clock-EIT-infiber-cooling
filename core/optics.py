@@ -2,7 +2,7 @@
 (docs/OPTICS.md). Four configurations, each searched over chapter 7's coordinates from chapter 7's optimum:
 
   present       the optics of chapter 7: one laser, one EOM in the forward beam and the back-reflection through the AOM (R <= 0.5). Every
-                line of the EOM above FLOOR of its scale is kept, not only the four tones of the chapters
+                line of the EOM above FLOOR of its scale is kept, the four tones of the chapters among them
   present_pump  the present optics with a second radio-frequency tone on the same EOM. Its forward line of orders (0, +1) is the
                 dark-state pump: sigma- light on |1,0> -> |1',-1>. No laser is added. The pump's Rabi frequency is an eighth coordinate
   split         the light split before the fiber: the control is the laser shifted by an AOM of SHIFT_MHZ on the forward branch, the probe

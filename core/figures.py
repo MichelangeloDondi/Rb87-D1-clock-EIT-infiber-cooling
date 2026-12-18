@@ -1769,14 +1769,14 @@ def modulators_figures(root):
 
 # the figure of the README of the repository ---------------------------------------------------------------------------------------------
 def is_cloud(root, chapter):
-    """whether the chapter describes a cloud of atoms across the core (core.cloud, core.orbits) rather than one atom on the fiber axis"""
+    """whether the chapter describes a cloud of atoms across the core (core.cloud, core.orbits), and not one atom on the fiber axis"""
     with open(os.path.join(root, chapter, "run.py"), encoding="utf-8") as f:
         text = f.read()
     return "PROBLEM = cloud." in text or "PROBLEM = orbits." in text
 
 
 def latest_chapter(root, on_axis=False):
-    """the folder of the highest chapter with a stored optimum; with on_axis, of an atom on the fiber axis rather than a cloud"""
+    """the folder of the highest chapter with a stored optimum; with on_axis, the highest chapter of an atom on the fiber axis"""
     return max(d for d in os.listdir(root) if d[:2].isdigit() and os.path.exists(os.path.join(root, d, "results", "optimum.json"))
                and (not on_axis or not is_cloud(root, d)))
 

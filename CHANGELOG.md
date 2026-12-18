@@ -277,7 +277,7 @@ The pages state that the electro-optic modulator also makes sidebands that the m
 
 ## 0.2.2
 
-Followed as quantum trajectories along classical radial orbits, a thermal cloud at 200/30 µK reaches ⟨n⟩ = (1.45 ± 0.03) × 10⁻² after 10 ms. The quasi-static description of the radial motion overestimates it by 47 percent. The chapter 9 and 10 results of 0.2.0 and 0.2.1 depended on the arbitrary signs of the bound-state eigenvectors and are superseded.
+Followed as quantum trajectories along classical radial orbits, a thermal cloud at 200/30 µK reaches ⟨n⟩ = (1.45 ± 0.03) × 10⁻² after 10 ms. The quasi-static description of the radial motion overestimates it by 47 percent. The chapter 9 and 10 results of 0.2.0 and 0.2.1 depended on the arbitrary signs of the bound-state eigenvectors. The results above replace them.
 
 ## 0.2.1
 

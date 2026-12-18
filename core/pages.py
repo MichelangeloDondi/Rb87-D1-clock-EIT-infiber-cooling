@@ -1876,7 +1876,7 @@ SEARCH_PRECISION = 1e-9   # 2|A|/S0 at a minimum found by core.spectrum.Fano.can
 
 def depth_text(x):
     """2|A|/S0 at the minimum of a Fano profile as the pages state it: an exact cancellation, which the search resolves only to its
-    precision, is stated as zero within that precision rather than as the value the search stopped at"""
+    precision, is stated as zero within that precision, and not as the value the search stopped at"""
     return "zero within the precision of the search (below 10⁻⁹)" if x < SEARCH_PRECISION else _small(x)
 
 

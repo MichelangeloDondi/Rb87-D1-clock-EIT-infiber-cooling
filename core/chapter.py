@@ -32,8 +32,8 @@ def _after(v, N):
 
 def _optimum(o, v, label, cloud=False):
     """the checks of an optimum and of its truncation that hold for every model. For a cloud (core.cloud), whose outer sites are shallow,
-    the atoms recoiled above the few bound levels of those sites are a physical loss, and removing levels from every site raises that loss
-    rather than testing the convergence of a basis, which keeps every bound level of every site"""
+    the atoms recoiled above the few bound levels of those sites are a physical loss, and removing levels from every site raises that loss.
+    It does not test the convergence of a basis, which keeps every bound level of every site"""
     for key, what in (("scan_power", "the common power"), ("scan_delta", "the two-photon detuning")):
         vals = [q["n_10ms"] for q in o[key]]
         i = int(np.argmin(vals))

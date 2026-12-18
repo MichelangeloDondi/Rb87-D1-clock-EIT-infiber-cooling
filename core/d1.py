@@ -667,7 +667,7 @@ class FixedTones(FieldComb):
 
 
 class FieldProblem(CombProblem):
-    """chapter 6 and the chapters that follow it: the comb of chapter 4 at a magnetic field that is itself a setting, explored for both of its
+    """chapter 6 and the chapters that follow it: the comb of chapter 4 at a magnetic field that is also a setting, explored for both of its
     signs, in the lattice of depth U, with the coherent blocks given (the clock Lambda system and the second one, |1,0> - |2',+1> - |2,+2>,
     by default). The model, whose sublevels depend on the field, is built for each field; problem.model is the model at the field of the
     settings last computed. The attribute transverse_G (G, zero unless set) adds a field across the axis, at which the model is

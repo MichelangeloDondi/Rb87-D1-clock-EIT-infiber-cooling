@@ -158,7 +158,7 @@ class Generator:
         """rho(t) at times spanning several decades: one Krylov space for each group of times within a factor 10^(1/per_decade). Where the
         comparison with the smaller space fails, the space of that group is doubled. Where it still fails, the state is propagated in steps
         from the latest time already computed (march); a larger space does not help there, because the error then comes from spurious Ritz
-        values of the projected generator rather than from the size of the space"""
+        values of the projected generator, and not from the size of the space"""
         times = np.asarray(times, float)
         out = [None] * len(times)
         groups = {}
