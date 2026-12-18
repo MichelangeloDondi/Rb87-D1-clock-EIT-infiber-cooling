@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0
+
+A new page computes the optics of the cooling light for one atom on the fiber axis. No result of the chapters changes.
+
+| Change | Where |
+|---|---|
+| A new page locates the residual heating of the present optics by ground sublevel. It searches four configurations of the light in the model of chapter 7. They are the present optics and a split of the laser before the fiber. Each is searched with and without a σ⁻ pump on F = 1 → F′ = 1 that leaves \|1,−1⟩ dark. It gives their tolerances, their cooling against the axial field and an estimate at an extinction ratio of 10 dB | [Optics on the fiber axis](docs/OPTICS.md) |
+| The configurations, their searches and their figures are new shared code with tests | [`core/optics.py`](core/optics.py), [`tools/optics.py`](tools/optics.py), [Start here](START_HERE.md) |
+| The level schemes draw a dark-state pump in sky blue | [`core/level_scheme.py`](core/level_scheme.py), [`core/style.py`](core/style.py) |
+| The design page, the planned chapters on the pump and on separated tones, and the reproduction page link the new page | [Design choices](DESIGN.md), [optical pumping](planned/13_optical_pumping.md), [separated probe and control](planned/24_separated_probe_control.md), [Reproduction](docs/REPRODUCTION.md) |
+
 ## 0.5.4
 
 No result changes. The first lines of the README state what the sideband ratio reads and what the count of the atoms adds. Several statements now agree with the pages and the figures they cite.

@@ -53,12 +53,15 @@ TOL_MUTED = dict(olive="#999933", indigo="#332288")
 # their ground sublevels and their arrows shaded, their excited sublevels drawn. The control and the probe take blue and bluish green; the
 # repumpers take indigo (F = 1) and olive (F = 2), which stand apart from the blue of the control and from the shading of the dark states,
 # as the orange and the sky blue of the palette do not. Orange and sky blue mark the closed forms and the reduced recoil in the plots of
-# results, which never show a tone.
+# results, which never show a tone. The dark-state pump of the optics page (docs/OPTICS.md), the line of a second drive of the EOM, takes
+# the sky blue in the level schemes, which never show a recoil: its CIEDE2000 difference from every other tone and dark state is 21 or more
+# (12 or more under the three forms of color blindness of Machado et al.), and it drives the one transition that no other tone drives.
 COLOR = {
     "control": OKABE_ITO["blue"],                 # the forward carrier of the electro-optic modulator
     "probe": OKABE_ITO["bluish_green"],           # the backward +1 sideband
     "F = 1 repumper": TOL_MUTED["indigo"],        # the forward +1 sideband
     "F = 2 repumper": TOL_MUTED["olive"],         # the backward carrier
+    "dark-state pump": OKABE_ITO["sky_blue"],     # the forward +1 sideband of a second drive of the electro-optic modulator
     "interference sublevel": OKABE_ITO["vermilion"],     # the first (clock) Lambda system and its dark state
     "second dark state": OKABE_ITO["reddish_purple"],   # the second Lambda system and its dark state, from chapter 6
     "master equation": OKABE_ITO["black"],        # an exact numerical solution: the master equation or a diagonalization
@@ -80,10 +83,13 @@ BEAM_HEAD = dict(ms=5.5, ls="none", zorder=4)     # the arrowheads that give the
 # states, which have none.
 ANNOTATION = "#C8102E"
 ANNOTATION_MEANING = "what this chapter adds to the model of the previous chapter"
-SIDEBAND = {0: "carrier", 1: "+1 sideband", -1: "-1 sideband"}
-TONE_PALETTE = [OKABE_ITO["blue"], OKABE_ITO["bluish_green"], TOL_MUTED["olive"], TOL_MUTED["indigo"]]   # the colors a tone may take
-# each tone of the repository: its sideband of the electro-optic modulator and its direction (+1 forward along +z, -1 backward along -z)
-TONES = {"control": (0, +1), "probe": (1, -1), "F = 1 repumper": (1, +1), "F = 2 repumper": (0, -1)}
+SIDEBAND = {0: "carrier", 1: "+1 sideband", -1: "-1 sideband", "second +1": "+1 sideband of the second drive"}
+TONE_PALETTE = [OKABE_ITO["blue"], OKABE_ITO["bluish_green"], TOL_MUTED["olive"], TOL_MUTED["indigo"],
+                OKABE_ITO["sky_blue"]]                                   # the colors a tone may take
+# each tone of the repository: its sideband of the electro-optic modulator and its direction (+1 forward along +z, -1 backward along -z).
+# The dark-state pump is the +1 sideband of a second drive of the same modulator (docs/OPTICS.md)
+TONES = {"control": (0, +1), "probe": (1, -1), "F = 1 repumper": (1, +1), "F = 2 repumper": (0, -1),
+         "dark-state pump": ("second +1", +1)}
 
 
 def tone_color(name):

@@ -1,0 +1,264 @@
+{
+ "config": "split",
+ "unit": "extinction",
+ "x": [
+  1.6850000000000007,
+  -1.13175,
+  -17.059,
+  27.775,
+  -928.1089999999999,
+  -0.8072799956639812,
+  0.058687296439008385
+ ],
+ "search_n_10ms": 0.004829855508292226,
+ "extinction_dB": 10.0,
+ "pairs": {
+  "main_kHz": 43.515462642092125,
+  "smallest_MHz": 0.030335900962199958,
+  "near": [
+   {
+    "tones": [
+     "control",
+     "control impurity"
+    ],
+    "ground": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      -1
+     ]
+    ],
+    "detuning_MHz": 0.08211330315680243,
+    "raman_ratio": 4.288526937490613
+   },
+   {
+    "tones": [
+     "control",
+     "control impurity"
+    ],
+    "ground": [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      -2
+     ]
+    ],
+    "detuning_MHz": 0.08211429363291245,
+    "raman_ratio": 3.5038192793474026
+   },
+   {
+    "tones": [
+     "control",
+     "control impurity"
+    ],
+    "ground": [
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "detuning_MHz": 0.0821123127161627,
+    "raman_ratio": 3.4993184785709857
+   },
+   {
+    "tones": [
+     "probe",
+     "control impurity"
+    ],
+    "ground": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "detuning_MHz": -0.05177740219460247,
+    "raman_ratio": 0.6708876965491496
+   },
+   {
+    "tones": [
+     "control",
+     "probe impurity"
+    ],
+    "ground": [
+     [
+      2,
+      -1
+     ],
+     [
+      1,
+      -1
+     ]
+    ],
+    "detuning_MHz": -0.11277616848383332,
+    "raman_ratio": 0.6701469688547482
+   },
+   {
+    "tones": [
+     "probe",
+     "control impurity"
+    ],
+    "ground": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "detuning_MHz": 0.03049888791565536,
+    "raman_ratio": 0.5916944530540861
+   },
+   {
+    "tones": [
+     "control",
+     "probe impurity"
+    ],
+    "ground": [
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "detuning_MHz": -0.030498887915200612,
+    "raman_ratio": 0.5913312670158537
+   },
+   {
+    "tones": [
+     "independent F = 2 repumper",
+     "independent F = 2 repumper impurity"
+    ],
+    "ground": [
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "detuning_MHz": -0.08211330315680243,
+    "raman_ratio": 0.5040817362845893
+   },
+   {
+    "tones": [
+     "independent F = 2 repumper",
+     "independent F = 2 repumper impurity"
+    ],
+    "ground": [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "detuning_MHz": -0.0821123127161627,
+    "raman_ratio": 0.41194703975969205
+   },
+   {
+    "tones": [
+     "independent F = 2 repumper",
+     "independent F = 2 repumper impurity"
+    ],
+    "ground": [
+     [
+      2,
+      -2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "detuning_MHz": -0.08211429363291245,
+    "raman_ratio": 0.4112156189269613
+   },
+   {
+    "tones": [
+     "probe",
+     "control impurity"
+    ],
+    "ground": [
+     [
+      1,
+      -1
+     ],
+     [
+      2,
+      -1
+     ]
+    ],
+    "detuning_MHz": 0.11277616848383332,
+    "raman_ratio": 0.35403803498777775
+   },
+   {
+    "tones": [
+     "control",
+     "probe impurity"
+    ],
+    "ground": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "detuning_MHz": 0.05177740219460247,
+    "raman_ratio": 0.3539881813551741
+   }
+  ]
+ },
+ "tones": 16,
+ "impurity_rates_per_s": {
+  "1,-1": {
+   "control impurity": 0.906355399531344,
+   "probe impurity": 757.5131390086658,
+   "independent F = 2 repumper impurity": 0.2861148955682156,
+   "backward -3 impurity": 0.00034431102398701634,
+   "backward -2 impurity": 0.0028847321360005204,
+   "backward -1 impurity": 0.009406173901813801,
+   "backward +2 impurity": 0.025482843785160168,
+   "backward +3 impurity": 0.0013628498306827211
+  },
+  "2,+1": {
+   "control impurity": 15483.636420042607,
+   "probe impurity": 0.03391857941942964,
+   "independent F = 2 repumper impurity": 2149.334619108652,
+   "backward -3 impurity": 0.0006335196484907747,
+   "backward -2 impurity": 0.006846355229273914,
+   "backward -1 impurity": 0.04228492188859165,
+   "backward +2 impurity": 0.006137553975669919,
+   "backward +3 impurity": 0.0005890710097396943
+  }
+ },
+ "impurity_pairs_above": 15,
+ "n_10ms": 0.01603884767171092,
+ "lost_10ms": 8.043146249026023e-08,
+ "seconds": 121.9
+}

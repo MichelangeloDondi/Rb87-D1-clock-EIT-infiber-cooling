@@ -260,6 +260,7 @@ The shared code:
 | [`core/d1.py`](core/d1.py) | D1-manifold model from chapter 3 on: sixteen sublevels driven by a set of tones, coherent Λ blocks, eliminated off-resonant couplings, and the settings of each chapter |
 | [`core/optimize.py`](core/optimize.py) | map, refinement, tolerance scans and validation of chapter 1 |
 | [`core/manifold.py`](core/manifold.py) | the same from chapter 2 on, with the parallel compass search |
+| [`core/optics.py`](core/optics.py) | the four configurations of the cooling light on the fiber axis of [`docs/OPTICS.md`](docs/OPTICS.md), with and without the dark-state pump, in the model of chapter 7 |
 | [`core/cloud.py`](core/cloud.py) | the frozen cloud of chapter 8: the sites across the core, their thermal weights and the model of each |
 | [`core/orbits.py`](core/orbits.py) | the radial orbits of chapter 9 and the quasi-static description of an atom moving along one |
 | [`core/trajectories.py`](core/trajectories.py) | the quantum trajectories of chapter 10 along the orbits, with the transverse recoil |
@@ -276,6 +277,7 @@ The shared code:
 | [`tools/lattice_image.py`](tools/lattice_image.py) | Fig. 3 of the README, the atoms in the lattice above the fiber tip. It reads the camera frame through the color bar of the supplied figure. It redraws the frame with one scale on both axes and has a self-test |
 | [`tools/camera_palette.txt`](tools/camera_palette.txt) | the false colors in which the camera saved the photographs of the guided light, one RGB triple per count from 0 to 255, read by `tools/fiber_figures.py` |
 | [`tools/thermometry.py`](tools/thermometry.py) | the sideband thermometry of [`docs/THERMOMETRY.md`](docs/THERMOMETRY.md): the Raman spectrum of the cloud of chapter 10 before and after the cooling, and the ratio of its sidebands, with a self-test |
+| [`tools/optics.py`](tools/optics.py) | the searches, evaluations and figures of [`docs/OPTICS.md`](docs/OPTICS.md): the optima of the four configurations of the light, their heat per ground sublevel, their tolerances and their field windows, with a self-test |
 
 The slow test of the radial force runs with:
 

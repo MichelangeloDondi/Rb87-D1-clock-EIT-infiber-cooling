@@ -1,0 +1,267 @@
+{
+ "config": "split_pump",
+ "unit": "extinction",
+ "x": [
+  1.8850000000000007,
+  -1.3079999999999996,
+  -30.184,
+  62.775,
+  -932.7964999999999,
+  -1.266654995663981,
+  0.058687296439008385,
+  -0.5072537452803376
+ ],
+ "search_n_10ms": 0.001378258528962916,
+ "extinction_dB": 10.0,
+ "pairs": {
+  "main_kHz": 30.072978950394102,
+  "smallest_MHz": 0.01300514318381829,
+  "near": [
+   {
+    "tones": [
+     "control",
+     "control impurity"
+    ],
+    "ground": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      -1
+     ]
+    ],
+    "detuning_MHz": 0.08211330315680243,
+    "raman_ratio": 6.434126728216383
+   },
+   {
+    "tones": [
+     "control",
+     "control impurity"
+    ],
+    "ground": [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      -2
+     ]
+    ],
+    "detuning_MHz": 0.08211429363291245,
+    "raman_ratio": 5.255708708060723
+   },
+   {
+    "tones": [
+     "control",
+     "control impurity"
+    ],
+    "ground": [
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "detuning_MHz": 0.0821123127161627,
+    "raman_ratio": 5.251177920450072
+   },
+   {
+    "tones": [
+     "dark-state pump",
+     "dark-state pump impurity"
+    ],
+    "ground": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      -1
+     ]
+    ],
+    "detuning_MHz": -0.08244026752163336,
+    "raman_ratio": 3.0753507642342908
+   },
+   {
+    "tones": [
+     "independent F = 2 repumper",
+     "independent F = 2 repumper impurity"
+    ],
+    "ground": [
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "detuning_MHz": -0.08211330315680243,
+    "raman_ratio": 0.7065594502909452
+   },
+   {
+    "tones": [
+     "probe",
+     "control impurity"
+    ],
+    "ground": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "detuning_MHz": -0.01300514318381829,
+    "raman_ratio": 0.6925025425260379
+   },
+   {
+    "tones": [
+     "control",
+     "probe impurity"
+    ],
+    "ground": [
+     [
+      2,
+      -1
+     ],
+     [
+      1,
+      -1
+     ]
+    ],
+    "detuning_MHz": -0.15154842749507225,
+    "raman_ratio": 0.6920263890876605
+   },
+   {
+    "tones": [
+     "probe",
+     "control impurity"
+    ],
+    "ground": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "detuning_MHz": 0.06927114692643954,
+    "raman_ratio": 0.616806493974673
+   },
+   {
+    "tones": [
+     "control",
+     "probe impurity"
+    ],
+    "ground": [
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "detuning_MHz": -0.06927114692643954,
+    "raman_ratio": 0.6165574990520031
+   },
+   {
+    "tones": [
+     "independent F = 2 repumper",
+     "independent F = 2 repumper impurity"
+    ],
+    "ground": [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "detuning_MHz": -0.0821123127161627,
+    "raman_ratio": 0.5777181144817286
+   },
+   {
+    "tones": [
+     "independent F = 2 repumper",
+     "independent F = 2 repumper impurity"
+    ],
+    "ground": [
+     [
+      2,
+      -2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "detuning_MHz": -0.08211429363291245,
+    "raman_ratio": 0.576090885618189
+   },
+   {
+    "tones": [
+     "probe",
+     "control impurity"
+    ],
+    "ground": [
+     [
+      1,
+      -1
+     ],
+     [
+      2,
+      -1
+     ]
+    ],
+    "detuning_MHz": 0.1515484274946175,
+    "raman_ratio": 0.3758855066951548
+   }
+  ]
+ },
+ "tones": 18,
+ "impurity_rates_per_s": {
+  "1,-1": {
+   "control impurity": 1.5525718653557388,
+   "probe impurity": 227.82682118335492,
+   "independent F = 2 repumper impurity": 0.1696955562106922,
+   "backward -3 impurity": 0.0002601230042933748,
+   "backward -2 impurity": 0.0021808798592425982,
+   "backward -1 impurity": 0.007120941907681793,
+   "backward +2 impurity": 0.019056936121864574,
+   "backward +3 impurity": 0.0010233172234430747,
+   "dark-state pump impurity": 880.3090169359047
+  },
+  "2,+1": {
+   "control impurity": 10485.127814558458,
+   "probe impurity": 0.0253731661933357,
+   "independent F = 2 repumper impurity": 3222.2094779956824,
+   "backward -3 impurity": 0.00047896664176223645,
+   "backward -2 impurity": 0.00518358239706697,
+   "backward -1 impurity": 0.03216142421026945,
+   "backward +2 impurity": 0.0046088940343553,
+   "backward +3 impurity": 0.00044293286028847386,
+   "dark-state pump impurity": 0.0004019774394278367
+  }
+ },
+ "impurity_pairs_above": 16,
+ "n_10ms": 0.04022839453641312,
+ "lost_10ms": 8.187786413316189e-07,
+ "seconds": 156.9
+}

@@ -735,7 +735,7 @@ MODE_PHOTO, MODE_PHOTO_10W = "6.5W__20", "10W__3"
 
 # the pages of the repository that hold the generated parts of the README content (headline_content), each holding those it marks
 ROOT_PAGES = ("README.md", "START_HERE.md", "planned/README.md", "docs/CHAPTERS.md", "docs/APPARATUS.md", "docs/APPROXIMATIONS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md",
-              "docs/THERMOMETRY.md", "docs/APPLICATIONS.md")
+              "docs/THERMOMETRY.md", "docs/APPLICATIONS.md", "docs/OPTICS.md")
 
 
 def thermometry_content(path):
@@ -848,6 +848,219 @@ def thermometry_content(path):
                   th_par_nu1m="%.0f" % par["S_nu_1m_Hz_per_rtHz"], th_par_Lphi=minus(par["S_phi_dB"] - 10 * np.log10(2)))
     return values, {"thermometry": "\n".join(rows), "thermometry_detuning": "\n".join(det), "thermometry_reach": "\n".join(rea),
                     "thermometry_detection": "\n".join(noise)}
+
+
+OPTICS_ORDER = ("present", "present_pump", "split", "split_pump")
+OPTICS_GROUND = ("1,-1", "1,+0", "1,+1", "2,-2", "2,-1", "2,+0", "2,+1", "2,+2")
+
+
+def table_ket(g):
+    """a ground sublevel "1,-1" of the results as |1,−1⟩, escaped for a table"""
+    F, m = g.split(",")
+    return "\\|%s,%s⟩" % (F, "0" if int(m) == 0 else ("%+d" % int(m)).replace("-", "−"))
+
+
+def two_figures(x):
+    """a positive rate or <n> to two significant figures, written plainly: 8200, 36, 5.1, 0.61"""
+    if x < 0.005:
+        return "< 0.01"
+    y = float("%.2g" % x)
+    return "%.0f" % y if y >= 10 else "%.*f" % (1 - int(np.floor(np.log10(y))), y)
+
+
+def optics_content(path):
+    """the values and the tables of docs/OPTICS.md, from images/optics.json of tools/optics.py: the four configurations of the light for one
+    atom on the fiber axis, the heat of each ground sublevel in the stationary state, the rates of the dark-state pump, the optima with their
+    tolerances, the axial field and an extinction of 10 dB. The sentences of the page that compare two results are checked here, and a result
+    that breaks one stops the page"""
+    with open(path, encoding="utf-8") as f:
+        op = json.load(f)
+    C = op["configs"]
+    pr, pp, sp, spp = (C[k] for k in OPTICS_ORDER)
+    names = {"present": "present optics", "present_pump": "present optics with the pump", "split": "split optics",
+             "split_pump": "split optics with the pump"}
+    pc = lambda x: "%.0f" % (100 * x) if 100 * x >= 9.5 else "%.1f" % (100 * x) if 100 * x >= 0.95 else "%.2f" % (100 * x)
+    rel = lambda a, b: signed(100 * (a / b - 1), 1) if abs(100 * (a / b - 1)) >= 0.05 else "0.0"     # no signed zero
+
+    def ss(r, g):                                                   # (population, <n> of its atoms) of a ground sublevel, stationary
+        q = r["ss_by_sublevel"].get(g)
+        return (q["pop"], q["n"]) if q and q["n"] is not None else (0.0, 0.0)
+
+    def share(r, g):
+        p, n = ss(r, g)
+        return p * n / r["n_ss"]
+    for k, r in C.items():
+        total = sum(ss(r, g)[0] * ss(r, g)[1] for g in OPTICS_GROUND)
+        if abs(total / r["n_ss"] - 1) > 1e-3 or abs(sum(ss(r, g)[0] for g in OPTICS_GROUND) - 1) > 1e-4:   # the excited sublevels
+            raise ValueError("%s: the ground sublevels do not add up to the stationary <n> within the share of the excited ones" % k)
+    # the heat of each ground sublevel, present optics without and with the pump
+    shown = [g for g in OPTICS_GROUND if max(ss(pr, g)[0], ss(pp, g)[0]) >= 1e-3]
+    heat = ["| Ground sublevel | Population (%) | ⟨n⟩ of its atoms | Share of ⟨n⟩ (%) | Population with the pump (%) | ⟨n⟩ with the pump | "
+            "Share with the pump (%) |", "|---|---|---|---|---|---|---|"]
+    cell = lambda r, g: "%s | %s | %s" % (pc(ss(r, g)[0]), nval(ss(r, g)[1]) if ss(r, g)[0] > 0 else "—", pc(share(r, g)))
+    for g in shown:
+        heat.append("| %s | %s | %s |" % (table_ket(g), cell(pr, g), cell(pp, g)))
+    rest = [g for g in OPTICS_GROUND if g not in shown]
+    if rest:
+        part = lambda r: (sum(ss(r, g)[0] for g in rest), sum(share(r, g) for g in rest))
+        heat.append("| the other %d | %s | | %s | %s | | %s |" % (len(rest), pc(part(pr)[0]), pc(part(pr)[1]), pc(part(pp)[0]),
+                                                                      pc(part(pp)[1])))
+    heat.append("| all | 100 | %s | 100 | 100 | %s | 100 |" % (nval(pr["n_ss"]), nval(pp["n_ss"])))
+    p1, n1 = ss(pr, "1,-1")
+    q1, m1 = ss(pp, "1,-1")
+    if not (share(pr, "1,-1") < 0.5 < share(pp, "1,-1") and m1 < n1 and q1 > p1):
+        raise ValueError("the page states that the atoms outside |1,-1> carry most of <n> without the pump, and that the pump moves the atoms "
+                         "into |1,-1> and cools them there further")
+    hot = max((g for g in OPTICS_GROUND if g != "1,-1"), key=lambda g: share(pr, g))
+    prose_ket = lambda g: table_ket(g).replace("\\", "")
+    values = dict(op_n7=nval(op["chapter7"]["n_10ms"]), op_pop1m1="%.0f" % (100 * p1), op_hot=prose_ket(hot),
+                  op_hot_pop=pc(ss(pr, hot)[0]), op_hot_share=pc(share(pr, hot)),
+                  op_n1m1=nval(n1), op_delta="%.1f" % pr["settings"]["Delta_MHz"], op_eit=nval(pr["eit_limit"]),
+                  op_above=factor(n1 / pr["eit_limit"]), op_minor_pop=pc(1 - p1), op_minor_share=pc(1 - share(pr, "1,-1")),
+                  op_pp_pop1m1="%.1f" % (100 * q1), op_pp_n1m1=nval(m1), op_pp_delta="%.1f" % pp["settings"]["Delta_MHz"],
+                  op_pp_eit=nval(pp["eit_limit"]), op_pp_above=factor(m1 / pp["eit_limit"]), op_pp_minor_share=pc(1 - share(pp, "1,-1")))
+    # the selection rule: the pump on |1,-1> through F' = 2 alone, against the rates of the other tones
+    leak = pp["pump_on_1m1_per_s"]
+    if any(F != "2" and v > 1e-9 * leak["2"] for F, v in leak.items()):
+        raise ValueError("the page states that the pump reaches |1,-1> through F' = 2 alone")
+    rates = pp["rates"]
+    pump, control = rates["1,-1"]["dark-state pump"], rates["1,-1"]["control"]
+    if not (pump < 0.1 * control and rates["1,+0"]["dark-state pump"] > 100 * control):
+        raise ValueError("the page states that the pump scatters |1,-1> less than a tenth as fast as the control, and empties |1,0> far faster")
+    values.update(op_pump_1m1=two_figures(pump), op_pump_10=two_figures(rates["1,+0"]["dark-state pump"]),
+                  op_pump_1p1=two_figures(rates["1,+1"]["dark-state pump"]), op_ctrl_1m1=two_figures(control),
+                  op_pump_share=pc(pump / sum(rates["1,-1"].values())), op_hfs_e="%.2f" % op["excited_hfs_MHz"],
+                  op_pump_rabi="%.3f" % pp["pump_rabi_MHz"])
+    named = ("dark-state pump", "control", "probe", "F = 1 repumper", "F = 2 repumper", "dark-state pump, returned")
+    rt = ["| Tone | \\|1,−1⟩ (s⁻¹) | \\|1,0⟩ (s⁻¹) | \\|1,+1⟩ (s⁻¹) |", "|---|---|---|---|"]
+    for t in named:
+        if any(t in rates[g] for g in ("1,-1", "1,+0", "1,+1")):
+            rt.append("| %s | %s |" % (t, " | ".join(two_figures(rates[g].get(t, 0.0)) for g in ("1,-1", "1,+0", "1,+1"))))
+    others = [sum(v for k, v in rates[g].items() if k not in named) for g in ("1,-1", "1,+0", "1,+1")]
+    rt.append("| the other %d lines of the EOM | %s |" % (pp["tones"] - sum(t in rates["1,-1"] for t in named),
+                                                          " | ".join(two_figures(v) for v in others)))
+    # the optima and their settings
+    opts = ["| Configuration | ⟨n⟩ after 10 ms | Stationary ⟨n⟩ | Stationary population of \\|1,−1⟩ (%) | ⟨n⟩ after 10 ms, pump off |",
+            "|---|---|---|---|---|"]
+    for k in OPTICS_ORDER:
+        r = C[k]
+        opts.append("| %s | %s | %s | %s | %s |" % (names[k][:1].upper() + names[k][1:], nval(r["n_10ms"]), nval(r["n_ss"]),
+                                                   "%.1f" % (100 * ss(r, "1,-1")[0]), nval(r["zero_pump"]) if "zero_pump" in r else "—"))
+    for k, c in op["control_of"].items():
+        if not (C[k]["n_10ms"] < C[c]["n_10ms"] < C[k]["zero_pump"]):
+            raise ValueError("the page states that the pump lowers <n> below its control, and that its optimum without the pump lies above it")
+    if not sp["n_10ms"] < pr["n_10ms"]:
+        raise ValueError("the page states that the split optics lower <n> against the present ones")
+    values.update(op_gain_present=factor(pr["n_10ms"] / pp["n_10ms"]), op_gain_split=factor(sp["n_10ms"] / spp["n_10ms"]),
+                  op_zero_present=nval(pp["zero_pump"]), op_zero_split=nval(spp["zero_pump"]),
+                  op_split_gain=percent_text(100 * (1 - sp["n_10ms"] / pr["n_10ms"])), op_rsplit="%g" % op["r_split_max"])
+    o = pp["optics"]
+    if not (o["second_tone_MHz"] > 0 and abs(o["pump_MHz"] - pp["pump_line_MHz"]) < 1e-3 and pp["settings"]["aom_MHz"] < 0):
+        raise ValueError("the page states that the pump is the line (0,+1) of the second drive, and that its return lies below it")
+    q = pr["optics"]
+    f2_bare = op["ground_hfs_MHz"] - op["excited_hfs_MHz"] - pp["settings"]["Delta_MHz"]     # Eq. (1) of the page
+    if not abs(1e3 * (o["second_tone_MHz"] - f2_bare) - pp["f2_field_kHz"] - pp["f2_trap_kHz"]) < 0.1 or not abs(pp["f2_trap_kHz"]) < 10:
+        raise ValueError("the page states that the field and the lattice alone move f2 from Eq. (1), and the lattice by a few kHz")
+    values.update(op_feom="%.0f" % o["eom_MHz"], op_beta="%.3f" % o["beta"], op_f2="%.0f" % o["second_tone_MHz"],
+                  op_beta2="%.4f" % o["second_beta"], op_depletion=pc(1 - o["carrier_depletion"]), op_lines="%d" % o["lines"],
+                  op_lines_present="%d" % q["lines"], op_floor=sci(op["floor"], 0), op_floor_more=sci(op["floor_more"], 0),
+                  op_f2_bare="%.2f" % f2_bare, op_f2_fine="%.2f" % o["second_tone_MHz"],
+                  op_f2_zeeman=signed(pp["f2_field_kHz"], 0), op_f2_trap=signed(pp["f2_trap_kHz"], 1),
+                  op_b0="%.3f" % op["b0"], op_shift="%.0f" % op["shift_MHz"],
+                  op_pp_fa="%.0f" % -pp["settings"]["aom_MHz"],
+                  op_hfs_g="%.2f" % op["ground_hfs_MHz"], op_search_workers="%d" % op["search_workers"],
+                  op_search_lo="%.0f" % (min(C[k]["search"]["seconds"] for k in OPTICS_ORDER) / 3600),
+                  op_search_hi="%.0f" % (max(C[k]["search"]["seconds"] for k in OPTICS_ORDER) / 3600),
+                  op_orders="%d" % op["orders"], op_orders_more="%d" % op["orders_more"], op_raman_max="%g" % (100 * op["raman_max"]),
+                  op_secular="%g" % op["secular_min_MHz"])
+    rows = [("Detuning Δ/2π of the control (MHz)", lambda r: "%.1f" % r["settings"]["Delta_MHz"]),
+            ("Rabi frequency Ω_c/2π of the control (MHz)", lambda r: "%.2f" % r["settings"]["Omega_c_MHz"]),
+            ("Rabi frequency Ω_p/2π of the probe (MHz)", lambda r: "%.3f" % r["settings"]["Omega_p_MHz"]),
+            ("F = 2 repumper: frequency f_A from the control (MHz)", lambda r: ("%.0f" % r["settings"]["aom_MHz"]).replace("-", "−")),
+            ("F = 2 repumper: power R against the control", lambda r: "%.3f" % r["settings"]["R"]),
+            ("Axial field B (mG)", lambda r: "%.0f" % (1e3 * r["settings"]["B_G"])),
+            ("Frequency of the EOM (MHz)", lambda r: "%.0f" % r["optics"].get("eom_MHz", r["optics"].get("backward_eom_MHz", 0.0))),
+            ("Modulation index of the EOM", lambda r: "%.3f" % r["optics"].get("beta", r["optics"].get("backward_beta", 0.0))),
+            ("Second drive of the EOM f₂ (MHz) and its index β₂", lambda r: "%.0f and %.4f" % (r["optics"]["second_tone_MHz"],
+                                                                                               r["optics"]["second_beta"])
+             if r["optics"].get("second_beta") else "—"),
+            ("Rabi frequency of the pump on \\|1,0⟩ → \\|1′,−1⟩ (MHz)", lambda r: "%.3f" % r["pump_rabi_MHz"] if "pump_rabi_MHz" in r
+             else "—")]
+    st = ["| Setting | %s |" % " | ".join(names[k][:1].upper() + names[k][1:] for k in OPTICS_ORDER), "|---|---|---|---|---|"]
+    st += ["| %s | %s |" % (label, " | ".join(f(C[k]) for k in OPTICS_ORDER)) for label, f in rows]
+    # the tolerances: the change of <n> after 10 ms in percent
+    tol = ["| Change | %s |" % " | ".join(names[k][:1].upper() + names[k][1:] for k in OPTICS_ORDER), "|---|---|---|---|---|"]
+    change = lambda r, v: rel(v, r["n_10ms"]) if v is not None else "refused"
+    for E in sorted(C["present"]["rf"], key=float):
+        tol.append("| RF power of the EOM %s %% | %s |" % (signed(100 * float(E), 0), " | ".join(change(C[k], C[k]["rf"][E]) for k in OPTICS_ORDER)))
+    for key, label, unit in (("pump_power", "Power of the pump", "%"), ("pump_freq", "Frequency of the pump", "MHz")):
+        for E in sorted(pp[key], key=float):
+            v = 100 * float(E) if unit == "%" else float(E)
+            tol.append("| %s %s %s | %s |" % (label, signed(v, 0 if unit == "%" else 1), unit, " | ".join(
+                change(C[k], C[k][key][E]) if key in C[k] else "—" for k in OPTICS_ORDER)))
+    tol.append("| More lines of the EOM | %s |" % " | ".join(change(C[k], C[k]["orders"]) for k in OPTICS_ORDER))
+    worst_rf = {k: max(abs(C[k]["rf"][E] / C[k]["n_10ms"] - 1) for E in C[k]["rf"]) for k in OPTICS_ORDER}
+    pump_power = max(abs(C[k]["pump_power"][E] / C[k]["n_10ms"] - 1) for k in op["control_of"] for E in C[k]["pump_power"])
+    pump_freq = max(abs(C[k]["pump_freq"][E] / C[k]["n_10ms"] - 1) for k in op["control_of"] for E in C[k]["pump_freq"])
+    orders = max(abs(C[k]["orders"] / C[k]["n_10ms"] - 1) for k in OPTICS_ORDER)
+    values.update(op_tol_pump_power=percent(100 * pump_power), op_tol_pump_freq=percent(100 * pump_freq), op_tol_orders=percent(100 * orders),
+                  op_rf_spp=percent(100 * worst_rf["split_pump"]), op_rf_pp=percent(100 * worst_rf["present_pump"]),
+                  op_rf_present=percent(100 * worst_rf["present"]), op_rf_split=percent(100 * worst_rf["split"]))
+    # the axial field: settings held, and recalibrated at each field (the last field is the clock field, tools/optics.py collect)
+    held = lambda k: [(B, n / C[k]["frozen_opt"]) for B, n in C[k]["frozen"]]
+    bare_high = [q for k in op["control_of"].values() for B, q in held(k) if B > 0.1 + 1e-9]
+    pump_max = max(q for k in op["control_of"] for _, q in held(k))
+    recal_low = max(abs(dict(C[k]["recal"])[B] / n - 1) for k in OPTICS_ORDER for B, n in C[k]["frozen"] if B <= 0.5 + 1e-9)
+    clock_recal = {k: C[k]["recal"][-1][1] for k in op["control_of"]}
+    n7 = op["chapter7"]["n_10ms"]
+    if not (min(bare_high) > 3 * pump_max and max(clock_recal.values()) < n7
+            and all(C[k]["recal"][-1][1] < C[k]["frozen"][-1][1] for k in OPTICS_ORDER)
+            and all(C[k]["frozen"][i][1] < C[c]["frozen"][i][1] for k, c in op["control_of"].items() for i in range(len(C[k]["frozen"])))):
+        raise ValueError("the page states that the pump keeps <n> within a few times its optimum at every field and below <n> without it, "
+                         "and that the tones placed anew lower <n> at the clock field below the optimum of chapter 7")
+    field_text = ("Without the pump and with the tones held, ⟨n⟩ after 10 ms rises above 0.1 G to %s to %s times its value at the optimum. "
+                  "Near the field of the optima the second Λ system cools the atoms that decay into |1,0⟩ "
+                  "([chapter 6](../06_second_dark_state/README.md)). Its two-photon resonance moves with the field, so that this cooling holds "
+                  "only near the field of the optima. The pump returns the atoms of |1,0⟩ and |1,+1⟩ to |1,−1⟩ at every field, since it follows "
+                  "its transition. With the pump and the tones held, ⟨n⟩ stays within %s times its value at the optimum from %.0f mG to the "
+                  "clock field. Placing the tones anew changes ⟨n⟩ by at most %s percent up to 0.5 G. At the clock field it lowers ⟨n⟩ with "
+                  "the pump to %s in the present optics and %s in the split optics. Both lie below the value of %s at the optimum of "
+                  "chapter 7." % (factor(min(bare_high)), factor(max(bare_high)), factor(pump_max), 1e3 * C["present"]["frozen"][0][0],
+                                  "%.1f" % (100 * recal_low), nval(clock_recal["present_pump"]), nval(clock_recal["split_pump"]), nval(n7)))
+    values.update(op_clock="%.2f" % op["clock_field_G"], op_B_from="%.0f" % (1e3 * C["present"]["frozen"][0][0]), op_field_text=field_text)
+    # an extinction of 10 dB, as an incoherent estimate
+    ext = {k: C[k]["extinction"] for k in OPTICS_ORDER}
+    pump_impurity = ext["present_pump"]["rates_per_s"]["1,-1"]["dark-state pump impurity"]
+    if not (pump_impurity == max(ext["present_pump"]["rates_per_s"]["1,-1"].values())
+            and min(ext[k]["n_10ms"] / C[k]["n_10ms"] for k in op["control_of"]) > max(ext[k]["n_10ms"] / C[k]["n_10ms"]
+                                                                                     for k in op["control_of"].values())):
+        raise ValueError("the page states that the impure pump excites |1,-1> most, and that the pump makes the optics less tolerant")
+    if not max(e["pairs_above"] for e in ext.values()) > 0:
+        raise ValueError("the page states that the impurities form pairs of tones above the limit of the Raman coupling")
+    values.update(op_ext_db="%.0f" % op["extinction_dB"], op_ext_pump_rate=two_figures(pump_impurity),
+                  op_ext_pairs="%d" % max(e["pairs_above"] for e in ext.values()),
+                  **{"op_ext_" + k: factor(ext[k]["n_10ms"] / C[k]["n_10ms"]) for k in ("present", "present_pump")})     # the page quotes the present optics
+    xt = ["| Configuration | ⟨n⟩ after 10 ms | ⟨n⟩ at %.0f dB | Factor | Impurity that excites \\|1,−1⟩ fastest | Its rate (s⁻¹) |"
+          % op["extinction_dB"], "|---|---|---|---|---|---|"]
+    for k in OPTICS_ORDER:
+        tone, rate = max(ext[k]["rates_per_s"]["1,-1"].items(), key=lambda q: q[1])
+        xt.append("| %s | %s | %s | %s | %s | %s |" % (names[k][:1].upper() + names[k][1:], nval(C[k]["n_10ms"]), nval(ext[k]["n_10ms"]),
+                                                     factor(ext[k]["n_10ms"] / C[k]["n_10ms"]), tone.replace(" impurity", ""),
+                                                     two_figures(rate)))
+    # the restarts from each optimum
+    moved = [k for k in OPTICS_ORDER if not C[k]["restart"]["ends_where_it_began"]]
+    for k in moved:
+        r = C[k]["restart"]
+        if r["moved_coordinates"] != [4] or not (r["n_10ms"] < r["search_n_10ms"]) or abs(r["n_10ms"] / r["search_n_10ms"] - 1) > 1e-3:
+            raise ValueError("the page states that a restart that moves changes f_A alone and lowers <n> by less than 0.1 percent")
+    if moved != ["present_pump"]:
+        raise ValueError("the page states that the restart of the present optics with the pump alone moves")
+    r = pp["restart"]
+    values.update(op_restart_same="%d" % (len(OPTICS_ORDER) - len(moved)), op_restart_from=signed(pp["x"][4], 1),
+                  op_restart_to=signed(r["x"][4], 1), op_restart_gain="%.2f" % (100 * (1 - r["n_10ms"] / r["search_n_10ms"])))
+    return values, {"optics_heat": "\n".join(heat), "optics_rates": "\n".join(rt), "optics_options": "\n".join(opts),
+                    "optics_settings": "\n".join(st), "optics_tolerances": "\n".join(tol),
+                    "optics_extinction": "\n".join(xt)}
 
 
 def root_content(root):
@@ -974,6 +1187,11 @@ def headline_content(root):
         th_values, th_blocks = thermometry_content(path)
         values.update(th_values)
         blocks.update(th_blocks)
+    path = os.path.join(root, "images", "optics.json")             # the optics of the cooling light on the axis, docs/OPTICS.md
+    if os.path.exists(path):
+        op_values, op_blocks = optics_content(path)
+        values.update(op_values)
+        blocks.update(op_blocks)
     r10 = os.path.join(root, "10_trajectories", "results")
     if os.path.exists(os.path.join(r10, "optimum.json")):         # the cloud as trajectories against one atom on the axis
         values["cloud_factor"] = factor(O.load(r10, "optimum.json")["n_10ms"] / o7["n_10ms"])

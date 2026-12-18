@@ -2,7 +2,7 @@
 
 [← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
-**Research objective.** One laser, one electro-optic modulator (EOM) and a retro-reflection through an acousto-optic modulator make all four tones. The tones are tied together through f_EOM, f_A and the back-reflection R ≤ 0.5. Separating the probe and the control before the fiber would free their powers and frequencies without the back-reflection. [Design choices](../DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift) lists the configurations that do so. How much of the cost of the tied tones would each recover for the cloud?
+**Research objective.** One laser, one electro-optic modulator (EOM) and a retro-reflection through an acousto-optic modulator make all four tones. The tones are tied together through f_EOM, f_A and the back-reflection R ≤ 0.5. Separating the probe and the control before the fiber would free their powers and frequencies without the back-reflection. [Design choices](../DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift) lists the configurations that do so. [Optics on the fiber axis](../docs/OPTICS.md) computes one of them for one atom on the axis, with the probe from an EOM in its own arm. How much of the cost of the tied tones would each recover for the cloud?
 
 **Physical model.** With the tones of [Appendix B of chapter 4](../04_eom_aom/APPENDIX.md#b-acousto-optic-modulator-and-back-reflection) and the line strengths 1/12 and 1/4 of the probe and control legs ([Sect. 0.17 of chapter 0](../00_theory/README.md#017-light-along-the-fiber-and-its-selection-rules)), the probe ratio is fixed by the index and the back-reflection,
 

@@ -30,10 +30,10 @@ drawing breaking a rule. Each rule has a test in selftest().
     Stark shift, Z its Zeeman shift, and Y = X + S + Z from the unshifted transition. Transitions beyond the drawn range are listed below
     the arrows. No two texts overlap.
  7. A single-photon resonance (|Delta| < Gamma) and a two-photon resonance of two tones (|delta| < TWO_PHOTON_MHZ) are marked.
- 8. One color per tone (core.style.COLOR), the same in every figure: the four colors of core.style.TONE_PALETTE, blue and bluish green
+ 8. One color per tone (core.style.COLOR), the same in every figure: the colors of core.style.TONE_PALETTE, blue and bluish green
     of the Okabe-Ito palette for the control and the probe, olive and indigo of P. Tol's muted scheme for the repumpers, distinct from each
-    other, from the blue of the control and from the colors of the dark states. Each tone is a band of the electro-optic modulator
-    traveling in one direction (core.style.TONES).
+    other, from the blue of the control and from the colors of the dark states, and the sky blue of the Okabe-Ito palette for the dark-state
+    pump of the optics page. Each tone is a band of the electro-optic modulator traveling in one direction (core.style.TONES).
  9. Arrow width proportional to the Rabi frequency of its path, the quadrature sum of those of its transitions, W_MAX_PT for the
     strongest; the arrows are half transparent, and the legend shows the widths of round values of Omega/2pi in one entry.
 10. Light traveling forward (+z) is solid, backward (-z) is dashed, with dashes and gaps of DASH_PT whatever the width of the arrow.
@@ -499,9 +499,13 @@ def _settings_text(st):
     legend defines (_conventions). With st["split"], the scheme of a split page (core.figures.scheme_drawing with table_apart), each quantity
     is joined to its value by no-break spaces, so that the wrapping of the text never separates them"""
     pair = (lambda s: s.replace(" ", "\u00a0")) if st.get("split") else (lambda s: s)
-    return ("EOM: %s, index %s. AOM: frequency shift %s in a double pass, at the drive frequency %s. Back-reflection %s"
+    text = ("EOM: %s, index %s. AOM: frequency shift %s in a double pass, at the drive frequency %s. Back-reflection %s"
             % (pair("f$_{EOM}$ = %.0f MHz" % st["eom_MHz"]), pair("β = %.3f" % st["beta"]), pair("f$_A$ = %s MHz" % _signed(st["aom_MHz"], 0)),
                pair("|f$_A$|/2 = %.0f MHz" % (0.5 * abs(st["aom_MHz"]))), pair("R = %.2f" % st["R"])))
+    if "second_MHz" in st:      # a second drive of the EOM, whose +1 sideband is the dark-state pump (docs/OPTICS.md)
+        text += (". Second drive of the EOM: %s, index %s" % (pair("f$_2$ = %.0f MHz" % st["second_MHz"]),
+                                                               pair("β$_2$ = %.4f" % st["second_beta"])))
+    return text
 
 
 def _further_deltas(dr):
@@ -3884,7 +3888,7 @@ def selftest(verbose=True):
     tn3[1].name = "control"
     ok &= _expect_refusal(8, lambda: draw(ax, lv, tn3, B, U))
     colors = [style.tone_color(n).lower() for n in style.TONES]
-    ok &= len(set(colors)) == len(style.TONES) == 4 and not set(colors) & {c.lower() for c in DARK_COLORS} and \
+    ok &= len(set(colors)) == len(style.TONES) == 5 and not set(colors) & {c.lower() for c in DARK_COLORS} and \
         all(c in [v.lower() for v in style.TONE_PALETTE] for c in colors)
     saved = dict(style.COLOR)
     try:                                                # two tones of one color, and a tone in the color of a dark state, are refused
