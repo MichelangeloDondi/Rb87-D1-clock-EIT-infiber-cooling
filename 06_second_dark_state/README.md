@@ -4,7 +4,7 @@
 [← 5. Zeeman and Stark shifts](../05_stark_zeeman/README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [7. F′ = 1 interference →](../07_f1_interference/README.md)
 <!-- end nav -->
 
-The probe and the control drive a second Λ system |1,0⟩ → |2′,+1⟩ ← |2,+2⟩. Chapters 3 to 5 treat it incoherently. This chapter treats it coherently and makes the axial field a setting of either sign. The field moves the second two-photon resonance against that of the clock pair. Near zero field (B = <!--v:B-->+52 mG<!--/v-->) the narrow resonances of both Λ systems lie on the red sideband and both pairs cool. Re-optimizing lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain-->5.5<!--/v--> (Table 6.1).
+The probe and the control drive a second Λ system |1,0⟩ → |2′,+1⟩ ← |2,+2⟩. Chapters 3 to 5 treat it incoherently. This chapter treats it coherently and makes the axial field a setting of either sign. The field moves the second two-photon resonance against that of the clock pair. Near zero field (B = <!--v:B-->+52 mG<!--/v-->) the narrow resonances of both Λ systems lie on the red sideband and both pairs cool. Double-EIT cooling uses two dark resonances of one tripod system, and the second cancels the heating on the blue sideband [1, 2]. Here the two resonances belong to two Λ systems, and each cools the atoms in its own ground states. Re-optimizing lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain-->5.5<!--/v--> (Table 6.1).
 
 <!-- begin result -->
 With the settings optimized for the initial temperature of 200/30 µK (radial/axial), the mean axial occupation ⟨n⟩ falls from 1.680 to 5.0 × 10⁻³ in 10 ms. After 10 ms 99.6 percent of the atoms are in the axial ground level. At the settings of the optimum of chapter 5, the refinement of this chapter alone raises ⟨n⟩ after 10 ms by 7.4 percent. ⟨n⟩ after 10 ms goes from 2.5 × 10⁻² to 2.7 × 10⁻², and re-optimizing the settings brings it to 5.0 × 10⁻³ (Table 6.1).
@@ -343,3 +343,8 @@ At the settings of the optimum for 200/30 µK, the initial temperatures of 100/1
 [Chapter 7](../07_f1_interference/README.md) adds the paths of both Λ systems through F′ = 1, which interfere with those through F′ = 2.
 
 The derivations behind this chapter are in its [appendix](APPENDIX.md), and its numerical checks in its [validation](VALIDATION.md).
+
+## References
+
+1. J. Evers and C. H. Keitel, Europhys. Lett. **68**, 370 (2004).
+2. M. Qiao, Y. Wang, Z. Cai, B. Du, P. Wang, C. Luan, W. Chen, H.-R. Noh, and K. Kim, Phys. Rev. Lett. **126**, 023604 (2021).

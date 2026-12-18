@@ -17,13 +17,15 @@ Frequencies are quoted as ν = ω/2π, with the symbols of the table. A detuning
 
 ## Cooling scheme
 
-Raman sideband cooling of ⁸⁵Rb inside a hollow-core fiber has reached ⟨n⟩ = 0.25 [Leong 2020]. This study designs for the fiber a scheme that has not been used there, continuous cooling by electromagnetically induced transparency (EIT). The table lists the cooling reported inside hollow-core fibers.
+Raman sideband cooling of ⁸⁵Rb inside a hollow-core fiber has reached ⟨n⟩ = 0.25 [Leong 2020]. This study designs for the fiber a scheme that has not been used there, continuous cooling by electromagnetically induced transparency (EIT). The table lists the cooling reported inside hollow-core fibers, beside EIT cooling in a free-space lattice and near an optical nanofiber.
 
 | Motion and method | Result |
 |---|---|
+| ⁸⁸Sr in an 813 nm lattice inside a hollow-core fiber, laser cooling | during the transport and by Doppler and sideband cooling on the 689 nm line in the lattice, with no ⟨n⟩ reported [Okaba 2014] |
 | Axial motion of ⁸⁵Rb in an 821 nm lattice inside a hollow-core fiber, Raman sideband cooling | ⟨n⟩ from 3.3 to 0.25 in 120 cycles of pulses [Leong 2020] |
 | Radial motion, gray molasses with delta-kick cooling | 1.1 µK [Wang 2022] |
 | Atoms in a free-space lattice, EIT cooling | a quantum gas after 10 ms of cooling [Xin 2025] |
+| Cs atoms trapped near an optical nanofiber, EIT cooling with free-space or guided light | the storage time in the trap raised to 400 ms [Pache 2026] |
 
 In that work the radial cooling improved the sensitivity of an atom interferometer inside the fiber by three orders of magnitude.
 
@@ -87,7 +89,7 @@ The apparatus traps ⁸⁷Rb, and the isotope suits EIT cooling better on three 
 | Ground hyperfine splitting [Steck] | 6.835 GHz | 3.036 GHz |
 | Ground sublevels | 8 | 12 |
 
-The ground hyperfine splitting of ⁸⁷Rb keeps each tone more than twice as far from the transitions of the other ground hyperfine level. The scattering by these couplings falls as the square of the detuning. At the optimum of chapter 7 they already account for half of the rate at which the light excites |1,−1⟩, the state that holds the dark state ([chapter 7](07_f1_interference/README.md#clock-state-light-shifts-and-scattering)). The nuclear spin 3/2 of ⁸⁷Rb gives fewer ground sublevels, and so fewer sublevels into which an atom can leak. And its clock pair |1,−1⟩, |2,+1⟩ is a standard qubit of trapped-atom clocks and memories. The isotope ⁸⁵Rb is the more abundant one, about 72 percent of natural rubidium. It is also the one cooled in a fiber so far [Leong 2020]. The [planned chapter on the D2 line, ⁸⁵Rb and Cs](planned/32_d2_rb85_cs.md) will compute them.
+The ground hyperfine splitting of ⁸⁷Rb keeps each tone more than twice as far from the transitions of the other ground hyperfine level. The scattering by these couplings falls as the square of the detuning. At the optimum of chapter 7 they already account for half of the rate at which the light excites |1,−1⟩, the state that holds the dark state ([chapter 7](07_f1_interference/README.md#clock-state-light-shifts-and-scattering)). The nuclear spin 3/2 of ⁸⁷Rb gives fewer ground sublevels, and so fewer sublevels into which an atom can leak. And its clock pair |1,−1⟩, |2,+1⟩ is a standard qubit of trapped-atom clocks and memories. The isotope ⁸⁵Rb is the more abundant one, about 72 percent of natural rubidium. It is also the rubidium isotope cooled inside a fiber so far [Leong 2020]. The [planned chapter on the D2 line, ⁸⁵Rb and Cs](planned/32_d2_rb85_cs.md) will compute them.
 
 ⁸⁵Rb would make the light simpler. Its 3.036 GHz splitting lies within reach of a combination of acousto-optic modulators. The cooling needs a fraction of a microwatt at the atoms, which leaves room for the low diffraction efficiency of acousto-optic modulators at frequencies of hundreds of MHz. The table compares this light with that of the present scheme.
 
@@ -356,9 +358,11 @@ The back-reflection needs a double pass through the AOM and a coupling back into
 | Filter cavity | After the EOM a Fabry–Pérot cavity resonant with the +1 sideband transmits it as the probe. It reflects the carrier as the control | A cavity locked to the sideband, with a linewidth far below f_EOM and no other order of the EOM at a resonance |
 | Injection lock | The laser is split before the EOM. On the modulated branch a second laser is injection locked to the +1 sideband, and its output is the probe. The other branch is the control | A second laser whose free-running frequency stays within the locking range of the sideband |
 
+- [Okaba 2014] S. Okaba, T. Takano, F. Benabid, T. Bradley, L. Vincetti, Z. Maizelis, V. Yampol'skii, F. Nori, and H. Katori, Nat. Commun. **5**, 4096 (2014).
 - [Leong 2020] W. S. Leong, M. Xin, Z. Chen, S. Chai, Y. Wang, and S.-Y. Lan, Nat. Commun. **11**, 5295 (2020).
 - [Wang 2022] Y. Wang, S. Chai, T. Billotte, Z. Chen, M. Xin, W. S. Leong, F. Amrani, B. Debord, F. Benabid, and S.-Y. Lan, Phys. Rev. Research **4**, L022058 (2022).
 - [Xin 2025] M. Xin, W. S. Leong, Z. Chen, Y. Wang, and S.-Y. Lan, Nat. Phys. **21**, 63 (2025).
+- [Pache 2026] L. Pache, A. Glicenstein, P. Schneeweiss, J. Volz, A. Rauschenbeutel, and R. Pennetta, PRX Quantum **7**, 043010 (2026).
 - [Morigi 2000] G. Morigi, J. Eschner, and C. H. Keitel, Phys. Rev. Lett. **85**, 4458 (2000).
 - [Roos 2000] C. F. Roos, D. Leibfried, A. Mundt, F. Schmidt-Kaler, J. Eschner, and R. Blatt, Phys. Rev. Lett. **85**, 5547 (2000).
 - [Monroe 1995] C. Monroe, D. M. Meekhof, B. E. King, S. R. Jefferts, W. M. Itano, D. J. Wineland, and P. Gould, Phys. Rev. Lett. **75**, 4011 (1995).

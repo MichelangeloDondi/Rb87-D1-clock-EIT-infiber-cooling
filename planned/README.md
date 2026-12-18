@@ -4,7 +4,7 @@
 
 [Chapter 10](../10_trajectories/README.md) provides the reference trajectory model. Part IV will test additional coupling and loss mechanisms. Part V will examine how the initial temperature and the transverse profiles of the lattice and cooling beams affect the cloud. Part VI will compare cooling schemes and assess subsequent manipulation of the atoms.
 
-Each proposal specifies a calculation, its numerical checks and the measurement it would inform. Numerical values from completed chapters serve as reference conditions.
+Each of the <!--v:planned_count-->twenty-four<!--/v--> proposals specifies a calculation, its numerical checks and the measurement it would inform. Numerical values from completed chapters serve as reference conditions.
 
 <!-- begin planned_index -->
 **Part IV. Two-tone modulation and additional coupling mechanisms** (each from chapter 10, the reference design)

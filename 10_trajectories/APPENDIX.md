@@ -22,7 +22,7 @@ which [`core/trajectories.py`](../core/trajectories.py) evaluates through the ei
 p_k = \frac{w_k \lVert (A \otimes M_k)\psi \rVert^2}{\langle\psi|K_b|\psi\rangle},
 ```
 
-and the state becomes the normalized (A ⊗ M_k)ψ in the target block t. The probabilities sum to one less the probability of a recoil above the kept axial levels, which removes the atom. At a fixed radius the mean over the trajectories of the normalized projector |ψ⟩⟨ψ|/⟨ψ|ψ⟩ obeys the master equation [1, 2]. The mean of ⟨n⟩ therefore converges to the value of the master equation as the inverse square root of the number of trajectories. Fig. 10.2a tests it for two atoms at rest ([Validation of the quasi-static approximation](README.md#validation-of-the-quasi-static-approximation)).
+and the state becomes the normalized (A ⊗ M_k)ψ in the target block t. The probabilities sum to one less the probability of a recoil above the kept axial levels, which removes the atom. At a fixed radius the mean over the trajectories of the normalized projector |ψ⟩⟨ψ|/⟨ψ|ψ⟩ obeys the master equation [1–4]. The mean of ⟨n⟩ therefore converges to the value of the master equation as the inverse square root of the number of trajectories. Fig. 10.2a tests it for two atoms at rest ([Validation of the quasi-static approximation](README.md#validation-of-the-quasi-static-approximation)).
 
 Each trajectory starts in |1,−1⟩ with an axial level drawn from the thermal distribution of its starting site at the initial axial temperature. The mean over these pure initial states is the thermal density matrix of chapters 8 and 9.
 
@@ -34,7 +34,7 @@ The atoms start at the positions and velocities of the orbits and starting phase
 F(r) = -V'(r)\left[1 - \langle\psi|\sin^2(k_t z)|\psi\rangle\right], \qquad V(r) = U\left[1 - p(r)\right].
 ```
 
-The expectation is taken in the axial state ψ of the trajectory, its coherences between axial levels included. This is the Hellmann–Feynman theorem, with the state held fixed over a step. The equations are integrated by the velocity Verlet method [3]. A photon replaces the axial state, and the force follows the new state from the next step on. The radial velocity is not adjusted. The energy a cooling photon takes from the axial motion is therefore not returned to the radial motion. A photon emitted with the cosine u on the fiber axis carries the transverse momentum ħk√(1 − u²). The emission pattern of every channel is symmetric about the axis, which is the direction of the magnetic field. The azimuth φ of the photon is therefore uniform, and the atom recoils by the velocity
+The expectation is taken in the axial state ψ of the trajectory, its coherences between axial levels included. This is the Hellmann–Feynman theorem, with the state held fixed over a step. The equations are integrated by the velocity Verlet method [5]. A photon replaces the axial state, and the force follows the new state from the next step on. The radial velocity is not adjusted. The energy a cooling photon takes from the axial motion is therefore not returned to the radial motion. A photon emitted with the cosine u on the fiber axis carries the transverse momentum ħk√(1 − u²). The emission pattern of every channel is symmetric about the axis, which is the direction of the magnetic field. The azimuth φ of the photon is therefore uniform, and the atom recoils by the velocity
 
 ```math
 \Delta\mathbf{v} = -v_R \sqrt{1 - u^2} (\cos\varphi, \sin\varphi), \qquad v_R = \frac{h}{m\lambda}.
@@ -57,7 +57,7 @@ An atom is lost in three ways, each counted with its cause. It reaches the wall 
 
 ## D. Statistics
 
-The atoms of the cloud are the orbits and starting phases of chapter 9, with the weights w_a. Atom a receives N_a trajectories in proportion to w_a and at least two. Let S_aj be 1 while the trajectory j of atom a is still trapped and 0 after its loss. Let X_aj be its ⟨n⟩ while it is trapped and 0 after. The ⟨n⟩ of the cloud at the time t is the ratio of two stratified means [4],
+The atoms of the cloud are the orbits and starting phases of chapter 9, with the weights w_a. Atom a receives N_a trajectories in proportion to w_a and at least two. Let S_aj be 1 while the trajectory j of atom a is still trapped and 0 after its loss. Let X_aj be its ⟨n⟩ while it is trapped and 0 after. The ⟨n⟩ of the cloud at the time t is the ratio of two stratified means [6],
 
 ```math
 \bar n(t) = \frac{1}{D}\sum_a w_a \bar X_a, \qquad D = \sum_a w_a \bar S_a, \qquad \sigma^2(t) = \sum_a \frac{w_a^2 s_a^2(Z)}{N_a}, \qquad Z_{aj} = \frac{X_{aj} - \bar n S_{aj}}{D}.
@@ -80,6 +80,8 @@ The seeds are fixed in the code, so that a repeated run draws the same random nu
 ## References
 
 1. J. Dalibard, Y. Castin, and K. Mølmer, Phys. Rev. Lett. **68**, 580 (1992).
-2. M. B. Plenio and P. L. Knight, Rev. Mod. Phys. **70**, 101 (1998).
-3. W. C. Swope, H. C. Andersen, P. H. Berens, and K. R. Wilson, J. Chem. Phys. **76**, 637 (1982).
-4. W. G. Cochran, *Sampling Techniques*, 3rd ed. (Wiley, New York, 1977), Chap. 6.
+2. R. Dum, P. Zoller, and H. Ritsch, Phys. Rev. A **45**, 4879 (1992).
+3. K. Mølmer, Y. Castin, and J. Dalibard, J. Opt. Soc. Am. B **10**, 524 (1993).
+4. M. B. Plenio and P. L. Knight, Rev. Mod. Phys. **70**, 101 (1998).
+5. W. C. Swope, H. C. Andersen, P. H. Berens, and K. R. Wilson, J. Chem. Phys. **76**, 637 (1982).
+6. W. G. Cochran, *Sampling Techniques*, 3rd ed. (Wiley, New York, 1977), Chap. 6.
