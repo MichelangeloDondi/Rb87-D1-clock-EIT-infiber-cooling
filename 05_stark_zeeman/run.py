@@ -16,7 +16,8 @@ The model is that of chapter 4 at the magnetic field of 3.229 G along the fiber 
 stationary in the field, and in the 1064 nm lattice: the energies and the dipole matrix elements come from the full diagonalization of the
 hyperfine, Zeeman and Stark terms (core/structure.py). The search for the default start begins at the optimum of chapter 4, with the
 detuning referred to the shifted transition; the colder and hotter starts begin at the optimum of the default start. RUN_WORKERS sets
-the number of processes (default 8; each holds less than 0.2 GB); all stages take about two hours on eight cores.
+the number of processes (default 8; each holds less than 0.2 GB). All stages took about five and a half hours on two
+processes of a ten-core computer that ran other computations.
 """
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")

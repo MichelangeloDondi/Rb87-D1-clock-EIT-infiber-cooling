@@ -17,7 +17,7 @@ The model is the D1 manifold of chapter 3 driven by the four tones of one laser,
 acousto-optic modulator (core.d1.CombProblem). The search for the default start begins at the optimum of chapter 3: the acousto-optic shift
 places the F = 2 repumper where chapter 3 placed it, and the back-reflection gives it the Rabi frequency chapter 3 found, within 0 < R <= 0.5.
 The colder and hotter starts begin at the optimum of the default start. RUN_WORKERS sets the number of processes (default 8; each holds less
-than 0.2 GB); all stages take about two hours on eight cores.
+than 0.2 GB). All stages took about 19 hours on two processes of a ten-core computer that ran other computations.
 """
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")

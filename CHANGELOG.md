@@ -10,6 +10,7 @@ A new page computes the optics of the cooling light for one atom on the fiber ax
 | The configurations, their searches and their figures are new shared code with tests | [`core/optics.py`](core/optics.py), [`tools/optics.py`](tools/optics.py), [Start here](START_HERE.md) |
 | The level schemes draw a dark-state pump in sky blue | [`core/level_scheme.py`](core/level_scheme.py), [`core/style.py`](core/style.py) |
 | The design page, the planned chapters on the pump and on separated tones, and the reproduction page link the new page | [Design choices](DESIGN.md), [optical pumping](planned/13_optical_pumping.md), [separated probe and control](planned/24_separated_probe_control.md), [Reproduction](docs/REPRODUCTION.md) |
+| The reproduction page and the scripts of chapters 4 and 5 give the measured times of their runs | [Reproduction](docs/REPRODUCTION.md), [`04_eom_aom/run.py`](04_eom_aom/run.py), [`05_stark_zeeman/run.py`](05_stark_zeeman/run.py) |
 
 ## 0.5.4
 
