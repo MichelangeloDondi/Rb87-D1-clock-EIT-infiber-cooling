@@ -33,19 +33,19 @@
   "../tools/optics_results/present_pump/optimum.json": "ae91c1d2c6d8e85ff4cd3b6b80ed2f81fa3d28bf3a86e121c62ec4901d4409bb",
   "../tools/optics_results/split/optimum.json": "cf98c24fac67b7ec5f333c014aafa7b94ad058e92c140f0c6a69b6791daf4a10",
   "../tools/optics_results/split_pump/optimum.json": "231eb7dd52d22e9f59ecc09d712026646231532400b65d635e8c99307a3df215",
-  "optics.json": "358b6bd3bd6091926411b5d8d6f1044e7bdae1011b4686ace3c5e19f9da4abe0"
+  "optics.json": "43c5eb095c8c755f01f0035cbe01639fe6d4a87abc830a4d243ab407a24609c4"
  },
  "optics_scheme": {
   "../tools/optics_results/present_pump/optimum.json": "ae91c1d2c6d8e85ff4cd3b6b80ed2f81fa3d28bf3a86e121c62ec4901d4409bb",
   "../tools/optics_results/present_pump/units/times.json": "2a9596505e5abeae37596f877e1e9c0e5f11894a21d21ca76e9ef49bf4f4ebdd",
-  "optics.json": "358b6bd3bd6091926411b5d8d6f1044e7bdae1011b4686ace3c5e19f9da4abe0"
+  "optics.json": "43c5eb095c8c755f01f0035cbe01639fe6d4a87abc830a4d243ab407a24609c4"
  },
  "optics_time": {
   "../tools/optics_results/present/optimum.json": "47c616441db91f54113b5dbda728def56498e2d95413d61c8979fa12fe2bb79e",
   "../tools/optics_results/present_pump/optimum.json": "ae91c1d2c6d8e85ff4cd3b6b80ed2f81fa3d28bf3a86e121c62ec4901d4409bb",
   "../tools/optics_results/split/optimum.json": "cf98c24fac67b7ec5f333c014aafa7b94ad058e92c140f0c6a69b6791daf4a10",
   "../tools/optics_results/split_pump/optimum.json": "231eb7dd52d22e9f59ecc09d712026646231532400b65d635e8c99307a3df215",
-  "optics.json": "358b6bd3bd6091926411b5d8d6f1044e7bdae1011b4686ace3c5e19f9da4abe0"
+  "optics.json": "43c5eb095c8c755f01f0035cbe01639fe6d4a87abc830a4d243ab407a24609c4"
  },
  "setup": {
   "../07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8"
