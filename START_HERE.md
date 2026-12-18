@@ -10,7 +10,7 @@ This guide covers the cooling model, the numerical workflow and the checks requi
 
 <img src="images/setup.png" alt="The optics of the cooling light, the loading of the atoms into the fiber and the end face of the fiber" width="760">
 
-*__README, Fig. 2. The path of the cooling light and the loading of the atoms.__ One 795 nm laser, a fiber electro-optic modulator and a double pass through an acousto-optic modulator give the four tones of the cooling (a and c). The frequency shifts are [derived](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber. In the design a moving 1064 nm lattice carries them into the fiber (b), which guides the light and the atoms in its hollow core (d). The transport into the fiber is under test.*
+*__README, Fig. 2. The path of the cooling light and the loading of the atoms.__ The design makes the four tones of the cooling from one 795 nm laser, with a fiber electro-optic modulator and a double pass through an acousto-optic modulator (a and c). The frequency shifts are [derived](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber. In the design a moving 1064 nm lattice carries them into the fiber (b), which guides the light and the atoms in its hollow core (d). The transport into the fiber is under test.*
 
 <img src="images/headline.png" alt="The mean axial occupation after 10 ms through the chapters" width="760">
 
@@ -144,7 +144,7 @@ git checkout -- config.py
 
 ## Conventions
 
-**Initial temperatures.** The atoms start from a thermal state defined by a radial and an axial temperature. Chapters 1 to 7 optimize the settings for three initial temperatures. The default one is 200 µK radially and 30 µK axially, a colder one 100/15 µK and a hotter one 400/60 µK (radial/axial). Chapters 8, 9 and 10 optimize the settings for the default one. The [planned chapter on the initial temperature](planned/17_initial_temperature.md) optimizes them over a grid of radial and axial temperatures. Each atom starts in \|F = 1, m_F = −1⟩, as after a complete optical pumping. Its axial levels follow a Boltzmann distribution over the bound levels at the axial temperature. From chapter 8 the atoms are thermal in the radial potential at the radial temperature. The cloud keeps the bound atoms whose orbits stay inside its cut ([cloud selection](docs/LIMITATIONS.md#cloud-selection-in-chapters-810)).
+**Initial temperatures.** The atoms start from a thermal state defined by a radial and an axial temperature. Chapters 1 to 7 optimize the settings for three initial temperatures. The default one is 200 µK radially and 30 µK axially, a colder one 100/15 µK and a hotter one 400/60 µK (radial/axial). Chapters 8, 9 and 10 optimize the settings for the default one. The [planned chapter on the initial temperature](planned/17_initial_temperature.md) optimizes them over a grid of radial and axial temperatures. Each atom starts in \|F = 1, m_F = −1⟩, as after a complete optical pumping. Its axial levels follow a Boltzmann distribution over the bound levels at the axial temperature. From chapter 8 the atoms are thermal in the radial potential at the radial temperature. The cloud keeps the bound atoms whose orbits stay inside its cut ([cloud selection](docs/LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)).
 
 | convention | statement |
 |:--|:--|

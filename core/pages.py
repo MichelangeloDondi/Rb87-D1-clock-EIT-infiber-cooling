@@ -758,6 +758,8 @@ def thermometry_content(path):
     pred, mid = reach["prediction"], reach["0.05"]
     atoms = lambda r, eps="0.0001": r["eps_" + eps]["atoms_per_point"]
     nR = pred["eps_0"]["nbar_R"]                                    # the reading of the propagated pulse after 10 ms, without residual
+    if abs(pred["eps_0"]["ratio"] / (1 - pred["eps_0"]["ratio"]) / nR - 1) > 1e-9:
+        raise ValueError("the README states that its sideband ratio of the sampled points reads <n>_R")
     scan = th["area_scan"]
     at_design = min(scan, key=lambda q: abs(q["area"] - b["pulse_area"]))
     scan_nR = [q["nbar_R"] for q in scan]
@@ -780,7 +782,8 @@ def thermometry_content(path):
                   th_axis01="%.2f" % at_design["axis_01"], th_levels="%d" % b["pulse_levels"], th_w01="%.0f" % b["first_spacing_kHz"],
                   th_scan_lo="%.0f" % scan[0]["area"], th_scan_hi="%.0f" % scan[-1]["area"],
                   th_sat="%.1f" % (100 * (max(scan_nR) - min(scan_nR)) / min(scan_nR)),
-                  th_r10="%.1f" % (100 * a["ratio"]), th_blue="%.1f" % b["blue_transfer"], th_red=nval(b["red_transfer"]),
+                  th_r10="%.1f" % (100 * a["ratio"]), th_r10_points="%.2f" % (100 * pred["eps_0"]["ratio"]),
+                  th_blue="%.1f" % b["blue_transfer"], th_red=nval(b["red_transfer"]),
                   th_area="%.1f" % b["pulse_area"], th_rabi="%.0f" % b["raman_peak_kHz"],
                   th_detuning="%.0f" % b["detuning_GHz"], th_b=nval(b["background"]), th_lambda="%.2f" % b["wavelength_nm"],
                   th_drift="%.1f" % (100.0 / b["detuning_GHz"]),

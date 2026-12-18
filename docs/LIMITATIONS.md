@@ -23,7 +23,7 @@ At the optimum of chapter 8 the change is <!--v:start_cloud-->−1<!--/v--> perc
 
 * **The temperatures.** The atoms start in thermal distributions at a default of 200 µK radially and 30 µK axially. The temperature of the atoms after their transport into the fiber is not measured, and its estimates are uncertain ([Apparatus](APPARATUS.md#optical-lattice-and-atom-loading)). Chapters 1 to 7 also start from 100/15 µK and 400/60 µK. The [planned chapter on the initial temperature](../planned/17_initial_temperature.md) varies it in the cloud.
 
-## Cloud selection in chapters 8–10
+## Cloud selection in chapters 8 to 10
 
 * **Which atoms.** Of the thermal distribution in the core, the atoms above the depth of the trap are never trapped. Of the bound atoms, the model follows those whose radial orbits stay inside the radius where the local depth falls to a tenth of its value on the axis. The bound atoms whose orbits reach beyond it are left out. They lie in the shallow edge of the core, where the cooling is weakest. Hence ⟨n⟩ describes the atoms of the inner core. An experiment would also detect those of the edge.
 

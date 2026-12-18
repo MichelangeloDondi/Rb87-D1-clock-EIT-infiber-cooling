@@ -29,7 +29,7 @@ The quantum-trajectory model predicts that EIT cooling brings a thermal cloud at
 | ⟨n⟩ before and after | 3.3 and 0.25 | 2.5 and 1.8 × 10⁻² |
 | Atoms outside the axial ground level | 20 percent, for a thermal distribution | 1.5 percent |
 
-The table sets a computed number beside a measured one, in another isotope and lattice. The design aims an order of magnitude below the present benchmark. The model follows the 51.7 percent of the thermal distribution that is bound in the inner core, and 97.9 percent of them stay trapped ([which atoms](LIMITATIONS.md#cloud-selection-in-chapters-810)). This share is set by the cut of the model and is distinct from a loading efficiency. [Measurements](MEASUREMENT.md) lists the measurements that would test the prediction.
+The table sets a computed number beside a measured one, in another isotope and lattice. The design aims an order of magnitude below the present benchmark. The model follows the 51.7 percent of the thermal distribution that is bound in the inner core, and 97.9 percent of them stay trapped ([which atoms](LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)). This share is set by the cut of the model and is distinct from a loading efficiency. [Measurements](MEASUREMENT.md) lists the measurements that would test the prediction.
 
 ## Motional populations and spatial confinement
 

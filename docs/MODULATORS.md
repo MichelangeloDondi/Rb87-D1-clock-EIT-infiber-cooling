@@ -55,6 +55,8 @@ The 1064 nm lattice also uses AOMs, one in each beam. They run near 110 MHz. A s
 
 ## The path of the cooling light
 
+The cooling light follows a designed path from one 795 nm laser to the fiber.
+
 | element | role |
 |:--|:--|
 | isolator | protects the laser from the light returning through the fiber |
