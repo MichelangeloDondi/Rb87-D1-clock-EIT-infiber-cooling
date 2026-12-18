@@ -1443,8 +1443,9 @@ def setup_figure(root):
     for label, x0, x1 in boxes:
         ax2.add_patch(FancyBboxPatch((x0, yr - 0.33), x1 - x0, 0.66, fc="white", **kw))
         ax2.text(0.5 * (x0 + x1), yr, label, va="center", **text)
-    for x0, x1 in ((2.1, 2.45), (3.3, 3.65)):                         # the carrier alone, from the laser to the modulator
-        ax2.plot([x0, x1], [yr, yr], color=style.COLOR["control"], lw=1.1)
+    pad = 0.03                                                          # the round boxes extend pad beyond their corners
+    for x0, x1 in ((2.1 + pad, 2.45 - pad), (3.3 + pad, 3.65 - pad)):     # the carrier alone, from the laser to the modulator
+        ax2.plot([x0, x1], [yr, yr], color=style.COLOR["control"], lw=1.1, solid_capstyle="butt")
         ax2.plot([0.5 * (x0 + x1)], [yr], marker="<", color=style.COLOR["control"], **head)
 
     def mirror(c, s, back, half=0.26, n=5):
@@ -1500,7 +1501,7 @@ def setup_figure(root):
     # the 795 nm beams from the modulator to the AOM, through M1 and M2, with an arrowhead on each of their three legs
     for h, tone in ((0.08, "control"), (0.17, "F = 1 repumper"), (-0.08, "F = 2 repumper"), (-0.17, "probe")):
         back = h < 0
-        path = [(xe, yr - h), (xm - h, yr - h), (xm - h, yc + h), (xa0, yc + h)]
+        path = [(xe - pad, yr - h), (xm - h, yr - h), (xm - h, yc + h), (xa0, yc + h)]
         ax2.plot(*np.transpose(path[::-1] if back else path), color=style.COLOR[tone], lw=1.1, ls=style.DASHED if back else "-",
                  solid_capstyle="butt", zorder=3)
         ax2.plot([0.5 * (xm + 0.17 + xe)], [yr - h], marker=">" if back else "<", color=style.COLOR[tone], **head)
@@ -1516,12 +1517,12 @@ def setup_figure(root):
     ax2.add_patch(Ellipse(L, width=0.13, height=0.85, angle=np.rad2deg(tilt), fc="#DDEEF8", ec=style.FRAME, lw=0.6))
     ax2.text(*(L + 0.47 * dn), "L3", va="bottom", **text)
     # the undiffracted order: straight on to the lens, then parallel to the deflected beam, to the block near the focal plane
-    zero = [o, o + (fl / np.cos(tilt)) * np.array([1.0, 0.0]), F - 0.22 * fl * du - fl * np.tan(tilt) * dn]
+    zero = [o, o + (fl / np.cos(tilt)) * np.array([1.0, 0.0]), F - 0.25 * du - fl * np.tan(tilt) * dn]
     ax2.plot(*np.transpose(zero), color=style.LIGHT, lw=1.4, solid_capstyle="butt", zorder=2)
-    B = zero[-1] + 0.03 * du
-    ax2.add_patch(Polygon([B + a * 0.035 * du + b * 0.07 * dn for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True,
+    B = zero[-1] + 0.05 * du
+    ax2.add_patch(Polygon([B + a * 0.05 * du + b * 0.12 * dn for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True,
                           fc=style.INK, ec="none", zorder=4))                       # the block
-    ax2.text(*(B - 0.12 * dn), "block", ha="right", va="top", fontsize=style.TEXT_MIN_PT)
+    ax2.text(*(B - 0.19 * dn), "block", ha="right", va="top", fontsize=style.TEXT_MIN_PT)
     Q = o + 0.5 * fl * du                                                     # the quarter-wave plate
     ax2.add_patch(Polygon([Q + a * 0.035 * du + b * 0.26 * dn for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True, **plate))
     ax2.text(*(Q + 0.31 * dn), "λ/4", va="bottom", **text)
@@ -1533,19 +1534,21 @@ def setup_figure(root):
         ax2.plot([p0[0], p1[0]], [p0[1], p1[1]], color=style.INK, lw=0.5)
     ax2.text(*(F + 0.42 * dn), "M3", va="bottom", **text)
     ax2.text(*(L - 0.62 * dn + 0.25 * du), "cat's eye:\nM3 at the\nfocus of L3", va="top", **text)
-    v = o - 0.17 * dn                                                          # the deflection theta, from the lowest line of the
+    v = o - 0.17 / np.cos(tilt) * np.array([0.0, 1.0])                         # the deflection theta, from the lowest line of the
     ax2.plot([v[0], v[0] + 0.3], [v[1], v[1]], color=style.INK, lw=0.5, ls=(0, (1.0, 1.5)))     # bundle and the direction before it
     ax2.add_patch(matplotlib.patches.Arc(v, 0.5, 0.5, theta1=0.0, theta2=np.rad2deg(tilt), color=style.INK, lw=0.6))
     ax2.text(v[0] + 0.3, v[1] - 0.04, "θ", va="top", **text)
     # between the modulator and the mirror, after one pass, the carrier and the sideband shifted by f_A/2: on the way to the mirror (solid)
-    # at the heights +a, back from it (dashed) at -a, parallel to the deflected beam before the lens and through the focus after it
+    # at the heights +a, back from it (dashed) at -a, parallel to the deflected beam before the lens and through the focus after it. Each
+    # line starts on the face of the modulator (x = xa1), which the deflected beam crosses at an angle
     ang = np.rad2deg(tilt)
     for a, band in ((0.17, "sideband"), (0.08, "carrier")):
         color = style.COLOR["%s, one AOM pass" % band]
-        for sgn, ls, rot, f in ((1, "-", ang - 90, 0.25), (-1, style.DASHED, ang + 90, 0.25)):
-            path = [o + sgn * a * dn, L + sgn * a * dn, F]
+        for sgn, ls, rot, f in ((1, "-", ang - 90, 0.68), (-1, style.DASHED, ang + 90, 0.68)):     # heads between the plate and L3
+            start = o + sgn * a * (dn + np.tan(tilt) * du)
+            path = [start, L + sgn * a * dn, F]
             ax2.plot(*np.transpose(path), color=color, lw=1.1, ls=ls, solid_capstyle="butt", zorder=3)
-            ph = o + sgn * a * dn + f * fl * du
+            ph = start + f * fl * du
             ax2.plot([ph[0]], [ph[1]], marker=(3, 0, rot), color=color, **head)
     # the legend, beside the row of the laser
     rows = ((yc + 3.0, dict(color=style.INK, lw=0.9), "forward, +z, σ⁻: the control and the F = 1 repumper"),
