@@ -248,7 +248,7 @@ Which beam travels downward does not matter for the cooling. Turning the apparat
 R = T_\mathrm{dp}e^{-2\kappa\ell}.
 ```
 
-This ratio is highest with the retro-reflection at the end nearer the atoms.
+This ratio is highest with the retro-reflection at the end nearer the atoms. The transmission of the fiber in the vacuum chamber at 1064 nm fell from above 50 percent to about 20 percent within six months ([Apparatus](docs/APPARATUS.md#the-guided-mode)). Only the loss between the atoms and the retro-reflecting end and the coupling back into the fiber enter R. Both remain to be measured at 795 nm.
 
 ## Sign of the acousto-optic frequency shift
 

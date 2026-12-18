@@ -32,7 +32,7 @@ The atoms are cooled in a magneto-optical trap (Fig. 4) and an optical molasses,
 
 *__Fig. 5. The fiber face.__ (a) Guided 1064 nm light in the test fiber of Fig. 6 under my microscope. (b) The core under a second camera ([processing](docs/APPARATUS.md#independent-imaging-of-the-test-fiber)). (c) The core in LED light under my microscope ([dimensions](docs/APPARATUS.md#the-guided-mode)).*
 
-In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission at 6.5 W (Figs. 6 and 7). At 10 W the transmission was slightly lower (Figs. 8 and 9). I aligned the fiber in the vacuum chamber under a horizontal microscope of about 40× magnification, with the transmitted power read in real time ([alignment](docs/APPARATUS.md#the-guided-mode)).
+The fiber in the vacuum chamber is about 1.5 m long. I designed and characterized the coupling at both of its ends and aligned it under a horizontal microscope of about 40× magnification, with the transmitted power read in real time. Its transmission at 1064 nm first exceeded 50 percent and fell to about 20 percent within six months ([guided mode](docs/APPARATUS.md#the-guided-mode)). In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission at 6.5 W (Figs. 6 and 7). At 10 W the transmission was slightly lower (Figs. 8 and 9).
 
 ![The guided 1064 nm light, against a Gaussian and a rounded hexagonal mode, with the residuals of both fits](images/apparatus/profiles/6.5W__20_3d.png)
 
