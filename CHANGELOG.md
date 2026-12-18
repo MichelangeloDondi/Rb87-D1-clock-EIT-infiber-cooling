@@ -13,7 +13,8 @@ A new page computes the optics of the cooling light for one atom on the fiber ax
 | The reproduction page and the scripts of chapters 4 and 5 give the measured times of their runs | [Reproduction](docs/REPRODUCTION.md), [`04_eom_aom/run.py`](04_eom_aom/run.py), [`05_stark_zeeman/run.py`](05_stark_zeeman/run.py) |
 | Fig. 2a and the start page state that the 795 nm optics of the cooling light are a design | [README](README.md#apparatus), [Start here](START_HERE.md), [The modulators](docs/MODULATORS.md#the-path-of-the-cooling-light) |
 | The README reads the sideband ratio from the sums over the sampled points, which give ⟨n⟩_R. It states that the atoms of a point are summed over repeated shots | [README](README.md), [Sideband thermometry](docs/THERMOMETRY.md) |
-| The caption of Fig. 3 states the origin of its axes. Ranges of figures, parts and chapters are written with "to" | [README](README.md#apparatus), [Limitations](docs/LIMITATIONS.md#cloud-selection-in-chapters-8-to-10) |
+| Fig. 3 shows a square of the camera frame centered on the column of atoms, and its caption states the origin of its axes. Ranges of figures, parts and chapters are written with "to" | [README](README.md#apparatus), [`tools/lattice_image.py`](tools/lattice_image.py), [Limitations](docs/LIMITATIONS.md#cloud-selection-in-chapters-8-to-10) |
+| The acknowledgments thank the two supervisors of the PhD and name a first study of EIT cooling. The image of Fig. 3 is credited in its caption | [README](README.md#acknowledgments) |
 
 ## 0.5.4
 

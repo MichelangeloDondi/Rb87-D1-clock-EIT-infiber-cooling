@@ -9,9 +9,10 @@ frame has N_COLS x N_ROWS camera pixels. The tick marks of the figure place each
 of each color. The value of a camera pixel is the color at the center of its cell, mapped to the nearest of the 256 colors of magma
 and then through the color bar. The cells of the first and last columns are read one figure pixel inward, clear of the frame.
 
-The figure is drawn again with one scale on both axes, UM_PER_PX micrometers per camera pixel at the atoms. It keeps HALF_MM on each
-side of the column of atoms, and the columns cut away hold background only (checked by the self-test). x runs across the lattice from
-the center of the column, and z along the lattice from the bottom edge of the frame.
+The figure is drawn again with one scale on both axes, UM_PER_PX micrometers per camera pixel at the atoms. It keeps a square of the
+frame, as many columns as the frame has rows, centered on the bright axis of the column of atoms: the peak of its profile across the
+frame. The columns cut away hold background only (checked by the self-test). x runs across the lattice from the bright axis, and z along
+the lattice from the bottom edge of the frame.
 """
 
 import argparse
@@ -41,7 +42,6 @@ BAR_TICKS = {30: 69.5, 20: 281.5, 10: 494.5, 0: 707.5, -10: 919.5}      # figure
 BAR_COLS, BAR_ROWS = (1505, 1530), (10, 1111)   # the part of the color bar read for its scale
 SOURCE_CMAP = "magma"
 UM_PER_PX = 11.0                                 # the scale of the imaging at the atoms, about 11 um per camera pixel
-HALF_MM = 1.5                                    # the half width kept on each side of the column
 CMAP = "inferno"                                 # the color map of the photographs of the fiber face (tools/fiber_figures.py)
 
 
@@ -95,17 +95,25 @@ def frame(fig_rgb=None):
     return values[index], dist
 
 
+def top_columns(data):
+    """the camera columns from the first to the last where the profile across the frame reaches half its maximum, and the profile"""
+    profile = data.mean(axis=0)
+    above = np.flatnonzero(profile >= 0.5 * profile.max())
+    return np.arange(above[0], above[-1] + 1), profile
+
+
 def column_center(data):
-    """the camera column at the center of the atoms, the mean of the profile across the frame over its positive part"""
-    profile = np.clip(data.mean(axis=0), 0.0, None)
-    return float((profile * np.arange(N_COLS)).sum() / profile.sum())
+    """the camera column of the bright axis of the atoms: the vertex of a parabola fitted to the profile above half its maximum"""
+    top, profile = top_columns(data)
+    a, b, _ = np.polyfit(top, profile[top], 2)
+    return float(-b / (2 * a))
 
 
 def crop(data):
-    """the kept columns, HALF_MM on each side of the center of the column"""
+    """the kept columns, N_ROWS of them with their middle at the nearest pixel to the center of the column, so the image is square"""
     c = column_center(data)
-    half = HALF_MM * 1e3 / UM_PER_PX
-    return int(np.ceil(c - half)), int(np.floor(c + half)) + 1, c
+    lo = int(round(c - 0.5 * (N_ROWS - 1)))
+    return lo, lo + N_ROWS, c
 
 
 def draw():
@@ -123,8 +131,8 @@ def draw():
                    vmin=data.min(), vmax=data.max(), aspect="equal")
     ax.set_xlabel("x (mm)")
     ax.set_ylabel("z (mm)")
-    ax.set_xticks(np.arange(-1.5, 1.51, 0.5))
-    ax.set_yticks(np.arange(0.0, 1.31, 0.5))
+    ax.set_xticks(np.arange(-0.5, 0.51, 0.25))
+    ax.set_yticks(np.arange(0.0, 1.26, 0.25))
     cax = fig.add_axes([(left + img_w + 0.15) / width, bottom / height, 0.25 / width, img_h / height])
     cax.set_label("<colorbar>")
     cb = fig.colorbar(im, cax=cax)
@@ -179,6 +187,12 @@ def self_test():
            np.abs(profile[cut]).max() < 4 * noise, "largest %.2f, standard deviation %.2f" % (np.abs(profile[cut]).max(), noise))
     report("the kept columns hold the atoms: the profile peaks above 20 standard deviations inside them",
            profile[lo:hi].max() > 20 * noise, "peak %.1f" % profile[lo:hi].max())
+    top, _ = top_columns(data)
+    report("the bright axis is the peak of the profile: the columns above half its maximum span less than 0.5 mm and hold the vertex",
+           len(top) * UM_PER_PX < 500 and top[0] <= c <= top[-1], "columns %d to %d, vertex %.2f" % (top[0], top[-1], c))
+    mid = 0.5 * (lo + hi - 1)
+    report("the image is square, and its middle lies within half a camera pixel of the bright axis",
+           hi - lo == N_ROWS and abs(mid - c) <= 0.5, "%d columns, middle %.1f, center %.2f" % (hi - lo, mid, c))
     print("all passed" if all(results) else "%d failed" % results.count(False))
     return 0 if all(results) else 1
 

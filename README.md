@@ -22,7 +22,7 @@ The atoms are cooled in a magneto-optical trap (Fig. 4) and an optical molasses,
 
 ![⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip](images/apparatus/atoms_in_lattice_40ms.png)
 
-*__Fig. 3. ⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip.__ The atoms form the bright column along the lattice beams 40 ms after their loading, with the background subtracted. One camera pixel spans about 11 µm at the atoms on both axes. The axis x runs from the center of the column and z from the bottom edge of the frame ([drawing](tools/lattice_image.py)). Image courtesy of L. Razzai and F. Nasoni, University of Bologna.*
+*__Fig. 3. ⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip.__ The atoms form the bright column along the lattice beams 40 ms after their loading, with the background subtracted. One camera pixel spans about 11 µm at the atoms on both axes. The axis x runs from the peak of the profile across the column and z from the bottom edge of the frame ([drawing](tools/lattice_image.py)). Image courtesy of L. Razzai and F. Nasoni, University of Bologna.*
 
 ![The magneto-optical trap through a viewport of the vacuum chamber](images/apparatus/mot_chamber_viewport.jpg)
 
@@ -243,8 +243,8 @@ In Bologna I designed and built a 1064 nm optical conveyor belt to transport the
 
 ## Acknowledgments
 
-I thank Francesco Minardi for the supervision of my PhD and for scientific discussions, and L. Razzai and F. Nasoni for the image of Fig. 3. The experiment is part of CRYST³, which has received funding from the European Union's Horizon 2020 research and innovation programme under grant agreement No 964531. I thank our CRYST³ partners in Bordeaux for the loan of a fiber electro-optic modulator.
+I thank Francesco Minardi and Marco Prevedelli for the supervision of my PhD and for scientific discussions. I thank Valeria Pioli, who began under my supervision a first study of EIT cooling without most constraints of the fiber ([EIT_cooling_simulation](https://github.com/valepioli/EIT_cooling_simulation)). The experiment is part of CRYST³, which has received funding from the European Union's Horizon 2020 research and innovation programme under grant agreement No 964531. I thank our CRYST³ partners in Bordeaux for the loan of a fiber electro-optic modulator.
 
 ## License
 
-MIT ([`LICENSE`](LICENSE)), except the image of Fig. 3.
+MIT ([`LICENSE`](LICENSE)).
