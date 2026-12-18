@@ -9,7 +9,7 @@ authors:
     affiliation: "University of Bologna"
     orcid: "https://orcid.org/0009-0006-9050-2881"
 version: 0.6.0
-date-released: 2026-12-18
+date-released: 2026-12-19
 license: MIT
 repository-code: "https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling"
 keywords:
