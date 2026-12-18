@@ -78,7 +78,7 @@ A cloud cools worse than one atom on the axis. Its atoms of high radial energy s
 
 These times come from `pair_collision_time_s` in [`core/trap.py`](core/trap.py). The function takes upper bounds on the cross section, the relative speed and the density. The scattering length it uses is about 100 a₀ [van Kempen 2002]. The model does not include the light-assisted collisions that the cooling light could drive between two atoms in one site.
 
-Radial cooling with the LP11 and LP21 modes of the fiber is also studied in our group. In its simplest schemes it still does not cool all three directions together. Our group also studies two ways to improve the axial cooling of a cloud. A lattice in the LP02 mode has a narrower central lobe, which holds the atoms where the cooling light varies little ([the planned chapter](planned/27_lattice_lp02.md)). We observed flat-topped profiles of the guided light at 96 to 97 percent transmission ([Fig. 6 of the README](README.md#apparatus)). Such profiles make the lattice and the cooling light nearly uniform across the core ([the planned chapters](planned/README.md)).
+Our group studies two ways to improve the axial cooling of a cloud. A lattice in the LP02 mode has a narrower central lobe, which holds the atoms where the cooling light varies little ([the planned chapter](planned/27_lattice_lp02.md)). We observed flat-topped profiles of the guided light at 96 to 97 percent transmission ([Fig. 6 of the README](README.md#apparatus)). Such profiles make the lattice and the cooling light nearly uniform across the core ([the planned chapters](planned/README.md)).
 
 ## Isotope
 

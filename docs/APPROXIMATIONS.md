@@ -11,7 +11,7 @@ The approximations weigh differently for the three initial temperatures, since a
 | Lamb–Dicke expansion, (2η)²(2⟨n⟩ + 1) ≪ 1, at the thermal ⟨n⟩ of the lattice site | the closed forms of chapter 0, while the master equation from chapter 1 on does not expand | 0.11 | 0.21 | 0.43 |
 | only the bound levels: the start restricted to them, an atom recoiled above them lost | every chapter | highest bound level populated at 9 × 10⁻¹⁶ of the lowest. Lost in 10 ms: < 10⁻⁹ | highest bound level populated at 3 × 10⁻⁸ of the lowest. Lost in 10 ms: 6.2 × 10⁻⁸ | highest bound level populated at 2 × 10⁻⁴ of the lowest. Lost in 10 ms: 9.4 × 10⁻⁵ |
 | atoms on the fiber axis, at the bottom of a site | chapters 1 to 7, while chapters 8 to 10 distribute the atoms across the core | radial rms size 4.7 µm | radial rms size 6.6 µm | radial rms size 9.4 µm |
-| radial motion not cooled | every chapter. Radial cooling with the LP11 and LP21 modes is studied separately | about 626 radial quanta | about 1252 radial quanta | about 2505 radial quanta |
+| radial motion not cooled | every chapter | about 626 radial quanta | about 1252 radial quanta | about 2505 radial quanta |
 
 *Table. The approximations of the model and their weight for each initial temperature. The losses are those of the optimum of chapter 7.*
 <!-- end approximations -->

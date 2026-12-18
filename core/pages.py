@@ -1606,7 +1606,7 @@ def _setup_content(root):
                                                                                        lost_text(lost[st]))),
             "| atoms on the fiber axis, at the bottom of a site | chapters 1 to 7, while chapters 8 to 10 distribute the atoms across the core | %s |"
             % col(lambda st, T: "radial rms size %.1f µm" % trap.radial_spread(T[0])),
-            "| radial motion not cooled | every chapter. Radial cooling with the LP11 and LP21 modes is studied separately | %s |"
+            "| radial motion not cooled | every chapter | %s |"
             % col(lambda st, T: "about %.0f radial quanta" % radial_occupation(T[0], wr))]
     return values, "\n".join(rows) + "\n\n*Table. The approximations of the model and their weight for each initial temperature. The losses are those of the optimum of chapter %d.*" % int(last[:2])
 
