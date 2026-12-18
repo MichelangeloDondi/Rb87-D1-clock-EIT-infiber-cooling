@@ -153,7 +153,7 @@ Every tone of the searches is purely σ⁺ or σ⁻ about the field. An extincti
 | Split optics with the pump | 1.4 × 10⁻³ | 4.0 × 10⁻² | 29 | dark-state pump | 880 |
 <!-- end optics_extinction -->
 
-The impurities raise ⟨n⟩ by a factor of <!--v:op_ext_present-->3.0<!--/v--> in the present optics and <!--v:op_ext_present_pump-->18<!--/v--> with the pump. The σ⁺ part of the pump excites |1,−1⟩ through |1′,0⟩ on resonance, at <!--v:op_ext_pump_rate-->820<!--/v--> s⁻¹ in the present optics. The pump therefore needs a purer polarization than the other tones. The impurities form up to <!--v:op_ext_pairs-->16<!--/v--> pairs of tones above the limit of the Raman coupling, which the model still treats incoherently. These factors are therefore estimates, since they omit the coherent coupling of the two polarizations. [The planned chapter on elliptical polarization](../planned/23_elliptical_polarization.md) computes it.
+The impurities raise ⟨n⟩ by a factor of <!--v:op_ext_present-->3.0<!--/v--> in the present optics and <!--v:op_ext_present_pump-->18<!--/v--> with the pump. The σ⁺ part of the pump excites |1,−1⟩ through |1′,0⟩ on resonance, at <!--v:op_ext_pump_rate-->820<!--/v--> s⁻¹ in the present optics. The pump therefore needs a purer polarization than the other tones. Impure polarizations also raised the cooling limit of a trapped ion by about a factor of 3, through scattering from a fourth level [5]. The impurities form up to <!--v:op_ext_pairs-->16<!--/v--> pairs of tones above the limit of the Raman coupling, which the model still treats incoherently. These factors are therefore estimates, since they omit the coherent coupling of the two polarizations. [The planned chapter on elliptical polarization](../planned/23_elliptical_polarization.md) computes it.
 
 ## The pump from a second drive of the EOM
 
@@ -190,3 +190,4 @@ The last command writes `images/optics.json` and draws Figs. 18 to 20. The table
 2. W. Happer, Rev. Mod. Phys. **44**, 169 (1972).
 3. D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), [steck.us/alkalidata](https://steck.us/alkalidata).
 4. P. Treutlein, P. Hommelhoff, T. Steinmetz, T. W. Hänsch, and J. Reichel, Phys. Rev. Lett. **92**, 203005 (2004).
+5. F. Schmidt-Kaler, J. Eschner, G. Morigi, C. F. Roos, D. Leibfried, A. Mundt, and R. Blatt, Appl. Phys. B **73**, 807 (2001).

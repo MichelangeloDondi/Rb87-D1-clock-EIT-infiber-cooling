@@ -162,15 +162,16 @@ A noise of 1 atom per shot already multiplies the atoms per point after 10 ms by
 
 ## Alternative measurements of axial motion
 
-Three methods read the axial motion without Raman beams. The table lists what each one gives.
+Four methods read the axial motion without Raman beams. The table lists what each one gives.
 
 | Method | What it reads |
 |---|---|
 | A microwave transition with Δm = 0, such as \|1,−1⟩ → \|2,−1⟩ | The carrier alone, since its Lamb–Dicke parameter is <!--v:th_eta_mw-->2 × 10⁻⁶<!--/v-->. It calibrates the axial field. The clock pair itself differs by Δm = 2 and needs a microwave and a radio-frequency photon. |
+| A microwave transition in a slightly state-dependent lattice | Its motional sidebands, since the two states then see different lattices. In a standing wave this method read the axial ground-state population of Cs atoms after EIT cooling [6]. Here it would need a circular component of the lattice light, which shifts the sublevels as a field would ([Sect. 0.19](../00_theory/README.md#019-the-light-shifts-of-the-lattice)) |
 | [Modulation of the lattice power](#lattice-noise-and-parametric-heating) near 2ω_z | ω_z and its spread across the core, through the loss of atoms |
 | Lowering the lattice until the upper axial levels spill | The population of the lowest levels, mixed with the radial energy that also sets the spilling |
 
-None of them gives ⟨n⟩ of a cloud near the ground state. The modulation of the lattice gives a first value of ω_z before the Raman beams are installed. Near the ground state it drives the transition n = 0 → 2, at <!--v:th_nu02_cut-->184<!--/v--> kHz at the edge of the trapped population and <!--v:th_nu02-->596<!--/v--> kHz on the axis. The sites are anharmonic, so these lie a few kHz below twice the spacing of n = 0 → 1. They are spacings of the levels. The loss spectrum also depends on the depth and the duration of the modulation. The Raman spectrum then refines the value and adds ⟨n⟩.
+Only the state-dependent lattice gives ⟨n⟩ of a cloud near the ground state, and it changes the lattice that the cooling uses. The modulation of the lattice gives a first value of ω_z before the Raman beams are installed. Near the ground state it drives the transition n = 0 → 2, at <!--v:th_nu02_cut-->184<!--/v--> kHz at the edge of the trapped population and <!--v:th_nu02-->596<!--/v--> kHz on the axis. The sites are anharmonic, so these lie a few kHz below twice the spacing of n = 0 → 1. They are spacings of the levels. The loss spectrum also depends on the depth and the duration of the modulation. The Raman spectrum then refines the value and adds ⟨n⟩.
 
 ## Lattice noise and parametric heating
 
@@ -205,3 +206,4 @@ The fall of ω_z across the core constrains the profile p(r) of the guided light
 3. W. S. Leong, M. Xin, Z. Chen, S. Chai, Y. Wang, and S.-Y. Lan, Nat. Commun. **11**, 5295 (2020).
 4. D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), [steck.us/alkalidata](https://steck.us/alkalidata).
 5. T. A. Savard, K. M. O'Hara, and J. E. Thomas, Phys. Rev. A **56**, R1095 (1997).
+6. T. Kampschulte, W. Alt, S. Manz, M. Martinez-Dorantes, R. Reimann, S. Yoon, D. Meschede, M. Bienert, and G. Morigi, Phys. Rev. A **89**, 033404 (2014).
