@@ -65,7 +65,7 @@ Two or three radio-frequency tones on the AOM would widen the region of the core
 
 A linear amplifier keeps the intermodulation products of the two tones small. The same tones would give Raman sideband cooling several resonances across the core as well, in either its pulsed or its degenerate form.
 
-Raman sideband cooling has its own advantages. Its Raman beams can lie gigahertz from resonance. It has already cooled atoms inside a hollow-core fiber to ⟨n⟩ = 0.25 [Leong 2020]. EIT cooling is studied first here. The [planned chapter on Raman sideband cooling](planned/31_raman_sideband.md) will compute both forms for the same cloud and apparatus with their own optimal settings, and compare.
+Raman sideband cooling has its own advantages. Its Raman beams can lie gigahertz from resonance. It has already cooled atoms inside a hollow-core fiber to ⟨n⟩ = 0.25 [Leong 2020]. EIT cooling is studied first here. The [planned chapter on Raman sideband cooling](planned/32_raman_sideband.md) will compute both forms for the same cloud and apparatus with their own optimal settings, and compare.
 
 ## Atom number and final occupation
 
@@ -89,7 +89,7 @@ The apparatus traps ⁸⁷Rb, and the isotope suits EIT cooling better on three 
 | Ground hyperfine splitting [Steck] | 6.835 GHz | 3.036 GHz |
 | Ground sublevels | 8 | 12 |
 
-The ground hyperfine splitting of ⁸⁷Rb keeps each tone more than twice as far from the transitions of the other ground hyperfine level. The scattering by these couplings falls as the square of the detuning. At the optimum of chapter 7 they already account for half of the rate at which the light excites |1,−1⟩, the state that holds the dark state ([chapter 7](07_f1_interference/README.md#clock-state-light-shifts-and-scattering)). The nuclear spin 3/2 of ⁸⁷Rb gives fewer ground sublevels, and so fewer sublevels into which an atom can leak. And its clock pair |1,−1⟩, |2,+1⟩ is a standard qubit of trapped-atom clocks and memories. The isotope ⁸⁵Rb is the more abundant one, about 72 percent of natural rubidium. It is also the isotope of the Raman sideband cooling inside a hollow-core fiber [Leong 2020]. The [planned chapter on the D2 line, ⁸⁵Rb and Cs](planned/32_d2_rb85_cs.md) will compute them.
+The ground hyperfine splitting of ⁸⁷Rb keeps each tone more than twice as far from the transitions of the other ground hyperfine level. The scattering by these couplings falls as the square of the detuning. At the optimum of chapter 7 they already account for half of the rate at which the light excites |1,−1⟩, the state that holds the dark state ([chapter 7](07_f1_interference/README.md#clock-state-light-shifts-and-scattering)). The nuclear spin 3/2 of ⁸⁷Rb gives fewer ground sublevels, and so fewer sublevels into which an atom can leak. And its clock pair |1,−1⟩, |2,+1⟩ is a standard qubit of trapped-atom clocks and memories. The isotope ⁸⁵Rb is the more abundant one, about 72 percent of natural rubidium. It is also the isotope of the Raman sideband cooling inside a hollow-core fiber [Leong 2020]. The [planned chapter on the D2 line, ⁸⁵Rb and Cs](planned/33_d2_rb85_cs.md) will compute them.
 
 ⁸⁵Rb would make the light simpler. Its 3.036 GHz splitting lies within reach of a combination of acousto-optic modulators. The cooling needs a fraction of a microwatt at the atoms, which leaves room for the low diffraction efficiency of acousto-optic modulators at frequencies of hundreds of MHz. The table compares this light with that of the present scheme.
 

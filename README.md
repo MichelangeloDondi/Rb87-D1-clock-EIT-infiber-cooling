@@ -180,10 +180,11 @@ The settings move with each refinement (Fig. 11). Once the second dark resonance
 |--:|:--|
 | 29 | [Transverse stretched Λ system](planned/29_transverse_stretched.md) |
 | 30 | [Stretched states and swapped roles](planned/30_stretched_swapped.md) |
-| 31 | [Raman and degenerate Raman sideband cooling](planned/31_raman_sideband.md) |
-| 32 | [The D2 line, ⁸⁵Rb and Cs](planned/32_d2_rb85_cs.md) |
-| 33 | [Delta-kick cooling](planned/33_delta_kick.md) |
-| 34 | [Comparison with free space and with other fiber experiments](planned/34_comparisons.md) |
+| 31 | [Double EIT in a tripod and a quadrupod](planned/31_double_eit.md) |
+| 32 | [Raman and degenerate Raman sideband cooling](planned/32_raman_sideband.md) |
+| 33 | [The D2 line, ⁸⁵Rb and Cs](planned/33_d2_rb85_cs.md) |
+| 34 | [Delta-kick cooling](planned/34_delta_kick.md) |
+| 35 | [Comparison with free space and with other fiber experiments](planned/35_comparisons.md) |
 <!-- end roadmap -->
 
 </details>

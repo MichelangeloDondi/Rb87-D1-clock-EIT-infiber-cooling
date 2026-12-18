@@ -622,6 +622,7 @@ PARTS = (
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
      (("Transverse stretched Λ system", "transverse_stretched"),
       ("Stretched states and swapped roles", "stretched_swapped"),
+      ("Double EIT in a tripod and a quadrupod", "double_eit"),
       ("Raman and degenerate Raman sideband cooling", "raman_sideband"),
       ("The D2 line, ⁸⁵Rb and Cs", "d2_rb85_cs"),
       ("Delta-kick cooling", "delta_kick"),
