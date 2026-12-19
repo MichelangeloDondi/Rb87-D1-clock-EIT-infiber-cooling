@@ -69,14 +69,16 @@ Raman sideband cooling has its own advantages. Its Raman beams can lie gigahertz
 
 ## Atom number and final occupation
 
-A cloud cools worse than one atom on the axis. Its atoms of high radial energy sample the light far from the axis, where the lattice is shallower and the cooling resonance leaves the red sideband ([chapter 8](08_cloud/README.md#cooling-across-the-core)). The depth of the lattice can trade atoms for a lower final occupation. Lowered before the cooling, it releases the atoms whose energy exceeds it. These atoms leave the lattice and are lost to the wall of the core, and they are the atoms of highest radial energy. Raised again adiabatically, the depth restores the axial frequency and the Lamb–Dicke parameter for the atoms that stay. These atoms now sample only the inner part of the core. The procedure is an evaporation without rethermalization, since the atoms do not collide during the cooling. The model assumes at most one atom per site. Even two atoms in one site would collide rarely during the cooling, as the mean times between their collisions show.
+A cloud cools worse than one atom on the axis. Its atoms of high radial energy sample the light far from the axis, where the lattice is shallower and the cooling resonance leaves the red sideband ([chapter 8](08_cloud/README.md#cooling-across-the-core)). The depth of the lattice can trade atoms for a lower final occupation. Lowered before the cooling, it releases the atoms whose energy exceeds it. These atoms leave the lattice and are lost to the wall of the core, and they are the atoms of highest radial energy. Raised again adiabatically, the depth restores the axial frequency and the Lamb–Dicke parameter for the atoms that stay. These atoms now sample only the inner part of the core. The procedure is an evaporation without rethermalization, since the atoms do not collide during the cooling. The model treats the atoms as independent. A site may hold several atoms, and the mean times between their collisions show that they collide rarely during the cooling. Each atom of N in one site collides N − 1 times as often as one of two.
 
-| Two atoms in one site | Mean time between collisions |
-|---|---|
-| At 200/30 µK | <!--v:pair_thermal-->0.25<!--/v--> s |
-| With the axial motion in its ground state | <!--v:pair_ground-->0.12<!--/v--> s, <!--v:pair_factor-->12<!--/v--> times the 10 ms of the cooling |
+| Atoms in one site | Motion | Mean time between collisions of one atom |
+|---|---|---|
+| 2 | 200/30 µK | <!--v:pair_thermal-->0.25<!--/v--> s |
+| 2 | axial ground state | <!--v:pair_ground-->0.12<!--/v--> s, <!--v:pair_factor-->12<!--/v--> times the 10 ms of the cooling |
+| 4 | 200/30 µK | <!--v:pair4_thermal-->0.08<!--/v--> s |
+| 4 | axial ground state | <!--v:pair4_ground-->0.04<!--/v--> s, <!--v:pair4_factor-->4<!--/v--> times the 10 ms of the cooling |
 
-These times come from `pair_collision_time_s` in [`core/trap.py`](core/trap.py). The function takes upper bounds on the cross section, the relative speed and the density. The scattering length it uses is about 100 a₀ [van Kempen 2002]. The model does not include the light-assisted collisions that the cooling light could drive between two atoms in one site.
+These times come from `pair_collision_time_s` in [`core/trap.py`](core/trap.py). The function takes upper bounds on the cross section, the relative speed and the density. The scattering length it uses is about 100 a₀ [van Kempen 2002]. The model does not include the light-assisted collisions that the cooling light could drive between atoms in one site.
 
 Our group studies two ways to improve the axial cooling of a cloud. A lattice in the LP02 mode has a narrower central lobe, which holds the atoms where the cooling light varies little ([the planned chapter](planned/27_lattice_lp02.md)). We observed flat-topped profiles of the guided light at 96 to 97 percent transmission ([Fig. 6 of the README](README.md#apparatus)). Such profiles make the lattice and the cooling light nearly uniform across the core ([the planned chapters](planned/README.md)).
 

@@ -551,9 +551,12 @@ def design_content(root):
             beta = O.load(os.path.join(root, chapter, "results"), "optimum.json")["settings"]["beta"]
             values.update({"sb_beta" + key: "%.2f" % beta, "sb_share" + key: "%.0f" % (100 * (1 - jv(0, beta) ** 2 - jv(1, beta) ** 2))})
     import config
-    Tr, Tz = config.STARTS["default"]               # two atoms in one site, at the default initial temperature and in the axial ground state
-    values.update(pair_thermal="%.2f" % trap.pair_collision_time_s(Tr, Tz), pair_ground="%.2f" % trap.pair_collision_time_s(Tr, 0.0),
-                  pair_factor="%.0f" % (trap.pair_collision_time_s(Tr, 0.0) / (1e-3 * config.COOLING_TIME_MS)),
+    Tr, Tz = config.STARTS["default"]               # two atoms in one site, at the default initial temperature and in the axial ground state,
+    pair = {"thermal": trap.pair_collision_time_s(Tr, Tz), "ground": trap.pair_collision_time_s(Tr, 0.0)}    # and one atom of four
+    values.update(pair_thermal="%.2f" % pair["thermal"], pair_ground="%.2f" % pair["ground"],
+                  pair_factor="%.0f" % (pair["ground"] / (1e-3 * config.COOLING_TIME_MS)),
+                  pair4_thermal="%.2f" % (pair["thermal"] / 3), pair4_ground="%.2f" % (pair["ground"] / 3),
+                  pair4_factor="%.0f" % (pair["ground"] / 3 / (1e-3 * config.COOLING_TIME_MS)),
                   radial_kHz="%.1f" % trap.radial_frequency_kHz())
     tr = O.load(results, "transfer.json")           # the settings found at 200/30 uK, from the colder and the hotter start
     values.update(transfer_nc="%.2f" % O.load(results, "optimum_colder.json")["nbar_start"], transfer_c=nval(tr["colder"]),
@@ -1175,6 +1178,11 @@ def headline_content(root):
     if os.path.exists(os.path.join(r8, "optimum.json")):          # the frozen cloud at the optimum of chapter 7 and at its own
         o8 = O.load(r8, "optimum.json")
         values.update(c8_prev=nval(previous_value(r8, o8)), c8_n10=nval(o8["n_10ms"]))
+    import config                                   # one atom of four in one site: its mean time between collisions (docs/APPROXIMATIONS.md)
+    from . import trap as pair_trap
+    Tr = config.STARTS["default"][0]
+    values.update(pair4_thermal="%.2f" % (pair_trap.pair_collision_time_s(Tr, config.STARTS["default"][1]) / 3),
+                  pair4_ground="%.2f" % (pair_trap.pair_collision_time_s(Tr, 0.0) / 3))
     # the fits of the photographs of the guided light that the README and docs/APPARATUS.md show (tools/fiber_figures.py): the best one,
     # with the laser set to 6.5 W, and one with the laser at 10 W in the same fiber, at a slightly lower transmission. These are the output
     # powers of the laser. The power in the fiber was much lower

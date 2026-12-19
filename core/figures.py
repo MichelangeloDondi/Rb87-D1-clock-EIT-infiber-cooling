@@ -1815,26 +1815,41 @@ def concept_figure(root):
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 6.2 * style.CM))
     fig.set_gid(style.TEXT_OFF_DATA)                                         # no label on the curve or on a line that guides the eye
     style.setup()
-    ax = fig.add_axes([0.01, 0.12, 0.33, 0.74])
-    ax.set(xlim=(0, 10), ylim=(-3.2, 3.2))
+    ax = fig.add_axes([0.0, 0.08, 0.355, 0.80])
+    ax.set(xlim=(0, 10), ylim=(-3.55, 3.25))
     ax.axis("off")
     ax.set_gid("decoration")                                                 # a drawing, without data axes
-    for y0 in (1.3, -2.1):                                                   # the fiber wall around the hollow core
-        ax.add_patch(Rectangle((0.3, y0), 9.4, 0.8, color=style.LIGHT, lw=0))
-    for z in np.arange(0.6, 9.5, 0.55):                                      # the sites of the lattice, not to scale
-        ax.add_patch(Ellipse((z, 0.0), 0.32, 1.6, color=style.COLOR["lattice light"], alpha=0.35, lw=0))
-    sites = np.arange(0.6, 9.5, 0.55)
-    for k, y in ((1, 0.25), (3, -0.3), (4, 0.35), (7, 0.32), (7, -0.3), (9, -0.35), (10, 0.2), (12, 0.38), (12, -0.05), (14, 0.35), (15, -0.25)):
-        ax.plot([sites[k]], [y], marker="o", ms=3.5, color=style.INK, zorder=5)   # atoms in many sites, at several distances from the axis
-    ax.add_patch(style.Arrow((0.6, 0.65), (9.4, 0.65), color=style.COLOR["control"], lw=1.2))
-    ax.add_patch(style.Arrow((9.4, -0.65), (0.6, -0.65), color=style.COLOR["probe"], lw=1.2, linestyle=style.DASHED))
-    ax.add_patch(style.Arrow((6.8, 2.6), (9.4, 2.6), color=style.INK, lw=1.0))
-    ax.text(6.6, 2.6, "B", fontsize=style.TEXT_MIN_PT + 1, ha="right", va="center")
-    ax.text(0.4, 2.6, "hollow-core fiber", fontsize=style.TEXT_MIN_PT, va="center")
-    ax.text(5.0, 0.95, "control, +z, σ⁻", fontsize=style.TEXT_MIN_PT, color=style.COLOR["control"], ha="center", va="bottom")
-    ax.text(5.0, -0.95, "probe, −z, σ⁺", fontsize=style.TEXT_MIN_PT, color=style.COLOR["probe"], ha="center", va="top")
-    ax.text(5.0, -2.75, "⁸⁷Rb atoms in the sites of the 1064 nm lattice", fontsize=style.TEXT_MIN_PT, ha="center", va="center")
-    style.panel(ax, "a", x=0.02, y=0.98)
+    core_y, wall, ends, period = 1.25, 0.7, (0.4, 9.6), 0.55                 # the hollow core, the wall, the fiber and the sites, not to scale
+    for y0 in (core_y, -core_y - wall):                                      # the fiber wall around the hollow core
+        ax.add_patch(Rectangle((ends[0], y0), ends[1] - ends[0], wall, facecolor="#C9C9C9", edgecolor=style.FRAME, lw=style.FRAME_PT))
+    z, y = np.meshgrid(np.linspace(*ends, 1400), np.linspace(-core_y, core_y, 280))
+    lattice = np.cos(np.pi * (z - ends[0] - period / 2) / period) ** 2 * np.exp(-2 * y ** 2 / 0.97 ** 2)   # the standing wave of the
+    pale = matplotlib.colors.LinearSegmentedColormap.from_list("lattice", ["#FFFFFF", "#F09A9B"])          # LP01 mode, 1/e^2 radius
+    ax.imshow(lattice, extent=(ends[0], ends[1], -core_y, core_y), origin="lower", aspect="auto", cmap=pale, vmin=0, vmax=1,
+              interpolation="bilinear", zorder=1)                                                          # 0.78 of the core radius
+    rng = np.random.default_rng(3)                                           # atoms in the sites, one to four per site, held in place
+    sites = ends[0] + period / 2 + period * np.arange(int((ends[1] - ends[0]) / period))
+    counts = (2, 1, 3, 0, 4, 1, 2, 3, 1, 4, 2, 0, 3, 1, 2, 4)[:len(sites)]
+    for zc, k in zip(sites, counts):
+        ys = []
+        while len(ys) < k:
+            v = rng.normal(0.0, 0.42)
+            if abs(v) < 0.95 and all(abs(v - u) > 0.21 for u in ys):
+                ys.append(v)
+        ax.plot([zc] * k, ys, ls="none", marker="o", ms=2.3, color=style.INK, mew=0, zorder=5)
+    ax.plot(ends, [0, 0], color=style.MUTED, lw=style.FRAME_PT, ls=(0, (6, 2, 1, 2)), zorder=2)                 # the fiber axis
+    zr, yr = sites[3], 0.78                                                  # an atom at the distance r from the axis
+    ax.plot([zr], [yr], ls="none", marker="o", ms=2.3, color=style.INK, mew=0, zorder=5)
+    ax.add_patch(style.Arrow((zr, 0.0), (zr, yr), head="end", color=style.INK, lw=style.FRAME_PT, shrinkB=2.0, zorder=4))
+    ax.text(zr - 0.12, 0.42 * yr, "r", fontsize=style.TEXT_MIN_PT + 1, style="italic", ha="right", va="center", zorder=6)
+    ax.text(ends[0] + 0.2, core_y + wall / 2, "hollow-core fiber", fontsize=style.TEXT_MIN_PT, va="center", zorder=6)
+    ax.add_patch(style.Arrow((0.6, 2.35), (9.4, 2.35), color=style.COLOR["control"], lw=1.2))
+    ax.add_patch(style.Arrow((9.4, -2.35), (0.6, -2.35), color=style.COLOR["probe"], lw=1.2, linestyle=style.DASHED))
+    ax.text(0.6, 2.58, "control (+z, σ⁻)", fontsize=style.TEXT_MIN_PT, color=style.COLOR["control"], va="bottom")
+    ax.text(0.6, -2.58, "probe (−z, σ⁺)", fontsize=style.TEXT_MIN_PT, color=style.COLOR["probe"], va="top")
+    ax.add_patch(style.Arrow((7.7, 2.8), (9.4, 2.8), color=style.INK, lw=1.0))
+    ax.text(7.5, 2.8, "B", fontsize=style.TEXT_MIN_PT + 1, ha="right", va="center")
+    ax.text(9.4, -2.58, "⁸⁷Rb atoms in the\n1064 nm lattice", fontsize=style.TEXT_MIN_PT, ha="right", va="top", linespacing=1.0)
     ax2 = fig.add_axes([0.43, 0.2, 0.29, 0.62])
     w = 2.2 * f.sideband
     nu = np.linspace(-w, w, 2001)
@@ -1851,7 +1866,7 @@ def concept_figure(root):
         ax2.text(x, 1.02, label, transform=matplotlib.transforms.blended_transform_factory(ax2.transData, ax2.transAxes),
                  fontsize=style.TEXT_MIN_PT, ha="center", va="bottom", linespacing=1.0)
         ax2.plot([x], [value], marker="o", ms=3.6, color=style.INK, mec="white", mew=0.6, ls="none", zorder=5)
-    ax2.text(red + 18.0, m["red"], _sci_text(m["red"]), fontsize=style.TEXT_MIN_PT, ha="left", va="center")
+    ax2.text(red + 26.0, m["red"], _sci_text(m["red"]), fontsize=style.TEXT_MIN_PT, ha="left", va="center")
     ax2.text(blue - 20.0, m["blue"] * 0.4, _sci_text(m["blue"]), fontsize=style.TEXT_MIN_PT, ha="right", va="center")
     ax2.text(0.0, m["carrier"] * 0.32, _sci_text(m["carrier"]), fontsize=style.TEXT_MIN_PT, ha="center", va="center")
     xa = 0.25 * blue                        # the ratio of the two sidebands, drawn where the spectrum lies below both of them, with its
@@ -1872,7 +1887,10 @@ def concept_figure(root):
     ax3.text(0.012, o["n_ss"] * 1.4, "stationary", fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="bottom")
     ax3.set(xscale="log", yscale="log", xlabel="time (ms)", ylabel="⟨n⟩", xlim=(1e-2, 10.0), ylim=(0.4 * o["n_ss"], 2.5 * o["n_t"][0]),
             xticks=[1e-2, 1e-1, 1.0, 10.0], xticklabels=["10⁻²", "10⁻¹", "10⁰", "10¹"])
+    ax3.text(0.96, 0.96, "one atom\non the axis", transform=ax3.transAxes, fontsize=style.TEXT_MIN_PT, ha="right", va="top", linespacing=1.0)
     style.panel(ax3, "c", y=1.1)
+    top = 0.2 + 1.1 * 0.62                                                   # the panel labels of (b) and (c), in the coordinates of the figure
+    style.panel(ax, "a", x=0.06, y=(top - 0.08) / 0.80)
     save(fig, os.path.join(root, "images"), "concept", [os.path.join(root, chapter, "results", "optimum.json")])
 
 
