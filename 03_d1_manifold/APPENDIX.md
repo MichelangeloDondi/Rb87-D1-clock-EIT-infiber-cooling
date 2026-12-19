@@ -30,7 +30,7 @@ For instance, the control drives |2,+1⟩ → |1′,0⟩ 817 MHz further from re
 
 ## B. Coherent block
 
-The probe on |1,−1⟩ → |2′,0⟩ and the control on |2,+1⟩ → |2′,0⟩ form the Λ system of chapters 0 to 2. These two couplings enter the Hamiltonian in the frame rotating with the two tones, exactly as in Eq. (0.17). They carry the recoil of the absorbed photon. The three states form the coherent block. Its density matrix is evolved by the master equation, including all motional coherences.
+The probe on |1,−1⟩ → |2′,0⟩ and the control on |2,+1⟩ → |2′,0⟩ form the Λ system of the theory and of chapters 1 and 2. These two couplings enter the Hamiltonian in the frame rotating with the two tones, exactly as in Eq. (T.17). They carry the recoil of the absorbed photon. The three states form the coherent block. Its density matrix is evolved by the master equation, including all motional coherences.
 
 ## C. Adiabatic elimination of off-resonant couplings
 

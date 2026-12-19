@@ -2,6 +2,7 @@
 
     python run_checks.py          all of them
     python run_checks.py core     the tests of the shared code in core/ and the self-tests of the tools in tools/
+    python run_checks.py theory   the checks of the theory, in the folder theory/
     python run_checks.py 01       the checks of the chapters whose folder starts with 01
 
 Each test prints one line PASS or FAIL per check, with its numbers. A file that stops on an error prints the last lines of its traceback.
@@ -47,10 +48,11 @@ if not only or "core" in only:
     tools = os.path.join(ROOT, "tools")
     for name in sorted(f for f in os.listdir(tools) if f.endswith(".py")):
         run("tools/" + name, os.path.join(tools, name), ROOT, "--self-test")
-for chapter in sorted(d for d in os.listdir(ROOT) if d[:2].isdigit() and os.path.isdir(os.path.join(ROOT, d))):
+# the theory first, then the numbered chapters NN_name
+for chapter in ["theory"] + sorted(d for d in os.listdir(ROOT) if d[:2].isdigit() and os.path.isdir(os.path.join(ROOT, d))):
     if only and not any(chapter.startswith(o) for o in only):
         continue
     if os.path.exists(os.path.join(ROOT, chapter, "checks.py")):
-        run("chapter " + chapter, "checks.py", os.path.join(ROOT, chapter))
+        run(chapter if chapter == "theory" else "chapter " + chapter, "checks.py", os.path.join(ROOT, chapter))
 print("all checks passed" if not failed else "%d of %d files failed" % (failed, ran))
 sys.exit(1 if failed else 0)

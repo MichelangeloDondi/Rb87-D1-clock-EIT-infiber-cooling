@@ -1,5 +1,5 @@
 """The three-level model of EIT cooling with a harmonic axial motion, the model of chapter 1. Its closed forms are those of core/dressed.py
-(chapter 0).
+(the theory).
 
 The internal states are |g1> = |F=1, m=-1>, |g2> = |F=2, m=+1> and |e> = |F'=2, m'=0> of the D1 line, without Zeeman and Stark shifts. The probe
 (Rabi frequency Omega_p, sigma+, traveling along -z) drives g1 -> e and the control (Omega_c, sigma-, along +z) drives g2 -> e. In the frame
@@ -101,13 +101,13 @@ def epsilon_for(Delta_MHz, delta_kHz, p):
 
 
 def narrow_resonance(s):
-    """the light shift delta_+ of the narrow dressed state above the dark state and its width gamma_+, Eqs. (0.10) and (0.11), both over 2 pi
+    """the light shift delta_+ of the narrow dressed state above the dark state and its width gamma_+, Eqs. (T.10) and (T.11), both over 2 pi
     in kHz"""
     return (dressed.narrow_shift(s.Delta, s.Omega) / TWO_PI * 1e3, dressed.dressed_widths(s.Delta, s.Omega, GAMMA)[0] / TWO_PI * 1e3)
 
 
 def closed_form(s, eta=ETA):
-    """the cooling and heating rates A_-, A_+ (1/s) of Eq. (0.22), with the effective Lamb-Dicke parameter 2 eta of the counter-propagating
+    """the cooling and heating rates A_-, A_+ (1/s) of Eq. (T.22), with the effective Lamb-Dicke parameter 2 eta of the counter-propagating
     fields, the relaxation rate W = A_- - A_+ and the stationary occupation A_+ / W"""
     Am, Ap, W, n = dressed.rates(s.Delta, s.Omega_c, s.Omega_p, OMEGA_Z, GAMMA, 2 * eta)
     return dict(A_minus=Am * 1e6, A_plus=Ap * 1e6, W=W * 1e6, n_ss=n)

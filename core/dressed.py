@@ -1,4 +1,4 @@
-"""The closed forms of EIT cooling that chapter 0 derives (00_theory/README.md). Every chapter that quotes a closed form calls this module, so
+"""The closed forms of EIT cooling that the theory derives (theory/README.md). Every chapter that quotes a closed form calls this module, so
 that each formula is written once.
 
 The Lambda system |g1>, |g2>, |e> is driven by the probe (Rabi frequency Omega_p, on g1 -> e) and the control (Omega_c, on g2 -> e). In the
@@ -8,28 +8,28 @@ the detuning D has the same frame, |g> at D and |e> at 0. Angular frequencies ar
 Breit-Rabi formula in MHz; the functions are vectorized over numpy arrays.
 
 The two-level atom
-    two_level_energies   (D +/- sqrt(D^2 + Omega^2)) / 2, the dressed states of a two-level atom                          Eq. (0.2)
-    light_shift          the shift of the dressed state that continues |g>, tending to Omega^2 / 4D                         Eq. (0.2)
-    saturation           s = 2 Omega^2 / (Gamma^2 + 4 D^2)                                                                  Eq. (0.3)
-    scattering_rate      (Gamma / 2) s / (1 + s), the photon scattering rate in the stationary state                         Eq. (0.3)
+    two_level_energies   (D +/- sqrt(D^2 + Omega^2)) / 2, the dressed states of a two-level atom                          Eq. (T.2)
+    light_shift          the shift of the dressed state that continues |g>, tending to Omega^2 / 4D                         Eq. (T.2)
+    saturation           s = 2 Omega^2 / (Gamma^2 + 4 D^2)                                                                  Eq. (T.3)
+    scattering_rate      (Gamma / 2) s / (1 + s), the photon scattering rate in the stationary state                         Eq. (T.3)
 The Lambda system
-    mixing_angle         theta, with tan(2 theta) = Omega / Delta                                                           Eq. (0.9)
-    narrow_shift         delta_+ = (sqrt(Delta^2 + Omega^2) - Delta) / 2, the narrow dressed state above the dark state     Eq. (0.10)
-    dressed_widths       gamma_+ = Gamma sin^2(theta), gamma_- = Gamma cos^2(theta)                                       Eq. (0.11)
-    resolvent            G(E) = [E + i Gamma / 2 - (Omega^2 / 4) / (E - Delta)]^-1, the excited-state propagator            Eq. (0.12)
-    absorption           the excitation rate of an atom in |g1> by a weak probe, the Fano profile                           Eq. (0.13)
-    poles                the eigenvalues lambda_+/- of the dressed states and the residues r_+/- of G                       Eq. (0.14)
-    fano_form            S_0 (delta / delta_+)^2 / [1 + 4 (delta - delta_+)^2 / gamma_+^2], near the narrow resonance          Eq. (0.16)
+    mixing_angle         theta, with tan(2 theta) = Omega / Delta                                                           Eq. (T.9)
+    narrow_shift         delta_+ = (sqrt(Delta^2 + Omega^2) - Delta) / 2, the narrow dressed state above the dark state     Eq. (T.10)
+    dressed_widths       gamma_+ = Gamma sin^2(theta), gamma_- = Gamma cos^2(theta)                                       Eq. (T.11)
+    resolvent            G(E) = [E + i Gamma / 2 - (Omega^2 / 4) / (E - Delta)]^-1, the excited-state propagator            Eq. (T.12)
+    absorption           the excitation rate of an atom in |g1> by a weak probe, the Fano profile                           Eq. (T.13)
+    poles                the eigenvalues lambda_+/- of the dressed states and the residues r_+/- of G                       Eq. (T.14)
+    fano_form            S_0 (delta / delta_+)^2 / [1 + 4 (delta - delta_+)^2 / gamma_+^2], near the narrow resonance          Eq. (T.16)
 The motion
-    rates                the cooling and heating rates A_-, A_+                                                               Eq. (0.22)
-    cooling_condition    Omega^2 = 4 omega_z (Delta + omega_z), at which delta_+ = omega_z                                    Eq. (0.26)
-    floor                (Gamma / 4 Delta)^2, the stationary <n> at the cooling condition                                     Eq. (0.27)
+    rates                the cooling and heating rates A_-, A_+                                                               Eq. (T.22)
+    cooling_condition    Omega^2 = 4 omega_z (Delta + omega_z), at which delta_+ = omega_z                                    Eq. (T.26)
+    floor                (Gamma / 4 Delta)^2, the stationary <n> at the cooling condition                                     Eq. (T.27)
 The D1 line and its two excited hyperfine levels
-    breit_rabi           the energy of the sublevel |F, m_F> of a level with J = 1/2 in a field B                            Eq. (0.31)
-    clock_field_estimate the field at which the frequency of the clock pair is stationary, to lowest order in B             Eq. (0.34)
+    breit_rabi           the energy of the sublevel |F, m_F> of a level with J = 1/2 in a field B                            Eq. (T.31)
+    clock_field_estimate the field at which the frequency of the clock pair is stationary, to lowest order in B             Eq. (T.34)
     two_paths            the Lambda system reached through two excited states, with its probe amplitude A = a (nu - nu_0) /
                          (nu - sigma): the zero nu_0, the narrow resonance sigma, the zeros of the two paths, and the height and
-                         the depth of the profile                                                                            Eqs. (0.42) to (0.46)
+                         the depth of the profile                                                                            Eqs. (T.42) to (T.46)
 """
 import numpy as np
 from . import constants as k
@@ -158,14 +158,14 @@ def clock_field_estimate(A_MHz, g_J, g_I, mu_B=k.MU_B_MHZ_PER_G):
 def two_paths(nu, Delta, hfs, Omega_c, Omega_p, kappa_c, kappa_p, Gamma):
     """the probe amplitude of a Lambda system whose ground states reach two excited states, at the probe detunings Delta (from the first,
     F' = 2) and Delta + hfs (from the second, F' = 1), with the couplings Omega_c, Omega_p to the first and kappa_c Omega_c, kappa_p Omega_p
-    to the second, the two excited states eliminated (|nu| << Delta), Eqs. (0.42) to (0.44): A(nu) = chi_p + chi_R^2 / (nu - chi_c)
+    to the second, the two excited states eliminated (|nu| << Delta), Eqs. (T.42) to (T.44): A(nu) = chi_p + chi_R^2 / (nu - chi_c)
     = chi_p (nu - nu_0) / (nu - chi_c), where nu is the two-photon detuning of the probe, chi_p = (Omega_p / 2)^2 (Pi_2 + kappa_p^2 Pi_1) the
     complex light shift of |g1> by the probe, chi_c = (Omega_c / 2)^2 (Pi_2 + kappa_c^2 Pi_1) the complex light shift of |g2> by the control,
     whose real part places the narrow resonance and whose imaginary part is -gamma_+ / 2, chi_R = (Omega_c Omega_p / 4) (Pi_2 + kappa_c kappa_p
     Pi_1) the two-photon coupling, and Pi_2 = 1 / (Delta + i Gamma / 2), Pi_1 = 1 / (Delta + hfs + i Gamma / 2) the propagators of the two
     excited states. Returns a dict: the amplitude A at nu, its zero nu0 = chi_c - chi_R^2 / chi_p, sigma = chi_c, the zeros of the amplitudes
     of the two paths (where the ground superposition is dark on that path, from the equation of |g2>), and the height of the narrow peak over
-    S_0 = Omega_p^2 / Gamma, 4 |chi_R|^2 / (gamma_+ S_0), Eq. (0.45). With kappa_c = kappa_p the two paths share a dark state and nu0 = 0"""
+    S_0 = Omega_p^2 / Gamma, 4 |chi_R|^2 / (gamma_+ S_0), Eq. (T.45). With kappa_c = kappa_p the two paths share a dark state and nu0 = 0"""
     P2, P1 = 1 / (Delta + 0.5j * Gamma), 1 / (Delta + hfs + 0.5j * Gamma)
     h, b = 0.5 * Omega_c, 0.5 * Omega_p
     chi_p = b ** 2 * (P2 + kappa_p ** 2 * P1)

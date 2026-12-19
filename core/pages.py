@@ -20,7 +20,8 @@ internal states (start_states_block) and the validation (convergence_blocks), an
 (field_block, table=False); core.figures draws each of them.
 
 A chapter listed in PART_PAGES names its pages directly. Its README.md gives an overview and the list of the parts (parts_block), and each
-part stands whole on a page of its own, with its navigation and its contents.
+part stands whole on a page of its own, with its navigation and its contents. The theory (folder THEORY) is read before the numbered
+chapters NN_name and carries the letter T in place of a number: its sections, equations, figures and tables are T.1, T.2, ...
 """
 import json
 import os
@@ -30,6 +31,7 @@ import numpy as np
 SUPERSCRIPT = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
 BLOCK = re.compile(r"(<!-- begin (\S+) -->\n)(.*?)(\n<!-- end \2 -->)", re.S)
 VALUE = re.compile(r"(<!--v:(\S+?)-->)(.*?)(<!--/v-->)")
+THEORY = "theory"           # the folder of the theory, read before the numbered chapters; its sections and equations are numbered T.1, ...
 
 
 def sci(x, digits=2):
@@ -587,7 +589,7 @@ PARTS = (
      "From the closed forms of a three-level atom to the sixteen D1 sublevels driven by the tones of one laser, in the field and the "
      "lattice light. Chapters 3 to 5 treat the second Λ system incoherently. At the zero field of chapters 3 and 4 it is resonant with the "
      "first, and chapter 6 treats it coherently.",
-     ("00_theory", "01_three_level", "02_lattice_motion", "03_d1_manifold", "04_eom_aom", "05_stark_zeeman")),
+     (THEORY, "01_three_level", "02_lattice_motion", "03_d1_manifold", "04_eom_aom", "05_stark_zeeman")),
     ("Part II. Dark states and the magnetic field",
      "From chapter 6, the magnetic field along the fiber becomes a setting of the search. Chapter 6 treats the second Λ system coherently, "
      "and chapter 7 adds the paths through F′ = 1.",
@@ -647,9 +649,9 @@ PLANNED_BASES = {"Part IV": "each from chapter 10, the reference design",
 
 
 def done_chapters():
-    """the folders of the chapters done, in the order of PARTS. The counts and the numbers of the README come from PARTS alone, so that a
-    chapter folder that PARTS does not list yet changes neither"""
-    return [entry for _, _, chapters in PARTS for entry in chapters if not isinstance(entry, tuple)]
+    """the folders of the numbered chapters done, in the order of PARTS, without the theory. The counts and the numbers of the README come
+    from PARTS alone, so that a chapter folder that PARTS does not list yet changes neither"""
+    return [entry for _, _, chapters in PARTS for entry in chapters if not isinstance(entry, tuple) and entry != THEORY]
 
 
 def planned_pages():
@@ -727,7 +729,10 @@ def chapters_block(root, planned_parts=False):
             out += ["| | chapter | ⟨n⟩ after 10 ms | 1 − P₀ | initial temperatures |", "|--:|:--|--:|--:|:--|"]
             for chapter in chapters:
                 with open(os.path.join(root, chapter, "README.md"), encoding="utf-8") as f:
-                    head = f.readline().lstrip("# ").strip().split(". ", 1)[1]
+                    head = f.readline().lstrip("# ").strip()
+                # the theory has no number and no optimum; a numbered chapter drops the number of its title, which the first column gives
+                number = "" if chapter == THEORY else "%d" % int(chapter[:2])
+                head = head if chapter == THEORY else head.split(". ", 1)[1]
                 results = os.path.join(root, chapter, "results")
                 n10 = P0 = temps = ""
                 if os.path.exists(os.path.join(results, "optimum.json")):
@@ -736,7 +741,7 @@ def chapters_block(root, planned_parts=False):
                     P0 = excited(o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0])
                     three = all(os.path.exists(os.path.join(results, O.filename("optimum", st))) for st in ("colder", "hotter"))
                     temps = ", ".join("%g/%g" % par.STARTS[st] for st in (("colder", "default", "hotter") if three else ("default",))) + " µK"
-                out.append("| %d | [%s](%s/README.md) | %s | %s | %s |" % (int(chapter[:2]), head, chapter, n10, P0, temps))
+                out.append("| %s | [%s](%s/README.md) | %s | %s | %s |" % (number, head, chapter, n10, P0, temps))
         out.append("")
     return "\n".join(out).rstrip()
 
@@ -1156,7 +1161,7 @@ def headline_content(root):
               "planned_index": planned_index()}
     # the range of the chapters done and the first planned part, from PARTS, so that a promoted chapter moves both with the count
     first_planned = next(title for title, _, chapters in PARTS if all(isinstance(c, tuple) for c in chapters))
-    values = {"done_count": number_word(len(done_chapters())).capitalize(), "planned_count": number_word(len(planned_pages())),
+    values = {"done_count": number_word(len(done_chapters())), "planned_count": number_word(len(planned_pages())),
               "done_range": "%d to %d" % (int(done_chapters()[0][:2]), int(done_chapters()[-1][:2])),
               "next_part": first_planned.split(". ", 1)[0]}
     # the model values that START_HERE.md and the pages quote in their text: the axial trap frequency of config.py, the clock field at the
@@ -1343,7 +1348,7 @@ def atomic_data_block():
 
 def radial_occupation(T_uK, w_r_kHz):
     """the thermal occupation 1/(exp(h nu_r / k_B T) - 1) of the radial oscillator of frequency w_r_kHz at the radial temperature T_uK, as in
-    chapter 0 (00_theory/plots.py, radial)"""
+    the theory (theory/plots.py, radial)"""
     from . import constants as k
     return 1.0 / np.expm1(w_r_kHz / (k.KHZ_PER_UK * T_uK))
 
@@ -1643,7 +1648,7 @@ def _setup_content(root):
             "|---|---|---|---|---|",
             "| harmonic axial motion, %d levels below the depth | chapter 1, replaced by the %d bound states of the site from chapter 2 on | %s |"
             % (trap.bound_levels(), site.bound, col(lambda st, T: "⟨n⟩ = %.3f, in the site %.3f" % (trap.thermal_occupation(T[1]), lattice_n(T[1])))),
-            "| Lamb–Dicke expansion, (2η)²(2⟨n⟩ + 1) ≪ 1, at the thermal ⟨n⟩ of the lattice site | the closed forms of chapter 0, while the master equation from chapter 1 on does not expand | %s |"
+            "| Lamb–Dicke expansion, (2η)²(2⟨n⟩ + 1) ≪ 1, at the thermal ⟨n⟩ of the lattice site | the closed forms of the theory, while the master equation from chapter 1 on does not expand | %s |"
             % col(lambda st, T: "%.2f" % ((2 * eta) ** 2 * (2 * lattice_n(T[1]) + 1))),
             "| only the bound levels: the start restricted to them, an atom recoiled above them lost | every chapter | %s |"
             % col(lambda st, T: "highest bound level populated at %s of the lowest. Lost in 10 ms: %s" % (sci(np.exp(-top / (k.KHZ_PER_UK * T[1])), 0),
@@ -2119,12 +2124,12 @@ def interference_block(f, second, weights, chapter, number, image, paths=False, 
                   % (n1 - d1["nu_kHz"], n2 - d2["nu_kHz"], signed(k1[0] / kHz, 1), signed(k2[0] / kHz, 1), k1[1] / S0, k2[1] / S0,
                      signed(sb / kHz, 1), factor(red2 / red1)))
     third = ("With σ light and the field along the axis the two systems do not interfere. Their ground sublevels differ in m_F by an odd "
-             "number, and a pair of σ couplings changes m_F by 0 or ±2 ([Sect. 0.20](%s)). An atom is thus in one system or the other, and their rates add. The weights are the populations of the systems "
+             "number, and a pair of σ couplings changes m_F by 0 or ±2 ([Sect. T.20](%s)). An atom is thus in one system or the other, and their rates add. The weights are the populations of the systems "
              "after 10 ms, %.2f and %.2f. An atom passes from one system to the other only through an excitation and a spontaneous emission. "
              "The second system gives %s percent of the weighted rate on the red sideband, which cools. It gives %s percent of the weighted "
              "rate on the blue sideband, which heats. The carrier lies %s kHz from the lowest rate of the second system. At the carrier this system "
              "scatters %s S₀ against %s S₀ for the clock system and gives %s percent of the weighted rate (f)."
-             % ("../00_theory/magnetic_field.md#020-the-second-λ-system", p1, p2, share(red1, red2), share(blue1, blue2),
+             % ("../theory/magnetic_field.md#t20-the-second-λ-system", p1, p2, share(red1, red2), share(blue1, blue2),
                 "%.0f" % abs(second.lowest()["nu_kHz"]), _small(c2), _small(c1),
                 share(c1, c2)))
     short = None
@@ -2143,7 +2148,7 @@ def field_block(field, f, clock_field_G, chapter, number, image, split=False, ta
     width of the narrow resonance from the Fano profile f; with split, the two blocks field and field_text of a split page (_section). Without
     table, the averages over the field noise are left to the panel of the figure that draws them, and the text quotes the ratios it needs
     (noise_summary). With the Fano profile f2 of the second Lambda system, the field scale is its width: the scans re-tune the tones to
-    the clock pair at each field, so that the field moves the second system alone against the red sideband (chapter 0, Table 0.7)"""
+    the clock pair at each field, so that the field moves the second system alone against the red sideband (Table T.7 of the theory)"""
     import numpy as np
     from . import structure
     from . import manifold
@@ -2379,8 +2384,8 @@ def _offset(eps_kHz):
 # the sublevels into which |2',0> decays out of the clock pair, with the tone that empties each and the excited hyperfine level it reaches
 LEAKS = (("probe", (1, 1), 2), ("probe", (1, 0), 2), ("control", (2, -1), 2), ("control", (2, 0), 2))
 HIGH_MEANING = "the transitions out of the sublevels that leak from the clock pair, which the field brings near the tones"
-LEAKS_ANCHOR = "../00_theory/d1_line.md#018-leaks-out-of-the-clock-pair-and-repumpers"
-HIGH_FIELD_ANCHOR = "../00_theory/magnetic_field.md#023-the-optimum-at-high-field"
+LEAKS_ANCHOR = "../theory/d1_line.md#t18-leaks-out-of-the-clock-pair-and-repumpers"
+HIGH_FIELD_ANCHOR = "../theory/magnetic_field.md#t23-the-optimum-at-high-field"
 
 
 def high_annotations():
@@ -2482,26 +2487,26 @@ def highfield_block(problem, results, chapter, numbers, names, start_label):
             tol[(k, scan)] = _range_text(_crossing(x, y, 1.1, -1), _crossing(x, y, 1.1, +1), "percent" if scan == "scan_power" else "kHz")
     paths = numbers.get("fano_section", "#fano-profile-and-the-two-λ-systems")
     # where the minimum lies: near mu_B B = hbar Delta the probe stands midway between the transitions out of |1,0> and |1,+1>
-    # (Sect. 0.23); farther from it, the tones meet the transitions out of the leak sublevels that lie nearest to them
+    # (Sect. T.23); farther from it, the tones meet the transitions out of the leak sublevels that lie nearest to them
     ratio = muB / s_high["Delta_MHz"]
     if abs(ratio - 1.0) < 0.1:
         match = "matches"
         minimum = ("The minimum lies near μ_B B = ħΔ, where the probe stands midway between the transitions out of |1,0⟩ and |1,+1⟩ and "
-                   "empties both quickly ([Sect. 0.23](%s))." % HIGH_FIELD_ANCHOR)
+                   "empties both quickly ([Sect. T.23](%s))." % HIGH_FIELD_ANCHOR)
     else:
         match = "is %.2f times" % ratio
         near = sorted((("probe", 1, 1), ("probe", 1, 0), ("control", 2, -1), ("control", 2, 0)), key=lambda q: abs(D[q]))[:2]
         det = lambda q: ("%+.1f MHz" % D[q]).replace("-", "−")
         state = lambda q: "|%d,%s⟩" % (q[1], ("%+d" % q[2]).replace("+0", "0").replace("-", "−"))
         minimum = ("The minimum lies at μ_B B = %.2f ħΔ and not near μ_B B = ħΔ, where the probe would stand midway between the transitions "
-                   "out of |1,0⟩ and |1,+1⟩ ([Sect. 0.23](%s)). There the %s lies %s from the transition out of %s and the %s %s from that "
+                   "out of |1,0⟩ and |1,+1⟩ ([Sect. T.23](%s)). There the %s lies %s from the transition out of %s and the %s %s from that "
                    "out of %s. Both lie within the natural width Γ/2π = %.2f MHz and so empty these sublevels on resonance."
                    % (ratio, HIGH_FIELD_ANCHOR, near[0][0], det(near[0]), state(near[0]), near[1][0], det(near[1]), state(near[1]),
                       high["Gamma_MHz"]))
     p1 = ("The magnetic field has two optima, and the second one cools by another mechanism (%sa). The difference lies in what happens to "
           "the atoms that leave the clock pair:\n\n"
           "* **Where the atoms leak.** The probe and the control excite the clock pair almost only to |2′,0⟩. Two times in three this "
-          "state decays out of the clock pair into |1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. 0.18](%s)). There the clock Λ system no longer "
+          "state decays out of the clock pair into |1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. T.18](%s)). There the clock Λ system no longer "
           "cools the atom, and the photons that return it to the clock pair heat it.\n"
           "* **Near zero field at %s,** |1,0⟩ is a ground sublevel of the second Λ system. The field places the narrow resonance of this "
           "system near that of the clock system ([%s](%s)). The atoms that land there are cooled where they are.\n"
@@ -2662,7 +2667,7 @@ def sites_block(sites, opt, chapter, number, image, previous_n=None, split=False
     beyond = {start: d["beyond"] for start, d in sites["distributions"].items()}
     caption = ("*__Fig. %d.%d. Cooling across the fiber core.__ (a) ⟨n⟩ after 10 ms from %s for an atom frozen at the distance r from the "
                "axis, at the optimum%s. (b) The offset ε(r) = δ₊ − ω_z − δ_eff of the narrow resonance from the local red sideband. The offset "
-               "follows from Eq. (0.10) at the local detuning, Rabi frequency, axial frequency and two-photon detuning between the "
+               "follows from Eq. (T.10) at the local detuning, Rabi frequency, axial frequency and two-photon detuning between the "
                "light-shifted clock states (`local_resonance` in [`core/cloud.py`](../core/cloud.py)). The band is ±γ₊/2 at the optimum. "
                "(c) The radial distribution of Eq. (A2) of [Appendix B](APPENDIX.md#b-thermal-distribution-and-quadrature) for the atoms of the cloud and the initial "
                "temperatures of %s. "
@@ -2670,7 +2675,7 @@ def sites_block(sites, opt, chapter, number, image, previous_n=None, split=False
                % (chapter, number, temperature("default"), "" if prev is None else " and at the optimum of chapter %d" % (chapter - 1),
                   _listed([temperature(k).replace(" µK", "") for k in ("colder", "default", "hotter")]) + " µK"))
     text = ("The laser frequencies and powers are set on the axis. Off the axis the light shift of the narrow resonance falls faster than "
-            "the local red sideband at ω_z √p(r). By Eq. (0.10) this shift is δ₊ ≃ Ω²p(r)/4Δ(r). The intensity p(r) enters it linearly. "
+            "the local red sideband at ω_z √p(r). By Eq. (T.10) this shift is δ₊ ≃ Ω²p(r)/4Δ(r). The intensity p(r) enters it linearly. "
             "The control detuning Δ(r) grows as the Stark shift of the lattice light on the D1 line falls, from %.1f MHz on the axis to "
             "%.1f MHz at the cut. The narrow resonance therefore moves down across the red sideband as r grows (b). "
             % (rows[0]["Delta_MHz"], rows[-1]["Delta_MHz"]))
@@ -3221,7 +3226,7 @@ DETAILS_LAST = ("APPENDIX.md", "VALIDATION.md")     # and these two close it
 CHAPTER_LIST = "README.md#chapters"    # the list of the chapters in the README of the repository
 # the chapters whose text stands in one page per part, in reading order after README.md, which then gives an overview and the list of the
 # parts. Each part page holds one part of the chapter whole, under its title as the first heading, with its figures and its references
-PART_PAGES = {"00_theory": ("two_level_atom.md", "dark_states.md", "motion.md", "cooling_rates.md", "d1_line.md", "magnetic_field.md",
+PART_PAGES = {THEORY: ("two_level_atom.md", "dark_states.md", "motion.md", "cooling_rates.md", "d1_line.md", "magnetic_field.md",
                             "four_paths.md")}
 
 
@@ -3249,7 +3254,14 @@ def _listed(items):
 
 
 def _chapter_folders(root):
-    return sorted(d for d in os.listdir(root) if re.match(r"\d\d_", d) and os.path.isdir(os.path.join(root, d)))
+    """the folders of the chapters in reading order: the theory (THEORY), then the numbered chapters NN_name"""
+    numbered = sorted(d for d in os.listdir(root) if re.match(r"\d\d_", d) and os.path.isdir(os.path.join(root, d)))
+    return ([THEORY] if os.path.isdir(os.path.join(root, THEORY)) else []) + numbered
+
+
+def chapter_number(folder):
+    """the number of a chapter as its pages write it: T for the theory, 7 for the folder 07_name"""
+    return "T" if folder == THEORY else str(int(folder[:2]))
 
 
 def _title(path):
@@ -3302,23 +3314,24 @@ def nav_block(directory, page="README.md"):
     if page in own:
         i = own.index(page)
         back = ["[← %s](README.md)" % title(chapters[k])] if i == 0 else \
-            ["[← %s](%s)" % (_title(os.path.join(directory, own[i - 1])), own[i - 1]), "[%s](README.md)" % title(chapters[k])]
-        ahead = ["[%s →](%s)" % (_title(os.path.join(directory, own[i + 1])), own[i + 1])] if i + 1 < len(own) else nxt
+            ["[← %s](%s)" % (details_label(directory, own[i - 1]), own[i - 1]), "[%s](README.md)" % title(chapters[k])]
+        ahead = ["[%s →](%s)" % (details_label(directory, own[i + 1]), own[i + 1])] if i + 1 < len(own) else nxt
         return " · ".join(back + ["[All chapters](%s%s)" % (up, CHAPTER_LIST), "[Index](%s%s)" % (up, INDEX)] + ahead)
     parts = ["[← %s](%s%s/README.md)" % (title(chapters[k - 1]), up, chapters[k - 1])] if k > 0 else []
     if page != "README.md":
         parts.append("[%s](%sREADME.md)" % (title(chapters[k]), "../" * page.count("/")))
     parts += ["[All chapters](%s%s)" % (up, CHAPTER_LIST), "[Index](%s%s)" % (up, INDEX)]
     if page == "README.md" and own:
-        parts.append("[%s →](%s)" % (_title(os.path.join(directory, own[0])), own[0]))
+        parts.append("[%s →](%s)" % (details_label(directory, own[0]), own[0]))
     else:
         parts += nxt
     return " · ".join(parts)
 
 
 def parts_block(directory):
-    """the list of the part pages of a chapter (PART_PAGES), near the top of its README.md, each named by its title"""
-    return "**Parts:** " + " · ".join("[%s](%s)" % (_title(os.path.join(directory, p)), p) for p in part_pages(directory))
+    """the list of the part pages of a chapter (PART_PAGES), near the top of its README.md, each named by its title after the colon
+    (details_label)"""
+    return "**Parts:** " + " · ".join("[%s](%s)" % (details_label(directory, p), p) for p in part_pages(directory))
 
 
 def bar_block(directory):
@@ -3396,7 +3409,7 @@ def chapter_pages(directory):
     return ["README.md"] + part_pages(directory) + rest
 
 
-CAPTION = re.compile(r"^\*(?:__)?(Fig\.|Table) (V?\d+\.\d+)\. (.*?)\*?$")     # a figure's caption opens with its bold title
+CAPTION = re.compile(r"^\*(?:__)?(Fig\.|Table) (V?(?:\d+|T)\.\d+)\. (.*?)\*?$")     # a figure's caption opens with its bold title
 QUESTIONS = (            # (question, the generated blocks or headings that answer it, in order of preference, and a page of the repository)
     ("optimum settings", ("optimum",), None),
     ("Rabi frequencies and detunings of every transition", ("transitions", "optimum"), None),
@@ -3424,7 +3437,7 @@ def index_content(root):
         d = os.path.join(root, ch)
         if not os.path.exists(os.path.join(d, "README.md")):
             continue
-        number = ch[:2].lstrip("0") or "0"
+        number = chapter_number(ch)
         pages = chapter_pages(d)
         found = {}                                       # generated block or heading -> (page, anchor), first occurrence
         for p in pages:
@@ -3439,8 +3452,9 @@ def index_content(root):
                 if not code and _HEADING.match(line):
                     level, h, a = next(secs)
                     anchor = "#" + a
-                    headings.setdefault(re.sub(r"^\d+(\.\d+)*\.?\s+", "", h), []).append((number, "%s/%s%s" % (ch, p, anchor)))
-                    found.setdefault("#" + re.sub(r"^\d+(\.\d+)*\.?\s+", "", h).lower(), (p, anchor))
+                    bare = re.sub(r"^(?:\d+(?:\.\d+)*|T(?:\.\d+)+)\.?\s+", "", h)          # the heading without its number, 7.2 or T.11
+                    headings.setdefault(bare, []).append((number, "%s/%s%s" % (ch, p, anchor)))
+                    found.setdefault("#" + bare.lower(), (p, anchor))
                 m = re.match(r"<!-- begin (\S+) -->", line)
                 if m:
                     found.setdefault(m.group(1), (p, anchor))
@@ -3459,7 +3473,7 @@ def index_content(root):
             hit = next((found[k] for k in keys if k in found), None)
             if hit:
                 questions[q].append("[%s](%s/%s%s)" % (number, ch, hit[0], hit[1]))
-    order = lambda n: tuple(int(x) if x.isdigit() else x for x in re.split(r"[.V]", n) if x)
+    order = lambda n: tuple(int(x) if x.isdigit() else -1 for x in re.split(r"[.V]", n) if x)       # T, the theory, before 1
     rows = ["| question | chapters |", "|---|---|"]
     for q, _, extra in QUESTIONS:
         cell = " · ".join(questions[q]) + (" · [%s](%s)" % (extra[1], extra[0]) if extra else "")
@@ -3563,7 +3577,7 @@ def form_content(directory, content, problem, results, previous, chapter, own_re
     transitions without field and trap light (transitions_block)"""
     from . import optimize as O
     out = fold(directory, dict(content))
-    optimum = results is not None and os.path.exists(os.path.join(results, "optimum.json"))   # chapter 0 has none
+    optimum = results is not None and os.path.exists(os.path.join(results, "optimum.json"))   # the theory has none
     scheme = located(directory, os.path.join(DETAILS, "MODEL.md"))
     for p in chapter_pages(directory):
         blocks, values = out.get(p, ({}, {}))

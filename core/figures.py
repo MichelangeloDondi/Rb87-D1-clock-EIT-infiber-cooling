@@ -1070,7 +1070,7 @@ def optimum_figure(opt, images, sources, previous=None, closed_form=False, name=
 
 
 # the two optima of the field ---------------------------------------------------------------------------------------------------------
-# the sublevels into which |2',0> decays out of the clock pair, in the colors of chapter 0 (Fig. 0.10): |1,0> in the color of the second
+# the sublevels into which |2',0> decays out of the clock pair, in the colors of the theory (Fig. T.10): |1,0> in the color of the second
 # Lambda system, whose ground sublevel it is, |1,+1> in that of the probe and |2,-1> in that of the control, which empty them
 LEAK_STYLES = (("outside", "outside the clock pair", style.COLOR["diagonalization"]), ("1,0", "|1,0⟩", style.COLOR["second dark state"]),
                ("1,+1", "|1,+1⟩", style.COLOR["probe"]), ("2,-1", "|2,−1⟩", style.COLOR["control"]))
@@ -1174,7 +1174,7 @@ def highfield_figures(problem, results, images, names):
 START_STYLE = {"colder": (0, (1, 1.5)), "default": "-", "hotter": style.DASHED}
 
 
-# one color per ground sublevel, the same in every figure. |1,0>, |1,+1> and |2,-1> keep the colors of LEAK_STYLES (chapter 0, Fig. 0.10),
+# one color per ground sublevel, the same in every figure. |1,0>, |1,+1> and |2,-1> keep the colors of LEAK_STYLES (Fig. T.10 of the theory),
 # |1,-1> the vermilion of the clock Lambda system, and |2,+1>, |2,+2>, |2,0> and |2,-2> take sky blue, orange, black and olive
 SUBLEVEL_COLORS = (((1, -1), "|1,−1⟩", style.OKABE_ITO["vermilion"]), ((2, 1), "|2,+1⟩", style.OKABE_ITO["sky_blue"]),
                    ((1, 0), "|1,0⟩", style.COLOR["second dark state"]), ((2, 2), "|2,+2⟩", style.OKABE_ITO["orange"]),

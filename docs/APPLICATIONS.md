@@ -79,7 +79,7 @@ The table lists each experimental step, where it stands and the measurement that
 
 ## Transfer to other trapping geometries
 
-The model applies beyond one fiber. Chapters 0 to 7 describe one ⁸⁷Rb atom in a lattice site. Its hyperfine, Zeeman and lattice Stark shifts on the D1 line are diagonalized together. They carry over to any site of known depth and field, in a free-space lattice or an optical tweezer. Chapters 8 to 10 add a cloud across a beam of varying intensity and follow it by quantum trajectories. The [planned chapters](../planned/README.md) also treat the D2 line, ⁸⁵Rb and Cs. They compare the results with free space.
+The model applies beyond one fiber. The theory and chapters 1 to 7 describe one ⁸⁷Rb atom in a lattice site. Its hyperfine, Zeeman and lattice Stark shifts on the D1 line are diagonalized together. They carry over to any site of known depth and field, in a free-space lattice or an optical tweezer. Chapters 8 to 10 add a cloud across a beam of varying intensity and follow it by quantum trajectories. The [planned chapters](../planned/README.md) also treat the D2 line, ⁸⁵Rb and Cs. They compare the results with free space.
 
 ## Design choices for these applications
 

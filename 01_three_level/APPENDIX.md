@@ -1,14 +1,14 @@
 # Appendix 1. Model specification
 
 <!-- begin nav -->
-[← 0. EIT cooling theory](../00_theory/README.md) · [1. Three-level model](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
+[← Theory](../theory/README.md) · [1. Three-level model](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
 **Contents:** [A. Trap, recoil and branching ratio](#a-trap-recoil-and-branching-ratio) · [B. Rabi frequencies and powers](#b-rabi-frequencies-and-powers) · [C. Numerical method](#c-numerical-method) · [References](#references)
 <!-- end contents -->
 
-The closed forms of EIT cooling are derived in [chapter 0](../00_theory/README.md). This appendix specifies what the model of chapter 1 adds to them. It covers the trap, the recoil and the branching ratio. It then gives the relation between Rabi frequencies and powers and the numerical method.
+The closed forms of EIT cooling are derived in the [theory](../theory/README.md). This appendix specifies what the model of chapter 1 adds to them. It covers the trap, the recoil and the branching ratio. It then gives the relation between Rabi frequencies and powers and the numerical method.
 
 ## A. Trap, recoil and branching ratio
 

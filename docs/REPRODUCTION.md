@@ -28,7 +28,7 @@ python3.12 -m venv .venv
 
 The commands that run the code call the interpreter of the virtual environment, `.venv/bin/python`. The docstrings of `run.py` and `config.py` write a bare `python`. It means the same interpreter once `source .venv/bin/activate` has run in the shell. The environment may also lie outside the clone, since `run_checks.py` runs every file with its own interpreter and each script finds the repository from its own path.
 
-[`run_checks.py`](../run_checks.py) runs the tests of the shared code in [`core/`](../core), the self-tests of the tools in [`tools/`](../tools) and the checks of every chapter. It prints one line per check. `run_checks.py core` or `run_checks.py 01` restricts it to the shared code and the tools, or to one chapter. Every chapter stores its results in `results/`. Its checks therefore take from 1 s (chapter 0) to about half an hour (chapter 9) on the continuous integration of the repository. The whole suite takes from about 20 min to an hour. The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum. One slow test takes several minutes: the convergence of the radial force of chapters 9 and 10 in its numerical parameters. `run_checks.py` skips it, and it runs with:
+[`run_checks.py`](../run_checks.py) runs the tests of the shared code in [`core/`](../core), the self-tests of the tools in [`tools/`](../tools) and the checks of the theory and of every chapter. It prints one line per check. `run_checks.py core` restricts it to the shared code and the tools. `run_checks.py theory` or `run_checks.py 01` restricts it to the theory or to one chapter. Every chapter stores its results in `results/`. Its checks therefore take from 1 s (the theory) to about half an hour (chapter 9) on the continuous integration of the repository. The whole suite takes from about 20 min to an hour. The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum. One slow test takes several minutes: the convergence of the radial force of chapters 9 and 10 in its numerical parameters. `run_checks.py` skips it, and it runs with:
 
 ```bash
 .venv/bin/python core/slow_test_force.py
@@ -36,17 +36,17 @@ The commands that run the code call the interpreter of the virtual environment, 
 
 ## Recomputing a chapter
 
-Chapter 0 is the one to try first. Its computation, figures and checks take one to two minutes:
+The theory is the one to try first. Its computation, figures and checks take one to two minutes:
 
 ```bash
-cd 00_theory && ../.venv/bin/python run.py && ../.venv/bin/python plots.py && ../.venv/bin/python checks.py
+cd theory && ../.venv/bin/python run.py && ../.venv/bin/python plots.py && ../.venv/bin/python checks.py
 ```
 
 The first optimization to try is chapter 2, which takes about 25 minutes on eight processes. The table lists the computation of every chapter.
 
 | chapter | computation | processes | memory per process |
 |---|---|---|---|
-| 0 | under a minute | 1 | 0.1 GB |
+| theory | under a minute | 1 | 0.1 GB |
 | 1 | about 80 minutes | 8 | below 0.6 GB |
 | 2 | about 25 minutes | 8 | below 0.2 GB |
 | 3 | about four hours | 6 | below 0.2 GB |
@@ -78,7 +78,7 @@ Without arguments, `run.py` reruns the stages of its chapter in the order that p
 cd 02_lattice_motion && ../.venv/bin/python run.py optimum:default
 ```
 
-The part after the colon restricts a stage to one initial temperature: default, colder or hotter. Chapter 10 takes the name of a stage alone, and chapter 0 has no stages. Git restores the tracked files of a chapter folder:
+The part after the colon restricts a stage to one initial temperature: default, colder or hotter. Chapter 10 takes the name of a stage alone, and the theory has no stages. Git restores the tracked files of a chapter folder:
 
 ```bash
 git checkout -- 02_lattice_motion/

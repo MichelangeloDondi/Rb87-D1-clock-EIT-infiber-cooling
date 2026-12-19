@@ -6,7 +6,7 @@ This guide covers the cooling model, the numerical workflow and the checks requi
 
 <img src="images/concept.png" alt="EIT cooling of one atom in a site of the fiber lattice" width="760">
 
-*__README, Fig. 1. EIT cooling of ⁸⁷Rb atoms in the fiber lattice.__ The control and the probe counter-propagate along the fiber (a). Their dark state leaves the carrier dark and puts a narrow resonance on the red sideband of the axial motion (b), so that ⟨n⟩ falls in a few milliseconds (c). [Chapter 0](00_theory/README.md) derives the excitation spectrum and cooling rates.*
+*__README, Fig. 1. EIT cooling of ⁸⁷Rb atoms in the fiber lattice.__ The control and the probe counter-propagate along the fiber (a). Their dark state leaves the carrier dark and puts a narrow resonance on the red sideband of the axial motion (b), so that ⟨n⟩ falls in a few milliseconds (c). The [theory](theory/README.md) derives the excitation spectrum and cooling rates.*
 
 <img src="images/setup.png" alt="The optics of the cooling light, the loading of the atoms into the fiber and the end face of the fiber" width="760">
 
@@ -21,7 +21,7 @@ This guide covers the cooling model, the numerical workflow and the checks requi
 | | page | what it holds |
 |--:|:--|:--|
 | 1 | [`README.md`](README.md) | the status, the apparatus and the results, then the chapters in six parts, done and planned |
-| 2 | [Chapter 0](00_theory/README.md) | EIT sideband cooling derived step by step, as a course on the subject. It starts from the two-level atom, the dark and dressed states and the Fano profile. It then treats the motional sidebands, the rates and the cooling limit. It ends with the D1 sublevels of ⁸⁷Rb, the two optima of the magnetic field and the four interfering paths through both excited hyperfine levels. |
+| 2 | [Theory](theory/README.md) | EIT sideband cooling derived step by step, as a course on the subject. It starts from the two-level atom, the dark and dressed states and the Fano profile. It then treats the motional sidebands, the rates and the cooling limit. It ends with the D1 sublevels of ⁸⁷Rb, the two optima of the magnetic field and the four interfering paths through both excited hyperfine levels. |
 | 3 | [Chapter 1](01_three_level/README.md) | the same physics solved numerically with the master equation, the pipeline that every later chapter uses |
 | 4 | Chapters [3](03_d1_manifold/README.md) and [4](04_eom_aom/README.md) | the real atom (all sixteen D1 sublevels) and the real optics (one laser, an electro-optic and an acousto-optic modulator) |
 | 5 | [`DESIGN.md`](DESIGN.md) and [the modulators](docs/MODULATORS.md) | why the apparatus and the model are set up as they are, which alternatives the planned chapters compute, and how one laser gives the four tones |
@@ -29,7 +29,7 @@ This guide covers the cooling model, the numerical workflow and the checks requi
 | 7 | [the next chapter](planned/11_two_aom_tones.md) and [`planned/`](planned/README.md) | two tones on the AOM, and the other planned chapters, each with a page that states its question and its plan |
 | 8 | the pages of [`docs/`](docs) | the optima of the chapters, the apparatus and the guided mode, the approximations, the limitations, the measurements that test the model, the applications and the reproduction |
 
-Each chapter is one page, its `README.md`. It opens with the result and the table of its optimal settings. One section per topic follows, each with its figures and text. The next section lists the topics. Beside the page stand two others. `APPENDIX.md` holds the derivations and the model details, and `VALIDATION.md` shows how each number was checked. Chapter 0 is the theory and has no optimum. Its `README.md` gives an overview, and each of its seven parts has a page of its own. They build the subject one step at a time, from the two-level atom to the D1 line of ⁸⁷Rb. Its appendix holds the longer derivations.
+Each chapter is one page, its `README.md`. It opens with the result and the table of its optimal settings. One section per topic follows, each with its figures and text. The next section lists the topics. Beside the page stand two others. `APPENDIX.md` holds the derivations and the model details, and `VALIDATION.md` shows how each number was checked. The theory has no number and no optimum. Its `README.md` gives an overview, and each of its seven parts has a page of its own. They build the subject one step at a time, from the two-level atom to the D1 line of ⁸⁷Rb. Its appendix holds the longer derivations.
 
 ## Chapter structure
 
@@ -75,7 +75,7 @@ python3.12 -m venv .venv
 
 The commands that run the code call the interpreter of the virtual environment, `.venv/bin/python`. On Windows `py -3.12 -m venv .venv` creates it, and its interpreter is `.venv\Scripts\python`. The docstrings of `run.py` and `config.py` write a bare `python`. It means the same interpreter once `source .venv/bin/activate` has run in the shell.
 
-Every chapter stores its results, so its checks take from 1 s (chapter 0) to about half an hour (chapter 9) on the continuous integration of the repository. The whole suite takes from about 20 min to an hour. The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum. A full recomputation of every result takes about 104 hours, since the chapters run one after the other. One chapter takes from under a minute (chapter 0) to about two days (chapter 9), and the table in [Reproduction](docs/REPRODUCTION.md) lists the time of each. Before a long run, time one evaluation and check the memory. A run holds the number of processes times the memory per process.
+Every chapter stores its results, so its checks take from 1 s (the theory) to about half an hour (chapter 9) on the continuous integration of the repository. The whole suite takes from about 20 min to an hour. The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum. A full recomputation of every result takes about 104 hours, since the chapters run one after the other. One chapter takes from under a minute (the theory) to about two days (chapter 9), and the table in [Reproduction](docs/REPRODUCTION.md) lists the time of each. Before a long run, time one evaluation and check the memory. A run holds the number of processes times the memory per process.
 
 **`run.py` without arguments overwrites the stored results.** It reruns the stages of its chapter in the order that produced them. In chapters 1 to 10 this takes from about 25 minutes to about two days. An interrupted run leaves some files of `results/` new and the others old. Run one stage at a time instead, as [Reproduction](docs/REPRODUCTION.md#running-one-stage) explains. Git restores the tracked files of a chapter folder, here those of chapter 7:
 
@@ -105,13 +105,13 @@ A few settings of the model are outside `config.py`.
 |:--|:--|:--|
 | the search of chapters 2 to 10 | the stored optimum of the chapter before, which is its starting point and its comparison | `PREVIOUS` in each `run.py` |
 | the figures and pages of chapters 2 to 10 | the same optimum | each `plots.py` |
-| the figures of chapter 0 | the optima of chapters 6 and 7 | `CH6` and `CH7` in [`00_theory/plots.py`](00_theory/plots.py) |
+| the figures of the theory | the optima of chapters 6 and 7 | `CH6` and `CH7` in [`theory/plots.py`](theory/plots.py) |
 | the stage `evaluate` of chapter 10 | the optimum of chapter 8 | `CHAPTER8` in [`10_trajectories/run.py`](10_trajectories/run.py) |
 | the README, `DESIGN.md` and the pages in `docs/` | the results of chapters 7 to 10 in their text, and the optimum of every chapter in the README's table and figures | [`core/pages.py`](core/pages.py) |
 
 The stage `evaluate` of chapters 9 and 10 writes `results/evaluation.json`. The repository does not store this file, so the stage runs before its result can be read.
 
-A change to one of chapters 1 to 9 therefore leaves every later chapter out of date. The figure checks of the next chapter fail, because its figures record the optimum they were drawn from. Redrawing them clears this failure. The results of that chapter still belong to the old optimum. Only chapter 10 compares its stored results with the current optimum of the chapter before ([`core/chapter.py`](core/chapter.py)). After a change to chapter k, recompute chapters k to 10 in order. Redraw chapter 0 with its `plots.py` when chapter 6 or 7 has changed.
+A change to one of chapters 1 to 9 therefore leaves every later chapter out of date. The figure checks of the next chapter fail, because its figures record the optimum they were drawn from. Redrawing them clears this failure. The results of that chapter still belong to the old optimum. Only chapter 10 compares its stored results with the current optimum of the chapter before ([`core/chapter.py`](core/chapter.py)). After a change to chapter k, recompute chapters k to 10 in order. Redraw the theory with its `plots.py` when chapter 6 or 7 has changed.
 
 **Try one change.** Set `TRAP_POWER_W` in `config.py` to 0.6 W instead of 0.5 W. Then run the checks of chapter 1, which take about 10 s:
 
@@ -152,12 +152,12 @@ git checkout -- config.py
 | **Trapped atoms** | ⟨n⟩ is the mean axial occupation of the atoms still bound in the site. A recoil above the bound levels removes the atom, and the fraction lost in 10 ms is reported with every optimum |
 | **Heating** | the photons of the cooling light heat the axial motion. The model has no technical heating, such as that from intensity noise. [The noise of the lattice](docs/THERMOMETRY.md#lattice-noise-and-parametric-heating) gives the levels below which this holds |
 | **Atom position** | up to chapter 7 every atom sits on the fiber axis at the bottom of a lattice site, whereas from chapter 8 the atoms are distributed in three dimensions |
-| **Numbering** | equations, figures and tables are numbered by chapter: Eq. (0.22) is equation 22 of chapter 0, Fig. V1.2 is figure 2 of the validation of chapter 1 |
+| **Numbering** | equations, figures and tables are numbered by chapter, with T for the theory. Eq. (T.22) is equation 22 of the theory, and Fig. V1.2 is figure 2 of the validation of chapter 1 |
 | **Units** | the code uses angular frequencies in rad/µs and times in µs. Pages and figures quote frequencies as ω/2π, in MHz or kHz |
 | **Frame and signs** | Hamiltonians are written in the frame rotating with the control and the probe. Detunings are positive above resonance (blue), and the two-photon detuning δ is the probe detuning minus the control detuning |
 | **Atomic structure** | all sublevel energies and dipole matrix elements come from the full diagonalization of the hyperfine, Zeeman and Stark terms ([`core/structure.py`](core/structure.py)). A chapter that omits a term sets its field to zero instead of approximating it |
 
-**Direction and polarization.** The magnetic field is the signed component B_z along the fiber axis z, and sublevels and polarizations are labeled about +z ([DESIGN.md](DESIGN.md#laboratory-frame-and-notation)). The beams propagate along z as nearly plane waves, so they drive only σ⁺ and σ⁻ transitions. A transverse field adds π components ([chapter 0, Sect. 0.17](00_theory/d1_line.md#017-light-along-the-fiber-and-its-selection-rules), [a field across the fiber](DESIGN.md#transverse-magnetic-field)). The control propagates along +z with σ⁻ polarization, the probe along −z with σ⁺. Reversing B_z is equivalent to exchanging the two polarizations ([DESIGN.md](DESIGN.md#sign-of-the-field)).
+**Direction and polarization.** The magnetic field is the signed component B_z along the fiber axis z, and sublevels and polarizations are labeled about +z ([DESIGN.md](DESIGN.md#laboratory-frame-and-notation)). The beams propagate along z as nearly plane waves, so they drive only σ⁺ and σ⁻ transitions. A transverse field adds π components ([Sect. T.17 of the theory](theory/d1_line.md#t17-light-along-the-fiber-and-its-selection-rules), [a field across the fiber](DESIGN.md#transverse-magnetic-field)). The control propagates along +z with σ⁻ polarization, the probe along −z with σ⁺. Reversing B_z is equivalent to exchanging the two polarizations ([DESIGN.md](DESIGN.md#sign-of-the-field)).
 
 **Level schemes.** Every level scheme follows these conventions.
 
@@ -176,7 +176,7 @@ git checkout -- config.py
 
 ## Notation
 
-Each symbol keeps one meaning in every chapter. The table lists the symbols that more than one chapter uses. The symbols of the theory alone are defined in chapter 0 where they first appear. Among them are the Breit–Rabi variables, the coupling ratios of the four paths and the Fano asymmetry.
+Each symbol keeps one meaning in every chapter. The table lists the symbols that more than one chapter uses. The symbols of the theory alone are defined where they first appear in it. Among them are the Breit–Rabi variables, the coupling ratios of the four paths and the Fano asymmetry.
 
 | symbol | meaning |
 |---|---|
@@ -185,7 +185,7 @@ Each symbol keeps one meaning in every chapter. The table lists the symbols that
 | Ω_c, Ω_p, Ω | Rabi frequencies of the control (on \|g₂⟩ → \|e⟩) and of the probe (on \|g₁⟩ → \|e⟩), and Ω² = Ω_c² + Ω_p² |
 | Ω_p/Ω_c | probe ratio |
 | Δ | detuning of the control from \|g₂⟩ → \|e⟩, positive above resonance |
-| D | detuning of a tone from a transition, positive above resonance: of the two-level atom in chapter 0, and from chapter 3 on of any transition outside the Λ system |
+| D | detuning of a tone from a transition, positive above resonance: of the two-level atom in the theory, and from chapter 3 on of any transition outside the Λ system |
 | s | saturation parameter 2Ω²/(Γ² + 4D²) of a transition of Rabi frequency Ω and detuning D, in the tables of the level schemes |
 | δ | two-photon detuning: the detuning of the probe minus that of the control |
 | Ω²/[4ω_z(Δ + ω_z)] | light-shift ratio, equal to 1 where the light shift δ₊ of the narrow dressed state equals ω_z. A ratio of 1 places the narrow resonance on the red sideband in the closed forms |
@@ -199,12 +199,12 @@ Each symbol keeps one meaning in every chapter. The table lists the symbols that
 | ⟨n⟩ | mean axial occupation |
 | N | number of axial levels retained |
 | δ₊, γ₊ | light shift and width of the narrow dressed state |
-| G_Ω(E) | propagator of the excited state dressed by a control of Rabi frequency Ω, chapter 0 |
+| G_Ω(E) | propagator of the excited state dressed by a control of Rabi frequency Ω, theory |
 | S(δ), S₀ | excitation rate of an atom in \|g₁⟩ by a weak probe, and its peak S₀ = Ω_p²/Γ without the control |
 | ν | offset of the probe frequency from its value at the optimum, in the Fano profile of each chapter |
 | A₋, A₊, W | cooling and heating rates of the closed forms, and the relaxation rate W = A₋ − A₊ |
 | b₁, b₂ | branching ratios of the decay of \|e⟩ into \|g₁⟩ and \|g₂⟩ in the three-level model |
-| N_p, N_c | photon numbers of the probe and control modes in the dressed-atom picture, chapter 0 |
+| N_p, N_c | photon numbers of the probe and control modes in the dressed-atom picture, theory |
 | u, ϑ, 𝒩(u) | projection u = cos ϑ of the direction of an emitted photon on the fiber axis, and its distribution |
 | ζ | direction of propagation of a tone along the fiber axis, ±1 |
 | U | ground-state depth of the lattice at an antinode on the axis |
@@ -251,7 +251,7 @@ The shared code:
 | [`core/structure.py`](core/structure.py) | 5S₁/₂ and 5P₁/₂ sublevels from the joint diagonalization of the hyperfine, Zeeman and Stark terms, and their dipole matrix elements |
 | [`core/trap.py`](core/trap.py) | LP01 mode, lattice depth, axial frequency, Lamb–Dicke parameter, Rabi frequency of a guided beam |
 | [`core/parameters.py`](core/parameters.py) | apparatus and study parameters, with the chapter in which each enters |
-| [`core/dressed.py`](core/dressed.py) | closed-form EIT cooling results in the dressed-state picture (chapter 0) |
+| [`core/dressed.py`](core/dressed.py) | closed-form EIT cooling results in the dressed-state picture (theory) |
 | [`core/spectrum.py`](core/spectrum.py) | Fano profile of the dark state at an optimum, decomposed into dressed-state contributions |
 | [`core/oscillator.py`](core/oscillator.py) | axial oscillator and exact recoil operator |
 | [`core/lindblad.py`](core/lindblad.py) | matrix-free master-equation solver: stationary state, slow eigenvalues and time evolution, for full or block-diagonal density matrices |
@@ -303,9 +303,9 @@ The two templates call these functions of the shared code.
 | `plots.py` | `core.figures.manifold_figures` and `core.pages.manifold_content` | `core.figures.trajectory_figures` and `core.pages.trajectories_content` |
 | `checks.py` | `core.chapter.manifold` | `core.chapter.trajectories` |
 
-**The parts of a page.** `PAGES` in each `plots.py` names the parts of its content as the pages `details/X.md` of a split layout. No folder `details/` exists. [`core.pages.fold`](core/pages.py) places every part in `README.md`, `APPENDIX.md` or `VALIDATION.md` and rewrites its links. Chapter 0 names its pages directly, since each part of its theory stands on a page of its own (`PART_PAGES` in [`core/pages.py`](core/pages.py)).
+**The parts of a page.** `PAGES` in each `plots.py` names the parts of its content as the pages `details/X.md` of a split layout. No folder `details/` exists. [`core.pages.fold`](core/pages.py) places every part in `README.md`, `APPENDIX.md` or `VALIDATION.md` and rewrites its links. The theory names its pages directly, since each of its parts stands on a page of its own (`PART_PAGES` in [`core/pages.py`](core/pages.py)).
 
-**Tests and checks.** Every test and check prints one line per check that starts with PASS or FAIL, through `report` and `finish` of [`core/checks.py`](core/checks.py). It exits with 1 if any check failed. `run_checks.py` runs every `core/test_*.py`, the self-tests of `tools/` and the `checks.py` of every chapter folder. It counts as failed a file that prints no such line. It refuses a chapter if a page or a figure no longer matches its results, or if the folder bypasses the shared code. [`core/test_chapters.py`](core/test_chapters.py) checks the structure of every chapter folder.
+**Tests and checks.** Every test and check prints one line per check that starts with PASS or FAIL, through `report` and `finish` of [`core/checks.py`](core/checks.py). It exits with 1 if any check failed. `run_checks.py` runs every `core/test_*.py`, the self-tests of `tools/` and the `checks.py` of the theory and of every chapter folder. It counts as failed a file that prints no such line. It refuses a chapter if a page or a figure no longer matches its results, or if the folder bypasses the shared code. [`core/test_chapters.py`](core/test_chapters.py) checks the structure of the theory and of every chapter folder.
 
 | part | rule |
 |:--|:--|
@@ -313,7 +313,7 @@ The two templates call these functions of the shared code.
 | figures | saved through `core/figures.py`, which also draws the level scheme, under the rules of [`core/style.py`](core/style.py) and [`core/level_scheme.py`](core/level_scheme.py) |
 | pages | synchronized through `core/pages.py`, with the generated parameter and optimum tables. `README.md` shows every figure of `images/` in the order of their numbers, and `VALIDATION.md` the figures of the validation. Every relative link of the pages leads to a file |
 | checks | `checks.py` calls `core/chapter.py` |
-| number | the number of the folder `NN_name` on the first line of its three pages and in `CHAPTER` of its `plots.py` |
+| number | the number of the folder `NN_name` on the first line of its three pages and in `CHAPTER` of its `plots.py`. The pages of the theory carry the word Theory in its place |
 
 **Registering the chapter.** The `PARTS` list of [`core/pages.py`](core/pages.py) orders the chapters on the README. A done chapter is listed by its folder name, and a planned one by its title and the name of its page without number or extension, such as `two_aom_tones`. A part lists either folders only or planned chapters only, and `core/pages.py` refuses a part that mixes them. The planned chapters are numbered after the last folder that `PARTS` lists. A planned chapter is promoted in five steps.
 

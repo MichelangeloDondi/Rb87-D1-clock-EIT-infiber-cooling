@@ -69,7 +69,7 @@ def page_content():
     out3 = sum(d1.clock_rates(p3.model, t3, pr3, c3)[d1.G1].values())
     out4 = d1.clock_rates(PROBLEM.model, t4, pr4, c4)[d1.G1]
     readme.update(out_ratio=pages.factor(sum(out4.values()) / out3), rep1_out=pages.sci(out4["F = 1 repumper"], 1))
-    # the spectrum of chapter 0 at the optimum: the blue sideband against its value at delta = 0, and the carrier, in units of S_0
+    # the spectrum of the theory at the optimum: the blue sideband against its value at delta = 0, and the carrier, in units of S_0
     G = lambda x: dressed.resolvent(T.TWO_PI * (s["Delta_MHz"] + 1e-3 * x), T.TWO_PI * s["Delta_MHz"],
                                     T.TWO_PI * np.hypot(s["Omega_c_MHz"], s["Omega_p_MHz"]), T.GAMMA)
     wz = o["omega_z_kHz"]

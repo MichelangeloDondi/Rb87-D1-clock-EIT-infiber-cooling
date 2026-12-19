@@ -135,7 +135,7 @@ A common change of the powers of the control and the probe by <!--v:power_step--
 
 *__Fig. 6.4. Cooling from 100/15, 200/30 and 400/60 µK.__ (a) ⟨n⟩ against time from each initial temperature, at its own optimum. (b) The populations P_n of the axial levels from 200/30 µK at its optimum, at <!--v:dynamics_times-->0, 0.3, 1, 3 and 10<!--/v--> ms. (c) The populations of the ground sublevels from 200/30 µK to 1 s (gray line at 10 ms) and in the stationary state (dots). The sublevels of F = 1 are solid. Those of F = 2 are dashed for odd m_F and dotted for even m_F.*
 
-Fig. 6.4(c) follows the populations of the ground sublevels to 1 s. In the first tens of microseconds the populations oscillate while the dark state forms. Their frequency is that of the narrow dressed state, which the cooling condition places at δ₊ = ω_z ([Sect. 0.11](../00_theory/cooling_rates.md#011-cooling-condition-and-cooling-limit)). From <!--v:settle-->20<!--/v--> ms on the fraction outside the clock pair stays within 10 percent of its stationary value of <!--v:outside_ss-->0.13<!--/v-->. There <!--v:outside_1-->|1,0⟩<!--/v--> holds <!--v:outside_1_ss-->0.12<!--/v-->. This fraction balances the leaks out of the clock pair against the return of these atoms, and a longer cooling does not remove it.
+Fig. 6.4(c) follows the populations of the ground sublevels to 1 s. In the first tens of microseconds the populations oscillate while the dark state forms. Their frequency is that of the narrow dressed state, which the cooling condition places at δ₊ = ω_z ([Sect. T.11](../theory/cooling_rates.md#t11-cooling-condition-and-cooling-limit)). From <!--v:settle-->20<!--/v--> ms on the fraction outside the clock pair stays within 10 percent of its stationary value of <!--v:outside_ss-->0.13<!--/v-->. There <!--v:outside_1-->|1,0⟩<!--/v--> holds <!--v:outside_1_ss-->0.12<!--/v-->. This fraction balances the leaks out of the clock pair against the return of these atoms, and a longer cooling does not remove it.
 
 ## Fano profile and the two Λ systems
 
@@ -178,7 +178,7 @@ Above the minimum of its sum each narrow amplitude turns by π and the narrow pe
 
 The control leg of the second system has the smaller dipole factor, and the control shifts its peak less. The offset of the two minima makes up the difference. Both narrow peaks therefore lie on the red sideband at +299.2 kHz. The probe leg of the second system has the larger dipole factor. Its peak is therefore higher, and each of its atoms is excited on the red sideband 2.9 times as fast.
 
-With σ light and the field along the axis the two systems do not interfere. Their ground sublevels differ in m_F by an odd number, and a pair of σ couplings changes m_F by 0 or ±2 ([Sect. 0.20](../00_theory/magnetic_field.md#020-the-second-λ-system)). An atom is thus in one system or the other, and their rates add. The weights are the populations of the systems after 10 ms, 0.82 and 0.17. An atom passes from one system to the other only through an excitation and a spontaneous emission. The second system gives 37 percent of the weighted rate on the red sideband, which cools. It gives 52 percent of the weighted rate on the blue sideband, which heats. The carrier lies 97 kHz from the lowest rate of the second system. At the carrier this system scatters 1.2 × 10⁻³ S₀ against 1.4 × 10⁻⁵ S₀ for the clock system and gives 94 percent of the weighted rate (f).
+With σ light and the field along the axis the two systems do not interfere. Their ground sublevels differ in m_F by an odd number, and a pair of σ couplings changes m_F by 0 or ±2 ([Sect. T.20](../theory/magnetic_field.md#t20-the-second-λ-system)). An atom is thus in one system or the other, and their rates add. The weights are the populations of the systems after 10 ms, 0.82 and 0.17. An atom passes from one system to the other only through an excitation and a spontaneous emission. The second system gives 37 percent of the weighted rate on the red sideband, which cools. It gives 52 percent of the weighted rate on the blue sideband, which heats. The carrier lies 97 kHz from the lowest rate of the second system. At the carrier this system scatters 1.2 × 10⁻³ S₀ against 1.4 × 10⁻⁵ S₀ for the clock system and gives 94 percent of the weighted rate (f).
 <!-- end interference_text -->
 
 ## Magnetic field
@@ -225,7 +225,7 @@ Up to 10 mG rms the averages of panel (d) hold for both protocols. With the tone
 <!-- begin highfield -->
 The magnetic field has two optima, and the second one cools by another mechanism (Fig. 6.8a). The difference lies in what happens to the atoms that leave the clock pair:
 
-* **Where the atoms leak.** The probe and the control excite the clock pair almost only to |2′,0⟩. Two times in three this state decays out of the clock pair into |1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. 0.18](../00_theory/d1_line.md#018-leaks-out-of-the-clock-pair-and-repumpers)). There the clock Λ system no longer cools the atom, and the photons that return it to the clock pair heat it.
+* **Where the atoms leak.** The probe and the control excite the clock pair almost only to |2′,0⟩. Two times in three this state decays out of the clock pair into |1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. T.18](../theory/d1_line.md#t18-leaks-out-of-the-clock-pair-and-repumpers)). There the clock Λ system no longer cools the atom, and the photons that return it to the clock pair heat it.
 * **Near zero field at +52 mG,** |1,0⟩ is a ground sublevel of the second Λ system. The field places the narrow resonance of this system near that of the clock system ([Fano profile and the two Λ systems](#fano-profile-and-the-two-λ-systems)). The atoms that land there are cooled where they are.
 * **At +30.0 G,** the Zeeman energy μ_B B/h = 42.0 MHz matches the detuning Δ/2π = 42.7 MHz of the probe and the control. The Zeeman shifts then bring the tones within 13 to 29 MHz of the transitions out of these three sublevels and |2,0⟩. Both tones stay 42.7 MHz from the transitions of the clock pair. The cooling light itself thus returns the leaked atoms to the clock pair.
 * **At the intermediate field of 1 G,** neither happens. The table gives the cooling there with the settings of each optimum (Fig. 6.8a, b).
@@ -235,7 +235,7 @@ The magnetic field has two optima, and the second one cools by another mechanism
 | ⟨n⟩ after 10 ms, as a multiple of its value at the optimum | 34 | 34 |
 | atoms outside the clock pair after 10 ms | 9.0 percent | 12 percent |
 
-The minimum lies near μ_B B = ħΔ, where the probe stands midway between the transitions out of |1,0⟩ and |1,+1⟩ and empties both quickly ([Sect. 0.23](../00_theory/magnetic_field.md#023-the-optimum-at-high-field)).
+The minimum lies near μ_B B = ħΔ, where the probe stands midway between the transitions out of |1,0⟩ and |1,+1⟩ and empties both quickly ([Sect. T.23](../theory/magnetic_field.md#t23-the-optimum-at-high-field)).
 
 ![Low-field and high-field operating points](images/fig8_two_optima.png)
 

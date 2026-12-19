@@ -1,6 +1,6 @@
 """The checks that every chapter runs on its results, pages and figures (core.optimize and core.manifold write the results, core.figures the
 figures, and core.pages the generated parts of the pages). The checks.py of chapter 1 calls standard(), those of the chapters on the D1
-manifold call manifold(), and that of the theory chapter calls pages_and_figures(); each adds its own checks. The checks of the optimum and of
+manifold call manifold(), and that of the theory calls pages_and_figures(); each adds its own checks. The checks of the optimum and of
 the validation run for every start of core.parameters.STARTS whose results exist."""
 import os
 import numpy as np
@@ -233,7 +233,7 @@ def populations(q, o, cloud):
     if not cloud:
         f = 1e3 * MF.ring_frequency(q["times_us"], q["ground_t"])
         report("while the dark state forms the populations oscillate at the trap frequency within 10 percent, where the cooling condition "
-               "places the narrow dressed state (Sect. 0.11)", abs(f / o["omega_z_kHz"] - 1) < 0.1, "%.0f kHz against %.0f kHz" % (f, o["omega_z_kHz"]))
+               "places the narrow dressed state (Sect. T.11)", abs(f / o["omega_z_kHz"] - 1) < 0.1, "%.0f kHz against %.0f kHz" % (f, o["omega_z_kHz"]))
         gap = float(np.max(np.abs(np.array(q["ground_t"][-1]) - np.array(q["ground_ss"]))))
         report("the populations at %.0f ms equal the stationary ones within 1e-4" % (1e-3 * q["times_us"][-1]), gap < 1e-4, "%.1e" % gap)
 

@@ -1,7 +1,9 @@
 """Tests of the structure of every chapter folder, so that a chapter cannot bypass the shared code: it holds the six files of the layout, its
 figures are saved through core/figures.py (which records the results they were drawn from) and its level scheme is drawn there, its pages
 are synchronized through core/pages.py, its checks call core/chapter.py, and its pages carry the generated parameter and optimum tables.
-Its number is that of its folder on the first line of its three pages and in CHAPTER of plots.py.
+Its number is that of its folder on the first line of its three pages and in CHAPTER of plots.py. The theory, in the folder theory/,
+carries no number: its pages are titled Theory, Theory appendix and Theory validation, and each of its part pages Theory: followed by the
+name of the part.
 Every chapter holds its text in README.md, one section per topic with its figures, and its appendix and validation beside it. A chapter
 with part pages (core.pages.PART_PAGES) holds an overview in README.md and each part of its text on a page of its own. README.md and the
 part pages, read in order, show every figure of images/ in the order of their numbers, and VALIDATION.md the figures of the validation;
@@ -14,14 +16,14 @@ import shutil
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core.checks import report, finish
-from core.pages import PART_PAGES, part_pages
+from core.pages import PART_PAGES, THEORY, part_pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ("README.md", "APPENDIX.md", "VALIDATION.md", "run.py", "plots.py", "checks.py")
 MOVED = ("APPENDIX.md", "VALIDATION.md")       # the pages that a split chapter keeps in details/
 DETAILS = "details"
-THEORY = "00_theory"            # the theory chapter: its appendix optional, no optimum, and its checks call pages_and_figures; the others call
-                                # standard (chapter 1) or manifold (the chapters on the D1 manifold)
+# the theory (THEORY): its appendix optional, no optimum, and its checks call pages_and_figures; the others call standard (chapter 1) or
+# manifold (the chapters on the D1 manifold)
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 README_WORDS = 700              # the length of the README.md of a split page, captions and tables included
 
@@ -64,7 +66,7 @@ def split_problems(folder):
     figures = sorted((f[:-4] for f in os.listdir(os.path.join(folder, "images")) if re.match(r"fig\d+.*\.png$", f)), key=number)
     shown = [m.group(1) for m in re.finditer(r"!\[[^\]]*\]\(images/(fig\d+[^)]*)\.png\)", readme)]
     if os.path.basename(folder) == THEORY:
-        # the theory chapter: its README.md shows its key figures, in order, and every figure is shown on one of its pages, where the text
+        # the theory: its README.md shows its key figures, in order, and every figure is shown on one of its pages, where the text
         # that explains it stands
         details = "".join(open(os.path.join(folder, DETAILS, f), encoding="utf-8").read()
                           for f in os.listdir(os.path.join(folder, DETAILS)) if f.endswith(".md"))
@@ -115,6 +117,7 @@ def merged_problems(folder):
 
 
 HEADINGS = {"README.md": r"# (\d+)\. ", "APPENDIX.md": r"# Appendix (\d+)\. ", "VALIDATION.md": r"# Chapter (\d+) validation"}
+THEORY_HEADINGS = {"README.md": "# Theory\n", "APPENDIX.md": "# Theory appendix\n", "VALIDATION.md": "# Theory validation\n"}
 
 
 def numbering_problems(folder):
@@ -134,6 +137,19 @@ def numbering_problems(folder):
             m = re.search(r"^CHAPTER = (\d+)\s*$", f.read(), re.M)
         if m and int(m.group(1)) != number:
             p.append("plots.py gives CHAPTER = %s for chapter %d" % (m.group(1), number))
+    return p
+
+
+def theory_title_problems(folder):
+    """the first lines of the pages of the theory that do not name it: Theory, Theory appendix, Theory validation, and Theory: followed
+    by the name of the part on each part page"""
+    p = []
+    first = lambda page: open(os.path.join(folder, page), encoding="utf-8").readline()
+    for page, line in THEORY_HEADINGS.items():
+        if os.path.exists(os.path.join(folder, page)) and first(page) != line:
+            p.append("the first line of %s is not %r" % (page, line.strip()))
+    p += ["the first line of %s does not open with '# Theory: '" % page for page in part_pages(folder)
+          if not first(page).startswith("# Theory: ")]
     return p
 
 
@@ -169,6 +185,8 @@ def problems(folder):
               if "<!-- begin %s -->" % b not in text]
     if os.path.basename(folder)[:2].isdigit():
         p += numbering_problems(folder)
+    elif theory:
+        p += theory_title_problems(folder)
     if split and "README.md" not in missing:
         p += split_problems(folder)
     elif "README.md" not in missing and os.path.isdir(os.path.join(folder, "images")):
@@ -232,7 +250,7 @@ os.makedirs(os.path.join(plant, "images"), exist_ok=True)
 for name in ("fig1_scheme", "fig2_map", "fig3_optimum", "figV1_truncation"):
     open(os.path.join(plant, "images", name + ".png"), "w", encoding="utf-8", newline="\n").close()
 first, second = PART_PAGES[THEORY][:2]
-for name, text in {"README.md": "# 0. Theory\n", first: "![a](images/fig2_map.png)\n[c](MISSING.md)\n", second: "![b](images/fig1_scheme.png)\n",
+for name, text in {"README.md": "# Theory\n", first: "![a](images/fig2_map.png)\n[c](MISSING.md)\n", second: "![b](images/fig1_scheme.png)\n",
                    "VALIDATION.md": "# page\n"}.items():
     with open(os.path.join(plant, name), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
@@ -265,7 +283,24 @@ shutil.rmtree(os.path.dirname(plant))
 report("the structure test refuses a copied chapter that keeps the number of its source on its three pages and in CHAPTER, and accepts "
        "it renumbered", len(found) == 4 and not renumbered, "; ".join(found + renumbered))
 
-for chapter in sorted(d for d in os.listdir(ROOT) if d[:2].isdigit() and os.path.isdir(os.path.join(ROOT, d))):
+# and a theory whose pages keep a chapter number in their titles, and the same theory titled as the theory
+plant = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_plant_titles", THEORY)
+os.makedirs(plant, exist_ok=True)
+first = PART_PAGES[THEORY][0]
+for name, text in {"README.md": "# 0. EIT cooling theory\n", "APPENDIX.md": "# Appendix 0. EIT cooling theory\n",
+                   "VALIDATION.md": "# Chapter 0 validation\n", first: "# Motivation\n"}.items():
+    with open(os.path.join(plant, name), "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+found = theory_title_problems(plant)
+for name, text in {**THEORY_HEADINGS, first: "# Theory: Motivation\n"}.items():
+    with open(os.path.join(plant, name), "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+titled = theory_title_problems(plant)
+shutil.rmtree(os.path.dirname(plant))
+report("the structure test refuses a theory whose pages keep the number 0 in their titles, and accepts them titled as the theory",
+       len(found) == 4 and not titled, "; ".join(found + titled))
+
+for chapter in [THEORY] + sorted(d for d in os.listdir(ROOT) if d[:2].isdigit() and os.path.isdir(os.path.join(ROOT, d))):
     found = problems(os.path.join(ROOT, chapter))
     report("%s uses the shared code and the layout" % chapter, not found, "; ".join(found))
 finish()

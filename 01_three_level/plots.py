@@ -32,7 +32,7 @@ from run import MODEL, RESULTS                                                  
 
 CHAPTER = 1
 IMAGES = os.path.join(HERE, "images")
-# what Fig. 1.1 marks as added to the closed forms of chapter 0 (core.level_scheme, rule 21): the axial motion of the atom, whose levels n
+# what Fig. 1.1 marks as added to the closed forms of the theory (core.level_scheme, rule 21): the axial motion of the atom, whose levels n
 # each clock state now carries
 ANNOTATIONS = (LS.Annotation("axial motion", sublevels=(("ground", 1, (-1,)), ("ground", 2, (1,)))),)
 CLAUSES = ["the axial levels n of each clock state"]
@@ -136,12 +136,12 @@ def page_content():
     vvalues.update(bounds, start_change=pages.signed(100 * (v["start"]["n_10ms"] / o["n_10ms"] - 1), 1))
     vblocks["benchmark"] = ("![Closed forms against the master equation at η/10](../images/%s.png)\n\n*__Fig. V1.%d. Closed forms against the "
                             "master equation at η/10.__ (a) The stationary ⟨n⟩ over the limit (Γ/4Δ)² and the relaxation rate W over that of Eq. "
-                            "(0.22) against the probe ratio. (c) The same against the detuning at r = %g. (b) The second and third slowest decay "
+                            "(T.22) against the probe ratio. (c) The same against the detuning at r = %g. (b) The second and third slowest decay "
                             "rates of the populations over W against the probe ratio. A rate equation gives 2 and 3 (dotted).*"
                             % (FIGURES["benchmark"][1], FIGURES["benchmark"][0], b["weak_ratio"]))
     vblocks["slowest"] = ("![The slowest relaxation rate](../images/%s.png)\n\n*__Fig. V1.%d. The slowest relaxation rate.__ The slowest decay "
                           "rate of the populations against the number N of axial levels, at the lattice Lamb–Dicke parameter η and at η/10, "
-                          "with W of Eq. (0.22) at each (dashed).*" % (FIGURES["slowest"][1], FIGURES["slowest"][0]))
+                          "with W of Eq. (T.22) at each (dashed).*" % (FIGURES["slowest"][1], FIGURES["slowest"][0]))
     ladder = max(abs(p["rates"][k] / p["W"] - (k + 1)) / (k + 1) for p in weak(0.03) for k in range(3))
     vvalues.update(slow_Delta="%g" % sl["Delta_MHz"], slow_ratio=readme["slow_ratio"], slow_closed=readme["slow_closed"])
     vvalues.update(eta_weak="%.4f" % (0.1 * b["eta"]), bench_Delta="%g" % b["Delta_MHz"], weak_ratio="%g" % b["weak_ratio"],
@@ -202,7 +202,7 @@ def benchmark(b):
 
 def benchmark_ratios(b):
     """the closed forms against the master equation at eta/10, as ratios (Fig. V1.1): the stationary <n> over (Gamma/4 Delta)^2 and W over
-    Eq. (0.22) against the probe ratio (a) and the detuning (c), and the second and third slowest decay rates over W against the probe ratio
+    Eq. (T.22) against the probe ratio (a) and the detuning (c), and the second and third slowest decay rates over W against the probe ratio
     (b), where the rate equation gives 2 and 3"""
     weak = lambda kind: sorted([q for q in b["points"] if q["eta_scale"] == 0.1 and q["kind"] == kind], key=lambda q: q["value"])
     fig, axs = style.figure("two", 6.4, ncols=3)
@@ -231,18 +231,18 @@ def benchmark_ratios(b):
     for ax, letter in zip(axs, "abc"):
         style.panel(ax, letter)
     handles = [Line2D([], [], **nss), Line2D([], [], **rate), Line2D([], [], **second), Line2D([], [], **third)]
-    labels = ["(a, c) stationary ⟨n⟩ / (Γ/4Δ)²", "(a, c) W / W of Eq. (0.22)", "(b) second slowest rate", "(b) third slowest rate"]
+    labels = ["(a, c) stationary ⟨n⟩ / (Γ/4Δ)²", "(a, c) W / W of Eq. (T.22)", "(b) second slowest rate", "(b) third slowest rate"]
     fig.legend(handles, labels, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.0), handlelength=2.4, columnspacing=2.0)
     figures.save(fig, IMAGES, FIGURES["benchmark"][1], [source("benchmark.json")])
 
 
 def slowest(sl):
-    """the slowest decay rate of the populations against the number of axial levels, at eta and at eta/10, with W of Eq. (0.22) (Fig. V1.2)"""
+    """the slowest decay rate of the populations against the number of axial levels, at eta and at eta/10, with W of Eq. (T.22) (Fig. V1.2)"""
     fig, ax = style.figure("one", 6.2)
     fig.subplots_adjust(left=0.18, right=0.97, bottom=0.19, top=0.8)
     at = dict(color=ME, lw=1.0, marker="o", ms=3.5)
     weak = dict(color=RR, lw=1.0, marker="^", ms=3.5)
-    for W in (sl["W_closed"], 1e-2 * sl["W_closed"]):                 # Eq. (0.22) at eta and at eta/10, where W scales as eta^2
+    for W in (sl["W_closed"], 1e-2 * sl["W_closed"]):                 # Eq. (T.22) at eta and at eta/10, where W scales as eta^2
         ax.axhline(W, color=CF, lw=1.0, ls=style.DASHED, zorder=0)
     ax.plot(sl["levels"], sl["W"], **at)
     ax.plot(sl["levels"], sl["W_weak"], **weak)
@@ -252,7 +252,7 @@ def slowest(sl):
     ax.set(yscale="log", ylim=(0.3 * min(sl["W_weak"]), 3 * sl["W_closed"]), xlim=(min(sl["levels"]) - 2, max(sl["levels"]) + 2),
            xticks=sl["levels"], xlabel="number of axial levels N", ylabel="slowest decay rate (s$^{-1}$)")
     handles = [Line2D([], [], **at), Line2D([], [], **weak), Line2D([], [], color=CF, lw=1.0, ls=style.DASHED)]
-    fig.legend(handles, ["η = %.3f" % trap.lamb_dicke(), "η/10", "W of Eq. (0.22) at each"], loc="upper center",
+    fig.legend(handles, ["η = %.3f" % trap.lamb_dicke(), "η/10", "W of Eq. (T.22) at each"], loc="upper center",
                ncol=3, bbox_to_anchor=(0.55, 1.0), handlelength=2.0, columnspacing=1.2)
     figures.save(fig, IMAGES, FIGURES["slowest"][1], [source("slowest.json")])
 

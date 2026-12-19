@@ -1,7 +1,7 @@
 # Chapter 1 validation
 
 <!-- begin nav -->
-[← 0. EIT cooling theory](../00_theory/README.md) · [1. Three-level model](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
+[← Theory](../theory/README.md) · [1. Three-level model](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -12,26 +12,26 @@ Each number of the chapter is compared with an independent route or with a refin
 
 ## Closed forms versus master equation
 
-The Lamb–Dicke parameter is reduced tenfold to η/10 = <!--v:eta_weak-->0.0110<!--/v-->. The cooling condition is that of Eq. (0.26), with δ = 0 and Δ/2π = <!--v:bench_Delta-->200<!--/v--> MHz. The master equation and the closed forms of Eq. (0.22) of chapter 0 then compare as in Fig. V1.1.
+The Lamb–Dicke parameter is reduced tenfold to η/10 = <!--v:eta_weak-->0.0110<!--/v-->. The cooling condition is that of Eq. (T.26), with δ = 0 and Δ/2π = <!--v:bench_Delta-->200<!--/v--> MHz. The master equation and the closed forms of Eq. (T.22) then compare as in Fig. V1.1.
 
 <!-- begin benchmark -->
 ![Closed forms against the master equation at η/10](images/figV1_benchmark.png)
 
-*__Fig. V1.1. Closed forms against the master equation at η/10.__ (a) The stationary ⟨n⟩ over the limit (Γ/4Δ)² and the relaxation rate W over that of Eq. (0.22) against the probe ratio. (c) The same against the detuning at r = 0.003. (b) The second and third slowest decay rates of the populations over W against the probe ratio. A rate equation gives 2 and 3 (dotted).*
+*__Fig. V1.1. Closed forms against the master equation at η/10.__ (a) The stationary ⟨n⟩ over the limit (Γ/4Δ)² and the relaxation rate W over that of Eq. (T.22) against the probe ratio. (c) The same against the detuning at r = 0.003. (b) The second and third slowest decay rates of the populations over W against the probe ratio. A rate equation gives 2 and 3 (dotted).*
 <!-- end benchmark -->
 
-The three slowest decay rates of the master equation equal W, 2W and 3W of the rate equation within <!--v:ladder-->1.2<!--/v--> percent for Ω_p/Ω_c ≤ 0.03 (Fig. V1.1b). The rate W agrees with Eq. (0.22) within <!--v:bench_W-->0.6<!--/v--> percent. At r = <!--v:weak_ratio-->0.003<!--/v--> the detuning is varied (Fig. V1.1c).
+The three slowest decay rates of the master equation equal W, 2W and 3W of the rate equation within <!--v:ladder-->1.2<!--/v--> percent for Ω_p/Ω_c ≤ 0.03 (Fig. V1.1b). The rate W agrees with Eq. (T.22) within <!--v:bench_W-->0.6<!--/v--> percent. At r = <!--v:weak_ratio-->0.003<!--/v--> the detuning is varied (Fig. V1.1c).
 
 Over Fig. V1.1a (Ω_p/Ω_c ≤ 0.017) and Fig. V1.1c, the stationary ⟨n⟩ agrees with (Γ/4Δ)² within <!--v:bench_nss-->2.1<!--/v--> percent.
 
 ## Slowest relaxation rate
 
-At the lattice Lamb–Dicke parameter the relaxation of ⟨n⟩ is not a single exponential. The slowest rate depends on the number of axial levels retained, whereas at η/10 it does not. Fig. V1.2 gives the slowest decay rate of the populations at the cooling condition with Δ/2π = <!--v:slow_Delta-->200<!--/v--> MHz, δ = 0 and r = <!--v:slow_ratio-->0.0169<!--/v-->. Eq. (0.22) gives <!--v:slow_closed-->3618<!--/v--> s⁻¹ at η and a hundredth of it at η/10.
+At the lattice Lamb–Dicke parameter the relaxation of ⟨n⟩ is not a single exponential. The slowest rate depends on the number of axial levels retained, whereas at η/10 it does not. Fig. V1.2 gives the slowest decay rate of the populations at the cooling condition with Δ/2π = <!--v:slow_Delta-->200<!--/v--> MHz, δ = 0 and r = <!--v:slow_ratio-->0.0169<!--/v-->. Eq. (T.22) gives <!--v:slow_closed-->3618<!--/v--> s⁻¹ at η and a hundredth of it at η/10.
 
 <!-- begin slowest -->
 ![The slowest relaxation rate](images/figV2_slowest.png)
 
-*__Fig. V1.2. The slowest relaxation rate.__ The slowest decay rate of the populations against the number N of axial levels, at the lattice Lamb–Dicke parameter η and at η/10, with W of Eq. (0.22) at each (dashed).*
+*__Fig. V1.2. The slowest relaxation rate.__ The slowest decay rate of the populations against the number N of axial levels, at the lattice Lamb–Dicke parameter η and at η/10, with W of Eq. (T.22) at each (dashed).*
 <!-- end slowest -->
 
 ## Axial-motion truncation

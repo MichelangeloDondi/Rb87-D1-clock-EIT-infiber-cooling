@@ -41,7 +41,7 @@ def first_point(start):
 
 def sidebands():
     """the red-sideband frequency (E_n - E_(n-1))/h of each axial level, in the harmonic oscillator and in the lattice site, and the cooling
-    rate per quantum that the narrow resonance gives it, Gamma V^2 |G(Delta + delta + omega_n)|^2 (chapter 0, Eq. 0.22, with the sideband
+    rate per quantum that the narrow resonance gives it, Gamma V^2 |G(Delta + delta + omega_n)|^2 (Eq. T.22 of the theory, with the sideband
     of level n in place of omega_z), at the optimum of chapter 1 and at that of this chapter"""
     N = PROBLEM.N
     harmonic = np.diff(MO.HARMONIC.energies(N + 1)) / T.TWO_PI * 1e3
@@ -50,7 +50,7 @@ def sidebands():
     for key, s in (("chapter1", O.settings_of(O.load(PREVIOUS, "optimum.json")["refinement"])),
                    ("chapter2", PROBLEM.settings(np.array(O.load(RESULTS, "optimum.json")["refinement"]["x"])))):
         V2 = (2 * T.ETA) ** 2 * s.Omega_p ** 2 * s.Omega_c ** 2 / (4 * s.Omega ** 2)
-        # the dark state lies at Delta + delta in the frame of chapter 0 when delta is nonzero; the sideband of level n adds omega_n
+        # the dark state lies at Delta + delta in the frame of the theory when delta is nonzero; the sideband of level n adds omega_n
         rate = lambda w_kHz: 1e6 * T.GAMMA * V2 * np.abs(D.resolvent(s.Delta + s.delta + T.TWO_PI * w_kHz * 1e-3, s.Delta, s.Omega, T.GAMMA)) ** 2
         out[key] = dict(harmonic=rate(harmonic).tolist(), lattice=rate(lattice).tolist(),
                         narrow_kHz=float(D.narrow_shift(s.Delta, s.Omega) / T.TWO_PI * 1e3 - s.delta_kHz),

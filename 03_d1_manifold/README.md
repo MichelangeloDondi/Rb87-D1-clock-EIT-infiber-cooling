@@ -123,7 +123,7 @@ The optimum of chapter 2 gives ⟨n⟩ after 10 ms = <!--v:n10_previous_config--
 
 *__Fig. 3.4. Cooling dynamics from 100/15, 200/30 and 400/60 µK.__ (a) ⟨n⟩ against time from each initial temperature, at its own optimum. (b) The populations P_n of the axial levels from 200/30 µK at its optimum, at 0, 0.3, 1, 3 and 10 ms. The higher levels keep about 10⁻⁷ of the thermal tail. The small rise at the highest kept level is the truncation of the motion ([validation](VALIDATION.md)). (c) The populations of the ground sublevels from 200/30 µK to 1 s (gray line at 10 ms) and in the stationary state (dots). The sublevels of F = 1 are solid. Those of F = 2 are dashed for odd m_F and dotted for even m_F.*
 
-In Fig. 3.4(c) the populations oscillate while the dark state forms, at the frequency of the narrow dressed state ([Sect. 0.11](../00_theory/cooling_rates.md#011-cooling-condition-and-cooling-limit)). The population outside the clock pair stays within 10 percent of its stationary value from <!--v:settle-->3.2<!--/v--> ms on.
+In Fig. 3.4(c) the populations oscillate while the dark state forms, at the frequency of the narrow dressed state ([Sect. T.11](../theory/cooling_rates.md#t11-cooling-condition-and-cooling-limit)). The population outside the clock pair stays within 10 percent of its stationary value from <!--v:settle-->3.2<!--/v--> ms on.
 
 ### Cost of the sixteen sublevels
 

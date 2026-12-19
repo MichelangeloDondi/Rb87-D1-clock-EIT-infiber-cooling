@@ -5,7 +5,7 @@ This index shows where to find each result of the study. It lists the chapters w
 ## Chapters and pages
 
 <!-- begin chapters -->
-- [0. EIT cooling theory](00_theory/README.md): [motivation and the two-level atom](00_theory/two_level_atom.md) · [dark and dressed states of the Λ system](00_theory/dark_states.md) · [the motion and its sidebands](00_theory/motion.md) · [cooling rates, limit and dynamics](00_theory/cooling_rates.md) · [the D1 line of ⁸⁷Rb](00_theory/d1_line.md) · [magnetic-field optimization](00_theory/magnetic_field.md) · [four paths in two Λ systems](00_theory/four_paths.md) · [appendix](00_theory/APPENDIX.md) · [validation](00_theory/VALIDATION.md)
+- [Theory](theory/README.md): [motivation and the two-level atom](theory/two_level_atom.md) · [dark and dressed states of the Λ system](theory/dark_states.md) · [the motion and its sidebands](theory/motion.md) · [cooling rates, limit and dynamics](theory/cooling_rates.md) · [the D1 line of ⁸⁷Rb](theory/d1_line.md) · [magnetic-field optimization](theory/magnetic_field.md) · [four paths in two Λ systems](theory/four_paths.md) · [appendix](theory/APPENDIX.md) · [validation](theory/VALIDATION.md)
 - [1. Three-level model](01_three_level/README.md): [appendix](01_three_level/APPENDIX.md) · [validation](01_three_level/VALIDATION.md)
 - [2. Lattice-site motion](02_lattice_motion/README.md): [appendix](02_lattice_motion/APPENDIX.md) · [validation](02_lattice_motion/VALIDATION.md)
 - [3. D1 manifold](03_d1_manifold/README.md): [appendix](03_d1_manifold/APPENDIX.md) · [validation](03_d1_manifold/VALIDATION.md)
@@ -30,7 +30,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Magnetic field and field noise | [6](06_second_dark_state/README.md#magnetic-field-robustness) · [7](07_f1_interference/README.md#magnetic-field-robustness) |
 | Initial temperatures and initial states | [1](01_three_level/README.md#temperature-dependence-of-the-optimum) · [2](02_lattice_motion/README.md#temperature-dependence-of-the-optimum) · [3](03_d1_manifold/README.md#temperature-dependence-of-the-optimum) · [4](04_eom_aom/README.md#temperature-dependence-of-the-optimum) · [5](05_stark_zeeman/README.md#temperature-dependence-of-the-optimum) · [6](06_second_dark_state/README.md#temperature-dependence-of-the-optimum) · [7](07_f1_interference/README.md#temperature-dependence-of-the-optimum) · [approximations](docs/APPROXIMATIONS.md) |
 | Convergence and numerical checks | [1](01_three_level/VALIDATION.md#axial-motion-truncation) · [2](02_lattice_motion/VALIDATION.md#axial-motion-truncation) · [3](03_d1_manifold/VALIDATION.md#axial-motion-truncation) · [4](04_eom_aom/VALIDATION.md#axial-motion-truncation) · [5](05_stark_zeeman/VALIDATION.md#axial-motion-truncation) · [6](06_second_dark_state/VALIDATION.md#axial-motion-truncation) · [7](07_f1_interference/VALIDATION.md#axial-motion-truncation) · [8](08_cloud/VALIDATION.md#axial-motion-truncation) · [9](09_radial_motion/VALIDATION.md#numerical-parameters) |
-| Reproduction commands | [0](00_theory/VALIDATION.md#reproduction) · [1](01_three_level/VALIDATION.md#reproduction) · [2](02_lattice_motion/VALIDATION.md#reproduction) · [3](03_d1_manifold/VALIDATION.md#reproduction) · [4](04_eom_aom/VALIDATION.md#reproduction) · [5](05_stark_zeeman/VALIDATION.md#reproduction) · [6](06_second_dark_state/VALIDATION.md#reproduction) · [7](07_f1_interference/VALIDATION.md#reproduction) · [8](08_cloud/VALIDATION.md#reproduction) · [9](09_radial_motion/VALIDATION.md#reproduction) · [10](10_trajectories/VALIDATION.md#reproduction) · [all chapters](docs/REPRODUCTION.md) |
+| Reproduction commands | [T](theory/VALIDATION.md#reproduction) · [1](01_three_level/VALIDATION.md#reproduction) · [2](02_lattice_motion/VALIDATION.md#reproduction) · [3](03_d1_manifold/VALIDATION.md#reproduction) · [4](04_eom_aom/VALIDATION.md#reproduction) · [5](05_stark_zeeman/VALIDATION.md#reproduction) · [6](06_second_dark_state/VALIDATION.md#reproduction) · [7](07_f1_interference/VALIDATION.md#reproduction) · [8](08_cloud/VALIDATION.md#reproduction) · [9](09_radial_motion/VALIDATION.md#reproduction) · [10](10_trajectories/VALIDATION.md#reproduction) · [all chapters](docs/REPRODUCTION.md) |
 | Apparatus parameters | [1](01_three_level/README.md#parameters) · [2](02_lattice_motion/README.md#parameters) · [3](03_d1_manifold/README.md#parameters) · [4](04_eom_aom/README.md#parameters) · [5](05_stark_zeeman/README.md#parameters) · [6](06_second_dark_state/README.md#parameters) · [7](07_f1_interference/README.md#parameters) · [8](08_cloud/README.md#parameters) · [9](09_radial_motion/README.md#parameters) · [10](10_trajectories/README.md#parameters) · [apparatus](docs/APPARATUS.md) |
 <!-- end questions -->
 
@@ -39,18 +39,18 @@ This index shows where to find each result of the study. It lists the chapters w
 <!-- begin figures -->
 | figure | caption |
 |---|---|
-| [0.1](00_theory/two_level_atom.md#02-the-driven-two-level-atom) | The driven two-level atom. |
-| [0.2](00_theory/dark_states.md#04-dark-and-bright-states-and-the-interference-of-two-paths) | The two excitation paths and their interference. |
-| [0.3](00_theory/dark_states.md#05-dressed-states-and-the-autlertownes-doublet) | Energies and widths of the dressed states. |
-| [0.4](00_theory/dark_states.md#05-dressed-states-and-the-autlertownes-doublet) | From the Autler–Townes doublet to the narrow resonance. |
-| [0.5](00_theory/dark_states.md#06-the-excitation-spectrum-and-the-fano-profile) | The Fano profile, built from its two resonances. |
-| [0.6](00_theory/motion.md#08-the-coupling-of-the-dark-state-to-the-motion) | The coupling of the dark state to the motion. |
-| [0.7](00_theory/cooling_rates.md#011-cooling-condition-and-cooling-limit) | Cooling and heating rates. |
-| [0.8](00_theory/cooling_rates.md#013-cooling-dynamics) | Cooling dynamics from the three initial temperatures. |
-| [0.9](00_theory/d1_line.md#015-hyperfine-structure-and-zeeman-sublevels) | The sublevels of the D1 line in a magnetic field. |
-| [0.10](00_theory/magnetic_field.md#023-the-optimum-at-high-field) | The magnetic field and its two optima. |
-| [0.11](00_theory/four_paths.md#025-two-excited-hyperfine-levels-four-paths) | The four paths of the probe and the control. |
-| [0.12](00_theory/four_paths.md#027-the-amplitude-of-two-paths) | The two paths of each Λ system. |
+| [T.1](theory/two_level_atom.md#t2-the-driven-two-level-atom) | The driven two-level atom. |
+| [T.2](theory/dark_states.md#t4-dark-and-bright-states-and-the-interference-of-two-paths) | The two excitation paths and their interference. |
+| [T.3](theory/dark_states.md#t5-dressed-states-and-the-autlertownes-doublet) | Energies and widths of the dressed states. |
+| [T.4](theory/dark_states.md#t5-dressed-states-and-the-autlertownes-doublet) | From the Autler–Townes doublet to the narrow resonance. |
+| [T.5](theory/dark_states.md#t6-the-excitation-spectrum-and-the-fano-profile) | The Fano profile, built from its two resonances. |
+| [T.6](theory/motion.md#t8-the-coupling-of-the-dark-state-to-the-motion) | The coupling of the dark state to the motion. |
+| [T.7](theory/cooling_rates.md#t11-cooling-condition-and-cooling-limit) | Cooling and heating rates. |
+| [T.8](theory/cooling_rates.md#t13-cooling-dynamics) | Cooling dynamics from the three initial temperatures. |
+| [T.9](theory/d1_line.md#t15-hyperfine-structure-and-zeeman-sublevels) | The sublevels of the D1 line in a magnetic field. |
+| [T.10](theory/magnetic_field.md#t23-the-optimum-at-high-field) | The magnetic field and its two optima. |
+| [T.11](theory/four_paths.md#t25-two-excited-hyperfine-levels-four-paths) | The four paths of the probe and the control. |
+| [T.12](theory/four_paths.md#t27-the-amplitude-of-two-paths) | The two paths of each Λ system. |
 | [1.1](01_three_level/README.md#level-scheme) | The three levels of the model at the optimum. |
 | [1.2](01_three_level/README.md#closed-form-validity) | Closed forms against the master equation. |
 | [1.3](01_three_level/README.md#map) | Optimization maps. |
@@ -137,12 +137,12 @@ This index shows where to find each result of the study. It lists the chapters w
 | [10.4](10_trajectories/README.md#search-around-the-optimum-of-chapter-9) | Cooling at the optimum. |
 | [10.5](10_trajectories/README.md#fano-profile) | The Fano profile of the dark state at the optimum, built from its resonances. |
 | [10.6](10_trajectories/README.md#trajectories-at-the-optimum) | The trajectories at the optimum. |
-| [V0.1](00_theory/VALIDATION.md#the-two-level-atom) | The two-level atom. |
-| [V0.2](00_theory/VALIDATION.md#the-dressed-states) | The dressed states. |
-| [V0.3](00_theory/VALIDATION.md#the-excitation-spectrum) | The excitation spectrum of a weak probe. |
-| [V0.4](00_theory/VALIDATION.md#the-cooling-and-heating-rates) | The cooling and heating rates. |
-| [V0.5](00_theory/VALIDATION.md#zeeman-sublevels) | The sublevels in the field. |
-| [V0.6](00_theory/VALIDATION.md#the-two-paths) | The two paths of each Λ system. |
+| [VT.1](theory/VALIDATION.md#the-two-level-atom) | The two-level atom. |
+| [VT.2](theory/VALIDATION.md#the-dressed-states) | The dressed states. |
+| [VT.3](theory/VALIDATION.md#the-excitation-spectrum) | The excitation spectrum of a weak probe. |
+| [VT.4](theory/VALIDATION.md#the-cooling-and-heating-rates) | The cooling and heating rates. |
+| [VT.5](theory/VALIDATION.md#zeeman-sublevels) | The sublevels in the field. |
+| [VT.6](theory/VALIDATION.md#the-two-paths) | The two paths of each Λ system. |
 | [V1.1](01_three_level/VALIDATION.md#closed-forms-versus-master-equation) | Closed forms against the master equation at η/10. |
 | [V1.2](01_three_level/VALIDATION.md#slowest-relaxation-rate) | The slowest relaxation rate. |
 | [V1.3](01_three_level/VALIDATION.md#axial-motion-truncation) | Convergence in the axial levels. |
@@ -171,7 +171,7 @@ This index shows where to find each result of the study. It lists the chapters w
 <!-- begin tables -->
 | table | caption |
 |---|---|
-| [0.1](00_theory/README.md#0-eit-cooling-theory) | The closed forms at Δ/2π = 250 MHz and Ω_p/Ω_c = 0.015, at the cooling condition. |
+| [T.1](theory/README.md#theory) | The closed forms at Δ/2π = 250 MHz and Ω_p/Ω_c = 0.015, at the cooling condition. |
 | [1.1](01_three_level/README.md#1-three-level-model) | The optimum of chapter 1 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
 | [1.2](01_three_level/README.md#parameters) | The parameters of the apparatus and of the study. |
 | [1.3](01_three_level/README.md#optimum) | The optimum of the three-level model for the initial temperature of 200/30 µK (radial/axial). |
@@ -219,16 +219,15 @@ This index shows where to find each result of the study. It lists the chapters w
 | A. Site spectrum | [2](02_lattice_motion/APPENDIX.md#a-site-spectrum) |
 | A. Sublevels and couplings | [3](03_d1_manifold/APPENDIX.md#a-sublevels-and-couplings) |
 | A. The quasi-static equation | [9](09_radial_motion/APPENDIX.md#a-the-quasi-static-equation) |
-| A. The two-level atom in the rotating frame | [0](00_theory/APPENDIX.md#a-the-two-level-atom-in-the-rotating-frame) |
+| A. The two-level atom in the rotating frame | [T](theory/APPENDIX.md#a-the-two-level-atom-in-the-rotating-frame) |
 | A. Trap, recoil and branching ratio | [1](01_three_level/APPENDIX.md#a-trap-recoil-and-branching-ratio) |
 | A. Two coherent blocks | [6](06_second_dark_state/APPENDIX.md#a-two-coherent-blocks) |
 | A. Two excited sublevels per block | [7](07_f1_interference/APPENDIX.md#a-two-excited-sublevels-per-block) |
 | A. Unraveling of the block generator | [10](10_trajectories/APPENDIX.md#a-unraveling-of-the-block-generator) |
 | Analytical rates and master-equation solutions | [1](01_three_level/README.md#analytical-rates-and-master-equation-solutions) |
-| Analytical rates for the 1064 nm lattice | [0](00_theory/cooling_rates.md#012-analytical-rates-for-the-1064-nm-lattice) |
+| Analytical rates for the 1064 nm lattice | [T](theory/cooling_rates.md#t12-analytical-rates-for-the-1064-nm-lattice) |
 | Anharmonic red sidebands | [2](02_lattice_motion/README.md#anharmonic-red-sidebands) |
 | Anharmonicity and resonance width | [2](02_lattice_motion/README.md#anharmonicity-and-resonance-width) |
-| Appendix 0. EIT cooling theory | [0](00_theory/APPENDIX.md#appendix-0-eit-cooling-theory) |
 | Appendix 1. Model specification | [1](01_three_level/APPENDIX.md#appendix-1-model-specification) |
 | Appendix 10. Quantum trajectories | [10](10_trajectories/APPENDIX.md#appendix-10-quantum-trajectories) |
 | Appendix 2. Axial motion in a lattice site | [2](02_lattice_motion/APPENDIX.md#appendix-2-axial-motion-in-a-lattice-site) |
@@ -239,9 +238,9 @@ This index shows where to find each result of the study. It lists the chapters w
 | Appendix 7. F′ = 1 interference | [7](07_f1_interference/APPENDIX.md#appendix-7-f--1-interference) |
 | Appendix 8. Frozen cloud | [8](08_cloud/APPENDIX.md#appendix-8-frozen-cloud) |
 | Appendix 9. Radial motion | [9](09_radial_motion/APPENDIX.md#appendix-9-radial-motion) |
-| Approximations of the closed forms | [0](00_theory/cooling_rates.md#014-approximations-of-the-closed-forms) |
+| Approximations of the closed forms | [T](theory/cooling_rates.md#t14-approximations-of-the-closed-forms) |
 | Atoms at rest | [10](10_trajectories/VALIDATION.md#atoms-at-rest) |
-| Axial selectivity of the cooling force | [0](00_theory/motion.md#09-axial-selectivity-of-the-cooling-force) |
+| Axial selectivity of the cooling force | [T](theory/motion.md#t9-axial-selectivity-of-the-cooling-force) |
 | Axial-motion truncation | [1](01_three_level/VALIDATION.md#axial-motion-truncation) · [2](02_lattice_motion/VALIDATION.md#axial-motion-truncation) · [3](03_d1_manifold/VALIDATION.md#axial-motion-truncation) · [4](04_eom_aom/VALIDATION.md#axial-motion-truncation) · [5](05_stark_zeeman/VALIDATION.md#axial-motion-truncation) · [6](06_second_dark_state/VALIDATION.md#axial-motion-truncation) · [7](07_f1_interference/VALIDATION.md#axial-motion-truncation) · [8](08_cloud/VALIDATION.md#axial-motion-truncation) |
 | B. Acousto-optic modulator and back-reflection | [4](04_eom_aom/APPENDIX.md#b-acousto-optic-modulator-and-back-reflection) |
 | B. Clock field | [5](05_stark_zeeman/APPENDIX.md#b-clock-field) |
@@ -251,7 +250,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | B. Magnetic field as a setting | [6](06_second_dark_state/APPENDIX.md#b-magnetic-field-as-a-setting) |
 | B. Rabi frequencies and powers | [1](01_three_level/APPENDIX.md#b-rabi-frequencies-and-powers) |
 | B. Radial motion and transverse recoil | [10](10_trajectories/APPENDIX.md#b-radial-motion-and-transverse-recoil) |
-| B. The excitation spectrum of the Λ system | [0](00_theory/APPENDIX.md#b-the-excitation-spectrum-of-the-λ-system) |
+| B. The excitation spectrum of the Λ system | [T](theory/APPENDIX.md#b-the-excitation-spectrum-of-the-λ-system) |
 | B. Thermal distribution and quadrature | [8](08_cloud/APPENDIX.md#b-thermal-distribution-and-quadrature) |
 | B. Thermal orbits | [9](09_radial_motion/APPENDIX.md#b-thermal-orbits) |
 | C. Adiabatic elimination of off-resonant couplings | [3](03_d1_manifold/APPENDIX.md#c-adiabatic-elimination-of-off-resonant-couplings) |
@@ -261,8 +260,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | C. Search | [6](06_second_dark_state/APPENDIX.md#c-search) · [7](07_f1_interference/APPENDIX.md#c-search) · [8](08_cloud/APPENDIX.md#c-search) · [9](09_radial_motion/APPENDIX.md#c-search) |
 | C. Search coordinates | [2](02_lattice_motion/APPENDIX.md#c-search-coordinates) |
 | C. Settings | [5](05_stark_zeeman/APPENDIX.md#c-settings) |
-| C. The cooling and heating rates | [0](00_theory/APPENDIX.md#c-the-cooling-and-heating-rates) |
-| Chapter 0 validation | [0](00_theory/VALIDATION.md#chapter-0-validation) |
+| C. The cooling and heating rates | [T](theory/APPENDIX.md#c-the-cooling-and-heating-rates) |
 | Chapter 1 validation | [1](01_three_level/VALIDATION.md#chapter-1-validation) |
 | Chapter 10 validation | [10](10_trajectories/VALIDATION.md#chapter-10-validation) |
 | Chapter 2 validation | [2](02_lattice_motion/VALIDATION.md#chapter-2-validation) |
@@ -274,58 +272,52 @@ This index shows where to find each result of the study. It lists the chapters w
 | Chapter 8 validation | [8](08_cloud/VALIDATION.md#chapter-8-validation) |
 | Chapter 9 validation | [9](09_radial_motion/VALIDATION.md#chapter-9-validation) |
 | Clock-state light shifts and scattering | [3](03_d1_manifold/README.md#clock-state-light-shifts-and-scattering) · [4](04_eom_aom/README.md#clock-state-light-shifts-and-scattering) · [5](05_stark_zeeman/README.md#clock-state-light-shifts-and-scattering) · [6](06_second_dark_state/README.md#clock-state-light-shifts-and-scattering) · [7](07_f1_interference/README.md#clock-state-light-shifts-and-scattering) · [8](08_cloud/README.md#clock-state-light-shifts-and-scattering) · [9](09_radial_motion/README.md#clock-state-light-shifts-and-scattering) |
-| Closed forms of the Fano profiles of chapters 6 and 7 | [0](00_theory/four_paths.md#028-closed-forms-of-the-fano-profiles-of-chapters-6-and-7) |
+| Closed forms of the Fano profiles of chapters 6 and 7 | [T](theory/four_paths.md#t28-closed-forms-of-the-fano-profiles-of-chapters-6-and-7) |
 | Closed forms versus master equation | [1](01_three_level/VALIDATION.md#closed-forms-versus-master-equation) |
 | Closed-form validity | [1](01_three_level/README.md#closed-form-validity) |
 | Cloud model | [8](08_cloud/README.md#cloud-model) |
 | Cooling across the core | [8](08_cloud/README.md#cooling-across-the-core) |
 | Cooling along the orbits | [9](09_radial_motion/README.md#cooling-along-the-orbits) |
-| Cooling and heating rates | [0](00_theory/cooling_rates.md#010-cooling-and-heating-rates) |
+| Cooling and heating rates | [T](theory/cooling_rates.md#t10-cooling-and-heating-rates) |
 | Cooling beyond 10 ms | [10](10_trajectories/README.md#cooling-beyond-10-ms) |
-| Cooling condition and cooling limit | [0](00_theory/cooling_rates.md#011-cooling-condition-and-cooling-limit) |
-| Cooling dynamics | [0](00_theory/cooling_rates.md#013-cooling-dynamics) · [8](08_cloud/README.md#cooling-dynamics) · [9](09_radial_motion/README.md#cooling-dynamics) |
+| Cooling condition and cooling limit | [T](theory/cooling_rates.md#t11-cooling-condition-and-cooling-limit) |
+| Cooling dynamics | [T](theory/cooling_rates.md#t13-cooling-dynamics) · [8](08_cloud/README.md#cooling-dynamics) · [9](09_radial_motion/README.md#cooling-dynamics) |
 | Cooling dynamics from 100/15, 200/30 and 400/60 µK | [1](01_three_level/README.md#cooling-dynamics-from-10015-20030-and-40060-µk) · [2](02_lattice_motion/README.md#cooling-dynamics-from-10015-20030-and-40060-µk) · [3](03_d1_manifold/README.md#cooling-dynamics-from-10015-20030-and-40060-µk) |
 | Cooling from 100/15, 200/30 and 400/60 µK | [4](04_eom_aom/README.md#cooling-from-10015-20030-and-40060-µk) · [5](05_stark_zeeman/README.md#cooling-from-10015-20030-and-40060-µk) · [6](06_second_dark_state/README.md#cooling-from-10015-20030-and-40060-µk) |
 | Cooling from each initial temperature | [7](07_f1_interference/README.md#cooling-from-each-initial-temperature) |
-| Cooling rates, limit and dynamics | [0](00_theory/cooling_rates.md#cooling-rates-limit-and-dynamics) |
 | Cost of the sixteen sublevels | [3](03_d1_manifold/README.md#cost-of-the-sixteen-sublevels) |
 | D. Block-diagonal density matrix | [3](03_d1_manifold/APPENDIX.md#d-block-diagonal-density-matrix) |
 | D. Optimum search | [4](04_eom_aom/APPENDIX.md#d-optimum-search) |
 | D. Statistics | [10](10_trajectories/APPENDIX.md#d-statistics) |
-| D. The Breit–Rabi formula and the clock field | [0](00_theory/APPENDIX.md#d-the-breitrabi-formula-and-the-clock-field) |
+| D. The Breit–Rabi formula and the clock field | [T](theory/APPENDIX.md#d-the-breitrabi-formula-and-the-clock-field) |
 | D1 manifold | [3](03_d1_manifold/README.md#3-d1-manifold) |
-| Dark and bright states, and the interference of two paths | [0](00_theory/dark_states.md#04-dark-and-bright-states-and-the-interference-of-two-paths) |
-| Dark and dressed states of the Λ system | [0](00_theory/dark_states.md#dark-and-dressed-states-of-the-λ-system) |
-| Dressed states and the Autler–Townes doublet | [0](00_theory/dark_states.md#05-dressed-states-and-the-autlertownes-doublet) |
+| Dark and bright states, and the interference of two paths | [T](theory/dark_states.md#t4-dark-and-bright-states-and-the-interference-of-two-paths) |
+| Dressed states and the Autler–Townes doublet | [T](theory/dark_states.md#t5-dressed-states-and-the-autlertownes-doublet) |
 | E. Optimum search | [3](03_d1_manifold/APPENDIX.md#e-optimum-search) |
-| E. Two excited states | [0](00_theory/APPENDIX.md#e-two-excited-states) |
-| EIT cooling theory | [0](00_theory/README.md#0-eit-cooling-theory) |
+| E. Two excited states | [T](theory/APPENDIX.md#e-two-excited-states) |
 | F. Atomic data | [3](03_d1_manifold/APPENDIX.md#f-atomic-data) |
 | Fano profile | [1](01_three_level/README.md#fano-profile) · [2](02_lattice_motion/README.md#fano-profile) · [3](03_d1_manifold/README.md#fano-profile) · [4](04_eom_aom/README.md#fano-profile) · [5](05_stark_zeeman/README.md#fano-profile) · [6](06_second_dark_state/README.md#fano-profile) · [7](07_f1_interference/README.md#fano-profile) · [8](08_cloud/README.md#fano-profile) · [9](09_radial_motion/README.md#fano-profile) · [10](10_trajectories/README.md#fano-profile) |
 | Fano profile and the two Λ systems | [6](06_second_dark_state/README.md#fano-profile-and-the-two-λ-systems) · [7](07_f1_interference/README.md#fano-profile-and-the-two-λ-systems) |
-| Four paths in two Λ systems | [0](00_theory/four_paths.md#four-paths-in-two-λ-systems) |
 | Frozen three-dimensional cloud | [8](08_cloud/README.md#8-frozen-three-dimensional-cloud) |
 | F′ = 1 excitation paths | [7](07_f1_interference/README.md#f--1-excitation-paths) |
 | F′ = 1 interference | [7](07_f1_interference/README.md#7-f--1-interference) |
 | High-field optimum | [6](06_second_dark_state/README.md#high-field-optimum) · [7](07_f1_interference/README.md#high-field-optimum) · [8](08_cloud/README.md#high-field-optimum) |
-| Hyperfine structure and Zeeman sublevels | [0](00_theory/d1_line.md#015-hyperfine-structure-and-zeeman-sublevels) |
+| Hyperfine structure and Zeeman sublevels | [T](theory/d1_line.md#t15-hyperfine-structure-and-zeeman-sublevels) |
 | Initial internal state | [7](07_f1_interference/README.md#initial-internal-state) · [8](08_cloud/README.md#initial-internal-state) |
 | Lattice-site motion | [2](02_lattice_motion/README.md#2-lattice-site-motion) |
-| Leaks out of the clock pair and repumpers | [0](00_theory/d1_line.md#018-leaks-out-of-the-clock-pair-and-repumpers) |
+| Leaks out of the clock pair and repumpers | [T](theory/d1_line.md#t18-leaks-out-of-the-clock-pair-and-repumpers) |
 | Level scheme | [1](01_three_level/README.md#level-scheme) |
 | Level scheme and transitions | [3](03_d1_manifold/README.md#level-scheme-and-transitions) · [4](04_eom_aom/README.md#level-scheme-and-transitions) · [5](05_stark_zeeman/README.md#level-scheme-and-transitions) · [6](06_second_dark_state/README.md#level-scheme-and-transitions) · [7](07_f1_interference/README.md#level-scheme-and-transitions) · [8](08_cloud/README.md#level-scheme-and-transitions) · [9](09_radial_motion/README.md#level-scheme-and-transitions) · [10](10_trajectories/README.md#level-scheme-and-transitions) |
-| Light along the fiber and its selection rules | [0](00_theory/d1_line.md#017-light-along-the-fiber-and-its-selection-rules) |
+| Light along the fiber and its selection rules | [T](theory/d1_line.md#t17-light-along-the-fiber-and-its-selection-rules) |
 | Magnetic field | [6](06_second_dark_state/README.md#magnetic-field) · [7](07_f1_interference/README.md#magnetic-field) |
-| Magnetic-field optimization | [0](00_theory/magnetic_field.md#magnetic-field-optimization) |
 | Magnetic-field robustness | [6](06_second_dark_state/README.md#magnetic-field-robustness) · [7](07_f1_interference/README.md#magnetic-field-robustness) |
 | Map | [1](01_three_level/README.md#map) · [2](02_lattice_motion/README.md#map) · [3](03_d1_manifold/README.md#map) · [4](04_eom_aom/README.md#map) · [5](05_stark_zeeman/README.md#map) · [6](06_second_dark_state/README.md#map) · [7](07_f1_interference/README.md#map) · [8](08_cloud/README.md#map) · [9](09_radial_motion/README.md#map) · [10](10_trajectories/README.md#map) |
 | Model | [1](01_three_level/README.md#model) · [2](02_lattice_motion/README.md#model) · [3](03_d1_manifold/README.md#model) |
 | Model and parameters | [1](01_three_level/README.md#model-and-parameters) · [2](02_lattice_motion/README.md#model-and-parameters) · [3](03_d1_manifold/README.md#model-and-parameters) · [4](04_eom_aom/README.md#model-and-parameters) · [5](05_stark_zeeman/README.md#model-and-parameters) · [6](06_second_dark_state/README.md#model-and-parameters) · [7](07_f1_interference/README.md#model-and-parameters) · [8](08_cloud/README.md#model-and-parameters) · [9](09_radial_motion/README.md#model-and-parameters) · [10](10_trajectories/README.md#model-and-parameters) |
 | Model approximations | [3](03_d1_manifold/VALIDATION.md#model-approximations) · [4](04_eom_aom/VALIDATION.md#model-approximations) · [5](05_stark_zeeman/VALIDATION.md#model-approximations) · [6](06_second_dark_state/VALIDATION.md#model-approximations) · [7](07_f1_interference/VALIDATION.md#model-approximations) · [8](08_cloud/VALIDATION.md#model-approximations) |
 | Modulator sidebands as tones | [4](04_eom_aom/README.md#modulator-sidebands-as-tones) |
-| Motivation | [0](00_theory/two_level_atom.md#01-motivation) |
-| Motivation and the two-level atom | [0](00_theory/two_level_atom.md#motivation-and-the-two-level-atom) |
-| No exact dark state | [0](00_theory/four_paths.md#026-no-exact-dark-state) |
+| Motivation | [T](theory/two_level_atom.md#t1-motivation) |
+| No exact dark state | [T](theory/four_paths.md#t26-no-exact-dark-state) |
 | Numerical parameters | [9](09_radial_motion/VALIDATION.md#numerical-parameters) · [10](10_trajectories/VALIDATION.md#numerical-parameters) |
 | Numerical routes | [1](01_three_level/VALIDATION.md#numerical-routes) · [2](02_lattice_motion/VALIDATION.md#numerical-routes) · [3](03_d1_manifold/VALIDATION.md#numerical-routes) · [4](04_eom_aom/VALIDATION.md#numerical-routes) · [5](05_stark_zeeman/VALIDATION.md#numerical-routes) · [6](06_second_dark_state/VALIDATION.md#numerical-routes) · [7](07_f1_interference/VALIDATION.md#numerical-routes) · [8](08_cloud/VALIDATION.md#numerical-routes) |
 | Optimum | [1](01_three_level/README.md#optimum) · [2](02_lattice_motion/README.md#optimum) · [3](03_d1_manifold/README.md#optimum) · [4](04_eom_aom/README.md#optimum) · [5](05_stark_zeeman/README.md#optimum) · [6](06_second_dark_state/README.md#optimum) · [7](07_f1_interference/README.md#optimum) · [8](08_cloud/README.md#optimum) · [9](09_radial_motion/README.md#optimum) · [10](10_trajectories/README.md#optimum) |
@@ -347,9 +339,9 @@ This index shows where to find each result of the study. It lists the chapters w
 | Radial energy | [10](10_trajectories/VALIDATION.md#radial-energy) |
 | Radial motion | [9](09_radial_motion/README.md#9-radial-motion) |
 | Radial range of the optimum | [1](01_three_level/README.md#radial-range-of-the-optimum) |
-| References | [0](00_theory/two_level_atom.md#references) · [0](00_theory/dark_states.md#references) · [0](00_theory/motion.md#references) · [0](00_theory/cooling_rates.md#references) · [0](00_theory/d1_line.md#references) · [0](00_theory/magnetic_field.md#references) · [0](00_theory/four_paths.md#references) · [1](01_three_level/APPENDIX.md#references) · [2](02_lattice_motion/APPENDIX.md#references) · [3](03_d1_manifold/APPENDIX.md#references) · [5](05_stark_zeeman/APPENDIX.md#references) · [10](10_trajectories/APPENDIX.md#references) |
+| References | [T](theory/two_level_atom.md#references) · [T](theory/dark_states.md#references) · [T](theory/motion.md#references) · [T](theory/cooling_rates.md#references) · [T](theory/d1_line.md#references) · [T](theory/magnetic_field.md#references) · [T](theory/four_paths.md#references) · [1](01_three_level/APPENDIX.md#references) · [2](02_lattice_motion/APPENDIX.md#references) · [3](03_d1_manifold/APPENDIX.md#references) · [5](05_stark_zeeman/APPENDIX.md#references) · [10](10_trajectories/APPENDIX.md#references) |
 | Refinement of the field and the two-photon detuning | [6](06_second_dark_state/VALIDATION.md#refinement-of-the-field-and-the-two-photon-detuning) · [7](07_f1_interference/VALIDATION.md#refinement-of-the-field-and-the-two-photon-detuning) |
-| Reproduction | [0](00_theory/VALIDATION.md#reproduction) · [1](01_three_level/VALIDATION.md#reproduction) · [2](02_lattice_motion/VALIDATION.md#reproduction) · [3](03_d1_manifold/VALIDATION.md#reproduction) · [4](04_eom_aom/VALIDATION.md#reproduction) · [5](05_stark_zeeman/VALIDATION.md#reproduction) · [6](06_second_dark_state/VALIDATION.md#reproduction) · [7](07_f1_interference/VALIDATION.md#reproduction) · [8](08_cloud/VALIDATION.md#reproduction) · [9](09_radial_motion/VALIDATION.md#reproduction) · [10](10_trajectories/VALIDATION.md#reproduction) |
+| Reproduction | [T](theory/VALIDATION.md#reproduction) · [1](01_three_level/VALIDATION.md#reproduction) · [2](02_lattice_motion/VALIDATION.md#reproduction) · [3](03_d1_manifold/VALIDATION.md#reproduction) · [4](04_eom_aom/VALIDATION.md#reproduction) · [5](05_stark_zeeman/VALIDATION.md#reproduction) · [6](06_second_dark_state/VALIDATION.md#reproduction) · [7](07_f1_interference/VALIDATION.md#reproduction) · [8](08_cloud/VALIDATION.md#reproduction) · [9](09_radial_motion/VALIDATION.md#reproduction) · [10](10_trajectories/VALIDATION.md#reproduction) |
 | Search around the optimum of chapter 9 | [10](10_trajectories/README.md#search-around-the-optimum-of-chapter-9) |
 | Search with the opposite sign of f_A | [7](07_f1_interference/README.md#search-with-the-opposite-sign-of-f_a) |
 | Second dark resonance | [6](06_second_dark_state/README.md#6-second-dark-resonance) |
@@ -358,39 +350,47 @@ This index shows where to find each result of the study. It lists the chapters w
 | Site spectrum | [2](02_lattice_motion/VALIDATION.md#site-spectrum) |
 | Slowest relaxation rate | [1](01_three_level/VALIDATION.md#slowest-relaxation-rate) |
 | Temperature dependence of the optimum | [1](01_three_level/README.md#temperature-dependence-of-the-optimum) · [2](02_lattice_motion/README.md#temperature-dependence-of-the-optimum) · [3](03_d1_manifold/README.md#temperature-dependence-of-the-optimum) · [4](04_eom_aom/README.md#temperature-dependence-of-the-optimum) · [5](05_stark_zeeman/README.md#temperature-dependence-of-the-optimum) · [6](06_second_dark_state/README.md#temperature-dependence-of-the-optimum) · [7](07_f1_interference/README.md#temperature-dependence-of-the-optimum) |
-| The amplitude of two paths | [0](00_theory/four_paths.md#027-the-amplitude-of-two-paths) |
-| The clock pair and the clock field | [0](00_theory/d1_line.md#016-the-clock-pair-and-the-clock-field) |
-| The cooling and heating rates | [0](00_theory/VALIDATION.md#the-cooling-and-heating-rates) |
-| The coupling of the dark state to the motion | [0](00_theory/motion.md#08-the-coupling-of-the-dark-state-to-the-motion) |
-| The D1 line of ⁸⁷Rb | [0](00_theory/d1_line.md#the-d1-line-of-⁸⁷rb) |
-| The dressed states | [0](00_theory/VALIDATION.md#the-dressed-states) |
+| The amplitude of two paths | [T](theory/four_paths.md#t27-the-amplitude-of-two-paths) |
+| The clock pair and the clock field | [T](theory/d1_line.md#t16-the-clock-pair-and-the-clock-field) |
+| The cooling and heating rates | [T](theory/VALIDATION.md#the-cooling-and-heating-rates) |
+| The coupling of the dark state to the motion | [T](theory/motion.md#t8-the-coupling-of-the-dark-state-to-the-motion) |
+| The dressed states | [T](theory/VALIDATION.md#the-dressed-states) |
 | The dressed states across the core | [8](08_cloud/README.md#the-dressed-states-across-the-core) |
 | The dressed states along an orbit | [9](09_radial_motion/README.md#the-dressed-states-along-an-orbit) |
-| The driven two-level atom | [0](00_theory/two_level_atom.md#02-the-driven-two-level-atom) |
-| The excitation spectrum | [0](00_theory/VALIDATION.md#the-excitation-spectrum) |
-| The excitation spectrum and the Fano profile | [0](00_theory/dark_states.md#06-the-excitation-spectrum-and-the-fano-profile) |
-| The light shifts of the lattice | [0](00_theory/d1_line.md#019-the-light-shifts-of-the-lattice) |
+| The driven two-level atom | [T](theory/two_level_atom.md#t2-the-driven-two-level-atom) |
+| The excitation spectrum | [T](theory/VALIDATION.md#the-excitation-spectrum) |
+| The excitation spectrum and the Fano profile | [T](theory/dark_states.md#t6-the-excitation-spectrum-and-the-fano-profile) |
+| The light shifts of the lattice | [T](theory/d1_line.md#t19-the-light-shifts-of-the-lattice) |
 | The model | [9](09_radial_motion/VALIDATION.md#the-model) |
-| The motion and its sidebands | [0](00_theory/motion.md#the-motion-and-its-sidebands) |
-| The optimum at high field | [0](00_theory/magnetic_field.md#023-the-optimum-at-high-field) |
-| The optimum near zero field | [0](00_theory/magnetic_field.md#021-the-optimum-near-zero-field) |
-| The second Λ system | [0](00_theory/magnetic_field.md#020-the-second-λ-system) · [4](04_eom_aom/README.md#the-second-λ-system) |
-| The sign of the field | [0](00_theory/magnetic_field.md#022-the-sign-of-the-field) |
-| The trapped atom and its motional sidebands | [0](00_theory/motion.md#07-the-trapped-atom-and-its-motional-sidebands) |
-| The two configurations of the field | [0](00_theory/magnetic_field.md#024-the-two-configurations-of-the-field) |
-| The two paths | [0](00_theory/VALIDATION.md#the-two-paths) |
+| The optimum at high field | [T](theory/magnetic_field.md#t23-the-optimum-at-high-field) |
+| The optimum near zero field | [T](theory/magnetic_field.md#t21-the-optimum-near-zero-field) |
+| The second Λ system | [T](theory/magnetic_field.md#t20-the-second-λ-system) · [4](04_eom_aom/README.md#the-second-λ-system) |
+| The sign of the field | [T](theory/magnetic_field.md#t22-the-sign-of-the-field) |
+| The trapped atom and its motional sidebands | [T](theory/motion.md#t7-the-trapped-atom-and-its-motional-sidebands) |
+| The two configurations of the field | [T](theory/magnetic_field.md#t24-the-two-configurations-of-the-field) |
+| The two paths | [T](theory/VALIDATION.md#the-two-paths) |
 | The two paths of each Λ system | [7](07_f1_interference/README.md#the-two-paths-of-each-λ-system) |
 | The two Λ systems | [6](06_second_dark_state/README.md#the-two-λ-systems) |
-| The two-level atom | [0](00_theory/VALIDATION.md#the-two-level-atom) |
-| The Λ system | [0](00_theory/dark_states.md#03-the-λ-system) |
+| The two-level atom | [T](theory/VALIDATION.md#the-two-level-atom) |
+| The Λ system | [T](theory/dark_states.md#t3-the-λ-system) |
+| Theory | [T](theory/README.md#theory) |
+| Theory appendix | [T](theory/APPENDIX.md#theory-appendix) |
+| Theory validation | [T](theory/VALIDATION.md#theory-validation) |
+| Theory: Cooling rates, limit and dynamics | [T](theory/cooling_rates.md#theory-cooling-rates-limit-and-dynamics) |
+| Theory: Dark and dressed states of the Λ system | [T](theory/dark_states.md#theory-dark-and-dressed-states-of-the-λ-system) |
+| Theory: Four paths in two Λ systems | [T](theory/four_paths.md#theory-four-paths-in-two-λ-systems) |
+| Theory: Magnetic-field optimization | [T](theory/magnetic_field.md#theory-magnetic-field-optimization) |
+| Theory: Motivation and the two-level atom | [T](theory/two_level_atom.md#theory-motivation-and-the-two-level-atom) |
+| Theory: The D1 line of ⁸⁷Rb | [T](theory/d1_line.md#theory-the-d1-line-of-⁸⁷rb) |
+| Theory: The motion and its sidebands | [T](theory/motion.md#theory-the-motion-and-its-sidebands) |
 | Three-level model | [1](01_three_level/README.md#1-three-level-model) |
 | Trajectories along the orbits | [10](10_trajectories/README.md#trajectories-along-the-orbits) |
 | Trajectories at the optimum | [10](10_trajectories/README.md#trajectories-at-the-optimum) |
 | Two basins of the search | [4](04_eom_aom/README.md#two-basins-of-the-search) |
 | Two dark resonances | [6](06_second_dark_state/README.md#two-dark-resonances) |
-| Two excited hyperfine levels, four paths | [0](00_theory/four_paths.md#025-two-excited-hyperfine-levels-four-paths) |
+| Two excited hyperfine levels, four paths | [T](theory/four_paths.md#t25-two-excited-hyperfine-levels-four-paths) |
 | Two-photon detuning and tolerances | [1](01_three_level/README.md#two-photon-detuning-and-tolerances) |
 | Validation of the quasi-static approximation | [10](10_trajectories/README.md#validation-of-the-quasi-static-approximation) |
 | Zeeman and Stark shifts | [5](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) |
-| Zeeman sublevels | [0](00_theory/VALIDATION.md#zeeman-sublevels) |
+| Zeeman sublevels | [T](theory/VALIDATION.md#zeeman-sublevels) |
 <!-- end headings -->
