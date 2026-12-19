@@ -10,11 +10,11 @@ The next measurements are the transport of the atoms into the core and their num
 
 ![EIT cooling of an atom in a fiber lattice](images/concept.png)
 
-*__Fig. 1. EIT cooling of an atom in the fiber lattice.__ (a) The control (+z, σ⁻) and the probe (−z, σ⁺) along the fiber and the field B. An atom sits in one site of the lattice. The two beams couple the clock states |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ to a common excited state. (b) The excitation spectrum at the optimum of chapter <!--v:concept_chapter-->7<!--/v--> on a logarithmic scale, with a dark carrier and a narrow peak on the red sideband. An axial cooling transition samples it at +ω_z/2π and a heating one at −ω_z/2π. The dots give S/S₀ there and at the carrier. Its unit S₀ = Ω_p²/Γ is the resonant scattering rate of the probe transition alone at weak drive. (c) ⟨n⟩ of one atom on the axis at this optimum from 200/30 µK (radial/axial) and its stationary value (dashed).*
+*__Fig. 1. EIT cooling of an atom in the fiber lattice.__ (a) The control (+z, σ⁻) and the probe (−z, σ⁺) along the fiber and the field B. An atom sits in one site of the lattice. The two beams couple the clock states |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ to a common excited state. (b) The excitation spectrum of a weak probe on the clock Λ system at the optimum of chapter <!--v:concept_chapter-->7<!--/v-->, on a logarithmic scale. It includes the paths of the probe through |2′,0⟩ and |1′,0⟩. The other tones enter only through their light shifts and the rate at which they empty |2,+1⟩. The second Λ system is not drawn ([Fig. 7.6](07_f1_interference/README.md#the-two-paths-of-each-λ-system)). The transition n = 1 → 0 samples the spectrum at +<!--v:concept_sideband-->299<!--/v--> kHz and cools. Its reverse samples it at −<!--v:concept_sideband-->299<!--/v--> kHz and heats. The dots give S/S₀ there and at the carrier. The unit S₀ = Ω_p²/Γ is the resonant scattering rate of the probe transition alone at weak drive. The red sideband is excited <!--v:concept_ratio-->834<!--/v--> times more strongly than the blue one. A three-level atom would be exactly dark at the two-photon resonance. The path through F′ = 1 and the emptying of |2,+1⟩ lift the lowest value to <!--v:concept_low-->4.8 × 10⁻⁵<!--/v--> S₀ at <!--v:concept_low_kHz-->+5.1<!--/v--> kHz. (c) ⟨n⟩ of one atom on the axis at this optimum from 200/30 µK (radial/axial) and its stationary value (dashed).*
 
 ## Apparatus
 
-The atoms are cooled in a magneto-optical trap (Fig. 4) and an optical molasses, then trapped in the 1064 nm lattice above the fiber tip (Figs. 2b and 3). The magneto-optical trap and the molasses use light at 780 nm from the all-fiber laser system that we describe in [Marchesini et al. 2024](https://doi.org/10.1364/OPTCON.525738). The molasses cools the atoms to about <!--v:T_mol-->4<!--/v--> µK. I operate this apparatus. I built the microscope that images the fiber face, with which I align the coupling of the light into the fiber (Figs. 2d and 5).
+The atoms are cooled in a magneto-optical trap (Fig. 4) and an optical molasses, then trapped in the 1064 nm lattice above the fiber tip (Figs. 2b and 3). The magneto-optical trap and the molasses use light at 780 nm from the all-fiber laser system that I co-developed ([Marchesini et al. 2024](https://doi.org/10.1364/OPTCON.525738)). The molasses cools the atoms to about <!--v:T_mol-->4<!--/v--> µK. I operate this apparatus. I built the microscope that images the fiber face, with which I align the coupling of the light into the fiber (Figs. 2d and 5).
 
 ![The path of the cooling light and the loading of the atoms](images/setup.png)
 
@@ -228,7 +228,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Related work
 
-- [Rubidium 5S → 6S two-photon spectroscopy](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis): I designed, built and ran this experiment during a six-month visit to the unit of Professor Síle Nic Chormaic at OIST in 2025. Its analysis fits all the spectra jointly and plans with simulations how new measurements can improve and extend the results.
+- [Rubidium 5S → 6S two-photon spectroscopy](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis): I proposed, built and ran this experiment during a six-month visit to the unit of Professor Síle Nic Chormaic at OIST in 2025. Its analysis fits all the spectra jointly and plans with simulations how new measurements can improve and extend the results.
 - [Twinfit](https://github.com/MichelangeloDondi/twinfit): I developed a Python package that automates joint fitting, residual diagnostics and tests of proposed physical corrections. It grew out of the difficulty of separating broadening mechanisms in rubidium spectra.
 
 ## Citation
@@ -243,7 +243,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 michelangelo.dondi@unibo.it · [ORCID 0009-0006-9050-2881](https://orcid.org/0009-0006-9050-2881) · [Teaching materials](https://github.com/MichelangeloDondi/Geometria_dal_piano_allo_spazio) · [Research profile](https://github.com/MichelangeloDondi)
 
-In Bologna I designed and built a 1064 nm optical conveyor belt to transport the atoms into the hollow-core fiber. This repository was developed with the assistance of Claude Code and ChatGPT for coding, documentation and workflow support. The model, the analysis and the scientific decisions are my own.
+In Bologna I co-developed the all-fiber 780 nm laser of a new rubidium apparatus and observed its first magneto-optical trap. I designed and built a 1064 nm optical conveyor belt to carry the atoms into a hollow-core fiber. This repository was developed with the assistance of Claude Code and ChatGPT for coding, documentation and workflow support. The model, the analysis and the scientific decisions are my own.
 
 ## Acknowledgments
 

@@ -73,6 +73,18 @@ def legend_on_data():
     return fig
 
 
+def label_near_peak(on_curve, marked=True):
+    """a narrow peak on a logarithmic scale with a label on its flank or clear of it, in a figure marked TEXT_OFF_DATA or not"""
+    fig, ax = style.figure("one", 5.0)
+    if marked:
+        fig.set_gid(style.TEXT_OFF_DATA)
+    x = np.linspace(-700, 700, 801)
+    ax.plot(x, 1e-3 + 1 / (1 + ((x - 300) / 20) ** 2), color=style.COLOR["interference sublevel"])
+    ax.text(380 if on_curve else -500, 0.03 if on_curve else 0.5, "×830", ha="left", va="center")
+    ax.set(yscale="log", xlabel="probe offset (kHz)", ylabel="spectrum S/S₀")
+    return fig
+
+
 def unlabeled_panels():
     fig, axs = style.figure("two", 5.0, ncols=2)
     for ax in axs:
@@ -168,6 +180,9 @@ report("a drawing wider than its printed width is refused", refused(too_wide))
 report("an axis without a label is refused", refused(no_label))
 report("overlapping texts are refused", refused(overlap))
 report("a legend over plotted data is refused", refused(legend_on_data))
+report("in a figure marked TEXT_OFF_DATA a text on a curve is refused and one clear of it is drawn; an unmarked figure is not held to it",
+       refused(lambda: label_near_peak(True)) and not refused(lambda: label_near_peak(False))
+       and not refused(lambda: label_near_peak(True, marked=False)))
 report("panels without (a), (b) labels are refused", refused(unlabeled_panels))
 others = [style.OKABE_ITO["vermilion"], style.OKABE_ITO["reddish_purple"]] + list(style.OKABE_ITO.values()) + list(style.TOL_MUTED.values())
 report("the annotation red is a red that no color of the figures takes, far from the vermilion and the reddish purple of the dark states",

@@ -1792,22 +1792,30 @@ def _sci_text(x):
     return "%.1f × 10%s" % (x / 10 ** k, str(k).replace("-", "⁻").translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")))
 
 
-def concept_figure(root):
-    """the opening figure of the README of the repository: (a) the geometry, not to scale; (b) the Fano profile of the dark state on a
-    logarithmic scale, with its values at the carrier and the two sidebands marked, and (c) <n> against time, at the default optimum of
-    the latest chapter"""
+def concept_fano(root):
+    """(chapter, optimum, Fano profile): the latest chapter of one atom on the axis, its default optimum and the excitation spectrum of the
+    clock Lambda system there (core.spectrum.of), which Fig. 1b draws and the caption of Fig. 1 quotes"""
     import importlib.util
-    from matplotlib.patches import Rectangle, Ellipse
     from . import optimize as O, spectrum as SP
     chapter = latest_chapter(root, on_axis=True)
     spec = importlib.util.spec_from_file_location("chapter_run", os.path.join(root, chapter, "run.py"))
     run = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(run)
     o = O.load(os.path.join(root, chapter, "results"), "optimum.json")
-    f = SP.of(run.PROBLEM, run.PROBLEM.settings(np.array(o["refinement"]["x"])))
+    return chapter, o, SP.of(run.PROBLEM, run.PROBLEM.settings(np.array(o["refinement"]["x"])))
+
+
+def concept_figure(root):
+    """the opening figure of the README of the repository: (a) the geometry, not to scale; (b) the Fano profile of the clock Lambda system
+    on a logarithmic scale, with its values at the carrier and the two sidebands and their ratio marked, and (c) <n> against time, at the
+    default optimum of the latest chapter (concept_fano)"""
+    from matplotlib.patches import Rectangle, Ellipse
+    from . import spectrum as SP
+    chapter, o, f = concept_fano(root)
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 6.2 * style.CM))
+    fig.set_gid(style.TEXT_OFF_DATA)                                         # no label on the curve or on a line that guides the eye
     style.setup()
-    ax = fig.add_axes([0.01, 0.12, 0.36, 0.74])
+    ax = fig.add_axes([0.01, 0.12, 0.33, 0.74])
     ax.set(xlim=(0, 10), ylim=(-3.2, 3.2))
     ax.axis("off")
     ax.set_gid("decoration")                                                 # a drawing, without data axes
@@ -1825,25 +1833,36 @@ def concept_figure(root):
     ax.text(5.0, -0.95, "probe, −z, σ⁺", fontsize=style.TEXT_MIN_PT, color=style.COLOR["probe"], ha="center", va="top")
     ax.text(5.0, -2.75, "1064 nm lattice, ⁸⁷Rb atom in one site", fontsize=style.TEXT_MIN_PT, ha="center", va="center")
     style.panel(ax, "a", x=0.02, y=0.98)
-    ax2 = fig.add_axes([0.45, 0.2, 0.24, 0.62])
-    w = 2.6 * f.sideband
+    ax2 = fig.add_axes([0.43, 0.2, 0.29, 0.62])
+    w = 2.2 * f.sideband
     nu = np.linspace(-w, w, 2001)
     kHz = SP.TWO_PI * 1e-3
-    ax2.plot(nu / kHz, f.spectrum(nu) / f.S0, color=ME, lw=1.0)
+    clock = style.COLOR["interference sublevel"]                            # the clock Lambda system, vermilion as in Figs. 7.5 and 7.6
+    S = f.spectrum(nu) / f.S0
+    bottom, top = 1e-5, 6.0
+    ax2.fill_between(nu / kHz, bottom, S, color=clock, alpha=0.14, lw=0, zorder=1)
+    ax2.plot(nu / kHz, S, color=clock, lw=style.DATA_PT, zorder=3)
     m = f.metrics()                                                          # S at the carrier and the two sidebands, over S_0
-    top = 2.0
-    for x, label, value, at in ((0.0, "carrier", m["carrier"], "below"), (f.sideband, "red", m["red"], "left"),
-                                (-f.sideband, "blue", m["blue"], "below left")):
-        ax2.plot([x / kHz] * 2, [value, top], color=style.LIGHT, lw=0.6, zorder=0)       # from the sampled point up to the label
-        ax2.text(x / kHz, 1.02, label, transform=matplotlib.transforms.blended_transform_factory(ax2.transData, ax2.transAxes),
-                 fontsize=style.TEXT_MIN_PT, ha="center", va="bottom")
-        ax2.plot([x / kHz], [value], marker="o", ms=3.0, color=ME, ls="none", zorder=4)
-        dx, y, ha = dict(below=(0.0, value * 0.32, "center"), left=(-20.0, value, "right"),
-                         **{"below left": (-20.0, value * 0.4, "right")})[at]
-        ax2.text(x / kHz + dx, y, _sci_text(value), fontsize=style.TEXT_MIN_PT, ha=ha, va="center")
-    ax2.set(xlabel="probe offset ν/2π (kHz)", ylabel="S(ν)/S₀", xlim=(-w / kHz, w / kHz), yscale="log", ylim=(1e-5, top))
+    red, blue = f.sideband / kHz, -f.sideband / kHz
+    for x, label, value in ((blue, "blue\n(heats)", m["blue"]), (0.0, "carrier", m["carrier"]), (red, "red\n(cools)", m["red"])):
+        ax2.plot([x] * 2, [value, top], color=style.LIGHT, lw=style.FRAME_PT, zorder=0)   # from the point up to the label
+        ax2.text(x, 1.02, label, transform=matplotlib.transforms.blended_transform_factory(ax2.transData, ax2.transAxes),
+                 fontsize=style.TEXT_MIN_PT, ha="center", va="bottom", linespacing=1.0)
+        ax2.plot([x], [value], marker="o", ms=3.6, color=style.INK, mec="white", mew=0.6, ls="none", zorder=5)
+    ax2.text(red + 18.0, m["red"], _sci_text(m["red"]), fontsize=style.TEXT_MIN_PT, ha="left", va="center")
+    ax2.text(blue - 20.0, m["blue"] * 0.4, _sci_text(m["blue"]), fontsize=style.TEXT_MIN_PT, ha="right", va="center")
+    ax2.text(0.0, m["carrier"] * 0.32, _sci_text(m["carrier"]), fontsize=style.TEXT_MIN_PT, ha="center", va="center")
+    xa = 0.25 * blue                        # the ratio of the two sidebands, drawn where the spectrum lies below both of them, with its
+                                            # label between the arrow and the line of the blue sideband
+    assert f.spectrum([xa * kHz])[0] / f.S0 < m["blue"]
+    for x0, value in ((blue, m["blue"]), (red, m["red"])):
+        ax2.plot([x0, xa], [value, value], color=style.MUTED, lw=style.FRAME_PT, ls=style.DOTTED, zorder=2)
+    ax2.add_patch(style.Arrow((xa, m["blue"]), (xa, m["red"]), head="both", color=style.INK, lw=style.FRAME_PT, zorder=4))
+    ax2.text(0.5 * (blue + xa), np.sqrt(m["blue"] * m["red"]), "×%.0f" % m["asymmetry"], fontsize=style.TEXT_MIN_PT + 0.5, ha="center",
+             va="center")                   # midway between the line of the blue sideband and the arrow
+    ax2.set(xlabel="probe offset ν/2π (kHz)", ylabel="S(ν)/S₀", xlim=(-w / kHz, w / kHz), yscale="log", ylim=(bottom, top))
     style.panel(ax2, "b", y=1.1)
-    ax3 = fig.add_axes([0.79, 0.2, 0.18, 0.62])
+    ax3 = fig.add_axes([0.80, 0.2, 0.17, 0.62])
     t = np.array(o["times_us"]) * 1e-3
     keep = t >= 1e-2
     ax3.plot(t[keep], np.array(o["n_t"])[keep], color=ME, lw=1.2)

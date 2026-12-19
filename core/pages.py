@@ -1229,6 +1229,10 @@ def headline_content(root):
         values.update(transfer_nc="%.2f" % O.load(r7, "optimum_colder.json")["nbar_start"], transfer_c=nval(tr["colder"]),
                       transfer_nh="%.2f" % O.load(r7, "optimum_hotter.json")["nbar_start"], transfer_h=nval(tr["hotter"]))
     values.update(tracking_values(root))
+    fano = figures.concept_fano(root)[2]                         # Fig. 1b: the sidebands, their ratio and the lowest S between them
+    m, low = fano.metrics(), fano.lowest()
+    values.update(concept_sideband="%.0f" % m["sideband_kHz"], concept_ratio="%.0f" % m["asymmetry"], concept_low=sci(low["S"], 1),
+                  concept_low_kHz="%+.1f" % low["nu_kHz"])
     values.update(concept_chapter=str(int(latest[:2])), concept_nstart="%.2f" % c["nbar_start"], concept_n10=sci(c["n_10ms"], 1),
                   concept_clock="%.0f" % (100 * clock_pair(c)),
                   noise_clause=noise_clause(O.load(os.path.join(root, latest, "results"), "field.json"), c["n_10ms"]),

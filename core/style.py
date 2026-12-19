@@ -3,7 +3,8 @@ breaks a rule:
 
   - the printed width is 8.6 cm (one column) or 17.8 cm (two columns), everything drawn fits in it, and no text is smaller than 6.5 pt;
   - every visible axis carries a label, and a figure of several panels labels them (a), (b), ...;
-  - no two pieces of text overlap, and no legend lies over plotted data;
+  - no two pieces of text overlap, and no legend lies over plotted data; in a figure marked with TEXT_OFF_DATA (fig.set_gid), no text of a
+    data panel lies on a plotted curve or point either;
   - colors come from the Okabe-Ito palette with the meanings of COLOR below, the same in every figure of the repository;
   - the annotations of what a chapter adds, a dashed outline and a block arrow with its name (outline() and block_arrow()), are in
     ANNOTATION, a red that nothing else takes: the dashes of an outline over a black border, and a block arrow of flat red with a thin
@@ -211,6 +212,7 @@ ANNOTATION_GAP_PT = 0.75                            # the least distance from an
 NAME_GAP_PT = 3.0                                   # the distance from the tail of a block arrow to its name, beyond its shadow, points
 GID_OUTLINE, GID_ARROW, GID_NAME, GID_KEY = "annotation:outline", "annotation:arrow", "annotation:name", "annotation:legend"
 GID_PART = "annotation:part"                        # the black border of an outline, and the shadow and the edge of a block arrow
+TEXT_OFF_DATA = "texts off data"                    # the gid of a figure whose texts keep off its plotted curves and points (check)
 
 
 def stadium(x0, y0, x1, y1, n=16, radius=None):
@@ -870,6 +872,14 @@ def check(fig):
             for xy in _data_points(ax):
                 if box.contains(*xy):
                     raise FigureError("a legend lies over plotted data")
+    if fig.get_gid() == TEXT_OFF_DATA:                   # no text of a data panel on a curve or a point, guide lines included
+        for ax in axes:
+            pts = _data_points(ax)
+            for t in ax.texts:
+                if t.get_visible() and t.get_text().strip() and t.get_gid() != "panel":
+                    box = t.get_window_extent(renderer)
+                    if any(box.contains(*xy) for xy in pts):
+                        raise FigureError("text %r lies on plotted data" % t.get_text())
     legends = [c for ax in fig.axes for c in ax.get_children() if isinstance(c, Legend)] + list(fig.legends)
     problems = annotation_color_problems(fig) + annotation_problems(fig, renderer, texts, [g.get_window_extent(renderer) for g in legends])
     if problems:
