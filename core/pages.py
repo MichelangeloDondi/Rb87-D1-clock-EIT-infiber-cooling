@@ -1042,6 +1042,25 @@ def optics_content(path):
                   "the pump to %s in the present optics and %s in the split optics. Both lie below the value of %s at the optimum of "
                   "chapter 7." % (factor(min(bare_high)), factor(max(bare_high)), factor(pump_max), 1e3 * C["present"]["frozen"][0][0],
                                   "%.1f" % (100 * recal_low), nval(clock_recal["present_pump"]), nval(clock_recal["split_pump"]), nval(n7)))
+    # beyond the clock field, the tones placed anew (recal_high): the minimum without the pump where the Zeeman energy mu_B B / h of the
+    # excited level matches the detuning Delta, as at the optimum of chapter 7 at high field, and the rise beyond it
+    MU_B_MHZ_PER_G = 1.39962449                                         # Bohr magneton over h
+    if all(C[k].get("recal_high") for k in OPTICS_ORDER):
+        high = {k: [(B, n) for B, n in C[k]["recal_high"] if n is not None] for k in OPTICS_ORDER}
+        lows = {k: min(high[k], key=lambda q: q[1]) for k in op["control_of"].values()}
+        match = {k: C[k]["settings"]["Delta_MHz"] / MU_B_MHZ_PER_G for k in lows}
+        flat = {k: max(n / C[k]["n_10ms"] for B, n in high[k] if B <= 40.0 + 1e-9) for k in op["control_of"]}
+        last = max(B for B, _ in high["present"])
+        if not all(abs(lows[k][0] - match[k]) < 0.25 * match[k] for k in lows):
+            raise ValueError("the page places the minimum at high field where mu_B B / h matches the detuning, and it lies elsewhere")
+        field_text += (" Beyond the clock field the tones placed anew show a second minimum without the pump, at %.0f G in the present "
+                       "optics and %.0f G in the split optics. There μ_B B/h reaches the detuning of %.0f and %.0f MHz, as at the high-field "
+                       "optimum of chapter 7, and ⟨n⟩ is %s and %s times the optimum near zero field. With the pump ⟨n⟩ stays within %s "
+                       "and %s times its optimum up to 40 G. Above 50 G ⟨n⟩ rises steeply."
+                       % (lows["present"][0], lows["split"][0], C["present"]["settings"]["Delta_MHz"], C["split"]["settings"]["Delta_MHz"],
+                          factor(lows["present"][1] / C["present"]["n_10ms"]), factor(lows["split"][1] / C["split"]["n_10ms"]),
+                          factor(flat["present_pump"]), factor(flat["split_pump"])))
+        values.update(op_B_to="%.0f" % last)
     values.update(op_clock="%.2f" % op["clock_field_G"], op_B_from="%.0f" % (1e3 * C["present"]["frozen"][0][0]), op_field_text=field_text)
     # an extinction of 10 dB, as an incoherent estimate
     ext = {k: C[k]["extinction"] for k in OPTICS_ORDER}
