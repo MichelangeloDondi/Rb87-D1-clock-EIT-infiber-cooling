@@ -1819,29 +1819,39 @@ def concept_figure(root):
     ax.set(xlim=(0, 10), ylim=(-3.55, 3.25))
     ax.axis("off")
     ax.set_gid("decoration")                                                 # a drawing, without data axes
-    core_y, wall, ends, period = 1.25, 0.7, (0.4, 9.6), 0.55                 # the hollow core, the wall, the fiber and the sites, not to scale
-    for y0 in (core_y, -core_y - wall):                                      # the fiber wall around the hollow core
-        ax.add_patch(Rectangle((ends[0], y0), ends[1] - ends[0], wall, facecolor="#C9C9C9", edgecolor=style.FRAME, lw=style.FRAME_PT))
-    z, y = np.meshgrid(np.linspace(*ends, 1400), np.linspace(-core_y, core_y, 280))
+    core_y, wall, ends, period = 1.25, 0.7, (0.4, 9.6), 0.44                 # the hollow core, the wall, the fiber and the sites, not to scale
+    glass = matplotlib.colors.LinearSegmentedColormap.from_list("glass", ["#E9EEF3", "#B9C6D3"])
+    for y0, flip in ((core_y, False), (-core_y - wall, True)):               # the fiber wall around the hollow core, shaded toward its outside
+        g = np.linspace(0, 1, 64)[:, None] * np.ones((1, 8))
+        ax.imshow(g[::-1] if flip else g, extent=(ends[0], ends[1], y0, y0 + wall), origin="lower", aspect="auto", cmap=glass,
+                  interpolation="bicubic", zorder=1)
+        ax.add_patch(Rectangle((ends[0], y0), ends[1] - ends[0], wall, facecolor="none", edgecolor=style.FRAME, lw=style.FRAME_PT, zorder=2))
+    z, y = np.meshgrid(np.linspace(*ends, 1600), np.linspace(-core_y, core_y, 280))
     lattice = np.cos(np.pi * (z - ends[0] - period / 2) / period) ** 2 * np.exp(-2 * y ** 2 / 0.97 ** 2)   # the standing wave of the
-    pale = matplotlib.colors.LinearSegmentedColormap.from_list("lattice", ["#FFFFFF", "#F09A9B"])          # LP01 mode, 1/e^2 radius
+    pale = matplotlib.colors.LinearSegmentedColormap.from_list("lattice", ["#FFFFFF", "#F2A3A4"])          # LP01 mode, 1/e^2 radius
     ax.imshow(lattice, extent=(ends[0], ends[1], -core_y, core_y), origin="lower", aspect="auto", cmap=pale, vmin=0, vmax=1,
               interpolation="bilinear", zorder=1)                                                          # 0.78 of the core radius
-    rng = np.random.default_rng(3)                                           # atoms in the sites, one to four per site, held in place
+    ax.plot(ends, [0, 0], color=style.MUTED, lw=style.FRAME_PT, ls=(0, (6, 2, 1, 2)), zorder=2)                 # the fiber axis
     sites = ends[0] + period / 2 + period * np.arange(int((ends[1] - ends[0]) / period))
-    counts = (2, 1, 3, 0, 4, 1, 2, 3, 1, 4, 2, 0, 3, 1, 2, 4)[:len(sites)]
+    rng = np.random.default_rng(11)                                          # atoms in the sites, none to four per site, held in place
+    counts = (2, 3, 1, 0, 4, 2, 1, 3, 2, 4, 0, 2, 3, 1, 4, 2, 1, 3, 2, 3)[:len(sites)]
+    zr, yr = sites[3], 0.74                                                  # an atom at the distance r from the axis, alone in its site
+    atoms = [(zr, yr)]
     for zc, k in zip(sites, counts):
         ys = []
         while len(ys) < k:
-            v = rng.normal(0.0, 0.42)
-            if abs(v) < 0.95 and all(abs(v - u) > 0.21 for u in ys):
+            v = rng.normal(0.0, 0.40)
+            if abs(v) < 0.92 and all(abs(v - u) > 0.2 for u in ys):
                 ys.append(v)
-        ax.plot([zc] * k, ys, ls="none", marker="o", ms=2.3, color=style.INK, mew=0, zorder=5)
-    ax.plot(ends, [0, 0], color=style.MUTED, lw=style.FRAME_PT, ls=(0, (6, 2, 1, 2)), zorder=2)                 # the fiber axis
-    zr, yr = sites[3], 0.78                                                  # an atom at the distance r from the axis
-    ax.plot([zr], [yr], ls="none", marker="o", ms=2.3, color=style.INK, mew=0, zorder=5)
-    ax.add_patch(style.Arrow((zr, 0.0), (zr, yr), head="end", color=style.INK, lw=style.FRAME_PT, shrinkB=2.0, zorder=4))
-    ax.text(zr - 0.12, 0.42 * yr, "r", fontsize=style.TEXT_MIN_PT + 1, style="italic", ha="right", va="center", zorder=6)
+        atoms += [(zc, v) for v in ys]
+    za, ya = np.array(atoms).T
+    shade = [("#1D2B4A", 1.0, 0.0), ("#41598A", 0.72, 0.18), ("#7F95C2", 0.42, 0.34), ("#FFFFFF", 0.16, 0.42)]   # a sphere lit from the
+    size = 2.6                                                                                                       # upper left (points)
+    for color, scale, shift in shade:
+        offset = matplotlib.transforms.offset_copy(ax.transData, fig=fig, x=-shift * size, y=shift * size, units="points")
+        ax.scatter(za, ya, s=(scale * size) ** 2, color=color, edgecolors="none", transform=offset, zorder=5)
+    ax.add_patch(style.Arrow((zr, 0.0), (zr, yr), head="end", color=style.INK, lw=style.FRAME_PT, shrinkB=2.2, zorder=4))
+    ax.text(zr - 0.1, 0.42 * yr, "r", fontsize=style.TEXT_MIN_PT + 1, style="italic", ha="right", va="center", zorder=6)
     ax.text(ends[0] + 0.2, core_y + wall / 2, "hollow-core fiber", fontsize=style.TEXT_MIN_PT, va="center", zorder=6)
     ax.add_patch(style.Arrow((0.6, 2.35), (9.4, 2.35), color=style.COLOR["control"], lw=1.2))
     ax.add_patch(style.Arrow((9.4, -2.35), (0.6, -2.35), color=style.COLOR["probe"], lw=1.2, linestyle=style.DASHED))
@@ -1882,10 +1892,14 @@ def concept_figure(root):
     ax3 = fig.add_axes([0.80, 0.2, 0.17, 0.62])
     t = np.array(o["times_us"]) * 1e-3
     keep = t >= 1e-2
-    ax3.plot(t[keep], np.array(o["n_t"])[keep], color=ME, lw=1.2)
-    ax3.axhline(o["n_ss"], color=PREVIOUS, lw=0.8, ls=style.DASHED)
+    n_t = np.array(o["n_t"])[keep]
+    low = 0.4 * o["n_ss"]
+    ax3.fill_between(t[keep], low, n_t, color="#DCE7F2", lw=0, zorder=1)          # the occupation removed above the axis, as in (b)
+    ax3.plot(t[keep], n_t, color=ME, lw=style.DATA_PT, zorder=3)
+    ax3.axhline(o["n_ss"], color=PREVIOUS, lw=0.8, ls=style.DASHED, zorder=2)
+    ax3.plot([t[keep][-1]], [n_t[-1]], marker="o", ms=3.6, color=style.INK, mec="white", mew=0.6, ls="none", zorder=5, clip_on=False)
     ax3.text(0.012, o["n_ss"] * 1.4, "stationary", fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="bottom")
-    ax3.set(xscale="log", yscale="log", xlabel="time (ms)", ylabel="⟨n⟩", xlim=(1e-2, 10.0), ylim=(0.4 * o["n_ss"], 2.5 * o["n_t"][0]),
+    ax3.set(xscale="log", yscale="log", xlabel="time (ms)", ylabel="⟨n⟩", xlim=(1e-2, 10.0), ylim=(low, 2.5 * o["n_t"][0]),
             xticks=[1e-2, 1e-1, 1.0, 10.0], xticklabels=["10⁻²", "10⁻¹", "10⁰", "10¹"])
     ax3.text(0.96, 0.96, "one atom\non the axis", transform=ax3.transAxes, fontsize=style.TEXT_MIN_PT, ha="right", va="top", linespacing=1.0)
     style.panel(ax3, "c", y=1.1)

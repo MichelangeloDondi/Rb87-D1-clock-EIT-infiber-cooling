@@ -60,6 +60,9 @@ from core import optics as OP, manifold as MF, d1, optimize as O, structure, par
 OUT = os.path.join(ROOT, "tools", "optics_results")
 IMAGES = os.path.join(ROOT, "images")
 SUMMARY = os.path.join(IMAGES, "optics.json")
+HIGH_FIELDS_G = (5.0, 10.0, 20.0, 30.0, 33.0, 36.0, 40.0, 45.0, 50.0, 55.0, 60.0, 80.0)   # recal:B beyond the clock field, through the
+                                                  # fields where the Zeeman energy of the excited level matches the detuning (chapter 7's
+                                                  # optimum at high field, 30 G for its 42.7 MHz). A unit refused there leaves a gap
 FIELDS_G = (0.001, 0.003, 0.01, 0.02, 0.03, 0.04, 0.05, 0.07, 0.1, 0.15, 0.2, 0.3, 0.5, 1.0, 2.0, 3.23)   # 1 mG to 3.23 G, the field
                                          # at which the clock transition of the free atom is stationary in the field
 RF_ERRORS = (-0.1, -0.03, 0.03, 0.1)
@@ -140,6 +143,7 @@ def search(config, restart=False):
 def units(config):
     """the evaluations of a configuration, the longest first"""
     out = ["times", "check", "start", "rates", "frozen:opt"] + ["frozen:%g" % B for B in FIELDS_G] + ["recal:%g" % B for B in FIELDS_G]
+    out += ["recal:%g" % B for B in HIGH_FIELDS_G]
     out += ["rf:%g" % E for E in RF_ERRORS] + ["orders", "extinction"]
     if config in OP.PUMPED_CONFIGS:
         out += ["zero_pump"] + ["pump_power:%g" % E for E in PUMP_POWER_ERRORS] + ["pump_freq:%g" % D for D in PUMP_DETUNINGS_MHZ]
@@ -418,6 +422,8 @@ def collect():
                  restart={k: restart[k] for k in ("x", "n_10ms", "search_n_10ms", "moved_coordinates", "ends_where_it_began")},
                  frozen=[[float(B), _n(config, "frozen:%g" % B)] for B in FIELDS_G],
                  recal=[[float(B), _n(config, "recal:%g" % B)] for B in FIELDS_G],
+                 recal_high=[[float(B), _read(target(config, "recal:%g" % B)).get("n_10ms")] for B in HIGH_FIELDS_G],
+                 refused_high=[float(B) for B in HIGH_FIELDS_G if _read(target(config, "recal:%g" % B)).get("refused")],
                  frozen_opt=_n(config, "frozen:opt"), rf={"%g" % E: _n(config, "rf:%g" % E) for E in RF_ERRORS},
                  orders=_n(config, "orders"), pairs=check["pairs"])
         x = _read(target(config, "extinction"))
@@ -512,28 +518,32 @@ def field_figure(out):
     field are marked"""
     from matplotlib.lines import Line2D
     from core import style, figures
-    ME = style.COLOR["master equation"]
+    colors = {True: style.OKABE_ITO["blue"], False: style.OKABE_ITO["vermilion"]}       # with the pump and without it
     fig, axs = style.figure("two", 7.0, ncols=2)
     fig.subplots_adjust(left=0.08, right=0.98, bottom=0.17, top=0.79, wspace=0.28)
     B_opt = out["configs"]["present"]["settings"]["B_G"]
     if any(abs(out["configs"][c]["settings"]["B_G"] - B_opt) > 1e-9 for c in OP.CONFIGS):
         raise ValueError("Fig. 20 marks one field of the optima, and the optima lie at different fields")
+    high = lambda r: [[B, v] for B, v in r.get("recal_high", []) if v is not None]
     allv = [v for c in OP.CONFIGS for k in ("frozen", "recal") for _, v in out["configs"][c][k]]
+    allv += [v for c in OP.CONFIGS for _, v in high(out["configs"][c])]
     for ax, (bare, pumped, title), letter in zip(axs, PANELS, "ab"):
-        for c, ls in ((pumped, "-"), (bare, style.DASHED)):
+        for c, ls, pump in ((pumped, "-", True), (bare, style.DASHED, False)):
             r = out["configs"][c]
             at_opt = [[B_opt, r["frozen_opt"]]]               # at the optimum's own field both are the optimum
             f, q = (np.array(sorted(r[k] + at_opt)) for k in ("frozen", "recal"))
-            ax.plot(f[:, 0], f[:, 1], color=ME, lw=1.0, ls=ls, marker="o", ms=2.5)
-            ax.plot(q[:, 0], q[:, 1], color=ME, lw=0.8, ls=ls, marker="s", ms=2.5, mfc="white")
+            q = np.array(sorted(q.tolist() + high(r)))
+            ax.plot(f[:, 0], f[:, 1], color=colors[pump], lw=1.0, ls=ls, marker="o", ms=2.6)
+            ax.plot(q[:, 0], q[:, 1], color=colors[pump], lw=0.8, ls=ls, marker="s", ms=2.6, mfc="white")
         ax.axvline(B_opt, color=style.LIGHT, lw=0.8, zorder=0)
         ax.axvline(out["clock_field_G"], color=style.LIGHT, lw=0.8, ls=style.DOTTED, zorder=0)
-        ax.set(xscale="log", yscale="log", xlabel="axial field B (G)", ylabel="⟨n⟩ after 10 ms", xlim=(8e-4, 4.0),
+        ax.set(xscale="log", yscale="log", xlabel="axial field B (G)", ylabel="⟨n⟩ after 10 ms", xlim=(8e-4, 120.0),
                ylim=(0.6 * min(allv), 1.8 * max(allv)))
         ax.text(0.04, 0.95, title, transform=ax.transAxes, ha="left", va="top", fontsize=style.LABEL_PT)
         style.panel(ax, letter)
-    handles = [Line2D([], [], color=ME, lw=1.0), Line2D([], [], color=ME, lw=1.0, ls=style.DASHED),
-               Line2D([], [], color=ME, lw=1.0, marker="o", ms=2.5, ls="none"), Line2D([], [], color=ME, marker="s", ms=2.5, mfc="white", ls="none"),
+    gray = style.MUTED
+    handles = [Line2D([], [], color=colors[True], lw=1.0), Line2D([], [], color=colors[False], lw=1.0, ls=style.DASHED),
+               Line2D([], [], color=gray, lw=1.0, marker="o", ms=2.6, ls="none"), Line2D([], [], color=gray, marker="s", ms=2.6, mfc="white", ls="none"),
                Line2D([], [], color=style.LIGHT, lw=0.8), Line2D([], [], color=style.LIGHT, lw=0.8, ls=style.DOTTED)]
     labels = ["with the dark-state pump", "without it", "tones held at the optimum, the pump on its transition", "tones placed anew at each field",
               "field of the optima, %.4f G" % B_opt, "clock field, %.2f G" % out["clock_field_G"]]
