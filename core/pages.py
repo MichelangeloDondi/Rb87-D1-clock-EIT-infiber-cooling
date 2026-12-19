@@ -927,6 +927,7 @@ def optics_content(path):
     values = dict(op_n7=nval(op["chapter7"]["n_10ms"]), op_pop1m1="%.0f" % (100 * p1), op_hot=prose_ket(hot),
                   op_hot_pop=pc(ss(pr, hot)[0]), op_hot_share=pc(share(pr, hot)),
                   op_n1m1=nval(n1), op_delta="%.1f" % pr["settings"]["Delta_MHz"], op_eit=nval(pr["eit_limit"]),
+                  op_cold=factor(pr["n_ss"] / n1),         # the stationary <n> of all the atoms over that of the atoms in |1,-1>
                   op_above=factor(n1 / pr["eit_limit"]), op_minor_pop=pc(1 - p1), op_minor_share=pc(1 - share(pr, "1,-1")),
                   op_pp_pop1m1="%.1f" % (100 * q1), op_pp_n1m1=nval(m1), op_pp_delta="%.1f" % pp["settings"]["Delta_MHz"],
                   op_pp_eit=nval(pp["eit_limit"]), op_pp_above=factor(m1 / pp["eit_limit"]), op_pp_minor_share=pc(1 - share(pp, "1,-1")))
@@ -1053,13 +1054,12 @@ def optics_content(path):
         last = max(B for B, _ in high["present"])
         if not all(abs(lows[k][0] - match[k]) < 0.25 * match[k] for k in lows):
             raise ValueError("the page places the minimum at high field where mu_B B / h matches the detuning, and it lies elsewhere")
-        field_text += (" Beyond the clock field the tones placed anew show a second minimum without the pump, at %.0f G in the present "
-                       "optics and %.0f G in the split optics. There μ_B B/h reaches the detuning of %.0f and %.0f MHz, as at the high-field "
-                       "optimum of chapter 7, and ⟨n⟩ is %s and %s times the optimum near zero field. With the pump ⟨n⟩ stays within %s "
-                       "and %s times its optimum up to 40 G. Above 50 G ⟨n⟩ rises steeply."
-                       % (lows["present"][0], lows["split"][0], C["present"]["settings"]["Delta_MHz"], C["split"]["settings"]["Delta_MHz"],
-                          factor(lows["present"][1] / C["present"]["n_10ms"]), factor(lows["split"][1] / C["split"]["n_10ms"]),
-                          factor(flat["present_pump"]), factor(flat["split_pump"])))
+        field_text += (" Without the pump the tones placed anew show a second minimum where μ_B B/h reaches the detuning, near %.0f G in "
+                       "the present optics and %.0f G in the split optics. The optimum of chapter 7 at high field arises there too. On the "
+                       "fields of the scan ⟨n⟩ is there %s and %s times the optimum near zero field. With the pump it stays within %s and "
+                       "%s times its optimum up to 40 G. Above 50 G ⟨n⟩ rises steeply."
+                       % (match["present"], match["split"], factor(lows["present"][1] / C["present"]["n_10ms"]),
+                          factor(lows["split"][1] / C["split"]["n_10ms"]), factor(flat["present_pump"]), factor(flat["split_pump"])))
         values.update(op_B_to="%.0f" % last)
     values.update(op_clock="%.2f" % op["clock_field_G"], op_B_from="%.0f" % (1e3 * C["present"]["frozen"][0][0]), op_field_text=field_text)
     # an extinction of 10 dB, as an incoherent estimate
@@ -1073,7 +1073,8 @@ def optics_content(path):
         raise ValueError("the page states that the impurities form pairs of tones above the limit of the Raman coupling")
     values.update(op_ext_db="%.0f" % op["extinction_dB"], op_ext_pump_rate=two_figures(pump_impurity),
                   op_ext_pairs="%d" % max(e["pairs_above"] for e in ext.values()),
-                  **{"op_ext_" + k: factor(ext[k]["n_10ms"] / C[k]["n_10ms"]) for k in ("present", "present_pump")})     # the page quotes the present optics
+                  **{"op_ext_" + k: factor(ext[k]["n_10ms"] / C[k]["n_10ms"]) for k in ("present", "present_pump")},    # the page quotes the present optics
+                  op_ext_n_present=nval(ext["present"]["n_10ms"]), op_ext_n_pp=nval(ext["present_pump"]["n_10ms"]))
     xt = ["| Configuration | ⟨n⟩ after 10 ms | ⟨n⟩ at %.0f dB | Factor | Impurity that excites \\|1,−1⟩ fastest | Its rate (s⁻¹) |"
           % op["extinction_dB"], "|---|---|---|---|---|---|"]
     for k in OPTICS_ORDER:

@@ -1627,7 +1627,7 @@ def setup_figure(root):
     ax3.text(-r + 60, r - 22, "100 µm", color=style.INK, fontsize=style.TEXT_MIN_PT, ha="center", va="top")
     style.panel(ax3, "d", x=0.0, y=1.0)
     fig.text(0.62, 0.09 * k, "the end face of the fiber: cladding %g µm,\nkagome region %.0f to %.0f µm, hollow core %g µm\n"
-             "(inscribed circle), and the mode of the model,\nof 1/e² diameter %g µm"
+             "across its inscribed circle. The mode of the model,\nnot drawn, has a 1/e² diameter of %g µm"
              % (config.FIBER_CLADDING_DIAMETER_UM, *config.FIBER_KAGOME_MEASURED_UM, config.FIBER_CORE_DIAMETER_UM, 2 * config.MODE_RADIUS_UM),
              fontsize=style.TEXT_MIN_PT, va="top", linespacing=1.3)
     save(fig, os.path.join(root, "images"), "setup", [source])
@@ -1809,7 +1809,7 @@ def concept_figure(root):
     """the opening figure of the README of the repository: (a) the geometry, not to scale; (b) the Fano profile of the clock Lambda system
     on a logarithmic scale, with its values at the carrier and the two sidebands and their ratio marked, and (c) <n> against time, at the
     default optimum of the latest chapter (concept_fano)"""
-    from matplotlib.patches import Rectangle, Ellipse
+    from matplotlib.patches import Rectangle
     from . import spectrum as SP
     chapter, o, f = concept_fano(root)
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 6.2 * style.CM))
