@@ -47,7 +47,7 @@ The pump excites |1,0⟩ at <!--v:op_pump_10-->8200<!--/v--> s⁻¹ and |1,+1⟩
 
 ![The level scheme of the present optics with the dark-state pump at its optimum, with the populations after 10 ms](../images/optics_scheme.png)
 
-*__Fig. 18. The D1 manifold with the dark-state pump at the optimum of the present optics.__ (a) The tones of the optimum, with the settings of the EOM and the AOM above the scheme. The pump (sky blue) is the forward +1 sideband of the second drive of the EOM. It drives |1,0⟩ → |1′,−1⟩ and |1,+1⟩ → |1′,0⟩ on resonance, which the stars mark. Its only coupling from |1,−1⟩ leads to |2′,−2⟩. The open circles mark the two-photon resonances of the probe and the control. The gray figures centered above the sublevels are their populations after 10 ms. An excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it. Each tone also drives the other ground hyperfine level, several GHz from resonance. The model includes these couplings, which the legend names and the scheme does not draw. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right. The table under the scheme gives the Rabi frequency and the detuning of every drawn coupling.*
+*__Fig. 18. The D1 manifold with the dark-state pump at the optimum of the present optics.__ (a) The tones of the optimum, with the settings of the EOM and the AOM above the scheme in whole MHz. The table of the four optima gives them to 1 kHz. The pump (sky blue) is the forward +1 sideband of the second drive of the EOM. It drives |1,0⟩ → |1′,−1⟩ and |1,+1⟩ → |1′,0⟩, each within its natural width of resonance, which the stars mark. Its only coupling from |1,−1⟩ leads to |2′,−2⟩. The open circles mark the two-photon resonances of the probe and the control. The gray figures centered above the sublevels are their populations after 10 ms. An excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it. Each tone also drives the other ground hyperfine level, several GHz from resonance. The model includes these couplings, which the legend names and the scheme does not draw. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right. The table under the scheme gives the Rabi frequency and the detuning of every drawn coupling.*
 
 ## Four configurations of the light
 
@@ -60,7 +60,7 @@ The table lists the four configurations and the hardware that each adds to the p
 | Split optics | the laser split in two arms before the fiber. An AOM shifts the control arm by +<!--v:op_shift-->80<!--/v--> MHz. The probe is the order +1 of an EOM in the other arm, which enters the fiber at its far end. A second laser gives the F = 2 repumper | a fiber splitter, an AOM and a second laser. The EOM moves to the probe arm |
 | Split optics with the pump | the split tones and the pump as one further σ⁻ tone in the forward beam | the source of the pump |
 
-The EOM of the split optics is driven at β = <!--v:op_b0-->2.405<!--/v-->, the first zero of J₀. Its carrier then vanishes. The shift of the control keeps it <!--v:op_shift-->80<!--/v--> MHz from any residual carrier. The two then form no Raman pair near resonance. The model keeps the orders |n| ≤ <!--v:op_orders-->3<!--/v--> of this EOM. In the present optics it keeps every line of the EOM above <!--v:op_floor-->1 × 10⁻³<!--/v--> of the amplitude of the laser. The model treats every pair of tones incoherently, apart from the probe and the control in the two Λ systems. Each evaluation therefore lists the pairs of tones within <!--v:op_secular-->5<!--/v--> MHz of a two-photon resonance between two ground sublevels. It refuses a pair whose Raman coupling exceeds <!--v:op_raman_max-->1<!--/v--> percent of that of the probe and the control on the clock pair.
+The EOM of the split optics is driven at β = <!--v:op_b0-->2.405<!--/v-->, the first zero of J₀. Its carrier then vanishes. The shift of the control keeps it <!--v:op_shift-->80<!--/v--> MHz from any residual carrier. The two then form no Raman pair near resonance. The model keeps the orders |n| ≤ <!--v:op_orders-->3<!--/v--> of this EOM. In the present optics it keeps every line of the EOM above <!--v:op_floor-->1 × 10⁻³<!--/v--> of the amplitude of the laser. The model treats every pair of tones incoherently, apart from the probe and the control in the two Λ systems. Each evaluation therefore lists the pairs of tones within <!--v:op_secular-->5<!--/v--> MHz of a two-photon resonance between two ground sublevels. It refuses a pair whose Raman coupling exceeds <!--v:op_raman_max-->1<!--/v--> percent of that of the probe and the control on the clock pair. The test reads each pair alone. At the four optima the couplings of all the pairs near resonance sum to at most <!--v:op_raman_sum-->0.27<!--/v--> percent, so that their coherent sum also stays below the limit.
 
 Each configuration is searched over the seven settings of chapter 7 ([Table 7.3](../07_f1_interference/README.md#optimum-tolerances-and-initial-temperatures)). The two with the pump add its strength as an eighth setting and hold its frequency on |1,0⟩ → |1′,−1⟩. In the present optics this fixes the second drive near
 
@@ -68,7 +68,7 @@ Each configuration is searched over the seven settings of chapter 7 ([Table 7.3]
 f_2 \approx \frac{\omega_\mathrm{hfs} - \omega'_\mathrm{hfs} - \Delta}{2\pi}. \qquad (1)
 ```
 
-Here ω_hfs/2π = <!--v:op_hfs_g-->6834.68<!--/v--> MHz and ω′_hfs/2π = <!--v:op_hfs_e-->816.66<!--/v--> MHz are the hyperfine splittings of 5S₁/₂ and 5P₁/₂ [3]. At the optimum Eq. (1) gives <!--v:op_f2_bare-->5951.19<!--/v--> MHz. The Zeeman shifts move the drive by <!--v:op_f2_zeeman-->+55<!--/v--> kHz and the light shifts of the lattice by <!--v:op_f2_trap-->−0.7<!--/v--> kHz, to f₂ = <!--v:op_f2_fine-->5951.24<!--/v--> MHz. The lattice shifts both ground levels nearly alike and both excited levels nearly alike, so that its light shifts almost cancel in Eq. (1). In the split optics f_A and R set the frequency and the power of the second laser against the control, with R up to <!--v:op_rsplit-->10<!--/v-->. The table gives the settings of the four optima.
+Here ω_hfs/2π = <!--v:op_hfs_g-->6834.68<!--/v--> MHz and ω′_hfs/2π = <!--v:op_hfs_e-->816.66<!--/v--> MHz are the hyperfine splittings of 5S₁/₂ and 5P₁/₂ [3]. At the optimum Eq. (1) gives <!--v:op_f2_bare-->5951.19<!--/v--> MHz. The Zeeman shifts move the drive by <!--v:op_f2_zeeman-->+55<!--/v--> kHz and the light shifts of the lattice by <!--v:op_f2_trap-->−0.7<!--/v--> kHz, to f₂ = <!--v:op_f2_fine-->5951.24<!--/v--> MHz. The lattice shifts both ground levels nearly alike and both excited levels nearly alike, so that its light shifts almost cancel in Eq. (1). In the split optics f_A and R set the frequency and the power of the second laser against the control, with R up to <!--v:op_rsplit-->10<!--/v-->. The table gives the settings of the four optima, the frequencies of the modulators to 1 kHz. Each search could move the axial field, and all four left it at the value of chapter 7.
 
 <!-- begin optics_settings -->
 | Setting | Present optics | Present optics with the pump | Split optics | Split optics with the pump |
@@ -76,12 +76,13 @@ Here ω_hfs/2π = <!--v:op_hfs_g-->6834.68<!--/v--> MHz and ω′_hfs/2π = <!--
 | Detuning Δ/2π of the control (MHz) | 46.0 | 66.8 | 48.4 | 76.7 |
 | Rabi frequency Ω_c/2π of the control (MHz) | 7.61 | 9.57 | 7.78 | 10.13 |
 | Rabi frequency Ω_p/2π of the probe (MHz) | 0.524 | 0.443 | 0.574 | 0.499 |
-| F = 2 repumper: frequency f_A from the control (MHz) | −975 | −995 | −928 | −933 |
+| F = 2 repumper: frequency f_A from the control (MHz) | −974.984 | −995.296 | −928.109 | −932.796 |
 | F = 2 repumper: power R against the control | 0.500 | 0.500 | 0.156 | 0.054 |
 | Axial field B (mG) | 59 | 59 | 59 | 59 |
-| Frequency of the EOM (MHz) | 7810 | 7830 | 6915 | 6915 |
+| Frequency of the EOM (MHz) | 7809.695 | 7830.046 | 6914.712 | 6914.751 |
+| Two-photon detuning δ_eff/2π between the light-shifted clock states (kHz) | +29.8 | +68.8 | +27.8 | +62.8 |
 | Modulation index of the EOM | 0.333 | 0.225 | 2.405 | 2.405 |
-| Second drive of the EOM f₂ (MHz) and its index β₂ | — | 5951 and 0.0313 | — | — |
+| Second drive of the EOM f₂ (MHz) and its index β₂ | — | 5951.242 and 0.0313 | — | — |
 | Rabi frequency of the pump on \|1,0⟩ → \|1′,−1⟩ (MHz) | — | 0.087 | — | 0.090 |
 <!-- end optics_settings -->
 
@@ -136,9 +137,9 @@ Fig. 20 gives ⟨n⟩ after 10 ms against the axial field from <!--v:op_B_from--
 
 ![⟨n⟩ after 10 ms against the axial field at the four optima](../images/optics_field.png)
 
-*__Fig. 20. Cooling against the axial field.__ ⟨n⟩ after 10 ms from 200/30 µK at the optima of (a) the present optics and (b) the split optics, with the pump (solid) and without it (dashed). Filled circles: the frequencies and powers of the tones held at the optimum. Open squares: the tones placed anew at each field. The solid gray line marks the field of the optima and the dotted one the clock field.*
+*__Fig. 20. Cooling against the axial field.__ ⟨n⟩ after 10 ms from 200/30 µK at the optima of (a) the present optics and (b) the split optics, with the pump (solid) and without it (dashed). Filled circles: the frequencies and powers of the tones held at the optimum, with the pump following its transition. Open squares: the tones placed anew at each field. The solid gray line marks the field of the optima and the dotted one the clock field.*
 
-<!--v:op_field_text-->Without the pump and with the tones held, ⟨n⟩ after 10 ms rises above 0.1 G to 24 to 42 times its value at the optimum. Near the field of the optima the second Λ system cools the atoms that decay into |1,0⟩ ([chapter 6](../06_second_dark_state/README.md)). Its two-photon resonance moves with the field, so that this cooling holds only near the field of the optima. The pump returns the atoms of |1,0⟩ and |1,+1⟩ to |1,−1⟩ at every field, since it follows its transition. With the pump and the tones held, ⟨n⟩ stays within 3.2 times its value at the optimum from 1 mG to the clock field. Placing the tones anew changes ⟨n⟩ by at most 3.2 percent up to 0.5 G. At the clock field it lowers ⟨n⟩ with the pump to 3.9 × 10⁻³ in the present optics and 3.4 × 10⁻³ in the split optics. Both lie below the value of 5.2 × 10⁻³ at the optimum of chapter 7.<!--/v-->
+<!--v:op_field_text-->Without the pump and with the tones held, ⟨n⟩ after 10 ms rises above 0.1 G to 24 to 42 times its value at the optimum. Near the field of the optima the second Λ system cools the atoms that decay into |1,0⟩ ([chapter 6](../06_second_dark_state/README.md)). Its two-photon resonance moves with the field, so that this cooling holds only near the field of the optima. The pump returns the atoms of |1,0⟩ and |1,+1⟩ to |1,−1⟩ at every field, since it follows its transition. With the pump following its transition and the other tones held, ⟨n⟩ stays within 3.2 times its value at the optimum from 1 mG to the clock field. Placing the tones anew changes ⟨n⟩ by at most 3.2 percent up to 0.5 G. At the clock field it lowers ⟨n⟩ with the pump to 3.9 × 10⁻³ in the present optics and 3.4 × 10⁻³ in the split optics. Both lie below the value of 5.2 × 10⁻³ at the optimum of chapter 7.<!--/v-->
 
 ## Polarization purity at 10 dB
 
@@ -157,7 +158,7 @@ The impurities raise ⟨n⟩ by a factor of <!--v:op_ext_present-->3.0<!--/v--> 
 
 ## The pump from a second drive of the EOM
 
-The pump of the split optics is one ideal tone. In the present optics the second drive of the EOM gives more lines than the pump. Each forward line lies at ν_L + n f_EOM + m f₂ with the amplitude J_n(β)J_m(β₂). Here ν_L is the frequency of the laser, and f_EOM and β are the frequency and the index of the first drive. At the optimum f_EOM = <!--v:op_feom-->7830<!--/v--> MHz with β = <!--v:op_beta-->0.225<!--/v-->, and f₂ = <!--v:op_f2-->5951<!--/v--> MHz with β₂ = <!--v:op_beta2-->0.0313<!--/v-->. The forward carrier is the control. It keeps the fraction J₀(β₂)² of its power, a loss of <!--v:op_depletion-->0.05<!--/v--> percent. The back-reflection returns every line σ⁺ and shifted by f_A. The returned pump thus lies <!--v:op_pp_fa-->995<!--/v--> MHz below the pump. [The table of the rates](#dark-state-pump-on-f--1--f--1) gives its rate on the sublevels of F = 1. With the pump the model keeps <!--v:op_lines-->22<!--/v--> tones, against <!--v:op_lines_present-->10<!--/v--> without it.
+The pump of the split optics is one ideal tone. In the present optics the second drive of the EOM gives more lines than the pump. Each forward line lies at ν_L + n f_EOM + m f₂ with the amplitude J_n(β)J_m(β₂). Here ν_L is the frequency of the laser, and f_EOM and β are the frequency and the index of the first drive. At the optimum f_EOM = <!--v:op_feom-->7830<!--/v--> MHz with β = <!--v:op_beta-->0.225<!--/v-->, and f₂ = <!--v:op_f2-->5951<!--/v--> MHz with β₂ = <!--v:op_beta2-->0.0313<!--/v-->. The forward carrier is the control. It keeps the fraction J₀(β₂)² of its power, a loss of <!--v:op_depletion-->0.05<!--/v--> percent. The back-reflection returns every line σ⁺ and shifted by f_A. The returned pump thus lies <!--v:op_pp_fa-->995.296<!--/v--> MHz below the pump. [The table of the rates](#dark-state-pump-on-f--1--f--1) gives its rate on the sublevels of F = 1. With the pump the model keeps <!--v:op_lines-->22<!--/v--> tones, against <!--v:op_lines_present-->10<!--/v--> without it.
 
 ## Open questions for the cloud
 
@@ -181,6 +182,8 @@ The configurations are defined in [`core/optics.py`](../core/optics.py) and test
 .venv/bin/python tools/optics.py --evaluate
 .venv/bin/python tools/optics.py --collect
 ```
+
+The restart of the present optics with the pump moves f_A, as the section on cooling at each optimum reports, so that it prints FAIL and exits with status 1.
 
 The last command writes `images/optics.json` and draws Figs. 18 to 20. The tables and numbers of this page come from that file through [`core/pages.py`](../core/pages.py).
 

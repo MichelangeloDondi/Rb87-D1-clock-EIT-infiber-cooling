@@ -856,7 +856,8 @@ def run_fixed_master(problem, directory, start="default", workers=None):
 
 def _summary(cld, res, times, details=False):
     """the cloud of the trajectories res: <n> against time with its standard error and the fraction still trapped; <n> after 10 ms with its
-    standard error, the same for each orbit (with its weight in the starting distribution, before any loss) with the mean populations of
+    standard error, the same for each orbit (with its weight in core.orbits.thermal_orbits, before the axial weight A(r) of its starting
+    radius, which the cloud adds, and before any loss) with the mean populations of
     its axial levels over its atoms still trapped (P_n, whose mean level is its <n>), and the fractions of the
     atoms lost by then on the wall of the core (wall), on entering a site that binds fewer levels (spill) and by a recoil above the bound levels of the site (recoil); the mean number of photons in 10 ms, the
     radial energy gained since the start against time with its standard error, the mean sum of the recoil energies of the photons emitted,

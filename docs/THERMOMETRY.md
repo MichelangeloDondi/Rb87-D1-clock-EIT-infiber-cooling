@@ -43,7 +43,7 @@ For a thermal distribution Eq. (2) is exact at any η_R. Detailed balance gives 
 
 *__Fig. 16. The Raman spectrum of the trapped cloud.__ (a) The transfer per atom of a weak Blackman pulse of <!--v:th_tau-->50<!--/v--> µs against the two-photon detuning δ, in units of (A/2)². The dashed line is the cloud before the cooling and the solid line the cloud after 10 ms. The dotted lines mark ±ω_z on the axis. (b) The ratio of the red to the blue area against the cooling time. The line is Eq. (2) with ⟨n⟩(t) of chapter 10. The circles are the ratios of the areas of the spectra of panel (a). They fall below the line mostly because the areas favor the colder sites near the axis.*
 
-The axial frequency of a site follows the local depth as p(r)^(1/2). It falls from <!--v:th_wz-->301<!--/v--> kHz on the axis to <!--v:th_wz_cut-->93<!--/v--> kHz at the edge of the trapped population. Each sideband therefore spreads over this range, and its outer edge comes from the atoms on the axis. The carrier stays narrow, since the lattice shifts the two ground states nearly alike. Before the cooling the red sideband is nearly as strong as the blue one. After 10 ms its area is <!--v:th_r10-->1.5<!--/v--> percent of the blue area. The table gives the ratio of Eq. (2) for the mean ⟨n⟩ of chapter 10 along the cooling, the line of Fig. 16b. The reading at the sampled points follows.
+The axial frequency of a site follows the local depth as p(r)^(1/2). It falls from <!--v:th_wz-->301<!--/v--> kHz on the axis to <!--v:th_wz_cut-->93<!--/v--> kHz at the edge of the trapped population. Each sideband therefore spreads over this range, and its outer edge comes from the atoms on the axis. The carrier stays narrow, since the lattice shifts the two ground states nearly alike. Before the cooling the red sideband is nearly as strong as the blue one. After 10 ms its area is <!--v:th_r10-->1.6<!--/v--> percent of the blue area. The table gives the ratio of Eq. (2) for the mean ⟨n⟩ of chapter 10 along the cooling, the line of Fig. 16b. The reading at the sampled points follows.
 
 <!-- begin thermometry -->
 | Cooling time | ⟨n⟩ of chapter 10 | R_sb = ⟨n⟩/(⟨n⟩ + 1) |
@@ -56,46 +56,46 @@ The axial frequency of a site follows the local depth as p(r)^(1/2). It falls fr
 | 10 ms | 1.8 × 10⁻² | 1.7 × 10⁻² |
 <!-- end thermometry -->
 
-The areas weight each site by p(r)² M, which is largest near the axis. The sites off the axis are hotter, so that ⟨n⟩_R = R_sb/(1 − R_sb) falls below the mean over the atoms. For a weak pulse it reads <!--v:th_nR0-->2.03<!--/v--> before the cooling against <!--v:th_n0-->2.50<!--/v-->, which is <!--v:th_bias0-->19<!--/v--> percent low. After 10 ms the pulse of the design reads ⟨n⟩_R = <!--v:th_nR10-->1.57 × 10⁻²<!--/v--> from the sums over the sampled points, the quantity that the detector measures. The page rebuilds the cloud from the orbits of chapter 10, each with its weight at the start. At each radius it takes the atoms as thermal at the mean ⟨n⟩ of the orbits that pass there. Chapter 10 records no survival per orbit. The mean of the rebuilt cloud is therefore <!--v:th_n10r3-->1.69 × 10⁻²<!--/v--> against <!--v:th_n10c3-->1.75 × 10⁻²<!--/v--> in chapter 10. The reading lies <!--v:th_bias_areas-->7<!--/v--> percent below the first and <!--v:th_bias10-->10<!--/v--> percent below the second.
+The areas weight each site by p(r)² M, which is largest near the axis. The sites off the axis are hotter, so that ⟨n⟩_R = R_sb/(1 − R_sb) falls below the mean over the atoms. For a weak pulse it reads <!--v:th_nR0-->2.03<!--/v--> before the cooling against <!--v:th_n0-->2.50<!--/v-->, which is <!--v:th_bias0-->19<!--/v--> percent low. After 10 ms the pulse of the design reads ⟨n⟩_R = <!--v:th_nR10-->1.63 × 10⁻²<!--/v--> from the sums over the sampled points, the quantity that the detector measures. The page rebuilds the cloud from the orbits of chapter 10, each with its weight in the cloud that chapter 10 follows, the axial weight of its starting radius included. At each radius it takes the atoms as thermal at the mean ⟨n⟩ of the orbits that pass there. Chapter 10 records no survival per orbit, so the rebuilt cloud keeps the hot atoms that chapter 10 loses. Its mean is therefore <!--v:th_n10r3-->1.77 × 10⁻²<!--/v--> against <!--v:th_n10c3-->1.75 × 10⁻²<!--/v--> in chapter 10. The reading lies <!--v:th_bias_areas-->8<!--/v--> percent below the first and <!--v:th_bias10-->7<!--/v--> percent below the second.
 
 The reading therefore depends on how ⟨n⟩ is distributed over the radii and over the levels. In chapter 10 the population 1 − P₀ outside n = 0 is <!--v:th_tail-->15<!--/v--> percent below ⟨n⟩. For a thermal distribution of the same mean it is <!--v:th_tail_thermal-->2<!--/v--> percent below. The table reads clouds with the radial weights of the rebuilt cloud. Its last row gives each site a hot part that reproduces P₀ of chapter 10.
 
 | Distribution of ⟨n⟩ | ⟨n⟩_R against ⟨n⟩ |
 |---|---|
 | The mean of the rebuilt cloud at every radius, thermal | Exact within <!--v:th_spread_even-->0.1<!--/v--> percent |
-| ⟨n⟩ as 1/p(r), <!--v:th_spread_edge-->10<!--/v--> times larger at the edge than on the axis | <!--v:th_spread_low-->20<!--/v--> percent low |
-| ⟨n⟩ as p(r) | <!--v:th_spread_high-->12<!--/v--> percent high |
-| The radial profile of the rebuilt cloud at ⟨n⟩ of chapter 10, thermal | <!--v:th_tail_0-->7<!--/v--> percent low |
-| The same with a hot part of mean 0.5, 1 or 2 | <!--v:th_tail_lo-->15<!--/v--> to <!--v:th_tail_hi-->18<!--/v--> percent low |
+| ⟨n⟩ as 1/p(r), <!--v:th_spread_edge-->10<!--/v--> times larger at the edge than on the axis | <!--v:th_spread_low-->22<!--/v--> percent low |
+| ⟨n⟩ as p(r) | <!--v:th_spread_high-->14<!--/v--> percent high |
+| The radial profile of the rebuilt cloud at ⟨n⟩ of chapter 10, thermal | <!--v:th_tail_0-->8<!--/v--> percent low |
+| The same with a hot part of mean 0.5, 1 or 2 | <!--v:th_tail_lo-->17<!--/v--> to <!--v:th_tail_hi-->19<!--/v--> percent low |
 
-The reading addresses the atoms in |1,−1⟩, <!--v:th_share1m1-->85<!--/v--> percent of those trapped after 10 ms. It assumes that their axial motion is that of the whole cloud. A test of the model therefore compares the measured areas with the computed ones.
+The reading addresses the atoms in |1,−1⟩, <!--v:th_share1m1-->85<!--/v--> percent of those trapped after 10 ms. It assumes that their axial motion is that of the whole cloud. On the fiber axis it is not. In the stationary state of the present optics these atoms are <!--v:op_pop1m1-->86<!--/v--> percent of the atoms, with ⟨n⟩ = <!--v:op_n1m1-->1.4 × 10⁻³<!--/v-->, while the other sublevels carry <!--v:op_minor_share-->74<!--/v--> percent of the mean ⟨n⟩ ([optics](OPTICS.md#residual-heating-by-ground-sublevel)). Chapter 10 does not record the axial populations of each sublevel, so the size of this bias in the cloud is open. A test of the model therefore compares the measured areas with the computed ones.
 
 ## Raman transition and optical detuning
 
-The pulse that transfers <!--v:th_blue-->0.2<!--/v--> at the highest point of the blue sideband after the cooling has the area A = <!--v:th_area-->9.1<!--/v-->. Its two-photon Rabi frequency peaks at <!--v:th_rabi-->69<!--/v--> kHz on the axis. It transfers <!--v:th_red-->3.0 × 10⁻³<!--/v--> at the highest red point. An atom in n = 0 on the axis goes to n = 1 with the probability <!--v:th_axis01-->0.70<!--/v--> on resonance, so the pulse is far from weak. The transfers therefore come from propagating the pulse at each site, over both internal states and the lowest <!--v:th_levels-->10<!--/v--> axial levels. Eq. (1) is its weak limit, which would give the area <!--v:th_area_weak-->7.2<!--/v-->. Each Raman beam also scatters photons, and an atom scattered into F = 2 adds to the transfer.
+The pulse that transfers <!--v:th_blue-->0.2<!--/v--> at the highest point of the blue sideband after the cooling has the area A = <!--v:th_area-->9.7<!--/v-->. Its two-photon Rabi frequency peaks at <!--v:th_rabi-->73<!--/v--> kHz on the axis. It transfers <!--v:th_red-->2.9 × 10⁻³<!--/v--> at the highest red point. An atom in n = 0 on the axis goes to n = 1 with the probability <!--v:th_axis01-->0.76<!--/v--> on resonance, so the pulse is far from weak. The transfers therefore come from propagating the pulse at each site, over both internal states and the lowest <!--v:th_levels-->10<!--/v--> axial levels. Eq. (1) is its weak limit, which would give the area <!--v:th_area_weak-->7.5<!--/v-->. Each Raman beam also scatters photons, and an atom scattered into F = 2 adds to the transfer.
 
 ![The background of the Raman beams against their detuning, and the atoms per point that read the mean occupation to 20 percent](../images/thermometry_reach.png)
 
 *__Fig. 17. The background of the Raman beams and the reach of the measurement.__ (a) The background per atom against the detuning below the D2 line, for the pulse that transfers <!--v:th_blue-->0.2<!--/v--> at the highest blue point after 10 ms. The circle marks the design at <!--v:th_detuning-->500<!--/v--> GHz. (b) The atoms per point of the spectrum that read ⟨n⟩ to ±<!--v:th_precision-->20<!--/v--> percent, against ⟨n⟩ of the cloud. The circles mark a residual of 10⁻⁴ in F = 2.*
 
-For each final sublevel the background b per atom sums the scattering amplitudes through every hyperfine sublevel of 5P₁/₂ and 5P₃/₂ [4]. Far from resonance the two-photon coupling between ground sublevels of J = 1/2 is a scalar plus a vector in the electron spin. Neither part changes m_F by two. The clock transition |1,−1⟩ → |2,+1⟩ is therefore driven through the hyperfine splitting of the excited states alone. Its Rabi frequency falls as 1/Δ_R², as fast as the scattering. At <!--v:th_detuning-->500<!--/v--> GHz its background is <!--v:th_b_clock-->4.7 × 10⁻¹<!--/v--> per atom, <!--v:th_clock_ratio-->156<!--/v--> times the red peak. At 3 THz it is still <!--v:th_b_clock_far-->6.7 × 10⁻¹<!--/v--> (Fig. 17a). Such backgrounds are first-order estimates, since at these values the scattering depletes the atoms and repeats. At <!--v:th_detuning-->500<!--/v--> GHz its two beams would need <!--v:th_clock_P1-->1210<!--/v--> and <!--v:th_clock_P2-->552<!--/v--> mW. They would shift both ground states by <!--v:th_clock_common-->1191<!--/v--> MHz, against a depth of the lattice of <!--v:th_depth_MHz-->11<!--/v--> MHz. They would shift the transition by <!--v:th_clock_diff-->16.2<!--/v--> MHz, more than the whole range of the sidebands. This shift follows the intensity across the mode and along the pulse. The transition with Δm = 0 avoids these costs.
+For each final sublevel the background b per atom sums the scattering amplitudes through every hyperfine sublevel of 5P₁/₂ and 5P₃/₂ [4]. Far from resonance the two-photon coupling between ground sublevels of J = 1/2 is a scalar plus a vector in the electron spin. Neither part changes m_F by two. The clock transition |1,−1⟩ → |2,+1⟩ is therefore driven through the hyperfine splitting of the excited states alone. Its Rabi frequency falls as 1/Δ_R², as fast as the scattering. At <!--v:th_detuning-->500<!--/v--> GHz its background is <!--v:th_b_clock-->5.1 × 10⁻¹<!--/v--> per atom, <!--v:th_clock_ratio-->174<!--/v--> times the red peak. At 3 THz it is still <!--v:th_b_clock_far-->7.2 × 10⁻¹<!--/v--> (Fig. 17a). Such backgrounds are first-order estimates, since at these values the scattering depletes the atoms and repeats. At <!--v:th_detuning-->500<!--/v--> GHz its two beams would need <!--v:th_clock_P1-->1292<!--/v--> and <!--v:th_clock_P2-->589<!--/v--> mW. They would shift both ground states by <!--v:th_clock_common-->1272<!--/v--> MHz, against a depth of the lattice of <!--v:th_depth_MHz-->11<!--/v--> MHz. They would shift the transition by <!--v:th_clock_diff-->17.3<!--/v--> MHz, more than the whole range of the sidebands. This shift follows the intensity across the mode and along the pulse. The transition with Δm = 0 avoids these costs.
 
-The vector part drives the transition |1,−1⟩ → |2,−1⟩. It arises through the fine-structure splitting, so that its Rabi frequency falls as 1/Δ_R. At a fixed pulse the background then falls as 1/Δ_R as well. Both scalings hold between the excited hyperfine splittings and the fine-structure splitting of 7.12 THz. The table and Fig. 17a sum over both fine-structure lines at every detuning. Beams of σ⁺ polarization and crossed linear beams drive this transition with nearly the same Rabi frequency. The σ⁺ beams shift the transition by <!--v:th_shift_sigma-->77<!--/v--> kHz through the vector light shift. Linear beams carry no vector light shift, and their differential light shift is <!--v:th_shift_diff-->1.9<!--/v--> kHz.
+The vector part drives the transition |1,−1⟩ → |2,−1⟩. It arises through the fine-structure splitting, so that its Rabi frequency falls as 1/Δ_R. At a fixed pulse the background then falls as 1/Δ_R as well. Both scalings hold between the excited hyperfine splittings and the fine-structure splitting of 7.12 THz. The table and Fig. 17a sum over both fine-structure lines at every detuning. Beams of σ⁺ polarization and crossed linear beams drive this transition with nearly the same Rabi frequency. The σ⁺ beams shift the transition by <!--v:th_shift_sigma-->83<!--/v--> kHz through the vector light shift. Linear beams carry no vector light shift, and their differential light shift is <!--v:th_shift_diff-->2.1<!--/v--> kHz.
 
 At a fixed pulse the power of each beam grows as Δ_R. The table lists the background, the powers and the differential light shift of crossed linear beams against the detuning.
 
 <!-- begin thermometry_detuning -->
 | Δ_R/2π below D2 (GHz) | b, crossed linear | b / red peak (%) | Power per beam (µW) | Differential light shift (kHz) | b, clock transition |
 |---|---|---|---|---|---|
-| 30 | 9.4 × 10⁻⁴ | 31 | 6.04 and 9.09 | 35 | 3.3 × 10⁻¹ |
-| 100 | 3.3 × 10⁻⁴ | 11 | 23.0 and 26.2 | 10 | 3.9 × 10⁻¹ |
-| 300 | 1.2 × 10⁻⁴ | 3.8 | 70.0 and 73.1 | 3.3 | 4.4 × 10⁻¹ |
-| 500 | 7.3 × 10⁻⁵ | 2.4 | 114 and 117 | 1.9 | 4.7 × 10⁻¹ |
-| 1000 | 4.0 × 10⁻⁵ | 1.3 | 213 and 215 | 0.91 | 6.3 × 10⁻¹ |
-| 3000 | 1.9 × 10⁻⁵ | 0.64 | 432 and 432 | 0.26 | 6.7 × 10⁻¹ |
+| 30 | 1.0 × 10⁻³ | 34 | 6.45 and 9.71 | 38 | 3.5 × 10⁻¹ |
+| 100 | 3.5 × 10⁻⁴ | 12 | 24.5 and 28.0 | 11 | 4.2 × 10⁻¹ |
+| 300 | 1.3 × 10⁻⁴ | 4.3 | 74.7 and 78.0 | 3.6 | 4.7 × 10⁻¹ |
+| 500 | 7.8 × 10⁻⁵ | 2.7 | 122 and 125 | 2.1 | 5.1 × 10⁻¹ |
+| 1000 | 4.2 × 10⁻⁵ | 1.4 | 227 and 230 | 0.97 | 6.7 × 10⁻¹ |
+| 3000 | 2.1 × 10⁻⁵ | 0.71 | 461 and 462 | 0.28 | 7.2 × 10⁻¹ |
 <!-- end thermometry_detuning -->
 
-At <!--v:th_detuning-->500<!--/v--> GHz the background is <!--v:th_b-->7.3 × 10⁻⁵<!--/v--> per atom, <!--v:th_share-->2.4<!--/v--> percent of the red peak after 10 ms. It is then comparable with a residual of 10⁻⁴ in F = 2 after step 2. A larger detuning therefore lowers the total background little. This background is that of an atom on the axis, where the beams are most intense. Averaged over the atoms of the cloud the intensity is <!--v:th_mean_profile-->70<!--/v--> percent of that on the axis. The page keeps the value on the axis as a conservative estimate. In the model both beams follow the Blackman envelope, and at its peak they carry <!--v:th_P1-->114<!--/v--> and <!--v:th_P2-->117<!--/v--> µW. The beams lower both ground states by <!--v:th_shift_common-->141<!--/v--> kHz, <!--v:th_shift_depth-->1.3<!--/v--> percent of the depth of the lattice.
+At <!--v:th_detuning-->500<!--/v--> GHz the background is <!--v:th_b-->7.8 × 10⁻⁵<!--/v--> per atom, <!--v:th_share-->2.7<!--/v--> percent of the red peak after 10 ms. It is then comparable with a residual of 10⁻⁴ in F = 2 after step 2. A larger detuning therefore lowers the total background little. This background is that of an atom on the axis, where the beams are most intense. Averaged over the atoms of the cloud the intensity is <!--v:th_mean_profile-->67<!--/v--> percent of that on the axis. The page keeps the value on the axis as a conservative estimate. In the model both beams follow the Blackman envelope, and at its peak they carry <!--v:th_P1-->122<!--/v--> and <!--v:th_P2-->125<!--/v--> µW. The beams lower both ground states by <!--v:th_shift_common-->151<!--/v--> kHz, <!--v:th_shift_depth-->1.3<!--/v--> percent of the depth of the lattice.
 
 The table lists the light of the design and the reason for each choice.
 
@@ -107,7 +107,7 @@ The table lists the light of the design and the reason for each choice.
 
 Beams 300 GHz below the D1 line and beams from the 1064 nm lattice laser are the alternatives.
 
-The transition moves with the axial field by <!--v:th_field-->1.40<!--/v--> kHz/mG. A static shift of every line toward lower δ changes the reading of ⟨n⟩ by <!--v:th_bias_limit-->5<!--/v--> percent at <!--v:th_tol_three-->19, 22 and 25<!--/v--> kHz for the three clouds of the table below. It brings the inner red points toward the carrier, which the strong pulse broadens. A shift of the same size toward higher δ changes the reading by less than <!--v:th_tol_other-->0.2<!--/v--> percent. The field must therefore stay within about <!--v:th_tol_mG-->14<!--/v--> mG of its calibrated value. The carrier measured between the scans tracks a slow drift of the field.
+The transition moves with the axial field by <!--v:th_field-->1.40<!--/v--> kHz/mG. A static shift of every line toward lower δ changes the reading of ⟨n⟩ by <!--v:th_bias_limit-->5<!--/v--> percent at <!--v:th_tol_three-->19, 23 and 25<!--/v--> kHz for the three clouds of the table below. It brings the inner red points toward the carrier, which the strong pulse broadens. A shift of the same size toward higher δ changes the reading by less than <!--v:th_tol_other-->0.2<!--/v--> percent. The field must therefore stay within about <!--v:th_tol_mG-->14<!--/v--> mG of its calibrated value. The carrier measured between the scans tracks a slow drift of the field.
 
 ## Counting statistics and occupation sensitivity
 
@@ -116,38 +116,38 @@ Each sideband is sampled at <!--v:th_n_side-->9<!--/v--> points from <!--v:th_fr
 <!-- begin thermometry_reach -->
 | Cloud | ⟨n⟩ | ⟨n⟩_R read | No atoms left in F = 2 | Residual 10⁻⁴ | Residual 10⁻³ |
 |---|---|---|---|---|---|
-| prediction after 10 ms | 0.017 | 0.016 | 4.4 × 10³ | 6.2 × 10³ | 2.2 × 10⁴ |
-| a cloud at ⟨n⟩ = 0.05 | 0.050 | 0.046 | 1.3 × 10³ | 1.5 × 10³ | 3.4 × 10³ |
-| a cloud at ⟨n⟩ = 0.1 | 0.100 | 0.093 | 7.0 × 10² | 7.6 × 10² | 1.3 × 10³ |
+| prediction after 10 ms | 0.018 | 0.016 | 4.0 × 10³ | 5.5 × 10³ | 1.9 × 10⁴ |
+| a cloud at ⟨n⟩ = 0.05 | 0.050 | 0.046 | 1.3 × 10³ | 1.5 × 10³ | 3.2 × 10³ |
+| a cloud at ⟨n⟩ = 0.1 | 0.100 | 0.092 | 6.8 × 10² | 7.3 × 10² | 1.2 × 10³ |
 <!-- end thermometry_reach -->
 
-A cloud at ⟨n⟩ = 0.05 is read as 0.05 ± 0.01 with <!--v:th_atoms_mid-->1.5 × 10³<!--/v--> atoms per point at a residual of 10⁻⁴. The <!--v:th_points-->20<!--/v--> points of one spectrum then hold <!--v:th_total_mid-->3.0 × 10⁴<!--/v--> atoms. The prediction after 10 ms needs <!--v:th_atoms_pred-->6.2 × 10³<!--/v--> atoms per point. A residual of 10⁻³ multiplies these numbers by <!--v:th_res_mid-->2.2<!--/v--> and <!--v:th_res_pred-->3.6<!--/v-->. Fig. 17b gives the atoms per point against ⟨n⟩. The ±<!--v:th_precision-->20<!--/v--> percent is one standard deviation of ⟨n⟩_R under ideal binomial counting, propagated to first order. The numbers hold for atoms spread equally over the points and for a known number of atoms in |1,−1⟩ at every shot. For the cloud at ⟨n⟩ = 0.05 the two background points count <!--v:th_bg_counts_mid-->0.53<!--/v--> atoms on average. They count none in <!--v:th_bg_zero_mid-->59<!--/v--> percent of the spectra. A joint binomial likelihood of all the points then gives the interval of ⟨n⟩. Interleaved shots without the Raman pulse measure the count in F = 2 that the removal leaves. Shots that count all the atoms calibrate their number.
+A cloud at ⟨n⟩ = 0.05 is read as 0.05 ± 0.01 with <!--v:th_atoms_mid-->1.5 × 10³<!--/v--> atoms per point at a residual of 10⁻⁴. The <!--v:th_points-->20<!--/v--> points of one spectrum then hold <!--v:th_total_mid-->2.9 × 10⁴<!--/v--> atoms. The prediction after 10 ms needs <!--v:th_atoms_pred-->5.5 × 10³<!--/v--> atoms per point. A residual of 10⁻³ multiplies these numbers by <!--v:th_res_mid-->2.2<!--/v--> and <!--v:th_res_pred-->3.4<!--/v-->. Fig. 17b gives the atoms per point against ⟨n⟩. The ±<!--v:th_precision-->20<!--/v--> percent is one standard deviation of ⟨n⟩_R under ideal binomial counting, propagated to first order. The numbers hold for atoms spread equally over the points and for a known number of atoms in |1,−1⟩ at every shot. For the cloud at ⟨n⟩ = 0.05 the two background points count <!--v:th_bg_counts_mid-->0.52<!--/v--> atoms on average. They count none in <!--v:th_bg_zero_mid-->59<!--/v--> percent of the spectra. A joint binomial likelihood of all the points then gives the interval of ⟨n⟩. Interleaved shots without the Raman pulse measure the count in F = 2 that the removal leaves. Shots that count all the atoms calibrate their number.
 
-The count of the atoms in F = 2 adds its own noise. With 10³ atoms per shot the red points of a cloud at ⟨n⟩ = 0.05 transfer <!--v:th_red_atoms_mid-->2.9<!--/v--> atoms on average, background included. A count noise of about <!--v:th_detect_mid-->1.7<!--/v--> atoms per shot equals their binomial noise. The table gives the atoms per point with a noisy count, at 10³ atoms per shot.
+The count of the atoms in F = 2 adds its own noise. With 10³ atoms per shot the red points of a cloud at ⟨n⟩ = 0.05 transfer <!--v:th_red_atoms_mid-->3.0<!--/v--> atoms on average, background included. A count noise of about <!--v:th_detect_mid-->1.7<!--/v--> atoms per shot equals their binomial noise. The table gives the atoms per point with a noisy count, at 10³ atoms per shot.
 
 <!-- begin thermometry_detection -->
 | Noise of the count per shot | prediction after 10 ms | a cloud at ⟨n⟩ = 0.05 | a cloud at ⟨n⟩ = 0.1 |
 |---|---|---|---|
-| none | 6.2 × 10³ | 1.5 × 10³ | 7.6 × 10² |
-| 1 atom | 2.4 × 10⁴ | 3.6 × 10³ | 1.3 × 10³ |
-| 2 atoms | 7.7 × 10⁴ | 1.0 × 10⁴ | 3.0 × 10³ |
+| none | 5.5 × 10³ | 1.5 × 10³ | 7.3 × 10² |
+| 1 atom | 2.0 × 10⁴ | 3.4 × 10³ | 1.3 × 10³ |
+| 2 atoms | 6.5 × 10⁴ | 9.3 × 10³ | 2.8 × 10³ |
 <!-- end thermometry_detection -->
 
-A noise of 1 atom per shot already multiplies the atoms per point after 10 ms by <!--v:th_count1_factor-->3.9<!--/v-->. The detector is therefore part of the design. Its additive noise is measured on shots without atoms.
+A noise of 1 atom per shot already multiplies the atoms per point after 10 ms by <!--v:th_count1_factor-->3.7<!--/v-->. The detector is therefore part of the design. Its additive noise is measured on shots without atoms.
 
 ## Systematic uncertainties in sideband thermometry
 
 | Effect | Size in this design | Mitigation |
 |---|---|---|
 | The spread of ω_z across the core | Sidebands from <!--v:th_wz_cut-->93<!--/v--> to <!--v:th_wz-->301<!--/v--> kHz | The sum over the points approximates the area. The computed reading uses the same points, so that a line shape near the computed one enters both alike |
-| The radial motion during the pulse | Radial periods of <!--v:th_period-->0.16 to 0.23<!--/v--> ms for the central 80 percent of the atoms, against a pulse of <!--v:th_tau-->50<!--/v--> µs | For these atoms the pulse lasts less than a third of a radial period. The propagation holds each atom at one radius, so it omits how its line and its Rabi frequency change during the pulse |
+| The radial motion during the pulse | Radial periods of <!--v:th_period-->0.16 to 0.25<!--/v--> ms for the central 80 percent of the atoms, against a pulse of <!--v:th_tau-->50<!--/v--> µs | For these atoms the pulse lasts less than a third of a radial period. The propagation holds each atom at one radius, so it omits how its line and its Rabi frequency change during the pulse |
 | The wings of the carrier | \|F\|² = <!--v:th_leak-->7.5 × 10⁻⁷<!--/v--> at the inner edge of the sidebands, for a weak pulse | The Blackman envelope, whose side lobes fall below 10⁻⁵. The propagated pulse includes the carrier at the full area |
-| Scattering of the Raman beams | A background of <!--v:th_b-->7.3 × 10⁻⁵<!--/v--> per atom, <!--v:th_share-->2.4<!--/v--> percent of the red peak | The detuning of <!--v:th_detuning-->500<!--/v--> GHz, and the background measured far from every line |
-| Atoms left in F = 2 after step 2 | A residual of 10⁻⁴ adds <!--v:th_res4_pred-->40<!--/v--> percent to the atoms per point after 10 ms | The removal pulse, checked with the Raman beams off |
+| Scattering of the Raman beams | A background of <!--v:th_b-->7.8 × 10⁻⁵<!--/v--> per atom, <!--v:th_share-->2.7<!--/v--> percent of the red peak | The detuning of <!--v:th_detuning-->500<!--/v--> GHz, and the background measured far from every line |
+| Atoms left in F = 2 after step 2 | A residual of 10⁻⁴ adds <!--v:th_res4_pred-->37<!--/v--> percent to the atoms per point after 10 ms | The removal pulse, checked with the Raman beams off |
 | The axial field | The lines move by <!--v:th_field-->1.40<!--/v--> kHz/mG | A field within about <!--v:th_tol_mG-->14<!--/v--> mG of its calibrated value, and the carrier measured between the scans |
-| The light shifts of the Raman beams | <!--v:th_shift_diff-->1.9<!--/v--> kHz on the transition and <!--v:th_shift_common-->141<!--/v--> kHz on both ground states | The shift of the transition lies far below the <!--v:th_tol_min-->19<!--/v--> kHz that biases the reading by 5 percent |
-| Saturation | The pulse transfers <!--v:th_axis01-->0.70<!--/v--> on the axis from n = 0 | The transfers come from the propagated pulse. Near the ground state M₁₀ = M₀₁, so that both sidebands saturate alike. ⟨n⟩_R changes by <!--v:th_sat-->1.6<!--/v--> percent between A = <!--v:th_scan_lo-->4<!--/v--> and <!--v:th_scan_hi-->12<!--/v--> |
-| Shot noise | <!--v:th_atoms_pred-->6.2 × 10³<!--/v--> atoms per point after 10 ms under ideal counting | Repeated shots at each point |
+| The light shifts of the Raman beams | <!--v:th_shift_diff-->2.1<!--/v--> kHz on the transition and <!--v:th_shift_common-->151<!--/v--> kHz on both ground states | The shift of the transition lies far below the <!--v:th_tol_min-->19<!--/v--> kHz that biases the reading by 5 percent |
+| Saturation | The pulse transfers <!--v:th_axis01-->0.76<!--/v--> on the axis from n = 0 | The transfers come from the propagated pulse. Near the ground state M₁₀ = M₀₁, so that both sidebands saturate alike. ⟨n⟩_R changes by <!--v:th_sat-->2.0<!--/v--> percent between A = <!--v:th_scan_lo-->4<!--/v--> and <!--v:th_scan_hi-->12<!--/v--> |
+| Shot noise | <!--v:th_atoms_pred-->5.5 × 10³<!--/v--> atoms per point after 10 ms under ideal counting | Repeated shots at each point |
 
 ## Spectral observables and model predictions
 

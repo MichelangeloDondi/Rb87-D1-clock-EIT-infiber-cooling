@@ -382,8 +382,9 @@ def _n(config, unit):
 
 def collect():
     """images/optics.json from the searches, the restarts and the evaluations of the four configurations: every number of docs/OPTICS.md
-    and of its figures. It refuses an evaluation missing or refused, a check or a start that does not give the search's <n> to AGREE, and a
-    pump that is not the tone that empties |1,0>"""
+    and of its figures. It refuses an evaluation missing or refused, an evaluation made at other coordinates than the optimum (the start
+    of the search for the unit start) or for another search (its x and search_n_10ms), a check or a start that does not give the search's <n> to AGREE, and a pump that is not the
+    tone that empties |1,0>"""
     G = d1.GAMMA / d1.TWO_PI
     out = dict(gamma_MHz=G, configs={}, names=NAMES, control_of=OP.CONTROL_OF, agree=AGREE, extinction_dB=EXTINCTION_DB,
                chapter7=dict(n_10ms=OP.chapter7_optimum()[1], x=OP.chapter7_optimum()[0]), floor=OP.FLOOR, floor_more=FLOOR_MORE,
@@ -397,6 +398,11 @@ def collect():
         if missing:
             raise FileNotFoundError("%s: evaluations missing: %s" % (config, ", ".join(missing)))
         opt, restart = optimum(config), _read(os.path.join(OUT, config, "restart.json"))
+        at = lambda u: opt["start"] if u == "start" else opt["x"]          # the unit start evaluates the start of the search
+        stale = [u for u in units(config) if not np.allclose(_read(target(config, u))["x"], at(u), rtol=1e-12, atol=1e-12)
+                 or abs(_read(target(config, u))["search_n_10ms"] / opt["search"]["n_10ms"] - 1) > 1e-12]
+        if stale:
+            raise ValueError("%s: evaluations of another optimum, to be computed again: %s" % (config, ", ".join(stale)))
         check, start, t = _read(target(config, "check")), _read(target(config, "start")), _read(target(config, "times"))
         if (abs(check["n_10ms"] / opt["search"]["n_10ms"] - 1) > AGREE or abs(start["n_10ms"] / start["path_n_10ms"] - 1) > AGREE
                 or abs(_n(config, "frozen:opt") / check["n_10ms"] - 1) > AGREE):
@@ -529,7 +535,7 @@ def field_figure(out):
     handles = [Line2D([], [], color=ME, lw=1.0), Line2D([], [], color=ME, lw=1.0, ls=style.DASHED),
                Line2D([], [], color=ME, lw=1.0, marker="o", ms=2.5, ls="none"), Line2D([], [], color=ME, marker="s", ms=2.5, mfc="white", ls="none"),
                Line2D([], [], color=style.LIGHT, lw=0.8), Line2D([], [], color=style.LIGHT, lw=0.8, ls=style.DOTTED)]
-    labels = ["with the dark-state pump", "without it", "tones held at the optimum", "tones placed anew at each field",
+    labels = ["with the dark-state pump", "without it", "tones held at the optimum, the pump on its transition", "tones placed anew at each field",
               "field of the optima, %.4f G" % B_opt, "clock field, %.2f G" % out["clock_field_G"]]
     fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), handlelength=2.0, columnspacing=1.0)
     figures.save(fig, IMAGES, "optics_field", _sources())

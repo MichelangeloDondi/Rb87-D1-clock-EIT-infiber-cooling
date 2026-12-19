@@ -70,7 +70,9 @@ def sci_signed(x, digits=1):
 # The digits a page gives a searched result: no more than the search and the model resolve. The searches stop when a step changes log<n>
 # by less than 1e-4, but their tolerances place an optimum to a few tenths of a percent in <n> (the field to 10 mG, f_A to 1 MHz), and the
 # approximations of each model are larger, so that <n> at an optimum is given to two significant figures, a field below 1 G in whole mG,
-# a field above it to 0.1 G, and the frequencies of the modulators in whole MHz.
+# a field above it to 0.1 G, and the frequencies of the modulators in whole MHz beside the two-photon detuning in kHz, which fixes their
+# difference. A table that gives no two-photon detuning (the optics page) gives the frequencies of the modulators to 1 kHz, since a
+# rounding to whole MHz moves the two-photon resonance by hundreds of kHz, as far as the axial frequency.
 def nval(x):
     """<n> at an optimum, or another result of a search, to two significant figures"""
     return sci(x, 1)
@@ -552,11 +554,11 @@ def design_content(root):
             values.update({"sb_beta" + key: "%.2f" % beta, "sb_share" + key: "%.0f" % (100 * (1 - jv(0, beta) ** 2 - jv(1, beta) ** 2))})
     import config
     Tr, Tz = config.STARTS["default"]               # two atoms in one site, at the default initial temperature and in the axial ground state,
-    pair = {"thermal": trap.pair_collision_time_s(Tr, Tz), "ground": trap.pair_collision_time_s(Tr, 0.0)}    # and one atom of four
-    values.update(pair_thermal="%.2f" % pair["thermal"], pair_ground="%.2f" % pair["ground"],
-                  pair_factor="%.0f" % (pair["ground"] / (1e-3 * config.COOLING_TIME_MS)),
-                  pair4_thermal="%.2f" % (pair["thermal"] / 3), pair4_ground="%.2f" % (pair["ground"] / 3),
-                  pair4_factor="%.0f" % (pair["ground"] / 3 / (1e-3 * config.COOLING_TIME_MS)),
+    collide = {"thermal": trap.pair_collision_time_s(Tr, Tz), "ground": trap.pair_collision_time_s(Tr, 0.0)}    # and one atom of four
+    values.update(pair_thermal="%.2f" % collide["thermal"], pair_ground="%.2f" % collide["ground"],
+                  pair_factor="%.0f" % (collide["ground"] / (1e-3 * config.COOLING_TIME_MS)),
+                  pair4_thermal="%.2f" % (collide["thermal"] / 3), pair4_ground="%.2f" % (collide["ground"] / 3),
+                  pair4_factor="%.0f" % (collide["ground"] / 3 / (1e-3 * config.COOLING_TIME_MS)),
                   radial_kHz="%.1f" % trap.radial_frequency_kHz())
     tr = O.load(results, "transfer.json")           # the settings found at 200/30 uK, from the colder and the hotter start
     values.update(transfer_nc="%.2f" % O.load(results, "optimum_colder.json")["nbar_start"], transfer_c=nval(tr["colder"]),
@@ -977,7 +979,8 @@ def optics_content(path):
                   op_f2_bare="%.2f" % f2_bare, op_f2_fine="%.2f" % o["second_tone_MHz"],
                   op_f2_zeeman=signed(pp["f2_field_kHz"], 0), op_f2_trap=signed(pp["f2_trap_kHz"], 1),
                   op_b0="%.3f" % op["b0"], op_shift="%.0f" % op["shift_MHz"],
-                  op_pp_fa="%.0f" % -pp["settings"]["aom_MHz"],
+                  op_pp_fa="%.3f" % -pp["settings"]["aom_MHz"],
+                  op_raman_sum="%.2f" % (100 * max(sum(p["raman_ratio"] for p in C[k]["pairs"]["near"]) for k in OPTICS_ORDER)),
                   op_hfs_g="%.2f" % op["ground_hfs_MHz"], op_search_workers="%d" % op["search_workers"],
                   op_search_lo="%.0f" % (min(C[k]["search"]["seconds"] for k in OPTICS_ORDER) / 3600),
                   op_search_hi="%.0f" % (max(C[k]["search"]["seconds"] for k in OPTICS_ORDER) / 3600),
@@ -986,12 +989,14 @@ def optics_content(path):
     rows = [("Detuning Δ/2π of the control (MHz)", lambda r: "%.1f" % r["settings"]["Delta_MHz"]),
             ("Rabi frequency Ω_c/2π of the control (MHz)", lambda r: "%.2f" % r["settings"]["Omega_c_MHz"]),
             ("Rabi frequency Ω_p/2π of the probe (MHz)", lambda r: "%.3f" % r["settings"]["Omega_p_MHz"]),
-            ("F = 2 repumper: frequency f_A from the control (MHz)", lambda r: ("%.0f" % r["settings"]["aom_MHz"]).replace("-", "−")),
+            ("F = 2 repumper: frequency f_A from the control (MHz)", lambda r: ("%.3f" % r["settings"]["aom_MHz"]).replace("-", "−")),
             ("F = 2 repumper: power R against the control", lambda r: "%.3f" % r["settings"]["R"]),
             ("Axial field B (mG)", lambda r: "%.0f" % (1e3 * r["settings"]["B_G"])),
-            ("Frequency of the EOM (MHz)", lambda r: "%.0f" % r["optics"].get("eom_MHz", r["optics"].get("backward_eom_MHz", 0.0))),
+            ("Frequency of the EOM (MHz)", lambda r: "%.3f" % r["optics"].get("eom_MHz", r["optics"].get("backward_eom_MHz", 0.0))),
+            ("Two-photon detuning δ_eff/2π between the light-shifted clock states (kHz)",
+             lambda r: ("%+.1f" % r["settings"]["delta_eff_kHz"]).replace("-", "−")),
             ("Modulation index of the EOM", lambda r: "%.3f" % r["optics"].get("beta", r["optics"].get("backward_beta", 0.0))),
-            ("Second drive of the EOM f₂ (MHz) and its index β₂", lambda r: "%.0f and %.4f" % (r["optics"]["second_tone_MHz"],
+            ("Second drive of the EOM f₂ (MHz) and its index β₂", lambda r: "%.3f and %.4f" % (r["optics"]["second_tone_MHz"],
                                                                                                r["optics"]["second_beta"])
              if r["optics"].get("second_beta") else "—"),
             ("Rabi frequency of the pump on \\|1,0⟩ → \\|1′,−1⟩ (MHz)", lambda r: "%.3f" % r["pump_rabi_MHz"] if "pump_rabi_MHz" in r
@@ -1032,7 +1037,7 @@ def optics_content(path):
                   "Near the field of the optima the second Λ system cools the atoms that decay into |1,0⟩ "
                   "([chapter 6](../06_second_dark_state/README.md)). Its two-photon resonance moves with the field, so that this cooling holds "
                   "only near the field of the optima. The pump returns the atoms of |1,0⟩ and |1,+1⟩ to |1,−1⟩ at every field, since it follows "
-                  "its transition. With the pump and the tones held, ⟨n⟩ stays within %s times its value at the optimum from %.0f mG to the "
+                  "its transition. With the pump following its transition and the other tones held, ⟨n⟩ stays within %s times its value at the optimum from %.0f mG to the "
                   "clock field. Placing the tones anew changes ⟨n⟩ by at most %s percent up to 0.5 G. At the clock field it lowers ⟨n⟩ with "
                   "the pump to %s in the present optics and %s in the split optics. Both lie below the value of %s at the optimum of "
                   "chapter 7." % (factor(min(bare_high)), factor(max(bare_high)), factor(pump_max), 1e3 * C["present"]["frozen"][0][0],

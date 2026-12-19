@@ -560,24 +560,38 @@ def before(start="default"):
     return W / W.sum(), pops
 
 
+def start_weights(start):
+    """the weight of each orbit in the cloud that chapter 10 follows (core.trajectories.atoms): the weight of the orbit in
+    core.orbits.thermal_orbits times the axial weight A(r) of core.cloud at the starting radius of each of its phases, summed over the
+    phases, so that the weights sum to one. The orbits that chapter 10 records carry the first factor alone"""
+    from core import trajectories as TR
+    paths, rows = TR.atoms(start)
+    w = np.zeros(len(paths))
+    for i, wi, _, _ in rows:
+        w[i] += wi
+    return paths, w
+
+
 def after(target=None):
-    """the weights of the radii and the populations of the bound levels at each, after 10 ms: each orbit of chapter 10 spread over its
-    radii in proportion to the time it spends there, and at each radius the thermal distribution of the mean occupation of the orbits
-    there, weighted alike. With target, every mean occupation is scaled so that the mean over the atoms is target"""
-    from core import orbits, parameters as par
+    """the weights of the radii and the populations of the bound levels at each, after 10 ms: each orbit of chapter 10, with its weight in
+    the cloud that chapter 10 follows (start_weights), spread over its radii in proportion to the time it spends there, and at each radius
+    the thermal distribution of the mean occupation of the orbits there, weighted alike. With target, every mean occupation is scaled so
+    that the mean over the atoms is target"""
     radii, levels, _, _ = sites()
     with open(TRAJECTORIES, encoding="utf-8") as f:
         done = json.load(f)
-    paths, _ = orbits.thermal_orbits(par.STARTS[done["start"]][0])
+    paths, weights = start_weights(done["start"])
     W = np.zeros(len(radii))
     mean = np.zeros(len(radii))                      # the weighted <n> at each radius
     for o in done["orbits"]:
-        path = min(paths, key=lambda q: abs(q["E_uK"] - o["E_uK"]) + abs(q["L"] - o["L"]))
+        j = min(range(len(paths)), key=lambda q: abs(paths[q]["E_uK"] - o["E_uK"]) + abs(paths[q]["L"] - o["L"]))
+        path = paths[j]
         assert abs(path["E_uK"] - o["E_uK"]) < 1e-6 * max(1.0, o["E_uK"]) and abs(path["L"] - o["L"]) < 1e-9 + 1e-6 * o["L"]
+        assert abs(path["weight"] - o["weight"]) < 1e-12 + 1e-9 * o["weight"]      # the orbit that chapter 10 records
         idx = np.abs(np.asarray(path["r_um"])[:, None] - radii[None, :]).argmin(axis=1)
         share = np.bincount(idx, minlength=len(radii)) / len(idx)
-        W += o["weight"] * share
-        mean += o["weight"] * share * o["n_10ms"]
+        W += weights[j] * share
+        mean += weights[j] * share * o["n_10ms"]
     keep = W > 0
     mean[keep] /= W[keep]
     if target is not None:
@@ -738,7 +752,7 @@ def tail_readings(A, nbar, P0):
 
 def run():
     """compute the two spectra, the readings and the budget, write images/thermometry.json and draw the figure"""
-    from core import orbits, parameters as par, trap, cloud
+    from core import trap, cloud
     with open(OPTIMUM, encoding="utf-8") as f:
         opt = json.load(f)
     radii, levels, p, eta = sites()
@@ -749,8 +763,7 @@ def run():
            "omega_z_cut_kHz": float(np.interp(cloud.cut_radius_um(), radii, first)), "nu02_kHz": float(second[0]),
            "nu02_cut_kHz": float(np.interp(cloud.cut_radius_um(), radii[ok], second[ok])),
            "carrier_leak": float(blackman(TAU_US, [np.interp(cloud.cut_radius_um(), radii, first)])[0])}
-    paths, _ = orbits.thermal_orbits(par.STARTS["default"][0])
-    w = np.array([q["weight"] for q in paths])
+    paths, w = start_weights("default")                            # the radial periods over the atoms of the cloud
     T = np.array([q["period_us"] for q in paths])
     order = np.argsort(T)
     cum = np.cumsum(w[order]) / w.sum()
