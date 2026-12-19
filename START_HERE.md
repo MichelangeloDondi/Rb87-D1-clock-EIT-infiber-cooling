@@ -29,7 +29,7 @@ This guide covers the cooling model, the numerical workflow and the checks requi
 | 7 | [the next chapter](planned/11_two_aom_tones.md) and [`planned/`](planned/README.md) | two tones on the AOM, and the other planned chapters, each with a page that states its question and its plan |
 | 8 | the pages of [`docs/`](docs) | the optima of the chapters, the apparatus and the guided mode, the approximations, the limitations, the measurements that test the model, the applications and the reproduction |
 
-Each chapter is one page, its `README.md`. It opens with the result and the table of its optimal settings. One section per topic follows, each with its figures and text. The next section lists the topics. Beside the page stand two others. `APPENDIX.md` holds the derivations and the model details, and `VALIDATION.md` shows how each number was checked. Chapter 0 is the theory and has no optimum. Its sections build the subject one step at a time, from the two-level atom to the D1 line of ⁸⁷Rb. Its appendix holds the longer derivations.
+Each chapter is one page, its `README.md`. It opens with the result and the table of its optimal settings. One section per topic follows, each with its figures and text. The next section lists the topics. Beside the page stand two others. `APPENDIX.md` holds the derivations and the model details, and `VALIDATION.md` shows how each number was checked. Chapter 0 is the theory and has no optimum. Its `README.md` gives an overview, and each of its seven parts has a page of its own. They build the subject one step at a time, from the two-level atom to the D1 line of ⁸⁷Rb. Its appendix holds the longer derivations.
 
 ## Chapter structure
 
@@ -157,7 +157,7 @@ git checkout -- config.py
 | **Frame and signs** | Hamiltonians are written in the frame rotating with the control and the probe. Detunings are positive above resonance (blue), and the two-photon detuning δ is the probe detuning minus the control detuning |
 | **Atomic structure** | all sublevel energies and dipole matrix elements come from the full diagonalization of the hyperfine, Zeeman and Stark terms ([`core/structure.py`](core/structure.py)). A chapter that omits a term sets its field to zero instead of approximating it |
 
-**Direction and polarization.** The magnetic field is the signed component B_z along the fiber axis z, and sublevels and polarizations are labeled about +z ([DESIGN.md](DESIGN.md#laboratory-frame-and-notation)). The beams propagate along z as nearly plane waves, so they drive only σ⁺ and σ⁻ transitions. A transverse field adds π components ([chapter 0, Sect. 0.17](00_theory/README.md#017-light-along-the-fiber-and-its-selection-rules), [a field across the fiber](DESIGN.md#transverse-magnetic-field)). The control propagates along +z with σ⁻ polarization, the probe along −z with σ⁺. Reversing B_z is equivalent to exchanging the two polarizations ([DESIGN.md](DESIGN.md#sign-of-the-field)).
+**Direction and polarization.** The magnetic field is the signed component B_z along the fiber axis z, and sublevels and polarizations are labeled about +z ([DESIGN.md](DESIGN.md#laboratory-frame-and-notation)). The beams propagate along z as nearly plane waves, so they drive only σ⁺ and σ⁻ transitions. A transverse field adds π components ([chapter 0, Sect. 0.17](00_theory/d1_line.md#017-light-along-the-fiber-and-its-selection-rules), [a field across the fiber](DESIGN.md#transverse-magnetic-field)). The control propagates along +z with σ⁻ polarization, the probe along −z with σ⁺. Reversing B_z is equivalent to exchanging the two polarizations ([DESIGN.md](DESIGN.md#sign-of-the-field)).
 
 **Level schemes.** Every level scheme follows these conventions.
 
@@ -303,7 +303,7 @@ The two templates call these functions of the shared code.
 | `plots.py` | `core.figures.manifold_figures` and `core.pages.manifold_content` | `core.figures.trajectory_figures` and `core.pages.trajectories_content` |
 | `checks.py` | `core.chapter.manifold` | `core.chapter.trajectories` |
 
-**The parts of a page.** `PAGES` in each `plots.py` names the parts of its content as the pages `details/X.md` of a split layout. No folder `details/` exists. [`core.pages.fold`](core/pages.py) places every part in `README.md`, `APPENDIX.md` or `VALIDATION.md` and rewrites its links.
+**The parts of a page.** `PAGES` in each `plots.py` names the parts of its content as the pages `details/X.md` of a split layout. No folder `details/` exists. [`core.pages.fold`](core/pages.py) places every part in `README.md`, `APPENDIX.md` or `VALIDATION.md` and rewrites its links. Chapter 0 names its pages directly, since each part of its theory stands on a page of its own (`PART_PAGES` in [`core/pages.py`](core/pages.py)).
 
 **Tests and checks.** Every test and check prints one line per check that starts with PASS or FAIL, through `report` and `finish` of [`core/checks.py`](core/checks.py). It exits with 1 if any check failed. `run_checks.py` runs every `core/test_*.py`, the self-tests of `tools/` and the `checks.py` of every chapter folder. It counts as failed a file that prints no such line. It refuses a chapter if a page or a figure no longer matches its results, or if the folder bypasses the shared code. [`core/test_chapters.py`](core/test_chapters.py) checks the structure of every chapter folder.
 

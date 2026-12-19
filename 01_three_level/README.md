@@ -30,7 +30,7 @@ With the settings optimized for the initial temperature of 200/30 µK (radial/ax
 
 ### Model
 
-The clock states |g₁⟩ = |F = 1, m_F = −1⟩ and |g₂⟩ = |F = 2, m_F = +1⟩ of 5S₁/₂ together with |e⟩ = |F′ = 2, m_F′ = 0⟩ of 5P₁/₂ form the Λ system (Fig. 1.1). The control drives |g₂⟩ → |e⟩ with σ⁻ polarization and propagates along +z. The probe drives |g₁⟩ → |e⟩ with σ⁺ polarization and propagates along −z. The model is that of Eqs. (0.17) and (0.18) of [chapter 0](../00_theory/README.md#07-the-trapped-atom-and-its-motional-sidebands) with four specifications for this atom and this lattice ([Appendix](APPENDIX.md)):
+The clock states |g₁⟩ = |F = 1, m_F = −1⟩ and |g₂⟩ = |F = 2, m_F = +1⟩ of 5S₁/₂ together with |e⟩ = |F′ = 2, m_F′ = 0⟩ of 5P₁/₂ form the Λ system (Fig. 1.1). The control drives |g₂⟩ → |e⟩ with σ⁻ polarization and propagates along +z. The probe drives |g₁⟩ → |e⟩ with σ⁺ polarization and propagates along −z. The model is that of Eqs. (0.17) and (0.18) of [chapter 0](../00_theory/motion.md#07-the-trapped-atom-and-its-motional-sidebands) with four specifications for this atom and this lattice ([Appendix](APPENDIX.md)):
 
 * The levels carry no Zeeman or Stark shifts, which enter in chapter 5. The lattice enters here only through the axial oscillator.
 * The state |e⟩ decays into |g₁⟩ and |g₂⟩ in the ratio b₁ : b₂ = 1 : 3 of the squared dipole matrix elements of the two legs. The emitted photon follows the σ dipole pattern about the fiber axis, 𝒩(u) = 3(1 + u²)/8 (Appendix A).
@@ -70,7 +70,7 @@ The clock states |g₁⟩ = |F = 1, m_F = −1⟩ and |g₂⟩ = |F = 2, m_F = +
 
 ### Closed-form validity
 
-The closed forms of chapter 0 hold to second order in η and for a weak excitation of the narrow resonance, [Eq. (0.29)](../00_theory/README.md#011-cooling-condition-and-cooling-limit). Fig. 1.2 compares them with the master equation at the lattice Lamb–Dicke parameter η = <!--v:eta-->0.110<!--/v--> and at a tenth of it.
+The closed forms of chapter 0 hold to second order in η and for a weak excitation of the narrow resonance, [Eq. (0.29)](../00_theory/cooling_rates.md#011-cooling-condition-and-cooling-limit). Fig. 1.2 compares them with the master equation at the lattice Lamb–Dicke parameter η = <!--v:eta-->0.110<!--/v--> and at a tenth of it.
 
 ![Analytical rates and master-equation solutions](images/fig2_benchmark.png)
 
@@ -99,7 +99,7 @@ At η = <!--v:eta-->0.110<!--/v--> the stationary ⟨n⟩ exceeds the closed for
 | stationary ⟨n⟩ | 8.4 × 10⁻⁵ |
 <!-- end optimum -->
 
-*Table 1.3. The optimum of the three-level model for the initial temperature of 200/30 µK (radial/axial). The powers are those of a guided LP01 beam that produces the stated Rabi frequency on the fiber axis ([Appendix B](APPENDIX.md#b-rabi-frequencies-and-powers)). The probe ratio Ω_p/Ω_c and Ω²/[4ω_z(Δ + ω_z)] are defined in [section 0.11](../00_theory/README.md#011-cooling-condition-and-cooling-limit).*
+*Table 1.3. The optimum of the three-level model for the initial temperature of 200/30 µK (radial/axial). The powers are those of a guided LP01 beam that produces the stated Rabi frequency on the fiber axis ([Appendix B](APPENDIX.md#b-rabi-frequencies-and-powers)). The probe ratio Ω_p/Ω_c and Ω²/[4ω_z(Δ + ω_z)] are defined in [section 0.11](../00_theory/cooling_rates.md#011-cooling-condition-and-cooling-limit).*
 
 The settings are optimized with the master equation. The common power is optimized through Ω²/[4ω_z(Δ + ω_z)] at every point (Δ, r) of Fig. 1.3 and at δ = 0. The best point is then refined in all four settings simultaneously. The closed forms place the narrow resonance where the master equation places it: at δ = 0 the best value of Ω²/[4ω_z(Δ + ω_z)] is <!--v:p0-->1.0003<!--/v-->. However, at the lattice Lamb–Dicke parameter they overestimate the cooling rate and underestimate the stationary occupation ([closed-form validity](#closed-form-validity)).
 

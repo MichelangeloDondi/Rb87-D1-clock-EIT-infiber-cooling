@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.1
+
+Chapter 0 is divided into an overview and seven pages, and no result changes.
+
+| Change | Where |
+|---|---|
+| Chapter 0 has one page per part, with an overview of its six steps. Every link to its sections leads to their new page | [Chapter 0](00_theory/README.md), [Start here](START_HERE.md) |
+| The navigation, the index and the structure test read the part pages of a chapter | [`core/pages.py`](core/pages.py), [`core/test_chapters.py`](core/test_chapters.py), [`00_theory/plots.py`](00_theory/plots.py) |
+
 ## 0.6.0
 
 A new page computes the optics of the cooling light for one atom on the fiber axis. No result of the chapters changes.
@@ -39,7 +48,7 @@ A new page computes the optics of the cooling light for one atom on the fiber ax
 | The main assumptions on the README add the back-reflection R = 0.5, with ⟨n⟩ on the axis of the split optics, which need none. Fig. 1c names one atom on the axis | [README](README.md#main-assumptions) |
 | Chapters 6 and 7 take the field scale of the cooling from the width of the second Λ system, as chapter 0 does. The Fano profile at high field in chapters 6 to 8 refers to the panels of that at the optimum | [Chapter 6](06_second_dark_state/README.md), [Chapter 7](07_f1_interference/README.md#magnetic-field), [Chapter 8](08_cloud/README.md), [`core/pages.py`](core/pages.py) |
 | The residual heating and the main assumptions on the README give the gains on the axis of the dark-state pump, of the split optics and of a polarization impurity of 10 dB. The README names the next measurements and the temperature of the molasses. Fig. 2 marks its drawn and computed panels | [README](README.md#residual-heating), [Optics](docs/OPTICS.md#residual-heating-by-ground-sublevel) |
-| Sect. 0.1 gives each neutral-atom result of EIT cooling with the quantity its source reports. The comparisons cite the proposal for neutral atoms, dark-state sideband cooling in a lattice, the cooling of ⁸⁸Sr inside a fiber and EIT cooling near a nanofiber. Chapter 6 cites double-EIT cooling and chapter 10 the Monte Carlo wave-function method | [Sect. 0.1](00_theory/README.md#01-motivation), [comparisons](planned/37_comparisons.md), [Design choices](DESIGN.md#cooling-scheme), [chapter 6](06_second_dark_state/README.md), [chapter 10](10_trajectories/APPENDIX.md#references), [Sideband thermometry](docs/THERMOMETRY.md) |
+| Sect. 0.1 gives each neutral-atom result of EIT cooling with the quantity its source reports. The comparisons cite the proposal for neutral atoms, dark-state sideband cooling in a lattice, the cooling of ⁸⁸Sr inside a fiber and EIT cooling near a nanofiber. Chapter 6 cites double-EIT cooling and chapter 10 the Monte Carlo wave-function method | [Sect. 0.1](00_theory/two_level_atom.md#01-motivation), [comparisons](planned/37_comparisons.md), [Design choices](DESIGN.md#cooling-scheme), [chapter 6](06_second_dark_state/README.md), [chapter 10](10_trajectories/APPENDIX.md#references), [Sideband thermometry](docs/THERMOMETRY.md) |
 
 ## 0.5.4
 
@@ -123,7 +132,7 @@ The results of chapters 9 and 10 change, and with them the thermometry page. Cha
 | The README gives the commands that install the code from a fresh clone and run every check, beside the validation pages. Its citation gives the reference of the release, which a test compares with CITATION.cff and the CHANGELOG. The checks refuse a page that shows a generated value held as a question mark | [README](README.md#reproduction-and-tests), [core/test_readme.py](core/test_readme.py), [core/test_docs.py](core/test_docs.py) |
 | The first lines of the README name the mean axial occupation, the assumed initial temperature and the atoms that the calculation follows. They state that the model reaches all sixteen D1 sublevels. The table of the residual heating defines its weighted rates and states that the back-reflection has not been measured | [README](README.md) |
 | The failure line of the exercise in START_HERE.md gives the recomputed values against the stored ones | [Start here](START_HERE.md#parameter-changes-and-regression-tests), [core/chapter.py](core/chapter.py) |
-| With σ light and an axial field the two Λ systems share no coherence, which chapters 0, 6 and 7 now state as a condition. Chapter 7 states that no superposition of the clock states is dark on both paths. It said before that the dark state of one path is bright on the other | [Chapter 7](07_f1_interference/README.md#the-two-paths-of-each-λ-system), [Theory](00_theory/README.md#020-the-second-λ-system) |
+| With σ light and an axial field the two Λ systems share no coherence, which chapters 0, 6 and 7 now state as a condition. Chapter 7 states that no superposition of the clock states is dark on both paths. It said before that the dark state of one path is bright on the other | [Chapter 7](07_f1_interference/README.md#the-two-paths-of-each-λ-system), [Theory](00_theory/magnetic_field.md#020-the-second-λ-system) |
 | Nearly every photon that the probe and the control scatter from the clock pair is emitted from \|2′,0⟩. The pages said every photon. A leaked atom is no longer cooled by the clock Λ system, and near zero field the second Λ system cools it. The transitions within 13 to 29 MHz of the tones at high field include that out of \|2,0⟩ | [Chapter 7](07_f1_interference/README.md#high-field-optimum), [Theory](00_theory/README.md) |
 | Chapter 7 states first that its field scans re-tune the tones at each field. It says why the detuning falls and what the F = 1 repumper does at the optimum. The page now states that the search varies only the axial field, although a transverse field lowers ⟨n⟩ at high field | [Chapter 7](07_f1_interference/README.md#magnetic-field) |
 | The summary table of each chapter heads its columns with the optimum of each chapter. Where chapter 10 keeps the settings of chapter 9 it gives them in one column. The Fano profiles no longer state that the probe leaves the carrier unexcited, since at every optimum the cancellation lies off the carrier | [Chapter 7](07_f1_interference/README.md#fano-profile), [Chapter 10](10_trajectories/README.md#optimum) |

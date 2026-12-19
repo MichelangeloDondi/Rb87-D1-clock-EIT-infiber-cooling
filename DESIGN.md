@@ -151,7 +151,7 @@ Light inside the hollow core travels along z. The guided fundamental mode is nea
 | Probe | \|1,−1⟩ → \|2′,0⟩ | backward | σ⁺ |
 | Control | \|2,+1⟩ → \|2′,0⟩ | forward | σ⁻ |
 
-Counter-propagation supplies the axial momentum ħ(k_p − k_c) of the two-photon transition ([below](#counter-propagating-probe-and-control)). A transverse component of the field tilts the quantization axis and gives each beam π and opposite-σ components. These components open transitions out of the dark state ([Sect. 0.17 of chapter 0](00_theory/README.md#017-light-along-the-fiber-and-its-selection-rules)). The model of chapter 6 includes such a tilt ([Appendix 6](06_second_dark_state/APPENDIX.md)). Chapters 6 and 7 compute the cooling against the field and averaged over field noise. A field across the fiber is a different scheme, discussed below.
+Counter-propagation supplies the axial momentum ħ(k_p − k_c) of the two-photon transition ([below](#counter-propagating-probe-and-control)). A transverse component of the field tilts the quantization axis and gives each beam π and opposite-σ components. These components open transitions out of the dark state ([Sect. 0.17 of chapter 0](00_theory/d1_line.md#017-light-along-the-fiber-and-its-selection-rules)). The model of chapter 6 includes such a tilt ([Appendix 6](06_second_dark_state/APPENDIX.md)). Chapters 6 and 7 compute the cooling against the field and averaged over field noise. A field across the fiber is a different scheme, discussed below.
 
 ## Sign of the field
 
@@ -184,7 +184,7 @@ Chapters 6 to 8 find two optima of the field along the fiber. The choice between
   \mu_B B = \hbar\Delta
   ```
 
-  the Zeeman shifts bring the probe within about Δ/3 of both transitions, while it stays Δ from that of the clock pair. The cooling light itself thus returns these atoms to the clock pair about ten times faster than at 1 G. The second Λ system no longer cools ([Sect. 0.23 of chapter 0](00_theory/README.md#023-the-optimum-at-high-field), [chapter 6](06_second_dark_state/README.md#high-field-optimum)). Each return costs scattered photons that heat the atom, so ⟨n⟩ after 10 ms is higher than near zero field although fewer atoms are outside the clock pair. A field noise of tens of milligauss is a relative change of 10⁻³ there. Such a noise moves every transition by tens of kilohertz, against detunings of tens of megahertz. It also tilts the quantization axis by milliradians.
+  the Zeeman shifts bring the probe within about Δ/3 of both transitions, while it stays Δ from that of the clock pair. The cooling light itself thus returns these atoms to the clock pair about ten times faster than at 1 G. The second Λ system no longer cools ([Sect. 0.23 of chapter 0](00_theory/magnetic_field.md#023-the-optimum-at-high-field), [chapter 6](06_second_dark_state/README.md#high-field-optimum)). Each return costs scattered photons that heat the atom, so ⟨n⟩ after 10 ms is higher than near zero field although fewer atoms are outside the clock pair. A field noise of tens of milligauss is a relative change of 10⁻³ there. Such a noise moves every transition by tens of kilohertz, against detunings of tens of megahertz. It also tilts the quantization axis by milliradians.
 * **For the cloud.** With the atoms spread across the core ([chapter 8](08_cloud/README.md#high-field-optimum)), the search at high field ends at <!--v:high8_B-->+35.9 G<!--/v-->. There μ_B B is <!--v:high8_ratio-->1.48<!--/v--> times ħΔ, and the probe and the control meet the transitions out of two of the sublevels into which the atoms leak. The cloud thus widens the gap between the two optima.
 
 **The tolerance at high field.** With the tones held at their frequencies, the table gives the change of ⟨n⟩ after 10 ms at the optimum at high field.
@@ -209,7 +209,7 @@ With the tones held, the optimum near zero field cools better below about <!--v:
 
 ## Counter-propagating probe and control
 
-The dark state depends on the atom's position through the phase difference e^{i(k_p − k_c)z} of the two fields. Co-propagating beams have k_p − k_c ≈ 0, so that the dark state does not couple to the motion and the light only heats. Counter-propagating beams give k_p − k_c ≈ 2k and the effective Lamb–Dicke parameter 2η that the cooling needs ([Sect. 0.8 of chapter 0](00_theory/README.md#08-the-coupling-of-the-dark-state-to-the-motion)).
+The dark state depends on the atom's position through the phase difference e^{i(k_p − k_c)z} of the two fields. Co-propagating beams have k_p − k_c ≈ 0, so that the dark state does not couple to the motion and the light only heats. Counter-propagating beams give k_p − k_c ≈ 2k and the effective Lamb–Dicke parameter 2η that the cooling needs ([Sect. 0.8 of chapter 0](00_theory/motion.md#08-the-coupling-of-the-dark-state-to-the-motion)).
 
 ## Control and probe power allocation
 

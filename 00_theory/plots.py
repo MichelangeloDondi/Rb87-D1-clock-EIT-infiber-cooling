@@ -4,11 +4,11 @@ chapters 6 and 7, whose optima the pages on the magnetic field and on the four p
     python plots.py
 
 Closed forms are drawn in the color of core.style for closed forms, an exact computation in black, the clock Lambda system in vermilion and
-the second one in reddish purple, as in the level schemes, and the probe and the control in their colors. README.md holds what the theory
-establishes, the table of the closed forms at the settings of the illustration, and the derivations with their figures, topic by topic: each
-part is written as the page details/X.md of its topic (PAGES), and core.pages.fold places it in README.md as one of its sections, with the
-appendix and the validation beside it. The tables and the numbers quoted on the pages are rewritten by core/pages.py from page_content(),
-which checks.py compares with the pages."""
+the second one in reddish purple, as in the level schemes, and the probe and the control in their colors. README.md gives an overview of
+the six steps of the chapter, the table of the closed forms at the settings of the illustration and the list of the parts. Each part holds
+the derivations of its topic with their figures on a page of its own (core.pages.PART_PAGES), with the appendix and the validation beside
+them. The tables and the numbers quoted on the pages are rewritten by core/pages.py from page_content(), which checks.py compares with the
+pages."""
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads, so that a redraw is byte-identical
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -34,9 +34,8 @@ CH6 = os.path.join(ROOT, "06_second_dark_state", "results")
 CH7 = os.path.join(ROOT, "07_f1_interference", "results")
 FIELD_SOURCE = SOURCE + [os.path.join(CH6, "optimum.json"), os.path.join(CH7, "optimum.json"), os.path.join(CH7, "field_sweep.json")]
 # the pages of the chapter and the generated blocks of each; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("illustration",), "details/MODEL.md": (), "details/DRESSED_STATES.md": (), "details/MOTION.md": (),
-         "details/RATES.md": (), "details/SUBLEVELS.md": (), "details/TWO_FIELD_OPTIMA.md": (), "details/TWO_PATHS.md": (),
-         "details/APPENDIX.md": (), "details/VALIDATION.md": ()}
+PAGES = {"README.md": ("illustration",), **{page: () for page in pages.PART_PAGES[os.path.basename(HERE)]}, "APPENDIX.md": (),
+         "VALIDATION.md": ()}
 CF, EX, GUIDE, LIGHT = style.COLOR["closed form"], style.COLOR["diagonalization"], style.MUTED, style.LIGHT
 CLOCK, SECOND = style.COLOR["interference sublevel"], style.COLOR["second dark state"]
 PROBE, CONTROL = style.COLOR["probe"], style.COLOR["control"]

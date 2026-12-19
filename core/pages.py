@@ -18,6 +18,9 @@ split, every function returns a single block. A chapter may also ask for figures
 shifts and the scattering of the clock states (processes_block), the optimum of each initial temperature (starts_block), the initial
 internal states (start_states_block) and the validation (convergence_blocks), and the field section without its table of the noise averages
 (field_block, table=False); core.figures draws each of them.
+
+A chapter listed in PART_PAGES names its pages directly. Its README.md gives an overview and the list of the parts (parts_block), and each
+part stands whole on a page of its own, with its navigation and its contents.
 """
 import json
 import os
@@ -2121,7 +2124,7 @@ def interference_block(f, second, weights, chapter, number, image, paths=False, 
              "The second system gives %s percent of the weighted rate on the red sideband, which cools. It gives %s percent of the weighted "
              "rate on the blue sideband, which heats. The carrier lies %s kHz from the lowest rate of the second system. At the carrier this system "
              "scatters %s S₀ against %s S₀ for the clock system and gives %s percent of the weighted rate (f)."
-             % ("../00_theory/README.md#020-the-second-λ-system", p1, p2, share(red1, red2), share(blue1, blue2),
+             % ("../00_theory/magnetic_field.md#020-the-second-λ-system", p1, p2, share(red1, red2), share(blue1, blue2),
                 "%.0f" % abs(second.lowest()["nu_kHz"]), _small(c2), _small(c1),
                 share(c1, c2)))
     short = None
@@ -2376,8 +2379,8 @@ def _offset(eps_kHz):
 # the sublevels into which |2',0> decays out of the clock pair, with the tone that empties each and the excited hyperfine level it reaches
 LEAKS = (("probe", (1, 1), 2), ("probe", (1, 0), 2), ("control", (2, -1), 2), ("control", (2, 0), 2))
 HIGH_MEANING = "the transitions out of the sublevels that leak from the clock pair, which the field brings near the tones"
-LEAKS_ANCHOR = "../00_theory/README.md#018-leaks-out-of-the-clock-pair-and-repumpers"
-HIGH_FIELD_ANCHOR = "../00_theory/README.md#023-the-optimum-at-high-field"
+LEAKS_ANCHOR = "../00_theory/d1_line.md#018-leaks-out-of-the-clock-pair-and-repumpers"
+HIGH_FIELD_ANCHOR = "../00_theory/magnetic_field.md#023-the-optimum-at-high-field"
 
 
 def high_annotations():
@@ -3216,6 +3219,10 @@ DETAILS = "details"
 DETAILS_FIRST = ("MODEL.md", "OPTIMUM.md")          # the details pages that open the bar of a chapter; the others follow alphabetically,
 DETAILS_LAST = ("APPENDIX.md", "VALIDATION.md")     # and these two close it
 CHAPTER_LIST = "README.md#chapters"    # the list of the chapters in the README of the repository
+# the chapters whose text stands in one page per part, in reading order after README.md, which then gives an overview and the list of the
+# parts. Each part page holds one part of the chapter whole, under its title as the first heading, with its figures and its references
+PART_PAGES = {"00_theory": ("two_level_atom.md", "dark_states.md", "motion.md", "cooling_rates.md", "d1_line.md", "magnetic_field.md",
+                            "four_paths.md")}
 
 
 def transitions_block(problem, s, chapter, internal=None, unshifted=False, figure=1, annotations=None):
@@ -3263,8 +3270,15 @@ def details_pages(directory):
     return [os.path.join(DETAILS, f) for f in sorted(names, key=key)]
 
 
+def part_pages(directory):
+    """the part pages of a chapter that exist (PART_PAGES), in reading order; none for a chapter whose text stands in README.md"""
+    names = PART_PAGES.get(os.path.basename(os.path.abspath(directory)), ())
+    return [p for p in names if os.path.exists(os.path.join(directory, p))]
+
+
 def details_label(directory, page):
-    """the name of a details page in the bar: the part of its title after the colon, or Appendix and Validation"""
+    """the name of a page of a chapter beside its README.md, in the bar and in the index: the part of its title after the colon, the title
+    of a part page, or Appendix and Validation"""
     name = os.path.basename(page)
     if name in DETAILS_LAST:
         return name[:-3].capitalize()
@@ -3275,19 +3289,36 @@ def details_label(directory, page):
 
 def nav_block(directory, page="README.md"):
     """the navigation line at the top of a page of a chapter: the previous and the next chapter, the list of all chapters, the index of
-    the repository and, on its appendix and validation, the chapter page"""
+    the repository and, on its appendix and validation, the chapter page. In a chapter with part pages (PART_PAGES) the parts are read in
+    order between README.md and the next chapter: the README.md leads to the first part, and each part page leads back to the part
+    before it, or to README.md for the first, and on to the next part, or to the next chapter for the last"""
     root = os.path.dirname(os.path.abspath(directory))
     chapters = _chapter_folders(root)
     k = chapters.index(os.path.basename(os.path.abspath(directory)))
     up = "../" * (page.count("/") + 1)
     title = lambda ch: _title(os.path.join(root, ch, "README.md"))
+    own = part_pages(directory)
+    nxt = ["[%s →](%s%s/README.md)" % (title(chapters[k + 1]), up, chapters[k + 1])] if k + 1 < len(chapters) else []
+    if page in own:
+        i = own.index(page)
+        back = ["[← %s](README.md)" % title(chapters[k])] if i == 0 else \
+            ["[← %s](%s)" % (_title(os.path.join(directory, own[i - 1])), own[i - 1]), "[%s](README.md)" % title(chapters[k])]
+        ahead = ["[%s →](%s)" % (_title(os.path.join(directory, own[i + 1])), own[i + 1])] if i + 1 < len(own) else nxt
+        return " · ".join(back + ["[All chapters](%s%s)" % (up, CHAPTER_LIST), "[Index](%s%s)" % (up, INDEX)] + ahead)
     parts = ["[← %s](%s%s/README.md)" % (title(chapters[k - 1]), up, chapters[k - 1])] if k > 0 else []
     if page != "README.md":
         parts.append("[%s](%sREADME.md)" % (title(chapters[k]), "../" * page.count("/")))
     parts += ["[All chapters](%s%s)" % (up, CHAPTER_LIST), "[Index](%s%s)" % (up, INDEX)]
-    if k + 1 < len(chapters):
-        parts.append("[%s →](%s%s/README.md)" % (title(chapters[k + 1]), up, chapters[k + 1]))
+    if page == "README.md" and own:
+        parts.append("[%s →](%s)" % (_title(os.path.join(directory, own[0])), own[0]))
+    else:
+        parts += nxt
     return " · ".join(parts)
+
+
+def parts_block(directory):
+    """the list of the part pages of a chapter (PART_PAGES), near the top of its README.md, each named by its title"""
+    return "**Parts:** " + " · ".join("[%s](%s)" % (_title(os.path.join(directory, p)), p) for p in part_pages(directory))
 
 
 def bar_block(directory):
@@ -3358,10 +3389,11 @@ def contents_block(path):
 
 
 def chapter_pages(directory):
-    """the pages of a chapter, in reading order: its README.md and its details pages, or its appendix and validation"""
+    """the pages of a chapter, in reading order: its README.md, its part pages (PART_PAGES), and its details pages or its appendix and
+    validation"""
     rest = details_pages(directory) if is_split(directory) else [f for f in ("APPENDIX.md", "VALIDATION.md")
                                                                  if os.path.exists(os.path.join(directory, f))]
-    return ["README.md"] + rest
+    return ["README.md"] + part_pages(directory) + rest
 
 
 CAPTION = re.compile(r"^\*(?:__)?(Fig\.|Table) (V?\d+\.\d+)\. (.*?)\*?$")     # a figure's caption opens with its bold title
@@ -3420,7 +3452,7 @@ def index_content(root):
                     first = c.group(3).split(".__")[0] + "." if ".__" in c.group(3) else _first_sentence(c.group(3).strip("*"))
                     target.setdefault(c.group(2), (re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", first),
                                                    "%s/%s%s" % (ch, p, anchor)))
-        labels = [details_label(d, p) if p.startswith(DETAILS) else p[:-3].capitalize() for p in pages[1:]]
+        labels = [details_label(d, p) for p in pages[1:]]          # Appendix and Validation, a details page or a part by its title
         chapters.append("- [%s](%s/README.md)%s" % (_title(os.path.join(d, "README.md")), ch, ": " + " · ".join(
             "[%s](%s/%s)" % (_lowered(label), ch, p) for label, p in zip(labels, pages[1:])) if labels else ""))
         for q, keys, _ in QUESTIONS:
@@ -3524,10 +3556,11 @@ def fold(directory, content):
 
 def form_content(directory, content, problem, results, previous, chapter, own_result=False, unshifted=False):
     """the blocks of the page form added to the content of a chapter (content as for sync_all, written for the split layout and folded into
-    the pages that stand, fold): on README.md the navigation, the contents and the result; on its appendix and validation the navigation
-    and their contents; on the page of the level scheme the table of its transitions. With own_result, the result that the content of
-    README.md already holds is kept (chapter 10, trajectories_result, whose means carry their standard errors). With unshifted, the notes of
-    the table of the transitions say that the chapter takes the transitions without field and trap light (transitions_block)"""
+    the pages that stand, fold): on README.md the navigation, the contents, or the list of the parts in a chapter with part pages, and the
+    result; on its part pages, its appendix and its validation the navigation and their contents; on the page of the level scheme the table
+    of its transitions. With own_result, the result that the content of README.md already holds is kept (chapter 10, trajectories_result,
+    whose means carry their standard errors). With unshifted, the notes of the table of the transitions say that the chapter takes the
+    transitions without field and trap light (transitions_block)"""
     from . import optimize as O
     out = fold(directory, dict(content))
     optimum = results is not None and os.path.exists(os.path.join(results, "optimum.json"))   # chapter 0 has none
@@ -3537,6 +3570,8 @@ def form_content(directory, content, problem, results, previous, chapter, own_re
         blocks = dict(blocks, nav=nav_block(directory, p))
         if p == "README.md" and is_split(directory):
             blocks["bar"] = bar_block(directory)
+        elif p == "README.md" and part_pages(directory):
+            blocks["parts"] = parts_block(directory)
         else:
             blocks["contents"] = contents_block(os.path.join(directory, p))
         if p == "README.md" and optimum and not (own_result and "result" in blocks):

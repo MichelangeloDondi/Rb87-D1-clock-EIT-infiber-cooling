@@ -70,6 +70,6 @@ The minimum of |A| agrees with Eq. (0.44) within <!--v:pmin_dev-->5 × 10⁻⁴<
 ```bash
 cd 00_theory
 python run.py      # results/theory.json, about twenty seconds on one core
-python plots.py    # images/ and the generated tables and numbers of README.md, APPENDIX.md and VALIDATION.md
+python plots.py    # images/ and the generated tables and numbers of every page of the chapter
 python checks.py   # one line PASS or FAIL per check
 ```

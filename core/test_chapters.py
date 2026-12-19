@@ -2,10 +2,11 @@
 figures are saved through core/figures.py (which records the results they were drawn from) and its level scheme is drawn there, its pages
 are synchronized through core/pages.py, its checks call core/chapter.py, and its pages carry the generated parameter and optimum tables.
 Its number is that of its folder on the first line of its three pages and in CHAPTER of plots.py.
-Every chapter holds its text in README.md, one section per topic with its figures, and its appendix and validation beside it: README.md
-shows every figure of images/ in the order of their numbers, and VALIDATION.md the figures of the validation; every relative link of its
-pages leads to a file. A chapter whose page is split (a folder details/) keeps its appendix, its validation and its other pages there, and
-its README.md shows every figure of images/ in order, in at most README_WORDS words with the captions."""
+Every chapter holds its text in README.md, one section per topic with its figures, and its appendix and validation beside it. A chapter
+with part pages (core.pages.PART_PAGES) holds an overview in README.md and each part of its text on a page of its own. README.md and the
+part pages, read in order, show every figure of images/ in the order of their numbers, and VALIDATION.md the figures of the validation;
+every relative link of its pages leads to a file. A chapter whose page is split (a folder details/) keeps its appendix, its validation and
+its other pages there, and its README.md shows every figure of images/ in order, in at most README_WORDS words with the captions."""
 import ast
 import os
 import re
@@ -13,6 +14,7 @@ import shutil
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core.checks import report, finish
+from core.pages import PART_PAGES, part_pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ("README.md", "APPENDIX.md", "VALIDATION.md", "run.py", "plots.py", "checks.py")
@@ -86,18 +88,21 @@ def split_problems(folder):
 
 
 def merged_problems(folder):
-    """the problems of a chapter whose text stands in README.md: a figure of images/ that README.md does not show, or shows out of order, a
-    figure of the validation that VALIDATION.md does not show, and a relative link of its pages that leads to no file"""
+    """the problems of a chapter whose text stands in README.md, or in README.md and its part pages: a figure of images/ that these pages
+    do not show, or show out of order when read in order, a figure of the validation that VALIDATION.md does not show, and a relative link
+    of its pages that leads to no file"""
     p = []
     number = lambda name: int(re.match(r"fig(\d+)", name).group(1))
     images = os.listdir(os.path.join(folder, "images"))
     figures = sorted((f[:-4] for f in images if re.match(r"fig\d+.*\.png$", f)), key=number)
-    pages = [f for f in ("README.md", "APPENDIX.md", "VALIDATION.md") if os.path.exists(os.path.join(folder, f))]
+    main = ["README.md"] + part_pages(folder)
+    pages = main + [f for f in ("APPENDIX.md", "VALIDATION.md") if os.path.exists(os.path.join(folder, f))]
     text = {f: open(os.path.join(folder, f), encoding="utf-8").read() for f in pages}
-    shown = [m.group(1) for m in re.finditer(r"!\[[^\]]*\]\(images/(fig\d+[^)]*)\.png\)", text["README.md"])]
-    p += ["README.md does not show %s" % name for name in figures if name not in shown]
+    reading = "README.md with its part pages" if main[1:] else "README.md"
+    shown = [m.group(1) for f in main for m in re.finditer(r"!\[[^\]]*\]\(images/(fig\d+[^)]*)\.png\)", text[f])]
+    p += ["%s does not show %s" % (reading, name) for name in figures if name not in shown]
     if [name for name in shown if name in figures] != figures:
-        p.append("README.md shows the figures out of order: %s" % ", ".join(shown))
+        p.append("%s shows the figures out of order: %s" % (reading, ", ".join(shown)))
     for name in sorted(f[:-4] for f in images if re.match(r"figV\d+.*\.png$", f)):
         if "images/%s.png" % name not in text.get("VALIDATION.md", ""):
             p.append("VALIDATION.md does not show %s" % name)
@@ -219,6 +224,28 @@ found = problems(plant)
 shutil.rmtree(plant)
 report("the structure test refuses a chapter page that hides a figure, shows two out of order, hides a figure of its validation and links to "
        "a missing page", len(found) == 4, "; ".join(found))
+
+# and a chapter with part pages whose overview shows no figure, whose parts show two figures out of order and hide a third, whose validation
+# hides its figure and whose part links to a missing page; the same chapter passes with its figures in order across its pages
+plant = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_plant_parts", THEORY)
+os.makedirs(os.path.join(plant, "images"), exist_ok=True)
+for name in ("fig1_scheme", "fig2_map", "fig3_optimum", "figV1_truncation"):
+    open(os.path.join(plant, "images", name + ".png"), "w", encoding="utf-8", newline="\n").close()
+first, second = PART_PAGES[THEORY][:2]
+for name, text in {"README.md": "# 0. Theory\n", first: "![a](images/fig2_map.png)\n[c](MISSING.md)\n", second: "![b](images/fig1_scheme.png)\n",
+                   "VALIDATION.md": "# page\n"}.items():
+    with open(os.path.join(plant, name), "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+found = merged_problems(plant)
+for name, text in {first: "![a](images/fig1_scheme.png)\n", second: "![b](images/fig2_map.png)\n![c](images/fig3_optimum.png)\n",
+                   "VALIDATION.md": "![d](images/figV1_truncation.png)\n"}.items():
+    with open(os.path.join(plant, name), "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+ordered = merged_problems(plant)
+shutil.rmtree(os.path.dirname(plant))
+report("the structure test refuses a chapter with part pages that shows two figures out of order across its pages, hides a figure, hides a "
+       "figure of its validation and links to a missing page, and accepts its figures in order across the pages",
+       len(found) == 4 and not ordered, "; ".join(found + ordered))
 
 # and a chapter copied from chapter 10 into a folder 11_ that keeps the number 10 on its three pages and in CHAPTER
 plant = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_plant_numbering", "11_copy")

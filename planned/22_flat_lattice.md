@@ -4,7 +4,7 @@
 
 **Research objective.** With the lattice flat as well at 500 mW per beam, every local quantity inside the flat region takes one value. The radial potential becomes a box. Does the cloud then cool as one atom on the axis does, at the depth of the flat lattice?
 
-**Physical model.** At a fixed power the depth is inversely proportional to the area over which the profile spreads the power, and ω_z and η follow the depth ([Sect. 0.7 of chapter 0](../00_theory/README.md#07-the-trapped-atom-and-its-motional-sidebands)):
+**Physical model.** At a fixed power the depth is inversely proportional to the area over which the profile spreads the power, and ω_z and η follow the depth ([Sect. 0.7 of chapter 0](../00_theory/motion.md#07-the-trapped-atom-and-its-motional-sidebands)):
 
 ```math
 U \propto \frac{P_t}{\mathcal{A}}, \qquad \mathcal{A} = \int p_t dA, \qquad \omega_z \propto U^{1/2}, \qquad \eta \propto U^{-1/4}, \qquad (P1)

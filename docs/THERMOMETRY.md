@@ -167,7 +167,7 @@ Four methods read the axial motion without Raman beams. The table lists what eac
 | Method | What it reads |
 |---|---|
 | A microwave transition with Δm = 0, such as \|1,−1⟩ → \|2,−1⟩ | The carrier alone, since its Lamb–Dicke parameter is <!--v:th_eta_mw-->2 × 10⁻⁶<!--/v-->. It calibrates the axial field. The clock pair itself differs by Δm = 2 and needs a microwave and a radio-frequency photon. |
-| A microwave transition in a slightly state-dependent lattice | Its motional sidebands, since the two states then see different lattices. In a standing wave this method read the axial ground-state population of Cs atoms after EIT cooling [6]. Here it would need a circular component of the lattice light, which shifts the sublevels as a field would ([Sect. 0.19](../00_theory/README.md#019-the-light-shifts-of-the-lattice)) |
+| A microwave transition in a slightly state-dependent lattice | Its motional sidebands, since the two states then see different lattices. In a standing wave this method read the axial ground-state population of Cs atoms after EIT cooling [6]. Here it would need a circular component of the lattice light, which shifts the sublevels as a field would ([Sect. 0.19](../00_theory/d1_line.md#019-the-light-shifts-of-the-lattice)) |
 | [Modulation of the lattice power](#lattice-noise-and-parametric-heating) near 2ω_z | ω_z and its spread across the core, through the loss of atoms |
 | Lowering the lattice until the upper axial levels spill | The population of the lowest levels, mixed with the radial energy that also sets the spilling |
 

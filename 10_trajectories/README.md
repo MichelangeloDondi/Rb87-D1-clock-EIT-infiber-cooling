@@ -62,24 +62,24 @@ The ⟨n⟩ of one trajectory is near zero most of the time and near one for a w
 
 ### Quantum jumps, recoil and survival
 
-The trajectories unravel the master equation into quantum jumps ([Appendix A](APPENDIX.md)), and their physics is that of the dressed states. Between photons the state evolves under H − iK/2 (Eq. (1)). Its eigenstates in the Λ system are the dressed states of [Sect. 0.5](../00_theory/README.md#05-dressed-states-and-the-autlertownes-doublet), with complex energies carrying their widths. The table gives the decay rate of each dressed state.
+The trajectories unravel the master equation into quantum jumps ([Appendix A](APPENDIX.md)), and their physics is that of the dressed states. Between photons the state evolves under H − iK/2 (Eq. (1)). Its eigenstates in the Λ system are the dressed states of [Sect. 0.5](../00_theory/dark_states.md#05-dressed-states-and-the-autlertownes-doublet), with complex energies carrying their widths. The table gives the decay rate of each dressed state.
 
 | dressed state | decay rate |
 |---|---|
 | narrow | γ₊ |
 | broad | γ₋ |
-| dark \|D⟩ | zero at two-photon resonance in the three-level atom, small but finite in the D1 manifold ([Sect. 0.26](../00_theory/README.md#026-no-exact-dark-state)) |
+| dark \|D⟩ | zero at two-photon resonance in the three-level atom, small but finite in the D1 manifold ([Sect. 0.26](../00_theory/four_paths.md#026-no-exact-dark-state)) |
 
-A photon takes the atom from one manifold of the dressed atom ([Sect. 0.5](../00_theory/README.md#05-dressed-states-and-the-autlertownes-doublet)) to the next lower one. The recoil is exp[−iηu(a + a†)] for a photon emitted with the cosine u on the axis (Eq. (0.18)). A trajectory is thus the radiative cascade of one atom, read photon by photon. The mean of many obeys the master equation ([Fig. 10.2](#validation-of-the-quasi-static-approximation)).
+A photon takes the atom from one manifold of the dressed atom ([Sect. 0.5](../00_theory/dark_states.md#05-dressed-states-and-the-autlertownes-doublet)) to the next lower one. The recoil is exp[−iηu(a + a†)] for a photon emitted with the cosine u on the axis (Eq. (0.18)). A trajectory is thus the radiative cascade of one atom, read photon by photon. The mean of many obeys the master equation ([Fig. 10.2](#validation-of-the-quasi-static-approximation)).
 
-In the Λ system of the probe and the control an atom in |D, n⟩ couples to the light only through its motion ([Eq. (0.21)](../00_theory/README.md#08-the-coupling-of-the-dark-state-to-the-motion)). The red and the blue sideband excite it into the narrow state at the rates of the table.
+In the Λ system of the probe and the control an atom in |D, n⟩ couples to the light only through its motion ([Eq. (0.21)](../00_theory/motion.md#08-the-coupling-of-the-dark-state-to-the-motion)). The red and the blue sideband excite it into the narrow state at the rates of the table.
 
 | sideband | rate | quanta of the axial motion |
 |---|---|---|
 | red | nA₋ | one less |
 | blue | (n + 1)A₊ | one more |
 
-The narrow state is mostly |B⟩ ≃ |g₂⟩. From it the atom returns to |D⟩ ≃ |g₁⟩ only through a decay into |g₁⟩ ([Sect. 0.11](../00_theory/README.md#011-cooling-condition-and-cooling-limit)). Each quantum removed therefore costs several photons. The other tones also excite the clock states through the couplings that the master equation eliminates. The rates are those of [Fig. 9.7](../09_radial_motion/README.md#clock-state-light-shifts-and-scattering) at the optimum of chapter 9. A dark atom therefore also scatters photons without a sideband excitation. A trajectory stays dark in its axial ground level for long stretches, and its ⟨n⟩ jumps at a heating photon ([Fig. 10.6](#trajectories-at-the-optimum)).
+The narrow state is mostly |B⟩ ≃ |g₂⟩. From it the atom returns to |D⟩ ≃ |g₁⟩ only through a decay into |g₁⟩ ([Sect. 0.11](../00_theory/cooling_rates.md#011-cooling-condition-and-cooling-limit)). Each quantum removed therefore costs several photons. The other tones also excite the clock states through the couplings that the master equation eliminates. The rates are those of [Fig. 9.7](../09_radial_motion/README.md#clock-state-light-shifts-and-scattering) at the optimum of chapter 9. A dark atom therefore also scatters photons without a sideband excitation. A trajectory stays dark in its axial ground level for long stretches, and its ⟨n⟩ jumps at a heating photon ([Fig. 10.6](#trajectories-at-the-optimum)).
 
 Each emitted photon kicks the atom by ħku along the axis. In the Lamb–Dicke regime the kick raises or lowers n with the probabilities (ηu)²(n + 1) and (ηu)²n. It adds η²⟨u²⟩ quanta on average. The table below gives ⟨u²⟩ for a σ and a π photon. The photons scattered after a sideband excitation add this heating at a higher order in η than the rates of Eq. (0.22). The photons that the eliminated couplings scatter from the clock states add it at their own rate. This rate is at the same order as the rates of Eq. (0.22). The trajectories apply the exact recoil operator of the site to every photon. The same photon kicks the atom across the axis by ħk√(1 − u²) in a uniform azimuth, while the absorbed photons of the guided beams carry momentum along the axis only. The transverse kicks add to the radial velocity as a random walk. Each raises the radial energy by E_R(1 − u²) on average, which the table gives for each photon ([Appendix B](APPENDIX.md)).
 
