@@ -1,7 +1,7 @@
 """Tests of the pages of the repository: the mathematics is written in the forms that GitHub renders. Display equations are fenced math
 blocks numbered with \\qquad (n), never $$ ... $$ or \\tag, inline mathematics is written $`...`$, and no spacing macro is used. And the
 prose keeps the terms of the study: the acousto-optic frequency shift, the initial temperature (default, colder, hotter), the light shift of
-the narrow dressed state; no padded contrast ("rather than", "not only", "not just"); and no reference to a chapter that does not exist.
+the narrow dressed state; no banned phrasing ("rather than", "not only", "not just"); and no reference to a chapter that does not exist.
 The table of the atomic data that the pages quote states the constants the model uses, and every relative link of a page leads to a
 file."""
 import os
@@ -81,7 +81,7 @@ def breaches(text):
 LAST_CHAPTER = max([int(f[:2]) for f in TRACKED if re.match(r"\d\d_[^/]+/", f)] or [0])
 LAST_ON_DISK = max([LAST_CHAPTER] + [int(d[:2]) for d in os.listdir(ROOT) if re.match(r"\d\d_", d) and os.path.isdir(os.path.join(ROOT, d))])
 BANNED = [(re.compile(p, re.I), why) for p, why in (
-    (r"\brather than\b", "padded contrast"), (r"\bnot only\b", "padded contrast"), (r"\bnot just\b", "padded contrast"),
+    (r"\brather than\b", "banned phrasing"), (r"\bnot only\b", "banned phrasing"), (r"\bnot just\b", "banned phrasing"),
     (r"\bacoustic shift\b", "the acousto-optic frequency shift"), (r"\bacousto-optic shift\b", "the acousto-optic frequency shift"),
     (r"\bplacement\b", "the light shift of the narrow dressed state"),
     (r"\b(default|colder|hotter|each|every|three) starts?\b", "the initial temperature"))]

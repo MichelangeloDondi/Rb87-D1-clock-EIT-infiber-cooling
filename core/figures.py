@@ -1603,7 +1603,7 @@ def setup_figure(root):
     ax4.yaxis.set_minor_formatter(NullFormatter())
     style.panel(ax4, "c", y=1.04)
     fig.text(0.62, 0.5 * k, "the spectra of the two beams at the optimum of\nchapter 7, as an interferometer of 20 MHz\n"
-             "resolution records them with a noise floor of\n10⁻⁴, and the orders of the modulator that\nthe model omits in gray",
+             "resolution would show them over an assumed\nnoise floor of 10⁻⁴, and the orders of the\nmodulator that the model omits in gray",
              fontsize=style.TEXT_MIN_PT, va="top", linespacing=1.3)
     # (c) the end face of the fiber under my microscope (images/apparatus/calibration.json gives its scale, from the 158 um radius of the
     # cladding, and the center of the core), with its dimensions and that of the mode of the model beside it
@@ -1784,9 +1784,18 @@ def latest_chapter(root, on_axis=False):
                and (not on_axis or not is_cloud(root, d)))
 
 
+def _sci_text(x):
+    """x with two significant digits, as 0.89 or 1.1 × 10⁻³"""
+    if x >= 0.01:
+        return "%.2f" % x
+    k = int(np.floor(np.log10(x)))
+    return "%.1f × 10%s" % (x / 10 ** k, str(k).replace("-", "⁻").translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")))
+
+
 def concept_figure(root):
-    """the opening figure of the README of the repository: (a) the geometry, not to scale; (b) the Fano profile of the dark state and (c)
-    <n> against time, at the default optimum of the latest chapter"""
+    """the opening figure of the README of the repository: (a) the geometry, not to scale; (b) the Fano profile of the dark state on a
+    logarithmic scale, with its values at the carrier and the two sidebands marked, and (c) <n> against time, at the default optimum of
+    the latest chapter"""
     import importlib.util
     from matplotlib.patches import Rectangle, Ellipse
     from . import optimize as O, spectrum as SP
@@ -1817,15 +1826,22 @@ def concept_figure(root):
     ax.text(5.0, -2.75, "1064 nm lattice, ⁸⁷Rb atom in one site", fontsize=style.TEXT_MIN_PT, ha="center", va="center")
     style.panel(ax, "a", x=0.02, y=0.98)
     ax2 = fig.add_axes([0.45, 0.2, 0.24, 0.62])
-    w = 2.3 * f.sideband
+    w = 2.6 * f.sideband
     nu = np.linspace(-w, w, 2001)
     kHz = SP.TWO_PI * 1e-3
     ax2.plot(nu / kHz, f.spectrum(nu) / f.S0, color=ME, lw=1.0)
-    for x, label in ((0.0, "carrier"), (f.sideband, "red"), (-f.sideband, "blue")):
-        ax2.axvline(x / kHz, color=style.LIGHT, lw=0.6, zorder=0)
+    m = f.metrics()                                                          # S at the carrier and the two sidebands, over S_0
+    top = 2.0
+    for x, label, value, at in ((0.0, "carrier", m["carrier"], "below"), (f.sideband, "red", m["red"], "left"),
+                                (-f.sideband, "blue", m["blue"], "below left")):
+        ax2.plot([x / kHz] * 2, [value, top], color=style.LIGHT, lw=0.6, zorder=0)       # from the sampled point up to the label
         ax2.text(x / kHz, 1.02, label, transform=matplotlib.transforms.blended_transform_factory(ax2.transData, ax2.transAxes),
                  fontsize=style.TEXT_MIN_PT, ha="center", va="bottom")
-    ax2.set(xlabel="probe offset ν/2π (kHz)", ylabel="S(ν)/S₀", xlim=(-w / kHz, w / kHz), ylim=(0, 1.1))
+        ax2.plot([x / kHz], [value], marker="o", ms=3.0, color=ME, ls="none", zorder=4)
+        dx, y, ha = dict(below=(0.0, value * 0.32, "center"), left=(-20.0, value, "right"),
+                         **{"below left": (-20.0, value * 0.4, "right")})[at]
+        ax2.text(x / kHz + dx, y, _sci_text(value), fontsize=style.TEXT_MIN_PT, ha=ha, va="center")
+    ax2.set(xlabel="probe offset ν/2π (kHz)", ylabel="S(ν)/S₀", xlim=(-w / kHz, w / kHz), yscale="log", ylim=(1e-5, top))
     style.panel(ax2, "b", y=1.1)
     ax3 = fig.add_axes([0.79, 0.2, 0.18, 0.62])
     t = np.array(o["times_us"]) * 1e-3

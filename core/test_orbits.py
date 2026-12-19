@@ -230,8 +230,8 @@ report("the axial populations of the closure sum to one and give the <n> of the 
        np.max(np.abs(P.sum(axis=1) - 1)) < 1e-9 and np.max(np.abs(P @ np.arange(14) - occ)) < 1e-6 * max(1.0, occ.max()),
        "largest differences %.1e and %.1e" % (np.max(np.abs(P.sum(axis=1) - 1)), np.max(np.abs(P @ np.arange(14) - occ))))
 
-# the fraction lost of a relaxation curve may fall within its own error and no further (lost_checked), planted both ways on the
-# instance that raised at the lower corner of chapter 9's map: 1.7e-5 after 40 us, 4.2e-6 at 51 us, an accumulated error of 1.1e-5
+# the fraction lost of a relaxation curve may fall within its own error and no further (lost_checked), checked on a passing and a failing case at
+# the instance that raised at the lower corner of chapter 9's map: 1.7e-5 after 40 us, 4.2e-6 at 51 us, an accumulated error of 1.1e-5
 t_lost = np.array([1.0, 10.0, 40.0, 51.0, 100.0, 1.0e3, 1.0e5])
 f_lost = np.array([1.9e-7, 1.9e-6, 1.706e-5, 4.19e-6, 3.72e-5, 8.86e-4, 0.1031])
 e_lost = np.array([0.0, 1.0e-8, 6.0e-6, 1.06e-5, 1.06e-5, 2.9e-5, 3.2e-5])

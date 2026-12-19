@@ -15,7 +15,7 @@ the figures. With the eigenvalues lambda_j of H, its right eigenvectors R_j and 
 
 each term the contribution of one dressed state: a Lorentzian of width -2 Im lambda_j when r_j is real, with a dispersive part when it is not.
 The broad dressed state, mostly the excited sublevel, and the narrow one, mostly g_b, interfere, and their sum vanishes near the two-photon
-resonance and peaks at the narrow resonance: the Fano profile. A motional transition n -> n' samples the spectrum at nu = E_n' - E_n, so that
+resonance and peaks at the narrow resonance: the Fano profile. A motional transition n -> n' samples the spectrum at nu = E_n - E_n', so that
 the carrier lies at nu = 0, the red sideband 1 -> 0, which cools, at nu = E_1 - E_0, and the blue sideband 0 -> 1 at nu = -(E_1 - E_0).
 
 Frequencies are angular, in rad/us, as in the models.

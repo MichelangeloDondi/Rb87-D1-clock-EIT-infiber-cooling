@@ -8,7 +8,7 @@ core/optics.py in the model of chapter 7, the evaluations at their optima, and t
     python tools/optics.py --collect             images/optics.json from the results, and the figures drawn from it
     python tools/optics.py --draw                the figures again from images/optics.json
     python tools/optics.py --summary             one line per evaluation on disk
-    python tools/optics.py --self-test           the tones of every evaluation against their definitions, planted both ways (seconds)
+    python tools/optics.py --self-test           the tones of every evaluation against their definitions, on passing and failing cases (seconds)
 
 Every search and every evaluation is written to tools/optics_results/CONFIG/ as soon as it ends, and an evaluation already there is
 skipped, so that a stopped run resumes from disk. The configurations are those of core.optics: present, present_pump, split and
@@ -544,7 +544,7 @@ def draw():
 
 # the self-test ------------------------------------------------------------------------------------------------------------------------------
 def self_test():
-    """the tones of each evaluation against their definitions, planted both ways, without any evolution"""
+    """the tones of each evaluation against their definitions, on passing and failing cases, without any evolution"""
     results = []
 
     def check(name, ok, detail=""):
@@ -576,7 +576,7 @@ def self_test():
             t0, _, _ = OP.split_variant(s, tones, 0.0)
             check("%s: the EOM rebuilt at E = 0 gives the optimum's tones" % config, OP.same_tones(tones, t0) is None)
             bad = [Tone(t.name, t.f_MHz, t.q, t.direction, t.rabi0_MHz * (1 + 1e-6)) if t.name == "backward -1" else t for t in t0]
-            check("%s: plant, a line of the EOM 1e-6 too strong is told apart" % config, OP.same_tones(tones, bad) is not None)
+            check("%s: failing case, a line of the EOM 1e-6 too strong is told apart" % config, OP.same_tones(tones, bad) is not None)
             t1, _, _ = OP.split_variant(s, tones, 0.1)
             carrier = [t for t in t1 if t.name == "backward +0"]
             rp = tones[1].rabi0_MHz
@@ -590,7 +590,7 @@ def self_test():
             t0, _, _ = OP.two_tone_variant(s, tones, f_pump)
             check("%s: the EOM's two tones rebuilt at zero error give the optimum's tones" % config, OP.same_tones(tones, t0) is None)
             bad, _, _ = OP.two_tone_variant(s, tones, f_pump + 1e-6)
-            check("%s: plant, the pump 1 Hz off is told apart" % config, config == "present" or OP.same_tones(tones, bad) is not None)
+            check("%s: failing case, the pump 1 Hz off is told apart" % config, config == "present" or OP.same_tones(tones, bad) is not None)
             te, _, _ = OP.two_tone_variant(s, tones, f_pump, E1=1e-12, E2=1e-12)
             check("%s: an RF error of 1e-12 rebuilds the control and the probe to 1e-9" % config,
                   abs(te[0].rabi0_MHz / tones[0].rabi0_MHz - 1) < 1e-9 and abs(te[1].rabi0_MHz / tones[1].rabi0_MHz - 1) < 1e-9)

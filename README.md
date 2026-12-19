@@ -10,7 +10,7 @@ The next measurements are the transport of the atoms into the core and their num
 
 ![EIT cooling of an atom in a fiber lattice](images/concept.png)
 
-*__Fig. 1. EIT cooling of an atom in the fiber lattice.__ (a) The control (+z, σ⁻) and the probe (−z, σ⁺) along the fiber and the field B. An atom sits in one site of the lattice. The two beams couple the clock states |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ to a common excited state. (b) The excitation spectrum at the optimum of chapter <!--v:concept_chapter-->7<!--/v-->, with a dark carrier and a narrow peak on the red sideband. Its unit S₀ = Ω_p²/Γ is the resonant scattering rate of the probe transition alone at weak drive. (c) ⟨n⟩ of one atom on the axis at this optimum from 200/30 µK (radial/axial) and its stationary value (dashed).*
+*__Fig. 1. EIT cooling of an atom in the fiber lattice.__ (a) The control (+z, σ⁻) and the probe (−z, σ⁺) along the fiber and the field B. An atom sits in one site of the lattice. The two beams couple the clock states |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ to a common excited state. (b) The excitation spectrum at the optimum of chapter <!--v:concept_chapter-->7<!--/v--> on a logarithmic scale, with a dark carrier and a narrow peak on the red sideband. An axial cooling transition samples it at +ω_z/2π and a heating one at −ω_z/2π. The dots give S/S₀ there and at the carrier. Its unit S₀ = Ω_p²/Γ is the resonant scattering rate of the probe transition alone at weak drive. (c) ⟨n⟩ of one atom on the axis at this optimum from 200/30 µK (radial/axial) and its stationary value (dashed).*
 
 ## Apparatus
 
@@ -32,7 +32,7 @@ The atoms are cooled in a magneto-optical trap (Fig. 4) and an optical molasses,
 
 *__Fig. 5. The fiber face.__ (a) Guided 1064 nm light in the test fiber of Fig. 6 under my microscope. (b) The core under a second camera ([processing](docs/APPARATUS.md#independent-imaging-of-the-test-fiber)). (c) The core in LED light under my microscope ([dimensions](docs/APPARATUS.md#the-guided-mode)).*
 
-The fiber in the vacuum chamber is about 1.5 m long. I designed and characterized the coupling at both of its ends and aligned it under a horizontal microscope of about 40× magnification, with the transmitted power read in real time. Its transmission at 1064 nm first exceeded 50 percent and fell to about 20 percent within six months ([guided mode](docs/APPARATUS.md#the-guided-mode)). In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission at 6.5 W (Figs. 6 and 7). At 10 W the transmission was slightly lower (Figs. 8 and 9).
+The fiber in the vacuum chamber is about 1.5 m long. I designed and characterized the coupling at both of its ends and aligned it under a horizontal microscope of about 40× magnification, with the transmitted power read in real time. Its transmission at 1064 nm first exceeded 50 percent and fell to about 20 percent within six months. This measurement includes the coupling at both ends, so it does not locate the loss ([guided mode](docs/APPARATUS.md#the-guided-mode)). In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission at 6.5 W (Figs. 6 and 7). At 10 W the transmission was slightly lower (Figs. 8 and 9).
 
 ![The guided 1064 nm light, against a Gaussian and a rounded hexagonal mode, with the residuals of both fits](images/apparatus/profiles/6.5W__20_3d.png)
 
@@ -229,7 +229,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ## Related work
 
 - [Rubidium 5S → 6S two-photon spectroscopy](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis): I designed, built and ran this experiment during a six-month visit to the unit of Professor Síle Nic Chormaic at OIST in 2025. Its analysis fits all the spectra jointly and plans with simulations how new measurements can improve and extend the results.
-- [Twinfit](https://github.com/MichelangeloDondi/twinfit): a Python package that tests a physical model against measurements. It fits all the records of a design jointly and ranks the terms that the model may lack. I wrote it for the analysis of the 5S → 6S spectra of Rb.
+- [Twinfit](https://github.com/MichelangeloDondi/twinfit): I developed a Python package that automates joint fitting, residual diagnostics and tests of proposed physical corrections. It grew out of the difficulty of separating broadening mechanisms in rubidium spectra.
 
 ## Citation
 
@@ -239,7 +239,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Author
 
-**Michelangelo Dondi.** Control and spectroscopy of atomic clouds through light-shift distributions. PhD candidate in AMO physics at the University of Bologna (project [CRYST³](https://www.cryst3.com)). Incoming research fellow at the University of Florence (project [TICTOCGRAV](https://cordis.europa.eu/project/id/772126)).
+**Michelangelo Dondi.** Cooling, control and spectroscopy of atomic clouds through light-shift distributions. PhD candidate in AMO physics at the University of Bologna (project [CRYST³](https://www.cryst3.com)). Incoming research fellow at the University of Florence (project [TICTOCGRAV](https://cordis.europa.eu/project/id/772126)).
 
 michelangelo.dondi@unibo.it · [ORCID 0009-0006-9050-2881](https://orcid.org/0009-0006-9050-2881) · [Teaching materials](https://github.com/MichelangeloDondi/Geometria_dal_piano_allo_spazio) · [Research profile](https://github.com/MichelangeloDondi)
 

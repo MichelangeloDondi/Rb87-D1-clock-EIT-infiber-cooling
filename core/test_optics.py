@@ -1,7 +1,7 @@
 """Tests of core/optics.py, the optics of docs/OPTICS.md, without any evolution: the modulation index and the orders of the EOM, the comb of
 two drives against the Bessel products, the present optics against chapter 7's four tones, the split optics against its definition, the
-selection rule that keeps |1,-1> dark to the pump through F' = 1, and the detection of near-resonant Raman pairs. Each check is planted:
-a broken input must make it fail."""
+selection rule that keeps |1,-1> dark to the pump through F' = 1, and the detection of near-resonant Raman pairs. Each check is run
+on a passing and on a failing input."""
 import os
 import sys
 import numpy as np
@@ -56,11 +56,11 @@ for config in OP.PUMPED_CONFIGS:
     report("%s: one dark-state pump, sigma- forward, on |1,0> -> |1',-1>, at rabi0 %.2f MHz" % (config, OP.PUMP_START),
            len(pump) == 1 and pump[0].q == -1 and pump[0].direction == 1 and abs(pump[0].rabi0_MHz / OP.PUMP_START - 1) < 1e-12
            and abs(pump[0].f_MHz - Q.model.S.transition_MHz(*OP.PUMPED)) < 1e-9)
-    # the selection rule: the pump reaches |1,-1> through F' = 2 alone, and a sigma+ pump would empty it through F' = 1 (plant)
+    # the selection rule: the pump reaches |1,-1> through F' = 2 alone, and a sigma+ pump would empty it through F' = 1 (failing case)
     lv = OP.pump_rates_by_level(Q.model, tp, 1, 0, (1, -1), "dark-state pump")
     wrong = [d1.Tone(t.name, t.f_MHz, +1, t.direction, t.rabi0_MHz) if t.name == "dark-state pump" else t for t in tp]
     lw = OP.pump_rates_by_level(Q.model, wrong, 1, 0, (1, -1), "dark-state pump")
-    report("%s: sigma- leaves |1,-1> dark through F' = 1, and a sigma+ pump would not (plant)" % config,
+    report("%s: sigma- leaves |1,-1> dark through F' = 1, and a sigma+ pump would not (failing case)" % config,
            set(lv) == {2} and lw.get(1, 0.0) > 100 * lv[2], "%s against %s" % (lv, lw))
 
 # the split optics: the probe is the order +1 of an EOM at the first zero of J0, whose carrier is absent, and the F = 2 repumper is the second
@@ -78,7 +78,7 @@ report("the split optics reach R = %g and the present optics stay at R = 0.5" % 
        abs(10 ** Q.upper[5] - OP.R_SPLIT_MAX) < 1e-9 and abs(10 ** P.upper[5] - 0.5) < 1e-9)
 
 # a near-resonant Raman pair is found and priced: a copy of the probe 10 kHz from it, on the control's sublevel, is a pair as strong as the
-# probe and the control, and the build refuses it (plant)
+# probe and the control, and the build refuses it (failing case)
 tones = list(s.tones(Q.model)[0])
 pairs = OP.raman_pairs(Q.model, tones, 1, 0)
 report("the split optics at chapter 7's settings have no pair within %g MHz of a two-photon resonance" % d1.SECULAR_MIN_MHZ, not pairs["near"])
@@ -98,6 +98,6 @@ try:
     Q.build(Planted(**{f: getattr(s, f) for f in s.__dataclass_fields__}), 2)
 except d1.SecularError:
     refused = True
-report("plant: a copy of the probe 10 kHz away is found as a strong pair and the build refuses it",
+report("failing case: a copy of the probe 10 kHz away is found as a strong pair and the build refuses it",
        near and near[0]["raman_ratio"] > OP.RAMAN_MAX and refused, "%s" % near[:1])
 finish()

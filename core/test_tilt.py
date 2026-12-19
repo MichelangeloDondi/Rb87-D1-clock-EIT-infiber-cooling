@@ -262,7 +262,8 @@ for fixed in (False, True):
            "%d tilted transverse points, %d averages, %d evaluations" % (len(tilted), len(averages), len(jobs)))
 
 # the pages and the field figure show the entries across the axis only when tilted_again has recorded the coherent model for both
-# protocols (core.pages.tilt_coherent): planted both ways on the stored study of chapter 7 and on the same study with the records
+# protocols (core.pages.tilt_coherent): the study of chapter 7 with the record for both protocols passes, and the same study with
+# the record for one protocol or for none fails
 from core import pages  # noqa: E402
 import copy  # noqa: E402
 stored7 = json.load(open(os.path.join(ROOT, FOLDERS[7], "results", "field.json"), encoding="utf-8"))
