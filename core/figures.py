@@ -1596,7 +1596,7 @@ def setup_figure(root):
     knots = np.linspace(-18.0, 18.0, 721)
     noise = np.interp(grid, knots, FLOOR * np.clip(1 + 0.3 * np.random.default_rng(5).standard_normal(knots.size), 0.1, None))
     ax4.plot(grid, sum(y / (1 + ((grid - x) / hw) ** 2) for x, y in lines) + noise, color=style.INK, lw=0.4, zorder=4)
-    ax4.text(9.2, 1.2e-3, "recorded sum", color=style.INK, fontsize=style.TEXT_MIN_PT, ha="left", va="center")
+    ax4.text(9.2, 1.2e-3, "simulated record", color=style.INK, fontsize=style.TEXT_MIN_PT, ha="left", va="center")
     ax4.set_yscale("log")
     ax4.set(xlim=(-18, 18), ylim=(1e-5, 3.0), xlabel="frequency from the control (GHz)", ylabel="relative power")
     ax4.yaxis.set_major_locator(LogLocator(base=10, numticks=6))

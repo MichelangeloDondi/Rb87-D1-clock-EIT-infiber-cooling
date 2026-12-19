@@ -81,7 +81,7 @@ def page_content():
     f = spectrum.of(PROBLEM, PROBLEM.settings(np.array(o["refinement"]["x"])))
     f2 = spectrum.d1(PROBLEM, PROBLEM.settings(np.array(o["refinement"]["x"])), 1)
     # the Fano profile, whose caption names the line of the second Lambda system in panel (e)
-    blocks.update(pages.fano_block(f, CHAPTER, 5, "fig5_fano", f2, split=True, second_line=SECOND_LINE))
+    blocks.update(pages.fano_block(f, CHAPTER, pages.FANO_NUMBER, "fig5_fano", f2, split=True, second_line=SECOND_LINE))
     readme.update(depth=pages.sci(f.cancellation()["depth"], 1), depth2=pages.sci(f2.cancellation()["depth"], 1),
                   depth_closed=pages.sci(f.without_decay().cancellation()["depth"], 1))
     blocks.update(pages.interference_block(f, f2, weights(o), CHAPTER, 6, "fig6_interference",
@@ -90,7 +90,7 @@ def page_content():
                                         "that begins at the optimum of chapter 5, at the clock field %.3f G," % par.CLOCK_FIELD_G))
     if os.path.exists(os.path.join(RESULTS, "field.json")):
         fd = field()
-        blocks.update(pages.field_block(fd, f, par.CLOCK_FIELD_G, CHAPTER, 7, "fig7_field", split=True, table=False))
+        blocks.update(pages.field_block(fd, f, par.CLOCK_FIELD_G, CHAPTER, 7, "fig7_field", split=True, table=False, f2=f2))
         # the optimum near zero field under the strongest noise along the axis of the field study, against the optimum at high field
         noisy = fd["fixed"]["averages"][-1]                       # with the tones held at their frequencies, as in a laboratory
         readme.update(noisy_sigma="%g" % noisy["sigma_mG"], noisy_n=pages.nval(noisy["axial"]),

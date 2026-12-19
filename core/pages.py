@@ -959,7 +959,8 @@ def optics_content(path):
         raise ValueError("the page states that the split optics lower <n> against the present ones")
     values.update(op_gain_present=factor(pr["n_10ms"] / pp["n_10ms"]), op_gain_split=factor(sp["n_10ms"] / spp["n_10ms"]),
                   op_zero_present=nval(pp["zero_pump"]), op_zero_split=nval(spp["zero_pump"]),
-                  op_split_gain=percent_text(100 * (1 - sp["n_10ms"] / pr["n_10ms"])), op_rsplit="%g" % op["r_split_max"])
+                  op_split_gain=percent_text(100 * (1 - sp["n_10ms"] / pr["n_10ms"])), op_rsplit="%g" % op["r_split_max"],
+                  op_split_n10=nval(sp["n_10ms"]))
     o = pp["optics"]
     if not (o["second_tone_MHz"] > 0 and abs(o["pump_MHz"] - pp["pump_line_MHz"]) < 1e-3 and pp["settings"]["aom_MHz"] < 0):
         raise ValueError("the page states that the pump is the line (0,+1) of the second drive, and that its return lies below it")
@@ -1705,7 +1706,7 @@ def chapter_content(problem, results, previous, chapter, split=False):
         readme.update({"at_default_" + st: sci(transfer[st]) for st in ("colder", "hotter") if st in transfer})
         readme.update({"gain_" + st: factor(transfer[st] / optima[st]["n_10ms"]) for st in ("colder", "hotter") if st in transfer and st in optima})
     from . import spectrum as SP
-    fano = fano_block(SP.of(problem, problem.settings(np.array(o["refinement"]["x"]))), chapter, 5, "fig5_fano",
+    fano = fano_block(SP.of(problem, problem.settings(np.array(o["refinement"]["x"]))), chapter, FANO_NUMBER, "fig5_fano",
                       SP.d1(problem, problem.settings(np.array(o["refinement"]["x"])), block=1)
                       if len(getattr(problem.model, "coherent", [])) > 1 else None, split=split)
     blocks = dict(parameters=par_table(chapter), optimum=optimum_table(o, held_names(problem, o), split), starts=starts_table(optima))
@@ -1874,6 +1875,7 @@ def _small(x):
 
 
 SEARCH_PRECISION = 1e-9   # 2|A|/S0 at a minimum found by core.spectrum.Fano.cancellation is resolved only to about this, in double precision
+FANO_NUMBER = 5            # the number of the figure of the Fano profile at the optimum, to which that at high field refers (chapters 6 to 8)
 
 
 def depth_text(x):
@@ -1913,11 +1915,20 @@ def lowest_text(f):
     return " The rate S = −2 Im A is lowest at ν/2π = %s kHz instead, where it is %s S₀." % (signed(low["nu_kHz"], 1), _small(low["S"]))
 
 
-def fano_block(f, chapter, number, image, second=None, split=False, second_line=None):
+def match_text(c):
+    """the moduli and the phases of the two amplitudes at the best cancellation c of a Fano profile (Fano.cancellation): equal and
+    opposite where both agree to the three digits the pages print, their ratio and their difference otherwise"""
+    if abs(c["ratio"] - 1) < 5e-4 and abs(c["phase"] - 1) < 5e-4:
+        return "the two amplitudes have equal moduli and opposite phases within 0.1 percent"
+    return "the moduli are in the ratio %.3f and the phases %.3f π apart" % (c["ratio"], c["phase"])
+
+
+def fano_block(f, chapter, number, image, second=None, split=False, second_line=None, like=None):
     """the generated section on the Fano profile (core.spectrum.Fano f) at the optimum: the figure of core.figures.fano_figure, its caption
     and the numbers it shows; with split, the two blocks fano and fano_text of a split page (_section). second_line, on a split page, names
     the line with which core.figures.fano_figure draws the spectrum of the second Lambda system (core.figures.SECOND), and the caption then
-    says so (chapter 6)"""
+    says so (chapter 6). like is the number of a figure of the same chapter that draws a Fano profile in the same panels: the caption and
+    the text then refer to it and do not explain the panels again (the optimum at high field)"""
     m = f.metrics()
     c = f.cancellation()
     _, _, names = f.poles()
@@ -1939,18 +1950,23 @@ def fano_block(f, chapter, number, image, second=None, split=False, second_line=
                "ν = +(E₁ − E₀)/ħ cools, and the blue sideband at ν = −(E₁ − E₀)/ħ heats. The arrow marks the full width at half maximum of "
                "the narrow peak.%s*"
                % (chapter, number, second_caption))
-    text = ("The broad resonance%s (mostly %s) %s the probe transition, shifted by the control. The narrow one (mostly %s) is the F = 2 "
-            "sublevel of the Λ system, which the control mixes with the excited state. The probe drives all of them from the same ground "
-            "state and back. Their amplitudes therefore add before the rate is taken, and the resonances form a Fano profile (a, b). "
-            "Below the narrow resonance its amplitude and that of the broad one%s have nearly opposite phases (d). Where their "
-            "moduli are equal they cancel (c), and the atom is dark. Above the narrow resonance its "
-            "phase has turned by π. There the amplitudes add and the narrow peak appears. The best cancellation lies at ν/2π = %s kHz. "
-            "There the moduli are in the ratio %.3f and the phases %.3f π apart, and 2|A|/S₀ falls to %s.%s\n\n"
+    if like is not None:
+        caption = ("*__Fig. %d.%d. The Fano profile of the dark state at the optimum, built from its resonances.__ The panels are those of "
+                   "Fig. %d.%d.%s*" % (chapter, number, chapter, like, second_caption))
+    explain = ("The broad resonance%s (mostly %s) %s the probe transition, shifted by the control. The narrow one (mostly %s) is the F = 2 "
+               "sublevel of the Λ system, which the control mixes with the excited state. The probe drives all of them from the same "
+               "ground state and back. Their amplitudes therefore add before the rate is taken, and the resonances form a Fano profile "
+               "(a, b). Below the narrow resonance its amplitude and that of the broad one%s have nearly opposite phases (d). Where their "
+               "moduli are equal they cancel (c), and the atom is dark. Above the narrow resonance its phase has turned by π. There the "
+               "amplitudes add and the narrow peak appears. "
+               % ("s" if several else "", " and ".join(broad), "are" if several else "is", names[-1], "s" if several else ""))
+    if like is not None:
+        explain = "The profile has the structure of that of Fig. %d.%d. " % (chapter, like)
+    text = (explain + "The best cancellation lies at ν/2π = %s kHz. There %s, and 2|A|/S₀ falls to %s.%s\n\n"
             "The narrow peak lies at ν/2π = %s kHz, %s kHz from the red sideband at %s kHz. It is %.2f S₀ high and γ/2π = %.1f kHz wide "
             "(full width at half maximum), %s Γ, whereas the probe transition alone is S₀ high and Γ wide. The spectrum is %.2f S₀ at "
             "the red sideband, %s S₀ at the blue sideband, a ratio of %s, and %s S₀ at the carrier (e)."
-            % ("s" if several else "", " and ".join(broad), "are" if several else "is", names[-1], "s" if several else "",
-               signed(c["nu_kHz"], 1), c["ratio"], c["phase"], depth_text(c["depth"]), lowest_text(f),
+            % (signed(c["nu_kHz"], 1), match_text(c), depth_text(c["depth"]), lowest_text(f),
                signed(m["peak_kHz"], 1), signed(m["peak_kHz"] - m["sideband_kHz"], 1), signed(m["sideband_kHz"], 1), m["height"],
                m["width_kHz"], _small(m["width_rel"]), m["red"], _small(m["blue"]), ratio_text(m["asymmetry"]), _small(m["carrier"])))
     if second is not None:
@@ -2081,11 +2097,12 @@ def interference_block(f, second, weights, chapter, number, image, paths=False, 
     return _section("interference", "The two Λ systems", image, caption, "%s\n\n%s\n\n%s" % (first, second_par, third), short)
 
 
-def field_block(field, f, clock_field_G, chapter, number, image, split=False, table=True):
+def field_block(field, f, clock_field_G, chapter, number, image, split=False, table=True, f2=None):
     """the generated section on the magnetic field: the figure of core.figures.field_figure, its caption and the numbers it shows, with the
     width of the narrow resonance from the Fano profile f; with split, the two blocks field and field_text of a split page (_section). Without
     table, the averages over the field noise are left to the panel of the figure that draws them, and the text quotes the ratios it needs
-    (noise_summary)"""
+    (noise_summary). With the Fano profile f2 of the second Lambda system, the field scale is its width: the scans re-tune the tones to
+    the clock pair at each field, so that the field moves the second system alone against the red sideband (chapter 0, Table 0.7)"""
     import numpy as np
     from . import structure
     from . import manifold
@@ -2144,8 +2161,11 @@ def field_block(field, f, clock_field_G, chapter, number, image, split=False, ta
                       if "other" in field["noise"] else "") if tilt else
                   "(c) Averaged over a quasi-static Gaussian field noise along the axis, against its rms. The dotted line is ⟨n⟩ without "
                   "noise."))
+    peak = "excitation spectrum"
+    if f2 is not None:
+        width, peak = f2.metrics()["width_kHz"], "second Λ system"
     text = ("Along the axis the field moves the two-photon resonance of the second Λ system against that of the clock pair by %.2f MHz/G. "
-            "The narrow peak of the excitation spectrum is γ/2π = %.1f kHz wide at half maximum. The cooling therefore changes on a field "
+            "The narrow peak of the %s is γ/2π = %.1f kHz wide at half maximum. The cooling therefore changes on a field "
             "scale of about %.0f mG. The scans "
             "around the optimum resolve it in steps of %g mG within ±%g mG and of %g mG within ±%g mG. At the settings of the optimum, "
             "%s Around the optimum at B = %s G, the table gives the offsets of the field at which ⟨n⟩ reaches a multiple of its value (b). "
@@ -2158,7 +2178,7 @@ def field_block(field, f, clock_field_G, chapter, number, image, split=False, ta
             "scale, an unshielded laboratory typically shows field noise of order 1 to 10 mG at the line frequency. A magnetic shield with "
             "active stabilization brings it to the order of 0.1 mG or below. The averages span this range with the rms values "
             "%s mG. %s"
-            % (abs(slope), width, abs(width / slope), 1e3 * steps["finest"][1], 1e3 * steps["finest"][0], 1e3 * steps["fine"][1],
+            % (abs(slope), peak, width, abs(width / slope), 1e3 * steps["finest"][1], 1e3 * steps["finest"][0], 1e3 * steps["fine"][1],
                1e3 * steps["fine"][0], wide, signed(B0, 3), within(1.1), within(2),
                ("\n\nA transverse field B_t tilts the quantization axis by arctan(B_t/|B|). Each beam is σ with respect to the fiber. With "
                 "respect to the field it also has a π component and a component of the opposite σ. These components open transitions out of the dark state. "
@@ -2567,7 +2587,7 @@ def highfield_block(problem, results, chapter, numbers, names, start_label):
                            % (rows[-1]["sigma_mG"], "along the axis or isotropic" if len(kinds) == 2 else "along the axis",
                               up(100 * worst, 1)))
     f_high = SP.of(problem, settings)
-    fano = fano_block(f_high, chapter, numbers["fano"], names["fano"], None, split=True)["fano_text"]
+    fano = fano_block(f_high, chapter, numbers["fano"], names["fano"], None, split=True, like=FANO_NUMBER)["fano_text"]
     fano = fano.replace("](../images/", "](images/").replace("The Fano profile of the dark state at the optimum, built",
                                                               "The Fano profile of the dark state at the optimum at high field, built")
     fano = fano.replace("![Fano profile of the dark state at the optimum]", "![Fano profile of the dark state at the optimum at high field]")
@@ -2821,7 +2841,7 @@ def trajectories_content(problem, results, previous, chapter, split=False):
                       summary=trajectories_summary(o, qs, prev, chapter, tr["trajectories"]), result=trajectories_result(o, tr, prev, qs, chapter))
         for part in (check_block(fixed, prev, qs, qs_orbits, chapter, 2, "fig2_check", split=True),
                      trajectory_block(tr, o, chapter, 6, "fig6_trajectories", split=True),
-                     fano_block(SP.of(problem, problem.settings(np.array(o["refinement"]["x"]))), chapter, 5, "fig5_fano",
+                     fano_block(SP.of(problem, problem.settings(np.array(o["refinement"]["x"]))), chapter, FANO_NUMBER, "fig5_fano",
                                 SP.d1(problem, problem.settings(np.array(o["refinement"]["x"])), block=1), split=True)):
             blocks.update(part)
         readme["T_axial"] = "%g" % par.STARTS["default"][1]
@@ -2830,7 +2850,7 @@ def trajectories_content(problem, results, previous, chapter, split=False):
         blocks = dict(parameters=par_table(chapter), optimum=optimum_table(o, held_names(problem, o)),
                       check=check_block(fixed, prev, qs, qs_orbits, chapter, 2, "fig2_check"),
                       trajectories=trajectory_block(tr, o, chapter, 6, "fig6_trajectories"),
-                      fano=fano_block(SP.of(problem, problem.settings(np.array(o["refinement"]["x"]))), chapter, 5, "fig5_fano",
+                      fano=fano_block(SP.of(problem, problem.settings(np.array(o["refinement"]["x"]))), chapter, FANO_NUMBER, "fig5_fano",
                                       SP.d1(problem, problem.settings(np.array(o["refinement"]["x"])), block=1)))
     # the validation: the atoms at rest against the master equation, and the numerical parameters
     times = np.array(fixed["times_us"])

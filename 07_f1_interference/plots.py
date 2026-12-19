@@ -152,7 +152,7 @@ def page_content():
         readme.update(start_low=pages.signed(min(ch.values()), 0), start_high=pages.signed(max(ch.values()), 0))
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     if os.path.exists(os.path.join(RESULTS, "field.json")):
-        blocks.update(pages.field_block(field(), f, par.CLOCK_FIELD_G, CHAPTER, 7, "fig7_field", split=True, table=False))
+        blocks.update(pages.field_block(field(), f, par.CLOCK_FIELD_G, CHAPTER, 7, "fig7_field", split=True, table=False, f2=f2))
         # the rms of a quasi-static field noise that doubles <n> after 10 ms with the tones held, here and in chapter 6, and the largest
         # relative difference between the two chapters
         # the isotropic noise only where both field studies carry the coherent model of a tilted field (core.pages.tilt_coherent)
