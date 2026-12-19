@@ -1176,7 +1176,8 @@ def headline_content(root):
         o8 = O.load(r8, "optimum.json")
         values.update(c8_prev=nval(previous_value(r8, o8)), c8_n10=nval(o8["n_10ms"]))
     # the fits of the photographs of the guided light that the README and docs/APPARATUS.md show (tools/fiber_figures.py): the best one,
-    # at 6.5 W, and one at 10 W in the same fiber, at a slightly lower transmission
+    # with the laser set to 6.5 W, and one with the laser at 10 W in the same fiber, at a slightly lower transmission. These are the output
+    # powers of the laser. The power in the fiber was much lower
     for key, name in (("mode", MODE_PHOTO), ("mode10", MODE_PHOTO_10W)):
         path = os.path.join(root, "images", "apparatus", "profiles", name + "_widths.json")
         if not os.path.exists(path):
@@ -1184,7 +1185,7 @@ def headline_content(root):
         with open(path, encoding="utf-8") as f:
             w = json.load(f)
         lh = w["logistic_hexagon"]
-        values.update({key + "_photo": "a photograph at %s W" % w["photograph"].split("W__")[0],
+        values.update({key + "_photo": "with the laser at %s W" % w["photograph"].split("W__")[0],
                        key + "_rms_g": "%.1f" % w["rms_residual_percent_of_peak"]["gaussian"],
                        key + "_rms_f": "%.1f" % w["rms_residual_percent_of_peak"]["logistic_hexagon"],
                        key + "_hratio": "%.2f" % w["hV_over_hS"], key + "_r0": "%.1f" % lh["r0_um"], key + "_s": "%.1f" % lh["s_um"],

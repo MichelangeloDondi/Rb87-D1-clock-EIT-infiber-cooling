@@ -8,9 +8,9 @@ I designed and built a 1064 nm optical conveyor belt to transport ⁸⁷Rb atoms
 
 The next measurements are the transport of the atoms into the core and their number and temperature there ([experimental steps](docs/APPLICATIONS.md#experimental-steps)). The prediction rests mainly on this temperature and on the polarization, mode profiles and back-reflection of the cooling light ([main assumptions](#main-assumptions)). [Residual heating](#residual-heating) lists what would raise ⟨n⟩ above this value, each source with a remedy and its cost.
 
-![EIT cooling of an atom in a fiber lattice](images/concept.png)
+![EIT cooling of ⁸⁷Rb atoms in the fiber lattice](images/concept.png)
 
-*__Fig. 1. EIT cooling of an atom in the fiber lattice.__ (a) The control (+z, σ⁻) and the probe (−z, σ⁺) along the fiber and the field B. An atom sits in one site of the lattice. The two beams couple the clock states |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ to a common excited state. (b) The excitation spectrum of a weak probe on the clock Λ system at the optimum of chapter <!--v:concept_chapter-->7<!--/v-->, on a logarithmic scale. It includes the paths of the probe through |2′,0⟩ and |1′,0⟩. The other tones enter only through their light shifts and the rate at which they empty |2,+1⟩. The second Λ system is not drawn ([Fig. 7.6](07_f1_interference/README.md#the-two-paths-of-each-λ-system)). The transition n = 1 → 0 samples the spectrum at +<!--v:concept_sideband-->299<!--/v--> kHz and cools. Its reverse samples it at −<!--v:concept_sideband-->299<!--/v--> kHz and heats. The dots give S/S₀ there and at the carrier. The unit S₀ = Ω_p²/Γ is the resonant scattering rate of the probe transition alone at weak drive. The red sideband is excited <!--v:concept_ratio-->834<!--/v--> times more strongly than the blue one. A three-level atom would be exactly dark at the two-photon resonance. The path through F′ = 1 and the emptying of |2,+1⟩ lift the lowest value to <!--v:concept_low-->4.8 × 10⁻⁵<!--/v--> S₀ at <!--v:concept_low_kHz-->+5.1<!--/v--> kHz. (c) ⟨n⟩ of one atom on the axis at this optimum from 200/30 µK (radial/axial) and its stationary value (dashed).*
+*__Fig. 1. EIT cooling of ⁸⁷Rb atoms in the fiber lattice.__ (a) The control (+z, σ⁻) and the probe (−z, σ⁺) along the fiber and the field B. The atoms sit in many sites of the lattice, at different distances from the axis. The two beams couple the clock states |F = 1, m_F = −1⟩ and |F = 2, m_F = +1⟩ to a common excited state. (b) The excitation spectrum of a weak probe on the clock Λ system at the optimum of chapter <!--v:concept_chapter-->7<!--/v-->, on a logarithmic scale. It includes the paths of the probe through |2′,0⟩ and |1′,0⟩. The other tones enter only through their light shifts and the rate at which they empty |2,+1⟩. The second Λ system is not drawn ([Fig. 7.6](07_f1_interference/README.md#the-two-paths-of-each-λ-system)). The transition n = 1 → 0 samples the spectrum at +<!--v:concept_sideband-->299<!--/v--> kHz and cools. Its reverse samples it at −<!--v:concept_sideband-->299<!--/v--> kHz and heats. The dots give S/S₀ there and at the carrier. The unit S₀ = Ω_p²/Γ is the resonant scattering rate of the probe transition alone at weak drive. The red sideband is excited <!--v:concept_ratio-->834<!--/v--> times more strongly than the blue one. A three-level atom would be exactly dark at the two-photon resonance. The path through F′ = 1 and the emptying of |2,+1⟩ lift the lowest value to <!--v:concept_low-->4.8 × 10⁻⁵<!--/v--> S₀ at <!--v:concept_low_kHz-->+5.1<!--/v--> kHz. (c) ⟨n⟩ of one atom on the axis at this optimum from 200/30 µK (radial/axial) and its stationary value (dashed).*
 
 ## Apparatus
 
@@ -32,26 +32,26 @@ The atoms are cooled in a magneto-optical trap (Fig. 4) and an optical molasses,
 
 *__Fig. 5. The fiber face.__ (a) Guided 1064 nm light in the test fiber of Fig. 6 under my microscope. (b) The core under a second camera ([processing](docs/APPARATUS.md#independent-imaging-of-the-test-fiber)). (c) The core in LED light under my microscope ([dimensions](docs/APPARATUS.md#the-guided-mode)).*
 
-The fiber in the vacuum chamber is about 1.5 m long. I designed and characterized the coupling at both of its ends and aligned it under a horizontal microscope of about 40× magnification, with the transmitted power read in real time. Its transmission at 1064 nm first exceeded 50 percent and fell to about 20 percent within six months. This measurement includes the coupling at both ends, so it does not locate the loss ([guided mode](docs/APPARATUS.md#the-guided-mode)). In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission at 6.5 W (Figs. 6 and 7). At 10 W the transmission was slightly lower (Figs. 8 and 9).
+The fiber in the vacuum chamber is about 1.5 m long. I designed and characterized the coupling at both of its ends and aligned it under a horizontal microscope of about 40× magnification, with the transmitted power read in real time. Its transmission at 1064 nm first exceeded 50 percent and fell to about 20 percent within six months. This measurement includes the coupling at both ends, so it does not locate the loss ([guided mode](docs/APPARATUS.md#the-guided-mode)). In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission with the laser set to 6.5 W (Figs. 6 and 7). With the laser at 10 W the transmission was slightly lower (Figs. 8 and 9). These are the output powers set on the laser. The power in the fiber was much lower, so that the camera did not saturate without neutral-density filters after the fiber.
 
 ![The guided 1064 nm light, against a Gaussian and a rounded hexagonal mode, with the residuals of both fits](images/apparatus/profiles/6.5W__20_3d.png)
 
 *__Fig. 6. The guided 1064 nm light at 96 to 97 percent transmission, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ The photograph (a to c), the two fits (d and e) and their residuals (f and g) ([details](docs/APPARATUS.md#transverse-intensity-profile)).*
 
 <details>
-<summary><b>The guided light along six cuts, and at 10 W (Figs. 7 to 9)</b></summary>
+<summary><b>The guided light along six cuts, and with the laser at 10 W (Figs. 7 to 9)</b></summary>
 
-![The profile of the guided light at 6.5 W along six cuts](images/apparatus/profiles/6.5W__20.png)
+![The profile of the guided light along six cuts, with the laser at 6.5 W](images/apparatus/profiles/6.5W__20.png)
 
-*__Fig. 7. The guided light at 6.5 W along six cuts.__ (a) The fitted hexagons and the cuts. (b to i) The residuals and the intensity along each cut.*
+*__Fig. 7. The guided light along six cuts, with the laser at 6.5 W.__ (a) The fitted hexagons and the cuts. (b to i) The residuals and the intensity along each cut.*
 
-![The guided light at 10 W in three dimensions](images/apparatus/profiles/10W__3_3d.png)
+![The guided light with the laser at 10 W, in three dimensions](images/apparatus/profiles/10W__3_3d.png)
 
-*__Fig. 8. The guided light at 10 W, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ As Fig. 6.*
+*__Fig. 8. The guided light with the laser at 10 W, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ As Fig. 6.*
 
-![The profile of the guided light at 10 W along six cuts](images/apparatus/profiles/10W__3.png)
+![The profile of the guided light along six cuts, with the laser at 10 W](images/apparatus/profiles/10W__3.png)
 
-*__Fig. 9. The guided light at 10 W along six cuts.__ As Fig. 7.*
+*__Fig. 9. The guided light along six cuts, with the laser at 10 W.__ As Fig. 7.*
 
 </details>
 

@@ -83,13 +83,13 @@ Where a feature of the scene carries as much power beside a wave vector as at it
 
 ## Transverse intensity profile
 
-Figs. 6 and 7 of the README compare <!--v:mode_photo-->a photograph at 6.5 W<!--/v--> of the guided 1064 nm light with two models. The photograph was taken in the 50 cm test fiber outside vacuum at 96 to 97 percent transmission ([before and after the fringe filter](#guided-mode-imaging)). The models are fitted by least squares to the image freed of its fringes. No pixel of the photographs at 6.5 and 10 W is saturated. The fits take the counts of the camera as proportional to the intensity. One is a two-dimensional elliptical Gaussian. The other is a flat-topped regular hexagon with rounded corners whose edge falls as a logistic function, I = H/[1 + exp((d − r₀)/s)].
+Figs. 6 and 7 of the README compare a photograph of the guided 1064 nm light with two models. It was taken <!--v:mode_photo-->with the laser at 6.5 W<!--/v--> in the 50 cm test fiber outside vacuum, at 96 to 97 percent transmission ([before and after the fringe filter](#guided-mode-imaging)). The powers of 6.5 and 10 W are those set on the laser, which it emits. The power in the fiber was much lower, so that the camera did not saturate without neutral-density filters after the fiber. The models are fitted by least squares to the image freed of its fringes. No pixel of either photograph is saturated. The fits take the counts of the camera as proportional to the intensity. One is a two-dimensional elliptical Gaussian. The other is a flat-topped regular hexagon with rounded corners whose edge falls as a logistic function, I = H/[1 + exp((d − r₀)/s)].
 
 Here d is the inscribed radius of the rounded hexagon through the point. This hexagon is a regular hexagon whose corners are circular arcs of radius κd. Every line of constant intensity is thus the same rounded hexagon, scaled. The line at half the height has the inscribed radius r₀ and the corner radius ρ = κr₀. The value κ = 0 gives sharp corners and κ = 1 a disk. Seven parameters are free. They are the two coordinates of the center, the height H and the size r₀. The others are the edge width s, the orientation and κ.
 
 The cuts run through the center of the hexagonal fit, along the directions of its vertices and of the midpoints of its sides. The cut panels show the sections of the two two-dimensional fits. The half-width h of each cut is taken at 1/e² of its own maximum.
 
-| Quantity at 6.5 W | Value |
+| Quantity, laser at 6.5 W | Value |
 |---|---|
 | Inscribed radius r₀ | <!--v:mode_r0-->15.9<!--/v--> ± 0.5 µm |
 | Edge width s | <!--v:mode_s-->2.5<!--/v--> ± 0.2 µm |
@@ -118,9 +118,9 @@ The panels of the two figures show the following.
 | Fig. 7 | (b), (c) | The residuals of the Gaussian and of the hexagonal fit, in percent of the peak |
 | Fig. 7 | (d) to (i) | The intensity along each cut with the sections of both fits, and under each the residuals of both |
 
-The waist and the divergence of the beam of the 1064 nm fiber laser (IPG Photonics) change with its pump current, and so with its output power. I used this dependence to fine-tune the transmission of the test fiber. At 10 W the transmission of the same fiber was slightly lower, and the guided light is rounder at the top. Figs. 8 and 9 of the README show it in <!--v:mode10_photo-->a photograph at 10 W<!--/v-->, as Figs. 6 and 7 show the light at 6.5 W. Its outer size is the same, the inscribed radius at 10 percent being <!--v:mode10_r10-->21.2<!--/v--> µm against <!--v:mode_r10-->21.4<!--/v--> µm. Its flat top is narrower, <!--v:mode10_r90-->8.7<!--/v--> µm at 90 percent against <!--v:mode_r90-->10.3<!--/v--> µm.
+The waist and the divergence of the beam of the 1064 nm fiber laser (IPG Photonics) change with its pump current, and so with its output power. I used this dependence to fine-tune the transmission of the test fiber. With the laser at 10 W the transmission of the same fiber was slightly lower, and the guided light is rounder at the top. Figs. 8 and 9 of the README show it in a photograph taken <!--v:mode10_photo-->with the laser at 10 W<!--/v-->. Its outer size is the same, the inscribed radius at 10 percent being <!--v:mode10_r10-->21.2<!--/v--> µm against <!--v:mode_r10-->21.4<!--/v--> µm. Its flat top is narrower, <!--v:mode10_r90-->8.7<!--/v--> µm at 90 percent against <!--v:mode_r90-->10.3<!--/v--> µm.
 
-| Quantity at 10 W | Value |
+| Quantity, laser at 10 W | Value |
 |---|---|
 | Inscribed radius r₀ | <!--v:mode10_r0-->15.0<!--/v--> ± 0.5 µm |
 | Edge width s | <!--v:mode10_s-->2.8<!--/v--> ± 0.2 µm |
@@ -130,7 +130,7 @@ The waist and the divergence of the beam of the 1064 nm fiber laser (IPG Photoni
 | Rms residual, Gaussian | <!--v:mode10_rms_g-->7.4<!--/v--> percent |
 | Ratio of the half-widths | <!--v:mode10_hratio-->1.05<!--/v--> |
 
-The corners have the same radius as at 6.5 W within the uncertainty. This photograph has a coarser scale than that at 6.5 W, so part of the softer edge may come from the imaging. The scales of both are 2.4 to 2.5 percent uncertain. They come from the fiber itself. The reference is either the circle inscribed in the core (49 µm across) or the period of the kagome lattice.
+The corners have the same radius as with the laser at 6.5 W within the uncertainty. This photograph has a coarser scale than the other, so part of the softer edge may come from the imaging. The scales of both are 2.4 to 2.5 percent uncertain. They come from the fiber itself. The reference is either the circle inscribed in the core (49 µm across) or the period of the kagome lattice.
 
 [`tools/fiber_figures.py`](../tools/fiber_figures.py) prepares the data of a photograph, fits it and draws its figures. Its widths files hold every fitted parameter with its uncertainty and the correlations of the hexagonal fit. Its self-test checks the fits on synthetic images. The repository stores the prepared crops in [`images/apparatus/profiles/data/`](../images/apparatus/profiles/data), from which `profile` repeats every fit and figure. The step `prepare` cuts these crops from the full photographs and the analysis of their fringes. It needs files that the repository does not store.
 

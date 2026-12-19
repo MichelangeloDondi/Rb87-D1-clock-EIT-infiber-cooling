@@ -1823,7 +1823,9 @@ def concept_figure(root):
         ax.add_patch(Rectangle((0.3, y0), 9.4, 0.8, color=style.LIGHT, lw=0))
     for z in np.arange(0.6, 9.5, 0.55):                                      # the sites of the lattice, not to scale
         ax.add_patch(Ellipse((z, 0.0), 0.32, 1.6, color=style.COLOR["lattice light"], alpha=0.35, lw=0))
-    ax.plot([4.45], [0.0], marker="o", ms=5, color=style.INK, zorder=5)
+    sites = np.arange(0.6, 9.5, 0.55)
+    for k, y in ((1, 0.25), (3, -0.3), (4, 0.35), (7, 0.32), (7, -0.3), (9, -0.35), (10, 0.2), (12, 0.38), (12, -0.05), (14, 0.35), (15, -0.25)):
+        ax.plot([sites[k]], [y], marker="o", ms=3.5, color=style.INK, zorder=5)   # atoms in many sites, at several distances from the axis
     ax.add_patch(style.Arrow((0.6, 0.65), (9.4, 0.65), color=style.COLOR["control"], lw=1.2))
     ax.add_patch(style.Arrow((9.4, -0.65), (0.6, -0.65), color=style.COLOR["probe"], lw=1.2, linestyle=style.DASHED))
     ax.add_patch(style.Arrow((6.8, 2.6), (9.4, 2.6), color=style.INK, lw=1.0))
@@ -1831,7 +1833,7 @@ def concept_figure(root):
     ax.text(0.4, 2.6, "hollow-core fiber", fontsize=style.TEXT_MIN_PT, va="center")
     ax.text(5.0, 0.95, "control, +z, σ⁻", fontsize=style.TEXT_MIN_PT, color=style.COLOR["control"], ha="center", va="bottom")
     ax.text(5.0, -0.95, "probe, −z, σ⁺", fontsize=style.TEXT_MIN_PT, color=style.COLOR["probe"], ha="center", va="top")
-    ax.text(5.0, -2.75, "1064 nm lattice, ⁸⁷Rb atom in one site", fontsize=style.TEXT_MIN_PT, ha="center", va="center")
+    ax.text(5.0, -2.75, "⁸⁷Rb atoms in the sites of the 1064 nm lattice", fontsize=style.TEXT_MIN_PT, ha="center", va="center")
     style.panel(ax, "a", x=0.02, y=0.98)
     ax2 = fig.add_axes([0.43, 0.2, 0.29, 0.62])
     w = 2.2 * f.sideband

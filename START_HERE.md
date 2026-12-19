@@ -6,7 +6,7 @@ This guide covers the cooling model, the numerical workflow and the checks requi
 
 <img src="images/concept.png" alt="EIT cooling of one atom in a site of the fiber lattice" width="760">
 
-*__README, Fig. 1. EIT cooling of an atom in the fiber lattice.__ The control and the probe counter-propagate along the fiber (a). Their dark state leaves the carrier dark and puts a narrow resonance on the red sideband of the axial motion (b), so that ⟨n⟩ falls in a few milliseconds (c). [Chapter 0](00_theory/README.md) derives the excitation spectrum and cooling rates.*
+*__README, Fig. 1. EIT cooling of ⁸⁷Rb atoms in the fiber lattice.__ The control and the probe counter-propagate along the fiber (a). Their dark state leaves the carrier dark and puts a narrow resonance on the red sideband of the axial motion (b), so that ⟨n⟩ falls in a few milliseconds (c). [Chapter 0](00_theory/README.md) derives the excitation spectrum and cooling rates.*
 
 <img src="images/setup.png" alt="The optics of the cooling light, the loading of the atoms into the fiber and the end face of the fiber" width="760">
 
