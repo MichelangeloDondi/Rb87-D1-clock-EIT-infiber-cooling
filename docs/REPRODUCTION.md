@@ -58,7 +58,7 @@ The first optimization to try is chapter 2, which takes about 25 minutes on eigh
 | 9 | about two days for the default initial temperature | 8 | about 1 GB |
 | 10 | about nine hours for the default initial temperature | 8 | up to 1.1 GB |
 | 11 | about two hours | 10 | below 0.6 GB |
-| 12 | about 90 minutes | 10 | below 0.6 GB |
+| 12 | about two hours | 10 | below 0.6 GB |
 | 13 | about 20 minutes | 10 | below 0.6 GB |
 | [`tools/worth.py`](../tools/worth.py) | about 5 minutes | 10 | below 0.6 GB |
 | [`tools/cloud_cases.py`](../tools/cloud_cases.py) | about 10 minutes | 10 | below 0.6 GB |

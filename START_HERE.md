@@ -26,14 +26,15 @@ This guide covers the cooling model, the numerical workflow and the checks requi
 | 4 | Chapters [3](03_d1_manifold/README.md) and [4](04_eom_aom/README.md) | the real atom (all sixteen D1 sublevels) and the real optics (one laser, an electro-optic and an acousto-optic modulator) |
 | 5 | [`DESIGN.md`](DESIGN.md) and [the modulators](docs/MODULATORS.md) | why the apparatus and the model are set up as they are, which alternatives the planned chapters compute, and how one laser gives the four tones |
 | 6 | the other chapters, each adding one effect | for one atom on the axis, [2](02_lattice_motion/README.md) the lattice site, [5](05_stark_zeeman/README.md) the Zeeman and Stark shifts, [6](06_second_dark_state/README.md) the second dark resonance and [7](07_f1_interference/README.md) the paths through F′ = 1. For a cloud in the core, [8](08_cloud/README.md) the thermal cloud frozen across the core, [9](09_radial_motion/README.md) its radial orbits and [10](10_trajectories/README.md) the quantum trajectories along them |
-| 7 | [the next chapter](planned/14_decay_interference.md) and [`planned/`](planned/README.md) | the interference of the decay channels, and the other planned chapters, each with a page that states its question and its plan |
-| 8 | the pages of [`docs/`](docs) | the optima of the chapters, the apparatus and the guided mode, the approximations, the limitations, the measurements that test the model, the applications and the reproduction |
+| 7 | Chapters [11](11_d2_line/README.md), [12](12_pump_laser/README.md) and [13](13_second_drive/README.md) | the D2 line beside the D1 line, on the axis and in the moving cloud. A pump then empties \|1,0⟩, first from an additional laser and then from a second tone on the EOM |
+| 8 | [the next chapter](planned/14_decay_interference.md) and [`planned/`](planned/README.md) | the interference of the decay channels, and the other planned chapters, each with a page that states its question and its plan |
+| 9 | the pages of [`docs/`](docs) | the optima of the chapters, the apparatus and the guided mode, the approximations, the limitations, the measurements that test the model, the applications and the reproduction |
 
 Each chapter is one page, its `README.md`. It opens with the result and the table of its optimal settings. One section per topic follows, each with its figures and text. The next section lists the topics. Beside the page stand two others. `APPENDIX.md` holds the derivations and the model details, and `VALIDATION.md` shows how each number was checked. The theory has no number and no optimum. Its `README.md` gives an overview, and each of its seven parts has a page of its own. They build the subject one step at a time, from the two-level atom to the D1 line of ⁸⁷Rb. Its appendix holds the longer derivations.
 
 ## Chapter structure
 
-A chapter page opens with what the chapter adds to the model, its result and the table of its optimal settings. Sections with their figures follow in the same order in chapters 3 to 7, drawn by the same code. Chapters 8 to 10 keep this order where their subject allows. They add sections of their own for the cloud, the radial motion and the trajectories.
+A chapter page opens with what the chapter adds to the model, its result and the table of its optimal settings. Sections with their figures follow in the same order in chapters 3 to 7, drawn by the same code. Chapters 8 to 10 keep this order where their subject allows. They add sections of their own for the cloud, the radial motion and the trajectories. Chapters 11 to 13 compare the two lines and the ways to pump, and each follows its own question.
 
 | | section | content |
 |--:|:--|:--|
@@ -75,7 +76,7 @@ python3.12 -m venv .venv
 
 The commands that run the code call the interpreter of the virtual environment, `.venv/bin/python`. On Windows `py -3.12 -m venv .venv` creates it, and its interpreter is `.venv\Scripts\python`. The docstrings of `run.py` and `config.py` write a bare `python`. It means the same interpreter once `source .venv/bin/activate` has run in the shell.
 
-Every chapter stores its results, so its checks take from 1 s (the theory) to about half an hour (chapter 9) on the continuous integration of the repository. The whole suite takes from about 20 min to an hour. The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum. A full recomputation of every result takes about 104 hours, since the chapters run one after the other. One chapter takes from under a minute (the theory) to about two days (chapter 9), and the table in [Reproduction](docs/REPRODUCTION.md) lists the time of each. Before a long run, time one evaluation and check the memory. A run holds the number of processes times the memory per process.
+Every chapter stores its results, so its checks take from 1 s (the theory) to about half an hour (chapter 9) on the continuous integration of the repository. The whole suite takes from about 20 min to an hour. The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum. A full recomputation of every result takes about 108 hours, since the chapters run one after the other. One chapter takes from under a minute (the theory) to about two days (chapter 9), and the table in [Reproduction](docs/REPRODUCTION.md) lists the time of each. Before a long run, time one evaluation and check the memory. A run holds the number of processes times the memory per process.
 
 **`run.py` without arguments overwrites the stored results.** It reruns the stages of its chapter in the order that produced them. In chapters 1 to 10 this takes from about 25 minutes to about two days. An interrupted run leaves some files of `results/` new and the others old. Run one stage at a time instead, as [Reproduction](docs/REPRODUCTION.md#running-one-stage) explains. Git restores the tracked files of a chapter folder, here those of chapter 7:
 
@@ -107,11 +108,14 @@ A few settings of the model are outside `config.py`.
 | the figures and pages of chapters 2 to 10 | the same optimum | each `plots.py` |
 | the figures of the theory | the optima of chapters 6 and 7 | `CH6` and `CH7` in [`theory/plots.py`](theory/plots.py) |
 | the stage `evaluate` of chapter 10 | the optimum of chapter 8 | `CHAPTER8` in [`10_trajectories/run.py`](10_trajectories/run.py) |
+| the clouds of chapter 11 | the optimum of chapter 10, for the D1 line near zero field | `candidates` in [`11_d2_line/run.py`](11_d2_line/run.py) |
+| chapter 12 | the optimum of chapter 10 and the cloud of the D2 line of chapter 11 | `base` in [`12_pump_laser/run.py`](12_pump_laser/run.py) |
+| chapter 13 | the map, the search and the final clouds of chapter 12 | `laser_settings` in [`13_second_drive/run.py`](13_second_drive/run.py) |
 | the README, `DESIGN.md` and the pages in `docs/` | the results of chapters 7 to 10 in their text, and the optimum of every chapter in the README's table and figures | [`core/pages.py`](core/pages.py) |
 
 The stage `evaluate` of chapters 9 and 10 writes `results/evaluation.json`. The repository does not store this file, so the stage runs before its result can be read.
 
-A change to one of chapters 1 to 9 therefore leaves every later chapter out of date. The figure checks of the next chapter fail, because its figures record the optimum they were drawn from. Redrawing them clears this failure. The results of that chapter still belong to the old optimum. Only chapter 10 compares its stored results with the current optimum of the chapter before ([`core/chapter.py`](core/chapter.py)). After a change to chapter k, recompute chapters k to 10 in order. Redraw the theory with its `plots.py` when chapter 6 or 7 has changed.
+A change to one of chapters 1 to 9 therefore leaves every later chapter out of date. The figure checks of the next chapter fail, because its figures record the optimum they were drawn from. Redrawing them clears this failure. The results of that chapter still belong to the old optimum. Only chapter 10 compares its stored results with the current optimum of the chapter before ([`core/chapter.py`](core/chapter.py)). After a change to chapter k, recompute chapters k to 13 in order. Redraw the theory with its `plots.py` when chapter 6 or 7 has changed.
 
 **Try one change.** Set `TRAP_POWER_W` in `config.py` to 0.6 W instead of 0.5 W. Then run the checks of chapter 1, which take about 10 s:
 
@@ -137,7 +141,7 @@ git checkout -- config.py
 
 | topic | in this study |
 |:--|:--|
-| the atom | ⁸⁷Rb on the D1 line, cooled on the Λ system \|1,−1⟩–\|2′,0⟩–\|2,+1⟩ of the clock pair used in trapped-atom clocks. The two-photon resonance of this pair is insensitive to the magnetic field to first order at <!--v:clock_field2-->3.23<!--/v--> G |
+| the atom | ⁸⁷Rb on the D1 line, and on the D2 line in chapters 11 to 13, cooled on the Λ system \|1,−1⟩–\|2′,0⟩–\|2,+1⟩ of the clock pair used in trapped-atom clocks. The two-photon resonance of this pair is insensitive to the magnetic field to first order at <!--v:clock_field2-->3.23<!--/v--> G |
 | the trap | one site of a 1064 nm lattice inside a hollow-core fiber, ω_z/2π ≈ <!--v:start_wz-->301<!--/v--> kHz along the axis |
 | the figure of merit | the mean axial occupation ⟨n⟩ after 10 ms from the default initial temperature, and up to chapter 7 also from a colder and a hotter one |
 | the method | each chapter adds one piece of physics, re-optimizes the settings, and reports how much the result moved |
@@ -165,7 +169,7 @@ git checkout -- config.py
 |:--|:--|
 | panel (a) | the scheme and its legend, and from chapter 4 on the settings of the modulators above the scheme |
 | panels (b) to (e) | each hyperfine level enlarged on a megahertz scale, read at the right. They show the Zeeman splitting, the lattice Stark shift and the detuning of every virtual level directly. They repeat the arrows that reach the virtual levels with the slope they have in (a) |
-| colors | each tone has one color in every chapter: the control blue, the probe bluish green, the F = 1 repumper indigo and the F = 2 repumper olive |
+| colors | each tone has one color in every chapter: the control blue, the probe bluish green, the F = 1 repumper indigo, the F = 2 repumper olive and the pump of chapters 12 and 13 light blue |
 | arrows | solid arrows are forward, dashed arrows backward. Arrow width is proportional to the Rabi frequency, and an arrow that drives both F′ = 1 and F′ = 2 has the quadrature sum of the two |
 | letters | each arrow carries a letter at its virtual level and again under its ground sublevel. The letters of coinciding virtual levels stand side by side, the shared level dashed in the colors of its tones in turn |
 | table | the table under the scheme, part of the figure, lists each arrow as its letter and excited hyperfine level (a2: arrow a on F′ = 2). It gives the Rabi frequency and the detuning of each arrow. The detuning has two parts. One is the detuning from the transition shifted by the field and the trap light. The other is that shift. |
@@ -225,6 +229,7 @@ Each chapter from 1 to 9 minimizes ⟨n⟩ after 10 ms separately for each initi
 |:--|:--|
 | **chapter 1** | a map of ⟨n⟩ over the detuning and the probe ratio, with the light shift of the narrow dressed state optimized at each point. The best map point is then refined in all four settings with the Nelder–Mead method ([`core/optimize.py`](core/optimize.py)) |
 | **from chapter 2 on** | a parallel compass search ([`core/manifold.py`](core/manifold.py)) in d coordinates defined in each chapter's appendix. Among them are log Δ, the logarithm of the probe ratio, the offset ε of the narrow resonance from the red sideband and the two-photon detuning. Each iteration evaluates the 2d points x ± hᵢeᵢ in parallel. It moves to the best one if it lowers log⟨n⟩ by more than 10⁻⁴, and otherwise halves all steps. The search ends when every step is below its tolerance. From chapter 5 on, a step doubles when a move repeats the previous one along the same coordinate and in the same direction. It grows up to eight times its first value |
+| **chapters 11 to 13** | on the axis a compass round whose parabolas give a joint step ([`core/search.py`](core/search.py)), at each field. In the moving cloud rounds of trajectories, which rank the settings by ⟨n⟩ averaged between 7 and 10 ms |
 | **starting points** | the default search starts at the optimum of the previous chapter, expressed in the new coordinates. This point is also the comparison each chapter reports. The colder and hotter searches start at the default optimum with steps four times smaller, and so does a chapter whose refinement is small. The stored search of chapter 9 began instead at an earlier optimum of its own, recorded with its results, which `run.py refine` repeats ([Appendix 9C](09_radial_motion/APPENDIX.md#c-search)) |
 | **long valleys and second basins** | a search stops after 60 iterations. If it stopped while still moving, `run.py resume` continues it. Where ⟨n⟩ has a second basin, `run.py restart` searches again from a point in it and keeps the better optimum. Every stored optimum records its full path and the other optimum, if any |
 | **determinism** | the searches of chapters 1 to 9 contain no random element: the same code, settings and starting point give the same path on the same platform. The trajectories of chapter 10 draw their random numbers from fixed seeds. A repeated run agrees with the stored one within its standard errors, since rounding moves the times of some jumps ([Appendix 10D](10_trajectories/APPENDIX.md#d-statistics)). The checks of chapters 1 to 9 recompute ⟨n⟩ at the stored optimum to a relative 10⁻⁶. Those of chapter 10 compare its trajectories with the master equation within three standard errors |
@@ -248,7 +253,7 @@ The shared code:
 |---|---|
 | [`config.py`](config.py) | modeling choices: lattice, initial temperatures, cooling time, device limits |
 | [`core/constants.py`](core/constants.py) | physical constants and atomic data, with sources |
-| [`core/structure.py`](core/structure.py) | 5S₁/₂ and 5P₁/₂ sublevels from the joint diagonalization of the hyperfine, Zeeman and Stark terms, and their dipole matrix elements |
+| [`core/structure.py`](core/structure.py) | 5S₁/₂, 5P₁/₂ and 5P₃/₂ sublevels from the joint diagonalization of the hyperfine, Zeeman and Stark terms, and their dipole matrix elements |
 | [`core/trap.py`](core/trap.py) | LP01 mode, lattice depth, axial frequency, Lamb–Dicke parameter, Rabi frequency of a guided beam |
 | [`core/parameters.py`](core/parameters.py) | apparatus and study parameters, with the chapter in which each enters |
 | [`core/dressed.py`](core/dressed.py) | closed-form EIT cooling results in the dressed-state picture (theory) |
@@ -257,13 +262,13 @@ The shared code:
 | [`core/lindblad.py`](core/lindblad.py) | matrix-free master-equation solver: stationary state, slow eigenvalues and time evolution, for full or block-diagonal density matrices |
 | [`core/motion.py`](core/motion.py) | axial motion: harmonic oscillator (chapter 1) and lattice-site bound states (chapter 2 on) |
 | [`core/threelevel.py`](core/threelevel.py) | three-level model of chapters 1 and 2 |
-| [`core/d1.py`](core/d1.py) | D1-manifold model from chapter 3 on: sixteen sublevels driven by a set of tones, coherent Λ blocks, eliminated off-resonant couplings, and the settings of each chapter |
+| [`core/d1.py`](core/d1.py) | D1-manifold model from chapter 3 on: sixteen sublevels driven by a set of tones, coherent Λ blocks, eliminated off-resonant couplings, and the settings of each chapter. From chapter 11 on it also holds the D2 line, and all 24 sublevels in one density matrix |
 | [`core/optimize.py`](core/optimize.py) | map, refinement, tolerance scans and validation of chapter 1 |
 | [`core/manifold.py`](core/manifold.py) | the same from chapter 2 on, with the parallel compass search |
 | [`core/optics.py`](core/optics.py) | the four configurations of the cooling light on the fiber axis of [`docs/OPTICS.md`](docs/OPTICS.md), with and without the dark-state pump, in the model of chapter 7 |
 | [`core/cloud.py`](core/cloud.py) | the frozen cloud of chapter 8: the sites across the core, their thermal weights and the model of each |
 | [`core/orbits.py`](core/orbits.py) | the radial orbits of chapter 9 and the quasi-static description of an atom moving along one |
-| [`core/trajectories.py`](core/trajectories.py) | the quantum trajectories of chapter 10 along the orbits, with the transverse recoil |
+| [`core/trajectories.py`](core/trajectories.py) | the quantum trajectories of chapter 10 along the orbits, with the transverse recoil, and those of the D2 line with the whole tensor light shift |
 | [`core/search.py`](core/search.py) | the search of chapter 11, a compass round whose parabolas also give a joint step, which needs tens of evaluations |
 | [`core/ensemble.py`](core/ensemble.py) | the trajectories of chapter 10 at many settings, with fewer levels and radii, for the chapters that follow it |
 | [`core/pumping.py`](core/pumping.py) | the pump of \|1,0⟩ in the moving cloud, from an additional laser or from a second tone on the EOM |
@@ -282,6 +287,9 @@ The shared code:
 | [`tools/camera_palette.txt`](tools/camera_palette.txt) | the false colors in which the camera saved the photographs of the guided light, one RGB triple per count from 0 to 255, read by `tools/fiber_figures.py` |
 | [`tools/thermometry.py`](tools/thermometry.py) | the sideband thermometry of [`docs/THERMOMETRY.md`](docs/THERMOMETRY.md): the Raman spectrum of the cloud of chapter 10 before and after the cooling, and the ratio of its sidebands, with a self-test |
 | [`tools/optics.py`](tools/optics.py) | the searches, evaluations and figures of [`docs/OPTICS.md`](docs/OPTICS.md): the optima of the four configurations of the light, their heat per ground sublevel, their tolerances and their field windows, with a self-test |
+| [`tools/worth.py`](tools/worth.py) | the settings of chapters 4 to 10 followed in the quantum trajectories, with the computing time of each search ([the worth of each model](docs/CHAPTERS.md#worth-of-each-model)) |
+| [`tools/cloud_cases.py`](tools/cloud_cases.py) | the moving cloud for other mode radii, lattice powers and starts ([limitations](docs/LIMITATIONS.md#the-mode-radius-the-lattice-and-the-start)) |
+| [`tools/estimates.py`](tools/estimates.py) | the size of six effects that no chapter includes ([limitations](docs/LIMITATIONS.md#small-omitted-effects)) |
 
 The slow test of the radial force runs with:
 
@@ -298,14 +306,14 @@ A new chapter reuses the shared code. Its numbers, figures and pages then cannot
 3. **`plots.py`** draws the standard figures and builds the page content. On a page, each generated table and each generated number is enclosed in a pair of HTML comments that carry its name (see the source of any chapter page). Neither is edited by hand.
 4. **`checks.py`** calls the checks of [`core/chapter.py`](core/chapter.py) and adds the checks specific to the chapter.
 
-The two templates call these functions of the shared code.
+The three templates call these functions of the shared code.
 
-| | one atom on the axis (chapters 2 to 7) | a cloud in the core (chapter 10) |
-|:--|:--|:--|
-| the model | a problem class such as `core.d1.CombProblem` | `core.orbits.OrbitProblem` |
-| `run.py` | the stages of [`core/manifold.py`](core/manifold.py): `run_optimum` for each initial temperature, then `run_map`, `run_validation`, `run_transfer` and `run_previous` | the stages of [`core/trajectories.py`](core/trajectories.py): `run_optimum`, `run_map`, `run_validation`, `run_previous`, `run_fixed` and `run_evaluate` |
-| `plots.py` | `core.figures.manifold_figures` and `core.pages.manifold_content` | `core.figures.trajectory_figures` and `core.pages.trajectories_content` |
-| `checks.py` | `core.chapter.manifold` | `core.chapter.trajectories` |
+| | one atom on the axis (chapters 2 to 7) | a cloud in the core (chapter 10) | a comparison in the moving cloud (chapters 12 and 13) |
+|:--|:--|:--|:--|
+| the model | a problem class such as `core.d1.CombProblem` | `core.orbits.OrbitProblem` | `core.pumping.PumpProblem`, or `core.ensemble.problem` without a pump |
+| `run.py` | the stages of [`core/manifold.py`](core/manifold.py): `run_optimum` for each initial temperature, then `run_map`, `run_validation`, `run_transfer` and `run_previous` | the stages of [`core/trajectories.py`](core/trajectories.py): `run_optimum`, `run_map`, `run_validation`, `run_previous`, `run_fixed` and `run_evaluate` | stages of its own that call `core.ensemble.evaluate`, with every part saved in `units/` when it ends |
+| `plots.py` | `core.figures.manifold_figures` and `core.pages.manifold_content` | `core.figures.trajectory_figures` and `core.pages.trajectories_content` | figures and tables of its own, passed to `core.pages.sync_all` |
+| `checks.py` | `core.chapter.manifold` | `core.chapter.trajectories` | `core.chapter.refinement` |
 
 **The parts of a page.** `PAGES` in each `plots.py` names the parts of its content as the pages `details/X.md` of a split layout. No folder `details/` exists. [`core.pages.fold`](core/pages.py) places every part in `README.md`, `APPENDIX.md` or `VALIDATION.md` and rewrites its links. The theory names its pages directly, since each of its parts stands on a page of its own (`PART_PAGES` in [`core/pages.py`](core/pages.py)).
 

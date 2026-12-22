@@ -611,7 +611,8 @@ PARTS = (
      ("08_cloud", "09_radial_motion", "10_trajectories")),
     ("Part IV. The D2 line and optical pumping",
      "The same four tones on the D2 line, compared with the D1 line on the axis and in the moving cloud. Further light then empties |1,0⟩ and "
-     "|1,+1⟩ into the clock pair.",
+     "|1,+1⟩ into the clock pair. The values are those of the moving cloud, on the D2 line for chapter 11 and on the D1 line with the pump at "
+     "the clock field for chapters 12 and 13.",
      ("11_d2_line", "12_pump_laser", "13_second_drive")),
     ("Part V. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
@@ -759,7 +760,7 @@ def chapters_block(root, planned_parts=False):
                     temps = ", ".join("%g/%g" % par.STARTS[st] for st in (("colder", "default", "hotter") if three else ("default",))) + " µK"
                 elif os.path.exists(os.path.join(results, "headline.json")):      # a chapter outside the progression of chapters 1 to 10
                     o = O.load(results, "headline.json")
-                    n10 = pm(o["n_10ms"], o["sem"]) if "sem" in o else nval(o["n_10ms"])
+                    n10 = "(%.1f ± %.1f) × 10⁻²" % (100 * o["n_10ms"], 100 * o["sem"]) if "sem" in o else nval(o["n_10ms"])
                     P0, temps = excited(o["P0_10ms"]), "%g/%g µK" % par.STARTS[o["start"]]
                 out.append("| %s | [%s](%s/README.md) | %s | %s | %s |" % (number, head, chapter, n10, P0, temps))
         out.append("")
@@ -1811,7 +1812,7 @@ def _setup_content(root):
             "| only the bound levels: the start restricted to them, an atom recoiled above them lost | every chapter | %s |"
             % col(lambda st, T: "highest bound level populated at %s of the lowest. Lost in 10 ms: %s" % (sci(np.exp(-top / (k.KHZ_PER_UK * T[1])), 0),
                                                                                        lost_text(lost[st]))),
-            "| atoms on the fiber axis, at the bottom of a site | chapters 1 to 7, while chapters 8 to 10 distribute the atoms across the core | %s |"
+            "| atoms on the fiber axis, at the bottom of a site | chapters 1 to 7, while the clouds from chapter 8 on fill the core | %s |"
             % col(lambda st, T: "radial rms size %.1f µm" % trap.radial_spread(T[0])),
             "| radial motion not cooled | every chapter | %s |"
             % col(lambda st, T: "about %.0f radial quanta" % radial_occupation(T[0], wr))]
@@ -3569,13 +3570,13 @@ def chapter_pages(directory):
 
 CAPTION = re.compile(r"^\*(?:__)?(Fig\.|Table) (V?(?:\d+|T)\.\d+)\. (.*?)\*?$")     # a figure's caption opens with its bold title
 QUESTIONS = (            # (question, the generated blocks or headings that answer it, in order of preference, and a page of the repository)
-    ("optimum settings", ("optimum",), None),
+    ("optimum settings", ("optimum", "optima", "settings", "options"), None),
     ("Rabi frequencies and detunings of every transition", ("transitions", "optimum"), None),
     ("light shifts and scattering rates", ("processes_text", "processes"), None),
     ("Fano profile and the two Λ systems", ("fano_text", "fano"), None),
-    ("magnetic field and field noise", ("field_text", "field"), None),
-    ("initial temperatures and initial states", ("starts_text", "starts"), ("docs/APPROXIMATIONS.md", "approximations")),
-    ("convergence and numerical checks", ("truncation", "routes"), None),
+    ("magnetic field and field noise", ("field_text", "field", "#the magnetic field"), None),
+    ("initial temperatures and initial states", ("starts_text", "starts", "reach"), ("docs/APPROXIMATIONS.md", "approximations")),
+    ("convergence and numerical checks", ("truncation", "routes", "numerics", "fast"), None),
     ("reproduction commands", ("#reproduction",), ("docs/REPRODUCTION.md", "all chapters")),
     ("apparatus parameters", ("parameters",), ("docs/APPARATUS.md", "apparatus")),
 )

@@ -9,6 +9,7 @@
                                                         the field moves
     python run.py reach         results/reach.json      the cloud with a pump that is resonant at every distance from the axis
     python run.py block         results/block.json      the cloud of the D2 line with the pump in the block model of chapter 11, against the whole tensor light shift
+    python run.py numerics      results/numerics.json   the clouds with the pump at the clock field with finer numerical parameters
 
 The cloud is that of core.ensemble: the quantum trajectories of chapter 10 at the optimum of chapter 10 (D1 line) or of chapter 11 (D2 line, with the
 whole tensor light shift). The maps and the searches rank their points by the mean <n> between 7 and 10 ms, which fluctuates less than <n> after 10 ms
@@ -284,13 +285,28 @@ def block():
     O.save(RESULTS, "block.json", dict(count=SEARCH_COUNT, pump=pump, x=x.tolist(), row=row))
 
 
+FINER = {"D1": dict(nodes=128, levels=32, step_us=1.0, batch=1000), "D2": dict(nodes=60, levels=20, step_us=1.0, batch=440)}      # those of chapters 10 and 11
+
+
+def numerics(lines=LINES):
+    """the clouds of final() with the pump at the clock field, on the same atoms with the same random numbers, with the finer numerical parameters FINER"""
+    out = {}
+    with Pool(WORKERS) as pool:
+        for line in lines:
+            pump, x = next((pump, x) for name, _, _, pump, x in clouds(line) if name == "pump, " + CLOCK)
+            p = PU.PumpProblem(line, "laser", pump)
+            out[line] = dict(parameters=FINER[line], x=x.tolist(), row=unit("finer_%s" % line, lambda: short(
+                EN.evaluate(p, [x], FINAL_COUNT[line], CAMPAIGN + " final", pool, numerics=FINER[line])[0])))
+    store("numerics.json", FINAL_COUNT, "lines", out)
+
+
 def headline(rows, what):
     """the row of the chapter on the README: the lowest cloud"""
     q = min(rows, key=lambda r: r["n_10ms"])
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what=what))
 
 
-STAGES = dict(map=cloud_map, search=search, final=final, field=field, reach=reach, block=block)
+STAGES = dict(map=cloud_map, search=search, final=final, field=field, reach=reach, block=block, numerics=numerics)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

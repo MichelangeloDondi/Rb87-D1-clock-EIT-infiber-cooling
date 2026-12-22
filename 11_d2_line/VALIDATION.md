@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The numerical parameters at the optima](#a-the-numerical-parameters-at-the-optima) · [B. The searches](#b-the-searches) · [C. The polarizabilities of 5P₃/₂](#c-the-polarizabilities-of-5p₃₂) · [D. The cloud](#d-the-cloud) · [References](#references)
+**Contents:** [A. The numerical parameters at the optima](#a-the-numerical-parameters-at-the-optima) · [B. The searches](#b-the-searches) · [C. The polarizabilities of 5P₃/₂](#c-the-polarizabilities-of-5p₃₂) · [D. The cloud](#d-the-cloud) · [Reproduction](#reproduction) · [References](#references)
 <!-- end contents -->
 
 ## A. The numerical parameters at the optima
@@ -69,6 +69,17 @@ The searches of the cloud use the model of chapter 9 with fewer radii, fewer axi
 *Table V11.3. The numerical parameters of the cloud on the D2 line. The change is the paired difference, with its standard error.*
 
 The trajectories with the whole tensor term step the ground amplitudes alone ([Appendix D](APPENDIX.md#d-trajectories-with-the-whole-tensor-light-shift)). For atoms at rest they follow the master equation of the coherent model. In the moving cloud they give the same mean as trajectories of the whole state within the statistical error ([`core/test_ensemble.py`](../core/test_ensemble.py)).
+
+## Reproduction
+
+```bash
+cd 11_d2_line
+python run.py      # results/*.json, below 0.6 GB per process, needs the results of chapters 7 and 10
+python plots.py    # images/ and the generated tables and numbers of README.md, APPENDIX.md and VALIDATION.md
+python checks.py   # one line PASS or FAIL per check
+```
+
+Each part of a stage is saved in `units/` when it ends, so that a stopped run resumes there. The folder is not in the repository. A stage runs alone by its name, for example `python run.py cloud_final`.
 
 ## References
 

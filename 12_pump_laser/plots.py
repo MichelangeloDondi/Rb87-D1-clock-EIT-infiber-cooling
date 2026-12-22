@@ -274,6 +274,22 @@ NONE = {line: "no pump, " + run.OPTIMUM[line] for line in run.LINES}
 NONE_CLOCK, PUMP, PUMP_CLOCK = "no pump, " + run.CLOCK, "pump, " + run.NEAR_ZERO, "pump, " + run.CLOCK
 
 
+def finer_change(a, b):
+    """the change of <n> between 7 and 10 ms from the cloud a to the cloud b in percent, the errors added in quadrature"""
+    return minus("%+.0f ± %.0f" % (100 * (b["n_window"] / a["n_window"] - 1), 100 * np.hypot(a["sem_window"], b["sem_window"]) / a["n_window"]))
+
+
+def finer_block(d):
+    """the clouds with the pump at the clock field with the numerical parameters of the chapter and with finer ones"""
+    out = ["| Line | trajectories | ⟨n⟩ in this chapter | ⟨n⟩ with finer parameters | change (percent) | atoms lost (percent) |", "|---|---|---|---|---|---|"]
+    q = d["numerics"]
+    for line, r in q["lines"].items():
+        a, b = rows_of(d, line)[PUMP_CLOCK], r["row"]
+        out.append("| %s | %d | %s | %s | %s | %.1f, %.1f |" % (
+            line, a["trajectories"], pm(a["n_window"], a["sem_window"]), pm(b["n_window"], b["sem_window"]), finer_change(a, b), 100 * a["lost_10ms"], 100 * b["lost_10ms"]))
+    return "\n".join(out)
+
+
 def page_values(d):
     v = {}
     B = float(run.base("D1")[6])
@@ -314,6 +330,7 @@ def page_values(d):
         v["zero_" + low] = two_figures(next(q["n_window"] for q in f if q["name"] == "without the pump" and q["B_G"] == 0.0) / near)
         v.update({"rise0_lo_" + low: two_figures(min(far) / near), "rise0_hi_" + low: two_figures(max(far) / near),
                   "rise1_" + low: "%.1f" % (max(pick("with the pump", 0.0, 10.0)) / here), "held03_" + low: held(0.3), "held1_" + low: held(1.0)})
+    v.update({"finer_" + line.lower(): finer_change(rows_of(d, line)[PUMP_CLOCK], d["numerics"]["lines"][line]["row"]) for line in run.LINES})
     v["peak1_d2"] = two_figures(max(q["n_window"] for q in d["field"]["lines"]["D2"] if q["name"] == "with the pump"))
     both = [rows_of(d, line) for line in run.LINES]
     v.update(lines0="%.1f" % (both[1][NONE["D2"]]["n_10ms"] / both[0][NONE["D1"]]["n_10ms"]), lines1="%.1f" % (both[1][PUMP_CLOCK]["n_10ms"] / both[0][PUMP_CLOCK]["n_10ms"]))
@@ -337,13 +354,13 @@ def page_values(d):
 
 
 def page_content():
-    d = load("map", "final", "field", "reach", "block")
+    d = load("map", "final", "field", "reach", "block", "numerics")
     nav = lambda page: pages.nav_block(HERE, page)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     values = page_values(d)
     content = {"README.md": (dict(nav=nav("README.md"), pumps=pumps_block(), result=result_block(d), settings=settings_block(d), reach=reach_block(d)), values),
                "APPENDIX.md": (dict(nav=nav("APPENDIX.md"), contents=contents("APPENDIX.md")), values),
-               "VALIDATION.md": (dict(nav=nav("VALIDATION.md"), contents=contents("VALIDATION.md"), fast=fast_block(d)), values)}
+               "VALIDATION.md": (dict(nav=nav("VALIDATION.md"), contents=contents("VALIDATION.md"), fast=fast_block(d), finer=finer_block(d)), values)}
     return pages.restrict(HERE, content)
 
 

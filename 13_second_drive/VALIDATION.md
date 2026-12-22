@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The second tone against the laser](#a-the-second-tone-against-the-laser) · [B. The atoms of the comparison](#b-the-atoms-of-the-comparison)
+**Contents:** [A. The second tone against the laser](#a-the-second-tone-against-the-laser) · [B. The atoms of the comparison](#b-the-atoms-of-the-comparison) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 ## A. The second tone against the laser
@@ -15,3 +15,14 @@ At the same detuning and the same Rabi frequency the pump of the second drive is
 ## B. The atoms of the comparison
 
 The clouds of this chapter follow the atoms and the random numbers of the final clouds of [chapter 12](../12_pump_laser/README.md), 20,000 trajectories each on the D1 line and 8,800 on the D2 line. The numerical parameters are those that [chapter 12](../12_pump_laser/VALIDATION.md#a-the-trajectories-with-fewer-levels-and-radii) compares with chapter 10. The standard error of a change follows from the pairs of trajectories, which share their atoms and random numbers. That between the two pumps adds the errors of the two clouds in quadrature, which overestimates it a little.
+
+## Reproduction
+
+```bash
+cd 13_second_drive
+python run.py      # results/*.json, below 0.6 GB per process, needs the results of chapter 12
+python plots.py    # images/ and the generated tables and numbers of README.md, APPENDIX.md and VALIDATION.md
+python checks.py   # one line PASS or FAIL per check
+```
+
+Each part of a stage is saved in `units/` when it ends, so that a stopped run resumes there. The folder is not in the repository. A stage runs alone by its name, and for one line as `python run.py final:D1`.

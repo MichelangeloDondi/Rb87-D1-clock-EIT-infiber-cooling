@@ -97,7 +97,7 @@ At the optimum of chapter <!--v:concept_chapter-->7<!--/v--> one atom on the axi
 | **Path through F′ = 1** | No superposition of the clock states is dark on the paths through both F′ = 1 and F′ = 2 ([Sect. T.26](theory/four_paths.md#t26-no-exact-dark-state)). At the tones of the optimum of chapter 6 this path raises ⟨n⟩ after 10 ms from 5.0 × 10⁻³ to 5.4 × 10⁻³ ([chapter 7](07_f1_interference/README.md#parameter-tolerances-and-comparison-with-chapter-6)) | Only the detuning acts on it, through the weight Δ/(Δ + ω′_hfs) with ω′_hfs/2π = 817 MHz between F′ = 1 and F′ = 2. This weight grows with Δ while the EIT limit (Γ/4Δ)² falls. Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahertz |
 | **Field noise** | The field moves the two-photon resonance of the second Λ system by 1.40 kHz/mG against that of the clock pair. With the tones held, a quasi-static noise of <!--v:noise_axial-->25<!--/v--> mG rms along the fiber doubles ⟨n⟩ ([chapter 7](07_f1_interference/README.md#magnetic-field-robustness)) | A magnetic shield, a pump on \|1,0⟩ and \|1,+1⟩ at the clock field ([chapter 12](12_pump_laser/README.md)), or the optimum at high field. For one atom on the axis the high field gives the lower ⟨n⟩ above about <!--v:hf_cross-->12 mG rms in each of the three directions<!--/v--> ([measurements](docs/MEASUREMENT.md#low-field-and-high-field-operating-points)) |
 | **Light across the core** | In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core ([chapter 10](10_trajectories/README.md)) | Two or three tones on the acousto-optic modulator (AOM), a synthesizer channel each ([planned](planned/37_two_aom_tones.md)). Flat beam profiles, a shaped and stable launch each ([planned](planned/20_flat_one_beam.md)) |
-| **Tones tied to one laser** | One beam and its back-reflection carry the four tones. Their frequencies and powers follow from the EOM, the AOM and the fraction R of the power that returns. Every optimum from chapter 4 on sits at the bound R = 0.5 ([Fig. 11](#optimal-settings-through-the-chapters)). R has not been measured in the apparatus. [A planned chapter](planned/18_back_reflection.md) maps the cooling against R and frees it from the bound | A probe and a control separated before the fiber free their powers and detunings, each configuration at its own cost ([design](DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift)) |
+| **Tones tied to one laser** | One beam and its back-reflection carry the four tones. Their frequencies and powers follow from the EOM, the AOM and the fraction R of the power that returns. Every optimum of the D1 line from chapter 4 on sits at the bound R = 0.5 ([Fig. 11](#optimal-settings-through-the-chapters)). R has not been measured in the apparatus. [A planned chapter](planned/18_back_reflection.md) maps the cooling against R and frees it from the bound | A probe and a control separated before the fiber free their powers and detunings, each configuration at its own cost ([design](DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift)) |
 | **Not yet modeled** | The anti-trapped excited state, the interference of the decay channels, the coherent paths of the further lines of the EOM and the scattering of the lattice light ([planned](planned/README.md)). Added as incoherent tones, the further lines of the EOM change ⟨n⟩ on the axis by <!--v:op_tol_orders-->less than 0.05<!--/v--> percent ([optics](docs/OPTICS.md#tolerances)). Lattice intensity noise at −115 dB/Hz near twice the axial trap frequency adds about 1.5 quanta per second ([limitations](docs/LIMITATIONS.md#effects-omitted-from-the-cooling-models)) | Each enters in its planned chapter. The noise needs an intensity stabilization quiet near that frequency |
 
 ## Main assumptions
@@ -151,13 +151,13 @@ The theory and <!--v:done_count-->thirteen<!--/v--> chapters (<!--v:done_range--
 
 ### Part IV. The D2 line and optical pumping
 
-*The same four tones on the D2 line, compared with the D1 line on the axis and in the moving cloud. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair.*
+*The same four tones on the D2 line, compared with the D1 line on the axis and in the moving cloud. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair. The values are those of the moving cloud, on the D2 line for chapter 11 and on the D1 line with the pump at the clock field for chapters 12 and 13.*
 
 | | chapter | ⟨n⟩ after 10 ms | 1 − P₀ | initial temperatures |
 |--:|:--|--:|--:|:--|
-| 11 | [The D2 line](11_d2_line/README.md) | (6.46 ± 0.15) × 10⁻² | 5.0 × 10⁻² | 200/30 µK |
-| 12 | [Optical pumping with an additional laser](12_pump_laser/README.md) | (2.042 ± 0.071) × 10⁻² | 1.8 × 10⁻² | 200/30 µK |
-| 13 | [Optical pumping by a second tone on the EOM](13_second_drive/README.md) | (2.098 ± 0.088) × 10⁻² | 1.7 × 10⁻² | 200/30 µK |
+| 11 | [The D2 line](11_d2_line/README.md) | (6.5 ± 0.2) × 10⁻² | 5.0 × 10⁻² | 200/30 µK |
+| 12 | [Optical pumping with an additional laser](12_pump_laser/README.md) | (2.0 ± 0.1) × 10⁻² | 1.8 × 10⁻² | 200/30 µK |
+| 13 | [Optical pumping by a second tone on the EOM](13_second_drive/README.md) | (2.1 ± 0.1) × 10⁻² | 1.7 × 10⁻² | 200/30 µK |
 <!-- end chapters -->
 
 ![⟨n⟩ after 10 ms through the chapters](images/headline.png)
@@ -173,7 +173,7 @@ The settings move with each refinement (Fig. 11). Once the second dark resonance
 *__Fig. 11. The optimal settings from chapter to chapter.__ Circles joined by a line give the optimum of each chapter from 200/30 µK. Triangles pointing down and up give those from 100/15 and 400/60 µK, joined by dotted and dash-dotted lines. Diamonds joined by a dashed line give the optimum at high field. Chapters 8 to 10 are optimized from 200/30 µK only. (a) The detuning of the control. (b) The Rabi frequencies of the control and the probe. (c) The two-photon detunings of the tones and between the light-shifted clock states. (d) The magnetic field along the fiber axis. (e) The frequency and (f) the index of the electro-optic modulator. (g) The forward power at the atoms. (h) The shift f_A of the acousto-optic modulator. The backward beam passes it twice in the order −1. Its drive frequency −f_A/2 is on the right axis. Open markers are settings a chapter holds: the field of chapters 3 to 5 and the acousto-optic frequency shift of chapter 10. The back-reflection is at its bound in every chapter from 4 on and is not drawn.*
 
 <details>
-<summary><b>Planned extensions (Parts IV to VIII)</b></summary>
+<summary><b>Planned extensions (Parts V to VIII)</b></summary>
 
 <!-- begin roadmap -->
 ### Part V. Additional coupling mechanisms
