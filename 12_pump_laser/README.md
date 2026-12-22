@@ -102,7 +102,7 @@ Without the pump the field must sit at the one value where the second Λ system 
 
 On the D2 line this holds from about 0.5 G on. Below, the tensor light shift links |1,−1⟩ with |1,+1⟩, and |1,−1⟩ is no longer dark ([chapter 11](../11_d2_line/README.md#the-moving-cloud)). The highest ⟨n⟩ with the pump is <!--v:peak1_d2-->0.14<!--/v--> at 0.2 G.
 
-The pump therefore replaces the magnetic shield. A pair of coils that gives a few gauss to a tenth is enough. A stray field across the fiber also tilts the total field less. With 50 mG the tilt is 0.9° at the clock field. Near zero field it is 40°, which raises ⟨n⟩ on the axis by a factor of 7 ([chapter 7](../07_f1_interference/README.md#magnetic-field-robustness)).
+The pump therefore replaces the magnetic shield. A pair of coils that gives a few gauss to a tenth is enough. A stray field across the fiber also tilts the total field less. With <!--v:stray-->50<!--/v--> mG the tilt is <!--v:tilt_clock-->0.9<!--/v-->° at the clock field. The pump then has a π component, which excites |1,−1⟩ at no more than <!--v:tilt_rate-->35<!--/v--> s⁻¹. Without a tilt the pump already excites it at <!--v:pump_dark-->200<!--/v--> s⁻¹. Near zero field the tilt is <!--v:tilt_zero-->40<!--/v-->°, which raises ⟨n⟩ on the axis by a factor of 7 ([chapter 7](../07_f1_interference/README.md#magnetic-field-robustness)).
 
 ## Residual heat in the pumped cloud
 

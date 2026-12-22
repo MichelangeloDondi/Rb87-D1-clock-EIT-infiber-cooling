@@ -498,15 +498,15 @@ def sync_all(directory, content):
 
 
 def cloud_field_values(root):
-    """the moving cloud of the D1 line at high field against that near zero field (chapter 11): the ratio of <n> after 10 ms, and the atoms lost"""
-    path = os.path.join(root, "11_d2_line", "results", "cloud.json")
-    if not os.path.exists(path):
-        return {}
-    with open(path, encoding="utf-8") as f:
-        q = json.load(f)["points"]
+    """the moving cloud of the D1 line at high field against that near zero field (chapter 11): the ratio of <n> after 10 ms, and the atoms lost, with
+    <n> at the clock field with the pump of the second drive (chapter 13)"""
+    from . import optimize as O
+    q = O.load(os.path.join(root, "11_d2_line", "results"), "cloud.json")["points"]
     low, high = q["D1"]["cloud"], q["D1 high"]["cloud"]
+    rows = O.load(os.path.join(root, "13_second_drive", "results"), "final.json")["lines"]["D1"]["rows"]
+    tone = next(r for r in rows if r["name"] == "second tone on the EOM")
     return dict(cloud_high_factor="%.1f" % (high["n_10ms"] / low["n_10ms"]), cloud_high_lost="%.1f" % (100 * high["lost_10ms"]),
-                cloud_low_lost="%.1f" % (100 * low["lost_10ms"]))
+                cloud_low_lost="%.1f" % (100 * low["lost_10ms"]), pump_clock="(%.1f ± %.1f) × 10⁻²" % (100 * tone["n_10ms"], 100 * tone["sem"]))
 
 
 def design_content(root):
@@ -1241,9 +1241,12 @@ def configurations_content(root):
                 line, field(x[6]), pump, 100 * r["n_10ms"], 100 * r["sem"], 100 * r["lost_10ms"], abs(x[4]) / 2, hardware))
         best = min(rows, key=lambda q: q[0]["n_10ms"])
         v["conf_best_" + line.lower()] = "(%.1f ± %.1f) × 10⁻²" % (100 * best[0]["n_10ms"], 100 * best[0]["sem"])
+    n_tone = {}
     for line in pumped:
         tone = next(r for r in pumped[line]["rows"] if r["name"] == "second tone on the EOM")
         v["conf_tone_" + line.lower()] = "(%.1f ± %.1f) × 10⁻²" % (100 * tone["n_10ms"], 100 * tone["sem"])
+        n_tone[line] = tone["n_10ms"]
+    v["conf_ratio"] = "%.1f" % (n_tone["D2"] / n_tone["D1"])
     return "\n".join(out), v
 
 

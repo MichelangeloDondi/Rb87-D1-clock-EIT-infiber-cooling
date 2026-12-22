@@ -317,6 +317,12 @@ def page_values(d):
     v["peak1_d2"] = two_figures(max(q["n_window"] for q in d["field"]["lines"]["D2"] if q["name"] == "with the pump"))
     both = [rows_of(d, line) for line in run.LINES]
     v.update(lines0="%.1f" % (both[1][NONE["D2"]]["n_10ms"] / both[0][NONE["D1"]]["n_10ms"]), lines1="%.1f" % (both[1][PUMP_CLOCK]["n_10ms"] / both[0][PUMP_CLOCK]["n_10ms"]))
+    # a stray field across the fiber: the tilt of the total field, and the pi component of the pump, resonant with |1,-1> -> |1',-1>
+    on, stray = both[0][PUMP_CLOCK], 0.05
+    field7 = O.load(os.path.join(os.path.dirname(HERE), "07_f1_interference", "results"), "optimum.json")["settings"]["B_G"]
+    p1, x1, tilt = PU.PumpProblem("D1", "laser", on["pump"]), np.array(on["x"], float), np.arctan(stray / par.CLOCK_FIELD_G)
+    v.update(stray="%.0f" % (1e3 * stray), tilt_clock="%.1f" % np.degrees(tilt), tilt_zero="%.0f" % np.degrees(np.arctan(stray / field7)),
+             tilt_rate=two_figures(resonant_rate(p1, x1) * np.sin(tilt) ** 2 / 2), pump_dark=two_figures(PU.emptying_rate(p1, x1)[(1, -1)]))
     z = rows_of(d, "D1")[PUMP]
     ten = O.load(os.path.join(os.path.dirname(HERE), "10_trajectories", "results"), "trajectories.json")
     a = rows_of(d, "D1")[NONE["D1"]]

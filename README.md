@@ -84,7 +84,7 @@ Chapters 11 to 13 follow the moving cloud on both lines. Without a pump it cools
 
 *⟨n⟩ is the mean over the atoms still trapped, with its standard error. The atoms lost are those that leave the trap in the 10 ms of cooling. Every cloud starts at 200/30 µK with its atoms in |1,−1⟩.*
 
-The D1 line reaches <!--v:conf_best_d1-->(1.7 ± 0.1) × 10⁻²<!--/v--> at best and the D2 line <!--v:conf_best_d2-->(3.4 ± 0.1) × 10⁻²<!--/v-->. A second tone on the EOM gives <!--v:conf_tone_d1-->(2.1 ± 0.1) × 10⁻²<!--/v--> on the D1 line at a field that needs no shield ([chapter 13](13_second_drive/README.md)).
+The D1 line reaches <!--v:conf_best_d1-->(1.7 ± 0.1) × 10⁻²<!--/v--> at best and the D2 line <!--v:conf_best_d2-->(3.4 ± 0.1) × 10⁻²<!--/v-->. The D2 line with the second tone is the easiest to build. One 780 nm laser, an EOM near 7.0 GHz and an AOM near 100 MHz make its light, at a field that needs no shield. The same optics cool <!--v:conf_ratio-->1.8<!--/v--> times lower on the D1 line, with a laser at 795 nm and an AOM near 480 MHz ([chapter 13](13_second_drive/README.md)).
 
 ## Residual heating
 

@@ -207,6 +207,8 @@ The sign of the field matters there as near zero field. With the field reversed 
 
 With the tones held, the optimum near zero field cools better below about <!--v:cross_axial-->17<!--/v--> mG rms of field noise along the fiber. For a noise in every direction this bound is <!--v:cross_iso-->12<!--/v--> mG rms in each. Above it the optimum at high field cools better.
 
+**The clock field with a pump.** A σ⁻ pump on F = 1 → F′ = 1 empties |1,0⟩ and |1,+1⟩ in place of the second Λ system. The moving cloud then cools at 3.23 G, to ⟨n⟩ = <!--v:pump_clock-->(2.1 ± 0.1) × 10⁻²<!--/v--> on the D1 line. A pair of coils holds this field to well below the tenths of a gauss that change ⟨n⟩ ([chapter 12](12_pump_laser/README.md#the-magnetic-field)). The pump costs a second drive of the EOM ([chapter 13](13_second_drive/README.md)) or a further laser.
+
 ## Counter-propagating probe and control
 
 The dark state depends on the atom's position through the phase difference e^{i(k_p − k_c)z} of the two fields. Co-propagating beams have k_p − k_c ≈ 0, so that the dark state does not couple to the motion and the light only heats. Counter-propagating beams give k_p − k_c ≈ 2k and the effective Lamb–Dicke parameter 2η that the cooling needs ([Sect. T.8 of the theory](theory/motion.md#t8-the-coupling-of-the-dark-state-to-the-motion)).
