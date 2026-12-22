@@ -238,6 +238,13 @@ def populations(q, o, cloud):
         report("the populations at %.0f ms equal the stationary ones within 1e-4" % (1e-3 * q["times_us"][-1]), gap < 1e-4, "%.1e" % gap)
 
 
+def refinement(directory, content):
+    """the chapters of Part IV, each a refinement of the model of chapter 10 tested against chapter 10's optimum, the optimum of one tone in
+    moving atoms, in paired trajectories: the pages and figures are those of the results. The checks specific to the refinement are those
+    of the chapter's checks.py; content maps each page to its generated (blocks, values)"""
+    pages_and_figures(directory, content)
+
+
 def trajectories(directory, problem, content):
     """chapter 10 (core.trajectories): the atoms at rest reproduce the master equation, the search for the optimum converged inside its
     bounds, the numerical parameters leave <n> after 10 ms within SIGNIFICANCE standard errors, a second run reproduces <n> after 10 ms of the

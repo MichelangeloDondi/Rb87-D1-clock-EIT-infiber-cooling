@@ -1,4 +1,4 @@
-# 37. Comparison with free space and with other fiber experiments
+# 36. Comparison with free space and with other fiber experiments
 
 [← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
@@ -10,7 +10,7 @@
 
 | Comparison | Content |
 | --- | --- |
-| First | The model of the cloud with every beam much larger than the cloud. This is the limit of free space along one axis. It isolates the cost of the guided mode, and the flat profiles of Part V approach it. |
+| First | The model of the cloud with every beam much larger than the cloud. This is the limit of free space along one axis. It isolates the cost of the guided mode, and the flat profiles of Part VI approach it. |
 | Second | The experiments in fibers. The temperatures, trap frequencies and times that each reports are converted to ⟨n⟩ through the thermal distribution of the bound levels at its own trap frequency. The conversion is stated for each. |
 | Third | The hardware that each method needs: lasers, modulators, fields and powers. |
 

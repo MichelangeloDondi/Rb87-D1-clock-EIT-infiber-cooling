@@ -64,7 +64,7 @@ from scipy.integrate import quad, solve_ivp
 from scipy.optimize import brentq, minimize_scalar
 from scipy.special import j0, j1
 import config
-from . import cloud, constants as C, d1, lindblad as LB, motion as MO, parameters as par, threelevel as T, trap
+from . import cloud, constants as C, d1, keep, lindblad as LB, motion as MO, parameters as par, threelevel as T, trap
 
 RADII = 19                          # radii of the local quantities, uniform from the axis to the wall, 1.36 um apart
 LEVELS = 32                         # axial levels of the local master equation, the start included: with them <n> of the cloud after 10 ms
@@ -231,7 +231,7 @@ def axial_table(levels=LEVELS, points=None):
     return _axial_table(int(levels), int(points or TABLE_POINTS))
 
 
-@lru_cache(maxsize=None)
+@keep.kept("orbits.py", *keep.SITE_SOURCES)
 def _axial_table(levels, points):
     radii = np.linspace(0.0, cloud.wall_radius_um(), points)
     E, S, bound = np.zeros((points, levels)), np.zeros((points, levels)), np.zeros(points, int)
@@ -281,7 +281,7 @@ def start_levels(start, levels=LEVELS, energies=ENERGIES, momenta=MOMENTA, outer
     return _start_levels(start, int(levels), int(energies), int(momenta), int(outer), int(phases))
 
 
-@lru_cache(maxsize=None)
+@keep.kept("orbits.py", *keep.SITE_SOURCES)
 def _start_levels(start, levels, energies, momenta, outer, phases):
     pos, _ = _start_positions(start, energies, momenta, outer, phases)
     out = np.zeros(pos.shape[:2] + (levels,))
@@ -301,7 +301,7 @@ def atom_orbits(start, levels=LEVELS, energies=ENERGIES, momenta=MOMENTA, outer=
                         int(points or TABLE_POINTS))
 
 
-@lru_cache(maxsize=8)
+@keep.kept("orbits.py", *keep.SITE_SOURCES)
 def _atom_orbits(start, levels, energies, momenta, outer, phases, force, step_us, points):
     pos, vel = (a.reshape(-1, 2).copy() for a in _start_positions(start, energies, momenta, outer, phases))
     shape = (len(pos) // phases, phases)
@@ -530,9 +530,26 @@ def lost_checked(lost_t, err_t, r_um):
     top = np.maximum.accumulate(lost_t)
     fall = float(np.max(np.maximum(top - lost_t - LOST_FLOOR, 0.0) / np.maximum(top, LOST_FLOOR)))
     beyond = float(np.max(np.maximum(top - lost_t - LOST_FLOOR - err_t, 0.0) / np.maximum(top, LOST_FLOOR)))
-    if lost_t[0] < -LOST_FLOOR or lost_t[-1] >= 1 or beyond > FALL_TOL:
+    if not np.isfinite(lost_t).all() or lost_t[0] < -LOST_FLOOR or lost_t[-1] >= 1 or beyond > FALL_TOL:
         raise LB.SolverError("the fraction lost at %.2f um leaves [0, 1) or falls by %.1e of itself beyond its error" % (r_um, beyond))
     return np.maximum(top, 0.0), fall
+
+
+def quick_curve(L, space):
+    """the relaxation curve at CURVE_US from the one Krylov space of the stationary state, for searches: x(t) = beta V exp(t G) e_1. It takes a
+    ninth of the time of relaxation(). It misses the oscillations of the first hundred microseconds, and at the optimum of chapter 9 <n>
+    after 10 ms agrees within 0.4 percent. The fraction lost is one minus the trace, its falls removed. A curve that is not finite raises"""
+    beta, V, Hm = space
+    D = np.array([np.concatenate([np.diag(L.block(v, b)) for b in range(len(L.n))]) for v in V])
+    G = (np.eye(len(V)) - np.linalg.inv(Hm)) / SHIFT_US
+    Y = np.array([beta * sla.expm(t * G)[:, 0] for t in CURVE_US])
+    pops, dpops = np.real(Y @ D), np.real(Y @ G.T @ D)
+    tr = pops.sum(axis=1)
+    if not (np.isfinite(pops).all() and (tr > 0).all()):
+        raise LB.SolverError("the quick relaxation curve is not finite, or its trace not positive")
+    lost = np.clip(np.maximum.accumulate(1 - tr), 0.0, None)
+    return dict(pops=pops, dpops=dpops, flux=-dpops.sum(axis=1), lost_t=lost, lost_err_t=np.zeros(len(lost)), krylov_error=None, lost_error=None,
+                trace_error=None, method="quick")
 
 
 def local(problem, s, r_um, start="default", levels=LEVELS, m=LB.KRYLOV_DIM, nodes=None):
@@ -547,13 +564,17 @@ def local(problem, s, r_um, start="default", levels=LEVELS, m=LB.KRYLOV_DIM, nod
     L = site.build(s, min(levels, site.N), nodes)
     N, blocks = L.N, list(L.n)
     rho0 = site.initial(L, start)
-    beta, V, Hm = space = L.krylov(rho0, SHIFT_US, m)
-    x = L.stationary(rho0, SHIFT_US, space=space)
+    quick = getattr(problem, "quick", False)               # a search (OrbitProblem.variant(quick=True)): one Krylov space with quick solves
+    beta, V, Hm = space = L.krylov(rho0, SHIFT_US, m, quick=quick)
+    x = L.ritz_state(space) if quick else L.stationary(rho0, SHIFT_US, space=space)
     level = np.concatenate([np.tile(np.arange(N), nb) for nb in blocks])                     # the axial level of each population
     state = np.concatenate([np.repeat(np.arange(nb) + sum(blocks[:b]), N) for b, nb in enumerate(blocks)])   # its internal state
     to_level = (level[:, None] == np.arange(N)[None, :]).astype(float)
     to_state = (state[:, None] == np.arange(sum(blocks))[None, :]).astype(float)
-    c = exact_curve(L, rho0) if len(rho0) <= EXACT_DIM else relaxation(L, rho0, m)
+    if quick:
+        c = quick_curve(L, space)
+    else:
+        c = exact_curve(L, rho0) if len(rho0) <= EXACT_DIM else relaxation(L, rho0, m)
     pops, dpops, lost_t = c["pops"], c["dpops"], c["lost_t"]
     lost_t, fall = lost_checked(lost_t, c["lost_err_t"], r_um)   # its falls removed: an atom is never gained (step_rates)
     tr, dtr = pops.sum(axis=1), dpops.sum(axis=1)
@@ -577,7 +598,7 @@ def local(problem, s, r_um, start="default", levels=LEVELS, m=LB.KRYLOV_DIM, nod
         rates = -lam.real[np.abs(lam) > 1e-12]
         w, g = np.full(len(EXCESS), rates.min() if len(rates) else 0.0), np.full(len(EXCESS), loss)
     return dict(r_um=float(r_um), p=site.p, N=N, blocks=blocks, n0=n0, P_start=p0, n_s=n_s, loss_per_us=loss,
-                loss_rayleigh_per_us=float(L.loss_rate), P_s=MF.motional_populations(L, x), I_s=np.concatenate(MF.internal_populations(L, x)),
+                loss_rayleigh_per_us=float(getattr(L, "loss_rate", loss)), P_s=MF.motional_populations(L, x), I_s=np.concatenate(MF.internal_populations(L, x)),
                 n_t=n_t, lost_t=lost_t, P_t=(pops @ to_level) / tr[:, None], I_t=(pops @ to_state) / tr[:, None], rows=rows,
                 settle_us=float(CURVE_US[k0]), w=w, g=g, curve=c["method"], krylov_error=c["krylov_error"], lost_error=c["lost_error"],
                 trace_error=c["trace_error"], lost_fall=fall, energies_kHz=site.motion.energies(N) / T.TWO_PI * 1e3, slowest_per_ms=(lam[:8] * 1e3).tolist())
@@ -657,8 +678,8 @@ class OrbitProblem(d1.FieldProblem):
 
     def __init__(self, U_MHz, blocks=(d1.CLOCK_F1_BLOCK, d1.SECOND_F1_BLOCK), radii=RADII, levels=LEVELS, energies=ENERGIES,
                  momenta=MOMENTA, phases=PHASES, step_us=STEP_US, nodes=None, m=LB.KRYLOV_DIM, outer=OUTER, force=FORCE,
-                 table_points=TABLE_POINTS):
-        super().__init__(U_MHz, blocks)
+                 table_points=TABLE_POINTS, line="D1", tensor="diagonal"):
+        super().__init__(U_MHz, blocks, line, tensor)
         self.radii = np.linspace(0.0, cloud.wall_radius_um(), radii)
         self.levels, self.energies, self.momenta, self.phases, self.step_us, self.nodes, self.m = levels, energies, momenta, phases, step_us, nodes, m
         self.outer, self.force, self.table_points = outer, force, table_points
@@ -695,7 +716,8 @@ class OrbitProblem(d1.FieldProblem):
 
     def tables(self, s, start="default"):
         """the local quantities at every radius, kept for the settings last computed in this process"""
-        key = (s, start, self.levels, tuple(self.radii), self.m, self.nodes, self.U_MHz, repr(self.blocks_spec), getattr(self, "transverse_G", 0.0))
+        key = (s, start, self.levels, tuple(self.radii), self.m, self.nodes, self.U_MHz, repr(self.blocks_spec), getattr(self, "transverse_G", 0.0),
+               self.line, self.tensor, repr(getattr(self, "start_state", None)), getattr(self, "quick", False))
         if key not in _TABLES:
             if len(_TABLES) >= 4:
                 _TABLES.clear()

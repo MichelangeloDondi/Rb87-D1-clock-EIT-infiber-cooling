@@ -62,6 +62,10 @@ the azimuth of each transverse kick and every other draw, seeded with its seed f
 trajectory draws the same numbers for each purpose whatever it draws for the others. Every other campaign draws every number of a
 trajectory from one generator, so that a change that alters the number of draws (a shorter step, more levels) shifts every later draw of
 the trajectory. A Cloud or a Fixed without a label carries none in its seeds, and every such cloud draws the same starting levels.
+The same numbers do not make the same trajectory twice. The sums of the arithmetic of arrays round differently from one run to the next,
+by a few parts in 10^16, which moves the times of the jumps and the positions after them; the radial motion amplifies such a difference. In
+two runs of one cloud at the same settings, about a quarter of the trajectories differ by more than 10^-5 after 10 ms, some by as much as
+<n> of one atom. Each run remains a sample of the same statistics, and a paired difference keeps the standard error of its pairs.
 
 The saved work. The validation saves each batch of trajectories as soon as it ends, with the fingerprint of its inputs (fingerprint: the
 settings, the problem, the start, the seeds, the force, the numerical parameters, the output times, the run, and the sources
@@ -196,14 +200,14 @@ def campaign_code(label):
     return int.from_bytes(hashlib.sha256(label.encode()).digest()[:8], "big")
 
 
-def recoil_speed():
-    """the speed h / (m lambda) of the recoil of one 795 nm photon, in um/us"""
-    return C.H / (C.MASS * C.D1["wavelength_nm"] * 1e-9)
+def recoil_speed(line="D1"):
+    """the speed h / (m lambda) of the recoil of one photon of the line, in um/us"""
+    return C.H / (C.MASS * dict(D1=C.D1, D2=C.D2)[line]["wavelength_nm"] * 1e-9)
 
 
-def recoil_uK():
-    """the recoil energy of one 795 nm photon, m v_R^2 / 2, in uK"""
-    return 0.5 * OB.KIN * recoil_speed() ** 2
+def recoil_uK(line="D1"):
+    """the recoil energy of one photon of the line, m v_R^2 / 2, in uK"""
+    return 0.5 * OB.KIN * recoil_speed(line) ** 2
 
 
 class Sites:
@@ -216,6 +220,7 @@ class Sites:
 
     def __init__(self, problem, s, nodes=NODES, levels=OB.LEVELS, step_us=STEP_US, emission=None):
         self.r_cut, self.r_wall = OB.cut_radius_um(), wall_radius_um()
+        self.line = getattr(problem, "line", "D1")                       # the line of the light, whose photons give the transverse recoil
         self.dr, self.step = self.r_cut / (nodes - 1), step_us
         self.radii = self.dr * np.arange(int(np.floor(self.r_wall / self.dr + 1e-9)) + 1)
         self.N, self.nodes = None, []
@@ -366,8 +371,8 @@ def generators(seeds, streams=False):
 
 
 def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, window_us=None, force=FORCE, populations=None,
-           streams=False):
-    """the trajectories of atoms starting in |1,-1> on the axial levels levels at the positions pos and velocities vel (M x 2, um and um/us),
+           streams=False, sublevels=None):
+    """the trajectories of atoms starting in |1,-1>, or each in its ground sublevel (F, m) of sublevels, on the axial levels levels at the positions pos and velocities vel (M x 2, um and um/us),
     each drawing its random numbers from its own seed, with one generator for every draw or, with streams, one for each purpose of STREAMS
     (generators); atoms not moving keep their starting radius. The radial force is that of Eq. (2) of
     core.orbits with each trajectory's axial state (force "state"), with the populations of each trajectory's thermal start (force "start",
@@ -386,11 +391,11 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
     N, D, dt = sites.N, sites.D, sites.step
     M = len(levels)
     g_threshold, g_channel, g_kick, g_other = generators(seeds, streams)
-    b0, i0 = sites.where[("ground", (1, -1))]
+    b0, i0 = np.array([sites.where[("ground", tuple(g))] for g in (sublevels if sublevels is not None else [(1, -1)] * M)]).T
     psi = np.zeros((M, D), complex)
     psi[np.arange(M), i0 * N + np.asarray(levels)] = 1.0
     new = np.zeros_like(psi)
-    block = np.full(M, b0)
+    block = np.array(b0)
     alive = np.ones(M, bool)
     pos, vel = np.array(pos, float), np.array(vel, float) if moving else np.zeros((M, 2))
     radius = lambda q: np.hypot(q[:, 0], q[:, 1])
@@ -405,7 +410,9 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
     r_rest = radius(pos)
     threshold = np.array([g.random() for g in g_threshold])
     photons, beyond = np.zeros(M, int), np.zeros(M, int)
-    kick, work, E_R = np.zeros(M), np.zeros(M), recoil_uK()
+    line = getattr(sites, "line", "D1")                      # the line whose photons the atoms emit; the sites of a test carry none
+    kick, work, E_R = np.zeros(M), np.zeros(M), recoil_uK(line)
+    v_R = recoil_speed(line)
     lost_us, cause = np.full(M, np.inf), np.zeros(M, int)
     steps = np.rint(np.asarray(times_us, float) / dt).astype(int)
     record = {int(k): i for i, k in enumerate(steps)}
@@ -479,7 +486,7 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
             for u in emitted:                                                # the transverse recoil, opposite to the emitted photon
                 a = 2 * np.pi * g_kick[k].random()
                 if moving and recoil:
-                    vel[k] += recoil_speed() * np.sqrt(max(1 - u * u, 0.0)) * np.array([np.cos(a), np.sin(a)])
+                    vel[k] += v_R * np.sqrt(max(1 - u * u, 0.0)) * np.array([np.cos(a), np.sin(a)])
                     kick[k] += E_R * (1 - u * u)
             if state is None:
                 frozen[k] = gained([k])[0] - kick[k] - work[k]
@@ -695,6 +702,67 @@ def seeds(start, indices, mode, campaign=None):
     return [(mode, list(par.STARTS).index(start), int(i)) + code for i in indices]
 
 
+class CoherentSites(Sites):
+    """the Sites of the coherent model (core.d1.CoherentModel), for the full tensor light shift of the D2 line. All internal sublevels form one
+    block, and a jump carries several of them into several at once, with their coherence: a channel is its internal operator A and its kernel.
+    With Y the state after the recoil of one kernel and emission node, one row for each sublevel, the channel has the weight
+    Tr(A^dagger A Y Y^dagger), and A Y is the state after the jump. The decay operator is a matrix between the sublevels"""
+
+    def __init__(self, problem, s, nodes=NODES, levels=OB.LEVELS, step_us=STEP_US, emission=None):
+        self.r_cut, self.r_wall = OB.cut_radius_um(), wall_radius_um()
+        self.line = getattr(problem, "line", "D1")
+        self.dr, self.step = self.r_cut / (nodes - 1), step_us
+        self.radii = self.dr * np.arange(int(np.floor(self.r_wall / self.dr + 1e-9)) + 1)
+        self.N, self.nodes = None, []
+        for r in self.radii:
+            site = cloud.Site(problem, r)
+            Nj = min(levels, site.N)
+            L = site.build(s, Nj, emission)
+            if not hasattr(L, "_lam"):
+                raise ValueError("the effective Hamiltonian of a site is not diagonalizable to the required condition")
+            if self.N is None:
+                self.N, self.n, self.where = Nj, [L.n], dict(site._model.where)
+            n = L.n
+            emb = np.array([i * self.N + k for i in range(n) for k in range(Nj)])
+            D = n * self.N
+            U = np.zeros((D, D), complex)
+            U[np.ix_(emb, emb)] = (L._S * np.exp(-1j * L._lam * step_us)) @ L._Si
+            K = 1j * (L.Heff - L.Heff.conj().T)                              # the decay operator between the sublevels, the same at every level
+            A, kernel, w, Ms = [], [], [], []
+            for q, (operators, weights, M, _) in enumerate(L.channels):
+                w.append(np.asarray(weights, float))
+                Ms.append(np.asarray(M, complex))
+                A += [np.asarray(a, complex) for a in operators]
+                kernel += [q] * len(operators)
+            A = np.array(A)
+            S, E_abs = np.zeros((self.N, self.N)), np.full(self.N, np.nan)
+            S[:Nj, :Nj], E_abs[:Nj] = site.motion.depth_operator(Nj), site.motion.absolute(Nj) * 1e3 / C.KHZ_PER_UK
+            self.nodes.append(dict(r_um=float(r), N=Nj, emb=[emb], eig=[(L._lam, L._S, L._Si)], UT=[np.ascontiguousarray(U.T)], K=K[::Nj, ::Nj], A=A,
+                                   weight=np.einsum("cts,ctu->csu", A.conj(), A).reshape(len(A), -1), kernel=np.array(kernel), w=np.array(w),
+                                   Ms=np.array(Ms), S=S, E_abs=E_abs))
+        cloud._lattice.cache_clear()
+        self.levels_of = np.array([nd["N"] for nd in self.nodes])
+        self.D = max(self.n) * self.N
+        self.u = np.polynomial.legendre.leggauss(self.nodes[0]["w"].shape[1])[0]
+        self.level = np.tile(np.arange(self.N), max(self.n)).astype(float)
+        self.pairs = np.array([np.hstack([a["S"], b["S"]]) for a, b in zip(self.nodes[:-1], self.nodes[1:])])
+
+    def jump(self, j, b, phi, rng):
+        nd = self.nodes[j]
+        Nj = nd["N"]
+        P = phi.reshape(-1, Nj)                                              # one row for each sublevel
+        Y = P[None, None] @ nd["Ms"].transpose(0, 1, 3, 2)                    # (kernels, emission nodes, sublevels, levels)
+        gram = np.einsum("qksm,qkum->qksu", Y.conj(), Y).reshape(len(nd["Ms"]), nd["w"].shape[1], -1)
+        probs = np.einsum("cs,cks->ck", nd["weight"], gram[nd["kernel"]]).real * nd["w"][nd["kernel"]]
+        cum = np.cumsum(np.maximum(probs, 0.0).ravel()) / float(np.einsum("sm,su,um->", P.conj(), nd["K"], P).real)
+        i = int(np.searchsorted(cum, rng.random(), side="right"))
+        if i >= len(cum):
+            return None
+        c, k = divmod(i, nd["w"].shape[1])
+        new = (nd["A"][c] @ Y[nd["kernel"][c], k]).ravel()
+        return 0, new / np.linalg.norm(new), float(self.u[k])
+
+
 _SITES = {}
 
 
@@ -703,7 +771,8 @@ def sites_for(problem, x, nodes=NODES, levels=OB.LEVELS, step_us=STEP_US):
     key = (problem_identity(problem), tuple(np.round(np.asarray(x, float), 12)), nodes, levels, step_us)
     if key not in _SITES:
         _SITES.clear()
-        _SITES[key] = Sites(problem, problem.settings(np.asarray(x)), nodes, levels, step_us)
+        kind = CoherentSites if getattr(problem, "tensor", "diagonal") == "full" else Sites
+        _SITES[key] = kind(problem, problem.settings(np.asarray(x)), nodes, levels, step_us)
     return _SITES[key]
 
 
@@ -741,7 +810,7 @@ class Runner:
     """runs trajectories in a pool of processes, in batches of BATCH trajectories, each process keeping the Sites of the settings it last
     used. The pool hands the batches out in turn, so that the k-th process to become free takes roughly every W-th batch, W the number of
     processes; the batches are queued in the order that gives each such sequence consecutive batches of one set of settings, so that a
-    process builds few Sites. The results do not depend on this order"""
+    process builds few Sites. The results depend on this order only through rounding (see the random numbers in the module)"""
 
     def __init__(self, pool, problem):
         self.pool, self.problem = pool, problem
@@ -935,6 +1004,14 @@ def run_previous(problem, previous, directory, start="default", workers=None):
                                             n_t=full_summary["n_t"], n_10ms=full_summary["n_10ms"]))
 
 
+def lowest(values):
+    """the index of the lowest finite value: a point whose evaluation failed (nan) never wins. With no finite value it raises"""
+    v = np.asarray(values, float)
+    if not np.isfinite(v).any():
+        raise RuntimeError("no point of the search has a finite value")
+    return int(np.nanargmin(np.where(np.isfinite(v), v, np.nan)))
+
+
 def search(runner, problem, x0, cld, directory, name, steps, floor, max_iterations=MAX_ITERATIONS):
     """a compass search on <n> after 10 ms of the trajectories, whose values carry a statistical error: at each iteration the center and the
     2n points x +- step_i e_i are evaluated with the same trajectories of cld, with random numbers new at every iteration. Each point is
@@ -976,7 +1053,7 @@ def search(runner, problem, x0, cld, directory, name, steps, floor, max_iteratio
             points.append(dict(coordinate=i, sign=sgn, x=list(map(float, c)), n_10ms=m, sem=e, trapped=f, difference=q["difference"],
                                difference_sem=q["difference_sem"], common_difference=q["common"], common_difference_sem=q["common_sem"],
                                trapped_both=q["survival_both"]))
-        best = int(np.argmin([p["difference"] for p in points]))
+        best = lowest([p["difference"] for p in points])
         moved = bool(points[best]["difference"] < -SIGNIFICANCE * points[best]["difference_sem"])
         rec["iterations"].append(dict(x=list(map(float, x)), n_10ms=center[0], sem=center[1], trapped=center[2], steps=list(map(float, steps)),
                                       points=points, moved=moved))
@@ -1025,12 +1102,12 @@ def run_optimum(problem, previous, directory, start="default", workers=None):
     O.save(directory, O.filename("optimum", start), dict(
         start=first, model=model, settings=problem.describe(s), coordinates=problem.names, refinement=refinement, search=rec,
         x0=x0.tolist(), n_10ms=summary["n_10ms"], n_10ms_sem=summary["sem_10ms"], lost_10ms=summary["lost_10ms"],
-        lost_by_10ms=summary["lost_by_10ms"], P0_10ms=summary["P0_10ms"], omega_z_kHz=T.OMEGA_Z / T.TWO_PI * 1e3, eta=T.ETA, N=OB.LEVELS,
-        nbar_start=first["nbar"], Gamma_MHz=T.GAMMA / T.TWO_PI, times_us=times.tolist(), n_t=summary["n_t"], sem_t=summary["sem_t"],
+        lost_by_10ms=summary["lost_by_10ms"], P0_10ms=summary["P0_10ms"], omega_z_kHz=T.OMEGA_Z / T.TWO_PI * 1e3, N=OB.LEVELS,
+        nbar_start=first["nbar"], **MF.line_constants(problem), times_us=times.tolist(), n_t=summary["n_t"], sem_t=summary["sem_t"],
         internal_10ms=internal, **late))
     O.save(directory, O.filename("trajectories", start), dict(
-        start=start, x=x.tolist(), times_us=times.tolist(), trajectories=len(cld), recoil_uK=recoil_uK(),
-        recoil_speed_um_per_us=recoil_speed(), nodes=NODES, step_us=STEP_US, campaign=cld.campaign, **summary))
+        start=start, x=x.tolist(), times_us=times.tolist(), trajectories=len(cld), recoil_uK=recoil_uK(problem.line),
+        recoil_speed_um_per_us=recoil_speed(problem.line), nodes=NODES, step_us=STEP_US, campaign=cld.campaign, **summary))
     os.remove(os.path.join(directory, rec["file"]))
 
 

@@ -1,4 +1,4 @@
-# 12. Anti-trapped excited state
+# 38. Anti-trapped excited state
 
 [← All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

@@ -155,7 +155,8 @@ class Site:
         self.problem, self.r_um, self.uniform = problem, float(r_um), uniform
         self.p = float(trap.profile(self.r_um))
         self.power_W = config.TRAP_POWER_W * self.p
-        self.eta = T.ETA * self.p ** -0.25
+        line = getattr(getattr(problem, "model", None), "S", None)       # the line of the light: its photons set the Lamb-Dicke parameter
+        self.eta = T.ETA * getattr(line, "eta_ratio", 1.0) * self.p ** -0.25
         self.U_MHz = problem.U_MHz * self.p
         self._model = None
 
@@ -173,16 +174,19 @@ class Site:
         B, Bt = s.B_G, getattr(self.problem, "transverse_G", 0.0)
         if Bt != 0:
             raise NotImplementedError("the cloud is computed with a field along the axis only, not with %g G across it" % Bt)
-        S = d1.Structure(B, self.U_MHz, 0.0)
+        line, tensor = getattr(self.problem, "line", "D1"), getattr(self.problem, "tensor", "diagonal")
+        S = d1.Structure(B, self.U_MHz, 0.0, line, tensor)
         spec = self.problem.blocks_spec
-        return d1.Model(S, block=spec[0], motion=self.motion, extra_blocks=spec[1:])
+        kind = d1.CoherentModel if tensor == "full" else d1.Model          # as core.d1.FieldProblem.model_at
+        return kind(S, block=spec[0], motion=self.motion, extra_blocks=spec[1:])
 
     def build(self, s, N=None, nodes=None):
         tones, probe, control = s.tones(self.problem.model_at(s.B_G, getattr(self.problem, "transverse_G", 0.0)))
         amp = 1.0 if self.uniform else np.sqrt(self.p)
         tones = [replace(t, rabi0_MHz=amp * t.rabi0_MHz) for t in tones]
         self._model = self.model(s)
-        return self._model.build(tones, probe, control, N or self.N, eta=self.eta, nodes=nodes)
+        # a problem that has weighed its own near Raman pairs (core.pumping.PumpProblem) sets secular to False
+        return self._model.build(tones, probe, control, N or self.N, eta=self.eta, nodes=nodes, secular=getattr(self.problem, "secular", True))
 
     def initial(self, L, start):
         return self._model.start(L, par.STARTS[start][1], state=getattr(self.problem, "start_state", (1, -1)))
@@ -195,8 +199,8 @@ class CloudProblem(d1.FieldProblem):
     """the problem of chapter 7 for the population of Eq. (2): cloud[start] holds the sites, their weights and the fraction of the thermal
     distribution that the population leaves out"""
 
-    def __init__(self, U_MHz, blocks=(d1.CLOCK_F1_BLOCK, d1.SECOND_F1_BLOCK), n=NODES):
-        super().__init__(U_MHz, blocks)
+    def __init__(self, U_MHz, blocks=(d1.CLOCK_F1_BLOCK, d1.SECOND_F1_BLOCK), n=NODES, line="D1", tensor="diagonal"):
+        super().__init__(U_MHz, blocks, line, tensor)
         self.cloud = {}
         for start in par.STARTS:
             r, w, beyond = radial_nodes(start, n)
@@ -226,7 +230,7 @@ def local_resonance(problem, x, r_um, uniform=False):
     Delta = tones[control].f_MHz - S.transition_MHz(d1.G2, d1.E0)
     D, Om = T.TWO_PI * Delta, s.Omega * amp
     dplus = dressed.narrow_shift(D, Om) / T.TWO_PI * 1e3
-    gplus = dressed.dressed_widths(D, Om, T.GAMMA)[0] / T.TWO_PI * 1e3
+    gplus = dressed.dressed_widths(D, Om, S.gamma)[0] / T.TWO_PI * 1e3
     local = [replace(t, rabi0_MHz=amp * t.rabi0_MHz) for t in tones]
     s1, s2 = d1.clock_shifts(M, local, probe, control)
     bare = tones[probe].f_MHz - tones[control].f_MHz - (S.transition_MHz(d1.G1, d1.E0) - S.transition_MHz(d1.G2, d1.E0))

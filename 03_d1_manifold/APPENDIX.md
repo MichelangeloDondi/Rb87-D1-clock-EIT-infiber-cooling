@@ -109,7 +109,7 @@ Every atomic quantity of the model comes from the literature, from this chapter 
 | ground hyperfine splitting, 2A(5S₁/₂) | 6.834 682 610 904 290(90) GHz | [Steck], Table 5, and [Bize] |
 | hyperfine constant A(5P₁/₂) | 408.330(56) MHz, against 407.25(63) MHz in [Steck], Table 5, and 406.147(15) MHz in [Banerjee] | [Maric] |
 | electronic g-factors g_J(5S₁/₂) and g_J(5P₁/₂) | 2.002 331 070(26) and 0.666 | [Steck], Table 6 |
-| D2 line, for the light shifts of the lattice: frequency, Γ/2π, reduced dipole | 384.230 484 468 THz, 6.0666 MHz, 3.584 × 10⁻²⁹ C m | [Steck] |
+| D2 line, for the light shifts of the lattice: frequency, Γ/2π, reduced dipole | 384.230 484 468 5(62) THz, 6.0666 MHz, 3.584 × 10⁻²⁹ C m | [Steck] |
 | scalar polarizability α(5S₁/₂) at 1064 nm | 687.3 a.u. | [Chen] |
 | scalar polarizability α(5P₁/₂) at 1064 nm | −1235 a.u., a sum over states with the reduced matrix elements of [Arora] | [Arora] |
 

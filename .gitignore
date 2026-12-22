@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+# searches in progress, one file each
+/[0-9][0-9]_*/units/

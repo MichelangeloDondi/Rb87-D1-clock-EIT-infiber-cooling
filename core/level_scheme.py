@@ -99,6 +99,7 @@ Frequencies are in MHz. A ground level's energy is measured from the light-free 
 5P1/2, and a tone's frequency from the D1 line (the difference of the two centers of gravity), so a tone of frequency f drives g -> e at the
 detuning Delta = f - (E_e - E_g).
 """
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 import numpy as np
 import matplotlib
@@ -112,7 +113,50 @@ from matplotlib.lines import Line2D
 from matplotlib.path import Path
 from . import structure, style, constants as k
 
-GAMMA_MHZ = k.D1["gamma_MHz"]
+LINES = {      # the line that the schemes draw: its excited level, the name of that level, its sublevels, the constants of the line, the divisor of
+               # the denominators of its dipole factors, and the share of the printed width that the scheme takes
+    "D1": dict(level="5P1/2", name="5P₁/₂", states=structure.STATES, constants=k.D1, divisor=12, share=0.67),
+    "D2": dict(level="5P3/2", name="5P₃/₂", states=structure.STATES_D2, constants=k.D2, divisor=120, share=0.58)}
+_line = ["D1"]
+
+
+@contextmanager
+def line(name):
+    """the schemes drawn inside this context show the line name, "D1" (the default) or "D2" with the tensor light shift diagonal, as in the block
+    model of core.d1"""
+    before, _line[0] = _line[0], name
+    try:
+        yield
+    finally:
+        _line[0] = before
+
+
+def current(key):
+    """an entry of LINES for the line drawn"""
+    return LINES[_line[0]][key]
+
+
+def _gamma():
+    """the natural linewidth of the line drawn (MHz)"""
+    return current("constants")["gamma_MHz"]
+
+
+def _energies(level, B_G, depth_MHz):
+    """the energies of the sublevels of a level, from core.structure"""
+    if level == "5P3/2":
+        return structure.eigenstates_d2(B_G, depth_MHz, "diagonal")[0]
+    return structure.eigenstates(level, B_G, depth_MHz)[0]
+
+
+def _absorption(B_G, depth_MHz):
+    """the dipole matrix elements of the line drawn, from core.structure"""
+    return structure.absorption_d2(B_G, depth_MHz, "diagonal") if _line[0] == "D2" else structure.absorption(B_G, depth_MHz)
+
+
+def _states(block):
+    return structure.STATES if block == "ground" else current("states")
+
+
 TWO_PHOTON_MHZ = 0.5               # two tones are marked as two-photon resonant within this detuning
 HF_GAP = 0.25                      # the drawn gap of a cut hyperfine splitting, as a share of the excited span
 OPTICAL_GAP_MIN = 0.25             # the drawn optical gap is at least this share of the drawn height
@@ -317,11 +361,9 @@ def levels(B_G, depth_MHz, keep=None, blocks=()):
     def dark(block, F, m):
         return next((k for k, b in enumerate(blocks) if (F, m) in b[block]), -1)
     out = []
-    for block, name in (("ground", "5S1/2"), ("excited", "5P1/2")):
-        E = structure.eigenstates(name, B_G, depth_MHz)[0]
-        E0 = structure.eigenstates(name, B_G, 0.0)[0]
-        Eb = structure.eigenstates(name, 0.0, 0.0)[0]
-        for i, (F, m) in enumerate(structure.STATES):
+    for block, name in (("ground", "5S1/2"), ("excited", current("level"))):
+        E, E0, Eb = _energies(name, B_G, depth_MHz), _energies(name, B_G, 0.0), _energies(name, 0.0, 0.0)
+        for i, (F, m) in enumerate(_states(block)):
             if keep is None or (block, F, m) in keep:
                 out.append(Level(block, F, m, float(E[i]), float(E0[i]), float(Eb[i]),
                                  clock=block == "ground" and (F, m) in structure.CLOCK_PAIR, dark=dark(block, F, m)))
@@ -330,7 +372,7 @@ def levels(B_G, depth_MHz, keep=None, blocks=()):
 
 def _amplitude(tone, g, e, A):
     """sum_q c_q <e|er_q|g> / <J||er||J'> for the polarization of the tone, from the eigenstates, A = structure.absorption(B, U)"""
-    ig, ie = structure.STATES.index((g.F, g.m)), structure.STATES.index((e.F, e.m))
+    ig, ie = structure.STATES.index((g.F, g.m)), current("states").index((e.F, e.m))
     return sum(c * A[q][ie, ig] for q, c in tone.pol.items())
 
 
@@ -348,7 +390,7 @@ def dipole(tone, g, e, A):
 
 def transitions(lv, tones, B_G, depth_MHz, window_MHz):
     """every (tone, g, e) with a nonzero dipole, split into those whose virtual level lies within window_MHz of the excited levels and the rest"""
-    A = structure.absorption(B_G, depth_MHz)
+    A = _absorption(B_G, depth_MHz)
     ground = [l for l in lv if l.block == "ground"]
     excited = [l for l in lv if l.block == "excited"]
     lo, hi = min(l.E for l in excited) - window_MHz, max(l.E for l in excited) + window_MHz
@@ -389,7 +431,7 @@ def _layout(lv, virtual, max_gap_MHz):
         top, prev_center = max([y[l] for l in ls] + [y[l] - l.E + l.E_free for l in ls] + [y[l] - l.E + l.E_bare for l in ls]), center
     gap = max(0.55 * span, OPTICAL_GAP_MIN / (1 - OPTICAL_GAP_MIN) * (top + span) * 1.05)
     offset = top + gap - e_lo
-    cuts.append(dict(y0=top, y1=top + gap, size=k.D1["f_Hz"] / 1e6, kind="optical"))
+    cuts.append(dict(y0=top, y1=top + gap, size=current("constants")["f_Hz"] / 1e6, kind="optical"))
     for l in excited:
         y[l] = l.E + offset
     return y, offset, cuts
@@ -397,10 +439,11 @@ def _layout(lv, virtual, max_gap_MHz):
 
 def _cut_text(c):
     """the label of a cut: "visual cut:" and every digit of the literature value of the interval it removes [Steck, Tables 4 and 5]: the
-    D1 frequency and its vacuum wavelength, or the ground hyperfine splitting (core.constants D1_F_TEXT, D1_WAVELENGTH_TEXT and
+    frequency of the line and its vacuum wavelength, or the ground hyperfine splitting (core.constants D1_F_TEXT, D1_WAVELENGTH_TEXT and
     GROUND_HFS_TEXT without their grouping and uncertainty, which the table of transitions states beside the figure)"""
     if c["kind"] == "optical":
-        return "visual cut:\n%s\n(%s)" % (_plain(k.D1_F_TEXT), _plain(k.D1_WAVELENGTH_TEXT))
+        f, wavelength = (k.D1_F_TEXT, k.D1_WAVELENGTH_TEXT) if _line[0] == "D1" else (k.D2_F_TEXT, k.D2_WAVELENGTH_TEXT)
+        return "visual cut:\n%s\n(%s)" % (_plain(f), _plain(wavelength))
     return "visual cut:\n%s" % _plain(k.GROUND_HFS_TEXT)
 
 
@@ -466,9 +509,9 @@ def _population_text(x):
 
 
 def _dipole_text(x):
-    """a dipole factor: the simplest fraction p/q within 1e-3 of it, as 1/12, with q a divisor of 12, the denominators of the D1 line
-    without field [Steck], so that no other value reads as a fraction; or else four decimals"""
-    for q in (1, 2, 3, 4, 6, 12):
+    """a dipole factor: the simplest fraction p/q within 1e-3 of it, as 1/12, with q a divisor of 12 on the D1 line and of 120 on the D2 line,
+    the denominators without field [Steck], so that no other value reads as a fraction; or else four decimals"""
+    for q in [q for q in range(1, current("divisor") + 1) if current("divisor") % q == 0]:
         p_ = int(round(x * q))
         if p_ > 0 and abs(p_ / q - x) < 1e-3:
             return "%d/%d" % (p_, q) if q > 1 else "%d" % p_
@@ -477,7 +520,7 @@ def _dipole_text(x):
 
 def _saturation(a):
     """the saturation parameter s = 2 Omega^2 / (Gamma^2 + 4 D^2) of a transition at its detuning D from the shifted transition [Foot]"""
-    return 2 * a.rabi ** 2 / (GAMMA_MHZ ** 2 + 4 * a.detuning ** 2)
+    return 2 * a.rabi ** 2 / (_gamma() ** 2 + 4 * a.detuning ** 2)
 
 
 def _row(dr, i):
@@ -505,6 +548,8 @@ def _settings_text(st):
     if "second_MHz" in st:      # a second drive of the EOM, whose +1 sideband is the dark-state pump (docs/OPTICS.md)
         text += (". Second drive of the EOM: %s, index %s" % (pair("f$_2$ = %.0f MHz" % st["second_MHz"]),
                                                                pair("β$_2$ = %.4f" % st["second_beta"])))
+    if "pump_MHz" in st:        # a pump from an additional laser (chapter 12)
+        text += ". Pump laser: detuned by %s from |1,0⟩ → |1′,−1⟩" % pair("%s MHz" % _signed(st["pump_MHz"], 0))
     return text
 
 
@@ -638,7 +683,7 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
     # level names, in one column at the right
     for blk, F in sorted({(l.block, l.F) for l in lv}):
         ls = [l for l in lv if l.block == blk and l.F == F]
-        default = ("5P₁/₂ F′ = %d" if blk == "excited" else "5S₁/₂ F = %d") % F
+        default = (current("name") + " F′ = %d" if blk == "excited" else "5S₁/₂ F = %d") % F
         dr.name_texts.append(ax.text(x_name, float(np.mean([y[l] for l in ls])), (names or {}).get((blk, F), default),
                                      fontsize=style.TEXT_MIN_PT + 0.5, va="center", ha="left"))
     # rule 7: the resonances
@@ -718,7 +763,7 @@ def _place_header(dr, x):
 def _mark_resonances(dr):
     ax = dr.ax
     for i, a in enumerate(dr.arrows):
-        if abs(a.detuning) < GAMMA_MHZ:
+        if abs(a.detuning) < _gamma():
             mk, = ax.plot([a.tip[0]], [a.tip[1]], marker="*", ms=7, mfc="white", mec=style.INK, mew=MARK_PT, zorder=7, ls="none")
             dr.markers.append(("single", mk, None, [i]))
     # a pair of tones on a pair of ground sublevels is marked once, at its vertex: an interference sublevel if one is a vertex, otherwise
@@ -1389,7 +1434,7 @@ def _place_populations(dr, top=False):
                 if cost == 0.0 or top:      # the highest row: the first that is free, the nearest to its sublevels, over the arrows
                     break
         if best is None:
-            _refuse(18, "no free row for the populations of %s" % ("5S₁/₂ F = %d" % F if blk == "ground" else "5P₁/₂ F′ = %d" % F))
+            _refuse(18, "no free row for the populations of %s" % ("5S₁/₂ F = %d" % F if blk == "ground" else current("name") + " F′ = %d" % F))
         _, y, va, picks = best
         for l, x, ha in picks:
             placed.append(place(texts[l], x, y, ha, va))
@@ -1965,11 +2010,9 @@ def _check_annotations(dr, r, with_legend):
 # the checks ------------------------------------------------------------------------------------------------------------------------------
 def _check_levels(dr):
     ref = {}
-    for block, name in (("ground", "5S1/2"), ("excited", "5P1/2")):
-        E = structure.eigenstates(name, dr.B_G, dr.depth_MHz)[0]
-        E0 = structure.eigenstates(name, dr.B_G, 0.0)[0]
-        Eb = structure.eigenstates(name, 0.0, 0.0)[0]
-        for i, (F, m) in enumerate(structure.STATES):
+    for block, name in (("ground", "5S1/2"), ("excited", current("level"))):
+        E, E0, Eb = _energies(name, dr.B_G, dr.depth_MHz), _energies(name, dr.B_G, 0.0), _energies(name, 0.0, 0.0)
+        for i, (F, m) in enumerate(_states(block)):
             ref[(block, F, m)] = (E[i], E0[i], Eb[i])
     seen = set()
     for l in dr.levels:
@@ -2123,7 +2166,7 @@ def check(dr, with_legend=False):
             if style._overlap(boxes[i], boxes[j]) > 1.0:
                 _refuse(6, "the texts %r and %r overlap" % (texts[i].get_text(), texts[j].get_text()))
     # rule 7
-    need_single = {i for i, a in enumerate(dr.arrows) if abs(a.detuning) < GAMMA_MHZ}
+    need_single = {i for i, a in enumerate(dr.arrows) if abs(a.detuning) < _gamma()}
     if need_single != {m[3][0] for m in dr.markers if m[0] == "single"}:
         _refuse(7, "a single-photon resonance is not marked, or a marked one is not resonant")
     for kind, mk, delta, idx in dr.markers:
@@ -2199,7 +2242,7 @@ def check(dr, with_legend=False):
         if l.interference and l.dark == 0 and l.F == max(o.F for o in dr.levels if o.interference and o.dark == 0) and l not in vertices:
             _refuse(14, "the vertex of the first Lambda system is not a marked two-photon resonance")
     # rule 20: the dipole factor of every transition is that of the eigenstates, and its Rabi frequency the tone's times its square root
-    A = structure.absorption(dr.B_G, dr.depth_MHz)
+    A = _absorption(dr.B_G, dr.depth_MHz)
     for a in dr.arrows + dr.outside:
         t = dr.tones[a.tone]
         d = dipole(t, a.g, a.e, A)
@@ -2369,7 +2412,7 @@ def _zoom_legend(dr):
 
 
 def _zoom_title(blk, F, ls):
-    name = ("5P₁/₂ F′ = %d" if blk == "excited" else "5S₁/₂ F = %d") % F
+    name = (current("name") + " F′ = %d" if blk == "excited" else "5S₁/₂ F = %d") % F
     stark, zeeman = _shifts(ls)
     if abs(stark) < 5e-3 and abs(zeeman) < 5e-3:
         return "%s\nwithout field and trap light" % name
@@ -2972,8 +3015,8 @@ def _same(a, b):
 
 
 def _width_label(dr):
-    return ("width ∝ Ω/2π, shown for %s MHz. An arrow to F′ = 1 and F′ = 2 has the quadrature sum of their Ω"
-            % ", ".join("%g" % v for v in width_key(dr)))
+    return ("width ∝ Ω/2π, shown for %s MHz. An arrow to %s has the quadrature sum of their Ω"
+            % (", ".join("%g" % v for v in width_key(dr)), "F′ = 1 and F′ = 2" if _line[0] == "D1" else "several levels F′"))
 
 
 def _conventions(dr):
@@ -3151,7 +3194,7 @@ def figure(lv, tones, B_G, depth_MHz, sidebands=True, names=None, populations=No
     H = bottom_cm + below_cm + 1.4 + scheme_cm + header_cm + legend_cm
     style.setup()
     fig = plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, H * style.CM))
-    ax = fig.add_axes([0.0, (bottom_cm + below_cm + 1.4) / H, 0.67, scheme_cm / H])
+    ax = fig.add_axes([0.0, (bottom_cm + below_cm + 1.4) / H, current("share"), scheme_cm / H])
     dr = draw(ax, lv, tones, B_G, depth_MHz, names=names, populations=populations, settings=settings, pop_label=pop_label,
               annotations=annotations, annotation_meaning=annotation_meaning)
     dr.sidebands = sidebands
@@ -3785,6 +3828,7 @@ def selftest(verbose=True):
     ok &= _cut_text(dict(kind="optical")) == "visual cut:\n377.107463380 THz\n(794.978851156 nm)" and \
         _cut_text(dict(kind="hyperfine")) == "visual cut:\n6.834682610904290 GHz"
     digits = lambda t: float(t.split("(")[0].replace(" ", ""))          # the value of a literature text without its uncertainty
+    ok &= abs(digits(k.D2_F_TEXT) - k.D2["f_Hz"] / 1e12) < 1e-12 and abs(digits(k.D2_WAVELENGTH_TEXT) - k.D2["wavelength_nm"]) < 1e-12
     ok &= abs(digits(k.D1_F_TEXT) - k.D1["f_Hz"] / 1e12) < 1e-12 and abs(digits(k.D1_WAVELENGTH_TEXT) - k.D1["wavelength_nm"]) < 1e-12 \
         and abs(digits(k.GROUND_HFS_TEXT) - k.GROUND_HFS_MHZ / 1e3) < 1e-14
     dr.cuts[0]["text"].set_text("cut: 6800 MHz")
@@ -3799,7 +3843,7 @@ def selftest(verbose=True):
     d3 = copy.copy(dr)
     d3.arrows = dr.arrows[1:]
     ok &= _expect_refusal(4, lambda: check(d3)) or _expect_refusal(6, lambda: check(d3))
-    A = structure.absorption(dr.B_G, dr.depth_MHz)
+    A = _absorption(dr.B_G, dr.depth_MHz)
     zero = [(id(t), g, e) for t in dr.tones for g in dr.levels if g.block == "ground" for e in dr.levels if e.block == "excited"
             if rabi(t, g, e, A) == 0.0]
     ok &= len(zero) > 0 and not any((id(dr.tones[a.tone]), a.g, a.e) in zero for a in dr.arrows)
@@ -3888,7 +3932,8 @@ def selftest(verbose=True):
     tn3[1].name = "control"
     ok &= _expect_refusal(8, lambda: draw(ax, lv, tn3, B, U))
     colors = [style.tone_color(n).lower() for n in style.TONES]
-    ok &= len(set(colors)) == len(style.TONES) == 5 and not set(colors) & {c.lower() for c in DARK_COLORS} and \
+    # the pump from a second drive and the pump laser are the same transition in the same color, and share no figure
+    ok &= len(set(colors)) == len(style.TONES) - 1 == 5 and style.tone_color("pump laser") == style.tone_color("dark-state pump") and not set(colors) & {c.lower() for c in DARK_COLORS} and \
         all(c in [v.lower() for v in style.TONE_PALETTE] for c in colors)
     saved = dict(style.COLOR)
     try:                                                # two tones of one color, and a tone in the color of a dark state, are refused

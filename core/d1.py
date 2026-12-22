@@ -24,9 +24,10 @@ in one density matrix of the sixteen sublevels (core.lindblad.Lindblad).
 Units: angular frequencies in rad/us, times in us; frequencies in the arguments in MHz.
 """
 from dataclasses import dataclass
+from functools import lru_cache
 import numpy as np
 from scipy.special import roots_legendre
-from . import structure, lindblad as LB, threelevel as T, motion as MO, parameters as par
+from . import structure, lindblad as LB, threelevel as T, motion as MO, parameters as par, constants as KC
 
 TWO_PI = 2 * np.pi
 GAMMA = T.GAMMA
@@ -43,10 +44,11 @@ SECOND_F1_BLOCK = dict(ground=SECOND_BLOCK["ground"], excited=((2, 1), (1, 1)))
 @dataclass(frozen=True)
 class Tone:
     name: str
-    f_MHz: float              # frequency relative to the D1 line
+    f_MHz: float              # frequency relative to its line
     q: int                    # polarization: +1 sigma+, -1 sigma-
     direction: int            # +1 along +z, -1 along -z
     rabi0_MHz: float          # reduced Rabi frequency Omega_0/2pi = d E_0 / h
+    line: str = ""            # the line it drives when it is not that of the model: "D1" or "D2" (Model.other_line)
 
 
 def wigner_d1(theta):
@@ -60,27 +62,51 @@ def wigner_d1(theta):
 
 
 class Structure:
-    """the energies (MHz) and the dipole matrix elements A_q[e, g] of the D1 line at the field B (G) and the lattice depth U/h (MHz). The
+    """the energies (MHz) and the dipole matrix elements A_q[e, g] of the D1 line (line "D1") or of the D2 line (line "D2", 5P3/2 with
+    its tensor light shift in full, diagonal or off, core.structure.eigenstates_d2) at the field B (G) and the lattice depth U/h (MHz). The
     sublevels are quantized along the field. A field tilted by the angle tilt from the fiber axis turns the polarization q of a tone, defined
     along the fiber axis, into the components sum_q' d^1_{q' q}(tilt) along the field: L[q] is the dipole matrix of a tone of polarization
-    q along the fiber axis, and L = A without tilt"""
+    q along the fiber axis, and L = A without tilt. excited lists the excited sublevels, g and ge index the ground and the excited ones,
+    gamma is the natural linewidth of the line (rad/us), eta_ratio the Lamb-Dicke parameter of its light over that of the D1 line, and
+    dipole_ratio its dipole of the Rabi frequencies over that of the D1 line (core.structure.rabi_dipole_Cm), which enters the powers"""
 
-    def __init__(self, B_G=0.0, U_MHz=0.0, tilt=0.0):
-        self.B_G, self.U_MHz, self.tilt = B_G, U_MHz, tilt
+    def __init__(self, B_G=0.0, U_MHz=0.0, tilt=0.0, line="D1", tensor="diagonal"):
+        self.B_G, self.U_MHz, self.tilt, self.line, self.tensor = B_G, U_MHz, tilt, line, tensor
         self.Eg = structure.eigenstates("5S1/2", B_G, U_MHz)[0]
-        self.Ee = structure.eigenstates("5P1/2", B_G, U_MHz)[0]
-        self.A = structure.absorption(B_G, U_MHz)
+        if line == "D1":
+            self.Ee = structure.eigenstates("5P1/2", B_G, U_MHz)[0]
+            self.A = structure.absorption(B_G, U_MHz)
+            self.excited, self.gamma, self.eta_ratio = list(structure.STATES), GAMMA, 1.0
+        elif line == "D2":
+            self.Ee = structure.eigenstates_d2(B_G, U_MHz, tensor)[0]
+            self.A = structure.absorption_d2(B_G, U_MHz, tensor)
+            self.excited, self.gamma = list(structure.STATES_D2), TWO_PI * KC.D2["gamma_MHz"]
+            self.eta_ratio = KC.D1["wavelength_nm"] / KC.D2["wavelength_nm"]
+        else:
+            raise ValueError("the line is 'D1' or 'D2', not %r" % (line,))
+        self.dipole_ratio = structure.rabi_dipole_Cm(line) / structure.rabi_dipole_Cm("D1")
         d = wigner_d1(tilt)
         self.L = {q: sum(d[qp + 1, q + 1] * self.A[qp] for qp in (-1, 0, 1)) for q in (-1, 1)}
         self.g = {s: i for i, s in enumerate(structure.STATES)}
+        self.ge = {s: i for i, s in enumerate(self.excited)}
+
+    def a(self, q, g, e):
+        """|A_q[e, g]|, the dipole factor of g -> e for the polarization q along the field"""
+        return abs(self.A[q][self.ge[e], self.g[g]])
 
     def transition_MHz(self, g, e):
-        """the frequency of g -> e relative to the D1 line"""
-        return self.Ee[self.g[e]] - self.Eg[self.g[g]]
+        """the frequency of g -> e relative to the line"""
+        return self.Ee[self.ge[e]] - self.Eg[self.g[g]]
 
     def frequency(self, g, e, detuning_MHz):
         """the frequency of a tone detuned by the given amount from g -> e"""
         return self.transition_MHz(g, e) + detuning_MHz
+
+
+@lru_cache(maxsize=512)
+def _other(B_G, U_MHz, line):
+    """the Structure of the other line at one field and depth, with the full tensor light shift, for the tones that drive it"""
+    return Structure(B_G, U_MHz, 0.0, line, "full")
 
 
 def _kernels(N, eta, nodes=EMISSION_NODES, motion=MO.LATTICE):
@@ -98,6 +124,10 @@ def _kernels(N, eta, nodes=EMISSION_NODES, motion=MO.LATTICE):
 FAR_MHZ = None                # None keeps every coupling; a number leaves out those farther from resonance (Model.couplings), for the
                               # test of the couplings of each tone to the other ground hyperfine level, several GHz away
 SECULAR_MIN_MHZ = 5.0         # the smallest two-photon detuning, between tones treated incoherently, at which the treatment is accepted
+EXCITED_OFF = ()              # the excited hyperfine levels F' whose couplings are left out (Model.couplings), for the cost of each level of
+                              # the D2 line; empty by default
+COUPLINGS_OFF = ()            # pairs (ground sublevel, excited sublevel) whose couplings to every tone are left out (Model.couplings), for the
+                              # cost of single transitions, such as the cycling transition |2,-2> -> |3',-3> of the D2 line; empty by default
 
 
 class SecularError(ValueError):
@@ -150,13 +180,41 @@ class Model:
         test of what they contribute (core.manifold.run_far); by default every coupling is kept"""
         out = []
         for j, t in enumerate(tones):
+            if t.line not in ("", self.S.line):                 # a tone on the other line drives no transition of this one (other_line)
+                continue
             A = self.S.L[t.q]
-            for e in structure.STATES:
+            for e in self.S.excited:
+                if e[0] in EXCITED_OFF:
+                    continue
                 for g in structure.STATES:
-                    a = A[self.S.g[e], self.S.g[g]]
+                    if (g, e) in COUPLINGS_OFF:
+                        continue
+                    a = A[self.S.ge[e], self.S.g[g]]
                     D = TWO_PI * (t.f_MHz - self.S.transition_MHz(g, e))
                     if abs(a) > 1e-12 and (FAR_MHZ is None or abs(D) <= TWO_PI * FAR_MHZ):
                         out.append((j, g, e, TWO_PI * t.rabi0_MHz * a, D))
+        return out
+
+    def other_line(self, tones):
+        """the action of the tones on the other line of the alkali doublet, whose light couples no Lambda system: (g, rate out of g, light shift
+        of g, [(ground sublevel g', emitted polarization, rate of g -> g')], direction of the tone) for each tone and ground sublevel, in
+        rad/us. The excited level is diagonalized with the hyperfine, Zeeman and light shifts of the site, the full tensor term included,
+        and each of its eigenstates is eliminated. The interference of two eigenstates in one scattering event is left out"""
+        out = []
+        for t in tones:
+            if t.line in ("", self.S.line):
+                continue
+            S = _other(self.S.B_G, self.S.U_MHz, t.line)
+            G = S.gamma
+            for g in structure.STATES:
+                Om = TWO_PI * t.rabi0_MHz * S.L[t.q][:, S.g[g]]
+                D = TWO_PI * (t.f_MHz - (S.Ee - S.Eg[S.g[g]]))
+                den = G ** 2 + 2 * Om ** 2 + 4 * D ** 2
+                R = G * Om ** 2 / den
+                if R.sum() <= 0:
+                    continue
+                to = [(g2, q, float(R @ S.A[q][:, S.g[g2]] ** 2)) for g2 in structure.STATES for q in (-1, 0, 1)]
+                out.append((g, float(R.sum()), float((Om ** 2 * D / den).sum()), [r for r in to if r[2] > 1e-15], t.direction))
         return out
 
     def raman_detunings(self, tones, probe, control):
@@ -202,11 +260,14 @@ class Model:
             return True
         return self.by_construction(tones, probe, control, a, b, e)
 
-    def build(self, tones, probe, control, N=None, eta=T.ETA, nodes=None, secular=True):
+    def build(self, tones, probe, control, N=None, eta=None, nodes=None, secular=True):
         """the generator for the tones, with tones[probe] on g_a -> e and tones[control] on g_b -> e coherent; the others eliminated. A pair
         of couplings treated incoherently (raman_detunings) within SECULAR_MIN_MHZ of a two-photon resonance is refused (SecularError),
-        unless secular is False, which only a validation that quantifies the neglected coherence may use"""
+        unless secular is False, which only a validation that quantifies the neglected coherence may use. eta defaults to the Lamb-Dicke
+        parameter of the light of the line"""
         N, nodes = N or self.motion.bound, nodes or EMISSION_NODES
+        eta = T.ETA * self.S.eta_ratio if eta is None else eta
+        G = self.S.gamma
         _refuse_near(self.raman_detunings(tones, probe, control), secular)
         coherent = self.coherent
         inside = [g for blk in coherent for g in blk["ground"]]              # the ground sublevels of the coherent blocks
@@ -221,7 +282,7 @@ class Model:
         kernels, kix = _kernels(N, eta, nodes, self.motion)
         IN, a_n = np.eye(N), np.diag(self.motion.energies(N))
         fp, fc = tones[probe].f_MHz, tones[control].f_MHz
-        Ee = lambda e: self.S.Ee[self.S.g[e]]
+        Ee = lambda e: self.S.Ee[self.S.ge[e]]
         Eg = lambda g: self.S.Eg[self.S.g[g]]
         Hc, Kc = [], []
         for blk, nb in zip(coherent, nbs):                                 # each block in the frame of the probe on g_a, the control on g_b
@@ -238,8 +299,8 @@ class Model:
         jumps = []
         rate_out = {s: 0.0 for s in structure.STATES}
         shifts = {s: 0.0 for s in structure.STATES}
-        decay = {e: [(g, q, abs(self.S.A[q][self.S.g[e], self.S.g[g]]) ** 2) for g in structure.STATES for q in (-1, 0, 1)
-                     if abs(self.S.A[q][self.S.g[e], self.S.g[g]]) > 1e-12] for e in structure.STATES}
+        decay = {e: [(g, q, self.S.a(q, g, e) ** 2) for g in structure.STATES for q in (-1, 0, 1) if self.S.a(q, g, e) > 1e-12]
+                 for e in self.S.excited}
         kind = lambda q: "pi" if q == 0 else "sigma"
 
         def jump(src, dst, amp, kernel):
@@ -257,12 +318,17 @@ class Model:
                 term = np.kron(C, 0.5 * Om * self.motion.recoil(N, tones[j].direction * eta))
                 Hc[k] = Hc[k] + term + term.conj().T
                 continue
-            den = GAMMA ** 2 + 2 * Om ** 2 + 4 * D ** 2
-            R, shift = GAMMA * Om ** 2 / den, Om ** 2 * D / den
+            den = G ** 2 + 2 * Om ** 2 + 4 * D ** 2
+            R, shift = G * Om ** 2 / den, Om ** 2 * D / den
             rate_out[g] += R
             shifts[g] += shift
             for g2, q, b in decay[e]:
                 jump(where[("ground", g)], g2, np.sqrt(R * b), kix[(tones[j].direction, kind(q))])
+        for g, R, shift, to, direction in self.other_line(tones):
+            rate_out[g] += R
+            shifts[g] += shift
+            for g2, q, rate in to:
+                jump(where[("ground", g)], g2, np.sqrt(rate), kix[(direction, kind(q))])
         # the eliminated couplings shift and empty the ground sublevels of the coherent blocks
         for g in inside:
             k, r = where[("ground", g)]
@@ -273,9 +339,9 @@ class Model:
         # the excited sublevels of the blocks decay at Gamma into every ground sublevel
         for k, blk in enumerate(coherent):
             for i, e in enumerate(blk["excited"]):
-                Kc[k] = Kc[k] + np.kron(np.diag(np.eye(nbs[k])[2 + i]), GAMMA * IN)
+                Kc[k] = Kc[k] + np.kron(np.diag(np.eye(nbs[k])[2 + i]), G * IN)
                 for g2, q, b in decay[e]:
-                    jump((k, 2 + i), g2, np.sqrt(GAMMA * b), kix[(0, kind(q))])
+                    jump((k, 2 + i), g2, np.sqrt(G * b), kix[(0, kind(q))])
         self.where, self.blocks, self.outside = where, blocks, outside
         self.rates_out, self.shifts = rate_out, shifts
         return LB.BlockLindblad(blocks, Hc + Hs, Kc + Ks, jumps, kernels, N)
@@ -319,7 +385,7 @@ class CoherentModel(Model):
     TREATMENT = ("probe and control retained on every transition to the excited levels that the blocks hold; every other coupling "
                  "eliminated into the light-shift and decay matrices of its tone within each ground hyperfine level")
     PARTS = ("full", "hermitian", "diagonal")
-
+    coherent_jumps = None             # None: coherent jumps on the D2 line (build); False or True sets them, for the tests
     def coherent_coupling(self, j, g, e, probe, control):
         """whether the coupling of tone j from g to e is retained in the Hamiltonian"""
         return ((j == probe and g[0] == 1) or (j == control and g[0] == 2)) and e[0] in self.held_levels()
@@ -339,75 +405,117 @@ class CoherentModel(Model):
             return True
         return self.by_construction(tones, probe, control, a, b, e)
 
-    def build(self, tones, probe, control, N=None, eta=T.ETA, nodes=None, secular=True, parts="full"):
-        """the generator for the tones (core.lindblad.Lindblad, the sixteen sublevels in the order ground, then excited, each in the order of
-        core.structure.STATES, times the N axial levels); the refusal of Model.build applies to the pairs of raman_detunings. parts selects
-        the eliminated couplings: "full", the model; "hermitian" (the off-diagonal light shifts, the decay and the jumps diagonal) and
-        "diagonal" (the light shift and the rate of each sublevel alone, as in Model) only for a validation that quantifies the
-        off-diagonal elements"""
+    def build(self, tones, probe, control, N=None, eta=None, nodes=None, secular=True, parts="full"):
+        """the generator for the tones (core.lindblad.Lindblad, the ground sublevels in the order of core.structure.STATES, then the
+        excited sublevels of the line in the order of Structure.excited, times the N axial levels: sixteen sublevels on the D1 line and
+        twenty-four on the D2 line); the refusal of Model.build applies to the pairs of raman_detunings. parts selects the eliminated
+        couplings: "full", the model; "hermitian" (the off-diagonal light shifts, the decay and the jumps diagonal) and "diagonal" (the
+        light shift and the rate of each sublevel alone, as in Model) only for a validation that quantifies the off-diagonal elements.
+
+        On the D2 line the tensor light shift mixes the sublevels of 5P3/2 whose m differ by two, so that one excited eigenstate decays with
+        one polarization into several ground sublevels of one hyperfine level, and two eigenstates of one hyperfine level, a few megahertz
+        apart, decay with one polarization into the same ground sublevel. Spontaneous emission then carries coherence. Each jump is
+        therefore the sum, over the excited eigenstates named in one hyperfine level F' and the ground sublevels of one hyperfine level F,
+        of the conjugate dipole elements of one polarization (coherent_jumps). The photons that a tone scatters through the eigenstates of one
+        F' are summed in the same way, so that the scattering does not depend on how the tensor shift splits that level. The cross terms
+        between two excited hyperfine levels, at least 72 MHz apart, are dropped, as on the D1 line. With the field along the axis and no tensor shift, each
+        excited sublevel decays with one polarization into one ground sublevel of each F, and the jumps reduce to those of the D1 line"""
         assert parts in self.PARTS
+        S = self.S
+        eta = T.ETA * S.eta_ratio if eta is None else eta
+        G = S.gamma
+        coherent_jumps = (S.line != "D1" if self.coherent_jumps is None else bool(self.coherent_jumps)) and parts == "full"
         N, nodes = N or self.motion.bound, nodes or EMISSION_NODES
         _refuse_near(self.raman_detunings(tones, probe, control), secular)
-        states, ix = structure.STATES, self.S.g
-        n = 2 * len(states)
+        states, ix = structure.STATES, S.g
+        excited, ie = list(S.excited), S.ge
+        ng = len(states)
+        n = ng + len(excited)
         kernels, kix = _kernels(N, eta, nodes, self.motion)
         IN, a_n = np.eye(N), np.diag(self.motion.energies(N))
         f = {1: tones[probe].f_MHz, 2: tones[control].f_MHz}
-        ref = self.S.Ee[ix[self.block["excited"][0]]]
-        frame = [TWO_PI * (self.S.Eg[ix[g]] + f[g[0]] - ref) for g in states] + [TWO_PI * (self.S.Ee[ix[e]] - ref) for e in states]
+        ref = S.Ee[ie[self.block["excited"][0]]]
+        frame = [TWO_PI * (S.Eg[ix[g]] + f[g[0]] - ref) for g in states] + [TWO_PI * (S.Ee[ie[e]] - ref) for e in excited]
         H = np.kron(np.diag(frame), IN).astype(complex) + np.kron(np.eye(n), a_n)
         unit = lambda r, c: np.outer(np.eye(n)[r], np.eye(n)[c])
-        decay = {e: [(g, q, abs(self.S.A[q][ix[e], ix[g]]) ** 2) for g in states for q in (-1, 0, 1)
-                     if abs(self.S.A[q][ix[e], ix[g]]) > 1e-12] for e in states}
+        decay = {e: [(g, q, abs(S.A[q][ie[e], ix[g]]) ** 2) for g in states for q in (-1, 0, 1)
+                     if abs(S.A[q][ie[e], ix[g]]) > 1e-12] for e in excited}
+        emit = lambda q, e, F: [(g, np.conj(S.A[q][ie[e], ix[g]])) for g in states if g[0] == F and abs(S.A[q][ie[e], ix[g]]) > 1e-12]
         kind = lambda q: "pi" if q == 0 else "sigma"
         jumps = {}                                                         # kernel -> the internal operators of its jumps
         eliminated = {}                                                    # (tone, excited sublevel, ground hyperfine level) -> couplings
         kinds = self.classify(tones, probe, control)
         for j, g, e, Om, D in self.couplings(tones):
             if kinds[(j, g, e)] == "retained":
-                term = np.kron(unit(8 + ix[e], ix[g]), 0.5 * Om * self.motion.recoil(N, tones[j].direction * eta))
+                term = np.kron(unit(ng + ie[e], ix[g]), 0.5 * Om * self.motion.recoil(N, tones[j].direction * eta))
                 H = H + term + term.conj().T
             else:
                 eliminated.setdefault((j, e, g[0]), []).append((g, Om, D))
         shift, K = np.zeros((n, n), complex), np.zeros((n, n), complex)
+        scattered = {}                                                     # (tone, ground F, excited F') -> its eliminated amplitudes
         for (j, e, F), lst in eliminated.items():
             idx = [ix[g] for g, Om, D in lst]
             half = np.array([0.5 * Om for g, Om, D in lst], complex)
-            amp = np.array([0.5 * Om / (D + 0.5j * np.sqrt(GAMMA ** 2 + 2 * Om ** 2)) for g, Om, D in lst])
+            amp = np.array([0.5 * Om / (D + 0.5j * np.sqrt(G ** 2 + 2 * Om ** 2)) for g, Om, D in lst])
             S_jeF = 0.5 * (np.outer(half.conj(), amp) + np.outer(amp.conj(), half))
-            K_jeF = GAMMA * np.outer(amp.conj(), amp)
+            K_jeF = G * np.outer(amp.conj(), amp)
             if parts == "diagonal":
                 S_jeF = np.diag(np.diag(S_jeF))
             if parts != "full":
                 K_jeF = np.diag(np.diag(K_jeF))
             shift[np.ix_(idx, idx)] += S_jeF
             K[np.ix_(idx, idx)] += K_jeF
+            if coherent_jumps:                                             # scattered together with the eigenstates of its F'
+                scattered.setdefault((j, F, e[0]), []).append((e, idx, amp))
+                continue
             for g2, q, b in decay[e]:
                 kernel = jumps.setdefault(kix[(tones[j].direction, kind(q))], [])
                 if parts == "full":
                     J = np.zeros((n, n), complex)
-                    J[ix[g2], idx] = np.sqrt(GAMMA * b) * amp
+                    J[ix[g2], idx] = np.sqrt(G * b) * amp
                     kernel.append(J)
                 else:
-                    kernel.extend(np.sqrt(GAMMA * b) * abs(a) * unit(ix[g2], i) for i, a in zip(idx, amp))
-        for e in states:                                                   # the excited sublevels decay at Gamma into every ground sublevel
-            K[8 + ix[e], 8 + ix[e]] = GAMMA
+                    kernel.extend(np.sqrt(G * b) * abs(a) * unit(ix[g2], i) for i, a in zip(idx, amp))
+        for (j, F, Fe), lst in scattered.items():                         # one jump per polarization and final hyperfine level
+            for q in (-1, 0, 1):
+                for F2 in (1, 2):
+                    J = np.zeros((n, n), complex)
+                    for e, idx, amp in lst:
+                        for g2, c in emit(q, e, F2):
+                            J[ix[g2], idx] += np.sqrt(G) * c * amp
+                    if np.abs(J).max() > 0:
+                        jumps.setdefault(kix[(tones[j].direction, kind(q))], []).append(J)
+        for e in excited:                                                  # the excited sublevels decay at Gamma into every ground sublevel
+            K[ng + ie[e], ng + ie[e]] = G
+            if coherent_jumps:
+                continue
             for g2, q, b in decay[e]:
-                jumps.setdefault(kix[(0, kind(q))], []).append(np.sqrt(GAMMA * b) * unit(ix[g2], 8 + ix[e]))
+                jumps.setdefault(kix[(0, kind(q))], []).append(np.sqrt(G * b) * unit(ix[g2], ng + ie[e]))
+        if coherent_jumps:                                                 # the excited eigenstates named in one F', together
+            for Fe in sorted({e[0] for e in excited}):
+                for q in (-1, 0, 1):
+                    for F2 in (1, 2):
+                        J = np.zeros((n, n), complex)
+                        for e in excited:
+                            if e[0] == Fe:
+                                for g2, c in emit(q, e, F2):
+                                    J[ix[g2], ng + ie[e]] = np.sqrt(G) * c
+                        if np.abs(J).max() > 0:
+                            jumps.setdefault(kix[(0, kind(q))], []).append(J)
         H = H + np.kron(shift, IN)
         L = LB.Lindblad(H, np.kron(K, IN), [(As, list(zip(*kernels[q]))) for q, As in jumps.items()], (n, N))
         # the populations of the sublevels grouped as the blocks of Model (core.manifold.internal_populations), the excited sublevels
         # outside the blocks last
         inside = [g for blk in self.coherent for g in blk["ground"]]
         held = [e for blk in self.coherent for e in blk["excited"]]
-        L.sublevel_groups = ([[ix[blk["ground"][0]], ix[blk["ground"][1]]] + [8 + ix[e] for e in blk["excited"]] for blk in self.coherent]
-                             + [[ix[s]] for s in states if s not in inside] + [[8 + ix[e] for e in states if e not in held]])
+        L.sublevel_groups = ([[ix[blk["ground"][0]], ix[blk["ground"][1]]] + [ng + ie[e] for e in blk["excited"]] for blk in self.coherent]
+                             + [[ix[s]] for s in states if s not in inside] + [[ng + ie[e] for e in excited if e not in held]])
         self.where = {("ground", g): (0, ix[g]) for g in states}
-        self.where.update({("excited", e): (0, 8 + ix[e]) for e in states})
+        self.where.update({("excited", e): (0, ng + ie[e]) for e in excited})
         self.blocks, self.outside = [n], []
         self.rates_out = {g: float(np.real(K[ix[g], ix[g]])) for g in states}
         self.shifts = {g: float(np.real(shift[ix[g], ix[g]])) for g in states}
-        self.shift_matrix, self.decay_matrix = shift[:8, :8], K[:8, :8]
+        self.shift_matrix, self.decay_matrix = shift[:ng, :ng], K[:ng, :ng]
         return L
 
     def start(self, L, T_uK, state=(1, -1)):
@@ -432,7 +540,7 @@ def clock_shifts(model, tones, probe, control):
     sh = {G1: 0.0, G2: 0.0}
     for j, g, e, Om, D in model.couplings(tones):
         if g in sh and not (e in model.block["excited"] and ((j == probe and g == G1) or (j == control and g == G2))):
-            sh[g] += Om ** 2 * D / (GAMMA ** 2 + 2 * Om ** 2 + 4 * D ** 2)
+            sh[g] += Om ** 2 * D / (model.S.gamma ** 2 + 2 * Om ** 2 + 4 * D ** 2)
     return sh[G1], sh[G2]
 
 
@@ -465,7 +573,7 @@ class Independent:
     def tones(self, model, delta_kHz=None):
         """(tones, probe index, control index), with the probe placed so that the light-shifted clock states are detuned by delta_eff"""
         S = model.S
-        a = lambda q, g, e: abs(S.A[q][S.g[e], S.g[g]])
+        a = S.a
         if delta_kHz is None:
             delta_kHz = self.delta_eff_kHz
             for _ in range(3):                                   # the shifts depend weakly on the probe detuning itself
@@ -538,19 +646,19 @@ class IndependentProblem:
         tones, probe, control = s.tones(self.model)
         s1, s2 = clock_shifts(self.model, tones, probe, control)
         S = self.model.S
-        a = lambda q, g, e: abs(S.A[q][S.g[e], S.g[g]])
+        a = S.a
         d = dict(Delta_MHz=s.Delta_MHz, placement=s.placement, ratio=s.ratio, delta_eff_kHz=s.delta_eff_kHz,
                  delta_kHz=s.delta_eff_kHz - (s1 - s2) / TWO_PI * 1e3, rep1_MHz=s.rep1_MHz, rep1_rabi_MHz=s.rep1_rabi_MHz,
                  rep2_MHz=s.rep2_MHz, rep2_rabi_MHz=s.rep2_rabi_MHz, Omega_c_MHz=s.Omega_c / TWO_PI, Omega_p_MHz=s.Omega_p / TWO_PI,
                  shift_g1_kHz=s1 / TWO_PI * 1e3, shift_g2_kHz=s2 / TWO_PI * 1e3,
                  epsilon_kHz=T.epsilon_for(s.Delta_MHz, s.delta_eff_kHz, s.placement))
-        d["P_control_uW"] = trap.power_W(d["Omega_c_MHz"], a(-1, G2, E0)) * 1e6
-        d["P_probe_uW"] = trap.power_W(d["Omega_p_MHz"], a(1, G1, E0)) * 1e6
-        d["P_rep1_uW"] = trap.power_W(s.rep1_rabi_MHz, a(-1, *REP1_REFERENCE)) * 1e6
-        d["P_rep2_uW"] = trap.power_W(s.rep2_rabi_MHz, a(1, *REP2_REFERENCE)) * 1e6
+        d["P_control_uW"] = trap.power_W(d["Omega_c_MHz"], a(-1, G2, E0)) * 1e6 / S.dipole_ratio ** 2
+        d["P_probe_uW"] = trap.power_W(d["Omega_p_MHz"], a(1, G1, E0)) * 1e6 / S.dipole_ratio ** 2
+        d["P_rep1_uW"] = trap.power_W(s.rep1_rabi_MHz, a(-1, *REP1_REFERENCE)) * 1e6 / S.dipole_ratio ** 2
+        d["P_rep2_uW"] = trap.power_W(s.rep2_rabi_MHz, a(1, *REP2_REFERENCE)) * 1e6 / S.dipole_ratio ** 2
         dp = 0.5 * (np.sqrt((TWO_PI * s.Delta_MHz) ** 2 + s.Omega ** 2) - TWO_PI * s.Delta_MHz)
         d["narrow_shift_kHz"] = dp / TWO_PI * 1e3
-        d["narrow_width_kHz"] = GAMMA * 0.5 * (1 - TWO_PI * s.Delta_MHz / np.sqrt((TWO_PI * s.Delta_MHz) ** 2 + s.Omega ** 2)) / TWO_PI * 1e3
+        d["narrow_width_kHz"] = S.gamma * 0.5 * (1 - TWO_PI * s.Delta_MHz / np.sqrt((TWO_PI * s.Delta_MHz) ** 2 + s.Omega ** 2)) / TWO_PI * 1e3
         d["tones"] = [dict(name=t.name, f_MHz=t.f_MHz, q=t.q, direction=t.direction, rabi0_MHz=t.rabi0_MHz) for t in tones]
         return d
 
@@ -575,7 +683,7 @@ class Comb:
 
     def tones(self, model, delta_kHz=None):
         S = model.S
-        a = lambda q, g, e: abs(S.A[q][S.g[e], S.g[g]])
+        a = S.a
         if delta_kHz is None:
             delta_kHz = self.delta_eff_kHz
             for _ in range(3):
@@ -636,14 +744,14 @@ class CombProblem(IndependentProblem):
                  epsilon_kHz=T.epsilon_for(s.Delta_MHz, s.delta_eff_kHz, s.placement), eom_MHz=mod["f_eom_MHz"], beta=mod["beta"],
                  sidebands=mod["sidebands"])
         # the forward power at the atoms, whose carrier gives the control its Rabi frequency
-        d["P_forward_uW"] = trap.power_W(tones[0].rabi0_MHz * abs(S.A[-1][S.g[E0], S.g[G2]]), abs(S.A[-1][S.g[E0], S.g[G2]])) * 1e6 / J0sq
+        d["P_forward_uW"] = trap.power_W(tones[0].rabi0_MHz * S.a(-1, G2, E0), S.a(-1, G2, E0)) * 1e6 / J0sq / S.dipole_ratio ** 2
         for t, key in zip(tones, ("control", "probe", "rep1", "rep2")):
             d["rabi0_%s_MHz" % key] = t.rabi0_MHz
         d["rep1_detuning_MHz"] = tones[2].f_MHz - S.transition_MHz(*REP1_REFERENCE)
         d["rep2_detuning_MHz"] = tones[3].f_MHz - S.transition_MHz(*REP2_REFERENCE)
         dp = 0.5 * (np.sqrt((TWO_PI * s.Delta_MHz) ** 2 + s.Omega ** 2) - TWO_PI * s.Delta_MHz)
         d["narrow_shift_kHz"] = dp / TWO_PI * 1e3
-        d["narrow_width_kHz"] = GAMMA * 0.5 * (1 - TWO_PI * s.Delta_MHz / np.sqrt((TWO_PI * s.Delta_MHz) ** 2 + s.Omega ** 2)) / TWO_PI * 1e3
+        d["narrow_width_kHz"] = S.gamma * 0.5 * (1 - TWO_PI * s.Delta_MHz / np.sqrt((TWO_PI * s.Delta_MHz) ** 2 + s.Omega ** 2)) / TWO_PI * 1e3
         d["tones"] = [dict(name=t.name, f_MHz=t.f_MHz, q=t.q, direction=t.direction, rabi0_MHz=t.rabi0_MHz) for t in tones]
         return d
 
@@ -677,8 +785,8 @@ class FieldProblem(CombProblem):
     tolerances = CombProblem.tolerances + [0.01]
     B_RANGE_G = 10.0
 
-    def __init__(self, U_MHz, blocks=(CLOCK_BLOCK, SECOND_BLOCK)):
-        self.U_MHz, self.blocks_spec = U_MHz, tuple(blocks)
+    def __init__(self, U_MHz, blocks=(CLOCK_BLOCK, SECOND_BLOCK), line="D1", tensor="diagonal"):
+        self.U_MHz, self.blocks_spec, self.line, self.tensor = U_MHz, tuple(blocks), line, tensor
         self._models = {}
         super().__init__(self.model_at(structure.clock_field(U_MHz)))
         self.lower = self.lower + [-self.B_RANGE_G]
@@ -688,14 +796,17 @@ class FieldProblem(CombProblem):
         """the model at the field B_G along the fiber axis and transverse_G perpendicular to it: the sublevels are quantized along the total
         field, of magnitude (B_G^2 + transverse_G^2)^1/2 and the sign of B_G, tilted from the axis by atan(transverse_G / |B_G|). With the
         field along the axis it is the block model (Model); with a transverse field, whose tilt links the blocks and the other sublevels
-        near two-photon resonance, it is CoherentModel with the same blocks"""
+        near two-photon resonance, it is CoherentModel with the same blocks. So it is with the full tensor light shift of the D2 line, which
+        links the sublevels whose m differ by two, and with the attribute coherent set, for the comparison of the two models"""
         key = (round(float(B_G), 12), round(float(transverse_G), 12))
         if key not in self._models:
             if len(self._models) > 64:
                 self._models.clear()
             size = np.hypot(B_G, transverse_G)
-            S = Structure(size if B_G >= 0 else -size, self.U_MHz, np.arctan2(abs(transverse_G), abs(B_G)))
-            kind = CoherentModel if transverse_G != 0 else Model
+            S = Structure(size if B_G >= 0 else -size, self.U_MHz, np.arctan2(abs(transverse_G), abs(B_G)), getattr(self, "line", "D1"),
+                          getattr(self, "tensor", "diagonal"))
+            coherent = transverse_G != 0 or getattr(self, "tensor", "diagonal") == "full" or getattr(self, "coherent", False)
+            kind = CoherentModel if coherent else Model
             self._models[key] = kind(S, block=self.blocks_spec[0], extra_blocks=self.blocks_spec[1:])
         return self._models[key]
 
@@ -725,8 +836,11 @@ class FieldProblem(CombProblem):
         return super().build(s, N, nodes)
 
     def describe_model(self):
-        return dict(field="optimized", U_MHz=self.U_MHz, motion=self.motion.name, N=self.N,
-                    blocks=[dict(ground=list(b["ground"]), excited=list(b["excited"])) for b in self.blocks_spec])
+        d = dict(field="optimized", U_MHz=self.U_MHz, motion=self.motion.name, N=self.N,
+                 blocks=[dict(ground=list(b["ground"]), excited=list(b["excited"])) for b in self.blocks_spec])
+        if getattr(self, "line", "D1") != "D1":
+            d.update(line=self.line, tensor=self.tensor, excited_off=list(EXCITED_OFF))
+        return d
 
     def describe(self, s):
         self.model = self.model_at(s.B_G, getattr(self, "transverse_G", 0.0))
@@ -740,7 +854,8 @@ def clock_rates(model, tones, probe, control):
     out = {G1: {}, G2: {}}
     for j, g, e, Om, D in model.couplings(tones):
         if g in out and not (e in model.block["excited"] and ((j == probe and g == G1) or (j == control and g == G2))):
-            out[g][tones[j].name] = out[g].get(tones[j].name, 0.0) + 1e6 * GAMMA * Om ** 2 / (GAMMA ** 2 + 2 * Om ** 2 + 4 * D ** 2)
+            G = model.S.gamma
+            out[g][tones[j].name] = out[g].get(tones[j].name, 0.0) + 1e6 * G * Om ** 2 / (G ** 2 + 2 * Om ** 2 + 4 * D ** 2)
     return out
 
 

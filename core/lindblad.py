@@ -19,6 +19,8 @@ the Sylvester equation (1/2 + i gamma H_eff) X + X (1/2 - i gamma H_eff^dagger) 
 when that basis is well conditioned, by a triangular solve in its Schur basis otherwise. Every
 solve is checked by its backward error on the unpreconditioned equation, and every Krylov result against a smaller Krylov space.
 """
+from functools import lru_cache
+
 import numpy as np
 import scipy.linalg as sla
 import scipy.sparse as sp
@@ -45,6 +47,30 @@ SLOW_POLISH = 30                   # the most of these iterations, each of which
 
 class SolverError(RuntimeError):
     pass
+
+
+@lru_cache(maxsize=None)
+def exponential_poles(order):
+    """the poles z_k and the residues c_k of the rational function sum_k c_k / (z - z_k) that approximates exp(z) on the negative real axis,
+    from the Caratheodory-Fejer method [L. N. Trefethen, J. A. C. Weideman and T. Schmelzer, BIT 46, 653 (2006)]. The largest error falls by
+    about 9.3 for each order: 2e-6 at order 6 and 2e-8 at order 8"""
+    K, nf, scl = 75, 1024, 9.0
+    w = np.exp(2j * np.pi * np.arange(nf) / nf)
+    t = np.real(w)
+    c = np.real(np.fft.fft(np.exp(scl * (t - 1) / (t + 1 + 1e-16)))) / nf
+    f = np.polyval(c[K::-1], w)
+    U, S, Vh = np.linalg.svd(sla.hankel(c[1:K + 1]))
+    s, u, v = S[order], U[::-1, order], Vh[order]
+    pad = np.zeros(nf - K)
+    b = np.fft.fft(np.concatenate([u, pad])) / np.fft.fft(np.concatenate([v, pad]))
+    rt = f - s * w ** K * b
+    zr = np.roots(v)
+    q = zr[np.abs(zr) > 1]
+    pt = rt * np.polyval(np.poly(q), w)
+    ptc = (np.real(np.fft.fft(pt)) / nf)[order::-1]
+    residues = np.array([np.polyval(ptc, qk) / np.prod(qk - np.delete(q, k)) for k, qk in enumerate(q)])
+    z = scl * (q - 1) ** 2 / (q + 1) ** 2
+    return z, 4 * residues * z / (q ** 2 - 1)
 
 
 class Generator:
@@ -93,6 +119,37 @@ class Generator:
                 return X
         raise SolverError("GMRES did not converge: info %d, backward error %.1e" % (info, residual))
 
+    def evolve_quick(self, rho0, t, order=6, tol=1e-7):
+        """rho(t) from the rational approximation of the exponential of exponential_poles, for searches: one GMRES solve at the complex shift
+        t / z_k for each pair of conjugate poles, without the refinement of resolvent(). The coherences between motional levels, whose
+        phase turns many times in t, are damped. They do not enter the populations. The solves are not checked by their backward error, so
+        that a result that is quoted comes from evolve()"""
+        rho0 = np.asarray(rho0, complex)
+        out = self._zeros()
+        for z, c in zip(*exponential_poles(order)):
+            if z.imag <= 0:                                       # the conjugate pole gives the Hermitian conjugate
+                continue
+            out = out + 2 * self.hermitize(-(c / z) * self.solve_quick(rho0, t / z, tol))
+        return out
+
+    def solve_quick(self, B, gamma, tol=1e-7):
+        """(1 - gamma L)^(-1) B by one run of the GMRES of resolvent(), without its refinement and its backward error, for searches"""
+        size = self._zeros().size
+        op = spla.LinearOperator((size, size), dtype=complex,
+                                 matvec=lambda x: np.ravel(self._native(x) - gamma * self._no_jump_resolvent(self.jumps(self._native(x)), gamma)))
+        x, info = spla.gmres(op, np.ravel(self._no_jump_resolvent(np.asarray(B, complex), gamma)), rtol=tol, atol=0.0, restart=min(100, size),
+                             maxiter=2)
+        if info != 0 or not np.isfinite(x).all():
+            raise SolverError("a solve of a search did not converge")
+        return self._native(x)
+
+    def ritz_state(self, space):
+        """the (quasi-)stationary state of unit trace as the Ritz vector of a Krylov space, without the polish of stationary(), for searches"""
+        beta, V, Hm = space
+        theta, Y = np.linalg.eig(Hm)
+        x = sum(c * V[j] for j, c in enumerate(Y[:, int(np.argmax(np.abs(theta)))]))
+        return self.hermitize(x / self.trace(x))
+
     # the two results -------------------------------------------------------------------------------------------------------------------
     def stationary(self, start, gamma, m=KRYLOV_DIM, polish=3, space=None):
         """the (quasi-)stationary state of unit trace: the Ritz vector of the eigenvalue of L closest to zero, from the Krylov space of
@@ -131,13 +188,14 @@ class Generator:
             return x
         raise SolverError("the stationary state did not converge: |L rho - lambda rho| / (|L| |rho|) = %.1e" % self.stationary_residual)
 
-    def krylov(self, rho0, gamma, m=KRYLOV_DIM):
-        """the Arnoldi process on (1 - gamma L)^(-1) from rho0: returns (norm, basis, Hessenberg matrix)"""
+    def krylov(self, rho0, gamma, m=KRYLOV_DIM, quick=False):
+        """the Arnoldi process on (1 - gamma L)^(-1) from rho0: returns (norm, basis, Hessenberg matrix). With quick, for searches, each solve is
+        that of solve_quick()"""
         beta = np.linalg.norm(rho0)
         V = [np.asarray(rho0, complex) / beta]
         Hm = np.zeros((m + 1, m), complex)
         for j in range(m):
-            w = self.resolvent(V[j], gamma)
+            w = self.solve_quick(V[j], gamma) if quick else self.resolvent(V[j], gamma)
             for _ in range(2):                                    # Gram-Schmidt, repeated once for orthogonality
                 for i in range(j + 1):
                     c = np.vdot(V[i], w)

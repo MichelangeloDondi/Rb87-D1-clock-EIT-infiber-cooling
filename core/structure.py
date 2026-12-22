@@ -13,12 +13,17 @@ part of the polarizability has no tensor term; the tensor term that the hyperfin
 term vanishes for the linear polarization assumed here (circular_field_G gives its size for circular light). B along z and this Stark term
 conserve m = m_J + m_I, so each block of one m (at most two states) is diagonalized exactly; nothing is expanded in B or U.
 
+The excited level of the D2 line, 5P3/2, has J = 3/2: its Hamiltonian adds the electric-quadrupole term B_hfs of [Steck, Eq. 16] and the
+tensor part of the light shift of the lattice, -(U / alpha_5S) alpha_2 (3 J_x^2 - J(J + 1)) / (J(2J - 1)) for light polarized along x across
+the fiber. The tensor term couples m_J to m_J +- 2, so that its sixteen product states are diagonalized in the blocks that the Hamiltonian
+leaves uncoupled, two blocks of one parity of m each. The switch tensor of its functions keeps this term in full ("full"), keeps only its
+part diagonal in m_J ("diagonal"), or leaves it out ("off"); the line D1 has no such term.
+
 Each eigenstate is named (F, m) after the field-free state it overlaps most, and that squared overlap is returned as its purity.
 The dipole matrix elements between eigenstates follow from <J' m_J'| d_q |J m_J> = <J'||d||J> <J m_J; 1 q | J' m_J'> in the product basis
 (Wigner-Eckart theorem, normalization of Steck), so a field component q = +1 (sigma+), 0 (pi) or -1 (sigma-) raises m by q.
 Energies are in MHz, from the light-free hyperfine center of gravity of each level.
 """
-from functools import lru_cache
 import numpy as np
 from scipy.optimize import brentq
 from sympy import Rational
@@ -80,7 +85,6 @@ def circular_field_G(depth_MHz, wavelength_nm=config.TRAP_WAVELENGTH_NM):
     return -depth_MHz * ratio / (k.LEVELS["5S1/2"]["g_J"] * k.MU_B_MHZ_PER_G)
 
 
-@lru_cache(maxsize=None)
 def hyperfine_polarizability(F, wavelength_nm=config.TRAP_WAVELENGTH_NM):
     """eps_F: the polarizability of the ground hyperfine level F over that of the center of gravity, less one, relative to alpha(5S1/2).
     F = 2 lies 3/8 of the splitting above the center of gravity, F = 1 lies 5/8 below it"""
@@ -119,6 +123,139 @@ def eigenstates(level, B_G, depth_MHz=0.0):
     vec = v[:, order]
     vec = vec * np.sign(np.sum(COUPLED * vec, axis=0))          # the sign that makes the overlap with the field-free state positive
     return w[order], vec, purity
+
+
+# the excited level of the D2 line, 5P3/2: J = 3/2, its sixteen product states, its sixteen field-free states |F' m'> and its operators
+J2 = Rational(3, 2)
+PRODUCT_D2 = [(mj, mi) for mj in (J2, J2 - 1, J2 - 2, J2 - 3) for mi in (I, I - 1, I - 2, I - 3)]
+STATES_D2 = [(F, m) for F in (0, 1, 2, 3) for m in range(-F, F + 1)]
+
+
+def _angular_j(Jv, product, states):
+    """I.J, J_z, J_x, I_z and the field-free |F m> (columns, in the order of states) in the product basis of a level of electronic angular
+    momentum Jv"""
+    n = len(product)
+    IJ_, Jz, Jx, Iz = (np.zeros((n, n)) for _ in range(4))
+    for a, (mj, mi) in enumerate(product):
+        IJ_[a, a] = float(mj * mi)
+        Jz[a, a], Iz[a, a] = float(mj), float(mi)
+        for b, (mj2, mi2) in enumerate(product):
+            for s in (1, -1):                                                        # (I+ J- + I- J+) / 2
+                if mi2 == mi + s and mj2 == mj - s:
+                    IJ_[b, a] += 0.5 * float((I * (I + 1) - mi * (mi + s)) ** 0.5 * (Jv * (Jv + 1) - mj * (mj - s)) ** 0.5)
+            if mi2 == mi and abs(mj2 - mj) == 1:                                     # J_x = (J+ + J-) / 2
+                Jx[b, a] = 0.5 * float((Jv * (Jv + 1) - mj * mj2) ** 0.5)
+    V = np.array([[float(clebsch_gordan(Jv, I, Rational(F), mj, mi, Rational(m))) for F, m in states] for mj, mi in product])
+    return IJ_, Jz, Jx, Iz, V
+
+
+IJ_D2, JZ_D2, JX_D2, IZ_D2, COUPLED_D2 = _angular_j(J2, PRODUCT_D2, STATES_D2)
+
+
+def tensor_operator(tensor="full"):
+    """(3 J_x^2 - J(J + 1)) / (J(2J - 1)) of 5P3/2 in its product basis, for the lattice light polarized along x: in full, its part diagonal
+    in m_J, -(3 J_z^2 - J(J + 1)) / (2 J(2J - 1)), or zero"""
+    jj = float(J2 * (J2 + 1))
+    norm = float(J2 * (2 * J2 - 1))
+    n = len(PRODUCT_D2)
+    if tensor == "full":
+        return (3 * JX_D2 @ JX_D2 - jj * np.eye(n)) / norm
+    if tensor == "diagonal":
+        return -(3 * JZ_D2 @ JZ_D2 - jj * np.eye(n)) / (2 * norm)
+    if tensor == "off":
+        return np.zeros((n, n))
+    raise ValueError("tensor is 'full', 'diagonal' or 'off', not %r" % (tensor,))
+
+
+def hamiltonian_d2(B_G, depth_MHz=0.0, tensor="full"):
+    """the 16 x 16 Hamiltonian of 5P3/2 in its product basis, MHz: hyperfine (A and B), Zeeman, and the scalar and tensor light shifts of
+    the lattice at the ground-state depth U = depth_MHz"""
+    p = k.LEVELS["5P3/2"]
+    Iv, Jv = float(I), float(J2)
+    n = len(PRODUCT_D2)
+    quad = (3 * IJ_D2 @ IJ_D2 + 1.5 * IJ_D2 - Iv * (Iv + 1) * Jv * (Jv + 1) * np.eye(n)) / (2 * Iv * (2 * Iv - 1) * Jv * (2 * Jv - 1))
+    stark = -depth_MHz / k.ALPHA_5S_1064 * (k.ALPHA0_5P32_1064 * np.eye(n) + k.ALPHA2_5P32_1064 * tensor_operator(tensor))
+    return p["A_MHz"] * IJ_D2 + p["B_MHz"] * quad + k.MU_B_MHZ_PER_G * B_G * (p["g_J"] * JZ_D2 + k.G_I * IZ_D2) + stark
+
+
+def _blocks(H, tol=1e-12):
+    """the index sets of the blocks that H leaves uncoupled (the connected components of its nonzero elements)"""
+    n = len(H)
+    seen, out = set(), []
+    for start in range(n):
+        if start in seen:
+            continue
+        stack, comp = [start], []
+        seen.add(start)
+        while stack:
+            a = stack.pop()
+            comp.append(a)
+            for b in np.nonzero(np.abs(H[a]) > tol)[0]:
+                if int(b) not in seen:
+                    seen.add(int(b))
+                    stack.append(int(b))
+        out.append(sorted(comp))
+    return out
+
+
+def eigenstates_d2(B_G, depth_MHz=0.0, tensor="full"):
+    """(energies in MHz, eigenvectors as columns in the product basis, purities) of 5P3/2, in the order of STATES_D2. Each eigenstate is
+    named by the assignment of eigenstates to field-free states that maximizes the sum of their squared overlaps; the tensor light shift
+    and the field mix the sublevels of 5P3/2 at the depths and fields of the study, so that the purity is returned and not refused"""
+    from scipy.optimize import linear_sum_assignment
+    Hm = hamiltonian_d2(B_G, depth_MHz, tensor)
+    n = len(Hm)
+    w, v = np.zeros(n), np.zeros((n, n))
+    col = 0
+    for ix in _blocks(Hm):
+        wb, vb = np.linalg.eigh(Hm[np.ix_(ix, ix)])
+        for j in range(len(ix)):
+            w[col] = wb[j]
+            v[ix, col] = vb[:, j]
+            col += 1
+    overlap = (COUPLED_D2.T @ v) ** 2
+    rows, cols = linear_sum_assignment(-overlap)
+    order = np.empty(n, dtype=int)
+    order[rows] = cols
+    purity = overlap[np.arange(n), order]
+    vec = v[:, order]
+    sign = np.sign(np.sum(COUPLED_D2 * vec, axis=0))
+    vec = vec * np.where(sign == 0, 1.0, sign)
+    return w[order], vec, purity
+
+
+def _dq_d2(q):
+    """<m_J' m_I| d_q |m_J m_I> / <J||d||J'> between the excited product states of 5P3/2 (rows) and the ground ones (columns), with the
+    Clebsch-Gordan coefficient <J m_J; 1 q | J' m_J'> of the J = 1/2 -> J' = 3/2 line"""
+    M = np.zeros((len(PRODUCT_D2), len(PRODUCT)))
+    for a, (mje, mie) in enumerate(PRODUCT_D2):
+        for b, (mjg, mig) in enumerate(PRODUCT):
+            if mie == mig:
+                M[a, b] = float(clebsch_gordan(J, 1, J2, mjg, q, mje))
+    return M
+
+
+DQ_D2 = {q: _dq_d2(q) for q in (-1, 0, 1)}
+
+
+def absorption_d2(B_G, depth_MHz=0.0, tensor="full"):
+    """{q: A_q}, A_q[e, g] = <e| d_q |g> between the eigenstates of 5P3/2 (16, the order of STATES_D2) and of 5S1/2 (8, the order of
+    STATES), in units of <J||d||J'> sqrt((2J' + 1) / (2J + 1)): normalized as absorption, so that the decay rates of each excited eigenstate,
+    Gamma sum_q |A_q[e, g]|^2, sum to Gamma over g. The Rabi frequency of a field E0 is then (d_eff E0 / hbar) |sum_q c_q A_q[e, g]| with
+    d_eff = rabi_dipole_Cm("D2")"""
+    _, vg, _ = eigenstates("5S1/2", B_G, depth_MHz)
+    _, ve, _ = eigenstates_d2(B_G, depth_MHz, tensor)
+    return {q: ve.T @ DQ_D2[q] @ vg for q in (-1, 0, 1)}
+
+
+def rabi_dipole_Cm(line):
+    """the dipole that multiplies the normalized factors A_q of absorption ("D1") or absorption_d2 ("D2") in a Rabi frequency: Steck's reduced
+    element <J||er||J'> times sqrt((2J + 1) / (2J' + 1)), so that the decay rates sum to the natural linewidth of the line"""
+    if line == "D1":
+        return k.D1["dipole_Cm"]
+    if line == "D2":
+        return k.D2["dipole_Cm"] * np.sqrt(2.0 / 4.0)
+    raise ValueError("the line is 'D1' or 'D2', not %r" % (line,))
 
 
 def _dq(q):

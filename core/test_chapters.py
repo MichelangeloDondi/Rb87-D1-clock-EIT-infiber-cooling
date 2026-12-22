@@ -3,7 +3,7 @@ figures are saved through core/figures.py (which records the results they were d
 are synchronized through core/pages.py, its checks call core/chapter.py, and its pages carry the generated parameter and optimum tables.
 Its number is that of its folder on the first line of its three pages and in CHAPTER of plots.py. The theory, in the folder theory/,
 carries no number: its pages are titled Theory, Theory appendix and Theory validation, and each of its part pages Theory: followed by the
-name of the part.
+name of the part. The chapters from REFINEMENTS on compare several configurations and carry generated tables of their own.
 Every chapter holds its text in README.md, one section per topic with its figures, and its appendix and validation beside it. A chapter
 with part pages (core.pages.PART_PAGES) holds an overview in README.md and each part of its text on a page of its own. README.md and the
 part pages, read in order, show every figure of images/ in the order of their numbers, and VALIDATION.md the figures of the validation;
@@ -25,6 +25,7 @@ DETAILS = "details"
 # the theory (THEORY): its appendix optional, no optimum, and its checks call pages_and_figures; the others call standard (chapter 1) or
 # manifold (the chapters on the D1 manifold)
 LINK = re.compile(r"\]\(([^)\s]+)\)")
+REFINEMENTS = 11                # the first chapter that compares its configurations with chapter 10 (core.chapter.refinement), with tables of its own
 README_WORDS = 700              # the length of the README.md of a split page, captions and tables included
 
 
@@ -155,6 +156,7 @@ def theory_title_problems(folder):
 
 def problems(folder):
     theory = os.path.basename(folder) == THEORY
+    refinement = os.path.basename(folder)[:2].isdigit() and int(os.path.basename(folder)[:2]) >= REFINEMENTS
     split = os.path.isdir(os.path.join(folder, DETAILS))
     files = [f for f in FILES if not (theory and f == "APPENDIX.md")]
     p = []
@@ -172,10 +174,11 @@ def problems(folder):
               % s for s in c & {"LS.draw", "LS.table", "LS.legend", "LS.zoom", "LS.figure"}]
         if "pages.sync_all" not in c:
             p.append("plots.py does not synchronize its pages through core.pages.sync_all")
-    required = {"chapter.pages_and_figures"} if theory else {"chapter.standard", "chapter.manifold", "chapter.trajectories"}
+    required = {"chapter.pages_and_figures"} if theory else {"chapter.refinement"} if refinement else \
+        {"chapter.standard", "chapter.manifold", "chapter.trajectories"}
     if "checks.py" not in missing and not required & calls(os.path.join(folder, "checks.py")):
         p.append("checks.py does not call core.%s" % " or core.".join(sorted(required)))
-    if "README.md" not in missing and not theory:
+    if "README.md" not in missing and not theory and not refinement:
         pages = ["README.md"] + ([os.path.join(DETAILS, f) for f in os.listdir(os.path.join(folder, DETAILS)) if f.endswith(".md")] if split else [])
         text = ""
         for page in pages:

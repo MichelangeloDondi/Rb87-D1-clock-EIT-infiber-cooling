@@ -1,0 +1,148 @@
+{
+ "rows": [
+  {
+   "optimum": "low",
+   "case": "nominal",
+   "tones": "frozen",
+   "n_10ms": 0.021302845635040556
+  },
+  {
+   "optimum": "low",
+   "case": "nominal",
+   "tones": "set again",
+   "n_10ms": 0.02451055003614249
+  },
+  {
+   "optimum": "low",
+   "case": "\u03b1\u2080 + 2.6",
+   "tones": "frozen",
+   "n_10ms": 0.021284013953119164
+  },
+  {
+   "optimum": "low",
+   "case": "\u03b1\u2080 + 2.6",
+   "tones": "set again",
+   "n_10ms": 0.024510550037292182
+  },
+  {
+   "optimum": "low",
+   "case": "\u03b1\u2080 \u2212 2.6",
+   "tones": "frozen",
+   "n_10ms": 0.02132700622325207
+  },
+  {
+   "optimum": "low",
+   "case": "\u03b1\u2080 \u2212 2.6",
+   "tones": "set again",
+   "n_10ms": 0.02451055003733638
+  },
+  {
+   "optimum": "low",
+   "case": "\u03b1\u2082 + 1.2",
+   "tones": "frozen",
+   "n_10ms": 0.0213122440282702
+  },
+  {
+   "optimum": "low",
+   "case": "\u03b1\u2082 + 1.2",
+   "tones": "set again",
+   "n_10ms": 0.02450797585760872
+  },
+  {
+   "optimum": "low",
+   "case": "\u03b1\u2082 \u2212 1.2",
+   "tones": "frozen",
+   "n_10ms": 0.021293447293475497
+  },
+  {
+   "optimum": "low",
+   "case": "\u03b1\u2082 \u2212 1.2",
+   "tones": "set again",
+   "n_10ms": 0.024513255140907343
+  },
+  {
+   "optimum": "low",
+   "case": "measured ratios",
+   "tones": "frozen",
+   "n_10ms": 0.021667895780285724
+  },
+  {
+   "optimum": "low",
+   "case": "measured ratios",
+   "tones": "set again",
+   "n_10ms": 0.024484327582070364
+  },
+  {
+   "optimum": "high",
+   "case": "nominal",
+   "tones": "frozen",
+   "n_10ms": 0.016400037504397655
+  },
+  {
+   "optimum": "high",
+   "case": "nominal",
+   "tones": "set again",
+   "n_10ms": 0.016318504438071466
+  },
+  {
+   "optimum": "high",
+   "case": "\u03b1\u2080 + 2.6",
+   "tones": "frozen",
+   "n_10ms": 0.01643454118125976
+  },
+  {
+   "optimum": "high",
+   "case": "\u03b1\u2080 + 2.6",
+   "tones": "set again",
+   "n_10ms": 0.016318504437743454
+  },
+  {
+   "optimum": "high",
+   "case": "\u03b1\u2080 \u2212 2.6",
+   "tones": "frozen",
+   "n_10ms": 0.016371649478594166
+  },
+  {
+   "optimum": "high",
+   "case": "\u03b1\u2080 \u2212 2.6",
+   "tones": "set again",
+   "n_10ms": 0.016318504436264505
+  },
+  {
+   "optimum": "high",
+   "case": "\u03b1\u2082 + 1.2",
+   "tones": "frozen",
+   "n_10ms": 0.01640653320417382
+  },
+  {
+   "optimum": "high",
+   "case": "\u03b1\u2082 + 1.2",
+   "tones": "set again",
+   "n_10ms": 0.016323432735560767
+  },
+  {
+   "optimum": "high",
+   "case": "\u03b1\u2082 \u2212 1.2",
+   "tones": "frozen",
+   "n_10ms": 0.016393603911801027
+  },
+  {
+   "optimum": "high",
+   "case": "\u03b1\u2082 \u2212 1.2",
+   "tones": "set again",
+   "n_10ms": 0.016313650667937794
+  },
+  {
+   "optimum": "high",
+   "case": "measured ratios",
+   "tones": "frozen",
+   "n_10ms": 0.01639586178004496
+  },
+  {
+   "optimum": "high",
+   "case": "measured ratios",
+   "tones": "set again",
+   "n_10ms": 0.016402452536816117
+  }
+ ]
+}

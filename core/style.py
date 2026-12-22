@@ -63,11 +63,13 @@ COLOR = {
     "F = 1 repumper": TOL_MUTED["indigo"],        # the forward +1 sideband
     "F = 2 repumper": TOL_MUTED["olive"],         # the backward carrier
     "dark-state pump": OKABE_ITO["sky_blue"],     # the forward +1 sideband of a second drive of the electro-optic modulator
+    "pump laser": OKABE_ITO["sky_blue"],          # the same pump from an additional laser (chapter 12), never in one figure with the other
     "interference sublevel": OKABE_ITO["vermilion"],     # the first (clock) Lambda system and its dark state
     "second dark state": OKABE_ITO["reddish_purple"],   # the second Lambda system and its dark state, from chapter 6
     "master equation": OKABE_ITO["black"],        # an exact numerical solution: the master equation or a diagonalization
     "diagonalization": OKABE_ITO["black"],
     "closed form": OKABE_ITO["orange"],
+    "D2 line": "#8C510A",                         # the D2 line beside the D1 line, which is black: the dark brown of ColorBrewer's BrBG
     "reduced recoil": OKABE_ITO["sky_blue"],
     "lattice light": "#E31A1C",                   # the 1064 nm light in the drawings of the apparatus, a red apart from the annotation
     "carrier, one AOM pass": "#DDCC77",           # in the drawings of the optics, between the acousto-optic modulator and the mirror,
@@ -84,13 +86,13 @@ BEAM_HEAD = dict(ms=5.5, ls="none", zorder=4)     # the arrowheads that give the
 # states, which have none.
 ANNOTATION = "#C8102E"
 ANNOTATION_MEANING = "what this chapter adds to the model of the previous chapter"
-SIDEBAND = {0: "carrier", 1: "+1 sideband", -1: "-1 sideband", "second +1": "+1 sideband of the second drive"}
+SIDEBAND = {0: "carrier", 1: "+1 sideband", -1: "-1 sideband", "second +1": "+1 sideband of the second drive", "laser": "an additional laser"}
 TONE_PALETTE = [OKABE_ITO["blue"], OKABE_ITO["bluish_green"], TOL_MUTED["olive"], TOL_MUTED["indigo"],
                 OKABE_ITO["sky_blue"]]                                   # the colors a tone may take
 # each tone of the repository: its sideband of the electro-optic modulator and its direction (+1 forward along +z, -1 backward along -z).
-# The dark-state pump is the +1 sideband of a second drive of the same modulator (docs/OPTICS.md)
+# The dark-state pump is the +1 sideband of a second drive of the same modulator (docs/OPTICS.md) or an additional laser (chapter 12)
 TONES = {"control": (0, +1), "probe": (1, -1), "F = 1 repumper": (1, +1), "F = 2 repumper": (0, -1),
-         "dark-state pump": ("second +1", +1)}
+         "dark-state pump": ("second +1", +1), "pump laser": ("laser", +1)}
 
 
 def tone_color(name):

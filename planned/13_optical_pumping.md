@@ -17,7 +17,7 @@ Its backward copy returns σ⁺ and shifted by f_A. It lies at least |f_A| from 
 | Stage | Model | Settings |
 | --- | --- | --- |
 | 1 | One atom on the fiber axis, as in [chapter 7](../07_f1_interference/README.md) | searched from the optimum of chapter 7 |
-| 2 | Atoms at rest across the core, with the tones of [Two tones on the AOM](11_two_aom_tones.md) | searched from the optimum of that chapter |
+| 2 | Atoms at rest across the core, with the tones of [Two tones on the AOM](37_two_aom_tones.md) | searched from the optimum of that chapter |
 | 3 | The radial orbits of [chapter 9](../09_radial_motion/README.md) and the trajectories of [chapter 10](../10_trajectories/README.md) | the two optima of stage 2 |
 
 [Optics on the fiber axis](../docs/OPTICS.md) gives stage 1 with its control and its tolerances. Stage 3 starts both optima from the same initial atoms, with independent noise. The gain is the ratio of the two values of ⟨n⟩ after 10 ms, with its paired uncertainty. Each stage reports ⟨n⟩ after 10 ms, 1 − P₀ and the population of each ground sublevel. It also gives the share of ⟨n⟩ that each sublevel carries. Stage 3 adds the fraction of atoms lost and the radial energy that the pumping adds.

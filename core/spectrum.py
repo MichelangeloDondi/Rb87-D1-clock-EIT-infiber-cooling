@@ -36,10 +36,11 @@ class Fano:
     sideband: float         # E_1 - E_0 of the axial motion
     Omega_p: float          # the probe Rabi frequency on the transition of the first excited sublevel, which sets S_0
     ground: tuple = ()      # the kets of the two ground sublevels, that of the probe first
+    gamma: float = GAMMA    # the decay rate of the excited state, that of the line of the model
 
     @property
     def S0(self):
-        return self.Omega_p ** 2 / GAMMA
+        return self.Omega_p ** 2 / self.gamma
 
     def spectrum(self, nu):
         """S(nu) of Eq. (1)"""
@@ -137,7 +138,7 @@ class Fano:
         nu0, w, _ = self.narrow()
         nu_peak, S_peak = self.peak()
         S_c, S_red, S_blue = self.spectrum([0.0, self.sideband, -self.sideband]) / self.S0
-        return dict(peak_kHz=nu_peak / TWO_PI * 1e3, height=S_peak / self.S0, width_kHz=w / TWO_PI * 1e3, width_rel=w / GAMMA,
+        return dict(peak_kHz=nu_peak / TWO_PI * 1e3, height=S_peak / self.S0, width_kHz=w / TWO_PI * 1e3, width_rel=w / self.gamma,
                     sideband_kHz=self.sideband / TWO_PI * 1e3, carrier=S_c, red=S_red, blue=S_blue, asymmetry=S_red / S_blue)
 
 
@@ -155,8 +156,8 @@ def threelevel(s, motion):
 
 def d1(problem, s, block=0):
     """the Fano profile of a coherent Lambda system of the D1 manifold (core.d1) at the settings s, with every tone of the settings"""
-    from . import d1 as D1
     model = problem.model
+    G = model.S.gamma
     tones, probe, control = s.tones(model)
     blk = model.coherent[block]
     (ga, gb), es = blk["ground"], list(blk["excited"])
@@ -165,22 +166,22 @@ def d1(problem, s, block=0):
     coherent = {(probe, ga, e) for e in es} | {(control, gb, e) for e in es}
     for (j, g, e), (Om, D) in coupling.items():           # the other couplings of the two ground sublevels, eliminated as in the model
         if g in shift and (j, g, e) not in coherent:
-            shift[g] += Om ** 2 * D / (D1.GAMMA ** 2 + 2 * Om ** 2 + 4 * D ** 2)
-            rate[g] += D1.GAMMA * Om ** 2 / (D1.GAMMA ** 2 + 2 * Om ** 2 + 4 * D ** 2)
+            shift[g] += Om ** 2 * D / (G ** 2 + 2 * Om ** 2 + 4 * D ** 2)
+            rate[g] += G * Om ** 2 / (G ** 2 + 2 * Om ** 2 + 4 * D ** 2)
     n = len(es)
     H = np.zeros((n + 1, n + 1), complex)
     b = np.zeros(n + 1)
     for i, e in enumerate(es):
         Om_p, D_p = coupling[(probe, ga, e)]
         Om_c, D_c = coupling[(control, gb, e)]
-        H[i, i] = -(D_p + shift[ga]) - 0.5j * GAMMA
+        H[i, i] = -(D_p + shift[ga]) - 0.5j * G
         H[i, n] = H[n, i] = 0.5 * Om_c
         b[i] = 0.5 * Om_p
         delta = D_p - D_c
     H[n, n] = -(delta + shift[ga] - shift[gb]) - 0.5j * rate[gb]
     E = problem.motion.energies(2)
     return Fano(H, b, [_ket(e, True) for e in es] + [_ket(gb, False)], float(E[1] - E[0]), float(abs(2 * b[0])),
-                (_ket(ga, False), _ket(gb, False)))
+                (_ket(ga, False), _ket(gb, False)), G)
 
 
 def of(problem, s):

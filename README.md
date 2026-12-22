@@ -59,6 +59,8 @@ The fiber in the vacuum chamber is about 1.5 m long. I designed and characterize
 
 One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/v--> to <!--v:concept_n10-->5.2 × 10⁻³<!--/v--> in 10 ms, and <!--v:concept_clock-->83<!--/v--> percent of its population ends in the clock pair ([chapter <!--v:concept_chapter-->7<!--/v-->](07_f1_interference/README.md)). For a thermal cloud at 200/30 µK the trajectory calculation gives <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> (<!--v:cloud_factor-->3.4<!--/v--> times the value for one atom on the axis) ([chapter 10](10_trajectories/README.md)). The calculation follows the atoms on bound radial orbits inside the radial cut, <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution. Of these atoms <!--v:c10_trapped-->97.9<!--/v--> percent stay trapped. The standard error of ⟨n⟩ is <!--v:c10_sem-->2<!--/v--> percent. Tests of the time step, the radial grid and the axial levels change it by at most <!--v:c10_change_max-->1.7<!--/v--> percent. Their standard errors are <!--v:c10_err_low-->1.2<!--/v--> to <!--v:c10_err_high-->2.1<!--/v--> percent ([validation](10_trajectories/VALIDATION.md#numerical-parameters)). Of the trapped atoms, <!--v:c10_clock-->86<!--/v--> percent end in the clock pair ([which atoms](docs/LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)).
 
+On the D2 line the same optics cool less. One atom on the axis reaches ⟨n⟩ = <!--v:d2_low-->2.0 × 10⁻²<!--/v--> near zero field and <!--v:d2_high-->1.5 × 10⁻²<!--/v--> at <!--v:d2_high_B-->45<!--/v--> G, <!--v:d2_factor_low-->3.9<!--/v--> and <!--v:d2_factor_high-->2.0<!--/v--> times the values of the D1 line ([chapter 11](11_d2_line/README.md)). The D2 line is easier to build, since its AOM runs near <!--v:d2_aom-->109<!--/v--> MHz instead of <!--v:d1_aom-->488<!--/v--> MHz.
+
 EIT cooling has brought trapped ions and neutral atoms in free-space standing waves near the motional ground state. It has also cooled atoms in optical lattices ([Sect. T.1](theory/two_level_atom.md#t1-motivation)). Inside a hollow-core fiber the measured benchmark is ⟨n⟩ = 0.25, reached by Raman sideband cooling of ⁸⁵Rb ([experiment](docs/APPLICATIONS.md#comparison-with-measured-raman-sideband-cooling)). This design proposes EIT cooling of the axial motion inside the fiber ([design choices](DESIGN.md#cooling-scheme)). Our group is also studying radial cooling with the control beam in the LP11 and LP21 modes of the fiber. One challenge is the radial trap frequency. It is much lower than the axial one, so the Lamb–Dicke regime is much harder to reach.
 
 ## Residual heating
@@ -71,7 +73,7 @@ At the optimum of chapter <!--v:concept_chapter-->7<!--/v--> one atom on the axi
 | **Scattering of the dark state** | The main component of the dark state is \|1,−1⟩, which the tones excite at 53 s⁻¹. Of this rate 28 s⁻¹ comes from the sideband that the EOM adds above the control, the F = 1 repumper, which repumps nothing at the optimum ([chapter 7](07_f1_interference/README.md#clock-state-light-shifts-and-scattering)) | In the present scheme this tone cannot be removed ([design](DESIGN.md#sign-of-the-acousto-optic-frequency-shift)). Separating the probe and the control before the fiber removes it, at the cost of a second laser for the F = 2 repumper. On the axis these split optics lower ⟨n⟩ after 10 ms by <!--v:op_split_gain-->6.5<!--/v--> percent ([optics](docs/OPTICS.md#cooling-at-each-optimum), [planned](planned/24_separated_probe_control.md)) |
 | **Path through F′ = 1** | No superposition of the clock states is dark on the paths through both F′ = 1 and F′ = 2 ([Sect. T.26](theory/four_paths.md#t26-no-exact-dark-state)). At the tones of the optimum of chapter 6 this path raises ⟨n⟩ after 10 ms from 5.0 × 10⁻³ to 5.4 × 10⁻³ ([chapter 7](07_f1_interference/README.md#parameter-tolerances-and-comparison-with-chapter-6)) | Only the detuning acts on it, through the weight Δ/(Δ + ω′_hfs) with ω′_hfs/2π = 817 MHz between F′ = 1 and F′ = 2. This weight grows with Δ while the EIT limit (Γ/4Δ)² falls. Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahertz |
 | **Field noise** | The field moves the two-photon resonance of the second Λ system by 1.40 kHz/mG against that of the clock pair. With the tones held, a quasi-static noise of <!--v:noise_axial-->25<!--/v--> mG rms along the fiber doubles ⟨n⟩ ([chapter 7](07_f1_interference/README.md#magnetic-field-robustness)) | A magnetic shield, or the optimum at high field, which gives the lower ⟨n⟩ above about <!--v:hf_cross-->12 mG rms in each of the three directions<!--/v--> ([measurements](docs/MEASUREMENT.md#low-field-and-high-field-operating-points)) |
-| **Light across the core** | In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core ([chapter 10](10_trajectories/README.md)) | Two or three tones on the acousto-optic modulator (AOM), a synthesizer channel each ([planned](planned/11_two_aom_tones.md)). Flat beam profiles, a shaped and stable launch each ([planned](planned/20_flat_one_beam.md)) |
+| **Light across the core** | In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core ([chapter 10](10_trajectories/README.md)) | Two or three tones on the acousto-optic modulator (AOM), a synthesizer channel each ([planned](planned/37_two_aom_tones.md)). Flat beam profiles, a shaped and stable launch each ([planned](planned/20_flat_one_beam.md)) |
 | **Tones tied to one laser** | One beam and its back-reflection carry the four tones. Their frequencies and powers follow from the EOM, the AOM and the fraction R of the power that returns. Every optimum from chapter 4 on sits at the bound R = 0.5 ([Fig. 11](#optimal-settings-through-the-chapters)). R has not been measured in the apparatus. [A planned chapter](planned/18_back_reflection.md) maps the cooling against R and frees it from the bound | A probe and a control separated before the fiber free their powers and detunings, each configuration at its own cost ([design](DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift)) |
 | **Not yet modeled** | The anti-trapped excited state, the interference of the decay channels, the coherent paths of the further lines of the EOM and the scattering of the lattice light ([planned](planned/README.md)). Added as incoherent tones, the further lines of the EOM change ⟨n⟩ on the axis by <!--v:op_tol_orders-->less than 0.05<!--/v--> percent ([optics](docs/OPTICS.md#tolerances)). Lattice intensity noise at −115 dB/Hz near twice the axial trap frequency adds about 1.5 quanta per second ([limitations](docs/LIMITATIONS.md#effects-omitted-from-the-cooling-models)) | Each enters in its planned chapter. The noise needs an intensity stabilization quiet near that frequency |
 
@@ -89,7 +91,7 @@ The initial temperature of 200/30 µK is a default until the temperature after t
 
 ## Chapters
 
-The theory and <!--v:done_count-->ten<!--/v--> chapters (<!--v:done_range-->1 to 10<!--/v-->) are done. <!--v:next_part-->Part IV<!--/v--> is next, and the parts after it vary the apparatus and the scheme. The tables give ⟨n⟩ after 10 ms from 200/30 µK and 1 − P₀ (the population outside the axial ground level) at each optimum ([details](docs/CHAPTERS.md)).
+The theory and <!--v:done_count-->eleven<!--/v--> chapters (<!--v:done_range-->1 to 11<!--/v-->) are done. <!--v:next_part-->Part IV<!--/v--> is next, and the parts after it vary the apparatus and the scheme. The tables give ⟨n⟩ after 10 ms from 200/30 µK and 1 − P₀ (the population outside the axial ground level) at each optimum ([details](docs/CHAPTERS.md)).
 
 <!-- begin chapters -->
 ### Part I. EIT cooling of one atom on the fiber axis
@@ -123,6 +125,14 @@ The theory and <!--v:done_count-->ten<!--/v--> chapters (<!--v:done_range-->1 to
 | 8 | [Frozen three-dimensional cloud](08_cloud/README.md) | 1.0 × 10⁻¹ | 7.1 × 10⁻² | 200/30 µK |
 | 9 | [Radial motion](09_radial_motion/README.md) | 2.9 × 10⁻² | 2.1 × 10⁻² | 200/30 µK |
 | 10 | [Quantum trajectories](10_trajectories/README.md) | 1.8 × 10⁻² | 1.5 × 10⁻² | 200/30 µK |
+
+### Part IV. The D2 line and optical pumping
+
+*The same four tones on the D2 line, compared with the D1 line on the axis and in the moving cloud. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair.*
+
+| | chapter | ⟨n⟩ after 10 ms | 1 − P₀ | initial temperatures |
+|--:|:--|--:|--:|:--|
+| 11 | [The D2 line](11_d2_line/README.md) | 1.5 × 10⁻² | 1.4 × 10⁻² | 200/30 µK |
 <!-- end chapters -->
 
 ![⟨n⟩ after 10 ms through the chapters](images/headline.png)
@@ -138,23 +148,29 @@ The settings move with each refinement (Fig. 11). Once the second dark resonance
 *__Fig. 11. The optimal settings from chapter to chapter.__ Circles joined by a line give the optimum of each chapter from 200/30 µK. Triangles pointing down and up give those from 100/15 and 400/60 µK, joined by dotted and dash-dotted lines. Diamonds joined by a dashed line give the optimum at high field. Chapters 8 to 10 are optimized from 200/30 µK only. (a) The detuning of the control. (b) The Rabi frequencies of the control and the probe. (c) The two-photon detunings of the tones and between the light-shifted clock states. (d) The magnetic field along the fiber axis. (e) The frequency and (f) the index of the electro-optic modulator. (g) The forward power at the atoms. (h) The shift f_A of the acousto-optic modulator. The backward beam passes it twice in the order −1. Its drive frequency −f_A/2 is on the right axis. Open markers are settings a chapter holds: the field of chapters 3 to 5 and the acousto-optic frequency shift of chapter 10. The back-reflection is at its bound in every chapter from 4 on and is not drawn.*
 
 <details>
-<summary><b>Planned extensions (Parts IV to VI)</b></summary>
+<summary><b>Planned extensions (Parts IV to VIII)</b></summary>
 
 <!-- begin roadmap -->
-### Part IV. Two-tone modulation and additional coupling mechanisms
+### Part IV. The D2 line and optical pumping
 
-*From chapter 10, the reference design. Two chapters add radio-frequency tones. Two or three tones on the acousto-optic modulator may bring the cloud closer to one atom on the axis. A second tone on the EOM may pump the atoms out of |1,0⟩ and |1,+1⟩ into the clock pair. The other chapters add the effects that the model still omits, from the anti-trapped excited state to the scattering of the lattice light. A last step assembles the model of Part IV from those that change ⟨n⟩.*
+*From chapters 10 and 11. The light that empties |1,0⟩ comes first from an additional laser and then from a second tone on the EOM.*
 
 | | chapter |
 |--:|:--|
-| 11 | [Two tones on the AOM](planned/11_two_aom_tones.md) |
-| 12 | [Anti-trapped excited state](planned/12_anti_trapped_excited_state.md) |
+| 12 | [Optical pumping with an additional laser](planned/12_pump_laser.md) |
 | 13 | [Optical pumping by a second tone on the EOM](planned/13_optical_pumping.md) |
+
+### Part V. Additional coupling mechanisms
+
+*From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the decay channels to the scattering of the lattice light.*
+
+| | chapter |
+|--:|:--|
 | 14 | [Interference of the decay channels](planned/14_decay_interference.md) |
 | 15 | [The other sidebands of the EOM](planned/15_modulator_sidebands.md) |
 | 16 | [Photon scattering from the lattice](planned/16_lattice_scattering.md) |
 
-### Part V. Engineering the light and the trap
+### Part VI. Engineering the light and the trap
 
 *In the cloud ⟨n⟩ after 10 ms is 3.4 times that of one atom on the axis. The two differ in their start, their motion and their settings. The profile of the light matters at fixed settings. At the optimum of chapter 8 an atom at rest 10.9 µm off the axis reaches ⟨n⟩ = 0.026 after 10 ms. With the light of the axis there it reaches 0.17. The first two chapters vary the initial temperature of the cloud and the back-reflection of the cooling light, which no measurement fixes yet. Each later variant changes one element of the apparatus, first the light and then the trap. The measured mode and the flat profiles form a chain, and the other variants branch from Part IV.*
 
@@ -173,7 +189,7 @@ The settings move with each refinement (Fig. 11). Once the second dark resonance
 | 27 | [Lattice in the LP02 mode](planned/27_lattice_lp02.md) |
 | 28 | [Shorter lattice wavelength](planned/28_shorter_lattice_wavelength.md) |
 
-### Part VI. Alternative cooling schemes and subsequent manipulation
+### Part VII. Alternative cooling schemes and subsequent manipulation
 
 *Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.*
 
@@ -183,11 +199,19 @@ The settings move with each refinement (Fig. 11). Once the second dark resonance
 | 30 | [Stretched states and swapped roles](planned/30_stretched_swapped.md) |
 | 31 | [Double EIT in a tripod and a quadrupod](planned/31_double_eit.md) |
 | 32 | [Raman and degenerate Raman sideband cooling](planned/32_raman_sideband.md) |
-| 33 | [The D2 line of ⁸⁷Rb](planned/33_d2_line.md) |
-| 34 | [⁸⁵Rb on the D1 line](planned/34_rb85.md) |
-| 35 | [Cesium on the D1 line](planned/35_cs.md) |
-| 36 | [Delta-kick cooling](planned/36_delta_kick.md) |
-| 37 | [Comparison with free space and with other fiber experiments](planned/37_comparisons.md) |
+| 33 | [⁸⁵Rb on the D1 line](planned/33_rb85.md) |
+| 34 | [Cesium on the D1 line](planned/34_cs.md) |
+| 35 | [Delta-kick cooling](planned/35_delta_kick.md) |
+| 36 | [Comparison with free space and with other fiber experiments](planned/36_comparisons.md) |
+
+### Part VIII. Refinements of the reference design
+
+*From chapter 10. Two or three tones on the acousto-optic modulator may bring the cloud closer to one atom on the axis. The excited state, which the lattice repels, moves in its own potential.*
+
+| | chapter |
+|--:|:--|
+| 37 | [Two tones on the AOM](planned/37_two_aom_tones.md) |
+| 38 | [Anti-trapped excited state](planned/38_anti_trapped_excited_state.md) |
 <!-- end roadmap -->
 
 </details>
@@ -233,7 +257,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 0.6.1 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 0.7.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

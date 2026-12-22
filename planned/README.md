@@ -7,18 +7,22 @@
 Each of the <!--v:planned_count-->twenty-seven<!--/v--> proposals specifies a calculation, its numerical checks and the measurement it would inform. Numerical values from completed chapters serve as reference conditions.
 
 <!-- begin planned_index -->
-**Part IV. Two-tone modulation and additional coupling mechanisms** (each from chapter 10, the reference design)
+**Part IV. The D2 line and optical pumping** (each from chapters 10 and 11)
 
 | Chapter |
 | --- |
-| [11. Two tones on the AOM](11_two_aom_tones.md) |
-| [12. Anti-trapped excited state](12_anti_trapped_excited_state.md) |
+| [12. Optical pumping with an additional laser](12_pump_laser.md) |
 | [13. Optical pumping by a second tone on the EOM](13_optical_pumping.md) |
+
+**Part V. Additional coupling mechanisms** (each from the end of Part IV, the reference design)
+
+| Chapter |
+| --- |
 | [14. Interference of the decay channels](14_decay_interference.md) |
 | [15. The other sidebands of the EOM](15_modulator_sidebands.md) |
 | [16. Photon scattering from the lattice](16_lattice_scattering.md) |
 
-**Part V. Engineering the light and the trap** (the initial temperature and the back-reflection, then one change of the apparatus each against a stated base in Part IV)
+**Part VI. Engineering the light and the trap** (the initial temperature and the back-reflection, then one change of the apparatus each against a stated base in Part IV)
 
 | Chapter |
 | --- |
@@ -35,7 +39,7 @@ Each of the <!--v:planned_count-->twenty-seven<!--/v--> proposals specifies a ca
 | [27. Lattice in the LP02 mode](27_lattice_lp02.md) |
 | [28. Shorter lattice wavelength](28_shorter_lattice_wavelength.md) |
 
-**Part VI. Alternative cooling schemes and subsequent manipulation** (each optimized with its own settings, from Part IV)
+**Part VII. Alternative cooling schemes and subsequent manipulation** (each optimized with its own settings, from Part IV)
 
 | Chapter |
 | --- |
@@ -43,9 +47,15 @@ Each of the <!--v:planned_count-->twenty-seven<!--/v--> proposals specifies a ca
 | [30. Stretched states and swapped roles](30_stretched_swapped.md) |
 | [31. Double EIT in a tripod and a quadrupod](31_double_eit.md) |
 | [32. Raman and degenerate Raman sideband cooling](32_raman_sideband.md) |
-| [33. The D2 line of ⁸⁷Rb](33_d2_line.md) |
-| [34. ⁸⁵Rb on the D1 line](34_rb85.md) |
-| [35. Cesium on the D1 line](35_cs.md) |
-| [36. Delta-kick cooling](36_delta_kick.md) |
-| [37. Comparison with free space and with other fiber experiments](37_comparisons.md) |
+| [33. ⁸⁵Rb on the D1 line](33_rb85.md) |
+| [34. Cesium on the D1 line](34_cs.md) |
+| [35. Delta-kick cooling](35_delta_kick.md) |
+| [36. Comparison with free space and with other fiber experiments](36_comparisons.md) |
+
+**Part VIII. Refinements of the reference design** (each from chapter 10)
+
+| Chapter |
+| --- |
+| [37. Two tones on the AOM](37_two_aom_tones.md) |
+| [38. Anti-trapped excited state](38_anti_trapped_excited_state.md) |
 <!-- end planned_index -->

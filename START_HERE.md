@@ -20,13 +20,13 @@ This guide covers the cooling model, the numerical workflow and the checks requi
 
 | | page | what it holds |
 |--:|:--|:--|
-| 1 | [`README.md`](README.md) | the status, the apparatus and the results, then the chapters in six parts, done and planned |
+| 1 | [`README.md`](README.md) | the status, the apparatus and the results, then the chapters in eight parts, done and planned |
 | 2 | [Theory](theory/README.md) | EIT sideband cooling derived step by step, as a course on the subject. It starts from the two-level atom, the dark and dressed states and the Fano profile. It then treats the motional sidebands, the rates and the cooling limit. It ends with the D1 sublevels of ⁸⁷Rb, the two optima of the magnetic field and the four interfering paths through both excited hyperfine levels. |
 | 3 | [Chapter 1](01_three_level/README.md) | the same physics solved numerically with the master equation, the pipeline that every later chapter uses |
 | 4 | Chapters [3](03_d1_manifold/README.md) and [4](04_eom_aom/README.md) | the real atom (all sixteen D1 sublevels) and the real optics (one laser, an electro-optic and an acousto-optic modulator) |
 | 5 | [`DESIGN.md`](DESIGN.md) and [the modulators](docs/MODULATORS.md) | why the apparatus and the model are set up as they are, which alternatives the planned chapters compute, and how one laser gives the four tones |
 | 6 | the other chapters, each adding one effect | for one atom on the axis, [2](02_lattice_motion/README.md) the lattice site, [5](05_stark_zeeman/README.md) the Zeeman and Stark shifts, [6](06_second_dark_state/README.md) the second dark resonance and [7](07_f1_interference/README.md) the paths through F′ = 1. For a cloud in the core, [8](08_cloud/README.md) the thermal cloud frozen across the core, [9](09_radial_motion/README.md) its radial orbits and [10](10_trajectories/README.md) the quantum trajectories along them |
-| 7 | [the next chapter](planned/11_two_aom_tones.md) and [`planned/`](planned/README.md) | two tones on the AOM, and the other planned chapters, each with a page that states its question and its plan |
+| 7 | [the next chapter](planned/12_pump_laser.md) and [`planned/`](planned/README.md) | optical pumping with an additional laser, and the other planned chapters, each with a page that states its question and its plan |
 | 8 | the pages of [`docs/`](docs) | the optima of the chapters, the apparatus and the guided mode, the approximations, the limitations, the measurements that test the model, the applications and the reproduction |
 
 Each chapter is one page, its `README.md`. It opens with the result and the table of its optimal settings. One section per topic follows, each with its figures and text. The next section lists the topics. Beside the page stand two others. `APPENDIX.md` holds the derivations and the model details, and `VALIDATION.md` shows how each number was checked. The theory has no number and no optimum. Its `README.md` gives an overview, and each of its seven parts has a page of its own. They build the subject one step at a time, from the two-level atom to the D1 line of ⁸⁷Rb. Its appendix holds the longer derivations.
@@ -264,6 +264,10 @@ The shared code:
 | [`core/cloud.py`](core/cloud.py) | the frozen cloud of chapter 8: the sites across the core, their thermal weights and the model of each |
 | [`core/orbits.py`](core/orbits.py) | the radial orbits of chapter 9 and the quasi-static description of an atom moving along one |
 | [`core/trajectories.py`](core/trajectories.py) | the quantum trajectories of chapter 10 along the orbits, with the transverse recoil |
+| [`core/search.py`](core/search.py) | the search of chapter 11, a compass round whose parabolas also give a joint step, which needs tens of evaluations |
+| [`core/ensemble.py`](core/ensemble.py) | the trajectories of chapter 10 at many settings, with fewer levels and radii, for the chapters that follow it |
+| [`core/pumping.py`](core/pumping.py) | the pump of \|1,0⟩ in the moving cloud, from an additional laser or from a second tone on the EOM |
+| [`core/keep.py`](core/keep.py) | slow tables kept between runs in the temporary folder of the computer |
 | [`core/figures.py`](core/figures.py) | standard figures of every chapter, each with a record of the results it was drawn from |
 | [`core/pages.py`](core/pages.py) | generated tables and numbers of the chapter pages, of the README and of the pages in `docs/` |
 | [`core/chapter.py`](core/chapter.py) | checks shared by all chapters |

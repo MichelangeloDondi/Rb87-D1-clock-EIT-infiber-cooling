@@ -94,7 +94,7 @@ def scheme_populations(problem, s, internal):
     of core.d1 (for a cloud, the mean internal populations, with the couplings on the axis of the fiber)"""
     from . import d1, structure
     model = problem.model
-    out = {("excited",) + e: 0.0 for e in structure.STATES}
+    out = {("excited",) + tuple(e): 0.0 for e in model.S.excited}
     for k, blk in enumerate(model.coherent):
         for r, g in enumerate(blk["ground"]):
             out[("ground",) + tuple(g)] = float(internal[k][r])
@@ -106,7 +106,7 @@ def scheme_populations(problem, s, internal):
     for j, g, e, Om, D in model.couplings(tones):
         if not any(e in blk["excited"] and ((j == probe and g == blk["ground"][0]) or (j == control and g == blk["ground"][1]))
                    for blk in model.coherent):
-            out[("excited",) + tuple(e)] += out[("ground",) + tuple(g)] * Om ** 2 / (d1.GAMMA ** 2 + 2 * Om ** 2 + 4 * D ** 2)
+            out[("excited",) + tuple(e)] += out[("ground",) + tuple(g)] * Om ** 2 / (model.S.gamma ** 2 + 2 * Om ** 2 + 4 * D ** 2)
     return out
 
 
@@ -120,20 +120,28 @@ def scheme_drawing(problem, s, internal=None, table_apart=False, annotations=Non
     from . import d1
     S = problem.model.S
     lv = LS.levels(S.B_G, S.U_MHz, blocks=problem.model.coherent)
-    refs = {"control": (d1.G2, d1.E0), "probe": (d1.G1, d1.E0), "F = 1 repumper": d1.REP1_REFERENCE, "F = 2 repumper": d1.REP2_REFERENCE}
-    tones = [LS.Tone(t.name, t.f_MHz, {t.q: 1.0}, t.rabi0_MHz, refs[t.name]) for t in s.tones(problem.model)[0]]
+    refs = {"control": (d1.G2, d1.E0), "probe": (d1.G1, d1.E0), "F = 1 repumper": d1.REP1_REFERENCE, "F = 2 repumper": d1.REP2_REFERENCE,
+            "dark-state pump": ((1, 0), (1, -1)), "pump laser": ((1, 0), (1, -1))}
+    # the four tones and the pump of chapters 12 and 13; the further lines of a second drive of the modulator are not drawn
+    shown = [t for t in s.tones(problem.model)[0] if t.name in refs] if hasattr(s, "pump_rabi0") else s.tones(problem.model)[0]
+    tones = [LS.Tone(t.name, t.f_MHz, {t.q: 1.0}, t.rabi0_MHz, refs[t.name]) for t in shown]
     # the tones are sidebands of the modulator only from chapter 4 on, and only then are there modulators to set
     sidebands = getattr(problem, "sidebands", False)
     settings = None
     if sidebands:
         mod = s.modulator(problem.model)
         settings = dict(eom_MHz=mod["f_eom_MHz"], beta=mod["beta"], aom_MHz=s.aom_MHz, R=s.R, split=table_apart)   # the wording of a split page
+        if hasattr(s, "modulators"):
+            two = s.modulators(problem.model)
+            settings.update(eom_MHz=two["eom_MHz"], beta=two["beta"], second_MHz=two["second_tone_MHz"], second_beta=two["second_beta"])
+        elif hasattr(s, "pump_detuning"):
+            settings.update(pump_MHz=s.pump_detuning)
     populations = None if internal is None else scheme_populations(problem, s, internal)
     fig, dr = LS.figure(lv, tones, S.B_G, S.U_MHz, sidebands=sidebands, populations=populations, settings=settings,
                         pop_label="the population of each sublevel after 10 ms at the optimum", separate_table=table_apart,
                         annotations=annotations, zoom_marks=zoom_marks, annotation_meaning=annotation_meaning)
     # the scheme is the model: every transition drawn or listed has the Rabi frequency and the detuning of the model's own couplings
-    model = {(j, g, e): (abs(Om) / d1.TWO_PI, D / d1.TWO_PI) for j, g, e, Om, D in problem.model.couplings(s.tones(problem.model)[0])}
+    model = {(j, g, e): (abs(Om) / d1.TWO_PI, D / d1.TWO_PI) for j, g, e, Om, D in problem.model.couplings(shown)}
     drawn = {(a.tone, (a.g.F, a.g.m), (a.e.F, a.e.m)): (a.rabi, a.detuning) for a in dr.arrows + dr.outside}
     if set(drawn) != set(model) or any(abs(drawn[k][0] - model[k][0]) > 1e-9 * model[k][0] or abs(drawn[k][1] - model[k][1]) > 1e-9
                                        for k in model):
@@ -145,8 +153,9 @@ def manifold_scheme(problem, s, images, sources, name="fig1_scheme", internal=No
                     annotation_meaning=None):
     """the figure of scheme_drawing(), saved; with table_apart the scheme without its table, whose figure is not saved. annotation_meaning
     says what the red marks show when it is not what the chapter adds"""
-    fig, dr = scheme_drawing(problem, s, internal, table_apart, annotations, zoom_marks, annotation_meaning)
-    save(fig, images, name, sources, scheme_drawing=dr)
+    with LS.line(getattr(problem, "line", "D1")):
+        fig, dr = scheme_drawing(problem, s, internal, table_apart, annotations, zoom_marks, annotation_meaning)
+        save(fig, images, name, sources, scheme_drawing=dr)
     return dr
 
 

@@ -184,7 +184,7 @@ def pattern_search(problem, x0, start, pool, max_iterations=60, scale=1.0, expan
     while iterations < max_iterations:
         iterations += 1
         cands = [problem.clip(x + sgn * steps[i] * np.eye(len(x))[i]) for i in free for sgn in (1, -1)]
-        vals = pool.map(_log_after, [(problem, c, start) for c in cands], chunksize=1)
+        vals = [v if np.isfinite(v) else BAD for v in pool.map(_log_after, [(problem, c, start) for c in cands], chunksize=1)]
         evaluations += len(cands)
         k = int(np.argmin(vals))
         if vals[k] < fx - 1e-4:
@@ -273,6 +273,15 @@ def initial_populations(problem, s, start):
     return motional_populations(L, problem.initial(L, start)).tolist()
 
 
+def line_constants(problem):
+    """the Lamb-Dicke parameter eta of the light of the line of problem and the natural linewidth Gamma_MHz (Gamma / 2 pi) of its excited
+    level, from the structure of its model: those of the D1 line unless the problem was built for another"""
+    S = getattr(getattr(problem, "model", None), "S", None)
+    if S is None:
+        return dict(eta=T.ETA, Gamma_MHz=T.GAMMA / T.TWO_PI)
+    return dict(eta=T.ETA * S.eta_ratio, Gamma_MHz=S.gamma / T.TWO_PI)
+
+
 def run_optimum(problem, directory, x0, start="default", workers=WORKERS, resume=False, expand=1.0, restart_from=None, small_steps=False):
     """the optimum for the named start, searched from the coordinates x0 (see pattern_search for expand). A start other than the default
     begins at the default optimum, and its search begins with steps four times smaller. With resume, a search that ended at its limit of
@@ -330,7 +339,7 @@ def run_optimum(problem, directory, x0, start="default", workers=WORKERS, resume
     O.save(directory, O.filename("optimum", start), dict(
         start=rec, model=problem.describe_model(), settings=problem.describe(s), coordinates=problem.names, refinement=refinement,
         x0=list(map(float, x0)), n_10ms=n10, lost_10ms=lost, n_ss=nss, loss_rate_per_s=loss_rate, P0_10ms=pops[-1][0],
-        omega_z_kHz=T.OMEGA_Z / T.TWO_PI * 1e3, eta=T.ETA, N=problem.N, nbar_start=rec["nbar"], Gamma_MHz=T.GAMMA / T.TWO_PI,
+        omega_z_kHz=T.OMEGA_Z / T.TWO_PI * 1e3, N=problem.N, nbar_start=rec["nbar"], **line_constants(problem),
         times_us=O.CURVE_TIMES_US.tolist(), n_t=n_t, dynamics_times_us=O.DYNAMICS_TIMES_US, populations=pops, internal_10ms=internal[-1],
         scan_power=[dict(value=float(v), **q) for v, q in zip(power, scans[:21])],
         scan_delta=[dict(value=float(s.delta_eff_kHz + v), **q) for v, q in zip(detuning, scans[21:])]))
@@ -561,7 +570,7 @@ def run_highfield_curves(problem, directory, start="default", workers=WORKERS):
         refinement=dict(x=list(map(float, x)), n_10ms=float(q["n_10ms"]), converged=q["converged"], iterations=q["iterations"],
                         start=q["start"], source="optimum.json, other_searches"),
         n_10ms=n10, lost_10ms=lost, n_ss=nss, loss_rate_per_s=loss_rate, P0_10ms=pops[-1][0],
-        omega_z_kHz=T.OMEGA_Z / T.TWO_PI * 1e3, eta=T.ETA, N=problem.N, nbar_start=rec["nbar"], Gamma_MHz=T.GAMMA / T.TWO_PI,
+        omega_z_kHz=T.OMEGA_Z / T.TWO_PI * 1e3, N=problem.N, nbar_start=rec["nbar"], **line_constants(problem),
         times_us=O.CURVE_TIMES_US.tolist(), n_t=n_t, internal_t=internal_t, dynamics_times_us=O.DYNAMICS_TIMES_US, populations=pops,
         internal_10ms=internal[-1],
         scan_power=[dict(value=float(v), **r) for v, r in zip(power, scans[:21])],

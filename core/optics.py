@@ -96,7 +96,7 @@ def _probe_and_control(s, model, delta_kHz):
     """the frequencies and the rabi0 of the control and the probe: the control at Delta from |2,+1> -> |2',0>, the probe placed so that the
     light-shifted clock states are detuned by delta_eff (iterated three times with the shifts of every tone, as in core.d1.Comb)"""
     S = model.S
-    a = lambda q, g, e: abs(S.A[q][S.g[e], S.g[g]])
+    a = S.a                                                    # the dipole factor of g -> e, on either line
     f_c = S.frequency(G2, E0, s.Delta_MHz)
     f_p = S.frequency(G1, E0, s.Delta_MHz + 1e-3 * delta_kHz)
     return f_c, f_p, s.Omega_c / TWO_PI / a(-1, G2, E0), s.Omega_p / TWO_PI / a(1, G1, E0)

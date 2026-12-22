@@ -597,18 +597,21 @@ PARTS = (
     ("Part III. A thermal cloud in the core",
      "From chapter 8, the atoms spread across the core. There the lattice is shallower and the cooling light weaker.",
      ("08_cloud", "09_radial_motion", "10_trajectories")),
-    ("Part IV. Two-tone modulation and additional coupling mechanisms",
-     "From chapter 10, the reference design. Two chapters add radio-frequency tones. Two or three tones on the acousto-optic modulator "
-     "may bring the cloud closer to one atom on the axis. A second tone on the EOM may pump the atoms out of |1,0⟩ and |1,+1⟩ into the clock "
-     "pair. The other chapters add the effects that the model still omits, from the anti-trapped excited state to the scattering of the "
-     "lattice light. A last step assembles the model of Part IV from those that change ⟨n⟩.",
-     (("Two tones on the AOM", "two_aom_tones"),
-      ("Anti-trapped excited state", "anti_trapped_excited_state"),
-      ("Optical pumping by a second tone on the EOM", "optical_pumping"),
-      ("Interference of the decay channels", "decay_interference"),
+    ("Part IV. The D2 line and optical pumping",
+     "The same four tones on the D2 line, compared with the D1 line on the axis and in the moving cloud. Further light then empties |1,0⟩ and "
+     "|1,+1⟩ into the clock pair.",
+     ("11_d2_line",)),
+    ("Part IV. The D2 line and optical pumping",
+     "From chapters 10 and 11. The light that empties |1,0⟩ comes first from an additional laser and then from a second tone on the EOM.",
+     (("Optical pumping with an additional laser", "pump_laser"),
+      ("Optical pumping by a second tone on the EOM", "optical_pumping"))),
+    ("Part V. Additional coupling mechanisms",
+     "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
+     "decay channels to the scattering of the lattice light.",
+     (("Interference of the decay channels", "decay_interference"),
       ("The other sidebands of the EOM", "modulator_sidebands"),
       ("Photon scattering from the lattice", "lattice_scattering"))),
-    ("Part V. Engineering the light and the trap",
+    ("Part VI. Engineering the light and the trap",
      "In the cloud ⟨n⟩ after 10 ms is {cloud_factor} times that of one atom on the axis. The two differ in their start, their motion and "
      "their settings. The profile of the light matters at fixed settings. At the optimum of chapter 8 an atom at rest {c8_r} µm off the "
      "axis reaches ⟨n⟩ = {c8_n} after 10 ms. With the light of the axis there it reaches {c8_uniform}. "
@@ -627,25 +630,31 @@ PARTS = (
       ("Lattice power", "lattice_power"),
       ("Lattice in the LP02 mode", "lattice_lp02"),
       ("Shorter lattice wavelength", "shorter_lattice_wavelength"))),
-    ("Part VI. Alternative cooling schemes and subsequent manipulation",
+    ("Part VII. Alternative cooling schemes and subsequent manipulation",
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
      (("Transverse stretched Λ system", "transverse_stretched"),
       ("Stretched states and swapped roles", "stretched_swapped"),
       ("Double EIT in a tripod and a quadrupod", "double_eit"),
       ("Raman and degenerate Raman sideband cooling", "raman_sideband"),
-      ("The D2 line of ⁸⁷Rb", "d2_line"),
       ("⁸⁵Rb on the D1 line", "rb85"),
       ("Cesium on the D1 line", "cs"),
       ("Delta-kick cooling", "delta_kick"),
       ("Comparison with free space and with other fiber experiments", "comparisons"))),
+    ("Part VIII. Refinements of the reference design",
+     "From chapter 10. Two or three tones on the acousto-optic modulator may bring the cloud closer to one atom on the axis. The excited state, "
+     "which the lattice repels, moves in its own potential.",
+     (("Two tones on the AOM", "two_aom_tones"),
+      ("Anti-trapped excited state", "anti_trapped_excited_state"))),
 )
 PLANNED_DIR = "planned"       # the page of each planned chapter: what it asks and how it will answer, before its computations
 # the base of each planned part, in the list of planned/README.md
-PLANNED_BASES = {"Part IV": "each from chapter 10, the reference design",
-                 "Part V": "the initial temperature and the back-reflection, then one change of the apparatus each against a stated base "
-                           "in Part IV",
-                 "Part VI": "each optimized with its own settings, from Part IV"}
+PLANNED_BASES = {"Part IV": "each from chapters 10 and 11",
+                 "Part V": "each from the end of Part IV, the reference design",
+                 "Part VI": "the initial temperature and the back-reflection, then one change of the apparatus each against a stated base "
+                            "in Part IV",
+                 "Part VII": "each optimized with its own settings, from Part IV",
+                 "Part VIII": "each from chapter 10"}
 
 
 def done_chapters():
@@ -741,6 +750,10 @@ def chapters_block(root, planned_parts=False):
                     P0 = excited(o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0])
                     three = all(os.path.exists(os.path.join(results, O.filename("optimum", st))) for st in ("colder", "hotter"))
                     temps = ", ".join("%g/%g" % par.STARTS[st] for st in (("colder", "default", "hotter") if three else ("default",))) + " µK"
+                elif os.path.exists(os.path.join(results, "headline.json")):      # a chapter outside the progression of chapters 1 to 10
+                    o = O.load(results, "headline.json")
+                    n10 = pm(o["n_10ms"], o["sem"]) if "sem" in o else nval(o["n_10ms"])
+                    P0, temps = excited(o["P0_10ms"]), "%g/%g µK" % par.STARTS[o["start"]]
                 out.append("| %s | [%s](%s/README.md) | %s | %s | %s |" % (number, head, chapter, n10, P0, temps))
         out.append("")
     return "\n".join(out).rstrip()
@@ -865,8 +878,21 @@ def thermometry_content(path):
                   th_par_Sz=minus(par["S_z_dB"]), th_par_Sr=minus(par["S_r_dB"]), th_par_rise="%.0f" % (100 * par["rise"]),
                   th_par_Sprobe=minus(par["S_probe_dB"]),
                   th_par_nu1m="%.0f" % par["S_nu_1m_Hz_per_rtHz"], th_par_Lphi=minus(par["S_phi_dB"] - 10 * np.log10(2)))
-    return values, {"thermometry": "\n".join(rows), "thermometry_detuning": "\n".join(det), "thermometry_reach": "\n".join(rea),
-                    "thermometry_detection": "\n".join(noise)}
+    blocks = {"thermometry": "\n".join(rows), "thermometry_detuning": "\n".join(det), "thermometry_reach": "\n".join(rea),
+              "thermometry_detection": "\n".join(noise)}
+    final = os.path.join(os.path.dirname(path), "thermometry_clouds.json")   # the final clouds of chapters 11 to 13 read by the same pulse
+    if os.path.exists(final):
+        with open(final, encoding="utf-8") as f:
+            q = json.load(f)["rows"]
+        out = ["| Line | Cloud | ⟨n⟩ of all atoms | atoms in \\|1,−1⟩ (%) | their ⟨n⟩ | ⟨n⟩_R read | read over ⟨n⟩ of all |", "|---|---|---|---|---|---|---|"]
+        for r in q:
+            out.append("| %s | %s | (%.2f ± %.2f) × 10⁻² | %.0f | %s | %s | %.2f |" % (
+                r["line"], r["name"], 100 * r["nbar"], 100 * r["sem"], 100 * r["share"], nval(r["nbar_1m1"]), nval(r["nbar_R"]), r["nbar_R"] / r["nbar"]))
+        blocks["thermometry_clouds"] = "\n".join(out)
+        share = lambda names: [r["nbar_R"] / r["nbar"] for r in q if r["name"] in names]
+        low, high = share(("no pump, near zero field",)), share(("pump laser", "second tone on the EOM"))
+        values.update(th_clouds_low="%.2f to %.2f" % (min(low), max(low)), th_clouds_pump="%.2f to %.2f" % (min(high), max(high)))
+    return values, blocks
 
 
 OPTICS_ORDER = ("present", "present_pump", "split", "split_pump")
@@ -1130,6 +1156,67 @@ def root_missing(root):
     return sorted((set(blocks) | set(values)) - marked)
 
 
+def worth_content(path):
+    """the table and the values of the section "What each model is worth" of docs/CHAPTERS.md, from the results of tools/worth.py"""
+    with open(path, encoding="utf-8") as f:
+        rows = json.load(f)["rows"]
+    out = ["| Settings from chapter | ⟨n⟩ that its model predicts | the same settings in the trajectories | atoms lost | evaluations of its search | time of its search |",
+           "|---|---|---|---|---|---|"]
+    q = {r["chapter"][:2]: r for r in rows}
+    for r in rows:
+        hours = r["hours"]
+        out.append("| %d | %s | (%.2f ± %.2f) × 10⁻² | %.1f percent | %s | %s |" % (
+            int(r["chapter"][:2]), nval(r["own_n_10ms"]), 100 * r["n_10ms"], 100 * r["sem"], 100 * r["lost_10ms"], r["evaluations"] or "not recorded",
+            "%.0f min" % (60 * hours) if 0 < hours < 1 else "%.1f h" % hours if hours else "not recorded"))
+    axis, last = q["07"], q["10"]
+    ratio = axis["n_10ms"] / last["n_10ms"]
+    v = dict(worth_axis="%.1f" % ratio, worth_axis_err="%.1f" % max(0.05, ratio * np.hypot(axis["sem"] / axis["n_10ms"], last["sem"] / last["n_10ms"])),
+             worth_axis_factor="%.0f" % (axis["n_10ms"] / axis["own_n_10ms"]), worth_frozen="%.1f" % (q["08"]["own_n_10ms"] / q["08"]["n_10ms"]),
+             worth_frozen_n="(%.2f ± %.2f) × 10⁻²" % (100 * q["08"]["n_10ms"], 100 * q["08"]["sem"]),
+             worth_early="%.0f to %.0f" % (min(q[c]["n_10ms"] / last["n_10ms"] for c in ("04", "05")), max(q[c]["n_10ms"] / last["n_10ms"] for c in ("04", "05"))))
+    return "\n".join(out), v
+
+
+def cloud_cases_content(path):
+    """the table and the values of the section "The mode radius, the lattice and the start" of docs/LIMITATIONS.md, from tools/cloud_cases.py"""
+    import config
+    with open(path, encoding="utf-8") as f:
+        rows = json.load(f)["rows"]
+    lines = list(rows[0]["lines"])
+    pm_ = lambda q: "(%.2f ± %.2f) × 10⁻²" % (100 * q["n_10ms"], 100 * q["sem"])
+    out = ["| Case | depth | ω_z/2π | %s |" % " | ".join("%s line: ⟨n⟩, atoms lost" % l for l in lines), "|---|---|---|" + "---|" * len(lines)]
+    for r in rows:
+        out.append("| %s | %.2f mK | %.0f kHz | %s |" % (r["name"], 1e-3 * r["depth_uK"], r["axial_kHz"], " | ".join(
+            "%s, %.1f percent" % (pm_(r["lines"][l]), 100 * r["lines"][l]["lost_10ms"]) for l in lines)))
+    # the changes of the mean between 7 and 10 ms, which fluctuates less than <n> after 10 ms on the same atoms
+    change = lambda word: up(100 * max(abs(r["lines"][l]["n_window"] / rows[0]["lines"][l]["n_window"] - 1) for r in rows if word in r["name"] for l in lines), 0)
+    return "\n".join(out), dict(guided_radius="%.1f ± %.1f" % config.GUIDED_RADIUS_MEASURED_UM, case_radius=change("mode radius"), case_power=change("lattice power"),
+                                case_state=change("evenly"), case_start=change("µK"))
+
+
+def configurations_content(root):
+    """the table of the configurations of chapters 11 to 13 in the moving cloud, for the README: both lines near zero field without a pump, with
+    a pump laser and with a second tone on the EOM, and at high field without a pump"""
+    from . import optimize as O
+    results = lambda chapter: os.path.join(root, chapter, "results")
+    clouds = O.load(results("11_d2_line"), "cloud.json")["points"]
+    pumped = O.load(results("13_second_drive"), "final.json")["lines"]
+    out = ["| Line and field | Pump of \\|1,0⟩ | ⟨n⟩ after 10 ms | atoms lost | AOM drive | hardware beyond one laser, one EOM and one AOM |", "|---|---|---|---|---|---|"]
+    v = {}
+    for line in ("D1", "D2"):
+        low = clouds["D1" if line == "D1" else "D2 low"]
+        rows = [(r, {"without the pump": ("near zero", "none", "none"), "pump laser": ("near zero", "additional laser", "a second laser, its lock and a combiner"),
+                     "second tone on the EOM": ("near zero", "second tone on the EOM", "a synthesizer and a combiner on the EOM")}[r["name"]]) for r in pumped[line]["rows"]]
+        rows.append((clouds["%s high" % line]["block"], ("%.0f G" % clouds["%s high" % line]["x"][6], "none", "coils for the field")))
+        for r, (field, pump, hardware) in rows:
+            aom = clouds["%s high" % line]["settings"]["aom_MHz"] if field.endswith("G") else low["settings"]["aom_MHz"]
+            out.append("| %s, %s | %s | (%.2f ± %.2f) × 10⁻² | %.1f percent | %.0f MHz | %s |" % (
+                line, field, pump, 100 * r["n_10ms"], 100 * r["sem"], 100 * r["lost_10ms"], abs(aom) / 2, hardware))
+        best = min(rows, key=lambda q: q[0]["n_10ms"])
+        v["conf_best_" + line.lower()] = "(%.2f ± %.2f) × 10⁻²" % (100 * best[0]["n_10ms"], 100 * best[0]["sem"])
+    return "\n".join(out), v
+
+
 def headline_content(root):
     """the table of the README of the repository that follows the optimum through the chapters: for every chapter with an optimum, <n>
     after 10 ms at the optimum of the previous chapter evaluated in its own model, and at its own optimum, with the population of the axial
@@ -1157,13 +1244,25 @@ def headline_content(root):
         P0 = o["P0_10ms"] if "P0_10ms" in o else o["populations"][-1][0]
         rows.append("| [%s. %s](../%s/README.md) | %s | %s | %s | %.1f | %s |" % (number, title, chapter, before, n10, excited(P0),
                                                                           o["settings"]["Delta_MHz"], ratio3(o["settings"]["ratio"])))
+    worth = os.path.join(root, "images", "worth.json")
+    worth_table, worth_values = worth_content(worth) if os.path.exists(worth) else (None, {})
     blocks = {"headline": "\n".join(rows), "chapters": chapters_block(root), "roadmap": chapters_block(root, planned_parts=True),
               "planned_index": planned_index()}
+    if worth_table:
+        blocks["worth"] = worth_table
+    cases = os.path.join(root, "images", "cloud_cases.json")
+    if os.path.exists(cases):
+        blocks["cloud_cases"], more = cloud_cases_content(cases)
+        worth_values.update(more)
+    final = os.path.join(root, "13_second_drive", "results", "final.json")
+    if os.path.exists(final) and len(json.load(open(final, encoding="utf-8"))["lines"]) == 2:
+        blocks["configurations"], conf = configurations_content(root)
+        worth_values.update(conf)
     # the range of the chapters done and the first planned part, from PARTS, so that a promoted chapter moves both with the count
     first_planned = next(title for title, _, chapters in PARTS if all(isinstance(c, tuple) for c in chapters))
     values = {"done_count": number_word(len(done_chapters())), "planned_count": number_word(len(planned_pages())),
               "done_range": "%d to %d" % (int(done_chapters()[0][:2]), int(done_chapters()[-1][:2])),
-              "next_part": first_planned.split(". ", 1)[0]}
+              "next_part": first_planned.split(". ", 1)[0], **worth_values}
     # the model values that START_HERE.md and the pages quote in their text: the axial trap frequency of config.py, the clock field at the
     # depth of the lattice and the natural linewidth of 5P1/2, so that a change of config.py fails their check (START_HERE.md, Try one change)
     from . import trap as trap_mod, parameters as par_mod, constants as const_mod
@@ -1207,6 +1306,14 @@ def headline_content(root):
                                  "of about %.0f percent)" % search_resolution(q)))
     r7 = os.path.join(root, "07_f1_interference", "results")
     o7 = O.load(r7, "optimum.json")
+    r11 = os.path.join(root, "11_d2_line", "results")
+    if os.path.exists(os.path.join(r11, "minima.json")):          # the D2 line beside the D1 line on the axis (chapter 11)
+        q11 = [q for q in O.load(r11, "minima.json")["minima"] if q["window_G"][0] >= 0]
+        pick = lambda line, k: sorted((q for q in q11 if q["line"] == line), key=lambda q: q["B_G"])[k]
+        values.update(d2_low=nval(pick("D2", 0)["n_10ms"]), d2_high=nval(pick("D2", -1)["n_10ms"]), d2_high_B="%.0f" % pick("D2", -1)["B_G"],
+                      d2_factor_low="%.1f" % (pick("D2", 0)["n_10ms"] / pick("D1", 0)["n_10ms"]),
+                      d2_factor_high="%.1f" % (pick("D2", -1)["n_10ms"] / pick("D1", -1)["n_10ms"]),
+                      d2_aom="%.0f" % (abs(pick("D2", 0)["settings"]["aom_MHz"]) / 2), d1_aom="%.0f" % (abs(pick("D1", 0)["settings"]["aom_MHz"]) / 2))
     r8 = os.path.join(root, "08_cloud", "results")
     if os.path.exists(os.path.join(r8, "optimum.json")):          # the frozen cloud at the optimum of chapter 7 and at its own
         o8 = O.load(r8, "optimum.json")

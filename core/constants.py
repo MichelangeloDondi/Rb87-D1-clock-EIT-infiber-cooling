@@ -37,9 +37,12 @@ G_I = -0.0009951414             # nuclear g-factor (total, Steck's sign conventi
 # A(5P1/2) = 408.330(56) MHz [Maric], in agreement with 408.326(15) MHz [Barwood]; Banerjee et al. measured 406.147(15) MHz [Banerjee],
 # and Steck's Table 5 gives 407.25(63) MHz from these measurements. At the optimum of chapter 7 the choice moves <n> after 10 ms by at
 # most 0.2 percent with the tones placed on the resonances of the model, and by up to 8.6 percent with the laboratory tones held.
+# 5P3/2, the excited level of the D2 line: A = 84.7185(20) MHz and the electric-quadrupole constant B = 12.4965(37) MHz [Steck, Table 5],
+# g_J = 1.33410(20) [Steck, Table 6, revision 2.3.4]; the magnetic-octupole constant C, of order 0.1 kHz, is left out.
 LEVELS = {
     "5S1/2": dict(A_MHz=3417.341305452145, g_J=2.002331070),
     "5P1/2": dict(A_MHz=408.330, g_J=0.666),
+    "5P3/2": dict(A_MHz=84.7185, B_MHz=12.4965, g_J=1.33410),
 }
 GROUND_HFS_MHZ = 2 * LEVELS["5S1/2"]["A_MHz"]          # 6834.68261 MHz: 6.834 682 610 904 290(90) GHz [Steck, Table 5; Bize]
 EXCITED_HFS_MHZ = 2 * LEVELS["5P1/2"]["A_MHz"]         # 816.66 MHz
@@ -53,7 +56,9 @@ D1 = dict(f_Hz=377.107463380e12, wavelength_nm=794.978851156, gamma_MHz=5.7500, 
 D1_F_TEXT = "377.107 463 380(11) THz"
 D1_WAVELENGTH_TEXT = "794.978 851 156(23) nm"
 GROUND_HFS_TEXT = "6.834 682 610 904 290(90) GHz"
-D2 = dict(f_Hz=384.230484468e12, wavelength_nm=780.241209686, gamma_MHz=6.0666, dipole_Cm=3.584e-29)
+D2_F_TEXT = "384.230 484 468 5(62) THz"                # the D2 line in the same form [Steck, Table 3]
+D2_WAVELENGTH_TEXT = "780.241 209 686(13) nm"
+D2 = dict(f_Hz=384.2304844685e12, wavelength_nm=780.241209686, gamma_MHz=6.0666, dipole_Cm=3.584e-29)
 
 # the scalar polarizabilities at 1064 nm in atomic units. 5S1/2 from [Chen]; 5P1/2 from a sum over states with the reduced matrix
 # elements of [Arora]. The model keeps only these scalar parts: for J = 1/2 the electronic tensor part vanishes, the tensor part that the
@@ -61,6 +66,13 @@ D2 = dict(f_Hz=384.230484468e12, wavelength_nm=780.241209686, gamma_MHz=6.0666, 
 # The erratum of [Arora] corrects only the vector part for circular polarization, so its scalar values stand.
 ALPHA_5S_1064 = 687.3
 ALPHA_5P12_1064 = -1235.05
+# the scalar and tensor polarizabilities of 5P3/2 at 1064 nm in atomic units, from the same sum over states with the reduced matrix elements,
+# core and tail of [Arora] and the level energies of NIST: alpha_0 = -1121.1(2.6) and alpha_2 = +550.6(1.2), the uncertainties from 2000
+# draws of the uncertainties of [Arora]. The same sum gives the static values 868.0 and -165.9 of [Arora], Table V, and alpha(5P1/2) above.
+# The light shift of a sublevel of 5P3/2 is -(U / alpha_5S) [alpha_0 + alpha_2 (3 J_e^2 - J(J + 1)) / (J(2J - 1))], with J_e the
+# component of J along the linear polarization of the lattice (core/structure.py)
+ALPHA0_5P32_1064 = -1121.1
+ALPHA2_5P32_1064 = 550.6
 
 KHZ_PER_UK = KB * 1e-6 / H / 1e3        # one microkelvin over h, in kHz (20.8366 kHz)
 
@@ -77,7 +89,7 @@ ATOMIC_DATA = [
     ("ground hyperfine splitting, 2A(5S₁/₂)", GROUND_HFS_TEXT, "[Steck], Table 5, and [Bize]"),
     ("hyperfine constant A(5P₁/₂)", "408.330(56) MHz, against 407.25(63) MHz in [Steck], Table 5, and 406.147(15) MHz in [Banerjee]", "[Maric]"),
     ("electronic g-factors g_J(5S₁/₂) and g_J(5P₁/₂)", "2.002 331 070(26) and 0.666", "[Steck], Table 6"),
-    ("D2 line, for the light shifts of the lattice: frequency, Γ/2π, reduced dipole", "384.230 484 468 THz, 6.0666 MHz, 3.584 × 10⁻²⁹ C m",
+    ("D2 line, for the light shifts of the lattice: frequency, Γ/2π, reduced dipole", D2_F_TEXT + ", 6.0666 MHz, 3.584 × 10⁻²⁹ C m",
      "[Steck]"),
     ("scalar polarizability α(5S₁/₂) at 1064 nm", "687.3 a.u.", "[Chen]"),
     ("scalar polarizability α(5P₁/₂) at 1064 nm", "−1235 a.u., a sum over states with the reduced matrix elements of [Arora]", "[Arora]"),

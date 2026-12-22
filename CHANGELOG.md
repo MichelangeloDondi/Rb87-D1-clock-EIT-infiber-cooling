@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.0
+
+A new chapter moves the cooling to the D2 line, for one atom on the fiber axis. No result of the earlier chapters changes.
+
+| Change | Where |
+|---|---|
+| Chapter 11 compares the D2 line with the D1 line at every magnetic field between −50 and +50 G, with the other settings searched again at each field. It holds the full tensor light shift of 5P₃/₂. The chapter gives the optima of both lines with their modulators, the cost of leaving out single levels and the compensation of steps of the two modulator frequencies | [Chapter 11](11_d2_line/README.md) |
+| The model, the level schemes and the cloud take the line as a setting. The excited level 5P₃/₂ is diagonalized with its hyperfine, Zeeman, scalar and tensor light shifts | [`core/d1.py`](core/d1.py), [`core/structure.py`](core/structure.py), [`core/level_scheme.py`](core/level_scheme.py), [`core/cloud.py`](core/cloud.py) |
+| A rational approximation of the exponential gives ⟨n⟩ after 10 ms on the axis in a fraction of a second. A search with joint steps needs tens of evaluations. Both serve the searches, and the evolution of chapter 7 confirms their results | [`core/lindblad.py`](core/lindblad.py), [`core/search.py`](core/search.py), [`core/test_quick.py`](core/test_quick.py) |
+| A value that is not finite can no longer win a search, and a fraction lost that is not finite is refused | [`core/manifold.py`](core/manifold.py), [`core/trajectories.py`](core/trajectories.py), [`core/orbits.py`](core/orbits.py) |
+| The checks run side by side on every core | [`run_checks.py`](run_checks.py) |
+| Part IV holds the D2 line and the optical pumping of \|1,0⟩. Two tones on the AOM and the anti-trapped excited state move to a last part | [README](README.md#chapters), [planned chapters](planned/README.md) |
+
 ## 0.6.1
 
 Chapter 0 becomes the theory, with its own folder and numbering. It is divided into an overview and seven pages, and no result changes.
@@ -33,8 +46,8 @@ A new page computes the optics of the cooling light for one atom on the fiber ax
 | The apparatus page gives the length of the fiber in the vacuum chamber and the difficulty of coupling into its hollow core. Its transmission at 1064 nm was above 50 percent at first and about 20 percent six months later. The design page states which losses enter R | [README](README.md#apparatus), [Apparatus](docs/APPARATUS.md#the-guided-mode), [Design choices](DESIGN.md#a-vertical-fiber) |
 | A planned chapter adds double EIT in a tripod and a quadrupod, with a third tone on \|1,+1⟩ and a fourth on \|2,−1⟩. The planned chapters from 31 on move up by one | [Double EIT](planned/31_double_eit.md), [`core/pages.py`](core/pages.py) |
 | The planned chapter on double EIT computes each scheme with the back-reflection optics and with the split optics. Only the split optics can send the fourth leg forward | [Double EIT](planned/31_double_eit.md) |
-| The planned chapter on the D2 line, ⁸⁵Rb and Cs becomes three chapters, one on each. The planned chapters on delta-kick cooling and on the comparisons move up by two | [The D2 line](planned/33_d2_line.md), [⁸⁵Rb](planned/34_rb85.md), [Cesium](planned/35_cs.md), [`core/pages.py`](core/pages.py) |
-| The comparisons state that a beam perpendicular to the field carries π light, and that EIT cooling of a trapped ion was set up to cool all three directions | [comparisons](planned/37_comparisons.md) |
+| The planned chapter on the D2 line, ⁸⁵Rb and Cs becomes three chapters, one on each. The planned chapters on delta-kick cooling and on the comparisons move up by two | [The D2 line](11_d2_line/README.md), [⁸⁵Rb](planned/33_rb85.md), [Cesium](planned/34_cs.md), [`core/pages.py`](core/pages.py) |
+| The comparisons state that a beam perpendicular to the field carries π light, and that EIT cooling of a trapped ion was set up to cool all three directions | [comparisons](planned/36_comparisons.md) |
 | The optics page cites the factor by which impure polarizations raised the EIT cooling limit of a trapped ion. The thermometry page adds microwave sideband spectroscopy in a state-dependent lattice | [Optics](docs/OPTICS.md#polarization-purity-at-10-db), [Sideband thermometry](docs/THERMOMETRY.md#alternative-measurements-of-axial-motion) |
 | The README reads the sideband ratio from the sums over the sampled points, which give ⟨n⟩_R. It states that the atoms of a point are summed over repeated shots | [README](README.md), [Sideband thermometry](docs/THERMOMETRY.md) |
 | Fig. 3 shows a square of the camera frame centered on the column of atoms, and its caption states the origin of its axes | [README](README.md#apparatus), [`tools/lattice_image.py`](tools/lattice_image.py), [Limitations](docs/LIMITATIONS.md#cloud-selection-in-chapters-8-to-10) |
@@ -49,7 +62,7 @@ A new page computes the optics of the cooling light for one atom on the fiber ax
 | The main assumptions on the README add the back-reflection R = 0.5, with ⟨n⟩ on the axis of the split optics, which need none. Fig. 1c names one atom on the axis | [README](README.md#main-assumptions) |
 | Chapters 6 and 7 take the field scale of the cooling from the width of the second Λ system, as chapter 0 does. The Fano profile at high field in chapters 6 to 8 refers to the panels of that at the optimum | [Chapter 6](06_second_dark_state/README.md), [Chapter 7](07_f1_interference/README.md#magnetic-field), [Chapter 8](08_cloud/README.md), [`core/pages.py`](core/pages.py) |
 | The residual heating and the main assumptions on the README give the gains on the axis of the dark-state pump, of the split optics and of a polarization impurity of 10 dB. The README names the next measurements and the temperature of the molasses. Fig. 2 marks its drawn and computed panels | [README](README.md#residual-heating), [Optics](docs/OPTICS.md#residual-heating-by-ground-sublevel) |
-| Sect. 0.1 gives each neutral-atom result of EIT cooling with the quantity its source reports. The comparisons cite the proposal for neutral atoms, dark-state sideband cooling in a lattice, the cooling of ⁸⁸Sr inside a fiber and EIT cooling near a nanofiber. Chapter 6 cites double-EIT cooling and chapter 10 the Monte Carlo wave-function method | [Sect. 0.1](theory/two_level_atom.md#t1-motivation), [comparisons](planned/37_comparisons.md), [Design choices](DESIGN.md#cooling-scheme), [chapter 6](06_second_dark_state/README.md), [chapter 10](10_trajectories/APPENDIX.md#references), [Sideband thermometry](docs/THERMOMETRY.md) |
+| Sect. 0.1 gives each neutral-atom result of EIT cooling with the quantity its source reports. The comparisons cite the proposal for neutral atoms, dark-state sideband cooling in a lattice, the cooling of ⁸⁸Sr inside a fiber and EIT cooling near a nanofiber. Chapter 6 cites double-EIT cooling and chapter 10 the Monte Carlo wave-function method | [Sect. 0.1](theory/two_level_atom.md#t1-motivation), [comparisons](planned/36_comparisons.md), [Design choices](DESIGN.md#cooling-scheme), [chapter 6](06_second_dark_state/README.md), [chapter 10](10_trajectories/APPENDIX.md#references), [Sideband thermometry](docs/THERMOMETRY.md) |
 
 ## 0.5.4
 

@@ -88,4 +88,74 @@ def shift(m, q):
 split = -U * (shift(Q(1, 2), 1) - shift(-Q(1, 2), 1)) / shift(Q(1, 2), 0) / (k.LEVELS["5S1/2"]["g_J"] * k.MU_B_MHZ_PER_G)
 report("field equivalent to circular trap light against the sum over excited sublevels", abs(S.circular_field_G(U) / split - 1) < 1e-9,
        "%.4f G against %.4f G, %.2f mG per percent of circular polarization" % (S.circular_field_G(U), split, 10 * S.circular_field_G(U)))
+
+# the excited level of the D2 line, 5P3/2, against independent routes ----------------------------------------------------------------------
+E, _, _ = S.eigenstates_d2(0.0, 0.0)
+level = {F: np.mean([E[i] for i, (FF, m) in enumerate(S.STATES_D2) if FF == F]) for F in (0, 1, 2, 3)}
+gaps = (level[3] - level[2], level[2] - level[1], level[1] - level[0])
+pA, pB = k.LEVELS["5P3/2"]["A_MHz"], k.LEVELS["5P3/2"]["B_MHz"]
+report("5P3/2 without field and light: the hyperfine intervals are the closed forms 3A + B, 2A - B and A - B",
+       np.allclose(gaps, (3 * pA + pB, 2 * pA - pB, pA - pB), atol=1e-9), "%.4f, %.4f and %.4f MHz" % gaps)
+report("and they agree with the measured intervals of [Steck], 266.650(9), 156.947(7) and 72.218(6) MHz, within 1.5 standard errors",
+       all(abs(g - m) <= 1.5 * u for g, m, u in zip(gaps, (266.650, 156.947, 72.218), (0.009, 0.007, 0.006))),
+       "differences %+.4f, %+.4f and %+.4f MHz" % tuple(g - m for g, m in zip(gaps, (266.650, 156.947, 72.218))))
+
+p = k.LEVELS["5P3/2"]
+lin = []
+for B in (0.0, 10.0, 100.0, 1000.0):
+    E, _, _ = S.eigenstates_d2(B, 0.0)
+    lin.append(E[S.STATES_D2.index((3, 3))])
+slope = k.MU_B_MHZ_PER_G * 1.5 * (p["g_J"] + k.G_I)
+report("5P3/2: the stretched state |3', 3'> shifts linearly by mu_B (g_J + g_I) 3/2 B up to 1000 G",
+       max(abs(e - lin[0] - slope * B) for e, B in zip(lin, (0.0, 10.0, 100.0, 1000.0))) < 1e-9,
+       "largest deviation %.1e MHz" % max(abs(e - lin[0] - slope * B) for e, B in zip(lin, (0.0, 10.0, 100.0, 1000.0))))
+
+A2 = S.absorption_d2(0.0, 0.0)
+decay = sum(np.abs(A2[q]) ** 2 for q in (-1, 0, 1)).sum(axis=1)
+absorb = sum(np.abs(A2[q]) ** 2 for q in (-1, 0, 1)).sum(axis=0)
+report("D2: the decay rates of every excited eigenstate sum to Gamma, and every ground sublevel reaches the excited level with the weight "
+       "(2J' + 1) / (2J + 1) = 2", np.allclose(decay, 1, atol=1e-12) and np.allclose(absorb, 2, atol=1e-12),
+       "largest deviations %.1e and %.1e" % (np.abs(decay - 1).max(), np.abs(absorb - 2).max()))
+S_FF = {(1, 0): 1 / 6, (1, 1): 5 / 12, (1, 2): 5 / 12, (2, 1): 1 / 20, (2, 2): 1 / 4, (2, 3): 7 / 10}
+worst = 0.0
+for (F, Fp), want in S_FF.items():
+    for g, (FF, m) in enumerate(S.STATES):
+        if FF != F:
+            continue
+        got = sum(np.abs(A2[q][e, g]) ** 2 for q in (-1, 0, 1) for e, (FFp, mp) in enumerate(S.STATES_D2) if FFp == Fp) / 2
+        worst = max(worst, abs(got - want))
+report("D2: the relative hyperfine line strengths S_FF' of [Steck], 1/6, 5/12, 5/12 from F = 1 and 1/20, 1/4, 7/10 from F = 2, from every "
+       "sublevel", worst < 1e-12, "largest difference %.1e" % worst)
+report("D2: the dipole of the Rabi frequencies, <J||er||J'> (2/4)^(1/2), is within 0.2 percent of that of D1",
+       abs(S.rabi_dipole_Cm("D2") / S.rabi_dipole_Cm("D1") - 1) < 2e-3, "%.4e against %.4e C m" % (S.rabi_dipole_Cm("D2"), S.rabi_dipole_Cm("D1")))
+
+saved = dict(k.LEVELS["5P3/2"])
+k.LEVELS["5P3/2"].update(A_MHz=0.0, B_MHz=0.0)
+E, _, _ = S.eigenstates_d2(0.0, U)
+k.LEVELS["5P3/2"].update(saved)
+want = -U / k.ALPHA_5S_1064 * (k.ALPHA0_5P32_1064 + np.array([-1.0, 1.0]) * k.ALPHA2_5P32_1064)
+lo, hi = np.sort(E)[:8], np.sort(E)[8:]
+report("5P3/2 without hyperfine structure: the light shifts are -(U / alpha_5S)(alpha_0 +- alpha_2), eight sublevels each",
+       np.allclose(lo, min(want), atol=1e-9) and np.allclose(hi, max(want), atol=1e-9), "%.4f and %.4f MHz" % tuple(sorted(want)))
+
+E0, _, _ = S.eigenstates_d2(0.0, 0.0)
+mean_shift = {t: np.mean(S.eigenstates_d2(0.0, U, t)[0] - E0) for t in ("full", "diagonal", "off")}
+report("5P3/2: the tensor term is traceless, so the mean light shift is -(alpha_0 / alpha_5S) U with the tensor in full, diagonal or off",
+       all(abs(v + k.ALPHA0_5P32_1064 / k.ALPHA_5S_1064 * U) < 1e-9 for v in mean_shift.values()),
+       ", ".join("%s %.4f MHz" % kv for kv in mean_shift.items()))
+
+Jy2 = float(S.J2 * (S.J2 + 1)) * np.eye(16) - S.JX_D2 @ S.JX_D2 - S.JZ_D2 @ S.JZ_D2
+Ty = (3 * Jy2 - float(S.J2 * (S.J2 + 1)) * np.eye(16)) / float(S.J2 * (2 * S.J2 - 1))
+H_x = S.hamiltonian_d2(3.0, U)
+H_y = H_x - (-U / k.ALPHA_5S_1064 * k.ALPHA2_5P32_1064) * (S.tensor_operator("full") - Ty)
+report("5P3/2: the lattice polarized along y in place of x leaves the spectrum in a field along z unchanged",
+       np.allclose(np.linalg.eigvalsh(H_x), np.linalg.eigvalsh(H_y), atol=1e-9),
+       "largest difference %.1e MHz" % np.abs(np.linalg.eigvalsh(H_x) - np.linalg.eigvalsh(H_y)).max())
+
+M_D2 = np.array([float(mj + mi) for mj, mi in S.PRODUCT_D2])
+blocks_off = S._blocks(S.hamiltonian_d2(3.0, U, "off"))
+blocks_full = S._blocks(S.hamiltonian_d2(3.0, U, "full"))
+report("5P3/2: without the tensor term each block has one m, and with it the blocks are the two parities of m",
+       all(len(set(M_D2[b])) == 1 for b in blocks_off) and len(blocks_full) == 2
+       and all(len(set(M_D2[b] % 2)) == 1 for b in blocks_full), "%d and %d blocks" % (len(blocks_off), len(blocks_full)))
 finish()

@@ -1,0 +1,172 @@
+{
+ "rows": [
+  {
+   "line": "D1",
+   "optimum": "low",
+   "case": "evolution of chapter 7, all levels",
+   "n_10ms": 0.005172731596545868
+  },
+  {
+   "line": "D1",
+   "optimum": "low",
+   "case": "quick, 28 levels",
+   "n_10ms": 0.0051982264927862435
+  },
+  {
+   "line": "D1",
+   "optimum": "low",
+   "case": "quick, 28 levels, order 8",
+   "n_10ms": 0.005226305931895677
+  },
+  {
+   "line": "D1",
+   "optimum": "low",
+   "case": "quick, 16 levels, 4 nodes",
+   "n_10ms": 0.005172582415054914
+  },
+  {
+   "line": "D1",
+   "optimum": "low",
+   "case": "quick, 12 levels, 4 nodes",
+   "n_10ms": 0.00515190275121153
+  },
+  {
+   "line": "D1",
+   "optimum": "low",
+   "case": "coherent model, 12 levels, 4 nodes",
+   "n_10ms": 0.005159844392519886
+  },
+  {
+   "line": "D1",
+   "optimum": "high",
+   "case": "evolution of chapter 7, all levels",
+   "n_10ms": 0.00818832146058646
+  },
+  {
+   "line": "D1",
+   "optimum": "high",
+   "case": "quick, 28 levels",
+   "n_10ms": 0.007845954075497765
+  },
+  {
+   "line": "D1",
+   "optimum": "high",
+   "case": "quick, 28 levels, order 8",
+   "n_10ms": 0.00767761268896025
+  },
+  {
+   "line": "D1",
+   "optimum": "high",
+   "case": "quick, 16 levels, 4 nodes",
+   "n_10ms": 0.007767709604474817
+  },
+  {
+   "line": "D1",
+   "optimum": "high",
+   "case": "quick, 12 levels, 4 nodes",
+   "n_10ms": 0.007655566771569573
+  },
+  {
+   "line": "D1",
+   "optimum": "high",
+   "case": "coherent model, 12 levels, 4 nodes",
+   "n_10ms": 0.007618432393423478
+  },
+  {
+   "line": "D2",
+   "optimum": "low",
+   "case": "evolution of chapter 7, all levels",
+   "n_10ms": 0.01818253995632815
+  },
+  {
+   "line": "D2",
+   "optimum": "low",
+   "case": "quick, 28 levels",
+   "n_10ms": 0.018160122371858295
+  },
+  {
+   "line": "D2",
+   "optimum": "low",
+   "case": "quick, 28 levels, order 8",
+   "n_10ms": 0.018165487869706187
+  },
+  {
+   "line": "D2",
+   "optimum": "low",
+   "case": "quick, 16 levels, 4 nodes",
+   "n_10ms": 0.01801538165905465
+  },
+  {
+   "line": "D2",
+   "optimum": "low",
+   "case": "quick, 12 levels, 4 nodes",
+   "n_10ms": 0.017954249145094223
+  },
+  {
+   "line": "D2",
+   "optimum": "low",
+   "case": "coherent model, 12 levels, 4 nodes",
+   "n_10ms": 0.018033709805156107
+  },
+  {
+   "line": "D2",
+   "optimum": "high",
+   "case": "evolution of chapter 7, all levels",
+   "n_10ms": 0.016251255627974002
+  },
+  {
+   "line": "D2",
+   "optimum": "high",
+   "case": "quick, 28 levels",
+   "n_10ms": 0.016027944353651916
+  },
+  {
+   "line": "D2",
+   "optimum": "high",
+   "case": "quick, 28 levels, order 8",
+   "n_10ms": 0.016106802793761595
+  },
+  {
+   "line": "D2",
+   "optimum": "high",
+   "case": "quick, 16 levels, 4 nodes",
+   "n_10ms": 0.01595559513248647
+  },
+  {
+   "line": "D2",
+   "optimum": "high",
+   "case": "quick, 12 levels, 4 nodes",
+   "n_10ms": 0.015930740163380596
+  },
+  {
+   "line": "D2",
+   "optimum": "high",
+   "case": "coherent model, 12 levels, 4 nodes",
+   "n_10ms": 0.01589954441653825
+  },
+  {
+   "line": "D2",
+   "optimum": "low",
+   "case": "full tensor, 12 levels, 4 nodes",
+   "n_10ms": 0.024510550036142463
+  },
+  {
+   "line": "D2",
+   "optimum": "low",
+   "case": "full tensor, 16 levels, 4 nodes",
+   "n_10ms": 0.02452098750565365
+  },
+  {
+   "line": "D2",
+   "optimum": "high",
+   "case": "full tensor, 12 levels, 4 nodes",
+   "n_10ms": 0.01631850443653281
+  },
+  {
+   "line": "D2",
+   "optimum": "high",
+   "case": "full tensor, 16 levels, 4 nodes",
+   "n_10ms": 0.016302272363153125
+  }
+ ]
+}

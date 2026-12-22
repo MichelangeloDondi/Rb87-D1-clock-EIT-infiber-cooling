@@ -144,4 +144,63 @@ L_far = model.build(tones, 1, 0, N=1, eta=0.0)
 report("the model built with these tones holds a block for every ground sublevel, so that the couplings out of the other hyperfine level "
        "act on the atoms there", len(L_far.n) == 1 + 6, "%d blocks" % len(L_far.n))
 
+# the D2 line: the same model with the sixteen sublevels of 5P3/2 (core.structure.eigenstates_d2) in place of the eight of 5P1/2
+from core import trap  # noqa: E402
+S2 = d1.Structure(0.1, trap.depth_MHz(), line="D2", tensor="off")
+S1 = d1.Structure(0.1, trap.depth_MHz())
+legs = [(S2.a(1, (1, -1), (2, 0)) * S2.dipole_ratio) ** 2, (S2.a(-1, (2, 1), (2, 0)) * S2.dipole_ratio) ** 2]
+report("D2: sixteen excited sublevels, the linewidth and wavelength of the line, and the clock legs through |2',0> as strong as on D1 within "
+       "0.3 percent", len(S2.excited) == 16 and abs(S2.gamma / S1.gamma - 6.0666 / 5.75) < 1e-12 and abs(S2.eta_ratio - 794.978851156
+       / 780.241209686) < 1e-12 and np.allclose(legs, [S1.a(1, (1, -1), (2, 0)) ** 2, S1.a(-1, (2, 1), (2, 0)) ** 2], rtol=3e-3),
+       "legs %.5f and %.5f against %.5f and %.5f" % (legs[0], legs[1], S1.a(1, (1, -1), (2, 0)) ** 2, S1.a(-1, (2, 1), (2, 0)) ** 2))
+cyc = S2.a(-1, (2, -2), (3, -3)) ** 2
+report("D2: sigma- light drives |2,-2> to |3',-3> only, which decays back into |2,-2> alone, while on D1 |2,-2> is dark to sigma- light",
+       abs(cyc - 1.0) < 1e-9 and all(S2.a(q, g, (3, -3)) < 1e-12 for q in (-1, 0, 1) for g in d1.structure.STATES if g != (2, -2))
+       and all(S1.a(-1, (2, -2), e) < 1e-12 for e in S1.excited), "|A|^2 = %.6f" % cyc)
+
+# the coherent model on the D2 line: every jump of spontaneous emission, summed over its excited eigenstates and final ground sublevels,
+# carries away exactly the decay of the excited and the scattering ground states, and without the tensor term the coherent jumps act as
+# the jumps of each sublevel on populations
+from core import lindblad as LB  # noqa: E402
+
+
+def coherent_parts(tensor, coherent_jumps=None, B=0.0587):
+    """the internal decay operator K and the internal operators of the jumps (with the weights of their emission patterns summed to one)
+    of CoherentModel on the D2 line at the field B along the axis, with the tones of the settings of chapter 7 there"""
+    problem = d1.FieldProblem(trap.depth_MHz(), blocks=(d1.CLOCK_F1_BLOCK, d1.SECOND_F1_BLOCK), line="D2", tensor=tensor)
+    problem.coherent = True
+    x = np.array([1.4825, -1.38675, -12.059, 85.775, -218.734, -0.45103, B])
+    s = problem.settings(x)
+    model = problem.model
+    model.coherent_jumps = coherent_jumps
+    captured = {}
+    original = LB.Lindblad
+
+    def capture(H, K, channels, dims):
+        captured.update(K=K, channels=channels, dims=dims)
+        return original(H, K, channels, dims)
+    LB.Lindblad = capture
+    try:
+        tones, probe, control = s.tones(model)
+        model.build(tones, probe, control, N=1, eta=0.0)
+    finally:
+        LB.Lindblad = original
+    return captured["K"], [A for As, _ in captured["channels"] for A in As]
+
+
+for tensor in ("off", "full"):
+    K, As = coherent_parts(tensor)
+    out = sum(A.conj().T @ A for A in As)
+    report("D2, tensor %s: the jumps of the coherent model carry away exactly its decay, sum of J^dagger J = K" % tensor,
+           np.abs(out - K).max() < 1e-9 * np.abs(K).max(), "largest difference %.2e of %.2e" % (np.abs(out - K).max(), np.abs(K).max()))
+K1, A1 = coherent_parts("off", True)
+K0, A0 = coherent_parts("off", False)
+rng = np.random.default_rng(5)
+rho = np.diag(rng.random(K1.shape[0]))
+on_populations = lambda As: sum(A @ rho @ A.conj().T for A in As)
+report("D2, tensor off: the coherent jumps act on populations as the jumps of each sublevel",
+       np.abs(on_populations(A1) - on_populations(A0)).max() < 1e-12 and np.abs(K1 - K0).max() < 1e-12,
+       "largest difference %.2e, decay operators %.2e apart" % (np.abs(on_populations(A1) - on_populations(A0)).max(),
+                                                                np.abs(K1 - K0).max()))
+
 finish()
