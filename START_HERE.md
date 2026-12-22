@@ -10,7 +10,7 @@ This guide covers the cooling model, the numerical workflow and the checks requi
 
 <img src="images/setup.png" alt="The optics of the cooling light, the loading of the atoms into the fiber and the end face of the fiber" width="760">
 
-*__README, Fig. 2. The path of the cooling light and the loading of the atoms.__ The design makes the four tones of the cooling from one 795 nm laser, with a fiber electro-optic modulator and a double pass through an acousto-optic modulator (a and c). The frequency shifts are [derived](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber. In the design a moving 1064 nm lattice carries them into the fiber (b), which guides the light and the atoms in its hollow core (d). The transport into the fiber is under test.*
+*__README, Fig. 2. The path of the cooling light and the loading of the atoms.__ The design makes the four tones of the cooling from one laser, at 780 nm for the D2 line or at 795 nm for the D1 line. A fiber electro-optic modulator and a double pass through an acousto-optic modulator shift its frequencies (a and c). The frequency shifts are [derived](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber. In the design a moving 1064 nm lattice carries them into the fiber (b), which guides the light and the atoms in its hollow core (d). The transport into the fiber is under test.*
 
 <img src="images/headline.png" alt="The mean axial occupation after 10 ms through the chapters" width="760">
 
@@ -20,13 +20,13 @@ This guide covers the cooling model, the numerical workflow and the checks requi
 
 | | page | what it holds |
 |--:|:--|:--|
-| 1 | [`README.md`](README.md) | the status, the apparatus and the results, then the chapters in eight parts, done and planned |
+| 1 | [`README.md`](README.md) | the status, the three designs, the apparatus and the results, then the chapters in eight parts, done and planned |
 | 2 | [Theory](theory/README.md) | EIT sideband cooling derived step by step, as a course on the subject. It starts from the two-level atom, the dark and dressed states and the Fano profile. It then treats the motional sidebands, the rates and the cooling limit. It ends with the D1 sublevels of ⁸⁷Rb, the two optima of the magnetic field and the four interfering paths through both excited hyperfine levels. |
 | 3 | [Chapter 1](01_three_level/README.md) | the same physics solved numerically with the master equation, the pipeline that every later chapter uses |
 | 4 | Chapters [3](03_d1_manifold/README.md) and [4](04_eom_aom/README.md) | the real atom (all sixteen D1 sublevels) and the real optics (one laser, an electro-optic and an acousto-optic modulator) |
 | 5 | [`DESIGN.md`](DESIGN.md) and [the modulators](docs/MODULATORS.md) | why the apparatus and the model are set up as they are, which alternatives the planned chapters compute, and how one laser gives the four tones |
 | 6 | the other chapters, each adding one effect | for one atom on the axis, [2](02_lattice_motion/README.md) the lattice site, [5](05_stark_zeeman/README.md) the Zeeman and Stark shifts, [6](06_second_dark_state/README.md) the second dark resonance and [7](07_f1_interference/README.md) the paths through F′ = 1. For a cloud in the core, [8](08_cloud/README.md) the thermal cloud frozen across the core, [9](09_radial_motion/README.md) its radial orbits and [10](10_trajectories/README.md) the quantum trajectories along them |
-| 7 | Chapters [11](11_d2_line/README.md), [12](12_pump_laser/README.md) and [13](13_second_drive/README.md) | the D2 line beside the D1 line, on the axis and in the moving cloud. A pump then empties \|1,0⟩, first from an additional laser and then from a second tone on the EOM |
+| 7 | Chapters [11](11_d2_line/README.md), [12](12_pump_laser/README.md) and [13](13_second_drive/README.md) | the design to build now, on the D2 line with a second tone on the EOM (11 and 13). The long-term design, on the D1 line with a pump at 780 nm (12). Each is compared with the D1 line in the moving cloud |
 | 8 | [the next chapter](planned/14_decay_interference.md) and [`planned/`](planned/README.md) | the interference of the decay channels, and the other planned chapters, each with a page that states its question and its plan |
 | 9 | the pages of [`docs/`](docs) | the optima of the chapters, the apparatus and the guided mode, the approximations, the limitations, the measurements that test the model, the applications and the reproduction |
 
@@ -290,7 +290,7 @@ The shared code:
 | [`tools/optics.py`](tools/optics.py) | the searches, evaluations and figures of [`docs/OPTICS.md`](docs/OPTICS.md): the optima of the four configurations of the light, their heat per ground sublevel, their tolerances and their field windows, with a self-test |
 | [`tools/worth.py`](tools/worth.py) | the settings of chapters 4 to 10 followed in the quantum trajectories, with the computing time of each search ([the worth of each model](docs/CHAPTERS.md#worth-of-each-model)) |
 | [`tools/cloud_cases.py`](tools/cloud_cases.py) | the moving cloud for other mode radii, lattice powers, back-reflections and starts, without a pump and with the second tone ([limitations](docs/LIMITATIONS.md#the-mode-radius-the-lattice-and-the-start)) |
-| [`tools/estimates.py`](tools/estimates.py) | the size of six effects that no chapter includes ([limitations](docs/LIMITATIONS.md#small-omitted-effects)) |
+| [`tools/estimates.py`](tools/estimates.py) | the size of six effects that no chapter includes, and the field that a circular share of the lattice light mimics ([limitations](docs/LIMITATIONS.md#small-omitted-effects)) |
 
 The slow test of the radial force runs with:
 

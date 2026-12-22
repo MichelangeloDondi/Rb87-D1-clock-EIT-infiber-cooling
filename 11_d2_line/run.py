@@ -15,6 +15,7 @@
     python run.py cloud_round   results/cloud_round.json    one round of the trajectories around the best points of the D2 line
     python run.py cloud_final   results/cloud.json      the moving cloud on both lines, with and without the full tensor light shift
     python run.py cloud_field   results/cloud_field.json    the four clouds while the field differs from its value and every tone is held
+    python run.py beyond        results/beyond.json         fields up to 65 G: one atom on the axis searched again at each, and the clouds at high field
 
 The model of the axis is that of chapter 7, on the D1 line and on the D2 line (core.d1.FieldProblem). The first
 search of the D2 line starts from the optima of the D1 line (block), and block then refines the lowest points of the sweep. The sweep solves the master equation on
@@ -744,9 +745,50 @@ def cloud_field():
     O.save(RESULTS, "cloud_field.json", dict(count=FIELD_ERROR_COUNT, clouds=out))
 
 
+BEYOND_G, BEYOND_RANGE_G = (45.0, 50.0, 55.0, 60.0, 65.0), 80.0          # below 71 G, where |2',0> and |1',0> of the D2 line exchange their names at the antinode
+BEYOND_COUNT = {"D1": 4400, "D2": 1100}
+
+
+def _wider(p):
+    """the problem p with the field within +-BEYOND_RANGE_G"""
+    p.B_RANGE_G, p.lower[6], p.upper[6] = BEYOND_RANGE_G, -BEYOND_RANGE_G, BEYOND_RANGE_G
+    return p
+
+
+def _beyond(job):
+    """one search of the axis at a held field in the block model: (line, field, coordinates of the start). <n> holds every axial level"""
+    line, B, x0 = job
+    p, x0 = _wider(problem(line)), np.array(x0, float)
+    x0[6] = B
+    x, _, r = SE.model_search(lambda y: log_n(p, y), x0, p.steps, p.lower, p.upper, rounds=12, free=SEARCHED)
+    return dict(line=line, B_G=B, x=x.tolist(), n_10ms=float(np.exp(log_n(p, x, p.N))), evaluations=r["evaluations"])
+
+
+def beyond():
+    """fields above the 50 G of the searches. On the axis each of BEYOND_G is searched from the points of the sweep at 45 and 50 G, and the lower end is kept. The clouds
+    at high field are followed to these fields with their other settings held and the tones referred to the transitions at each field. The D2 line has two minima on the
+    axis, and its cloud is followed from the settings of both"""
+    rows = O.load(RESULTS, "sweep.json")["lines"]
+    jobs = [(line, B, r["x"]) for line in LINES for B in BEYOND_G for r in rows[line] if r["B_G"] in (45.0, 50.0)]
+    clouds, top = O.load(RESULTS, "cloud.json")["points"], next(q for q in O.load(RESULTS, "minima.json")["minima"] if q["line"] == "D2" and q["window_G"][0] >= 33)
+    with Pool(WORKERS) as pool:
+        ends = _unit("beyond_axis", lambda: pool.map(_beyond, jobs, chunksize=1))
+        axis = [min((q for q in ends if (q["line"], q["B_G"]) == (line, B)), key=lambda q: q["n_10ms"]) for line in LINES for B in BEYOND_G]
+        out = {}
+        for name, line, x0 in (("D1 high", "D1", clouds["D1 high"]["x"]), ("D2 high", "D2", clouds["D2 high"]["x"]), ("D2 top", "D2", top["x"])):
+            p, points = _wider(EN.problem(line)), []
+            for B in sorted({float(x0[6]), *BEYOND_G}):
+                x = np.array(x0, float)
+                x[6] = B
+                points.append(x)
+            out[name] = _unit("beyond_%s" % name.replace(" ", "_"), lambda: [
+                dict(line=line, B_G=float(x[6]), x=x.tolist(), **_slim(s)) for x, s in zip(points, EN.evaluate(p, points, BEYOND_COUNT[line], CAMPAIGN + " beyond", pool))])
+    O.save(RESULTS, "beyond.json", dict(count=BEYOND_COUNT, levels=SWEEP_LEVELS, axis=axis, clouds=out))
+
+
 STAGES = dict(block=block, sweep=sweep, tensor=tensor, minima=minima, random=random_starts, mirrored=mirrored, couplings=couplings, rf=rf, validation=validation, atomic_data=atomic_data,
               cloud_search=cloud_search, cloud_screen=cloud_screen, cloud_round=cloud_round, cloud_final=cloud_final, cloud_numerics=cloud_numerics,
-              cloud_field=cloud_field)
+              cloud_field=cloud_field, beyond=beyond)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

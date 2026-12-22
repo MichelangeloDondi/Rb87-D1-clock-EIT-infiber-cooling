@@ -130,7 +130,13 @@ An EIT memory on this pair could use |1,−1⟩ as its initial state. The [appli
 
 ## Transition
 
-The study cools on the D1 line 5S₁/₂ → 5P₁/₂. [Chapter 11](11_d2_line/README.md) repeats the cooling on D2, where the same optics cool less. The table compares the excited hyperfine levels of the two lines [Steck].
+The scheme works on both lines of rubidium, and each line has its place in the study.
+
+* **The D2 line** 5S₁/₂ → 5P₃/₂ at 780 nm is the choice of the design to build now. The lasers of the apparatus work there, and its AOM runs near 100 MHz. With a second tone on the EOM the moving cloud reaches ⟨n⟩ = <!--v:design_now-->(3.9 ± 0.1) × 10⁻²<!--/v--> ([chapters 11](11_d2_line/README.md) and [13](13_second_drive/README.md)).
+* **The D1 line** 5S₁/₂ → 5P₁/₂ at 795 nm is the model system. Its two excited hyperfine levels keep the level schemes simple, and chapters 1 to 10 develop the cooling on it.
+* **Both lines together** make the long-term design. The D1 line cools, and light at 780 nm empties |1,0⟩ and reads the temperature. The moving cloud reaches <!--v:design_later-->(2.1 ± 0.1) × 10⁻²<!--/v--> ([chapter 12](12_pump_laser/README.md)). It needs a laser at 795 nm and an AOM near 480 MHz.
+
+The table compares the excited hyperfine levels of the two lines [Steck].
 
 | | D1 | D2 |
 |---|---|---|
@@ -185,7 +191,7 @@ Chapters 6 to 8 find two optima of the field along the fiber. The choice between
   ```
 
   the Zeeman shifts bring the probe within about Δ/3 of both transitions, while it stays Δ from that of the clock pair. The cooling light itself thus returns these atoms to the clock pair about ten times faster than at 1 G. The second Λ system no longer cools ([Sect. T.23 of the theory](theory/magnetic_field.md#t23-the-optimum-at-high-field), [chapter 6](06_second_dark_state/README.md#high-field-optimum)). Each return costs scattered photons that heat the atom, so ⟨n⟩ after 10 ms is higher than near zero field although fewer atoms are outside the clock pair. A field noise of tens of milligauss is a relative change of 10⁻³ there. Such a noise moves every transition by tens of kilohertz, against detunings of tens of megahertz. It also tilts the quantization axis by milliradians.
-* **For the cloud.** With the atoms spread across the core ([chapter 8](08_cloud/README.md#high-field-optimum)), the search at high field ends at <!--v:high8_B-->+35.9 G<!--/v-->. There μ_B B is <!--v:high8_ratio-->1.48<!--/v--> times ħΔ, and the probe and the control meet the transitions out of two of the sublevels into which the atoms leak. The cloud thus widens the gap between the two optima. In the moving cloud ⟨n⟩ at high field is <!--v:cloud_high_factor-->1.9<!--/v--> times that near zero field, and <!--v:cloud_high_lost-->5.8<!--/v--> percent of the atoms are lost against <!--v:cloud_low_lost-->2.0<!--/v--> percent ([chapter 11](11_d2_line/README.md#the-moving-cloud)).
+* **For the cloud.** With the atoms spread across the core ([chapter 8](08_cloud/README.md#high-field-optimum)), the search at high field ends at <!--v:high8_B-->+35.9 G<!--/v-->. There μ_B B is <!--v:high8_ratio-->1.48<!--/v--> times ħΔ, and the probe and the control meet the transitions out of two of the sublevels into which the atoms leak. The cloud thus widens the gap between the two optima. In the moving cloud ⟨n⟩ at high field is <!--v:cloud_high_factor-->1.8<!--/v--> times that near zero field, and <!--v:cloud_high_lost-->5.9<!--/v--> percent of the atoms are lost against <!--v:cloud_low_lost-->2.0<!--/v--> percent ([chapter 11](11_d2_line/README.md#the-moving-cloud)).
 
 **The tolerance at high field.** With the tones held at their frequencies, the table gives the change of ⟨n⟩ after 10 ms at the optimum at high field.
 
@@ -207,7 +213,7 @@ The sign of the field matters there as near zero field. With the field reversed 
 
 With the tones held, the optimum near zero field cools better below about <!--v:cross_axial-->17<!--/v--> mG rms of field noise along the fiber. For a noise in every direction this bound is <!--v:cross_iso-->12<!--/v--> mG rms in each. Above it the optimum at high field cools better.
 
-**The clock field with a pump.** A σ⁻ pump on F = 1 → F′ = 1 empties |1,0⟩ and |1,+1⟩ in place of the second Λ system. The moving cloud then cools at 3.23 G, to ⟨n⟩ = <!--v:pump_clock-->(2.1 ± 0.1) × 10⁻²<!--/v--> on the D1 line. A pair of coils holds this field to well below the tenths of a gauss that change ⟨n⟩ ([chapter 12](12_pump_laser/README.md#the-magnetic-field)). The pump costs a second drive of the EOM ([chapter 13](13_second_drive/README.md)) or a further laser.
+**The clock field with a pump.** A σ⁻ pump on F = 1 → F′ = 1 empties |1,0⟩ and |1,+1⟩ in place of the second Λ system. The moving cloud then cools at 3.23 G, to ⟨n⟩ = <!--v:pump_clock-->(2.2 ± 0.1) × 10⁻²<!--/v--> on the D1 line. An error of 1 G along the fiber then changes ⟨n⟩ little ([chapter 12](12_pump_laser/README.md#the-magnetic-field)). Coils hold this field, and cancel the stray field across the fiber to about a tenth of a gauss ([chapter 13](13_second_drive/README.md#tolerance-to-the-field)). The pump costs a second drive of the EOM or a further laser.
 
 ## Counter-propagating probe and control
 

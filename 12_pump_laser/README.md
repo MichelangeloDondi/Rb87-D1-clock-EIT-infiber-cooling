@@ -4,7 +4,7 @@
 [← 11. The D2 line](../11_d2_line/README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [13. Optical pumping by a second tone on the EOM →](../13_second_drive/README.md)
 <!-- end nav -->
 
-In the cloud of [chapter 10](../10_trajectories/README.md) some of the atoms decay into |1,0⟩ and |1,+1⟩ instead of |1,−1⟩. The second Λ system then cools the atoms in |1,0⟩ where they are. It does so only within a few tens of milligauss around <!--v:near_zero-->55<!--/v--> mG, where both dark resonances lie on the red sideband. Light that empties both sublevels and leaves |1,−1⟩ dark can take the place of the second Λ system. This chapter takes that light from an additional laser, on either line, and follows it in the moving cloud. How much does it lower ⟨n⟩, and at which magnetic fields does the cooling then work?
+In the cloud of [chapter 10](../10_trajectories/README.md) some of the atoms decay into |1,0⟩ and |1,+1⟩ instead of |1,−1⟩. The second Λ system then cools the atoms in |1,0⟩ where they are. It does so only within a few tens of milligauss around <!--v:near_zero-->55<!--/v--> mG, where both dark resonances lie on the red sideband. Light that empties both sublevels and leaves |1,−1⟩ dark can take the place of the second Λ system. This chapter takes that light from an additional laser, on either line, and follows it in the moving cloud. Cooling on the D1 line with a pump at 780 nm is the long-term design of the study. How much does the pump lower ⟨n⟩, and at which magnetic fields does the cooling then work?
 
 ## A pump that leaves |1,−1⟩ dark
 
@@ -65,18 +65,18 @@ From the best point of each map, rounds of trajectories move the cooling tones a
 <!-- begin result -->
 | Cloud after 10 ms | ⟨n⟩ | change (percent) | P₀ | lost | photons per atom |
 |---|---|---|---|---|---|
-| D1 line, no pump, near zero field | (1.74 ± 0.08) × 10⁻² |  | 0.985 | 1.8 percent | 23 |
-| D1 line, no pump, clock field | 0.129 ± 0.005 | +643 ± 27 | 0.946 | 4.9 percent | 37 |
+| D1 line, no pump, near zero field | (1.73 ± 0.08) × 10⁻² |  | 0.985 | 1.8 percent | 23 |
+| D1 line, no pump, clock field | 0.129 ± 0.005 | +643 ± 27 | 0.946 | 5.0 percent | 37 |
 | D1 line, pump, near zero field | (1.61 ± 0.08) × 10⁻² | −7 ± 5 | 0.986 | 1.9 percent | 21 |
-| D1 line, pump, clock field | (2.04 ± 0.07) × 10⁻² | +18 ± 6 | 0.982 | 2.5 percent | 26 |
-| D2 line, no pump, high field | (6.53 ± 0.23) × 10⁻² |  | 0.950 | 5.3 percent | 83 |
-| D2 line, no pump, clock field | 0.535 ± 0.012 | +719 ± 18 | 0.754 | 10.3 percent | 138 |
-| D2 line, pump, clock field | (3.42 ± 0.11) × 10⁻² | −48 ± 4 | 0.970 | 3.1 percent | 55 |
+| D1 line, pump, clock field | (2.10 ± 0.09) × 10⁻² | +21 ± 7 | 0.983 | 2.5 percent | 26 |
+| D2 line, no pump, high field | (6.40 ± 0.22) × 10⁻² |  | 0.951 | 5.3 percent | 83 |
+| D2 line, no pump, clock field | 0.545 ± 0.012 | +752 ± 19 | 0.752 | 10.4 percent | 137 |
+| D2 line, pump, clock field | (3.42 ± 0.11) × 10⁻² | −47 ± 4 | 0.970 | 3.1 percent | 55 |
 <!-- end result -->
 
 *Table 12.3. The cloud after 10 ms, from |1,−1⟩ and 200/30 µK. The clouds without the pump at the clock field keep the settings of the optimum of the line. The changes are those from the first cloud of each line, with standard errors from pairs of trajectories with the same random numbers.*
 
-On the D1 line the pump changes ⟨n⟩ near zero field by <!--v:change_zero-->−7 ± 5<!--/v--> percent only. At the clock field it lowers ⟨n⟩ by a factor of <!--v:gain_d1-->6.3<!--/v-->, to <!--v:n1_d1-->(2.04 ± 0.07) × 10⁻²<!--/v-->. That is close to the <!--v:n0_d1-->(1.74 ± 0.08) × 10⁻²<!--/v--> without a pump near zero field, and <!--v:home1_d1-->97<!--/v--> percent of the atoms end in |1,−1⟩. On the D2 line the pump lowers ⟨n⟩ by a factor of <!--v:factor_d2-->1.9<!--/v-->, from <!--v:n0_d2-->(6.53 ± 0.23) × 10⁻²<!--/v--> at high field without it to <!--v:n1_d2-->(3.42 ± 0.11) × 10⁻²<!--/v--> at the clock field. The losses fall from <!--v:lost0_d2-->5.3<!--/v--> to <!--v:lost1_d2-->3.1<!--/v--> percent, and the atoms in |1,−1⟩ are colder as well (Fig. 12.3d). The D2 line then stays <!--v:lines1-->1.7<!--/v--> times above the D1 line, against <!--v:lines0-->3.8<!--/v--> times without a pump.
+On the D1 line the pump changes ⟨n⟩ near zero field by <!--v:change_zero-->−7 ± 5<!--/v--> percent only. At the clock field it lowers ⟨n⟩ by a factor of <!--v:gain_d1-->6.1<!--/v-->, to <!--v:n1_d1-->(2.10 ± 0.09) × 10⁻²<!--/v-->. That is close to the <!--v:n0_d1-->(1.73 ± 0.08) × 10⁻²<!--/v--> without a pump near zero field, and <!--v:home1_d1-->97<!--/v--> percent of the atoms end in |1,−1⟩. On the D2 line the pump lowers ⟨n⟩ by a factor of <!--v:factor_d2-->1.9<!--/v-->, from <!--v:n0_d2-->(6.40 ± 0.22) × 10⁻²<!--/v--> at high field without it to <!--v:n1_d2-->(3.42 ± 0.11) × 10⁻²<!--/v--> at the clock field. The losses fall from <!--v:lost0_d2-->5.3<!--/v--> to <!--v:lost1_d2-->3.1<!--/v--> percent, and the atoms in |1,−1⟩ are colder as well (Fig. 12.3d). The D2 line then stays <!--v:lines1-->1.6<!--/v--> times above the D1 line, against <!--v:lines0-->3.7<!--/v--> times without a pump.
 
 ![The population of each ground sublevel and its share of the mean occupation, without and with the pump](images/fig3_sublevels.png)
 
@@ -84,7 +84,7 @@ On the D1 line the pump changes ⟨n⟩ near zero field by <!--v:change_zero-->�
 
 ## The magnetic field
 
-Without the pump the field must sit at the one value where the second Λ system cools. With it the field hardly matters on the D1 line (Fig. 12.4). The [optics page](../docs/OPTICS.md#axial-field) finds the same for one atom on the axis.
+Without the pump the field must sit at the one value where the second Λ system cools. With it the field along the fiber hardly matters on the D1 line (Fig. 12.4). The [optics page](../docs/OPTICS.md#axial-field) finds the same for one atom on the axis.
 
 ![The mean axial occupation of the cloud against the magnetic field, without and with the pump](images/fig4_field.png)
 
@@ -95,20 +95,20 @@ Without the pump the field must sit at the one value where the second Λ system 
 | without the pump, tones set again at each field | 0.2 to 10 G | <!--v:rise0_lo_d1-->6.3<!--/v--> to <!--v:rise0_hi_d1-->18<!--/v--> times higher |
 | without the pump | zero field, <!--v:near_zero-->55<!--/v--> mG from the optimum | <!--v:zero_d1-->1.9<!--/v--> times higher |
 | with the pump, tones set again at each field | 0 to 10 G | at most <!--v:rise1_d1-->1.2<!--/v--> times higher |
-| with the pump, every tone held | 0.3 G from the clock field | at most <!--v:held03_d1-->15<!--/v--> percent |
-| with the pump, every tone held | 1 G from the clock field | at most <!--v:held1_d1-->14<!--/v--> percent |
+| with the pump, every tone held | 0.3 G from the clock field | <!--v:held03_d1-->+15 ± 10<!--/v--> percent at most |
+| with the pump, every tone held | 1 G from the clock field | <!--v:held1_d1-->+14 ± 8<!--/v--> percent at most |
 
-*Table 12.4. The cloud of the D1 line against the field. The changes without the pump are those from the optimum near zero field, and those with it from the clock field.*
+*Table 12.4. The cloud of the D1 line against the field. The changes without the pump are those from the optimum near zero field, and those with it from the clock field. With every tone held they are the largest of the two signs, with the errors of the two clouds in quadrature.*
 
 On the D2 line this holds from about 0.5 G on. Below, the tensor light shift links |1,−1⟩ with |1,+1⟩, and |1,−1⟩ is no longer dark ([chapter 11](../11_d2_line/README.md#the-moving-cloud)). The highest ⟨n⟩ with the pump is <!--v:peak1_d2-->0.14<!--/v--> at 0.2 G.
 
-The pump therefore replaces the magnetic shield. A pair of coils that gives a few gauss to a tenth is enough. A stray field across the fiber also tilts the total field less. With <!--v:stray-->50<!--/v--> mG the tilt is <!--v:tilt_clock-->0.9<!--/v-->° at the clock field. The pump then has a π component, which excites |1,−1⟩ at no more than <!--v:tilt_rate-->35<!--/v--> s⁻¹. Without a tilt the pump already excites it at <!--v:pump_dark-->200<!--/v--> s⁻¹. Near zero field the tilt is <!--v:tilt_zero-->40<!--/v-->°, which raises ⟨n⟩ on the axis by a factor of 7 ([chapter 7](../07_f1_interference/README.md#magnetic-field-robustness)).
+The pump therefore relaxes the demand on the field. Near zero field the cloud needs some ten milligauss along the fiber ([chapter 11](../11_d2_line/README.md#tolerance-to-the-field)). Here it tolerates a gauss. A stray field of <!--v:stray-->50<!--/v--> mG across the fiber tilts the total field by <!--v:tilt_clock-->0.9<!--/v-->°, against <!--v:tilt_zero-->40<!--/v-->° near zero field, where it raises ⟨n⟩ on the axis by a factor of 7 ([chapter 7](../07_f1_interference/README.md#magnetic-field-robustness)). Coils that give the clock field and cancel the one across the fiber can then replace a shield ([tolerances](../13_second_drive/README.md#tolerance-to-the-field)).
 
 ## Residual heat in the pumped cloud
 
-Why does the pumped cloud not cool below the optimum near zero field? On the D1 line its atoms in |1,−1⟩ carry <!--v:share1_d1-->76<!--/v--> percent of ⟨n⟩, against <!--v:share0_d1-->43<!--/v--> percent in the other cloud (Fig. 12.3b). They sit at <!--v:nclock1_d1-->1.6 × 10⁻²<!--/v--> quanta, against <!--v:nclock0_d1-->8.7 × 10⁻³<!--/v-->.
+Why does the pumped cloud not cool below the optimum near zero field? On the D1 line its atoms in |1,−1⟩ carry <!--v:share1_d1-->76<!--/v--> percent of ⟨n⟩, against <!--v:share0_d1-->44<!--/v--> percent in the other cloud (Fig. 12.3b). They sit at <!--v:nclock1_d1-->1.6 × 10⁻²<!--/v--> quanta, against <!--v:nclock0_d1-->8.9 × 10⁻³<!--/v-->.
 
-- **The way through |1,0⟩.** An atom leaves |1,−1⟩ when it scatters a photon. The photons on the blue sideband add a quantum, so that the atoms that leave are hotter than those that stay. Near zero field the second Λ system cools them in |1,0⟩, to <!--v:nleak0_d1-->3.8 × 10⁻²<!--/v--> quanta. The pump returns them as they come, at <!--v:nleak1_d1-->0.39<!--/v--> quanta, and |1,−1⟩ cools them again.
+- **The way through |1,0⟩.** An atom leaves |1,−1⟩ when it scatters a photon. The photons on the blue sideband add a quantum, so that the atoms that leave are hotter than those that stay. Near zero field the second Λ system cools them in |1,0⟩, to <!--v:nleak0_d1-->3.7 × 10⁻²<!--/v--> quanta. The pump returns them as they come, at <!--v:nleak1_d1-->0.39<!--/v--> quanta, and |1,−1⟩ cools them again.
 - **The distance from the axis.** The narrow resonance meets the red sideband only <!--v:meets-->6.7<!--/v--> µm from the axis at the settings of chapter 10. At 15 µm it lies <!--v:below-->95<!--/v--> kHz below the sideband and is <!--v:width-->8<!--/v--> kHz wide. The atoms that cross this region are cooled less, with the pump as without it.
 
 Table 12.5 tests two more points. A pump that is resonant at every distance from the axis is the limit of a pump with many frequencies. It gives <!--v:reach_d1-->(2.31 ± 0.08) × 10⁻²<!--/v--> on the D1 line, no better than one frequency. From an even start over the eight ground sublevels the pump also prepares |1,−1⟩ while the other tones cool.
@@ -116,11 +116,11 @@ Table 12.5 tests two more points. A pump that is resonant at every distance from
 <!-- begin reach -->
 | Start, pump | D1 line | D2 line |
 |---|---|---|
-| \|1,−1⟩, no pump, optimum of the line | (1.74 ± 0.08) × 10⁻² | (6.53 ± 0.23) × 10⁻² |
-| \|1,−1⟩, pump of one frequency at the clock field | (2.04 ± 0.07) × 10⁻² | (3.42 ± 0.11) × 10⁻² |
+| \|1,−1⟩, no pump, optimum of the line | (1.73 ± 0.08) × 10⁻² | (6.40 ± 0.22) × 10⁻² |
+| \|1,−1⟩, pump of one frequency at the clock field | (2.10 ± 0.09) × 10⁻² | (3.42 ± 0.11) × 10⁻² |
 | \|1,−1⟩, pump resonant at every distance | (2.31 ± 0.08) × 10⁻² | (3.31 ± 0.10) × 10⁻² |
-| even, no pump, optimum of the line | (1.89 ± 0.13) × 10⁻² | (6.21 ± 0.20) × 10⁻² |
-| even, pump of one frequency at the clock field | (2.33 ± 0.17) × 10⁻² | (3.83 ± 0.13) × 10⁻² |
+| even, no pump, optimum of the line | (1.90 ± 0.13) × 10⁻² | (6.08 ± 0.22) × 10⁻² |
+| even, pump of one frequency at the clock field | (2.27 ± 0.14) × 10⁻² | (3.45 ± 0.11) × 10⁻² |
 <!-- end reach -->
 
 *Table 12.5. ⟨n⟩ after 10 ms for the pump of one frequency, for a pump that follows the atoms across the core, and from an even start over the eight ground sublevels.*

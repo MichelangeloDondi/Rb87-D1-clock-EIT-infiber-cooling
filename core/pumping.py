@@ -78,6 +78,17 @@ class PumpProblem(OB.OrbitProblem):
         tones = tuple(s.tones(self.model_at(s.B_G))[0])
         return d1.FixedTones(s.Delta_MHz, s.placement, s.ratio, s.delta_eff_kHz, s.aom_MHz, s.R, s.B_G + self.field_error_G, tones)
 
+    def accepts(self, x):
+        """whether the model accepts the settings x. It refuses two tones that it treats as incoherent when they lie within core.d1.SECULAR_MIN_MHZ of a two-photon
+        resonance, such as the F = 2 repumper and a pump on the same line"""
+        try:
+            s = self.settings(x)
+            model = self.model_at(s.B_G)
+            d1._refuse_near(model.raman_detunings(*s.tones(model)), self.secular)
+            return True
+        except d1.SecularError:
+            return False
+
     def _settings(self, x):
         s = d1.FieldProblem.settings(self, x[:7])
         rabi = 10 ** float(x[8]) if x[8] >= RABI_BOUNDS[0] else 0.0

@@ -4,6 +4,9 @@
                                                         pump laser of chapter 12 at the clock field, and with its detuning and power moved
     python run.py final         results/final.json      the cloud without the pump, with the pump laser and with the second tone, on both lines, on
                                                         the atoms of the final clouds of chapter 12
+    python run.py field         results/field.json      the cloud with the second tone while the field along the fiber differs from its value and every tone
+                                                        is held
+    python run.py tilt          results/tilt.json       one atom on the axis at the same settings with a field across the fiber, every tone held
 
 The cloud is that of core.ensemble and the pump that of core.pumping: the second radio-frequency tone gives the pump as the forward line (0, +1)
 of the electro-optic modulator, and every other line of the two tones above core.optics.FLOOR is kept. The pump then drives the line that
@@ -13,14 +16,13 @@ import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
-import json
 import sys
 from multiprocessing import Pool
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from core import ensemble as EN, optimize as O, pumping as PU          # noqa: E402
+from core import ensemble as EN, keep, manifold as MF, optimize as O, parameters as par, pumping as PU          # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 RESULTS = os.path.join(HERE, "results")
@@ -32,20 +34,8 @@ LINES = ("D1", "D2")
 CHECK_COUNT, FINAL_COUNT = 2200, {"D1": 20000, "D2": 8800}      # the counts of the final clouds are those of chapter 12
 MOVES = (("at the settings of the laser", 0.0, 0.0), ("detuning − 6 MHz", -6.0, 0.0), ("detuning + 6 MHz", 6.0, 0.0),
          ("power × 1/3", 0.0, -0.2386), ("power × 3", 0.0, 0.2386))
-
-
-def unit(name, compute):
-    """the value of a stage part, read from UNITS when it exists there, or computed and written there"""
-    os.makedirs(UNITS, exist_ok=True)
-    path = os.path.join(UNITS, name + ".json")
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as fh:
-            return json.load(fh)
-    value = compute()
-    with open(path + ".tmp", "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(value, fh)
-    os.replace(path + ".tmp", path)
-    return value
+ERRORS_G, FIELD_COUNT = (-1.0, -0.3, 0.3, 1.0), {"D1": 4400, "D2": 2200}         # of the field along the fiber at the clock field
+ACROSS_G, AXIS_LEVELS = (0.0, 0.05, 0.1, 0.2), 12                                # the fields across the fiber, and the axial levels of the atom on the axis
 
 
 def short(s):
@@ -69,44 +59,98 @@ def check(lines=LINES):
     out = {}
     with Pool(WORKERS) as pool:
         for line in lines:
-            def compute():
-                p, x = PU.PumpProblem(line, "eom"), laser_settings(line)
-                points = [x + np.array([0.0] * 7 + [d, b]) for _, d, b in MOVES]
-                return [dict(name=n, x=y.tolist(), **short(s)) for (n, _, _), y, s in zip(MOVES, points, EN.evaluate(p, points, CHECK_COUNT, CAMPAIGN, pool))]
-            out[line] = unit("check_%s" % line, compute)
+            p, x = PU.PumpProblem(line, "eom"), laser_settings(line)
+            points = [x + np.array([0.0] * 7 + [d, b]) for _, d, b in MOVES]
+            out[line] = keep.unit(UNITS, "check_%s" % line, [[y.tolist() for y in points], CHECK_COUNT], lambda: [
+                dict(name=n, x=y.tolist(), **short(s)) for (n, _, _), y, s in zip(MOVES, points, EN.evaluate(p, points, CHECK_COUNT, CAMPAIGN, pool))])
     O.save(RESULTS, "check.json", dict(count=CHECK_COUNT, lines=out))
+
+
+def best(line):
+    """the nine coordinates of the second tone at the lowest point of check()"""
+    return np.array(min(O.load(RESULTS, "check.json")["lines"][line], key=lambda r: r["n_window"])["x"], float)
+
+
+def numerics(line):
+    return EN.FAST_TENSOR if EN.TENSOR[line] == "full" else EN.FAST
+
+
+def over(cld, b, a, mean_a, ratio):
+    """the standard error of the ratio of the mean of b to that of a over the same trajectories, from the pairs, to first order"""
+    return cld.contrast(b, ratio * a)["difference_sem"] / mean_a
 
 
 def final(lines=LINES):
     """three clouds on each line, FINAL_COUNT trajectories each on the atoms and the random numbers of chapter 12: its cloud without the pump at the optimum of the line, the pump
-    laser on the cooling line at the clock field, and the second tone there at the best point of the check"""
+    laser on the cooling line at the clock field, and the second tone there at the best point of the check. The ratios to the first cloud, and that of the second tone to the
+    laser, hold the errors of the pairs of trajectories"""
     out = {}
     before = O.load(CHAPTER12, "final.json")["lines"]
     with Pool(WORKERS) as pool:
         for line in lines:
-            rows = {r["name"]: r for r in before[line]["rows"] if r["start"] == "|1,-1>"}
-            off, laser12 = next(iter(rows.values())), rows["pump, clock field"]
-            x = laser_settings(line)
-            best = np.array(min(O.load(RESULTS, "check.json")["lines"][line], key=lambda r: r["n_window"])["x"], float)
-            eom = PU.PumpProblem(line, "eom")
-            new = {"second tone on the EOM": (eom, best)}
-            if laser12["pump"] != line:
-                new["pump laser"] = (PU.PumpProblem(line, "laser", line), x)
+            off = np.array(next(r for r in before[line]["rows"] if r["start"] == "|1,-1>")["x"], float)
+            laser, eom = PU.PumpProblem(line, "laser", line), PU.PumpProblem(line, "eom")
+            clouds = (("without the pump", laser, off), ("pump laser", laser, laser_settings(line)), ("second tone on the EOM", eom, best(line)))
 
             def compute():
-                return dict(zip(new, EN.evaluate(None, list(new.values()), FINAL_COUNT[line], CAMPAIGN12, pool)))
-            r = unit("final_%s" % line, compute)
-            done = [dict(off, name="without the pump")]
-            for name in ("pump laser", "second tone on the EOM"):
-                q = dict(r[name], x=new[name][1].tolist()) if name in new else dict(laser12)
-                done.append(dict(q, name=name, difference=q["n_10ms"] - off["n_10ms"], difference_sem=float(np.hypot(q["sem"], off["sem"]))))
-            out[line] = dict(rows=done, modulators=eom.settings(best).modulators(eom.model_at(best[6])))
+                res = EN.evaluate(None, [(p, x) for _, p, x in clouds], FINAL_COUNT[line], CAMPAIGN12, pool, keep=True)
+                cld, k = EN.cloud(FINAL_COUNT[line], CAMPAIGN12, numerics(line)["levels"]), EN.TR.at_10ms(np.array(res[0][0]["times_us"]))
+                n, rows = [a["n"][k] for _, a in res], []
+                for (name, _, x), (s, _), m in zip(clouds, res, n):
+                    c, q = cld.contrast(m, n[0]), s["n_10ms"] / res[0][0]["n_10ms"]
+                    rows.append(dict(s, name=name, x=x.tolist(), difference=c["difference"], difference_sem=c["difference_sem"],
+                                     ratio=q, ratio_sem=over(cld, m, n[0], res[0][0]["n_10ms"], q)))
+                q = rows[2]["n_10ms"] / rows[1]["n_10ms"]
+                rows[2].update(over_laser=q, over_laser_sem=over(cld, n[2], n[1], rows[1]["n_10ms"], q))
+                return rows
+            rows = keep.unit(UNITS, "final_%s" % line, [[x.tolist() for _, _, x in clouds], FINAL_COUNT[line]], compute)
+            x = clouds[2][2]
+            out[line] = dict(rows=rows, modulators=eom.settings(x).modulators(eom.model_at(x[6])))
     O.save(RESULTS, "final.json", dict(count=FINAL_COUNT, lines=out))
     q = min((r for f in out.values() for r in f["rows"] if r["name"] == "second tone on the EOM"), key=lambda r: r["n_10ms"])   # the row on the README
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what="second tone on the EOM, clock field"))
 
 
-STAGES = dict(check=check, final=final)
+def field(lines=LINES):
+    """the cloud with the second tone while the field along the fiber differs from its value by each of ERRORS_G and every tone keeps its frequency and power: FIELD_COUNT
+    trajectories each, on the same atoms with the same random numbers, and the paired change of the mean <n> between 7 and 10 ms"""
+    out = {}
+    with Pool(WORKERS) as pool:
+        for line in lines:
+            x, errors = best(line), (0.0,) + ERRORS_G
+
+            def compute():
+                res = EN.evaluate(None, [(PU.PumpProblem(line, "eom", field_error_G=e), x) for e in errors], FIELD_COUNT[line], CAMPAIGN + " field", pool, keep=True)
+                cld, rows = EN.cloud(FIELD_COUNT[line], CAMPAIGN + " field", numerics(line)["levels"]), []
+                for e, (s, arrays) in zip(errors, res):
+                    d, sem = EN.paired(cld, arrays, res[0][1], np.array(s["times_us"]), window=True)
+                    rows.append(dict(error_G=e, difference=d, difference_sem=sem, **short(s)))
+                return rows
+            out[line] = keep.unit(UNITS, "field_%s" % line, [x.tolist(), errors, FIELD_COUNT[line]], compute)
+    O.save(RESULTS, "field.json", dict(count=FIELD_COUNT, lines=out))
+
+
+def _tilt(job):
+    """<n> after 10 ms of one atom on the axis with the field across_G across the fiber, in the coherent model, while every tone keeps the frequency it has without it"""
+    line, x, across_G = job
+    p = PU.PumpProblem(line, "eom")
+    p.coherent, p._models = True, {}
+    s = p.settings(np.array(x))
+    tones = s.tones(p.model_at(s.B_G))[0]
+    model = p.model_at(s.B_G, across_G)
+    L = model.build(tones, 1, 0, AXIS_LEVELS, nodes=4, secular=False)
+    return MF.occupation(L, L.evolve_quick(model.start(L, par.STARTS["default"][1]), 1e4, order=8, tol=1e-7))
+
+
+def tilt(lines=LINES):
+    """_tilt at each of ACROSS_G"""
+    jobs = [(line, best(line).tolist(), B) for line in lines for B in ACROSS_G]
+    with Pool(min(WORKERS, len(jobs))) as pool:
+        n = keep.unit(UNITS, "tilt", [jobs, AXIS_LEVELS], lambda: pool.map(_tilt, jobs, chunksize=1))
+    O.save(RESULTS, "tilt.json", dict(levels=AXIS_LEVELS, rows=[dict(line=line, across_G=B, n_10ms=v) for (line, _, B), v in zip(jobs, n)]))
+
+
+STAGES = dict(check=check, final=final, field=field, tilt=tilt)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

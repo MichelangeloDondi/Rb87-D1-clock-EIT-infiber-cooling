@@ -5,6 +5,7 @@ should show before and after the cooling, the ratio of its sidebands, and what l
     python tools/thermometry.py              images/thermometry.json, and the figure images/thermometry.pdf and .png drawn from it
     python tools/thermometry.py --draw       the figure again from images/thermometry.json
     python tools/thermometry.py --detection  the atoms per point with a noisy count (detection) from images/thermometry.json, and the figure
+    python tools/thermometry.py --clouds     images/thermometry_clouds.json, the readings of the final clouds of chapters 11 to 13, with atoms held and moving
     python tools/thermometry.py --self-test  the identities that the page rests on, without the model of the cloud
 
 The transition. Two counter-propagating Raman beams along the fiber, of crossed linear polarizations across the fiber, drive
@@ -58,8 +59,9 @@ the pulse that transfers BLUE_TRANSFER at the highest point of the blue sideband
 The pulse. Eq. (1) is the limit of a weak pulse. The pulse of the design is not weak: it transfers an atom in n = 0 on the axis with a
 probability near 0.7. finite_pulse therefore propagates it at each site, over |1,-1> and |2,-1> and the lowest PULSE_LEVELS axial levels,
 with the carrier and every sideband coupled by exp(i eta_R (a + a^dag)) and the Blackman envelope held over each of PULSE_STEPS steps. Each
-atom stays at one radius during the pulse, which lasts a quarter of the shortest radial period. The transfers, the area of the design and the
-reach come from this propagation. The spectra of the figure, the bias of the areas and the tolerance on the field come from Eq. (1).
+atom stays at one radius during the pulse, which lasts a quarter of the shortest radial period. moving_pulse lets it move, and clouds() compares the
+readings of the final clouds with both. The transfers, the area of the design and the
+reach come from finite_pulse. The spectra of the figure, the bias of the areas and the tolerance on the field come from Eq. (1).
 
 The reach. A sideband is sampled at the points SAMPLE_KHZ, each with N atoms in |1,-1> summed over the shots, and the background at
 BACKGROUND_POINTS points far from every line. Its area is the sum of the transfers less the background, whose variance is that of the
@@ -209,6 +211,31 @@ def finite_pulse(E, eta, p, pn, A, deltas_kHz, levels=PULSE_LEVELS, steps=PULSE_
         psi = Q @ (np.exp(-1j * lam * dt)[:, :, None] * (np.conj(np.swapaxes(Q, 1, 2)) @ psi))
     up = np.sum(np.abs(psi[:, L:, :]) ** 2, axis=1)                 # (delta, n): the transfer from each initial level
     return up @ np.asarray(pn[:L], dtype=float)
+
+
+def moving_pulse(radii_um, A, deltas_kHz, levels=PULSE_LEVELS):
+    """finite_pulse for one atom that is at the radii radii_um at the middle of the steps of the pulse: its levels, its Rabi frequency and its Lamb-Dicke parameter follow
+    those of the sites there, interpolated between the radii of sites(). The transfer from each initial level (detunings x levels)"""
+    radii, E_all, p_all, eta_all = sites()
+    E_all = np.array([[E[min(k, len(E) - 1)] for k in range(levels)] for E in E_all])      # the outermost sites bind fewer levels
+    D_all = np.array([displacement(levels, e) for e in eta_all])
+    steps, dt, idx = len(radii_um), TAU_US / len(radii_um), np.arange(levels)
+    tm = (np.arange(steps) + 0.5) * dt
+    w = 0.42 - 0.5 * np.cos(2 * np.pi * tm / TAU_US) + 0.08 * np.cos(4 * np.pi * tm / TAU_US)
+    d = np.asarray(deltas_kHz, dtype=float)
+    psi = np.zeros((len(d), 2 * levels, levels), dtype=complex)
+    psi[:, idx, idx] = 1.0
+    at = np.interp(radii_um, radii, np.arange(len(radii)))
+    for wk, x in zip(w, at):
+        i = min(int(x), len(radii) - 2)
+        mix = lambda q: (1 + i - x) * q[i] + (x - i) * q[i + 1]
+        E, V = 2 * np.pi * 1e-3 * mix(E_all), 0.5 * A / (0.42 * TAU_US) * wk * mix(p_all) * mix(D_all)
+        H = np.zeros((len(d), 2 * levels, 2 * levels), dtype=complex)
+        H[:, idx, idx], H[:, levels + idx, levels + idx] = E, E[None, :] - 2 * np.pi * 1e-3 * d[:, None]
+        H[:, levels:, :levels], H[:, :levels, levels:] = V, V.conj().T
+        lam, Q = np.linalg.eigh(H)
+        psi = Q @ (np.exp(-1j * lam * dt)[:, :, None] * (np.conj(np.swapaxes(Q, 1, 2)) @ psi))
+    return np.sum(np.abs(psi[:, levels:, :]) ** 2, axis=1)
 
 
 def finite_points(W, pops, A, deltas_kHz, levels=PULSE_LEVELS, steps=PULSE_STEPS):
@@ -474,6 +501,12 @@ def self_test():
     ref = finite_pulse(E, 0.22, 1.0, pn, 7.3, dl, levels=12, steps=800)
     check("the pulse of area 7.3 changes by less than 1e-4 with 8 instead of 12 levels and 400 instead of 800 steps",
           np.max(np.abs(finite_pulse(E, 0.22, 1.0, pn, 7.3, dl, levels=8, steps=400) - ref)) < 1e-4)
+    radii, levels_E, p_all, eta_all = sites()                       # of the model of the cloud
+    held = finite_pulse(levels_E[4], eta_all[4], p_all[4], np.ones(PULSE_LEVELS), 7.3, dl)
+    worst = np.max(np.abs(moving_pulse(np.full(PULSE_STEPS, radii[4]), 7.3, dl).sum(axis=1) - held))
+    check("an atom of moving_pulse that does not move has the transfer of finite_pulse (largest difference %.1e)" % worst, worst < 1e-9)
+    r = _radii((5.0, 0.0), (0.0, 0.05))
+    check("the path of an atom through its pulse is that of its middle, forward and backward", abs(0.5 * (r[199] + r[200]) - 5.0) < 1e-3 and np.allclose(r, r[::-1], atol=1e-9))
     # the reach: the binomial counts of the points against the variance of reach(), on one thermal site of 1.5 x 10^3 atoms per point
     grid = np.arange(-400.0, 400.0, 0.25)
     nbar, eta, wz = 0.05, 0.22, 250.0
@@ -879,17 +912,71 @@ def final_clouds():
     return out
 
 
+MOVING_ATOMS = 120                     # the atoms of the comparison of moving and held ones (moving_readings)
+
+
+def _radii(pos, vel, steps=PULSE_STEPS):
+    """the distances from the axis at the middle of the steps of the pulse of an atom of the lattice ground level, at pos (um) and vel (um/us) at the middle of the pulse"""
+    from core import orbits as OB
+    dt, sides = TAU_US / steps, []
+    for sign in (-1.0, 1.0):
+        q, v, r = np.array([pos], float), sign * np.array([vel], float), []
+        a = OB.acceleration(q, np.zeros(1))
+        for _ in range(steps // 2):
+            r.append(float(np.hypot(*(q + 0.5 * dt * v)[0])))
+            v += 0.5 * dt * a
+            q += dt * v
+            a = OB.acceleration(q, np.zeros(1))
+            v += 0.5 * dt * a
+        sides.append(r)
+    return np.array(sides[0][::-1] + sides[1])
+
+
+def _both(job):
+    """the transfers of one atom at the points of both sidebands, held at its distance at the middle of the pulse and moving: (that distance, held, moving)"""
+    pos, vel, A = job
+    r, pts = float(np.hypot(*pos)), sample_points()
+    d = np.concatenate([-pts, pts])
+    return r, moving_pulse(np.full(PULSE_STEPS, r), A, d), moving_pulse(_radii(pos, vel), A, d)
+
+
+def moving_readings(final, A):
+    """for each cloud of final_clouds() the reading of MOVING_ATOMS atoms that move across the fiber during the pulse over that of the same atoms held at their distance at its
+    middle. The atoms are drawn from the start of the clouds, whose radial motion the light does not cool, and carry the axial levels of |1,-1> of their ring of the cloud"""
+    from multiprocessing import Pool
+    from core import ensemble as EN
+    cld = EN.cloud(4400, "thermometry")
+    per = cld.weights[cld.atom] / cld.counts[cld.atom]
+    pick = np.random.default_rng(5).choice(len(cld), size=MOVING_ATOMS, replace=False, p=per / per.sum())
+    with Pool(int(os.environ.get("RUN_WORKERS", "10"))) as pool:
+        res = pool.map(_both, [(cld.pos[i], cld.vel[i], A) for i in pick], chunksize=1)
+    ring = np.clip(np.digitize([q[0] for q in res], EN.RADII_UM) - 1, 0, len(EN.RADII_UM) - 1)
+    K, out = len(sample_points()), []
+    for _, _, q in final:
+        joint = np.asarray(q["joint"]["1,-1"], float)[:, :PULSE_LEVELS]
+        P = joint[ring] / np.bincount(ring, minlength=len(joint))[ring][:, None]          # the atoms of each ring share its population
+        f = [np.einsum("adn,an->d", np.array([r[k] for r in res]), P) for k in (1, 2)]
+        held, moving = (x[:K].sum() / (x[K:].sum() - x[:K].sum()) for x in f)
+        out.append(float(moving / held))
+    return out
+
+
 def clouds():
-    """the reading of the Raman pulse of the design on the atoms in |1,-1> of every final cloud, beside their <n> and that of all the atoms"""
+    """the reading of the Raman pulse of the design on the atoms in |1,-1> of every final cloud, beside their <n> and that of all the atoms, how the motion of the atoms
+    during the pulse changes it, and the atoms in |1,-1> per point that read it to PRECISION with an ideal count and the residual RESIDUALS[1]"""
     with open(RESULTS, encoding="utf-8") as f:
-        A = json.load(f)["budget"]["pulse_area"]
-    rows = []
-    for line, name, q in final_clouds():
+        b = json.load(f)["budget"]
+    A, pts = b["pulse_area"], sample_points()
+    rows, final = [], final_clouds()
+    for (line, name, q), moving in zip(final, moving_readings(final, A)):
         g = q["ground"]["1,-1"]
-        rows.append(dict(line=line, name=name, nbar=q["n_10ms"], sem=q["sem"], share=g["pop"], nbar_1m1=g["n"],
-                         nbar_R=float(shifted_reading(joint_cloud(q["joint"]), A, [0.0])[0])))
+        f = finite_points(*joint_cloud(q["joint"]), A, np.concatenate([-pts, pts]))
+        read = reach_points(f[:len(pts)], f[len(pts):], 0.0)
+        count = reach_points(f[:len(pts)], f[len(pts):], b["background"] + RESIDUALS[1])
+        rows.append(dict(line=line, name=name, nbar=q["n_10ms"], sem=q["sem"], share=g["pop"], nbar_1m1=g["n"], nbar_R=read["nbar_R"], moving_over_held=moving,
+                         atoms_per_point=float((count["sigma_unit"] / (PRECISION * count["nbar_R"])) ** 2)))
     with open(CLOUDS, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(dict(pulse_area=A, rows=rows), f, indent=1)
+        json.dump(dict(pulse_area=A, moving_atoms=MOVING_ATOMS, rows=rows), f, indent=1)
         f.write("\n")
     return rows
 

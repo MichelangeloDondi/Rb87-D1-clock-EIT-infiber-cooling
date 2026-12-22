@@ -27,6 +27,13 @@ def shares(fx, lower, upper):
     return REACH * float(np.sign(lower - upper)) if min(lower, upper) < fx else 0.0
 
 
+def share(center, lower, upper):
+    """shares(), and a whole step to the other side when the model refuses one neighbor (None) and the other one lies below the center"""
+    if lower is not None and upper is not None:
+        return shares(center, lower, upper)
+    return next((sign for v, sign in ((lower, -1.0), (upper, 1.0)) if v is not None and v < center), 0.0)
+
+
 def model_search(f, x0, steps, lower, upper, rounds=12, tol=0.01, free=None, evaluate=None):
     """(x, f(x), record) from the start x0. free lists the coordinates searched (all by default), and evaluate(f, points) returns the values
     at a list of points, one after the other by default. The record holds the evaluations, the rounds, the path of the best points and

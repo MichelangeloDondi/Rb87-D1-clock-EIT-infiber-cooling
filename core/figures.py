@@ -1303,7 +1303,7 @@ def dynamics_figure(optima, images, sources, name="fig5_dynamics", populations=N
 
 # the figures of the README of the repository --------------------------------------------------------------------------------------------
 def setup_figure(root):
-    """the apparatus behind the simulation, from config.py: (a) the optics of the 795 nm light, across the width of the figure; (b) the
+    """the apparatus behind the simulation, from config.py: (a) the optics of the cooling light, across the width of the figure; (b) the
     loading of the atoms from the molasses into the fiber by the moving lattice, the lattice beams drawn with an opacity proportional to
     their depth U(x, z) above the fiber tip; (c) the spectra of the forward and backward beams at the optimum of chapter 7, with the orders of
     the modulator that the model omits in gray; (d) the end face of the fiber under my microscope, with its dimensions and the size of the
@@ -1448,7 +1448,7 @@ def setup_figure(root):
     head = style.BEAM_HEAD
     plate = dict(fc="#DDEEF8", ec=style.FRAME, lw=0.6, zorder=3)
     xm, yr, xe = 0.42, yc + 2.05, 1.0             # the mirrors M1 and M2 above each other, the row of the laser, and the modulator's face
-    boxes = (("EOM\nf$_{EOM}$, β", xe, 2.1), ("isolator", 2.45, 3.3), ("laser\n795 nm", 3.65, 4.6))
+    boxes = (("EOM\nf$_{EOM}$, β", xe, 2.1), ("isolator", 2.45, 3.3), ("laser, 780\nor 795 nm", 3.65, 4.6))
     for label, x0, x1 in boxes:
         ax2.add_patch(FancyBboxPatch((x0, yr - 0.33), x1 - x0, 0.66, fc="white", **kw))
         ax2.text(0.5 * (x0 + x1), yr, label, va="center", **text)
@@ -1816,8 +1816,8 @@ def concept_fano(root):
 
 def concept_figure(root):
     """the opening figure of the README of the repository: (a) the geometry, not to scale; (b) the Fano profile of the clock Lambda system
-    on a logarithmic scale, with its values at the carrier and the two sidebands and their ratio marked, and (c) <n> against time, at the
-    default optimum of the latest chapter (concept_fano)"""
+    on a logarithmic scale, with its values at the carrier and the two sidebands and their ratio marked, at the
+    default optimum of the latest chapter (concept_fano), and (c) <n> of the moving cloud against time for the three designs of the README"""
     from matplotlib.patches import Rectangle
     from . import spectrum as SP
     chapter, o, f = concept_fano(root)
@@ -1898,23 +1898,34 @@ def concept_figure(root):
              va="center")                   # midway between the line of the blue sideband and the arrow
     ax2.set(xlabel="probe offset ν/2π (kHz)", ylabel="S(ν)/S₀", xlim=(-w / kHz, w / kHz), yscale="log", ylim=(bottom, top))
     style.panel(ax2, "b", y=1.1)
-    ax3 = fig.add_axes([0.80, 0.2, 0.17, 0.62])
-    t = np.array(o["times_us"]) * 1e-3
-    keep = t >= 1e-2
-    n_t = np.array(o["n_t"])[keep]
-    low = 0.4 * o["n_ss"]
-    ax3.fill_between(t[keep], low, n_t, color="#DCE7F2", lw=0, zorder=1)          # the occupation removed above the axis, as in (b)
-    ax3.plot(t[keep], n_t, color=ME, lw=style.DATA_PT, zorder=3)
-    ax3.axhline(o["n_ss"], color=PREVIOUS, lw=0.8, ls=style.DASHED, zorder=2)
-    ax3.plot([t[keep][-1]], [n_t[-1]], marker="o", ms=3.6, color=style.INK, mec="white", mew=0.6, ls="none", zorder=5, clip_on=False)
-    ax3.text(0.012, o["n_ss"] * 1.4, "stationary", fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="bottom")
-    ax3.set(xscale="log", yscale="log", xlabel="time (ms)", ylabel="⟨n⟩", xlim=(1e-2, 10.0), ylim=(low, 2.5 * o["n_t"][0]),
-            xticks=[1e-2, 1e-1, 1.0, 10.0], xticklabels=["10⁻²", "10⁻¹", "10⁰", "10¹"])
-    ax3.text(0.96, 0.96, "one atom\non the axis", transform=ax3.transAxes, fontsize=style.TEXT_MIN_PT, ha="right", va="top", linespacing=1.0)
+    ax3 = fig.add_axes([0.80, 0.2, 0.18, 0.62])
+    looks = {"now": dict(color=style.COLOR["D2 line"], ls="-", marker="s", lw=style.DATA_PT + 0.3), "model": dict(color=ME, ls=style.DASHED, marker="o", mfc="white", lw=style.DATA_PT),
+             "later": dict(color=ME, ls="-", marker="D", lw=style.DATA_PT)}
+    names = {"now": "D2, now", "model": "D1, model", "later": "D1 and D2, later"}
+    sources = []
+    for k, (key, (path, q)) in enumerate(designs(root).items()):
+        t, n_t = np.array(q["times_us"]) * 1e-3, np.array(q["n_t"])
+        ax3.plot(t, n_t, ms=3.0, label=names[key], zorder=3 + k, **looks[key])
+        sources.append(path)
+    ax3.set(xscale="log", yscale="log", xlabel="time (ms)", ylabel="⟨n⟩", xlim=(0.08, 12.5), ylim=(2e-3, 4.0), xticks=[1e-1, 1.0, 10.0], xticklabels=["0.1", "1", "10"])
+    ax3.legend(loc="lower left", fontsize=style.TEXT_MIN_PT, handlelength=1.7, borderaxespad=0.2, labelspacing=0.25)
     style.panel(ax3, "c", y=1.1)
     top = 0.2 + 1.1 * 0.62                                                   # the panel labels of (b) and (c), in the coordinates of the figure
     style.panel(ax, "a", x=0.06, y=(top - 0.08) / 0.80)
-    save(fig, os.path.join(root, "images"), "concept", [os.path.join(root, chapter, "results", "optimum.json")])
+    save(fig, os.path.join(root, "images"), "concept", [os.path.join(root, chapter, "results", "optimum.json")] + sorted(set(sources)))
+
+
+def designs(root):
+    """{design: (its results file, the row of its cloud)} for the three designs of the README: now, the D2 line with the second tone on the EOM (chapter 13); model, the D1 line
+    without a pump near zero field (chapter 11 at the settings of chapter 10); later, the D1 line with a pump at 780 nm at the clock field (chapter 12)"""
+    from . import optimize as O
+    at = lambda chapter, name: (os.path.join(root, chapter, "results", name), O.load(os.path.join(root, chapter, "results"), name))
+    p13, q13 = at("13_second_drive", "final.json")
+    p11, q11 = at("11_d2_line", "cloud.json")
+    p12, q12 = at("12_pump_laser", "final.json")
+    return {"now": (p13, next(r for r in q13["lines"]["D2"]["rows"] if r["name"] == "second tone on the EOM")),
+            "model": (p11, dict(q11["points"]["D1"]["cloud"], x=q11["points"]["D1"]["x"])),
+            "later": (p12, next(r for r in q12["lines"]["D1"]["rows"] if r["name"] == "pump, clock field" and r["start"] == "|1,-1>"))}
 
 
 def headline_figure(root):

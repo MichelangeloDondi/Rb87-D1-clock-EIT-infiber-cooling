@@ -16,7 +16,7 @@ The clouds of this chapter use 20 axial levels, 48 radii and a time step of 2 µ
 | | trajectories | ⟨n⟩ after 10 ms | atoms lost | P₀ | photons per atom |
 |---|---|---|---|---|---|
 | chapter 10 | 99993 | (1.75 ± 0.04) × 10⁻² | 2.1 percent | 0.985 | 23 |
-| this chapter | 20050 | (1.74 ± 0.08) × 10⁻² | 1.8 percent | 0.985 | 23 |
+| this chapter | 20050 | (1.73 ± 0.08) × 10⁻² | 1.8 percent | 0.985 | 23 |
 <!-- end fast -->
 
 *Table V12.1. The cloud on the D1 line without a pump, in chapter 10 and in this chapter, each with its own atoms and random numbers.*
@@ -28,19 +28,19 @@ Table V12.2 tests the parameters with the pump at the clock field. The finer one
 <!-- begin finer -->
 | Line | trajectories | ⟨n⟩ in this chapter | ⟨n⟩ with finer parameters | change (percent) | atoms lost (percent) |
 |---|---|---|---|---|---|
-| D1 | 20050 | (2.27 ± 0.07) × 10⁻² | (2.23 ± 0.06) × 10⁻² | −1 ± 4 | 2.5, 2.3 |
-| D2 | 8951 | (3.41 ± 0.05) × 10⁻² | (3.52 ± 0.08) × 10⁻² | +3 ± 3 | 3.1, 3.5 |
+| D1 | 20050 | (2.32 ± 0.08) × 10⁻² | (2.23 ± 0.06) × 10⁻² | −4 ± 4 | 2.5, 2.3 |
+| D2 | 8951 | (3.39 ± 0.05) × 10⁻² | (3.52 ± 0.08) × 10⁻² | +4 ± 3 | 3.1, 3.5 |
 <!-- end finer -->
 
 *Table V12.2. The pumped clouds at the clock field with finer numerical parameters. ⟨n⟩ is averaged between 7 and 10 ms. The error of the change adds those of the two clouds in quadrature.*
 
-The finer parameters change ⟨n⟩ by <!--v:finer_d1-->−1 ± 4<!--/v--> percent on the D1 line and by <!--v:finer_d2-->+3 ± 3<!--/v--> percent on the D2 line.
+The finer parameters change ⟨n⟩ by <!--v:finer_d1-->−4 ± 4<!--/v--> percent on the D1 line and by <!--v:finer_d2-->+4 ± 3<!--/v--> percent on the D2 line.
 
 ## B. The pump in the trajectories
 
 The tests of the module hold an atom at rest 6 µm from the axis and compare 400 trajectories with the master equation of its site. With a pump on either line and an even start over the ground sublevels, the populations agree within their sampling error on both cooling lines ([`core/test_ensemble.py`](../core/test_ensemble.py)).
 
-A second model checks the cloud of the D2 line with the pump. The block model of [chapter 11](../11_d2_line/README.md) keeps the part of the tensor light shift that is diagonal in m_J. It gives ⟨n⟩ = <!--v:block_d2-->(2.68 ± 0.05) × 10⁻²<!--/v--> between 7 and 10 ms, against <!--v:whole_d2-->(3.41 ± 0.05) × 10⁻²<!--/v--> with the whole term. The rest of the term thus raises ⟨n⟩ by <!--v:tensor_d2-->27<!--/v--> percent even at the clock field, where the Zeeman shift separates the sublevels that it links.
+A second model checks the cloud of the D2 line with the pump. The block model of [chapter 11](../11_d2_line/README.md) keeps the part of the tensor light shift that is diagonal in m_J. It gives ⟨n⟩ = <!--v:block_d2-->(2.68 ± 0.05) × 10⁻²<!--/v--> between 7 and 10 ms, against <!--v:whole_d2-->(3.39 ± 0.05) × 10⁻²<!--/v--> with the whole term. The rest of the term thus raises ⟨n⟩ by <!--v:tensor_d2-->27<!--/v--> percent even at the clock field, where the Zeeman shift separates the sublevels that it links.
 
 ## C. The search with the pump
 
@@ -75,4 +75,4 @@ python plots.py    # images/ and the generated tables and numbers of README.md, 
 python checks.py   # one line PASS or FAIL per check
 ```
 
-Each part of a stage is saved in `units/` when it ends, so that a stopped run resumes there. The folder is not in the repository. A stage runs alone by its name, and for one line as `python run.py final:D1`.
+Each part of a stage is saved in `units/` when it ends, so that a stopped run resumes there. The folder is not in the repository. A part is read back by its name alone, so that the folder must be deleted after a change of `config.py` or of a setting. A stage runs alone by its name, and for one line as `python run.py final:D1`.

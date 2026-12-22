@@ -292,6 +292,10 @@ class Sites:
                 out[grp] = ((1 - f[grp]) * s0 + f[grp] * s1) / norm
         return out
 
+    def bare(self, psi, j, b):
+        """the amplitudes of the internal sublevels and axial levels of the states psi (rows, embedded) of the block b at the node j: psi itself here"""
+        return psi
+
     def node(self, r):
         """the node nearest to the radius r, for r up to the wall"""
         return np.minimum(np.rint(np.asarray(r) / self.dr).astype(int), len(self.radii) - 1)
@@ -374,7 +378,7 @@ def generators(seeds, streams=False):
 
 
 def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, window_us=None, force=FORCE, populations=None,
-           streams=False, sublevels=None):
+           streams=False, sublevels=None, joint=False):
     """the trajectories of atoms starting in |1,-1>, or each in its ground sublevel (F, m) of sublevels, on the axial levels levels at the positions pos and velocities vel (M x 2, um and um/us),
     each drawing its random numbers from its own seed, with one generator for every draw or, with streams, one for each purpose of STREAMS
     (generators); atoms not moving keep their starting radius. The radial force is that of Eq. (2) of
@@ -388,7 +392,9 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
     that binds fewer levels than it occupies, 3 by a recoil above the bound levels of its site; and at AFTER_US, or at the last of times_us
     if it comes first, photons, the number of photons emitted until then, P0, the population of the axial ground level, axial, the
     population of every axial level (atoms x levels, nan for an atom lost), and internal, the population of every internal state of every
-    block (atoms x blocks x states). An atom is lost on the wall when its position at the middle
+    block (atoms x blocks x states). With joint, also joint, the population of every internal state of the block of each atom with every axial level at that
+    time (atoms x states x levels, zero for an atom lost), and block, that block. A state after a photon is a superposition of sublevels with different axial
+    states, so that joint is not the product of internal and axial. An atom is lost on the wall when its position at the middle
     or at the end of a drift lies on it or beyond, at the middle or at the end of the step: a drift is a straight segment from a point inside
     the wall, which is a circle, so that it stays inside if its end does"""
     N, D, dt = sites.N, sites.D, sites.step
@@ -441,6 +447,15 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
         internal[~alive] = 0.0
         axial = np.where(alive[:, None], p.reshape(M, max(sites.n), N).sum(axis=1) / total[:, None], np.nan)
         return photons.copy(), axial, axial[:, 0].copy(), internal
+
+    def resolved():
+        """the population of every internal state of the block of every atom with every axial level now, at the node of the last step"""
+        out = np.zeros((M, max(sites.n), N))
+        for key in np.unique((node * blocks + block)[alive]):
+            rows = np.nonzero(alive & (node * blocks + block == key))[0]
+            p = np.abs(sites.bare(psi[rows], *divmod(int(key), blocks))) ** 2
+            out[rows] = (p / np.sum(np.abs(psi[rows]) ** 2, axis=1, keepdims=True)).reshape(len(rows), max(sites.n), N)
+        return dict(joint=out, block=block.copy())
 
     for i in range(end):
         if moving:                                                           # velocity Verlet: the first half of the kick, and the drift
@@ -518,9 +533,10 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
             B_out[row] = np.where(alive, E_out[row] - K_out[row] - W_out[row], frozen)
         if i + 1 == snap:
             photons_after, axial, P0, internal = snapshot()
+            more = resolved() if joint else {}
     window = np.where(alive, wsum / max(last - first, 1), np.nan) if window_us is not None else np.full(M, np.nan)
     return dict(n=n_out, window=window, photons=photons_after, E=E_out, K=K_out, W=W_out, B=B_out, R=R_out, beyond=beyond * sites.step, lost_us=lost_us,
-                cause=cause, P0=P0, axial=axial, internal=internal)
+                cause=cause, P0=P0, axial=axial, internal=internal, **more)
 
 
 # the cloud -----------------------------------------------------------------------------------------------------------------------------------
@@ -832,9 +848,16 @@ class SlavedSites(CoherentSites):
             emb = np.array([i * self.N + k for i in range(n) for k in range(Nj)])
             U = np.zeros((n * self.N, n * self.N), complex)
             U[np.ix_(emb, emb)] = (B * np.exp(-1j * lam[slow] * self.step)) @ Bi
-            nd.update(emb=[emb], UT=[np.ascontiguousarray(U.T)], slow=lam[slow], left=Si[slow], B=B, Bi=Bi, R=R, C=Cs, ground=n * Nj)
+            nd.update(emb=[emb], UT=[np.ascontiguousarray(U.T)], slow=lam[slow], left=Si[slow], B=B, Bi=Bi, R=R, C=Cs, Ci=Ci, ground=n * Nj)
         self.n, self.D = [n], n * self.N
         self.level = np.tile(np.arange(self.N), n).astype(float)
+
+    def bare(self, psi, j, b):
+        """the ground amplitudes psi_g = C^-1 phi of the states phi. The excited amplitudes S psi_g hold the rest of the norm of phi"""
+        nd = self.nodes[j]
+        out = np.zeros_like(psi)
+        out[:, nd["emb"][0]] = psi[:, nd["emb"][0]] @ nd["Ci"].T
+        return out
 
     def evolve(self, nd, psi, left, threshold):
         """the local state psi after the time left, or its state at the time of its next photon: (state, time, whether it emits)"""

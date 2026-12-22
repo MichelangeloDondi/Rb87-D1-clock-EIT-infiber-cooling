@@ -148,7 +148,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | [12.2](12_pump_laser/README.md#detuning-and-power) | The cloud with the pump. |
 | [12.3](12_pump_laser/README.md#the-cloud-with-the-pump) | The ground sublevels after 10 ms. |
 | [12.4](12_pump_laser/README.md#the-magnetic-field) | The cloud against the field along the fiber. |
-| [13.1](13_second_drive/README.md#13-optical-pumping-by-a-second-tone-on-the-eom) | One laser and a modulator with two drives on the D1 line. |
+| [13.1](13_second_drive/README.md#13-optical-pumping-by-a-second-tone-on-the-eom) | One laser and a modulator with two drives on the D2 line. |
 | [13.2](13_second_drive/README.md#the-second-drive-and-its-lines) | The lines of the modulator with its two drives. |
 | [13.3](13_second_drive/README.md#around-the-settings-of-the-laser) | The second tone around the settings of the laser. |
 | [13.4](13_second_drive/README.md#comparison-of-the-three-options) | The three options on both lines. |
@@ -223,7 +223,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | [10.3](10_trajectories/README.md#optimum) | The optimum of the trajectories, and the settings of the apparatus that realize it. |
 | [11.1](11_d2_line/README.md#the-excited-level-of-the-d2-line) | The two lines of ⁸⁷Rb for the clock pair and the four tones. |
 | [11.2](11_d2_line/README.md#the-optima-of-the-two-lines) | The lowest points of Fig. 11.2 on each line with every setting free, the field included. |
-| [11.3](11_d2_line/README.md#emptying-of-10-at-high-field) | The light on \|1,0⟩ at the optima of Table 11.2. |
+| [11.3](11_d2_line/README.md#emptying-of-10-at-high-field) | The light on \|1,0⟩ at the optima of Table 11.2, on the D2 line with the whole tensor light shift. |
 | [11.4](11_d2_line/README.md#single-levels-and-the-tensor-light-shift) | ⟨n⟩ after 10 ms at the two optima of the D2 line with one feature left out, in the block model. |
 | [11.5](11_d2_line/README.md#the-moving-cloud) | The moving cloud after 10 ms on both lines, from 200/30 µK with every atom in \|1,−1⟩. |
 | [11.6](11_d2_line/README.md#tolerance-to-the-field) | The change of ⟨n⟩ of the four clouds, averaged between 7 and 10 ms, when the field errs and every tone is held. |
@@ -235,10 +235,12 @@ This index shows where to find each result of the study. It lists the chapters w
 | [12.6](12_pump_laser/README.md#hardware) | The hardware that the pump laser adds to that of the four tones. |
 | [13.1](13_second_drive/README.md#the-second-drive-and-its-lines) | The two drives of the modulator at the settings of the final clouds. |
 | [13.2](13_second_drive/README.md#comparison-of-the-three-options) | The moving cloud after 10 ms without a pump at the optimum of each line, and at the clock field with the pump laser on the cooling line and with the second tone on the EOM. |
+| [13.3](13_second_drive/README.md#tolerance-to-the-field) | The change of ⟨n⟩ with the second tone at the clock field. |
 | [V1.1](01_three_level/VALIDATION.md#independent-code-and-published-results) | A simulation and a measurement of EIT cooling against the independent master equation. |
 | [V11.1](11_d2_line/VALIDATION.md#a-the-numerical-parameters-at-the-optima) | ⟨n⟩ after 10 ms at the two optima of each line for each choice of the numerical parameters. |
 | [V11.2](11_d2_line/VALIDATION.md#b-the-searches) | The ends of the searches from random settings, against the lowest point of the sweep in the same range and the same model. |
 | [V11.3](11_d2_line/VALIDATION.md#d-the-cloud) | The numerical parameters of the cloud on the D2 line. |
+| [V11.4](11_d2_line/VALIDATION.md#e-fields-beyond-50-g) | ⟨n⟩ against the field up to 65 G, after 10 ms on the axis and between 7 and 10 ms in the moving clouds. |
 | [V12.1](12_pump_laser/VALIDATION.md#a-the-trajectories-with-fewer-levels-and-radii) | The cloud on the D1 line without a pump, in chapter 10 and in this chapter, each with its own atoms and random numbers. |
 | [V12.2](12_pump_laser/VALIDATION.md#a-the-trajectories-with-fewer-levels-and-radii) | The pumped clouds at the clock field with finer numerical parameters. |
 | [V12.3](12_pump_laser/VALIDATION.md#c-the-search-with-the-pump) | The cloud of the D1 line with the pump at the clock field, 4,400 trajectories at each point. |
@@ -359,6 +361,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Dark and bright states, and the interference of two paths | [T](theory/dark_states.md#t4-dark-and-bright-states-and-the-interference-of-two-paths) |
 | Detuning and power | [12](12_pump_laser/README.md#detuning-and-power) |
 | Dressed states and the Autler–Townes doublet | [T](theory/dark_states.md#t5-dressed-states-and-the-autlertownes-doublet) |
+| E. Fields beyond 50 G | [11](11_d2_line/VALIDATION.md#e-fields-beyond-50-g) |
 | E. Optimum search | [3](03_d1_manifold/APPENDIX.md#e-optimum-search) |
 | E. Two excited states | [T](theory/APPENDIX.md#e-two-excited-states) |
 | Emptying of \|1,0⟩ at high field | [11](11_d2_line/README.md#emptying-of-10-at-high-field) |
@@ -470,7 +473,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Theory: The D1 line of ⁸⁷Rb | [T](theory/d1_line.md#theory-the-d1-line-of-⁸⁷rb) |
 | Theory: The motion and its sidebands | [T](theory/motion.md#theory-the-motion-and-its-sidebands) |
 | Three-level model | [1](01_three_level/README.md#1-three-level-model) |
-| Tolerance to the field | [11](11_d2_line/README.md#tolerance-to-the-field) |
+| Tolerance to the field | [11](11_d2_line/README.md#tolerance-to-the-field) · [13](13_second_drive/README.md#tolerance-to-the-field) |
 | Trajectories along the orbits | [10](10_trajectories/README.md#trajectories-along-the-orbits) |
 | Trajectories at the optimum | [10](10_trajectories/README.md#trajectories-at-the-optimum) |
 | Two basins of the search | [4](04_eom_aom/README.md#two-basins-of-the-search) |

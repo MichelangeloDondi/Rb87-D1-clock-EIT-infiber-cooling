@@ -6,9 +6,13 @@ The study of one apparatus on both lines, from the three-level atom to the movin
 
 | Change | Where |
 |---|---|
-| The first page gives ⟨n⟩ on both lines, with the magnetic field held to some ten milligauss and without this need | [README](README.md) |
+| The first page presents three designs. The one to build now cools on the D2 line with a second tone on the EOM. The D1 line is the model system. The long-term design cools on the D1 line, with 780 nm light for the pump and the thermometry | [README](README.md), [design choices](DESIGN.md#transition) |
 | Independent code returns the stationary states of chapters 1 and 6. It also reproduces the simulation with which EIT cooling was proposed and the cooling time of the first experiment | [Validation of chapter 1](01_three_level/VALIDATION.md#independent-code-and-published-results), [chapter 6](06_second_dark_state/VALIDATION.md#independent-code) |
-| The clouds of chapter 11 are followed while the field errs and every tone is held | [Chapter 11](11_d2_line/README.md#tolerance-to-the-field) |
+| The clouds of chapters 11 and 13 are followed while the field errs and every tone is held. The second tone also meets a field across the fiber | [Chapter 11](11_d2_line/README.md#tolerance-to-the-field), [chapter 13](13_second_drive/README.md#tolerance-to-the-field) |
+| The records of the final clouds resolve each ground sublevel and each axial level in the state of every trajectory. The readings of the thermometry and the ⟨n⟩ of each sublevel follow from them | [Sideband thermometry](docs/THERMOMETRY.md#thermometry-of-the-final-clouds) |
+| The table of the transitions from \|1,0⟩ to F′ = 3 holds the whole tensor light shift | [Chapter 11](11_d2_line/README.md#emptying-of-10-at-high-field) |
+| Fields up to 65 G are computed on the axis and in the clouds | [Validation of chapter 11](11_d2_line/VALIDATION.md#e-fields-beyond-50-g) |
+| The main table counts the atoms that end trapped in the axial ground level. A circular share of the lattice light has an estimate as a field | [README](README.md#eight-configurations-of-one-apparatus), [limitations](docs/LIMITATIONS.md#main-assumptions) |
 | The cloud with the pump is followed toward the settings that one atom on the axis asks for | [Validation of chapter 12](12_pump_laser/VALIDATION.md#c-the-search-with-the-pump) |
 | The clouds with the second tone meet other mode radii, lattice powers and starts. All the final clouds meet a smaller back-reflection | [Limitations](docs/LIMITATIONS.md#the-mode-radius-the-lattice-and-the-start) |
 

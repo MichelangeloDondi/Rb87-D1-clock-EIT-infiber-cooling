@@ -4,7 +4,7 @@
 
 In a hollow-core fiber, a guided mode overlaps a cold atomic ensemble over millimeters to centimeters. The atom number and transverse distribution determine the optical depth. Internal-state preparation and motional dephasing affect the storage and retrieval of light.
 
-The quantum-trajectory model predicts that EIT cooling brings a thermal cloud at 200/30 µK (radial/axial) to ⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> in 10 ms ([chapter 10](../10_trajectories/README.md)). Raman sideband cooling inside a hollow-core fiber has reached ⟨n⟩ = 0.25 [6]. The comparison below separates the quantities set by the motional populations from those set by the spatial confinement. Under ideal counting and a residual of 10⁻⁴ in F = 2, the proposed Raman spectroscopy needs about <!--v:th_atoms_pred-->5.5 × 10³<!--/v--> atoms in |1,−1⟩ per point of its spectrum. Its reading ⟨n⟩_R of this cloud then has a statistical uncertainty of ±<!--v:th_precision-->20<!--/v--> percent ([sideband thermometry](THERMOMETRY.md)). The distribution of motional populations and detector noise also affect the estimate.
+The quantum-trajectory model predicts that EIT cooling brings a thermal cloud at 200/30 µK (radial/axial) to ⟨n⟩ = <!--v:design_now-->(3.9 ± 0.1) × 10⁻²<!--/v--> in 10 ms on the D2 line ([chapter 13](../13_second_drive/README.md)) and to <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> on the D1 line ([chapter 10](../10_trajectories/README.md)). Raman sideband cooling inside a hollow-core fiber has reached ⟨n⟩ = 0.25 [6]. The comparison below separates the quantities set by the motional populations from those set by the spatial confinement. Under ideal counting and a residual of 10⁻⁴ in F = 2, the proposed Raman spectroscopy needs about <!--v:th_atoms_pred-->5.5 × 10³<!--/v--> atoms in |1,−1⟩ per point of its spectrum. Its reading ⟨n⟩_R of this cloud then has a statistical uncertainty of ±<!--v:th_precision-->20<!--/v--> percent ([sideband thermometry](THERMOMETRY.md)). The distribution of motional populations and detector noise also affect the estimate.
 
 ## Experiments with cold atoms inside hollow-core fibers
 
@@ -21,15 +21,15 @@ The quantum-trajectory model predicts that EIT cooling brings a thermal cloud at
 
 ## Comparison with measured Raman sideband cooling
 
-| | Measured in a fiber [6] | Predicted here ([chapter 10](../10_trajectories/README.md)) |
-|---|---|---|
-| Atom and lattice | ⁸⁵Rb in an 821 nm lattice | ⁸⁷Rb in a 1064 nm lattice |
-| Cooling | Raman sideband cooling, 120 cycles of pulses | EIT cooling, continuous for 10 ms |
-| Axial frequency ω_z/2π | 400 kHz | 301 kHz on the axis |
-| ⟨n⟩ before and after | 3.3 and 0.25 | 2.5 and 1.8 × 10⁻² |
-| Atoms outside the axial ground level | 20 percent, for a thermal distribution | 1.5 percent |
+| | Measured in a fiber [6] | Predicted on the D2 line ([chapter 13](../13_second_drive/README.md)) | Predicted on the D1 line ([chapter 10](../10_trajectories/README.md)) |
+|---|---|---|---|
+| Atom and lattice | ⁸⁵Rb in an 821 nm lattice | ⁸⁷Rb in a 1064 nm lattice | the same |
+| Cooling | Raman sideband cooling, 120 cycles of pulses | EIT cooling, continuous for 10 ms, with a second tone on the EOM | EIT cooling, continuous for 10 ms |
+| Axial frequency ω_z/2π | 400 kHz | 301 kHz on the axis | the same |
+| ⟨n⟩ before and after | 3.3 and 0.25 | 2.5 and <!--v:design_now-->(3.9 ± 0.1) × 10⁻²<!--/v--> | 2.5 and 1.8 × 10⁻² |
+| Atoms outside the axial ground level | 20 percent, for a thermal distribution | <!--v:design_out-->3.3<!--/v--> percent | 1.5 percent |
 
-The table sets a computed number beside a measured one, in another isotope and lattice. The design aims an order of magnitude below the present benchmark. The model follows the 51.7 percent of the thermal distribution that is bound in the inner core, and 97.9 percent of them stay trapped ([which atoms](LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)). This share is set by the cut of the model and is distinct from a loading efficiency. [Measurements](MEASUREMENT.md) lists the measurements that would test the prediction.
+The table sets a computed number beside a measured one, in another isotope and lattice. The design to build now, on the D2 line, aims a factor of <!--v:design_gain-->6<!--/v--> below the present benchmark. The D1 line aims an order of magnitude below it. The model follows the 51.7 percent of the thermal distribution that is bound in the inner core, and 97 to 98 percent of them stay trapped ([which atoms](LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)). This share is set by the cut of the model and is distinct from a loading efficiency. [Measurements](MEASUREMENT.md) lists the measurements that would test the prediction.
 
 ## Motional populations and spatial confinement
 
@@ -71,7 +71,7 @@ The table lists each experimental step, where it stands and the measurement that
 |---|---|---|
 | **Atoms in the lattice** | Trapped above the fiber tip ([Apparatus](APPARATUS.md)) | The transport into the core |
 | **Atoms in the core** | Transport by the moving lattice under test | The number and temperature of the atoms after the transport, which set the start of chapter 10 |
-| **Axial ground state** | Predicted, ⟨n⟩ = <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> after 10 ms ([chapter 10](../10_trajectories/README.md)) | Raman sideband spectroscopy inside the fiber ([sideband thermometry](THERMOMETRY.md), [measurements](MEASUREMENT.md)) |
+| **Axial ground state** | Predicted, ⟨n⟩ = <!--v:design_now-->(3.9 ± 0.1) × 10⁻²<!--/v--> after 10 ms on the D2 line, with 780 nm light ([chapter 13](../13_second_drive/README.md)) | Raman sideband spectroscopy inside the fiber ([sideband thermometry](THERMOMETRY.md), [measurements](MEASUREMENT.md)) |
 | **The same cooling across the core** | The cloud ends <!--v:cloud_factor-->3.4<!--/v--> times above one atom on the axis | Two tones on the AOM (Part VIII) and flat profiles of the light and the lattice (Part VI) of the [planned chapters](../planned/README.md) |
 | **Radial motion** | Left at its initial temperature by this design | Radial cooling with the control beam in the LP11 and LP21 modes, which our group is studying. The low radial trap frequency makes the Lamb–Dicke regime harder to reach |
 | **A long-lived qubit** | 85 percent of the trapped atoms in \|1,−1⟩ after the cooling at +55 mG | A ramp of the field to <!--v:clock_field2-->3.23<!--/v--> G, where the clock pair is insensitive to the field to first order [12] |
@@ -79,7 +79,7 @@ The table lists each experimental step, where it stands and the measurement that
 
 ## Transfer to other trapping geometries
 
-The model applies beyond one fiber. The theory and chapters 1 to 7 describe one ⁸⁷Rb atom in a lattice site. Its hyperfine, Zeeman and lattice Stark shifts on the D1 line are diagonalized together. They carry over to any site of known depth and field, in a free-space lattice or an optical tweezer. Chapters 8 to 10 add a cloud across a beam of varying intensity and follow it by quantum trajectories. The [planned chapters](../planned/README.md) also treat the D2 line, ⁸⁵Rb and Cs. They compare the results with free space.
+The model applies beyond one fiber. The theory and chapters 1 to 7 describe one ⁸⁷Rb atom in a lattice site. Its hyperfine, Zeeman and lattice Stark shifts on the D1 line are diagonalized together. They carry over to any site of known depth and field, in a free-space lattice or an optical tweezer. Chapters 8 to 10 add a cloud across a beam of varying intensity and follow it by quantum trajectories, and chapters 11 to 13 treat the D2 line. The [planned chapters](../planned/README.md) also treat ⁸⁵Rb and Cs. They compare the results with free space.
 
 ## Design choices for these applications
 

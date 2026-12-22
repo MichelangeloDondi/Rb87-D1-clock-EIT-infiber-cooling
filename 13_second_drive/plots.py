@@ -21,7 +21,7 @@ sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
 from matplotlib.patches import Patch                               # noqa: E402
-from core import d1, figures, optimize as O, pages, pumping as PU, style          # noqa: E402
+from core import figures, optimize as O, pages, parameters as par, pumping as PU, style          # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 13
@@ -51,8 +51,10 @@ def eom(d, line):
 
 # the figures ---------------------------------------------------------------------------------------------------------------------------------
 def scheme(d):
-    """the tones of the final cloud on the D1 line; the further lines of the two drives are not drawn (Fig. 13.2 shows them)"""
-    p, x, s, model = eom(d, "D1")
+    """the tones of the final cloud on the D2 line in the block model of chapter 11, whose tensor light shift is diagonal, as the drawing asks; the further lines of the
+    two drives are not drawn (Fig. 13.2 shows them)"""
+    p = PU.PumpProblem("D2", "eom", tensor="diagonal")
+    s = p.settings(np.array(rows_of(d, "D2")["second tone on the EOM"]["x"], float))
     figures.manifold_scheme(p, s, IMAGES, [os.path.join(RESULTS, "final.json")], table_apart=True)
 
 
@@ -143,20 +145,35 @@ HARDWARE = {"without the pump": "none", "pump laser": "a laser, its lock and a c
 
 
 def change(b):
-    """the change of <n> (percent) of the cloud b from the one without the pump, with the standard errors of the two clouds added in quadrature"""
-    a = b["n_10ms"] - b["difference"]
-    return minus("%+.0f ± %.0f" % (100 * b["difference"] / a, 100 * b["difference_sem"] / a))
+    """the change of <n> (percent) of the cloud b from the one without the pump, with the standard error of the pairs of trajectories"""
+    return percent(b["ratio"] - 1, b["ratio_sem"])
+
+
+percent = lambda v, e: minus("%+.0f ± %.0f" % (100 * v, 100 * e))
+in_ground = lambda b: "%.1f percent" % (100 * (1 - b["lost_10ms"]) * b["P0"])         # of the atoms at the start
 
 
 def options_block(d):
-    out = ["| Cloud after 10 ms | ⟨n⟩ | change from no pump | P₀ | lost | added hardware |", "|---|---|---|---|---|---|"]
+    out = ["| Cloud after 10 ms | ⟨n⟩ | change from no pump | lost | trapped in n = 0 | added hardware |", "|---|---|---|---|---|---|"]
     for line in run.LINES:
         r = rows_of(d, line)
         for o in OPTIONS:
             b = r[o]
-            out.append("| %s line, %s | %s | %s | %.3f | %.1f percent | %s |" % (
-                line, o, pm(b["n_10ms"], b["sem"]), "" if o == OPTIONS[0] else change(b) + " percent",
-                b["P0"], 100 * b["lost_10ms"], HARDWARE[o]))
+            out.append("| %s line, %s | %s | %s | %.1f percent | %s | %s |" % (
+                line, o, pm(b["n_10ms"], b["sem"]), "" if o == OPTIONS[0] else change(b) + " percent", 100 * b["lost_10ms"], in_ground(b), HARDWARE[o]))
+    return "\n".join(out)
+
+
+def tolerance_block(d):
+    """the change of <n> with the second tone when the field errs and every tone is held: along the fiber in the moving cloud, across it for one atom on the axis"""
+    along = {line: {r["error_G"]: r for r in d["field"]["lines"][line]} for line in run.LINES}
+    across = {line: {r["across_G"]: r["n_10ms"] for r in d["tilt"]["rows"] if r["line"] == line} for line in run.LINES}
+    out = ["| Error of the field | D1 line | D2 line |", "|---|---|---|"]
+    for e in run.ERRORS_G:
+        out.append("| %s G along the fiber, moving cloud | %s |" % (minus("%+g" % e), " | ".join(
+            percent(along[l][e]["difference"] / along[l][0.0]["n_window"], along[l][e]["difference_sem"] / along[l][0.0]["n_window"]) + " percent" for l in run.LINES)))
+    for B in run.ACROSS_G[1:]:
+        out.append("| %.0f mG across the fiber, one atom on the axis | %s |" % (1e3 * B, " | ".join("%s percent" % minus("%+.0f" % (100 * (across[l][B] / across[l][0.0] - 1))) for l in run.LINES)))
     return "\n".join(out)
 
 
@@ -169,20 +186,27 @@ def page_values(d):
         low = line.lower()
         r = rows_of(d, line)
         a, las, tone = (r[o] for o in OPTIONS)
-        q, m = eom(d, line), d["final"]["lines"][line]["modulators"]
+        m = d["final"]["lines"][line]["modulators"]
         v.update({"n_off_" + low: pm(a["n_10ms"], a["sem"]), "n_laser_" + low: pm(las["n_10ms"], las["sem"]), "n_tone_" + low: pm(tone["n_10ms"], tone["sem"]),
                   "change_laser_" + low: change(las), "change_tone_" + low: change(tone), "f2_" + low: "%.0f" % m["second_tone_MHz"],
-                  "beta2_" + low: "%.3f" % m["second_beta"], "lines_" + low: "%d" % m["lines"], "excess_" + low: minus("%+.0f" % (100 * (tone["n_10ms"] / las["n_10ms"] - 1))),
-                  "excess_err_" + low: "%.0f" % (100 * np.hypot(tone["sem"], las["sem"]) / las["n_10ms"])})
+                  "beta2_" + low: "%.3f" % m["second_beta"], "lines_" + low: "%d" % m["lines"], "excess_" + low: percent(tone["over_laser"] - 1, tone["over_laser_sem"]),
+                  "ground_off_" + low: in_ground(a), "ground_tone_" + low: in_ground(tone), "runs_" + low: "{:,}".format(tone["trajectories"])})
+        here = {r["error_G"]: r for r in d["field"]["lines"][line]}
+        worst = max(run.ERRORS_G, key=lambda e: abs(here[e]["difference"]))
+        across = {r["across_G"]: r["n_10ms"] for r in d["tilt"]["rows"] if r["line"] == line}
+        v.update({"field_" + low: percent(here[worst]["difference"] / here[0.0]["n_window"], here[worst]["difference_sem"] / here[0.0]["n_window"]),
+                  "across_" + low: minus("%+.0f" % (100 * (across[0.1] / across[0.0] - 1)))})
+    v["clock"] = "%.2f" % par.CLOCK_FIELD_G
+    v["field_runs_d1"], v["field_runs_d2"] = ("{:,}".format(run.FIELD_COUNT[line]) for line in run.LINES)
     return v
 
 
 def page_content():
-    d = load("check", "final")
+    d = load("check", "final", "field", "tilt")
     nav = lambda page: pages.nav_block(HERE, page)
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
-    return pages.restrict(HERE, {"README.md": (dict(nav=nav("README.md"), drives=drives_block(d), options=options_block(d)), values),
+    return pages.restrict(HERE, {"README.md": (dict(nav=nav("README.md"), drives=drives_block(d), options=options_block(d), tolerance=tolerance_block(d)), values),
                                  "APPENDIX.md": (dict(nav=nav("APPENDIX.md"), contents=contents("APPENDIX.md")), values),
                                  "VALIDATION.md": (dict(nav=nav("VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 

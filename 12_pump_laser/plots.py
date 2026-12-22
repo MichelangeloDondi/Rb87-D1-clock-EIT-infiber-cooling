@@ -335,9 +335,14 @@ def page_values(d):
         f = d["field"]["lines"][line]
         pick = lambda name, lo, hi: [q["n_window"] for q in f if q["name"] == name and lo <= q["B_G"] <= hi]
         near = next(q["n_window"] for q in f if q["name"] == "without the pump" and abs(q["B_G"] - a["x"][6]) < 1e-9)
-        here = next(q["n_window"] for q in f if q["name"] == "with the pump" and abs(q["B_G"] - par.CLOCK_FIELD_G) < 1e-9)
+        at = next(q for q in f if q["name"] == "with the pump" and abs(q["B_G"] - par.CLOCK_FIELD_G) < 1e-9)
+        here = at["n_window"]
         far = pick("without the pump", 0.2, 10.0)
-        held = lambda dB: "%.0f" % (100 * max(abs(q["n_window"] / here - 1) for q in f if q["name"] == "tones held" and abs(abs(q["error_G"]) - dB) < 1e-9))
+
+        def held(dB):
+            """the largest change (percent) at the field errors +-dB with every tone held, with the errors of the two clouds in quadrature"""
+            q = max((q for q in f if q["name"] == "tones held" and abs(abs(q["error_G"]) - dB) < 1e-9), key=lambda q: abs(q["n_window"] / here - 1))
+            return minus("%+.0f ± %.0f" % (100 * (q["n_window"] / here - 1), 100 * np.hypot(q["sem_window"] / here, q["n_window"] * at["sem_window"] / here ** 2)))
         v["zero_" + low] = two_figures(next(q["n_window"] for q in f if q["name"] == "without the pump" and q["B_G"] == 0.0) / near)
         v.update({"rise0_lo_" + low: two_figures(min(far) / near), "rise0_hi_" + low: two_figures(max(far) / near),
                   "rise1_" + low: "%.1f" % (max(pick("with the pump", 0.0, 10.0)) / here), "held03_" + low: held(0.3), "held1_" + low: held(1.0)})

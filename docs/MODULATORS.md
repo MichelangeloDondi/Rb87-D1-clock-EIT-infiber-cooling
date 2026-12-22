@@ -55,7 +55,7 @@ The 1064 nm lattice also uses AOMs, one in each beam. They run near 110 MHz. A s
 
 ## The path of the cooling light
 
-The cooling light follows a designed path from one 795 nm laser to the fiber. The table lists the elements in the order of the forward beam.
+The cooling light follows a designed path from one laser to the fiber, at 780 nm for the D2 line or at 795 nm for the D1 line. The table lists the elements in the order of the forward beam.
 
 | element | role |
 |:--|:--|
@@ -63,7 +63,7 @@ The cooling light follows a designed path from one 795 nm laser to the fiber. Th
 | EOM | adds the sidebands. Its carrier is the control and its upper sideband the F = 1 repumper |
 | mirrors M1 and M2 | steer the beam into the fiber. Two mirrors set its position and its angle at the fiber end independently, as the coupling into the hollow core requires |
 | half-wave and quarter-wave plates | make the forward beam σ⁻ at the atoms. Together they can compensate the birefringence of the dichroic mirror and of the fiber. They stand before the dichroic mirror, so that the lattice light stays linear |
-| dichroic mirrors | send the two 1064 nm lattice beams into both ends of the fiber, where they form the lattice of period 532 nm that holds the atoms, and pass the 795 nm light |
+| dichroic mirrors | send the two 1064 nm lattice beams into both ends of the fiber, where they form the lattice of period 532 nm that holds the atoms, and pass the cooling light |
 | lenses L1 and L2 at the ends of the fiber | couple both wavelengths into the hollow core and collimate the light that leaves it |
 | magnetic field | lies along the axis +z of the fiber. It defines σ⁻ and σ⁺ |
 | forward beam | carries the carrier and the upper sideband of the EOM, the control and the F = 1 repumper |

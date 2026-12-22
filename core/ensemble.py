@@ -4,7 +4,7 @@ levels and a longer time step (FAST), one job for each setting and batch, so tha
 evaluate() returns for each setting <n> after 10 ms with its standard error, the fraction lost and its causes, P0, the photons per atom, and the
 joint record of the atoms still trapped: the population of every axial level for each ground sublevel and each interval of the distance from
 the axis (RADII_UM). The Raman thermometry reads this record, since its pulse addresses one sublevel and its Rabi frequency depends on the
-distance.
+distance. The record is taken from the state of each trajectory, in which a sublevel and an axial level are correlated (core.trajectories.follow, joint).
 
 The trajectories are those of core.trajectories: the same atoms, the same starting levels and the same random numbers at every setting of a
 campaign. FAST was chosen on the optimum of chapter 10, whose <n> it reproduces within its standard error (core/test_ensemble.py)."""
@@ -12,7 +12,7 @@ import time
 
 import numpy as np
 
-from . import d1, keep, orbits as OB, trajectories as TR, trap
+from . import d1, keep, orbits as OB, search as SE, trajectories as TR, trap
 
 FAST = dict(nodes=48, levels=20, step_us=2.0)              # radii up to the cut, axial levels, and time step, against 128, 32 and 1 us in chapter 10
 FAST_TENSOR = dict(nodes=40, levels=16, step_us=2.0, batch=1100)      # the same for the clouds of the D2 line with the whole tensor light shift
@@ -66,13 +66,13 @@ def _job(args):
     p, x, numerics, pos, vel, levels, times, seeds, states = args
     t = time.process_time()
     sites = TR.sites_for(p, x, numerics["nodes"], numerics["levels"], numerics["step_us"])
-    r = TR.follow(sites, pos, vel, levels, times, seeds, sublevels=states, window_us=WINDOW_US if times[-1] >= WINDOW_US[1] else None)
+    r = TR.follow(sites, pos, vel, levels, times, seeds, sublevels=states, window_us=WINDOW_US if times[-1] >= WINDOW_US[1] else None, joint=True)
     names = [None] * (len(sites.n) * max(sites.n))
     for (kind, g), (b, i) in sites.where.items():
         if kind == "ground":
             names[b * max(sites.n) + i] = g
-    return dict(n=r["n"], window=r["window"], lost_us=r["lost_us"], cause=r["cause"], photons=r["photons"], P0=r["P0"], axial=r["axial"], R=r["R"][-1],
-                internal=r["internal"].reshape(len(pos), -1), names=names, cpu=time.process_time() - t)
+    return dict(n=r["n"], window=r["window"], lost_us=r["lost_us"], cause=r["cause"], photons=r["photons"], P0=r["P0"], R=r["R"][-1],
+                joint=r["joint"], block=r["block"], names=names, cpu=time.process_time() - t)
 
 
 def summary(cld, res, times):
@@ -85,12 +85,13 @@ def summary(cld, res, times):
     here = np.isfinite(res["n"][k])
     joint, w = {}, per * here
     ring = np.clip(np.digitize(np.where(here, res["R"], 0.0), RADII_UM) - 1, 0, len(RADII_UM) - 1)
-    axial = np.where(here[:, None], res["axial"], 0.0)
+    states, levels = res["joint"].shape[1:]
     for j, g in enumerate(res["names"]):
         if g is not None:
-            q = (w * res["internal"][:, j])[:, None] * axial
+            b, i = divmod(j, states)
+            q = np.where(res["block"] == b, w, 0.0)[:, None] * res["joint"][:, i]
             joint["%d,%+d" % g] = np.array([q[ring == a].sum(axis=0) for a in range(len(RADII_UM))]) / w.sum()
-    level = np.arange(axial.shape[1])
+    level = np.arange(levels)
     ground = {g: dict(pop=float(q.sum()), n=float((q @ level).sum() / q.sum()) if q.sum() > 0 else None) for g, q in joint.items()}
     lost = {name: float(per @ ((res["cause"] == c) & (res["lost_us"] <= TR.AFTER_US)) / per.sum()) for c, name in ((1, "wall"), (2, "spill"), (3, "recoil"))}
     return dict(n_10ms=float(mean[k]), sem=float(sem[k]), n_window=float(late[0]), sem_window=float(late_sem[0]), lost_10ms=float(1 - kept[k]), lost_by_10ms=lost, P0=float(P0[0]), P0_sem=float(P0_sem[0]),
@@ -128,6 +129,45 @@ def evaluate(p, points, count, campaign, pool, state=(1, -1), times=None, numeri
         s["times_us"] = times.tolist()
         out.append((s, res) if keep else s)
     return out
+
+
+def search_rounds(problems, x, steps, searched, count, campaign, pool, numerics, limit=4, unit=lambda k, compute: compute(), accepts=lambda y: True, start="default"):
+    """rounds of a search of the moving cloud around the settings x: the two neighbors of each setting of searched, at the distances steps, and the joint step of
+    core.search, all on the same atoms with the same random numbers. The value of a point is the mean <n> over WINDOW_US, averaged over problems, such as the
+    orientations of an ellipse. A round moves to its lowest point when that lies below the center by more than the standard error of the paired difference. The search
+    ends when it stays, or after limit rounds. unit(k, compute) stores and reads the round k. The points that accepts() refuses are left out. The atoms begin at the
+    temperatures of start (config.STARTS)"""
+    x, h, path, cld = np.array(x, float), np.array(steps, float), [], cloud(count, campaign, numerics["levels"], start)
+
+    def follow(points, numerics=numerics):
+        res = evaluate(None, [(p, y) for y in points for p in problems], count, campaign, pool, numerics=numerics, keep=True, start=start)
+        return [res[i:i + len(problems)] for i in range(0, len(res), len(problems))]
+
+    mean = lambda group, key="n_window": float(np.mean([s[key] for s, _ in group]))
+    error = lambda values: float(np.sqrt(np.sum(np.square(values)))) / len(values)
+    for k in range(limit):
+        def compute():
+            every = [x] + [problems[0].clip(x + s * h[i] * np.eye(len(x))[i]) for i in searched for s in (-1, 1)]
+            use = [j for j, y in enumerate(every) if accepts(y)]
+            points = [every[j] for j in use]
+            res = follow(points)
+            v = {j: np.log(mean(q)) for j, q in zip(use, res)}
+            d = np.zeros(len(x))
+            for j, i in enumerate(searched):
+                d[i] = SE.share(v[0], v.get(1 + 2 * j), v.get(2 + 2 * j))
+            joint = [y for y in (problems[0].clip(x + a * d * h) for a in (1.0, 0.5)) if accepts(y)]
+            res += follow(joint, dict(numerics, batch=max(1, numerics.get("batch", BATCH) // 3)))              # few points: smaller batches keep every process busy
+            best = min(range(len(res)), key=lambda q: mean(res[q]))
+            pairs = [paired(cld, b, a, s["times_us"], window=True) for (_, b), (s, a) in zip(res[best], res[0])]
+            return dict(steps=h.tolist(), share=d.tolist(), best=best, difference=float(np.mean([q[0] for q in pairs])), difference_sem=error([q[1] for q in pairs]),
+                        points=[dict(x=y.tolist(), **{key: mean(q, key) for key in ("n_10ms", "n_window", "lost_10ms", "P0")}, sem_window=error([s["sem_window"] for s, _ in q]))
+                                for y, q in zip(points + joint, res)])
+        q = unit(k, compute)
+        path.append(q)
+        if q["best"] == 0 or q["difference"] > -q["difference_sem"]:
+            break
+        x = np.array(q["points"][q["best"]]["x"])
+    return dict(x=x.tolist(), rounds=path)
 
 
 def paired(cld, b, a, times, window=False):

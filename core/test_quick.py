@@ -86,5 +86,11 @@ try:
 finally:
     os.replace = replace
 report("a kept table whose file another process reads still returns its value and leaves no part of a file", value == [os.getpid(), 2 * os.getpid()] and not left(), str(value))
+calls = []
+with tempfile.TemporaryDirectory() as folder:
+    part = lambda count: keep.unit(folder, "part", dict(count=count), lambda: calls.append(count) or [count])
+    values = part(1), part(1), part(2), part(2)
+    aside = sorted(os.listdir(folder))
+report("a part of a stage is read back for the same inputs and computed again for others", values == ([1], [1], [2], [2]) and calls == [1, 2] and aside == ["part.json", "part.old.json"], str(calls))
 refuses("a fraction lost that is not finite", lambda: OB.lost_checked(np.array([0.0, np.nan]), np.zeros(2), 1.0), LB.SolverError)
 finish()

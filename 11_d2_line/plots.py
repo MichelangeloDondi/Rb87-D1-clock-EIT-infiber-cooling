@@ -189,6 +189,30 @@ def cloud_field_block(d):
     return "\n".join(out[:-1])
 
 
+def beyond_block(d):
+    """<n> on the axis and in the clouds at the fields of run.BEYOND_G, against those of the searches"""
+    q = d["beyond"]
+    out = ["| Field | %s |" % " | ".join("%g G" % B for B in run.BEYOND_G), "|---|" + "---|" * len(run.BEYOND_G)]
+    for line in run.LINES:
+        n = {r["B_G"]: r["n_10ms"] for r in q["axis"] if r["line"] == line}
+        out.append("| %s line, one atom on the axis | %s |" % (line, " | ".join(sci(n[B], 1) for B in run.BEYOND_G)))
+    for key, name in (("D1 high", "D1 line, moving cloud"), ("D2 high", "D2 line, moving cloud, settings of %.0f G"), ("D2 top", "D2 line, moving cloud, settings of %.0f G")):
+        n = {round(r["B_G"], 3): r for r in q["clouds"][key]}
+        out.append("| %s | %s |" % (name % next(r["B_G"] for r in q["clouds"][key] if r["B_G"] not in run.BEYOND_G) if "%" in name else name, " | ".join(pm(n[B]["n_window"], n[B]["sem_window"]) for B in run.BEYOND_G)))
+    return "\n".join(out)
+
+
+def beyond_values(d):
+    """the clouds at the fields of their own optima, and those of the D2 line at 45 G from the settings of both of its minima on the axis"""
+    c, at = d["beyond"]["clouds"], lambda rows, B: min(rows, key=lambda r: abs(r["B_G"] - B))
+    x = {k: d["cloud"]["points"][k]["x"][6] for k in ("D1 high", "D2 high")}
+    here = {k: at(c[k], B) for k, B in x.items()}
+    top = min(c["D2 top"], key=lambda r: r["B_G"])
+    return dict(beyond_max="%.0f" % max(run.BEYOND_G), beyond_d1=pm(here["D1 high"]["n_window"], here["D1 high"]["sem_window"]), beyond_d1_B="%.1f" % x["D1 high"],
+                beyond_d2=pm(here["D2 high"]["n_window"], here["D2 high"]["sem_window"]), beyond_d2_B="%.1f" % x["D2 high"], beyond_top_B="%.1f" % top["B_G"],
+                beyond_d2_45="%.1f" % (at(c["D2 high"], 45.0)["n_window"] / here["D2 high"]["n_window"]), beyond_top="%.1f" % (top["n_window"] / here["D2 high"]["n_window"]))
+
+
 def cloud_field_values(d):
     """the largest change of <n> of each cloud within an error of the field"""
     out = {"field_count_" + line.lower(): "{:,}".format(d["cloud_field"]["count"][line]) for line in run.LINES}
@@ -260,18 +284,27 @@ def rate(S, tone, g, e):
     return float(1e6 * S.gamma * Om ** 2 / (S.gamma ** 2 + 2 * Om ** 2 + 4 * D ** 2)), float(D / d1.TWO_PI), a ** 2
 
 
+def rate_to(S, tone, g, F):
+    """rate() summed over every excited sublevel named in the hyperfine level F, with the detuning of the strongest and its name. The whole tensor light shift of 5P3/2 mixes
+    sublevels whose m differ by two, so that one polarization reaches several of them"""
+    every = {e: rate(S, tone, g, e) for e in S.ge if e[0] == F}
+    top = max(every, key=lambda e: every[e][2])
+    return sum(r[0] for r in every.values()), every[top][1], sum(r[2] for r in every.values()), top
+
+
 def emptying(d):
-    """for each optimum of Table 11.2: the two-photon detuning of the second Lambda system, and what the probe and the F = 1 repumper do to |1,0>"""
+    """for each optimum of Table 11.2: the two-photon detuning of the second Lambda system, and what the probe and the F = 1 repumper do to |1,0>, on the D2 line with the
+    whole tensor light shift"""
     out = []
     for line, lo, hi in (("D1", 0, 8), ("D1", 8, 50), ("D2", 0, 8), ("D2", 8, 33), ("D2", 33, 50)):
         q = best(d, line, lo, hi)
-        p = run.problem(line)
+        p = run.problem(line, "full" if line == "D2" else "diagonal")
         x = np.array(q["x"])
         S = p.model_at(x[6]).S
         t = {t.name: t for t in p.settings(x).tones(p.model_at(x[6]))[0]}
-        out.append(dict(line=line, B_G=x[6], pop=q["ground"]["1,+0"]["pop"], probe=rate(S, t["probe"], (1, 0), (2, 1)),
+        out.append(dict(line=line, B_G=x[6], pop=q["ground"]["1,+0"]["pop"], probe=rate_to(S, t["probe"], (1, 0), 2),
                         two_photon=t["probe"].f_MHz - t["control"].f_MHz - (S.Eg[S.g[(2, 2)]] - S.Eg[S.g[(1, 0)]]),
-                        repumper=rate(S, t["F = 1 repumper"], (1, 0), (3, -1) if line == "D2" else (2, -1))))
+                        repumper=rate_to(S, t["F = 1 repumper"], (1, 0), 3) if line == "D2" else (None,) * 4))
     return out
 
 
@@ -281,10 +314,10 @@ def emptying_block(d):
     row = lambda name, f: out.append("| %s | %s |" % (name, " | ".join(minus(f(r)) for r in q)))
     row("magnetic field B", lambda r: "%.0f mG" % (1e3 * r["B_G"]) if r["B_G"] < 1 else "%.1f G" % r["B_G"])
     row("two-photon detuning of the second Λ system", lambda r: "%+.0f kHz" % (1e3 * r["two_photon"]) if abs(r["two_photon"]) < 1 else "%+.0f MHz" % r["two_photon"])
-    row("probe on \\|1,0⟩ → \\|2′,+1⟩ alone (s⁻¹)", lambda r: sci(r["probe"][0], 1))
-    row("F = 1 repumper, detuning from \\|1,0⟩ → \\|3′,−1⟩", lambda r: "%+.1f MHz" % r["repumper"][1] if r["line"] == "D2" else "no such level")
-    row("line strength of that transition", lambda r: sci(r["repumper"][2], 1) if r["line"] == "D2" else "")
-    row("rate of the F = 1 repumper there (s⁻¹)", lambda r: sci(r["repumper"][0], 1) if r["line"] == "D2" else "")
+    row("probe on \\|1,0⟩ → F′ = 2 alone (s⁻¹)", lambda r: sci(r["probe"][0], 1))
+    row("line strength of \\|1,0⟩ → F′ = 3 in σ⁻ light", lambda r: sci(r["repumper"][2], 1) if r["line"] == "D2" else "no such level")
+    row("F = 1 repumper, detuning from its strongest line", lambda r: "%+.1f MHz" % r["repumper"][1] if r["line"] == "D2" else "")
+    row("rate of the F = 1 repumper on F′ = 3 (s⁻¹)", lambda r: sci(r["repumper"][0], 1) if r["line"] == "D2" else "")
     row("atoms in \\|1,0⟩ after 10 ms", lambda r: "%s percent" % ("%.2g" % (100 * r["pop"])))
     return "\n".join(out)
 
@@ -350,7 +383,8 @@ def page_values(d):
     along = max(abs(n[l][i, len(e) - 1 - i] / n[l][k, k] - 1) for l in run.LINES for i in range(len(e)))
     across = {l: np.mean([n[l][ks, k], n[l][k, ks]]) / n[l][k, k] - 1 for l in run.LINES}
     over = lambda B: 100 * overlap(B)
-    v = dict(gap12="157", gap12_d1="817", gap23="267", alpha2="%+.1f" % KC.ALPHA2_5P32_1064, alpha0=minus("%.1f" % KC.ALPHA0_5P32_1064),
+    opened = [r["repumper"][2] for r in emptying(d) if r["line"] == "D2"]
+    v = dict(open_high="%.0f" % (opened[1] / opened[0]), open_top="%.0f" % (opened[2] / opened[0]), gap12="157", gap12_d1="817", gap23="267", alpha2="%+.1f" % KC.ALPHA2_5P32_1064, alpha0=minus("%.1f" % KC.ALPHA0_5P32_1064),
              tensor_split="%.2f" % (U * KC.ALPHA2_5P32_1064 / KC.ALPHA_5S_1064), fields="%d" % len(run.FIELDS_G),
              d1_low=sci(lo["D1"]["n_10ms"], 1), d2_low=sci(lo["D2"]["n_10ms"], 1), d1_high=sci(hi["D1"]["n_10ms"], 1), d2_high=sci(hi["D2"]["n_10ms"], 1),
              d2_top=sci(top["n_10ms"], 1), d2_top_B="%.0f" % top["B_G"],
@@ -380,6 +414,7 @@ def page_values(d):
     if "cloud" in d:
         v.update(cloud_values(d))
         v.update(cloud_field_values(d))
+        v.update(beyond_values(d))
         for key, q in (("cloud_numerics", d["cloud_numerics"]["tests"]["block model"]), ("cloud_finer", d["cloud_numerics"]["tests"]["whole tensor"])):
             v[key] = "%s ± %.0f" % (minus("%+.0f" % (100 * q["window_difference"] / q["fast"]["n_window"])), 100 * q["window_difference_sem"] / q["fast"]["n_window"])
     at = {(r["optimum"], r["case"], r["tones"]): r["n_10ms"] for r in d["atomic_data"]["rows"]}
@@ -408,14 +443,14 @@ def overlap(B_G):
 
 
 def page_content():
-    d = load("sweep", "tensor", "minima", "couplings", "rf", "validation", "atomic_data", "random", "mirrored", "cloud", "cloud_numerics", "cloud_field")
+    d = load("sweep", "tensor", "minima", "couplings", "rf", "validation", "atomic_data", "random", "mirrored", "cloud", "cloud_numerics", "cloud_field", "beyond")
     nav = lambda page: pages.nav_block(HERE, page)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     values = page_values(d)
     content = {"README.md": (dict(nav=nav("README.md"), lines=lines_block(), optima=optima_block(d), couplings=couplings_block(d), emptying=emptying_block(d),
                                  **(dict(cloud=cloud_block(d), cloud_field=cloud_field_block(d)) if "cloud" in d else {})), values),
                "APPENDIX.md": (dict(nav=nav("APPENDIX.md"), contents=contents("APPENDIX.md")), values),
-               "VALIDATION.md": (dict(nav=nav("VALIDATION.md"), contents=contents("VALIDATION.md"), numerics=numerics_block(d), random=random_block(d)), values)}
+               "VALIDATION.md": (dict(nav=nav("VALIDATION.md"), contents=contents("VALIDATION.md"), numerics=numerics_block(d), random=random_block(d), beyond=beyond_block(d)), values)}
     return pages.restrict(HERE, content)                       # each page quotes the values it marks
 
 

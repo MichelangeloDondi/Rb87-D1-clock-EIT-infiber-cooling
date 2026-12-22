@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The numerical parameters at the optima](#a-the-numerical-parameters-at-the-optima) · [B. The searches](#b-the-searches) · [C. The polarizabilities of 5P₃/₂](#c-the-polarizabilities-of-5p₃₂) · [D. The cloud](#d-the-cloud) · [Reproduction](#reproduction) · [References](#references)
+**Contents:** [A. The numerical parameters at the optima](#a-the-numerical-parameters-at-the-optima) · [B. The searches](#b-the-searches) · [C. The polarizabilities of 5P₃/₂](#c-the-polarizabilities-of-5p₃₂) · [D. The cloud](#d-the-cloud) · [E. Fields beyond 50 G](#e-fields-beyond-50-g) · [Reproduction](#reproduction) · [References](#references)
 <!-- end contents -->
 
 ## A. The numerical parameters at the optima
@@ -59,7 +59,7 @@ The scalar and the tensor polarizability at 1064 nm come from a sum over states 
 
 ## D. The cloud
 
-The searches of the cloud use the model of chapter 9 with fewer radii, fewer axial levels and the quick evolution. On stored settings of the D1 line this version keeps the order of the points and the same minimum. The two best ends of the searches in each region of the field are followed with quantum trajectories. Up to two rounds of steps then move the better one, and a round moves it when a step lowers ⟨n⟩ by more than its standard error. On the D2 line the trajectories hold the whole tensor light shift, on 16 axial levels, and they also start from the optima on the axis. The final clouds of Table 11.5 hold 20,000 trajectories with a time step of 2 µs. On the D1 line they give ⟨n⟩ = <!--v:cloud_d1-->(1.70 ± 0.07) × 10⁻²<!--/v-->, against <!--v:cloud_ch10-->1.75 × 10⁻²<!--/v--> with the numerical parameters of chapter 10. Table V11.3 tests these numerical parameters on the D2 line, on the same 2,200 atoms.
+The searches of the cloud use the model of chapter 9 with fewer radii, fewer axial levels and the quick evolution. On stored settings of the D1 line this version keeps the order of the points and the same minimum. The two best ends of the searches in each region of the field are followed with quantum trajectories. Up to two rounds of steps then move the better one, and a round moves it when a step lowers ⟨n⟩ by more than its standard error. On the D2 line the trajectories hold the whole tensor light shift, on 16 axial levels, and they also start from the optima on the axis. The final clouds of Table 11.5 hold 20,000 trajectories with a time step of 2 µs. On the D1 line they give ⟨n⟩ = <!--v:cloud_d1-->(1.68 ± 0.07) × 10⁻²<!--/v-->, against <!--v:cloud_ch10-->1.75 × 10⁻²<!--/v--> with the numerical parameters of chapter 10. Table V11.3 tests these numerical parameters on the D2 line, on the same 2,200 atoms.
 
 | Model | Finer parameters | Change of ⟨n⟩ between 7 and 10 ms |
 |---|---|---|
@@ -70,6 +70,24 @@ The searches of the cloud use the model of chapter 9 with fewer radii, fewer axi
 
 The trajectories with the whole tensor term step the ground amplitudes alone ([Appendix D](APPENDIX.md#d-trajectories-with-the-whole-tensor-light-shift)). For atoms at rest they follow the master equation of the coherent model. In the moving cloud they give the same mean as trajectories of the whole state within the statistical error ([`core/test_ensemble.py`](../core/test_ensemble.py)).
 
+## E. Fields beyond 50 G
+
+The searches of this chapter hold the field within 50 G. Table V11.4 goes on to 65 G. On the axis every other setting is searched again at each field, in the block model. The clouds keep the settings of an optimum, with the tones referred to the transitions at each field. The D2 line has two minima on the axis, and its cloud starts from the settings of both. Above 65 G the sublevels |2′,0⟩ and |1′,0⟩ of the D2 line mix so strongly that they exchange their names at 71 G on the axis. The settings refer to |2′,0⟩, and would jump there by 178 MHz.
+
+<!-- begin beyond -->
+| Field | 45 G | 50 G | 55 G | 60 G | 65 G |
+|---|---|---|---|---|---|
+| D1 line, one atom on the axis | 8.5 × 10⁻³ | 8.9 × 10⁻³ | 9.4 × 10⁻³ | 9.9 × 10⁻³ | 1.0 × 10⁻² |
+| D2 line, one atom on the axis | 1.7 × 10⁻² | 1.7 × 10⁻² | 1.8 × 10⁻² | 2.0 × 10⁻² | 2.3 × 10⁻² |
+| D1 line, moving cloud | (3.12 ± 0.23) × 10⁻² | (3.07 ± 0.20) × 10⁻² | (3.03 ± 0.20) × 10⁻² | (3.22 ± 0.20) × 10⁻² | (3.04 ± 0.15) × 10⁻² |
+| D2 line, moving cloud, settings of 30 G | (12.30 ± 0.87) × 10⁻² | (18.27 ± 1.37) × 10⁻² | (29.50 ± 2.30) × 10⁻² | (27.91 ± 2.07) × 10⁻² | (33.93 ± 2.45) × 10⁻² |
+| D2 line, moving cloud, settings of 45 G | (32.72 ± 1.54) × 10⁻² | (34.84 ± 1.97) × 10⁻² | (43.61 ± 2.45) × 10⁻² | (48.44 ± 2.65) × 10⁻² | (39.55 ± 2.62) × 10⁻² |
+<!-- end beyond -->
+
+*Table V11.4. ⟨n⟩ against the field up to <!--v:beyond_max-->65<!--/v--> G, after 10 ms on the axis and between 7 and 10 ms in the moving clouds.*
+
+No cloud gains from a field above 50 G. On the D1 line ⟨n⟩ stays within the statistical errors of its <!--v:beyond_d1-->(2.93 ± 0.14) × 10⁻²<!--/v--> at <!--v:beyond_d1_B-->47.5<!--/v--> G up to <!--v:beyond_max-->65<!--/v--> G. The cloud of the D2 line is coldest at <!--v:beyond_d2_B-->29.7<!--/v--> G, with <!--v:beyond_d2-->(6.01 ± 0.25) × 10⁻²<!--/v-->. At 45 G its ⟨n⟩ is <!--v:beyond_d2_45-->2.0<!--/v--> times higher. The settings that suit one atom on the axis at <!--v:beyond_top_B-->44.9<!--/v--> G do not suit the cloud, whose ⟨n⟩ is <!--v:beyond_top-->5.9<!--/v--> times higher with them.
+
 ## Reproduction
 
 ```bash
@@ -79,7 +97,7 @@ python plots.py    # images/ and the generated tables and numbers of README.md, 
 python checks.py   # one line PASS or FAIL per check
 ```
 
-Each part of a stage is saved in `units/` when it ends, so that a stopped run resumes there. The folder is not in the repository. A stage runs alone by its name, for example `python run.py cloud_final`.
+Each part of a stage is saved in `units/` when it ends, so that a stopped run resumes there. The folder is not in the repository. A part is read back by its name alone, so that the folder must be deleted after a change of `config.py` or of a setting. A stage runs alone by its name, for example `python run.py cloud_final`.
 
 ## References
 

@@ -68,19 +68,19 @@ def case():
                 x[5] = np.log10(CASE["R"])
             r = EN.evaluate(EN.problem(line) if name == line else PU.PumpProblem(line, "eom"), [x], COUNT[line], CAMPAIGN, pool, state=STATES.get(CASE.get("state"), (1, -1)),
                             start=CASE.get("start", "default"), numerics=numerics[line])[0]
-            out[name] = {k: r[k] for k in ("n_10ms", "sem", "n_window", "sem_window", "lost_10ms", "P0")}
+            out[name] = dict({k: r[k] for k in ("n_10ms", "sem", "n_window", "sem_window", "lost_10ms", "P0")}, x=list(optima()[name]))
     print(json.dumps(dict(name=CASE["name"], radius_um=config.MODE_RADIUS_UM, power_W=config.TRAP_POWER_W, depth_uK=trap.depth_uK(),
                           axial_kHz=trap.axial_frequency_kHz(), lines=out)))
 
 
 def run():
-    """the cases one after the other, each on every worker. The clouds that the file holds already are kept"""
+    """the cases one after the other, each on every worker. The clouds that the file holds already at the coordinates of optima() are kept"""
     rows, names, order = {}, list(optima()), [c["name"] for c in CASES]
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as f:
             rows = {r["name"]: r for r in json.load(f)["rows"]}
     for c in CASES:
-        have = rows.get(c["name"], {}).get("lines", {})
+        have = {k: v for k, v in rows.get(c["name"], {}).get("lines", {}).items() if v.get("x") == list(optima()[k])}
         missing = [k for k in names if k not in have]
         if not missing:
             continue
@@ -90,8 +90,9 @@ def run():
             sys.exit(q.stderr[-2000:])
         new = json.loads(q.stdout.strip().splitlines()[-1])
         rows[c["name"]] = dict(new, lines={k: {**have, **new["lines"]}[k] for k in names})
-        with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+        with open(OUT + ".tmp", "w", encoding="utf-8", newline="\n") as f:
             json.dump(dict(count=COUNT, rows=[rows[k] for k in order if k in rows]), f, indent=1)
+        os.replace(OUT + ".tmp", OUT)
 
 
 def table(names):
@@ -114,7 +115,7 @@ def self_test():
     with open(OUT, encoding="utf-8") as f:
         rows = json.load(f)["rows"]
     report("every case is there", [r["name"] for r in rows] == [c["name"] for c in CASES])
-    report("every case holds the four clouds", all(set(r["lines"]) == set(optima()) for r in rows))
+    report("every case holds the four clouds, at the coordinates of the chapters", all({k: v["x"] for k, v in r["lines"].items()} == {k: list(x) for k, x in optima().items()} for r in rows))
     from core import trap
     report("the wall of a narrow mode lies just inside its first zero", abs(trap.core_radius_um() / (ZERO * config.MODE_RADIUS_UM) - 1) < 1e-3,
            "%.3f um" % trap.core_radius_um())

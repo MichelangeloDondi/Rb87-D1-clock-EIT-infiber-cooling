@@ -1,8 +1,10 @@
-"""Slow tables kept between runs: kept() stores the value of a function of simple arguments in the temporary folder of the computer and reads it back
-in any later process. The name of the file holds the arguments, the sources that fix the value and the values of config.py in use, so that a change of any of
-them computes the value again."""
+"""Slow values kept between runs. kept() stores the value of a function of simple arguments in the temporary folder of the computer and reads it back in any later
+process. The name of the file holds the arguments, the sources that fix the value and the values of config.py in use, so that a change of any of them computes the
+value again. unit() keeps the parts of a stage of a chapter in a folder of the chapter, each with its inputs, so that a stopped stage resumes and a part whose inputs
+have changed is computed again."""
 import functools
 import hashlib
+import json
 import os
 import pickle
 import tempfile
@@ -10,6 +12,31 @@ import tempfile
 import config
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def settings():
+    """the values of config.py in use, as text"""
+    return repr(sorted((k, v) for k, v in vars(config).items() if k.isupper()))
+
+
+def unit(folder, name, inputs, compute):
+    """the value of compute(), read from folder/name.json when that file holds the same inputs (any value that json writes) and the same config.py, or computed and
+    written there. A file with other inputs is set aside as name.old.json"""
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, name + ".json")
+    key = hashlib.sha256((json.dumps(inputs, sort_keys=True) + settings()).encode()).hexdigest()
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            q = json.load(fh)
+        if isinstance(q, dict) and q.get("inputs") == key:
+            return q["value"]
+        os.replace(path, os.path.join(folder, name + ".old.json"))
+        print("%s: other inputs than those of the stored part, which is now %s.old.json" % (name, name), flush=True)
+    value = compute()
+    with open(path + ".tmp", "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(dict(inputs=key, value=value), fh)
+    os.replace(path + ".tmp", path)
+    return value
 
 
 def kept(*sources):
@@ -21,7 +48,7 @@ def kept(*sources):
             for name in sources:
                 with open(os.path.join(HERE, name), "rb") as fh:
                     h.update(fh.read())
-            h.update(repr(sorted((k, v) for k, v in vars(config).items() if k.isupper())).encode())      # tools/mode_radius.py sets them
+            h.update(settings().encode())                               # tools/mode_radius.py sets them
             return h.hexdigest()
 
         @functools.lru_cache(maxsize=None)

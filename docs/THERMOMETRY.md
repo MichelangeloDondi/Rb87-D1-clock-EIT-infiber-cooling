@@ -72,26 +72,26 @@ The reading addresses the atoms in |1,−1⟩, <!--v:th_share1m1-->85<!--/v--> p
 
 ## Thermometry of the final clouds
 
-[Chapters 11 to 13](../11_d2_line/README.md) give the final clouds of the study on both lines, without a pump, with a pump laser and with a second tone on the EOM. Their trajectories record the axial levels of each ground sublevel at every distance from the axis. The table reads each of these clouds with the pulse of the design, which addresses |1,−1⟩ alone.
+[Chapters 11 to 13](../11_d2_line/README.md) give the final clouds of the study on both lines, without a pump, with a pump laser and with a second tone on the EOM. Their trajectories record the axial levels of each ground sublevel at every distance from the axis, from the state of each atom, in which the two are correlated. The table reads each of these clouds with the pulse of the design, which addresses |1,−1⟩ alone.
 
 <!-- begin thermometry_clouds -->
-| Line | Cloud | ⟨n⟩ of all atoms | atoms in \|1,−1⟩ (%) | their ⟨n⟩ | ⟨n⟩_R read | read over ⟨n⟩ of all |
-|---|---|---|---|---|---|---|
-| D1 | no pump, near zero field | (1.70 ± 0.07) × 10⁻² | 85 | 9.3 × 10⁻³ | 8.0 × 10⁻³ | 0.47 |
-| D1 | no pump, high field | (3.24 ± 0.14) × 10⁻² | 96 | 2.1 × 10⁻² | 1.6 × 10⁻² | 0.48 |
-| D2 | no pump, near zero field | (7.65 ± 0.14) × 10⁻² | 12 | 1.4 × 10⁻¹ | 1.0 × 10⁻¹ | 1.35 |
-| D2 | no pump, high field | (6.46 ± 0.15) × 10⁻² | 91 | 4.6 × 10⁻² | 3.8 × 10⁻² | 0.59 |
-| D1 | pump laser, clock field | (2.04 ± 0.07) × 10⁻² | 97 | 1.6 × 10⁻² | 1.4 × 10⁻² | 0.67 |
-| D2 | pump laser, clock field | (3.42 ± 0.11) × 10⁻² | 95 | 2.8 × 10⁻² | 2.6 × 10⁻² | 0.77 |
-| D1 | second tone, clock field | (2.10 ± 0.09) × 10⁻² | 98 | 1.5 × 10⁻² | 1.2 × 10⁻² | 0.58 |
-| D2 | second tone, clock field | (3.81 ± 0.12) × 10⁻² | 94 | 3.2 × 10⁻² | 2.9 × 10⁻² | 0.77 |
+| Line | Cloud | ⟨n⟩ of all atoms | atoms in \|1,−1⟩ (%) | their ⟨n⟩ | ⟨n⟩_R read | read over ⟨n⟩ of all | atoms per point |
+|---|---|---|---|---|---|---|---|
+| D1 | no pump, near zero field | (1.68 ± 0.07) × 10⁻² | 85 | 9.4 × 10⁻³ | 8.0 × 10⁻³ | 0.48 | 1.6 × 10⁴ |
+| D1 | no pump, high field | (3.06 ± 0.13) × 10⁻² | 97 | 2.0 × 10⁻² | 1.5 × 10⁻² | 0.49 | 5.9 × 10³ |
+| D2 | no pump, near zero field | (7.45 ± 0.13) × 10⁻² | 11 | 1.3 × 10⁻¹ | 1.0 × 10⁻¹ | 1.37 | 5.5 × 10² |
+| D2 | no pump, high field | (6.27 ± 0.14) × 10⁻² | 91 | 4.5 × 10⁻² | 3.8 × 10⁻² | 0.60 | 1.8 × 10³ |
+| D1 | pump laser, clock field | (2.10 ± 0.09) × 10⁻² | 97 | 1.6 × 10⁻² | 1.3 × 10⁻² | 0.64 | 7.2 × 10³ |
+| D2 | pump laser, clock field | (3.42 ± 0.11) × 10⁻² | 95 | 2.8 × 10⁻² | 2.7 × 10⁻² | 0.78 | 2.8 × 10³ |
+| D1 | second tone, clock field | (2.17 ± 0.09) × 10⁻² | 98 | 1.6 × 10⁻² | 1.2 × 10⁻² | 0.56 | 8.4 × 10³ |
+| D2 | second tone, clock field | (3.87 ± 0.13) × 10⁻² | 94 | 3.1 × 10⁻² | 2.9 × 10⁻² | 0.74 | 2.6 × 10³ |
 <!-- end thermometry_clouds -->
 
 The pulse reads the atoms in |1,−1⟩ alone, and among them it favors those near the axis.
 
 - **D1 line without a pump, near zero field.** The hot atoms sit in the other sublevels. The pulse reads <!--v:th_clouds_d1-->0.5<!--/v--> times the ⟨n⟩ of all the atoms.
 - **With a pump.** Nearly every atom is in |1,−1⟩. The reading is <!--v:th_clouds_pump-->0.6 to 0.8<!--/v--> times ⟨n⟩. The few atoms in the other sublevels are hot and make most of the difference.
-- **D2 line without a pump, near zero field.** Only <!--v:th_clouds_d2_share-->12<!--/v--> percent of the atoms are in |1,−1⟩, and they are hotter than the rest. The pulse reads <!--v:th_clouds_d2-->1.4<!--/v--> times ⟨n⟩.
+- **D2 line without a pump, near zero field.** Only <!--v:th_clouds_d2_share-->11<!--/v--> percent of the atoms are in |1,−1⟩, and they are hotter than the rest. The pulse reads <!--v:th_clouds_d2-->1.4<!--/v--> times ⟨n⟩.
 
 A second pulse on |1,0⟩ → |2,0⟩, 1.40 MHz/G away, reads the atoms in |1,0⟩.
 
@@ -183,9 +183,10 @@ A noise of 1 atom per shot already multiplies the atoms per point after 10 ms by
 | Effect | Size in this design | Mitigation |
 |---|---|---|
 | The spread of ω_z across the core | Sidebands from <!--v:th_wz_cut-->93<!--/v--> to <!--v:th_wz-->301<!--/v--> kHz | The sum over the points approximates the area. The computed reading uses the same points, so that a line shape near the computed one enters both alike |
-| The radial motion during the pulse | Radial periods of <!--v:th_period-->0.16 to 0.25<!--/v--> ms for the central 80 percent of the atoms, against a pulse of <!--v:th_tau-->50<!--/v--> µs | For these atoms the pulse lasts less than a third of a radial period. The propagation holds each atom at one radius, so it omits how its line and its Rabi frequency change during the pulse |
+| The radial motion during the pulse | Radial periods of <!--v:th_period-->0.16 to 0.25<!--/v--> ms for the central 80 percent of the atoms, against a pulse of <!--v:th_tau-->50<!--/v--> µs | For these atoms the pulse lasts less than a third of a radial period. The propagation holds each atom at one radius. Atoms that move during the pulse change the readings of the final clouds by at most <!--v:th_moving-->0.5<!--/v--> percent |
 | The wings of the carrier | \|F\|² = <!--v:th_leak-->7.5 × 10⁻⁷<!--/v--> at the inner edge of the sidebands, for a weak pulse | The Blackman envelope, whose side lobes fall below 10⁻⁵. The propagated pulse includes the carrier at the full area |
 | Scattering of the Raman beams | A background of <!--v:th_b-->7.8 × 10⁻⁵<!--/v--> per atom, <!--v:th_share-->2.7<!--/v--> percent of the red peak | The detuning of <!--v:th_detuning-->500<!--/v--> GHz, and the background measured far from every line |
+| The end of the cooling | The dark state holds <!--v:th_dark2-->1.3<!--/v--> percent of its atom in \|2,+1⟩ at the optimum of chapter 10 | A probe that fades before the control returns this part to \|1,−1⟩. After a sudden end the removal pulse takes it out |
 | Atoms left in F = 2 after step 2 | A residual of 10⁻⁴ adds <!--v:th_res4_pred-->37<!--/v--> percent to the atoms per point after 10 ms | The removal pulse, checked with the Raman beams off |
 | The axial field | The lines move by <!--v:th_field-->1.40<!--/v--> kHz/mG | A field within about <!--v:th_tol_mG-->14<!--/v--> mG of its calibrated value, and the carrier measured between the scans |
 | The light shifts of the Raman beams | <!--v:th_shift_diff-->2.1<!--/v--> kHz on the transition and <!--v:th_shift_common-->151<!--/v--> kHz on both ground states | The shift of the transition lies far below the <!--v:th_tol_min-->19<!--/v--> kHz that biases the reading by 5 percent |
