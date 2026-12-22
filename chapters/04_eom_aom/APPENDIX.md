@@ -32,14 +32,16 @@ This chapter retains the carrier and the upper first-order sideband, $`n = 0`$ a
 
 ## B. Acousto-optic modulator and back-reflection
 
-The forward beam propagates along $`+z`$ with σ⁻ polarization. After leaving the fiber, it passes an acousto-optic modulator (AOM) twice. Its frequency is then shifted by $`f_A`$. For a double pass in diffraction order $`m`$, the modulator is driven at $`|f_A|/2|m|`$. The sign of $`f_A`$ is set by the choice of the diffraction order. A quarter-wave plate before the retro-reflecting mirror makes the returning beam σ⁺ polarized with respect to the fiber axis. The fraction $`R`$ of the forward power that returns to the atoms is set by the diffraction efficiency of the double pass and by the coupling into the fiber. It is a setting, limited to $`0 < R \le 0.5`$. The four tones are
+The forward beam propagates along $`+z`$ with σ⁻ polarization. After leaving the fiber, it passes an acousto-optic modulator (AOM) twice. Its frequency is then shifted by $`f_A`$. For a double pass in diffraction order $`m`$, the modulator is driven at $`|f_A|/2|m|`$. The sign of $`f_A`$ is set by the choice of the diffraction order. A quarter-wave plate before the retro-reflecting mirror makes the returning beam σ⁺ polarized with respect to the fiber axis. The fraction $`R`$ of the forward power that returns to the atoms is set by the diffraction efficiency of the double pass and by the coupling into the fiber. It is a setting, limited to $`0 < R \le 0.5`$.
 
-| tone | frequency | power | polarization, direction |
-|---|---|---|---|
-| control | $`\nu_L`$ | $`J_0^2 P`$ | σ⁻, +z |
-| F = 1 repumper | $`\nu_L + f_\mathrm{EOM}`$ | $`J_1^2 P`$ | σ⁻, +z |
-| F = 2 repumper | $`\nu_L + f_A`$ | $`R J_0^2 P`$ | σ⁺, −z |
-| probe | $`\nu_L + f_A + f_\mathrm{EOM}`$ | $`R J_1^2 P`$ | σ⁺, −z |
+The forward beam carries the control and the F = 1 repumper as σ⁻ light along +z, and the backward beam the F = 2 repumper and the probe as σ⁺ light along −z. Their frequencies and powers are
+
+```math
+\begin{aligned}
+\nu_c &= \nu_L, & P_c &= J_0^2 P, & \qquad \nu_{\mathrm{rep},1} &= \nu_L + f_\mathrm{EOM}, & P_{\mathrm{rep},1} &= J_1^2 P, \\
+\nu_{\mathrm{rep},2} &= \nu_L + f_A, & P_{\mathrm{rep},2} &= R J_0^2 P, & \qquad \nu_p &= \nu_L + f_A + f_\mathrm{EOM}, & P_p &= R J_1^2 P,
+\end{aligned}
+```
 
 where $`P`$ is the forward power at the atoms.
 
@@ -59,10 +61,14 @@ which must lie within the range of the modulator, 10 GHz. The ratio of their red
 
 and the control fixes the forward power through its carrier. Given $`f_A`$ and $`R`$, the two repumpers are therefore determined:
 
-| repumper | frequency | reduced Rabi frequency | power |
-|---|---|---|---|
-| F = 1 | $`\nu_\mathrm{probe} - f_A`$ | $`\Omega_{0,p}/\sqrt{R}`$ | the probe power divided by $`R`$ |
-| F = 2 | $`\nu_\mathrm{control} + f_A`$ | $`\sqrt{R} \Omega_{0,c}`$ | $`R`$ times the control power |
+```math
+\begin{aligned}
+\nu_{\mathrm{rep},1} &= \nu_\mathrm{probe} - f_A, & \qquad \Omega_{0,1} &= \Omega_{0,p}/\sqrt{R}, \\
+\nu_{\mathrm{rep},2} &= \nu_\mathrm{control} + f_A, & \qquad \Omega_{0,2} &= \sqrt{R} \Omega_{0,c}.
+\end{aligned}
+```
+
+The power of the F = 1 repumper is that of the probe divided by $`R`$, and the power of the F = 2 repumper is $`R`$ times that of the control.
 
 The back-reflection trades the power of one against that of the other. The power of the F = 1 repumper falls as $`1/R`$, and that of the F = 2 repumper grows as $`R`$. The eight independent settings of chapter 3 reduce to six. Four of them are $`\Delta`$, the two Rabi frequencies and the two-photon detuning. The other two are $`f_A`$ and $`R`$.
 
@@ -84,13 +90,8 @@ This is about 1.8 GHz for $`\Delta/2\pi = 100`$ MHz, and therefore about 1 GHz a
 
 The six settings are searched by the parallel pattern search (Appendix E of chapter 3) within $`0 < R \le 0.5`$ and $`0 < f_\mathrm{EOM} \le 10`$ GHz. Three of the coordinates are log₁₀Δ, log₁₀(Ω_p/Ω_c) and ε. The other three are δ_eff, $`f_A`$ and log₁₀R. The search for the initial temperature of 200/30 µK begins at the optimum of chapter 3. The shift $`f_A`$ places the F = 2 repumper where chapter 3 placed it. The back-reflection $`R`$ gives it the Rabi frequency chapter 3 found, limited to $`R \le 0.5`$. The searches for the initial temperatures of 100/15 and 400/60 µK begin at the optimum for 200/30 µK, with steps four times smaller.
 
-Each search runs for at most 60 iterations. Where ⟨n⟩ after 10 ms falls slowly along one coordinate, the search reaches that limit before its steps fall below their tolerances. This is the case along δ_eff in this chapter. The search is then continued from its last point (`python run.py resume`) with steps four times smaller. A move that repeats the previous one along the same coordinate and in the same direction doubles the step of that coordinate, up to eight times its initial value. The stored path of each search records both parts.
+Each search runs for at most 60 iterations. Where ⟨n⟩ after 10 ms falls slowly along one coordinate, the search reaches that limit before its steps fall below their tolerances. This is the case along δ_eff in this chapter. The search is then continued from its last point (`python run.py resume`) with steps four times smaller. A move that repeats the previous one along the same coordinate and in the same direction doubles the step of that coordinate, up to eight times its initial value.
 
-⟨n⟩ after 10 ms has two basins in these coordinates.
-
-| basin | back-reflection | modulation index | F = 1 repumper | F = 2 repumper |
-|---|---|---|---|---|
-| first | small | large | strong | — |
-| second | at its bound R = 0.5 | small | weak | strong |
+⟨n⟩ after 10 ms has two basins in these coordinates. In the first one the back-reflection is small, the modulation index large and the F = 1 repumper strong. In the second one the back-reflection is at its bound R = 0.5 and the modulation index small, with a weak F = 1 repumper and a strong F = 2 repumper.
 
 In the first basin the probe takes its power from the upper sideband of a strong forward beam. The searches begun at the optimum of chapter 3 stay in the first basin. The search for the initial temperature of 100/15 µK crossed into the second after 180 iterations. The search for every initial temperature is therefore repeated from the second basin (`python run.py restart`). That for 200/30 µK starts from the coordinates the search for 100/15 µK reached. Those for 100/15 and 400/60 µK start from the resulting optimum for 200/30 µK. Each initial temperature keeps the better of its two optima, and the stored optimum records the other.

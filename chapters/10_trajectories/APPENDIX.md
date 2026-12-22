@@ -40,12 +40,7 @@ The expectation is taken in the axial state ψ of the trajectory, its coherences
 \Delta\mathbf{v} = -v_R \sqrt{1 - u^2} (\cos\varphi, \sin\varphi), \qquad v_R = \frac{h}{m\lambda}.
 ```
 
-The kinetic energy of the atom changes by m**v**·Δ**v** + m|Δ**v**|²/2. The first term vanishes on average over φ. The second is E_R(1 − u²), with E_R = mv_R²/2 = h²/(2mλ²). The table gives the emission pattern of a σ and a π photon and the mean transverse recoil that follows from it.
-
-| emitted photon | emission pattern | mean transverse recoil |
-|---|---|---|
-| σ | 3(1 + u²)/8 | 3E_R/5 |
-| π | 3(1 − u²)/4 | 4E_R/5 |
+The kinetic energy of the atom changes by m**v**·Δ**v** + m|Δ**v**|²/2. The first term vanishes on average over φ. The second is E_R(1 − u²), with E_R = mv_R²/2 = h²/(2mλ²). The emission pattern of a σ photon is 3(1 + u²)/8 and that of a π photon 3(1 − u²)/4. The mean transverse recoil is therefore 3E_R/5 for a σ photon and 4E_R/5 for a π photon.
 
 The eight Gauss–Legendre nodes of the kernels give both exactly, and [`checks.py`](checks.py) verifies it. The absorbed photons of the guided beams travel along the axis and add no transverse momentum.
 

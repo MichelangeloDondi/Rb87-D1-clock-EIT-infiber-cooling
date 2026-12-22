@@ -2,21 +2,27 @@
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
-**Research objective.** How do the predictions of this design compare with EIT cooling in free space, and with the cooling achieved so far with atoms inside hollow-core fibers? Where does the fiber cost? Where does the design add to what exists? Which measurement would establish it?
+## Research objective
 
-**Physical model.** EIT cooling was first demonstrated with a trapped ion. It has since cooled long strings of ions ([Sect. T.1 of the theory](../../theory/two_level_atom.md#t1-motivation)). It was also proposed for trapped neutral atoms [1]. In a standing-wave dipole trap it brought small ensembles of Cs atoms to an axial ground-state population of 0.78 [2]. It has since cooled neutral atoms in optical lattices [3–5]. In free space the beams cross at any angle. Their wave-vector difference can then project on every axis of the trap, as in the experiment with a trapped ion [1]. A beam perpendicular to the field carries π light, and the beams are much larger than the cloud. In a hollow-core fiber the beams are only co- or counter-propagating ([Sect. T.8](../../theory/motion.md#t8-the-coupling-of-the-dark-state-to-the-motion)). Their polarization is transverse to the axis ([Sect. T.17](../../theory/d1_line.md#t17-light-along-the-fiber-and-its-selection-rules)). The cooling light and the lattice share the profile of the guided mode ([chapter 8](../../chapters/08_cloud/README.md#the-dressed-states-across-the-core)). The radial motion is not cooled ([Sect. T.9](../../theory/motion.md#t9-axial-selectivity-of-the-cooling-force)). The cost of the shared profile is already visible. ⟨n⟩ after 10 ms of the cloud is several times that of one atom on the axis. Inside hollow-core fibers, atoms have been held in a lattice for Lamb–Dicke spectroscopy toward a fiber-based lattice clock [6]. That work also applied laser cooling during the transport. Doppler and sideband cooling on the 689 nm line of ⁸⁸Sr then resettled the atoms into the lattice inside the fiber. Atoms in the fiber have also been used for atom interferometry [7]. Raman sideband cooling brought their axial motion to ⟨n⟩ = 0.25 [8], and gray molasses with delta-kick cooling their radial motion to about 1 µK [9]. Near an optical nanofiber EIT cooling with guided light lengthened the storage of trapped Cs atoms [10].
+How do the predictions of this design compare with EIT cooling in free space, and with the cooling achieved so far with atoms inside hollow-core fibers? Where does the fiber cost? Where does the design add to what exists? Which measurement would establish it?
 
-**Numerical protocol.** Three comparisons follow, each from the results of Parts IV to VI:
+![The predicted clouds after 10 ms of cooling](../../images/clouds.png)
 
-| Comparison | Content |
-| --- | --- |
-| First | The model of the cloud with every beam much larger than the cloud. This is the limit of free space along one axis. It isolates the cost of the guided mode, and the flat profiles of Part VI approach it. |
-| Second | The experiments in fibers. The temperatures, trap frequencies and times that each reports are converted to ⟨n⟩ through the thermal distribution of the bound levels at its own trap frequency. The conversion is stated for each. |
-| Third | The hardware that each method needs: lasers, modulators, fields and powers. |
+*__Fig. 11 of the [README](../../README.md#results). The predicted clouds after 10 ms of cooling.__ (a) ⟨n⟩ of all the atoms and the reading of the Raman pulse. (b) The share of the atoms of the start that end trapped in the axial ground level.*
 
-One table gathers ⟨n⟩ or the temperature, the cooling time, the survival and the hardware. It covers the published results and this design. Each conversion is recomputed from the parameters of its own paper, and the free-space limit must approach the result for one atom on the axis at the same depth.
+## Physical model
 
-**Experimental decision.** What the first measurement must show to establish ground-state cooling inside the fiber. It needs a sideband asymmetry that gives ⟨n⟩ well below one. It also needs the survival, which with the initial occupations bounds the effect of losing hot atoms ([Measurements](../MEASUREMENT.md#selective-loss-and-the-axial-occupation)). The chapter also states what the fiber costs against free space, which guides the design of the next apparatus. It needs no change of the present one.
+EIT cooling was first demonstrated with a trapped ion. In a standing-wave dipole trap it brought small ensembles of Cs atoms to an axial ground-state population of 0.78 [2]. It has cooled neutral atoms in optical lattices [3–5]. In free space the beams cross at any angle, and their wave-vector difference can project on every axis of the trap [1]. A beam perpendicular to the field carries π light. In a hollow-core fiber the beams are only co- or counter-propagating ([Sect. T.8](../../theory/motion.md#t8-the-coupling-of-the-dark-state-to-the-motion)). Their polarization is transverse to the axis. The cooling light and the lattice share the profile of the guided mode ([chapter 8](../../chapters/08_cloud/README.md#the-dressed-states-across-the-core)). The radial motion is not cooled ([Sect. T.9](../../theory/motion.md#t9-axial-selectivity-of-the-cooling-force)). ⟨n⟩ of the cloud is therefore several times that of one atom on the axis. Inside hollow-core fibers, atoms have been held in a lattice for Lamb–Dicke spectroscopy toward a fiber-based lattice clock [6]. Atoms in the fiber have also been used for atom interferometry [7]. Raman sideband cooling brought their axial motion to ⟨n⟩ = 0.25 [8], and gray molasses with delta-kick cooling their radial motion to about 1 µK [9]. Near an optical nanofiber EIT cooling lengthened the storage of Cs atoms [10].
+
+## Numerical protocol
+
+Three comparisons follow, each from the results of Parts IV to VI. The first is the model of the cloud with every beam much larger than the cloud, the limit of free space along one axis. It isolates the cost of the guided mode. The second takes the experiments in fibers. The temperatures that each reports are converted to ⟨n⟩ at its own trap frequency. The third is the hardware that each method needs.
+
+One figure gathers ⟨n⟩ or the temperature, the cooling time and the survival of the published results and of this design. Each conversion is recomputed from the parameters of its own paper, and the free-space limit must approach the result for one atom on the axis at the same depth.
+
+## Experimental decision
+
+What the first measurement must show to establish ground-state cooling inside the fiber. It needs a sideband asymmetry that gives ⟨n⟩ well below one. It also needs the survival, which with the initial occupations bounds the effect of losing hot atoms ([Measurements](../MEASUREMENT.md#selective-loss-and-the-axial-occupation)).
 
 ## References
 

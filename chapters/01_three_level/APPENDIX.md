@@ -12,16 +12,15 @@ The closed forms of EIT cooling are derived in the [theory](../../theory/README.
 
 ## A. Trap, recoil and branching ratio
 
-Two counter-propagating trap beams of power P = <!--v:power-->500<!--/v--> mW each in the LP01 mode form a standing wave with the peak intensity 4P/[πa_c²J₁²(j₀₁)] at an antinode. Each beam has the intensity profile J₀²(j₀₁r/a_c) at the distance r < a_c from the axis. Here j₀₁ = 2.405 is the first zero of J₀. The radius a_c = <!--v:a_c-->26.08<!--/v--> µm is chosen so that the intensity falls to e⁻² of its on-axis value at the 1/e² radius w = <!--v:w-->19<!--/v--> µm. The polarizability is α(5S₁/₂) = <!--v:alpha-->687.3<!--/v--> a.u. at 1064 nm [1]. The depth, the axial frequency and the Lamb–Dicke parameter follow from it (Table A1.1). The <!--v:N-->37<!--/v--> harmonic levels with ħω_z(n + 1/2) < U are retained.
+Two counter-propagating trap beams of power P = <!--v:power-->500<!--/v--> mW each in the LP01 mode form a standing wave with the peak intensity 4P/[πa_c²J₁²(j₀₁)] at an antinode. Each beam has the intensity profile J₀²(j₀₁r/a_c) at the distance r < a_c from the axis. Here j₀₁ = 2.405 is the first zero of J₀. The radius a_c = <!--v:a_c-->26.08<!--/v--> µm is chosen so that the intensity falls to e⁻² of its on-axis value at the 1/e² radius w = <!--v:w-->19<!--/v--> µm. The polarizability is α(5S₁/₂) = <!--v:alpha-->687.3<!--/v--> a.u. at 1064 nm [1]. The <!--v:N-->37<!--/v--> harmonic levels with ħω_z(n + 1/2) < U are retained.
 
-| quantity | expression | value |
-|---|---|---|
-| depth U | αI/2ε₀c [2] | h × <!--v:U-->11.19<!--/v--> MHz (<!--v:U_uK-->536.9<!--/v--> µK) |
-| axial frequency ω_z at the bottom of −U cos²(k_t z) | k_t(2U/m)^{1/2} | 2π × <!--v:omega_z-->301.24<!--/v--> kHz |
-| recoil frequency ω_R/2π of one 795 nm photon with the wave number k | ħk²/4πm | <!--v:omega_R-->3.632<!--/v--> kHz |
-| Lamb–Dicke parameter η of one 795 nm photon along the axis | k(ħ/2mω_z)^{1/2} = (ω_R/ω_z)^{1/2} | <!--v:eta-->0.110<!--/v--> |
+The depth is U = αI/2ε₀c [2], h × <!--v:U-->11.19<!--/v--> MHz or <!--v:U_uK-->536.9<!--/v--> µK. The axial frequency at the bottom of the site −U cos²(k_t z) and the Lamb–Dicke parameter of one 795 nm photon of wave number k are
 
-*Table A1.1. The quantities of the lattice that follow from the polarizability.*
+```math
+\omega_z = k_t\left(\frac{2U}{m}\right)^{1/2}, \qquad \eta = k\left(\frac{\hbar}{2m\omega_z}\right)^{1/2} = \left(\frac{\omega_R}{\omega_z}\right)^{1/2}, \qquad \omega_R = \frac{\hbar k^2}{2m}.
+```
+
+They are ω_z/2π = <!--v:omega_z-->301.24<!--/v--> kHz, η = <!--v:eta-->0.110<!--/v--> and ω_R/2π = <!--v:omega_R-->3.632<!--/v--> kHz.
 
 The photon emitted in either decay changes $`m_F`$ by one unit. Its direction therefore follows the σ dipole pattern $`(3/16\pi)(1 + \cos^2\vartheta)`$ about the quantization axis, which is the fiber axis. The projection $`u = \cos\vartheta`$ of this direction on the axis is distributed as $`\mathcal{N}(u) = 3(1 + u^2)/8`$ on $`[-1, 1]`$ with $`\langle u^2\rangle = 2/5`$. The recoil is $`e^{-i\eta u(a + a^\dagger)}`$. The master equation integrates over $`u`$ with eight Gauss–Legendre nodes.
 

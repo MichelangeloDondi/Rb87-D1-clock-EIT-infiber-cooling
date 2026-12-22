@@ -16,16 +16,7 @@ In the basis |m_J⟩|m_I⟩ of each fine-structure level, the Hamiltonian has th
 V = -\frac{|\mathcal{E}|^2}{4}\left[\alpha_s - i\alpha_v\frac{(\mathbf{u}^*\times\mathbf{u})\cdot\mathbf{F}}{2F} + \alpha_t\frac{3\left[(\mathbf{u}^*\cdot\mathbf{F})(\mathbf{u}\cdot\mathbf{F}) + (\mathbf{u}\cdot\mathbf{F})(\mathbf{u}^*\cdot\mathbf{F})\right] - 2\mathbf{F}^2}{2F(2F - 1)}\right], \qquad (A1)
 ```
 
-with α_s, α_v and α_t the scalar, vector and tensor polarizabilities of the level at the frequency of the light. The model treats the three parts as Table A5.1 lists, at the depth U of the lattice at the antinode on the axis.
-
-| part of the light shift | 5S₁/₂ | 5P₁/₂ |
-|---|---|---|
-| scalar | −U = <!--v:U_ground-->−11.19<!--/v--> MHz | +\|α(5P₁/₂)/α(5S₁/₂)\|U = <!--v:U_excited-->+20.10<!--/v--> MHz |
-| scalar, dependence on F | −Uε_F, from the D1 and D2 lines: the hyperfine interval changes by <!--v:U_hfs-->−0.67<!--/v--> kHz | omitted |
-| tensor | zero in the electronic part, since J = 1/2. The part that the hyperfine interaction admits for F ≥ 1 is neglected | the same |
-| vector | zero for the linear polarization assumed | the same |
-
-*Table A5.1. The light shift of the lattice at the antinode on the axis, and how the model treats each part.*
+with α_s, α_v and α_t the scalar, vector and tensor polarizabilities of the level at the frequency of the light. At the depth U of the lattice at the antinode on the axis the scalar part shifts 5S₁/₂ by −U = <!--v:U_ground-->−11.19<!--/v--> MHz and 5P₁/₂ by +|α(5P₁/₂)/α(5S₁/₂)|U = <!--v:U_excited-->+20.10<!--/v--> MHz. Its dependence on F, from the D1 and D2 lines, changes the ground hyperfine interval by <!--v:U_hfs-->−0.67<!--/v--> kHz. For 5P₁/₂ this dependence is omitted. The electronic tensor part vanishes, since J = 1/2, and the part that the hyperfine interaction admits for F ≥ 1 is neglected. The vector part vanishes for the linear polarization assumed.
 
 The D1 transition therefore moves up by <!--v:U_D1-->31.29<!--/v--> MHz at the antinode. An error of 1 percent in α(5P₁/₂) would move it by <!--v:U_err-->0.20<!--/v--> MHz, small against the detuning Δ. A circular component of the lattice light at the atoms would add a vector shift. Light with a degree of circular polarization A splits the sublevels of 5S₁/₂ as a magnetic field of A × <!--v:circ-->0.169<!--/v--> G along the fiber would. That field acts on the electron spin and follows from the D1 and D2 lines with the counter-rotating terms (`circular_field_G`). For A = 1 percent the equivalent field is <!--v:circ_pc-->1.7<!--/v--> mG. The polarization of the lattice light therefore enters the field budget of chapters 6 and 7.
 
@@ -43,12 +34,7 @@ is found numerically from the diagonalization at the lattice depth of the study 
 
 ## C. Settings
 
-The settings are those of chapter 4. The detuning Δ is referred to the shifted transition |2,+1⟩ → |2′,0⟩. The two-photon detuning δ_eff is that between the clock states shifted by the field, the lattice and the eliminated couplings. The searches begin as follows:
-
-| initial temperature | the search begins at | steps |
-|---|---|---|
-| 200/30 µK | the optimum of chapter 4 | — |
-| 100/15 and 400/60 µK | the optimum for 200/30 µK | four times smaller |
+The settings are those of chapter 4. The detuning Δ is referred to the shifted transition |2,+1⟩ → |2′,0⟩. The two-photon detuning δ_eff is that between the clock states shifted by the field, the lattice and the eliminated couplings. The search for 200/30 µK begins at the optimum of chapter 4. Those for 100/15 and 400/60 µK begin at the optimum for 200/30 µK with steps four times smaller.
 
 Every search uses the pattern search (Appendix D of chapter 4) with the doubling steps from its first iteration.
 

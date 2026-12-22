@@ -34,13 +34,7 @@ The largest relative change of a route is below <!--v:routes_largest-->3 × 10�
 
 ## Independent code
 
-[`core/published.py`](../../core/published.py) recomputes the stationary state of this chapter with ten axial levels. It is written from scratch and uses none of the other modules. The table compares the two ([`core/test_published.py`](../../core/test_published.py)).
-
-| Quantity | Largest difference |
-|---|---|
-| energies of the sixteen sublevels in the field and the lattice light | below 1 kHz |
-| stationary ⟨n⟩ | below 0.1 percent |
-| population of a ground sublevel | below 0.001 |
+[`core/published.py`](../../core/published.py) recomputes the stationary state of this chapter with ten axial levels. It is written from scratch and uses none of the other modules. The energies of the sixteen sublevels in the field and the lattice light differ by less than 1 kHz, the stationary ⟨n⟩ by less than 0.1 percent and the population of any ground sublevel by less than 0.001 ([`core/test_published.py`](../../core/test_published.py)).
 
 ## Refinement of the field and the two-photon detuning
 

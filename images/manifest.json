@@ -70,6 +70,7 @@
   "../chapters/10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d",
   "../chapters/10_trajectories/results/previous.json": "cf11909a9171d654e713c14c054414bc62c00aba9e8d84283b87b14b2083101d"
  },
+ "isotopes": {},
  "limits": {
   "../chapters/06_second_dark_state/results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
   "../chapters/07_f1_interference/results/field.json": "73775c2ceb4ccd76794593cf4effbc05993446b540adb5a1f994762b2ee82cf3",

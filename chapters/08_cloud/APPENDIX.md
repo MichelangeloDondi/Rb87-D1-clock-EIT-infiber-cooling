@@ -10,15 +10,11 @@
 
 ## A. Local parameters
 
-An atom at the distance r from the fiber axis sees the intensity profile p(r) = J₀²(j₀₁r/a_c) of the LP01 mode in the lattice and in every cooling beam. Here a_c is the radius of that profile, as in chapter 1 ([`core/trap.py`](../../core/trap.py)). Its lattice site is that of a lattice of p(r) times the power, as Table A8.1 lists.
+An atom at the distance r from the fiber axis sees the intensity profile p(r) = J₀²(j₀₁r/a_c) of the LP01 mode in the lattice and in every cooling beam. Here a_c is the radius of that profile, as in chapter 1 ([`core/trap.py`](../../core/trap.py)). Its lattice site is that of a lattice of p(r) times the power, with
 
-| quantity | local value |
-|---|---|
-| depth | U p(r) |
-| axial frequency | ω_z p(r)^{1/2} |
-| Lamb–Dicke parameter | η p(r)^{−1/4} |
-
-*Table A8.1. The lattice site of an atom at the distance r from the fiber axis.*
+```math
+U(r) = U p(r), \qquad \omega_z(r) = \omega_z p(r)^{1/2}, \qquad \eta(r) = \eta p(r)^{-1/4}.
+```
 
 The bound levels of this site are computed as in chapter 2. The Stark shifts of the lattice scale with p(r), and the sublevels at the atom are diagonalized at the local depth as in chapter 5. The 795 nm mode has the profile of the lattice mode, so the Rabi frequency of every cooling tone scales with p(r)^{1/2}. The frequencies of the tones are those set on the axis: the local detunings follow the local Stark shifts.
 
