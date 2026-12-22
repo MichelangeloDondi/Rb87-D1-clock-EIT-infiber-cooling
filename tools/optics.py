@@ -551,11 +551,82 @@ def field_figure(out):
     figures.save(fig, IMAGES, "optics_field", _sources())
 
 
+def rates_figure(out, config=SCHEME_CONFIG):
+    """the rate at which each tone excites the three sublevels of F = 1 at the optimum of config, through the couplings that the master equation eliminates; the lines of the EOM
+    that carry no tone of the cooling are summed"""
+    from core import style, figures
+    rates = out["configs"][config]["rates"]
+    named = ("dark-state pump", "control", "probe", "F = 1 repumper", "F = 2 repumper")
+    rows = [(t, {g: rates[g].get(t, 0.0) for g in rates}) for t in named] + [("other lines of the EOM", {g: sum(v for k, v in rates[g].items() if k not in named) for g in rates})]
+    looks = {"%d,%+d" % k: color for k, _, color in figures.SUBLEVEL_COLORS}
+    fig, ax = style.figure("one", 5.6)
+    fig.subplots_adjust(left=0.36, right=0.965, bottom=0.20, top=0.86)
+    for g, marker, name, up in (("1,-1", "o", "|1,−1⟩", -0.2), ("1,+0", "s", "|1,0⟩", 0.0), ("1,+1", "D", "|1,+1⟩", 0.2)):
+        shown = [(r[g], y + up) for y, (_, r) in enumerate(rows) if r[g] >= 0.02]
+        ax.plot([x for x, _ in shown], [y for _, y in shown], ls="none", marker=marker, mfc=looks[g] if marker != "s" else "white", mec=looks[g], ms=4.6, label=name, zorder=3)
+    figures.row_names(ax, range(len(rows)), [t for t, _ in rows])
+    for y in range(1, len(rows)):
+        ax.axhline(y - 0.5, color=style.LIGHT, lw=0.5, zorder=0)
+    ax.set(xscale="log", xlim=(0.02, 3e4), ylim=(len(rows) - 0.4, -0.6), xlabel="excitation rate (s⁻¹)")
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.66, 1.0), ncol=3, fontsize=style.TEXT_MIN_PT, handlelength=1.0, columnspacing=1.4)
+    figures.save(fig, IMAGES, "optics_rates", _sources())
+
+
+NAMES = {"present": "one EOM", "present_pump": "one EOM, with the pump", "split": "split beams", "split_pump": "split beams, with the pump"}
+LOOKS = {"present": ("o", (0, (4.0, 2.0)), False), "present_pump": ("o", "-", True), "split": ("s", (0, (4.0, 2.0)), False), "split_pump": ("s", "-", True)}   # core.style.DASHED
+
+
+def tolerance_figure(out):
+    """the change of <n> after 10 ms when one setting of an optimum changes and the others are held: (a) the radio-frequency power of the EOM, (b) the power of the pump and (c) its
+    frequency"""
+    from core import style, figures
+    colors = {True: style.OKABE_ITO["blue"], False: style.OKABE_ITO["vermilion"]}
+    fig, axs = style.figure("two", 6.2, ncols=3)
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.19, top=0.80, wspace=0.34)
+    for ax, key, scale, label, letter in zip(axs, ("rf", "pump_power", "pump_freq"), (100, 100, 1), ("change of the RF power (%)", "change of the pump power (%)", "shift of the pump (MHz)"), "abc"):
+        for c in OP.CONFIGS:
+            r = out["configs"][c]
+            if key not in r:
+                continue
+            marker, ls, pump = LOOKS[c]
+            q = np.array(sorted([(scale * float(E), 100 * (v / r["n_10ms"] - 1)) for E, v in r[key].items() if v is not None] + [(0.0, 0.0)]))
+            ax.plot(q[:, 0], q[:, 1], color=colors[pump], lw=1.0, ls=ls, marker=marker, ms=3.4, mfc="white" if marker == "s" else colors[pump], label=NAMES[c])
+        ax.axhline(0, color=style.LIGHT, lw=style.FRAME_PT, zorder=0)
+        ax.set(xlabel=label, ylabel="change of ⟨n⟩ (%)")
+        style.panel(ax, letter, x=-0.10, y=1.03)
+    axs[1].set(ylim=(-0.2, 1.2))
+    axs[2].set(ylim=(-0.2, 1.2))
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.0), handlelength=2.0, columnspacing=1.4)
+    figures.save(fig, IMAGES, "optics_tolerances", _sources())
+
+
+def purity_figure(out):
+    """<n> after 10 ms at the optimum of each configuration with pure tones and with an extinction ratio of extinction_dB in every tone, with the factor between the two"""
+    from core import style, figures
+    rows = list(OP.CONFIGS)
+    fig, ax = style.figure("one", 4.6)
+    fig.subplots_adjust(left=0.38, right=0.965, bottom=0.235, top=0.84)
+    for y, c in enumerate(rows):
+        r = out["configs"][c]
+        a, b = r["n_10ms"], r["extinction"]["n_10ms"]
+        ax.plot([a, b], [y, y], color=style.LIGHT, lw=2.2, zorder=1)
+        ax.plot([a], [y], ls="none", marker="o", mfc=style.INK, mec=style.INK, ms=4.6, zorder=3, label="pure" if y == 0 else None)
+        ax.plot([b], [y], ls="none", marker="D", mfc=style.OKABE_ITO["vermilion"], mec=style.OKABE_ITO["vermilion"], ms=4.6, zorder=3, label="%.0f dB" % out["extinction_dB"] if y == 0 else None)
+        ax.text(1.25 * b, y, ("× %.1f" if b < 9.95 * a else "× %.0f") % (b / a), ha="left", va="center", fontsize=style.TEXT_MIN_PT)
+    figures.row_names(ax, range(len(rows)), [NAMES[c] for c in rows])
+    ax.set(xscale="log", xlim=(1e-3, 0.12), ylim=(len(rows) - 0.4, -0.6), xlabel="⟨n⟩ after 10 ms")
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.66, 1.0), ncol=2, fontsize=style.TEXT_MIN_PT, handlelength=1.0, columnspacing=1.6)
+    figures.save(fig, IMAGES, "optics_purity", _sources())
+
+
 def draw():
     out = _read(SUMMARY)
     scheme_figure()
     time_figure(out)
     field_figure(out)
+    rates_figure(out)
+    tolerance_figure(out)
+    purity_figure(out)
 
 
 # the self-test ------------------------------------------------------------------------------------------------------------------------------

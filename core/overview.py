@@ -351,6 +351,251 @@ def rates_figure(root):
                                                       os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")])
 
 
+def _canvas(height_cm):
+    """an axes over the whole figure, two columns wide, in centimeters"""
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, height_cm * style.CM))
+    ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
+    ax.set(xlim=(0, style.WIDTH_CM["two"]), ylim=(0, height_cm), xticks=[], yticks=[])
+    ax.axis("off")
+    return fig, ax
+
+
+def _box(ax, x, y, w, h, text, fc="white", tc=style.INK, ls="-"):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.12", fc=fc, ec=style.OKABE_ITO["blue"], lw=0.9, ls=ls, zorder=2))
+    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", color=tc, linespacing=1.15, zorder=3, **SMALL)
+
+
+def _to(ax, start, end, bend=0.0, color=style.INK):
+    ax.annotate("", xy=end, xytext=start, arrowprops=dict(arrowstyle="-|>", color=color, lw=0.9, shrinkA=0, shrinkB=0, mutation_scale=7, connectionstyle="arc3,rad=%g" % bend), zorder=1)
+
+
+def mode_figure(root):
+    """the fits of the photographs of the guided light (images/apparatus/profiles): (a) the intensity of the rounded hexagon against its inscribed radius for both powers of the laser,
+    with the guided mode of the model, (b) the rms residual of the three models of each photograph"""
+    folder = os.path.join(root, "images", "apparatus", "profiles")
+    photos = [("6.5 W", "6.5W__20", style.OKABE_ITO["blue"], "-"), ("10 W", "10W__3", style.OKABE_ITO["vermilion"], style.DASHED)]
+    fits = {}
+    for name, stem, _, _ in photos:
+        with open(os.path.join(folder, stem + "_widths.json"), encoding="utf-8") as f:
+            fits[name] = json.load(f)
+    fig, (ax, bx) = style.figure("two", 5.8, ncols=2, gridspec_kw=dict(width_ratios=[1.5, 1]))
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.19, top=0.90, wspace=0.36)
+    d = np.linspace(0, 30, 301)
+    for name, _, color, ls in photos:
+        q = fits[name]["logistic_hexagon"]
+        family = np.array([1 / (1 + np.exp((d - q["r0_um"] - i * q["r0_um_err"]) / (q["s_um"] + j * q["s_um_err"]))) for i in (-1, 0, 1) for j in (-1, 0, 1)])
+        ax.fill_between(d, family.min(axis=0), family.max(axis=0), color=color, alpha=0.18, lw=0)
+        ax.plot(d, 1 / (1 + np.exp((d - q["r0_um"]) / q["s_um"])), color=color, lw=style.DATA_PT, ls=ls, label="fit, laser at %s" % name)
+    r = d[d <= trap.core_radius_um()]
+    ax.plot(r, [float(trap.profile(x)) for x in r], color=style.INK, lw=style.DATA_PT, ls=style.DOTTED, label="mode of the model")
+    ax.set(xlim=(0, 30), ylim=(0, 1.05), xlabel="distance from the axis (µm)", ylabel="intensity / maximum")
+    ax.legend(loc="upper right", handlelength=2.0, **SMALL)
+    models = (("gaussian", "Gaussian"), ("logistic_hexagon_sharp", "hexagon,\nsharp corners"), ("logistic_hexagon", "hexagon,\nrounded corners"))
+    y = np.arange(len(models))
+    for k, (name, _, color, _) in enumerate(photos):
+        rms = [fits[name]["rms_residual_percent_of_peak"][m] for m, _ in models]
+        bx.barh(y + (k - 0.5) * 0.36, rms, height=0.34, fc=color, ec="none", hatch="///" if k else None, label="laser at %s" % name, zorder=2)
+        for yi, v in zip(y, rms):
+            bx.text(v + 0.2, yi + (k - 0.5) * 0.36, "%.1f" % v, ha="left", va="center", **SMALL)
+    row_names(bx, y, [m for _, m in models])
+    bx.set(xlim=(0, 12), ylim=(len(models) - 0.4, -0.6), xlabel="rms residual (% of the peak)")
+    for q, letter in ((ax, "a"), (bx, "b")):
+        style.panel(q, letter, y=1.02)
+    save(fig, os.path.join(root, "images"), "mode", [os.path.join(folder, stem + "_widths.json") for _, stem, _, _ in photos])
+
+
+def loading_figure(root):
+    """the way of the atoms from the molasses to the fiber tip (core.trap.loading): (a) the depth of the lattice and the radius of its beams against the height above the tip,
+    (b) the axial and the radial temperature of an adiabatic compression, with the values for the guided mode inside the fiber and the default start of the chapters"""
+    import config
+    from . import parameters as par
+    ld, h = trap.loading(), np.linspace(0.0, config.LOADING_HEIGHT_MM, 300)
+    w = trap.MODE_RADIUS_UM * np.sqrt(1 + (h / ld["zR_mm"]) ** 2)
+    c = ld["w_um"] / w
+    fig, (ax, bx) = style.figure("two", 6.0, ncols=2)
+    fig.subplots_adjust(left=0.08, right=0.985, bottom=0.19, top=0.91, wspace=0.24)
+    ax.plot(h, trap.depth_uK() * (trap.MODE_RADIUS_UM / w) ** 2, color=style.COLOR["lattice light"], lw=style.DATA_PT, label="depth of the lattice (µK)")
+    ax.plot(h, w, color=style.INK, lw=style.DATA_PT, ls=style.DASHED, label="radius of the beams (µm)")
+    ax.set(yscale="log", ylim=(5, 1500), ylabel="depth (µK), radius (µm)")
+    ax.legend(loc="upper right", handlelength=2.0, **SMALL)
+    T = config.MOLASSES_TEMPERATURE_UK
+    for power, ls, name, inside, start in ((2, "-", "radial", ld["T_radial_mode_uK"], par.STARTS["default"][0]), (1, style.DASHED, "axial", ld["T_axial_mode_uK"], par.STARTS["default"][1])):
+        bx.plot(h, T * c ** power, color=style.OKABE_ITO["blue"], lw=style.DATA_PT, ls=ls, label="%s temperature" % name)
+        bx.plot([0], [inside], ls="none", marker="o", mfc="white", mec=style.OKABE_ITO["blue"], ms=5, zorder=4, clip_on=False, label="in the guided mode" if power == 2 else None)
+        bx.plot([0], [start], ls="none", marker="D", mfc=style.INK, mec=style.INK, ms=4, zorder=4, clip_on=False, label="default of the model" if power == 2 else None)
+    bx.set(yscale="log", ylim=(2, 900), ylabel="temperature (µK)")
+    bx.legend(loc="upper right", handlelength=2.0, **SMALL)
+    for q, letter in ((ax, "a"), (bx, "b")):
+        q.set(xlim=(0, config.LOADING_HEIGHT_MM), xlabel="height above the fiber tip (mm)")
+        style.panel(q, letter, y=1.02)
+    save(fig, os.path.join(root, "images"), "loading", [])
+
+
+def weights(root):
+    """for each initial temperature the numbers behind the approximations of the model: the parameter (2 eta)^2 (2 <n> + 1) of the Lamb-Dicke expansion at the thermal <n> of the site,
+    the population of the highest bound level over that of the lowest, the atoms lost in 10 ms at the optimum of the last chapter of one atom, the rms radius of the cloud (um)
+    and the thermal <n> of the harmonic oscillator and of the site"""
+    from . import constants as k, motion, parameters as par
+    site, eta, out = motion.LATTICE, trap.lamb_dicke(), {}
+    for key in ("colder", "default", "hotter"):
+        T_r, T_ax = par.STARTS[key]
+        n = float(motion.thermal(site, site.bound, T_ax) @ np.arange(site.bound))
+        q = np.exp(-trap.axial_frequency_kHz() / (k.KHZ_PER_UK * T_ax))
+        N = trap.bound_levels()
+        P = q ** np.arange(N)
+        lost = _load(root, "07_f1_interference", O.filename("optimum", key))["lost_10ms"]
+        out[key] = dict(lamb_dicke=(2 * eta) ** 2 * (2 * n + 1), top=float(np.exp(-(site.E[site.bound - 1] - site.E[0]) * 1e3 / (k.KHZ_PER_UK * T_ax))), lost=float(lost), n_site=n,
+                        n_harmonic=float(P @ np.arange(N) / P.sum()), rms_um=float(np.sqrt(k.KB * T_r * 1e-6 / k.MASS) / (2 * np.pi * 1e3 * trap.radial_frequency_kHz()) * 1e6))
+    return out
+
+
+def approximations_figure(root):
+    """the weight of the approximations of the model for the three initial temperatures (weights)"""
+    from . import cloud, parameters as par
+    q = weights(root)
+    names, x = ["%g/%g" % par.STARTS[key] for key in q], np.arange(len(q))
+    fig, axs = style.figure("two", 5.4, ncols=4)
+    fig.subplots_adjust(left=0.07, right=0.985, bottom=0.22, top=0.88, wspace=0.52)
+    bar = dict(width=0.62, ec="none", zorder=2)
+    axs[0].bar(x, [r["lamb_dicke"] for r in q.values()], fc=style.OKABE_ITO["blue"], **bar)
+    axs[0].set(ylabel="(2η)²(2⟨n⟩ + 1)", ylim=(0, 0.6))
+    axs[1].bar(x - 0.17, [r["n_harmonic"] for r in q.values()], fc=style.LIGHT, label="harmonic", **dict(bar, width=0.32))
+    axs[1].bar(x + 0.17, [r["n_site"] for r in q.values()], fc=style.OKABE_ITO["blue"], label="site", **dict(bar, width=0.32))
+    axs[1].set(ylabel="thermal ⟨n⟩", ylim=(0, 6))
+    axs[1].legend(loc="upper left", handlelength=1.0, **SMALL)
+    axs[2].plot(x, [r["top"] for r in q.values()], ls="none", marker="o", ms=5, color=style.OKABE_ITO["blue"], label="highest level")
+    shown = [(a, r["lost"]) for a, r in zip(x, q.values()) if r["lost"] > 1e-12]
+    axs[2].plot([a for a, _ in shown], [b for _, b in shown], ls="none", marker="s", ms=5, mfc="white", mec=style.OKABE_ITO["vermilion"], label="lost in 10 ms")
+    axs[2].set(yscale="log", ylabel="fraction", ylim=(1e-17, 1e2))
+    axs[2].legend(loc="upper left", handlelength=1.0, **SMALL)
+    axs[3].bar(x, [r["rms_um"] for r in q.values()], fc=style.OKABE_ITO["blue"], **bar)
+    axs[3].axhline(cloud.wall_radius_um(), color=style.INK, lw=style.FRAME_PT, ls=style.DASHED)
+    axs[3].text(-0.45, cloud.wall_radius_um() - 0.7, "wall of the core", ha="left", va="top", **SMALL)
+    axs[3].set(ylabel="rms radius (µm)", ylim=(0, 28))
+    for ax, letter in zip(axs, "abcd"):
+        ax.set(xlim=(-0.6, len(x) - 0.4), xlabel="start (µK)")
+        ax.set_xticks(x, names, fontsize=style.TEXT_MIN_PT)
+        style.panel(ax, letter, x=-0.12, y=1.03)
+    save(fig, os.path.join(root, "images"), "approximations", [os.path.join(places.folder(root, "07_f1_interference"), "results", O.filename("optimum", key)) for key in q])
+
+
+BENCHMARK_N = 0.25                          # <n> of Raman sideband cooling inside a hollow-core fiber, W. S. Leong et al., Nat. Commun. 11, 5295 (2020)
+
+
+def registers_figure(root):
+    """what the final occupation changes, for thermal distributions: (a) the probability that N atoms prepared independently all start in the axial ground level, at the start of the cooling,
+    at BENCHMARK_N and for the designs on the two lines, (b) the population of the ground level and the motional factor exp[-(2 eta)^2 (1 + 2 <n>)] of a spin wave of wave vector 2k"""
+    axis, final = _load(root, "10_trajectories", "optimum.json"), _load(root, "13_second_drive", "final.json")["lines"]["D2"]["rows"]
+    now = next(r for r in final if r["name"] == "second tone on the EOM" and r.get("start", "|1,-1>") == "|1,-1>")
+    cases = (("as loaded", axis["nbar_start"], style.MUTED, style.DOTTED), ("measured in a fiber [6]", BENCHMARK_N, style.INK, style.DASHED),
+             ("D2 line, chapter 13", now["n_10ms"], INK["D2"], "-"), ("D1 line, chapter 10", axis["n_10ms"], style.OKABE_ITO["blue"], "-"))
+    fig, (ax, bx) = style.figure("two", 6.6, ncols=2)
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.17, top=0.80, wspace=0.22)
+    N = np.geomspace(1, 1000, 200)
+    for name, n, color, ls in cases:
+        ax.plot(N, (1 + n) ** -N, color=color, ls=ls, lw=style.DATA_PT, label="⟨n⟩ = %s, %s" % ("%.1f" % n if n > 1 else "%.2g" % n, name))
+    ax.set(xscale="log", xlim=(1, 1000), ylim=(0, 1.02), xlabel="number of atoms N", ylabel="all N atoms in the ground level")
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.53, 1.0), ncol=2, handlelength=2.4, columnspacing=2.4, **SMALL)
+    n = np.geomspace(0.01, 4, 200)
+    bx.plot(n, 1 / (1 + n), color=style.INK, lw=style.DATA_PT, label="population of the ground level")
+    bx.plot(n, np.exp(-(2 * trap.lamb_dicke()) ** 2 * (1 + 2 * n)), color=style.OKABE_ITO["vermilion"], lw=style.DATA_PT, ls=style.DASHED, label="motional factor of a spin wave")
+    for name, k, color, ls in cases:
+        bx.axvline(k, ymin=0.24, color=color, lw=style.FRAME_PT, ls=ls, zorder=0)
+    bx.set(xscale="log", xlim=(0.01, 4), ylim=(0, 1.02), xlabel="⟨n⟩ of a thermal distribution", ylabel="population, motional factor")
+    bx.legend(loc="lower left", handlelength=2.0, **SMALL)
+    for q, letter in ((ax, "a"), (bx, "b")):
+        style.panel(q, letter, y=1.02)
+    save(fig, os.path.join(root, "images"), "registers", [os.path.join(places.folder(root, "10_trajectories"), "results", "optimum.json"),
+                                                          os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")])
+
+
+STEPS = (("atoms in the\nlattice above\nthe fiber", "shown", ""), ("atoms carried\ninto the core", "test", ""), ("axial\nground level", "model", "⟨n⟩ = %.2g"), ("the whole\ncloud as cold\nas on the axis", "planned", "Parts VI, VIII"),
+         ("radial\ncooling", "planned", "LP11, LP21 modes"), ("long-lived\nclock pair", "planned", "field ramp\nto %.2f G"), ("storage of\na photon", "planned", ""))
+
+
+def steps_figure(root):
+    """the experimental steps from the atoms above the fiber to the storage of a photon, each with where it stands"""
+    final = _load(root, "13_second_drive", "final.json")["lines"]["D2"]["rows"]
+    now = next(r for r in final if r["name"] == "second tone on the EOM" and r.get("start", "|1,-1>") == "|1,-1>")
+    fills = {"shown": (style.OKABE_ITO["blue"], "white", "-"), "test": (style.OKABE_ITO["sky_blue"], style.INK, "-"), "model": ("#DCE7F2", style.INK, "-"), "planned": ("white", style.INK, "--")}
+    words = {"shown": "shown in our apparatus", "test": "under test", "model": "computed in this study", "planned": "later steps"}
+    fig, ax = _canvas(3.4)
+    w, gap = 2.12, 0.40
+    x0 = 0.5 * (17.8 - 7 * w - 6 * gap)
+    for k, (text, state, note) in enumerate(STEPS):
+        x, (fc, tc, ls) = x0 + k * (w + gap), fills[state]
+        _box(ax, x, 1.35, w, 1.2, text, fc, tc, ls)
+        note = note % now["n_10ms"] if state == "model" else note % 3.23 if "%" in note else note
+        ax.text(x + w / 2, 1.18, note, ha="center", va="top", color=style.INK, linespacing=1.15, **SMALL)
+        if k:
+            _to(ax, (x - gap + 0.04, 1.95), (x - 0.04, 1.95))
+    for k, state in enumerate(("shown", "test", "model", "planned")):
+        fc, _, ls = fills[state]
+        x = 1.2 + 4.1 * k
+        ax.add_patch(Rectangle((x, 2.93), 0.42, 0.24, fc=fc, ec=style.OKABE_ITO["blue"], lw=0.8, ls=ls))
+        ax.text(x + 0.55, 3.05, words[state], ha="left", va="center", **SMALL)
+    save(fig, os.path.join(root, "images"), "steps", [os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")])
+
+
+def workflow_figure(root):
+    """for START_HERE.md: (a) the files of a chapter in the order in which they are used, (b) which chapter reads the results of which"""
+    fig, ax = _canvas(5.9)
+    BLUE, PALE = style.OKABE_ITO["blue"], "#DCE7F2"
+    w, h, y, gap = 2.42, 1.15, 3.95, 0.46
+    boxes = (("config.py\nmodeling choices", PALE), ("core/\nphysics and\nnumerical methods", PALE), ("run.py\ncomputes", BLUE), ("results/\nstored numbers", PALE), ("plots.py\ndraws and writes", BLUE),
+             ("figures and\nnumbers of\nthe pages", PALE))
+    x = [0.55 + k * (w + gap) for k in range(len(boxes))]
+    for k, (text, fc) in enumerate(boxes):
+        _box(ax, x[k], y, w, h, text, fc, "white" if fc == BLUE else style.INK)
+        if k:
+            _to(ax, (x[k] - gap + 0.03, y + h / 2), (x[k] - 0.03, y + h / 2))
+    _box(ax, x[2], 2.55, x[5] + w - x[2], 0.62, "checks.py compares the code, the stored numbers, the figures and the pages", BLUE, "white")
+    for k in (2, 3, 4, 5):
+        _to(ax, (x[k] + w / 2, y - 0.03), (x[k] + w / 2, 3.20))
+    names = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
+    r, step, y0 = 0.27, 1.27, 1.02
+    cx = {n: 1.15 + k * step for k, n in enumerate(names)}
+    for n in names:
+        ax.add_patch(Ellipse((cx[n], y0), 2 * r, 2 * r, fc=PALE, ec=BLUE, lw=0.9, zorder=3))
+        ax.text(cx[n], y0, n, ha="center", va="center", zorder=4, **SMALL)
+    for m, n in zip(names, names[1:]):
+        _to(ax, (cx[m] + r + 0.02, y0), (cx[n] - r - 0.02, y0))
+    for m, n in (("8", "10"), ("10", "12")):
+        _to(ax, (cx[m] + 0.12, y0 + r), (cx[n] - 0.12, y0 + r), -0.45)
+    ax.text(cx["1"] - r, 0.42, "one atom on the axis, D1 line", ha="left", va="center", **SMALL)
+    ax.text(cx["9"], 0.42, "cloud in the core", ha="center", va="center", **SMALL)
+    ax.text(cx["12"], 0.42, "D1 and D2 lines, pumps", ha="center", va="center", **SMALL)
+    for letter, yy in (("(a)", 5.45), ("(b)", 1.95)):
+        ax.text(0.15, yy, letter, ha="left", va="center", fontweight="bold", fontsize=style.LABEL_PT)
+    save(fig, os.path.join(root, "images"), "workflow", [])
+
+
+# the computing time of every chapter and of two tools (hours), the processes and the memory of each (GB), as measured on a ten-core computer
+COST = (("theory", 0.012, 1, 0.1), ("1", 1.334, 8, 0.6), ("2", 0.42, 8, 0.2), ("3", 4, 6, 0.2), ("4", 19, 2, 0.2), ("5", 5.5, 2, 0.2), ("6", 7, 14, 0.3), ("7", 6, 14, 0.5), ("8", 16, 6, 0.5), ("9", 48, 8, 1.0),
+        ("10", 9, 8, 1.1), ("11", 2, 10, 0.6), ("12", 2, 10, 0.6), ("13", 0.5, 10, 0.6), ("tools/worth.py", 0.083, 10, 0.6), ("tools/cloud_cases.py", 0.42, 10, 0.6))
+
+
+def cost_figure(root):
+    """for docs/REPRODUCTION.md: the time that recomputing each chapter takes and the memory of its processes (COST)"""
+    fig, (ax, bx) = style.figure("two", 8.6, ncols=2, gridspec_kw=dict(width_ratios=[1.6, 1]))
+    fig.subplots_adjust(left=0.175, right=0.985, bottom=0.13, top=0.93, wspace=0.10)
+    y = np.arange(len(COST))
+    text = lambda t: "%.0f h" % t if t >= 1.5 else "%.0f min" % (60 * t) if t > 1 / 60 else "under 1 min"
+    ax.barh(y, [c[1] for c in COST], left=0, height=0.6, fc=style.OKABE_ITO["blue"], ec="none", zorder=2)
+    bx.barh(y, [c[2] * c[3] for c in COST], height=0.6, fc=style.OKABE_ITO["sky_blue"], ec="none", zorder=2)
+    for yi, (_, t, n, g) in zip(y, COST):
+        ax.text(1.12 * t, yi, text(t), ha="left", va="center", **SMALL)
+        bx.text(n * g + 0.15, yi, "%d × %g GB" % (n, g), ha="left", va="center", **SMALL)
+    row_names(ax, y, ["chapter %s" % c[0] if c[0].isdigit() else c[0] for c in COST])
+    ax.set(xscale="log", xlim=(0.01, 200), xlabel="computing time (h)")
+    bx.set(xlim=(0, 12), xlabel="memory, processes × GB of each")
+    bx.set_yticks([])
+    for q, letter in ((ax, "a"), (bx, "b")):
+        q.set(ylim=(len(COST) - 0.4, -0.6))
+        style.panel(q, letter, y=1.01)
+    save(fig, os.path.join(root, "images"), "cost", [])
+
+
 # the map of the chapters: a small drawing for each, on axes that run from 0 to 1 -----------------------------------------------------------------------------------------
 GRAY, FILL = style.MUTED, "#DCE7F2"
 
@@ -623,5 +868,5 @@ def optics_figure(root):
 def draw_all(root):
     """the figures of this module that the README and the pages of docs/ show"""
     for draw in (designs_figure, clouds_figure, limits_figure, assumptions_figure, cases_figure, start_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
-                 optics_figure):
+                 optics_figure, mode_figure, loading_figure, approximations_figure, registers_figure, steps_figure, workflow_figure, cost_figure):
         draw(root)

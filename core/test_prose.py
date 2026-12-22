@@ -27,7 +27,9 @@ report("a figure, a table and a displayed equation each break a run",
        rules(para * 15 + "\n\n```math\nx = y\n```\n\n" + para * 15) == [])
 report("a sentence of 41 words inside a table cell is over the limit",
        rules("| a | b |\n|---|---|\n| x | " + " ".join(["word"] * 41) + ". |") == [("limit", "words")])
-report("a bibliographic reference and a navigation line are not sentences",
+report("a bibliographic reference and a line of links are not sentences, and neither counts in a run",
+       rules(para * 19 + "\n\n" + "- G. Morigi, J. Eschner, C. H. Keitel, Phys. Rev. Lett. 85, 4458 (2000).\n" * 9 + "\n" + "Contents: " + " · ".join(["one long title of a section"] * 9)) ==
+       [("warning", "gap")] and
        rules("- G. Morigi, J. Eschner, C. H. Keitel, Phys. Rev. Lett. 85, 4458 (2000).") == [] and
        rules("Contents: " + " · ".join(["one long title of a section"] * 9)) == [])
 warnings = 0

@@ -10,13 +10,19 @@ The predictions rest mainly on the polarizations and the mode profiles of the li
 
 *__Fig. 1. What raises ⟨n⟩ and what removes it.__ Each bar gives the factor of one source on ⟨n⟩ after 10 ms, for one atom on the axis of the fiber. The second bar compares the moving cloud of chapter 10 with this atom. The brown bar compares the D2 line with the D1 line near zero field.*
 
-**Levels near F′ = 2.** On the D2 line the levels F′ = 1 and F′ = 3 lie 157 and 267 MHz from F′ = 2, against 817 MHz on the D1 line. The cooling light excites the dark state through them ([chapter 11](../chapters/11_d2_line/README.md#single-levels-and-the-tensor-light-shift)).
+### Levels near F′ = 2
 
-**Atoms in |1,0⟩.** After 10 ms <!--v:heat_out-->17<!--/v--> percent of the atoms on the axis are outside the clock pair, <!--v:heat_second-->15<!--/v--> percent in the second Λ system of |1,0⟩ and |2,+2⟩. The stationary state still has <!--v:heat_out_ss-->13<!--/v--> and <!--v:heat_second_ss-->12<!--/v--> percent, so that a longer cooling does not empty |1,0⟩. A σ⁻ pump on F = 1 → F′ = 1 empties |1,0⟩ and |1,+1⟩ and leaves |1,−1⟩ dark. On the axis it lowers ⟨n⟩ by a factor of <!--v:op_gain_present-->3.0<!--/v--> ([optics](OPTICS.md#cooling-at-each-optimum)).
+On the D2 line the levels F′ = 1 and F′ = 3 lie 157 and 267 MHz from F′ = 2, against 817 MHz on the D1 line. The cooling light excites the dark state through them ([chapter 11](../chapters/11_d2_line/README.md#single-levels-and-the-tensor-light-shift)).
+
+### Atoms in |1,0⟩
+
+After 10 ms <!--v:heat_out-->17<!--/v--> percent of the atoms on the axis are outside the clock pair, <!--v:heat_second-->15<!--/v--> percent in the second Λ system of |1,0⟩ and |2,+2⟩. The stationary state still has <!--v:heat_out_ss-->13<!--/v--> and <!--v:heat_second_ss-->12<!--/v--> percent, so that a longer cooling does not empty |1,0⟩. A σ⁻ pump on F = 1 → F′ = 1 empties |1,0⟩ and |1,+1⟩ and leaves |1,−1⟩ dark. On the axis it lowers ⟨n⟩ by a factor of <!--v:op_gain_present-->3.0<!--/v--> ([optics](OPTICS.md#cooling-at-each-optimum)).
 
 In the moving cloud of the D1 line the pump changes ⟨n⟩ near zero field by only <!--v:pump_laser_zero_d1_change-->−7 ± 5<!--/v--> percent. Its use there is the clock field. With a pump laser at 780 nm the cloud reaches <!--v:pump_laser_clock_d1-->(2.1 ± 0.1) × 10⁻²<!--/v--> at 3.23 G, and with a second tone on the EOM <!--v:pump_tone_clock_d1-->(2.2 ± 0.1) × 10⁻²<!--/v-->. At <!--v:hf_B-->+30.0 G<!--/v--> the cooling light itself repumps these atoms, and |1,0⟩ holds <!--v:hf_10-->0.38<!--/v--> percent after 10 ms. On the axis ⟨n⟩ is then <!--v:hf_factor-->1.58<!--/v--> times that of the optimum near zero field, since each repumping cycle scatters photons that heat ([Sect. T.23](../theory/magnetic_field.md#t23-the-optimum-at-high-field)).
 
-**Path through F′ = 1.** No superposition of the clock states is dark on the paths through both F′ = 1 and F′ = 2 ([Sect. T.26](../theory/four_paths.md#t26-no-exact-dark-state)). Only the detuning Δ acts on it. The weight of the path grows with Δ while the EIT limit of a three-level atom falls:
+### Path through F′ = 1
+
+No superposition of the clock states is dark on the paths through both F′ = 1 and F′ = 2 ([Sect. T.26](../theory/four_paths.md#t26-no-exact-dark-state)). Only the detuning Δ acts on it. The weight of the path grows with Δ while the EIT limit of a three-level atom falls:
 
 ```math
 \frac{\Delta}{\Delta + \omega'_{\mathrm{hfs}}} \qquad \text{and} \qquad \left(\frac{\Gamma}{4\Delta}\right)^2
@@ -24,11 +30,17 @@ In the moving cloud of the D1 line the pump changes ⟨n⟩ near zero field by o
 
 Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahertz.
 
-**Light across the core.** In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. Two or three tones on the AOM would follow the light shift across the core ([planned](planned/37_two_aom_tones.md)). Beams with flat profiles would make it uniform ([planned](planned/20_flat_one_beam.md)).
+### Light across the core
 
-**Field noise.** The field moves the two-photon resonance of the second Λ system by 1.40 kHz/mG against that of the clock pair. With the tones held, a quasi-static noise of <!--v:noise_axial-->25<!--/v--> mG rms along the fiber doubles ⟨n⟩ on the axis ([chapter 7](../chapters/07_f1_interference/README.md#magnetic-field-robustness)). An error of 20 mG changes ⟨n⟩ of the moving cloud by at most <!--v:cloud_held-->12<!--/v--> percent. A shield, a pump at the clock field or the optimum at high field relaxes this demand. For one atom on the axis without a pump the high field gives the lower ⟨n⟩ above about <!--v:hf_cross-->12 mG rms in each of the three directions<!--/v--> ([measurements](MEASUREMENT.md#low-field-and-high-field-operating-points)).
+In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. Two or three tones on the AOM would follow the light shift across the core ([planned](planned/37_two_aom_tones.md)). Beams with flat profiles would make it uniform ([planned](planned/20_flat_one_beam.md)).
 
-**Scattering of the dark state.** The main component of the dark state is |1,−1⟩, which the tones excite at 53 s⁻¹. Of this rate 28 s⁻¹ comes from the F = 1 repumper, a sideband that the EOM adds above the control and that repumps nothing at the optimum ([chapter 7](../chapters/07_f1_interference/README.md#clock-state-light-shifts-and-scattering)). Separating the probe and the control before the fiber removes this sideband. On the axis these split optics lower ⟨n⟩ by <!--v:op_split_gain-->6.5<!--/v--> percent, to <!--v:op_split_n10-->4.8 × 10⁻³<!--/v--> ([optics](OPTICS.md#cooling-at-each-optimum)).
+### Field noise
+
+The field moves the two-photon resonance of the second Λ system by 1.40 kHz/mG against that of the clock pair. With the tones held, a quasi-static noise of <!--v:noise_axial-->25<!--/v--> mG rms along the fiber doubles ⟨n⟩ on the axis ([chapter 7](../chapters/07_f1_interference/README.md#magnetic-field-robustness)). An error of 20 mG changes ⟨n⟩ of the moving cloud by at most <!--v:cloud_held-->12<!--/v--> percent. A shield, a pump at the clock field or the optimum at high field relaxes this demand. For one atom on the axis without a pump the high field gives the lower ⟨n⟩ above about <!--v:hf_cross-->12 mG rms in each of the three directions<!--/v--> ([measurements](MEASUREMENT.md#low-field-and-high-field-operating-points)).
+
+### Scattering of the dark state
+
+The main component of the dark state is |1,−1⟩, which the tones excite at 53 s⁻¹. Of this rate 28 s⁻¹ comes from the F = 1 repumper, a sideband that the EOM adds above the control and that repumps nothing at the optimum ([chapter 7](../chapters/07_f1_interference/README.md#clock-state-light-shifts-and-scattering)). Separating the probe and the control before the fiber removes this sideband. On the axis these split optics lower ⟨n⟩ by <!--v:op_split_gain-->6.5<!--/v--> percent, to <!--v:op_split_n10-->4.8 × 10⁻³<!--/v--> ([optics](OPTICS.md#cooling-at-each-optimum)).
 
 ## Main assumptions
 
@@ -88,9 +100,13 @@ Chapter 10 follows each of these atoms wherever its orbit goes. It counts an ato
 
 ## Initial state preparation
 
-**The internal state.** Every atom starts in |1,−1⟩, one state of the clock pair, as after a complete optical pumping. The model does not include this pumping. The cooling tones pump an atom from the other sublevels themselves. An atom on the axis that starts spread evenly over F = 1, F = 2 or all eight sublevels ends with ⟨n⟩ higher by <!--v:start_F1-->+10<!--/v-->, <!--v:start_F2-->+8<!--/v--> and <!--v:start_all-->+9<!--/v--> percent ([chapter 7](../chapters/07_f1_interference/README.md#initial-internal-state)). In the moving clouds the change is at most <!--v:all_state-->18<!--/v--> percent (Fig. 2).
+### The internal state
 
-**The temperatures.** The atoms start in thermal distributions at a default of 200 µK radially and 30 µK axially. The temperature after the transport is not measured, and its estimates are uncertain ([apparatus](APPARATUS.md#optical-lattice-and-atom-loading)).
+Every atom starts in |1,−1⟩, one state of the clock pair, as after a complete optical pumping. The model does not include this pumping. The cooling tones pump an atom from the other sublevels themselves. An atom on the axis that starts spread evenly over F = 1, F = 2 or all eight sublevels ends with ⟨n⟩ higher by <!--v:start_F1-->+10<!--/v-->, <!--v:start_F2-->+8<!--/v--> and <!--v:start_all-->+9<!--/v--> percent ([chapter 7](../chapters/07_f1_interference/README.md#initial-internal-state)). In the moving clouds the change is at most <!--v:all_state-->18<!--/v--> percent (Fig. 2).
+
+### The temperatures
+
+The atoms start in thermal distributions at a default of 200 µK radially and 30 µK axially. The temperature after the transport is not measured, and its estimates are uncertain ([apparatus](APPARATUS.md#optical-lattice-and-atom-loading)).
 
 ## Effects omitted from the cooling models
 
@@ -98,7 +114,9 @@ Chapter 10 follows each of these atoms wherever its orbit goes. It counts an ato
 
 *__Fig. 5. Rates in the trap.__ The motion and the cooling (circles) and the omitted processes that scatter, heat or collide (squares). The cooling rates are the inverse of the time in which ⟨n⟩ falls to 1/e of its start above its final value. A process left of the dashed line acts less than once in the 10 ms of cooling.*
 
-**Technical heating.** Fluctuations of the lattice intensity at twice the axial frequency heat the axial motion [1]. The energy grows at the rate
+### Technical heating
+
+Fluctuations of the lattice intensity at twice the axial frequency heat the axial motion [1]. The energy grows at the rate
 
 ```math
 \Gamma_{\mathrm{heat}} = \pi^2 \nu^2 S(2\nu)
@@ -106,13 +124,21 @@ Chapter 10 follows each of these atoms wherever its orbit goes. It counts an ato
 
 Here ν = ω_z/2π and S is the one-sided spectrum of the relative intensity noise. At −115 dB/Hz near 600 kHz this adds about 1.4 quanta per second in the axial ground level, which the cooling must remove ([thermometry](THERMOMETRY.md#lattice-noise-and-parametric-heating)).
 
-**The excited state.** The lattice repels the excited state, whose polarizability at 1064 nm is negative. The model includes its light shift and moves the excited atom in the potential of the ground state. It leaves out the motion during an excitation, which lasts about 1/Γ, and the shift of the narrow resonance with the position within a site. Each excited sublevel decays on its own, without the interference between the decays into the same ground sublevel ([Appendix A of chapter 7](../chapters/07_f1_interference/APPENDIX.md)).
+### The excited state
 
-**The field.** Chapters 6 and 7 hold the field constant during each 10 ms of cooling, which describes drifts and noise slower than the cooling. Noise at the line frequency would need a field that varies in the master equation. In a tilted field the model rotates the polarizations of the tones but keeps the emission pattern of the decay about the fiber axis. The tolerances to a transverse field are therefore estimates. Whether the tones follow the field or keep their laboratory frequencies changes ⟨n⟩ by at most <!--v:held_max-->1.0<!--/v--> percent within ±30 mG of the optimum.
+The lattice repels the excited state, whose polarizability at 1064 nm is negative. The model includes its light shift and moves the excited atom in the potential of the ground state. It leaves out the motion during an excitation, which lasts about 1/Γ, and the shift of the narrow resonance with the position within a site. Each excited sublevel decays on its own, without the interference between the decays into the same ground sublevel ([Appendix A of chapter 7](../chapters/07_f1_interference/APPENDIX.md)).
 
-**The motion across the core.** The axial state of a moving atom keeps the amplitude of each level as the depth of its site changes. This assumes that the change is adiabatic between two emissions.
+### The field
 
-**The spectrum of the EOM.** Added as incoherent tones, the further lines of the EOM change ⟨n⟩ on the axis by <!--v:op_tol_orders-->less than 0.05<!--/v--> percent ([optics](OPTICS.md#tolerances)).
+Chapters 6 and 7 hold the field constant during each 10 ms of cooling, which describes drifts and noise slower than the cooling. Noise at the line frequency would need a field that varies in the master equation. In a tilted field the model rotates the polarizations of the tones but keeps the emission pattern of the decay about the fiber axis. The tolerances to a transverse field are therefore estimates. Whether the tones follow the field or keep their laboratory frequencies changes ⟨n⟩ by at most <!--v:held_max-->1.0<!--/v--> percent within ±30 mG of the optimum.
+
+### The motion across the core
+
+The axial state of a moving atom keeps the amplitude of each level as the depth of its site changes. This assumes that the change is adiabatic between two emissions.
+
+### The spectrum of the EOM
+
+Added as incoherent tones, the further lines of the EOM change ⟨n⟩ on the axis by <!--v:op_tol_orders-->less than 0.05<!--/v--> percent ([optics](OPTICS.md#tolerances)).
 
 ## Small omitted effects
 

@@ -1024,48 +1024,133 @@ def draw():
     bx.legend(loc="upper right", fontsize=style.TEXT_MIN_PT)
     style.panel(bx, "b", y=1.05)
     figures.save(fig, IMAGES, "thermometry", [OPTIMUM, TRAJECTORIES, RESULTS])
+    draw_background(out)
     draw_reach(out)
+    draw_clouds()
+    draw_budget(out)
     draw_setup()
 
 
-def draw_reach(out):
-    """Fig. 2 of docs/THERMOMETRY.md: (a) the background per atom against the detuning of the Raman beams for the three transitions and
-    polarizations, (b) the atoms per point that read <n> to PRECISION against <n>, for the residuals RESIDUALS"""
+def draw_background(out):
+    """the choice of the Raman transition and its detuning: (a) the background per atom against the detuning of the Raman beams for the three transitions and polarizations,
+    (b) the light shift of the transition |1,-1> -> |2,-1> by the beams of the same pulse for the two polarizations, with the shift that biases the reading by BIAS_LIMIT"""
     from core import figures
     style.setup()
-    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 6.6 * style.CM))
-    ax = fig.add_axes([0.075, 0.17, 0.39, 0.74])
-    c = out["detuning_curve"]
-    D = np.array(c["detuning_GHz"])
-    for name, ls, color, label in (("clock", (0, (1, 1.5)), style.MUTED, "|1,−1⟩ → |2,+1⟩, σ⁺ and σ⁻"),
-                                   ("sigma", style.DASHED, style.COLOR["master equation"], "|1,−1⟩ → |2,−1⟩, σ⁺ and σ⁺"),
-                                   ("linear", "-", style.COLOR["master equation"], "|1,−1⟩ → |2,−1⟩, crossed linear")):
-        ax.plot(D, c[name], ls=ls, color=color, lw=style.DATA_PT, label=label)
-    b = out["budget"]
-    ax.plot([b["detuning_GHz"]], [b["background"]], ls="none", marker="o", mfc="white", mec=style.COLOR["master equation"], ms=4.5)
-    for y, x, ha, text in ((b["red_transfer"], 12.0, "left", "red peak after 10 ms"), (1e-4, 2800.0, "right", "residual 10⁻⁴ in F = 2")):
-        ax.axhline(y, color=style.LIGHT, lw=style.FRAME_PT, zorder=0)
-        ax.text(x, 1.25 * y, text, fontsize=style.TEXT_MIN_PT, ha=ha, va="bottom")
-    ax.set(xscale="log", yscale="log", xlim=(10.0, 3000.0), ylim=(1e-6, 0.5), xlabel="detuning Δ$_R$/2π below the D2 line (GHz)",
-           ylabel="background per atom b")
-    ax.legend(loc="lower left", fontsize=style.TEXT_MIN_PT)
-    style.panel(ax, "a")
-    bx = fig.add_axes([0.59, 0.17, 0.39, 0.74])
+    fig, (ax, bx) = style.plt.subplots(1, 2, figsize=(style.WIDTH_CM["two"] * style.CM, 6.4 * style.CM))
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.18, top=0.92, wspace=0.26)
+    c, b = out["detuning_curve"], out["budget"]
+    looks = {"clock": ((0, (1, 1.5)), style.MUTED, "|1,−1⟩ → |2,+1⟩, σ⁺ and σ⁻"), "sigma": (style.DASHED, style.COLOR["master equation"], "|1,−1⟩ → |2,−1⟩, σ⁺ and σ⁺"),
+             "linear": ("-", style.COLOR["master equation"], "|1,−1⟩ → |2,−1⟩, crossed linear")}
+    point = dict(ls="none", marker="o", mfc="white", mec=style.COLOR["master equation"], ms=4.5, zorder=4)
+    for name, (ls, color, label) in looks.items():
+        n = next((k for k, x in enumerate(c[name]) if x > 1.0), len(c[name]) - 1) + 1          # the clock transition up to where a first-order background stops to hold
+        ax.plot(c["detuning_GHz"][:n], c[name][:n], ls=ls, color=color, lw=style.DATA_PT, label=label)
+    ax.plot([b["detuning_GHz"]], [b["background"]], **point)
+    ax.axhline(b["red_transfer"], color=style.LIGHT, lw=style.FRAME_PT, zorder=0)
+    ax.text(12.0, 1.25 * b["red_transfer"], "red peak after 10 ms", fontsize=style.TEXT_MIN_PT, ha="left", va="bottom")
+    ax.set(xscale="log", yscale="log", xlim=(10.0, 3000.0), ylim=(1e-6, 1.0), xlabel="detuning Δ$_R$/2π below the D2 line (GHz)", ylabel="background per atom b")
+    ax.legend(loc="lower left", fontsize=style.TEXT_MIN_PT, handlelength=1.8)
+    D = [r["detuning_GHz"] for r in out["detunings"]]
+    for name in ("sigma", "linear"):
+        ls, color, label = looks[name]
+        bx.plot(D, [abs(r[name]["light_shift_kHz"]) for r in out["detunings"]], ls=ls, color=color, lw=style.DATA_PT, label=label)
+    bx.plot([b["detuning_GHz"]], [abs(b["light_shift_kHz"])], **point)
+    tol = min(r["shift"]["kHz"] for r in out["reach"])
+    bx.axhline(tol, color=style.LIGHT, lw=style.FRAME_PT, zorder=0)
+    bx.text(2800.0, 1.12 * tol, "changes the reading by %.0f percent" % (100 * BIAS_LIMIT), fontsize=style.TEXT_MIN_PT, ha="right", va="bottom")
+    bx.set(xscale="log", yscale="log", xlim=(30.0, 3000.0), ylim=(0.1, 3e3), xlabel="detuning Δ$_R$/2π below the D2 line (GHz)", ylabel="light shift of the transition (kHz)")
+    bx.legend(loc="upper right", fontsize=style.TEXT_MIN_PT, handlelength=1.8)
+    for q, letter in ((ax, "a"), (bx, "b")):
+        style.panel(q, letter, x=-0.05, y=1.035)
+    figures.save(fig, IMAGES, "thermometry_background", [RESULTS])
+
+
+def draw_reach(out):
+    """the reach of the measurement: the atoms per point that read <n> to PRECISION (a) against <n>, for the residuals RESIDUALS, (b) against the noise of the count of one
+    shot, for the clouds of detection()"""
+    from core import figures
+    style.setup()
+    fig, (ax, bx) = style.plt.subplots(1, 2, figsize=(style.WIDTH_CM["two"] * style.CM, 6.0 * style.CM), sharey=True)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.19, top=0.92, wspace=0.10)
+    b, looks = out["budget"], ("-", style.DASHED, (0, (1, 1.5)))
     rows = out["reach_curve"]
-    n = np.array([r["nbar"] for r in rows])
-    for eps, ls in zip(RESIDUALS, ("-", style.DASHED, (0, (1, 1.5)))):
-        label = "no atoms left in F = 2" if eps == 0 else "residual %s in F = 2" % ("10⁻⁴" if eps == 1e-4 else "10⁻³")
-        bx.plot(n, [r["eps_%g" % eps]["atoms_per_point"] for r in rows], ls=ls, color=style.COLOR["master equation"], lw=style.DATA_PT,
-                label=label)
-    for r, text in ((out["reach"][0], "prediction\nafter 10 ms"), (out["reach"][1], "⟨n⟩ = 0.05")):
-        y = r["eps_0.0001"]["atoms_per_point"]
-        bx.plot([r["nbar"]], [y], ls="none", marker="o", mfc="white", mec=style.COLOR["master equation"], ms=4.5)
-        bx.text(r["nbar"], 0.55 * r["eps_0"]["atoms_per_point"], text, fontsize=style.TEXT_MIN_PT, ha="center", va="top")
-    bx.set(xscale="log", yscale="log", xlim=(0.01, 0.3), ylim=(3e2, 2e5), xlabel="⟨n⟩ of the cloud",
-           ylabel="atoms per point for ±%.0f%% on ⟨n⟩" % (100 * PRECISION))
-    bx.legend(loc="upper right", fontsize=style.TEXT_MIN_PT)
-    style.panel(bx, "b")
-    figures.save(fig, IMAGES, "thermometry_reach", [OPTIMUM, TRAJECTORIES, RESULTS])
+    for eps, ls in zip(RESIDUALS, looks):
+        label = "no atoms left in F = 2" if eps == 0 else "%s of the atoms left in F = 2" % ("10⁻⁴" if eps == 1e-4 else "10⁻³")
+        ax.plot([r["nbar"] for r in rows], [r["eps_%g" % eps]["atoms_per_point"] for r in rows], ls=ls, color=style.COLOR["master equation"], lw=style.DATA_PT, label=label)
+    for r in out["reach"][:2]:
+        ax.plot([r["nbar"]], [r["eps_0.0001"]["atoms_per_point"]], ls="none", marker="o", mfc="white", mec=style.COLOR["master equation"], ms=4.5)
+    ax.set(xscale="log", yscale="log", xlim=(0.01, 0.3), ylim=(3e2, 1e6), xlabel="⟨n⟩ of the cloud", ylabel="atoms per point")
+    ax.legend(loc="upper right", fontsize=style.TEXT_MIN_PT, handlelength=1.8)
+    sigma = np.linspace(0.0, 3.0, 61)
+    names = {"prediction": "the cloud after 10 ms", "0.05": "a cloud at ⟨n⟩ = 0.05", "0.1": "a cloud at ⟨n⟩ = 0.1"}
+    for r, ls in zip(out["reach"], looks):
+        q = [reach_points(r["red_points"], r["blue_points"], b["background"] + RESIDUALS[1], x ** 2 / ATOMS_PER_SHOT) for x in sigma]
+        bx.plot(sigma, [(k["sigma_unit"] / (PRECISION * k["nbar_R"])) ** 2 for k in q], ls=ls, color=style.COLOR["master equation"], lw=style.DATA_PT, label=names[r["label"]])
+    bx.set(xlim=(0.0, 3.0), xlabel="noise of the count (atoms per shot)")
+    bx.tick_params(labelleft=False)
+    bx.legend(loc="upper left", fontsize=style.TEXT_MIN_PT, handlelength=1.8)
+    for q, letter in ((ax, "a"), (bx, "b")):
+        style.panel(q, letter, x=-0.05, y=1.035)
+    figures.save(fig, IMAGES, "thermometry_reach", [RESULTS])
+
+
+CLOUD_NAMES = {"no pump, near zero field": "no pump, low field", "no pump, high field": "no pump, high field", "pump laser, clock field": "pump laser",
+               "second tone, clock field": "second EOM tone"}
+
+
+def draw_clouds():
+    """the reading of every final cloud of chapters 11 to 13 (images/thermometry_clouds.json): (a) <n> of all the atoms and of those in |1,-1>, and the reading, (b) the share of
+    the atoms in |1,-1>, (c) the atoms per point that the reading needs"""
+    from core import figures
+    with open(CLOUDS, encoding="utf-8") as f:
+        rows = json.load(f)["rows"]
+    rows = [r for line in ("D2", "D1") for r in rows if r["line"] == line]
+    style.setup()
+    fig, axes = style.plt.subplots(1, 3, figsize=(style.WIDTH_CM["two"] * style.CM, 7.4 * style.CM), gridspec_kw=dict(width_ratios=[2.0, 1.0, 1.0]))
+    fig.subplots_adjust(left=0.205, right=0.985, bottom=0.155, top=0.80, wspace=0.10)
+    ax, bx, cx = axes
+    y = [k + (0.5 if r["line"] == "D1" else 0.0) for k, r in enumerate(rows)]
+    for k, (yi, r) in enumerate(zip(y, rows)):
+        ax.plot([min(r["nbar"], r["nbar_1m1"], r["nbar_R"]), max(r["nbar"], r["nbar_1m1"], r["nbar_R"])], [yi, yi], color=style.LIGHT, lw=2.2, zorder=1)
+        for key, marker, face, label in (("nbar", "o", style.INK, "all the atoms"), ("nbar_1m1", "s", "white", "the atoms in |1,−1⟩"), ("nbar_R", "D", style.COLOR["interference sublevel"], "read by the pulse")):
+            ax.plot([r[key]], [yi], ls="none", marker=marker, mfc=face, mec=style.COLOR["interference sublevel"] if key == "nbar_R" else style.INK, ms=4.6, zorder=3, label=label if k == 0 else None)
+        bx.barh([yi], [100 * r["share"]], height=0.55, fc=style.COLOR["control"], ec="none")
+        inside = r["share"] > 0.3
+        bx.text(100 * r["share"] + (-3 if inside else 3), yi, "%.0f" % (100 * r["share"]), ha="right" if inside else "left", va="center", fontsize=style.TEXT_MIN_PT, color="white" if inside else style.INK)
+        cx.plot([300, r["atoms_per_point"]], [yi, yi], color=style.LIGHT, lw=2.2, zorder=1)
+        cx.plot([r["atoms_per_point"]], [yi], ls="none", marker="o", mfc=style.INK, mec=style.INK, ms=4.2, zorder=3)
+    figures.row_names(ax, y, ["%s, %s" % (r["line"], CLOUD_NAMES[r["name"]]) for r in rows])
+    ax.set(xscale="log", xlim=(6e-3, 0.2), xlabel="⟨n⟩ after 10 ms")
+    bx.set(xlim=(0, 100), xlabel="atoms in |1,−1⟩ (%)")
+    cx.set(xscale="log", xlim=(300, 3e4), xlabel="atoms per point")
+    for q, letter in zip(axes, "abc"):
+        q.set(ylim=(max(y) + 0.6, -0.6), yticks=[])
+        q.axhline(3.75, color=style.LIGHT, lw=style.FRAME_PT, zorder=0)
+        style.panel(q, letter, y=1.02)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.195, 1.0), ncol=3, fontsize=style.TEXT_MIN_PT, handlelength=1.0, columnspacing=1.6)
+    figures.save(fig, IMAGES, "thermometry_clouds", [CLOUDS])
+
+
+def draw_budget(out):
+    """the systematic effects in the reading of the cloud after 10 ms, as the relative change of <n>_R that each causes"""
+    from core import figures
+    with open(CLOUDS, encoding="utf-8") as f:
+        moving = max(abs(r["moving_over_held"] - 1) for r in json.load(f)["rows"])
+    scan = [q["nbar_R"] for q in out["area_scan"]]
+    tail = [abs(q["bias"]) for q in out["tail"]]
+    field = min(r["shift"]["kHz"] for r in out["reach"]) / out["budget"]["field_kHz_per_mG"]
+    rows = [("hot atoms off the axis", (min(tail[1:]), max(tail[1:]))), ("hotter sites off the axis", (tail[0], tail[0])), ("axial field off by %.0f mG" % field, (BIAS_LIMIT, BIAS_LIMIT)),
+            ("pulse area from %g to %g" % (AREA_SCAN[0], AREA_SCAN[-1]), ((max(scan) - min(scan)) / min(scan),) * 2), ("motion during the pulse", (moving, moving))]
+    style.setup()
+    fig, ax = style.figure("one", 5.0)
+    fig.subplots_adjust(left=0.42, right=0.965, bottom=0.215, top=0.97)
+    for y, (_, (lo, hi)) in enumerate(rows):
+        ax.barh([y], [100 * hi - 0.1], left=0.1, height=0.56, fc=style.COLOR["control"] if y < 2 else style.LIGHT, ec="none", zorder=2)
+        ax.text(100 * hi * 1.15, y, "%.0f to %.0f" % (100 * lo, 100 * hi) if hi > 1.05 * lo else "%.1f" % (100 * hi), ha="left", va="center", fontsize=style.TEXT_MIN_PT, zorder=3)
+    ax.axvline(100 * PRECISION, color=style.INK, lw=style.FRAME_PT, ls=style.DASHED, zorder=1)
+    figures.row_names(ax, range(len(rows)), [r[0] for r in rows])
+    ax.set(xscale="log", xlim=(0.1, 100.0), ylim=(len(rows) - 0.4, -0.6), xlabel="change of the reading (%)")
+    figures.save(fig, IMAGES, "thermometry_budget", [RESULTS, CLOUDS])
 
 
 def draw_setup():

@@ -39,31 +39,14 @@ The commands that run the code call the interpreter of the virtual environment, 
 The theory is the one to try first. Its computation, figures and checks take one to two minutes:
 
 ```bash
-cd theory && ../../.venv/bin/python run.py && ../../.venv/bin/python plots.py && ../../.venv/bin/python checks.py
+cd theory && ../.venv/bin/python run.py && ../.venv/bin/python plots.py && ../.venv/bin/python checks.py
 ```
 
-The first optimization to try is chapter 2, which takes about 25 minutes on eight processes. The table lists the computation of every chapter and of three tools, which take the word `run`.
+![The computing time of every chapter and the memory of its processes](../images/cost.png)
 
-| chapter | computation | processes | memory per process |
-|---|---|---|---|
-| theory | under a minute | 1 | 0.1 GB |
-| 1 | about 80 minutes | 8 | below 0.6 GB |
-| 2 | about 25 minutes | 8 | below 0.2 GB |
-| 3 | about four hours | 6 | below 0.2 GB |
-| 4 | about 19 hours | 2 | below 0.2 GB |
-| 5 | about five and a half hours | 2 | below 0.2 GB |
-| 6 | about seven hours, one of them for the field study | 14 | below 0.3 GB |
-| 7 | about six hours, one of them for the field study | 14 | below 0.5 GB |
-| 8 | about sixteen hours for the default initial temperature | 1 to 6 | below 0.5 GB |
-| 9 | about two days for the default initial temperature | 8 | about 1 GB |
-| 10 | about nine hours for the default initial temperature | 8 | up to 1.1 GB |
-| 11 | about two hours | 10 | below 0.6 GB |
-| 12 | about two hours | 10 | below 0.6 GB |
-| 13 | about 30 minutes | 10 | below 0.6 GB |
-| [`tools/worth.py`](../tools/worth.py) | about 5 minutes | 10 | below 0.6 GB |
-| [`tools/cloud_cases.py`](../tools/cloud_cases.py) | about 25 minutes | 10 | below 0.6 GB |
+*__Fig. 1. The cost of recomputing each chapter.__ (a) The computing time on a ten-core computer. (b) The memory of the run, as the number of processes times the largest memory of each. Chapters 8 to 10 are computed for the default initial temperature. The last two rows are tools, which take the word `run`.*
 
-The times assume the number of processes in the table. Those of chapters 4 and 5 were measured on a ten-core computer that ran other computations at the same time. The memory of a run is the number of processes times the memory per process, for example 14 × 0.5 GB = 7 GB in chapter 7. Each search of chapters 2 to 10 starts from the stored optimum of the chapter before ([Start here](../START_HERE.md#parameter-changes-and-regression-tests)). Recomputing every chapter therefore takes about 105 hours, one chapter after the other. Chapter 11 is much faster than the others, since its searches use the [quick evolution](../chapters/11_d2_line/APPENDIX.md#c-the-evolution-in-few-solves) and few evaluations.
+The first optimization to try is chapter 2, which takes about 25 minutes on eight processes. The times assume the number of processes of Fig. 1b. Those of chapters 4 and 5 were measured on a ten-core computer that ran other computations at the same time. Each search of chapters 2 to 10 starts from the stored optimum of the chapter before ([Start here](../START_HERE.md#parameter-changes-and-regression-tests)). Recomputing every chapter therefore takes about 105 hours, one chapter after the other. Chapter 11 is much faster than the others, since its searches use the [quick evolution](../chapters/11_d2_line/APPENDIX.md#c-the-evolution-in-few-solves) and few evaluations.
 
 `RUN_WORKERS` sets the number of processes. Its default is 8 up to chapter 10, in [`core/optimize.py`](../core/optimize.py), and 10 from chapter 11 on. The compass search evaluates 2d points in each iteration, for d coordinates ([Start here](../START_HERE.md#optimization-method)). First check that the number of processes times the memory per process stays well below the free memory. Then set `RUN_WORKERS` at or above 2d and above the number of cores. On a processor with performance and efficiency cores the processes then share all cores, and the fast ones complete more evaluations. The linear algebra must use one thread per process. `run.py` and `plots.py` enforce this through `OPENBLAS_NUM_THREADS`, `OMP_NUM_THREADS` and `VECLIB_MAXIMUM_THREADS`. One thread also keeps a redrawn figure identical to the byte.
 

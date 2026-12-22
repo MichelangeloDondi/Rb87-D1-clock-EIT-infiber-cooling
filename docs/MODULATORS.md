@@ -55,25 +55,14 @@ The 1064 nm lattice also uses AOMs, one in each beam. They run near 110 MHz. A s
 
 ## The path of the cooling light
 
-The cooling light follows a designed path from one laser to the fiber, at 780 nm for the D2 line or at 795 nm for the D1 line. The table lists the elements in the order of the forward beam.
+![The path of the cooling light through the modulators and the fiber](../images/optics_path.png)
 
-| element | role |
-|:--|:--|
-| optical isolator | stops the light that returns through the fiber and the EOM, and protects the laser from it |
-| EOM | adds the sidebands. Its carrier is the control and its upper sideband the F = 1 repumper |
-| mirrors M1 and M2 | steer the beam into the fiber. Two mirrors set its position and its angle at the fiber end independently, as the coupling into the hollow core requires |
-| half-wave and quarter-wave plates | make the forward beam σ⁻ at the atoms. Together they can compensate the birefringence of the dichroic mirror and of the fiber. They stand before the dichroic mirror, so that the lattice light stays linear |
-| dichroic mirrors | send the two 1064 nm lattice beams into both ends of the fiber, where they form the lattice of period 532 nm that holds the atoms, and pass the cooling light |
-| lenses L1 and L2 at the ends of the fiber | couple both wavelengths into the hollow core and collimate the light that leaves it |
-| magnetic field | lies along the axis +z of the fiber. It defines σ⁻ and σ⁺ |
-| forward beam | carries the carrier and the upper sideband of the EOM, the control and the F = 1 repumper |
-| AOM | deflects the beam by the angle θ and shifts it by f_A/2 at each pass |
-| quarter-wave plate of the double pass | stands in the collimated beam between the AOM and L3. Crossed twice, it returns the light with the opposite circular polarization |
-| lens L3 and mirror M3 | form a cat's eye. L3 stands one focal length from the AOM and M3 in its focal plane, perpendicular to the deflected beam. Each ray returns along the mirror image of its path, so that the back-reflection retraces the incoming beam at any frequency of the AOM |
-| block | stops the light that the AOM does not diffract, near the focal plane, where the two orders are apart. Otherwise this light would return the forward tones unshifted along −z |
-| light between the AOM and M3 | has passed the modulator once. Its carrier and its sideband, each shifted by f_A/2, have the same two frequencies on the way to the mirror and back, drawn in two colors of their own |
-| backward beam | after a double pass through the AOM and a quarter-wave plate, a fraction R of the forward power returns, shifted by f_A. Its carrier is the F = 2 repumper and its upper sideband the probe |
+*__Fig. 3. The path of the cooling light,__ not to scale, for the design on the D2 line with the second drive of the EOM. The width of each line follows the logarithm of the power of its tone. The powers assume 85 percent of the light diffracted at each pass of the AOM and 70 percent coupled at each injection into the fiber. The arrowheads give the direction of each beam.*
 
-[Fig. 3a of the README](../README.md#apparatus) draws these elements, not to scale. Its arrowheads give the direction of each beam.
+One laser, at 780 nm for the D2 line or at 795 nm for the D1 line, passes an optical isolator and the EOM. Two mirrors set the position and the angle of the beam at the end of the fiber independently, as the coupling into the hollow core requires. A half-wave and a quarter-wave plate make the forward beam σ⁻ at the atoms, and together they can compensate the birefringence of the fiber. They stand before the dichroic mirror, so that the lattice light stays linear. The dichroic mirrors send the two 1064 nm beams into both ends of the fiber.
 
-Fig. 3c of the README shows the spectra of the two beams at the optimum of chapter 7. The spectra are those that a scanning Fabry-Perot interferometer would record with a resolution of 20 MHz and a free spectral range wider than the panel. Each order appears with the Lorentzian profile of the instrument, whose wings fall as the inverse square of the distance from the line. The model instead treats each order as a single frequency. The orders of the modulator that the model omits are in gray. The black line is the summed response of the instrument under this assumed line shape, over an assumed detector noise floor at 10⁻⁴ of the forward power. The second orders of the EOM lie near this floor. The sum adds the powers of the orders, so it exceeds each line where two lines overlap. It cannot show the interference of two orders in a Raman coupling.
+Behind the fiber the AOM deflects the beam and shifts it by f_A/2 at each pass. A lens L3 one focal length from the AOM and a mirror M3 in its focal plane form a cat's eye. Each ray returns along the mirror image of its path, so that the back-reflection retraces the incoming beam at any frequency of the AOM. The quarter-wave plate between them, crossed twice, exchanges the circular polarization. A block near the focal plane stops the light that the AOM does not diffract. Otherwise it would return the forward tones unshifted along −z.
+
+A fraction R of the forward power returns to the atoms. The magnetic field along +z defines σ⁻ and σ⁺.
+
+Fig. 3c of the README shows the spectra of the two beams at the optimum of chapter 7, as a scanning Fabry-Perot interferometer would record them with a resolution of 20 MHz. Each order appears with the Lorentzian profile of the instrument, over an assumed noise floor of the detector at 10⁻⁴ of the forward power. The orders that the model omits are in gray, and the second orders of the EOM lie near this floor. The model treats each order as a single frequency. The black line sums the powers of the orders, so that it cannot show the interference of two orders in a Raman coupling.
