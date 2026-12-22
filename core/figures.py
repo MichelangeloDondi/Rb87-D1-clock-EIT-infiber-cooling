@@ -1302,6 +1302,187 @@ def dynamics_figure(optima, images, sources, name="fig5_dynamics", populations=N
 
 
 # the figures of the README of the repository --------------------------------------------------------------------------------------------
+def optics_axes(ax2, root):
+    """draws on ax2 the optics of the cooling light of the design to build now (chapter 13, the D2 line), not to scale, every line as wide as the logarithm of the power of its
+    tone there. Returns the frequencies f_EOM, f_2 and f_A (GHz), the back-reflection R and power(n, m), the power of the line n f_EOM + m f_2 over that of the laser"""
+    from matplotlib.patches import Rectangle, FancyBboxPatch, Ellipse, Polygon
+    from scipy.special import jv
+    from . import optimize as O
+    # (a) the optics, not to scale. One laser, an optical isolator and an electro-optic modulator in a row; the two mirrors M1 and M2 that steer
+    # the beam into the fiber and set its position and its angle at the fiber end; a half-wave and a quarter-wave plate on the cooling light
+    # alone, which make the forward beam sigma- at the atoms and leave the lattice light linear; the dichroic mirrors that send the 1064 nm
+    # lattice beams into both ends of the fiber and pass the cooling light; the lenses L1 and L2 at the ends of the fiber; the hollow-core
+    # fiber with the atoms in the lattice of period 532 nm, along the field B; and the double pass of the back-reflection in a cat's eye: the
+    # acousto-optic modulator, a quarter-wave plate in the collimated beam, the lens L3 one focal length from the modulator, which focuses
+    # the deflected order on the mirror M3 in its focal plane, and a block that stops the undiffracted light near that plane, where the two
+    # orders are apart. A ray at the height +a returns at -a, so that the back-reflection retraces the incoming beam at any frequency of the
+    # modulator. The forward tones are drawn solid, the backward ones dashed, each in its color, with arrowheads along them
+    ax2.set_gid("decoration")
+    ax2.set_axis_off()
+    yc = 1.4
+    ax2.set(xlim=(-0.05, 10.55), ylim=(0.12, yc + 3.22))
+    ax2.set_aspect("equal")
+    kw = dict(boxstyle="round,pad=0.03", lw=0.8, ec=style.INK)
+    text = dict(fontsize=style.TEXT_MIN_PT, ha="center")
+    red = matplotlib.colors.to_rgb(style.COLOR["lattice light"])
+    head = style.BEAM_HEAD
+    plate = dict(fc="#DDEEF8", ec=style.FRAME, lw=0.6, zorder=3)
+    xm, yr, xe = 0.42, yc + 2.05, 1.0             # the mirrors M1 and M2 above each other, the row of the laser, and the modulator's face
+    source = os.path.join(root, "13_second_drive", "results", "final.json")
+    mod = O.load(os.path.dirname(source), "final.json")["lines"]["D2"]["modulators"]
+    f1, f2, fa, Rb = 1e-3 * mod["eom_MHz"], 1e-3 * mod["second_tone_MHz"], 1e-3 * mod["aom_MHz"], mod["backward_power_ratio"]
+    power = lambda n, m: float(jv(n, mod["beta"]) * jv(m, mod["second_beta"])) ** 2         # of the line n f_EOM + m f_2 over that of the laser
+    TONES = (("control", "F = 2 repumper", (0, 0), 0.075), ("F = 1 repumper", "probe", (1, 0), 0.15), ("dark-state pump", "dark-state pump", (0, 1), 0.215))   # the tones of
+    # each line of the modulator, forward and backward, and their height above and below the axis. The power of a tone falls by FIBER at each entry into the hollow core and by
+    # AOM at each pass of the acousto-optic modulator, and no other loss is drawn: AOM^2 FIBER = 0.51 of the forward light returns to the atoms, the R = 0.5 of the model
+    FIBER, AOM = 0.70, 0.85
+    width = lambda p: WIDTH_PER_DECADE * np.log10(p / NO_WIDTH)                                  # points
+    WIDTH_PER_DECADE, NO_WIDTH = 0.6, 1e-4
+    boxes = (("EOM\nf$_{EOM}$, f$_2$", xe, 2.0), ("optical\nisolator", 2.72, 3.42), ("laser\n780 nm", 3.92, 4.62))
+    for label, x0, x1 in boxes:
+        ax2.add_patch(FancyBboxPatch((x0, yr - 0.33), x1 - x0, 0.66, fc="white", **kw))
+        ax2.text(0.5 * (x0 + x1), yr, label, va="center", **text)
+    pad = 0.03                                                          # the round boxes extend pad beyond their corners
+    for x0, x1 in ((2.0 + pad, 2.72 - pad), (3.42 + pad, 3.92 - pad)):     # the carrier alone, from the laser to the modulator
+        ax2.plot([x0, x1], [yr - 0.075] * 2, color=style.COLOR["control"], lw=width(1.0), solid_capstyle="butt")
+        ax2.plot([0.5 * (x0 + x1)], [yr - 0.075], marker="<", color=style.COLOR["control"], **head)
+    for i, (_, tone, order, h) in enumerate(TONES):                        # the light that has come back, through the modulator to the isolator, which stops it
+        ax2.plot([2.0 + pad, 2.72 - pad], [yr + h] * 2, color=style.COLOR[tone], lw=width(AOM ** 2 * FIBER ** 2 * power(*order)), ls=style.DASHED, solid_capstyle="butt", zorder=3)
+        ax2.plot([2.22 + 0.14 * i], [yr + h], marker=">", color=style.COLOR[tone], **dict(head, ms=4.0))
+
+    def mirror(c, s, back, half=0.36, n=7):
+        """a mirror centered at c along the unit vector s, hatched on its back side, toward the unit vector back"""
+        c, s, back = np.asarray(c), np.asarray(s), np.asarray(back)
+        ax2.plot(*np.transpose([c - half * s, c + half * s]), color=style.INK, lw=2.0, solid_capstyle="butt", zorder=4)
+        for f in np.linspace(-half + 0.03, half - 0.03, n):
+            p0 = c + f * s + 0.03 * back
+            ax2.plot(*np.transpose([p0, p0 + 0.1 * back + 0.06 * s]), color=style.INK, lw=0.5)
+
+    # M1 turns the row down and M2 turns it along the fiber: a tone at the height yc + h on the axis runs down at x = xm - h and along the
+    # row at the height yr - h, so that the forward tones (h > 0) lie below the middle of the row and the backward ones above it
+    r2 = np.sqrt(0.5)
+    mirror((xm, yr), (r2, r2), (-r2, r2))
+    mirror((xm, yc), (r2, -r2), (-r2, -r2))
+    ax2.text(xm - 0.32, yr + 0.02, "M1", ha="right", va="center", fontsize=style.TEXT_MIN_PT)
+    ax2.text(xm + 0.34, yc - 0.38, "M2", ha="left", va="top", fontsize=style.TEXT_MIN_PT)
+    xd1, xl1, xf0, xf1, xl2, xd2, xa0, xa1 = 2.62, 3.2, 3.55, 6.45, 6.8, 7.38, 7.9, 8.7
+    for x, label in ((1.45, "λ/2"), (1.85, "λ/4")):        # the plates that set the polarization of the forward beam
+        ax2.add_patch(Rectangle((x - 0.035, yc - 0.4), 0.07, 0.8, **plate))
+        ax2.text(x, yc + 0.47, label, va="bottom", **text)
+    lens = dict(width=0.16, height=1.1, fc="#DDEEF8", ec=style.FRAME, lw=0.6)
+    for x, label in ((xl1, "L1"), (xl2, "L2")):
+        ax2.add_patch(Ellipse((x, yc), **lens))
+        ax2.text(x, yc + 0.6, label, va="bottom", **text)
+    for x, s in ((xd1, 1), (xd2, -1)):     # the dichroic mirrors: plates at 45 degrees that reflect the 1064 nm lattice beams into the
+        u, n = np.array([1.0, s]) / np.sqrt(2), np.array([-s, 1.0]) / np.sqrt(2)          # fiber and pass the 795 nm light
+        c = np.array([x, yc])
+        ax2.add_patch(Polygon([c + a * 0.42 * u + b * 0.06 * n for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True,
+                              fc="#C8D8E8", ec=style.FRAME, lw=0.7, zorder=3))
+        ax2.plot([x, x], [yc - 1.2, yc], color=style.COLOR["lattice light"], lw=1.1, zorder=4)     # up to the axis of the fiber
+        ax2.plot([x], [yc - 0.7], marker="^", color=style.COLOR["lattice light"], **head)
+        ax2.text(x, yc + 0.72, "dichroic\nmirror", va="bottom", **text)
+    ax2.text(xd1 - 0.1, yc - 1.12, "1064 nm", ha="right", va="center", fontsize=style.TEXT_MIN_PT)
+    ax2.text(xd2 + 0.1, yc - 1.12, "1064 nm", ha="left", va="center", fontsize=style.TEXT_MIN_PT)
+    ax2.add_patch(Rectangle((xf0, yc - 0.5), xf1 - xf0, 1.0, fc=style.LIGHT, ec="none"))      # the hollow-core fiber and its core
+    ax2.add_patch(Rectangle((xf0, yc - 0.27), xf1 - xf0, 0.54, fc="white", ec="none"))
+    sites = np.arange(xf0 + 0.08, xf1 - 0.04, 0.11)                      # the sites of the lattice, 532 nm apart, not to scale
+    for x in sites:
+        ax2.add_patch(Ellipse((x, yc), 0.05, 0.5, fc=red + (0.28,), ec="none", zorder=1))
+    rng = np.random.default_rng(3)
+    filled = rng.choice(len(sites), 16, replace=False)
+    ax2.scatter(sites[filled], yc + rng.uniform(-0.12, 0.12, filled.size), s=5, color="#1D2B4A", lw=0, zorder=5)
+    ax2.text(0.5 * (xf0 + xf1), yc - 0.66, "hollow-core fiber, lattice sites 532 nm apart", va="top", **text)
+    ax2.add_patch(style.Arrow((3.75, yc - 1.12), (4.55, yc - 1.12), color=style.INK, lw=0.8))      # the field along the fiber
+    ax2.text(4.65, yc - 1.12, "magnetic field B, along +z", ha="left", va="center", fontsize=style.TEXT_MIN_PT)
+    ax2.plot([xd1, xd2], [yc, yc], color=style.COLOR["lattice light"], lw=0.7, zorder=4)          # the two lattice beams along the axis
+    ax2.plot([xf0 + 0.15], [yc], marker=">", color=style.COLOR["lattice light"], **head)
+    ax2.plot([xf1 - 0.15], [yc], marker="<", color=style.COLOR["lattice light"], **head)
+    ax2.add_patch(Rectangle((xa0, yc - 0.36), xa1 - xa0, 0.72, fc="#E8E8E8", ec=style.INK, lw=0.8))   # the acousto-optic modulator
+    ax2.add_patch(Rectangle((xa0, yc + 0.36), xa1 - xa0, 0.1, fc=style.MUTED, ec="none"))
+    ax2.text(0.5 * (xa0 + xa1), yc - 0.47, "AOM at |f$_A$|/2,\ndouble pass", va="top", **text)
+    # the cooling light from the modulator to the AOM, through M1 and M2, and back, with an arrowhead on each of its three legs
+    for i, (forward, backward, order, h) in enumerate(TONES):
+        p, near = power(*order), [(xe - pad, yr - h), (xm - h, yr - h), (xm - h, yc + h), (xf0, yc + h)]
+        ax2.plot(*np.transpose(near), color=style.COLOR[forward], lw=width(p), solid_capstyle="butt", solid_joinstyle="miter", zorder=3)
+        ax2.plot([xf0, xa0], [yc + h] * 2, color=style.COLOR[forward], lw=width(FIBER * p), solid_capstyle="butt", zorder=3)
+        near = [(xf0, yc - h), (xm + h, yc - h), (xm + h, yr + h), (xe - pad, yr + h)]
+        ax2.plot([xa0, xf1], [yc - h] * 2, color=style.COLOR[backward], lw=width(FIBER * AOM ** 2 * p), ls=style.DASHED, zorder=3)
+        ax2.plot(*np.transpose([(xf1, yc - h)] + near), color=style.COLOR[backward], lw=width(FIBER ** 2 * AOM ** 2 * p), ls=style.DASHED, zorder=3)
+        for x, y, marker, tone in ((0.72 + 0.09 * i, yr - h, "<", forward), (0.72 + 0.09 * i, yr + h, ">", backward), (xm - h, yc + 1.12 - 0.12 * i, "v", forward),
+                                   (xm + h, yc + 0.94 + 0.12 * i, "^", backward), (4.25 + 0.2 * i, yc + h, ">", forward), (5.75 - 0.2 * i, yc - h, "<", backward)):
+            ax2.plot([x], [y], marker=marker, color=style.COLOR[tone], **dict(head, ms=4.5))
+    # the double pass in a cat's eye. The order -1 leaves the modulator deflected by theta (exaggerated). The lens L3 stands one focal
+    # length f from it and the mirror M3 one more, both perpendicular to the deflected beam, so that each ray returns along the mirror
+    # image of its path. The quarter-wave plate stands in the collimated beam between the modulator and L3
+    tilt = np.deg2rad(14.0)
+    du, dn = np.array([np.cos(tilt), np.sin(tilt)]), np.array([-np.sin(tilt), np.cos(tilt)])
+    o, fl = np.array([xa1, yc]), 0.8
+    L, F = o + fl * du, o + 2 * fl * du                                       # the centers of the lens and of the focus on the mirror
+    ax2.add_patch(Ellipse(L, width=0.13, height=0.85, angle=np.rad2deg(tilt), fc="#DDEEF8", ec=style.FRAME, lw=0.6))
+    ax2.text(*(L + 0.47 * dn), "L3", va="bottom", **text)
+    # the undiffracted order: straight on to the lens, then parallel to the deflected beam, to the block near the focal plane
+    zero = [o, o + (fl / np.cos(tilt)) * np.array([1.0, 0.0]), F - 0.25 * du - fl * np.tan(tilt) * dn]
+    ax2.plot(*np.transpose(zero), color=style.LIGHT, lw=width((1 - AOM) * FIBER), solid_capstyle="butt", zorder=2)
+    B = zero[-1] + 0.05 * du
+    ax2.add_patch(Polygon([B + a * 0.05 * du + b * 0.12 * dn for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True,
+                          fc=style.INK, ec="none", zorder=4))                       # the block
+    ax2.text(*(B - 0.19 * dn), "block", ha="right", va="top", fontsize=style.TEXT_MIN_PT)
+    Q = o + 0.5 * fl * du                                                     # the quarter-wave plate
+    ax2.add_patch(Polygon([Q + a * 0.035 * du + b * 0.26 * dn for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True, **plate))
+    ax2.text(*(Q + 0.31 * dn), "λ/4", va="bottom", **text)
+    m0, m1 = F - 0.32 * dn, F + 0.32 * dn
+    ax2.plot([m0[0], m1[0]], [m0[1], m1[1]], color=style.INK, lw=2.0, solid_capstyle="butt", zorder=4)   # the mirror M3
+    for f in np.linspace(-0.29, 0.29, 6):
+        p0 = F + f * dn + 0.03 * du
+        p1 = p0 + 0.1 * du + 0.07 * dn
+        ax2.plot([p0[0], p1[0]], [p0[1], p1[1]], color=style.INK, lw=0.5)
+    ax2.text(*(F + 0.42 * dn), "M3", va="bottom", **text)
+    ax2.text(*(L - 0.62 * dn + 0.25 * du), "cat's eye:\nM3 at the\nfocus of L3", va="top", **text)
+    v = o - 0.215 / np.cos(tilt) * np.array([0.0, 1.0])                        # the deflection theta, from the lowest line of the
+    ax2.plot([v[0], v[0] + 0.3], [v[1], v[1]], color=style.INK, lw=0.5, ls=(0, (1.0, 1.5)))     # bundle and the direction before it
+    ax2.add_patch(matplotlib.patches.Arc(v, 0.5, 0.5, theta1=0.0, theta2=np.rad2deg(tilt), color=style.INK, lw=0.6))
+    ax2.text(v[0] + 0.3, v[1] - 0.04, "θ", va="top", **text)
+    # between the modulator and the mirror, after one pass, the carrier and the sideband shifted by f_A/2: on the way to the mirror (solid)
+    # at the heights +a, back from it (dashed) at -a, parallel to the deflected beam before the lens and through the focus after it. Each
+    # line starts on the face of the modulator (x = xa1), which the deflected beam crosses at an angle
+    ang = np.rad2deg(tilt)
+    ONE_PASS = [style.COLOR["%s, one AOM pass" % band] for band in ("carrier", "sideband")] + [style.COLOR["dark-state pump"]]
+    for order, a, color in ((o_, h_, c_) for (_, _, o_, h_), c_ in zip(TONES, ONE_PASS)):
+        for sgn, ls, rot, f in ((1, "-", ang - 90, 0.68), (-1, style.DASHED, ang + 90, 0.68)):     # heads between the plate and L3
+            start = o + sgn * a * (dn + np.tan(tilt) * du)
+            path = [start, L + sgn * a * dn, F]
+            ax2.plot(*np.transpose(path), color=color, lw=width(FIBER * AOM * power(*order)), ls=ls, solid_capstyle="butt", zorder=3)
+            ph = start + f * fl * du
+            ax2.plot([ph[0]], [ph[1]], marker=(3, 0, rot), color=color, **head)
+    # the legend, beside the row of the laser: the direction and the names of the tones in their colors, then the other lines and the widths
+    from matplotlib.offsetbox import AnnotationBbox, HPacker, TextArea
+    x0, small = 5.05, dict(fontsize=style.TEXT_MIN_PT, ha="left", va="center")
+
+    def words(x, y, pieces):
+        """a line of text at (x, y) whose pieces (text, color) have their own colors"""
+        box = HPacker(children=[TextArea(t, textprops=dict(color=c, fontsize=style.TEXT_MIN_PT)) for t, c in pieces], pad=0, sep=2.4, align="baseline")
+        ax2.add_artist(AnnotationBbox(box, (x, y), frameon=False, box_alignment=(0.0, 0.5), pad=0))
+
+    named = lambda names: [(label + ("," if i + 1 < len(names) else ""), style.COLOR[tone]) for i, (label, tone) in enumerate(names)]
+    ax2.plot([x0, x0 + 0.6], [yc + 3.06] * 2, color=style.INK, lw=0.9)
+    words(x0 + 0.75, yc + 3.06, [("forward, +z, σ⁻:", style.INK)] + named((("control", "control"), ("F = 1 repumper", "F = 1 repumper"), ("pump", "dark-state pump"))))
+    ax2.plot([x0, x0 + 0.6], [yc + 2.79] * 2, color=style.INK, lw=0.9, ls=style.DASHED)
+    words(x0 + 0.75, yc + 2.79, [("backward, −z, σ⁺, shifted by f$_A$:", style.INK)] + named((("F = 2 repumper", "F = 2 repumper"), ("probe", "probe"))))
+    ax2.text(x0 + 0.75, yc + 2.56, "and the returned pump. All end at the optical isolator", **small)
+    for i, color in enumerate(ONE_PASS[:2]):
+        ax2.plot([x0 + 0.32 * i, x0 + 0.32 * i + 0.28], [yc + 2.28] * 2, color=color, lw=1.4)
+    ax2.text(x0 + 0.75, yc + 2.28, "carrier and sideband after one pass of the AOM", **small)
+    ax2.plot([x0, x0 + 0.6], [yc + 2.01] * 2, color=style.LIGHT, lw=width((1 - AOM) * FIBER))
+    ax2.text(x0 + 0.75, yc + 2.01, "light that the AOM does not diffract, stopped by the block", **small)
+    ax2.plot([x0, x0 + 0.6], [yc + 1.74] * 2, color=style.COLOR["lattice light"], lw=0.9)
+    ax2.text(x0 + 0.75, yc + 1.74, "the two 1064 nm lattice beams", **small)
+    ax2.text(x0, yc + 1.46, "line width ∝ log of the power, laser = 1", **small)
+    for i in range(4):                                                   # sample widths at 1 to 1e-3 of the power of the laser
+        ax2.plot([x0 + 3.56 + 0.49 * i, x0 + 3.8 + 0.49 * i], [yc + 1.46] * 2, color=style.INK, lw=width(10.0 ** -i), solid_capstyle="butt")
+        ax2.text(x0 + 3.68 + 0.49 * i, yc + 1.36, ("1", "10⁻¹", "10⁻²", "10⁻³")[i], fontsize=style.TEXT_MIN_PT, ha="center", va="top")
+    return f1, f2, fa, Rb, power
+
+
 def setup_figure(root):
     """the apparatus behind the simulation, from config.py: (a) the optics of the cooling light of the design to build now (chapter 13, the D2 line), across the width
     of the figure, every line as wide as the logarithm of the power of its tone there; (b) the loading of the atoms from the molasses into the fiber by the moving lattice,
@@ -1427,180 +1608,10 @@ def setup_figure(root):
     cax.tick_params(labelsize=style.TEXT_MIN_PT)
     for side in ("top", "right"):
         cax.spines[side].set_visible(True)
-    # (a) the optics, not to scale. One laser, an optical isolator and an electro-optic modulator in a row; the two mirrors M1 and M2 that steer
-    # the beam into the fiber and set its position and its angle at the fiber end; a half-wave and a quarter-wave plate on the 795 nm path
-    # alone, which make the forward beam sigma- at the atoms and leave the lattice light linear; the dichroic mirrors that send the 1064 nm
-    # lattice beams into both ends of the fiber and pass the 795 nm light; the lenses L1 and L2 at the ends of the fiber; the hollow-core
-    # fiber with the atoms in the lattice of period 532 nm, along the field B; and the double pass of the back-reflection in a cat's eye: the
-    # acousto-optic modulator, a quarter-wave plate in the collimated beam, the lens L3 one focal length from the modulator, which focuses
-    # the deflected order on the mirror M3 in its focal plane, and a block that stops the undiffracted light near that plane, where the two
-    # orders are apart. A ray at the height +a returns at -a, so that the back-reflection retraces the incoming beam at any frequency of the
-    # modulator. The forward tones are drawn solid, the backward ones dashed, each in its color, with arrowheads along them
     ax2 = fig.add_axes([0.02, A_BOTTOM, 0.96, 0.995 - A_BOTTOM])
-    ax2.set_gid("decoration")
-    ax2.set_axis_off()
-    yc = 1.4
-    ax2.set(xlim=(-0.05, 10.55), ylim=(0.12, yc + 3.22))
-    ax2.set_aspect("equal")
-    kw = dict(boxstyle="round,pad=0.03", lw=0.8, ec=style.INK)
-    text = dict(fontsize=style.TEXT_MIN_PT, ha="center")
-    red = matplotlib.colors.to_rgb(style.COLOR["lattice light"])
-    head = style.BEAM_HEAD
-    plate = dict(fc="#DDEEF8", ec=style.FRAME, lw=0.6, zorder=3)
-    xm, yr, xe = 0.42, yc + 2.05, 1.0             # the mirrors M1 and M2 above each other, the row of the laser, and the modulator's face
-    source = os.path.join(root, "13_second_drive", "results", "final.json")
-    mod = O.load(os.path.dirname(source), "final.json")["lines"]["D2"]["modulators"]
-    f1, f2, fa, Rb = 1e-3 * mod["eom_MHz"], 1e-3 * mod["second_tone_MHz"], 1e-3 * mod["aom_MHz"], mod["backward_power_ratio"]
-    power = lambda n, m: float(jv(n, mod["beta"]) * jv(m, mod["second_beta"])) ** 2         # of the line n f_EOM + m f_2 over that of the laser
-    TONES = (("control", "F = 2 repumper", (0, 0), 0.075), ("F = 1 repumper", "probe", (1, 0), 0.15), ("dark-state pump", "dark-state pump", (0, 1), 0.215))   # the tones of
-    # each line of the modulator, forward and backward, and their height above and below the axis. The power of a tone falls by FIBER at each entry into the hollow core and by
-    # AOM at each pass of the acousto-optic modulator, and no other loss is drawn: AOM^2 FIBER = 0.51 of the forward light returns to the atoms, the R = 0.5 of the model
-    FIBER, AOM = 0.70, 0.85
-    width = lambda p: WIDTH_PER_DECADE * np.log10(p / NO_WIDTH)                                  # points
-    WIDTH_PER_DECADE, NO_WIDTH = 0.6, 1e-4
-    boxes = (("EOM\nf$_{EOM}$ and f$_2$", xe, 2.0), ("optical\nisolator", 2.72, 3.42), ("laser\n780 nm", 3.92, 4.62))
-    for label, x0, x1 in boxes:
-        ax2.add_patch(FancyBboxPatch((x0, yr - 0.33), x1 - x0, 0.66, fc="white", **kw))
-        ax2.text(0.5 * (x0 + x1), yr, label, va="center", **text)
-    pad = 0.03                                                          # the round boxes extend pad beyond their corners
-    for x0, x1 in ((2.0 + pad, 2.72 - pad), (3.42 + pad, 3.92 - pad)):     # the carrier alone, from the laser to the modulator
-        ax2.plot([x0, x1], [yr - 0.075] * 2, color=style.COLOR["control"], lw=width(1.0), solid_capstyle="butt")
-        ax2.plot([0.5 * (x0 + x1)], [yr - 0.075], marker="<", color=style.COLOR["control"], **head)
-    for i, (_, tone, order, h) in enumerate(TONES):                        # the light that has come back, through the modulator to the isolator, which stops it
-        ax2.plot([2.0 + pad, 2.72 - pad], [yr + h] * 2, color=style.COLOR[tone], lw=width(AOM ** 2 * FIBER ** 2 * power(*order)), ls=style.DASHED, solid_capstyle="butt", zorder=3)
-        ax2.plot([2.22 + 0.14 * i], [yr + h], marker=">", color=style.COLOR[tone], **dict(head, ms=4.0))
-
-    def mirror(c, s, back, half=0.36, n=7):
-        """a mirror centered at c along the unit vector s, hatched on its back side, toward the unit vector back"""
-        c, s, back = np.asarray(c), np.asarray(s), np.asarray(back)
-        ax2.plot(*np.transpose([c - half * s, c + half * s]), color=style.INK, lw=2.0, solid_capstyle="butt", zorder=4)
-        for f in np.linspace(-half + 0.03, half - 0.03, n):
-            p0 = c + f * s + 0.03 * back
-            ax2.plot(*np.transpose([p0, p0 + 0.1 * back + 0.06 * s]), color=style.INK, lw=0.5)
-
-    # M1 turns the row down and M2 turns it along the fiber: a tone at the height yc + h on the axis runs down at x = xm - h and along the
-    # row at the height yr - h, so that the forward tones (h > 0) lie below the middle of the row and the backward ones above it
-    r2 = np.sqrt(0.5)
-    mirror((xm, yr), (r2, r2), (-r2, r2))
-    mirror((xm, yc), (r2, -r2), (-r2, -r2))
-    ax2.text(xm - 0.32, yr + 0.02, "M1", ha="right", va="center", fontsize=style.TEXT_MIN_PT)
-    ax2.text(xm + 0.34, yc - 0.38, "M2", ha="left", va="top", fontsize=style.TEXT_MIN_PT)
-    xd1, xl1, xf0, xf1, xl2, xd2, xa0, xa1 = 2.62, 3.2, 3.55, 6.45, 6.8, 7.38, 7.9, 8.7
-    for x, label in ((1.45, "λ/2"), (1.85, "λ/4")):        # the plates that set the polarization of the forward beam
-        ax2.add_patch(Rectangle((x - 0.035, yc - 0.4), 0.07, 0.8, **plate))
-        ax2.text(x, yc + 0.47, label, va="bottom", **text)
-    lens = dict(width=0.16, height=1.1, fc="#DDEEF8", ec=style.FRAME, lw=0.6)
-    for x, label in ((xl1, "L1"), (xl2, "L2")):
-        ax2.add_patch(Ellipse((x, yc), **lens))
-        ax2.text(x, yc + 0.6, label, va="bottom", **text)
-    for x, s in ((xd1, 1), (xd2, -1)):     # the dichroic mirrors: plates at 45 degrees that reflect the 1064 nm lattice beams into the
-        u, n = np.array([1.0, s]) / np.sqrt(2), np.array([-s, 1.0]) / np.sqrt(2)          # fiber and pass the 795 nm light
-        c = np.array([x, yc])
-        ax2.add_patch(Polygon([c + a * 0.42 * u + b * 0.06 * n for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True,
-                              fc="#C8D8E8", ec=style.FRAME, lw=0.7, zorder=3))
-        ax2.plot([x, x], [yc - 1.2, yc], color=style.COLOR["lattice light"], lw=1.1, zorder=4)     # up to the axis of the fiber
-        ax2.plot([x], [yc - 0.7], marker="^", color=style.COLOR["lattice light"], **head)
-        ax2.text(x, yc + 0.72, "dichroic\nmirror", va="bottom", **text)
-    ax2.text(xd1 - 0.1, yc - 1.12, "1064 nm", ha="right", va="center", fontsize=style.TEXT_MIN_PT)
-    ax2.text(xd2 + 0.1, yc - 1.12, "1064 nm", ha="left", va="center", fontsize=style.TEXT_MIN_PT)
-    ax2.add_patch(Rectangle((xf0, yc - 0.5), xf1 - xf0, 1.0, fc=style.LIGHT, ec="none"))      # the hollow-core fiber and its core
-    ax2.add_patch(Rectangle((xf0, yc - 0.27), xf1 - xf0, 0.54, fc="white", ec="none"))
-    sites = np.arange(xf0 + 0.08, xf1 - 0.04, 0.11)                      # the sites of the lattice, 532 nm apart, not to scale
-    for x in sites:
-        ax2.add_patch(Ellipse((x, yc), 0.05, 0.5, fc=red + (0.28,), ec="none", zorder=1))
-    rng = np.random.default_rng(3)
-    filled = rng.choice(len(sites), 16, replace=False)
-    ax2.scatter(sites[filled], yc + rng.uniform(-0.12, 0.12, filled.size), s=5, color="#1D2B4A", lw=0, zorder=5)
-    ax2.text(0.5 * (xf0 + xf1), yc - 0.66, "hollow-core fiber, lattice sites 532 nm apart", va="top", **text)
-    ax2.add_patch(style.Arrow((3.75, yc - 1.12), (4.55, yc - 1.12), color=style.INK, lw=0.8))      # the field along the fiber
-    ax2.text(4.65, yc - 1.12, "magnetic field B, along +z", ha="left", va="center", fontsize=style.TEXT_MIN_PT)
-    ax2.plot([xd1, xd2], [yc, yc], color=style.COLOR["lattice light"], lw=0.7, zorder=4)          # the two lattice beams along the axis
-    ax2.plot([xf0 + 0.15], [yc], marker=">", color=style.COLOR["lattice light"], **head)
-    ax2.plot([xf1 - 0.15], [yc], marker="<", color=style.COLOR["lattice light"], **head)
-    ax2.add_patch(Rectangle((xa0, yc - 0.36), xa1 - xa0, 0.72, fc="#E8E8E8", ec=style.INK, lw=0.8))   # the acousto-optic modulator
-    ax2.add_patch(Rectangle((xa0, yc + 0.36), xa1 - xa0, 0.1, fc=style.MUTED, ec="none"))
-    ax2.text(0.5 * (xa0 + xa1), yc - 0.47, "AOM at |f$_A$|/2,\ndouble pass", va="top", **text)
-    # the cooling light from the modulator to the AOM, through M1 and M2, and back, with an arrowhead on each of its three legs
-    for i, (forward, backward, order, h) in enumerate(TONES):
-        p, near = power(*order), [(xe - pad, yr - h), (xm - h, yr - h), (xm - h, yc + h), (xf0, yc + h)]
-        ax2.plot(*np.transpose(near), color=style.COLOR[forward], lw=width(p), solid_capstyle="butt", solid_joinstyle="miter", zorder=3)
-        ax2.plot([xf0, xa0], [yc + h] * 2, color=style.COLOR[forward], lw=width(FIBER * p), solid_capstyle="butt", zorder=3)
-        near = [(xf0, yc - h), (xm + h, yc - h), (xm + h, yr + h), (xe - pad, yr + h)]
-        ax2.plot([xa0, xf1], [yc - h] * 2, color=style.COLOR[backward], lw=width(FIBER * AOM ** 2 * p), ls=style.DASHED, zorder=3)
-        ax2.plot(*np.transpose([(xf1, yc - h)] + near), color=style.COLOR[backward], lw=width(FIBER ** 2 * AOM ** 2 * p), ls=style.DASHED, zorder=3)
-        for x, y, marker, tone in ((0.72 + 0.09 * i, yr - h, "<", forward), (0.72 + 0.09 * i, yr + h, ">", backward), (xm - h, yc + 1.12 - 0.12 * i, "v", forward),
-                                   (xm + h, yc + 0.94 + 0.12 * i, "^", backward), (4.25 + 0.2 * i, yc + h, ">", forward), (5.75 - 0.2 * i, yc - h, "<", backward)):
-            ax2.plot([x], [y], marker=marker, color=style.COLOR[tone], **dict(head, ms=4.5))
-    # the double pass in a cat's eye. The order -1 leaves the modulator deflected by theta (exaggerated). The lens L3 stands one focal
-    # length f from it and the mirror M3 one more, both perpendicular to the deflected beam, so that each ray returns along the mirror
-    # image of its path. The quarter-wave plate stands in the collimated beam between the modulator and L3
-    tilt = np.deg2rad(14.0)
-    du, dn = np.array([np.cos(tilt), np.sin(tilt)]), np.array([-np.sin(tilt), np.cos(tilt)])
-    o, fl = np.array([xa1, yc]), 0.8
-    L, F = o + fl * du, o + 2 * fl * du                                       # the centers of the lens and of the focus on the mirror
-    ax2.add_patch(Ellipse(L, width=0.13, height=0.85, angle=np.rad2deg(tilt), fc="#DDEEF8", ec=style.FRAME, lw=0.6))
-    ax2.text(*(L + 0.47 * dn), "L3", va="bottom", **text)
-    # the undiffracted order: straight on to the lens, then parallel to the deflected beam, to the block near the focal plane
-    zero = [o, o + (fl / np.cos(tilt)) * np.array([1.0, 0.0]), F - 0.25 * du - fl * np.tan(tilt) * dn]
-    ax2.plot(*np.transpose(zero), color=style.LIGHT, lw=width((1 - AOM) * FIBER), solid_capstyle="butt", zorder=2)
-    B = zero[-1] + 0.05 * du
-    ax2.add_patch(Polygon([B + a * 0.05 * du + b * 0.12 * dn for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True,
-                          fc=style.INK, ec="none", zorder=4))                       # the block
-    ax2.text(*(B - 0.19 * dn), "block", ha="right", va="top", fontsize=style.TEXT_MIN_PT)
-    Q = o + 0.5 * fl * du                                                     # the quarter-wave plate
-    ax2.add_patch(Polygon([Q + a * 0.035 * du + b * 0.26 * dn for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True, **plate))
-    ax2.text(*(Q + 0.31 * dn), "λ/4", va="bottom", **text)
-    m0, m1 = F - 0.32 * dn, F + 0.32 * dn
-    ax2.plot([m0[0], m1[0]], [m0[1], m1[1]], color=style.INK, lw=2.0, solid_capstyle="butt", zorder=4)   # the mirror M3
-    for f in np.linspace(-0.29, 0.29, 6):
-        p0 = F + f * dn + 0.03 * du
-        p1 = p0 + 0.1 * du + 0.07 * dn
-        ax2.plot([p0[0], p1[0]], [p0[1], p1[1]], color=style.INK, lw=0.5)
-    ax2.text(*(F + 0.42 * dn), "M3", va="bottom", **text)
-    ax2.text(*(L - 0.62 * dn + 0.25 * du), "cat's eye:\nM3 at the\nfocus of L3", va="top", **text)
-    v = o - 0.215 / np.cos(tilt) * np.array([0.0, 1.0])                        # the deflection theta, from the lowest line of the
-    ax2.plot([v[0], v[0] + 0.3], [v[1], v[1]], color=style.INK, lw=0.5, ls=(0, (1.0, 1.5)))     # bundle and the direction before it
-    ax2.add_patch(matplotlib.patches.Arc(v, 0.5, 0.5, theta1=0.0, theta2=np.rad2deg(tilt), color=style.INK, lw=0.6))
-    ax2.text(v[0] + 0.3, v[1] - 0.04, "θ", va="top", **text)
-    # between the modulator and the mirror, after one pass, the carrier and the sideband shifted by f_A/2: on the way to the mirror (solid)
-    # at the heights +a, back from it (dashed) at -a, parallel to the deflected beam before the lens and through the focus after it. Each
-    # line starts on the face of the modulator (x = xa1), which the deflected beam crosses at an angle
-    ang = np.rad2deg(tilt)
-    ONE_PASS = [style.COLOR["%s, one AOM pass" % band] for band in ("carrier", "sideband")] + [style.COLOR["dark-state pump"]]
-    for order, a, color in ((o_, h_, c_) for (_, _, o_, h_), c_ in zip(TONES, ONE_PASS)):
-        for sgn, ls, rot, f in ((1, "-", ang - 90, 0.68), (-1, style.DASHED, ang + 90, 0.68)):     # heads between the plate and L3
-            start = o + sgn * a * (dn + np.tan(tilt) * du)
-            path = [start, L + sgn * a * dn, F]
-            ax2.plot(*np.transpose(path), color=color, lw=width(FIBER * AOM * power(*order)), ls=ls, solid_capstyle="butt", zorder=3)
-            ph = start + f * fl * du
-            ax2.plot([ph[0]], [ph[1]], marker=(3, 0, rot), color=color, **head)
-    # the legend, beside the row of the laser: the direction and the names of the tones in their colors, then the other lines and the widths
-    from matplotlib.offsetbox import AnnotationBbox, HPacker, TextArea
-    x0, small = 5.05, dict(fontsize=style.TEXT_MIN_PT, ha="left", va="center")
-
-    def words(x, y, pieces):
-        """a line of text at (x, y) whose pieces (text, color) have their own colors"""
-        box = HPacker(children=[TextArea(t, textprops=dict(color=c, fontsize=style.TEXT_MIN_PT)) for t, c in pieces], pad=0, sep=0, align="baseline")
-        ax2.add_artist(AnnotationBbox(box, (x, y), frameon=False, box_alignment=(0.0, 0.5), pad=0))
-
-    named = lambda names: [q for i, (label, tone) in enumerate(names) for q in (((", " if i else ""), style.INK), (label, style.COLOR[tone]))]
-    ax2.plot([x0, x0 + 0.6], [yc + 3.06] * 2, color=style.INK, lw=0.9)
-    words(x0 + 0.75, yc + 3.06, [("forward, +z, σ⁻:\u00a0", style.INK)] + named((("control", "control"), ("F = 1 repumper", "F = 1 repumper"), ("pump", "dark-state pump"))))
-    ax2.plot([x0, x0 + 0.6], [yc + 2.79] * 2, color=style.INK, lw=0.9, ls=style.DASHED)
-    words(x0 + 0.75, yc + 2.79, [("backward, −z, σ⁺, shifted by f$_A$:", style.INK), ("\u00a0", style.INK)] + named((("F = 2 repumper", "F = 2 repumper"), ("probe", "probe"))))
-    ax2.text(x0 + 0.75, yc + 2.56, "and the returned pump. All end at the optical isolator", **small)
-    for i, color in enumerate(ONE_PASS[:2]):
-        ax2.plot([x0 + 0.32 * i, x0 + 0.32 * i + 0.28], [yc + 2.28] * 2, color=color, lw=1.4)
-    ax2.text(x0 + 0.75, yc + 2.28, "carrier and sideband after one pass of the AOM", **small)
-    ax2.plot([x0, x0 + 0.6], [yc + 2.01] * 2, color=style.LIGHT, lw=width((1 - AOM) * FIBER))
-    ax2.text(x0 + 0.75, yc + 2.01, "light that the AOM does not diffract, stopped by the block", **small)
-    ax2.plot([x0, x0 + 0.6], [yc + 1.74] * 2, color=style.COLOR["lattice light"], lw=0.9)
-    ax2.text(x0 + 0.75, yc + 1.74, "the two 1064 nm lattice beams", **small)
-    ax2.text(x0, yc + 1.46, "line width ∝ logarithm of the power, laser = 1:", **small)
-    for i in range(4):                                                   # sample widths at 1 to 1e-3 of the power of the laser
-        ax2.plot([x0 + 3.45 + 0.52 * i, x0 + 3.7 + 0.52 * i], [yc + 1.46] * 2, color=style.INK, lw=width(10.0 ** -i), solid_capstyle="butt")
-        ax2.text(x0 + 3.575 + 0.52 * i, yc + 1.36, ("1", "10⁻¹", "10⁻²", "10⁻³")[i], fontsize=style.TEXT_MIN_PT, ha="center", va="top")
+    f1, f2, fa, Rb, power = optics_axes(ax2, root)
     style.panel(ax2, "a", x=0.02, y=0.985)
+    source = os.path.join(root, "13_second_drive", "results", "final.json")
     # the spectra of the two beams at the atoms: the lines n f_EOM + m f_2 of the two drives, of power J_n(beta)^2 J_m(beta_2)^2 forward and R times that backward, shifted by f_A,
     # in two windows of one axis, around the control and around the lines near the ground hyperfine splitting
     hw = 0.5 * 20e-3                                     # the half width (GHz) of the resolution, a scanning Fabry-Perot interferometer

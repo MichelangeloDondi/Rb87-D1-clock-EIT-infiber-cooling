@@ -615,8 +615,8 @@ PARTS = (
      ("08_cloud", "09_radial_motion", "10_trajectories")),
     ("Part IV. The D2 line and optical pumping",
      "The same four tones on the D2 line, compared with the D1 line on the axis and in the moving cloud. Further light then empties |1,0⟩ and "
-     "|1,+1⟩ into the clock pair. The values are those of the moving cloud, on the D2 line for chapter 11 and on the D1 line with the pump at "
-     "the clock field for chapters 12 and 13.",
+     "|1,+1⟩ into the clock pair. The values are those of the moving cloud, on the D2 line for chapters 11 and 13 and on the D1 line with the "
+     "pump laser for chapter 12.",
      ("11_d2_line", "12_pump_laser", "13_second_drive")),
     ("Part V. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "

@@ -1,0 +1,430 @@
+"""The figures of the first page that show results of several chapters side by side, all from the files that the chapters and the tools store:
+
+    designs_figure(root)        images/designs.png       the light of the three designs, and their <n> when the field along the fiber errs
+    clouds_figure(root)         images/clouds.png        <n> of the eight final clouds, what the Raman pulse reads of them, and the atoms that reach the axial ground level
+    assumptions_figure(root)    images/assumptions.png   how <n> of the clouds changes when one assumption on the apparatus or on the start changes
+    limits_figure(root)         images/limits.png        by how much each source of residual heat raises <n>
+"""
+import json
+import os
+import numpy as np
+from matplotlib.lines import Line2D
+from matplotlib.patches import Ellipse, FancyBboxPatch, Rectangle
+from . import optimize as O, structure, style, trap
+from . import level_scheme as LS
+from .figures import _sci_text, designs, optics_axes, save
+
+INK, SMALL = {"D1": style.COLOR["master equation"], "D2": style.COLOR["D2 line"]}, dict(fontsize=style.TEXT_MIN_PT)
+LOOKS = {"now": dict(color=INK["D2"], ls="-", marker="s"), "model": dict(color=INK["D1"], ls=style.DASHED, marker="o", mfc="white"), "later": dict(color=INK["D1"], ls="-", marker="D")}
+
+
+DESIGNS = {"now": "to build now, on the D2 line", "model": "the model system, on the D1 line", "later": "for the long term, on both lines"}
+
+
+def _load(root, chapter, name):
+    return O.load(os.path.join(root, chapter, "results"), name)
+
+
+def field_errors(root):
+    """{design: [(error of the field along the fiber in G, <n> between 7 and 10 ms, its standard error)]} with every tone held"""
+    row = lambda r: (r["error_G"], r["n_window"], r["sem_window"])
+    q = _load(root, "12_pump_laser", "field.json")["lines"]["D1"]
+    base = min((r for r in q if r["name"] == "with the pump"), key=lambda r: abs(r["B_G"] - 3.229))
+    later = [(r["B_G"] - base["B_G"], r["n_window"], r["sem_window"]) for r in q if r["name"] == "tones held"] + [(0.0, base["n_window"], base["sem_window"])]
+    return {k: sorted(v) for k, v in {"now": [row(r) for r in _load(root, "13_second_drive", "field.json")["lines"]["D2"]],
+                                      "model": [row(r) for r in _load(root, "11_d2_line", "cloud_field.json")["clouds"]["D1"]], "later": later}.items()}
+
+
+def designs_figure(root):
+    """(a to c) the light of the three designs: the lasers, the two modulators and the tones that each beam carries into the fiber, in the colors of the level schemes;
+    (d) <n> of the moving cloud when the field along the fiber errs and every tone is held"""
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 8.6 * style.CM))
+    style.setup()
+    ax = fig.add_axes([0.004, 0.0, 0.6, 1.0])
+    ax.set_gid("decoration")
+    ax.set_axis_off()
+    ax.set(xlim=(0, 10.68), ylim=(0, 8.6))                                       # centimeters
+    rows = {k: q for k, (_, q) in designs(root).items()}
+    text = dict(ha="center", va="center", **SMALL)
+
+    def box(x, y, w, h, label, **kw):
+        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.02", fc=kw.pop("fc", "white"), ec=style.INK, lw=0.7, zorder=5))
+        ax.text(x, y, label, zorder=6, linespacing=1.05, **text)
+
+    def beam(x0, x1, y, tone, **kw):
+        ax.plot([x0, x1], [y, y], color=style.COLOR[tone], lw=1.1, ls="-" if x1 > x0 else style.DASHED, solid_capstyle="butt", zorder=3, **kw)
+        ax.plot([x0 + 0.62 * (x1 - x0)], [y], marker=">" if x1 > x0 else "<", color=style.COLOR[tone], ms=3.6, ls="none", zorder=4)
+
+    for k, (key, laser, drives) in enumerate((("now", "780 nm", ("f$_{EOM}$", "f$_2$")), ("model", "795 nm", ("f$_{EOM}$",)), ("later", "795 nm", ("f$_{EOM}$",)))):
+        y, x = 7.05 - 2.75 * k, np.array(rows[key]["x"])
+        style.panel(ax, "abc"[k], x=0.028, y=(y + 0.95) / 8.6)
+        ax.plot([0.95, 1.75], [y + 1.09] * 2, lw=1.2, ms=4, **LOOKS[key])
+        ax.text(1.95, y + 1.09, DESIGNS[key], ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1)
+        tones = [("control", -0.10), ("F = 1 repumper", -0.22)] + ([("dark-state pump", -0.34)] if key == "now" else [])
+        back = [("F = 2 repumper", 0.02), ("probe", 0.14)]
+        box(0.85, y - 0.05, 1.15, 0.72, "laser\n" + laser)
+        ax.plot([1.45, 2.25], [y - 0.10] * 2, color=style.COLOR["control"], lw=1.1, zorder=3)
+        box(2.75, y - 0.05, 0.98, 0.72, "EOM")
+        for i, f in enumerate(drives):                                                       # the drives of the modulator
+            xd = 2.75 + (0.0 if len(drives) == 1 else (-0.34, 0.34)[i])
+            ax.add_patch(style.Arrow((xd, y - 0.88), (xd, y - 0.43), color=style.MUTED, lw=0.8))
+            ax.text(xd, y - 1.02, f, color=style.INK, **text)
+        for x0, x1 in ((4.35, 7.65),):                                                       # the fiber, its core and the lattice
+            ax.add_patch(Rectangle((x0, y - 0.64), x1 - x0, 1.18, fc=style.LIGHT, ec="none", zorder=1))
+            ax.add_patch(Rectangle((x0, y - 0.45), x1 - x0, 0.80, fc="white", ec="none", zorder=1))
+            for s in np.arange(x0 + 0.12, x1 - 0.05, 0.2):
+                ax.add_patch(Ellipse((s, y - 0.05), 0.09, 0.68, fc=style.COLOR["lattice light"], alpha=0.22, ec="none", zorder=2))
+        aom = 8.85
+        box(aom, y - 0.05, 1.34, 0.72, "AOM\n%.0f MHz" % (abs(x[4]) / 2), fc="#E8E8E8")
+        for tone, h in tones:
+            beam(3.26, aom - 0.69, y + h, tone)
+        for tone, h in back:
+            beam(aom - 0.69, 3.26, y + h, tone)
+        field = "%.2f G" % x[6] if x[6] > 1 else "%.0f mG" % (1e3 * x[6])
+        ax.text(6.0, y - 0.86, "B = %s" % field, ha="center", va="center", **SMALL)
+        if key == "later":                                                                  # the pump enters the far end of the fiber, beside the double pass
+            box(8.85, y + 0.98, 1.34, 0.62, "laser\n780 nm")
+            ax.plot([8.16, 7.95, 7.95, 4.35], [y + 0.98, y + 0.98, y + 0.26, y + 0.26], color=style.COLOR["dark-state pump"], lw=1.1, ls=style.DASHED, zorder=3)
+            ax.plot([5.2], [y + 0.26], marker="<", color=style.COLOR["dark-state pump"], ms=3.6, ls="none", zorder=4)
+    names = (("control", "control"), ("F = 1 repumper", "F = 1 repumper"), ("dark-state pump", "pump"), ("F = 2 repumper", "F = 2 repumper"), ("probe", "probe"))
+    bx = fig.add_axes([0.70, 0.32, 0.285, 0.58])
+    for key, points in field_errors(root).items():
+        e, n, s = np.array(points).T
+        bx.errorbar(e, 100 * n, yerr=100 * s, lw=style.DATA_PT, ms=4, capsize=1.5, zorder=3, **LOOKS[key])
+    bx.set_xscale("symlog", linthresh=0.01, linscale=0.45)
+    bx.set(xlim=(-1.6, 1.6), ylim=(0, 6.6), xlabel="error of the field along the fiber (G)", ylabel="⟨n⟩ from 7 to 10 ms (10⁻²)")
+    bx.set_xticks([-1, -0.1, 0, 0.1, 1], ["−1", "−0.1", "0", "0.1", "1"])
+    bx.xaxis.set_minor_locator(style.plt.FixedLocator([-0.01, 0.01]))
+    style.panel(bx, "d", y=1.04)
+    fig.legend([Line2D([], [], color=style.COLOR[t], lw=1.1, ls=style.DASHED if t in ("F = 2 repumper", "probe") else "-") for t, _ in names], [n for _, n in names], loc="lower left",
+               bbox_to_anchor=(0.655, 0.0), ncol=2, handlelength=2.0, columnspacing=1.0, **SMALL)
+    sources = [p for p, _ in designs(root).values()] + [os.path.join(root, c, "results", n) for c, n in (("13_second_drive", "field.json"), ("11_d2_line", "cloud_field.json"), ("12_pump_laser", "field.json"))]
+    save(fig, os.path.join(root, "images"), "designs", sorted(set(sources)))
+
+
+def _names(ax, y, names, x=-0.012):
+    """the names of the rows of a bar or dot plot, left of its axis"""
+    ax.set_yticks([])
+    for yi, name in zip(y, names):
+        ax.text(x, yi, name, transform=ax.get_yaxis_transform(), ha="right", va="center", **SMALL)
+
+
+def clouds_figure(root):
+    """the eight final clouds of chapters 11 to 13: (a) <n> of all the atoms still trapped, that of the atoms in |1,-1> and what the Raman pulse on these atoms reads
+    (tools/thermometry.py); (b) the share of the atoms of the start that end trapped in the axial ground level"""
+    with open(os.path.join(root, "images", "thermometry_clouds.json"), encoding="utf-8") as f:
+        read = {(r["line"], r["name"]): r for r in json.load(f)["rows"]}
+    clouds = _load(root, "11_d2_line", "cloud.json")["points"]
+    pumped = {(c, l): q["rows"] for c, name in (("12", "12_pump_laser"), ("13", "13_second_drive")) for l, q in _load(root, name, "final.json")["lines"].items()}
+    pick = lambda rows, name: next(r for r in rows if r["name"] == name and r.get("start", "|1,-1>") == "|1,-1>")
+    order = [("D2", "second tone, clock field", "second EOM tone, 3.2 G", pick(pumped["13", "D2"], "second tone on the EOM")),
+             ("D2", "pump laser, clock field", "pump laser, 3.2 G", pick(pumped["12", "D2"], "pump, clock field")),
+             ("D2", "no pump, high field", "no pump, %.0f G" % clouds["D2 high"]["x"][6], clouds["D2 high"]["cloud"]), ("D2", "no pump, near zero field", "no pump, %.0f mG" % (1e3 * clouds["D2 low"]["x"][6]), clouds["D2 low"]["cloud"]),
+             ("D1", "second tone, clock field", "second EOM tone, 3.2 G", pick(pumped["13", "D1"], "second tone on the EOM")),
+             ("D1", "pump laser, clock field", "pump laser, 3.2 G", pick(pumped["12", "D1"], "pump, clock field")),
+             ("D1", "no pump, high field", "no pump, %.0f G" % clouds["D1 high"]["x"][6], clouds["D1 high"]["cloud"]), ("D1", "no pump, near zero field", "no pump, %.0f mG" % (1e3 * clouds["D1"]["x"][6]), clouds["D1"]["cloud"])]
+    fig, (ax, bx) = style.figure("two", 7.6, ncols=2, sharey=True, gridspec_kw=dict(width_ratios=[2.4, 1]))
+    fig.subplots_adjust(left=0.215, right=0.985, bottom=0.155, top=0.86, wspace=0.06)
+    y = np.array([0, 1, 2, 3, 4.6, 5.6, 6.6, 7.6])
+    for yi, (line, name, label, q) in zip(y, order):
+        r, color = read[line, name], INK[line]
+        marks = [100 * v for v in (r["nbar_R"], q["n_10ms"], r["nbar_1m1"])]
+        ax.plot([min(marks), max(marks)], [yi, yi], color=style.LIGHT, lw=2.2, zorder=1, solid_capstyle="butt")
+        ax.errorbar([100 * q["n_10ms"]], [yi], xerr=[100 * q["sem"]], color=color, marker="o", ms=5.5, lw=1.0, capsize=2, zorder=4)
+        ax.plot([100 * r["nbar_1m1"]], [yi], color=color, marker="|", ms=9, mew=1.4, ls="none", zorder=3)
+        ax.plot([100 * r["nbar_R"]], [yi], color=color, marker="D", mfc="white", ms=4.6, mew=1.0, ls="none", zorder=5)
+        bx.axhline(yi, color=style.LIGHT, lw=style.FRAME_PT, zorder=1)
+        bx.plot([100 * (1 - q["lost_10ms"]) * q["P0"]], [yi], color=color, marker="o", ms=5.5, ls="none", zorder=3)
+    ax.set(xlim=(0, 13.6), ylim=(8.25, -0.65), xlabel="⟨n⟩ after 10 ms (10⁻²)")
+    _names(ax, y, [q[2] for q in order])
+    bx.tick_params(axis="y", which="both", left=False, labelleft=False)
+    bx.set(xlim=(86, 100), xlabel="atoms in n = 0 (%)")
+    for line, yi in (("D2", 1.5), ("D1", 6.1)):
+        ax.text(-0.325, yi, line + " line", transform=ax.get_yaxis_transform(), rotation=90, ha="center", va="center", fontsize=style.TEXT_MIN_PT + 1, color=INK[line])
+    fig.legend([Line2D([], [], color=style.INK, marker="o", ms=5.5, ls="none"), Line2D([], [], color=style.INK, marker="|", ms=9, mew=1.4, ls="none"),
+                Line2D([], [], color=style.INK, marker="D", mfc="white", ms=4.6, ls="none")], ["all the atoms still trapped", "the atoms in |1,−1⟩", "read by the Raman pulse on them"], loc="upper left",
+               bbox_to_anchor=(0.205, 1.0), ncol=3, handletextpad=0.4, columnspacing=1.4, **SMALL)
+    style.panel(ax, "a", y=1.02)
+    style.panel(bx, "b", y=1.02)
+    save(fig, os.path.join(root, "images"), "clouds", [os.path.join(root, "images", "thermometry_clouds.json")] + [
+        os.path.join(root, c, "results", n) for c, n in (("11_d2_line", "cloud.json"), ("12_pump_laser", "final.json"), ("13_second_drive", "final.json"))])
+
+
+CASES = (("mode radius", ("mode radius 17 µm", "17 µm"), ("mode radius 21 µm", "21 µm")), ("lattice power", ("lattice power × 0.8", "× 0.8"), ("lattice power × 1.25", "× 1.25")),
+         ("returned light", ("back-reflection R = 0.25", "R = 0.25"), ("back-reflection R = 0.1", "R = 0.1")),
+         ("initial temperature", ("start at 100/15 µK", "100/15 µK"), ("start at 400/60 µK", "400/60 µK")),
+         ("initial sublevels", ("start spread evenly over the eight sublevels", "all eight"), ("start spread evenly over F = 2", "F = 2")))
+
+
+def assumptions_figure(root):
+    """<n> of the clouds of the design to build now and of the model system when one assumption changes, over that of the clouds as designed, and the atoms lost. The tones are
+    referred to the shifted transitions in every case (tools/cloud_cases.py)"""
+    path = os.path.join(root, "images", "cloud_cases.json")
+    with open(path, encoding="utf-8") as f:
+        rows = {r["name"]: r["lines"] for r in json.load(f)["rows"]}
+    base = rows["the cloud of chapter 10"]
+    fig, axs = style.figure("two", 8.2, ncols=2, sharey=True)
+    fig.subplots_adjust(left=0.235, right=0.985, bottom=0.135, top=0.875, wspace=0.11)
+    labels, ys, yi = [], [], 0.0
+    for name, *cases in CASES:
+        for case, label in cases:
+            labels.append(label)
+            ys.append(yi)
+            for ax, key in zip(axs, ("D2, second tone", "D1")):
+                q, b, color = rows[case][key], base[key], INK[key[:2]]
+                ratio = q["n_window"] / b["n_window"]
+                err = ratio * np.hypot(q["sem_window"] / q["n_window"], b["sem_window"] / b["n_window"])
+                ax.barh([yi], [ratio - 1], left=1, height=0.62, color=color, alpha=0.9, zorder=2)
+                ax.errorbar([ratio], [yi], xerr=[err], color=style.MUTED, lw=1.0, capsize=2, zorder=3)
+                ax.text(3.72, yi, "%.1f" % (100 * q["lost_10ms"]), ha="right", va="center", **SMALL)
+            yi += 1.0
+        axs[0].text(-0.21, np.mean(ys[-2:]), name, transform=axs[0].get_yaxis_transform(), ha="right", va="center", **SMALL)
+        yi += 0.55
+    _names(axs[0], ys, labels)
+    for ax, title, letter in zip(axs, ("D2 line, second EOM tone", "D1 line, no pump"), "ab"):
+        ax.axvline(1.0, color=style.INK, lw=style.FRAME_PT, zorder=4)
+        ax.set(xlim=(0.55, 3.85), ylim=(yi - 0.75, -0.75), xlabel="⟨n⟩ over that of the design")
+        ax.text(3.8, -0.9, "atoms\nlost (%)", ha="right", va="bottom", linespacing=0.95, **SMALL)
+        ax.set_title(title, fontsize=style.TEXT_MIN_PT + 1, loc="left", x=0.09)
+        style.panel(ax, letter, y=1.015)
+    save(fig, os.path.join(root, "images"), "assumptions", [path])
+
+
+def limits_figure(root):
+    """by how much each source of residual heat raises <n>, for one atom on the axis or for the cloud, beside what would remove it: from the optima of chapters 6, 7, 10 and
+    11, the noise of the field of chapter 7 and the optics on the axis (tools/optics.py)"""
+    from .pages import noise_doubling
+    n = lambda chapter, name="optimum.json": _load(root, chapter, name)["n_10ms"]
+    with open(os.path.join(root, "images", "optics.json"), encoding="utf-8") as f:
+        C = {k: q["n_10ms"] for k, q in json.load(f)["configs"].items()}
+    low = {}
+    for q in _load(root, "11_d2_line", "minima.json")["minima"]:
+        if q["window_G"][0] >= 0 and (q["line"] not in low or q["B_G"] < low[q["line"]]["B_G"]):
+            low[q["line"]] = q
+    axis = n("07_f1_interference")
+    noise = noise_doubling(_load(root, "07_f1_interference", "field.json"), axis, "axial")
+    rows = (("levels near F′ = 2, on the D2 line", low["D2"]["n_10ms"] / low["D1"]["n_10ms"], "the D1 line, with a laser at 795 nm"),
+            ("light that varies across the core", n("10_trajectories") / axis, "two tones on the AOM, or beams with flat profiles"),
+            ("atoms that collect in |1,0⟩", C["present"] / C["present_pump"], "a pump, from a second EOM tone or a laser"),
+            ("field noise of %.0f mG along the fiber" % noise, 2.0, "a pump at 3.23 G, or a magnetic shield"),
+            ("path through F′ = 1, on the D1 line", n("07_f1_interference", "previous.json") / n("06_second_dark_state"), "only the detuning of the control acts on it"),
+            ("sideband of the EOM that only scatters", C["present"] / C["split"], "probe and control separated before the fiber"))
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 6.4 * style.CM))
+    style.setup()
+    ax = fig.add_axes([0.262, 0.165, 0.33, 0.70])
+    y = np.arange(len(rows))
+    ax.barh(y, [r[1] - 1 for r in rows], left=1, height=0.62, color=[INK["D2"] if "D2" in r[0] else INK["D1"] for r in rows], alpha=0.9, zorder=2)
+    for yi, (name, value, cure) in zip(y, rows):
+        ax.text(value + 0.06, yi, "×%s" % ("%.1f" % value if value > 1.5 else "%.2f" % value), ha="left", va="center", **SMALL)
+        ax.text(1.05, yi, cure, transform=ax.get_yaxis_transform(), ha="left", va="center", **SMALL)
+    _names(ax, y, [r[0] for r in rows])
+    ax.set(xlim=(1, 4.6), ylim=(len(rows) - 0.4, -0.6), xlabel="factor on ⟨n⟩ after 10 ms")
+    head = dict(transform=ax.transAxes, va="bottom", fontsize=style.TEXT_MIN_PT + 1)
+    ax.text(-0.012, 1.03, "source of the residual heat", ha="right", **head)
+    ax.text(1.05, 1.03, "what removes it", ha="left", **head)
+    save(fig, os.path.join(root, "images"), "limits", [os.path.join(root, "images", "optics.json")] + [os.path.join(root, c, "results", f) for c, f in (
+        ("06_second_dark_state", "optimum.json"), ("07_f1_interference", "optimum.json"), ("07_f1_interference", "previous.json"), ("07_f1_interference", "field.json"),
+        ("10_trajectories", "optimum.json"), ("11_d2_line", "minima.json"))])
+
+
+# the map of the chapters: a small drawing for each, on axes that run from 0 to 1 -----------------------------------------------------------------------------------------
+GRAY, FILL = style.MUTED, "#DCE7F2"
+
+
+def _levels(ax, y, xs, half=0.055, **kw):
+    for x in xs:
+        ax.plot([x - half, x + half], [y, y], solid_capstyle="butt", **{**dict(color=style.INK, lw=1.4), **kw})
+
+
+def _go(ax, a, b, color=style.INK, lw=1.0):
+    ax.add_patch(style.Arrow(a, b, color=color, lw=lw))
+
+
+def _lambda(ax, center=0.5, excited=((0.80, 1.0),)):
+    _levels(ax, 0.10, (center - 0.28,), 0.11)
+    _levels(ax, 0.24, (center + 0.28,), 0.11)
+    for y, _ in excited:
+        _levels(ax, y, (center,), 0.12)
+
+
+def _three_level(ax):
+    _lambda(ax)
+    _go(ax, (0.24, 0.10), (0.46, 0.88), style.COLOR["probe"])
+    _go(ax, (0.76, 0.24), (0.54, 0.88), style.COLOR["control"], 1.6)
+
+
+def _site(ax):
+    x = np.linspace(0, 1, 301)
+    depth = 0.88 * np.cos(np.pi * (x - 0.5) / 0.98) ** 2
+    ax.plot(x, 0.95 - depth, color=style.COLOR["lattice light"], lw=1.4)
+    for k in range(6):
+        y = 0.13 + 0.125 * k - 0.004 * k ** 2
+        half = 0.98 / np.pi * np.arccos(np.sqrt((0.95 - y) / 0.88))
+        ax.plot([0.5 - half, 0.5 + half], [y, y], color=style.INK, lw=0.9)
+
+
+def _manifold(ax):
+    for y, m in ((0.10, 1), (0.24, 2), (0.72, 1), (0.90, 2)):
+        _levels(ax, y, 0.5 + 0.17 * np.arange(-m, m + 1), 0.06, lw=1.2)
+
+
+def _tones(ax, second=False):
+    ax.plot([0.04, 0.96], [0.12, 0.12], color=GRAY, lw=style.FRAME_PT)
+    for x, h, tone, ls in ((0.24, 0.80, "control", "-"), (0.16, 0.66, "F = 2 repumper", style.DASHED), (0.86, 0.42, "F = 1 repumper", "-"), (0.76, 0.32, "probe", style.DASHED)):
+        ax.plot([x, x], [0.12, 0.12 + h], color=style.COLOR[tone], lw=1.8, ls=ls)
+    if second:
+        ax.plot([0.60, 0.60], [0.12, 0.36], color=style.COLOR["dark-state pump"], lw=2.4)
+
+
+def _shifts(ax):
+    b = np.linspace(0, 1, 50)
+    for F, y, g in ((1, 0.30, -0.16), (2, 0.72, 0.13)):
+        for m in range(-F, F + 1):
+            ax.plot(0.06 + 0.88 * b, y + g * m * b, color=style.COLOR["control"] if (F, m) in ((1, -1), (2, 1)) else GRAY, lw=1.6 if (F, m) in ((1, -1), (2, 1)) else 0.8)
+
+
+def _fano(ax, second=True):
+    x = np.linspace(-3.2, 3.2, 500)
+    line = lambda c, w: (x - c) ** 2 / ((x - c) ** 2 + 0.02) * (0.10 + 0.72 / (1 + ((x - c - 1.15) / w) ** 2))
+    ax.plot((x + 3.2) / 6.4, 0.08 + line(-0.45, 0.22), color=style.COLOR["interference sublevel"], lw=1.3)
+    if second:
+        ax.plot((x + 3.2) / 6.4, 0.08 + 0.8 * line(-0.05, 0.24), color=LS.DARK_COLORS[1], lw=1.3, ls=style.DASHED)
+
+
+def _two_paths(ax):
+    _lambda(ax, excited=((0.92, 1), (0.62, 1)))
+    for y in (0.92, 0.62):
+        _go(ax, (0.23, 0.10), (0.45, y), style.COLOR["probe"], 0.9)
+        _go(ax, (0.77, 0.24), (0.55, y), style.COLOR["control"], 1.3)
+
+
+def _core(ax, dots):
+    t = np.linspace(0, 2 * np.pi, 200)
+    ax.plot(0.5 + 0.44 * np.cos(t), 0.5 + 0.44 * np.sin(t), color=GRAY, lw=1.4)
+    if dots:
+        xy = np.random.default_rng(4).normal(0, 0.155, (34, 2))
+        xy = xy[np.hypot(*xy.T) < 0.36]
+        ax.plot(0.5 + xy[:, 0], 0.5 + xy[:, 1], ls="none", marker="o", ms=1.9, color=style.INK)
+
+
+def _orbit(ax):
+    _core(ax, False)
+    t = np.linspace(0, 2 * np.pi * 3.1, 700)
+    r = np.array([0.31 * np.cos(t), 0.15 * np.sin(t)])
+    a = 0.12 * t
+    x, y = r[0] * np.cos(a) - r[1] * np.sin(a), r[0] * np.sin(a) + r[1] * np.cos(a)
+    ax.plot(0.5 + x, 0.5 + y, color=style.COLOR["control"], lw=0.9)
+    ax.plot([0.5 + x[-1]], [0.5 + y[-1]], marker="o", ms=3.4, color=style.INK)
+
+
+def _jumps(ax):
+    t = [0, 0.14, 0.14, 0.27, 0.27, 0.36, 0.36, 0.55, 0.55, 0.62, 0.62, 1.0]
+    n = [4, 4, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0]
+    ax.plot([0.08, 0.08, 0.97], [0.95, 0.10, 0.10], color=GRAY, lw=style.FRAME_PT)
+    ax.plot(0.08 + 0.88 * np.array(t), 0.14 + 0.18 * np.array(n), color=style.INK, lw=1.4)
+
+
+def _d2(ax):
+    _levels(ax, 0.06, 0.5 + 0.15 * np.arange(-1, 2), 0.05, lw=1.2)
+    _levels(ax, 0.18, 0.5 + 0.15 * np.arange(-2, 3), 0.05, lw=1.2)
+    for y, F in ((0.52, 0), (0.60, 1), (0.76, 2), (0.96, 3)):
+        _levels(ax, y, 0.5 + 0.15 * np.arange(-F, F + 1), 0.05, lw=1.2, color=INK["D2"])
+
+
+def _pump(ax):
+    _levels(ax, 0.10, (0.2, 0.5, 0.8), 0.10)
+    _levels(ax, 0.90, (0.2, 0.5), 0.10)
+    for x in (0.5, 0.8):
+        _go(ax, (x, 0.10), (x - 0.28, 0.90), style.COLOR["dark-state pump"], 1.5)
+    ax.plot([0.2], [0.17], marker="o", ms=4.5, color=style.INK)
+
+
+def _ellipse(ax):
+    ax.add_patch(Ellipse((0.5, 0.5), 0.86, 0.62, angle=25, fc="none", ec=style.COLOR["probe"], lw=1.5))
+    a = np.deg2rad(25)
+    _go(ax, (0.5, 0.5), (0.5 + 0.42 * np.cos(a), 0.5 + 0.42 * np.sin(a)), style.INK, 0.9)
+    _go(ax, (0.5, 0.5), (0.5 - 0.30 * np.sin(a), 0.5 + 0.30 * np.cos(a)), style.INK, 0.9)
+
+
+NUMBER = "⟨n⟩ = %s"
+ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
+         "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
+         "polarization": _ellipse}
+TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
+          "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
+          "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump\nlaser", "second_drive": "a second\nEOM tone",
+          "polarization": "polarization\npurity"}
+
+
+def chapters_figure(root):
+    """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row and the moving cloud in the second"""
+    chapters = sorted(d for d in os.listdir(root) if d[:2].isdigit() and os.path.exists(os.path.join(root, d, "README.md")) and d[3:] in ICONS)
+    rows = [chapters[:7], chapters[7:]]
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 8.8 * style.CM))
+    style.setup()
+    page = fig.add_axes([0, 0, 1, 1])
+    page.set_gid("decoration")
+    page.set_axis_off()
+    page.set(xlim=(0, 17.8), ylim=(0, 8.8))
+    sources = []
+    for i, (row, name) in enumerate(zip(rows, ("one atom on the fiber axis", "a cloud that moves through the core"))):
+        y0 = 4.62 - 4.4 * i
+        page.text(0.35, y0 + 3.86, name, ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1.5)
+        for j, c in enumerate(row):
+            x0 = 0.35 + 2.46 * j
+            results = os.path.join(root, c, "results")
+            source = next(p for p in (os.path.join(results, "headline.json"), os.path.join(results, "optimum.json")) if os.path.exists(p))
+            sources.append(source)
+            with open(source, encoding="utf-8") as f:
+                n = json.load(f)["n_10ms"]
+            page.add_patch(FancyBboxPatch((x0, y0), 2.24, 3.5, boxstyle="round,pad=0.0,rounding_size=0.08", fc="white", ec=style.LIGHT, lw=0.8))
+            page.text(x0 + 0.14, y0 + 3.24, "%d" % int(c[:2]), ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1.5, fontweight="bold")
+            ax = fig.add_axes([(x0 + 0.42) / 17.8, (y0 + 1.68) / 8.8, 1.4 / 17.8, 1.4 / 8.8])
+            ax.set_gid("decoration")
+            ax.set_axis_off()
+            ax.set(xlim=(-0.02, 1.02), ylim=(-0.02, 1.02), aspect="equal")
+            ICONS[c[3:]](ax)
+            page.text(x0 + 1.12, y0 + 1.12, TITLES[c[3:]], ha="center", va="center", linespacing=1.05, **SMALL)
+            page.text(x0 + 1.12, y0 + 0.34, NUMBER % (_sci_text(n) if n < 0.01 else "%.*f" % (3 if n < 0.0995 else 2, n)), ha="center", va="center", **SMALL)
+            if j + 1 < len(row):
+                page.add_patch(style.Arrow((x0 + 2.25, y0 + 2.38), (x0 + 2.45, y0 + 2.38), color=GRAY, lw=0.8))
+    save(fig, os.path.join(root, "images"), "chapters", sources)
+
+
+def lines_figure(root):
+    """the excited sublevels of the two lines on one frequency scale, without the light of the lattice (gray) and at its antinode on the axis (thick), from the diagonalization of
+    core.structure near zero field, with the frequency at which the probe and the control meet at the optimum of each line on the axis (chapter 11)"""
+    U, B = trap.depth_MHz(), 0.06
+    low = {}
+    for q in _load(root, "11_d2_line", "minima.json")["minima"]:
+        if q["window_G"][0] >= 0 and (q["line"] not in low or q["B_G"] < low[q["line"]]["B_G"]):
+            low[q["line"]] = q
+    fig, axs = style.figure("two", 6.6, ncols=2, sharey=True)
+    fig.subplots_adjust(left=0.095, right=0.985, bottom=0.165, top=0.895, wspace=0.06)
+    for j, (line, ax) in enumerate(zip(("D1", "D2"), axs)):
+        states = structure.STATES if line == "D1" else structure.STATES_D2
+        free, held = ((structure.eigenstates("5P1/2", B, u) if line == "D1" else structure.eigenstates_d2(B, u, "full"))[0] for u in (0.0, U))
+        zero = float(np.mean([e for e, (F, m) in zip(free, states) if F == 2]))
+        top = float(held[list(states).index((2, 0))]) - zero + low[line]["settings"]["Delta_MHz"]
+        for (F, m), e0, e1 in zip(states, free, held):
+            ax.plot([m - 0.42, m + 0.42], [e0 - zero] * 2, color=style.LIGHT, lw=1.0, solid_capstyle="butt", zorder=2)
+            ax.plot([m - 0.42, m + 0.42], [e1 - zero] * 2, color=INK[line], lw=2.0, solid_capstyle="butt", zorder=3)
+        ax.axhline(top, color=style.COLOR["control"], lw=1.0, ls=style.DASHED, zorder=1)
+        ax.text(-3.65, top + 12, "probe and control", color=style.COLOR["control"], ha="left", va="bottom", **SMALL)
+        for F in sorted({F for F, _ in states}):
+            level = float(np.mean([e for e, (G, m) in zip(held, states) if G == F])) - zero
+            ax.text(4.85, level - (28 if F == 2 else 0), "F′ = %d" % F, ha="right", va="center", **SMALL)
+        ax.set(xlim=(-3.75, 5.0), ylim=(-880, 350), xticks=range(-3, 4), xlabel="magnetic quantum number m", title="%s line" % line)
+        ax.set_xticklabels(["−3", "−2", "−1", "0", "+1", "+2", "+3"])
+        style.panel(ax, "ab"[j], y=1.02)
+    axs[0].set_ylabel("frequency from F′ = 2 (MHz)")
+    save(fig, os.path.join(root, "images"), "lines", [os.path.join(root, "11_d2_line", "results", "minima.json")])
+
+
+def optics_figure(root):
+    """the optics of the cooling light alone, panel (a) of the setup figure of the README"""
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 0.43 * style.WIDTH_CM["two"] * style.CM))
+    style.setup()
+    ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
+    optics_axes(ax, root)
+    save(fig, os.path.join(root, "images"), "optics_path", [os.path.join(root, "13_second_drive", "results", "final.json")])

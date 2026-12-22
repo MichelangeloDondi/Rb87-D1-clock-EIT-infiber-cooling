@@ -107,8 +107,13 @@ def final(lines=LINES):
             x = clouds[2][2]
             out[line] = dict(rows=rows, modulators=eom.settings(x).modulators(eom.model_at(x[6])))
     O.save(RESULTS, "final.json", dict(count=FINAL_COUNT, lines=out))
-    q = min((r for f in out.values() for r in f["rows"] if r["name"] == "second tone on the EOM"), key=lambda r: r["n_10ms"])   # the row on the README
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what="second tone on the EOM, clock field"))
+    headline(out)
+
+
+def headline(lines):
+    """the row of the README: the design to build now, on the D2 line with the second tone"""
+    q = next(r for r in lines["D2"]["rows"] if r["name"] == "second tone on the EOM")
+    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what="D2 line, second tone on the EOM, clock field"))
 
 
 def field(lines=LINES):

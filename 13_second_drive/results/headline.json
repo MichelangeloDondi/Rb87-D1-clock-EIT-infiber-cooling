@@ -1,7 +1,7 @@
 {
- "n_10ms": 0.02165547654250853,
- "sem": 0.0009493405065140176,
- "P0_10ms": 0.9831218525574819,
+ "n_10ms": 0.03868975331500964,
+ "sem": 0.0013014225760260168,
+ "P0_10ms": 0.9670846863738799,
  "start": "default",
- "what": "second tone on the EOM, clock field"
+ "what": "D2 line, second tone on the EOM, clock field"
 }
