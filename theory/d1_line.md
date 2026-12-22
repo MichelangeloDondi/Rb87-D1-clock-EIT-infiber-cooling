@@ -56,32 +56,25 @@ which gives B₀ = <!--v:clock_estimate-->3.229<!--/v--> G. The diagonalization 
 
 ## T.17 Light along the fiber and its selection rules
 
-Inside a hollow-core fiber light travels only along the fiber axis z. The guided LP01 mode is close to a plane wave. Its 1/e² radius w = <!--v:mode_um-->19<!--/v--> µm spans many wavelengths, so its polarization is transverse to z. The longitudinal field component is of order 1/(kw) ≈ <!--v:longitudinal-->7 × 10⁻³<!--/v--> of the transverse one and vanishes on the axis by symmetry. The magnetic field that sets the quantization axis is applied along the same axis, with coils coaxial with the fiber. A polarization transverse to the quantization axis has only σ⁺ and σ⁻ components. Every beam therefore drives transitions with Δm_F = ±1 and none with Δm_F = 0 (π). A circularly polarized beam drives σ⁺ or σ⁻ alone.
+Inside a hollow-core fiber light travels only along the fiber axis z. The guided LP01 mode is close to a plane wave. Its 1/e² radius w = <!--v:mode_um-->19<!--/v--> µm spans many wavelengths, so its polarization is transverse to z. The longitudinal field component is of order 1/(kw) ≈ <!--v:longitudinal-->7 × 10⁻³<!--/v--> of the transverse one. The magnetic field is applied along the same axis. A polarization transverse to the quantization axis has only σ⁺ and σ⁻ components. Every beam therefore drives transitions with Δm_F = ±1 and none with Δm_F = 0 (π).
 
-The probe is σ⁺ and drives |1, m⟩ → |F′, m + 1⟩. The control is σ⁻ and drives |2, m⟩ → |F′, m − 1⟩. They meet at |2′,0⟩ from |1,−1⟩ and |2,+1⟩, the clock Λ system. The table gives the line strengths of its two legs in units of |⟨J = 1/2‖er‖J′ = 1/2⟩|².
-
-| leg | line strength |
-|---|---|
-| probe | <!--v:dip_probe-->1/12<!--/v--> |
-| control | <!--v:dip_control-->1/4<!--/v--> |
+The probe is σ⁺ and drives |1, m⟩ → |F′, m + 1⟩. The control is σ⁻ and drives |2, m⟩ → |F′, m − 1⟩. They meet at |2′,0⟩ from |1,−1⟩ and |2,+1⟩, the clock Λ system. In units of |⟨J = 1/2‖er‖J′ = 1/2⟩|² the line strength of its probe leg is <!--v:dip_probe-->1/12<!--/v--> and that of its control leg <!--v:dip_control-->1/4<!--/v-->.
 
 Each tone drives every other transition its polarization allows, to both excited hyperfine levels. Each transition has its own detuning, which Fig. 3.1 of [chapter 3](../chapters/03_d1_manifold/README.md#model-and-parameters) lists.
 
-A field component B_t transverse to the fiber tilts the quantization axis by the angle θ_B = arctan(B_t/B) away from the beams. Along the field each beam then acquires a π component of relative amplitude sin θ_B/√2. It also acquires a component of the opposite circular polarization of relative amplitude sin²(θ_B/2). These components open transitions out of the dark state. Chapter 6 models a transverse field and computes the effect of field noise.
+A field component B_t transverse to the fiber tilts the quantization axis by the angle θ_B away from the beams. Each beam then acquires a π component and one of the opposite circular polarization, with the relative amplitudes
+
+```math
+a_\pi = \frac{\sin\theta_B}{\sqrt{2}}, \qquad a_{\bar\sigma} = \sin^2\frac{\theta_B}{2}, \qquad \theta_B = \arctan\frac{B_t}{B}.
+```
+
+These components open transitions out of the dark state. Chapter 6 models a transverse field and computes the effect of field noise.
 
 **Discussion.** The field along the fiber selects the clock Λ system: with pure σ⁺ and σ⁻ light, the probe and the control reach |2′,0⟩ only from |1,−1⟩ and |2,+1⟩. The same selection rules make them drive a second Λ system, one unit of m_F higher (Sect. T.20).
 
 ## T.18 Leaks out of the clock pair and repumpers
 
-The excited state |2′,0⟩ decays to every ground sublevel it is coupled to by a dipole. The table gives the branching ratios.
-
-| ground sublevel | branching ratio |
-|---|---|
-| \|1,−1⟩, in the clock pair | <!--v:br_1m1-->1/12<!--/v--> |
-| \|2,+1⟩, in the clock pair | <!--v:br_2p1-->1/4<!--/v--> |
-| \|1,0⟩, outside the clock pair | <!--v:br_10-->1/3<!--/v--> |
-| \|1,+1⟩, outside the clock pair | <!--v:br_1p1-->1/12<!--/v--> |
-| \|2,−1⟩, outside the clock pair | <!--v:br_2m1-->1/4<!--/v--> |
+The excited state |2′,0⟩ decays to every ground sublevel it is coupled to by a dipole. It returns to the clock pair with the branching ratios <!--v:br_1m1-->1/12<!--/v--> to |1,−1⟩ and <!--v:br_2p1-->1/4<!--/v--> to |2,+1⟩. It leaves the pair with <!--v:br_10-->1/3<!--/v--> to |1,0⟩, <!--v:br_1p1-->1/12<!--/v--> to |1,+1⟩ and <!--v:br_2m1-->1/4<!--/v--> to |2,−1⟩.
 
 Two thirds of its decays leave the clock pair. The off-resonant excitation of the clock states by the other transitions of the tones adds further leaks, to every ground sublevel.
 
@@ -97,13 +90,7 @@ The <!--v:trap_nm-->1064<!--/v--> nm lattice light shifts the levels of the D1 l
 \Delta E(5S_{1/2}) = -U, \qquad \Delta E(5P_{1/2}) = +\frac{\left|\alpha(5P_{1/2})\right|}{\alpha(5S_{1/2})}U, \qquad (T.35)
 ```
 
-with α the scalar polarizabilities at the wavelength of the lattice. The table gives the shifts at the antinode on the axis.
-
-| level or transition | shift |
-|---|---|
-| 5S₁/₂ | down by U/h = <!--v:U_ground-->11.19<!--/v--> MHz |
-| 5P₁/₂ | up by <!--v:U_excited-->20.10<!--/v--> MHz |
-| D1 transition | up by <!--v:U_D1-->31.29<!--/v--> MHz, equally for every pair of sublevels |
+with α the scalar polarizabilities at the wavelength of the lattice. At the antinode on the axis the lattice lowers 5S₁/₂ by U/h = <!--v:U_ground-->11.19<!--/v--> MHz and raises 5P₁/₂ by <!--v:U_excited-->20.10<!--/v--> MHz. The D1 transition moves up by <!--v:U_D1-->31.29<!--/v--> MHz, equally for every pair of sublevels.
 
 Both levels have J = 1/2, so the electronic part of the polarizability has no tensor term. The vector term vanishes for the linear polarization of the lattice. The ground hyperfine interval changes by <!--v:U_hfs-->−0.67<!--/v--> kHz through the small dependence of the polarizability on F. A circular component A of the lattice polarization would split the ground sublevels as a field of A × <!--v:circ-->0.169<!--/v--> G along the fiber would ([Appendix A of chapter 5](../chapters/05_stark_zeeman/APPENDIX.md#a-hyperfine-zeeman-and-stark-terms)).
 

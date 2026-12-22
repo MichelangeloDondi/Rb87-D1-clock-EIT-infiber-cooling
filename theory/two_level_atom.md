@@ -12,16 +12,7 @@
 
 An atom confined in a harmonic potential of frequency ω_z absorbs light on a carrier and on motional sidebands. The carrier leaves its motional state unchanged. The sidebands are displaced by multiples of ω_z and add or remove motional quanta. Resolved-sideband cooling drives the red sideband selectively and requires a transition narrower than the trap frequency [1, 2]. In the lattice of this study the natural linewidth of the D1 line of ⁸⁷Rb is Γ/2π = <!--v:Gamma-->5.75<!--/v--> MHz. It exceeds the axial trap frequency ω_z/2π = <!--v:omega_z-->301.24<!--/v--> kHz by a factor of <!--v:Gamma_over_wz-->19<!--/v-->, so the sidebands are not resolved. Cooling by electromagnetically induced transparency (EIT) creates a resolved resonance on this broad transition through the interference of two excitation paths [3–5]. It was first demonstrated with a trapped ion [6] and has since cooled long strings of ions [7]. With neutral atoms it has brought small ensembles in a standing-wave dipole trap to an axial ground-state population of 0.78 [8]. It has also cooled atoms in optical lattices [9].
 
-The theory proceeds in six steps, for a reader who knows quantum mechanics and the two-level atom and has not met EIT. This section recalls the driven two-level atom (Sect. T.2). Each section ends with a short discussion, and the [appendix](APPENDIX.md) derives what the sections state as results. The table lists the sections that follow Sect. T.2. The last three carry the theory to ⁸⁷Rb.
-
-| content | sections |
-|---|---|
-| The Λ system, with its dark and dressed states and its Fano profile | [Sects. T.3 to T.6](dark_states.md) |
-| The coupling of the dark state to the motion | [Sects. T.7 to T.9](motion.md) |
-| The cooling that the coupling produces | [Sects. T.10 to T.14](cooling_rates.md) |
-| The sublevels of the D1 line of ⁸⁷Rb | [Sects. T.15 to T.19](d1_line.md) |
-| The magnetic field and the second Λ system that the same light drives | [Sects. T.20 to T.24](magnetic_field.md) |
-| The interference of the paths through the two excited hyperfine levels | [Sects. T.25 to T.28](four_paths.md) |
+The theory proceeds in six steps, for a reader who knows quantum mechanics and the two-level atom and has not met EIT. This section recalls the driven two-level atom (Sect. T.2). Each section ends with a short discussion, and the [appendix](APPENDIX.md) derives what the sections state as results. [Sections T.3 to T.6](dark_states.md) treat the Λ system, with its dark and dressed states and its Fano profile. [Sections T.7 to T.9](motion.md) couple the dark state to the motion, and [Sects. T.10 to T.14](cooling_rates.md) derive the cooling. The last three parts carry the theory to ⁸⁷Rb. They treat the [sublevels of the D1 line](d1_line.md), the [magnetic field with the second Λ system](magnetic_field.md) and the [paths through the two excited hyperfine levels](four_paths.md).
 
 ## T.2 The driven two-level atom
 
@@ -51,12 +42,7 @@ with ρ_ee the excited-state population and s the saturation parameter. For a we
 
 *__Fig. T.1. The driven two-level atom.__ (a) The energies of the dressed states against the detuning, Eq. (T.2). The Rabi frequency is Ω/2π = <!--v:Omega_c-->17.36<!--/v--> MHz, that of the control in Table T.1. The uncoupled states |g⟩ and |e⟩ are dashed. (b) The light shift of the ground state is Eq. (T.2) and the scattering rate is Eq. (T.3), both against the detuning at the same Rabi frequency. Their far-detuned limits Ω²/4D and ΓΩ²/4D² are dotted. The vertical line marks the detuning of Table T.1, D/2π = <!--v:Delta-->250<!--/v--> MHz. At this detuning the light shift is <!--v:tl_shift-->301.17<!--/v--> kHz, close to the axial trap frequency ω_z/2π (dashed). The scattering rate is Γ_sc/2π = <!--v:tl_rate-->6.92<!--/v--> kHz, close to the width γ₊/2π = <!--v:width-->6.91<!--/v--> kHz of the narrow resonance of Table T.1 (dots).*
 
-**Discussion.** A two-level atom offers either strong scattering near resonance or a light shift with little scattering far from it. Doppler cooling uses the first, and Γ sets its limit. A far-detuned drive dresses the ground state into a level whose shift and width are set by the drive. The width can be made much smaller than Γ (Fig. T.1b). The table gives the shift and the width of this level.
-
-| level | shift | width |
-|---|---|---|
-| the ground state dressed by a far-detuned drive | Ω²/4D | ΓΩ²/4D² |
-| the same level at the settings of Table T.1 | equal to the trap frequency | <!--v:tl_narrow-->44<!--/v--> times smaller than ω_z |
+**Discussion.** A two-level atom offers either strong scattering near resonance or a light shift with little scattering far from it. Doppler cooling uses the first, and Γ sets its limit. A far-detuned drive dresses the ground state into a level whose shift and width are set by the drive. The width can be made much smaller than Γ (Fig. T.1b). This level is shifted by Ω²/4D and has the width ΓΩ²/4D². At the settings of Table T.1 the shift equals the trap frequency, and the width is <!--v:tl_narrow-->44<!--/v--> times smaller.
 
 EIT cooling uses such a level as its narrow resonance. In the Λ system of the next section the control dresses one ground state in exactly this way. The interference of two excitation paths keeps the atom in a third state that is dark to the light. Only its motion can excite the atom from this state.
 

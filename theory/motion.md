@@ -10,13 +10,7 @@
 
 ## T.7 The trapped atom and its motional sidebands
 
-The lattice confines the atom along the fiber axis z in a potential that is harmonic near its minimum. The potential has the frequency ω_z and the levels |n⟩ of energy nħω_z. The annihilation operator is a. The harmonic length z₀ = (ħ/2mω_z)^{1/2} is the rms extent of the ground level, with m the mass of the atom. A photon of wave number k absorbed or emitted along the axis multiplies the motional state by e^{±ikz} = e^{±iη(a + a†)}. Here η = kz₀ is the Lamb–Dicke parameter. The factor connects |n⟩ to every |n′⟩. The square η² is the ratio of the recoil energy ħ²k²/2m of one photon to ħω_z. For one photon of wavelength λ = <!--v:wavelength-->795<!--/v--> nm in the lattice of this study, η = <!--v:eta-->0.110<!--/v-->. In the Lamb–Dicke regime (η²(2n + 1) ≪ 1) the atom is confined to a small fraction of the wavelength. The table gives what a photon then does to n.
-
-| transition | change of n | probability |
-|---|---|---|
-| carrier | none | most events |
-| red sideband | n → n − 1 | of order η²n |
-| blue sideband | n → n + 1 | of order η²(n + 1) |
+The lattice confines the atom along the fiber axis z in a potential that is harmonic near its minimum. The potential has the frequency ω_z and the levels |n⟩ of energy nħω_z. The annihilation operator is a. The harmonic length z₀ = (ħ/2mω_z)^{1/2} is the rms extent of the ground level, with m the mass of the atom. A photon of wave number k absorbed or emitted along the axis multiplies the motional state by e^{±ikz} = e^{±iη(a + a†)}. Here η = kz₀ is the Lamb–Dicke parameter. The factor connects |n⟩ to every |n′⟩. The square η² is the ratio of the recoil energy ħ²k²/2m of one photon to ħω_z. For one photon of wavelength λ = <!--v:wavelength-->795<!--/v--> nm in the lattice of this study, η = <!--v:eta-->0.110<!--/v-->. In the Lamb–Dicke regime (η²(2n + 1) ≪ 1) the atom is confined to a small fraction of the wavelength. Most events then leave n unchanged, on the carrier. The red sideband n → n − 1 has a probability of order η²n and the blue sideband n → n + 1 one of order η²(n + 1).
 
 Changes by two or more quanta are of higher order in η [1, 2].
 
@@ -75,13 +69,7 @@ and F|D⟩ = −i(2ηΩ_pΩ_c/2Ω)|e⟩. The two terms of F add when F acts on t
 
 ## T.9 Axial selectivity of the cooling force
 
-The lattice confines the atom along the axis within a fraction of its <!--v:period-->532<!--/v--> nm period. Across the fiber the confinement is only the intensity profile of the guided mode. This gives the radial trap frequency ω_r/2π = <!--v:omega_r-->3.3<!--/v--> kHz, <!--v:ratio_r-->91<!--/v--> times lower than ω_z. The cladding of a hollow-core fiber does not admit beams crossing the fiber. Such beams would still not cool this motion, for two reasons. First, the radial motion is far from the Lamb–Dicke regime. The table gives the numbers.
-
-| quantity | value |
-|---|---|
-| η_r = η√(ω_z/ω_r) | <!--v:eta_r-->1.05<!--/v--> |
-| ⟨n_r⟩ at <!--v:T_r-->200<!--/v--> µK | <!--v:n_r-->1252<!--/v--> quanta on average |
-| η_r²(2⟨n_r⟩ + 1) | <!--v:ld_r-->2737<!--/v--> |
+The lattice confines the atom along the axis within a fraction of its <!--v:period-->532<!--/v--> nm period. Across the fiber the confinement is only the intensity profile of the guided mode. This gives the radial trap frequency ω_r/2π = <!--v:omega_r-->3.3<!--/v--> kHz, <!--v:ratio_r-->91<!--/v--> times lower than ω_z. The cladding of a hollow-core fiber does not admit beams crossing the fiber. Such beams would still not cool this motion, for two reasons. First, the radial motion is far from the Lamb–Dicke regime. Its Lamb–Dicke parameter is η_r = η√(ω_z/ω_r) = <!--v:eta_r-->1.05<!--/v-->. At <!--v:T_r-->200<!--/v--> µK it holds ⟨n_r⟩ = <!--v:n_r-->1252<!--/v--> quanta on average, so that η_r²(2⟨n_r⟩ + 1) = <!--v:ld_r-->2737<!--/v-->.
 
 The atom moves over many wavelengths. Each photon changes n_r by about η_r² ≈ 1 quantum on average. The spread is broad, and no single sideband is excited. Second, the sidebands are not resolved. They lie ω_r from the carrier, closer than the width of the narrow resonance. This width is γ₊/2π = <!--v:width-->6.91<!--/v--> kHz at the settings of Table T.1 and wider at the optima of the later chapters. The narrow resonance therefore cannot favor the red sideband.
 

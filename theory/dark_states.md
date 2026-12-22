@@ -136,15 +136,7 @@ the Lorentzian of the narrow resonance, of height S₀ and full width γ₊ at �
 
 *__Fig. T.5. The Fano profile, built from its two resonances.__ At the settings of Table T.1, against the two-photon detuning. (a) The modulus of the amplitude of each dressed state and of their sum A, in units of S₀/2. The amplitude of a dressed state is (Ω_p/2)²r±/(Δ + δ − λ±) of Eq. (T.14). (b) Their phases, those of the response −A. They turn from 0 to π across each resonance. (c) The excitation rate S(δ) is Eq. (T.13), and its form near the narrow resonance is Eq. (T.16). The red sideband (▼) lies at δ = +ω_z, where the motion samples the spectrum to cool. The blue sideband (▲) lies at δ = −ω_z, where it samples the spectrum to heat (Sect. T.10). The vertical lines mark δ = −ω_z, 0 and +ω_z.*
 
-**Discussion.** The spectrum of Eq. (T.13) is all that the probe can do to an atom held still. The table gives its values.
-
-| position | spectrum |
-|---|---|
-| δ = 0 | nothing |
-| within γ₊ of δ₊ | the full strength S₀ of the transition |
-| elsewhere | the weak wing S₀(Γ/2Δ)² |
-| δ₊ = +ω_z at the settings of Table T.1 | <!--v:red-->1.000<!--/v--> S₀ |
-| −ω_z at the settings of Table T.1 | <!--v:blue-->3.31 × 10⁻⁵<!--/v--> S₀ |
+**Discussion.** The spectrum of Eq. (T.13) is all that the probe can do to an atom held still. At δ = 0 nothing is absorbed. Within γ₊ of δ₊ the spectrum reaches the full strength S₀ of the transition, and elsewhere it is the weak wing S₀(Γ/2Δ)². At the settings of Table T.1 the spectrum is <!--v:red-->1.000<!--/v--> S₀ at +ω_z and <!--v:blue-->3.31 × 10⁻⁵<!--/v--> S₀ at −ω_z.
 
 [Section T.10](cooling_rates.md#t10-cooling-and-heating-rates) shows that the motion samples the spectrum exactly at these two points. The chapters on the D1 line compute the same profile for the full atom, with more resonances. They draw it in the representation of Fig. T.5 ([Sect. T.28](four_paths.md#t28-closed-forms-of-the-fano-profiles-of-chapters-6-and-7)).
 

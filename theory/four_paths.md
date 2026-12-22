@@ -10,24 +10,11 @@
 
 ## T.25 Two excited hyperfine levels, four paths
 
-The probe and the control reach the excited sublevel of each Λ system in both excited hyperfine levels. The table lists the excited sublevels. F′ = 1 lies ω′_hfs/2π = <!--v:hfs-->816.66<!--/v--> MHz below F′ = 2 (Fig. T.11).
-
-| Λ system | through F′ = 2 | through F′ = 1 |
-|---|---|---|
-| clock pair | \|2′,0⟩ | \|1′,0⟩ |
-| second pair | \|2′,+1⟩ | \|1′,+1⟩ |
+The probe and the control reach the excited sublevel of each Λ system in both excited hyperfine levels. F′ = 1 lies ω′_hfs/2π = <!--v:hfs-->816.66<!--/v--> MHz below F′ = 2 (Fig. T.11). The clock pair meets |2′,0⟩ and |1′,0⟩, and the second pair |2′,+1⟩ and |1′,+1⟩.
 
 The spectrum of the probe is the sum of four paths in two systems. The two paths of one system start and end in the same ground sublevels. Their amplitudes therefore add before the rate is taken, and they interfere. With σ light and the field along the axis the two systems do not interfere (Sect. T.20). Their rates add, weighted by their populations. This is the 2 × 2 structure of the Fano figures of chapters 6 and 7.
 
-The couplings of the paths through F′ = 1 are those through F′ = 2 times the ratios κ_c for the control and κ_p for the probe. These are ratios of dipole matrix elements of the diagonalization. The table gives them.
-
-| system | κ_c | κ_p |
-|---|---|---|
-| clock | <!--v:kc_clock-->−1<!--/v--> | <!--v:kp_clock-->+1<!--/v--> |
-| second | <!--v:kc_second-->−√3<!--/v--> | <!--v:kp_second-->+1/√3<!--/v--> |
-
-
-
+The couplings of the paths through F′ = 1 are those through F′ = 2 times the ratios κ_c for the control and κ_p for the probe. These are ratios of dipole matrix elements of the diagonalization. The clock system has κ_c = <!--v:kc_clock-->−1<!--/v--> and κ_p = <!--v:kp_clock-->+1<!--/v-->, and the second one κ_c = <!--v:kc_second-->−√3<!--/v--> and κ_p = <!--v:kp_second-->+1/√3<!--/v-->.
 
 The signs follow from the electron and the nucleus. In the basis |m_J′⟩|m_I⟩ of 5P₁/₂, |F′ = 2, 0⟩ and |F′ = 1, 0⟩ are the symmetric and the antisymmetric superposition of |+1/2, −1/2⟩ and |−1/2, +1/2⟩. A dipole transition changes m_J and leaves m_I unchanged, so the σ⁺ probe takes |1,−1⟩ only to |+1/2, −1/2⟩ and the σ⁻ control takes |2,+1⟩ only to |−1/2, +1/2⟩. The probe therefore reaches the two excited hyperfine levels with the same sign. The control reaches them with opposite signs. Hence κ_cκ_p = −1 in both systems.
 
@@ -92,13 +79,7 @@ The depth of the minimum is set by the ratio of the natural width to the excited
 
 that is 2(Γ/ω′_hfs)² = <!--v:depth_clock-->9.9 × 10⁻⁵<!--/v--> for the clock system and (16/9)(Γ/ω′_hfs)² = <!--v:depth_second-->8.8 × 10⁻⁵<!--/v--> for the second.
 
-Figure T.12 shows the two systems at the detuning and the probe ratio of Table T.1. The control is lowered by the factor <!--v:path_scale-->0.900<!--/v--> to Ω_c/2π = <!--v:path_Oc-->15.63<!--/v--> MHz. The narrow peak of the clock system then lies on the red sideband again. With the control of Table T.1 the path through F′ = 1 adds <!--v:path_shift-->71<!--/v--> kHz to its light shift. The table compares the computed values with the closed forms.
-
-| quantity | computed | closed form |
-|---|---|---|
-| minimum of \|A\| of the clock system | <!--v:path_min-->185.5<!--/v--> kHz | <!--v:path_min_cf-->185.6<!--/v--> kHz, Eq. (T.44) |
-| 2\|A\|/S₀ at this minimum | <!--v:path_depth-->9.9 × 10⁻⁵<!--/v--> | |
-| height of the narrow peak | <!--v:path_height-->0.555<!--/v--> S₀ | <!--v:path_height_cf-->0.556<!--/v--> S₀, Eq. (T.45) |
+Figure T.12 shows the two systems at the detuning and the probe ratio of Table T.1. The control is lowered by the factor <!--v:path_scale-->0.900<!--/v--> to Ω_c/2π = <!--v:path_Oc-->15.63<!--/v--> MHz. The narrow peak of the clock system then lies on the red sideband again. With the control of Table T.1 the path through F′ = 1 adds <!--v:path_shift-->71<!--/v--> kHz to its light shift. The minimum of |A| of the clock system lies at <!--v:path_min-->185.5<!--/v--> kHz, against <!--v:path_min_cf-->185.6<!--/v--> kHz from Eq. (T.44). There 2|A|/S₀ = <!--v:path_depth-->9.9 × 10⁻⁵<!--/v-->. The narrow peak is <!--v:path_height-->0.555<!--/v--> S₀ high, against <!--v:path_height_cf-->0.556<!--/v--> S₀ from Eq. (T.45).
 
 The paths vanish at <!--v:path_zero2-->114.5<!--/v--> and <!--v:path_zero1-->488.0<!--/v--> kHz. On the carrier the clock system scatters <!--v:path_carrier-->3.8 × 10⁻⁵<!--/v--> S₀, where one path scatters nothing. The rate −2 Im A never exceeds 2|A|. Eq. (T.46) therefore bounds the rate at the minimum of |A|. The rate itself can be lower elsewhere, as on the carrier.
 
@@ -110,29 +91,20 @@ The paths vanish at <!--v:path_zero2-->114.5<!--/v--> and <!--v:path_zero1-->488
 
 ## T.28 Closed forms of the Fano profiles of chapters 6 and 7
 
-Figures 6.5 and 7.5 show the clock system. Figs. 6.6 and 7.6 show both systems. They use the representation of Fig. T.5. The modulus of each amplitude is in units of S₀/2. The phase is that of the response −A. Both are against the offset ν of the probe from its frequency at the optimum. Their zero of ν is the probe at the optimum. The two-photon detuning of the clock pair is therefore ν + δ_eff. Here δ_eff is the two-photon detuning between the light-shifted clock states at the optimum ([Fano profile in chapter 6](../chapters/06_second_dark_state/README.md#fano-profile-and-the-two-λ-systems) and [Fano profile in chapter 7](../chapters/07_f1_interference/README.md#fano-profile-and-the-two-λ-systems)). Read them in this order. The first table gives the position of the minimum of the clock system (item 1).
+![The two Λ systems at the optimum of chapter 7](../chapters/07_f1_interference/images/fig6_interference.png)
 
-| chapter | position ν of the minimum of the clock system |
-|---|---|
-| 6 | −δ_eff = <!--v:min6-->+4.2<!--/v--> kHz |
-| 7 | Ω_c²/(2Δ + ω′_hfs) − δ_eff = <!--v:min7_a-->62<!--/v--> − <!--v:min7_b-->26<!--/v--> = <!--v:min7-->36<!--/v--> kHz |
+*__Fig. 7.6 of [chapter 7](../chapters/07_f1_interference/README.md#fano-profile-and-the-two-λ-systems). The two Λ systems at its optimum.__ (a to d) The moduli and the phases of the amplitudes of each path and of their sum. (e) The excitation rate of each system. (f) The rates weighted by the populations of the systems.*
 
-1. **The minimum of the modulus of the sum marks the dark resonance.** It lies where the moduli of the broad and the narrow amplitudes are equal and their phases differ by π. In chapter 6 there is one path per system. The minimum is the dark resonance of Sect. T.6, and its small depth comes from the rate at which the other tones empty |2,+1⟩. In chapter 7 it is the zero δ₀ of Eq. (T.44) lifted off the real axis, with the depth of Eq. (T.46). The minimum of the second system lies δ_Z higher.
-2. **The zeros of single paths are not dark states.** In Fig. 7.6 the path through F′ = 2 alone (dashed) vanishes just below the minimum of the sum. The path through F′ = 1 alone (dash-dotted) vanishes above the narrow peak, where the sum is large. Each marks the superposition dark on that path only.
-3. **The narrow peak lies a light shift above the minimum.** The control sets the distance. With one path it is the light shift of Eq. (T.10). With two paths it is the closed form of Sect. T.27. The second system has its peak closer to its minimum by the factor of Eq. (T.37). The field offsets its minimum by δ_Z, so that both peaks reach the red sideband (Sect. T.21).
-4. **The height and the width of the narrow peak.** With one path the peak is S₀ high and γ₊ wide, as in Eq. (T.16). The decay of |2,+1⟩ through the other tones lowers and widens it a little. With two paths Eq. (T.45) gives the height and the width of Sect. T.27 gives the width. The second system has a stronger probe leg. It peaks about three times higher in units of S₀ of the clock probe.
+Figures 6.5 and 7.5 show the clock system and Figs. 6.6 and 7.6 both systems, in the representation of Fig. T.5. Their zero of ν is the probe at the optimum, so that the two-photon detuning of the clock pair is ν + δ_eff.
 
-The second table gives the distance of the narrow peak above the minimum (item 3) and its height and width (item 4).
+1. The minimum of the modulus of the sum marks the dark resonance. In chapter 6 it lies at ν = −δ_eff = <!--v:min6-->+4.2<!--/v--> kHz, and its small depth comes from the rate at which the other tones empty |2,+1⟩. In chapter 7 it is the zero δ₀ of Eq. (T.44) lifted off the real axis, at Ω_c²/(2Δ + ω′_hfs) − δ_eff = <!--v:min7_a-->62<!--/v--> − <!--v:min7_b-->26<!--/v--> = <!--v:min7-->36<!--/v--> kHz.
+2. The zeros of single paths are not dark states. Each marks the superposition dark on that path only.
+3. The narrow peak lies a light shift above the minimum, <!--v:sep6-->297<!--/v--> and <!--v:sep7-->264<!--/v--> kHz in chapters 6 and 7. The second system has its peak closer to its minimum by the factor of Eq. (T.37). The field offsets its minimum by δ_Z, so that both peaks reach the red sideband (Sect. T.21).
+4. With one path the narrow peak is S₀ high and γ₊ wide, as in Eq. (T.16). With two paths, in chapter 7, it is <!--v:height7-->0.895<!--/v--> S₀ high and <!--v:width7-->39.2<!--/v--> kHz wide.
+5. The motion samples each spectrum at ν = +ω_z to cool and at −ω_z to heat, by Eq. (T.23). A peak off the red sideband by more than its half-width reduces the cooling rate, while the heating barely changes.
+6. Panel (f) weights the two spectra by the populations. The clock system dominates the cooling and the second system the scattering on the carrier, being off its own dark resonance there.
 
-| quantity | chapter 6 | chapter 7 |
-|---|---|---|
-| distance of the narrow peak above the minimum | <!--v:sep6-->297<!--/v--> kHz | <!--v:sep7-->264<!--/v--> kHz |
-| height of the narrow peak | | <!--v:height7-->0.895<!--/v--> S₀ |
-| width of the narrow peak | | <!--v:width7-->39.2<!--/v--> kHz |
-5. **Why the peaks must sit on the red sideband.** The motion samples each spectrum at ν = +ω_z to cool and at −ω_z to heat, by Eq. (T.23). The carrier adds the recoil heating of Sect. T.10 wherever the spectrum does not vanish there. A narrow peak on the red sideband makes A₋ as large as the probe allows. It also leaves the blue sideband in the wing of the Fano profile. A peak off the red sideband by more than its half-width reduces the cooling rate as a Lorentzian by Eq. (T.16). The heating barely changes.
-6. **The weighted rates.** Panels (e, f) of Figs. 6.6 and 7.6 weight the two spectra by the populations of the two systems. The clock system dominates the cooling. The second system dominates the scattering on the carrier, being off its own dark resonance there.
-
-**Discussion.** The full model of chapters 6 and 7 adds the light shifts and the scattering by the other tones to these closed forms. They move each feature by a few kilohertz.
+The full model of chapters 6 and 7 adds the light shifts and the scattering by the other tones, which move each feature by a few kilohertz.
 
 ## References
 

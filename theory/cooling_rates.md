@@ -74,18 +74,11 @@ A stronger probe saturates the narrow resonance, and the cooling rate of the occ
 
 ## T.12 Analytical rates for the 1064 nm lattice
 
-[Table T.1](README.md) evaluates the closed forms for the lattice of this study ([Table 1.1 of chapter 1](../chapters/01_three_level/README.md#parameters)) at a detuning close to the optimum found in chapter 1. The table gives the values at these settings.
+[Table T.1](README.md) evaluates the closed forms for the lattice of this study ([Table 1.1 of chapter 1](../chapters/01_three_level/README.md#parameters)) at a detuning close to the optimum found in chapter 1. The narrow resonance is resolved, with γ₊/ω_z = <!--v:resolved-->0.023<!--/v-->. The spectrum is <!--v:red-->1.000<!--/v--> S₀ on the red sideband and <!--v:blue-->3.31 × 10⁻⁵<!--/v--> S₀ on the blue one, and the cooling rate is A₋ = <!--v:A_minus-->3.58 × 10³<!--/v--> s⁻¹.
 
-| quantity | value |
-|---|---|
-| γ₊/ω_z, the narrow resonance being resolved | <!--v:resolved-->0.023<!--/v--> |
-| S(+ω_z)/S₀ on the red sideband | <!--v:red-->1.000<!--/v--> |
-| S(−ω_z)/S₀ on the blue sideband | <!--v:blue-->3.31 × 10⁻⁵<!--/v--> |
-| cooling rate A₋ | <!--v:A_minus-->3.58 × 10³<!--/v--> s⁻¹ |
+The probe excites the narrow resonance on the red sideband at the rate (2η)²Ω_p²/Γ. This is nearly as efficient as a resonant probe without the control. With this cooling rate Eq. (T.25) brings a thermal state at <!--v:T_axial-->30<!--/v--> µK to twice the stationary occupation <!--v:n_ss-->3.3 × 10⁻⁵<!--/v--> in <!--v:t_cool-->3.0<!--/v--> ms.
 
-The probe excites the narrow resonance on the red sideband at the rate (2η)²Ω_p²/Γ. This is nearly as efficient as a resonant probe without the control. On the blue sideband the excitation is suppressed. With this cooling rate Eq. (T.25) brings a thermal state at <!--v:T_axial-->30<!--/v--> µK to twice the stationary occupation <!--v:n_ss-->3.3 × 10⁻⁵<!--/v--> in <!--v:t_cool-->3.0<!--/v--> ms.
-
-**Discussion.** The rates are those of a weak probe, Ω_p/Ω_c = <!--v:ratio-->0.015<!--/v-->. The probe sets the cooling rate through S₀. The control sets the position and the width of the narrow resonance through Δ and Ω_c.
+**Discussion.** The probe sets the cooling rate through S₀. The control sets the position and the width of the narrow resonance through Δ and Ω_c.
 
 ## T.13 Cooling dynamics
 
@@ -99,25 +92,11 @@ The rate equation (T.24) maps a thermal distribution onto a thermal distribution
 
 ## T.14 Approximations of the closed forms
 
-The closed forms rest on seven approximations, and a later chapter removes or tests each of them. The table lists them.
+The closed forms rest on seven approximations. Chapter 1 removes the first two. They hold to second order in η, with (2η)²(2⟨n⟩ + 1) = <!--v:ld-->0.20<!--/v--> for the thermal initial state. They also take the narrow resonance as weakly excited, with ⟨n⟩A₋/b₁γ₊ = <!--v:saturation-->0.53<!--/v--> for that state and b₁ = <!--v:b1-->0.25<!--/v--> (Eq. (T.29)).
 
-| approximation | condition or value | where it is removed or tested |
-|---|---|---|
-| **The Lamb–Dicke regime**, second order in η | (2η)²(2⟨n⟩ + 1) ≪ 1, which is <!--v:ld-->0.20<!--/v--> for the thermal initial state of the harmonic oscillator | Chapter 1 uses the exact recoil operator. |
-| **A weak excitation of the narrow resonance**, Eq. (T.29) | ⟨n⟩A₋/b₁γ₊ = <!--v:saturation-->0.53<!--/v--> for the initial state, with b₁ = <!--v:b1-->0.25<!--/v--> | Chapter 1 solves the master equation. |
-| **A harmonic axial motion**, with equally spaced levels | the level spacing of the lattice site decreases by E_r/h = <!--v:recoil-->2.03<!--/v--> kHz per quantum, against γ₊/2π = <!--v:width-->6.91<!--/v--> kHz | Chapter 2 uses the bound states of the site. |
-| **A closed Λ system**, in which \|e⟩ decays only into \|g₁⟩ and \|g₂⟩ | two thirds of the decays of \|2′,0⟩ leave the clock pair ([Sect. T.18](d1_line.md#t18-leaks-out-of-the-clock-pair-and-repumpers)) | Chapter 3 includes the sixteen sublevels of the D1 line, and chapters 6 and 7 their further dark states. |
-| **Two independent fields**, Ω_c and Ω_p set separately | | Chapter 4 derives the tones from one laser and its modulators. |
-| **Levels without shifts**, no Zeeman and no Stark shifts | | Chapter 5 adds the magnetic field and the lattice light. |
-| **A single motional degree of freedom at a fixed position**, atoms on the axis | | Chapters 8 to 10 include the radial distribution of the atoms. |
+Two approximations concern the motion. The axial levels are equally spaced, while the spacing of the lattice site decreases by E_r/h = <!--v:recoil-->2.03<!--/v--> kHz per quantum, against γ₊/2π = <!--v:width-->6.91<!--/v--> kHz. Chapter 2 uses the bound states of the site. The atom sits at one position on the axis, and chapters 8 to 10 include its radial distribution.
 
-
-
-
-
-
-
-
+The other three concern the atom and the light. The Λ system is closed, while two thirds of the decays of |2′,0⟩ leave the clock pair ([Sect. T.18](d1_line.md#t18-leaks-out-of-the-clock-pair-and-repumpers)). Chapter 3 includes the sixteen sublevels of the D1 line, and chapters 6 and 7 their further dark states. The two fields are independent, while chapter 4 derives the tones from one laser. The levels carry no Zeeman and Stark shifts, which chapter 5 adds.
 
 [Chapter 1](../chapters/01_three_level/README.md) solves the master equation of Eq. (T.18) with the exact recoil operator and a motional space truncated at convergence. It determines where the closed forms hold. It optimizes the settings for the occupation after a finite cooling time of 10 ms. The next pages carry the theory to the real atom.
 

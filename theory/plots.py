@@ -987,9 +987,9 @@ def page_content():
              hf_c0=pages.signed(leak("control 2,0"), 1), width2_7="%.0f" % s7["width"], field_scale="%.0f" % (s7["width"] / dz_slope),
              noise_iso7="%.0f" % pages.noise_doubling(field7, ch["o7"]["n_10ms"], "isotropic"),
              tilt_low="%.1f" % np.degrees(np.arctan(0.010 / ch["B7"])), tilt_high="%.2f" % (1e3 * 0.010 / ch["hf_B"]),
-             **{key: design[key] for key in ("n_forward", "n_reversed", "low_n", "high_B", "high_n", "high_factor", "noise_axial7",
-                                             "cross_axial", "cross_iso", "hf_axial1", "hf_axial10", "hf_rel10", "hf_trans_B", "hf_trans",
-                                             "hf_rev_B", "hf_rev_n")})
+             high_factor=pages.factor(ch["hf_n"] / ch["o7"]["n_10ms"]),
+             **{key: design[key] for key in ("n_forward", "n_reversed", "low_n", "high_B", "high_n", "noise_axial7", "cross_axial", "cross_iso")},
+             **pages.highfield_values(optimize.load(CH7, "highfield.json")))
     # the four paths
     depth = lambda kc, kp: (G / (2 * hfs)) ** 2 * (kc - kp) ** 2 * (1 + kp ** 2)
     pc, ps = p["clock"], p["second"]
