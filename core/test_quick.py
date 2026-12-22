@@ -1,11 +1,13 @@
 """Tests of the quick computations of the searches: the rational approximation of the exponential and the evolution that uses it
 (core.lindblad), the relaxation curve from one Krylov space (core.orbits), the search with joint steps (core.search), and the refusal of
-values that are not finite, on both lines."""
+values that are not finite, on both lines, and the tables kept between runs (core.keep)."""
+import glob
 import os
 import sys
+import tempfile
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from core import cloud, d1, lindblad as LB, manifold as MF, orbits as OB, search as SE, trajectories as TR, trap
+from core import cloud, d1, keep, lindblad as LB, manifold as MF, orbits as OB, search as SE, trajectories as TR, trap
 from core.checks import report, finish
 
 
@@ -64,5 +66,25 @@ best, f, rec = SE.model_search(broken, [-2.0, 2.0, 1.0], [0.4] * 3, lo, hi, roun
 report("a value that is not finite never wins the search", best[0] <= 0 and np.isfinite(f), "x0 = %.3f" % best[0])
 report("the lowest point of a noisy search skips a failed one", TR.lowest([0.2, float("nan"), -0.1]) == 2)
 refuses("a noisy search without a finite point", lambda: TR.lowest([float("nan")] * 2), RuntimeError)
+
+# the tables kept between runs --------------------------------------------------------------------------------------------------------------
+
+
+def refused(*_):
+    raise PermissionError("the file is open in another process")
+
+
+@keep.kept("keep.py")
+def doubled(k):
+    return [k, 2 * k]
+
+
+left = lambda: glob.glob(os.path.join(tempfile.gettempdir(), "eit_doubled_*.%d" % os.getpid()))
+replace, os.replace = os.replace, refused
+try:
+    value = doubled(os.getpid())
+finally:
+    os.replace = replace
+report("a kept table whose file another process reads still returns its value and leaves no part of a file", value == [os.getpid(), 2 * os.getpid()] and not left(), str(value))
 refuses("a fraction lost that is not finite", lambda: OB.lost_checked(np.array([0.0, np.nan]), np.zeros(2), 1.0), LB.SolverError)
 finish()

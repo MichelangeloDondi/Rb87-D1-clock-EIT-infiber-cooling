@@ -33,13 +33,16 @@ def kept(*sources):
                 try:
                     with open(path, "rb") as fh:
                         return pickle.load(fh)
-                except (EOFError, pickle.UnpicklingError):
+                except (EOFError, OSError, pickle.UnpicklingError):
                     pass
             value = function(*args)
             part = "%s.%d" % (path, os.getpid())
             with open(part, "wb") as fh:
                 pickle.dump(value, fh)
-            os.replace(part, path)
+            try:
+                os.replace(part, path)
+            except PermissionError:                   # Windows refuses while another process reads the file, which holds the same value
+                os.remove(part)
             return value
         return call
     return wrap
