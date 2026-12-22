@@ -75,7 +75,7 @@ SUBLEVEL_TIMES_US = (1000.0, 3000.0, 5000.0, 10000.0)
 AGREE = 1e-9                             # the relative difference allowed between the check and the search at the optimum
 AGREE_LOG = 1e-4                         # the move that core.manifold.pattern_search accepts must lower log <n> by more than this
 WORKERS_SEARCH = 2
-NAMES = {"present": "present optics", "present_pump": "present optics with the pump", "split": "split optics",
+NAMES = {"present": "one EOM", "present_pump": "present optics with the pump", "split": "split beams",
          "split_pump": "split optics with the pump"}
 
 
@@ -456,7 +456,7 @@ def collect():
 
 
 # the figures of the results -----------------------------------------------------------------------------------------------------------------
-PANELS = (("present", "present_pump", "present optics"), ("split", "split_pump", "split optics"))
+PANELS = (("present", "present_pump", "one EOM"), ("split", "split_pump", "split beams"))
 WITH, WITHOUT = dict(lw=1.2, ls="-"), dict(lw=1.0, ls=None)            # with the pump and without it (the dashes of core.style)
 SHOWN_SHARE = 0.02                       # Fig. 2c names a sublevel that carries this share of the stationary <n> in one configuration
 
@@ -499,7 +499,7 @@ def time_figure(out):
             ax.barh(i, 1e3 * w, left=left, height=0.62, color=color, edgecolor="white", lw=0.4)
             left += 1e3 * w
         ax.plot([r["eit_limit"] * 1e3] * 2, [i - 0.42, i + 0.42], color=ME, lw=1.2)
-    ax.set(yticks=range(len(rows)), yticklabels=["present", "present\nwith pump", "split", "split\nwith pump"],
+    ax.set(yticks=range(len(rows)), yticklabels=["one EOM", "one EOM,\nwith pump", "split beams", "split beams,\nwith pump"],
            ylim=(len(rows) - 0.5, -0.5), xlabel="stationary ⟨n⟩ (10$^{-3}$)", ylabel="configuration", xlim=(0, None))
     style.panel(ax, "c")
     handles = [Line2D([], [], color=ME, **WITH), Line2D([], [], color=ME, lw=1.0, ls=style.DASHED),
@@ -572,7 +572,7 @@ def rates_figure(out, config=SCHEME_CONFIG):
     figures.save(fig, IMAGES, "optics_rates", _sources())
 
 
-NAMES = {"present": "one EOM", "present_pump": "one EOM, with the pump", "split": "split beams", "split_pump": "split beams, with the pump"}
+LABELS = {"present": "one EOM", "present_pump": "one EOM, with the pump", "split": "split beams", "split_pump": "split beams, with the pump"}
 LOOKS = {"present": ("o", (0, (4.0, 2.0)), False), "present_pump": ("o", "-", True), "split": ("s", (0, (4.0, 2.0)), False), "split_pump": ("s", "-", True)}   # core.style.DASHED
 
 
@@ -590,7 +590,7 @@ def tolerance_figure(out):
                 continue
             marker, ls, pump = LOOKS[c]
             q = np.array(sorted([(scale * float(E), 100 * (v / r["n_10ms"] - 1)) for E, v in r[key].items() if v is not None] + [(0.0, 0.0)]))
-            ax.plot(q[:, 0], q[:, 1], color=colors[pump], lw=1.0, ls=ls, marker=marker, ms=3.4, mfc="white" if marker == "s" else colors[pump], label=NAMES[c])
+            ax.plot(q[:, 0], q[:, 1], color=colors[pump], lw=1.0, ls=ls, marker=marker, ms=3.4, mfc="white" if marker == "s" else colors[pump], label=LABELS[c])
         ax.axhline(0, color=style.LIGHT, lw=style.FRAME_PT, zorder=0)
         ax.set(xlabel=label, ylabel="change of ⟨n⟩ (%)")
         style.panel(ax, letter, x=-0.10, y=1.03)
@@ -613,7 +613,7 @@ def purity_figure(out):
         ax.plot([a], [y], ls="none", marker="o", mfc=style.INK, mec=style.INK, ms=4.6, zorder=3, label="pure" if y == 0 else None)
         ax.plot([b], [y], ls="none", marker="D", mfc=style.OKABE_ITO["vermilion"], mec=style.OKABE_ITO["vermilion"], ms=4.6, zorder=3, label="%.0f dB" % out["extinction_dB"] if y == 0 else None)
         ax.text(1.25 * b, y, ("× %.1f" if b < 9.95 * a else "× %.0f") % (b / a), ha="left", va="center", fontsize=style.TEXT_MIN_PT)
-    figures.row_names(ax, range(len(rows)), [NAMES[c] for c in rows])
+    figures.row_names(ax, range(len(rows)), [LABELS[c] for c in rows])
     ax.set(xscale="log", xlim=(1e-3, 0.12), ylim=(len(rows) - 0.4, -0.6), xlabel="⟨n⟩ after 10 ms")
     fig.legend(*ax.get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.66, 1.0), ncol=2, fontsize=style.TEXT_MIN_PT, handlelength=1.0, columnspacing=1.6)
     figures.save(fig, IMAGES, "optics_purity", _sources())

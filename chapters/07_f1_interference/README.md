@@ -153,7 +153,7 @@ The averages of panel (d) hold for noise slower than the 10 ms of cooling. An un
 With the tones held, ⟨n⟩ after 10 ms differs by at most 0.5 percent within ±30 mG of the optimum, and by up to 347 percent in a transverse field of 200 mG. The averages over the noise change by at most 1.2 percent. With the field reversed to B = −0.059 G as well, ⟨n⟩ after 10 ms is 5.6 times that at the optimum. The two-photon resonance of the second Λ system then lies on the other side of that of the clock pair ([Design choices](../../docs/DESIGN.md#sign-of-the-field)).
 <!-- end field_text -->
 
-<!--v:doubling_text-->With the tones held at their frequencies, ⟨n⟩ after 10 ms doubles under a quasi-static field noise of 13.6 mG rms in each Cartesian component or 24.9 mG rms along the axis. In [chapter 6](../06_second_dark_state/README.md) the values are 13.4 and 25.2 mG. These tolerances are model estimates ([Known limitations](../../docs/LIMITATIONS.md#effects-omitted-from-the-cooling-models)).<!--/v-->
+With the tones <!--v:doubling_text-->held at their frequencies, ⟨n⟩ after 10 ms doubles under a quasi-static field noise of 13.6 mG rms in each Cartesian component or 24.9 mG rms along the axis. In [chapter 6](../06_second_dark_state/README.md) the values are 13.4 and 25.2 mG. These tolerances are model estimates ([Known limitations](../../docs/LIMITATIONS.md#effects-omitted-from-the-cooling-models)).<!--/v-->
 
 ## High-field optimum
 

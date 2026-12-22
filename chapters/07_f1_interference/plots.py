@@ -165,13 +165,13 @@ def page_content():
         change = pages.up(100 * max(abs(doubling[k] / doubling[k + "_prev"] - 1) for k in kinds), 0)
         link6 = "[chapter 6](../../06_second_dark_state/README.md)"
         if "isotropic" in kinds:
-            readme["doubling_text"] = ("With the tones held at their frequencies, ⟨n⟩ after 10 ms doubles under a quasi-static field noise of %.1f mG "
+            readme["doubling_text"] = ("held at their frequencies, ⟨n⟩ after 10 ms doubles under a quasi-static field noise of %.1f mG "
                                        "rms in each Cartesian component or %.1f mG rms along the axis. In %s the values are %.1f and %.1f mG. These "
                                        "tolerances are model estimates "
                                        "([Known limitations](../../../docs/LIMITATIONS.md#effects-omitted-from-the-cooling-models))."
                                        % (doubling["isotropic"], doubling["axial"], link6, doubling["isotropic_prev"], doubling["axial_prev"]))
         else:
-            readme["doubling_text"] = ("With the tones held at their frequencies at the optimum, ⟨n⟩ after 10 ms doubles under a quasi-static field "
+            readme["doubling_text"] = ("held at their frequencies at the optimum, ⟨n⟩ after 10 ms doubles under a quasi-static field "
                                        "noise of %.1f mG rms along the axis, against %.1f mG in %s: the paths through F′ = 1 change the tolerance "
                                        "to field noise along the axis by less than %s percent." % (doubling["axial"], doubling["axial_prev"], link6,
                                                                                                    change))

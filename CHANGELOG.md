@@ -32,7 +32,7 @@ Chapters 8 to 10 cool one population of the thermal cloud, the bound atoms whose
 
 ## 0.2.0 to 0.2.2
 
-The thermal cloud across the core, frozen, moving and as quantum trajectories. The results of 0.2.2 replace those of chapters 9 and 10 of the two earlier versions, which depended on the arbitrary signs of the bound-state eigenvectors.
+The thermal cloud across the core, frozen, moving and as quantum trajectories. The results of 0.2.2 replace those of chapters 9 and 10 of 0.2.0 and 0.2.1, which depended on the arbitrary signs of the bound-state eigenvectors.
 
 ## 0.1.0
 

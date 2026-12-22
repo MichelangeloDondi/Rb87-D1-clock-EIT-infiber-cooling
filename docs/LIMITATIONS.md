@@ -40,7 +40,7 @@ The field moves the two-photon resonance of the second Λ system by 1.40 kHz/mG 
 
 ### Scattering of the dark state
 
-The main component of the dark state is |1,−1⟩, which the tones excite at 53 s⁻¹. Of this rate 28 s⁻¹ comes from the F = 1 repumper, a sideband that the EOM adds above the control and that repumps nothing at the optimum ([chapter 7](../chapters/07_f1_interference/README.md#clock-state-light-shifts-and-scattering)). Separating the probe and the control before the fiber removes this sideband. On the axis these split optics lower ⟨n⟩ by <!--v:op_split_gain-->6.5<!--/v--> percent, to <!--v:op_split_n10-->4.8 × 10⁻³<!--/v--> ([optics](OPTICS.md#cooling-at-each-optimum)).
+The main component of the dark state is |1,−1⟩, which the tones excite at 53 s⁻¹. Of this rate 28 s⁻¹ comes from the F = 1 repumper, a sideband that the EOM adds above the control and that repumps nothing at the optimum ([chapter 7](../chapters/07_f1_interference/README.md#clock-state-light-shifts-and-scattering)). Separating the probe and the control before the fiber removes this sideband. On the axis these split beams lower ⟨n⟩ by <!--v:op_split_gain-->6.5<!--/v--> percent, to <!--v:op_split_n10-->4.8 × 10⁻³<!--/v--> ([optics](OPTICS.md#cooling-at-each-optimum)).
 
 ## Main assumptions
 

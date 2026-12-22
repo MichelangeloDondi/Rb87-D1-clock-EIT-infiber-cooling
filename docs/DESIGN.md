@@ -30,7 +30,7 @@ EIT cooling should therefore be the more robust to the axial temperature. The op
 
 The argument is weaker across the core (Fig. 1). The light shift that places the narrow resonance falls about as the intensity of the control over its detuning, while the axial frequency falls as the square root of the depth. The resonance therefore meets the red sideband at one distance from the axis only. The same holds for a resonance that the laser frequencies or the field place. An atom crosses this distance many times during the cooling. Which scheme cools a radially warm cloud better is a quantitative question, which the [planned chapter on Raman sideband cooling](planned/32_raman_sideband.md) will answer for the same cloud. Its Raman beams can lie gigahertz from resonance.
 
-![The red sideband of an atom across the core, and the resonances that cool it](../images/schemes.png)
+<img src="../images/schemes.png" alt="The red sideband of an atom across the core, and the resonances that cool it" width="430">
 
 *__Fig. 1. The cooling resonance across the core.__ The red sideband of an atom lies at the local axial frequency (dashed). The narrow resonance of EIT cooling (solid, with its width) is computed at the settings of chapter 10. In Raman sideband cooling the lasers or the field fix the resonance (dotted, at an arbitrary value). The shaded area is the radial distribution of the atoms at 200/30 µK.*
 
@@ -72,7 +72,7 @@ At 1064 nm narrow-linewidth lasers of several watts are relatively cheap, and th
 
 ## Ground states
 
-![The shift of the two-photon resonance of four pairs of ground sublevels against the error of the field](../images/pairs.png)
+<img src="../images/pairs.png" alt="The shift of the two-photon resonance of four pairs of ground sublevels against the error of the field" width="430">
 
 *__Fig. 3. The two-photon resonances in a field that errs.__ The shift of the resonance of each pair, from the diagonalization at the depth of the lattice. The dotted line is the width of the narrow resonance at the optimum of chapter 7. A pair keeps the cooling as long as its line stays well below it.*
 

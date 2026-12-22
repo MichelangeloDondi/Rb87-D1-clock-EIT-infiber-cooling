@@ -151,12 +151,29 @@ def dead_links(text, page):
 report("the link finder catches a link to a missing file and passes one to an existing file and a web address",
        dead_links("[a](missing/README.md) [b](core/pages.py) [c](https://x.org/a) <img src=\"none.png\">", os.path.join(ROOT, "x.md"))
        == ["missing/README.md", "none.png"])
+
+
+def raw_lines(text):
+    """the lines outside code blocks that begin with a comment and hold a link or an emphasis: GitHub takes such a line as HTML and shows its Markdown as typed"""
+    out, code = [], False
+    for number, line in enumerate(text.split("\n"), 1):
+        if line.startswith("```"):
+            code = not code
+        if not code and re.match(r" {0,3}<!--.*?-->", line) and re.search(r"\]\([^)]+\)|\*\*", re.sub(r"<!--.*?-->", "", line)):
+            out.append(number)
+    return out
+
+
+report("a line that begins with a comment and holds a link is caught, and one that begins with a word passes",
+       raw_lines("<!--v:a-->See [b](c.md).<!--/v-->\nSee <!--v:a-->[b](c.md)<!--/v-->.\n<!-- begin x -->") == [1])
 for page in sorted(pages):
     with open(page, encoding="utf-8") as f:
         text = f.read()
     if not page.startswith(os.path.join(ROOT, "notes")):
         dead = dead_links(text, page)
         report("relative links of %s" % os.path.relpath(page, ROOT), not dead, ", ".join(dead[:5]))
+    raw = raw_lines(text)
+    report("the Markdown of every line of %s renders" % os.path.relpath(page, ROOT), not raw, "lines %s" % raw[:5])
     found = breaches(text)
     report("GitHub math in %s" % os.path.relpath(page, ROOT), not found, "; ".join(found))
     terms = term_breaches(text, LAST_CHAPTER if os.path.relpath(page, ROOT).replace(os.sep, "/") in TRACKED else LAST_ON_DISK)

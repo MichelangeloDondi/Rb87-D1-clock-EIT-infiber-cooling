@@ -871,7 +871,7 @@ def optics_content(path):
             and all(C[k]["frozen"][i][1] < C[c]["frozen"][i][1] for k, c in op["control_of"].items() for i in range(len(C[k]["frozen"])))):
         raise ValueError("the page states that the pump keeps <n> within a few times its optimum at every field and below <n> without it, "
                          "and that the tones placed anew lower <n> at the clock field below the optimum of chapter 7")
-    field_text = ("Without the pump and with the tones held, ⟨n⟩ after 10 ms rises above 0.1 G to %s to %s times its value at the optimum. "
+    field_text = ("with the tones held, ⟨n⟩ after 10 ms rises above 0.1 G to %s to %s times its value at the optimum. "
                   "Near the field of the optima the second Λ system cools the atoms that decay into |1,0⟩ "
                   "([chapter 6](../chapters/06_second_dark_state/README.md)). Its two-photon resonance moves with the field, so that this cooling holds "
                   "only near the field of the optima. The pump returns the atoms of |1,0⟩ and |1,+1⟩ to |1,−1⟩ at every field, since it follows "

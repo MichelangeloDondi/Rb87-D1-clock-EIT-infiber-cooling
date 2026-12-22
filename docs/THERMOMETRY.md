@@ -78,7 +78,7 @@ The noise of the count is part of the design. With 10³ atoms per shot the red p
 
 ## Systematic uncertainties in sideband thermometry
 
-![The change of the reading by each systematic effect](../images/thermometry_budget.png)
+<img src="../images/thermometry_budget.png" alt="The change of the reading by each systematic effect" width="430">
 
 *__Fig. 6. The systematic effects in the reading after 10 ms.__ Blue: the bias from atoms that are hotter away from the axis, which the model computes. Gray: the change by each imperfection of the measurement. The dashed line is the statistical goal of ±<!--v:th_precision-->20<!--/v--> percent.*
 
