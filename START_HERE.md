@@ -10,7 +10,7 @@ This guide covers the cooling model, the numerical workflow and the checks requi
 
 <img src="images/setup.png" alt="The optics of the cooling light, the loading of the atoms into the fiber and the end face of the fiber" width="760">
 
-*__README, Fig. 2. The path of the cooling light and the loading of the atoms.__ The design makes the four tones of the cooling from one laser, at 780 nm for the D2 line or at 795 nm for the D1 line. A fiber electro-optic modulator and a double pass through an acousto-optic modulator shift its frequencies (a and c). The frequency shifts are [derived](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber. In the design a moving 1064 nm lattice carries them into the fiber (b), which guides the light and the atoms in its hollow core (d). The transport into the fiber is under test.*
+*__README, Fig. 2. The path of the cooling light and the loading of the atoms.__ One laser makes all the tones of the cooling, at 780 nm for the D2 line or at 795 nm for the D1 line. A fiber electro-optic modulator and a double pass through an acousto-optic modulator shift its frequencies (a and c). The frequency shifts are [derived](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber. In the design a moving 1064 nm lattice carries them into the fiber (b), which guides the light and the atoms in its hollow core (d). The transport into the fiber is under test.*
 
 <img src="images/headline.png" alt="The mean axial occupation after 10 ms through the chapters" width="760">
 

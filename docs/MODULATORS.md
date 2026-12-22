@@ -59,7 +59,7 @@ The cooling light follows a designed path from one laser to the fiber, at 780 nm
 
 | element | role |
 |:--|:--|
-| isolator | protects the laser from the light returning through the fiber |
+| optical isolator | stops the light that returns through the fiber and the EOM, and protects the laser from it |
 | EOM | adds the sidebands. Its carrier is the control and its upper sideband the F = 1 repumper |
 | mirrors M1 and M2 | steer the beam into the fiber. Two mirrors set its position and its angle at the fiber end independently, as the coupling into the hollow core requires |
 | half-wave and quarter-wave plates | make the forward beam σ⁻ at the atoms. Together they can compensate the birefringence of the dichroic mirror and of the fiber. They stand before the dichroic mirror, so that the lattice light stays linear |

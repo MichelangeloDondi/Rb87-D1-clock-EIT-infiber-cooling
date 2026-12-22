@@ -40,23 +40,13 @@ The radial trap frequency is much lower than the axial one. It leaves the 200 µ
 
 Every chapter takes the lattice and the cooling light in the fundamental mode of the hollow core. The 1/e² radius is w = <!--v:w0-->19<!--/v--> µm and the intensity profile is J₀²(j₀₁r/a_c) for a circular hollow core of radius a_c [4]. The radius w sets a_c = <!--v:a_c-->26.1<!--/v--> µm. This exceeds the <!--v:r_in-->24.5<!--/v--> µm radius of the circle inscribed in the core, where the model places the wall on which atoms are lost. A profile that vanishes on the inscribed circle would have w = <!--v:w_in-->17.8<!--/v--> µm and a lattice <!--v:deeper-->13<!--/v--> percent deeper at the same power.
 
-The fiber is an inhibited-coupling hollow-core photonic crystal fiber with a kagome-lattice cladding and a negative-curvature (hypocycloid) core contour [5]. The core guides many modes. Its dimensions are in the table.
+The fiber is an inhibited-coupling hollow-core photonic crystal fiber with a kagome-lattice cladding and a negative-curvature (hypocycloid) core contour [5]. The core guides many modes. The manufacturer gives an outer diameter of 316 µm and a hollow core of 49 µm across its inscribed circle, and my images of the end face agree with both.
 
-| Part | Size |
-|---|---|
-| Circle inscribed in the core | 49 µm in diameter |
-| Kagome region | 126 to 128 µm in my images of the end face (122 µm in the cross section of the manufacturer) |
-| Cladding | 316 µm |
+<img src="../images/apparatus/fiber_face.png" alt="The fiber face, under my microscope and a second camera" width="760">
 
-The radii of the light guided in the test fiber and of the mode of the model are in the table.
+*__README, Fig. 5. The fiber face.__ (a) Guided 1064 nm light in the test fiber under my microscope. (b) The core under a second camera. (c) The core in LED light under my microscope.*
 
-| Light | Radius |
-|---|---|
-| Measured in my images, second moment | 18.7 µm, with a standard deviation of 0.8 µm over 31 frames |
-| Model, second moment | 17.2 µm |
-| Model, 1/e² | 19 µm |
-
-The measured light is therefore about 9 percent wider, and its profiles are flatter than a Gaussian.
+The light guided in the test fiber has a second-moment radius of 18.7 µm in my images, with a standard deviation of 0.8 µm over 31 frames. The mode of the model has 17.2 µm, for its 1/e² radius of 19 µm. The measured light is therefore about 9 percent wider, and its profiles are flatter than a Gaussian.
 
 The fiber in the vacuum chamber is about 1.5 m long. One end lies in the vacuum chamber and the other outside it, horizontally. Coupling the 1064 nm light into its hollow core is not easy. At this core diameter the fiber guides many modes at 1064 nm. Modes guided in the glass around the core can transmit as much light or more. I designed and characterized the injection optics at both ends to excite a good mode in the core. The coupling at 1064 nm was reached a few months after the installation of the fiber. The transmission then first measured exceeded 50 percent. It degraded slowly, to about 20 percent six months later. This measurement includes the coupling, so it does not separate the loss along the fiber from the loss at its ends. Under operating conditions the most efficient coupling of nearly Gaussian modes was usually reached for a guided mode smaller than the fundamental one. This mode was displaced by a few micrometers from the axis.
 
