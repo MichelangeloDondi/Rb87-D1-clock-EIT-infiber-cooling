@@ -16,6 +16,16 @@ With the settings optimized for the initial temperature of 200/30 µK (radial/ax
 
 ## Model and parameters
 
+### Level scheme and transitions
+
+![The D1 manifold with the paths through F′ = 1 at the optimum](images/fig1_scheme.png)
+
+*__Fig. 9.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ The optimum of [Table 9.1](#optimum-tolerances-and-cooling-dynamics), for an atom on the fiber axis. Both Λ systems of the probe and the control are coherent through both excited hyperfine levels. The clock pair runs through |2′,0⟩ and |1′,0⟩ (vermilion) and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple). Each pair has the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The scheme is drawn as [Fig. 3.1](../03_d1_manifold/README.md#level-scheme-and-transitions), with the populations averaged over the atoms of the cloud.*
+
+<!-- begin far_note -->
+The rows without a letter in the table are 24 couplings of the tones to the other ground hyperfine level, 5.9 to 8.7 GHz from resonance. At the optimum of [chapter 7](../07_f1_interference/README.md#clock-state-light-shifts-and-scattering) for one atom on the axis, a model without them would give ⟨n⟩ after 10 ms = 5.00 × 10⁻³ instead of 5.17 × 10⁻³, 3.3 percent less.
+<!-- end far_note -->
+
 ### Quasi-static radial motion
 
 In the trap the radial frequency is ω_r/2π ≈ 3.3 kHz on the axis. This is about 90 times below the axial frequency ([Sect. T.9](../../theory/motion.md#t9-axial-selectivity-of-the-cooling-force)), and an atom crosses the core tens of times during the 10 ms of cooling. This chapter lets every bound atom of the cloud move on its classical orbit and cool at each instant as an atom at rest at its present position would ([`core/orbits.py`](../../core/orbits.py)).
@@ -54,30 +64,12 @@ This description keeps only ⟨n⟩ of each atom and borrows its axial and inter
 
 In the design the radial temperature is that of the loading. The moving lattice carries the atoms from the molasses into the core. Their adiabatic compression raises the axial temperature by the ratio w(z)/w₀ of the beam radii and the radial one by its square ([Apparatus](../../docs/APPARATUS.md)). The cooling light does not lower the radial temperature. The measurement of the radial temperature after the transport tests the orbits of this chapter.
 
-### Level scheme and transitions
-
-![The D1 manifold with the paths through F′ = 1 at the optimum](images/fig1_scheme.png)
-
-*__Fig. 9.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ The optimum of [Table 9.1](#optimum-tolerances-and-cooling-dynamics), for an atom on the fiber axis. (a) Both Λ systems of the probe and the control are coherent through both excited hyperfine levels. The clock pair runs through |2′,0⟩ and |1′,0⟩ (vermilion) and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple). Each pair has the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The gray figures centered above the sublevels are their populations after 10 ms at the optimum, averaged over the atoms of the cloud. An excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it. This population is evaluated with the couplings on the fiber axis. Each tone also drives the other ground hyperfine level, several GHz from resonance. The model includes these couplings. The legend names them and the scheme does not draw them. (b to e) Each hyperfine level is enlarged. The energies are relative to the level without field and trap light (dotted) on the scale at the right. The panels show the Zeeman splitting and the Stark shift of the lattice light (gray arrow). They also show the virtual levels of the tones with the arrows that reach them. The arrows are drawn with the slope they have in (a) and are therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of the table under (a). A label at the edge of a panel names a virtual level that lies beyond the panel.*
-
-<!-- begin transitions -->
-The visual cuts of Fig. 9.1 remove the D1 frequency and the ground hyperfine splitting. The frequency is 377.107 463 380(11) THz [2], which gives a vacuum wavelength of 794.978 851 156(23) nm. The splitting is 6.834 682 610 904 290(90) GHz [3]. Steck lists both values with these uncertainties in the last digits [1].
-
-1. D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025).
-2. G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991).
-3. S. Bize et al., Europhys. Lett. **45**, 558 (1999).
-<!-- end transitions -->
-
-<!-- begin far_note -->
-The rows without a letter in the table under the scheme are the couplings of the tones to the other ground hyperfine level, 5.9 to 8.7 GHz from resonance. These are 24 of the 48 couplings that the model includes. The scheme does not draw them, since they lie far beyond its range. They shift the clock states and excite the dark state, and so cost cooling. At the optimum of [chapter 7](../07_f1_interference/README.md#clock-state-light-shifts-and-scattering) for one atom on the axis, a model without them would give ⟨n⟩ after 10 ms = 5.00 × 10⁻³ instead of 5.17 × 10⁻³. That model keeps the laboratory tones of the optimum, and its ⟨n⟩ is 3.3 percent lower. The difference comes from the excitation of |1,−1⟩ through these couplings, which that model misses. This sublevel is the main component of the dark state. These couplings give 25 s⁻¹ of the 53 s⁻¹ at which the light excites it.
-<!-- end far_note -->
-
 ### Parameters
 
 This chapter adds or changes the parameters below. Every other one keeps its value from the previous chapters, beginning with [Table 1.1](../01_three_level/README.md#parameters).
 
 <!-- begin parameters -->
-- Axial motion, lattice site, truncated: the lowest 32 bound states of the site where the atom is, or all of them where the site holds fewer. A recoil above them is loss.
+- Axial motion: the lowest 32 bound states of the site where the atom is, or all of them where the site holds fewer. A recoil above them is loss.
 - Radial motion: classical orbits of the bound atoms, thermal at the initial radial temperature, a hundred times slower than the axial motion. Each atom cools along its orbit as an atom at rest at its present radius would.
 <!-- end parameters -->
 
@@ -145,9 +137,9 @@ This chapter reports the initial temperature of 200/30 µK (radial/axial), with 
 <!-- begin fano_text -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)
 
-*__Fig. 9.5. The Fano profile of the dark state at the optimum, built from its resonances.__ The probe is offset by ν from its frequency at the optimum. Through each dressed state it excites the atom with the amplitude A_j(ν) = r_j/(ν − λ_j) (Eq. 2 of [`core/spectrum.py`](../../core/spectrum.py)). The amplitudes add to A(ν), and the excitation rate is S(ν) = −2 Im A(ν). (a) Modulus of the amplitude of each resonance and of their sum over the whole spectrum, in units of S₀/2. Here S₀ = Ω_p²/Γ is the peak rate of the probe transition alone (dotted). The shaded band is the range of (c) to (e). (b) Their phases, those of the response −A_j. The phases turn by π across each resonance. (c, d) The same around the carrier and the motional sidebands. Their modulus scale shows the cancellation near the carrier. (e) The spectrum S(ν)/S₀ there on a logarithmic scale, with its values at the carrier (ν = 0) and at the two motional sidebands. The red sideband at ν = +(E₁ − E₀)/ħ cools, and the blue sideband at ν = −(E₁ − E₀)/ħ heats. The arrow marks the full width at half maximum of the narrow peak. In (e) the spectrum of the second Λ system is drawn in units of its own S₀.*
+*__Fig. 9.5. The Fano profile of the dark state at the optimum, built from its resonances.__ The panels are those of [Fig. 1.6](../01_three_level/README.md#fano-profile). Panels a to d give the modulus and the phase of each amplitude and of their sum. Panel e gives the excitation spectrum in units of the peak rate S₀ of the probe transition alone. In (e) the spectrum of the second Λ system is drawn in units of its own S₀.*
 
-The broad resonances (mostly |1′,0⟩ and |2′,0⟩) are the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel of the Λ system, which the control mixes with the excited state. The probe drives all of them from the same ground state and back. Their amplitudes therefore add before the rate is taken, and the resonances form a Fano profile (a, b). Below the narrow resonance its amplitude and that of the broad ones have nearly opposite phases (d). Where their moduli are equal they cancel (c), and the atom is dark. Above the narrow resonance its phase has turned by π. There the amplitudes add and the narrow peak appears. The best cancellation lies at ν/2π = +57.9 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.0 × 10⁻⁴. The rate S = −2 Im A is lowest at ν/2π = +24.9 kHz instead, where it is 4.8 × 10⁻⁵ S₀.
+The broad resonances (mostly |1′,0⟩ and |2′,0⟩) are the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel that the control mixes with the excited state. Below the narrow resonance the amplitudes cancel and the atom is dark (c). Above it they add and the narrow peak appears. The best cancellation lies at ν/2π = +57.9 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.0 × 10⁻⁴. The rate S = −2 Im A is lowest at ν/2π = +24.9 kHz instead, where it is 4.8 × 10⁻⁵ S₀.
 
 The narrow peak lies 95.8 kHz above the red sideband at +299.2 kHz (e). It is γ/2π = 57.6 kHz wide at half maximum, 0.010 Γ, and excites the red sideband 33 times more strongly than the blue one. The second Λ system is driven through |2′,+1⟩ and |1′,+1⟩. Its narrow peak lies 67.3 kHz above the red sideband, is 38.8 kHz wide and excites the red sideband 17 times more strongly than the blue one.
 <!-- end fano_text -->
@@ -159,12 +151,16 @@ The Fano profile is that of an atom at rest on the fiber axis. [Cooling along th
 <!-- begin orbits_text -->
 ![The radial motion at the optimum](images/fig6_orbits.png)
 
-*__Fig. 9.6. The radial motion at the optimum.__ (a) For an atom at rest at the distance r from the axis, its stationary ⟨n⟩ n_s and its ⟨n⟩ after 10 ms from the initial temperature of 200/30 µK. Both are shown up to the cut of the cloud. (b) ⟨n⟩ of the cloud against time, for the moving atoms and for the same atoms at rest at their starting positions. (c) ⟨n⟩ of one atom against time, with n_s of the site where the atom is. Its orbit reaches 17.7 µm from the axis and passes 0.6 µm from it. (d) ⟨n⟩ after 10 ms of the atoms of each orbit against the largest distance of the orbit from the axis. Both the moving atoms and the atoms at rest at their starting positions are shown. Red marks what this chapter adds: a passage of a moving atom through the region of best cooling.*
+*__Fig. 9.6. The radial motion at the optimum.__ (a) For an atom at rest at the distance r from the axis, its stationary ⟨n⟩ n_s and its ⟨n⟩ after 10 ms from the initial temperature of 200/30 µK. Both are shown up to the cut of the cloud. (b) ⟨n⟩ of the cloud against time, for the moving atoms and for the same atoms at rest at their starting positions. (c) ⟨n⟩ of one atom against time, with n_s of the site where the atom is. Its orbit reaches from 0.6 µm to 17.7 µm from the axis. (d) ⟨n⟩ after 10 ms of the atoms of each orbit, moving and at rest, against the largest distance of the orbit from the axis. Red marks what this chapter adds: a passage of a moving atom through the region of best cooling.*
 
-At the optimum the stationary ⟨n⟩ n_s of an atom at rest depends on its distance from the axis (a). It is 3.89 × 10⁻² on the axis, falls to its lowest value at 8.2 µm, 8.31 × 10⁻³, and rises to 5.69 × 10⁻¹ at 19.1 µm, near the cut. Near the cut an atom at rest relaxes at 0.04 ms⁻¹, against 0.59 ms⁻¹ on the axis. A moving atom passes through these sites in turn. Its ⟨n⟩ falls in steps, one at each passage through the region of best cooling, and stays above n_s of the sites it crosses (c). Averaged over the cloud ⟨n⟩ after 10 ms is 2.9 × 10⁻² for the moving atoms, against 4.2 × 10⁻¹ for the same atoms at rest at their starting positions (b). Every orbit that reaches beyond the region of best cooling gains from the motion (d). The cloud counts the bound atoms whose orbits stay inside the cut. These are all those with an energy below the radial potential at the cut, and those above it whose angular momentum turns them inside it. The cloud leaves out the bound atoms whose orbits cross the cut, a fraction 0.10 of the bound atoms. It also leaves out the atoms above the depth of the trap, a fraction 0.43 of the thermal distribution at 200 µK.
+The stationary ⟨n⟩ n_s of an atom at rest is 3.89 × 10⁻² on the axis, falls to 8.31 × 10⁻³ at 8.2 µm and rises to 5.69 × 10⁻¹ at 19.1 µm, near the cut (a). There an atom at rest relaxes at 0.04 ms⁻¹, against 0.59 ms⁻¹ on the axis. A moving atom passes through these sites in turn. Its ⟨n⟩ falls in steps, one at each passage through the region of best cooling, and stays above n_s of the sites it crosses (c). The cloud reaches 2.9 × 10⁻² after 10 ms, against 4.2 × 10⁻¹ for the same atoms at rest at their starting positions (b). Every orbit that reaches beyond the region of best cooling gains from the motion (d).
+
+The cloud leaves out the bound atoms whose orbits cross the cut and the atoms above the depth of the trap ([which atoms](../../docs/LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)).
 <!-- end orbits_text -->
 
-The radial motion carries each atom through sites that cool very differently. A moving atom averages them along its orbit, weighted by their cooling rates. The moving cloud therefore ends below the same atoms at rest, of which those in weakly lit sites keep a high ⟨n⟩. The description is quasi-static. It neglects the lag of the internal state behind the fields along the orbit. It also neglects the departure of the axial distribution of a moving atom from that of an atom at rest with the same ⟨n⟩. [Chapter 10](../10_trajectories/README.md) follows single atoms along their orbits with the explicit time-dependent dynamics. It finds that these approximations overestimate ⟨n⟩ after 10 ms by 68 ± 3 percent, far more than the two percent to which the chapters converge their results. The quantum trajectories of chapter 10 therefore replace this description and add the radial recoil of every spontaneous photon. The inhomogeneous intensity of the guided mode leaves the atoms near the axis and near the cut with a higher n_s than those between them (Fig. 9.6a). A second radio-frequency tone on the acousto-optic modulator may compensate it, which the planned chapter [Two tones on the AOM](../../docs/planned/37_two_aom_tones.md) tests.
+This description is quasi-static. It neglects the lag of the internal state behind the fields along the orbit. It also neglects the departure of the axial distribution from that of an atom at rest with the same ⟨n⟩. [Chapter 10](../10_trajectories/README.md) follows single atoms along their orbits. It finds that these approximations overestimate ⟨n⟩ after 10 ms by 68 ± 3 percent, and it replaces this description.
+
+The inhomogeneous intensity of the guided mode leaves the atoms near the axis and near the cut with a higher n_s than those between them (Fig. 9.6a). A second radio-frequency tone on the acousto-optic modulator may compensate it, which the planned chapter [Two tones on the AOM](../../docs/planned/37_two_aom_tones.md) tests.
 
 ## Clock-state light shifts and scattering
 

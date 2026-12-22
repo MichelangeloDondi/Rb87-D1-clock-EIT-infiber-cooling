@@ -16,42 +16,36 @@ With the settings optimized for the initial temperature of 200/30 µK (radial/ax
 
 ## Model and parameters
 
-### Modulator sidebands as tones
-
-In the apparatus, a single laser supplies the four tones of chapter 3. A fiber electro-optic modulator (EOM) adds a sideband at the frequency f_EOM to the forward beam. The beam then returns through the fiber after a double pass through an acousto-optic modulator (AOM), which shifts its frequency by f_A. A reflection returns the fraction R of its power to the atoms. The carrier and the upper sideband of the forward beam are the control and the F = 1 repumper ([Appendix A and B](APPENDIX.md)). Those of the backward beam are the F = 2 repumper and the probe. This ties the four tones together, and the eight independent settings of chapter 3 reduce to six. The model bounds the back-reflection by 0 < R ≤ 0.5. The modulation frequency and index follow from these settings ([Appendix C](APPENDIX.md#c-apparatus-settings)).
-
-Given the probe and the control, the acousto-optic frequency shift fixes both repumpers. R fixes their powers ([Appendix C](APPENDIX.md#c-apparatus-settings)). The two repumpers cannot both lie on their transitions to F′ = 1 (Appendix C). The optimum puts the F = 2 repumper <!--v:rep2-->−79.8<!--/v--> MHz from |2,−1⟩ → |1′,0⟩. The F = 1 repumper then lies <!--v:rep1-->+1770.2<!--/v--> MHz from |1,+1⟩ → |1′,0⟩, about 1 GHz above the transitions from F = 1 to F′ = 2. The weak repumpers of chapter 3 are therefore out of reach, each on its transition. Atoms that leave the clock pair return to it more slowly.
-
-The optimum takes R at its estimated bound ([Appendix C](APPENDIX.md#c-apparatus-settings)). There the F = 1 repumper is weakest, with Ω₀/2π = <!--v:rabi_rep1-->3.4<!--/v--> MHz. The forward power at the atoms is <!--v:forward-->0.088<!--/v--> µW. At the modulation index of the optimum the lower first-order sideband carries <!--v:lower-->7.0<!--/v--> percent of the forward power, as much as the upper one. Each second-order sideband carries <!--v:second-->0.14<!--/v--> percent. This chapter omits them. Adding them as further tones changes ⟨n⟩ after 10 ms by <!--v:sidebands_change-->+0.02<!--/v--> percent ([validation](VALIDATION.md#model-approximations)).
-
-### The second Λ system
-
-The probe and the control also drive a second Λ system. It is the clock system translated by one unit of m: |1,0⟩–|2′,+1⟩–|2,+2⟩. Like chapter 5, this chapter treats it incoherently ([validation](VALIDATION.md#model-approximations)).
-
 ### Level scheme and transitions
 
 ![The D1 manifold with the four tones of one laser at the optimum](images/fig1_scheme.png)
 
-*__Fig. 4.1. The D1 manifold with the four tones of one laser at the optimum.__ The optimum of [Table 4.1](#optimum). (a) Each tone has its own color, the same in every chapter. The line style distinguishes the forward beam (solid) from the backward beam (dashed). The breaks of the frequency axis are visual cuts labeled with the intervals they remove. The settings of the EOM and the AOM stand above the scheme. The gray figures centered above the sublevels are their populations after 10 ms at the optimum. An excited sublevel outside the coherent Λ system holds the population that the adiabatically eliminated couplings drive into it. Each tone also drives the other ground hyperfine level, several GHz from resonance. The model includes these couplings, which the legend names and the scheme does not draw. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right. Without field and trap light in this chapter, the sublevels lie on these levels. The enlargement shows the virtual levels of the tones with the arrows that reach them. The arrows are drawn with the slope they have in (a) and are therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of the table under (a). A label at the edge of a panel names a virtual level that lies beyond the panel. <!--v:annotations-->Red marks what this chapter adds: the F = 1 repumper, now tied to the probe by the EOM and the AOM of one laser.<!--/v-->*
-
-<!-- begin transitions -->
-The visual cuts of Fig. 4.1 remove the D1 frequency and the ground hyperfine splitting. The frequency is 377.107 463 380(11) THz [2], which gives a vacuum wavelength of 794.978 851 156(23) nm. The splitting is 6.834 682 610 904 290(90) GHz [3]. Steck lists both values with these uncertainties in the last digits [1].
-
-1. D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025).
-2. G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991).
-3. S. Bize et al., Europhys. Lett. **45**, 558 (1999).
-<!-- end transitions -->
+*__Fig. 4.1. The D1 manifold with the four tones of one laser at the optimum.__ The optimum of [Table 4.1](#optimum). The settings of the EOM and the AOM stand above the scheme. The scheme is drawn as [Fig. 3.1](../03_d1_manifold/README.md#level-scheme-and-transitions). <!--v:annotations-->Red marks what this chapter adds: the F = 1 repumper, now tied to the probe by the EOM and the AOM of one laser.<!--/v-->*
 
 <!-- begin far_note -->
-The rows without a letter in the table under the scheme are the couplings of the tones to the other ground hyperfine level, 5.9 to 8.7 GHz from resonance. These are 24 of the 48 couplings that the model includes. The scheme does not draw them, since they lie far beyond its range. They shift the clock states and excite the dark state. [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) gives what they cost at the optimum.
+The rows without a letter in the table are 24 couplings of the tones to the other ground hyperfine level, 5.9 to 8.7 GHz from resonance. [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) gives what they cost at the optimum.
 <!-- end far_note -->
+
+### Modulator sidebands as tones
+
+The carrier and the upper sideband of the forward beam are the control and the F = 1 repumper. Those of the backward beam are the F = 2 repumper and the probe ([Appendix A and B](APPENDIX.md)). With the control at the laser frequency f₀ the four frequencies are
+
+```math
+f_c = f_0, \qquad f_{\mathrm{rep},1} = f_0 + f_\mathrm{EOM}, \qquad f_{\mathrm{rep},2} = f_0 + f_A, \qquad f_p = f_0 + f_A + f_\mathrm{EOM}. \qquad (1)
+```
+
+The probe and the control therefore fix both repumpers, and R fixes their powers. The model bounds the back-reflection by 0 < R ≤ 0.5 ([Appendix C](APPENDIX.md#c-apparatus-settings)).
+
+The two repumpers cannot both lie on their transitions to F′ = 1. The optimum puts the F = 2 repumper <!--v:rep2-->−79.8<!--/v--> MHz from |2,−1⟩ → |1′,0⟩. The F = 1 repumper then lies <!--v:rep1-->+1770.2<!--/v--> MHz from |1,+1⟩ → |1′,0⟩, about 1 GHz above the transitions from F = 1 to F′ = 2. Atoms that leave the clock pair therefore return to it more slowly than in chapter 3. The optimum takes R at its bound, where the F = 1 repumper is weakest, with Ω₀/2π = <!--v:rabi_rep1-->3.4<!--/v--> MHz. The forward power at the atoms is <!--v:forward-->0.088<!--/v--> µW.
+
+At the modulation index of the optimum the lower first-order sideband carries <!--v:lower-->7.0<!--/v--> percent of the forward power, and each second-order one <!--v:second-->0.14<!--/v--> percent. This chapter omits them. Added as further tones they change ⟨n⟩ after 10 ms by <!--v:sidebands_change-->+0.02<!--/v--> percent ([validation](VALIDATION.md#model-approximations)). The probe and the control also drive the second Λ system |1,0⟩–|2′,+1⟩–|2,+2⟩. Like chapter 3, this chapter treats it incoherently.
 
 ### Parameters
 
 This chapter adds or changes the parameters below. Every other one keeps its value from the previous chapters, beginning with [Table 1.1](../01_three_level/README.md#parameters).
 
 <!-- begin parameters -->
-- Optical setup: one laser, a fiber electro-optic modulator up to 10 GHz, an acousto-optic modulator passed twice by the backward beam, and a quarter-wave plate before the retro-reflecting mirror. The frequencies, powers and polarizations of the four tones.
+- Optical setup: one laser, a fiber electro-optic modulator up to 10 GHz, an acousto-optic modulator passed twice by the backward beam and a quarter-wave plate before the retro-reflecting mirror. The frequencies, powers and polarizations of the four tones.
 - Settings of the setup: modulation frequency f_EOM and index β, acousto-optic frequency shift f_A of either sign, back-reflection R ≤ 0.5. Optimized with the detuning and the forward power.
 <!-- end parameters -->
 
@@ -125,9 +119,9 @@ Fig. 4.4(c) follows the populations of the ground sublevels to 1 s. In the first
 <!-- begin fano_text -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)
 
-*__Fig. 4.5. The Fano profile of the dark state at the optimum, built from its resonances.__ The probe is offset by ν from its frequency at the optimum. Through each dressed state it excites the atom with the amplitude A_j(ν) = r_j/(ν − λ_j) (Eq. 2 of [`core/spectrum.py`](../../core/spectrum.py)). The amplitudes add to A(ν), and the excitation rate is S(ν) = −2 Im A(ν). (a) Modulus of the amplitude of each resonance and of their sum over the whole spectrum, in units of S₀/2. Here S₀ = Ω_p²/Γ is the peak rate of the probe transition alone (dotted). The shaded band is the range of (c) to (e). (b) Their phases, those of the response −A_j. The phases turn by π across each resonance. (c, d) The same around the carrier and the motional sidebands. Their modulus scale shows the cancellation near the carrier. (e) The spectrum S(ν)/S₀ there on a logarithmic scale, with its values at the carrier (ν = 0) and at the two motional sidebands. The red sideband at ν = +(E₁ − E₀)/ħ cools, and the blue sideband at ν = −(E₁ − E₀)/ħ heats. The arrow marks the full width at half maximum of the narrow peak.*
+*__Fig. 4.5. The Fano profile of the dark state at the optimum, built from its resonances.__ The panels are those of [Fig. 1.6](../01_three_level/README.md#fano-profile). Panels a to d give the modulus and the phase of each amplitude and of their sum. Panel e gives the excitation spectrum in units of the peak rate S₀ of the probe transition alone.*
 
-The broad resonance (mostly |2′,0⟩) is the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel of the Λ system, which the control mixes with the excited state. The probe drives all of them from the same ground state and back. Their amplitudes therefore add before the rate is taken, and the resonances form a Fano profile (a, b). Below the narrow resonance its amplitude and that of the broad one have nearly opposite phases (d). Where their moduli are equal they cancel (c), and the atom is dark. Above the narrow resonance its phase has turned by π. There the amplitudes add and the narrow peak appears. The best cancellation lies at ν/2π = −6.8 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.5 × 10⁻⁵.
+The broad resonance (mostly |2′,0⟩) is the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel that the control mixes with the excited state. Below the narrow resonance the amplitudes cancel and the atom is dark (c). Above it they add and the narrow peak appears. The best cancellation lies at ν/2π = −6.8 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.5 × 10⁻⁵.
 
 The narrow peak lies 8.2 kHz above the red sideband at +299.2 kHz (e). It is γ/2π = 61.5 kHz wide at half maximum, 0.011 Γ, and excites the red sideband 394 times more strongly than the blue one.
 <!-- end fano_text -->

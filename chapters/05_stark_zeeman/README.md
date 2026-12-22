@@ -16,31 +16,21 @@ With the settings optimized for the initial temperature of 200/30 µK (radial/ax
 
 ## Model and parameters
 
-### Shifted sublevels
-
-A field of B = <!--v:B-->3.229<!--/v--> G along the fiber axis is the field at which the clock-pair frequency |1,−1⟩ ↔ |2,+1⟩ in the lattice is stationary in B. Field noise therefore does not shift it to first order ([Appendix B](APPENDIX.md#b-clock-field)). The lattice of depth U/h = <!--v:U-->11.19<!--/v--> MHz shifts the ground and excited sublevels by different amounts, and the two ground hyperfine levels by slightly different amounts. The hyperfine, Zeeman and Stark terms are diagonalized together. Every energy and dipole matrix element of the chapter 4 model is taken from the diagonalization ([Appendix A](APPENDIX.md#a-hyperfine-zeeman-and-stark-terms)). The four tones remain those of one laser, with the settings of chapter 4.
-
-The field splits the sublevels of each hyperfine level, and the lattice shifts the ground state down and the excited state up ([Appendix A](APPENDIX.md#a-hyperfine-zeeman-and-stark-terms)). The detuning Δ is referred to the shifted transition |2,+1⟩ → |2′,0⟩. The table under Fig. 5.1 gives the detuning of every drawn transition from its shifted frequency, and its notes give the Stark and Zeeman shifts of the transitions. At the clock field the two clock states shift by the same amount to first order, and the lattice light shifts the two ground hyperfine levels nearly equally. The clock Λ system and its narrow resonance are therefore those of chapter 4 with the detuning referred to the shifted transition.
-
-The second Λ system of chapter 3 is |1,0⟩ → |2′,+1⟩ ← |2,+2⟩. It is detuned from two-photon resonance by <!--v:second-->4.5<!--/v--> MHz. This is far outside the narrow resonance. The incoherent treatment of that system is imposed by construction in chapters 3 and 4. This treatment thus becomes a valid approximation.
-
 ### Level scheme and transitions
 
 ![The D1 manifold with the Zeeman and Stark shifts at the optimum](images/fig1_scheme.png)
 
-*__Fig. 5.1. The D1 manifold with the Zeeman and Stark shifts at the optimum.__ The optimum of [Table 5.1](#optimum), with the sublevels shifted by the field and the lattice light. (a) The scheme, with the settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) above it. The gray figures centered above the sublevels are their populations after 10 ms at the optimum. An excited sublevel outside the coherent Λ system holds the population that the adiabatically eliminated couplings drive into it. Each tone also drives the other ground hyperfine level, several GHz from resonance. The model includes these couplings, which the legend names and the scheme does not draw. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right. The enlargement shows the Zeeman splitting, the Stark shift of the lattice light (gray arrow) and the virtual levels of the tones with the arrows that reach them. The arrows are drawn with the slope they have in (a) and are therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of the table under (a). A label at the edge of a panel names a virtual level that lies beyond the panel. <!--v:annotations-->Red marks what this chapter adds: the Stark shift of F′ = 1 in panel (c) and the Zeeman splitting of its sublevels.<!--/v-->*
-
-<!-- begin transitions -->
-The visual cuts of Fig. 5.1 remove the D1 frequency and the ground hyperfine splitting. The frequency is 377.107 463 380(11) THz [2], which gives a vacuum wavelength of 794.978 851 156(23) nm. The splitting is 6.834 682 610 904 290(90) GHz [3]. Steck lists both values with these uncertainties in the last digits [1].
-
-1. D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025).
-2. G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991).
-3. S. Bize et al., Europhys. Lett. **45**, 558 (1999).
-<!-- end transitions -->
+*__Fig. 5.1. The D1 manifold with the Zeeman and Stark shifts at the optimum.__ The optimum of [Table 5.1](#optimum), with the sublevels shifted by the field and the lattice light. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The scheme is drawn as [Fig. 3.1](../03_d1_manifold/README.md#level-scheme-and-transitions). The gray arrow of each enlarged level is the Stark shift of the lattice light. <!--v:annotations-->Red marks what this chapter adds: the Stark shift of F′ = 1 in panel (c) and the Zeeman splitting of its sublevels.<!--/v-->*
 
 <!-- begin far_note -->
-The rows without a letter in the table under the scheme are the couplings of the tones to the other ground hyperfine level, 5.9 to 8.6 GHz from resonance. These are 24 of the 48 couplings that the model includes. The scheme does not draw them, since they lie far beyond its range. They shift the clock states and excite the dark state. [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) gives what they cost at the optimum.
+The rows without a letter in the table are 24 couplings of the tones to the other ground hyperfine level, 5.9 to 8.6 GHz from resonance. [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) gives what they cost at the optimum.
 <!-- end far_note -->
+
+### Shifted sublevels
+
+At the field B = <!--v:B-->3.229<!--/v--> G the frequency of the clock pair in the lattice is stationary, so that field noise does not shift it to first order ([Appendix B](APPENDIX.md#b-clock-field)). The lattice shifts the ground state down and the excited state up. Every energy and dipole matrix element of the model of chapter 4 is taken from the common diagonalization of the hyperfine, Zeeman and Stark terms ([Appendix A](APPENDIX.md#a-hyperfine-zeeman-and-stark-terms)). The four tones remain those of one laser, with the settings of chapter 4.
+
+The detuning Δ is referred to the shifted transition |2,+1⟩ → |2′,0⟩. At the clock field the two clock states shift by the same amount to first order, and the lattice light shifts them nearly equally. The clock Λ system and its narrow resonance are therefore those of chapter 4 at the same Δ. The second Λ system |1,0⟩ → |2′,+1⟩ ← |2,+2⟩ is detuned from two-photon resonance by <!--v:second-->4.5<!--/v--> MHz, far outside the narrow resonance. Its incoherent treatment, imposed in chapters 3 and 4, thus becomes a valid approximation.
 
 ### Parameters
 
@@ -117,9 +107,9 @@ Fig. 5.4(c) follows the populations of the ground sublevels to 1 s. In the first
 <!-- begin fano_text -->
 ![Fano profile of the dark state at the optimum](images/fig5_fano.png)
 
-*__Fig. 5.5. The Fano profile of the dark state at the optimum, built from its resonances.__ The probe is offset by ν from its frequency at the optimum. Through each dressed state it excites the atom with the amplitude A_j(ν) = r_j/(ν − λ_j) (Eq. 2 of [`core/spectrum.py`](../../core/spectrum.py)). The amplitudes add to A(ν), and the excitation rate is S(ν) = −2 Im A(ν). (a) Modulus of the amplitude of each resonance and of their sum over the whole spectrum, in units of S₀/2. Here S₀ = Ω_p²/Γ is the peak rate of the probe transition alone (dotted). The shaded band is the range of (c) to (e). (b) Their phases, those of the response −A_j. The phases turn by π across each resonance. (c, d) The same around the carrier and the motional sidebands. Their modulus scale shows the cancellation near the carrier. (e) The spectrum S(ν)/S₀ there on a logarithmic scale, with its values at the carrier (ν = 0) and at the two motional sidebands. The red sideband at ν = +(E₁ − E₀)/ħ cools, and the blue sideband at ν = −(E₁ − E₀)/ħ heats. The arrow marks the full width at half maximum of the narrow peak.*
+*__Fig. 5.5. The Fano profile of the dark state at the optimum, built from its resonances.__ The panels are those of [Fig. 1.6](../01_three_level/README.md#fano-profile). Panels a to d give the modulus and the phase of each amplitude and of their sum. Panel e gives the excitation spectrum in units of the peak rate S₀ of the probe transition alone.*
 
-The broad resonance (mostly |2′,0⟩) is the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel of the Λ system, which the control mixes with the excited state. The probe drives all of them from the same ground state and back. Their amplitudes therefore add before the rate is taken, and the resonances form a Fano profile (a, b). Below the narrow resonance its amplitude and that of the broad one have nearly opposite phases (d). Where their moduli are equal they cancel (c), and the atom is dark. Above the narrow resonance its phase has turned by π. There the amplitudes add and the narrow peak appears. The best cancellation lies at ν/2π = −6.8 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.5 × 10⁻⁵.
+The broad resonance (mostly |2′,0⟩) is the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel that the control mixes with the excited state. Below the narrow resonance the amplitudes cancel and the atom is dark (c). Above it they add and the narrow peak appears. The best cancellation lies at ν/2π = −6.8 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.5 × 10⁻⁵.
 
 The narrow peak lies 6.7 kHz above the red sideband at +299.2 kHz (e). It is γ/2π = 73.0 kHz wide at half maximum, 0.013 Γ, and excites the red sideband 282 times more strongly than the blue one.
 <!-- end fano_text -->

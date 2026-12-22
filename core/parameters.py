@@ -89,7 +89,7 @@ PARAMETERS = [
     Parameter("paths through F′ = 1, coherent", "each Λ system also through \\|1′,0⟩ or \\|1′,+1⟩",
               "the master equation keeps both excited sublevels of each Λ system, and the two paths interfere", 7),
     Parameter("optical setup", "one laser, a fiber electro-optic modulator up to %g GHz, an acousto-optic modulator passed twice by the "
-              "backward beam, and a quarter-wave plate before the retro-reflecting mirror" % EOM_MAX_GHZ,
+              "backward beam and a quarter-wave plate before the retro-reflecting mirror" % EOM_MAX_GHZ,
               "the frequencies, powers and polarizations of the four tones", 4),
     Parameter("settings of the setup", "modulation frequency f_EOM and index β, acousto-optic frequency shift f_A of either sign, back-reflection "
               "R ≤ %.1f" % R_MAX, "optimized with the detuning and the forward power", 4),
