@@ -134,7 +134,7 @@ The scheme works on both lines of rubidium, and each line has its place in the s
 
 * **The D2 line** 5S₁/₂ → 5P₃/₂ at 780 nm is the choice of the design to build now. The lasers of the apparatus work there, and its AOM runs near 100 MHz. With a second tone on the EOM the moving cloud reaches ⟨n⟩ = <!--v:design_now-->(3.9 ± 0.1) × 10⁻²<!--/v--> ([chapters 11](11_d2_line/README.md) and [13](13_second_drive/README.md)).
 * **The D1 line** 5S₁/₂ → 5P₁/₂ at 795 nm is the model system. Its two excited hyperfine levels keep the level schemes simple, and chapters 1 to 10 develop the cooling on it.
-* **Both lines together** make the long-term design. The D1 line cools, and light at 780 nm empties |1,0⟩ and reads the temperature. The moving cloud reaches <!--v:design_later-->(2.1 ± 0.1) × 10⁻²<!--/v--> ([chapter 12](12_pump_laser/README.md)). It needs a laser at 795 nm and an AOM near 480 MHz.
+* **Both lines together** make the long-term design. The D1 line cools, since it reaches the lowest ⟨n⟩. Light at 780 nm reads the temperature. It also empties |1,0⟩ where the field cannot be held to some ten milligauss, and the moving cloud then reaches <!--v:design_later-->(2.1 ± 0.1) × 10⁻²<!--/v--> ([chapter 12](12_pump_laser/README.md)). This design needs a laser at 795 nm and an AOM near 480 MHz.
 
 The table compares the excited hyperfine levels of the two lines [Steck].
 

@@ -8,7 +8,7 @@ The study leads to three designs.
 
 - **The design to build now cools on the D2 line**, the line of our 780 nm lasers. One laser, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM) make all its light. [Quantum trajectories](13_second_drive/README.md) of the trapped cloud predict a mean axial occupation **⟨n⟩ = <!--v:design_now-->(3.9 ± 0.1) × 10⁻²<!--/v--> after 10 ms** of cooling. An error of a gauss in the field along the fiber changes ⟨n⟩ by at most <!--v:design_field-->8<!--/v--> percent.
 - **The D1 line is the model system.** Its excited level has only two hyperfine levels, which gives the simplest level schemes. [Chapters 1 to 10](#chapters) develop the cooling there, from a three-level atom to the moving cloud.
-- **The long-term design cools on the D1 line, with 780 nm light for the pump and the thermometry.** It reaches ⟨n⟩ = <!--v:design_later-->(2.1 ± 0.1) × 10⁻²<!--/v--> at the same field and needs a further laser at 795 nm ([chapter 12](12_pump_laser/README.md)).
+- **The long-term design cools on the D1 line**, which reaches the lowest ⟨n⟩. Light at 780 nm drives the thermometry and, as a pump, relaxes the demand on the field. With this pump the cloud reaches ⟨n⟩ = <!--v:design_later-->(2.1 ± 0.1) × 10⁻²<!--/v--> at 3.23 G ([chapter 12](12_pump_laser/README.md)). The design needs a further laser at 795 nm.
 
 <!-- begin designs -->
 | | Design to build now | Model system | Long-term design |
