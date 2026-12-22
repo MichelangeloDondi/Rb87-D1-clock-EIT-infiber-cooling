@@ -818,7 +818,7 @@ def thermometry_content(path):
                   th_axis01="%.2f" % at_design["axis_01"], th_levels="%d" % b["pulse_levels"], th_w01="%.0f" % b["first_spacing_kHz"],
                   th_scan_lo="%.0f" % scan[0]["area"], th_scan_hi="%.0f" % scan[-1]["area"],
                   th_sat="%.1f" % (100 * (max(scan_nR) - min(scan_nR)) / min(scan_nR)),
-                  th_r10="%.1f" % (100 * a["ratio"]), th_r10_points="%.2f" % (100 * pred["eps_0"]["ratio"]),
+                  th_r10="%.1f" % (100 * a["ratio"]),
                   th_blue="%.1f" % b["blue_transfer"], th_red=nval(b["red_transfer"]),
                   th_area="%.1f" % b["pulse_area"], th_rabi="%.0f" % b["raman_peak_kHz"],
                   th_detuning="%.0f" % b["detuning_GHz"], th_b=nval(b["background"]), th_lambda="%.2f" % b["wavelength_nm"],
@@ -1241,8 +1241,9 @@ def configurations_content(root):
                 line, field(x[6]), pump, 100 * r["n_10ms"], 100 * r["sem"], 100 * r["lost_10ms"], abs(x[4]) / 2, hardware))
         best = min(rows, key=lambda q: q[0]["n_10ms"])
         v["conf_best_" + line.lower()] = "(%.1f ± %.1f) × 10⁻²" % (100 * best[0]["n_10ms"], 100 * best[0]["sem"])
-    tone = next(r for r in pumped["D1"]["rows"] if r["name"] == "second tone on the EOM")
-    v["conf_tone_d1"] = "(%.1f ± %.1f) × 10⁻²" % (100 * tone["n_10ms"], 100 * tone["sem"])
+    for line in pumped:
+        tone = next(r for r in pumped[line]["rows"] if r["name"] == "second tone on the EOM")
+        v["conf_tone_" + line.lower()] = "(%.1f ± %.1f) × 10⁻²" % (100 * tone["n_10ms"], 100 * tone["sem"])
     return "\n".join(out), v
 
 

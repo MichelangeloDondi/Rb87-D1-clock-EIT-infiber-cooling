@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0
+
+The study of one apparatus on both lines, from the three-level atom to the moving cloud and its thermometry. No result of the chapters changes.
+
+| Change | Where |
+|---|---|
+| The first page gives ⟨n⟩ on both lines, with the magnetic field held to some ten milligauss and without this need | [README](README.md) |
+
 ## 0.9.2
 
 The assumptions of the study are tested in the moving cloud. No result of the chapters changes.
