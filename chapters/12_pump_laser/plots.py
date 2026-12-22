@@ -4,7 +4,11 @@
 
 Fig. 12.1 (images/fig1_resonance.png): the pump transition and the rate at which the pump empties |1,0> against the distance from the fiber axis.
 Fig. 12.2 (images/fig2_map.png): <n> after 10 ms of the cloud against the detuning and the power of the pump, on both lines.
-Fig. 12.3 (images/fig3_sublevels.png): the population of each ground sublevel and the <n> of its atoms, without the pump and with it.
+Fig. 12.3 (images/fig3_clouds.png): <n> and the atoms lost of the final clouds on both lines.
+Fig. 12.4 (images/fig4_sublevels.png): the population of each ground sublevel and the <n> of its atoms, without the pump and with it.
+Fig. 12.5 (images/fig5_field.png): <n> of the cloud against the field along the fiber, without the pump and with it.
+Fig. 12.6 (images/fig6_radius.png): <n> of the atoms in |1,-1> against the distance from the axis, and the narrow resonance against the red sideband.
+Fig. V12.1 (images/figV1_direction.png): the cloud on the way to the optimum of one atom on the axis with the pump.
 
 The numbers that the pages quote are page_values(), and the generated tables page_content(), written into their markers by core.pages.sync_all.
 """
@@ -140,7 +144,7 @@ def sublevel_figure(d):
             axs[i][j].set_xticks(k, [SUB[n] for n in names])
             axs[i][j].set_xlabel("ground sublevel")
             style.panel(axs[i][j], "abcd"[2 * i + j], y=1.03)
-    figures.save(fig, IMAGES, "fig3_sublevels", [os.path.join(RESULTS, "final.json")])
+    figures.save(fig, IMAGES, "fig4_sublevels", [os.path.join(RESULTS, "final.json")])
 
 
 def field_figure(d):
@@ -160,33 +164,79 @@ def field_figure(d):
     axs[0].set_ylabel("⟨n⟩ from 7 to 10 ms")
     fig.legend([Line2D([], [], color=style.INK, ms=4, lw=1.0, **kw) for _, kw in kinds],
                ["without the pump", "with the pump", "with the pump, tones held while the field moves"], loc="upper left", ncol=3, bbox_to_anchor=(0.06, 1.0))
-    figures.save(fig, IMAGES, "fig4_field", [os.path.join(RESULTS, "field.json")])
+    figures.save(fig, IMAGES, "fig5_field", [os.path.join(RESULTS, "field.json")])
+
+
+def clouds_figure(d):
+    """(a) <n> after 10 ms and (b) the atoms lost of the final clouds on both lines: without a pump, with the pump, with a pump resonant at every distance from the axis and from an
+    even start over the eight ground sublevels"""
+    clock = "pump, " + run.CLOCK
+    rows = (("no pump, optimum of the line", lambda l, p, e: p[NONE[l]]), ("no pump, clock field", lambda l, p, e: p[NONE_CLOCK]), ("pump, near zero field", lambda l, p, e: p.get(PUMP)),
+            ("pump, clock field", lambda l, p, e: p[clock]), ("pump resonant at every distance", lambda l, p, e: d["reach"]["lines"][l]["row"]),
+            ("even start, no pump", lambda l, p, e: e[NONE[l]]), ("even start, pump, clock field", lambda l, p, e: e[clock]))
+    fig, axs = style.figure("two", 6.6, ncols=2, sharey=True, gridspec_kw=dict(width_ratios=[1.6, 1]))
+    fig.subplots_adjust(left=0.215, right=0.985, bottom=0.165, top=0.86, wspace=0.06)
+    y = np.array([0, 1, 2, 3, 4.4, 5.8, 6.8])
+    for line, dy, kw in (("D1", -0.14, dict(marker="o")), ("D2", 0.14, dict(marker="s", mfc="white", mew=1.1))):
+        p, e = rows_of(d, line), rows_of(d, line, "even")
+        for yi, (_, pick) in zip(y, rows):
+            r = pick(line, p, e)
+            if r:
+                axs[0].errorbar([r["n_10ms"]], [yi + dy], xerr=[r["sem"]], color=INK[line], ms=4.8, lw=1.0, capsize=2, ls="none", zorder=3, **kw)
+                axs[1].plot([100 * r["lost_10ms"]], [yi + dy], color=INK[line], ms=4.8, ls="none", zorder=3, **kw)
+    for ax, letter in zip(axs, "ab"):
+        for yi in y:
+            ax.axhline(yi, color=style.LIGHT, lw=0.4, zorder=0)
+        ax.tick_params(axis="y", which="both", left=False)
+        style.panel(ax, letter, y=1.03)
+    axs[0].set(xscale="log", xlim=(0.01, 1), ylim=(7.4, -0.6), xlabel="⟨n⟩ after 10 ms")
+    axs[0].set_xticks([0.01, 0.1, 1], ["0.01", "0.1", "1"])
+    axs[1].set(xlim=(0, 12), xlabel="atoms lost (percent)")
+    figures.row_names(axs[0], y, [name for name, _ in rows])
+    fig.legend([Line2D([], [], color=INK["D1"], marker="o", ls="none", ms=4.8), Line2D([], [], color=INK["D2"], marker="s", mfc="white", mew=1.1, ls="none", ms=4.8)], ["D1 line", "D2 line"],
+               loc="upper right", ncol=2, bbox_to_anchor=(0.985, 1.0))
+    figures.save(fig, IMAGES, "fig3_clouds", [os.path.join(RESULTS, n) for n in ("final.json", "reach.json")])
+
+
+def radius_figure(d):
+    """(a) <n> after 10 ms of the atoms in |1,-1> against their distance from the axis, without the pump and with it, from the joint record of core.ensemble; (b) the narrow
+    resonance and the red sideband across the core at the settings of the D1 line"""
+    fig, (ax, bx) = style.figure("two", 6.4, ncols=2)
+    fig.subplots_adjust(left=0.08, right=0.985, bottom=0.18, top=0.93, wspace=0.24)
+    middle = np.append(EN.RADII_UM[:-1] + 0.5 * np.diff(EN.RADII_UM), np.nan)
+    for line, name, label, kw in (("D1", NONE["D1"], "D1 line, no pump, near zero field", dict(marker="o", mfc="white", ls=style.DASHED)), ("D1", PUMP_CLOCK, "D1 line, pump, clock field", dict(marker="o", ls="-")),
+                                  ("D2", PUMP_CLOCK, "D2 line, pump, clock field", dict(marker="s", mfc="white", ls="-"))):
+        rings = rows_of(d, line)[name]["joint"]["1,-1"]
+        keep = [i for i, r in enumerate(rings) if sum(r) > 0.01]                      # the rings that hold more than a hundredth of the atoms
+        ax.plot(middle[keep], [100 * sum(k * v for k, v in enumerate(rings[i])) / sum(rings[i]) for i in keep], color=INK[line], ms=4, lw=1.0, label=label, **kw)
+    ax.set(xlabel="distance from the axis (µm)", ylabel="⟨n⟩ of the atoms in |1,−1⟩ (10⁻²)", xlim=(0, 20), ylim=(0, 6.2))
+    ax.legend(loc="upper left", frameon=False)
+    p, x, r = EN.problem("D1"), run.base("D1")[:7], np.linspace(0.0, 18.0, 37)
+    q = [CL.local_resonance(p, x, a) for a in r]
+    e, w = np.array([v["epsilon_kHz"] for v in q]), np.array([v["gamma_plus_kHz"] for v in q])
+    bx.fill_between(r, e - w / 2, e + w / 2, color=style.COLOR["control"], alpha=0.25, lw=0)
+    bx.plot(r, e, color=style.COLOR["control"], lw=style.DATA_PT)
+    bx.axhline(0, color=style.INK, lw=style.FRAME_PT, ls=style.DASHED)
+    bx.text(17.8, 6, "red sideband of the atom", ha="right", va="bottom", fontsize=style.TEXT_MIN_PT)
+    bx.set(xlabel="distance from the axis (µm)", ylabel="narrow resonance from\nthe red sideband (kHz)", xlim=(0, 18))
+    bx.yaxis.set_major_formatter(style.plt.FuncFormatter(lambda v, _: minus("%g" % v)))
+    for a, letter in zip((ax, bx), "ab"):
+        style.panel(a, letter, y=1.02)
+    figures.save(fig, IMAGES, "fig6_radius", [os.path.join(RESULTS, "final.json"), os.path.join(os.path.dirname(HERE), "10_trajectories", "results", "optimum.json")])
+
+
+def direction_figure(d):
+    """<n> of the cloud of the D1 line with the pump on the way from its settings to those of the optimum that one atom on the axis has with the pump"""
+    rows = d["direction"]["rows"]
+    fig, ax = style.figure("one", 5.6)
+    fig.subplots_adjust(left=0.17, right=0.965, bottom=0.2, top=0.95)
+    ax.errorbar([r["way"] for r in rows], [100 * r["n_window"] for r in rows], yerr=[100 * r["sem_window"] for r in rows], color=INK["D1"], marker="o", ms=4.5, lw=1.0, capsize=2)
+    ax.set(xlabel="part of the way to the optimum on the axis", ylabel="⟨n⟩ from 7 to 10 ms (10⁻²)", ylim=(0, None))
+    ax.xaxis.set_major_formatter(style.plt.FuncFormatter(lambda v, _: minus("%g" % v)))
+    figures.save(fig, IMAGES, "figV1_direction", [os.path.join(RESULTS, "direction.json")])
 
 
 # the tables ----------------------------------------------------------------------------------------------------------------------------------
-def pumps_block():
-    B = float(run.base("D1")[6])
-    q = {line: PU.pump_cycle(line, B, trap.depth_MHz()) for line in run.LINES}
-    f2 = [(2, m) for m in range(-2, 3)]
-    row = lambda name, f: "| %s | %s | %s |" % (name, f("D1"), f("D2"))
-    return "\n".join(["| Pump on | D1 line | D2 line |", "|---|---|---|",
-                      row("wavelength", lambda l: "%.1f nm" % {"D1": KC.D1, "D2": KC.D2}[l]["wavelength_nm"]),
-                      row("excitation of \\|1,−1⟩ over that of \\|1,0⟩", lambda l: sci(q[l]["rates"][(1, -1)], 1)),
-                      row("excitation of \\|1,+1⟩ over that of \\|1,0⟩", lambda l: "%.2f" % q[l]["rates"][(1, 1)]),
-                      row("pump photons until an atom leaves \\|1,0⟩ and \\|1,+1⟩", lambda l: "%.1f" % q[l]["photons"][0]),
-                      row("probability that it then sits in \\|1,−1⟩", lambda l: "%.2f" % q[l]["ends"][0][(1, -1)]),
-                      row("probability that it sits in F = 2", lambda l: "%.2f" % sum(q[l]["ends"][0][g] for g in f2))])
-
-
-def result_block(d):
-    out = ["| Cloud after 10 ms | ⟨n⟩ | change (percent) | P₀ | lost | photons per atom |", "|---|---|---|---|---|---|"]
-    for line in run.LINES:
-        for name, r in rows_of(d, line).items():
-            out.append("| %s line, %s | %s | %s | %.3f | %.1f percent | %.0f |" % (
-                line, name, pm(r["n_10ms"], r["sem"]), "" if not r["difference_sem"] else change(r), r["P0"], 100 * r["lost_10ms"], r["photons"]))
-    return "\n".join(out)
-
-
 def change(r):
     """the change of <n> (percent) of a cloud from the first one, with its standard error from the pairs of trajectories"""
     a = r["n_10ms"] - r["difference"]
@@ -230,29 +280,6 @@ def pump_power_W(p, x):
     return float(trap.power_W(10 ** x[8], 1.0) / d1.Structure(0.0, 0.0, 0.0, line).dipole_ratio ** 2)
 
 
-def reach_block(d):
-    """the clouds of the test of the reach of the pump and of the even start"""
-    rows = {line: (rows_of(d, line), rows_of(d, line, "even"), d["reach"]["lines"][line]["row"]) for line in run.LINES}
-    out = ["| Start, pump | D1 line | D2 line |", "|---|---|---|"]
-    clock, none = "pump, " + run.CLOCK, lambda q: next(iter(q.values()))
-    for name, pick in (("\\|1,−1⟩, no pump, optimum of the line", lambda p, e, i: none(p)), ("\\|1,−1⟩, pump of one frequency at the clock field", lambda p, e, i: p[clock]),
-                       ("\\|1,−1⟩, pump resonant at every distance", lambda p, e, i: i), ("even, no pump, optimum of the line", lambda p, e, i: none(e)),
-                       ("even, pump of one frequency at the clock field", lambda p, e, i: e[clock])):
-        q = [pick(*rows[line]) for line in run.LINES]
-        out.append("| %s | %s | %s |" % (name, *(pm(r["n_10ms"], r["sem"]) for r in q)))
-    return "\n".join(out)
-
-
-def fast_block(d):
-    """the cloud without the pump of this chapter beside that of chapter 10"""
-    ten = O.load(os.path.join(os.path.dirname(HERE), "10_trajectories", "results"), "trajectories.json")
-    here = rows_of(d, "D1")[NONE["D1"]]
-    row = lambda name, count, n, e, lost, P0, photons: "| %s | %d | %s | %.1f percent | %.3f | %.0f |" % (name, count, pm(n, e), 100 * lost, P0, photons)
-    return "\n".join(["| | trajectories | ⟨n⟩ after 10 ms | atoms lost | P₀ | photons per atom |", "|---|---|---|---|---|---|",
-                      row("chapter 10", ten["trajectories"], ten["n_10ms"], ten["sem_10ms"], ten["lost_10ms"], ten["P0_10ms"], np.mean(ten["photons"])),
-                      row("this chapter", here["trajectories"], here["n_10ms"], here["sem"], here["lost_10ms"], here["P0"], here["photons"])])
-
-
 def returned_rate(line, x):
     """the rate (1/s) at which the pump on the cooling line, returned by the acousto-optic modulator as sigma+ light, excites |1,-1> on the axis"""
     p = PU.PumpProblem(line, "laser", line, pump_return=10 ** x[5])
@@ -277,28 +304,6 @@ NONE_CLOCK, PUMP, PUMP_CLOCK = "no pump, " + run.CLOCK, "pump, " + run.NEAR_ZERO
 def finer_change(a, b):
     """the change of <n> between 7 and 10 ms from the cloud a to the cloud b in percent, the errors added in quadrature"""
     return minus("%+.0f ± %.0f" % (100 * (b["n_window"] / a["n_window"] - 1), 100 * np.hypot(a["sem_window"], b["sem_window"]) / a["n_window"]))
-
-
-def finer_block(d):
-    """the clouds with the pump at the clock field with the numerical parameters of the chapter and with finer ones"""
-    out = ["| Line | trajectories | ⟨n⟩ in this chapter | ⟨n⟩ with finer parameters | change (percent) | atoms lost (percent) |", "|---|---|---|---|---|---|"]
-    q = d["numerics"]
-    for line, r in q["lines"].items():
-        a, b = rows_of(d, line)[PUMP_CLOCK], r["row"]
-        out.append("| %s | %d | %s | %s | %s | %.1f, %.1f |" % (
-            line, a["trajectories"], pm(a["n_window"], a["sem_window"]), pm(b["n_window"], b["sem_window"]), finer_change(a, b), 100 * a["lost_10ms"], 100 * b["lost_10ms"]))
-    return "\n".join(out)
-
-
-def direction_block(d):
-    """the cloud of the D1 line with the pump on the way to the optimum that one atom on the axis has with the pump"""
-    p = PU.PumpProblem("D1", "laser", d["direction"]["pump"])
-    out = ["| Part of the way | Δ/2π | Ω_p/Ω_c | δ_eff/2π | ⟨n⟩ between 7 and 10 ms | atoms lost |", "|---|---|---|---|---|---|"]
-    for r in d["direction"]["rows"]:
-        s = p.describe(d1.FieldProblem.settings(p, np.array(r["x"][:7])))
-        out.append("| %s | %.0f MHz | %.3f | %s kHz | %s | %.1f percent |" % (minus("%g" % r["way"]), s["Delta_MHz"], s["ratio"], minus("%+.0f" % s["delta_eff_kHz"]),
-                                                                          pm(r["n_window"], r["sem_window"]), 100 * r["lost_10ms"]))
-    return "\n".join(out)
 
 
 def page_values(d):
@@ -343,10 +348,10 @@ def page_values(d):
             """the largest change (percent) at the field errors +-dB with every tone held, with the errors of the two clouds in quadrature"""
             q = max((q for q in f if q["name"] == "tones held" and abs(abs(q["error_G"]) - dB) < 1e-9), key=lambda q: abs(q["n_window"] / here - 1))
             return minus("%+.0f ± %.0f" % (100 * (q["n_window"] / here - 1), 100 * np.hypot(q["sem_window"] / here, q["n_window"] * at["sem_window"] / here ** 2)))
-        v["zero_" + low] = two_figures(next(q["n_window"] for q in f if q["name"] == "without the pump" and q["B_G"] == 0.0) / near)
         v.update({"rise0_lo_" + low: two_figures(min(far) / near), "rise0_hi_" + low: two_figures(max(far) / near),
                   "rise1_" + low: "%.1f" % (max(pick("with the pump", 0.0, 10.0)) / here), "held03_" + low: held(0.3), "held1_" + low: held(1.0)})
     v.update({"finer_" + line.lower(): finer_change(rows_of(d, line)[PUMP_CLOCK], d["numerics"]["lines"][line]["row"]) for line in run.LINES})
+    v.update(pumped_f2="%.0f" % (100 * sum(PU.pump_cycle("D1", B, trap.depth_MHz())["ends"][0][(2, m)] for m in range(-2, 3))))
     v["peak1_d2"] = two_figures(max(q["n_window"] for q in d["field"]["lines"]["D2"] if q["name"] == "with the pump"))
     both = [rows_of(d, line) for line in run.LINES]
     v.update(lines0="%.1f" % (both[1][NONE["D2"]]["n_10ms"] / both[0][NONE["D1"]]["n_10ms"]), lines1="%.1f" % (both[1][PUMP_CLOCK]["n_10ms"] / both[0][PUMP_CLOCK]["n_10ms"]))
@@ -376,16 +381,14 @@ def page_content():
     nav = lambda page: pages.nav_block(HERE, page)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     values = page_values(d)
-    content = {"README.md": (dict(nav=nav("README.md"), pumps=pumps_block(), result=result_block(d), settings=settings_block(d), reach=reach_block(d)), values),
+    content = {"README.md": (dict(nav=nav("README.md"), settings=settings_block(d)), values),
                "APPENDIX.md": (dict(nav=nav("APPENDIX.md"), contents=contents("APPENDIX.md")), values),
-               "VALIDATION.md": (dict(nav=nav("VALIDATION.md"), contents=contents("VALIDATION.md"), fast=fast_block(d), finer=finer_block(d), direction=direction_block(d)), values)}
+               "VALIDATION.md": (dict(nav=nav("VALIDATION.md"), contents=contents("VALIDATION.md")), values)}
     return pages.restrict(HERE, content)
 
 
 if __name__ == "__main__":
-    data = load("map", "final", "field")
-    resonance_figure(data)
-    map_figure(data)
-    sublevel_figure(data)
-    field_figure(data)
+    data = load("map", "final", "field", "reach", "direction")
+    for draw in (resonance_figure, map_figure, clouds_figure, sublevel_figure, field_figure, radius_figure, direction_figure):
+        draw(data)
     pages.sync_all(HERE, page_content())

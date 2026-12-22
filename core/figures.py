@@ -34,6 +34,13 @@ def _digest(path):
         return hashlib.sha256(f.read()).hexdigest()
 
 
+def row_names(ax, y, names, x=-0.012, **kw):
+    """the names of the rows of a bar or dot plot, left of its axis"""
+    ax.set_yticks([])
+    for yi, name in zip(y, names):
+        ax.text(x, yi, name, transform=ax.get_yaxis_transform(), ha="right", va="center", **dict(dict(fontsize=style.TEXT_MIN_PT), **kw))
+
+
 def save(fig, images, name, sources, scheme_drawing=None):
     """check and save the figure images/name.{pdf,png}, and record the digests of its sources (paths of results files)"""
     os.makedirs(images, exist_ok=True)

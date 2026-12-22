@@ -4,7 +4,7 @@
 [← 12. Optical pumping with an additional laser](../12_pump_laser/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
 <!-- end nav -->
 
-[Chapter 12](../12_pump_laser/README.md) empties |1,0⟩ and |1,+1⟩ with a pump from an additional laser. The cloud then cools at the clock field, where an error of the field matters far less than near zero field. The pump lies about 6 GHz above the control, within the reach of the electro-optic modulator (EOM) that already makes the repumper and the probe. A second radio-frequency tone on that modulator therefore gives the same pump without a laser. It also generates further lines, and this chapter keeps them all in the moving cloud. On the D2 line this is the design to build now, since one 780 nm laser then makes all the light. What do the further lines cost, and which of the three options serves each line best? Fig. 13.1 shows the five tones on the D2 line.
+[Chapter 12](../12_pump_laser/README.md) empties |1,0⟩ and |1,+1⟩ with a pump from an additional laser. The cloud then cools at the clock field, where an error of the field matters far less than near zero field. The pump lies about 6 GHz above the control, within the reach of the electro-optic modulator (EOM) that already makes the repumper and the probe. A second radio-frequency tone on that modulator therefore gives the same pump without a laser. It also generates further lines, and this chapter keeps them all in the moving cloud. On the D2 line this is the design to build now, since one 780 nm laser then makes all the light. Fig. 13.1 shows the five tones on the D2 line.
 
 ![The level scheme of the D2 line with the four tones and the pump from the second drive](images/fig1_scheme.png)
 
@@ -24,6 +24,9 @@ The carrier (0, 0) is the control and the line (0, +1) is the pump. The frequenc
 
 *__Fig. 13.2. The lines of the modulator with its two drives.__ The power of each line over that of the control against its frequency from |2,+1⟩ → |2′,0⟩, (a) on the D1 line and (b) on the D2 line. Solid stems with a right-pointing marker travel forward and dashed ones with a left-pointing marker return through the acousto-optic modulator. The gray bands mark |2,+1⟩ → |2′,0⟩ at zero, |1,0⟩ → |1′,−1⟩ and |1,−1⟩ → |2′,0⟩.*
 
+<details>
+<summary><b>The two drives at the settings of the final clouds (Table 13.1)</b></summary>
+
 <!-- begin drives -->
 | | D1 line | D2 line |
 |---|---|---|
@@ -37,6 +40,8 @@ The carrier (0, 0) is the control and the line (0, +1) is the pump. The frequenc
 
 *Table 13.1. The two drives of the modulator at the settings of the final clouds.*
 
+</details>
+
 The second drive is weak. It costs the control almost no power, and the products of the two drives are weaker still. Two of the further lines can lie near a two-photon resonance. The model treats them as separate lines, and refuses settings where their Raman coupling is not negligible beside that of the probe and the control.
 
 ## Around the settings of the laser
@@ -49,50 +54,28 @@ The cloud of chapter 12 at the clock field gives the first settings, with the pu
 
 ## Comparison of the three options
 
+The three options are a cloud without a pump at the optimum of its line, the pump laser on the cooling line and the second tone on the EOM, both at the clock field (Fig. 13.4). All clouds hold the same atoms with the same random numbers. The laser adds its lock and a combiner before the fiber, and the second tone a synthesizer and a microwave combiner.
+
 ![The mean occupation and the losses for the three options on both lines](images/fig4_options.png)
 
 *__Fig. 13.4. The three options on both lines.__ (a) ⟨n⟩ after 10 ms with its standard error. (b) The atoms lost in the same time.*
 
-<!-- begin options -->
-| Cloud after 10 ms | ⟨n⟩ | change from no pump | lost | trapped in n = 0 | added hardware |
-|---|---|---|---|---|---|
-| D1 line, without the pump | (1.73 ± 0.08) × 10⁻² |  | 1.8 percent | 96.7 percent | none |
-| D1 line, pump laser | (2.16 ± 0.11) × 10⁻² | +25 ± 7 percent | 2.8 percent | 95.6 percent | a laser, its lock and a combiner |
-| D1 line, second tone on the EOM | (2.17 ± 0.09) × 10⁻² | +25 ± 8 percent | 3.0 percent | 95.4 percent | a synthesizer and a combiner on the EOM |
-| D2 line, without the pump | (6.28 ± 0.22) × 10⁻² |  | 5.3 percent | 90.1 percent | none |
-| D2 line, pump laser | (3.29 ± 0.10) × 10⁻² | −48 ± 2 percent | 3.2 percent | 94.0 percent | a laser, its lock and a combiner |
-| D2 line, second tone on the EOM | (3.87 ± 0.13) × 10⁻² | −38 ± 3 percent | 3.4 percent | 93.4 percent | a synthesizer and a combiner on the EOM |
-<!-- end options -->
-
-*Table 13.2. The moving cloud after 10 ms without a pump at the optimum of each line, and at the clock field with the pump laser on the cooling line and with the second tone on the EOM. All clouds hold the same atoms with the same random numbers, and the changes have the errors of the pairs. The last column but one counts the atoms of the start that are still trapped and in the axial ground level.*
-
 With the second tone the cloud reaches ⟨n⟩ = <!--v:n_tone_d1-->(2.17 ± 0.09) × 10⁻²<!--/v--> on the D1 line and <!--v:n_tone_d2-->(3.87 ± 0.13) × 10⁻²<!--/v--> on the D2 line. The laser on the same line gives <!--v:n_laser_d1-->(2.16 ± 0.11) × 10⁻²<!--/v--> and <!--v:n_laser_d2-->(3.29 ± 0.10) × 10⁻²<!--/v-->. The further lines thus change ⟨n⟩ by <!--v:excess_d1-->+0 ± 6<!--/v--> percent on the D1 line, where no difference is resolved, and by <!--v:excess_d2-->+17 ± 5<!--/v--> percent on the D2 line. There the pump also returns through the acousto-optic modulator and then excites |1,−1⟩, which a laser from the far end avoids ([chapter 12](../12_pump_laser/README.md#omitted-effects)).
 
-On the D1 line the cloud without a pump stays the coldest where the field holds to some ten milligauss. The second tone changes ⟨n⟩ by <!--v:change_tone_d1-->+25 ± 8<!--/v--> percent and lets the field err by a gauss. On the D2 line it changes ⟨n⟩ by <!--v:change_tone_d2-->−38 ± 3<!--/v--> percent against the best field without a pump, and raises the share of the atoms trapped in n = 0 from <!--v:ground_off_d2-->90.1 percent<!--/v--> to <!--v:ground_tone_d2-->93.4 percent<!--/v-->. These are comparisons of whole configurations, each at its own field and settings. [Table 12.3](../12_pump_laser/README.md#the-cloud-with-the-pump) also has the clouds at the clock field with the pump off.
+On the D1 line the cloud without a pump stays the coldest where the field holds to some ten milligauss. The second tone changes ⟨n⟩ by <!--v:change_tone_d1-->+25 ± 8<!--/v--> percent and lets the field err by a gauss. On the D2 line it changes ⟨n⟩ by <!--v:change_tone_d2-->−38 ± 3<!--/v--> percent against the best field without a pump, and raises the share of the atoms trapped in n = 0 from <!--v:ground_off_d2-->90.1 percent<!--/v--> to <!--v:ground_tone_d2-->93.4 percent<!--/v-->. These are comparisons of whole configurations, each at its own field and settings. [Fig. 12.3](../12_pump_laser/README.md#the-cloud-with-the-pump) also has the clouds at the clock field with the pump off.
 
 ## Tolerance to the field
 
-The field now errs while every tone keeps its frequency and its power (Table 13.3).
+Fig. 13.5 moves the field while every tone keeps its frequency and its power.
 
-<!-- begin tolerance -->
-| Error of the field | D1 line | D2 line |
-|---|---|---|
-| −1 G along the fiber, moving cloud | +7 ± 10 percent | +3 ± 4 percent |
-| −0.3 G along the fiber, moving cloud | +7 ± 11 percent | +5 ± 4 percent |
-| +0.3 G along the fiber, moving cloud | +14 ± 13 percent | +2 ± 4 percent |
-| +1 G along the fiber, moving cloud | −4 ± 9 percent | +8 ± 4 percent |
-| 50 mG across the fiber, one atom on the axis | +3 percent | +1 percent |
-| 100 mG across the fiber, one atom on the axis | +12 percent | +3 percent |
-| 200 mG across the fiber, one atom on the axis | +48 percent | +12 percent |
-<!-- end tolerance -->
+![The mean occupation with the second tone against an error of the field along the fiber and against a field across it](images/fig5_tolerance.png)
 
-*Table 13.3. The change of ⟨n⟩ with the second tone at the clock field. Along the fiber it is that of the moving cloud between 7 and 10 ms, from pairs of <!--v:field_runs_d1-->4,400<!--/v--> trajectories on the D1 line and <!--v:field_runs_d2-->2,200<!--/v--> on the D2 line. Across the fiber it is that of one atom on the axis after 10 ms.*
+*__Fig. 13.5. The second tone in a field that errs.__ ⟨n⟩ over its value at the clock field. (a) The moving cloud between 7 and 10 ms, from pairs of <!--v:field_runs_d1-->4,400<!--/v--> trajectories on the D1 line and <!--v:field_runs_d2-->2,200<!--/v--> on the D2 line. (b) One atom on the axis after 10 ms, with a field across the fiber.*
 
 An error of up to 1 G along the fiber changes ⟨n⟩ by at most <!--v:field_d1-->+14 ± 13<!--/v--> percent on the D1 line and <!--v:field_d2-->+8 ± 4<!--/v--> percent on the D2 line. A field across the fiber tilts the quantization axis. At 100 mG it costs <!--v:across_d1-->+12<!--/v--> and <!--v:across_d2-->+3<!--/v--> percent on the axis. The field of the laboratory across the fiber must therefore be canceled to about a tenth of a gauss. Near zero field the same costs come at some ten milligauss. All these fields are static, as is a noise slower than the 10 ms of cooling. A faster noise is not computed.
 
 ## Hardware of the two pumps
 
-- **Second tone.** A synthesizer near <!--v:f2_d1-->5978<!--/v--> MHz on the D1 line or <!--v:f2_d2-->6616<!--/v--> MHz on the D2 line, a microwave combiner and the modulator already in place. The pump follows the laser frequency by itself, since both come from one laser.
-- **Laser.** Its frequency and power are free, and on the other line a filter removes its reflection. It needs a lock and a combiner before the fiber.
-- **Field.** Coils that give <!--v:clock-->3.23<!--/v--> G along the fiber, and cancel the stray field across it to about a tenth of a gauss ([tolerance](#tolerance-to-the-field)).
-- **Common need.** Both pumps need pure σ⁻ light, since a σ⁺ component drives |1,−1⟩ near resonance ([omitted effects](../12_pump_laser/README.md#omitted-effects)). A weaker pump relaxes this need. At a third of its power ⟨n⟩ rises by about <!--v:third_d1-->15<!--/v--> percent on both lines (Fig. 13.3b).
+The second tone needs a synthesizer near <!--v:f2_d1-->5978<!--/v--> MHz on the D1 line or <!--v:f2_d2-->6616<!--/v--> MHz on the D2 line, and a microwave combiner in front of the modulator already in place. The pump follows the laser frequency by itself, since both come from one laser. A pump laser leaves the frequency and the power of the pump free, and on the other line a filter removes its reflection. It needs a lock and a combiner before the fiber.
+
+Both need coils that give <!--v:clock-->3.23<!--/v--> G along the fiber and cancel the stray field across it to about a tenth of a gauss. Both also need pure σ⁻ light, since a σ⁺ component drives |1,−1⟩ near resonance ([omitted effects](../12_pump_laser/README.md#omitted-effects)). A weaker pump relaxes this need. At a third of its power ⟨n⟩ rises by about <!--v:third_d1-->15<!--/v--> percent on both lines (Fig. 13.3b).

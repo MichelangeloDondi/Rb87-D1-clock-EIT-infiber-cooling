@@ -12,7 +12,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Ellipse, FancyBboxPatch, Rectangle
 from . import keep, optimize as O, places, structure, style, trap
 from . import level_scheme as LS
-from .figures import _sci_text, designs, optics_axes, save
+from .figures import _sci_text, designs, optics_axes, row_names, save
 
 INK, SMALL = {"D1": style.COLOR["master equation"], "D2": style.COLOR["D2 line"]}, dict(fontsize=style.TEXT_MIN_PT)
 LOOKS = {"now": dict(color=INK["D2"], ls="-", marker="s"), "model": dict(color=INK["D1"], ls=style.DASHED, marker="o", mfc="white"), "later": dict(color=INK["D1"], ls="-", marker="D")}
@@ -102,13 +102,6 @@ def designs_figure(root):
     save(fig, os.path.join(root, "images"), "designs", sorted(set(sources)))
 
 
-def _names(ax, y, names, x=-0.012):
-    """the names of the rows of a bar or dot plot, left of its axis"""
-    ax.set_yticks([])
-    for yi, name in zip(y, names):
-        ax.text(x, yi, name, transform=ax.get_yaxis_transform(), ha="right", va="center", **SMALL)
-
-
 def clouds_figure(root):
     """the eight final clouds of chapters 11 to 13: (a) <n> of all the atoms still trapped, that of the atoms in |1,-1> and what the Raman pulse on these atoms reads
     (tools/thermometry.py); (b) the share of the atoms of the start that end trapped in the axial ground level"""
@@ -136,7 +129,7 @@ def clouds_figure(root):
         bx.axhline(yi, color=style.LIGHT, lw=style.FRAME_PT, zorder=1)
         bx.plot([100 * (1 - q["lost_10ms"]) * q["P0"]], [yi], color=color, marker="o", ms=5.5, ls="none", zorder=3)
     ax.set(xlim=(0, 13.6), ylim=(8.25, -0.65), xlabel="⟨n⟩ after 10 ms (10⁻²)")
-    _names(ax, y, [q[2] for q in order])
+    row_names(ax, y, [q[2] for q in order])
     bx.tick_params(axis="y", which="both", left=False, labelleft=False)
     bx.set(xlim=(86, 100), xlabel="atoms in n = 0 (%)")
     for line, yi in (("D2", 1.5), ("D1", 6.1)):
@@ -181,7 +174,7 @@ def assumptions_figure(root, clouds=(("D2, second tone", "D2 line, second EOM to
             yi += 1.0
         axs[0].text(-0.45 if many else -0.21, np.mean(ys[-2:]), group, transform=axs[0].get_yaxis_transform(), ha="right", va="center", **SMALL)
         yi += 0.55
-    _names(axs[0], ys, labels)
+    row_names(axs[0], ys, labels)
     for ax, (_, title), letter in zip(axs, clouds, "abcd"):
         ax.axvline(1.0, color=style.INK, lw=style.FRAME_PT, zorder=4)
         ax.set(xlim=(0.55, 3.85), ylim=(yi - 0.75, -0.75), xlabel="⟨n⟩ over that\nof the design" if many else "⟨n⟩ over that of the design")
@@ -235,7 +228,7 @@ def atoms_figure(root):
             if share > 0.09:
                 bx.text(x + 50 * share, y, "%.0f" % (100 * share), ha="center", va="center", color="white" if color == style.COLOR["control"] else style.INK, zorder=3, **SMALL)
             x += 100 * share
-    _names(bx, range(3), ["%g/%g µK" % par.STARTS[start] for start in shares])
+    row_names(bx, range(3), ["%g/%g µK" % par.STARTS[start] for start in shares])
     bx.set(xlim=(0, 100), ylim=(2.6, -0.6), xlabel="share of the atoms in the core (%)")
     fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.075, 1.0), ncol=3, handlelength=1.4, columnspacing=1.6, **SMALL)
     style.panel(ax, "a", y=1.03)
@@ -270,7 +263,7 @@ def limits_figure(root):
     for yi, (name, value, cure) in zip(y, rows):
         ax.text(value + 0.06, yi, "×%s" % ("%.1f" % value if value > 1.5 else "%.2f" % value), ha="left", va="center", **SMALL)
         ax.text(1.05, yi, cure, transform=ax.get_yaxis_transform(), ha="left", va="center", **SMALL)
-    _names(ax, y, [r[0] for r in rows])
+    row_names(ax, y, [r[0] for r in rows])
     ax.set(xlim=(1, 4.6), ylim=(len(rows) - 0.4, -0.6), xlabel="factor on ⟨n⟩ after 10 ms")
     head = dict(transform=ax.transAxes, va="bottom", fontsize=style.TEXT_MIN_PT + 1)
     ax.text(-0.012, 1.03, "source of the residual heat", ha="right", **head)
@@ -296,7 +289,7 @@ def start_figure(root):
         for r, m, dy in zip(q["clouds"][name]["rows"], marks, (-0.22, 0.0, 0.22)):
             ax.errorbar([100 * r["n_window"]], [yi + dy], xerr=[100 * r["sem_window"]], color=INK[name[:2]], ms=5, lw=1.0, capsize=2, ls="none", zorder=3, **m)
     ax.set(xlim=(0, 7.6), ylim=(4.05, -0.55), xlabel="⟨n⟩ from 7 to 10 ms (10⁻²)")
-    _names(ax, y, [n for _, n in names])
+    row_names(ax, y, [n for _, n in names])
     for line, yi in (("D2", 0.5), ("D1", 3.0)):
         ax.text(-0.52, yi, line + " line", transform=ax.get_yaxis_transform(), rotation=90, ha="center", va="center", fontsize=style.TEXT_MIN_PT + 1, color=INK[line])
     fig.legend([Line2D([], [], color=style.INK, ms=5, ls="none", **m) for m in marks], ["200/30 µK", "400/60 µK, same settings", "400/60 µK, searched again"], loc="upper left",
@@ -311,7 +304,7 @@ def start_figure(root):
             if share > 0.09:
                 bx.text(x + 50 * share, i, "%.0f" % (100 * share), ha="center", va="center", color="white" if color == style.COLOR["control"] else style.INK, zorder=3, **SMALL)
             x += 100 * share
-    _names(bx, range(2), ["%g/%g µK" % par.STARTS[s] for s in ("default", "hotter")])
+    row_names(bx, range(2), ["%g/%g µK" % par.STARTS[s] for s in ("default", "hotter")])
     bx.set(xlim=(0, 100), ylim=(1.6, -0.6), xlabel="share of the atoms in the core (%)")
     fig.legend(*bx.get_legend_handles_labels(), loc="upper right", bbox_to_anchor=(0.995, 1.0), ncol=2, handlelength=1.4, columnspacing=1.2, labelspacing=0.25, **SMALL)
     style.panel(ax, "a", y=1.02)
@@ -353,7 +346,7 @@ def rates_figure(root):
     ax.set_xscale("log")
     ax.set(xlim=(1e-2, 6e6), ylim=(len(rows) - 0.4, -0.6), xlabel="rate (s⁻¹)")
     ax.xaxis.set_minor_locator(style.plt.NullLocator())
-    _names(ax, y, [r[0] for r in rows])
+    row_names(ax, y, [r[0] for r in rows])
     save(fig, os.path.join(root, "images"), "rates", [os.path.join(root, "images", "estimates.json"), os.path.join(places.folder(root, "07_f1_interference"), "results", "optimum.json"),
                                                       os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")])
 

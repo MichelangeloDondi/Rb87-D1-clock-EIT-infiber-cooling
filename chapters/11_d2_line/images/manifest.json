@@ -7,10 +7,32 @@
   "../results/sweep.json": "b2053a0db47bfa8d82f561599e30c7382de8057cfb0aaa7ee3b00144900bbef2",
   "../results/tensor.json": "c1dbe7a54cdf9555b0418f15ac775c37683a67c357d41fcbd88d96d95b3d573e"
  },
- "fig3_rf": {
+ "fig3_emptying": {
+  "../results/minima.json": "4b226472b3b1269d226a05650086f602159155edde39f967c272ed5307a2cb27"
+ },
+ "fig4_couplings": {
+  "../results/couplings.json": "e139bdad52d5364f5830b75a2d394de48b598d1ca1b3183417be86aaa112ef73"
+ },
+ "fig5_rf": {
   "../results/rf.json": "99a43723d338d76b8950a1ab8340257ad93a561f375633910c69e74db0e934b8"
  },
- "fig4_cloud": {
+ "fig6_cloud": {
   "../results/cloud.json": "0986b7a3176988522c3ff4c5d3d7bad9825a31b4080208c9e65cd4594f6bdaba"
+ },
+ "fig7_sublevels": {
+  "../results/cloud.json": "0986b7a3176988522c3ff4c5d3d7bad9825a31b4080208c9e65cd4594f6bdaba"
+ },
+ "fig8_tolerance": {
+  "../results/cloud_field.json": "639f3307c136a0efe0a780837be3042eeb96098c8b8f17cab11756992693720a"
+ },
+ "figV1_numerics": {
+  "../results/validation.json": "f6c9ae84fe16c976358193e8b31947dfe0bf72c5ae57235b77c95a4f7a98b7ca"
+ },
+ "figV2_random": {
+  "../results/random.json": "81131fe76df96757daa5faa46e0a2596870105b883ab20889c7e76718b72b921",
+  "../results/sweep.json": "b2053a0db47bfa8d82f561599e30c7382de8057cfb0aaa7ee3b00144900bbef2"
+ },
+ "figV3_beyond": {
+  "../results/beyond.json": "de9bc02484d86a3afbe2728c9a092f8bab86b423c63215969577c521b3c2d631"
  }
 }

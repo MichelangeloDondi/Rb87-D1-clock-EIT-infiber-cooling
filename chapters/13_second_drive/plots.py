@@ -6,6 +6,7 @@ Fig. 13.1 (images/fig1_scheme.png): the tones of one laser with the two drives o
 Fig. 13.2 (images/fig2_lines.png): the lines of the modulator with its two drives, on the frequency axis of the transitions, on both lines.
 Fig. 13.3 (images/fig3_check.png): <n> of the cloud with the second tone around the settings of the pump laser.
 Fig. 13.4 (images/fig4_options.png): <n> after 10 ms and the atoms lost without a pump, with the pump laser and with the second tone, on both lines.
+Fig. 13.5 (images/fig5_tolerance.png): <n> with the second tone when the field errs along the fiber and across it.
 
 The numbers that the pages quote are page_values(), and the generated tables page_content(), written into their markers by core.pages.sync_all.
 """
@@ -123,6 +124,27 @@ def options_figure(d):
     figures.save(fig, IMAGES, "fig4_options", [os.path.join(RESULTS, "final.json")])
 
 
+def tolerance_figure(d):
+    """<n> with the second tone at the clock field over its value without an error, every tone held: (a) the moving cloud against an error along the fiber, with the errors of the
+    pairs of trajectories; (b) one atom on the axis against a field across the fiber"""
+    fig, axs = style.figure("two", 6.2, ncols=2)
+    fig.subplots_adjust(left=0.08, right=0.985, bottom=0.19, top=0.89, wspace=0.24)
+    for line, kw in (("D1", dict(marker="o", ls="-")), ("D2", dict(marker="s", mfc="white", ls=style.DASHED))):
+        rows = sorted(d["field"]["lines"][line], key=lambda r: r["error_G"])
+        here = next(r for r in rows if r["error_G"] == 0.0)["n_window"]
+        change = [(r["error_G"], 1 + r["difference"] / here if r["error_G"] else 1.0, r["difference_sem"] / here if r["error_G"] else 0.0) for r in rows]
+        axs[0].errorbar(*np.array(change).T[:2], yerr=np.array(change).T[2], color=INK[line], ms=4, lw=1.0, capsize=2, label="%s line" % line, **kw)
+        across = sorted((r["across_G"], r["n_10ms"]) for r in d["tilt"]["rows"] if r["line"] == line)
+        axs[1].plot([1e3 * B for B, _ in across], [n / across[0][1] for _, n in across], color=INK[line], ms=4, lw=1.0, label="%s line" % line, **kw)
+    for ax, letter in zip(axs, "ab"):
+        ax.axhline(1, color=style.INK, lw=style.FRAME_PT, zorder=1)
+        ax.set(ylim=(0, 1.75), ylabel="⟨n⟩ over that without error", xlabel="error of the field along the fiber (G)" if letter == "a" else "field across the fiber (mG)")
+        ax.legend(loc="lower left", frameon=False)
+        style.panel(ax, letter, y=1.03)
+    axs[0].set_xticks([-1, -0.3, 0, 0.3, 1], ["−1", "−0.3", "0", "0.3", "1"])
+    figures.save(fig, IMAGES, "fig5_tolerance", [os.path.join(RESULTS, n) for n in ("field.json", "tilt.json")])
+
+
 # the tables ----------------------------------------------------------------------------------------------------------------------------------
 def drives_block(d):
     from core import optics as OP
@@ -141,9 +163,6 @@ def drives_block(d):
                       row("strongest near Raman pair of the further lines over the clock pair", lambda m, r: sci(r, 1) if r else "none")])
 
 
-HARDWARE = {"without the pump": "none", "pump laser": "a laser, its lock and a combiner", "second tone on the EOM": "a synthesizer and a combiner on the EOM"}
-
-
 def change(b):
     """the change of <n> (percent) of the cloud b from the one without the pump, with the standard error of the pairs of trajectories"""
     return percent(b["ratio"] - 1, b["ratio_sem"])
@@ -151,30 +170,6 @@ def change(b):
 
 percent = lambda v, e: minus("%+.0f ± %.0f" % (100 * v, 100 * e))
 in_ground = lambda b: "%.1f percent" % (100 * (1 - b["lost_10ms"]) * b["P0"])         # of the atoms at the start
-
-
-def options_block(d):
-    out = ["| Cloud after 10 ms | ⟨n⟩ | change from no pump | lost | trapped in n = 0 | added hardware |", "|---|---|---|---|---|---|"]
-    for line in run.LINES:
-        r = rows_of(d, line)
-        for o in OPTIONS:
-            b = r[o]
-            out.append("| %s line, %s | %s | %s | %.1f percent | %s | %s |" % (
-                line, o, pm(b["n_10ms"], b["sem"]), "" if o == OPTIONS[0] else change(b) + " percent", 100 * b["lost_10ms"], in_ground(b), HARDWARE[o]))
-    return "\n".join(out)
-
-
-def tolerance_block(d):
-    """the change of <n> with the second tone when the field errs and every tone is held: along the fiber in the moving cloud, across it for one atom on the axis"""
-    along = {line: {r["error_G"]: r for r in d["field"]["lines"][line]} for line in run.LINES}
-    across = {line: {r["across_G"]: r["n_10ms"] for r in d["tilt"]["rows"] if r["line"] == line} for line in run.LINES}
-    out = ["| Error of the field | D1 line | D2 line |", "|---|---|---|"]
-    for e in run.ERRORS_G:
-        out.append("| %s G along the fiber, moving cloud | %s |" % (minus("%+g" % e), " | ".join(
-            percent(along[l][e]["difference"] / along[l][0.0]["n_window"], along[l][e]["difference_sem"] / along[l][0.0]["n_window"]) + " percent" for l in run.LINES)))
-    for B in run.ACROSS_G[1:]:
-        out.append("| %.0f mG across the fiber, one atom on the axis | %s |" % (1e3 * B, " | ".join("%s percent" % minus("%+.0f" % (100 * (across[l][B] / across[l][0.0] - 1))) for l in run.LINES)))
-    return "\n".join(out)
 
 
 def page_values(d):
@@ -206,15 +201,13 @@ def page_content():
     nav = lambda page: pages.nav_block(HERE, page)
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
-    return pages.restrict(HERE, {"README.md": (dict(nav=nav("README.md"), drives=drives_block(d), options=options_block(d), tolerance=tolerance_block(d)), values),
+    return pages.restrict(HERE, {"README.md": (dict(nav=nav("README.md"), drives=drives_block(d)), values),
                                  "APPENDIX.md": (dict(nav=nav("APPENDIX.md"), contents=contents("APPENDIX.md")), values),
                                  "VALIDATION.md": (dict(nav=nav("VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
 if __name__ == "__main__":
-    data = load("check", "final")
-    scheme(data)
-    lines_figure(data)
-    check_figure(data)
-    options_figure(data)
+    data = load("check", "final", "field", "tilt")
+    for draw in (scheme, lines_figure, check_figure, options_figure, tolerance_figure):
+        draw(data)
     pages.sync_all(HERE, page_content())

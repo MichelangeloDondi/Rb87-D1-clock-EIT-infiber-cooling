@@ -10,5 +10,9 @@
  },
  "fig4_options": {
   "../results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9"
+ },
+ "fig5_tolerance": {
+  "../results/field.json": "765aa445bdbe601f14bfcfd53f100f25262791fd01c344d9393c7cf11649c2f0",
+  "../results/tilt.json": "888797f583841f2475112db40ba78c4a8d1b875720059ef5e8fc410983761030"
  }
 }

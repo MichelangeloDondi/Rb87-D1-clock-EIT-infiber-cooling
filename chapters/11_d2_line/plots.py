@@ -4,8 +4,15 @@
 
 Fig. 11.1 (images/fig1_scheme.png): the four tones on the D2 line at the optimum of the block model near zero field.
 Fig. 11.2 (images/fig2_field.png): <n> after 10 ms and the populations of |1,-1> and |1,0> against the magnetic field on both lines.
-Fig. 11.3 (images/fig3_rf.png): <n> after 10 ms against steps of the frequencies of the two modulators.
-Fig. 11.4 (images/fig4_cloud.png): <n> and the atoms lost against the cooling time, for the moving cloud on both lines.
+Fig. 11.3 (images/fig3_emptying.png): the line strength of |1,0> -> F' = 3 against the field, and the rates that empty |1,0> at the optima.
+Fig. 11.4 (images/fig4_couplings.png): <n> after 10 ms on the D2 line with one feature left out.
+Fig. 11.5 (images/fig5_rf.png): <n> after 10 ms against steps of the frequencies of the two modulators.
+Fig. 11.6 (images/fig6_cloud.png): <n> and the atoms lost against the cooling time, for the moving cloud on both lines.
+Fig. 11.7 (images/fig7_sublevels.png): where the atoms of the four clouds are, and which of them carry <n>.
+Fig. 11.8 (images/fig8_tolerance.png): <n> of the four clouds when the field errs.
+Fig. V11.1 (images/figV1_numerics.png): <n> at the optima on the axis for other numerical parameters.
+Fig. V11.2 (images/figV2_random.png): the ends of the searches from random settings against the sweep of the field.
+Fig. V11.3 (images/figV3_beyond.png): <n> on the axis and in the clouds at fields beyond 50 G.
 
 The numbers that the pages quote are page_values(), and the generated tables page_content(), written into their markers by core.pages.sync_all.
 """
@@ -86,7 +93,7 @@ def field_figure(d):
     c1, c2 = (LINE_STYLE[line]["color"] for line in run.LINES)
     fig.legend([Line2D([], [], **dict(LINE_STYLE["D1"], ms=3, lw=1.0)), Line2D([], [], color=c2, ls=figures.DOTTED, lw=1.0),
                 Line2D([], [], **dict(LINE_STYLE["D2"], ms=3, lw=1.0)), Line2D([], [], color=style.INK, marker="*", ms=7, ls="none")],
-               ["D1 line", "D2 line, block model", "D2 line, full tensor shift", "lowest points (Table 11.2)"], loc="upper left", ncol=2,
+               ["D1 line", "D2 line, block model", "D2 line, full tensor shift", "lowest points (Table 11.1)"], loc="upper left", ncol=2,
                bbox_to_anchor=(0.06, 1.0))
     fig.legend([Line2D([], [], color=c1, lw=1.1), Line2D([], [], color=c1, lw=1.1, ls=style.DASHED), Line2D([], [], color=c2, lw=1.1),
                 Line2D([], [], color=c2, lw=1.1, ls=style.DASHED)], ["|1,−1⟩, D1 line", "|1,0⟩, D1 line", "|1,−1⟩, D2 line", "|1,0⟩, D2 line"],
@@ -111,7 +118,7 @@ def rf_figure(d):
     bar = fig.colorbar(im, cax=cax, ticks=np.log10([1, 2, 5, 10]))
     bar.ax.set_yticklabels(["1", "2", "5", "10"])
     bar.set_label("⟨n⟩ relative to its value without steps")
-    figures.save(fig, IMAGES, "fig3_rf", [os.path.join(RESULTS, "rf.json")])
+    figures.save(fig, IMAGES, "fig5_rf", [os.path.join(RESULTS, "rf.json")])
 
 
 CLOUDS = (("D1", "D1 line, near zero field"), ("D1 high", "D1 line, high field"), ("D2 low", "D2 line, near zero field"), ("D2 high", "D2 line, high field"))
@@ -137,69 +144,187 @@ def cloud_figure(d):
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: "%g" % v))
         style.panel(ax, letter, y=1.03)
     fig.legend([Line2D([], [], ms=3.6, lw=1.0, **CLOUD_STYLE[k]) for k, _ in CLOUDS], [n for _, n in CLOUDS], loc="upper left", ncol=2, bbox_to_anchor=(0.06, 1.0))
-    figures.save(fig, IMAGES, "fig4_cloud", [os.path.join(RESULTS, "cloud.json")])
+    figures.save(fig, IMAGES, "fig6_cloud", [os.path.join(RESULTS, "cloud.json")])
+
+
+def field_name(B):
+    return "%.0f mG" % (1e3 * B) if B < 1 else "%.0f G" % B
+
+
+def emptying_figure(d):
+    """(a) the line strength of |1,0> -> F' = 3 in sigma- light against the field, with the light of the lattice and without it; (b) the rates at which the probe alone and the
+    F = 1 repumper excite |1,0> at the optima, with the atoms that stay there"""
+    fig, (ax, bx) = style.figure("two", 7.0, ncols=2)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.17, top=0.86, wspace=0.27)
+    B = np.geomspace(0.03, 60, 45)
+    strength = lambda b, U, tensor: sum(d1.Structure(b, U, 0.0, "D2", tensor).a(-1, (1, 0), e) ** 2 for e in structure.STATES_D2 if e[0] == 3)
+    ax.plot(B, [strength(b, trap.depth_MHz(), "full") for b in B], color=LINE_STYLE["D2"]["color"], lw=style.DATA_PT, label="in the lattice")
+    ax.plot(B, [strength(b, 0.0, "off") for b in B], color=LINE_STYLE["D2"]["color"], lw=style.DATA_PT, ls=style.DASHED, label="without its light")
+    q = emptying(d)
+    for r in q:
+        if r["line"] == "D2":
+            ax.plot([r["B_G"]], [r["repumper"][2]], marker="*", ms=8, color=LINE_STYLE["D2"]["color"], ls="none", zorder=4)
+    ax.set(xscale="log", yscale="log", xlim=(0.03, 60), ylim=(1e-7, 2e-2), xlabel="magnetic field B (G)", ylabel="line strength of |1,0⟩ → F′ = 3")
+    ax.legend(loc="lower right", frameon=False)
+    x = np.arange(len(q))
+    bx.plot(x, [r["probe"][0] for r in q], marker="o", color=style.COLOR["probe"], ls="none", ms=6, label="probe alone")
+    bx.plot([i for i, r in zip(x, q) if r["line"] == "D2"], [r["repumper"][0] for r in q if r["line"] == "D2"], marker="s", mfc="white", mew=1.2, color=style.COLOR["F = 1 repumper"],
+            ls="none", ms=6, label="F = 1 repumper")
+    for i, r in zip(x, q):
+        bx.text(i, 3.2e5, "%.2g %%" % (100 * r["pop"]), ha="center", va="center", fontsize=style.TEXT_MIN_PT)
+    bx.text(-0.45, 9e5, "atoms in |1,0⟩ after 10 ms", ha="left", va="center", fontsize=style.TEXT_MIN_PT)
+    bx.set(yscale="log", ylim=(8, 2e6), xlim=(-0.55, len(q) - 0.45), xlabel="line and field of the optimum", ylabel="excitation rate of |1,0⟩ (s⁻¹)")
+    bx.set_xticks(x, ["%s\n%s" % (r["line"], field_name(r["B_G"])) for r in q])
+    bx.xaxis.set_minor_locator(style.plt.NullLocator())
+    bx.legend(loc="lower left", frameon=False)
+    for a, letter in zip((ax, bx), "ab"):
+        style.panel(a, letter, y=1.03)
+    figures.save(fig, IMAGES, "fig3_emptying", [os.path.join(RESULTS, "minima.json")])
+
+
+FEATURES = (("F' = 0", "without F′ = 0"), ("F' = 1", "without F′ = 1"), ("F' = 3", "without F′ = 3"), ("|2,-2> -> |3',-3>", "without |2,−2⟩ → |3′,−3⟩"),
+            ("tensor light shift", "without the tensor light shift"), ("full", "with the whole tensor light shift"))
+
+
+def couplings_figure(d):
+    """<n> after 10 ms at the two optima of the D2 line when one feature is left out, over that of the model, with the tones held and set again"""
+    n = {(q["optimum"], q["left_out"], q["tones"]): q["n_10ms"] for q in d["couplings"]["rows"]}
+    fig, axs = style.figure("two", 6.0, ncols=2, sharey=True)
+    fig.subplots_adjust(left=0.245, right=0.985, bottom=0.18, top=0.80, wspace=0.07)
+    y = np.arange(len(FEATURES))
+    for ax, f, title, letter in zip(axs, ("low", "high"), ("near zero field", "high field"), "ab"):
+        for tones, dy, kw in (("frozen", -0.14, dict(marker="o", mfc="white")), ("set again", 0.14, dict(marker="o"))):
+            ratio = [n[(f, key, tones)] / n[(f, "every coupling", tones)] if n[(f, key, tones)] else np.nan for key, _ in FEATURES]
+            ax.plot(ratio, y + dy, color=LINE_STYLE["D2"]["color"], ls="none", ms=5, mew=1.1, zorder=3, **kw)
+        ax.axvline(1, color=style.INK, lw=style.FRAME_PT, zorder=1)
+        for yi in y:
+            ax.axhline(yi, color=style.LIGHT, lw=0.4, zorder=0)
+        ax.set(xscale="log", xlim=(0.6, 120), ylim=(len(FEATURES) - 0.5, -0.5), xlabel="⟨n⟩ over that of the whole model", title=title)
+        ax.set_xticks([1, 10, 100], ["1", "10", "100"])
+        ax.tick_params(axis="y", which="both", left=False)
+        style.panel(ax, letter, y=1.03)
+    figures.row_names(axs[0], y, [name for _, name in FEATURES])
+    fig.legend([Line2D([], [], color=LINE_STYLE["D2"]["color"], marker="o", mfc=c, ls="none", ms=5) for c in ("white", LINE_STYLE["D2"]["color"])],
+               ["tones held", "tones set again"], loc="upper right", ncol=2, bbox_to_anchor=(0.985, 1.0))
+    figures.save(fig, IMAGES, "fig4_couplings", [os.path.join(RESULTS, "couplings.json")])
+
+
+def sublevels_figure(d):
+    """the four clouds after 10 ms: (a) the atoms in |1,-1>, in |1,0> and in the other sublevels; (b) the part of <n> that each carries, population times <n>"""
+    fig, axs = style.figure("two", 5.2, ncols=2, sharey=True)
+    fig.subplots_adjust(left=0.185, right=0.985, bottom=0.205, top=0.815, wspace=0.08)
+    looks = (("|1,−1⟩", style.OKABE_ITO["blue"], None), ("|1,0⟩", style.OKABE_ITO["reddish_purple"], "///"), ("other sublevels", style.LIGHT, None))
+    for y, (key, _) in enumerate(CLOUDS):
+        g = d["cloud"]["points"][key]["cloud"]["ground"]
+        pop = [g["1,-1"]["pop"], g["1,+0"]["pop"], sum(q["pop"] for s, q in g.items() if s not in ("1,-1", "1,+0"))]
+        heat = [g["1,-1"]["pop"] * g["1,-1"]["n"], g["1,+0"]["pop"] * g["1,+0"]["n"], sum(q["pop"] * q["n"] for s, q in g.items() if s not in ("1,-1", "1,+0"))]
+        for ax, parts in zip(axs, (pop, heat)):
+            left = 0.0
+            for v, (name, color, hatch) in zip(parts, looks):
+                ax.barh([y], [100 * v], left=left, height=0.62, fc=color, ec="white", lw=0.4, hatch=hatch, label=name if y == 0 and ax is axs[0] else None, zorder=2)
+                left += 100 * v
+    axs[0].set(xlim=(0, 100), xlabel="atoms (percent)", ylim=(3.5, -0.5))
+    axs[1].set(xlim=(0, 8), xlabel="part of ⟨n⟩ after 10 ms (10⁻²)")
+    figures.row_names(axs[0], range(4), [name.replace(" line", "") for _, name in CLOUDS])
+    axs[1].tick_params(axis="y", which="both", left=False)
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper left", ncol=3, bbox_to_anchor=(0.175, 1.0))
+    for ax, letter in zip(axs, "ab"):
+        style.panel(ax, letter, y=1.03)
+    figures.save(fig, IMAGES, "fig7_sublevels", [os.path.join(RESULTS, "cloud.json")])
+
+
+def tolerance_figure(d):
+    """<n> of the four clouds between 7 and 10 ms when the field errs and every tone is held, over its value without an error, with the standard error of the pairs"""
+    fig, axs = style.figure("two", 6.4, ncols=2)
+    fig.subplots_adjust(left=0.08, right=0.985, bottom=0.185, top=0.84, wspace=0.25)
+    for ax, keys, letter in zip(axs, (("D1", "D2 low"), ("D1 high", "D2 high")), "ab"):
+        for k in keys:
+            rows = d["cloud_field"]["clouds"][k]
+            e = sorted(r["error_G"] for r in rows)
+            change = [relative(rows, x) if x else (0.0, 0.0) for x in e]
+            ax.errorbar(np.array(e) * (1e3 if letter == "a" else 1), [1 + 1e-2 * c for c, _ in change], yerr=[1e-2 * q for _, q in change], ms=4, lw=1.0, capsize=2,
+                        label="%s line" % k[:2], **CLOUD_STYLE[k])
+        ax.axhline(1, color=style.INK, lw=style.FRAME_PT, zorder=1)
+        ax.set(ylabel="⟨n⟩ over that without error", ylim=(0, 3.8), xlabel="error of the field (%s)" % ("mG" if letter == "a" else "G"), title="near zero field" if letter == "a" else "high field")
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: minus("%g" % v)))
+        ax.legend(loc="upper left", frameon=False)
+        style.panel(ax, letter, y=1.03)
+    figures.save(fig, IMAGES, "fig8_tolerance", [os.path.join(RESULTS, "cloud_field.json")])
+
+
+NUMERICS = (("quick, 28 levels", "quick evolution, 28 levels"), ("quick, 28 levels, order 8", "the same, order 8"), ("quick, 16 levels, 4 nodes", "16 levels, 4 nodes"),
+            ("quick, 12 levels, 4 nodes", "12 levels, 4 nodes"), ("coherent model, 12 levels, 4 nodes", "coherent model, 12 levels"))
+SPOTS = (("D1", "low", "D1, near zero field", dict(marker="o", color=LINE_STYLE["D1"]["color"])), ("D1", "high", "D1, high field", dict(marker="^", color=LINE_STYLE["D1"]["color"], mfc="white")),
+         ("D2", "low", "D2, near zero field", dict(marker="s", color=LINE_STYLE["D2"]["color"], mfc="white")), ("D2", "high", "D2, high field", dict(marker="D", color=LINE_STYLE["D2"]["color"])))
+
+
+def numerics_figure(d):
+    """<n> after 10 ms at the two optima of each line for other numerical parameters, as the difference from the evolution of chapter 7 on all the levels"""
+    n = {(q["case"], q["line"], q["optimum"]): q["n_10ms"] for q in d["validation"]["rows"]}
+    fig, ax = style.figure("two", 5.6)
+    fig.subplots_adjust(left=0.215, right=0.985, bottom=0.19, top=0.86)
+    y = np.arange(len(NUMERICS))
+    for k, (line, f, name, kw) in enumerate(SPOTS):
+        here = n[("evolution of chapter 7, all levels", line, f)]
+        ax.plot([100 * (n[(case, line, f)] / here - 1) for case, _ in NUMERICS], y + 0.13 * (k - 1.5), ls="none", ms=4.6, mew=1.0, label=name, zorder=3, **kw)
+    ax.axvline(0, color=style.INK, lw=style.FRAME_PT, zorder=1)
+    figures.row_names(ax, y, [name for _, name in NUMERICS])
+    ax.set(xlim=(-8, 3), ylim=(len(NUMERICS) - 0.5, -0.5), xlabel="difference of ⟨n⟩ from the evolution of chapter 7 on all the levels (percent)")
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: minus("%g" % v)))
+    fig.legend(loc="upper left", ncol=4, bbox_to_anchor=(0.2, 1.0), handletextpad=0.2, columnspacing=1.2)
+    figures.save(fig, IMAGES, "figV1_numerics", [os.path.join(RESULTS, "validation.json")])
+
+
+def random_figure(d):
+    """the ends of the searches from random settings, in the block model on 16 levels, against the lowest point that the sweep found at each field in the same model"""
+    fig, axs = style.figure("two", 6.4, ncols=2, sharey=True)
+    fig.subplots_adjust(left=0.08, right=0.985, bottom=0.18, top=0.83, wspace=0.07)
+    for ax, line, letter in zip(axs, run.LINES, "ab"):
+        rows = sorted((r for r in d["sweep"]["lines"][line] if r["B_G"] >= 0), key=lambda r: r["B_G"])
+        ax.plot([r["B_G"] for r in rows], [r["search_n_10ms"] for r in rows], color=LINE_STYLE[line]["color"], lw=style.DATA_PT, zorder=2, label="sweep of the field")
+        ends = [r for r in d["random"]["searches"] if r["line"] == line]
+        ax.plot([r["x"][6] for r in ends], [r["n_10ms"] for r in ends], marker="o", mfc="white", mew=1.0, ms=4, ls="none", color=style.OKABE_ITO["vermilion"], zorder=3, label="searches from random settings")
+        ax.set_xscale("symlog", linthresh=1.0, linscale=0.6)
+        ax.set(yscale="log", xlim=(0, 55), ylim=(3e-3, 0.8), xlabel="magnetic field B (G)", title="%s line" % line)
+        ax.set_xticks([0, 1, 10, 50])
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: "%g" % v))
+        style.panel(ax, letter, y=1.03)
+    axs[0].set_ylabel("⟨n⟩ after 10 ms")
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper left", ncol=2, bbox_to_anchor=(0.07, 1.0))
+    figures.save(fig, IMAGES, "figV2_random", [os.path.join(RESULTS, n) for n in ("sweep.json", "random.json")])
+
+
+def beyond_figure(d):
+    """<n> against the field from 45 to 65 G: (a) one atom on the axis, with the other settings searched again; (b) the moving clouds at the settings of an optimum"""
+    q = d["beyond"]
+    fig, (ax, bx) = style.figure("two", 6.6, ncols=2)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.175, top=0.845, wspace=0.25)
+    for line in run.LINES:
+        rows = sorted((r for r in q["axis"] if r["line"] == line), key=lambda r: r["B_G"])
+        ax.plot([r["B_G"] for r in rows], [1e2 * r["n_10ms"] for r in rows], ms=4, lw=1.0, label="%s line" % line, **LINE_STYLE[line])
+    ax.set(xlabel="magnetic field B (G)", ylabel="⟨n⟩ after 10 ms (10⁻²)", ylim=(0, 2.6), xticks=run.BEYOND_G, title="one atom on the axis")
+    ax.legend(loc="upper left", frameon=False)
+    looks = {"D1 high": ("D1 line, settings of %.0f G", CLOUD_STYLE["D1 high"]), "D2 high": ("D2 line, settings of %.0f G", CLOUD_STYLE["D2 high"]),
+             "D2 top": ("D2 line, settings of %.0f G", CLOUD_STYLE["D2 low"])}
+    for key, (name, kw) in looks.items():
+        rows = sorted(q["clouds"][key], key=lambda r: r["B_G"])
+        own = next(r["B_G"] for r in rows if r["B_G"] not in run.BEYOND_G)
+        bx.errorbar([r["B_G"] for r in rows], [r["n_window"] for r in rows], yerr=[r["sem_window"] for r in rows], ms=4, lw=1.0, capsize=2, label=name % own, **kw)
+    bx.set(xlabel="magnetic field B (G)", ylabel="⟨n⟩ from 7 to 10 ms", ylim=(0, 0.72), title="moving clouds")
+    bx.legend(loc="upper left", frameon=False)
+    for a, letter in zip((ax, bx), "ab"):
+        style.panel(a, letter, y=1.03)
+    figures.save(fig, IMAGES, "figV3_beyond", [os.path.join(RESULTS, "beyond.json")])
 
 
 # the tables ----------------------------------------------------------------------------------------------------------------------------------
 pm = lambda v, e: "(%.2f ± %.2f) × 10⁻²" % (100 * v, 100 * e)
 
 
-def cloud_block(d):
-    q = [d["cloud"]["points"][k] for k, _ in CLOUDS]
-    out = ["| | %s |" % " | ".join(n for _, n in CLOUDS), "|---|---|---|---|---|"]
-    row = lambda name, f: out.append("| %s | %s |" % (name, " | ".join(minus(f(r, r["settings"], r["cloud"])) for r in q)))
-    atoms = lambda b, g: "%s percent, %s" % (two_figures(100 * b["ground"][g]["pop"]), sci(b["ground"][g]["n"], 1))
-    row("magnetic field B", lambda r, s, b: "%.0f mG" % (1e3 * r["x"][6]) if abs(r["x"][6]) < 1 else "%.1f G" % r["x"][6])
-    row("detuning of the control Δ/2π", lambda r, s, b: "%.0f MHz" % s["Delta_MHz"])
-    row("probe ratio Ω_p/Ω_c", lambda r, s, b: "%.3f" % s["ratio"])
-    row("AOM: drive frequency", lambda r, s, b: "%.0f MHz" % (abs(s["aom_MHz"]) / 2))
-    row("back-reflection R", lambda r, s, b: "%.2f" % s["R"])
-    row("**⟨n⟩ after 10 ms**", lambda r, s, b: "**%s**" % pm(b["n_10ms"], b["sem"]))
-    row("P₀", lambda r, s, b: "%.3f" % b["P0"])
-    row("atoms lost: at the wall, spilled, by recoil", lambda r, s, b: "%.1f percent: %s" % (100 * b["lost_10ms"], ", ".join("%.1f" % (100 * b["lost_by_10ms"][c]) for c in ("wall", "spill", "recoil"))))
-    row("photons per atom", lambda r, s, b: "%.0f" % b["photons"])
-    row("atoms in \\|1,−1⟩, and their ⟨n⟩", lambda r, s, b: atoms(b, "1,-1"))
-    row("atoms in \\|1,0⟩, and their ⟨n⟩", lambda r, s, b: atoms(b, "1,+0"))
-    return "\n".join(out)
-
-
-def error_text(e):
-    return minus("%+.0f mG" % (1e3 * e) if abs(e) < 0.1 else "%+g G" % e)
-
-
 def relative(rows, e):
     """the change of the mean <n> between 7 and 10 ms and its standard error, in percent, of the cloud whose field errs by e"""
     here, q = next(r for r in rows if r["error_G"] == 0.0)["n_window"], next(r for r in rows if r["error_G"] == e)
     return 100 * q["difference"] / here, 100 * q["difference_sem"] / here
-
-
-def percent_text(change, sem):
-    return minus("%s ± %.0f percent" % ("0" if abs(change) < 0.5 else "%+.0f" % change, sem))
-
-
-def cloud_field_block(d):
-    """the changes of <n> when the field errs and every tone is held: one table for the clouds near zero field and one for those at high field"""
-    out = []
-    for keys in (("D1", "D2 low"), ("D1 high", "D2 high")):
-        errors = run.FIELD_ERRORS_G[keys[0]]
-        out += ["| Error of the field | %s |" % " | ".join(error_text(e) for e in errors), "|---|" + "---|" * len(errors)]
-        for k in keys:
-            out.append("| %s | %s |" % (dict(CLOUDS)[k], " | ".join(percent_text(*relative(d["cloud_field"]["clouds"][k], e)) for e in errors)))
-        out.append("")
-    return "\n".join(out[:-1])
-
-
-def beyond_block(d):
-    """<n> on the axis and in the clouds at the fields of run.BEYOND_G, against those of the searches"""
-    q = d["beyond"]
-    out = ["| Field | %s |" % " | ".join("%g G" % B for B in run.BEYOND_G), "|---|" + "---|" * len(run.BEYOND_G)]
-    for line in run.LINES:
-        n = {r["B_G"]: r["n_10ms"] for r in q["axis"] if r["line"] == line}
-        out.append("| %s line, one atom on the axis | %s |" % (line, " | ".join(sci(n[B], 1) for B in run.BEYOND_G)))
-    for key, name in (("D1 high", "D1 line, moving cloud"), ("D2 high", "D2 line, moving cloud, settings of %.0f G"), ("D2 top", "D2 line, moving cloud, settings of %.0f G")):
-        n = {round(r["B_G"], 3): r for r in q["clouds"][key]}
-        out.append("| %s | %s |" % (name % next(r["B_G"] for r in q["clouds"][key] if r["B_G"] not in run.BEYOND_G) if "%" in name else name, " | ".join(pm(n[B]["n_window"], n[B]["sem_window"]) for B in run.BEYOND_G)))
-    return "\n".join(out)
 
 
 def beyond_values(d):
@@ -239,41 +364,21 @@ def cloud_values(d):
                 cloud_full_zero="%.0f" % (100 * m["full"]["ground"]["1,+0"]["pop"]), cloud_d2_low=pm(n["D2 low"], p["D2 low"]["sem"]), cloud_d2_high=pm(n["D2 high"], p["D2 high"]["sem"]))
 
 
-def lines_block():
-    U = trap.depth_MHz()
-    c = {line: KC.LEVELS[level] for line, level in (("D1", "5P1/2"), ("D2", "5P3/2"))}
-    split = "%.2f" % (U * KC.ALPHA2_5P32_1064 / KC.ALPHA_5S_1064)
-    scalar = U * abs(KC.ALPHA0_5P32_1064) / KC.ALPHA_5S_1064
-    return "\n".join([
-        "| | D1 | D2 |", "|---|---|---|",
-        "| excited level, vacuum wavelength | 5P₁/₂, %.2f nm | 5P₃/₂, %.2f nm |" % (KC.D1["wavelength_nm"], KC.D2["wavelength_nm"]),
-        "| excited hyperfine levels | F′ = 1, 2 | F′ = 0, 1, 2, 3 |",
-        "| from F′ = 1 to the other levels | 816.66 MHz to F′ = 2 | −72.22 MHz to F′ = 0, 156.94 MHz to F′ = 2, 423.59 MHz to F′ = 3 |",
-        "| natural linewidth Γ/2π | %.2f MHz | %.2f MHz |" % (KC.D1["gamma_MHz"], KC.D2["gamma_MHz"]),
-        "| clock legs through \\|2′,0⟩ | 1/12, 1/4 | 1/12, 1/4 |",
-        "| second Raman path through \\|1′,0⟩, κ_p and κ_c | +1, −1 | +√5, −1/√5 |",
-        "| sublevels reached by one tone only | none | \\|0′,0⟩ by the probe, \\|3′,0⟩ and \\|3′,−3⟩ by the control |",
-        "| light shift of the excited level at the antinode | +%.2f MHz | +%.2f MHz scalar, ±%s MHz tensor |"
-        % (U * abs(KC.ALPHA_5P12_1064) / KC.ALPHA_5S_1064, scalar, split)]) if c else ""
-
-
 def optima_block(d):
-    out = ["| | D1, near zero field | D1, high field | D2, near zero field | D2, high field | D2, second high field |", "|---|---|---|---|---|---|"]
-    q = [best(d, "D1", 0, 8), best(d, "D1", 8, 50), best(d, "D2", 0, 8), best(d, "D2", 8, 33), best(d, "D2", 33, 50)]
-    st = [r["settings"] for r in q]
-    row = lambda name, f: out.append("| %s | %s |" % (name, " | ".join(minus(f(r, s)) for r, s in zip(q, st))))
-    row("magnetic field B", lambda r, s: "%.0f mG" % (1e3 * r["B_G"]) if abs(r["B_G"]) < 1 else "%.1f G" % r["B_G"])
-    row("detuning of the control Δ/2π", lambda r, s: "%.0f MHz" % s["Delta_MHz"])
-    row("probe ratio Ω_p/Ω_c", lambda r, s: "%.3f" % s["ratio"])
-    row("control Ω_c/2π", lambda r, s: "%.1f MHz" % s["Omega_c_MHz"])
-    row("two-photon detuning δ_eff/2π", lambda r, s: "%+.0f kHz" % s["delta_eff_kHz"])
-    row("EOM: frequency, index β", lambda r, s: "%.0f MHz, %.2f" % (s["eom_MHz"], s["beta"]))
-    row("AOM: drive frequency", lambda r, s: "%.0f MHz" % (abs(s["aom_MHz"]) / 2))
-    row("back-reflection R", lambda r, s: "%.2f" % s["R"])
-    row("**⟨n⟩ after 10 ms**", lambda r, s: "**%s**" % sci(r["n_10ms"], 1))
-    row("1 − P₀", lambda r, s: sci(1 - r["P0_10ms"], 1))
-    row("atoms in \\|1,−1⟩, and their ⟨n⟩", lambda r, s: "%.0f percent, %s" % (100 * r["ground"]["1,-1"]["pop"], sci(r["ground"]["1,-1"]["n"], 1)))
-    row("atoms in \\|1,0⟩, and their ⟨n⟩", lambda r, s: "%s percent, %s" % ("%.2g" % (100 * r["ground"]["1,+0"]["pop"]), sci(r["ground"]["1,+0"]["n"], 1)))
+    """the settings of the optima of one atom on the axis and of the four clouds"""
+    q = [("%s, axis" % r["line"], r["B_G"], r["settings"]) for r in (best(d, "D1", 0, 8), best(d, "D1", 8, 50), best(d, "D2", 0, 8), best(d, "D2", 8, 33), best(d, "D2", 33, 50))]
+    q += [("%s, cloud" % k[:2], d["cloud"]["points"][k]["x"][6], d["cloud"]["points"][k]["settings"]) for k, _ in CLOUDS]
+    out = ["| Setting | %s |" % " | ".join(name for name, _, _ in q), "|---|" + "---|" * len(q)]
+    row = lambda name, f: out.append("| %s | %s |" % (name, " | ".join(minus(f(B, s)) for _, B, s in q)))
+    row("magnetic field B", lambda B, s: "%.0f mG" % (1e3 * B) if abs(B) < 1 else "%.1f G" % B)
+    row("detuning of the control Δ/2π (MHz)", lambda B, s: "%.0f" % s["Delta_MHz"])
+    row("probe ratio Ω_p/Ω_c", lambda B, s: "%.3f" % s["ratio"])
+    row("control Ω_c/2π (MHz)", lambda B, s: "%.1f" % s["Omega_c_MHz"])
+    row("two-photon detuning δ_eff/2π (kHz)", lambda B, s: "%+.0f" % s["delta_eff_kHz"])
+    row("EOM frequency (MHz)", lambda B, s: "%.0f" % s["eom_MHz"])
+    row("EOM index β", lambda B, s: "%.2f" % s["beta"])
+    row("AOM drive frequency (MHz)", lambda B, s: "%.0f" % (abs(s["aom_MHz"]) / 2))
+    row("back-reflection R", lambda B, s: "%.2f" % s["R"])
     return "\n".join(out)
 
 
@@ -293,7 +398,7 @@ def rate_to(S, tone, g, F):
 
 
 def emptying(d):
-    """for each optimum of Table 11.2: the two-photon detuning of the second Lambda system, and what the probe and the F = 1 repumper do to |1,0>, on the D2 line with the
+    """for each optimum of Table 11.1: the two-photon detuning of the second Lambda system, and what the probe and the F = 1 repumper do to |1,0>, on the D2 line with the
     whole tensor light shift"""
     out = []
     for line, lo, hi in (("D1", 0, 8), ("D1", 8, 50), ("D2", 0, 8), ("D2", 8, 33), ("D2", 33, 50)):
@@ -306,62 +411,6 @@ def emptying(d):
                         two_photon=t["probe"].f_MHz - t["control"].f_MHz - (S.Eg[S.g[(2, 2)]] - S.Eg[S.g[(1, 0)]]),
                         repumper=rate_to(S, t["F = 1 repumper"], (1, 0), 3) if line == "D2" else (None,) * 4))
     return out
-
-
-def emptying_block(d):
-    q = emptying(d)
-    out = ["| | D1, near zero field | D1, high field | D2, near zero field | D2, high field | D2, second high field |", "|---|---|---|---|---|---|"]
-    row = lambda name, f: out.append("| %s | %s |" % (name, " | ".join(minus(f(r)) for r in q)))
-    row("magnetic field B", lambda r: "%.0f mG" % (1e3 * r["B_G"]) if r["B_G"] < 1 else "%.1f G" % r["B_G"])
-    row("two-photon detuning of the second Λ system", lambda r: "%+.0f kHz" % (1e3 * r["two_photon"]) if abs(r["two_photon"]) < 1 else "%+.0f MHz" % r["two_photon"])
-    row("probe on \\|1,0⟩ → F′ = 2 alone (s⁻¹)", lambda r: sci(r["probe"][0], 1))
-    row("line strength of \\|1,0⟩ → F′ = 3 in σ⁻ light", lambda r: sci(r["repumper"][2], 1) if r["line"] == "D2" else "no such level")
-    row("F = 1 repumper, detuning from its strongest line", lambda r: "%+.1f MHz" % r["repumper"][1] if r["line"] == "D2" else "")
-    row("rate of the F = 1 repumper on F′ = 3 (s⁻¹)", lambda r: sci(r["repumper"][0], 1) if r["line"] == "D2" else "")
-    row("atoms in \\|1,0⟩ after 10 ms", lambda r: "%s percent" % ("%.2g" % (100 * r["pop"])))
-    return "\n".join(out)
-
-
-LEFT_OUT = (("every coupling", "every coupling"), ("F' = 0", "F′ = 0 left out"), ("F' = 1", "F′ = 1 left out"), ("F' = 3", "F′ = 3 left out"),
-            ("|2,-2> -> |3',-3>", "\\|2,−2⟩ → \\|3′,−3⟩ left out"), ("tensor light shift", "tensor light shift left out"),
-            ("full", "whole tensor light shift"))
-
-
-def couplings_block(d):
-    r = {(q["optimum"], q["left_out"], q["tones"]): q["n_10ms"] for q in d["couplings"]["rows"]}
-    text = lambda v: "no steady cooling" if v is None else "%.1f" % v if v >= 1 else sci(v, 1)
-    out = ["| D2 line | near zero field, tones held | tones set again | high field, tones held | tones set again |", "|---|---|---|---|---|"]
-    for key, name in LEFT_OUT:
-        out.append("| %s | %s |" % (name, " | ".join(text(r[(f, key, tones)]) for f in ("low", "high") for tones in ("frozen", "set again"))))
-    return "\n".join(out)
-
-
-def numerics_block(d):
-    r = {}
-    cases = []
-    for q in d["validation"]["rows"]:
-        r[(q["case"], q["line"], q["optimum"])] = q["n_10ms"]
-        if q["case"] not in cases:
-            cases.append(q["case"])
-    cols = [(line, f) for line in run.LINES for f in ("low", "high")]
-    out = ["| case | D1, near zero field | D1, high field | D2, near zero field | D2, high field |", "|---|---|---|---|---|"]
-    for c in cases:
-        out.append("| %s | %s |" % (c, " | ".join(sci(r[(c,) + k], 2) if (c,) + k in r else "" for k in cols)))
-    return "\n".join(out)
-
-
-def random_block(d):
-    out = ["| line, field | lowest point of the sweep | lowest random search | random searches within 10 percent of the lowest | their fields |", "|---|---|---|---|---|"]
-    for line in run.LINES:
-        for lo, hi in run.WINDOWS_G[line]:
-            q = [r for r in d["random"]["searches"] if r["line"] == line and r["window_G"] == [lo, hi]]
-            best_ = min(r["n_10ms"] for r in q)
-            least = min(r["search_n_10ms"] for r in d["sweep"]["lines"][line] if lo <= r["B_G"] <= hi and r["B_G"] > 0)
-            near = [r["x"][6] for r in q if r["n_10ms"] < 1.1 * min(best_, least)]
-            text = lambda B: "%.0f mG" % (1e3 * B) if B < 1 else "%.0f G" % B
-            B = "none" if not near else text(near[0]) if len(near) == 1 else "%s to %s" % (text(min(near)), text(max(near)))
-            out.append("| %s, %.0f to %.0f G | %s | %s | %d of %d | %s |" % (line, lo, hi, sci(least, 1), sci(best_, 1), len(near), len(q), B))
-    return "\n".join(out)
 
 
 def page_values(d):
@@ -447,18 +496,15 @@ def page_content():
     nav = lambda page: pages.nav_block(HERE, page)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     values = page_values(d)
-    content = {"README.md": (dict(nav=nav("README.md"), lines=lines_block(), optima=optima_block(d), couplings=couplings_block(d), emptying=emptying_block(d),
-                                 **(dict(cloud=cloud_block(d), cloud_field=cloud_field_block(d)) if "cloud" in d else {})), values),
+    content = {"README.md": (dict(nav=nav("README.md"), optima=optima_block(d)), values),
                "APPENDIX.md": (dict(nav=nav("APPENDIX.md"), contents=contents("APPENDIX.md")), values),
-               "VALIDATION.md": (dict(nav=nav("VALIDATION.md"), contents=contents("VALIDATION.md"), numerics=numerics_block(d), random=random_block(d), beyond=beyond_block(d)), values)}
+               "VALIDATION.md": (dict(nav=nav("VALIDATION.md"), contents=contents("VALIDATION.md")), values)}
     return pages.restrict(HERE, content)                       # each page quotes the values it marks
 
 
 if __name__ == "__main__":
-    data = load("sweep", "tensor", "minima", "rf", "cloud")
+    data = load("sweep", "tensor", "minima", "rf", "cloud", "couplings", "cloud_field", "validation", "random", "beyond")
     scheme()
-    field_figure(data)
-    rf_figure(data)
-    if "cloud" in data:
-        cloud_figure(data)
+    for draw in (field_figure, emptying_figure, couplings_figure, rf_figure, cloud_figure, sublevels_figure, tolerance_figure, numerics_figure, random_figure, beyond_figure):
+        draw(data)
     pages.sync_all(HERE, page_content())

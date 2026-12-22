@@ -22,7 +22,7 @@ The code names the strength of the pump by its reduced Rabi frequency, which the
 
 ## B. The photons that empty |1,0⟩ and |1,+1⟩
 
-Table 12.1 follows an atom of |1,0⟩ or |1,+1⟩ under the pump alone. Let Q be the matrix of the probabilities that one pump photon takes the atom from one of these two sublevels to the other, or back to the same one. Let R′ be that of the probabilities that it takes the atom to one of the other six. The mean number of photons until the atom leaves, and the probability of each sublevel in which it then sits, are
+[Chapter 12](README.md#a-pump-that-leaves-11-dark) follows an atom of |1,0⟩ or |1,+1⟩ under the pump alone. Let Q be the matrix of the probabilities that one pump photon takes the atom from one of these two sublevels to the other, or back to the same one. Let R′ be that of the probabilities that it takes the atom to one of the other six. The mean number of photons until the atom leaves, and the probability of each sublevel in which it then sits, are
 
 ```math
 N = (1 - Q)^{-1}\begin{pmatrix}1\\ 1\end{pmatrix}, \qquad P = (1 - Q)^{-1} R'. \qquad (12.2)
@@ -34,4 +34,4 @@ On the D1 line without field and lattice, |1′,−1⟩ decays to |1,−1⟩ and
 
 The detuning of the pump is that from |1,0⟩ → |1′,−1⟩ on the axis, with the shifts of the lattice and the field. A step of the other settings therefore leaves the pump on the same shell of the core. Its power is searched on a logarithmic scale. The back-reflection stays at its value without the pump, and the field at that of the map. A third round also steps the frequency of the acousto-optic modulator. Only the search of the D2 line reached it, and no step lowered ⟨n⟩ there. On the D2 line the trajectories hold the whole tensor light shift ([Appendix 11](../11_d2_line/APPENDIX.md#d-trajectories-with-the-whole-tensor-light-shift)).
 
-The scan of Fig. 12.4 refers the tones to the transitions shifted at each field, as a new calibration would. Its crosses hold the frequencies, the powers and the polarizations of all tones at the clock field and move the field alone.
+The scan of Fig. 12.5 refers the tones to the transitions shifted at each field, as a new calibration would. Its crosses hold the frequencies, the powers and the polarizations of all tones at the clock field and move the field alone.
