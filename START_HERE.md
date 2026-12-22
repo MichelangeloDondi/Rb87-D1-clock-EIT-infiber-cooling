@@ -10,11 +10,11 @@ This guide covers the cooling model, the numerical workflow and the checks requi
 
 <img src="images/setup.png" alt="The optics of the cooling light, the loading of the atoms into the fiber and the end face of the fiber" width="760">
 
-*__README, Fig. 2. The path of the cooling light and the loading of the atoms.__ One laser makes all the tones of the cooling, at 780 nm for the D2 line or at 795 nm for the D1 line. A fiber electro-optic modulator and a double pass through an acousto-optic modulator shift its frequencies (a and c). The frequency shifts are [derived](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber. In the design a moving 1064 nm lattice carries them into the fiber (b), which guides the light and the atoms in its hollow core (d). The transport into the fiber is under test.*
+*__README, Fig. 3. The path of the cooling light and the loading of the atoms.__ One laser makes all the tones of the cooling, at 780 nm for the D2 line or at 795 nm for the D1 line. A fiber electro-optic modulator and a double pass through an acousto-optic modulator shift its frequencies (a and c). The frequency shifts are [derived](docs/MODULATORS.md). The atoms are cooled in a molasses above the tip of a vertical hollow-core fiber. In the design a moving 1064 nm lattice carries them into the fiber (b), which guides the light and the atoms in its hollow core (d). The transport into the fiber is under test.*
 
 <img src="images/headline.png" alt="The mean axial occupation after 10 ms through the chapters" width="760">
 
-*__README, Fig. 10. Axial occupation before and after reoptimization.__ Each pair compares the previous settings with the new optimum in the same model. Their separation measures the change in occupation due to reoptimization.*
+*__[Optima of the chapters](docs/CHAPTERS.md), Fig. 1. Axial occupation before and after reoptimization.__ Each pair compares the previous settings with the new optimum in the same model. Their separation measures the change in occupation due to reoptimization.*
 
 ## Chapter dependencies
 
@@ -284,7 +284,7 @@ The shared code:
 | [`core/slow_test_force.py`](core/slow_test_force.py) | the convergence of the radial force of chapters 9 and 10 in its numerical parameters. It takes several minutes, so `run_checks.py` skips it and it is run by hand |
 | [`tools/fringe_filter.py`](tools/fringe_filter.py) | removal of periodic interference fringes from a camera image by a two-dimensional Fourier notch filter, with a self-test. The filter acts on the image divided by its envelope, at the points of the fringe lattice of the camera |
 | [`tools/fiber_figures.py`](tools/fiber_figures.py) | the figures of the fiber photographs: the fiber face and the guided light under the microscope. It fits the profiles of the guided light with a Gaussian mode and a flat-topped hexagon with logistic edges. It draws the profile and both fits in three dimensions and has a self-test. |
-| [`tools/lattice_image.py`](tools/lattice_image.py) | Fig. 3 of the README, the atoms in the lattice above the fiber tip. It reads the camera frame through the color bar of the supplied figure. It redraws a square of the frame centered on the column with one scale on both axes and has a self-test |
+| [`tools/lattice_image.py`](tools/lattice_image.py) | Fig. 4 of the README, the atoms in the lattice above the fiber tip. It reads the camera frame through the color bar of the supplied figure. It redraws a square of the frame centered on the column with one scale on both axes and has a self-test |
 | [`tools/camera_palette.txt`](tools/camera_palette.txt) | the false colors in which the camera saved the photographs of the guided light, one RGB triple per count from 0 to 255, read by `tools/fiber_figures.py` |
 | [`tools/thermometry.py`](tools/thermometry.py) | the sideband thermometry of [`docs/THERMOMETRY.md`](docs/THERMOMETRY.md): the Raman spectrum of the cloud of chapter 10 before and after the cooling, and the ratio of its sidebands, with a self-test |
 | [`tools/optics.py`](tools/optics.py) | the searches, evaluations and figures of [`docs/OPTICS.md`](docs/OPTICS.md): the optima of the four configurations of the light, their heat per ground sublevel, their tolerances and their field windows, with a self-test |

@@ -365,7 +365,7 @@ def scheme_drawing(config=SCHEME_CONFIG, internal=None):
 
 
 def scheme_figure(config=SCHEME_CONFIG):
-    """Fig. 18: the level scheme at the optimum of the present optics with the dark-state pump, with the populations after 10 ms"""
+    """Fig. 1: the level scheme at the optimum of the present optics with the dark-state pump, with the populations after 10 ms"""
     from core import figures
     internal = _read(target(config, "times"))["internal_10ms"]
     fig, dr = scheme_drawing(config, internal)
@@ -458,7 +458,7 @@ def collect():
 # the figures of the results -----------------------------------------------------------------------------------------------------------------
 PANELS = (("present", "present_pump", "present optics"), ("split", "split_pump", "split optics"))
 WITH, WITHOUT = dict(lw=1.2, ls="-"), dict(lw=1.0, ls=None)            # with the pump and without it (the dashes of core.style)
-SHOWN_SHARE = 0.02                       # Fig. 19c names a sublevel that carries this share of the stationary <n> in one configuration
+SHOWN_SHARE = 0.02                       # Fig. 2c names a sublevel that carries this share of the stationary <n> in one configuration
 
 
 def _sources():
@@ -466,7 +466,7 @@ def _sources():
 
 
 def time_figure(out):
-    """Fig. 19: (a, b) <n>(t) at the optimum of each configuration, with the pump (solid) and without it (dashed), the stationary values
+    """Fig. 2: (a, b) <n>(t) at the optimum of each configuration, with the pump (solid) and without it (dashed), the stationary values
     dotted; (c) the stationary <n> of each configuration as the sum over the ground sublevels of their population times the <n> of their
     atoms, in the colors of the sublevels of core.figures, with the EIT limit (Gamma/4 Delta)^2 of each optimum"""
     import matplotlib
@@ -512,7 +512,7 @@ def time_figure(out):
 
 
 def field_figure(out):
-    """Fig. 20: <n> after 10 ms against the axial field at the optimum of each configuration, (a) the present optics and (b) the split
+    """Fig. 3: <n> after 10 ms against the axial field at the optimum of each configuration, (a) the present optics and (b) the split
     optics, with the pump (solid) and without it (dashed); filled circles with the laboratory frequencies and powers of the optimum held,
     open squares with the settings recalibrated at each field, both through the optimum at its own field. The optimum's field and the clock
     field are marked"""
@@ -523,7 +523,7 @@ def field_figure(out):
     fig.subplots_adjust(left=0.08, right=0.98, bottom=0.17, top=0.79, wspace=0.28)
     B_opt = out["configs"]["present"]["settings"]["B_G"]
     if any(abs(out["configs"][c]["settings"]["B_G"] - B_opt) > 1e-9 for c in OP.CONFIGS):
-        raise ValueError("Fig. 20 marks one field of the optima, and the optima lie at different fields")
+        raise ValueError("Fig. 3 marks one field of the optima, and the optima lie at different fields")
     high = lambda r: [[B, v] for B, v in r.get("recal_high", []) if v is not None]
     allv = [v for c in OP.CONFIGS for k in ("frozen", "recal") for _, v in out["configs"][c][k]]
     allv += [v for c in OP.CONFIGS for _, v in high(out["configs"][c])]

@@ -8,7 +8,7 @@
 
 ![The level scheme of the D2 line with the four tones and the pump from the second drive](images/fig1_scheme.png)
 
-*__Fig. 13.1. One laser and a modulator with two drives on the D2 line.__ The settings are those of the final cloud at the clock field, in the block model of [chapter 11](../11_d2_line/README.md). The frequencies and indices of the modulator therefore differ slightly from those of Table 13.1. (a) The sublevels of 5S₁/₂ and 5P₃/₂ with the four tones of the cooling and the pump. (b to g) Each hyperfine level enlarged. The table gives the Rabi frequency and the detuning of every transition on the axis. The same tones on the D1 line are in [Fig. 18](../../docs/OPTICS.md#cooling-at-each-optimum).*
+*__Fig. 13.1. One laser and a modulator with two drives on the D2 line.__ The settings are those of the final cloud at the clock field, in the block model of [chapter 11](../11_d2_line/README.md). The frequencies and indices of the modulator therefore differ slightly from those of Table 13.1. (a) The sublevels of 5S₁/₂ and 5P₃/₂ with the four tones of the cooling and the pump. (b to g) Each hyperfine level enlarged. The table gives the Rabi frequency and the detuning of every transition on the axis. The same tones on the D1 line are in [Fig. 1 of the optics page](../../docs/OPTICS.md#cooling-at-each-optimum).*
 
 ## The second drive and its lines
 

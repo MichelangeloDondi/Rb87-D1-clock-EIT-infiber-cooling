@@ -1677,10 +1677,10 @@ def setup_figure(root):
     save(fig, os.path.join(root, "images"), "setup", [source])
 
 def modulators_figures(root):
-    """the figures of docs/MODULATORS.md, for a reader new to the modulators. Fig. 14, the electro-optic modulator: (a) the power J_n(beta)^2
+    """the figures of docs/MODULATORS.md, for a reader new to the modulators. Fig. 1, the electro-optic modulator: (a) the power J_n(beta)^2
     of the carrier and of the first and second sidebands against the modulation index, with the indices of the optima of chapters 7 and 8;
     (b) the comb at the index of chapter 8, with the tones of the forward beam in their colors and the orders the model omits in gray; (c) the
-    comb of a phase modulator seen on a two-photon transition, a photograph from another experiment of mine. Fig. 15, the acousto-optic
+    comb of a phase modulator seen on a two-photon transition, a photograph from another experiment of mine. Fig. 2, the acousto-optic
     modulator: (a) Bragg diffraction by the sound wave in one pass; (b) the double pass of the back-reflection; (c) the backward components
     of one, two and three radio-frequency tones on the modulator, Eq. (P1) of the planned chapter on these tones"""
     from scipy.special import jv
@@ -1705,7 +1705,7 @@ def modulators_figures(root):
     style.panel(ax, "a", y=1.07)
     ax2 = fig.add_axes([0.38, 0.17, 0.2, 0.72])
     tones = {0: ("control", style.COLOR["control"]), 1: ("F = 1 repumper", style.COLOR["F = 1 repumper"])}
-    hw = 0.5 * 20.0 / s8["eom_MHz"]             # the half width of the resolution of Fig. 2c, a scanning interferometer, in units of f_EOM
+    hw = 0.5 * 20.0 / s8["eom_MHz"]             # the half width of the resolution of Fig. 3c of the README, a scanning interferometer, in units of f_EOM
     u = np.linspace(-np.arctan(0.6 / hw), np.arctan(0.6 / hw), 4001)          # samples dense near each line, x = n + hw tan(u)
     for n in range(-4, 5):
         name, color = tones.get(n, (None, style.LIGHT))
@@ -1735,7 +1735,7 @@ def modulators_figures(root):
         ax3.text(x, y, k, color="white", fontsize=style.TEXT_MIN_PT + 1, ha="center", va="bottom", fontweight="bold")
     style.panel(ax3, "c", x=0.0, y=1.02)
     save(fig, os.path.join(root, "images"), "modulator_eom", sources)
-    # Fig. 15, the acousto-optic modulator
+    # Fig. 2, the acousto-optic modulator
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 6.4 * style.CM))
     kw = dict(fontsize=style.TEXT_MIN_PT)
     ax = fig.add_axes([0.0, 0.05, 0.3, 0.85])

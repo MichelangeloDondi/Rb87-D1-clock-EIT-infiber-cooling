@@ -119,7 +119,7 @@ TRANSITIONS = {"linear": ((1, -1), (2, -1), X_POL, Y_POL),         # (ground sta
                "clock": ((1, -1), (2, 1), SIGMA_PLUS, SIGMA_MINUS)}
 DESIGN = "linear"                      # the transition and polarizations of the page: |1,-1> -> |2,-1> with crossed linear polarizations
 RESIDUALS = (0.0, 1e-4, 1e-3)          # fractions of the atoms left in F = 2 after step 2, the requirement on the removal pulse
-REACH_NBAR = np.geomspace(0.01, 0.3, 11)   # the mean occupations of the curves of Fig. 17b
+REACH_NBAR = np.geomspace(0.01, 0.3, 11)   # the mean occupations of the curves of Fig. 2b
 BIAS_LIMIT = 0.05                      # the relative change of <n>_R that sets the tolerance on a shift of every line
 SHIFT_SCAN_KHZ = np.arange(5.0, 30.1, 5.0)   # the shifts of every line, of either sign, that shift_tolerance scans
 SPREAD_POWERS = (0.0, -1.0, 1.0)       # <n> at each radius as p(r)^k, at the mean of the cloud after 10 ms: the same mean spread evenly, toward
@@ -1029,7 +1029,7 @@ def draw():
 
 
 def draw_reach(out):
-    """Fig. 17 of docs/THERMOMETRY.md: (a) the background per atom against the detuning of the Raman beams for the three transitions and
+    """Fig. 2 of docs/THERMOMETRY.md: (a) the background per atom against the detuning of the Raman beams for the three transitions and
     polarizations, (b) the atoms per point that read <n> to PRECISION against <n>, for the residuals RESIDUALS"""
     from core import figures
     style.setup()

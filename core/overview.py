@@ -10,7 +10,7 @@ import os
 import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.patches import Ellipse, FancyBboxPatch, Rectangle
-from . import optimize as O, places, structure, style, trap
+from . import keep, optimize as O, places, structure, style, trap
 from . import level_scheme as LS
 from .figures import _sci_text, designs, optics_axes, save
 
@@ -156,21 +156,22 @@ CASES = (("mode radius", ("mode radius 17 µm", "17 µm"), ("mode radius 21 µm"
          ("initial sublevels", ("start spread evenly over the eight sublevels", "all eight"), ("start spread evenly over F = 2", "F = 2")))
 
 
-def assumptions_figure(root):
-    """<n> of the clouds of the design to build now and of the model system when one assumption changes, over that of the clouds as designed, and the atoms lost. The tones are
-    referred to the shifted transitions in every case (tools/cloud_cases.py)"""
+def assumptions_figure(root, clouds=(("D2, second tone", "D2 line, second EOM tone"), ("D1", "D1 line, no pump")), name="assumptions"):
+    """<n> of the clouds named when one assumption changes, over that of the clouds as designed, and the atoms lost: by default the design to build now and the model system.
+    The tones are referred to the shifted transitions in every case (tools/cloud_cases.py)"""
     path = os.path.join(root, "images", "cloud_cases.json")
     with open(path, encoding="utf-8") as f:
         rows = {r["name"]: r["lines"] for r in json.load(f)["rows"]}
     base = rows["the cloud of chapter 10"]
-    fig, axs = style.figure("two", 8.2, ncols=2, sharey=True)
-    fig.subplots_adjust(left=0.235, right=0.985, bottom=0.135, top=0.875, wspace=0.11)
+    many = len(clouds) > 2
+    fig, axs = style.figure("two", 8.2, ncols=len(clouds), sharey=True)
+    fig.subplots_adjust(left=0.235, right=0.985, bottom=0.135, top=0.875, wspace=0.13 if many else 0.11)
     labels, ys, yi = [], [], 0.0
-    for name, *cases in CASES:
+    for group, *cases in CASES:
         for case, label in cases:
             labels.append(label)
             ys.append(yi)
-            for ax, key in zip(axs, ("D2, second tone", "D1")):
+            for ax, (key, _) in zip(axs, clouds):
                 q, b, color = rows[case][key], base[key], INK[key[:2]]
                 ratio = q["n_window"] / b["n_window"]
                 err = ratio * np.hypot(q["sem_window"] / q["n_window"], b["sem_window"] / b["n_window"])
@@ -178,16 +179,68 @@ def assumptions_figure(root):
                 ax.errorbar([ratio], [yi], xerr=[err], color=style.MUTED, lw=1.0, capsize=2, zorder=3)
                 ax.text(3.72, yi, "%.1f" % (100 * q["lost_10ms"]), ha="right", va="center", **SMALL)
             yi += 1.0
-        axs[0].text(-0.21, np.mean(ys[-2:]), name, transform=axs[0].get_yaxis_transform(), ha="right", va="center", **SMALL)
+        axs[0].text(-0.45 if many else -0.21, np.mean(ys[-2:]), group, transform=axs[0].get_yaxis_transform(), ha="right", va="center", **SMALL)
         yi += 0.55
     _names(axs[0], ys, labels)
-    for ax, title, letter in zip(axs, ("D2 line, second EOM tone", "D1 line, no pump"), "ab"):
+    for ax, (_, title), letter in zip(axs, clouds, "abcd"):
         ax.axvline(1.0, color=style.INK, lw=style.FRAME_PT, zorder=4)
-        ax.set(xlim=(0.55, 3.85), ylim=(yi - 0.75, -0.75), xlabel="⟨n⟩ over that of the design")
-        ax.text(3.8, -0.9, "atoms\nlost (%)", ha="right", va="bottom", linespacing=0.95, **SMALL)
-        ax.set_title(title, fontsize=style.TEXT_MIN_PT + 1, loc="left", x=0.09)
-        style.panel(ax, letter, y=1.015)
-    save(fig, os.path.join(root, "images"), "assumptions", [path])
+        ax.set(xlim=(0.55, 3.85), ylim=(yi - 0.75, -0.75), xlabel="⟨n⟩ over that\nof the design" if many else "⟨n⟩ over that of the design")
+        if many:
+            ax.set_xticks([1, 2, 3])
+        ax.text(3.8, -0.9, "lost\n(%)" if many else "atoms\nlost (%)", ha="right", va="bottom", linespacing=0.95, **SMALL)
+        ax.set_title(title, fontsize=style.TEXT_MIN_PT + (0 if many else 1), loc="left", x=0.17 if many else 0.09)
+        style.panel(ax, letter, x=0.12 if many else -0.02, y=1.015)
+    save(fig, os.path.join(root, "images"), name, [path])
+
+
+def cases_figure(root):
+    """assumptions_figure for the four clouds of tools/cloud_cases.py, for docs/LIMITATIONS.md"""
+    assumptions_figure(root, (("D2, second tone", "D2, second\nEOM tone"), ("D2", "D2, no pump,\nhigh field"), ("D1, second tone", "D1, second\nEOM tone"), ("D1", "D1, no pump,\nlow field")), "cloud_cases")
+
+
+@keep.kept("cloud.py", "trap.py", "motion.py")
+def _atoms(points=300):
+    """the thermal distribution at 200/30 uK over points radii from the axis to the wall, all the atoms, those above the depth of the trap and those that the model follows,
+    unnormalized, and the shares of core.cloud.left_out for each start"""
+    from . import cloud, parameters as par
+    cut, (T_r, T_ax) = cloud.cut_radius_um(), par.STARTS["default"]
+    r = np.linspace(0.0, cloud.wall_radius_um(), points)
+    U = np.array([float(cloud.radial_potential_uK(x)) for x in r])
+    every = r * np.exp(-U / T_r) * np.array([float(cloud.axial_weight(x, T_ax)) for x in r])
+    kept = np.array([e * float(cloud.kept_fraction(x, T_r)) if x < cut else 0.0 for x, e in zip(r, every)])
+    return r, every, every * np.exp(-(trap.depth_uK() - U) / T_r), kept, {k: cloud.left_out(k) for k in ("colder", "default", "hotter")}
+
+
+def atoms_figure(root):
+    """the atoms that chapters 8 to 10 follow: (a) the thermal distribution of 200/30 uK across the core, split into the atoms whose radial orbits stay inside the cut, the
+    other bound atoms and those above the depth of the trap; (b) the three shares for each initial temperature (core.cloud)"""
+    from . import cloud, parameters as par
+    cut, wall = cloud.cut_radius_um(), cloud.wall_radius_um()
+    r, every, unbound, kept, shares = _atoms()
+    total = every.sum() * (r[1] - r[0])
+    fig, (ax, bx) = style.figure("two", 5.6, ncols=2, gridspec_kw=dict(width_ratios=[1.35, 1]))
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.19, top=0.80, wspace=0.42)
+    looks = (("followed by the model", style.COLOR["control"], None), ("bound, beyond the cut", style.COLOR["probe"], "///"), ("above the depth of the trap", style.LIGHT, None))
+    base = np.zeros_like(r)
+    for part, (name, color, hatch) in zip((kept, every - unbound - kept, unbound), looks):
+        ax.fill_between(r, 100 * base / total, 100 * (base + part) / total, fc=color, ec="white", lw=0.4, hatch=hatch, label=name, zorder=2)
+        base = base + part
+    ax.axvline(cut, color=style.INK, lw=style.FRAME_PT, ls=style.DASHED, zorder=3)
+    ax.text(cut - 0.35, 0.985 * 1.12 * 100 * every.max() / total, "cut", ha="right", va="top", **SMALL)
+    ax.set(xlim=(0, wall), ylim=(0, 1.12 * 100 * every.max() / total), xlabel="distance from the axis (µm)", ylabel="atoms (% per µm)")
+    for y, q in enumerate(shares.values()):
+        parts, x = (q["kept"], (1 - q["unbound"]) * q["beyond"], q["unbound"]), 0.0
+        for share, (name, color, hatch) in zip(parts, looks):
+            bx.barh([y], [100 * share], left=x, height=0.6, fc=color, ec="white", lw=0.4, hatch=hatch, zorder=2)
+            if share > 0.09:
+                bx.text(x + 50 * share, y, "%.0f" % (100 * share), ha="center", va="center", color="white" if color == style.COLOR["control"] else style.INK, zorder=3, **SMALL)
+            x += 100 * share
+    _names(bx, range(3), ["%g/%g µK" % par.STARTS[start] for start in shares])
+    bx.set(xlim=(0, 100), ylim=(2.6, -0.6), xlabel="share of the atoms in the core (%)")
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.075, 1.0), ncol=3, handlelength=1.4, columnspacing=1.6, **SMALL)
+    style.panel(ax, "a", y=1.03)
+    style.panel(bx, "b", y=1.03)
+    save(fig, os.path.join(root, "images"), "atoms", [os.path.join(places.folder(root, "09_radial_motion"), "results", "orbits.json")])
 
 
 def limits_figure(root):
@@ -225,6 +278,84 @@ def limits_figure(root):
     save(fig, os.path.join(root, "images"), "limits", [os.path.join(root, "images", "optics.json")] + [os.path.join(places.folder(root, c), "results", f) for c, f in (
         ("06_second_dark_state", "optimum.json"), ("07_f1_interference", "optimum.json"), ("07_f1_interference", "previous.json"), ("07_f1_interference", "field.json"),
         ("10_trajectories", "optimum.json"), ("11_d2_line", "minima.json"))])
+
+
+def start_figure(root):
+    """the clouds from 200/30 and from 400/60 uK (tools/hotter_start.py): (a) <n> between 7 and 10 ms, from the hotter start at the settings of 200/30 uK and at settings searched
+    again; (b) where the atoms of the core end, for the design to build now"""
+    path = os.path.join(root, "images", "hotter_start.json")
+    with open(path, encoding="utf-8") as f:
+        q = json.load(f)
+    from . import parameters as par
+    names = (("D2, second tone", "second EOM tone"), ("D2", "no pump, high field"), ("D1, second tone", "second EOM tone"), ("D1", "no pump, near zero field"))
+    y = np.array([0, 1, 2.5, 3.5])
+    fig, (ax, bx) = style.figure("two", 6.6, ncols=2, gridspec_kw=dict(width_ratios=[1.25, 1]))
+    fig.subplots_adjust(left=0.215, right=0.985, bottom=0.165, top=0.755, wspace=0.36)
+    marks = (dict(marker="o"), dict(marker="^", mfc="white"), dict(marker="^"))
+    for yi, (name, _) in zip(y, names):
+        for r, m, dy in zip(q["clouds"][name]["rows"], marks, (-0.22, 0.0, 0.22)):
+            ax.errorbar([100 * r["n_window"]], [yi + dy], xerr=[100 * r["sem_window"]], color=INK[name[:2]], ms=5, lw=1.0, capsize=2, ls="none", zorder=3, **m)
+    ax.set(xlim=(0, 7.6), ylim=(4.05, -0.55), xlabel="⟨n⟩ from 7 to 10 ms (10⁻²)")
+    _names(ax, y, [n for _, n in names])
+    for line, yi in (("D2", 0.5), ("D1", 3.0)):
+        ax.text(-0.52, yi, line + " line", transform=ax.get_yaxis_transform(), rotation=90, ha="center", va="center", fontsize=style.TEXT_MIN_PT + 1, color=INK[line])
+    fig.legend([Line2D([], [], color=style.INK, ms=5, ls="none", **m) for m in marks], ["200/30 µK", "400/60 µK, same settings", "400/60 µK, searched again"], loc="upper left",
+               bbox_to_anchor=(0.205, 1.0), ncol=1, handletextpad=0.3, labelspacing=0.25, **SMALL)
+    looks = (("trapped in n = 0", style.COLOR["control"], None), ("trapped above it", "#8FC1E3", None), ("lost in the cooling", style.COLOR["probe"], "///"), ("not followed", style.LIGHT, None))
+    first, _, last = q["clouds"]["D2, second tone"]["rows"]
+    for i, (r, start) in enumerate(((first, "default"), (last, "hotter"))):
+        kept, x = q["kept"][start], 0.0
+        held = kept * (1 - r["lost_10ms"])
+        for share, (name, color, hatch) in zip((held * r["P0"], held * (1 - r["P0"]), kept - held, 1 - kept), looks):
+            bx.barh([i], [100 * share], left=x, height=0.6, fc=color, ec="white", lw=0.4, hatch=hatch, label=name if i == 0 else None, zorder=2)
+            if share > 0.09:
+                bx.text(x + 50 * share, i, "%.0f" % (100 * share), ha="center", va="center", color="white" if color == style.COLOR["control"] else style.INK, zorder=3, **SMALL)
+            x += 100 * share
+    _names(bx, range(2), ["%g/%g µK" % par.STARTS[s] for s in ("default", "hotter")])
+    bx.set(xlim=(0, 100), ylim=(1.6, -0.6), xlabel="share of the atoms in the core (%)")
+    fig.legend(*bx.get_legend_handles_labels(), loc="upper right", bbox_to_anchor=(0.995, 1.0), ncol=2, handlelength=1.4, columnspacing=1.2, labelspacing=0.25, **SMALL)
+    style.panel(ax, "a", y=1.02)
+    style.panel(bx, "b", y=1.02)
+    save(fig, os.path.join(root, "images"), "start", [path])
+
+
+LATTICE_NOISE_DB = -115                    # the relative intensity noise of the lattice light near twice the axial frequency (dB/Hz) of rates_figure and of docs/LIMITATIONS.md
+
+
+def rates_figure(root):
+    """the rates in the trap on one logarithmic axis, against one event in the 10 ms of cooling: the motion and the cooling, and the processes that scatter, heat or collide,
+    from chapters 7 and 13, tools/estimates.py and the noise of the lattice light (LATTICE_NOISE_DB)"""
+    from .pages import sci
+    axis, final = _load(root, "07_f1_interference", "optimum.json"), _load(root, "13_second_drive", "final.json")["lines"]["D2"]["rows"]
+    now = next(r for r in final if r["name"] == "second tone on the EOM")
+    with open(os.path.join(root, "images", "estimates.json"), encoding="utf-8") as f:
+        e = json.load(f)
+
+    def falling(q, last):                                                            # 1 / the time in which <n> - last falls to 1/e of its start
+        t, n = np.array(q["times_us"]), np.array(q["n_t"]) - last
+        return 1e6 / float(np.interp(-n[0] / np.e, -n, t))
+    nu = 1e3 * trap.axial_frequency_kHz()
+    heating = 0.5 * np.pi ** 2 * nu ** 2 * 10 ** (LATTICE_NOISE_DB / 10)             # quanta per second in the axial ground level, with the energy of half a quantum
+    MOVES, HEATS = style.OKABE_ITO["blue"], style.OKABE_ITO["vermilion"]
+    rows = (("axial trap frequency", nu, MOVES), ("cooling of one atom on the axis, D1 line", falling(axis, axis["n_ss"]), MOVES), ("radial trap frequency", 1e3 * trap.radial_frequency_kHz(), MOVES),
+            ("cooling of the cloud, design to build now", falling(now, now["n_t"][-1]), MOVES), ("collisions of two atoms in one site", 1 / min(e["collision_time_s"]), HEATS),
+            ("photons scattered from the lattice", 100 * e["lattice_photons"], HEATS), ("quanta from lattice noise at −%d dB/Hz" % -LATTICE_NOISE_DB, heating, HEATS),
+            ("quanta from the photons of the lattice", 100 * e["lattice_quanta"], HEATS))
+    fig, ax = style.figure("two", 5.8)
+    fig.subplots_adjust(left=0.36, right=0.965, bottom=0.175, top=0.90)
+    y = np.arange(len(rows))
+    ax.axvline(100, color=style.INK, lw=style.FRAME_PT, ls=style.DASHED, zorder=1)
+    ax.text(100, -0.72, "one event in 10 ms", ha="center", va="bottom", **SMALL)
+    for yi, (name, rate, color) in zip(y, rows):
+        ax.plot([1e-2, rate], [yi, yi], color=style.LIGHT, lw=style.FRAME_PT, zorder=1)
+        ax.plot([rate], [yi], marker="o" if color == MOVES else "s", color=color, ms=5.5, ls="none", zorder=3)
+        ax.text(rate * 1.7, yi, sci(rate, 1) if rate >= 1000 else "%.2g" % rate, ha="left", va="center", **SMALL)
+    ax.set_xscale("log")
+    ax.set(xlim=(1e-2, 6e6), ylim=(len(rows) - 0.4, -0.6), xlabel="rate (s⁻¹)")
+    ax.xaxis.set_minor_locator(style.plt.NullLocator())
+    _names(ax, y, [r[0] for r in rows])
+    save(fig, os.path.join(root, "images"), "rates", [os.path.join(root, "images", "estimates.json"), os.path.join(places.folder(root, "07_f1_interference"), "results", "optimum.json"),
+                                                      os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")])
 
 
 # the map of the chapters: a small drawing for each, on axes that run from 0 to 1 -----------------------------------------------------------------------------------------
@@ -352,7 +483,7 @@ ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _m
          "polarization": _ellipse}
 TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
-          "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump\nlaser", "second_drive": "a second\nEOM tone",
+          "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
           "polarization": "polarization\npurity"}
 
 
@@ -428,3 +559,9 @@ def optics_figure(root):
     ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
     optics_axes(ax, root)
     save(fig, os.path.join(root, "images"), "optics_path", [os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")])
+
+
+def draw_all(root):
+    """the figures of this module that the README and the pages of docs/ show"""
+    for draw in (designs_figure, clouds_figure, limits_figure, assumptions_figure, cases_figure, start_figure, atoms_figure, rates_figure, chapters_figure):
+        draw(root)
