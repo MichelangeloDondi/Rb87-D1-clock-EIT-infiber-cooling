@@ -497,6 +497,18 @@ def sync_all(directory, content):
     figures.concept_figure(root)
 
 
+def cloud_field_values(root):
+    """the moving cloud of the D1 line at high field against that near zero field (chapter 11): the ratio of <n> after 10 ms, and the atoms lost"""
+    path = os.path.join(root, "11_d2_line", "results", "cloud.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        q = json.load(f)["points"]
+    low, high = q["D1"]["cloud"], q["D1 high"]["cloud"]
+    return dict(cloud_high_factor="%.1f" % (high["n_10ms"] / low["n_10ms"]), cloud_high_lost="%.1f" % (100 * high["lost_10ms"]),
+                cloud_low_lost="%.1f" % (100 * low["lost_10ms"]))
+
+
 def design_content(root):
     """the numbers of DESIGN.md on the sign of the field, at the optimum of chapter 7: the change of the two-photon frequency of the clock
     pair and the two-photon detuning of the second Lambda system from it, at the field of the optimum and reversed, from the
@@ -515,7 +527,7 @@ def design_content(root):
     clock = lambda B: pair(B, (1, -1), (2, 1))
     second = lambda B: pair(B, (1, 0), (2, 2)) - clock(B)
     values = dict(clock_reversal="%.2f" % abs(1e3 * (clock(-B0) - clock(B0))), B_opt=signed(1e3 * B0, 0),
-                  second_offset=signed(1e3 * second(B0), 0), second_reversed=signed(1e3 * second(-B0), 0),
+                  second_offset=signed(1e3 * second(B0), 0), second_reversed=signed(1e3 * second(-B0), 0), **cloud_field_values(root),
                   n_forward=nval(fixed["finest"][len(fixed["finest"]) // 2]["n_10ms"]), n_reversed=nval(fixed["reversed"]["n_10ms"]))
     # the acousto-optic shift of every optimum of chapters 4 to 7, for each initial temperature, and the drive frequency |f_A|/2
     import glob
@@ -890,8 +902,9 @@ def thermometry_content(path):
                 r["line"], r["name"], 100 * r["nbar"], 100 * r["sem"], 100 * r["share"], nval(r["nbar_1m1"]), nval(r["nbar_R"]), r["nbar_R"] / r["nbar"]))
         blocks["thermometry_clouds"] = "\n".join(out)
         share = lambda names: [r["nbar_R"] / r["nbar"] for r in q if r["name"] in names]
-        low, high = share(("no pump, near zero field",)), share(("pump laser", "second tone on the EOM"))
-        values.update(th_clouds_low="%.2f to %.2f" % (min(low), max(low)), th_clouds_pump="%.2f to %.2f" % (min(high), max(high)))
+        low, high = share(("no pump, near zero field",)), share(("pump laser, clock field", "second tone, clock field"))
+        values.update(th_clouds_low="%.2f to %.2f" % (min(low), max(low)), th_clouds_pump="%.2f to %.2f" % (min(high), max(high)),
+                      th_clouds_d1="%.1f" % next(r["nbar_R"] / r["nbar"] for r in q if r["line"] == "D1" and r["name"] == "no pump, near zero field"))
     return values, blocks
 
 
@@ -1157,7 +1170,7 @@ def root_missing(root):
 
 
 def worth_content(path):
-    """the table and the values of the section "What each model is worth" of docs/CHAPTERS.md, from the results of tools/worth.py"""
+    """the table and the values of the section "Worth of each model" of docs/CHAPTERS.md, from the results of tools/worth.py"""
     with open(path, encoding="utf-8") as f:
         rows = json.load(f)["rows"]
     out = ["| Settings from chapter | ⟨n⟩ that its model predicts | the same settings in the trajectories | atoms lost | evaluations of its search | time of its search |",
@@ -1172,7 +1185,7 @@ def worth_content(path):
     ratio = axis["n_10ms"] / last["n_10ms"]
     v = dict(worth_axis="%.1f" % ratio, worth_axis_err="%.1f" % max(0.05, ratio * np.hypot(axis["sem"] / axis["n_10ms"], last["sem"] / last["n_10ms"])),
              worth_axis_factor="%.0f" % (axis["n_10ms"] / axis["own_n_10ms"]), worth_frozen="%.1f" % (q["08"]["own_n_10ms"] / q["08"]["n_10ms"]),
-             worth_frozen_n="(%.2f ± %.2f) × 10⁻²" % (100 * q["08"]["n_10ms"], 100 * q["08"]["sem"]),
+             worth_axis_n="(%.1f ± %.1f) × 10⁻²" % (100 * axis["n_10ms"], 100 * axis["sem"]), worth_frozen_n="(%.2f ± %.2f) × 10⁻²" % (100 * q["08"]["n_10ms"], 100 * q["08"]["sem"]),
              worth_early="%.0f to %.0f" % (min(q[c]["n_10ms"] / last["n_10ms"] for c in ("04", "05")), max(q[c]["n_10ms"] / last["n_10ms"] for c in ("04", "05"))))
     return "\n".join(out), v
 
@@ -1194,26 +1207,46 @@ def cloud_cases_content(path):
                                 case_state=change("evenly"), case_start=change("µK"))
 
 
+def estimates_content(path):
+    """the table of the effects that the study leaves out because they are small, for docs/LIMITATIONS.md, from images/estimates.json of tools/estimates.py"""
+    with open(path, encoding="utf-8") as f:
+        q = json.load(f)
+    power = lambda v: "10%s" % str(int(np.ceil(np.log10(v)))).translate(str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"))
+    t = q["collision_time_s"]
+    rows = [("Tunneling between sites", "below %s Hz for the lowest band where the site is a tenth as deep as on the axis" % power(q["tunneling_cut_Hz"]), "none"),
+            ("Collisions of two atoms in one site", "one in %.2f to %.2f s" % (min(t), max(t)), "%.0f to %.0f percent of such atoms collide once" % (1 / max(t), 1 / min(t))),
+            ("Absorption of the probe along the fiber", "below %.1f and %.1f percent for %d atoms on the D1 and the D2 line" % (
+                *(100 * q["absorption"][l] for l in ("D1", "D2")), q["atoms"]), "the dark state absorbs less still"),
+            ("Scattering of the lattice light", "%.2f photons per atom" % q["lattice_photons"], "%s quanta" % nval(q["lattice_quanta"])),
+            ("Tensor light shift of the ground level", "at most %.0f Hz" % q["tensor_Hz"], "far below the width of the narrow resonance"),
+            ("Radial force of the cooling light", "%s of that of the lattice on an atom in \\|1,−1⟩" % nval(q["light_force"]), "negligible")]
+    return "\n".join(["| Effect | Size | In the 10 ms of cooling |", "|---|---|---|"] + ["| %s | %s | %s |" % r for r in rows])
+
+
 def configurations_content(root):
-    """the table of the configurations of chapters 11 to 13 in the moving cloud, for the README: both lines near zero field without a pump, with
-    a pump laser and with a second tone on the EOM, and at high field without a pump"""
+    """the table of the configurations of chapters 11 to 13 in the moving cloud, for the README: both lines without a pump, near zero field and at high field, and at
+    the clock field with a pump laser and with a second tone on the EOM"""
     from . import optimize as O
     results = lambda chapter: os.path.join(root, chapter, "results")
     clouds = O.load(results("11_d2_line"), "cloud.json")["points"]
     pumped = O.load(results("13_second_drive"), "final.json")["lines"]
-    out = ["| Line and field | Pump of \\|1,0⟩ | ⟨n⟩ after 10 ms | atoms lost | AOM drive | hardware beyond one laser, one EOM and one AOM |", "|---|---|---|---|---|---|"]
+    out = ["| Line and field | Pump of \\|1,0⟩ | ⟨n⟩ after 10 ms | atoms lost | AOM drive | beyond one laser, one EOM and one AOM |", "|---|---|---|---|---|---|"]
     v = {}
+    field = lambda B: "%.0f mG" % (1e3 * B) if abs(B) < 1 else "%.1f G" % B
     for line in ("D1", "D2"):
-        low = clouds["D1" if line == "D1" else "D2 low"]
-        rows = [(r, {"without the pump": ("near zero", "none", "none"), "pump laser": ("near zero", "additional laser", "a second laser, its lock and a combiner"),
-                     "second tone on the EOM": ("near zero", "second tone on the EOM", "a synthesizer and a combiner on the EOM")}[r["name"]]) for r in pumped[line]["rows"]]
-        rows.append((clouds["%s high" % line]["block"], ("%.0f G" % clouds["%s high" % line]["x"][6], "none", "coils for the field")))
-        for r, (field, pump, hardware) in rows:
-            aom = clouds["%s high" % line]["settings"]["aom_MHz"] if field.endswith("G") else low["settings"]["aom_MHz"]
+        low, high = clouds["D1" if line == "D1" else "D2 low"], clouds["%s high" % line]
+        rows = [(low["cloud"], low["x"], "none", "a field held to some ten milligauss"), (high["cloud"], high["x"], "none", "coils for tens of gauss")]
+        for r in pumped[line]["rows"]:
+            if r["name"] != "without the pump":
+                rows.append((r, r["x"], r["name"], {"pump laser": "a second laser with its lock, coils for a few gauss",
+                                                    "second tone on the EOM": "a synthesizer and a combiner, coils for a few gauss"}[r["name"]]))
+        for r, x, pump, hardware in rows:
             out.append("| %s, %s | %s | (%.2f ± %.2f) × 10⁻² | %.1f percent | %.0f MHz | %s |" % (
-                line, field, pump, 100 * r["n_10ms"], 100 * r["sem"], 100 * r["lost_10ms"], abs(aom) / 2, hardware))
+                line, field(x[6]), pump, 100 * r["n_10ms"], 100 * r["sem"], 100 * r["lost_10ms"], abs(x[4]) / 2, hardware))
         best = min(rows, key=lambda q: q[0]["n_10ms"])
-        v["conf_best_" + line.lower()] = "(%.2f ± %.2f) × 10⁻²" % (100 * best[0]["n_10ms"], 100 * best[0]["sem"])
+        v["conf_best_" + line.lower()] = "(%.1f ± %.1f) × 10⁻²" % (100 * best[0]["n_10ms"], 100 * best[0]["sem"])
+        tone = next(r for r in pumped[line]["rows"] if r["name"] == "second tone on the EOM")
+        v["conf_tone_" + line.lower()] = "(%.1f ± %.1f) × 10⁻²" % (100 * tone["n_10ms"], 100 * tone["sem"])
     return "\n".join(out), v
 
 
@@ -1254,6 +1287,9 @@ def headline_content(root):
     if os.path.exists(cases):
         blocks["cloud_cases"], more = cloud_cases_content(cases)
         worth_values.update(more)
+    small = os.path.join(root, "images", "estimates.json")
+    if os.path.exists(small):
+        blocks["estimates"] = estimates_content(small)
     final = os.path.join(root, "13_second_drive", "results", "final.json")
     if os.path.exists(final) and len(json.load(open(final, encoding="utf-8"))["lines"]) == 2:
         blocks["configurations"], conf = configurations_content(root)
@@ -1307,6 +1343,25 @@ def headline_content(root):
     r7 = os.path.join(root, "07_f1_interference", "results")
     o7 = O.load(r7, "optimum.json")
     r11 = os.path.join(root, "11_d2_line", "results")
+    if os.path.exists(os.path.join(r11, "cloud.json")):           # and in the moving cloud
+        c11 = {k: q["cloud"] for k, q in O.load(r11, "cloud.json")["points"].items()}
+        best2, best1 = (min((k for k in c11 if k.startswith(l)), key=lambda k: c11[k]["n_10ms"]) for l in ("D2", "D1"))
+        values.update(d2_cloud="(%.1f ± %.1f) × 10⁻²" % (100 * c11[best2]["n_10ms"], 100 * c11[best2]["sem"]),
+                      d2_cloud_field="near zero field" if best2.endswith("low") else "at high field",
+                      d2_cloud_ratio="%.1f" % (c11[best2]["n_10ms"] / c11[best1]["n_10ms"]),
+                      cloud_high_factor=cloud_field_values(root)["cloud_high_factor"])
+    for chapter, key, names in (("12_pump_laser", "laser", dict(none="no pump, clock field", zero="pump, near zero field", clock="pump, clock field")),
+                                ("13_second_drive", "tone", dict(clock="second tone on the EOM"))):
+        path = os.path.join(root, chapter, "results", "final.json")                 # the clouds with a pump on |1,0>
+        if os.path.exists(path):
+            for line, q in O.load(os.path.dirname(path), "final.json")["lines"].items():
+                rows = {b["name"]: b for b in q["rows"] if b.get("start", "|1,-1>") == "|1,-1>"}
+                for place, name in names.items():
+                    if name in rows:
+                        b = rows[name]
+                        a, stem = b["n_10ms"] - b["difference"], "pump_%s_%s_%s" % (key, place, line.lower())
+                        values.update({stem: "(%.1f ± %.1f) × 10⁻²" % (100 * b["n_10ms"], 100 * b["sem"]),
+                                       stem + "_change": ("%+.0f ± %.0f" % (100 * b["difference"] / a, 100 * b["difference_sem"] / a)).replace("-", "−")})
     if os.path.exists(os.path.join(r11, "minima.json")):          # the D2 line beside the D1 line on the axis (chapter 11)
         q11 = [q for q in O.load(r11, "minima.json")["minima"] if q["window_G"][0] >= 0]
         pick = lambda line, k: sorted((q for q in q11 if q["line"] == line), key=lambda q: q["B_G"])[k]

@@ -348,6 +348,42 @@ def random_starts():
     O.save(RESULTS, "random.json", dict(starts=RANDOM_STARTS, levels=SWEEP_LEVELS, searches=out))
 
 
+MIRRORED_FA_MHZ = (60.0, 400.0)                           # the opposite sign of the acousto-optic shift, on the D2 line
+
+
+def _mirrored(job):
+    """one search of the block model on the D2 line with f_A within MIRRORED_FA_MHZ, saved in UNITS as it ends"""
+    k, x0 = job
+    path = os.path.join(UNITS, "mirrored_%d.json" % k)
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    p = problem("D2")
+    low, high = list(p.lower), list(p.upper)
+    low[4], high[4] = MIRRORED_FA_MHZ
+    low[6], high[6] = (0.0, 8.0) if x0[6] < 8 else (8.0, 50.0)
+    x, fx, r = SE.model_search(lambda y: log_n(p, y), x0, p.steps, low, high, rounds=12, tol=0.02)
+    out = dict(x0=list(map(float, x0)), x=x.tolist(), n_10ms=float(np.exp(fx)), evaluations=r["evaluations"])
+    with open(path + ".tmp", "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(out, fh)
+    os.replace(path + ".tmp", path)
+    return out
+
+
+def mirrored():
+    """sixteen searches with the opposite sign of f_A, which brings the F = 1 repumper near F = 1 -> F' = 1: from the optimum near zero field with f_A,
+    the detuning and the field at the values below, and R = 0.3"""
+    jobs = []
+    for fA in (150.0, 190.0, 230.0, 280.0):
+        for D in (30.0, 50.0):
+            for B in (0.06, 25.0):
+                x = list(starts("D2")["low"])
+                x[0], x[4], x[5], x[6] = np.log10(D), fA, np.log10(0.3), B
+                jobs.append((len(jobs), x))
+    with Pool(WORKERS) as pool:
+        O.save(RESULTS, "mirrored.json", dict(searches=pool.map(_mirrored, jobs, chunksize=1)))
+
+
 # single features of the D2 line left out: (name, the excited levels F' left out, the transitions left out, the tensor light shift)
 CYCLING = (((2, -2), (3, -3)),)
 CASES = (("every coupling", (), (), "diagonal"), ("F' = 0", (0,), (), "diagonal"), ("F' = 1", (1,), (), "diagonal"), ("F' = 3", (3,), (), "diagonal"),
@@ -486,13 +522,13 @@ def atomic_data():
 # the moving cloud ------------------------------------------------------------------------------------------------------------------------------
 QUICK9 = dict(quick=True, levels=16, radii=10, m=16, nodes=4)      # chapter 9's model for the searches (core.orbits.OrbitProblem.variant)
 CLOUD_MOVE = (-0.0825, 0.2136, 98.6, -18.0, 18.75, 0.0, -0.0039)     # from the optimum of D1 on the axis (chapter 7) to that of its cloud (chapter 9)
-MAP_COUNT, FINAL_COUNT = 4000, 20000                                # trajectories of a candidate, and of a result
+MAP_COUNT, FINAL_COUNT = 2200, 20000                                # trajectories of a candidate, and of a result
 CAMPAIGN = "chapter 11"
 
 
 def quick9(line):
-    """the problem of chapter 9 on the line with the numerical parameters of a search"""
-    return EN.problem(line).variant(**QUICK9)
+    """the problem of chapter 9 on the line with the numerical parameters of a search, in the block model"""
+    return EN.problem(line, "diagonal").variant(**QUICK9)
 
 
 def log_n9(p, x):
@@ -562,87 +598,126 @@ def _slim(s):
     return {k: v for k, v in s.items() if k != "joint"}
 
 
-def candidates():
-    """the two best ends of the searches of cloud_search on each line and in each region of the field, and the optimum of chapter 10"""
-    q = O.load(RESULTS, "cloud_search.json")["searches"]
-    out = [("D1", "chapter 10", O.load(os.path.join(os.path.dirname(HERE), "10_trajectories", "results"), "optimum.json")["refinement"]["x"])]
-    for line in LINES:
-        for f in ("low", "high", "top"):
-            out += [(line, r["start"], r["x"]) for r in [r for r in q if r["line"] == line and r["start"].startswith(f)][:2]]
+SCAN_G = (0.0, 0.03, 0.12, 0.25)                 # near zero field the whole tensor light shift may move the best field of the D2 line: tried with its best low end
+
+
+def candidates(line):
+    """the starts of the trajectories on a line: the two best ends of cloud_search in each region of the field, on the D1 line the optimum of chapter 10,
+    and on the D2 line its optima on the axis and the best end near zero field at the fields of SCAN_G"""
+    q = [r for r in O.load(RESULTS, "cloud_search.json")["searches"] if r["line"] == line]
+    out = [("chapter 10", O.load(os.path.join(os.path.dirname(HERE), "10_trajectories", "results"), "optimum.json")["refinement"]["x"])] if line == "D1" else []
+    for f in ("low", "high", "top"):
+        out += [(r["start"], r["x"]) for r in [r for r in q if r["start"].startswith(f)][:2]]
+    if line == "D2":
+        out += [("%s, axis" % ("low" if r["x"][6] < 8 else "high"), r["x"]) for r in O.load(RESULTS, "minima.json")["minima"]
+                if r["line"] == line and r["window_G"][0] >= 0]
+        x = next(x for name, x in out if name.startswith("low"))
+        out += [("low, %g G" % B, list(x[:6]) + [B]) for B in SCAN_G]
     return out
 
 
 def cloud_screen():
-    """MAP_COUNT quantum trajectories at each of the candidates, in the block model on both lines"""
-    rows = candidates()
+    """MAP_COUNT quantum trajectories at each of the candidates: the D1 line in the block model, which is complete there, and the D2 line with the whole
+    tensor light shift of its excited level"""
+    rows = []
+    with Pool(WORKERS) as pool:
+        for line in LINES:
+            def compute():
+                here = candidates(line)
+                res = EN.evaluate(EN.problem(line), [np.array(x) for _, x in here], MAP_COUNT, CAMPAIGN, pool)
+                return [dict(line=line, name=name, x=list(map(float, x)), **_slim(s)) for (name, x), s in zip(here, res)]
+            rows += _unit("cloud_screen_%s" % line, compute)
+    O.save(RESULTS, "cloud_screen.json", dict(count=MAP_COUNT, rows=rows))
 
-    def compute():
-        p = {line: EN.problem(line) for line in LINES}
-        with Pool(WORKERS) as pool:
-            res = EN.evaluate(None, [(p[line], np.array(x)) for line, _, x in rows], MAP_COUNT, CAMPAIGN, pool)
-        return [dict(line=line, name=name, x=list(map(float, x)), **_slim(s)) for (line, name, x), s in zip(rows, res)]
-    O.save(RESULTS, "cloud_screen.json", dict(count=MAP_COUNT, rows=_unit("cloud_screen", compute)))
+
+REGIONS = (("D1", "high"), ("D2", "low"), ("D2", "high"))                # the clouds searched here. That of D1 near zero field is chapter 10's
+ROUNDS = 2
 
 
-def cloud_round():
-    """one round of the trajectories around the best candidate of the D2 line in each region of the field: the two neighbors of each setting of
-    ROUND, then the joint step of core.search, all on the same atoms with the same random numbers"""
+def cloud_round(regions=REGIONS):
+    """rounds of the trajectories around the best candidate of each region of the field: the two neighbors of each setting of ROUND, then the joint step
+    of core.search, all on the same atoms with the same random numbers. The search moves to the lowest point when it lies below the center by more than
+    the standard error of the paired difference, and ends after ROUNDS rounds or when it stays"""
     rows = O.load(RESULTS, "cloud_screen.json")["rows"]
-    p = EN.problem("D2")
     out = {}
     with Pool(WORKERS) as pool:
-        for f in ("low", "high"):
-            here = [r for r in rows if r["line"] == "D2" and r["name"].startswith(("low",) if f == "low" else ("high", "top"))]
-            c = min(here, key=lambda r: r["n_window"])
-            x = np.array(c["x"])
-            h = np.array([0.1 * abs(x[6]) if i == 6 else (ROUND_STEP[i] or 0.0) for i in range(7)])
+        for line, f in regions:
+            p = EN.problem(line)
+            here = [r for r in rows if r["line"] == line and r["name"].startswith(("low",) if f == "low" else ("high", "top"))]
+            x, path = np.array(min(here, key=lambda r: r["n_window"])["x"]), []
+            for k in range(ROUNDS):
+                h = np.array([max(0.1 * abs(x[6]), 0.01) if i == 6 else (ROUND_STEP[i] or 0.0) for i in range(7)])
 
-            def compute():
-                points = [p.clip(x + s * h[i] * np.eye(7)[i]) for i in ROUND for s in (-1, 1)]
-                res = EN.evaluate(p, points, MAP_COUNT, CAMPAIGN, pool)
-                v = [np.log(r["n_window"]) for r in res]
-                d = np.zeros(7)
-                for j, i in enumerate(ROUND):
-                    d[i] = SE.shares(np.log(c["n_window"]), v[2 * j], v[2 * j + 1])
-                joint = [p.clip(x + a * d * h) for a in (1.0, 0.5)]
-                res += EN.evaluate(p, joint, MAP_COUNT, CAMPAIGN, pool)
-                return dict(center=c, steps=h.tolist(), share=d.tolist(), points=[dict(x=y.tolist(), **_slim(r)) for y, r in zip(points + joint, res)])
-            out[f] = _unit("cloud_round_%s" % f, compute)
-    O.save(RESULTS, "cloud_round.json", dict(count=MAP_COUNT, rounds=out))
+                def compute():
+                    points = [x] + [p.clip(x + s * h[i] * np.eye(7)[i]) for i in ROUND for s in (-1, 1)]
+                    res = EN.evaluate(p, points, MAP_COUNT, CAMPAIGN, pool, keep=True)
+                    v = [np.log(r["n_window"]) for r, _ in res]
+                    d = np.zeros(7)
+                    for j, i in enumerate(ROUND):
+                        d[i] = SE.shares(v[0], v[1 + 2 * j], v[2 + 2 * j])
+                    joint = [p.clip(x + a * d * h) for a in (1.0, 0.5)]
+                    small = dict(EN.FAST_TENSOR, batch=450) if p.tensor == "full" else None         # few points: smaller batches keep every process busy
+                    res += EN.evaluate(p, joint, MAP_COUNT, CAMPAIGN, pool, keep=True, numerics=small)
+                    best = min(range(len(res)), key=lambda q: res[q][0]["n_window"])
+                    levels = (EN.FAST_TENSOR if p.tensor == "full" else EN.FAST)["levels"]
+                    gain, error = EN.paired(EN.cloud(MAP_COUNT, CAMPAIGN, levels), res[best][1], res[0][1], res[0][0]["times_us"], window=True)
+                    return dict(steps=h.tolist(), share=d.tolist(), best=best, difference=gain, difference_sem=error,
+                                points=[dict(x=y.tolist(), **_slim(r)) for y, (r, _) in zip(points + joint, res)])
+                q = _unit("cloud_round_%s_%s_%d" % (line, f, k), compute)
+                path.append(q)
+                if q["best"] == 0 or q["difference"] > -q["difference_sem"]:
+                    break
+                x = np.array(q["points"][q["best"]]["x"])
+            out["%s %s" % (line, f)] = dict(x=x.tolist(), rounds=path)
+    O.save(RESULTS, "cloud_round.json", dict(count=MAP_COUNT, regions=out))
 
 
 TENSOR_COUNT = 4000
+NUMERICS_COUNT, CHAPTER10 = 2200, dict(nodes=128, levels=32, step_us=1.0, batch=550)     # the tests of core.ensemble.FAST and FAST_TENSOR on the D2 line
+FINER = dict(nodes=60, levels=20, step_us=1.0, batch=550)
 
 
 def cloud_final():
-    """FINAL_COUNT trajectories at the optimum of chapter 10, at the best candidate of the D1 line at high field and at the best points of the D2
-    line in both regions of the field, in the block model, and TENSOR_COUNT of the same trajectories with the full tensor light shift on the D2
-    line. best names the lower of the two on that line"""
-    r = O.load(RESULTS, "cloud_round.json")["rounds"]
-    high = min((q for q in O.load(RESULTS, "cloud_screen.json")["rows"] if q["line"] == "D1" and q["name"].startswith("high")), key=lambda q: q["n_window"])
-    points = {"D1": ("D1", candidates()[0][2]), "D1 high": ("D1", high["x"])}
-    for f, q in r.items():
-        points["D2 " + f] = ("D2", min([q["center"]] + q["points"], key=lambda s: s["n_window"])["x"])
+    """FINAL_COUNT trajectories at the optimum of chapter 10 and at the ends of cloud_round, and TENSOR_COUNT at the best end of the searches of the block
+    model near zero field, in that model and with the whole tensor light shift. best names the lower cloud of each line"""
+    points = {"D1": ("D1", candidates("D1")[0][1])}
+    points.update({name: (name[:2], q["x"]) for name, q in O.load(RESULTS, "cloud_round.json")["regions"].items()})
     out = {}
     with Pool(WORKERS) as pool:
         for name, (line, x) in points.items():
+            p = EN.problem(line)
             out[name] = _unit("cloud_final_%s" % name.replace(" ", "_"), lambda: dict(
-                line=line, x=list(map(float, x)), settings=EN.problem(line).describe(EN.problem(line).settings(np.array(x))),
-                block=EN.evaluate(EN.problem(line), [np.array(x)], FINAL_COUNT, CAMPAIGN + " final", pool)[0]))
-        for name, (line, x) in points.items():
-            if line == "D2":
-                res = _unit("cloud_tensor_%s" % name.replace(" ", "_"), lambda: [EN.evaluate(
-                    q, [np.array(x)], TENSOR_COUNT, CAMPAIGN + " tensor", pool, numerics=EN.FAST_TENSOR)[0]
-                    for q in (EN.problem("D2"), EN.problem("D2", "full"))])
-                out[name].update(block_small=res[0], tensor=res[1])
-    low, high = out["D2 low"], out["D2 high"]
-    best = "D2 low" if low["tensor"]["n_window"] < high["tensor"]["n_window"] else "D2 high"
-    O.save(RESULTS, "cloud.json", dict(count=FINAL_COUNT, tensor_count=TENSOR_COUNT, points=out, best=dict(D1=dict(name="D1", x=out["D1"]["x"]),
-                                                                                                          D2=dict(name=best, x=out[best]["x"]))))
+                line=line, x=list(map(float, x)), settings=p.describe(p.settings(np.array(x))),
+                cloud=EN.evaluate(p, [np.array(x)], FINAL_COUNT, CAMPAIGN + " final", pool)[0]))
+        x = next(x for name, x in candidates("D2") if name.startswith("low"))
+        block, full = _unit("cloud_block_D2", lambda: [_slim(EN.evaluate(EN.problem("D2", tensor), [np.array(x)], TENSOR_COUNT, CAMPAIGN + " tensor", pool,
+                                                                         numerics=EN.FAST_TENSOR)[0]) for tensor in ("diagonal", "full")])
+    best = {line: min((k for k in out if k.startswith(line)), key=lambda k: out[k]["cloud"]["n_10ms"]) for line in LINES}
+    O.save(RESULTS, "cloud.json", dict(count=FINAL_COUNT, tensor_count=TENSOR_COUNT, points=out, best=best, block_model=dict(x=list(map(float, x)), block=block, full=full)))
+    cloud_numerics()
+    q = out[best["D2"]]["cloud"]                                  # the row of the chapter on the README
+    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what="D2 line, moving cloud"))
 
 
-STAGES = dict(block=block, sweep=sweep, tensor=tensor, minima=minima, random=random_starts, couplings=couplings, rf=rf, validation=validation, atomic_data=atomic_data,
-              cloud_search=cloud_search, cloud_screen=cloud_screen, cloud_round=cloud_round, cloud_final=cloud_final)
+def cloud_numerics():
+    """the numerical parameters of the clouds on the D2 line against finer ones, on the same atoms: in the block model those of chapter 10, and with the whole tensor
+    light shift FINER, at the cloud of the line at high field"""
+    q = O.load(RESULTS, "cloud.json")
+    tests = (("block model", "diagonal", q["block_model"]["x"], EN.FAST, CHAPTER10), ("whole tensor", "full", q["points"]["D2 high"]["x"], EN.FAST_TENSOR, FINER))
+    out = {}
+    for name, tensor, x, fast, fine in tests:
+        def compute():
+            with Pool(min(WORKERS, 4)) as pool:                 # up to a gigabyte for each process
+                (a, ra), (b, rb) = (EN.evaluate(EN.problem("D2", tensor), [np.array(x)], NUMERICS_COUNT, CAMPAIGN + " numerics", pool, numerics=n, keep=True)[0]
+                                    for n in (fast, fine))
+            d, e = EN.paired(EN.cloud(NUMERICS_COUNT, CAMPAIGN + " numerics", fast["levels"]), rb, ra, a["times_us"], window=True)
+            return dict(fast=_slim(a), fine=_slim(b), window_difference=d, window_difference_sem=e, x=list(map(float, x)))
+        out[name] = _unit("cloud_numerics_%s" % tensor, compute)
+    O.save(RESULTS, "cloud_numerics.json", dict(count=NUMERICS_COUNT, tests=out))
+
+
+STAGES = dict(block=block, sweep=sweep, tensor=tensor, minima=minima, random=random_starts, mirrored=mirrored, couplings=couplings, rf=rf, validation=validation, atomic_data=atomic_data,
+              cloud_search=cloud_search, cloud_screen=cloud_screen, cloud_round=cloud_round, cloud_final=cloud_final, cloud_numerics=cloud_numerics)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

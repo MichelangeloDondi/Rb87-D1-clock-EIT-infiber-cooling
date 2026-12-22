@@ -30,7 +30,7 @@ RESULTS = run.RESULTS
 LINE_STYLE = {"D1": dict(color=style.COLOR["master equation"], ls="-", marker="o", mfc=style.COLOR["master equation"]),
               "D2": dict(color=style.COLOR["D2 line"], ls="-", marker="s", mfc="white")}
 minus = lambda text: str(text).replace("-", "−")
-sci = pages.sci
+sci, two_figures = pages.sci, pages.two_figures
 
 
 def load(*names):
@@ -126,7 +126,7 @@ def cloud_figure(d):
     fig, axs = style.figure("two", 7.2, ncols=2)
     fig.subplots_adjust(left=0.08, right=0.985, bottom=0.16, top=0.82, wspace=0.26)
     for key, _ in CLOUDS:
-        q = d["cloud"]["points"][key]["block"]
+        q = d["cloud"]["points"][key]["cloud"]
         t = 1e-3 * np.array(q["times_us"])
         axs[0].errorbar(t, q["n_t"], yerr=q["sem_t"], ms=3.6, lw=1.0, capsize=2, **CLOUD_STYLE[key])
         axs[1].plot(t, 100 * (1 - np.array(q["kept_t"])), ms=3.6, lw=1.0, **CLOUD_STYLE[key])
@@ -147,32 +147,36 @@ pm = lambda v, e: "(%.2f ± %.2f) × 10⁻²" % (100 * v, 100 * e)
 def cloud_block(d):
     q = [d["cloud"]["points"][k] for k, _ in CLOUDS]
     out = ["| | %s |" % " | ".join(n for _, n in CLOUDS), "|---|---|---|---|---|"]
-    row = lambda name, f: out.append("| %s | %s |" % (name, " | ".join(minus(f(r, r["settings"], r["block"])) for r in q)))
+    row = lambda name, f: out.append("| %s | %s |" % (name, " | ".join(minus(f(r, r["settings"], r["cloud"])) for r in q)))
+    atoms = lambda b, g: "%s percent, %s" % (two_figures(100 * b["ground"][g]["pop"]), sci(b["ground"][g]["n"], 1))
     row("magnetic field B", lambda r, s, b: "%.0f mG" % (1e3 * r["x"][6]) if abs(r["x"][6]) < 1 else "%.1f G" % r["x"][6])
     row("detuning of the control Δ/2π", lambda r, s, b: "%.0f MHz" % s["Delta_MHz"])
     row("probe ratio Ω_p/Ω_c", lambda r, s, b: "%.3f" % s["ratio"])
     row("AOM: drive frequency", lambda r, s, b: "%.0f MHz" % (abs(s["aom_MHz"]) / 2))
     row("back-reflection R", lambda r, s, b: "%.2f" % s["R"])
     row("**⟨n⟩ after 10 ms**", lambda r, s, b: "**%s**" % pm(b["n_10ms"], b["sem"]))
-    row("change by the full tensor light shift", lambda r, s, b: "none" if "tensor" not in r else "%+.0f percent" % (100 * (r["tensor"]["n_10ms"] / r["block_small"]["n_10ms"] - 1)))
     row("P₀", lambda r, s, b: "%.3f" % b["P0"])
     row("atoms lost: at the wall, spilled, by recoil", lambda r, s, b: "%.1f percent: %s" % (100 * b["lost_10ms"], ", ".join("%.1f" % (100 * b["lost_by_10ms"][c]) for c in ("wall", "spill", "recoil"))))
     row("photons per atom", lambda r, s, b: "%.0f" % b["photons"])
-    row("atoms in \\|1,−1⟩, and their ⟨n⟩", lambda r, s, b: "%.0f percent, %s" % (100 * b["ground"]["1,-1"]["pop"], sci(b["ground"]["1,-1"]["n"], 1)))
+    row("atoms in \\|1,−1⟩, and their ⟨n⟩", lambda r, s, b: atoms(b, "1,-1"))
+    row("atoms in \\|1,0⟩, and their ⟨n⟩", lambda r, s, b: atoms(b, "1,+0"))
     return "\n".join(out)
 
 
 def cloud_values(d):
-    p = {k: d["cloud"]["points"][k] for k, _ in CLOUDS}
-    n = {k: q["block"]["n_10ms"] for k, q in p.items()}
+    p = {k: d["cloud"]["points"][k]["cloud"] for k, _ in CLOUDS}
+    n = {k: q["n_10ms"] for k, q in p.items()}
     low = min(("D2 low", "D2 high"), key=n.get)
-    v = dict(cloud_d1=pm(n["D1"], p["D1"]["block"]["sem"]), cloud_d2=pm(n[low], p[low]["block"]["sem"]), cloud_ratio="%.1f" % (n[low] / n["D1"]),
-             cloud_field="near zero field" if low == "D2 low" else "at high field", cloud_other="%.1f" % (max(n["D2 low"], n["D2 high"]) / n[low]),
-             cloud_d1_high=pm(n["D1 high"], p["D1 high"]["block"]["sem"]), cloud_lost_d1="%.1f" % (100 * p["D1"]["block"]["lost_10ms"]), cloud_lost_d2="%.1f" % (100 * p[low]["block"]["lost_10ms"]),
-             cloud_photons_d1="%.0f" % p["D1"]["block"]["photons"], cloud_photons_d2="%.0f" % p[low]["block"]["photons"],
-             cloud_tensor="%.0f" % (100 * max(abs(p[k]["tensor"]["n_10ms"] / p[k]["block_small"]["n_10ms"] - 1) for k in ("D2 low", "D2 high"))),
-             cloud_tensor_err="%.0f" % (100 * max(np.hypot(p[k]["tensor"]["sem"], p[k]["block_small"]["sem"]) / p[k]["block_small"]["n_10ms"] for k in ("D2 low", "D2 high"))))
-    return v
+    m = d["cloud"]["block_model"]
+    lost = lambda k: "%.1f" % (100 * p[k]["lost_10ms"])
+    ten = O.load(os.path.join(os.path.dirname(HERE), "10_trajectories", "results"), "trajectories.json")["n_10ms"]
+    return dict(cloud_d1=pm(n["D1"], p["D1"]["sem"]), cloud_d2=pm(n[low], p[low]["sem"]), cloud_ratio="%.1f" % (n[low] / min(n["D1"], n["D1 high"])),
+                cloud_ch10=sci(ten, 2), cloud_d1_factor="%.1f" % (n["D1 high"] / n["D1"]), cloud_field="near zero field" if low == "D2 low" else "at high field",
+                cloud_other="%.1f" % (max(n["D2 low"], n["D2 high"]) / n[low]), cloud_d1_high=pm(n["D1 high"], p["D1 high"]["sem"]), cloud_lost_d1=lost("D1"),
+                cloud_lost_d1_high=lost("D1 high"), cloud_lost_d2=lost(low), cloud_photons_d1="%.0f" % p["D1"]["photons"],
+                cloud_photons_d2="%.0f" % p[low]["photons"], cloud_block_n=pm(m["block"]["n_10ms"], m["block"]["sem"]), cloud_full_n=pm(m["full"]["n_10ms"], m["full"]["sem"]),
+                cloud_block_home="%.0f" % (100 * m["block"]["ground"]["1,-1"]["pop"]), cloud_full_home="%.0f" % (100 * m["full"]["ground"]["1,-1"]["pop"]),
+                cloud_full_zero="%.0f" % (100 * m["full"]["ground"]["1,+0"]["pop"]), cloud_d2_low=pm(n["D2 low"], p["D2 low"]["sem"]), cloud_d2_high=pm(n["D2 high"], p["D2 high"]["sem"]))
 
 
 def lines_block():
@@ -210,6 +214,42 @@ def optima_block(d):
     row("1 − P₀", lambda r, s: sci(1 - r["P0_10ms"], 1))
     row("atoms in \\|1,−1⟩, and their ⟨n⟩", lambda r, s: "%.0f percent, %s" % (100 * r["ground"]["1,-1"]["pop"], sci(r["ground"]["1,-1"]["n"], 1)))
     row("atoms in \\|1,0⟩, and their ⟨n⟩", lambda r, s: "%s percent, %s" % ("%.2g" % (100 * r["ground"]["1,+0"]["pop"]), sci(r["ground"]["1,+0"]["n"], 1)))
+    return "\n".join(out)
+
+
+def rate(S, tone, g, e):
+    """(the rate (1/s) at which a tone alone excites g -> e, its detuning (MHz), the line strength of the transition)"""
+    a = float(S.A[tone.q][S.ge[e], S.g[g]])
+    Om, D = d1.TWO_PI * tone.rabi0_MHz * a, d1.TWO_PI * (tone.f_MHz - S.transition_MHz(g, e))
+    return float(1e6 * S.gamma * Om ** 2 / (S.gamma ** 2 + 2 * Om ** 2 + 4 * D ** 2)), float(D / d1.TWO_PI), a ** 2
+
+
+def emptying(d):
+    """for each optimum of Table 11.2: the two-photon detuning of the second Lambda system, and what the probe and the F = 1 repumper do to |1,0>"""
+    out = []
+    for line, lo, hi in (("D1", 0, 8), ("D1", 8, 50), ("D2", 0, 8), ("D2", 8, 33), ("D2", 33, 50)):
+        q = best(d, line, lo, hi)
+        p = run.problem(line)
+        x = np.array(q["x"])
+        S = p.model_at(x[6]).S
+        t = {t.name: t for t in p.settings(x).tones(p.model_at(x[6]))[0]}
+        out.append(dict(line=line, B_G=x[6], pop=q["ground"]["1,+0"]["pop"], probe=rate(S, t["probe"], (1, 0), (2, 1)),
+                        two_photon=t["probe"].f_MHz - t["control"].f_MHz - (S.Eg[S.g[(2, 2)]] - S.Eg[S.g[(1, 0)]]),
+                        repumper=rate(S, t["F = 1 repumper"], (1, 0), (3, -1) if line == "D2" else (2, -1))))
+    return out
+
+
+def emptying_block(d):
+    q = emptying(d)
+    out = ["| | D1, near zero field | D1, high field | D2, near zero field | D2, high field | D2, second high field |", "|---|---|---|---|---|---|"]
+    row = lambda name, f: out.append("| %s | %s |" % (name, " | ".join(minus(f(r)) for r in q)))
+    row("magnetic field B", lambda r: "%.0f mG" % (1e3 * r["B_G"]) if r["B_G"] < 1 else "%.1f G" % r["B_G"])
+    row("two-photon detuning of the second Λ system", lambda r: "%+.0f kHz" % (1e3 * r["two_photon"]) if abs(r["two_photon"]) < 1 else "%+.0f MHz" % r["two_photon"])
+    row("probe on \\|1,0⟩ → \\|2′,+1⟩ alone (s⁻¹)", lambda r: sci(r["probe"][0], 1))
+    row("F = 1 repumper, detuning from \\|1,0⟩ → \\|3′,−1⟩", lambda r: "%+.1f MHz" % r["repumper"][1] if r["line"] == "D2" else "no such level")
+    row("line strength of that transition", lambda r: sci(r["repumper"][2], 1) if r["line"] == "D2" else "")
+    row("rate of the F = 1 repumper there (s⁻¹)", lambda r: sci(r["repumper"][0], 1) if r["line"] == "D2" else "")
+    row("atoms in \\|1,0⟩ after 10 ms", lambda r: "%s percent" % ("%.2g" % (100 * r["pop"])))
     return "\n".join(out)
 
 
@@ -285,7 +325,8 @@ def page_values(d):
              pop_low_d2="%.0f" % (100 * lo["D2"]["ground"]["1,-1"]["pop"]), ratio_low="%.1f" % (lo["D2"]["n_10ms"] / lo["D1"]["n_10ms"]),
              ratio_high="%.1f" % (min(hi["D2"]["n_10ms"], top["n_10ms"]) / hi["D1"]["n_10ms"]), aom_d2="%.0f to %.0f" % tuple(sorted(abs(q["settings"]["aom_MHz"]) / 2 for q in (lo["D2"], hi["D2"], top))[::2]),
              aom_d1="%.0f" % (abs(lo["D1"]["settings"]["aom_MHz"]) / 2), R_d2_low="%.2f" % lo["D2"]["settings"]["R"],
-             R_d2_high="%.2f" % hi["D2"]["settings"]["R"], R_d2_top="%.2f" % top["settings"]["R"], n1m1_d2=sci(lo["D2"]["ground"]["1,-1"]["n"], 1),
+             R_d2_high="%.2f" % hi["D2"]["settings"]["R"], R_d2_top="%.2f" % top["settings"]["R"], rep_near="%.1f" % max(abs(r["repumper"][1]) for r in emptying(d) if r["line"] == "D2" and r["B_G"] > 8),
+             rep_rate=sci(max(r["repumper"][0] for r in emptying(d) if r["line"] == "D2"), 1), n1m1_d2=sci(lo["D2"]["ground"]["1,-1"]["n"], 1),
              n1m1_d1=sci(lo["D1"]["ground"]["1,-1"]["n"], 1), f3_held=span(without("F' = 3", "frozen")), f3_set="%.1f to %.1f" % (min(without("F' = 3", "set again")), max(without("F' = 3", "set again"))),
              f1_off=span(without("F' = 1", "frozen", "set again")), f0_off="%.0f" % np.ceil(100 * max(1 / v - 1 for v in without("F' = 0", "frozen", "set again"))), cycling="%.0f" % max(1, np.ceil(100 * cyc)),
              rf_along="%.2g" % max(0.01, 100 * along), rf_step="10", rf_across_d1="%.0f" % (100 * across["D1"]), rf_across_d2="%.0f" % (100 * across["D2"]),
@@ -302,6 +343,8 @@ def page_values(d):
              v_coherent=up1(worst("coherent model, 12 levels, 4 nodes", twelve)), v_tensor=up1(worst("full tensor, 16 levels, 4 nodes", t12)))
     if "cloud" in d:
         v.update(cloud_values(d))
+        for key, q in (("cloud_numerics", d["cloud_numerics"]["tests"]["block model"]), ("cloud_finer", d["cloud_numerics"]["tests"]["whole tensor"])):
+            v[key] = "%s ± %.0f" % (minus("%+.0f" % (100 * q["window_difference"] / q["fast"]["n_window"])), 100 * q["window_difference_sem"] / q["fast"]["n_window"])
     at = {(r["optimum"], r["case"], r["tones"]): r["n_10ms"] for r in d["atomic_data"]["rows"]}
     moved = lambda cases, tones: up1(max(abs(at[(f, c, t)] / at[(f, "nominal", t)] - 1) for f in ("low", "high") for c in cases for t in tones))
     v.update(atomic_sd=moved([c for c, _ in run.ATOMIC_DATA if c.startswith("α")], ("frozen", "set again")), atomic_held=moved(["measured ratios"], ["frozen"]),
@@ -313,6 +356,7 @@ def page_values(d):
         for a, b in run.WINDOWS_G[l]:
             least = min(r["search_n_10ms"] for r in d["sweep"]["lines"][l] if a <= r["B_G"] <= b and r["B_G"] > 0)
             below.append(1 - min(r["n_10ms"] for r in d["random"]["searches"] if r["line"] == l and r["window_G"] == [a, b]) / least)
+    v.update(mirrored_count="%d" % len(d["mirrored"]["searches"]), mirrored_best=sci(min(r["n_10ms"] for r in d["mirrored"]["searches"]), 1))
     v.update(random_below="%.0f" % max(1, np.ceil(100 * max(below))))
     agree = d["sweep"]["agreement"]
     v.update(agree_d1="%d" % agree["D1"], agree_d2="%d" % agree["D2"])
@@ -327,11 +371,11 @@ def overlap(B_G):
 
 
 def page_content():
-    d = load("sweep", "tensor", "minima", "couplings", "rf", "validation", "atomic_data", "random", "cloud")
+    d = load("sweep", "tensor", "minima", "couplings", "rf", "validation", "atomic_data", "random", "mirrored", "cloud", "cloud_numerics")
     nav = lambda page: pages.nav_block(HERE, page)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     values = page_values(d)
-    content = {"README.md": (dict(nav=nav("README.md"), lines=lines_block(), optima=optima_block(d), couplings=couplings_block(d),
+    content = {"README.md": (dict(nav=nav("README.md"), lines=lines_block(), optima=optima_block(d), couplings=couplings_block(d), emptying=emptying_block(d),
                                  **(dict(cloud=cloud_block(d)) if "cloud" in d else {})), values),
                "APPENDIX.md": (dict(nav=nav("APPENDIX.md"), contents=contents("APPENDIX.md")), values),
                "VALIDATION.md": (dict(nav=nav("VALIDATION.md"), contents=contents("VALIDATION.md"), numerics=numerics_block(d), random=random_block(d)), values)}

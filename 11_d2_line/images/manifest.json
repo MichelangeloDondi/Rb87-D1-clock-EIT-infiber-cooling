@@ -9,5 +9,8 @@
  },
  "fig3_rf": {
   "../results/rf.json": "99a43723d338d76b8950a1ab8340257ad93a561f375633910c69e74db0e934b8"
+ },
+ "fig4_cloud": {
+  "../results/cloud.json": "771b440eb8b8b98c4ebe929e1d0afc81d96062648f092663698863c8ca3b92a7"
  }
 }

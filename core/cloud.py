@@ -183,8 +183,8 @@ class Site:
     def build(self, s, N=None, nodes=None):
         tones, probe, control = s.tones(self.problem.model_at(s.B_G, getattr(self.problem, "transverse_G", 0.0)))
         amp = 1.0 if self.uniform else np.sqrt(self.p)
-        tones = [replace(t, rabi0_MHz=amp * t.rabi0_MHz) for t in tones]
         self._model = self.model(s)
+        tones = s.local(tones, self._model.S, amp) if hasattr(s, "local") else [replace(t, rabi0_MHz=amp * t.rabi0_MHz) for t in tones]
         # a problem that has weighed its own near Raman pairs (core.pumping.PumpProblem) sets secular to False
         return self._model.build(tones, probe, control, N or self.N, eta=self.eta, nodes=nodes, secular=getattr(self.problem, "secular", True))
 

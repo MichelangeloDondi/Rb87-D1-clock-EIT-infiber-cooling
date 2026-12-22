@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.1
+
+Chapter 11 compares the two lines in the moving cloud. No result of the earlier chapters changes.
+
+| Change | Where |
+|---|---|
+| The settings are searched again for the moving cloud on both lines, near zero field and at high field. Quantum trajectories give ⟨n⟩ and the losses of the four clouds | [The moving cloud](11_d2_line/README.md#the-moving-cloud) |
+| The trajectories of the D2 line hold the whole tensor light shift. Their excited amplitudes follow the ground ones, so that a step costs a tenth of the time | [Appendix 11](11_d2_line/APPENDIX.md#d-trajectories-with-the-whole-tensor-light-shift), [`core/trajectories.py`](core/trajectories.py) |
+| The coherent model holds the tones on the other line of the doublet, which it left out | [`core/d1.py`](core/d1.py) |
+| A table names the light that empties \|1,0⟩ at each optimum. At high field the F = 1 repumper of the D2 line meets a transition that only the field opens | [Emptying of \|1,0⟩](11_d2_line/README.md#emptying-of-10-at-high-field) |
+
 ## 0.7.0
 
 A new chapter moves the cooling to the D2 line, for one atom on the fiber axis. No result of the earlier chapters changes.
@@ -10,6 +21,7 @@ A new chapter moves the cooling to the D2 line, for one atom on the fiber axis. 
 | The model, the level schemes and the cloud take the line as a setting. The excited level 5P₃/₂ is diagonalized with its hyperfine, Zeeman, scalar and tensor light shifts | [`core/d1.py`](core/d1.py), [`core/structure.py`](core/structure.py), [`core/level_scheme.py`](core/level_scheme.py), [`core/cloud.py`](core/cloud.py) |
 | A rational approximation of the exponential gives ⟨n⟩ after 10 ms on the axis in a fraction of a second. A search with joint steps needs tens of evaluations. Both serve the searches, and the evolution of chapter 7 confirms their results | [`core/lindblad.py`](core/lindblad.py), [`core/search.py`](core/search.py), [`core/test_quick.py`](core/test_quick.py) |
 | A value that is not finite can no longer win a search, and a fraction lost that is not finite is refused | [`core/manifold.py`](core/manifold.py), [`core/trajectories.py`](core/trajectories.py), [`core/orbits.py`](core/orbits.py) |
+| Ensembles of trajectories take the line, the light and the internal state of the start as settings, and pairs of trajectories give the error of a difference | [`core/ensemble.py`](core/ensemble.py) |
 | The checks run side by side on every core | [`run_checks.py`](run_checks.py) |
 | Part IV holds the D2 line and the optical pumping of \|1,0⟩. Two tones on the AOM and the anti-trapped excited state move to a last part | [README](README.md#chapters), [planned chapters](planned/README.md) |
 

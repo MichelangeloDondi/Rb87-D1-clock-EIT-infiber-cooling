@@ -10,7 +10,7 @@
 The coordinates are the seven of the cloud, the detuning of the pump (MHz) from |1,0> -> |1',-1> on the axis in the field and the lattice
 light, and log10 of its reduced Rabi frequency (MHz). Across the core the lattice moves that transition by about 30 MHz, so that a pump is
 resonant only at some distances from the axis."""
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, fields, replace
 
 import numpy as np
 
@@ -29,6 +29,18 @@ class PumpedComb(d1.FieldComb):
     pump_rabi0: float = 0.0
     pump_line: str = ""
     pump_return: float = 0.0
+    pump_follows: bool = False
+
+    def local(self, tones, S, amplitude):
+        """the tones at a site of the cloud, with the structure S of the line that cools there and the amplitude of the light relative to the axis. A pump
+        that follows the atoms keeps its detuning and its power at every distance from the axis"""
+        out = [replace(t, rabi0_MHz=amplitude * t.rabi0_MHz) for t in tones]
+        if self.pump_follows:
+            for i, t in enumerate(tones):
+                if t.name == "pump laser":
+                    there = S if t.line in ("", S.line) else d1._other(S.B_G, S.U_MHz, t.line)
+                    out[i] = replace(t, f_MHz=there.transition_MHz(*OP.PUMPED) + self.pump_detuning)
+        return out
 
     def tones(self, model, delta_kHz=None):
         tones, probe, control = super().tones(model, delta_kHz)
@@ -43,14 +55,16 @@ class PumpedComb(d1.FieldComb):
 
 
 class PumpProblem(OB.OrbitProblem):
-    """the problem of core.ensemble with the pump: kind "laser" or "eom", and for the laser its line and the returned fraction"""
+    """the problem of core.ensemble with the pump: kind "laser" or "eom", and for the laser its line, the returned fraction, and whether its frequency
+    and power follow the atoms across the core, the ideal limit of a pump with many frequencies. With field_error_G every tone keeps the frequency that
+    it has at the field of the coordinates, while the field differs from it by the error"""
 
-    def __init__(self, line="D1", kind="laser", pump_line="", pump_return=0.0):
+    def __init__(self, line="D1", kind="laser", pump_line="", pump_return=0.0, follows=False, tensor=None, field_error_G=0.0):
         if kind not in KINDS:
             raise ValueError("the pump is a 'laser' or an 'eom' tone, not %r" % (kind,))
-        base = EN.problem(line)
+        base = EN.problem(line, tensor)
         self.__dict__.update(base.__dict__)
-        self.kind, self.pump_line, self.pump_return = kind, pump_line, pump_return
+        self.kind, self.pump_line, self.pump_return, self.follows, self.field_error_G = kind, pump_line, pump_return, follows, field_error_G
         self.secular = kind != "eom"                                  # the lines of two tones make near Raman pairs, which settings() weighs
         self.steps, self.tolerances = list(base.steps) + [6.0, 0.25], list(base.tolerances) + [0.5, 0.05]
         self.lower = list(base.lower) + [-DETUNING_RANGE_MHZ, NONE]
@@ -58,7 +72,13 @@ class PumpProblem(OB.OrbitProblem):
         self.names = list(base.names) + ["detuning of the pump (MHz)", "log10 rabi0 of the pump (MHz)"]
 
     def settings(self, x):
-        x = np.asarray(x, float)
+        s = self._settings(np.asarray(x, float))
+        if not self.field_error_G:
+            return s
+        tones = tuple(s.tones(self.model_at(s.B_G))[0])
+        return d1.FixedTones(s.Delta_MHz, s.placement, s.ratio, s.delta_eff_kHz, s.aom_MHz, s.R, s.B_G + self.field_error_G, tones)
+
+    def _settings(self, x):
         s = d1.FieldProblem.settings(self, x[:7])
         rabi = 10 ** float(x[8]) if x[8] >= RABI_BOUNDS[0] else 0.0
         base = {f.name: getattr(s, f.name) for f in fields(s)}
@@ -69,7 +89,8 @@ class PumpProblem(OB.OrbitProblem):
                 raise d1.SecularError("%s and %s near two-photon resonance with a Raman coupling %.3g of that of the probe and the control"
                                       % (near[0]["tones"][0], near[0]["tones"][1], near[0]["raman_ratio"]))
             return s
-        return PumpedComb(**base, pump_detuning=float(x[7]), pump_rabi0=rabi, pump_line=self.pump_line, pump_return=self.pump_return)
+        return PumpedComb(**base, pump_detuning=float(x[7]), pump_rabi0=rabi, pump_line=self.pump_line, pump_return=self.pump_return,
+                          pump_follows=self.follows)
 
 
 def without(x):

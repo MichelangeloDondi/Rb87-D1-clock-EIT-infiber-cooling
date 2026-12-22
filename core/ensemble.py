@@ -15,7 +15,7 @@ import numpy as np
 from . import d1, keep, orbits as OB, trajectories as TR, trap
 
 FAST = dict(nodes=48, levels=20, step_us=2.0)              # radii up to the cut, axial levels, and time step, against 128, 32 and 1 us in chapter 10
-FAST_TENSOR = dict(nodes=40, levels=16, step_us=2.0)       # the same for the coherent model of the full tensor light shift, 24 sublevels in one block
+FAST_TENSOR = dict(nodes=40, levels=16, step_us=2.0, batch=1100)      # the same for the clouds of the D2 line with the whole tensor light shift
 BATCH = 2200                                               # trajectories of one job
 WINDOW_US = (7.0e3, 1.0e4)                                 # the mean <n> of each trajectory over this window ranks the settings of a map or a search: it
                                                            # fluctuates less than <n> after 10 ms and follows it (n_window of summary)
@@ -23,8 +23,13 @@ RADII_UM = np.arange(0.0, 25.0, 2.5)                       # the edges of the jo
 EVEN = {g: 1.0 for g in d1.structure.STATES}               # the start spread evenly over the eight ground sublevels
 
 
-def problem(line="D1", tensor="diagonal", **numerics):
-    """the problem of chapter 10 on the line, with the field within +-50 G, epsilon within +-500 kHz and the probe up to the control"""
+TENSOR = dict(D1="diagonal", D2="full")                    # 5P1/2 has no tensor light shift. That of 5P3/2 mixes its sublevels, above all near zero field
+
+
+def problem(line="D1", tensor=None, **numerics):
+    """the problem of chapter 10 on the line, with the field within +-50 G, epsilon within +-500 kHz and the probe up to the control. On the D2 line the
+    clouds hold the whole tensor light shift of 5P3/2 unless tensor is "diagonal", the block model of chapter 11"""
+    tensor = tensor or TENSOR[line]
     p = OB.OrbitProblem(trap.depth_MHz(), line=line, tensor=tensor, **numerics)
     p.sidebands, p.bounded, p.frozen, p.B_RANGE_G = True, (5,), (), 50.0
     p.upper[1], p.lower[2], p.upper[2], p.lower[6], p.upper[6] = 0.0, -500.0, 500.0, -50.0, 50.0
@@ -93,17 +98,23 @@ def summary(cld, res, times):
                 ground=ground, joint={g: q.tolist() for g, q in joint.items()}, cpu_s=float(res["cpu"]))
 
 
-def evaluate(p, points, count, campaign, pool, state=(1, -1), times=None, numerics=FAST, keep=False, start="default"):
+def evaluate(p, points, count, campaign, pool, state=(1, -1), times=None, numerics=None, keep=False, start="default"):
     """the summary of each point of points, coordinates of the problem p or pairs (problem, coordinates), from count trajectories of the
     campaign, on the pool of processes, from the temperatures of the start (config.STARTS). With keep, also the arrays of the trajectories, for a paired difference (paired)"""
-    times = np.array([100.0, 300.0, 1e3, 3e3, 1e4]) if times is None else np.asarray(times, float)
+    times = np.array([100.0, 300.0, 1e3, 2e3, 3e3, 5e3, 7e3, 1e4]) if times is None else np.asarray(times, float)
+    if numerics is None:                                       # FAST_TENSOR for the coherent model, FAST for the others. All points hold the same atoms
+        kinds = {getattr(q[0] if isinstance(q, tuple) else p, "tensor", "diagonal") for q in points}
+        if len(kinds) > 1:
+            raise ValueError("points with and without the whole tensor light shift need numerics that name one set of atoms")
+        numerics = FAST_TENSOR if kinds == {"full"} else FAST
     cld = cloud(count, campaign, numerics["levels"], start)
     states = sublevels(state, len(cld), campaign)
     jobs, owner = [], []
     for i, q in enumerate(points):
         prob, x = q if isinstance(q, tuple) else (p, q)
-        for a in range(0, len(cld), BATCH):
-            c = np.arange(a, min(a + BATCH, len(cld)))
+        size = numerics.get("batch", BATCH)
+        for a in range(0, len(cld), size):
+            c = np.arange(a, min(a + size, len(cld)))
             jobs.append((prob, np.asarray(x, float), numerics, cld.pos[c], cld.vel[c], cld.levels[c], times, TR.seeds("default", c, 1, campaign),
                          [states[k] for k in c]))
             owner.append(i)

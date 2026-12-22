@@ -485,6 +485,11 @@ class CoherentModel(Model):
                             J[ix[g2], idx] += np.sqrt(G) * c * amp
                     if np.abs(J).max() > 0:
                         jumps.setdefault(kix[(tones[j].direction, kind(q))], []).append(J)
+        for g, R, moved, to, direction in self.other_line(tones):          # the tones on the other line of the doublet, as in Model.build
+            shift[ix[g], ix[g]] += moved
+            K[ix[g], ix[g]] += R
+            for g2, q, rate in to:
+                jumps.setdefault(kix[(direction, kind(q))], []).append(np.sqrt(rate) * unit(ix[g2], ix[g]))
         for e in excited:                                                  # the excited sublevels decay at Gamma into every ground sublevel
             K[ng + ie[e], ng + ie[e]] = G
             if coherent_jumps:

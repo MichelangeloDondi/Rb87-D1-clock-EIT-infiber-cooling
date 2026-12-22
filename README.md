@@ -59,7 +59,7 @@ The fiber in the vacuum chamber is about 1.5 m long. I designed and characterize
 
 One atom on the fiber axis cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/v--> to <!--v:concept_n10-->5.2 × 10⁻³<!--/v--> in 10 ms, and <!--v:concept_clock-->83<!--/v--> percent of its population ends in the clock pair ([chapter <!--v:concept_chapter-->7<!--/v-->](07_f1_interference/README.md)). For a thermal cloud at 200/30 µK the trajectory calculation gives <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> (<!--v:cloud_factor-->3.4<!--/v--> times the value for one atom on the axis) ([chapter 10](10_trajectories/README.md)). The calculation follows the atoms on bound radial orbits inside the radial cut, <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution. Of these atoms <!--v:c10_trapped-->97.9<!--/v--> percent stay trapped. The standard error of ⟨n⟩ is <!--v:c10_sem-->2<!--/v--> percent. Tests of the time step, the radial grid and the axial levels change it by at most <!--v:c10_change_max-->1.7<!--/v--> percent. Their standard errors are <!--v:c10_err_low-->1.2<!--/v--> to <!--v:c10_err_high-->2.1<!--/v--> percent ([validation](10_trajectories/VALIDATION.md#numerical-parameters)). Of the trapped atoms, <!--v:c10_clock-->86<!--/v--> percent end in the clock pair ([which atoms](docs/LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)).
 
-On the D2 line the same optics cool less. One atom on the axis reaches ⟨n⟩ = <!--v:d2_low-->2.0 × 10⁻²<!--/v--> near zero field and <!--v:d2_high-->1.5 × 10⁻²<!--/v--> at <!--v:d2_high_B-->45<!--/v--> G, <!--v:d2_factor_low-->3.9<!--/v--> and <!--v:d2_factor_high-->2.0<!--/v--> times the values of the D1 line ([chapter 11](11_d2_line/README.md)). The D2 line is easier to build, since its AOM runs near <!--v:d2_aom-->109<!--/v--> MHz instead of <!--v:d1_aom-->488<!--/v--> MHz.
+On the D2 line the same optics cool less. The moving cloud reaches <!--v:d2_cloud-->(6.5 ± 0.2) × 10⁻²<!--/v--> <!--v:d2_cloud_field-->at high field<!--/v-->, <!--v:d2_cloud_ratio-->3.8<!--/v--> times the value of the D1 line ([chapter 11](11_d2_line/README.md)). One atom on the axis reaches <!--v:d2_low-->2.0 × 10⁻²<!--/v--> near zero field and <!--v:d2_high-->1.5 × 10⁻²<!--/v--> at <!--v:d2_high_B-->45<!--/v--> G, <!--v:d2_factor_low-->3.9<!--/v--> and <!--v:d2_factor_high-->2.0<!--/v--> times those of the D1 line. The D2 optics are easier to build. Their AOM runs near <!--v:d2_aom-->109<!--/v--> MHz instead of <!--v:d1_aom-->488<!--/v--> MHz, and the magneto-optical trap already uses 780 nm light.
 
 EIT cooling has brought trapped ions and neutral atoms in free-space standing waves near the motional ground state. It has also cooled atoms in optical lattices ([Sect. T.1](theory/two_level_atom.md#t1-motivation)). Inside a hollow-core fiber the measured benchmark is ⟨n⟩ = 0.25, reached by Raman sideband cooling of ⁸⁵Rb ([experiment](docs/APPLICATIONS.md#comparison-with-measured-raman-sideband-cooling)). This design proposes EIT cooling of the axial motion inside the fiber ([design choices](DESIGN.md#cooling-scheme)). Our group is also studying radial cooling with the control beam in the LP11 and LP21 modes of the fiber. One challenge is the radial trap frequency. It is much lower than the axial one, so the Lamb–Dicke regime is much harder to reach.
 
@@ -132,7 +132,7 @@ The theory and <!--v:done_count-->eleven<!--/v--> chapters (<!--v:done_range-->1
 
 | | chapter | ⟨n⟩ after 10 ms | 1 − P₀ | initial temperatures |
 |--:|:--|--:|--:|:--|
-| 11 | [The D2 line](11_d2_line/README.md) | 1.5 × 10⁻² | 1.4 × 10⁻² | 200/30 µK |
+| 11 | [The D2 line](11_d2_line/README.md) | (6.46 ± 0.15) × 10⁻² | 5.0 × 10⁻² | 200/30 µK |
 <!-- end chapters -->
 
 ![⟨n⟩ after 10 ms through the chapters](images/headline.png)
@@ -257,7 +257,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 0.7.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 0.7.1 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

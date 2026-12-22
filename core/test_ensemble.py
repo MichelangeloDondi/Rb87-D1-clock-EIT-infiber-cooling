@@ -23,7 +23,7 @@ def at_rest(p, x, state=(1, -1)):
     wall, cut = TR.wall_radius_um, TR.OB.cut_radius_um                    # the sites of the axis and of the atom alone
     TR.wall_radius_um, TR.OB.cut_radius_um = (lambda: R_UM + 1e-6), (lambda: R_UM)
     try:
-        S = (TR.CoherentSites if p.tensor == "full" else TR.Sites)(p, s, 2, N, 2.0)
+        S = (TR.SlavedSites if p.tensor == "full" else TR.Sites)(p, s, 2, N, 2.0)
     finally:
         TR.wall_radius_um, TR.OB.cut_radius_um = wall, cut
     S.r_wall = wall()
@@ -37,12 +37,21 @@ def at_rest(p, x, state=(1, -1)):
     return (float(np.nanmean(n)), float(np.nanstd(n) / np.sqrt(k)), pops), master
 
 
-for name, p, x in (("the D2 line, block model", EN.problem("D2"), X_D2), ("the D2 line, full tensor light shift", EN.problem("D2", "full"), X_D2)):
+for name, p, x in (("the D2 line, block model", EN.problem("D2", "diagonal"), X_D2), ("the D2 line, full tensor light shift", EN.problem("D2", "full"), X_D2)):
     (n, e, pops), (n0, pops0) = at_rest(p, x)
     report("%s: %d trajectories at rest at %g um follow the master equation" % (name, M, R_UM), abs(n - n0) < 3.5 * e,
            "<n> %.3f +- %.3f against %.3f after %g us" % (n, e, n0, TIMES_US[-1]))
     worst = max(abs(pops[g] - pops0[g]) for g in pops)
     report("%s: and so do the populations of the ground sublevels" % name, worst < 4 * np.sqrt(0.25 / M), "largest difference %.3f" % worst)
+p = EN.problem("D2", "full")                                    # the slaved excited amplitudes against the whole state, on the same random numbers
+cld = EN.cloud(100, "slaved", 8)
+c = np.arange(0, len(cld), 6)
+whole, slaved = (TR.follow(kind(p, p.settings(np.asarray(X_D2, float)), 12, 8, 2.0), cld.pos[c], cld.vel[c], cld.levels[c], np.array([40.0, 400.0]),
+                           TR.seeds("default", c, 1, "slaved")) for kind in (TR.CoherentSites, TR.SlavedSites))
+gap = np.abs(whole["n"] - slaved["n"])
+report("the moving cloud: slaving the excited amplitudes keeps <n> of each trajectory after 40 us within 1e-3, and nearly every photon after 400 us",
+       np.nanmedian(gap[0]) < 1e-3 and np.mean(whole["photons"] == slaved["photons"]) > 0.75,
+       "median %.1e, %.2f of %d trajectories with equal photon numbers" % (np.nanmedian(gap[0]), np.mean(whole["photons"] == slaved["photons"]), len(c)))
 for pump in ("D1", "D2"):
     p = PU.PumpProblem("D1", "laser", pump)
     x = PU.without(X_D1)
@@ -66,6 +75,31 @@ for kind, name in (("laser", "pump laser"), ("eom", "dark-state pump")):
 report("the second tone of the EOM and the laser give the same pump", abs(pumps[0].f_MHz - pumps[1].f_MHz) < 1e-6
        and abs(pumps[0].rabi0_MHz / pumps[1].rabi0_MHz - 1) < 1e-9 and pumps[0].q == pumps[1].q == -1 and pumps[0].direction == pumps[1].direction == 1,
        "%.4f and %.4f MHz, reduced Rabi frequencies %.4f and %.4f MHz" % (pumps[0].f_MHz, pumps[1].f_MHz, pumps[0].rabi0_MHz, pumps[1].rabi0_MHz))
+for pump in ("D1", "D2"):                                         # the pump in the coherent model of the D2 line, which holds it as the block model does
+    out = []
+    for tensor in ("diagonal", "full"):
+        p = PU.PumpProblem("D2", "laser", pump, tensor=tensor)
+        s = p.settings(np.append(np.asarray(X_D2, float)[:6], [3.23, -4.0, 0.0]))
+        M = p.model_at(s.B_G)
+        with_pump, probe, control = s.tones(M)
+        rate = lambda tones: (M.build(tones, probe, control, 4), M.rates_out[(1, 0)])[1]
+        out.append(rate(with_pump) - rate(with_pump[:4]))
+    # the tensor light shift mixes the sublevels that a pump on the D2 line drives, which changes its rate
+    report("cooling on the D2 line, pump on the %s line: the coherent model empties |1,0> at the rate of the block model" % pump,
+           abs(out[1] / out[0] - 1) < (0.01 if pump == "D1" else 0.3),
+           "%.3g and %.3g per us" % (out[1], out[0]))
+rates = {}
+for follows in (False, True):                                   # the rate out of |1,0> on the axis and where the lattice has a fifth of its depth
+    p = PU.PumpProblem("D1", "laser", follows=follows)
+    s = p.settings(np.append(x[:7], [0.0, -0.5]))
+    tones = s.tones(p.model_at(s.B_G))[0]
+    for depth in (1.0, 0.2):
+        S = d1.Structure(s.B_G, p.U_MHz * depth, 0.0, "D1", "diagonal")
+        t = next(t for t in s.local(tones, S, np.sqrt(depth)) if t.name == "pump laser")
+        Om, D = t.rabi0_MHz * S.a(-1, (1, 0), (1, -1)), t.f_MHz - S.transition_MHz((1, 0), (1, -1))
+        rates[follows, depth] = Om ** 2 / ((S.gamma / d1.TWO_PI) ** 2 + 2 * Om ** 2 + 4 * D ** 2)
+report("a pump that follows the atoms keeps its rate across the core, and one of one frequency does not",
+       abs(rates[True, 0.2] / rates[True, 1.0] - 1) < 1e-3 and rates[False, 0.2] < 0.01 * rates[False, 1.0], "%.3g, %.3g" % (rates[True, 0.2] / rates[True, 1.0], rates[False, 0.2] / rates[False, 1.0]))
 for line, x7 in (("D1", X_D1), ("D2", X_D2)):
     four = {}
     for kind in ("laser", "eom"):

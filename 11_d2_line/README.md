@@ -23,13 +23,13 @@ The level 5P₃/₂ has four hyperfine levels, F′ = 0 to 3, against two on the
 | light shift of the excited level at the antinode | +20.10 MHz | +18.25 MHz scalar, ±8.96 MHz tensor |
 <!-- end lines -->
 
-*Table 11.1. The two lines of ⁸⁷Rb for the clock pair and the four tones. Line strengths are in units of the squared reduced dipole matrix element of the D1 line [1].*
+*Table 11.1. The two lines of ⁸⁷Rb for the clock pair and the four tones. Line strengths are in units of the squared reduced dipole matrix element of the D1 line [1]. κ_p and κ_c are the couplings of the probe and of the control through |1′,0⟩ relative to those through |2′,0⟩ ([Sect. T.25](../theory/four_paths.md#t25-two-excited-hyperfine-levels-four-paths)).*
 
 The lattice adds a second difference. A level with J = 3/2 has a tensor polarizability, here α₂ = <!--v:alpha2-->+550.6<!--/v--> a.u. beside the scalar α₀ = <!--v:alpha0-->−1121.1<!--/v--> a.u. at 1064 nm. For light polarized across the fiber this term couples m_J to m_J ± 2 and splits 5P₃/₂ by ±<!--v:tensor_split-->8.96<!--/v--> MHz at an antinode on the axis. The chapter uses two models of it.
 
 | Model | Tensor light shift | Internal states | Use |
 |---|---|---|---|
-| Block model, that of chapter 7 | its part diagonal in m_J | the two Λ systems coherent, every other coupling eliminated | the searches at each field, Table 11.3 and Fig. 11.3 |
+| Block model, that of chapter 7 | its part diagonal in m_J | the two Λ systems coherent, every other coupling eliminated | the searches at each field, Table 11.4 and Fig. 11.3 |
 | Coherent model | the whole term | all 24 sublevels in one density matrix | the values of the D2 line in Fig. 11.2 and Table 11.2 |
 
 The [appendix](APPENDIX.md) derives both. Fig. 11.1 shows the four tones on the sublevels of the D2 line.
@@ -51,7 +51,7 @@ Both lines cool best near zero field and at high field.
 - **Near zero field,** at about 60 mG, ⟨n⟩ is <!--v:d1_low-->5.2 × 10⁻³<!--/v--> on the D1 line and <!--v:d2_low-->2.0 × 10⁻²<!--/v--> on the D2 line. The minimum is narrow. At <!--v:peak_B-->0.5<!--/v--> G ⟨n⟩ is <!--v:d1_peak-->10<!--/v--> times higher on the D1 line and <!--v:d2_peak-->6<!--/v--> times higher on the D2 line.
 - **At high field** the minima are broad. The D1 line reaches <!--v:d1_high-->7.6 × 10⁻³<!--/v--> at <!--v:d1_high_B-->43<!--/v--> G, a little below the <!--v:d1_ch7-->8.2 × 10⁻³<!--/v--> that chapter 7 found at <!--v:d1_ch7_B-->30<!--/v--> G. The D2 line has two minima, <!--v:d2_high-->1.7 × 10⁻²<!--/v--> at <!--v:d2_high_B-->25<!--/v--> G and <!--v:d2_top-->1.5 × 10⁻²<!--/v--> at <!--v:d2_top_B-->45<!--/v--> G.
 
-A negative field is worse on both lines, by a factor of at least <!--v:neg_d1-->3.4<!--/v--> on the D1 line and <!--v:neg_d2-->3.6<!--/v--> on the D2 line. The high field also empties |1,0⟩ (Fig. 11.2b). There <!--v:pop_high_d2-->92 to 96<!--/v--> percent of the atoms on the D2 line are in |1,−1⟩ after 10 ms, against <!--v:pop_low_d2-->48<!--/v--> percent near zero field.
+A negative field is worse on both lines, by a factor of at least <!--v:neg_d1-->3.4<!--/v--> on the D1 line and <!--v:neg_d2-->3.6<!--/v--> on the D2 line. The high field also empties |1,0⟩ (Fig. 11.2b, [below](#emptying-of-10-at-high-field)). There <!--v:pop_high_d2-->92 to 96<!--/v--> percent of the atoms on the D2 line are in |1,−1⟩ after 10 ms, against <!--v:pop_low_d2-->48<!--/v--> percent near zero field.
 
 ## The optima of the two lines
 
@@ -78,9 +78,30 @@ The D1 line cools better at both fields. Near zero field ⟨n⟩ is <!--v:ratio_
 
 Why does the D2 line cool less? In |1,−1⟩ itself its atoms stay at ⟨n⟩ = <!--v:n1m1_d2-->1.5 × 10⁻²<!--/v--> near zero field, against <!--v:n1m1_d1-->1.6 × 10⁻³<!--/v--> on the D1 line. The control and the probe reach |1′,0⟩, |0′,0⟩ and |3′,0⟩ from the same detuning as |2′,0⟩, and no superposition of the clock states is dark on all of these paths ([Sect. T.26](../theory/four_paths.md#t26-no-exact-dark-state)).
 
+## Emptying of |1,0⟩ at high field
+
+At high field |1,0⟩ is nearly empty on both lines (Table 11.2). Table 11.3 gives the two effects that empty it.
+
+- **The probe.** Near zero field the second Λ system is close to two-photon resonance. Its dark state of |1,0⟩ and |2,+2⟩ then protects the atoms in |1,0⟩. At high field the Zeeman shift detunes it by tens of megahertz, and the probe scatters from |1,0⟩ freely.
+- **The F = 1 repumper on the D2 line.** Without a field no light takes F = 1 to F′ = 3. The field mixes F′ = 3 with F′ = 2 and opens |1,0⟩ → |3′,−1⟩. At both optima the search placed the F = 1 repumper within <!--v:rep_near-->0.6<!--/v--> MHz of this transition. This tone does little near zero field and here pumps |1,0⟩ at up to <!--v:rep_rate-->5.0 × 10⁴<!--/v--> s⁻¹.
+
+<!-- begin emptying -->
+| | D1, near zero field | D1, high field | D2, near zero field | D2, high field | D2, second high field |
+|---|---|---|---|---|---|
+| magnetic field B | 60 mG | 43.0 G | 64 mG | 24.8 G | 44.9 G |
+| two-photon detuning of the second Λ system | −53 kHz | −60 MHz | −132 kHz | −35 MHz | −63 MHz |
+| probe on \|1,0⟩ → \|2′,+1⟩ alone (s⁻¹) | 3.5 × 10³ | 2.7 × 10⁴ | 1.1 × 10³ | 8.4 × 10³ | 7.1 × 10³ |
+| F = 1 repumper, detuning from \|1,0⟩ → \|3′,−1⟩ | no such level | no such level | −10.6 MHz | +0.3 MHz | +0.6 MHz |
+| line strength of that transition |  |  | 7.5 × 10⁻⁵ | 1.5 × 10⁻³ | 4.7 × 10⁻³ |
+| rate of the F = 1 repumper there (s⁻¹) |  |  | 1.0 × 10¹ | 5.0 × 10³ | 5.0 × 10⁴ |
+| atoms in \|1,0⟩ after 10 ms | 16 percent | 0.48 percent | 43 percent | 2.6 percent | 0.6 percent |
+<!-- end emptying -->
+
+*Table 11.3. The light on |1,0⟩ at the optima of Table 11.2. The two-photon detuning is that of the probe and the control on |1,0⟩ and |2,+2⟩. The rate of the probe is that of a single tone, without the dark state. The line strengths are in units of the squared reduced dipole matrix element of the D1 line.*
+
 ## Single levels and the tensor light shift
 
-Table 11.3 leaves out one feature of the D2 line at a time. With the tones held, ⟨n⟩ changes by the light shifts and the scattering of that feature together. With the tones set again, the light shifts are followed and the change is that of the scattering and of the lost paths.
+Table 11.4 leaves out one feature of the D2 line at a time. With the tones held, ⟨n⟩ changes by the light shifts and the scattering of that feature together. With the tones set again, the light shifts are followed and the change is that of the scattering and of the lost paths.
 
 <!-- begin couplings -->
 | D2 line | near zero field, tones held | tones set again | high field, tones held | tones set again |
@@ -94,7 +115,7 @@ Table 11.3 leaves out one feature of the D2 line at a time. With the tones held,
 | whole tensor light shift | 2.1 × 10⁻² | 2.5 × 10⁻² | 1.6 × 10⁻² | 1.6 × 10⁻² |
 <!-- end couplings -->
 
-*Table 11.3. ⟨n⟩ after 10 ms at the two optima of the D2 line with one feature left out, in the block model. The last row adds the whole tensor term in the coherent model.*
+*Table 11.4. ⟨n⟩ after 10 ms at the two optima of the D2 line with one feature left out, in the block model. The last row adds the whole tensor term in the coherent model.*
 
 The two neighbors of F′ = 2 act in different ways.
 
@@ -113,13 +134,45 @@ The probe leaves the control by ν_p − ν_c = f_EOM + f_A, where f_A = −2f_A
 
 Along that line a step of 40 kHz changes ⟨n⟩ by at most <!--v:rf_along-->0.01<!--/v--> percent on either line. A step of <!--v:rf_step-->10<!--/v--> kHz of one modulator alone raises it by <!--v:rf_across_d1-->10<!--/v--> percent on the D1 line and by <!--v:rf_across_d2-->5<!--/v--> percent on the D2 line. One synthesizer that drives both modulators through a fixed ratio thus removes its own slow drift from the Raman detuning. The search for the resonance can scan f_EOM alone and leave the AOM at its best diffraction efficiency.
 
-## Which line
+## The moving cloud
 
-- The D1 line cools one atom on the axis <!--v:ratio_high-->2.0<!--/v--> to <!--v:ratio_low-->3.9<!--/v--> times better than the D2 line.
-- Both lines work near 60 mG and between about 25 and 45 G. The high field empties |1,0⟩ without a pump.
-- The D2 line needs an AOM near 100 MHz and a weaker reflection. Its light can come from the 780 nm laser system of the magneto-optical trap.
+The atoms of the fiber are spread over the core and move through it. Their lattice and their light change along each orbit, as in [chapter 10](../10_trajectories/README.md). The search therefore runs again in the cloud. It starts from every minimum of Table 11.2 in the fast model of [chapter 9](../09_radial_motion/README.md), and the best candidates are followed with quantum trajectories. On the D2 line these hold the whole tensor light shift ([validation](VALIDATION.md#d-the-cloud)). Table 11.5 compares the two lines in both regions of the field. On the D1 line near zero field the settings are those of chapter 10.
 
-These values hold for one atom on the axis. The moving cloud adds the light and the lattice of the whole core.
+<!-- begin cloud -->
+| | D1 line, near zero field | D1 line, high field | D2 line, near zero field | D2 line, high field |
+|---|---|---|---|---|
+| magnetic field B | 55 mG | 47.5 G | 144 mG | 29.7 G |
+| detuning of the control Δ/2π | 38 MHz | 57 MHz | 25 MHz | 48 MHz |
+| probe ratio Ω_p/Ω_c | 0.113 | 0.128 | 0.069 | 0.126 |
+| AOM: drive frequency | 478 MHz | 363 MHz | 113 MHz | 99 MHz |
+| back-reflection R | 0.50 | 0.50 | 0.50 | 0.50 |
+| **⟨n⟩ after 10 ms** | **(1.70 ± 0.07) × 10⁻²** | **(3.24 ± 0.14) × 10⁻²** | **(7.65 ± 0.14) × 10⁻²** | **(6.46 ± 0.15) × 10⁻²** |
+| P₀ | 0.985 | 0.978 | 0.938 | 0.950 |
+| atoms lost: at the wall, spilled, by recoil | 2.0 percent: 0.6, 1.3, 0.1 | 5.8 percent: 2.8, 2.5, 0.5 | 4.8 percent: 3.3, 1.3, 0.2 | 5.2 percent: 3.4, 1.4, 0.3 |
+| photons per atom | 23 | 45 | 79 | 83 |
+| atoms in \|1,−1⟩, and their ⟨n⟩ | 85 percent, 9.3 × 10⁻³ | 96 percent, 2.1 × 10⁻² | 12 percent, 1.4 × 10⁻¹ | 91 percent, 4.6 × 10⁻² |
+| atoms in \|1,0⟩, and their ⟨n⟩ | 11 percent, 3.3 × 10⁻² | 0.63 percent, 5.3 × 10⁻¹ | 74 percent, 4.2 × 10⁻² | 2.3 percent, 3.0 × 10⁻¹ |
+<!-- end cloud -->
+
+*Table 11.5. The moving cloud after 10 ms on both lines, from 200/30 µK with every atom in |1,−1⟩. ⟨n⟩ is the mean over the atoms still trapped, with its standard error from 20,000 trajectories. The clouds of the D2 line hold the whole tensor light shift.*
+
+![The mean occupation and the lost atoms against the cooling time on both lines](images/fig4_cloud.png)
+
+*__Fig. 11.4. The moving cloud on both lines.__ (a) ⟨n⟩ of the atoms still trapped against the cooling time, with its standard error. (b) The atoms lost since the light was switched on.*
+
+In the cloud the D2 line reaches ⟨n⟩ = <!--v:cloud_d2-->(6.46 ± 0.15) × 10⁻²<!--/v--> <!--v:cloud_field-->at high field<!--/v-->, <!--v:cloud_ratio-->3.8<!--/v--> times the <!--v:cloud_d1-->(1.70 ± 0.07) × 10⁻²<!--/v--> of the D1 line. Its atoms scatter <!--v:cloud_photons_d2-->83<!--/v--> photons in 10 ms against <!--v:cloud_photons_d1-->23<!--/v-->, and the recoil drives more of them to the wall. The losses are <!--v:cloud_lost_d2-->5.2<!--/v--> percent against <!--v:cloud_lost_d1-->2.0<!--/v--> percent.
+
+The two regions of the field differ on the two lines. On the D1 line the high field raises ⟨n⟩ by a factor of <!--v:cloud_d1_factor-->1.9<!--/v--> and the losses to <!--v:cloud_lost_d1_high-->5.8<!--/v--> percent. On the D2 line it is the other way around. ⟨n⟩ is <!--v:cloud_d2_low-->(7.65 ± 0.14) × 10⁻²<!--/v--> near zero field and <!--v:cloud_d2_high-->(6.46 ± 0.15) × 10⁻²<!--/v--> at high field.
+
+The tensor light shift explains it. Near zero field it mixes excited sublevels whose m differ by two, so that the probe links |1,−1⟩ and |1,+1⟩. At <!--v:low_B-->64<!--/v--> mG these two lie less than 0.1 MHz apart, within the width of the narrow resonance. The dark state of |1,−1⟩ is then no longer dark. |1,0⟩ has no partner at m ± 2 in F = 1, and the atoms collect there. At the optimum that the block model finds near zero field, the whole tensor term raises ⟨n⟩ from <!--v:cloud_block_n-->(5.59 ± 0.25) × 10⁻²<!--/v--> to <!--v:cloud_full_n-->(9.70 ± 0.40) × 10⁻²<!--/v-->. The atoms in |1,−1⟩ fall from <!--v:cloud_block_home-->61<!--/v--> to <!--v:cloud_full_home-->19<!--/v--> percent, and those in |1,0⟩ rise to <!--v:cloud_full_zero-->68<!--/v--> percent. At tens of gauss the Zeeman shift separates the two sublevels.
+
+## Choice of the line
+
+- The D1 line cools better: <!--v:ratio_high-->2.0<!--/v--> to <!--v:ratio_low-->3.9<!--/v--> times for one atom on the axis, and <!--v:cloud_ratio-->3.8<!--/v--> times in the moving cloud.
+- On the D1 line the cloud cools best near zero field, where the field must hold to some ten milligauss. On the D2 line it cools best at tens of gauss, where |1,0⟩ stays nearly empty without a pump.
+- The D2 line is easier to build. Its AOM runs near 100 MHz, and its light can come from the 780 nm laser system of the magneto-optical trap.
+
+A [planned chapter](../planned/12_pump_laser.md) empties |1,0⟩ with a further laser, which frees the choice of the field.
 
 ## References
 

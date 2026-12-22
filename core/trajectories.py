@@ -86,6 +86,7 @@ import os
 import time
 import numpy as np
 from scipy.optimize import brentq
+from scipy.sparse import csr_matrix
 from . import cloud, constants as C, motion as MO, orbits as OB, parameters as par, trap
 
 NODES = 128                     # radii of the local generators from the axis to the cut, and with the same spacing up to the wall
@@ -100,6 +101,8 @@ FIXED_COUNT = 10000             # trajectories of each atom at rest of the check
 FIXED_RADII = (0.0, 0.6)        # the atoms at rest of that check, on the axis and at this fraction of the cut
 BATCH = 1000                    # trajectories integrated together by one process
 JUMP_TIME_US = 1e-7             # the precision of the time of a jump
+SLAVED_TIME_US = 1e-5           # the same for the trajectories with slaved excited amplitudes (SlavedSites)
+TRANSIENT_US = 0.6              # after a photon the excited amplitudes follow the ground ones within exp(-Gamma t / 2) = 1e-5 (SlavedSites)
 SAMPLES = 6                     # single trajectories kept for the figure
 SEARCH_SCALE = 1.0              # the steps of the search, in units of the steps of the problem
 SEARCH_HALVINGS = 1             # the search stops when its steps have been halved this many times, so that with one it stops at the first
@@ -702,6 +705,38 @@ def seeds(start, indices, mode, campaign=None):
     return [(mode, list(par.STARTS).index(start), int(i)) + code for i in indices]
 
 
+def merged(A, kernel, most=100):
+    """the jump operators A (channels x sublevels x sublevels) and their recoil kernels, with the channels of every kernel that has more than most of them
+    replaced by the orthogonal ones that the singular values of their stack give. The sum of A rho A^dagger, and with it the master equation, stays the
+    same. The many lines of a modulator with two drives act through a few tens of independent operators"""
+    out, index = [], []
+    for q in np.unique(kernel):
+        B = A[kernel == q]
+        if len(B) > most:
+            _, s, v = np.linalg.svd(B.reshape(len(B), -1), full_matrices=False)
+            B = (s[:, None] * v)[s > 1e-9 * s[0]].reshape(-1, *A.shape[1:])
+        out.append(B)
+        index += [q] * len(B)
+    return np.concatenate(out), np.array(index)
+
+
+def drawing(A, kernel, w, Ms):
+    """what CoherentSites.jump needs to draw a channel: T, the sum of w M^dagger M over the emission nodes of each kernel; W, the sparse matrix that takes the
+    elements of conj(P) T P^T of all kernels to the weight of each channel; and parts, the target and source sublevels of each channel with its elements"""
+    n = A.shape[1]
+    keep = np.abs(A) > 1e-14 * np.abs(A).max(axis=(1, 2), keepdims=True)
+    parts = [(np.nonzero(k.any(axis=1))[0], np.nonzero(k.any(axis=0))[0]) for k in keep]
+    parts = [(to, of, a[np.ix_(to, of)]) for (to, of), a in zip(parts, A)]
+    rows, columns, values = [], [], []
+    for c, (_, of, a) in enumerate(parts):
+        g = a.conj().T @ a
+        rows.append(np.full(g.size, c))
+        columns.append((kernel[c] * n * n + of[:, None] * n + of[None, :]).ravel())
+        values.append(g.ravel())
+    W = csr_matrix((np.concatenate(values), (np.concatenate(rows), np.concatenate(columns))), shape=(len(A), len(Ms) * n * n))
+    return dict(T=np.array([np.einsum("k,kmn,kmp->np", a, M.conj(), M) for a, M in zip(w, Ms)]), W=W, parts=parts)
+
+
 class CoherentSites(Sites):
     """the Sites of the coherent model (core.d1.CoherentModel), for the full tensor light shift of the D2 line. All internal sublevels form one
     block, and a jump carries several of them into several at once, with their coherence: a channel is its internal operator A and its kernel.
@@ -734,12 +769,11 @@ class CoherentSites(Sites):
                 Ms.append(np.asarray(M, complex))
                 A += [np.asarray(a, complex) for a in operators]
                 kernel += [q] * len(operators)
-            A = np.array(A)
+            A, kernel = merged(np.array(A), np.array(kernel))
             S, E_abs = np.zeros((self.N, self.N)), np.full(self.N, np.nan)
             S[:Nj, :Nj], E_abs[:Nj] = site.motion.depth_operator(Nj), site.motion.absolute(Nj) * 1e3 / C.KHZ_PER_UK
             self.nodes.append(dict(r_um=float(r), N=Nj, emb=[emb], eig=[(L._lam, L._S, L._Si)], UT=[np.ascontiguousarray(U.T)], K=K[::Nj, ::Nj], A=A,
-                                   weight=np.einsum("cts,ctu->csu", A.conj(), A).reshape(len(A), -1), kernel=np.array(kernel), w=np.array(w),
-                                   Ms=np.array(Ms), S=S, E_abs=E_abs))
+                                   kernel=kernel, w=np.array(w), Mt=np.array(Ms).transpose(0, 1, 3, 2), S=S, E_abs=E_abs, **drawing(A, kernel, w, Ms)))
         cloud._lattice.cache_clear()
         self.levels_of = np.array([nd["N"] for nd in self.nodes])
         self.D = max(self.n) * self.N
@@ -748,19 +782,100 @@ class CoherentSites(Sites):
         self.pairs = np.array([np.hstack([a["S"], b["S"]]) for a, b in zip(self.nodes[:-1], self.nodes[1:])])
 
     def jump(self, j, b, phi, rng):
+        """a jump from the local state phi, as Sites.jump. The channel is drawn first, from its weight summed over the emission nodes, and then the node,
+        so that one random number picks the same pair as the cumulative sum over all of them"""
         nd = self.nodes[j]
         Nj = nd["N"]
         P = phi.reshape(-1, Nj)                                              # one row for each sublevel
-        Y = P[None, None] @ nd["Ms"].transpose(0, 1, 3, 2)                    # (kernels, emission nodes, sublevels, levels)
-        gram = np.einsum("qksm,qkum->qksu", Y.conj(), Y).reshape(len(nd["Ms"]), nd["w"].shape[1], -1)
-        probs = np.einsum("cs,cks->ck", nd["weight"], gram[nd["kernel"]]).real * nd["w"][nd["kernel"]]
-        cum = np.cumsum(np.maximum(probs, 0.0).ravel()) / float(np.einsum("sm,su,um->", P.conj(), nd["K"], P).real)
-        i = int(np.searchsorted(cum, rng.random(), side="right"))
-        if i >= len(cum):
+        cum = np.cumsum(np.maximum((nd["W"] @ (P.conj() @ nd["T"] @ P.T).ravel()).real, 0.0))
+        target = rng.random() * float((P.conj() * (nd["K"] @ P)).sum().real)
+        c = int(np.searchsorted(cum, target, side="right"))
+        if c >= len(cum):
             return None
-        c, k = divmod(i, nd["w"].shape[1])
-        new = (nd["A"][c] @ Y[nd["kernel"][c], k]).ravel()
+        q = nd["kernel"][c]
+        to, of, a = nd["parts"][c]
+        Z = a @ (P[of] @ nd["Mt"][q])                                         # the state after the jump for each emission node
+        nodes = nd["w"][q] * (np.abs(Z) ** 2).sum(axis=(1, 2))
+        k = min(int(np.searchsorted(np.cumsum(nodes), target - (cum[c - 1] if c else 0.0), side="right")), len(nodes) - 1)
+        new = np.zeros((len(P), Nj), complex)
+        new[to] = Z[k]
+        new = new.ravel()
         return 0, new / np.linalg.norm(new), float(self.u[k])
+
+
+class SlavedSites(CoherentSites):
+    """the CoherentSites with the excited amplitudes slaved to the ground ones. The excited sublevels decay within tens of nanoseconds, much faster than
+    a step, so that after a short transient the state lies in the span of the slow eigenvectors R of the effective Hamiltonian, one for each ground
+    state: psi_e = S psi_g with S = R_e R_g^-1. The state that follow() steps is phi = C psi_g with C = (1 + S^dagger S)^(1/2), whose norm is that of the
+    whole state. Its propagator B exp(-i lambda t) B^-1 with B = C R_g has a third of the dimension. The transient after a photon is followed with every
+    eigenvector (evolve). core/test_ensemble.py compares both classes trajectory by trajectory"""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        ground = sorted(i for (kind, g), (b, i) in self.where.items() if kind == "ground")
+        if ground != list(range(len(ground))):
+            raise ValueError("the ground sublevels do not come first in the block")
+        n = len(ground)
+        for nd in self.nodes:
+            Nj, (lam, S, Si) = nd["N"], nd["eig"][0]
+            order = np.argsort(-lam.imag)                                    # Im(lambda) = -decay / 2: the slow ones first
+            slow, gap = np.sort(order[:n * Nj]), lam.imag[order[n * Nj - 1]] - lam.imag[order[n * Nj]]
+            if gap * self.step < 10:
+                raise ValueError("the excited sublevels do not decay within a step")
+            R = S[:, slow]
+            Rg, Re = R[:n * Nj], R[n * Nj:]
+            inv = np.linalg.inv(Rg)
+            slave = Re @ inv
+            m, v = np.linalg.eigh(np.eye(n * Nj) + slave.conj().T @ slave)
+            Cs, Ci = (v * np.sqrt(m)) @ v.conj().T, (v / np.sqrt(m)) @ v.conj().T
+            B, Bi = Cs @ Rg, inv @ Ci
+            emb = np.array([i * self.N + k for i in range(n) for k in range(Nj)])
+            U = np.zeros((n * self.N, n * self.N), complex)
+            U[np.ix_(emb, emb)] = (B * np.exp(-1j * lam[slow] * self.step)) @ Bi
+            nd.update(emb=[emb], UT=[np.ascontiguousarray(U.T)], slow=lam[slow], left=Si[slow], B=B, Bi=Bi, R=R, C=Cs, ground=n * Nj)
+        self.n, self.D = [n], n * self.N
+        self.level = np.tile(np.arange(self.N), n).astype(float)
+
+    def evolve(self, nd, psi, left, threshold):
+        """the local state psi after the time left, or its state at the time of its next photon: (state, time, whether it emits)"""
+        lam, S, Si = nd["eig"][0]
+        c = Si @ psi
+        at = lambda tau: S @ (np.exp(-1j * lam * tau) * c)
+        end = at(left)
+        if np.vdot(end, end).real >= threshold:
+            return end, left, False
+        tau = brentq(lambda t: np.linalg.norm(at(t)) ** 2 - threshold, 0.0, left, xtol=SLAVED_TIME_US, rtol=1e-9)
+        return at(tau), tau, True
+
+    def within(self, j, b, phi, left, threshold, rng, channels=None):
+        channels = rng if channels is None else channels
+        nd = self.nodes[j]
+        emb, lam, B, n = nd["emb"][0], nd["slow"], nd["B"], nd["ground"]
+        c, photons, emits, first = nd["Bi"] @ phi[emb], [], False, True
+        while True:
+            at = lambda tau: B @ (np.exp(-1j * lam * tau) * c)
+            if first or (left > TRANSIENT_US and np.linalg.norm(at(TRANSIENT_US)) ** 2 >= threshold):
+                end = at(left)
+                if np.vdot(end, end).real >= threshold:
+                    out = np.zeros(self.D, complex)
+                    out[emb] = end
+                    return out, b, threshold, photons
+                tau = brentq(lambda t: np.linalg.norm(at(t)) ** 2 - threshold, 0.0 if first else TRANSIENT_US, left, xtol=SLAVED_TIME_US, rtol=1e-9)
+                state = nd["R"] @ (np.exp(-1j * lam * tau) * c)
+            else:                                                            # the transient after a photon, with every eigenvector
+                state, tau, emits = self.evolve(nd, psi, left, threshold)
+                if not emits:
+                    out = np.zeros(self.D, complex)
+                    out[emb] = nd["C"] @ state[:n]
+                    return out * np.linalg.norm(state) / np.linalg.norm(out), b, threshold, photons
+            res = self.jump(j, b, state, channels)
+            left -= tau
+            if res is None:
+                return None, b, threshold, photons
+            b, psi, u = res
+            photons.append(u)
+            c, first = nd["left"] @ psi, False                               # the part of the new state in the slow eigenvectors
+            threshold = rng.random()
 
 
 _SITES = {}
@@ -771,7 +886,7 @@ def sites_for(problem, x, nodes=NODES, levels=OB.LEVELS, step_us=STEP_US):
     key = (problem_identity(problem), tuple(np.round(np.asarray(x, float), 12)), nodes, levels, step_us)
     if key not in _SITES:
         _SITES.clear()
-        kind = CoherentSites if getattr(problem, "tensor", "diagonal") == "full" else Sites
+        kind = SlavedSites if getattr(problem, "tensor", "diagonal") == "full" else Sites
         _SITES[key] = kind(problem, problem.settings(np.asarray(x)), nodes, levels, step_us)
     return _SITES[key]
 

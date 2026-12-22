@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The Hamiltonian of 5P₃/₂](#a-the-hamiltonian-of-5p₃₂) · [B. The two models](#b-the-two-models) · [C. The evolution in few solves](#c-the-evolution-in-few-solves) · [References](#references)
+**Contents:** [A. The Hamiltonian of 5P₃/₂](#a-the-hamiltonian-of-5p₃₂) · [B. The two models](#b-the-two-models) · [C. The evolution in few solves](#c-the-evolution-in-few-solves) · [D. Trajectories with the whole tensor light shift](#d-trajectories-with-the-whole-tensor-light-shift) · [References](#references)
 <!-- end contents -->
 
 ## A. The Hamiltonian of 5P₃/₂
@@ -41,6 +41,16 @@ The poles z_k come in conjugate pairs, and the density matrix is Hermitian, so t
 An evaluation takes <!--v:t_block-->0.2<!--/v--> s of one core in the block model and about <!--v:t_full-->5<!--/v--> s in the coherent model. The evolution of chapter 7 on all <!--v:N_all-->46<!--/v--> levels takes about 40 s and 40 min. Every search therefore runs on one core, and all fields run side by side.
 
 The search itself is a compass search whose rounds also try a joint step. The values at the two neighbors of each setting and at the center give a parabola, whose minimum is the share of that setting in the joint step ([`core/search.py`](../core/search.py)).
+
+## D. Trajectories with the whole tensor light shift
+
+A trajectory of the coherent model holds 24 sublevels times the axial levels, and a cloud needs tens of millions of steps. The excited sublevels decay within tens of nanoseconds, far faster than a step of 2 µs. After a short transient the state therefore lies in the span of the slow eigenvectors R of the effective Hamiltonian, one for each ground state,
+
+```math
+\psi_e = S \psi_g, \qquad S = R_e R_g^{-1}, \qquad \phi = (1 + S^\dagger S)^{1/2} \psi_g. \qquad (11.3)
+```
+
+The trajectories step φ, whose norm is that of the whole state. Its propagator has a third of the dimension and holds every coupling, so that no term is eliminated. The transient after a photon is followed with every eigenvector. Trajectory by trajectory this agrees with the whole state ([`core/trajectories.py`](../core/trajectories.py), [validation](VALIDATION.md#d-the-cloud)).
 
 ## References
 

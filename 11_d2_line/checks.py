@@ -42,15 +42,13 @@ cloud = plots.load("cloud", "cloud_search", "cloud_screen", "cloud_round")
 if "cloud" in cloud:                                          # the moving cloud
     p = cloud["cloud"]["points"]
     ten = O.load(os.path.join(os.path.dirname(HERE), "10_trajectories", "results"), "trajectories.json")
-    a = p["D1"]["block"]
+    a = p["D1"]["cloud"]
     report("the cloud of the D1 line agrees with chapter 10 within three standard errors", abs(a["n_10ms"] - ten["n_10ms"]) < 3 * np.hypot(a["sem"], ten["sem_10ms"]),
            "%.4f +- %.4f against %.4f +- %.4f" % (a["n_10ms"], a["sem"], ten["n_10ms"], ten["sem_10ms"]))
-    for f in ("low", "high"):
-        q = cloud["cloud_round"]["rounds"][f]
-        best = min([q["center"]] + q["points"], key=lambda r: r["n_window"])
-        report("the final cloud of the D2 line, %s field, is the best point of its round" % f, best["x"] == p["D2 " + f]["x"])
-        b, t = p["D2 " + f]["block_small"], p["D2 " + f]["tensor"]
-        report("D2 line, %s field: the tensor light shift changes <n> of the cloud by less than a third" % f, abs(t["n_10ms"] / b["n_10ms"] - 1) < 1 / 3,
-               "%.4f +- %.4f against %.4f +- %.4f" % (t["n_10ms"], t["sem"], b["n_10ms"], b["sem"]))
+    for name, q in cloud["cloud_round"]["regions"].items():
+        report("%s field: the final cloud is the end of its rounds" % name, q["x"] == p[name]["x"])
+    m = cloud["cloud"]["block_model"]
+    report("the clouds of the D2 line hold the whole tensor light shift, which the block model misses near zero field",
+           m["full"]["n_10ms"] - m["block"]["n_10ms"] > 3 * np.hypot(m["full"]["sem"], m["block"]["sem"]), "%.4f against %.4f" % (m["full"]["n_10ms"], m["block"]["n_10ms"]))
 chapter.refinement(HERE, plots.page_content())
 finish()

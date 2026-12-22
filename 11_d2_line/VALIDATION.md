@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The numerical parameters at the optima](#a-the-numerical-parameters-at-the-optima) · [B. The searches](#b-the-searches) · [C. The polarizabilities of 5P₃/₂](#c-the-polarizabilities-of-5p₃₂) · [References](#references)
+**Contents:** [A. The numerical parameters at the optima](#a-the-numerical-parameters-at-the-optima) · [B. The searches](#b-the-searches) · [C. The polarizabilities of 5P₃/₂](#c-the-polarizabilities-of-5p₃₂) · [D. The cloud](#d-the-cloud) · [References](#references)
 <!-- end contents -->
 
 ## A. The numerical parameters at the optima
@@ -51,9 +51,24 @@ A search can end in a minimum that is not the lowest. Table V11.2 therefore star
 
 No random search ends more than <!--v:random_below-->4<!--/v--> percent below the sweep. In the range from zero to 8 G one search in twelve finds the narrow minimum near 60 mG on each line. The others stop beside it, at zero field or at the upper end.
 
+All these searches hold f_A < 0. The opposite sign brings the F = 1 repumper near F = 1 → F′ = 1, where it would pump |1,0⟩, and the F = 2 repumper near F′ = 3. Of <!--v:mirrored_count-->16<!--/v--> searches with f_A > 0 the best ends at ⟨n⟩ = <!--v:mirrored_best-->3.1 × 10⁻²<!--/v-->.
+
 ## C. The polarizabilities of 5P₃/₂
 
 The scalar and the tensor polarizability at 1064 nm come from a sum over states ([`core/constants.py`](../core/constants.py)). Moving either by its standard deviation changes ⟨n⟩ at the two optima by at most <!--v:atomic_sd-->0.3<!--/v--> percent. The ratios of the light shifts measured in a deep trap at 1064 nm [1] give slightly different values. With them ⟨n⟩ changes by at most <!--v:atomic_held-->1.8<!--/v--> percent at the same tones, and by at most <!--v:atomic_set-->0.6<!--/v--> percent with the tones set again.
+
+## D. The cloud
+
+The searches of the cloud use the model of chapter 9 with fewer radii, fewer axial levels and the quick evolution. On stored settings of the D1 line this version keeps the order of the points and the same minimum. The two best ends of the searches in each region of the field are followed with quantum trajectories. Up to two rounds of steps then move the better one, and a round moves it when a step lowers ⟨n⟩ by more than its standard error. On the D2 line the trajectories hold the whole tensor light shift, on 16 axial levels, and they also start from the optima on the axis. The final clouds of Table 11.5 hold 20,000 trajectories with a time step of 2 µs. On the D1 line they give ⟨n⟩ = <!--v:cloud_d1-->(1.70 ± 0.07) × 10⁻²<!--/v-->, against <!--v:cloud_ch10-->1.75 × 10⁻²<!--/v--> with the numerical parameters of chapter 10. Table V11.3 tests these numerical parameters on the D2 line, on the same 2,200 atoms.
+
+| Model | Finer parameters | Change of ⟨n⟩ between 7 and 10 ms |
+|---|---|---|
+| Block model | those of chapter 10: 128 radii, 32 levels, a step of 1 µs | <!--v:cloud_numerics-->−6 ± 4<!--/v--> percent |
+| Whole tensor light shift, at high field | 60 radii, 20 levels, a step of 1 µs | <!--v:cloud_finer-->−4 ± 5<!--/v--> percent |
+
+*Table V11.3. The numerical parameters of the cloud on the D2 line. The change is the paired difference, with its standard error.*
+
+The trajectories with the whole tensor term step the ground amplitudes alone ([Appendix D](APPENDIX.md#d-trajectories-with-the-whole-tensor-light-shift)). For atoms at rest they follow the master equation of the coherent model. In the moving cloud they give the same mean as trajectories of the whole state within the statistical error ([`core/test_ensemble.py`](../core/test_ensemble.py)).
 
 ## References
 

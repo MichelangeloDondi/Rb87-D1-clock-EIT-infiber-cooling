@@ -141,6 +141,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | [11.1](11_d2_line/README.md#the-excited-level-of-the-d2-line) | The four tones on the D2 line at its optimum near zero field, in the block model. |
 | [11.2](11_d2_line/README.md#the-magnetic-field) | The cooling against the magnetic field on the two lines, with the other settings searched again at each field. |
 | [11.3](11_d2_line/README.md#the-frequencies-of-the-two-modulators) | ⟨n⟩ after 10 ms against steps of the EOM frequency and of the AOM shift f_A, near zero field, relative to its value without steps. |
+| [11.4](11_d2_line/README.md#the-moving-cloud) | The moving cloud on both lines. |
 | [VT.1](theory/VALIDATION.md#the-two-level-atom) | The two-level atom. |
 | [VT.2](theory/VALIDATION.md#the-dressed-states) | The dressed states. |
 | [VT.3](theory/VALIDATION.md#the-excitation-spectrum) | The excitation spectrum of a weak probe. |
@@ -212,9 +213,12 @@ This index shows where to find each result of the study. It lists the chapters w
 | [10.3](10_trajectories/README.md#optimum) | The optimum of the trajectories, and the settings of the apparatus that realize it. |
 | [11.1](11_d2_line/README.md#the-excited-level-of-the-d2-line) | The two lines of ⁸⁷Rb for the clock pair and the four tones. |
 | [11.2](11_d2_line/README.md#the-optima-of-the-two-lines) | The lowest points of Fig. 11.2 on each line with every setting free, the field included. |
-| [11.3](11_d2_line/README.md#single-levels-and-the-tensor-light-shift) | ⟨n⟩ after 10 ms at the two optima of the D2 line with one feature left out, in the block model. |
+| [11.3](11_d2_line/README.md#emptying-of-10-at-high-field) | The light on \|1,0⟩ at the optima of Table 11.2. |
+| [11.4](11_d2_line/README.md#single-levels-and-the-tensor-light-shift) | ⟨n⟩ after 10 ms at the two optima of the D2 line with one feature left out, in the block model. |
+| [11.5](11_d2_line/README.md#the-moving-cloud) | The moving cloud after 10 ms on both lines, from 200/30 µK with every atom in \|1,−1⟩. |
 | [V11.1](11_d2_line/VALIDATION.md#a-the-numerical-parameters-at-the-optima) | ⟨n⟩ after 10 ms at the two optima of each line for each choice of the numerical parameters. |
 | [V11.2](11_d2_line/VALIDATION.md#b-the-searches) | The ends of the searches from random settings, against the lowest point of the sweep in the same range and the same model. |
+| [V11.3](11_d2_line/VALIDATION.md#d-the-cloud) | The numerical parameters of the cloud on the D2 line. |
 <!-- end tables -->
 
 ## Headings
@@ -288,6 +292,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Chapter 7 validation | [7](07_f1_interference/VALIDATION.md#chapter-7-validation) |
 | Chapter 8 validation | [8](08_cloud/VALIDATION.md#chapter-8-validation) |
 | Chapter 9 validation | [9](09_radial_motion/VALIDATION.md#chapter-9-validation) |
+| Choice of the line | [11](11_d2_line/README.md#choice-of-the-line) |
 | Clock-state light shifts and scattering | [3](03_d1_manifold/README.md#clock-state-light-shifts-and-scattering) · [4](04_eom_aom/README.md#clock-state-light-shifts-and-scattering) · [5](05_stark_zeeman/README.md#clock-state-light-shifts-and-scattering) · [6](06_second_dark_state/README.md#clock-state-light-shifts-and-scattering) · [7](07_f1_interference/README.md#clock-state-light-shifts-and-scattering) · [8](08_cloud/README.md#clock-state-light-shifts-and-scattering) · [9](09_radial_motion/README.md#clock-state-light-shifts-and-scattering) |
 | Closed forms of the Fano profiles of chapters 6 and 7 | [T](theory/four_paths.md#t28-closed-forms-of-the-fano-profiles-of-chapters-6-and-7) |
 | Closed forms versus master equation | [1](01_three_level/VALIDATION.md#closed-forms-versus-master-equation) |
@@ -307,11 +312,14 @@ This index shows where to find each result of the study. It lists the chapters w
 | D. Optimum search | [4](04_eom_aom/APPENDIX.md#d-optimum-search) |
 | D. Statistics | [10](10_trajectories/APPENDIX.md#d-statistics) |
 | D. The Breit–Rabi formula and the clock field | [T](theory/APPENDIX.md#d-the-breitrabi-formula-and-the-clock-field) |
+| D. The cloud | [11](11_d2_line/VALIDATION.md#d-the-cloud) |
+| D. Trajectories with the whole tensor light shift | [11](11_d2_line/APPENDIX.md#d-trajectories-with-the-whole-tensor-light-shift) |
 | D1 manifold | [3](03_d1_manifold/README.md#3-d1-manifold) |
 | Dark and bright states, and the interference of two paths | [T](theory/dark_states.md#t4-dark-and-bright-states-and-the-interference-of-two-paths) |
 | Dressed states and the Autler–Townes doublet | [T](theory/dark_states.md#t5-dressed-states-and-the-autlertownes-doublet) |
 | E. Optimum search | [3](03_d1_manifold/APPENDIX.md#e-optimum-search) |
 | E. Two excited states | [T](theory/APPENDIX.md#e-two-excited-states) |
+| Emptying of \|1,0⟩ at high field | [11](11_d2_line/README.md#emptying-of-10-at-high-field) |
 | F. Atomic data | [3](03_d1_manifold/APPENDIX.md#f-atomic-data) |
 | Fano profile | [1](01_three_level/README.md#fano-profile) · [2](02_lattice_motion/README.md#fano-profile) · [3](03_d1_manifold/README.md#fano-profile) · [4](04_eom_aom/README.md#fano-profile) · [5](05_stark_zeeman/README.md#fano-profile) · [6](06_second_dark_state/README.md#fano-profile) · [7](07_f1_interference/README.md#fano-profile) · [8](08_cloud/README.md#fano-profile) · [9](09_radial_motion/README.md#fano-profile) · [10](10_trajectories/README.md#fano-profile) |
 | Fano profile and the two Λ systems | [6](06_second_dark_state/README.md#fano-profile-and-the-two-λ-systems) · [7](07_f1_interference/README.md#fano-profile-and-the-two-λ-systems) |
@@ -384,6 +392,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | The light shifts of the lattice | [T](theory/d1_line.md#t19-the-light-shifts-of-the-lattice) |
 | The magnetic field | [11](11_d2_line/README.md#the-magnetic-field) |
 | The model | [9](09_radial_motion/VALIDATION.md#the-model) |
+| The moving cloud | [11](11_d2_line/README.md#the-moving-cloud) |
 | The optima of the two lines | [11](11_d2_line/README.md#the-optima-of-the-two-lines) |
 | The optimum at high field | [T](theory/magnetic_field.md#t23-the-optimum-at-high-field) |
 | The optimum near zero field | [T](theory/magnetic_field.md#t21-the-optimum-near-zero-field) |
@@ -414,7 +423,6 @@ This index shows where to find each result of the study. It lists the chapters w
 | Two excited hyperfine levels, four paths | [T](theory/four_paths.md#t25-two-excited-hyperfine-levels-four-paths) |
 | Two-photon detuning and tolerances | [1](01_three_level/README.md#two-photon-detuning-and-tolerances) |
 | Validation of the quasi-static approximation | [10](10_trajectories/README.md#validation-of-the-quasi-static-approximation) |
-| Which line | [11](11_d2_line/README.md#which-line) |
 | Zeeman and Stark shifts | [5](05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) |
 | Zeeman sublevels | [T](theory/VALIDATION.md#zeeman-sublevels) |
 <!-- end headings -->
