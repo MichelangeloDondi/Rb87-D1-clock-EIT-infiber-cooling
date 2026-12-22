@@ -498,7 +498,7 @@ def chapters_figure(root):
     page.set_axis_off()
     page.set(xlim=(0, 17.8), ylim=(0, 8.8))
     sources = []
-    for i, (row, name) in enumerate(zip(rows, ("one atom on the fiber axis", "a cloud that moves through the core"))):
+    for i, (row, name) in enumerate(zip(rows, ("one atom on the fiber axis", "a cloud that fills the core"))):
         y0 = 4.62 - 4.4 * i
         page.text(0.35, y0 + 3.86, name, ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1.5)
         for j, c in enumerate(row):

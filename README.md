@@ -14,7 +14,7 @@ The D1 line is the model system (Fig. 2b). Its excited level has only two hyperf
 
 ![The three designs and their tolerance to the magnetic field](images/designs.png)
 
-*__Fig. 2. Three designs.__ (a) The design to build now. An EOM with two drives adds the F = 1 repumper and the pump to the control. The light that the AOM returns carries the F = 2 repumper and the probe. (b) The model system, with one drive on the EOM and no pump. (c) The long-term design, with the pump from a laser at 780 nm. The AOM frequencies are those of its drive at each optimum. (d) ⟨n⟩ of the moving cloud when the field along the fiber errs and every tone is held.*
+*__Fig. 2. Three designs.__ (a) The design to build now. An EOM with two drives adds the F = 1 repumper and the pump to the control. The light that the AOM returns carries the F = 2 repumper and the probe. (b) The model system, with one drive on the EOM and no pump. (c) The long-term design, with the pump from a laser at 780 nm. The AOM frequencies are those of its drive at each optimum. (d) ⟨n⟩ of the moving cloud against the error of the field along the fiber, with every tone held.*
 
 EIT cooling has brought trapped ions and neutral atoms in free-space standing waves near the motional ground state. It has also cooled atoms in optical lattices ([Sect. T.1](theory/two_level_atom.md#t1-motivation)). Inside a hollow-core fiber the measured benchmark is ⟨n⟩ = 0.25, reached by Raman sideband cooling of ⁸⁵Rb ([experiment](docs/APPLICATIONS.md#comparison-with-measured-raman-sideband-cooling)). This design proposes EIT cooling of the axial motion inside the fiber. Our group is also studying radial cooling with the control beam in the LP11 and LP21 modes of the fiber. One challenge is the radial trap frequency. It is much lower than the axial one, so the Lamb–Dicke regime is much harder to reach.
 
@@ -71,7 +71,7 @@ Chapters 11 to 13 follow the moving cloud on both lines, without a pump and with
 
 Raman sideband spectroscopy with 780 nm light can test these predictions inside the fiber ([sideband thermometry](docs/THERMOMETRY.md)). Its pulse reads only the atoms in |1,−1⟩. For the D2 design it gives <!--v:th_clouds_now-->0.7<!--/v--> times the ⟨n⟩ of all the atoms. With an ideal count, <!--v:th_atoms_now-->2.6 × 10³<!--/v--> atoms in |1,−1⟩ per point of the spectrum give ⟨n⟩ with a statistical uncertainty of ±<!--v:th_precision-->20<!--/v--> percent. The next measurements are the transport of the atoms into the core and their number and temperature there ([experimental steps](docs/APPLICATIONS.md#experimental-steps)).
 
-The calculation follows the atoms on bound radial orbits inside the radial cut, <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution ([which atoms](docs/LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)). In the cloud of chapter 10 <!--v:c10_trapped-->97.9<!--/v--> percent of them stay trapped during the cooling, and <!--v:c10_clock-->86<!--/v--> percent of those end in the clock pair. The standard error of ⟨n⟩ is <!--v:c10_sem-->2<!--/v--> percent there. Tests of the numerical parameters change it by at most <!--v:c10_change_max-->1.7<!--/v--> percent ([validation](chapters/10_trajectories/VALIDATION.md#numerical-parameters)).
+The calculation follows the atoms on bound radial orbits inside the radial cut, <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution ([which atoms](docs/LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)). The trap of chapter 10 keeps <!--v:c10_trapped-->97.9<!--/v--> percent of these atoms during the cooling. The standard error of ⟨n⟩ is <!--v:c10_sem-->2<!--/v--> percent there, and <!--v:c10_clock-->86<!--/v--> percent of the trapped atoms end in the clock pair. Tests of the numerical parameters change it by at most <!--v:c10_change_max-->1.7<!--/v--> percent ([validation](chapters/10_trajectories/VALIDATION.md#numerical-parameters)).
 
 ## Residual heating
 
@@ -85,7 +85,7 @@ Each remedy has a cost. A second laser at 795 nm or 780 nm needs its own lock, a
 
 ## Main assumptions
 
-The initial temperature after the transport, the returned power, the mode radius and the lattice power are not yet measured in the loaded fiber. Fig. 13 changes each of them in turn. The returned power weighs most on the design to build now. With half of it ⟨n⟩ rises by <!--v:tone_R25_d2-->+59<!--/v--> percent.
+The initial temperature after the transport, the returned power, the mode radius and the lattice power are not yet measured in the loaded fiber. Fig. 13 changes each of them in turn. The returned power weighs most on the design to build now. With half of it ⟨n⟩ rises by <!--v:tone_R25_d2-->59<!--/v--> percent.
 
 ![The change of the mean axial occupation when one assumption on the apparatus or on the start changes](images/assumptions.png)
 

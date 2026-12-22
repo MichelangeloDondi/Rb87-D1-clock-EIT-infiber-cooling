@@ -1151,7 +1151,7 @@ def cloud_cases_content(path):
         lost = [100 * row(word)["lines"][l]["lost_10ms"] for l in plain + tone]
         v["lost_" + key] = "%.1f to %.1f" % (min(lost), max(lost))
     for key, word in (("tone_R25_d2", "R = 0.25"), ("tone_R10_d2", "R = 0.1")):
-        v[key] = ("%+.0f" % step(row(word), "D2, second tone")).replace("-", "−")
+        v[key] = "%.0f" % step(row(word), "D2, second tone")
     rises = [step(row("R = 0.25"), l) for l in plain + tone]
     v["R25_range"] = "%.0f to %.0f" % (min(rises), max(rises))
     return v
