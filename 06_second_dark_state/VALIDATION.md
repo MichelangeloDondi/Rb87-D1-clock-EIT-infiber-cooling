@@ -32,6 +32,16 @@ Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->less th
 
 The largest relative change of a route is below <!--v:routes_largest-->3 × 10⁻⁷<!--/v-->. [`checks.py`](checks.py) also recomputes ⟨n⟩ after 10 ms at the stored settings of the optimum for 200/30 µK, and requires agreement with the stored value within 10⁻⁶.
 
+## Independent code
+
+[`core/published.py`](../core/published.py) recomputes the stationary state of this chapter with ten axial levels. It is written from scratch and uses none of the other modules. The table compares the two ([`core/test_published.py`](../core/test_published.py)).
+
+| Quantity | Largest difference |
+|---|---|
+| energies of the sixteen sublevels in the field and the lattice light | below 1 kHz |
+| stationary ⟨n⟩ | below 0.1 percent |
+| population of a ground sublevel | below 0.001 |
+
 ## Refinement of the field and the two-photon detuning
 
 The search of the optimum stops when its steps fall below 10 mG in the field and 0.2 kHz in δ_eff. The search is repeated with these two coordinates alone, starting from the minima of the stored scans. Its tolerances are <!--v:refine_B_tol-->1<!--/v--> mG and <!--v:refine_d_tol-->0.05<!--/v--> kHz (`run.py refine`, <!--v:refine_evals-->49<!--/v--> evaluations). The field moves from <!--v:refine_B0-->+52 mG<!--/v--> to <!--v:refine_B-->+54.8 mG<!--/v-->. The detuning δ_eff moves from <!--v:refine_d0-->−4.22<!--/v--> to <!--v:refine_d-->−1.02<!--/v--> kHz. The combined move <!--v:refine_sign-->lowers<!--/v--> ⟨n⟩ after 10 ms by <!--v:refine_change-->0.5<!--/v--> percent. The pages quote the optimum of the search, whose ⟨n⟩ is within this change of the refined one.

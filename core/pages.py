@@ -498,14 +498,17 @@ def sync_all(directory, content):
 
 
 def cloud_field_values(root):
-    """the moving cloud of the D1 line at high field against that near zero field (chapter 11): the ratio of <n> after 10 ms, and the atoms lost, with
-    <n> at the clock field with the pump of the second drive (chapter 13)"""
+    """the moving cloud of the D1 line at high field against that near zero field (chapter 11): the ratio of <n> after 10 ms, and the atoms lost, with the
+    largest change of <n> near zero field while the field errs by up to 20 mG, and <n> at the clock field with the pump of the second drive (chapter 13)"""
     from . import optimize as O
     q = O.load(os.path.join(root, "11_d2_line", "results"), "cloud.json")["points"]
     low, high = q["D1"]["cloud"], q["D1 high"]["cloud"]
     rows = O.load(os.path.join(root, "13_second_drive", "results"), "final.json")["lines"]["D1"]["rows"]
     tone = next(r for r in rows if r["name"] == "second tone on the EOM")
-    return dict(cloud_high_factor="%.1f" % (high["n_10ms"] / low["n_10ms"]), cloud_high_lost="%.1f" % (100 * high["lost_10ms"]),
+    held = O.load(os.path.join(root, "11_d2_line", "results"), "cloud_field.json")["clouds"]["D1"]
+    here = next(r for r in held if r["error_G"] == 0.0)["n_window"]
+    return dict(cloud_held="%.0f" % (100 * max(abs(r["difference"]) for r in held if abs(r["error_G"]) < 0.021) / here),
+                cloud_high_factor="%.1f" % (high["n_10ms"] / low["n_10ms"]), cloud_high_lost="%.1f" % (100 * high["lost_10ms"]),
                 cloud_low_lost="%.1f" % (100 * low["lost_10ms"]), pump_clock="(%.1f ± %.1f) × 10⁻²" % (100 * tone["n_10ms"], 100 * tone["sem"]))
 
 
@@ -1187,21 +1190,38 @@ def worth_content(path):
 
 
 def cloud_cases_content(path):
-    """the table and the values of the section "The mode radius, the lattice and the start" of docs/LIMITATIONS.md, from tools/cloud_cases.py"""
+    """the two tables and the values of the section "The mode radius, the lattice and the start" of docs/LIMITATIONS.md, from tools/cloud_cases.py: the clouds without
+    a pump, and those with the second tone on the EOM"""
     import config
     with open(path, encoding="utf-8") as f:
         rows = json.load(f)["rows"]
-    lines = list(rows[0]["lines"])
+    plain, tone = ("D1", "D2"), ("D1, second tone", "D2, second tone")
     pm_ = lambda q: "(%.2f ± %.2f) × 10⁻²" % (100 * q["n_10ms"], 100 * q["sem"])
-    out = ["| Case | depth | ω_z/2π | %s |" % " | ".join("%s line: ⟨n⟩, atoms lost" % l for l in lines), "|---|---|---|" + "---|" * len(lines)]
-    for r in rows:
-        out.append("| %s | %.2f mK | %.0f kHz | %s |" % (r["name"], 1e-3 * r["depth_uK"], r["axial_kHz"], " | ".join(
-            "%s, %.1f percent" % (pm_(r["lines"][l]), 100 * r["lines"][l]["lost_10ms"]) for l in lines)))
+
+    def table(names):
+        out = ["| Case | depth | ω_z/2π | D1 line: ⟨n⟩, atoms lost | D2 line: ⟨n⟩, atoms lost |", "|---|---|---|---|---|"]
+        for r in rows:
+            out.append("| %s | %.2f mK | %.0f kHz | %s |" % (r["name"].replace("the cloud of chapter 10", "none"), 1e-3 * r["depth_uK"], r["axial_kHz"], " | ".join(
+                "%s, %.1f percent" % (pm_(r["lines"][l]), 100 * r["lines"][l]["lost_10ms"]) for l in names)))
+        return "\n".join(out)
+
     # the changes of the mean between 7 and 10 ms, which fluctuates less than <n> after 10 ms on the same atoms
-    change = lambda word: up(100 * max(abs(r["lines"][l]["n_window"] / rows[0]["lines"][l]["n_window"] - 1) for r in rows if word in r["name"] for l in lines), 0)
-    return "\n".join(out), dict(guided_radius="%.1f ± %.1f" % config.GUIDED_RADIUS_MEASURED_UM, case_radius=change("mode radius"), case_power=change("lattice power"),
-                                case_state=change("evenly"), case_start=change("µK"), **{"case_lost_" + key: "%.1f" % (
-                                    100 * next(r["lines"]["D1"]["lost_10ms"] for r in rows if name in r["name"])) for key, name in (("cold", "100/15"), ("hot", "400/60"))})
+    step = lambda r, l: 100 * (r["lines"][l]["n_window"] / rows[0]["lines"][l]["n_window"] - 1)
+    change = lambda word, names: up(max(abs(step(r, l)) for r in rows if word in r["name"] for l in names), 0)
+    row = lambda word: next(r for r in rows if word in r["name"])
+    v = dict(guided_radius="%.1f ± %.1f" % config.GUIDED_RADIUS_MEASURED_UM)
+    for key, word in (("radius", "mode radius"), ("power", "lattice power"), ("state", "evenly"), ("start", "µK")):
+        v["case_" + key], v["tone_" + key] = change(word, plain), change(word, tone)
+    v.update(all_start=change("µK", plain + tone), all_state=change("evenly", plain + tone))
+    for key, word in (("cold", "100/15"), ("hot", "400/60")):
+        lost = [100 * row(word)["lines"][l]["lost_10ms"] for l in plain + tone]
+        v["lost_" + key] = "%.1f to %.1f" % (min(lost), max(lost))
+    for key, word in (("R25", "R = 0.25"), ("R10", "R = 0.1")):
+        for l, name in zip(plain + tone, ("case_%s_d1", "case_%s_d2", "tone_%s_d1", "tone_%s_d2")):
+            v[name % key] = ("%+.0f" % step(row(word), l)).replace("-", "−")
+    rises = [step(row("R = 0.25"), l) for l in plain + tone]
+    v["R25_range"] = "%.0f to %.0f" % (min(rises), max(rises))
+    return dict(cloud_cases=table(plain), cloud_cases_tone=table(tone)), v
 
 
 def estimates_content(path):
@@ -1286,7 +1306,8 @@ def headline_content(root):
         blocks["worth"] = worth_table
     cases = os.path.join(root, "images", "cloud_cases.json")
     if os.path.exists(cases):
-        blocks["cloud_cases"], more = cloud_cases_content(cases)
+        tables, more = cloud_cases_content(cases)
+        blocks.update(tables)
         worth_values.update(more)
     small = os.path.join(root, "images", "estimates.json")
     if os.path.exists(small):
@@ -1350,7 +1371,7 @@ def headline_content(root):
         values.update(d2_cloud="(%.1f ± %.1f) × 10⁻²" % (100 * c11[best2]["n_10ms"], 100 * c11[best2]["sem"]),
                       d2_cloud_field="near zero field" if best2.endswith("low") else "at high field",
                       d2_cloud_ratio="%.1f" % (c11[best2]["n_10ms"] / c11[best1]["n_10ms"]),
-                      cloud_high_factor=cloud_field_values(root)["cloud_high_factor"])
+                      **{k: v for k, v in cloud_field_values(root).items() if k in ("cloud_high_factor", "cloud_held")})
     for chapter, name, key in (("12_pump_laser", "pump, near zero field", "pump_laser_zero_d1_change"), ("12_pump_laser", "pump, clock field", "pump_laser_clock_d1"),
                                ("12_pump_laser", "pump, clock field", "pump_laser_clock_d2"), ("13_second_drive", "second tone on the EOM", "pump_tone_clock_d1")):   # the clouds with a pump on |1,0>
         results = os.path.join(root, chapter, "results")
@@ -1805,7 +1826,7 @@ def _setup_content(root):
     lost_text = lost_fraction
     rows = ["| approximation | where it holds | " + " | ".join("%s, %g/%g µK" % (st, T[0], T[1]) for st, T in starts) + " |",
             "|---|---|---|---|---|",
-            "| harmonic axial motion, %d levels below the depth | chapter 1, replaced by the %d bound states of the site from chapter 2 on | %s |"
+            "| harmonic axial motion, %d levels below the depth | chapter 1, replaced by the lowest %d bound states of the site from chapter 2 on | %s |"
             % (trap.bound_levels(), site.bound, col(lambda st, T: "⟨n⟩ = %.3f, in the site %.3f" % (trap.thermal_occupation(T[1]), lattice_n(T[1])))),
             "| Lamb–Dicke expansion, (2η)²(2⟨n⟩ + 1) ≪ 1, at the thermal ⟨n⟩ of the lattice site | the closed forms of the theory, while the master equation from chapter 1 on does not expand | %s |"
             % col(lambda st, T: "%.2f" % ((2 * eta) ** 2 * (2 * lattice_n(T[1]) + 1))),

@@ -9,7 +9,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from core import chapter, optimize                  # noqa: E402
+from core import chapter, optimize, published       # noqa: E402
 from core.checks import report, finish              # noqa: E402
 import plots                                         # noqa: E402
 
@@ -27,5 +27,16 @@ report("closed forms at eta/10 and Omega_p/Omega_c <= 0.03: the slowest rates ar
 real = [p for p in pts if p["eta_scale"] == 1.0 and p["kind"] == "ratio"]
 report("at the real eta the stationary <n> exceeds the closed form at every probe ratio", all(p["n_ss"] > p["n_ss_closed"] for p in real),
        "smallest excess %.3f" % min(p["n_ss"] / p["n_ss_closed"] for p in real))
+q, o = optimize.load(plots.RESULTS, "published.json"), optimize.load(plots.RESULTS, "optimum.json")
+here = published.chapter1(o)["n_ss"]
+report("an independent master equation gives the stationary <n> of the optimum within 1e-4", rel(here, o["n_ss"]) < 1e-4 and rel(here, q["chapter1"]["n_ss"]) < 1e-6,
+       "%.6e against %.6e" % (here, o["n_ss"]))
+m, ion = published.morigi(), [published.calcium("y", r["pi"]) for r in q["calcium"]["y"]]
+report("the published simulation of EIT cooling: 99 percent in the ground level", abs(m["P0"] - 0.99) < 0.005 and rel(m["n_ss"], m["n_rate"]) < 0.05,
+       "%.4f, <n> %.4f against %.4f of its rate equation" % (m["P0"], m["n_ss"], m["n_rate"]))
+measured = published.CALCIUM["y"][2]
+report("the measured cooling time of one calcium ion lies between those of a pure and an impure weak beam", ion[0]["time_s"] < measured < ion[1]["time_s"]
+       and all(rel(a["time_s"], b["time_s"]) < 1e-6 for a, b in zip(ion, q["calcium"]["y"])),
+       "%.0f and %.0f us against %.0f us" % (1e6 * ion[0]["time_s"], 1e6 * ion[1]["time_s"], 1e6 * measured))
 chapter.standard(HERE, plots.MODEL, plots.page_content())
 finish()

@@ -272,6 +272,7 @@ The shared code:
 | [`core/search.py`](core/search.py) | the search of chapter 11, a compass round whose parabolas also give a joint step, which needs tens of evaluations |
 | [`core/ensemble.py`](core/ensemble.py) | the trajectories of chapter 10 at many settings, with fewer levels and radii, for the chapters that follow it |
 | [`core/pumping.py`](core/pumping.py) | the pump of \|1,0⟩ in the moving cloud, from an additional laser or from a second tone on the EOM |
+| [`core/published.py`](core/published.py) | a master equation written from scratch, which uses none of the other modules. It checks chapters 1 and 6 and reproduces two published results |
 | [`core/keep.py`](core/keep.py) | slow tables kept between runs in the temporary folder of the computer |
 | [`core/figures.py`](core/figures.py) | standard figures of every chapter, each with a record of the results it was drawn from |
 | [`core/pages.py`](core/pages.py) | generated tables and numbers of the chapter pages, of the README and of the pages in `docs/` |
@@ -288,7 +289,7 @@ The shared code:
 | [`tools/thermometry.py`](tools/thermometry.py) | the sideband thermometry of [`docs/THERMOMETRY.md`](docs/THERMOMETRY.md): the Raman spectrum of the cloud of chapter 10 before and after the cooling, and the ratio of its sidebands, with a self-test |
 | [`tools/optics.py`](tools/optics.py) | the searches, evaluations and figures of [`docs/OPTICS.md`](docs/OPTICS.md): the optima of the four configurations of the light, their heat per ground sublevel, their tolerances and their field windows, with a self-test |
 | [`tools/worth.py`](tools/worth.py) | the settings of chapters 4 to 10 followed in the quantum trajectories, with the computing time of each search ([the worth of each model](docs/CHAPTERS.md#worth-of-each-model)) |
-| [`tools/cloud_cases.py`](tools/cloud_cases.py) | the moving cloud for other mode radii, lattice powers and starts ([limitations](docs/LIMITATIONS.md#the-mode-radius-the-lattice-and-the-start)) |
+| [`tools/cloud_cases.py`](tools/cloud_cases.py) | the moving cloud for other mode radii, lattice powers, back-reflections and starts, without a pump and with the second tone ([limitations](docs/LIMITATIONS.md#the-mode-radius-the-lattice-and-the-start)) |
 | [`tools/estimates.py`](tools/estimates.py) | the size of six effects that no chapter includes ([limitations](docs/LIMITATIONS.md#small-omitted-effects)) |
 
 The slow test of the radial force runs with:

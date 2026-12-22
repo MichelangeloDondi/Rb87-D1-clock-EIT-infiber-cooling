@@ -14,7 +14,7 @@ At the same detuning and the same Rabi frequency the pump of the second drive is
 
 ## B. The atoms of the comparison
 
-The clouds of this chapter follow the atoms and the random numbers of the final clouds of [chapter 12](../12_pump_laser/README.md), 20,000 trajectories each on the D1 line and 8,800 on the D2 line. The numerical parameters are those that [chapter 12](../12_pump_laser/VALIDATION.md#a-the-trajectories-with-fewer-levels-and-radii) compares with chapter 10. The standard error of a change follows from the pairs of trajectories, which share their atoms and random numbers. That between the two pumps adds the errors of the two clouds in quadrature, which overestimates it a little.
+The clouds of this chapter follow the atoms and the random numbers of the final clouds of [chapter 12](../12_pump_laser/README.md), 20,000 trajectories each on the D1 line and 8,800 on the D2 line. The numerical parameters are those that [chapter 12](../12_pump_laser/VALIDATION.md#a-the-trajectories-with-fewer-levels-and-radii) compares with chapter 10. The standard error of a change adds the errors of the two clouds in quadrature. The clouds share their atoms and random numbers, so that this overestimates it a little.
 
 ## Reproduction
 

@@ -14,6 +14,7 @@
     python run.py cloud_screen  results/cloud_screen.json   quantum trajectories at the best ends of these searches
     python run.py cloud_round   results/cloud_round.json    one round of the trajectories around the best points of the D2 line
     python run.py cloud_final   results/cloud.json      the moving cloud on both lines, with and without the full tensor light shift
+    python run.py cloud_field   results/cloud_field.json    the four clouds while the field differs from its value and every tone is held
 
 The model of the axis is that of chapter 7, on the D1 line and on the D2 line (core.d1.FieldProblem). The first
 search of the D2 line starts from the optima of the D1 line (block), and block then refines the lowest points of the sweep. The sweep solves the master equation on
@@ -716,8 +717,36 @@ def cloud_numerics():
     O.save(RESULTS, "cloud_numerics.json", dict(count=NUMERICS_COUNT, tests=out))
 
 
+FIELD_ERRORS_G = {"D1": (-0.04, -0.02, -0.01, 0.01, 0.02, 0.04), "D2 low": (-0.04, -0.02, -0.01, 0.01, 0.02, 0.04),
+                  "D1 high": (-1.0, -0.3, 0.3, 1.0), "D2 high": (-1.0, -0.3, 0.3, 1.0)}
+FIELD_ERROR_COUNT = {"D1": 4400, "D2": 2200}
+
+
+def cloud_field():
+    """the clouds of cloud_final() while the field along the fiber differs from its value by each of FIELD_ERRORS_G and every tone keeps its frequency and power:
+    FIELD_ERROR_COUNT trajectories each, on the same atoms with the same random numbers, and the paired change of the mean <n> between 7 and 10 ms"""
+    from core import pumping as PU                                  # its problem holds the tones while the field moves. The pump is off
+    out = {}
+    with Pool(WORKERS) as pool:
+        for name, q in O.load(RESULTS, "cloud.json")["points"].items():
+            line, x = q["line"], PU.without(q["x"])
+
+            def compute():
+                errors, count = (0.0,) + FIELD_ERRORS_G[name], FIELD_ERROR_COUNT[line]
+                res = EN.evaluate(None, [(PU.PumpProblem(line, field_error_G=e), x) for e in errors], count, CAMPAIGN + " field", pool, keep=True)
+                cld = EN.cloud(count, CAMPAIGN + " field", (EN.FAST_TENSOR if line == "D2" else EN.FAST)["levels"])
+                rows = []
+                for e, (s, arrays) in zip(errors, res):
+                    d, sem = EN.paired(cld, arrays, res[0][1], np.array(s["times_us"]), window=True)
+                    rows.append(dict(error_G=e, difference=d, difference_sem=sem, **_slim(s)))
+                return rows
+            out[name] = _unit("cloud_field_%s" % name.replace(" ", "_"), compute)
+    O.save(RESULTS, "cloud_field.json", dict(count=FIELD_ERROR_COUNT, clouds=out))
+
+
 STAGES = dict(block=block, sweep=sweep, tensor=tensor, minima=minima, random=random_starts, mirrored=mirrored, couplings=couplings, rf=rf, validation=validation, atomic_data=atomic_data,
-              cloud_search=cloud_search, cloud_screen=cloud_screen, cloud_round=cloud_round, cloud_final=cloud_final, cloud_numerics=cloud_numerics)
+              cloud_search=cloud_search, cloud_screen=cloud_screen, cloud_round=cloud_round, cloud_final=cloud_final, cloud_numerics=cloud_numerics,
+              cloud_field=cloud_field)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

@@ -10,6 +10,8 @@
     python run.py reach         results/reach.json      the cloud with a pump that is resonant at every distance from the axis
     python run.py block         results/block.json      the cloud of the D2 line with the pump in the block model of chapter 11, against the whole tensor light shift
     python run.py numerics      results/numerics.json   the clouds with the pump at the clock field with finer numerical parameters
+    python run.py direction     results/direction.json  the cloud of the D1 line with the pump on the way from the settings of the search to the optimum that one atom
+                                                        on the axis has with the pump
 
 The cloud is that of core.ensemble: the quantum trajectories of chapter 10 at the optimum of chapter 10 (D1 line) or of chapter 11 (D2 line, with the
 whole tensor light shift). The maps and the searches rank their points by the mean <n> between 7 and 10 ms, which fluctuates less than <n> after 10 ms
@@ -300,13 +302,32 @@ def numerics(lines=LINES):
     store("numerics.json", FINAL_COUNT, "lines", out)
 
 
+WAY, WAY_COUNT = (-0.33, 0.0, 0.33, 0.67, 1.0), 4400
+
+
+def direction():
+    """WAY_COUNT trajectories of the cloud of the D1 line with the pump at the clock field at points of the straight line in the coordinates of the search from its end (0)
+    to the optimum of one atom on the axis with the pump (docs/OPTICS.md), moved as the optimum without the pump moves from the axis (chapter 7) to the cloud
+    (chapter 10) (1). The rounds of search() start from the settings without the pump, and one atom on the axis asks for a larger detuning with the pump"""
+    pump, x = next((pump, x) for name, _, _, pump, x in clouds("D1") if name == "pump, " + CLOCK)
+    axis = np.array(O.load(os.path.join(ROOT, "tools", "optics_results", "present_pump"), "optimum.json")["x"], float)
+    seven = np.array(O.load(os.path.join(ROOT, "07_f1_interference", "results"), "optimum.json")["refinement"]["x"], float)
+    end = x.copy()
+    end[:5] = axis[:5] + base("D1")[:5] - seven[:5]
+    points = [x + w * (end - x) for w in WAY]
+    with Pool(WORKERS) as pool:
+        rows = unit("direction_D1", lambda: [dict(way=w, x=y.tolist(), **short(s)) for w, y, s in zip(WAY, points, EN.evaluate(
+            PU.PumpProblem("D1", "laser", pump), points, WAY_COUNT, CAMPAIGN + " search", pool))])
+    O.save(RESULTS, "direction.json", dict(count=WAY_COUNT, pump=pump, rows=rows))
+
+
 def headline(rows, what):
     """the row of the chapter on the README: the lowest cloud"""
     q = min(rows, key=lambda r: r["n_10ms"])
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what=what))
 
 
-STAGES = dict(map=cloud_map, search=search, final=final, field=field, reach=reach, block=block, numerics=numerics)
+STAGES = dict(map=cloud_map, search=search, final=final, field=field, reach=reach, block=block, numerics=numerics, direction=direction)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

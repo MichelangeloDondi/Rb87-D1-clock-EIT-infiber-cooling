@@ -2,7 +2,7 @@
 
 [← README](../README.md) · [Approximations](APPROXIMATIONS.md) · [Measurements](MEASUREMENT.md) · [Index](../INDEX.md)
 
-The predictions rest mainly on the polarizations and the mode profiles of the light inside the fiber. They also depend on state preparation, the initial temperature distribution and the selection of bound atoms. The final section lists effects omitted from all eleven models.
+The predictions rest mainly on the polarizations and the mode profiles of the light inside the fiber. They also depend on state preparation, the initial temperature distribution and the selection of bound atoms. The last sections list the effects that every model omits.
 
 ## Main assumptions
 
@@ -51,30 +51,63 @@ With the cut at the wall ⟨n⟩ after 10 ms of chapter 9 <!--v:c9_cut_effect-->
 | **Technical heating** | The model has no technical heating. Fluctuations of the lattice intensity at twice the axial frequency heat the axial motion at the rate π²ν²S(2ν) times its energy. Here ν = ω_z/2π and S is the one-sided spectrum of the relative intensity noise [1]. At −115 dB/Hz near 600 kHz this adds about 1.5 quanta per second near the axial ground level, which the cooling must remove. [Sideband thermometry](THERMOMETRY.md#lattice-noise-and-parametric-heating) gives the levels of intensity and phase noise that raise the stationary ⟨n⟩ by a tenth. A beat between the fundamental and higher-order guided modes of the lattice would change the depth from site to site along the fiber |
 | **A field across the fiber** | A transverse field tilts the quantization axis. The model rotates the polarizations of the tones about the field but keeps the emission pattern of π and σ decay about the fiber axis. The complete D1 decay of each excited state is isotropic either way. The recoil that goes with one decay branch is not, and it is correlated with the sublevel the atom reaches. The averages across the fiber of chapters 6 and 7 also compute 20 axial levels and scale them to 46 by their ratio at zero tilt. Their tolerances to a transverse field and to isotropic field noise are therefore model estimates. Each field node starts the atom in the named state of its own quantization axis, as a slow preparation that follows the field would |
 | **The axial state of a moving atom** | In chapter 10 the depth of the site of an atom changes as it moves across the core. Its axial state keeps the amplitude of each level, carried to the level of the same index at the new depth. This assumes that the change is adiabatic between two emissions. The couplings that the change of depth induces between levels of equal parity are not computed |
-| **The back-reflection** | Every optimum of the D1 line from chapter 4 on sits at the largest back-reflection allowed, R = <!--v:R_max-->0.5<!--/v-->. This rests on the efficiencies of the double pass and of the coupling back into the fiber ([Design choices](../DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift)). The configurations that separate the probe and the control before the fiber need no back-reflection. [The planned chapter on these configurations](../planned/24_separated_probe_control.md) compares them with the back-reflection |
+| **The back-reflection** | Every optimum of the D1 line from chapter 4 on sits at the largest back-reflection allowed, R = <!--v:R_max-->0.5<!--/v-->. This rests on the efficiencies of the double pass and of the coupling back into the fiber ([Design choices](../DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift)). At R = 0.25 and the same other settings ⟨n⟩ of the moving clouds rises by <!--v:R25_range-->14 to 59<!--/v--> percent ([below](#the-mode-radius-the-lattice-and-the-start)). The configurations that separate the probe and the control before the fiber need no back-reflection. [The planned chapter on these configurations](../planned/24_separated_probe_control.md) compares them with the back-reflection |
 | **Field noise** | The averages over the field noise of chapters 6 and 7 hold the field constant during each 10 ms of cooling. This describes drifts and noise slower than the cooling. Noise at the line frequency changes within one cooling and needs a field that varies in the master equation. Whether the tones follow the field or keep their laboratory frequencies changes ⟨n⟩ by at most <!--v:held_max-->1.0<!--/v--> percent within ±30 mG of the optimum. The same holds for its averages over a noise of up to 10 mG rms |
 | **The searches** | Each search stops when no step lowers log⟨n⟩ by more than 10⁻⁴. Its tolerances place an optimum to a few tenths of a percent in ⟨n⟩ and its field to about 10 mG. This is less than the approximations above, so that the pages give ⟨n⟩ at an optimum to two significant figures. Each chapter begins its search at the optimum of the previous one. Chapters 6 and 7 also search from other starting points, which find the [second field configuration](../DESIGN.md#two-field-configurations) |
 | **The scans in two-photon detuning** | The tolerance panels of the optimum figure of each chapter move the two-photon detuning with the other search coordinates held. The optical powers therefore change by a few percent along the scan. Chapter 7 also shows the scan at fixed laboratory powers, which is steeper. The other chapters show only the first |
 
 ## The mode radius, the lattice and the start
 
-The clouds of the study rest on numbers of the apparatus that are known only roughly. The table changes one of them at a time at the optimum of each line. The tones are set again on the light shifts and the axial frequency of each case, as a calibration in the laboratory would. A mode of 17 µm vanishes 23.3 µm from the axis, inside the core, and an atom beyond that distance counts as lost.
+The clouds of the study rest on numbers of the apparatus that are known only roughly. The two tables change one of them at a time. The tones are set again on the light shifts and the axial frequency of each case, as a calibration in the laboratory would. Another back-reflection R keeps the probe ratio as well, through the index of the EOM. A mode of 17 µm vanishes 23.3 µm from the axis, inside the core, and an atom beyond that distance counts as lost.
 
 <!-- begin cloud_cases -->
 | Case | depth | ω_z/2π | D1 line: ⟨n⟩, atoms lost | D2 line: ⟨n⟩, atoms lost |
 |---|---|---|---|---|
-| the cloud of chapter 10 | 0.54 mK | 301 kHz | (1.82 ± 0.16) × 10⁻², 2.3 percent | (6.71 ± 0.45) × 10⁻², 5.2 percent |
+| none | 0.54 mK | 301 kHz | (1.82 ± 0.16) × 10⁻², 2.3 percent | (6.71 ± 0.45) × 10⁻², 5.2 percent |
 | mode radius 17 µm | 0.67 mK | 337 kHz | (1.68 ± 0.13) × 10⁻², 0.8 percent | (6.37 ± 0.39) × 10⁻², 3.1 percent |
 | mode radius 21 µm | 0.44 mK | 273 kHz | (1.71 ± 0.13) × 10⁻², 3.5 percent | (5.52 ± 0.36) × 10⁻², 8.7 percent |
 | lattice power × 0.8 | 0.43 mK | 269 kHz | (1.94 ± 0.17) × 10⁻², 3.2 percent | (6.46 ± 0.44) × 10⁻², 7.7 percent |
 | lattice power × 1.25 | 0.67 mK | 337 kHz | (1.91 ± 0.20) × 10⁻², 0.9 percent | (5.93 ± 0.33) × 10⁻², 3.4 percent |
+| back-reflection R = 0.25 | 0.54 mK | 301 kHz | (2.00 ± 0.16) × 10⁻², 2.1 percent | (7.84 ± 0.50) × 10⁻², 5.0 percent |
+| back-reflection R = 0.1 | 0.54 mK | 301 kHz | (2.53 ± 0.17) × 10⁻², 2.0 percent | (10.80 ± 0.62) × 10⁻², 5.9 percent |
 | start at 100/15 µK | 0.54 mK | 301 kHz | (1.78 ± 0.14) × 10⁻², 0.2 percent | (5.60 ± 0.34) × 10⁻², 1.3 percent |
 | start at 400/60 µK | 0.54 mK | 301 kHz | (2.08 ± 0.17) × 10⁻², 7.4 percent | (6.87 ± 0.45) × 10⁻², 11.2 percent |
 | start spread evenly over the eight sublevels | 0.54 mK | 301 kHz | (1.65 ± 0.12) × 10⁻², 2.1 percent | (6.30 ± 0.45) × 10⁻², 6.2 percent |
 | start spread evenly over F = 2 | 0.54 mK | 301 kHz | (1.56 ± 0.12) × 10⁻², 2.3 percent | (6.13 ± 0.39) × 10⁻², 6.5 percent |
 <!-- end cloud_cases -->
 
-The mode radius of 19 µm holds for the light at 1064 nm and for the cooling light. The mode of the fiber was measured at <!--v:guided_radius-->18.7 ± 0.8<!--/v--> µm for 1064 nm ([Apparatus](APPARATUS.md#the-guided-mode)). At 780 to 795 nm it is expected to be close to that value, since the guided mode of a hollow core follows its diameter. The changes that follow are those of ⟨n⟩ averaged between 7 and 10 ms, which fluctuates less than the values of the table. A radius of 17 or 21 µm changes ⟨n⟩ by <!--v:case_radius-->13<!--/v--> percent at most, and a lattice power 20 percent lower or 25 percent higher by <!--v:case_power-->26<!--/v--> percent at most. The temperature of the start changes it by up to <!--v:case_start-->32<!--/v--> percent. It decides the losses, from <!--v:case_lost_cold-->0.2<!--/v--> percent of the atoms at 100/15 µK to <!--v:case_lost_hot-->7.4<!--/v--> percent at 400/60 µK on the D1 line. The starting sublevel changes ⟨n⟩ by <!--v:case_state-->9<!--/v--> percent at most.
+*Table. The clouds without a pump at the optimum of each line, the D1 line near zero field and the D2 line at high field.*
+
+<!-- begin cloud_cases_tone -->
+| Case | depth | ω_z/2π | D1 line: ⟨n⟩, atoms lost | D2 line: ⟨n⟩, atoms lost |
+|---|---|---|---|---|
+| none | 0.54 mK | 301 kHz | (2.14 ± 0.18) × 10⁻², 2.7 percent | (3.41 ± 0.19) × 10⁻², 3.5 percent |
+| mode radius 17 µm | 0.67 mK | 337 kHz | (2.94 ± 0.32) × 10⁻², 1.4 percent | (4.66 ± 0.26) × 10⁻², 1.6 percent |
+| mode radius 21 µm | 0.44 mK | 273 kHz | (2.19 ± 0.20) × 10⁻², 4.9 percent | (4.01 ± 0.29) × 10⁻², 6.8 percent |
+| lattice power × 0.8 | 0.43 mK | 269 kHz | (2.19 ± 0.20) × 10⁻², 4.1 percent | (3.97 ± 0.23) × 10⁻², 5.1 percent |
+| lattice power × 1.25 | 0.67 mK | 337 kHz | (2.41 ± 0.20) × 10⁻², 1.4 percent | (4.39 ± 0.22) × 10⁻², 1.7 percent |
+| back-reflection R = 0.25 | 0.54 mK | 301 kHz | (2.96 ± 0.27) × 10⁻², 2.7 percent | (5.85 ± 0.28) × 10⁻², 3.3 percent |
+| back-reflection R = 0.1 | 0.54 mK | 301 kHz | (4.37 ± 0.27) × 10⁻², 2.6 percent | (11.15 ± 0.45) × 10⁻², 5.2 percent |
+| start at 100/15 µK | 0.54 mK | 301 kHz | (1.55 ± 0.13) × 10⁻², 0.4 percent | (4.28 ± 0.27) × 10⁻², 0.8 percent |
+| start at 400/60 µK | 0.54 mK | 301 kHz | (3.52 ± 0.34) × 10⁻², 9.5 percent | (3.58 ± 0.23) × 10⁻², 8.7 percent |
+| start spread evenly over the eight sublevels | 0.54 mK | 301 kHz | (2.67 ± 0.23) × 10⁻², 3.6 percent | (3.48 ± 0.20) × 10⁻², 3.8 percent |
+| start spread evenly over F = 2 | 0.54 mK | 301 kHz | (2.56 ± 0.22) × 10⁻², 3.5 percent | (3.80 ± 0.27) × 10⁻², 4.1 percent |
+<!-- end cloud_cases_tone -->
+
+*Table. The clouds with the second tone on the EOM at the clock field ([chapter 13](../13_second_drive/README.md)).*
+
+The mode radius of 19 µm holds for the light at 1064 nm and for the cooling light. The mode of the fiber was measured at <!--v:guided_radius-->18.7 ± 0.8<!--/v--> µm for 1064 nm ([Apparatus](APPARATUS.md#the-guided-mode)). At 780 to 795 nm it is expected to be close to that value, since the guided mode of a hollow core follows its diameter. The table gives the largest change of ⟨n⟩ in each group of cases. It is that of ⟨n⟩ averaged between 7 and 10 ms, which fluctuates less than the values above.
+
+| Change of the apparatus or of the start | No pump, both lines | Second tone, both lines |
+|---|---|---|
+| mode radius of 17 or 21 µm | <!--v:case_radius-->13<!--/v--> percent | <!--v:tone_radius-->48<!--/v--> percent |
+| lattice power × 0.8 or × 1.25 | <!--v:case_power-->26<!--/v--> percent | <!--v:tone_power-->22<!--/v--> percent |
+| start at half or twice the temperatures | <!--v:case_start-->32<!--/v--> percent | <!--v:tone_start-->68<!--/v--> percent |
+| another starting sublevel | <!--v:case_state-->9<!--/v--> percent | <!--v:tone_state-->18<!--/v--> percent |
+| R = 0.25, on the D1 and the D2 line | <!--v:case_R25_d1-->+19<!--/v--> and <!--v:case_R25_d2-->+14<!--/v--> percent | <!--v:tone_R25_d1-->+30<!--/v--> and <!--v:tone_R25_d2-->+59<!--/v--> percent |
+| R = 0.1, on the D1 and the D2 line | <!--v:case_R10_d1-->+60<!--/v--> and <!--v:case_R10_d2-->+52<!--/v--> percent | <!--v:tone_R10_d1-->+123<!--/v--> and <!--v:tone_R10_d2-->+205<!--/v--> percent |
+
+The temperature of the start decides the losses. They are <!--v:lost_cold-->0.2 to 1.3<!--/v--> percent of the atoms at 100/15 µK and <!--v:lost_hot-->7.4 to 11.2<!--/v--> percent at 400/60 µK. With less returned light the laser needs a larger index of the EOM for the same probe, and the F = 2 repumper weakens. The other settings are those found at R = 0.5, so that a new search at each R would recover a part of the rise.
 
 ## Small omitted effects
 

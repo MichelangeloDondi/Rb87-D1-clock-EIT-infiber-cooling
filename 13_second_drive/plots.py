@@ -132,7 +132,7 @@ def drives_block(d):
     row = lambda name, f: "| %s | %s | %s |" % (name, minus(f(*q["D1"])), minus(f(*q["D2"])))
     return "\n".join(["| | D1 line | D2 line |", "|---|---|---|",
                       row("first drive f_EOM, index β", lambda m, r: "%.0f MHz, %.3f" % (m["eom_MHz"], m["beta"])),
-                      row("second drive f₂, index β₂", lambda m, r: "%.0f MHz, %.4f" % (m["second_tone_MHz"], m["second_beta"])),
+                      row("second drive f₂, index β₂", lambda m, r: "%.0f MHz, %.3f" % (m["second_tone_MHz"], m["second_beta"])),
                       row("AOM: drive frequency", lambda m, r: "%.0f MHz" % (abs(m["aom_MHz"]) / 2)),
                       row("power that the control loses to the second drive", lambda m, r: "%.2g percent" % (100 * (1 - m["carrier_depletion"]))),
                       row("lines kept in the model", lambda m, r: "%d" % m["lines"]),
@@ -143,7 +143,7 @@ HARDWARE = {"without the pump": "none", "pump laser": "a laser, its lock and a c
 
 
 def change(b):
-    """the change of <n> (percent) of the cloud b from the one without the pump, with its standard error from the pairs of trajectories"""
+    """the change of <n> (percent) of the cloud b from the one without the pump, with the standard errors of the two clouds added in quadrature"""
     a = b["n_10ms"] - b["difference"]
     return minus("%+.0f ± %.0f" % (100 * b["difference"] / a, 100 * b["difference_sem"] / a))
 
@@ -162,7 +162,9 @@ def options_block(d):
 
 def page_values(d):
     from core import optics as OP
-    v = dict(raman_max="%g" % (100 * OP.RAMAN_MAX), floor="10%s" % str(int(round(-2 * np.log10(OP.FLOOR)))).translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")))
+    near = {line: {r["name"]: r["n_window"] for r in d["check"]["lines"][line]} for line in run.LINES}
+    third = [near[line]["power × 1/3"] / near[line]["at the settings of the laser"] - 1 for line in run.LINES]
+    v = dict(third_d1="%.0f" % (100 * np.mean(third)), raman_max="%g" % (100 * OP.RAMAN_MAX), floor="10%s" % str(int(round(-2 * np.log10(OP.FLOOR)))).translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")))
     for line in run.LINES:
         low = line.lower()
         r = rows_of(d, line)

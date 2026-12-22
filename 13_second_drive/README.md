@@ -28,7 +28,7 @@ The carrier (0, 0) is the control and the line (0, +1) is the pump. The frequenc
 | | D1 line | D2 line |
 |---|---|---|
 | first drive f_EOM, index β | 7791 MHz, 0.530 | 7033 MHz, 0.367 |
-| second drive f₂, index β₂ | 5978 MHz, 0.2347 | 6616 MHz, 0.0976 |
+| second drive f₂, index β₂ | 5978 MHz, 0.235 | 6616 MHz, 0.098 |
 | AOM: drive frequency | 478 MHz | 99 MHz |
 | power that the control loses to the second drive | 2.7 percent | 0.48 percent |
 | lines kept in the model | 46 | 30 |
@@ -75,4 +75,4 @@ On the D1 line the cloud without a pump stays the coldest where the field holds 
 - **Second tone.** A synthesizer near <!--v:f2_d1-->5978<!--/v--> MHz on the D1 line or <!--v:f2_d2-->6616<!--/v--> MHz on the D2 line, a microwave combiner and the modulator already in place. The pump follows the laser frequency by itself, since both come from one laser.
 - **Laser.** Its frequency and power are free, and on the other line a filter removes its reflection. It needs a lock and a combiner before the fiber.
 - **Field.** Coils that give a few gauss along the fiber take the place of a magnetic shield.
-- **Common need.** Both pumps need pure σ⁻ light, since a σ⁺ component drives |1,−1⟩ on resonance ([omitted effects](../12_pump_laser/README.md#omitted-effects)).
+- **Common need.** Both pumps need pure σ⁻ light, since a σ⁺ component drives |1,−1⟩ near resonance ([omitted effects](../12_pump_laser/README.md#omitted-effects)). A weaker pump relaxes this need. At a third of its power ⟨n⟩ rises by about <!--v:third_d1-->15<!--/v--> percent on both lines (Fig. 13.3b).

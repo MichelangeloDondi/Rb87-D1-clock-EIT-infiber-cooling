@@ -6,7 +6,8 @@
     python run.py validation    results/validation*.json    convergence and independent routes at the optimum
     python run.py transfer      results/transfer.json       <n> after 10 ms from each start at the settings of the default optimum
     python run.py slowest       results/slowest.json        the slowest relaxation rate against the number of axial levels
-    python run.py               all six, in this order
+    python run.py published     results/published.json      an independent master equation at the optimum, and for two published results of EIT cooling
+    python run.py               all seven, in this order
 
 The map, the optimum and the validation are those of core/optimize.py, for the three-level model of core/threelevel.py, and each is computed
 for the three starts of core/parameters.py (default, colder, hotter); a stage can be restricted to one start, as in "python run.py
@@ -24,7 +25,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from core import threelevel as T, optimize, parameters as par          # noqa: E402
+from core import published, threelevel as T, optimize, parameters as par          # noqa: E402
 
 MODEL = T.Model()
 RESULTS = os.path.join(HERE, "results")
@@ -63,10 +64,21 @@ def slowest(levels=(12, 20, 26), ratio=0.01687):
     optimize.save(RESULTS, "slowest.json", out)
 
 
+PI_SHARES = (1.0, float(np.cos(np.radians(35.0)) ** 2))              # the weak beam of the experiment as pure pi light, and with its polarization in the plane of
+                                                                     # the beam and the field, which enclose 125 degrees
+
+
+def independent():
+    """core.published at the optimum of the chapter and for the parameters of the two published results"""
+    out = dict(chapter1=published.chapter1(optimize.load(RESULTS, "optimum.json")), morigi=published.morigi(),
+               calcium={mode: [published.calcium(mode, pi) for pi in PI_SHARES] for mode in published.CALCIUM})
+    optimize.save(RESULTS, "published.json", out)
+
+
 STAGES = dict(map=lambda st: optimize.run_map(MODEL, RESULTS, st), optimum=lambda st: optimize.run_optimum(MODEL, RESULTS, st),
               validation=lambda st: optimize.run_validation(MODEL, RESULTS, st), transfer=lambda st: optimize.run_transfer(MODEL, RESULTS),
-              slowest=lambda st: slowest())
-ONCE = {"transfer", "slowest"}
+              slowest=lambda st: slowest(), published=lambda st: independent())
+ONCE = {"transfer", "slowest", "published"}
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ["benchmark"] + list(STAGES):

@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import config                                                                                    # noqa: E402
-from core import style, figures, pages, parameters, threelevel as T, optimize, trap, dressed, constants, spectrum  # noqa: E402
+from core import style, figures, pages, parameters, published, threelevel as T, optimize, trap, dressed, constants, spectrum  # noqa: E402
 from core import level_scheme as LS                                # noqa: E402
 from run import MODEL, RESULTS                                                         # noqa: E402
 
@@ -80,6 +80,19 @@ def source(name):
 
 def _scan_value(o, key, value):
     return next(q["n_10ms"] for q in o[key] if abs(q["value"] - value) < 1e-6)
+
+
+def published_block(q, o):
+    """(table, values) of the independent master equation and the two published results (results/published.json)"""
+    m, ion = q["morigi"], q["calcium"]
+    span = lambda rows, key, scale, digits: "%.*f to %.*f" % (digits, scale * rows[0][key], digits, scale * rows[1][key])
+    rows = [("Simulation of the proposal [1], population of the ground level", "99 percent", "%.1f percent" % (100 * m["P0"])),
+            ("The same, ⟨n⟩ of its rate equation", "%.4f" % m["n_rate"], "%.4f" % m["n_ss"]),
+            ("One ⁴⁰Ca⁺ ion [2, 3], mode at 1.62 MHz, cooling time", "%.0f µs" % (1e6 * published.CALCIUM["y"][2]), span(ion["y"], "time_s", 1e6, 0) + " µs"),
+            ("The same, ⟨n⟩ after the cooling", "%.2f" % published.CALCIUM["y"][3], span(ion["y"], "n_ss", 1.0, 3)),
+            ("The same ion, mode at 3.32 MHz, ⟨n⟩ after the cooling", "%.2f" % published.CALCIUM["z"][3], span(ion["z"], "n_ss", 1.0, 3))]
+    table = "\n".join(["| Result | Published | Independent master equation |", "|---|---|---|"] + ["| %s | %s | %s |" % r for r in rows])
+    return table, dict(independent=pages.bound(abs(q["chapter1"]["n_ss"] / o["n_ss"] - 1)), impurity="%.0f" % (ion["y"][1]["n_ss"] / ion["y"][0]["n_ss"]))
 
 
 def page_content():
@@ -142,6 +155,8 @@ def page_content():
     vblocks["slowest"] = ("![The slowest relaxation rate](../images/%s.png)\n\n*__Fig. V1.%d. The slowest relaxation rate.__ The slowest decay "
                           "rate of the populations against the number N of axial levels, at the lattice Lamb–Dicke parameter η and at η/10, "
                           "with W of Eq. (T.22) at each (dashed).*" % (FIGURES["slowest"][1], FIGURES["slowest"][0]))
+    vblocks["published"], more = published_block(optimize.load(RESULTS, "published.json"), o)
+    vvalues.update(more)
     ladder = max(abs(p["rates"][k] / p["W"] - (k + 1)) / (k + 1) for p in weak(0.03) for k in range(3))
     vvalues.update(slow_Delta="%g" % sl["Delta_MHz"], slow_ratio=readme["slow_ratio"], slow_closed=readme["slow_closed"])
     vvalues.update(eta_weak="%.4f" % (0.1 * b["eta"]), bench_Delta="%g" % b["Delta_MHz"], weak_ratio="%g" % b["weak_ratio"],

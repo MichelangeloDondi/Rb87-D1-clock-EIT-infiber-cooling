@@ -7,6 +7,10 @@ The study of one apparatus on both lines, from the three-level atom to the movin
 | Change | Where |
 |---|---|
 | The first page gives ⟨n⟩ on both lines, with the magnetic field held to some ten milligauss and without this need | [README](README.md) |
+| Independent code returns the stationary states of chapters 1 and 6. It also reproduces the simulation with which EIT cooling was proposed and the cooling time of the first experiment | [Validation of chapter 1](01_three_level/VALIDATION.md#independent-code-and-published-results), [chapter 6](06_second_dark_state/VALIDATION.md#independent-code) |
+| The clouds of chapter 11 are followed while the field errs and every tone is held | [Chapter 11](11_d2_line/README.md#tolerance-to-the-field) |
+| The cloud with the pump is followed toward the settings that one atom on the axis asks for | [Validation of chapter 12](12_pump_laser/VALIDATION.md#c-the-search-with-the-pump) |
+| The clouds with the second tone meet other mode radii, lattice powers and starts. All the final clouds meet a smaller back-reflection | [Limitations](docs/LIMITATIONS.md#the-mode-radius-the-lattice-and-the-start) |
 
 ## 0.9.2
 

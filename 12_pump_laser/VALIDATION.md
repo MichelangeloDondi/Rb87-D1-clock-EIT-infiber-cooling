@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The trajectories with fewer levels and radii](#a-the-trajectories-with-fewer-levels-and-radii) · [B. The pump in the trajectories](#b-the-pump-in-the-trajectories) · [C. The noise of the map](#c-the-noise-of-the-map) · [Reproduction](#reproduction)
+**Contents:** [A. The trajectories with fewer levels and radii](#a-the-trajectories-with-fewer-levels-and-radii) · [B. The pump in the trajectories](#b-the-pump-in-the-trajectories) · [C. The search with the pump](#c-the-search-with-the-pump) · [D. The noise of the map](#d-the-noise-of-the-map) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 ## A. The trajectories with fewer levels and radii
@@ -42,7 +42,25 @@ The tests of the module hold an atom at rest 6 µm from the axis and compare 400
 
 A second model checks the cloud of the D2 line with the pump. The block model of [chapter 11](../11_d2_line/README.md) keeps the part of the tensor light shift that is diagonal in m_J. It gives ⟨n⟩ = <!--v:block_d2-->(2.68 ± 0.05) × 10⁻²<!--/v--> between 7 and 10 ms, against <!--v:whole_d2-->(3.41 ± 0.05) × 10⁻²<!--/v--> with the whole term. The rest of the term thus raises ⟨n⟩ by <!--v:tensor_d2-->27<!--/v--> percent even at the clock field, where the Zeeman shift separates the sublevels that it links.
 
-## C. The noise of the map
+## C. The search with the pump
+
+The rounds of the search begin at the settings without the pump. For one atom on the axis the pump asks for a larger detuning and a weaker probe ([optics](../docs/OPTICS.md#cooling-at-each-optimum)). Table V12.3 follows the cloud of the D1 line on the straight way from the settings of this chapter to those of that atom. They are moved first by the step that the optimum without the pump takes from the axis to the cloud.
+
+<!-- begin direction -->
+| Part of the way | Δ/2π | Ω_p/Ω_c | δ_eff/2π | ⟨n⟩ between 7 and 10 ms | atoms lost |
+|---|---|---|---|---|---|
+| −0.33 | 33 MHz | 0.128 | −6 kHz | (2.63 ± 0.12) × 10⁻² | 2.5 percent |
+| 0 | 38 MHz | 0.113 | +8 kHz | (2.18 ± 0.11) × 10⁻² | 2.2 percent |
+| 0.33 | 43 MHz | 0.099 | +22 kHz | (2.41 ± 0.12) × 10⁻² | 2.8 percent |
+| 0.67 | 49 MHz | 0.086 | +37 kHz | (3.02 ± 0.17) × 10⁻² | 3.6 percent |
+| 1 | 55 MHz | 0.076 | +51 kHz | (4.19 ± 0.23) × 10⁻² | 4.3 percent |
+<!-- end direction -->
+
+*Table V12.3. The cloud of the D1 line with the pump at the clock field, <!--v:way_count-->4,400<!--/v--> trajectories at each point. The part 0 is the end of the search and the part 1 the moved optimum of one atom.*
+
+⟨n⟩ is lowest at the end of the search and <!--v:way_factor-->1.9<!--/v--> times higher at the other end of the way. The pump thus does not lead the cloud to a larger detuning. The narrow resonance must still meet the red sideband of atoms at many distances from the axis, and a weaker probe cools them more slowly.
+
+## D. The noise of the map
 
 A trajectory spends most of the time in the ground level and is hot for a short while after a photon has heated it. Its ⟨n⟩ at one time therefore fluctuates strongly. The map and the search rank their points by the mean of ⟨n⟩ between 7 and 10 ms, whose standard error is <!--v:window_sem-->0.6<!--/v--> times that of ⟨n⟩ after 10 ms. The cloud still cools a little in this interval. The mean over the points of the map is <!--v:window_bias-->1.07<!--/v--> times that of ⟨n⟩ after 10 ms, so that the ranking follows the quantity of Table 12.3.
 

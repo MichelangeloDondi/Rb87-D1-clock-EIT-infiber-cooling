@@ -74,7 +74,7 @@ A negative field is worse on both lines, by a factor of at least <!--v:neg_d1-->
 
 *Table 11.2. The lowest points of Fig. 11.2 on each line with every setting free, the field included. The values of ⟨n⟩, of 1 − P₀ and of the population are those after 10 ms from 200/30 µK with every atom in |1,−1⟩. Those of the D2 line hold the full tensor light shift. The drive frequency of the AOM is |f_A|/2, in a double pass.*
 
-The D1 line cools better at both fields. Near zero field ⟨n⟩ is <!--v:ratio_low-->3.9<!--/v--> times lower than on the D2 line, and at high field <!--v:ratio_high-->2.0<!--/v--> times. The D2 line is easier to build. Its F = 2 repumper sits below the control by the smaller hyperfine interval of 5P₃/₂, so that the AOM runs at <!--v:aom_d2-->99 to 109<!--/v--> MHz instead of <!--v:aom_d1-->488<!--/v--> MHz. The D2 line also needs less light back from the double pass. Its three optima have R = <!--v:R_d2_low-->0.31<!--/v-->, <!--v:R_d2_high-->0.20<!--/v--> and <!--v:R_d2_top-->0.09<!--/v-->, against the bound of 0.5 that the D1 line reaches.
+The D1 line cools better at both fields. Near zero field ⟨n⟩ is <!--v:ratio_low-->3.9<!--/v--> times lower than on the D2 line, and at high field <!--v:ratio_high-->2.0<!--/v--> times. The D2 line is easier to build. Its F = 2 repumper sits below the control by the smaller hyperfine interval of 5P₃/₂, so that the AOM runs at <!--v:aom_d2-->99 to 109<!--/v--> MHz instead of <!--v:aom_d1-->488<!--/v--> MHz. One atom on the axis also needs less light back from the double pass there. Its three optima have R = <!--v:R_d2_low-->0.31<!--/v-->, <!--v:R_d2_high-->0.20<!--/v--> and <!--v:R_d2_top-->0.09<!--/v-->, against the bound of 0.5 that the D1 line reaches. In the moving cloud the D2 line reaches this bound as well ([below](#the-moving-cloud)).
 
 Why does the D2 line cool less? In |1,−1⟩ itself its atoms stay at ⟨n⟩ = <!--v:n1m1_d2-->1.5 × 10⁻²<!--/v--> near zero field, against <!--v:n1m1_d1-->1.6 × 10⁻³<!--/v--> on the D1 line. The control and the probe reach |1′,0⟩, |0′,0⟩ and |3′,0⟩ from the same detuning as |2′,0⟩, and no superposition of the clock states is dark on all of these paths ([Sect. T.26](../theory/four_paths.md#t26-no-exact-dark-state)).
 
@@ -166,10 +166,32 @@ The two regions of the field differ on the two lines. On the D1 line the high fi
 
 The tensor light shift explains it. Near zero field it mixes excited sublevels whose m differ by two, so that the probe links |1,−1⟩ and |1,+1⟩. At <!--v:low_B-->64<!--/v--> mG these two lie less than 0.1 MHz apart, within the width of the narrow resonance. The dark state of |1,−1⟩ is then no longer dark. |1,0⟩ has no partner at m ± 2 in F = 1, and the atoms collect there. At the optimum that the block model finds near zero field, the whole tensor term raises ⟨n⟩ from <!--v:cloud_block_n-->(5.59 ± 0.25) × 10⁻²<!--/v--> to <!--v:cloud_full_n-->(9.70 ± 0.40) × 10⁻²<!--/v-->. The atoms in |1,−1⟩ fall from <!--v:cloud_block_home-->61<!--/v--> to <!--v:cloud_full_home-->19<!--/v--> percent, and those in |1,0⟩ rise to <!--v:cloud_full_zero-->68<!--/v--> percent. At tens of gauss the Zeeman shift separates the two sublevels.
 
+### Tolerance to the field
+
+The clouds of Table 11.5 hold the field at one value. Table 11.6 moves it along the fiber by a small error while every tone keeps its frequency and its power.
+
+<!-- begin cloud_field -->
+| Error of the field | −40 mG | −20 mG | −10 mG | +10 mG | +20 mG | +40 mG |
+|---|---|---|---|---|---|---|
+| D1 line, near zero field | +39 ± 7 percent | +12 ± 5 percent | 0 ± 5 percent | +4 ± 5 percent | +11 ± 5 percent | +235 ± 18 percent |
+| D2 line, near zero field | +29 ± 5 percent | +5 ± 5 percent | −1 ± 4 percent | 0 ± 4 percent | +9 ± 4 percent | +31 ± 4 percent |
+
+| Error of the field | −1 G | −0.3 G | +0.3 G | +1 G |
+|---|---|---|---|---|
+| D1 line, high field | +108 ± 12 percent | +3 ± 7 percent | −3 ± 7 percent | +44 ± 8 percent |
+| D2 line, high field | +26 ± 6 percent | +5 ± 5 percent | 0 ± 5 percent | +15 ± 5 percent |
+<!-- end cloud_field -->
+
+*Table 11.6. The change of ⟨n⟩ of the four clouds, averaged between 7 and 10 ms, when the field errs and every tone is held. The errors are those of the pairs of trajectories, <!--v:field_count_d1-->4,400<!--/v--> on the D1 line and <!--v:field_count_d2-->2,200<!--/v--> on the D2 line.*
+
+Near zero field an error of 20 mG changes ⟨n⟩ by at most <!--v:held_d1_20-->12<!--/v--> percent on the D1 line and <!--v:held_d2_20-->9<!--/v--> percent on the D2 line. An error of 40 mG raises it by up to <!--v:held_d1_40-->235<!--/v--> and <!--v:held_d2_40-->31<!--/v--> percent. At high field an error of 0.3 G changes ⟨n⟩ by no more than the statistical error. An error of 1 G, two to three percent of the field, raises it by up to <!--v:held_d1_high_1G-->108<!--/v--> percent on the D1 line and <!--v:held_d2_high_1G-->26<!--/v--> percent on the D2 line.
+
+These errors point along the fiber. [Chapter 7](../07_f1_interference/README.md#magnetic-field-robustness) computes a field across the fiber for one atom on the axis.
+
 ## Choice of the line
 
 - The D1 line cools better: <!--v:ratio_high-->2.0<!--/v--> to <!--v:ratio_low-->3.9<!--/v--> times for one atom on the axis, and <!--v:cloud_ratio-->3.8<!--/v--> times in the moving cloud.
-- On the D1 line the cloud cools best near zero field, where the field must hold to some ten milligauss. On the D2 line it cools best at tens of gauss, where |1,0⟩ stays nearly empty without a pump.
+- On the D1 line the cloud cools best near zero field, where the field must hold to about 20 mG. On the D2 line it cools best at tens of gauss, where |1,0⟩ stays nearly empty without a pump.
 - The D2 line is easier to build. Its AOM runs near 100 MHz, and its light can come from the 780 nm laser system of the magneto-optical trap.
 
 [Chapter 12](../12_pump_laser/README.md) empties |1,0⟩ with a further laser, which frees the choice of the field.

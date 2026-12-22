@@ -290,13 +290,24 @@ def finer_block(d):
     return "\n".join(out)
 
 
+def direction_block(d):
+    """the cloud of the D1 line with the pump on the way to the optimum that one atom on the axis has with the pump"""
+    p = PU.PumpProblem("D1", "laser", d["direction"]["pump"])
+    out = ["| Part of the way | Δ/2π | Ω_p/Ω_c | δ_eff/2π | ⟨n⟩ between 7 and 10 ms | atoms lost |", "|---|---|---|---|---|---|"]
+    for r in d["direction"]["rows"]:
+        s = p.describe(d1.FieldProblem.settings(p, np.array(r["x"][:7])))
+        out.append("| %s | %.0f MHz | %.3f | %s kHz | %s | %.1f percent |" % (minus("%g" % r["way"]), s["Delta_MHz"], s["ratio"], minus("%+.0f" % s["delta_eff_kHz"]),
+                                                                          pm(r["n_window"], r["sem_window"]), 100 * r["lost_10ms"]))
+    return "\n".join(out)
+
+
 def page_values(d):
     v = {}
     B = float(run.base("D1")[6])
     for line in run.LINES:
         q = PU.pump_cycle(line, B, trap.depth_MHz())
         low = line.lower()
-        v.update({"dark_" + low: "%.0f" % (1 / q["rates"][(1, -1)]), "photons_" + low: "%.1f" % q["photons"][0], "home_" + low: "%.0f" % (100 * q["ends"][0][(1, -1)])})
+        v.update({"dark_" + low: sci(1 / q["rates"][(1, -1)], 1), "photons_" + low: "%.1f" % q["photons"][0], "home_" + low: "%.0f" % (100 * q["ends"][0][(1, -1)])})
     axis = O.load(os.path.join(os.path.dirname(HERE), "images"), "optics.json")["configs"]            # one atom on the axis, docs/OPTICS.md
     p, x = EN.problem("D1"), run.base("D1")[:7]                           # where the narrow resonance meets the red sideband on the D1 line
     offset = lambda r: CL.local_resonance(p, x, r)["epsilon_kHz"]
@@ -350,17 +361,19 @@ def page_values(d):
     v.update(whole_d2=pm(whole["n_window"], whole["sem_window"]), block_d2=pm(half["n_window"], half["sem_window"]), tensor_d2="%.0f" % (100 * (whole["n_window"] / half["n_window"] - 1)))
     rows = [r for m in d["map"]["maps"].values() for r in m]
     v.update(window_sem="%.1f" % np.median([r["sem_window"] / r["sem"] for r in rows]), window_bias="%.2f" % (np.mean([r["n_window"] for r in rows]) / np.mean([r["n_10ms"] for r in rows])))
+    way = {r["way"]: r for r in d["direction"]["rows"]}
+    v.update(way_factor="%.1f" % (way[1.0]["n_window"] / way[0.0]["n_window"]), way_count="{:,}".format(d["direction"]["count"]))
     return v
 
 
 def page_content():
-    d = load("map", "final", "field", "reach", "block", "numerics")
+    d = load("map", "final", "field", "reach", "block", "numerics", "direction")
     nav = lambda page: pages.nav_block(HERE, page)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     values = page_values(d)
     content = {"README.md": (dict(nav=nav("README.md"), pumps=pumps_block(), result=result_block(d), settings=settings_block(d), reach=reach_block(d)), values),
                "APPENDIX.md": (dict(nav=nav("APPENDIX.md"), contents=contents("APPENDIX.md")), values),
-               "VALIDATION.md": (dict(nav=nav("VALIDATION.md"), contents=contents("VALIDATION.md"), fast=fast_block(d), finer=finer_block(d)), values)}
+               "VALIDATION.md": (dict(nav=nav("VALIDATION.md"), contents=contents("VALIDATION.md"), fast=fast_block(d), finer=finer_block(d), direction=direction_block(d)), values)}
     return pages.restrict(HERE, content)
 
 

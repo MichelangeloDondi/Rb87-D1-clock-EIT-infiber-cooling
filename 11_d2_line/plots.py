@@ -163,6 +163,42 @@ def cloud_block(d):
     return "\n".join(out)
 
 
+def error_text(e):
+    return minus("%+.0f mG" % (1e3 * e) if abs(e) < 0.1 else "%+g G" % e)
+
+
+def relative(rows, e):
+    """the change of the mean <n> between 7 and 10 ms and its standard error, in percent, of the cloud whose field errs by e"""
+    here, q = next(r for r in rows if r["error_G"] == 0.0)["n_window"], next(r for r in rows if r["error_G"] == e)
+    return 100 * q["difference"] / here, 100 * q["difference_sem"] / here
+
+
+def percent_text(change, sem):
+    return minus("%s ± %.0f percent" % ("0" if abs(change) < 0.5 else "%+.0f" % change, sem))
+
+
+def cloud_field_block(d):
+    """the changes of <n> when the field errs and every tone is held: one table for the clouds near zero field and one for those at high field"""
+    out = []
+    for keys in (("D1", "D2 low"), ("D1 high", "D2 high")):
+        errors = run.FIELD_ERRORS_G[keys[0]]
+        out += ["| Error of the field | %s |" % " | ".join(error_text(e) for e in errors), "|---|" + "---|" * len(errors)]
+        for k in keys:
+            out.append("| %s | %s |" % (dict(CLOUDS)[k], " | ".join(percent_text(*relative(d["cloud_field"]["clouds"][k], e)) for e in errors)))
+        out.append("")
+    return "\n".join(out[:-1])
+
+
+def cloud_field_values(d):
+    """the largest change of <n> of each cloud within an error of the field"""
+    out = {"field_count_" + line.lower(): "{:,}".format(d["cloud_field"]["count"][line]) for line in run.LINES}
+    for k, name in (("D1", "d1"), ("D2 low", "d2"), ("D1 high", "d1_high"), ("D2 high", "d2_high")):
+        for e in sorted({abs(e) for e in run.FIELD_ERRORS_G[k]}):
+            key = "held_%s_%s" % (name, ("%.0f" % (1e3 * e)) if e < 0.1 else ("%gG" % e).replace(".", ""))
+            out[key] = "%.0f" % max(abs(relative(d["cloud_field"]["clouds"][k], s * e)[0]) for s in (-1, 1))
+    return out
+
+
 def cloud_values(d):
     p = {k: d["cloud"]["points"][k]["cloud"] for k, _ in CLOUDS}
     n = {k: q["n_10ms"] for k, q in p.items()}
@@ -343,6 +379,7 @@ def page_values(d):
              v_coherent=up1(worst("coherent model, 12 levels, 4 nodes", twelve)), v_tensor=up1(worst("full tensor, 16 levels, 4 nodes", t12)))
     if "cloud" in d:
         v.update(cloud_values(d))
+        v.update(cloud_field_values(d))
         for key, q in (("cloud_numerics", d["cloud_numerics"]["tests"]["block model"]), ("cloud_finer", d["cloud_numerics"]["tests"]["whole tensor"])):
             v[key] = "%s ± %.0f" % (minus("%+.0f" % (100 * q["window_difference"] / q["fast"]["n_window"])), 100 * q["window_difference_sem"] / q["fast"]["n_window"])
     at = {(r["optimum"], r["case"], r["tones"]): r["n_10ms"] for r in d["atomic_data"]["rows"]}
@@ -371,12 +408,12 @@ def overlap(B_G):
 
 
 def page_content():
-    d = load("sweep", "tensor", "minima", "couplings", "rf", "validation", "atomic_data", "random", "mirrored", "cloud", "cloud_numerics")
+    d = load("sweep", "tensor", "minima", "couplings", "rf", "validation", "atomic_data", "random", "mirrored", "cloud", "cloud_numerics", "cloud_field")
     nav = lambda page: pages.nav_block(HERE, page)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     values = page_values(d)
     content = {"README.md": (dict(nav=nav("README.md"), lines=lines_block(), optima=optima_block(d), couplings=couplings_block(d), emptying=emptying_block(d),
-                                 **(dict(cloud=cloud_block(d)) if "cloud" in d else {})), values),
+                                 **(dict(cloud=cloud_block(d), cloud_field=cloud_field_block(d)) if "cloud" in d else {})), values),
                "APPENDIX.md": (dict(nav=nav("APPENDIX.md"), contents=contents("APPENDIX.md")), values),
                "VALIDATION.md": (dict(nav=nav("VALIDATION.md"), contents=contents("VALIDATION.md"), numerics=numerics_block(d), random=random_block(d)), values)}
     return pages.restrict(HERE, content)                       # each page quotes the values it marks

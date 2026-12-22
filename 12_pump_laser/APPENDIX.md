@@ -32,6 +32,6 @@ On the D1 line without field and lattice, |1′,−1⟩ decays to |1,−1⟩ and
 
 ## C. The coordinates of the search
 
-The detuning of the pump is that from |1,0⟩ → |1′,−1⟩ on the axis, with the shifts of the lattice and the field. A step of the other settings therefore leaves the pump on the same shell of the core. Its power is searched on a logarithmic scale. The frequency of the acousto-optic modulator and the back-reflection stay at their values without the pump, and the field at that of the map. On the D2 line the trajectories hold the whole tensor light shift ([Appendix 11](../11_d2_line/APPENDIX.md#d-trajectories-with-the-whole-tensor-light-shift)).
+The detuning of the pump is that from |1,0⟩ → |1′,−1⟩ on the axis, with the shifts of the lattice and the field. A step of the other settings therefore leaves the pump on the same shell of the core. Its power is searched on a logarithmic scale. The back-reflection stays at its value without the pump, and the field at that of the map. A third round also steps the frequency of the acousto-optic modulator. Only the search of the D2 line reached it, and no step lowered ⟨n⟩ there. On the D2 line the trajectories hold the whole tensor light shift ([Appendix 11](../11_d2_line/APPENDIX.md#d-trajectories-with-the-whole-tensor-light-shift)).
 
 The scan of Fig. 12.4 refers the tones to the transitions shifted at each field, as a new calibration would. Its crosses hold the frequencies, the powers and the polarizations of all tones at the clock field and move the field alone.

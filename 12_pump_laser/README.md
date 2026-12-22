@@ -23,7 +23,7 @@ The pump is σ⁻ light on F = 1 → F′ = 1. It drives |1,0⟩ → |1′,−1�
 
 *Table 12.1. The pump on each line, for an atom on the axis at the field of the D1 optimum, on resonance with |1,0⟩ → |1′,−1⟩. The D2 line holds the full tensor light shift.*
 
-The D1 pump excites |1,−1⟩ <!--v:dark_d1-->13447<!--/v--> times less than |1,0⟩, and the D2 pump <!--v:dark_d2-->1065<!--/v--> times less. The smaller hyperfine interval of 5P₃/₂ and its tensor light shift make the difference. The D2 pump in turn brings the atoms home more directly. With <!--v:photons_d2-->2.3<!--/v--> photons it leaves <!--v:home_d2-->61<!--/v--> percent of them in |1,−1⟩. The D1 pump sends nine atoms in ten to F = 2, from where the repumpers and the control return them.
+The D1 pump excites |1,−1⟩ <!--v:dark_d1-->1.3 × 10⁴<!--/v--> times less than |1,0⟩, and the D2 pump <!--v:dark_d2-->1.1 × 10³<!--/v--> times less. The smaller hyperfine interval of 5P₃/₂ and its tensor light shift make the difference. The D2 pump in turn brings the atoms home more directly. With <!--v:photons_d2-->2.3<!--/v--> photons it leaves <!--v:home_d2-->61<!--/v--> percent of them in |1,−1⟩. The D1 pump sends nine atoms in ten to F = 2, from where the repumpers and the control return them.
 
 ## One frequency across the core
 

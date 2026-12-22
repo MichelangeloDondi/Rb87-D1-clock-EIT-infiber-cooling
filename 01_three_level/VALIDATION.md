@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [Closed forms versus master equation](#closed-forms-versus-master-equation) · [Slowest relaxation rate](#slowest-relaxation-rate) · [Axial-motion truncation](#axial-motion-truncation) · [Numerical routes](#numerical-routes) · [Reproduction](#reproduction)
+**Contents:** [Closed forms versus master equation](#closed-forms-versus-master-equation) · [Slowest relaxation rate](#slowest-relaxation-rate) · [Axial-motion truncation](#axial-motion-truncation) · [Numerical routes](#numerical-routes) · [Independent code and published results](#independent-code-and-published-results) · [Reproduction](#reproduction) · [References](#references)
 <!-- end contents -->
 
 Each number of the chapter is compared with an independent route or with a refined computation. [`plots.py`](plots.py) draws the figures below from [`results/`](results), and [`checks.py`](checks.py) asserts every comparison. Unless stated otherwise, the values refer to the optimum after 10 ms.
@@ -58,6 +58,26 @@ The largest relative change of a route is below <!--v:routes_largest-->2 × 10�
 
 The solver itself is tested in [`core/test_lindblad.py`](../core/test_lindblad.py). The tests compare the stationary state of a driven two-level atom with its closed form. They compare the resolvent with a dense solution and the time evolution with the dense exponential. They also check the population lost by a recoil out of the kept levels.
 
+## Independent code and published results
+
+[`core/published.py`](../core/published.py) holds a master equation written from scratch. It uses none of the other modules, and keeps every coherence of the atom and its motion in dense operators. It also recomputes [chapter 6](../06_second_dark_state/VALIDATION.md#independent-code). At the optimum of this chapter it gives the stationary ⟨n⟩ within a relative difference of <!--v:independent-->2 × 10⁻⁵<!--/v-->. Table V1.1 takes its parameters from two published results.
+
+<!-- begin published -->
+| Result | Published | Independent master equation |
+|---|---|---|
+| Simulation of the proposal [1], population of the ground level | 99 percent | 98.9 percent |
+| The same, ⟨n⟩ of its rate equation | 0.0108 | 0.0111 |
+| One ⁴⁰Ca⁺ ion [2, 3], mode at 1.62 MHz, cooling time | 250 µs | 205 to 306 µs |
+| The same, ⟨n⟩ after the cooling | 0.18 | 0.005 to 0.031 |
+| The same ion, mode at 3.32 MHz, ⟨n⟩ after the cooling | 0.10 | 0.005 to 0.018 |
+<!-- end published -->
+
+*Table V1.1. A simulation and a measurement of EIT cooling against the independent master equation. The first value of a range takes the weak beam of the experiment as pure π light. The second takes its polarization in the plane of the beam and the field, so that a third of its power is σ light.*
+
+EIT cooling was proposed with the simulation of a three-level ion [1]. Its first demonstration cooled two modes of one ion [2, 3]. The detunings, the ratio of the two intensities, the field and the angles of the beams are those that the authors state. No parameter is adjusted.
+
+The measured cooling time lies between the two computed ones. The measured ⟨n⟩ lie above the computed ones. The model leaves out any heating by the trap and every other light of the experiment. The impure polarization of the weak beam raises ⟨n⟩ about <!--v:impurity-->6<!--/v--> times here, and the authors state a factor of about three [3].
+
 ## Reproduction
 
 ```bash
@@ -66,3 +86,9 @@ python run.py      # results/*.json for each initial temperature, below 0.6 GB p
 python plots.py    # images/ and the generated tables and numbers of README.md, APPENDIX.md and VALIDATION.md
 python checks.py   # one line PASS or FAIL per check
 ```
+
+## References
+
+1. G. Morigi, J. Eschner, and C. H. Keitel, Phys. Rev. Lett. **85**, 4458 (2000).
+2. C. F. Roos, D. Leibfried, A. Mundt, F. Schmidt-Kaler, J. Eschner, and R. Blatt, Phys. Rev. Lett. **85**, 5547 (2000).
+3. F. Schmidt-Kaler, J. Eschner, G. Morigi, C. F. Roos, D. Leibfried, A. Mundt, and R. Blatt, Appl. Phys. B **73**, 807 (2001).
