@@ -961,22 +961,53 @@ def moving_readings(final, A):
     return out
 
 
+DELAY_US, DELAY_ATOMS = 1000.0, 2200   # the time between the end of the cooling and the pulse, in which the field rises, and the atoms of the estimate
+
+
+def delayed_readings(final, A):
+    """for each cloud of final_clouds() its reading after DELAY_US in the dark over that at the end of the cooling. The atoms move across the core and keep their axial levels,
+    those of |1,-1> in their ring at the end of the cooling"""
+    from core import ensemble as EN, orbits as OB
+    cld = EN.cloud(DELAY_ATOMS, "thermometry")
+    w = cld.weights[cld.atom] / cld.counts[cld.atom]
+    ring = lambda q: np.clip(np.digitize(np.hypot(*q.T), EN.RADII_UM) - 1, 0, len(EN.RADII_UM) - 1)
+    q, v, dt, zero = np.array(cld.pos, float), np.array(cld.vel, float), 1.0, np.zeros(len(cld.pos))
+    start, a = ring(q), OB.acceleration(q, zero)
+    for _ in range(int(DELAY_US / dt)):
+        v += 0.5 * dt * a
+        q += dt * v
+        a = OB.acceleration(q, zero)
+        v += 0.5 * dt * a
+    end, pts, out = ring(q), sample_points(), []
+    for _, _, s in final:
+        joint = np.asarray(s["joint"]["1,-1"], float)
+        each = joint / np.maximum(np.bincount(start, weights=w, minlength=len(joint)), 1e-300)[:, None]        # the atoms of each ring share its population
+        reads = []
+        for at in (start, end):
+            moved = np.zeros_like(joint)
+            np.add.at(moved, at, w[:, None] * each[start])
+            f = finite_points(*joint_cloud({"1,-1": moved}), A, np.concatenate([-pts, pts]))
+            reads.append(reach_points(f[:len(pts)], f[len(pts):], 0.0)["nbar_R"])
+        out.append(float(reads[1] / reads[0]))
+    return out
+
+
 def clouds():
     """the reading of the Raman pulse of the design on the atoms in |1,-1> of every final cloud, beside their <n> and that of all the atoms, how the motion of the atoms
-    during the pulse changes it, and the atoms in |1,-1> per point that read it to PRECISION with an ideal count and the residual RESIDUALS[1]"""
+    during the pulse and in the time before it changes it, and the atoms in |1,-1> per point that read it to PRECISION with an ideal count and the residual RESIDUALS[1]"""
     with open(RESULTS, encoding="utf-8") as f:
         b = json.load(f)["budget"]
     A, pts = b["pulse_area"], sample_points()
     rows, final = [], final_clouds()
-    for (line, name, q), moving in zip(final, moving_readings(final, A)):
+    for (line, name, q), moving, delayed in zip(final, moving_readings(final, A), delayed_readings(final, A)):
         g = q["ground"]["1,-1"]
         f = finite_points(*joint_cloud(q["joint"]), A, np.concatenate([-pts, pts]))
         read = reach_points(f[:len(pts)], f[len(pts):], 0.0)
         count = reach_points(f[:len(pts)], f[len(pts):], b["background"] + RESIDUALS[1])
-        rows.append(dict(line=line, name=name, nbar=q["n_10ms"], sem=q["sem"], share=g["pop"], nbar_1m1=g["n"], nbar_R=read["nbar_R"], moving_over_held=moving,
+        rows.append(dict(line=line, name=name, nbar=q["n_10ms"], sem=q["sem"], share=g["pop"], nbar_1m1=g["n"], nbar_R=read["nbar_R"], moving_over_held=moving, delayed_over_now=delayed,
                          atoms_per_point=float((count["sigma_unit"] / (PRECISION * count["nbar_R"])) ** 2)))
     with open(CLOUDS, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(dict(pulse_area=A, moving_atoms=MOVING_ATOMS, rows=rows), f, indent=1)
+        json.dump(dict(pulse_area=A, moving_atoms=MOVING_ATOMS, delay_us=DELAY_US, rows=rows), f, indent=1)
         f.write("\n")
     return rows
 
@@ -1135,21 +1166,27 @@ def draw_budget(out):
     """the systematic effects in the reading of the cloud after 10 ms, as the relative change of <n>_R that each causes"""
     from core import figures
     with open(CLOUDS, encoding="utf-8") as f:
-        moving = max(abs(r["moving_over_held"] - 1) for r in json.load(f)["rows"])
+        q = json.load(f)
+    moving, delayed = (max(abs(r[k] - 1) for r in q["rows"]) for k in ("moving_over_held", "delayed_over_now"))
     scan = [q["nbar_R"] for q in out["area_scan"]]
     tail = [abs(q["bias"]) for q in out["tail"]]
     field = min(r["shift"]["kHz"] for r in out["reach"]) / out["budget"]["field_kHz_per_mG"]
-    rows = [("hot atoms off the axis", (min(tail[1:]), max(tail[1:]))), ("hotter sites off the axis", (tail[0], tail[0])), ("axial field off by %.0f mG" % field, (BIAS_LIMIT, BIAS_LIMIT)),
+    rows = [("hot atoms off the axis", (min(tail[1:]), max(tail[1:]))), ("hotter sites off the axis", (tail[0], tail[0])), ("%.0f ms before the pulse" % (1e-3 * q["delay_us"]), (delayed, delayed)),
+            ("axial field off by %.0f mG" % field, (BIAS_LIMIT, BIAS_LIMIT)),
             ("pulse area from %g to %g" % (AREA_SCAN[0], AREA_SCAN[-1]), ((max(scan) - min(scan)) / min(scan),) * 2), ("motion during the pulse", (moving, moving))]
     style.setup()
-    fig, ax = style.figure("one", 5.0)
-    fig.subplots_adjust(left=0.42, right=0.965, bottom=0.215, top=0.97)
+    fig, ax = style.figure("one", 5.4)
+    fig.subplots_adjust(left=0.42, right=0.965, bottom=0.20, top=0.97)
     for y, (_, (lo, hi)) in enumerate(rows):
-        ax.barh([y], [100 * hi - 0.1], left=0.1, height=0.56, fc=style.COLOR["control"] if y < 2 else style.LIGHT, ec="none", zorder=2)
-        ax.text(100 * hi * 1.15, y, "%.0f to %.0f" % (100 * lo, 100 * hi) if hi > 1.05 * lo else "%.1f" % (100 * hi), ha="left", va="center", fontsize=style.TEXT_MIN_PT, zorder=3)
+        color = style.COLOR["control"] if y < 2 else style.INK
+        ax.plot([0.1, 100 * hi], [y, y], color=style.LIGHT, lw=0.8, ls=":", zorder=1)
+        ax.plot([100 * lo, 100 * hi], [y, y], color=color, lw=1.4, zorder=2)
+        ax.plot([100 * hi], [y], ls="none", marker="o" if y < 2 else "s", ms=5, mfc=color if y < 2 else "white", mec=color, zorder=3)
+        ax.text(100 * hi * 1.3, y, "%.0f to %.0f" % (100 * lo, 100 * hi) if hi > 1.05 * lo else "%.1f" % (100 * hi), ha="left", va="center", fontsize=style.TEXT_MIN_PT, zorder=3)
     ax.axvline(100 * PRECISION, color=style.INK, lw=style.FRAME_PT, ls=style.DASHED, zorder=1)
     figures.row_names(ax, range(len(rows)), [r[0] for r in rows])
     ax.set(xscale="log", xlim=(0.1, 100.0), ylim=(len(rows) - 0.4, -0.6), xlabel="change of the reading (%)")
+    ax.set_xticks([0.1, 1, 10, 100], ["0.1", "1", "10", "100"])
     figures.save(fig, IMAGES, "thermometry_budget", [RESULTS, CLOUDS])
 
 

@@ -1,0 +1,16 @@
+{
+ "rows": [
+  {
+   "name": "no pump, high field",
+   "line": "D1",
+   "extinction_dB": 10.0,
+   "n_10ms": 0.32413915254313197
+  },
+  {
+   "name": "second tone, clock field",
+   "line": "D1",
+   "extinction_dB": 10.0,
+   "n_10ms": 1.5147127544215182
+  }
+ ]
+}

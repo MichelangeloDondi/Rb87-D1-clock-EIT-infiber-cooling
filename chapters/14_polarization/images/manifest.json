@@ -1,0 +1,30 @@
+{
+ "fig1_paths": {
+  "../../11_d2_line/results/cloud.json": "aa91e26d29405e526e141791580a3d675733dbca44a7dd9dec57c6471fbc3196",
+  "../../12_pump_laser/results/final.json": "900832a23e10190733d8c8682dd3b177875dd5d243b3d3f6543dd1dd9b216c80",
+  "../../13_second_drive/results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9"
+ },
+ "fig2_pump": {
+  "../results/pump.json": "89d67ab88c9cb7ed79b7140b19e2c85c9388befb0f9c95639116aa387b97f33f"
+ },
+ "fig3_configurations": {
+  "../results/plain.json": "b0f3ac1ed66cd78c087513e4375e367860fb2bcfd3357afebd683cd667872ec1",
+  "../results/pump.json": "89d67ab88c9cb7ed79b7140b19e2c85c9388befb0f9c95639116aa387b97f33f"
+ },
+ "fig4_further": {
+  "../../11_d2_line/results/cloud.json": "aa91e26d29405e526e141791580a3d675733dbca44a7dd9dec57c6471fbc3196",
+  "../results/further.json": "b777d8fe5012bbe0518c0b6410e8483a3a69200f7a08965629ad8f1d59b52f14"
+ },
+ "fig5_field": {
+  "../results/field.json": "c7b1733db0a4325652b5fc118cc703b4370d88f74f05af8e01a3af1d144995e1"
+ },
+ "fig6_final": {
+  "../results/final.json": "1addb6ddbb0487e680e192422ad9276af09d16fa847533f3b3ff00cab1a714a0"
+ },
+ "figV1_axis": {
+  "../results/axis.json": "6f0bec14ccb03f7fba138065ac8338eaa5b70d1aec00b0e54a79eef5d8fb836a"
+ },
+ "figV2_angles": {
+  "../results/axis.json": "6f0bec14ccb03f7fba138065ac8338eaa5b70d1aec00b0e54a79eef5d8fb836a"
+ }
+}

@@ -12,9 +12,12 @@
     python run.py atomic_data   results/atomic_data.json    the two optima of the D2 line with other polarizabilities
     python run.py cloud_search  results/cloud_search.json   the searches of the moving cloud in the model of chapter 9, on both lines
     python run.py cloud_screen  results/cloud_screen.json   quantum trajectories at the best ends of these searches
-    python run.py cloud_round   results/cloud_round.json    one round of the trajectories around the best points of the D2 line
+    python run.py cloud_round   results/cloud_round.json    rounds of the trajectories around the best points at high field
+    python run.py cloud_low     results/cloud_low.json      the D2 line near zero field: a map of trajectories with the full tensor light shift, and rounds around its best point
     python run.py cloud_final   results/cloud.json      the moving cloud on both lines, with and without the full tensor light shift
     python run.py cloud_field   results/cloud_field.json    the four clouds while the field differs from its value and every tone is held
+    python run.py emptying      results/emptying.json       how fast an atom on the axis leaves |1,-1> and |1,0> at the settings of the clouds near zero field, on both
+                                                        lines and with single features of the D2 line left out
     python run.py beyond        results/beyond.json         fields up to 65 G: one atom on the axis searched again at each, and the clouds at high field
 
 The model of the axis is that of chapter 7, on the D1 line and on the D2 line (core.d1.FieldProblem). The first
@@ -433,6 +436,37 @@ def couplings():
     O.save(RESULTS, "couplings.json", dict(rows=[dict(optimum=k[0], left_out=k[1], tones=k[2], n_10ms=v) for k, v in zip(keys, n)]))
 
 
+EMPTYING_US = 200.0
+EMPTYING = (("D1", "nothing", (), "diagonal"), ("D2", "nothing", (), "full"), ("D2", "F' = 3", (3,), "full"), ("D2", "mixing by the tensor shift", (), "diagonal"),
+            ("D2", "F' = 0, 1 and 3", (0, 1, 3), "full"))
+
+
+def _emptying(job):
+    """the probability that an atom prepared in the ground sublevel g and the axial ground level, on the axis, has left g after EMPTYING_US, with one feature of the line left
+    out and the tones held at those of the whole model"""
+    line, x, g, levels, tensor = job
+    x, q = np.array(x, float), problem(line, tensor)
+    s = problem(line, "full" if line == "D2" else "diagonal").held(x, x[6])
+    q.coherent = True                                          # the coherent model with either form of the tensor term
+    q._models.clear()
+    d1.EXCITED_OFF = levels
+    try:
+        L = q.build(s, 8, SWEEP_NODES)
+    finally:
+        d1.EXCITED_OFF = ()
+    model = q.model_at(s.B_G)
+    return 1.0 - float(MF.ground_populations(model, MF.internal_populations(L, L.evolve_quick(model.start(L, 1e-3, g), EMPTYING_US)))[g])
+
+
+def emptying():
+    clouds = O.load(RESULTS, "cloud.json")["points"]
+    rows = [dict(line=line, left_out=name, sublevel=g) for line, name, _, _ in EMPTYING for g in ((1, -1), (1, 0))]
+    jobs = [(line, clouds["D1" if line == "D1" else "D2 low"]["x"], g, levels, tensor) for line, _, levels, tensor in EMPTYING for g in ((1, -1), (1, 0))]
+    with Pool(min(WORKERS, len(jobs))) as pool:
+        out = pool.map(_emptying, jobs, chunksize=1)
+    O.save(RESULTS, "emptying.json", dict(time_us=EMPTYING_US, rows=[dict(r, leaves=v) for r, v in zip(rows, out)]))
+
+
 RF_STEPS_KHZ = [float(v) for v in range(-40, 41, 5)]
 
 
@@ -632,7 +666,7 @@ def cloud_screen():
     O.save(RESULTS, "cloud_screen.json", dict(count=MAP_COUNT, rows=rows))
 
 
-REGIONS = (("D1", "high"), ("D2", "low"), ("D2", "high"))                # the clouds searched here. That of D1 near zero field is chapter 10's
+REGIONS = (("D1", "high"), ("D2", "high"))                # the clouds searched here. That of D1 near zero field is chapter 10's, that of D2 is cloud_low()
 ROUNDS = 2
 
 
@@ -674,7 +708,37 @@ def cloud_round(regions=REGIONS):
     O.save(RESULTS, "cloud_round.json", dict(count=MAP_COUNT, regions=out))
 
 
-TENSOR_COUNT = 4000
+LOW_G, LOW_EPSILON_KHZ, LOW_DELTA_KHZ, LOW_RATIO = (0.064, 0.1), (0.0, 40.0, 80.0), (-40.0, 20.0), (-1.3, -1.1)      # the map of cloud_low()
+LOW_STEPS, LOW_ROUNDS = (0.08, 0.12, 30.0, 30.0, 20.0, 0.0), 4
+
+
+def cloud_low():
+    """the moving cloud of the D2 line near zero field. The tensor light shift mixes there |2',0> with |2',-2> and |2',+2>, and the control shifts |2,+1> through three
+    excited eigenstates instead of one, so that the ends of the block model are no starts. The search begins with the whole term: 600 trajectories at each point of a map
+    around the optimum of one atom on the axis, with R at its bound, and then rounds of core.ensemble.search_rounds"""
+    from itertools import product
+    from core import pumping as PU                                  # its problem has the ninth coordinate, the pump, which is off here
+    p = PU.PumpProblem("D2", "eom")
+    axis = next(q["x"] for q in O.load(RESULTS, "minima.json")["minima"] if q["line"] == "D2" and 0 <= q["window_G"][0] < 8)
+    points = []
+    for B, e, d, r in product(LOW_G, LOW_EPSILON_KHZ, LOW_DELTA_KHZ, LOW_RATIO):
+        x = PU.without(axis)
+        x[6], x[5], x[2], x[3], x[1] = B, np.log10(0.5), e, d, r
+        points.append(x)
+    with Pool(WORKERS) as pool:
+        def compute():
+            res = []
+            for k in range(0, len(points), 5):
+                res += EN.evaluate(None, [(p, x) for x in points[k:k + 5]], 600, "d2 low coarse", pool, numerics=EN.FAST_TENSOR)
+            return [dict(x=x.tolist(), n_window=s["n_window"], sem=s["sem_window"], lost=s["lost_10ms"], home=s["ground"]["1,-1"]["pop"], zero=s["ground"]["1,+0"]["pop"]) for x, s in zip(points, res)]
+        rows = _unit("cloud_low_map", compute)
+        x = np.array(min(rows, key=lambda r: r["n_window"])["x"])
+        steps = np.array(LOW_STEPS + (0.4 * abs(x[6]), 1.0, 1.0))
+        q = EN.search_rounds([p], x, steps, (0, 1, 2, 3, 6), MAP_COUNT_LOW, "d2 low search", pool, EN.FAST_TENSOR, LOW_ROUNDS, lambda k, f: _unit("cloud_low_round_%d" % k, f), p.accepts)
+    O.save(RESULTS, "cloud_low.json", dict(count=MAP_COUNT_LOW, map_count=600, map=rows, x=q["x"][:7], rounds=q["rounds"]))
+
+
+TENSOR_COUNT, MAP_COUNT_LOW = 4000, 1100
 NUMERICS_COUNT, CHAPTER10 = 2200, dict(nodes=128, levels=32, step_us=1.0, batch=550)     # the tests of core.ensemble.FAST and FAST_TENSOR on the D2 line
 FINER = dict(nodes=60, levels=20, step_us=1.0, batch=550)
 
@@ -684,6 +748,7 @@ def cloud_final():
     model near zero field, in that model and with the whole tensor light shift. best names the lower cloud of each line"""
     points = {"D1": ("D1", candidates("D1")[0][1])}
     points.update({name: (name[:2], q["x"]) for name, q in O.load(RESULTS, "cloud_round.json")["regions"].items()})
+    points["D2 low"] = ("D2", O.load(RESULTS, "cloud_low.json")["x"])
     out = {}
     with Pool(WORKERS) as pool:
         for name, (line, x) in points.items():
@@ -786,8 +851,8 @@ def beyond():
     O.save(RESULTS, "beyond.json", dict(count=BEYOND_COUNT, levels=SWEEP_LEVELS, axis=axis, clouds=out))
 
 
-STAGES = dict(block=block, sweep=sweep, tensor=tensor, minima=minima, random=random_starts, mirrored=mirrored, couplings=couplings, rf=rf, validation=validation, atomic_data=atomic_data,
-              cloud_search=cloud_search, cloud_screen=cloud_screen, cloud_round=cloud_round, cloud_final=cloud_final, cloud_numerics=cloud_numerics,
+STAGES = dict(block=block, sweep=sweep, tensor=tensor, minima=minima, random=random_starts, mirrored=mirrored, couplings=couplings, emptying=emptying, rf=rf, validation=validation, atomic_data=atomic_data,
+              cloud_search=cloud_search, cloud_screen=cloud_screen, cloud_round=cloud_round, cloud_low=cloud_low, cloud_final=cloud_final, cloud_numerics=cloud_numerics,
               cloud_field=cloud_field, beyond=beyond)
 
 if __name__ == "__main__":

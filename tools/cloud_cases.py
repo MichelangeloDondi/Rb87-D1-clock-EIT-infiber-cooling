@@ -43,11 +43,11 @@ STATES = {"even": {(F, m): 1.0 for F in (1, 2) for m in range(-F, F + 1)}, "F = 
 
 
 def optima():
-    """{cloud: its coordinates}: without a pump the cloud of chapter 10 on the D1 line and that of chapter 11 on the D2 line, and on both lines the cloud of chapter
+    """{cloud: its coordinates}: without a pump the cloud of chapter 10 on the D1 line and that of chapter 11 at high field on the D2 line, and on both lines the cloud of chapter
     13 with the second tone on the EOM"""
     load = lambda chapter, *path: json.load(open(os.path.join(places.folder(ROOT, chapter), *path), encoding="utf-8"))
     q, tone = load("11_d2_line", "results", "cloud.json"), load("13_second_drive", "results", "final.json")["lines"]
-    out = {"D1": load("10_trajectories", "results", "optimum.json")["refinement"]["x"], "D2": q["points"][q["best"]["D2"]]["x"]}
+    out = {"D1": load("10_trajectories", "results", "optimum.json")["refinement"]["x"], "D2": q["points"]["D2 high"]["x"]}
     out.update({TONE % line: next(r["x"] for r in tone[line]["rows"] if r["name"].startswith("second tone")) for line in ("D1", "D2")})
     return out
 

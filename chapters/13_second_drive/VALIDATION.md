@@ -1,7 +1,7 @@
 # Chapter 13 validation
 
 <!-- begin nav -->
-[← 12. Optical pumping with an additional laser](../12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 12. Optical pumping with an additional laser](../12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [14. Polarization purity →](../14_polarization/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

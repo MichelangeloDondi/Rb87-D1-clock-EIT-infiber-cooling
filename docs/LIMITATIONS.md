@@ -32,7 +32,7 @@ Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahert
 
 ### Light across the core
 
-In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. Two or three tones on the AOM would follow the light shift across the core ([planned](planned/37_two_aom_tones.md)). Beams with flat profiles would make it uniform ([planned](planned/20_flat_one_beam.md)).
+In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. Two or three tones on the AOM would follow the light shift across the core ([planned](planned/37_two_aom_tones.md)). Beams with flat profiles would make it uniform ([planned](planned/21_flat_one_beam.md)).
 
 ### Field noise
 
@@ -80,13 +80,19 @@ None of the three has been measured with the cooling light. A probe separated fr
 
 ### Polarization purity
 
-Each cooling beam is purely σ⁺ or σ⁻ about the field. A share of the opposite polarization in the probe would drive |1,−1⟩ → |2′,−2⟩ out of the dark state, as a field across the fiber does. On the axis of the D1 line an extinction ratio of 10 dB in every tone raises ⟨n⟩ to <!--v:op_ext_n_present-->1.5 × 10⁻²<!--/v-->, and to <!--v:op_ext_n_pp-->3.2 × 10⁻²<!--/v--> with the pump ([optics](OPTICS.md#polarization-purity-at-10-db)). This estimate omits the coherence of the two polarizations ([planned](planned/23_elliptical_polarization.md)).
+Chapters 1 to 13 take each cooling beam as purely σ⁺ or σ⁻ about the field. A share of the opposite polarization in the probe drives |1,−1⟩ → |2′,−2⟩ out of the dark state, as a field across the fiber does. In the pump it drives |1,−1⟩ → |1′,0⟩.
+
+![⟨n⟩ of every configuration against the extinction ratio](../chapters/14_polarization/images/fig3_configurations.png)
+
+*__[Chapter 14](../chapters/14_polarization/README.md), Fig. 14.3. The clouds of chapters 11 to 13 against the purity of the light.__ ⟨n⟩ between 7 and 10 ms. The points at the right end hold pure light. Filled markers are the clouds with a pump, at the power that is best at each ratio.*
+
+At an extinction ratio of 20 dB in every tone ⟨n⟩ of the design to build now rises by <!--v:pol_rise_d2_tone_20-->42 percent<!--/v-->, to <!--v:pol_n_d2_tone_20-->0.052<!--/v-->. The cloud of the D1 line without a pump rises by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v-->. Near zero field the opposite component of the probe forms a further Λ system with the control, whose narrow resonance empties |1,−1⟩. The purity inside the fiber is not measured, and its birefringence may change the polarization along the way ([measurements](MEASUREMENT.md#polarization-purity)).
 
 The two lattice beams are linearly polarized and parallel, so that their light has no vector light shift. A Stokes parameter S₃/S₀ = 0.01 would act on the ground sublevels like a field of <!--v:vector_mG-->1.7<!--/v--> mG along the axis and shift the second Λ system by <!--v:vector_kHz-->2.3<!--/v--> kHz. At the clock field with a pump its effect is small ([chapter 13](../chapters/13_second_drive/README.md#tolerance-to-the-field)).
 
 ### Mode profiles
 
-Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. Light in higher-order modes of a lattice beam would change the depth from site to site. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md)). Planned chapters take the [measured mode](planned/19_measured_mode.md) and [flat profiles](planned/20_flat_one_beam.md).
+Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. Light in higher-order modes of a lattice beam would change the depth from site to site. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md)). Planned chapters take the [measured mode](planned/20_measured_mode.md) and [flat profiles](planned/21_flat_one_beam.md).
 
 ## Cloud selection in chapters 8 to 10
 

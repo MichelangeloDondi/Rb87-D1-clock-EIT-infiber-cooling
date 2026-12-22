@@ -24,7 +24,7 @@ def at_rest(p, x, state=(1, -1)):
     wall, cut = TR.wall_radius_um, TR.OB.cut_radius_um                    # the sites of the axis and of the atom alone
     TR.wall_radius_um, TR.OB.cut_radius_um = (lambda: R_UM + 1e-6), (lambda: R_UM)
     try:
-        S = (TR.SlavedSites if p.tensor == "full" else TR.Sites)(p, s, 2, N, 2.0)
+        S = (TR.SlavedSites if p.tensor == "full" or getattr(p, "coherent", False) else TR.Sites)(p, s, 2, N, 2.0)
     finally:
         TR.wall_radius_um, TR.OB.cut_radius_um = wall, cut
     S.r_wall = wall()
@@ -103,6 +103,12 @@ p = PU.PumpProblem("D2", "laser", "D2")                           # the pump on 
 report("cooling and pump on the D2 line with the full tensor light shift, from an even start: the trajectories follow the master equation",
        max(abs(pops[g] - pops0[g]) for g in pops) < 4 * np.sqrt(0.25 / M) and abs(n - n0) < 3.5 * e,
        "<n> %.3f +- %.3f against %.3f, |1,-1> %.3f against %.3f" % (n, e, n0, pops[(1, -1)], pops0[(1, -1)]))
+for line, x in (("D1", PU.without(X_D1)), ("D2", X_D2_PUMP)):       # elliptical tones, near zero field without a pump and at the clock field with it
+    p = PU.PumpProblem(line, "laser", line, extinction_dB=15.0)
+    (n, e, pops), (n0, pops0) = at_rest(p, x)
+    report("elliptical tones at 15 dB on the %s line: the trajectories follow the master equation" % line,
+           max(abs(pops[g] - pops0[g]) for g in pops) < 4 * np.sqrt(0.25 / M) and abs(n - n0) < 3.5 * e,
+           "<n> %.3f +- %.3f against %.3f, |1,-1> %.3f against %.3f" % (n, e, n0, pops[(1, -1)], pops0[(1, -1)]))
 q = PU.pump_cycle("D1", 0.0, 0.0)
 report("the D1 pump without field and lattice: 12/11 photons empty |1,0>, and one atom in 11 then sits in |1,-1>", abs(q["photons"][0] - 12 / 11) < 1e-3
        and abs(q["ends"][0][(1, -1)] - 1 / 11) < 1e-3, "%.4f photons, %.4f" % (q["photons"][0], q["ends"][0][(1, -1)]))

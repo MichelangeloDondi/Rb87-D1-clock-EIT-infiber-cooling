@@ -50,7 +50,7 @@ The areas weight each site by p(r)²M, which is largest near the axis. For the c
 
 With a pump nearly every atom is in |1,−1⟩, and the reading is <!--v:th_clouds_pump-->0.6 to 0.8<!--/v--> times ⟨n⟩ of all the atoms (Fig. 3). The few atoms in the other sublevels are hot and make most of the difference. For the D2 line with the second tone the pulse reads <!--v:th_clouds_now-->0.7<!--/v--> times ⟨n⟩ and needs <!--v:th_atoms_now-->2.6 × 10³<!--/v--> atoms per point.
 
-Without a pump and near zero field the reading depends on the line. On the D1 line the hot atoms sit in the other sublevels, and the pulse reads <!--v:th_clouds_d1-->0.5<!--/v--> times ⟨n⟩. On the D2 line only <!--v:th_clouds_d2_share-->11<!--/v--> percent of the atoms are in |1,−1⟩. They are hotter than the rest, and the pulse reads <!--v:th_clouds_d2-->1.4<!--/v--> times ⟨n⟩. A second pulse on |1,0⟩ → |2,0⟩ reads the atoms in |1,0⟩.
+Without a pump and near zero field more of the atoms are in other sublevels. On the D1 line these hold about half of ⟨n⟩, and the pulse reads <!--v:th_clouds_d1-->0.5<!--/v--> times ⟨n⟩. On the D2 line <!--v:th_clouds_d2_share-->48<!--/v--> percent of the atoms are in |1,−1⟩, and the pulse reads <!--v:th_clouds_d2-->0.7<!--/v--> times ⟨n⟩. A second pulse on |1,0⟩ → |2,0⟩ reads the atoms in |1,0⟩.
 
 A test of the model therefore compares the measured areas with the computed ones.
 
@@ -80,13 +80,13 @@ The noise of the count is part of the design. With 10³ atoms per shot the red p
 
 <img src="../images/thermometry_budget.png" alt="The change of the reading by each systematic effect" width="430">
 
-*__Fig. 6. The systematic effects in the reading after 10 ms.__ Blue: the bias from atoms that are hotter away from the axis, which the model computes. Gray: the change by each imperfection of the measurement. The dashed line is the statistical goal of ±<!--v:th_precision-->20<!--/v--> percent.*
+*__Fig. 6. The systematic effects in the reading after 10 ms.__ Filled circles: the bias from atoms that are hotter away from the axis, which the model computes. Open squares: the largest change by each other effect. The dashed line is the statistical goal of ±<!--v:th_precision-->20<!--/v--> percent.*
 
 The largest effect is the distribution of the hot atoms (Fig. 6). In chapter 10 the population outside n = 0 is <!--v:th_tail-->15<!--/v--> percent below ⟨n⟩, against <!--v:th_tail_thermal-->2<!--/v--> percent for a thermal distribution. A few hot atoms thus carry part of ⟨n⟩. A cloud with such hot atoms is read <!--v:th_tail_lo-->17<!--/v--> to <!--v:th_tail_hi-->19<!--/v--> percent low.
 
-The axial field moves every line by <!--v:th_field-->1.40<!--/v--> kHz/mG. A shift toward lower δ brings the inner red points toward the carrier, which the strong pulse broadens. The field must therefore stay within about <!--v:th_tol_mG-->14<!--/v--> mG of its calibrated value. The carrier measured between the scans tracks a slow drift.
+The axial field moves every line by <!--v:th_field-->1.40<!--/v--> kHz/mG. A shift toward lower δ brings the inner red points toward the carrier, which the strong pulse broadens. The field must stay within about <!--v:th_tol_mG-->14<!--/v--> mG of its calibrated value. The carrier measured between the scans tracks a slow drift.
 
-The atoms move across the core during the pulse, with radial periods of <!--v:th_period-->0.16 to 0.25<!--/v--> ms against <!--v:th_tau-->50<!--/v--> µs. The comparison takes the same atoms moving and held at their distance at the middle of the pulse. The motion changes the reading by at most <!--v:th_moving-->0.5<!--/v--> percent. The motion between the end of the cooling and the pulse is not included.
+The atoms move across the core during the pulse, with radial periods of <!--v:th_period-->0.16 to 0.25<!--/v--> ms against <!--v:th_tau-->50<!--/v--> µs. This changes the reading by at most <!--v:th_moving-->0.5<!--/v--> percent against atoms held at their distance. In the 1 ms between the cooling and the pulse, while the field rises, the atoms move on and keep their axial levels. This raises the reading by at most <!--v:th_delayed-->6<!--/v--> percent, and changes that of the design to build now by <!--v:th_delayed_now-->less than 1<!--/v--> percent.
 
 ## Alternative measurements of axial motion
 

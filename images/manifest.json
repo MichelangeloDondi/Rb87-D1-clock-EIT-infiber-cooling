@@ -5,6 +5,8 @@
   "../chapters/07_f1_interference/results/optimum_hotter.json": "e4143a504076fcd007973563af415f3ac61612957e3391f54596fbf84043bbf0"
  },
  "assumptions": {
+  "../chapters/14_polarization/results/plain.json": "b0f3ac1ed66cd78c087513e4375e367860fb2bcfd3357afebd683cd667872ec1",
+  "../chapters/14_polarization/results/pump.json": "89d67ab88c9cb7ed79b7140b19e2c85c9388befb0f9c95639116aa387b97f33f",
   "cloud_cases.json": "330a05312337fb3b00e72b52a22ae6140dd658baf213dc7e851a3d3f3ce4b7de"
  },
  "atoms": {
@@ -21,29 +23,32 @@
   "../chapters/08_cloud/results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9",
   "../chapters/09_radial_motion/results/optimum.json": "c918aad2d5306e2ff4eb79f2e4c5f77e168a073b5cd1a0cd71ff5080d13fc92a",
   "../chapters/10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d",
-  "../chapters/11_d2_line/results/headline.json": "b1458328a35ee74a3ace937c455db42dc3e128241ba3f438f1aea91b90d90f7e",
+  "../chapters/11_d2_line/results/headline.json": "35b88cb756ebb268a3556cf375d3ae0b10ca60c8d99f5943a5e4b7bad1ae05b7",
   "../chapters/12_pump_laser/results/headline.json": "2953efba8966738690432077bd97c91c10f6777bb6776628735c37e6341f658c",
-  "../chapters/13_second_drive/results/headline.json": "fbb615f057b1d8fcc9b739bc46e4f6437f24b556a2e84079db0a7911eea4782c"
+  "../chapters/13_second_drive/results/headline.json": "fbb615f057b1d8fcc9b739bc46e4f6437f24b556a2e84079db0a7911eea4782c",
+  "../chapters/14_polarization/results/headline.json": "32719f5f762fa085e899d914f0cd3b12a7c1bb9c207444189993fb1f67b50f72"
  },
  "cloud_cases": {
+  "../chapters/14_polarization/results/plain.json": "b0f3ac1ed66cd78c087513e4375e367860fb2bcfd3357afebd683cd667872ec1",
+  "../chapters/14_polarization/results/pump.json": "89d67ab88c9cb7ed79b7140b19e2c85c9388befb0f9c95639116aa387b97f33f",
   "cloud_cases.json": "330a05312337fb3b00e72b52a22ae6140dd658baf213dc7e851a3d3f3ce4b7de"
  },
  "clouds": {
-  "../chapters/11_d2_line/results/cloud.json": "0986b7a3176988522c3ff4c5d3d7bad9825a31b4080208c9e65cd4594f6bdaba",
+  "../chapters/11_d2_line/results/cloud.json": "aa91e26d29405e526e141791580a3d675733dbca44a7dd9dec57c6471fbc3196",
   "../chapters/12_pump_laser/results/final.json": "900832a23e10190733d8c8682dd3b177875dd5d243b3d3f6543dd1dd9b216c80",
   "../chapters/13_second_drive/results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9",
-  "thermometry_clouds.json": "810ccf1bc570048762b66978878dc05f2b6bb2efb70c36c795b7c1e937a0bcf1"
+  "thermometry_clouds.json": "56d74ee38ecd301bc9d8c78e1e823e288af3d1c7827a629e9f0cd86e9959f0fc"
  },
  "concept": {
   "../chapters/07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
-  "../chapters/11_d2_line/results/cloud.json": "0986b7a3176988522c3ff4c5d3d7bad9825a31b4080208c9e65cd4594f6bdaba",
+  "../chapters/11_d2_line/results/cloud.json": "aa91e26d29405e526e141791580a3d675733dbca44a7dd9dec57c6471fbc3196",
   "../chapters/12_pump_laser/results/final.json": "900832a23e10190733d8c8682dd3b177875dd5d243b3d3f6543dd1dd9b216c80",
   "../chapters/13_second_drive/results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9"
  },
  "cost": {},
  "designs": {
-  "../chapters/11_d2_line/results/cloud.json": "0986b7a3176988522c3ff4c5d3d7bad9825a31b4080208c9e65cd4594f6bdaba",
-  "../chapters/11_d2_line/results/cloud_field.json": "639f3307c136a0efe0a780837be3042eeb96098c8b8f17cab11756992693720a",
+  "../chapters/11_d2_line/results/cloud.json": "aa91e26d29405e526e141791580a3d675733dbca44a7dd9dec57c6471fbc3196",
+  "../chapters/11_d2_line/results/cloud_field.json": "735ab77e8241baece086d8bbbd2417d1b1560b28f535bcbdf5ff338bd9a5a686",
   "../chapters/12_pump_laser/results/field.json": "5185d24f23e42e2c38a0833b0b0c13afb01de603b7be3626c1a4b6c5948d4035",
   "../chapters/12_pump_laser/results/final.json": "900832a23e10190733d8c8682dd3b177875dd5d243b3d3f6543dd1dd9b216c80",
   "../chapters/13_second_drive/results/field.json": "765aa445bdbe601f14bfcfd53f100f25262791fd01c344d9393c7cf11649c2f0",
@@ -170,10 +175,10 @@
  },
  "thermometry_budget": {
   "thermometry.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08",
-  "thermometry_clouds.json": "810ccf1bc570048762b66978878dc05f2b6bb2efb70c36c795b7c1e937a0bcf1"
+  "thermometry_clouds.json": "56d74ee38ecd301bc9d8c78e1e823e288af3d1c7827a629e9f0cd86e9959f0fc"
  },
  "thermometry_clouds": {
-  "thermometry_clouds.json": "810ccf1bc570048762b66978878dc05f2b6bb2efb70c36c795b7c1e937a0bcf1"
+  "thermometry_clouds.json": "56d74ee38ecd301bc9d8c78e1e823e288af3d1c7827a629e9f0cd86e9959f0fc"
  },
  "thermometry_reach": {
   "thermometry.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08"

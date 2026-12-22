@@ -1,0 +1,95 @@
+{
+ "time_us": 200.0,
+ "rows": [
+  {
+   "line": "D1",
+   "left_out": "nothing",
+   "sublevel": [
+    1,
+    -1
+   ],
+   "leaves": 0.0319850136412585
+  },
+  {
+   "line": "D1",
+   "left_out": "nothing",
+   "sublevel": [
+    1,
+    0
+   ],
+   "leaves": 0.1684518904710146
+  },
+  {
+   "line": "D2",
+   "left_out": "nothing",
+   "sublevel": [
+    1,
+    -1
+   ],
+   "leaves": 0.2062075004863173
+  },
+  {
+   "line": "D2",
+   "left_out": "nothing",
+   "sublevel": [
+    1,
+    0
+   ],
+   "leaves": 0.23371651504639246
+  },
+  {
+   "line": "D2",
+   "left_out": "F' = 3",
+   "sublevel": [
+    1,
+    -1
+   ],
+   "leaves": 0.1423275532735272
+  },
+  {
+   "line": "D2",
+   "left_out": "F' = 3",
+   "sublevel": [
+    1,
+    0
+   ],
+   "leaves": 0.2669563650091408
+  },
+  {
+   "line": "D2",
+   "left_out": "mixing by the tensor shift",
+   "sublevel": [
+    1,
+    -1
+   ],
+   "leaves": 0.13593010022919194
+  },
+  {
+   "line": "D2",
+   "left_out": "mixing by the tensor shift",
+   "sublevel": [
+    1,
+    0
+   ],
+   "leaves": 0.23705286850226326
+  },
+  {
+   "line": "D2",
+   "left_out": "F' = 0, 1 and 3",
+   "sublevel": [
+    1,
+    -1
+   ],
+   "leaves": 0.06906327344851948
+  },
+  {
+   "line": "D2",
+   "left_out": "F' = 0, 1 and 3",
+   "sublevel": [
+    1,
+    0
+   ],
+   "leaves": 0.15059020546265767
+  }
+ ]
+}

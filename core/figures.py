@@ -99,7 +99,6 @@ def scheme_populations(problem, s, internal):
     sublevels of the coherent blocks from the internal populations of the optimum (core.manifold.internal_populations), to which every
     excited sublevel adds what the eliminated couplings hold in it, P_g Omega^2 / (Gamma^2 + 2 Omega^2 + 4 D^2) summed over the couplings
     of core.d1 (for a cloud, the mean internal populations, with the couplings on the axis of the fiber)"""
-    from . import d1, structure
     model = problem.model
     out = {("excited",) + tuple(e): 0.0 for e in model.S.excited}
     for k, blk in enumerate(model.coherent):
@@ -154,6 +153,38 @@ def scheme_drawing(problem, s, internal=None, table_apart=False, annotations=Non
                                        for k in model):
         raise AssertionError("the level scheme does not show the couplings of the model at these settings")
     return fig, dr
+
+
+def further_scheme(ax, problem, s, ratio=0.1):
+    """on ax the clock pair and the further Lambda system |1,-1> - |2',-2> - |2,-1> that the opposite component of the probe, of amplitude ratio over the intended one, forms with
+    the control at the settings s, every arrow of one width. Returns the letters of the arrows as {(tone, (F, m) of the ground sublevel, m' of the excited one): letter}"""
+    from . import d1
+    model = problem.model_at(s.B_G)
+    tones = {t.name: t for t in s.tones(model)[0]}
+    keep = {("ground", 1, -1), ("ground", 2, -1), ("ground", 2, 1), ("excited", 2, -2), ("excited", 2, 0)}
+    with LS.line(getattr(problem, "line", "D1")):
+        lv = LS.levels(model.S.B_G, model.S.U_MHz, keep=keep, blocks=[dict(ground=(d1.G1, d1.G2), excited=())])
+        shown = [LS.Tone(n, t.f_MHz, {t.q: 1.0, -t.q: ratio if n == "probe" else 0.0}, t.rabi0_MHz, (g, d1.E0)) for n, t, g in (
+            ("control", tones["control"], d1.G2), ("probe", tones["probe"], d1.G1))]
+        dr = LS.draw(ax, lv, shown, model.S.B_G, model.S.U_MHz, one_width=True, hf_gap=0.6)
+    ax.spines["bottom"].set_position(("outward", 9))
+    return {(shown[a.tone].name, (a.g.F, a.g.m), a.e.m): dr.tags[i] for i, a in enumerate(dr.arrows)}
+
+
+def opposite_scheme(ax, problem, s, ratio=0.1):
+    """on ax the opposite circular components of the tones of the settings s, of amplitude ratio over the intended ones, from the two sublevels of the dark state of the clock
+    pair alone, every arrow of one width (core.level_scheme, rule 9). Returns {tone: (its letter, the polarization q of the component, its direction)}"""
+    from . import d1
+    model = problem.model_at(s.B_G)
+    tones = [t for t in s.tones(model)[0] if t.name in style.TONES]
+    reference = {"control": (d1.G2, d1.E0), "probe": (d1.G1, d1.E0), "F = 1 repumper": d1.REP1_REFERENCE, "F = 2 repumper": d1.REP2_REFERENCE}
+    with LS.line(getattr(problem, "line", "D1")):
+        keep = {("ground",) + d1.G1, ("ground",) + d1.G2} | {("excited", F, m) for F, m in LS.current("states")}
+        lv = LS.levels(model.S.B_G, model.S.U_MHz, keep=keep, blocks=[dict(ground=(d1.G1, d1.G2), excited=())])
+        shown = [LS.Tone(t.name, t.f_MHz, {-t.q: 1.0}, ratio * t.rabi0_MHz, reference.get(t.name, ((1, 0), (1, -1)))) for t in tones]
+        dr = LS.draw(ax, lv, shown, model.S.B_G, model.S.U_MHz, one_width=True)
+    ax.spines["bottom"].set_position(("outward", 9))                       # below the names of the two sublevels
+    return {tones[a.tone].name: (dr.tags[i], -tones[a.tone].q, tones[a.tone].direction) for i, a in enumerate(dr.arrows)}
 
 
 def manifold_scheme(problem, s, images, sources, name="fig1_scheme", internal=None, table_apart=False, annotations=None, zoom_marks=(),
@@ -1496,9 +1527,8 @@ def setup_figure(root):
     the lattice beams drawn with an opacity proportional to their depth U(x, z) above the fiber tip; (c) the spectra of the forward and backward beams of that design at the
     atoms; (d) the end face of the fiber under my microscope, with its two diameters"""
     import config
-    from matplotlib.patches import Rectangle, FancyBboxPatch, Ellipse, Circle, Polygon
-    from scipy.special import jv
-    from . import trap, optimize as O
+    from matplotlib.patches import Rectangle, Circle
+    from . import trap
     ld = trap.loading()
     U0 = trap.depth_uK()
     style.setup()
@@ -1691,7 +1721,7 @@ def modulators_figures(root):
     modulator: (a) Bragg diffraction by the sound wave in one pass; (b) the double pass of the back-reflection; (c) the backward components
     of one, two and three radio-frequency tones on the modulator, Eq. (P1) of the planned chapter on these tones"""
     from scipy.special import jv
-    from matplotlib.patches import Rectangle, Polygon, Ellipse
+    from matplotlib.patches import Rectangle, Ellipse
     from PIL import Image
     from . import optimize as O
     style.setup()

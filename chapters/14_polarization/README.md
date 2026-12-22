@@ -1,0 +1,97 @@
+# 14. Polarization purity
+
+<!-- begin nav -->
+[← 13. Optical pumping by a second tone on the EOM](../13_second_drive/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+<!-- end nav -->
+
+The chapters before this one take every tone as purely σ⁺ or σ⁻ about the field. Real light in the fiber also has a small opposite component. It opens the dark state and lets the pump excite the atoms that it should leave alone. This chapter gives every tone the same extinction ratio, the power of its circular component over that of the opposite one. It then follows the moving clouds of chapters 11 to 13 again, with the power of the pump chosen for each ratio.
+
+On the D2 line with the second tone on the EOM ⟨n⟩ rises from <!--v:pol_n_d2_tone_pure-->0.037<!--/v--> with pure light to <!--v:pol_n_d2_tone_20-->0.052<!--/v--> at 20 dB and <!--v:pol_n_d2_tone_10-->0.15<!--/v--> at 10 dB. This design therefore needs about 20 dB at the atoms.
+
+## The exposure of the dark state
+
+![The opposite components of the five tones on the D2 line, and the rate at which they excite the dark state in every cloud](images/fig1_paths.png)
+
+*__Fig. 14.1. The exposure of the dark state.__ (a) The opposite components of the five tones of the D2 design, drawn from the two sublevels of the dark state (shaded). The arrows end at the frequencies of the tones, and all have the same width. The model includes the couplings of each tone to the other ground hyperfine level, which are not drawn. (b) The rate at which these components excite the dark state in each cloud of chapters 11 to 13, at an extinction ratio of 20 dB. It is the mean over atoms at rest, spread over the cloud at its start, and scales with the power of the opposite components.*
+
+The dark state is mostly |1,−1⟩, with a small share of |2,+1⟩. For pure light the two paths of the probe and the control out of it cancel. The opposite components open further paths, and nothing cancels these (Fig. 14.1a).
+
+The σ⁻ part of the probe drives |1,−1⟩ → |2′,−2⟩. This transition is several times stronger than |1,−1⟩ → |2′,0⟩, but it is detuned by tens of megahertz.
+
+The σ⁺ part of the pump drives |1,−1⟩ → |1′,0⟩. On the axis this transition lies <!--v:gap_d2-->+9<!--/v--> MHz from |1,0⟩ → |1′,−1⟩, the transition of the pump, on the D2 line and <!--v:gap_d1-->−3<!--/v--> MHz on the D1 line. The lattice shifts both by tens of megahertz across the core, so that the atoms meet the resonance at some distance from the axis. The pump therefore raises the exposure about <!--v:more-->6<!--/v--> times (Fig. 14.1b).
+
+On the D2 line at high field the σ⁻ part of the F = 2 repumper drives |2,+1⟩ → |1′,0⟩. This transition happens to be resonant a few micrometers from the axis, which makes this cloud the most exposed one.
+
+The opposite components also create coherences between further sublevels, which the model keeps ([Appendix 14](APPENDIX.md)). Each cloud is a mean over the angles of the ellipses.
+
+## The power of the pump
+
+![The mean axial occupation of the pumped clouds against the extinction ratio, for several powers of the pump](images/fig2_pump.png)
+
+*__Fig. 14.2. The pumped clouds at the clock field against the purity of the light.__ ⟨n⟩ averaged between 7 and 10 ms. Each curve holds one power of the pump, as a fraction of that of chapters 12 and 13. The points at the right end hold pure light.*
+
+Too little pump leaves atoms in |1,0⟩ and |1,+1⟩, and too much heats those in |1,−1⟩. On the D2 line the full power stays best down to 20 dB (Fig. 14.2a). At 15 and 10 dB a third of it is better, and ⟨n⟩ is <!--v:pol_n_d2_tone_10-->0.15<!--/v--> at 10 dB instead of <!--v:pol_full_d2_tone_10-->0.27<!--/v-->.
+
+On the D1 line the pump from the 780 nm laser is best at a third of its power from 30 to 20 dB and at a tenth below (Fig. 14.2b). At 20 dB this lowers ⟨n⟩ from <!--v:pol_full_d1_laser_20-->0.053<!--/v--> to <!--v:pol_n_d1_laser_20-->0.038<!--/v-->. A laboratory can thus trade the power of the pump against the purity that it reaches.
+
+## Every configuration at the same purity
+
+![The mean axial occupation of every configuration against the extinction ratio](images/fig3_configurations.png)
+
+*__Fig. 14.3. The configurations of chapters 11 to 13 against the purity of the light.__ Open markers are the clouds without a pump, filled ones those with a pump at the best power of Fig. 14.2.*
+
+On the D2 line the second tone gives the lowest ⟨n⟩ at every ratio (Fig. 14.3a). It gains a factor of <!--v:gain_pure-->1.7<!--/v--> over the better cloud without a pump with pure light, <!--v:gain_20-->1.5<!--/v--> at 20 dB and <!--v:gain_10-->1.9<!--/v--> at 10 dB. Its ⟨n⟩ exceeds that of pure light by 25 percent at <!--v:needed_d2_tone-->21<!--/v--> dB.
+
+On the D1 line the cloud without a pump near zero field is the coldest only with pure light. Its ⟨n⟩ is 25 percent higher already at <!--v:needed_d1-->34<!--/v--> dB, for a reason that the next section gives. With the 780 nm pump the same rise comes at <!--v:needed_d1_laser-->25<!--/v--> dB. From 30 to 15 dB the cloud with the 780 nm pump is the coldest of this line, or as cold as the coldest. At 20 dB it reaches <!--v:pol_n_d1_laser_20-->0.038<!--/v-->, against <!--v:pol_n_d1_20-->0.060<!--/v--> near zero field.
+
+## A further Λ system near zero field
+
+![The further Λ system of the impure probe, and its effect on the cooling against the magnetic field](images/fig4_further.png)
+
+*__Fig. 14.4. The further Λ system.__ (a) The control and both components of the probe on the D1 line, at the settings of the cloud near zero field. The σ⁻ part of the probe (arrow c) and the control (arrow a) meet on |2′,−2⟩. The clock pair is shaded, and circles mark the two-photon resonances. All arrows have the same width. (b) By how much an extinction ratio of 20 dB in the returned beam raises ⟨n⟩ of one atom on the axis. Filled circles hold the whole model. Open squares leave out the leg of the control on |2′,−2⟩.*
+
+The returned beam alone causes the rise near zero field. At 20 dB it raises ⟨n⟩ of one atom on the axis from <!--v:beam_none-->0.039<!--/v--> to <!--v:beam_returned-->0.077<!--/v-->, and the forward beam alone only to <!--v:beam_forward-->0.040<!--/v-->. The σ⁻ part of the probe drives |1,−1⟩ → |2′,−2⟩, on which the control acts from |2,−1⟩. These two legs form a further Λ system (Fig. 14.4a).
+
+This system has a narrow resonance of its own, which the Zeeman shift moves by 1.40 kHz/mG against the probe. At <!--v:further_carrier-->130<!--/v--> mG it meets the carrier of the probe and empties |1,−1⟩. At <!--v:further_blue-->340<!--/v--> mG it meets the blue sideband and heats the atoms (Fig. 14.4b). These two fields lie one axial frequency ω_z apart. At the <!--v:further_design-->55<!--/v--> mG of the design the wing of the first resonance already raises ⟨n⟩ by a factor of <!--v:further_at_design-->2.0<!--/v-->.
+
+At the clock field both resonances are far away, and the factor of <!--v:further_clock-->1.3<!--/v--> is that of the detuned transition alone. This is why the designs with a pump, which cool at 3.23 G, tolerate less pure light.
+
+## The field as a remedy
+
+![The mean axial occupation of the pumped clouds against the magnetic field, with pure and with impure light](images/fig5_field.png)
+
+*__Fig. 14.5. The pumped clouds against the field along the fiber.__ Pure light and an extinction ratio of 20 dB, at the power of the pump that is best at 20 dB and 3.23 G. The other tones are referred to the transitions at each field. Fields at which two incoherent tones come close to a two-photon resonance are left out.*
+
+A higher field moves the transitions of the opposite components away from the tones. On the D2 line this gives no gain up to 15 G. At 20 dB ⟨n⟩ is <!--v:f_d2_3-->0.052 ± 0.001<!--/v--> at the clock field and <!--v:f_d2_10-->0.067 ± 0.002<!--/v--> at 10 G. On the D1 line with the 780 nm pump ⟨n⟩ falls from <!--v:f_d1_3-->0.038 ± 0.002<!--/v--> at the clock field to <!--v:f_d1_20-->0.030 ± 0.002<!--/v--> at 20 G.
+
+## The final clouds
+
+![The final clouds of the three designs with pure light and at 20 dB](images/fig6_final.png)
+
+*__Fig. 14.6. The three designs at 20 dB.__ (a) ⟨n⟩ averaged between 7 and 10 ms, (b) the atoms outside the axial ground level after 10 ms and (c) the atoms lost. The settings are those of the earlier chapters with the best power of the pump (squares) and those of a search at 20 dB (diamonds).*
+
+At 20 dB the design to build now reaches ⟨n⟩ = <!--v:final_n_d2_tone_held-->(5.1 ± 0.1) × 10⁻²<!--/v-->, against <!--v:final_n_d2_tone_pure-->(3.7 ± 0.1) × 10⁻²<!--/v--> with pure light (Fig. 14.6a). The search at this purity moves its settings little and lowers the power of the pump to <!--v:searched_pump-->74<!--/v--> percent. It reaches <!--v:final_n_d2_tone_searched-->(4.8 ± 0.1) × 10⁻²<!--/v-->. The settings of pure light thus come close to the best ones at this purity.
+
+On the D1 line the search takes the cloud with the 780 nm pump to <!--v:searched_B-->22<!--/v--> G. The transitions of the opposite components lie further from the tones there, and ⟨n⟩ is <!--v:final_n_d1_laser_searched-->(2.6 ± 0.2) × 10⁻²<!--/v-->. That is close to the <!--v:final_n_d1_laser_pure-->(2.2 ± 0.1) × 10⁻²<!--/v--> of pure light. The cloud without a pump stays near zero field, at <!--v:final_n_d1_searched-->(5.2 ± 0.1) × 10⁻²<!--/v--> against <!--v:final_n_d1_pure-->(1.8 ± 0.1) × 10⁻²<!--/v-->. In real light the long-term design is therefore the coldest of the three.
+
+<details>
+<summary><b>The settings that the search finds at 20 dB (Table 14.1)</b></summary>
+
+<!-- begin searched -->
+| Setting | D2, second EOM tone, pure light | D2, second EOM tone, 20 dB | D1, no pump, pure light | D1, no pump, 20 dB | D1, 780 nm pump, pure light | D1, 780 nm pump, 20 dB |
+|---|---|---|---|---|---|---|
+| magnetic field B | 3.23 G | 2.58 G | 55 mG | 47 mG | 3.23 G | 22.00 G |
+| detuning of the control Δ/2π | 52 MHz | 51 MHz | 38 MHz | 38 MHz | 38 MHz | 45 MHz |
+| probe ratio Ω_p/Ω_c | 0.086 | 0.091 | 0.113 | 0.090 | 0.113 | 0.113 |
+| offset of the narrow resonance ε/2π | +25 kHz | +23 kHz | +82 kHz | +88 kHz | +82 kHz | +82 kHz |
+| two-photon detuning δ_eff/2π | +4 kHz | −17 kHz | +8 kHz | 0 kHz | +8 kHz | −7 kHz |
+| shift of the returned light f_A | −198 MHz | −198 MHz | −956 MHz | −956 MHz | −956 MHz | −956 MHz |
+| pump: detuning on the axis | −4 MHz | −4 MHz | none | none | −4 MHz | −7 MHz |
+| pump: power over that of the earlier chapter | 1.0 | 0.74 | none | none | 1.0 | 0.64 |
+<!-- end searched -->
+
+*Table 14.1. The settings of the three designs with pure light and after the search at 20 dB. The power of the pump is relative to that of the earlier chapter.*
+
+</details>
+
+The derivations behind this chapter are in its [appendix](APPENDIX.md), and its numerical checks in its [validation](VALIDATION.md).

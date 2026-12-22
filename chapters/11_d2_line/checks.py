@@ -50,5 +50,14 @@ if "cloud" in cloud:                                          # the moving cloud
     m = cloud["cloud"]["block_model"]
     report("the clouds of the D2 line hold the whole tensor light shift, which the block model misses near zero field",
            m["full"]["n_10ms"] - m["block"]["n_10ms"] > 3 * np.hypot(m["full"]["sem"], m["block"]["sem"]), "%.4f against %.4f" % (m["full"]["n_10ms"], m["block"]["n_10ms"]))
+    low = O.load(run.RESULTS, "cloud_low.json")
+    report("near zero field the final cloud of the D2 line is the end of its search, whose last round finds no lower point", low["x"] == p["D2 low"]["x"] and low["rounds"][-1]["best"] == 0,
+           "%.4f, lowest neighbor %.4f" % (low["rounds"][-1]["points"][0]["n_window"], min(q["n_window"] for q in low["rounds"][-1]["points"][1:])))
+    e = {(r["line"], r["left_out"], tuple(r["sublevel"])): r["leaves"] for r in O.load(run.RESULTS, "emptying.json")["rows"]}
+    a, b = e["D2", "nothing", (1, -1)], e["D1", "nothing", (1, -1)]
+    report("an atom on the axis leaves |1,-1> more than three times as often on the D2 line as on the D1 line, less often without F' = 3 or without the mixing of the excited "
+           "sublevels, and by less than half as often with F' = 2 alone",
+           a > 3 * b and max(e["D2", k, (1, -1)] for k in ("F' = 3", "mixing by the tensor shift")) < a and e["D2", "F' = 0, 1 and 3", (1, -1)] < a / 2,
+           ", ".join("%s %s %.3f" % (k[0], k[1], v) for k, v in e.items() if k[2] == (1, -1)))
 chapter.refinement(HERE, plots.page_content())
 finish()

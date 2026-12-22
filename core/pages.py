@@ -542,8 +542,8 @@ PARTS = (
      "The atoms spread across the core, where the lattice is shallower and the cooling light weaker.",
      ("08_cloud", "09_radial_motion", "10_trajectories")),
     ("Part IV. The D2 line and optical pumping",
-     "The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair.",
-     ("11_d2_line", "12_pump_laser", "13_second_drive")),
+     "The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair, and every polarization becomes slightly elliptical.",
+     ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization")),
     ("Part V. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
      "decay channels to the scattering of the lattice light.",
@@ -559,7 +559,6 @@ PARTS = (
       ("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
-      ("Elliptical polarization", "elliptical_polarization"),
       ("Probe and control separated before the fiber", "separated_probe_control"),
       ("Fiber with a 10 µm mode", "fiber_10um"),
       ("Lattice power", "lattice_power"),
@@ -741,7 +740,9 @@ def thermometry_content(path):
         values.update(th_clouds_now=read(now), th_atoms_now=nval(now["atoms_per_point"]))
         values.update(th_clouds_d1=read(low["D1"]), th_clouds_d2=read(low["D2"]), th_clouds_d2_share="%.0f" % (100 * low["D2"]["share"]),
                       th_clouds_pump=" to ".join(dict.fromkeys((pumped[0], pumped[-1]))) if pumped else "",
-                      th_moving="%.1f" % (100 * max(abs(r["moving_over_held"] - 1) for r in q)))
+                      th_moving="%.1f" % (100 * max(abs(r["moving_over_held"] - 1) for r in q)),
+                      th_delayed="%.0f" % (100 * max(abs(r["delayed_over_now"] - 1) for r in q)),
+                      th_delayed_now="less than 1" if abs(now["delayed_over_now"] - 1) < 0.01 else "%.0f" % (100 * abs(now["delayed_over_now"] - 1)))
     return values
 OPTICS_ORDER = ("present", "present_pump", "split", "split_pump")
 OPTICS_GROUND = ("1,-1", "1,+0", "1,+1", "2,-2", "2,-1", "2,+0", "2,+1", "2,+2")
@@ -908,8 +909,7 @@ def optics_content(path):
     if not max(e["pairs_above"] for e in ext.values()) > 0:
         raise ValueError("the page states that the impurities form pairs of tones above the limit of the Raman coupling")
     values.update(op_ext_db="%.0f" % op["extinction_dB"], op_ext_pump_rate=two_figures(pump_impurity),
-                  **{"op_ext_" + k: factor(ext[k]["n_10ms"] / C[k]["n_10ms"]) for k in ("present", "present_pump")},    # the page quotes one EOM
-                  op_ext_n_present=nval(ext["present"]["n_10ms"]), op_ext_n_pp=nval(ext["present_pump"]["n_10ms"]))
+                  **{"op_ext_" + k: factor(ext[k]["n_10ms"] / C[k]["n_10ms"]) for k in ("present", "present_pump")})    # the page quotes one EOM
     # the restarts from each optimum
     moved = [k for k in OPTICS_ORDER if not C[k]["restart"]["ends_where_it_began"]]
     for k in moved:
@@ -958,6 +958,41 @@ def worth_content(path):
              worth_axis_factor="%.0f" % (axis["n_10ms"] / axis["own_n_10ms"]), worth_frozen="%.1f" % (q["08"]["own_n_10ms"] / q["08"]["n_10ms"]),
              worth_axis_n="(%.1f ± %.1f) × 10⁻²" % (100 * axis["n_10ms"], 100 * axis["sem"]), worth_frozen_n="(%.2f ± %.2f) × 10⁻²" % (100 * q["08"]["n_10ms"], 100 * q["08"]["sem"]),
              worth_early="%.0f to %.0f" % (min(q[c]["n_10ms"] / last["n_10ms"] for c in ("04", "05")), max(q[c]["n_10ms"] / last["n_10ms"] for c in ("04", "05"))))
+    return v
+
+
+def rise(value, reference):
+    """how much value exceeds reference, for a sentence: a percentage below a factor of two, and the factor above"""
+    q = value / reference
+    return ("%.0f percent" % (100 * (q - 1))).replace("-", "−") if q < 1.95 else "a factor of %s" % two_figures(q)
+
+
+def best_powers(rows):
+    """{extinction ratio: the row with the lowest <n> over the window of core.ensemble} of a map of chapter 14 over the power of the pump"""
+    out = {}
+    for r in rows:
+        if r["extinction_dB"] not in out or r["n_window"] < out[r["extinction_dB"]]["n_window"]:
+            out[r["extinction_dB"]] = r
+    return out
+
+
+def polarization_values(root):
+    """<n> of the clouds of chapters 11 to 13 between 7 and 10 ms against the extinction ratio of the light (chapter 14), those with a pump at the best power of the pump:
+    pol_n_CLOUD_DB, its rise above pure light pol_rise_CLOUD_DB, the power of the pump pol_power_CLOUD_DB and <n> at its full power pol_full_CLOUD_DB"""
+    from . import optimize as O
+    results = os.path.join(places.folder(root, "14_polarization"), "results")
+    plain, pump = (O.load(results, name + ".json")["lines"] for name in ("plain", "pump"))
+    v = {}
+    for name, rows in {**{n: {r["extinction_dB"]: r for r in q} for n, q in plain.items()}, **{n: best_powers(q) for n, q in pump.items()}}.items():
+        for db, r in rows.items():
+            key = "%s_%s" % (name.lower().replace(" ", "_"), "pure" if db is None else "%g" % db)
+            v["pol_n_" + key] = two_figures(r["n_window"])
+            if db is None:
+                continue
+            v["pol_rise_" + key] = rise(r["n_window"], rows[None]["n_window"])
+            if name in pump:
+                v["pol_power_" + key] = two_figures(10 ** (-2 * r["power_step"]))
+                v["pol_full_" + key] = two_figures(next(q for q in pump[name] if q["extinction_dB"] == db and q["power_step"] == 0)["n_window"])
     return v
 
 
@@ -1045,6 +1080,11 @@ def headline_content(root):
     final = os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")
     if os.path.exists(final) and len(json.load(open(final, encoding="utf-8"))["lines"]) == 2:
         worth_values.update(configurations_content(root), **designs_content(root))
+    light = os.path.join(places.folder(root, "14_polarization"), "results")          # the clouds with elliptical light (chapter 14)
+    if os.path.exists(os.path.join(light, "final.json")):
+        v, q = polarization_values(root), O.load(light, "final.json")["lines"]["D2 tone"]
+        pure, best = next(r for r in q if r["extinction_dB"] is None), next(r for r in q if r["searched"])
+        worth_values.update({k: v[k] for k in ("pol_n_d2_tone_20", "pol_rise_d2_tone_20", "pol_rise_d1_20")}, pol_design_20=rise(best["n_window"], pure["n_window"]))
     values = {"done_count": number_word(len(done_chapters())), "planned_count": number_word(len(planned_pages())),
               **worth_values}
     # the model values that START_HERE.md and the pages quote in their text: the axial trap frequency of config.py, the clock field at the
@@ -1091,7 +1131,7 @@ def headline_content(root):
     if os.path.exists(os.path.join(r11, "cloud.json")):           # and in the moving cloud
         c11 = {k: q["cloud"] for k, q in O.load(r11, "cloud.json")["points"].items()}
         best2 = min((k for k in c11 if k.startswith("D2")), key=lambda k: c11[k]["n_10ms"])
-        values.update(d2_cloud="(%.1f ± %.1f) × 10⁻²" % (100 * c11[best2]["n_10ms"], 100 * c11[best2]["sem"]),
+        values.update(d2_cloud="(%.1f ± %.1f) × 10⁻²" % (100 * c11[best2]["n_10ms"], 100 * c11[best2]["sem"]), d2_zero="%.0f" % (100 * c11["D2 low"]["ground"]["1,+0"]["pop"]),
                       d2_cloud_field="near zero field" if best2.endswith("low") else "at high field",
                       **{k: v for k, v in cloud_field_values(root).items() if k in ("cloud_high_factor", "cloud_held")})
     for chapter, name, key in (("12_pump_laser", "pump, near zero field", "pump_laser_zero_d1_change"), ("12_pump_laser", "pump, clock field", "pump_laser_clock_d1"),

@@ -1,0 +1,400 @@
+{
+ "rows": [
+  {
+   "name": "no pump, near zero field",
+   "line": "D1",
+   "beam": "both",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.06904793140623965,
+   "home": 0.6185780034025672
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D1",
+   "beam": "both",
+   "angles_deg": [
+    0,
+    90
+   ],
+   "n_10ms": 0.08141310047531393,
+   "home": 0.5800495571365561
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D1",
+   "beam": "forward",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.04049008281509733,
+   "home": 0.8108097905233972
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D1",
+   "beam": "forward",
+   "angles_deg": [
+    0,
+    90
+   ],
+   "n_10ms": 0.0404900828150965,
+   "home": 0.8108097905233973
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D1",
+   "beam": "returned",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.07726557644141843,
+   "home": 0.6300873343595026
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D1",
+   "beam": "returned",
+   "angles_deg": [
+    0,
+    90
+   ],
+   "n_10ms": 0.0772655764414191,
+   "home": 0.6300873343595026
+  },
+  {
+   "name": "no pump, high field",
+   "line": "D1",
+   "beam": "both",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.08865304214831646,
+   "home": 0.9640791792141683
+  },
+  {
+   "name": "no pump, high field",
+   "line": "D1",
+   "beam": "forward",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.0824288931995864,
+   "home": 0.9654884427342019
+  },
+  {
+   "name": "no pump, high field",
+   "line": "D1",
+   "beam": "returned",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.07319545338431503,
+   "home": 0.9716376992380964
+  },
+  {
+   "name": "second tone, clock field",
+   "line": "D1",
+   "beam": "both",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.22170090379538876,
+   "home": 0.8782988128200735
+  },
+  {
+   "name": "second tone, clock field",
+   "line": "D1",
+   "beam": "forward",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.20761053771963117,
+   "home": 0.8866161471605656
+  },
+  {
+   "name": "second tone, clock field",
+   "line": "D1",
+   "beam": "returned",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.06258543746268064,
+   "home": 0.9644989076106311
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D2",
+   "beam": "both",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.06336210758704736,
+   "home": 0.488078639865699
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D2",
+   "beam": "both",
+   "angles_deg": [
+    90,
+    90
+   ],
+   "n_10ms": 0.11321548832648161,
+   "home": 0.18205949746219716
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D2",
+   "beam": "both",
+   "angles_deg": [
+    0,
+    90
+   ],
+   "n_10ms": 0.11580208652650664,
+   "home": 0.22808627619469793
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D2",
+   "beam": "both",
+   "angles_deg": [
+    90,
+    0
+   ],
+   "n_10ms": 0.09948455820358064,
+   "home": 0.4105307107833897
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D2",
+   "beam": "forward",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.07446581055729788,
+   "home": 0.44569794962658876
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D2",
+   "beam": "forward",
+   "angles_deg": [
+    90,
+    90
+   ],
+   "n_10ms": 0.08272924086654634,
+   "home": 0.4672289141462475
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D2",
+   "beam": "forward",
+   "angles_deg": [
+    0,
+    90
+   ],
+   "n_10ms": 0.0744658105550491,
+   "home": 0.44569794962369846
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D2",
+   "beam": "forward",
+   "angles_deg": [
+    90,
+    0
+   ],
+   "n_10ms": 0.08272924086654686,
+   "home": 0.4672289141462477
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D2",
+   "beam": "returned",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.07900194418994064,
+   "home": 0.4406890564875933
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D2",
+   "beam": "returned",
+   "angles_deg": [
+    90,
+    90
+   ],
+   "n_10ms": 0.12117279112025144,
+   "home": 0.1807783288267328
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D2",
+   "beam": "returned",
+   "angles_deg": [
+    0,
+    90
+   ],
+   "n_10ms": 0.12117279112025199,
+   "home": 0.18077832882673292
+  },
+  {
+   "name": "no pump, near zero field",
+   "line": "D2",
+   "beam": "returned",
+   "angles_deg": [
+    90,
+    0
+   ],
+   "n_10ms": 0.07900194418994116,
+   "home": 0.44068905648759343
+  },
+  {
+   "name": "no pump, high field",
+   "line": "D2",
+   "beam": "both",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.3266263702594029,
+   "home": 0.7026894085046803
+  },
+  {
+   "name": "no pump, high field",
+   "line": "D2",
+   "beam": "both",
+   "angles_deg": [
+    90,
+    90
+   ],
+   "n_10ms": 0.15247915983293642,
+   "home": 0.8473630944778706
+  },
+  {
+   "name": "no pump, high field",
+   "line": "D2",
+   "beam": "forward",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.3670089600709872,
+   "home": 0.7235210906973458
+  },
+  {
+   "name": "no pump, high field",
+   "line": "D2",
+   "beam": "forward",
+   "angles_deg": [
+    90,
+    90
+   ],
+   "n_10ms": 0.1565712692835233,
+   "home": 0.8573621875113544
+  },
+  {
+   "name": "no pump, high field",
+   "line": "D2",
+   "beam": "returned",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.13036323713340722,
+   "home": 0.8607336259009896
+  },
+  {
+   "name": "no pump, high field",
+   "line": "D2",
+   "beam": "returned",
+   "angles_deg": [
+    90,
+    90
+   ],
+   "n_10ms": 0.1276298231483928,
+   "home": 0.8786612237731687
+  },
+  {
+   "name": "second tone, clock field",
+   "line": "D2",
+   "beam": "both",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.11076326222970852,
+   "home": 0.866366284379007
+  },
+  {
+   "name": "second tone, clock field",
+   "line": "D2",
+   "beam": "both",
+   "angles_deg": [
+    90,
+    90
+   ],
+   "n_10ms": 0.10362514294240185,
+   "home": 0.8753964114906604
+  },
+  {
+   "name": "second tone, clock field",
+   "line": "D2",
+   "beam": "forward",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.11280291261070137,
+   "home": 0.8674264961437648
+  },
+  {
+   "name": "second tone, clock field",
+   "line": "D2",
+   "beam": "forward",
+   "angles_deg": [
+    90,
+    90
+   ],
+   "n_10ms": 0.10075809434643895,
+   "home": 0.8818332205425078
+  },
+  {
+   "name": "second tone, clock field",
+   "line": "D2",
+   "beam": "returned",
+   "angles_deg": [
+    0,
+    0
+   ],
+   "n_10ms": 0.09642942917384346,
+   "home": 0.8835408084302782
+  },
+  {
+   "name": "second tone, clock field",
+   "line": "D2",
+   "beam": "returned",
+   "angles_deg": [
+    90,
+    90
+   ],
+   "n_10ms": 0.10094244146100967,
+   "home": 0.878241543331336
+  }
+ ]
+}

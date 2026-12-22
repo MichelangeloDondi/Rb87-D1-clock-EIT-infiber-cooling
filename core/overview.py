@@ -10,7 +10,7 @@ import os
 import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.patches import Ellipse, FancyBboxPatch, Rectangle
-from . import keep, optimize as O, places, structure, style, trap
+from . import keep, optimize as O, pages, places, structure, style, trap
 from . import level_scheme as LS
 from .figures import _sci_text, designs, optics_axes, row_names, save
 
@@ -123,7 +123,7 @@ def clouds_figure(root):
         ax.plot([100 * r["nbar_R"]], [yi], color=color, marker="D", mfc="white", ms=4.6, mew=1.0, ls="none", zorder=5)
         bx.axhline(yi, color=style.LIGHT, lw=style.FRAME_PT, zorder=1)
         bx.plot([100 * (1 - q["lost_10ms"]) * q["P0"]], [yi], color=color, marker="o", ms=5.5, ls="none", zorder=3)
-    ax.set(xlim=(0, 13.6), ylim=(8.25, -0.65), xlabel="⟨n⟩ after 10 ms (10⁻²)")
+    ax.set(xlim=(0, 7), ylim=(8.25, -0.65), xlabel="⟨n⟩ after 10 ms (10⁻²)")
     row_names(ax, y, [q[2] for q in order])
     bx.tick_params(axis="y", which="both", left=False, labelleft=False)
     bx.set(xlim=(86, 100), xlabel="atoms in n = 0 (%)")
@@ -139,6 +139,7 @@ def clouds_figure(root):
 
 CASES = (("mode radius", ("mode radius 17 µm", "17 µm"), ("mode radius 21 µm", "21 µm")), ("lattice power", ("lattice power × 0.8", "× 0.8"), ("lattice power × 1.25", "× 1.25")),
          ("returned light", ("back-reflection R = 0.25", "R = 0.25"), ("back-reflection R = 0.1", "R = 0.1")),
+         ("extinction ratio", (25.0, "25 dB"), (20.0, "20 dB")),
          ("initial temperature", ("start at 100/15 µK", "100/15 µK"), ("start at 400/60 µK", "400/60 µK")),
          ("initial sublevels", ("start spread evenly over the eight sublevels", "all eight"), ("start spread evenly over F = 2", "F = 2")))
 
@@ -150,33 +151,37 @@ def assumptions_figure(root, clouds=(("D2, second tone", "D2 line, second EOM to
         rows = {r["name"]: r["lines"] for r in json.load(f)["rows"]}
     base = rows["the cloud of chapter 10"]
     many = len(clouds) > 2
-    fig, axs = style.figure("two", 8.2, ncols=len(clouds), sharey=True)
-    fig.subplots_adjust(left=0.235, right=0.985, bottom=0.135, top=0.875, wspace=0.13 if many else 0.11)
+    light, sources = {}, [path]                                    # the same clouds with elliptical light, at the best power of the pump (chapter 14)
+    for key, file, cloud in (("D2, second tone", "pump", "D2 tone"), ("D2", "plain", "D2 high"), ("D1, second tone", "pump", "D1 tone"), ("D1", "plain", "D1")):
+        light[key] = pages.best_powers(_load(root, "14_polarization", file + ".json")["lines"][cloud])
+    sources += [os.path.join(places.folder(root, "14_polarization"), "results", file + ".json") for file in ("pump", "plain")]
+    fig, axs = style.figure("two", 9.4, ncols=len(clouds), sharey=True)
+    fig.subplots_adjust(left=0.255, right=0.985, bottom=0.12, top=0.89, wspace=0.13 if many else 0.11)
     labels, ys, yi = [], [], 0.0
     for group, *cases in CASES:
         for case, label in cases:
             labels.append(label)
             ys.append(yi)
             for ax, (key, _) in zip(axs, clouds):
-                q, b, color = rows[case][key], base[key], INK[key[:2]]
+                q, b = (light[key][case], light[key][None]) if group == "extinction ratio" else (rows[case][key], base[key])
+                color = INK[key[:2]]
                 ratio = q["n_window"] / b["n_window"]
                 err = ratio * np.hypot(q["sem_window"] / q["n_window"], b["sem_window"] / b["n_window"])
                 ax.barh([yi], [ratio - 1], left=1, height=0.62, color=color, alpha=0.9, zorder=2)
                 ax.errorbar([ratio], [yi], xerr=[err], color=style.MUTED, lw=1.0, capsize=2, zorder=3)
-                ax.text(3.72, yi, "%.1f" % (100 * q["lost_10ms"]), ha="right", va="center", **SMALL)
+                ax.text(4.32, yi, "%.1f" % (100 * q["lost_10ms"]), ha="right", va="center", **SMALL)
             yi += 1.0
-        axs[0].text(-0.45 if many else -0.21, np.mean(ys[-2:]), group, transform=axs[0].get_yaxis_transform(), ha="right", va="center", **SMALL)
+        axs[0].text(-0.50 if many else -0.255, np.mean(ys[-2:]), group, transform=axs[0].get_yaxis_transform(), ha="right", va="center", **SMALL)
         yi += 0.55
     row_names(axs[0], ys, labels)
     for ax, (_, title), letter in zip(axs, clouds, "abcd"):
         ax.axvline(1.0, color=style.INK, lw=style.FRAME_PT, zorder=4)
-        ax.set(xlim=(0.55, 3.85), ylim=(yi - 0.75, -0.75), xlabel="⟨n⟩ over that\nof the design" if many else "⟨n⟩ over that of the design")
-        if many:
-            ax.set_xticks([1, 2, 3])
-        ax.text(3.8, -0.9, "lost\n(%)" if many else "atoms\nlost (%)", ha="right", va="bottom", linespacing=0.95, **SMALL)
+        ax.set(xlim=(0.55, 4.45), ylim=(yi - 0.75, -0.75), xlabel="⟨n⟩ over that\nof the design" if many else "⟨n⟩ over that of the design")
+        ax.set_xticks([1, 2, 3] if many else [1, 1.5, 2, 2.5, 3, 3.5])
+        ax.text(4.4, -0.9, "lost\n(%)" if many else "atoms\nlost (%)", ha="right", va="bottom", linespacing=0.95, **SMALL)
         ax.set_title(title, fontsize=style.TEXT_MIN_PT + (0 if many else 1), loc="left", x=0.17 if many else 0.09)
         style.panel(ax, letter, x=0.12 if many else -0.02, y=1.015)
-    save(fig, os.path.join(root, "images"), name, [path])
+    save(fig, os.path.join(root, "images"), name, sources)
 
 def cases_figure(root):
     """assumptions_figure for the four clouds of tools/cloud_cases.py, for docs/LIMITATIONS.md"""
@@ -542,7 +547,7 @@ def workflow_figure(root):
     _box(ax, x[2], 2.55, x[5] + w - x[2], 0.62, "checks.py compares the code, the stored numbers, the figures and the pages", BLUE, "white")
     for k in (2, 3, 4, 5):
         _to(ax, (x[k] + w / 2, y - 0.03), (x[k] + w / 2, 3.20))
-    names = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
+    names = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]
     r, step, y0 = 0.27, 1.27, 1.02
     cx = {n: 1.15 + k * step for k, n in enumerate(names)}
     for n in names:
@@ -561,7 +566,7 @@ def workflow_figure(root):
 
 # the computing time of every chapter and of two tools (hours), the processes and the memory of each (GB), as measured on a ten-core computer
 COST = (("theory", 0.012, 1, 0.1), ("1", 1.334, 8, 0.6), ("2", 0.42, 8, 0.2), ("3", 4, 6, 0.2), ("4", 19, 2, 0.2), ("5", 5.5, 2, 0.2), ("6", 7, 14, 0.3), ("7", 6, 14, 0.5), ("8", 16, 6, 0.5), ("9", 48, 8, 1.0),
-        ("10", 9, 8, 1.1), ("11", 2, 10, 0.6), ("12", 2, 10, 0.6), ("13", 0.5, 10, 0.6), ("tools/worth.py", 0.083, 10, 0.6), ("tools/cloud_cases.py", 0.42, 10, 0.6))
+        ("10", 9, 8, 1.1), ("11", 2, 10, 0.6), ("12", 2, 10, 0.6), ("13", 0.5, 10, 0.6), ("14", 4, 10, 0.6), ("tools/worth.py", 0.083, 10, 0.6), ("tools/cloud_cases.py", 0.42, 10, 0.6))
 
 def cost_figure(root):
     """for docs/REPRODUCTION.md: the time that recomputing each chapter takes and the memory of its processes (COST)"""

@@ -1,0 +1,44 @@
+# Chapter 14 validation
+
+<!-- begin nav -->
+[← 13. Optical pumping by a second tone on the EOM](../13_second_drive/README.md) · [14. Polarization purity](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+<!-- end nav -->
+
+<!-- begin contents -->
+**Contents:** [A. Two coherent components against an estimate](#a-two-coherent-components-against-an-estimate) · [B. The angles of the ellipses](#b-the-angles-of-the-ellipses) · [C. The trajectories](#c-the-trajectories) · [Reproduction](#reproduction)
+<!-- end contents -->
+
+## A. Two coherent components against an estimate
+
+![One atom on the axis with both components coherent and with the opposite one as a further incoherent tone](images/figV1_axis.png)
+
+*__Fig. V14.1. One atom on the axis in the two models.__ ⟨n⟩ after 10 ms at the settings of the clouds, with 12 axial levels. These settings place the narrow resonance on the red sideband away from the axis, so that ⟨n⟩ on the axis is higher than in the chapters before.*
+
+The [optics page](../../docs/OPTICS.md#polarization-purity-at-10-db) adds the opposite component of each tone as a further tone, without the coherence of the two and at the frequencies of pure light. At 30 dB this estimate agrees with the model of this chapter within <!--v:estimate_30-->10<!--/v--> percent. At 20 dB it agrees within <!--v:estimate_20-->13<!--/v--> percent where the field separates the sublevels.
+
+At 10 dB the light shifts of the opposite components matter as well. On the D1 line at high field the estimate gives <!--v:guess_high_10-->0.64<!--/v--> instead of <!--v:model_high_10-->0.30<!--/v-->, and <!--v:followed_high_10-->0.32<!--/v--> once its tones follow these shifts.
+
+Near zero field the estimate misses the coherences that the opposite components create, such as the further Λ system of [Fig. 14.4](README.md#a-further-λ-system-near-zero-field). On the D1 line at 20 dB it gives <!--v:guess_d1_low_20-->0.052<!--/v--> instead of <!--v:model_d1_low_20-->0.075<!--/v-->. On the D2 line at 10 dB it gives <!--v:guess_d2_low_10-->0.067<!--/v-->, where the model gives <!--v:model_d2_low_10-->0.30<!--/v-->.
+
+## B. The angles of the ellipses
+
+![The occupation on the axis at 20 dB over the angles of the ellipses](images/figV2_angles.png)
+
+*__Fig. V14.2. The angles of the two ellipses.__ ⟨n⟩ after 10 ms of one atom on the axis at 20 dB, with each ellipse at 0, 45, 90 and 135 degrees from the polarization of the lattice. On the D1 line only the angle of the returned ellipse moves, since a common rotation changes nothing there.*
+
+On the D2 line without a pump the angles matter most. ⟨n⟩ at 20 dB ranges from <!--v:angle_lo_d2_low-->0.063<!--/v--> to <!--v:angle_hi_d2_low-->0.12<!--/v--> near zero field and from <!--v:angle_lo_d2_high-->0.15<!--/v--> to <!--v:angle_hi_d2_high-->0.33<!--/v--> at high field. With the second tone at the clock field it stays between <!--v:angle_lo_d2_tone-->0.098<!--/v--> and <!--v:angle_hi_d2_tone-->0.11<!--/v-->. The mean over the angles of the clouds lies within <!--v:mean_off-->2<!--/v--> percent of that over every angle.
+
+## C. The trajectories
+
+With pure light the clouds of this chapter repeat those of chapters 11 to 13 in another model, and [`checks.py`](checks.py) compares them. For atoms at rest the trajectories with elliptical light follow the master equation on both lines, near zero field and at the clock field ([`core/test_ensemble.py`](../../core/test_ensemble.py)). On the D1 line the clouds hold 40 radii and 16 axial levels, against 48 and 20 in chapter 12.
+
+## Reproduction
+
+```bash
+cd chapters/14_polarization
+python run.py      # results/*.json, below 0.6 GB per process, needs the results of chapters 11 to 13
+python plots.py    # images/ and the generated tables and numbers of README.md, APPENDIX.md and VALIDATION.md
+python checks.py   # one line PASS or FAIL per check
+```
+
+Each part of a stage is saved in `units/` when it ends, so that a stopped run resumes there. The folder is not in the repository. A stage runs alone by its name, and for one cloud as `python run.py pump:D1_tone`.

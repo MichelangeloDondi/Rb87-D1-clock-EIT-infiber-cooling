@@ -11,7 +11,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from core import chapter, optimize, dressed as D, structure, constants as K          # noqa: E402
+from core import chapter, optimize, dressed as D, constants as K                     # noqa: E402
 from core.checks import report, finish                     # noqa: E402
 import plots                                                # noqa: E402
 

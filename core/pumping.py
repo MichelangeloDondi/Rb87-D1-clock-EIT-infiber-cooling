@@ -7,6 +7,9 @@
   eom     a second radio-frequency tone on the electro-optic modulator (core.optics.TwoTone): the pump is the forward line (0, +1), and every
           line of the modulator above core.optics.FLOOR is kept, forward and returned
 
+With extinction_dB every tone is elliptical: its opposite circular component lies that many decibels below it in power (elliptical). The two components of one
+tone link ground sublevels two apart in m_F, so that the problem then takes the coherent model (core.d1.CoherentModel) on either line.
+
 The coordinates are the seven of the cloud, the detuning of the pump (MHz) from |1,0> -> |1',-1> on the axis in the field and the lattice
 light, and log10 of its reduced Rabi frequency (MHz). Across the core the lattice moves that transition by about 30 MHz, so that a pump is
 resonant only at some distances from the axis."""
@@ -20,6 +23,19 @@ KINDS = ("laser", "eom")
 DETUNING_RANGE_MHZ = 60.0
 RABI_BOUNDS = (-3.0, 0.7)              # log10 of the reduced Rabi frequency of the pump (MHz)
 NONE = -9.0                            # the ninth coordinate of a cloud without the pump
+
+
+def elliptical(tones, db, angles_deg=(0.0, 0.0)):
+    """the tones with their opposite circular component db below them in power, coherent with them (core.d1.Tone.opposite). db may be a pair, for the forward and for the
+    returned beam, with None for a pure one. angles_deg are the angles of the long axes of the two ellipses from the polarization of the lattice light, which orients the
+    tensor light shift of 5P3/2. On the D1 line, which has no such axis, only their difference matters"""
+    out = []
+    for t in tones:
+        beam = 0 if t.direction > 0 else 1
+        ratio, angle = db[beam] if isinstance(db, (tuple, list)) else db, angles_deg[beam] % 180.0
+        phase = {0.0: 1.0, 90.0: -1.0}.get(angle, np.exp(2j * t.q * np.deg2rad(angle)))
+        out.append(t if ratio is None else replace(t, opposite=10 ** (-ratio / 20) * phase))
+    return out
 
 
 @dataclass(frozen=True)
@@ -57,15 +73,18 @@ class PumpedComb(d1.FieldComb):
 class PumpProblem(OB.OrbitProblem):
     """the problem of core.ensemble with the pump: kind "laser" or "eom", and for the laser its line, the returned fraction, and whether its frequency
     and power follow the atoms across the core, the ideal limit of a pump with many frequencies. With field_error_G every tone keeps the frequency that
-    it has at the field of the coordinates, while the field differs from it by the error"""
+    it has at the field of the coordinates, while the field differs from it by the error. With extinction_dB every tone is elliptical (elliptical)"""
 
-    def __init__(self, line="D1", kind="laser", pump_line="", pump_return=0.0, follows=False, tensor=None, field_error_G=0.0):
+    def __init__(self, line="D1", kind="laser", pump_line="", pump_return=0.0, follows=False, tensor=None, field_error_G=0.0, extinction_dB=None, angles_deg=(0.0, 0.0)):
         if kind not in KINDS:
             raise ValueError("the pump is a 'laser' or an 'eom' tone, not %r" % (kind,))
         base = EN.problem(line, tensor)
         self.__dict__.update(base.__dict__)
         self.kind, self.pump_line, self.pump_return, self.follows, self.field_error_G = kind, pump_line, pump_return, follows, field_error_G
         self.secular = kind != "eom"                                  # the lines of two tones make near Raman pairs, which settings() weighs
+        self.extinction_dB, self.angles_deg = extinction_dB, tuple(angles_deg)
+        if extinction_dB is not None:
+            self.coherent, self._models = True, {}
         self.steps, self.tolerances = list(base.steps) + [6.0, 0.25], list(base.tolerances) + [0.5, 0.05]
         self.lower = list(base.lower) + [-DETUNING_RANGE_MHZ, NONE]
         self.upper = list(base.upper) + [DETUNING_RANGE_MHZ, RABI_BOUNDS[1]]
@@ -73,10 +92,25 @@ class PumpProblem(OB.OrbitProblem):
 
     def settings(self, x):
         s = self._settings(np.asarray(x, float))
-        if not self.field_error_G:
+        if not self.field_error_G and self.extinction_dB is None:
             return s
-        tones = tuple(s.tones(self.model_at(s.B_G))[0])
+        tones = tuple(s.tones(self.model_at(s.B_G))[0] if self.extinction_dB is None else self._elliptical(s))
         return d1.FixedTones(s.Delta_MHz, s.placement, s.ratio, s.delta_eff_kHz, s.aom_MHz, s.R, s.B_G + self.field_error_G, tones)
+
+    def _elliptical(self, s):
+        """the tones of the settings s, elliptical, and set as a calibration in the laboratory sets them: the probe at the two-photon detuning delta_eff from the clock states,
+        whose light shifts hold both components of every tone, and all the powers scaled so that the control keeps its Rabi frequency on |2,+1> -> |2',0>"""
+        model, delta_kHz = self.model_at(s.B_G), s.delta_eff_kHz
+        i, k = model.S.ge[d1.E0], model.S.g[d1.G2]
+        for _ in range(4):                                            # the shifts depend weakly on the detuning of the probe itself
+            tones, probe, control = s.tones(model, delta_kHz)
+            tones = elliptical(tones, self.extinction_dB, self.angles_deg)
+            c = tones[control]
+            scale = abs(model.S.L[c.q][i, k] / (model.S.L[c.q][i, k] + c.opposite * model.S.L[-c.q][i, k]))
+            tones = [replace(t, rabi0_MHz=scale * t.rabi0_MHz) for t in tones]
+            s1, s2 = d1.clock_shifts(model, tones, probe, control)
+            delta_kHz = s.delta_eff_kHz - (s1 - s2) / d1.TWO_PI * 1e3
+        return tones
 
     def accepts(self, x):
         """whether the model accepts the settings x. It refuses two tones that it treats as incoherent when they lie within core.d1.SECULAR_MIN_MHZ of a two-photon

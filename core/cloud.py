@@ -177,7 +177,8 @@ class Site:
         line, tensor = getattr(self.problem, "line", "D1"), getattr(self.problem, "tensor", "diagonal")
         S = d1.Structure(B, self.U_MHz, 0.0, line, tensor)
         spec = self.problem.blocks_spec
-        kind = d1.CoherentModel if tensor == "full" else d1.Model          # as core.d1.FieldProblem.model_at
+        coherent = tensor == "full" or getattr(self.problem, "coherent", False)
+        kind = d1.CoherentModel if coherent else d1.Model                 # as core.d1.FieldProblem.model_at
         return kind(S, block=spec[0], motion=self.motion, extra_blocks=spec[1:])
 
     def build(self, s, N=None, nodes=None):

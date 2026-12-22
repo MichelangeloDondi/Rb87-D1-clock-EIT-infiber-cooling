@@ -50,14 +50,14 @@ The neighbors of F′ = 2 limit the cooling on the D2 line. In |1,−1⟩ itself
 <!-- begin optima -->
 | Setting | D1, axis | D1, axis | D2, axis | D2, axis | D2, axis | D1, cloud | D1, cloud | D2, cloud | D2, cloud |
 |---|---|---|---|---|---|---|---|---|---|
-| magnetic field B | 60 mG | 43.0 G | 64 mG | 24.8 G | 44.9 G | 55 mG | 47.5 G | 144 mG | 29.7 G |
-| detuning of the control Δ/2π (MHz) | 45 | 59 | 34 | 54 | 37 | 38 | 57 | 25 | 48 |
-| probe ratio Ω_p/Ω_c | 0.068 | 0.070 | 0.034 | 0.045 | 0.089 | 0.113 | 0.128 | 0.069 | 0.126 |
-| control Ω_c/2π (MHz) | 7.6 | 8.7 | 6.6 | 8.8 | 6.8 | 7.7 | 9.4 | 6.3 | 8.1 |
-| two-photon detuning δ_eff/2π (kHz) | +32 | +50 | +23 | +101 | +65 | +8 | +28 | +37 | +30 |
-| EOM frequency (MHz) | 7810 | 7567 | 7053 | 7034 | 7036 | 7791 | 7561 | 7060 | 7033 |
-| EOM index β | 0.33 | 0.32 | 0.20 | 0.19 | 0.40 | 0.53 | 0.56 | 0.35 | 0.30 |
-| AOM drive frequency (MHz) | 488 | 366 | 109 | 99 | 100 | 478 | 363 | 113 | 99 |
+| magnetic field B | 60 mG | 43.0 G | 64 mG | 24.8 G | 44.9 G | 55 mG | 47.5 G | 64 mG | 29.7 G |
+| detuning of the control Δ/2π (MHz) | 45 | 59 | 34 | 54 | 37 | 38 | 57 | 34 | 48 |
+| probe ratio Ω_p/Ω_c | 0.068 | 0.070 | 0.034 | 0.045 | 0.089 | 0.113 | 0.128 | 0.079 | 0.126 |
+| control Ω_c/2π (MHz) | 7.6 | 8.7 | 6.6 | 8.8 | 6.8 | 7.7 | 9.4 | 6.5 | 8.1 |
+| two-photon detuning δ_eff/2π (kHz) | +32 | +50 | +23 | +101 | +65 | +8 | +28 | −40 | +30 |
+| EOM frequency (MHz) | 7810 | 7567 | 7053 | 7034 | 7036 | 7791 | 7561 | 7053 | 7033 |
+| EOM index β | 0.33 | 0.32 | 0.20 | 0.19 | 0.40 | 0.53 | 0.56 | 0.39 | 0.30 |
+| AOM drive frequency (MHz) | 488 | 366 | 109 | 99 | 100 | 478 | 363 | 109 | 99 |
 | back-reflection R | 0.50 | 0.50 | 0.31 | 0.20 | 0.09 | 0.50 | 0.50 | 0.50 | 0.50 |
 <!-- end optima -->
 
@@ -107,15 +107,19 @@ The atoms of the fiber are spread over the core and move through it. Their latti
 
 *__Fig. 11.6. The moving cloud on both lines.__ (a) ⟨n⟩ of the atoms still trapped against the cooling time, with its standard error from 20,000 trajectories. (b) The atoms lost since the light was switched on. Every atom starts in |1,−1⟩ at 200/30 µK.*
 
-In the cloud the D2 line reaches ⟨n⟩ = <!--v:cloud_d2-->(6.27 ± 0.14) × 10⁻²<!--/v--> <!--v:cloud_field-->at high field<!--/v-->, <!--v:cloud_ratio-->3.7<!--/v--> times the <!--v:cloud_d1-->(1.68 ± 0.07) × 10⁻²<!--/v--> of the D1 line. Its atoms scatter <!--v:cloud_photons_d2-->83<!--/v--> photons in 10 ms against <!--v:cloud_photons_d1-->23<!--/v-->, and the recoil drives more of them to the wall. The losses are <!--v:cloud_lost_d2-->5.2<!--/v--> percent against <!--v:cloud_lost_d1-->2.0<!--/v--> percent, most of them at the wall of the core.
+In the cloud the D2 line reaches ⟨n⟩ = <!--v:cloud_d2-->(6.02 ± 0.12) × 10⁻²<!--/v--> <!--v:cloud_field-->near zero field<!--/v-->, <!--v:cloud_ratio-->3.6<!--/v--> times the <!--v:cloud_d1-->(1.68 ± 0.07) × 10⁻²<!--/v--> of the D1 line. Its atoms scatter <!--v:cloud_photons_d2-->58<!--/v--> photons in 10 ms against <!--v:cloud_photons_d1-->23<!--/v-->, and the recoil drives more of them to the wall. The losses are <!--v:cloud_lost_d2-->3.2<!--/v--> percent against <!--v:cloud_lost_d1-->2.0<!--/v--> percent, most of them at the wall of the core.
 
-The two regions of the field differ on the two lines. On the D1 line the high field raises ⟨n⟩ by a factor of <!--v:cloud_d1_factor-->1.8<!--/v--> and the losses to <!--v:cloud_lost_d1_high-->5.9<!--/v--> percent. On the D2 line it is the other way around. ⟨n⟩ is <!--v:cloud_d2_low-->(7.45 ± 0.13) × 10⁻²<!--/v--> near zero field and <!--v:cloud_d2_high-->(6.27 ± 0.14) × 10⁻²<!--/v--> at high field. Fig. 11.7 shows where the atoms are.
+The two regions of the field differ on the two lines. On the D1 line the high field raises ⟨n⟩ by a factor of <!--v:cloud_d1_factor-->1.8<!--/v--> and the losses to <!--v:cloud_lost_d1_high-->5.9<!--/v--> percent. On the D2 line the two regions cool alike. ⟨n⟩ is <!--v:cloud_d2_low-->(6.02 ± 0.12) × 10⁻²<!--/v--> near zero field and <!--v:cloud_d2_high-->(6.27 ± 0.14) × 10⁻²<!--/v--> at high field. Fig. 11.7 shows where the atoms are.
 
 ![The atoms of the four clouds in each sublevel and the part of the mean occupation that they carry](images/fig7_sublevels.png)
 
 *__Fig. 11.7. The sublevels of the four clouds after 10 ms.__ (a) The atoms in |1,−1⟩, in |1,0⟩ and in the other sublevels. (b) The part of ⟨n⟩ that each group carries, its population times its own ⟨n⟩.*
 
-The tensor light shift explains why the atoms of the D2 line collect in |1,0⟩ near zero field. It mixes there excited sublevels whose m differ by two, so that the probe links |1,−1⟩ and |1,+1⟩. At <!--v:low_B-->64<!--/v--> mG these two lie less than 0.1 MHz apart, within the width of the narrow resonance. The dark state of |1,−1⟩ is then no longer dark. |1,0⟩ has no partner at m ± 2 in F = 1, and the atoms collect there. At the optimum that the block model finds near zero field, the whole tensor term raises ⟨n⟩ from <!--v:cloud_block_n-->(5.41 ± 0.25) × 10⁻²<!--/v--> to <!--v:cloud_full_n-->(9.45 ± 0.39) × 10⁻²<!--/v-->. The atoms in |1,−1⟩ fall from <!--v:cloud_block_home-->62<!--/v--> to <!--v:cloud_full_home-->20<!--/v--> percent, and those in |1,0⟩ rise to <!--v:cloud_full_zero-->67<!--/v--> percent. At tens of gauss the Zeeman shift separates the two sublevels.
+Near zero field <!--v:low_zero-->37<!--/v--> percent of the atoms of the D2 line end in |1,0⟩, against <!--v:low_zero_d1-->11<!--/v--> percent on the D1 line. An atom on the axis leaves |1,−1⟩ within 0.2 ms with a probability of <!--v:empt_d2-->21<!--/v--> percent, against <!--v:empt_d1-->3<!--/v--> percent on the D1 line. The probabilities for |1,0⟩ lie closer, at <!--v:empt_d2_zero-->23<!--/v--> and <!--v:empt_d1_zero-->17<!--/v--> percent.
+
+The levels near F′ = 2 cause the difference. With F′ = 2 alone and the same tones the probability for |1,−1⟩ on the D2 line falls to <!--v:empt_alone-->7<!--/v--> percent. It falls to <!--v:empt_f3-->14<!--/v--> percent without F′ = 3, and as much without the mixing of the excited sublevels by the tensor light shift.
+
+The mixing also moves the best settings, since the control then shifts |2,+1⟩ through three excited eigenstates instead of one. At the optimum that the block model finds near zero field, the whole tensor term raises ⟨n⟩ from <!--v:cloud_block_n-->(5.41 ± 0.25) × 10⁻²<!--/v--> to <!--v:cloud_full_n-->(9.45 ± 0.39) × 10⁻²<!--/v-->. This cloud is therefore searched with the whole term from the start ([validation](VALIDATION.md#d-the-cloud)).
 
 ### Tolerance to the field
 
@@ -125,13 +129,13 @@ Fig. 11.8 moves the field along the fiber by a small error while every tone keep
 
 *__Fig. 11.8. The clouds in a field that errs.__ ⟨n⟩ between 7 and 10 ms over its value without an error, with every tone held. (a) Near zero field. (b) At high field. The bars are the standard errors of the pairs of trajectories, <!--v:field_count_d1-->4,400<!--/v--> on the D1 line and <!--v:field_count_d2-->2,200<!--/v--> on the D2 line.*
 
-Near zero field an error of 20 mG changes ⟨n⟩ by at most <!--v:held_d1_20-->12<!--/v--> percent on the D1 line and <!--v:held_d2_20-->9<!--/v--> percent on the D2 line. An error of 40 mG raises it by up to <!--v:held_d1_40-->235<!--/v--> and <!--v:held_d2_40-->31<!--/v--> percent. At high field an error of 0.3 G changes ⟨n⟩ by no more than the statistical error. An error of 1 G, two to three percent of the field, raises it by up to <!--v:held_d1_high_1G-->108<!--/v--> percent on the D1 line and <!--v:held_d2_high_1G-->26<!--/v--> percent on the D2 line.
+Near zero field an error of 20 mG changes ⟨n⟩ by at most <!--v:held_d1_20-->12<!--/v--> percent on the D1 line. The D2 line is more sensitive there, and ⟨n⟩ rises by up to <!--v:held_d2_10-->28<!--/v--> percent at 10 mG and <!--v:held_d2_20-->131<!--/v--> percent at 20 mG. An error of 40 mG raises it by up to <!--v:held_d1_40-->235<!--/v--> percent on the D1 line and <!--v:held_d2_40-->466<!--/v--> percent on the D2 line. At high field an error of 0.3 G changes ⟨n⟩ by no more than the statistical error. An error of 1 G, two to three percent of the field, raises it by up to <!--v:held_d1_high_1G-->108<!--/v--> percent on the D1 line and <!--v:held_d2_high_1G-->26<!--/v--> percent on the D2 line.
 
 These errors point along the fiber. [Chapter 7](../07_f1_interference/README.md#magnetic-field-robustness) computes a field across the fiber for one atom on the axis.
 
 ## Choice of the line
 
-The D1 line cools better, <!--v:ratio_high-->2.0<!--/v--> to <!--v:ratio_low-->3.9<!--/v--> times for one atom on the axis and <!--v:cloud_ratio-->3.7<!--/v--> times in the moving cloud. Its cloud cools best near zero field, where the field must hold to about 20 mG. On the D2 line the cloud cools best at tens of gauss, where |1,0⟩ stays nearly empty without a pump. The D2 line is easier to build. Its AOM runs near 100 MHz, and its light can come from the 780 nm laser system of the magneto-optical trap.
+The D1 line cools better, <!--v:ratio_high-->2.0<!--/v--> to <!--v:ratio_low-->3.9<!--/v--> times for one atom on the axis and <!--v:cloud_ratio-->3.6<!--/v--> times in the moving cloud. Its cloud cools best near zero field, where the field must hold to about 20 mG. On the D2 line the cloud cools as well at tens of gauss as near zero field. There |1,0⟩ stays nearly empty without a pump, and the field may err by some tenths of a gauss instead of 10 mG. The D2 line is easier to build. Its AOM runs near 100 MHz, and its light can come from the 780 nm laser system of the magneto-optical trap.
 
 [Chapter 12](../12_pump_laser/README.md) empties |1,0⟩ with a further laser, which frees the choice of the field. [Chapter 13](../13_second_drive/README.md) empties it with a second tone on the EOM. On the D2 line that is the design to build now, since one 780 nm laser makes all its light.
 

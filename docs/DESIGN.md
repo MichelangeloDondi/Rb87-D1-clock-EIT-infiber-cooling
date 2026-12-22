@@ -82,7 +82,7 @@ An EIT memory on this pair could use |1,−1⟩ as its initial state. The [appli
 
 ## Magnetic field direction
 
-Light inside the hollow core travels along z, with its electric field transverse to z. With the magnetic field along z each beam can be purely σ⁺ or purely σ⁻, and neither has a π component. The backward probe drives |1,−1⟩ → |2′,0⟩ with σ⁺ light, and the forward control drives |2,+1⟩ → |2′,0⟩ with σ⁻ light. A transverse component of the field tilts the quantization axis and gives each beam π and opposite-σ components. These open transitions out of the dark state ([Sect. T.17](../theory/d1_line.md#t17-light-along-the-fiber-and-its-selection-rules)). Chapters 6 and 7 compute the cooling against such a tilt.
+Light inside the hollow core travels along z, with its electric field transverse to z. With the magnetic field along z each beam can be purely σ⁺ or purely σ⁻, and neither has a π component. The backward probe drives |1,−1⟩ → |2′,0⟩ with σ⁺ light, and the forward control drives |2,+1⟩ → |2′,0⟩ with σ⁻ light. A transverse component of the field tilts the quantization axis and gives each beam π and opposite-σ components. These open transitions out of the dark state ([Sect. T.17](../theory/d1_line.md#t17-light-along-the-fiber-and-its-selection-rules)). Chapters 6 and 7 compute the cooling against such a tilt, and [chapter 14](../chapters/14_polarization/README.md) with an opposite circular component in every beam.
 
 Qiu et al. cooled ⁸⁷Rb in optical tweezers on the D2 line with a σ⁺ control and a π probe within F = 2 [Qiu 2026]. With the magnetic field along the fiber a π probe would need an electric field along the fiber, which the transverse mode lacks.
 
@@ -187,7 +187,7 @@ From chapter 4 on the model keeps the carrier and the upper first-order sideband
 \frac{P_n}{P} = J_n(\beta)^2
 ```
 
-of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/15_modulator_sidebands.md) adds them with their phases.
+of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/16_modulator_sidebands.md) adds them with their phases.
 
 ## Transverse magnetic field
 

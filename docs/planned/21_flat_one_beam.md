@@ -1,4 +1,4 @@
-# 20. Flat profile of one cooling beam
+# 21. Flat profile of one cooling beam
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
@@ -18,7 +18,7 @@ For p_c = p the ratio falls monotonically with r. With the forward beam flat, p_
 
 ## Numerical protocol
 
-The base is the model of Part IV, every beam in the LP01 mode. In two cases the forward or the backward beam takes the flat profile photographed at 1064 nm ([The measured guided mode](19_measured_mode.md)). Each case is searched from the optimum of the base. It reports ⟨n⟩ after 10 ms and 1 − P₀. It also reports the fraction of atoms lost. Finally it reports the offset ε(r) of the narrow resonance against the band ±γ₊(r)/2 of [Fig. 8.6](../../chapters/08_cloud/README.md#cooling-across-the-core). For an atom on the axis, with the flat beam normalized to the intensity of the base there, the code must reproduce the base. For atoms at rest the trajectories are compared with the master equation of the frozen cloud.
+The base is the model of Part IV, every beam in the LP01 mode. In two cases the forward or the backward beam takes the flat profile photographed at 1064 nm ([The measured guided mode](20_measured_mode.md)). Each case is searched from the optimum of the base. It reports ⟨n⟩ after 10 ms and 1 − P₀. It also reports the fraction of atoms lost. Finally it reports the offset ε(r) of the narrow resonance against the band ±γ₊(r)/2 of [Fig. 8.6](../../chapters/08_cloud/README.md#cooling-across-the-core). For an atom on the axis, with the flat beam normalized to the intensity of the base there, the code must reproduce the base. For atoms at rest the trajectories are compared with the master equation of the frozen cloud.
 
 ## Experimental decision
 

@@ -1,7 +1,7 @@
 # 13. Optical pumping by a second tone on the EOM
 
 <!-- begin nav -->
-[← 12. Optical pumping with an additional laser](../12_pump_laser/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 12. Optical pumping with an additional laser](../12_pump_laser/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [14. Polarization purity →](../14_polarization/README.md)
 <!-- end nav -->
 
 [Chapter 12](../12_pump_laser/README.md) empties |1,0⟩ and |1,+1⟩ with a pump from an additional laser. The cloud then cools at the clock field, where an error of the field matters far less than near zero field. The pump lies about 6 GHz above the control, within the reach of the electro-optic modulator (EOM) that already makes the repumper and the probe. A second radio-frequency tone on that modulator therefore gives the same pump without a laser. It also generates further lines, and this chapter keeps them all in the moving cloud. On the D2 line this is the design to build now, since one 780 nm laser then makes all the light. Fig. 13.1 shows the five tones on the D2 line.
@@ -62,7 +62,7 @@ The three options are a cloud without a pump at the optimum of its line, the pum
 
 With the second tone the cloud reaches ⟨n⟩ = <!--v:n_tone_d1-->(2.17 ± 0.09) × 10⁻²<!--/v--> on the D1 line and <!--v:n_tone_d2-->(3.87 ± 0.13) × 10⁻²<!--/v--> on the D2 line. The laser on the same line gives <!--v:n_laser_d1-->(2.16 ± 0.11) × 10⁻²<!--/v--> and <!--v:n_laser_d2-->(3.29 ± 0.10) × 10⁻²<!--/v-->. The further lines thus change ⟨n⟩ by <!--v:excess_d1-->+0 ± 6<!--/v--> percent on the D1 line, where no difference is resolved, and by <!--v:excess_d2-->+17 ± 5<!--/v--> percent on the D2 line. There the pump also returns through the acousto-optic modulator and then excites |1,−1⟩, which a laser from the far end avoids ([chapter 12](../12_pump_laser/README.md#omitted-effects)).
 
-On the D1 line the cloud without a pump stays the coldest where the field holds to some ten milligauss. The second tone changes ⟨n⟩ by <!--v:change_tone_d1-->+25 ± 8<!--/v--> percent and lets the field err by a gauss. On the D2 line it changes ⟨n⟩ by <!--v:change_tone_d2-->−38 ± 3<!--/v--> percent against the best field without a pump, and raises the share of the atoms trapped in n = 0 from <!--v:ground_off_d2-->90.1 percent<!--/v--> to <!--v:ground_tone_d2-->93.4 percent<!--/v-->. These are comparisons of whole configurations, each at its own field and settings. [Fig. 12.3](../12_pump_laser/README.md#the-cloud-with-the-pump) also has the clouds at the clock field with the pump off.
+On the D1 line the cloud without a pump stays the coldest where the field holds to some ten milligauss. The second tone changes ⟨n⟩ by <!--v:change_tone_d1-->+25 ± 8<!--/v--> percent and lets the field err by a gauss. On the D2 line it changes ⟨n⟩ by <!--v:change_tone_d2-->−38 ± 3<!--/v--> percent against the cloud without a pump at 30 G, which is as cold as that near zero field. It raises the share of the atoms trapped in n = 0 from <!--v:ground_off_d2-->90.1 percent<!--/v--> to <!--v:ground_tone_d2-->93.4 percent<!--/v-->. These are comparisons of whole configurations, each at its own field and settings. [Fig. 12.3](../12_pump_laser/README.md#the-cloud-with-the-pump) also has the clouds at the clock field with the pump off.
 
 ## Tolerance to the field
 

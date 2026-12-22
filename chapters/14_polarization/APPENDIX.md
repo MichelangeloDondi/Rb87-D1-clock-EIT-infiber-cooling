@@ -1,0 +1,49 @@
+# Appendix 14. Elliptical light
+
+<!-- begin nav -->
+[← 13. Optical pumping by a second tone on the EOM](../13_second_drive/README.md) · [14. Polarization purity](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+<!-- end nav -->
+
+<!-- begin contents -->
+**Contents:** [A. One tone with two circular components](#a-one-tone-with-two-circular-components) · [B. The settings of elliptical light](#b-the-settings-of-elliptical-light) · [C. The coherent model](#c-the-coherent-model) · [D. The search](#d-the-search)
+<!-- end contents -->
+
+## A. One tone with two circular components
+
+A tone of amplitude Ω₀ whose polarization is an ellipse about the field has the two circular components
+
+```math
+\boldsymbol{\Omega} = \Omega_0\left(\hat{e}_{q} + \sqrt{\varepsilon} e^{i\varphi} \hat{e}_{-q}\right), \qquad \varepsilon = 10^{-X/10}, \qquad (14.1)
+```
+
+where q = ±1 is the intended polarization and X the extinction ratio in decibels. The phase φ is 2qα, with α the angle of the long axis of the ellipse from the linear polarization of the lattice. The amplitude of a transition |F, m⟩ → |F′, m′⟩ is the sum of both components.
+
+The forward and the returned beam have an ellipse each. On the D1 line nothing singles out a direction across the fiber, so that only the angle between the two ellipses can matter. On the D2 line the polarization of the lattice does. The tensor light shift mixes excited sublevels whose m differ by two, and both components may reach the same eigenstate. Their amplitudes then interfere, which gives the effect of the opposite component a part linear in √ε. This part changes its sign when the ellipse turns by 90 degrees.
+
+The angles are not known in an apparatus, and the clouds of this chapter are means over them. A cloud on the D2 line is the mean over both ellipses along the polarization of the lattice and both across it. Near zero field each beam takes the two directions independently. [`VALIDATION.md`](VALIDATION.md#b-the-angles-of-the-ellipses) compares these means with those over a finer grid of angles.
+
+## B. The settings of elliptical light
+
+The settings keep the meaning that they have in the earlier chapters. The two-photon detuning δ_eff refers to the light-shifted clock states ([Eq. (A5) of chapter 3](../03_d1_manifold/APPENDIX.md)),
+
+```math
+\delta_\mathrm{eff} = \delta + \frac{\delta E_{|1,-1\rangle} - \delta E_{|2,+1\rangle}}{\hbar}, \qquad (14.2)
+```
+
+and the light shifts δE now hold both components of every tone. The opposite component of the control shifts |2,+1⟩ through |2′,+2⟩, for instance. At 10 dB the frequency of the probe follows by up to <!--v:shift-->63<!--/v--> kHz. All the powers are scaled so that the control keeps its Rabi frequency on |2,+1⟩ → |2′,0⟩. The intended component thus keeps its power, and the total power is higher by the share ε, 1 percent at 20 dB and 10 percent at 10 dB. A laboratory does the same when it tunes the modulator and the power for the lowest temperature.
+
+## C. The coherent model
+
+Both components of one tone have the same frequency. They link two ground sublevels of one hyperfine level whose m differ by two through one excited sublevel. The σ⁻ part of the probe also forms a further Λ system with the control, |1,−1⟩ and |2,−1⟩ through |2′,−2⟩. The model of the earlier chapters holds the coherence of the first two Λ systems alone and would lose these. This chapter therefore uses on both lines the model that keeps every sublevel in one density matrix ([Appendix 11](../11_d2_line/APPENDIX.md)). The probe acts on every sublevel of F = 1 and the control on every sublevel of F = 2, with both components in the Hamiltonian. Every other tone is eliminated. Its light shift and its decay are matrices between the sublevels that it links,
+
+```math
+S_{gg'} = \tfrac{1}{4}\left(\Omega_g^* c_{g'} + c_g^*\Omega_{g'}\right), \qquad K_{gg'} = \Gamma c_g^* c_{g'}, \qquad c_g = \frac{\Omega_g/2}{D_g + i\Gamma_g/2}, \qquad (14.3)
+```
+
+with D_g the detuning of the transition out of g and Γ_g its saturated width. The trajectories follow the same model at every distance from the axis.
+
+A pump on the other line of the doublet acts through its rates and light shifts alone. The coherence between two sublevels that it links is left out. At the clock field these sublevels lie 4.5 MHz apart, far more than the rate of the pump.
+
+## D. The search
+
+A round of the search evaluates the two neighbors of every setting that moves, and the joint step that the parabola through each three points predicts ([`core/ensemble.py`](../../core/ensemble.py)). All points follow the same atoms with the same random numbers, at the same angles of the ellipses. Their value is ⟨n⟩ averaged between 7 and 10 ms and over the angles. The round moves to its lowest point when that lies below the center by more than the standard error of the paired difference. The search ends when it stays, or after two rounds. It starts at the lowest point of Figs. 14.2 and 14.5 at 20 dB, or at the settings of chapters 10 and 11 for a cloud without a pump.

@@ -1,4 +1,4 @@
-# 18. Back-reflection of the cooling light
+# 19. Back-reflection of the cooling light
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

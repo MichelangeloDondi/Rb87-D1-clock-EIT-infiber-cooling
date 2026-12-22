@@ -2,11 +2,21 @@
 
 [← README](../README.md) · [Limitations](LIMITATIONS.md) · [Sideband thermometry](THERMOMETRY.md) · [Index](INDEX.md)
 
-Each prediction of the study depends on settings that an experiment calibrates. Five measurements test the model.
+Each prediction of the study depends on settings that an experiment calibrates. Six measurements test the model.
 
 ### Guided mode
 
 The model assumes w = 19 µm. The axial trap frequency by motional sideband spectroscopy tests the depth of the lattice and ω_z, at two lattice powers and at two launch settings. Near-field images of both beams show the size and the centering of the mode. A change of ω_z at equal delivered power tells the possible modes apart.
+
+### Polarization purity
+
+The atoms read the polarization of each beam inside the fiber. Weak light of the returned beam on F = 2 → F′ = 2, without a repumper, keeps in F = 2 only the atoms that it pumps into |2,+2⟩. A σ⁻ share ε of its power excites |2,+2⟩ → |2′,+1⟩, from where half of the decays end in F = 1. Let γ be the rate at which these atoms leave F = 2, and γ₀ the rate at which they start to leave it once the polarization is turned to σ⁻:
+
+```math
+\varepsilon = 0.68 \frac{\gamma}{\gamma_0}, \qquad X = -10\log_{10}\varepsilon \text{ dB}
+```
+
+The factor accounts for the atoms that fall back into F = 2. It holds on both lines, since σ⁺ light drives |2,+2⟩ only to |3′,+3⟩, which returns every atom. The forward beam is tested in the same way with |2,−2⟩. [Chapter 14](../chapters/14_polarization/README.md#every-configuration-at-the-same-purity) gives the extinction ratio X that each design needs.
 
 ### Two-photon detuning and powers
 

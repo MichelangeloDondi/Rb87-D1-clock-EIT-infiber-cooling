@@ -2,16 +2,16 @@
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md)
 
-[Part IV](../../README.md#chapters) gives the reference design, the moving cloud on both lines with and without a pump. Each of the <!--v:planned_count-->twenty-five<!--/v--> proposals specifies a calculation, its numerical checks and the measurement it would inform. Numerical values from completed chapters serve as reference conditions.
+[Part IV](../../README.md#chapters) gives the reference design, the moving cloud on both lines with and without a pump. Each of the <!--v:planned_count-->twenty-four<!--/v--> proposals specifies a calculation, its numerical checks and the measurement it would inform. Numerical values from completed chapters serve as reference conditions.
 
 <!-- begin planned_index -->
 **Part V. Additional coupling mechanisms.** From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the decay channels to the scattering of the lattice light.
 
-[14. Interference of the decay channels](14_decay_interference.md) · [15. The other sidebands of the EOM](15_modulator_sidebands.md) · [16. Photon scattering from the lattice](16_lattice_scattering.md)
+[15. Interference of the decay channels](15_decay_interference.md) · [16. The other sidebands of the EOM](16_modulator_sidebands.md) · [17. Photon scattering from the lattice](17_lattice_scattering.md)
 
 **Part VI. Engineering the light and the trap.** The first two chapters vary the initial temperature of the cloud and the back-reflection of the cooling light, which no measurement fixes yet. Each later one changes one element of the apparatus, first the light and then the trap.
 
-[17. Initial temperature of the cloud](17_initial_temperature.md) · [18. Back-reflection of the cooling light](18_back_reflection.md) · [19. The measured guided mode](19_measured_mode.md) · [20. Flat profile of one cooling beam](20_flat_one_beam.md) · [21. Flat profiles of both cooling beams](21_flat_both_beams.md) · [22. Flat lattice](22_flat_lattice.md) · [23. Elliptical polarization](23_elliptical_polarization.md) · [24. Probe and control separated before the fiber](24_separated_probe_control.md) · [25. Fiber with a 10 µm mode](25_fiber_10um.md) · [26. Lattice power](26_lattice_power.md) · [27. Lattice in the LP02 mode](27_lattice_lp02.md) · [28. Shorter lattice wavelength](28_shorter_lattice_wavelength.md)
+[18. Initial temperature of the cloud](18_initial_temperature.md) · [19. Back-reflection of the cooling light](19_back_reflection.md) · [20. The measured guided mode](20_measured_mode.md) · [21. Flat profile of one cooling beam](21_flat_one_beam.md) · [22. Flat profiles of both cooling beams](22_flat_both_beams.md) · [23. Flat lattice](23_flat_lattice.md) · [24. Probe and control separated before the fiber](24_separated_probe_control.md) · [25. Fiber with a 10 µm mode](25_fiber_10um.md) · [26. Lattice power](26_lattice_power.md) · [27. Lattice in the LP02 mode](27_lattice_lp02.md) · [28. Shorter lattice wavelength](28_shorter_lattice_wavelength.md)
 
 **Part VII. Alternative cooling schemes and subsequent manipulation.** Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.
 

@@ -1,4 +1,4 @@
-# 15. The other sidebands of the EOM
+# 16. The other sidebands of the EOM
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

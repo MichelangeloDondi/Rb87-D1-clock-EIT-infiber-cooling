@@ -10,6 +10,6 @@ One atom on the fiber axis, D1 line: [1. Three-level model](01_three_level/READM
 
 A thermal cloud in the core, D1 line: [8. Frozen three-dimensional cloud](08_cloud/README.md) · [9. Radial motion](09_radial_motion/README.md) · [10. Quantum trajectories](10_trajectories/README.md)
 
-Both lines and optical pumping: [11. The D2 line](11_d2_line/README.md) · [12. Optical pumping with an additional laser](12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](13_second_drive/README.md)
+Both lines and optical pumping: [11. The D2 line](11_d2_line/README.md) · [12. Optical pumping with an additional laser](12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](13_second_drive/README.md) · [14. Polarization purity](14_polarization/README.md)
 
-The [theory](../theory/README.md) comes before chapter 1, and the [planned chapters](../docs/planned/README.md) follow chapter 13.
+The [theory](../theory/README.md) comes before chapter 1, and the [planned chapters](../docs/planned/README.md) follow chapter 14.

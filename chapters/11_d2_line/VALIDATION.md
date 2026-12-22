@@ -40,7 +40,13 @@ The scalar and the tensor polarizability at 1064 nm come from a sum over states 
 
 ## D. The cloud
 
-The searches of the cloud use the model of chapter 9 with fewer radii, fewer axial levels and the quick evolution. The best ends in each region of the field are followed with quantum trajectories, and rounds of steps move the better one. On the D2 line the trajectories hold the whole tensor light shift. On the D1 line the final cloud gives ⟨n⟩ = <!--v:cloud_d1-->(1.68 ± 0.07) × 10⁻²<!--/v-->, against <!--v:cloud_ch10-->1.75 × 10⁻²<!--/v--> with the numerical parameters of chapter 10.
+The searches of the cloud use the model of chapter 9 with fewer radii, fewer axial levels and the quick evolution. The best ends in each region of the field are followed with quantum trajectories, and rounds of steps move the better one. On the D2 line the trajectories hold the whole tensor light shift.
+
+![The mean occupation of the D2 cloud near zero field over the settings with which its search begins](images/figV3_low.png)
+
+*__Fig. V11.3. The search of the D2 cloud near zero field.__ ⟨n⟩ at 24 settings around the optimum of one atom on the axis, with 600 trajectories each and the whole tensor light shift, at (a) 64 mG and (b) 100 mG. The gray line is the final cloud.*
+
+Near zero field the D2 line has a search of its own with that term (Fig. V11.3). A round of steps around its lowest point, with 1,100 trajectories each, finds no lower one. On the D1 line the final cloud gives ⟨n⟩ = <!--v:cloud_d1-->(1.68 ± 0.07) × 10⁻²<!--/v-->, against <!--v:cloud_ch10-->1.75 × 10⁻²<!--/v--> with the numerical parameters of chapter 10.
 
 Finer numerical parameters change ⟨n⟩ on the D2 line by less than two standard errors, on the same 2,200 atoms. In the block model 128 radii and 32 levels with a step of 1 µs, as in chapter 10, change it by <!--v:cloud_numerics-->−6 ± 4<!--/v--> percent. With the whole tensor light shift at high field 60 radii and 20 levels with this step change it by <!--v:cloud_finer-->−4 ± 5<!--/v--> percent.
 
@@ -48,11 +54,11 @@ The trajectories with the whole tensor term step the ground amplitudes alone ([A
 
 ## E. Fields beyond 50 G
 
-The searches of this chapter hold the field within 50 G. Fig. V11.3 goes on to 65 G. On the axis every other setting is searched again at each field, in the block model. The clouds keep the settings of an optimum, with the tones referred to the transitions at each field.
+The searches of this chapter hold the field within 50 G. Fig. V11.4 goes on to 65 G. On the axis every other setting is searched again at each field, in the block model. The clouds keep the settings of an optimum, with the tones referred to the transitions at each field.
 
-![The mean occupation against the field from 45 to 65 G, on the axis and in the moving clouds](images/figV3_beyond.png)
+![The mean occupation against the field from 45 to 65 G, on the axis and in the moving clouds](images/figV4_beyond.png)
 
-*__Fig. V11.3. Fields up to <!--v:beyond_max-->65<!--/v--> G.__ (a) One atom on the axis, with the other settings searched again at each field. (b) The moving clouds, each at the settings of an optimum, with the first point at its own field.*
+*__Fig. V11.4. Fields up to <!--v:beyond_max-->65<!--/v--> G.__ (a) One atom on the axis, with the other settings searched again at each field. (b) The moving clouds, each at the settings of an optimum, with the first point at its own field.*
 
 No cloud gains from a field above 50 G. On the D1 line ⟨n⟩ stays within the statistical errors of its <!--v:beyond_d1-->(2.93 ± 0.14) × 10⁻²<!--/v--> at <!--v:beyond_d1_B-->47.5<!--/v--> G up to <!--v:beyond_max-->65<!--/v--> G. The cloud of the D2 line is coldest at <!--v:beyond_d2_B-->29.7<!--/v--> G, with <!--v:beyond_d2-->(6.01 ± 0.25) × 10⁻²<!--/v-->. At 45 G its ⟨n⟩ is <!--v:beyond_d2_45-->2.0<!--/v--> times higher. The settings that suit one atom on the axis at <!--v:beyond_top_B-->44.9<!--/v--> G do not suit the cloud, whose ⟨n⟩ is <!--v:beyond_top-->5.9<!--/v--> times higher with them.
 

@@ -248,7 +248,7 @@ def fano_figure(t):
 
 
 def motion_figure(t):
-    s, d, dyn = t["sidebands"], t["directions"], t["dynamics"]
+    s, d = t["sidebands"], t["directions"]
     fig, axs = style.figure("two", 6.6, ncols=2)
     fig.subplots_adjust(left=0.08, right=0.98, bottom=0.19, top=0.8, wspace=0.3)
     ax = axs[0]
@@ -945,7 +945,6 @@ def page_content():
     o6, o7 = ch["o6"]["settings"], ch["o7"]["settings"]
     second = lambda B: 1e3 * (_pair_shift(B, U, (1, 0), (2, 2)) - _pair_shift(B, U, (1, -1), (2, 1)))      # kHz
     k = p["kappa"]
-    c6 = _two_path_closed(o6["Delta_MHz"], o6["Omega_c_MHz"], o6["Omega_p_MHz"], *k["clock"])
     sc = (dp["second"]["control"][0] / dp["clock"]["control"][0], dp["second"]["probe"][0] / dp["clock"]["probe"][0])
     need6 = 1e3 * (Dm.narrow_shift(o6["Delta_MHz"], np.hypot(o6["Omega_c_MHz"], o6["Omega_p_MHz"]))
                    - Dm.narrow_shift(o6["Delta_MHz"], np.hypot(sc[0] * o6["Omega_c_MHz"], sc[1] * o6["Omega_p_MHz"])))
@@ -992,8 +991,7 @@ def page_content():
              **pages.highfield_values(optimize.load(CH7, "highfield.json")))
     # the four paths
     depth = lambda kc, kp: (G / (2 * hfs)) ** 2 * (kc - kp) ** 2 * (1 + kp ** 2)
-    pc, ps = p["clock"], p["second"]
-    MHz = 2 * np.pi
+    pc = p["clock"]
     v.update(kc_clock=_fraction(k["clock"][0]), kp_clock=_fraction(k["clock"][1]), kc_second=_fraction(k["second"][0]),
              kp_second=_fraction(k["second"][1]), raman_cut0="%.0f" % (100 * t["Delta_MHz"] / (t["Delta_MHz"] + hfs)),
              raman_cut7="%.1f" % (100 * o7["Delta_MHz"] / (o7["Delta_MHz"] + hfs)), depth_clock=pages.sci(depth(*k["clock"]), 1),

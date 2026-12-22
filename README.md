@@ -8,7 +8,7 @@ I designed and built a 1064 nm optical conveyor belt to transport ⁸⁷Rb atoms
 
 *__Fig. 1. EIT cooling of ⁸⁷Rb atoms in the fiber lattice.__ (a) The control (+z, σ⁻) and the probe (−z, σ⁺) run along the fiber and the magnetic field B. The atoms sit in many sites of the lattice, at different distances r from the fiber axis (dash-dotted). The drawing is not to scale. (b) The computed excitation spectrum of the probe on the clock states |1,−1⟩ and |2,+1⟩, for one atom on the axis at the optimum of chapter <!--v:concept_chapter-->7<!--/v-->. The transition n = 1 → 0 samples it at +<!--v:concept_sideband-->299<!--/v--> kHz and cools. Its reverse samples it at −<!--v:concept_sideband-->299<!--/v--> kHz and heats. The first is excited <!--v:concept_ratio-->834<!--/v--> times more strongly. The unit S₀ = Ω_p²/Γ is the resonant scattering rate of the probe alone at weak drive. The path through F′ = 1 and the emptying of |2,+1⟩ keep the lowest value at <!--v:concept_low-->4.8 × 10⁻⁵<!--/v--> S₀, at <!--v:concept_low_kHz-->+5.1<!--/v--> kHz ([the two Λ systems](chapters/07_f1_interference/README.md#the-two-paths-of-each-λ-system)). (c) ⟨n⟩ of the moving cloud against time for the three designs of Fig. 2.*
 
-The design to build now cools on the D2 line, the line of our 780 nm lasers (Fig. 2a). One laser, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM) make all its light. [Quantum trajectories](chapters/13_second_drive/README.md) of the trapped cloud predict a mean axial occupation **⟨n⟩ = <!--v:design_now-->(3.9 ± 0.1) × 10⁻²<!--/v--> after 10 ms** of cooling. An error of a gauss in the field along the fiber changes ⟨n⟩ by at most <!--v:design_field-->8<!--/v--> percent.
+The design to build now cools on the D2 line, the line of our 780 nm lasers (Fig. 2a). One laser, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM) make all its light. [Quantum trajectories](chapters/13_second_drive/README.md) of the trapped cloud predict a mean axial occupation **⟨n⟩ = <!--v:design_now-->(3.9 ± 0.1) × 10⁻²<!--/v--> after 10 ms** of cooling. An error of a gauss in the field along the fiber changes ⟨n⟩ by at most <!--v:design_field-->8<!--/v--> percent. The calculation takes pure circular polarizations. With one percent of the power in the opposite one, an extinction ratio of 20 dB, ⟨n⟩ rises by <!--v:pol_design_20-->28 percent<!--/v--> at the best settings ([chapter 14](chapters/14_polarization/README.md)).
 
 The D1 line is the model system (Fig. 2b). Its excited level has only two hyperfine levels, which gives the simplest level schemes, and [chapters 1 to 10](#chapters) develop the cooling there. It also reaches the lowest ⟨n⟩, so that the long-term design cools on this line (Fig. 2c). Light at 780 nm then drives the thermometry and pumps |1,0⟩, which relaxes the demand on the field. With this pump the cloud reaches ⟨n⟩ = <!--v:design_later-->(2.1 ± 0.1) × 10⁻²<!--/v--> at 3.23 G ([chapter 12](chapters/12_pump_laser/README.md)). The design needs a further laser at 795 nm.
 
@@ -63,7 +63,7 @@ The fiber in the vacuum chamber is about 1.5 m long. I designed and characterize
 
 ## Predicted axial occupation and survival
 
-Chapters 11 to 13 follow the moving cloud on both lines, without a pump and with each of two pumps (Fig. 11). On the D2 line three atoms in four collect in |1,0⟩ near zero field. The second tone on the EOM returns them to the clock pair at 3.23 G, and <!--v:design_ground-->93 percent<!--/v--> of the atoms of the start then end trapped in n = 0 ([chapter 13](chapters/13_second_drive/README.md)). Without a pump the cloud reaches ⟨n⟩ = <!--v:d2_cloud-->(6.3 ± 0.1) × 10⁻²<!--/v--> <!--v:d2_cloud_field-->at high field<!--/v--> ([chapter 11](chapters/11_d2_line/README.md)). On the D1 line the same optics with the second tone reach <!--v:conf_tone_d1-->(2.2 ± 0.1) × 10⁻²<!--/v-->, which is <!--v:conf_ratio-->1.8<!--/v--> times lower. A stray field across the fiber must be canceled to about a tenth of a gauss ([tolerance](chapters/13_second_drive/README.md#tolerance-to-the-field)).
+Chapters 11 to 13 follow the moving cloud on both lines, without a pump and with each of two pumps (Fig. 11). On the D2 line near zero field <!--v:d2_zero-->37<!--/v--> percent of the atoms end in |1,0⟩. The second tone on the EOM returns them to the clock pair at 3.23 G, and <!--v:design_ground-->93 percent<!--/v--> of the atoms of the start then end trapped in n = 0 ([chapter 13](chapters/13_second_drive/README.md)). Without a pump the cloud reaches ⟨n⟩ = <!--v:d2_cloud-->(6.0 ± 0.1) × 10⁻²<!--/v--> <!--v:d2_cloud_field-->near zero field<!--/v--> ([chapter 11](chapters/11_d2_line/README.md)). On the D1 line the same optics with the second tone reach <!--v:conf_tone_d1-->(2.2 ± 0.1) × 10⁻²<!--/v-->, which is <!--v:conf_ratio-->1.8<!--/v--> times lower. A stray field across the fiber must be canceled to about a tenth of a gauss ([tolerance](chapters/13_second_drive/README.md#tolerance-to-the-field)).
 
 ![The mean axial occupation and the survival of eight predicted clouds](images/clouds.png)
 
@@ -81,21 +81,23 @@ One atom on the axis of the D1 line cools from ⟨n⟩ = <!--v:concept_nstart-->
 
 *__Fig. 12. What raises ⟨n⟩ and what removes it.__ Each bar gives the factor of one source on ⟨n⟩ after 10 ms, for one atom on the axis of the fiber. The second bar compares the moving cloud of chapter 10 with this atom. The brown bar compares the D2 line with the D1 line near zero field. The factors depend on the settings and do not multiply.*
 
-Each remedy has a cost. A second laser at 795 nm or 780 nm needs its own lock, and a second tone on the EOM needs a synthesizer and a purer polarization than the other tones. Two tones on the AOM need a synthesizer channel each, and flat beam profiles a shaped and stable launch. A probe separated from the control before the fiber needs another laser for the F = 2 repumper. [Limitations](docs/LIMITATIONS.md#sources-of-residual-heating) describes each source and the effects that the model still omits.
+Each remedy has a cost. A second laser at 795 nm or 780 nm needs its own lock, and a second tone on the EOM needs a synthesizer and light with an extinction ratio of about 20 dB. Two tones on the AOM need a synthesizer channel each, and flat beam profiles a shaped and stable launch. A probe separated from the control before the fiber needs another laser for the F = 2 repumper. [Limitations](docs/LIMITATIONS.md#sources-of-residual-heating) describes each source and the effects that the model still omits.
 
 ## Main assumptions
 
-The initial temperature after the transport, the returned power, the mode radius and the lattice power are not yet measured in the loaded fiber. Fig. 13 changes each of them in turn. The returned power weighs most on the design to build now. With half of it ⟨n⟩ rises by <!--v:tone_R25_d2-->59<!--/v--> percent.
+Several properties of the loaded fiber are not yet measured. Fig. 13 changes each of them in turn. The returned power weighs most on the design to build now. With half of it ⟨n⟩ rises by <!--v:tone_R25_d2-->59<!--/v--> percent.
+
+The model system asks for the purest light. An extinction ratio of 20 dB in every tone raises its ⟨n⟩ by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v-->. For the design to build now the rise is <!--v:pol_rise_d2_tone_20-->42 percent<!--/v--> at the same settings ([chapter 14](chapters/14_polarization/README.md)). The atoms can measure this ratio inside the fiber ([measurements](docs/MEASUREMENT.md#polarization-purity)).
 
 ![The change of the mean axial occupation when one assumption on the apparatus or on the start changes](images/assumptions.png)
 
 *__Fig. 13. The weight of each assumption.__ ⟨n⟩ of the moving cloud between 7 and 10 ms, over its value for the design, when one assumption changes. (a) The design to build now. (b) The model system. The tones are set again on the light shifts of each case, as a calibration in the laboratory would. The numbers at the right give the atoms lost in the 10 ms of cooling ([details](docs/LIMITATIONS.md#the-mode-radius-the-lattice-and-the-start)).*
 
-Two further assumptions concern the light inside the fiber. The probe and the control are taken as purely σ⁺ and σ⁻. On the axis of the D1 line an extinction ratio of 10 dB in every tone raises ⟨n⟩ by a factor of <!--v:op_ext_present-->3.0<!--/v-->, and by <!--v:op_ext_present_pump-->18<!--/v--> with the pump ([optics](docs/OPTICS.md#polarization-purity-at-10-db)). Every beam has the profile of the fundamental mode, centered on the axis. Images of the test fiber are fitted with a Gaussian and with a flat-topped hexagon (Figs. 7 to 10). [Limitations](docs/LIMITATIONS.md#main-assumptions) gives what depends on each assumption and how to test it.
+Every beam has the profile of the fundamental mode, centered on the axis. Images of the test fiber are fitted with a Gaussian and with a flat-topped hexagon (Figs. 7 to 10). [Limitations](docs/LIMITATIONS.md#main-assumptions) gives what depends on each assumption and how to test it.
 
 ## Chapters
 
-The theory and <!--v:done_count-->thirteen<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how ⟨n⟩ and the settings move from one to the next.
+The theory and <!--v:done_count-->fourteen<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how ⟨n⟩ and the settings move from one to the next.
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](images/chapters.png)
 
@@ -114,12 +116,12 @@ The theory and <!--v:done_count-->thirteen<!--/v--> chapters are done. Each chap
 
 [8. Frozen three-dimensional cloud](chapters/08_cloud/README.md) · [9. Radial motion](chapters/09_radial_motion/README.md) · [10. Quantum trajectories](chapters/10_trajectories/README.md)
 
-**Part IV. The D2 line and optical pumping.** The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair.
+**Part IV. The D2 line and optical pumping.** The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair, and every polarization becomes slightly elliptical.
 
-[11. The D2 line](chapters/11_d2_line/README.md) · [12. Optical pumping with an additional laser](chapters/12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](chapters/13_second_drive/README.md)
+[11. The D2 line](chapters/11_d2_line/README.md) · [12. Optical pumping with an additional laser](chapters/12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](chapters/13_second_drive/README.md) · [14. Polarization purity](chapters/14_polarization/README.md)
 <!-- end chapters -->
 
-The <!--v:planned_count-->twenty-five<!--/v--> [planned chapters](docs/planned/README.md) add the effects that the model still omits, vary the light and the trap and compare other cooling schemes.
+The <!--v:planned_count-->twenty-four<!--/v--> [planned chapters](docs/planned/README.md) add the effects that the model still omits, vary the light and the trap and compare other cooling schemes.
 
 ## Design choices
 
@@ -150,7 +152,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.0.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.1.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

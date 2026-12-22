@@ -49,6 +49,8 @@ class Tone:
     direction: int            # +1 along +z, -1 along -z
     rabi0_MHz: float          # reduced Rabi frequency Omega_0/2pi = d E_0 / h
     line: str = ""            # the line it drives when it is not that of the model: "D1" or "D2" (Model.other_line)
+    opposite: complex = 0.0   # the amplitude of the opposite circular component over that of q, with its phase: an elliptical polarization, whose two
+                              # components CoherentModel holds coherent
 
 
 def wigner_d1(theta):
@@ -182,7 +184,7 @@ class Model:
         for j, t in enumerate(tones):
             if t.line not in ("", self.S.line):                 # a tone on the other line drives no transition of this one (other_line)
                 continue
-            A = self.S.L[t.q]
+            A = self.S.L[t.q] + t.opposite * self.S.L[-t.q] if t.opposite else self.S.L[t.q]
             for e in self.S.excited:
                 if e[0] in EXCITED_OFF:
                     continue
@@ -208,6 +210,8 @@ class Model:
             G = S.gamma
             for g in structure.STATES:
                 Om = TWO_PI * t.rabi0_MHz * S.L[t.q][:, S.g[g]]
+                if t.opposite:                                    # the modulus: of one tone the ground sublevels it links are not held coherent here
+                    Om = np.abs(Om + TWO_PI * t.rabi0_MHz * t.opposite * S.L[-t.q][:, S.g[g]])
                 D = TWO_PI * (t.f_MHz - (S.Ee - S.Eg[S.g[g]]))
                 den = G ** 2 + 2 * Om ** 2 + 4 * D ** 2
                 R = G * Om ** 2 / den
@@ -456,7 +460,7 @@ class CoherentModel(Model):
         for (j, e, F), lst in eliminated.items():
             idx = [ix[g] for g, Om, D in lst]
             half = np.array([0.5 * Om for g, Om, D in lst], complex)
-            amp = np.array([0.5 * Om / (D + 0.5j * np.sqrt(G ** 2 + 2 * Om ** 2)) for g, Om, D in lst])
+            amp = np.array([0.5 * Om / (D + 0.5j * np.sqrt(G ** 2 + 2 * abs(Om) ** 2)) for g, Om, D in lst])
             S_jeF = 0.5 * (np.outer(half.conj(), amp) + np.outer(amp.conj(), half))
             K_jeF = G * np.outer(amp.conj(), amp)
             if parts == "diagonal":
@@ -545,7 +549,7 @@ def clock_shifts(model, tones, probe, control):
     sh = {G1: 0.0, G2: 0.0}
     for j, g, e, Om, D in model.couplings(tones):
         if g in sh and not (e in model.block["excited"] and ((j == probe and g == G1) or (j == control and g == G2))):
-            sh[g] += Om ** 2 * D / (model.S.gamma ** 2 + 2 * Om ** 2 + 4 * D ** 2)
+            sh[g] += abs(Om) ** 2 * D / (model.S.gamma ** 2 + 2 * abs(Om) ** 2 + 4 * D ** 2)
     return sh[G1], sh[G2]
 
 

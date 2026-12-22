@@ -13,7 +13,7 @@ This guide shows how to read the study, run it and change it. It assumes familia
 3. [Chapter 1](chapters/01_three_level/README.md) solves the same physics numerically. [Chapters 3](chapters/03_d1_manifold/README.md) and [4](chapters/04_eom_aom/README.md) bring in the real atom and the real optics.
 4. [Design choices](docs/DESIGN.md) and [the modulators](docs/MODULATORS.md) explain why the apparatus is set up as it is.
 5. The other chapters each add one effect. Chapters [2](chapters/02_lattice_motion/README.md) and [5](chapters/05_stark_zeeman/README.md) to [7](chapters/07_f1_interference/README.md) treat one atom on the axis, and chapters [8](chapters/08_cloud/README.md) to [10](chapters/10_trajectories/README.md) the cloud in the core.
-6. Chapters [11](chapters/11_d2_line/README.md), [12](chapters/12_pump_laser/README.md) and [13](chapters/13_second_drive/README.md) compare the D1 and the D2 line and give the design to build now.
+6. Chapters [11](chapters/11_d2_line/README.md), [12](chapters/12_pump_laser/README.md) and [13](chapters/13_second_drive/README.md) compare the D1 and the D2 line and give the design to build now. [Chapter 14](chapters/14_polarization/README.md) asks how pure its light must be.
 7. The pages of [`docs/`](docs/README.md) hold the apparatus, the limitations, the thermometry and the applications. The [planned chapters](docs/planned/README.md) state the open questions.
 
 ## Chapter structure
@@ -168,7 +168,7 @@ Chapter 10 searches with quantum trajectories and moves only when a neighbor low
 
 ## Extension of the study
 
-A new chapter starts from a copy of the closest existing one. Chapters 2 to 7 treat one atom on the axis, chapter 10 a cloud, and chapters 12 and 13 compare configurations in the moving cloud.
+A new chapter starts from a copy of the closest existing one. Chapters 2 to 7 treat one atom on the axis, chapter 10 a cloud, and chapters 12 to 14 compare configurations in the moving cloud.
 
 1. The physics goes into `core/`. A model is a *problem* class such as `core.d1.CombProblem`, `core.orbits.OrbitProblem` or `core.pumping.PumpProblem`. It maps the search coordinates to settings, and the settings to the tones that the atom sees. A new apparatus value goes into `config.py`, and its entry into `core/parameters.py`.
 2. `run.py` lists the stages, those of [`core/manifold.py`](core/manifold.py) for one atom and those of [`core/trajectories.py`](core/trajectories.py) for a cloud.

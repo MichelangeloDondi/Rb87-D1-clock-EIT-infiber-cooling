@@ -35,7 +35,8 @@ drawing breaking a rule. Each rule has a test in selftest().
     other, from the blue of the control and from the colors of the dark states, and the sky blue of the Okabe-Ito palette for the dark-state
     pump of the optics page. Each tone is a band of the electro-optic modulator traveling in one direction (core.style.TONES).
  9. Arrow width proportional to the Rabi frequency of its path, the quadrature sum of those of its transitions, W_MAX_PT for the
-    strongest; the arrows are half transparent, and the legend shows the widths of round values of Omega/2pi in one entry.
+    strongest; the arrows are half transparent, and the legend shows the widths of round values of Omega/2pi in one entry. A scheme
+    that stands beside a panel with the rate of every tone may draw all its arrows W_ONE_PT wide (one_width of draw()).
 10. Light traveling forward (+z) is solid, backward (-z) is dashed, with dashes and gaps of DASH_PT whatever the width of the arrow.
 11. The legend names each tone with its sideband, direction and polarization, and states the conventions: one color per tone, the line
     style of the direction, and the width of the Rabi frequency. It also says what the letters of the arrows are (rule 6) and what the
@@ -161,6 +162,7 @@ TWO_PHOTON_MHZ = 0.5               # two tones are marked as two-photon resonant
 HF_GAP = 0.25                      # the drawn gap of a cut hyperfine splitting, as a share of the excited span
 OPTICAL_GAP_MIN = 0.25             # the drawn optical gap is at least this share of the drawn height
 W_MAX_PT = 2.08                    # width of the strongest arrow, points
+W_ONE_PT = 1.2                     # width of every arrow of a scheme drawn with one_width, points
 ARROW_ALPHA = 0.5                  # the opacity of the arrows
 VIRTUAL_PT, VIRTUAL_DASH = 0.9, (2.0, 1.2)   # the width of the bar of a virtual level, points, and its dash and gap in units of its width
 VIRTUAL_HALF = 0.22                # half the length of the bar of a virtual level, in units of m
@@ -311,6 +313,7 @@ class Drawing:
     header: object = None                            # the Text of the settings above the scheme
     name_texts: list = field(default_factory=list)
     width_per_mhz: float = 0.0                       # the width of an arrow per MHz of its Rabi frequency, points
+    one_width: bool = False                          # rule 9: every arrow W_ONE_PT wide, beside a panel that gives the rate of every tone
     path_rabi: dict = field(default_factory=dict)    # path -> the quadrature sum of the Rabi frequencies of its transitions, MHz
     path_halos: dict = field(default_factory=dict)   # path of a coherent Lambda system -> Line2D shading
     ground_tags: dict = field(default_factory=dict)  # ground sublevel -> the Texts of the tags of its arrows
@@ -407,8 +410,10 @@ def transitions(lv, tones, B_G, depth_MHz, window_MHz):
 
 
 # the drawing -----------------------------------------------------------------------------------------------------------------------------
-def _layout(lv, virtual, max_gap_MHz):
-    """the drawn height y of every level on one scale, the cuts, and the offset of the excited block"""
+def _layout(lv, virtual, max_gap_MHz, hf_gap=None):
+    """the drawn height y of every level on one scale, the cuts, and the offset of the excited block. hf_gap is the drawn gap between the ground hyperfine levels, as a share
+    of the span of the excited block (HF_GAP)"""
+    hf_gap = HF_GAP if hf_gap is None else hf_gap
     ground = [l for l in lv if l.block == "ground"]
     excited = [l for l in lv if l.block == "excited"]
     e_lo = min([l.E for l in excited] + [l.E_bare for l in excited] + virtual)
@@ -424,8 +429,8 @@ def _layout(lv, virtual, max_gap_MHz):
         if shift is None:
             shift = -lo
         elif center - prev_center > max_gap_MHz:
-            cuts.append(dict(y0=top, y1=top + HF_GAP * span, size=center - prev_center, kind="hyperfine"))
-            shift = top + HF_GAP * span - lo
+            cuts.append(dict(y0=top, y1=top + hf_gap * span, size=center - prev_center, kind="hyperfine"))
+            shift = top + hf_gap * span - lo
         for l in ls:
             y[l] = l.E + shift
         top, prev_center = max([y[l] for l in ls] + [y[l] - l.E + l.E_free for l in ls] + [y[l] - l.E + l.E_bare for l in ls]), center
@@ -591,11 +596,12 @@ def _notes(dr):
 
 
 def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, scale_MHz=None, names=None, populations=None,
-         settings=None, pop_label="the population of each sublevel", annotations=(), annotation_meaning=None):
+         settings=None, pop_label="the population of each sublevel", annotations=(), annotation_meaning=None, one_width=False, hf_gap=None):
     """draw the scheme of the levels lv (from levels()) and the tones on ax, and return the Drawing, already checked. populations maps
     (block, F, m) to the population written next to each sublevel (rule 18), settings holds the settings of the modulators stated above
     the scheme (rule 19), pop_label says in the legend what the populations are, and annotations lists the Annotations of what the chapter
-    adds (rule 21)"""
+    adds (rule 21). one_width gives every arrow the same width (rule 9), and hf_gap widens the drawn gap between the ground hyperfine levels
+    in a small scheme (_layout)"""
     for t in tones:
         if t.name not in style.TONES:
             _refuse(8, "the tone %r is not a tone of the repository (core.style.TONES)" % t.name)
@@ -606,12 +612,12 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
     _check_colors(tones)
     dr = Drawing(ax, list(lv), list(tones), B_G, depth_MHz)
     dr.populations, dr.settings, dr.pop_label, dr.annotations = populations, settings, pop_label, list(annotations or ())
-    dr.annotation_meaning = annotation_meaning
+    dr.annotation_meaning, dr.one_width = annotation_meaning, one_width
     _check_levels(dr)
     inside, dr.outside = transitions(lv, tones, B_G, depth_MHz, window_MHz)
     if not inside:
         _refuse(4, "no transition lies within the window")
-    y, dr.excited_offset, cuts = _layout(lv, [a.g.E + tones[a.tone].freq for a in inside], max_gap_MHz)
+    y, dr.excited_offset, cuts = _layout(lv, [a.g.E + tones[a.tone].freq for a in inside], max_gap_MHz, hf_gap)
     dr.y = y
     # rules 1, 2, 13, 14: each level twice, the hyperfine levels dotted, the dark states shaded, the excited sublevels of the Lambda systems
     # in vermilion
@@ -2201,7 +2207,7 @@ def check(dr, with_legend=False):
         _refuse(4, "the transitions of one path are not drawn as one arrow, or two paths share one")
     for a in dr.arrows:
         om = np.sqrt(sum(b.rabi ** 2 for b in dr.arrows if _path(b) == _path(a)))
-        if abs(a.patch.get_linewidth() - dr.width_per_mhz * om) > 1e-9 * a.patch.get_linewidth() or \
+        if abs(a.patch.get_linewidth() - arrow_width(dr, om)) > 1e-9 * a.patch.get_linewidth() or \
                 abs(max(dr.path_rabi.values()) * dr.width_per_mhz - W_MAX_PT) > 1e-9:
             _refuse(9, "an arrow width is not proportional to the Rabi frequency of its path")
     for a in dr.arrows:
@@ -2979,7 +2985,7 @@ def _hidden_bars(ax, bars):
 
 def arrow_width(dr, rabi_MHz):
     """the width in points of an arrow of Rabi frequency Omega/2pi = rabi_MHz, rule 9"""
-    return dr.width_per_mhz * rabi_MHz
+    return W_ONE_PT if dr.one_width else dr.width_per_mhz * rabi_MHz
 
 
 def _path(a):
@@ -3955,6 +3961,12 @@ def selftest(verbose=True):
     a = dr.arrows[-1]
     a.patch.set_linewidth(a.patch.get_linewidth() + 0.2)
     ok &= _expect_refusal(9, lambda: check(dr))
+    fig1, ax1, lv1, tn1, B1, U1 = _example()                            # with one_width every arrow is W_ONE_PT wide, and one of another width is refused
+    dr1 = draw(ax1, lv1, tn1, B1, U1, one_width=True)
+    ok &= all(abs(a.patch.get_linewidth() - W_ONE_PT) < 1e-9 for a in dr1.arrows)
+    dr1.arrows[0].patch.set_linewidth(2 * W_ONE_PT)
+    ok &= _expect_refusal(9, lambda: check(dr1))
+    plt.close(fig1)
     plt.close("all")
     results.append(("9 widths proportional to the Rabi frequency of the path", ok))
     # 10. direction: a backward tone drawn solid, and dashes that scale with the width, are refused

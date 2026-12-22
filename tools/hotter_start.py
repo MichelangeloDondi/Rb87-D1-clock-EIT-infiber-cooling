@@ -27,11 +27,11 @@ LEVELS = {"D1": 32, "D2": 22}                                       # of the fin
 
 
 def problems():
-    """{cloud: (its problem, its coordinates)}: without a pump the cloud of chapter 10 on the D1 line and the best one of chapter 11 on the D2 line, and those of chapter 13"""
+    """{cloud: (its problem, its coordinates)}: without a pump the cloud of chapter 10 on the D1 line and that of chapter 11 at high field on the D2 line, and those of chapter 13"""
     from core import ensemble as EN, places, pumping as PU
     load = lambda chapter, *path: json.load(open(os.path.join(places.folder(ROOT, chapter), *path), encoding="utf-8"))
     q, tone = load("11_d2_line", "results", "cloud.json"), load("13_second_drive", "results", "final.json")["lines"]
-    x = {"D1": load("10_trajectories", "results", "optimum.json")["refinement"]["x"], "D2": q["points"][q["best"]["D2"]]["x"]}
+    x = {"D1": load("10_trajectories", "results", "optimum.json")["refinement"]["x"], "D2": q["points"]["D2 high"]["x"]}
     x.update({"%s, second tone" % line: next(r["x"] for r in tone[line]["rows"] if r["name"].startswith("second tone")) for line in ("D1", "D2")})
     return {name: (EN.problem(name) if len(name) == 2 else PU.PumpProblem(name[:2], "eom"), np.array(x[name], float)) for name in CLOUDS}
 
@@ -71,7 +71,7 @@ def self_test():
     load = lambda chapter, *path: json.load(open(os.path.join(places.folder(ROOT, chapter), *path), encoding="utf-8"))
     points, tone = load("11_d2_line", "results", "cloud.json"), load("13_second_drive", "results", "final.json")["lines"]
     for name, q in clouds.items():
-        b = points["points"]["D1" if name == "D1" else points["best"]["D2"]]["cloud"] if len(name) == 2 else next(r for r in tone[name[:2]]["rows"] if r["name"].startswith("second tone"))
+        b = points["points"]["D1" if name == "D1" else "D2 high"]["cloud"] if len(name) == 2 else next(r for r in tone[name[:2]]["rows"] if r["name"].startswith("second tone"))
         a, held, new = q["rows"]
         report("%s: the cloud from 200/30 µK is that of its chapter within three standard errors" % name, abs(a["n_10ms"] - b["n_10ms"]) < 3 * np.hypot(a["sem"], b["sem"]),
                "%.4f +- %.4f against %.4f +- %.4f" % (a["n_10ms"], a["sem"], b["n_10ms"], b["sem"]))

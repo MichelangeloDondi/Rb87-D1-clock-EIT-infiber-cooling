@@ -85,6 +85,7 @@ import hashlib
 import os
 import time
 import numpy as np
+from scipy.linalg import svd
 from scipy.optimize import brentq
 from scipy.sparse import csr_matrix
 from . import cloud, constants as C, motion as MO, orbits as OB, parameters as par, trap
@@ -729,7 +730,11 @@ def merged(A, kernel, most=100):
     for q in np.unique(kernel):
         B = A[kernel == q]
         if len(B) > most:
-            _, s, v = np.linalg.svd(B.reshape(len(B), -1), full_matrices=False)
+            flat = B.reshape(len(B), -1)
+            try:
+                _, s, v = np.linalg.svd(flat, full_matrices=False)
+            except np.linalg.LinAlgError:                                       # the divide and conquer of numpy fails on a few matrices, which the QR iteration takes
+                _, s, v = svd(flat, full_matrices=False, lapack_driver="gesvd")
             B = (s[:, None] * v)[s > 1e-9 * s[0]].reshape(-1, *A.shape[1:])
         out.append(B)
         index += [q] * len(B)
@@ -909,7 +914,7 @@ def sites_for(problem, x, nodes=NODES, levels=OB.LEVELS, step_us=STEP_US):
     key = (problem_identity(problem), tuple(np.round(np.asarray(x, float), 12)), nodes, levels, step_us)
     if key not in _SITES:
         _SITES.clear()
-        kind = SlavedSites if getattr(problem, "tensor", "diagonal") == "full" else Sites
+        kind = SlavedSites if getattr(problem, "tensor", "diagonal") == "full" or getattr(problem, "coherent", False) else Sites
         _SITES[key] = kind(problem, problem.settings(np.asarray(x)), nodes, levels, step_us)
     return _SITES[key]
 

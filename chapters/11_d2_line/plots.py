@@ -12,7 +12,8 @@ Fig. 11.7 (images/fig7_sublevels.png): where the atoms of the four clouds are, a
 Fig. 11.8 (images/fig8_tolerance.png): <n> of the four clouds when the field errs.
 Fig. V11.1 (images/figV1_numerics.png): <n> at the optima on the axis for other numerical parameters.
 Fig. V11.2 (images/figV2_random.png): the ends of the searches from random settings against the sweep of the field.
-Fig. V11.3 (images/figV3_beyond.png): <n> on the axis and in the clouds at fields beyond 50 G.
+Fig. V11.3 (images/figV3_low.png): the map with which the search of the D2 cloud near zero field begins.
+Fig. V11.4 (images/figV4_beyond.png): <n> on the axis and in the clouds at fields beyond 50 G.
 
 The numbers that the pages quote are page_values(), and the generated tables page_content(), written into their markers by core.pages.sync_all.
 """
@@ -245,9 +246,9 @@ def tolerance_figure(d):
             ax.errorbar(np.array(e) * (1e3 if letter == "a" else 1), [1 + 1e-2 * c for c, _ in change], yerr=[1e-2 * q for _, q in change], ms=4, lw=1.0, capsize=2,
                         label="%s line" % k[:2], **CLOUD_STYLE[k])
         ax.axhline(1, color=style.INK, lw=style.FRAME_PT, zorder=1)
-        ax.set(ylabel="⟨n⟩ over that without error", ylim=(0, 3.8), xlabel="error of the field (%s)" % ("mG" if letter == "a" else "G"), title="near zero field" if letter == "a" else "high field")
+        ax.set(ylabel="⟨n⟩ over that without error", ylim=(0, 6.3) if letter == "a" else (0, 2.6), xlabel="error of the field (%s)" % ("mG" if letter == "a" else "G"), title="near zero field" if letter == "a" else "high field")
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: minus("%g" % v)))
-        ax.legend(loc="upper left", frameon=False)
+        ax.legend(loc="upper left" if letter == "a" else "upper center", frameon=False)
         style.panel(ax, letter, y=1.03)
     figures.save(fig, IMAGES, "fig8_tolerance", [os.path.join(RESULTS, "cloud_field.json")])
 
@@ -294,6 +295,31 @@ def random_figure(d):
     figures.save(fig, IMAGES, "figV2_random", [os.path.join(RESULTS, n) for n in ("sweep.json", "random.json")])
 
 
+def low_figure(d):
+    """the 24 settings of the map of run.cloud_low(): <n> of the D2 cloud against the offset of the narrow resonance, for two fields, two two-photon detunings and two probe
+    ratios, and <n> of the final cloud"""
+    q, final = d["cloud_low"]["map"], d["cloud"]["points"]["D2 low"]["cloud"]
+    fig, axs = style.figure("two", 6.4, ncols=2, sharey=True)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.18, top=0.79, wspace=0.07)
+    color = style.COLOR["D2 line"]
+    for ax, B, letter in zip(axs, run.LOW_G, "ab"):
+        ax.axhline(final["n_window"], color=style.LIGHT, lw=3.0, zorder=1)
+        for delta, ls in zip(run.LOW_DELTA_KHZ, ("-", style.DASHED)):
+            for ratio, marker in zip(run.LOW_RATIO, "os"):
+                rows = sorted((r for r in q if abs(r["x"][6] - B) < 1e-9 and r["x"][3] == delta and r["x"][1] == ratio), key=lambda r: r["x"][2])
+                ax.errorbar([r["x"][2] for r in rows], [r["n_window"] for r in rows], yerr=[r["sem"] for r in rows], color=color, ls=ls, marker=marker, mfc="white" if marker == "o" else color,
+                            ms=4, lw=1.0, capsize=1.5, zorder=3)
+        ax.set(yscale="log", ylim=(0.045, 0.6), xlim=(-8, 88), xlabel="offset of the narrow resonance ε/2π (kHz)", title="B = %.0f mG" % (1e3 * B))
+        ax.set_yticks([0.05, 0.1, 0.2, 0.5], ["0.05", "0.1", "0.2", "0.5"])
+        ax.yaxis.set_minor_formatter(FuncFormatter(lambda v, _: ""))
+        style.panel(ax, letter, y=1.03)
+    axs[0].set_ylabel("⟨n⟩ from 7 to 10 ms")
+    handles = [Line2D([], [], color=color, ls=ls, marker=m, mfc="white" if m == "o" else color, ms=4, lw=1.0) for ls in ("-", style.DASHED) for m in "os"]
+    names = ["δ$_{eff}$/2π = %s kHz, Ω$_p$/Ω$_c$ = %.2f" % (minus("%+.0f" % delta), 10 ** ratio) for delta in run.LOW_DELTA_KHZ for ratio in run.LOW_RATIO]
+    fig.legend(handles + [Line2D([], [], color=style.LIGHT, lw=3.0)], names + ["the final cloud"], loc="upper center", ncol=3, bbox_to_anchor=(0.53, 1.0), fontsize=style.TEXT_MIN_PT)
+    figures.save(fig, IMAGES, "figV3_low", [os.path.join(RESULTS, n) for n in ("cloud_low.json", "cloud.json")])
+
+
 def beyond_figure(d):
     """<n> against the field from 45 to 65 G: (a) one atom on the axis, with the other settings searched again; (b) the moving clouds at the settings of an optimum"""
     q = d["beyond"]
@@ -314,7 +340,7 @@ def beyond_figure(d):
     bx.legend(loc="upper left", frameon=False)
     for a, letter in zip((ax, bx), "ab"):
         style.panel(a, letter, y=1.03)
-    figures.save(fig, IMAGES, "figV3_beyond", [os.path.join(RESULTS, "beyond.json")])
+    figures.save(fig, IMAGES, "figV4_beyond", [os.path.join(RESULTS, "beyond.json")])
 
 
 # the tables ----------------------------------------------------------------------------------------------------------------------------------
@@ -336,6 +362,13 @@ def beyond_values(d):
     return dict(beyond_max="%.0f" % max(run.BEYOND_G), beyond_d1=pm(here["D1 high"]["n_window"], here["D1 high"]["sem_window"]), beyond_d1_B="%.1f" % x["D1 high"],
                 beyond_d2=pm(here["D2 high"]["n_window"], here["D2 high"]["sem_window"]), beyond_d2_B="%.1f" % x["D2 high"], beyond_top_B="%.1f" % top["B_G"],
                 beyond_d2_45="%.1f" % (at(c["D2 high"], 45.0)["n_window"] / here["D2 high"]["n_window"]), beyond_top="%.1f" % (top["n_window"] / here["D2 high"]["n_window"]))
+
+
+def emptying_values(d):
+    """how often an atom on the axis leaves |1,-1> and |1,0> within the time of emptying.json, in percent, on both lines and with single features of the D2 line left out"""
+    q = {(r["line"], r["left_out"], tuple(r["sublevel"])): "%.0f" % (100 * r["leaves"]) for r in d["emptying"]["rows"]}
+    return dict(empt_d1=q["D1", "nothing", (1, -1)], empt_d2=q["D2", "nothing", (1, -1)], empt_d1_zero=q["D1", "nothing", (1, 0)], empt_d2_zero=q["D2", "nothing", (1, 0)],
+                empt_f3=q["D2", "F' = 3", (1, -1)], empt_mixing=q["D2", "mixing by the tensor shift", (1, -1)], empt_alone=q["D2", "F' = 0, 1 and 3", (1, -1)])
 
 
 def cloud_field_values(d):
@@ -360,8 +393,8 @@ def cloud_values(d):
                 cloud_other="%.1f" % (max(n["D2 low"], n["D2 high"]) / n[low]), cloud_d1_high=pm(n["D1 high"], p["D1 high"]["sem"]), cloud_lost_d1=lost("D1"),
                 cloud_lost_d1_high=lost("D1 high"), cloud_lost_d2=lost(low), cloud_photons_d1="%.0f" % p["D1"]["photons"],
                 cloud_photons_d2="%.0f" % p[low]["photons"], cloud_block_n=pm(m["block"]["n_10ms"], m["block"]["sem"]), cloud_full_n=pm(m["full"]["n_10ms"], m["full"]["sem"]),
-                cloud_block_home="%.0f" % (100 * m["block"]["ground"]["1,-1"]["pop"]), cloud_full_home="%.0f" % (100 * m["full"]["ground"]["1,-1"]["pop"]),
-                cloud_full_zero="%.0f" % (100 * m["full"]["ground"]["1,+0"]["pop"]), cloud_d2_low=pm(n["D2 low"], p["D2 low"]["sem"]), cloud_d2_high=pm(n["D2 high"], p["D2 high"]["sem"]))
+                low_zero="%.0f" % (100 * p["D2 low"]["ground"]["1,+0"]["pop"]), low_zero_d1="%.0f" % (100 * p["D1"]["ground"]["1,+0"]["pop"]),
+                cloud_d2_low=pm(n["D2 low"], p["D2 low"]["sem"]), cloud_d2_high=pm(n["D2 high"], p["D2 high"]["sem"]))
 
 
 def optima_block(d):
@@ -462,7 +495,7 @@ def page_values(d):
              v_coherent=up1(worst("coherent model, 12 levels, 4 nodes", twelve)), v_tensor=up1(worst("full tensor, 16 levels, 4 nodes", t12)))
     if "cloud" in d:
         v.update(cloud_values(d))
-        v.update(cloud_field_values(d))
+        v.update(cloud_field_values(d), **emptying_values(d))
         v.update(beyond_values(d))
         for key, q in (("cloud_numerics", d["cloud_numerics"]["tests"]["block model"]), ("cloud_finer", d["cloud_numerics"]["tests"]["whole tensor"])):
             v[key] = "%s ± %.0f" % (minus("%+.0f" % (100 * q["window_difference"] / q["fast"]["n_window"])), 100 * q["window_difference_sem"] / q["fast"]["n_window"])
@@ -492,7 +525,7 @@ def overlap(B_G):
 
 
 def page_content():
-    d = load("sweep", "tensor", "minima", "couplings", "rf", "validation", "atomic_data", "random", "mirrored", "cloud", "cloud_numerics", "cloud_field", "beyond")
+    d = load("sweep", "tensor", "minima", "couplings", "rf", "validation", "atomic_data", "random", "mirrored", "cloud", "cloud_numerics", "cloud_field", "emptying", "beyond")
     nav = lambda page: pages.nav_block(HERE, page)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     values = page_values(d)
@@ -503,8 +536,8 @@ def page_content():
 
 
 if __name__ == "__main__":
-    data = load("sweep", "tensor", "minima", "rf", "cloud", "couplings", "cloud_field", "validation", "random", "beyond")
+    data = load("sweep", "tensor", "minima", "rf", "cloud", "couplings", "cloud_field", "cloud_low", "validation", "random", "beyond")
     scheme()
-    for draw in (field_figure, emptying_figure, couplings_figure, rf_figure, cloud_figure, sublevels_figure, tolerance_figure, numerics_figure, random_figure, beyond_figure):
+    for draw in (field_figure, emptying_figure, couplings_figure, rf_figure, cloud_figure, sublevels_figure, tolerance_figure, numerics_figure, random_figure, low_figure, beyond_figure):
         draw(data)
     pages.sync_all(HERE, page_content())
