@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.1
+
+The Raman thermometry reads the final clouds of both lines. No result of the chapters changes.
+
+| Change | Where |
+|---|---|
+| The thermometry page gives what the pulse of the design reads for each final cloud, and the optics and the timing of the measurement | [Sideband thermometry](docs/THERMOMETRY.md) |
+
 ## 0.9.0
 
 Chapter 13 takes the pump from a second tone on the EOM. No result of the earlier chapters changes.

@@ -68,7 +68,32 @@ The reading therefore depends on how ⟨n⟩ is distributed over the radii and o
 | The radial profile of the rebuilt cloud at ⟨n⟩ of chapter 10, thermal | <!--v:th_tail_0-->8<!--/v--> percent low |
 | The same with a hot part of mean 0.5, 1 or 2 | <!--v:th_tail_lo-->17<!--/v--> to <!--v:th_tail_hi-->19<!--/v--> percent low |
 
-The reading addresses the atoms in |1,−1⟩, <!--v:th_share1m1-->85<!--/v--> percent of those trapped after 10 ms. It assumes that their axial motion is that of the whole cloud. On the fiber axis it is not. In the stationary state of the present optics these atoms are <!--v:op_pop1m1-->86<!--/v--> percent of the atoms, with ⟨n⟩ = <!--v:op_n1m1-->1.4 × 10⁻³<!--/v-->, while the other sublevels carry <!--v:op_minor_share-->74<!--/v--> percent of the mean ⟨n⟩ ([optics](OPTICS.md#residual-heating-by-ground-sublevel)). Chapter 10 does not record the axial populations of each sublevel, so the size of this bias in the cloud is open. A test of the model therefore compares the measured areas with the computed ones.
+The reading addresses the atoms in |1,−1⟩, <!--v:th_share1m1-->85<!--/v--> percent of those trapped after 10 ms. It assumes that their axial motion is that of the whole cloud. On the fiber axis it is not. In the stationary state of the present optics these atoms are <!--v:op_pop1m1-->86<!--/v--> percent of the atoms, with ⟨n⟩ = <!--v:op_n1m1-->1.4 × 10⁻³<!--/v-->, while the other sublevels carry <!--v:op_minor_share-->74<!--/v--> percent of the mean ⟨n⟩ ([optics](OPTICS.md#residual-heating-by-ground-sublevel)). [The next section](#thermometry-of-the-final-clouds) gives the size of this bias for the final clouds. A test of the model compares the measured areas with the computed ones.
+
+## Thermometry of the final clouds
+
+[Chapters 11 to 13](../11_d2_line/README.md) give the final clouds of the study on both lines, without a pump, with a pump laser and with a second tone on the EOM. Their trajectories record the axial levels of each ground sublevel at every distance from the axis. The table reads each of these clouds with the pulse of the design, which addresses |1,−1⟩ alone.
+
+<!-- begin thermometry_clouds -->
+| Line | Cloud | ⟨n⟩ of all atoms | atoms in \|1,−1⟩ (%) | their ⟨n⟩ | ⟨n⟩_R read | read over ⟨n⟩ of all |
+|---|---|---|---|---|---|---|
+| D1 | no pump, near zero field | (1.70 ± 0.07) × 10⁻² | 85 | 9.3 × 10⁻³ | 8.0 × 10⁻³ | 0.47 |
+| D1 | no pump, high field | (3.24 ± 0.14) × 10⁻² | 96 | 2.1 × 10⁻² | 1.6 × 10⁻² | 0.48 |
+| D2 | no pump, near zero field | (7.65 ± 0.14) × 10⁻² | 12 | 1.4 × 10⁻¹ | 1.0 × 10⁻¹ | 1.35 |
+| D2 | no pump, high field | (6.46 ± 0.15) × 10⁻² | 91 | 4.6 × 10⁻² | 3.8 × 10⁻² | 0.59 |
+| D1 | pump laser, clock field | (2.04 ± 0.07) × 10⁻² | 97 | 1.6 × 10⁻² | 1.4 × 10⁻² | 0.67 |
+| D2 | pump laser, clock field | (3.42 ± 0.11) × 10⁻² | 95 | 2.8 × 10⁻² | 2.6 × 10⁻² | 0.77 |
+| D1 | second tone, clock field | (2.10 ± 0.09) × 10⁻² | 98 | 1.5 × 10⁻² | 1.2 × 10⁻² | 0.58 |
+| D2 | second tone, clock field | (3.81 ± 0.12) × 10⁻² | 94 | 3.2 × 10⁻² | 2.9 × 10⁻² | 0.77 |
+<!-- end thermometry_clouds -->
+
+The pulse reads the atoms in |1,−1⟩ alone, and among them it favors those near the axis.
+
+- **D1 line without a pump, near zero field.** The hot atoms sit in the other sublevels. The pulse reads <!--v:th_clouds_d1-->0.5<!--/v--> times the ⟨n⟩ of all the atoms.
+- **With a pump.** Nearly every atom is in |1,−1⟩. The reading is <!--v:th_clouds_pump-->0.6 to 0.8<!--/v--> times ⟨n⟩. The few atoms in the other sublevels are hot and make most of the difference.
+- **D2 line without a pump, near zero field.** Only <!--v:th_clouds_d2_share-->12<!--/v--> percent of the atoms are in |1,−1⟩, and they are hotter than the rest. The pulse reads <!--v:th_clouds_d2-->1.4<!--/v--> times ⟨n⟩.
+
+A second pulse on |1,0⟩ → |2,0⟩, 1.40 MHz/G away, reads the atoms in |1,0⟩.
 
 ## Raman transition and optical detuning
 
@@ -108,6 +133,24 @@ The table lists the light of the design and the reason for each choice.
 Beams 300 GHz below the D1 line and beams from the 1064 nm lattice laser are the alternatives.
 
 The transition moves with the axial field by <!--v:th_field-->1.40<!--/v--> kHz/mG. A static shift of every line toward lower δ changes the reading of ⟨n⟩ by <!--v:th_bias_limit-->5<!--/v--> percent at <!--v:th_tol_three-->19, 23 and 25<!--/v--> kHz for the three clouds of the table below. It brings the inner red points toward the carrier, which the strong pulse broadens. A shift of the same size toward higher δ changes the reading by less than <!--v:th_tol_other-->0.2<!--/v--> percent. The field must therefore stay within about <!--v:th_tol_mG-->14<!--/v--> mG of its calibrated value. The carrier measured between the scans tracks a slow drift of the field.
+
+## Optical layout and timing
+
+Fig. 22 shows the light that the measurement adds to the optics of the cooling, and the order of one run.
+
+![The optical layout of the Raman beams and the timing of one run](../images/thermometry_setup.png)
+
+*__Fig. 22. The optics and the timing of the thermometry.__ (a) The Raman beams (wine), the cooling light (blue), the lattice light (red) and the detection light (olive) around the fiber. (b) The order of the light and of the axial field in one run, not to scale.*
+
+| Element | Requirement | Reason |
+|---|---|---|
+| Beam 1 | enters with the cooling light, linear along an axis of the λ/4 plate | the plate leaves it linear while it makes the cooling light circular |
+| Beam 2 | enters from the other end, linear and crossed with beam 1, through a beam splitter before the double pass of the cooling light | a splitter that reflects a tenth of the light costs the back-reflection two passes, a fifth of its power |
+| Switches | an AOM in each beam, with the Blackman envelope on its drive | the beams must be dark during the cooling, and the envelope keeps the wings of the carrier low |
+| Filter | a cavity that passes the lower sideband of the EOM | with the carrier, beam 2 alone would drive the transition by two photons of one direction, which do not see the motion |
+| Order of the end of the cooling | the pump stays on for a few tens of microseconds after the cooling tones | it moves the last atoms out of \|1,0⟩ and \|1,+1⟩, mostly to F = 2, which the next pulse removes |
+| Removal of F = 2 | a resonant pulse of about 20 µs | it takes out the few atoms that the cooling leaves in F = 2 |
+| Field | a rise to a few gauss within about 1 ms, stable to <!--v:th_tol_mG-->14<!--/v--> mG | it separates the lines of the three sublevels of F = 1 |
 
 ## Counting statistics and occupation sensitivity
 
@@ -197,7 +240,7 @@ The fall of ω_z across the core constrains the profile p(r) of the guided light
 
 ## Reproduction
 
-`.venv/bin/python tools/thermometry.py` computes the spectra, the background of the Raman beams and the reach into [`images/thermometry.json`](../images/thermometry.json). It draws Figs. 16 and 17. `.venv/bin/python tools/thermometry.py --self-test` checks the identities that this page rests on, the selection rules of the two Raman transitions and the variance of the reading.
+`.venv/bin/python tools/thermometry.py` computes the spectra, the background of the Raman beams and the reach into [`images/thermometry.json`](../images/thermometry.json). It draws Figs. 16 and 17. With `--clouds` it reads the final clouds of chapters 11 to 13 into [`images/thermometry_clouds.json`](../images/thermometry_clouds.json), and with `--draw` it draws Fig. 22. `.venv/bin/python tools/thermometry.py --self-test` checks the identities that this page rests on, the selection rules of the two Raman transitions and the variance of the reading.
 
 ## References
 

@@ -970,7 +970,6 @@ def optics_content(path):
     values = dict(op_n7=nval(op["chapter7"]["n_10ms"]), op_pop1m1="%.0f" % (100 * p1), op_hot=prose_ket(hot),
                   op_hot_pop=pc(ss(pr, hot)[0]), op_hot_share=pc(share(pr, hot)),
                   op_n1m1=nval(n1), op_delta="%.1f" % pr["settings"]["Delta_MHz"], op_eit=nval(pr["eit_limit"]),
-                  op_cold=factor(pr["n_ss"] / n1),         # the stationary <n> of all the atoms over that of the atoms in |1,-1>
                   op_above=factor(n1 / pr["eit_limit"]), op_minor_pop=pc(1 - p1), op_minor_share=pc(1 - share(pr, "1,-1")),
                   op_pp_pop1m1="%.1f" % (100 * q1), op_pp_n1m1=nval(m1), op_pp_delta="%.1f" % pp["settings"]["Delta_MHz"],
                   op_pp_eit=nval(pp["eit_limit"]), op_pp_above=factor(m1 / pp["eit_limit"]), op_pp_minor_share=pc(1 - share(pp, "1,-1")))

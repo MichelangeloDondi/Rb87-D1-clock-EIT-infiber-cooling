@@ -60,6 +60,9 @@
   "../10_trajectories/results/trajectories.json": "1a2f3158b41c82aefac3fa4bd0e1b6cc75c6727d94839683aed51695887ba9e1",
   "thermometry.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08"
  },
+ "thermometry_setup": {
+  "thermometry.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08"
+ },
  "tracking": {
   "../01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
   "../01_three_level/results/optimum_colder.json": "b584432db504028e65b017d640e6a8797176d08935b02a45dd6282df4e2fdc2b",

@@ -849,6 +849,51 @@ def run():
     return out
 
 
+CLOUDS = os.path.join(IMAGES, "thermometry_clouds.json")      # the readings of the final clouds of chapters 11 to 13 (clouds)
+
+
+def joint_cloud(joint, sublevel="1,-1"):
+    """(W, pops) of the atoms of one ground sublevel from the joint record of core.ensemble, the population of every axial level in each ring of
+    the distance from the axis: each ring stands at the radius of sites() nearest to its middle"""
+    from core import ensemble
+    radii, levels, _, _ = sites()
+    W, pops = np.zeros(len(radii)), [thermal(0.0, len(E)) for E in levels]
+    half = 0.5 * (ensemble.RADII_UM[1] - ensemble.RADII_UM[0])
+    for r, ring in zip(ensemble.RADII_UM, np.asarray(joint[sublevel], float)):
+        i = int(np.argmin(np.abs(radii - r - half)))
+        kept = ring[:len(levels[i])]
+        if kept.sum() > 0:
+            W[i], pops[i] = ring.sum(), np.pad(kept / kept.sum(), (0, len(levels[i]) - len(kept)))
+    return W / W.sum(), pops
+
+
+def final_clouds():
+    """[(line, name, summary of core.ensemble with its joint record)] of the final clouds of chapters 11, 12 and 13"""
+    load = lambda chapter, name: json.load(open(os.path.join(ROOT, chapter, "results", name), encoding="utf-8"))
+    points = load("11_d2_line", "cloud.json")["points"]
+    out = [(k[:2], {"D1": "no pump, near zero field", "D1 high": "no pump, high field", "D2 low": "no pump, near zero field",
+                                               "D2 high": "no pump, high field"}[k], q["cloud"]) for k, q in points.items()]
+    for chapter, names in (("12_pump_laser", {"pump, clock field": "pump laser, clock field"}), ("13_second_drive", {"second tone on the EOM": "second tone, clock field"})):
+        for line, q in load(chapter, "final.json")["lines"].items():
+            out += [(line, names[r["name"]], r) for r in q["rows"] if r["name"] in names and r.get("start", "|1,-1>") == "|1,-1>"]
+    return out
+
+
+def clouds():
+    """the reading of the Raman pulse of the design on the atoms in |1,-1> of every final cloud, beside their <n> and that of all the atoms"""
+    with open(RESULTS, encoding="utf-8") as f:
+        A = json.load(f)["budget"]["pulse_area"]
+    rows = []
+    for line, name, q in final_clouds():
+        g = q["ground"]["1,-1"]
+        rows.append(dict(line=line, name=name, nbar=q["n_10ms"], sem=q["sem"], share=g["pop"], nbar_1m1=g["n"],
+                         nbar_R=float(shifted_reading(joint_cloud(q["joint"]), A, [0.0])[0])))
+    with open(CLOUDS, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(dict(pulse_area=A, rows=rows), f, indent=1)
+        f.write("\n")
+    return rows
+
+
 def draw():
     """the figure of docs/THERMOMETRY.md, from images/thermometry.json and the curve <n>(t) of chapter 10: (a) the spectra before and
     after 10 ms, (b) the ratio of the areas against the cooling time"""
@@ -893,6 +938,7 @@ def draw():
     style.panel(bx, "b", y=1.05)
     figures.save(fig, IMAGES, "thermometry", [OPTIMUM, TRAJECTORIES, RESULTS])
     draw_reach(out)
+    draw_setup()
 
 
 def draw_reach(out):
@@ -935,16 +981,125 @@ def draw_reach(out):
     figures.save(fig, IMAGES, "thermometry_reach", [OPTIMUM, TRAJECTORIES, RESULTS])
 
 
+def draw_setup():
+    """the figure images/thermometry_setup.png of docs/THERMOMETRY.md: (a) the optics that the Raman pulse adds to those of the cooling, (b) the timing
+    of one run. Neither is to scale"""
+    from matplotlib.patches import Ellipse, FancyBboxPatch, Polygon, Rectangle
+    from core import figures
+    style.setup()
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 13.4 * style.CM))
+    ax = fig.add_axes([0.0, 0.47, 1.0, 0.53])
+    ax.set(xlim=(0, 17.8), ylim=(0, 7.1), xticks=[], yticks=[])
+    ax.axis("off")
+    raman, cooling, lattice, probe = "#882255", style.COLOR["control"], style.COLOR["lattice light"], style.COLOR["F = 2 repumper"]
+    small = dict(fontsize=style.TEXT_MIN_PT, ha="center", va="center")
+
+    def box(x, y, w, h, text):
+        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.08", fc="white", ec=style.INK, lw=0.9, zorder=3))
+        ax.text(x, y, text, zorder=4, **small)
+
+    def path(points, color, ls="-", arrow=None):
+        x, y = zip(*points)
+        ax.plot(x, y, color=color, lw=1.3, ls=ls, zorder=2)
+        if arrow is not None:
+            (x0, y0), (x1, y1) = points[arrow], points[arrow + 1]
+            xm, ym = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
+            n = float(np.hypot(x1 - x0, y1 - y0))
+            u, v = (x1 - x0) / n * 0.16, (y1 - y0) / n * 0.16
+            ax.add_patch(Polygon([(xm + u, ym + v), (xm - u - v, ym - v + u), (xm - u + v, ym - v - u)], fc=color, ec="none", zorder=3))
+    Y = 2.6                                                              # the height of the fiber axis
+    ax.add_patch(Rectangle((6.6, Y + 0.32), 4.6, 0.3, fc=style.LIGHT, ec="none"))
+    ax.add_patch(Rectangle((6.6, Y - 0.62), 4.6, 0.3, fc=style.LIGHT, ec="none"))
+    ax.text(8.9, Y - 0.95, "hollow-core fiber with the lattice", **small)
+    for x, name in ((5.9, "L1"), (11.9, "L2")):
+        ax.add_patch(Ellipse((x, Y), 0.22, 1.3, fc="#DCEBF5", ec=style.INK, lw=0.7, zorder=3))
+        ax.text(x, Y + 0.9, name, **small)
+    for x, side in ((4.7, -1), (13.1, 1)):                               # the dichroic mirrors of the lattice light
+        ax.plot([x - 0.42, x + 0.42], [Y + 0.42 * side, Y - 0.42 * side], color=style.INK, lw=2.2, zorder=4)     # turns the lattice light into the fiber
+        path([(x, 0.75), (x, Y - 0.07)], lattice, arrow=0)
+        ax.text(x, 0.45, "1064 nm", **small)
+    ax.text(4.7, Y + 0.82, "dichroic\nmirror", **small)
+    ax.text(13.1, Y + 0.82, "dichroic\nmirror", **small)
+    for x, name in ((2.75, "λ/2"), (3.45, "λ/4")):
+        ax.add_patch(Rectangle((x - 0.08, Y - 0.55), 0.16, 1.1, fc="#DCEBF5", ec=style.INK, lw=0.7, zorder=3))
+        ax.text(x, Y - 0.85, name, **small)
+    path([(0.35, Y + 0.12), (13.9, Y + 0.12)], cooling, arrow=None)
+    ax.text(0.95, Y + 0.45, "cooling light", **small)
+    box(15.9, Y + 0.05, 1.9, 1.3, "AOM double\npass of the\ncooling light")
+    path([(13.9, Y + 0.12), (14.95, Y + 0.12)], cooling)
+    # the Raman light: one laser, beam 1 from the left behind the wave plates, beam 2 from the right
+    top = 6.3
+    box(8.9, top, 2.3, 0.75, "Raman laser\n%.2f nm" % raman_wavelength_nm())
+    box(5.6, top, 1.7, 0.75, "AOM 1,\nswitch")
+    box(11.75, top, 1.35, 0.75, "EOM\n6.8 GHz")
+    box(13.45, top, 1.2, 0.75, "filter")
+    box(15.2, top, 1.4, 0.75, "AOM 2,\nswitch")
+    path([(7.75, top), (6.45, top)], raman, arrow=0)
+    path([(4.75, top), (1.75, top), (1.75, Y - 0.12)], raman, arrow=1)
+    path([(1.75, Y - 0.12), (8.7, Y - 0.12)], raman, arrow=None)
+    path([(10.05, top), (11.05, top)], raman, arrow=0)
+    path([(12.45, top), (12.85, top)], raman)
+    path([(14.05, top), (14.5, top)], raman)
+    path([(15.9, top), (16.75, top), (16.75, 4.3), (14.05, 4.3), (14.05, Y - 0.12)], raman, arrow=2)
+    path([(14.05, Y - 0.12), (9.1, Y - 0.12)], raman, arrow=None)
+    for x, side in ((1.75, -1), (14.05, 1)):                             # the beam splitters that add the Raman light
+        ax.plot([x - 0.36, x + 0.36], [Y - 0.12 - 0.36 * side, Y - 0.12 + 0.36 * side], color=style.MUTED, lw=1.8, zorder=4)
+    ax.text(1.75, Y - 0.85, "beam\nsplitter", **small)
+    ax.text(14.25, Y - 0.95, "beam\nsplitter", **small)
+    ax.text(3.2, 5.2, "beam 1, drives F = 1,\nlinear along an axis of the λ/4 plate", ha="left", va="center", fontsize=style.TEXT_MIN_PT)
+    ax.text(13.75, 5.05, "beam 2, lower sideband,\ncrossed linear", ha="center", va="center", fontsize=style.TEXT_MIN_PT)
+    path([(0.35, Y - 0.42), (0.35, 1.1), (2.0, 1.1)], probe)
+    path([(0.35, Y - 0.12), (0.35, Y - 0.42)], probe)
+    path([(1.75, Y - 0.12), (0.35, Y - 0.12)], probe, arrow=0)
+    box(2.75, 1.1, 1.5, 0.75, "photodiode\nor camera")
+    ax.text(0.35, 0.45, "detection light, from the right", ha="left", va="center", fontsize=style.TEXT_MIN_PT)
+    style.panel(ax, "a", x=0.034, y=0.94)
+    # (b) the timing
+    bx = fig.add_axes([0.185, 0.075, 0.78, 0.35])
+    rows = [("lattice, 1064 nm", lattice, [(0, 10)]), ("cooling tones", cooling, [(0.3, 3.0)]), ("optical pump", style.COLOR["dark-state pump"], [(0.3, 3.15)]),
+            ("removal of F = 2", probe, [(3.5, 3.8)]), ("axial field", style.MUTED, None), ("Raman pulse", raman, None), ("detection of F = 2", probe, [(7.0, 7.7)]),
+            ("detection of F = 1", probe, [(8.6, 9.3)])]
+    n = len(rows)
+    for k, (name, color, spans) in enumerate(rows):
+        y = n - 1 - k
+        bx.plot([0, 10], [y, y], color=style.LIGHT, lw=0.6, zorder=0)
+        for a, b in spans or ():
+            bx.add_patch(Rectangle((a, y), b - a, 0.62, fc=color, ec="none"))
+        if name == "axial field":
+            t = np.array([0, 4.0, 5.0, 8.0, 9.0, 10.0])
+            bx.fill_between(t, y, y + np.array([0.08, 0.08, 0.62, 0.62, 0.62, 0.62]), color=color, lw=0)
+        if name == "Raman pulse":
+            t = np.linspace(5.6, 6.4, 81)
+            u = (t - 5.6) / 0.8
+            bx.fill_between(t, y, y + 0.62 * (0.42 - 0.5 * np.cos(2 * np.pi * u) + 0.08 * np.cos(4 * np.pi * u)), color=color, lw=0)
+    note = dict(fontsize=style.TEXT_MIN_PT, va="center", ha="left")
+    for y, x, text in ((n - 2, 3.3, "10 ms"), (n - 3, 3.4, "a little longer"), (n - 4, 4.0, "resonant, about 20 µs"), (n - 5, 5.2, "from the field of the cooling to a few gauss"),
+                       (n - 6, 6.6, "%.0f µs, Blackman" % TAU_US)):
+        bx.text(x, y + (0.31 if y != n - 5 else 0.9 - 0.59), text, color="white" if y == n - 5 else style.INK, **note)
+    bx.text(7.35, n - 7 + 0.31, "", **note)
+    bx.set(xlim=(0, 10), ylim=(-0.15, n - 0.2), xlabel="time within one run (not to scale)")
+    for k, r in enumerate(rows):
+        bx.text(-0.12, n - 1 - k + 0.31, r[0], fontsize=style.TEXT_MIN_PT, ha="right", va="center")
+    bx.set(xticks=[], yticks=[])
+    bx.spines["left"].set_visible(False)
+    style.panel(bx, "b", x=-0.19, y=1.0)
+    figures.save(fig, IMAGES, "thermometry_setup", [RESULTS])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--draw", action="store_true")
     ap.add_argument("--detection", action="store_true")
+    ap.add_argument("--clouds", action="store_true")
     args = ap.parse_args()
     if args.self_test:
         return self_test()
     if args.draw:
         draw()
+        return 0
+    if args.clouds:
+        print(json.dumps(clouds(), indent=1))
         return 0
     if args.detection:
         with open(RESULTS, encoding="utf-8") as f:
