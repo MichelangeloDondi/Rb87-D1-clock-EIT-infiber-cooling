@@ -67,19 +67,19 @@ EIT cooling has brought trapped ions and neutral atoms in free-space standing wa
 
 ### Eight configurations of one apparatus
 
-Chapters 11 to 13 follow the moving cloud on both lines. Without a pump it cools near zero field or at high field. With a pump that empties |1,0⟩ and |1,+1⟩ it cools at the clock field. Each configuration has its own search.
+Chapters 11 to 13 follow the moving cloud on both lines. Without a pump it cools near zero field or at high field. With a pump that empties |1,0⟩ and |1,+1⟩ it cools at the clock field. The settings are searched for each of them, and the second tone keeps those of the laser.
 
 <!-- begin configurations -->
 | Line and field | Pump of \|1,0⟩ | ⟨n⟩ after 10 ms | atoms lost | AOM drive | beyond one laser, one EOM and one AOM |
 |---|---|---|---|---|---|
-| D1, 55 mG | none | (1.70 ± 0.07) × 10⁻² | 2.0 percent | 478 MHz | a field held to some ten milligauss |
-| D1, 47.5 G | none | (3.24 ± 0.14) × 10⁻² | 5.8 percent | 363 MHz | coils for tens of gauss |
-| D1, 3.2 G | pump laser | (2.09 ± 0.10) × 10⁻² | 2.7 percent | 478 MHz | a second laser with its lock, coils for a few gauss |
-| D1, 3.2 G | second tone on the EOM | (2.10 ± 0.09) × 10⁻² | 3.0 percent | 478 MHz | a synthesizer and a combiner, coils for a few gauss |
-| D2, 144 mG | none | (7.65 ± 0.14) × 10⁻² | 4.8 percent | 113 MHz | a field held to some ten milligauss |
-| D2, 29.7 G | none | (6.46 ± 0.15) × 10⁻² | 5.2 percent | 99 MHz | coils for tens of gauss |
-| D2, 3.2 G | pump laser | (3.42 ± 0.11) × 10⁻² | 3.1 percent | 99 MHz | a second laser with its lock, coils for a few gauss |
-| D2, 3.2 G | second tone on the EOM | (3.81 ± 0.12) × 10⁻² | 3.4 percent | 99 MHz | a synthesizer and a combiner, coils for a few gauss |
+| D1, 55 mG | none | (1.7 ± 0.1) × 10⁻² | 2.0 percent | 478 MHz | a field held to some ten milligauss |
+| D1, 47.5 G | none | (3.2 ± 0.1) × 10⁻² | 5.8 percent | 363 MHz | coils for tens of gauss |
+| D1, 3.2 G | pump laser | (2.1 ± 0.1) × 10⁻² | 2.7 percent | 478 MHz | a second laser with its lock, coils for a few gauss |
+| D1, 3.2 G | second tone on the EOM | (2.1 ± 0.1) × 10⁻² | 3.0 percent | 478 MHz | a synthesizer and a combiner, coils for a few gauss |
+| D2, 144 mG | none | (7.6 ± 0.1) × 10⁻² | 4.8 percent | 113 MHz | a field held to some ten milligauss |
+| D2, 29.7 G | none | (6.5 ± 0.2) × 10⁻² | 5.2 percent | 99 MHz | coils for tens of gauss |
+| D2, 3.2 G | pump laser | (3.4 ± 0.1) × 10⁻² | 3.1 percent | 99 MHz | a second laser with its lock, coils for a few gauss |
+| D2, 3.2 G | second tone on the EOM | (3.8 ± 0.1) × 10⁻² | 3.4 percent | 99 MHz | a synthesizer and a combiner, coils for a few gauss |
 <!-- end configurations -->
 
 *⟨n⟩ is the mean over the atoms still trapped, with its standard error. The atoms lost are those that leave the trap in the 10 ms of cooling. Every cloud starts at 200/30 µK with its atoms in |1,−1⟩.*
