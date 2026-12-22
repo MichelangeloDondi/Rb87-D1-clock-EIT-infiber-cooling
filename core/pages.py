@@ -612,11 +612,10 @@ PARTS = (
     ("Part IV. The D2 line and optical pumping",
      "The same four tones on the D2 line, compared with the D1 line on the axis and in the moving cloud. Further light then empties |1,0⟩ and "
      "|1,+1⟩ into the clock pair.",
-     ("11_d2_line",)),
+     ("11_d2_line", "12_pump_laser")),
     ("Part IV. The D2 line and optical pumping",
-     "From chapters 10 and 11. The light that empties |1,0⟩ comes first from an additional laser and then from a second tone on the EOM.",
-     (("Optical pumping with an additional laser", "pump_laser"),
-      ("Optical pumping by a second tone on the EOM", "optical_pumping"))),
+     "From chapter 12. The light that empties |1,0⟩ comes from a second tone on the EOM.",
+     (("Optical pumping by a second tone on the EOM", "optical_pumping"),)),
     ("Part V. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
      "decay channels to the scattering of the lattice light.",
@@ -661,7 +660,7 @@ PARTS = (
 )
 PLANNED_DIR = "planned"       # the page of each planned chapter: what it asks and how it will answer, before its computations
 # the base of each planned part, in the list of planned/README.md
-PLANNED_BASES = {"Part IV": "each from chapters 10 and 11",
+PLANNED_BASES = {"Part IV": "from chapter 12",
                  "Part V": "each from the end of Part IV, the reference design",
                  "Part VI": "the initial temperature and the back-reflection, then one change of the apparatus each against a stated base "
                             "in Part IV",
@@ -901,10 +900,11 @@ def thermometry_content(path):
             out.append("| %s | %s | (%.2f ± %.2f) × 10⁻² | %.0f | %s | %s | %.2f |" % (
                 r["line"], r["name"], 100 * r["nbar"], 100 * r["sem"], 100 * r["share"], nval(r["nbar_1m1"]), nval(r["nbar_R"]), r["nbar_R"] / r["nbar"]))
         blocks["thermometry_clouds"] = "\n".join(out)
-        share = lambda names: [r["nbar_R"] / r["nbar"] for r in q if r["name"] in names]
-        low, high = share(("no pump, near zero field",)), share(("pump laser, clock field", "second tone, clock field"))
-        values.update(th_clouds_low="%.2f to %.2f" % (min(low), max(low)), th_clouds_pump="%.2f to %.2f" % (min(high), max(high)),
-                      th_clouds_d1="%.1f" % next(r["nbar_R"] / r["nbar"] for r in q if r["line"] == "D1" and r["name"] == "no pump, near zero field"))
+        low = {r["line"]: r for r in q if r["name"] == "no pump, near zero field"}
+        read = lambda r: "%.1f" % (r["nbar_R"] / r["nbar"])
+        pumped = sorted({read(r) for r in q if r["name"] in ("pump laser, clock field", "second tone, clock field")})
+        values.update(th_clouds_d1=read(low["D1"]), th_clouds_d2=read(low["D2"]), th_clouds_d2_share="%.0f" % (100 * low["D2"]["share"]),
+                      th_clouds_pump=" to ".join(dict.fromkeys((pumped[0], pumped[-1]))) if pumped else "")
     return values, blocks
 
 
@@ -1245,8 +1245,8 @@ def configurations_content(root):
                 line, field(x[6]), pump, 100 * r["n_10ms"], 100 * r["sem"], 100 * r["lost_10ms"], abs(x[4]) / 2, hardware))
         best = min(rows, key=lambda q: q[0]["n_10ms"])
         v["conf_best_" + line.lower()] = "(%.1f ± %.1f) × 10⁻²" % (100 * best[0]["n_10ms"], 100 * best[0]["sem"])
-        tone = next(r for r in pumped[line]["rows"] if r["name"] == "second tone on the EOM")
-        v["conf_tone_" + line.lower()] = "(%.1f ± %.1f) × 10⁻²" % (100 * tone["n_10ms"], 100 * tone["sem"])
+    tone = next(r for r in pumped["D1"]["rows"] if r["name"] == "second tone on the EOM")
+    v["conf_tone_d1"] = "(%.1f ± %.1f) × 10⁻²" % (100 * tone["n_10ms"], 100 * tone["sem"])
     return "\n".join(out), v
 
 
@@ -1350,18 +1350,14 @@ def headline_content(root):
                       d2_cloud_field="near zero field" if best2.endswith("low") else "at high field",
                       d2_cloud_ratio="%.1f" % (c11[best2]["n_10ms"] / c11[best1]["n_10ms"]),
                       cloud_high_factor=cloud_field_values(root)["cloud_high_factor"])
-    for chapter, key, names in (("12_pump_laser", "laser", dict(none="no pump, clock field", zero="pump, near zero field", clock="pump, clock field")),
-                                ("13_second_drive", "tone", dict(clock="second tone on the EOM"))):
-        path = os.path.join(root, chapter, "results", "final.json")                 # the clouds with a pump on |1,0>
-        if os.path.exists(path):
-            for line, q in O.load(os.path.dirname(path), "final.json")["lines"].items():
-                rows = {b["name"]: b for b in q["rows"] if b.get("start", "|1,-1>") == "|1,-1>"}
-                for place, name in names.items():
-                    if name in rows:
-                        b = rows[name]
-                        a, stem = b["n_10ms"] - b["difference"], "pump_%s_%s_%s" % (key, place, line.lower())
-                        values.update({stem: "(%.1f ± %.1f) × 10⁻²" % (100 * b["n_10ms"], 100 * b["sem"]),
-                                       stem + "_change": ("%+.0f ± %.0f" % (100 * b["difference"] / a, 100 * b["difference_sem"] / a)).replace("-", "−")})
+    for chapter, name, key in (("12_pump_laser", "pump, near zero field", "pump_laser_zero_d1_change"), ("12_pump_laser", "pump, clock field", "pump_laser_clock_d1"),
+                               ("12_pump_laser", "pump, clock field", "pump_laser_clock_d2"), ("13_second_drive", "second tone on the EOM", "pump_tone_clock_d1")):   # the clouds with a pump on |1,0>
+        results = os.path.join(root, chapter, "results")
+        if os.path.exists(os.path.join(results, "final.json")):
+            b = next(q for q in O.load(results, "final.json")["lines"]["D2" if "_d2" in key else "D1"]["rows"] if q["name"] == name and q.get("start", "|1,-1>") == "|1,-1>")
+            a = b["n_10ms"] - b["difference"]
+            values[key] = (("%+.0f ± %.0f" % (100 * b["difference"] / a, 100 * b["difference_sem"] / a)).replace("-", "−") if key.endswith("change")
+                           else "(%.1f ± %.1f) × 10⁻²" % (100 * b["n_10ms"], 100 * b["sem"]))
     if os.path.exists(os.path.join(r11, "minima.json")):          # the D2 line beside the D1 line on the axis (chapter 11)
         q11 = [q for q in O.load(r11, "minima.json")["minima"] if q["window_G"][0] >= 0]
         pick = lambda line, k: sorted((q for q in q11 if q["line"] == line), key=lambda q: q["B_G"])[k]

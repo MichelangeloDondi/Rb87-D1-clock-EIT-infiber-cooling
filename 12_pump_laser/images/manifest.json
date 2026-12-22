@@ -1,0 +1,14 @@
+{
+ "fig1_resonance": {
+  "../../10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d"
+ },
+ "fig2_map": {
+  "../results/map.json": "1abaf00c7889287867f7b472a5374e4b17d0701944d04fd0a816a847fcfb3554"
+ },
+ "fig3_sublevels": {
+  "../results/final.json": "d5df4f5f80013cd08a3b0e20f620a07cfbaae3eee7e174fb7a3bc74c20834cd5"
+ },
+ "fig4_field": {
+  "../results/field.json": "5185d24f23e42e2c38a0833b0b0c13afb01de603b7be3626c1a4b6c5948d4035"
+ }
+}

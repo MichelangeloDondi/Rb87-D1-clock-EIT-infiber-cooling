@@ -4,14 +4,13 @@
 
 [Chapter 10](../10_trajectories/README.md) provides the reference trajectory model. Part IV will test additional coupling and loss mechanisms. Part V will examine how the initial temperature and the transverse profiles of the lattice and cooling beams affect the cloud. Part VI will compare cooling schemes and assess subsequent manipulation of the atoms.
 
-Each of the <!--v:planned_count-->twenty-seven<!--/v--> proposals specifies a calculation, its numerical checks and the measurement it would inform. Numerical values from completed chapters serve as reference conditions.
+Each of the <!--v:planned_count-->twenty-six<!--/v--> proposals specifies a calculation, its numerical checks and the measurement it would inform. Numerical values from completed chapters serve as reference conditions.
 
 <!-- begin planned_index -->
-**Part IV. The D2 line and optical pumping** (each from chapters 10 and 11)
+**Part IV. The D2 line and optical pumping** (from chapter 12)
 
 | Chapter |
 | --- |
-| [12. Optical pumping with an additional laser](12_pump_laser.md) |
 | [13. Optical pumping by a second tone on the EOM](13_optical_pumping.md) |
 
 **Part V. Additional coupling mechanisms** (each from the end of Part IV, the reference design)

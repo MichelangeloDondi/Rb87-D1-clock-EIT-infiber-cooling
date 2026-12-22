@@ -9,6 +9,7 @@ from core import cloud, d1, ensemble as EN, manifold as MF, motion as MO, parame
 from core.checks import report, finish
 
 X_D2 = np.array([1.4825, -1.38675, -12.059, 85.775, -218.734, -0.45103, 0.0587])
+X_D2_PUMP = np.array([1.7194, -1.0642, 24.612, 3.987, -198.247, -0.30103, par.CLOCK_FIELD_G, -4.0, -0.0875])
 X_D1 = np.array([1.575, -0.948125, 81.5, 7.775, -956.234, -0.30103, 0.0548])
 R_UM, N, M, TIMES_US = 6.0, 10, 400, [100.0, 400.0]
 
@@ -62,6 +63,11 @@ for pump in ("D1", "D2"):
     rate = PU.emptying_rate(p, x)
     report("the pump on the %s line excites |1,0> far more than |1,-1>" % pump, rate[(1, 0)] > 100 * rate[(1, -1)],
            "%.0f and %.2f per second" % (rate[(1, 0)], rate[(1, -1)]))
+p = PU.PumpProblem("D2", "laser", "D2")                           # the pump on the cooling line, with the whole tensor light shift, at the clock field
+(n, e, pops), (n0, pops0) = at_rest(p, X_D2_PUMP, EN.EVEN)
+report("cooling and pump on the D2 line with the full tensor light shift, from an even start: the trajectories follow the master equation",
+       max(abs(pops[g] - pops0[g]) for g in pops) < 4 * np.sqrt(0.25 / M) and abs(n - n0) < 3.5 * e,
+       "<n> %.3f +- %.3f against %.3f, |1,-1> %.3f against %.3f" % (n, e, n0, pops[(1, -1)], pops0[(1, -1)]))
 q = PU.pump_cycle("D1", 0.0, 0.0)
 report("the D1 pump without field and lattice: 12/11 photons empty |1,0>, and one atom in 11 then sits in |1,-1>", abs(q["photons"][0] - 12 / 11) < 1e-3
        and abs(q["ends"][0][(1, -1)] - 1 / 11) < 1e-3, "%.4f photons, %.4f" % (q["photons"][0], q["ends"][0][(1, -1)]))

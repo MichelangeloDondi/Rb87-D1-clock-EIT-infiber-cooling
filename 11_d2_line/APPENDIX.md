@@ -1,7 +1,7 @@
 # Appendix 11. The D2 line
 
 <!-- begin nav -->
-[← 10. Quantum trajectories](../10_trajectories/README.md) · [11. The D2 line](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md)
+[← 10. Quantum trajectories](../10_trajectories/README.md) · [11. The D2 line](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [12. Optical pumping with an additional laser →](../12_pump_laser/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

@@ -1,7 +1,7 @@
 # 11. The D2 line
 
 <!-- begin nav -->
-[← 10. Quantum trajectories](../10_trajectories/README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md)
+[← 10. Quantum trajectories](../10_trajectories/README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [12. Optical pumping with an additional laser →](../12_pump_laser/README.md)
 <!-- end nav -->
 
 The chapters before this one cool on the D1 line at 795 nm. This chapter moves the same four tones to the D2 line at 780 nm, the line of most magneto-optical traps of ⁸⁷Rb. Which line cools better, at which magnetic field, and which is easier to build? One atom sits on the fiber axis in the model of [chapter 7](../07_f1_interference/README.md). One laser, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM) still make every tone. Only the settings are searched again.
@@ -172,7 +172,7 @@ The tensor light shift explains it. Near zero field it mixes excited sublevels w
 - On the D1 line the cloud cools best near zero field, where the field must hold to some ten milligauss. On the D2 line it cools best at tens of gauss, where |1,0⟩ stays nearly empty without a pump.
 - The D2 line is easier to build. Its AOM runs near 100 MHz, and its light can come from the 780 nm laser system of the magneto-optical trap.
 
-A [planned chapter](../planned/12_pump_laser.md) empties |1,0⟩ with a further laser, which frees the choice of the field.
+[Chapter 12](../12_pump_laser/README.md) empties |1,0⟩ with a further laser, which frees the choice of the field.
 
 ## References
 

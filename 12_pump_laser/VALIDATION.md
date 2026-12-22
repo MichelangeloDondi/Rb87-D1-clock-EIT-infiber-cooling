@@ -1,0 +1,36 @@
+# Chapter 12 validation
+
+<!-- begin nav -->
+[← 11. The D2 line](../11_d2_line/README.md) · [12. Optical pumping with an additional laser](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md)
+<!-- end nav -->
+
+<!-- begin contents -->
+**Contents:** [A. The trajectories with fewer levels and radii](#a-the-trajectories-with-fewer-levels-and-radii) · [B. The pump in the trajectories](#b-the-pump-in-the-trajectories) · [C. The noise of the map](#c-the-noise-of-the-map)
+<!-- end contents -->
+
+## A. The trajectories with fewer levels and radii
+
+The clouds of this chapter use 20 axial levels, 48 radii and a time step of 2 µs, against 32, 128 and 1 µs in chapter 10 ([`core/ensemble.py`](../core/ensemble.py)). Table V12.1 compares them at the optimum of chapter 10.
+
+<!-- begin fast -->
+| | trajectories | ⟨n⟩ after 10 ms | atoms lost | P₀ | photons per atom |
+|---|---|---|---|---|---|
+| chapter 10 | 99993 | (1.75 ± 0.04) × 10⁻² | 2.1 percent | 0.985 | 23 |
+| this chapter | 20050 | (1.74 ± 0.08) × 10⁻² | 1.8 percent | 0.985 | 23 |
+<!-- end fast -->
+
+*Table V12.1. The cloud on the D1 line without a pump, in chapter 10 and in this chapter, each with its own atoms and random numbers.*
+
+The two values of ⟨n⟩ differ by <!--v:fast_z-->0.2<!--/v--> of their combined standard error. A trajectory takes about a quarter of the computing time. The final clouds hold 20,000 trajectories on the D1 line and 8,800 on the D2 line, and the points of Fig. 12.4 hold 2,200 and 1,100.
+
+## B. The pump in the trajectories
+
+The tests of the module hold an atom at rest 6 µm from the axis and compare 400 trajectories with the master equation of its site. With a pump on either line and an even start over the ground sublevels, the populations agree within their sampling error on both cooling lines ([`core/test_ensemble.py`](../core/test_ensemble.py)).
+
+A second model checks the cloud of the D2 line with the pump. The block model of [chapter 11](../11_d2_line/README.md) keeps the part of the tensor light shift that is diagonal in m_J. It gives ⟨n⟩ = <!--v:block_d2-->(2.68 ± 0.05) × 10⁻²<!--/v--> between 7 and 10 ms, against <!--v:whole_d2-->(3.41 ± 0.05) × 10⁻²<!--/v--> with the whole term. The rest of the term thus raises ⟨n⟩ by <!--v:tensor_d2-->27<!--/v--> percent even at the clock field, where the Zeeman shift separates the sublevels that it links.
+
+## C. The noise of the map
+
+A trajectory spends most of the time in the ground level and is hot for a short while after a photon has heated it. Its ⟨n⟩ at one time therefore fluctuates strongly. The map and the search rank their points by the mean of ⟨n⟩ between 7 and 10 ms, whose standard error is <!--v:window_sem-->0.6<!--/v--> times that of ⟨n⟩ after 10 ms. The cloud still cools a little in this interval. The mean over the points of the map is <!--v:window_bias-->1.07<!--/v--> times that of ⟨n⟩ after 10 ms, so that the ranking follows the quantity of Table 12.3.
+
+The rounding of the computer grows along a trajectory. A repeated run of the same 700 trajectories changed the number of photons in about 7 percent of them after 10 ms. The mean ⟨n⟩ then moves by a small fraction of its standard error. The comparisons of this chapter follow the same atoms with the same random numbers, and their errors come from the differences that the runs show.

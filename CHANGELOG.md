@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0
+
+Chapter 12 empties |1,0⟩ with an additional laser in the moving cloud. No result of the earlier chapters changes.
+
+| Change | Where |
+|---|---|
+| Chapter 12 follows a σ⁻ pump on F = 1 → F′ = 1 in the moving cloud on both lines, from a laser on either line. With it the cloud of the D1 line cools at every field from 0 to 10 G, and the D2 line reaches half of the ⟨n⟩ that it has without a pump | [Chapter 12](12_pump_laser/README.md) |
+| The pump enters the trajectories as an additional laser, as a second tone on the EOM or as an ideal pump that follows the atoms | [`core/pumping.py`](core/pumping.py), [`core/cloud.py`](core/cloud.py) |
+
 ## 0.7.1
 
 Chapter 11 compares the two lines in the moving cloud. No result of the earlier chapters changes.
