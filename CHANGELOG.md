@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.2
+
+The assumptions of the study are tested in the moving cloud. No result of the chapters changes.
+
+| Change | Where |
+|---|---|
+| Chapter 10 tests its losses with every bound level of the lattice and without the cooling light | [Validation](10_trajectories/VALIDATION.md#losses-and-the-highest-levels) |
+| The settings that each model finds are followed in the quantum trajectories, with the computing time of each search | [Chapters](docs/CHAPTERS.md#worth-of-each-model) |
+| The mode radius, the lattice power, the temperatures and the internal state of the start change one at a time on both lines | [Limitations](docs/LIMITATIONS.md#the-mode-radius-the-lattice-and-the-start) |
+| Six small effects have an estimate each, from tunneling to the tensor light shift of the ground level | [Limitations](docs/LIMITATIONS.md#small-omitted-effects) |
+
 ## 0.9.1
 
 The Raman thermometry reads the final clouds of both lines. No result of the chapters changes.

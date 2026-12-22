@@ -1199,7 +1199,8 @@ def cloud_cases_content(path):
     # the changes of the mean between 7 and 10 ms, which fluctuates less than <n> after 10 ms on the same atoms
     change = lambda word: up(100 * max(abs(r["lines"][l]["n_window"] / rows[0]["lines"][l]["n_window"] - 1) for r in rows if word in r["name"] for l in lines), 0)
     return "\n".join(out), dict(guided_radius="%.1f ± %.1f" % config.GUIDED_RADIUS_MEASURED_UM, case_radius=change("mode radius"), case_power=change("lattice power"),
-                                case_state=change("evenly"), case_start=change("µK"))
+                                case_state=change("evenly"), case_start=change("µK"), **{"case_lost_" + key: "%.1f" % (
+                                    100 * next(r["lines"]["D1"]["lost_10ms"] for r in rows if name in r["name"])) for key, name in (("cold", "100/15"), ("hot", "400/60"))})
 
 
 def estimates_content(path):

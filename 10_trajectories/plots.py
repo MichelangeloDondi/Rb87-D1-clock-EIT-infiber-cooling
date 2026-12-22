@@ -79,6 +79,25 @@ def validation_blocks(fixed, v):
                        "rest_master%d" % k: lost(1 - atom["master_kept"][-1])})
     return blocks, values
 
+
+def loss_block(q):
+    """the table and the values of the section on the losses (loss.json, run.run_loss)"""
+    import run
+    import config
+    from core import motion
+    E, E0 = (motion._site(float(config.TRAP_POWER_W), run.LOSS_BASIS / motion.NB)[i] for i in (0, 4))
+    pm = lambda r: "(%.2f ± %.2f) × 10⁻²" % (100 * r["n_10ms"], 100 * r["sem"])
+    out = ["| cloud | trajectories | ⟨n⟩ after 10 ms | atoms lost (percent) | on the wall | into a shallower site | by a recoil |", "|---|---|---|---|---|---|---|"]
+    for name, r in (("as in this chapter", q["reference"]), ("every bound level", q["every_level"]), ("without the cooling light", q["dark"])):
+        out.append("| %s | %d | %s | %.2f | %.2f | %.2f | %.2f |" % (name, r["trajectories"], pm(r) if name[0] != "w" else "%.2f" % r["n_10ms"], 100 * r["lost_10ms"],
+                                                                      *(100 * r["lost_by_10ms"][c] for c in ("wall", "spill", "recoil"))))
+    e, a = q["every_level"], q["reference"]
+    return "\n".join(out), dict(loss_bound="%d" % (E0 + E < motion.LATTICE.U_MHz).sum(), loss_kept="%d" % motion.LATTICE.bound, loss_basis0="%d" % motion.NB, loss_basis="%d" % run.LOSS_BASIS,
+                                loss_change=("(%+.2f ± %.2f) × 10⁻²" % (100 * e["difference"], 100 * e["difference_sem"])).replace("-", "−"),
+                                loss_moved="%.2f" % abs(100 * (e["lost_10ms"] - a["lost_10ms"])),
+                                loss_dark="%.1f" % (100 * q["dark"]["lost_10ms"]), loss_light="%.1f" % (100 * (a["lost_10ms"] - q["dark"]["lost_10ms"])))
+
+
 def page_content():
     o = O.load(RESULTS, "optimum.json")
     PROBLEM.settings(np.array(o["refinement"]["x"]))                 # the model at the field of the optimum
@@ -86,6 +105,8 @@ def page_content():
     figure_blocks, lost = validation_blocks(O.load(RESULTS, "fixed.json"), O.load(RESULTS, "validation.json"))   # in place of the tables
     vblocks.update(figure_blocks)
     vvalues.update(lost)
+    vblocks["losses"], more = loss_block(O.load(RESULTS, "loss.json"))
+    vvalues.update(more)
     PROBLEM.settings(np.array(o["refinement"]["x"]))
     text = {"trajectories_text": blocks["trajectories_text"]}          # the full text of the section, beside its short form
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig6_trajectories", CLAUSES, blocks=text)

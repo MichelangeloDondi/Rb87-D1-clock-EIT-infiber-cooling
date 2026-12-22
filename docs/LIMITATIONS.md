@@ -56,6 +56,43 @@ With the cut at the wall ⟨n⟩ after 10 ms of chapter 9 <!--v:c9_cut_effect-->
 | **The searches** | Each search stops when no step lowers log⟨n⟩ by more than 10⁻⁴. Its tolerances place an optimum to a few tenths of a percent in ⟨n⟩ and its field to about 10 mG. This is less than the approximations above, so that the pages give ⟨n⟩ at an optimum to two significant figures. Each chapter begins its search at the optimum of the previous one. Chapters 6 and 7 also search from other starting points, which find the [second field configuration](../DESIGN.md#two-field-configurations) |
 | **The scans in two-photon detuning** | The tolerance panels of the optimum figure of each chapter move the two-photon detuning with the other search coordinates held. The optical powers therefore change by a few percent along the scan. Chapter 7 also shows the scan at fixed laboratory powers, which is steeper. The other chapters show only the first |
 
+## The mode radius, the lattice and the start
+
+The clouds of the study rest on numbers of the apparatus that are known only roughly. The table changes one of them at a time at the optimum of each line. The tones are set again on the light shifts and the axial frequency of each case, as a calibration in the laboratory would. A mode of 17 µm vanishes 23.3 µm from the axis, inside the core, and an atom beyond that distance counts as lost.
+
+<!-- begin cloud_cases -->
+| Case | depth | ω_z/2π | D1 line: ⟨n⟩, atoms lost | D2 line: ⟨n⟩, atoms lost |
+|---|---|---|---|---|
+| the cloud of chapter 10 | 0.54 mK | 301 kHz | (1.82 ± 0.16) × 10⁻², 2.3 percent | (6.71 ± 0.45) × 10⁻², 5.2 percent |
+| mode radius 17 µm | 0.67 mK | 337 kHz | (1.68 ± 0.13) × 10⁻², 0.8 percent | (6.37 ± 0.39) × 10⁻², 3.1 percent |
+| mode radius 21 µm | 0.44 mK | 273 kHz | (1.71 ± 0.13) × 10⁻², 3.5 percent | (5.52 ± 0.36) × 10⁻², 8.7 percent |
+| lattice power × 0.8 | 0.43 mK | 269 kHz | (1.94 ± 0.17) × 10⁻², 3.2 percent | (6.46 ± 0.44) × 10⁻², 7.7 percent |
+| lattice power × 1.25 | 0.67 mK | 337 kHz | (1.91 ± 0.20) × 10⁻², 0.9 percent | (5.93 ± 0.33) × 10⁻², 3.4 percent |
+| start at 100/15 µK | 0.54 mK | 301 kHz | (1.78 ± 0.14) × 10⁻², 0.2 percent | (5.60 ± 0.34) × 10⁻², 1.3 percent |
+| start at 400/60 µK | 0.54 mK | 301 kHz | (2.08 ± 0.17) × 10⁻², 7.4 percent | (6.87 ± 0.45) × 10⁻², 11.2 percent |
+| start spread evenly over the eight sublevels | 0.54 mK | 301 kHz | (1.65 ± 0.12) × 10⁻², 2.1 percent | (6.30 ± 0.45) × 10⁻², 6.2 percent |
+| start spread evenly over F = 2 | 0.54 mK | 301 kHz | (1.56 ± 0.12) × 10⁻², 2.3 percent | (6.13 ± 0.39) × 10⁻², 6.5 percent |
+<!-- end cloud_cases -->
+
+The mode radius of 19 µm holds for the light at 1064 nm and for the cooling light. The mode of the fiber was measured at <!--v:guided_radius-->18.7 ± 0.8<!--/v--> µm for 1064 nm ([Apparatus](APPARATUS.md#the-guided-mode)). At 780 to 795 nm it is expected to be close to that value, since the guided mode of a hollow core follows its diameter. The changes that follow are those of ⟨n⟩ averaged between 7 and 10 ms, which fluctuates less than the values of the table. A radius of 17 or 21 µm changes ⟨n⟩ by <!--v:case_radius-->13<!--/v--> percent at most, and a lattice power 20 percent lower or 25 percent higher by <!--v:case_power-->26<!--/v--> percent at most. The temperature of the start changes it by up to <!--v:case_start-->32<!--/v--> percent. It decides the losses, from <!--v:case_lost_cold-->0.2<!--/v--> percent of the atoms at 100/15 µK to <!--v:case_lost_hot-->7.4<!--/v--> percent at 400/60 µK on the D1 line. The starting sublevel changes ⟨n⟩ by <!--v:case_state-->9<!--/v--> percent at most.
+
+## Small omitted effects
+
+The table gives the size of six effects that no chapter includes ([`tools/estimates.py`](../tools/estimates.py)).
+
+<!-- begin estimates -->
+| Effect | Size | In the 10 ms of cooling |
+|---|---|---|
+| Tunneling between sites | below 10⁻¹⁴ Hz for the lowest band where the site is a tenth as deep as on the axis | none |
+| Collisions of two atoms in one site | one in 0.12 to 0.25 s | 4 to 8 percent of such atoms collide once |
+| Absorption of the probe along the fiber | below 0.3 and 0.8 percent for 10000 atoms on the D1 and the D2 line | the dark state absorbs less still |
+| Scattering of the lattice light | 0.02 photons per atom | 1.8 × 10⁻⁴ quanta |
+| Tensor light shift of the ground level | at most 6 Hz | far below the width of the narrow resonance |
+| Radial force of the cooling light | 2.4 × 10⁻⁴ of that of the lattice on an atom in \|1,−1⟩ | negligible |
+<!-- end estimates -->
+
+*Table. Estimates at the default trap, for one atom at an antinode on the axis where no other place is named.*
+
 ## References
 
 1. T. A. Savard, K. M. O'Hara, and J. E. Thomas, Phys. Rev. A **56**, R1095 (1997).

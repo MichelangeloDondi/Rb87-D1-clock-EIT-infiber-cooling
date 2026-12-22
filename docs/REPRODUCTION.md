@@ -42,7 +42,7 @@ The theory is the one to try first. Its computation, figures and checks take one
 cd theory && ../.venv/bin/python run.py && ../.venv/bin/python plots.py && ../.venv/bin/python checks.py
 ```
 
-The first optimization to try is chapter 2, which takes about 25 minutes on eight processes. The table lists the computation of every chapter.
+The first optimization to try is chapter 2, which takes about 25 minutes on eight processes. The table lists the computation of every chapter and of two tools, which take the word `run`.
 
 | chapter | computation | processes | memory per process |
 |---|---|---|---|
@@ -60,6 +60,8 @@ The first optimization to try is chapter 2, which takes about 25 minutes on eigh
 | 11 | about two hours | 10 | below 0.6 GB |
 | 12 | about 90 minutes | 10 | below 0.6 GB |
 | 13 | about 20 minutes | 10 | below 0.6 GB |
+| [`tools/worth.py`](../tools/worth.py) | about 5 minutes | 10 | below 0.6 GB |
+| [`tools/cloud_cases.py`](../tools/cloud_cases.py) | about 10 minutes | 10 | below 0.6 GB |
 
 The times assume the number of processes in the table. Those of chapters 4 and 5 were measured on a ten-core computer that ran other computations at the same time. The memory of a run is the number of processes times the memory per process, for example 14 × 0.5 GB = 7 GB in chapter 7. Each search of chapters 2 to 10 starts from the stored optimum of the chapter before ([Start here](../START_HERE.md#parameter-changes-and-regression-tests)). Recomputing every chapter therefore takes about 105 hours, one chapter after the other. Chapter 11 is much faster than the others, since its searches use the [quick evolution](../11_d2_line/APPENDIX.md#c-the-evolution-in-few-solves) and few evaluations.
 

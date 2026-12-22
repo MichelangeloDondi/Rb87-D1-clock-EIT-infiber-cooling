@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [Atoms at rest](#atoms-at-rest) · [Radial energy](#radial-energy) · [Numerical parameters](#numerical-parameters) · [Reproduction](#reproduction)
+**Contents:** [Atoms at rest](#atoms-at-rest) · [Radial energy](#radial-energy) · [Numerical parameters](#numerical-parameters) · [Losses and the highest levels](#losses-and-the-highest-levels) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 The trajectories are tested in three ways. The first test compares atoms at rest with the master equation, which the trajectories unravel exactly. The second compares the radial energy with the recoil of the photons. The third changes the numerical parameters one at a time. [`checks.py`](checks.py) asserts each test.
@@ -37,6 +37,20 @@ At the optimum a cloud of <!--v:validation_count-->120012<!--/v--> trajectories 
 Every change moves ⟨n⟩ after 10 ms by at most <!--v:change_max-->1.7<!--/v--> percent. This is at most <!--v:worst-->1.4<!--/v--> standard errors of either difference. The paired standard errors are <!--v:sem_low-->1.2<!--/v--> to <!--v:sem_high-->2.1<!--/v--> percent of ⟨n⟩. The tests thus find no numerical error of the cloud. A change smaller than about twice these errors would escape them. They therefore do not bound the numerical error below a few percent. Chapter 9 converges the same axial levels within two percent.
 
 The reference run is a second estimate of ⟨n⟩ after 10 ms at the optimum. It gives <!--v:reference-->(1.761 ± 0.030) × 10⁻²<!--/v-->. For the trajectories at the optimum the value is <!--v:n10-->(1.751 ± 0.036) × 10⁻²<!--/v--> ([Table 10.3](README.md#optimum-map-and-cooling-beyond-10-ms)). The two differ by <!--v:ref_z-->0.2<!--/v--> times their standard errors added in quadrature. The two runs are not wholly independent, so that this ratio is not a significance. Their jumps draw other random numbers. The first trajectories of each atom start in the same axial levels in both runs ([Appendix D](APPENDIX.md#d-statistics)).
+
+## Losses and the highest levels
+
+A site on the axis binds <!--v:loss_bound-->48<!--/v--> axial levels. The model keeps the <!--v:loss_kept-->46<!--/v--> that converge in its basis of <!--v:loss_basis0-->240<!--/v--> oscillator states, and an atom above them counts as lost. The table compares the cloud with one whose basis of <!--v:loss_basis-->480<!--/v--> states holds every bound level, on the same atoms with the same random numbers. It also follows the cloud without the cooling light.
+
+<!-- begin losses -->
+| cloud | trajectories | ⟨n⟩ after 10 ms | atoms lost (percent) | on the wall | into a shallower site | by a recoil |
+|---|---|---|---|---|---|---|
+| as in this chapter | 10137 | (1.71 ± 0.09) × 10⁻² | 1.95 | 0.71 | 1.16 | 0.08 |
+| every bound level | 10137 | (1.75 ± 0.09) × 10⁻² | 1.95 | 0.75 | 1.12 | 0.08 |
+| without the cooling light | 2960 | 2.36 | 1.10 | 0.01 | 1.09 | 0.00 |
+<!-- end losses -->
+
+With every bound level ⟨n⟩ changes by <!--v:loss_change-->(+0.04 ± 0.08) × 10⁻²<!--/v--> and the atoms lost by <!--v:loss_moved-->0.00<!--/v--> percentage points. Without the light <!--v:loss_dark-->1.1<!--/v--> percent of the atoms are lost in the same time. These are hot atoms that move outward, where the site is shallower and no longer binds their axial level. The light therefore adds about <!--v:loss_light-->0.8<!--/v--> percentage points.
 
 ## Reproduction
 

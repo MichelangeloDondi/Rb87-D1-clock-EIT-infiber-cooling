@@ -27,6 +27,28 @@ The README groups the chapters in eight parts. Each of the first four starts fro
 
 [Fig. 11 of the README](../README.md#optimal-settings-through-the-chapters) follows the optimal settings from chapter to chapter, for the three initial temperatures and at high field.
 
+## Worth of each model
+
+Every chapter from the fourth on ends with settings that one laser, one EOM and one AOM can make. Each model leaves something out, so that the ⟨n⟩ it predicts is not the one that the atoms would reach. The table and Fig. 21 follow the settings of each chapter in the most complete model of the study, the quantum trajectories of chapter 10. All the clouds hold the same atoms with the same random numbers. Chapters 1 to 3 choose their tones without the constraint of one laser and are left out.
+
+<!-- begin worth -->
+| Settings from chapter | ⟨n⟩ that its model predicts | the same settings in the trajectories | atoms lost | evaluations of its search | time of its search |
+|---|---|---|---|---|---|
+| 4 | 3.3 × 10⁻² | (8.63 ± 0.47) × 10⁻² | 3.0 percent | 289 | 23 min |
+| 5 | 2.5 × 10⁻² | (29.26 ± 1.43) × 10⁻² | 5.3 percent | 193 | 33 min |
+| 6 | 5.0 × 10⁻³ | (9.87 ± 0.68) × 10⁻² | 1.9 percent | 1907 | 2.6 h |
+| 7 | 5.2 × 10⁻³ | (16.18 ± 0.92) × 10⁻² | 2.1 percent | 841 | 2.4 h |
+| 8 | 1.0 × 10⁻¹ | (5.37 ± 0.27) × 10⁻² | 3.8 percent | 659 | 10.9 h |
+| 9 | 2.9 × 10⁻² | (1.69 ± 0.14) × 10⁻² | 2.3 percent | 309 | 3.8 h |
+| 10 | 1.8 × 10⁻² | (1.55 ± 0.13) × 10⁻² | 2.4 percent | 11 | 6.3 h |
+<!-- end worth -->
+
+![The mean occupation that each model predicts and that its settings reach in the quantum trajectories, and the time of each search](../images/worth.png)
+
+*__Fig. 21. The worth of each model.__ (a) ⟨n⟩ after 10 ms that the model of each chapter predicts at its own optimum (open squares), and ⟨n⟩ of the moving cloud at the same settings (filled circles). (b) The computing time of the search of each chapter on ten cores.*
+
+Only the models that move the atoms find the right settings. The optimum of chapter 7, for one atom on the axis, takes the cloud to ⟨n⟩ = <!--v:worth_axis_n-->(16.2 ± 0.9) × 10⁻²<!--/v-->. That is <!--v:worth_axis-->10.4<!--/v--> ± <!--v:worth_axis_err-->1.1<!--/v--> times the value at the settings of chapter 10, and <!--v:worth_axis_factor-->31<!--/v--> times what the model of chapter 7 predicts. The settings of chapters 4 and 5, which leave out the second Λ system, end <!--v:worth_early-->6 to 19<!--/v--> times higher. The frozen cloud of chapter 8 finds settings that give <!--v:worth_frozen_n-->(5.37 ± 0.27) × 10⁻²<!--/v-->, and predicts <!--v:worth_frozen-->1.9<!--/v--> times more, since its atoms never leave the edge of the core. The orbits of chapter 9 reach the settings of chapter 10 in a shorter search.
+
 ## Frozen, orbit-averaged and trajectory models
 
 Each description has its own optimum. The three cool the same atoms. These are the radially bound atoms whose orbits stay inside the cut of the cloud, where the local depth falls to a tenth of its value on the axis. From the default initial temperature they are <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution in the core. Two groups of atoms count as lost. The atoms above the depth of the trap are <!--v:c9_unbound-->42.5<!--/v--> percent. The other group is the bound atoms whose orbits reach beyond the cut ([Appendix 8B](../08_cloud/APPENDIX.md#b-thermal-distribution-and-quadrature)).

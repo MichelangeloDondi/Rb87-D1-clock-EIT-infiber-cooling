@@ -373,6 +373,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Level scheme | [1](01_three_level/README.md#level-scheme) |
 | Level scheme and transitions | [3](03_d1_manifold/README.md#level-scheme-and-transitions) · [4](04_eom_aom/README.md#level-scheme-and-transitions) · [5](05_stark_zeeman/README.md#level-scheme-and-transitions) · [6](06_second_dark_state/README.md#level-scheme-and-transitions) · [7](07_f1_interference/README.md#level-scheme-and-transitions) · [8](08_cloud/README.md#level-scheme-and-transitions) · [9](09_radial_motion/README.md#level-scheme-and-transitions) · [10](10_trajectories/README.md#level-scheme-and-transitions) |
 | Light along the fiber and its selection rules | [T](theory/d1_line.md#t17-light-along-the-fiber-and-its-selection-rules) |
+| Losses and the highest levels | [10](10_trajectories/VALIDATION.md#losses-and-the-highest-levels) |
 | Magnetic field | [6](06_second_dark_state/README.md#magnetic-field) · [7](07_f1_interference/README.md#magnetic-field) |
 | Magnetic-field robustness | [6](06_second_dark_state/README.md#magnetic-field-robustness) · [7](07_f1_interference/README.md#magnetic-field-robustness) |
 | Map | [1](01_three_level/README.md#map) · [2](02_lattice_motion/README.md#map) · [3](03_d1_manifold/README.md#map) · [4](04_eom_aom/README.md#map) · [5](05_stark_zeeman/README.md#map) · [6](06_second_dark_state/README.md#map) · [7](07_f1_interference/README.md#map) · [8](08_cloud/README.md#map) · [9](09_radial_motion/README.md#map) · [10](10_trajectories/README.md#map) |

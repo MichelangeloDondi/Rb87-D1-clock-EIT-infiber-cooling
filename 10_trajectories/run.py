@@ -14,7 +14,9 @@
     python run.py evaluate      results/evaluation.json     the cloud at the settings of the optimum of chapter 8, without a search, with the
                                                             settings and atoms of the evaluation of chapter 9, in the force of each
                                                             trajectory's axial state and, as a control, in the shared force of chapter 9
-    python run.py               all of them but evaluate, in this order
+    python run.py loss          results/loss.json           the atoms lost at the optimum with every bound level of each site kept, and without
+                                                            the cooling light, with the numerical parameters of core.ensemble
+    python run.py               all of them but evaluate and loss, in this order
 
 The model is that of chapter 9 (core.orbits.OrbitProblem) with each atom followed explicitly as a quantum trajectory on its radial orbit
 (core.trajectories): each spontaneous photon is a quantum jump that carries the axial recoil of the master equation and a transverse recoil
@@ -42,7 +44,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from core import orbits, trajectories as TR, trap          # noqa: E402
+from core import d1, ensemble as EN, motion, optimize as O, orbits, trajectories as TR, trap          # noqa: E402
 
 PROBLEM = orbits.OrbitProblem(trap.depth_MHz())
 PROBLEM.sidebands = True
@@ -55,7 +57,44 @@ RESULTS = os.path.join(HERE, "results")
 PREVIOUS = os.path.join(os.path.dirname(HERE), "09_radial_motion", "results")
 CHAPTER8 = os.path.join(os.path.dirname(HERE), "08_cloud", "results")
 
-STAGES = dict(fixed=lambda: TR.run_fixed(PROBLEM, PREVIOUS, RESULTS), fixed_master=lambda: TR.run_fixed_master(PROBLEM, RESULTS),
+class Dark(orbits.OrbitProblem):
+    """the problem of the chapter with every tone off: the atoms move in the lattice alone"""
+
+    def settings(self, x):
+        s = super().settings(x)
+        tones = tuple(d1.Tone(t.name, t.f_MHz, t.q, t.direction, 0.0) for t in s.tones(self.model)[0])
+        return d1.FixedTones(s.Delta_MHz, s.placement, s.ratio, s.delta_eff_kHz, s.aom_MHz, s.R, s.B_G, tones)
+
+
+LOSS_COUNT = 10000
+LOSS_BASIS = 480                                  # harmonic-oscillator states of the basis of a site, against 240: with them every bound level converges
+
+
+def _larger_basis(states):
+    motion.NB = states
+
+
+def run_loss():
+    """the cloud at the optimum in three runs on the same atoms: as in the chapter, where the highest one or two bound levels of a site are left out
+    since they do not converge in the basis of the site, with a basis in which they do, and without the cooling light"""
+    from multiprocessing import Pool
+    x = np.array(O.load(RESULTS, "optimum.json")["refinement"]["x"], float)
+    workers = int(os.environ.get("RUN_WORKERS", "10"))
+    times = np.array([100.0, 1000.0, 5000.0, 10000.0])
+    keep = lambda s: {k: s[k] for k in ("n_10ms", "sem", "lost_10ms", "lost_by_10ms", "P0", "photons", "trajectories", "kept_t")}
+    out = dict(x=x.tolist(), times_us=times.tolist())
+    with Pool(workers) as pool:
+        base, a = EN.evaluate(PROBLEM, [x], LOSS_COUNT, "loss", pool, times=times, keep=True)[0]
+        dark = Dark(trap.depth_MHz())
+        out["dark"] = keep(EN.evaluate(dark, [x], LOSS_COUNT // 4, "loss", pool, times=times)[0])
+    with Pool(workers, initializer=_larger_basis, initargs=(LOSS_BASIS,)) as pool:
+        every, b = EN.evaluate(PROBLEM, [x], LOSS_COUNT, "loss", pool, times=times, keep=True)[0]
+    d, e = EN.paired(EN.cloud(LOSS_COUNT, "loss"), b, a, times)
+    out.update(reference=keep(base), every_level=dict(keep(every), difference=d, difference_sem=e))
+    O.save(RESULTS, "loss.json", out)
+
+
+STAGES = dict(loss=run_loss, fixed=lambda: TR.run_fixed(PROBLEM, PREVIOUS, RESULTS), fixed_master=lambda: TR.run_fixed_master(PROBLEM, RESULTS),
               previous=lambda: TR.run_previous(PROBLEM, PREVIOUS, RESULTS),
               optimum=lambda: TR.run_optimum(PROBLEM, PREVIOUS, RESULTS), validation=lambda: TR.run_validation(PROBLEM, RESULTS),
               map=lambda: TR.run_map(PROBLEM, RESULTS, PREVIOUS), evaluate=lambda: TR.run_evaluate(PROBLEM, RESULTS, CHAPTER8, 8, files=(__file__,)))
