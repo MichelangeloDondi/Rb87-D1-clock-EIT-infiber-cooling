@@ -1,7 +1,7 @@
 # 10. Quantum trajectories
 
 <!-- begin nav -->
-[← 9. Radial motion](../09_radial_motion/README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md)
+[← 9. Radial motion](../09_radial_motion/README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [11. The D2 line →](../11_d2_line/README.md)
 <!-- end nav -->
 
 Chapter 9 describes a moving atom by its ⟨n⟩ alone, which relaxes as that of an atom at rest at its present radius. Here each atom is a quantum trajectory of its internal and axial state. Each photon is a jump with its axial and transverse recoil. The radial force follows the atom's own axial state. An atom entering a site that binds fewer levels than it occupies is lost. At its optimum, chapter 9 gives an ⟨n⟩ after 10 ms <!--v:qs_excess_main-->68 ± 3<!--/v--> percent above that of the <!--v:count-->99993<!--/v--> trajectories of this chapter ([comparison](#validation-of-the-quasi-static-approximation)). The transverse recoil changes it by <!--v:recoil-->(−1.1 ± 7.0) × 10⁻⁴<!--/v-->. This is <!--v:recoil_z-->0.2<!--/v--> standard errors from zero. For a weak probe and one coupling for all atoms, the ratio of the areas of the first red and blue sidebands gives ⟨n⟩ in the Lamb–Dicke regime ([sideband thermometry](../docs/THERMOMETRY.md)). The ground-level population is at least 1 − ⟨n⟩.

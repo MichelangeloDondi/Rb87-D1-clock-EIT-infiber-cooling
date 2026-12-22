@@ -1,7 +1,7 @@
 # Appendix 10. Quantum trajectories
 
 <!-- begin nav -->
-[← 9. Radial motion](../09_radial_motion/README.md) · [10. Quantum trajectories](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md)
+[← 9. Radial motion](../09_radial_motion/README.md) · [10. Quantum trajectories](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [11. The D2 line →](../11_d2_line/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
