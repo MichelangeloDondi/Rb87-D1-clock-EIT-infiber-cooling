@@ -521,7 +521,7 @@ def design_content(root):
     diagonalization at the depth of the lattice, and <n> after 10 ms at both fields with the tones held at their frequencies at the optimum
     (core.manifold.run_field_fixed); the effect of the sidebands of the electro-optic modulator that the model omits (sidebands.json); and
     those of gravity along the vertical fiber (core.trap.gravity)"""
-    from . import optimize as O, structure, trap, constants
+    from . import optimize as O, structure, trap
     results = os.path.join(places.folder(root, "07_f1_interference"), "results")
     B0 = O.load(results, "optimum.json")["settings"]["B_G"]
     fixed = O.load(results, "field.json")["fixed"]
@@ -548,20 +548,12 @@ def design_content(root):
     high = min((q for q in opt7["refinement"].get("other_searches", []) if abs(q["x"][6]) > 10.0), key=lambda q: q["n_10ms"])
     field7 = O.load(results, "field.json")
     values.update(low_B=field_text(B0), low_n=nval(opt7["n_10ms"]), high_B=field_text(high["x"][6]), high_n=nval(high["n_10ms"]),
-                  high_factor=factor(high["n_10ms"] / opt7["n_10ms"]),
                   noise_axial7="%.0f" % noise_doubling(field7, opt7["n_10ms"], "axial"),
                   cross_axial="%.0f" % noise_crossing(field7, opt7["n_10ms"], high["n_10ms"], "axial"),
                   cross_iso="%.0f" % noise_crossing(field7, opt7["n_10ms"], high["n_10ms"], "isotropic"))
     if os.path.exists(os.path.join(results, "highfield.json")):         # its tolerance with the tones held, and the field reversed
-        hf = O.load(results, "highfield.json")
-        values.update(highfield_values(hf))
+        values.update({k: v for k, v in highfield_values(O.load(results, "highfield.json")).items() if k in ("hf_axial10", "hf_rel10")})
     values.update({k: v for k, v in designs_content(root).items() if k in ("design_now", "design_later")})   # the choice of the line (Transition)
-    r8 = os.path.join(places.folder(root, "08_cloud"), "results")                    # the two optima for the cloud across the core, chapter 8
-    if os.path.exists(os.path.join(r8, "optimum_highfield.json")):
-        low8, high8 = O.load(r8, "optimum.json"), O.load(r8, "optimum_highfield.json")
-        values.update(low8_n="%.2f" % low8["n_10ms"], high8_n="%.2f" % high8["n_10ms"], high8_B=field_text(high8["settings"]["B_G"]),
-                      high8_factor=factor(high8["n_10ms"] / low8["n_10ms"]),
-                      high8_ratio="%.2f" % (constants.MU_B_MHZ_PER_G * abs(high8["settings"]["B_G"]) / high8["settings"]["Delta_MHz"]))
     sb = O.load(results, "sidebands.json")           # the sidebands of the electro-optic modulator that the model omits (run.py sidebands)
     values.update(sb_beta="%.3f" % sb["beta"], sb_share="%.1f" % (100 * sb["omitted_power_share"]), sb_change=signed(100 * sb["change"], 2),
                   sb_raman="%.2f" % (100 * sb["raman_ratio"]))
@@ -581,9 +573,7 @@ def design_content(root):
     collide = {"thermal": trap.pair_collision_time_s(Tr, Tz), "ground": trap.pair_collision_time_s(Tr, 0.0)}    # and one atom of four
     values.update(pair_thermal="%.2f" % collide["thermal"], pair_ground="%.2f" % collide["ground"],
                   pair_factor="%.0f" % (collide["ground"] / (1e-3 * config.COOLING_TIME_MS)),
-                  pair4_thermal="%.2f" % (collide["thermal"] / 3), pair4_ground="%.2f" % (collide["ground"] / 3),
-                  pair4_factor="%.0f" % (collide["ground"] / 3 / (1e-3 * config.COOLING_TIME_MS)),
-                  radial_kHz="%.1f" % trap.radial_frequency_kHz())
+                  pair4_thermal="%.2f" % (collide["thermal"] / 3), pair4_ground="%.2f" % (collide["ground"] / 3))
     tr = O.load(results, "transfer.json")           # the settings found at 200/30 uK, from the colder and the hotter start
     values.update(transfer_nc="%.2f" % O.load(results, "optimum_colder.json")["nbar_start"], transfer_c=nval(tr["colder"]),
                   transfer_nh="%.2f" % O.load(results, "optimum_hotter.json")["nbar_start"], transfer_h=nval(tr["hotter"]),

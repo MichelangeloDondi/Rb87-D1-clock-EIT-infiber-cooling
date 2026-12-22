@@ -73,6 +73,9 @@
   "../chapters/11_d2_line/results/minima.json": "4b226472b3b1269d226a05650086f602159155edde39f967c272ed5307a2cb27",
   "optics.json": "f67aa57b6ed8a1c4de91dd99a2b504b01a3987cbd5c29b34f98230f72b465da8"
  },
+ "lines": {
+  "../chapters/11_d2_line/results/minima.json": "4b226472b3b1269d226a05650086f602159155edde39f967c272ed5307a2cb27"
+ },
  "modulator_aom": {},
  "modulator_eom": {
   "../chapters/07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
@@ -84,6 +87,9 @@
   "../tools/optics_results/split/optimum.json": "cf98c24fac67b7ec5f333c014aafa7b94ad058e92c140f0c6a69b6791daf4a10",
   "../tools/optics_results/split_pump/optimum.json": "231eb7dd52d22e9f59ecc09d712026646231532400b65d635e8c99307a3df215",
   "optics.json": "f67aa57b6ed8a1c4de91dd99a2b504b01a3987cbd5c29b34f98230f72b465da8"
+ },
+ "optics_path": {
+  "../chapters/13_second_drive/results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9"
  },
  "optics_scheme": {
   "../tools/optics_results/present_pump/optimum.json": "ae91c1d2c6d8e85ff4cd3b6b80ed2f81fa3d28bf3a86e121c62ec4901d4409bb",
@@ -97,10 +103,16 @@
   "../tools/optics_results/split_pump/optimum.json": "231eb7dd52d22e9f59ecc09d712026646231532400b65d635e8c99307a3df215",
   "optics.json": "f67aa57b6ed8a1c4de91dd99a2b504b01a3987cbd5c29b34f98230f72b465da8"
  },
+ "pairs": {
+  "../chapters/07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8"
+ },
  "rates": {
   "../chapters/07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
   "../chapters/13_second_drive/results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9",
   "estimates.json": "83b5c73f752cea12c9beb96aace56038fc1d05bd7d75c9cc5e4ee1e2102cab5f"
+ },
+ "schemes": {
+  "../chapters/10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d"
  },
  "setup": {
   "../chapters/13_second_drive/results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9"

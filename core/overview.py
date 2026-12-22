@@ -287,7 +287,7 @@ def start_figure(root):
     with open(path, encoding="utf-8") as f:
         q = json.load(f)
     from . import parameters as par
-    names = (("D2, second tone", "second EOM tone"), ("D2", "no pump, high field"), ("D1, second tone", "second EOM tone"), ("D1", "no pump, near zero field"))
+    names = (("D2, second tone", "second EOM tone"), ("D2", "no pump, high field"), ("D1, second tone", "second EOM tone"), ("D1", "no pump, low field"))
     y = np.array([0, 1, 2.5, 3.5])
     fig, (ax, bx) = style.figure("two", 6.6, ncols=2, gridspec_kw=dict(width_ratios=[1.25, 1]))
     fig.subplots_adjust(left=0.215, right=0.985, bottom=0.165, top=0.755, wspace=0.36)
@@ -552,16 +552,83 @@ def lines_figure(root):
     save(fig, os.path.join(root, "images"), "lines", [os.path.join(places.folder(root, "11_d2_line"), "results", "minima.json")])
 
 
+@keep.kept("cloud.py", "trap.py", "motion.py", "d1.py", "structure.py", "ensemble.py")
+def _resonances(x, points=45):
+    """core.cloud.local_resonance on the D1 line at the coordinates x, at points radii from the axis to the cut: (r, the axial frequency, the narrow resonance seen from the
+    two-photon resonance of the light-shifted clock states, its width), in um and kHz"""
+    from . import cloud, ensemble
+    p, r = ensemble.problem("D1"), np.linspace(0.0, cloud.cut_radius_um(), points)
+    q = [cloud.local_resonance(p, np.array(x), a) for a in r]
+    return r, np.array([v["omega_z_kHz"] for v in q]), np.array([v["omega_z_kHz"] + v["epsilon_kHz"] for v in q]), np.array([v["gamma_plus_kHz"] for v in q])
+
+
+def schemes_figure(root):
+    """the red sideband of an atom across the core against the resonance that cools it: that of EIT, which the control light places, and one placed by the laser frequencies or
+    by the field, as in Raman sideband cooling. The settings are those of the cloud of chapter 10"""
+    from . import cloud
+    r, wz, narrow, width = _resonances(tuple(_load(root, "10_trajectories", "optimum.json")["refinement"]["x"]))
+    fig, ax = style.figure("one", 6.6)
+    fig.subplots_adjust(left=0.17, right=0.965, bottom=0.165, top=0.80)
+    P = np.array([cloud.radial_density(x, "default") for x in r])
+    ax.fill_between(r, 60, 60 + 70 * P / P.max(), color=style.LIGHT, alpha=0.6, lw=0, zorder=1)
+    ax.text(9.0, 72, "atoms at 200/30 µK", ha="center", va="center", **SMALL)
+    ax.fill_between(r, narrow - width / 2, narrow + width / 2, color=style.COLOR["control"], alpha=0.25, lw=0, zorder=2)
+    ax.plot(r, narrow, color=style.COLOR["control"], lw=style.DATA_PT, zorder=3, label="resonance of EIT cooling, with its width")
+    ax.plot(r, wz, color=style.INK, lw=style.DATA_PT, ls=style.DASHED, zorder=4, label="red sideband of the atom")
+    ax.axhline(float(np.interp(8.0, r, wz)), color=style.OKABE_ITO["vermilion"], lw=style.DATA_PT, ls=":", zorder=2, label="a resonance fixed by lasers or field")
+    ax.set(xlim=(0, r[-1]), ylim=(60, 400), xlabel="distance from the axis (µm)", ylabel="frequency (kHz)")
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.14, 1.0), labelspacing=0.25, **SMALL)
+    save(fig, os.path.join(root, "images"), "schemes", [os.path.join(places.folder(root, "10_trajectories"), "results", "optimum.json")])
+
+
+def pairs_figure(root):
+    """how far the two-photon resonance of each pair of ground sublevels moves for an error of the field along the fiber, from the diagonalization at the depth of the lattice, against
+    the width of the narrow resonance at the optimum of chapter 7"""
+    from . import cloud, parameters as par
+    U, B0 = trap.depth_MHz(), par.CLOCK_FIELD_G
+
+    def pair(g, e, B):
+        E = structure.eigenstates("5S1/2", B, U)[0]
+        return 1e3 * (E[structure.STATES.index(e)] - E[structure.STATES.index(g)])
+    dB = np.geomspace(1e-3, 10, 60)
+    clock = lambda B: pair((1, -1), (2, 1), B)
+    rows = (("stretched pair |1,+1⟩, |2,+2⟩", [abs(pair((1, 1), (2, 2), b) - pair((1, 1), (2, 2), 0.0)) for b in dB], style.OKABE_ITO["vermilion"], style.DASHED),
+            ("second Λ system |1,0⟩, |2,+2⟩", [abs(pair((1, 0), (2, 2), b) - pair((1, 0), (2, 2), 0.0)) for b in dB], style.OKABE_ITO["reddish_purple"], "-"),
+            ("clock pair near zero field", [abs(clock(b) - clock(0.0)) for b in dB], style.COLOR["control"], style.DASHED),
+            ("clock pair at %.2f G" % B0, [abs(clock(B0 + b) - clock(B0)) for b in dB], style.COLOR["control"], "-"))
+    w = _load(root, "07_f1_interference", "optimum.json")["refinement"]["x"]
+    width = cloud.local_resonance(_seven(), np.array(w), 0.0)["gamma_plus_kHz"]
+    fig, ax = style.figure("one", 7.0)
+    fig.subplots_adjust(left=0.18, right=0.965, bottom=0.155, top=0.76)
+    for name, y, color, ls in rows:
+        shown = dB <= (1.0 if "near zero" in name else 10.0)
+        ax.plot(dB[shown], np.array(y)[shown], color=color, ls=ls, lw=style.DATA_PT, label=name, zorder=3)
+    ax.axhline(width, color=style.INK, lw=style.FRAME_PT, ls=":", zorder=2)
+    ax.text(3.0, width / 1.35, "width of the narrow resonance", ha="right", va="top", **SMALL)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set(xlim=(1e-3, 10), ylim=(1e-3, 1e5), xlabel="error of the field along the fiber (G)", ylabel="shift of the resonance (kHz)")
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.15, 1.0), labelspacing=0.25, **SMALL)
+    save(fig, os.path.join(root, "images"), "pairs", [os.path.join(places.folder(root, "07_f1_interference"), "results", "optimum.json")])
+
+
+def _seven():
+    """the problem of chapter 7 in the form that core.cloud.local_resonance takes"""
+    from . import ensemble
+    return ensemble.problem("D1")
+
+
 def optics_figure(root):
     """the optics of the cooling light alone, panel (a) of the setup figure of the README"""
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 0.43 * style.WIDTH_CM["two"] * style.CM))
     style.setup()
-    ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
+    ax = fig.add_axes([0.004, 0.0, 0.985, 1.0])
     optics_axes(ax, root)
     save(fig, os.path.join(root, "images"), "optics_path", [os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")])
 
 
 def draw_all(root):
     """the figures of this module that the README and the pages of docs/ show"""
-    for draw in (designs_figure, clouds_figure, limits_figure, assumptions_figure, cases_figure, start_figure, atoms_figure, rates_figure, chapters_figure):
+    for draw in (designs_figure, clouds_figure, limits_figure, assumptions_figure, cases_figure, start_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
+                 optics_figure):
         draw(root)
