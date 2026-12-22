@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from core import places                                                 # noqa: E402
 from core.checks import report, finish
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -78,8 +79,8 @@ def breaches(text):
 
 
 # the last chapter of the tracked tree, which a tracked page may name; a page not yet tracked may also name the chapters on disk
-LAST_CHAPTER = max([int(f[:2]) for f in TRACKED if re.match(r"\d\d_[^/]+/", f)] or [0])
-LAST_ON_DISK = max([LAST_CHAPTER] + [int(d[:2]) for d in os.listdir(ROOT) if re.match(r"\d\d_", d) and os.path.isdir(os.path.join(ROOT, d))])
+LAST_CHAPTER = max([int(f.split("/")[1][:2]) for f in TRACKED if re.match(r"chapters/\d\d_[^/]+/", f)] or [0])
+LAST_ON_DISK = max([LAST_CHAPTER] + [int(d[:2]) for d in places.numbered(ROOT)])
 BANNED = [(re.compile(p, re.I), why) for p, why in (
     (r"\brather than\b", "banned phrasing"), (r"\bnot only\b", "banned phrasing"), (r"\bnot just\b", "banned phrasing"),
     (r"\bacoustic shift\b", "the acousto-optic frequency shift"), (r"\bacousto-optic shift\b", "the acousto-optic frequency shift"),

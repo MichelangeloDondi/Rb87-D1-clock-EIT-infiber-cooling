@@ -30,8 +30,8 @@ from run import RESULTS                                    # noqa: E402
 
 IMAGES = os.path.join(HERE, "images")
 SOURCE = [os.path.join(RESULTS, "theory.json")]
-CH6 = os.path.join(ROOT, "06_second_dark_state", "results")
-CH7 = os.path.join(ROOT, "07_f1_interference", "results")
+CH6 = os.path.join(ROOT, "chapters", "06_second_dark_state", "results")
+CH7 = os.path.join(ROOT, "chapters", "07_f1_interference", "results")
 FIELD_SOURCE = SOURCE + [os.path.join(CH6, "optimum.json"), os.path.join(CH7, "optimum.json"), os.path.join(CH7, "field_sweep.json")]
 # the pages of the theory and the generated blocks of each; every page also quotes the values it marks (core.pages.restrict)
 PAGES = {"README.md": ("illustration",), **{page: () for page in pages.PART_PAGES[os.path.basename(HERE)]}, "APPENDIX.md": (),

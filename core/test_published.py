@@ -9,7 +9,7 @@ from core.checks import report, finish
 
 N = 10
 p = d1.FieldProblem(trap.depth_MHz())
-s = p.settings(np.array(O.load(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "06_second_dark_state", "results"), "optimum.json")["refinement"]["x"]))
+s = p.settings(np.array(O.load(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "chapters", "06_second_dark_state", "results"), "optimum.json")["refinement"]["x"]))
 model = p.model_at(s.B_G)
 tones, probe, control = s.tones(model)
 ratio = abs(C.ALPHA_5P12_1064 / C.ALPHA_5S_1064)

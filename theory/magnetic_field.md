@@ -1,7 +1,7 @@
 # Theory: Magnetic-field optimization
 
 <!-- begin nav -->
-[← The D1 line of ⁸⁷Rb](d1_line.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Four paths in two Λ systems →](four_paths.md)
+[← The D1 line of ⁸⁷Rb](d1_line.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [Four paths in two Λ systems →](four_paths.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -19,7 +19,7 @@ The selection rules of Sect. T.17 let the probe (σ⁺) and the control (σ⁻) 
 
 The second system has its own dark state, its own narrow resonance and its own Fano profile. Atoms reach it through the decays of Sect. T.18. The excited state |2′,0⟩ decays into |1,0⟩ with the branching ratio <!--v:br_10-->1/3<!--/v-->.
 
-With σ light and the field along the axis the two systems share no coherence. A product of two couplings of σ± light changes m_F by 0 or ±2. The ground sublevels of the two systems differ in m_F by 1 or 3. No coherent process therefore connects them, and an atom is in one system or the other ([Appendix A of chapter 6](../06_second_dark_state/APPENDIX.md#a-two-coherent-blocks)). An atom passes from one to the other only through a spontaneous emission. The rates of the two systems add, weighted by their populations.
+With σ light and the field along the axis the two systems share no coherence. A product of two couplings of σ± light changes m_F by 0 or ±2. The ground sublevels of the two systems differ in m_F by 1 or 3. No coherent process therefore connects them, and an atom is in one system or the other ([Appendix A of chapter 6](../chapters/06_second_dark_state/APPENDIX.md#a-two-coherent-blocks)). An atom passes from one to the other only through a spontaneous emission. The rates of the two systems add, weighted by their populations.
 
 **Discussion.** Whether the second system cools or heats the atoms that fall into it depends on where its narrow resonance lies relative to the red sideband, which the magnetic field decides.
 
@@ -55,7 +55,7 @@ At the settings of Table T.1 δ₊⁽²⁾/2π = <!--v:narrow2-->201<!--/v--> kH
 
 The light shifts of the four ground sublevels by the other tones supply the rest.
 
-The second system pays for its cooling. Only one system can have its dark resonance at the frequency of the probe. The second one lies δ_Z below its dark resonance, where its spectrum does not vanish. Its atoms therefore also scatter photons on the carrier. This is <!--v:S2_carrier-->1.5 × 10⁻⁵<!--/v--> of its own S₀ at the settings of Table T.1, against none for the clock pair. Each of these photons heats through its recoil. The optimum balances this heating against the cooling the second system gives ([Fano profile in chapter 6](../06_second_dark_state/README.md#the-two-λ-systems)).
+The second system pays for its cooling. Only one system can have its dark resonance at the frequency of the probe. The second one lies δ_Z below its dark resonance, where its spectrum does not vanish. Its atoms therefore also scatter photons on the carrier. This is <!--v:S2_carrier-->1.5 × 10⁻⁵<!--/v--> of its own S₀ at the settings of Table T.1, against none for the clock pair. Each of these photons heats through its recoil. The optimum balances this heating against the cooling the second system gives ([Fano profile in chapter 6](../chapters/06_second_dark_state/README.md#the-two-λ-systems)).
 
 **Discussion.** Near zero field the magnetic field is a fine tuning knob. It moves the dark resonance of the second system against that of the clock pair by <!--v:dz_slope-->1.40<!--/v--> kHz per mG. An offset of about ω_z/3 puts both narrow resonances on the red sideband. The atoms that leak into |1,0⟩ are then cooled where they land.
 
@@ -68,9 +68,9 @@ The offset δ_Z must be positive. The narrow resonance of the second system lies
 | forward | <!--v:n_forward-->5.2 × 10⁻³<!--/v--> |
 | reversed | <!--v:n_reversed-->2.9 × 10⁻²<!--/v--> |
 
-The sign is relative to the helicities of the beams, as [Appendix D](APPENDIX.md#d-the-breitrabi-formula-and-the-clock-field) shows. The clock pair is the same for both signs, to the nuclear term of Eq. (T.33). The second system moves to the other side of it ([DESIGN.md](../DESIGN.md#sign-of-the-field)).
+The sign is relative to the helicities of the beams, as [Appendix D](APPENDIX.md#d-the-breitrabi-formula-and-the-clock-field) shows. The clock pair is the same for both signs, to the nuclear term of Eq. (T.33). The second system moves to the other side of it ([DESIGN.md](../docs/DESIGN.md#sign-of-the-field)).
 
-**Discussion.** An experiment must calibrate the sign of the field together with the helicities of the beams. Scanning the field through zero shows the two signs as two different values of ⟨n⟩, with the cooling as the signal (Fig. 7.7a of [chapter 7](../07_f1_interference/README.md#magnetic-field)).
+**Discussion.** An experiment must calibrate the sign of the field together with the helicities of the beams. Scanning the field through zero shows the two signs as two different values of ⟨n⟩, with the cooling as the signal (Fig. 7.7a of [chapter 7](../chapters/07_f1_interference/README.md#magnetic-field)).
 
 ## T.23 The optimum at high field
 
@@ -134,7 +134,7 @@ The sign of the field matters here as well. With B < 0 Eq. (T.39) moves the tone
 | role of the field | a fine knob that moves the dark resonance of the second system | moves the tones onto the transitions out of the leak sublevels, so that the cooling light itself repumps, and the second system is given up |
 | frequency scale that the Zeeman shifts reach | ω_z/3, Eq. (T.38) | Δ, Eq. (T.40) |
 
-In both regimes the field matters when its Zeeman shifts reach one of the two frequency scales of the scheme (Fig. T.10c). The condition μ_B B ≈ ħΔ is that of Eq. (T.38) with ω_z/3 replaced by Δ. Chapters [6](../06_second_dark_state/README.md#high-field-optimum) and [7](../07_f1_interference/README.md#high-field-optimum) analyze this optimum as fully as the one near zero field. They give its level scheme, the populations of the leak sublevels against time and its tolerances.
+In both regimes the field matters when its Zeeman shifts reach one of the two frequency scales of the scheme (Fig. T.10c). The condition μ_B B ≈ ħΔ is that of Eq. (T.38) with ω_z/3 replaced by Δ. Chapters [6](../chapters/06_second_dark_state/README.md#high-field-optimum) and [7](../chapters/07_f1_interference/README.md#high-field-optimum) analyze this optimum as fully as the one near zero field. They give its level scheme, the populations of the leak sublevels against time and its tolerances.
 
 ## T.24 The two configurations of the field
 
@@ -151,7 +151,7 @@ The two optima ask different things of the field. The table compares them.
 
 
 
-With the tones held the optimum near zero field cools better below about <!--v:cross_axial-->17<!--/v--> mG rms of quasi-static field noise along the fiber, or <!--v:cross_iso-->12<!--/v--> mG rms in each direction. The optimum at high field cools better above. The choice is therefore one of engineering, set by the field the laboratory can hold. Near zero field the laboratory needs coils that cancel the background field with a field sensor in a feedback loop, or a magnetic shield. The field must be stable to some ten milligauss in every direction. At high field the laboratory needs a field of tens of gauss along the fiber from a solenoid or a pair of coils. The current must be stable to about a percent and switched on after the lattice is loaded. The field at the other parts of the apparatus must be accounted for ([DESIGN.md](../DESIGN.md#two-field-configurations)).
+With the tones held the optimum near zero field cools better below about <!--v:cross_axial-->17<!--/v--> mG rms of quasi-static field noise along the fiber, or <!--v:cross_iso-->12<!--/v--> mG rms in each direction. The optimum at high field cools better above. The choice is therefore one of engineering, set by the field the laboratory can hold. Near zero field the laboratory needs coils that cancel the background field with a field sensor in a feedback loop, or a magnetic shield. The field must be stable to some ten milligauss in every direction. At high field the laboratory needs a field of tens of gauss along the fiber from a solenoid or a pair of coils. The current must be stable to about a percent and switched on after the lattice is loaded. The field at the other parts of the apparatus must be accounted for ([DESIGN.md](../docs/DESIGN.md#two-field-configurations)).
 
 **Discussion.** The low field gives the lower ⟨n⟩ and asks for a quiet field. The high field gives up a factor of <!--v:high_factor-->1.58<!--/v--> and is robust. Both are optima of the same apparatus and the same four tones, which the searches reach from different starting fields.
 

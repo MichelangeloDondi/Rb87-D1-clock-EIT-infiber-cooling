@@ -28,6 +28,7 @@ config.TRAP_POWER_W = CASE.get("power_W", config.TRAP_POWER_W)
 ZERO = 1.3726                                                      # the first zero of the LP01 mode over its 1/e2 radius
 config.FIBER_CORE_DIAMETER_UM = min(config.FIBER_CORE_DIAMETER_UM, 2 * 0.995 * ZERO * config.MODE_RADIUS_UM)        # an atom beyond the zero is lost
 import numpy as np                                                 # noqa: E402
+from core import places                                            # noqa: E402
 
 OUT = os.path.join(ROOT, "images", "cloud_cases.json")
 CASES = (dict(name="the cloud of chapter 10"),
@@ -44,7 +45,7 @@ STATES = {"even": {(F, m): 1.0 for F in (1, 2) for m in range(-F, F + 1)}, "F = 
 def optima():
     """{cloud: its coordinates}: without a pump the cloud of chapter 10 on the D1 line and that of chapter 11 on the D2 line, and on both lines the cloud of chapter
     13 with the second tone on the EOM"""
-    load = lambda *path: json.load(open(os.path.join(ROOT, *path), encoding="utf-8"))
+    load = lambda chapter, *path: json.load(open(os.path.join(places.folder(ROOT, chapter), *path), encoding="utf-8"))
     q, tone = load("11_d2_line", "results", "cloud.json"), load("13_second_drive", "results", "final.json")["lines"]
     out = {"D1": load("10_trajectories", "results", "optimum.json")["refinement"]["x"], "D2": q["points"][q["best"]["D2"]]["x"]}
     out.update({TONE % line: next(r["x"] for r in tone[line]["rows"] if r["name"].startswith("second tone")) for line in ("D1", "D2")})
@@ -120,12 +121,12 @@ def self_test():
     report("the wall of a narrow mode lies just inside its first zero", abs(trap.core_radius_um() / (ZERO * config.MODE_RADIUS_UM) - 1) < 1e-3,
            "%.3f um" % trap.core_radius_um())
     q = rows[0]
-    with open(os.path.join(ROOT, "10_trajectories", "results", "optimum.json"), encoding="utf-8") as f:
+    with open(os.path.join(places.folder(ROOT, "10_trajectories"), "results", "optimum.json"), encoding="utf-8") as f:
         n = json.load(f)["n_10ms"]
     a = q["lines"]["D1"]
     report("the first case agrees with chapter 10 on the D1 line within three standard errors", abs(a["n_10ms"] - n) < 3 * a["sem"], "%.4f +- %.4f against %.4f" % (
         a["n_10ms"], a["sem"], n))
-    with open(os.path.join(ROOT, "13_second_drive", "results", "final.json"), encoding="utf-8") as f:
+    with open(os.path.join(places.folder(ROOT, "13_second_drive"), "results", "final.json"), encoding="utf-8") as f:
         tone = json.load(f)["lines"]
     for line in ("D1", "D2"):
         a, b = q["lines"][TONE % line], next(r for r in tone[line]["rows"] if r["name"].startswith("second tone"))

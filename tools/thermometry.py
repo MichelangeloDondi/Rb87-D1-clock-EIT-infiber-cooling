@@ -42,7 +42,7 @@ cooling and after 10 ms.
 
 The populations. Before the cooling the atoms are those of Eq. (2) of core.cloud for the default start: at the radius r with the weight
 P(r) dr, and thermal at the axial temperature of the start in the bound levels of the site there. After 10 ms they are the orbits of chapter
-10 (10_trajectories/results/trajectories.json), each with its weight and its mean occupation <n>_o after 10 ms, spread over the radii it
+10 (chapters/10_trajectories/results/trajectories.json), each with its weight and its mean occupation <n>_o after 10 ms, spread over the radii it
 passes in proportion to the time it spends there (core.orbits.thermal_orbits), and with the thermal distribution of its <n>_o in the local
 site. That distribution is an assumption: chapter 10 records the mean occupation of each orbit, and Eq. (2) holds at the order eta_R^2
 whatever the distribution.
@@ -100,12 +100,12 @@ from scipy.special import eval_genlaguerre, gammaln                             
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import style                                                                   # noqa: E402
+from core import places, style                                                           # noqa: E402
 
 IMAGES = os.path.join(ROOT, "images")
 RESULTS = os.path.join(IMAGES, "thermometry.json")
-TRAJECTORIES = os.path.join(ROOT, "10_trajectories", "results", "trajectories.json")
-OPTIMUM = os.path.join(ROOT, "10_trajectories", "results", "optimum.json")
+TRAJECTORIES = os.path.join(places.folder(ROOT, "10_trajectories"), "results", "trajectories.json")
+OPTIMUM = os.path.join(places.folder(ROOT, "10_trajectories"), "results", "optimum.json")
 TAU_US = 50.0                          # the duration of the Blackman pulse
 BLUE_TRANSFER = 0.2                    # the transfer of the propagated pulse at the highest point of the blue sideband after the cooling
 PRECISION = 0.2                        # the relative uncertainty of <n> that the atoms per point are sized for: 0.05 +- 0.01
@@ -138,7 +138,7 @@ PARAMETRIC_PROBE = 1.0                 # the rise of the stationary <n> on the a
 PARAMETRIC_FIT_MS = (5.0, 10.0)        # the times of the curve of chapter 7 over which the decay rate W of <n> - n_ss is fitted
 PARAMETRIC_EARLY_MS = (1.0, 2.0)       # the times over which its earlier, faster decay rate is fitted for comparison
 PARAMETRIC_LATE_MS = (7.0, 10.0)       # and its last rate, which shows that the decay has not settled to one rate by 10 ms
-CHAPTER7 = os.path.join(ROOT, "07_f1_interference", "results", "optimum.json")
+CHAPTER7 = os.path.join(places.folder(ROOT, "07_f1_interference"), "results", "optimum.json")
 SPAN_KHZ, STEP_KHZ = 450.0, 0.25       # the half width and the step of the spectrum
 EDGE_KHZ = 80.0                        # the red and blue sidebands are read beyond this distance from the carrier
 PULSE_LEVELS = 10                      # the lowest axial levels of each site in the propagation of the pulse (finite_pulse)
@@ -902,7 +902,7 @@ def joint_cloud(joint, sublevel="1,-1"):
 
 def final_clouds():
     """[(line, name, summary of core.ensemble with its joint record)] of the final clouds of chapters 11, 12 and 13"""
-    load = lambda chapter, name: json.load(open(os.path.join(ROOT, chapter, "results", name), encoding="utf-8"))
+    load = lambda chapter, name: json.load(open(os.path.join(places.folder(ROOT, chapter), "results", name), encoding="utf-8"))
     points = load("11_d2_line", "cloud.json")["points"]
     out = [(k[:2], {"D1": "no pump, near zero field", "D1 high": "no pump, high field", "D2 low": "no pump, near zero field",
                                                "D2 high": "no pump, high field"}[k], q["cloud"]) for k, q in points.items()]

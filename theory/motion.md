@@ -1,7 +1,7 @@
 # Theory: The motion and its sidebands
 
 <!-- begin nav -->
-[← Dark and dressed states of the Λ system](dark_states.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Cooling rates, limit and dynamics →](cooling_rates.md)
+[← Dark and dressed states of the Λ system](dark_states.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [Cooling rates, limit and dynamics →](cooling_rates.md)
 <!-- end nav -->
 
 <!-- begin contents -->

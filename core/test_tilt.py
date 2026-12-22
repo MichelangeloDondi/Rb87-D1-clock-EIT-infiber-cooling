@@ -30,7 +30,7 @@ def problem(chapter, transverse_G=0.0):
         p = d1.CombProblem(d1.Model(d1.Structure(0.0, 0.0)))
     else:
         p = d1.IndependentProblem(d1.Model(d1.Structure(0.0, 0.0)))
-    x = json.load(open(os.path.join(ROOT, FOLDERS[chapter], "results", "optimum.json"), encoding="utf-8"))["refinement"]["x"]
+    x = json.load(open(os.path.join(ROOT, "chapters", FOLDERS[chapter], "results", "optimum.json"), encoding="utf-8"))["refinement"]["x"]
     return p, p.settings(np.array(x))
 
 
@@ -242,7 +242,7 @@ report("the fingerprint of a checkpoint holds the code, the model, the parent se
 # replaced by tilted values times the zero-tilt ratio at their axial field, and every other entry is kept; checked with prescribed values,
 # 2e-3 for every tilted node and a zero-tilt ratio of 1.5, without computing or writing anything
 import copy  # noqa: E402
-directory = os.path.join(ROOT, FOLDERS[7], "results")
+directory = os.path.join(ROOT, "chapters", FOLDERS[7], "results")
 p, s = problem(7)
 stored = MF.O.load(directory, "field.json")
 for fixed in (False, True):
@@ -266,7 +266,7 @@ for fixed in (False, True):
 # the record for one protocol or for none fails
 from core import pages  # noqa: E402
 import copy  # noqa: E402
-stored7 = json.load(open(os.path.join(ROOT, FOLDERS[7], "results", "field.json"), encoding="utf-8"))
+stored7 = json.load(open(os.path.join(ROOT, "chapters", FOLDERS[7], "results", "field.json"), encoding="utf-8"))
 plain = {k: v for k, v in stored7.items() if k != "tilted"}
 plain["fixed"] = {k: v for k, v in stored7["fixed"].items() if k != "tilted"}
 marked = copy.deepcopy(plain)
@@ -275,7 +275,7 @@ half = copy.deepcopy(plain)
 half["tilted"] = dict(levels=20)
 report("tilt_coherent admits a field study only with the record of the coherent model for both protocols",
        not pages.tilt_coherent(plain) and pages.tilt_coherent(marked) and not pages.tilt_coherent(half))
-n7 = json.load(open(os.path.join(ROOT, FOLDERS[7], "results", "optimum.json"), encoding="utf-8"))["n_10ms"]
+n7 = json.load(open(os.path.join(ROOT, "chapters", FOLDERS[7], "results", "optimum.json"), encoding="utf-8"))["n_10ms"]
 report("the README clause on the field noise is along the fiber without the record and in each of the three directions with it",
        "along the fiber" in pages.noise_clause(plain, n7) and "in each of the three directions" in pages.noise_clause(marked, n7),
        pages.noise_clause(marked, n7))

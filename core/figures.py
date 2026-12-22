@@ -21,7 +21,7 @@ import matplotlib.ticker
 from matplotlib.colors import LogNorm
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter, LogLocator, MultipleLocator, NullFormatter
-from . import style, level_scheme as LS, threelevel as T
+from . import places, style, level_scheme as LS, threelevel as T
 
 ME, CF = style.COLOR["master equation"], style.COLOR["closed form"]
 PREVIOUS = style.MUTED
@@ -1328,7 +1328,7 @@ def optics_axes(ax2, root):
     head = style.BEAM_HEAD
     plate = dict(fc="#DDEEF8", ec=style.FRAME, lw=0.6, zorder=3)
     xm, yr, xe = 0.42, yc + 2.05, 1.0             # the mirrors M1 and M2 above each other, the row of the laser, and the modulator's face
-    source = os.path.join(root, "13_second_drive", "results", "final.json")
+    source = os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")
     mod = O.load(os.path.dirname(source), "final.json")["lines"]["D2"]["modulators"]
     f1, f2, fa, Rb = 1e-3 * mod["eom_MHz"], 1e-3 * mod["second_tone_MHz"], 1e-3 * mod["aom_MHz"], mod["backward_power_ratio"]
     power = lambda n, m: float(jv(n, mod["beta"]) * jv(m, mod["second_beta"])) ** 2         # of the line n f_EOM + m f_2 over that of the laser
@@ -1611,7 +1611,7 @@ def setup_figure(root):
     ax2 = fig.add_axes([0.02, A_BOTTOM, 0.96, 0.995 - A_BOTTOM])
     f1, f2, fa, Rb, power = optics_axes(ax2, root)
     style.panel(ax2, "a", x=0.02, y=0.985)
-    source = os.path.join(root, "13_second_drive", "results", "final.json")
+    source = os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")
     # the spectra of the two beams at the atoms: the lines n f_EOM + m f_2 of the two drives, of power J_n(beta)^2 J_m(beta_2)^2 forward and R times that backward, shifted by f_A,
     # in two windows of one axis, around the control and around the lines near the ground hyperfine splitting
     hw = 0.5 * 20e-3                                     # the half width (GHz) of the resolution, a scanning Fabry-Perot interferometer
@@ -1688,7 +1688,7 @@ def modulators_figures(root):
     from PIL import Image
     from . import optimize as O
     style.setup()
-    sources = [os.path.join(root, ch, "results", "optimum.json") for ch in ("07_f1_interference", "08_cloud")]
+    sources = [os.path.join(places.folder(root, ch), "results", "optimum.json") for ch in ("07_f1_interference", "08_cloud")]
     s7, s8 = (O.load(os.path.dirname(s), "optimum.json")["settings"] for s in sources)
     beta7, beta8 = s7["beta"], s8["beta"]
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 6.4 * style.CM))
@@ -1817,14 +1817,14 @@ def modulators_figures(root):
 # the figure of the README of the repository ---------------------------------------------------------------------------------------------
 def is_cloud(root, chapter):
     """whether the chapter describes a cloud of atoms across the core (core.cloud, core.orbits), and not one atom on the fiber axis"""
-    with open(os.path.join(root, chapter, "run.py"), encoding="utf-8") as f:
+    with open(os.path.join(places.folder(root, chapter), "run.py"), encoding="utf-8") as f:
         text = f.read()
     return "PROBLEM = cloud." in text or "PROBLEM = orbits." in text
 
 
 def latest_chapter(root, on_axis=False):
     """the folder of the highest chapter with a stored optimum; with on_axis, the highest chapter of an atom on the fiber axis"""
-    return max(d for d in os.listdir(root) if d[:2].isdigit() and os.path.exists(os.path.join(root, d, "results", "optimum.json"))
+    return max(d for d in places.numbered(root) if os.path.exists(os.path.join(places.folder(root, d), "results", "optimum.json"))
                and (not on_axis or not is_cloud(root, d)))
 
 
@@ -1842,10 +1842,10 @@ def concept_fano(root):
     import importlib.util
     from . import optimize as O, spectrum as SP
     chapter = latest_chapter(root, on_axis=True)
-    spec = importlib.util.spec_from_file_location("chapter_run", os.path.join(root, chapter, "run.py"))
+    spec = importlib.util.spec_from_file_location("chapter_run", os.path.join(places.folder(root, chapter), "run.py"))
     run = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(run)
-    o = O.load(os.path.join(root, chapter, "results"), "optimum.json")
+    o = O.load(os.path.join(places.folder(root, chapter), "results"), "optimum.json")
     return chapter, o, SP.of(run.PROBLEM, run.PROBLEM.settings(np.array(o["refinement"]["x"])))
 
 
@@ -1947,14 +1947,14 @@ def concept_figure(root):
     style.panel(ax3, "c", y=1.1)
     top = 0.2 + 1.1 * 0.62                                                   # the panel labels of (b) and (c), in the coordinates of the figure
     style.panel(ax, "a", x=0.06, y=(top - 0.08) / 0.80)
-    save(fig, os.path.join(root, "images"), "concept", [os.path.join(root, chapter, "results", "optimum.json")] + sorted(set(sources)))
+    save(fig, os.path.join(root, "images"), "concept", [os.path.join(places.folder(root, chapter), "results", "optimum.json")] + sorted(set(sources)))
 
 
 def designs(root):
     """{design: (its results file, the row of its cloud)} for the three designs of the README: now, the D2 line with the second tone on the EOM (chapter 13); model, the D1 line
     without a pump near zero field (chapter 11 at the settings of chapter 10); later, the D1 line with a pump at 780 nm at the clock field (chapter 12)"""
     from . import optimize as O
-    at = lambda chapter, name: (os.path.join(root, chapter, "results", name), O.load(os.path.join(root, chapter, "results"), name))
+    at = lambda chapter, name: (os.path.join(places.folder(root, chapter), "results", name), O.load(os.path.join(places.folder(root, chapter), "results"), name))
     p13, q13 = at("13_second_drive", "final.json")
     p11, q11 = at("11_d2_line", "cloud.json")
     p12, q12 = at("12_pump_laser", "final.json")
@@ -1970,13 +1970,13 @@ def headline_figure(root):
     import textwrap
     from . import optimize as O
     rows = []
-    for chapter in sorted(d for d in os.listdir(root) if d[:2].isdigit() and os.path.isdir(os.path.join(root, d))):
-        path = os.path.join(root, chapter, "results", "optimum.json")
+    for chapter in places.numbered(root):
+        path = os.path.join(places.folder(root, chapter), "results", "optimum.json")
         if os.path.exists(path):
             o = O.load(os.path.dirname(path), "optimum.json")
             r = o["refinement"]
             first = r.get("first_start", r["path"][0]) if "path" in r else None
-            with open(os.path.join(root, chapter, "README.md"), encoding="utf-8") as f:
+            with open(os.path.join(places.folder(root, chapter), "README.md"), encoding="utf-8") as f:
                 title = f.readline().lstrip("# ").strip().split(". ", 1)[1]
             cloud = is_cloud(root, chapter)
             prev = os.path.join(os.path.dirname(path), "previous.json")     # the previous optimum evaluated in this model, when stored
@@ -2034,12 +2034,12 @@ def tracking_rows(root, name="optimum.json"):
     import re
     from . import optimize as O
     rows = []
-    for chapter in sorted(d for d in os.listdir(root) if d[:2].isdigit() and os.path.isdir(os.path.join(root, d))):
-        path = os.path.join(root, chapter, "results", name)
+    for chapter in places.numbered(root):
+        path = os.path.join(places.folder(root, chapter), "results", name)
         if not os.path.exists(path):
             continue
         o = O.load(os.path.dirname(path), name)
-        with open(os.path.join(root, chapter, "run.py"), encoding="utf-8") as f:
+        with open(os.path.join(places.folder(root, chapter), "run.py"), encoding="utf-8") as f:
             m = re.search(r"^PROBLEM\.frozen\s*=\s*\(([\d,\s]*)\)", f.read(), re.M)
         coords = o.get("coordinates") or []
         frozen = {coords[int(i)] for i in m.group(1).split(",") if i.strip()} if m else set()

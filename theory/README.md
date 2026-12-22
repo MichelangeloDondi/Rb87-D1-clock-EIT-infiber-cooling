@@ -1,7 +1,7 @@
 # Theory
 
 <!-- begin nav -->
-[All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Motivation and the two-level atom →](two_level_atom.md)
+[All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [Motivation and the two-level atom →](two_level_atom.md)
 <!-- end nav -->
 
 The theory derives cooling by electromagnetically induced transparency (EIT) of the axial motion of ⁸⁷Rb on the D1 line. It has six steps for a reader who knows the two-level atom and has not met EIT. Each closed form is written once in [`core/dressed.py`](../core/dressed.py), derived in the [appendix](APPENDIX.md) and checked against an exact computation ([validation](VALIDATION.md)).

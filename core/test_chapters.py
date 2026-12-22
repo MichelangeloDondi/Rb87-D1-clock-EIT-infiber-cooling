@@ -16,6 +16,7 @@ import shutil
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core.checks import report, finish
+from core import places  # noqa: E402
 from core.pages import PART_PAGES, THEORY, part_pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -303,7 +304,7 @@ shutil.rmtree(os.path.dirname(plant))
 report("the structure test refuses a theory whose pages keep the number 0 in their titles, and accepts them titled as the theory",
        len(found) == 4 and not titled, "; ".join(found + titled))
 
-for chapter in [THEORY] + sorted(d for d in os.listdir(ROOT) if d[:2].isdigit() and os.path.isdir(os.path.join(ROOT, d))):
-    found = problems(os.path.join(ROOT, chapter))
+for chapter in [THEORY] + places.numbered(ROOT):
+    found = problems(places.folder(ROOT, chapter))
     report("%s uses the shared code and the layout" % chapter, not found, "; ".join(found))
 finish()

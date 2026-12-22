@@ -15,7 +15,7 @@ sys.path.insert(0, ROOT)
 import numpy as np                                                 # noqa: E402
 from scipy.special import j1, jn_zeros                             # noqa: E402
 import config                                                      # noqa: E402
-from core import cloud, constants as k, d1, ensemble, trap       # noqa: E402
+from core import cloud, constants as k, d1, ensemble, places, trap       # noqa: E402
 
 OUT = os.path.join(ROOT, "images", "estimates.json")
 ATOMS, TIME_S = 10000, 0.01
@@ -86,7 +86,7 @@ def vector_field_mG(circularity=0.01):
 def light_force():
     """the largest ratio of the radial force of the cooling light on an atom in |1,-1> to that of the lattice at the optimum of chapter 10: the light
     shift of |1,-1> against the depth, since both follow the intensity profile"""
-    x = json.load(open(os.path.join(ROOT, "10_trajectories", "results", "optimum.json"), encoding="utf-8"))["refinement"]["x"]
+    x = json.load(open(os.path.join(places.folder(ROOT, "10_trajectories"), "results", "optimum.json"), encoding="utf-8"))["refinement"]["x"]
     p = ensemble.problem("D1")
     s = p.settings(np.array(x, float))
     M = p.model_at(s.B_G)

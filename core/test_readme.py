@@ -14,7 +14,7 @@ for page, (blocks, values) in pages.root_content(ROOT).items():          # the R
     report("the generated tables and numbers of %s are those of the results" % page, not problems, ", ".join(problems))
 missing = pages.root_missing(ROOT)
 report("every generated table and number of the README content is on one of its pages", not missing, ", ".join(missing))
-problems = pages.check(os.path.join(ROOT, "DESIGN.md"), *pages.design_content(ROOT))
+problems = pages.check(os.path.join(ROOT, "docs", "DESIGN.md"), *pages.design_content(ROOT))
 report("the numbers of DESIGN.md are those of the results of chapter 7 and of core.trap", not problems, "; ".join(problems))
 parts, mixed = pages.PARTS, pages.PARTS[-1]                             # a part that mixes a chapter folder with planned chapters
 pages.PARTS = parts[:-1] + ((mixed[0], mixed[1], ("10_trajectories",) + tuple(mixed[2])),)

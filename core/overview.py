@@ -10,7 +10,7 @@ import os
 import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.patches import Ellipse, FancyBboxPatch, Rectangle
-from . import optimize as O, structure, style, trap
+from . import optimize as O, places, structure, style, trap
 from . import level_scheme as LS
 from .figures import _sci_text, designs, optics_axes, save
 
@@ -22,7 +22,7 @@ DESIGNS = {"now": "to build now, on the D2 line", "model": "the model system, on
 
 
 def _load(root, chapter, name):
-    return O.load(os.path.join(root, chapter, "results"), name)
+    return O.load(os.path.join(places.folder(root, chapter), "results"), name)
 
 
 def field_errors(root):
@@ -98,7 +98,7 @@ def designs_figure(root):
     style.panel(bx, "d", y=1.04)
     fig.legend([Line2D([], [], color=style.COLOR[t], lw=1.1, ls=style.DASHED if t in ("F = 2 repumper", "probe") else "-") for t, _ in names], [n for _, n in names], loc="lower left",
                bbox_to_anchor=(0.655, 0.0), ncol=2, handlelength=2.0, columnspacing=1.0, **SMALL)
-    sources = [p for p, _ in designs(root).values()] + [os.path.join(root, c, "results", n) for c, n in (("13_second_drive", "field.json"), ("11_d2_line", "cloud_field.json"), ("12_pump_laser", "field.json"))]
+    sources = [p for p, _ in designs(root).values()] + [os.path.join(places.folder(root, c), "results", n) for c, n in (("13_second_drive", "field.json"), ("11_d2_line", "cloud_field.json"), ("12_pump_laser", "field.json"))]
     save(fig, os.path.join(root, "images"), "designs", sorted(set(sources)))
 
 
@@ -147,7 +147,7 @@ def clouds_figure(root):
     style.panel(ax, "a", y=1.02)
     style.panel(bx, "b", y=1.02)
     save(fig, os.path.join(root, "images"), "clouds", [os.path.join(root, "images", "thermometry_clouds.json")] + [
-        os.path.join(root, c, "results", n) for c, n in (("11_d2_line", "cloud.json"), ("12_pump_laser", "final.json"), ("13_second_drive", "final.json"))])
+        os.path.join(places.folder(root, c), "results", n) for c, n in (("11_d2_line", "cloud.json"), ("12_pump_laser", "final.json"), ("13_second_drive", "final.json"))])
 
 
 CASES = (("mode radius", ("mode radius 17 µm", "17 µm"), ("mode radius 21 µm", "21 µm")), ("lattice power", ("lattice power × 0.8", "× 0.8"), ("lattice power × 1.25", "× 1.25")),
@@ -222,7 +222,7 @@ def limits_figure(root):
     head = dict(transform=ax.transAxes, va="bottom", fontsize=style.TEXT_MIN_PT + 1)
     ax.text(-0.012, 1.03, "source of the residual heat", ha="right", **head)
     ax.text(1.05, 1.03, "what removes it", ha="left", **head)
-    save(fig, os.path.join(root, "images"), "limits", [os.path.join(root, "images", "optics.json")] + [os.path.join(root, c, "results", f) for c, f in (
+    save(fig, os.path.join(root, "images"), "limits", [os.path.join(root, "images", "optics.json")] + [os.path.join(places.folder(root, c), "results", f) for c, f in (
         ("06_second_dark_state", "optimum.json"), ("07_f1_interference", "optimum.json"), ("07_f1_interference", "previous.json"), ("07_f1_interference", "field.json"),
         ("10_trajectories", "optimum.json"), ("11_d2_line", "minima.json"))])
 
@@ -358,7 +358,7 @@ TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\n
 
 def chapters_figure(root):
     """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row and the moving cloud in the second"""
-    chapters = sorted(d for d in os.listdir(root) if d[:2].isdigit() and os.path.exists(os.path.join(root, d, "README.md")) and d[3:] in ICONS)
+    chapters = [d for d in places.numbered(root) if d[3:] in ICONS]
     rows = [chapters[:7], chapters[7:]]
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 8.8 * style.CM))
     style.setup()
@@ -372,7 +372,7 @@ def chapters_figure(root):
         page.text(0.35, y0 + 3.86, name, ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1.5)
         for j, c in enumerate(row):
             x0 = 0.35 + 2.46 * j
-            results = os.path.join(root, c, "results")
+            results = os.path.join(places.folder(root, c), "results")
             source = next(p for p in (os.path.join(results, "headline.json"), os.path.join(results, "optimum.json")) if os.path.exists(p))
             sources.append(source)
             with open(source, encoding="utf-8") as f:
@@ -418,7 +418,7 @@ def lines_figure(root):
         ax.set_xticklabels(["−3", "−2", "−1", "0", "+1", "+2", "+3"])
         style.panel(ax, "ab"[j], y=1.02)
     axs[0].set_ylabel("frequency from F′ = 2 (MHz)")
-    save(fig, os.path.join(root, "images"), "lines", [os.path.join(root, "11_d2_line", "results", "minima.json")])
+    save(fig, os.path.join(root, "images"), "lines", [os.path.join(places.folder(root, "11_d2_line"), "results", "minima.json")])
 
 
 def optics_figure(root):
@@ -427,4 +427,4 @@ def optics_figure(root):
     style.setup()
     ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
     optics_axes(ax, root)
-    save(fig, os.path.join(root, "images"), "optics_path", [os.path.join(root, "13_second_drive", "results", "final.json")])
+    save(fig, os.path.join(root, "images"), "optics_path", [os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")])

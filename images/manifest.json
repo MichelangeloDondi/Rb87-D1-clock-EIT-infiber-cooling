@@ -1,35 +1,35 @@
 {
  "concept": {
-  "../07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
-  "../11_d2_line/results/cloud.json": "0986b7a3176988522c3ff4c5d3d7bad9825a31b4080208c9e65cd4594f6bdaba",
-  "../12_pump_laser/results/final.json": "900832a23e10190733d8c8682dd3b177875dd5d243b3d3f6543dd1dd9b216c80",
-  "../13_second_drive/results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9"
+  "../chapters/07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
+  "../chapters/11_d2_line/results/cloud.json": "0986b7a3176988522c3ff4c5d3d7bad9825a31b4080208c9e65cd4594f6bdaba",
+  "../chapters/12_pump_laser/results/final.json": "900832a23e10190733d8c8682dd3b177875dd5d243b3d3f6543dd1dd9b216c80",
+  "../chapters/13_second_drive/results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9"
  },
  "headline": {
-  "../01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
-  "../02_lattice_motion/results/optimum.json": "9c437450fbacab0554357d840022ab4d9fccc730efd9ffa71b15f10f2def13b3",
-  "../02_lattice_motion/results/previous.json": "1f7a2be906068c0760a4547a525827012fe3ac1a425cb302c8adc0c14b22dd85",
-  "../03_d1_manifold/results/optimum.json": "968c4cd2f7c986128c00dc713d8738566bd50028a3afef5c32cb15c26af2665e",
-  "../03_d1_manifold/results/previous.json": "2b74e31971034948210547c29589bb9289dbedea21a105f74632ee39a07b405f",
-  "../04_eom_aom/results/optimum.json": "c5d856155115355d1657bb8b4697bb49bce53157c8f89dcb19bfbe51a16d517a",
-  "../04_eom_aom/results/previous.json": "7b3df420ebab9788ffb21ba7b2712707ebd0990d102adb44d0757c3671ae30d7",
-  "../05_stark_zeeman/results/optimum.json": "800930b0d5c38e2dbfe56cda71aab3054cafbf919863c8097ca0ebd115075b21",
-  "../05_stark_zeeman/results/previous.json": "7850dac46fbdbb1a7ca0a23304e47ed0227e5c686097f7b211d02bb4daaf6cac",
-  "../06_second_dark_state/results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
-  "../06_second_dark_state/results/previous.json": "1ad9b3d5c2ee17de35fee0c264b5571f2efcf273b023310e06f2bb59fe466cea",
-  "../07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
-  "../07_f1_interference/results/previous.json": "aa3ab40971d28d1ded3c6a645c37a8852ee4adbb694376c5d6d26de3a3fe6375",
-  "../08_cloud/results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9",
-  "../08_cloud/results/previous.json": "c9b3dc7c2d97f960e973ef2bf63027ac83291bccad14bb0e9e430a9d4126a010",
-  "../09_radial_motion/results/optimum.json": "c918aad2d5306e2ff4eb79f2e4c5f77e168a073b5cd1a0cd71ff5080d13fc92a",
-  "../09_radial_motion/results/previous.json": "7e6552a729f320c1140d4b056727c0a19d5910689bc3bae4fa2484f618d59cdb",
-  "../10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d",
-  "../10_trajectories/results/previous.json": "cf11909a9171d654e713c14c054414bc62c00aba9e8d84283b87b14b2083101d"
+  "../chapters/01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
+  "../chapters/02_lattice_motion/results/optimum.json": "9c437450fbacab0554357d840022ab4d9fccc730efd9ffa71b15f10f2def13b3",
+  "../chapters/02_lattice_motion/results/previous.json": "1f7a2be906068c0760a4547a525827012fe3ac1a425cb302c8adc0c14b22dd85",
+  "../chapters/03_d1_manifold/results/optimum.json": "968c4cd2f7c986128c00dc713d8738566bd50028a3afef5c32cb15c26af2665e",
+  "../chapters/03_d1_manifold/results/previous.json": "2b74e31971034948210547c29589bb9289dbedea21a105f74632ee39a07b405f",
+  "../chapters/04_eom_aom/results/optimum.json": "c5d856155115355d1657bb8b4697bb49bce53157c8f89dcb19bfbe51a16d517a",
+  "../chapters/04_eom_aom/results/previous.json": "7b3df420ebab9788ffb21ba7b2712707ebd0990d102adb44d0757c3671ae30d7",
+  "../chapters/05_stark_zeeman/results/optimum.json": "800930b0d5c38e2dbfe56cda71aab3054cafbf919863c8097ca0ebd115075b21",
+  "../chapters/05_stark_zeeman/results/previous.json": "7850dac46fbdbb1a7ca0a23304e47ed0227e5c686097f7b211d02bb4daaf6cac",
+  "../chapters/06_second_dark_state/results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
+  "../chapters/06_second_dark_state/results/previous.json": "1ad9b3d5c2ee17de35fee0c264b5571f2efcf273b023310e06f2bb59fe466cea",
+  "../chapters/07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
+  "../chapters/07_f1_interference/results/previous.json": "aa3ab40971d28d1ded3c6a645c37a8852ee4adbb694376c5d6d26de3a3fe6375",
+  "../chapters/08_cloud/results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9",
+  "../chapters/08_cloud/results/previous.json": "c9b3dc7c2d97f960e973ef2bf63027ac83291bccad14bb0e9e430a9d4126a010",
+  "../chapters/09_radial_motion/results/optimum.json": "c918aad2d5306e2ff4eb79f2e4c5f77e168a073b5cd1a0cd71ff5080d13fc92a",
+  "../chapters/09_radial_motion/results/previous.json": "7e6552a729f320c1140d4b056727c0a19d5910689bc3bae4fa2484f618d59cdb",
+  "../chapters/10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d",
+  "../chapters/10_trajectories/results/previous.json": "cf11909a9171d654e713c14c054414bc62c00aba9e8d84283b87b14b2083101d"
  },
  "modulator_aom": {},
  "modulator_eom": {
-  "../07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
-  "../08_cloud/results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9"
+  "../chapters/07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
+  "../chapters/08_cloud/results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9"
  },
  "optics_field": {
   "../tools/optics_results/present/optimum.json": "47c616441db91f54113b5dbda728def56498e2d95413d61c8979fa12fe2bb79e",
@@ -51,49 +51,49 @@
   "optics.json": "f67aa57b6ed8a1c4de91dd99a2b504b01a3987cbd5c29b34f98230f72b465da8"
  },
  "setup": {
-  "../13_second_drive/results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9"
+  "../chapters/13_second_drive/results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9"
  },
  "thermometry": {
-  "../10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d",
-  "../10_trajectories/results/trajectories.json": "1a2f3158b41c82aefac3fa4bd0e1b6cc75c6727d94839683aed51695887ba9e1",
+  "../chapters/10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d",
+  "../chapters/10_trajectories/results/trajectories.json": "1a2f3158b41c82aefac3fa4bd0e1b6cc75c6727d94839683aed51695887ba9e1",
   "thermometry.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08"
  },
  "thermometry_reach": {
-  "../10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d",
-  "../10_trajectories/results/trajectories.json": "1a2f3158b41c82aefac3fa4bd0e1b6cc75c6727d94839683aed51695887ba9e1",
+  "../chapters/10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d",
+  "../chapters/10_trajectories/results/trajectories.json": "1a2f3158b41c82aefac3fa4bd0e1b6cc75c6727d94839683aed51695887ba9e1",
   "thermometry.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08"
  },
  "thermometry_setup": {
   "thermometry.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08"
  },
  "tracking": {
-  "../01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
-  "../01_three_level/results/optimum_colder.json": "b584432db504028e65b017d640e6a8797176d08935b02a45dd6282df4e2fdc2b",
-  "../01_three_level/results/optimum_hotter.json": "29cebd55e84af7cea5087c4cf6424b73de920158d3d8321c3fde27ae47e50abe",
-  "../02_lattice_motion/results/optimum.json": "9c437450fbacab0554357d840022ab4d9fccc730efd9ffa71b15f10f2def13b3",
-  "../02_lattice_motion/results/optimum_colder.json": "72e6f652ea82587ee07324df96428b10249c7b915e30ae1baa4c769c9aa9311c",
-  "../02_lattice_motion/results/optimum_hotter.json": "cd0a9cd7aabf3507029546e21197995d7b755ef21dc5c8562def7b47e2c8f09d",
-  "../03_d1_manifold/results/optimum.json": "968c4cd2f7c986128c00dc713d8738566bd50028a3afef5c32cb15c26af2665e",
-  "../03_d1_manifold/results/optimum_colder.json": "fa21ae846bada88c6b508c813084c355f3b013850b2ef53a7565cb44c7fbbc93",
-  "../03_d1_manifold/results/optimum_hotter.json": "9af4478593f27fff115a536aed532a4ec680773644251dff515f99ba103ed296",
-  "../04_eom_aom/results/optimum.json": "c5d856155115355d1657bb8b4697bb49bce53157c8f89dcb19bfbe51a16d517a",
-  "../04_eom_aom/results/optimum_colder.json": "9f204feaa2b80d268ce4e1b9a59e3e30e4c8753e7415bae07f296aeec7c40ece",
-  "../04_eom_aom/results/optimum_hotter.json": "c497c2ad86093f704839f7efebb110d920889153eb7969735d8f715d0f265428",
-  "../05_stark_zeeman/results/optimum.json": "800930b0d5c38e2dbfe56cda71aab3054cafbf919863c8097ca0ebd115075b21",
-  "../05_stark_zeeman/results/optimum_colder.json": "d884714a4dc91421bded75178874eabbb4005986eebb1cf896338aaaedae83bc",
-  "../05_stark_zeeman/results/optimum_hotter.json": "c62969c3b9d7edc74b6d515b8ca8ec4bcabfe2e5288903574a0fd79211f20f8c",
-  "../06_second_dark_state/results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
-  "../06_second_dark_state/results/optimum_colder.json": "8e142e1c9b53b7c090c57fc08a46bace8620dc3a5f7049f2a5612d4d9684499e",
-  "../06_second_dark_state/results/optimum_highfield.json": "fc377a674aeb27a1a97967035d6f0417db069332d2be62406a4b7c1b810f14c5",
-  "../06_second_dark_state/results/optimum_hotter.json": "4b65eb1452514694e00d8580401622a17789cf11feb86a2d0b97dc2d8dcbe873",
-  "../07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
-  "../07_f1_interference/results/optimum_colder.json": "05f92504cd8358546b9f1bec6500b5e15d7fc02ca005102babb8332d5aae73af",
-  "../07_f1_interference/results/optimum_highfield.json": "b75b9f2cc3f585f2d569185cf56d9ed5fb99dc096f0c6c6734f79da92748d059",
-  "../07_f1_interference/results/optimum_hotter.json": "e4143a504076fcd007973563af415f3ac61612957e3391f54596fbf84043bbf0",
-  "../08_cloud/results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9",
-  "../08_cloud/results/optimum_highfield.json": "466168a9d1d7c53091776c0b978de11733fbb2e7dee045fc75c220224189c4ba",
-  "../09_radial_motion/results/optimum.json": "c918aad2d5306e2ff4eb79f2e4c5f77e168a073b5cd1a0cd71ff5080d13fc92a",
-  "../10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d"
+  "../chapters/01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
+  "../chapters/01_three_level/results/optimum_colder.json": "b584432db504028e65b017d640e6a8797176d08935b02a45dd6282df4e2fdc2b",
+  "../chapters/01_three_level/results/optimum_hotter.json": "29cebd55e84af7cea5087c4cf6424b73de920158d3d8321c3fde27ae47e50abe",
+  "../chapters/02_lattice_motion/results/optimum.json": "9c437450fbacab0554357d840022ab4d9fccc730efd9ffa71b15f10f2def13b3",
+  "../chapters/02_lattice_motion/results/optimum_colder.json": "72e6f652ea82587ee07324df96428b10249c7b915e30ae1baa4c769c9aa9311c",
+  "../chapters/02_lattice_motion/results/optimum_hotter.json": "cd0a9cd7aabf3507029546e21197995d7b755ef21dc5c8562def7b47e2c8f09d",
+  "../chapters/03_d1_manifold/results/optimum.json": "968c4cd2f7c986128c00dc713d8738566bd50028a3afef5c32cb15c26af2665e",
+  "../chapters/03_d1_manifold/results/optimum_colder.json": "fa21ae846bada88c6b508c813084c355f3b013850b2ef53a7565cb44c7fbbc93",
+  "../chapters/03_d1_manifold/results/optimum_hotter.json": "9af4478593f27fff115a536aed532a4ec680773644251dff515f99ba103ed296",
+  "../chapters/04_eom_aom/results/optimum.json": "c5d856155115355d1657bb8b4697bb49bce53157c8f89dcb19bfbe51a16d517a",
+  "../chapters/04_eom_aom/results/optimum_colder.json": "9f204feaa2b80d268ce4e1b9a59e3e30e4c8753e7415bae07f296aeec7c40ece",
+  "../chapters/04_eom_aom/results/optimum_hotter.json": "c497c2ad86093f704839f7efebb110d920889153eb7969735d8f715d0f265428",
+  "../chapters/05_stark_zeeman/results/optimum.json": "800930b0d5c38e2dbfe56cda71aab3054cafbf919863c8097ca0ebd115075b21",
+  "../chapters/05_stark_zeeman/results/optimum_colder.json": "d884714a4dc91421bded75178874eabbb4005986eebb1cf896338aaaedae83bc",
+  "../chapters/05_stark_zeeman/results/optimum_hotter.json": "c62969c3b9d7edc74b6d515b8ca8ec4bcabfe2e5288903574a0fd79211f20f8c",
+  "../chapters/06_second_dark_state/results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
+  "../chapters/06_second_dark_state/results/optimum_colder.json": "8e142e1c9b53b7c090c57fc08a46bace8620dc3a5f7049f2a5612d4d9684499e",
+  "../chapters/06_second_dark_state/results/optimum_highfield.json": "fc377a674aeb27a1a97967035d6f0417db069332d2be62406a4b7c1b810f14c5",
+  "../chapters/06_second_dark_state/results/optimum_hotter.json": "4b65eb1452514694e00d8580401622a17789cf11feb86a2d0b97dc2d8dcbe873",
+  "../chapters/07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
+  "../chapters/07_f1_interference/results/optimum_colder.json": "05f92504cd8358546b9f1bec6500b5e15d7fc02ca005102babb8332d5aae73af",
+  "../chapters/07_f1_interference/results/optimum_highfield.json": "b75b9f2cc3f585f2d569185cf56d9ed5fb99dc096f0c6c6734f79da92748d059",
+  "../chapters/07_f1_interference/results/optimum_hotter.json": "e4143a504076fcd007973563af415f3ac61612957e3391f54596fbf84043bbf0",
+  "../chapters/08_cloud/results/optimum.json": "bc845e8bec9bba91c4d8b7f23b5576fcc05c733423a8d07a6cfc6b40a3a9bdf9",
+  "../chapters/08_cloud/results/optimum_highfield.json": "466168a9d1d7c53091776c0b978de11733fbb2e7dee045fc75c220224189c4ba",
+  "../chapters/09_radial_motion/results/optimum.json": "c918aad2d5306e2ff4eb79f2e4c5f77e168a073b5cd1a0cd71ff5080d13fc92a",
+  "../chapters/10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d"
  },
  "worth": {
   "worth.json": "fd3663e4898e38226983155514363bfaf335f6fc34b6d818cac371f14056011d"

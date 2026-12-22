@@ -1,8 +1,8 @@
 # Optics of the cooling light on the fiber axis
 
-[← README](../README.md) · [Design choices](../DESIGN.md) · [Four-tone generation](MODULATORS.md) · [Index](../INDEX.md)
+[← README](../README.md) · [Design choices](DESIGN.md) · [Four-tone generation](MODULATORS.md) · [Index](INDEX.md)
 
-One laser, one fiber electro-optic modulator (EOM) and a back-reflection through an acousto-optic modulator (AOM) give the four tones of the cooling ([Design choices](../DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift)). This page locates the residual heating of these optics and computes how far other optics lower it. It searches four configurations of the light in the model of [chapter 7](../07_f1_interference/README.md), for one atom on the fiber axis. Each search starts from the optimum of chapter 7, where ⟨n⟩ after 10 ms is <!--v:op_n7-->5.2 × 10⁻³<!--/v-->. Two configurations add a dark-state pump. Each of them is compared with the same optics without the pump, searched from the same start. All results hold on the axis. [The last section](#open-questions-for-the-cloud) states what the cloud must answer.
+One laser, one fiber electro-optic modulator (EOM) and a back-reflection through an acousto-optic modulator (AOM) give the four tones of the cooling ([Design choices](DESIGN.md#back-reflection-and-the-acousto-optic-frequency-shift)). This page locates the residual heating of these optics and computes how far other optics lower it. It searches four configurations of the light in the model of [chapter 7](../chapters/07_f1_interference/README.md), for one atom on the fiber axis. Each search starts from the optimum of chapter 7, where ⟨n⟩ after 10 ms is <!--v:op_n7-->5.2 × 10⁻³<!--/v-->. Two configurations add a dark-state pump. Each of them is compared with the same optics without the pump, searched from the same start. All results hold on the axis. [The last section](#open-questions-for-the-cloud) states what the cloud must answer.
 
 ## Residual heating by ground sublevel
 
@@ -62,7 +62,7 @@ The table lists the four configurations and the hardware that each adds to the p
 
 The EOM of the split optics is driven at β = <!--v:op_b0-->2.405<!--/v-->, the first zero of J₀. Its carrier then vanishes. The shift of the control keeps it <!--v:op_shift-->80<!--/v--> MHz from any residual carrier. The two then form no Raman pair near resonance. The model keeps the orders |n| ≤ <!--v:op_orders-->3<!--/v--> of this EOM. In the present optics it keeps every line of the EOM above <!--v:op_floor-->1 × 10⁻³<!--/v--> of the amplitude of the laser. The model treats every pair of tones incoherently, apart from the probe and the control in the two Λ systems. Each evaluation therefore lists the pairs of tones within <!--v:op_secular-->5<!--/v--> MHz of a two-photon resonance between two ground sublevels. It refuses a pair whose Raman coupling exceeds <!--v:op_raman_max-->1<!--/v--> percent of that of the probe and the control on the clock pair. The test reads each pair alone. At the four optima the couplings of all the pairs near resonance sum to at most <!--v:op_raman_sum-->0.27<!--/v--> percent, so that their coherent sum also stays below the limit.
 
-Each configuration is searched over the seven settings of chapter 7 ([Table 7.3](../07_f1_interference/README.md#optimum-tolerances-and-initial-temperatures)). The two with the pump add its strength as an eighth setting and hold its frequency on |1,0⟩ → |1′,−1⟩. In the present optics this fixes the second drive near
+Each configuration is searched over the seven settings of chapter 7 ([Table 7.3](../chapters/07_f1_interference/README.md#optimum-tolerances-and-initial-temperatures)). The two with the pump add its strength as an eighth setting and hold its frequency on |1,0⟩ → |1′,−1⟩. In the present optics this fixes the second drive near
 
 ```math
 f_2 \approx \frac{\omega_\mathrm{hfs} - \omega'_\mathrm{hfs} - \Delta}{2\pi}. \qquad (1)
@@ -139,7 +139,7 @@ Fig. 20 gives ⟨n⟩ after 10 ms against the axial field from <!--v:op_B_from--
 
 *__Fig. 20. Cooling against the axial field.__ ⟨n⟩ after 10 ms from 200/30 µK at the optima of (a) the present optics and (b) the split optics, with the pump (solid) and without it (dashed). Filled circles: the frequencies and powers of the tones held at the optimum, with the pump following its transition. Open squares: the tones placed anew at each field, the only points beyond the clock field. The solid gray line marks the field of the optima and the dotted one the clock field.*
 
-<!--v:op_field_text-->Without the pump and with the tones held, ⟨n⟩ after 10 ms rises above 0.1 G to 24 to 42 times its value at the optimum. Near the field of the optima the second Λ system cools the atoms that decay into |1,0⟩ ([chapter 6](../06_second_dark_state/README.md)). Its two-photon resonance moves with the field, so that this cooling holds only near the field of the optima. The pump returns the atoms of |1,0⟩ and |1,+1⟩ to |1,−1⟩ at every field, since it follows its transition. With the pump following its transition and the other tones held, ⟨n⟩ stays within 3.2 times its value at the optimum from 1 mG to the clock field. Placing the tones anew changes ⟨n⟩ by at most 3.2 percent up to 0.5 G. At the clock field it lowers ⟨n⟩ with the pump to 3.9 × 10⁻³ in the present optics and 3.4 × 10⁻³ in the split optics. Both lie below the value of 5.2 × 10⁻³ at the optimum of chapter 7. Without the pump the tones placed anew show a second minimum where μ_B B/h reaches the detuning, near 33 G in the present optics and 35 G in the split optics. The optimum of chapter 7 at high field arises there too. On the fields of the scan ⟨n⟩ is there 1.96 and 2.5 times the optimum near zero field. With the pump it stays within 2.7 and 9.1 times its optimum up to 40 G. Above 50 G ⟨n⟩ rises steeply.<!--/v-->
+<!--v:op_field_text-->Without the pump and with the tones held, ⟨n⟩ after 10 ms rises above 0.1 G to 24 to 42 times its value at the optimum. Near the field of the optima the second Λ system cools the atoms that decay into |1,0⟩ ([chapter 6](../chapters/06_second_dark_state/README.md)). Its two-photon resonance moves with the field, so that this cooling holds only near the field of the optima. The pump returns the atoms of |1,0⟩ and |1,+1⟩ to |1,−1⟩ at every field, since it follows its transition. With the pump following its transition and the other tones held, ⟨n⟩ stays within 3.2 times its value at the optimum from 1 mG to the clock field. Placing the tones anew changes ⟨n⟩ by at most 3.2 percent up to 0.5 G. At the clock field it lowers ⟨n⟩ with the pump to 3.9 × 10⁻³ in the present optics and 3.4 × 10⁻³ in the split optics. Both lie below the value of 5.2 × 10⁻³ at the optimum of chapter 7. Without the pump the tones placed anew show a second minimum where μ_B B/h reaches the detuning, near 33 G in the present optics and 35 G in the split optics. The optimum of chapter 7 at high field arises there too. On the fields of the scan ⟨n⟩ is there 1.96 and 2.5 times the optimum near zero field. With the pump it stays within 2.7 and 9.1 times its optimum up to 40 G. Above 50 G ⟨n⟩ rises steeply.<!--/v-->
 
 ## Polarization purity at 10 dB
 
@@ -154,7 +154,7 @@ Every tone of the searches is purely σ⁺ or σ⁻ about the field. An extincti
 | Split optics with the pump | 1.4 × 10⁻³ | 4.0 × 10⁻² | 29 | dark-state pump | 880 |
 <!-- end optics_extinction -->
 
-The impurities raise ⟨n⟩ by a factor of <!--v:op_ext_present-->3.0<!--/v--> in the present optics and <!--v:op_ext_present_pump-->18<!--/v--> with the pump. The σ⁺ part of the pump excites |1,−1⟩ through |1′,0⟩ on resonance, at <!--v:op_ext_pump_rate-->820<!--/v--> s⁻¹ in the present optics. The pump therefore needs a purer polarization than the other tones. Impure polarizations also raised the cooling limit of a trapped ion by about a factor of 3, through scattering from a fourth level [5]. The impurities form up to <!--v:op_ext_pairs-->16<!--/v--> pairs of tones above the limit of the Raman coupling, which the model still treats incoherently. These factors are therefore estimates, since they omit the coherent coupling of the two polarizations. [The planned chapter on elliptical polarization](../planned/23_elliptical_polarization.md) computes it.
+The impurities raise ⟨n⟩ by a factor of <!--v:op_ext_present-->3.0<!--/v--> in the present optics and <!--v:op_ext_present_pump-->18<!--/v--> with the pump. The σ⁺ part of the pump excites |1,−1⟩ through |1′,0⟩ on resonance, at <!--v:op_ext_pump_rate-->820<!--/v--> s⁻¹ in the present optics. The pump therefore needs a purer polarization than the other tones. Impure polarizations also raised the cooling limit of a trapped ion by about a factor of 3, through scattering from a fourth level [5]. The impurities form up to <!--v:op_ext_pairs-->16<!--/v--> pairs of tones above the limit of the Raman coupling, which the model still treats incoherently. These factors are therefore estimates, since they omit the coherent coupling of the two polarizations. [The planned chapter on elliptical polarization](planned/23_elliptical_polarization.md) computes it.
 
 ## The pump from a second drive of the EOM
 
@@ -162,13 +162,13 @@ The pump of the split optics is one ideal tone. In the present optics the second
 
 ## Open questions for the cloud
 
-All results above hold for one atom on the fiber axis. In the cloud of chapters 8 to 10 the atoms spread across the core, where every Rabi frequency follows the guided mode. [Chapter 12](../12_pump_laser/README.md) and [chapter 13](../13_second_drive/README.md) carry the pump to the moving cloud. The planned chapters of the table carry the rest of this page there.
+All results above hold for one atom on the fiber axis. In the cloud of chapters 8 to 10 the atoms spread across the core, where every Rabi frequency follows the guided mode. [Chapter 12](../chapters/12_pump_laser/README.md) and [chapter 13](../chapters/13_second_drive/README.md) carry the pump to the moving cloud. The planned chapters of the table carry the rest of this page there.
 
 | Planned chapter | What it adds to this page |
 |---|---|
-| [15. The other sidebands of the EOM](../planned/15_modulator_sidebands.md) | the lines of the EOM with their phases |
-| [23. Elliptical polarization](../planned/23_elliptical_polarization.md) | the opposite polarization of each tone, coherently |
-| [24. Probe and control separated before the fiber](../planned/24_separated_probe_control.md) | other ways to separate the probe and the control before the fiber, against the split optics |
+| [15. The other sidebands of the EOM](planned/15_modulator_sidebands.md) | the lines of the EOM with their phases |
+| [23. Elliptical polarization](planned/23_elliptical_polarization.md) | the opposite polarization of each tone, coherently |
+| [24. Probe and control separated before the fiber](planned/24_separated_probe_control.md) | other ways to separate the probe and the control before the fiber, against the split optics |
 
 ## Reproduction
 

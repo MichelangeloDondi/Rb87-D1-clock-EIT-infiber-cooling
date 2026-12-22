@@ -1,7 +1,7 @@
 # Theory: The D1 line of ⁸⁷Rb
 
 <!-- begin nav -->
-[← Cooling rates, limit and dynamics](cooling_rates.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Magnetic-field optimization →](magnetic_field.md)
+[← Cooling rates, limit and dynamics](cooling_rates.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [Magnetic-field optimization →](magnetic_field.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -65,7 +65,7 @@ The probe is σ⁺ and drives |1, m⟩ → |F′, m + 1⟩. The control is σ⁻
 | probe | <!--v:dip_probe-->1/12<!--/v--> |
 | control | <!--v:dip_control-->1/4<!--/v--> |
 
-Each tone drives every other transition its polarization allows, to both excited hyperfine levels. Each transition has its own detuning, which Fig. 3.1 of [chapter 3](../03_d1_manifold/README.md#model-and-parameters) lists.
+Each tone drives every other transition its polarization allows, to both excited hyperfine levels. Each transition has its own detuning, which Fig. 3.1 of [chapter 3](../chapters/03_d1_manifold/README.md#model-and-parameters) lists.
 
 A field component B_t transverse to the fiber tilts the quantization axis by the angle θ_B = arctan(B_t/B) away from the beams. Along the field each beam then acquires a π component of relative amplitude sin θ_B/√2. It also acquires a component of the opposite circular polarization of relative amplitude sin²(θ_B/2). These components open transitions out of the dark state. Chapter 6 models a transverse field and computes the effect of field noise.
 
@@ -85,7 +85,7 @@ The excited state |2′,0⟩ decays to every ground sublevel it is coupled to by
 
 Two thirds of its decays leave the clock pair. The off-resonant excitation of the clock states by the other transitions of the tones adds further leaks, to every ground sublevel.
 
-The tones themselves bring most of these atoms back. The control drives |2,−1⟩, |2,0⟩ and |2,+2⟩ to F′ = 2 at nearly its detuning Δ. The probe drives |1,+1⟩ and |1,0⟩. No σ⁻ transition leaves |2,−2⟩. The F = 2 repumper empties it. This repumper is σ⁺ and tuned near the transitions from F = 2 to F′ = 1. The atoms that fall into |1,0⟩ meet the second Λ system of the probe and the control, |1,0⟩–|2′,+1⟩–|2,+2⟩. This system can cool them where they are ([Sect. T.20](magnetic_field.md#t20-the-second-λ-system)). Chapters 3 and 4 add the repumping tones and every eliminated coupling. [DESIGN.md](../DESIGN.md#sign-of-the-acousto-optic-frequency-shift) states which tone empties which sublevel at the optima.
+The tones themselves bring most of these atoms back. The control drives |2,−1⟩, |2,0⟩ and |2,+2⟩ to F′ = 2 at nearly its detuning Δ. The probe drives |1,+1⟩ and |1,0⟩. No σ⁻ transition leaves |2,−2⟩. The F = 2 repumper empties it. This repumper is σ⁺ and tuned near the transitions from F = 2 to F′ = 1. The atoms that fall into |1,0⟩ meet the second Λ system of the probe and the control, |1,0⟩–|2′,+1⟩–|2,+2⟩. This system can cool them where they are ([Sect. T.20](magnetic_field.md#t20-the-second-λ-system)). Chapters 3 and 4 add the repumping tones and every eliminated coupling. [DESIGN.md](../docs/DESIGN.md#sign-of-the-acousto-optic-frequency-shift) states which tone empties which sublevel at the optima.
 
 **Discussion.** Every leak costs heating: each photon scattered outside the dark state kicks the atom, and an atom outside the clock pair is not cooled until it returns. A good configuration either returns the leaked atoms quickly or cools them where they land. The two optima of the field found in chapters 6 and 7 are these two strategies (Sects. T.21 and T.22).
 
@@ -105,7 +105,7 @@ with α the scalar polarizabilities at the wavelength of the lattice. The table 
 | 5P₁/₂ | up by <!--v:U_excited-->20.10<!--/v--> MHz |
 | D1 transition | up by <!--v:U_D1-->31.29<!--/v--> MHz, equally for every pair of sublevels |
 
-Both levels have J = 1/2, so the electronic part of the polarizability has no tensor term. The vector term vanishes for the linear polarization of the lattice. The ground hyperfine interval changes by <!--v:U_hfs-->−0.67<!--/v--> kHz through the small dependence of the polarizability on F. A circular component A of the lattice polarization would split the ground sublevels as a field of A × <!--v:circ-->0.169<!--/v--> G along the fiber would ([Appendix A of chapter 5](../05_stark_zeeman/APPENDIX.md#a-hyperfine-zeeman-and-stark-terms)).
+Both levels have J = 1/2, so the electronic part of the polarizability has no tensor term. The vector term vanishes for the linear polarization of the lattice. The ground hyperfine interval changes by <!--v:U_hfs-->−0.67<!--/v--> kHz through the small dependence of the polarizability on F. A circular component A of the lattice polarization would split the ground sublevels as a field of A × <!--v:circ-->0.169<!--/v--> G along the fiber would ([Appendix A of chapter 5](../chapters/05_stark_zeeman/APPENDIX.md#a-hyperfine-zeeman-and-stark-terms)).
 
 **Discussion.** The lattice light moves every transition of the D1 line by the same amount. The detuning Δ absorbs this shift when it is referred to the shifted transition. The lattice light leaves the two-photon resonances almost unchanged. The shared code diagonalizes the hyperfine, Zeeman and Stark terms together for every computation and every figure from chapter 5 on.
 

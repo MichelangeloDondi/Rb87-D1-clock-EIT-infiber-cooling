@@ -1,7 +1,7 @@
 # Theory: Dark and dressed states of the Λ system
 
 <!-- begin nav -->
-[← Motivation and the two-level atom](two_level_atom.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [The motion and its sidebands →](motion.md)
+[← Motivation and the two-level atom](two_level_atom.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [The motion and its sidebands →](motion.md)
 <!-- end nav -->
 
 <!-- begin contents -->

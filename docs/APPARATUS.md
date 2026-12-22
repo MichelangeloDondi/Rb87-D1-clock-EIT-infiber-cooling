@@ -1,6 +1,6 @@
 # The apparatus and the guided mode
 
-[← README](../README.md) · [Approximations](APPROXIMATIONS.md) · [Measurements](MEASUREMENT.md) · [Index](../INDEX.md)
+[← README](../README.md) · [Approximations](APPROXIMATIONS.md) · [Measurements](MEASUREMENT.md) · [Index](INDEX.md)
 
 ## Optical lattice and atom loading
 

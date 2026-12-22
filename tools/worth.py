@@ -17,6 +17,7 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import numpy as np                                                 # noqa: E402
+from core import places                                            # noqa: E402
 
 OUT = os.path.join(ROOT, "images", "worth.json")
 CHAPTERS = ("04_eom_aom", "05_stark_zeeman", "06_second_dark_state", "07_f1_interference", "08_cloud", "09_radial_motion", "10_trajectories")
@@ -24,7 +25,7 @@ COUNT, CAMPAIGN = 4400, "worth"
 
 
 def optimum(chapter):
-    with open(os.path.join(ROOT, chapter, "results", "optimum.json"), encoding="utf-8") as f:
+    with open(os.path.join(places.folder(ROOT, chapter), "results", "optimum.json"), encoding="utf-8") as f:
         return json.load(f)
 
 

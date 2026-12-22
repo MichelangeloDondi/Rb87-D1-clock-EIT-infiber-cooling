@@ -1,7 +1,7 @@
 # Theory: Four paths in two Λ systems
 
 <!-- begin nav -->
-[← Magnetic-field optimization](magnetic_field.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [1. Three-level model →](../01_three_level/README.md)
+[← Magnetic-field optimization](magnetic_field.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [1. Three-level model →](../chapters/01_three_level/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -33,7 +33,7 @@ The signs follow from the electron and the nucleus. In the basis |m_J′⟩|m_I�
 
 ![The couplings of the two Λ systems](images/fig11_paths_scheme.png)
 
-*__Fig. T.11. The four paths of the probe and the control.__ The ground and excited sublevels of the clock (a) and the second (b) Λ system. The couplings of the probe (dashed) and of the control (solid) are labeled with their dipole matrix elements. The probe propagates along −z and the control along +z. The unit is ⟨J = 1/2‖er‖J′ = 1/2⟩, from the diagonalization at zero field. The ratios κ_c and κ_p of the couplings through F′ = 1 to those through F′ = 2 are also given. The diagram shows the couplings and their signs. The energies of the sublevels are those of Fig. 3.1 of [chapter 3](../03_d1_manifold/README.md#model-and-parameters).*
+*__Fig. T.11. The four paths of the probe and the control.__ The ground and excited sublevels of the clock (a) and the second (b) Λ system. The couplings of the probe (dashed) and of the control (solid) are labeled with their dipole matrix elements. The probe propagates along −z and the control along +z. The unit is ⟨J = 1/2‖er‖J′ = 1/2⟩, from the diagonalization at zero field. The ratios κ_c and κ_p of the couplings through F′ = 1 to those through F′ = 2 are also given. The diagram shows the couplings and their signs. The energies of the sublevels are those of Fig. 3.1 of [chapter 3](../chapters/03_d1_manifold/README.md#model-and-parameters).*
 
 **Discussion.** Without the excited hyperfine splitting the probe and the control would excite two orthogonal states, |+1/2, −1/2⟩ and |−1/2, +1/2⟩. They would form no Λ system at all. The interference of EIT on the D1 line exists because the control is detuned from F′ = 2 by Δ, much less than ω′_hfs. One excited hyperfine level therefore dominates.
 
@@ -45,7 +45,7 @@ A ground superposition c₁|g₁⟩ + c₂|g₂⟩ is dark only if it is dark on
 \kappa_c = \kappa_p, \qquad (T.41)
 ```
 
-the same ratio of probe to control coupling on both paths. On the D1 line κ_c = −κ_p in the clock system and κ_c = −3κ_p in the second. The superposition dark on the path through F′ = 2 is therefore bright on the path through F′ = 1, where its two amplitudes add. For the clock system its excitation through |1′,0⟩ is twice the sum of the incoherent rates of its two components ([Appendix B of chapter 7](../07_f1_interference/APPENDIX.md#b-dark-state-on-f--1)). Neither system keeps an exact dark state.
+the same ratio of probe to control coupling on both paths. On the D1 line κ_c = −κ_p in the clock system and κ_c = −3κ_p in the second. The superposition dark on the path through F′ = 2 is therefore bright on the path through F′ = 1, where its two amplitudes add. For the clock system its excitation through |1′,0⟩ is twice the sum of the incoherent rates of its two components ([Appendix B of chapter 7](../chapters/07_f1_interference/APPENDIX.md#b-dark-state-on-f--1)). Neither system keeps an exact dark state.
 
 The two paths also share the two-photon coupling between the ground states. This is the amplitude of the Raman transition |g₁⟩ → |g₂⟩. It is a sum over the excited states of Ω_pΩ_c/2D for each, with its signs. With κ_cκ_p = −1 the path through F′ = 1 lowers it by the fraction Δ/(Δ + ω′_hfs). This is <!--v:raman_cut0-->23<!--/v--> percent at the detuning of Table T.1 and <!--v:raman_cut7-->5.3<!--/v--> percent at the optimum of chapter 7. For Δ ≫ ω′_hfs the two paths cancel and the Raman coupling vanishes.
 
@@ -110,7 +110,7 @@ The paths vanish at <!--v:path_zero2-->114.5<!--/v--> and <!--v:path_zero1-->488
 
 ## T.28 Closed forms of the Fano profiles of chapters 6 and 7
 
-Figures 6.5 and 7.5 show the clock system. Figs. 6.6 and 7.6 show both systems. They use the representation of Fig. T.5. The modulus of each amplitude is in units of S₀/2. The phase is that of the response −A. Both are against the offset ν of the probe from its frequency at the optimum. Their zero of ν is the probe at the optimum. The two-photon detuning of the clock pair is therefore ν + δ_eff. Here δ_eff is the two-photon detuning between the light-shifted clock states at the optimum ([Fano profile in chapter 6](../06_second_dark_state/README.md#fano-profile-and-the-two-λ-systems) and [Fano profile in chapter 7](../07_f1_interference/README.md#fano-profile-and-the-two-λ-systems)). Read them in this order. The first table gives the position of the minimum of the clock system (item 1).
+Figures 6.5 and 7.5 show the clock system. Figs. 6.6 and 7.6 show both systems. They use the representation of Fig. T.5. The modulus of each amplitude is in units of S₀/2. The phase is that of the response −A. Both are against the offset ν of the probe from its frequency at the optimum. Their zero of ν is the probe at the optimum. The two-photon detuning of the clock pair is therefore ν + δ_eff. Here δ_eff is the two-photon detuning between the light-shifted clock states at the optimum ([Fano profile in chapter 6](../chapters/06_second_dark_state/README.md#fano-profile-and-the-two-λ-systems) and [Fano profile in chapter 7](../chapters/07_f1_interference/README.md#fano-profile-and-the-two-λ-systems)). Read them in this order. The first table gives the position of the minimum of the clock system (item 1).
 
 | chapter | position ν of the minimum of the clock system |
 |---|---|
@@ -138,6 +138,6 @@ The second table gives the distance of the narrow peak above the minimum (item 3
 
 1. U. Fano, Phys. Rev. **124**, 1866 (1961).
 
-[Chapter 1](../01_three_level/README.md) solves the master equation without expanding the recoil in η and optimizes the settings for ⟨n⟩ after 10 ms.
+[Chapter 1](../chapters/01_three_level/README.md) solves the master equation without expanding the recoil in η and optimizes the settings for ⟨n⟩ after 10 ms.
 
 The derivations behind the theory are in its [appendix](APPENDIX.md), and its numerical checks in its [validation](VALIDATION.md).

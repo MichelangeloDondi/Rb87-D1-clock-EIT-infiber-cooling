@@ -36,7 +36,7 @@ import numpy as np
 from scipy.optimize import brentq
 from scipy.special import jv, jn_zeros
 
-from . import d1, trap, manifold as MF, threelevel as T
+from . import d1, places, trap, manifold as MF, threelevel as T
 
 Tone, G1, G2, E0, TWO_PI = d1.Tone, d1.G1, d1.G2, d1.E0, d1.TWO_PI
 CONFIGS = ("present", "present_pump", "split", "split_pump")
@@ -59,7 +59,7 @@ PUMP_START = 0.3                        # MHz: rabi0 of the dark-state pump at t
 PUMP_BOUNDS = (-3.0, float(np.log10(3.0)))     # log10 rabi0 of the pump (MHz)
 PUMP_STEP, PUMP_TOLERANCE = 0.25, 0.02  # the step and the tolerance of the eighth coordinate in the searches
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHAPTER7_OPTIMUM = os.path.join(ROOT, "07_f1_interference", "results", "optimum.json")
+CHAPTER7_OPTIMUM = os.path.join(places.folder(ROOT, "07_f1_interference"), "results", "optimum.json")
 
 
 def beta_for(ratio):

@@ -14,6 +14,7 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from core import places
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 # one thread of linear algebra per process, as in run.py, so that a check never competes with a computation for every core. The tests
@@ -52,11 +53,12 @@ if not only or "core" in only:
     for name in sorted(f for f in os.listdir(tools) if f.endswith(".py")):
         run("tools/" + name, os.path.join(tools, name), ROOT, "--self-test")
 # the theory first, then the numbered chapters NN_name
-for chapter in ["theory"] + sorted(d for d in os.listdir(ROOT) if d[:2].isdigit() and os.path.isdir(os.path.join(ROOT, d))):
+for chapter in ["theory"] + places.numbered(ROOT):
     if only and not any(chapter.startswith(o) for o in only):
         continue
-    if os.path.exists(os.path.join(ROOT, chapter, "checks.py")):
-        run(chapter if chapter == "theory" else "chapter " + chapter, "checks.py", os.path.join(ROOT, chapter))
+    folder = places.folder(ROOT, chapter)
+    if os.path.exists(os.path.join(folder, "checks.py")):
+        run(chapter if chapter == "theory" else "chapter " + chapter, "checks.py", folder)
 failed = 0
 with ThreadPoolExecutor(max(1, JOBS)) as pool:
     for bad, out in pool.map(result, tasks):

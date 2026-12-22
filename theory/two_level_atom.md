@@ -1,7 +1,7 @@
 # Theory: Motivation and the two-level atom
 
 <!-- begin nav -->
-[← Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [Dark and dressed states of the Λ system →](dark_states.md)
+[← Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [Dark and dressed states of the Λ system →](dark_states.md)
 <!-- end nav -->
 
 <!-- begin contents -->

@@ -1,6 +1,6 @@
 # Optima of the chapters
 
-[← README](../README.md) · [Index](../INDEX.md)
+[← README](../README.md) · [Index](INDEX.md)
 
 The table follows the optimum from chapter to chapter, with the value that the optimum of the previous chapter reaches in the model of each chapter and the main settings. [Fig. 10 of the README](../README.md#chapters) draws its first two columns. There the arrow and its factor give the gain from optimizing again. The step from a filled circle to the next open square is the cost of the refinement at fixed settings. In chapter 10 the search keeps the settings of chapter 9, and both columns give its run at these settings.
 
@@ -9,16 +9,16 @@ The README groups the chapters in eight parts. Each of the first four starts fro
 <!-- begin headline -->
 | chapter | ⟨n⟩ after 10 ms, optimum of the previous chapter | ⟨n⟩ after 10 ms, optimum | 1 − P₀ after 10 ms | Δ/2π (MHz) | Ω_p/Ω_c |
 |---|---|---|---|---|---|
-| [1. Three-level model](../01_three_level/README.md) | — | 1.0 × 10⁻⁴ | 7.7 × 10⁻⁵ | 244.1 | 0.0136 |
-| [2. Lattice-site motion](../02_lattice_motion/README.md) | 9.8 × 10⁻² | 8.3 × 10⁻⁴ | 5.6 × 10⁻⁴ | 104.1 | 0.0447 |
-| [3. D1 manifold](../03_d1_manifold/README.md) | 3.6 × 10⁻³ | 1.7 × 10⁻³ | 1.3 × 10⁻³ | 80.8 | 0.0527 |
-| [4. Single-laser tone generation](../04_eom_aom/README.md) | 1.5 × 10⁻¹ | 3.3 × 10⁻² | 2.2 × 10⁻² | 28.5 | 0.117 |
-| [5. Zeeman and Stark shifts](../05_stark_zeeman/README.md) | 2.6 × 10⁻² | 2.5 × 10⁻² | 1.8 × 10⁻² | 23.7 | 0.0948 |
-| [6. Second dark resonance](../06_second_dark_state/README.md) | 2.7 × 10⁻² | 5.0 × 10⁻³ | 4.5 × 10⁻³ | 49.0 | 0.0707 |
-| [7. F′ = 1 interference](../07_f1_interference/README.md) | 5.4 × 10⁻³ | 5.2 × 10⁻³ | 4.7 × 10⁻³ | 45.4 | 0.0689 |
-| [8. Frozen three-dimensional cloud](../08_cloud/README.md) | 1.1 | 1.0 × 10⁻¹ | 7.1 × 10⁻² | 32.4 | 0.252 |
-| [9. Radial motion](../09_radial_motion/README.md) | 7.0 × 10⁻² | 2.9 × 10⁻² | 2.1 × 10⁻² | 37.6 | 0.113 |
-| [10. Quantum trajectories](../10_trajectories/README.md) | (1.751 ± 0.036) × 10⁻² | (1.751 ± 0.036) × 10⁻² | 1.5 × 10⁻² | 37.6 | 0.113 |
+| [1. Three-level model](../chapters/01_three_level/README.md) | — | 1.0 × 10⁻⁴ | 7.7 × 10⁻⁵ | 244.1 | 0.0136 |
+| [2. Lattice-site motion](../chapters/02_lattice_motion/README.md) | 9.8 × 10⁻² | 8.3 × 10⁻⁴ | 5.6 × 10⁻⁴ | 104.1 | 0.0447 |
+| [3. D1 manifold](../chapters/03_d1_manifold/README.md) | 3.6 × 10⁻³ | 1.7 × 10⁻³ | 1.3 × 10⁻³ | 80.8 | 0.0527 |
+| [4. Single-laser tone generation](../chapters/04_eom_aom/README.md) | 1.5 × 10⁻¹ | 3.3 × 10⁻² | 2.2 × 10⁻² | 28.5 | 0.117 |
+| [5. Zeeman and Stark shifts](../chapters/05_stark_zeeman/README.md) | 2.6 × 10⁻² | 2.5 × 10⁻² | 1.8 × 10⁻² | 23.7 | 0.0948 |
+| [6. Second dark resonance](../chapters/06_second_dark_state/README.md) | 2.7 × 10⁻² | 5.0 × 10⁻³ | 4.5 × 10⁻³ | 49.0 | 0.0707 |
+| [7. F′ = 1 interference](../chapters/07_f1_interference/README.md) | 5.4 × 10⁻³ | 5.2 × 10⁻³ | 4.7 × 10⁻³ | 45.4 | 0.0689 |
+| [8. Frozen three-dimensional cloud](../chapters/08_cloud/README.md) | 1.1 | 1.0 × 10⁻¹ | 7.1 × 10⁻² | 32.4 | 0.252 |
+| [9. Radial motion](../chapters/09_radial_motion/README.md) | 7.0 × 10⁻² | 2.9 × 10⁻² | 2.1 × 10⁻² | 37.6 | 0.113 |
+| [10. Quantum trajectories](../chapters/10_trajectories/README.md) | (1.751 ± 0.036) × 10⁻² | (1.751 ± 0.036) × 10⁻² | 1.5 × 10⁻² | 37.6 | 0.113 |
 <!-- end headline -->
 
 *The two columns of ⟨n⟩ give its value after 10 ms from the default initial temperature. The first is at the optimum of the previous chapter evaluated in the model of this chapter. The second is at this chapter's own optimum. The difference measures the weight of the refinement. 1 − P₀ is the population outside the axial ground level after 10 ms at the optimum. The detuning Δ of the control from its transition is positive above resonance. The ratio Ω_p/Ω_c is that of the Rabi frequencies of the probe and the control. Up to chapter 7 the atom sits on the fiber axis. Chapters 8 and 9 give means over the cloud from the default initial temperature, and chapter 10 the mean of its trajectories with their standard error. Its search kept the settings of chapter 9, so that both columns give the trajectories there.*
@@ -51,14 +51,14 @@ Only the models that move the atoms find the right settings. The optimum of chap
 
 ## Frozen, orbit-averaged and trajectory models
 
-Each description has its own optimum. The three cool the same atoms. These are the radially bound atoms whose orbits stay inside the cut of the cloud, where the local depth falls to a tenth of its value on the axis. From the default initial temperature they are <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution in the core. Two groups of atoms count as lost. The atoms above the depth of the trap are <!--v:c9_unbound-->42.5<!--/v--> percent. The other group is the bound atoms whose orbits reach beyond the cut ([Appendix 8B](../08_cloud/APPENDIX.md#b-thermal-distribution-and-quadrature)).
+Each description has its own optimum. The three cool the same atoms. These are the radially bound atoms whose orbits stay inside the cut of the cloud, where the local depth falls to a tenth of its value on the axis. From the default initial temperature they are <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution in the core. Two groups of atoms count as lost. The atoms above the depth of the trap are <!--v:c9_unbound-->42.5<!--/v--> percent. The other group is the bound atoms whose orbits reach beyond the cut ([Appendix 8B](../chapters/08_cloud/APPENDIX.md#b-thermal-distribution-and-quadrature)).
 
 | Description | How the cloud cools |
 |---|---|
-| Frozen at thermal radial positions ([chapter 8](../08_cloud/README.md)) | The atoms cool as atoms at rest would. Each of them crosses the core tens of times in 10 ms |
-| With the radial motion ([chapter 9](../09_radial_motion/README.md)) | Each atom moves on its orbit under the radial force of its axial levels and cools at every instant as an atom at rest at its present position would |
-| As quantum trajectories with the transverse recoil of the photons ([chapter 10](../10_trajectories/README.md)) | The cloud is followed trajectory by trajectory |
+| Frozen at thermal radial positions ([chapter 8](../chapters/08_cloud/README.md)) | The atoms cool as atoms at rest would. Each of them crosses the core tens of times in 10 ms |
+| With the radial motion ([chapter 9](../chapters/09_radial_motion/README.md)) | Each atom moves on its orbit under the radial force of its axial levels and cools at every instant as an atom at rest at its present position would |
+| As quantum trajectories with the transverse recoil of the photons ([chapter 10](../chapters/10_trajectories/README.md)) | The cloud is followed trajectory by trajectory |
 
-With the radial motion the cloud cools from ⟨n⟩ = <!--v:c9_nstart-->2.50<!--/v--> to <!--v:c9_n10-->2.9 × 10⁻²<!--/v--> in 10 ms, with <!--v:c9_P0-->98 percent<!--/v--> in the axial ground level. At <!--v:c10_where-->the optimum of chapter 9 (its own search did not move it at a resolution of about 16 percent)<!--/v-->, the quantum trajectories cool the cloud to <!--v:c10_n10-->1.8 × 10⁻²<!--/v-->. The axial ground level holds <!--v:c10_P0-->99 percent<!--/v-->. There, ⟨n⟩ after 10 ms of chapter 9 lies <!--v:c10_qs-->68 percent above<!--/v--> that of the trajectories. The trajectories differ from chapter 9 in the state each atom carries, the force and the loss of atoms that enter shallower sites ([the comparison](../10_trajectories/README.md#validation-of-the-quasi-static-approximation)). They replace the description of chapter 9.
+With the radial motion the cloud cools from ⟨n⟩ = <!--v:c9_nstart-->2.50<!--/v--> to <!--v:c9_n10-->2.9 × 10⁻²<!--/v--> in 10 ms, with <!--v:c9_P0-->98 percent<!--/v--> in the axial ground level. At <!--v:c10_where-->the optimum of chapter 9 (its own search did not move it at a resolution of about 16 percent)<!--/v-->, the quantum trajectories cool the cloud to <!--v:c10_n10-->1.8 × 10⁻²<!--/v-->. The axial ground level holds <!--v:c10_P0-->99 percent<!--/v-->. There, ⟨n⟩ after 10 ms of chapter 9 lies <!--v:c10_qs-->68 percent above<!--/v--> that of the trajectories. The trajectories differ from chapter 9 in the state each atom carries, the force and the loss of atoms that enter shallower sites ([the comparison](../chapters/10_trajectories/README.md#validation-of-the-quasi-static-approximation)). They replace the description of chapter 9.
 
-Frozen across the core, the cloud reaches ⟨n⟩ = <!--v:c8_prev-->1.1<!--/v--> at the settings of one atom on the axis and <!--v:c8_n10-->1.0 × 10⁻¹<!--/v--> at its own optimum ([chapter 8](../08_cloud/README.md)). Engineering the guided light is therefore a later step of the design (Part VI), after Part IV.
+Frozen across the core, the cloud reaches ⟨n⟩ = <!--v:c8_prev-->1.1<!--/v--> at the settings of one atom on the axis and <!--v:c8_n10-->1.0 × 10⁻¹<!--/v--> at its own optimum ([chapter 8](../chapters/08_cloud/README.md)). Engineering the guided light is therefore a later step of the design (Part VI), after Part IV.

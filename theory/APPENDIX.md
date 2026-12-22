@@ -1,7 +1,7 @@
 # Theory appendix
 
 <!-- begin nav -->
-[Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [1. Three-level model →](../01_three_level/README.md)
+[Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [1. Three-level model →](../chapters/01_three_level/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

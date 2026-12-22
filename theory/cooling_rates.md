@@ -1,7 +1,7 @@
 # Theory: Cooling rates, limit and dynamics
 
 <!-- begin nav -->
-[← The motion and its sidebands](motion.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [The D1 line of ⁸⁷Rb →](d1_line.md)
+[← The motion and its sidebands](motion.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [The D1 line of ⁸⁷Rb →](d1_line.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -74,7 +74,7 @@ A stronger probe saturates the narrow resonance, and the cooling rate of the occ
 
 ## T.12 Analytical rates for the 1064 nm lattice
 
-[Table T.1](README.md) evaluates the closed forms for the lattice of this study ([Table 1.2 of chapter 1](../01_three_level/README.md#parameters)) at a detuning close to the optimum found in chapter 1. The table gives the values at these settings.
+[Table T.1](README.md) evaluates the closed forms for the lattice of this study ([Table 1.2 of chapter 1](../chapters/01_three_level/README.md#parameters)) at a detuning close to the optimum found in chapter 1. The table gives the values at these settings.
 
 | quantity | value |
 |---|---|
@@ -119,7 +119,7 @@ The closed forms rest on seven approximations, and a later chapter removes or te
 
 
 
-[Chapter 1](../01_three_level/README.md) solves the master equation of Eq. (T.18) with the exact recoil operator and a motional space truncated at convergence. It determines where the closed forms hold. It optimizes the settings for the occupation after a finite cooling time of 10 ms. The next pages carry the theory to the real atom.
+[Chapter 1](../chapters/01_three_level/README.md) solves the master equation of Eq. (T.18) with the exact recoil operator and a motional space truncated at convergence. It determines where the closed forms hold. It optimizes the settings for the occupation after a finite cooling time of 10 ms. The next pages carry the theory to the real atom.
 
 ## References
 
