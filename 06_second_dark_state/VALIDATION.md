@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [Axial-motion truncation](#axial-motion-truncation) · [Numerical routes](#numerical-routes) · [Refinement of the field and the two-photon detuning](#refinement-of-the-field-and-the-two-photon-detuning) · [Model approximations](#model-approximations) · [Reproduction](#reproduction)
+**Contents:** [Axial-motion truncation](#axial-motion-truncation) · [Numerical routes](#numerical-routes) · [Independent code](#independent-code) · [Refinement of the field and the two-photon detuning](#refinement-of-the-field-and-the-two-photon-detuning) · [Model approximations](#model-approximations) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 Each number of the chapter is compared with a refined computation or with a model that removes one of its approximations. The figures below are drawn from [`results/`](results) by [`plots.py`](plots.py), and [`checks.py`](checks.py) asserts every comparison. Unless stated otherwise, the values refer to the optimum for the initial temperature of 200/30 µK after 10 ms.
