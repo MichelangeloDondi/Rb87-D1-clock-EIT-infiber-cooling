@@ -1258,6 +1258,7 @@ def configurations_content(root):
                 rows.append((r, r["x"], r["name"], {"pump laser": "a second laser with its lock, coils for a few gauss",
                                                     "second tone on the EOM": "a synthesizer and a combiner, coils for a few gauss"}[r["name"]]))
         for r, x, pump, hardware in rows:
+            pump = pump + (" at %d nm" % {"D1": 795, "D2": 780}[line] if pump == "pump laser" else "")          # chapter 13 takes it on the line of the cooling light
             out.append("| %s, %s | %s | (%.1f ± %.1f) × 10⁻² | %.1f percent | %.0f MHz | %s |" % (
                 line, field(x[6]), pump, 100 * r["n_10ms"], 100 * r["sem"], 100 * r["lost_10ms"], abs(x[4]) / 2, hardware))
         best = min(rows, key=lambda q: q[0]["n_10ms"])
