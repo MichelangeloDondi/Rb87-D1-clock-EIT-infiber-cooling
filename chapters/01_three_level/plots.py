@@ -38,7 +38,7 @@ ANNOTATIONS = (LS.Annotation("axial motion", sublevels=(("ground", 1, (-1,)), ("
 CLAUSES = ["the axial levels n of each clock state"]
 ME, CF, RR = style.COLOR["master equation"], style.COLOR["closed form"], style.COLOR["reduced recoil"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("summary", "fano", "starts"), "details/MODEL.md": ("parameters",), "details/BENCHMARK.md": (),
+PAGES = {"README.md": ("fano", "starts"), "details/MODEL.md": ("parameters",), "details/BENCHMARK.md": (),
          "details/OPTIMUM.md": ("optimum", "starts_text"), "details/FANO.md": ("fano_text",)}
 # the figures that take the place of tables (core.figures and core.pages): their numbers and image names
 FIGURES = dict(starts=(7, "fig7_starts"), benchmark=(1, "figV1_benchmark"), slowest=(2, "figV2_slowest"), truncation=(3, "figV3_truncation"),
@@ -166,8 +166,7 @@ def page_content():
         readme.update({"n10_" + st: pages.nval(q["n_10ms"]), "Delta_" + st: "%.1f" % q["settings"]["Delta_MHz"],
                        "ratio_" + st: "%.4f" % q["settings"]["ratio"], "nstart_" + st: "%.3f" % q["nbar_start"],
                        "at_default_" + st: pages.sci(_at_default(st))})
-    blocks = dict(parameters=pages.par_table(CHAPTER, split=True), optimum=pages.optimum_table(o, split=True),
-                  summary=pages.summary_table(o, None, None, CHAPTER, extra=("tones",)))
+    blocks = dict(parameters=pages.par_table(CHAPTER, split=True), optimum=pages.optimum_table(o, split=True))
     blocks.update(pages.starts_block(optima, CHAPTER, *FIGURES["starts"]))
     blocks.update(pages.fano_block(spectrum.threelevel(optimize.settings_of(o["refinement"]), MODEL.motion), CHAPTER, 6, "fig6_fano", split=True))
     appendix = dict(power="%g" % (1e3 * config.TRAP_POWER_W), a_c="%.2f" % trap.core_radius_um(), w="%g" % config.MODE_RADIUS_UM,

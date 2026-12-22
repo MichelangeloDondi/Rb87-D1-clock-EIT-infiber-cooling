@@ -10,22 +10,6 @@ Chapters 3 to 6 eliminate the couplings to F′ = 1 adiabatically. This chapter 
 With the settings optimized for the initial temperature of 200/30 µK (radial/axial), the mean axial occupation ⟨n⟩ falls from 1.680 to 5.2 × 10⁻³ in 10 ms. After 10 ms 99.5 percent of the atoms are in the axial ground level. At the laser frequencies and the field of the optimum of chapter 6, the refinement of this chapter alone raises ⟨n⟩ after 10 ms by 8.4 percent. ⟨n⟩ after 10 ms goes from 5.0 × 10⁻³ to 5.4 × 10⁻³, and re-optimizing the settings brings it to 5.2 × 10⁻³ (Table 7.1).
 <!-- end result -->
 
-<!-- begin summary -->
-| | optimum of chapter 6 | optimum of chapter 7 |
-|---|---|---|
-| ⟨n⟩ after 10 ms, model of chapter 6 | 5.0 × 10⁻³ | — |
-| ⟨n⟩ after 10 ms, model of chapter 7 | 5.4 × 10⁻³ | 5.2 × 10⁻³ |
-| detuning of the control Δ/2π | 49.0 MHz | 45.4 MHz |
-| two-photon detuning of the tones δ/2π | +11.6 kHz | +24.8 kHz |
-| axial magnetic field B | +52 mG | +59 mG |
-| EOM: frequency f_EOM, index β | 7819 MHz, 0.341 | 7810 MHz, 0.333 |
-| frequency shift f_A of the AOM, its drive frequency \|f_A\|/2 | −984 MHz, 492 MHz | −975 MHz, 487 MHz |
-| back-reflection R | 0.50 | 0.50 |
-| forward power at the atoms | 0.129 µW | 0.125 µW |
-<!-- end summary -->
-
-*Table 7.1. The optima of chapters 6 and 7 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
-
 <!-- begin contents -->
 **Contents:** [Model and parameters](#model-and-parameters) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile and the two Λ systems](#fano-profile-and-the-two-λ-systems) · [Magnetic field](#magnetic-field) · [High-field optimum](#high-field-optimum) · [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) · [Temperature dependence of the optimum](#temperature-dependence-of-the-optimum) · [Initial internal state](#initial-internal-state) · [Search with the opposite sign of f_A](#search-with-the-opposite-sign-of-f_a)
 <!-- end contents -->
@@ -42,18 +26,10 @@ At the optimum the control is detuned to the blue by Δ/2π = <!--v:Delta-->45.4
 
 ![The D1 manifold with the paths through F′ = 1 at the optimum](images/fig1_scheme.png)
 
-*__Fig. 7.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ The optimum of [Table 7.3](#optimum-tolerances-and-initial-temperatures). (a) Both Λ systems of the probe and the control are coherent through both excited hyperfine levels. The clock pair runs through |2′,0⟩ and |1′,0⟩ (vermilion), and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple). Each system has the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The gray figures centered above the sublevels are their populations after 10 ms at the optimum. An excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it. Each tone also drives the other ground hyperfine level, several GHz from resonance. The model includes these couplings, which the legend names and the scheme does not draw. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right. The panels show the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them. The arrows are drawn with the slope they have in (a) and are therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of the table under (a). A label at the edge of a panel names a virtual level that lies beyond the panel. <!--v:annotations-->Red marks what this chapter adds: the paths through |1′,0⟩ and |1′,+1⟩, now coherent.<!--/v-->*
+*__Fig. 7.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ The optimum of [Table 7.1](#optimum-tolerances-and-initial-temperatures). (a) Both Λ systems of the probe and the control are coherent through both excited hyperfine levels. The clock pair runs through |2′,0⟩ and |1′,0⟩ (vermilion), and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple). Each system has the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The gray figures centered above the sublevels are their populations after 10 ms at the optimum. An excited sublevel outside the coherent Λ systems holds the population that the adiabatically eliminated couplings drive into it. Each tone also drives the other ground hyperfine level, several GHz from resonance. The model includes these couplings, which the legend names and the scheme does not draw. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right. The panels show the Zeeman splitting, the Stark shift of the lattice light (gray arrow), and the virtual levels of the tones with the arrows that reach them. The arrows are drawn with the slope they have in (a) and are therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of the table under (a). A label at the edge of a panel names a virtual level that lies beyond the panel. <!--v:annotations-->Red marks what this chapter adds: the paths through |1′,0⟩ and |1′,+1⟩, now coherent.<!--/v-->*
 
 <!-- begin transitions -->
-The visual cuts of Fig. 7.1 remove the D1 frequency and the ground hyperfine splitting. Their literature values carry their uncertainties in the last digits.
-
-| interval | value | measured by |
-|---|---|---|
-| D1 frequency | 377.107 463 380(11) THz | Barwood et al. [2] |
-| D1 wavelength in vacuum | 794.978 851 156(23) nm | from the frequency |
-| ground hyperfine splitting | 6.834 682 610 904 290(90) GHz | Bize et al. [3] |
-
-Tables 4 and 5 of Steck [1] give both values from these measurements.
+The visual cuts of Fig. 7.1 remove the D1 frequency and the ground hyperfine splitting. The frequency is 377.107 463 380(11) THz [2], which gives a vacuum wavelength of 794.978 851 156(23) nm. The splitting is 6.834 682 610 904 290(90) GHz [3]. Steck lists both values with these uncertainties in the last digits [1].
 
 1. D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025).
 2. G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991).
@@ -66,17 +42,18 @@ The rows without a letter in the table under the scheme are the couplings of the
 
 ### Parameters
 
-<!-- begin parameters -->
-| quantity | value | in this chapter |
-|---|---|---|
-| paths through F′ = 1, coherent | each Λ system also through \|1′,0⟩ or \|1′,+1⟩ | the master equation keeps both excited sublevels of each Λ system, and the two paths interfere |
-<!-- end parameters -->
+This chapter adds or changes the parameters below. Every other one keeps its value from the previous chapters, beginning with [Table 1.1](../01_three_level/README.md#parameters).
 
-*Table 7.2. The parameters that this chapter adds or changes. Every other parameter keeps its value from the previous chapters, beginning with [Table 1.2](../01_three_level/README.md#parameters).*
+<!-- begin parameters -->
+- Paths through F′ = 1, coherent: each Λ system also through |1′,0⟩ or |1′,+1⟩. The master equation keeps both excited sublevels of each Λ system, and the two paths interfere.
+<!-- end parameters -->
 
 ## Optimum, tolerances and initial temperatures
 
 ### Optimum
+
+<details>
+<summary><b>The settings of the optimum (Table 7.1)</b></summary>
 
 <!-- begin optimum -->
 | setting | value |
@@ -100,7 +77,9 @@ The rows without a letter in the table under the scheme are the couplings of the
 | stationary ⟨n⟩ | 4.5 × 10⁻³ |
 <!-- end optimum -->
 
-*Table 7.3. The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it.*
+*Table 7.1. The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it.*
+
+</details>
 
 ### Map
 
@@ -139,13 +118,7 @@ Fig. 7.4(c) follows the populations of the ground sublevels to 1 s. In the first
 
 The broad resonances (mostly |1′,0⟩ and |2′,0⟩) are the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel of the Λ system, which the control mixes with the excited state. The probe drives all of them from the same ground state and back. Their amplitudes therefore add before the rate is taken, and the resonances form a Fano profile (a, b). Below the narrow resonance its amplitude and that of the broad ones have nearly opposite phases (d). Where their moduli are equal they cancel (c), and the atom is dark. Above the narrow resonance its phase has turned by π. There the amplitudes add and the narrow peak appears. The best cancellation lies at ν/2π = +36.4 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.0 × 10⁻⁴. The rate S = −2 Im A is lowest at ν/2π = +5.1 kHz instead, where it is 4.8 × 10⁻⁵ S₀.
 
-The second Λ system is driven through |2′,+1⟩ and |1′,+1⟩. The table gives the narrow peak of each Λ system and its offset from the red sideband at +299.2 kHz (e).
-
-| | clock Λ system | second Λ system |
-|---|---|---|
-| offset from the red sideband | −0.1 kHz | +0.6 kHz |
-| width γ/2π (full width at half maximum) | 38.5 kHz, 6.7 × 10⁻³ Γ | 25.9 kHz |
-| excitation of the red sideband relative to the blue one | 834 | 481 |
+The narrow peak lies 0.1 kHz below the red sideband at +299.2 kHz (e). It is γ/2π = 38.5 kHz wide at half maximum, 6.7 × 10⁻³ Γ, and excites the red sideband 834 times more strongly than the blue one. The second Λ system is driven through |2′,+1⟩ and |1′,+1⟩. Its narrow peak lies 0.6 kHz above the red sideband, is 25.9 kHz wide and excites the red sideband 481 times more strongly than the blue one.
 <!-- end fano_text -->
 
 ### The two paths of each Λ system
@@ -155,31 +128,14 @@ The second Λ system is driven through |2′,+1⟩ and |1′,+1⟩. The table gi
 
 *__Fig. 7.6. The two Λ systems of the probe and the control at the optimum, in the representation of Fano.__ The colors are those of the level scheme: the clock system (vermilion) and the second system translated by one unit of m (purple). Each reaches its excited state through F′ = 2 and through F′ = 1. (a, b) The modulus of the amplitude of the path of each system through each excited sublevel and of their sum A(ν). The amplitude of a path is A_k(ν) = b_k[(ν − H)⁻¹b]_k with the Hamiltonian H and the probe couplings b of Eq. (1) of [`core/spectrum.py`](../../core/spectrum.py). The moduli are in units of S₀/2 of the probe transition of the clock system, around the carrier and the motional sidebands. (c, d) Their phases. (e) The spectrum S(ν) = −2 Im A(ν) of each system, and the sum of the two weighted by the populations of the systems after 10 ms at the optimum. (f) The weighted rates pS/S₀ at the blue sideband, the carrier and the red sideband. Here p is the population of each system.*
 
-The probe and the control drive two Λ systems at once. These systems are the clock system |1,−1⟩–|2′,0⟩–|2,+1⟩ and the second system |1,0⟩–|2′,+1⟩–|2,+2⟩, the same three sublevels translated by one unit of m. Each reaches its excited state through two paths, through F′ = 2 and through F′ = 1. The two paths of one system start and end in the same ground sublevels: their amplitudes add before the rate is taken, and they interfere (a to d). The table gives the ratio of the probe to the control coupling on each path.
+The probe and the control drive two Λ systems at once. These systems are the clock system |1,−1⟩–|2′,0⟩–|2,+1⟩ and the second system |1,0⟩–|2′,+1⟩–|2,+2⟩, the same three sublevels translated by one unit of m. Each reaches its excited state through two paths, through F′ = 2 and through F′ = 1. The two paths of one system start and end in the same ground sublevels: their amplitudes add before the rate is taken, and they interfere (a to d). The ratio of the probe to the control coupling is +0.0689 for the clock system and +0.1462 for the second one on the path through F′ = 2. On the path through F′ = 1 it is −0.0689 and −0.0487. The two ratios of each system have opposite signs, so that no superposition of the two ground sublevels is dark on both paths. Without the decay of the F = 2 sublevel through the other tones, each path alone has an exact dark state. There 2|A|/S₀ falls to zero within the precision of the search (below 10⁻⁹). With both paths the sum falls at best to 9.9 × 10⁻⁵ for the clock system at ν/2π = +36.4 kHz. For the second system it falls to 8.8 × 10⁻⁵ at +118.4 kHz.
 
-| path | clock system | second system |
-|---|---|---|
-| through F′ = 2 | +0.0689 | +0.1462 |
-| through F′ = 1 | −0.0689 | −0.0487 |
-
-The two ratios of each system have opposite signs, so that no superposition of the two ground sublevels is dark on both paths. Without the decay of the F = 2 sublevel through the other tones, each path alone has an exact dark state. There 2|A|/S₀ falls to zero within the precision of the search (below 10⁻⁹). With both paths the sum falls at best to 9.9 × 10⁻⁵ for the clock system at ν/2π = +36.4 kHz. For the second system it falls to 8.8 × 10⁻⁵ at +118.4 kHz.
-
-Above the minimum of its sum each narrow amplitude turns by π and the narrow peak appears. The table compares the narrow peaks of the two systems (e).
-
-| | clock system | second system |
-|---|---|---|
-| dipole factor of the control leg | 1/4 | 1/6 |
-| shift of the narrow peak from the minimum by the control | 261 kHz | 181 kHz |
-| narrow peak ν/2π | +299.1 kHz | +299.8 kHz |
-| dipole factor of the probe leg | 1/12 | 1/4 |
-| height of the narrow peak | 0.89 S₀ | 2.67 S₀ |
-
-The control leg of the second system has the smaller dipole factor, and the control shifts its peak less. The offset of the two minima makes up the difference. Both narrow peaks therefore lie on the red sideband at +299.2 kHz. The probe leg of the second system has the larger dipole factor. Its peak is therefore higher, and each of its atoms is excited on the red sideband 3.0 times as fast.
+Above the minimum of its sum each narrow amplitude turns by π and the narrow peak appears (e). The control leg of the second system has the dipole factor 1/6, against 1/4 for the clock system. The control therefore shifts its peak less, by 181 kHz from the minimum against 261 kHz. The offset of the two minima makes up the difference. The narrow peaks lie at +299.1 kHz for the clock system and +299.8 kHz for the second one, both on the red sideband at +299.2 kHz. The probe leg of the second system has the dipole factor 1/4, against 1/12. Its peak is therefore higher, 2.67 S₀ against 0.89 S₀, and each of its atoms is excited on the red sideband 3.0 times as fast.
 
 With σ light and the field along the axis the two systems do not interfere. Their ground sublevels differ in m_F by an odd number, and a pair of σ couplings changes m_F by 0 or ±2 ([Sect. T.20](../../theory/magnetic_field.md#t20-the-second-λ-system)). An atom is thus in one system or the other, and their rates add. The weights are the populations of the systems after 10 ms, 0.83 and 0.15. An atom passes from one system to the other only through an excitation and a spontaneous emission. The second system gives 36 percent of the weighted rate on the red sideband, which cools. It gives 49 percent of the weighted rate on the blue sideband, which heats. The carrier lies 103 kHz from the lowest rate of the second system. At the carrier this system scatters 1.6 × 10⁻³ S₀ against 4.9 × 10⁻⁵ S₀ for the clock system and gives 86 percent of the weighted rate (f).
 <!-- end interference_text -->
 
-**Compared with chapter 6.** In chapter 6 the path through |1′,0⟩ is eliminated. The amplitude of the clock system without the decay of |2,+1⟩ then falls to <!--v:depth_closed_prev-->zero within the precision of the search (below 10⁻⁹)<!--/v-->. With the coherent path it falls at best to <!--v:depth_closed-->9.9 × 10⁻⁵<!--/v-->. The two coupling ratios of the clock system are <!--v:r2-->0.0689<!--/v--> through F′ = 2 and <!--v:r1-->−0.0689<!--/v--> through F′ = 1. They are equal in modulus and opposite in sign ([Appendix B](APPENDIX.md)), so that no superposition of |1,−1⟩ and |2,+1⟩ is dark on both paths. The residual stays small because the path through F′ = 1 lies <!--v:hfs-->816.66<!--/v--> MHz further from resonance.
+In chapter 6 the path through |1′,0⟩ is eliminated. The amplitude of the clock system without the decay of |2,+1⟩ then falls to <!--v:depth_closed_prev-->zero within the precision of the search (below 10⁻⁹)<!--/v-->. With the coherent path it falls at best to <!--v:depth_closed-->9.9 × 10⁻⁵<!--/v-->. The two coupling ratios of the clock system are <!--v:r2-->0.0689<!--/v--> through F′ = 2 and <!--v:r1-->−0.0689<!--/v--> through F′ = 1. They are equal in modulus and opposite in sign ([Appendix B](APPENDIX.md)), so that no superposition of |1,−1⟩ and |2,+1⟩ is dark on both paths. The residual stays small because the path through F′ = 1 lies <!--v:hfs-->816.66<!--/v--> MHz further from resonance.
 
 ## Magnetic field
 
@@ -190,34 +146,13 @@ With σ light and the field along the axis the two systems do not interfere. The
 
 *__Fig. 7.7. Cooling against the magnetic field.__ ⟨n⟩ after 10 ms from 200/30 µK at the settings of the optimum. (a) Along the fiber axis over ±4 G in steps of 0.25 G (dots), with the scans around the optimum merged. The dotted line marks the clock field of chapter 5, +3.229 G. There the clock transition is stationary in the field (it is not at the opposite sign). The star marks the optimum. (b) Along the axis within ±30 mG of the optimum, in steps of 1 mG. (c) Against a transverse field at the axial field of the optimum. The dotted line is ⟨n⟩ without it. (d) Averaged over a quasi-static Gaussian field noise against its rms. The noise is along the axis (filled) or isotropic with the same rms in each Cartesian component (open). The dotted line is ⟨n⟩ without noise. The dashed line is the same average at the other optimum of the search, B = +30.0 G.*
 
-Every scan and average of this section re-tunes the four tones at each field, as an experiment recalibrated at each field would. The dash-dotted curves hold the tones at their frequencies instead. Along the axis the field moves the two-photon resonance of the second Λ system against that of the clock pair by 1.40 MHz/G. The narrow peak of the second Λ system is γ/2π = 25.9 kHz wide at half maximum. The cooling therefore changes on a field scale of about 18 mG. The scans around the optimum resolve it in steps of 1 mG within ±30 mG and of 10 mG within ±250 mG. At the settings of the optimum, ⟨n⟩ after 10 ms for 1 G ≤ |B| ≤ 4 G is 18 to 32 times its value at the optimum field (Fig. 7.7a). Around the optimum at B = +0.059 G, the table gives the offsets of the field at which ⟨n⟩ reaches a multiple of its value (b).
-
-| ⟨n⟩ after 10 ms | offset below the optimum | offset above the optimum |
-|---|---|---|
-| 1.1 times its value | −10 mG | +10 mG |
-| 2 times its value | −40 mG | +27 mG |
+Every scan and average of this section re-tunes the four tones at each field, as an experiment recalibrated at each field would. The dash-dotted curves hold the tones at their frequencies instead. Along the axis the field moves the two-photon resonance of the second Λ system against that of the clock pair by 1.40 MHz/G. The narrow peak of the second Λ system is γ/2π = 25.9 kHz wide at half maximum. The cooling therefore changes on a field scale of about 18 mG. The scans around the optimum resolve it in steps of 1 mG within ±30 mG and of 10 mG within ±250 mG. At the settings of the optimum, ⟨n⟩ after 10 ms for 1 G ≤ |B| ≤ 4 G is 18 to 32 times its value at the optimum field (Fig. 7.7a). Around the optimum at B = +0.059 G, ⟨n⟩ reaches 1.1 times its value at offsets of −10 mG and +10 mG, and twice its value at −40 mG and +27 mG (b).
 
 A transverse field B_t tilts the quantization axis by arctan(B_t/|B|). Each beam is σ with respect to the fiber. With respect to the field it also has a π component and a component of the opposite σ. These components open transitions out of the dark state. In panel (c) a transverse field of 10 mG raises ⟨n⟩ after 10 ms by 4.4 percent, and one of 50 mG by a factor of 7.0.
 
-Field noise slower than the 10 ms of cooling is quasi-static for each atom, and the averages of panel (d) treat all noise in this way. Drifts over seconds to hours from the temperature and the currents of the laboratory are of this kind. A calibration of the field on the atoms removes them between runs, for instance by maximizing the cooling itself. Noise at the line frequency of 50 or 60 Hz changes the field within one cooling. For it the quasi-static average is an approximation. For scale, an unshielded laboratory typically shows field noise of order 1 to 10 mG at the line frequency. A magnetic shield with active stabilization brings it to the order of 0.1 mG or below. The averages span this range with the rms values 0.1, 0.3, 1, 3, 10, 30 mG. Up to 3 mG rms the averages lie within 2 percent of ⟨n⟩ at the exact field. At larger rms the table gives them as multiples of that value (d).
+Field noise slower than the 10 ms of cooling is quasi-static for each atom, and the averages of panel (d) treat all noise in this way. Drifts over seconds to hours from the temperature and the currents of the laboratory are of this kind. A calibration of the field on the atoms removes them between runs, for instance by maximizing the cooling itself. Noise at the line frequency of 50 or 60 Hz changes the field within one cooling. For it the quasi-static average is an approximation. For scale, an unshielded laboratory typically shows field noise of order 1 to 10 mG at the line frequency. A magnetic shield with active stabilization brings it to the order of 0.1 mG or below. The averages span this range with the rms values 0.1, 0.3, 1, 3, 10, 30 mG. Up to 3 mG rms the averages lie within 2 percent of ⟨n⟩ at the exact field. The average rises 1.11 times for a noise of 10 mG rms along the axis and 1.23 times for an isotropic one (d). The average rises 2.3 times for a noise of 30 mG rms along the axis and 6.9 times for an isotropic one. At the other optimum of the search at B = +30.0 G, the averages stay within 0.1 percent of their value at the smallest rms up to 30 mG rms (dashed).
 
-| rms of the noise | along the axis | isotropic |
-|---|---|---|
-| 10 mG | 1.11 | 1.23 |
-| 30 mG | 2.3 | 6.9 |
-
-At the other optimum of the search at B = +30.0 G, the averages stay within 0.1 percent of their value at the smallest rms up to 30 mG rms (dashed).
-
-The re-tuned control and probe keep their detunings from the shifted clock transitions. They also keep the two-photon detuning δ_eff between the light-shifted clock states. Noise faster than any recalibration leaves the tones at their laboratory frequencies instead. The tones may thus be held at their frequencies, powers and polarizations at the optimum (dash-dotted in b to d). ⟨n⟩ after 10 ms then differs from its re-tuned value by at most the amounts of the table.
-
-| with the tones held | largest difference of ⟨n⟩ after 10 ms |
-|---|---|
-| axial field within ±30 mG | 0.5 percent |
-| transverse field of up to 200 mG | 347 percent |
-| averages over a noise of up to 10 mG rms | 0.9 percent |
-| averages over a larger noise | 1.2 percent |
-
-Up to 10 mG rms the averages of panel (d) hold for both protocols. With the tones held and the field reversed to B = −0.059 G, ⟨n⟩ after 10 ms is 2.92 × 10⁻². This value is 5.6 times that at the optimum. The two-photon resonance of the second Λ system then lies on the other side of that of the clock pair ([Design choices](../../docs/DESIGN.md#sign-of-the-field)).
+The re-tuned control and probe keep their detunings from the shifted clock transitions. They also keep the two-photon detuning δ_eff between the light-shifted clock states. Noise faster than any recalibration leaves the tones at their laboratory frequencies instead. The tones may thus be held at their frequencies, powers and polarizations at the optimum (dash-dotted in b to d). ⟨n⟩ after 10 ms then differs from its re-tuned value by at most 0.5 percent for an axial field within ±30 mG of the optimum, and by up to 347 percent in a transverse field of 200 mG. The averages over the noise differ by at most 0.9 percent up to 10 mG rms and 1.2 percent beyond, so that the averages of panel (d) hold for both protocols. With the tones held and the field reversed to B = −0.059 G, ⟨n⟩ after 10 ms is 2.92 × 10⁻². This value is 5.6 times that at the optimum. The two-photon resonance of the second Λ system then lies on the other side of that of the clock pair ([Design choices](../../docs/DESIGN.md#sign-of-the-field)).
 <!-- end field_text -->
 
 <!--v:doubling_text-->With the tones held at their frequencies at the optimum, ⟨n⟩ after 10 ms doubles under a quasi-static field noise of 13.6 mG rms in each Cartesian component or 24.9 mG rms along the axis. In [chapter 6](../06_second_dark_state/README.md) the values are 13.4 and 25.2 mG. The paths through F′ = 1 thus change the tolerance to field noise by less than 2 percent. These tolerances are model estimates. With a field across the fiber the model keeps the axial emission pattern and computes 20 axial levels. The result is scaled by the ratio of the results with 46 and 20 levels at zero tilt ([Known limitations](../../docs/LIMITATIONS.md#effects-omitted-from-the-cooling-models)).<!--/v-->
@@ -225,17 +160,11 @@ Up to 10 mG rms the averages of panel (d) hold for both protocols. With the tone
 ## High-field optimum
 
 <!-- begin highfield -->
-The magnetic field has two optima, and the second one cools by another mechanism (Fig. 7.8a). The difference lies in what happens to the atoms that leave the clock pair:
+The magnetic field has two optima, and the second one cools by another mechanism (Fig. 7.8a). The difference lies in what happens to the atoms that leave the clock pair.
 
-* **Where the atoms leak.** The probe and the control excite the clock pair almost only to |2′,0⟩. Two times in three this state decays out of the clock pair into |1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. T.18](../../theory/d1_line.md#t18-leaks-out-of-the-clock-pair-and-repumpers)). There the clock Λ system no longer cools the atom, and the photons that return it to the clock pair heat it.
-* **Near zero field at +59 mG,** |1,0⟩ is a ground sublevel of the second Λ system. The field places the narrow resonance of this system near that of the clock system ([Fano profile and the two Λ systems](#fano-profile-and-the-two-λ-systems)). The atoms that land there are cooled where they are.
-* **At +30.0 G,** the Zeeman energy μ_B B/h = 42.0 MHz matches the detuning Δ/2π = 42.7 MHz of the probe and the control. The Zeeman shifts then bring the tones within 13 to 29 MHz of the transitions out of these three sublevels and |2,0⟩. Both tones stay 42.7 MHz from the transitions of the clock pair. The cooling light itself thus returns the leaked atoms to the clock pair.
-* **At the intermediate field of 1 G,** neither happens. The table gives the cooling there with the settings of each optimum (Fig. 7.8a, b).
+The probe and the control excite the clock pair almost only to |2′,0⟩. Two times in three this state decays out of the clock pair into |1,0⟩, |1,+1⟩ or |2,−1⟩ ([Sect. T.18](../../theory/d1_line.md#t18-leaks-out-of-the-clock-pair-and-repumpers)). There the clock Λ system no longer cools the atom, and the photons that return it to the clock pair heat it. Near zero field, at +59 mG, |1,0⟩ is a ground sublevel of the second Λ system. The field places the narrow resonance of this system near that of the clock system ([Fano profile and the two Λ systems](#fano-profile-and-the-two-λ-systems)). The atoms that land there are cooled where they are.
 
-| at 1 G, with the settings of | the optimum near zero field | the optimum at high field |
-|---|---|---|
-| ⟨n⟩ after 10 ms, as a multiple of its value at the optimum | 30 | 31 |
-| atoms outside the clock pair after 10 ms | 8.7 percent | 12 percent |
+At +30.0 G the Zeeman energy μ_B B/h = 42.0 MHz matches the detuning Δ/2π = 42.7 MHz of the probe and the control. The Zeeman shifts then bring the tones within 13 to 29 MHz of the transitions out of these three sublevels and |2,0⟩. Both tones stay 42.7 MHz from the transitions of the clock pair. The cooling light itself thus returns the leaked atoms to the clock pair. At the intermediate field of 1 G neither happens (Fig. 7.8a, b). With the settings of the optimum near zero field ⟨n⟩ is 30 times its value at that optimum, and with those of the optimum at high field 31 times. The atoms outside the clock pair are 8.7 percent and 12 percent.
 
 The minimum lies near μ_B B = ħΔ, where the probe stands midway between the transitions out of |1,0⟩ and |1,+1⟩ and empties both quickly ([Sect. T.23](../../theory/magnetic_field.md#t23-the-optimum-at-high-field)).
 
@@ -243,16 +172,12 @@ The minimum lies near μ_B B = ħΔ, where the probe stands midway between the t
 
 *__Fig. 7.8. The two optima of the field.__ (a) ⟨n⟩ after 10 ms against the axial field, and the two optima (stars). Every other setting of the optimum near zero field (solid) or of the optimum at high field (dashed) is held, referred to the transitions shifted at each field. (b) The population outside the clock pair after 10 ms, the same way. (c) ⟨n⟩ against time at each optimum, and its stationary value (dotted). (d) The populations of |1,0⟩, |1,+1⟩ and |2,−1⟩ against time at each optimum. These are the sublevels into which |2′,0⟩ decays out of the clock pair. (e, f) ⟨n⟩ after 10 ms relative to its value at each optimum with every other setting held. It is drawn against a common change of the powers of the control and the probe and against the two-photon detuning δ_eff between the light-shifted clock states. The gray line marks a rise by 10 percent.*
 
-The populations of Fig. 7.8d show the two mechanisms. The table gives the population of |1,0⟩ at each optimum.
+The populations of Fig. 7.8d show the two mechanisms. Near zero field |1,0⟩ holds up to 30 percent of the atoms, at 1.2 ms, and at high field up to 16 percent, at 0.13 ms. After 10 ms it holds 15 percent and 0.38 percent. Near zero field the second Λ system cools the atoms in |1,0⟩. At high field the sublevels |1,+1⟩ and |2,−1⟩ stay below 6.2 percent and 0.32 percent. The tones return the atoms that leak to the clock pair instead of cooling them where they land. After 1 ms ⟨n⟩ is 2.6 × 10⁻¹ at high field and 1.4 × 10⁻¹ near zero field (Fig. 7.8c). Table 7.2 gives the changes of the powers and of δ_eff that raise ⟨n⟩ after 10 ms by 10 percent within the scanned ranges (Fig. 7.8e, f).
 
-| population of \|1,0⟩ | near zero field | at high field |
-|---|---|---|
-| largest | 30 percent at 1.2 ms | 16 percent at 0.13 ms |
-| after 10 ms | 15 percent | 0.38 percent |
+The optimum at high field comes from the search that begins at the optimum at high field of chapter 6, within ±50 G. This search converges at B = +30.0 G, with ⟨n⟩ after 10 ms = 8.2 × 10⁻³ (Table 7.2). This value is 1.58 times that of the optimum near zero field, and 99.4 percent of the atoms are in the axial ground level. Apart from the field, the settings of this optimum differ little from those of the optimum near zero field. The control is detuned by Δ/2π = 42.7 MHz, against 45.4 MHz.
 
-Near zero field the second Λ system cools the atoms in |1,0⟩. At high field the sublevels |1,+1⟩ and |2,−1⟩ stay below 6.2 percent and 0.32 percent. The tones return the atoms that leak to the clock pair instead of cooling them where they land. After 1 ms ⟨n⟩ is 2.6 × 10⁻¹ at high field and 1.4 × 10⁻¹ near zero field (Fig. 7.8c). Table 7.4 gives the changes of the powers and of δ_eff that raise ⟨n⟩ after 10 ms by 10 percent within the scanned ranges (Fig. 7.8e, f).
-
-The optimum at high field comes from the search that begins at the optimum at high field of chapter 6, within ±50 G. This search converges at B = +30.0 G, with ⟨n⟩ after 10 ms = 8.2 × 10⁻³ (Table 7.4). This value is 1.58 times that of the optimum near zero field, and 99.4 percent of the atoms are in the axial ground level. Apart from the field, the settings of this optimum differ little from those of the optimum near zero field. The control is detuned by Δ/2π = 42.7 MHz, against 45.4 MHz.
+<details>
+<summary><b>The two optima in numbers (Table 7.2)</b></summary>
 
 | | near zero field | at high field |
 |---|---|---|
@@ -272,24 +197,17 @@ The optimum at high field comes from the search that begins at the optimum at hi
 | common change of the powers that raises ⟨n⟩ after 10 ms by 10 percent | −3.4/+3.3 percent | ±3.6 percent |
 | change of δ_eff that raises ⟨n⟩ after 10 ms by 10 percent | beyond ±12 kHz | beyond ±12 kHz |
 
-*Table 7.4. The optimum near zero field and the optimum at high field for the initial temperature of 200/30 µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
+*Table 7.2. The optimum near zero field and the optimum at high field for the initial temperature of 200/30 µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
+
+</details>
 
 ![The level scheme at the optimum at high field](images/fig9_highfield.png)
 
 *__Fig. 7.9. The level scheme at the optimum at high field.__ At B = +30.0 G, drawn as Fig. 7.1 with the population of each sublevel after 10 ms. Red marks the transitions out of the sublevels into which the atoms leak. The Zeeman shifts bring these transitions within 13 to 29 MHz of the tones, against 42.7 MHz for the transitions of the clock pair.*
 
-Near zero field the Zeeman shifts are tens of kilohertz, and every transition of the probe and the control lies at nearly the same detuning Δ. At +30.0 G they are 21 MHz per unit of m in the ground state (μ_B B/2h) and 7 MHz in F′ = 2 (μ_B B/6h, Fig. 7.9). They separate the transitions by tens of megahertz. The table gives the detunings of the tones from the transitions out of the leak sublevels.
+Near zero field the Zeeman shifts are tens of kilohertz, and every transition of the probe and the control lies at nearly the same detuning Δ. At +30.0 G they are 21 MHz per unit of m in the ground state (μ_B B/2h) and 7 MHz in F′ = 2 (μ_B B/6h, Fig. 7.9). They separate the transitions by tens of megahertz. The probe lies −13.1 MHz from |1,+1⟩ → |2′,+2⟩ and +14.7 MHz from |1,0⟩ → |2′,+1⟩. The control lies +14.8 MHz from |2,−1⟩ → |2′,−2⟩ and +28.8 MHz from |2,0⟩ → |2′,−1⟩. Both tones stay 42.7 MHz from the transitions of the clock pair. Closer to resonance, the tones scatter the atoms out of the leak sublevels several times faster than near zero field. The dark state of the clock pair keeps the detuning that sets its narrow resonance. The second Λ system lies 42 MHz from its two-photon resonance and no longer cools.
 
-| tone | transition | detuning |
-|---|---|---|
-| probe | \|1,+1⟩ → \|2′,+2⟩ | −13.1 MHz |
-| probe | \|1,0⟩ → \|2′,+1⟩ | +14.7 MHz |
-| control | \|2,−1⟩ → \|2′,−2⟩ | +14.8 MHz |
-| control | \|2,0⟩ → \|2′,−1⟩ | +28.8 MHz |
-
-Both tones stay 42.7 MHz from the transitions of the clock pair. Closer to resonance, the tones scatter the atoms out of the leak sublevels several times faster than near zero field. The dark state of the clock pair keeps the detuning that sets its narrow resonance. The second Λ system lies 42 MHz from its two-photon resonance and no longer cools.
-
-With the tones held at their frequencies, the axial field at high field may move by −0.61/+0.55 G before ⟨n⟩ after 10 ms rises by 10 percent. Near zero field and with the tones held as well, ⟨n⟩ rises by 10 percent when the field moves by −10/+9 mG. The table of [Magnetic field](#magnetic-field) gives the offsets with tones that follow the field. A field of 1 G across the axis lowers ⟨n⟩ after 10 ms at high field by 9.0 percent. The search varies the field along the axis alone, so this optimum may still improve across it.
+With the tones held at their frequencies, the axial field at high field may move by −0.61/+0.55 G before ⟨n⟩ after 10 ms rises by 10 percent. Near zero field and with the tones held as well, ⟨n⟩ rises by 10 percent when the field moves by −10/+9 mG. [Magnetic field](#magnetic-field) gives the offsets with tones that follow the field. A field of 1 G across the axis lowers ⟨n⟩ after 10 ms at high field by 9.0 percent. The search varies the field along the axis alone, so this optimum may still improve across it.
 
 The sign of the field matters here as well. With the field reversed to B = −30.0 G and every other setting referred to the shifted transitions, the Zeeman shifts move the tones away from the leak transitions. ⟨n⟩ after 10 ms is then 9.0 × 10⁻¹.
 
@@ -303,13 +221,7 @@ At high field the dark state of the clock pair keeps its Fano profile (Fig. 7.10
 
 The profile has the structure of that of Fig. 7.5. The best cancellation lies at ν/2π = +21.7 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.0 × 10⁻⁴. The rate S = −2 Im A is lowest at ν/2π = −8.3 kHz instead, where it is 4.8 × 10⁻⁵ S₀.
 
-The table gives the narrow peak and its offset from the red sideband at +299.2 kHz (e).
-
-| | narrow peak |
-|---|---|
-| offset from the red sideband | −0.3 kHz |
-| width γ/2π (full width at half maximum) | 42.6 kHz, 7.4 × 10⁻³ Γ |
-| excitation of the red sideband relative to the blue one | 810 |
+The narrow peak lies 0.3 kHz below the red sideband at +299.2 kHz (e). It is γ/2π = 42.6 kHz wide at half maximum, 7.4 × 10⁻³ Γ, and excites the red sideband 810 times more strongly than the blue one.
 
 ![Light shifts and scattering of the clock states](images/fig11_highfield_shifts.png)
 

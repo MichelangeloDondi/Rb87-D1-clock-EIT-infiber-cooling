@@ -10,21 +10,6 @@ Chapters 1 and 2 treat a closed Λ system. The excited state |2′,0⟩ also dec
 With the settings optimized for the initial temperature of 200/30 µK (radial/axial), the mean axial occupation ⟨n⟩ falls from 1.680 to 1.7 × 10⁻³ in 10 ms. After 10 ms 99.9 percent of the atoms are in the axial ground level. At the settings of the optimum of chapter 2, the refinement of this chapter alone raises ⟨n⟩ after 10 ms by a factor of 4.3. ⟨n⟩ after 10 ms goes from 8.3 × 10⁻⁴ to 3.6 × 10⁻³, and re-optimizing the settings brings it to 1.7 × 10⁻³ (Table 3.1).
 <!-- end result -->
 
-<!-- begin summary -->
-| | optimum of chapter 2 | optimum of chapter 3 |
-|---|---|---|
-| ⟨n⟩ after 10 ms, model of chapter 2 | 8.3 × 10⁻⁴ | — |
-| ⟨n⟩ after 10 ms, model of chapter 3 | 3.6 × 10⁻³ | 1.7 × 10⁻³ |
-| detuning of the control Δ/2π | 104.1 MHz | 80.8 MHz |
-| two-photon detuning of the tones δ/2π | +25.8 kHz | +58.4 kHz |
-| control: Ω_c/2π, power | 11.61 MHz, 0.28 µW | 10.19 MHz, 0.22 µW |
-| probe: Ω_p/2π, power | 0.519 MHz, 1.68 nW | 0.537 MHz, 1.80 nW |
-| F = 1 repumper: detuning from \|1,+1⟩ → \|1′,0⟩, Ω/2π, power | — | +0.00 MHz, 0.340 MHz, 0.72 nW |
-| F = 2 repumper: detuning from \|2,−1⟩ → \|1′,0⟩, Ω/2π, power | — | +10.00 MHz, 0.708 MHz, 1.05 nW |
-<!-- end summary -->
-
-*Table 3.1. The optima of chapters 2 and 3 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
-
 <!-- begin contents -->
 **Contents:** [Model and parameters](#model-and-parameters) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile](#fano-profile) · [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) · [Temperature dependence of the optimum](#temperature-dependence-of-the-optimum)
 <!-- end contents -->
@@ -35,7 +20,7 @@ With the settings optimized for the initial temperature of 200/30 µK (radial/ax
 
 The control and the probe drive every transition their polarizations allow, to both excited hyperfine levels. Atoms that leave the clock pair must be returned to it. This chapter replaces the Λ system with the sixteen sublevels of the D1 line and adds two repumping tones. The magnetic field and the lattice Stark shifts are absent. The dark resonance through |2′,0⟩ stays coherent. The axial motion is that of the lattice site of chapter 2, and every atom is initially in |1,−1⟩ with a thermal distribution over its bound levels. The four tones are set independently. They are the control and the probe, an F = 1 repumper and an F = 2 repumper.
 
-The control and the probe of chapters 1 and 2 drive every transition of the D1 line that their polarizations allow. Each transition has its own detuning. The control is σ⁻ polarized and propagates along +z. The probe is σ⁺ polarized and propagates along −z. The F = 1 repumper is σ⁻ polarized, propagates along +z and is referenced to |1,+1⟩ → |1′,0⟩. The F = 2 repumper is σ⁺ polarized, propagates along −z and is referenced to |2,−1⟩ → |1′,0⟩. [Appendix A](APPENDIX.md#a-sublevels-and-couplings) gives the detunings of the other transitions that the tones drive (Table 3.3).
+The control and the probe of chapters 1 and 2 drive every transition of the D1 line that their polarizations allow. Each transition has its own detuning. The control is σ⁻ polarized and propagates along +z. The probe is σ⁺ polarized and propagates along −z. The F = 1 repumper is σ⁻ polarized, propagates along +z and is referenced to |1,+1⟩ → |1′,0⟩. The F = 2 repumper is σ⁺ polarized, propagates along −z and is referenced to |2,−1⟩ → |1′,0⟩. [Appendix A](APPENDIX.md#a-sublevels-and-couplings) gives the detunings of the other transitions that the tones drive (Table 3.1).
 
 The dark resonance of the clock pair through |2′,0⟩ is treated as in chapters 1 and 2, coherently and with the recoil of every photon. Every other coupling is eliminated adiabatically. Each coupling shifts the ground sublevel and empties it at a rate set by its Rabi frequency and detuning. The excited sublevel decays to every ground sublevel with its branching ratio and emission pattern ([Appendix C](APPENDIX.md#c-adiabatic-elimination-of-off-resonant-couplings)). The density matrix is kept block diagonal, which requires every pair of tones other than the probe–control pair to stay away from two-photon resonance. The blocks and the 5 MHz limit that the model enforces are described in [Appendix D](APPENDIX.md#d-block-diagonal-density-matrix). The probe and the control are two-photon resonant also through |1′,0⟩ and on a second Λ system, |1,0⟩–|2′,+1⟩–|2,+2⟩. This chapter treats these paths incoherently by construction, and chapters 6 and 7 add them.
 
@@ -43,18 +28,10 @@ The dark resonance of the clock pair through |2′,0⟩ is treated as in chapter
 
 ![The D1 manifold with the four tones at the optimum](images/fig1_scheme.png)
 
-*__Fig. 3.1. The D1 manifold with the four tones at the optimum.__ The optimum of [Table 3.3](#optimum). (a) The control and the probe drive the clock Λ system through |2′,0⟩ (vermilion). The dark state of this system is the superposition of the shaded clock states. They also drive every other transition allowed by their polarizations. The repumpers lie near the transitions to F′ = 1. The open circles mark the two-photon resonances of the probe and the control. One lies on the clock Λ system through |2′,0⟩. The other lies on the second Λ system through |2′,+1⟩, which this chapter treats incoherently. The stars mark the single-photon resonances of the F = 1 repumper on |1,0⟩ → |1′,−1⟩ and |1,+1⟩ → |1′,0⟩. Each tone has its own color, the same in every chapter. The breaks of the frequency axis are visual cuts labeled with the intervals they remove. The gray figures centered above the sublevels are their populations after 10 ms at the optimum. An excited sublevel outside the coherent Λ system holds the population that the adiabatically eliminated couplings drive into it. The table under the scheme gives the Rabi frequency and the detuning of every drawn transition. Each tone also drives the other ground hyperfine level, several GHz from resonance. The model includes these couplings, which the legend names and the scheme does not draw. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right. Without field and trap light in this chapter the sublevels lie on these levels. The enlargement shows the virtual levels of the tones with the arrows that reach them. These arrows are drawn with the slope they have in (a) and are therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of the table under (a). A label at the edge of a panel names a virtual level that lies beyond the panel. <!--v:annotations-->Red marks what this chapter adds: (i) the 13 further sublevels and (ii) F′ = 1, where the probe and the control drive the clock states to |1′,0⟩ 817 MHz below |2′,0⟩. Through this second resonance the dark state is no longer fully dark.<!--/v-->*
+*__Fig. 3.1. The D1 manifold with the four tones at the optimum.__ The optimum of [Table 3.1](#optimum). (a) The control and the probe drive the clock Λ system through |2′,0⟩ (vermilion). The dark state of this system is the superposition of the shaded clock states. They also drive every other transition allowed by their polarizations. The repumpers lie near the transitions to F′ = 1. The open circles mark the two-photon resonances of the probe and the control. One lies on the clock Λ system through |2′,0⟩. The other lies on the second Λ system through |2′,+1⟩, which this chapter treats incoherently. The stars mark the single-photon resonances of the F = 1 repumper on |1,0⟩ → |1′,−1⟩ and |1,+1⟩ → |1′,0⟩. Each tone has its own color, the same in every chapter. The breaks of the frequency axis are visual cuts labeled with the intervals they remove. The gray figures centered above the sublevels are their populations after 10 ms at the optimum. An excited sublevel outside the coherent Λ system holds the population that the adiabatically eliminated couplings drive into it. The table under the scheme gives the Rabi frequency and the detuning of every drawn transition. Each tone also drives the other ground hyperfine level, several GHz from resonance. The model includes these couplings, which the legend names and the scheme does not draw. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right. Without field and trap light in this chapter the sublevels lie on these levels. The enlargement shows the virtual levels of the tones with the arrows that reach them. These arrows are drawn with the slope they have in (a) and are therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of the table under (a). A label at the edge of a panel names a virtual level that lies beyond the panel. <!--v:annotations-->Red marks what this chapter adds: (i) the 13 further sublevels and (ii) F′ = 1, where the probe and the control drive the clock states to |1′,0⟩ 817 MHz below |2′,0⟩. Through this second resonance the dark state is no longer fully dark.<!--/v-->*
 
 <!-- begin transitions -->
-The visual cuts of Fig. 3.1 remove the D1 frequency and the ground hyperfine splitting. Their literature values carry their uncertainties in the last digits.
-
-| interval | value | measured by |
-|---|---|---|
-| D1 frequency | 377.107 463 380(11) THz | Barwood et al. [2] |
-| D1 wavelength in vacuum | 794.978 851 156(23) nm | from the frequency |
-| ground hyperfine splitting | 6.834 682 610 904 290(90) GHz | Bize et al. [3] |
-
-Tables 4 and 5 of Steck [1] give both values from these measurements.
+The visual cuts of Fig. 3.1 remove the D1 frequency and the ground hyperfine splitting. The frequency is 377.107 463 380(11) THz [2], which gives a vacuum wavelength of 794.978 851 156(23) nm. The splitting is 6.834 682 610 904 290(90) GHz [3]. Steck lists both values with these uncertainties in the last digits [1].
 
 1. D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025).
 2. G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991).
@@ -67,20 +44,21 @@ The rows without a letter in the table under the scheme are the couplings of the
 
 ### Parameters
 
-<!-- begin parameters -->
-| quantity | value | in this chapter |
-|---|---|---|
-| excited hyperfine interval | 816.66 MHz | the sixteen sublevels of the D1 line |
-| repumping tones | F = 1 repumper σ⁻ along +z, F = 2 repumper σ⁺ along −z | return the atom to the clock pair, and their detunings and powers are settings |
-| coherent Λ systems | the clock pair through \|2′,0⟩ | one block of the master equation, and every other coupling enters through its light shift and its scattering rate |
-| paths through F′ = 1 | eliminated: the scattering of each ground sublevel through F′ = 1 added separately | no interference between the paths through F′ = 1 and F′ = 2 |
-<!-- end parameters -->
+This chapter adds or changes the parameters below. Every other one keeps its value from the previous chapters, beginning with [Table 1.1](../01_three_level/README.md#parameters).
 
-*Table 3.2. The parameters that this chapter adds or changes. Every other parameter keeps its value from the previous chapters, beginning with [Table 1.2](../01_three_level/README.md#parameters).*
+<!-- begin parameters -->
+- Excited hyperfine interval: 816.66 MHz. The sixteen sublevels of the D1 line.
+- Repumping tones: F = 1 repumper σ⁻ along +z, F = 2 repumper σ⁺ along −z. Return the atom to the clock pair, and their detunings and powers are settings.
+- Coherent Λ systems: the clock pair through |2′,0⟩. One block of the master equation, and every other coupling enters through its light shift and its scattering rate.
+- Paths through F′ = 1: eliminated: the scattering of each ground sublevel through F′ = 1 added separately. No interference between the paths through F′ = 1 and F′ = 2.
+<!-- end parameters -->
 
 ## Optimum, tolerances and initial temperatures
 
 ### Optimum
+
+<details>
+<summary><b>The settings of the optimum (Table 3.1)</b></summary>
 
 <!-- begin optimum -->
 | setting | value |
@@ -101,7 +79,9 @@ The rows without a letter in the table under the scheme are the couplings of the
 | stationary ⟨n⟩ | 1.6 × 10⁻³ |
 <!-- end optimum -->
 
-*Table 3.3. The optimum with the sixteen sublevels and four independent tones, for the initial temperature of 200/30 µK. The powers are those of guided LP01 beams with the stated Rabi frequencies on the axis.*
+*Table 3.1. The optimum with the sixteen sublevels and four independent tones, for the initial temperature of 200/30 µK. The powers are those of guided LP01 beams with the stated Rabi frequencies on the axis.*
+
+</details>
 
 ### Map
 
@@ -131,14 +111,7 @@ The sixteen sublevels raise ⟨n⟩ after 10 ms from 200/30 µK by a factor of <
 
 The repumpers carry most of the re-optimization gain. The F = 1 repumper is on its reference transition. The F = 2 repumper is <!--v:rep2-->+10.0<!--/v--> MHz from its own. In the last iterations of the search, no change of either detuning by <!--v:rep_step-->1.25<!--/v--> MHz lowered ⟨n⟩ after 10 ms by more than 10⁻⁴ of itself. The two repumpers then lie <!--v:secular-->10<!--/v--> MHz from their common two-photon resonance, where the model admits no less than 5 MHz.
 
-Table 3.4 lists two approximations of this chapter tested at the optimum ([validation](VALIDATION.md#model-approximations)).
-
-| approximation | result at the optimum |
-|---|---|
-| every pair of tones treated incoherently | stays at least <!--v:secular-->10<!--/v--> MHz from two-photon resonance |
-| the interference through \|1′,0⟩, which chapter 7 adds | changes ⟨n⟩ after 10 ms by <!--v:f1_change-->+19<!--/v--> percent |
-
-*Table 3.4. The two approximations of this chapter tested at the optimum.*
+Two approximations of this chapter are tested at the optimum ([validation](VALIDATION.md#model-approximations)). Every pair of tones that the model treats incoherently stays at least <!--v:secular-->10<!--/v--> MHz from two-photon resonance. The interference through |1′,0⟩, which chapter 7 adds, changes ⟨n⟩ after 10 ms by <!--v:f1_change-->+19<!--/v--> percent.
 
 The second Λ system is not tested here. Chapter 5 detunes it with the magnetic field, and chapter 6 adds its dark resonance.
 
@@ -151,13 +124,7 @@ The second Λ system is not tested here. Chapter 5 detunes it with the magnetic 
 
 The broad resonance (mostly |2′,0⟩) is the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel of the Λ system, which the control mixes with the excited state. The probe drives all of them from the same ground state and back. Their amplitudes therefore add before the rate is taken, and the resonances form a Fano profile (a, b). Below the narrow resonance its amplitude and that of the broad one have nearly opposite phases (d). Where their moduli are equal they cancel (c), and the atom is dark. Above the narrow resonance its phase has turned by π. There the amplitudes add and the narrow peak appears. The best cancellation lies at ν/2π = −21.8 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.0 × 10⁻⁵.
 
-The table gives the narrow peak and its offset from the red sideband at +299.2 kHz (e).
-
-| | narrow peak |
-|---|---|
-| offset from the red sideband | −1.4 kHz |
-| width γ/2π (full width at half maximum) | 22.7 kHz, 3.9 × 10⁻³ Γ |
-| excitation of the red sideband relative to the blue one | 3.5 × 10³ |
+The narrow peak lies 1.4 kHz below the red sideband at +299.2 kHz (e). It is γ/2π = 22.7 kHz wide at half maximum, 3.9 × 10⁻³ Γ, and excites the red sideband 3.5 × 10³ times more strongly than the blue one.
 <!-- end fano_text -->
 
 ## Clock-state light shifts and scattering

@@ -35,13 +35,13 @@ IMAGES = os.path.join(HERE, "images")
 ANNOTATIONS = (LS.Annotation("second dark resonance", sublevels=(("ground", 1, (0,)), ("excited", 2, (1,)), ("ground", 2, (2,)))),)
 CLAUSES = ["the coherent second Λ system |1,0⟩–|2′,+1⟩–|2,+2⟩ and its dark resonance"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("far", "far_note", "summary", "fano", "interference", "field", "processes", "starts", "highfield"),
+PAGES = {"README.md": ("far", "far_note", "fano", "interference", "field", "processes", "starts", "highfield"),
          "details/MODEL.md": ("parameters", "processes_text"), "details/OPTIMUM.md": ("optimum", "starts_text"),
          "details/FANO.md": ("fano_text", "interference_text"), "details/FIELD.md": ("field_text",)}
 # the figures that take the place of tables: their numbers and image names
 FIGURES = dict(processes=(12, "fig12_shifts"), starts=(13, "fig13_starts"), truncation="figV1_truncation", routes="figV2_routes")
 # the section on the optimum at high field (core.pages.highfield_block): the numbers of its tables and figures, and the names of its images
-HIGH_NUMBERS = dict(table=4, cooling=8, scheme=9, fano=10, shifts=11)
+HIGH_NUMBERS = dict(table=2, cooling=8, scheme=9, fano=10, shifts=11)
 HIGH_NAMES = dict(cooling="fig8_two_optima", scheme="fig9_highfield", fano="fig10_highfield_fano", shifts="fig11_highfield_shifts")
 # how core.figures.fano_figure draws the spectrum of the second Lambda system in panel (e) (core.figures.SECOND and SYSTEM_MARKS)
 SECOND_LINE = "solid purple line with square markers"
@@ -73,7 +73,6 @@ def page_content():
     vvalues.update(vbounds)
     s = o["settings"]
     # the table of the two optima, with the field of each: held at the clock field in chapter 5, a setting here
-    blocks["summary"] = pages.summary_table(o, O.load(PREVIOUS, "optimum.json"), pages.previous_value(RESULTS, o), CHAPTER, extra=("field",))
     other = min(o["refinement"].get("other_searches", []), key=lambda q: q["n_10ms"])
     readme.update(B=pages.field_text(s["B_G"]), B_clock="%.3f" % par.CLOCK_FIELD_G, aom=pages.signed(s["aom_MHz"], 0), R="%.2g" % s["R"],
                   eom="%.0f" % s["eom_MHz"], beta="%.3f" % s["beta"], second="%.0f" % (1e3 * abs(pages.second_detuning(PROBLEM.model))),

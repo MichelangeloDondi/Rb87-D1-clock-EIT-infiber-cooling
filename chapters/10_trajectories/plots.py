@@ -34,7 +34,7 @@ IMAGES = os.path.join(HERE, "images")
 MARK = "quantum jump"
 CLAUSES = ["a quantum jump of one trajectory"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("far_note", "result", "summary", "check", "fano", "trajectories"), "details/MODEL.md": ("parameters",),
+PAGES = {"README.md": ("far_note", "result", "check", "fano", "trajectories"), "details/MODEL.md": ("parameters",),
          "details/OPTIMUM.md": ("optimum",), "details/CHECK.md": ("check_text",), "details/FANO.md": ("fano_text",),
          "details/TRAJECTORIES.md": ("trajectories_text",)}
 # the figures that take the place of tables: the names of the images of the validation

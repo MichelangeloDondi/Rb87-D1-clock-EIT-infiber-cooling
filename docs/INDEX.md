@@ -198,40 +198,20 @@ This index shows where to find each result of the study. It lists the chapters w
 | table | caption |
 |---|---|
 | [T.1](../theory/README.md#theory) | The closed forms at Δ/2π = 250 MHz and Ω_p/Ω_c = 0.015, at the cooling condition. |
-| [1.1](../chapters/01_three_level/README.md#1-three-level-model) | The optimum of chapter 1 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [1.2](../chapters/01_three_level/README.md#parameters) | The parameters of the apparatus and of the study. |
-| [1.3](../chapters/01_three_level/README.md#optimum) | The optimum of the three-level model for the initial temperature of 200/30 µK (radial/axial). |
-| [2.1](../chapters/02_lattice_motion/README.md#2-lattice-site-motion) | The optima of chapters 1 and 2 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [2.2](../chapters/02_lattice_motion/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [2.3](../chapters/02_lattice_motion/README.md#optimum) | The optimum of the three-level model with the axial motion of the lattice site, for the initial temperature of 200/30 µK. |
-| [3.1](../chapters/03_d1_manifold/README.md#3-d1-manifold) | The optima of chapters 2 and 3 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [3.2](../chapters/03_d1_manifold/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [3.3](../chapters/03_d1_manifold/README.md#optimum) | The optimum with the sixteen sublevels and four independent tones, for the initial temperature of 200/30 µK. |
-| [3.4](../chapters/03_d1_manifold/README.md#cost-of-the-sixteen-sublevels) | The two approximations of this chapter tested at the optimum. |
-| [4.1](../chapters/04_eom_aom/README.md#4-single-laser-tone-generation) | The optima of chapters 3 and 4 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [4.2](../chapters/04_eom_aom/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [4.3](../chapters/04_eom_aom/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
-| [5.1](../chapters/05_stark_zeeman/README.md#5-zeeman-and-stark-shifts) | The optima of chapters 4 and 5 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [5.2](../chapters/05_stark_zeeman/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [5.3](../chapters/05_stark_zeeman/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
-| [6.1](../chapters/06_second_dark_state/README.md#6-second-dark-resonance) | The optima of chapters 5 and 6 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [6.2](../chapters/06_second_dark_state/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [6.3](../chapters/06_second_dark_state/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, with both dark resonances and the field as a setting. |
-| [6.4](../chapters/06_second_dark_state/README.md#high-field-optimum) | The optimum near zero field and the optimum at high field for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [7.1](../chapters/07_f1_interference/README.md#7-f--1-interference) | The optima of chapters 6 and 7 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [7.2](../chapters/07_f1_interference/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [7.3](../chapters/07_f1_interference/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
-| [7.4](../chapters/07_f1_interference/README.md#high-field-optimum) | The optimum near zero field and the optimum at high field for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [8.1](../chapters/08_cloud/README.md#8-frozen-three-dimensional-cloud) | The optima of chapters 7 and 8 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [8.2](../chapters/08_cloud/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [8.3](../chapters/08_cloud/README.md#optimum) | The optimum for the cloud from the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
-| [8.4](../chapters/08_cloud/README.md#high-field-optimum) | The optimum near zero field and the optimum at high field for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [9.1](../chapters/09_radial_motion/README.md#9-radial-motion) | ⟨n⟩ after 10 ms and the settings of chapters 8 and 9 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [9.2](../chapters/09_radial_motion/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [9.3](../chapters/09_radial_motion/README.md#optimum) | The optimum for the moving cloud from the initial temperature of 200/30 µK. |
-| [10.1](../chapters/10_trajectories/README.md#10-quantum-trajectories) | ⟨n⟩ after 10 ms and the settings of chapters 9 and 10 for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
-| [10.2](../chapters/10_trajectories/README.md#parameters) | The parameters that this chapter adds or changes. |
-| [10.3](../chapters/10_trajectories/README.md#optimum) | The optimum of the trajectories, and the settings of the apparatus that realize it. |
+| [1.1](../chapters/01_three_level/README.md#parameters) | The parameters of the apparatus and of the study. |
+| [1.2](../chapters/01_three_level/README.md#optimum) | The optimum of the three-level model for the initial temperature of 200/30 µK (radial/axial). |
+| [2.1](../chapters/02_lattice_motion/README.md#optimum) | The optimum of the three-level model with the axial motion of the lattice site, for the initial temperature of 200/30 µK. |
+| [3.1](../chapters/03_d1_manifold/README.md#optimum) | The optimum with the sixteen sublevels and four independent tones, for the initial temperature of 200/30 µK. |
+| [4.1](../chapters/04_eom_aom/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
+| [5.1](../chapters/05_stark_zeeman/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
+| [6.1](../chapters/06_second_dark_state/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, with both dark resonances and the field as a setting. |
+| [6.2](../chapters/06_second_dark_state/README.md#high-field-optimum) | The optimum near zero field and the optimum at high field for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
+| [7.1](../chapters/07_f1_interference/README.md#optimum) | The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
+| [7.2](../chapters/07_f1_interference/README.md#high-field-optimum) | The optimum near zero field and the optimum at high field for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
+| [8.1](../chapters/08_cloud/README.md#optimum) | The optimum for the cloud from the initial temperature of 200/30 µK, and the settings of the apparatus that realize it. |
+| [8.2](../chapters/08_cloud/README.md#high-field-optimum) | The optimum near zero field and the optimum at high field for the initial temperature of 200/30 µK (radial/axial), with every atom initially in \|F = 1, m_F = −1⟩. |
+| [9.1](../chapters/09_radial_motion/README.md#optimum) | The optimum for the moving cloud from the initial temperature of 200/30 µK. |
+| [10.1](../chapters/10_trajectories/README.md#optimum) | The optimum of the trajectories, and the settings of the apparatus that realize it. |
 | [11.1](../chapters/11_d2_line/README.md#the-optima-of-the-two-lines) | The settings of the lowest points of Fig. 11.2 with every setting free, and those of the moving clouds. |
 | [12.1](../chapters/12_pump_laser/README.md#the-cloud-with-the-pump) | The settings of the cloud without the pump and with it. |
 | [13.1](../chapters/13_second_drive/README.md#the-second-drive-and-its-lines) | The two drives of the modulator at the settings of the final clouds. |

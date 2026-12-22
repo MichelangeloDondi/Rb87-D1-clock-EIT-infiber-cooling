@@ -35,14 +35,14 @@ IMAGES = os.path.join(HERE, "images")
 ANNOTATIONS = (LS.Annotation("through F′\u00a0=\u00a01, now coherent", sublevels=(("excited", 1, (0, 1)),)),)   # no-break spaces
 CLAUSES = ["the paths through |1′,0⟩ and |1′,+1⟩, now coherent"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("far_note", "summary", "fano", "interference", "field", "processes", "starts", "start_states", "highfield", "far"),
+PAGES = {"README.md": ("far_note", "fano", "interference", "field", "processes", "starts", "start_states", "highfield", "far"),
          "details/MODEL.md": ("parameters", "processes_text"), "details/OPTIMUM.md": ("optimum", "starts_text", "start_states_text"),
          "details/FANO.md": ("fano_text", "interference_text"), "details/FIELD.md": ("field_text",)}
 # the figures that take the place of tables (core.figures and core.pages): their numbers and image names
 FIGURES = dict(processes=(12, "fig12_shifts"), starts=(13, "fig13_starts"), start_states=(14, "fig14_start_states"),
                truncation="figV1_truncation", routes="figV2_routes")
 # the section on the optimum at high field (core.pages.highfield_block): the numbers of its tables and figures, and the names of its images
-HIGH_NUMBERS = dict(table=4, cooling=8, scheme=9, fano=10, shifts=11)
+HIGH_NUMBERS = dict(table=2, cooling=8, scheme=9, fano=10, shifts=11)
 HIGH_NAMES = dict(cooling="fig8_two_optima", scheme="fig9_highfield", fano="fig10_highfield_fano", shifts="fig11_highfield_shifts")
 
 

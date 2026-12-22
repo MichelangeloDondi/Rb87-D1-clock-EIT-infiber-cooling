@@ -36,13 +36,13 @@ IMAGES = os.path.join(HERE, "images")
 MARK = "atoms across the core"
 CLAUSES = ["r₊ and the cut of the cloud"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("far_note", "summary", "fano", "sites", "processes", "start_states", "highfield"), "details/MODEL.md": ("parameters", "processes_text"),
+PAGES = {"README.md": ("far_note", "fano", "sites", "processes", "start_states", "highfield"), "details/MODEL.md": ("parameters", "processes_text"),
          "details/OPTIMUM.md": ("optimum", "start_states_text"), "details/FANO.md": ("fano_text",), "details/SITES.md": ("sites_text",)}
 # the figures that take the place of tables: their numbers and image names
 FIGURES = dict(processes=(7, "fig7_shifts"), start_states=(8, "fig8_start_states"), cloud=True, truncation="figV1_truncation",
                routes="figV2_routes")
 # the section on the optimum at high field (core.pages.highfield_block): the numbers of its tables and figures, and the names of its images
-HIGH_NUMBERS = dict(table=4, cooling=9, scheme=10, fano=11, shifts=12, fano_section="#fano-profile", fano_title="Fano profile")
+HIGH_NUMBERS = dict(table=2, cooling=9, scheme=10, fano=11, shifts=12, fano_section="#fano-profile", fano_title="Fano profile")
 HIGH_NAMES = dict(cooling="fig9_two_optima", scheme="fig10_highfield", fano="fig11_highfield_fano", shifts="fig12_highfield_shifts")
 
 

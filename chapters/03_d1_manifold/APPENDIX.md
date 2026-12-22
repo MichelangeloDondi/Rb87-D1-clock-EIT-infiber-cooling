@@ -26,7 +26,7 @@ A tone has the frequency f, measured from the D1 line between the hyperfine cent
 
 The tone imparts the recoil exp[isη(a + a†)] on absorption.
 
-For instance, the control drives |2,+1⟩ → |1′,0⟩ 817 MHz further from resonance than |2,+1⟩ → |2′,0⟩. The control also drives the transitions from the F = 1 ground sublevels 5.9 to 6.8 GHz below resonance. On the transitions to F′ = 1 neither repumper excites a clock state. A σ⁻ tone cannot drive |1,−1⟩ to m′ = −2 within F′ = 1. A σ⁺ tone cannot drive |2,+1⟩ to m′ = +2 within F′ = 1. Both repumpers drive the clock states through F′ = 2, about 817 MHz further from resonance ([Table 3.3](README.md#optimum)).
+For instance, the control drives |2,+1⟩ → |1′,0⟩ 817 MHz further from resonance than |2,+1⟩ → |2′,0⟩. The control also drives the transitions from the F = 1 ground sublevels 5.9 to 6.8 GHz below resonance. On the transitions to F′ = 1 neither repumper excites a clock state. A σ⁻ tone cannot drive |1,−1⟩ to m′ = −2 within F′ = 1. A σ⁺ tone cannot drive |2,+1⟩ to m′ = +2 within F′ = 1. Both repumpers drive the clock states through F′ = 2, about 817 MHz further from resonance ([Table 3.1](README.md#optimum)).
 
 ## B. Coherent block
 

@@ -4,23 +4,11 @@
 [← Theory](../../theory/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
 <!-- end nav -->
 
-This chapter applies the [theory](../../theory/README.md) to the Λ system of the clock states |1,−1⟩ and |2,+1⟩ of ⁸⁷Rb and |2′,0⟩ of the D1 line. The axial motion of the atom is a harmonic oscillator in a site of the lattice. The master equation with the exact recoil operator replaces the closed forms. The closed forms overestimate the cooling rate and underestimate the stationary ⟨n⟩ at the lattice Lamb–Dicke parameter η = <!--v:eta-->0.110<!--/v-->. The four settings are the detuning of the control, the two-photon detuning and the two powers. They are optimized for ⟨n⟩ after 10 ms. The optimum lies where the cooling is just complete within that time (Table 1.1).
+This chapter applies the [theory](../../theory/README.md) to the Λ system of the clock states |1,−1⟩ and |2,+1⟩ of ⁸⁷Rb and |2′,0⟩ of the D1 line. The axial motion of the atom is a harmonic oscillator in a site of the lattice. The master equation with the exact recoil operator replaces the closed forms. The closed forms overestimate the cooling rate and underestimate the stationary ⟨n⟩ at the lattice Lamb–Dicke parameter η = <!--v:eta-->0.110<!--/v-->. The four settings are the detuning of the control, the two-photon detuning and the two powers. They are optimized for ⟨n⟩ after 10 ms. The optimum lies where the cooling is just complete within that time (Table 1.2).
 
 <!-- begin result -->
 With the settings optimized for the initial temperature of 200/30 µK (radial/axial), the mean axial occupation ⟨n⟩ falls from 1.615 to 1.0 × 10⁻⁴ in 10 ms. After 10 ms more than 99.9 percent of the atoms are in the axial ground level.
 <!-- end result -->
-
-<!-- begin summary -->
-| | optimum of chapter 1 |
-|---|---|
-| ⟨n⟩ after 10 ms, model of chapter 1 | 1.0 × 10⁻⁴ |
-| detuning of the control Δ/2π | 244.1 MHz |
-| two-photon detuning of the tones δ/2π | +30.8 kHz |
-| control: Ω_c/2π, power | 18.02 MHz, 0.68 µW |
-| probe: Ω_p/2π, power | 0.245 MHz, 0.37 nW |
-<!-- end summary -->
-
-*Table 1.1. The optimum of chapter 1 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩. The powers are those of a guided LP01 beam with the stated Rabi frequency on the fiber axis.*
 
 <!-- begin contents -->
 **Contents:** [Model and parameters](#model-and-parameters) · [Analytical rates and master-equation solutions](#analytical-rates-and-master-equation-solutions) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile](#fano-profile) · [Temperature dependence of the optimum](#temperature-dependence-of-the-optimum)
@@ -35,15 +23,18 @@ The clock states |g₁⟩ = |F = 1, m_F = −1⟩ and |g₂⟩ = |F = 2, m_F = +
 * The levels carry no Zeeman or Stark shifts, which enter in chapter 5. The lattice enters here only through the axial oscillator.
 * The state |e⟩ decays into |g₁⟩ and |g₂⟩ in the ratio b₁ : b₂ = 1 : 3 of the squared dipole matrix elements of the two legs. The emitted photon follows the σ dipole pattern about the fiber axis, 𝒩(u) = 3(1 + u²)/8 (Appendix A).
 * The axial motion is the harmonic oscillator of frequency ω_z, set by the curvature at the bottom of the site. It retains the N = <!--v:N_kept-->37<!--/v--> levels below the lattice depth, and a recoil into higher levels counts as loss. The recoil operator is not expanded in η (Appendix C). In the site itself the level spacing decreases by about one lattice-photon recoil energy per quantum, E_r/h = <!--v:recoil-->2.03<!--/v--> kHz. Chapter 2 includes this decrease.
-* Every atom is initially in |g₁⟩ = |F = 1, m_F = −1⟩. This state is that of a complete optical pumping, which the model assumes. The distribution over the axial levels is thermal at the axial temperature (Table 1.2).
+* Every atom is initially in |g₁⟩ = |F = 1, m_F = −1⟩. This state is that of a complete optical pumping, which the model assumes. The distribution over the axial levels is thermal at the axial temperature (Table 1.1).
 
 ### Level scheme
 
 ![The three levels of the model at the optimum](images/fig1_scheme.png)
 
-*__Fig. 1.1. The three levels of the model at the optimum.__ The optimum of [Table 1.3](#optimum) on a common frequency axis. (a) The control (a2) is detuned by Δ/2π = <!--v:Delta-->244.1<!--/v--> MHz above the excited sublevel at which the two excitation paths interfere (vermilion), and the probe (b2) by D/2π = Δ/2π + δ/2π. The shaded ground sublevels form the dark state. Each tone has its own color, the same in every chapter. The breaks of the frequency axis are visual cuts labeled with the intervals they remove. The table lists for each transition its dipole factor, its Rabi frequency and its saturation parameter s. It also lists the detuning of each transition with its Stark and Zeeman shifts, both zero in this chapter. Arrow widths are proportional to the Rabi frequencies, so the probe arrow is <!--v:probe_width-->1.4<!--/v--> percent as wide as the control arrow. (b to d) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right. Without field and trap light in this chapter the sublevels lie on these levels. The enlargement shows the virtual levels of the tones with the arrows that reach them. These arrows are drawn with the slope they have in (a) and are therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of the table. A label at the edge of a panel names a virtual level that lies beyond the panel. <!--v:annotations-->Red marks what this chapter adds: the axial levels n of each clock state.<!--/v-->*
+*__Fig. 1.1. The three levels of the model at the optimum.__ The optimum of [Table 1.2](#optimum) on a common frequency axis. (a) The control (a2) is detuned by Δ/2π = <!--v:Delta-->244.1<!--/v--> MHz above the excited sublevel at which the two excitation paths interfere (vermilion), and the probe (b2) by D/2π = Δ/2π + δ/2π. The shaded ground sublevels form the dark state. Each tone has its own color, the same in every chapter. The breaks of the frequency axis are visual cuts labeled with the intervals they remove. The table lists for each transition its dipole factor, its Rabi frequency and its saturation parameter s. It also lists the detuning of each transition with its Stark and Zeeman shifts, both zero in this chapter. Arrow widths are proportional to the Rabi frequencies, so the probe arrow is <!--v:probe_width-->1.4<!--/v--> percent as wide as the control arrow. (b to d) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right. Without field and trap light in this chapter the sublevels lie on these levels. The enlargement shows the virtual levels of the tones with the arrows that reach them. These arrows are drawn with the slope they have in (a) and are therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of the table. A label at the edge of a panel names a virtual level that lies beyond the panel. <!--v:annotations-->Red marks what this chapter adds: the axial levels n of each clock state.<!--/v-->*
 
 ### Parameters
+
+<details>
+<summary><b>The parameters of the apparatus and of the study (Table 1.1)</b></summary>
 
 <!-- begin parameters -->
 | quantity | value | in this chapter |
@@ -64,7 +55,9 @@ The clock states |g₁⟩ = |F = 1, m_F = −1⟩ and |g₂⟩ = |F = 2, m_F = +
 | position of the atoms | on the fiber axis, at the bottom of a lattice site | all atoms share the same dynamics |
 <!-- end parameters -->
 
-*Table 1.2. The parameters of the apparatus and of the study.*
+*Table 1.1. The parameters of the apparatus and of the study.*
+
+</details>
 
 ## Analytical rates and master-equation solutions
 
@@ -84,6 +77,9 @@ At η = <!--v:eta-->0.110<!--/v--> the stationary ⟨n⟩ exceeds the closed for
 
 ### Optimum
 
+<details>
+<summary><b>The settings of the optimum (Table 1.2)</b></summary>
+
 <!-- begin optimum -->
 | setting | value |
 |---|---|
@@ -99,7 +95,9 @@ At η = <!--v:eta-->0.110<!--/v--> the stationary ⟨n⟩ exceeds the closed for
 | stationary ⟨n⟩ | 8.4 × 10⁻⁵ |
 <!-- end optimum -->
 
-*Table 1.3. The optimum of the three-level model for the initial temperature of 200/30 µK (radial/axial). The powers are those of a guided LP01 beam that produces the stated Rabi frequency on the fiber axis ([Appendix B](APPENDIX.md#b-rabi-frequencies-and-powers)). The probe ratio Ω_p/Ω_c and Ω²/[4ω_z(Δ + ω_z)] are defined in [section T.11](../../theory/cooling_rates.md#t11-cooling-condition-and-cooling-limit).*
+*Table 1.2. The optimum of the three-level model for the initial temperature of 200/30 µK (radial/axial). The powers are those of a guided LP01 beam that produces the stated Rabi frequency on the fiber axis ([Appendix B](APPENDIX.md#b-rabi-frequencies-and-powers)). The probe ratio Ω_p/Ω_c and Ω²/[4ω_z(Δ + ω_z)] are defined in [section T.11](../../theory/cooling_rates.md#t11-cooling-condition-and-cooling-limit).*
+
+</details>
 
 The settings are optimized with the master equation. The common power is optimized through Ω²/[4ω_z(Δ + ω_z)] at every point (Δ, r) of Fig. 1.3 and at δ = 0. The best point is then refined in all four settings simultaneously. The closed forms place the narrow resonance where the master equation places it: at δ = 0 the best value of Ω²/[4ω_z(Δ + ω_z)] is <!--v:p0-->1.0003<!--/v-->. However, at the lattice Lamb–Dicke parameter they overestimate the cooling rate and underestimate the stationary occupation ([closed-form validity](#closed-form-validity)).
 
@@ -140,18 +138,12 @@ The model is a closed Λ system with a harmonic axial motion. Chapter 2 replaces
 
 The broad resonance (mostly |2′,0⟩) is the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel of the Λ system, which the control mixes with the excited state. The probe drives all of them from the same ground state and back. Their amplitudes therefore add before the rate is taken, and the resonances form a Fano profile (a, b). Below the narrow resonance its amplitude and that of the broad one have nearly opposite phases (d). Where their moduli are equal they cancel (c), and the atom is dark. Above the narrow resonance its phase has turned by π. There the amplitudes add and the narrow peak appears. The best cancellation lies at ν/2π = −30.8 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to zero within the precision of the search (below 10⁻⁹).
 
-The table gives the narrow peak and its offset from the red sideband at +301.2 kHz (e).
-
-| | narrow peak |
-|---|---|
-| offset from the red sideband | +0.0 kHz |
-| width γ/2π (full width at half maximum) | 7.8 kHz, 1.4 × 10⁻³ Γ |
-| excitation of the red sideband relative to the blue one | 3.6 × 10⁴ |
+The narrow peak lies on the red sideband, within 0.05 kHz at +301.2 kHz (e). It is γ/2π = 7.8 kHz wide at half maximum, 1.4 × 10⁻³ Γ, and excites the red sideband 3.6 × 10⁴ times more strongly than the blue one.
 <!-- end fano_text -->
 
 ## Temperature dependence of the optimum
 
-The optimum depends on the initial axial distribution. A hotter cloud has more motional quanta to remove in the same time. A colder one leaves more of the 10 ms to approach the stationary state. Fig. 1.7 compares the optima for the initial temperatures of 100/15, 200/30 and 400/60 µK (radial/axial) of [Table 1.2](#parameters). The radial part acts only from chapter 8. Each optimum is found by the same map and refinement. Fig. 1.5 shows the cooling from each at its own optimum.
+The optimum depends on the initial axial distribution. A hotter cloud has more motional quanta to remove in the same time. A colder one leaves more of the 10 ms to approach the stationary state. Fig. 1.7 compares the optima for the initial temperatures of 100/15, 200/30 and 400/60 µK (radial/axial) of [Table 1.1](#parameters). The radial part acts only from chapter 8. Each optimum is found by the same map and refinement. Fig. 1.5 shows the cooling from each at its own optimum.
 
 <!-- begin starts_text -->
 ![Temperature dependence of the optimum](images/fig7_starts.png)

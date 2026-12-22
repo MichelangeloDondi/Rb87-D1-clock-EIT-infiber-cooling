@@ -10,22 +10,6 @@ One laser supplies the four tones of chapter 3. A fiber electro-optic modulator 
 With the settings optimized for the initial temperature of 200/30 µK (radial/axial), the mean axial occupation ⟨n⟩ falls from 1.680 to 3.3 × 10⁻² in 10 ms. After 10 ms 98 percent of the atoms are in the axial ground level. At the settings of the optimum of chapter 3, the refinement of this chapter alone raises ⟨n⟩ after 10 ms by a factor of 93. ⟨n⟩ after 10 ms goes from 1.7 × 10⁻³ to 1.5 × 10⁻¹, and re-optimizing the settings brings it to 3.3 × 10⁻² (Table 4.1).
 <!-- end result -->
 
-<!-- begin summary -->
-| | optimum of chapter 3 | optimum of chapter 4 |
-|---|---|---|
-| ⟨n⟩ after 10 ms, model of chapter 3 | 1.7 × 10⁻³ | — |
-| ⟨n⟩ after 10 ms, model of chapter 4 | 1.5 × 10⁻¹ | 3.3 × 10⁻² |
-| detuning of the control Δ/2π | 80.8 MHz | 28.5 MHz |
-| two-photon detuning of the tones δ/2π | +58.4 kHz | +15.7 kHz |
-| EOM: frequency f_EOM, index β | — | 7760 MHz, 0.550 |
-| frequency shift f_A of the AOM, its drive frequency \|f_A\|/2 | — | −925 MHz, 462 MHz |
-| back-reflection R | — | 0.50 |
-| forward power at the atoms | — | 0.088 µW |
-| repumpers: detunings from \|1,+1⟩ → \|1′,0⟩ and \|2,−1⟩ → \|1′,0⟩ | +0.0 MHz, +10.0 MHz | +1770.2 MHz, −79.8 MHz |
-<!-- end summary -->
-
-*Table 4.1. The optima of chapters 3 and 4 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
-
 <!-- begin contents -->
 **Contents:** [Model and parameters](#model-and-parameters) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile](#fano-profile) · [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) · [Temperature dependence of the optimum](#temperature-dependence-of-the-optimum)
 <!-- end contents -->
@@ -48,18 +32,10 @@ The probe and the control also drive a second Λ system. It is the clock system 
 
 ![The D1 manifold with the four tones of one laser at the optimum](images/fig1_scheme.png)
 
-*__Fig. 4.1. The D1 manifold with the four tones of one laser at the optimum.__ The optimum of [Table 4.3](#optimum). (a) Each tone has its own color, the same in every chapter. The line style distinguishes the forward beam (solid) from the backward beam (dashed). The breaks of the frequency axis are visual cuts labeled with the intervals they remove. The settings of the EOM and the AOM stand above the scheme. The gray figures centered above the sublevels are their populations after 10 ms at the optimum. An excited sublevel outside the coherent Λ system holds the population that the adiabatically eliminated couplings drive into it. Each tone also drives the other ground hyperfine level, several GHz from resonance. The model includes these couplings, which the legend names and the scheme does not draw. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right. Without field and trap light in this chapter, the sublevels lie on these levels. The enlargement shows the virtual levels of the tones with the arrows that reach them. The arrows are drawn with the slope they have in (a) and are therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of the table under (a). A label at the edge of a panel names a virtual level that lies beyond the panel. <!--v:annotations-->Red marks what this chapter adds: the F = 1 repumper, now tied to the probe by the EOM and the AOM of one laser.<!--/v-->*
+*__Fig. 4.1. The D1 manifold with the four tones of one laser at the optimum.__ The optimum of [Table 4.1](#optimum). (a) Each tone has its own color, the same in every chapter. The line style distinguishes the forward beam (solid) from the backward beam (dashed). The breaks of the frequency axis are visual cuts labeled with the intervals they remove. The settings of the EOM and the AOM stand above the scheme. The gray figures centered above the sublevels are their populations after 10 ms at the optimum. An excited sublevel outside the coherent Λ system holds the population that the adiabatically eliminated couplings drive into it. Each tone also drives the other ground hyperfine level, several GHz from resonance. The model includes these couplings, which the legend names and the scheme does not draw. (b to e) Each hyperfine level enlarged, with the energies relative to the level without field and trap light (dotted) on the scale at the right. Without field and trap light in this chapter, the sublevels lie on these levels. The enlargement shows the virtual levels of the tones with the arrows that reach them. The arrows are drawn with the slope they have in (a) and are therefore steeper by the enlargement. The distances of the virtual levels from the sublevels are the detunings of the table under (a). A label at the edge of a panel names a virtual level that lies beyond the panel. <!--v:annotations-->Red marks what this chapter adds: the F = 1 repumper, now tied to the probe by the EOM and the AOM of one laser.<!--/v-->*
 
 <!-- begin transitions -->
-The visual cuts of Fig. 4.1 remove the D1 frequency and the ground hyperfine splitting. Their literature values carry their uncertainties in the last digits.
-
-| interval | value | measured by |
-|---|---|---|
-| D1 frequency | 377.107 463 380(11) THz | Barwood et al. [2] |
-| D1 wavelength in vacuum | 794.978 851 156(23) nm | from the frequency |
-| ground hyperfine splitting | 6.834 682 610 904 290(90) GHz | Bize et al. [3] |
-
-Tables 4 and 5 of Steck [1] give both values from these measurements.
+The visual cuts of Fig. 4.1 remove the D1 frequency and the ground hyperfine splitting. The frequency is 377.107 463 380(11) THz [2], which gives a vacuum wavelength of 794.978 851 156(23) nm. The splitting is 6.834 682 610 904 290(90) GHz [3]. Steck lists both values with these uncertainties in the last digits [1].
 
 1. D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025).
 2. G. P. Barwood et al., Appl. Phys. B **53**, 142 (1991).
@@ -72,18 +48,19 @@ The rows without a letter in the table under the scheme are the couplings of the
 
 ### Parameters
 
-<!-- begin parameters -->
-| quantity | value | in this chapter |
-|---|---|---|
-| optical setup | one laser, a fiber electro-optic modulator up to 10 GHz, an acousto-optic modulator passed twice by the backward beam, and a quarter-wave plate before the retro-reflecting mirror | the frequencies, powers and polarizations of the four tones |
-| settings of the setup | modulation frequency f_EOM and index β, acousto-optic frequency shift f_A of either sign, back-reflection R ≤ 0.5 | optimized with the detuning and the forward power |
-<!-- end parameters -->
+This chapter adds or changes the parameters below. Every other one keeps its value from the previous chapters, beginning with [Table 1.1](../01_three_level/README.md#parameters).
 
-*Table 4.2. The parameters that this chapter adds or changes. Every other parameter keeps its value from the previous chapters, beginning with [Table 1.2](../01_three_level/README.md#parameters).*
+<!-- begin parameters -->
+- Optical setup: one laser, a fiber electro-optic modulator up to 10 GHz, an acousto-optic modulator passed twice by the backward beam, and a quarter-wave plate before the retro-reflecting mirror. The frequencies, powers and polarizations of the four tones.
+- Settings of the setup: modulation frequency f_EOM and index β, acousto-optic frequency shift f_A of either sign, back-reflection R ≤ 0.5. Optimized with the detuning and the forward power.
+<!-- end parameters -->
 
 ## Optimum, tolerances and initial temperatures
 
 ### Optimum
+
+<details>
+<summary><b>The settings of the optimum (Table 4.1)</b></summary>
 
 <!-- begin optimum -->
 | setting | value |
@@ -107,7 +84,9 @@ The rows without a letter in the table under the scheme are the couplings of the
 | stationary ⟨n⟩ | 3.1 × 10⁻² |
 <!-- end optimum -->
 
-*Table 4.3. The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it.*
+*Table 4.1. The optimum for the initial temperature of 200/30 µK, and the settings of the apparatus that realize it.*
+
+</details>
 
 The optimum takes the largest back-reflection, R = <!--v:R-->0.5<!--/v-->. It also takes a small modulation index, β = <!--v:beta-->0.550<!--/v-->. There the F = 1 repumper is as weak as the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) allow, since they tie it to the probe. A fraction <!--v:inside-->0.96<!--/v--> of the atoms remain in the clock pair after 10 ms. The backward beam is shifted by f_A = <!--v:aom-->−925<!--/v--> MHz, and the EOM runs at f_EOM = <!--v:eom-->7760<!--/v--> MHz.
 
@@ -150,13 +129,7 @@ Fig. 4.4(c) follows the populations of the ground sublevels to 1 s. In the first
 
 The broad resonance (mostly |2′,0⟩) is the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel of the Λ system, which the control mixes with the excited state. The probe drives all of them from the same ground state and back. Their amplitudes therefore add before the rate is taken, and the resonances form a Fano profile (a, b). Below the narrow resonance its amplitude and that of the broad one have nearly opposite phases (d). Where their moduli are equal they cancel (c), and the atom is dark. Above the narrow resonance its phase has turned by π. There the amplitudes add and the narrow peak appears. The best cancellation lies at ν/2π = −6.8 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.5 × 10⁻⁵.
 
-The table gives the narrow peak and its offset from the red sideband at +299.2 kHz (e).
-
-| | narrow peak |
-|---|---|
-| offset from the red sideband | +8.2 kHz |
-| width γ/2π (full width at half maximum) | 61.5 kHz, 0.011 Γ |
-| excitation of the red sideband relative to the blue one | 394 |
+The narrow peak lies 8.2 kHz above the red sideband at +299.2 kHz (e). It is γ/2π = 61.5 kHz wide at half maximum, 0.011 Γ, and excites the red sideband 394 times more strongly than the blue one.
 <!-- end fano_text -->
 
 ## Clock-state light shifts and scattering

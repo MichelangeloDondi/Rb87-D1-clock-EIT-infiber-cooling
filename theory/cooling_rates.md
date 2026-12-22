@@ -74,7 +74,7 @@ A stronger probe saturates the narrow resonance, and the cooling rate of the occ
 
 ## T.12 Analytical rates for the 1064 nm lattice
 
-[Table T.1](README.md) evaluates the closed forms for the lattice of this study ([Table 1.2 of chapter 1](../chapters/01_three_level/README.md#parameters)) at a detuning close to the optimum found in chapter 1. The table gives the values at these settings.
+[Table T.1](README.md) evaluates the closed forms for the lattice of this study ([Table 1.1 of chapter 1](../chapters/01_three_level/README.md#parameters)) at a detuning close to the optimum found in chapter 1. The table gives the values at these settings.
 
 | quantity | value |
 |---|---|

@@ -34,7 +34,7 @@ IMAGES = os.path.join(HERE, "images")
 ANNOTATIONS = (LS.Annotation("one laser, an EOM and an AOM", tips=(("F = 1 repumper", None, 2),)),)
 CLAUSES = ["the F = 1 repumper, now tied to the probe by the EOM and the AOM of one laser"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("far", "far_note", "summary", "fano", "processes", "starts"), "details/MODEL.md": ("parameters", "processes_text"),
+PAGES = {"README.md": ("far", "far_note", "fano", "processes", "starts"), "details/MODEL.md": ("parameters", "processes_text"),
          "details/OPTIMUM.md": ("optimum", "starts_text"), "details/FANO.md": ("fano_text",)}
 # the figures that take the place of tables: their numbers and image names
 FIGURES = dict(processes=(6, "fig6_shifts"), starts=(7, "fig7_starts"), truncation="figV1_truncation", routes="figV2_routes")
@@ -49,8 +49,6 @@ def page_content():
     o, v = O.load(RESULTS, "optimum.json"), O.load(RESULTS, "validation.json")
     s, sb = o["settings"], v["all_sidebands"]
     # the table of the two optima, with the settings of the modulators, which chapter 3 does not have, and the detunings of the repumpers
-    blocks["summary"] = pages.summary_table(o, O.load(PREVIOUS, "optimum.json"), pages.previous_value(RESULTS, o), CHAPTER,
-                                            extra=("modulators", "repumpers"))
     readme.update(aom=pages.signed(s["aom_MHz"], 0), R="%.2g" % s["R"], eom="%.0f" % s["eom_MHz"], beta="%.3f" % s["beta"],
                   forward="%.3f" % s["P_forward_uW"], rep1=pages.signed(s["rep1_detuning_MHz"], 1), rep2=pages.signed(s["rep2_detuning_MHz"], 1),
                   lower="%.1f" % (100 * s["sidebands"]["-1"]), second="%.2f" % (100 * s["sidebands"]["2"]), Delta="%.1f" % s["Delta_MHz"])

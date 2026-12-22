@@ -35,7 +35,7 @@ IMAGES = os.path.join(HERE, "images")
 MARK = "radial motion"
 CLAUSES = ["a passage of a moving atom through the region of best cooling"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("far_note", "summary", "fano", "orbits", "processes"), "details/MODEL.md": ("parameters", "processes_text"),
+PAGES = {"README.md": ("far_note", "fano", "orbits", "processes"), "details/MODEL.md": ("parameters", "processes_text"),
          "details/OPTIMUM.md": ("optimum",), "details/FANO.md": ("fano_text",), "details/ORBITS.md": ("orbits_text",)}
 # the figures that take the place of tables: their numbers and image names
 FIGURES = dict(processes=(7, "fig7_shifts"), cloud=True, changes="figV1_changes")

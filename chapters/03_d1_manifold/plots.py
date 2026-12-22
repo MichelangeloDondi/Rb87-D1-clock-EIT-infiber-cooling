@@ -46,7 +46,7 @@ def annotation_clauses():
     return ["the 13 further sublevels", "F′ = 1, where the probe and the control drive the clock states to |1′,0⟩ %.0f MHz below |2′,0⟩. "
             "Through this second resonance the dark state is no longer fully dark" % gap]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("far_note", "summary", "fano", "processes", "starts", "far"), "details/MODEL.md": ("parameters", "processes_text"),
+PAGES = {"README.md": ("far_note", "fano", "processes", "starts", "far"), "details/MODEL.md": ("parameters", "processes_text"),
          "details/OPTIMUM.md": ("optimum", "starts_text"), "details/FANO.md": ("fano_text",)}
 # the figures that take the place of tables: their numbers and image names
 FIGURES = dict(processes=(6, "fig6_shifts"), starts=(7, "fig7_starts"), truncation="figV1_truncation", routes="figV2_routes")
@@ -85,7 +85,6 @@ def page_content():
                   factor_hotter=pages.factor(here["hotter"]["n_10ms"] / prev["hotter"]["n_10ms"]),
                   close_colder="%.0f" % pages_ceil(100 * (here["colder"]["n_10ms"] / here["colder"]["n_ss"] - 1)))
     # the table of the two optima with the Rabi frequencies and powers of the tones, which the chapter sets independently
-    blocks["summary"] = pages.summary_table(o, O.load(PREVIOUS, "optimum.json"), pages.previous_value(RESULTS, o), CHAPTER, extra=("tones",))
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig1_scheme", annotation_clauses())
     blocks["far_note"] = pages.far_note(PROBLEM, RESULTS, CHAPTER)      # the couplings the scheme lists and does not draw
     content = {page: ({name: blocks[name] for name in names}, readme) for page, names in PAGES.items()}

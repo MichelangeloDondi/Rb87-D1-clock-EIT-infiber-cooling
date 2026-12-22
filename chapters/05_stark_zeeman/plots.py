@@ -34,7 +34,7 @@ IMAGES = os.path.join(HERE, "images")
 ZOOM_MARKS = (("excited", 1, "stark", "Stark shift"), ("excited", 1, "zeeman", "Zeeman splitting"))   # in the panel of F' = 1, which has room
 CLAUSES = ["the Stark shift of F′ = 1 in panel (c)", "the Zeeman splitting of its sublevels"]
 # the generated blocks of each page; every page also quotes the values it marks (core.pages.restrict)
-PAGES = {"README.md": ("far", "far_note", "summary", "fano", "processes", "starts"), "details/MODEL.md": ("parameters", "processes_text"),
+PAGES = {"README.md": ("far", "far_note", "fano", "processes", "starts"), "details/MODEL.md": ("parameters", "processes_text"),
          "details/OPTIMUM.md": ("optimum", "starts_text"), "details/FANO.md": ("fano_text",)}
 # the figures that take the place of tables: their numbers and image names
 FIGURES = dict(processes=(6, "fig6_shifts"), starts=(7, "fig7_starts"), truncation="figV1_truncation", routes="figV2_routes")
@@ -49,7 +49,6 @@ def page_content():
     o = O.load(RESULTS, "optimum.json")
     s = o["settings"]
     # the table of the two optima, with the field of each: none in chapter 4, held at the clock field here
-    blocks["summary"] = pages.summary_table(o, O.load(PREVIOUS, "optimum.json"), pages.previous_value(RESULTS, o), CHAPTER, extra=("field",))
     S = PROBLEM.model.S
     Eg = lambda g: S.Eg[S.g[g]]
     second = (Eg((2, 2)) - Eg((1, 0))) - (Eg((2, 1)) - Eg((1, -1)))      # the two-photon detuning of the second Lambda system

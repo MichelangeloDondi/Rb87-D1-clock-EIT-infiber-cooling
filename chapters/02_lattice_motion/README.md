@@ -10,19 +10,6 @@ Chapter 1 treats the axial motion as a harmonic oscillator. The lattice site is 
 With the settings optimized for the initial temperature of 200/30 µK (radial/axial), the mean axial occupation ⟨n⟩ falls from 1.680 to 8.3 × 10⁻⁴ in 10 ms. After 10 ms more than 99.9 percent of the atoms are in the axial ground level. At the settings of the optimum of chapter 1, the refinement of this chapter alone raises ⟨n⟩ after 10 ms by a factor of 942. ⟨n⟩ after 10 ms goes from 1.0 × 10⁻⁴ to 9.8 × 10⁻², and re-optimizing the settings brings it to 8.3 × 10⁻⁴ (Table 2.1).
 <!-- end result -->
 
-<!-- begin summary -->
-| | optimum of chapter 1 | optimum of chapter 2 |
-|---|---|---|
-| ⟨n⟩ after 10 ms, model of chapter 1 | 1.0 × 10⁻⁴ | — |
-| ⟨n⟩ after 10 ms, model of chapter 2 | 9.8 × 10⁻² | 8.3 × 10⁻⁴ |
-| detuning of the control Δ/2π | 244.1 MHz | 104.1 MHz |
-| two-photon detuning of the tones δ/2π | +30.8 kHz | +25.8 kHz |
-| control: Ω_c/2π, power | 18.02 MHz, 0.68 µW | 11.61 MHz, 0.28 µW |
-| probe: Ω_p/2π, power | 0.245 MHz, 0.37 nW | 0.519 MHz, 1.68 nW |
-<!-- end summary -->
-
-*Table 2.1. The optima of chapters 1 and 2 for the initial temperature of <!--v:T_radial-->200<!--/v-->/<!--v:T_axial-->30<!--/v--> µK (radial/axial), with every atom initially in |F = 1, m_F = −1⟩.*
-
 <!-- begin contents -->
 **Contents:** [Model and parameters](#model-and-parameters) · [Anharmonic red sidebands](#anharmonic-red-sidebands) · [Optimum, tolerances and initial temperatures](#optimum-tolerances-and-initial-temperatures) · [Fano profile](#fano-profile) · [Temperature dependence of the optimum](#temperature-dependence-of-the-optimum)
 <!-- end contents -->
@@ -43,14 +30,12 @@ The search runs in four coordinates ([Appendix C](APPENDIX.md#c-search-coordinat
 
 ### Parameters
 
-<!-- begin parameters -->
-| quantity | value | in this chapter |
-|---|---|---|
-| axial motion, lattice site | bound states of the site U sin²(k_t z) of the standing wave | 46 levels kept, and a recoil above them is loss |
-| initial internal state and initial temperature, radial/axial, in the lattice site | all atoms in \|1,−1⟩, every other sublevel empty. 100/15 µK (⟨n⟩ = 0.632), 200/30 µK (⟨n⟩ = 1.680) and 400/60 µK (⟨n⟩ = 3.969) | the internal state is that of a complete optical pumping, which the model assumes. The axial temperature sets the thermal distribution over the bound levels of the site, and the radial temperature acts from chapter 8 |
-<!-- end parameters -->
+This chapter adds or changes the parameters below. Every other one keeps its value from the previous chapters, beginning with [Table 1.1](../01_three_level/README.md#parameters).
 
-*Table 2.2. The parameters that this chapter adds or changes. Every other parameter keeps its value from the previous chapters, beginning with [Table 1.2](../01_three_level/README.md#parameters).*
+<!-- begin parameters -->
+- Axial motion, lattice site: bound states of the site U sin²(k_t z) of the standing wave. 46 levels kept, and a recoil above them is loss.
+- Initial internal state and initial temperature, radial/axial, in the lattice site: all atoms in |1,−1⟩, every other sublevel empty. 100/15 µK (⟨n⟩ = 0.632), 200/30 µK (⟨n⟩ = 1.680) and 400/60 µK (⟨n⟩ = 3.969). The internal state is that of a complete optical pumping, which the model assumes. The axial temperature sets the thermal distribution over the bound levels of the site, and the radial temperature acts from chapter 8.
+<!-- end parameters -->
 
 ## Anharmonic red sidebands
 
@@ -68,6 +53,9 @@ The narrow resonance of chapter 1 has the width <!--v:width1-->7.80<!--/v--> kHz
 
 ### Optimum
 
+<details>
+<summary><b>The settings of the optimum (Table 2.1)</b></summary>
+
 <!-- begin optimum -->
 | setting | value |
 |---|---|
@@ -84,7 +72,9 @@ The narrow resonance of chapter 1 has the width <!--v:width1-->7.80<!--/v--> kHz
 | stationary ⟨n⟩ | 6.8 × 10⁻⁴ |
 <!-- end optimum -->
 
-*Table 2.3. The optimum of the three-level model with the axial motion of the lattice site, for the initial temperature of 200/30 µK. The powers are those of a guided LP01 beam that produces the stated Rabi frequency on the fiber axis ([chapter 1, Appendix B](../01_three_level/APPENDIX.md#b-rabi-frequencies-and-powers)).*
+*Table 2.1. The optimum of the three-level model with the axial motion of the lattice site, for the initial temperature of 200/30 µK. The powers are those of a guided LP01 beam that produces the stated Rabi frequency on the fiber axis ([chapter 1, Appendix B](../01_three_level/APPENDIX.md#b-rabi-frequencies-and-powers)).*
+
+</details>
 
 ### Map
 
@@ -123,13 +113,7 @@ From chapter 3 on, the axial motion is that of the site. Chapter 3 replaces the 
 
 The broad resonance (mostly |2′,0⟩) is the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel of the Λ system, which the control mixes with the excited state. The probe drives all of them from the same ground state and back. Their amplitudes therefore add before the rate is taken, and the resonances form a Fano profile (a, b). Below the narrow resonance its amplitude and that of the broad one have nearly opposite phases (d). Where their moduli are equal they cancel (c), and the atom is dark. Above the narrow resonance its phase has turned by π. There the amplitudes add and the narrow peak appears. The best cancellation lies at ν/2π = −25.8 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to zero within the precision of the search (below 10⁻⁹).
 
-The table gives the narrow peak and its offset from the red sideband at +299.2 kHz (e).
-
-| | narrow peak |
-|---|---|
-| offset from the red sideband | −2.5 kHz |
-| width γ/2π (full width at half maximum) | 17.7 kHz, 3.1 × 10⁻³ Γ |
-| excitation of the red sideband relative to the blue one | 5.8 × 10³ |
+The narrow peak lies 2.5 kHz below the red sideband at +299.2 kHz (e). It is γ/2π = 17.7 kHz wide at half maximum, 3.1 × 10⁻³ Γ, and excites the red sideband 5.8 × 10³ times more strongly than the blue one.
 <!-- end fano_text -->
 
 ## Temperature dependence of the optimum

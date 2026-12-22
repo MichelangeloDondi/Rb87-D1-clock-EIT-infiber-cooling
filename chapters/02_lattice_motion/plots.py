@@ -39,7 +39,7 @@ EARLIER = style.MUTED                                                  # the set
 # and its last bound levels, above which an atom is lost
 ANNOTATION_LABELS = ("anharmonic site", "loss above the bound levels")
 CLAUSES = ["the red sideband of the anharmonic site", "the loss above its bound levels"]
-PAGES = {"README.md": ("summary", "fano", "starts"), "details/MODEL.md": ("parameters",), "details/OPTIMUM.md": ("optimum", "starts_text"),
+PAGES = {"README.md": ("fano", "starts"), "details/MODEL.md": ("parameters",), "details/OPTIMUM.md": ("optimum", "starts_text"),
          "details/FANO.md": ("fano_text",), "details/SIDEBANDS.md": ()}
 # the figures that take the place of tables: their numbers and image names
 FIGURES = dict(starts=(6, "fig6_starts"), truncation="figV1_truncation", routes="figV2_routes")
@@ -127,8 +127,7 @@ def page_content():
     vvalues.update(pert_dev=pages.up(np.abs(lat[:6] - pert).max(), 2), N_lattice=readme["N_lattice"])
     # the wording of the split page: the initial state and temperatures in the table of the parameters, and the Rabi frequencies and powers
     # of the two tones, which the chapter sets independently, in the table of the two optima
-    blocks.update(parameters=pages.par_table(CHAPTER, split=True),
-                  summary=pages.summary_table(o, prev, pages.previous_value(RESULTS, o), CHAPTER, extra=("tones",)))
+    blocks.update(parameters=pages.par_table(CHAPTER, split=True))
     readme["annotations"] = pages.annotation_caption(HERE, list(PAGES), "fig1_sidebands", CLAUSES)
     content = {page: ({name: blocks[name] for name in names}, readme) for page, names in PAGES.items()}
     content["details/VALIDATION.md"] = (vblocks, vvalues)
