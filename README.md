@@ -63,13 +63,34 @@ On the D2 line the moving cloud reaches <!--v:d2_cloud-->(6.5 ± 0.2) × 10⁻²
 
 EIT cooling has brought trapped ions and neutral atoms in free-space standing waves near the motional ground state. It has also cooled atoms in optical lattices ([Sect. T.1](theory/two_level_atom.md#t1-motivation)). Inside a hollow-core fiber the measured benchmark is ⟨n⟩ = 0.25, reached by Raman sideband cooling of ⁸⁵Rb ([experiment](docs/APPLICATIONS.md#comparison-with-measured-raman-sideband-cooling)). This design proposes EIT cooling of the axial motion inside the fiber ([design choices](DESIGN.md#cooling-scheme)). Our group is also studying radial cooling with the control beam in the LP11 and LP21 modes of the fiber. One challenge is the radial trap frequency. It is much lower than the axial one, so the Lamb–Dicke regime is much harder to reach.
 
+### Eight configurations of one apparatus
+
+Chapters 11 to 13 follow the moving cloud on both lines. Without a pump it cools near zero field or at high field. With a pump that empties |1,0⟩ and |1,+1⟩ it cools at the clock field. Each configuration has its own search.
+
+<!-- begin configurations -->
+| Line and field | Pump of \|1,0⟩ | ⟨n⟩ after 10 ms | atoms lost | AOM drive | beyond one laser, one EOM and one AOM |
+|---|---|---|---|---|---|
+| D1, 55 mG | none | (1.70 ± 0.07) × 10⁻² | 2.0 percent | 478 MHz | a field held to some ten milligauss |
+| D1, 47.5 G | none | (3.24 ± 0.14) × 10⁻² | 5.8 percent | 363 MHz | coils for tens of gauss |
+| D1, 3.2 G | pump laser | (2.09 ± 0.10) × 10⁻² | 2.7 percent | 478 MHz | a second laser with its lock, coils for a few gauss |
+| D1, 3.2 G | second tone on the EOM | (2.10 ± 0.09) × 10⁻² | 3.0 percent | 478 MHz | a synthesizer and a combiner, coils for a few gauss |
+| D2, 144 mG | none | (7.65 ± 0.14) × 10⁻² | 4.8 percent | 113 MHz | a field held to some ten milligauss |
+| D2, 29.7 G | none | (6.46 ± 0.15) × 10⁻² | 5.2 percent | 99 MHz | coils for tens of gauss |
+| D2, 3.2 G | pump laser | (3.42 ± 0.11) × 10⁻² | 3.1 percent | 99 MHz | a second laser with its lock, coils for a few gauss |
+| D2, 3.2 G | second tone on the EOM | (3.81 ± 0.12) × 10⁻² | 3.4 percent | 99 MHz | a synthesizer and a combiner, coils for a few gauss |
+<!-- end configurations -->
+
+*⟨n⟩ is the mean over the atoms still trapped, with its standard error. The atoms lost are those that leave the trap in the 10 ms of cooling. Every cloud starts at 200/30 µK with its atoms in |1,−1⟩.*
+
+The D1 line reaches <!--v:conf_best_d1-->(1.7 ± 0.1) × 10⁻²<!--/v--> at best and the D2 line <!--v:conf_best_d2-->(3.4 ± 0.1) × 10⁻²<!--/v-->. A second tone on the EOM gives <!--v:conf_tone_d1-->(2.1 ± 0.1) × 10⁻²<!--/v--> on the D1 line at a field that needs no shield ([chapter 13](13_second_drive/README.md)).
+
 ## Residual heating
 
 At the optimum of chapter <!--v:concept_chapter-->7<!--/v--> one atom on the axis reaches a stationary ⟨n⟩ of <!--v:heat_nss-->4.5 × 10⁻³<!--/v-->. The probe and the control lie Δ/2π = <!--v:heat_delta-->45.4<!--/v--> MHz above their transitions to F′ = 2. A three-level atom at this detuning has the EIT limit (Γ/4Δ)² = <!--v:heat_floor-->1.0 × 10⁻³<!--/v-->, where Γ is the natural linewidth of 5P₁/₂ ([Sect. T.11](theory/cooling_rates.md#t11-cooling-condition-and-cooling-limit)). The table lists what raises ⟨n⟩ above this limit, with the remedy and the cost of each.
 
 | source | in the model | remedy and its cost |
 |---|---|---|
-| **Second Λ system** | After 10 ms <!--v:heat_out-->17<!--/v--> percent of the atoms are outside the clock pair, <!--v:heat_second-->15<!--/v--> percent in the second Λ system of \|1,0⟩ and \|2,+2⟩. In the stationary state these are <!--v:heat_out_ss-->13<!--/v--> and <!--v:heat_second_ss-->12<!--/v--> percent, so a longer cooling does not empty \|1,0⟩ ([Fig. 7.4](07_f1_interference/README.md#cooling-from-each-initial-temperature)). The second Λ system also cools the atoms it holds. Weighted by the populations after 10 ms, it gives 36 percent of the red-sideband rate, 49 percent of the blue-sideband rate and 86 percent of the carrier rate ([chapter 7](07_f1_interference/README.md#the-two-paths-of-each-λ-system)) | A σ⁻ pump on F = 1 → F′ = 1 empties \|1,0⟩ and \|1,+1⟩ and leaves \|1,−1⟩ dark. A second radio-frequency tone on the electro-optic modulator (EOM) makes this pump. On the axis it lowers ⟨n⟩ after 10 ms by a factor of <!--v:op_gain_present-->3.0<!--/v--> ([optics](docs/OPTICS.md#cooling-at-each-optimum)). It needs a purer polarization than the other tones ([optics](docs/OPTICS.md#polarization-purity-at-10-db)). In the moving cloud it changes ⟨n⟩ near zero field by only <!--v:pump_laser_zero_d1_change-->−7 ± 5<!--/v--> percent. Its use there is another. With the pump from an additional laser the cloud reaches <!--v:pump_laser_clock_d1-->(2.0 ± 0.1) × 10⁻²<!--/v--> at the clock field, where the field needs no shield ([chapter 12](12_pump_laser/README.md)). A planned chapter takes the pump from the EOM ([planned](planned/13_optical_pumping.md)). At <!--v:hf_B-->+30.0 G<!--/v--> the cooling light itself repumps these atoms, and \|1,0⟩ holds <!--v:hf_10-->0.38<!--/v--> percent after 10 ms. ⟨n⟩ after 10 ms is then <!--v:hf_factor-->1.58<!--/v--> times that of the optimum near zero field. There the second Λ system no longer cools, and each repumping cycle scatters photons that heat ([Sect. T.23](theory/magnetic_field.md#t23-the-optimum-at-high-field), [design](DESIGN.md#two-field-configurations)) |
+| **Second Λ system** | After 10 ms <!--v:heat_out-->17<!--/v--> percent of the atoms are outside the clock pair, <!--v:heat_second-->15<!--/v--> percent in the second Λ system of \|1,0⟩ and \|2,+2⟩. In the stationary state these are <!--v:heat_out_ss-->13<!--/v--> and <!--v:heat_second_ss-->12<!--/v--> percent, so a longer cooling does not empty \|1,0⟩ ([Fig. 7.4](07_f1_interference/README.md#cooling-from-each-initial-temperature)). The second Λ system also cools the atoms it holds. Weighted by the populations after 10 ms, it gives 36 percent of the red-sideband rate, 49 percent of the blue-sideband rate and 86 percent of the carrier rate ([chapter 7](07_f1_interference/README.md#the-two-paths-of-each-λ-system)) | A σ⁻ pump on F = 1 → F′ = 1 empties \|1,0⟩ and \|1,+1⟩ and leaves \|1,−1⟩ dark. A second radio-frequency tone on the electro-optic modulator (EOM) makes this pump. On the axis it lowers ⟨n⟩ after 10 ms by a factor of <!--v:op_gain_present-->3.0<!--/v--> ([optics](docs/OPTICS.md#cooling-at-each-optimum)). It needs a purer polarization than the other tones ([optics](docs/OPTICS.md#polarization-purity-at-10-db)). In the moving cloud it changes ⟨n⟩ near zero field by only <!--v:pump_laser_zero_d1_change-->−7 ± 5<!--/v--> percent. Its use there is another. With the pump from an additional laser the cloud reaches <!--v:pump_laser_clock_d1-->(2.0 ± 0.1) × 10⁻²<!--/v--> at the clock field, where the field needs no shield ([chapter 12](12_pump_laser/README.md)). A second tone on the EOM does the same without another laser, with ⟨n⟩ = <!--v:pump_tone_clock_d1-->(2.1 ± 0.1) × 10⁻²<!--/v--> ([chapter 13](13_second_drive/README.md)). At <!--v:hf_B-->+30.0 G<!--/v--> the cooling light itself repumps these atoms, and \|1,0⟩ holds <!--v:hf_10-->0.38<!--/v--> percent after 10 ms. ⟨n⟩ after 10 ms is then <!--v:hf_factor-->1.58<!--/v--> times that of the optimum near zero field. There the second Λ system no longer cools, and each repumping cycle scatters photons that heat ([Sect. T.23](theory/magnetic_field.md#t23-the-optimum-at-high-field), [design](DESIGN.md#two-field-configurations)) |
 | **Scattering of the dark state** | The main component of the dark state is \|1,−1⟩, which the tones excite at 53 s⁻¹. Of this rate 28 s⁻¹ comes from the sideband that the EOM adds above the control, the F = 1 repumper, which repumps nothing at the optimum ([chapter 7](07_f1_interference/README.md#clock-state-light-shifts-and-scattering)) | In the present scheme this tone cannot be removed ([design](DESIGN.md#sign-of-the-acousto-optic-frequency-shift)). Separating the probe and the control before the fiber removes it, at the cost of a second laser for the F = 2 repumper. On the axis these split optics lower ⟨n⟩ after 10 ms by <!--v:op_split_gain-->6.5<!--/v--> percent ([optics](docs/OPTICS.md#cooling-at-each-optimum), [planned](planned/24_separated_probe_control.md)) |
 | **Path through F′ = 1** | No superposition of the clock states is dark on the paths through both F′ = 1 and F′ = 2 ([Sect. T.26](theory/four_paths.md#t26-no-exact-dark-state)). At the tones of the optimum of chapter 6 this path raises ⟨n⟩ after 10 ms from 5.0 × 10⁻³ to 5.4 × 10⁻³ ([chapter 7](07_f1_interference/README.md#parameter-tolerances-and-comparison-with-chapter-6)) | Only the detuning acts on it, through the weight Δ/(Δ + ω′_hfs) with ω′_hfs/2π = 817 MHz between F′ = 1 and F′ = 2. This weight grows with Δ while the EIT limit (Γ/4Δ)² falls. Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahertz |
 | **Field noise** | The field moves the two-photon resonance of the second Λ system by 1.40 kHz/mG against that of the clock pair. With the tones held, a quasi-static noise of <!--v:noise_axial-->25<!--/v--> mG rms along the fiber doubles ⟨n⟩ ([chapter 7](07_f1_interference/README.md#magnetic-field-robustness)) | A magnetic shield, a pump on \|1,0⟩ and \|1,+1⟩ at the clock field ([chapter 12](12_pump_laser/README.md)), or the optimum at high field. For one atom on the axis the high field gives the lower ⟨n⟩ above about <!--v:hf_cross-->12 mG rms in each of the three directions<!--/v--> ([measurements](docs/MEASUREMENT.md#low-field-and-high-field-operating-points)) |
@@ -91,7 +112,7 @@ The initial temperature of 200/30 µK is a default until the temperature after t
 
 ## Chapters
 
-The theory and <!--v:done_count-->twelve<!--/v--> chapters (<!--v:done_range-->1 to 12<!--/v-->) are done. <!--v:next_part-->Part IV<!--/v--> is next, and the parts after it vary the apparatus and the scheme. The tables give ⟨n⟩ after 10 ms from 200/30 µK and 1 − P₀ (the population outside the axial ground level) at each optimum ([details](docs/CHAPTERS.md)).
+The theory and <!--v:done_count-->thirteen<!--/v--> chapters (<!--v:done_range-->1 to 13<!--/v-->) are done. <!--v:next_part-->Part V<!--/v--> is next, and the parts after it vary the apparatus and the scheme. The tables give ⟨n⟩ after 10 ms from 200/30 µK and 1 − P₀ (the population outside the axial ground level) at each optimum ([details](docs/CHAPTERS.md)).
 
 <!-- begin chapters -->
 ### Part I. EIT cooling of one atom on the fiber axis
@@ -134,6 +155,7 @@ The theory and <!--v:done_count-->twelve<!--/v--> chapters (<!--v:done_range-->1
 |--:|:--|--:|--:|:--|
 | 11 | [The D2 line](11_d2_line/README.md) | (6.46 ± 0.15) × 10⁻² | 5.0 × 10⁻² | 200/30 µK |
 | 12 | [Optical pumping with an additional laser](12_pump_laser/README.md) | (2.042 ± 0.071) × 10⁻² | 1.8 × 10⁻² | 200/30 µK |
+| 13 | [Optical pumping by a second tone on the EOM](13_second_drive/README.md) | (2.098 ± 0.088) × 10⁻² | 1.7 × 10⁻² | 200/30 µK |
 <!-- end chapters -->
 
 ![⟨n⟩ after 10 ms through the chapters](images/headline.png)
@@ -152,14 +174,6 @@ The settings move with each refinement (Fig. 11). Once the second dark resonance
 <summary><b>Planned extensions (Parts IV to VIII)</b></summary>
 
 <!-- begin roadmap -->
-### Part IV. The D2 line and optical pumping
-
-*From chapter 12. The light that empties |1,0⟩ comes from a second tone on the EOM.*
-
-| | chapter |
-|--:|:--|
-| 13 | [Optical pumping by a second tone on the EOM](planned/13_optical_pumping.md) |
-
 ### Part V. Additional coupling mechanisms
 
 *From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the decay channels to the scattering of the lattice light.*
@@ -257,7 +271,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 0.8.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 0.9.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

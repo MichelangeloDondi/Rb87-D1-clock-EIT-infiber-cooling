@@ -1,0 +1,17 @@
+# Chapter 13 validation
+
+<!-- begin nav -->
+[← 12. Optical pumping with an additional laser](../12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md)
+<!-- end nav -->
+
+<!-- begin contents -->
+**Contents:** [A. The second tone against the laser](#a-the-second-tone-against-the-laser) · [B. The atoms of the comparison](#b-the-atoms-of-the-comparison)
+<!-- end contents -->
+
+## A. The second tone against the laser
+
+At the same detuning and the same Rabi frequency the pump of the second drive is the pump of the laser. The test of the module compares the frequency, the strength, the polarization and the direction of the two ([`core/test_ensemble.py`](../core/test_ensemble.py)). The clouds of Table 13.2 then differ by the further lines alone where the settings agree.
+
+## B. The atoms of the comparison
+
+The clouds of this chapter follow the atoms and the random numbers of the final clouds of [chapter 12](../12_pump_laser/README.md), 20,000 trajectories each on the D1 line and 8,800 on the D2 line. The numerical parameters are those that [chapter 12](../12_pump_laser/VALIDATION.md#a-the-trajectories-with-fewer-levels-and-radii) compares with chapter 10. The standard error of a change follows from the pairs of trajectories, which share their atoms and random numbers. That between the two pumps adds the errors of the two clouds in quadrature, which overestimates it a little.

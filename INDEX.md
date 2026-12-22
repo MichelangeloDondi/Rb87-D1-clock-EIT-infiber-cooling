@@ -18,6 +18,7 @@ This index shows where to find each result of the study. It lists the chapters w
 - [10. Quantum trajectories](10_trajectories/README.md): [appendix](10_trajectories/APPENDIX.md) · [validation](10_trajectories/VALIDATION.md)
 - [11. The D2 line](11_d2_line/README.md): [appendix](11_d2_line/APPENDIX.md) · [validation](11_d2_line/VALIDATION.md)
 - [12. Optical pumping with an additional laser](12_pump_laser/README.md): [appendix](12_pump_laser/APPENDIX.md) · [validation](12_pump_laser/VALIDATION.md)
+- [13. Optical pumping by a second tone on the EOM](13_second_drive/README.md): [appendix](13_second_drive/APPENDIX.md) · [validation](13_second_drive/VALIDATION.md)
 <!-- end chapters -->
 
 ## Questions
@@ -147,6 +148,10 @@ This index shows where to find each result of the study. It lists the chapters w
 | [12.2](12_pump_laser/README.md#detuning-and-power) | The cloud with the pump. |
 | [12.3](12_pump_laser/README.md#the-cloud-with-the-pump) | The ground sublevels after 10 ms. |
 | [12.4](12_pump_laser/README.md#the-magnetic-field) | The cloud against the field along the fiber. |
+| [13.1](13_second_drive/README.md#13-optical-pumping-by-a-second-tone-on-the-eom) | One laser and a modulator with two drives on the D1 line,__ at the settings of the final cloud at the clock field. |
+| [13.2](13_second_drive/README.md#the-second-drive-and-its-lines) | The lines of the modulator with its two drives. |
+| [13.3](13_second_drive/README.md#around-the-settings-of-the-laser) | The second tone around the settings of the laser. |
+| [13.4](13_second_drive/README.md#comparison-of-the-three-options) | The three options on both lines. |
 | [VT.1](theory/VALIDATION.md#the-two-level-atom) | The two-level atom. |
 | [VT.2](theory/VALIDATION.md#the-dressed-states) | The dressed states. |
 | [VT.3](theory/VALIDATION.md#the-excitation-spectrum) | The excitation spectrum of a weak probe. |
@@ -227,6 +232,8 @@ This index shows where to find each result of the study. It lists the chapters w
 | [12.4](12_pump_laser/README.md#the-magnetic-field) | The cloud of the D1 line against the field. |
 | [12.5](12_pump_laser/README.md#residual-heat-in-the-pumped-cloud) | ⟨n⟩ after 10 ms for the pump of one frequency, for a pump that follows the atoms across the core, and from an even start over the eight ground sublevels. |
 | [12.6](12_pump_laser/README.md#hardware) | The hardware that the pump laser adds to that of the four tones. |
+| [13.1](13_second_drive/README.md#the-second-drive-and-its-lines) | The two drives of the modulator at the settings of the final clouds. |
+| [13.2](13_second_drive/README.md#comparison-of-the-three-options) | The moving cloud after 10 ms without a pump at the optimum of each line, and at the clock field with the pump laser on the cooling line and with the second tone on the EOM. |
 | [V11.1](11_d2_line/VALIDATION.md#a-the-numerical-parameters-at-the-optima) | ⟨n⟩ after 10 ms at the two optima of each line for each choice of the numerical parameters. |
 | [V11.2](11_d2_line/VALIDATION.md#b-the-searches) | The ends of the searches from random settings, against the lowest point of the sweep in the same range and the same model. |
 | [V11.3](11_d2_line/VALIDATION.md#d-the-cloud) | The numerical parameters of the cloud on the D2 line. |
@@ -245,9 +252,11 @@ This index shows where to find each result of the study. It lists the chapters w
 | A. Site spectrum | [2](02_lattice_motion/APPENDIX.md#a-site-spectrum) |
 | A. Sublevels and couplings | [3](03_d1_manifold/APPENDIX.md#a-sublevels-and-couplings) |
 | A. The Hamiltonian of 5P₃/₂ | [11](11_d2_line/APPENDIX.md#a-the-hamiltonian-of-5p₃₂) |
+| A. The index of the second drive | [13](13_second_drive/APPENDIX.md#a-the-index-of-the-second-drive) |
 | A. The numerical parameters at the optima | [11](11_d2_line/VALIDATION.md#a-the-numerical-parameters-at-the-optima) |
 | A. The pump in the trajectories | [12](12_pump_laser/APPENDIX.md#a-the-pump-in-the-trajectories) |
 | A. The quasi-static equation | [9](09_radial_motion/APPENDIX.md#a-the-quasi-static-equation) |
+| A. The second tone against the laser | [13](13_second_drive/VALIDATION.md#a-the-second-tone-against-the-laser) |
 | A. The trajectories with fewer levels and radii | [12](12_pump_laser/VALIDATION.md#a-the-trajectories-with-fewer-levels-and-radii) |
 | A. The two-level atom in the rotating frame | [T](theory/APPENDIX.md#a-the-two-level-atom-in-the-rotating-frame) |
 | A. Trap, recoil and branching ratio | [1](01_three_level/APPENDIX.md#a-trap-recoil-and-branching-ratio) |
@@ -262,6 +271,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Appendix 10. Quantum trajectories | [10](10_trajectories/APPENDIX.md#appendix-10-quantum-trajectories) |
 | Appendix 11. The D2 line | [11](11_d2_line/APPENDIX.md#appendix-11-the-d2-line) |
 | Appendix 12. The pump laser | [12](12_pump_laser/APPENDIX.md#appendix-12-the-pump-laser) |
+| Appendix 13. A modulator with two drives | [13](13_second_drive/APPENDIX.md#appendix-13-a-modulator-with-two-drives) |
 | Appendix 2. Axial motion in a lattice site | [2](02_lattice_motion/APPENDIX.md#appendix-2-axial-motion-in-a-lattice-site) |
 | Appendix 3. D1-manifold model | [3](03_d1_manifold/APPENDIX.md#appendix-3-d1-manifold-model) |
 | Appendix 4. Modulators and tones | [4](04_eom_aom/APPENDIX.md#appendix-4-modulators-and-tones) |
@@ -271,6 +281,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Appendix 8. Frozen cloud | [8](08_cloud/APPENDIX.md#appendix-8-frozen-cloud) |
 | Appendix 9. Radial motion | [9](09_radial_motion/APPENDIX.md#appendix-9-radial-motion) |
 | Approximations of the closed forms | [T](theory/cooling_rates.md#t14-approximations-of-the-closed-forms) |
+| Around the settings of the laser | [13](13_second_drive/README.md#around-the-settings-of-the-laser) |
 | Atoms at rest | [10](10_trajectories/VALIDATION.md#atoms-at-rest) |
 | Axial selectivity of the cooling force | [T](theory/motion.md#t9-axial-selectivity-of-the-cooling-force) |
 | Axial-motion truncation | [1](01_three_level/VALIDATION.md#axial-motion-truncation) · [2](02_lattice_motion/VALIDATION.md#axial-motion-truncation) · [3](03_d1_manifold/VALIDATION.md#axial-motion-truncation) · [4](04_eom_aom/VALIDATION.md#axial-motion-truncation) · [5](05_stark_zeeman/VALIDATION.md#axial-motion-truncation) · [6](06_second_dark_state/VALIDATION.md#axial-motion-truncation) · [7](07_f1_interference/VALIDATION.md#axial-motion-truncation) · [8](08_cloud/VALIDATION.md#axial-motion-truncation) |
@@ -279,9 +290,11 @@ This index shows where to find each result of the study. It lists the chapters w
 | B. Coherent block | [3](03_d1_manifold/APPENDIX.md#b-coherent-block) |
 | B. Dark state on F′ = 1 | [7](07_f1_interference/APPENDIX.md#b-dark-state-on-f--1) |
 | B. Diagonalization | [2](02_lattice_motion/APPENDIX.md#b-diagonalization) |
+| B. Lines near a two-photon resonance | [13](13_second_drive/APPENDIX.md#b-lines-near-a-two-photon-resonance) |
 | B. Magnetic field as a setting | [6](06_second_dark_state/APPENDIX.md#b-magnetic-field-as-a-setting) |
 | B. Rabi frequencies and powers | [1](01_three_level/APPENDIX.md#b-rabi-frequencies-and-powers) |
 | B. Radial motion and transverse recoil | [10](10_trajectories/APPENDIX.md#b-radial-motion-and-transverse-recoil) |
+| B. The atoms of the comparison | [13](13_second_drive/VALIDATION.md#b-the-atoms-of-the-comparison) |
 | B. The excitation spectrum of the Λ system | [T](theory/APPENDIX.md#b-the-excitation-spectrum-of-the-λ-system) |
 | B. The photons that empty \|1,0⟩ and \|1,+1⟩ | [12](12_pump_laser/APPENDIX.md#b-the-photons-that-empty-10-and-11) |
 | B. The pump in the trajectories | [12](12_pump_laser/VALIDATION.md#b-the-pump-in-the-trajectories) |
@@ -305,6 +318,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Chapter 10 validation | [10](10_trajectories/VALIDATION.md#chapter-10-validation) |
 | Chapter 11 validation | [11](11_d2_line/VALIDATION.md#chapter-11-validation) |
 | Chapter 12 validation | [12](12_pump_laser/VALIDATION.md#chapter-12-validation) |
+| Chapter 13 validation | [13](13_second_drive/VALIDATION.md#chapter-13-validation) |
 | Chapter 2 validation | [2](02_lattice_motion/VALIDATION.md#chapter-2-validation) |
 | Chapter 3 validation | [3](03_d1_manifold/VALIDATION.md#chapter-3-validation) |
 | Chapter 4 validation | [4](04_eom_aom/VALIDATION.md#chapter-4-validation) |
@@ -319,6 +333,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Closed forms versus master equation | [1](01_three_level/VALIDATION.md#closed-forms-versus-master-equation) |
 | Closed-form validity | [1](01_three_level/README.md#closed-form-validity) |
 | Cloud model | [8](08_cloud/README.md#cloud-model) |
+| Comparison of the three options | [13](13_second_drive/README.md#comparison-of-the-three-options) |
 | Cooling across the core | [8](08_cloud/README.md#cooling-across-the-core) |
 | Cooling along the orbits | [9](09_radial_motion/README.md#cooling-along-the-orbits) |
 | Cooling and heating rates | [T](theory/cooling_rates.md#t10-cooling-and-heating-rates) |
@@ -349,6 +364,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | F′ = 1 excitation paths | [7](07_f1_interference/README.md#f--1-excitation-paths) |
 | F′ = 1 interference | [7](07_f1_interference/README.md#7-f--1-interference) |
 | Hardware | [12](12_pump_laser/README.md#hardware) |
+| Hardware of the two pumps | [13](13_second_drive/README.md#hardware-of-the-two-pumps) |
 | High-field optimum | [6](06_second_dark_state/README.md#high-field-optimum) · [7](07_f1_interference/README.md#high-field-optimum) · [8](08_cloud/README.md#high-field-optimum) |
 | Hyperfine structure and Zeeman sublevels | [T](theory/d1_line.md#t15-hyperfine-structure-and-zeeman-sublevels) |
 | Initial internal state | [7](07_f1_interference/README.md#initial-internal-state) · [8](08_cloud/README.md#initial-internal-state) |
@@ -370,6 +386,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | Numerical routes | [1](01_three_level/VALIDATION.md#numerical-routes) · [2](02_lattice_motion/VALIDATION.md#numerical-routes) · [3](03_d1_manifold/VALIDATION.md#numerical-routes) · [4](04_eom_aom/VALIDATION.md#numerical-routes) · [5](05_stark_zeeman/VALIDATION.md#numerical-routes) · [6](06_second_dark_state/VALIDATION.md#numerical-routes) · [7](07_f1_interference/VALIDATION.md#numerical-routes) · [8](08_cloud/VALIDATION.md#numerical-routes) |
 | Omitted effects | [12](12_pump_laser/README.md#omitted-effects) |
 | One frequency across the core | [12](12_pump_laser/README.md#one-frequency-across-the-core) |
+| Optical pumping by a second tone on the EOM | [13](13_second_drive/README.md#13-optical-pumping-by-a-second-tone-on-the-eom) |
 | Optical pumping with an additional laser | [12](12_pump_laser/README.md#12-optical-pumping-with-an-additional-laser) |
 | Optimum | [1](01_three_level/README.md#optimum) · [2](02_lattice_motion/README.md#optimum) · [3](03_d1_manifold/README.md#optimum) · [4](04_eom_aom/README.md#optimum) · [5](05_stark_zeeman/README.md#optimum) · [6](06_second_dark_state/README.md#optimum) · [7](07_f1_interference/README.md#optimum) · [8](08_cloud/README.md#optimum) · [9](09_radial_motion/README.md#optimum) · [10](10_trajectories/README.md#optimum) |
 | Optimum, map and cooling beyond 10 ms | [10](10_trajectories/README.md#optimum-map-and-cooling-beyond-10-ms) |
@@ -424,6 +441,7 @@ This index shows where to find each result of the study. It lists the chapters w
 | The optima of the two lines | [11](11_d2_line/README.md#the-optima-of-the-two-lines) |
 | The optimum at high field | [T](theory/magnetic_field.md#t23-the-optimum-at-high-field) |
 | The optimum near zero field | [T](theory/magnetic_field.md#t21-the-optimum-near-zero-field) |
+| The second drive and its lines | [13](13_second_drive/README.md#the-second-drive-and-its-lines) |
 | The second Λ system | [T](theory/magnetic_field.md#t20-the-second-λ-system) · [4](04_eom_aom/README.md#the-second-λ-system) |
 | The sign of the field | [T](theory/magnetic_field.md#t22-the-sign-of-the-field) |
 | The trapped atom and its motional sidebands | [T](theory/motion.md#t7-the-trapped-atom-and-its-motional-sidebands) |

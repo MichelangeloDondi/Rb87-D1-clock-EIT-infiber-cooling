@@ -612,10 +612,7 @@ PARTS = (
     ("Part IV. The D2 line and optical pumping",
      "The same four tones on the D2 line, compared with the D1 line on the axis and in the moving cloud. Further light then empties |1,0⟩ and "
      "|1,+1⟩ into the clock pair.",
-     ("11_d2_line", "12_pump_laser")),
-    ("Part IV. The D2 line and optical pumping",
-     "From chapter 12. The light that empties |1,0⟩ comes from a second tone on the EOM.",
-     (("Optical pumping by a second tone on the EOM", "optical_pumping"),)),
+     ("11_d2_line", "12_pump_laser", "13_second_drive")),
     ("Part V. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
      "decay channels to the scattering of the lattice light.",
@@ -660,8 +657,7 @@ PARTS = (
 )
 PLANNED_DIR = "planned"       # the page of each planned chapter: what it asks and how it will answer, before its computations
 # the base of each planned part, in the list of planned/README.md
-PLANNED_BASES = {"Part IV": "from chapter 12",
-                 "Part V": "each from the end of Part IV, the reference design",
+PLANNED_BASES = {"Part V": "each from the end of Part IV, the reference design",
                  "Part VI": "the initial temperature and the back-reflection, then one change of the apparatus each against a stated base "
                             "in Part IV",
                  "Part VII": "each optimized with its own settings, from Part IV",

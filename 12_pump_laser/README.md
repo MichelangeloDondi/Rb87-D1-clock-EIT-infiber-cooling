@@ -1,7 +1,7 @@
 # 12. Optical pumping with an additional laser
 
 <!-- begin nav -->
-[← 11. The D2 line](../11_d2_line/README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md)
+[← 11. The D2 line](../11_d2_line/README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [13. Optical pumping by a second tone on the EOM →](../13_second_drive/README.md)
 <!-- end nav -->
 
 In the cloud of [chapter 10](../10_trajectories/README.md) some of the atoms decay into |1,0⟩ and |1,+1⟩ instead of |1,−1⟩. The second Λ system then cools the atoms in |1,0⟩ where they are. It does so only within a few tens of milligauss around <!--v:near_zero-->55<!--/v--> mG, where both dark resonances lie on the red sideband. Light that empties both sublevels and leaves |1,−1⟩ dark can take the place of the second Λ system. This chapter takes that light from an additional laser, on either line, and follows it in the moving cloud. How much does it lower ⟨n⟩, and at which magnetic fields does the cooling then work?
@@ -128,7 +128,7 @@ Table 12.5 tests two more points. A pump that is resonant at every distance from
 ## Omitted effects
 
 - **Impure polarization.** Every tone is purely σ⁺ or σ⁻. A σ⁺ component of the pump drives |1,−1⟩ → |1′,0⟩ on resonance and heats the atoms that were cold. For one atom on the axis the [optics page](../docs/OPTICS.md#polarization-purity-at-10-db) gives the cost of an extinction ratio of 10 dB. A [planned chapter](../planned/23_elliptical_polarization.md) computes impure polarizations.
-- **The returned pump.** A pump that enters with the control returns through the acousto-optic modulator as σ⁺ light, shifted by f_A. On the cooling line it would then excite |1,−1⟩ at <!--v:returned_d1-->0.48<!--/v--> s⁻¹ on the D1 line and at <!--v:returned_d2-->82<!--/v--> s⁻¹ on the D2 line. The clouds of this chapter leave this light out, as for a laser that enters from the far end of the fiber and does not come back. A [planned chapter](../planned/13_optical_pumping.md) keeps the returned lines of a pump from the EOM.
+- **The returned pump.** A pump that enters with the control returns through the acousto-optic modulator as σ⁺ light, shifted by f_A. On the cooling line it would then excite |1,−1⟩ at <!--v:returned_d1-->0.48<!--/v--> s⁻¹ on the D1 line and at <!--v:returned_d2-->82<!--/v--> s⁻¹ on the D2 line. The clouds of this chapter leave this light out, as for a laser that enters from the far end of the fiber and does not come back. [Chapter 13](../13_second_drive/README.md) keeps the returned lines of its pump.
 - **The recoil of the pump photon.** It is taken as that of the cooling light, whose wavelength differs by 2 percent on the other line. An atom scatters only a few pump photons.
 
 ## Hardware

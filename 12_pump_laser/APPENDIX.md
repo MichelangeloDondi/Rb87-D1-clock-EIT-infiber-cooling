@@ -1,7 +1,7 @@
 # Appendix 12. The pump laser
 
 <!-- begin nav -->
-[← 11. The D2 line](../11_d2_line/README.md) · [12. Optical pumping with an additional laser](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md)
+[← 11. The D2 line](../11_d2_line/README.md) · [12. Optical pumping with an additional laser](README.md) · [All chapters](../README.md#chapters) · [Index](../INDEX.md) · [13. Optical pumping by a second tone on the EOM →](../13_second_drive/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

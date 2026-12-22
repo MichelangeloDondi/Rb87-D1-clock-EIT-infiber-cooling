@@ -162,11 +162,10 @@ The pump of the split optics is one ideal tone. In the present optics the second
 
 ## Open questions for the cloud
 
-All results above hold for one atom on the fiber axis. In the cloud of chapters 8 to 10 the atoms spread across the core, where every Rabi frequency follows the guided mode. The planned chapters of the table carry the optics of this page to the cloud.
+All results above hold for one atom on the fiber axis. In the cloud of chapters 8 to 10 the atoms spread across the core, where every Rabi frequency follows the guided mode. [Chapter 12](../12_pump_laser/README.md) and [chapter 13](../13_second_drive/README.md) carry the pump to the moving cloud. The planned chapters of the table carry the rest of this page there.
 
 | Planned chapter | What it adds to this page |
 |---|---|
-| [13. Optical pumping by a second tone on the EOM](../planned/13_optical_pumping.md) | the pump of the present optics across the core and in the trajectories, with the recoil of the pumping photons |
 | [15. The other sidebands of the EOM](../planned/15_modulator_sidebands.md) | the lines of the EOM with their phases |
 | [23. Elliptical polarization](../planned/23_elliptical_polarization.md) | the opposite polarization of each tone, coherently |
 | [24. Probe and control separated before the fiber](../planned/24_separated_probe_control.md) | other ways to separate the probe and the control before the fiber, against the split optics |

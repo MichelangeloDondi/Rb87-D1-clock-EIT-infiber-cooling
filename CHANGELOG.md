@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0
+
+Chapter 13 takes the pump from a second tone on the EOM. No result of the earlier chapters changes.
+
+| Change | Where |
+|---|---|
+| Chapter 13 keeps every line of a modulator with two drives in the moving cloud. It compares no pump, a laser and the second tone on both lines | [Chapter 13](13_second_drive/README.md) |
+| The README compares eight configurations of one apparatus in the moving cloud | [README](README.md#eight-configurations-of-one-apparatus) |
+
 ## 0.8.0
 
 Chapter 12 empties |1,0⟩ with an additional laser in the moving cloud. No result of the earlier chapters changes.
@@ -57,7 +66,7 @@ A new page computes the optics of the cooling light for one atom on the fiber ax
 | The collection of the optics results refuses an evaluation made at other coordinates or for another search | [`tools/optics.py`](tools/optics.py) |
 | The configurations, their searches and their figures are new shared code with tests | [`core/optics.py`](core/optics.py), [`tools/optics.py`](tools/optics.py), [Start here](START_HERE.md) |
 | The level schemes draw a dark-state pump in sky blue | [`core/level_scheme.py`](core/level_scheme.py), [`core/style.py`](core/style.py) |
-| The design page, the planned chapters on the pump and on separated tones, and the reproduction page link the new page | [Design choices](DESIGN.md), [optical pumping](planned/13_optical_pumping.md), [separated probe and control](planned/24_separated_probe_control.md), [Reproduction](docs/REPRODUCTION.md) |
+| The design page, the planned chapters on the pump and on separated tones, and the reproduction page link the new page | [Design choices](DESIGN.md), [optical pumping](13_second_drive/README.md), [separated probe and control](planned/24_separated_probe_control.md), [Reproduction](docs/REPRODUCTION.md) |
 | The reproduction page and the scripts of chapters 4 and 5 give the measured times of their runs | [Reproduction](docs/REPRODUCTION.md), [`04_eom_aom/run.py`](04_eom_aom/run.py), [`05_stark_zeeman/run.py`](05_stark_zeeman/run.py) |
 | Fig. 2a and the start page present the 795 nm optics of the cooling light as a design | [README](README.md#apparatus), [Start here](START_HERE.md), [The modulators](docs/MODULATORS.md#the-path-of-the-cooling-light) |
 | Fig. 2a draws the two mirrors M1 and M2 that steer the beam into the fiber and the wave plates that make the forward beam σ⁻. It also draws the field along the fiber and the double pass in a cat's eye. Its quarter-wave plate stands in the collimated beam, and a block stops the undiffracted light. The figure is taller, and the table of the path names each element | [README](README.md#apparatus), [The modulators](docs/MODULATORS.md#the-path-of-the-cooling-light), [`core/figures.py`](core/figures.py) |
@@ -156,7 +165,7 @@ The results of chapters 9 and 10 change, and with them the thermometry page. Cha
 | The README and the design page state why the optimum at high field gives a higher ⟨n⟩ with fewer atoms outside the clock pair. There the second Λ system no longer cools these atoms, and each of their returns costs scattered photons | [README](README.md#residual-heating), [Design choices](DESIGN.md#two-field-configurations) |
 | Fig. 4 spans the width of the page, and its caption gives the purpose of the focused beam that crosses the trap | [README](README.md#apparatus) |
 | Chapters 3 to 8 follow the populations of the eight ground sublevels at the default optimum to 1 s and into the stationary state, in Fig. N.4(c). Near zero field the atoms in \|1,0⟩ settle within tens of milliseconds to a stationary population, which a longer cooling does not remove. The README gives the stationary fractions beside those after 10 ms. Each chapter has the stage `run.py populations` and checks its record against the optimum. The populations are computed 24 times per decade and every 0.25 µs from 2.5 to 50 µs. In that interval they oscillate while the dark state forms, at the light shift of the narrow dressed state, near the trap frequency. Chapters 3 to 7 state and check this | [Residual heating](README.md#residual-heating), [chapter 7](07_f1_interference/README.md#clock-state-light-shifts-and-scattering) |
-| The planned chapter on optical pumping compares five ways to treat the atoms that leave the clock pair for \|1,0⟩, each with its hardware and what limits it. It asks whether the pump also widens the tolerance to field noise | [Optical pumping](planned/13_optical_pumping.md) |
+| The planned chapter on optical pumping compares five ways to treat the atoms that leave the clock pair for \|1,0⟩, each with its hardware and what limits it. It asks whether the pump also widens the tolerance to field noise | [Optical pumping](13_second_drive/README.md) |
 | The model refuses a cloud in a field across the fiber and a lattice wavelength other than 1064 nm. The axial levels kept at a site lie below its depth above the bottom of the potential. No stored level changes | [core/cloud.py](core/cloud.py), [core/trap.py](core/trap.py), [core/motion.py](core/motion.py) |
 | The README and the known limitations state the two main assumptions about the light inside the fiber, its polarizations and its mode profiles. Each comes with what depends on it and how it is tested, the contrast of the lattice included | [README](README.md#main-assumptions), [Limitations](docs/LIMITATIONS.md#main-assumptions) |
 | The initial temperature of 200/30 µK is called a default of the model, since the temperature after the transport is not measured. The known limitations called it before the temperature estimated for an adiabatic compression | [Limitations](docs/LIMITATIONS.md#initial-state-preparation), [Apparatus](docs/APPARATUS.md#optical-lattice-and-atom-loading) |
