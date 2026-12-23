@@ -18,7 +18,7 @@ Chapters 1 to 7 place the atoms on the fiber axis. The clouds from chapter 8 on 
 
 ## Independent atoms
 
-Every chapter computes one atom at a time, so the atoms do not collide and do not thermalize. A site may hold several atoms. With four in one site each atom collides on average once every <!--v:pair4_ground-->0.04<!--/v--> to <!--v:pair4_thermal-->0.08<!--/v--> s, at least four times the 10 ms of the cooling ([Design choices](DESIGN.md#atom-number-and-final-occupation)). The model leaves out the light-assisted collisions in one site. The detuning of tens of megahertz and the dark state keep the column optically thin for 10⁴ atoms in the mode. The interaction of the atoms through the light they scatter into the guided mode grows with their number per unit length. The results therefore hold for a dilute filling of the lattice.
+The chapters up to 22 compute one atom at a time, so the atoms do not collide and do not thermalize. Their results hold for a dilute filling of the lattice, up to about a thousand atoms in a cloud of 1 mm. [Chapter 23](../chapters/23_density/README.md) puts several atoms in a site and follows the probe through the cloud. With 10⁴ atoms the collisions raise ⟨n⟩ of the design to build now to <!--v:dn_tone-->0.05<!--/v-->. The model still leaves out the light-assisted collisions in one site and the interaction of the atoms through the light that they scatter into the guided mode.
 
 ## Initial state
 

@@ -13,6 +13,7 @@ import time
 import numpy as np
 
 from . import d1, keep, orbits as OB, search as SE, trajectories as TR, trap
+from .collisions import Collisions
 
 FAST = dict(nodes=48, levels=20, step_us=2.0)              # radii up to the cut, axial levels, and time step, against 128, 32 and 1 us in chapter 10
 FAST_TENSOR = dict(nodes=40, levels=16, step_us=2.0, batch=1100)      # the same for the clouds of the D2 line with the whole tensor light shift
@@ -66,6 +67,8 @@ def _job(args):
     p, x, numerics, pos, vel, levels, times, seeds, states = args
     t = time.process_time()
     sites = TR.sites_for(p, x, numerics["nodes"], numerics["levels"], numerics["step_us"])
+    partners = getattr(p, "partners", None)                    # the atoms that share each site (core.collisions.Partners)
+    sites.collisions = Collisions(partners, seeds[0]) if partners is not None else None
     r = TR.follow(sites, pos, vel, levels, times, seeds, sublevels=states, window_us=WINDOW_US if times[-1] >= WINDOW_US[1] else None, joint=True)
     names = [None] * (len(sites.n) * max(sites.n))
     for (kind, g), (b, i) in sites.where.items():

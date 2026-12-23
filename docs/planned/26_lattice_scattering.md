@@ -1,4 +1,4 @@
-# 25. Photon scattering from the lattice
+# 26. Photon scattering from the lattice
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

@@ -34,7 +34,7 @@ Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahert
 
 ### Light across the core
 
-In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. A second tone on the AOM follows the light shift across the core and gains nothing ([chapter 18](../chapters/18_initial_temperature/README.md)). Beams with flat profiles would make it uniform ([planned](planned/26_flat_one_beam.md)).
+In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. A second tone on the AOM follows the light shift across the core and gains nothing ([chapter 18](../chapters/18_initial_temperature/README.md)). Beams with flat profiles would make it uniform ([planned](planned/27_flat_one_beam.md)).
 
 ### Field noise
 
@@ -78,7 +78,7 @@ The backward beam returns the fraction R of the forward power. Every optimum of 
 R = 0.85 \times 0.85 \times 0.70 = 0.51
 ```
 
-None of the three has been measured with the cooling light. The fiber in the vacuum chamber transmitted about 20 percent of the 1064 nm light at the last measurement, both couplings included. If one coupling caused all of this loss, R would be 0.14. [Chapter 16](../chapters/16_light_powers/README.md) follows the clouds down to R = 0.08. A probe separated from the control before the fiber needs no back-reflection ([planned](planned/29_separated_probe_control.md)).
+None of the three has been measured with the cooling light. The fiber in the vacuum chamber transmitted about 20 percent of the 1064 nm light at the last measurement, both couplings included. If one coupling caused all of this loss, R would be 0.14. [Chapter 16](../chapters/16_light_powers/README.md) follows the clouds down to R = 0.08. A probe separated from the control before the fiber needs no back-reflection ([planned](planned/30_separated_probe_control.md)).
 
 ### Polarization purity
 
@@ -94,7 +94,7 @@ The two lattice beams are linearly polarized and parallel, so that their light h
 
 ### Mode profiles
 
-Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. A part of the light in the LP₀₂ mode changes both along the fiber, with a period of <!--v:md_beat-->2<!--/v--> mm. One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:md_rise1-->45<!--/v--> percent, to <!--v:md_n1-->0.053<!--/v--> ([chapter 19](../chapters/19_guided_mode/README.md)). The photographs of the guided light need at least <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent. Modes that displace the light from the axis are left out. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md#guided-mode)). Planned chapters take [flat profiles](planned/26_flat_one_beam.md).
+Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. A part of the light in the LP₀₂ mode changes both along the fiber, with a period of <!--v:md_beat-->2<!--/v--> mm. One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:md_rise1-->45<!--/v--> percent, to <!--v:md_n1-->0.053<!--/v--> ([chapter 19](../chapters/19_guided_mode/README.md)). The photographs of the guided light need at least <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent. Modes that displace the light from the axis are left out. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md#guided-mode)). Planned chapters take [flat profiles](planned/27_flat_one_beam.md).
 
 ## Cloud selection in chapters 8 to 10
 
@@ -136,6 +136,10 @@ Here ν = ω_z/2π and S is the one-sided spectrum of the relative intensity noi
 
 The lattice repels the excited state, whose polarizability at 1064 nm is negative. The model includes its light shift and moves the excited atom in the potential of the ground state. [Chapter 21](../chapters/21_anti_trapping/README.md) gives the excited sublevels their own potential. This changes ⟨n⟩ of the design to build now by <!--v:an_design-->+2 ± 3<!--/v--> percent and that of three other clouds by at most <!--v:an_most-->14<!--/v--> percent. Each excited sublevel decays on its own, without the interference between the decays into the same ground sublevel ([Appendix A of chapter 7](../chapters/07_f1_interference/APPENDIX.md)).
 
+### Several atoms in a site
+
+The clouds of chapters 8 to 22 hold one atom in each site, which describes up to about a thousand atoms in the core. With 10⁴ atoms the collisions raise ⟨n⟩ of the design to build now to <!--v:dn_tone-->0.05<!--/v--> ([chapter 23](../chapters/23_density/README.md)).
+
 ### The field
 
 Chapters 6 and 7 hold the field constant during each 10 ms of cooling, which describes drifts and noise slower than the cooling. Noise at the line frequency would need a field that varies in the master equation. In a tilted field the model rotates the polarizations of the tones but keeps the emission pattern of the decay about the fiber axis. The tolerances to a transverse field are therefore estimates. Whether the tones follow the field or keep their laboratory frequencies changes ⟨n⟩ by at most <!--v:held_max-->1.0<!--/v--> percent within ±30 mG of the optimum.
@@ -150,7 +154,7 @@ Added as incoherent tones, the further lines of the EOM change ⟨n⟩ on the ax
 
 ## Small omitted effects
 
-Two atoms in one site collide once in <!--v:pair_times-->0.12 to 0.25<!--/v--> s, so that <!--v:pair_share-->4 to 8<!--/v--> percent of such pairs collide during the cooling. An atom scatters <!--v:lattice_photons-->0.02<!--/v--> photons of the lattice in 10 ms. Tunneling between sites stays below <!--v:tunneling-->10⁻¹⁴<!--/v--> Hz. Without the control 10000 atoms would absorb <!--v:absorb_d1-->0.3<!--/v--> percent of the probe on the D1 line and <!--v:absorb_d2-->0.8<!--/v--> percent on the D2 line, where the share reaches 5 percent at <!--v:absorb_atoms-->6.3 × 10⁴<!--/v--> atoms. The tensor light shift of the ground level is at most <!--v:tensor_Hz-->6<!--/v--> Hz. The radial force of the cooling light is <!--v:light_force-->2.4 × 10⁻⁴<!--/v--> of that of the lattice on an atom in |1,−1⟩ ([`tools/estimates.py`](../tools/estimates.py)).
+An atom scatters <!--v:lattice_photons-->0.02<!--/v--> photons of the lattice in 10 ms. Tunneling between sites stays below <!--v:tunneling-->10⁻¹⁴<!--/v--> Hz. The tensor light shift of the ground level is at most <!--v:tensor_Hz-->6<!--/v--> Hz. The radial force of the cooling light is <!--v:light_force-->2.4 × 10⁻⁴<!--/v--> of that of the lattice on an atom in |1,−1⟩ ([`tools/estimates.py`](../tools/estimates.py)).
 
 ## References
 

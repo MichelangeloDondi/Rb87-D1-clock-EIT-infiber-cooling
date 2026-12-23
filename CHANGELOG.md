@@ -2,6 +2,10 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. A result that a release changes stands here with its old and its new value. The other releases change none.
 
+## 1.9.0
+
+Chapter 23 puts several atoms in each site and follows the probe through the cloud. With 10⁴ atoms the collisions raise ⟨n⟩ of the design to build now from 0.037 to 0.05.
+
 ## 1.8.0
 
 Chapter 22 takes lattices from 820 to 1064 nm. With its settings searched again the design to build now cools to ⟨n⟩ = 0.022 in a lattice at 852 nm of the same depth, against 0.037 at 1064 nm.

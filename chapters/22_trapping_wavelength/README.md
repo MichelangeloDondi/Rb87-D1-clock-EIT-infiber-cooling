@@ -1,7 +1,7 @@
 # 22. The trapping wavelength
 
 <!-- begin nav -->
-[← 21. The anti-trapped excited state](../21_anti_trapping/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 21. The anti-trapped excited state](../21_anti_trapping/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [23. The atomic density →](../23_density/README.md)
 <!-- end nav -->
 
 The chapters before take a lattice at 1064 nm. Light closer to the D lines holds the atoms with less power and shifts the two lines less at the same depth. This chapter computes the polarizabilities from 805 to 1080 nm and follows four clouds in lattices from 820 to 1064 nm.

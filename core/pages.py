@@ -464,6 +464,16 @@ def wavelength_content(root):
     return dict(tw_nm="%.0f" % rows[0]["wavelength_nm"], tw_power="%.2f" % rows[0]["power_W"], tw_tone="%.3f" % tone["n_window"])
 
 
+def density_content(root):
+    """the values of chapter 23 that other pages quote: <n> of the design to build now in a cloud of 10^4 atoms, and the range of what a partner in the site adds to <n>"""
+    from . import optimize as O
+    path = os.path.join(places.folder(root, "23_density"), "results")
+    if not os.path.exists(os.path.join(path, "headline.json")):
+        return {}
+    q = O.load(path, "headline.json")
+    return dict(dn_tone="%.2f" % q["clouds"]["D2 tone"], dn_low="%.3f" % min(q["slopes"].values()), dn_high="%.3f" % max(q["slopes"].values()))
+
+
 def design_content(root):
     """the numbers of DESIGN.md on the sign of the field, at the optimum of chapter 7: the change of the two-photon frequency of the clock
     pair and the two-photon detuning of the second Lambda system from it, at the field of the optimum and reversed, from the
@@ -518,11 +528,11 @@ def design_content(root):
             beta = O.load(os.path.join(places.folder(root, chapter), "results"), "optimum.json")["settings"]["beta"]
             values.update({"sb_beta" + key: "%.2f" % beta, "sb_share" + key: "%.0f" % (100 * (1 - jv(0, beta) ** 2 - jv(1, beta) ** 2))})
     import config
-    Tr, Tz = config.STARTS["default"]               # two atoms in one site, at the default initial temperature and in the axial ground state,
-    collide = {"thermal": trap.pair_collision_time_s(Tr, Tz), "ground": trap.pair_collision_time_s(Tr, 0.0)}    # and one atom of four
+    Tr, Tz = config.STARTS["default"]               # two atoms in one site, at the default initial temperature and in the axial ground state
+    collide = {"thermal": trap.pair_collision_time_s(Tr, Tz), "ground": trap.pair_collision_time_s(Tr, 0.0)}
     values.update(pair_thermal="%.2f" % collide["thermal"], pair_ground="%.2f" % collide["ground"],
-                  pair_factor="%.0f" % (collide["ground"] / (1e-3 * config.COOLING_TIME_MS)),
-                  pair4_thermal="%.2f" % (collide["thermal"] / 3), pair4_ground="%.2f" % (collide["ground"] / 3))
+                  pair_factor="%.0f" % (collide["ground"] / (1e-3 * config.COOLING_TIME_MS)))
+    values.update({k: v for k, v in density_content(root).items() if k != "dn_tone"})
     tr = O.load(results, "transfer.json")           # the settings found at 200/30 uK, from the colder and the hotter start
     values.update(transfer_nc="%.2f" % O.load(results, "optimum_colder.json")["nbar_start"], transfer_c=nval(tr["colder"]),
                   transfer_nh="%.2f" % O.load(results, "optimum_hotter.json")["nbar_start"], transfer_h=nval(tr["hotter"]),
@@ -565,7 +575,7 @@ PARTS = (
     ("Part V. The cloud in the laboratory",
      "What a Raman pulse reads, and how the clouds depend on the light, the field and the loading of an apparatus.",
      ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature", "19_guided_mode", "20_transport", "21_anti_trapping",
-      "22_trapping_wavelength")),
+      "22_trapping_wavelength", "23_density")),
     ("Part VI. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
      "decay channels to the scattering of the lattice light.",
@@ -1052,9 +1062,7 @@ def estimates_content(path):
     with open(path, encoding="utf-8") as f:
         q = json.load(f)
     power = lambda v: "10%s" % str(int(np.ceil(np.log10(v)))).translate(str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"))
-    t = q["collision_time_s"]
-    return dict(tunneling=power(q["tunneling_cut_Hz"]), pair_times="%.2f to %.2f" % (min(t), max(t)), pair_share="%.0f to %.0f" % (1 / max(t), 1 / min(t)),
-                absorb_d1="%.1f" % (100 * q["absorption"]["D1"]), absorb_d2="%.1f" % (100 * q["absorption"]["D2"]), absorb_atoms=nval(0.05 * q["atoms"] / q["absorption"]["D2"]), lattice_photons="%.2f" % q["lattice_photons"],
+    return dict(tunneling=power(q["tunneling_cut_Hz"]), lattice_photons="%.2f" % q["lattice_photons"],
                 tensor_Hz="%.0f" % q["tensor_Hz"], light_force=nval(q["light_force"]), vector_mG="%.1f" % q["vector_mG"],
                 vector_kHz="%.1f" % (q["vector_mG"] * MU_B_MHZ_PER_G))          # the vector light shift of 1 percent of circular lattice light, as a field and on the second Lambda system
 
@@ -1164,11 +1172,7 @@ def headline_content(root):
     if os.path.exists(os.path.join(r8, "optimum.json")):          # the frozen cloud at the optimum of chapter 7 and at its own
         o8 = O.load(r8, "optimum.json")
         values.update(c8_prev=nval(previous_value(r8, o8)), c8_n10=nval(o8["n_10ms"]))
-    import config                                   # one atom of four in one site: its mean time between collisions (docs/APPROXIMATIONS.md)
-    from . import trap as pair_trap
-    Tr = config.STARTS["default"][0]
-    values.update(pair4_thermal="%.2f" % (pair_trap.pair_collision_time_s(Tr, config.STARTS["default"][1]) / 3),
-                  pair4_ground="%.2f" % (pair_trap.pair_collision_time_s(Tr, 0.0) / 3))
+    values.update({k: v for k, v in density_content(root).items() if k == "dn_tone"})          # the cloud of 10^4 atoms (chapter 23)
     # the fits of the photographs of the guided light that the README and docs/APPARATUS.md show (tools/fiber_figures.py): the best one,
     # with the laser set to 6.5 W, and one with the laser at 10 W in the same fiber, at a slightly lower transmission. These are the output
     # powers of the laser. The power in the fiber was much lower

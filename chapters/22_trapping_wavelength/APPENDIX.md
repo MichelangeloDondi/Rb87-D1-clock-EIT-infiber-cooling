@@ -1,7 +1,7 @@
 # Appendix 22. The trapping wavelength
 
 <!-- begin nav -->
-[← 21. The anti-trapped excited state](../21_anti_trapping/README.md) · [22. The trapping wavelength](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 21. The anti-trapped excited state](../21_anti_trapping/README.md) · [22. The trapping wavelength](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [23. The atomic density →](../23_density/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

@@ -263,8 +263,9 @@ class Sites:
             S, E_abs = np.zeros((self.N, self.N)), np.full(self.N, np.nan)
             S[:Nj, :Nj], E_abs[:Nj] = site.motion.depth_operator(Nj), site.motion.absolute(Nj) * 1e3 / C.KHZ_PER_UK
             self.nodes.append(dict(r_um=float(r), N=Nj, emb=emb, eig=L._eig, UT=UT, K=kdiag, channels=channels, w=w,
-                                   Ms=np.ascontiguousarray(Ms.reshape(-1, Nj)), shape=Ms.shape[:3], S=S, E_abs=E_abs))
+                                   Ms=np.ascontiguousarray(Ms.reshape(-1, Nj)), shape=Ms.shape[:3], S=S, E_abs=E_abs, motion=site.motion))
         cloud._lattice.cache_clear()
+        self.collisions = None                                               # core.collisions.Collisions, for atoms that share their sites
         self.levels_of = np.array([nd["N"] for nd in self.nodes])
         self.D = max(self.n) * self.N
         self.u = np.polynomial.legendre.leggauss(self.nodes[0]["w"].shape[1])[0]
@@ -389,7 +390,7 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
     since the start, kinetic energy and V(r), at times_us (uK); K, the sum of the recoil energies E_R (1 - u^2) of the photons emitted until
     times_us (uK); W, the work of the axial part of the force since the start (uK); B, E less K and W for an atom still trapped, and for an
     atom lost the same at its loss; R, the distance from the axis at times_us (um); beyond, the time spent beyond the cut (us);
-    lost_us and cause, the time at which each atom was lost (inf if it was not) and how: 1 on the wall of the core, 2 on entering a site
+    photons_t, the number of photons emitted until times_us; lost_us and cause, the time at which each atom was lost (inf if it was not) and how: 1 on the wall of the core, 2 on entering a site
     that binds fewer levels than it occupies, 3 by a recoil above the bound levels of its site; and at AFTER_US, or at the last of times_us
     if it comes first, photons, the number of photons emitted until then, P0, the population of the axial ground level, axial, the
     population of every axial level (atoms x levels, nan for an atom lost), and internal, the population of every internal state of every
@@ -431,6 +432,7 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
     snap = min(int(np.rint(AFTER_US / dt)), end)                     # at AFTER_US, or at the end of a shorter run
     wsum = np.zeros(M)
     n_out, E_out, K_out, W_out, B_out, R_out = (np.full((len(steps), M), np.nan) for _ in range(6))
+    emitted_out = np.zeros((len(steps), M), int)
     V = OB._POTENTIAL[0]
     E0 = V(radius(pos)) + 0.5 * OB.KIN * np.sum(vel ** 2, axis=1)
     gained = lambda rows: V(radius(pos[rows])) + 0.5 * OB.KIN * np.sum(vel[rows] ** 2, axis=1) - E0[rows]
@@ -458,6 +460,7 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
             out[rows] = (p / np.sum(np.abs(psi[rows]) ** 2, axis=1, keepdims=True)).reshape(len(rows), max(sites.n), N)
         return dict(joint=out, block=block.copy())
 
+    collisions = getattr(sites, "collisions", None)                          # the other atoms of each site (core.collisions)
     turn = getattr(sites, "turn", None)                                      # the propagators of a step that depend on its phase in a beat (core.beat)
     for i in range(end):
         if turn is not None:
@@ -518,6 +521,11 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
                 new[k] = state
         psi, new = new, psi
         psi[~alive] = 0.0
+        if collisions is not None:
+            for k in collisions.step(sites, psi, node, pos, vel, alive, dt):
+                alive[k], lost_us[k], cause[k] = False, (i + 1) * dt, 3
+                frozen[k] = gained([k])[0] - kick[k] - work[k]
+                psi[k] = 0.0
         if moving:                                                           # the force of the state at the end of the step, its second
             s_now = depth()                                                  # half kick, and the work of its axial part over the step
             acc = OB.acceleration(pos, s_now)
@@ -535,11 +543,12 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
             W_out[row, rows] = work[rows]
             R_out[row, rows] = radius(pos[rows]) if moving else r_rest[rows]
             B_out[row] = np.where(alive, E_out[row] - K_out[row] - W_out[row], frozen)
+            emitted_out[row] = photons
         if i + 1 == snap:
             photons_after, axial, P0, internal = snapshot()
             more = resolved() if joint else {}
     window = np.where(alive, wsum / max(last - first, 1), np.nan) if window_us is not None else np.full(M, np.nan)
-    return dict(n=n_out, window=window, photons=photons_after, E=E_out, K=K_out, W=W_out, B=B_out, R=R_out, beyond=beyond * sites.step, lost_us=lost_us,
+    return dict(n=n_out, window=window, photons=photons_after, photons_t=emitted_out, E=E_out, K=K_out, W=W_out, B=B_out, R=R_out, beyond=beyond * sites.step, lost_us=lost_us,
                 cause=cause, P0=P0, axial=axial, internal=internal, **more)
 
 
@@ -797,8 +806,9 @@ class CoherentSites(Sites):
             S, E_abs = np.zeros((self.N, self.N)), np.full(self.N, np.nan)
             S[:Nj, :Nj], E_abs[:Nj] = site.motion.depth_operator(Nj), site.motion.absolute(Nj) * 1e3 / C.KHZ_PER_UK
             self.nodes.append(dict(r_um=float(r), N=Nj, emb=[emb], eig=[(L._lam, L._S, L._Si)], UT=[np.ascontiguousarray(U.T)], K=K[::Nj, ::Nj], A=A,
-                                   kernel=kernel, w=np.array(w), Mt=np.array(Ms).transpose(0, 1, 3, 2), S=S, E_abs=E_abs, **drawing(A, kernel, w, Ms)))
+                                   kernel=kernel, w=np.array(w), Mt=np.array(Ms).transpose(0, 1, 3, 2), S=S, E_abs=E_abs, motion=site.motion, **drawing(A, kernel, w, Ms)))
         cloud._lattice.cache_clear()
+        self.collisions = None
         self.levels_of = np.array([nd["N"] for nd in self.nodes])
         self.D = max(self.n) * self.N
         self.u = np.polynomial.legendre.leggauss(self.nodes[0]["w"].shape[1])[0]
