@@ -1,7 +1,7 @@
 # 23. The atomic density
 
 <!-- begin nav -->
-[← 22. The trapping wavelength](../22_trapping_wavelength/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 22. The trapping wavelength](../22_trapping_wavelength/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [24. Tolerances and tuning →](../24_tolerances/README.md)
 <!-- end nav -->
 
 The chapters before follow one atom at a time. A cloud of 10⁴ atoms puts several of them in one site, where they collide. All of them also share the light of a probe of a few nanowatts. This chapter computes both effects for up to 10⁵ atoms.

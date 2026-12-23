@@ -30,7 +30,8 @@
   "../chapters/20_transport/results/headline.json": "79824b92755026dd1d3cf8d291941453b4f7e54868902a08bad007289454277b",
   "../chapters/21_anti_trapping/results/headline.json": "b61bf7633ae6b824ccd826019de1e8d9e64ac59e9bdc70cdb3cfccc46b8be721",
   "../chapters/22_trapping_wavelength/results/headline.json": "d1f9ab9129a0602a385466b3a22af09d751ad920f3be6ec90462a16dfcc908e0",
-  "../chapters/23_density/results/headline.json": "c0a557b1d0ba9669986ecedf25154081532f4a00c24416b3b51a4d72307081ae"
+  "../chapters/23_density/results/headline.json": "c0a557b1d0ba9669986ecedf25154081532f4a00c24416b3b51a4d72307081ae",
+  "../chapters/24_tolerances/results/headline.json": "25ef166c8cad6d1aaca7f2d322cff72d6c65e31a8634a230b688c13160a2edb8"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "b0f3ac1ed66cd78c087513e4375e367860fb2bcfd3357afebd683cd667872ec1",

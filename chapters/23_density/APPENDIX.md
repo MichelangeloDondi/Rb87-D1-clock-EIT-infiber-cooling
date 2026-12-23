@@ -1,7 +1,7 @@
 # Appendix 23. The atomic density
 
 <!-- begin nav -->
-[← 22. The trapping wavelength](../22_trapping_wavelength/README.md) · [23. The atomic density](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 22. The trapping wavelength](../22_trapping_wavelength/README.md) · [23. The atomic density](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [24. Tolerances and tuning →](../24_tolerances/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

@@ -106,7 +106,8 @@ def searched_case():
             q = EN.search_rounds([quick], x, steps, CL.SEARCHED[name], SEARCH_COUNT, CAMPAIGN + " search", pool, dict(EN.FAST, batch=SEARCH_COUNT // 5), ROUNDS,
                                  lambda k, compute: keep.unit(UNITS, "search_%s_%s_%d" % (name.replace(" ", "_"), tag(), k), [x.tolist(), steps.tolist()], compute),
                                  getattr(quick, "accepts", lambda y: True), state=CL.home(name))
-            out[name] = dict(x=q["x"], rounds=len(q["rounds"]), **follow(pool, name, q["x"], "searched"))
+            block = next(p for r in reversed(q["rounds"]) for p in r["points"] if np.allclose(p["x"], q["x"]))          # the same settings in the block model of the search
+            out[name] = dict(x=q["x"], rounds=len(q["rounds"]), block={k: block[k] for k in ("n_window", "sem_window")}, **follow(pool, name, q["x"], "searched"))
     print(json.dumps(dict(depth_uK=float(trap.depth_uK()), axial_kHz=float(trap.axial_frequency_kHz()), clouds=out)))
 
 

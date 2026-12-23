@@ -1,14 +1,14 @@
 # Changelog
 
-The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. A result that a release changes stands here with its old and its new value. The other releases change none.
+The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. A result that a release changes stands here with its old and its new value.
 
-## 1.9.1
+## 1.10.0
 
-Chapter 23 gives the optical depth of its clouds and a condition for the radial cooling by collisions. Chapter 22 gives the purity that its deepest lattice needs.
+Chapter 24 gives the tolerances of the two designs of the D2 line, the scans that find them and the spread of ⟨n⟩ over the apparatus.
 
-## 1.9.0
+## 1.9.0 and 1.9.1
 
-Chapter 23 puts several atoms in each site and follows the probe through the cloud. With 10⁴ atoms the collisions raise ⟨n⟩ of the design to build now from 0.037 to 0.05.
+Chapter 23 puts several atoms in each site and follows the probe through the cloud. With 10⁴ atoms the collisions raise ⟨n⟩ of the design to build now from 0.037 to 0.05. Since 1.9.1 the radial cooling by collisions has a condition.
 
 ## 1.8.0
 

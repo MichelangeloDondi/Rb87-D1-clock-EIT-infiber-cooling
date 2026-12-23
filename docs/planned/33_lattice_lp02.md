@@ -1,4 +1,4 @@
-# 32. Lattice in the LP02 mode
+# 33. Lattice in the LP02 mode
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

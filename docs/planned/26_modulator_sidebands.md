@@ -1,4 +1,4 @@
-# 25. The other sidebands of the EOM
+# 26. The other sidebands of the EOM
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
@@ -28,4 +28,4 @@ The base is [chapter 10](../../chapters/10_trajectories/README.md), with the ord
 
 ## Experimental decision
 
-Whether β may be set by the cooling alone, or the unwanted orders must be removed. The removal could use a filter cavity, the grating of [Probe and control separated before the fiber](30_separated_probe_control.md) or a single-sideband modulator. The test is the spectrum of each beam on a scanning Fabry–Pérot cavity, which also calibrates β and R. It also measures ⟨n⟩ against β.
+Whether β may be set by the cooling alone, or the unwanted orders must be removed. The removal could use a filter cavity, the grating of [Probe and control separated before the fiber](31_separated_probe_control.md) or a single-sideband modulator. The test is the spectrum of each beam on a scanning Fabry–Pérot cavity, which also calibrates β and R. It also measures ⟨n⟩ against β.

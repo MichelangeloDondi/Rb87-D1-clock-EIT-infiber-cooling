@@ -266,6 +266,8 @@ def page_values(d):
         v.update(axis_study="%.2f" % a["n"][0], axis_best="%.3f" % b["n"][0], outer="%g" % a["r_um"][6], outer_study="%.3f" % a["n"][6], outer_best="%.3f" % b["n"][6])
     if "deeper" in d:
         v.update({"deeper_" + TAG[n]: two(q["n_window"]) for n, q in deep(d).items()})
+        tone = next(r["clouds"]["D2 tone"] for r in d["deeper"]["rows"] if "D2 tone" in r["clouds"])
+        v.update(block_deep=two(tone["block"]["n_window"]), whole_deep=two(tone["n_window"]))
     return v
 
 

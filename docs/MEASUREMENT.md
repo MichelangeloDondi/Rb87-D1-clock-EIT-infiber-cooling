@@ -20,7 +20,7 @@ The factor accounts for the atoms that fall back into F = 2. It holds on both li
 
 ### Two-photon detuning and powers
 
-The frequencies of the modulators and the powers in the fiber are calibrated independently. A scan of the two-photon detuning at fixed powers, with ⟨n⟩ read before and after the cooling, then shows whether the optimum is that of the narrow resonance or the effect of a power drift.
+The frequencies of the modulators and the powers in the fiber are calibrated independently. A scan of the two-photon detuning at fixed powers, with ⟨n⟩ read before and after the cooling, then shows whether the optimum is that of the narrow resonance or the effect of a power drift. [Chapter 24](../chapters/24_tolerances/README.md#finding-the-settings) finds the settings from errors in every knob with scans of the laser power and of the first drive of the EOM.
 
 ### Axial field
 

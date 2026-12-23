@@ -475,6 +475,17 @@ def density_content(root):
     return dict(dn_tone="%.2f" % q["clouds"]["D2 tone"], dn_partners="%.1f" % q["partners"], dn_low="%.3f" % min(q["slopes"].values()), dn_high="%.3f" % max(q["slopes"].values()))
 
 
+def tolerances_content(root):
+    """the values of chapter 24 that the first page quotes: the median of <n> over the apparatus that the laboratory may have, its 16 and 84 percent quantiles and the median with a better
+    coupling into the fiber, for the two designs of the D2 line with their tones set again"""
+    from . import optimize as O
+    path = os.path.join(places.folder(root, "24_tolerances"), "results")
+    if not os.path.exists(os.path.join(path, "headline.json")):
+        return {}
+    two = lambda x: "%.*f" % (2 if x >= 0.095 else 3, x)          # two significant digits
+    return {"ap_%s_%s" % (k, tag): two(q[k]) for name, tag in (("D2 tone", "tone"), ("D2 stretched", "pair")) for q in (O.load(path, "headline.json")["clouds"][name],) for k in ("median", "low", "high", "coupled")}
+
+
 def design_content(root):
     """the numbers of DESIGN.md on the sign of the field, at the optimum of chapter 7: the change of the two-photon frequency of the clock
     pair and the two-photon detuning of the second Lambda system from it, at the field of the optimum and reversed, from the
@@ -576,7 +587,7 @@ PARTS = (
     ("Part V. The cloud in the laboratory",
      "What a Raman pulse reads, and how the clouds depend on the light, the field and the loading of an apparatus.",
      ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature", "19_guided_mode", "20_transport", "21_anti_trapping",
-      "22_trapping_wavelength", "23_density")),
+      "22_trapping_wavelength", "23_density", "24_tolerances")),
     ("Part VI. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
      "decay channels to the scattering of the lattice light.",
@@ -1110,7 +1121,7 @@ def headline_content(root):
     if os.path.exists(os.path.join(light, "final.json")):
         v, q = polarization_values(root), O.load(light, "final.json")["lines"]["D2 tone"]
         pure, best = next(r for r in q if r["extinction_dB"] is None), next(r for r in q if r["searched"])
-        worth_values.update({k: v[k] for k in ("pol_n_d2_tone_20", "pol_rise_d2_tone_20", "pol_rise_d1_20")}, pol_design_20=rise(best["n_window"], pure["n_window"]), design_20_round="%.2f" % best["n_window"], design_round="%.2f" % pure["n_window"])
+        worth_values.update({k: v[k] for k in ("pol_n_d2_tone_20", "pol_rise_d2_tone_20", "pol_rise_d1_20")}, pol_design_20=rise(best["n_window"], pure["n_window"]), design_round="%.2f" % pure["n_window"])
     values = {"done_count": number_word(len(done_chapters())), "planned_count": number_word(len(planned_pages())),
               **worth_values}
     # the model values that START_HERE.md and the pages quote in their text: the axial trap frequency of config.py, the clock field at the
@@ -1173,6 +1184,7 @@ def headline_content(root):
     if os.path.exists(os.path.join(r8, "optimum.json")):          # the frozen cloud at the optimum of chapter 7 and at its own
         o8 = O.load(r8, "optimum.json")
         values.update(c8_prev=nval(previous_value(r8, o8)), c8_n10=nval(o8["n_10ms"]))
+    values.update(tolerances_content(root))
     values.update({k: v for k, v in density_content(root).items() if k in ("dn_tone", "dn_partners")})          # the cloud of 10^4 atoms (chapter 23)
     # the fits of the photographs of the guided light that the README and docs/APPARATUS.md show (tools/fiber_figures.py): the best one,
     # with the laser set to 6.5 W, and one with the laser at 10 W in the same fiber, at a slightly lower transmission. These are the output
@@ -1203,7 +1215,7 @@ def headline_content(root):
         design = next(r for r in O.load(os.path.join(places.folder(root, "13_second_drive"), "results"), "final.json")["lines"]["D2"]["rows"] if r["name"] == "second tone on the EOM")
         home = q["home"]
         values.update(st_field_D2="%.0f" % abs(q["x"][6]), st_angle_D2="%.0f" % q["x"][7], st_n_D2="(%.1f ± %.1f) × 10⁻²" % (100 * home["n_10ms"], 100 * home["sem"]),
-                      st_gain_D2="%.1f" % (design["n_window"] / home["n_window"]), st_round_D2="%.3f" % home["n_10ms"], st_n3_D2="%.3f" % float(np.interp(3e3, home["times_us"], home["n_t"])))
+                      st_gain_D2="%.1f" % (design["n_window"] / home["n_window"]), st_round_D2="%.3f" % home["n_10ms"])
         impure = [r["n_window"] for r in O.load(path, "tolerance.json")["pairs"]["D2 along"] if r["extinction_dB"] == 20.0]
         if "pol_n_d2_tone_20" in worth_values:
             values["st_gain20_D2"] = "%.1f" % (float(worth_values["pol_n_d2_tone_20"]) / float(two_figures(max(impure))))

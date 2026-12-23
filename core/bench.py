@@ -1,0 +1,70 @@
+"""The two designs of the D2 line as a laboratory sets them (chapter 24): one laser, one electro-optic modulator (EOM) with two drives, one acousto-optic modulator (AOM) and a field.
+
+The coordinates of the searches keep the narrow resonance and the dark state in place while one of them moves. A knob of the laboratory moves both. Bench and BenchStretched take the
+settings of a design, read the frequencies and the powers that the laser and the modulators have there, and move the knobs KNOBS away from them. Every tone then follows from the lines
+of the EOM: the forward beam holds the lines nu_L + m f_1 + n f_2 with the amplitudes A J_m(beta_1) J_n(beta_2), and the returned beam the same lines, shifted by f_A, times R^(1/2)."""
+from dataclasses import replace
+
+import numpy as np
+from scipy.special import jv
+
+from . import d1, optics as OP, pumping as PU, stretched as ST
+
+KNOBS = {"laser frequency": "MHz", "laser power": "%", "first drive, frequency": "kHz", "first drive, power": "%", "second drive, frequency": "MHz", "second drive, power": "%",
+         "field along the fiber": "mG"}
+
+
+def lines(f_c, A, f1, b1, f2, b2, f_A, R, floor=OP.FLOOR):
+    """every tone of the two beams: the control and the probe first, as core.optics.TwoTone.tones orders them"""
+    control = d1.Tone("control", f_c, -1, 1, A * jv(0, b1) * jv(0, b2))
+    probe = d1.Tone("probe", f_c + f_A + f1, 1, -1, A * np.sqrt(R) * jv(1, b1) * jv(0, b2))
+    forward = OP.comb(f_c, f1, b1, f2, b2, A, -1, 1, "forward", skip={(0, 0)}, floor=floor, names={(1, 0): "F = 1 repumper", (0, 1): "dark-state pump"})
+    back = OP.comb(f_c + f_A, f1, b1, f2, b2, A * np.sqrt(R), 1, -1, "backward", skip={(1, 0)}, floor=floor, names={(0, 0): "F = 2 repumper", (0, 1): "dark-state pump, returned"})
+    return [control, probe] + forward + back
+
+
+class Bench(PU.PumpProblem):
+    """the design to build now, the clock pair on the D2 line with the second drive of the EOM, with its knobs moved by errors, a dict of KNOBS"""
+
+    def __init__(self, errors=(), line="D2"):
+        super().__init__(line, "eom")
+        self.errors = {k: float(v) for k, v in dict(errors).items() if v}
+
+    def settings(self, x):
+        s = PU.PumpProblem._settings(self, np.asarray(x, float))
+        if not self.errors:
+            return s
+        e = lambda name: self.errors.get(name, 0.0)
+        model = self.model_at(s.B_G)
+        tones, probe, control = s.tones(model)
+        o = s.modulators(model)
+        b1, b2 = o["beta"], o["second_beta"]
+        A = tones[control].rabi0_MHz / (jv(0, b1) * jv(0, b2)) * np.sqrt(1 + 0.01 * e("laser power"))
+        moved = lines(tones[control].f_MHz + e("laser frequency"), A, o["eom_MHz"] + 1e-3 * e("first drive, frequency"), b1 * np.sqrt(1 + 0.01 * e("first drive, power")),
+                      o["second_tone_MHz"] + e("second drive, frequency"), b2 * np.sqrt(1 + 0.01 * e("second drive, power")), s.aom_MHz, s.R, s.floor)
+        return d1.FixedTones(s.Delta_MHz, s.placement, s.ratio, s.delta_eff_kHz, s.aom_MHz, s.R, s.B_G + 1e-3 * e("field along the fiber"), tuple(moved))
+
+
+class BenchStretched(ST.StretchedProblem):
+    """the stretched pair on the D2 line with its knobs moved. Its weak line of the second drive leaves the other lines as they are"""
+
+    def __init__(self, errors=(), line="D2", pump=((1, -1), (0, 0), -15.0, 0.4)):
+        errors = {k: float(v) for k, v in dict(errors).items() if v}
+        super().__init__("along", line, None, field_error_G=1e-3 * errors.get("field along the fiber", 0.0) * (-1), pump=pump)
+        self.errors = errors
+
+    def settings(self, x):
+        s, e = super().settings(x), lambda name: self.errors.get(name, 0.0)
+        first, second = ("probe", "F = 1 repumper"), ("dark-state pump", "dark-state pump, returned")
+
+        def move(t):
+            f = t.f_MHz + e("laser frequency") + (1e-3 * e("first drive, frequency") if t.name in first else 0.0) + (e("second drive, frequency") if t.name in second else 0.0)
+            a = 1 + 0.01 * e("laser power")
+            a *= 1 + 0.01 * (e("first drive, power") if t.name in first else e("second drive, power") if t.name in second else 0.0)
+            return replace(t, f_MHz=f, rabi0_MHz=np.sqrt(a) * t.rabi0_MHz)
+        return replace(s, fixed=tuple(move(t) for t in s.fixed)) if self.errors else s
+
+
+def bench(name, errors=()):
+    """the problem of a cloud of core.clouds, "D2 tone" or "D2 stretched", with its knobs moved"""
+    return Bench(errors) if name == "D2 tone" else BenchStretched(errors)

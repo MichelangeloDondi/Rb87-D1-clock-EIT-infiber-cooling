@@ -1,4 +1,4 @@
-# 30. Probe and control separated before the fiber
+# 31. Probe and control separated before the fiber
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

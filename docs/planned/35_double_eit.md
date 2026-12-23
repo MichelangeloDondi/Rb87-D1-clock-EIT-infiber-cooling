@@ -1,4 +1,4 @@
-# 34. Double EIT in a tripod and a quadrupod
+# 35. Double EIT in a tripod and a quadrupod
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
