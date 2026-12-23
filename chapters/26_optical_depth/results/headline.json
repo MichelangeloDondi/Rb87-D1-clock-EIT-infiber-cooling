@@ -1,0 +1,11 @@
+{
+ "n_10ms": 0.04506181451431877,
+ "sem": 0.001927416157982113,
+ "P0_10ms": 0.9568811969890406,
+ "label": "%s, depth 100",
+ "start": "default",
+ "what": "D2 line, second tone on the EOM, the mean over a cloud of the optical depth 100 after 20 ms",
+ "first": 0.041017198598124055,
+ "last": 0.04859928059477567,
+ "more_d1": 8.67307848494444
+}

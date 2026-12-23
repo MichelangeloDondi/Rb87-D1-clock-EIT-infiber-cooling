@@ -230,6 +230,12 @@ KEY = {"laser frequency": "nu", "laser power": "P", "first drive, frequency": "f
 two = lambda x: "%.*f" % (2 if x >= 0.095 else 3 if x >= 0.0095 else 4, x)          # two significant digits
 
 
+def median_error(n, count=2000):
+    """the relative statistical error of the median of the draws n, from resampled draws"""
+    pick = np.random.default_rng(24).integers(0, len(n), (count, len(n)))
+    return float(np.std(np.median(np.array(n)[pick], axis=1)) / np.median(n))
+
+
 def page_values(d):
     """the numbers that the pages quote: the tolerance of each knob, <n> at the start and at the end of the tuning, and the median and the range of <n> over the apparatus"""
     v = {"step_%d" % i: "%.0f" % step for i, (_, step) in enumerate(run.SCANS)}
@@ -263,6 +269,13 @@ def page_values(d):
     if "apparatus" in d:
         both = [a["set_again"]["n_window"] / b["set_again"]["n_window"] for a, b in zip(*(d["apparatus"]["clouds"][n] for n in ("D2 tone", "D2 stretched")))]          # the same apparatus
         v.update(ratio="%.0f" % np.median(both), ratio_low="%.1f" % min(both), ratio_high="%.0f" % max(both))
+        v["median_error"] = "%.0f" % (100 * max(median_error([r["set_again"]["n_window"] for r in rows]) for rows in d["apparatus"]["clouds"].values()))
+    if "scatter" in d:                                         # the stretched pair in a field that scatters more, beside the clock pair in the same apparatus
+        v["sd_study"] = "%.0f" % d["apparatus"]["field_sd_mG"]["D2 stretched"]
+        for row in d["scatter"]["rows"]:
+            n = [r["set_again"]["n_window"] for r in row["clouds"]]
+            v["median_sd%g" % row["field_sd_mG"]] = two(float(np.median(n)))
+            v["warmer_sd%g" % row["field_sd_mG"]] = "%d" % sum(a > b["set_again"]["n_window"] for a, b in zip(n, d["apparatus"]["clouds"]["D2 tone"]))
     return v
 
 
@@ -277,7 +290,7 @@ def law_block(d):
 
 
 def page_content():
-    d = load("knobs", "tuning", "apparatus")
+    d = load("knobs", "tuning", "apparatus", "scatter")
     values = page_values(d)
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
                                  "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=pages.contents_block(os.path.join(HERE, "APPENDIX.md")), law=law_block(d)), values),
@@ -285,7 +298,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("knobs", "tuning", "apparatus")
+    d = load("knobs", "tuning", "apparatus", "scatter")
     for name, (draw, needs) in FIGURES.items():
         if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
             draw(d)

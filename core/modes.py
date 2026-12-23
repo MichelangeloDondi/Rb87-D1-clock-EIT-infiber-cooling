@@ -18,6 +18,7 @@ cut. evaluate() is core.ensemble.evaluate for this light, with one batch of atom
 import json
 import os
 from contextlib import contextmanager
+from copy import copy
 from dataclasses import dataclass
 
 import numpy as np
@@ -30,6 +31,7 @@ import config
 from . import cloud, constants as C, ensemble as EN, keep, motion as MO, orbits as OB, parameters as par, trajectories as TR, trap
 
 U02 = 5.520078110286311                    # second zero of J0
+DARK = 1e-3                                # the least intensity of the light of a Part
 FIELD = abs(j1(trap.U01) / j1(U02))        # the field on the axis of the LP02 mode over that of the LP01 mode, at the same power
 
 
@@ -48,18 +50,22 @@ def share_of_gaussian(waist_um):
 
 @dataclass(frozen=True)
 class Two:
-    """a beam with the share of its power in the LP02 mode, at the phase (rad) between the two modes"""
+    """a beam with the share of its power in the LP02 mode, at the phase (rad) between the two modes, and with its power over that of the study"""
     share: float = 0.0
     phase: float = 0.0
+    power: float = 1.0
+
+    def _amplitudes(self):
+        return np.sqrt(self.power * (1 - self.share)), np.sqrt(self.power * self.share) * FIELD * np.exp(1j * self.phase)
 
     def field(self, r_um):
-        r = np.asarray(r_um, float) / trap.core_radius_um()
-        return np.sqrt(1 - self.share) * j0(trap.U01 * r) + np.sqrt(self.share) * FIELD * np.exp(1j * self.phase) * j0(U02 * r)
+        r, (b, c) = np.asarray(r_um, float) / trap.core_radius_um(), self._amplitudes()
+        return b * j0(trap.U01 * r) + c * j0(U02 * r)
 
     def slope(self, r_um):
-        a = trap.core_radius_um()
+        a, (b, c) = trap.core_radius_um(), self._amplitudes()
         r = np.asarray(r_um, float) / a
-        return -(np.sqrt(1 - self.share) * trap.U01 * j1(trap.U01 * r) + np.sqrt(self.share) * FIELD * np.exp(1j * self.phase) * U02 * j1(U02 * r)) / a
+        return -(b * trap.U01 * j1(trap.U01 * r) + c * U02 * j1(U02 * r)) / a
 
     def profile(self, r_um):
         """the intensity over that of the LP01 mode on the axis at the same power"""
@@ -72,9 +78,46 @@ class Two:
 
     def curvature(self):
         """the second derivative of the profile on the axis (1/um^2)"""
-        a, c = trap.core_radius_um(), np.sqrt(self.share) * FIELD * np.exp(1j * self.phase)
-        e, d2 = np.sqrt(1 - self.share) + c, -0.5 * (np.sqrt(1 - self.share) * trap.U01 ** 2 + c * U02 ** 2) / a ** 2
+        a, (b, c) = trap.core_radius_um(), self._amplitudes()
+        e, d2 = b + c, -0.5 * (b * trap.U01 ** 2 + c * U02 ** 2) / a ** 2
         return float(2 * np.real(np.conj(e) * d2))
+
+
+@dataclass(frozen=True)
+class Fundamental:
+    """light in an LP01 mode whose field vanishes at the distance a_um from the axis, as intense on the axis as that of the study"""
+    a_um: float
+
+    def profile(self, r_um):
+        r = np.asarray(r_um, float)
+        return np.where(r < self.a_um, j0(trap.U01 * r / self.a_um) ** 2, 0.0)
+
+
+@dataclass(frozen=True)
+class Part:
+    """the light between two distances from the axis (um), such as the lobe of an LP02 mode. Elsewhere it is as weak as DARK, so that an atom that gets there is lost"""
+    light: object
+    inner_um: float
+    outer_um: float
+
+    def _inside(self, r_um):
+        r = np.asarray(r_um, float)
+        return (r >= self.inner_um) & (r <= self.outer_um)
+
+    def profile(self, r_um):
+        return np.maximum(np.where(self._inside(r_um), self.light.profile(r_um), 0.0), DARK)
+
+    def gradient(self, r_um):
+        return np.where(self._inside(r_um) & (self.light.profile(r_um) > DARK), self.light.gradient(r_um), 0.0)
+
+    def curvature(self):
+        return self.light.curvature()
+
+
+def node_um(light):
+    """the distance from the axis of the darkest ring of a beam mostly in the LP02 mode, between its lobe and its ring"""
+    a = trap.core_radius_um()
+    return float(minimize_scalar(lambda r: float(light.profile(r)), bounds=(0.35 * a, 0.52 * a), method="bounded", options=dict(xatol=1e-6)).x)
 
 
 def cut_radius_um(light):
@@ -98,13 +141,14 @@ def guided(lattice, cooling):
             finally:
                 self.p = depth
 
-    before = trap.profile, OB._POTENTIAL, OB.potential, cloud.Site
+    wall = min(cloud.wall_radius_um(), getattr(lattice, "outer_um", np.inf))                  # an atom that leaves a Part is lost
+    before = trap.profile, OB._POTENTIAL, OB.potential, cloud.Site, TR.wall_radius_um
     TR._SITES.clear()
-    trap.profile, OB._POTENTIAL, OB.potential, cloud.Site = lambda r_um, radius_um=None: lattice.profile(r_um), potential, lambda: potential, Site
+    trap.profile, OB._POTENTIAL, OB.potential, cloud.Site, TR.wall_radius_um = lambda r_um, radius_um=None: lattice.profile(r_um), potential, lambda: potential, Site, lambda: wall
     try:
         yield r_cut
     finally:
-        trap.profile, OB._POTENTIAL, OB.potential, cloud.Site = before
+        trap.profile, OB._POTENTIAL, OB.potential, cloud.Site, TR.wall_radius_um = before
         TR._SITES.clear()
 
 
@@ -241,6 +285,9 @@ def phases(count):
 def _job(args):
     p, x, lattice, cooling, numerics, each, times, seed, campaign, start, state = args
     with guided(lattice, cooling):
+        if callable(getattr(p, "partners", None)):                 # the atoms that share a site (core.collisions.Partners), in the light of this lattice
+            p = copy(p)
+            p.partners = p.partners()
         pos, vel, level, kept = sample(lattice, each, numerics["levels"], seed, start)
         states = EN.sublevels(state, each, campaign)
         seeds = [(17, *seed, i, TR.campaign_code(campaign)) for i in range(each)]

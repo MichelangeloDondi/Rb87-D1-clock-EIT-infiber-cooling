@@ -6,10 +6,11 @@
     D1 stretched   the stretched pair on the D1 line (chapter 17)
     D2 stretched   the stretched pair on the D2 line, with a weak line of the second drive of the EOM (chapter 17)"""
 import os
+from dataclasses import replace
 
 import numpy as np
 
-from . import ensemble as EN, optimize as O, pumping as PU, stretched as ST
+from . import d1, ensemble as EN, optimize as O, pumping as PU, stretched as ST
 
 CHAPTERS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "chapters")
 WEAK_LINE = ((1, -1), (0, 0), -15.0, 0.4)                          # on |1,-1> -> |0',0>: its transition, its detuning on the axis and its reduced Rabi frequency (MHz)
@@ -51,6 +52,16 @@ def design(name):
     if name.endswith("laser"):
         return np.array(next(r["x"] for r in read("12_pump_laser")["lines"]["D1"]["rows"] if r["name"] == "pump, clock field" and r["start"] == "|1,-1>"), float)
     return np.array(next(r["x"] for r in read("13_second_drive")["lines"][line(name)]["rows"] if r["name"].startswith("second tone")), float)
+
+
+def dimmed(name, power):
+    """the problem of a cloud with the power of the probe alone multiplied by power"""
+    p, x = problem(name), design(name)
+    s = p.settings(x)
+    fixed = tuple(replace(t, rabi0_MHz=np.sqrt(power) * t.rabi0_MHz) if t.name == "probe" else t for t in s.tones(p.model_at(s.B_G))[0])
+    s = replace(s, fixed=fixed) if kind(name) == "stretched" else d1.FixedTones(s.Delta_MHz, s.placement, s.ratio, s.delta_eff_kHz, s.aom_MHz, s.R, s.B_G, fixed)
+    p.settings, p.probe_power = lambda _: s, power             # the second one enters the identity of the problem, by which core.trajectories keeps the sites
+    return p
 
 
 def numerics(name):

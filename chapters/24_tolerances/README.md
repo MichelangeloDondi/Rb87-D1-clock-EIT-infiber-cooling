@@ -1,7 +1,7 @@
 # 24. Tolerances and tuning
 
 <!-- begin nav -->
-[← 23. The atomic density](../23_density/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 23. The atomic density](../23_density/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [25. Lattice in the LP₀₂ mode →](../25_lp02_lattice/README.md)
 <!-- end nav -->
 
 The chapters before set every tone relative to the lines of the atom, as if the laboratory knew them. This chapter turns the two designs of the D2 line into the knobs of a laboratory. It asks how far each knob may err and how a laboratory finds the settings. It then asks how far ⟨n⟩ spreads over the properties of the apparatus that are not measured yet.
@@ -74,7 +74,7 @@ The effects of the properties multiply. All these clouds follow
 
 within <!--v:law_rms_tone-->14<!--/v--> percent rms for the clock pair, with s and ε the shares of the light in LP₀₂ and in the wrong polarization in percent. [Appendix D](APPENDIX.md#d-the-fit-to-the-apparatus) gives the coefficients. A laboratory that has measured its apparatus reads its prediction from this law.
 
-The returned light and the light in LP₀₂ decide most of the spread of the clock pair. Over their ranges they raise ⟨n⟩ by factors of <!--v:factor_0_tone-->2.8<!--/v--> and <!--v:factor_1_tone-->2.3<!--/v-->. Both come from the coupling of the light into the fiber. The stretched pair hardly depends on the returned light. In the same apparatus it is <!--v:ratio-->5<!--/v--> times colder than the clock pair in the median, and never warmer. This holds for the extinction ratios of the draws, 18 dB and better. Below about <!--v:same_dB-->16<!--/v--> dB it is no longer colder ([chapter 17](../17_stretched_pair/README.md#tolerances)). Its ⟨n⟩ follows the atoms in a site and the light in LP₀₂.
+The returned light and the light in LP₀₂ decide most of the spread of the clock pair. Over their ranges they raise ⟨n⟩ by factors of <!--v:factor_0_tone-->2.8<!--/v--> and <!--v:factor_1_tone-->2.3<!--/v-->. Both come from the coupling of the light into the fiber. The stretched pair hardly depends on the returned light. In the same apparatus it is <!--v:ratio-->5<!--/v--> times colder than the clock pair in the median, and never warmer. This holds for the extinction ratios of the draws, 18 dB and better. Below about <!--v:same_dB-->16<!--/v--> dB it is no longer colder ([chapter 17](../17_stretched_pair/README.md#tolerances)). It also takes a field whose error scatters by <!--v:sd_study-->5<!--/v--> mG rms. With 10 and 20 mG rms its median rises to <!--v:median_sd10-->0.039<!--/v--> and <!--v:median_sd20-->0.051<!--/v-->, and it is the warmer one in <!--v:warmer_sd10-->1<!--/v--> and <!--v:warmer_sd20-->5<!--/v--> of the <!--v:draws-->32<!--/v--> apparatus. Its ⟨n⟩ follows the atoms in a site and the light in LP₀₂.
 
 A better coupling returns at least 35 percent of the light and puts at most 0.3 percent of it into LP₀₂. With an extinction ratio of at least 25 dB the medians then fall to <!--v:median_coupled_tone-->0.068<!--/v--> and <!--v:median_coupled_stretched-->0.022<!--/v--> (thick lines in Fig. 24.4a). The coupling into the fiber is therefore the first thing to measure and to improve.
 

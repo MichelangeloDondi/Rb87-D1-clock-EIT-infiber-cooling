@@ -8,6 +8,7 @@
 import json
 import os
 import numpy as np
+from scipy.special import j0
 from matplotlib.lines import Line2D
 from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, Rectangle
 from . import keep, optimize as O, pages, places, structure, style, trap
@@ -789,6 +790,26 @@ def _shared_site(ax):
         ax.add_patch(style.Arrow(a, b, color=GRAY, lw=1.0))
 
 
+def _lobe(ax):
+    """the light of the LP02 mode across the core, a narrow lobe between two weak ones, with an atom in the lobe, and the wider cooling light"""
+    x = np.linspace(0.04, 0.96, 240)
+    u = 2 * np.abs(x - 0.5) / 0.92
+    ax.plot(x, 0.12 + 0.36 * j0(2.405 * u) ** 2, color=GRAY, lw=1.1)
+    ax.plot(x, 0.12 + 0.78 * j0(5.520 * u) ** 2, color=style.COLOR["lattice light"], lw=1.6)
+    ax.plot([0.5], [0.70], "o", color=style.INK, ms=4.6)
+
+
+def _thick(ax):
+    """a row of atoms that a beam from the left crosses and loses its light in"""
+    x = np.linspace(0.02, 0.98, 60)
+    ax.imshow(np.exp(-1.8 * x)[None, :], extent=(0.02, 0.98, 0.36, 0.64), cmap="Greens", vmin=0.0, vmax=1.3, aspect="auto", interpolation="bicubic", zorder=1)
+    for k, px in enumerate(np.linspace(0.12, 0.88, 6)):
+        ax.plot([px], [0.50], "o", color=style.INK, ms=4.2, zorder=3)
+    ax.add_patch(style.Arrow((0.10, 0.80), (0.62, 0.80), color=style.COLOR["probe"], lw=1.4))
+    ax.add_patch(style.Arrow((0.90, 0.20), (0.38, 0.20), color=style.COLOR["control"], lw=1.4))
+    ax.set(xlim=(-0.02, 1.02), ylim=(-0.02, 1.02), aspect="equal")
+
+
 def _knobs(ax):
     """a curve of the occupation against a setting, with the range that a laboratory may err"""
     x = np.linspace(0.06, 0.94, 200)
@@ -800,18 +821,20 @@ def _knobs(ax):
 ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
          "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
          "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature,
-         "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti, "trapping_wavelength": _wavelength, "density": _shared_site, "tolerances": _knobs}
+         "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti, "trapping_wavelength": _wavelength, "density": _shared_site, "tolerances": _knobs,
+         "lp02_lattice": _lobe, "optical_depth": _thick}
 TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
           "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power", "stretched_pair": "stretched pair,\nD2 line", "initial_temperature": "temperature,\ntwo AOM tones", "guided_mode": "light in two\nguided modes",
-          "transport": "loading and\ntransport", "anti_trapping": "anti-trapped\nexcited state", "trapping_wavelength": "the trapping\nwavelength", "density": "atomic\ndensity", "tolerances": "tolerances\nand tuning"}
+          "transport": "loading and\ntransport", "anti_trapping": "anti-trapped\nexcited state", "trapping_wavelength": "the trapping\nwavelength", "density": "atomic\ndensity", "tolerances": "tolerances\nand tuning",
+          "lp02_lattice": "lattice in\nLP$_{02}$", "optical_depth": "an optically\nthick cloud"}
 
 def chapters_figure(root):
     """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row, the moving cloud in the second,
     its measurement and its light in the third, and the fiber and the lattice in the fourth"""
     chapters = [d for d in places.numbered(root) if d[3:] in ICONS]
-    rows = [chapters[:7], chapters[7:14], chapters[14:18], chapters[18:]]
+    rows = [chapters[:7], chapters[7:14], chapters[14:20], chapters[20:]]
     H = 4.4 * len(rows)
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, H * style.CM))
     style.setup()
@@ -820,7 +843,7 @@ def chapters_figure(root):
     page.set_axis_off()
     page.set(xlim=(0, 17.8), ylim=(0, H))
     sources = []
-    for i, (row, name) in enumerate(zip(rows, ("one atom on the fiber axis", "a cloud that fills the core", "its measurement, light, field and temperature", "the fiber, the lattice and the tolerances"))):
+    for i, (row, name) in enumerate(zip(rows, ("one atom on the fiber axis", "a cloud that fills the core", "its measurement, light, field, start and loading", "the lattice, the density and the tolerances"))):
         y0 = H - 4.18 - 4.4 * i
         page.text(0.35, y0 + 3.86, name, ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1.5)
         for j, c in enumerate(row):

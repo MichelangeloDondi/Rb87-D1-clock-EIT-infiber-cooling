@@ -1,0 +1,10 @@
+{
+ "n_10ms": 0.024123074206002442,
+ "sem": 0.0017386945566582382,
+ "P0_10ms": 0.9779709771042757,
+ "label": "%s in LP$_{02}$",
+ "start": "default",
+ "what": "D2 line, second tone on the EOM, in the lobe of a lattice in the LP02 mode",
+ "n_window": 0.025028213792695403,
+ "power_W": 0.21479419499208802
+}

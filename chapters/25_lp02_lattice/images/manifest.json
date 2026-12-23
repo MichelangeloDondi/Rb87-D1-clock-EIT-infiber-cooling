@@ -1,0 +1,17 @@
+{
+ "fig1_modes": {},
+ "fig2_light": {
+  "../results/light.json": "db74dea2e074cf89710164384b4ccabf11b398d1b06a5f24d4c25b32cfc68d30"
+ },
+ "fig3_rest": {
+  "../results/lobe.json": "de44f965debda7b10aac61dad9228dd54d6e975492b51ec2c3436cbc5fb0ff73"
+ },
+ "fig4_clouds": {
+  "../results/light.json": "db74dea2e074cf89710164384b4ccabf11b398d1b06a5f24d4c25b32cfc68d30",
+  "../results/lobe.json": "de44f965debda7b10aac61dad9228dd54d6e975492b51ec2c3436cbc5fb0ff73"
+ },
+ "fig5_launch": {
+  "../results/admixture.json": "e9b2bdae91b15bd4d5eac95b32f39ce1a41465198709a9d8b6760d2da0e12168",
+  "../results/lobe.json": "de44f965debda7b10aac61dad9228dd54d6e975492b51ec2c3436cbc5fb0ff73"
+ }
+}

@@ -1,7 +1,7 @@
 # Appendix 24. Tolerances and tuning
 
 <!-- begin nav -->
-[← 23. The atomic density](../23_density/README.md) · [24. Tolerances and tuning](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 23. The atomic density](../23_density/README.md) · [24. Tolerances and tuning](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [25. Lattice in the LP₀₂ mode →](../25_lp02_lattice/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

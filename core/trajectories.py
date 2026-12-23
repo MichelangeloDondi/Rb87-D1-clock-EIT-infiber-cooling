@@ -221,6 +221,7 @@ class Sites:
     channel is its source sublevel, its target block and sublevel, its amplitude and its kernel. For the radial force of Eq. (2) of
     core.orbits, each node also holds the depth operator of its site between the kept levels (embedded, S) and their absolute energies (uK,
     zero point included, E_abs)"""
+    landed = None                                                            # a list of the states after the photons of a step, while follow() counts those that end in F = 1
 
     def __init__(self, problem, s, nodes=NODES, levels=OB.LEVELS, step_us=STEP_US, emission=None):
         self.r_cut, self.r_wall = OB.cut_radius_um(), wall_radius_um()
@@ -322,7 +323,10 @@ class Sites:
         new = np.zeros((self.n[t], Nj), complex)
         new[ch["target"][c]] = ch["amplitude"][c] * Y[ch["kernel"][c], k, :, ch["source"][c]]
         new = new.ravel()
-        return t, new / np.linalg.norm(new), float(self.u[k])
+        new /= np.linalg.norm(new)
+        if self.landed is not None:
+            self.landed.append((t, Nj, new))
+        return t, new, float(self.u[k])
 
     def within(self, j, b, psi, left, threshold, rng, channels=None):
         """the evolution of the state psi (unnormalized, embedded, block b) at the node j over the time left, with the jumps that it makes:
@@ -380,7 +384,7 @@ def generators(seeds, streams=False):
 
 
 def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, window_us=None, force=FORCE, populations=None,
-           streams=False, sublevels=None, joint=False):
+           streams=False, sublevels=None, joint=False, lower=False):
     """the trajectories of atoms starting in |1,-1>, or each in its ground sublevel (F, m) of sublevels, on the axial levels levels at the positions pos and velocities vel (M x 2, um and um/us),
     each drawing its random numbers from its own seed, with one generator for every draw or, with streams, one for each purpose of STREAMS
     (generators); atoms not moving keep their starting radius. The radial force is that of Eq. (2) of
@@ -396,7 +400,8 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
     population of every axial level (atoms x levels, nan for an atom lost), and internal, the population of every internal state of every
     block (atoms x blocks x states). With joint, also joint, the population of every internal state of the block of each atom with every axial level at that
     time (atoms x states x levels, zero for an atom lost), and block, that block. A state after a photon is a superposition of sublevels with different axial
-    states, so that joint is not the product of internal and axial. An atom is lost on the wall when its position at the middle
+    states, so that joint is not the product of internal and axial. With lower, also lower_t, the number of the photons_t that left the atom in F = 1. Once the populations of
+    the two hyperfine levels are steady, this is the number of photons that the atom took from the light on F = 1. An atom is lost on the wall when its position at the middle
     or at the end of a drift lies on it or beyond, at the middle or at the end of the step: a drift is a straight segment from a point inside
     the wall, which is a circle, so that it stays inside if its end does"""
     N, D, dt = sites.N, sites.D, sites.step
@@ -433,6 +438,9 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
     wsum = np.zeros(M)
     n_out, E_out, K_out, W_out, B_out, R_out = (np.full((len(steps), M), np.nan) for _ in range(6))
     emitted_out = np.zeros((len(steps), M), int)
+    if lower:
+        sites.landed, in_F1, lower_out = [], np.zeros(M), np.zeros((len(steps), M))
+        rows_F1 = [np.array([i for (kind, g), (q, i) in sites.where.items() if kind == "ground" and g[0] == 1 and q == b], int) for b in range(len(sites.n))]
     V = OB._POTENTIAL[0]
     E0 = V(radius(pos)) + 0.5 * OB.KIN * np.sum(vel ** 2, axis=1)
     gained = lambda rows: V(radius(pos[rows])) + 0.5 * OB.KIN * np.sum(vel[rows] ** 2, axis=1) - E0[rows]
@@ -508,6 +516,9 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
             state, block[k], threshold[k], emitted = sites.within(int(node[k]), int(block[k]), psi[k], dt, threshold[k], g_threshold[k],
                                                                   g_channel[k])
             photons[k] += len(emitted)
+            if lower:
+                in_F1[k] += sum(float(np.sum(np.abs(q.reshape(-1, Nj)[rows_F1[b]]) ** 2)) for b, Nj, q in sites.landed)
+                sites.landed.clear()
             for u in emitted:                                                # the transverse recoil, opposite to the emitted photon
                 a = 2 * np.pi * g_kick[k].random()
                 if moving and recoil:
@@ -544,10 +555,14 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
             R_out[row, rows] = radius(pos[rows]) if moving else r_rest[rows]
             B_out[row] = np.where(alive, E_out[row] - K_out[row] - W_out[row], frozen)
             emitted_out[row] = photons
+            if lower:
+                lower_out[row] = in_F1
         if i + 1 == snap:
             photons_after, axial, P0, internal = snapshot()
             more = resolved() if joint else {}
     window = np.where(alive, wsum / max(last - first, 1), np.nan) if window_us is not None else np.full(M, np.nan)
+    if lower:
+        sites.landed, more = None, dict(more, lower_t=lower_out)
     return dict(n=n_out, window=window, photons=photons_after, photons_t=emitted_out, E=E_out, K=K_out, W=W_out, B=B_out, R=R_out, beyond=beyond * sites.step, lost_us=lost_us,
                 cause=cause, P0=P0, axial=axial, internal=internal, **more)
 
@@ -834,7 +849,10 @@ class CoherentSites(Sites):
         new = np.zeros((len(P), Nj), complex)
         new[to] = Z[k]
         new = new.ravel()
-        return 0, new / np.linalg.norm(new), float(self.u[k])
+        new /= np.linalg.norm(new)
+        if self.landed is not None:
+            self.landed.append((0, Nj, new))
+        return 0, new, float(self.u[k])
 
 
 class SlavedSites(CoherentSites):

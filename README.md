@@ -93,15 +93,17 @@ Fig. 13 changes one condition of the apparatus at a time and holds every setting
 
 *__Fig. 13. The clock pair and the stretched pair on both lines.__ ⟨n⟩ of the moving cloud with every setting held, (a) in a field that errs and (b) in light of a finite purity. Then (c) with less returned light for the same probe, (d) in a weaker or deeper lattice and (e) from other initial temperatures, radial/axial. In (f) a part of the power of every beam is in the LP₀₂ mode. Of two signs or phases the worse one is drawn.*
 
-[Chapter 24](chapters/24_tolerances/README.md) draws all these conditions together. The stretched pair then has a median of <!--v:ap_median_pair-->0.036<!--/v-->, with 68 percent of the cases between <!--v:ap_low_pair-->0.023<!--/v--> and <!--v:ap_high_pair-->0.064<!--/v-->. A better coupling gives it <!--v:ap_coupled_pair-->0.022<!--/v-->. It is the colder one in every apparatus of the study, which all have an extinction ratio of at least 18 dB and a field that holds. The clock pair needs neither and comes first.
+[Chapter 24](chapters/24_tolerances/README.md) draws all these conditions together. The stretched pair then has a median of <!--v:ap_median_pair-->0.036<!--/v-->, with 68 percent of the cases between <!--v:ap_low_pair-->0.023<!--/v--> and <!--v:ap_high_pair-->0.064<!--/v-->. A better coupling gives it <!--v:ap_coupled_pair-->0.022<!--/v-->. It is the colder one in every apparatus of the study, which all have an extinction ratio of at least 18 dB and a field with an error of 5 mG rms. The clock pair needs neither and comes first.
 
 The number of atoms matters as well. With 10⁴ atoms in a cloud of 1.1 mm rms length each atom shares its site with <!--v:dn_partners-->1.4<!--/v--> others on average. Their collisions raise ⟨n⟩ of the design to build now to <!--v:dn_tone-->0.05<!--/v--> ([chapter 23](chapters/23_density/README.md)). A lattice at <!--v:tw_nm-->852<!--/v--> nm would lower ⟨n⟩ to <!--v:tw_tone-->0.022<!--/v--> with a third of the lattice power ([chapter 22](chapters/22_trapping_wavelength/README.md)).
+
+A cloud with an optical depth of 100, as a good memory needs, absorbs the probe along its length. After 20 ms its last atoms have ⟨n⟩ = <!--v:od_last-->0.049<!--/v-->, against <!--v:od_first-->0.041<!--/v--> for the first ones. On the D1 line one probe cools <!--v:od_more-->9<!--/v--> times more atoms ([chapter 26](chapters/26_optical_depth/README.md)). A lattice in the LP₀₂ mode would hold the atoms closer to the axis and lower ⟨n⟩ to <!--v:lo_n-->0.025<!--/v--> with <!--v:lo_W-->0.21<!--/v--> W per beam, for one atom in each site ([chapter 25](chapters/25_lp02_lattice/README.md)).
 
 One percent of the light in the LP₀₂ mode raises ⟨n⟩ of the design by <!--v:md_rise1-->45<!--/v--> percent. My photographs of the guided light need at least <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent, and a slightly larger beam at the entry of the fiber would avoid it ([chapter 19](chapters/19_guided_mode/README.md)). [Limitations](docs/LIMITATIONS.md#main-assumptions) gives a test of each assumption.
 
 ## Chapters
 
-The theory and <!--v:done_count-->twenty-four<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
+The theory and <!--v:done_count-->twenty-six<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](images/chapters.png)
 
@@ -126,7 +128,7 @@ The theory and <!--v:done_count-->twenty-four<!--/v--> chapters are done. Each c
 
 **Part V. The cloud in the laboratory.** What a Raman pulse reads, and how the clouds depend on the light, the field and the loading of an apparatus.
 
-[15. Raman thermometry](chapters/15_raman_thermometry/README.md) · [16. Returned light and lattice power](chapters/16_light_powers/README.md) · [17. A stretched pair in a tilted field](chapters/17_stretched_pair/README.md) · [18. Initial temperature and a second drive tone](chapters/18_initial_temperature/README.md) · [19. Light in two guided modes](chapters/19_guided_mode/README.md) · [20. Loading and transport](chapters/20_transport/README.md) · [21. The anti-trapped excited state](chapters/21_anti_trapping/README.md) · [22. The trapping wavelength](chapters/22_trapping_wavelength/README.md) · [23. The atomic density](chapters/23_density/README.md) · [24. Tolerances and tuning](chapters/24_tolerances/README.md)
+[15. Raman thermometry](chapters/15_raman_thermometry/README.md) · [16. Returned light and lattice power](chapters/16_light_powers/README.md) · [17. A stretched pair in a tilted field](chapters/17_stretched_pair/README.md) · [18. Initial temperature and a second drive tone](chapters/18_initial_temperature/README.md) · [19. Light in two guided modes](chapters/19_guided_mode/README.md) · [20. Loading and transport](chapters/20_transport/README.md) · [21. The anti-trapped excited state](chapters/21_anti_trapping/README.md) · [22. The trapping wavelength](chapters/22_trapping_wavelength/README.md) · [23. The atomic density](chapters/23_density/README.md) · [24. Tolerances and tuning](chapters/24_tolerances/README.md) · [25. Lattice in the LP₀₂ mode](chapters/25_lp02_lattice/README.md) · [26. An optically thick cloud](chapters/26_optical_depth/README.md)
 <!-- end chapters -->
 
 The [planned chapters](docs/planned/README.md) add the effects that the model still omits and compare other cooling schemes.
@@ -157,7 +159,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.10.1 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.11.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

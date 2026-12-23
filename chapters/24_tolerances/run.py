@@ -3,6 +3,7 @@
     python run.py knobs         results/knobs.json     the two designs of the D2 line with one knob of the laboratory moved at a time (core.bench)
     python run.py tuning        results/tuning.json    a laboratory that starts from errors of every knob and scans one knob after the other
     python run.py apparatus     results/apparatus.json the same designs over draws of the properties of the apparatus that are not measured
+    python run.py scatter       results/scatter.json   the stretched pair over the same draws in a field that scatters more
     python run.py headline      results/headline.json  the median of these draws for the design to build now, for the first page
 
 The clouds are in the model with every coherence. Every cloud is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 10).
@@ -136,15 +137,15 @@ FIELD_SD_MG = {"D2 tone": 50.0, "D2 stretched": 5.0}
 RANGES = {"unknown": dict(R=(0.08, 0.5), dB=(18.0, 35.0), share=(0.0, 0.03)), "coupled": dict(R=(0.35, 0.5), dB=(25.0, 35.0), share=(0.0, 0.003))}          # before and after work on the coupling
 
 
-def draws(name, ranges="unknown", count=DRAWS):
+def draws(name, ranges="unknown", count=DRAWS, field_sd_mG=None):
     """the properties of each of count apparatus, from a scrambled Sobol sequence: the returned fraction R (uniform in its logarithm), the extinction ratio of both beams and the angles of
     their ellipses, the share of LP02 in every beam, the power of the lattice, the radius of the mode, the radial temperature of the start, the field, the partners in a site and the power
-    of the cooling light at the atoms over the one asked for"""
-    k = RANGES[ranges]
+    of the cooling light at the atoms over the one asked for. field_sd_mG is the standard deviation of the error of the field, that of FIELD_SD_MG by default"""
+    k, sd = RANGES[ranges], field_sd_mG or FIELD_SD_MG[name]
     u = qmc.Sobol(11, seed=24).random(2 ** int(np.ceil(np.log2(DRAWS))))[:count]
     z = norm.ppf(np.clip(u, 1e-6, 1 - 1e-6))
     return [dict(R=float(k["R"][0] * (k["R"][1] / k["R"][0]) ** q[0]), dB=float(k["dB"][0] + (k["dB"][1] - k["dB"][0]) * q[1]), angles=[float(180 * q[2]), float(180 * q[3])], share=float(k["share"][1] * q[4]),
-                 power_W=float(0.5 * (1 + 0.08 * g[5])), radius_um=float(18.2 + 1.6 * q[6]), T_uK=float(100 + 100 * q[7]), field_mG=float(FIELD_SD_MG[name] * g[8]), partners=float(5 * q[9]),
+                 power_W=float(0.5 * (1 + 0.08 * g[5])), radius_um=float(18.2 + 1.6 * q[6]), T_uK=float(100 + 100 * q[7]), field_mG=float(sd * g[8]), partners=float(5 * q[9]),
                  light=float(1 + 0.1 * g[10])) for q, g in zip(u, z)]
 
 
@@ -187,7 +188,7 @@ def draw_case():
     print(json.dumps(out))
 
 
-def _draws(name, ranges, count, part, cases):
+def _draws(name, ranges, count, part, cases, field_sd_mG=None):
     """the clouds of count apparatus, each in a process of its own"""
     def one(k, q):
         def compute():
@@ -203,7 +204,7 @@ def _draws(name, ranges, count, part, cases):
         print(name, ranges, k, ", ".join("%s %.4f" % (c, res[c]["n_window"]) for c in cases), flush=True)
         return dict(q, **{c.replace(" ", "_"): res[c] for c in cases})
     with ThreadPoolExecutor(WORKERS) as pool:
-        return list(pool.map(lambda job: one(*job), enumerate(draws(name, ranges, count))))
+        return list(pool.map(lambda job: one(*job), enumerate(draws(name, ranges, count, field_sd_mG))))
 
 
 def apparatus(names=CLOUDS):
@@ -214,6 +215,16 @@ def apparatus(names=CLOUDS):
     O.save(RESULTS, "apparatus.json", dict(atoms=ATOMS, phases=PHASES, field_sd_mG=FIELD_SD_MG, ranges=RANGES, clouds=out, coupled=better))
 
 
+SCATTER_MG = (10.0, 20.0)                                          # of the field in the stage scatter, beside the FIELD_SD_MG of the stage apparatus
+
+
+def scatter(name="D2 stretched"):
+    """the stretched pair in the same apparatus with a field whose error scatters more, with the tones set again"""
+    os.makedirs(UNITS, exist_ok=True)
+    out = [dict(field_sd_mG=sd, clouds=_draws(name, "unknown", DRAWS, "scatter%g" % sd, ["set again"], sd)) for sd in SCATTER_MG]
+    O.save(RESULTS, "scatter.json", dict(atoms=ATOMS, phases=PHASES, cloud=name, rows=out))
+
+
 def headline():
     import plots
     q = O.load(RESULTS, "apparatus.json")
@@ -221,7 +232,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=out["D2 tone"]["median"], label="%s, median", start="default", what="D2 line, second tone on the EOM, median over the apparatus with the tones set again", clouds=out))
 
 
-STAGES = dict(knobs=knobs, tuning=tuning, apparatus=apparatus, headline=headline)
+STAGES = dict(knobs=knobs, tuning=tuning, apparatus=apparatus, scatter=scatter, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["draw_case"]:

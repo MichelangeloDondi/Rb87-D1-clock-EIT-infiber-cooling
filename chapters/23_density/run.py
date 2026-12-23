@@ -16,13 +16,12 @@ os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys
-from dataclasses import replace
 from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import numpy as np                                                 # noqa: E402
-from core import clouds as CL, d1, ensemble as EN, keep, optimize as O, orbits as OB, trajectories as TR          # noqa: E402
+from core import clouds as CL, ensemble as EN, keep, optimize as O, orbits as OB, trajectories as TR          # noqa: E402
 from core.collisions import Collisions, CoolingPartners, Partners          # noqa: E402
 
 RESULTS, UNITS = os.path.join(HERE, "results"), os.path.join(HERE, "units")
@@ -109,19 +108,9 @@ def response(names=CLOUDS):
 PROBE_MS, PROBE_COUNT = np.array([0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0, 1.5, 2.0, 3.0, 5.0, 7.0, 10.0]), 1650
 
 
-def dimmed(name, power):
-    """the problem of a cloud with the power of the probe alone multiplied by power"""
-    p, x = CL.problem(name), CL.design(name)
-    s = p.settings(x)
-    fixed = tuple(replace(t, rabi0_MHz=np.sqrt(power) * t.rabi0_MHz) if t.name == "probe" else t for t in s.tones(p.model_at(s.B_G))[0])
-    s = replace(s, fixed=fixed) if CL.kind(name) == "stretched" else d1.FixedTones(s.Delta_MHz, s.placement, s.ratio, s.delta_eff_kHz, s.aom_MHz, s.R, s.B_G, fixed)
-    p.settings, p.probe_power = lambda _: s, power             # the second one enters the identity of the problem, by which core.trajectories keeps the sites
-    return p
-
-
 def _probe(job):
     name, power, numerics, pos, vel, levels, seeds = job
-    sites = TR.sites_for(dimmed(name, power), CL.design(name), numerics["nodes"], numerics["levels"], numerics["step_us"])
+    sites = TR.sites_for(CL.dimmed(name, power), CL.design(name), numerics["nodes"], numerics["levels"], numerics["step_us"])
     r = TR.follow(sites, pos, vel, levels, 1e3 * PROBE_MS, seeds, sublevels=[CL.home(name)] * len(pos))
     return r["n"], np.where(np.isfinite(r["n"]), r["photons_t"], np.nan)
 

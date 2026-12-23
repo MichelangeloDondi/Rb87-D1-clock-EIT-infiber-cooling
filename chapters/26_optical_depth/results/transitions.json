@@ -1,0 +1,14 @@
+{
+ "r_um": 8.0,
+ "atoms": 360,
+ "probe_photons_per_ms": {
+  "D2 tone": {
+   "every transition": 2.1555555555555554,
+   "without them": 0.7129629629629631
+  },
+  "D1": {
+   "every transition": 0.441358024691358,
+   "without them": 0.3685185185185185
+  }
+ }
+}

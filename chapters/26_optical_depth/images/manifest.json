@@ -1,0 +1,11 @@
+{
+ "fig1_light": {
+  "../results/budget.json": "fa8fa9508e8fcb71c0c8412b47a85b14eacfc8abbab79b33ccb81fc38126d68a"
+ },
+ "fig2_cloud": {
+  "../results/budget.json": "fa8fa9508e8fcb71c0c8412b47a85b14eacfc8abbab79b33ccb81fc38126d68a"
+ },
+ "fig3_atoms": {
+  "../results/budget.json": "fa8fa9508e8fcb71c0c8412b47a85b14eacfc8abbab79b33ccb81fc38126d68a"
+ }
+}

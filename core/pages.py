@@ -475,6 +475,19 @@ def density_content(root):
     return dict(dn_tone="%.2f" % q["clouds"]["D2 tone"], dn_partners="%.1f" % q["partners"], dn_low="%.3f" % min(q["slopes"].values()), dn_high="%.3f" % max(q["slopes"].values()))
 
 
+def last_chapters_content(root):
+    """the values of chapters 25 and 26 that other pages quote: <n> of the design to build now in the lobe of an LP02 lattice and the power of its beams, and <n> of the first and of the last
+    atoms of a cloud of the optical depth 100, with the atoms that the D1 line cools over those of this design"""
+    from . import optimize as O
+    v = {}
+    for chapter, take in (("25_lp02_lattice", lambda q: dict(lo_n="%.3f" % q["n_window"], lo_W="%.2f" % q["power_W"])),
+                          ("26_optical_depth", lambda q: dict(od_first=two_figures(q["first"]), od_last=two_figures(q["last"]), od_more="%.0f" % q["more_d1"]))):
+        path = os.path.join(places.folder(root, chapter), "results") if chapter in places.numbered(root) else ""
+        if os.path.exists(os.path.join(path, "headline.json")):
+            v.update(take(O.load(path, "headline.json")))
+    return v
+
+
 def same_purity_dB(root):
     """the extinction ratio below which the stretched pair on the D2 line is no colder than the clock pair with the second tone on the EOM, both at the settings for pure light and the
     stretched pair at the worse of two phases of the ellipse (chapters 14 and 17), linear in log <n> between the clouds computed"""
@@ -560,7 +573,7 @@ def design_content(root):
     collide = {"thermal": trap.pair_collision_time_s(Tr, Tz), "ground": trap.pair_collision_time_s(Tr, 0.0)}
     values.update(pair_thermal="%.2f" % collide["thermal"], pair_ground="%.2f" % collide["ground"],
                   pair_factor="%.0f" % (collide["ground"] / (1e-3 * config.COOLING_TIME_MS)))
-    values.update({k: v for k, v in density_content(root).items() if k in ("dn_low", "dn_high")})
+    values.update({k: v for k, v in density_content(root).items() if k in ("dn_low", "dn_high")}, **{k: v for k, v in last_chapters_content(root).items() if k in ("lo_n", "lo_W")})
     tr = O.load(results, "transfer.json")           # the settings found at 200/30 uK, from the colder and the hotter start
     values.update(transfer_nc="%.2f" % O.load(results, "optimum_colder.json")["nbar_start"], transfer_c=nval(tr["colder"]),
                   transfer_nh="%.2f" % O.load(results, "optimum_hotter.json")["nbar_start"], transfer_h=nval(tr["hotter"]),
@@ -603,7 +616,7 @@ PARTS = (
     ("Part V. The cloud in the laboratory",
      "What a Raman pulse reads, and how the clouds depend on the light, the field and the loading of an apparatus.",
      ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature", "19_guided_mode", "20_transport", "21_anti_trapping",
-      "22_trapping_wavelength", "23_density", "24_tolerances")),
+      "22_trapping_wavelength", "23_density", "24_tolerances", "25_lp02_lattice", "26_optical_depth")),
     ("Part VI. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
      "decay channels to the scattering of the lattice light.",
@@ -616,8 +629,7 @@ PARTS = (
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
       ("Probe and control separated before the fiber", "separated_probe_control"),
-      ("Fiber with a 10 µm mode", "fiber_10um"),
-      ("Lattice in the LP02 mode", "lattice_lp02"))),
+      ("Fiber with a 10 µm mode", "fiber_10um"))),
     ("Part VIII. Alternative cooling schemes and subsequent manipulation",
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
@@ -1200,7 +1212,7 @@ def headline_content(root):
     if os.path.exists(os.path.join(r8, "optimum.json")):          # the frozen cloud at the optimum of chapter 7 and at its own
         o8 = O.load(r8, "optimum.json")
         values.update(c8_prev=nval(previous_value(r8, o8)), c8_n10=nval(o8["n_10ms"]))
-    values.update(tolerances_content(root))
+    values.update(tolerances_content(root), **last_chapters_content(root))
     values.update({k: v for k, v in density_content(root).items() if k in ("dn_tone", "dn_partners")})          # the cloud of 10^4 atoms (chapter 23)
     # the fits of the photographs of the guided light that the README and docs/APPARATUS.md show (tools/fiber_figures.py): the best one,
     # with the laser set to 6.5 W, and one with the laser at 10 W in the same fiber, at a slightly lower transmission. These are the output
