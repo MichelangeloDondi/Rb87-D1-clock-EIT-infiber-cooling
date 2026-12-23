@@ -12,7 +12,7 @@ On the D2 line with the second tone on the EOM ⟨n⟩ rises from <!--v:pol_n_d2
 
 ![The opposite components of the five tones on the D2 line, and the rate at which they excite the dark state in every cloud](images/fig1_paths.png)
 
-*__Fig. 14.1. The exposure of the dark state.__ (a) The opposite components of the five tones of the D2 design, drawn from the two sublevels of the dark state (shaded). The arrows end at the frequencies of the tones, and all have the same width. The model includes the couplings of each tone to the other ground hyperfine level, which are not drawn. (b) The rate at which these components excite the dark state in each cloud of chapters 11 to 13, at an extinction ratio of 20 dB. It is the mean over atoms at rest, spread over the cloud at its start, and scales with the power of the opposite components.*
+*__Fig. 14.1. The exposure of the dark state.__ (a) The opposite components of the five tones of the D2 design, drawn from the two sublevels of the dark state (shaded). The arrows end at the frequencies of the tones, and all have the same width. The couplings to the other ground hyperfine level are not drawn. (b) The rate at which these components excite the dark state in each cloud of chapters 11 to 13, at an extinction ratio of 20 dB. It is the mean over atoms at rest, spread as the cloud at its start, and scales with the power of the opposite components.*
 
 The dark state is mostly |1,−1⟩, with a small share of |2,+1⟩. For pure light the two paths of the probe and the control out of it cancel. The opposite components open further paths, and nothing cancels these (Fig. 14.1a).
 

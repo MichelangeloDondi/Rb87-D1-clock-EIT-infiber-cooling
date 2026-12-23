@@ -88,7 +88,7 @@ This chapter adds or changes the parameters below. Every other one keeps its val
 <!-- begin check_text -->
 ![Validation of the quasi-static approximation](images/fig2_check.png)
 
-*__Fig. 10.2. The quasi-static description of chapter 9 tested.__ (a) ⟨n⟩ against time of 10000 trajectories of an atom at rest at the optimum of chapter 9, at r = 0.0 µm (solid) and at r = 11.9 µm (dash-dotted), with their standard errors (bands). The dotted lines are the master equation of chapter 8 at the same distances from the axis. (b) ⟨n⟩ of the cloud at the same optimum: the quasi-static description (dashed), and 40008 trajectories without and with the radial recoil (bands). (c) ⟨n⟩ after 10 ms of the atoms of each orbit against the largest distance of the orbit from the axis, quasi-static (open circles) and from the trajectories.*
+*__Fig. 10.2. The quasi-static description of chapter 9 tested.__ (a) ⟨n⟩ against time of 10000 trajectories of an atom at rest at the optimum of chapter 9, at r = 0.0 µm (solid) and 11.9 µm (dash-dotted), with their standard errors (bands). The dotted lines are the master equation of chapter 8. (b) ⟨n⟩ of the cloud: the quasi-static description (dashed), and 40008 trajectories without and with the radial recoil (bands). (c) ⟨n⟩ after 10 ms of the atoms of each orbit against its largest distance from the axis, quasi-static (open circles) and from the trajectories.*
 
 The trajectories of an atom at rest reproduce the master equation of chapter 8 at its distance from the axis (a). On the axis they give ⟨n⟩ = (3.78 ± 0.11) × 10⁻² after 10 ms and at r = 11.9 µm (6.93 ± 0.31) × 10⁻², 1.2 and 0.2 standard errors from it. Along the whole curves they stay within 1.9 standard errors.
 

@@ -28,7 +28,7 @@ On the D1 line, at the optimum of [chapter 10](../chapters/10_trajectories/READM
 
 ![The offset of the narrow resonance across the core, the cooling of an atom on its orbit, the light of two drive tones and the estimated gain](images/fig13_probe_tones.png)
 
-*__Fig. T.13. One and two probe tones for atoms across the core.__ (a) The offset ε(r) of the narrow resonance from the red sideband at the designs of chapters 10 (D1) and 13 (D2), with its half-width γ₊(r)/2 on either side (shaded). Circles mark where one probe cools best. (b) The distance of one atom from the axis on the D1 line, with that circle dotted. Below, its cooling rate by the probe of the design and by a component of the same power 60 kHz lower. (c) The powers of the three returned lines against the amplitude ratio ξ of the two drive tones, after Eq. (T.51), for the peak power of one tone. The gray line is the sum of all lines. (d) The lowest ⟨n⟩ with two drive tones over the lowest with one, for the three-level atom and a first line of the same power.*
+*__Fig. T.13. One and two probe tones for atoms across the core.__ (a) The offset ε(r) of the narrow resonance from the red sideband at the designs of chapters 10 (D1) and 13 (D2), with its half-width γ₊(r)/2 (shaded). Circles mark where one probe cools best. (b) The distance of one atom from the axis on the D1 line, and below it its cooling rate by the probe of the design and by a component 60 kHz lower. (c) The powers of the three returned lines and their sum (gray) against the amplitude ratio ξ of the two drive tones, Eq. (T.51). (d) The lowest ⟨n⟩ with two drive tones over the lowest with one, for the three-level atom.*
 
 ## T.30 An atom that crosses the core
 

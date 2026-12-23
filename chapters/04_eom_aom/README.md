@@ -131,7 +131,7 @@ The narrow peak lies 8.2 kHz above the red sideband at +299.2 kHz (e). It is γ/
 <!-- begin processes_text -->
 ![Light shifts and scattering of the clock states](images/fig6_shifts.png)
 
-*__Fig. 4.6. Light shifts and scattering of the clock states by each tone.__ At the optimum, through the couplings that the master equation eliminates. (a) The light shift of |1,−1⟩ (filled) and of |2,+1⟩ (hatched) by each tone and by the four together. (b) The rate at which each tone excites them, on a logarithmic scale. Every tone also drives the clock state of the other ground hyperfine level, 5.9 to 8.7 GHz from resonance. Through the control and the F = 2 repumper these couplings shift |1,−1⟩ by −3.08 kHz. Through the probe and the F = 1 repumper they shift |2,+1⟩ by +0.22 kHz.*
+*__Fig. 4.6. Light shifts and scattering of the clock states by each tone.__ At the optimum, through the couplings that the master equation eliminates. (a) The light shift of |1,−1⟩ (filled) and of |2,+1⟩ (hatched) by each tone and by the four together. (b) The rate at which each tone excites them. The couplings to the other ground hyperfine level, 5.9 to 8.7 GHz from resonance, shift |1,−1⟩ by −3.08 kHz and |2,+1⟩ by +0.22 kHz.*
 <!-- end processes_text -->
 
 <!-- begin far -->
@@ -145,7 +145,7 @@ Together the tones shift |1,−1⟩ by <!--v:shift_g1-->−1.4<!--/v--> kHz and 
 <!-- begin starts_text -->
 ![Temperature dependence of the optimum](images/fig7_starts.png)
 
-*__Fig. 4.7. The optimum against the initial temperature.__ The optimum of each initial temperature (radial/axial), found by its own search. (a) The initial ⟨n⟩. (b) ⟨n⟩ after 10 ms and in the stationary state, and after 10 ms at the settings of the optimum for 200/30 µK (squares). (c) The fraction of atoms lost in 10 ms, with an upper bound where it lies below the resolution of the master equation. (d) The detuning Δ/2π of the control. (e) Its Rabi frequency Ω_c/2π. (f) The probe ratio Ω_p/Ω_c. (g) The width γ₊/2π of the narrow dressed state. (h) The two-photon detuning δ_eff/2π between the light-shifted clock states. (i) The frequency shift f_A of the backward beam. The back-reflection R is at its bound of 0.50 at every initial temperature.*
+*__Fig. 4.7. The optimum against the initial temperature.__ Each initial temperature (radial/axial) has its own search. (a) The initial ⟨n⟩. (b) ⟨n⟩ after 10 ms and in the stationary state, and after 10 ms at the settings for 200/30 µK (squares). (c) The atoms lost in 10 ms, with an upper bound where the master equation does not resolve them. (d to i) The settings at the optimum. The back-reflection R is at its bound of 0.50 at every initial temperature.*
 <!-- end starts_text -->
 
 At the settings of the optimum for 200/30 µK, the initial temperatures of 100/15 and 400/60 µK reach ⟨n⟩ after 10 ms = <!--v:at_default_colder-->3.15 × 10⁻²<!--/v--> and <!--v:at_default_hotter-->4.50 × 10⁻²<!--/v-->. Their own optima lower these (Fig. 4.7b) by factors of <!--v:gain_colder-->1.06<!--/v--> and <!--v:gain_hotter-->1.27<!--/v-->, to <!--v:n10_colder-->3.0 × 10⁻²<!--/v--> and <!--v:n10_hotter-->3.6 × 10⁻²<!--/v-->. At its own optimum the narrow resonance is γ₊/2π = <!--v:width_colder-->55.28<!--/v--> kHz wide for 100/15 µK and <!--v:width_hotter-->68.87<!--/v--> kHz for 400/60 µK, against <!--v:width-->62.85<!--/v--> kHz for 200/30 µK (Fig. 4.7g).
