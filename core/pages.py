@@ -453,6 +453,17 @@ def cloud_field_values(root):
                 cloud_low_lost="%.1f" % (100 * low["lost_10ms"]), pump_clock="(%.1f ± %.1f) × 10⁻²" % (100 * tone["n_10ms"], 100 * tone["sem"]))
 
 
+def wavelength_content(root):
+    """the values of chapter 22 that other pages quote: the wavelength searched there, its power at the depth of the study, and <n> of the design to build now"""
+    from . import optimize as O
+    path = os.path.join(places.folder(root, "22_trapping_wavelength"), "results")
+    if not os.path.exists(os.path.join(path, "searched.json")):
+        return {}
+    rows = O.load(path, "searched.json")["rows"]
+    tone = next(r["clouds"]["D2 tone"] for r in rows if "D2 tone" in r["clouds"])
+    return dict(tw_nm="%.0f" % rows[0]["wavelength_nm"], tw_power="%.2f" % rows[0]["power_W"], tw_tone="%.3f" % tone["n_window"])
+
+
 def design_content(root):
     """the numbers of DESIGN.md on the sign of the field, at the optimum of chapter 7: the change of the two-photon frequency of the clock
     pair and the two-photon detuning of the second Lambda system from it, at the field of the optimum and reversed, from the
@@ -491,7 +502,7 @@ def design_content(root):
                   cross_iso="%.0f" % noise_crossing(field7, opt7["n_10ms"], high["n_10ms"], "isotropic"))
     if os.path.exists(os.path.join(results, "highfield.json")):         # its tolerance with the tones held, and the field reversed
         values.update({k: v for k, v in highfield_values(O.load(results, "highfield.json")).items() if k in ("hf_axial10", "hf_rel10")})
-    values.update({k: v for k, v in designs_content(root).items() if k in ("design_now", "design_later")}, **configurations_content(root))   # the choice of the line (Transition)
+    values.update({k: v for k, v in designs_content(root).items() if k in ("design_now", "design_later")}, **configurations_content(root), **wavelength_content(root))   # the choice of the line (Transition)
     sb = O.load(results, "sidebands.json")           # the sidebands of the electro-optic modulator that the model omits (run.py sidebands)
     values.update(sb_beta="%.3f" % sb["beta"], sb_share="%.1f" % (100 * sb["omitted_power_share"]), sb_change=signed(100 * sb["change"], 2),
                   sb_raman="%.2f" % (100 * sb["raman_ratio"]))
@@ -553,7 +564,8 @@ PARTS = (
      ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization")),
     ("Part V. The cloud in the laboratory",
      "What a Raman pulse reads, and how the clouds depend on the light, the field and the loading of an apparatus.",
-     ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature", "19_guided_mode", "20_transport", "21_anti_trapping")),
+     ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature", "19_guided_mode", "20_transport", "21_anti_trapping",
+      "22_trapping_wavelength")),
     ("Part VI. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
      "decay channels to the scattering of the lattice light.",
@@ -567,8 +579,7 @@ PARTS = (
       ("Flat lattice", "flat_lattice"),
       ("Probe and control separated before the fiber", "separated_probe_control"),
       ("Fiber with a 10 µm mode", "fiber_10um"),
-      ("Lattice in the LP02 mode", "lattice_lp02"),
-      ("Shorter lattice wavelength", "shorter_lattice_wavelength"))),
+      ("Lattice in the LP02 mode", "lattice_lp02"))),
     ("Part VIII. Alternative cooling schemes and subsequent manipulation",
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
@@ -1207,6 +1218,7 @@ def headline_content(root):
     if os.path.exists(os.path.join(path, "clouds.json")):
         percent = {n: (100 * q["change"] / q["plain"]["n_window"], 100 * q["change_sem"] / q["plain"]["n_window"]) for n, q in O.load(path, "clouds.json")["clouds"].items()}
         values.update(an_design="%s ± %.0f" % (signed(percent["D2 tone"][0], 0), percent["D2 tone"][1]), an_most="%.0f" % max(abs(c) for c, _ in percent.values()))
+    values.update({k: v for k, v in wavelength_content(root).items() if k != "tw_power"})
     path = os.path.join(root, "images", "optics.json")             # the optics of the cooling light on the axis, docs/OPTICS.md
     if os.path.exists(path):
         op_values, op_blocks = optics_content(path)

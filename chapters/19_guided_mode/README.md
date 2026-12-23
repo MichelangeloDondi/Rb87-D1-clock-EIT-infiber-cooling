@@ -46,7 +46,7 @@ One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:ris
 
 For the design to build now the cooling light matters more than the lattice. The light shift that places the narrow resonance follows the intensity, while the axial frequency follows the square root of the depth. The same share therefore moves the resonance twice as far from the red sideband when it sits in the cooling light.
 
-On the D2 line the deepest sites are the hottest. There the tensor light shift is largest ([chapter 16](../16_light_powers/README.md#the-power-of-the-lattice)). With one percent in the lattice beams alone the stretched pair has ⟨n⟩ = <!--v:deep_d2_stretched-->0.029<!--/v--> in the fifth of the sites with the deepest lattice, and <!--v:rest_d2_stretched-->0.012<!--/v--> in the others.
+For the stretched pair on the D2 line the deepest sites are the hottest. With one percent in the lattice beams alone it has ⟨n⟩ = <!--v:deep_d2_stretched-->0.029<!--/v--> in the fifth of the sites with the deepest lattice, and <!--v:rest_d2_stretched-->0.012<!--/v--> in the others. There the red sideband and the line move with the depth, while the light keeps its settings. In a lattice twice as deep, with the light adjusted to it, the same pair reaches <!--v:strong_d2_stretched-->0.014<!--/v--> ([chapter 17](../17_stretched_pair/APPENDIX.md)).
 
 ## Settings searched again
 

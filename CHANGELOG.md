@@ -2,37 +2,19 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. A result that a release changes stands here with its old and its new value. The other releases change none.
 
+## 1.8.0
+
+Chapter 22 takes lattices from 820 to 1064 nm. With its settings searched again the design to build now cools to ⟨n⟩ = 0.022 in a lattice at 852 nm of the same depth, against 0.037 at 1064 nm.
+
+Chapter 19 no longer names the tensor light shift beside its hottest sites. They stay the hottest without this shift.
+
 ## 1.7.1
 
 The shares of the LP₀₂ mode in chapter 19 are lower limits, since the phase of the two modes at the end of the fiber is not known.
 
-## 1.7.0
+## 1.2.0 to 1.7.0
 
-Chapters 19 to 21 add a second guided mode, the transport from the molasses and the potential of the excited sublevels.
-
-## 1.6.1
-
-Chapter 17 compares both pairs at searched settings and adds the field across the fiber on the D2 line.
-
-## 1.6.0
-
-Chapter 18 starts five clouds from three temperatures and adds a second drive tone to the AOM.
-
-## 1.5.0
-
-Chapter 17 cools a stretched pair of sublevels in a tilted field, on the D2 line to a third of the ⟨n⟩ of the design to build now.
-
-## 1.4.0
-
-Chapter 16 follows the clouds with less returned light and in weaker and deeper lattices.
-
-## 1.3.0
-
-Chapter 15 holds the Raman thermometry, with the spectra of both lines.
-
-## 1.2.0
-
-The theory follows atoms across the core, with one and two probe tones.
+Chapters 15 to 21 read the clouds with a Raman pulse and change their light, field, start and loading. They add a stretched pair of sublevels, a second guided mode and the potential of the excited level.
 
 ## 1.1.0
 

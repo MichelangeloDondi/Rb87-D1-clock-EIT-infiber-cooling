@@ -1,7 +1,7 @@
 # 21. The anti-trapped excited state
 
 <!-- begin nav -->
-[← 20. Loading and transport](../20_transport/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 20. Loading and transport](../20_transport/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [22. The trapping wavelength →](../22_trapping_wavelength/README.md)
 <!-- end nav -->
 
 The lattice attracts the ground level of the atom and repels the excited one. The chapters before give the excited sublevels their light shift at the antinode and move them in the potential of the ground state. This chapter gives each excited sublevel its own potential and compares four clouds with and without it.

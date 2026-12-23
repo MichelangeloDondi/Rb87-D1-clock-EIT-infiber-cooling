@@ -10,14 +10,11 @@ import numpy as np
 from scipy.optimize import brentq
 from scipy.special import j0, j1
 import config
-from . import constants as k
+from . import constants as k, polarizability
 
 U01 = 2.404825557695773            # first zero of J0
 MODE_RADIUS_UM = config.MODE_RADIUS_UM
 TRAP_POWER_W = config.TRAP_POWER_W
-if abs(config.TRAP_WAVELENGTH_NM - 1064.0) > 1e-6:
-    raise ValueError("the polarizabilities of core.constants and core.structure hold for a lattice at 1064 nm, not at %g nm"
-                     % config.TRAP_WAVELENGTH_NM)
 
 
 def core_radius_um(radius_um=MODE_RADIUS_UM):
@@ -42,7 +39,7 @@ def peak_intensity(power_W, radius_um=MODE_RADIUS_UM):
 def depth_MHz(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):
     """the ground-state depth U/h of the lattice at an antinode on the axis, MHz"""
     I = 4 * peak_intensity(power_W, radius_um)
-    return k.ALPHA_5S_1064 * k.AU_POLARIZABILITY * I / (2 * k.EPS0 * k.C) / k.H / 1e6
+    return polarizability.at().S * k.AU_POLARIZABILITY * I / (2 * k.EPS0 * k.C) / k.H / 1e6
 
 
 def depth_uK(power_W=TRAP_POWER_W, radius_um=MODE_RADIUS_UM):

@@ -29,7 +29,7 @@ from scipy.optimize import brentq
 from sympy import Rational
 from sympy.physics.wigner import clebsch_gordan
 import config
-from . import constants as k
+from . import constants as k, polarizability
 
 J = Rational(1, 2)
 I = Rational(3, 2)
@@ -89,14 +89,15 @@ def hyperfine_polarizability(F, wavelength_nm=config.TRAP_WAVELENGTH_NM):
     """eps_F: the polarizability of the ground hyperfine level F over that of the center of gravity, less one, relative to alpha(5S1/2).
     F = 2 lies 3/8 of the splitting above the center of gravity, F = 1 lies 5/8 below it"""
     offset = (3 / 8 if F == 2 else -5 / 8) * k.GROUND_HFS_MHZ * 1e6
-    return (_alpha_d_lines(wavelength_nm, offset) - _alpha_d_lines(wavelength_nm)) / k.ALPHA_5S_1064
+    return (_alpha_d_lines(wavelength_nm, offset) - _alpha_d_lines(wavelength_nm)) / polarizability.at(wavelength_nm).S
 
 
 def stark_operator(level, depth_MHz):
     """H_Stark in the product basis, MHz, for the ground-state depth U = depth_MHz at the atom"""
     if level == "5S1/2":
         return -depth_MHz * (np.eye(8) + hyperfine_polarizability(1) * P1 + hyperfine_polarizability(2) * P2)
-    return -k.ALPHA_5P12_1064 / k.ALPHA_5S_1064 * depth_MHz * np.eye(8)
+    alpha = polarizability.at()
+    return -alpha.P12 / alpha.S * depth_MHz * np.eye(8)
 
 
 def hamiltonian(level, B_G, depth_MHz=0.0):
@@ -176,7 +177,8 @@ def hamiltonian_d2(B_G, depth_MHz=0.0, tensor="full", tilt=0.0):
     Iv, Jv = float(I), float(J2)
     n = len(PRODUCT_D2)
     quad = (3 * IJ_D2 @ IJ_D2 + 1.5 * IJ_D2 - Iv * (Iv + 1) * Jv * (Jv + 1) * np.eye(n)) / (2 * Iv * (2 * Iv - 1) * Jv * (2 * Jv - 1))
-    stark = -depth_MHz / k.ALPHA_5S_1064 * (k.ALPHA0_5P32_1064 * np.eye(n) + k.ALPHA2_5P32_1064 * tensor_operator(tensor, tilt))
+    alpha = polarizability.at()
+    stark = -depth_MHz / alpha.S * (alpha.P32 * np.eye(n) + alpha.P32_tensor * tensor_operator(tensor, tilt))
     return p["A_MHz"] * IJ_D2 + p["B_MHz"] * quad + k.MU_B_MHZ_PER_G * B_G * (p["g_J"] * JZ_D2 + k.G_I * IZ_D2) + stark
 
 

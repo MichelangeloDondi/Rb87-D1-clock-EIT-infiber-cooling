@@ -223,6 +223,8 @@ def page_values(d):
     v.update(factor_lo="%.1f" % min(three), factor_hi="%.1f" % max(three))
     deep = next(r for r in d["shares"]["clouds"]["D2 stretched"]["lattice"] if r["share"] == 0.01)["by_phase"]            # the first phases, near zero, have the peaked light
     v.update(deep_d2_stretched=two(float(np.mean(deep[:run.BATCHES // 5]))), rest_d2_stretched=two(float(np.mean(deep[run.BATCHES // 5:]))))
+    strong = O.load(os.path.join(os.path.dirname(HERE), "17_stretched_pair", "results"), "lattice.json")["pairs"]["D2 along"]
+    v["strong_d2_stretched"] = two(next(r["held"]["n_window"] for r in strong if r["power_W"] == 1.0))
     for name, q in d.get("searched", dict(clouds={}))["clouds"].items():
         v["searched_" + TAG[name]] = two(q["cloud"]["n_window"])
     return v

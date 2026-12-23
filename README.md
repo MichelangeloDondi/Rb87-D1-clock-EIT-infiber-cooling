@@ -12,7 +12,7 @@ The design to build now cools on the D2 line, the line of our 780 nm lasers (Fig
 
 The atoms should reach the core at about <!--v:tr_r-->100<!--/v-->/<!--v:tr_z-->17<!--/v--> µK (radial/axial), with <!--v:tr_followed-->98<!--/v--> percent of them on the bound orbits that the clouds follow ([chapter 20](chapters/20_transport/README.md)). This assumes a lattice without noise, and the temperature in the core is not measured yet. The prediction starts from a hotter thermal cloud at 200/30 µK, of which <!--v:c9_kept-->51.7<!--/v--> percent are on such orbits. Of these <!--v:design_ground-->93 percent<!--/v--> end trapped in the axial ground level. The unmeasured properties of the fiber and of the light move ⟨n⟩ by 10 percent to a factor of two ([comparison](#comparison-of-four-configurations)).
 
-The D1 line is the model system (Fig. 2b), since its two excited hyperfine levels give the simplest level schemes. With the clock pair it also cools best. The long-term design therefore cools on this line and uses 780 nm light for the pump and the thermometry (Fig. 2c). It reaches ⟨n⟩ = <!--v:design_later-->(2.1 ± 0.1) × 10⁻²<!--/v--> at 3.23 G ([chapter 12](chapters/12_pump_laser/README.md)) and needs a further laser at 795 nm.
+The D1 line is the model system (Fig. 2b), since its two excited hyperfine levels give the simplest level schemes. With the clock pair it also cools best. The long-term design therefore cools on this line and uses 780 nm light for the pump and the thermometry (Fig. 2c). It reaches ⟨n⟩ = <!--v:design_later-->(2.1 ± 0.1) × 10⁻²<!--/v--> at 3.23 G ([chapter 12](chapters/12_pump_laser/README.md)) and needs a further laser at 795 nm. A lattice at <!--v:tw_nm-->852<!--/v--> nm would also bring the design to build now to <!--v:tw_tone-->0.022<!--/v-->, with a third of the lattice power ([chapter 22](chapters/22_trapping_wavelength/README.md)).
 
 ![The three designs and their tolerance to the magnetic field](images/designs.png)
 
@@ -97,7 +97,7 @@ One percent of the light in the LP₀₂ mode raises ⟨n⟩ of the design by <!
 
 ## Chapters
 
-The theory and <!--v:done_count-->twenty-one<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
+The theory and <!--v:done_count-->twenty-two<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](images/chapters.png)
 
@@ -122,7 +122,7 @@ The theory and <!--v:done_count-->twenty-one<!--/v--> chapters are done. Each ch
 
 **Part V. The cloud in the laboratory.** What a Raman pulse reads, and how the clouds depend on the light, the field and the loading of an apparatus.
 
-[15. Raman thermometry](chapters/15_raman_thermometry/README.md) · [16. Returned light and lattice power](chapters/16_light_powers/README.md) · [17. A stretched pair in a tilted field](chapters/17_stretched_pair/README.md) · [18. Initial temperature and a second drive tone](chapters/18_initial_temperature/README.md) · [19. Light in two guided modes](chapters/19_guided_mode/README.md) · [20. Loading and transport](chapters/20_transport/README.md) · [21. The anti-trapped excited state](chapters/21_anti_trapping/README.md)
+[15. Raman thermometry](chapters/15_raman_thermometry/README.md) · [16. Returned light and lattice power](chapters/16_light_powers/README.md) · [17. A stretched pair in a tilted field](chapters/17_stretched_pair/README.md) · [18. Initial temperature and a second drive tone](chapters/18_initial_temperature/README.md) · [19. Light in two guided modes](chapters/19_guided_mode/README.md) · [20. Loading and transport](chapters/20_transport/README.md) · [21. The anti-trapped excited state](chapters/21_anti_trapping/README.md) · [22. The trapping wavelength](chapters/22_trapping_wavelength/README.md)
 <!-- end chapters -->
 
 The [planned chapters](docs/planned/README.md) add the effects that the model still omits and compare other cooling schemes.
@@ -153,7 +153,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.7.1 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.8.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

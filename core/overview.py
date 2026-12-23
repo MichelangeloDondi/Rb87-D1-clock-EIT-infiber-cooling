@@ -772,22 +772,29 @@ def _anti(ax):
     _go(ax, (0.5, 0.20), (0.5, 0.86), GRAY, 0.9)
 
 
+def _wavelength(ax):
+    """the wells of a lattice at 1064 nm above those of a lattice of a shorter wavelength"""
+    x = np.linspace(0.04, 0.96, 300)
+    for low, periods, color in ((0.56, 3.0, style.COLOR["lattice light"]), (0.08, 3.75, style.OKABE_ITO["vermilion"])):
+        ax.plot(x, low + 0.34 * np.sin(np.pi * periods * (x - 0.04) / 0.92) ** 2, color=color, lw=1.5)
+
+
 ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
          "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
          "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature,
-         "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti}
+         "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti, "trapping_wavelength": _wavelength}
 TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
           "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power", "stretched_pair": "stretched pair,\nD2 line", "initial_temperature": "temperature,\ntwo AOM tones", "guided_mode": "light in two\nguided modes",
-          "transport": "loading and\ntransport", "anti_trapping": "anti-trapped\nexcited state"}
+          "transport": "loading and\ntransport", "anti_trapping": "anti-trapped\nexcited state", "trapping_wavelength": "the trapping\nwavelength"}
 
 def chapters_figure(root):
-    """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row, the moving cloud in the second and
-    its measurement and its apparatus in the third"""
+    """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row, the moving cloud in the second,
+    its measurement and its light in the third, and the fiber and the lattice in the fourth"""
     chapters = [d for d in places.numbered(root) if d[3:] in ICONS]
-    rows = [chapters[:7], chapters[7:14], chapters[14:]]
-    H = 13.2
+    rows = [chapters[:7], chapters[7:14], chapters[14:18], chapters[18:]]
+    H = 4.4 * len(rows)
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, H * style.CM))
     style.setup()
     page = fig.add_axes([0, 0, 1, 1])
@@ -795,7 +802,7 @@ def chapters_figure(root):
     page.set_axis_off()
     page.set(xlim=(0, 17.8), ylim=(0, H))
     sources = []
-    for i, (row, name) in enumerate(zip(rows, ("one atom on the fiber axis", "a cloud that fills the core", "the cloud in the laboratory"))):
+    for i, (row, name) in enumerate(zip(rows, ("one atom on the fiber axis", "a cloud that fills the core", "its measurement, light, field and temperature", "the fiber and the lattice"))):
         y0 = H - 4.18 - 4.4 * i
         page.text(0.35, y0 + 3.86, name, ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1.5)
         for j, c in enumerate(row):

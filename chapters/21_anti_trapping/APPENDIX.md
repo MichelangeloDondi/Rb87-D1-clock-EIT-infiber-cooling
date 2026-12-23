@@ -1,7 +1,7 @@
 # Appendix 21. The anti-trapped excited state
 
 <!-- begin nav -->
-[← 20. Loading and transport](../20_transport/README.md) · [21. The anti-trapped excited state](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 20. Loading and transport](../20_transport/README.md) · [21. The anti-trapped excited state](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [22. The trapping wavelength →](../22_trapping_wavelength/README.md)
 <!-- end nav -->
 
 ## A. The excited potential in the master equation

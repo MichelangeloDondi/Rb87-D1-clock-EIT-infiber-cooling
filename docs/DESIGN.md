@@ -56,7 +56,7 @@ A cloud cools worse than one atom on the axis, since its atoms sample the light 
 
 The model treats the atoms as independent, although a site may hold several of them. With two atoms in a site, one atom collides once in <!--v:pair_thermal-->0.25<!--/v--> s at 200/30 µK and in <!--v:pair_ground-->0.12<!--/v--> s in the axial ground state. The latter is <!--v:pair_factor-->12<!--/v--> times the 10 ms of the cooling. With four atoms these times are <!--v:pair4_thermal-->0.08<!--/v--> and <!--v:pair4_ground-->0.04<!--/v--> s. They follow from the scattering length of about 100 a₀ [van Kempen 2002] and upper bounds for the speed and the density ([`core/trap.py`](../core/trap.py)). The model also leaves out collisions assisted by the cooling light.
 
-Our group studies two ways to improve the axial cooling of a cloud. A lattice in the LP02 mode has a narrower central lobe, which holds the atoms where the cooling light varies little ([planned](planned/30_lattice_lp02.md)). We also observed flat-topped profiles of the guided light at 96 to 97 percent transmission ([Fig. 7 of the README](../README.md#apparatus)). Such profiles would make the lattice and the cooling light nearly uniform across the core. A flat top holds a part of the light in a higher mode, which changes the depth from site to site ([chapter 19](../chapters/19_guided_mode/README.md)).
+Our group studies two ways to improve the axial cooling of a cloud. A lattice in the LP02 mode has a narrower central lobe, which holds the atoms where the cooling light varies little ([planned](planned/31_lattice_lp02.md)). We also observed flat-topped profiles of the guided light at 96 to 97 percent transmission ([Fig. 7 of the README](../README.md#apparatus)). Such profiles would make the lattice and the cooling light nearly uniform across the core. A flat top holds a part of the light in a higher mode, which changes the depth from site to site ([chapter 19](../chapters/19_guided_mode/README.md)).
 
 ## Transition
 
@@ -82,7 +82,9 @@ The [planned chapter on ⁸⁵Rb](planned/35_rb85.md) weighs the simpler light a
 
 ## Lattice wavelength
 
-At 1064 nm narrow-linewidth lasers of several watts are relatively cheap, and the hollow-core fiber guides the light with little loss ([apparatus](APPARATUS.md)). The wavelength lies far to the red of both D lines. There the lattice light scatters little and shifts the two clock states almost equally. A wavelength between 820 and 900 nm would give a deeper site per unit power and a smaller Lamb–Dicke parameter, with more scattering and larger differential light shifts ([planned](planned/31_shorter_lattice_wavelength.md)).
+At 1064 nm narrow-linewidth lasers of several watts are relatively cheap, and the hollow-core fiber guides the light with little loss ([apparatus](APPARATUS.md)). The wavelength lies far to the red of both D lines. There the lattice light scatters little and shifts the two clock states almost equally.
+
+A lattice at <!--v:tw_nm-->852<!--/v--> nm holds the atoms as deep with <!--v:tw_power-->0.17<!--/v--> W per beam. The light shift of both lines is then about half as large, and the design to build now cools to ⟨n⟩ = <!--v:tw_tone-->0.022<!--/v--> once its settings are searched again ([chapter 22](../chapters/22_trapping_wavelength/README.md)). This is an improvement for a later apparatus, since it needs another lattice laser and other dichroic mirrors.
 
 ## Ground states
 
@@ -172,7 +174,7 @@ The tones are phase coherent by construction, as the dark state requires, and no
 
 The price is that the tones are tied together through f_EOM, f_A and R. Nearly every search ends at the bound R = 0.5. R has not been measured in the apparatus ([limitations](LIMITATIONS.md#back-reflection)). The default optima of chapters 4 to 10 place the radio frequency of the AOM between <!--v:aom_rf_low-->450<!--/v--> and <!--v:aom_rf_high-->492<!--/v--> MHz. On the D2 line it lies near 100 MHz.
 
-Other optics separate the probe from the control before the fiber, and each beam then enters its own end. They free the powers and the detunings of the two beams at the cost of separate repumpers. [Optics on the fiber axis](OPTICS.md) computes one such separation, and a [planned chapter](planned/28_separated_probe_control.md) compares six.
+Other optics separate the probe from the control before the fiber, and each beam then enters its own end. They free the powers and the detunings of the two beams at the cost of separate repumpers. [Optics on the fiber axis](OPTICS.md) computes one such separation, and a [planned chapter](planned/29_separated_probe_control.md) compares six.
 
 - An EOM driven at the first zero of J₀, β ≈ 2.405, leaves no carrier on one branch of a split laser. The microwave power must be held at the zero.
 - A fiber Bragg grating after the EOM reflects the carrier toward one end of the fiber and transmits the sideband toward the other. It must be stabilized against temperature and strain.
@@ -201,7 +203,7 @@ From chapter 4 on the model keeps the carrier and the upper first-order sideband
 \frac{P_n}{P} = J_n(\beta)^2
 ```
 
-of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/23_modulator_sidebands.md) adds them with their phases.
+of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/24_modulator_sidebands.md) adds them with their phases.
 
 ## Transverse magnetic field
 
