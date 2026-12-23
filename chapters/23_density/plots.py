@@ -5,7 +5,7 @@
 Fig. 23.1 (images/fig1_sites.png): the atoms that share a site against the number of atoms in the core, and the time between their collisions.
 Fig. 23.2 (images/fig2_clouds.png): <n> of four clouds against the number of partners in a site, and the occupation that a collision leaves against time.
 Fig. 23.3 (images/fig3_probe.png): the photons that an atom scatters against time, and the power of the probe behind a cloud.
-Fig. 23.4 (images/fig4_depth.png): <n> against the optical depth of the cloud, for three lengths.
+Fig. 23.4 (images/fig4_depth.png): the best efficiency of a memory, and <n> of the cloud for three lengths, against the optical depth.
 Fig. 23.5 (images/fig5_radial.png): the radial temperature that the collisions leave while the light cools the axial motion.
 Fig. V23.1 (images/figV1_half.png): the clouds at half the power of the probe against half the time.
 
@@ -24,7 +24,7 @@ sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
 from scipy.interpolate import PchipInterpolator                    # noqa: E402
-from scipy.special import j0, j1                                   # noqa: E402
+from scipy.special import ive, j0, j1                              # noqa: E402
 import config                                                      # noqa: E402
 from core import clouds, collisions as CO, constants as C, figures, optimize as O, orbits as OB, pages, style, trajectories as TR, trap          # noqa: E402
 from core.collisions import Partners                               # noqa: E402
@@ -105,6 +105,19 @@ def depth_per_atom(name, T_uK=200.0):
     M, ground = clouds.problem(name).model_at(clouds.problem(name).settings(clouds.design(name)).B_G), clouds.home(name)
     light = np.where(q.r < a, j0(trap.U01 * q.r / a) ** 2, 0.0) / (np.pi * a ** 2 * j1(trap.U01) ** 2)          # the intensity over the power
     return 3 * (1e-3 * line["wavelength_nm"]) ** 2 / (2 * np.pi) * M.S.a(1, ground, (2, ground[1] + 1)) ** 2 * np.sum(2 * np.pi * q.r * q.rho * light) * q.r[1]
+
+
+DEPTHS = (10.0, 100.0, 1000.0)                                     # whose best efficiencies the page quotes
+
+
+@lru_cache(maxsize=None)
+def storage(depth, points=160):
+    """the largest efficiency of a memory that stores a pulse and returns it backward, at the resonant optical depth [3]: the square of the largest eigenvalue of the kernel
+    (d/2) exp(-d (z + z') / 2) I_0(d (z z')^1/2) on [0, 1], with d half the optical depth"""
+    x, w = np.polynomial.legendre.leggauss(points)
+    z, d = np.sqrt(0.5 * (x + 1)), 0.5 * depth
+    kernel = 0.5 * d * np.exp(-0.5 * d * (z[:, None] - z) ** 2) * ive(0, d * np.outer(z, z))
+    return float(np.linalg.eigvalsh(np.sqrt(np.outer(w, w)) / 2 * kernel)[-1] ** 2)
 
 
 # the probe -----------------------------------------------------------------------------------------------------------------------------------
@@ -256,20 +269,30 @@ def probe_figure(d):
 
 
 def depth_figure(d):
-    fig, ax = style.figure("one", 6.6)
-    fig.subplots_adjust(left=0.155, right=0.97, bottom=0.165, top=0.80)
+    fig, (ax, bx) = style.figure("two", 6.4, ncols=2)
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.175, top=0.78, wspace=0.24)
+    D = np.geomspace(1, 1000, 61)
+    ax.plot(D, [100 * storage(v) for v in D], color=style.INK, lw=1.5)
+    for v, off in zip(DEPTHS, ((9, -9), (7, -10), (-2, 10))):
+        ax.plot([v], [100 * storage(v)], "o", color=style.INK, ms=4.5, clip_on=False)
+        ax.annotate("%.0f percent" % (100 * storage(v)), (v, 100 * storage(v)), xytext=off, textcoords="offset points", ha="left" if off[0] > 0 else "right", va="center", fontsize=style.TICK_PT)
+    ax.set(xscale="log", xlim=(1, 1000), ylim=(0, 115), yticks=(0, 25, 50, 75, 100), xlabel="resonant optical depth", ylabel="largest efficiency (%)")
     for name in ("D2 tone", "D2 stretched"):
         rows, one = d["clouds"]["clouds"][name], depth_per_atom(name)
         for length, lw in zip(LENGTHS_MM, (0.8, 1.4, 2.2)):
-            p = np.linspace(0, run.PARTNERS[-1], 200)
-            depth = one * p / partners_of(1, length)
-            ax.plot(depth, rows[0]["n_window"] + p * slope(rows), color=LOOK[name]["color"], ls=LOOK[name].get("ls", "-"), lw=lw)
-    ax.set(xlim=(0, 20), xticks=(0, 5, 10, 15, 20), yscale="log", ylim=(0.008, 0.4), xlabel="resonant optical depth", ylabel="⟨n⟩ from 7 to 10 ms")
-    ax.set_yticks([0.01, 0.02, 0.05, 0.1, 0.2], ["0.01", "0.02", "0.05", "0.1", "0.2"])
+            depth = np.geomspace(1, one * run.PARTNERS[-1] / partners_of(1, length), 200)
+            bx.plot(depth, rows[0]["n_window"] + partners_of(depth / one, length) * slope(rows), color=LOOK[name]["color"], ls=LOOK[name].get("ls", "-"), lw=lw)
+    bx.set(xscale="log", xlim=(1, 1000), yscale="log", ylim=(0.008, 0.4), xlabel="resonant optical depth", ylabel="⟨n⟩ from 7 to 10 ms")
+    bx.set_yticks([0.01, 0.02, 0.05, 0.1, 0.2], ["0.01", "0.02", "0.05", "0.1", "0.2"])
+    for q in (ax, bx):
+        q.set_xticks([1, 10, 100, 1000], ["1", "10", "100", "1000"])
+    bx.yaxis.set_minor_formatter(style.plt.NullFormatter())
     ink = dict(color=style.COLOR["D2 line"])
-    fig.legend(handles=[Line2D([], [], lw=1.4, ls=style.DASHED, label="clock pair", **ink), Line2D([], [], lw=1.4, label="stretched pair", **ink), Line2D([], [], lw=0, label=" ")]
-               + [Line2D([], [], lw=lw, label="rms length %g mm" % length, **ink) for length, lw in zip(LENGTHS_MM, (0.8, 1.4, 2.2))], loc="upper left", bbox_to_anchor=(0.10, 1.0), ncol=2,
-               frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.6, handlelength=2.4)
+    fig.legend(handles=[Line2D([], [], lw=1.4, ls=style.DASHED, label="clock pair", **ink), Line2D([], [], lw=1.4, label="stretched pair", **ink)]
+               + [Line2D([], [], lw=lw, label="rms length %g mm" % length, **ink) for length, lw in zip(LENGTHS_MM, (0.8, 1.4, 2.2))], loc="upper right", bbox_to_anchor=(0.995, 1.0), ncol=3,
+               frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.4, handlelength=2.4)
+    for q, letter in ((ax, "a"), (bx, "b")):
+        style.panel(q, letter, x=-0.10, y=1.03)
     figures.save(fig, IMAGES, "fig4_depth", [])
 
 
@@ -376,11 +399,13 @@ def page_values(d):
         dark, rest = light_assisted(name)
         one, rows = depth_per_atom(name), d["clouds"]["clouds"][name]
         v.update({"assisted_" + TAG[name]: "%.0f" % (100 * dark), "rest_" + TAG[name]: "%.2f" % (100 * rest) if rest < 0.0095 else "%.1f" % (100 * rest), "depth_" + TAG[name]: "%.1f" % (1e4 * one),
-                  "atoms10_" + TAG[name]: pages.nval(10 / one)})
-        for length in (LENGTHS_MM[0], LENGTHS_MM[-1]):
-            k = partners_of(10 / one, length)
-            v["partners10_%g_%s" % (length, TAG[name])] = "%.0f" % k if k >= 9.5 else "%.1f" % k
-            v["n10_%g_%s" % (length, TAG[name])] = "%.2f" % (rows[0]["n_window"] + k * slope(rows)) if k * slope(rows) > 0.03 else "%.3f" % (rows[0]["n_window"] + k * slope(rows))
+                  "atoms100_" + TAG[name]: pages.nval(100 / one)})
+        k = partners_of(100 / one, LENGTHS_MM[-1])
+        v.update({"partners100_" + TAG[name]: "%.0f" % k if k >= 9.5 else "%.1f" % k, "n100_" + TAG[name]: two(rows[0]["n_window"] + k * slope(rows))})
+    M = clouds.problem("D2 tone").model_at(clouds.problem("D2 tone").settings(clouds.design("D2 tone")).B_G)
+    stronger = (M.S.a(1, (1, -1), (1, 0)) / M.S.a(1, (1, -1), (2, 0))) ** 2                 # the depth of the clock pair on |1,-1> -> |1',0> over that on the transition of the probe
+    many = 100 / (stronger * depth_per_atom("D2 tone"))
+    v.update({"eff_%g" % D: "%.0f" % (100 * storage(D)) for D in DEPTHS}, stronger="%.1f" % stronger, atoms100_strong=pages.nval(many), partners100_strong="%.0f" % partners_of(many, LENGTHS_MM[-1]))
     each = partners_of(1e4, LENGTHS_MM[0])
     for name, rows in d["clouds"]["clouds"].items():
         k = slope(rows)

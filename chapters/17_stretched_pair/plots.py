@@ -212,12 +212,26 @@ def clouds_figure(d):
     figures.save(fig, IMAGES, "fig5_clouds", [os.path.join(RESULTS, "final.json")])
 
 
+PURE_DB = 24.0                                                     # where Fig. 17.6c draws pure light
+
+
+def at_dB(r):
+    return PURE_DB if r["extinction_dB"] is None else r["extinction_dB"]
+
+
+def worse(d, pair, line=True):
+    """the clouds of a pair against the extinction ratio, each at the worse of the two phases, with the weak line of the D2 line or without it"""
+    rows = [r for r in d["tolerance"]["pairs"][pair] if r["field_mG"] == 0 and r["angle_deg"] == 0 and r["R"] == 0.5] if line else [dict(d["second_line"]["rows"][0], extinction_dB=None)]
+    rows = rows + [r for r in d.get("impure", dict(pairs={}))["pairs"].get(pair, []) if r["line"] == line]
+    return [max((r for r in rows if at_dB(r) == x), key=lambda r: r["n_window"]) for x in sorted({at_dB(r) for r in rows}, reverse=True)]
+
+
 def errors_figure(d):
     """the clouds of the pair along the fiber on both lines with every tone held: in a field whose magnitude (a) or angle (b) errs, in light of a finite purity (c) and with less
     returned light (d), beside the clock pair on the D1 line without a pump (chapter 14) and with the second tone on the EOM (chapter 16)"""
     fig, axs = style.figure("two", 7.6, ncols=4, sharey=True)
     fig.subplots_adjust(left=0.075, right=0.985, bottom=0.15, top=0.78, wspace=0.10)
-    handles, purity, fractions = {}, [None, 20.0, 10.0], (0.08, 0.25, 0.5)
+    handles, fractions = {}, (0.08, 0.25, 0.5)
     for pair, look in TOLERANCE.items():
         rows = d["tolerance"]["pairs"].get(pair)
         if rows is None:
@@ -228,17 +242,21 @@ def errors_figure(d):
         for ax, key in ((axs[0], "field_mG"), (axs[1], "angle_deg")):
             q = sorted((r for r in rows if still(r, key)), key=lambda r: r[key])
             handles[name] = draw(ax, [r[key] for r in q], q)
-        q = [max((r for r in rows if r["extinction_dB"] == e and still(r, "extinction_dB")), key=lambda r: r["n_window"]) for e in purity]        # the worse of the two phases
-        draw(axs[2], range(3), q)
+        q = worse(d, pair)
+        draw(axs[2], [at_dB(r) for r in q], q)
         q = [next(r for r in rows if r["R"] == R and still(r, "R")) for R in fractions]
         draw(axs[3], range(3), q)
+    q = worse(d, "D2 along", line=False)
+    if len(q) > 1:
+        handles["the same without its weak line, in (c)"] = axs[2].errorbar([at_dB(r) for r in q], [r["n_window"] for r in q], yerr=[r["sem_window"] for r in q], elinewidth=0.8,
+                                                                            **dict(TOLERANCE["D2 along"], ls=(0, (1.2, 1.4)), lw=1.2, marker="^", ms=4.6))
     open_ = lambda look: dict(look, mfc="white", ls=style.DASHED)
     light = os.path.join(ROOT, "16_light_powers", "results")
     clocks = (("D2 tone", "clock pair, second EOM tone, D2 line", open_(TOLERANCE["D2 along"]), "pump.json"), ("D1", "clock pair, no pump, D1 line", open_(LOOK["clock"]), "plain.json"))
     for cloud, name, look, file in clocks:                                   # at the settings for pure light and R = 0.5
         q = [r for r in O.load(os.path.join(ROOT, "14_polarization", "results"), file)["lines"][cloud] if r.get("power_step", 0) == 0]
-        q = [next(r for r in q if r["extinction_dB"] == e) for e in purity]
-        handles[name] = axs[2].errorbar(range(3), [r["n_window"] for r in q], yerr=[r["sem_window"] for r in q], lw=1.0, ms=4, elinewidth=0.8, **look)
+        q = [next(r for r in q if r["extinction_dB"] == e) for e in (None, 20.0, 15.0, 10.0)]
+        handles[name] = axs[2].errorbar([at_dB(r) for r in q], [r["n_window"] for r in q], yerr=[r["sem_window"] for r in q], lw=1.0, ms=4, elinewidth=0.8, **look)
         if os.path.exists(os.path.join(light, "light.json")) and cloud in O.load(light, "light.json")["clouds"]:
             at = {r["R"]: r["held"] for r in O.load(light, "light.json")["clouds"][cloud]}
             at[0.5] = clock_clouds(cloud[:2])["with a pump" if "tone" in cloud else "without a pump"]
@@ -246,14 +264,14 @@ def errors_figure(d):
     decimals(axs[0], 0.01, 0.02, 0.05, 0.1, 0.2, 0.5)
     axs[0].set(ylim=(0.008, 0.8), xlabel="error of the field (mG)", ylabel="⟨n⟩ from 7 to 10 ms")
     axs[1].set(xlabel="error of the angle (°)")
-    axs[2].set(xlim=(-0.3, 2.3), xlabel="extinction ratio (dB)")
-    axs[2].set_xticks(range(3), ["pure", "20", "10"])
+    axs[2].set(xlim=(PURE_DB + 1, 9), xlabel="extinction ratio (dB)")
+    axs[2].set_xticks([PURE_DB, 20, 15, 10], ["pure", "20", "15", "10"])
     axs[3].set(xlim=(-0.3, 2.3), xlabel="returned fraction R")
     axs[3].set_xticks(range(3), ["%g" % R for R in fractions])
     fig.legend(list(handles.values()), list(handles), loc="upper center", ncol=2, frameon=False, fontsize=style.TICK_PT, columnspacing=1.6, handlelength=2.2)
     for ax, letter in zip(axs, "abcd"):
         style.panel(ax, letter, x=0.02, y=1.02)
-    figures.save(fig, IMAGES, "fig6_errors", [os.path.join(RESULTS, "tolerance.json")])
+    figures.save(fig, IMAGES, "fig6_errors", [os.path.join(RESULTS, n) for n in ("tolerance.json", "impure.json")])
 
 
 def weak_figure(d):
@@ -387,6 +405,13 @@ def page_values(d):
         t = {k.name: k.rabi0_MHz for k in p2.settings(q["x"]).fixed}
         v.update(line_power=pages.sci((t["dark-state pump"] / t["control"]) ** 2, 0), trapped_share="%.1f" % (100 * bare["ground"]["1,-1"]), trapped_n=two(bare["n_ground"]["1,-1"]),
                  n_no_line="%.3f ± %.3f" % (bare["n_window"], bare["sem_window"]), n_with_line="%.3f ± %.3f" % (full["n_window"], full["sem_window"]))
+    if "impure" in d:
+        bare = [r for r in d["impure"]["pairs"]["D2 along"] if not r["line"]]
+        both = lambda rows, key="n_window", f=two: "%s to %s" % (f(min(r[key] for r in rows)), f(max(r[key] for r in rows)))
+        of = lambda pair, dB: [r for r in d["impure"]["pairs"][pair] if r["line"] and r["extinction_dB"] == dB]
+        clock = next(r["n_window"] for r in O.load(os.path.join(ROOT, "14_polarization", "results"), "pump.json")["lines"]["D2 tone"] if r["power_step"] == 0 and r["extinction_dB"] == 15.0)
+        v.update(bare_20=both([r for r in bare if r["extinction_dB"] == 20.0]), bare_15=both([r for r in bare if r["extinction_dB"] == 15.0]), same_dB="%.0f" % pages.same_purity_dB(os.path.dirname(ROOT)),
+                 collected_20=both([r for r in bare if r["extinction_dB"] == 20.0], "trapped", lambda x: "%.0f" % (100 * x)), line_15=both(of("D2 along", 15.0)), D1_15=both(of("along", 15.0)), clock_15=two(clock))
     estimates = os.path.join(os.path.dirname(ROOT), "images", "estimates.json")
     if os.path.exists(estimates):
         v["vector_mG"] = "%.1f" % O.load(os.path.dirname(estimates), "estimates.json")["vector_mG"]
@@ -461,7 +486,7 @@ def settings_block(d):
 
 
 def page_content():
-    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across", "step")
+    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "impure", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across", "step")
     values, blocks = page_values(d), dict(settings=settings_block(d))
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -470,7 +495,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across", "step")
+    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "impure", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across", "step")
     for key, draw in FIGURES.items():
         if key in dict(d, geometry=0, scheme=0, models=0) and (not sys.argv[1:] or key in sys.argv[1:]):
             draw(d)

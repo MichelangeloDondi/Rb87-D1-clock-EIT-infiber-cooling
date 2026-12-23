@@ -70,9 +70,9 @@ The scattered photons leave the core sideways. In a cloud of 10⁴ atoms another
 
 ## The optical depth of the cold cloud
 
-![The mean axial occupation against the resonant optical depth of the cloud, for two clouds of three lengths](images/fig4_depth.png)
+![The largest efficiency of a memory and the mean axial occupation of two clouds of three lengths, against the resonant optical depth](images/fig4_depth.png)
 
-*__Fig. 23.4. A cloud that is cold and optically thick.__ ⟨n⟩ of the two clouds of the D2 line against their resonant optical depth, for three rms lengths. Each line ends at 20 partners in a site.*
+*__Fig. 23.4. A cloud that is cold and optically thick.__ (a) The largest efficiency with which atoms can store a pulse of light and return it, against their resonant optical depth [3]. (b) ⟨n⟩ of the two clouds of the D2 line against the same depth, for three rms lengths. Each line ends at 20 partners in a site.*
 
 A cloud that is to store light must be optically thick as well as cold ([applications](../../docs/APPLICATIONS.md#an-atomphoton-interface-in-one-guided-mode)). For guided light on the transition of the probe N atoms have the resonant optical depth
 
@@ -82,7 +82,11 @@ D = N \frac{3\lambda^2}{2\pi} a^2 \frac{\langle J_0^2(j_{01} r/a_\mathrm{c}) \ra
 
 with a² the squared dipole factor of the transition, a_c the radius at which the mode vanishes and the mean over the atoms. 10⁴ atoms give <!--v:depth_d2_tone-->0.4<!--/v--> in the clock pair and <!--v:depth_d2_stretched-->1.7<!--/v--> in the stretched pair.
 
-An optical depth of 10 takes <!--v:atoms10_d2_tone-->2.8 × 10⁵<!--/v--> atoms of the clock pair. At <!--v:length-->1.1<!--/v--> mm they have <!--v:partners10_1.1_d2_tone-->38<!--/v--> partners each, more than this chapter follows. The stretched pair needs <!--v:atoms10_d2_stretched-->5.9 × 10⁴<!--/v--> atoms, with <!--v:partners10_1.1_d2_stretched-->8.0<!--/v--> partners and ⟨n⟩ = <!--v:n10_1.1_d2_stretched-->0.05<!--/v-->. A cloud of 10 mm reaches this depth at ⟨n⟩ = <!--v:n10_10_d2_tone-->0.08<!--/v--> and <!--v:n10_10_d2_stretched-->0.015<!--/v--> (Fig. 23.4). The length of the cloud thus decides whether it can be cold and optically thick at once.
+The depth alone limits the efficiency with which atoms can store a pulse of light and return it [3]. It is at most <!--v:eff_10-->49<!--/v--> percent at D = 10, <!--v:eff_100-->91<!--/v--> percent at 100 and <!--v:eff_1000-->99<!--/v--> percent at 1000 (Fig. 23.4a). A good memory therefore needs a depth of 100 or more.
+
+The stretched pair reaches this depth with <!--v:atoms100_d2_stretched-->5.9 × 10⁵<!--/v--> atoms. In a cloud of 10 mm rms length they have <!--v:partners100_d2_stretched-->8.8<!--/v--> partners each and ⟨n⟩ = <!--v:n100_d2_stretched-->0.053<!--/v--> (Fig. 23.4b). The probe transition of the clock pair is weaker. It would take <!--v:atoms100_d2_tone-->2.8 × 10⁶<!--/v--> atoms with <!--v:partners100_d2_tone-->42<!--/v--> partners each, more than this chapter follows.
+
+The memory can use another transition than the cooling. On |1,−1⟩ → |1′,0⟩ of the D2 line the atoms of the clock pair have <!--v:stronger-->4.4<!--/v--> times this depth. There <!--v:atoms100_strong-->6.3 × 10⁵<!--/v--> atoms with <!--v:partners100_strong-->9<!--/v--> partners are enough. The length of the cloud thus decides whether it can be cold and optically thick at once.
 
 ## Cooling of the motion across the core
 
@@ -100,3 +104,4 @@ For a cloud that must be cold along the fiber within 10 ms, fewer atoms in each 
 
 1. N. R. Thomas, N. Kjærgaard, P. S. Julienne, and A. C. Wilson, Phys. Rev. Lett. **93**, 173201 (2004).
 2. V. Vuletić, C. Chin, A. J. Kerman, and S. Chu, Phys. Rev. Lett. **81**, 5768 (1998).
+3. A. V. Gorshkov, A. André, M. Fleischhauer, A. S. Sørensen, and M. D. Lukin, Phys. Rev. Lett. **98**, 123601 (2007).

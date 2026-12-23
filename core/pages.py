@@ -475,6 +475,22 @@ def density_content(root):
     return dict(dn_tone="%.2f" % q["clouds"]["D2 tone"], dn_partners="%.1f" % q["partners"], dn_low="%.3f" % min(q["slopes"].values()), dn_high="%.3f" % max(q["slopes"].values()))
 
 
+def same_purity_dB(root):
+    """the extinction ratio below which the stretched pair on the D2 line is no colder than the clock pair with the second tone on the EOM, both at the settings for pure light and the
+    stretched pair at the worse of two phases of the ellipse (chapters 14 and 17), linear in log <n> between the clouds computed"""
+    from . import optimize as O
+    read = lambda chapter, file: O.load(os.path.join(places.folder(root, chapter), "results"), file)
+    clock = {r["extinction_dB"]: r["n_window"] for r in read("14_polarization", "pump.json")["lines"]["D2 tone"] if r["power_step"] == 0 and r["extinction_dB"]}
+    rows = [r for r in read("17_stretched_pair", "tolerance.json")["pairs"]["D2 along"] if r["extinction_dB"]] + [r for r in read("17_stretched_pair", "impure.json")["pairs"]["D2 along"] if r["line"]]
+    pair = {x: max(r["n_window"] for r in rows if r["extinction_dB"] == x) for x in {r["extinction_dB"] for r in rows}}
+    dB = np.linspace(20.0, 10.0, 401)
+    curve = lambda q: np.interp(dB, sorted(q), [np.log(q[k]) for k in sorted(q)])
+    warmer = curve(pair) > curve(clock)
+    if warmer[0] or not warmer[-1]:
+        raise ValueError("the two pairs do not cross between 20 and 10 dB")
+    return float(dB[int(np.argmax(warmer))])
+
+
 def tolerances_content(root):
     """the values of chapter 24 that the first page quotes: the median of <n> over the apparatus that the laboratory may have, its 16 and 84 percent quantiles and the median with a better
     coupling into the fiber, for the two designs of the D2 line with their tones set again"""
@@ -1216,6 +1232,8 @@ def headline_content(root):
         home = q["home"]
         values.update(st_field_D2="%.0f" % abs(q["x"][6]), st_angle_D2="%.0f" % q["x"][7], st_n_D2="(%.1f ± %.1f) × 10⁻²" % (100 * home["n_10ms"], 100 * home["sem"]),
                       st_gain_D2="%.1f" % (design["n_window"] / home["n_window"]), st_round_D2="%.3f" % home["n_10ms"])
+        other = O.load(path, "final.json")["pairs"]["along"]["home"]
+        values.update(st_n_D1="(%.1f ± %.1f) × 10⁻²" % (100 * other["n_10ms"], 100 * other["sem"]), **({"st_same_dB": "%.0f" % same_purity_dB(root)} if os.path.exists(os.path.join(path, "impure.json")) else {}))
         impure = [r["n_window"] for r in O.load(path, "tolerance.json")["pairs"]["D2 along"] if r["extinction_dB"] == 20.0]
         if "pol_n_d2_tone_20" in worth_values:
             values["st_gain20_D2"] = "%.1f" % (float(worth_values["pol_n_d2_tone_20"]) / float(two_figures(max(impure))))

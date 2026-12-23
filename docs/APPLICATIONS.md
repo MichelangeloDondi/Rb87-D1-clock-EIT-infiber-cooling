@@ -56,7 +56,9 @@ and pointing noise at the axial frequency. From ⟨n⟩ = 0.018 a heating of 0.0
 
 ### An atom–photon interface in one guided mode
 
-After the cooling 85 percent of the trapped atoms are in |1,−1⟩, the initial state of an EIT memory on the clock pair. Storage in a fiber was limited by differential light shifts and stray fields, and the radial profiles of the light and of the atoms cost more than a factor of two [5]. Part VI of the [planned chapters](planned/README.md) targets these profiles. A memory also needs an optical depth of about ten, which takes more than 10⁵ atoms in this pair. The cloud must then be longer than a few millimeters to stay cold ([chapter 23](../chapters/23_density/README.md#the-optical-depth-of-the-cold-cloud)).
+After the cooling 85 percent of the trapped atoms are in |1,−1⟩, the initial state of an EIT memory on the clock pair. Storage in a fiber was limited by differential light shifts and stray fields. The radial profiles of light and atoms cost more than a factor of two [5]. [Planned chapters](planned/README.md) address them.
+
+A good memory needs an optical depth of 100 or more, at which it returns at most 91 percent of the light. That takes several 10⁵ atoms, spread over centimeters to stay cold ([chapter 23](../chapters/23_density/README.md#the-optical-depth-of-the-cold-cloud)). The cooling and the memory can use different lines. In cesium an EIT memory reached 92 percent on the D1 line, against 65 percent on the D2 line [15].
 
 ### Collective emission along the fiber
 
@@ -98,3 +100,4 @@ On the D1 line the cloud ends <!--v:cloud_factor-->3.4<!--/v--> times above one 
 12. P. Treutlein, P. Hommelhoff, T. Steinmetz, T. W. Hänsch, and J. Reichel, Phys. Rev. Lett. **92**, 203005 (2004); **93**, 219904(E) (2004).
 13. CRYST³, EU project 964531, [cryst3.com](https://www.cryst3.com).
 14. M. Fasser, L. Ostermann, H. Ritsch, and C. Hotter, Optica Quantum **2**, 397 (2024).
+15. Y.-F. Hsiao, P.-J. Tsai, H.-S. Chen, S.-X. Lin, C.-C. Hung, C.-H. Lee, Y.-H. Chen, Y.-F. Chen, I. A. Yu, and Y.-C. Chen, Phys. Rev. Lett. **120**, 183602 (2018).

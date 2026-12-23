@@ -2,19 +2,23 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. A result that a release changes stands here with its old and its new value.
 
+## 1.10.1
+
+Chapter 17 now says that impure light makes the weak line of the D2 line necessary. A good memory needs an optical depth of 100, in place of 10 (chapter 23).
+
 ## 1.10.0
 
-Chapter 24 gives the tolerances of the two designs of the D2 line, the scans that find them and the spread of ⟨n⟩ over the apparatus.
+Chapter 24 gives the tolerances of the two designs of the D2 line and the spread of ⟨n⟩ over the apparatus.
 
 ## 1.9.0 and 1.9.1
 
-Chapter 23 puts several atoms in each site and follows the probe through the cloud. With 10⁴ atoms the collisions raise ⟨n⟩ of the design to build now from 0.037 to 0.05. Since 1.9.1 the radial cooling by collisions has a condition.
+Chapter 23 puts several atoms in each site. With 10⁴ atoms the collisions raise ⟨n⟩ of the design to build now from 0.037 to 0.05. Since 1.9.1 the radial cooling has a condition.
 
 ## 1.8.0
 
 Chapter 22 takes lattices from 820 to 1064 nm. With its settings searched again the design to build now cools to ⟨n⟩ = 0.022 in a lattice at 852 nm of the same depth, against 0.037 at 1064 nm.
 
-Chapter 19 no longer names the tensor light shift beside its hottest sites. They stay the hottest without this shift.
+Chapter 19 no longer names the tensor light shift beside its hottest sites.
 
 ## 1.2.0 to 1.7.1
 
@@ -24,7 +28,7 @@ Chapters 15 to 21 read the clouds with a Raman pulse and change their light, fie
 
 Chapter 14 finds how pure the polarization must be, about 20 dB for the design to build now.
 
-Chapter 11 searches the cloud of the D2 line near zero field again, with the whole tensor light shift. Its ⟨n⟩ changes from (7.45 ± 0.13) × 10⁻² to (6.02 ± 0.12) × 10⁻². The atoms in |1,0⟩ change from 75 to 37 percent.
+Chapter 11 searches the cloud of the D2 line near zero field again, with the whole tensor light shift. Its ⟨n⟩ changes from (7.45 ± 0.13) × 10⁻² to (6.02 ± 0.12) × 10⁻².
 
 ## 1.0.0
 

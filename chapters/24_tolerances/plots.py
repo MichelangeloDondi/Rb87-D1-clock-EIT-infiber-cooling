@@ -233,6 +233,7 @@ two = lambda x: "%.*f" % (2 if x >= 0.095 else 3 if x >= 0.0095 else 4, x)      
 def page_values(d):
     """the numbers that the pages quote: the tolerance of each knob, <n> at the start and at the end of the tuning, and the median and the range of <n> over the apparatus"""
     v = {"step_%d" % i: "%.0f" % step for i, (_, step) in enumerate(run.SCANS)}
+    v["same_dB"] = "%.0f" % pages.same_purity_dB(os.path.dirname(os.path.dirname(HERE)))
     v.update(rise="%.0f" % (100 * (RISE - 1)), count="%d" % run.COUNT, tune_count="%d" % run.TUNE_COUNT, draws="%d" % run.DRAWS, atoms="%d" % run.ATOMS)
     for name, tag in TAG.items():
         q = d["knobs"]["clouds"][name]

@@ -10,6 +10,7 @@
     python run.py final         results/final.json      the clouds at the end of the search, from the home sublevel and from an even spread over the ground sublevels
     python run.py tolerance     results/tolerance.json  the same clouds in a field whose magnitude or angle errs, and in light of a finite purity, while every tone is held
     python run.py second_line   results/second_line.json  the cloud on the D2 line without and with the weak line of the second drive of the EOM
+    python run.py impure        results/impure.json     the clouds of both lines in light of other purities, on the D2 line without and with this weak line
     python run.py numerics      results/numerics.json   the cloud of the pair along the fiber with one numerical parameter finer at a time
     python run.py strength      results/strength.json   the clouds of the pair along the fiber on both lines against the field, in the model of the final clouds
     python run.py weaker        results/weaker.json     the cloud of the D2 line searched again in two weaker fields
@@ -304,6 +305,27 @@ def second_line():
         print("%-7s the second line <n> = %.4f +- %.4f, |1,-1> holds %.4f with <n> = %.2f" % (b, q["n_window"], q["sem_window"], q["ground"]["1,-1"], q["n_ground"]["1,-1"] or 0.0), flush=True)
 
 
+IMPURE = {"D2 along": [(dB, f, line) for dB, line in ((20.0, False), (15.0, True), (15.0, False)) for f in (0.0, 180.0)],
+          "along": [(15.0, f, True) for f in (0.0, 180.0)]}         # the extinction ratio (dB), the phase of the ellipse and whether the D2 line has its weak line
+
+
+def impure(pairs=("D2 along", "along")):
+    """the clouds in light of a finite purity beside those of the stage tolerance, which hold the weak line of the D2 line, on the same atoms as there"""
+    found, out = O.load(RESULTS, "search.json")["pairs"], {}
+    with Pool(WORKERS) as pool:
+        for pair in pairs:
+            pair = pair.replace("_", " ")
+            x, rows = buildable(found[pair]["x"]), []
+            for dB, f, line in IMPURE[pair]:
+                p = problem(pair, extinction_dB=dB, phase_deg=f, **({} if line else dict(pump=None)))
+                s = keep.unit(UNITS, "impure_%s_%g_%g_%d" % (pair.replace(" ", "_"), dB, f, line), [x, SEARCH_COUNT], lambda: short(EN.evaluate(
+                    p, [x], SEARCH_COUNT, CAMPAIGN + " tolerance", pool, state=HOME, numerics=dict(NUMERICS, batch=SEARCH_COUNT // 20))[0]))
+                rows.append(dict(extinction_dB=dB, phase_deg=f, line=line, n_window=s["n_window"], sem_window=s["sem_window"], lost_10ms=s["lost_10ms"], trapped=s["ground"]["1,-1"]))
+                print("%s %g dB %3.0f deg %-7s the weak line <n> = %.4f +- %.4f, in |1,-1> %.3f" % (pair, dB, f, "with" if line else "without", s["n_window"], s["sem_window"], rows[-1]["trapped"]), flush=True)
+            out[pair] = rows
+    save("impure.json", "pairs", out)
+
+
 def numerics():
     """the final cloud of the pair along the fiber on the D1 line with one numerical parameter finer at a time"""
     x, count = O.load(RESULTS, "final.json")["pairs"]["along"]["x"], FINAL_COUNT["D2"]
@@ -518,7 +540,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what="D2 line, stretched pair"))
 
 
-STAGES = dict(axis=axis, field=field, weak=weak, light=light, search=search, refine=refine, final=final, tolerance=tolerance, second_line=second_line, numerics=numerics, step=step, clouds=clouds, strength=strength, weaker=weaker, lattice=lattice, plane=plane, across=across, reading=reading, headline=headline)
+STAGES = dict(axis=axis, field=field, weak=weak, light=light, search=search, refine=refine, final=final, tolerance=tolerance, second_line=second_line, impure=impure, numerics=numerics, step=step, clouds=clouds, strength=strength, weaker=weaker, lattice=lattice, plane=plane, across=across, reading=reading, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["lattice_case"]:
