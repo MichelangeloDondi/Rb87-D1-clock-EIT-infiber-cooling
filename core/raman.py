@@ -65,7 +65,10 @@ same cloud with every <n>_o scaled to the means TARGET_NBAR and REACH_NBAR, and 
 uncertainty PRECISION. The transition moves with the axial field by mu_B B / h (g_F = +-1/2), and a shift of every line moves the points
 against the sidebands: the tolerance on the field is the shift that changes <n>_R by BIAS_LIMIT. A count of the atoms of one shot of
 ATOMS_PER_SHOT atoms with a noise of sigma atoms adds sigma^2 / ATOMS_PER_SHOT to the variance per atom of every point, the background
-points included; detection() gives the atoms per point for the noises COUNT_NOISE.
+points included; detection() gives the atoms per point for the noises COUNT_NOISE. The atoms are counted by the light that they absorb on the
+closed transition |2,+2> -> |3',+3>, along the fiber: one atom on the axis takes the share kappa = (3 lambda^2 / 2 pi) / (P / I(0)) of a weak
+resonant probe, and when it scatters COUNT_PHOTONS photons of which the share COUNT_EFFICIENCY would be detected, the shot noise of the light
+gives a count noise of 1 / sqrt(kappa x photons x efficiency) atoms (absorption_count()).
 
 The noise of the lattice. A fractional fluctuation epsilon(t) of the lattice depth, of one-sided spectral density S(f) per Hz, changes the
 spring constant of a motion of frequency nu by the same fraction and drives n -> n +- 2, so that d<n>/dt = Gamma_p (<n> + 1/2) with Gamma_p
@@ -110,6 +113,7 @@ SAMPLE_KHZ = (80.0, 320.0, 30.0)       # the points of each sideband: from, to a
 BACKGROUND_POINTS = 2                  # points of the background, far from every line
 ATOMS_PER_SHOT = 1000                  # the atoms in |1,-1> at each shot, for the noise of the count (detection)
 COUNT_NOISE = (1.0, 2.0)               # the noise of the count of the atoms of one shot, in atoms (detection)
+COUNT_PHOTONS, COUNT_EFFICIENCY = 500, 0.5   # the photons that each atom scatters while it is counted and the share of the light that is detected (absorption_count)
 TARGET_NBAR = (0.05, 0.1)              # mean occupations of the reach table besides the prediction after 10 ms
 TAIL_HOT = (0.5, 1.0, 2.0)              # the mean occupations of the hot part of the clouds with the ground population of chapter 10
 D2_A_MHZ, D2_B_MHZ = 84.7185, 12.4965  # the hyperfine constants A and B of 5P3/2 [Steck, Table 5]
@@ -541,6 +545,23 @@ def detection(rows, background):
             per.append(dict(sigma=sigma, atoms_per_point=float((q["sigma_unit"] / (PRECISION * q["nbar_R"])) ** 2)))
         out.append(dict(label=r["label"], atoms_per_shot=ATOMS_PER_SHOT, noise=per))
     return out
+
+
+def absorption_count(photons=COUNT_PHOTONS, efficiency=COUNT_EFFICIENCY):
+    """the count of the atoms by the light that they absorb on |2,+2> -> |3',+3>: the share that one atom on the axis takes of a weak resonant probe,
+    the noise of the count in atoms and the recoil energy that the photons add, 2 E_r for each, over the depth of the trap"""
+    from scipy.special import j1, jn_zeros
+    from . import constants as k, trap
+    area = np.pi * (trap.core_radius_um() * 1e-6) ** 2 * j1(jn_zeros(0, 1)[0]) ** 2                # P / I(0) of the guided mode
+    share = 3 * (k.D2["wavelength_nm"] * 1e-9) ** 2 / (2 * np.pi) / area
+    return dict(share=float(share), noise=float((share * photons * efficiency) ** -0.5),
+                heat=float(2 * photons * trap.recoil_kHz(k.D2["wavelength_nm"]) / (1e3 * trap.depth_MHz())))
+
+
+def shots(row, background, noise, atoms_per_shot):
+    """the shots per point that read <n> of a cloud of the reach table to PRECISION, for a noise of the count in atoms and a number of atoms per shot"""
+    q = reach_points(row["red_points"], row["blue_points"], background + RESIDUALS[1], noise ** 2 / atoms_per_shot)
+    return float((q["sigma_unit"] / (PRECISION * q["nbar_R"])) ** 2 / atoms_per_shot)
 
 
 def shifted_reading(cloud, A, shifts_kHz):

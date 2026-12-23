@@ -23,7 +23,7 @@ sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.ticker import FuncFormatter                        # noqa: E402
 from core import figures, optimize as O, pages, style              # noqa: E402
-from core.raman import (AREA_SCAN, ATOMS_PER_SHOT, BIAS_LIMIT, PRECISION, RESIDUALS, TAU_US, raman_wavelength_nm, reach_points, sample_points)          # noqa: E402
+from core.raman import (AREA_SCAN, ATOMS_PER_SHOT, BIAS_LIMIT, COUNT_PHOTONS, absorption_count, PRECISION, RESIDUALS, TAU_US, raman_wavelength_nm, reach_points, sample_points)          # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 15
@@ -250,12 +250,14 @@ def reach_figure(d):
         ax.plot([r["nbar"]], [r["eps_0.0001"]["atoms_per_point"]], ls="none", marker="o", mfc="white", mec=style.COLOR["master equation"], ms=4.5)
     ax.set(xscale="log", yscale="log", xlim=(0.01, 0.3), ylim=(3e2, 1e6), xlabel="⟨n⟩ of the cloud", ylabel="atoms per point")
     ax.legend(loc="upper right", fontsize=style.TEXT_MIN_PT, handlelength=1.8)
-    sigma = np.linspace(0.0, 3.0, 61)
+    sigma, count = np.linspace(0.0, 3.5, 71), absorption_count()["noise"]
     names = {"prediction": "the cloud after 10 ms", "0.05": "a cloud at ⟨n⟩ = 0.05", "0.1": "a cloud at ⟨n⟩ = 0.1"}
     for r, ls in zip(out["reach"], looks):
         q = [reach_points(r["red_points"], r["blue_points"], b["background"] + RESIDUALS[1], x ** 2 / ATOMS_PER_SHOT) for x in sigma]
         bx.plot(sigma, [(k["sigma_unit"] / (PRECISION * k["nbar_R"])) ** 2 for k in q], ls=ls, color=style.COLOR["master equation"], lw=style.DATA_PT, label=names[r["label"]])
-    bx.set(xlim=(0.0, 3.0), xlabel="noise of the count (atoms per shot)")
+    bx.axvline(count, color=style.MUTED, ls=style.DASHED, lw=0.8, zorder=0)
+    bx.text(count - 0.06, 4.2e2, "%d photons\nabsorbed per atom" % COUNT_PHOTONS, ha="right", va="bottom", fontsize=style.TEXT_MIN_PT, color=style.MUTED)
+    bx.set(xlim=(0.0, 3.5), xlabel="noise of the count (atoms per shot)")
     bx.tick_params(labelleft=False)
     bx.legend(loc="upper left", fontsize=style.TEXT_MIN_PT, handlelength=1.8)
     for q, letter in ((ax, "a"), (bx, "b")):

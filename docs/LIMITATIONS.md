@@ -10,6 +10,8 @@ The predictions rest mainly on the polarizations and the mode profiles of the li
 
 *__Fig. 1. What raises ⟨n⟩ and what removes it.__ Each bar gives the factor of one source on ⟨n⟩ after 10 ms, for one atom on the axis of the fiber. The second bar compares the moving cloud of chapter 10 with this atom. The brown bar compares the D2 line with the D1 line near zero field.*
 
+One atom on the axis of the D1 line cools from ⟨n⟩ = <!--v:concept_nstart-->1.68<!--/v--> to <!--v:concept_n10-->5.2 × 10⁻³<!--/v--> in 10 ms and reaches a stationary <!--v:heat_nss-->4.5 × 10⁻³<!--/v--> ([chapter 7](../chapters/07_f1_interference/README.md)). A three-level atom at the same detuning of <!--v:heat_delta-->45.4<!--/v--> MHz has the EIT limit (Γ/4Δ)² = <!--v:heat_floor-->1.0 × 10⁻³<!--/v--> ([Sect. T.11](../theory/cooling_rates.md#t11-cooling-condition-and-cooling-limit)).
+
 ### Levels near F′ = 2
 
 On the D2 line the levels F′ = 1 and F′ = 3 lie 157 and 267 MHz from F′ = 2, against 817 MHz on the D1 line. The cooling light excites the dark state through them ([chapter 11](../chapters/11_d2_line/README.md#single-levels-and-the-tensor-light-shift)).
@@ -18,7 +20,7 @@ On the D2 line the levels F′ = 1 and F′ = 3 lie 157 and 267 MHz from F′ = 
 
 After 10 ms <!--v:heat_out-->17<!--/v--> percent of the atoms on the axis are outside the clock pair, <!--v:heat_second-->15<!--/v--> percent in the second Λ system of |1,0⟩ and |2,+2⟩. The stationary state still has <!--v:heat_out_ss-->13<!--/v--> and <!--v:heat_second_ss-->12<!--/v--> percent, so that a longer cooling does not empty |1,0⟩. A σ⁻ pump on F = 1 → F′ = 1 empties |1,0⟩ and |1,+1⟩ and leaves |1,−1⟩ dark. On the axis it lowers ⟨n⟩ by a factor of <!--v:op_gain_present-->3.0<!--/v--> ([optics](OPTICS.md#cooling-at-each-optimum)).
 
-In the moving cloud of the D1 line the pump changes ⟨n⟩ near zero field by only <!--v:pump_laser_zero_d1_change-->−7 ± 5<!--/v--> percent. Its use there is the clock field. With a pump laser at 780 nm the cloud reaches <!--v:pump_laser_clock_d1-->(2.1 ± 0.1) × 10⁻²<!--/v--> at 3.23 G, and with a second tone on the EOM <!--v:pump_tone_clock_d1-->(2.2 ± 0.1) × 10⁻²<!--/v-->. At <!--v:hf_B-->+30.0 G<!--/v--> the cooling light itself repumps these atoms, and |1,0⟩ holds <!--v:hf_10-->0.38<!--/v--> percent after 10 ms. On the axis ⟨n⟩ is then <!--v:hf_factor-->1.58<!--/v--> times that of the optimum near zero field, since each repumping cycle scatters photons that heat ([Sect. T.23](../theory/magnetic_field.md#t23-the-optimum-at-high-field)).
+In the moving cloud of the D1 line <!--v:c10_clock-->86<!--/v--> percent of the trapped atoms end in the clock pair without a pump. The pump changes ⟨n⟩ there near zero field by only <!--v:pump_laser_zero_d1_change-->−7 ± 5<!--/v--> percent. Its use there is the clock field. With a pump laser at 780 nm the cloud reaches <!--v:pump_laser_clock_d1-->(2.1 ± 0.1) × 10⁻²<!--/v--> at 3.23 G, and with a second tone on the EOM <!--v:pump_tone_clock_d1-->(2.2 ± 0.1) × 10⁻²<!--/v-->. At <!--v:hf_B-->+30.0 G<!--/v--> the cooling light itself repumps these atoms, and |1,0⟩ holds <!--v:hf_10-->0.38<!--/v--> percent after 10 ms. On the axis ⟨n⟩ is then <!--v:hf_factor-->1.58<!--/v--> times that of the optimum near zero field, since each repumping cycle scatters photons that heat ([Sect. T.23](../theory/magnetic_field.md#t23-the-optimum-at-high-field)).
 
 ### Path through F′ = 1
 
@@ -28,7 +30,7 @@ No superposition of the clock states is dark on the paths through both F′ = 1 
 \frac{\Delta}{\Delta + \omega'_{\mathrm{hfs}}} \qquad \text{and} \qquad \left(\frac{\Gamma}{4\Delta}\right)^2
 ```
 
-Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahertz.
+Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahertz. At the optimum of chapter 7 this path and the emptying of |2,+1⟩ keep the excitation by the probe above <!--v:concept_low-->4.8 × 10⁻⁵<!--/v--> S₀, its value at <!--v:concept_low_kHz-->+5.1<!--/v--> kHz. Here S₀ = Ω_p²/Γ is the resonant scattering rate of the probe alone ([the two Λ systems](../chapters/07_f1_interference/README.md#the-two-paths-of-each-λ-system)).
 
 ### Light across the core
 
@@ -86,7 +88,7 @@ Chapters 1 to 13 take each cooling beam as purely σ⁺ or σ⁻ about the field
 
 *__[Chapter 14](../chapters/14_polarization/README.md), Fig. 14.3. The clouds of chapters 11 to 13 against the purity of the light.__ ⟨n⟩ between 7 and 10 ms. The points at the right end hold pure light. Filled markers are the clouds with a pump, at the power that is best at each ratio.*
 
-At an extinction ratio of 20 dB in every tone ⟨n⟩ of the design to build now rises by <!--v:pol_rise_d2_tone_20-->42 percent<!--/v-->, to <!--v:pol_n_d2_tone_20-->0.052<!--/v-->. The cloud of the D1 line without a pump rises by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v-->. Near zero field the opposite component of the probe forms a further Λ system with the control, whose narrow resonance empties |1,−1⟩. The purity inside the fiber is not measured, and its birefringence may change the polarization along the way ([measurements](MEASUREMENT.md#polarization-purity)).
+At an extinction ratio of 20 dB in every tone ⟨n⟩ of the design to build now rises by <!--v:pol_rise_d2_tone_20-->42 percent<!--/v-->, to <!--v:pol_n_d2_tone_20-->0.052<!--/v-->. With the settings that are best at this purity it rises by <!--v:pol_design_20-->28 percent<!--/v-->. The cloud of the D1 line without a pump rises by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v-->. Near zero field the opposite component of the probe forms a further Λ system with the control, whose narrow resonance empties |1,−1⟩. The purity inside the fiber is not measured, and its birefringence may change the polarization along the way ([measurements](MEASUREMENT.md#polarization-purity)).
 
 The two lattice beams are linearly polarized and parallel, so that their light has no vector light shift. A Stokes parameter S₃/S₀ = 0.01 would act on the ground sublevels like a field of <!--v:vector_mG-->1.7<!--/v--> mG along the axis and shift the second Λ system by <!--v:vector_kHz-->2.3<!--/v--> kHz. At the clock field with a pump its effect is small ([chapter 13](../chapters/13_second_drive/README.md#tolerance-to-the-field)).
 
@@ -148,7 +150,7 @@ Added as incoherent tones, the further lines of the EOM change ⟨n⟩ on the ax
 
 ## Small omitted effects
 
-Two atoms in one site collide once in <!--v:pair_times-->0.12 to 0.25<!--/v--> s, so that <!--v:pair_share-->4 to 8<!--/v--> percent of such pairs collide during the cooling. An atom scatters <!--v:lattice_photons-->0.02<!--/v--> photons of the lattice in 10 ms. Tunneling between sites stays below <!--v:tunneling-->10⁻¹⁴<!--/v--> Hz. Without the control 10000 atoms would absorb <!--v:absorb_d1-->0.3<!--/v--> percent of the probe on the D1 line and <!--v:absorb_d2-->0.8<!--/v--> percent on the D2 line. The tensor light shift of the ground level is at most <!--v:tensor_Hz-->6<!--/v--> Hz. The radial force of the cooling light is <!--v:light_force-->2.4 × 10⁻⁴<!--/v--> of that of the lattice on an atom in |1,−1⟩ ([`tools/estimates.py`](../tools/estimates.py)).
+Two atoms in one site collide once in <!--v:pair_times-->0.12 to 0.25<!--/v--> s, so that <!--v:pair_share-->4 to 8<!--/v--> percent of such pairs collide during the cooling. An atom scatters <!--v:lattice_photons-->0.02<!--/v--> photons of the lattice in 10 ms. Tunneling between sites stays below <!--v:tunneling-->10⁻¹⁴<!--/v--> Hz. Without the control 10000 atoms would absorb <!--v:absorb_d1-->0.3<!--/v--> percent of the probe on the D1 line and <!--v:absorb_d2-->0.8<!--/v--> percent on the D2 line, where the share reaches 5 percent at <!--v:absorb_atoms-->6.3 × 10⁴<!--/v--> atoms. The tensor light shift of the ground level is at most <!--v:tensor_Hz-->6<!--/v--> Hz. The radial force of the cooling light is <!--v:light_force-->2.4 × 10⁻⁴<!--/v--> of that of the lattice on an atom in |1,−1⟩ ([`tools/estimates.py`](../tools/estimates.py)).
 
 ## References
 

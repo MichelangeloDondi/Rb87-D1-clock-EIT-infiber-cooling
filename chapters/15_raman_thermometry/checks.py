@@ -18,7 +18,7 @@ from core.raman import (BACKGROUND_POINTS, PULSE_LEVELS, PULSE_STEPS, SAMPLE_KHZ
                         finite_pulse, moving_pulse, raman_rates, sites, thermal)          # noqa: E402
 import plots                                                                # noqa: E402
 import run                                                                  # noqa: E402
-from core.raman import reach, sample_points                                 # noqa: E402
+from core.raman import absorption_count, reach, sample_points               # noqa: E402
 
 # the matrix elements: unitarity of the displacement over a long ladder, symmetry, and the Lamb-Dicke limit
 eta = 0.3
@@ -79,6 +79,11 @@ report("the fourth root fails it", abs(9.0 ** 0.25 / best - 1) > 0.1)
 Dm = displacement(120, 0.22)
 report("|<m|D|n>|^2 of displacement equals coupling2", np.allclose(np.abs(Dm[:6, :6]) ** 2, coupling2(*np.meshgrid(np.arange(6), np.arange(6)), 0.22)))
 report("the displacement is unitary on the lowest levels of a long ladder", np.allclose((Dm.conj().T @ Dm)[:8, :8], np.eye(8), atol=1e-12))
+q, q4 = absorption_count(), absorption_count(photons=2000)      # against the cross section of the clock leg of the probe, one twelfth of that of the closed transition
+from tools import estimates                                                  # noqa: E402
+report("one atom absorbs twelve times more on the closed transition than on the clock leg of the probe", abs(12 * estimates.absorption("D2", 0.0, 1) / q["share"] - 1) < 0.01,
+       "%.4f" % (12 * estimates.absorption("D2", 0.0, 1) / q["share"]))
+report("four times the photons halve the noise of the count and quadruple the recoil energy", abs(q["noise"] / q4["noise"] - 2) < 1e-9 and abs(q4["heat"] / q["heat"] - 4) < 1e-9)
 E = 299.2 * np.arange(12) - 1.0 * np.arange(12) ** 2                 # an anharmonic site, kHz above its ground level
 pn = thermal(0.3, 12)
 dl = np.array([-299.2, -240.0, 0.0, 120.0, 297.2, 330.0])

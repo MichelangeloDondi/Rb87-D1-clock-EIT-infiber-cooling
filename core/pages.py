@@ -491,7 +491,7 @@ def design_content(root):
                   cross_iso="%.0f" % noise_crossing(field7, opt7["n_10ms"], high["n_10ms"], "isotropic"))
     if os.path.exists(os.path.join(results, "highfield.json")):         # its tolerance with the tones held, and the field reversed
         values.update({k: v for k, v in highfield_values(O.load(results, "highfield.json")).items() if k in ("hf_axial10", "hf_rel10")})
-    values.update({k: v for k, v in designs_content(root).items() if k in ("design_now", "design_later")})   # the choice of the line (Transition)
+    values.update({k: v for k, v in designs_content(root).items() if k in ("design_now", "design_later")}, **configurations_content(root))   # the choice of the line (Transition)
     sb = O.load(results, "sidebands.json")           # the sidebands of the electro-optic modulator that the model omits (run.py sidebands)
     values.update(sb_beta="%.3f" % sb["beta"], sb_share="%.1f" % (100 * sb["omitted_power_share"]), sb_change=signed(100 * sb["change"], 2),
                   sb_raman="%.2f" % (100 * sb["raman_ratio"]))
@@ -723,6 +723,13 @@ def thermometry_content(path):
     if any(r["atoms_per_shot"] != 1000 for r in th["detection"]) or list(det_rows) != ["prediction", "0.05", "0.1"]:
         raise ValueError("the page counts 10^3 atoms per shot for the three clouds of the reach figure")
     values.update(th_count1_factor="%.1f" % (det_rows["prediction"][1.0] / det_rows["prediction"][0.0]))
+    from . import raman
+    count = raman.absorption_count()                             # the atoms counted by their absorption, and the shots of the spectrum of a cloud at <n> = 0.05
+    few, many = (raman.shots(mid, b["background"], count["noise"], n) for n in (1e3, 1e4))
+    if many > 1:
+        raise ValueError("the page states one shot per point at 10^4 atoms per shot")
+    values.update(th_od=sci(count["share"], 1), th_photons="%d" % raman.COUNT_PHOTONS, th_count_noise="%.1f" % count["noise"],
+                  th_count_heat="%.0f" % (100 * count["heat"]), th_shots="%.0f" % float("%.2g" % (few * mid["eps_0"]["points"])))
     par = th["parametric"]
     minus = lambda x: ("−%.0f" if x < 0 else "%.0f") % abs(x)
     values.update(th_par_2nuz="%.0f" % (2 * par["nu_z_kHz"]),
@@ -1038,7 +1045,7 @@ def estimates_content(path):
     power = lambda v: "10%s" % str(int(np.ceil(np.log10(v)))).translate(str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"))
     t = q["collision_time_s"]
     return dict(tunneling=power(q["tunneling_cut_Hz"]), pair_times="%.2f to %.2f" % (min(t), max(t)), pair_share="%.0f to %.0f" % (1 / max(t), 1 / min(t)),
-                absorb_d1="%.1f" % (100 * q["absorption"]["D1"]), absorb_d2="%.1f" % (100 * q["absorption"]["D2"]), lattice_photons="%.2f" % q["lattice_photons"],
+                absorb_d1="%.1f" % (100 * q["absorption"]["D1"]), absorb_d2="%.1f" % (100 * q["absorption"]["D2"]), absorb_atoms=nval(0.05 * q["atoms"] / q["absorption"]["D2"]), lattice_photons="%.2f" % q["lattice_photons"],
                 tensor_Hz="%.0f" % q["tensor_Hz"], light_force=nval(q["light_force"]), vector_mG="%.1f" % q["vector_mG"],
                 vector_kHz="%.1f" % (q["vector_mG"] * MU_B_MHZ_PER_G))          # the vector light shift of 1 percent of circular lattice light, as a field and on the second Lambda system
 
@@ -1080,12 +1087,12 @@ def headline_content(root):
         worth_values.update(estimates_content(small))
     final = os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")
     if os.path.exists(final) and len(json.load(open(final, encoding="utf-8"))["lines"]) == 2:
-        worth_values.update(configurations_content(root), **designs_content(root))
+        worth_values.update(designs_content(root))
     light = os.path.join(places.folder(root, "14_polarization"), "results")          # the clouds with elliptical light (chapter 14)
     if os.path.exists(os.path.join(light, "final.json")):
         v, q = polarization_values(root), O.load(light, "final.json")["lines"]["D2 tone"]
         pure, best = next(r for r in q if r["extinction_dB"] is None), next(r for r in q if r["searched"])
-        worth_values.update({k: v[k] for k in ("pol_n_d2_tone_20", "pol_rise_d2_tone_20", "pol_rise_d1_20")}, pol_design_20=rise(best["n_window"], pure["n_window"]))
+        worth_values.update({k: v[k] for k in ("pol_n_d2_tone_20", "pol_rise_d2_tone_20", "pol_rise_d1_20")}, pol_design_20=rise(best["n_window"], pure["n_window"]), design_20_round="%.2f" % best["n_window"], design_round="%.2f" % pure["n_window"])
     values = {"done_count": number_word(len(done_chapters())), "planned_count": number_word(len(planned_pages())),
               **worth_values}
     # the model values that START_HERE.md and the pages quote in their text: the axial trap frequency of config.py, the clock field at the
@@ -1114,7 +1121,7 @@ def headline_content(root):
         # the atoms the population keeps (c9_kept) and the fraction of them still trapped after 10 ms, apart, since the first is fixed by the
         # definition of the population and the second is a result of the trajectories
         values.update(c10_n10=nval(q["n_10ms"]), c10_sem="%.0f" % (100 * q["n_10ms_sem"] / q["n_10ms"]),
-                      c10_clock="%.0f" % (100 * clock_pair(q)), c10_trapped="%.1f" % (100 * (1 - q["lost_10ms"])),
+                      c10_clock="%.0f" % (100 * clock_pair(q)),
                       c10_lost="%.1f" % (100 * q["lost_10ms"]),
                       c10_wall="%.2f" % (100 * q["lost_by_10ms"]["wall"]),
                       c10_wall_with="%.2f" % (100 * O.load(r, "previous.json")["with_recoil"]["lost_by_10ms"]["wall"]),
@@ -1132,8 +1139,9 @@ def headline_content(root):
     if os.path.exists(os.path.join(r11, "cloud.json")):           # and in the moving cloud
         c11 = {k: q["cloud"] for k, q in O.load(r11, "cloud.json")["points"].items()}
         best2 = min((k for k in c11 if k.startswith("D2")), key=lambda k: c11[k]["n_10ms"])
+        if not best2.endswith("low"):
+            raise ValueError("the first page states the best cloud of chapter 11 on the D2 line near zero field")
         values.update(d2_cloud="(%.1f ± %.1f) × 10⁻²" % (100 * c11[best2]["n_10ms"], 100 * c11[best2]["sem"]), d2_zero="%.0f" % (100 * c11["D2 low"]["ground"]["1,+0"]["pop"]),
-                      d2_cloud_field="near zero field" if best2.endswith("low") else "at high field",
                       **{k: v for k, v in cloud_field_values(root).items() if k in ("cloud_high_factor", "cloud_held")})
     for chapter, name, key in (("12_pump_laser", "pump, near zero field", "pump_laser_zero_d1_change"), ("12_pump_laser", "pump, clock field", "pump_laser_clock_d1"),
                                ("13_second_drive", "second tone on the EOM", "pump_tone_clock_d1")):   # the clouds of the D1 line with a pump on |1,0>
@@ -1169,7 +1177,7 @@ def headline_content(root):
                        key + "_r90": "%.1f" % lh["inscribed_radius_90_um"], key + "_r10": "%.1f" % lh["inscribed_radius_10_um"]})
     path = os.path.join(places.folder(root, "15_raman_thermometry"), "results", "design.json")        # the Raman thermometry of chapter 15
     if os.path.exists(path):
-        values.update({k: v for k, v in thermometry_content(path).items() if k in ("th_atoms_now", "th_atoms_pred", "th_clouds_now", "th_precision")})
+        values.update({k: v for k, v in thermometry_content(path).items() if k in ("th_atoms_now", "th_clouds_now", "th_precision")})
     path = os.path.join(root, "images", "optics.json")             # the optics of the cooling light on the axis, docs/OPTICS.md
     if os.path.exists(path):
         op_values, op_blocks = optics_content(path)

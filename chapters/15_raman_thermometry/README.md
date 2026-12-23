@@ -76,11 +76,21 @@ The pulse of the design has the area A = <!--v:th_area-->9.7<!--/v--> and a two-
 
 ![The atoms per point against the mean occupation and against the noise of the count](images/fig5_reach.png)
 
-*__Fig. 15.5. The atoms that the measurement needs.__ The atoms per point of the spectrum that read ⟨n⟩ to ±<!--v:th_precision-->20<!--/v--> percent. (a) Against ⟨n⟩, for three fractions of the atoms left in F = 2 by the removal pulse. The circles mark the cloud after 10 ms and a cloud at ⟨n⟩ = 0.05. (b) Against the noise of the count, with 10³ atoms per shot and 10⁻⁴ left in F = 2.*
+*__Fig. 15.5. The atoms that the measurement needs.__ The atoms per point of the spectrum that read ⟨n⟩ to ±<!--v:th_precision-->20<!--/v--> percent. (a) Against ⟨n⟩, for three fractions of the atoms left in F = 2 by the removal pulse. The circles mark the cloud after 10 ms and a cloud at ⟨n⟩ = 0.05. (b) Against the noise of the count, with 10³ atoms per shot and 10⁻⁴ left in F = 2. The vertical line marks the noise of a count by absorption.*
 
 Each sideband is sampled at <!--v:th_n_side-->9<!--/v--> points from <!--v:th_from-->80<!--/v--> to <!--v:th_to-->320<!--/v--> kHz, and two points far from every line measure the background. The cloud after 10 ms needs <!--v:th_atoms_pred-->5.5 × 10³<!--/v--> atoms per point for ±<!--v:th_precision-->20<!--/v--> percent on ⟨n⟩_R (Fig. 15.5a). A cloud at ⟨n⟩ = 0.05 needs <!--v:th_atoms_mid-->1.5 × 10³<!--/v-->, and the <!--v:th_points-->20<!--/v--> points of its spectrum <!--v:th_total_mid-->2.9 × 10⁴<!--/v--> atoms in all. With 10⁻³ instead of 10⁻⁴ left in F = 2 the first number grows <!--v:th_res_pred-->3.4<!--/v--> times.
 
-The noise of the count is part of the design. With 10³ atoms per shot the red points of a cloud at ⟨n⟩ = 0.05 transfer <!--v:th_red_atoms_mid-->3.0<!--/v--> atoms on average. A noise of one atom per shot multiplies the atoms per point after 10 ms by <!--v:th_count1_factor-->3.7<!--/v--> (Fig. 15.5b). These numbers assume binomial counts and a known number of atoms at every shot. Where the background counts are few, a joint likelihood of all the points gives the interval of ⟨n⟩.
+The noise of the count is part of the design. With 10³ atoms per shot the red points of a cloud at ⟨n⟩ = 0.05 transfer <!--v:th_red_atoms_mid-->3.0<!--/v--> atoms on average. A noise of one atom per shot multiplies the atoms per point after 10 ms by <!--v:th_count1_factor-->3.7<!--/v--> (Fig. 15.5b).
+
+The atoms are counted by the light that they absorb on |2,+2⟩ → |3′,+3⟩, after a pulse that pumps them to |2,+2⟩. An atom on the axis takes the share κ₁ of a weak resonant probe. It scatters N_ph photons, and the share η_d of the light is detected. The shot noise of the light then gives the count the noise
+
+```math
+\sigma_\mathrm{atoms} = \frac{1}{\sqrt{\kappa_1 \eta_d N_\mathrm{ph}}}, \qquad \kappa_1 = \frac{3\lambda^2}{2\pi} \frac{I(0)}{P}. \qquad (15.3)
+```
+
+Here κ₁ is <!--v:th_od-->5.0 × 10⁻⁴<!--/v-->. With <!--v:th_photons-->500<!--/v--> photons per atom and η_d = 0.5 the noise is <!--v:th_count_noise-->2.8<!--/v--> atoms per shot, and the recoil of the photons adds <!--v:th_count_heat-->34<!--/v--> percent of the depth of the trap. The spectrum of a cloud at ⟨n⟩ = 0.05 then takes about <!--v:th_shots-->340<!--/v--> shots at 10³ atoms per shot. With 10⁴ atoms per shot one shot per point is enough. The number of atoms in the core therefore sets the time of the measurement.
+
+These numbers assume binomial counts and a known number of atoms at every shot. Where the background counts are few, a joint likelihood of all the points gives the interval of ⟨n⟩.
 
 ## Systematic uncertainties in sideband thermometry
 
