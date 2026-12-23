@@ -117,24 +117,31 @@ def geometry(ax, x):
 
 
 def angle_figure(d):
-    fig, axs = style.figure("two", 7.6, ncols=2)
-    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.145, top=0.75, wspace=0.26)
-    ax, bx = axs
-    for pair in ("along", "across", "across, linear"):
-        rows = lowest(d["axis"]["rows"], pair)
-        ax.plot([r["angle_deg"] for r in rows], [r["n_10ms"] for r in rows], lw=1.2, ms=4, label=NAMES[pair], **LOOK[pair])
+    fig, axs = style.figure("two", 7.2, ncols=3)
+    fig.subplots_adjust(left=0.075, right=0.99, bottom=0.155, top=0.72, wspace=0.12)
+    ax, cx, bx = axs
+    for q, rows_, title in ((ax, d["axis"]["rows"], "D1 line"), (cx, d["across"]["axis"], "D2 line")):
+        for pair in [p for p in ("along", "across", "across, linear") if any(r["pair"] == p for r in rows_)]:
+            rows = lowest(rows_, pair)
+            q.plot([r["angle_deg"] for r in rows], [r["n_10ms"] for r in rows], lw=1.2, ms=4, label=NAMES[pair], **LOOK[pair])
+        q.set(yscale="log", xlim=(0, 95), ylim=(1e-3, 0.1), xticks=range(0, 91, 30), xlabel="angle of the field (degrees)")
+        q.text(0.04, 0.95, title, transform=q.transAxes, ha="left", va="top", fontsize=style.TICK_PT)
     ax.axhline(clock_axis(), color=style.INK, lw=style.FRAME_PT, ls=":", label="clock pair, optimum of chapter 7")
-    ax.set(yscale="log", xlim=(0, 92), ylim=(1e-3, 0.1), xticks=range(0, 91, 15), xlabel="angle between field and fiber (degrees)", ylabel="⟨n⟩ after 10 ms")
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.075, 1.0), ncol=1, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=1.8)
+    ax.set_ylabel("⟨n⟩ after 10 ms")
+    cx.set_yticklabels([])
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.065, 1.0), ncol=1, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=1.8)
     rows = lowest(d["axis"]["rows"], "along") + [r for r in lowest(d["axis"]["rows"], "across") if r["angle_deg"] > 30]
     shades = (style.INK, style.OKABE_ITO["blue"], style.OKABE_ITO["sky_blue"], style.OKABE_ITO["orange"], style.OKABE_ITO["yellow"])
     for (g, name), color, marker in zip(SUBLEVELS, shades, "oDv^s"):
         bx.plot([r["angle_deg"] for r in rows], [max(r["ground"][g], 1e-5) for r in rows], color=color, marker=marker, ms=3.6, lw=1.0, label=name)
-    bx.set(yscale="log", xlim=(0, 92), ylim=(1e-4, 2), xticks=range(0, 91, 15), xlabel="angle between field and fiber (degrees)", ylabel="population after 10 ms")
-    fig.legend(*bx.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.56, 1.0), ncol=3, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.4, handlelength=1.8)
-    for a, letter in zip(axs, "ab"):
-        style.panel(a, letter, x=-0.12, y=1.06)
-    figures.save(fig, IMAGES, "fig3_angle", [os.path.join(RESULTS, "axis.json")])
+    bx.set(yscale="log", xlim=(0, 95), ylim=(1e-4, 2), xticks=range(0, 91, 30), xlabel="angle of the field (degrees)", ylabel="population after 10 ms")
+    bx.text(0.96, 0.05, "D1 line", transform=bx.transAxes, ha="right", va="bottom", fontsize=style.TICK_PT)
+    place = bx.get_position()
+    bx.set_position([place.x0 + 0.045, place.y0, place.width - 0.045, place.height])
+    fig.legend(*bx.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.70, 1.0), ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.4, handlelength=1.8)
+    for a, letter, at in zip(axs, "abc", (-0.17, -0.05, -0.20)):
+        style.panel(a, letter, x=at, y=1.04)
+    figures.save(fig, IMAGES, "fig3_angle", [os.path.join(RESULTS, "axis.json"), os.path.join(RESULTS, "across.json")])
 
 
 def clock_clouds(line="D1"):
@@ -390,11 +397,20 @@ def page_values(d):
     if "plane" in d:
         pair = lambda q: "%.3f ± %.3f" % (q["n_window"], q["sem_window"])
         v.update(plane_across=pair(d["plane"]["across"]), plane_in=pair(d["final"]["pairs"]["D2 along"]["home"]))
+    if "across" in d:
+        q, test = d["across"], {(t["line"], t["without"]): t["n_10ms"] for t in d["across"]["test"]}
+        cloud, x = q["pairs"]["across, linear"], q["pairs"]["across, linear"]["x"]
+        v.update(across_90_D2=pages.nval(test["D2", False]), across_90_off=pages.nval(test["D1", True]), n_across_D2=two(cloud["n_window"]), field_across_D2="%.0f" % abs(x[6]),
+                 angle_across_D2="%.0f" % x[7], lost_across_D2="%.1f" % (100 * cloud["lost_10ms"]))
+        if not (test["D1", True] < 0.5 * test["D1", False] and test["D2", True] > 0.8 * test["D2", False]):
+            raise ValueError("the page states that the sigma- part of the probe limits the D1 line alone")
     if "weaker" in d:
         for r in d["weaker"]["rows"]:
             v.update({"weaker_%g" % abs(r["B_G"]): two(r["n_window"]), "Delta_D2_%g" % abs(r["B_G"]): "%.0f" % 10 ** r["x"][0]})
     if "lattice" in d:
-        v["clock_1W"] = two(next(r for r in O.load(os.path.join(ROOT, "16_light_powers", "results"), "power.json")["clouds"]["D2 tone"] if r["power_W"] == 1.0)["held"]["n_window"])
+        there = os.path.join(ROOT, "16_light_powers", "results")
+        v["clock_1W"] = two(next(r for r in O.load(there, "power.json")["clouds"]["D2 tone"] if r["power_W"] == 1.0)["held"]["n_window"])
+        v["clock_1W_searched"] = two(O.load(there, "whole.json")["cloud"]["n_window"])
         for pair, tag in (("along", "D1"), ("D2 along", "D2")):
             for r in d["lattice"]["pairs"].get(pair, []):
                 k = "%s_%gW" % (tag, r["power_W"])
@@ -416,9 +432,15 @@ def page_values(d):
             raise ValueError("the page states <n> below 0.02 between -20 and +10 mG, and that the angle may err by 4 degrees")
         v.update(D2_p20=two(one(field_mG=20)), D2_R008=two(one(R=0.08)), n_20dB_D2=two(max(r["n_window"] for r in q if r["extinction_dB"] == 20.0)),
                  uniform=pages.sci(1e-3 * 10 / abs(d["final"]["pairs"]["D2 along"]["x"][6]), 0))
+        if round(float(np.log(abs(d["final"]["pairs"]["D2 along"]["x"][6]) / 1e-2))) != 8:
+            raise ValueError("Eq. (17.1) states a settling time of 8 time constants")
     light = os.path.join(ROOT, "16_light_powers", "results")
     if os.path.exists(os.path.join(light, "light.json")):
-        v["clock_R008"] = two(next(r for r in O.load(light, "light.json")["clouds"]["D2 tone"] if r["R"] == 0.08)["held"]["n_window"])
+        r = next(r for r in O.load(light, "light.json")["clouds"]["D2 tone"] if r["R"] == 0.08)
+        v.update(clock_R008=two(r["held"]["n_window"]), clock_R008_searched=two(r["searched"]["n_window"]))
+    impure = pages.polarization_values(os.path.dirname(ROOT)).get("pol_n_d2_tone_20")                    # the design to build now at 20 dB (chapter 14)
+    if impure and "n_20dB_D2" in v:
+        v.update(clock_20dB_D2=impure, gain_20dB_D2="%.1f" % (float(impure) / float(v["n_20dB_D2"])))
     return v
 
 
@@ -436,7 +458,7 @@ def settings_block(d):
 
 
 def page_content():
-    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading")
+    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across")
     values, blocks = page_values(d), dict(settings=settings_block(d))
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -445,7 +467,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading")
+    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across")
     for key, draw in FIGURES.items():
         if key in dict(d, geometry=0, scheme=0, models=0) and (not sys.argv[1:] or key in sys.argv[1:]):
             draw(d)

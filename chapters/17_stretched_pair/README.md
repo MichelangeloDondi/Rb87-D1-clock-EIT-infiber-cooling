@@ -32,11 +32,13 @@ On the D2 line no cooling tone comes near a transition of |1,−1⟩, and an ato
 
 ![The mean axial occupation on the axis against the angle between the field and the fiber, and the populations of the ground sublevels](images/fig3_angle.png)
 
-*__Fig. 17.3. One atom on the axis of the D1 line against the angle of the field.__ (a) ⟨n⟩ after 10 ms, with the other settings searched at each angle. (b) The populations of the ground sublevels at these settings, for the pair of circles up to 30° and for that of squares above.*
+*__Fig. 17.3. One atom on the axis against the angle between the field and the fiber.__ ⟨n⟩ after 10 ms for (a) both pairs on the D1 line and (b) the second pair on the D2 line, with the other settings searched at each angle. (c) The populations of the ground sublevels on the D1 line at these settings, for the pair of circles up to 30° and for that of squares above.*
 
-A field near the fiber gives the lowest ⟨n⟩, between 7° and 14° (Fig. 17.3a). At a smaller angle the atoms wait longer in |2,+2⟩. At a larger one the π part of the probe excites |1,+1⟩ out of the dark state.
+On the D1 line a field near the fiber gives the lowest ⟨n⟩, between 7° and 14° (Fig. 17.3a). At a smaller angle the atoms wait longer in |2,+2⟩. At a larger one the π part of the probe excites |1,+1⟩ out of the dark state.
 
-A field across the fiber needs another pair. The control then drives |2,+2⟩ → |2′,+2⟩ with π light, and light without a σ⁻ part about the field keeps the atoms at positive m ([Sect. T.35](../../theory/stretched_pairs.md#t35-light-along-the-fiber-in-a-tilted-field)). ⟨n⟩ rises from <!--v:across_30-->3.8 × 10⁻³<!--/v--> at 30° to <!--v:across_80-->4.8 × 10⁻²<!--/v--> at 80°, and linear light at 90° gives <!--v:across_90-->2.3 × 10⁻²<!--/v-->. Near the normal the σ⁺ part of each beam is hardly stronger than its σ⁻ part, and the atoms spread over more sublevels (Fig. 17.3b).
+A field across the fiber needs another pair. The control then drives |2,+2⟩ → |2′,+2⟩ with π light, and light without a σ⁻ part about the field keeps the atoms at positive m ([Sect. T.35](../../theory/stretched_pairs.md#t35-light-along-the-fiber-in-a-tilted-field)). On the D1 line ⟨n⟩ rises from <!--v:across_30-->3.8 × 10⁻³<!--/v--> at 30° to <!--v:across_80-->4.8 × 10⁻²<!--/v--> at 80°, and linear light at 90° gives <!--v:across_90-->2.3 × 10⁻²<!--/v-->. Near the normal the σ⁺ part of each beam is hardly stronger than its σ⁻ part, and the atoms spread over more sublevels (Fig. 17.3c).
+
+The D2 line accepts a field across the fiber (Fig. 17.3b). The control is then linear along the field and the probe linear across it, and ⟨n⟩ is <!--v:across_90_D2-->8.6 × 10⁻³<!--/v--> at 90°. The σ⁻ part of the probe drives |1,+1⟩ → |F′,0⟩ out of the dark state. On the D2 line the Zeeman shift of |2′,+2⟩ is four times that on the D1 line and takes this transition away from the probe. Without the transition the D1 line would reach <!--v:across_90_off-->6.9 × 10⁻³<!--/v--> as well.
 
 ## The strength of the field
 
@@ -60,7 +62,7 @@ The stretched pair cools the cloud faster and further. Within 3 ms ⟨n⟩ falls
 
 After 10 ms <!--v:home_share-->97<!--/v--> percent of the trapped atoms are in |1,+1⟩, and <!--v:p0_along-->99<!--/v--> percent in the axial ground level. The cooling loses <!--v:lost_along-->1.0<!--/v--> percent of the atoms and takes <!--v:photons_along-->14<!--/v--> photons per atom, against <!--v:lost_clock-->3.0<!--/v--> percent and <!--v:photons_clock-->24<!--/v--> photons for the clock pair with a pump. A start spread evenly over the eight ground sublevels ends at <!--v:n_even-->0.011<!--/v-->.
 
-The second pair drives the control on |2,+2⟩. It cools the cloud best in a field <!--v:across_angle-->32<!--/v-->° from the axis, to <!--v:n_across-->0.017<!--/v-->. With the field at 60° or more from the axis it stays at <!--v:n_normal-->0.045<!--/v-->.
+The second pair drives the control on |2,+2⟩. On the D1 line it cools the cloud best in a field <!--v:across_angle-->32<!--/v-->° from the axis, to <!--v:n_across-->0.017<!--/v-->. With the field at 60° or more from the axis it stays at <!--v:n_normal-->0.045<!--/v-->. On the D2 line it reaches <!--v:n_across_D2-->0.036<!--/v--> in linear light and a field of <!--v:field_across_D2-->36<!--/v--> G at <!--v:angle_across_D2-->83<!--/v-->°. A field across the fiber thus cools this line as well as the clock pair with the second EOM tone, and the field near the fiber cools it further.
 
 A Raman pulse on |1,+1⟩ → |2,+1⟩ reads these atoms as the pulse of [chapter 15](../15_raman_thermometry/README.md) reads |1,−1⟩. On the D1 line it would give <!--v:raman_along-->0.9<!--/v--> times the ⟨n⟩ of all the atoms, and on the D2 line <!--v:raman_D2-->0.7<!--/v--> times.
 
@@ -68,14 +70,22 @@ A Raman pulse on |1,+1⟩ → |2,+1⟩ reads these atoms as the pulse of [chapte
 
 ![The mean axial occupation of the cloud against the error of the field, the error of its angle, the purity of the light and the returned light](images/fig6_errors.png)
 
-*__Fig. 17.6. The tolerances of the clouds.__ ⟨n⟩ between 7 and 10 ms with every tone held. The field errs in magnitude in (a) and in angle in (b). The light has a finite extinction ratio in (c) and returns with less power in (d).*
+*__Fig. 17.6. The tolerances of the clouds.__ ⟨n⟩ between 7 and 10 ms with every tone held. The field errs in magnitude in (a) and in angle in (b). The light has a finite extinction ratio in (c). It returns with less power in (d), while the index of the EOM keeps the probe.*
 
-The two-photon resonance of the pair moves by <!--v:slope-->1.40<!--/v--> kHz/mG. On the D1 line ⟨n⟩ is at most <!--v:D1_20mG-->0.017<!--/v--> for errors up to 20 mG (Fig. 17.6a). On the D2 line it stays below 0.02 between −20 and +10 mG and is <!--v:D2_p20-->0.052<!--/v--> at +20 mG. The field must therefore hold to about 10 mG over the atoms, <!--v:uniform-->3 × 10⁻⁴<!--/v--> of its <!--v:field_D2-->29<!--/v--> G. A Helmholtz pair of 10 cm radius gives this field with <!--v:coil_turns-->320<!--/v--> ampere-turns in each coil. It is uniform to 1.2 × 10⁻⁴ within 1 cm of its center, so that the current of the coils decides. The clock pair with the second EOM tone tolerates an error of a gauss. The angle may err by <!--v:err_deg-->4<!--/v-->° on both lines.
+The two-photon resonance of the pair moves by <!--v:slope-->1.40<!--/v--> kHz/mG. On the D1 line ⟨n⟩ is at most <!--v:D1_20mG-->0.017<!--/v--> for errors up to 20 mG (Fig. 17.6a). On the D2 line it stays below 0.02 between −20 and +10 mG and is <!--v:D2_p20-->0.052<!--/v--> at +20 mG. The field must therefore hold to about 10 mG over the atoms, <!--v:uniform-->3 × 10⁻⁴<!--/v--> of its <!--v:field_D2-->29<!--/v--> G. A Helmholtz pair of 10 cm radius gives this field with <!--v:coil_turns-->320<!--/v--> ampere-turns in each coil. It is uniform to 1.2 × 10⁻⁴ within 1 cm of its center, so that the current of the coils decides. The clock pair with the second EOM tone tolerates an error of a gauss. The angle of the field may err by <!--v:err_deg-->4<!--/v-->° on both lines.
+
+The molasses needs a field near zero, so that the coils switch on while the lattice carries the atoms into the fiber. With the time constant τ of the coils and of the eddy currents around them the field settles to 10 mG after
+
+```math
+t = \tau \ln\frac{29\ \mathrm{G}}{10\ \mathrm{mG}} \approx 8\tau. \qquad (17.1)
+```
+
+The ripple of the current must also stay below <!--v:uniform-->3 × 10⁻⁴<!--/v-->, since the 20 ms period of the mains is longer than the cooling.
 
 Elliptical lattice light acts as a further field along the axis, <!--v:vector_mG-->1.7<!--/v--> mG for a Stokes parameter S₃/S₀ of 0.01 ([limitations](../../docs/LIMITATIONS.md#polarization-purity)). It follows the intensity of the lattice across the core, so that a new setting of the coils cannot remove it. The lattice beams must therefore stay linear to a few percent in S₃/S₀.
 
-The light must be as pure as for the design to build now ([chapter 14](../14_polarization/README.md)). At an extinction ratio of 20 dB ⟨n⟩ is at most <!--v:n_20dB-->0.019<!--/v--> on the D1 line and <!--v:n_20dB_D2-->0.029<!--/v--> on the D2 line, still below the clock pair. At 10 dB the cooling fails on both lines (Fig. 17.6c). The σ⁻ component takes both sublevels of the pair to m′ = 0, a second path that the dark state does not cancel. Without these transitions one atom on the axis of the D1 line cools at 10 dB as in pure light.
+The light must be as pure as for the design to build now ([chapter 14](../14_polarization/README.md)). At an extinction ratio of 20 dB ⟨n⟩ is at most <!--v:n_20dB-->0.019<!--/v--> on the D1 line and <!--v:n_20dB_D2-->0.029<!--/v--> on the D2 line. The design to build now has <!--v:clock_20dB_D2-->0.052<!--/v--> there, so that the gain on the D2 line falls to <!--v:gain_20dB_D2-->1.8<!--/v-->. At 10 dB the cooling fails on both lines (Fig. 17.6c). The σ⁻ component takes both sublevels of the pair to m′ = 0, a second path that the dark state does not cancel. Without these transitions one atom on the axis of the D1 line cools at 10 dB as in pure light.
 
-The returned light hardly matters. On the D2 line ⟨n⟩ is <!--v:D2_R008-->0.011<!--/v--> at R = 0.08, as at R = 0.5 (Fig. 17.6d), since neither repumper takes part. The clock pair with the second EOM tone rises to <!--v:clock_R008-->0.12<!--/v--> there. A fiber that transmits little of the returned light therefore does not stop this scheme.
+The returned light hardly matters. On the D2 line ⟨n⟩ is <!--v:D2_R008-->0.011<!--/v--> at R = 0.08, as at R = 0.5 (Fig. 17.6d), since neither repumper takes part. The EOM only has to drive its sideband harder, to keep the probe at its power. The clock pair with the second EOM tone rises to <!--v:clock_R008-->0.12<!--/v--> there at its settings for R = 0.5, and to <!--v:clock_R008_searched-->0.091<!--/v--> with settings searched again ([chapter 16](../16_light_powers/README.md#the-returned-light)). A fiber that transmits little of the returned light therefore does not stop this scheme.
 
 The [appendix](APPENDIX.md) holds the settings and the clouds in weaker and deeper lattices. The [validation](VALIDATION.md) compares the models.

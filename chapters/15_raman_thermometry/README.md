@@ -60,6 +60,8 @@ A test of the model therefore compares the measured areas with the computed ones
 
 Impure light moves atoms out of |1,−1⟩ ([chapter 14](../14_polarization/README.md)). At an extinction ratio of 20 dB <!--v:im_share_d2-->91<!--/v--> percent of the atoms of the D2 design stay in it, and their ⟨n⟩ is <!--v:im_over_d2-->0.9<!--/v--> times that of the cloud. On the D1 line without a pump only <!--v:im_share_d1-->31<!--/v--> percent stay, and their ⟨n⟩ is <!--v:im_over_d1-->1.4<!--/v--> times higher than the mean. The populations of the sublevels must then be measured as well.
 
+With other powers of the light and of the lattice, or from another initial temperature, the reading keeps its meaning. The atoms in |1,−1⟩ have <!--v:ad_lo_d2-->0.8<!--/v--> to <!--v:ad_hi_d2-->0.9<!--/v--> times the ⟨n⟩ of the cloud of the D2 design ([appendix](APPENDIX.md#c-the-addressed-atoms-against-the-conditions-of-the-apparatus)).
+
 ## Raman transition and optical detuning
 
 ![The background of the Raman beams and the light shift of the transition against their detuning](images/fig4_background.png)

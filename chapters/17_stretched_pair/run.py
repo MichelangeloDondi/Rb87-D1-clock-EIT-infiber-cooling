@@ -16,6 +16,7 @@
     python run.py lattice       results/lattice.json    the clouds of both lines against the power of the lattice beams
     python run.py headline      results/headline.json   the cloud of the D2 line, for the first page
     python run.py plane         results/plane.json      the cloud of the D2 line with the field tilted in the plane across the polarization of the lattice
+    python run.py across        results/across.json     the second pair on the D2 line on the axis against the angle of the field, and its cloud in a field across the fiber
     python run.py reading       results/reading.json    what the Raman pulse of chapter 15 reads on the final clouds
     python run.py clouds        results/clouds.json     the clouds of the pair along the fiber in other fields, each searched from the settings of the best one
 
@@ -437,13 +438,68 @@ def strength():
     O.save(RESULTS, "strength.json", dict(pairs=out))
 
 
+WEAK_LINE = PUMP["D2 along"]
+
+
+def _across_axis(job):
+    """as _axis on the D2 line, without and with the weak line of the second drive on |1,-1>"""
+    pair, angle, f_A, B, weak = job
+    p, steps = ST.StretchedProblem(pair, "D2", "diagonal", coherent=False, pump=WEAK_LINE if weak else None), np.array(AXIS_STEPS)
+    (p.lower if B > 0 else p.upper)[6] = np.sign(B) * FIELD_MIN_G
+    steps[6] *= abs(B)
+    x, value, record = SE.model_search(lambda y: _log_n(p, y), list(FROM) + [f_A, np.log10(par.R_MAX), B, angle], steps, p.lower, p.upper, rounds=10, tol=0.03, free=AXIS_FREE)
+    full = ST.StretchedProblem(pair, "D2", pump=WEAK_LINE if weak else None)
+    return dict(pair=pair, angle_deg=angle, weak_line=weak, x=x.tolist(), evaluations=record["evaluations"], block=float(np.exp(value)),
+                **(ST.on_axis(full, x, state=HOME) if full.accepts(x) else {}))                      # the model refuses two tones near a two-photon resonance that it treats as incoherent
+
+
+def _across_part(name, job):
+    return keep.unit(UNITS, name, [list(job), list(FROM), list(AXIS_STEPS)], lambda: _across_axis(job))
+
+
+PROBE_OUT = tuple(((1, 1), e) for e in ((2, 0), (1, 0), (0, 0)))       # the transitions of |1,+1> that the sigma- part of a probe polarized across the field drives
+
+
+def _probe_out(job):
+    """one atom on the axis at the settings of a search in linear light, with or without the transitions PROBE_OUT"""
+    line, x, off = job
+    d1.COUPLINGS_OFF = PROBE_OUT if off else ()
+    try:
+        return ST.on_axis(ST.StretchedProblem("across, linear", line), x, state=HOME)["n_10ms"]
+    finally:
+        d1.COUPLINGS_OFF = ()
+
+
+def across():
+    """the second pair on the D2 line for one atom on the axis against the angle of the field, then its cloud in linear light from its best settings there"""
+    jobs = [(pair, a, f_A, B, weak) for pair in ("across", "across, linear") for a in ANGLES[pair] for f_A in FROM_AOM_MHZ for B in (25.0, -25.0, -10.0) for weak in (False, True)]
+    with Pool(WORKERS) as pool:
+        waiting = [pool.apply_async(_across_part, ("across_%s_%g_%g_%g_%d" % (j[0].replace(", ", "_"), *j[1:]), j)) for j in jobs]
+        rows, pairs = [r for r in (q.get() for q in waiting) if "n_10ms" in r], {}
+        for name in ("across, linear",):
+            start = min((r for r in rows if r["pair"] == name), key=lambda r: r["n_10ms"])
+            make = lambda **q: ST.StretchedProblem(start["pair"], "D2", pump=WEAK_LINE if start["weak_line"] else None, **q)
+            quick, p, x, steps, tag = make(tensor="diagonal", coherent=False), make(), np.array(start["x"], float), np.array(STEPS), "across_cloud"
+            steps[6] *= abs(x[6])
+            q = EN.search_rounds([quick], x, steps, SEARCHED, SEARCH_COUNT, CAMPAIGN + " search", pool, QUICK, 5,
+                                 lambda k, compute: keep.unit(UNITS, "%s_%d" % (tag, k), [x.tolist(), steps.tolist(), start["weak_line"]], compute), p.accepts, state=HOME)
+            s = keep.unit(UNITS, tag + "_final", [q["x"], FINAL_COUNT["D2"]], lambda: {k: v for k, v in short(EN.evaluate(
+                p, [np.array(q["x"])], FINAL_COUNT["D2"], CAMPAIGN + " final", pool, state=HOME, numerics=dict(NUMERICS, batch=FINAL_COUNT["D2"] // 20))[0]).items() if k != "joint_home"})
+            pairs[name] = dict(pair=start["pair"], weak_line=start["weak_line"], x=q["x"], rounds=[r["points"][r["best"]]["n_window"] for r in q["rounds"]], **s)
+            print(name, np.round(q["x"], 3).tolist(), np.round(pairs[name]["rounds"], 4).tolist(), "<n> = %.4f +- %.4f, |1,+1> holds %.3f" % (s["n_window"], s["sem_window"], s["share_home"]), flush=True)
+        normal = lambda q: min((r for r in q if r["pair"] == "across, linear" and r["angle_deg"] == 90.0 and not r.get("weak_line")), key=lambda r: r["n_10ms"])["x"]
+        cases = [(line, normal(q), off) for line, q in (("D1", O.load(RESULTS, "axis.json")["rows"]), ("D2", rows)) for off in (False, True)]
+        test = keep.unit(UNITS, "across_test", cases, lambda: pool.map(_probe_out, cases, chunksize=1))
+    O.save(RESULTS, "across.json", dict(axis=rows, pairs=pairs, test=[dict(line=line, x=x, without=off, n_10ms=n) for (line, x, off), n in zip(cases, test)]))
+
+
 def headline():
     """the cloud that the figure of the chapters on the first page quotes, that of the D2 line"""
     q = O.load(RESULTS, "final.json")["pairs"]["D2 along"]["home"]
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what="D2 line, stretched pair"))
 
 
-STAGES = dict(axis=axis, field=field, weak=weak, light=light, search=search, refine=refine, final=final, tolerance=tolerance, second_line=second_line, numerics=numerics, clouds=clouds, strength=strength, weaker=weaker, lattice=lattice, plane=plane, reading=reading, headline=headline)
+STAGES = dict(axis=axis, field=field, weak=weak, light=light, search=search, refine=refine, final=final, tolerance=tolerance, second_line=second_line, numerics=numerics, clouds=clouds, strength=strength, weaker=weaker, lattice=lattice, plane=plane, across=across, reading=reading, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["lattice_case"]:

@@ -2,6 +2,10 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. A result that a release changes stands here with its old and its new value.
 
+## 1.6.1
+
+Chapter 17 compares both pairs at searched settings and adds the field across the fiber on the D2 line. No result changes.
+
 ## 1.6.0
 
 Chapter 18 starts five clouds from three temperatures and adds a second drive tone to the AOM. No result of the earlier chapters changes.

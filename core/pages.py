@@ -459,7 +459,7 @@ def design_content(root):
     diagonalization at the depth of the lattice, and <n> after 10 ms at both fields with the tones held at their frequencies at the optimum
     (core.manifold.run_field_fixed); the effect of the sidebands of the electro-optic modulator that the model omits (sidebands.json); and
     those of gravity along the vertical fiber (core.trap.gravity)"""
-    from . import optimize as O, structure, trap
+    from . import constants as k, optimize as O, structure, trap
     results = os.path.join(places.folder(root, "07_f1_interference"), "results")
     B0 = O.load(results, "optimum.json")["settings"]["B_G"]
     fixed = O.load(results, "field.json")["fixed"]
@@ -517,6 +517,13 @@ def design_content(root):
                   transfer_nh="%.2f" % O.load(results, "optimum_hotter.json")["nbar_start"], transfer_h=nval(tr["hotter"]),
                   own_c=nval(O.load(results, "optimum_colder.json")["n_10ms"]), own_h=nval(O.load(results, "optimum_hotter.json")["n_10ms"]))
     g = trap.gravity()
+    ld, up = trap.loading(), k.D2["wavelength_nm"]                             # the lattice above the tip of the fiber, at the molasses
+    eta = trap.lamb_dicke(wavelength_nm=up)
+    n_mol = 1.0 / np.expm1(trap.axial_frequency_kHz() / ld["compression"] / (k.KHZ_PER_UK * config.MOLASSES_TEMPERATURE_UK))
+    values.update(tip_height="%g" % config.LOADING_HEIGHT_MM, tip_w="%.0f" % ld["w_um"], tip_wider="%.1f" % ld["compression"], tip_shallower="%.0f" % ld["compression"] ** 2,
+                  tip_wz="%.0f" % (trap.axial_frequency_kHz() / ld["compression"]), tip_eta0="%.2f" % eta, tip_eta="%.2f" % (eta * np.sqrt(ld["compression"])),
+                  tip_param0="%.1f" % ((2 * eta) ** 2 * (2 * trap.thermal_occupation(config.STARTS["default"][1]) + 1)),
+                  tip_param="%.1f" % (4 * eta ** 2 * ld["compression"] * (2 * n_mol + 1)))
     values.update(gravity_site="%.2f" % g["site_kHz"], gravity_nu="%.0f" % trap.axial_frequency_kHz(), gravity_depth="%.2f" % U,
                   gravity_sag="%.1f" % g["sag_pm"], gravity_coupling="%.0f" % g["coupling_Hz"], gravity_x0="%.1f" % g["x0_nm"],
                   gravity_barrier=sci(g["barrier"], 0))
@@ -533,20 +540,19 @@ def _with_kept(left):
 # carries the sentence that says what it adds to the model and why. Planned chapters are numbered in order after the last folder.
 PARTS = (
     ("Part I. EIT cooling of one atom on the fiber axis",
-     "From the closed forms of a three-level atom to the sixteen D1 sublevels driven by the tones of one laser.",
+     "From a three-level atom to the sixteen D1 sublevels in the light of one laser.",
      (THEORY, "01_three_level", "02_lattice_motion", "03_d1_manifold", "04_eom_aom", "05_stark_zeeman")),
     ("Part II. Dark states and the magnetic field",
-     "The field along the fiber becomes a setting of the search. The second Λ system and the paths through F′ = 1 enter coherently.",
+     "The field becomes a setting, and every path of the dark state counts.",
      ("06_second_dark_state", "07_f1_interference")),
     ("Part III. A thermal cloud in the core",
-     "The atoms spread across the core, where the lattice is shallower and the cooling light weaker.",
+     "The atoms spread across the core and move through it.",
      ("08_cloud", "09_radial_motion", "10_trajectories")),
     ("Part IV. The D2 line and optical pumping",
-     "The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair, and every polarization becomes slightly elliptical.",
+     "The same light on the D2 line, a pump for |1,0⟩, then slightly elliptical light.",
      ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization")),
     ("Part V. The cloud in the laboratory",
-     "A Raman pulse reads the clouds of both lines. The returned light and the lattice then take the powers that an apparatus may give. A second pair of sublevels cools "
-     "further in a tilted field. The clouds then start from three temperatures, with one and with two drive tones on the AOM.",
+     "What a Raman pulse reads, and the clouds in the light, the lattice and the field that an apparatus gives.",
      ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature")),
     ("Part VI. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
@@ -1186,6 +1192,9 @@ def headline_content(root):
         home = q["home"]
         values.update(st_field_D2="%.0f" % abs(q["x"][6]), st_angle_D2="%.0f" % q["x"][7], st_n_D2="(%.1f ± %.1f) × 10⁻²" % (100 * home["n_10ms"], 100 * home["sem"]),
                       st_gain_D2="%.1f" % (design["n_window"] / home["n_window"]), st_round_D2="%.3f" % home["n_10ms"], st_n3_D2="%.3f" % float(np.interp(3e3, home["times_us"], home["n_t"])))
+        impure = [r["n_window"] for r in O.load(path, "tolerance.json")["pairs"]["D2 along"] if r["extinction_dB"] == 20.0]
+        if "pol_n_d2_tone_20" in worth_values:
+            values["st_gain20_D2"] = "%.1f" % (float(worth_values["pol_n_d2_tone_20"]) / float(two_figures(max(impure))))
     path = os.path.join(root, "images", "optics.json")             # the optics of the cooling light on the axis, docs/OPTICS.md
     if os.path.exists(path):
         op_values, op_blocks = optics_content(path)

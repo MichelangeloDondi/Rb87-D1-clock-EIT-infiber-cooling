@@ -36,6 +36,20 @@ The argument is weaker across the core (Fig. 1). The light shift that places the
 
 A second radio-frequency tone on the AOM brings back further probe lines, resonant with the red sideband at other distances from the axis. The probe of one line excites the atoms that another cools. In [chapter 18](../chapters/18_initial_temperature/README.md#a-second-drive-tone-on-the-aom) no cloud gains from the second tone.
 
+## Cooling inside the fiber
+
+The cooling light leaves the fiber at its tip and overlaps the atoms trapped above it. The scheme does not cool them there, for two reasons.
+
+The first is the motion. Above the tip the beams diverge. At the molasses, <!--v:tip_height-->7<!--/v--> mm above the tip, the radius of the lattice beams is <!--v:tip_w-->126<!--/v--> µm. This is <!--v:tip_wider-->6.6<!--/v--> times that of the guided mode, so that the lattice is <!--v:tip_shallower-->44<!--/v--> times shallower at the same power. Its axial frequency is <!--v:tip_wz-->45<!--/v--> kHz, and the Lamb–Dicke parameter of a 780 nm photon grows from <!--v:tip_eta0-->0.11<!--/v--> to <!--v:tip_eta-->0.29<!--/v-->. The cooling needs
+
+```math
+(2\eta)^2\left(2\langle n\rangle + 1\right) \ll 1
+```
+
+for its two counter-propagating beams. The left side is <!--v:tip_param0-->0.2<!--/v--> for the cloud in the fiber and <!--v:tip_param-->1.3<!--/v--> for the atoms at the molasses.
+
+The second is the light. The diverging beam changes its intensity along the column of atoms, so that one setting cannot serve all of them. In the fiber the guided mode keeps the light and the lattice the same along the axis.
+
 ## Atom number and final occupation
 
 A cloud cools worse than one atom on the axis, since its atoms sample the light far from the axis ([chapter 8](../chapters/08_cloud/README.md#cooling-across-the-core)). The depth of the lattice can trade atoms for a lower final occupation. Lowered before the cooling, it releases the atoms of highest radial energy. Raised again, it restores the axial frequency for the atoms that stay in the inner part of the core.

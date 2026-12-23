@@ -8,6 +8,7 @@ Fig. 15.3 (images/fig3_clouds.png): <n> of the final clouds and what the pulse r
 Fig. 15.4 (images/fig4_background.png): the background and the light shift of the Raman beams against their detuning.
 Fig. 15.5 (images/fig5_reach.png): the atoms per point that the reading needs.
 Fig. 15.6 (images/fig6_budget.png): the systematic effects in the reading.
+Fig. A15.1 (images/figA1_conditions.png): <n> of the atoms that the pulse addresses over that of the cloud, against four conditions of the apparatus.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
 """
@@ -291,6 +292,57 @@ def budget_figure(d):
     figures.save(fig, IMAGES, "fig6_budget", [os.path.join(RESULTS, n) for n in ("design.json", "clouds.json")])
 
 
+CONDITIONS = {"D2 tone": ("D2 line, second EOM tone", dict(color=style.COLOR["D2 line"], marker="s")), "D1": ("D1 line, no pump", dict(color=style.INK, marker="D", mfc="white", ls=style.DASHED))}
+
+
+def addressed():
+    """<n> of the atoms in |1,-1> over that of the cloud after 10 ms, for the clouds of CONDITIONS: {condition: {cloud: [(value, ratio)]}}, from chapters 14, 16 and 18. Every point has the
+    settings searched again at its value, but those of the purity, which hold them"""
+    there = lambda folder: os.path.join(run.ROOT, folder, "results")
+    out = {k: {} for k in ("purity", "R", "power", "start")}
+    for name in CONDITIONS:
+        rows = [r for r in O.load(there("14_polarization"), "final.json")["lines"][name] if not r["searched"]]
+        ratio = lambda r: r["ground"]["1,-1"]["n"] / r["n_10ms"]
+        out["purity"][name] = sorted([(r["extinction_dB"] or np.inf, ratio(r)) for r in rows], reverse=True)
+        pure = out["purity"][name][0][1]
+        cloud = lambda r: (r["searched"]["n_1m1"] / r["searched"]["n_10ms"])
+        out["R"][name] = sorted([(r["R"], cloud(r)) for r in O.load(there("16_light_powers"), "light.json")["clouds"][name]] + [(0.5, pure)])
+        whole = O.load(there("16_light_powers"), "whole.json")
+        rows = [(r["power_W"], cloud(dict(searched=whole["cloud"]) if name == "D2 tone" and r["power_W"] == whole["power_W"] else r)) for r in O.load(there("16_light_powers"), "power.json")["clouds"][name]
+                if name != "D2 tone" or r["power_W"] <= whole["power_W"]]
+        out["power"][name] = sorted(rows + [(0.5, pure)])
+        out["start"][name] = [(k, r["best"]["n_home"] / r["best"]["n_10ms"]) for k, r in enumerate(sorted(O.load(there("18_initial_temperature"), "starts.json")["clouds"][name],
+                                                                                                    key=lambda r: ("colder", "default", "hotter").index(r["start"])))]
+    return out
+
+
+def conditions_figure(d):
+    """the ratio of addressed() against the purity of the light, the returned light, the power of the lattice and the initial temperature"""
+    import config
+    q = addressed()
+    fig, axs = style.figure("two", 5.6, ncols=4, sharey=True)
+    fig.subplots_adjust(left=0.075, right=0.99, bottom=0.215, top=0.80, wspace=0.10)
+    for ax, key in zip(axs, q):
+        for name, (label, look) in CONDITIONS.items():
+            x = range(len(q[key][name])) if key in ("purity", "start") else [v for v, _ in q[key][name]]
+            ax.plot(x, [r for _, r in q[key][name]], lw=1.2, ms=4.2, label=label, **look)
+        ax.axhline(1.0, color=style.LIGHT, lw=style.FRAME_PT, zorder=0)
+    dB = [v for v, _ in q["purity"]["D2 tone"]]
+    axs[0].set_xticks(range(len(dB)), ["pure" if np.isinf(v) else "%g" % v for v in dB])
+    axs[0].set(xlabel="extinction ratio (dB)", ylabel="⟨n⟩, addressed / all atoms", ylim=(0, 1.6))
+    axs[1].set(xlabel="returned fraction R", xlim=(0.03, 0.55), xticks=(0.1, 0.3, 0.5))
+    axs[2].set_xscale("log")
+    axs[2].set_xticks([v for v, _ in q["power"]["D1"]], ["%g" % v for v, _ in q["power"]["D1"]])
+    axs[2].xaxis.set_minor_formatter(style.plt.NullFormatter())
+    axs[2].set(xlabel="lattice beam power (W)", xlim=(0.21, 2.4))
+    axs[3].set_xticks(range(3), ["%.0f/%.0f" % config.STARTS[s] for s in ("colder", "default", "hotter")])
+    axs[3].set(xlabel="initial temperature (µK)", xlim=(-0.35, 2.35))
+    for ax, letter in zip(axs, "abcd"):
+        style.panel(ax, letter, x=-0.04, y=1.04)
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper center", ncol=2, frameon=False, fontsize=style.TICK_PT, columnspacing=1.8, handlelength=2.2)
+    figures.save(fig, IMAGES, "figA1_conditions", [])
+
+
 # the pages -----------------------------------------------------------------------------------------------------------------------------------
 def page_values(d):
     """the numbers that the pages quote: those of core.pages.thermometry_content, the highest transfers of Fig. 15.2, and the atoms in |1,-1> of the impure clouds of chapter 14"""
@@ -303,6 +355,9 @@ def page_values(d):
     for k, name in (("d1", "D1"), ("d2", "D2 tone")):
         r = next(r for r in lines[name] if r["extinction_dB"] == 20.0 and not r["searched"])
         v["im_share_" + k], v["im_over_" + k] = "%.0f" % (100 * r["ground"]["1,-1"]["pop"]), "%.1f" % (r["ground"]["1,-1"]["n"] / r["n_10ms"])
+    q = addressed()
+    every = lambda name: [r for key in ("R", "power", "start") for _, r in q[key][name]]
+    v.update(ad_lo_d2="%.1f" % min(every("D2 tone")), ad_hi_d2="%.1f" % max(every("D2 tone")), ad_lo_d1="%.1f" % min(every("D1")), ad_hi_d1="%.1f" % max(every("D1")))
     return v
 
 
@@ -315,6 +370,6 @@ def page_content():
 if __name__ == "__main__":
     data = load("design", "clouds", "spectra")
     setup_figure()
-    for draw in (spectra_figure, clouds_figure, background_figure, reach_figure, budget_figure):
+    for draw in (spectra_figure, clouds_figure, background_figure, reach_figure, budget_figure, conditions_figure):
         draw(data)
     pages.sync_all(HERE, page_content())
