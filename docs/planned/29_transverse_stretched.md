@@ -1,4 +1,4 @@
-# 30. Transverse stretched Λ system
+# 29. Transverse stretched Λ system
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

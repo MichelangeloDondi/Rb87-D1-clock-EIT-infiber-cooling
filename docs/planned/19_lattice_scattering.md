@@ -1,4 +1,4 @@
-# 18. Photon scattering from the lattice
+# 19. Photon scattering from the lattice
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
@@ -22,7 +22,7 @@ The base is [chapter 10](../../chapters/10_trajectories/README.md). Rayleigh and
 
 ## Experimental decision
 
-Whether 500 mW per beam leaves the cooling free of the lattice. Also the margin left for [Lattice power](27_lattice_power.md) and [Shorter lattice wavelength](29_shorter_lattice_wavelength.md), since the rate grows with the intensity and as the lattice approaches the lines. The test uses atoms prepared in F = 1 and held with the cooling light off. It reads their heating by sideband thermometry and the population that appears in F = 2, over times long against 10 ms. It needs no change of the apparatus.
+Whether 500 mW per beam leaves the cooling free of the lattice. Also the margin left for [Lattice power](../../chapters/16_light_powers/README.md) and [Shorter lattice wavelength](28_shorter_lattice_wavelength.md), since the rate grows with the intensity and as the lattice approaches the lines. The test uses atoms prepared in F = 1 and held with the cooling light off. It reads their heating by sideband thermometry and the population that appears in F = 2, over times long against 10 ms. It needs no change of the apparatus.
 
 ## References
 

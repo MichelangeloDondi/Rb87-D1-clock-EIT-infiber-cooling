@@ -1,7 +1,7 @@
 # Appendix 15. The noise of the lattice and other measurements
 
 <!-- begin nav -->
-[← 14. Polarization purity](../14_polarization/README.md) · [15. Raman thermometry](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 14. Polarization purity](../14_polarization/README.md) · [15. Raman thermometry](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [16. Returned light and lattice power →](../16_light_powers/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

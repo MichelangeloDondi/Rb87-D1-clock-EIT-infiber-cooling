@@ -80,6 +80,6 @@ Equations (T.49) and (T.52) give an estimate of ⟨n⟩ after 10 ms for the thre
 
 On the D1 line the best second tone is weak. With ξ = <!--v:pt_xi_d1-->0.3<!--/v--> and lines <!--v:pt_gap_d1-->70<!--/v--> kHz lower it reduces ⟨n⟩ by <!--v:pt_gain_d1-->17<!--/v--> percent at 200/30 µK. At 400/60 µK it gains <!--v:pt_gain_d1_hot-->19<!--/v--> percent, with ξ = <!--v:pt_xi_d1_hot-->0.3<!--/v--> and lines <!--v:pt_gap_d1_hot-->100<!--/v--> kHz lower. The hotter cloud gains slightly more, since more of its atoms stay outside the circle. On the D2 line no second tone lowers ⟨n⟩.
 
-The estimate leaves out the leaks from the clock pair, which make every scattered photon more expensive. The gain of the real atom is therefore expected to be smaller. A computation of the moving cloud with the beat is [planned](../docs/planned/38_two_aom_tones.md).
+The estimate leaves out the leaks from the clock pair, which make every scattered photon more expensive. The gain of the real atom is therefore expected to be smaller. A computation of the moving cloud with the beat is [planned](../docs/planned/37_two_aom_tones.md).
 
 **Discussion.** The spread of ε(r) over the core against the width γ₊ decides whether a second tone can help. On the D1 line the spread is <!--v:pt_spread_d1-->3.0<!--/v--> times the width on the axis, on the D2 line <!--v:pt_spread_d2-->1.2<!--/v--> times. Where one probe covers the core, a second one only adds scattering.

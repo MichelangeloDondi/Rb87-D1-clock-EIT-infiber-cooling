@@ -1,4 +1,4 @@
-# 29. Shorter lattice wavelength
+# 28. Shorter lattice wavelength
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
@@ -14,7 +14,7 @@ In a site of depth U and lattice wave number k_t, and in the two-level estimate 
 \hbar\omega_z = 2\left(U E_r\right)^{1/2}, \qquad E_r = \frac{(\hbar k_t)^2}{2m}, \qquad \hbar\Gamma_\mathrm{sc} \simeq \frac{\Gamma}{|\Delta_t|}U. \qquad (P1)
 ```
 
-At the same depth a shorter wavelength raises ω_z in proportion to k_t. Then η falls and the sidebands are better resolved against Γ ([Sect. T.7 of the theory](../../theory/motion.md#t7-the-trapped-atom-and-its-motional-sidebands)). Closer to the lines the polarizability grows, so less power gives the same depth. However, the scattering per unit depth grows as 1/|Δ_t| ([Photon scattering from the lattice](18_lattice_scattering.md)). Two effects depend on the polarizability of 5P₁/₂ at the new wavelength [2]. One is the Stark shift of the D1 line, which spreads the detuning across the core ([chapter 8](../../chapters/08_cloud/README.md#the-dressed-states-across-the-core)). The other is the push on the excited state ([Anti-trapped excited state](39_anti_trapped_excited_state.md)). The ground polarizability depends on F. This dependence shifts the ground hyperfine interval by −0.67 kHz at 1064 nm ([Sect. T.19](../../theory/d1_line.md#t19-the-light-shifts-of-the-lattice)). It grows as the lattice approaches the lines. It moves the two-photon resonance of the clock pair with the local depth. The fiber must also guide the new wavelength.
+At the same depth a shorter wavelength raises ω_z in proportion to k_t. Then η falls and the sidebands are better resolved against Γ ([Sect. T.7 of the theory](../../theory/motion.md#t7-the-trapped-atom-and-its-motional-sidebands)). Closer to the lines the polarizability grows, so less power gives the same depth. However, the scattering per unit depth grows as 1/|Δ_t| ([Photon scattering from the lattice](19_lattice_scattering.md)). Two effects depend on the polarizability of 5P₁/₂ at the new wavelength [2]. One is the Stark shift of the D1 line, which spreads the detuning across the core ([chapter 8](../../chapters/08_cloud/README.md#the-dressed-states-across-the-core)). The other is the push on the excited state ([Anti-trapped excited state](38_anti_trapped_excited_state.md)). The ground polarizability depends on F. This dependence shifts the ground hyperfine interval by −0.67 kHz at 1064 nm ([Sect. T.19](../../theory/d1_line.md#t19-the-light-shifts-of-the-lattice)). It grows as the lattice approaches the lines. It moves the two-photon resonance of the clock pair with the local depth. The fiber must also guide the new wavelength.
 
 ## Numerical protocol
 

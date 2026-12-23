@@ -85,7 +85,7 @@ One atom on the axis of the D1 line cools to ⟨n⟩ = <!--v:concept_n10-->5.2 �
 
 ## Main assumptions
 
-Several properties of the loaded fiber are not yet measured. Fig. 13 changes each of them in turn. The returned power weighs most on the design to build now. With half of it ⟨n⟩ rises by <!--v:tone_R25_d2-->59<!--/v--> percent. The model system asks for the purest light, and an extinction ratio of 20 dB raises its ⟨n⟩ by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v--> ([chapter 14](chapters/14_polarization/README.md)). [Limitations](docs/LIMITATIONS.md#main-assumptions) gives a test of each assumption.
+Several properties of the loaded fiber are not yet measured. Fig. 13 changes each of them in turn. The returned power weighs most on the design to build now. With half of it ⟨n⟩ rises by <!--v:tone_R25_d2-->59<!--/v--> percent, and by <!--v:lp_rise_R25-->43<!--/v--> percent once the settings are searched again ([chapter 16](chapters/16_light_powers/README.md)). The model system asks for the purest light, and an extinction ratio of 20 dB raises its ⟨n⟩ by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v--> ([chapter 14](chapters/14_polarization/README.md)). [Limitations](docs/LIMITATIONS.md#main-assumptions) gives a test of each assumption.
 
 ![The change of the mean axial occupation when one assumption on the apparatus or on the start changes](images/assumptions.png)
 
@@ -93,7 +93,7 @@ Several properties of the loaded fiber are not yet measured. Fig. 13 changes eac
 
 ## Chapters
 
-The theory and <!--v:done_count-->fifteen<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
+The theory and <!--v:done_count-->sixteen<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](images/chapters.png)
 
@@ -112,9 +112,13 @@ The theory and <!--v:done_count-->fifteen<!--/v--> chapters are done. Each chapt
 
 [8. Frozen three-dimensional cloud](chapters/08_cloud/README.md) · [9. Radial motion](chapters/09_radial_motion/README.md) · [10. Quantum trajectories](chapters/10_trajectories/README.md)
 
-**Part IV. The D2 line and optical pumping.** The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair, and every polarization becomes slightly elliptical. A Raman pulse reads the clouds of both lines.
+**Part IV. The D2 line and optical pumping.** The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair, and every polarization becomes slightly elliptical.
 
-[11. The D2 line](chapters/11_d2_line/README.md) · [12. Optical pumping with an additional laser](chapters/12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](chapters/13_second_drive/README.md) · [14. Polarization purity](chapters/14_polarization/README.md) · [15. Raman thermometry](chapters/15_raman_thermometry/README.md)
+[11. The D2 line](chapters/11_d2_line/README.md) · [12. Optical pumping with an additional laser](chapters/12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](chapters/13_second_drive/README.md) · [14. Polarization purity](chapters/14_polarization/README.md)
+
+**Part V. The cloud in the laboratory.** A Raman pulse reads the clouds of both lines. The returned light and the lattice then take the powers that an apparatus may give.
+
+[15. Raman thermometry](chapters/15_raman_thermometry/README.md) · [16. Returned light and lattice power](chapters/16_light_powers/README.md)
 <!-- end chapters -->
 
 The [planned chapters](docs/planned/README.md) add the effects that the model still omits and compare other cooling schemes.
@@ -145,7 +149,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.3.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.4.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

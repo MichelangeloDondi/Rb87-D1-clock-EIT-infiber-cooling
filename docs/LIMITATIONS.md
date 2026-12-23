@@ -34,7 +34,7 @@ Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahert
 
 ### Light across the core
 
-In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. Two or three tones on the AOM would follow the light shift across the core ([planned](planned/38_two_aom_tones.md)). Beams with flat profiles would make it uniform ([planned](planned/22_flat_one_beam.md)).
+In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. Two or three tones on the AOM would follow the light shift across the core ([planned](planned/37_two_aom_tones.md)). Beams with flat profiles would make it uniform ([planned](planned/22_flat_one_beam.md)).
 
 ### Field noise
 
@@ -54,7 +54,7 @@ Fig. 2 changes one number of the apparatus or of the start at a time. It does so
 
 *__Fig. 2. The weight of each assumption on four clouds.__ ⟨n⟩ between 7 and 10 ms over its value for the design, when one assumption changes, with the atoms lost in the 10 ms of cooling at the right. (a and c) The second tone on the EOM at the clock field. (b) The D2 line at high field. (d) The D1 line near zero field.*
 
-With the second tone on the D2 line, half of the returned light raises ⟨n⟩ by <!--v:tone_R25_d2-->59<!--/v--> percent and a fifth of it by <!--v:tone_R10_d2-->205<!--/v--> percent. The laser then needs a larger index of the EOM for the same probe, and the F = 2 repumper weakens. Over the four clouds half of the returned light costs <!--v:R25_range-->14 to 59<!--/v--> percent. The other settings are those found at R = 0.5, so that a new search at each R would recover a part of the rise.
+With the second tone on the D2 line, half of the returned light raises ⟨n⟩ by <!--v:tone_R25_d2-->59<!--/v--> percent and a fifth of it by <!--v:tone_R10_d2-->205<!--/v--> percent. The laser then needs a larger index of the EOM for the same probe, and the F = 2 repumper weakens. Over the four clouds half of the returned light costs <!--v:R25_range-->14 to 59<!--/v--> percent. The other settings are those found at R = 0.5. A new search at each R recovers a part of the rise ([chapter 16](../chapters/16_light_powers/README.md#the-returned-light)).
 
 The mode of the fiber was measured at <!--v:guided_radius-->18.7 ± 0.8<!--/v--> µm for 1064 nm ([apparatus](APPARATUS.md#the-guided-mode)), and the clouds take 19 µm for all the light. At 780 to 795 nm the radius is expected to be close to that value, since the guided mode of a hollow core follows its diameter. A radius of 17 or 21 µm changes ⟨n⟩ by at most <!--v:tone_radius-->48<!--/v--> percent with the second tone and <!--v:case_radius-->13<!--/v--> percent without a pump.
 
@@ -78,7 +78,7 @@ The backward beam returns the fraction R of the forward power. Every optimum of 
 R = 0.85 \times 0.85 \times 0.70 = 0.51
 ```
 
-None of the three has been measured with the cooling light. A probe separated from the control before the fiber needs no back-reflection ([planned](planned/25_separated_probe_control.md)).
+None of the three has been measured with the cooling light. The fiber in the vacuum chamber transmitted about 20 percent of the 1064 nm light at the last measurement, both couplings included. If one coupling caused all of this loss, R would be 0.14. [Chapter 16](../chapters/16_light_powers/README.md) follows the clouds down to R = 0.08. A probe separated from the control before the fiber needs no back-reflection ([planned](planned/25_separated_probe_control.md)).
 
 ### Polarization purity
 

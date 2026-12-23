@@ -1,0 +1,237 @@
+"""The computations of chapter 16. Each stage writes files in results/, which plots.py and checks.py read:
+
+    python run.py light         results/light.json     three clouds against the fraction R of the forward light that returns to the atoms, with the settings searched again
+                                                        at each value, and with those of the design held
+    python run.py power         results/power.json     the first and the last of them against the power of the two lattice beams
+    python run.py whole         results/whole.json     the cloud of the design in a deeper lattice searched once more, with the whole tensor light shift and with the field free
+    python run.py tensor        results/tensor.json    the same cloud before that search, with the whole tensor light shift and with its diagonal part alone
+    python run.py headline      results/headline.json  the cloud at the lowest R that the present fiber may give, for the first page
+    python run.py cause         results/cause.json     the cloud of the design at a low R with one of the two repumpers, or both, at its power for R = 0.5
+
+The clouds are those of the chapters before: the second tone on the EOM on both lines (chapter 13) and the D1 line without a pump (chapter 10). A search is that of
+core.ensemble.search_rounds and starts from the settings that the value next to it, closer to the design, has reached. On the D2 line it uses the block model, whose
+trajectories are three times faster, and the final clouds hold the whole tensor light shift. The power of the lattice is a parameter of config.py.
+Each of its values therefore runs in processes that set it before anything else is imported. RUN_WORKERS sets the number of processes (default 10).
+"""
+import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+import json
+import subprocess
+import sys
+from dataclasses import dataclass, fields, replace
+from multiprocessing import Pool
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.dirname(ROOT))
+import config                                                      # noqa: E402
+
+DESIGN_W = config.TRAP_POWER_W
+config.TRAP_POWER_W = float(os.environ.get("LATTICE_POWER_W", DESIGN_W))          # the power of each lattice beam in this process and in its workers
+import numpy as np                                                 # noqa: E402
+from core import ensemble as EN, keep, optics as OP, optimize as O, pumping as PU, trap          # noqa: E402
+
+RESULTS, UNITS = os.path.join(HERE, "results"), os.path.join(HERE, "units")
+WORKERS = int(os.environ.get("RUN_WORKERS", "10"))
+CAMPAIGN = "chapter 15"                                            # the name from which the random numbers of these clouds derive
+CLOUDS = ("D2 tone", "D1 tone", "D1")                              # the design to build now, the same light on the D1 line, and the D1 line without a pump
+LIGHT_R = (0.35, 0.25, 0.15, 0.08)                                 # below the 0.5 of the design
+POWER_W = ((1.0, 2.0), (0.25,))                                    # of each lattice beam, away from the 0.5 W of the design in both directions
+SEARCH_COUNT, FINAL_COUNT = {"D1": 1100, "D2": 1100}, {"D1": 4400, "D2": 2200}
+STEPS = (0.08, 0.1, 20.0, 15.0, 25.0, 0.0, 0.2, 5.0, 0.25)         # of a round, those of chapter 14: Delta, the probe ratio, epsilon, delta_eff, f_A, R, the field, and the
+SEARCHED = {"D2 tone": (0, 1, 2, 3, 8), "D1 tone": (0, 1, 2, 3, 8), "D1": (0, 1, 2, 3)}          # detuning and the Rabi frequency of the pump. Those that move
+ROUNDS = 3
+
+
+def problem(name, tensor=None):
+    """the problem of a cloud, on the D2 line with the whole tensor light shift unless tensor asks for the block model"""
+    return PU.PumpProblem(name[:2], "eom", tensor=tensor) if "tone" in name else EN.problem(name, tensor)
+
+
+def design(name):
+    """the settings of the cloud in its chapter"""
+    if name == "D1":
+        return np.array(O.load(os.path.join(ROOT, "10_trajectories", "results"), "optimum.json")["refinement"]["x"], float)[:7]
+    rows = O.load(os.path.join(ROOT, "13_second_drive", "results"), "final.json")["lines"][name[:2]]["rows"]
+    return np.array(next(r["x"] for r in rows if r["name"].startswith("second tone")), float)
+
+
+def numerics(name, count):
+    """the parameters of the trajectories of a final cloud, in batches that keep every process busy"""
+    return dict(EN.FAST_TENSOR if name[:2] == "D2" else EN.FAST, batch=count // 10)
+
+
+def short(s):
+    """the numbers of a final cloud, with the share and the <n> of its atoms in |1,-1> and their axial levels in each ring of the core, which the Raman pulse of chapter 15
+    reads"""
+    home = s["ground"]["1,-1"]
+    return dict({k: s[k] for k in ("n_window", "sem_window", "n_10ms", "sem", "lost_10ms", "P0", "photons")}, share_1m1=home["pop"], n_1m1=home["n"],
+                joint_1m1=[[float("%.3g" % v) for v in ring] for ring in s["joint"]["1,-1"]])
+
+
+def settle(name, label, x, pool):
+    """the settings searched from x, and the final cloud there and at the settings of the design with the R of x, all at the lattice power of this process"""
+    line, x = name[:2], np.array(x, float)
+    p, quick = problem(name), problem(name, "diagonal")
+    tag = "%s_%s" % (name.replace(" ", "_"), label)
+    steps = np.array(STEPS)[:len(x)]
+    q = EN.search_rounds([quick], x, steps, SEARCHED[name], SEARCH_COUNT[line], CAMPAIGN + " search", pool, dict(EN.FAST, batch=SEARCH_COUNT[line] // 2), ROUNDS,
+                         lambda k, compute: keep.unit(UNITS, "search_%s_%d" % (tag, k), [x.tolist(), steps.tolist()], compute), getattr(quick, "accepts", lambda y: True))
+    held = design(name)
+    held[5] = x[5]
+    points = [np.array(q["x"]), held]
+    out = keep.unit(UNITS, "final_%s" % tag, [[y.tolist() for y in points], FINAL_COUNT[line]], lambda: [short(s) for s in EN.evaluate(
+        p, points, FINAL_COUNT[line], CAMPAIGN + " final", pool, numerics=numerics(name, FINAL_COUNT[line]))])
+    return dict(x=q["x"], rounds=len(q["rounds"]), searched=out[0], held=out[1], depth_uK=float(trap.depth_uK()), axial_kHz=float(trap.axial_frequency_kHz()))
+
+
+def light(names=CLOUDS):
+    out = {}
+    with Pool(WORKERS) as pool:
+        for name in names:
+            x, rows = design(name), []
+            for R in LIGHT_R:
+                x[5] = np.log10(R)
+                rows.append(dict(R=R, **settle(name, "R%g" % R, x, pool)))
+                x = np.array(rows[-1]["x"])
+                print(name, "R = %g" % R, "searched %.4f, held %.4f" % (rows[-1]["searched"]["n_window"], rows[-1]["held"]["n_window"]), flush=True)
+            out[name] = rows
+    save("light.json", out)
+
+
+def save(name, out):
+    """writes the clouds out into results/NAME beside those that this run did not compute"""
+    path = os.path.join(RESULTS, name)
+    before = O.load(RESULTS, name)["clouds"] if os.path.exists(path) else {}
+    O.save(RESULTS, name, dict(search_count=SEARCH_COUNT, final_count=FINAL_COUNT, clouds={**before, **out}))
+
+
+def power(names=("D2 tone", "D1")):
+    out = {}
+    for name in names:
+        rows = []
+        for way in POWER_W:
+            x = design(name).tolist()
+            for P in way:
+                r = subprocess.run([sys.executable, os.path.abspath(__file__), "power_case"], capture_output=True, text=True, cwd=HERE,
+                                   env=dict(os.environ, LATTICE_POWER_W="%g" % P, LATTICE_CASE=json.dumps([name, x])))
+                if r.returncode:
+                    sys.exit(r.stderr[-2000:])
+                rows.append(dict(power_W=P, **json.loads(r.stdout.strip().splitlines()[-1])))
+                x = rows[-1]["x"]
+                print(name, "%g W" % P, "searched %.4f, held %.4f" % (rows[-1]["searched"]["n_window"], rows[-1]["held"]["n_window"]), flush=True)
+        out[name] = sorted(rows, key=lambda q: q["power_W"])
+    save("power.json", out)
+
+
+def power_case():
+    name, x = json.loads(os.environ["LATTICE_CASE"])
+    with Pool(WORKERS) as pool:
+        print(json.dumps(settle(name, "P%g" % config.TRAP_POWER_W, x, pool)))
+
+
+@dataclass(frozen=True)
+class Changed(OP.TwoTone):
+    """the settings of the second tone on the EOM with the Rabi frequency of the tones named in factors, pairs (name, factor), multiplied. The probe follows the light shifts"""
+    factors: tuple = ()
+
+    def lines(self, *args):
+        out, modulators = super().lines(*args)
+        factor = dict(self.factors)
+        return [replace(t, rabi0_MHz=factor.get(t.name, 1.0) * t.rabi0_MHz) for t in out], modulators
+
+
+class ChangedProblem(PU.PumpProblem):
+    def __init__(self, line, factors):
+        super().__init__(line, "eom")
+        self.factors = tuple(factors)
+
+    def _settings(self, x):
+        s = super()._settings(x)
+        return Changed(**{f.name: getattr(s, f.name) for f in fields(s)}, factors=self.factors)
+
+
+CAUSE_R = 0.15
+CAUSES = (("every tone", ()), ("F = 1 repumper as at R = 0.5", ("F = 1 repumper",)), ("F = 2 repumper as at R = 0.5", ("F = 2 repumper",)),
+          ("both as at R = 0.5", ("F = 1 repumper", "F = 2 repumper")))
+
+
+def cause():
+    x, ratio = design("D2 tone"), np.sqrt(CAUSE_R / 0.5)
+    x[5] = np.log10(CAUSE_R)
+    factor = {"F = 1 repumper": ratio, "F = 2 repumper": 1 / ratio}          # their amplitudes are Omega_p / R^(1/2) and Omega_c R^(1/2)
+    points = [(ChangedProblem("D2", [(n, factor[n]) for n in names]), x) for _, names in CAUSES]
+    with Pool(WORKERS) as pool:
+        out = keep.unit(UNITS, "cause", [x.tolist(), CAUSES, FINAL_COUNT["D2"]], lambda: [short(s) for s in EN.evaluate(
+            None, points, FINAL_COUNT["D2"], CAMPAIGN + " final", pool, numerics=numerics("D2", FINAL_COUNT["D2"]))])
+    for (name, _), q in zip(CAUSES, out):
+        print("%-32s <n> = %.4f +- %.4f, |1,-1> holds %.3f" % (name, q["n_window"], q["sem_window"], q["share_1m1"]), flush=True)
+    O.save(RESULTS, "cause.json", dict(R=CAUSE_R, x=x.tolist(), rows=[dict(name=name, tones=names, **{k: v for k, v in q.items() if k != "joint_1m1"}) for (name, names), q in zip(CAUSES, out)]))
+
+
+TENSOR_W = 1.0
+WHOLE_COUNT, WHOLE_STEPS = 600, (0.08, 0.1, 20.0, 15.0, 25.0, 0.0, 3.0, 5.0, 0.25)          # one round in the whole model, with the field free in steps of 3 G
+
+
+def whole():
+    """one more round of the search at TENSOR_W per beam from the settings of the block model, with the whole tensor light shift of 5P3/2, and the final cloud where it ends"""
+    x = next(r["x"] for r in O.load(RESULTS, "power.json")["clouds"]["D2 tone"] if r["power_W"] == TENSOR_W)
+    r = subprocess.run([sys.executable, os.path.abspath(__file__), "whole_case"], capture_output=True, text=True, cwd=HERE, env=dict(os.environ, LATTICE_POWER_W="%g" % TENSOR_W, LATTICE_CASE=json.dumps(x)))
+    if r.returncode:
+        sys.exit(r.stderr[-2000:])
+    out = json.loads(r.stdout.strip().splitlines()[-1])
+    O.save(RESULTS, "whole.json", dict(power_W=TENSOR_W, start=x, search_count=WHOLE_COUNT, final_count=FINAL_COUNT["D2"], **out))
+    print("%g W: <n> = %.4f +- %.4f, lost %.3f" % (TENSOR_W, out["cloud"]["n_window"], out["cloud"]["sem_window"], out["cloud"]["lost_10ms"]), np.round(out["x"], 3).tolist(), flush=True)
+
+
+def whole_case():
+    p, x = problem("D2 tone"), np.array(json.loads(os.environ["LATTICE_CASE"]), float)
+    with Pool(WORKERS) as pool:
+        q = EN.search_rounds([p], x, np.array(WHOLE_STEPS), (0, 1, 2, 3, 6, 8), WHOLE_COUNT, CAMPAIGN + " search", pool, dict(EN.FAST_TENSOR, batch=WHOLE_COUNT // 5), 1,
+                             lambda k, compute: keep.unit(UNITS, "whole_%d" % k, [x.tolist(), WHOLE_STEPS], compute), p.accepts)
+        cloud = keep.unit(UNITS, "whole_final", [q["x"], FINAL_COUNT["D2"]], lambda: short(EN.evaluate(
+            p, [np.array(q["x"])], FINAL_COUNT["D2"], CAMPAIGN + " final", pool, numerics=numerics("D2 tone", FINAL_COUNT["D2"]))[0]))
+    print(json.dumps(dict(x=q["x"], difference=q["rounds"][-1]["difference"], difference_sem=q["rounds"][-1]["difference_sem"], cloud=cloud)))
+
+
+def tensor():
+    """the cloud of the design at TENSOR_W per beam, at its searched settings, with the whole tensor light shift of 5P3/2 and with its diagonal part alone, on the same atoms"""
+    x = next(r["x"] for r in O.load(RESULTS, "power.json")["clouds"]["D2 tone"] if r["power_W"] == TENSOR_W)
+    r = subprocess.run([sys.executable, os.path.abspath(__file__), "tensor_case"], capture_output=True, text=True, cwd=HERE, env=dict(os.environ, LATTICE_POWER_W="%g" % TENSOR_W, LATTICE_CASE=json.dumps(x)))
+    if r.returncode:
+        sys.exit(r.stderr[-2000:])
+    out = json.loads(r.stdout.strip().splitlines()[-1])
+    O.save(RESULTS, "tensor.json", dict(power_W=TENSOR_W, x=x, **out))
+    print("%g W: <n> = %.4f +- %.4f with the whole tensor light shift, %.4f +- %.4f with its diagonal part" % (
+        TENSOR_W, out["full"]["n_window"], out["full"]["sem_window"], out["diagonal"]["n_window"], out["diagonal"]["sem_window"]), flush=True)
+
+
+def tensor_case():
+    x, num = json.loads(os.environ["LATTICE_CASE"]), dict(EN.FAST_TENSOR, batch=FINAL_COUNT["D2"] // 10)
+    keys = ("n_window", "sem_window", "n_10ms", "sem", "lost_10ms", "P0", "photons")
+    with Pool(WORKERS) as pool:
+        print(json.dumps({kind: {k: s[k] for k in keys} for kind in ("full", "diagonal") for s in EN.evaluate(
+            problem("D2 tone", None if kind == "full" else kind), [np.array(x)], FINAL_COUNT["D2"], CAMPAIGN + " final", pool, numerics=num)}))
+
+
+def headline():
+    """the cloud that the figure of the chapters on the first page quotes: the design with the little light that the present fiber would return"""
+    q = next(r["searched"] for r in O.load(RESULTS, "light.json")["clouds"]["D2 tone"] if r["R"] == CAUSE_R)
+    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%%s at R = %g" % CAUSE_R, start="default", what="D2 line, second tone on the EOM, R = %g" % CAUSE_R))
+
+
+STAGES = dict(light=light, power=power, cause=cause, tensor=tensor, whole=whole, headline=headline)
+
+if __name__ == "__main__":
+    if sys.argv[1:] in (["power_case"], ["tensor_case"], ["whole_case"]):
+        dict(power_case=power_case, tensor_case=tensor_case, whole_case=whole_case)[sys.argv[1]]()
+    else:
+        for name in sys.argv[1:] or list(STAGES):
+            print(name, flush=True)
+            if ":" in name:                                       # one cloud of a stage: light:D2_tone
+                name, arg = name.split(":")
+                STAGES[name]((arg.replace("_", " "),))
+            else:
+                STAGES[name]()

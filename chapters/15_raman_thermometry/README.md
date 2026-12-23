@@ -1,7 +1,7 @@
 # 15. Raman thermometry
 
 <!-- begin nav -->
-[← 14. Polarization purity](../14_polarization/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 14. Polarization purity](../14_polarization/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [16. Returned light and lattice power →](../16_light_powers/README.md)
 <!-- end nav -->
 
 The chapters before predict the mean axial occupation ⟨n⟩ of the atoms in the lattice inside the fiber. Inside the core the cloud cannot be imaged after a free expansion. Raman sideband spectroscopy reads ⟨n⟩ in the trap instead [1, 2]. Inside a hollow-core fiber it has read ⟨n⟩ = 0.25 after Raman sideband cooling [3]. This chapter designs the measurement for the apparatus. It computes the spectra that both lines should give, and what the pulse reads of every final cloud.

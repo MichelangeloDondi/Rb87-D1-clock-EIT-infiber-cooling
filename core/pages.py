@@ -542,30 +542,30 @@ PARTS = (
      "The atoms spread across the core, where the lattice is shallower and the cooling light weaker.",
      ("08_cloud", "09_radial_motion", "10_trajectories")),
     ("Part IV. The D2 line and optical pumping",
-     "The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair, and every polarization becomes slightly elliptical. A Raman pulse reads "
-     "the clouds of both lines.",
-     ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization", "15_raman_thermometry")),
-    ("Part V. Additional coupling mechanisms",
+     "The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair, and every polarization becomes slightly elliptical.",
+     ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization")),
+    ("Part V. The cloud in the laboratory",
+     "A Raman pulse reads the clouds of both lines. The returned light and the lattice then take the powers that an apparatus may give.",
+     ("15_raman_thermometry", "16_light_powers")),
+    ("Part VI. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
      "decay channels to the scattering of the lattice light.",
      (("Interference of the decay channels", "decay_interference"),
       ("The other sidebands of the EOM", "modulator_sidebands"),
       ("Photon scattering from the lattice", "lattice_scattering"))),
-    ("Part VI. Engineering the light and the trap",
-     "The first two chapters vary the initial temperature of the cloud and the back-reflection of the cooling light, which no "
-     "measurement fixes yet. Each later one changes one element of the apparatus, first the light and then the trap.",
+    ("Part VII. Engineering the light and the trap",
+     "The first chapter varies the initial temperature of the cloud, which no measurement fixes yet. Each later one changes one element of the apparatus, first the light and then "
+     "the trap.",
      (("Initial temperature of the cloud", "initial_temperature"),
-      ("Back-reflection of the cooling light", "back_reflection"),
       ("The measured guided mode", "measured_mode"),
       ("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
       ("Probe and control separated before the fiber", "separated_probe_control"),
       ("Fiber with a 10 µm mode", "fiber_10um"),
-      ("Lattice power", "lattice_power"),
       ("Lattice in the LP02 mode", "lattice_lp02"),
       ("Shorter lattice wavelength", "shorter_lattice_wavelength"))),
-    ("Part VII. Alternative cooling schemes and subsequent manipulation",
+    ("Part VIII. Alternative cooling schemes and subsequent manipulation",
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
      (("Transverse stretched Λ system", "transverse_stretched"),
@@ -576,7 +576,7 @@ PARTS = (
       ("Cesium on the D1 line", "cs"),
       ("Delta-kick cooling", "delta_kick"),
       ("Comparison with free space and with other fiber experiments", "comparisons"))),
-    ("Part VIII. Refinements of the reference design",
+    ("Part IX. Refinements of the reference design",
      "From chapter 10. Two or three tones on the acousto-optic modulator may bring the cloud closer to one atom on the axis. The excited state, "
      "which the lattice repels, moves in its own potential.",
      (("Two tones on the AOM", "two_aom_tones"),
@@ -1178,6 +1178,11 @@ def headline_content(root):
     path = os.path.join(places.folder(root, "15_raman_thermometry"), "results", "design.json")        # the Raman thermometry of chapter 15
     if os.path.exists(path):
         values.update({k: v for k, v in thermometry_content(path).items() if k in ("th_atoms_now", "th_clouds_now", "th_precision")})
+    path = os.path.join(places.folder(root, "16_light_powers"), "results")        # the cloud of the design with half of its returned light, searched again
+    if os.path.exists(os.path.join(path, "light.json")):
+        design = next(q for q in O.load(os.path.join(places.folder(root, "13_second_drive"), "results"), "final.json")["lines"]["D2"]["rows"] if q["name"] == "second tone on the EOM")
+        half = next(q for q in O.load(path, "light.json")["clouds"]["D2 tone"] if q["R"] == 0.25)
+        values["lp_rise_R25"] = "%.0f" % (100 * (half["searched"]["n_window"] / design["n_window"] - 1))
     path = os.path.join(root, "images", "optics.json")             # the optics of the cooling light on the axis, docs/OPTICS.md
     if os.path.exists(path):
         op_values, op_blocks = optics_content(path)

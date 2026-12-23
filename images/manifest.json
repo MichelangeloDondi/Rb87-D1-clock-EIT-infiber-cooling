@@ -27,7 +27,8 @@
   "../chapters/12_pump_laser/results/headline.json": "2953efba8966738690432077bd97c91c10f6777bb6776628735c37e6341f658c",
   "../chapters/13_second_drive/results/headline.json": "fbb615f057b1d8fcc9b739bc46e4f6437f24b556a2e84079db0a7911eea4782c",
   "../chapters/14_polarization/results/headline.json": "32719f5f762fa085e899d914f0cd3b12a7c1bb9c207444189993fb1f67b50f72",
-  "../chapters/15_raman_thermometry/results/headline.json": "474e9c9263c51671b90aa7207c6bec6986ff4f448ebb75350cf96f9527afdd08"
+  "../chapters/15_raman_thermometry/results/headline.json": "474e9c9263c51671b90aa7207c6bec6986ff4f448ebb75350cf96f9527afdd08",
+  "../chapters/16_light_powers/results/headline.json": "73a80abc9a0559c546d3957399263ac234c03cbe61e869eff2f4e0ac61f32b92"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "b0f3ac1ed66cd78c087513e4375e367860fb2bcfd3357afebd683cd667872ec1",

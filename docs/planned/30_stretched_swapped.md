@@ -1,4 +1,4 @@
-# 31. Stretched states and swapped roles
+# 30. Stretched states and swapped roles
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
@@ -8,7 +8,7 @@ One variant is a stretched Λ system through |2′,+2⟩ with both beams σ⁺. 
 
 ## Physical model
 
-Along the field, a σ⁺ probe and a σ⁺ control form a Λ system with an exact dark state, as in [Transverse stretched Λ system](30_transverse_stretched.md). The probe drives |1,+1⟩ → |2′,+2⟩ with the dipole factor 1/2 and the control |2,+1⟩ → |2′,+2⟩ with 1/6. In the clock scheme the control has 1/4 against 1/12.
+Along the field, a σ⁺ probe and a σ⁺ control form a Λ system with an exact dark state, as in [Transverse stretched Λ system](29_transverse_stretched.md). The probe drives |1,+1⟩ → |2′,+2⟩ with the dipole factor 1/2 and the control |2,+1⟩ → |2′,+2⟩ with 1/6. In the clock scheme the control has 1/4 against 1/12.
 
 In the stretched system every sublevel is then pumped toward m = +2. The sublevel |2,+2⟩ has no σ⁺ transition on the D1 line. It collects the atoms and stops the cooling. Three remedies empty it: a third tone with a σ⁻ component, an elliptical backward beam or a tilt of the field ([Stretched states](../DESIGN.md#stretched-states)). The pair moves by 1.40 kHz/mG, like the second Λ system. In the clock scheme the dark state of [Eq. (T.6)](../../theory/dark_states.md#t4-dark-and-bright-states-and-the-interference-of-two-paths) lies mostly in |1,−1⟩. Swapped, the strong field needs three times the power for the same Rabi frequency. The dark state lies mostly in the F = 2 sublevel of the pair. With the present polarizations the strong field then comes from one of two sources. One is the backward beam, which returns at most half the power. The other is the forward carrier tuned to F = 1, which drives the mirror pair |1,+1⟩, |2,−1⟩.
 

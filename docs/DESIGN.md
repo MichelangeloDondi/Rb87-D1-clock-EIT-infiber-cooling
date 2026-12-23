@@ -28,13 +28,13 @@ EIT cooling and Raman sideband cooling both remove motional quanta through a two
 
 EIT cooling should therefore be the more robust to the axial temperature. The optimum of chapter 7 was found at 200/30 µK. An atom that starts from ⟨n⟩ = <!--v:transfer_nh-->3.97<!--/v--> reaches <!--v:transfer_h-->6.3 × 10⁻³<!--/v--> with it, against <!--v:own_h-->5.5 × 10⁻³<!--/v--> with the settings found for that start. From ⟨n⟩ = <!--v:transfer_nc-->0.63<!--/v--> the two values are <!--v:transfer_c-->4.8 × 10⁻³<!--/v--> and <!--v:own_c-->4.5 × 10⁻³<!--/v--> ([chapter 7](../chapters/07_f1_interference/README.md)).
 
-The argument is weaker across the core (Fig. 1). The light shift that places the narrow resonance falls about as the intensity of the control over its detuning, while the axial frequency falls as the square root of the depth. The resonance therefore meets the red sideband at one distance from the axis only. The same holds for a resonance that the laser frequencies or the field place. An atom crosses this distance many times during the cooling. Which scheme cools a radially warm cloud better is a quantitative question, which the [planned chapter on Raman sideband cooling](planned/33_raman_sideband.md) will answer for the same cloud. Its Raman beams can lie gigahertz from resonance.
+The argument is weaker across the core (Fig. 1). The light shift that places the narrow resonance falls about as the intensity of the control over its detuning, while the axial frequency falls as the square root of the depth. The resonance therefore meets the red sideband at one distance from the axis only. The same holds for a resonance that the laser frequencies or the field place. An atom crosses this distance many times during the cooling. Which scheme cools a radially warm cloud better is a quantitative question, which the [planned chapter on Raman sideband cooling](planned/32_raman_sideband.md) will answer for the same cloud. Its Raman beams can lie gigahertz from resonance.
 
 <img src="../images/schemes.png" alt="The red sideband of an atom across the core, and the resonances that cool it" width="430">
 
 *__Fig. 1. The cooling resonance across the core.__ The red sideband of an atom lies at the local axial frequency (dashed). The narrow resonance of EIT cooling (solid, with its width) is computed at the settings of chapter 10. In Raman sideband cooling the lasers or the field fix the resonance (dotted, at an arbitrary value). The shaded area is the radial distribution of the atoms at 200/30 µK.*
 
-Two or three radio-frequency tones on the AOM would widen the region that cools well. Each would bring back its own probe, resonant with the red sideband at another distance from the axis. Two drive frequencies give three backward components in the double pass. Their beats modulate the light shifts, and the probe of one component excites the atoms that another cools. The [planned chapter on two tones](planned/38_two_aom_tones.md) checks these effects.
+Two or three radio-frequency tones on the AOM would widen the region that cools well. Each would bring back its own probe, resonant with the red sideband at another distance from the axis. Two drive frequencies give three backward components in the double pass. Their beats modulate the light shifts, and the probe of one component excites the atoms that another cools. The [planned chapter on two tones](planned/37_two_aom_tones.md) checks these effects.
 
 ## Atom number and final occupation
 
@@ -42,7 +42,7 @@ A cloud cools worse than one atom on the axis, since its atoms sample the light 
 
 The model treats the atoms as independent, although a site may hold several of them. With two atoms in a site, one atom collides once in <!--v:pair_thermal-->0.25<!--/v--> s at 200/30 µK and in <!--v:pair_ground-->0.12<!--/v--> s in the axial ground state. The latter is <!--v:pair_factor-->12<!--/v--> times the 10 ms of the cooling. With four atoms these times are <!--v:pair4_thermal-->0.08<!--/v--> and <!--v:pair4_ground-->0.04<!--/v--> s. They follow from the scattering length of about 100 a₀ [van Kempen 2002] and upper bounds for the speed and the density ([`core/trap.py`](../core/trap.py)). The model also leaves out collisions assisted by the cooling light.
 
-Our group studies two ways to improve the axial cooling of a cloud. A lattice in the LP02 mode has a narrower central lobe, which holds the atoms where the cooling light varies little ([planned](planned/28_lattice_lp02.md)). We also observed flat-topped profiles of the guided light at 96 to 97 percent transmission ([Fig. 7 of the README](../README.md#apparatus)). Such profiles would make the lattice and the cooling light nearly uniform across the core. A flat top may also hold higher modes, which vary from site to site, so that its mode content must be measured first.
+Our group studies two ways to improve the axial cooling of a cloud. A lattice in the LP02 mode has a narrower central lobe, which holds the atoms where the cooling light varies little ([planned](planned/27_lattice_lp02.md)). We also observed flat-topped profiles of the guided light at 96 to 97 percent transmission ([Fig. 7 of the README](../README.md#apparatus)). Such profiles would make the lattice and the cooling light nearly uniform across the core. A flat top may also hold higher modes, which vary from site to site, so that its mode content must be measured first.
 
 ## Transition
 
@@ -64,11 +64,11 @@ The apparatus traps ⁸⁷Rb, and the isotope suits EIT cooling. Its ground hype
 20\log_{10}\frac{6.835}{3.036} \approx 7\ \mathrm{dB}.
 ```
 
-The [planned chapter on ⁸⁵Rb](planned/34_rb85.md) weighs the simpler light against the closer hyperfine level and the larger number of sublevels.
+The [planned chapter on ⁸⁵Rb](planned/33_rb85.md) weighs the simpler light against the closer hyperfine level and the larger number of sublevels.
 
 ## Lattice wavelength
 
-At 1064 nm narrow-linewidth lasers of several watts are relatively cheap, and the hollow-core fiber guides the light with little loss ([apparatus](APPARATUS.md)). The wavelength lies far to the red of both D lines. There the lattice light scatters little and shifts the two clock states almost equally. A wavelength between 820 and 900 nm would give a deeper site per unit power and a smaller Lamb–Dicke parameter, with more scattering and larger differential light shifts ([planned](planned/29_shorter_lattice_wavelength.md)).
+At 1064 nm narrow-linewidth lasers of several watts are relatively cheap, and the hollow-core fiber guides the light with little loss ([apparatus](APPARATUS.md)). The wavelength lies far to the red of both D lines. There the lattice light scatters little and shifts the two clock states almost equally. A wavelength between 820 and 900 nm would give a deeper site per unit power and a smaller Lamb–Dicke parameter, with more scattering and larger differential light shifts ([planned](planned/28_shorter_lattice_wavelength.md)).
 
 ## Ground states
 
@@ -132,7 +132,7 @@ Co-propagating beams have k_p − k_c ≈ 0, so that the dark state does not cou
 
 ## Control and probe power allocation
 
-The strong control drives |2,+1⟩ → |2′,0⟩ and the weak probe |1,−1⟩ → |2′,0⟩. The dark state is therefore mostly |1,−1⟩. The transition of the control has the dipole factor 1/4 against 1/12 for that of the probe, so that the same Rabi frequency needs a third of the power. The control is also the carrier of the forward beam, which has the full power, while the backward beam returns at most half of it. The planned chapter on [stretched states and swapped roles](planned/31_stretched_swapped.md) compares the swapped assignment with its own settings.
+The strong control drives |2,+1⟩ → |2′,0⟩ and the weak probe |1,−1⟩ → |2′,0⟩. The dark state is therefore mostly |1,−1⟩. The transition of the control has the dipole factor 1/4 against 1/12 for that of the probe, so that the same Rabi frequency needs a third of the power. The control is also the carrier of the forward beam, which has the full power, while the backward beam returns at most half of it. The planned chapter on [stretched states and swapped roles](planned/30_stretched_swapped.md) compares the swapped assignment with its own settings.
 
 ## A vertical fiber
 
@@ -187,7 +187,7 @@ From chapter 4 on the model keeps the carrier and the upper first-order sideband
 \frac{P_n}{P} = J_n(\beta)^2
 ```
 
-of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/17_modulator_sidebands.md) adds them with their phases.
+of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/18_modulator_sidebands.md) adds them with their phases.
 
 ## Transverse magnetic field
 
@@ -213,7 +213,7 @@ With the field along the fiber the control must drive σ⁺ from |2,+1⟩. Both 
 |1,+1\rangle: \tfrac12\ (\sigma^+), \qquad |2,+2\rangle: \tfrac13\ (\pi), \qquad |2,+1\rangle: \tfrac16\ (\sigma^+).
 ```
 
-Both stretched pairs move with the field about as fast as the second Λ system of the clock scheme (Fig. 3). The [planned chapter on the transverse stretched Λ system](planned/30_transverse_stretched.md) computes this scheme.
+Both stretched pairs move with the field about as fast as the second Λ system of the clock scheme (Fig. 3). The [planned chapter on the transverse stretched Λ system](planned/29_transverse_stretched.md) computes this scheme.
 
 ## References
 

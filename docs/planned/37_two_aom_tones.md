@@ -1,4 +1,4 @@
-# 38. Two tones on the AOM
+# 37. Two tones on the AOM
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

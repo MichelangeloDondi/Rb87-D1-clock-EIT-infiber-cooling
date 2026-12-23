@@ -1,0 +1,277 @@
+"""The figures of chapter 16 and the generated parts of its pages, all from the files in results/ that run.py writes:
+
+    python plots.py
+
+Fig. 16.1 (images/fig1_powers.png): the returned fraction R against the coupling of the returned light, and the lattice against the power of its beams.
+Fig. 16.2 (images/fig2_light.png): <n> of the three clouds against R, with the settings searched at each value and with those of the design.
+Fig. 16.3 (images/fig3_cause.png): the cloud at a low R with one repumper at a time at its power for R = 0.5.
+Fig. 16.4 (images/fig4_lattice.png): the same as Fig. 16.2 against the power of each lattice beam.
+Fig. 16.5 (images/fig5_settings.png): how the searched settings move with both powers.
+
+The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
+"""
+import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads, so that a redraw is byte-identical
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+sys.path.insert(0, HERE)
+import numpy as np                                                 # noqa: E402
+from matplotlib.lines import Line2D                                # noqa: E402
+from core import figures, optimize as O, pages, style, trap        # noqa: E402
+import run                                                         # noqa: E402
+
+CHAPTER = 16
+IMAGES = os.path.join(HERE, "images")
+RESULTS = run.RESULTS
+ROOT = os.path.dirname(HERE)
+NAMES = {"D2 tone": "D2 line, second EOM tone", "D1 tone": "D1 line, second EOM tone", "D1": "D1 line, no pump"}
+LOOK = {"D2 tone": dict(color=style.COLOR["D2 line"], marker="s"), "D1 tone": dict(color=style.COLOR["master equation"], marker="D"),
+        "D1": dict(color=style.MUTED, marker="o")}
+COUPLING, PASS = 0.70, 0.85                                        # of the setup figure of the README: the light coupled at an entry into the fiber, diffracted at a pass of the AOM
+NOW = 0.20                                                         # the transmission of the fiber in the vacuum chamber when last measured (docs/APPARATUS.md)
+R_DESIGN, W_DESIGN = 0.5, run.DESIGN_W
+minus = lambda text: str(text).replace("-", "−")
+
+
+def load(*names):
+    """the stored results, with the cloud of the D2 line at run.TENSOR_W from the search in the whole model. The block model fails at a higher power, so that no searched cloud
+    stands there"""
+    d = {n: O.load(RESULTS, n + ".json") for n in names if os.path.exists(os.path.join(RESULTS, n + ".json"))}
+    if "power" in d and "whole" in d:
+        for r in d["power"]["clouds"]["D2 tone"]:
+            if r["power_W"] == d["whole"]["power_W"]:
+                r.update(searched=d["whole"]["cloud"], x=d["whole"]["x"])
+            elif r["power_W"] > d["whole"]["power_W"]:
+                r.update(searched=None, x=None, block=r["searched"])
+    return d
+
+
+def reference(name):
+    """the final cloud of the design, at R = 0.5 and 0.5 W"""
+    rows = O.load(os.path.join(ROOT, "13_second_drive", "results"), "final.json")["lines"][name[:2]]["rows"]
+    return next(r for r in rows if r["name"] == ("second tone on the EOM" if "tone" in name else "without the pump"))
+
+
+def series(d, stage, name):
+    """(value, searched, held) of a stage, with the design among them"""
+    key, at = ("R", R_DESIGN) if stage == "light" else ("power_W", W_DESIGN)
+    q = [(r[key], r["searched"], r["held"]) for r in d[stage]["clouds"][name]] + [(at, reference(name), reference(name))]
+    return sorted(q, key=lambda r: r[0])
+
+
+def decimals(ax, *values):
+    """a logarithmic axis of <n> with the values given as its labels"""
+    ax.set_yscale("log")
+    ax.yaxis.set_major_locator(style.plt.FixedLocator(values))
+    ax.yaxis.set_major_formatter(style.plt.FixedFormatter(["%g" % v for v in values]))
+    ax.yaxis.set_minor_formatter(style.plt.NullFormatter())
+
+
+def ticks(ax, values):
+    ax.set_xscale("log")
+    ax.set_xticks(values, ["%g" % v for v in values])
+    ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
+    ax.minorticks_off()
+
+
+# the figures ---------------------------------------------------------------------------------------------------------------------------------
+def powers_figure():
+    fig, axs = style.figure("two", 6.4, ncols=2)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.17, top=0.91, wspace=0.26)
+    ax, bx = axs
+    c = np.linspace(0, 1, 50)
+    for eff, ls in ((0.85, "-"), (0.75, style.DASHED), (0.65, (0, (1.2, 1.4)))):
+        ax.plot(c, c * eff ** 2, color=style.INK, lw=1.2, ls=ls, label="%.0f percent" % (100 * eff))
+    ax.plot([COUPLING], [COUPLING * PASS ** 2], ls="none", marker="s", ms=5, color=style.COLOR["D2 line"])
+    ax.text(COUPLING - 0.02, COUPLING * PASS ** 2 + 0.03, "design", ha="right", va="bottom", color=style.COLOR["D2 line"], fontsize=style.TICK_PT)
+    ax.plot([NOW], [NOW * PASS ** 2], ls="none", marker="s", ms=5, mfc="white", mec=style.COLOR["D2 line"])
+    ax.text(0.015, NOW * PASS ** 2 + 0.05, "20 percent", ha="left", va="bottom", color=style.COLOR["D2 line"], fontsize=style.TICK_PT)
+    ax.set(xlim=(0, 1), ylim=(0, 0.75), xlabel="light coupled back into the fiber", ylabel="returned fraction R")
+    ax.legend(title="diffracted at each pass of the AOM", loc="upper left", frameon=False, fontsize=style.TEXT_MIN_PT, title_fontsize=style.TEXT_MIN_PT, handlelength=2.2)
+    W = np.geomspace(0.2, 2.5, 40)
+    bx.plot(W, [trap.depth_uK(w) for w in W], color=style.COLOR["lattice light"], lw=1.3)
+    for w in (0.25, 0.5, 1.0, 2.0):
+        bx.plot([w], [trap.depth_uK(w)], ls="none", marker="o", ms=4.5, color=style.COLOR["lattice light"], mfc=style.COLOR["lattice light"] if w == W_DESIGN else "white")
+        bx.text(w * 1.06, trap.depth_uK(w) * 0.93, "%.0f kHz" % trap.axial_frequency_kHz(w), ha="left", va="top", fontsize=style.TICK_PT)
+    decimals(bx, 200, 500, 1000, 2000)
+    bx.set(xlim=(0.2, 3.2), ylim=(150, 3500), xlabel="power of each lattice beam (W)", ylabel="depth on the axis (µK)")
+    ticks(bx, (0.25, 0.5, 1.0, 2.0))
+    for a, letter in zip(axs, "ab"):
+        style.panel(a, letter, y=1.02)
+    figures.save(fig, IMAGES, "fig1_powers", [])
+
+
+def _clouds(ax, d, stage, names, key="n_window", sem="sem_window", scale=1.0):
+    for name in names:
+        for held, kw in ((True, dict(ls=style.DASHED, lw=0.9, mfc="white", ms=4)), (False, dict(lw=1.3, ms=4.4))):
+            q = [r for r in series(d, stage, name) if held or r[1]]
+            t = [r[0] for r in q]
+            v = [scale * r[2 if held else 1][key] for r in q]
+            if sem:
+                ax.errorbar(t, v, yerr=[scale * r[2 if held else 1][sem] for r in q], elinewidth=0.8, **dict(LOOK[name], **kw))
+            else:
+                ax.plot(t, v, **dict(LOOK[name], **kw))
+
+
+def _legend(fig, names):
+    hs = [Line2D([], [], lw=1.3, ms=4.4, label=NAMES[n], **LOOK[n]) for n in names]
+    hs += [Line2D([], [], color=style.INK, lw=1.3, label="settings searched again"), Line2D([], [], color=style.INK, lw=0.9, ls=style.DASHED, label="settings of the design")]
+    fig.legend(handles=hs, loc="upper center", ncol=len(hs) if len(hs) < 5 else 3, frameon=False, fontsize=style.TICK_PT, columnspacing=1.6, handlelength=2.2)
+
+
+def light_figure(d):
+    names = [n for n in run.CLOUDS if n in d["light"]["clouds"]]
+    fig, axs = style.figure("two", 7.0, ncols=2)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.155, top=0.80, wspace=0.24)
+    _clouds(axs[0], d, "light", names)
+    _clouds(axs[1], d, "light", names, "lost_10ms", None, 100.0)
+    decimals(axs[0], 0.02, 0.05, 0.1, 0.2)
+    axs[0].set(ylim=(0.014, 0.25), ylabel="⟨n⟩ from 7 to 10 ms")
+    axs[1].set(ylim=(0, 8), ylabel="atoms lost in 10 ms (percent)")
+    for a, letter in zip(axs, "ab"):
+        ticks(a, (0.08, 0.15, 0.25, 0.35, 0.5))
+        a.set(xlabel="returned fraction R", xlim=(0.07, 0.57))
+        style.panel(a, letter, x=-0.13, y=1.06)
+    _legend(fig, names)
+    figures.save(fig, IMAGES, "fig2_light", [os.path.join(RESULTS, "light.json")])
+
+
+def lattice_figure(d):
+    names = [n for n in run.CLOUDS if n in d["power"]["clouds"]]
+    fig, axs = style.figure("two", 7.0, ncols=2)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.155, top=0.80, wspace=0.24)
+    _clouds(axs[0], d, "power", names)
+    _clouds(axs[1], d, "power", names, "lost_10ms", None, 100.0)
+    decimals(axs[0], 0.02, 0.05, 0.1, 0.2, 0.5)
+    axs[0].set(ylim=(0.01, 0.55), ylabel="⟨n⟩ from 7 to 10 ms")
+    axs[1].set(ylim=(0, 14), ylabel="atoms lost in 10 ms (percent)")
+    for a, letter in zip(axs, "ab"):
+        ticks(a, (0.25, 0.5, 1.0, 2.0))
+        a.set(xlabel="power of each lattice beam (W)", xlim=(0.22, 2.3))
+        style.panel(a, letter, x=-0.13, y=1.06)
+    _legend(fig, names)
+    figures.save(fig, IMAGES, "fig4_lattice", [os.path.join(RESULTS, n + ".json") for n in ("power", "whole")])
+
+
+SETTINGS = ((0, "Δ/2π (MHz)", lambda v: 10 ** v), (1, "Ω$_p$/Ω$_c$", lambda v: 10 ** v), (2, "ε/2π (kHz)", lambda v: v), (3, "δ$_{eff}$/2π (kHz)", lambda v: v))
+
+
+def settings_figure(d):
+    fig, axs = style.figure("two", 9.6, nrows=2, ncols=4)
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.115, top=0.90, wspace=0.42, hspace=0.42)
+    for row, (stage, key, at, values, label) in enumerate((("light", "R", R_DESIGN, (0.08, 0.15, 0.25, 0.5), "returned fraction R"),
+                                                           ("power", "power_W", W_DESIGN, (0.25, 0.5, 1.0, 2.0), "power of each beam (W)"))):
+        for ax, (i, name, value) in zip(axs[row], SETTINGS):
+            for cloud in run.CLOUDS:
+                if cloud in d.get(stage, {}).get("clouds", {}):
+                    q = sorted([(r[key], r["x"][i]) for r in d[stage]["clouds"][cloud] if r["x"]] + [(at, run.design(cloud)[i])])
+                    ax.plot([t for t, _ in q], [value(v) for _, v in q], lw=1.1, ms=3.6, **LOOK[cloud])
+            ticks(ax, values)
+            ax.tick_params(labelsize=style.TEXT_MIN_PT)
+            ax.set(xlabel=label, ylabel=name)
+            style.panel(ax, "abcdefgh"[4 * row + i], x=-0.30, y=1.03)
+    hs = [Line2D([], [], lw=1.1, ms=4, label=NAMES[n], **LOOK[n]) for n in run.CLOUDS]
+    fig.legend(handles=hs, loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT, columnspacing=1.8)
+    figures.save(fig, IMAGES, "fig5_settings", [os.path.join(RESULTS, n + ".json") for n in ("light", "power", "whole")])
+
+
+def cause_figure(d):
+    """the design at the returned fraction run.CAUSE_R, and with one repumper or both at the power of R = 0.5"""
+    rows, best = d["cause"]["rows"], reference("D2 tone")
+    fig, ax = style.figure("one", 5.4)
+    fig.subplots_adjust(left=0.47, right=0.96, bottom=0.21, top=0.97)
+    names = ["R = %g" % d["cause"]["R"]] + ["with the %s\nas at R = 0.5" % n for n in ("F = 1 repumper", "F = 2 repumper")] + ["with both as at R = 0.5", "R = 0.5"]
+    v = [(r["n_window"], r["sem_window"]) for r in rows] + [(best["n_window"], best["sem_window"])]
+    y = np.arange(len(v))[::-1]
+    ax.barh(y, [q[0] for q in v], xerr=[q[1] for q in v], height=0.62, color=[style.COLOR["D2 line"]] * len(rows) + ["white"], ec=style.COLOR["D2 line"], ecolor=style.MUTED,
+            error_kw=dict(lw=0.9))
+    ax.set_yticks([])
+    for yi, name in zip(y, names):
+        ax.text(-0.03, yi, name, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=style.TICK_PT)
+    ax.set(xlim=(0, 0.1), ylim=(-0.6, len(v) - 0.4), xlabel="⟨n⟩ from 7 to 10 ms")
+    figures.save(fig, IMAGES, "fig3_cause", [os.path.join(RESULTS, "cause.json")])
+
+
+FIGURES = dict(light=light_figure, power=lattice_figure, cause=cause_figure)
+
+
+# the numbers and tables of the pages ------------------------------------------------------------------------------------------------------------
+two = pages.two_figures
+pm = lambda r: "(%.1f ± %.1f) × 10⁻²" % (100 * r["n_window"], 100 * r["sem_window"]) if r["n_window"] < 0.0995 else "%.2f ± %.2f" % (r["n_window"], r["sem_window"])
+
+
+def page_values(d):
+    """the numbers that the pages quote"""
+    v = dict(R_now="%.2f" % (NOW * PASS ** 2), R_least="%g" % min(run.LIGHT_R), cause_R="%g" % run.CAUSE_R)
+    for stage, letter, key in (("light", "R", "R"), ("power", "P", "power_W")):
+        for name, rows in d[stage]["clouds"].items():
+            tag, base = name.lower().replace(" ", "_"), reference(name)
+            v.update({"n_%s_%s%g" % (tag, letter, 0.5): two(base["n_window"]), "lost_%s_%s%g" % (tag, letter, 0.5): "%.1f" % (100 * base["lost_10ms"])})
+            for r in rows:
+                k = "%s_%s%g" % (tag, letter, r[key])
+                v["held_" + k] = two(r["held"]["n_window"])
+                if not r["searched"]:
+                    v["block_%gW" % r[key]] = two(r["block"]["n_window"])
+                    continue
+                v.update({"n_" + k: two(r["searched"]["n_window"]), "lost_" + k: "%.1f" % (100 * r["searched"]["lost_10ms"]),
+                          "rise_" + k: pages.signed(100 * (r["searched"]["n_window"] / base["n_window"] - 1), 0), "over_" + k: "%.1f" % (r["searched"]["n_window"] / base["n_window"])})
+    for name in ("D2 tone", "D1"):                                  # Delta/2pi (MHz) and delta_eff/2pi (kHz) at the ends of the two scans
+        tag, x0 = name.lower().replace(" ", "_"), run.design(name)
+        v.update({"Delta_%s_0" % tag: "%.0f" % 10 ** x0[0], "deff_%s_0" % tag: pages.signed(x0[3], 0)})
+        for stage, letter, key in (("light", "R", "R"), ("power", "P", "power_W")):
+            for r in d[stage]["clouds"][name]:
+                if r["x"]:
+                    v.update({"Delta_%s_%s%g" % (tag, letter, r[key]): "%.0f" % 10 ** r["x"][0], "deff_%s_%s%g" % (tag, letter, r[key]): pages.signed(r["x"][3], 0)})
+    r25 = next(r for r in d["light"]["clouds"]["D2 tone"] if r["R"] == 0.25)
+    base = reference("D2 tone")                                      # with the standard error of the ratio
+    rise = lambda r: "%.0f ± %.0f" % (100 * (r["n_window"] / base["n_window"] - 1), 100 * r["n_window"] / base["n_window"] * np.hypot(r["sem_window"] / r["n_window"], base["sem_window"] / base["n_window"]))
+    v.update(rise_R25=rise(r25["searched"]), rise_R25_held=rise(r25["held"]))
+    if "tensor" in d:
+        v.update(tensor_full=two(d["tensor"]["full"]["n_window"]), tensor_diagonal=two(d["tensor"]["diagonal"]["n_window"]))
+    if "whole" in d:
+        v["whole_B"] = "%.1f" % d["whole"]["x"][6]
+    if "cause" in d:
+        q, base = d["cause"]["rows"], reference("D2 tone")["n_window"]
+        back = lambda i: 100 * (q[0]["n_window"] - q[i]["n_window"]) / (q[0]["n_window"] - base)
+        v.update(cause_all=two(q[0]["n_window"]), cause_1=two(q[1]["n_window"]), cause_2=two(q[2]["n_window"]), cause_both=two(q[3]["n_window"]),
+                 back_1="%.0f" % back(1), back_2="%.0f" % back(2), back_both="%.0f" % back(3))
+    for w in (0.25, 0.5, 1.0, 2.0):
+        v.update({"depth_%g" % w: "%.0f" % float("%.2g" % trap.depth_uK(w)), "wz_%g" % w: "%.0f" % trap.axial_frequency_kHz(w)})
+    return v
+
+
+def settings_block(d):
+    """Table 16.1: the settings of the design to build now at every value of the two powers"""
+    name = "D2 tone"
+    rows = [("R = %g" % r["R"], r["x"]) for r in sorted(d["light"]["clouds"][name], key=lambda r: r["R"])] + [("design", run.design(name).tolist())] + [
+        ("%g W" % r["power_W"], r["x"]) for r in d["power"]["clouds"][name] if r["x"]]
+    line = lambda what, f: "| %s | %s |" % (what, " | ".join(minus(f(x)) for _, x in rows))
+    return "\n".join(["| Setting | %s |" % " | ".join(n for n, _ in rows), "|---" * (1 + len(rows)) + "|", line("Δ/2π (MHz)", lambda x: "%.0f" % 10 ** x[0]), line("Ω_p/Ω_c", lambda x: "%.3f" % 10 ** x[1]),
+                      line("ε/2π (kHz)", lambda x: "%+.0f" % x[2]), line("δ_eff/2π (kHz)", lambda x: "%+.0f" % x[3]), line("pump power over the design", lambda x: "%.2f" % 10 ** (2 * (x[8] - run.design(name)[8])))])
+
+
+def page_content():
+    d = load("light", "power", "cause", "tensor", "whole")
+    values, blocks = page_values(d), dict(settings=settings_block(d))
+    contents = lambda page: pages.contents_block(os.path.join(HERE, page))
+    return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
+                                 "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=contents("APPENDIX.md"), **blocks), values),
+                                 "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
+
+
+if __name__ == "__main__":
+    d = load("light", "power", "cause", "tensor", "whole")
+    which = sys.argv[1:]
+    if not which or "powers" in which:
+        powers_figure()
+    for key, draw in FIGURES.items():
+        if key in d and (not which or key in which):
+            draw(d)
+    if d and (not which or "settings" in which):
+        settings_figure(d)
+    if not which:
+        pages.sync_all(HERE, page_content())

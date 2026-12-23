@@ -1,0 +1,18 @@
+{
+ "fig1_powers": {},
+ "fig2_light": {
+  "../results/light.json": "f4afd2e76633988a201533e35b6eb3dcd04c9515a38f57abf92e20fcf90cd178"
+ },
+ "fig3_cause": {
+  "../results/cause.json": "fbb2616af142b8f5445ee82290b19283bf676fba9d07c3b3b6e6f0782e59d7dd"
+ },
+ "fig4_lattice": {
+  "../results/power.json": "cbec9d50da4241b96f3e7ca693610dee42c705efb75d18fd2c2b5eab80152a57",
+  "../results/whole.json": "9165536de35298d6344369a721d9c99821250434cb84d985beb996e9b1984fb6"
+ },
+ "fig5_settings": {
+  "../results/light.json": "f4afd2e76633988a201533e35b6eb3dcd04c9515a38f57abf92e20fcf90cd178",
+  "../results/power.json": "cbec9d50da4241b96f3e7ca693610dee42c705efb75d18fd2c2b5eab80152a57",
+  "../results/whole.json": "9165536de35298d6344369a721d9c99821250434cb84d985beb996e9b1984fb6"
+ }
+}

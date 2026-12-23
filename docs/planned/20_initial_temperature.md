@@ -1,4 +1,4 @@
-# 19. Initial temperature of the cloud
+# 20. Initial temperature of the cloud
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
