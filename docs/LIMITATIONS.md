@@ -34,7 +34,7 @@ Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahert
 
 ### Light across the core
 
-In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. Two or three tones on the AOM would follow the light shift across the core ([planned](planned/37_two_aom_tones.md)). Beams with flat profiles would make it uniform ([planned](planned/23_flat_one_beam.md)).
+In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. A second tone on the AOM follows the light shift across the core and gains nothing ([chapter 18](../chapters/18_initial_temperature/README.md)). Beams with flat profiles would make it uniform ([planned](planned/23_flat_one_beam.md)).
 
 ### Field noise
 
@@ -68,7 +68,7 @@ The temperature of the cloud after its transport is the least known of these num
 
 *__Fig. 3. The cooling from twice the initial temperatures.__ (a) ⟨n⟩ between 7 and 10 ms from 200/30 µK, from 400/60 µK at the same settings and from 400/60 µK at settings searched again. (b) Where the atoms of the core end in the design to build now. The atoms not followed lie above the depth of the trap or beyond the cut.*
 
-The atoms that stay trapped cool almost as well. On the D2 line the search keeps the settings of 200/30 µK, and ⟨n⟩ of the design to build now goes from <!--v:hot_now0-->(3.8 ± 0.2) × 10⁻²<!--/v--> to <!--v:hot_now-->(4.6 ± 0.5) × 10⁻²<!--/v-->. On the D1 line new settings recover most of the rise. The cost lies in the number of atoms. At 400/60 µK <!--v:hot_ground-->26<!--/v--> percent of the atoms in the core end trapped in the axial ground level, against <!--v:hot_ground0-->48<!--/v--> percent at 200/30 µK. Fewer of them start below the depth of the trap.
+The atoms that stay trapped cool almost as well. On the D2 line the search keeps the settings of 200/30 µK, and ⟨n⟩ of the design to build now goes from <!--v:hot_now0-->(3.8 ± 0.2) × 10⁻²<!--/v--> to <!--v:hot_now-->(4.6 ± 0.5) × 10⁻²<!--/v-->. On the D1 line new settings recover most of the rise. The cost lies in the number of atoms. At 400/60 µK <!--v:hot_ground-->26<!--/v--> percent of the atoms in the core end trapped in the axial ground level, against <!--v:hot_ground0-->48<!--/v--> percent at 200/30 µK. Fewer of them start below the depth of the trap. [Chapter 18](../chapters/18_initial_temperature/README.md) starts five clouds from three temperatures.
 
 ### Back-reflection
 

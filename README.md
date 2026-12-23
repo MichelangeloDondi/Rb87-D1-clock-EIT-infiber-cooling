@@ -12,7 +12,7 @@ The design to build now cools on the D2 line, the line of our 780 nm lasers (Fig
 
 The prediction covers the atoms on bound orbits, <!--v:c9_kept-->51.7<!--/v--> percent of the thermal cloud, and <!--v:design_ground-->93 percent<!--/v--> of them end trapped in the axial ground level. The unmeasured properties of the fiber and of the light move ⟨n⟩ by 10 to 60 percent ([comparison](#comparison-of-four-configurations)).
 
-The D1 line is the model system (Fig. 2b), since its two excited hyperfine levels give the simplest level schemes. It also cools best. The long-term design therefore cools on this line and uses 780 nm light for the pump and the thermometry (Fig. 2c). It reaches ⟨n⟩ = <!--v:design_later-->(2.1 ± 0.1) × 10⁻²<!--/v--> at 3.23 G ([chapter 12](chapters/12_pump_laser/README.md)) and needs a further laser at 795 nm.
+The D1 line is the model system (Fig. 2b), since its two excited hyperfine levels give the simplest level schemes. With the clock pair it also cools best. The long-term design therefore cools on this line and uses 780 nm light for the pump and the thermometry (Fig. 2c). It reaches ⟨n⟩ = <!--v:design_later-->(2.1 ± 0.1) × 10⁻²<!--/v--> at 3.23 G ([chapter 12](chapters/12_pump_laser/README.md)) and needs a further laser at 795 nm.
 
 ![The three designs and their tolerance to the magnetic field](images/designs.png)
 
@@ -87,15 +87,15 @@ One atom on the axis of the D1 line cools to ⟨n⟩ = <!--v:concept_n10-->5.2 �
 
 The energy of the clock pair hardly moves with the field. A stretched pair, |1,+1⟩ and |2,+1⟩, gives this up and cools further on both lines ([chapter 17](chapters/17_stretched_pair/README.md)). Both beams are then σ⁺. On the D2 line the field is <!--v:st_field_D2-->29<!--/v--> G at <!--v:st_angle_D2-->11<!--/v-->° from the fiber. With the laser and the modulators of the design to build now the cloud reaches ⟨n⟩ = <!--v:st_n_D2-->(1.3 ± 0.1) × 10⁻²<!--/v-->. This is <!--v:st_gain_D2-->3.1<!--/v--> times colder, and ⟨n⟩ falls to <!--v:st_n3_D2-->0.023<!--/v--> within 3 ms.
 
-Fig. 13 changes one condition of the apparatus at a time and holds every setting. The stretched pair hardly needs the returned light, but its field must hold to about 10 mG. The clock pair with the second EOM tone tolerates an error of a gauss and needs the returned light. With half of it ⟨n⟩ rises by <!--v:tone_R25_d2-->59<!--/v--> percent, and by <!--v:lp_rise_R25-->43<!--/v--> percent once the settings are searched again ([chapter 16](chapters/16_light_powers/README.md)). An extinction ratio of 20 dB raises ⟨n⟩ of the D1 line without a pump by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v--> ([chapter 14](chapters/14_polarization/README.md)). [Limitations](docs/LIMITATIONS.md#main-assumptions) gives a test of each assumption.
+Fig. 13 changes one condition of the apparatus at a time and holds every setting. The stretched pair hardly needs the returned light, but its field must hold to about 10 mG. The clock pair with the second EOM tone tolerates an error of a gauss and needs the returned light. With half of it ⟨n⟩ rises by <!--v:tone_R25_d2-->59<!--/v--> percent, and by <!--v:lp_rise_R25-->43<!--/v--> percent once the settings are searched again ([chapter 16](chapters/16_light_powers/README.md)). An extinction ratio of 20 dB raises ⟨n⟩ of the D1 line without a pump by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v--> ([chapter 14](chapters/14_polarization/README.md)). The initial temperature decides how many atoms stay trapped and hardly changes ⟨n⟩ of those that do ([chapter 18](chapters/18_initial_temperature/README.md)). [Limitations](docs/LIMITATIONS.md#main-assumptions) gives a test of each assumption.
 
-![The mean axial occupation of four configurations against the error of the field, the purity of the light, the returned light and the power of the lattice](images/comparison.png)
+![The mean axial occupation of four configurations against the error of the field, the purity of the light, the returned light, the power of the lattice and the initial temperature](images/comparison.png)
 
-*__Fig. 13. The clock pair and the stretched pair on both lines.__ ⟨n⟩ of the moving cloud with every setting held, (a) in a field that errs and (b) in light of a finite purity. Then (c) with less returned light and (d) in a weaker or deeper lattice. Of two signs or phases the worse one is drawn.*
+*__Fig. 13. The clock pair and the stretched pair on both lines.__ ⟨n⟩ of the moving cloud with every setting held, (a) in a field that errs and (b) in light of a finite purity. Then (c) with less returned light, (d) in a weaker or deeper lattice and (e) from other initial temperatures. Of two signs or phases the worse one is drawn.*
 
 ## Chapters
 
-The theory and <!--v:done_count-->seventeen<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
+The theory and <!--v:done_count-->eighteen<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](images/chapters.png)
 
@@ -118,9 +118,9 @@ The theory and <!--v:done_count-->seventeen<!--/v--> chapters are done. Each cha
 
 [11. The D2 line](chapters/11_d2_line/README.md) · [12. Optical pumping with an additional laser](chapters/12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](chapters/13_second_drive/README.md) · [14. Polarization purity](chapters/14_polarization/README.md)
 
-**Part V. The cloud in the laboratory.** A Raman pulse reads the clouds of both lines. The returned light and the lattice then take the powers that an apparatus may give. A second pair of sublevels, in a tilted field, cools further.
+**Part V. The cloud in the laboratory.** A Raman pulse reads the clouds of both lines. The returned light and the lattice then take the powers that an apparatus may give. A second pair of sublevels cools further in a tilted field. The clouds then start from three temperatures, with one and with two drive tones on the AOM.
 
-[15. Raman thermometry](chapters/15_raman_thermometry/README.md) · [16. Returned light and lattice power](chapters/16_light_powers/README.md) · [17. A stretched pair in a tilted field](chapters/17_stretched_pair/README.md)
+[15. Raman thermometry](chapters/15_raman_thermometry/README.md) · [16. Returned light and lattice power](chapters/16_light_powers/README.md) · [17. A stretched pair in a tilted field](chapters/17_stretched_pair/README.md) · [18. Initial temperature and a second drive tone](chapters/18_initial_temperature/README.md)
 <!-- end chapters -->
 
 The [planned chapters](docs/planned/README.md) add the effects that the model still omits and compare other cooling schemes.
@@ -151,7 +151,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.5.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.6.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

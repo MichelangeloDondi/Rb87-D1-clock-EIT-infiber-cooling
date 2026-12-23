@@ -1,11 +1,11 @@
 # Chapter 17 validation
 
 <!-- begin nav -->
-[← 16. Returned light and lattice power](../16_light_powers/README.md) · [17. A stretched pair in a tilted field](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 16. Returned light and lattice power](../16_light_powers/README.md) · [17. A stretched pair in a tilted field](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [18. Initial temperature and a second drive tone →](../18_initial_temperature/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The model of the searches](#a-the-model-of-the-searches) · [B. The closed forms](#b-the-closed-forms) · [C. The parameters of the trajectories](#c-the-parameters-of-the-trajectories) · [Reproduction](#reproduction)
+**Contents:** [A. The model of the searches](#a-the-model-of-the-searches) · [B. The closed forms](#b-the-closed-forms) · [C. The parameters of the trajectories](#c-the-parameters-of-the-trajectories) · [D. The plane of the tilt](#d-the-plane-of-the-tilt) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 ## A. The model of the searches
@@ -23,6 +23,10 @@ The searches use a model that keeps the coherence of the pair and treats every o
 ## C. The parameters of the trajectories
 
 The final clouds follow <!--v:num_count-->4,400<!--/v--> atoms with 16 axial levels, a time step of 2 µs and 40 distances from the axis. On the D1 line a time step of 1 µs changes ⟨n⟩ by <!--v:num_step-->+18<!--/v--> percent. With 24 levels it changes by <!--v:num_levels-->−0<!--/v--> percent and with 64 distances by <!--v:num_nodes-->+8<!--/v--> percent. The standard error of these differences is <!--v:num_sem-->7<!--/v--> percent.
+
+## D. The plane of the tilt
+
+The model tilts the field in the plane that contains the polarization of the lattice light. The tensor light shift of the D2 line depends on this choice. With the field in the plane across the polarization ⟨n⟩ of the D2 cloud is <!--v:plane_across-->0.013 ± 0.001<!--/v-->, against <!--v:plane_in-->0.011 ± 0.001<!--/v-->.
 
 ## Reproduction
 

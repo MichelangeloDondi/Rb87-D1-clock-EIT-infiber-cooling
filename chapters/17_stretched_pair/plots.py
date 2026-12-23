@@ -387,6 +387,9 @@ def page_values(d):
         q = d["numerics"]["rows"]
         change = lambda r: "%s" % pages.signed(100 * (r["n_window"] / q[0]["n_window"] - 1), 0)
         v.update(num_step=change(q[1]), num_levels=change(q[2]), num_nodes=change(q[3]), num_count="{:,}".format(run.FINAL_COUNT["D1"]), num_sem="%.0f" % (100 * np.hypot(q[1]["sem_window"], q[0]["sem_window"]) / q[0]["n_window"]))
+    if "plane" in d:
+        pair = lambda q: "%.3f ± %.3f" % (q["n_window"], q["sem_window"])
+        v.update(plane_across=pair(d["plane"]["across"]), plane_in=pair(d["final"]["pairs"]["D2 along"]["home"]))
     if "weaker" in d:
         for r in d["weaker"]["rows"]:
             v.update({"weaker_%g" % abs(r["B_G"]): two(r["n_window"]), "Delta_D2_%g" % abs(r["B_G"]): "%.0f" % 10 ** r["x"][0]})
@@ -433,7 +436,7 @@ def settings_block(d):
 
 
 def page_content():
-    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "numerics", "clouds", "strength", "weaker", "lattice", "reading")
+    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading")
     values, blocks = page_values(d), dict(settings=settings_block(d))
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -442,7 +445,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "numerics", "clouds", "strength", "weaker", "lattice", "reading")
+    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading")
     for key, draw in FIGURES.items():
         if key in dict(d, geometry=0, scheme=0, models=0) and (not sys.argv[1:] or key in sys.argv[1:]):
             draw(d)

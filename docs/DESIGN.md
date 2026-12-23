@@ -34,7 +34,7 @@ The argument is weaker across the core (Fig. 1). The light shift that places the
 
 *__Fig. 1. The cooling resonance across the core.__ The red sideband of an atom lies at the local axial frequency (dashed). The narrow resonance of EIT cooling (solid, with its width) is computed at the settings of chapter 10. In Raman sideband cooling the lasers or the field fix the resonance (dotted, at an arbitrary value). The shaded area is the radial distribution of the atoms at 200/30 µK.*
 
-Two or three radio-frequency tones on the AOM would widen the region that cools well. Each would bring back its own probe, resonant with the red sideband at another distance from the axis. Two drive frequencies give three backward components in the double pass. Their beats modulate the light shifts, and the probe of one component excites the atoms that another cools. The [planned chapter on two tones](planned/37_two_aom_tones.md) checks these effects.
+A second radio-frequency tone on the AOM brings back further probe lines, resonant with the red sideband at other distances from the axis. The probe of one line excites the atoms that another cools. In [chapter 18](../chapters/18_initial_temperature/README.md#a-second-drive-tone-on-the-aom) no cloud gains from the second tone.
 
 ## Atom number and final occupation
 
@@ -187,7 +187,7 @@ From chapter 4 on the model keeps the carrier and the upper first-order sideband
 \frac{P_n}{P} = J_n(\beta)^2
 ```
 
-of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/19_modulator_sidebands.md) adds them with their phases.
+of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/20_modulator_sidebands.md) adds them with their phases.
 
 ## Transverse magnetic field
 

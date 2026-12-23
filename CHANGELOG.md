@@ -2,6 +2,10 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. A result that a release changes stands here with its old and its new value.
 
+## 1.6.0
+
+Chapter 18 starts five clouds from three temperatures and adds a second drive tone to the AOM. No result of the earlier chapters changes.
+
 ## 1.5.0
 
 Chapter 17 cools a stretched pair of sublevels in a tilted field. On the D2 line its cloud reaches a third of the ⟨n⟩ of the design to build now. No result of the earlier chapters changes.
@@ -26,7 +30,7 @@ Chapter 11 searches the cloud of the D2 line near zero field again, with the who
 
 ## 1.0.0
 
-The first page presents three designs. Independent code returns chapters 1 and 6 and reproduces two published results.
+The first page presents three designs.
 
 ## 0.6.0 to 0.9.2
 
@@ -34,7 +38,7 @@ Chapter 11 moves the cooling to the D2 line. Chapters 12 and 13 empty |1,0⟩ an
 
 ## 0.5.2
 
-Chapter 9 follows the relaxation of each atom at rest in spans, and its ⟨n⟩ after 10 ms changes from 2.92 × 10⁻² to 2.93 × 10⁻². Chapter 10 runs again on this code. Its ⟨n⟩ changes from (1.817 ± 0.033) × 10⁻² to (1.751 ± 0.036) × 10⁻².
+⟨n⟩ after 10 ms of chapter 9 changes from 2.92 × 10⁻² to 2.93 × 10⁻², and that of chapter 10 from (1.817 ± 0.033) × 10⁻² to (1.751 ± 0.036) × 10⁻².
 
 ## 0.3.1 and 0.3.2
 

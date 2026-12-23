@@ -132,7 +132,7 @@ def clouds_figure(root):
     row_names(ax, y, [q[2] for q in order])
     bx.tick_params(axis="y", which="both", left=False, labelleft=False)
     bx.set(xlim=(86, 100), xlabel="atoms in n = 0 (%)")
-    for line, yi in (("D2", 2.0), ("D1", 7.6)):
+    for line, yi in (("D2", 3.0), ("D1", 8.6)):
         ax.text(-0.325, yi, line + " line", transform=ax.get_yaxis_transform(), rotation=90, ha="center", va="center", fontsize=style.TEXT_MIN_PT + 1, color=INK[line])
     fig.legend([Line2D([], [], color=style.INK, marker="o", ms=5.5, ls="none"), Line2D([], [], color=style.INK, marker="|", ms=9, mew=1.4, ls="none"),
                 Line2D([], [], color=style.INK, marker="D", mfc="white", ms=4.6, ls="none")], ["all the atoms still trapped", "those in the addressed sublevel", "read by the Raman pulse on them"], loc="upper left",
@@ -249,7 +249,7 @@ def limits_figure(root):
     axis = n("07_f1_interference")
     noise = noise_doubling(_load(root, "07_f1_interference", "field.json"), axis, "axial")
     rows = (("levels near F′ = 2, on the D2 line", low["D2"]["n_10ms"] / low["D1"]["n_10ms"], "a stretched pair, or the D1 line at 795 nm"),
-            ("light that varies across the core", n("10_trajectories") / axis, "two tones on the AOM, or beams with flat profiles"),
+            ("light that varies across the core", n("10_trajectories") / axis, "beams with flat profiles"),
             ("atoms that collect in |1,0⟩", C["present"] / C["present_pump"], "a pump, from a second EOM tone or a laser"),
             ("field noise of %.0f mG along the fiber" % noise, 2.0, "a pump at 3.23 G, or a magnetic shield"),
             ("path through F′ = 1, on the D1 line", n("07_f1_interference", "previous.json") / n("06_second_dark_state"), "only the detuning of the control acts on it"),
@@ -727,13 +727,24 @@ def _stretched(ax):
     _go(ax, (0.98, 0.62), (0.90, 0.16), style.OKABE_ITO["vermilion"], 1.4)
 
 
+def _temperature(ax):
+    """the radial distribution of a cold and of a hot cloud across the core, with the distances at which two tones cool"""
+    x = np.linspace(-1, 1, 200)
+    for width, height, color in ((0.22, 0.92, style.COLOR["control"]), (0.48, 0.55, style.OKABE_ITO["vermilion"])):
+        ax.plot(0.5 + 0.48 * x, 0.06 + height * np.exp(-0.5 * (x / width) ** 2), color=color, lw=1.4)
+    for r in (0.30, 0.62):
+        for side in (-1, 1):
+            ax.plot([0.5 + side * 0.48 * r] * 2, [0.06, 0.40], color=GRAY, lw=0.9, ls=(0, (1.4, 1.2)))
+    ax.plot([0.02, 0.98], [0.05, 0.05], color=GRAY, lw=0.7)
+
+
 ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
          "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
-         "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched}
+         "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature}
 TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
-          "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power", "stretched_pair": "stretched pair,\nD2 line"}
+          "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power", "stretched_pair": "stretched pair,\nD2 line", "initial_temperature": "temperature,\ntwo AOM tones"}
 
 def chapters_figure(root):
     """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row, the moving cloud in the second and

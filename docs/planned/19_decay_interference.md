@@ -1,4 +1,4 @@
-# 18. Interference of the decay channels
+# 19. Interference of the decay channels
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

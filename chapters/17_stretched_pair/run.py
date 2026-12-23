@@ -15,6 +15,7 @@
     python run.py weaker        results/weaker.json     the cloud of the D2 line searched again in two weaker fields
     python run.py lattice       results/lattice.json    the clouds of both lines against the power of the lattice beams
     python run.py headline      results/headline.json   the cloud of the D2 line, for the first page
+    python run.py plane         results/plane.json      the cloud of the D2 line with the field tilted in the plane across the polarization of the lattice
     python run.py reading       results/reading.json    what the Raman pulse of chapter 15 reads on the final clouds
     python run.py clouds        results/clouds.json     the clouds of the pair along the fiber in other fields, each searched from the settings of the best one
 
@@ -369,6 +370,24 @@ def lattice_case():
     print(json.dumps(out))
 
 
+def _across():
+    """in a worker: the field tilts in the plane across the polarization e of the lattice light, so that J.e of the tensor light shift is J_y at every tilt"""
+    from core import structure
+    before, J2 = structure.tensor_operator, float(structure.J2 * (structure.J2 + 1))
+    square = J2 * np.eye(len(structure.JZ_D2)) - structure.JZ_D2 @ structure.JZ_D2 - structure.JX_D2 @ structure.JX_D2
+    structure.tensor_operator = lambda tensor="full", tilt=0.0: (3 * square - J2 * np.eye(len(square))) / float(structure.J2 * (2 * structure.J2 - 1)) if tensor == "full" else before(tensor, tilt)
+
+
+def plane():
+    """the final cloud of the D2 line with the field tilted in the plane across the polarization of the lattice, and not in the plane that contains it"""
+    x, count = O.load(RESULTS, "final.json")["pairs"]["D2 along"]["x"], FINAL_COUNT["D2"]
+    with Pool(WORKERS, initializer=_across) as pool:
+        q = keep.unit(UNITS, "plane", [x, count], lambda: {k: v for k, v in short(EN.evaluate(
+            problem("D2 along"), [np.array(x)], count, CAMPAIGN + " final", pool, state=HOME, numerics=dict(NUMERICS, batch=count // WORKERS))[0]).items() if k != "joint_home"})
+    O.save(RESULTS, "plane.json", dict(x=x, across=q))
+    print("<n> = %.4f +- %.4f, lost %.3f" % (q["n_window"], q["sem_window"], q["lost_10ms"]), flush=True)
+
+
 def reading():
     """<n> that the Raman pulse of chapter 15 reads on the atoms of each final cloud in the home sublevel. The transition |1,+1> -> |2,+1> is the mirror of |1,-1> -> |2,-1>"""
     from core import raman as R
@@ -424,7 +443,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what="D2 line, stretched pair"))
 
 
-STAGES = dict(axis=axis, field=field, weak=weak, light=light, search=search, refine=refine, final=final, tolerance=tolerance, second_line=second_line, numerics=numerics, clouds=clouds, strength=strength, weaker=weaker, lattice=lattice, reading=reading, headline=headline)
+STAGES = dict(axis=axis, field=field, weak=weak, light=light, search=search, refine=refine, final=final, tolerance=tolerance, second_line=second_line, numerics=numerics, clouds=clouds, strength=strength, weaker=weaker, lattice=lattice, plane=plane, reading=reading, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["lattice_case"]:

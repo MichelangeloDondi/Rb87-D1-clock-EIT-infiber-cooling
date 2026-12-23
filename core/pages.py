@@ -545,9 +545,9 @@ PARTS = (
      "The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair, and every polarization becomes slightly elliptical.",
      ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization")),
     ("Part V. The cloud in the laboratory",
-     "A Raman pulse reads the clouds of both lines. The returned light and the lattice then take the powers that an apparatus may give. A second pair of sublevels, in a tilted "
-     "field, cools further.",
-     ("15_raman_thermometry", "16_light_powers", "17_stretched_pair")),
+     "A Raman pulse reads the clouds of both lines. The returned light and the lattice then take the powers that an apparatus may give. A second pair of sublevels cools "
+     "further in a tilted field. The clouds then start from three temperatures, with one and with two drive tones on the AOM.",
+     ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature")),
     ("Part VI. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
      "decay channels to the scattering of the lattice light.",
@@ -555,10 +555,8 @@ PARTS = (
       ("The other sidebands of the EOM", "modulator_sidebands"),
       ("Photon scattering from the lattice", "lattice_scattering"))),
     ("Part VII. Engineering the light and the trap",
-     "The first chapter varies the initial temperature of the cloud, which no measurement fixes yet. Each later one changes one element of the apparatus, first the light and then "
-     "the trap.",
-     (("Initial temperature of the cloud", "initial_temperature"),
-      ("The measured guided mode", "measured_mode"),
+     "Each chapter changes one element of the apparatus, first the light and then the trap.",
+     (("The measured guided mode", "measured_mode"),
       ("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
@@ -577,10 +575,8 @@ PARTS = (
       ("Delta-kick cooling", "delta_kick"),
       ("Comparison with free space and with other fiber experiments", "comparisons"))),
     ("Part IX. Refinements of the reference design",
-     "From chapter 10. Two or three tones on the acousto-optic modulator may bring the cloud closer to one atom on the axis. The excited state, "
-     "which the lattice repels, moves in its own potential.",
-     (("Two tones on the AOM", "two_aom_tones"),
-      ("Anti-trapped excited state", "anti_trapped_excited_state"))),
+     "From chapter 10. The excited state, which the lattice repels, moves in its own potential.",
+     (("Anti-trapped excited state", "anti_trapped_excited_state"),)),
 )
 PLANNED_DIR = "docs/planned"       # the page of each planned chapter: what it asks and how it will answer, before its computations
 

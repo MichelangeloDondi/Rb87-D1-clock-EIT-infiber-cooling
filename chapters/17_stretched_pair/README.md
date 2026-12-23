@@ -1,7 +1,7 @@
 # 17. A stretched pair in a tilted field
 
 <!-- begin nav -->
-[← 16. Returned light and lattice power](../16_light_powers/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 16. Returned light and lattice power](../16_light_powers/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [18. Initial temperature and a second drive tone →](../18_initial_temperature/README.md)
 <!-- end nav -->
 
 The clock pair of the earlier chapters reaches its excited states through F′ = 2 and F′ = 1 and has no exact dark state. This chapter takes the pair |1,+1⟩ and |2,+1⟩, which meet on |2′,+2⟩. Light takes F = 1 to no other sublevel with m′ = 2, so that the main component of the dark state is exposed to nothing. The pair pays with a linear Zeeman shift and with a sublevel, |2,+2⟩, that collects the atoms.

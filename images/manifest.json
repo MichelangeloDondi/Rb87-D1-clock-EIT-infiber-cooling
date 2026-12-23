@@ -24,7 +24,8 @@
   "../chapters/14_polarization/results/headline.json": "32719f5f762fa085e899d914f0cd3b12a7c1bb9c207444189993fb1f67b50f72",
   "../chapters/15_raman_thermometry/results/headline.json": "474e9c9263c51671b90aa7207c6bec6986ff4f448ebb75350cf96f9527afdd08",
   "../chapters/16_light_powers/results/headline.json": "73a80abc9a0559c546d3957399263ac234c03cbe61e869eff2f4e0ac61f32b92",
-  "../chapters/17_stretched_pair/results/headline.json": "6c2ed63cc30bfd58c683bfc3fb2cbe557fea9e4c959b4950841bcd6eb9c740c1"
+  "../chapters/17_stretched_pair/results/headline.json": "6c2ed63cc30bfd58c683bfc3fb2cbe557fea9e4c959b4950841bcd6eb9c740c1",
+  "../chapters/18_initial_temperature/results/headline.json": "ef9ae0706eb1cf5331797ccc1e5316b092e00657451eb1c2d1bef5caa0086825"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "b0f3ac1ed66cd78c087513e4375e367860fb2bcfd3357afebd683cd667872ec1",
@@ -47,7 +48,8 @@
   "../chapters/16_light_powers/results/light.json": "f4afd2e76633988a201533e35b6eb3dcd04c9515a38f57abf92e20fcf90cd178",
   "../chapters/16_light_powers/results/power.json": "cbec9d50da4241b96f3e7ca693610dee42c705efb75d18fd2c2b5eab80152a57",
   "../chapters/17_stretched_pair/results/lattice.json": "932882371bf82b92f81f122827766fb8162ce3989499d574a22bd836251cdce7",
-  "../chapters/17_stretched_pair/results/tolerance.json": "5032c22e6e8194b28fa438b00b5e11aad8bbfec44b26a25b9645d11f0779ba1a"
+  "../chapters/17_stretched_pair/results/tolerance.json": "5032c22e6e8194b28fa438b00b5e11aad8bbfec44b26a25b9645d11f0779ba1a",
+  "../chapters/18_initial_temperature/results/starts.json": "1445f41ee21cfc1a0aec521057832c20e5c7366d2675d58f4aaa8b7b590f2c09"
  },
  "concept": {
   "../chapters/07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",

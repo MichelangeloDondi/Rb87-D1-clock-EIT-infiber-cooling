@@ -1,0 +1,11 @@
+{
+ "fig1_starts": {
+  "../results/starts.json": "1445f41ee21cfc1a0aec521057832c20e5c7366d2675d58f4aaa8b7b590f2c09"
+ },
+ "fig2_map": {
+  "../results/tones.json": "2b120803936f4010044edf1fb686b191985c72aa50f533e7bdff3988fea097c6"
+ },
+ "fig3_tones": {
+  "../results/tones.json": "2b120803936f4010044edf1fb686b191985c72aa50f533e7bdff3988fea097c6"
+ }
+}

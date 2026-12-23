@@ -1,0 +1,8 @@
+{
+ "n_10ms": 0.01115058935336055,
+ "sem": 0.0018199731506797635,
+ "P0_10ms": 0.9917603376660523,
+ "label": "%s from 400/60",
+ "start": "hotter",
+ "what": "D2 line, stretched pair, from 400/60 uK"
+}
