@@ -17,7 +17,7 @@ The flat top of the photographs takes only <!--v:share_65-->1.35<!--/v--> percen
 A share s of the power in LP₀₂ gives the field
 
 ```math
-e(r,\varphi) = \sqrt{1-s} J_0\left(\frac{u_{01}r}{a_\mathrm{c}}\right) + \sqrt{s}\left|\frac{J_1(u_{01})}{J_1(u_{02})}\right| e^{i\varphi} J_0\left(\frac{u_{02}r}{a_\mathrm{c}}\right), \qquad (19.1)
+e(r,\varphi) = \sqrt{1-s} J_0(u_{01}r/a_\mathrm{c}) + \sqrt{s} \frac{J_1(u_{01})}{|J_1(u_{02})|} e^{i\varphi} J_0(u_{02}r/a_\mathrm{c}), \qquad (19.1)
 ```
 
 relative to that of LP₀₁ on the axis at the same power. The radius a_c belongs to the [guided mode](../../docs/APPARATUS.md#the-guided-mode), and u₀₁ and u₀₂ are the first two zeros of J₀. The two modes propagate at different speeds, so that the phase φ grows along the fiber. It returns after the beat length
