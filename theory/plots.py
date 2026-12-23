@@ -5,7 +5,7 @@ chapters 6 and 7, whose optima the pages on the magnetic field and on the four p
 
 Closed forms are drawn in the color of core.style for closed forms, an exact computation in black, the clock Lambda system in vermilion and
 the second one in reddish purple, as in the level schemes, and the probe and the control in their colors. README.md gives an overview of
-the six steps of the theory, the table of the closed forms at the settings of the illustration and the list of the parts. Each part holds
+the seven steps of the theory, the table of the closed forms at the settings of the illustration and the list of the parts. Each part holds
 the derivations of its topic with their figures on a page of its own (core.pages.PART_PAGES), with the appendix and the validation beside
 them. The tables and the numbers quoted on the pages are rewritten by core/pages.py from page_content(), which checks.py compares with the
 pages."""
@@ -603,6 +603,62 @@ def paths_figure(t):
     figures.save(fig, IMAGES, "fig12_paths", SOURCE)
 
 
+INK = {"D1": style.COLOR["master equation"], "D2": style.COLOR["D2 line"]}
+LINE_LOOK = {("D1", "default"): dict(marker="o", ls="-"), ("D1", "hotter"): dict(marker="o", ls=style.DASHED, mfc="white"),
+             ("D2", "default"): dict(marker="s", ls="-"), ("D2", "hotter"): dict(marker="s", ls=style.DASHED, mfc="white")}
+
+
+def probe_tones_figure(q):
+    """one and two probe tones across the core: (a) the offset of the narrow resonance from the red sideband on both lines, with its half-width; (b) an atom that crosses the
+    ring where the offset vanishes, and its cooling rate by the main probe and by a component 60 kHz lower; (c) the powers of the three components of two drive tones and the
+    mean power that the peak of the drive allows; (d) the closed form of <n> with two tones over that with one"""
+    fig = style.figure("two", 10.6)[0]
+    for ax in list(fig.axes):
+        ax.remove()
+    grid = fig.add_gridspec(2, 2, left=0.085, right=0.985, bottom=0.105, top=0.935, wspace=0.24, hspace=0.42)
+    ax, cx, dx = fig.add_subplot(grid[0, 0]), fig.add_subplot(grid[1, 0]), fig.add_subplot(grid[1, 1])
+    side = grid[0, 1].subgridspec(2, 1, height_ratios=[1, 1.25], hspace=0.14)
+    b1, b2 = fig.add_subplot(side[0]), fig.add_subplot(side[1])
+    b2.set_gid("decoration")                                                       # the lower half of panel (b)
+    for line, e in q["lines"].items():
+        r, eps, half = (np.array(e[k]) for k in ("r_um", "epsilon_kHz", "width_kHz"))
+        ax.fill_between(r, eps - half / 2, eps + half / 2, color=INK[line], alpha=0.16, lw=0)
+        ax.plot(r, eps, color=INK[line], lw=1.4)
+        ax.plot(e["rings_um"][:1], [0.0], ls="none", marker="o", ms=5, mfc="white", mec=INK[line], mew=1.2, zorder=5)
+    ax.axhline(0.0, color=GUIDE, lw=THIN, ls=DOTTED)
+    ax.text(14.6, -74.0, "D1 line", color=INK["D1"], fontsize=style.TICK_PT)
+    ax.text(12.6, 17.0, "D2 line", color=INK["D2"], fontsize=style.TICK_PT)
+    ax.set(xlim=(0, 20), ylim=(-130, 125), xlabel="distance from the axis r (µm)", ylabel="offset ε(r)/2π (kHz)")
+    e = q["lines"]["D1"]
+    o, ring = e["orbit"], e["rings_um"][0]
+    t = np.array(o["t_us"])
+    b1.plot(t, o["r_um"], color=style.INK, lw=1.2)
+    b1.axhline(ring, color=GUIDE, lw=THIN, ls=DOTTED)
+    b1.set(xlim=(0, t[-1]), ylim=(0, 14), ylabel="r (µm)", yticks=[0, 5, 10])
+    b1.tick_params(labelbottom=False)
+    b2.plot(t, np.array(o["main"]) / 1e3, color=PROBE, lw=1.4, label="probe of the design")
+    b2.plot(t, np.array(o["lower"]) / 1e3, color=style.COLOR["second dark state"], lw=1.2, ls=DASHED, label="component 60 kHz lower")
+    b2.set(xlim=(0, t[-1]), ylim=(0, 58), xlabel="time (µs)", ylabel="rate (10³ s⁻¹)", yticks=[0, 20, 40])
+    b2.legend(loc="upper center", ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=1.8, columnspacing=1.0)
+    xi = np.linspace(0.0, 1.0, 201)
+    total = 1 + 4 * xi ** 2 + xi ** 4
+    for y, ls, name, xy in ((1 / total, "-", "−2f$_1$", (0.86, 0.26)), (4 * xi ** 2 / total, DASHED, "−(f$_1$ + f$_2$)", (0.66, 0.68)), (xi ** 4 / total, DASHDOT, "−2f$_2$", (0.86, 0.025))):
+        cx.plot(xi, y, color=PROBE, lw=1.4, ls=ls)
+        cx.text(*xy, name, color=PROBE, fontsize=style.TICK_PT)
+    cx.plot(xi, total / (1 + xi) ** 4, color=GUIDE, lw=1.2)
+    cx.text(0.64, 0.435, "mean power that\nthe peak allows", color=GUIDE, fontsize=style.TICK_PT, linespacing=1.1)
+    cx.set(xlim=(0, 1), ylim=(0, 1.04), xlabel="amplitude ratio ξ of the two drive tones", ylabel="share of the power")
+    for (line, start), look in LINE_LOOK.items():
+        best = q["lines"][line]["starts"][start]["best"]
+        dx.plot([v["xi"] for v in best], [v["over_one"] for v in best], color=INK[line], ms=3.6, lw=1.1, label="%s line, %s µK" % (line, {"default": "200/30", "hotter": "400/60"}[start]), **look)
+    dx.axhline(1.0, color=GUIDE, lw=THIN, ls=DOTTED, zorder=1)
+    dx.set(xlim=(-0.02, 1.02), ylim=(0.7, 1.24), xlabel="amplitude ratio ξ of the two drive tones", ylabel="⟨n⟩, two tones over one")
+    dx.legend(loc="upper center", ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.2, columnspacing=1.2)
+    for a, letter, y in ((ax, "a", 1.03), (b1, "b", 1.07), (cx, "c", 1.03), (dx, "d", 1.03)):
+        style.panel(a, letter, y=y)
+    figures.save(fig, IMAGES, "fig13_probe_tones", [os.path.join(RESULTS, "probe_tones.json")])
+
+
 def _S0(p):
     """S_0 of the probe of the clock system in the units of the amplitudes of core.spectrum (rad/us), from the probe Rabi frequency"""
     return (2 * np.pi * p["Omega_p_MHz"]) ** 2 / (2 * np.pi * K.D1["gamma_MHz"])
@@ -889,6 +945,22 @@ def _two_path_closed(Delta_MHz, Omega_c_MHz, Omega_p_MHz, kc, kp):
                 height=cf["height"])
 
 
+def probe_tone_values():
+    """the numbers of the page on two probe tones"""
+    q = optimize.load(RESULTS, "probe_tones.json")["lines"]
+    v = {}
+    for line, e in q.items():
+        k, eps = line.lower(), np.array(e["epsilon_kHz"])
+        v.update({"pt_axis_" + k: pages.signed(eps[0], 0), "pt_min_" + k: pages.signed(eps.min(), 0), "pt_rmin_" + k: "%.0f" % e["r_um"][int(eps.argmin())],
+                  "pt_ring_" + k: "%.1f" % e["rings_um"][0], "pt_half_" + k: "%.0f" % (e["width_kHz"][0] / 2), "pt_spread_" + k: "%.1f" % ((eps[0] - eps.min()) / e["width_kHz"][0])})
+    a, b = q["D1"]["starts"]["default"], q["D1"]["starts"]["hotter"]
+    best = {n: min(s["best"], key=lambda r: r["n"]) for n, s in (("", a), ("_hot", b))}
+    v.update(pt_period="%.1f" % (1e-3 * a["period_us"]), pt_in="%.0f" % (100 * a["inside"]), pt_out="%.0f" % (100 * a["outside"]), pt_cross="%d" % (100 - round(100 * a["inside"]) - round(100 * a["outside"])), pt_wz_axis="%.0f" % q["D1"]["omega_z_kHz"][0],
+             pt_in_hot="%.0f" % (100 * b["inside"]), pt_out_hot="%.0f" % (100 * b["outside"]), pt_xi_d1="%g" % best[""]["xi"], pt_gap_d1="%.0f" % abs(best[""]["gap_kHz"]),
+             pt_gain_d1="%.0f" % (100 * (1 - best[""]["over_one"])), pt_gain_d1_hot="%.0f" % (100 * (1 - best["_hot"]["over_one"])), pt_wz_edge="%.0f" % q["D1"]["omega_z_kHz"][-1])
+    return v
+
+
 def page_content():
     t = optimize.load(RESULTS, "theory.json")
     a, f, dr, z, fl, p = t["rates"]["at_condition"], t["fano"], t["dressed"], t["zeeman"], t["field"], t["paths"]
@@ -1033,6 +1105,7 @@ def page_content():
              pnarrow_dev=pages.up(100 * max(rel(q["narrow_kHz"], q["closed_narrow_kHz"]) for q in scan), 0),
              pheight_dev=pages.bound(max(rel(q["peak"], q["closed_height"]) for q in scan)),
              scan_lo="%.0f" % min(q["Delta_MHz"] for q in scan), scan_hi="%.0f" % max(q["Delta_MHz"] for q in scan))
+    v.update(probe_tone_values())
     illustration = "\n".join([
         "| quantity | value |", "|---|---|",
         "| natural linewidth Γ/2π | %s MHz |" % v["Gamma"], "| axial trap frequency ω_z/2π | %s kHz |" % v["omega_z"],
@@ -1063,7 +1136,7 @@ if __name__ == "__main__":
             ("dressed", lambda: dressed_figure(t)), ("autler_townes", lambda: autler_townes_figure(t)), ("fano", lambda: fano_figure(t)),
             ("motion", lambda: motion_figure(t)), ("rates", lambda: rates_figure(t)), ("dynamics", lambda: dynamics_figure(t)),
             ("zeeman", lambda: zeeman_figure(t)), ("field", lambda: field_figure(t, ch)), ("paths_scheme", lambda: paths_scheme_figure(t)),
-            ("paths", lambda: paths_figure(t)), ("V1", lambda: validation_two_level(t)), ("V2", lambda: validation_dressed(t)),
+            ("paths", lambda: paths_figure(t)), ("probe_tones", lambda: probe_tones_figure(optimize.load(RESULTS, "probe_tones.json"))), ("V1", lambda: validation_two_level(t)), ("V2", lambda: validation_dressed(t)),
             ("V3", lambda: validation_spectrum(t)), ("V4", lambda: validation_rates(t)), ("V5", lambda: validation_zeeman(t)),
             ("V6", lambda: validation_paths(t))]
     for name, fn in todo:

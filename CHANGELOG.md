@@ -2,11 +2,15 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. A result that a release changes stands here with its old and its new value.
 
+## 1.2.0
+
+The theory follows atoms across the core, with one and with two probe tones. A map of 108 settings around the design to build now finds no colder cloud. No result changes.
+
 ## 1.1.0
 
-Chapter 14 finds how pure the polarization must be, an extinction ratio of about 20 dB for the design to build now. The clouds also start from twice the default temperatures. The pages show their results in figures, and every part of the study has its folder.
+Chapter 14 finds how pure the polarization must be, an extinction ratio of about 20 dB for the design to build now. The clouds also start from twice the default temperatures.
 
-Chapter 11 searches the cloud of the D2 line near zero field again, with the whole tensor light shift from the start. Its ⟨n⟩ changes from (7.45 ± 0.13) × 10⁻² to (6.02 ± 0.12) × 10⁻². The atoms in |1,0⟩ change from 75 to 37 percent. No other result of chapters 1 to 13 changes.
+Chapter 11 searches the cloud of the D2 line near zero field again, with the whole tensor light shift. Its ⟨n⟩ changes from (7.45 ± 0.13) × 10⁻² to (6.02 ± 0.12) × 10⁻². The atoms in |1,0⟩ change from 75 to 37 percent. No other result of chapters 1 to 13 changes.
 
 ## 1.0.0
 
@@ -14,7 +18,7 @@ The first page presents three designs. Independent code returns chapters 1 and 6
 
 ## 0.7.0 to 0.9.2
 
-Chapter 11 moves the cooling to the D2 line. Chapters 12 and 13 empty |1,0⟩ and |1,+1⟩ with a further laser and with a second tone on the EOM. No result of chapters 1 to 10 changes.
+Chapter 11 moves the cooling to the D2 line. Chapters 12 and 13 empty |1,0⟩ and |1,+1⟩ with a further laser and with a second tone on the EOM.
 
 ## 0.6.0 and 0.6.1
 
@@ -26,7 +30,7 @@ Chapter 9 follows the relaxation of each atom at rest in spans, and its ⟨n⟩ 
 
 ## 0.4.0 to 0.5.4
 
-A page computes the Raman sideband spectrum of the cloud. Apart from 0.5.2 no result changes.
+A page computes the Raman spectrum of the cloud. Apart from 0.5.2 no result changes.
 
 ## 0.3.1 and 0.3.2
 
@@ -38,7 +42,7 @@ Chapters 8 to 10 cool one population of the thermal cloud, the bound atoms whose
 
 ## 0.2.0 to 0.2.2
 
-The thermal cloud across the core. The results of 0.2.2 replace those of chapters 9 and 10 of 0.2.0 and 0.2.1, which depended on the arbitrary signs of the bound-state eigenvectors.
+The results of 0.2.2 replace those of chapters 9 and 10 of 0.2.0 and 0.2.1, which depended on the arbitrary signs of the bound-state eigenvectors.
 
 ## 0.1.0
 

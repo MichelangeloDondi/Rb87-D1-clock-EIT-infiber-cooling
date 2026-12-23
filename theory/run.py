@@ -1,6 +1,7 @@
-"""The computations of the theory, which writes results/theory.json for plots.py and checks.py:
+"""The computations of the theory, which writes results/theory.json and results/probe_tones.json for plots.py and checks.py:
 
-    python run.py
+    python run.py                  both files
+    python run.py probe_tones      the second one alone
 
 It evaluates the closed forms of core/dressed.py at the parameters of the lattice, and computes each of them a second time by a route that
 contains none of their approximations: the eigenvalues of the non-Hermitian Hamiltonian H - i Gamma |e><e| / 2, the stationary state of the
@@ -25,8 +26,11 @@ master equation, or the diagonalization of core/structure.py that every chapter 
                   the transitions out of the sublevels outside the clock pair up to 40 G (Eqs. T.36 to T.40)
     paths         the Lambda systems reached through F' = 2 and F' = 1: their amplitudes from core.spectrum against the closed forms of
                   Eqs. (T.42) to (T.46)
+    probe_tones   the offset of the narrow resonance from the red sideband across the core at the designs of chapters 10 and 13, the orbits
+                  of the atoms through it, and the closed form of <n> with one and with two tones on the acousto-optic modulator
+                  (Eqs. T.47 to T.53)
 
-The run takes about a minute on one core.
+The run takes about two minutes on one core.
 """
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
@@ -485,10 +489,91 @@ def paths():
     return out
 
 
+TONE_DESIGNS = (("D1", "10_trajectories", "optimum.json"), ("D2", "13_second_drive", "final.json"))          # the clouds of the page on two probe tones
+TONE_STARTS = ("default", "hotter")                                                                          # their initial temperatures (config.STARTS)
+TONE_XI = (0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.36, 0.5, 0.7, 1.0)                                               # ratios of the amplitudes of the two drive tones
+TONE_KHZ = np.arange(-400.0, 401.0, 5.0)                                                                       # offsets of a probe component from that of the design
+TONE_SHIFTS, TONE_GAPS = np.arange(-60.0, 61.0, 10.0), np.array([g for g in np.arange(-150.0, 151.0, 10.0) if g])     # of the main component, and of the next from it
+
+
+def probe_tones():
+    """one probe frequency or the three of two drive tones on the acousto-optic modulator, for the moving cloud of three-level atoms at the designs TONE_DESIGNS.
+    core.cloud.local_resonance gives the detuning, the light shift, the axial frequency and the two-photon detuning at each distance from the axis. An atom crosses the
+    core many times while it cools, so that its cooling and heating rates are those of Eq. (T.22) averaged over its orbit (core.orbits.thermal_orbits), with the recoil
+    of the photons scattered on the carrier. The components of the probe add their rates, Eq. (T.51). Leaks out of the clock pair are left out"""
+    import config
+    from core import cloud as CL, ensemble as EN, orbits as OB
+    chapters = os.path.join(os.path.dirname(HERE), "chapters")
+    out = {}
+    for line, chapter, name in TONE_DESIGNS:
+        q = optimize.load(os.path.join(chapters, chapter, "results"), name)
+        x = q["refinement"]["x"] if name == "optimum.json" else next(r["x"] for r in q["lines"][line]["rows"] if r["name"].startswith("second tone"))
+        x = np.array(x, float)[:7]
+        p = EN.problem(line, "diagonal")
+        s, r = p.settings(x), np.linspace(0.05, CL.cut_radius_um(), 60)
+        here = [CL.local_resonance(p, x, a) for a in r]
+        col = {k: np.array([h[k] for h in here]) for k in here[0]}
+        light = np.array([CL.Site(p, a).p for a in r])                            # the intensity of the cooling light over that on the axis
+        at = lambda key, a: np.interp(a, r, col[key] if key in col else light)
+        gamma, k = p.model.S.gamma, 2 * np.pi / (K.D1 if line == "D1" else K.D2)["wavelength_nm"] * 1e3                     # rad/us, 1/um
+        eta2 = lambda wz: k ** 2 * K.HBAR / K.MASS * 1e6 / (2 * wz)                # (um^2/us) / (um^2 rad/us)
+
+        def rates_at(a, nu_kHz):
+            """the cooling rate less the heating one, and the heating with the recoil of the carrier (1/us), of a probe of the whole power at the offset nu"""
+            Dl, wz, amp = MHZ * at("Delta_MHz", a), MHZ * 1e-3 * at("omega_z_kHz", a), np.sqrt(at("light", a))
+            S = lambda d: D.absorption(d, Dl, s.Omega_c * amp, s.Omega_p * amp, gamma)
+            d = MHZ * 1e-3 * (at("delta_eff_kHz", a) + nu_kHz)
+            up, down = 4 * eta2(wz) * S(d + wz), 4 * eta2(wz) * S(d - wz)
+            return up - down, down + 0.4 * eta2(wz) * S(d), wz
+        eps = col["epsilon_kHz"]
+        rings = [float(r[i] - eps[i] * (r[i + 1] - r[i]) / (eps[i + 1] - eps[i])) for i in range(len(r) - 1) if eps[i] * eps[i + 1] < 0]
+        e = dict(r_um=r, epsilon_kHz=eps, width_kHz=col["gamma_plus_kHz"], omega_z_kHz=col["omega_z_kHz"], delta_plus_kHz=col["delta_plus_kHz"], Delta_MHz=col["Delta_MHz"],
+                 light=light, Omega_MHz=s.Omega / MHZ, stark_MHz=float((col["Delta_MHz"][-1] - col["Delta_MHz"][0]) / (light[0] - light[-1])), rings_um=rings, x=x, starts={})
+        for start in TONE_STARTS:
+            T_r, T_ax = config.STARTS[start]
+            orbits, _ = OB.thermal_orbits(T_r)
+            w = np.array([o["weight"] for o in orbits])
+            R = np.array([np.clip(o["r_um"], r[0], r[-1]) for o in orbits])           # orbits x times
+            net, heat = np.empty((len(orbits), len(TONE_KHZ))), np.empty((len(orbits), len(TONE_KHZ)))
+            for j, nu in enumerate(TONE_KHZ):
+                a, b, wz = rates_at(R, nu)
+                net[:, j], heat[:, j] = a.mean(axis=1), b.mean(axis=1)
+            n0 = K.KB * T_ax * 1e-6 / (K.HBAR * wz.mean(axis=1) * 1e6)
+
+            def cloud(parts):
+                """<n> of the cloud after 10 ms for the components (offset in kHz, share of the probe power of the design)"""
+                W, H = (sum(share * np.array([np.interp(nu, TONE_KHZ, row) for row in table]) for nu, share in parts) for table in (net, heat))
+                rest = H / W
+                return float(np.sum(w * (rest + (n0 - rest) * np.exp(-W * 1e4))))
+            one = min((cloud([(a, 1.0)]), a) for a in TONE_SHIFTS)
+            best, curve = [], []
+            for xi in TONE_XI:
+                total, peak = 1 + 4 * xi ** 2 + xi ** 4, (1 + xi) ** 4 / (1 + 4 * xi ** 2 + xi ** 4)
+                part = lambda a, g: [(a, 1 / total / peak), (a + g, 4 * xi ** 2 / total / peak), (a + 2 * g, xi ** 4 / total / peak)]
+                rows = [(cloud(part(a, g)), a, g) for a in TONE_SHIFTS for g in TONE_GAPS] if xi else [one + (0.0,)]
+                n, a, g = min(rows)
+                best.append(dict(xi=xi, peak=peak, n=n, over_one=n / one[0], shift_kHz=a, gap_kHz=g))
+                if xi == 0.2:
+                    curve = [min(q for q, _, b in rows if b == g) / one[0] for g in TONE_GAPS]
+            inside, outside = float(w[R.max(axis=1) < rings[0]].sum()), float(w[R.min(axis=1) > rings[0]].sum())
+            e["starts"][start] = dict(one=one[0], one_shift_kHz=float(one[1]), design=cloud([(0.0, 1.0)]), inside=inside, outside=outside, best=best, curve=curve,
+                                      period_us=float(np.sum(w * np.array([o["period_us"] for o in orbits]))))
+        # one orbit of the default start that crosses the ring: the distance from the axis and the cooling rate of the main probe and of a component 60 kHz lower
+        orbits, _ = OB.thermal_orbits(config.STARTS["default"][0])
+        o = min(orbits, key=lambda o: abs(o["r_min_um"] - 0.35 * rings[0]) + abs(o["r_max_um"] - 1.75 * rings[0]))
+        a = np.clip(np.concatenate([o["r_um"], o["r_um"]]), r[0], r[-1])
+        e["orbit"] = dict(t_us=np.arange(len(a)) * o["period_us"] / len(o["r_um"]), r_um=a, main=1e6 * rates_at(a, 0.0)[0], lower=1e6 * rates_at(a, -60.0)[0], period_us=o["period_us"])
+        out[line] = ARRAYS(**{key: (ARRAYS(**v) if isinstance(v, dict) and key == "orbit" else v) for key, v in e.items()})
+    return dict(xi=TONE_XI, gaps_kHz=TONE_GAPS.tolist(), curve_xi=0.2, lines=out)
+
+
 if __name__ == "__main__":
-    optimize.save(RESULTS, "theory.json", dict(Gamma_MHz=G / MHZ, omega_z_kHz=WZ / MHZ * 1e3, eta=ETA, nbar_start=T.NBAR_START, Delta_MHz=DELTA_MHZ, ratio=RATIO,
-                                               weak_ratio=WEAK_RATIO, eta_check=ETA_SCALE * ETA, N_check=N_CHECK, two_level=two_level(),
-                                               interference=interference(), dressed=dressed(), autler_townes=autler_townes(), fano=fano(),
-                                               sidebands=sidebands(), rates=rates(), detuning=detuning(), weak_probe=weak_probe(),
-                                               dynamics=dynamics(), directions=directions(), zeeman=zeeman(), field=field(), paths=paths()))
-    print("results/theory.json written")
+    if sys.argv[1:] != ["probe_tones"]:
+        optimize.save(RESULTS, "theory.json", dict(Gamma_MHz=G / MHZ, omega_z_kHz=WZ / MHZ * 1e3, eta=ETA, nbar_start=T.NBAR_START, Delta_MHz=DELTA_MHZ, ratio=RATIO,
+                                                   weak_ratio=WEAK_RATIO, eta_check=ETA_SCALE * ETA, N_check=N_CHECK, two_level=two_level(),
+                                                   interference=interference(), dressed=dressed(), autler_townes=autler_townes(), fano=fano(),
+                                                   sidebands=sidebands(), rates=rates(), detuning=detuning(), weak_probe=weak_probe(),
+                                                   dynamics=dynamics(), directions=directions(), zeeman=zeeman(), field=field(), paths=paths()))
+        print("results/theory.json written")
+    optimize.save(RESULTS, "probe_tones.json", probe_tones())
+    print("results/probe_tones.json written")

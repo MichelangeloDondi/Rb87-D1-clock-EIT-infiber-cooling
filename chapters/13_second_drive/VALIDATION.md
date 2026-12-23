@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The second tone against the laser](#a-the-second-tone-against-the-laser) · [B. The atoms of the comparison](#b-the-atoms-of-the-comparison) · [Reproduction](#reproduction)
+**Contents:** [A. The second tone against the laser](#a-the-second-tone-against-the-laser) · [B. The atoms of the comparison](#b-the-atoms-of-the-comparison) · [C. The settings of the design](#c-the-settings-of-the-design) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 ## A. The second tone against the laser
@@ -15,6 +15,16 @@ At the same detuning and the same Rabi frequency the pump of the second drive is
 ## B. The atoms of the comparison
 
 The clouds of this chapter follow the atoms and the random numbers of the final clouds of [chapter 12](../12_pump_laser/README.md), 20,000 trajectories each on the D1 line and 8,800 on the D2 line. The numerical parameters are those that [chapter 12](../12_pump_laser/VALIDATION.md#a-the-trajectories-with-fewer-levels-and-radii) compares with chapter 10. The three clouds of a line run together. The standard error of a change is that of the pairs of trajectories, taken over the atoms of the cloud. For a ratio it includes the error of the denominator to first order. Rounding moves the times of a few jumps, so that a repeated run agrees with the stored one within its standard error and not digit by digit.
+
+## C. The settings of the design
+
+The design keeps the settings that the search of chapter 12 finds in small steps from the cloud without a pump. Fig. V13.1 looks for a colder cloud far beyond these steps.
+
+![The mean occupation of the cloud with the second tone at 108 settings of the control and the probe](images/figV1_map.png)
+
+*__Fig. V13.1. The cloud of the D2 line with the second tone far around its settings.__ ⟨n⟩ between 7 and 10 ms at <!--v:map_count-->108<!--/v--> settings, from 600 trajectories each. The columns have three detunings Δ of the control and the rows three two-photon detunings δ_eff. The green frame marks the settings of the design, to within 5 kHz.*
+
+The design lies in the lowest region of the map. On the same atoms its own settings give ⟨n⟩ = <!--v:map_design-->(4.04 ± 0.26) × 10⁻²<!--/v-->, and the lowest cell gives <!--v:map_low-->(3.36 ± 0.14) × 10⁻²<!--/v-->. No setting goes below <!--v:map_low_35-->0.047<!--/v--> at 35 MHz or below <!--v:map_low_80-->0.042<!--/v--> at 80 MHz. The best offset ε falls as the detuning grows, and the range of ε follows it.
 
 ## Reproduction
 

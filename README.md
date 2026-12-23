@@ -24,7 +24,7 @@ The atoms are cooled in a magneto-optical trap and an optical molasses, then tra
 
 ![The path of the cooling light and the loading of the atoms](images/setup.png)
 
-*__Fig. 3. The path of the cooling light and the loading of the atoms.__ (a) The optics I designed for the D2 line. One 780 nm laser and an EOM with two drives make the control, the F = 1 repumper and the pump. The light that the AOM returns makes the F = 2 repumper and the probe, and it ends at the optical isolator. The width of each line is proportional to the logarithm of its power. I take a coupling of 70 percent at each entry into the hollow core and 85 percent at each pass of the AOM, so that half of the forward light returns to the atoms. The drawing is not to scale ([details](docs/MODULATORS.md#the-path-of-the-cooling-light)). (b) The molasses and the lattice beams above the fiber tip, drawn to scale ([details](docs/APPARATUS.md#optical-lattice-and-atom-loading)). The inset shows the lattice 0.5 mm above the tip and its depth along the axis. Its scale bar of 10 µm is horizontal. (c) The computed spectrum of the light at the atoms, over an assumed detector noise. (d) The fiber face.*
+*__Fig. 3. The path of the cooling light and the loading of the atoms.__ (a) The optics I designed for the D2 line. One 780 nm laser and an EOM with two drives make the control, the F = 1 repumper and the pump. The light that the AOM returns makes the F = 2 repumper and the probe, and it ends at the optical isolator. The width of each line is proportional to the logarithm of its power. I take a coupling of 70 percent at each entry into the hollow core and 85 percent at each pass of the AOM, so that half of the forward light returns to the atoms. The 1064 nm lattice beams lose the same 30 percent at their entry on each side, drawn on a scale of their own. The drawing is not to scale ([details](docs/MODULATORS.md#the-path-of-the-cooling-light)). (b) The molasses and the lattice beams above the fiber tip, drawn to scale ([details](docs/APPARATUS.md#optical-lattice-and-atom-loading)). The inset shows the lattice 0.5 mm above the tip and its depth along the axis. Its scale bar of 10 µm is horizontal. (c) The computed spectrum of the light at the atoms, over an assumed detector noise. (d) The fiber face.*
 
 ![⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip](images/apparatus/atoms_in_lattice_40ms.png)
 
@@ -152,7 +152,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.1.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.2.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

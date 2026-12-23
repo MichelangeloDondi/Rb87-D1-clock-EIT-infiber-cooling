@@ -2984,7 +2984,7 @@ CHAPTER_LIST = "README.md#chapters"    # the list of the chapters in the README 
 # the chapters whose text stands in one page per part, in reading order after README.md, which then gives an overview and the list of the
 # parts. Each part page holds one part of the chapter whole, under its title as the first heading, with its figures and its references
 PART_PAGES = {THEORY: ("two_level_atom.md", "dark_states.md", "motion.md", "cooling_rates.md", "d1_line.md", "magnetic_field.md",
-                            "four_paths.md")}
+                            "four_paths.md", "two_probe_tones.md")}
 
 
 def transitions_block(problem, s, chapter, internal=None, unshifted=False, figure=1, annotations=None):

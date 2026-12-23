@@ -94,7 +94,7 @@ The rate equation (T.24) maps a thermal distribution onto a thermal distribution
 
 The closed forms rest on seven approximations. Chapter 1 removes the first two. They hold to second order in η, with (2η)²(2⟨n⟩ + 1) = <!--v:ld-->0.20<!--/v--> for the thermal initial state. They also take the narrow resonance as weakly excited, with ⟨n⟩A₋/b₁γ₊ = <!--v:saturation-->0.53<!--/v--> for that state and b₁ = <!--v:b1-->0.25<!--/v--> (Eq. (T.29)).
 
-Two approximations concern the motion. The axial levels are equally spaced, while the spacing of the lattice site decreases by E_r/h = <!--v:recoil-->2.03<!--/v--> kHz per quantum, against γ₊/2π = <!--v:width-->6.91<!--/v--> kHz. Chapter 2 uses the bound states of the site. The atom sits at one position on the axis, and chapters 8 to 10 include its radial distribution.
+Two approximations concern the motion. The axial levels are equally spaced, while the spacing of the lattice site decreases by E_r/h = <!--v:recoil-->2.03<!--/v--> kHz per quantum, against γ₊/2π = <!--v:width-->6.91<!--/v--> kHz. Chapter 2 uses the bound states of the site. The atom sits at one position on the axis. [Section T.29](two_probe_tones.md#t29-the-cooling-condition-across-the-core) moves it across the core, and chapters 8 to 10 include its radial distribution.
 
 The other three concern the atom and the light. The Λ system is closed, while two thirds of the decays of |2′,0⟩ leave the clock pair ([Sect. T.18](d1_line.md#t18-leaks-out-of-the-clock-pair-and-repumpers)). Chapter 3 includes the sixteen sublevels of the D1 line, and chapters 6 and 7 their further dark states. The two fields are independent, while chapter 4 derives the tones from one laser. The levels carry no Zeeman and Stark shifts, which chapter 5 adds.
 

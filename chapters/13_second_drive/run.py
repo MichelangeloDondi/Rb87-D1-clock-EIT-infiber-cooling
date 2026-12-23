@@ -7,6 +7,8 @@
     python run.py field         results/field.json      the cloud with the second tone while the field along the fiber differs from its value and every tone
                                                         is held
     python run.py tilt          results/tilt.json       one atom on the axis at the same settings with a field across the fiber, every tone held
+    python run.py map           results/map.json        the cloud of the D2 line with the second tone at 108 settings of the control and the probe, far beyond the steps of
+                                                        the search of chapter 12
 
 The cloud is that of core.ensemble and the pump that of core.pumping: the second radio-frequency tone gives the pump as the forward line (0, +1)
 of the electro-optic modulator, and every other line of the two tones above core.optics.FLOOR is kept. The pump then drives the line that
@@ -36,6 +38,9 @@ MOVES = (("at the settings of the laser", 0.0, 0.0), ("detuning − 6 MHz", -6.0
          ("power × 1/3", 0.0, -0.2386), ("power × 3", 0.0, 0.2386))
 ERRORS_G, FIELD_COUNT = (-1.0, -0.3, 0.3, 1.0), {"D1": 4400, "D2": 2200}         # of the field along the fiber at the clock field
 ACROSS_G, AXIS_LEVELS = (0.0, 0.05, 0.1, 0.2), 12                                # the fields across the fiber, and the axial levels of the atom on the axis
+MAP_COUNT, CAMPAIGN_MAP = 600, "d2 design map"                                   # settings_map(): the probe ratios, the two-photon detunings, and for each detuning of the control
+MAP_RATIO, MAP_DELTA_KHZ = (0.06, 0.086, 0.12), (-40.0, 0.0, 40.0)               # the offsets of the narrow resonance. The best offset falls as the detuning grows
+MAP_EPSILON_KHZ = {35.0: (0.0, 25.0, 60.0, 100.0), 52.0: (0.0, 25.0, 60.0, 100.0), 80.0: (-75.0, -50.0, -25.0, 0.0)}
 
 
 def short(s):
@@ -155,7 +160,21 @@ def tilt(lines=LINES):
     O.save(RESULTS, "tilt.json", dict(levels=AXIS_LEVELS, rows=[dict(line=line, across_G=B, n_10ms=v) for (line, _, B), v in zip(jobs, n)]))
 
 
-STAGES = dict(check=check, final=final, field=field, tilt=tilt)
+def settings_map():
+    """the cloud of the D2 line with the second tone at every combination of the detunings and offsets of MAP_EPSILON_KHZ, MAP_RATIO and MAP_DELTA_KHZ, and at the settings of the final cloud, all
+    from the same MAP_COUNT atoms. The repumper of F = 2 keeps its distance from F' = 1, and the pump its power and its detuning"""
+    p, x0, rows = PU.PumpProblem("D2", "eom"), best("D2"), []
+    with Pool(WORKERS) as pool:
+        for D in (None, *MAP_EPSILON_KHZ):
+            here = [dict()] if D is None else [dict(Delta_MHz=D, ratio=r, epsilon_kHz=e, delta_kHz=k) for r in MAP_RATIO for e in MAP_EPSILON_KHZ[D] for k in MAP_DELTA_KHZ]
+            points = [x0 if D is None else np.concatenate([[np.log10(D), np.log10(q["ratio"]), q["epsilon_kHz"], q["delta_kHz"], x0[4] + 10 ** x0[0] - D], x0[5:]]) for q in here]
+            out = keep.unit(UNITS, "map_%s" % ("design" if D is None else "%.0f" % D), [[y.tolist() for y in points], MAP_COUNT], lambda: [
+                {k: s[k] for k in ("n_window", "sem_window", "n_10ms", "lost_10ms", "photons", "P0")} for s in EN.evaluate(p, points, MAP_COUNT, CAMPAIGN_MAP, pool)])
+            rows += [dict(q, x=y.tolist(), **s) for q, y, s in zip(here, points, out)]
+    O.save(RESULTS, "map.json", dict(count=MAP_COUNT, design=rows[0], rows=rows[1:]))
+
+
+STAGES = dict(check=check, final=final, field=field, tilt=tilt, map=settings_map)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

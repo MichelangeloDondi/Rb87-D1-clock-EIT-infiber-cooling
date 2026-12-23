@@ -7,6 +7,7 @@ Fig. 13.2 (images/fig2_lines.png): the lines of the modulator with its two drive
 Fig. 13.3 (images/fig3_check.png): <n> of the cloud with the second tone around the settings of the pump laser.
 Fig. 13.4 (images/fig4_options.png): <n> after 10 ms and the atoms lost without a pump, with the pump laser and with the second tone, on both lines.
 Fig. 13.5 (images/fig5_tolerance.png): <n> with the second tone when the field errs along the fiber and across it.
+Fig. V13.1 (images/figV1_map.png): <n> of the cloud of the D2 line with the second tone far around its settings.
 
 The numbers that the pages quote are page_values(), and the generated tables page_content(), written into their markers by core.pages.sync_all.
 """
@@ -21,7 +22,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
-from matplotlib.patches import Patch                               # noqa: E402
+from matplotlib.colors import LogNorm                              # noqa: E402
+from matplotlib.patches import Patch, Rectangle                    # noqa: E402
 from core import figures, optimize as O, pages, parameters as par, pumping as PU, style          # noqa: E402
 import run                                                         # noqa: E402
 
@@ -172,6 +174,38 @@ percent = lambda v, e: minus("%+.0f ± %.0f" % (100 * v, 100 * e))
 in_ground = lambda b: "%.1f percent" % (100 * (1 - b["lost_10ms"]) * b["P0"])         # of the atoms at the start
 
 
+def map_figure(d):
+    """<n> of the cloud of the D2 line with the second tone at the settings of run.settings_map(): one panel for each detuning of the control (columns) and each two-photon detuning
+    (rows). The frame marks the cell of the design"""
+    q = d["map"]
+    n = {(r["Delta_MHz"], r["ratio"], r["epsilon_kHz"], r["delta_kHz"]): r["n_window"] for r in q["rows"]}
+    fig, axs = style.figure("two", 8.6, nrows=3, ncols=3, sharex="col", sharey=True)
+    fig.subplots_adjust(left=0.135, right=0.985, bottom=0.135, top=0.925, wspace=0.05, hspace=0.1)
+    norm = LogNorm(0.03, 1.0)
+    for i, k in enumerate(reversed(run.MAP_DELTA_KHZ)):
+        for j, (D, offsets) in enumerate(run.MAP_EPSILON_KHZ.items()):
+            ax = axs[i, j]
+            g = np.array([[n[D, r, e, k] for e in offsets] for r in run.MAP_RATIO])
+            ax.pcolormesh(np.arange(5) - 0.5, np.arange(4) - 0.5, g, norm=norm, cmap="cividis", shading="flat")
+            for (a, b), v in np.ndenumerate(g):
+                ax.text(b, a, ("%.3f" if v < 0.0995 else "%.2f" if v < 9.95 else "%.0f") % v, ha="center", va="center", fontsize=style.TEXT_MIN_PT, color="white" if v < 0.17 else style.INK)
+            if (D, k) == (52.0, 0.0):                                # the settings of the design lie within 5 kHz and 1 percent of this cell
+                ax.add_patch(Rectangle((0.53, 0.53), 0.94, 0.94, fill=False, ec=style.COLOR["probe"], lw=1.8))
+            ax.set(xticks=range(4), xticklabels=[minus("%.0f" % e) for e in offsets], yticks=range(3), yticklabels=["%g" % r for r in run.MAP_RATIO])
+            ax.tick_params(length=0)
+            if i == 0:
+                ax.set_title("Δ/2π = %.0f MHz" % D)
+                style.panel(ax, "abc"[j], y=1.04)
+            else:                                                    # the lower two panels of the column
+                ax.set_gid("decoration")
+            if i == 2:
+                ax.set_xlabel("offset ε/2π (kHz)")
+            if j == 0:
+                ax.set_ylabel("Ω$_p$/Ω$_c$")
+                ax.text(-0.42, 0.5, "δ$_{eff}$/2π = %s kHz" % (minus("%+.0f" % k) if k else "0"), transform=ax.transAxes, rotation=90, ha="center", va="center", fontsize=style.TEXT_MIN_PT)
+    figures.save(fig, IMAGES, "figV1_map", [os.path.join(RESULTS, "map.json")])
+
+
 def page_values(d):
     from core import optics as OP
     near = {line: {r["name"]: r["n_window"] for r in d["check"]["lines"][line]} for line in run.LINES}
@@ -192,12 +226,16 @@ def page_values(d):
         v.update({"field_" + low: percent(here[worst]["difference"] / here[0.0]["n_window"], here[worst]["difference_sem"] / here[0.0]["n_window"]),
                   "across_" + low: minus("%+.0f" % (100 * (across[0.1] / across[0.0] - 1)))})
     v["clock"] = "%.2f" % par.CLOCK_FIELD_G
+    q = d["map"]
+    low = min(q["rows"], key=lambda r: r["n_window"])
+    v.update(map_count="%d" % len(q["rows"]), map_design=pm(q["design"]["n_window"], q["design"]["sem_window"]), map_low=pm(low["n_window"], low["sem_window"]),
+             map_low_80="%.3f" % min(r["n_window"] for r in q["rows"] if r["Delta_MHz"] == 80.0), map_low_35="%.3f" % min(r["n_window"] for r in q["rows"] if r["Delta_MHz"] == 35.0))
     v["field_runs_d1"], v["field_runs_d2"] = ("{:,}".format(run.FIELD_COUNT[line]) for line in run.LINES)
     return v
 
 
 def page_content():
-    d = load("check", "final", "field", "tilt")
+    d = load("check", "final", "field", "tilt", "map")
     nav = lambda page: pages.nav_block(HERE, page)
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
@@ -207,7 +245,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    data = load("check", "final", "field", "tilt")
-    for draw in (scheme, lines_figure, check_figure, options_figure, tolerance_figure):
+    data = load("check", "final", "field", "tilt", "map")
+    for draw in (scheme, lines_figure, check_figure, options_figure, tolerance_figure, map_figure):
         draw(data)
     pages.sync_all(HERE, page_content())

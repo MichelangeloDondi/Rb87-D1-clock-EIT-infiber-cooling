@@ -15,7 +15,7 @@ from core.checks import report, finish                        # noqa: E402
 import run                                                    # noqa: E402
 import plots                                                  # noqa: E402
 
-d = plots.load("check", "final", "field", "tilt")
+d = plots.load("check", "final", "field", "tilt", "map")
 before = O.load(run.CHAPTER12, "final.json")["lines"]
 for line in run.LINES:
     r = plots.rows_of(d, line)
@@ -44,5 +44,10 @@ for line in run.LINES:
     near = OP.raman_pairs(model, tones, probe, control)["near"]
     report("%s line: no near Raman pair of the further lines exceeds the limit of the model" % line, not near or near[0]["raman_ratio"] <= OP.RAMAN_MAX,
            "largest ratio %.2g" % (near[0]["raman_ratio"] if near else 0.0))
+q = d["map"]
+low, here = min(q["rows"], key=lambda r: r["n_window"]), q["design"]
+report("no setting of the map lies below the design by more than three standard errors, and the lowest one is the cell of the design",
+       here["n_window"] - low["n_window"] < 3 * np.hypot(here["sem_window"], low["sem_window"]) and (low["Delta_MHz"], low["ratio"], low["epsilon_kHz"], low["delta_kHz"]) == (52.0, 0.086, 25.0, 0.0),
+       "%.4f +- %.4f against %.4f +- %.4f" % (low["n_window"], low["sem_window"], here["n_window"], here["sem_window"]))
 chapter.refinement(HERE, plots.page_content())
 finish()

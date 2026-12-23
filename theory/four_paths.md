@@ -1,7 +1,7 @@
 # Theory: Four paths in two Λ systems
 
 <!-- begin nav -->
-[← Magnetic-field optimization](magnetic_field.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [1. Three-level model →](../chapters/01_three_level/README.md)
+[← Magnetic-field optimization](magnetic_field.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [Cooling across the core and two probe tones →](two_probe_tones.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -60,10 +60,10 @@ where δ is the two-photon detuning of the system. The Rabi frequencies on its p
 
 which vanishes only for κ_c = κ_p, Eq. (T.41). Equations (T.42) to (T.44) give each feature of the profile, here for Γ ≪ Δ and with κ_cκ_p = −1:
 
-* **The minimum.** δ₀ is complex. A has its zero below the real axis, so |A| has a nonzero minimum at Re δ₀. For the clock system Re δ₀ is Ω_c²/(2Δ + ω′_hfs).
-* **The narrow peak** lies at Re χ_c = (Ω_c²/4)[1/Δ + κ_c²/(Δ + ω′_hfs)]: the path through F′ = 1 adds its own light shift to that of Eq. (T.10). For the clock system it lies (Ω_c²/4Δ)ω′_hfs²/[(Δ + ω′_hfs)(2Δ + ω′_hfs)] above the minimum, less than the δ₊ of one path.
-* **The width** is γ₊ = Γ(Ω_c²/4)[1/Δ² + κ_c²/(Δ + ω′_hfs)²]: the path through F′ = 1 adds its scattering.
-* **The zeros of the two paths.** The amplitude of each path vanishes where the ground superposition is dark on that path. For the clock system this is at Ω_c²/2(Δ + ω′_hfs) for the path through F′ = 2 and at Ω_c²/2Δ for the path through F′ = 1. They lie on the two sides of the narrow peak.
+* The zero δ₀ is complex. It lies below the real axis, so |A| has a nonzero minimum at Re δ₀. For the clock system Re δ₀ is Ω_c²/(2Δ + ω′_hfs).
+* The narrow peak lies at Re χ_c = (Ω_c²/4)[1/Δ + κ_c²/(Δ + ω′_hfs)]: the path through F′ = 1 adds its own light shift to that of Eq. (T.10). For the clock system it lies (Ω_c²/4Δ)ω′_hfs²/[(Δ + ω′_hfs)(2Δ + ω′_hfs)] above the minimum, less than the δ₊ of one path.
+* The width is γ₊ = Γ(Ω_c²/4)[1/Δ² + κ_c²/(Δ + ω′_hfs)²]: the path through F′ = 1 adds its scattering.
+* The amplitude of each path vanishes where the ground superposition is dark on that path. For the clock system this is at Ω_c²/2(Δ + ω′_hfs) for the path through F′ = 2 and at Ω_c²/2Δ for the path through F′ = 1. They lie on the two sides of the narrow peak.
 
 The height of the narrow peak is 4|χ_R|²/γ₊. It is lower than the S₀ of one path, because the path through F′ = 1 lowers the two-photon coupling and widens the resonance:
 

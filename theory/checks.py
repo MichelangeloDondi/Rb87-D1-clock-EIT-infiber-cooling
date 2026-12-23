@@ -157,5 +157,25 @@ report("over the detuning the depth of the minimum agrees with Eq. (T.46) within
 worst = max(rel(q["peak"], q["closed_height"]) for q in sc)
 report("over the detuning the height of the narrow peak agrees with Eq. (T.45) within 1e-2", worst < 1e-2, "largest deviation %.1e" % worst)
 
+# the core and two probe tones, Sects. T.29 to T.33
+q = optimize.load(plots.RESULTS, "probe_tones.json")
+phi = 2 * np.pi * np.arange(64) / 64
+for xi in (0.2, 0.7, 1.0):
+    field = (1 + xi * np.exp(1j * phi)) ** 2
+    lines = np.abs(np.fft.fft(field) / 64)[:3] ** 2
+    report("the returned field of two drive tones at xi = %g has the powers 1 : 4 xi^2 : xi^4 of Eq. (T.50) and the peak of Eq. (T.51)" % xi,
+           np.allclose(lines, [1, 4 * xi ** 2, xi ** 4]) and rel(np.mean(np.abs(field) ** 2) / np.max(np.abs(field) ** 2), (1 + 4 * xi ** 2 + xi ** 4) / (1 + xi) ** 4) < 1e-12)
+for line, e in q["lines"].items():
+    r, wz, eps = (np.array(e[k]) for k in ("r_um", "omega_z_kHz", "epsilon_kHz"))
+    p_ = np.array(e["light"])                                              # Eq. (T.47) with the Rabi frequency and the detuning on the axis, against the local model
+    Dl, Om = np.array(e["Delta_MHz"]), e["Omega_MHz"]
+    shift = 1e3 * D.narrow_shift(e["Delta_MHz"][0] + e["stark_MHz"] * (1 - p_), Om * np.sqrt(p_))
+    worst = np.max(np.abs(shift - np.array(e["delta_plus_kHz"])))
+    report("%s line: the light shift of Eq. (T.47) at the local intensity and detuning against the diagonalization within 2 kHz" % line, worst < 2.0, "%.2f kHz" % worst)
+    worst = np.max(np.abs(wz / (wz[0] * np.sqrt(p_)) - 1)[r < 15])
+    report("%s line: the axial frequency follows the square root of the depth within 2 percent up to 15 um" % line, worst < 2e-2, "%.1e" % worst)
+    for start, s in e["starts"].items():
+        report("%s line, %s start: with xi = 0 the estimate is that of one tone" % (line, start), s["best"][0]["xi"] == 0 and rel(s["best"][0]["n"], s["one"]) < 1e-12)
+
 chapter.pages_and_figures(HERE, plots.page_content())
 finish()

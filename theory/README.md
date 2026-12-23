@@ -4,7 +4,7 @@
 [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [Motivation and the two-level atom →](two_level_atom.md)
 <!-- end nav -->
 
-The theory derives cooling by electromagnetically induced transparency (EIT) of the axial motion of ⁸⁷Rb on the D1 line. It has six steps for a reader who knows the two-level atom and has not met EIT. Each closed form is written once in [`core/dressed.py`](../core/dressed.py), derived in the [appendix](APPENDIX.md) and checked against an exact computation ([validation](VALIDATION.md)).
+The theory derives cooling by electromagnetically induced transparency (EIT) of the axial motion of ⁸⁷Rb on the D1 line. It has seven steps for a reader who knows the two-level atom and has not met EIT. Each closed form is written once in [`core/dressed.py`](../core/dressed.py), derived in the [appendix](APPENDIX.md) and checked against an exact computation ([validation](VALIDATION.md)).
 
 1. **[The two-level atom](two_level_atom.md).** Far from resonance, light shifts the ground state by Ω²/4D and broadens it only by ΓΩ²/4D².
 2. **[The Λ system](dark_states.md).** The two excitation paths of the dark state cancel. The control dresses the other ground state into a narrow resonance δ₊ ≃ Ω²/4Δ above the dark state, of width γ₊ ≃ Γδ₊/Δ. The probe sees a Fano profile, zero at two-photon resonance and peaked at δ₊.
@@ -12,6 +12,7 @@ The theory derives cooling by electromagnetically induced transparency (EIT) of 
 4. **[The D1 line](d1_line.md).** The clock pair |1,−1⟩ and |2,+1⟩ moves alike in a field. Two thirds of the decays of |2′,0⟩ leave it. The lattice light shifts the line by <!--v:U_D1-->31.29<!--/v--> MHz.
 5. **[The magnetic field](magnetic_field.md).** The tones drive a second Λ system, whose two-photon resonance moves by <!--v:dz_slope-->1.40<!--/v--> kHz/mG. Near <!--v:B7-->+59 mG<!--/v--> both narrow resonances lie on the red sideband. At <!--v:high_B-->+30.0 G<!--/v--> (μ_B B ≈ ħΔ) the tones empty the sublevels into which the atoms leak, with <!--v:high_factor-->1.58<!--/v--> times the ⟨n⟩ and a robust field. The choice is one of engineering.
 6. **[Four paths](four_paths.md).** Each Λ system reaches its excited state through F′ = 2 and F′ = 1 with opposite coupling ratios, which leaves no exact dark state. Closed forms explain the Fano figures of chapters 6 and 7.
+7. **[The core and two probe tones](two_probe_tones.md).** Away from the axis the narrow resonance leaves the red sideband. One probe cools on a circle, which most orbits cross. A second tone on the acousto-optic modulator adds a circle and a new way to scatter.
 
 <!-- begin illustration -->
 | quantity | value |
@@ -30,5 +31,5 @@ The theory derives cooling by electromagnetically induced transparency (EIT) of 
 *Table T.1. The closed forms at Δ/2π = <!--v:Delta-->250<!--/v--> MHz and Ω_p/Ω_c = <!--v:ratio-->0.015<!--/v-->, at the cooling condition. They are for an atom in the dark state |D⟩, Eq. (T.6). Here |D⟩ equals |g₁⟩ = |F = 1, m_F = −1⟩, except for a population (Ω_p/Ω)² in |g₂⟩.*
 
 <!-- begin parts -->
-**Parts:** [Motivation and the two-level atom](two_level_atom.md) · [Dark and dressed states of the Λ system](dark_states.md) · [The motion and its sidebands](motion.md) · [Cooling rates, limit and dynamics](cooling_rates.md) · [The D1 line of ⁸⁷Rb](d1_line.md) · [Magnetic-field optimization](magnetic_field.md) · [Four paths in two Λ systems](four_paths.md)
+**Parts:** [Motivation and the two-level atom](two_level_atom.md) · [Dark and dressed states of the Λ system](dark_states.md) · [The motion and its sidebands](motion.md) · [Cooling rates, limit and dynamics](cooling_rates.md) · [The D1 line of ⁸⁷Rb](d1_line.md) · [Magnetic-field optimization](magnetic_field.md) · [Four paths in two Λ systems](four_paths.md) · [Cooling across the core and two probe tones](two_probe_tones.md)
 <!-- end parts -->

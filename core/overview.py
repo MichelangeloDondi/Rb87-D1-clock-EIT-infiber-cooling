@@ -47,9 +47,10 @@ def designs_figure(root):
         ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.02", fc=kw.pop("fc", "white"), ec=style.INK, lw=0.7, zorder=5))
         ax.text(x, y, label, zorder=6, linespacing=1.05, **text)
 
-    def beam(x0, x1, y, tone, **kw):
-        ax.plot([x0, x1], [y, y], color=style.COLOR[tone], lw=1.1, ls="-" if x1 > x0 else style.DASHED, solid_capstyle="butt", zorder=3, **kw)
-        ax.plot([x0 + 0.62 * (x1 - x0)], [y], marker=">" if x1 > x0 else "<", color=style.COLOR[tone], ms=3.6, ls="none", zorder=4)
+    def beam(x0, x1, y, tone, at):
+        """a beam from x0 to x1 with its arrowhead at the fraction at of the way, so that no two heads stand side by side"""
+        ax.plot([x0, x1], [y, y], color=style.COLOR[tone], lw=1.1, ls="-" if x1 > x0 else style.DASHED, solid_capstyle="butt", zorder=3)
+        ax.plot([x0 + at * (x1 - x0)], [y], marker=">" if x1 > x0 else "<", color=style.COLOR[tone], ms=3.6, ls="none", zorder=4)
 
     for k, (key, laser, drives) in enumerate((("now", "780 nm", ("f$_{EOM}$", "f$_2$")), ("model", "795 nm", ("f$_{EOM}$",)), ("later", "795 nm", ("f$_{EOM}$",)))):
         y, x = 7.05 - 2.75 * k, np.array(rows[key]["x"])
@@ -72,16 +73,16 @@ def designs_figure(root):
                 ax.add_patch(Ellipse((s, y - 0.05), 0.09, 0.68, fc=style.COLOR["lattice light"], alpha=0.22, ec="none", zorder=2))
         aom = 8.85
         box(aom, y - 0.05, 1.34, 0.72, "AOM\n%.0f MHz" % (abs(x[4]) / 2), fc="#E8E8E8")
-        for tone, h in tones:
-            beam(3.26, aom - 0.69, y + h, tone)
-        for tone, h in back:
-            beam(aom - 0.69, 3.26, y + h, tone)
+        for i, (tone, h) in enumerate(tones):
+            beam(3.26, aom - 0.69, y + h, tone, 0.64 + 0.07 * i)
+        for i, (tone, h) in enumerate(back):
+            beam(aom - 0.69, 3.26, y + h, tone, 0.62 + 0.07 * i)
         field = "%.2f G" % x[6] if x[6] > 1 else "%.0f mG" % (1e3 * x[6])
         ax.text(6.0, y - 0.86, "B = %s" % field, ha="center", va="center", **SMALL)
         if key == "later":                                                                  # the pump enters the far end of the fiber, beside the double pass
             box(8.85, y + 0.98, 1.34, 0.62, "laser\n780 nm")
             ax.plot([8.16, 7.95, 7.95, 4.35], [y + 0.98, y + 0.98, y + 0.26, y + 0.26], color=style.COLOR["dark-state pump"], lw=1.1, ls=style.DASHED, zorder=3)
-            ax.plot([5.2], [y + 0.26], marker="<", color=style.COLOR["dark-state pump"], ms=3.6, ls="none", zorder=4)
+            ax.plot([5.55], [y + 0.26], marker="<", color=style.COLOR["dark-state pump"], ms=3.6, ls="none", zorder=4)
     names = (("control", "control"), ("F = 1 repumper", "F = 1 repumper"), ("dark-state pump", "pump"), ("F = 2 repumper", "F = 2 repumper"), ("probe", "probe"))
     bx = fig.add_axes([0.70, 0.32, 0.285, 0.58])
     for key, points in field_errors(root).items():

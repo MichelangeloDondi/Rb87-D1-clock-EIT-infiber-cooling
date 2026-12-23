@@ -14,5 +14,8 @@
  "fig5_tolerance": {
   "../results/field.json": "765aa445bdbe601f14bfcfd53f100f25262791fd01c344d9393c7cf11649c2f0",
   "../results/tilt.json": "888797f583841f2475112db40ba78c4a8d1b875720059ef5e8fc410983761030"
+ },
+ "figV1_map": {
+  "../results/map.json": "56187b9abc0b8acc54da8620c89afdf4ba9008aac0e4551f14b6f166171c603b"
  }
 }
