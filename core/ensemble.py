@@ -14,6 +14,7 @@ import numpy as np
 
 from . import d1, keep, orbits as OB, search as SE, trajectories as TR, trap
 from .collisions import Collisions
+from .lattice_photons import LatticePhotons
 
 FAST = dict(nodes=48, levels=20, step_us=2.0)              # radii up to the cut, axial levels, and time step, against 128, 32 and 1 us in chapter 10
 FAST_TENSOR = dict(nodes=40, levels=16, step_us=2.0, batch=1100)      # the same for the clouds of the D2 line with the whole tensor light shift
@@ -69,7 +70,10 @@ def _job(args):
     sites = TR.sites_for(p, x, numerics["nodes"], numerics["levels"], numerics["step_us"])
     partners = getattr(p, "partners", None)                    # the atoms that share each site (core.collisions.Partners)
     sites.collisions = Collisions(partners, seeds[0]) if partners is not None else None
-    r = TR.follow(sites, pos, vel, levels, times, seeds, sublevels=states, window_us=WINDOW_US if times[-1] >= WINDOW_US[1] else None, joint=True)
+    scale = getattr(p, "lattice_photons", 0.0)                 # the photons scattered from the lattice, at scale times their rate (core.lattice_photons)
+    sites.lattice_photons = LatticePhotons(seeds[0], scale) if scale else None
+    window = tuple(numerics.get("window_us", WINDOW_US))
+    r = TR.follow(sites, pos, vel, levels, times, seeds, sublevels=states, window_us=window if times[-1] >= window[1] else None, joint=True)
     names = [None] * (len(sites.n) * max(sites.n))
     for (kind, g), (b, i) in sites.where.items():
         if kind == "ground":
@@ -104,10 +108,12 @@ def summary(cld, res, times):
 
 def evaluate(p, points, count, campaign, pool, state=(1, -1), times=None, numerics=None, keep=False, start="default"):
     """the summary of each point of points, coordinates of the problem p or pairs (problem, coordinates), from count trajectories of the
-    campaign, on the pool of processes, from the temperatures of the start (config.STARTS). With keep, also the arrays of the trajectories, for a paired difference (paired)"""
+    campaign, on the pool of processes, from the temperatures of the start (config.STARTS). A list of problems in a pair deals the atoms among them in turn, as sites at different
+    phases of a standing wave. With keep, also the arrays of the trajectories, for a paired difference (paired)"""
     times = np.array([100.0, 300.0, 1e3, 2e3, 3e3, 5e3, 7e3, 1e4]) if times is None else np.asarray(times, float)
+    several = lambda q: list(q[0]) if isinstance(q, tuple) and isinstance(q[0], (list, tuple)) else [q[0] if isinstance(q, tuple) else p]
     if numerics is None:                                       # FAST_TENSOR for the coherent model, FAST for the others. All points hold the same atoms
-        kinds = {getattr(q[0] if isinstance(q, tuple) else p, "tensor", "diagonal") for q in points}
+        kinds = {getattr(prob, "tensor", "diagonal") for q in points for prob in several(q)}
         if len(kinds) > 1:
             raise ValueError("points with and without the whole tensor light shift need numerics that name one set of atoms")
         numerics = FAST_TENSOR if kinds == {"full"} else FAST
@@ -115,18 +121,21 @@ def evaluate(p, points, count, campaign, pool, state=(1, -1), times=None, numeri
     states = sublevels(state, len(cld), campaign)
     jobs, owner = [], []
     for i, q in enumerate(points):
-        prob, x = q if isinstance(q, tuple) else (p, q)
+        problems, x = several(q), q[1] if isinstance(q, tuple) else q
         size = numerics.get("batch", BATCH)
-        for a in range(0, len(cld), size):
-            c = np.arange(a, min(a + size, len(cld)))
-            jobs.append((prob, np.asarray(x, float), numerics, cld.pos[c], cld.vel[c], cld.levels[c], times, TR.seeds("default", c, 1, campaign),
-                         [states[k] for k in c]))
-            owner.append(i)
+        for n, prob in enumerate(problems):
+            dealt = np.arange(n, len(cld), len(problems))
+            for a in range(0, len(dealt), size):
+                c = dealt[a:a + size]
+                jobs.append((prob, np.asarray(x, float), numerics, cld.pos[c], cld.vel[c], cld.levels[c], times, TR.seeds("default", c, 1, campaign),
+                             [states[k] for k in c]))
+                owner.append((i, c))
     parts = pool.map(_job, jobs, chunksize=1)
     out = []
     for i in range(len(points)):
-        mine = [q for q, o in zip(parts, owner) if o == i]
-        res = {key: np.concatenate([q[key] for q in mine], axis=-1 if key == "n" else 0) for key in mine[0] if key not in ("names", "cpu")}
+        mine = [q for q, o in zip(parts, owner) if o[0] == i]
+        order = np.argsort(np.concatenate([o[1] for o in owner if o[0] == i]))                    # the atoms in the order of the cloud
+        res = {key: np.take(np.concatenate([q[key] for q in mine], axis=-1 if key == "n" else 0), order, axis=-1 if key == "n" else 0) for key in mine[0] if key not in ("names", "cpu")}
         res["names"], res["cpu"] = mine[0]["names"], sum(q["cpu"] for q in mine)
         s = summary(cld, res, times)
         s["times_us"] = times.tolist()

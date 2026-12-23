@@ -17,7 +17,7 @@ from core.checks import report, finish                        # noqa: E402
 import plots                                                  # noqa: E402
 import run                                                    # noqa: E402
 
-d = plots.load("light", "lobe", "held", "shared", "scan", "ring", "admixture")
+d = plots.load("light", "lobe", "held", "shared", "scan", "ring", "admixture", "higher", "plate")
 with warnings.catch_warnings():
     warnings.simplefilter("ignore")
     worst = max(abs(tube.exact_um(24.5, t, w)[0] / tube.zero_um(24.5, t, w) - 1) for t in (0.25, 0.3, 0.45, 0.6, 0.65, 0.9) for w in (0.78024, 0.79498, 1.064))
@@ -33,6 +33,11 @@ pos = M.sample(there, 400, 16, (5,))[0]
 report("the atoms of the sample sit in the lobe", np.hypot(*pos.T).max() < M.cut_radius_um(there) < M.node_um(M.Two(1.0)), "%.1f um at most" % np.hypot(*pos.T).max())
 step = plots.step_radius(19.0)
 report("the phase step sends nothing into LP01, and without it a beam of 18.4 um sends nothing into LP02", plots.shares(19.0, step)[0] < 1e-6 and plots.shares(18.4, 1e3)[1] < 1e-3)
+share, at = run.plate_shares()
+report("the modes behind the phase step hold less than the power of the beam, none of it in LP01, and most of what the core takes", share[0] < 1e-6 and 0.85 < sum(share) < 1 and abs(at - plots.step_radius(run.WAIST_UM)) < 5e-3,
+       "%.3f of it in %d modes" % (sum(share), len(share)))
+same = M.Several((0.6 ** 0.5, 0.4 ** 0.5 * M.FIELD * np.exp(1j))).profile(x), M.Two(0.4, 1.0).profile(x)
+report("the light of several modes agrees with that of two", np.allclose(*same, atol=1e-9))
 rows = O.load(os.path.join(os.path.dirname(HERE), "13_second_drive", "results"), "final.json")["lines"]
 pairs = O.load(os.path.join(os.path.dirname(HERE), "17_stretched_pair", "results"), "final.json")["pairs"]
 before = {"D2 tone": next(q for q in rows["D2"]["rows"] if q["name"] == "second tone on the EOM"), "D1": next(q for q in rows["D1"]["rows"] if q["name"] == "without the pump"),

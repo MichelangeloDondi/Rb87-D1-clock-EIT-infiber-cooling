@@ -34,7 +34,7 @@ Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahert
 
 ### Light across the core
 
-In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. A second tone on the AOM follows the light shift across the core and gains nothing ([chapter 18](../chapters/18_initial_temperature/README.md)). Beams with flat profiles would make it uniform ([planned](planned/30_flat_one_beam.md)).
+In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. A second tone on the AOM follows the light shift across the core and gains nothing ([chapter 18](../chapters/18_initial_temperature/README.md)). Beams with flat profiles would make it uniform ([planned](planned/31_flat_one_beam.md)).
 
 ### Field noise
 
@@ -78,7 +78,9 @@ The backward beam returns the fraction R of the forward power. Every optimum of 
 R = 0.85 \times 0.85 \times 0.70 = 0.51
 ```
 
-None of the three has been measured with the cooling light. The fiber in the vacuum chamber transmitted about 20 percent of the 1064 nm light at the last measurement, both couplings included. If one coupling caused all of this loss, R would be 0.14. [Chapter 16](../chapters/16_light_powers/README.md) follows the clouds down to R = 0.08. A probe separated from the control before the fiber needs no back-reflection ([planned](planned/33_separated_probe_control.md)).
+None of the three has been measured with the cooling light. The fiber in the vacuum chamber transmitted about 20 percent of the 1064 nm light at the last measurement, both couplings included. If one coupling caused all of this loss, R would be 0.14. [Chapter 16](../chapters/16_light_powers/README.md) follows the clouds down to R = 0.08. A probe separated from the control before the fiber needs no back-reflection ([planned](planned/34_separated_probe_control.md)).
+
+The returned light must not contain the frequency of the control. A window that sends one percent of the control back at its own frequency makes a standing wave and raises ⟨n⟩ of the design to build now to <!--v:sw_1-->0.082<!--/v-->. A tenth of a percent gives <!--v:sw_01-->0.037<!--/v--> ([chapter 27](../chapters/27_dark_states/README.md#a-standing-wave-of-the-control)).
 
 ### Polarization purity
 
@@ -88,13 +90,13 @@ Chapters 1 to 13 take each cooling beam as purely σ⁺ or σ⁻ about the field
 
 *__[Chapter 14](../chapters/14_polarization/README.md), Fig. 14.3. The clouds of chapters 11 to 13 against the purity of the light.__ ⟨n⟩ between 7 and 10 ms. The points at the right end hold pure light. Filled markers are the clouds with a pump, at the power that is best at each ratio.*
 
-At an extinction ratio of 20 dB in every tone ⟨n⟩ of the design to build now rises by <!--v:pol_rise_d2_tone_20-->42 percent<!--/v-->, to <!--v:pol_n_d2_tone_20-->0.052<!--/v-->. With the settings that are best at this purity it rises by <!--v:pol_design_20-->28 percent<!--/v-->. The cloud of the D1 line without a pump rises by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v-->. Near zero field the opposite component of the probe forms a further Λ system with the control, whose narrow resonance empties |1,−1⟩. The purity inside the fiber is not measured, and its birefringence may change the polarization along the way ([measurements](MEASUREMENT.md#polarization-purity)).
+At an extinction ratio of 20 dB in every tone ⟨n⟩ of the design to build now rises by <!--v:pol_rise_d2_tone_20-->42 percent<!--/v-->, to <!--v:pol_n_d2_tone_20-->0.052<!--/v-->. With the settings that are best at this purity it rises by <!--v:pol_design_20-->28 percent<!--/v-->. The cloud of the D1 line without a pump rises by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v-->. Near zero field the opposite component of the probe forms a further Λ system with the control, whose narrow resonance empties |1,−1⟩. In the stretched pair of the D2 line the opposite component of the control makes |1,0⟩ dark ([chapter 27](../chapters/27_dark_states/README.md#the-second-dark-state-of-the-stretched-pair)). The purity inside the fiber is not measured, and its birefringence may change the polarization along the way ([measurements](MEASUREMENT.md#polarization-purity)).
 
 The two lattice beams are linearly polarized and parallel, so that their light has no vector light shift. A Stokes parameter S₃/S₀ = 0.01 would act on the ground sublevels like a field of <!--v:vector_mG-->1.7<!--/v--> mG along the axis and shift the second Λ system by <!--v:vector_kHz-->2.3<!--/v--> kHz. At the clock field with a pump its effect is small ([chapter 13](../chapters/13_second_drive/README.md#tolerance-to-the-field)).
 
 ### Mode profiles
 
-Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. A part of the light in the LP₀₂ mode changes both along the fiber, with a period of <!--v:md_beat-->2<!--/v--> mm. One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:md_rise1-->45<!--/v--> percent, to <!--v:md_n1-->0.053<!--/v--> ([chapter 19](../chapters/19_guided_mode/README.md)). The photographs of the guided light need at least <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent. Modes that displace the light from the axis are left out. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md#guided-mode)). Planned chapters take [flat profiles](planned/30_flat_one_beam.md).
+Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. A part of the light in the LP₀₂ mode changes both along the fiber, with a period of <!--v:md_beat-->2<!--/v--> mm. One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:md_rise1-->45<!--/v--> percent, to <!--v:md_n1-->0.053<!--/v--> ([chapter 19](../chapters/19_guided_mode/README.md)). The photographs of the guided light need at least <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent. Modes that displace the light from the axis are left out. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md#guided-mode)). Planned chapters take [flat profiles](planned/31_flat_one_beam.md).
 
 ## Cloud selection in chapters 8 to 10
 
@@ -138,7 +140,7 @@ The lattice repels the excited state, whose polarizability at 1064 nm is negativ
 
 ### Several atoms in a site
 
-The clouds of chapters 8 to 22 hold one atom in each site, which describes up to about a thousand atoms in a cloud of 1.1 mm rms length. With 10⁴ atoms each has <!--v:dn_partners-->1.4<!--/v--> partners on average, and the collisions raise ⟨n⟩ of the design to build now to <!--v:dn_tone-->0.05<!--/v--> ([chapter 23](../chapters/23_density/README.md)).
+The clouds of chapters 8 to 22 hold one atom in each site, which describes up to about a thousand atoms in a cloud of 1.1 mm rms length. With 10⁴ atoms each has <!--v:dn_partners-->1.4<!--/v--> partners on average, and the collisions raise ⟨n⟩ of the design to build now to <!--v:dn_tone-->0.051<!--/v--> ([chapter 23](../chapters/23_density/README.md)).
 
 ### The field
 

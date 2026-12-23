@@ -24,7 +24,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.integrate import trapezoid
 from scipy.optimize import brentq, minimize_scalar
-from scipy.special import erfinv, j0, j1
+from scipy.special import erfinv, j0, j1, jn_zeros
 from scipy.stats import qmc
 
 import config
@@ -81,6 +81,29 @@ class Two:
         a, (b, c) = trap.core_radius_um(), self._amplitudes()
         e, d2 = b + c, -0.5 * (b * trap.U01 ** 2 + c * U02 ** 2) / a ** 2
         return float(2 * np.real(np.conj(e) * d2))
+
+
+@dataclass(frozen=True)
+class Several:
+    """a beam in the modes LP0m, m = 1, 2, ..., with their amplitudes on the axis over that of the LP01 mode of the study, complex, so that they carry the phases of the modes"""
+    amplitudes: tuple
+
+    def _sum(self, r_um, function, power=0):
+        r = np.asarray(r_um, float) / trap.core_radius_um()
+        return sum(complex(a) * u ** power * function(u * r) for a, u in zip(self.amplitudes, jn_zeros(0, len(self.amplitudes))))
+
+    def field(self, r_um):
+        return self._sum(r_um, j0)
+
+    def slope(self, r_um):
+        return -self._sum(r_um, j1, 1) / trap.core_radius_um()
+
+    profile, gradient = Two.profile, Two.gradient
+
+    def curvature(self):
+        """the second derivative of the profile on the axis (1/um^2)"""
+        d2 = -0.5 * sum(complex(a) * u ** 2 for a, u in zip(self.amplitudes, jn_zeros(0, len(self.amplitudes)))) / trap.core_radius_um() ** 2
+        return float(2 * np.real(np.conj(sum(map(complex, self.amplitudes))) * d2))
 
 
 @dataclass(frozen=True)

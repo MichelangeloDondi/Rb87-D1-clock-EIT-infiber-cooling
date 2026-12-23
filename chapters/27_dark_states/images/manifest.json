@@ -1,0 +1,16 @@
+{
+ "fig1_states": {
+  "../results/states.json": "316d11ffe0850d781938989c9268726eb573e97f02b87e6d3c2d94fe64f326ae"
+ },
+ "fig2_resonances": {
+  "../results/resonances.json": "b665f5f6e5f137e8287920bb2e8e541d60b3ffeabcadf98750b2e5aa74e61557"
+ },
+ "fig3_second": {
+  "../results/impure.json": "35a80e9d96fbfddfa53d386121433354e55d826ee84dcc3005b0751fc31c5c7c",
+  "../results/states.json": "316d11ffe0850d781938989c9268726eb573e97f02b87e6d3c2d94fe64f326ae"
+ },
+ "fig4_standing": {
+  "../results/rest.json": "38ba5de7046f9afa084e5933533493b5d8ee5866bffe84b427fa2b5f8bcb5350",
+  "../results/standing.json": "d0a442409674e2043e0ea31948a1e0c5fbc156aed819b482581fed3ffb1fdf1d"
+ }
+}

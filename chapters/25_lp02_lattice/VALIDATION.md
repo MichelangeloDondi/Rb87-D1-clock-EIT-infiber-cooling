@@ -4,7 +4,6 @@
 [← 24. Tolerances and tuning](../24_tolerances/README.md) · [25. Lattice in the LP₀₂ mode](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [26. An optically thick cloud →](../26_optical_depth/README.md)
 <!-- end nav -->
 
-**Contents:**
 <!-- begin contents -->
 **Contents:** [The radius of the modes](#the-radius-of-the-modes) · [The clouds](#the-clouds) · [What the model leaves out](#what-the-model-leaves-out) · [Reproduction](#reproduction)
 <!-- end contents -->
@@ -21,7 +20,7 @@ The atoms start at 200/30 µK in both modes, bound in the lobe. The lobe is narr
 
 ## What the model leaves out
 
-- The other modes that a real launch excites, which beat with LP₀₂ along the fiber as the share in LP₀₁ does.
+- Modes that are not centered on the axis, which a beam with an offset or a tilt excites.
 - The transport into the core, where a lattice in LP₀₂ widens into two rings of light below the fiber tip.
 - The loss of LP₀₂ in this fiber, which has not been measured.
 

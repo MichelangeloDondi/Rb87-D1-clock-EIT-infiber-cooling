@@ -6,7 +6,7 @@
 
 The other chapters guide the lattice and the cooling light in the fundamental mode LP₀₁ with one radius. This chapter puts the whole lattice into LP₀₂, whose bright lobe around the axis is narrower and deeper. It also asks how wide the mode of the cooling light is, since its wavelength differs from that of the lattice.
 
-In the lobe the design to build now cools to ⟨n⟩ = <!--v:depth_d2_tone-->0.025<!--/v--> with <!--v:power_depth-->0.21<!--/v--> W per lattice beam, against <!--v:pure_d2_tone-->0.037<!--/v--> in LP₀₁ with 0.5 W. The clock pair of the D1 line reaches <!--v:depth_d1-->0.010<!--/v--> there in place of <!--v:pure_d1-->0.018<!--/v-->. This takes other settings of the cooling light and sites with at most one atom. The mode of the cooling light has the radius of the lattice mode within <!--v:spread_most-->1.6<!--/v--> percent.
+In the lobe the design to build now cools to ⟨n⟩ = <!--v:depth_d2_tone-->0.025<!--/v--> with <!--v:power_depth-->0.21<!--/v--> W per lattice beam, against <!--v:pure_d2_tone-->0.037<!--/v--> in LP₀₁ with 0.5 W. The stretched pair of the D1 line reaches <!--v:depth_d1_stretched-->0.0028<!--/v-->, the lowest ⟨n⟩ of the study. This takes other settings of the cooling light, sites with at most one atom and light that is almost pure LP₀₂. A phase step in the beam alone does not make it. The mode of the cooling light has the radius of the lattice mode within <!--v:spread_most-->1.6<!--/v--> percent.
 
 ## The modes of the core
 
@@ -44,31 +44,37 @@ Off the axis the lattice shifts the line less, so that the detuning grows and th
 
 ## The clouds in the lobe
 
-![The mean axial occupation and the atoms lost of the clock pairs of both lines in the two modes of the lattice](images/fig4_clouds.png)
+![The mean axial occupation and the atoms lost of the clock pair and of the stretched pair of both lines in the two modes of the lattice](images/fig4_clouds.png)
 
-*__Fig. 25.4. The clock pairs of both lines in the two modes of the lattice.__ (a) ⟨n⟩ between 7 and 10 ms and (b) the atoms lost in 10 ms. In LP₀₂ the settings are searched for each power. With 0.21 W the lobe is as deep on the axis as the LP₀₁ lattice.*
+*__Fig. 25.4. Four clouds in the two modes of the lattice.__ (a) ⟨n⟩ between 7 and 10 ms and (b) the atoms lost in 10 ms. In LP₀₂ the settings are searched for each power. With 0.21 W the lobe is as deep on the axis as the LP₀₁ lattice. The stretched pair of the D2 line is followed at this power alone.*
 
-In the shallower lobe the design to build now reaches ⟨n⟩ = <!--v:depth_d2_tone-->0.025<!--/v--> and the clock pair of the D1 line <!--v:depth_d1-->0.010<!--/v-->, against <!--v:pure_d2_tone-->0.037<!--/v--> and <!--v:pure_d1-->0.018<!--/v--> in LP₀₁. The full power makes the lobe <!--v:brighter-->2.3<!--/v--> times deeper. This helps the D1 line, whose cloud reaches <!--v:power_d1-->0.0076<!--/v-->. On the D2 line it raises ⟨n⟩ to <!--v:power_d2_tone-->0.074<!--/v-->, since the tensor light shift mixes the excited sublevels more in a deeper lattice ([chapter 16](../16_light_powers/README.md)). In the model of the search, which leaves this mixing out, the same settings give <!--v:block_power_d2_tone-->0.027<!--/v-->.
+In the shallower lobe the design to build now reaches ⟨n⟩ = <!--v:depth_d2_tone-->0.025<!--/v--> and the clock pair of the D1 line <!--v:depth_d1-->0.010<!--/v-->, against <!--v:pure_d2_tone-->0.037<!--/v--> and <!--v:pure_d1-->0.018<!--/v--> in LP₀₁. The stretched pair gains most on the D1 line, where ⟨n⟩ falls from <!--v:pure_d1_stretched-->0.010<!--/v--> to <!--v:depth_d1_stretched-->0.0028<!--/v-->. On the D2 line it stays as cold as in LP₀₁, <!--v:depth_d2_stretched-->0.012<!--/v--> against <!--v:pure_d2_stretched-->0.013<!--/v-->, with less than half of the lattice power.
 
-The gain holds for sites with one atom. The atoms of a site share a smaller area in the lobe and collide <!--v:collide-->5<!--/v--> times more often than in LP₀₁. With the <!--v:partners-->1.4<!--/v--> partners of a cloud of 10⁴ atoms the design to build now reaches <!--v:shared_low-->0.061<!--/v--> in the lobe, against <!--v:shared_01-->0.05<!--/v--> in LP₀₁ ([chapter 23](../23_density/README.md)). A lattice in LP₀₂ therefore suits long clouds with less than one atom per site.
+The full power makes the lobe <!--v:brighter-->2.3<!--/v--> times deeper. This helps the clock pair of the D1 line, whose cloud reaches <!--v:power_d1-->0.0076<!--/v-->. On the D2 line it raises ⟨n⟩ of the clock pair to <!--v:power_d2_tone-->0.074<!--/v-->, since the tensor light shift mixes the excited sublevels more in a deeper lattice ([chapter 16](../16_light_powers/README.md)). In the model of the search, which leaves this mixing out, the same settings give <!--v:block_power_d2_tone-->0.027<!--/v-->.
+
+The gain holds for sites with one atom. The atoms of a site share a smaller area in the lobe and collide <!--v:collide-->5<!--/v--> times more often than in LP₀₁. With the <!--v:partners-->1.4<!--/v--> partners of a cloud of 10⁴ atoms the design to build now reaches <!--v:shared_low-->0.061<!--/v--> in the lobe, against <!--v:shared_01-->0.051<!--/v--> in LP₀₁ ([chapter 23](../23_density/README.md)). A lattice in LP₀₂ therefore suits long clouds with less than one atom per site.
 
 The ring holds atoms as well. In thermal equilibrium at 200 µK it binds <!--v:ring_depth_200-->0.56<!--/v--> atoms for each one in the lobe of the shallower lattice and <!--v:ring_power_200-->0.10<!--/v--> in the deeper one. At 100 µK, the temperature expected after the transport ([chapter 20](../20_transport/README.md)), these numbers fall to <!--v:ring_depth_100-->0.16<!--/v--> and <!--v:ring_power_100-->0.001<!--/v-->. The cooling light in the ring has the wrong intensity for its sites, and an atom at rest there keeps ⟨n⟩ = <!--v:ring_n-->2.4<!--/v-->. A Raman pulse would read these atoms with the others.
 
-## The launch
+## The purity of the mode
 
-![The power that a Gaussian beam sends into the two modes with and without a phase step, and the clouds against the power left in the fundamental mode](images/fig5_launch.png)
+![The power that a Gaussian beam sends into the two modes with and without a phase step, and the clouds against the power in the fundamental and in the third mode](images/fig5_launch.png)
 
-*__Fig. 25.5. Light in LP₀₂.__ (a) The power of a centered Gaussian beam in the two modes, with a phase step of half a wave at the radius that sends nothing into LP₀₁, and without it. (b) ⟨n⟩ of the design to build now in the shallower lobe against the power left in LP₀₁. The dotted line is its cloud in the LP₀₁ lattice.*
+*__Fig. 25.5. Light in LP₀₂ and beside it.__ (a) The power of a centered Gaussian beam in the two modes, without a phase step and with the step that sends nothing into LP₀₁. (b) ⟨n⟩ of four clouds in the shallower lobe against the power in LP₀₁, and of the design to build now against the power in LP₀₃. The points at 0 hold pure LP₀₂.*
 
-A phase plate that delays the light beyond <!--v:step-->11<!--/v--> µm by half a wave turns a beam of 19 µm into LP₀₂, with <!--v:launch-->74<!--/v--> percent of its power and nothing in LP₀₁. In a hypocycloid kagome fiber with a 19-cell core LP₀₂ had about 2.6 times the loss of LP₀₁ [2]. The loss in this fiber has not been measured.
+A phase plate that delays the light beyond <!--v:step-->11<!--/v--> µm by half a wave turns a Gaussian beam into LP₀₂. It sends <!--v:launch-->74<!--/v--> percent of the power there and nothing into LP₀₁ (Fig. 25.5a). Another <!--v:plate_others-->13<!--/v--> percent enters LP₀₃ and the modes above it. Each of them beats with LP₀₂ along the fiber, and the depth on the axis varies between <!--v:plate_lo-->0.2<!--/v--> and <!--v:plate_hi-->3.7<!--/v--> times that of pure LP₀₂. The design to build now stays at ⟨n⟩ = <!--v:plate_n-->0.85<!--/v--> in this lattice.
 
-The light of LP₀₂ spreads faster above the tip of the fiber. At the molasses, <!--v:molasses-->7<!--/v--> mm above it, a lattice in LP₀₂ is <!--v:above-->5<!--/v--> times shallower on the axis than one in LP₀₁. The atoms would therefore have to be captured closer to the tip.
+Pure LP₀₂ needs a beam shaped in both amplitude and phase. One mask that does this keeps at most <!--v:carved-->38<!--/v--> percent of the power. Holograms on a spatial light modulator have launched single modes up to LP₃₁ into a kagome hollow-core fiber at 1064 nm [2]. Several phase plates in a row have made LP₀₂ in free space with at most 0.09 percent in any other of the six lowest modes [3]. An error of 5 percent in a phase step puts <!--v:wrong_step-->0.8<!--/v--> percent beside LP₀₂ into LP₀₁.
 
-Light left in LP₀₁ beats with LP₀₂ along the fiber, as in [chapter 19](../19_guided_mode/README.md), and changes the depth from site to site. The bright lobe suffers less from this than a lattice in LP₀₁ does. Three percent in LP₀₁ raise ⟨n⟩ from <!--v:depth_d2_tone-->0.025<!--/v--> to <!--v:mixed_3_d2_tone-->0.027<!--/v--> (Fig. 25.5b).
+Figure 25.5(b) gives the light beside LP₀₂ that the clouds bear. Light in LP₀₁ beats with LP₀₂ as in [chapter 19](../19_guided_mode/README.md). Three percent there raise ⟨n⟩ of the design to build now from <!--v:depth_d2_tone-->0.025<!--/v--> to <!--v:mixed_3_d2_tone-->0.027<!--/v-->. LP₀₃ is <!--v:third_brighter-->1.6<!--/v--> times as bright on the axis as LP₀₂ at the same power, and three percent there give <!--v:higher_3-->0.033<!--/v-->. One percent in either mode raises ⟨n⟩ of these clouds by at most <!--v:one_most-->12<!--/v--> percent.
+
+The mode has two more costs. In a hypocycloid kagome fiber with a 19-cell core LP₀₂ had about 2.6 times the loss of LP₀₁ [4]. The light of LP₀₂ also spreads faster above the tip of the fiber. At the molasses, <!--v:molasses-->7<!--/v--> mm above it, this lattice is <!--v:above-->5<!--/v--> times shallower on the axis than one in LP₀₁. The atoms would have to be captured closer to the tip.
 
 The [appendix](APPENDIX.md) holds the settings. The [validation](VALIDATION.md) tests Eq. (25.1) against the exact mode of a glass tube.
 
 ## References
 
 1. M. Zeisberger and M. A. Schmidt, Sci. Rep. **7**, 11761 (2017).
-2. T. D. Bradley, N. V. Wheeler, G. T. Jasion, D. Gray, J. Hayes, M. A. Gouveia, S. R. Sandoghchi, Y. Chen, F. Poletti, D. Richardson, and M. Petrovich, Opt. Express **24**, 15798 (2016).
+2. T. G. Euser, G. Whyte, M. Scharrer, J. S. Y. Chen, A. Abdolvand, J. Nold, C. F. Kaminski, and P. St.J. Russell, Opt. Express **16**, 17972 (2008).
+3. G. Labroille, B. Denolle, P. Jian, P. Genevaux, N. Treps, and J.-F. Morizur, Opt. Express **22**, 15599 (2014).
+4. T. D. Bradley, N. V. Wheeler, G. T. Jasion, D. Gray, J. Hayes, M. A. Gouveia, S. R. Sandoghchi, Y. Chen, F. Poletti, D. Richardson, and M. Petrovich, Opt. Express **24**, 15798 (2016).

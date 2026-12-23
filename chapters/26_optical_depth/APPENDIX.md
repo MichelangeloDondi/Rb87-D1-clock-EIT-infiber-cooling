@@ -1,7 +1,7 @@
 # Appendix 26. An optically thick cloud
 
 <!-- begin nav -->
-[← 25. Lattice in the LP₀₂ mode](../25_lp02_lattice/README.md) · [26. An optically thick cloud](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 25. Lattice in the LP₀₂ mode](../25_lp02_lattice/README.md) · [26. An optically thick cloud](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [27. Dark states and standing waves →](../27_dark_states/README.md)
 <!-- end nav -->
 
 **Contents:**

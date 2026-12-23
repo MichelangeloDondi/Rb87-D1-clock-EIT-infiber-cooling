@@ -158,7 +158,7 @@ class Collisions:
         self.partners, self.rng, self.count, self.z0_um = partners, np.random.default_rng((23,) + tuple(int(q) for q in seed)), 0, None
         self.time_us = 0.0
 
-    def step(self, sites, psi, node, pos, vel, alive, dt):
+    def step(self, sites, psi, node, pos, vel, alive, dt, block=None):
         """one time step dt (us): the atoms that collide get a new axial state in psi and a new transverse velocity in vel. Returns the atoms that leave the levels kept"""
         from .orbits import KIN
         M, q = len(psi), self.partners.at(self.time_us) if hasattr(self.partners, "at") else self.partners

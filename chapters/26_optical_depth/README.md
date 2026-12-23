@@ -1,7 +1,7 @@
 # 26. An optically thick cloud
 
 <!-- begin nav -->
-[← 25. Lattice in the LP₀₂ mode](../25_lp02_lattice/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 25. Lattice in the LP₀₂ mode](../25_lp02_lattice/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [27. Dark states and standing waves →](../27_dark_states/README.md)
 <!-- end nav -->
 
 The probe and the control enter the fiber from opposite ends. A cloud that absorbs them could therefore cool well only where both are strong. This chapter follows the two beams through clouds of up to <!--v:atoms_most-->3 × 10⁷<!--/v--> atoms and asks how much warmer the last atoms are than the first ones.

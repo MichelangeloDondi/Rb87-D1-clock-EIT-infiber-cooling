@@ -82,7 +82,7 @@ class StretchedProblem(OB.OrbitProblem):
     the pair alone, and every other coupling is a rate and a light shift. Its trajectories are several times faster, and it holds where the Zeeman splitting is far
     larger than the axial frequency and the light shifts. With extinction_dB both beams carry the orthogonal polarization that many decibels below them, coherent with
     the intended one at the phase phase_deg. With pump = (ground sublevel, excited sublevel, detuning in MHz, reduced Rabi frequency in MHz) a second drive of the
-    electro-optic modulator adds a weak line to the forward beam on this transition, which the returned beam carries as well"""
+    electro-optic modulator adds a weak line to the forward beam on this transition, which the returned beam carries as well. A tuple of such lines adds one for each"""
 
     def __init__(self, scheme="along", line="D1", tensor=None, field_error_G=0.0, angle_error_deg=0.0, coherent=True, extinction_dB=None, phase_deg=0.0, pump=None):
         base = EN.problem(line, tensor)
@@ -120,9 +120,9 @@ class StretchedProblem(OB.OrbitProblem):
         control = Omega_c / d1.TWO_PI / abs(amplitude(S, forward, g2, s.excited))
         probe = 10 ** x[1] * Omega_c / d1.TWO_PI / abs(amplitude(S, returned, g1, s.excited))
         f_c, more = S.frequency(g2, s.excited, D), []
-        if self.pump is not None:
-            f = S.frequency(self.pump[0], self.pump[1], self.pump[2])
-            more = [tone("dark-state pump", f, forward, 1, self.pump[3]), tone("dark-state pump, returned", f + f_A, returned, -1, self.pump[3] * np.sqrt(R))]
+        for k, (g, e, detuning, rabi) in enumerate([] if self.pump is None else [self.pump] if not isinstance(self.pump[0][0], tuple) else self.pump):
+            f, name = S.frequency(g, e, detuning), "dark-state pump" + (" %d" % (k + 1) if k else "")
+            more += [tone(name, f, forward, 1, rabi), tone(name + ", returned", f + f_A, returned, -1, rabi * np.sqrt(R))]
 
         def tones(delta_kHz):
             f_p = S.frequency(g1, s.excited, D + 1e-3 * delta_kHz)

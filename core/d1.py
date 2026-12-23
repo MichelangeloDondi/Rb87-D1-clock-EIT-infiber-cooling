@@ -51,6 +51,7 @@ class Tone:
     line: str = ""            # the line it drives when it is not that of the model: "D1" or "D2" (Model.other_line)
     opposite: complex = 0.0   # the amplitude of the opposite circular component over that of q, with its phase: an elliptical polarization, whose two
                               # components CoherentModel holds coherent
+    reflected: complex = 0.0  # the amplitude of the same light that runs back over that of the tone, with its phase at the center of the site: a standing wave
 
 
 def wigner_d1(theta):
@@ -172,6 +173,11 @@ class Model:
     def coherent(self):
         """the coherent blocks, the clock block first: each the ground sublevels (probe, control) and the excited sublevels"""
         return [self.block] + list(self.extra_blocks)
+
+    def absorbed(self, N, tone, eta):
+        """the recoil of a photon absorbed from a tone, with the part of its light that runs back (Tone.reflected)"""
+        R = self.motion.recoil(N, tone.direction * eta)
+        return R + tone.reflected * self.motion.recoil(N, -tone.direction * eta) if tone.reflected else R
 
     def layout(self):
         """(sublevel, block, index) of every ground sublevel outside the clock pair, in the order of the blocks of build"""
@@ -323,9 +329,10 @@ class Model:
                 i = 2 + list(coherent[k]["excited"]).index(e)
                 C = np.zeros((nbs[k], nbs[k]))
                 C[i, 0 if g == coherent[k]["ground"][0] else 1] = 1.0
-                term = np.kron(C, 0.5 * Om * self.motion.recoil(N, tones[j].direction * eta))
+                term = np.kron(C, 0.5 * Om * self.absorbed(N, tones[j], eta))
                 Hc[k] = Hc[k] + term + term.conj().T
                 continue
+            Om = Om * abs(1 + tones[j].reflected)                          # the light at the center of the site
             den = G ** 2 + 2 * Om ** 2 + 4 * D ** 2
             R, shift = G * Om ** 2 / den, Om ** 2 * D / den
             rate_out[g] += R
@@ -470,10 +477,10 @@ class CoherentModel(Model):
         kinds = self.classify(tones, probe, control)
         for j, g, e, Om, D in self.couplings(tones):
             if kinds[(j, g, e)] == "retained":
-                term = np.kron(unit(ng + ie[e], ix[g]), 0.5 * Om * self.motion.recoil(N, tones[j].direction * eta))
+                term = np.kron(unit(ng + ie[e], ix[g]), 0.5 * Om * self.absorbed(N, tones[j], eta))
                 H = H + term + term.conj().T
             else:
-                eliminated.setdefault((j, e, g[0]), []).append((g, Om, D))
+                eliminated.setdefault((j, e, g[0]), []).append((g, Om * abs(1 + tones[j].reflected), D))
         shift, K = np.zeros((n, n), complex), np.zeros((n, n), complex)
         scattered = {}                                                     # (tone, ground F, excited F') -> its eliminated amplitudes
         for (j, e, F), lst in eliminated.items():

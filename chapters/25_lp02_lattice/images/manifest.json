@@ -4,14 +4,15 @@
   "../results/light.json": "db74dea2e074cf89710164384b4ccabf11b398d1b06a5f24d4c25b32cfc68d30"
  },
  "fig3_rest": {
-  "../results/lobe.json": "de44f965debda7b10aac61dad9228dd54d6e975492b51ec2c3436cbc5fb0ff73"
+  "../results/lobe.json": "e94a9eaecf0e7b828d96c5796ecdeafa4185280881775786b87384bfc9380b34"
  },
  "fig4_clouds": {
   "../results/light.json": "db74dea2e074cf89710164384b4ccabf11b398d1b06a5f24d4c25b32cfc68d30",
-  "../results/lobe.json": "de44f965debda7b10aac61dad9228dd54d6e975492b51ec2c3436cbc5fb0ff73"
+  "../results/lobe.json": "e94a9eaecf0e7b828d96c5796ecdeafa4185280881775786b87384bfc9380b34"
  },
  "fig5_launch": {
-  "../results/admixture.json": "e9b2bdae91b15bd4d5eac95b32f39ce1a41465198709a9d8b6760d2da0e12168",
-  "../results/lobe.json": "de44f965debda7b10aac61dad9228dd54d6e975492b51ec2c3436cbc5fb0ff73"
+  "../results/admixture.json": "6459005c5305e8c06368cd990e12ac88df5307a4c11e8ee40efcbdb3577bcf0c",
+  "../results/higher.json": "1ad15b48203fad0592a165cb36ff4a9a1f4964dbacc1dbea72cd37874f0c08c0",
+  "../results/lobe.json": "e94a9eaecf0e7b828d96c5796ecdeafa4185280881775786b87384bfc9380b34"
  }
 }

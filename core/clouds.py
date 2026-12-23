@@ -7,6 +7,7 @@
     D2 stretched   the stretched pair on the D2 line, with a weak line of the second drive of the EOM (chapter 17)"""
 import os
 from dataclasses import replace
+from functools import partial
 
 import numpy as np
 
@@ -54,14 +55,32 @@ def design(name):
     return np.array(next(r["x"] for r in read("13_second_drive")["lines"][line(name)]["rows"] if r["name"].startswith("second tone")), float)
 
 
-def dimmed(name, power):
-    """the problem of a cloud with the power of the probe alone multiplied by power"""
+def _held(s, x):
+    """the settings s at any coordinates"""
+    return s
+
+
+def altered(name, change, label):
+    """the problem of a cloud whose tones change(tone) replaces, at the settings of its chapter. The numbers of label enter the identity of the problem, by which core.trajectories keeps
+    the sites"""
     p, x = problem(name), design(name)
     s = p.settings(x)
-    fixed = tuple(replace(t, rabi0_MHz=np.sqrt(power) * t.rabi0_MHz) if t.name == "probe" else t for t in s.tones(p.model_at(s.B_G))[0])
+    fixed = tuple(change(t) for t in s.tones(p.model_at(s.B_G))[0])
     s = replace(s, fixed=fixed) if kind(name) == "stretched" else d1.FixedTones(s.Delta_MHz, s.placement, s.ratio, s.delta_eff_kHz, s.aom_MHz, s.R, s.B_G, fixed)
-    p.settings, p.probe_power = lambda _: s, power             # the second one enters the identity of the problem, by which core.trajectories keeps the sites
+    p.settings, p.altered = partial(_held, s), [float(q) for q in label]
     return p
+
+
+def dimmed(name, power):
+    """the problem of a cloud with the power of the probe alone multiplied by power"""
+    return altered(name, lambda t: replace(t, rabi0_MHz=np.sqrt(power) * t.rabi0_MHz) if t.name == "probe" else t, [power])
+
+
+def standing(name, share, phase):
+    """the problem of a cloud with the share of the power of the control that runs back along the fiber at its own frequency, at the phase (rad) of this standing wave at the center of the
+    site. The tones keep the frequencies and powers that they have without it"""
+    a = np.sqrt(share) * np.exp(1j * phase)
+    return altered(name, lambda t: replace(t, reflected=complex(a)) if t.name == "control" else t, [share, phase])
 
 
 def numerics(name):
@@ -72,4 +91,4 @@ def numerics(name):
 def short(s, name):
     """the numbers of a final cloud, with the share and <n> of its atoms in the home sublevel"""
     own = s["ground"]["%d,%+d" % home(name)]
-    return dict({k: s[k] for k in ("n_window", "sem_window", "n_10ms", "sem", "lost_10ms", "P0", "photons", "n_t", "sem_t", "times_us")}, share_home=own["pop"], n_home=own["n"])
+    return dict({k: s[k] for k in ("n_window", "sem_window", "n_10ms", "sem", "lost_10ms", "P0", "photons", "n_t", "sem_t", "times_us", "kept_t") if k in s}, share_home=own["pop"], n_home=own["n"])

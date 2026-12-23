@@ -7,7 +7,9 @@
     python run.py shared        results/shared.json    the cloud of the design to build now in the lobe with several atoms in each site
     python run.py scan          results/scan.json      atoms at rest across the lobe against the offset of the light shift, for three two-photon detunings
     python run.py ring          results/ring.json      an atom at rest in the ring of this LP02 lattice, with the settings of the cloud in the lobe
-    python run.py admixture     results/admixture.json the cloud of the design to build now in the shallower lobe with a part of the lattice left in the LP01 mode
+    python run.py admixture     results/admixture.json the clouds in the shallower lobe with a part of the lattice left in the LP01 mode
+    python run.py higher        results/higher.json    the cloud of the design to build now with a part of the lattice in the LP03 mode
+    python run.py plate         results/plate.json     the same cloud in the lattice that a phase step alone launches, with every mode LP0m that it excites
     python run.py headline      results/headline.json  the cloud of the design to build now in this lattice, for the first page
 
 The LP02 mode is FIELD^2 times as intense on the axis as the LP01 mode of the same power (core.modes), so that a lattice of the depth of the study needs less power by this factor. Every
@@ -30,13 +32,19 @@ import config                                                      # noqa: E402
 STUDY_W = config.TRAP_POWER_W
 config.TRAP_POWER_W = float(os.environ.get("LATTICE_POWER_W", STUDY_W))            # of the LP01 lattice as deep on the axis as that of this process
 import numpy as np                                                 # noqa: E402
+from scipy.integrate import trapezoid                              # noqa: E402
+from scipy.optimize import brentq                                  # noqa: E402
+from scipy.special import j0, j1, jn_zeros                         # noqa: E402
 from core import cloud, clouds as CL, ensemble as EN, keep, manifold as MF, modes as M, optimize as O, parameters as par, trap          # noqa: E402
 from core.collisions import Partners                               # noqa: E402
 
 RESULTS, UNITS = os.path.join(HERE, "results"), os.path.join(HERE, "units")
 WORKERS = int(os.environ.get("RUN_WORKERS", "10"))
 CAMPAIGN = "chapter 25"
-CLOUDS = ("D2 tone", "D1")
+CLOUDS = ("D2 tone", "D1", "D2 stretched", "D1 stretched")
+CLOCKS = ("D2 tone", "D1")                                         # of the stage light
+WHOLE = ("D2 stretched",)                                          # clouds whose settings are searched in the model with every coherence: the atoms at rest at the field of the study, where
+                                                                   # the block model holds, and then the moving cloud with every setting
 RADII_UM = (17.0, 18.0, 19.0, 20.0, 21.0, 27.0)                    # of the mode of the cooling light. The last one is 2^1/2 times that of the lattice
 BRIGHTER = M.FIELD ** 2                                            # the LP02 mode over the LP01 mode on the axis, at the same power
 LATTICES = {"depth": STUDY_W, "power": STUDY_W * BRIGHTER}         # the lobe as deep as the lattice of the study, and with its power: the power of the LP01 lattice as deep on the axis
@@ -67,7 +75,7 @@ def say(name, label, s):
     print("%-13s %-30s <n> = %.4f +- %.4f, lost %.3f" % (name, label, s["n_window"], s["sem_window"], s["lost_10ms"]), flush=True)
 
 
-def light(names=CLOUDS):
+def light(names=CLOCKS):
     out = {}
     with Pool(WORKERS) as pool:
         for name in names:
@@ -103,7 +111,7 @@ def _rest(job):
 
 def rest(name, x, pool):
     """a search of the settings that cool the atoms at rest best, from x: every round moves to the best of the neighbors and of the joint step, or halves the steps"""
-    (r, w), quick, searched = radii(), CL.problem(name, True), list(CL.SEARCHED[name])
+    (r, w), quick, searched = radii(), CL.problem(name, True), [i for i in CL.SEARCHED[name] if name not in WHOLE or i < 4]
     accepts, h = getattr(quick, "accepts", lambda y: True), np.array(CL.STEPS[CL.kind(name)], float)[:len(x)]
     least = h / 5
     h[2] *= 2
@@ -137,15 +145,15 @@ def rest(name, x, pool):
 def lobe_case():
     """one cloud in the lobe of the LP02 lattice of this process"""
     name = os.environ["LATTICE_CLOUD"]
-    x0, quick, there = CL.design(name), CL.problem(name, True), lobe()
+    x0, quick, there = CL.design(name), CL.problem(name, name not in WHOLE), lobe()
     steps, tag = np.array(CL.STEPS[CL.kind(name)], float)[:len(x0)], "%s_%.4g" % (name.replace(" ", "_"), config.TRAP_POWER_W)
     with Pool(WORKERS) as pool:
         still = keep.unit(UNITS, "rest_" + tag, [x0.tolist(), repr(there)], lambda: rest(name, x0, pool))
 
         def evaluate(points, numerics):
-            res = M.evaluate([(p, y, there, 0.0) for p, y in points], SEARCH_COUNT, CAMPAIGN + " search", pool, numerics, SEARCH_BATCHES, CL.home(name), keep=True)
+            res = M.evaluate([(p, y, there, 0.0) for p, y in points], SEARCH_COUNT, CAMPAIGN + " search", pool, numerics, 1 if name in WHOLE else SEARCH_BATCHES, CL.home(name), keep=True)          # the sites of this model take a minute each
             return [(a, c) for a, _, c in res], res[0][1]
-        q = EN.search_rounds([quick], still["x"], steps, CL.SEARCHED[name], SEARCH_COUNT, CAMPAIGN + " search", pool, dict(EN.FAST), ROUNDS,
+        q = EN.search_rounds([quick], still["x"], steps, CL.SEARCHED[name], SEARCH_COUNT, CAMPAIGN + " search", pool, dict(EN.FAST, levels=CL.numerics(name)["levels"]), ROUNDS,
                              lambda k, compute: keep.unit(UNITS, "search_%s_%d" % (tag, k), [still["x"], steps.tolist(), repr(there)], compute),
                              getattr(quick, "accepts", lambda y: True), state=CL.home(name), evaluate_with=evaluate)
         end = follow(name, q["x"], [(there, 0.0)], pool, "lobe")[0]
@@ -166,6 +174,8 @@ def in_lobe(names=CLOUDS):
     for name in names:
         out[name] = {}
         for same, axis_W in LATTICES.items():
+            if name in WHOLE and same == "power":                  # a deeper lattice mixes the excited sublevels of the D2 line more (chapter 16)
+                continue
             q = out[name][same] = separate("lobe_case", name, axis_W)
             print("%-13s same %s, atoms at rest %.4f, then %.4f, rounds %s" % (name, same, q["rest"]["path"][0], q["rest"]["path"][-1], np.round(q["rounds"], 4).tolist()), flush=True)
             say(name, "LP02, %.3f W" % q["power_W"], q["cloud"])
@@ -232,7 +242,7 @@ def mixed(name, x, lights, pool):
                 depth=[float(a.profile(0.0)) for a in lights])
 
 
-def admixture(names=("D2 tone",)):
+def admixture(names=CLOUDS):
     out = {}
     with Pool(WORKERS) as pool:
         for name in names:
@@ -243,6 +253,59 @@ def admixture(names=("D2 tone",)):
                 out[name].append(dict(share=share, **q))
                 say(name, "%g percent in LP01" % (100 * share), q)
     save("admixture.json", out)
+
+
+# the light of a phase step alone ---------------------------------------------------------------------------------------------------------------------
+WAIST_UM, MODES, PLATE_SETS = 20.2, 7, 20                          # the beam with the most light in LP02 behind the step, the modes LP0m that it excites, and the sets of their phases
+
+
+def plate_shares(waist_um=WAIST_UM, modes=MODES):
+    """the power of a centered Gaussian beam that enters each mode LP0m behind a phase step of half a wave at the radius that sends nothing into LP01, and that radius (um)"""
+    a = trap.core_radius_um()
+    r, u = np.linspace(0.0, a, 20001), jn_zeros(0, modes)
+    inside = lambda f: float(trapezoid(f * r, r))
+    g = np.exp(-(r / waist_um) ** 2)
+    step = brentq(lambda q: inside(g * np.where(r < q, 1.0, -1.0) * j0(u[0] * r / a)), 0.1 * a, 0.95 * a, xtol=1e-6)
+    f = g * np.where(r < step, 1.0, -1.0)
+    return [inside(f * j0(q * r / a)) ** 2 / (0.25 * waist_um ** 2 * inside(j0(q * r / a) ** 2)) for q in u], step
+
+
+def plate_light(phases):
+    """the lobe of the lattice behind the step, whose LP02 part alone is as deep on the axis as the lattice of the study. phases are those of the modes against LP02 at one site"""
+    share, u = np.array(plate_shares()[0]), jn_zeros(0, MODES)
+    each = np.sqrt(np.maximum(share, 0.0) / share[1]) * np.abs(j1(u[1]) / j1(u))          # on the axis, over LP02
+    light = M.Several(tuple(complex(q) for q in each * np.exp(1j * np.where(np.arange(MODES) == 1, 0.0, phases))))
+    return M.Part(light, 0.0, M.node_um(light))
+
+
+def plate(name="D2 tone"):
+    """the cloud in the lattice that a phase step alone launches: the atoms sit at sites where the modes have random phases, since each beats with LP02 over another length"""
+    x, rng = O.load(RESULTS, "lobe.json")["clouds"][name]["depth"]["x"], np.random.default_rng(25)
+    lights = [plate_light(2 * np.pi * rng.random(MODES)) for _ in range(PLATE_SETS)]
+    with Pool(WORKERS) as pool:
+        q = keep.unit(UNITS, "plate_%s" % name.replace(" ", "_"), [x, WAIST_UM, MODES, PLATE_SETS, COUNT], lambda: mixed(name, x, lights, pool))
+    share, step = plate_shares()
+    O.save(RESULTS, "plate.json", dict(count=COUNT, cloud=name, waist_um=WAIST_UM, step_um=step, shares=share, **q))
+    say(name, "phase step alone", q)
+    print("shares (%):", np.round(100 * np.array(share), 2).tolist(), "depth on the axis %.2f to %.2f" % (min(q["depth"]), max(q["depth"])), flush=True)
+
+
+HIGHER = (0.01, 0.03)                                              # of the power of the lattice beams in the LP03 mode
+
+
+def higher(name="D2 tone"):
+    """the cloud in the shallower lobe with a part of the lattice in the LP03 mode, whose field on the axis is stronger than that of LP02"""
+    x, u, rows = O.load(RESULTS, "lobe.json")["clouds"][name]["depth"]["x"], jn_zeros(0, 3), []
+    with Pool(WORKERS) as pool:
+        for share in HIGHER:
+            lights = []
+            for phase, _ in M.phases(BATCHES):
+                light = M.Several((0.0, complex(np.sqrt(1 - share)), complex(np.sqrt(share) * abs(j1(u[1]) / j1(u[2])) * np.exp(1j * phase))))
+                lights.append(M.Part(light, 0.0, M.node_um(light)))
+            q = keep.unit(UNITS, "higher_%s_%g" % (name.replace(" ", "_"), share), [x, share, COUNT], lambda: mixed(name, x, lights, pool))
+            rows.append(dict(share=share, **q))
+            say(name, "%g percent in LP03" % (100 * share), q)
+    O.save(RESULTS, "higher.json", dict(count=COUNT, cloud=name, rows=rows))
 
 
 def save(name, out):
@@ -258,7 +321,7 @@ def headline():
                                           n_window=c["n_window"], power_W=q["power_W"]))
 
 
-STAGES = dict(light=light, lobe=in_lobe, held=held, shared=shared, scan=scan, ring=ring, admixture=admixture, headline=headline)
+STAGES = dict(light=light, lobe=in_lobe, held=held, shared=shared, scan=scan, ring=ring, admixture=admixture, higher=higher, plate=plate, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["lobe_case"]:

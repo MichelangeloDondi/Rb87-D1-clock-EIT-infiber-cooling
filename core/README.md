@@ -8,33 +8,36 @@ Every chapter imports its physics, its numerical methods, its figures and its ch
 
 ## Physics
 
-- [`constants.py`](constants.py): physical constants and atomic data, each with its source.
-- [`structure.py`](structure.py): the sublevels and dipole matrix elements of the D1 and D2 lines from the joint diagonalization of the hyperfine, Zeeman and Stark terms.
-- [`trap.py`](trap.py): the guided mode, the lattice with its trap frequencies and the Rabi frequency of a guided beam.
+- [`constants.py`](constants.py): constants and atomic data, each with its source.
+- [`structure.py`](structure.py): the sublevels and dipole matrix elements of both lines from the joint diagonalization of all their terms.
+- [`trap.py`](trap.py): the guided mode, the lattice and the Rabi frequency of a guided beam.
 - [`motion.py`](motion.py) and [`oscillator.py`](oscillator.py): the axial motion in a site and the exact recoil operator.
 - [`dressed.py`](dressed.py) and [`spectrum.py`](spectrum.py): the closed forms of the theory and the Fano profile of an optimum.
-- [`parameters.py`](parameters.py): the parameters of the apparatus and of the study, with the chapter in which each enters.
+- [`polarizability.py`](polarizability.py) and [`tube.py`](tube.py): the polarizabilities and the radius of the mode at any wavelength.
+- [`parameters.py`](parameters.py): the parameters of the study, with the chapter in which each enters.
 
 ## Models
 
-- [`threelevel.py`](threelevel.py): the three-level atom of chapters 1 and 2.
-- [`raman.py`](raman.py): the Raman pulse that reads the axial motion, its spectrum and its background, for chapter 15.
-- [`d1.py`](d1.py): the D1 manifold from chapter 3 on, with coherent Λ blocks and eliminated couplings, and the D2 line from chapter 11 on.
-- [`optics.py`](optics.py): the four configurations of the light of [Optics on the fiber axis](../docs/OPTICS.md).
-- [`cloud.py`](cloud.py), [`orbits.py`](orbits.py) and [`trajectories.py`](trajectories.py): the frozen cloud of chapter 8, the radial orbits of chapter 9 and the quantum trajectories of chapter 10.
-- [`ensemble.py`](ensemble.py) and [`pumping.py`](pumping.py): the trajectories at many settings, and the pump of |1,0⟩ in the moving cloud.
+- [`threelevel.py`](threelevel.py) and [`d1.py`](d1.py): the three-level atom of chapters 1 and 2, and the manifold of both lines with coherent Λ blocks and eliminated couplings.
+- [`cloud.py`](cloud.py), [`orbits.py`](orbits.py) and [`trajectories.py`](trajectories.py): the frozen cloud, the radial orbits and the quantum trajectories of chapters 8 to 10.
+- [`ensemble.py`](ensemble.py), [`pumping.py`](pumping.py) and [`stretched.py`](stretched.py): the trajectories at many settings, the pump of |1,0⟩ and the stretched pairs.
+- [`clouds.py`](clouds.py): the clouds of both lines that several chapters compare, by name.
+- [`modes.py`](modes.py), [`collisions.py`](collisions.py) and [`lattice_photons.py`](lattice_photons.py): several guided modes, partners in a site and the photons of the lattice.
+- [`beat.py`](beat.py), [`transport.py`](transport.py) and [`bench.py`](bench.py): two tones on the AOM, the loading of the core and the knobs of a laboratory.
+- [`optics.py`](optics.py) and [`raman.py`](raman.py): the light of [Optics on the fiber axis](../docs/OPTICS.md), and the Raman pulse of chapter 15.
 
 ## Numerical methods
 
-- [`lindblad.py`](lindblad.py): a matrix-free solver of the master equation, for full or block-diagonal density matrices.
+- [`lindblad.py`](lindblad.py): a matrix-free solver of the master equation.
 - [`optimize.py`](optimize.py), [`manifold.py`](manifold.py) and [`search.py`](search.py): the searches of chapter 1, of chapters 2 to 9 and of the chapters that follow.
-- [`keep.py`](keep.py): slow tables kept between runs in the temporary folder of the computer.
+- [`lattices.py`](lattices.py): clouds in many lattices and from many starts, each in a process of its own.
+- [`keep.py`](keep.py): slow tables kept between runs.
 
 ## Figures, pages and checks
 
-- [`figures.py`](figures.py) and [`overview.py`](overview.py): the figures of the chapters and of the first page, each with a record of the results it was drawn from.
-- [`level_scheme.py`](level_scheme.py) and [`style.py`](style.py): the level schemes and the style, which refuse a figure that breaks one of their rules.
+- [`figures.py`](figures.py) and [`overview.py`](overview.py): the figures, each with a record of the results it was drawn from.
+- [`level_scheme.py`](level_scheme.py) and [`style.py`](style.py): the level schemes and the style, which refuse a figure that breaks a rule.
 - [`pages.py`](pages.py), [`prose.py`](prose.py) and [`places.py`](places.py): the generated numbers of the pages, the limits of the prose and the folders of the chapters.
-- [`chapter.py`](chapter.py) and [`checks.py`](checks.py): the checks that every chapter shares, one line PASS or FAIL per check.
-- [`published.py`](published.py): a master equation written from scratch, which checks chapters 1 and 6 and reproduces two published results.
-- `test_*.py`: the tests, which [`run_checks.py`](../run_checks.py) runs. [`slow_test_force.py`](slow_test_force.py) takes several minutes and is run by hand.
+- [`chapter.py`](chapter.py) and [`checks.py`](checks.py): the checks that every chapter shares.
+- [`published.py`](published.py): a master equation written from scratch, which reproduces two published results.
+- `test_*.py`: the tests, which [`run_checks.py`](../run_checks.py) runs. [`slow_test_force.py`](slow_test_force.py) takes minutes and is run by hand.

@@ -266,7 +266,7 @@ class Sites:
             self.nodes.append(dict(r_um=float(r), N=Nj, emb=emb, eig=L._eig, UT=UT, K=kdiag, channels=channels, w=w,
                                    Ms=np.ascontiguousarray(Ms.reshape(-1, Nj)), shape=Ms.shape[:3], S=S, E_abs=E_abs, motion=site.motion))
         cloud._lattice.cache_clear()
-        self.collisions = None                                               # core.collisions.Collisions, for atoms that share their sites
+        self.collisions = self.lattice_photons = None                        # core.collisions, for atoms that share their sites, and core.lattice_photons
         self.levels_of = np.array([nd["N"] for nd in self.nodes])
         self.D = max(self.n) * self.N
         self.u = np.polynomial.legendre.leggauss(self.nodes[0]["w"].shape[1])[0]
@@ -468,7 +468,7 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
             out[rows] = (p / np.sum(np.abs(psi[rows]) ** 2, axis=1, keepdims=True)).reshape(len(rows), max(sites.n), N)
         return dict(joint=out, block=block.copy())
 
-    collisions = getattr(sites, "collisions", None)                          # the other atoms of each site (core.collisions)
+    events = [e for e in (getattr(sites, "collisions", None), getattr(sites, "lattice_photons", None)) if e is not None]          # core.collisions, core.lattice_photons
     turn = getattr(sites, "turn", None)                                      # the propagators of a step that depend on its phase in a beat (core.beat)
     for i in range(end):
         if turn is not None:
@@ -532,8 +532,8 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
                 new[k] = state
         psi, new = new, psi
         psi[~alive] = 0.0
-        if collisions is not None:
-            for k in collisions.step(sites, psi, node, pos, vel, alive, dt):
+        for event in events:
+            for k in event.step(sites, psi, node, pos, vel, alive, dt, block):
                 alive[k], lost_us[k], cause[k] = False, (i + 1) * dt, 3
                 frozen[k] = gained([k])[0] - kick[k] - work[k]
                 psi[k] = 0.0
@@ -823,7 +823,7 @@ class CoherentSites(Sites):
             self.nodes.append(dict(r_um=float(r), N=Nj, emb=[emb], eig=[(L._lam, L._S, L._Si)], UT=[np.ascontiguousarray(U.T)], K=K[::Nj, ::Nj], A=A,
                                    kernel=kernel, w=np.array(w), Mt=np.array(Ms).transpose(0, 1, 3, 2), S=S, E_abs=E_abs, motion=site.motion, **drawing(A, kernel, w, Ms)))
         cloud._lattice.cache_clear()
-        self.collisions = None
+        self.collisions = self.lattice_photons = None
         self.levels_of = np.array([nd["N"] for nd in self.nodes])
         self.D = max(self.n) * self.N
         self.u = np.polynomial.legendre.leggauss(self.nodes[0]["w"].shape[1])[0]

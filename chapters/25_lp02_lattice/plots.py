@@ -25,7 +25,7 @@ import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
 from scipy.integrate import trapezoid                              # noqa: E402
 from scipy.optimize import brentq                                  # noqa: E402
-from scipy.special import j0                                       # noqa: E402
+from scipy.special import j0, j1, jn_zeros                         # noqa: E402
 from core import cloud, clouds, constants as C, d1, dressed, figures, modes as M, optimize as O, pages, style, threelevel, trap, tube          # noqa: E402
 import run                                                         # noqa: E402
 
@@ -38,7 +38,7 @@ LOOK = {"D2 tone": dict(color=style.COLOR["D2 line"], marker="s", mfc="white", l
 TAG = {"D2 tone": "d2_tone", "D1": "d1", "D1 stretched": "d1_stretched", "D2 stretched": "d2_stretched"}
 LINES_UM = {"780 nm": 1e-3 * C.D2["wavelength_nm"], "795 nm": 1e-3 * C.D1["wavelength_nm"]}
 LATTICE_UM, MOLASSES_MM = 1.064, 7.0                               # and the height of the molasses above the tip of the fiber (docs/APPARATUS.md)
-two = pages.two_figures
+two = pages.plain
 
 
 def load(*names):
@@ -79,6 +79,24 @@ def step_radius(waist_um):
     r = np.linspace(0.0, a, 8001)
     inside = lambda x: trapezoid(np.exp(-(r / waist_um) ** 2) * np.where(r < x, 1.0, -1.0) * j0(trap.U01 * r / a) * r, r)
     return brentq(inside, 0.1 * a, 0.95 * a, xtol=1e-4)
+
+
+def carved():
+    """the largest share of the power of a Gaussian beam that a mask of amplitude and phase turns into the LP02 mode, over the waists of the beam"""
+    a = trap.core_radius_um()
+    r = np.linspace(0.0, a, 8001)
+    e = j0(M.U02 * r / a) / np.sqrt(trapezoid(j0(M.U02 * r / a) ** 2 * r, r))
+    keep = np.abs(e) > 1e-9
+    return max(float(np.min(np.exp(-(r[keep] / w) ** 2) / np.abs(e[keep])) ** 2 / (0.25 * w ** 2)) for w in np.linspace(12, 30, 73))
+
+
+def wrong_step(error, waist_um=run.WAIST_UM):
+    """the light in LP01 over that in LP02 behind a phase step that differs from half a wave by this fraction"""
+    a = trap.core_radius_um()
+    r = np.linspace(0.0, a, 8001)
+    f = np.exp(-(r / waist_um) ** 2) * np.where(r < step_radius(waist_um), 1.0, np.exp(1j * np.pi * (1 + error)))
+    low, high = (abs(trapezoid(f * j0(u * r / a) * r, r)) ** 2 / trapezoid(j0(u * r / a) ** 2 * r, r) for u in (trap.U01, M.U02))
+    return float(low / high)
 
 
 def above_tip(z_mm, order):
@@ -171,10 +189,14 @@ CASES = (("LP$_{01}$, 0.5 W per lattice beam", dict(marker="o", mfc="white")), (
 
 
 def in_modes(d, name):
-    """the cloud of a design in the lattice of the study and in the two lobes"""
+    """the cloud of a design in the lattice of the study, for the stretched pairs that of chapter 22, and in the two lobes"""
     q = d["lobe"]["clouds"][name]
-    pure = next(r for r in d["light"]["clouds"][name] if r["radius_um"] == trap.MODE_RADIUS_UM) if name in d["light"]["clouds"] else None
-    return [pure, q["depth"]["cloud"], q["power"]["cloud"]]
+    if name in d["light"]["clouds"]:
+        pure = next(r for r in d["light"]["clouds"][name] if r["radius_um"] == trap.MODE_RADIUS_UM)
+    else:
+        held = O.load(os.path.join(os.path.dirname(HERE), "22_trapping_wavelength", "results"), "held.json")["rows"]
+        pure = next(r for r in held if r["wavelength_nm"] == 1064.0)["clouds"][name]
+    return [pure, q["depth"]["cloud"], q["power"]["cloud"] if "power" in q else None]
 
 
 def clouds_figure(d):
@@ -201,8 +223,8 @@ def clouds_figure(d):
 
 
 def launch_figure(d):
-    fig, axs = style.figure("two", 6.4, ncols=2)
-    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.175, top=0.90, wspace=0.26)
+    fig, axs = style.figure("two", 7.0, ncols=2)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.16, top=0.755, wspace=0.26)
     ax, bx = axs
     w = np.linspace(8, 28, 41)
     plain, stepped = np.array([shares(v, 1e3) for v in w]), np.array([shares(v, step_radius(v)) for v in w])
@@ -211,23 +233,26 @@ def launch_figure(d):
     ax.plot(w, 100 * plain[:, 1], color=red, lw=1.1, ls=style.DASHED, label="LP$_{02}$, without it")
     ax.plot(w, 100 * plain[:, 0], color=style.INK, lw=1.1, ls=style.DASHED, label="LP$_{01}$, without it")
     ax.set(xlim=(8, 28), xticks=(10, 15, 20, 25), ylim=(0, 100), xlabel="1/e² radius of the beam at the fiber (µm)", ylabel="power in the mode (%)")
-    ax.legend(loc="center right", frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.2)
     for name, rows in d["admixture"]["clouds"].items():
         x = [0.5] + [100 * r["share"] for r in rows]
         n = [d["lobe"]["clouds"][name]["depth"]["cloud"]] + rows
-        bx.errorbar(x, [r["n_window"] for r in n], yerr=[r["sem_window"] for r in n], lw=1.2, ms=4.2, elinewidth=0.8, **LOOK[name])
-        bx.axhline(in_modes(d, name)[0]["n_window"], color=style.MUTED, lw=1.0, ls=style.DOTTED)
-    bx.set(xscale="log", yscale="log", xlabel="power left in LP$_{01}$ (%)", ylabel="⟨n⟩ from 7 to 10 ms", xlim=(0.4, 13), ylim=(0.01, 0.1))
+        bx.errorbar(x, [r["n_window"] for r in n], yerr=[r["sem_window"] for r in n], lw=1.2, ms=4.2, elinewidth=0.8, label=NAMES[name], **LOOK[name])
+    q = [d["lobe"]["clouds"]["D2 tone"]["depth"]["cloud"]] + d["higher"]["rows"]
+    bx.errorbar([0.5] + [100 * r["share"] for r in d["higher"]["rows"]], [r["n_window"] for r in q], yerr=[r["sem_window"] for r in q], lw=1.2, ms=5.0, elinewidth=0.8, color=style.COLOR["lattice light"], marker="^",
+                ls=style.DOTTED, label="D2 line, clock pair, share in LP$_{03}$")
+    bx.set(xscale="log", yscale="log", xlabel="power in LP$_{01}$, or in LP$_{03}$ (%)", ylabel="⟨n⟩ from 7 to 10 ms", xlim=(0.4, 13), ylim=(0.002, 0.2))
     bx.set_xticks([0.5, 1, 3, 10], ["0", "1", "3", "10"])
-    bx.set_yticks([0.01, 0.02, 0.05, 0.1], ["0.01", "0.02", "0.05", "0.1"])
+    bx.set_yticks([0.01, 0.1], ["0.01", "0.1"])
     for a in (bx.xaxis, bx.yaxis):
         a.set_minor_formatter(style.plt.NullFormatter())
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=1, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.4)
+    fig.legend(*bx.get_legend_handles_labels(), loc="upper right", bbox_to_anchor=(0.995, 1.0), ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.4, handlelength=2.4)
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=-0.10, y=1.03)
-    figures.save(fig, IMAGES, "fig5_launch", [os.path.join(RESULTS, n) for n in ("admixture.json", "lobe.json")])
+    figures.save(fig, IMAGES, "fig5_launch", [os.path.join(RESULTS, n) for n in ("admixture.json", "higher.json", "lobe.json")])
 
 
-FIGURES = {"fig1_modes": (modes_figure, ()), "fig2_light": (light_figure, ("light",)), "fig3_rest": (rest_figure, ("lobe",)), "fig4_clouds": (clouds_figure, ("lobe", "light")), "fig5_launch": (launch_figure, ("admixture", "lobe"))}
+FIGURES = {"fig1_modes": (modes_figure, ()), "fig2_light": (light_figure, ("light",)), "fig3_rest": (rest_figure, ("lobe",)), "fig4_clouds": (clouds_figure, ("lobe", "light")), "fig5_launch": (launch_figure, ("admixture", "higher", "lobe"))}
 
 # the numbers of the pages ---------------------------------------------------------------------------------------------------------------------
 def spread_of_atoms(light, T_uK, axis_W):
@@ -275,9 +300,8 @@ def page_values(d):
             for same, s in q.items():
                 v.update({"%s_%s" % (same, TAG[name]): two(s["cloud"]["n_window"]), "lost_%s_%s" % (same, TAG[name]): "%.1f" % (100 * s["cloud"]["lost_10ms"]),
                           "block_%s_%s" % (same, TAG[name]): two(s["rounds"][-1])})
-                if name in d["light"]["clouds"]:
-                    pure_n = next(a for a in d["light"]["clouds"][name] if a["radius_um"] == trap.MODE_RADIUS_UM)["n_window"]
-                    v["gain_%s_%s" % (same, TAG[name])] = "%.1f" % (pure_n / s["cloud"]["n_window"])
+                pure_n = in_modes(d, name)[0]["n_window"]
+                v["gain_%s_%s" % (same, TAG[name])], v["pure_" + TAG[name]] = "%.1f" % (pure_n / s["cloud"]["n_window"]), two(pure_n)
         q, old, wz = d["lobe"]["clouds"]["D2 tone"]["depth"], clouds.design("D2 tone"), trap.axial_frequency_kHz()
         x, inside = q["x"], np.linspace(0.0, 8.6, 25)
         v.update(shift_old="%.0f" % (wz + old[2] + old[3]), shift_new="%.0f" % (wz + x[2] + x[3]), delta_old=pages.signed(old[3], 0), delta_new=pages.signed(x[3], 0),
@@ -287,7 +311,7 @@ def page_values(d):
     if "shared" in d:
         few = d["shared"]["rows"][0]
         dense = O.load(os.path.join(os.path.dirname(HERE), "23_density", "results"), "headline.json")
-        v.update(partners="%.1f" % few["partners"], shared_low=two(few["n_window"]), shared_01="%.2f" % dense["clouds"]["D2 tone"])
+        v.update(partners="%.1f" % few["partners"], shared_low=two(few["n_window"]), shared_01=two(dense["clouds"]["D2 tone"]))
         if abs(dense["partners"] - few["partners"]) > 0.05:
             raise ValueError("the page compares clouds with the same number of partners")
     if "scan" in d:
@@ -299,6 +323,18 @@ def page_values(d):
     if "admixture" in d:
         for name, rows in d["admixture"]["clouds"].items():
             v.update({"mixed_%g_%s" % (100 * r["share"], TAG[name]): two(r["n_window"]) for r in rows})
+    if "higher" in d:
+        v.update({"higher_%g" % (100 * r["share"]): two(r["n_window"]) for r in d["higher"]["rows"]})
+        u = jn_zeros(0, 3)
+        v["third_brighter"] = "%.1f" % abs(j1(u[1]) / j1(u[2])) ** 2
+        pure = {name: q["depth"]["cloud"]["n_window"] for name, q in d["lobe"]["clouds"].items()}
+        one = [r["n_window"] / pure[name] for name, rows in d["admixture"]["clouds"].items() for r in rows if r["share"] == 0.01] + [r["n_window"] / pure["D2 tone"] for r in d["higher"]["rows"] if r["share"] == 0.01]
+        v["one_most"] = "%.0f" % np.ceil(100 * (max(one) - 1))
+    if "plate" in d:
+        q = d["plate"]
+        v.update(plate_n=two(q["n_window"]), plate_waist="%.0f" % q["waist_um"], plate_launch="%.0f" % (100 * q["shares"][1]), plate_others="%.0f" % (100 * sum(q["shares"][2:])),
+                 plate_shares=", ".join("%.1f" % (100 * x) for x in q["shares"][2:-1]) + " and %.1f" % (100 * q["shares"][-1]), plate_sets="%d" % run.PLATE_SETS, plate_lo="%.1f" % min(q["depth"]), plate_hi="%.1f" % max(q["depth"]), plate_modes="%d" % len(q["shares"]))
+        v.update(carved="%.0f" % (100 * carved()), wrong_step="%.1f" % (100 * wrong_step(0.05)))
     return v
 
 
@@ -307,13 +343,15 @@ def settings_block(d):
     minus = lambda text: str(text).replace("-", "−")
     rows = ["| Cloud | Lattice | Δ/2π (MHz) | Ω_p/Ω_c | ε/2π (kHz) | δ_eff/2π (kHz) | B (G) |", "|---|---|---|---|---|---|---|"]
     for name, q in d["lobe"]["clouds"].items():
-        for label, x in (("LP₀₁, 0.5 W", clouds.design(name)), ("LP₀₂, 0.21 W", q["depth"]["x"]), ("LP₀₂, 0.5 W", q["power"]["x"])):
+        for label, x in (("LP₀₁, 0.5 W", clouds.design(name)), ("LP₀₂, 0.21 W", q["depth"]["x"]), ("LP₀₂, 0.5 W", q.get("power", {}).get("x"))):
+            if x is None:
+                continue
             rows.append("| %s | %s | %.0f | %.3f | %s | %s | %s |" % (NAMES[name], label, 10 ** x[0], 10 ** x[1], minus("%+.0f" % x[2]), minus("%+.0f" % x[3]), minus("%.2f" % x[6] if abs(x[6]) < 10 else "%.0f" % x[6])))
     return "\n".join(rows)
 
 
 def page_content():
-    d = load("light", "lobe", "held", "shared", "scan", "ring", "admixture")
+    d = load("light", "lobe", "held", "shared", "scan", "ring", "admixture", "higher", "plate")
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -322,7 +360,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("light", "lobe", "held", "shared", "scan", "ring", "admixture")
+    d = load("light", "lobe", "held", "shared", "scan", "ring", "admixture", "higher", "plate")
     for name, (draw, needs) in FIGURES.items():
         if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
             draw(d)

@@ -810,6 +810,32 @@ def _thick(ax):
     ax.set(xlim=(-0.02, 1.02), ylim=(-0.02, 1.02), aspect="equal")
 
 
+def _standing(ax):
+    """the ground sublevels, one of them dark, over a standing wave of the control"""
+    x = np.linspace(0.02, 0.98, 240)
+    ax.fill_between(x, 0.10, 0.27 + 0.13 * np.cos(2 * np.pi * x / 0.24), color=style.COLOR["control"], alpha=0.75, lw=0)
+    for k, px in enumerate(np.linspace(0.14, 0.86, 4)):
+        _levels(ax, 0.62, (px,), 0.075, color=style.COLOR["interference sublevel"] if k == 2 else style.INK, lw=3.4 if k == 2 else 2.0)
+    ax.plot([0.62], [0.72], "o", color=style.INK, ms=4.6)
+
+
+def _lattice_map(ax):
+    """a map of the occupation against two settings, with the best point"""
+    x, y = np.meshgrid(np.linspace(-1, 1, 40), np.linspace(-1, 1, 40))
+    ax.imshow(np.hypot(0.9 * (x - 0.15) + 0.5 * (y + 0.1), 1.3 * (y + 0.1) - 0.3 * (x - 0.15)), extent=(0.10, 0.94, 0.12, 0.92), origin="lower", cmap="viridis", vmin=0.0, vmax=1.9, aspect="auto",
+              interpolation="bicubic", zorder=1)
+    ax.plot([0.58], [0.48], marker="*", color="white", ms=7.5, mec=style.INK, mew=0.6, zorder=3)
+    ax.set(xlim=(-0.02, 1.02), ylim=(-0.02, 1.02), aspect="equal")
+
+
+def _three_starts(ax):
+    """the occupation of three clouds that start at different temperatures and cool to nearly the same end"""
+    t = np.linspace(0.0, 1.0, 120)
+    ax.plot([0.08, 0.08, 0.96], [0.94, 0.08, 0.08], color=GRAY, lw=0.9, solid_joinstyle="miter")
+    for top, end, color, ls in ((0.92, 0.22, style.OKABE_ITO["vermilion"], "-"), (0.64, 0.19, style.INK, style.DASHED), (0.40, 0.16, style.OKABE_ITO["blue"], style.DOTTED)):
+        ax.plot(0.08 + 0.86 * t, end + (top - end) * np.exp(-5 * t), color=color, lw=1.6, ls=ls)
+
+
 def _knobs(ax):
     """a curve of the occupation against a setting, with the range that a laboratory may err"""
     x = np.linspace(0.06, 0.94, 200)
@@ -822,19 +848,21 @@ ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _m
          "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
          "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature,
          "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti, "trapping_wavelength": _wavelength, "density": _shared_site, "tolerances": _knobs,
-         "lp02_lattice": _lobe, "optical_depth": _thick}
+         "lp02_lattice": _lobe, "optical_depth": _thick, "dark_states": _standing, "lattice_map": _lattice_map, "three_starts": _three_starts}
 TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
           "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power", "stretched_pair": "stretched pair,\nD2 line", "initial_temperature": "temperature,\ntwo AOM tones", "guided_mode": "light in two\nguided modes",
           "transport": "loading and\ntransport", "anti_trapping": "anti-trapped\nexcited state", "trapping_wavelength": "the trapping\nwavelength", "density": "atomic\ndensity", "tolerances": "tolerances\nand tuning",
-          "lp02_lattice": "lattice in\nLP$_{02}$", "optical_depth": "an optically\nthick cloud"}
+          "lp02_lattice": "lattice in\nLP$_{02}$", "optical_depth": "an optically\nthick cloud",
+          "dark_states": "dark states,\nstanding wave", "lattice_map": "map of the\nlattice", "three_starts": "three initial\ntemperatures"}
 
 def chapters_figure(root):
     """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row, the moving cloud in the second,
-    its measurement and its light in the third, and the fiber and the lattice in the fourth"""
+    its measurement and its light in the third, the fiber and the lattice in the fourth, and comparisons over many clouds in the fifth"""
     chapters = [d for d in places.numbered(root) if d[3:] in ICONS]
-    rows = [chapters[:7], chapters[7:14], chapters[14:20], chapters[20:]]
+    last = [chapters[21:]] if len(chapters) <= 28 else [chapters[21:26], chapters[26:]]
+    rows = [chapters[:7], chapters[7:14], chapters[14:21]] + last
     H = 4.4 * len(rows)
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, H * style.CM))
     style.setup()
@@ -843,7 +871,8 @@ def chapters_figure(root):
     page.set_axis_off()
     page.set(xlim=(0, 17.8), ylim=(0, H))
     sources = []
-    for i, (row, name) in enumerate(zip(rows, ("one atom on the fiber axis", "a cloud that fills the core", "its measurement, light, field, start and loading", "the lattice, the density and the tolerances"))):
+    for i, (row, name) in enumerate(zip(rows, ("one atom on the fiber axis", "a cloud that fills the core", "its measurement, light, field, start and loading", "the lattice, the density, the tolerances and the dark states" if len(last) == 1 else "the lattice, the density and the tolerances",
+                                             "dark states, the map of the lattice and the start"))):
         y0 = H - 4.18 - 4.4 * i
         page.text(0.35, y0 + 3.86, name, ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1.5)
         for j, c in enumerate(row):

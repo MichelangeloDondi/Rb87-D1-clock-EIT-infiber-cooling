@@ -33,7 +33,8 @@
   "../chapters/23_density/results/headline.json": "c0a557b1d0ba9669986ecedf25154081532f4a00c24416b3b51a4d72307081ae",
   "../chapters/24_tolerances/results/headline.json": "25ef166c8cad6d1aaca7f2d322cff72d6c65e31a8634a230b688c13160a2edb8",
   "../chapters/25_lp02_lattice/results/headline.json": "f25308d1d8d379758d0717745c51a3c4c92e225417431132286e0ba0e83a0dee",
-  "../chapters/26_optical_depth/results/headline.json": "16a7fe6438bbd61e1177646844647846862241dfd9053d62aeb0932485ddcb41"
+  "../chapters/26_optical_depth/results/headline.json": "16a7fe6438bbd61e1177646844647846862241dfd9053d62aeb0932485ddcb41",
+  "../chapters/27_dark_states/results/headline.json": "e4948979ddccbfb4cb614364430f8e681f184d37abfeb9c6c5a05d4d89a1a3fa"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "b0f3ac1ed66cd78c087513e4375e367860fb2bcfd3357afebd683cd667872ec1",

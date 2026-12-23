@@ -472,30 +472,43 @@ def density_content(root):
     if not os.path.exists(os.path.join(path, "headline.json")):
         return {}
     q = O.load(path, "headline.json")
-    return dict(dn_tone="%.2f" % q["clouds"]["D2 tone"], dn_partners="%.1f" % q["partners"], dn_low="%.3f" % min(q["slopes"].values()), dn_high="%.3f" % max(q["slopes"].values()))
+    return dict(dn_tone=two_figures(q["clouds"]["D2 tone"]), dn_partners="%.1f" % q["partners"], dn_low="%.3f" % min(q["slopes"].values()), dn_high="%.3f" % max(q["slopes"].values()))
 
 
 def last_chapters_content(root):
-    """the values of chapters 25 and 26 that other pages quote: <n> of the design to build now in the lobe of an LP02 lattice and the power of its beams, and <n> of the first and of the last
-    atoms of a cloud of the optical depth 100, with the atoms that the D1 line cools over those of this design"""
+    """the values of chapters 25 to 27 that other pages quote: <n> of the design to build now in the lobe of an LP02 lattice and the power of its beams, <n> of the first and of the last
+    atoms of a cloud of the optical depth 100, with the atoms that the D1 line cools over those of this design, and <n> of this design in a standing wave of the control"""
     from . import optimize as O
     v = {}
     for chapter, take in (("25_lp02_lattice", lambda q: dict(lo_n="%.3f" % q["n_window"], lo_W="%.2f" % q["power_W"])),
-                          ("26_optical_depth", lambda q: dict(od_first=two_figures(q["first"]), od_last=two_figures(q["last"]), od_more="%.0f" % q["more_d1"]))):
+                          ("26_optical_depth", lambda q: dict(od_first=two_figures(q["first"]), od_last=two_figures(q["last"]), od_more="%.0f" % q["more_d1"])),
+                          ("27_dark_states", lambda q: dict(sw_1=two_figures(q["standing"]["1"]), sw_01=two_figures(q["standing"]["0.1"])))):
         path = os.path.join(places.folder(root, chapter), "results") if chapter in places.numbered(root) else ""
         if os.path.exists(os.path.join(path, "headline.json")):
             v.update(take(O.load(path, "headline.json")))
     return v
 
 
+def purity_clouds(root):
+    """the clouds of the D2 line in impure light, by the extinction ratio (dB): of the clock pair with the second tone on the EOM at each power of its pump (chapter 14), and of the
+    stretched pair at each phase of the ellipse, with its weak line (chapter 17)"""
+    from . import optimize as O
+    read = lambda chapter, file: O.load(os.path.join(places.folder(root, chapter), "results"), file)
+    clock, pair = {}, {}
+    for r in read("14_polarization", "pump.json")["lines"]["D2 tone"]:
+        clock.setdefault(r["extinction_dB"], []).append(r)
+    for r in read("17_stretched_pair", "tolerance.json")["pairs"]["D2 along"] + [r for r in read("17_stretched_pair", "impure.json")["pairs"]["D2 along"] if r["line"]]:
+        if r["extinction_dB"]:
+            pair.setdefault(r["extinction_dB"], []).append(r)
+    return clock, pair
+
+
 def same_purity_dB(root):
     """the extinction ratio below which the stretched pair on the D2 line is no colder than the clock pair with the second tone on the EOM, both at the settings for pure light and the
     stretched pair at the worse of two phases of the ellipse (chapters 14 and 17), linear in log <n> between the clouds computed"""
-    from . import optimize as O
-    read = lambda chapter, file: O.load(os.path.join(places.folder(root, chapter), "results"), file)
-    clock = {r["extinction_dB"]: r["n_window"] for r in read("14_polarization", "pump.json")["lines"]["D2 tone"] if r["power_step"] == 0 and r["extinction_dB"]}
-    rows = [r for r in read("17_stretched_pair", "tolerance.json")["pairs"]["D2 along"] if r["extinction_dB"]] + [r for r in read("17_stretched_pair", "impure.json")["pairs"]["D2 along"] if r["line"]]
-    pair = {x: max(r["n_window"] for r in rows if r["extinction_dB"] == x) for x in {r["extinction_dB"] for r in rows}}
+    clock, pair = purity_clouds(root)
+    clock = {x: next(r["n_window"] for r in q if r["power_step"] == 0) for x, q in clock.items() if x}
+    pair = {x: max(r["n_window"] for r in q) for x, q in pair.items()}
     dB = np.linspace(20.0, 10.0, 401)
     curve = lambda q: np.interp(dB, sorted(q), [np.log(q[k]) for k in sorted(q)])
     warmer = curve(pair) > curve(clock)
@@ -573,7 +586,7 @@ def design_content(root):
     collide = {"thermal": trap.pair_collision_time_s(Tr, Tz), "ground": trap.pair_collision_time_s(Tr, 0.0)}
     values.update(pair_thermal="%.2f" % collide["thermal"], pair_ground="%.2f" % collide["ground"],
                   pair_factor="%.0f" % (collide["ground"] / (1e-3 * config.COOLING_TIME_MS)))
-    values.update({k: v for k, v in density_content(root).items() if k in ("dn_low", "dn_high")}, **{k: v for k, v in last_chapters_content(root).items() if k in ("lo_n", "lo_W")})
+    values.update({k: v for k, v in density_content(root).items() if k in ("dn_low", "dn_high")}, **{k: v for k, v in last_chapters_content(root).items() if k in ("lo_n", "lo_W", "sw_1")})
     tr = O.load(results, "transfer.json")           # the settings found at 200/30 uK, from the colder and the hotter start
     values.update(transfer_nc="%.2f" % O.load(results, "optimum_colder.json")["nbar_start"], transfer_c=nval(tr["colder"]),
                   transfer_nh="%.2f" % O.load(results, "optimum_hotter.json")["nbar_start"], transfer_h=nval(tr["hotter"]),
@@ -616,7 +629,7 @@ PARTS = (
     ("Part V. The cloud in the laboratory",
      "What a Raman pulse reads, and how the clouds depend on the light, the field and the loading of an apparatus.",
      ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature", "19_guided_mode", "20_transport", "21_anti_trapping",
-      "22_trapping_wavelength", "23_density", "24_tolerances", "25_lp02_lattice", "26_optical_depth")),
+      "22_trapping_wavelength", "23_density", "24_tolerances", "25_lp02_lattice", "26_optical_depth", "27_dark_states")),
     ("Part VI. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
      "decay channels to the scattering of the lattice light.",
@@ -821,12 +834,15 @@ def table_ket(g):
     return "\\|%s,%s⟩" % (F, "0" if int(m) == 0 else ("%+d" % int(m)).replace("-", "−"))
 
 
-def two_figures(x):
-    """a positive rate or <n> to two significant figures, written plainly: 8200, 36, 5.1, 0.61"""
-    if x < 0.005:
-        return "< 0.01"
+def plain(x):
+    """a positive number to two significant figures, written plainly: 8200, 36, 5.1, 0.61, 0.0028"""
     y = float("%.2g" % x)
     return "%.0f" % y if y >= 10 else "%.*f" % (1 - int(np.floor(np.log10(y))), y)
+
+
+def two_figures(x):
+    """plain(x) of a rate or <n>, whose values below 0.005 the pages do not resolve"""
+    return "< 0.01" if x < 0.005 else plain(x)
 
 
 def optics_content(path):
