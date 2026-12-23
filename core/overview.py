@@ -923,7 +923,7 @@ def configurations(root):
 
 CONDITIONS = {"field": ("error of the field (G)", lambda v: max(v, 4e-3)), "purity": ("extinction ratio (dB)", lambda v: {None: 0, 20.0: 1, 10.0: 2}[v]),
               "light": ("returned fraction R", float), "lattice": ("lattice beam power (W)", float),
-              "start": ("initial temperature, radial/axial (µK)", lambda v: ("colder", "default", "hotter").index(v))}
+              "start": ("initial temperature (µK)", lambda v: ("colder", "default", "hotter").index(v))}
 
 def comparison_figure(root):
     """the four configurations with every setting held when one condition of the apparatus changes: four panels in a row, or six places with the initial temperature and the legend"""
@@ -934,7 +934,7 @@ def comparison_figure(root):
         fig, axs = style.figure("two", 10.8, nrows=2, ncols=3, sharey=True)
         fig.subplots_adjust(left=0.085, right=0.985, bottom=0.105, top=0.955, wspace=0.10, hspace=0.42)
         axs[1, 2].remove()
-        cells, first, legend = list(axs.flat)[:5], list(axs[:, 0]), dict(loc="center", bbox_to_anchor=(0.84, 0.28), labelspacing=0.9)
+        cells, first, legend = list(axs.flat)[:5], list(axs[:, 0]), dict(loc="center left", bbox_to_anchor=(axs[1, 1].get_position().x1 + 0.005, 0.28), labelspacing=0.9, handletextpad=0.5)
     else:
         fig, axs = style.figure("two", 7.0, ncols=len(shown), sharey=True)
         fig.subplots_adjust(left=0.075, right=0.975, bottom=0.165, top=0.80, wspace=0.10)

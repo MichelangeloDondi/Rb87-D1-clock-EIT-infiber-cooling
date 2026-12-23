@@ -91,7 +91,7 @@ Fig. 13 changes one condition of the apparatus at a time and holds every setting
 
 ![The mean axial occupation of four configurations against the error of the field, the purity of the light, the returned light, the power of the lattice and the initial temperature](images/comparison.png)
 
-*__Fig. 13. The clock pair and the stretched pair on both lines.__ ⟨n⟩ of the moving cloud with every setting held, (a) in a field that errs and (b) in light of a finite purity. Then (c) with less returned light, (d) in a weaker or deeper lattice and (e) from other initial temperatures. Of two signs or phases the worse one is drawn.*
+*__Fig. 13. The clock pair and the stretched pair on both lines.__ ⟨n⟩ of the moving cloud with every setting held, (a) in a field that errs and (b) in light of a finite purity. Then (c) with less returned light, (d) in a weaker or deeper lattice and (e) from other initial temperatures, radial/axial. Of two signs or phases the worse one is drawn.*
 
 ## Chapters
 
