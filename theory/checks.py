@@ -179,5 +179,25 @@ for line, e in q["lines"].items():
     for start, s in e["starts"].items():
         report("%s line, %s start: with xi = 0 the estimate is that of one tone" % (line, start), s["best"][0]["xi"] == 0 and rel(s["best"][0]["n"], s["one"]) < 1e-12)
 
+# the stretched pairs, Sects. T.34 to T.37
+q = optimize.load(plots.RESULTS, "stretched.json")
+report("|2',+2> decays into its three ground sublevels with the shares 1/2, 1/6 and 1/3 of Eq. (T.53) within one percent", np.allclose(
+    [q["dipoles"][k] for k in ("1,+1 +1", "2,+1 +1", "2,+2 +0")], [1 / 2, 1 / 6, 1 / 3], rtol=1e-2) and abs(sum(q["dipoles"].values()) - 1) < 1e-9)
+t = np.deg2rad(np.array(q["grid_deg"]))
+report("the light of a circular beam about a tilted field has the shares of Eq. (T.54)", np.allclose(
+    q["shares"]["circular"], np.transpose([(1 + np.cos(t)) ** 2 / 4, (1 - np.cos(t)) ** 2 / 4, np.sin(t) ** 2 / 2]), atol=1e-12))
+for r in q["rows"]:
+    report("theta = %g deg: <n> of Eq. (T.57) against the master equation of the closed set of sublevels within 30 percent" % r["angle_deg"],
+           rel(r["n"], r["closed_set"]["n_10ms"]) < 0.30, "%.2e against %.2e" % (r["n"], r["closed_set"]["n_10ms"]))
+mu = 1.3996                                                       # mu_B / h, MHz/G
+D = 10 ** q["x"][0]
+report("the detunings of the two tones from the transitions that empty |2,+2> and |1,0> follow Eq. (T.59) within 2 MHz up to 60 G", max(
+    max(abs(a - (D + mu * B / 2)), abs(b - (D + 2 * mu * B / 3))) for B, a, b in zip(*[q["strong_curve"][k] for k in ("B_G", "detuning_22_MHz", "detuning_10_MHz")])) < 2.0, "%.2f MHz" % max(
+    max(abs(a - (D + mu * B / 2)), abs(b - (D + 2 * mu * B / 3))) for B, a, b in zip(*[q["strong_curve"][k] for k in ("B_G", "detuning_22_MHz", "detuning_10_MHz")])))
+strong = {r["B_G"]: r for r in q["strong"]}
+report("a field against the axis of the light gives the lower <n> at every strength", all(strong[-B]["exact"]["n_10ms"] < strong[B]["exact"]["n_10ms"] for B in (5.0, 10.0, 20.0, 30.0, 40.0, 50.0)))
+report("the pairs move with the field at first order as Eq. (T.58) says, within one percent of 1.40 and 2.10 kHz/mG", rel(q["slope_kHz_per_mG"]["1,+1 2,+1"], 1.3996) < 1e-2
+       and rel(q["slope_kHz_per_mG"]["1,+1 2,+2"], 2.0994) < 1e-2)
+
 chapter.pages_and_figures(HERE, plots.page_content())
 finish()

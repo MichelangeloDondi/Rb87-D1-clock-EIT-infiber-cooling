@@ -297,7 +297,7 @@ class Drawing:
     lines: dict = field(default_factory=dict)        # level -> (solid line, gray line)
     bare: dict = field(default_factory=dict)         # (block, F) -> dotted line of the hyperfine level
     arrows: list = field(default_factory=list)
-    bars: dict = field(default_factory=dict)         # (tone, excited level) -> dashed bar at the virtual level
+    bars: dict = field(default_factory=dict)         # (tone, excited level) -> dashed bar at the virtual level (bar_of)
     shared: list = field(default_factory=list)       # the groups of coinciding bars of several tones, in alternating colors (_share)
     outside: list = field(default_factory=list)
     cuts: list = field(default_factory=list)         # dict(y0, y1, size, kind, text)
@@ -661,8 +661,11 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
             dr.path_halos[key], = ax.plot([v[0].start[0], v[0].tip[0]], [v[0].start[1], v[0].tip[1]], color=dark_color(v[0].g.dark), lw=HALO_PT,
                                           alpha=HALO_ALPHA, solid_capstyle="round", zorder=1.6)
         for a in v:                     # rule 5: the virtual level of every arrow, whatever excited hyperfine level lies nearest to it
-            if (a.tone, a.e) not in dr.bars:
+            bar = dr.bars.get((a.tone, a.e))
+            if bar is None:
                 dr.bars[(a.tone, a.e)] = _bar(ax, a.tip[0], a.tip[1], t.color)
+            elif abs(bar.get_ydata()[0] - a.tip[1]) > 1e-9:      # in a tilted field a tone reaches one sublevel from several ground sublevels, at several virtual levels
+                dr.bars[(a.tone, a.e, a.g)] = _bar(ax, a.tip[0], a.tip[1], t.color)
     dr.arrows = inside
     # rule 3: the cuts and the scale bar, in the column of the level names at the right, and the cut marks between it and the sublevels
     ex = [y[l] for l in lv if l.block == "excited"]
@@ -711,6 +714,7 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
     first_arrow = {}
     for a in inside:
         first_arrow.setdefault((a.tone, a.e), a)
+        first_arrow[(a.tone, a.e, a.g)] = a
     dr.shared = _share(ax, [(bar, (first_arrow[key].g.m, key[0]), key) for key, bar in dr.bars.items()])
     if settings is None:
         dr.panel_label = ax.text(min(ms) - 0.7, hi + 0.06 * (hi - lo), "(a)", fontsize=style.LABEL_PT, fontweight="bold", ha="left",
@@ -817,6 +821,11 @@ def _row_height(ax):
     return 1.2 * TAG_PT * _px(ax)
 
 
+def bar_of(dr, a):
+    """the bar at the virtual level of the arrow a, or None"""
+    return dr.bars.get((a.tone, a.e, a.g), dr.bars.get((a.tone, a.e)))
+
+
 def _first(dr):
     """{tag: the first arrow carrying it}"""
     out = {}
@@ -907,8 +916,8 @@ def _obstacles(dr, skip=()):
     out += [(_line_box(dr.ax, line), 3.0) for line in list(dr.bare.values()) + list(dr.halos.values())]
     first = _first(dr)
     for tag, a in first.items():
-        if tag not in skip and (a.tone, a.e) in dr.bars:
-            out.append((_line_box(dr.ax, dr.bars[(a.tone, a.e)]), 2.0))
+        if tag not in skip and bar_of(dr, a) is not None:
+            out.append((_line_box(dr.ax, bar_of(dr, a)), 2.0))
     return out
 
 
@@ -1538,7 +1547,7 @@ def _core_box(dr, key):
         ls = _group_levels(dr, key)
         boxes = [_line_box(ax, line) for l in ls for line in dr.lines[l]] + [_line_box(ax, dr.halos[l]) for l in ls if l in dr.halos]
     else:
-        boxes = [_line_box(ax, dr.bars[(a.tone, a.e)]) for a in _group_tips(dr, key)]
+        boxes = [_line_box(ax, bar_of(dr, a)) for a in _group_tips(dr, key)]
     box = matplotlib.transforms.Bbox.union(boxes)
     extra = [_line_box(ax, b) for b in dr.bars.values()] + [_marker_box(ax, m[1]) for m in dr.markers]
     pad = OUTLINE_PAD_PT * _px(ax)
@@ -2092,7 +2101,7 @@ def check(dr, with_legend=False):
             _refuse(5, "an arrow does not end at the center of its sublevel at the tone's frequency")
         if abs(x0 - a.g.m) > 1e-12 or abs(y0 - dr.y[a.g]) > 1e-9:
             _refuse(5, "an arrow does not start at the center of its ground sublevel")
-        vb = dr.bars.get((a.tone, a.e))
+        vb = bar_of(dr, a)
         if vb is None or abs(np.mean(vb.get_xdata()) - a.e.m) > 1e-12 or abs(vb.get_ydata()[0] - y1) > 1e-9 or \
                 vb not in dr.ax.get_lines() or not vb.get_visible():
             _refuse(5, "the virtual level of the arrow %s is not marked at its tip" % _transition(a))
@@ -2197,7 +2206,7 @@ def check(dr, with_legend=False):
         if style.TONES[t.name] != (t.sideband, t.direction):
             _refuse(8, "the tone %r does not have its sideband and direction" % t.name)
         if matplotlib.colors.to_hex(a.patch.get_edgecolor()) != t.color.lower() or \
-                matplotlib.colors.to_hex(dr.bars[(a.tone, a.e)].get_color()) != t.color.lower():
+                matplotlib.colors.to_hex(bar_of(dr, a).get_color()) != t.color.lower():
             _refuse(8, "an arrow does not have the color of its tone")
     # rules 9 and 10
     shared = {}
@@ -4151,7 +4160,7 @@ def selftest(verbose=True):
     fig, dr = figure(lv, tn, B, U, populations=pops)
     r = fig.canvas.get_renderer()
     near = []
-    for (it, e), bar in dr.bars.items():
+    for (it, e, *_), bar in dr.bars.items():
         bx, by = 0.5 * (bar.get_xdata()[0] + bar.get_xdata()[1]), bar.get_ydata()[0]
         near.append((np.hypot(*(dr.ax.transData.transform((bx, by)) - dr.ax.transData.transform((e.m, dr.y[e])))), e, bx, by))
     _, e, bx, by = min(near, key=lambda q: q[0])

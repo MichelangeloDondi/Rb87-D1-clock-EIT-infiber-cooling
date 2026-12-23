@@ -176,7 +176,7 @@ noise = np.random.default_rng(1).normal(size=len(cld))
 asked = []
 
 
-def valley(p, points, count, campaign, pool, numerics=None, keep=False, start="default"):
+def valley(p, points, count, campaign, pool, numerics=None, keep=False, start="default", state=(1, -1)):
     out = []
     for q, y in points:
         asked.append(np.array(y))

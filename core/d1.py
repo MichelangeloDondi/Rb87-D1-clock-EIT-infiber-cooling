@@ -80,8 +80,8 @@ class Structure:
             self.A = structure.absorption(B_G, U_MHz)
             self.excited, self.gamma, self.eta_ratio = list(structure.STATES), GAMMA, 1.0
         elif line == "D2":
-            self.Ee = structure.eigenstates_d2(B_G, U_MHz, tensor)[0]
-            self.A = structure.absorption_d2(B_G, U_MHz, tensor)
+            self.Ee = structure.eigenstates_d2(B_G, U_MHz, tensor, tilt)[0]
+            self.A = structure.absorption_d2(B_G, U_MHz, tensor, tilt)
             self.excited, self.gamma = list(structure.STATES_D2), TWO_PI * KC.D2["gamma_MHz"]
             self.eta_ratio = KC.D1["wavelength_nm"] / KC.D2["wavelength_nm"]
         else:
@@ -111,13 +111,15 @@ def _other(B_G, U_MHz, line):
     return Structure(B_G, U_MHz, 0.0, line, "full")
 
 
-def _kernels(N, eta, nodes=EMISSION_NODES, motion=MO.LATTICE):
+def _kernels(N, eta, nodes=EMISSION_NODES, motion=MO.LATTICE, tilt=0.0):
     """the recoil kernels, indexed by (absorbed direction, emitted polarization type): exp(i (direction - u) eta x) over the emission
-    pattern of a sigma (3 (1 + u^2) / 8) or pi (3 (1 - u^2) / 4) photon, u = cos(theta) of the emitted photon"""
+    pattern of a sigma (3 (1 + c^2) / 8) or pi (3 (1 - c^2) / 4) photon, u = cos(theta) of the emitted photon on the fiber axis and c its cosine on the
+    quantization axis. With that axis at the angle tilt (rad) from the fiber, the mean of c^2 over the azimuth is u^2 cos^2(tilt) + (1 - u^2) sin^2(tilt) / 2"""
     u, w = roots_legendre(nodes)
+    c2 = u ** 2 * np.cos(tilt) ** 2 + (1 - u ** 2) * np.sin(tilt) ** 2 / 2 if tilt else u ** 2
     out, index = [], {}
     for direction in (0, 1, -1):
-        for kind, pattern in (("sigma", 3 / 8 * (1 + u ** 2)), ("pi", 3 / 4 * (1 - u ** 2))):
+        for kind, pattern in (("sigma", 3 / 8 * (1 + c2)), ("pi", 3 / 4 * (1 - c2))):
             index[(direction, kind)] = len(out)
             out.append((w * pattern, [motion.recoil(N, (direction - ui) * eta) for ui in u]))
     return out, index
@@ -162,6 +164,8 @@ class Model:
         self.S = structure_
         self.block = block                       # the coherent block of the clock Lambda system
         self.extra_blocks = tuple(extra_blocks)  # further coherent Lambda systems of the probe and the control (chapter 6)
+        self.emission_tilt = 0.0                 # the angle of the axis of the emission patterns from the fiber: the fiber itself for the small tilts of chapters 6 to
+                                                 # 14, and the field in core.stretched
         self.motion = motion
 
     @property
@@ -283,7 +287,7 @@ class Model:
             where.update({("excited", e): (k, 2 + i) for i, e in enumerate(blk["excited"])})
         where.update({("ground", s): (len(coherent) + i, 0) for i, s in enumerate(outside)})
         blocks = nbs + [1] * len(outside)
-        kernels, kix = _kernels(N, eta, nodes, self.motion)
+        kernels, kix = _kernels(N, eta, nodes, self.motion, self.emission_tilt)
         IN, a_n = np.eye(N), np.diag(self.motion.energies(N))
         fp, fc = tones[probe].f_MHz, tones[control].f_MHz
         Ee = lambda e: self.S.Ee[self.S.ge[e]]
@@ -435,7 +439,7 @@ class CoherentModel(Model):
         excited, ie = list(S.excited), S.ge
         ng = len(states)
         n = ng + len(excited)
-        kernels, kix = _kernels(N, eta, nodes, self.motion)
+        kernels, kix = _kernels(N, eta, nodes, self.motion, self.emission_tilt)
         IN, a_n = np.eye(N), np.diag(self.motion.energies(N))
         f = {1: tones[probe].f_MHz, 2: tones[control].f_MHz}
         ref = S.Ee[ie[self.block["excited"][0]]]

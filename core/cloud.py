@@ -175,11 +175,13 @@ class Site:
         if Bt != 0:
             raise NotImplementedError("the cloud is computed with a field along the axis only, not with %g G across it" % Bt)
         line, tensor = getattr(self.problem, "line", "D1"), getattr(self.problem, "tensor", "diagonal")
-        S = d1.Structure(B, self.U_MHz, 0.0, line, tensor)
+        S = d1.Structure(B, self.U_MHz, getattr(s, "tilt", 0.0), line, tensor)                    # settings of core.stretched carry the angle of the field
         spec = self.problem.blocks_spec
         coherent = tensor == "full" or getattr(self.problem, "coherent", False)
         kind = d1.CoherentModel if coherent else d1.Model                 # as core.d1.FieldProblem.model_at
-        return kind(S, block=spec[0], motion=self.motion, extra_blocks=spec[1:])
+        model = kind(S, block=spec[0], motion=self.motion, extra_blocks=spec[1:])
+        model.emission_tilt = getattr(s, "tilt", 0.0)
+        return model
 
     def build(self, s, N=None, nodes=None):
         tones, probe, control = s.tones(self.problem.model_at(s.B_G, getattr(self.problem, "transverse_G", 0.0)))

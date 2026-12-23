@@ -22,4 +22,4 @@ The base is chapter 10, the cloud at 200/30 µK followed as quantum trajectories
 
 ## Experimental decision
 
-Whether 1064 nm costs a measurable part of ⟨n⟩. At this wavelength the two levels shift in opposite directions. The answer is an input to [Shorter lattice wavelength](28_shorter_lattice_wavelength.md). The test is the heating per scattered photon at two lattice depths, by sideband thermometry with the probe off two-photon resonance. In energy per photon the recoil does not depend on the depth. The heating by the excited state grows with it. It needs no change of the apparatus.
+Whether 1064 nm costs a measurable part of ⟨n⟩. At this wavelength the two levels shift in opposite directions. The answer is an input to [Shorter lattice wavelength](29_shorter_lattice_wavelength.md). The test is the heating per scattered photon at two lattice depths, by sideband thermometry with the probe off two-photon resonance. In energy per photon the recoil does not depend on the depth. The heating by the excited state grows with it. It needs no change of the apparatus.

@@ -1,0 +1,37 @@
+{
+ "fig1_scheme": {
+  "../results/final.json": "7728dba15df1e690c367b5df2d029685342d7886454a4827d93c31e208108e82"
+ },
+ "fig2_geometry": {
+  "../results/final.json": "7728dba15df1e690c367b5df2d029685342d7886454a4827d93c31e208108e82"
+ },
+ "fig3_angle": {
+  "../results/axis.json": "fc3049d792a1f57b9aa18fd5fcce697da838d2b85f07d996d8171dfc81c42acc"
+ },
+ "fig4_field": {
+  "../results/field.json": "07c357e463f2e2e507069abe62c043f2e65c6660dc3e8dbf2c1bab798c0519da",
+  "../results/final.json": "7728dba15df1e690c367b5df2d029685342d7886454a4827d93c31e208108e82",
+  "../results/strength.json": "87a42c9ccb356663e2e60c8388f071b3bd975894863752e26cc20b13bdb3f9fd",
+  "../results/weaker.json": "d4f95eb660ec148530ee43086482b641e29666365d79adb74c5ddc8bc6caa51e"
+ },
+ "fig5_clouds": {
+  "../results/final.json": "7728dba15df1e690c367b5df2d029685342d7886454a4827d93c31e208108e82"
+ },
+ "fig6_errors": {
+  "../results/tolerance.json": "5032c22e6e8194b28fa438b00b5e11aad8bbfec44b26a25b9645d11f0779ba1a"
+ },
+ "figA1_weak": {
+  "../results/weak.json": "e32464bdf0b200d9d02d3328f6fd864dd4f32ae78b8ae5a802dc90b4c7a520b8"
+ },
+ "figA2_light": {
+  "../results/light.json": "4a92d61ebc64b1e79738ae2ce88dd88ff6505f089a92d896890687287e7ad2b0"
+ },
+ "figA3_lattice": {
+  "../results/final.json": "7728dba15df1e690c367b5df2d029685342d7886454a4827d93c31e208108e82",
+  "../results/lattice.json": "932882371bf82b92f81f122827766fb8162ce3989499d574a22bd836251cdce7"
+ },
+ "figV1_models": {
+  "../results/axis.json": "fc3049d792a1f57b9aa18fd5fcce697da838d2b85f07d996d8171dfc81c42acc",
+  "../results/field.json": "07c357e463f2e2e507069abe62c043f2e65c6660dc3e8dbf2c1bab798c0519da"
+ }
+}

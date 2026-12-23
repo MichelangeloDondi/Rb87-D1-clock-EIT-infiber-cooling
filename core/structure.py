@@ -152,29 +152,31 @@ def _angular_j(Jv, product, states):
 IJ_D2, JZ_D2, JX_D2, IZ_D2, COUPLED_D2 = _angular_j(J2, PRODUCT_D2, STATES_D2)
 
 
-def tensor_operator(tensor="full"):
-    """(3 J_x^2 - J(J + 1)) / (J(2J - 1)) of 5P3/2 in its product basis, for the lattice light polarized along x: in full, its part diagonal
-    in m_J, -(3 J_z^2 - J(J + 1)) / (2 J(2J - 1)), or zero"""
+def tensor_operator(tensor="full", tilt=0.0):
+    """(3 (J.e)^2 - J(J + 1)) / (J(2J - 1)) of 5P3/2 in its product basis quantized along the field, for the lattice light with the linear polarization e = x across the
+    fiber: in full, its part diagonal in m_J, or zero. The field lies in the plane of e and the fiber, at the angle tilt (rad) from the fiber, so that
+    e = cos(tilt) x' - sin(tilt) z' in the axes of the field (the rotation of core.d1.wigner_d1). Along the fiber the operator is that of J_x^2"""
     jj = float(J2 * (J2 + 1))
     norm = float(J2 * (2 * J2 - 1))
     n = len(PRODUCT_D2)
     if tensor == "full":
-        return (3 * JX_D2 @ JX_D2 - jj * np.eye(n)) / norm
+        Je = np.cos(tilt) * JX_D2 - np.sin(tilt) * JZ_D2 if tilt else JX_D2
+        return (3 * Je @ Je - jj * np.eye(n)) / norm
     if tensor == "diagonal":
-        return -(3 * JZ_D2 @ JZ_D2 - jj * np.eye(n)) / (2 * norm)
+        return (1.5 * np.sin(tilt) ** 2 - 0.5) * (3 * JZ_D2 @ JZ_D2 - jj * np.eye(n)) / norm
     if tensor == "off":
         return np.zeros((n, n))
     raise ValueError("tensor is 'full', 'diagonal' or 'off', not %r" % (tensor,))
 
 
-def hamiltonian_d2(B_G, depth_MHz=0.0, tensor="full"):
+def hamiltonian_d2(B_G, depth_MHz=0.0, tensor="full", tilt=0.0):
     """the 16 x 16 Hamiltonian of 5P3/2 in its product basis, MHz: hyperfine (A and B), Zeeman, and the scalar and tensor light shifts of
-    the lattice at the ground-state depth U = depth_MHz"""
+    the lattice at the ground-state depth U = depth_MHz, in a field at the angle tilt from the fiber (tensor_operator)"""
     p = k.LEVELS["5P3/2"]
     Iv, Jv = float(I), float(J2)
     n = len(PRODUCT_D2)
     quad = (3 * IJ_D2 @ IJ_D2 + 1.5 * IJ_D2 - Iv * (Iv + 1) * Jv * (Jv + 1) * np.eye(n)) / (2 * Iv * (2 * Iv - 1) * Jv * (2 * Jv - 1))
-    stark = -depth_MHz / k.ALPHA_5S_1064 * (k.ALPHA0_5P32_1064 * np.eye(n) + k.ALPHA2_5P32_1064 * tensor_operator(tensor))
+    stark = -depth_MHz / k.ALPHA_5S_1064 * (k.ALPHA0_5P32_1064 * np.eye(n) + k.ALPHA2_5P32_1064 * tensor_operator(tensor, tilt))
     return p["A_MHz"] * IJ_D2 + p["B_MHz"] * quad + k.MU_B_MHZ_PER_G * B_G * (p["g_J"] * JZ_D2 + k.G_I * IZ_D2) + stark
 
 
@@ -198,12 +200,12 @@ def _blocks(H, tol=1e-12):
     return out
 
 
-def eigenstates_d2(B_G, depth_MHz=0.0, tensor="full"):
+def eigenstates_d2(B_G, depth_MHz=0.0, tensor="full", tilt=0.0):
     """(energies in MHz, eigenvectors as columns in the product basis, purities) of 5P3/2, in the order of STATES_D2. Each eigenstate is
     named by the assignment of eigenstates to field-free states that maximizes the sum of their squared overlaps; the tensor light shift
     and the field mix the sublevels of 5P3/2 at the depths and fields of the study, so that the purity is returned and not refused"""
     from scipy.optimize import linear_sum_assignment
-    Hm = hamiltonian_d2(B_G, depth_MHz, tensor)
+    Hm = hamiltonian_d2(B_G, depth_MHz, tensor, tilt)
     n = len(Hm)
     w, v = np.zeros(n), np.zeros((n, n))
     col = 0
@@ -238,13 +240,13 @@ def _dq_d2(q):
 DQ_D2 = {q: _dq_d2(q) for q in (-1, 0, 1)}
 
 
-def absorption_d2(B_G, depth_MHz=0.0, tensor="full"):
+def absorption_d2(B_G, depth_MHz=0.0, tensor="full", tilt=0.0):
     """{q: A_q}, A_q[e, g] = <e| d_q |g> between the eigenstates of 5P3/2 (16, the order of STATES_D2) and of 5S1/2 (8, the order of
     STATES), in units of <J||d||J'> sqrt((2J' + 1) / (2J + 1)): normalized as absorption, so that the decay rates of each excited eigenstate,
     Gamma sum_q |A_q[e, g]|^2, sum to Gamma over g. The Rabi frequency of a field E0 is then (d_eff E0 / hbar) |sum_q c_q A_q[e, g]| with
     d_eff = rabi_dipole_Cm("D2")"""
     _, vg, _ = eigenstates("5S1/2", B_G, depth_MHz)
-    _, ve, _ = eigenstates_d2(B_G, depth_MHz, tensor)
+    _, ve, _ = eigenstates_d2(B_G, depth_MHz, tensor, tilt)
     return {q: ve.T @ DQ_D2[q] @ vg for q in (-1, 0, 1)}
 
 

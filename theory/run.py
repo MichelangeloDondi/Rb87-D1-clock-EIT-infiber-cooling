@@ -1,7 +1,8 @@
-"""The computations of the theory, which writes results/theory.json and results/probe_tones.json for plots.py and checks.py:
+"""The computations of the theory, which writes results/theory.json, results/probe_tones.json and results/stretched.json for plots.py and checks.py:
 
-    python run.py                  both files
+    python run.py                  the three files
     python run.py probe_tones      the second one alone
+    python run.py stretched        the third one alone
 
 It evaluates the closed forms of core/dressed.py at the parameters of the lattice, and computes each of them a second time by a route that
 contains none of their approximations: the eigenvalues of the non-Hermitian Hamiltonian H - i Gamma |e><e| / 2, the stationary state of the
@@ -29,8 +30,11 @@ master equation, or the diagonalization of core/structure.py that every chapter 
     probe_tones   the offset of the narrow resonance from the red sideband across the core at the designs of chapters 10 and 13, the orbits
                   of the atoms through it, and the closed form of <n> with one and with two tones on the acousto-optic modulator
                   (Eqs. T.47 to T.53)
+    stretched     the stretched pairs in a tilted field: the polarization of the light about the field, the closed form of <n> with the wait in
+                  |2,+2>, and the master equation of the sixteen sublevels with and without the transitions that the tilt opens
+                  (Eqs. T.53 to T.58)
 
-The run takes about two minutes on one core.
+The run takes about four minutes on one core.
 """
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
@@ -566,7 +570,57 @@ def probe_tones():
     return dict(xi=TONE_XI, power=dict(xi=xis.tolist(), lines=[beat.lines(a)[0] for a in xis], total=[beat.lines(a)[1] for a in xis]), lines=out)
 
 
+PAIR_X = (1.58, -1.0, 0.0, 10.0, -975.0, -0.301, 3.0)              # core.stretched: a detuning near that of the clouds, epsilon = 0, and a field of 3 G
+PAIR_ANGLES = (4.0, 6.0, 8.0, 10.0, 12.0, 15.0, 19.0, 24.0)
+PAIR_FIELD_G = 3.0
+PAIR_FIELDS_G = (-60.0, -50.0, -40.0, -30.0, -20.0, -10.0, -5.0, 5.0, 10.0, 20.0, 30.0, 40.0, 50.0)      # of Sect. T.38, at PAIR_FIELD_DEG
+PAIR_FIELD_DEG = 10.0
+
+
+def stretched():
+    """the stretched pairs of Sects. T.34 to T.38: the shares of the polarizations of the light about a field at the angle theta from the fiber, for a beam that is circular
+    about the fiber and for the two linear ones, the rates and <n> of the pair along the fiber at PAIR_X, and the shifts of the pairs in the field"""
+    from core import d1, stretched as ST
+    grid = np.linspace(0.0, 90.0, 91)
+    shares = {name: np.array([ST.fractions(light, np.deg2rad(a)) for a in grid]) for name, light in (("circular", (1.0, 0.0)), ("in plane", (ST.HALF, -ST.HALF)))}
+    p = ST.StretchedProblem("along")
+    rows = []
+    for a in PAIR_ANGLES:
+        x = list(PAIR_X) + [a]
+        exact = ST.on_axis(p, x, state=(1, 1))
+        d1.COUPLINGS_OFF = ST.OPENED
+        closed_set = ST.on_axis(p, x, state=(1, 1))
+        d1.COUPLINGS_OFF = ()
+        rows.append(dict(angle_deg=a, exact=exact, closed_set=closed_set, **ST.closed_form(p, x)))
+        print("theta = %4.1f deg: closed form %.2e, the closed set %.2e, every transition %.2e" % (a, rows[-1]["n"], closed_set["n_10ms"], exact["n_10ms"]), flush=True)
+    fine = np.linspace(3.0, 30.0, 109)
+    curve = [ST.closed_form(p, list(PAIR_X) + [a]) for a in fine]
+    p.lower[6], strong = -100.0, []
+    for B in PAIR_FIELDS_G:
+        x = list(PAIR_X[:6]) + [B, PAIR_FIELD_DEG]
+        if p.accepts(x):
+            strong.append(dict(B_G=B, exact=ST.on_axis(p, x, state=(1, 1)), **ST.closed_form(p, x)))
+            print("B = %+5.1f G: closed form %.2e, every transition %.2e" % (B, strong[-1]["n"], strong[-1]["exact"]["n_10ms"]), flush=True)
+    fields = np.arange(-60.0, 50.5, 1.0) + 0.001                   # off zero, where the sublevels are degenerate
+    rates_B = [ST.closed_form(p, list(PAIR_X[:6]) + [B, PAIR_FIELD_DEG]) for B in fields]
+    E = lambda B: dict(zip(structure.STATES, structure.eigenstates("5S1/2", B, trap.depth_MHz())[0]))
+    slope = {"%d,%+d %d,%+d" % (g + e): float(1e3 * ((lambda u, v: (u[e] - u[g]) - (v[e] - v[g]))(E(PAIR_FIELD_G + 1e-3), E(PAIR_FIELD_G - 1e-3))) / 2) for g, e in (
+        ((1, 1), (2, 1)), ((1, 1), (2, 2)), ((1, -1), (2, 1)), ((1, 0), (2, 2)))}                                                           # kHz/mG
+    s = p.settings(list(PAIR_X) + [10.0])
+    width = D.dressed_widths(MHZ * s.Delta_MHz, s.Omega, G)[0] / MHZ * 1e3
+    S = d1.Structure(PAIR_FIELD_G, trap.depth_MHz())
+    dipoles = {"%d,%+d %+d" % (g + (q,)): float(abs(S.A[q][S.ge[(2, 2)], S.g[g]]) ** 2) for g, q in (((1, 1), 1), ((2, 1), 1), ((2, 2), 0))}
+    return dict(x=PAIR_X, grid_deg=grid.tolist(), shares={k: v.tolist() for k, v in shares.items()}, rows=rows, slope_kHz_per_mG=slope, width_kHz=float(width), dipoles=dipoles,
+                strong=strong, strong_curve=dict(B_G=fields.tolist(), **{k: [c[k] for c in rates_B] for k in ("emptying", "emptying_10", "detuning_22_MHz", "detuning_10_MHz", "n")}),
+                curve=dict(angle_deg=fine.tolist(), n=[c["n"] for c in curve], floor=curve[0]["floor"], emptying=[c["emptying"] for c in curve], cooling=curve[0]["cooling"]))
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] in ([], ["stretched"]):
+        optimize.save(RESULTS, "stretched.json", stretched())
+        print("results/stretched.json written")
+        if sys.argv[1:]:
+            sys.exit()
     if sys.argv[1:] != ["probe_tones"]:
         optimize.save(RESULTS, "theory.json", dict(Gamma_MHz=G / MHZ, omega_z_kHz=WZ / MHZ * 1e3, eta=ETA, nbar_start=T.NBAR_START, Delta_MHz=DELTA_MHZ, ratio=RATIO,
                                                    weak_ratio=WEAK_RATIO, eta_check=ETA_SCALE * ETA, N_check=N_CHECK, two_level=two_level(),

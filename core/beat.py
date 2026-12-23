@@ -173,3 +173,37 @@ class BeatSites(TR.Sites):
         out = np.zeros(self.D, complex)
         out[nd["emb"][b]] = state
         return out, b, threshold, photons
+
+
+class TwoDrives:
+    """a problem of core.ensemble with a second drive tone on the modulator of the returned beam. Its coordinates are those of the problem base and, last, the amplitude xi of the
+    second tone over the first. The first returned line carries the Rabi frequencies that the coordinates give, so that the search is free to raise the power of the probe, and the
+    returned fraction of the coordinates is that of one tone: the first line returns with the share lines(xi)[0] of it. period is the number of time steps in one beat, and a positive
+    sign puts the further lines below the first"""
+
+    def __init__(self, base, period, sign=1):
+        self.base, self.period, self.sign, self.beat = base, int(period), sign, (0.0, int(period), sign)
+        self.base_identity = TR.problem_identity(base)                       # the sites of two problems are kept apart by their attributes, which a problem inside is not
+        self.lower, self.upper = list(base.lower) + [0.0], list(base.upper) + [1.0]
+        self.steps, self.tolerances, self.names = list(base.steps) + [0.1], list(base.tolerances) + [0.01], list(base.names) + ["amplitude of the second drive tone"]
+
+    def __getattr__(self, name):
+        if name.startswith("__") or name == "base":
+            raise AttributeError(name)
+        return getattr(self.base, name)
+
+    def inner(self, x):
+        """the coordinates of the problem base for the first line"""
+        y = np.array(x, float)[:-1]
+        y[5] += np.log10(lines(float(x[-1]))[0][0])
+        return y
+
+    def settings(self, x):
+        self.beat = (float(x[-1]), self.period, self.sign)
+        return self.base.settings(self.inner(x))
+
+    def accepts(self, x):
+        return self.base.accepts(self.inner(x)) if hasattr(self.base, "accepts") else True
+
+    def clip(self, y):
+        return np.clip(np.asarray(y, float), self.lower, self.upper)

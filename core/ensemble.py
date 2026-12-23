@@ -131,16 +131,17 @@ def evaluate(p, points, count, campaign, pool, state=(1, -1), times=None, numeri
     return out
 
 
-def search_rounds(problems, x, steps, searched, count, campaign, pool, numerics, limit=4, unit=lambda k, compute: compute(), accepts=lambda y: True, start="default"):
+def search_rounds(problems, x, steps, searched, count, campaign, pool, numerics, limit=4, unit=lambda k, compute: compute(), accepts=lambda y: True, start="default",
+                  state=(1, -1)):
     """rounds of a search of the moving cloud around the settings x: the two neighbors of each setting of searched, at the distances steps, and the joint step of
     core.search, all on the same atoms with the same random numbers. The value of a point is the mean <n> over WINDOW_US, averaged over problems, such as the
     orientations of an ellipse. A round moves to its lowest point when that lies below the center by more than the standard error of the paired difference. The search
     ends when it stays, or after limit rounds. unit(k, compute) stores and reads the round k. The points that accepts() refuses are left out. The atoms begin at the
-    temperatures of start (config.STARTS)"""
+    temperatures of start (config.STARTS), in the sublevel or the mixture state"""
     x, h, path, cld = np.array(x, float), np.array(steps, float), [], cloud(count, campaign, numerics["levels"], start)
 
     def follow(points, numerics=numerics):
-        res = evaluate(None, [(p, y) for y in points for p in problems], count, campaign, pool, numerics=numerics, keep=True, start=start)
+        res = evaluate(None, [(p, y) for y in points for p in problems], count, campaign, pool, numerics=numerics, keep=True, start=start, state=state)
         return [res[i:i + len(problems)] for i in range(0, len(res), len(problems))]
 
     mean = lambda group, key="n_window": float(np.mean([s[key] for s, _ in group]))

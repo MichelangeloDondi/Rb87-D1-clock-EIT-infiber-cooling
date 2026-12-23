@@ -944,6 +944,64 @@ def _two_path_closed(Delta_MHz, Omega_c_MHz, Omega_p_MHz, kc, kp):
                 height=cf["height"])
 
 
+PAIR_INK = {"along": style.OKABE_ITO["vermilion"], "across": style.OKABE_ITO["reddish_purple"]}
+
+
+def stretched_figure(q):
+    """the stretched pairs: (a) the pair in a field near the fiber axis and (b) the pair in a field near the normal, as level schemes; (c) the shares of the polarizations of
+    the light about the field; (d) <n> of the pair along the fiber from the closed form and from the master equation"""
+    from core import stretched as ST
+    style.setup()
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 15.0 * style.CM))
+    ax, bx = fig.add_axes([0.015, 0.55, 0.385, 0.40]), fig.add_axes([0.515, 0.55, 0.385, 0.40])
+    cx, dx = fig.add_axes([0.085, 0.075, 0.385, 0.32]), fig.add_axes([0.595, 0.075, 0.385, 0.32])
+    figures.stretched_scheme(ax, ST.StretchedProblem("along"), list(q["x"]) + [10.0])
+    figures.stretched_scheme(bx, ST.StretchedProblem("across"), list(q["x"]) + [60.0])
+    a = np.array(q["grid_deg"])
+    for (name, lw), ls in zip((("circular", 1.4), ("in plane", 1.1)), ("-", DASHED)):
+        for k, (label, color) in enumerate((("σ$^+$", style.INK), ("σ$^-$", GUIDE), ("π", SECOND))):
+            if name == "in plane" and k == 1:
+                continue                                                          # equal to sigma+ for a linear polarization
+            cx.plot(a, np.array(q["shares"][name])[:, k], color=color, lw=lw, ls=ls)
+    cx.text(16, 0.83, "σ$^+$", color=style.INK), cx.text(76, 0.05, "σ$^-$", color=GUIDE), cx.text(33, 0.06, "π", color=SECOND)
+    cx.set(xlim=(0, 90), ylim=(0, 1.02), xticks=range(0, 91, 15), xlabel="angle between field and fiber θ$_B$ (degrees)", ylabel="share of the intensity")
+    cx.legend([Line2D([], [], color=GUIDE, lw=1.4), Line2D([], [], color=GUIDE, lw=1.1, ls=DASHED)], ["circular light", "linear light in the plane of the field"], loc="lower center",
+              bbox_to_anchor=(0.53, 0.99), ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.0, columnspacing=1.2)
+    c, rows = q["curve"], q["rows"]
+    t = [r["angle_deg"] for r in rows]
+    dx.plot(c["angle_deg"], c["n"], color=GUIDE, lw=1.2, label="closed form, Eq. (T.57)")
+    dx.plot(t, [r["closed_set"]["n_10ms"] for r in rows], ls="none", marker="o", ms=4, mfc="white", mec=PAIR_INK["along"], mew=1.1, label="|2,+2⟩ emptied by π light alone")
+    dx.plot(t, [r["exact"]["n_10ms"] for r in rows], color=PAIR_INK["along"], marker="s", ms=3.6, lw=1.0, label="every transition")
+    dx.axhline(c["floor"], color=GUIDE, lw=THIN, ls=DOTTED)
+    dx.text(4.0, c["floor"] * 0.93, "(Γ/4Δ)²", color=GUIDE, fontsize=style.TICK_PT, va="top")
+    dx.set(yscale="log", xlim=(2.5, 25.5), ylim=(1e-3, 0.13), xlabel="angle between field and fiber θ$_B$ (degrees)", ylabel="⟨n⟩ after 10 ms")
+    dx.legend(loc="upper right", frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=1.8)
+    for b, letter, y in ((ax, "a", 1.01), (bx, "b", 1.01), (cx, "c", 1.03), (dx, "d", 1.03)):
+        style.panel(b, letter, y=y)
+    figures.save(fig, IMAGES, "fig14_stretched", [os.path.join(RESULTS, "stretched.json")])
+
+
+def strong_field_figure(q):
+    """the pair along the fiber against the field: (a) the rates at which the control empties |2,+2> and the probe |1,0>, (b) <n> from the closed form and from the master equation"""
+    c, rows = q["strong_curve"], q["strong"]
+    fig, (ax, bx) = style.figure("two", 6.6, ncols=2)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.17, top=0.91, wspace=0.24)
+    ax.plot(c["B_G"], c["emptying"], color=PAIR_INK["along"], lw=1.4)
+    ax.plot(c["B_G"], c["emptying_10"], color=SECOND, lw=1.4, ls=DASHED)
+    ax.text(-20, 2.0e4, "|2,+2⟩, by the π part\nof the control", color=PAIR_INK["along"], ha="left", va="bottom", fontsize=style.TICK_PT)
+    ax.text(-57, 1.4e3, "|1,0⟩, by the σ$^+$ part\nof the probe", color=SECOND, ha="left", va="top", fontsize=style.TICK_PT)
+    ax.set(yscale="log", xlim=(-62, 52), ylim=(1e2, 3e6), xlabel="field along the axis of σ$^+$ (G)", ylabel="emptying rate (s$^{-1}$)")
+    bx.plot(c["B_G"], c["n"], color=GUIDE, lw=1.2, label="closed form, Eq. (T.57)")
+    bx.plot([r["B_G"] for r in rows], [r["exact"]["n_10ms"] for r in rows], color=PAIR_INK["along"], marker="s", ms=3.6, lw=1.0, label="every transition")
+    bx.axhline(rows[0]["floor"], color=GUIDE, lw=THIN, ls=DOTTED)
+    bx.text(48, rows[0]["floor"] * 0.95, "(Γ/4Δ)²", color=GUIDE, fontsize=style.TICK_PT, va="top", ha="right")
+    bx.set(yscale="log", xlim=(-62, 52), ylim=(1e-3, 3e-2), xlabel="field along the axis of σ$^+$ (G)", ylabel="⟨n⟩ after 10 ms")
+    bx.legend(loc="upper left", frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=1.8)
+    for b, letter in ((ax, "a"), (bx, "b")):
+        style.panel(b, letter, y=1.02)
+    figures.save(fig, IMAGES, "fig15_strong_field", [os.path.join(RESULTS, "stretched.json")])
+
+
 def probe_tone_values():
     """the numbers of the page on two probe tones"""
     q = optimize.load(RESULTS, "probe_tones.json")["lines"]
@@ -960,6 +1018,24 @@ def probe_tone_values():
              pt_xi_d1_hot="%g" % best["_hot"]["xi"], pt_gap_d1_hot="%.0f" % abs(best["_hot"]["gap_kHz"]), pt_first="%.2f" % beat.lines(0.2)[0][0], pt_second="%.2f" % beat.lines(0.2)[0][1],
              pt_total="%.2f" % beat.lines(0.2)[1], pt_total_one="%.2f" % beat.lines(1.0)[1], pt_wz_edge="%.0f" % q["D1"]["omega_z_kHz"][-1])
     return v
+
+
+def stretched_values():
+    """the numbers of the page on the stretched pairs"""
+    q = optimize.load(RESULTS, "stretched.json")
+    rows, slope, width = q["rows"], q["slope_kHz_per_mG"], q["width_kHz"]
+    along, across = abs(slope["1,+1 2,+1"]), abs(slope["1,+1 2,+2"])
+    strong = {r["B_G"]: r for r in q["strong"]}
+    if min(q["strong"], key=lambda r: r["exact"]["n_10ms"])["B_G"] not in (-50.0, -40.0) or any(strong[-b]["exact"]["n_10ms"] >= strong[b]["exact"]["n_10ms"] for b in (10.0, 20.0, 30.0, 50.0)):
+        raise ValueError("Sect. T.38 states the lowest <n> between -40 and -50 G and the lower one of two opposite fields")
+    vector = optimize.load(os.path.join(ROOT, "images"), "estimates.json")["vector_mG"]      # of the lattice light with S3 / S0 = 0.01, as a field along the fiber
+    return dict(sp_field="%.0f" % q["x"][6], sp_delta="%.0f" % 10 ** q["x"][0], sp_w10=pages.sci(next(r["emptying"] for r in rows if r["angle_deg"] == 10), 1),
+                sp_closed_dev="%.0f" % (100 * max(abs(r["n"] / r["closed_set"]["n_10ms"] - 1) for r in rows)), sp_best="%.0f" % min(rows, key=lambda r: r["exact"]["n_10ms"])["angle_deg"],
+                sp_slope_along="%.2f" % along, sp_slope_across="%.2f" % across, sp_slope_second="%.2f" % abs(slope["1,+0 2,+2"]), sp_width="%.0f" % width,
+                sp_tol_along="%.0f" % (width / 2 / along), sp_tol_across="%.0f" % (width / 2 / across),
+                sp_vector_mG="%.0f" % (10 * vector), sp_uniform_low="%.1f" % (100 * 1e-3 * width / 2 / along / 3.0), sp_uniform_high="%.2f" % (100 * 1e-3 * width / 2 / along / 50.0),
+                sp_d22="%.0f" % abs(strong[-50.0]["detuning_22_MHz"]), sp_d10="%.0f" % abs(strong[-50.0]["detuning_10_MHz"]),
+                sp_ratio="%.0f" % (strong[50.0]["exact"]["n_10ms"] / strong[-50.0]["exact"]["n_10ms"]), sp_n_strong=pages.nval(strong[-50.0]["exact"]["n_10ms"]))
 
 
 def page_content():
@@ -1106,7 +1182,7 @@ def page_content():
              pnarrow_dev=pages.up(100 * max(rel(q["narrow_kHz"], q["closed_narrow_kHz"]) for q in scan), 0),
              pheight_dev=pages.bound(max(rel(q["peak"], q["closed_height"]) for q in scan)),
              scan_lo="%.0f" % min(q["Delta_MHz"] for q in scan), scan_hi="%.0f" % max(q["Delta_MHz"] for q in scan))
-    v.update(probe_tone_values())
+    v.update(probe_tone_values(), **stretched_values())
     illustration = "\n".join([
         "| quantity | value |", "|---|---|",
         "| natural linewidth Γ/2π | %s MHz |" % v["Gamma"], "| axial trap frequency ω_z/2π | %s kHz |" % v["omega_z"],
@@ -1137,7 +1213,9 @@ if __name__ == "__main__":
             ("dressed", lambda: dressed_figure(t)), ("autler_townes", lambda: autler_townes_figure(t)), ("fano", lambda: fano_figure(t)),
             ("motion", lambda: motion_figure(t)), ("rates", lambda: rates_figure(t)), ("dynamics", lambda: dynamics_figure(t)),
             ("zeeman", lambda: zeeman_figure(t)), ("field", lambda: field_figure(t, ch)), ("paths_scheme", lambda: paths_scheme_figure(t)),
-            ("paths", lambda: paths_figure(t)), ("probe_tones", lambda: probe_tones_figure(optimize.load(RESULTS, "probe_tones.json"))), ("V1", lambda: validation_two_level(t)), ("V2", lambda: validation_dressed(t)),
+            ("paths", lambda: paths_figure(t)), ("probe_tones", lambda: probe_tones_figure(optimize.load(RESULTS, "probe_tones.json"))),
+            ("stretched", lambda: stretched_figure(optimize.load(RESULTS, "stretched.json"))),
+            ("strong_field", lambda: strong_field_figure(optimize.load(RESULTS, "stretched.json"))), ("V1", lambda: validation_two_level(t)), ("V2", lambda: validation_dressed(t)),
             ("V3", lambda: validation_spectrum(t)), ("V4", lambda: validation_rates(t)), ("V5", lambda: validation_zeeman(t)),
             ("V6", lambda: validation_paths(t))]
     for name, fn in todo:

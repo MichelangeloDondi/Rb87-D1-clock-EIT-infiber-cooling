@@ -545,8 +545,9 @@ PARTS = (
      "The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair, and every polarization becomes slightly elliptical.",
      ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization")),
     ("Part V. The cloud in the laboratory",
-     "A Raman pulse reads the clouds of both lines. The returned light and the lattice then take the powers that an apparatus may give.",
-     ("15_raman_thermometry", "16_light_powers")),
+     "A Raman pulse reads the clouds of both lines. The returned light and the lattice then take the powers that an apparatus may give. A second pair of sublevels, in a tilted "
+     "field, cools further.",
+     ("15_raman_thermometry", "16_light_powers", "17_stretched_pair")),
     ("Part VI. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
      "decay channels to the scattering of the lattice light.",
@@ -568,8 +569,7 @@ PARTS = (
     ("Part VIII. Alternative cooling schemes and subsequent manipulation",
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
-     (("Transverse stretched Λ system", "transverse_stretched"),
-      ("Stretched states and swapped roles", "stretched_swapped"),
+     (("Swapped roles of the control and the probe", "swapped_roles"),
       ("Double EIT in a tripod and a quadrupod", "double_eit"),
       ("Raman and degenerate Raman sideband cooling", "raman_sideband"),
       ("⁸⁵Rb on the D1 line", "rb85"),
@@ -1183,6 +1183,13 @@ def headline_content(root):
         design = next(q for q in O.load(os.path.join(places.folder(root, "13_second_drive"), "results"), "final.json")["lines"]["D2"]["rows"] if q["name"] == "second tone on the EOM")
         half = next(q for q in O.load(path, "light.json")["clouds"]["D2 tone"] if q["R"] == 0.25)
         values["lp_rise_R25"] = "%.0f" % (100 * (half["searched"]["n_window"] / design["n_window"] - 1))
+    path = os.path.join(places.folder(root, "17_stretched_pair"), "results")      # the stretched pair on the D2 line beside the design (chapter 17)
+    if os.path.exists(os.path.join(path, "final.json")):
+        q = O.load(path, "final.json")["pairs"]["D2 along"]
+        design = next(r for r in O.load(os.path.join(places.folder(root, "13_second_drive"), "results"), "final.json")["lines"]["D2"]["rows"] if r["name"] == "second tone on the EOM")
+        home = q["home"]
+        values.update(st_field_D2="%.0f" % abs(q["x"][6]), st_angle_D2="%.0f" % q["x"][7], st_n_D2="(%.1f ± %.1f) × 10⁻²" % (100 * home["n_10ms"], 100 * home["sem"]),
+                      st_gain_D2="%.1f" % (design["n_window"] / home["n_window"]), st_round_D2="%.3f" % home["n_10ms"], st_n3_D2="%.3f" % float(np.interp(3e3, home["times_us"], home["n_t"])))
     path = os.path.join(root, "images", "optics.json")             # the optics of the cooling light on the axis, docs/OPTICS.md
     if os.path.exists(path):
         op_values, op_blocks = optics_content(path)
@@ -2974,7 +2981,7 @@ CHAPTER_LIST = "README.md#chapters"    # the list of the chapters in the README 
 # the chapters whose text stands in one page per part, in reading order after README.md, which then gives an overview and the list of the
 # parts. Each part page holds one part of the chapter whole, under its title as the first heading, with its figures and its references
 PART_PAGES = {THEORY: ("two_level_atom.md", "dark_states.md", "motion.md", "cooling_rates.md", "d1_line.md", "magnetic_field.md",
-                            "four_paths.md", "two_probe_tones.md")}
+                            "four_paths.md", "two_probe_tones.md", "stretched_pairs.md")}
 
 
 def transitions_block(problem, s, chapter, internal=None, unshifted=False, figure=1, annotations=None):

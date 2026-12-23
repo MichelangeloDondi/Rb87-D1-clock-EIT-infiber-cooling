@@ -4,11 +4,6 @@
   "../chapters/07_f1_interference/results/optimum_colder.json": "05f92504cd8358546b9f1bec6500b5e15d7fc02ca005102babb8332d5aae73af",
   "../chapters/07_f1_interference/results/optimum_hotter.json": "e4143a504076fcd007973563af415f3ac61612957e3391f54596fbf84043bbf0"
  },
- "assumptions": {
-  "../chapters/14_polarization/results/plain.json": "b0f3ac1ed66cd78c087513e4375e367860fb2bcfd3357afebd683cd667872ec1",
-  "../chapters/14_polarization/results/pump.json": "89d67ab88c9cb7ed79b7140b19e2c85c9388befb0f9c95639116aa387b97f33f",
-  "cloud_cases.json": "330a05312337fb3b00e72b52a22ae6140dd658baf213dc7e851a3d3f3ce4b7de"
- },
  "atoms": {
   "../chapters/09_radial_motion/results/orbits.json": "b42242d9eeaba039cd5988fe28b99bc2e8fe81c9972d07c3e23374d0c4f63afb"
  },
@@ -28,7 +23,8 @@
   "../chapters/13_second_drive/results/headline.json": "fbb615f057b1d8fcc9b739bc46e4f6437f24b556a2e84079db0a7911eea4782c",
   "../chapters/14_polarization/results/headline.json": "32719f5f762fa085e899d914f0cd3b12a7c1bb9c207444189993fb1f67b50f72",
   "../chapters/15_raman_thermometry/results/headline.json": "474e9c9263c51671b90aa7207c6bec6986ff4f448ebb75350cf96f9527afdd08",
-  "../chapters/16_light_powers/results/headline.json": "73a80abc9a0559c546d3957399263ac234c03cbe61e869eff2f4e0ac61f32b92"
+  "../chapters/16_light_powers/results/headline.json": "73a80abc9a0559c546d3957399263ac234c03cbe61e869eff2f4e0ac61f32b92",
+  "../chapters/17_stretched_pair/results/headline.json": "6c2ed63cc30bfd58c683bfc3fb2cbe557fea9e4c959b4950841bcd6eb9c740c1"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "b0f3ac1ed66cd78c087513e4375e367860fb2bcfd3357afebd683cd667872ec1",
@@ -39,7 +35,19 @@
   "../chapters/11_d2_line/results/cloud.json": "aa91e26d29405e526e141791580a3d675733dbca44a7dd9dec57c6471fbc3196",
   "../chapters/12_pump_laser/results/final.json": "900832a23e10190733d8c8682dd3b177875dd5d243b3d3f6543dd1dd9b216c80",
   "../chapters/13_second_drive/results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9",
-  "../chapters/15_raman_thermometry/results/clouds.json": "56d74ee38ecd301bc9d8c78e1e823e288af3d1c7827a629e9f0cd86e9959f0fc"
+  "../chapters/15_raman_thermometry/results/clouds.json": "56d74ee38ecd301bc9d8c78e1e823e288af3d1c7827a629e9f0cd86e9959f0fc",
+  "../chapters/17_stretched_pair/results/final.json": "7728dba15df1e690c367b5df2d029685342d7886454a4827d93c31e208108e82",
+  "../chapters/17_stretched_pair/results/reading.json": "9b002010ed015818dcc81e190ac8f7d3e21686f397b7e2b27074c9955dc9be40"
+ },
+ "comparison": {
+  "../chapters/11_d2_line/results/cloud_field.json": "735ab77e8241baece086d8bbbd2417d1b1560b28f535bcbdf5ff338bd9a5a686",
+  "../chapters/13_second_drive/results/field.json": "765aa445bdbe601f14bfcfd53f100f25262791fd01c344d9393c7cf11649c2f0",
+  "../chapters/14_polarization/results/plain.json": "b0f3ac1ed66cd78c087513e4375e367860fb2bcfd3357afebd683cd667872ec1",
+  "../chapters/14_polarization/results/pump.json": "89d67ab88c9cb7ed79b7140b19e2c85c9388befb0f9c95639116aa387b97f33f",
+  "../chapters/16_light_powers/results/light.json": "f4afd2e76633988a201533e35b6eb3dcd04c9515a38f57abf92e20fcf90cd178",
+  "../chapters/16_light_powers/results/power.json": "cbec9d50da4241b96f3e7ca693610dee42c705efb75d18fd2c2b5eab80152a57",
+  "../chapters/17_stretched_pair/results/lattice.json": "932882371bf82b92f81f122827766fb8162ce3989499d574a22bd836251cdce7",
+  "../chapters/17_stretched_pair/results/tolerance.json": "5032c22e6e8194b28fa438b00b5e11aad8bbfec44b26a25b9645d11f0779ba1a"
  },
  "concept": {
   "../chapters/07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",

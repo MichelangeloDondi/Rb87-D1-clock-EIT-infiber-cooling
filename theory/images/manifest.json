@@ -14,6 +14,12 @@
  "fig13_probe_tones": {
   "../results/probe_tones.json": "d67e0693cdf8eb62f3718bfab2c54eb23a988237c18be363fe04dbdaf9d5efc7"
  },
+ "fig14_stretched": {
+  "../results/stretched.json": "2b6621aee9301be46aa33425bad9a8313ae6858adab8612b5fcdea9c7c2ae6d3"
+ },
+ "fig15_strong_field": {
+  "../results/stretched.json": "2b6621aee9301be46aa33425bad9a8313ae6858adab8612b5fcdea9c7c2ae6d3"
+ },
  "fig1_two_level": {
   "../results/theory.json": "111833797e8ff555ec212b9498b3ab1d9e0854be1817efd1d31c6614d4e16603"
  },

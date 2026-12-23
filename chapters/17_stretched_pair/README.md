@@ -1,0 +1,81 @@
+# 17. A stretched pair in a tilted field
+
+<!-- begin nav -->
+[← 16. Returned light and lattice power](../16_light_powers/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+<!-- end nav -->
+
+The clock pair of the earlier chapters reaches its excited states through F′ = 2 and F′ = 1 and has no exact dark state. This chapter takes the pair |1,+1⟩ and |2,+1⟩, which meet on |2′,+2⟩. Light takes F = 1 to no other sublevel with m′ = 2, so that the main component of the dark state is exposed to nothing. The pair pays with a linear Zeeman shift and with a sublevel, |2,+2⟩, that collects the atoms.
+
+A field tilted from the fiber empties this sublevel with the cooling light itself. On the D1 line the moving cloud then reaches ⟨n⟩ = <!--v:n_along-->(1.2 ± 0.1) × 10⁻²<!--/v-->, and on the D2 line <!--v:n_D2_along-->(1.3 ± 0.1) × 10⁻²<!--/v-->. The D2 cloud is <!--v:gain_D2-->3.1<!--/v--> times colder than the design to build now, from the same laser and modulators. After 3 ms both clouds have about a third of the ⟨n⟩ of the clock pair.
+
+## The pair on both lines
+
+![The stretched pair as a level scheme on the D1 and on the D2 line](images/fig1_scheme.png)
+
+*__Fig. 17.1. The stretched pair, (a) on the D1 line and (b) on the D2 line.__ The control is blue and the probe green and dashed, at the settings of the clouds. Each part above one percent of the power of its beam is drawn. The light blue arrows in (b) are the weak line of the second drive. The shaded arrows form the Λ system, and the circle marks its two-photon resonance. The stars mark parts within a linewidth of their transition. The gray lines are the sublevels without the light of the lattice.*
+
+On the D1 line the dark state is exact, since σ⁺ light takes both sublevels of the pair to |2′,+2⟩ alone. On the D2 line the control also takes |2,+1⟩ to |3′,+2⟩ (Fig. 17.1b). Only a small part of the dark state sits in |2,+1⟩, the fraction (Ω_p/Ω_c)², so that this path costs little. [Theory](../../theory/stretched_pairs.md) derives the dark state, the light in a tilted field and the rates at which the light empties the other sublevels.
+
+## The field and the light
+
+![The fiber with the two circular beams, the field against the axis and the two pairs of coils](images/fig2_geometry.png)
+
+*__Fig. 17.2. The field and the light around the fiber.__ Both beams are σ⁺ about the axis z. The field points against z at a small angle, from a pair of coils around the axis and a weaker one across it. The coils are not to scale.*
+
+Both beams have the same circular polarization about z, so that the quarter-wave plate before the mirror of the AOM is taken out. In the tilted field each beam has a π part, <!--v:pi_share-->2.6<!--/v--> percent of its power at <!--v:angle-->13<!--/v-->°. The π part of the control drives |2,+2⟩ → |2′,+2⟩ and empties the sublevel in which σ⁺ light alone would collect the atoms.
+
+On the D1 line the coils along the fiber give <!--v:field_axial-->46<!--/v--> G and those across it <!--v:field_across-->11<!--/v--> G. The two repumpers have no task here. The shift f_A only has to keep them away from every transition, and the clouds take f_A = −400 MHz, from an AOM near 200 MHz.
+
+On the D2 line no cooling tone comes near a transition of |1,−1⟩, and an atom that falls there keeps its quanta for milliseconds. A second drive of the EOM can add a weak line on |1,−1⟩ → |0′,0⟩ (arrow l in Fig. 17.1b), with <!--v:line_power-->6 × 10⁻⁴<!--/v--> of the power of the control. It takes the <!--v:trapped_share-->0.8<!--/v--> percent of the atoms that sit there out of |1,−1⟩ and lowers ⟨n⟩ from <!--v:n_no_line-->0.015 ± 0.001<!--/v--> to <!--v:n_with_line-->0.013 ± 0.001<!--/v-->. The clouds of the D2 line below hold this line. The scheme works without it.
+
+## The angle of the field
+
+![The mean axial occupation on the axis against the angle between the field and the fiber, and the populations of the ground sublevels](images/fig3_angle.png)
+
+*__Fig. 17.3. One atom on the axis of the D1 line against the angle of the field.__ (a) ⟨n⟩ after 10 ms, with the other settings searched at each angle. (b) The populations of the ground sublevels at these settings, for the pair of circles up to 30° and for that of squares above.*
+
+A field near the fiber gives the lowest ⟨n⟩, between 7° and 14° (Fig. 17.3a). At a smaller angle the atoms wait longer in |2,+2⟩. At a larger one the π part of the probe excites |1,+1⟩ out of the dark state.
+
+A field across the fiber needs another pair. The control then drives |2,+2⟩ → |2′,+2⟩ with π light, and light without a σ⁻ part about the field keeps the atoms at positive m ([Sect. T.35](../../theory/stretched_pairs.md#t35-light-along-the-fiber-in-a-tilted-field)). ⟨n⟩ rises from <!--v:across_30-->3.8 × 10⁻³<!--/v--> at 30° to <!--v:across_80-->4.8 × 10⁻²<!--/v--> at 80°, and linear light at 90° gives <!--v:across_90-->2.3 × 10⁻²<!--/v-->. Near the normal the σ⁺ part of each beam is hardly stronger than its σ⁻ part, and the atoms spread over more sublevels (Fig. 17.3b).
+
+## The strength of the field
+
+![The mean axial occupation against the field, for one atom on the axis and for the moving cloud](images/fig4_field.png)
+
+*__Fig. 17.4. The stretched pair against the field.__ (a) ⟨n⟩ of one atom on the axis of the D1 line at 10°, with the settings searched at each field. The dotted line is the clock pair of chapter 7. (b) ⟨n⟩ of the moving clouds of both lines. Filled markers have the settings searched at each negative field. The open ones keep those of the D2 cloud at −<!--v:field_D2-->29<!--/v--> G.*
+
+A field against the axis cools better than one along it. At −50 G ⟨n⟩ on the axis is <!--v:axis_50-->1.8 × 10⁻³<!--/v--> and at +50 G <!--v:axis_p50-->8.7 × 10⁻³<!--/v-->, where the clock pair reaches <!--v:clock_axis-->5.2 × 10⁻³<!--/v--> (Fig. 17.4a). The field brings the control close to |2,+2⟩ → |2′,+2⟩ and the probe close to |1,0⟩ → |2′,+1⟩, while the pair keeps its detuning ([Sect. T.38](../../theory/stretched_pairs.md#t38-the-strength-and-the-sign-of-the-field)). The cooling light then pumps back the atoms that leave the pair.
+
+On the D1 line a few gauss are enough for the cloud to cool as the clock pair without a pump, to <!--v:cloud_3-->0.019<!--/v--> at −3 G. ⟨n⟩ falls to <!--v:n_along_window-->0.011<!--/v--> at −<!--v:field-->47<!--/v--> G (Fig. 17.4b).
+
+On the D2 line the settings must follow the field. With the settings searched again ⟨n⟩ is <!--v:weaker_20-->0.015<!--/v--> at −20 G and <!--v:weaker_10-->0.025<!--/v--> at −10 G. At the settings of −<!--v:field_D2-->29<!--/v--> G it would be <!--v:cloud_D2_20-->0.045<!--/v--> and <!--v:cloud_D2_10-->0.097<!--/v--> there. The detuning moves most, from <!--v:Delta_D2-->43<!--/v--> MHz at −<!--v:field_D2-->29<!--/v--> G to <!--v:Delta_D2_20-->34<!--/v--> MHz at −20 G. A field of 10 G is therefore enough to stay below the clock pair.
+
+## The moving cloud
+
+![The mean axial occupation of the clouds against time on both lines](images/fig5_clouds.png)
+
+*__Fig. 17.5. The clouds of the stretched pairs beside those of the clock pair.__ ⟨n⟩ of all the atoms still trapped, on (a) the D1 line and (b) the D2 line. The clouds of the clock pair are those of [chapter 13](../13_second_drive/README.md).*
+
+The stretched pair cools the cloud faster and further. Within 3 ms ⟨n⟩ falls to <!--v:n_3ms-->0.021<!--/v--> on the D1 line and to <!--v:n_D2_3ms-->0.023<!--/v--> on the D2 line, when the clock pair is still at <!--v:n_3ms_clock-->0.071<!--/v-->. Between 7 and 10 ms the D1 cloud is <!--v:gain_plain-->1.7<!--/v--> times colder than the clock pair without a pump. The D2 cloud, in a field of <!--v:field_D2-->29<!--/v--> G at <!--v:angle_D2-->11<!--/v-->° from the fiber, is <!--v:gain_D2-->3.1<!--/v--> times colder than the design to build now.
+
+After 10 ms <!--v:home_share-->97<!--/v--> percent of the trapped atoms are in |1,+1⟩, and <!--v:p0_along-->99<!--/v--> percent in the axial ground level. The cooling loses <!--v:lost_along-->1.0<!--/v--> percent of the atoms and takes <!--v:photons_along-->14<!--/v--> photons per atom, against <!--v:lost_clock-->3.0<!--/v--> percent and <!--v:photons_clock-->24<!--/v--> photons for the clock pair with a pump. A start spread evenly over the eight ground sublevels ends at <!--v:n_even-->0.011<!--/v-->.
+
+The second pair drives the control on |2,+2⟩. It cools the cloud best in a field <!--v:across_angle-->32<!--/v-->° from the axis, to <!--v:n_across-->0.017<!--/v-->. With the field at 60° or more from the axis it stays at <!--v:n_normal-->0.045<!--/v-->.
+
+A Raman pulse on |1,+1⟩ → |2,+1⟩ reads these atoms as the pulse of [chapter 15](../15_raman_thermometry/README.md) reads |1,−1⟩. On the D1 line it would give <!--v:raman_along-->0.9<!--/v--> times the ⟨n⟩ of all the atoms, and on the D2 line <!--v:raman_D2-->0.7<!--/v--> times.
+
+## Tolerances
+
+![The mean axial occupation of the cloud against the error of the field, the error of its angle, the purity of the light and the returned light](images/fig6_errors.png)
+
+*__Fig. 17.6. The tolerances of the clouds.__ ⟨n⟩ between 7 and 10 ms with every tone held. The field errs in magnitude in (a) and in angle in (b). The light has a finite extinction ratio in (c) and returns with less power in (d).*
+
+The two-photon resonance of the pair moves by <!--v:slope-->1.40<!--/v--> kHz/mG. On the D1 line ⟨n⟩ is at most <!--v:D1_20mG-->0.017<!--/v--> for errors up to 20 mG (Fig. 17.6a). On the D2 line it stays below 0.02 between −20 and +10 mG and is <!--v:D2_p20-->0.052<!--/v--> at +20 mG. The field must therefore hold to about 10 mG over the atoms, <!--v:uniform-->3 × 10⁻⁴<!--/v--> of its <!--v:field_D2-->29<!--/v--> G. A Helmholtz pair of 10 cm radius gives this field with <!--v:coil_turns-->320<!--/v--> ampere-turns in each coil. It is uniform to 1.2 × 10⁻⁴ within 1 cm of its center, so that the current of the coils decides. The clock pair with the second EOM tone tolerates an error of a gauss. The angle may err by <!--v:err_deg-->4<!--/v-->° on both lines.
+
+Elliptical lattice light acts as a further field along the axis, <!--v:vector_mG-->1.7<!--/v--> mG for a Stokes parameter S₃/S₀ of 0.01 ([limitations](../../docs/LIMITATIONS.md#polarization-purity)). It follows the intensity of the lattice across the core, so that a new setting of the coils cannot remove it. The lattice beams must therefore stay linear to a few percent in S₃/S₀.
+
+The light must be as pure as for the design to build now ([chapter 14](../14_polarization/README.md)). At an extinction ratio of 20 dB ⟨n⟩ is at most <!--v:n_20dB-->0.019<!--/v--> on the D1 line and <!--v:n_20dB_D2-->0.029<!--/v--> on the D2 line, still below the clock pair. At 10 dB the cooling fails on both lines (Fig. 17.6c). The σ⁻ component takes both sublevels of the pair to m′ = 0, a second path that the dark state does not cancel. Without these transitions one atom on the axis of the D1 line cools at 10 dB as in pure light.
+
+The returned light hardly matters. On the D2 line ⟨n⟩ is <!--v:D2_R008-->0.011<!--/v--> at R = 0.08, as at R = 0.5 (Fig. 17.6d), since neither repumper takes part. The clock pair with the second EOM tone rises to <!--v:clock_R008-->0.12<!--/v--> there. A fiber that transmits little of the returned light therefore does not stop this scheme.
+
+The [appendix](APPENDIX.md) holds the settings and the clouds in weaker and deeper lattices. The [validation](VALIDATION.md) compares the models.

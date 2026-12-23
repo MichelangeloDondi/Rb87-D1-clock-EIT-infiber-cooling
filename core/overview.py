@@ -1,8 +1,8 @@
 """The figures of the first page that show results of several chapters side by side, all from the files that the chapters and the tools store:
 
     designs_figure(root)        images/designs.png       the light of the three designs, and their <n> when the field along the fiber errs
-    clouds_figure(root)         images/clouds.png        <n> of the eight final clouds, what the Raman pulse reads of them, and the atoms that reach the axial ground level
-    assumptions_figure(root)    images/assumptions.png   how <n> of the clouds changes when one assumption on the apparatus or on the start changes
+    clouds_figure(root)         images/clouds.png        <n> of the ten final clouds, what the Raman pulse reads of them, and the atoms that reach the axial ground level
+    comparison_figure(root)     images/comparison.png    the clock pair and the stretched pair on both lines when one condition of the apparatus changes
     limits_figure(root)         images/limits.png        by how much each source of residual heat raises <n>
 """
 import json
@@ -99,8 +99,8 @@ def designs_figure(root):
     save(fig, os.path.join(root, "images"), "designs", sorted(set(sources)))
 
 def clouds_figure(root):
-    """the eight final clouds of chapters 11 to 13: (a) <n> of all the atoms still trapped, that of the atoms in |1,-1> and what the Raman pulse on these atoms reads
-    (chapter 15); (b) the share of the atoms of the start that end trapped in the axial ground level"""
+    """the eight final clouds of chapters 11 to 13 and the two of chapter 17: (a) <n> of all the atoms still trapped, that of the atoms in the sublevel that the Raman pulse of
+    chapter 15 addresses, |1,-1> or |1,+1> in the stretched pairs, and what the pulse reads; (b) the share of the atoms of the start that end trapped in the axial ground level"""
     with open(os.path.join(places.folder(root, "15_raman_thermometry"), "results", "clouds.json"), encoding="utf-8") as f:
         read = {(r["line"], r["name"]): r for r in json.load(f)["rows"]}
     clouds = _load(root, "11_d2_line", "cloud.json")["points"]
@@ -112,9 +112,13 @@ def clouds_figure(root):
              ("D1", "second tone, clock field", "second EOM tone, 3.2 G", pick(pumped["13", "D1"], "second tone on the EOM")),
              ("D1", "pump laser, clock field", "pump laser, 3.2 G", pick(pumped["12", "D1"], "pump, clock field")),
              ("D1", "no pump, high field", "no pump, %.0f G" % clouds["D1 high"]["x"][6], clouds["D1 high"]["cloud"]), ("D1", "no pump, near zero field", "no pump, %.0f mG" % (1e3 * clouds["D1"]["x"][6]), clouds["D1"]["cloud"])]
-    fig, (ax, bx) = style.figure("two", 7.6, ncols=2, sharey=True, gridspec_kw=dict(width_ratios=[2.4, 1]))
-    fig.subplots_adjust(left=0.215, right=0.985, bottom=0.155, top=0.86, wspace=0.06)
-    y = np.array([0, 1, 2, 3, 4.6, 5.6, 6.6, 7.6])
+    own, seen = _load(root, "17_stretched_pair", "final.json")["pairs"], _load(root, "17_stretched_pair", "reading.json")["pairs"]
+    for at, line, pair in ((4, "D1", "along"), (0, "D2", "D2 along")):                       # the stretched pair first in each line
+        order.insert(at, (line, pair, "stretched pair, %.0f G" % abs(own[pair]["x"][6]), own[pair]["home"]))
+        read[line, pair] = dict(nbar_R=seen[pair]["nbar_R"], nbar_1m1=own[pair]["home"]["n_home"])
+    fig, (ax, bx) = style.figure("two", 8.8, ncols=2, sharey=True, gridspec_kw=dict(width_ratios=[2.4, 1]))
+    fig.subplots_adjust(left=0.215, right=0.985, bottom=0.135, top=0.88, wspace=0.06)
+    y = np.array([0, 1, 2, 3, 4, 5.6, 6.6, 7.6, 8.6, 9.6])
     for yi, (line, name, label, q) in zip(y, order):
         r, color = read[line, name], INK[line]
         marks = [100 * v for v in (r["nbar_R"], q["n_10ms"], r["nbar_1m1"])]
@@ -124,19 +128,19 @@ def clouds_figure(root):
         ax.plot([100 * r["nbar_R"]], [yi], color=color, marker="D", mfc="white", ms=4.6, mew=1.0, ls="none", zorder=5)
         bx.axhline(yi, color=style.LIGHT, lw=style.FRAME_PT, zorder=1)
         bx.plot([100 * (1 - q["lost_10ms"]) * q["P0"]], [yi], color=color, marker="o", ms=5.5, ls="none", zorder=3)
-    ax.set(xlim=(0, 7), ylim=(8.25, -0.65), xlabel="⟨n⟩ after 10 ms (10⁻²)")
+    ax.set(xlim=(0, 7), ylim=(10.25, -0.65), xlabel="⟨n⟩ after 10 ms (10⁻²)")
     row_names(ax, y, [q[2] for q in order])
     bx.tick_params(axis="y", which="both", left=False, labelleft=False)
     bx.set(xlim=(86, 100), xlabel="atoms in n = 0 (%)")
-    for line, yi in (("D2", 1.5), ("D1", 6.1)):
+    for line, yi in (("D2", 2.0), ("D1", 7.6)):
         ax.text(-0.325, yi, line + " line", transform=ax.get_yaxis_transform(), rotation=90, ha="center", va="center", fontsize=style.TEXT_MIN_PT + 1, color=INK[line])
     fig.legend([Line2D([], [], color=style.INK, marker="o", ms=5.5, ls="none"), Line2D([], [], color=style.INK, marker="|", ms=9, mew=1.4, ls="none"),
-                Line2D([], [], color=style.INK, marker="D", mfc="white", ms=4.6, ls="none")], ["all the atoms still trapped", "the atoms in |1,−1⟩", "read by the Raman pulse on them"], loc="upper left",
+                Line2D([], [], color=style.INK, marker="D", mfc="white", ms=4.6, ls="none")], ["all the atoms still trapped", "those in the addressed sublevel", "read by the Raman pulse on them"], loc="upper left",
                bbox_to_anchor=(0.205, 1.0), ncol=3, handletextpad=0.4, columnspacing=1.4, **SMALL)
     style.panel(ax, "a", y=1.02)
     style.panel(bx, "b", y=1.02)
     save(fig, os.path.join(root, "images"), "clouds", [os.path.join(places.folder(root, "15_raman_thermometry"), "results", "clouds.json")] + [
-        os.path.join(places.folder(root, c), "results", n) for c, n in (("11_d2_line", "cloud.json"), ("12_pump_laser", "final.json"), ("13_second_drive", "final.json"))])
+        os.path.join(places.folder(root, c), "results", n) for c, n in (("11_d2_line", "cloud.json"), ("12_pump_laser", "final.json"), ("13_second_drive", "final.json"), ("17_stretched_pair", "final.json"), ("17_stretched_pair", "reading.json"))])
 
 CASES = (("mode radius", ("mode radius 17 µm", "17 µm"), ("mode radius 21 µm", "21 µm")), ("lattice power", ("lattice power × 0.8", "× 0.8"), ("lattice power × 1.25", "× 1.25")),
          ("returned light", ("back-reflection R = 0.25", "R = 0.25"), ("back-reflection R = 0.1", "R = 0.1")),
@@ -244,7 +248,7 @@ def limits_figure(root):
             low[q["line"]] = q
     axis = n("07_f1_interference")
     noise = noise_doubling(_load(root, "07_f1_interference", "field.json"), axis, "axial")
-    rows = (("levels near F′ = 2, on the D2 line", low["D2"]["n_10ms"] / low["D1"]["n_10ms"], "the D1 line, with a laser at 795 nm"),
+    rows = (("levels near F′ = 2, on the D2 line", low["D2"]["n_10ms"] / low["D1"]["n_10ms"], "a stretched pair, or the D1 line at 795 nm"),
             ("light that varies across the core", n("10_trajectories") / axis, "two tones on the AOM, or beams with flat profiles"),
             ("atoms that collect in |1,0⟩", C["present"] / C["present_pump"], "a pump, from a second EOM tone or a laser"),
             ("field noise of %.0f mG along the fiber" % noise, 2.0, "a pump at 3.23 G, or a magnetic shield"),
@@ -712,13 +716,24 @@ def _powers(ax):
     _go(ax, (0.98, 0.43), (0.02, 0.43), style.COLOR["probe"], 0.9)
 
 
+def _stretched(ax):
+    """two sublevels of m = +1 and |2,+2> under |2',+2>, with the field at an angle"""
+    _levels(ax, 0.06, (0.24,), 0.12)
+    _levels(ax, 0.30, (0.24, 0.66), 0.12)
+    _levels(ax, 0.92, (0.66,), 0.12)
+    _go(ax, (0.24, 0.06), (0.62, 0.90), style.COLOR["probe"])
+    _go(ax, (0.24, 0.30), (0.58, 0.90), style.COLOR["control"], 1.6)
+    _go(ax, (0.68, 0.30), (0.68, 0.90), style.COLOR["control"], 0.8)
+    _go(ax, (0.98, 0.62), (0.90, 0.16), style.OKABE_ITO["vermilion"], 1.4)
+
+
 ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
          "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
-         "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers}
+         "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched}
 TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
-          "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power"}
+          "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power", "stretched_pair": "stretched pair,\nD2 line"}
 
 def chapters_figure(root):
     """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row, the moving cloud in the second and
@@ -848,6 +863,97 @@ def _seven():
     from . import ensemble
     return ensemble.problem("D1")
 
+CONFIGURATIONS = {"D2 tone": ("clock pair, D2 line, second EOM tone", dict(color=INK["D2"], marker="s", ls=style.DASHED, mfc="white")),
+                  "D1": ("clock pair, D1 line, no pump", dict(color=style.INK, marker="D", ls=style.DASHED, mfc="white")),
+                  "D2 stretched": ("stretched pair, D2 line", dict(color=INK["D2"], marker="s", ls="-")),
+                  "D1 stretched": ("stretched pair, D1 line", dict(color=style.OKABE_ITO["vermilion"], marker="o", ls="-"))}
+
+def configurations(root):
+    """{condition: {configuration: [(value, <n> between 7 and 10 ms, its standard error)]}} with every setting held at the design, for the error of the field (G), the extinction
+    ratio (dB, None for pure light), the returned fraction, the power of each lattice beam (W) and the initial temperature. Of two signs or phases the worse one counts"""
+    q = lambda r: (r["n_window"], r["sem_window"])
+    have = lambda chapter, name: os.path.exists(os.path.join(places.folder(root, chapter), "results", name)) if chapter in places.numbered(root) else False
+    out = {k: {} for k in ("field", "purity", "light", "lattice", "start")}
+    def add(condition, name, rows):
+        worst = {}
+        for value, r in rows:
+            if value not in worst or r["n_window"] > worst[value]["n_window"]:
+                worst[value] = r
+        out[condition][name] = [(value,) + q(r) for value, r in worst.items()]
+    add("field", "D2 tone", [(abs(r["error_G"]), r) for r in _load(root, "13_second_drive", "field.json")["lines"]["D2"]])
+    add("field", "D1", [(abs(r["error_G"]), r) for r in _load(root, "11_d2_line", "cloud_field.json")["clouds"]["D1"]])
+    for name, file in (("D2 tone", "pump.json"), ("D1", "plain.json")):
+        add("purity", name, [(r["extinction_dB"], r) for r in _load(root, "14_polarization", file)["lines"][name] if r.get("power_step", 0) == 0 and r["extinction_dB"] in (None, 20.0, 10.0)])
+    design = {"D2 tone": "second tone on the EOM", "D1": "without the pump"}
+    final = {n: next(r for r in _load(root, "13_second_drive", "final.json")["lines"][n[:2]]["rows"] if r["name"] == design[n]) for n in design}
+    for condition, file, key, center in (("light", "light.json", "R", 0.5), ("lattice", "power.json", "power_W", 0.5)):
+        if have("16_light_powers", file):
+            for name in design:
+                add(condition, name, [(r[key], r["held"]) for r in _load(root, "16_light_powers", file)["clouds"][name]] + [(center, final[name])])
+    if have("17_stretched_pair", "tolerance.json"):
+        pairs = {"D1 stretched": "along", "D2 stretched": "D2 along"}
+        home = {n: _load(root, "17_stretched_pair", "final.json")["pairs"][k]["home"] for n, k in pairs.items()}
+        for name, pair in pairs.items():
+            rows = _load(root, "17_stretched_pair", "tolerance.json")["pairs"][pair]
+            still = lambda r, free: all(r[k] == v for k, v in (("field_mG", 0), ("angle_deg", 0), ("extinction_dB", None), ("R", 0.5)) if k != free)
+            add("field", name, [(1e-3 * abs(r["field_mG"]), r) for r in rows if still(r, "field_mG")])
+            add("purity", name, [(r["extinction_dB"], r) for r in rows if still(r, "extinction_dB")])
+            add("light", name, [(r["R"], r) for r in rows if still(r, "R")])
+        if have("17_stretched_pair", "lattice.json"):
+            for name, pair in pairs.items():
+                rows = _load(root, "17_stretched_pair", "lattice.json")["pairs"].get(pair, [])
+                if rows:
+                    add("lattice", name, [(r["power_W"], r["held"]) for r in rows] + [(0.5, home[name])])
+    if have("18_initial_temperature", "starts.json"):
+        for name, rows in _load(root, "18_initial_temperature", "starts.json")["clouds"].items():
+            if name in CONFIGURATIONS:
+                add("start", name, [(r["start"], r["held"]) for r in rows])
+    return out
+
+CONDITIONS = {"field": ("error of the field (G)", lambda v: max(v, 4e-3)), "purity": ("extinction ratio (dB)", lambda v: {None: 0, 20.0: 1, 10.0: 2}[v]),
+              "light": ("returned fraction R", float), "lattice": ("lattice beam power (W)", float),
+              "start": ("initial temperature, radial/axial (µK)", lambda v: ("colder", "default", "hotter").index(v))}
+
+def comparison_figure(root):
+    """the four configurations with every setting held when one condition of the apparatus changes: four panels in a row, or six places with the initial temperature and the legend"""
+    import config
+    d = configurations(root)
+    shown = [k for k in CONDITIONS if d[k]]
+    if len(shown) == 5:
+        fig, axs = style.figure("two", 10.8, nrows=2, ncols=3, sharey=True)
+        fig.subplots_adjust(left=0.085, right=0.985, bottom=0.105, top=0.955, wspace=0.10, hspace=0.42)
+        axs[1, 2].remove()
+        cells, first, legend = list(axs.flat)[:5], list(axs[:, 0]), dict(loc="center", bbox_to_anchor=(0.84, 0.28), labelspacing=0.9)
+    else:
+        fig, axs = style.figure("two", 7.0, ncols=len(shown), sharey=True)
+        fig.subplots_adjust(left=0.075, right=0.975, bottom=0.165, top=0.80, wspace=0.10)
+        cells, first, legend = list(axs), [axs[0]], dict(loc="upper center", ncol=2, columnspacing=1.8)
+    handles, ticks = {}, {"field": ((4e-3, 1e-2, 1e-1, 1.0), ("0", "0.01", "0.1", "1"), (3e-3, 2.0)), "purity": (range(3), ("pure", "20", "10"), (-0.3, 2.3)),
+                          "light": ((0.08, 0.15, 0.25, 0.5), ("0.08", "0.15", "0.25", "0.5"), (0.07, 0.58)), "lattice": ((0.25, 0.5, 1.0, 2.0), ("0.25", "0.5", "1", "2"), (0.22, 2.3)),
+                          "start": (range(3), ["%.0f/%.0f" % config.STARTS[s] for s in ("colder", "default", "hotter")], (-0.3, 2.3))}
+    for condition, ax, letter in zip(shown, cells, "abcde"):
+        label, place = CONDITIONS[condition]
+        for name, (what, look) in CONFIGURATIONS.items():
+            if name in d[condition]:
+                rows = sorted((place(v), n, e) for v, n, e in d[condition][name])
+                handles[name] = ax.errorbar([r[0] for r in rows], [r[1] for r in rows], yerr=[r[2] for r in rows], lw=1.1, ms=4, elinewidth=0.8, **look)
+        at, names, limits = ticks[condition]
+        ax.set(xlabel=label, xlim=limits, xscale="log" if condition in ("field", "light", "lattice") else "linear", yscale="log", ylim=(0.007, 0.8))
+        ax.set_xticks(at, names)
+        ax.xaxis.set_minor_locator(style.plt.NullLocator())
+        ax.yaxis.set_major_locator(style.plt.FixedLocator((0.01, 0.02, 0.05, 0.1, 0.2, 0.5)))
+        ax.yaxis.set_major_formatter(style.plt.FixedFormatter(["0.01", "0.02", "0.05", "0.1", "0.2", "0.5"]))
+        ax.yaxis.set_minor_formatter(style.plt.NullFormatter())
+        style.panel(ax, letter, x=0.02, y=1.02)
+    for ax in first:
+        ax.set_ylabel("⟨n⟩ from 7 to 10 ms")
+    names = [n for n in CONFIGURATIONS if n in handles]
+    fig.legend([handles[n] for n in names], [CONFIGURATIONS[n][0] for n in names], frameon=False, handlelength=2.2, **legend, **SMALL)
+    files = [("13_second_drive", "field.json"), ("11_d2_line", "cloud_field.json"), ("14_polarization", "pump.json"), ("14_polarization", "plain.json"), ("16_light_powers", "light.json"),
+             ("16_light_powers", "power.json"), ("17_stretched_pair", "tolerance.json"), ("17_stretched_pair", "lattice.json"), ("18_initial_temperature", "starts.json")]
+    paths = [os.path.join(places.folder(root, c), "results", f) for c, f in files if c in places.numbered(root)]
+    save(fig, os.path.join(root, "images"), "comparison", [p for p in paths if os.path.exists(p)])
+
 def optics_figure(root):
     """the optics of the cooling light alone, panel (a) of the setup figure of the README"""
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 0.43 * style.WIDTH_CM["two"] * style.CM))
@@ -858,6 +964,6 @@ def optics_figure(root):
 
 def draw_all(root):
     """the figures of this module that the README and the pages of docs/ show"""
-    for draw in (designs_figure, clouds_figure, limits_figure, assumptions_figure, cases_figure, start_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
+    for draw in (designs_figure, clouds_figure, limits_figure, comparison_figure, cases_figure, start_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
                  optics_figure, mode_figure, isotopes_figure, loading_figure, approximations_figure, registers_figure, steps_figure, workflow_figure, cost_figure):
         draw(root)

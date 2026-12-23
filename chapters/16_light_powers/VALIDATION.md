@@ -1,7 +1,7 @@
 # Chapter 16 validation
 
 <!-- begin nav -->
-[← 15. Raman thermometry](../15_raman_thermometry/README.md) · [16. Returned light and lattice power](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 15. Raman thermometry](../15_raman_thermometry/README.md) · [16. Returned light and lattice power](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [17. A stretched pair in a tilted field →](../17_stretched_pair/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

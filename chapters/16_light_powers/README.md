@@ -1,14 +1,14 @@
 # 16. Returned light and lattice power
 
 <!-- begin nav -->
-[← 15. Raman thermometry](../15_raman_thermometry/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 15. Raman thermometry](../15_raman_thermometry/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [17. A stretched pair in a tilted field →](../17_stretched_pair/README.md)
 <!-- end nav -->
 
 Two powers were held fixed in the chapters before. The fraction R = 0.5 of the forward light returns to the atoms, and each lattice beam carries P = 0.5 W in the fiber. Neither has been measured with atoms in the core. This chapter changes each of them over a factor of six to eight and searches the settings again at every value.
 
 The design to build now needs its returned light. ⟨n⟩ rises from <!--v:n_d2_tone_R0.5-->0.036<!--/v--> at R = 0.5 to <!--v:n_d2_tone_R0.15-->0.061<!--/v--> at R = 0.15. Without a pump the D1 line changes less, from <!--v:n_d1_R0.5-->0.019<!--/v--> to <!--v:n_d1_R0.15-->0.022<!--/v-->. A deeper lattice keeps more atoms. It lowers ⟨n⟩ on the D1 line and raises it in the design to build now, for which 0.5 W per beam is a good choice.
 
-## What sets the two powers
+## The two powers in the apparatus
 
 ![The returned fraction of the light against its coupling into the fiber, and the depth of the lattice against the power of its beams](images/fig1_powers.png)
 
@@ -30,7 +30,7 @@ The depth of the lattice grows as $`P`$ and the axial frequency as $`P^{1/2}`$ (
 
 *__Fig. 16.2. The clouds against the returned light.__ (a) ⟨n⟩ between 7 and 10 ms and (b) the atoms lost. Filled markers have the settings searched again at each R. Open markers keep those of the design, with the index of the EOM adjusted to the same probe.*
 
-With half of the returned light ⟨n⟩ of the design to build now rises by <!--v:rise_R25_held-->62 ± 5<!--/v--> percent at its settings and by <!--v:rise_R25-->43 ± 4<!--/v--> percent after a new search. At R = 0.15 it reaches <!--v:n_d2_tone_R0.15-->0.061<!--/v-->, four times below the value measured with Raman sideband cooling in a fiber. Without a pump the D1 line stays at <!--v:n_d1_R0.25-->0.020<!--/v--> at R = 0.25 and rises to <!--v:n_d1_R0.15-->0.022<!--/v--> at R = 0.15.
+With half of the returned light ⟨n⟩ of the design to build now rises by <!--v:rise_R25_held-->62 ± 5<!--/v--> percent at its settings and by <!--v:rise_R25-->43 ± 4<!--/v--> percent after a new search, to <!--v:n_d2_tone_R0.25-->0.051<!--/v-->. At R = 0.15 it reaches <!--v:n_d2_tone_R0.15-->0.061<!--/v-->, four times below the value measured with Raman sideband cooling in a fiber. Without a pump the D1 line stays at <!--v:n_d1_R0.25-->0.020<!--/v--> at R = 0.25 and rises to <!--v:n_d1_R0.15-->0.022<!--/v--> at R = 0.15.
 
 ![The cloud of the design at low returned light, with one repumper at a time at its power for the design](images/fig3_cause.png)
 
@@ -52,7 +52,7 @@ The excited level of the D1 line has no tensor light shift. Its cloud without a 
 
 A lattice of 0.5 W per beam is therefore close to the best choice for the design to build now. It loses few atoms, and its ⟨n⟩ is close to the lowest.
 
-## How the settings move
+## The searched settings
 
 With less returned light one setting of the D2 cloud moves far, the two-photon detuning δ_eff (Fig. 16.5d). It falls from <!--v:deff_d2_tone_0-->+4<!--/v--> kHz at R = 0.5 to <!--v:deff_d2_tone_R0.08-->−45<!--/v--> kHz at R = 0.08. The detuning Δ and the ratio of the Rabi frequencies stay within one step of the search. Without a pump the D1 line keeps its settings, so that a change of R asks for no new calibration there.
 

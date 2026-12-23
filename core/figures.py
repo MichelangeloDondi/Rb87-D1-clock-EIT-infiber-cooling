@@ -187,6 +187,40 @@ def opposite_scheme(ax, problem, s, ratio=0.1):
     return {tones[a.tone].name: (dr.tags[i], -tones[a.tone].q, tones[a.tone].direction) for i, a in enumerate(dr.arrows)}
 
 
+def stretched_scheme(ax, problem, x, least=0.01, ground=((1, 1), (2, 1), (2, 2))):
+    """on ax the stretched pair of core.stretched at the coordinates x: the sublevels ground, by default the three that |2',+2> feeds, the excited sublevels that light from them
+    reaches, and the probe and the control with every component of their polarization about the field that carries more than the share least of their intensity, every arrow of
+    one width"""
+    from . import d1, stretched as ST, structure
+    s, sc = problem.settings(x), problem.scheme
+    S, turn = problem.tilted(s.B_G, s.tilt).S, d1.wigner_d1(s.tilt)
+    keep = {("ground",) + tuple(g) for g in ground} | {("excited", F, m) for F, m in (structure.STATES if problem.line == "D1" else structure.STATES_D2) if m >= 0}
+    shown, drawn = [], list(zip(s.fixed[:2], ((sc.ground[1], sc.excited), (sc.ground[0], sc.excited))))
+    if problem.pump is not None:                                       # the weak line of a second drive of the EOM, on its own transition alone
+        drawn.append((s.fixed[4], problem.pump[:2]))
+        keep.add(("ground",) + tuple(problem.pump[0]))
+    for t, (g, e) in drawn:
+        light = (1.0, t.opposite)
+        pol = {q: float(np.real(light[0] * turn[q + 1, 2] + light[1] * turn[q + 1, 0])) for q in (-1, 0, 1)}
+        total = sum(v ** 2 for v in pol.values())
+        shown.append(LS.Tone(t.name, t.f_MHz, {q: v for q, v in pol.items() if v ** 2 > (least if t.name != "dark-state pump" else 0.5) * total}, t.rabi0_MHz, (g, e)))
+    with LS.line(problem.line):
+        lv = LS.levels(S.B_G, S.U_MHz, keep=keep, blocks=[dict(ground=sc.ground, excited=(sc.excited,))])
+        dr = LS.draw(ax, lv, shown, S.B_G, S.U_MHz, one_width=True, hf_gap=0.5)
+    dr.panel_label.remove()
+    for l, ket in dr.kets.items():
+        ket.set_path_effects([LS.matplotlib.patheffects.withStroke(linewidth=2.2, foreground="white")])      # legible where an arrow passes behind it
+        ket.set_zorder(9)
+        if l.block == "excited":
+            ket.set_x(ket.get_position()[0] + 0.09)                       # off the virtual levels of the sublevel on its left
+    for i, a in enumerate(dr.arrows):                                      # the letters of the weak line stand beside its virtual levels, off the arrows that cross it
+        if shown[a.tone].name == "dark-state pump":
+            text, bar = dr.tag_texts[dr.tags[i]], LS.bar_of(dr, a)
+            text.set(position=(a.e.m + 0.37, float(np.mean(bar.get_ydata()))), ha="center", va="center")
+    ax.spines["bottom"].set_position(("outward", 9))                       # below the names of the sublevels
+    return dr
+
+
 def manifold_scheme(problem, s, images, sources, name="fig1_scheme", internal=None, table_apart=False, annotations=None, zoom_marks=(),
                     annotation_meaning=None):
     """the figure of scheme_drawing(), saved; with table_apart the scheme without its table, whose figure is not saved. annotation_meaning

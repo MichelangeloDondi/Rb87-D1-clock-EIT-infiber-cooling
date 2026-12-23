@@ -2,6 +2,10 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. A result that a release changes stands here with its old and its new value.
 
+## 1.5.0
+
+Chapter 17 cools a stretched pair of sublevels in a tilted field. On the D2 line its cloud reaches a third of the ⟨n⟩ of the design to build now. No result of the earlier chapters changes.
+
 ## 1.4.0
 
 Chapter 16 follows the clouds with less returned light and in weaker and deeper lattices. No result changes.
@@ -12,11 +16,11 @@ Chapter 15 holds the Raman thermometry, with the spectra of both lines. No resul
 
 ## 1.2.0
 
-The theory follows atoms across the core, with one and two probe tones. A map of 108 settings around the design to build now finds no colder cloud. No result changes.
+The theory follows atoms across the core, with one and two probe tones. No result changes.
 
 ## 1.1.0
 
-Chapter 14 finds how pure the polarization must be, an extinction ratio of about 20 dB for the design to build now. The clouds also start from twice the default temperatures.
+Chapter 14 finds how pure the polarization must be, an extinction ratio of about 20 dB for the design to build now.
 
 Chapter 11 searches the cloud of the D2 line near zero field again, with the whole tensor light shift. Its ⟨n⟩ changes from (7.45 ± 0.13) × 10⁻² to (6.02 ± 0.12) × 10⁻². The atoms in |1,0⟩ change from 75 to 37 percent. No other result of chapters 1 to 13 changes.
 

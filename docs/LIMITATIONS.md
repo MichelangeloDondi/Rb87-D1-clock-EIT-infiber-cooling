@@ -14,7 +14,7 @@ One atom on the axis of the D1 line cools from ⟨n⟩ = <!--v:concept_nstart-->
 
 ### Levels near F′ = 2
 
-On the D2 line the levels F′ = 1 and F′ = 3 lie 157 and 267 MHz from F′ = 2, against 817 MHz on the D1 line. The cooling light excites the dark state through them ([chapter 11](../chapters/11_d2_line/README.md#single-levels-and-the-tensor-light-shift)).
+On the D2 line the levels F′ = 1 and F′ = 3 lie 157 and 267 MHz from F′ = 2, against 817 MHz on the D1 line. The cooling light excites the dark state through them ([chapter 11](../chapters/11_d2_line/README.md#single-levels-and-the-tensor-light-shift)). A stretched pair avoids them, and its D2 cloud is as cold as its D1 cloud ([chapter 17](../chapters/17_stretched_pair/README.md)).
 
 ### Atoms in |1,0⟩
 
@@ -34,7 +34,7 @@ Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahert
 
 ### Light across the core
 
-In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. Two or three tones on the AOM would follow the light shift across the core ([planned](planned/37_two_aom_tones.md)). Beams with flat profiles would make it uniform ([planned](planned/22_flat_one_beam.md)).
+In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. Two or three tones on the AOM would follow the light shift across the core ([planned](planned/37_two_aom_tones.md)). Beams with flat profiles would make it uniform ([planned](planned/23_flat_one_beam.md)).
 
 ### Field noise
 
@@ -78,7 +78,7 @@ The backward beam returns the fraction R of the forward power. Every optimum of 
 R = 0.85 \times 0.85 \times 0.70 = 0.51
 ```
 
-None of the three has been measured with the cooling light. The fiber in the vacuum chamber transmitted about 20 percent of the 1064 nm light at the last measurement, both couplings included. If one coupling caused all of this loss, R would be 0.14. [Chapter 16](../chapters/16_light_powers/README.md) follows the clouds down to R = 0.08. A probe separated from the control before the fiber needs no back-reflection ([planned](planned/25_separated_probe_control.md)).
+None of the three has been measured with the cooling light. The fiber in the vacuum chamber transmitted about 20 percent of the 1064 nm light at the last measurement, both couplings included. If one coupling caused all of this loss, R would be 0.14. [Chapter 16](../chapters/16_light_powers/README.md) follows the clouds down to R = 0.08. A probe separated from the control before the fiber needs no back-reflection ([planned](planned/26_separated_probe_control.md)).
 
 ### Polarization purity
 
@@ -94,7 +94,7 @@ The two lattice beams are linearly polarized and parallel, so that their light h
 
 ### Mode profiles
 
-Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. Light in higher-order modes of a lattice beam would change the depth from site to site. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md)). Planned chapters take the [measured mode](planned/21_measured_mode.md) and [flat profiles](planned/22_flat_one_beam.md).
+Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. Light in higher-order modes of a lattice beam would change the depth from site to site. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md)). Planned chapters take the [measured mode](planned/22_measured_mode.md) and [flat profiles](planned/23_flat_one_beam.md).
 
 ## Cloud selection in chapters 8 to 10
 

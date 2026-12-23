@@ -8,9 +8,9 @@ I designed and built a 1064 nm optical conveyor belt to transport ⁸⁷Rb atoms
 
 *__Fig. 1. EIT cooling of ⁸⁷Rb atoms in the fiber lattice.__ (a) The control (+z, σ⁻) and the probe (−z, σ⁺) run along the fiber and the magnetic field B. The atoms sit in the sites of the lattice, at different distances r from the axis. (b) The computed excitation of the probe for one atom on the axis. The transition n = 1 → 0 samples it at +<!--v:concept_sideband-->299<!--/v--> kHz and cools. Its reverse heats and is <!--v:concept_ratio-->834<!--/v--> times weaker ([chapter <!--v:concept_chapter-->7<!--/v-->](chapters/07_f1_interference/README.md#the-two-paths-of-each-λ-system)). (c) ⟨n⟩ of the moving cloud against time for the three designs of Fig. 2.*
 
-The design to build now cools on the D2 line, the line of our 780 nm lasers (Fig. 2a). One laser, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM) make all its cooling light. [Quantum trajectories](chapters/13_second_drive/README.md) of the moving cloud predict a mean axial occupation **⟨n⟩ ≈ <!--v:design_round-->0.04<!--/v--> after 10 ms** with pure circular light. At an extinction ratio of 20 dB it is about <!--v:design_20_round-->0.05<!--/v--> ([chapter 14](chapters/14_polarization/README.md)). Inside a hollow-core fiber the measured benchmark is 0.25, reached by Raman sideband cooling of ⁸⁵Rb ([experiment](docs/APPLICATIONS.md#comparison-with-measured-raman-sideband-cooling)).
+The design to build now cools on the D2 line, the line of our 780 nm lasers (Fig. 2a). One laser, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM) make all its cooling light. [Quantum trajectories](chapters/13_second_drive/README.md) of the moving cloud predict a mean axial occupation **⟨n⟩ ≈ <!--v:design_round-->0.04<!--/v--> after 10 ms** with pure circular light. At an extinction ratio of 20 dB it is about <!--v:design_20_round-->0.05<!--/v--> ([chapter 14](chapters/14_polarization/README.md)). Inside a hollow-core fiber the measured benchmark is 0.25, reached by Raman sideband cooling of ⁸⁵Rb ([experiment](docs/APPLICATIONS.md#comparison-with-measured-raman-sideband-cooling)). With the same laser and modulators a stretched pair of sublevels reaches about <!--v:st_round_D2-->0.013<!--/v-->, in a field that must hold to 10 mG ([comparison](#comparison-of-four-configurations)).
 
-The prediction covers the atoms on bound orbits, <!--v:c9_kept-->51.7<!--/v--> percent of the thermal cloud, and <!--v:design_ground-->93 percent<!--/v--> of them end trapped in the axial ground level. The unmeasured properties of the fiber and of the light move ⟨n⟩ by 10 to 60 percent ([main assumptions](#main-assumptions)).
+The prediction covers the atoms on bound orbits, <!--v:c9_kept-->51.7<!--/v--> percent of the thermal cloud, and <!--v:design_ground-->93 percent<!--/v--> of them end trapped in the axial ground level. The unmeasured properties of the fiber and of the light move ⟨n⟩ by 10 to 60 percent ([comparison](#comparison-of-four-configurations)).
 
 The D1 line is the model system (Fig. 2b), since its two excited hyperfine levels give the simplest level schemes. It also cools best. The long-term design therefore cools on this line and uses 780 nm light for the pump and the thermometry (Fig. 2c). It reaches ⟨n⟩ = <!--v:design_later-->(2.1 ± 0.1) × 10⁻²<!--/v--> at 3.23 G ([chapter 12](chapters/12_pump_laser/README.md)) and needs a further laser at 795 nm.
 
@@ -67,11 +67,11 @@ The fiber in the vacuum chamber is about 1.5 m long. I designed and characterize
 
 ## Predicted clouds
 
-Chapters 11 to 13 follow the moving cloud on both lines, without a pump and with each of two pumps (Fig. 11). On the D2 line near zero field <!--v:d2_zero-->37<!--/v--> percent of the atoms end in |1,0⟩. The second tone on the EOM returns them to the clock pair at 3.23 G, and ⟨n⟩ falls from <!--v:d2_cloud-->(6.0 ± 0.1) × 10⁻²<!--/v--> to <!--v:design_now-->(3.9 ± 0.1) × 10⁻²<!--/v-->. An error of a gauss in the field along the fiber then changes it by at most <!--v:design_field-->8<!--/v--> percent. A stray field across the fiber must be canceled to about a tenth of a gauss ([tolerance](chapters/13_second_drive/README.md#tolerance-to-the-field)).
+Chapters 11 to 13 follow the moving cloud on both lines, without a pump and with each of two pumps, and chapter 17 takes a stretched pair (Fig. 11). On the D2 line near zero field <!--v:d2_zero-->37<!--/v--> percent of the atoms end in |1,0⟩. The second tone on the EOM returns them to the clock pair at 3.23 G, and ⟨n⟩ falls from <!--v:d2_cloud-->(6.0 ± 0.1) × 10⁻²<!--/v--> to <!--v:design_now-->(3.9 ± 0.1) × 10⁻²<!--/v-->. An error of a gauss in the field along the fiber then changes it by at most <!--v:design_field-->8<!--/v--> percent. A stray field across the fiber must be canceled to about a tenth of a gauss ([tolerance](chapters/13_second_drive/README.md#tolerance-to-the-field)).
 
-![The mean axial occupation and the survival of eight predicted clouds](images/clouds.png)
+![The mean axial occupation and the survival of ten predicted clouds](images/clouds.png)
 
-*__Fig. 11. The predicted clouds after 10 ms of cooling.__ (a) ⟨n⟩ of all the atoms still trapped, ⟨n⟩ of those in |1,−1⟩ and the value that a Raman pulse on them reads. (b) The share of the atoms that end trapped in the axial ground level. Every cloud starts at 200/30 µK (radial/axial).*
+*__Fig. 11. The predicted clouds after 10 ms of cooling.__ (a) ⟨n⟩ of all the atoms still trapped, and of those that a Raman pulse addresses, in |1,−1⟩ or for the stretched pair in |1,+1⟩. The open markers give the value that the pulse reads. (b) The share of the atoms that end trapped in the axial ground level. Every cloud starts at 200/30 µK (radial/axial).*
 
 A Raman pulse from one further laser near 781 nm can test these predictions inside the fiber ([chapter 15](chapters/15_raman_thermometry/README.md)). It addresses the atoms in |1,−1⟩ and reads <!--v:th_clouds_now-->0.7<!--/v--> times the ⟨n⟩ of the D2 design. The next measurements are the transport of the atoms into the core and their number and temperature there ([experimental steps](docs/APPLICATIONS.md#experimental-steps)).
 
@@ -83,17 +83,19 @@ One atom on the axis of the D1 line cools to ⟨n⟩ = <!--v:concept_n10-->5.2 �
 
 *__Fig. 12. What raises ⟨n⟩ and what removes it.__ The factor of each source on ⟨n⟩ after 10 ms, for one atom on the axis. The second bar compares the moving cloud with this atom, and the brown bar the D2 line with the D1 line near zero field. The factors do not multiply.*
 
-## Main assumptions
+## Comparison of four configurations
 
-Several properties of the loaded fiber are not yet measured. Fig. 13 changes each of them in turn. The returned power weighs most on the design to build now. With half of it ⟨n⟩ rises by <!--v:tone_R25_d2-->59<!--/v--> percent, and by <!--v:lp_rise_R25-->43<!--/v--> percent once the settings are searched again ([chapter 16](chapters/16_light_powers/README.md)). The model system asks for the purest light, and an extinction ratio of 20 dB raises its ⟨n⟩ by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v--> ([chapter 14](chapters/14_polarization/README.md)). [Limitations](docs/LIMITATIONS.md#main-assumptions) gives a test of each assumption.
+The energy of the clock pair hardly moves with the field. A stretched pair, |1,+1⟩ and |2,+1⟩, gives this up and cools further on both lines ([chapter 17](chapters/17_stretched_pair/README.md)). Both beams are then σ⁺. On the D2 line the field is <!--v:st_field_D2-->29<!--/v--> G at <!--v:st_angle_D2-->11<!--/v-->° from the fiber. With the laser and the modulators of the design to build now the cloud reaches ⟨n⟩ = <!--v:st_n_D2-->(1.3 ± 0.1) × 10⁻²<!--/v-->. This is <!--v:st_gain_D2-->3.1<!--/v--> times colder, and ⟨n⟩ falls to <!--v:st_n3_D2-->0.023<!--/v--> within 3 ms.
 
-![The change of the mean axial occupation when one assumption on the apparatus or on the start changes](images/assumptions.png)
+Fig. 13 changes one condition of the apparatus at a time and holds every setting. The stretched pair hardly needs the returned light, but its field must hold to about 10 mG. The clock pair with the second EOM tone tolerates an error of a gauss and needs the returned light. With half of it ⟨n⟩ rises by <!--v:tone_R25_d2-->59<!--/v--> percent, and by <!--v:lp_rise_R25-->43<!--/v--> percent once the settings are searched again ([chapter 16](chapters/16_light_powers/README.md)). An extinction ratio of 20 dB raises ⟨n⟩ of the D1 line without a pump by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v--> ([chapter 14](chapters/14_polarization/README.md)). [Limitations](docs/LIMITATIONS.md#main-assumptions) gives a test of each assumption.
 
-*__Fig. 13. The weight of each assumption.__ ⟨n⟩ of the moving cloud over its value for the design when one assumption changes, (a) for the design to build now and (b) for the model system. The numbers at the right give the atoms lost ([details](docs/LIMITATIONS.md#the-mode-radius-the-lattice-and-the-start)).*
+![The mean axial occupation of four configurations against the error of the field, the purity of the light, the returned light and the power of the lattice](images/comparison.png)
+
+*__Fig. 13. The clock pair and the stretched pair on both lines.__ ⟨n⟩ of the moving cloud with every setting held, (a) in a field that errs and (b) in light of a finite purity. Then (c) with less returned light and (d) in a weaker or deeper lattice. Of two signs or phases the worse one is drawn.*
 
 ## Chapters
 
-The theory and <!--v:done_count-->sixteen<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
+The theory and <!--v:done_count-->seventeen<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](images/chapters.png)
 
@@ -116,9 +118,9 @@ The theory and <!--v:done_count-->sixteen<!--/v--> chapters are done. Each chapt
 
 [11. The D2 line](chapters/11_d2_line/README.md) · [12. Optical pumping with an additional laser](chapters/12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](chapters/13_second_drive/README.md) · [14. Polarization purity](chapters/14_polarization/README.md)
 
-**Part V. The cloud in the laboratory.** A Raman pulse reads the clouds of both lines. The returned light and the lattice then take the powers that an apparatus may give.
+**Part V. The cloud in the laboratory.** A Raman pulse reads the clouds of both lines. The returned light and the lattice then take the powers that an apparatus may give. A second pair of sublevels, in a tilted field, cools further.
 
-[15. Raman thermometry](chapters/15_raman_thermometry/README.md) · [16. Returned light and lattice power](chapters/16_light_powers/README.md)
+[15. Raman thermometry](chapters/15_raman_thermometry/README.md) · [16. Returned light and lattice power](chapters/16_light_powers/README.md) · [17. A stretched pair in a tilted field](chapters/17_stretched_pair/README.md)
 <!-- end chapters -->
 
 The [planned chapters](docs/planned/README.md) add the effects that the model still omits and compare other cooling schemes.
@@ -149,7 +151,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.4.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.5.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

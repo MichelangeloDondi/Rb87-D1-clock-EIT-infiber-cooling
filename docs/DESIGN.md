@@ -42,7 +42,7 @@ A cloud cools worse than one atom on the axis, since its atoms sample the light 
 
 The model treats the atoms as independent, although a site may hold several of them. With two atoms in a site, one atom collides once in <!--v:pair_thermal-->0.25<!--/v--> s at 200/30 µK and in <!--v:pair_ground-->0.12<!--/v--> s in the axial ground state. The latter is <!--v:pair_factor-->12<!--/v--> times the 10 ms of the cooling. With four atoms these times are <!--v:pair4_thermal-->0.08<!--/v--> and <!--v:pair4_ground-->0.04<!--/v--> s. They follow from the scattering length of about 100 a₀ [van Kempen 2002] and upper bounds for the speed and the density ([`core/trap.py`](../core/trap.py)). The model also leaves out collisions assisted by the cooling light.
 
-Our group studies two ways to improve the axial cooling of a cloud. A lattice in the LP02 mode has a narrower central lobe, which holds the atoms where the cooling light varies little ([planned](planned/27_lattice_lp02.md)). We also observed flat-topped profiles of the guided light at 96 to 97 percent transmission ([Fig. 7 of the README](../README.md#apparatus)). Such profiles would make the lattice and the cooling light nearly uniform across the core. A flat top may also hold higher modes, which vary from site to site, so that its mode content must be measured first.
+Our group studies two ways to improve the axial cooling of a cloud. A lattice in the LP02 mode has a narrower central lobe, which holds the atoms where the cooling light varies little ([planned](planned/28_lattice_lp02.md)). We also observed flat-topped profiles of the guided light at 96 to 97 percent transmission ([Fig. 7 of the README](../README.md#apparatus)). Such profiles would make the lattice and the cooling light nearly uniform across the core. A flat top may also hold higher modes, which vary from site to site, so that its mode content must be measured first.
 
 ## Transition
 
@@ -68,7 +68,7 @@ The [planned chapter on ⁸⁵Rb](planned/33_rb85.md) weighs the simpler light a
 
 ## Lattice wavelength
 
-At 1064 nm narrow-linewidth lasers of several watts are relatively cheap, and the hollow-core fiber guides the light with little loss ([apparatus](APPARATUS.md)). The wavelength lies far to the red of both D lines. There the lattice light scatters little and shifts the two clock states almost equally. A wavelength between 820 and 900 nm would give a deeper site per unit power and a smaller Lamb–Dicke parameter, with more scattering and larger differential light shifts ([planned](planned/28_shorter_lattice_wavelength.md)).
+At 1064 nm narrow-linewidth lasers of several watts are relatively cheap, and the hollow-core fiber guides the light with little loss ([apparatus](APPARATUS.md)). The wavelength lies far to the red of both D lines. There the lattice light scatters little and shifts the two clock states almost equally. A wavelength between 820 and 900 nm would give a deeper site per unit power and a smaller Lamb–Dicke parameter, with more scattering and larger differential light shifts ([planned](planned/29_shorter_lattice_wavelength.md)).
 
 ## Ground states
 
@@ -132,7 +132,7 @@ Co-propagating beams have k_p − k_c ≈ 0, so that the dark state does not cou
 
 ## Control and probe power allocation
 
-The strong control drives |2,+1⟩ → |2′,0⟩ and the weak probe |1,−1⟩ → |2′,0⟩. The dark state is therefore mostly |1,−1⟩. The transition of the control has the dipole factor 1/4 against 1/12 for that of the probe, so that the same Rabi frequency needs a third of the power. The control is also the carrier of the forward beam, which has the full power, while the backward beam returns at most half of it. The planned chapter on [stretched states and swapped roles](planned/30_stretched_swapped.md) compares the swapped assignment with its own settings.
+The strong control drives |2,+1⟩ → |2′,0⟩ and the weak probe |1,−1⟩ → |2′,0⟩. The dark state is therefore mostly |1,−1⟩. The transition of the control has the dipole factor 1/4 against 1/12 for that of the probe, so that the same Rabi frequency needs a third of the power. The control is also the carrier of the forward beam, which has the full power, while the backward beam returns at most half of it. The planned chapter on the [swapped roles](planned/30_swapped_roles.md) compares the other assignment with its own settings.
 
 ## A vertical fiber
 
@@ -158,7 +158,7 @@ The tones are phase coherent by construction, as the dark state requires, and no
 
 The price is that the tones are tied together through f_EOM, f_A and R. Nearly every search ends at the bound R = 0.5. R has not been measured in the apparatus ([limitations](LIMITATIONS.md#back-reflection)). The default optima of chapters 4 to 10 place the radio frequency of the AOM between <!--v:aom_rf_low-->450<!--/v--> and <!--v:aom_rf_high-->492<!--/v--> MHz. On the D2 line it lies near 100 MHz.
 
-Other optics separate the probe from the control before the fiber, and each beam then enters its own end. They free the powers and the detunings of the two beams at the cost of separate repumpers. [Optics on the fiber axis](OPTICS.md) computes one such separation, and a [planned chapter](planned/25_separated_probe_control.md) compares six.
+Other optics separate the probe from the control before the fiber, and each beam then enters its own end. They free the powers and the detunings of the two beams at the cost of separate repumpers. [Optics on the fiber axis](OPTICS.md) computes one such separation, and a [planned chapter](planned/26_separated_probe_control.md) compares six.
 
 - An EOM driven at the first zero of J₀, β ≈ 2.405, leaves no carrier on one branch of a split laser. The microwave power must be held at the zero.
 - A fiber Bragg grating after the EOM reflects the carrier toward one end of the fiber and transmits the sideband toward the other. It must be stabilized against temperature and strain.
@@ -187,7 +187,7 @@ From chapter 4 on the model keeps the carrier and the upper first-order sideband
 \frac{P_n}{P} = J_n(\beta)^2
 ```
 
-of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/18_modulator_sidebands.md) adds them with their phases.
+of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/19_modulator_sidebands.md) adds them with their phases.
 
 ## Transverse magnetic field
 
@@ -205,15 +205,15 @@ In every case several Λ systems share the excited sublevels. A model would need
 
 ## Stretched states
 
-The excited sublevel |2′,+2⟩ of the D1 line has no partner in F′ = 1, which ends at m′ = +1. A Λ system through it therefore has a single excited state and an exact dark state. Its probe drives |1,+1⟩ and its control one of two sublevels of F = 2, and the field direction decides which.
-
-With the field along the fiber the control must drive σ⁺ from |2,+1⟩. Both beams then pump every sublevel toward m = +2, and |2,+2⟩ collects the atoms and stops the cooling. A third tone with a σ⁻ component or a tilt of the field must empty it. With the field across the fiber a control along the field drives π from |2,+2⟩, and a probe across it drives σ⁺ from |1,+1⟩. No sublevel is dark to both beams, so that two tones suffice. The three transitions have the dipole factors
+The excited sublevel |2′,+2⟩ is the only one that σ⁺ light reaches from |1,+1⟩, on either line. A Λ system through it leaves the main component of its dark state exposed to nothing. Its probe drives |1,+1⟩, and its control one of two sublevels of F = 2. The direction of the field decides which. On the D1 line the three transitions have the dipole factors
 
 ```math
 |1,+1\rangle: \tfrac12\ (\sigma^+), \qquad |2,+2\rangle: \tfrac13\ (\pi), \qquad |2,+1\rangle: \tfrac16\ (\sigma^+).
 ```
 
-Both stretched pairs move with the field about as fast as the second Λ system of the clock scheme (Fig. 3). The [planned chapter on the transverse stretched Λ system](planned/29_transverse_stretched.md) computes this scheme.
+With the field near the fiber both beams are σ⁺ and the control drives |2,+1⟩. They pump every sublevel toward m = +2, and |2,+2⟩ collects the atoms. A tilt of the field by some ten degrees gives the control a π part, which empties |2,+2⟩. With the field across the fiber the control drives |2,+2⟩ with π light. Every beam along the fiber then has σ⁺ and σ⁻ parts of almost equal strength, and the atoms spread over more sublevels.
+
+[Chapter 17](../chapters/17_stretched_pair/README.md) computes both. The pair near the fiber cools better, and on both lines it cools the cloud further and faster than the clock pair. Its price is the field. Its two-photon resonance moves by 1.40 kHz/mG, as that of the second Λ system of the clock scheme does (Fig. 3).
 
 ## References
 

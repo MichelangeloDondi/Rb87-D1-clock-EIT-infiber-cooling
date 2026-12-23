@@ -1,0 +1,439 @@
+"""The computations of chapter 17. Each stage writes a file in results/, which plots.py and checks.py read:
+
+    python run.py axis          results/axis.json       one atom on the axis against the angle between the field and the fiber, with the settings searched at each angle,
+                                                        for both stretched pairs of core.stretched and for the clock pair in a field along the fiber
+    python run.py field         results/field.json      the same atom with the pair along the fiber against the field, with the settings searched at each field
+    python run.py weak          results/weak.json       the same atom below 10 G at fixed settings, with the tones on the pair, in the coherent and in the block model
+    python run.py light         results/light.json      the same atom at the best settings of the pair along the fiber and of the clock pair against the purity of the light
+    python run.py search        results/search.json     rounds of a search of the moving cloud (core.ensemble.search_rounds) from the settings of the axis
+    python run.py refine        results/search.json     further rounds for the pair along the fiber, at f_A = AOM_MHZ in the model of the final clouds
+    python run.py final         results/final.json      the clouds at the end of the search, from the home sublevel and from an even spread over the ground sublevels
+    python run.py tolerance     results/tolerance.json  the same clouds in a field whose magnitude or angle errs, and in light of a finite purity, while every tone is held
+    python run.py second_line   results/second_line.json  the cloud on the D2 line without and with the weak line of the second drive of the EOM
+    python run.py numerics      results/numerics.json   the cloud of the pair along the fiber with one numerical parameter finer at a time
+    python run.py strength      results/strength.json   the clouds of the pair along the fiber on both lines against the field, in the model of the final clouds
+    python run.py weaker        results/weaker.json     the cloud of the D2 line searched again in two weaker fields
+    python run.py lattice       results/lattice.json    the clouds of both lines against the power of the lattice beams
+    python run.py headline      results/headline.json   the cloud of the D2 line, for the first page
+    python run.py reading       results/reading.json    what the Raman pulse of chapter 15 reads on the final clouds
+    python run.py clouds        results/clouds.json     the clouds of the pair along the fiber in other fields, each searched from the settings of the best one
+
+A stage for one pair alone is written search:along. Every part is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes
+(default 10)."""
+import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+import json
+import subprocess
+import sys
+from multiprocessing import Pool
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+import config                                                      # noqa: E402
+
+config.TRAP_POWER_W = float(os.environ.get("LATTICE_POWER_W", config.TRAP_POWER_W))      # of each lattice beam in this process and in its workers (stage lattice)
+import numpy as np                                                 # noqa: E402
+from core import d1, ensemble as EN, keep, lindblad as LB, optimize as O, parameters as par, search as SE, stretched as ST          # noqa: E402
+
+RESULTS, UNITS = os.path.join(HERE, "results"), os.path.join(HERE, "units")
+CLOUD10 = os.path.join(os.path.dirname(HERE), "10_trajectories", "results")
+WORKERS = int(os.environ.get("RUN_WORKERS", "10"))
+CAMPAIGN = "chapter 17"
+PAIRS = ("along", "D2 along", "across", "normal")                  # of the clouds: the first pair on both lines, the second one at its best angle, and the second one in a
+SCHEME, LINE = {"normal": "across", "D2 along": "along"}, {"D2 along": "D2"}      # field near the normal to the fiber, at LEAST_DEG or more from the axis
+CLOUD13 = os.path.join(os.path.dirname(HERE), "13_second_drive", "results")
+PUMP = {"D2 along": ((1, -1), (0, 0), -15.0, 0.4)}                 # a weak line of a second drive of the EOM (core.stretched): its transition, its detuning on the axis and its
+                                                                   # reduced Rabi frequency (MHz). It empties |1,-1>, which no other tone reaches on the D2 line
+ANGLES = {"along": (3.0, 5.0, 7.0, 10.0, 14.0, 20.0, 30.0), "across": (30.0, 40.0, 50.0, 60.0, 70.0, 80.0), "across, linear": (70.0, 80.0, 90.0), "clock": (0.0,)}      # of the field
+                                                                   # from the fiber axis, degrees, for the schemes of core.stretched
+LEAST_DEG = {"normal": 60.0}
+FIRST = {"D2 along": (-1000.0, -30.0, 10.0)}                       # f_A, the field and its angle where the search of a cloud starts, in place of those on the axis: on the D2
+                                                                   # line the probe empties |1,0> fastest between -25 and -35 G at every distance from the axis
+HOME = (1, 1)                                                      # the sublevel in which the atoms start and end, the mirror of |1,-1> of the clock pair
+home = lambda pair: (1, -1) if pair == "clock" else HOME
+FROM = (1.7, -1.35, 0.0, 10.0)                                     # where the searches on the axis start: Delta, the ratio, epsilon and delta_eff, with each of
+AOM_MHZ = -400.0                                                   # f_A of the final clouds, of a modulator near 200 MHz. Neither repumper acts on this pair, and the searches move
+                                                                   # f_A as far away as their bounds allow, for a gain of 10 to 20 percent on the axis
+FROM_AOM_MHZ, FROM_G = (900.0, -1000.0), (3.0, 25.0, -3.0, -25.0)  # these shifts, which bring the F = 1 repumper near F' = 1 or far from it, and of these fields
+CLOCK_G = (0.06, -0.06)                                            # the clock pair cools near zero field as well (chapter 7)
+AXIS_STEPS = (0.08, 0.12, 6.0, 8.0, 15.0, 0.0, 0.2, 0.0)           # the field steps by a fifth of itself
+AXIS_FREE = (0, 1, 2, 3, 4, 6)
+FIELD_MIN_G = 1.5                                                  # of the searches: below it the Zeeman splitting meets the axial frequency (stage field)
+FIELDS_G = tuple(round(float(b), 3) for b in sorted({*np.geomspace(0.1, 10.0, 25), *np.arange(0.3, 1.0, 0.04)}))
+NUMERICS = dict(EN.FAST, levels=16, nodes=40, batch=550)
+STEPS = (0.08, 0.1, 20.0, 15.0, 12.0, 0.0, 0.2, 3.0)               # of a round of the search of the cloud: Delta, the ratio, epsilon, delta_eff, f_A, R, the field, which
+SEARCHED = (0, 1, 2, 3, 4, 6, 7)                                   # steps by a fifth of itself, and its angle. Those that move
+QUICK = dict(EN.FAST, batch=550)                                   # of the searches of the cloud, in the block model
+SEARCH_COUNT, FINAL_COUNT, ROUNDS = 1100, {"D1": 4400, "D2": 2200}, 4
+FIELD_ERRORS_MG = (-20.0, -10.0, 10.0, 20.0)
+CLOUD_R = (0.25, 0.08)                                             # the returned fractions of the stage tolerance beside that of the searches
+CLOUD_PURITY_DB, CLOUD_FIELDS_G = (20.0, 10.0), (-3.0, -10.0, -25.0, -65.0)      # of the stages tolerance and clouds. The last field lies beyond the 50 G of the searches
+ANGLE_ERRORS_DEG = (-4.0, 4.0)
+
+
+def problem(pair, quick=False, **errors):
+    """the problem of a cloud: with every coherence and the line of PUMP, or for the searches the block model, on the D2 line with the diagonal part of the tensor light shift"""
+    line = LINE.get(pair, "D1")
+    errors.setdefault("pump", None if quick else PUMP.get(pair))
+    return ST.StretchedProblem(SCHEME.get(pair, pair), line, "diagonal" if quick and line == "D2" else None, coherent=not quick, **errors)
+
+
+def short(s):
+    """the numbers of a cloud, with the axial levels of its atoms in the home sublevel in each ring of the core, which the Raman pulse of chapter 15 reads"""
+    own = s["ground"]["%d,%+d" % HOME]
+    return dict({k: s[k] for k in ("n_window", "sem_window", "n_10ms", "sem", "lost_10ms", "P0", "photons", "n_t", "sem_t", "times_us")},
+                ground={g: q["pop"] for g, q in s["ground"].items()}, n_ground={g: q["n"] for g, q in s["ground"].items()}, share_home=own["pop"], n_home=own["n"],
+                joint_home=[[float("%.3g" % v) for v in ring] for ring in s["joint"]["%d,%+d" % HOME]])
+
+
+def _log_n(p, x):
+    """log <n> of one atom on the axis, or infinity where the model refuses the settings or its solver fails"""
+    try:
+        return float(np.log(ST.on_axis(p, x, state=home(p.scheme.name))["n_10ms"])) if p.accepts(x) else np.inf
+    except LB.SolverError:
+        return np.inf
+
+
+def _axis(job):
+    """the search from one start in the block model, whose generator is eight times faster, and the coherent model where it ends"""
+    pair, angle, f_A, B = job
+    p, steps = ST.StretchedProblem(pair, coherent=False), np.array(AXIS_STEPS)
+    (p.lower if B > 0 else p.upper)[6] = np.sign(B) * (FIELD_MIN_G if abs(B) > FIELD_MIN_G else 0.2 * abs(B))
+    steps[6] *= abs(B)
+    x, value, record = SE.model_search(lambda y: _log_n(p, y), list(FROM) + [f_A, np.log10(par.R_MAX), B, angle], steps, p.lower, p.upper, rounds=10, tol=0.03, free=AXIS_FREE)
+    return dict(pair=pair, angle_deg=angle, x=x.tolist(), evaluations=record["evaluations"], converged=bool(record["converged"]), block=float(np.exp(value)),
+                **ST.on_axis(ST.StretchedProblem(pair), x, state=home(pair)))
+
+
+def _part(name, job):
+    return keep.unit(UNITS, name, [list(job), list(FROM), list(AXIS_STEPS)], lambda: _axis(job))
+
+
+def axis():
+    jobs = [(pair, a, f_A, B) for pair, angles in ANGLES.items() for a in angles for f_A in FROM_AOM_MHZ for B in FROM_G + (CLOCK_G if pair == "clock" else ())]
+    names = ["axis_%s_%g_%g_%g" % (pair.replace(", ", "_"), a, f_A, B) for pair, a, f_A, B in jobs]
+    with Pool(min(WORKERS, len(jobs))) as pool:
+        waiting = [pool.apply_async(_part, (n, j)) for n, j in zip(names, jobs)]
+        rows = [q.get() for q in waiting]
+    O.save(RESULTS, "axis.json", dict(rows=rows))
+    for r in rows:
+        print("%-15s %4.0f deg  <n> = %.2e (%.2e)" % (r["pair"], r["angle_deg"], r["n_10ms"], r["block"]), np.round(r["x"], 3).tolist(), flush=True)
+
+
+def best(pair, least=0.0):
+    """the settings of the lowest <n> of the pair on the axis, at an angle of at least least degrees"""
+    rows = [r for r in O.load(RESULTS, "axis.json")["rows"] if r["pair"] == SCHEME.get(pair, pair) and r["angle_deg"] >= least]
+    return min(rows, key=lambda r: r["n_10ms"])
+
+
+SEARCHED_G = tuple(s * b for s in (-1.0, 1.0) for b in (1.5, 3.0, 6.0, 10.0, 15.0, 25.0, 35.0, 50.0)) + (-65.0,)      # the fields of the stage field
+FIELD_DEG = 10.0                                                   # and its angle
+PURITY_DB, PHASES_DEG = (30.0, 25.0, 20.0, 15.0, 10.0), (0.0, 90.0, 180.0, 270.0)      # the extinction ratios of both beams, and the phases of the weak part, which
+                                                                   # set the direction of the ellipse
+
+
+def _weak(job):
+    pair, x, coherent = job
+    return ST.on_axis(ST.StretchedProblem(pair, coherent=coherent), x, state=home(pair))
+
+
+SECOND_PATH = tuple((g, e) for g in ((1, 1), (2, 1)) for e in ((2, 0), (1, 0)))      # the transitions of the pair that sigma- light drives
+
+
+def _light(job):
+    pair, x, extinction, phase, off = job
+    d1.COUPLINGS_OFF = SECOND_PATH if off else ()
+    try:
+        return ST.on_axis(ST.StretchedProblem(pair, extinction_dB=extinction, phase_deg=phase), x, state=home(pair))
+    finally:
+        d1.COUPLINGS_OFF = ()
+
+
+def _at_field(job):
+    """the search at one field and angle and at AOM_MHZ, in the block model, and the coherent model where it ends"""
+    B = job
+    p = ST.StretchedProblem("along", coherent=False)
+    if B < 0:
+        p.lower[6] = B
+    x, value, record = SE.model_search(lambda y: _log_n(p, y), list(FROM) + [AOM_MHZ, np.log10(par.R_MAX), B, FIELD_DEG], np.array(AXIS_STEPS), p.lower, p.upper, rounds=10, tol=0.03,
+                                       free=AXIS_FREE[:-2])
+    return dict(pair="along", B_G=B, x=x.tolist(), evaluations=record["evaluations"], converged=bool(record["converged"]), block=float(np.exp(value)),
+                **ST.on_axis(ST.StretchedProblem("along"), x, state=HOME))
+
+
+def _field_part(name, job):
+    return keep.unit(UNITS, name, [job, AOM_MHZ, list(FROM), list(AXIS_STEPS), FIELD_DEG], lambda: _at_field(job))
+
+
+def field():
+    with Pool(WORKERS) as pool:
+        waiting = [pool.apply_async(_field_part, ("field_%g" % B, B)) for B in SEARCHED_G]
+        rows = [q.get() for q in waiting]
+    O.save(RESULTS, "field.json", dict(angle_deg=FIELD_DEG, rows=rows))
+    for r in rows:
+        print("%+6.1f G  <n> = %.2e (%.2e)" % (r["B_G"], r["n_10ms"], r["block"]), np.round(r["x"], 3).tolist(), flush=True)
+
+
+def weak():
+    """the coherent model and the block model, which leaves out the coherence of |2,+2> with the pair, at the settings searched for 3 G along the axis"""
+    x = min((r for r in O.load(RESULTS, "field.json")["rows"] if r["B_G"] == 3.0), key=lambda r: r["n_10ms"])["x"]
+    jobs = [("along", x[:6] + [B, FIELD_DEG], coherent) for B in FIELDS_G for coherent in (True, False)]
+    with Pool(WORKERS) as pool:
+        out = keep.unit(UNITS, "weak", jobs, lambda: pool.map(_weak, jobs, chunksize=1))
+    O.save(RESULTS, "weak.json", dict(rows=[dict(pair=j[0], B_G=j[1][6], angle_deg=j[1][7], coherent=j[2], **q) for j, q in zip(jobs, out)]))
+
+
+def light():
+    at = {"along": buildable(best("along")["x"]), "clock": best("clock")["x"]}
+    jobs = [(pair, at[pair], e, a, False) for pair in at for e, a in [(None, 0.0)] + [(e, a) for e in PURITY_DB for a in PHASES_DEG]]
+    x = O.load(RESULTS, "final.json")["pairs"]["along"]["x"]                 # at the settings of the cloud, with and without the path that sigma- light opens for the pair
+    test = [("along", x, e, 0.0, off) for e, off in ((None, False), (10.0, False), (10.0, True))]
+    with Pool(WORKERS) as pool:
+        out = keep.unit(UNITS, "light", jobs + test, lambda: pool.map(_light, jobs + test, chunksize=1))
+    row = lambda j, q: dict(pair=j[0], x=j[1], extinction_dB=j[2], phase_deg=j[3], second_path=not j[4], **q)
+    O.save(RESULTS, "light.json", dict(rows=[row(j, q) for j, q in zip(jobs, out)], test=[row(j, q) for j, q in zip(test, out[len(jobs):])]))
+
+
+LIMITS = {"D2 along": 2}                                           # the rounds in the block model. The stage refine goes on in the model of the final clouds, and these are its steps
+FINE = (0.04, 0.08, 12.0, 12.0, 0.0, 0.0, 3.0, 1.5)
+
+
+def refine(pairs=("along", "D2 along")):
+    """rounds of the search in the model of the final clouds and at AOM_MHZ, from the end of the search in the block model"""
+    found = O.load(RESULTS, "search.json")["pairs"]
+    with Pool(WORKERS) as pool:
+        for pair in pairs:
+            pair = pair.replace("_", " ")
+            p, x = problem(pair), np.array(buildable(found[pair]["x"]), float)
+            q = EN.search_rounds([p], x, np.array(FINE), [i for i in SEARCHED if i != 4], SEARCH_COUNT, CAMPAIGN + " search", pool, dict(NUMERICS, batch=SEARCH_COUNT // 5), 2,
+                                 lambda k, compute: keep.unit(UNITS, "refine_%s_%d" % (pair.replace(" ", "_"), k), [x.tolist(), list(FINE), PUMP.get(pair)], compute), p.accepts, state=HOME)
+            save("search.json", "pairs", {pair: dict(found[pair], refined=q, x=q["x"])})
+            print(pair, np.round(q["x"], 3).tolist(), ["%.4f" % r["points"][r["best"]]["n_window"] for r in q["rounds"]], flush=True)
+
+
+def buildable(x):
+    """the settings x with f_A at AOM_MHZ"""
+    return list(x[:4]) + [AOM_MHZ] + list(x[5:])
+
+
+def first(pair):
+    """where the search of the cloud starts: the detuning, the ratio, epsilon and delta_eff of the clock pair in the cloud of chapter 10, or 13 on the D2 line, with the shift of the
+    acousto-optic modulator, the field and its angle of the pair on the axis"""
+    x = np.array(best(pair, LEAST_DEG.get(pair, 0.0))["x"] if pair not in FIRST else [0.0] * 4 + [FIRST[pair][0], np.log10(par.R_MAX)] + list(FIRST[pair][1:]), float)
+    x[:4] = O.load(CLOUD10, "optimum.json")["refinement"]["x"][:4] if pair not in LINE else next(
+        r["x"] for r in O.load(CLOUD13, "final.json")["lines"]["D2"]["rows"] if r["name"].startswith("second tone"))[:4]
+    return x
+
+
+def search(pairs=PAIRS):
+    out = {}
+    with Pool(WORKERS) as pool:
+        for pair in pairs:
+            pair = pair.replace("_", " ")
+            p, x = problem(pair, quick=True), first(pair)
+            (p.lower if x[6] > 0 else p.upper)[6] = np.sign(x[6]) * FIELD_MIN_G
+            p.lower[7] = LEAST_DEG.get(pair, p.lower[7])
+            steps = np.array(STEPS)
+            steps[6] *= abs(x[6])
+            q = EN.search_rounds([p], x, steps, SEARCHED, SEARCH_COUNT, CAMPAIGN + " search", pool, QUICK, LIMITS.get(pair, ROUNDS),
+                                 lambda k, compute: keep.unit(UNITS, "search_%s_%d" % (pair.replace(" ", "_"), k), [x.tolist(), steps.tolist(), list(SEARCHED)], compute), p.accepts, state=HOME)
+            out[pair] = q
+            print(pair, np.round(q["x"], 3).tolist(), ["%.4f" % r["points"][r["best"]]["n_window"] for r in q["rounds"]], flush=True)
+    save("search.json", "pairs", out)
+
+
+def save(name, key, out):
+    """writes out into the dict key of results/NAME beside the entries that this run did not compute"""
+    before = O.load(RESULTS, name)[key] if os.path.exists(os.path.join(RESULTS, name)) else {}
+    O.save(RESULTS, name, {key: {**before, **out}})
+
+
+def final(pairs=PAIRS):
+    found, out = O.load(RESULTS, "search.json")["pairs"], {}
+    with Pool(WORKERS) as pool:
+        for pair in pairs:
+            pair = pair.replace("_", " ")
+            p, x, rows, count = problem(pair), buildable(found[pair]["x"]), {}, FINAL_COUNT[LINE.get(pair, "D1")]
+            for name, state in (("home", HOME), ("even", EN.EVEN)):
+                rows[name] = keep.unit(UNITS, "final_%s_%s" % (pair.replace(" ", "_"), name), [x, count], lambda: short(EN.evaluate(
+                    p, [x], count, CAMPAIGN + " final", pool, state=state, numerics=dict(NUMERICS, batch=count // 20))[0]))
+                print(pair, name, "<n> = %.4f +- %.4f, lost %.3f" % (rows[name]["n_window"], rows[name]["sem_window"], rows[name]["lost_10ms"]), flush=True)
+            out[pair] = dict(x=x, **rows)
+    save("final.json", "pairs", out)
+
+
+def tolerance(pairs=PAIRS):
+    """the clouds in a field that errs, in light of a finite purity, at the two phases of the ellipse that lie in the plane of the field, and with less returned light"""
+    found, out = O.load(RESULTS, "search.json")["pairs"], {}
+    errors = [(0.0, 0.0, None, 0.0, par.R_MAX)] + [(e, 0.0, None, 0.0, par.R_MAX) for e in FIELD_ERRORS_MG] + [(0.0, a, None, 0.0, par.R_MAX) for a in ANGLE_ERRORS_DEG] + [
+        (0.0, 0.0, e, f, par.R_MAX) for e in CLOUD_PURITY_DB for f in (0.0, 180.0)] + [(0.0, 0.0, None, 0.0, R) for R in CLOUD_R]
+    with Pool(WORKERS) as pool:
+        for pair in pairs:
+            pair = pair.replace("_", " ")
+            x = buildable(found[pair]["x"])
+            points = [(problem(pair, field_error_G=1e-3 * e, angle_error_deg=a, extinction_dB=dB, phase_deg=f), x[:5] + [float(np.log10(R))] + x[6:]) for e, a, dB, f, R in errors]
+
+            def compute():
+                cld = EN.cloud(SEARCH_COUNT, CAMPAIGN + " tolerance", NUMERICS["levels"])
+                res = EN.evaluate(None, points, SEARCH_COUNT, CAMPAIGN + " tolerance", pool, state=HOME, numerics=dict(NUMERICS, batch=SEARCH_COUNT // 5), keep=True)
+                pairs_ = [EN.paired(cld, b, res[0][1], s["times_us"], window=True) for s, b in res]
+                return [dict(field_mG=e, angle_deg=a, extinction_dB=dB, phase_deg=f, R=R, n_window=s["n_window"], sem_window=s["sem_window"], lost_10ms=s["lost_10ms"], difference=d,
+                             difference_sem=d_sem, share_home=s["ground"]["%d,%+d" % HOME]["pop"]) for (e, a, dB, f, R), (s, _), (d, d_sem) in zip(errors, res, pairs_)]
+            out[pair] = keep.unit(UNITS, "tolerance_%s" % pair.replace(" ", "_"), [x, errors, SEARCH_COUNT], compute)
+            print(pair, ["%+.0f mG %+.0f deg %s dB R %g: %.4f" % (r["field_mG"], r["angle_deg"], r["extinction_dB"], r["R"], r["n_window"]) for r in out[pair]], flush=True)
+    save("tolerance.json", "pairs", out)
+
+
+FINER = (("as in the other stages", {}), ("time step of 1 us", dict(step_us=1.0)), ("24 axial levels", dict(levels=24)), ("64 distances from the axis", dict(nodes=64)))
+
+
+def second_line():
+    """the cloud of the D2 line without the weak line of the second drive and with it, on the same atoms"""
+    x, count = O.load(RESULTS, "final.json")["pairs"]["D2 along"]["x"], 2 * FINAL_COUNT["D2"]
+    points = [(problem("D2 along", pump=None), x), (problem("D2 along"), x)]
+    with Pool(WORKERS) as pool:
+        rows = keep.unit(UNITS, "second_line", [x, PUMP["D2 along"], count], lambda: [{k: v for k, v in short(s).items() if k != "joint_home"} for s in EN.evaluate(
+            None, points, count, CAMPAIGN + " second line", pool, state=HOME, numerics=dict(NUMERICS, batch=count // 20))])
+    O.save(RESULTS, "second_line.json", dict(x=x, pump=PUMP["D2 along"], rows=[dict(q, line=b) for q, b in zip(rows, (False, True))]))
+    for q, b in zip(rows, ("without", "with")):
+        print("%-7s the second line <n> = %.4f +- %.4f, |1,-1> holds %.4f with <n> = %.2f" % (b, q["n_window"], q["sem_window"], q["ground"]["1,-1"], q["n_ground"]["1,-1"] or 0.0), flush=True)
+
+
+def numerics():
+    """the final cloud of the pair along the fiber on the D1 line with one numerical parameter finer at a time"""
+    x, count = O.load(RESULTS, "final.json")["pairs"]["along"]["x"], FINAL_COUNT["D2"]
+    with Pool(WORKERS) as pool:
+        rows = [dict(name=name, **keep.unit(UNITS, "numerics_%d" % k, [x, change, count], lambda: {q: s[q] for s in EN.evaluate(
+            problem("along"), [x], count, CAMPAIGN + " numerics", pool, state=HOME, numerics=dict(NUMERICS, batch=count // 20, **change)) for q in ("n_window", "sem_window", "n_10ms", "sem", "lost_10ms")}))
+            for k, (name, change) in enumerate(FINER)]
+    O.save(RESULTS, "numerics.json", dict(rows=rows))
+    for r in rows:
+        print("%-28s <n> = %.4f +- %.4f, lost %.3f" % (r["name"], r["n_window"], r["sem_window"], r["lost_10ms"]), flush=True)
+
+
+WEAKER_G, WEAKER_COUNT = (-20.0, -10.0), 600
+
+
+def weaker():
+    """the cloud of the D2 line in weaker fields, searched again at each one in the model of the final clouds, from the settings of the field before it"""
+    pair, rows = "D2 along", []
+    x = np.array(buildable(O.load(RESULTS, "search.json")["pairs"][pair]["x"]), float)
+    with Pool(WORKERS) as pool:
+        for B in WEAKER_G:
+            p, start = problem(pair), [float(v) for v in x[:6]] + [B, float(x[7])]
+            q = EN.search_rounds([p], start, np.array(STEPS), [i for i in SEARCHED if i not in (4, 6)], WEAKER_COUNT, CAMPAIGN + " search", pool, dict(NUMERICS, batch=WEAKER_COUNT // 5), 2,
+                                 lambda k, compute: keep.unit(UNITS, "weaker_%g_%d" % (B, k), [start, list(STEPS)], compute), p.accepts, state=HOME)
+            x = np.array(q["x"])
+            s = keep.unit(UNITS, "weaker_final_%g" % B, [q["x"], FINAL_COUNT["D2"]], lambda: short(EN.evaluate(
+                p, [np.array(q["x"])], FINAL_COUNT["D2"], CAMPAIGN + " final", pool, state=HOME, numerics=dict(NUMERICS, batch=FINAL_COUNT["D2"] // 20))[0]))
+            rows.append(dict(B_G=B, x=q["x"], rounds=len(q["rounds"]), **{k: v for k, v in s.items() if k != "joint_home"}))
+            print(pair, "%+.0f G" % B, "<n> = %.4f +- %.4f, |1,+1> holds %.3f" % (s["n_window"], s["sem_window"], s["share_home"]), np.round(q["x"], 3).tolist(), flush=True)
+    O.save(RESULTS, "weaker.json", dict(pair=pair, search_count=WEAKER_COUNT, rows=rows))
+
+
+LATTICE_W = {"D1": (0.25, 1.0, 2.0), "D2": (0.25, 1.0)}             # at 2 W on the D2 line the control meets |2,+2> -> |2',+1>, and the excited amplitudes no longer follow the
+                                                                   # ground ones within a step (core.trajectories.SlavedSites)
+
+
+def lattice(pairs=("D2 along", "along")):
+    """the clouds of the pair along the fiber against the power of each lattice beam at the settings of 0.5 W, on the D2 line in the shallower lattice also after one round of the search. The power is a parameter of config.py, so that
+    each value runs in processes that set it before anything else is imported"""
+    found, out = O.load(RESULTS, "final.json")["pairs"], {}
+    for pair in pairs:
+        pair, rows = pair.replace("_", " "), []
+        for P in LATTICE_W[LINE.get(pair, "D1")]:
+            r = subprocess.run([sys.executable, os.path.abspath(__file__), "lattice_case"], capture_output=True, text=True, cwd=HERE,
+                               env=dict(os.environ, LATTICE_POWER_W="%g" % P, LATTICE_CASE=json.dumps([pair, found[pair]["x"]])))
+            if r.returncode:
+                sys.exit(r.stderr[-2000:])
+            rows.append(dict(power_W=P, **json.loads(r.stdout.strip().splitlines()[-1])))
+            print(pair, "%g W" % P, "held %.4f, lost %.3f" % (rows[-1]["held"]["n_window"], rows[-1]["held"]["lost_10ms"]), "searched %.4f" % rows[-1]["searched"]["n_window"] if "searched" in rows[-1] else "", flush=True)
+        out[pair] = rows
+    save("lattice.json", "pairs", out)
+
+
+def lattice_case():
+    (pair, x), P = json.loads(os.environ["LATTICE_CASE"]), config.TRAP_POWER_W
+    p, count, tag = problem(pair), FINAL_COUNT[LINE.get(pair, "D1")], "%s_P%g" % (pair.replace(" ", "_"), P)
+    steps = np.array([0.06] + list(FINE[1:]))
+    with Pool(WORKERS) as pool:
+        final = lambda name, y: keep.unit(UNITS, "lattice_%s_%s" % (name, tag), [y, count], lambda: {k: v for k, v in short(EN.evaluate(
+            p, [np.array(y)], count, CAMPAIGN + " final", pool, state=HOME, numerics=dict(NUMERICS, batch=count // 12))[0]).items() if k != "joint_home"})
+        out = dict(held=final("held", x))
+        if pair in LINE and P < 0.5:                                    # on the D2 line the settings of 0.5 W fail in a shallower lattice
+            q = EN.search_rounds([p], np.array(x, float), steps, [i for i in SEARCHED if i != 4], WEAKER_COUNT, CAMPAIGN + " search", pool, dict(NUMERICS, batch=WEAKER_COUNT // 3), 1,
+                                 lambda k, compute: keep.unit(UNITS, "lattice_%s_%d" % (tag, k), [x, steps.tolist()], compute), p.accepts, state=HOME)
+            out.update(x=q["x"], searched=final("searched", q["x"]))
+    print(json.dumps(out))
+
+
+def reading():
+    """<n> that the Raman pulse of chapter 15 reads on the atoms of each final cloud in the home sublevel. The transition |1,+1> -> |2,+1> is the mirror of |1,-1> -> |2,-1>"""
+    from core import raman as R
+    A, pts, out = O.load(os.path.join(os.path.dirname(HERE), "15_raman_thermometry", "results"), "design.json")["budget"]["pulse_area"], R.sample_points(), {}
+    for pair, q in O.load(RESULTS, "final.json")["pairs"].items():
+        f = R.finite_points(*R.joint_cloud({"1,-1": q["home"]["joint_home"]}), A, np.concatenate([-pts, pts]))
+        out[pair] = dict(nbar_R=R.reach_points(f[:len(pts)], f[len(pts):], 0.0)["nbar_R"], nbar=q["home"]["n_10ms"])
+        print("%-9s the pulse reads %.4f, <n> = %.4f" % (pair, out[pair]["nbar_R"], out[pair]["nbar"]), flush=True)
+    O.save(RESULTS, "reading.json", dict(pairs=out))
+
+
+def clouds():
+    """the pair along the fiber in other fields: a search of the cloud at each field, held, with the angle left free, from the settings of the best cloud"""
+    found, out = O.load(RESULTS, "search.json")["pairs"]["along"]["x"], {}
+    with Pool(WORKERS) as pool:
+        for B in CLOUD_FIELDS_G:
+            p, x = ST.StretchedProblem("along", coherent=False), np.array(found, float)
+            p.lower[6] = min(p.lower[6], B)
+            x[4], x[6] = AOM_MHZ, B
+            q = EN.search_rounds([p], x, np.array(STEPS), [i for i in SEARCHED if i != 6], SEARCH_COUNT, CAMPAIGN + " search", pool, QUICK, 2,
+                                 lambda k, compute: keep.unit(UNITS, "clouds_%g_%d" % (B, k), [x.tolist(), list(STEPS)], compute), p.accepts, state=HOME)
+            last = q["rounds"][-1]
+            out["%g" % B] = dict(q, best=last["points"][last["best"]])
+            print("%+.1f G" % B, np.round(q["x"], 3).tolist(), ["%.4f" % r["points"][r["best"]]["n_window"] for r in q["rounds"]], flush=True)
+    save("clouds.json", "fields", out)
+
+
+D2_FIELDS_G = (-3.0, -10.0, -20.0, -35.0)                          # of the stage strength on the D2 line, at the other settings of its cloud
+
+
+def strength():
+    """the clouds of the pair along the fiber against the field in the model of the final clouds: on the D1 line at the settings that the stage clouds found at each field, and on
+    the D2 line at the settings of its cloud"""
+    found, clouds_, out = O.load(RESULTS, "search.json")["pairs"], O.load(RESULTS, "clouds.json")["fields"], {}
+    turned = lambda B: [v if i != 6 else B for i, v in enumerate(buildable(clouds_["%g" % -B]["x"]))]          # the same settings in the field turned around
+    points = {"along": [(float(B), buildable(q["x"])) for B, q in clouds_.items()] + [(B, turned(B)) for B in (3.0, 10.0)],
+              "D2 along": [(B, buildable(found["D2 along"]["x"])[:6] + [B, found["D2 along"]["x"][7]]) for B in D2_FIELDS_G]}
+    with Pool(WORKERS) as pool:
+        for pair, rows in points.items():
+            p, count, out[pair] = problem(pair), FINAL_COUNT[LINE.get(pair, "D1")], []
+            p.lower[6] = min([p.lower[6]] + [B for B, _ in rows])
+            for B, x in rows:
+                q = keep.unit(UNITS, "strength_%s_%g" % (pair.replace(" ", "_"), B), [x, count], lambda: short(EN.evaluate(
+                    p, [x], count, CAMPAIGN + " final", pool, state=HOME, numerics=dict(NUMERICS, batch=count // 20))[0]))
+                out[pair].append(dict(B_G=B, x=x, **{k: v for k, v in q.items() if k != "joint_home"}))
+                print(pair, "%+.0f G" % B, "<n> = %.4f +- %.4f, |1,+1> holds %.3f" % (q["n_window"], q["sem_window"], q["share_home"]), flush=True)
+    O.save(RESULTS, "strength.json", dict(pairs=out))
+
+
+def headline():
+    """the cloud that the figure of the chapters on the first page quotes, that of the D2 line"""
+    q = O.load(RESULTS, "final.json")["pairs"]["D2 along"]["home"]
+    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what="D2 line, stretched pair"))
+
+
+STAGES = dict(axis=axis, field=field, weak=weak, light=light, search=search, refine=refine, final=final, tolerance=tolerance, second_line=second_line, numerics=numerics, clouds=clouds, strength=strength, weaker=weaker, lattice=lattice, reading=reading, headline=headline)
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["lattice_case"]:
+        lattice_case()
+        sys.exit()
+    for name in sys.argv[1:] or list(STAGES):
+        print(name, flush=True)
+        if ":" in name:
+            name, arg = name.split(":")
+            STAGES[name]((arg,))
+        else:
+            STAGES[name]()
