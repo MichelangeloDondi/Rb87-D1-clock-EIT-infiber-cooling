@@ -502,7 +502,7 @@ def probe_tones():
     core many times while it cools, so that its cooling and heating rates are those of Eq. (T.22) averaged over its orbit (core.orbits.thermal_orbits), with the recoil
     of the photons scattered on the carrier. The components of the probe add their rates, Eq. (T.51). Leaks out of the clock pair are left out"""
     import config
-    from core import cloud as CL, ensemble as EN, orbits as OB
+    from core import beat, cloud as CL, ensemble as EN, orbits as OB
     chapters = os.path.join(os.path.dirname(HERE), "chapters")
     out = {}
     for line, chapter, name in TONE_DESIGNS:
@@ -546,17 +546,15 @@ def probe_tones():
                 rest = H / W
                 return float(np.sum(w * (rest + (n0 - rest) * np.exp(-W * 1e4))))
             one = min((cloud([(a, 1.0)]), a) for a in TONE_SHIFTS)
-            best, curve = [], []
-            for xi in TONE_XI:
-                total, peak = 1 + 4 * xi ** 2 + xi ** 4, (1 + xi) ** 4 / (1 + 4 * xi ** 2 + xi ** 4)
-                part = lambda a, g: [(a, 1 / total / peak), (a + g, 4 * xi ** 2 / total / peak), (a + 2 * g, xi ** 4 / total / peak)]
-                rows = [(cloud(part(a, g)), a, g) for a in TONE_SHIFTS for g in TONE_GAPS] if xi else [one + (0.0,)]
-                n, a, g = min(rows)
-                best.append(dict(xi=xi, peak=peak, n=n, over_one=n / one[0], shift_kHz=a, gap_kHz=g))
-                if xi == 0.2:
-                    curve = [min(q for q, _, b in rows if b == g) / one[0] for g in TONE_GAPS]
+            best, limited = [], []                                                # with the power of the probe free, its first line as strong as one tone, and at the peak
+            for xi in TONE_XI:                                                    # power of one tone on the modulator
+                p, _ = beat.lines(xi)
+                for out_, first in ((best, 1.0), (limited, p[0])):
+                    part = lambda a, g: [(a + k * g, first * q / p[0]) for k, q in enumerate(p)]
+                    n, a, g = min([(cloud(part(a, g)), a, g) for a in TONE_SHIFTS for g in TONE_GAPS] if xi else [one + (0.0,)])
+                    out_.append(dict(xi=xi, n=n, over_one=n / one[0], shift_kHz=float(a), gap_kHz=float(g)))
             inside, outside = float(w[R.max(axis=1) < rings[0]].sum()), float(w[R.min(axis=1) > rings[0]].sum())
-            e["starts"][start] = dict(one=one[0], one_shift_kHz=float(one[1]), design=cloud([(0.0, 1.0)]), inside=inside, outside=outside, best=best, curve=curve,
+            e["starts"][start] = dict(one=one[0], one_shift_kHz=float(one[1]), design=cloud([(0.0, 1.0)]), inside=inside, outside=outside, best=best, limited=limited,
                                       period_us=float(np.sum(w * np.array([o["period_us"] for o in orbits]))))
         # one orbit of the default start that crosses the ring: the distance from the axis and the cooling rate of the main probe and of a component 60 kHz lower
         orbits, _ = OB.thermal_orbits(config.STARTS["default"][0])
@@ -564,7 +562,8 @@ def probe_tones():
         a = np.clip(np.concatenate([o["r_um"], o["r_um"]]), r[0], r[-1])
         e["orbit"] = dict(t_us=np.arange(len(a)) * o["period_us"] / len(o["r_um"]), r_um=a, main=1e6 * rates_at(a, 0.0)[0], lower=1e6 * rates_at(a, -60.0)[0], period_us=o["period_us"])
         out[line] = ARRAYS(**{key: (ARRAYS(**v) if isinstance(v, dict) and key == "orbit" else v) for key, v in e.items()})
-    return dict(xi=TONE_XI, gaps_kHz=TONE_GAPS.tolist(), curve_xi=0.2, lines=out)
+    xis = np.linspace(0.0, 1.0, 51)
+    return dict(xi=TONE_XI, power=dict(xi=xis.tolist(), lines=[beat.lines(a)[0] for a in xis], total=[beat.lines(a)[1] for a in xis]), lines=out)
 
 
 if __name__ == "__main__":

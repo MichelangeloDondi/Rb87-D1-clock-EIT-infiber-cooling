@@ -25,7 +25,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
 import config                                                            # noqa: E402
-from core import style, figures, pages, optimize, trap, structure, threelevel as T, dressed as Dm, constants as K   # noqa: E402
+from core import beat, style, figures, pages, optimize, trap, structure, threelevel as T, dressed as Dm, constants as K   # noqa: E402
 from run import RESULTS                                    # noqa: E402
 
 IMAGES = os.path.join(HERE, "images")
@@ -610,8 +610,8 @@ LINE_LOOK = {("D1", "default"): dict(marker="o", ls="-"), ("D1", "hotter"): dict
 
 def probe_tones_figure(q):
     """one and two probe tones across the core: (a) the offset of the narrow resonance from the red sideband on both lines, with its half-width; (b) an atom that crosses the
-    ring where the offset vanishes, and its cooling rate by the main probe and by a component 60 kHz lower; (c) the powers of the three components of two drive tones and the
-    mean power that the peak of the drive allows; (d) the closed form of <n> with two tones over that with one"""
+    ring where the offset vanishes, and its cooling rate by the main probe and by a component 60 kHz lower; (c) the powers of the three components of two drive tones whose peak is
+    that of one tone; (d) the closed form of <n> with two tones over that with one, with the power of the probe free"""
     fig = style.figure("two", 10.6)[0]
     for ax in list(fig.axes):
         ax.remove()
@@ -640,14 +640,13 @@ def probe_tones_figure(q):
     b2.plot(t, np.array(o["lower"]) / 1e3, color=style.COLOR["second dark state"], lw=1.2, ls=DASHED, label="component 60 kHz lower")
     b2.set(xlim=(0, t[-1]), ylim=(0, 58), xlabel="time (µs)", ylabel="rate (10³ s⁻¹)", yticks=[0, 20, 40])
     b2.legend(loc="upper center", ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=1.8, columnspacing=1.0)
-    xi = np.linspace(0.0, 1.0, 201)
-    total = 1 + 4 * xi ** 2 + xi ** 4
-    for y, ls, name, xy in ((1 / total, "-", "−2f$_1$", (0.86, 0.26)), (4 * xi ** 2 / total, DASHED, "−(f$_1$ + f$_2$)", (0.66, 0.68)), (xi ** 4 / total, DASHDOT, "−2f$_2$", (0.86, 0.025))):
-        cx.plot(xi, y, color=PROBE, lw=1.4, ls=ls)
+    xi, power = q["power"]["xi"], np.array(q["power"]["lines"])
+    for k, (ls, name, xy) in enumerate((("-", "−2f$_1$", (0.13, 0.52)), (DASHED, "−(f$_1$ + f$_2$)", (0.70, 0.35)), (DASHDOT, "−2f$_2$", (0.60, 0.05)))):
+        cx.plot(xi, power[:, k], color=PROBE, lw=1.4, ls=ls)
         cx.text(*xy, name, color=PROBE, fontsize=style.TICK_PT)
-    cx.plot(xi, total / (1 + xi) ** 4, color=GUIDE, lw=1.2)
-    cx.text(0.64, 0.435, "mean power that\nthe peak allows", color=GUIDE, fontsize=style.TICK_PT, linespacing=1.1)
-    cx.set(xlim=(0, 1), ylim=(0, 1.04), xlabel="amplitude ratio ξ of the two drive tones", ylabel="share of the power")
+    cx.plot(xi, q["power"]["total"], color=GUIDE, lw=1.2)
+    cx.text(0.42, 0.56, "all lines", color=GUIDE, fontsize=style.TICK_PT)
+    cx.set(xlim=(0, 1), ylim=(0, 1.04), xlabel="amplitude ratio ξ of the two drive tones", ylabel="power over that of one tone")
     for (line, start), look in LINE_LOOK.items():
         best = q["lines"][line]["starts"][start]["best"]
         dx.plot([v["xi"] for v in best], [v["over_one"] for v in best], color=INK[line], ms=3.6, lw=1.1, label="%s line, %s µK" % (line, {"default": "200/30", "hotter": "400/60"}[start]), **look)
@@ -957,7 +956,9 @@ def probe_tone_values():
     best = {n: min(s["best"], key=lambda r: r["n"]) for n, s in (("", a), ("_hot", b))}
     v.update(pt_period="%.1f" % (1e-3 * a["period_us"]), pt_in="%.0f" % (100 * a["inside"]), pt_out="%.0f" % (100 * a["outside"]), pt_cross="%d" % (100 - round(100 * a["inside"]) - round(100 * a["outside"])), pt_wz_axis="%.0f" % q["D1"]["omega_z_kHz"][0],
              pt_in_hot="%.0f" % (100 * b["inside"]), pt_out_hot="%.0f" % (100 * b["outside"]), pt_xi_d1="%g" % best[""]["xi"], pt_gap_d1="%.0f" % abs(best[""]["gap_kHz"]),
-             pt_gain_d1="%.0f" % (100 * (1 - best[""]["over_one"])), pt_gain_d1_hot="%.0f" % (100 * (1 - best["_hot"]["over_one"])), pt_wz_edge="%.0f" % q["D1"]["omega_z_kHz"][-1])
+             pt_gain_d1="%.0f" % (100 * (1 - best[""]["over_one"])), pt_gain_d1_hot="%.0f" % (100 * (1 - best["_hot"]["over_one"])),
+             pt_xi_d1_hot="%g" % best["_hot"]["xi"], pt_gap_d1_hot="%.0f" % abs(best["_hot"]["gap_kHz"]), pt_first="%.2f" % beat.lines(0.2)[0][0], pt_second="%.2f" % beat.lines(0.2)[0][1],
+             pt_total="%.2f" % beat.lines(0.2)[1], pt_total_one="%.2f" % beat.lines(1.0)[1], pt_wz_edge="%.0f" % q["D1"]["omega_z_kHz"][-1])
     return v
 
 

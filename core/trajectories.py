@@ -458,7 +458,10 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
             out[rows] = (p / np.sum(np.abs(psi[rows]) ** 2, axis=1, keepdims=True)).reshape(len(rows), max(sites.n), N)
         return dict(joint=out, block=block.copy())
 
+    turn = getattr(sites, "turn", None)                                      # the propagators of a step that depend on its phase in a beat (core.beat)
     for i in range(end):
+        if turn is not None:
+            turn(i)
         if moving:                                                           # velocity Verlet: the first half of the kick, and the drift
             vel += 0.5 * dt * acc
             mid = pos + 0.5 * dt * vel
@@ -915,6 +918,8 @@ def sites_for(problem, x, nodes=NODES, levels=OB.LEVELS, step_us=STEP_US):
     if key not in _SITES:
         _SITES.clear()
         kind = SlavedSites if getattr(problem, "tensor", "diagonal") == "full" or getattr(problem, "coherent", False) else Sites
+        if getattr(problem, "beat", None):                                   # two tones on the acousto-optic modulator, imported here since core.beat imports this module
+            from .beat import BeatSites as kind
         _SITES[key] = kind(problem, problem.settings(np.asarray(x)), nodes, levels, step_us)
     return _SITES[key]
 

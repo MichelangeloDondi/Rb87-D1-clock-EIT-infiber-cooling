@@ -11,7 +11,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from core import chapter, optimize, dressed as D, constants as K                     # noqa: E402
+from core import beat, chapter, optimize, dressed as D, constants as K               # noqa: E402
 from core.checks import report, finish                     # noqa: E402
 import plots                                                # noqa: E402
 
@@ -162,9 +162,11 @@ q = optimize.load(plots.RESULTS, "probe_tones.json")
 phi = 2 * np.pi * np.arange(64) / 64
 for xi in (0.2, 0.7, 1.0):
     field = (1 + xi * np.exp(1j * phi)) ** 2
+    weak = np.array(beat.lines(xi, efficiency=1e-8)[0]) * (1 + xi) ** 4
+    report("the saturated double pass of Eq. (T.51) at xi = %g tends to the powers of Eq. (T.50) for weak diffraction" % xi, np.allclose(weak, [1, 4 * xi ** 2, xi ** 4], rtol=1e-5, atol=1e-6))
     lines = np.abs(np.fft.fft(field) / 64)[:3] ** 2
-    report("the returned field of two drive tones at xi = %g has the powers 1 : 4 xi^2 : xi^4 of Eq. (T.50) and the peak of Eq. (T.51)" % xi,
-           np.allclose(lines, [1, 4 * xi ** 2, xi ** 4]) and rel(np.mean(np.abs(field) ** 2) / np.max(np.abs(field) ** 2), (1 + 4 * xi ** 2 + xi ** 4) / (1 + xi) ** 4) < 1e-12)
+    report("the returned field of two drive tones at xi = %g has the powers 1 : 4 xi^2 : xi^4 of Eq. (T.50)" % xi,
+           np.allclose(lines, [1, 4 * xi ** 2, xi ** 4]))
 for line, e in q["lines"].items():
     r, wz, eps = (np.array(e[k]) for k in ("r_um", "omega_z_kHz", "epsilon_kHz"))
     p_ = np.array(e["light"])                                              # Eq. (T.47) with the Rabi frequency and the detuning on the axis, against the local model

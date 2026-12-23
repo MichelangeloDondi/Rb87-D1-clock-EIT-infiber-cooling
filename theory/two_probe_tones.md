@@ -28,7 +28,7 @@ On the D1 line, at the optimum of [chapter 10](../chapters/10_trajectories/READM
 
 ![The offset of the narrow resonance across the core, the cooling of an atom on its orbit, the light of two drive tones and the estimated gain](images/fig13_probe_tones.png)
 
-*__Fig. T.13. One and two probe tones for atoms across the core.__ (a) The offset ε(r) of the narrow resonance from the red sideband at the designs of chapters 10 (D1) and 13 (D2), with its half-width γ₊(r)/2 on either side (shaded). Circles mark where one probe cools best. (b) The distance of one atom from the axis on the D1 line, with that circle dotted. Below, its cooling rate by the probe of the design and by a component of the same power 60 kHz lower. (c) The powers of the three returned lines against the amplitude ratio ξ of the two drive tones, Eq. (T.50). The gray line is the mean power that the peak of the drive allows, Eq. (T.51). (d) The lowest ⟨n⟩ with two drive tones over the lowest with one, for the three-level atom.*
+*__Fig. T.13. One and two probe tones for atoms across the core.__ (a) The offset ε(r) of the narrow resonance from the red sideband at the designs of chapters 10 (D1) and 13 (D2), with its half-width γ₊(r)/2 on either side (shaded). Circles mark where one probe cools best. (b) The distance of one atom from the axis on the D1 line, with that circle dotted. Below, its cooling rate by the probe of the design and by a component of the same power 60 kHz lower. (c) The powers of the three returned lines against the amplitude ratio ξ of the two drive tones, after Eq. (T.51), for the peak power of one tone. The gray line is the sum of all lines. (d) The lowest ⟨n⟩ with two drive tones over the lowest with one, for the three-level atom and a first line of the same power.*
 
 ## T.30 An atom that crosses the core
 
@@ -44,21 +44,21 @@ An atom whose orbit crosses the circle is cooled in two short flashes per radial
 
 ## T.31 Two drive tones, three probes
 
-Two radio-frequency tones f₁ and f₂ = f₁ + Δf with the amplitude ratio ξ drive the acousto-optic modulator (AOM) of the back-reflection. The sound wave then has the envelope 1 + ξe^{iφ} with φ = 2πΔf t. The light passes the modulator twice and is diffracted in proportion to this envelope each time. The returned field therefore carries its square,
+Two radio-frequency tones f₁ and f₂ = f₁ + Δf with the amplitude ratio ξ drive the acousto-optic modulator (AOM) of the back-reflection. The sound wave then has the envelope 1 + ξe^{iφ} with φ = 2πΔf t. The light passes the modulator twice. Where the modulator diffracts little light, each pass diffracts in proportion to this envelope and the returned field carries its square,
 
 ```math
 \left(1 + \xi e^{i\varphi}\right)^2 = 1 + 2\xi e^{i\varphi} + \xi^2e^{2i\varphi}. \qquad (T.50)
 ```
 
-These are three lines, shifted by −2f₁, −(f₁ + f₂) and −2f₂. Their powers stand as 1 : 4ξ² : ξ⁴ (Fig. T.13c). The middle line carries the factor 4 because either tone can act in either passage, and the two amplitudes add. Each line holds a probe and an F = 2 repumper. A probe at the offset ν from the first one cools best on the circle where ε(r) = ν.
+These are three lines, shifted by −2f₁, −(f₁ + f₂) and −2f₂. Their powers stand as 1 : 4ξ² : ξ⁴. The middle line carries the factor 4 because either tone can act in either passage, and the two amplitudes add. Each line holds a probe and an F = 2 repumper. A probe at the offset ν from the first one cools best on the circle where ε(r) = ν.
 
-The peak of the drive limits the modulator. At the peak power of one tone the mean returned power falls to the fraction
+The design diffracts η_A = 85 percent of the light at each pass, and the modulator saturates there. The amplitude of one pass is then
 
 ```math
-\frac{1 + 4\xi^2 + \xi^4}{(1 + \xi)^4}, \qquad (T.51)
+a(\varphi) = \sin\left(\kappa_0\frac{\left|1 + \xi e^{i\varphi}\right|}{1 + \xi}\right)\frac{1 + \xi e^{i\varphi}}{\left|1 + \xi e^{i\varphi}\right|}, \qquad \sin^2\kappa_0 = \eta_\mathrm{A}, \qquad (T.51)
 ```
 
-which is 0.56 at ξ = 0.2 and 0.38 at ξ = 1.
+for a drive whose peak is that of one tone, and the returned field is proportional to its square. The saturation protects the strong line (Fig. T.13c). At ξ = 0.2 the first line keeps <!--v:pt_first-->0.61<!--/v--> and the second <!--v:pt_second-->0.07<!--/v--> of the power that one tone returns. All the lines together return <!--v:pt_total-->0.68<!--/v--> at ξ = 0.2 and <!--v:pt_total_one-->0.45<!--/v--> at ξ = 1. A stronger sideband of the electro-optic modulator can restore the power of the probe.
 
 ## T.32 The atom under three probe lines
 
@@ -76,9 +76,9 @@ Two separations are to be avoided. Near the axial frequency the carrier of one l
 
 ## T.33 The gain of a second tone
 
-Equations (T.49) and (T.52) give an estimate of ⟨n⟩ after 10 ms for the three-level atom on the orbits of the cloud. The heating holds the blue sideband and the recoil of the carrier photons. For each ξ the separation and the frequency of the first line are chosen for the lowest ⟨n⟩ at the peak power of one tone (Fig. T.13d).
+Equations (T.49) and (T.52) give an estimate of ⟨n⟩ after 10 ms for the three-level atom on the orbits of the cloud. The heating holds the blue sideband and the recoil of the carrier photons. The first line keeps the power of the single probe, so that a second tone asks for more light. For each ξ the separation and the frequency of the first line are chosen for the lowest ⟨n⟩ (Fig. T.13d).
 
-On the D1 line the best second tone is weak. With ξ = <!--v:pt_xi_d1-->0.2<!--/v--> and lines <!--v:pt_gap_d1-->90<!--/v--> kHz lower it reduces ⟨n⟩ by <!--v:pt_gain_d1-->16<!--/v--> percent at 200/30 µK and by <!--v:pt_gain_d1_hot-->19<!--/v--> percent at 400/60 µK. The hotter cloud gains slightly more, since more of its atoms stay outside the circle. On the D2 line no second tone lowers ⟨n⟩.
+On the D1 line the best second tone is weak. With ξ = <!--v:pt_xi_d1-->0.3<!--/v--> and lines <!--v:pt_gap_d1-->70<!--/v--> kHz lower it reduces ⟨n⟩ by <!--v:pt_gain_d1-->17<!--/v--> percent at 200/30 µK. At 400/60 µK it gains <!--v:pt_gain_d1_hot-->19<!--/v--> percent, with ξ = <!--v:pt_xi_d1_hot-->0.3<!--/v--> and lines <!--v:pt_gap_d1_hot-->100<!--/v--> kHz lower. The hotter cloud gains slightly more, since more of its atoms stay outside the circle. On the D2 line no second tone lowers ⟨n⟩.
 
 The estimate leaves out the leaks from the clock pair, which make every scattered photon more expensive. The gain of the real atom is therefore expected to be smaller. A computation of the moving cloud with the beat is [planned](../docs/planned/38_two_aom_tones.md).
 
