@@ -18,6 +18,7 @@
     python run.py plane         results/plane.json      the cloud of the D2 line with the field tilted in the plane across the polarization of the lattice
     python run.py across        results/across.json     the second pair on the D2 line on the axis against the angle of the field, and its cloud in a field across the fiber
     python run.py reading       results/reading.json    what the Raman pulse of chapter 15 reads on the final clouds
+    python run.py step          results/step.json      the clouds of both lines at two time steps, with more atoms
     python run.py clouds        results/clouds.json     the clouds of the pair along the fiber in other fields, each searched from the settings of the best one
 
 A stage for one pair alone is written search:along. Every part is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes
@@ -315,6 +316,24 @@ def numerics():
         print("%-28s <n> = %.4f +- %.4f, lost %.3f" % (r["name"], r["n_window"], r["sem_window"], r["lost_10ms"]), flush=True)
 
 
+STEP_COUNT, STEPS_US = {"along": 17600, "D2 along": 8800}, (2.0, 1.0)      # of the stage step
+
+
+def step(pairs=("along", "D2 along")):
+    """the final clouds of the pair along the fiber on both lines at the time step of the other stages and at half of it. The two runs draw their random numbers at other times, so
+    that their errors are independent"""
+    out = {}
+    with Pool(WORKERS) as pool:
+        for pair in pairs:
+            pair = pair.replace("_", " ")
+            x, count = O.load(RESULTS, "final.json")["pairs"][pair]["x"], STEP_COUNT[pair]
+            out[pair] = [dict(step_us=us, atoms=count, **keep.unit(UNITS, "step_%s_%g" % (pair.replace(" ", "_"), us), [x, count], lambda: {q: s[q] for s in EN.evaluate(
+                problem(pair), [x], count, CAMPAIGN + " step", pool, state=HOME, numerics=dict(NUMERICS, step_us=us, batch=count // 40)) for q in ("n_window", "sem_window", "n_10ms", "sem", "lost_10ms")}))
+                for us in STEPS_US]
+            print(pair, ["%g us: %.5f +- %.5f" % (r["step_us"], r["n_window"], r["sem_window"]) for r in out[pair]], flush=True)
+    save("step.json", "pairs", out)
+
+
 WEAKER_G, WEAKER_COUNT = (-20.0, -10.0), 600
 
 
@@ -499,7 +518,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what="D2 line, stretched pair"))
 
 
-STAGES = dict(axis=axis, field=field, weak=weak, light=light, search=search, refine=refine, final=final, tolerance=tolerance, second_line=second_line, numerics=numerics, clouds=clouds, strength=strength, weaker=weaker, lattice=lattice, plane=plane, across=across, reading=reading, headline=headline)
+STAGES = dict(axis=axis, field=field, weak=weak, light=light, search=search, refine=refine, final=final, tolerance=tolerance, second_line=second_line, numerics=numerics, step=step, clouds=clouds, strength=strength, weaker=weaker, lattice=lattice, plane=plane, across=across, reading=reading, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["lattice_case"]:

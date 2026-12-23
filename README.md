@@ -10,7 +10,7 @@ I designed and built a 1064 nm optical conveyor belt to transport ⁸⁷Rb atoms
 
 The design to build now cools on the D2 line, the line of our 780 nm lasers (Fig. 2a). One laser, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM) make all its cooling light. [Quantum trajectories](chapters/13_second_drive/README.md) of the moving cloud predict a mean axial occupation **⟨n⟩ ≈ <!--v:design_round-->0.04<!--/v--> after 10 ms** with pure circular light. At an extinction ratio of 20 dB it is about <!--v:design_20_round-->0.05<!--/v--> ([chapter 14](chapters/14_polarization/README.md)). Inside a hollow-core fiber the measured benchmark is 0.25, reached by Raman sideband cooling of ⁸⁵Rb ([experiment](docs/APPLICATIONS.md#comparison-with-measured-raman-sideband-cooling)). With the same laser and modulators a stretched pair of sublevels reaches about <!--v:st_round_D2-->0.013<!--/v-->, in a field that must hold to 10 mG ([comparison](#comparison-of-four-configurations)).
 
-The prediction covers the atoms on bound orbits, <!--v:c9_kept-->51.7<!--/v--> percent of the thermal cloud, and <!--v:design_ground-->93 percent<!--/v--> of them end trapped in the axial ground level. The unmeasured properties of the fiber and of the light move ⟨n⟩ by 10 to 60 percent ([comparison](#comparison-of-four-configurations)).
+The prediction starts from a thermal cloud at 200/30 µK (radial/axial). It covers the atoms on bound orbits, <!--v:c9_kept-->51.7<!--/v--> percent of this cloud, and <!--v:design_ground-->93 percent<!--/v--> of them end trapped in the axial ground level. The transport from the molasses should bring a colder cloud, at about <!--v:tr_r-->100<!--/v-->/<!--v:tr_z-->17<!--/v--> µK and with <!--v:tr_followed-->98<!--/v--> percent of the atoms on such orbits ([chapter 20](chapters/20_transport/README.md)). The unmeasured properties of the fiber and of the light move ⟨n⟩ by 10 to 60 percent ([comparison](#comparison-of-four-configurations)).
 
 The D1 line is the model system (Fig. 2b), since its two excited hyperfine levels give the simplest level schemes. With the clock pair it also cools best. The long-term design therefore cools on this line and uses 780 nm light for the pump and the thermometry (Fig. 2c). It reaches ⟨n⟩ = <!--v:design_later-->(2.1 ± 0.1) × 10⁻²<!--/v--> at 3.23 G ([chapter 12](chapters/12_pump_laser/README.md)) and needs a further laser at 795 nm.
 
@@ -87,19 +87,19 @@ One atom on the axis of the D1 line cools to ⟨n⟩ = <!--v:concept_n10-->5.2 �
 
 The energy of the clock pair hardly moves with the field. A stretched pair, |1,+1⟩ and |2,+1⟩, gives this up and cools further on both lines ([chapter 17](chapters/17_stretched_pair/README.md)). Both beams are then σ⁺. On the D2 line the field is <!--v:st_field_D2-->29<!--/v--> G at <!--v:st_angle_D2-->11<!--/v-->° from the fiber. With the laser and the modulators of the design to build now the cloud reaches ⟨n⟩ = <!--v:st_n_D2-->(1.3 ± 0.1) × 10⁻²<!--/v-->. This is <!--v:st_gain_D2-->3.1<!--/v--> times colder in pure light and <!--v:st_gain20_D2-->1.8<!--/v--> times at an extinction ratio of 20 dB. Within 3 ms ⟨n⟩ falls to <!--v:st_n3_D2-->0.023<!--/v-->.
 
-Fig. 13 changes one condition of the apparatus at a time and holds every setting. The stretched pair hardly needs the returned light, but its field must hold to about 10 mG. The clock pair with the second EOM tone is the opposite case. With half of the returned light its ⟨n⟩ rises by <!--v:tone_R25_d2-->59<!--/v--> percent, and by <!--v:lp_rise_R25-->43<!--/v--> percent once the settings are searched again ([chapter 16](chapters/16_light_powers/README.md)). An extinction ratio of 20 dB raises ⟨n⟩ of the D1 line without a pump by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v--> ([chapter 14](chapters/14_polarization/README.md)). The initial temperature decides how many atoms stay trapped and hardly changes ⟨n⟩ of those that do ([chapter 18](chapters/18_initial_temperature/README.md)). [Limitations](docs/LIMITATIONS.md#main-assumptions) gives a test of each assumption.
+Fig. 13 changes one condition of the apparatus at a time and holds every setting. The stretched pair hardly needs the returned light, but its field must hold to about 10 mG. The clock pair with the second EOM tone is the opposite case. With half of the returned light its ⟨n⟩ rises by <!--v:tone_R25_d2-->59<!--/v--> percent, and by <!--v:lp_rise_R25-->43<!--/v--> percent once the settings are searched again ([chapter 16](chapters/16_light_powers/README.md)). An extinction ratio of 20 dB raises ⟨n⟩ of the D1 line without a pump by <!--v:pol_rise_d1_20-->a factor of 3.3<!--/v--> ([chapter 14](chapters/14_polarization/README.md)). The initial temperature decides how many atoms stay trapped and hardly changes ⟨n⟩ of those that do ([chapter 18](chapters/18_initial_temperature/README.md)). One percent of the light in the LP₀₂ mode raises ⟨n⟩ of the design by <!--v:md_rise1-->45<!--/v--> percent, and my photographs of the guided light correspond to <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent ([chapter 19](chapters/19_guided_mode/README.md)). [Limitations](docs/LIMITATIONS.md#main-assumptions) gives a test of each assumption.
 
-![The mean axial occupation of four configurations against the error of the field, the purity of the light, the returned light, the power of the lattice and the initial temperature](images/comparison.png)
+![The mean axial occupation of four configurations against the error of the field, the purity of the light, the returned light, the power of the lattice, the initial temperature and the power in the second guided mode](images/comparison.png)
 
-*__Fig. 13. The clock pair and the stretched pair on both lines.__ ⟨n⟩ of the moving cloud with every setting held, (a) in a field that errs and (b) in light of a finite purity. Then (c) with less returned light for the same probe, (d) in a weaker or deeper lattice and (e) from other initial temperatures, radial/axial. Of two signs or phases the worse one is drawn.*
+*__Fig. 13. The clock pair and the stretched pair on both lines.__ ⟨n⟩ of the moving cloud with every setting held, (a) in a field that errs and (b) in light of a finite purity. Then (c) with less returned light for the same probe, (d) in a weaker or deeper lattice and (e) from other initial temperatures, radial/axial. In (f) a part of the power of every beam is in the LP₀₂ mode. Of two signs or phases the worse one is drawn.*
 
 ## Chapters
 
-The theory and <!--v:done_count-->eighteen<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
+The theory and <!--v:done_count-->twenty-one<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](images/chapters.png)
 
-*__Fig. 14. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK.*
+*__Fig. 14. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK. A card names any other condition, such as a start at 400/60 µK or one percent of the light in LP₀₂.*
 
 <!-- begin chapters -->
 **Part I. EIT cooling of one atom on the fiber axis.** From a three-level atom to the sixteen D1 sublevels in the light of one laser.
@@ -118,9 +118,9 @@ The theory and <!--v:done_count-->eighteen<!--/v--> chapters are done. Each chap
 
 [11. The D2 line](chapters/11_d2_line/README.md) · [12. Optical pumping with an additional laser](chapters/12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](chapters/13_second_drive/README.md) · [14. Polarization purity](chapters/14_polarization/README.md)
 
-**Part V. The cloud in the laboratory.** What a Raman pulse reads, and the clouds in the light, the lattice and the field that an apparatus gives.
+**Part V. The cloud in the laboratory.** What a Raman pulse reads, and the clouds in the light, the lattice and the field that an apparatus gives. Then a second guided mode, the way of the atoms into the core and the potential of the excited level.
 
-[15. Raman thermometry](chapters/15_raman_thermometry/README.md) · [16. Returned light and lattice power](chapters/16_light_powers/README.md) · [17. A stretched pair in a tilted field](chapters/17_stretched_pair/README.md) · [18. Initial temperature and a second drive tone](chapters/18_initial_temperature/README.md)
+[15. Raman thermometry](chapters/15_raman_thermometry/README.md) · [16. Returned light and lattice power](chapters/16_light_powers/README.md) · [17. A stretched pair in a tilted field](chapters/17_stretched_pair/README.md) · [18. Initial temperature and a second drive tone](chapters/18_initial_temperature/README.md) · [19. Light in two guided modes](chapters/19_guided_mode/README.md) · [20. Loading and transport](chapters/20_transport/README.md) · [21. The anti-trapped excited state](chapters/21_anti_trapping/README.md)
 <!-- end chapters -->
 
 The [planned chapters](docs/planned/README.md) add the effects that the model still omits and compare other cooling schemes.
@@ -151,7 +151,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.6.1 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.7.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

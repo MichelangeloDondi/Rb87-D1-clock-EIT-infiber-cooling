@@ -1,7 +1,7 @@
 # 18. Initial temperature and a second drive tone
 
 <!-- begin nav -->
-[← 17. A stretched pair in a tilted field](../17_stretched_pair/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 17. A stretched pair in a tilted field](../17_stretched_pair/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [19. Light in two guided modes →](../19_guided_mode/README.md)
 <!-- end nav -->
 
 The temperature of the cloud after its transport into the core has not been measured. The chapters before start the atoms at 200 µK across the fiber and 30 µK along it. This chapter follows five clouds from half and from twice these temperatures, first at the settings of 200/30 µK and then at settings searched again.

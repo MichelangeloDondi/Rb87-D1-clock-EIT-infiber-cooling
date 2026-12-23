@@ -1,0 +1,279 @@
+"""Light in two guided modes of the core, for the clouds of chapter 19.
+
+The other chapters take every beam in the LP01 mode J0(u01 r / a) of the core. Here a share s of the power of a beam travels in the LP02 mode, whose radial symmetry is that
+of the model. The field at the distance r from the axis, over that of the LP01 mode on the axis at the same power, is
+
+    e(r, phi) = (1 - s)^1/2 J0(u01 r / a) + s^1/2 |J1(u01) / J1(u02)| exp(i phi) J0(u02 r / a).                                                  (1)
+
+The two modes have different propagation constants, so that the phase phi grows along the fiber and returns after the beat length
+
+    L = 4 pi k a^2 / (u02^2 - u01^2),                                                                                                             (2)
+
+with k the wave number. A cloud longer than L holds sites at every phase. The two lattice beams are taken with the same |e|, so that the depth of a site is U |e(r, phi)|^2 and
+its axial frequency omega_z |e(r, phi)|. The Rabi frequencies of the cooling light follow the |e| of its own share and phase.
+
+guided() gives this light to the model in one process: it stands in for the profile of core.trap, the radial potential of core.orbits and the sites of core.cloud. GuidedCloud
+holds the atoms: at every phase of the lattice they are thermal in its potential, and the population is that of core.cloud, the bound atoms whose orbits stay inside the
+cut. evaluate() is core.ensemble.evaluate for this light, with one batch of atoms for each pair of phases."""
+import json
+import os
+from contextlib import contextmanager
+from dataclasses import dataclass
+
+import numpy as np
+from scipy.integrate import trapezoid
+from scipy.optimize import brentq, minimize_scalar
+from scipy.special import erfinv, j0, j1
+from scipy.stats import qmc
+
+import config
+from . import cloud, constants as C, ensemble as EN, keep, motion as MO, orbits as OB, parameters as par, trajectories as TR, trap
+
+U02 = 5.520078110286311                    # second zero of J0
+FIELD = abs(j1(trap.U01) / j1(U02))        # the field on the axis of the LP02 mode over that of the LP01 mode, at the same power
+
+
+def beat_length_mm(wavelength_nm):
+    """Eq. (2)"""
+    return 4 * np.pi * 2 * np.pi / (wavelength_nm * 1e-9) * (trap.core_radius_um() * 1e-6) ** 2 / (U02 ** 2 - trap.U01 ** 2) * 1e3
+
+
+def share_of_gaussian(waist_um):
+    """the power that a Gaussian beam of the 1/e^2 radius waist_um, centered on the core, gives to the LP01 and to the LP02 mode"""
+    a, r = trap.core_radius_um(), np.linspace(0.0, trap.core_radius_um(), 20001)
+    inside = lambda f: trapezoid(f * r, r)
+    g = np.exp(-(r / waist_um) ** 2)
+    return tuple(float(inside(g * j0(u * r / a)) ** 2 / (0.25 * waist_um ** 2 * inside(j0(u * r / a) ** 2))) for u in (trap.U01, U02))
+
+
+@dataclass(frozen=True)
+class Two:
+    """a beam with the share of its power in the LP02 mode, at the phase (rad) between the two modes"""
+    share: float = 0.0
+    phase: float = 0.0
+
+    def field(self, r_um):
+        r = np.asarray(r_um, float) / trap.core_radius_um()
+        return np.sqrt(1 - self.share) * j0(trap.U01 * r) + np.sqrt(self.share) * FIELD * np.exp(1j * self.phase) * j0(U02 * r)
+
+    def slope(self, r_um):
+        a = trap.core_radius_um()
+        r = np.asarray(r_um, float) / a
+        return -(np.sqrt(1 - self.share) * trap.U01 * j1(trap.U01 * r) + np.sqrt(self.share) * FIELD * np.exp(1j * self.phase) * U02 * j1(U02 * r)) / a
+
+    def profile(self, r_um):
+        """the intensity over that of the LP01 mode on the axis at the same power"""
+        r = np.asarray(r_um, float)
+        return np.where(r < trap.core_radius_um(), np.abs(self.field(r)) ** 2, 0.0)
+
+    def gradient(self, r_um):
+        """d profile / d r (1/um)"""
+        return 2 * np.real(np.conj(self.field(r_um)) * self.slope(r_um))
+
+    def curvature(self):
+        """the second derivative of the profile on the axis (1/um^2)"""
+        a, c = trap.core_radius_um(), np.sqrt(self.share) * FIELD * np.exp(1j * self.phase)
+        e, d2 = np.sqrt(1 - self.share) + c, -0.5 * (np.sqrt(1 - self.share) * trap.U01 ** 2 + c * U02 ** 2) / a ** 2
+        return float(2 * np.real(np.conj(e) * d2))
+
+
+def cut_radius_um(light):
+    """the distance from the axis beyond which the lattice stays shallower than the cut of core.cloud, PROFILE_MIN of the LP01 mode on the axis"""
+    r = np.linspace(0.0, 0.999 * trap.core_radius_um(), 4000)
+    last = np.nonzero(light.profile(r) >= cloud.PROFILE_MIN)[0][-1]
+    return brentq(lambda x: float(light.profile(x)) - cloud.PROFILE_MIN, r[last], r[last + 1])
+
+
+@contextmanager
+def guided(lattice, cooling):
+    """the model of this process with the lattice beams and the cooling beams in the light of the two arguments"""
+    U, r_cut = trap.depth_uK(), cut_radius_um(lattice)
+    potential = (lambda r: U * (1 - lattice.profile(r)), lambda r: -U * lattice.gradient(r), -U * lattice.curvature(), r_cut, trap.core_radius_um())
+
+    class Site(cloud.Site):
+        def build(self, s, N=None, nodes=None):
+            depth, self.p = self.p, float(cooling.profile(self.r_um))              # core.cloud.Site scales the tones with p, which is that of the lattice elsewhere
+            try:
+                return super().build(s, N, nodes)
+            finally:
+                self.p = depth
+
+    before = trap.profile, OB._POTENTIAL, OB.potential, cloud.Site
+    TR._SITES.clear()
+    trap.profile, OB._POTENTIAL, OB.potential, cloud.Site = lambda r_um, radius_um=None: lattice.profile(r_um), potential, lambda: potential, Site
+    try:
+        yield r_cut
+    finally:
+        trap.profile, OB._POTENTIAL, OB.potential, cloud.Site = before
+        TR._SITES.clear()
+
+
+@keep.kept("modes.py", *keep.SITE_SOURCES)
+def _levels(levels):
+    """the bound levels of a site against its depth over that of the axis of the LP01 mode, p: a table of p, and for each p the energies above the bottom of the potential (uK) of the
+    lowest levels, infinite where the site binds fewer"""
+    p, E = np.geomspace(5e-4, 2.5, 160), np.full((160, levels), np.inf)
+    for i, q in enumerate(p):
+        site = MO.Lattice(config.TRAP_POWER_W * float(q))
+        m = min(levels, site.bound)
+        E[i, :m] = site.absolute(m) * 1e3 / C.KHZ_PER_UK
+    return p, E
+
+
+def levels_at(p, levels):
+    """the energies of _levels at the depths p, linear in p^1/2 between the depths of the table that bind the level"""
+    table, E = _levels(levels)
+    x = np.clip(np.sqrt(np.asarray(p, float)), np.sqrt(table[0]), np.sqrt(table[-1]) * (1 - 1e-12))
+    i = np.clip(np.searchsorted(np.sqrt(table), x) - 1, 0, len(table) - 2)
+    f = ((x - np.sqrt(table[i])) / (np.sqrt(table[i + 1]) - np.sqrt(table[i])))[:, None]
+    with np.errstate(invalid="ignore"):
+        return np.where(np.isfinite(E[i]), (1 - f) * np.where(np.isfinite(E[i]), E[i], 0.0) + f * E[i + 1], np.inf)
+
+
+def sample(lattice, count, levels, seed, start="default"):
+    """count atoms of the population of core.cloud in this lattice: positions and velocities in the plane of the core (um, um/us), axial levels, and the share of the thermal
+    distribution in the core that the population keeps. The points of a scrambled Sobol sequence take the place of independent random numbers"""
+    T_r, T_ax = par.STARTS[start]
+    U, r_cut, r_wall = trap.depth_uK(), cut_radius_um(lattice), cloud.wall_radius_um()
+    V = lambda r: U * (1 - lattice.profile(r))
+    grid = np.linspace(0.0, r_wall, 801)
+    axial = np.exp(-levels_at(lattice.profile(grid), levels) / T_ax).sum(axis=1)                        # the partition function A(r) of core.cloud
+    weight = grid * np.exp(-V(grid) / T_r) * axial
+    cdf = np.concatenate([[0.0], np.cumsum(0.5 * (weight[1:] + weight[:-1]) * np.diff(grid))])
+    u = qmc.Sobol(5, seed=np.random.default_rng(seed)).random(2 ** int(np.ceil(np.log2(8 * count))))
+    normal = lambda x: np.sqrt(2) * erfinv(2 * np.clip(x, 1e-12, 1 - 1e-12) - 1)
+    r = np.interp(u[:, 0] * cdf[-1], cdf, grid)
+    v = np.sqrt(T_r / OB.KIN) * np.column_stack([normal(u[:, 1]), normal(u[:, 2])])                      # radial and azimuthal, KIN v^2 = 2 E / k_B per direction
+    E = V(r) + 0.5 * OB.KIN * np.sum(v ** 2, axis=1)
+    kept = (r < r_cut) & (E < U) & (E <= V(r_cut) + 0.5 * OB.KIN * (r * v[:, 1] / r_cut) ** 2)
+    take = np.nonzero(kept)[0][:count]
+    if len(take) < count:
+        raise ValueError("the sample keeps %d of the %d atoms asked for" % (len(take), count))
+    turn = 2 * np.pi * u[take, 3]
+    along, across = np.column_stack([np.cos(turn), np.sin(turn)]), np.column_stack([-np.sin(turn), np.cos(turn)])
+    pos, vel = r[take, None] * along, v[take, :1] * along + v[take, 1:] * across
+    P = np.exp(-levels_at(lattice.profile(r[take]), levels) / T_ax)
+    level = np.minimum((np.cumsum(P, axis=1) < u[take, 4:5] * P.sum(axis=1, keepdims=True)).sum(axis=1), (P > 0).sum(axis=1) - 1)
+    return pos, vel, level, float(kept.mean())
+
+
+@dataclass(frozen=True)
+class Photograph:
+    """the light of a photograph of the guided 1064 nm light: the mean over the angle of the rounded logistic hexagon fitted to it (docs/APPARATUS.md), at the power of the
+    LP01 mode that the other profiles have. r0 is the inscribed radius at half the height, s the width of the edge and kappa the rounding of the corners"""
+    r0_um: float
+    s_um: float
+    kappa: float
+
+    def _shape(self, r_um):
+        """the mean over the angle of the intensity over its height, from one of the twelve equal sectors"""
+        t = (np.arange(64) + 0.5) / 64 * np.pi / 6
+        r = np.atleast_1d(np.asarray(r_um, float))[:, None]
+        x, y = r * np.cos(t), r * np.sin(t)                                          # a vertex along x: the side gives the distance x cos 30 + y sin 30
+        side, beta = np.sqrt(3) / 2 * x + 0.5 * y, 2 * (1 - self.kappa) / np.sqrt(3)
+        corner = r ** 2 / np.maximum(beta * x + np.sqrt(np.maximum((self.kappa * r) ** 2 - (beta * y) ** 2, 0.0)), 1e-12)
+        d = np.where(y < 0.5 * self.kappa * side, corner, side)
+        return np.mean(1 / (1 + np.exp((d - self.r0_um) / self.s_um)), axis=1)
+
+    def _height(self):
+        a = trap.core_radius_um()
+        r = np.linspace(0.0, 3 * a, 3001)
+        return np.pi * a ** 2 * j1(trap.U01) ** 2 / (2 * np.pi * trapezoid(self._shape(r) * r, r))
+
+    def profile(self, r_um):
+        r = np.asarray(r_um, float)
+        q = self._height() * self._shape(np.ravel(r)).reshape(r.shape)
+        return np.where(r < trap.core_radius_um(), q, 0.0)
+
+    def gradient(self, r_um, h=1e-3):
+        r = np.asarray(r_um, float)
+        q = np.ravel(r)
+        return (self._height() * (self._shape(q + h) - self._shape(np.abs(q - h))) / (2 * h)).reshape(r.shape)
+
+    def curvature(self, h=0.05):
+        return float(2 * self._height() * (self._shape(h) - self._shape(0.0))[0] / h ** 2)
+
+
+def photograph(name="6.5W__20"):
+    """the fit stored with the photograph images/apparatus/profiles/NAME.png"""
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "images", "apparatus", "profiles", name + "_widths.json"), encoding="utf-8") as fh:
+        q = json.load(fh)["logistic_hexagon"]
+    return Photograph(q["r0_um"], q["s_um"], q["kappa"])
+
+
+def match(name="6.5W__20"):
+    """the share of the LP02 mode, in antiphase, whose light comes closest to a photograph over the core at equal power, with the rms difference relative to the rms of the
+    photograph, and the same difference for the LP01 mode alone"""
+    r = np.linspace(0.0, cloud.wall_radius_um(), 491)
+    p = photograph(name).profile(r)
+
+    def miss(share):
+        q = Two(share, np.pi).profile(r)
+        q = q * np.sum(r * q * p) / np.sum(r * q * q)
+        return np.sqrt(np.sum(r * (q - p) ** 2) / np.sum(r * p * p))
+    best = minimize_scalar(miss, bounds=(1e-4, 0.05), method="bounded", options=dict(xatol=1e-6))
+    return float(best.x), float(best.fun), float(miss(0.0))
+
+
+class GuidedCloud:
+    """the atoms of the batches, one batch for each pair of phases, with the weight of each batch: the share of its thermal atoms that the population keeps"""
+
+    def __init__(self, kept, each):
+        self.weights = np.asarray(kept, float) / np.sum(kept)
+        self.counts = np.full(len(kept), each)
+        self.atom = np.repeat(np.arange(len(kept)), each)
+
+    def __len__(self):
+        return len(self.atom)
+
+    contrast = TR.Cloud.contrast
+
+
+def phases(count):
+    """count pairs of phases (lattice, cooling light) that fill the square evenly: the midpoints of count intervals of [0, pi], in which |e|^2 takes each of its values once,
+    and a permutation of them"""
+    mid = (np.arange(count) + 0.5) * np.pi / count
+    step = next(s for s in range(max(2, int(round(0.38 * count))), count + 2) if np.gcd(s, count) == 1)
+    return [(float(mid[i]), float(mid[(i * step + step // 2) % count])) for i in range(count)]
+
+
+def _job(args):
+    p, x, lattice, cooling, numerics, each, times, seed, campaign, start, state = args
+    with guided(lattice, cooling):
+        pos, vel, level, kept = sample(lattice, each, numerics["levels"], seed, start)
+        states = EN.sublevels(state, each, campaign)
+        seeds = [(17, *seed, i, TR.campaign_code(campaign)) for i in range(each)]
+        job = (p, x, numerics, pos, vel, level, times, seeds, states)
+        try:
+            return kept, EN._job(job)
+        except ValueError as error:                                # a sublevel emptied so fast that the excited amplitudes cannot follow the ground ones within a step
+            if "do not decay within a step" not in str(error):
+                raise
+        fast = TR.SlavedSites
+        TR.SlavedSites = TR.CoherentSites                          # the same model with every eigenvector of the excited sublevels
+        try:
+            q = EN._job(job)
+        finally:
+            TR.SlavedSites = fast
+        ground = sum(g is not None for g in q["names"])            # the ground sublevels come first. The excited ones hold nothing in the record of the fast model
+        if any(g is None for g in q["names"][:ground]):
+            raise ValueError("the ground sublevels do not come first")
+        return kept, dict(q, names=q["names"][:ground], joint=q["joint"][:, :ground])
+
+
+def evaluate(points, count, campaign, pool, numerics, batches=10, state=(1, -1), start="default", keep=False):
+    """the summary of core.ensemble of each point (problem, coordinates, share of the lattice beams, share of the cooling beams), averaged over batches pairs of phases with
+    count / batches atoms each. A share given as an object with the methods of Two is taken as it is, at every phase. All the points hold the same random numbers"""
+    times, each, pairs = np.array([100.0, 300.0, 1e3, 2e3, 3e3, 5e3, 7e3, 1e4]), count // batches, phases(batches)
+    light = lambda s, phase: s if hasattr(s, "profile") else Two(float(s), phase if s else 0.0)
+    jobs = [(p, np.asarray(x, float), light(s, a), light(c, b), numerics, each, times, (k,), campaign, start, state) for p, x, s, c in points for k, (a, b) in enumerate(pairs)]
+    parts, out = pool.map(_job, jobs, chunksize=1), []
+    for i in range(len(points)):
+        mine = parts[i * batches:(i + 1) * batches]
+        cld = GuidedCloud([k for k, _ in mine], each)
+        res = {key: np.concatenate([q[key] for _, q in mine], axis=-1 if key == "n" else 0) for key in mine[0][1] if key not in ("names", "cpu")}
+        res["names"], res["cpu"] = mine[0][1]["names"], sum(q["cpu"] for _, q in mine)
+        s = EN.summary(cld, res, times)
+        s.update(times_us=times.tolist(), kept=[k for k, _ in mine], by_phase=[float(np.nanmean(q["window"])) for _, q in mine])
+        out.append((s, cld, res) if keep else s)
+    return out

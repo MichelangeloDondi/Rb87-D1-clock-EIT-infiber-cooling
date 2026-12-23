@@ -22,7 +22,7 @@ The searches use a model that keeps the coherence of the pair and treats every o
 
 ## C. The parameters of the trajectories
 
-The final clouds follow <!--v:num_count-->4,400<!--/v--> atoms with 16 axial levels, a time step of 2 µs and 40 distances from the axis. On the D1 line a time step of 1 µs changes ⟨n⟩ by <!--v:num_step-->+18<!--/v--> percent. With 24 levels it changes by <!--v:num_levels-->−0<!--/v--> percent and with 64 distances by <!--v:num_nodes-->+8<!--/v--> percent. The standard error of these differences is <!--v:num_sem-->7<!--/v--> percent.
+The final clouds follow <!--v:num_count-->4,400<!--/v--> atoms with 16 axial levels, a time step of 2 µs and 40 distances from the axis. On the D1 line ⟨n⟩ changes by <!--v:num_levels-->less than 1<!--/v--> percent with 24 levels and by <!--v:num_nodes-->+8<!--/v--> percent with 64 distances, with a standard error of <!--v:num_sem-->7<!--/v--> percent. A time step of 1 µs changes ⟨n⟩ there by <!--v:step_along-->+3 ± 4<!--/v--> percent, from two runs of <!--v:step_count_along-->17,600<!--/v--> atoms.
 
 ## D. The plane of the tilt
 

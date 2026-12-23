@@ -1,0 +1,69 @@
+# 19. Light in two guided modes
+
+<!-- begin nav -->
+[← 18. Initial temperature and a second drive tone](../18_initial_temperature/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [20. Loading and transport →](../20_transport/README.md)
+<!-- end nav -->
+
+The chapters before take every beam in the fundamental mode LP₀₁ of the hollow core. The core guides more modes, and a beam that enters the fiber excites several of them. This chapter puts a share of the power into LP₀₂, the next mode with the symmetry of the model. It reads the photographs of the guided light with these two modes and follows four clouds in them.
+
+The flat top of the photographs takes only <!--v:share_65-->1.35<!--/v--> percent of the power in LP₀₂. The two modes beat along the fiber, so that the same light is peaked a millimeter further and the depth of the lattice changes twofold. With one percent in every beam ⟨n⟩ of the design to build now rises from <!--v:pure_d2_tone-->0.037<!--/v--> to <!--v:both10_d2_tone-->0.053<!--/v-->.
+
+## Two modes in the core
+
+![The depth of the lattice along the fiber with two guided modes, and the profile of the photographed light against that of one and of two modes](images/fig1_modes.png)
+
+*__Fig. 19.1. The lattice in the light of two modes.__ (a) The depth of the lattice along the fiber when each beam has <!--v:share_65-->1.35<!--/v--> percent of its power in LP₀₂. The arrow marks the phase of the photograph. (b) The intensity across the core in the photograph at 6.5 W, in LP₀₁ and in the two modes, at the place of the photograph and 1 mm further.*
+
+A share s of the power in LP₀₂ gives the field
+
+```math
+e(r,\varphi) = \sqrt{1-s} J_0\left(\frac{u_{01}r}{a_\mathrm{c}}\right) + \sqrt{s}\left|\frac{J_1(u_{01})}{J_1(u_{02})}\right| e^{i\varphi} J_0\left(\frac{u_{02}r}{a_\mathrm{c}}\right), \qquad (19.1)
+```
+
+relative to that of LP₀₁ on the axis at the same power. The radius a_c belongs to the [guided mode](../../docs/APPARATUS.md#the-guided-mode), and u₀₁ and u₀₂ are the first two zeros of J₀. The two modes propagate at different speeds, so that the phase φ grows along the fiber. It returns after the beat length
+
+```math
+L_\mathrm{b} = \frac{4\pi k a_\mathrm{c}^2}{u_{02}^2 - u_{01}^2}, \qquad (19.2)
+```
+
+which is <!--v:beat_1064-->2.0<!--/v--> mm for the lattice and <!--v:beat_780-->2.8<!--/v--> mm for light at 780 nm. A cloud of a few millimeters therefore meets every phase.
+
+The two amplitudes add on the axis, so that a small share changes the intensity much. One percent in LP₀₂ takes it from <!--v:lo_1-->0.71<!--/v--> to <!--v:hi_1-->1.32<!--/v--> times that of LP₀₁ within a millimeter.
+
+The [photograph](../../docs/APPARATUS.md#transverse-intensity-profile) of the light guided at 96 to 97 percent transmission has a flat top. Eq. (19.1) returns it with φ = π and s = <!--v:share_65-->1.35<!--/v--> percent, within <!--v:rms_65-->4<!--/v--> percent rms over the core. LP₀₁ alone misses it by <!--v:rms0_65-->20<!--/v--> percent. The photograph with the laser at 10 W takes <!--v:share_10-->0.76<!--/v--> percent. The radius of the laser beam changes with its power, and with it the share that it launches (Fig. 19.4b). This reading assumes a linear camera.
+
+The flat top thus belongs to one place along the fiber. With this light in both lattice beams the depth on the axis varies between <!--v:depth_lo-->358<!--/v--> and <!--v:depth_hi-->735<!--/v--> µK (Fig. 19.1a).
+
+## The clouds
+
+![The mean axial occupation of four clouds against the share of the power in the second mode, in the lattice beams, in the cooling light and in both](images/fig2_shares.png)
+
+*__Fig. 19.2. Four clouds in the light of two modes.__ ⟨n⟩ between 7 and 10 ms against the share of the power in LP₀₂, (a) in the lattice beams, (b) in the cooling light and (c) in both. Every setting is that of one mode. The atoms sit at every phase of the two modes.*
+
+One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:rise_both10_d2_tone-->45<!--/v--> percent (Fig. 19.2c). The D1 line without a pump rises by <!--v:rise_both10_d1-->35<!--/v--> percent and the stretched pairs by <!--v:rise_both10_d2_stretched-->48<!--/v--> percent on the D2 line and <!--v:rise_both10_d1_stretched-->75<!--/v--> percent on the D1 line. A share of 0.3 percent changes little, and three percent raise the four clouds <!--v:factor_lo-->2.6<!--/v--> to <!--v:factor_hi-->4.0<!--/v--> times.
+
+For the design to build now the cooling light matters more than the lattice. The light shift that places the narrow resonance follows the intensity, while the axial frequency follows the square root of the depth. The same share therefore moves the resonance twice as far from the red sideband when it sits in the cooling light.
+
+On the D2 line the deepest sites are the hottest. There the tensor light shift is largest ([chapter 16](../16_light_powers/README.md#the-power-of-the-lattice)). With one percent in the lattice beams alone the stretched pair has ⟨n⟩ = <!--v:deep_d2_stretched-->0.029<!--/v--> in the fifth of the sites with the deepest lattice, and <!--v:rest_d2_stretched-->0.012<!--/v--> in the others.
+
+## Settings searched again
+
+![The mean axial occupation and the atoms lost of the four clouds in one mode and in two modes at old and new settings](images/fig3_clouds.png)
+
+*__Fig. 19.3. The clouds with one percent of the light in LP₀₂.__ (a) ⟨n⟩ between 7 and 10 ms and (b) the atoms lost in 10 ms, at the settings of one mode and at settings searched again.*
+
+A search of the settings with one percent of the light in LP₀₂ finds no better ones (Fig. 19.3a). It moves the two Rabi frequencies, the two detunings and the pump or the field. Three clouds keep their settings, so that their two values in the figure differ by the statistical spread alone. On the D1 line without a pump the search raises Ω_p/Ω_c, and ⟨n⟩ of the final cloud stays at <!--v:searched_d1-->0.029<!--/v-->.
+
+The second mode changes the depth and the light shift from site to site, and one set of settings serves all the sites. A smaller share therefore helps more than other settings, and the launch sets the share.
+
+## Tests of the second mode
+
+![The distribution of the axial frequency over the atoms for four shares of the second mode, and the share that a launched beam gives against its radius](images/fig4_test.png)
+
+*__Fig. 19.4. What shows the second mode, and what launches it.__ (a) The axial frequencies of the atoms at the start for four shares in the lattice beams. (b) The share that a centered Gaussian beam gives against its 1/e² radius at the entry of the fiber. The gray line marks the best coupling into LP₀₁.*
+
+The axial frequency follows the local depth. In one mode no atom oscillates above <!--v:wz-->301<!--/v--> kHz, and the blue sideband of the [Raman pulse](../15_raman_thermometry/README.md) ends there. One percent in LP₀₂ moves this edge to <!--v:wz_hi_1-->346<!--/v--> kHz (Fig. 19.4a). The outer edge of the blue sideband therefore measures the share in the lattice.
+
+The launch sets the share. A centered beam of <!--v:waist_best-->16.8<!--/v--> µm couples best into LP₀₁, with <!--v:power_best-->98<!--/v--> percent of its power, and leaves <!--v:share_best-->0.6<!--/v--> percent of the guided power in LP₀₂ (Fig. 19.4b). A beam of <!--v:waist_none-->18.4<!--/v--> µm excites no LP₀₂ and still couples <!--v:power_none-->97<!--/v--> percent into LP₀₁. The photograph corresponds to a beam <!--v:waist_photo-->5<!--/v--> percent smaller than the best one.
+
+A beam off the axis also excites modes without this symmetry, which the model omits ([validation](VALIDATION.md#b-the-light)). The settings are in the [appendix](APPENDIX.md).

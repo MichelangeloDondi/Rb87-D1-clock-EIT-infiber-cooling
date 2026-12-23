@@ -6,7 +6,7 @@ Each prediction of the study depends on settings that an experiment calibrates. 
 
 ### Guided mode
 
-The model assumes w = 19 µm. The axial trap frequency by motional sideband spectroscopy tests the depth of the lattice and ω_z, at two lattice powers and at two launch settings. Near-field images of both beams show the size and the centering of the mode. A change of ω_z at equal delivered power tells the possible modes apart.
+The model assumes w = 19 µm. The axial trap frequency by motional sideband spectroscopy tests the depth of the lattice and ω_z, at two lattice powers and at two launch settings. Near-field images of both beams show the size and the centering of the mode. A change of ω_z at equal delivered power tells the possible modes apart. A part of the light in the LP₀₂ mode spreads ω_z beyond its value on the axis, so that the outer edge of the blue sideband measures it ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)).
 
 ### Polarization purity
 

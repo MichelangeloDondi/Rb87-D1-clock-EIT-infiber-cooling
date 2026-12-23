@@ -552,8 +552,9 @@ PARTS = (
      "The same light on the D2 line, a pump for |1,0⟩, then slightly elliptical light.",
      ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization")),
     ("Part V. The cloud in the laboratory",
-     "What a Raman pulse reads, and the clouds in the light, the lattice and the field that an apparatus gives.",
-     ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature")),
+     "What a Raman pulse reads, and the clouds in the light, the lattice and the field that an apparatus gives. Then a second guided mode, the way of the atoms into the core and the "
+     "potential of the excited level.",
+     ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature", "19_guided_mode", "20_transport", "21_anti_trapping")),
     ("Part VI. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
      "decay channels to the scattering of the lattice light.",
@@ -562,8 +563,7 @@ PARTS = (
       ("Photon scattering from the lattice", "lattice_scattering"))),
     ("Part VII. Engineering the light and the trap",
      "Each chapter changes one element of the apparatus, first the light and then the trap.",
-     (("The measured guided mode", "measured_mode"),
-      ("Flat profile of one cooling beam", "flat_one_beam"),
+     (("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
       ("Probe and control separated before the fiber", "separated_probe_control"),
@@ -580,9 +580,6 @@ PARTS = (
       ("Cesium on the D1 line", "cs"),
       ("Delta-kick cooling", "delta_kick"),
       ("Comparison with free space and with other fiber experiments", "comparisons"))),
-    ("Part IX. Refinements of the reference design",
-     "From chapter 10. The excited state, which the lattice repels, moves in its own potential.",
-     (("Anti-trapped excited state", "anti_trapped_excited_state"),)),
 )
 PLANNED_DIR = "docs/planned"       # the page of each planned chapter: what it asks and how it will answer, before its computations
 
@@ -1116,7 +1113,7 @@ def headline_content(root):
                       c9_kept="%.1f" % (100 * left["kept"]), c9_unbound="%.1f" % (100 * left["unbound"]))
         if os.path.exists(os.path.join(r, "cut.json")):
             values.update({"c9_" + key: value for key, value in cut_values(O.load(r, "cut.json")).items()
-                           if key in ("cut_kept", "cut_kept0", "cut_effect")})              # those that the README quotes
+                           if key in ("cut_kept", "cut_effect")})              # those that the README quotes
     r = os.path.join(places.folder(root, "10_trajectories"), "results")
     if os.path.exists(os.path.join(r, "optimum.json")):
         q = O.load(r, "optimum.json")
@@ -1195,6 +1192,22 @@ def headline_content(root):
         impure = [r["n_window"] for r in O.load(path, "tolerance.json")["pairs"]["D2 along"] if r["extinction_dB"] == 20.0]
         if "pol_n_d2_tone_20" in worth_values:
             values["st_gain20_D2"] = "%.1f" % (float(worth_values["pol_n_d2_tone_20"]) / float(two_figures(max(impure))))
+    path = os.path.join(places.folder(root, "19_guided_mode"), "results")         # the light of two guided modes (chapter 19)
+    if os.path.exists(os.path.join(path, "shares.json")):
+        from . import modes
+        q = O.load(path, "shares.json")["clouds"]["D2 tone"]
+        one = next(r for r in q["both"] if r["share"] == 0.01)
+        low, high = (100 * modes.match(n)[0] for n in ("10W__3", "6.5W__20"))
+        values.update(md_n1="%.3f" % one["n_window"], md_rise1="%.0f" % (100 * (one["n_window"] / q["pure"]["n_window"] - 1)), md_low="%.1f" % low, md_high="%.1f" % high,
+                      md_beat="%.0f" % modes.beat_length_mm(1064.0))
+    path = os.path.join(places.folder(root, "20_transport"), "results")           # the atoms carried from the molasses into the core (chapter 20)
+    if os.path.exists(os.path.join(path, "cases.json")):
+        q = O.load(path, "cases.json")["rows"][0]
+        values.update(tr_r="%.0f" % q["T_radial_uK"], tr_z="%.0f" % q["T_axial_uK"], tr_followed="%.0f" % (100 * q["followed"]))
+    path = os.path.join(places.folder(root, "21_anti_trapping"), "results")       # the clouds whose excited sublevels move in their own potential (chapter 21)
+    if os.path.exists(os.path.join(path, "clouds.json")):
+        percent = {n: (100 * q["change"] / q["plain"]["n_window"], 100 * q["change_sem"] / q["plain"]["n_window"]) for n, q in O.load(path, "clouds.json")["clouds"].items()}
+        values.update(an_design="%s ± %.0f" % (signed(percent["D2 tone"][0], 0), percent["D2 tone"][1]), an_most="%.0f" % max(abs(c) for c, _ in percent.values()))
     path = os.path.join(root, "images", "optics.json")             # the optics of the cooling light on the axis, docs/OPTICS.md
     if os.path.exists(path):
         op_values, op_blocks = optics_content(path)

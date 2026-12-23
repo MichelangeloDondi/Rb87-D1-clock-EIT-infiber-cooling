@@ -1,0 +1,64 @@
+"""The clouds that several chapters compare, by name: the problem of each, its settings in the chapter that found them, and the sublevel in which its atoms start and end.
+
+    D2 tone        the design to build now, the clock pair on the D2 line with a second tone on the EOM (chapter 13)
+    D1             the clock pair on the D1 line without a pump (chapter 10)
+    D1 laser       the same with a pump laser at 780 nm (chapter 12)
+    D1 stretched   the stretched pair on the D1 line (chapter 17)
+    D2 stretched   the stretched pair on the D2 line, with a weak line of the second drive of the EOM (chapter 17)"""
+import os
+
+import numpy as np
+
+from . import ensemble as EN, optimize as O, pumping as PU, stretched as ST
+
+CHAPTERS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "chapters")
+WEAK_LINE = ((1, -1), (0, 0), -15.0, 0.4)                          # on |1,-1> -> |0',0>: its transition, its detuning on the axis and its reduced Rabi frequency (MHz)
+STEPS = {"clock": (0.08, 0.1, 20.0, 15.0, 25.0, 0.0, 0.2, 5.0, 0.25), "stretched": (0.08, 0.1, 20.0, 15.0, 12.0, 0.0, 10.0, 3.0)}      # of a round of a search
+SEARCHED = {"D2 tone": (0, 1, 2, 3, 8), "D1": (0, 1, 2, 3, 6), "D1 laser": (0, 1, 2, 3, 8), "D1 stretched": (0, 1, 2, 3, 6, 7), "D2 stretched": (0, 1, 2, 3, 6, 7)}
+
+
+def line(name):
+    return name[:2]
+
+
+def kind(name):
+    return "stretched" if "stretched" in name else "clock"
+
+
+def home(name):
+    return (1, 1) if kind(name) == "stretched" else (1, -1)
+
+
+def problem(name, quick=False):
+    """the problem of a cloud, on the D2 line with the whole tensor light shift unless quick asks for the block model"""
+    tensor = "diagonal" if quick and line(name) == "D2" else None
+    if kind(name) == "stretched":
+        return ST.StretchedProblem("along", line(name), tensor, coherent=not quick, pump=WEAK_LINE if line(name) == "D2" else None)
+    if name.endswith("tone"):
+        return PU.PumpProblem(line(name), "eom", tensor=tensor)
+    if name.endswith("laser"):
+        return PU.PumpProblem(line(name), "laser", pump_line="D2" if line(name) == "D1" else "", tensor=tensor)
+    return EN.problem(line(name), tensor)
+
+
+def design(name):
+    """the settings of the cloud in its chapter"""
+    read = lambda chapter, file="final.json": O.load(os.path.join(CHAPTERS, chapter, "results"), file)
+    if name == "D1":
+        return np.array(read("10_trajectories", "optimum.json")["refinement"]["x"], float)[:7]
+    if kind(name) == "stretched":
+        return np.array(read("17_stretched_pair")["pairs"]["along" if line(name) == "D1" else "D2 along"]["x"], float)
+    if name.endswith("laser"):
+        return np.array(next(r["x"] for r in read("12_pump_laser")["lines"]["D1"]["rows"] if r["name"] == "pump, clock field" and r["start"] == "|1,-1>"), float)
+    return np.array(next(r["x"] for r in read("13_second_drive")["lines"][line(name)]["rows"] if r["name"].startswith("second tone")), float)
+
+
+def numerics(name):
+    """the parameters of the trajectories of its final clouds"""
+    return dict(EN.FAST_TENSOR if line(name) == "D2" or kind(name) == "stretched" else EN.FAST)
+
+
+def short(s, name):
+    """the numbers of a final cloud, with the share and <n> of its atoms in the home sublevel"""
+    own = s["ground"]["%d,%+d" % home(name)]
+    return dict({k: s[k] for k in ("n_window", "sem_window", "n_10ms", "sem", "lost_10ms", "P0", "photons", "n_t", "sem_t", "times_us")}, share_home=own["pop"], n_home=own["n"])

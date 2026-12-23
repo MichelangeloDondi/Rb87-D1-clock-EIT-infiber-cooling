@@ -1,7 +1,7 @@
 # Chapter 18 validation
 
 <!-- begin nav -->
-[← 17. A stretched pair in a tilted field](../17_stretched_pair/README.md) · [18. Initial temperature and a second drive tone](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 17. A stretched pair in a tilted field](../17_stretched_pair/README.md) · [18. Initial temperature and a second drive tone](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [19. Light in two guided modes →](../19_guided_mode/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

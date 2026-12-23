@@ -1,0 +1,98 @@
+"""The computations of chapter 19. Each stage writes a file in results/, which plots.py and checks.py read:
+
+    python run.py shares        results/shares.json     four clouds against the share of the power in the LP02 mode, in the lattice beams, in the cooling light and in both
+    python run.py searched      results/searched.json   the clouds with one percent in the LP02 mode of every beam, with the settings searched again
+    python run.py headline      results/headline.json   the cloud of the design to build now with this light, for the first page
+
+A stage runs for one cloud as shares:D2_tone. The clouds are those of core.clouds, and the light that of core.modes. Every part is stored in units/ and read back by a run that
+was stopped. RUN_WORKERS sets the number of processes (default 10)."""
+import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+import sys
+from multiprocessing import Pool
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+import numpy as np                                                 # noqa: E402
+from core import clouds as CL, ensemble as EN, keep, modes as M, optimize as O          # noqa: E402
+
+RESULTS, UNITS = os.path.join(HERE, "results"), os.path.join(HERE, "units")
+WORKERS = int(os.environ.get("RUN_WORKERS", "10"))
+CAMPAIGN = "chapter 19"
+CLOUDS = ("D2 tone", "D1", "D2 stretched", "D1 stretched")
+SHARES = (0.003, 0.01, 0.03)                                       # of the power in the LP02 mode
+WHERE = {"lattice": lambda s: (s, 0.0), "cooling light": lambda s: (0.0, s), "both": lambda s: (s, s)}
+SEARCH_SHARE = 0.01                                                # of every beam in the stage searched
+COUNT, SEARCH_COUNT, BATCHES, SEARCH_BATCHES, ROUNDS = 2200, 1100, 10, 5, 2          # atoms of a point, and the pairs of phases of the two modes that share them
+
+
+def short(s, name):
+    return dict(CL.short(s, name), kept=s["kept"], by_phase=s["by_phase"])
+
+
+def follow(name, points, count, pool, tag):
+    """the clouds of points, each (coordinates, light of the lattice, light of the cooling beams), in the model of the final clouds"""
+    p = CL.problem(name)
+    return keep.unit(UNITS, "%s_%s" % (tag, name.replace(" ", "_")), [[np.asarray(x).tolist(), repr(a), repr(b)] for x, a, b in points] + [count, BATCHES], lambda: [short(s, name) for s in M.evaluate(
+        [(p, x, a, b) for x, a, b in points], count, CAMPAIGN, pool, CL.numerics(name), BATCHES, CL.home(name))])
+
+
+def shares(names=CLOUDS):
+    out = {}
+    with Pool(WORKERS) as pool:
+        for name in names:
+            name, x = name.replace("_", " "), CL.design(name.replace("_", " "))
+            rows, base = {}, follow(name, [(x, 0.0, 0.0)], COUNT, pool, "pure")[0]
+            print(name, "pure %.4f +- %.4f" % (base["n_window"], base["sem_window"]), flush=True)
+            for where, light in WHERE.items():
+                res = follow(name, [(x,) + light(s) for s in SHARES], COUNT, pool, where.replace(" ", "_"))
+                rows[where] = [dict(share=s, **q) for s, q in zip(SHARES, res)]
+                print(name, where, ["%g: %.4f +- %.4f, lost %.3f" % (r["share"], r["n_window"], r["sem_window"], r["lost_10ms"]) for r in rows[where]], flush=True)
+            out[name] = dict(x=x.tolist(), pure=base, **rows)
+    save("shares.json", out)
+
+
+def searched(names=CLOUDS):
+    """rounds of a search in the block model, then the cloud in the model of the final clouds, with SEARCH_SHARE in every beam"""
+    out = {}
+    with Pool(WORKERS) as pool:
+        for name in names:
+            name = name.replace("_", " ")
+            x, quick, s = CL.design(name), CL.problem(name, True), SEARCH_SHARE
+            steps = np.array(CL.STEPS[CL.kind(name)], float)[:len(x)]
+
+            def evaluate(points, numerics):
+                res = M.evaluate([(p, y, s, s) for p, y in points], SEARCH_COUNT, CAMPAIGN + " search", pool, numerics, SEARCH_BATCHES, CL.home(name), keep=True)
+                return [(a, c) for a, _, c in res], res[0][1]
+            q = EN.search_rounds([quick], x, steps, CL.SEARCHED[name], SEARCH_COUNT, CAMPAIGN + " search", pool, dict(EN.FAST), ROUNDS,
+                                 lambda k, compute: keep.unit(UNITS, "search_%s_%d" % (name.replace(" ", "_"), k), [x.tolist(), steps.tolist(), s], compute),
+                                 getattr(quick, "accepts", lambda y: True), state=CL.home(name), evaluate_with=evaluate)
+            end = follow(name, [(np.array(q["x"]), s, s)], COUNT, pool, "searched")[0]
+            out[name] = dict(share=s, x=q["x"], moved=len(q["rounds"]) > 1 or q["rounds"][0]["best"] != 0, rounds=[r["points"][r["best"]]["n_window"] for r in q["rounds"]], start=q["rounds"][0]["points"][0]["n_window"], cloud=end)
+            print(name, np.round(q["x"], 3).tolist(), np.round([out[name]["start"]] + out[name]["rounds"], 4).tolist(), "<n> = %.4f +- %.4f" % (end["n_window"], end["sem_window"]), flush=True)
+    save("searched.json", out)
+
+
+def save(name, out):
+    """writes the clouds out into results/NAME beside those that this run did not compute"""
+    before = O.load(RESULTS, name)["clouds"] if os.path.exists(os.path.join(RESULTS, name)) else {}
+    O.save(RESULTS, name, dict(count=COUNT, batches=BATCHES, clouds={**before, **out}))
+
+
+def headline():
+    q = O.load(RESULTS, "shares.json")["clouds"]["D2 tone"]["both"][SHARES.index(0.01)]
+    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%s at 1 percent", start="default", what="D2 line, one percent of the light in the LP02 mode"))
+
+
+STAGES = dict(shares=shares, searched=searched, headline=headline)
+
+if __name__ == "__main__":
+    for name in sys.argv[1:] or list(STAGES):
+        print(name, flush=True)
+        if ":" in name:
+            name, arg = name.split(":")
+            STAGES[name]((arg,))
+        else:
+            STAGES[name]()

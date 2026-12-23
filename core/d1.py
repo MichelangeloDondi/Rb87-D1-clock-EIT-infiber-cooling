@@ -394,6 +394,17 @@ class CoherentModel(Model):
                  "eliminated into the light-shift and decay matrices of its tone within each ground hyperfine level")
     PARTS = ("full", "hermitian", "diagonal")
     coherent_jumps = None             # None: coherent jumps on the D2 line (build); False or True sets them, for the tests
+    excited_potential = False         # True: the excited sublevels move along the site in their own light shift (excited_lift), and not in the potential of the ground state
+
+    def excited_lift(self):
+        """the operator W (MHz) between the excited eigenstates that takes them from the potential of the ground state into their own. The light shift H_St of the excited level
+        follows the intensity, so that it is H_St [1 - S(z)] in the site, with S the depth operator of core.motion. The ground state has U S(z) above its shift at the antinode, which
+        every sublevel gets with the axial energies. The excited sublevels then need -(H_St + U) S(z) more, W = -(H_St + U)"""
+        S = self.S
+        states = structure.eigenstates("5P1/2", S.B_G, S.U_MHz)[1] if S.line == "D1" else structure.eigenstates_d2(S.B_G, S.U_MHz, S.tensor, S.tilt)[1]
+        stark = structure.stark_operator("5P1/2", S.U_MHz) if S.line == "D1" else structure.hamiltonian_d2(0.0, S.U_MHz, S.tensor, S.tilt) - structure.hamiltonian_d2(0.0, 0.0, S.tensor, S.tilt)
+        return -(states.T @ stark @ states + S.U_MHz * np.eye(len(states)))
+
     def coherent_coupling(self, j, g, e, probe, control):
         """whether the coupling of tone j from g to e is retained in the Hamiltonian"""
         return ((j == probe and g[0] == 1) or (j == control and g[0] == 2)) and e[0] in self.held_levels()
@@ -445,6 +456,10 @@ class CoherentModel(Model):
         ref = S.Ee[ie[self.block["excited"][0]]]
         frame = [TWO_PI * (S.Eg[ix[g]] + f[g[0]] - ref) for g in states] + [TWO_PI * (S.Ee[ie[e]] - ref) for e in excited]
         H = np.kron(np.diag(frame), IN).astype(complex) + np.kron(np.eye(n), a_n)
+        if self.excited_potential:
+            lift = np.zeros((n, n))
+            lift[ng:, ng:] = TWO_PI * self.excited_lift()
+            H = H + np.kron(lift, self.motion.depth_operator(N))
         unit = lambda r, c: np.outer(np.eye(n)[r], np.eye(n)[c])
         decay = {e: [(g, q, abs(S.A[q][ie[e], ix[g]]) ** 2) for g in states for q in (-1, 0, 1)
                      if abs(S.A[q][ie[e], ix[g]]) > 1e-12] for e in excited}

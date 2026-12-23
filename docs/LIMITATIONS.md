@@ -34,7 +34,7 @@ Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahert
 
 ### Light across the core
 
-In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. A second tone on the AOM follows the light shift across the core and gains nothing ([chapter 18](../chapters/18_initial_temperature/README.md)). Beams with flat profiles would make it uniform ([planned](planned/23_flat_one_beam.md)).
+In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. A second tone on the AOM follows the light shift across the core and gains nothing ([chapter 18](../chapters/18_initial_temperature/README.md)). Beams with flat profiles would make it uniform ([planned](planned/25_flat_one_beam.md)).
 
 ### Field noise
 
@@ -78,7 +78,7 @@ The backward beam returns the fraction R of the forward power. Every optimum of 
 R = 0.85 \times 0.85 \times 0.70 = 0.51
 ```
 
-None of the three has been measured with the cooling light. The fiber in the vacuum chamber transmitted about 20 percent of the 1064 nm light at the last measurement, both couplings included. If one coupling caused all of this loss, R would be 0.14. [Chapter 16](../chapters/16_light_powers/README.md) follows the clouds down to R = 0.08. A probe separated from the control before the fiber needs no back-reflection ([planned](planned/26_separated_probe_control.md)).
+None of the three has been measured with the cooling light. The fiber in the vacuum chamber transmitted about 20 percent of the 1064 nm light at the last measurement, both couplings included. If one coupling caused all of this loss, R would be 0.14. [Chapter 16](../chapters/16_light_powers/README.md) follows the clouds down to R = 0.08. A probe separated from the control before the fiber needs no back-reflection ([planned](planned/28_separated_probe_control.md)).
 
 ### Polarization purity
 
@@ -94,7 +94,7 @@ The two lattice beams are linearly polarized and parallel, so that their light h
 
 ### Mode profiles
 
-Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. Light in higher-order modes of a lattice beam would change the depth from site to site. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md)). Planned chapters take the [measured mode](planned/22_measured_mode.md) and [flat profiles](planned/23_flat_one_beam.md).
+Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. A part of the light in the LP₀₂ mode changes both along the fiber, with a period of <!--v:md_beat-->2<!--/v--> mm. One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:md_rise1-->45<!--/v--> percent, to <!--v:md_n1-->0.053<!--/v--> ([chapter 19](../chapters/19_guided_mode/README.md)). The photographs of the guided light correspond to <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent. Modes that displace the light from the axis are left out. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md#guided-mode)). Planned chapters take [flat profiles](planned/25_flat_one_beam.md).
 
 ## Cloud selection in chapters 8 to 10
 
@@ -102,7 +102,7 @@ Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and c
 
 *__Fig. 4. Which atoms the model follows.__ (a) The thermal distribution at 200/30 µK across the core. (b) The share of each group at the three initial temperatures. The numbers are in percent.*
 
-The model follows the bound atoms whose radial orbits stay inside the cut (Fig. 4). This is the radius where the local depth falls to a tenth of its value on the axis. At 200/30 µK they are <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution in the core. Another <!--v:c9_unbound-->42.5<!--/v--> percent lie above the depth of the trap and are never held. The rest are bound atoms in the shallow edge of the core, where the cooling is weakest. An experiment would also detect them. With the cut moved to the wall the model would follow <!--v:c9_cut_kept-->57.4<!--/v--> instead of <!--v:c9_cut_kept0-->51.7<!--/v--> percent, and ⟨n⟩ after 10 ms of chapter 9 <!--v:c9_cut_effect-->rises by 10 percent<!--/v--> ([validation](../chapters/09_radial_motion/VALIDATION.md#the-model)).
+The model follows the bound atoms whose radial orbits stay inside the cut (Fig. 4). There the local depth is a tenth of that on the axis. At 200/30 µK they are <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution in the core. Another <!--v:c9_unbound-->42.5<!--/v--> percent lie above the depth of the trap and are never held. The rest are bound atoms in the shallow edge of the core, where the cooling is weakest. An experiment would also detect them. With the cut at the wall the model would follow <!--v:c9_cut_kept-->57.4<!--/v--> percent, and ⟨n⟩ after 10 ms of chapter 9 <!--v:c9_cut_effect-->rises by 10 percent<!--/v--> ([validation](../chapters/09_radial_motion/VALIDATION.md#the-model)).
 
 Chapter 10 follows each of these atoms wherever its orbit goes. It counts an atom as lost when it reaches the wall of the core or when a recoil lifts it above the bound axial levels of its site. An atom is also lost when it enters a site that binds fewer levels than it occupies. After 10 ms <!--v:c10_lost-->2.1<!--/v--> percent of the atoms are lost. Most of them are the hottest atoms of the start. The wall takes <!--v:c10_wall-->0.66<!--/v--> percent of the atoms, mostly after the transverse recoil of their photons has raised their radial energy. In a paired run <!--v:c10_wall_with-->0.61<!--/v--> percent reach it with this recoil and <!--v:c10_wall_free-->0.010<!--/v--> percent without it. A lost atom is only counted, and ⟨n⟩ is the mean over the atoms still trapped.
 
@@ -114,7 +114,7 @@ Every atom starts in |1,−1⟩, one state of the clock pair, as after a complet
 
 ### The temperatures
 
-The atoms start in thermal distributions at a default of 200 µK radially and 30 µK axially. The temperature after the transport is not measured, and its estimates are uncertain ([apparatus](APPARATUS.md#optical-lattice-and-atom-loading)).
+The atoms start in thermal distributions at a default of 200 µK radially and 30 µK axially. The temperature after the transport is not measured. Trajectories from the molasses into the core give about <!--v:tr_r-->100<!--/v--> and <!--v:tr_z-->17<!--/v--> µK ([chapter 20](../chapters/20_transport/README.md)), so that the default is conservative.
 
 ## Effects omitted from the cooling models
 
@@ -134,7 +134,7 @@ Here ν = ω_z/2π and S is the one-sided spectrum of the relative intensity noi
 
 ### The excited state
 
-The lattice repels the excited state, whose polarizability at 1064 nm is negative. The model includes its light shift and moves the excited atom in the potential of the ground state. It leaves out the motion during an excitation, which lasts about 1/Γ, and the shift of the narrow resonance with the position within a site. Each excited sublevel decays on its own, without the interference between the decays into the same ground sublevel ([Appendix A of chapter 7](../chapters/07_f1_interference/APPENDIX.md)).
+The lattice repels the excited state, whose polarizability at 1064 nm is negative. The model includes its light shift and moves the excited atom in the potential of the ground state. [Chapter 21](../chapters/21_anti_trapping/README.md) gives the excited sublevels their own potential. This changes ⟨n⟩ of the design to build now by <!--v:an_design-->+2 ± 3<!--/v--> percent and that of three other clouds by at most <!--v:an_most-->14<!--/v--> percent. Each excited sublevel decays on its own, without the interference between the decays into the same ground sublevel ([Appendix A of chapter 7](../chapters/07_f1_interference/APPENDIX.md)).
 
 ### The field
 

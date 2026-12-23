@@ -1,36 +1,40 @@
 # Changelog
 
-The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. A result that a release changes stands here with its old and its new value.
+The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. A result that a release changes stands here with its old and its new value. The other releases change none.
+
+## 1.7.0
+
+Chapter 19 puts a part of the light into a second guided mode and reads the photographs with it. Chapter 20 carries the atoms from the molasses into the core. Chapter 21 moves the excited sublevels in their own potential.
 
 ## 1.6.1
 
-Chapter 17 compares both pairs at searched settings and adds the field across the fiber on the D2 line. No result changes.
+Chapter 17 compares both pairs at searched settings and adds the field across the fiber on the D2 line.
 
 ## 1.6.0
 
-Chapter 18 starts five clouds from three temperatures and adds a second drive tone to the AOM. No result of the earlier chapters changes.
+Chapter 18 starts five clouds from three temperatures and adds a second drive tone to the AOM.
 
 ## 1.5.0
 
-Chapter 17 cools a stretched pair of sublevels in a tilted field. On the D2 line its cloud reaches a third of the ⟨n⟩ of the design to build now. No result of the earlier chapters changes.
+Chapter 17 cools a stretched pair of sublevels in a tilted field. On the D2 line its cloud reaches a third of the ⟨n⟩ of the design to build now.
 
 ## 1.4.0
 
-Chapter 16 follows the clouds with less returned light and in weaker and deeper lattices. No result changes.
+Chapter 16 follows the clouds with less returned light and in weaker and deeper lattices.
 
 ## 1.3.0
 
-Chapter 15 holds the Raman thermometry, with the spectra of both lines. No result changes.
+Chapter 15 holds the Raman thermometry, with the spectra of both lines.
 
 ## 1.2.0
 
-The theory follows atoms across the core, with one and two probe tones. No result changes.
+The theory follows atoms across the core, with one and two probe tones.
 
 ## 1.1.0
 
 Chapter 14 finds how pure the polarization must be, an extinction ratio of about 20 dB for the design to build now.
 
-Chapter 11 searches the cloud of the D2 line near zero field again, with the whole tensor light shift. Its ⟨n⟩ changes from (7.45 ± 0.13) × 10⁻² to (6.02 ± 0.12) × 10⁻². The atoms in |1,0⟩ change from 75 to 37 percent. No other result of chapters 1 to 13 changes.
+Chapter 11 searches the cloud of the D2 line near zero field again, with the whole tensor light shift. Its ⟨n⟩ changes from (7.45 ± 0.13) × 10⁻² to (6.02 ± 0.12) × 10⁻². The atoms in |1,0⟩ change from 75 to 37 percent.
 
 ## 1.0.0
 

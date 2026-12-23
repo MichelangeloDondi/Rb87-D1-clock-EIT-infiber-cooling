@@ -9,7 +9,7 @@ import json
 import os
 import numpy as np
 from matplotlib.lines import Line2D
-from matplotlib.patches import Ellipse, FancyBboxPatch, Rectangle
+from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, Rectangle
 from . import keep, optimize as O, pages, places, structure, style, trap
 from . import level_scheme as LS
 from .figures import _sci_text, designs, optics_axes, row_names, save
@@ -738,13 +738,49 @@ def _temperature(ax):
     ax.plot([0.02, 0.98], [0.05, 0.05], color=GRAY, lw=0.7)
 
 
+def _guided_mode(ax):
+    """the light of two modes along the core, narrow and bright at one place and wide a little further"""
+    z, r = np.linspace(0, 1, 60), np.linspace(-1, 1, 40)
+    width = 0.42 + 0.16 * np.cos(2 * np.pi * (z - 0.25) * 2)
+    light = (0.42 / width) ** 2 * np.exp(-2 * (r[:, None] / width) ** 2)
+    ax.imshow(light, extent=(0.04, 0.96, 0.24, 0.76), cmap="Reds", vmin=0, vmax=2.0, aspect="auto", interpolation="bicubic", zorder=1)
+    ax.add_patch(Rectangle((0.04, 0.16), 0.92, 0.07, fc=GRAY, ec="none"))
+    ax.add_patch(Rectangle((0.04, 0.77), 0.92, 0.07, fc=GRAY, ec="none"))
+    ax.set(xlim=(-0.02, 1.02), ylim=(-0.02, 1.02), aspect="equal")
+
+
+def _transport(ax):
+    """the beams of the lattice that narrow toward the tip of the fiber below, with atoms that move into it"""
+    y = np.linspace(0.40, 0.98, 40)
+    w = 0.075 * np.sqrt(1 + ((y - 0.40) / 0.13) ** 2)
+    ax.fill_betweenx(y, 0.5 - w, 0.5 + w, color=style.COLOR["lattice light"], alpha=0.25, lw=0)
+    ax.fill_betweenx([0.02, 0.40], [0.425] * 2, [0.575] * 2, color=style.COLOR["lattice light"], alpha=0.25, lw=0)
+    for x in (0.30, 0.61):
+        ax.add_patch(Rectangle((x, 0.02), 0.09, 0.38, fc=GRAY, ec="none"))
+    for x, h in ((0.42, 0.92), (0.60, 0.84), (0.48, 0.76), (0.54, 0.63), (0.47, 0.52), (0.51, 0.30), (0.49, 0.14)):
+        ax.add_patch(Circle((x, h), 0.026, fc=style.INK, ec="none", zorder=3))
+    _go(ax, (0.90, 0.88), (0.90, 0.30), style.INK, 1.2)
+
+
+def _anti(ax):
+    """the ground level in a well of the lattice and the excited one on a hill above it"""
+    x = np.linspace(-1, 1, 100)
+    ax.plot(0.5 + 0.46 * x, 0.36 - 0.28 * np.cos(np.pi * x / 2) ** 2, color=style.INK, lw=1.5)
+    ax.plot(0.5 + 0.46 * x, 0.56 + 0.36 * np.cos(np.pi * x / 2) ** 2, color=style.OKABE_ITO["vermilion"], lw=1.5)
+    ax.add_patch(Circle((0.5, 0.125), 0.036, fc=style.INK, ec="none", zorder=3))
+    ax.add_patch(Circle((0.5, 0.965), 0.036, fc=style.OKABE_ITO["vermilion"], ec="none", zorder=3))
+    _go(ax, (0.5, 0.20), (0.5, 0.86), GRAY, 0.9)
+
+
 ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
          "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
-         "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature}
+         "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature,
+         "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti}
 TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
-          "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power", "stretched_pair": "stretched pair,\nD2 line", "initial_temperature": "temperature,\ntwo AOM tones"}
+          "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power", "stretched_pair": "stretched pair,\nD2 line", "initial_temperature": "temperature,\ntwo AOM tones", "guided_mode": "light in two\nguided modes",
+          "transport": "loading and\ntransport", "anti_trapping": "anti-trapped\nexcited state"}
 
 def chapters_figure(root):
     """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row, the moving cloud in the second and
@@ -884,7 +920,7 @@ def configurations(root):
     ratio (dB, None for pure light), the returned fraction, the power of each lattice beam (W) and the initial temperature. Of two signs or phases the worse one counts"""
     q = lambda r: (r["n_window"], r["sem_window"])
     have = lambda chapter, name: os.path.exists(os.path.join(places.folder(root, chapter), "results", name)) if chapter in places.numbered(root) else False
-    out = {k: {} for k in ("field", "purity", "light", "lattice", "start")}
+    out = {k: {} for k in ("field", "purity", "light", "lattice", "start", "modes")}
     def add(condition, name, rows):
         worst = {}
         for value, r in rows:
@@ -919,37 +955,36 @@ def configurations(root):
         for name, rows in _load(root, "18_initial_temperature", "starts.json")["clouds"].items():
             if name in CONFIGURATIONS:
                 add("start", name, [(r["start"], r["held"]) for r in rows])
+    if have("19_guided_mode", "shares.json"):
+        for name, cloud_ in _load(root, "19_guided_mode", "shares.json")["clouds"].items():
+            add("modes", name, [(0.0, cloud_["pure"])] + [(100 * r["share"], r) for r in cloud_["both"]])
     return out
 
 CONDITIONS = {"field": ("error of the field (G)", lambda v: max(v, 4e-3)), "purity": ("extinction ratio (dB)", lambda v: {None: 0, 20.0: 1, 10.0: 2}[v]),
               "light": ("returned fraction R", float), "lattice": ("lattice beam power (W)", float),
-              "start": ("initial temperature (µK)", lambda v: ("colder", "default", "hotter").index(v))}
+              "start": ("initial temperature (µK)", lambda v: ("colder", "default", "hotter").index(v)), "modes": ("power in the LP$_{02}$ mode (%)", lambda v: max(v, 0.1))}
 
 def comparison_figure(root):
-    """the four configurations with every setting held when one condition of the apparatus changes: four panels in a row, or six places with the initial temperature and the legend"""
+    """the four configurations with every setting held when one condition of the apparatus changes, in two rows"""
     import config
     d = configurations(root)
     shown = [k for k in CONDITIONS if d[k]]
-    if len(shown) == 5:
-        fig, axs = style.figure("two", 10.8, nrows=2, ncols=3, sharey=True)
-        fig.subplots_adjust(left=0.085, right=0.985, bottom=0.105, top=0.955, wspace=0.10, hspace=0.42)
-        axs[1, 2].remove()
-        cells, first, legend = list(axs.flat)[:5], list(axs[:, 0]), dict(loc="center left", bbox_to_anchor=(axs[1, 1].get_position().x1 + 0.005, 0.28), labelspacing=0.9, handletextpad=0.5)
-    else:
-        fig, axs = style.figure("two", 7.0, ncols=len(shown), sharey=True)
-        fig.subplots_adjust(left=0.075, right=0.975, bottom=0.165, top=0.80, wspace=0.10)
-        cells, first, legend = list(axs), [axs[0]], dict(loc="upper center", ncol=2, columnspacing=1.8)
+    fig, axs = style.figure("two", 11.4, nrows=2, ncols=3, sharey=True)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.10, top=0.89, wspace=0.10, hspace=0.42)
+    for ax in list(axs.flat)[len(shown):]:
+        ax.remove()
+    cells, first = list(axs.flat)[:len(shown)], list(axs[:, 0])
     handles, ticks = {}, {"field": ((4e-3, 1e-2, 1e-1, 1.0), ("0", "0.01", "0.1", "1"), (3e-3, 2.0)), "purity": (range(3), ("pure", "20", "10"), (-0.3, 2.3)),
                           "light": ((0.08, 0.15, 0.25, 0.5), ("0.08", "0.15", "0.25", "0.5"), (0.07, 0.58)), "lattice": ((0.25, 0.5, 1.0, 2.0), ("0.25", "0.5", "1", "2"), (0.22, 2.3)),
-                          "start": (range(3), ["%.0f/%.0f" % config.STARTS[s] for s in ("colder", "default", "hotter")], (-0.3, 2.3))}
-    for condition, ax, letter in zip(shown, cells, "abcde"):
+                          "start": (range(3), ["%.0f/%.0f" % config.STARTS[s] for s in ("colder", "default", "hotter")], (-0.3, 2.3)), "modes": ((0.1, 0.3, 1.0, 3.0), ("0", "0.3", "1", "3"), (0.075, 4.0))}
+    for condition, ax, letter in zip(shown, cells, "abcdef"):
         label, place = CONDITIONS[condition]
         for name, (what, look) in CONFIGURATIONS.items():
             if name in d[condition]:
                 rows = sorted((place(v), n, e) for v, n, e in d[condition][name])
                 handles[name] = ax.errorbar([r[0] for r in rows], [r[1] for r in rows], yerr=[r[2] for r in rows], lw=1.1, ms=4, elinewidth=0.8, **look)
         at, names, limits = ticks[condition]
-        ax.set(xlabel=label, xlim=limits, xscale="log" if condition in ("field", "light", "lattice") else "linear", yscale="log", ylim=(0.007, 0.8))
+        ax.set(xlabel=label, xlim=limits, xscale="log" if condition in ("field", "light", "lattice", "modes") else "linear", yscale="log", ylim=(0.007, 0.8))
         ax.set_xticks(at, names)
         ax.xaxis.set_minor_locator(style.plt.NullLocator())
         ax.yaxis.set_major_locator(style.plt.FixedLocator((0.01, 0.02, 0.05, 0.1, 0.2, 0.5)))
@@ -959,9 +994,9 @@ def comparison_figure(root):
     for ax in first:
         ax.set_ylabel("⟨n⟩ from 7 to 10 ms")
     names = [n for n in CONFIGURATIONS if n in handles]
-    fig.legend([handles[n] for n in names], [CONFIGURATIONS[n][0] for n in names], frameon=False, handlelength=2.2, **legend, **SMALL)
+    fig.legend([handles[n] for n in names], [CONFIGURATIONS[n][0] for n in names], frameon=False, handlelength=2.2, loc="upper center", ncol=2, columnspacing=1.8, **SMALL)
     files = [("13_second_drive", "field.json"), ("11_d2_line", "cloud_field.json"), ("14_polarization", "pump.json"), ("14_polarization", "plain.json"), ("16_light_powers", "light.json"),
-             ("16_light_powers", "power.json"), ("17_stretched_pair", "tolerance.json"), ("17_stretched_pair", "lattice.json"), ("18_initial_temperature", "starts.json")]
+             ("16_light_powers", "power.json"), ("17_stretched_pair", "tolerance.json"), ("17_stretched_pair", "lattice.json"), ("18_initial_temperature", "starts.json"), ("19_guided_mode", "shares.json")]
     paths = [os.path.join(places.folder(root, c), "results", f) for c, f in files if c in places.numbered(root)]
     save(fig, os.path.join(root, "images"), "comparison", [p for p in paths if os.path.exists(p)])
 

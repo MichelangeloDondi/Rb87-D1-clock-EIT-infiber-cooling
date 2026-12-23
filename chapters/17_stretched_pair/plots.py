@@ -390,10 +390,13 @@ def page_values(d):
     estimates = os.path.join(os.path.dirname(ROOT), "images", "estimates.json")
     if os.path.exists(estimates):
         v["vector_mG"] = "%.1f" % O.load(os.path.dirname(estimates), "estimates.json")["vector_mG"]
+    for pair, (two_us, one_us) in (d["step"]["pairs"] if "step" in d else {}).items():                       # the final clouds with half the time step
+        change, sem = 100 * (one_us["n_window"] / two_us["n_window"] - 1), 100 * np.hypot(one_us["sem_window"], two_us["sem_window"]) / two_us["n_window"]
+        v.update({"step_" + pair.replace(" ", "_"): "%s ± %.0f" % (pages.signed(change, 0), sem), "step_count_" + pair.replace(" ", "_"): "{:,}".format(two_us["atoms"])})
     if "numerics" in d:
         q = d["numerics"]["rows"]
         change = lambda r: "%s" % pages.signed(100 * (r["n_window"] / q[0]["n_window"] - 1), 0)
-        v.update(num_step=change(q[1]), num_levels=change(q[2]), num_nodes=change(q[3]), num_count="{:,}".format(run.FINAL_COUNT["D1"]), num_sem="%.0f" % (100 * np.hypot(q[1]["sem_window"], q[0]["sem_window"]) / q[0]["n_window"]))
+        v.update(num_levels="less than 1" if abs(q[2]["n_window"] / q[0]["n_window"] - 1) < 0.005 else change(q[2]), num_nodes=change(q[3]), num_count="{:,}".format(run.FINAL_COUNT["D1"]), num_sem="%.0f" % (100 * np.hypot(q[1]["sem_window"], q[0]["sem_window"]) / q[0]["n_window"]))
     if "plane" in d:
         pair = lambda q: "%.3f ± %.3f" % (q["n_window"], q["sem_window"])
         v.update(plane_across=pair(d["plane"]["across"]), plane_in=pair(d["final"]["pairs"]["D2 along"]["home"]))
@@ -458,7 +461,7 @@ def settings_block(d):
 
 
 def page_content():
-    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across")
+    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across", "step")
     values, blocks = page_values(d), dict(settings=settings_block(d))
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -467,7 +470,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across")
+    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across", "step")
     for key, draw in FIGURES.items():
         if key in dict(d, geometry=0, scheme=0, models=0) and (not sys.argv[1:] or key in sys.argv[1:]):
             draw(d)

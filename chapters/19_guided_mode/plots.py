@@ -1,0 +1,263 @@
+"""The figures of chapter 19 and the generated parts of its pages, all from the files in results/ that run.py writes:
+
+    python plots.py
+
+Fig. 19.1 (images/fig1_modes.png): the depth of the lattice along the fiber with the light of two modes, and the photographed profile beside it.
+Fig. 19.2 (images/fig2_shares.png): <n> of four clouds against the share of the LP02 mode, in the lattice, in the cooling light and in both.
+Fig. 19.3 (images/fig3_clouds.png): the clouds in one mode, in two modes, and in two modes with the settings searched again.
+Fig. 19.4 (images/fig4_test.png): what shows the second mode in the laboratory, the spread of the axial frequency, and the share that a launched beam gives.
+
+The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
+"""
+import os
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")       # one BLAS thread, set before numpy loads, so that a redraw is byte-identical
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+import json
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+sys.path.insert(0, HERE)
+import numpy as np                                                 # noqa: E402
+from matplotlib.lines import Line2D                                # noqa: E402
+from scipy.optimize import minimize_scalar                         # noqa: E402
+from core import cloud, figures, modes as M, optimize as O, pages, style, trap          # noqa: E402
+import run                                                         # noqa: E402
+
+CHAPTER = 19
+IMAGES = os.path.join(HERE, "images")
+RESULTS = run.RESULTS
+NAMES = {"D2 tone": "D2 line, clock pair, second EOM tone", "D1": "D1 line, clock pair, no pump", "D1 stretched": "D1 line, stretched pair", "D2 stretched": "D2 line, stretched pair"}
+LOOK = {"D2 tone": dict(color=style.COLOR["D2 line"], marker="s", mfc="white", ls=style.DASHED), "D1": dict(color=style.INK, marker="D", mfc="white", ls=style.DASHED),
+        "D1 stretched": dict(color=style.OKABE_ITO["vermilion"], marker="o"), "D2 stretched": dict(color=style.COLOR["D2 line"], marker="s")}
+PHOTOGRAPHS = {"6.5 W": "6.5W__20", "10 W": "10W__3"}
+minus = lambda text: str(text).replace("-", "−")
+
+
+def load(*names):
+    return {n: O.load(RESULTS, n + ".json") for n in names if os.path.exists(os.path.join(RESULTS, n + ".json"))}
+
+
+def decimals(ax, *values):
+    """a logarithmic axis of <n> with the values given as its labels"""
+    ax.set_yscale("log")
+    ax.yaxis.set_major_locator(style.plt.FixedLocator(values))
+    ax.yaxis.set_major_formatter(style.plt.FixedFormatter(["%g" % v for v in values]))
+    ax.yaxis.set_minor_formatter(style.plt.NullFormatter())
+
+
+# the figures ---------------------------------------------------------------------------------------------------------------------------------
+def modes_figure(d):
+    share, length = M.match(PHOTOGRAPHS["6.5 W"])[0], M.beat_length_mm(1064.0)
+    fig, axs = style.figure("two", 6.8, ncols=2, width_ratios=(1.5, 1))
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.165, top=0.90, wspace=0.42)
+    ax, bx = axs
+    z, r = np.linspace(0, 2 * length, 361), np.linspace(-cloud.wall_radius_um(), cloud.wall_radius_um(), 241)
+    depth = np.array([trap.depth_uK() * M.Two(share, np.pi + 2 * np.pi * v / length).profile(np.abs(r)) for v in z]).T
+    im = ax.pcolormesh(z, r, depth, cmap="Reds", vmin=0, shading="gouraud", rasterized=True)
+    lines = ax.contour(z, r, depth, levels=(100, 300, 500, 700), colors=style.INK, linewidths=0.6)
+    ax.clabel(lines, fmt="%.0f", fontsize=style.TEXT_MIN_PT)
+    ax.plot([0], [0], marker=">", ms=5, color=style.INK, clip_on=False, zorder=5)
+    ax.set(xlabel="distance along the fiber (mm)", ylabel="distance from the axis (µm)", xticks=(0, 1, 2, 3, 4), yticks=(-20, -10, 0, 10, 20))
+    bar = fig.colorbar(im, ax=ax, pad=0.02, fraction=0.05)
+    bar.set_label("depth of the lattice (µK)", fontsize=style.TICK_PT)
+    x = np.linspace(0, cloud.wall_radius_um(), 200)
+    bx.plot(x, M.photograph(PHOTOGRAPHS["6.5 W"]).profile(x), color=style.COLOR["lattice light"], lw=2.6, alpha=0.45, label="photograph at 6.5 W")
+    bx.plot(x, M.Two().profile(x), color=style.MUTED, lw=1.1, ls=(0, (1.2, 1.4)), label="LP$_{01}$ alone")
+    bx.plot(x, M.Two(share, np.pi).profile(x), color=style.INK, lw=1.2, label="two modes, there")
+    bx.plot(x, M.Two(share, 0.0).profile(x), color=style.INK, lw=1.2, ls=style.DASHED, label="two modes, 1 mm on")
+    bx.set(xlim=(0, cloud.wall_radius_um()), ylim=(0, 1.6), xlabel="distance from the axis (µm)", ylabel="intensity / LP$_{01}$ on the axis")
+    bx.legend(loc="upper right", frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.0)
+    for a, letter, at in ((ax, "a", -0.10), (bx, "b", -0.20)):
+        style.panel(a, letter, x=at, y=1.03)
+    figures.save(fig, IMAGES, "fig1_modes", [])
+
+
+def _points(q, where):
+    """the shares in percent, with the pure light at the left end of a logarithmic axis, <n> and its error"""
+    rows = [q["pure"]] + q[where]
+    return [0.1] + [100 * r["share"] for r in q[where]], [r["n_window"] for r in rows], [r["sem_window"] for r in rows]
+
+
+def shares_figure(d):
+    fig, axs = style.figure("two", 6.6, ncols=3, sharey=True)
+    fig.subplots_adjust(left=0.075, right=0.99, bottom=0.165, top=0.77, wspace=0.09)
+    handles = {}
+    for ax, where in zip(axs, run.WHERE):
+        for name, q in d["shares"]["clouds"].items():
+            x, n, e = _points(q, where)
+            handles[name] = ax.errorbar(x, n, yerr=e, lw=1.2, ms=4.2, elinewidth=0.8, **LOOK[name])
+        ax.set_xscale("log")
+        ax.set_xticks([0.1] + [100 * s for s in run.SHARES], ["0"] + ["%g" % (100 * s) for s in run.SHARES])
+        ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
+        ax.minorticks_off()
+        ax.set(xlim=(0.075, 4.0), xlabel="power in LP$_{02}$ (%)")
+        ax.set_title({"lattice": "in the lattice beams", "cooling light": "in the cooling light", "both": "in both"}[where], fontsize=style.LABEL_PT, pad=5)
+    decimals(axs[0], 0.01, 0.02, 0.05, 0.1, 0.2, 0.5)
+    axs[0].set(ylabel="⟨n⟩ from 7 to 10 ms")
+    for ax, letter in zip(axs, "abc"):
+        style.panel(ax, letter, x=-0.03, y=1.03)
+    fig.legend(list(handles.values()), [NAMES[n] for n in handles], loc="upper center", ncol=2, frameon=False, fontsize=style.TICK_PT, columnspacing=1.8, handlelength=2.4)
+    figures.save(fig, IMAGES, "fig2_shares", [])
+
+
+CASES = (("pure", "one mode", dict(marker="o", mfc="white")), ("held", "1 percent in LP$_{02}$, settings of one mode", dict(marker="D")),
+         ("searched", "1 percent in LP$_{02}$, settings searched again", dict(marker="s")))
+
+
+def _case(d, name, case):
+    q = d["shares"]["clouds"][name]
+    if case == "pure":
+        return q["pure"]
+    if case == "held":
+        return next(r for r in q["both"] if r["share"] == run.SEARCH_SHARE)
+    return d["searched"]["clouds"][name]["cloud"]
+
+
+def clouds_figure(d):
+    fig, axs = style.figure("two", 6.2, ncols=2, sharey=True, width_ratios=(1.35, 1))
+    fig.subplots_adjust(left=0.235, right=0.985, bottom=0.18, top=0.80, wspace=0.08)
+    rows = [n for n in NAMES if n in d["shares"]["clouds"]]
+    for y, name in enumerate(rows):
+        for k, (case, _, look) in enumerate(CASES):
+            q, at, color = _case(d, name, case), y + 0.22 * (k - 1), LOOK[name]["color"]
+            axs[0].errorbar([q["n_window"]], [at], xerr=[q["sem_window"]], color=color, ls="none", ms=4.6, elinewidth=0.9, **look)
+            axs[1].plot([100 * q["lost_10ms"]], [at], color=color, ls="none", ms=4.6, **look)
+    figures.row_names(axs[0], range(len(rows)), [NAMES[n].replace(", clock pair, ", ", ") for n in rows])
+    axs[0].set(ylim=(len(rows) - 0.45, -0.55), xlabel="⟨n⟩ from 7 to 10 ms", xscale="log")
+    axs[0].xaxis.set_major_locator(style.plt.FixedLocator((0.01, 0.02, 0.05, 0.1)))
+    axs[0].xaxis.set_major_formatter(style.plt.FixedFormatter(["0.01", "0.02", "0.05", "0.1"]))
+    axs[0].xaxis.set_minor_formatter(style.plt.NullFormatter())
+    axs[1].set(xlabel="atoms lost in 10 ms (%)")
+    axs[1].set_xlim(left=0)
+    for ax, letter in zip(axs, "ab"):
+        style.panel(ax, letter, x=-0.03, y=1.03)
+    fig.legend(handles=[Line2D([], [], color=style.INK, ls="none", ms=4.6, label=label, **look) for _, label, look in CASES], loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT,
+               columnspacing=1.8)
+    figures.save(fig, IMAGES, "fig3_clouds", [])
+
+
+def frequencies(share, each=4000, batches=10):
+    """the axial frequency (kHz) of the atoms of the cloud, over the phases of the lattice"""
+    out = []
+    for k, (a, _) in enumerate(M.phases(batches)):
+        light = M.Two(share, a)
+        pos = M.sample(light, each, 16, (3, k))[0]
+        out.append(trap.axial_frequency_kHz() * np.sqrt(light.profile(np.hypot(*pos.T))))
+    return np.concatenate(out)
+
+
+def test_figure(d):
+    fig, axs = style.figure("two", 6.2, ncols=2)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.18, top=0.92, wspace=0.26)
+    ax, bx = axs
+    edges = np.linspace(50, 450, 41)
+    for share, look in ((0.0, dict(color=style.MUTED, ls="-", lw=1.0)), (0.003, dict(color=style.OKABE_ITO["blue"], ls=style.DASHED, lw=1.2)), (0.01, dict(color=style.COLOR["lattice light"], ls="-", lw=1.4)),
+                        (0.03, dict(color=style.INK, ls=(0, (1.2, 1.4)), lw=1.3))):
+        h, _ = np.histogram(frequencies(share), bins=edges, density=True)
+        ax.stairs(1e3 * h, edges, label="LP$_{01}$ alone" if share == 0 else "%g percent in LP$_{02}$" % (100 * share), **look)
+    ax.set(xlim=(50, 450), xlabel="axial frequency ω$_z$/2π (kHz)", ylabel="atoms per kHz (10⁻³)")
+    ax.set_ylim(0, 16)
+    ax.legend(loc="upper left", frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.0)
+    a = trap.core_radius_um()
+    w = np.linspace(0.45, 1.0, 111) * a
+    power = np.array([M.share_of_gaussian(v) for v in w])
+    bx.plot(w, 100 * power[:, 1] / power.sum(axis=1), color=style.INK, lw=1.4)
+    for (label, name), marker in zip(PHOTOGRAPHS.items(), "os"):
+        s = 100 * M.match(name)[0]
+        bx.axhline(s, color=style.COLOR["lattice light"], lw=0.9, ls=style.DASHED if marker == "s" else "-")
+        bx.text(18.9, s * (1.08 if marker == "o" else 0.92), "photograph at %s" % label, ha="center", va="bottom" if marker == "o" else "top", fontsize=style.TEXT_MIN_PT, color=style.COLOR["lattice light"])
+    best = minimize_scalar(lambda v: -M.share_of_gaussian(v)[0], bounds=(0.4 * a, a), method="bounded").x
+    bx.axvline(best, color=style.LIGHT, lw=style.FRAME_PT, zorder=0)
+    bx.set(yscale="log", ylim=(0.01, 20), xlim=(w[0], w[-1]), xlabel="1/e² radius of the launched beam (µm)", ylabel="power in LP$_{02}$ (%)")
+    bx.set_yticks([0.01, 0.1, 1, 10], ["0.01", "0.1", "1", "10"])
+    for q, letter in ((ax, "a"), (bx, "b")):
+        style.panel(q, letter, x=-0.10, y=1.03)
+    figures.save(fig, IMAGES, "fig4_test", [])
+
+
+FIGURES = {"fig1_modes": (modes_figure, ()), "fig2_shares": (shares_figure, ("shares",)), "fig3_clouds": (clouds_figure, ("shares", "searched")), "fig4_test": (test_figure, ())}
+
+
+# the numbers and tables of the pages ------------------------------------------------------------------------------------------------------------
+TAG = {"D2 tone": "d2_tone", "D1": "d1", "D1 stretched": "d1_stretched", "D2 stretched": "d2_stretched"}
+two = pages.two_figures
+
+
+def page_values(d):
+    """the numbers that the pages quote: those of the light, and for each cloud pure_, lat_, cool_ and both_ with the share in tenths of a percent, held, searched_ and photo_"""
+    a, wz, U = trap.core_radius_um(), trap.axial_frequency_kHz(), trap.depth_uK()
+    axis = lambda s, phase: float(M.Two(s, phase).profile(0.0))
+    s65, rms, rms0 = M.match(PHOTOGRAPHS["6.5 W"])
+    share = lambda w: (lambda q: q[1] / sum(q))(M.share_of_gaussian(w))
+    best = minimize_scalar(lambda w: -M.share_of_gaussian(w)[0], bounds=(0.4 * a, a), method="bounded").x
+    none = minimize_scalar(share, bounds=(best, 0.8 * a), method="bounded").x
+    smaller = minimize_scalar(lambda w: abs(share(w) - s65), bounds=(0.5 * a, best), method="bounded").x
+    r = np.linspace(0.0, 0.76 * a, 400)
+    bend = max(np.ptp(np.unwrap(np.angle(M.Two(0.01, f).field(r)))) for f in np.linspace(0, np.pi, 91)) / (2 * np.pi / 1064.0)
+    from scipy.special import jn_zeros, jv
+    u11 = jn_zeros(1, 1)[0]
+    c = np.sqrt(0.01 * 2 * jv(1, trap.U01) ** 2 / jv(2, u11) ** 2)                     # the amplitude of one percent in LP11 at the maximum of LP01
+    shift = minimize_scalar(lambda x: -(jv(0, trap.U01 * x / a) + c * jv(1, u11 * x / a)) ** 2, bounds=(0, 0.5 * a), method="bounded").x
+    v = dict(share_65="%.2f" % (100 * s65), rms_65="%.0f" % (100 * rms), rms0_65="%.0f" % (100 * rms0), share_10="%.2f" % (100 * M.match(PHOTOGRAPHS["10 W"])[0]),
+             beat_1064="%.1f" % M.beat_length_mm(1064.0), beat_780="%.1f" % M.beat_length_mm(780.24), lo_1="%.2f" % axis(0.01, np.pi), hi_1="%.2f" % axis(0.01, 0.0),
+             depth_lo="%.0f" % (U * axis(s65, np.pi)), depth_hi="%.0f" % (U * axis(s65, 0.0)), depth_ratio="%.1f" % (axis(s65, 0.0) / axis(s65, np.pi)), wz="%.0f" % wz,
+             wz_hi_1="%.0f" % (wz * np.sqrt(axis(0.01, 0.0))), waist_best="%.1f" % best, power_best="%.0f" % (100 * M.share_of_gaussian(best)[0]), share_best="%.1f" % (100 * share(best)),
+             waist_none="%.1f" % none, power_none="%.0f" % (100 * M.share_of_gaussian(none)[0]), waist_photo="%.0f" % (100 * (1 - smaller / best)), bend="%.0f" % bend,
+             x0="%.0f" % trap.gravity()["x0_nm"], shift_11="%.0f" % shift, kept_one="%.0f" % (100 * M.sample(M.Two(), 400, 16, (5,))[3]), count="{:,}".format(run.COUNT), batches="%d" % run.BATCHES,
+             count_search="{:,}".format(run.SEARCH_COUNT), batches_search="%d" % run.SEARCH_BATCHES)
+    for name, q in d["shares"]["clouds"].items():
+        t, base = TAG[name], q["pure"]
+        v.update({"pure_" + t: two(base["n_window"]), "lost_pure_" + t: "%.1f" % (100 * base["lost_10ms"])})
+        for where, tag in (("lattice", "lat"), ("cooling light", "cool"), ("both", "both")):
+            for r in q[where]:
+                k = "%s%g_%s" % (tag, 1000 * r["share"], t)
+                v.update({k: two(r["n_window"]), "rise_" + k: "%.0f" % (100 * (r["n_window"] / base["n_window"] - 1)), "lost_" + k: "%.1f" % (100 * r["lost_10ms"])})
+    three = [next(r for r in q["both"] if r["share"] == 0.03)["n_window"] / q["pure"]["n_window"] for q in d["shares"]["clouds"].values()]
+    v.update(factor_lo="%.1f" % min(three), factor_hi="%.1f" % max(three))
+    deep = next(r for r in d["shares"]["clouds"]["D2 stretched"]["lattice"] if r["share"] == 0.01)["by_phase"]            # the first phases, near zero, have the peaked light
+    v.update(deep_d2_stretched=two(float(np.mean(deep[:run.BATCHES // 5]))), rest_d2_stretched=two(float(np.mean(deep[run.BATCHES // 5:]))))
+    for name, q in d.get("searched", dict(clouds={}))["clouds"].items():
+        v["searched_" + TAG[name]] = two(q["cloud"]["n_window"])
+    return v
+
+
+def settings_block(d):
+    """Table 19.1: the settings of each cloud in one mode and those searched in two"""
+    rows = ["| Cloud | Δ/2π (MHz) | Ω_p/Ω_c | ε/2π (kHz) | δ_eff/2π (kHz) | B (G) |", "|---|---|---|---|---|---|"]
+    for name, q in d["searched"]["clouds"].items():
+        for label, x in (("one mode", d["shares"]["clouds"][name]["x"]), ("two modes", q["x"])):
+            rows.append("| %s, %s | %.0f | %.3f | %s | %s | %s |" % (NAMES[name].replace(" line,", ","), label, 10 ** x[0], 10 ** x[1], minus("%+.0f" % x[2]), minus("%+.0f" % x[3]),
+                                                                  minus("%.2f" % x[6] if abs(x[6]) < 10 else "%.0f" % x[6])))
+    return "\n".join(rows)
+
+
+def pure_block(d):
+    """the clouds in one mode beside those of their chapters"""
+    root = os.path.dirname(HERE)
+    rows = O.load(os.path.join(root, "13_second_drive", "results"), "final.json")["lines"]
+    pairs = O.load(os.path.join(root, "17_stretched_pair", "results"), "final.json")["pairs"]
+    before = {"D2 tone": next(q for q in rows["D2"]["rows"] if q["name"] == "second tone on the EOM"), "D1": next(q for q in rows["D1"]["rows"] if q["name"] == "without the pump"),
+              "D1 stretched": pairs["along"]["home"], "D2 stretched": pairs["D2 along"]["home"]}
+    text = lambda q: "%.4f ± %.4f" % (q["n_window"], q["sem_window"])
+    return "\n".join(["| ⟨n⟩ from 7 to 10 ms | this chapter | chapter of the cloud |", "|---|---|---|"] + [
+        "| %s | %s | %s |" % (NAMES[n], text(q["pure"]), text(before[n])) for n, q in d["shares"]["clouds"].items()])
+
+
+def page_content():
+    d = load("shares", "searched")
+    values = page_values(d)
+    contents = lambda page: pages.contents_block(os.path.join(HERE, page))
+    return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
+                                 "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), settings=settings_block(d)), values),
+                                 "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md"), pure=pure_block(d)), values)})
+
+
+if __name__ == "__main__":
+    d = load("shares", "searched")
+    for name, (draw, needs) in FIGURES.items():
+        if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
+            draw(d)
+    if not sys.argv[1:]:
+        pages.sync_all(HERE, page_content())
