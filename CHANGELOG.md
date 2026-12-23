@@ -2,9 +2,13 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. A result that a release changes stands here with its old and its new value. The other releases change none.
 
+## 1.7.1
+
+The shares of the LP₀₂ mode in chapter 19 are lower limits, since the phase of the two modes at the end of the fiber is not known.
+
 ## 1.7.0
 
-Chapter 19 puts a part of the light into a second guided mode and reads the photographs with it. Chapter 20 carries the atoms from the molasses into the core. Chapter 21 moves the excited sublevels in their own potential.
+Chapters 19 to 21 add a second guided mode, the transport from the molasses and the potential of the excited sublevels.
 
 ## 1.6.1
 
@@ -16,7 +20,7 @@ Chapter 18 starts five clouds from three temperatures and adds a second drive to
 
 ## 1.5.0
 
-Chapter 17 cools a stretched pair of sublevels in a tilted field. On the D2 line its cloud reaches a third of the ⟨n⟩ of the design to build now.
+Chapter 17 cools a stretched pair of sublevels in a tilted field, on the D2 line to a third of the ⟨n⟩ of the design to build now.
 
 ## 1.4.0
 
@@ -32,7 +36,7 @@ The theory follows atoms across the core, with one and two probe tones.
 
 ## 1.1.0
 
-Chapter 14 finds how pure the polarization must be, an extinction ratio of about 20 dB for the design to build now.
+Chapter 14 finds how pure the polarization must be, about 20 dB for the design to build now.
 
 Chapter 11 searches the cloud of the D2 line near zero field again, with the whole tensor light shift. Its ⟨n⟩ changes from (7.45 ± 0.13) × 10⁻² to (6.02 ± 0.12) × 10⁻². The atoms in |1,0⟩ change from 75 to 37 percent.
 

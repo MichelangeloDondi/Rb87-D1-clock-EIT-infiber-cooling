@@ -20,6 +20,7 @@ At <!--v:height-->7<!--/v--> mm the beams are <!--v:grow_load-->6.6<!--/v--> tim
 | Condition | Captured (10⁻³) | Carried (%) | Across the fiber (µK) | Along the fiber (µK) |
 |---|---|---|---|---|
 | design | 2.2 | 99 | 100 | 17 |
+| speed 0.05 m/s | 2.2 | 98 | 105 | 17 |
 | speed 0.1 m/s | 2.2 | 99 | 106 | 17 |
 | speed 0.3 m/s | 2.2 | 99 | 104 | 17 |
 | acceleration 30 m/s² | 2.2 | 100 | 103 | 17 |

@@ -6,13 +6,13 @@
 
 The chapters before take every beam in the fundamental mode LP₀₁ of the hollow core. The core guides more modes, and a beam that enters the fiber excites several of them. This chapter puts a share of the power into LP₀₂, the next mode with the symmetry of the model. It reads the photographs of the guided light with these two modes and follows four clouds in them.
 
-The flat top of the photographs takes only <!--v:share_65-->1.35<!--/v--> percent of the power in LP₀₂. The two modes beat along the fiber, so that the same light is peaked a millimeter further and the depth of the lattice changes twofold. With one percent in every beam ⟨n⟩ of the design to build now rises from <!--v:pure_d2_tone-->0.037<!--/v--> to <!--v:both10_d2_tone-->0.053<!--/v-->.
+The flat top of the photographs needs at least <!--v:share_65-->1.35<!--/v--> percent of the power in LP₀₂. The two modes beat along the fiber, so that the same light is peaked a millimeter further and the depth of the lattice changes twofold. With one percent in every beam ⟨n⟩ of the design to build now rises from <!--v:pure_d2_tone-->0.037<!--/v--> to <!--v:both10_d2_tone-->0.053<!--/v-->. A beam of <!--v:waist_none-->18.4<!--/v--> µm at the entry of the fiber avoids this. It excites no LP₀₂ and still couples <!--v:power_none-->97<!--/v--> percent of its power into LP₀₁.
 
 ## Two modes in the core
 
-![The depth of the lattice along the fiber with two guided modes, and the profile of the photographed light against that of one and of two modes](images/fig1_modes.png)
+![The depth of the lattice along the fiber with two guided modes, the profile of the photographed light against that of one and of two modes, and their difference against the share of the second mode](images/fig1_modes.png)
 
-*__Fig. 19.1. The lattice in the light of two modes.__ (a) The depth of the lattice along the fiber when each beam has <!--v:share_65-->1.35<!--/v--> percent of its power in LP₀₂. The arrow marks the phase of the photograph. (b) The intensity across the core in the photograph at 6.5 W, in LP₀₁ and in the two modes, at the place of the photograph and 1 mm further.*
+*__Fig. 19.1. The lattice in the light of two modes.__ (a) The depth of the lattice along the fiber, with contours at 100, 300, 500 and 700 µK, when each beam has <!--v:share_65-->1.35<!--/v--> percent of its power in LP₀₂. The arrow marks the phase of the photograph. (b) The intensity across the core in the photograph at 6.5 W, in LP₀₁ and in the two modes. (c) The rms difference between each photograph and the light of two modes, at the phase that fits best.*
 
 A share s of the power in LP₀₂ gives the field
 
@@ -30,9 +30,11 @@ which is <!--v:beat_1064-->2.0<!--/v--> mm for the lattice and <!--v:beat_780-->
 
 The two amplitudes add on the axis, so that a small share changes the intensity much. One percent in LP₀₂ takes it from <!--v:lo_1-->0.71<!--/v--> to <!--v:hi_1-->1.32<!--/v--> times that of LP₀₁ within a millimeter.
 
-The [photograph](../../docs/APPARATUS.md#transverse-intensity-profile) of the light guided at 96 to 97 percent transmission has a flat top. Eq. (19.1) returns it with φ = π and s = <!--v:share_65-->1.35<!--/v--> percent, within <!--v:rms_65-->4<!--/v--> percent rms over the core. LP₀₁ alone misses it by <!--v:rms0_65-->20<!--/v--> percent. The photograph with the laser at 10 W takes <!--v:share_10-->0.76<!--/v--> percent. The radius of the laser beam changes with its power, and with it the share that it launches (Fig. 19.4b). This reading assumes a linear camera.
+The [photograph](../../docs/APPARATUS.md#transverse-intensity-profile) of the light guided at 96 to 97 percent transmission has a flat top. Eq. (19.1) returns it with φ = π and s = <!--v:share_65-->1.35<!--/v--> percent, within <!--v:rms_65-->4<!--/v--> percent rms over the core. LP₀₁ alone misses it by <!--v:rms0_65-->20<!--/v--> percent. The photograph with the laser at 10 W takes <!--v:share_10-->0.76<!--/v--> percent. The radius of the laser beam changes with its power, and with it the share that it launches (Fig. 19.4b).
 
-The flat top thus belongs to one place along the fiber. With this light in both lattice beams the depth on the axis varies between <!--v:depth_lo-->358<!--/v--> and <!--v:depth_hi-->735<!--/v--> µK (Fig. 19.1a).
+These shares are lower limits. The phase at the end of the fiber is not known, and more light in LP₀₂ at another phase fits almost as well (Fig. 19.1c). At φ = <!--v:phase_other-->130<!--/v-->° the photograph takes <!--v:share_other-->3.2<!--/v--> percent, within <!--v:rms_other-->5<!--/v--> percent rms. The reading also assumes a linear camera and the modes of a round core.
+
+The flat top thus belongs to one place along the fiber. With the smallest share in both lattice beams the depth on the axis varies between <!--v:depth_lo-->358<!--/v--> and <!--v:depth_hi-->735<!--/v--> µK (Fig. 19.1a).
 
 ## The clouds
 
@@ -40,7 +42,7 @@ The flat top thus belongs to one place along the fiber. With this light in both 
 
 *__Fig. 19.2. Four clouds in the light of two modes.__ ⟨n⟩ between 7 and 10 ms against the share of the power in LP₀₂, (a) in the lattice beams, (b) in the cooling light and (c) in both. Every setting is that of one mode. The atoms sit at every phase of the two modes.*
 
-One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:rise_both10_d2_tone-->45<!--/v--> percent (Fig. 19.2c). The D1 line without a pump rises by <!--v:rise_both10_d1-->35<!--/v--> percent and the stretched pairs by <!--v:rise_both10_d2_stretched-->48<!--/v--> percent on the D2 line and <!--v:rise_both10_d1_stretched-->75<!--/v--> percent on the D1 line. A share of 0.3 percent changes little, and three percent raise the four clouds <!--v:factor_lo-->2.6<!--/v--> to <!--v:factor_hi-->4.0<!--/v--> times.
+One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:rise_both10_d2_tone-->45<!--/v--> percent (Fig. 19.2c). The D1 line without a pump rises by <!--v:rise_both10_d1-->35<!--/v--> percent and the stretched pairs by <!--v:rise_both10_d2_stretched-->48<!--/v--> percent on the D2 line and <!--v:rise_both10_d1_stretched-->75<!--/v--> percent on the D1 line. A share of 0.3 percent raises the design by <!--v:rise_both3_d2_tone-->16<!--/v--> percent and changes the other clouds by about their statistical errors. Three percent raise the four clouds <!--v:factor_lo-->2.6<!--/v--> to <!--v:factor_hi-->4.0<!--/v--> times.
 
 For the design to build now the cooling light matters more than the lattice. The light shift that places the narrow resonance follows the intensity, while the axial frequency follows the square root of the depth. The same share therefore moves the resonance twice as far from the red sideband when it sits in the cooling light.
 
@@ -64,6 +66,6 @@ The second mode changes the depth and the light shift from site to site, and one
 
 The axial frequency follows the local depth. In one mode no atom oscillates above <!--v:wz-->301<!--/v--> kHz, and the blue sideband of the [Raman pulse](../15_raman_thermometry/README.md) ends there. One percent in LP₀₂ moves this edge to <!--v:wz_hi_1-->346<!--/v--> kHz (Fig. 19.4a). The outer edge of the blue sideband therefore measures the share in the lattice.
 
-The launch sets the share. A centered beam of <!--v:waist_best-->16.8<!--/v--> µm couples best into LP₀₁, with <!--v:power_best-->98<!--/v--> percent of its power, and leaves <!--v:share_best-->0.6<!--/v--> percent of the guided power in LP₀₂ (Fig. 19.4b). A beam of <!--v:waist_none-->18.4<!--/v--> µm excites no LP₀₂ and still couples <!--v:power_none-->97<!--/v--> percent into LP₀₁. The photograph corresponds to a beam <!--v:waist_photo-->5<!--/v--> percent smaller than the best one.
+The launch sets the share. A centered beam of <!--v:waist_best-->16.8<!--/v--> µm couples best into LP₀₁, with <!--v:power_best-->98<!--/v--> percent of its power, and leaves <!--v:share_best-->0.6<!--/v--> percent of the guided power in LP₀₂ (Fig. 19.4b). A beam of <!--v:waist_none-->18.4<!--/v--> µm excites no LP₀₂ and still couples <!--v:power_none-->97<!--/v--> percent into LP₀₁. The photograph corresponds to a beam at least <!--v:waist_photo-->5<!--/v--> percent smaller than the best one.
 
 A beam off the axis also excites modes without this symmetry, which the model omits ([validation](VALIDATION.md#b-the-light)). The settings are in the [appendix](APPENDIX.md).

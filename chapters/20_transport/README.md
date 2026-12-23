@@ -24,7 +24,7 @@ with D the depth of the site, z_R the Rayleigh length and R(z) the radius of the
 
 The molasses is <!--v:height-->7<!--/v--> mm above the tip, at <!--v:T_mol-->4<!--/v--> µK and with an rms width of <!--v:sigma-->1.2<!--/v--> mm. The lattice holds the atoms of negative energy that the molasses has within its beams, and the molasses cools them there. The lattice then accelerates downward at <!--v:acceleration-->100<!--/v--> m/s² and brakes with the same value. Every atom ends in the fiber after <!--v:time-->20<!--/v--> ms.
 
-The lattice may move at any speed. Between 0.1 and 1 m/s neither the temperatures nor the number of atoms change. The shallow sites at the molasses limit the acceleration. At 1000 m/s² the lattice carries <!--v:carried_1000-->83<!--/v--> percent of the captured atoms, and at 10⁴ m/s² <!--v:carried_1e4-->1<!--/v--> percent.
+The lattice may move at any speed. Between 0.05 and 1 m/s neither the temperatures nor the number of atoms change. The shallow sites at the molasses limit the acceleration. At 1000 m/s² the lattice carries <!--v:carried_1000-->83<!--/v--> percent of the captured atoms, and at 10⁴ m/s² <!--v:carried_1e4-->1<!--/v--> percent.
 
 ## The temperatures in the core
 

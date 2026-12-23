@@ -50,26 +50,29 @@ def decimals(ax, *values):
 # the figures ---------------------------------------------------------------------------------------------------------------------------------
 def modes_figure(d):
     share, length = M.match(PHOTOGRAPHS["6.5 W"])[0], M.beat_length_mm(1064.0)
-    fig, axs = style.figure("two", 6.8, ncols=2, width_ratios=(1.5, 1))
-    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.165, top=0.90, wspace=0.42)
-    ax, bx = axs
+    fig, axs = style.figure("two", 6.4, ncols=3, width_ratios=(1.3, 1, 1))
+    fig.subplots_adjust(left=0.07, right=0.985, bottom=0.175, top=0.90, wspace=0.36)
+    ax, bx, cx = axs
     z, r = np.linspace(0, 2 * length, 361), np.linspace(-cloud.wall_radius_um(), cloud.wall_radius_um(), 241)
     depth = np.array([trap.depth_uK() * M.Two(share, np.pi + 2 * np.pi * v / length).profile(np.abs(r)) for v in z]).T
-    im = ax.pcolormesh(z, r, depth, cmap="Reds", vmin=0, shading="gouraud", rasterized=True)
+    ax.pcolormesh(z, r, depth, cmap="Reds", vmin=0, shading="gouraud", rasterized=True)
     lines = ax.contour(z, r, depth, levels=(100, 300, 500, 700), colors=style.INK, linewidths=0.6)
     ax.clabel(lines, fmt="%.0f", fontsize=style.TEXT_MIN_PT)
     ax.plot([0], [0], marker=">", ms=5, color=style.INK, clip_on=False, zorder=5)
     ax.set(xlabel="distance along the fiber (mm)", ylabel="distance from the axis (µm)", xticks=(0, 1, 2, 3, 4), yticks=(-20, -10, 0, 10, 20))
-    bar = fig.colorbar(im, ax=ax, pad=0.02, fraction=0.05)
-    bar.set_label("depth of the lattice (µK)", fontsize=style.TICK_PT)
     x = np.linspace(0, cloud.wall_radius_um(), 200)
-    bx.plot(x, M.photograph(PHOTOGRAPHS["6.5 W"]).profile(x), color=style.COLOR["lattice light"], lw=2.6, alpha=0.45, label="photograph at 6.5 W")
+    bx.plot(x, M.photograph(PHOTOGRAPHS["6.5 W"]).profile(x), color=style.COLOR["lattice light"], lw=2.6, alpha=0.45, label="photograph")
     bx.plot(x, M.Two().profile(x), color=style.MUTED, lw=1.1, ls=(0, (1.2, 1.4)), label="LP$_{01}$ alone")
-    bx.plot(x, M.Two(share, np.pi).profile(x), color=style.INK, lw=1.2, label="two modes, there")
-    bx.plot(x, M.Two(share, 0.0).profile(x), color=style.INK, lw=1.2, ls=style.DASHED, label="two modes, 1 mm on")
+    bx.plot(x, M.Two(share, np.pi).profile(x), color=style.INK, lw=1.2, label="two modes")
+    bx.plot(x, M.Two(share, 0.0).profile(x), color=style.INK, lw=1.2, ls=style.DASHED, label="1 mm further")
     bx.set(xlim=(0, cloud.wall_radius_um()), ylim=(0, 1.6), xlabel="distance from the axis (µm)", ylabel="intensity / LP$_{01}$ on the axis")
     bx.legend(loc="upper right", frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.0)
-    for a, letter, at in ((ax, "a", -0.10), (bx, "b", -0.20)):
+    shares, phases = np.linspace(0.0, 0.06, 61), np.linspace(0.5 * np.pi, np.pi, 46)
+    for (label, name), look in zip(PHOTOGRAPHS.items(), (dict(ls="-"), dict(ls=style.DASHED))):
+        cx.plot(100 * shares, [100 * min(M.difference(s, f, name) for f in phases) for s in shares], color=style.COLOR["lattice light"], lw=1.4, label="at %s" % label, **look)
+    cx.set(xlim=(0, 6), ylim=(0, 24), xlabel="power in LP$_{02}$ (%)", ylabel="rms difference (%)", xticks=(0, 2, 4, 6))
+    cx.legend(loc="upper right", frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.0)
+    for a, letter, at in ((ax, "a", -0.10), (bx, "b", -0.20), (cx, "c", -0.20)):
         style.panel(a, letter, x=at, y=1.03)
     figures.save(fig, IMAGES, "fig1_modes", [])
 
@@ -200,7 +203,9 @@ def page_values(d):
     u11 = jn_zeros(1, 1)[0]
     c = np.sqrt(0.01 * 2 * jv(1, trap.U01) ** 2 / jv(2, u11) ** 2)                     # the amplitude of one percent in LP11 at the maximum of LP01
     shift = minimize_scalar(lambda x: -(jv(0, trap.U01 * x / a) + c * jv(1, u11 * x / a)) ** 2, bounds=(0, 0.5 * a), method="bounded").x
-    v = dict(share_65="%.2f" % (100 * s65), rms_65="%.0f" % (100 * rms), rms0_65="%.0f" % (100 * rms0), share_10="%.2f" % (100 * M.match(PHOTOGRAPHS["10 W"])[0]),
+    other = np.deg2rad(130.0)                                      # a phase further from pi, at which the photograph takes more light in LP02
+    s_other, rms_other, _ = M.match(PHOTOGRAPHS["6.5 W"], other)
+    v = dict(loss_ratio="%.1f" % (M.U02 / trap.U01) ** 2, phase_other="%.0f" % np.rad2deg(other), share_other="%.1f" % (100 * s_other), rms_other="%.0f" % (100 * rms_other), share_65="%.2f" % (100 * s65), rms_65="%.0f" % (100 * rms), rms0_65="%.0f" % (100 * rms0), share_10="%.2f" % (100 * M.match(PHOTOGRAPHS["10 W"])[0]),
              beat_1064="%.1f" % M.beat_length_mm(1064.0), beat_780="%.1f" % M.beat_length_mm(780.24), lo_1="%.2f" % axis(0.01, np.pi), hi_1="%.2f" % axis(0.01, 0.0),
              depth_lo="%.0f" % (U * axis(s65, np.pi)), depth_hi="%.0f" % (U * axis(s65, 0.0)), depth_ratio="%.1f" % (axis(s65, 0.0) / axis(s65, np.pi)), wz="%.0f" % wz,
              wz_hi_1="%.0f" % (wz * np.sqrt(axis(0.01, 0.0))), waist_best="%.1f" % best, power_best="%.0f" % (100 * M.share_of_gaussian(best)[0]), share_best="%.1f" % (100 * share(best)),

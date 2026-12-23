@@ -552,8 +552,7 @@ PARTS = (
      "The same light on the D2 line, a pump for |1,0⟩, then slightly elliptical light.",
      ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization")),
     ("Part V. The cloud in the laboratory",
-     "What a Raman pulse reads, and the clouds in the light, the lattice and the field that an apparatus gives. Then a second guided mode, the way of the atoms into the core and the "
-     "potential of the excited level.",
+     "What a Raman pulse reads, and how the clouds depend on the light, the field and the loading of an apparatus.",
      ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature", "19_guided_mode", "20_transport", "21_anti_trapping")),
     ("Part VI. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "

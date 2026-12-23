@@ -26,7 +26,7 @@ COUNT, PARTS = 2000, 4                                             # captured at
 SIGMA_UM = 1e3 * trap.molasses_sigma_mm()                          # the rms width of the molasses
 DESIGN = dict(speed=1.0, acceleration=100.0, power=config.TRAP_POWER_W, height=config.LOADING_HEIGHT_MM, temperature=config.MOLASSES_TEMPERATURE_UK, loading="lattice")
                                                                    # m/s, m/s^2, W, mm, uK, and how far the molasses cools the atoms in the lattice (core.transport.capture)
-SCANS = dict(speed=(0.1, 0.3), acceleration=(30.0, 300.0, 1000.0, 1e4), power=(0.25, 1.0, 2.0), height=(4.0, 5.0, 9.0), temperature=(2.0, 8.0, 16.0))
+SCANS = dict(speed=(0.05, 0.1, 0.3), acceleration=(30.0, 300.0, 1000.0, 1e4), power=(0.25, 1.0, 2.0), height=(4.0, 5.0, 9.0), temperature=(2.0, 8.0, 16.0))
 BOTH = ("power", "height", "temperature")                          # the scans that run for the two loadings
 
 

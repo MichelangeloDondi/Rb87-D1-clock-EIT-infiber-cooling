@@ -201,18 +201,19 @@ def photograph(name="6.5W__20"):
     return Photograph(q["r0_um"], q["s_um"], q["kappa"])
 
 
-def match(name="6.5W__20"):
-    """the share of the LP02 mode, in antiphase, whose light comes closest to a photograph over the core at equal power, with the rms difference relative to the rms of the
-    photograph, and the same difference for the LP01 mode alone"""
+def difference(share, phase=np.pi, name="6.5W__20"):
+    """the rms difference over the core between a photograph and the light of two modes scaled to it, relative to the rms of the photograph"""
     r = np.linspace(0.0, cloud.wall_radius_um(), 491)
-    p = photograph(name).profile(r)
+    p, q = photograph(name).profile(r), Two(share, phase).profile(r)
+    q = q * np.sum(r * q * p) / np.sum(r * q * q)
+    return float(np.sqrt(np.sum(r * (q - p) ** 2) / np.sum(r * p * p)))
 
-    def miss(share):
-        q = Two(share, np.pi).profile(r)
-        q = q * np.sum(r * q * p) / np.sum(r * q * q)
-        return np.sqrt(np.sum(r * (q - p) ** 2) / np.sum(r * p * p))
-    best = minimize_scalar(miss, bounds=(1e-4, 0.05), method="bounded", options=dict(xatol=1e-6))
-    return float(best.x), float(best.fun), float(miss(0.0))
+
+def match(name="6.5W__20", phase=np.pi):
+    """the share of the LP02 mode whose light comes closest to a photograph at a phase of the two modes, with the difference there and that of the LP01 mode alone. The phase at the end
+    of the fiber is not known. In antiphase the share is smallest, so that the default gives its lower limit"""
+    best = minimize_scalar(lambda s: difference(s, phase, name), bounds=(1e-4, 0.05), method="bounded", options=dict(xatol=1e-6))
+    return float(best.x), float(best.fun), difference(0.0, phase, name)
 
 
 class GuidedCloud:

@@ -7953,6 +7953,23 @@
    }
   },
   {
+   "speed": 0.05,
+   "acceleration": 100.0,
+   "power": 0.5,
+   "height": 7.0,
+   "temperature": 4.0,
+   "loading": "lattice",
+   "captured": 0.002185084117301672,
+   "carried": 0.9825,
+   "T_radial_uK": 104.70373507087473,
+   "T_axial_uK": 17.203000691246626,
+   "followed": 0.9872773536895675,
+   "start_radial_uK": 2.2417881072045325,
+   "start_axial_uK": 2.411732336831722,
+   "time_ms": 210.05521256320662,
+   "atoms": 2000
+  },
+  {
    "speed": 0.1,
    "acceleration": 100.0,
    "power": 0.5,
