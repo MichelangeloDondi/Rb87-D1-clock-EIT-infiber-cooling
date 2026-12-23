@@ -1471,10 +1471,15 @@ def optics_axes(ax2, root):
     top, spot = yc + 0.38, F - fl * np.tan(tilt) * dn - 0.2 * du
     zero = [(xa1, top), (L[0] + (top - L[1]) * dn[0], top), spot]
     ax2.plot(*np.transpose(zero), color=style.LIGHT, lw=width((1 - AOM) * FIBER), solid_capstyle="butt", zorder=2)
-    B = spot + 0.03 * du
+    B = spot + 0.03 * du                                                      # the first block
     ax2.add_patch(Polygon([B + a * 0.05 * du + b * 0.1 * dn for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True,
-                          fc=style.INK, ec="none", zorder=4))                       # the block
-    ax2.text(*(B + 0.13 * dn), "block", va="bottom", **text)
+                          fc=style.INK, ec="none", zorder=4))
+    ax2.text(*(B + 0.13 * dn), "block 1", va="bottom", **text)
+    # on the way back the light that the second pass does not diffract goes straight on, up and off the fiber axis, to a second block on the side of the fiber
+    end = np.array([xa0, top]) - 0.47 * du
+    ax2.plot([xa0, end[0]], [top, end[1]], color=style.LIGHT, lw=width((1 - AOM) * AOM * FIBER), solid_capstyle="butt", zorder=2)
+    ax2.add_patch(Polygon([end + a * 0.05 * du + b * 0.1 * dn for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True, fc=style.INK, ec="none", zorder=4))
+    ax2.text(xa0 - 0.2, yc + 0.49, "block 2", ha="left", va="bottom", fontsize=style.TEXT_MIN_PT)
     Q = o + 0.5 * fl * du                                                     # the quarter-wave plate
     ax2.add_patch(Polygon([Q + a * 0.035 * du + b * 0.36 * dn for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], closed=True, **plate))
     ax2.text(Q[0], yc - 0.52, "λ/4", va="top", **text)
@@ -1517,7 +1522,7 @@ def optics_axes(ax2, root):
         ax2.plot([x0 + 0.32 * i, x0 + 0.32 * i + 0.28], [yc + 2.32] * 2, color=color, lw=1.4)
     ax2.text(x0 + 0.75, yc + 2.32, "carrier and sideband after one pass of the AOM", **small)
     ax2.plot([x0, x0 + 0.6], [yc + 2.06] * 2, color=style.LIGHT, lw=width((1 - AOM) * FIBER))
-    ax2.text(x0 + 0.75, yc + 2.06, "light that the AOM does not diffract, stopped by the block", **small)
+    ax2.text(x0 + 0.75, yc + 2.06, "light that each pass of the AOM leaves undiffracted, blocked", **small)
     ax2.text(x0, yc + 1.78, "line width ∝ log of the power", **small)
     for i in range(4):                                                   # sample widths at 1 to 1e-3 of the power of the laser
         ax2.plot([x0 + 2.62 + 0.42 * i, x0 + 2.86 + 0.42 * i], [yc + 1.78] * 2, color=style.INK, lw=width(10.0 ** -i), solid_capstyle="butt")
@@ -1827,6 +1832,9 @@ def modulators_figures(root):
     ax2.plot([xa, xa + 1.3], [yc, yc - 1.3 * np.tan(a)], color=style.LIGHT, lw=1.1)
     ax2.add_patch(Rectangle((xa + 1.3, yc - 1.3 * np.tan(a) - 0.25), 0.12, 0.5, fc=style.INK, ec="none"))
     ax2.text(xa + 1.36, yc - 1.3 * np.tan(a) - 0.35, "order 0,\nblocked", ha="center", va="top", **kw)
+    ax2.plot([xa, xa - 1.15], [yc - 0.06] * 2, color=style.LIGHT, lw=1.1, zorder=1)            # the light that the second pass leaves undiffracted
+    ax2.add_patch(Rectangle((xa - 1.27, yc - 0.31), 0.12, 0.5, fc=style.INK, ec="none"))
+    ax2.text(xa - 1.37, yc - 0.06, "order 0,\nblocked", ha="right", va="center", **kw)
     xl, xm = 5.43, 7.45                       # the lens, halfway from the AOM to the mirror (a cat's eye), and the mirror
     ax2.plot([xa, xm - 0.05], [yc + 0.06, yc + 0.06], color=style.INK, lw=1.1)
     ax2.plot([xm - 0.05, xa], [yc - 0.06, yc - 0.06], color=style.INK, lw=1.1, ls=style.DASHED)
@@ -1842,7 +1850,7 @@ def modulators_figures(root):
     ax2.text(xm, yc - 0.85, "mirror", ha="center", va="top", **kw)
     ax2.text(4.0, yc + 0.15, "ν$_L$ − f", ha="center", va="bottom", **kw)
     ax2.text(x0, yc + (xa - x0) * np.tan(a) + 0.3, "from the fiber, ν$_L$ (solid)", va="bottom", **kw)
-    ax2.text(x0, yc + (xa - x0) * np.tan(a) - 0.9, "back to the fiber,\nν$_L$ − 2f = ν$_L$ + f$_A$\n(dashed)", va="top", **kw)
+    ax2.text(x0, yc - 0.65, "back to the fiber,\nν$_L$ − 2f = ν$_L$ + f$_A$\n(dashed)", va="top", **kw)
     style.panel(ax2, "b", x=0.02, y=0.98)
     ax3 = fig.add_axes([0.775, 0.2, 0.205, 0.66])
     xi = 0.5
