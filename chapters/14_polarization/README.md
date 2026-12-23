@@ -1,7 +1,7 @@
 # 14. Polarization purity
 
 <!-- begin nav -->
-[← 13. Optical pumping by a second tone on the EOM](../13_second_drive/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 13. Optical pumping by a second tone on the EOM](../13_second_drive/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [15. Raman thermometry →](../15_raman_thermometry/README.md)
 <!-- end nav -->
 
 The chapters before this one take every tone as purely σ⁺ or σ⁻ about the field. Real light in the fiber also has a small opposite component. It opens the dark state and lets the pump excite the atoms that it should leave alone. This chapter gives every tone the same extinction ratio, the power of its circular component over that of the opposite one. It then follows the moving clouds of chapters 11 to 13 again, with the power of the pump chosen for each ratio.

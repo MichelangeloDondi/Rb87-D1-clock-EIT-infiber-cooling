@@ -1,7 +1,7 @@
 # Appendix 14. Elliptical light
 
 <!-- begin nav -->
-[← 13. Optical pumping by a second tone on the EOM](../13_second_drive/README.md) · [14. Polarization purity](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 13. Optical pumping by a second tone on the EOM](../13_second_drive/README.md) · [14. Polarization purity](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [15. Raman thermometry →](../15_raman_thermometry/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

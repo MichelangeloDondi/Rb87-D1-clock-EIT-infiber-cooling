@@ -1,0 +1,21 @@
+{
+ "fig1_setup": {
+  "../results/design.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08"
+ },
+ "fig2_spectra": {
+  "../results/spectra.json": "9001f69ef80a2429de3ed8401bcac7c2bbbb95ae8719630622221aa5096628e4"
+ },
+ "fig3_clouds": {
+  "../results/clouds.json": "56d74ee38ecd301bc9d8c78e1e823e288af3d1c7827a629e9f0cd86e9959f0fc"
+ },
+ "fig4_background": {
+  "../results/design.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08"
+ },
+ "fig5_reach": {
+  "../results/design.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08"
+ },
+ "fig6_budget": {
+  "../results/clouds.json": "56d74ee38ecd301bc9d8c78e1e823e288af3d1c7827a629e9f0cd86e9959f0fc",
+  "../results/design.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08"
+ }
+}

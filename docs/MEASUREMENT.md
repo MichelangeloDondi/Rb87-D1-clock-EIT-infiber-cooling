@@ -1,6 +1,6 @@
 # Measurements that test the model
 
-[← README](../README.md) · [Limitations](LIMITATIONS.md) · [Sideband thermometry](THERMOMETRY.md) · [Index](INDEX.md)
+[← README](../README.md) · [Limitations](LIMITATIONS.md) · [Raman thermometry](../chapters/15_raman_thermometry/README.md) · [Index](INDEX.md)
 
 Each prediction of the study depends on settings that an experiment calibrates. Six measurements test the model.
 
@@ -28,7 +28,7 @@ The microwave line |1,−1⟩ → |2,−1⟩ moves by −1.40 MHz/G and calibrat
 
 ### Axial state and survival
 
-The ratio of the Raman sidebands gives ⟨n⟩ ([sideband thermometry](THERMOMETRY.md)). The number of surviving atoms shows how much of an apparent cooling could come from the loss of hot atoms.
+The ratio of the Raman sidebands gives ⟨n⟩ ([Raman thermometry](../chapters/15_raman_thermometry/README.md)). The number of surviving atoms shows how much of an apparent cooling could come from the loss of hot atoms.
 
 ### Radial extent of the cloud
 
@@ -42,7 +42,7 @@ The loss of hot atoms lowers ⟨n⟩ of the atoms that remain, without any cooli
 (1 - f) P_{0,\mathrm{final}} \leq P_{0,\mathrm{initial}}. \qquad (1)
 ```
 
-The lowest ⟨n⟩ that loss alone can leave follows from the measured initial distribution. The atoms are kept from the lowest level up until they make up the fraction 1 − f, the last level in part. A measured ⟨n⟩ below their mean cannot come from the loss alone. Both counts use the same initial sample and both hyperfine levels. The detection efficiency is checked with the cooling light off. The sideband reading is first corrected for the coupling across the core and for the selection of the internal state ([sideband thermometry](THERMOMETRY.md)). The uncertainties of the initial distribution and of f enter the bound.
+The lowest ⟨n⟩ that loss alone can leave follows from the measured initial distribution. The atoms are kept from the lowest level up until they make up the fraction 1 − f, the last level in part. A measured ⟨n⟩ below their mean cannot come from the loss alone. Both counts use the same initial sample and both hyperfine levels. The detection efficiency is checked with the cooling light off. The sideband reading is first corrected for the coupling across the core and for the selection of the internal state ([Raman thermometry](../chapters/15_raman_thermometry/README.md)). The uncertainties of the initial distribution and of f enter the bound.
 
 ## Low-field and high-field operating points
 

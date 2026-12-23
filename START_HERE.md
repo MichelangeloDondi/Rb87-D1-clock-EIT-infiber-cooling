@@ -94,7 +94,7 @@ git checkout -- config.py
 
 **Comparison of chapters.** Each chapter reports ⟨n⟩ at the optimum of the previous chapter in the refined model, and at its own optimum.
 
-**Heating.** The photons of the cooling light heat the motion. The model has no technical heating, and [the noise of the lattice](docs/THERMOMETRY.md#lattice-noise-and-parametric-heating) gives the levels below which this holds.
+**Heating.** The photons of the cooling light heat the motion. The model has no technical heating, and [the noise of the lattice](chapters/15_raman_thermometry/APPENDIX.md#a-lattice-noise-and-parametric-heating) gives the levels below which this holds.
 
 **Atomic structure.** Every sublevel energy and dipole matrix element comes from the full diagonalization of the hyperfine, Zeeman and Stark terms ([`core/structure.py`](core/structure.py)). A chapter that omits a term sets its field to zero.
 

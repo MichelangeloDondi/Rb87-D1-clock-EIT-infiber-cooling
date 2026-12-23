@@ -26,7 +26,8 @@
   "../chapters/11_d2_line/results/headline.json": "35b88cb756ebb268a3556cf375d3ae0b10ca60c8d99f5943a5e4b7bad1ae05b7",
   "../chapters/12_pump_laser/results/headline.json": "2953efba8966738690432077bd97c91c10f6777bb6776628735c37e6341f658c",
   "../chapters/13_second_drive/results/headline.json": "fbb615f057b1d8fcc9b739bc46e4f6437f24b556a2e84079db0a7911eea4782c",
-  "../chapters/14_polarization/results/headline.json": "32719f5f762fa085e899d914f0cd3b12a7c1bb9c207444189993fb1f67b50f72"
+  "../chapters/14_polarization/results/headline.json": "32719f5f762fa085e899d914f0cd3b12a7c1bb9c207444189993fb1f67b50f72",
+  "../chapters/15_raman_thermometry/results/headline.json": "474e9c9263c51671b90aa7207c6bec6986ff4f448ebb75350cf96f9527afdd08"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "b0f3ac1ed66cd78c087513e4375e367860fb2bcfd3357afebd683cd667872ec1",
@@ -37,7 +38,7 @@
   "../chapters/11_d2_line/results/cloud.json": "aa91e26d29405e526e141791580a3d675733dbca44a7dd9dec57c6471fbc3196",
   "../chapters/12_pump_laser/results/final.json": "900832a23e10190733d8c8682dd3b177875dd5d243b3d3f6543dd1dd9b216c80",
   "../chapters/13_second_drive/results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9",
-  "thermometry_clouds.json": "56d74ee38ecd301bc9d8c78e1e823e288af3d1c7827a629e9f0cd86e9959f0fc"
+  "../chapters/15_raman_thermometry/results/clouds.json": "56d74ee38ecd301bc9d8c78e1e823e288af3d1c7827a629e9f0cd86e9959f0fc"
  },
  "concept": {
   "../chapters/07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
@@ -164,27 +165,6 @@
  },
  "steps": {
   "../chapters/13_second_drive/results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9"
- },
- "thermometry": {
-  "../chapters/10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d",
-  "../chapters/10_trajectories/results/trajectories.json": "1a2f3158b41c82aefac3fa4bd0e1b6cc75c6727d94839683aed51695887ba9e1",
-  "thermometry.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08"
- },
- "thermometry_background": {
-  "thermometry.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08"
- },
- "thermometry_budget": {
-  "thermometry.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08",
-  "thermometry_clouds.json": "56d74ee38ecd301bc9d8c78e1e823e288af3d1c7827a629e9f0cd86e9959f0fc"
- },
- "thermometry_clouds": {
-  "thermometry_clouds.json": "56d74ee38ecd301bc9d8c78e1e823e288af3d1c7827a629e9f0cd86e9959f0fc"
- },
- "thermometry_reach": {
-  "thermometry.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08"
- },
- "thermometry_setup": {
-  "thermometry.json": "468e69b423385fabf1fb8762300a55b172f0f6815ce47a687352ff75dfc41b08"
  },
  "tracking": {
   "../chapters/01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",

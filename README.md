@@ -69,7 +69,7 @@ Chapters 11 to 13 follow the moving cloud on both lines, without a pump and with
 
 *__Fig. 11. The predicted clouds after 10 ms of cooling.__ (a) ⟨n⟩ of all the atoms still trapped, with its standard error, ⟨n⟩ of those in |1,−1⟩ and the value that a Raman pulse on them reads. (b) The share of the atoms of the start that end trapped in the axial ground level. Every cloud starts at 200/30 µK (radial/axial) with its atoms in |1,−1⟩. The settings are searched for each cloud, and the second tone keeps those of the pump laser.*
 
-Raman sideband spectroscopy with 780 nm light can test these predictions inside the fiber ([sideband thermometry](docs/THERMOMETRY.md)). Its pulse reads only the atoms in |1,−1⟩. For the D2 design it gives <!--v:th_clouds_now-->0.7<!--/v--> times the ⟨n⟩ of all the atoms. With an ideal count, <!--v:th_atoms_now-->2.6 × 10³<!--/v--> atoms in |1,−1⟩ per point of the spectrum give ⟨n⟩ with a statistical uncertainty of ±<!--v:th_precision-->20<!--/v--> percent. The next measurements are the transport of the atoms into the core and their number and temperature there ([experimental steps](docs/APPLICATIONS.md#experimental-steps)).
+Raman sideband spectroscopy with 780 nm light can test these predictions inside the fiber ([chapter 15](chapters/15_raman_thermometry/README.md)). Its pulse reads only the atoms in |1,−1⟩. For the D2 design it gives <!--v:th_clouds_now-->0.7<!--/v--> times the ⟨n⟩ of all the atoms. With an ideal count, <!--v:th_atoms_now-->2.6 × 10³<!--/v--> atoms in |1,−1⟩ per point of the spectrum give ⟨n⟩ with a statistical uncertainty of ±<!--v:th_precision-->20<!--/v--> percent. The next measurements are the transport of the atoms into the core and their number and temperature there ([experimental steps](docs/APPLICATIONS.md#experimental-steps)).
 
 The calculation follows the atoms on bound radial orbits inside the radial cut, <!--v:c9_kept-->51.7<!--/v--> percent of the thermal distribution ([which atoms](docs/LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)). The trap of chapter 10 keeps <!--v:c10_trapped-->97.9<!--/v--> percent of these atoms during the cooling. The standard error of ⟨n⟩ is <!--v:c10_sem-->2<!--/v--> percent there, and <!--v:c10_clock-->86<!--/v--> percent of the trapped atoms end in the clock pair. Tests of the numerical parameters change it by at most <!--v:c10_change_max-->1.7<!--/v--> percent ([validation](chapters/10_trajectories/VALIDATION.md#numerical-parameters)).
 
@@ -97,7 +97,7 @@ Every beam has the profile of the fundamental mode, centered on the axis. Images
 
 ## Chapters
 
-The theory and <!--v:done_count-->fourteen<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how ⟨n⟩ and the settings move from one to the next.
+The theory and <!--v:done_count-->fifteen<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 14). [Optima of the chapters](docs/CHAPTERS.md) shows how ⟨n⟩ and the settings move from one to the next.
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](images/chapters.png)
 
@@ -116,9 +116,9 @@ The theory and <!--v:done_count-->fourteen<!--/v--> chapters are done. Each chap
 
 [8. Frozen three-dimensional cloud](chapters/08_cloud/README.md) · [9. Radial motion](chapters/09_radial_motion/README.md) · [10. Quantum trajectories](chapters/10_trajectories/README.md)
 
-**Part IV. The D2 line and optical pumping.** The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair, and every polarization becomes slightly elliptical.
+**Part IV. The D2 line and optical pumping.** The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair, and every polarization becomes slightly elliptical. A Raman pulse reads the clouds of both lines.
 
-[11. The D2 line](chapters/11_d2_line/README.md) · [12. Optical pumping with an additional laser](chapters/12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](chapters/13_second_drive/README.md) · [14. Polarization purity](chapters/14_polarization/README.md)
+[11. The D2 line](chapters/11_d2_line/README.md) · [12. Optical pumping with an additional laser](chapters/12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](chapters/13_second_drive/README.md) · [14. Polarization purity](chapters/14_polarization/README.md) · [15. Raman thermometry](chapters/15_raman_thermometry/README.md)
 <!-- end chapters -->
 
 The <!--v:planned_count-->twenty-four<!--/v--> [planned chapters](docs/planned/README.md) add the effects that the model still omits, vary the light and the trap and compare other cooling schemes.
@@ -152,7 +152,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.2.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.3.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

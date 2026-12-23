@@ -2,9 +2,13 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. A result that a release changes stands here with its old and its new value.
 
+## 1.3.0
+
+Chapter 15 holds the Raman thermometry, with the spectra of both lines. No result changes.
+
 ## 1.2.0
 
-The theory follows atoms across the core, with one and with two probe tones. A map of 108 settings around the design to build now finds no colder cloud. No result changes.
+The theory follows atoms across the core, with one and two probe tones. A map of 108 settings around the design to build now finds no colder cloud. No result changes.
 
 ## 1.1.0
 
@@ -22,7 +26,7 @@ Chapter 11 moves the cooling to the D2 line. Chapters 12 and 13 empty |1,0⟩ an
 
 ## 0.6.0 and 0.6.1
 
-A page computes four configurations of the cooling light for one atom on the axis. The theory has its own folder.
+A page computes four configurations of the cooling light for one atom on the axis.
 
 ## 0.5.2
 
@@ -30,7 +34,7 @@ Chapter 9 follows the relaxation of each atom at rest in spans, and its ⟨n⟩ 
 
 ## 0.4.0 to 0.5.4
 
-A page computes the Raman spectrum of the cloud. Apart from 0.5.2 no result changes.
+Apart from 0.5.2 no result changes.
 
 ## 0.3.1 and 0.3.2
 

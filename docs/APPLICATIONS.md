@@ -14,7 +14,7 @@ Raman sideband cooling inside a fiber brought ⁸⁵Rb atoms in an 821 nm lattic
 
 The model of this study treats ⁸⁷Rb atoms in a 1064 nm lattice at 301 kHz on the axis. It predicts that 10 ms of continuous cooling bring them from ⟨n⟩ = 2.5 to <!--v:design_now-->(3.9 ± 0.1) × 10⁻²<!--/v--> on the D2 line ([chapter 13](../chapters/13_second_drive/README.md)) and to <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> on the D1 line ([chapter 10](../chapters/10_trajectories/README.md)). <!--v:design_out-->3.3<!--/v--> and 1.5 percent of the atoms are then outside the ground level. The D2 line thus aims a factor of <!--v:design_gain-->6<!--/v--> below the measured value and the D1 line an order of magnitude.
 
-This sets a computed number beside a measured one, in another isotope and lattice. The model follows the 51.7 percent of the thermal distribution that is bound in the inner core, and 97 to 98 percent of them stay trapped ([which atoms](LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)). [Sideband thermometry](THERMOMETRY.md) would test the prediction with about <!--v:th_atoms_pred-->5.5 × 10³<!--/v--> atoms in |1,−1⟩ per point of a spectrum, for a statistical uncertainty of ±<!--v:th_precision-->20<!--/v--> percent.
+This sets a computed number beside a measured one, in another isotope and lattice. The model follows the 51.7 percent of the thermal distribution that is bound in the inner core, and 97 to 98 percent of them stay trapped ([which atoms](LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)). [Raman thermometry](../chapters/15_raman_thermometry/README.md) would test the prediction with about <!--v:th_atoms_pred-->5.5 × 10³<!--/v--> atoms in |1,−1⟩ per point of a spectrum, for a statistical uncertainty of ±<!--v:th_precision-->20<!--/v--> percent.
 
 ## Motional populations and spatial confinement
 
@@ -64,7 +64,7 @@ Superradiance and subradiance along a waveguide depend on the axial positions of
 
 ### Quantum gases and interferometers in the guided mode
 
-In free space a quantum gas formed in less than 10 ms, starting with EIT cooling in a lattice [10]. The axial motion would start here below the occupation of 0.17 reached there. The radial motion remains, which has been cooled to about 1 µK inside a fiber [7]. For guided interferometers [3, 7] the best start is the question of the [planned chapter on delta-kick cooling](planned/35_delta_kick.md).
+In free space a quantum gas formed in less than 10 ms, starting with EIT cooling in a lattice [10]. The axial motion would start here below the occupation of 0.17 reached there. The radial motion remains, which has been cooled to about 1 µK inside a fiber [7]. For guided interferometers [3, 7] the best start is the question of the [planned chapter on delta-kick cooling](planned/36_delta_kick.md).
 
 ## Transfer to other trapping geometries
 

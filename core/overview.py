@@ -100,8 +100,8 @@ def designs_figure(root):
 
 def clouds_figure(root):
     """the eight final clouds of chapters 11 to 13: (a) <n> of all the atoms still trapped, that of the atoms in |1,-1> and what the Raman pulse on these atoms reads
-    (tools/thermometry.py); (b) the share of the atoms of the start that end trapped in the axial ground level"""
-    with open(os.path.join(root, "images", "thermometry_clouds.json"), encoding="utf-8") as f:
+    (chapter 15); (b) the share of the atoms of the start that end trapped in the axial ground level"""
+    with open(os.path.join(places.folder(root, "15_raman_thermometry"), "results", "clouds.json"), encoding="utf-8") as f:
         read = {(r["line"], r["name"]): r for r in json.load(f)["rows"]}
     clouds = _load(root, "11_d2_line", "cloud.json")["points"]
     pumped = {(c, l): q["rows"] for c, name in (("12", "12_pump_laser"), ("13", "13_second_drive")) for l, q in _load(root, name, "final.json")["lines"].items()}
@@ -135,7 +135,7 @@ def clouds_figure(root):
                bbox_to_anchor=(0.205, 1.0), ncol=3, handletextpad=0.4, columnspacing=1.4, **SMALL)
     style.panel(ax, "a", y=1.02)
     style.panel(bx, "b", y=1.02)
-    save(fig, os.path.join(root, "images"), "clouds", [os.path.join(root, "images", "thermometry_clouds.json")] + [
+    save(fig, os.path.join(root, "images"), "clouds", [os.path.join(places.folder(root, "15_raman_thermometry"), "results", "clouds.json")] + [
         os.path.join(places.folder(root, c), "results", n) for c, n in (("11_d2_line", "cloud.json"), ("12_pump_laser", "final.json"), ("13_second_drive", "final.json"))])
 
 CASES = (("mode radius", ("mode radius 17 µm", "17 µm"), ("mode radius 21 µm", "21 µm")), ("lattice power", ("lattice power × 0.8", "× 0.8"), ("lattice power × 1.25", "× 1.25")),
@@ -567,7 +567,7 @@ def workflow_figure(root):
 
 # the computing time of every chapter and of two tools (hours), the processes and the memory of each (GB), as measured on a ten-core computer
 COST = (("theory", 0.012, 1, 0.1), ("1", 1.334, 8, 0.6), ("2", 0.42, 8, 0.2), ("3", 4, 6, 0.2), ("4", 19, 2, 0.2), ("5", 5.5, 2, 0.2), ("6", 7, 14, 0.3), ("7", 6, 14, 0.5), ("8", 16, 6, 0.5), ("9", 48, 8, 1.0),
-        ("10", 9, 8, 1.1), ("11", 2, 10, 0.6), ("12", 2, 10, 0.6), ("13", 0.5, 10, 0.6), ("14", 4, 10, 0.6), ("tools/worth.py", 0.083, 10, 0.6), ("tools/cloud_cases.py", 0.42, 10, 0.6))
+        ("10", 9, 8, 1.1), ("11", 2, 10, 0.6), ("12", 2, 10, 0.6), ("13", 0.5, 10, 0.6), ("14", 4, 10, 0.6), ("15", 0.08, 10, 0.4), ("tools/worth.py", 0.083, 10, 0.6), ("tools/cloud_cases.py", 0.42, 10, 0.6))
 
 def cost_figure(root):
     """for docs/REPRODUCTION.md: the time that recomputing each chapter takes and the memory of its processes (COST)"""
@@ -692,27 +692,39 @@ def _ellipse(ax):
     _go(ax, (0.5, 0.5), (0.5 - 0.30 * np.sin(a), 0.5 + 0.30 * np.cos(a)), style.INK, 0.9)
 
 NUMBER = "⟨n⟩ = %s"
+def _sidebands(ax):
+    """the red sideband, the carrier and the blue sideband of a Raman pulse after the cooling"""
+    x = np.linspace(0, 1, 200)
+    for c, h, color in ((0.15, 0.10, style.OKABE_ITO["vermilion"]), (0.5, 0.95, style.INK), (0.85, 0.5, style.COLOR["control"])):
+        y = 0.06 + h * np.exp(-((x - c) / 0.055) ** 2)
+        near = np.abs(x - c) < 0.17
+        ax.plot(x[near], y[near], color=color, lw=1.4)
+    ax.plot([0, 1], [0.05, 0.05], color=GRAY, lw=0.7)
+
+
 ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
          "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
-         "polarization": _ellipse}
+         "polarization": _ellipse, "raman_thermometry": _sidebands}
 TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
-          "polarization": "polarization\npurity"}
+          "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry"}
 
 def chapters_figure(root):
-    """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row and the moving cloud in the second"""
+    """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row, the moving cloud in the second and
+    its measurement and its apparatus in the third"""
     chapters = [d for d in places.numbered(root) if d[3:] in ICONS]
-    rows = [chapters[:7], chapters[7:]]
-    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 8.8 * style.CM))
+    rows = [chapters[:7], chapters[7:14], chapters[14:]]
+    H = 13.2
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, H * style.CM))
     style.setup()
     page = fig.add_axes([0, 0, 1, 1])
     page.set_gid("decoration")
     page.set_axis_off()
-    page.set(xlim=(0, 17.8), ylim=(0, 8.8))
+    page.set(xlim=(0, 17.8), ylim=(0, H))
     sources = []
-    for i, (row, name) in enumerate(zip(rows, ("one atom on the fiber axis", "a cloud that fills the core"))):
-        y0 = 4.62 - 4.4 * i
+    for i, (row, name) in enumerate(zip(rows, ("one atom on the fiber axis", "a cloud that fills the core", "the cloud in the laboratory"))):
+        y0 = H - 4.18 - 4.4 * i
         page.text(0.35, y0 + 3.86, name, ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1.5)
         for j, c in enumerate(row):
             x0 = 0.35 + 2.46 * j
@@ -720,16 +732,17 @@ def chapters_figure(root):
             source = next(p for p in (os.path.join(results, "headline.json"), os.path.join(results, "optimum.json")) if os.path.exists(p))
             sources.append(source)
             with open(source, encoding="utf-8") as f:
-                n = json.load(f)["n_10ms"]
+                q = json.load(f)
+            n = q["n_10ms"]
             page.add_patch(FancyBboxPatch((x0, y0), 2.24, 3.5, boxstyle="round,pad=0.0,rounding_size=0.08", fc="white", ec=style.LIGHT, lw=0.8))
             page.text(x0 + 0.14, y0 + 3.24, "%d" % int(c[:2]), ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1.5, fontweight="bold")
-            ax = fig.add_axes([(x0 + 0.42) / 17.8, (y0 + 1.68) / 8.8, 1.4 / 17.8, 1.4 / 8.8])
+            ax = fig.add_axes([(x0 + 0.42) / 17.8, (y0 + 1.68) / H, 1.4 / 17.8, 1.4 / H])
             ax.set_gid("decoration")
             ax.set_axis_off()
             ax.set(xlim=(-0.02, 1.02), ylim=(-0.02, 1.02), aspect="equal")
             ICONS[c[3:]](ax)
             page.text(x0 + 1.12, y0 + 1.12, TITLES[c[3:]], ha="center", va="center", linespacing=1.05, **SMALL)
-            page.text(x0 + 1.12, y0 + 0.34, NUMBER % (_sci_text(n) if n < 0.01 else "%.*f" % (3 if n < 0.0995 else 2, n)), ha="center", va="center", **SMALL)
+            page.text(x0 + 1.12, y0 + 0.34, q.get("label", NUMBER) % (_sci_text(n) if n < 0.01 else "%.*f" % (3 if n < 0.0995 else 2, n)), ha="center", va="center", **SMALL)
             if j + 1 < len(row):
                 page.add_patch(style.Arrow((x0 + 2.25, y0 + 2.38), (x0 + 2.45, y0 + 2.38), color=GRAY, lw=0.8))
     save(fig, os.path.join(root, "images"), "chapters", sources)

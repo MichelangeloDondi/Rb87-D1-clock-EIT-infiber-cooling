@@ -1,0 +1,6 @@
+{
+ "n_10ms": 0.028803623353782667,
+ "label": "reads %s",
+ "start": "default",
+ "what": "the Raman reading of the D2 line, second tone on the EOM"
+}

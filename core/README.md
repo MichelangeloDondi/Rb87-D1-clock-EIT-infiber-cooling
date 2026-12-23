@@ -18,6 +18,7 @@ Every chapter imports its physics, its numerical methods, its figures and its ch
 ## Models
 
 - [`threelevel.py`](threelevel.py): the three-level atom of chapters 1 and 2.
+- [`raman.py`](raman.py): the Raman pulse that reads the axial motion, its spectrum and its background, for chapter 15.
 - [`d1.py`](d1.py): the D1 manifold from chapter 3 on, with coherent Λ blocks and eliminated couplings, and the D2 line from chapter 11 on.
 - [`optics.py`](optics.py): the four configurations of the light of [Optics on the fiber axis](../docs/OPTICS.md).
 - [`cloud.py`](cloud.py), [`orbits.py`](orbits.py) and [`trajectories.py`](trajectories.py): the frozen cloud of chapter 8, the radial orbits of chapter 9 and the quantum trajectories of chapter 10.

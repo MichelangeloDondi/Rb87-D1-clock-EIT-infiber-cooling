@@ -542,8 +542,9 @@ PARTS = (
      "The atoms spread across the core, where the lattice is shallower and the cooling light weaker.",
      ("08_cloud", "09_radial_motion", "10_trajectories")),
     ("Part IV. The D2 line and optical pumping",
-     "The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair, and every polarization becomes slightly elliptical.",
-     ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization")),
+     "The same four tones on the D2 line. Further light then empties |1,0⟩ and |1,+1⟩ into the clock pair, and every polarization becomes slightly elliptical. A Raman pulse reads "
+     "the clouds of both lines.",
+     ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization", "15_raman_thermometry")),
     ("Part V. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
      "decay channels to the scattering of the lattice light.",
@@ -649,11 +650,11 @@ MODE_PHOTO, MODE_PHOTO_10W = "6.5W__20", "10W__3"
 
 # the pages of the repository that hold the generated parts of the README content (headline_content), each holding those it marks
 ROOT_PAGES = ("README.md", "START_HERE.md", "docs/planned/README.md", "docs/CHAPTERS.md", "docs/APPARATUS.md", "docs/APPROXIMATIONS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md",
-              "docs/THERMOMETRY.md", "docs/APPLICATIONS.md", "docs/OPTICS.md")
+              "docs/APPLICATIONS.md", "docs/OPTICS.md")
 
 
 def thermometry_content(path):
-    """the values of docs/THERMOMETRY.md, from the results of tools/thermometry.py: the Raman spectrum of the cloud of
+    """the values of the Raman thermometry, from the results of chapter 15: the Raman spectrum of the cloud of
     chapter 10 before the cooling and after 10 ms, the reading of <n> from the ratio of its sidebands, the background of the Raman beams
     against their detuning, and the atoms that a reading of <n> needs"""
     with open(path, encoding="utf-8") as f:
@@ -729,7 +730,7 @@ def thermometry_content(path):
                   th_par_Sz=minus(par["S_z_dB"]), th_par_Sr=minus(par["S_r_dB"]), th_par_rise="%.0f" % (100 * par["rise"]),
                   th_par_Sprobe=minus(par["S_probe_dB"]),
                   th_par_nu1m="%.0f" % par["S_nu_1m_Hz_per_rtHz"], th_par_Lphi=minus(par["S_phi_dB"] - 10 * np.log10(2)))
-    final = os.path.join(os.path.dirname(path), "thermometry_clouds.json")   # the final clouds of chapters 11 to 13 read by the same pulse
+    final = os.path.join(os.path.dirname(path), "clouds.json")   # the final clouds of chapters 11 to 13 read by the same pulse
     if os.path.exists(final):
         with open(final, encoding="utf-8") as f:
             q = json.load(f)["rows"]
@@ -1166,9 +1167,9 @@ def headline_content(root):
                        key + "_rms_f": "%.1f" % w["rms_residual_percent_of_peak"]["logistic_hexagon"],
                        key + "_hratio": "%.2f" % w["hV_over_hS"], key + "_r0": "%.1f" % lh["r0_um"], key + "_s": "%.1f" % lh["s_um"],
                        key + "_r90": "%.1f" % lh["inscribed_radius_90_um"], key + "_r10": "%.1f" % lh["inscribed_radius_10_um"]})
-    path = os.path.join(root, "images", "thermometry.json")        # the sideband thermometry of docs/THERMOMETRY.md
+    path = os.path.join(places.folder(root, "15_raman_thermometry"), "results", "design.json")        # the Raman thermometry of chapter 15
     if os.path.exists(path):
-        values.update(thermometry_content(path))
+        values.update({k: v for k, v in thermometry_content(path).items() if k in ("th_atoms_now", "th_atoms_pred", "th_clouds_now", "th_precision")})
     path = os.path.join(root, "images", "optics.json")             # the optics of the cooling light on the axis, docs/OPTICS.md
     if os.path.exists(path):
         op_values, op_blocks = optics_content(path)

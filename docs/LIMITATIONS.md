@@ -32,7 +32,7 @@ Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahert
 
 ### Light across the core
 
-In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. Two or three tones on the AOM would follow the light shift across the core ([planned](planned/37_two_aom_tones.md)). Beams with flat profiles would make it uniform ([planned](planned/21_flat_one_beam.md)).
+In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. Two or three tones on the AOM would follow the light shift across the core ([planned](planned/38_two_aom_tones.md)). Beams with flat profiles would make it uniform ([planned](planned/22_flat_one_beam.md)).
 
 ### Field noise
 
@@ -76,7 +76,7 @@ The backward beam returns the fraction R of the forward power. Every optimum of 
 R = 0.85 \times 0.85 \times 0.70 = 0.51
 ```
 
-None of the three has been measured with the cooling light. A probe separated from the control before the fiber needs no back-reflection ([planned](planned/24_separated_probe_control.md)).
+None of the three has been measured with the cooling light. A probe separated from the control before the fiber needs no back-reflection ([planned](planned/25_separated_probe_control.md)).
 
 ### Polarization purity
 
@@ -92,7 +92,7 @@ The two lattice beams are linearly polarized and parallel, so that their light h
 
 ### Mode profiles
 
-Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. Light in higher-order modes of a lattice beam would change the depth from site to site. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md)). Planned chapters take the [measured mode](planned/20_measured_mode.md) and [flat profiles](planned/21_flat_one_beam.md).
+Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. Light in higher-order modes of a lattice beam would change the depth from site to site. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md)). Planned chapters take the [measured mode](planned/21_measured_mode.md) and [flat profiles](planned/22_flat_one_beam.md).
 
 ## Cloud selection in chapters 8 to 10
 
@@ -128,7 +128,7 @@ Fluctuations of the lattice intensity at twice the axial frequency heat the axia
 \Gamma_{\mathrm{heat}} = \pi^2 \nu^2 S(2\nu)
 ```
 
-Here ν = ω_z/2π and S is the one-sided spectrum of the relative intensity noise. At −115 dB/Hz near 600 kHz this adds about 1.4 quanta per second in the axial ground level, which the cooling must remove ([thermometry](THERMOMETRY.md#lattice-noise-and-parametric-heating)).
+Here ν = ω_z/2π and S is the one-sided spectrum of the relative intensity noise. At −115 dB/Hz near 600 kHz this adds about 1.4 quanta per second in the axial ground level, which the cooling must remove ([thermometry](../chapters/15_raman_thermometry/APPENDIX.md#a-lattice-noise-and-parametric-heating)).
 
 ### The excited state
 

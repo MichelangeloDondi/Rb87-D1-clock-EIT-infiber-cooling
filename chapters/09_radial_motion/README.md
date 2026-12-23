@@ -160,7 +160,7 @@ The cloud leaves out the bound atoms whose orbits cross the cut and the atoms ab
 
 This description is quasi-static. It neglects the lag of the internal state behind the fields along the orbit. It also neglects the departure of the axial distribution from that of an atom at rest with the same ⟨n⟩. [Chapter 10](../10_trajectories/README.md) follows single atoms along their orbits. It finds that these approximations overestimate ⟨n⟩ after 10 ms by 68 ± 3 percent, and it replaces this description.
 
-The inhomogeneous intensity of the guided mode leaves the atoms near the axis and near the cut with a higher n_s than those between them (Fig. 9.6a). A second radio-frequency tone on the acousto-optic modulator may compensate it, which the planned chapter [Two tones on the AOM](../../docs/planned/37_two_aom_tones.md) tests.
+The inhomogeneous intensity of the guided mode leaves the atoms near the axis and near the cut with a higher n_s than those between them (Fig. 9.6a). A second radio-frequency tone on the acousto-optic modulator may compensate it, which the planned chapter [Two tones on the AOM](../../docs/planned/38_two_aom_tones.md) tests.
 
 ## Clock-state light shifts and scattering
 
