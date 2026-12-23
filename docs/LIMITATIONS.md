@@ -138,7 +138,7 @@ The lattice repels the excited state, whose polarizability at 1064 nm is negativ
 
 ### Several atoms in a site
 
-The clouds of chapters 8 to 22 hold one atom in each site, which describes up to about a thousand atoms in the core. With 10⁴ atoms the collisions raise ⟨n⟩ of the design to build now to <!--v:dn_tone-->0.05<!--/v--> ([chapter 23](../chapters/23_density/README.md)).
+The clouds of chapters 8 to 22 hold one atom in each site, which describes up to about a thousand atoms in a cloud of 1.1 mm rms length. With 10⁴ atoms each has <!--v:dn_partners-->1.4<!--/v--> partners on average, and the collisions raise ⟨n⟩ of the design to build now to <!--v:dn_tone-->0.05<!--/v--> ([chapter 23](../chapters/23_density/README.md)).
 
 ### The field
 

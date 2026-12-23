@@ -465,13 +465,14 @@ def wavelength_content(root):
 
 
 def density_content(root):
-    """the values of chapter 23 that other pages quote: <n> of the design to build now in a cloud of 10^4 atoms, and the range of what a partner in the site adds to <n>"""
+    """the values of chapter 23 that other pages quote: <n> of the design to build now in a cloud of 10^4 atoms and their mean number of partners in a site, and the range of what a partner
+    adds to <n>"""
     from . import optimize as O
     path = os.path.join(places.folder(root, "23_density"), "results")
     if not os.path.exists(os.path.join(path, "headline.json")):
         return {}
     q = O.load(path, "headline.json")
-    return dict(dn_tone="%.2f" % q["clouds"]["D2 tone"], dn_low="%.3f" % min(q["slopes"].values()), dn_high="%.3f" % max(q["slopes"].values()))
+    return dict(dn_tone="%.2f" % q["clouds"]["D2 tone"], dn_partners="%.1f" % q["partners"], dn_low="%.3f" % min(q["slopes"].values()), dn_high="%.3f" % max(q["slopes"].values()))
 
 
 def design_content(root):
@@ -532,7 +533,7 @@ def design_content(root):
     collide = {"thermal": trap.pair_collision_time_s(Tr, Tz), "ground": trap.pair_collision_time_s(Tr, 0.0)}
     values.update(pair_thermal="%.2f" % collide["thermal"], pair_ground="%.2f" % collide["ground"],
                   pair_factor="%.0f" % (collide["ground"] / (1e-3 * config.COOLING_TIME_MS)))
-    values.update({k: v for k, v in density_content(root).items() if k != "dn_tone"})
+    values.update({k: v for k, v in density_content(root).items() if k in ("dn_low", "dn_high")})
     tr = O.load(results, "transfer.json")           # the settings found at 200/30 uK, from the colder and the hotter start
     values.update(transfer_nc="%.2f" % O.load(results, "optimum_colder.json")["nbar_start"], transfer_c=nval(tr["colder"]),
                   transfer_nh="%.2f" % O.load(results, "optimum_hotter.json")["nbar_start"], transfer_h=nval(tr["hotter"]),
@@ -1172,7 +1173,7 @@ def headline_content(root):
     if os.path.exists(os.path.join(r8, "optimum.json")):          # the frozen cloud at the optimum of chapter 7 and at its own
         o8 = O.load(r8, "optimum.json")
         values.update(c8_prev=nval(previous_value(r8, o8)), c8_n10=nval(o8["n_10ms"]))
-    values.update({k: v for k, v in density_content(root).items() if k == "dn_tone"})          # the cloud of 10^4 atoms (chapter 23)
+    values.update({k: v for k, v in density_content(root).items() if k in ("dn_tone", "dn_partners")})          # the cloud of 10^4 atoms (chapter 23)
     # the fits of the photographs of the guided light that the README and docs/APPARATUS.md show (tools/fiber_figures.py): the best one,
     # with the laser set to 6.5 W, and one with the laser at 10 W in the same fiber, at a slightly lower transmission. These are the output
     # powers of the laser. The power in the fiber was much lower

@@ -6,7 +6,7 @@
 
 The chapters before follow one atom at a time. A cloud of 10⁴ atoms puts several of them in one site, where they collide. All of them also share the light of a probe of a few nanowatts. This chapter computes both effects for up to 10⁵ atoms.
 
-The collisions raise ⟨n⟩ in proportion to the number of atoms. With 10⁴ atoms over the <!--v:length-->1.1<!--/v--> mm that the molasses gives, the design to build now reaches <!--v:n1e4_d2_tone-->0.051<!--/v--> in place of <!--v:n0_d2_tone-->0.037<!--/v-->. The stretched pair on the same line reaches <!--v:n1e4_d2_stretched-->0.017<!--/v--> in place of <!--v:n0_d2_stretched-->0.010<!--/v-->. The hot atoms absorb a part of the probe, which delays the last atoms by at most <!--v:delay_d2_stretched-->0.15<!--/v--> ms. A longer cloud reduces the collisions. They also open a way to cool the motion across the core.
+The collisions raise ⟨n⟩ in proportion to the number of atoms. The atoms captured from the molasses form a cloud of <!--v:length-->1.1<!--/v--> mm rms length. With 10⁴ of them an atom has <!--v:partners_1e4-->1.4<!--/v--> partners in its site on average. The design to build now then reaches <!--v:n1e4_d2_tone-->0.051<!--/v--> in place of <!--v:n0_d2_tone-->0.037<!--/v-->, and the stretched pair on the same line <!--v:n1e4_d2_stretched-->0.017<!--/v--> in place of <!--v:n0_d2_stretched-->0.010<!--/v-->. The hot atoms absorb a part of the probe, which delays the last atoms by at most <!--v:delay_d2_stretched-->0.15<!--/v--> ms. A longer cloud has fewer collisions at the same optical depth.
 
 ## The number of atoms in a site
 
@@ -20,7 +20,7 @@ The lattice keeps the atoms of the molasses where they are along the fiber ([cha
 N_\mathrm{s} = \frac{\lambda_\mathrm{t}}{2} \frac{N}{(2\pi)^{1/2} \sigma_z} \qquad (23.1)
 ```
 
-atoms. With the <!--v:length-->1.1<!--/v--> mm of the molasses this is one atom for N = <!--v:one_per_site-->5,200<!--/v--> (Fig. 23.1a). An atom of this cloud has on average N_s/2^(1/2) partners in its site.
+atoms. The atoms captured from the molasses have σ_z = <!--v:length-->1.1<!--/v--> mm, which gives one atom per site for N = <!--v:one_per_site-->5,200<!--/v--> (Fig. 23.1a). An atom of this cloud has on average $`N_\mathrm{s}/2^{1/2}`$ partners in its site. The shape of the cloud matters as much as its length. Spread evenly over <!--v:length-->1.1<!--/v--> mm, 10⁴ atoms would have <!--v:uniform-->4.8<!--/v--> partners each. The results below are therefore given for the number of partners.
 
 ## The collisions between the atoms of a site
 
@@ -68,17 +68,33 @@ where Φ is the number of photons of the probe per unit time and G(t) the number
 
 The scattered photons leave the core sideways. In a cloud of 10⁴ atoms another atom absorbs at most <!--v:second-->3<!--/v--> percent of them ([Appendix D](APPENDIX.md#d-the-scattered-photons)).
 
+## The optical depth of the cold cloud
+
+![The mean axial occupation against the resonant optical depth of the cloud, for two clouds of three lengths](images/fig4_depth.png)
+
+*__Fig. 23.4. A cloud that is cold and optically thick.__ ⟨n⟩ of the two clouds of the D2 line against their resonant optical depth, for three rms lengths. Each line ends at 20 partners in a site.*
+
+A cloud that is to store light must be optically thick as well as cold ([applications](../../docs/APPLICATIONS.md#an-atomphoton-interface-in-one-guided-mode)). For guided light on the transition of the probe N atoms have the resonant optical depth
+
+```math
+D = N \frac{3\lambda^2}{2\pi} a^2 \frac{\langle J_0^2(j_{01} r/a_\mathrm{c}) \rangle}{\pi a_\mathrm{c}^2 J_1^2(j_{01})}, \qquad (23.5)
+```
+
+with a² the squared dipole factor of the transition, a_c the radius at which the mode vanishes and the mean over the atoms. 10⁴ atoms give <!--v:depth_d2_tone-->0.4<!--/v--> in the clock pair and <!--v:depth_d2_stretched-->1.7<!--/v--> in the stretched pair.
+
+An optical depth of 10 takes <!--v:atoms10_d2_tone-->2.8 × 10⁵<!--/v--> atoms of the clock pair. At <!--v:length-->1.1<!--/v--> mm they have <!--v:partners10_1.1_d2_tone-->38<!--/v--> partners each, more than this chapter follows. The stretched pair needs <!--v:atoms10_d2_stretched-->5.9 × 10⁴<!--/v--> atoms, with <!--v:partners10_1.1_d2_stretched-->8.0<!--/v--> partners and ⟨n⟩ = <!--v:n10_1.1_d2_stretched-->0.05<!--/v-->. A cloud of 10 mm reaches this depth at ⟨n⟩ = <!--v:n10_10_d2_tone-->0.08<!--/v--> and <!--v:n10_10_d2_stretched-->0.015<!--/v--> (Fig. 23.4). The length of the cloud thus decides whether it can be cold and optically thick at once.
+
 ## Cooling of the motion across the core
 
-![The radial temperature and the energy of the motion across the core against the time of cooling, with several atoms in each site](images/fig4_radial.png)
+![The radial temperature and the energy of the motion across the core against the time of cooling, with several atoms in each site](images/fig5_radial.png)
 
-*__Fig. 23.4. The motion across the core under axial cooling.__ The stretched pair on the D2 line from 100 µK. (a) The radial temperature for four numbers of partners, from [Eq. (A6)](APPENDIX.md#e-the-radial-temperature). (b) The mean energy of the motion across the core with ten partners, from trajectories over 100 ms (circles) whose partners follow the curve of (a) (dashed). The atoms start below it, since the study keeps only the orbits inside its cut.*
+*__Fig. 23.5. The motion across the core under axial cooling.__ The stretched pair on the D2 line from 100 µK. (a) The radial temperature for four numbers of partners, from [Eq. (A6)](APPENDIX.md#e-the-radial-temperature). (b) The mean energy of the motion across the core with ten partners, from trajectories over 100 ms (circles) whose partners follow the curve of (a) (dashed). The atoms start below it, since the study keeps only the orbits inside its cut.*
 
-A collision takes the axial energy that it gives from the motion across the core. As long as the light holds the atoms in the axial ground level, the radial temperature falls. With ten partners it halves in <!--v:half_10-->64<!--/v--> ms (Fig. 23.4a). With two partners the recoil of the scattered photons undoes more than half of this cooling. Trajectories over 100 ms confirm the energy that the atoms lose (Fig. 23.4b), and their ⟨n⟩ stays near <!--v:long_n-->0.04<!--/v--> meanwhile. Degenerate Raman sideband cooling along one direction has cooled a dense gas of cesium in all three directions in this way [2].
+A collision takes the axial energy that it gives from the motion across the core. As long as the light holds the atoms in the axial ground level, the radial temperature falls. With ten partners it halves in <!--v:half_10-->64<!--/v--> ms (Fig. 23.5a). With two partners the recoil of the scattered photons undoes more than half of this cooling. Trajectories over 100 ms confirm the energy that the atoms lose (Fig. 23.5b), and their ⟨n⟩ stays near <!--v:long_n-->0.04<!--/v--> meanwhile. Degenerate Raman sideband cooling along one direction has cooled a dense gas of cesium in all three directions in this way [2].
 
-For a cloud that must be cold along the fiber within 10 ms, fewer atoms in each site are better. A longer cloud holds the same number of atoms with fewer partners (Fig. 23.1a). For a cloud that must be cold in every direction, ten atoms in a site and 0.1 s of cooling are an alternative.
+This radial cooling needs a dark state that holds for two close atoms as well. Without it the probe would excite each atom about <!--v:events_dark-->5<!--/v--> times together with a partner in the 0.1 s of Fig. 23.5b, and such a pair can leave the trap. The other tones, from which no dark state protects, do so for <!--v:events_rest-->10<!--/v--> percent of the atoms of this pair. In the clock pair of this line they would excite each atom about <!--v:events_tone-->3<!--/v--> times ([validation](VALIDATION.md#what-the-model-leaves-out)).
 
-The [validation](VALIDATION.md) lists what this chapter leaves out, above all the collisions that the cooling light itself causes.
+For a cloud that must be cold along the fiber within 10 ms, fewer atoms in each site are better. A longer cloud holds the same number of atoms with fewer partners (Fig. 23.1a).
 
 ## References
 

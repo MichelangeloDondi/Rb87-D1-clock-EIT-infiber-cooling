@@ -2,6 +2,10 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. A result that a release changes stands here with its old and its new value. The other releases change none.
 
+## 1.9.1
+
+Chapter 23 gives the optical depth of its clouds and a condition for the radial cooling by collisions. Chapter 22 gives the purity that its deepest lattice needs.
+
 ## 1.9.0
 
 Chapter 23 puts several atoms in each site and follows the probe through the cloud. With 10⁴ atoms the collisions raise ⟨n⟩ of the design to build now from 0.037 to 0.05.
@@ -12,13 +16,9 @@ Chapter 22 takes lattices from 820 to 1064 nm. With its settings searched again 
 
 Chapter 19 no longer names the tensor light shift beside its hottest sites. They stay the hottest without this shift.
 
-## 1.7.1
+## 1.2.0 to 1.7.1
 
-The shares of the LP₀₂ mode in chapter 19 are lower limits, since the phase of the two modes at the end of the fiber is not known.
-
-## 1.2.0 to 1.7.0
-
-Chapters 15 to 21 read the clouds with a Raman pulse and change their light, field, start and loading. They add a stretched pair of sublevels, a second guided mode and the potential of the excited level.
+Chapters 15 to 21 read the clouds with a Raman pulse and change their light, field, start and loading. Since 1.7.1 the shares of the LP₀₂ mode are lower limits.
 
 ## 1.1.0
 

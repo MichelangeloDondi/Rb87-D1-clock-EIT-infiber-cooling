@@ -241,6 +241,8 @@ def page_values(d):
              two_lines="%.1f" % max(100 * abs((structure._alpha_d_lines(x) + PZ.CORE["5s1/2"]) / PZ.sum_over_states(x).S - 1) for x in np.linspace(820, 1064, 30)),
              unequal="%.0f" % (100 * (1 - modulation(0.5))), unequal_wz="%.0f" % (100 * (1 - np.sqrt(modulation(0.5)))))
     v.update({"vector_" + name: "%.1f" % (10 * abs(structure.circular_field_G(U, nm))) for name, nm in (("study", run.STUDY_NM), ("best", run.BEST_NM))})
+    field = 10 * abs(structure.circular_field_G(U * run.STUDY_W / run.power_for_depth(run.BEST_NM), run.BEST_NM))          # at the power of the design
+    v.update(vector_deep="%.0f" % field, stokes_deep="%.3f" % (0.01 * 10 / field))
     for name, a in (("study", here), ("best", best)):
         v.update({"d1_" + name: "%.1f" % (1 - a.P12 / a.S), "d2_" + name: "%.1f" % (1 - a.P32 / a.S), "tensor_" + name: "%.2f" % (a.P32_tensor / a.S)})
     for name, nm in (("study", run.STUDY_NM), ("best", run.BEST_NM), ("short", min(run.SAME_DEPTH_NM))):

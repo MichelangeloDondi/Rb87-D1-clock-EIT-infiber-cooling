@@ -84,7 +84,7 @@ The [planned chapter on ⁸⁵Rb](planned/36_rb85.md) weighs the simpler light a
 
 At 1064 nm narrow-linewidth lasers of several watts are relatively cheap, and the hollow-core fiber guides the light with little loss ([apparatus](APPARATUS.md)). The wavelength lies far to the red of both D lines. There the lattice light scatters little and shifts the two clock states almost equally.
 
-A lattice at <!--v:tw_nm-->852<!--/v--> nm holds the atoms as deep with <!--v:tw_power-->0.17<!--/v--> W per beam. The light shift of both lines is then about half as large, and the design to build now cools to ⟨n⟩ = <!--v:tw_tone-->0.022<!--/v--> once its settings are searched again ([chapter 22](../chapters/22_trapping_wavelength/README.md)). This is an improvement for a later apparatus, since it needs another lattice laser and other dichroic mirrors.
+A lattice at <!--v:tw_nm-->852<!--/v--> nm holds the atoms as deep with <!--v:tw_power-->0.17<!--/v--> W per beam. The light shift of both lines is then about half as large, and the design to build now cools to ⟨n⟩ = <!--v:tw_tone-->0.022<!--/v--> once its settings are searched again ([chapter 22](../chapters/22_trapping_wavelength/README.md)). This is an improvement for a later apparatus. It needs another lattice laser, other dichroic mirrors and a fiber with a low loss at this wavelength.
 
 ## Ground states
 

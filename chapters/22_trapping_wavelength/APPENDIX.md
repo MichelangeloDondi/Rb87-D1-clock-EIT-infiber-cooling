@@ -57,7 +57,7 @@ The first part keeps the internal state. The second one acts on the spin of the 
 a_\mathrm{s} \propto \frac{d_1^2}{\Delta_1} + \frac{d_2^2}{\Delta_2}, \qquad a_\mathrm{v} \propto \frac{d_1^2}{\Delta_1} - \frac{d_2^2}{2\Delta_2}, \qquad (A3)
 ```
 
-where Δ₁ and Δ₂ are the detunings of the lattice from the two lines. The rate is proportional to a_s² + 2a_v². Since d₂² ≃ 2d₁², the second part measures the fine structure against the detuning.
+where Δ₁ and Δ₂ are the detunings of the lattice from the two lines. The rate is proportional to $`a_\mathrm{s}^2 + 2a_\mathrm{v}^2`$. Since d₂² ≃ 2d₁², the second part measures the fine structure against the detuning.
 
 ## C. Two unequal beams
 
@@ -67,7 +67,7 @@ Two beams of the intensities I₁ and I₂ interfere to
 I(z) = I_1 + I_2 + 2\sqrt{I_1 I_2} \cos(2k_\mathrm{t}z). \qquad (A4)
 ```
 
-With the same total power, and with c = 2(I₁I₂)^(1/2)/(I₁ + I₂), the wells along the fiber are c times as deep as those of equal beams. The light at the antinode is (1 + c)/2 times as strong. The axial frequency is proportional to c^(1/2). For nearly equal beams it then falls by the fraction (1 − c)/2, as the light shift of the line at the antinode does.
+With the same total power, and with $`c = 2(I_1 I_2)^{1/2}/(I_1 + I_2)`$, the wells along the fiber are c times as deep as those of equal beams. The light at the antinode is (1 + c)/2 times as strong. The axial frequency is proportional to $`c^{1/2}`$. For nearly equal beams it then falls by the fraction (1 − c)/2, as the light shift of the line at the antinode does.
 
 ## References
 

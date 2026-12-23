@@ -32,7 +32,7 @@ In a time step dt an atom at the distance r from the axis meets a partner, whose
 P = \sigma(E) g \frac{N_\mathrm{p} \rho(r)}{2\pi^{1/2} z_0(r)} dt, \qquad E = \frac{m g^2}{4}, \qquad (A3)
 ```
 
-with ρ(r) the density of a partner across the core. The factor 1/(2π^(1/2) z₀) is the axial density of two atoms in the axial ground level. The direction of the relative velocity after the collision is drawn from |f(χ)|². Its component along the fiber gives the axial state a momentum kick, as a photon does. The other two change the radial orbit.
+with ρ(r) the density of a partner across the core. The factor $`1/(2\pi^{1/2} z_0)`$ is the axial density of two atoms in the axial ground level. The direction of the relative velocity after the collision is drawn from |f(χ)|². Its component along the fiber gives the axial state a momentum kick, as a photon does. The other two change the radial orbit.
 
 ## C. The probe through the cloud
 

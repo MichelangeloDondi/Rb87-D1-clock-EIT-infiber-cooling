@@ -24,9 +24,11 @@ The photons of Fig. 23.3a are all those that an atom scatters, from every tone. 
 
 ## What the model leaves out
 
-The partners stay at their temperature, while in the cloud every atom cools. The axial density is that of the ground level throughout, although an atom that is still hot along the axis meets a lower one. The rates are thus slightly too high in the first milliseconds. In Fig. 23.4b the atoms follow their partners with a delay of about 10 ms, the time between two collisions.
+The partners stay at their temperature, while in the cloud every atom cools. The axial density is that of the ground level throughout, although an atom that is still hot along the axis meets a lower one. The rates are thus slightly too high in the first milliseconds. In Fig. 23.5b the atoms follow their partners with a delay of about 10 ms, the time between two collisions.
 
-The cooling light can also excite two close atoms together. Light above the transition couples them to a repulsive molecular state, from which they can leave the trap. For two atoms driven by the probe alone the estimate of Landau and Zener gives this to at most <!--v:assisted-->2<!--/v--> percent of the atoms per partner in 10 ms, against <!--v:elastic-->10<!--/v--> percent that collide elastically. Two atoms in the dark state do not absorb even then, since the light couples to each of them alone. The decay of the number of atoms with the cooling light on, against that with the light off, measures the rest.
+The cooling light can also excite two close atoms together. Light above the transition couples them to a repulsive molecular state, from which they can leave the trap. An estimate after Landau and Zener leaves out the dark state. The probe on its transition then excites <!--v:assisted_d2_tone-->2<!--/v--> percent of the atoms per partner in 10 ms, against <!--v:elastic-->10<!--/v--> percent that collide elastically. Two atoms in the dark state do not absorb this light even when they are close, since it couples to each of them alone.
+
+The dark state does not protect from the F = 1 repumper and from the probe on the other excited levels. They excite <!--v:rest_d2_tone-->1.5<!--/v--> percent of the atoms per partner in 10 ms in the design to build now. In the stretched pair on the D2 line it is <!--v:rest_d2_stretched-->0.05<!--/v--> percent, since σ⁺ light from |1,+1⟩ reaches a single sublevel. Both shares grow as the inverse of the radial temperature. The decay of the number of atoms with the cooling light on, against that with the light off, measures them.
 
 ## Reproduction
 

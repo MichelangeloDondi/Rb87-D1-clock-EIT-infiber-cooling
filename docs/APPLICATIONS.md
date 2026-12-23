@@ -56,7 +56,7 @@ and pointing noise at the axial frequency. From ⟨n⟩ = 0.018 a heating of 0.0
 
 ### An atom–photon interface in one guided mode
 
-After the cooling 85 percent of the trapped atoms are in |1,−1⟩, the initial state of an EIT memory on the clock pair. Storage in a fiber was limited by differential light shifts and stray fields, and the radial profiles of the light and of the atoms cost more than a factor of two [5]. Part VI of the [planned chapters](planned/README.md) targets these profiles.
+After the cooling 85 percent of the trapped atoms are in |1,−1⟩, the initial state of an EIT memory on the clock pair. Storage in a fiber was limited by differential light shifts and stray fields, and the radial profiles of the light and of the atoms cost more than a factor of two [5]. Part VI of the [planned chapters](planned/README.md) targets these profiles. A memory also needs an optical depth of about ten, which takes more than 10⁵ atoms in this pair. The cloud must then be longer than a few millimeters to stay cold ([chapter 23](../chapters/23_density/README.md#the-optical-depth-of-the-cold-cloud)).
 
 ### Collective emission along the fiber
 

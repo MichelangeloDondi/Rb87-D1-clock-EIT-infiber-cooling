@@ -5,7 +5,8 @@
 Fig. 23.1 (images/fig1_sites.png): the atoms that share a site against the number of atoms in the core, and the time between their collisions.
 Fig. 23.2 (images/fig2_clouds.png): <n> of four clouds against the number of partners in a site, and the occupation that a collision leaves against time.
 Fig. 23.3 (images/fig3_probe.png): the photons that an atom scatters against time, and the power of the probe behind a cloud.
-Fig. 23.4 (images/fig4_radial.png): the radial temperature that the collisions leave while the light cools the axial motion.
+Fig. 23.4 (images/fig4_depth.png): <n> against the optical depth of the cloud, for three lengths.
+Fig. 23.5 (images/fig5_radial.png): the radial temperature that the collisions leave while the light cools the axial motion.
 Fig. V23.1 (images/figV1_half.png): the clouds at half the power of the probe against half the time.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
@@ -23,6 +24,7 @@ sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
 from scipy.interpolate import PchipInterpolator                    # noqa: E402
+from scipy.special import j0, j1                                   # noqa: E402
 import config                                                      # noqa: E402
 from core import clouds, collisions as CO, constants as C, figures, optimize as O, orbits as OB, pages, style, trajectories as TR, trap          # noqa: E402
 from core.collisions import Partners                               # noqa: E402
@@ -66,21 +68,43 @@ def quanta(T_uK):
     return Partners(1, T_uK).rate(zero_point_um(), heat=True) * C.KHZ_PER_UK / trap.axial_frequency_kHz()
 
 
-def light_assisted(T_uK=100.0):
-    """an upper estimate of the share of the atoms that the probe excites together with one partner in 10 ms, for the design to build now. The light at Delta above the transition meets the
-    repulsive potential C3 / R^3 = hbar Delta at R_c, with C3 = 3/4 hbar Gamma (lambda / 2 pi)^3, and the atoms pass it twice with the probability of Landau and Zener. The dark state,
-    which suppresses this excitation, is left out"""
-    p, x = clouds.problem("D2 tone"), clouds.design("D2 tone")
-    s = p.settings(x)
-    tones, probe, _ = s.tones(p.model_at(s.B_G))
-    omega = 2 * np.pi * 1e6 * tones[probe].rabi0_MHz * abs(p.model_at(s.B_G).S.a(1, (1, -1), (2, 0)))
-    delta, gamma, length = 2 * np.pi * 1e6 * 10 ** x[0], 2 * np.pi * 1e6 * C.D2["gamma_MHz"], 1e-9 * C.D2["wavelength_nm"] / (2 * np.pi)
-    R = length * (0.75 * gamma / delta) ** (1 / 3)
+def light_assisted(name, T_uK=100.0):
+    """estimates of the share of the atoms that the light excites together with one partner in 10 ms: by the probe on its transition, from which the dark state protects, and by the other
+    transitions and tones. Light at the detuning D above a transition meets the repulsive potential C3 / R^3 = hbar D at R_c, with C3 = 3/4 hbar Gamma (lambda / 2 pi)^3, and the atoms pass
+    it twice with the probability of Landau and Zener. The dark state itself is left out"""
+    p, x = clouds.problem(name), clouds.design(name)
+    s, q = p.settings(x), Partners(1, T_uK)
+    M = p.model_at(s.B_G)
+    line = C.D1 if clouds.line(name) == "D1" else C.D2
+    gamma, length = 2 * np.pi * 1e6 * line["gamma_MHz"], 1e-9 * line["wavelength_nm"] / (2 * np.pi)
     g = np.sqrt(np.pi * C.KB * T_uK * 1e-6 / C.MASS)               # the mean relative velocity in two dimensions
-    P = 2 * (1 - np.exp(-np.pi / 6 * omega ** 2 * R / (g * delta)))
-    q = Partners(1, T_uK)
     density = np.sum(2 * np.pi * q.r * q.rho ** 2) * q.r[1] / (2 * np.sqrt(np.pi) * zero_point_um()) * 1e18
-    return dict(R_nm=1e9 * R, P=P, share=np.pi * R ** 2 * g * P * density * 0.01)
+    ground, out = clouds.home(name), {True: 0.0, False: 0.0}
+    for t in s.tones(M)[0]:
+        for e, i in M.S.ge.items():
+            omega = 2 * np.pi * 1e6 * t.rabi0_MHz * abs(M.S.A[t.q][i, M.S.g[ground]])
+            delta = 2 * np.pi * 1e6 * (t.f_MHz - M.S.transition_MHz(ground, e))
+            if 0 < delta < 2 * np.pi * 1e9 and omega > 0:
+                R = length * (0.75 * gamma / delta) ** (1 / 3)
+                P = 2 * (1 - np.exp(-np.pi / 6 * omega ** 2 * R / (g * delta)))
+                out[t.name == "probe" and e == (2, ground[1] + 1)] += np.pi * R ** 2 * g * P * density * 0.01
+    return out[True], out[False]
+
+
+def events(d, name="D2 stretched", partners=10, T_uK=100.0, end_ms=100.0):
+    """the same two shares, as events per atom, while the partners cool the motion across the core for end_ms (Fig. 23.5)"""
+    t, T = radial(d, partners, T_uK, end_ms=end_ms)
+    grid = np.linspace(T.min(), T.max(), 8)
+    each = np.array([light_assisted(name, x) for x in grid])
+    return tuple(float(np.sum(np.interp(T, grid, each[:, k])) * (t[1] - t[0]) / 10.0 * partners) for k in (0, 1))
+
+
+def depth_per_atom(name, T_uK=200.0):
+    """Eq. (23.5): the resonant optical depth of one atom of the cloud for guided light on the transition of the probe"""
+    q, a, line = Partners(1, T_uK), trap.core_radius_um(), C.D1 if clouds.line(name) == "D1" else C.D2
+    M, ground = clouds.problem(name).model_at(clouds.problem(name).settings(clouds.design(name)).B_G), clouds.home(name)
+    light = np.where(q.r < a, j0(trap.U01 * q.r / a) ** 2, 0.0) / (np.pi * a ** 2 * j1(trap.U01) ** 2)          # the intensity over the power
+    return 3 * (1e-3 * line["wavelength_nm"]) ** 2 / (2 * np.pi) * M.S.a(1, ground, (2, ground[1] + 1)) ** 2 * np.sum(2 * np.pi * q.r * q.rho * light) * q.r[1]
 
 
 # the probe -----------------------------------------------------------------------------------------------------------------------------------
@@ -231,6 +255,24 @@ def probe_figure(d):
     figures.save(fig, IMAGES, "fig3_probe", [])
 
 
+def depth_figure(d):
+    fig, ax = style.figure("one", 6.6)
+    fig.subplots_adjust(left=0.155, right=0.97, bottom=0.165, top=0.80)
+    for name in ("D2 tone", "D2 stretched"):
+        rows, one = d["clouds"]["clouds"][name], depth_per_atom(name)
+        for length, lw in zip(LENGTHS_MM, (0.8, 1.4, 2.2)):
+            p = np.linspace(0, run.PARTNERS[-1], 200)
+            depth = one * p / partners_of(1, length)
+            ax.plot(depth, rows[0]["n_window"] + p * slope(rows), color=LOOK[name]["color"], ls=LOOK[name].get("ls", "-"), lw=lw)
+    ax.set(xlim=(0, 20), xticks=(0, 5, 10, 15, 20), yscale="log", ylim=(0.008, 0.4), xlabel="resonant optical depth", ylabel="⟨n⟩ from 7 to 10 ms")
+    ax.set_yticks([0.01, 0.02, 0.05, 0.1, 0.2], ["0.01", "0.02", "0.05", "0.1", "0.2"])
+    ink = dict(color=style.COLOR["D2 line"])
+    fig.legend(handles=[Line2D([], [], lw=1.4, ls=style.DASHED, label="clock pair", **ink), Line2D([], [], lw=1.4, label="stretched pair", **ink), Line2D([], [], lw=0, label=" ")]
+               + [Line2D([], [], lw=lw, label="rms length %g mm" % length, **ink) for length, lw in zip(LENGTHS_MM, (0.8, 1.4, 2.2))], loc="upper left", bbox_to_anchor=(0.10, 1.0), ncol=2,
+               frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.6, handlelength=2.4)
+    figures.save(fig, IMAGES, "fig4_depth", [])
+
+
 def radial_figure(d):
     fig, (ax, bx) = style.figure("two", 6.2, ncols=2)
     fig.subplots_adjust(left=0.085, right=0.985, bottom=0.185, top=0.93, wspace=0.24)
@@ -246,7 +288,7 @@ def radial_figure(d):
     bx.legend(loc="lower left", frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.4)
     for a, letter in zip((ax, bx), "ab"):
         style.panel(a, letter, x=-0.10, y=1.03)
-    figures.save(fig, IMAGES, "fig4_radial", [])
+    figures.save(fig, IMAGES, "fig5_radial", [])
 
 
 def half_figure(d):
@@ -265,7 +307,7 @@ def half_figure(d):
     figures.save(fig, IMAGES, "figV1_half", [])
 
 
-FIGURES = {"fig1_sites": (sites_figure, ()), "fig2_clouds": (clouds_figure, ("clouds", "response")), "fig3_probe": (probe_figure, ("probe",)), "fig4_radial": (radial_figure, ("long", "probe", "clouds")),
+FIGURES = {"fig1_sites": (sites_figure, ()), "fig2_clouds": (clouds_figure, ("clouds", "response")), "fig3_probe": (probe_figure, ("probe",)), "fig4_depth": (depth_figure, ("clouds",)), "fig5_radial": (radial_figure, ("long", "probe", "clouds")),
            "figV1_half": (half_figure, ("probe",))}
 
 
@@ -328,7 +370,17 @@ def page_values(d):
     v = dict(length="%.1f" % LENGTHS_MM[0], one_per_site="{:,.0f}".format(round(1 / per_site(1, LENGTHS_MM[0]), -2)), pair_ms="%.0f" % (1e3 / pair_rate(200.0)),
              quanta_200="%.1f" % quanta(200.0), floor="%.0f" % (trap.axial_frequency_kHz() / C.KHZ_PER_UK), resonance="%.0f" % E[top],
              peak="%.1f" % (sigma[top] / (8 * np.pi * (CO.LENGTH_A0 * C.A0 * 1e6) ** 2)), rate_check="%.0f" % np.ceil(100 * abs(rate - 1)), heat_check="%.0f" % np.ceil(100 * abs(heat - 1)),
-             count="{:,}".format(run.COUNT), levels="%d" % run.LEVELS, assisted="%.0f" % (100 * light_assisted(100.0)["share"]), elastic="%.0f" % (pair_rate(100.0)))
+             count="{:,}".format(run.COUNT), levels="%d" % run.LEVELS, elastic="%.0f" % (pair_rate(100.0)), uniform="%.1f" % (1e4 * 0.5e-3 * config.TRAP_WAVELENGTH_NM / (1e3 * LENGTHS_MM[0])),
+             partners_1e4="%.1f" % partners_of(1e4, LENGTHS_MM[0]))
+    for name in ("D2 tone", "D2 stretched"):
+        dark, rest = light_assisted(name)
+        one, rows = depth_per_atom(name), d["clouds"]["clouds"][name]
+        v.update({"assisted_" + TAG[name]: "%.0f" % (100 * dark), "rest_" + TAG[name]: "%.2f" % (100 * rest) if rest < 0.0095 else "%.1f" % (100 * rest), "depth_" + TAG[name]: "%.1f" % (1e4 * one),
+                  "atoms10_" + TAG[name]: pages.nval(10 / one)})
+        for length in (LENGTHS_MM[0], LENGTHS_MM[-1]):
+            k = partners_of(10 / one, length)
+            v["partners10_%g_%s" % (length, TAG[name])] = "%.0f" % k if k >= 9.5 else "%.1f" % k
+            v["n10_%g_%s" % (length, TAG[name])] = "%.2f" % (rows[0]["n_window"] + k * slope(rows)) if k * slope(rows) > 0.03 else "%.3f" % (rows[0]["n_window"] + k * slope(rows))
     each = partners_of(1e4, LENGTHS_MM[0])
     for name, rows in d["clouds"]["clouds"].items():
         k = slope(rows)
@@ -354,6 +406,8 @@ def page_values(d):
         v.update(half_10="%.0f" % np.interp(-50.0, -T, t), cold_rate="%.1f" % cold, per_collision="%.0f" % each, recoil="%.2f" % (2 / 3 * TR.recoil_uK("D2")))
         if "long" in d:
             v["long_n"] = "%.2f" % np.mean([n for x, n in zip(d["long"]["times_ms"], d["long"]["n_t"]) if x >= 10])
+        dark, rest = events(d)
+        v.update(events_dark="%.0f" % dark, events_rest="%.0f" % (100 * rest), events_tone="%.0f" % events(d, "D2 tone")[1])
         v["delay_most"] = "%.0f" % np.ceil(max(10.0 - behind(d, name, 1e5, 10.0)[0] for name in TAG))
         v["second"] = "%.0f" % np.ceil(100 * max(second_atom(name) for name in TAG))
         slow, more = slowdown(d)
