@@ -5,6 +5,7 @@
     python run.py emptying   results/emptying.json  the rate at which every sublevel of the lower ground level leaves its state across the core, with and without the weak line of the stretched pairs
     python run.py errors     results/errors.json    these clouds in impure light and in a field that errs
     python run.py models     results/models.json    the two stretched pairs with finer numerics and in the block model, with the same atoms
+    python run.py paths      results/paths.json     atoms at rest in the light of the stretched pair of the D2 line, with and without the path of the control through F' = 4
     python run.py headline   results/headline.json  the coldest cloud of the D2 line, for the first page
 
 The isotope is a value of config.py, which this script sets before it loads core. The sublevels of 85Rb carry the labels F - 1 there, so that 1 and 2 name the lower and the upper ground level of both
@@ -24,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import numpy as np                                                 # noqa: E402
 import config                                                      # noqa: E402
 config.ISOTOPE = int(os.environ.get("RUN_ISOTOPE", "85"))
-from core import cloud, ensemble as EN, interference as IF, keep, optimize as O, product_states as PS, stretched as ST, structure, trap          # noqa: E402
+from core import cloud, d1, ensemble as EN, interference as IF, keep, manifold as MF, optimize as O, parameters as par, product_states as PS, stretched as ST, structure, trap          # noqa: E402
 
 RESULTS, UNITS = os.path.join(HERE, "results"), os.path.join(HERE, "units")
 WORKERS, ISOTOPE, K = int(os.environ.get("RUN_WORKERS", "10")), str(config.ISOTOPE), structure.SHIFT
@@ -224,12 +225,37 @@ def models(names=("D1 stretched", "D2 stretched")):
     O.save(RESULTS, "models.json", dict(count=count, finer=FINER, clouds=out))
 
 
+FOURTH, PATHS_UM = (((2, 2), (3, 3)),), (0.0, 8.0)                  # the control from |3,+2> to |4',+3>, by the labels of the levels
+
+
+def _still(job):
+    """<n> after 10 ms of an atom at rest at the distance r from the axis, without the transitions off"""
+    r, off, x = job
+    p = problem("D2 stretched")
+    d1.COUPLINGS_OFF = off
+    try:
+        site = cloud.Site(p, r)
+        L = site.build(p.settings(np.array(x)), 8, 3)
+        return float(MF.occupation(L, L.evolve_quick(site._model.start(L, par.STARTS["default"][1], state=HOME["along"]), 1e4, order=8, tol=1e-6)))
+    finally:
+        d1.COUPLINGS_OFF = ()
+
+
+def paths():
+    x = O.load(RESULTS, "clouds.json")["clouds"]["D2 stretched"]["x"]
+    jobs = [(r, off, x) for r in PATHS_UM for off in ((), FOURTH)]
+    with Pool(min(WORKERS, len(jobs))) as pool:
+        n = keep.unit(UNITS, "paths", [PATHS_UM, x], lambda: pool.map(_still, jobs, chunksize=1))
+    O.save(RESULTS, "paths.json", dict(rows=[dict(r_um=r, without=bool(off), n_10ms=v) for (r, off, _), v in zip(jobs, n)]))
+    print([(r, bool(off), round(v, 4)) for (r, off, _), v in zip(jobs, n)], flush=True)
+
+
 def headline():
     q = O.load(RESULTS, "clouds.json")["clouds"]["D2 stretched"]
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%s, ⁸⁵Rb", start="default", what="85Rb on the D2 line, stretched pair"))
 
 
-STAGES = dict(levels=levels, clouds=clouds, emptying=emptying, errors=errors, models=models, headline=headline)
+STAGES = dict(levels=levels, clouds=clouds, emptying=emptying, errors=errors, models=models, paths=paths, headline=headline)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

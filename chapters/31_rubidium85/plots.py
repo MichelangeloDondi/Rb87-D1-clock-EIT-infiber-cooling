@@ -184,7 +184,7 @@ def clouds_figure(d):
 
 # the numbers and tables of the pages ------------------------------------------------------------------------------------------------------------
 TAG = {n: n.replace(", ", "_").replace(" ", "_").lower() for n in ("D1 clock", "D1 end", "D1 stretched", "D2 stretched", "D2 stretched, no line")}
-FILES = ("levels", "clouds", "emptying", "errors", "models")
+FILES = ("levels", "clouds", "emptying", "errors", "models", "paths")
 
 
 def page_values(d):
@@ -223,6 +223,9 @@ def page_values(d):
         v["slow_um"] = "10"
     for name, rows_ in d.get("models", dict(clouds={}))["clouds"].items():
         v.update({"%s_%s" % (tag, TAG[name]): two(r["n_window"]) for tag, r in zip(("base", "finer", "block"), rows_)})
+    if "paths" in d:
+        n = {(r["r_um"], r["without"]): r["n_10ms"] for r in d["paths"]["rows"]}
+        v["fourth"] = "%.0f" % max(100 * abs(n[r, True] / n[r, False] - 1) for r, off in n if off)
     return v
 
 

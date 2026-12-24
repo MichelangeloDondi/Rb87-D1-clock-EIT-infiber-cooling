@@ -2,6 +2,10 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 1.16.2
+
+Chapter 31 names the path of the control through F′ = 4 on the D2 line of ⁸⁵Rb and its effect.
+
 ## 1.16.1
 
 Chapter 23 weights its atoms in the light of the probe. The last of 10⁴ atoms wait for at most 0.16 ms (0.15 ms before).
@@ -22,7 +26,7 @@ Chapter 29 follows the clouds in fields that err and fluctuate. Chapter 16 adds 
 
 ## 1.8.0 to 1.13.1
 
-Chapters 22 and 28 change the lattice. One at 852 nm carries 1.3 times as many atoms into the core. Chapters 23 and 24 follow the atomic density and the tolerances. Chapter 25 puts the lattice into the LP₀₂ mode, chapter 26 follows an optically thick cloud, and chapter 27 the dark states.
+Chapters 22 to 28 change the lattice, the density and the tolerances of the apparatus. A lattice at 852 nm carries 1.3 times as many atoms into the core.
 
 ## 1.2.0 to 1.7.1
 
