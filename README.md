@@ -97,11 +97,11 @@ Fig. 13 changes one condition of the apparatus at a time and holds every setting
 
 ## The lattice and the number of atoms
 
-Fig. 14 follows both pairs of the D2 line in lattices of other wavelengths and powers, with the settings searched again and with the photons that the atoms scatter from the lattice ([chapter 28](chapters/28_lattice_map/README.md)). These photons hardly change any cloud. In the lattice of the study the design to build now reaches ⟨n⟩ = <!--v:lm_study-->0.034<!--/v-->, and <!--v:lm_study_share-->49<!--/v--> percent of the atoms in the core end in the axial ground level. At <!--v:lm_low_nm-->810<!--/v--> nm with <!--v:lm_low_W-->0.125<!--/v--> W per beam it reaches <!--v:lm_low-->0.021<!--/v--> and <!--v:lm_low_share-->85<!--/v--> percent. That lattice is twice as deep, and relative to its depth it shifts the D2 line half as much. It needs another laser, and its photons limit how long the atoms can be stored.
+Fig. 14 follows both pairs of the D2 line in lattices of other wavelengths and powers, with the settings searched again and with the photons that the atoms scatter from the lattice ([chapter 28](chapters/28_lattice_map/README.md)). These photons hardly change any cloud. In the lattice of the study the design to build now reaches ⟨n⟩ = <!--v:lm_study-->0.034<!--/v-->, and from 810 to 976 nm <!--v:lm_lo-->0.021<!--/v--> to <!--v:lm_hi-->0.025<!--/v-->. The deeper lattices keep more atoms of a cloud at 200/30 µK (Fig. 14c). The atoms carried into the core arrive colder, and nearly all of them are bound in every lattice. A lattice at 852 nm with 0.25 W per beam then gains by capturing <!--v:lm_more-->1.3<!--/v--> times as many atoms from the molasses. It needs another laser.
 
 ![The mean axial occupation of both pairs on the D2 line over the wavelength and the power of the lattice, and the atoms that end in the axial ground level](images/lattice.png)
 
-*__Fig. 14. Lattices of other wavelengths and powers.__ ⟨n⟩ between 7 and 10 ms of (a) the clock pair with the second EOM tone and (b) the stretched pair, both on the D2 line. (c) The share of the thermal atoms in the core that end trapped in the axial ground level of the clock pair. The dots are the lattices computed.*
+*__Fig. 14. Lattices of other wavelengths and powers.__ ⟨n⟩ between 7 and 10 ms of (a) the clock pair with the second EOM tone and (b) the stretched pair, both on the D2 line. (c) The share of the atoms in the core, of a thermal cloud at 200/30 µK, that end trapped in the axial ground level of the clock pair. The dots are the lattices computed.*
 
 The number of atoms matters as well. With 10⁴ atoms in a cloud of 1.1 mm rms length each atom shares its site with <!--v:dn_partners-->1.4<!--/v--> others on average. Their collisions raise ⟨n⟩ of the design to build now to <!--v:dn_tone-->0.051<!--/v--> ([chapter 23](chapters/23_density/README.md)).
 
@@ -171,7 +171,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.13.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.13.1 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

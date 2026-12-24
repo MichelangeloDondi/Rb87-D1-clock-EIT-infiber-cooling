@@ -6,6 +6,7 @@
     python run.py lattices      results/lattices.json  the clouds in every lattice of the map, with the settings between those of the anchors and with those of the nearest one
     python run.py shifts        results/shifts.json    the two clouds of the D2 line at 1064 nm without the mixing of its excited sublevels by the lattice light, and with the light shifts of 900 nm
     python run.py longer        results/longer.json    the clouds that still cool after 10 ms, for 50 ms
+    python run.py carried       results/carried.json   the atoms that the transport of chapter 20 brings into the core in some of the lattices
     python run.py headline      results/headline.json  the clouds that the first page quotes
 
 A cloud in a lattice is one job of core.lattices.farm, on one core. The atoms start at 200/30 uK, or at the temperatures that START_UK names, for which the files carry them in their names.
@@ -131,9 +132,30 @@ def report(name, label, s):
                                                                                          s["lost_10ms"]), flush=True)
 
 
+CARRIED = ((1064.0, 0.5), (976.0, 0.25), (852.0, 0.25), (830.0, 0.25), (810.0, 0.125))          # the lattices of the stage carried
+CARRIED_COUNT, SPEED, ACCELERATION = 1000, 1.0, 1e-4               # captured atoms, and the speed (m/s) and the acceleration (m/s per us) of the transport of chapter 20
+
+
+def carry():
+    """the atoms that the lattice of this process captures from the molasses and brings into the core (core.transport): their part of the molasses, their temperatures, and the part of them on the
+    bound orbits that the clouds follow"""
+    from core import transport as TP
+    sigma, H, W = 1e3 * trap.molasses_sigma_mm(), 1e3 * config.LOADING_HEIGHT_MM, config.TRAP_POWER_W
+    pos, vel, volume = TP.capture(CARRIED_COUNT, H, sigma, config.MOLASSES_TEMPERATURE_UK, W, 0, "lattice")
+    p, v, ok, _ = TP.carry(pos, vel, H + 3 * sigma, SPEED, ACCELERATION, W)
+    end = {k: np.asarray(e, float)[ok] for k, e in TP.energies(p, v, -(H + 3 * sigma), W).items() if k in ("kinetic", "axial", "followed")}
+    return dict(captured=float(volume / ((2 * np.pi) ** 1.5 * sigma ** 3)), carried=float(ok.mean()), radial_uK=float(end["kinetic"].mean()), axial_uK=float(end["axial"].mean()), followed=float(end["followed"].mean()))
+
+
 def case():
     """one job"""
     q = lattices.case()
+    if q["kind"] == "carried":
+        out = dict(wavelength_nm=config.TRAP_WAVELENGTH_NM, power_W=config.TRAP_POWER_W, depth_uK=float(trap.depth_uK()), **carry())
+        print("%5g nm %6.4g W %5.0f uK  captured %.2e of the molasses, carried %.3f, at %.0f/%.0f uK, followed %.3f" % tuple(out[k] for k in (
+            "wavelength_nm", "power_W", "depth_uK", "captured", "carried", "radial_uK", "axial_uK", "followed")), flush=True)
+        print(json.dumps(out))
+        return
     name = q["cloud"]
     out = dict(cloud=name, wavelength_nm=config.TRAP_WAVELENGTH_NM, power_W=config.TRAP_POWER_W, depth_uK=float(trap.depth_uK()), axial_kHz=float(trap.axial_frequency_kHz()),
                followed=cloud.left_out("default")["kept"], unbound=cloud.left_out("default")["unbound"])
@@ -291,6 +313,10 @@ def longer(names=CLOUDS, least=0.10):
     save("longer.json", {name: [q for q in out if q["cloud"] == name] for name in names})
 
 
+def carried():
+    O.save(RESULTS, "carried.json", dict(count=CARRIED_COUNT, lattices=lattices.farm(__file__, [(nm, W, None, dict(kind="carried")) for nm, W in CARRIED], WORKERS)))
+
+
 def headline():
     """the clouds that other pages quote: of each cloud the lattice of the study and the coldest one, from the atoms at 200/30 uK"""
     rows, out = O.load(RESULTS, "lattices.json")["clouds"], {}
@@ -302,7 +328,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=c["n_10ms"], sem=c["sem"], P0_10ms=c["P0"], label="%s, best lattice", start="default", what="D2 line, second tone on the EOM, in the lattice of the map where it cools best", clouds=out))
 
 
-STAGES = dict(photons=photons, numerics=steps_and_radii, anchors=anchors, lattices=lattice_map, shifts=shifts, longer=longer, headline=headline)
+STAGES = dict(photons=photons, numerics=steps_and_radii, anchors=anchors, lattices=lattice_map, shifts=shifts, longer=longer, carried=carried, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["case"]:

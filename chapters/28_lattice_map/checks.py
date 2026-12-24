@@ -51,5 +51,10 @@ q = d.get(("longer", "200/30"))
 if q:
     off = max(plots.late(r["clouds"][0]) for rows in q["clouds"].values() for r in rows)
     report("from 10 to 50 ms no cloud changes its <n> by more than three standard errors", off < 3, "%.1f" % off)
+q = d.get(("carried", "200/30"))
+if q:
+    here, there = plots.of(q["lattices"], run.STUDY_NM, run.STUDY_W), O.load(os.path.join(root, "20_transport", "results"), "cases.json")["rows"][0]
+    off = [here[a] / there[b] - 1 for a, b in (("captured", "captured"), ("radial_uK", "T_radial_uK"), ("axial_uK", "T_axial_uK"))]
+    report("the lattice of the study brings the atoms of chapter 20 into the core, their number and both temperatures within ten percent", max(map(abs, off)) < 0.10, ", ".join("%+.0f %%" % (100 * v) for v in off))
 chapter.refinement(HERE, plots.page_content())
 finish()

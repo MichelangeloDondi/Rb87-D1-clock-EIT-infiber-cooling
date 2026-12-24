@@ -465,15 +465,17 @@ def wavelength_content(root):
 
 
 def lattice_content(root):
-    """the values of chapter 28 that other pages quote: <n> and the atoms of the core in the axial ground level of the design to build now, in the lattice of the study and in the coldest one"""
+    """the values of chapter 28 that other pages quote: of the design to build now <n> in the lattice of the study and the range of its lowest <n> at the shorter wavelengths, and how many more atoms
+    than there a lattice at 852 nm brings into the core"""
     from . import lattice_maps as L, optimize as O
     path = os.path.join(places.folder(root, "28_lattice_map"), "results")
-    if not os.path.exists(os.path.join(path, "lattices.json")):
+    if not all(os.path.exists(os.path.join(path, name + ".json")) for name in ("lattices", "carried")):
         return {}
     rows, n = O.load(path, "lattices.json")["clouds"]["D2 tone"], lambda q: L.best(q)["n_window"]
-    study, low = next(q for q in rows if (q["wavelength_nm"], q["power_W"]) == (1064.0, 0.5)), min(rows, key=n)
-    return dict(lm_study=two_figures(n(study)), lm_study_share="%.0f" % (100 * L.share(study)), lm_low=two_figures(n(low)), lm_low_nm="%.0f" % low["wavelength_nm"], lm_low_W="%g" % low["power_W"],
-                lm_low_share="%.0f" % (100 * L.share(low)))
+    study = next(q for q in rows if (q["wavelength_nm"], q["power_W"]) == (1064.0, 0.5))
+    lowest = [min(n(q) for q in rows if q["wavelength_nm"] == nm) for nm in {q["wavelength_nm"] for q in rows} - {1064.0}]
+    arrive = {q["wavelength_nm"]: q["captured"] * q["carried"] * q["followed"] for q in O.load(path, "carried.json")["lattices"]}
+    return dict(lm_study=two_figures(n(study)), lm_lo=two_figures(min(lowest)), lm_hi=two_figures(max(lowest)), lm_more="%.1f" % (arrive[852.0] / arrive[1064.0]))
 
 
 def density_content(root):

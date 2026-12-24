@@ -40,7 +40,7 @@ two = pages.plain
 
 def load():
     """the results that exist, by the stage and the start"""
-    return {(stage, start): O.load(RESULTS, stage + tag + ".json") for stage in ("photons", "numerics", "anchors", "lattices", "shifts", "longer") for start, tag in STARTS.items() if os.path.exists(os.path.join(RESULTS, stage + tag + ".json"))}
+    return {(stage, start): O.load(RESULTS, stage + tag + ".json") for stage in ("photons", "numerics", "anchors", "lattices", "shifts", "longer", "carried") for start, tag in STARTS.items() if os.path.exists(os.path.join(RESULTS, stage + tag + ".json"))}
 
 
 def design_figure(d, start="200/30", name="D2 tone", file="fig2_design"):
@@ -187,6 +187,7 @@ def page_values(d):
     z, y = spin_shares()                                            # after the cooling, at the power of the study: the heating of a cold atom, and the time until a photon takes it out of |1,-1>
     i = structure.STATES.index((1, -1))
     leaves = 1 - 0.5 * (z[i, i] + y[i, i])
+    stay = lambda r: 1 / (PZ.scattering(r["wavelength_nm"], r["depth_uK"] * trap.depth_MHz() / trap.depth_uK())[1] * leaves)          # s, in the lattice of the row r
     for nm in (1064, 852):
         grow = PZ.at(float(nm)).S / PZ.at(run.STUDY_NM).S
         rate, change = (grow * q for q in PZ.scattering(float(nm), U0))
@@ -209,6 +210,13 @@ def page_values(d):
     if q:
         for r in q["clouds"]:
             v["%s_%s" % ("fine" if r["fine"] else "coarse", TAG[r["cloud"]])] = two(best(r)["n_window"])
+    q = d.get(("carried", "200/30"))
+    if q:                                                           # the atoms that arrive in the core, and how many more than in the lattice of the study
+        rows = q["lattices"]
+        arrive = lambda r: r["captured"] * r["carried"] * r["followed"]
+        here = of(rows, run.STUDY_NM, run.STUDY_W)
+        v.update({"more_%g" % r["wavelength_nm"]: "%.1f" % (arrive(r) / arrive(here)) for r in rows if r is not here}, arrive_lo="%.0f" % min(r["radial_uK"] for r in rows), arrive_hi="%.0f" % max(r["radial_uK"] for r in rows),
+                 arrive_z_lo="%.0f" % min(r["axial_uK"] for r in rows), arrive_z_hi="%.0f" % max(r["axial_uK"] for r in rows), arrive_followed="%.0f" % np.floor(100 * min(r["followed"] for r in rows)))
     q = d.get(("shifts", "200/30"))
     for r in q["clouds"] if q else ():                              # at 1064 nm, by the power: the whole model, without the mixing by the tensor light shift, and with the light shifts of 900 nm
         v["%s_%g_%s" % (r["what"], r["power_W"], TAG[r["cloud"]])] = two(best(r)["n_window"])
@@ -231,7 +239,10 @@ def page_values(d):
             mG = 10 * abs(structure.circular_field_G(pair["depth_uK"] * trap.depth_MHz() / trap.depth_uK(), pair["wavelength_nm"]))
             cold = min(q["clouds"]["D2 tone"], key=lambda r: best(r)["n_window"])               # the time until a photon of the coldest lattice of the design takes an atom out of |1,-1>
             v.update(vector_pair="%.0f" % mG, stokes_pair="%.3f" % (0.01 * 10 / mG),
-                     stay_low="%.1g" % (1 / (PZ.scattering(cold["wavelength_nm"], cold["depth_uK"] * trap.depth_MHz() / trap.depth_uK())[1] * leaves)))
+                     stay_low="%.1g" % stay(cold))
+            at852 = of(q["clouds"]["D2 tone"], 852.0, 0.25)
+            lowest = [min(best(r)["n_window"] for r in q["clouds"]["D2 tone"] if r["wavelength_nm"] == nm) for nm in run.WAVELENGTHS_NM if nm != run.STUDY_NM]          # of each shorter wavelength
+            v.update(n_852=two(best(at852)["n_window"]), stay_852_0=("%.1g" % stay(at852)), valley_lo=two(min(lowest)), valley_hi=two(max(lowest)))
             v["cooling_photons"] = "%.0f" % float("%.1g" % np.mean([best(of(rows, run.STUDY_NM, run.STUDY_W))["photons"] for rows in q["clouds"].values()]))
         q = d.get(("longer", start))
         if q:
