@@ -1,11 +1,11 @@
 {
  "fig1_light": {
-  "../results/budget.json": "b0691f1911bd0508666e79415510f4b9296fafcc3a7aaeadecb45835bde23e91"
+  "../results/budget.json": "ba3a4277961f7ec8bcf3a7b68d61f0d8062f3ee886b47aa36ae257d73ca7d72d"
  },
  "fig2_cloud": {
-  "../results/budget.json": "b0691f1911bd0508666e79415510f4b9296fafcc3a7aaeadecb45835bde23e91"
+  "../results/budget.json": "ba3a4277961f7ec8bcf3a7b68d61f0d8062f3ee886b47aa36ae257d73ca7d72d"
  },
  "fig3_atoms": {
-  "../results/budget.json": "b0691f1911bd0508666e79415510f4b9296fafcc3a7aaeadecb45835bde23e91"
+  "../results/budget.json": "ba3a4277961f7ec8bcf3a7b68d61f0d8062f3ee886b47aa36ae257d73ca7d72d"
  }
 }

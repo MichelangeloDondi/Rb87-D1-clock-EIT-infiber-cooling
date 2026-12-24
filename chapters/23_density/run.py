@@ -74,12 +74,12 @@ RESPONSE_MS, RESPONSE_PARTNERS, RESPONSE_COUNT = np.array([0.02, 0.05, 0.1, 0.2,
 
 
 def _response(job):
-    """n of a batch of atoms at RESPONSE_MS, and the number of its collisions"""
+    """n of a batch of atoms at RESPONSE_MS, and the number of collisions of each"""
     name, x, numerics, pos, vel, seeds, number = job
     sites = TR.sites_for(CL.problem(name), x, numerics["nodes"], numerics["levels"], numerics["step_us"])
     sites.collisions = Collisions(Once(number, 200.0), seeds[0])
     r = TR.follow(sites, pos, vel, np.zeros(len(pos), int), 1e3 * RESPONSE_MS, seeds, sublevels=[CL.home(name)] * len(pos))
-    return r["n"], sites.collisions.count
+    return r["n"], sites.collisions.each
 
 
 def response(names=CLOUDS):
@@ -96,10 +96,10 @@ def response(names=CLOUDS):
                 jobs = [(name, x, numerics, cld.pos[c], cld.vel[c], TR.seeds("default", c, 1, campaign), n) for n in (RESPONSE_PARTNERS, 0) for c in parts]
                 res = pool.map(_response, jobs, chunksize=1)
                 hit, free = (np.concatenate([q[0] for q in res[a:a + 12]], axis=1) for a in (0, 12))
-                per_atom = sum(q[1] for q in res[:12]) / len(cld)
-                d = (hit - free) / per_atom
-                return dict(times_ms=RESPONSE_MS.tolist(), n=np.nanmean(d, axis=1).tolist(), sem=(np.nanstd(d, axis=1) / np.sqrt(np.isfinite(d).sum(axis=1))).tolist(), per_atom=per_atom, count=len(cld))
-            out[name] = keep.unit(UNITS, "response_%s" % name.replace(" ", "_"), [x.tolist(), RESPONSE_PARTNERS, RESPONSE_COUNT, RESPONSE_MS.tolist(), LEVELS], compute)
+                per_atom = float(cld.mean(np.concatenate([q[1] for q in res[:12]]).astype(float))[0])
+                n, sem, _ = TR.stratified((hit - free) / per_atom, cld.atom, cld.weights, cld.counts)
+                return dict(times_ms=RESPONSE_MS.tolist(), n=n.tolist(), sem=sem.tolist(), per_atom=per_atom, count=len(cld))
+            out[name] = keep.unit(UNITS, "response_%s" % name.replace(" ", "_"), [x.tolist(), RESPONSE_PARTNERS, RESPONSE_COUNT, RESPONSE_MS.tolist(), LEVELS, "weighted"], compute)
             print(name, "%.2f collisions per atom " % out[name]["per_atom"], "  ".join("%g ms: %.2f" % (t, n) for t, n in zip(out[name]["times_ms"], out[name]["n"])), flush=True)
     before = O.load(RESULTS, "response.json")["clouds"] if os.path.exists(os.path.join(RESULTS, "response.json")) else {}
     O.save(RESULTS, "response.json", dict(count=RESPONSE_COUNT, clouds={**before, **out}))
@@ -125,11 +125,9 @@ def probe(names=CLOUDS):
             def compute(power):
                 cld = EN.cloud(PROBE_COUNT, campaign, numerics["levels"], "default")
                 res = pool.map(_probe, [(name, power, numerics, cld.pos[c], cld.vel[c], cld.levels[c], TR.seeds("default", c, 1, campaign)) for c in np.array_split(np.arange(len(cld)), 12)], chunksize=1)
-                n, photons = (np.concatenate([q[i] for q in res], axis=1) for i in (0, 1))
-                kept = np.isfinite(n).sum(axis=1)
-                return dict(power=power, n=np.nanmean(n, axis=1).tolist(), n_sem=(np.nanstd(n, axis=1) / np.sqrt(kept)).tolist(), photons=np.nanmean(photons, axis=1).tolist(),
-                            photons_sem=(np.nanstd(photons, axis=1) / np.sqrt(kept)).tolist())
-            out[name] = [keep.unit(UNITS, "probe_%s_%g" % (name.replace(" ", "_"), power), [CL.design(name).tolist(), PROBE_COUNT, PROBE_MS.tolist(), power], lambda: compute(power)) for power in (1.0, 0.5)]
+                (n, n_sem), (photons, photons_sem) = (TR.stratified(np.concatenate([q[i] for q in res], axis=1), cld.atom, cld.weights, cld.counts)[:2] for i in (0, 1))
+                return dict(power=power, n=n.tolist(), n_sem=n_sem.tolist(), photons=photons.tolist(), photons_sem=photons_sem.tolist())
+            out[name] = [keep.unit(UNITS, "probe_%s_%g" % (name.replace(" ", "_"), power), [CL.design(name).tolist(), PROBE_COUNT, PROBE_MS.tolist(), power, "weighted"], lambda: compute(power)) for power in (1.0, 0.5)]
             print(name, "  ".join("%g ms: %.1f" % (t, q) for t, q in zip(PROBE_MS, out[name][0]["photons"])), flush=True)
     before = O.load(RESULTS, "probe.json")["clouds"] if os.path.exists(os.path.join(RESULTS, "probe.json")) else {}
     O.save(RESULTS, "probe.json", dict(count=PROBE_COUNT, times_ms=PROBE_MS.tolist(), clouds={**before, **out}))
@@ -157,18 +155,17 @@ def long():
 
     def compute():
         cld = EN.cloud(count, CAMPAIGN + " long", LEVELS, "colder")
-        parts = [np.arange(a, min(a + count // 20, count)) for a in range(0, count, count // 20)]
+        parts = np.array_split(np.arange(len(cld)), 24)
         jobs = [(CL.problem(name), x, numerics, cld.pos[c], cld.vel[c], cld.levels[c], TR.seeds("colder", c, 1, CAMPAIGN + " long"), partners) for c in parts]
         with Pool(WORKERS) as pool:
             out = pool.map(_long, jobs, chunksize=1)
         n, E, photons = (np.concatenate([q[k] for q in out], axis=1) for k in (0, 1, 3))
         start = np.concatenate([q[2] for q in out])
-        alive = np.isfinite(n)
-        mean = lambda a: (np.nanmean(a, axis=1), np.nanstd(a, axis=1) / np.sqrt(alive.sum(axis=1)))
-        (n_, n_sem), (E_, E_sem) = mean(n), mean(E)
-        return dict(partners=LONG_PARTNERS, T_uK=LONG_UK, times_ms=LONG_MS.tolist(), n_t=n_.tolist(), sem_t=n_sem.tolist(), E_t=E_.tolist(), E_sem=E_sem.tolist(), E_start=float(start.mean()),
-                    photons=np.nanmean(photons, axis=1).tolist(), kept=alive.mean(axis=1).tolist(), curve_ms=t.tolist(), curve_uK=T.tolist(), count=count)
-    q = keep.unit(UNITS, "long", [x.tolist(), LONG_PARTNERS, LONG_UK, count, LEVELS, T.tolist()], compute)
+        mean = lambda a: TR.stratified(np.where(np.isfinite(n), a, np.nan), cld.atom, cld.weights, cld.counts)
+        (n_, n_sem, alive), (E_, E_sem, _) = mean(n), mean(E)
+        return dict(partners=LONG_PARTNERS, T_uK=LONG_UK, times_ms=LONG_MS.tolist(), n_t=n_.tolist(), sem_t=n_sem.tolist(), E_t=E_.tolist(), E_sem=E_sem.tolist(), E_start=float(cld.mean(start)[0]),
+                    photons=mean(photons)[0].tolist(), kept=alive.tolist(), curve_ms=t.tolist(), curve_uK=T.tolist(), count=count)
+    q = keep.unit(UNITS, "long", [x.tolist(), LONG_PARTNERS, LONG_UK, count, LEVELS, T.tolist(), "weighted"], compute)
     O.save(RESULTS, "long.json", q)
     print("long", ["%g ms: %.3f, %.0f uK" % (a, b, c) for a, b, c in zip(q["times_ms"], q["n_t"], q["E_t"])], flush=True)
 

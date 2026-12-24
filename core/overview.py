@@ -1024,24 +1024,31 @@ def configurations(root):
             add("modes", name, [(0.0, cloud_["pure"])] + [(100 * r["share"], r) for r in cloud_["both"]])
     return out
 
-ADDED = ("second\nEOM drive", "laser at\n795 nm", "pump\nlaser", "field held\nto 20 mG", "second\ncoil pair")          # what a configuration adds to a 780 nm laser, an EOM, an AOM in double pass and a
-                                                                                                                  # pair of coils. Their number is its level in the README
+ADDED = ("second\nEOM drive", "laser at\n795 nm", "pump\nlaser", "field\nheld to", "second\ncoil pair")            # what a configuration may add to a 780 nm laser, an EOM with one drive, an AOM in double pass
+                                                                                                                  # and a pair of coils. The number of its additions is its level in the README
 _CLOCK, _STRETCHED = "clock pair |1,−1⟩, |2,+1⟩", "stretched pair |1,+1⟩, |2,+1⟩"
-BEST = {"D2 tone": ("D2 line, second EOM tone,\n" + _CLOCK, (1, 0, 0, 0, 0)), "D2 stretched": ("D2 line,\n" + _STRETCHED, (1, 0, 0, 1, 1)), "D1": ("D1 line, no pump,\n" + _CLOCK, (0, 1, 0, 1, 0)),
-        "D1 laser": ("D1 line, 780 nm pump,\n" + _CLOCK, (0, 1, 1, 0, 0)), "D1 stretched": ("D1 line,\n" + _STRETCHED, (0, 1, 0, 1, 1))}
+# configuration: its label, its additions in the order of ADDED, and the error of the field that it bears
+BEST = {"D2 tone": ("D2 line, second EOM tone,\n" + _CLOCK, (1, 0, 0, 0, 0), "1 G"), "D2 stretched": ("D2 line,\n" + _STRETCHED, (1, 0, 0, 1, 1), "10 mG"), "D1": ("D1 line, no pump,\n" + _CLOCK, (0, 1, 0, 1, 0), "20 mG"),
+        "D1 laser": ("D1 line, 780 nm pump,\n" + _CLOCK, (0, 1, 1, 0, 0), "1 G"), "D1 stretched": ("D1 line,\n" + _STRETCHED, (0, 1, 0, 1, 1), "20 mG")}
 
 
 def best_configurations(root):
-    """{configuration: <n> between 7 and 10 ms and its standard error in pure light, <n> at 20 dB, and for the two pairs of the D2 line the median and the 68 percent range over the apparatus}"""
+    """{configuration: <n> between 7 and 10 ms and its standard error in pure light, from its final cloud and from the cloud of the study of its tolerances together, <n> at 20 dB, the share of the atoms
+    in the sublevel of the probe after 10 ms, and for the two pairs of the D2 line the median and the 68 percent range over the apparatus}"""
     d, out = configurations(root), {}
+    pumped = {r["name"]: r for r in _load(root, "12_pump_laser", "final.json")["lines"]["D1"]["rows"] if r.get("start", "|1,-1>") == "|1,-1>"}
+    tone = next(r for r in _load(root, "13_second_drive", "final.json")["lines"]["D2"]["rows"] if r["name"] == "second tone on the EOM")
+    pairs = _load(root, "17_stretched_pair", "final.json")["pairs"]
+    final = {"D2 tone": tone, "D1": pumped["no pump, near zero field"], "D1 laser": pumped["pump, clock field"], "D2 stretched": pairs["D2 along"]["home"], "D1 stretched": pairs["along"]["home"]}
     for name in BEST:
-        if name == "D1 laser":                                     # chapters 12 and 14, with the power of the pump that is best at 20 dB
-            q = next(r for r in _load(root, "12_pump_laser", "final.json")["lines"]["D1"]["rows"] if r["name"] == "pump, clock field" and r.get("start", "|1,-1>") == "|1,-1>")
-            pure, impure = (q["n_window"], q["sem_window"]), min(r["n_window"] for r in _load(root, "14_polarization", "pump.json")["lines"][name] if r["extinction_dB"] == 20.0)
+        q, runs = final[name], [(final[name]["n_window"], final[name]["sem_window"])]
+        if name == "D1 laser":                                     # chapter 14, with the power of the pump that is best at 20 dB
+            impure = min(r["n_window"] for r in _load(root, "14_polarization", "pump.json")["lines"][name] if r["extinction_dB"] == 20.0)
         else:
             rows = {v: (n, e) for v, n, e in d["purity"][name]}
-            pure, impure = rows[None], rows[20.0][0]
-        out[name] = dict(n=pure[0], sem=pure[1], impure=impure)
+            runs, impure = runs + [rows[None]], rows[20.0][0]
+        w = np.array([1 / e ** 2 for _, e in runs])
+        out[name] = dict(n=float(w @ [n for n, _ in runs] / w.sum()), sem=float(w.sum() ** -0.5), impure=impure, share=q["share_home"] if "share_home" in q else q["ground"]["1,-1"]["pop"])
     if os.path.exists(os.path.join(places.folder(root, "24_tolerances"), "results", "headline.json")):
         for name, q in _load(root, "24_tolerances", "headline.json")["clouds"].items():
             out[name].update(median=q["median"], low=q["low"], high=q["high"])
@@ -1049,34 +1056,44 @@ def best_configurations(root):
 
 
 def results_figure(root):
-    """the best configurations: (a) <n> in pure light, at 20 dB and over the apparatus that the laboratory may have, with the value measured in a fiber, and (b) what each adds to the laboratory"""
+    """the best configurations: (a) <n> in pure light, at 20 dB and over the apparatus that the laboratory may have, with the value measured in a fiber, and (b) the share of the atoms in the sublevel of the
+    probe and what each adds to the laboratory"""
     d, names = best_configurations(root), list(BEST)
-    fig, (ax, bx) = style.figure("two", 7.6, ncols=2, gridspec_kw=dict(width_ratios=(1, 1.4)))
-    fig.subplots_adjust(left=0.215, right=0.99, bottom=0.18, top=0.84, wspace=0.04)
+    fig, (ax, bx) = style.figure("two", 8.0, ncols=2, gridspec_kw=dict(width_ratios=(1, 1.45)))
+    fig.subplots_adjust(left=0.215, right=0.99, bottom=0.17, top=0.85, wspace=0.03)
     looks = dict({n: CONFIGURATIONS[n][1] for n in names if n in CONFIGURATIONS}, **{"D1 laser": dict(color=style.INK, marker="D")})
+    two = lambda v: "%.3f" % v if v < 0.1 else "%.2f" % v
+    at = (0.0, 1.2, 2.25, 3.2, 4.2, 5.25, 6.2)                     # the columns of (b)
     for i, name in enumerate(names):
         q, look = d[name], dict(looks[name], ls="none")
         for a in (ax, bx):
             a.axhspan(i - 0.5, i + 0.5, color=style.LIGHT, alpha=0.25 if i % 2 == 0 else 0.0, lw=0, zorder=0)
         if "median" in q:
-            ax.plot([q["low"], q["high"]], [i, i], color=look["color"], lw=5, alpha=0.3, solid_capstyle="butt", zorder=1)
-            ax.plot([q["median"]] * 2, [i - 0.2, i + 0.2], color=look["color"], lw=1.6, zorder=2)
-        ax.plot([q["n"], q["impure"]], [i, i], color=look["color"], lw=0.7, ls=style.DOTTED, zorder=2)
-        ax.plot([q["impure"]], [i], ls="none", marker="x", ms=5, mew=1.5, color=look["color"], zorder=3)
-        ax.errorbar([q["n"]], [i], xerr=[q["sem"]], ms=5.5, elinewidth=0.9, zorder=4, **look)
-        for k, on in enumerate(BEST[name][1]):
-            bx.plot([k], [i], ls="none", marker="o", ms=6.5 if on else 2.2, color=style.INK if on else GRAY)
-        bx.text(5.05, i, "%d" % sum(BEST[name][1]), ha="center", va="center", fontsize=style.LABEL_PT, fontweight="bold")
-        ax.text(-0.02, i, BEST[name][0], transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=style.TICK_PT, linespacing=1.05)
+            ax.plot([q["low"], q["high"]], [i + 0.08, i + 0.08], color=look["color"], lw=5, alpha=0.3, solid_capstyle="butt", zorder=1)
+            ax.plot([q["median"]] * 2, [i - 0.08, i + 0.24], color=look["color"], lw=1.6, zorder=2)
+        ax.plot([q["n"], q["impure"]], [i + 0.08, i + 0.08], color=look["color"], lw=0.7, ls=style.DOTTED, zorder=2)
+        ax.plot([q["impure"]], [i + 0.08], ls="none", marker="x", ms=5, mew=1.5, color=look["color"], zorder=3)
+        ax.errorbar([q["n"]], [i + 0.08], xerr=[q["sem"]], ms=5.5, elinewidth=0.9, zorder=4, **look)
+        for v, side, step in ((q["n"], "right", 1.08), (q["impure"], "left", 1 / 1.08)):
+            ax.text(v * step, i - 0.17, two(v), ha=side, va="bottom", fontsize=style.TEXT_MIN_PT, zorder=5)
+        label, additions, field = BEST[name]
+        bx.text(at[0], i, "%.0f%%" % (100 * q["share"]), ha="center", va="center", fontsize=style.TICK_PT)
+        for k, on in enumerate(additions, 1):
+            if k == 4:
+                bx.text(at[k], i, field, ha="center", va="center", fontsize=style.TICK_PT, fontweight="bold" if on else "normal", color=style.INK if on else GRAY)
+            else:
+                bx.plot([at[k]], [i], ls="none", marker="o", ms=6.5 if on else 2.2, color=style.INK if on else GRAY)
+        bx.text(at[6], i, "%d" % sum(additions), ha="center", va="center", fontsize=style.LABEL_PT, fontweight="bold")
+        ax.text(-0.02, i, label, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=style.TICK_PT, linespacing=1.05)
     ax.axvline(0.25, color=GRAY, lw=1.0, ls=style.DASHED, zorder=1)
     ax.text(0.262, -0.62, "measured in a fiber\nby Raman cooling", ha="right", va="bottom", fontsize=style.TEXT_MIN_PT, color=GRAY, linespacing=1.05)
-    ax.set(xscale="log", xlim=(0.008, 0.45), ylim=(len(names) - 0.5, -0.5), yticks=[], xlabel="⟨n⟩ from 7 to 10 ms")
+    ax.set(xscale="log", xlim=(0.0066, 0.45), ylim=(len(names) - 0.5, -0.5), yticks=[], xlabel="⟨n⟩ from 7 to 10 ms")
     ax.set_xticks([0.01, 0.02, 0.05, 0.1, 0.2], ["0.01", "0.02", "0.05", "0.1", "0.2"])
     ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
     ax.spines["left"].set_visible(False)
-    for k, label in enumerate(ADDED + ("level",)):
-        bx.text(k if k < 5 else 5.05, -0.62, label, ha="center", va="bottom", fontsize=style.TEXT_MIN_PT, linespacing=1.05)
-    bx.set(xlim=(-0.6, 5.5), ylim=(len(names) - 0.5, -0.5), xticks=[], yticks=[])
+    for k, label in enumerate(("atoms in\nthe state",) + ADDED + ("level",)):
+        bx.text(at[k], -0.62, label, ha="center", va="bottom", fontsize=style.TEXT_MIN_PT, linespacing=1.05)
+    bx.set(xlim=(-0.6, 6.6), ylim=(len(names) - 0.5, -0.5), xticks=[], yticks=[])
     bx.set_axis_off()
     fig.legend([Line2D([], [], ls="none", marker="o", ms=5.5, color=style.INK), Line2D([], [], ls="none", marker="x", ms=5, mew=1.5, color=style.INK),
                 Line2D([], [], color=style.INK, lw=5, alpha=0.3, solid_capstyle="butt")], ["the design in pure light", "in light of 20 dB", "over the unmeasured apparatus, median and 68 percent"], loc="lower left",
@@ -1084,7 +1101,8 @@ def results_figure(root):
                frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2, handletextpad=0.5)
     style.panel(ax, "a", x=0.0, y=1.02)
     style.panel(bx, "b", x=0.0, y=1.1)
-    files = [("12_pump_laser", "final.json"), ("13_second_drive", "field.json"), ("14_polarization", "pump.json"), ("14_polarization", "plain.json"), ("17_stretched_pair", "tolerance.json"), ("24_tolerances", "headline.json")]
+    files = [("12_pump_laser", "final.json"), ("13_second_drive", "final.json"), ("13_second_drive", "field.json"), ("14_polarization", "pump.json"), ("14_polarization", "plain.json"), ("17_stretched_pair", "final.json"),
+             ("17_stretched_pair", "tolerance.json"), ("24_tolerances", "headline.json")]
     save(fig, os.path.join(root, "images"), "results", [os.path.join(places.folder(root, c), "results", f) for c, f in files])
 
 

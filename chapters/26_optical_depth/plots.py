@@ -82,6 +82,11 @@ def at_power(d, name, power):
     return next(q for q in d["budget"]["clouds"][name] if q["power"] == power)
 
 
+def occupation(q):
+    """<n> of one atom at the effective times run.TIMES_MS. From run.LATE_MS on it is the mean between these times, which fluctuates less than the value at one of them"""
+    return np.where(run.TIMES_MS >= run.LATE_MS[0], q["n_late"], q["n"])
+
+
 def taken(d, name):
     """W_p and W_0 at the effective times run.TIMES_MS: the photons that an atom takes from the probe at its power, and those that it takes meanwhile from the other light on F = 1. An atom in
     a probe of the power f has taken W_p(tau) + W_0(tau) / f at the effective time tau = f t, Eq. (26.1), so that the clouds at two powers give both"""
@@ -96,7 +101,7 @@ def march(d, name, atoms, ends=False, end_ms=COOLING_MS, entry=1.0):
     t, W = run.TIMES_MS, taken(d, name)[0]
     G, h = smooth(t, np.maximum.accumulate(np.maximum(W, 1e-6))), 1e-3
     powers = sorted(q["power"] for q in d["budget"]["clouds"][name])
-    clouds_ = np.array([np.log(at_power(d, name, f)["n"]) for f in powers])                      # each at the same effective times
+    clouds_ = np.array([np.log(occupation(at_power(d, name, f))) for f in powers])               # each at the same effective times
     times, tau, each = np.arange(0.0, end_ms + STEP_MS / 2, STEP_MS), np.zeros(SLICES), atoms / SLICES / flux(name)
     power, warm = np.zeros((len(times), SLICES)), np.zeros((len(times), SLICES))
 
@@ -129,8 +134,8 @@ def finer(d, name="D2 tone"):
 
 
 def settled(d, name, power=1.0):
-    """<n> of one atom at the end, the mean of the last three times, with the probe at this power"""
-    return float(np.mean(at_power(d, name, power)["n"][-3:]))
+    """<n> of one atom at the end, the mean between run.LATE_MS, with the probe at this power"""
+    return float(at_power(d, name, power)["n_late"])
 
 
 def warmest(d, name, atoms, ends=False):

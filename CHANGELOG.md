@@ -2,9 +2,13 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 1.15.2
+
+Chapter 26 gives every atom of its clouds its weight. At the optical depth 100 the design to build now ends with ⟨n⟩ = 0.027 for the first atoms and 0.031 for the last ones (0.035 and 0.037 before).
+
 ## 1.15.1
 
-Chapter 20: from the atoms carried into the core the design to build now has ⟨n⟩ = 0.027 (0.038 before), since its cloud now adds the amplitudes of the scattering paths.
+Chapter 20: from the atoms carried into the core the design to build now has ⟨n⟩ = 0.027 (0.038 before), in the present model.
 
 ## 1.15.0
 
@@ -12,13 +16,13 @@ Chapter 30 reads the two designs of the D2 line with a Raman pulse after cooling
 
 ## 1.14.0
 
-The paths of a scattered photon through the excited hyperfine levels interfere. The clouds of the D2 line now add their amplitudes, where they added their rates ([chapter 13](chapters/13_second_drive/README.md#interference-of-the-scattering-paths)). ⟨n⟩ of the design to build now changes from (3.87 ± 0.13) × 10⁻² to (2.69 ± 0.13) × 10⁻². Every other cloud of the clock pair on this line changes in the same sense, near zero field from (6.02 ± 0.12) × 10⁻² to (4.70 ± 0.11) × 10⁻² with new settings.
+The paths of a scattered photon through the excited hyperfine levels interfere. The clouds of the D2 line now add their amplitudes, where they added their rates ([chapter 13](chapters/13_second_drive/README.md#interference-of-the-scattering-paths)). ⟨n⟩ of the design to build now changes from (3.87 ± 0.13) × 10⁻² to (2.69 ± 0.13) × 10⁻². Near zero field ⟨n⟩ changes from (6.02 ± 0.12) × 10⁻² to (4.70 ± 0.11) × 10⁻² with new settings.
 
 Chapter 29 follows the clouds in fields that err and fluctuate. Chapter 16 adds a lattice whose power falls after the capture.
 
 ## 1.8.0 to 1.13.1
 
-Chapters 22 and 28 change the wavelength and the power of the lattice. A lattice at 852 nm carries 1.3 times as many atoms into the core. Chapters 23 and 24 follow the atomic density and the tolerances. Chapter 25 puts the lattice into the LP₀₂ mode, chapter 26 follows an optically thick cloud, and chapter 27 the dark states. Since 1.10.1 a good memory has an optical depth of 100.
+Chapters 22 and 28 change the lattice. One at 852 nm carries 1.3 times as many atoms into the core. Chapters 23 and 24 follow the atomic density and the tolerances. Chapter 25 puts the lattice into the LP₀₂ mode, chapter 26 follows an optically thick cloud, and chapter 27 the dark states. Since 1.10.1 a good memory has an optical depth of 100.
 
 ## 1.2.0 to 1.7.1
 

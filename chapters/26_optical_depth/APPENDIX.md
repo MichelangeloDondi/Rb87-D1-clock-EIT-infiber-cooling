@@ -28,9 +28,9 @@ W_0(\tau) = \frac{W(\tau, \tfrac{1}{4}) - W(\tau, 1)}{3}, \qquad W_\mathrm{p}(\t
 <!-- begin budget -->
 | Cloud | photons of the probe per ms | taken by a cold atom per ms | N_c | atoms for the optical depth 100 |
 |---|---|---|---|---|
-| D2 line, clock pair, second EOM tone | 1.0 × 10⁷ | 1.3 | 7.9 × 10⁶ | 2.8 × 10⁶ |
-| D2 line, stretched pair | 1.7 × 10⁶ | 0.65 | 2.7 × 10⁶ | 5.9 × 10⁵ |
-| D1 line, clock pair, no pump | 1.9 × 10⁷ | 0.40 | 4.7 × 10⁷ | 3.4 × 10⁶ |
+| D2 line, clock pair, second EOM tone | 1.0 × 10⁷ | 1.4 | 7.3 × 10⁶ | 2.8 × 10⁶ |
+| D2 line, stretched pair | 1.7 × 10⁶ | 0.67 | 2.6 × 10⁶ | 5.9 × 10⁵ |
+| D1 line, clock pair, no pump | 1.9 × 10⁷ | 0.43 | 4.3 × 10⁷ | 3.4 × 10⁶ |
 | D1 line, stretched pair | 5.0 × 10⁶ | 0.35 | 1.4 × 10⁷ | 5.7 × 10⁵ |
 <!-- end budget -->
 
@@ -40,6 +40,6 @@ W_0(\tau) = \frac{W(\tau, \tfrac{1}{4}) - W(\tau, 1)}{3}, \qquad W_\mathrm{p}(\t
 
 The cloud is cut into <!--v:slices-->200<!--/v--> slices of equal numbers of atoms and followed in steps of <!--v:step-->0.02<!--/v--> ms. In each step the slice takes the share 1 − exp(−k) of the light that enters it, with k the photons that its atoms take per unit time from a probe of the design over the photons in this probe. Its atoms see the mean power within the slice and gain the effective time f dt.
 
-⟨n⟩ of a slice is that of the clouds at a quarter, once and twice the power of the probe, at the effective time of the slice and linear in the logarithm of the power between them. A weaker probe is thus given the ⟨n⟩ at which it settles.
+⟨n⟩ of a slice is that of the clouds at a quarter, once and twice the power of the probe, at the effective time of the slice and linear in the logarithm of the power between them. From 7 ms on it is their mean between 7 and 15 ms, which fluctuates less. A weaker probe is thus given the ⟨n⟩ at which it settles.
 
 For a probe from both ends in turn each slice sees the mean of the two directions. The turns must be shorter than the few milliseconds of the cooling.

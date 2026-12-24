@@ -27,14 +27,15 @@ CLOUDS = ("D2 tone", "D1", "D2 stretched", "D1 stretched")
 COUNT = 1100
 TIMES_MS = np.array([0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0, 1.5, 2.0, 3.0, 5.0, 7.0, 10.0, 15.0])          # of the probe at its power
 POWERS = {1.0: 1.0, 0.25: 4.0, 2.0: 0.5}                           # of the probe over that of the design, and the factor of the times
+LATE_MS = (7.0, 15.0)                                              # the mean <n> of every trajectory between these times, at the power 1, gives <n> of the cold atoms
 
 
 def _part(job):
     name, power, numerics, pos, vel, levels, seeds = job
     sites = TR.sites_for(CL.dimmed(name, power), CL.design(name), numerics["nodes"], numerics["levels"], numerics["step_us"])
-    r = TR.follow(sites, pos, vel, levels, 1e3 * POWERS[power] * TIMES_MS, seeds, sublevels=[CL.home(name)] * len(pos), lower=True)
+    r = TR.follow(sites, pos, vel, levels, 1e3 * POWERS[power] * TIMES_MS, seeds, sublevels=[CL.home(name)] * len(pos), lower=True, window_us=tuple(1e3 * POWERS[power] * np.array(LATE_MS)))
     kept = np.isfinite(r["n"])
-    return r["n"], np.where(kept, r["photons_t"], np.nan), np.where(kept, r["lower_t"], np.nan)
+    return r["n"], np.where(kept, r["photons_t"], np.nan), np.where(kept, r["lower_t"], np.nan), r["window"][None, :]
 
 
 def budget(names=CLOUDS):
@@ -46,14 +47,15 @@ def budget(names=CLOUDS):
                 def compute():
                     cld = EN.cloud(COUNT, CAMPAIGN, numerics["levels"], "default")
                     res = pool.map(_part, [(name, power, numerics, cld.pos[c], cld.vel[c], cld.levels[c], TR.seeds("default", c, 1, CAMPAIGN)) for c in np.array_split(np.arange(len(cld)), WORKERS)], chunksize=1)
-                    n, photons, lower = (np.concatenate([q[i] for q in res], axis=1) for i in range(3))
-                    root = np.sqrt(np.isfinite(n).sum(axis=1))
-                    mean = lambda q: (np.nanmean(q, axis=1).tolist(), (np.nanstd(q, axis=1) / root).tolist())
-                    return dict(power=power, times_ms=(factor * TIMES_MS).tolist(), trapped=float(np.isfinite(n[-1]).mean()), **{k: v for key, q in (("n", n), ("photons", photons), ("lower", lower))
-                                                                                                                      for k, v in zip((key, key + "_sem"), mean(q))})
-                rows.append(keep.unit(UNITS, "budget_%s_%g" % (name.replace(" ", "_"), power), [CL.design(name).tolist(), COUNT, TIMES_MS.tolist(), power], compute))
+                    n, photons, lower, late = (np.concatenate([q[i] for q in res], axis=1) for i in range(4))
+                    mean = lambda q: [v.tolist() for v in TR.stratified(q, cld.atom, cld.weights, cld.counts)[:2]]          # every atom of the cloud with its weight
+                    (n_late,), (n_late_sem,) = mean(late)
+                    return dict(power=power, times_ms=(factor * TIMES_MS).tolist(), trapped=float(TR.stratified(n, cld.atom, cld.weights, cld.counts)[2][-1]), n_late=n_late, n_late_sem=n_late_sem,
+                                trajectories=len(cld), **{k: v for key, q in (("n", n), ("photons", photons), ("lower", lower)) for k, v in zip((key, key + "_sem"), mean(q))})
+                rows.append(keep.unit(UNITS, "budget_%s_%g" % (name.replace(" ", "_"), power), [CL.design(name).tolist(), COUNT, TIMES_MS.tolist(), power, list(LATE_MS), "weighted"], compute))
                 q = rows[-1]
-                print("%-13s probe %4g: <n> %.4f +- %.4f after %g ms, %.1f photons, %.1f of them from the light on F = 1" % (name, power, q["n"][-1], q["n_sem"][-1], q["times_ms"][-1], q["photons"][-1], q["lower"][-1]), flush=True)
+                print("%-13s probe %4g: <n> %.4f +- %.4f from %g ms to %g ms, %.3f still trapped, %.1f photons, %.1f of them from the light on F = 1" % (
+                    name, power, q["n_late"], q["n_late_sem"], factor * LATE_MS[0], factor * LATE_MS[1], q["trapped"], q["photons"][-1], q["lower"][-1]), flush=True)
             out[name] = rows
     before = O.load(RESULTS, "budget.json")["clouds"] if os.path.exists(os.path.join(RESULTS, "budget.json")) else {}
     O.save(RESULTS, "budget.json", dict(count=COUNT, clouds={**before, **out}))
@@ -99,7 +101,7 @@ def headline():
     warm = plots.march(d, name, plots.DEPTH / plots.depth_per_atom(name))[2][-1]
     n = float(warm.mean())
     q = plots.at_power(d, name, 1.0)
-    O.save(RESULTS, "headline.json", dict(n_10ms=n, sem=n * q["n_sem"][-1] / q["n"][-1] / np.sqrt(3), P0_10ms=1 / (1 + n), label="%s, depth 100", start="default",
+    O.save(RESULTS, "headline.json", dict(n_10ms=n, sem=n * q["n_late_sem"] / q["n_late"], P0_10ms=1 / (1 + n), label="%s, depth 100", start="default",
                                           what="D2 line, second tone on the EOM, the mean over a cloud of the optical depth 100 after 20 ms",
                                           first=float(warm[0]), last=float(warm[-1]), more_d1=plots.crossing(d, "D1")[0] / plots.crossing(d, name)[0]))
 

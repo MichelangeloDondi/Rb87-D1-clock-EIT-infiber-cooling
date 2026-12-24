@@ -513,17 +513,15 @@ def last_chapters_content(root):
 
 
 def best_content(root):
-    """the values of the section Results of the README: <n> after 10 ms of the five configurations of core.overview.BEST, the field of the stretched pair of the D1 line (G), and <n> of the design to
-    build now in the lattice of chapter 22"""
-    from . import optimize as O
-    read = lambda chapter, file: O.load(os.path.join(places.folder(root, chapter), "results"), file)
+    """the values of the section Results of the README: <n> between 7 and 10 ms of the five configurations of core.overview.BEST, the field of the stretched pair of the D1 line (G), and <n> of the design
+    to build now in the lattice of chapter 22"""
+    from . import optimize as O, overview
     if not all(c in places.numbered(root) for c in ("12_pump_laser", "13_second_drive", "17_stretched_pair", "22_trapping_wavelength")):
         return {}
-    row = lambda rows, name: next(r for r in rows if r["name"] == name)["n_10ms"]
-    pairs = read("17_stretched_pair", "final.json")["pairs"]
-    n = dict(tone=row(read("13_second_drive", "final.json")["lines"]["D2"]["rows"], "second tone on the EOM"), d1=read("10_trajectories", "optimum.json")["n_10ms"],
-             later=row(read("12_pump_laser", "final.json")["lines"]["D1"]["rows"], "pump, clock field"), d1_pair=pairs["along"]["home"]["n_10ms"], other=read("22_trapping_wavelength", "headline.json")["n_10ms"])
-    return dict({"best_" + k: "%.3f" % v for k, v in n.items()}, best_field_d1="%.0f" % abs(pairs["along"]["x"][6]))
+    n = {k: q["n"] for k, q in overview.best_configurations(root).items()}
+    read = lambda chapter, file: O.load(os.path.join(places.folder(root, chapter), "results"), file)
+    return dict(best_tone="%.3f" % n["D2 tone"], best_d2_pair="%.3f" % n["D2 stretched"], best_d1="%.3f" % n["D1"], best_later="%.3f" % n["D1 laser"], best_d1_pair="%.3f" % n["D1 stretched"],
+                best_other="%.3f" % read("22_trapping_wavelength", "headline.json")["n_10ms"], best_field_d1="%.0f" % abs(read("17_stretched_pair", "final.json")["pairs"]["along"]["x"][6]))
 
 
 def purity_clouds(root):
@@ -1299,7 +1297,7 @@ def headline_content(root):
         design = next(r for r in O.load(os.path.join(places.folder(root, "13_second_drive"), "results"), "final.json")["lines"]["D2"]["rows"] if r["name"] == "second tone on the EOM")
         home = q["home"]
         values.update(st_field_D2="%.0f" % abs(q["x"][6]), st_angle_D2="%.0f" % q["x"][7],
-                      st_gain_D2="%.1f" % (design["n_window"] / home["n_window"]), st_round_D2="%.3f" % home["n_10ms"])
+                      st_gain_D2="%.1f" % (design["n_window"] / home["n_window"]))
         if os.path.exists(os.path.join(path, "impure.json")):
             values["st_same_dB"] = "%.0f" % same_purity_dB(root)
         impure = [r["n_window"] for r in O.load(path, "tolerance.json")["pairs"]["D2 along"] if r["extinction_dB"] == 20.0]

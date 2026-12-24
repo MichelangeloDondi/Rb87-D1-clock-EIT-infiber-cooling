@@ -156,13 +156,14 @@ class Collisions:
 
     def __init__(self, partners, seed):
         self.partners, self.rng, self.count, self.z0_um = partners, np.random.default_rng((23,) + tuple(int(q) for q in seed)), 0, None
-        self.time_us = 0.0
+        self.time_us, self.each = 0.0, None                        # the collisions of each trajectory
 
     def step(self, sites, psi, node, pos, vel, alive, dt, block=None):
         """one time step dt (us): the atoms that collide get a new axial state in psi and a new transverse velocity in vel. Returns the atoms that leave the levels kept"""
         from .orbits import KIN
         M, q = len(psi), self.partners.at(self.time_us) if hasattr(self.partners, "at") else self.partners
         self.time_us += dt
+        self.each = np.zeros(M, int) if self.each is None else self.each
         if self.z0_um is None:                                     # the zero-point amplitude of each site, eta_t / k_t of core.motion.Lattice
             self.z0_um = np.array([nd["motion"].eta_t for nd in sites.nodes]) / (2 * np.pi / (config.TRAP_WAVELENGTH_NM * 1e-3))
         other = q.speed * self.rng.standard_normal((M, 2))
@@ -188,4 +189,5 @@ class Collisions:
             psi[k] = (new * np.sqrt(before / after)).ravel()
             vel[k] = after_v
             self.count += 1
+            self.each[k] += 1
         return lost
