@@ -315,21 +315,7 @@ def _job(args):
         states = EN.sublevels(state, each, campaign)
         seeds = [(17, *seed, i, TR.campaign_code(campaign)) for i in range(each)]
         job = (p, x, numerics, pos, vel, level, times, seeds, states)
-        try:
-            return kept, EN._job(job)
-        except ValueError as error:                                # a sublevel emptied so fast that the excited amplitudes cannot follow the ground ones within a step
-            if "do not decay within a step" not in str(error):
-                raise
-        fast = TR.SlavedSites
-        TR.SlavedSites = TR.CoherentSites                          # the same model with every eigenvector of the excited sublevels
-        try:
-            q = EN._job(job)
-        finally:
-            TR.SlavedSites = fast
-        ground = sum(g is not None for g in q["names"])            # the ground sublevels come first. The excited ones hold nothing in the record of the fast model
-        if any(g is None for g in q["names"][:ground]):
-            raise ValueError("the ground sublevels do not come first")
-        return kept, dict(q, names=q["names"][:ground], joint=q["joint"][:, :ground])
+        return kept, EN._job(job)
 
 
 def evaluate(points, count, campaign, pool, numerics, batches=10, state=(1, -1), start="default", keep=False):

@@ -140,7 +140,7 @@ The lattice repels the excited state, whose polarizability at 1064 nm is negativ
 
 ### Several atoms in a site
 
-The clouds of chapters 8 to 22 hold one atom in each site, which describes up to about a thousand atoms in a cloud of 1.1 mm rms length. With 10⁴ atoms each has <!--v:dn_partners-->1.4<!--/v--> partners on average, and the collisions raise ⟨n⟩ of the design to build now to <!--v:dn_tone-->0.051<!--/v--> ([chapter 23](../chapters/23_density/README.md)).
+The clouds of chapters 8 to 22 hold one atom in each site, which describes up to a thousand atoms in a cloud of 1.1 mm rms length. With 10⁴ atoms each has <!--v:dn_partners-->1.4<!--/v--> partners on average, and the collisions raise ⟨n⟩ of the design to build now to <!--v:dn_tone-->0.051<!--/v--> ([chapter 23](../chapters/23_density/README.md)).
 
 ### The field
 
@@ -148,7 +148,7 @@ Chapters 6 and 7 hold the field constant during each 10 ms of cooling, which des
 
 ### The motion across the core
 
-The axial state of a moving atom keeps the amplitude of each level as the depth of its site changes. This assumes that the change is adiabatic between two emissions.
+The axial state of a moving atom keeps the amplitude of each level as the depth of its site changes. This assumes an adiabatic change between two emissions.
 
 ### The spectrum of the EOM
 
@@ -156,7 +156,7 @@ Added as incoherent tones, the further lines of the EOM change ⟨n⟩ on the ax
 
 ## Small omitted effects
 
-An atom scatters <!--v:lattice_photons-->0.02<!--/v--> photons of the lattice in 10 ms. Tunneling between sites stays below <!--v:tunneling-->10⁻¹⁴<!--/v--> Hz. The tensor light shift of the ground level is at most <!--v:tensor_Hz-->6<!--/v--> Hz. The radial force of the cooling light is <!--v:light_force-->2.4 × 10⁻⁴<!--/v--> of that of the lattice on an atom in |1,−1⟩ ([`tools/estimates.py`](../tools/estimates.py)).
+An atom scatters <!--v:lattice_photons-->0.02<!--/v--> photons of the lattice in 10 ms ([chapter 28](../chapters/28_lattice_map/README.md#the-photons-of-the-lattice)). Tunneling between sites stays below <!--v:tunneling-->10⁻¹⁴<!--/v--> Hz. The tensor light shift of the ground level is at most <!--v:tensor_Hz-->6<!--/v--> Hz. The radial force of the cooling light is <!--v:light_force-->2.4 × 10⁻⁴<!--/v--> of that of the lattice on an atom in |1,−1⟩ ([`tools/estimates.py`](../tools/estimates.py)).
 
 ## References
 

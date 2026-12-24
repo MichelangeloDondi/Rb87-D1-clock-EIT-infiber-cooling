@@ -464,6 +464,18 @@ def wavelength_content(root):
     return dict(tw_nm="%.0f" % rows[0]["wavelength_nm"], tw_power="%.2f" % rows[0]["power_W"], tw_tone="%.3f" % tone["n_window"])
 
 
+def lattice_content(root):
+    """the values of chapter 28 that other pages quote: <n> and the atoms of the core in the axial ground level of the design to build now, in the lattice of the study and in the coldest one"""
+    from . import lattice_maps as L, optimize as O
+    path = os.path.join(places.folder(root, "28_lattice_map"), "results")
+    if not os.path.exists(os.path.join(path, "lattices.json")):
+        return {}
+    rows, n = O.load(path, "lattices.json")["clouds"]["D2 tone"], lambda q: L.best(q)["n_window"]
+    study, low = next(q for q in rows if (q["wavelength_nm"], q["power_W"]) == (1064.0, 0.5)), min(rows, key=n)
+    return dict(lm_study=two_figures(n(study)), lm_study_share="%.0f" % (100 * L.share(study)), lm_low=two_figures(n(low)), lm_low_nm="%.0f" % low["wavelength_nm"], lm_low_W="%g" % low["power_W"],
+                lm_low_share="%.0f" % (100 * L.share(low)))
+
+
 def density_content(root):
     """the values of chapter 23 that other pages quote: <n> of the design to build now in a cloud of 10^4 atoms and their mean number of partners in a site, and the range of what a partner
     adds to <n>"""
@@ -628,22 +640,22 @@ PARTS = (
      ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization")),
     ("Part V. The cloud in the laboratory",
      "What a Raman pulse reads, and how the clouds depend on the light, the field and the loading of an apparatus.",
-     ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature", "19_guided_mode", "20_transport", "21_anti_trapping",
-      "22_trapping_wavelength", "23_density", "24_tolerances", "25_lp02_lattice", "26_optical_depth", "27_dark_states")),
-    ("Part VI. Additional coupling mechanisms",
-     "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits, from the interference of the "
-     "decay channels to the scattering of the lattice light.",
+     ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature", "19_guided_mode", "20_transport", "21_anti_trapping")),
+    ("Part VI. The lattice, the density and the tolerances",
+     "Lattices of other wavelengths and powers, clouds of many atoms, and what an apparatus with errors reaches.",
+     ("22_trapping_wavelength", "23_density", "24_tolerances", "25_lp02_lattice", "26_optical_depth", "27_dark_states", "28_lattice_map")),
+    ("Part VII. Additional coupling mechanisms",
+     "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.",
      (("Interference of the decay channels", "decay_interference"),
-      ("The other sidebands of the EOM", "modulator_sidebands"),
-      ("Photon scattering from the lattice", "lattice_scattering"))),
-    ("Part VII. Engineering the light and the trap",
+      ("The other sidebands of the EOM", "modulator_sidebands"))),
+    ("Part VIII. Engineering the light and the trap",
      "Each chapter changes one element of the apparatus, first the light and then the trap.",
      (("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
       ("Probe and control separated before the fiber", "separated_probe_control"),
       ("Fiber with a 10 µm mode", "fiber_10um"))),
-    ("Part VIII. Alternative cooling schemes and subsequent manipulation",
+    ("Part IX. Alternative cooling schemes and subsequent manipulation",
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
      (("Swapped roles of the control and the probe", "swapped_roles"),
@@ -1281,7 +1293,7 @@ def headline_content(root):
     if os.path.exists(os.path.join(path, "clouds.json")):
         percent = {n: (100 * q["change"] / q["plain"]["n_window"], 100 * q["change_sem"] / q["plain"]["n_window"]) for n, q in O.load(path, "clouds.json")["clouds"].items()}
         values.update(an_design="%s ± %.0f" % (signed(percent["D2 tone"][0], 0), percent["D2 tone"][1]), an_most="%.0f" % max(abs(c) for c, _ in percent.values()))
-    values.update({k: v for k, v in wavelength_content(root).items() if k != "tw_power"})
+    values.update(lattice_content(root))
     path = os.path.join(root, "images", "optics.json")             # the optics of the cooling light on the axis, docs/OPTICS.md
     if os.path.exists(path):
         op_values, op_blocks = optics_content(path)

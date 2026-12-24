@@ -1,0 +1,20 @@
+{
+ "fig1_photons": {
+  "../results/photons.json": "8d10cf5078fc7b2b02f46f97e76d4a8217f554d95eea1a25573adf84c4cd61a3"
+ },
+ "fig2_design": {
+  "../results/lattices.json": "36803867a188fb157df5cdcde2a21789ec5f4324b238d711961e6380b150bb6b"
+ },
+ "fig3_others": {
+  "../results/lattices.json": "36803867a188fb157df5cdcde2a21789ec5f4324b238d711961e6380b150bb6b"
+ },
+ "fig4_shifts": {
+  "../results/shifts.json": "3bb131bb5dc77c3b851e86ff7cd11dc852c8e1d0b5c4e2d095e32ac9f7e153fd"
+ },
+ "fig5_settings": {
+  "../results/anchors.json": "0cf4d744dd3692fe16b7fcb333999b61afc4c1fde874e747aa1c1d3bd0e438ae"
+ },
+ "fig6_longer": {
+  "../results/longer.json": "a34957b1a5717c2c3a01279c4e793323461dcb1a1c5edb03d06dea10e16d7c01"
+ }
+}

@@ -53,6 +53,13 @@ gap = np.abs(whole["n"] - slaved["n"])
 report("the moving cloud: slaving the excited amplitudes keeps <n> of each trajectory after 40 us within 1e-3, and nearly every photon after 400 us",
        np.nanmedian(gap[0]) < 1e-3 and np.mean(whole["photons"] == slaved["photons"]) > 0.75,
        "median %.1e, %.2f of %d trajectories with equal photon numbers" % (np.nanmedian(gap[0]), np.mean(whole["photons"] == slaved["photons"]), len(c)))
+kinds, shapes = [], []                                          # with a step too short for the excited amplitudes to follow, sites_for keeps every eigenvector
+for step_us in (2.0, 0.2):
+    q = EN._job((p, X_D2, dict(nodes=4, levels=8, step_us=step_us), cld.pos[c[:6]], cld.vel[c[:6]], cld.levels[c[:6]], np.array([4.0]), TR.seeds("default", c[:6], 1, "slaved"), None))
+    kinds.append(type(next(iter(TR._SITES.values()))).__name__)
+    shapes.append(q["joint"].shape[1:])
+report("where the excited amplitudes cannot follow within a step a batch keeps every eigenvector, and its record holds the same eight ground sublevels", kinds == ["SlavedSites", "CoherentSites"]
+       and shapes == [(8, 8)] * 2, "%s and %s" % tuple(kinds))
 # the joint record: the state of each trajectory resolved in sublevel and axial level at once
 kept = np.isfinite(whole["n"][-1])
 report("the joint record holds the populations of the sublevels and those of the axial levels, and all of the state",

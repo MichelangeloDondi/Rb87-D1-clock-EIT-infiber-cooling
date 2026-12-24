@@ -512,7 +512,7 @@ def registers_figure(root):
     save(fig, os.path.join(root, "images"), "registers", [os.path.join(places.folder(root, "10_trajectories"), "results", "optimum.json"),
                                                           os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")])
 
-STEPS = (("atoms in the\nlattice above\nthe fiber", "shown", ""), ("atoms carried\ninto the core", "test", ""), ("axial\nground level", "model", "⟨n⟩ = %.2g"), ("the whole\ncloud as cold\nas on the axis", "planned", "Parts VI, VIII"),
+STEPS = (("atoms in the\nlattice above\nthe fiber", "shown", ""), ("atoms carried\ninto the core", "test", ""), ("axial\nground level", "model", "⟨n⟩ = %.2g"), ("the whole\ncloud as cold\nas on the axis", "planned", "Parts VII, IX"),
          ("radial\ncooling", "planned", "LP11, LP21 modes"), ("long-lived\nclock pair", "planned", "field ramp\nto %.2f G"), ("storage of\na photon", "planned", ""))
 
 def steps_figure(root):
@@ -990,7 +990,9 @@ def _seven():
 CONFIGURATIONS = {"D2 tone": ("clock pair, D2 line, second EOM tone", dict(color=INK["D2"], marker="s", ls=style.DASHED, mfc="white")),
                   "D1": ("clock pair, D1 line, no pump", dict(color=style.INK, marker="D", ls=style.DASHED, mfc="white")),
                   "D2 stretched": ("stretched pair, D2 line", dict(color=INK["D2"], marker="s", ls="-")),
-                  "D1 stretched": ("stretched pair, D1 line", dict(color=style.OKABE_ITO["vermilion"], marker="o", ls="-"))}
+                  "D1 stretched": ("stretched pair, D1 line", dict(color=style.OKABE_ITO["vermilion"], marker="o", ls="-")),
+                  "D2 further line": ("stretched pair, D2 line, one more weak line", dict(color=INK["D2"], marker="v", ls=style.DOTTED))}
+FURTHER_MHZ = 0.8                         # the Rabi frequency of the further weak line of chapter 27 in the last of these
 
 def configurations(root):
     """{condition: {configuration: [(value, <n> between 7 and 10 ms, its standard error)]}} with every setting held at the design, for the error of the field (G), the extinction
@@ -1028,6 +1030,9 @@ def configurations(root):
                 rows = _load(root, "17_stretched_pair", "lattice.json")["pairs"].get(pair, [])
                 if rows:
                     add("lattice", name, [(r["power_W"], r["held"]) for r in rows] + [(0.5, home[name])])
+    if have("27_dark_states", "impure.json"):
+        rows = [r for r in _load(root, "27_dark_states", "impure.json")["clouds"] if (r["case"], r["rabi_MHz"]) == ("with a further line", FURTHER_MHZ) and r["dB"] in (None, 20.0, 10.0)]
+        add("purity", "D2 further line", [(r["dB"], r["cloud"]) for r in rows])
     if have("18_initial_temperature", "starts.json"):
         for name, rows in _load(root, "18_initial_temperature", "starts.json")["clouds"].items():
             if name in CONFIGURATIONS:
@@ -1046,8 +1051,8 @@ def comparison_figure(root):
     import config
     d = configurations(root)
     shown = [k for k in CONDITIONS if d[k]]
-    fig, axs = style.figure("two", 11.4, nrows=2, ncols=3, sharey=True)
-    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.10, top=0.89, wspace=0.10, hspace=0.42)
+    fig, axs = style.figure("two", 11.8, nrows=2, ncols=3, sharey=True)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.095, top=0.865, wspace=0.10, hspace=0.42)
     for ax in list(axs.flat)[len(shown):]:
         ax.remove()
     cells, first = list(axs.flat)[:len(shown)], list(axs[:, 0])
@@ -1073,9 +1078,30 @@ def comparison_figure(root):
     names = [n for n in CONFIGURATIONS if n in handles]
     fig.legend([handles[n] for n in names], [CONFIGURATIONS[n][0] for n in names], frameon=False, handlelength=2.2, loc="upper center", ncol=2, columnspacing=1.8, **SMALL)
     files = [("13_second_drive", "field.json"), ("11_d2_line", "cloud_field.json"), ("14_polarization", "pump.json"), ("14_polarization", "plain.json"), ("16_light_powers", "light.json"),
-             ("16_light_powers", "power.json"), ("17_stretched_pair", "tolerance.json"), ("17_stretched_pair", "lattice.json"), ("18_initial_temperature", "starts.json"), ("19_guided_mode", "shares.json")]
+             ("16_light_powers", "power.json"), ("17_stretched_pair", "tolerance.json"), ("17_stretched_pair", "lattice.json"), ("18_initial_temperature", "starts.json"), ("19_guided_mode", "shares.json"), ("27_dark_states", "impure.json")]
     paths = [os.path.join(places.folder(root, c), "results", f) for c, f in files if c in places.numbered(root)]
     save(fig, os.path.join(root, "images"), "comparison", [p for p in paths if os.path.exists(p)])
+
+def lattice_figure(root):
+    """the two pairs on the D2 line over the wavelength and the power of the lattice (chapter 28): <n> of both, and the atoms of the core that end in the axial ground level of the clock pair"""
+    file = os.path.join(places.folder(root, "28_lattice_map"), "results", "lattices.json")
+    if not os.path.exists(file):
+        return
+    from . import lattice_maps as L, optimize as O
+    rows = O.load(os.path.dirname(file), "lattices.json")["clouds"]
+    fig, axs = style.figure("two", 7.2, ncols=3, sharey=True)
+    fig.subplots_adjust(left=0.07, right=0.845, bottom=0.155, top=0.825, wspace=0.08)
+    for ax, (name, what, title), letter in zip(axs, (("D2 tone", "n", "clock pair"), ("D2 stretched", "n", "stretched pair"), ("D2 tone", "share", "clock pair")), "abc"):
+        mesh = L.draw_map(ax, rows[name], what)
+        ax.set_title(title, fontsize=style.LABEL_PT, pad=4)
+        ax.set_xlabel("wavelength of the lattice (nm)")
+        style.panel(ax, letter, x=-0.02 if letter != "a" else -0.12, y=1.01)
+        if letter != "a":                                          # the scale of <n> beside that of the atoms
+            place = axs[-1].get_position()
+            L.bar(fig, mesh, what, cax=fig.add_axes([0.858 if letter == "b" else 0.945, place.y0, 0.012, place.height]))
+    axs[0].set_ylabel("power of each beam (W)")
+    L.key(fig, loc="upper center", ncol=3)
+    save(fig, os.path.join(root, "images"), "lattice", [file])
 
 def optics_figure(root):
     """the optics of the cooling light alone, panel (a) of the setup figure of the README"""
@@ -1087,6 +1113,6 @@ def optics_figure(root):
 
 def draw_all(root):
     """the figures of this module that the README and the pages of docs/ show"""
-    for draw in (designs_figure, clouds_figure, limits_figure, comparison_figure, cases_figure, start_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
+    for draw in (designs_figure, clouds_figure, limits_figure, comparison_figure, lattice_figure, cases_figure, start_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
                  optics_figure, mode_figure, isotopes_figure, loading_figure, approximations_figure, registers_figure, steps_figure, workflow_figure, cost_figure):
         draw(root)

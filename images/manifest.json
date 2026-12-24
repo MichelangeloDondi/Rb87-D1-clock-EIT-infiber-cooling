@@ -34,7 +34,8 @@
   "../chapters/24_tolerances/results/headline.json": "25ef166c8cad6d1aaca7f2d322cff72d6c65e31a8634a230b688c13160a2edb8",
   "../chapters/25_lp02_lattice/results/headline.json": "f25308d1d8d379758d0717745c51a3c4c92e225417431132286e0ba0e83a0dee",
   "../chapters/26_optical_depth/results/headline.json": "16a7fe6438bbd61e1177646844647846862241dfd9053d62aeb0932485ddcb41",
-  "../chapters/27_dark_states/results/headline.json": "e4948979ddccbfb4cb614364430f8e681f184d37abfeb9c6c5a05d4d89a1a3fa"
+  "../chapters/27_dark_states/results/headline.json": "e4948979ddccbfb4cb614364430f8e681f184d37abfeb9c6c5a05d4d89a1a3fa",
+  "../chapters/28_lattice_map/results/headline.json": "a0d0fef60f0bd4cb61ae652d6150864a1c60462c1e53377a4cfd1c66c26cd3be"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "b0f3ac1ed66cd78c087513e4375e367860fb2bcfd3357afebd683cd667872ec1",
@@ -59,7 +60,8 @@
   "../chapters/17_stretched_pair/results/lattice.json": "932882371bf82b92f81f122827766fb8162ce3989499d574a22bd836251cdce7",
   "../chapters/17_stretched_pair/results/tolerance.json": "5032c22e6e8194b28fa438b00b5e11aad8bbfec44b26a25b9645d11f0779ba1a",
   "../chapters/18_initial_temperature/results/starts.json": "1445f41ee21cfc1a0aec521057832c20e5c7366d2675d58f4aaa8b7b590f2c09",
-  "../chapters/19_guided_mode/results/shares.json": "3e118d308c3105e38fd004b7a712abf72411a0c9fabc36ea9cf7fc4618a91ecf"
+  "../chapters/19_guided_mode/results/shares.json": "3e118d308c3105e38fd004b7a712abf72411a0c9fabc36ea9cf7fc4618a91ecf",
+  "../chapters/27_dark_states/results/impure.json": "35a80e9d96fbfddfa53d386121433354e55d826ee84dcc3005b0751fc31c5c7c"
  },
  "concept": {
   "../chapters/07_f1_interference/results/optimum.json": "03b3221d1cc4ad2a049f874efc7f295e06b0fe8da0f335eeab7f4e227aded9f8",
@@ -98,6 +100,9 @@
   "../chapters/10_trajectories/results/previous.json": "cf11909a9171d654e713c14c054414bc62c00aba9e8d84283b87b14b2083101d"
  },
  "isotopes": {},
+ "lattice": {
+  "../chapters/28_lattice_map/results/lattices.json": "36803867a188fb157df5cdcde2a21789ec5f4324b238d711961e6380b150bb6b"
+ },
  "limits": {
   "../chapters/06_second_dark_state/results/optimum.json": "082f873a27d75c0b811a82a7859c0988fc13add839551d8f97f95e736593ddd1",
   "../chapters/07_f1_interference/results/field.json": "73775c2ceb4ccd76794593cf4effbc05993446b540adb5a1f994762b2ee82cf3",

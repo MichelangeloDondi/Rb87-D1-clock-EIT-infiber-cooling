@@ -16,7 +16,7 @@ EIT cooling was first demonstrated with a trapped ion. In a standing-wave dipole
 
 ## Numerical protocol
 
-Three comparisons follow, each from the results of Parts IV to VI. The first is the model of the cloud with every beam much larger than the cloud, the limit of free space along one axis. It isolates the cost of the guided mode. The second takes the experiments in fibers. The temperatures that each reports are converted to ⟨n⟩ at its own trap frequency. The third is the hardware that each method needs.
+Three comparisons follow, each from the results of Parts IV to VII. The first is the model of the cloud with every beam much larger than the cloud, the limit of free space along one axis. It isolates the cost of the guided mode. The second takes the experiments in fibers. The temperatures that each reports are converted to ⟨n⟩ at its own trap frequency. The third is the hardware that each method needs.
 
 One figure gathers ⟨n⟩ or the temperature, the cooling time and the survival of the published results and of this design. Each conversion is recomputed from the parameters of its own paper, and the free-space limit must approach the result for one atom on the axis at the same depth.
 

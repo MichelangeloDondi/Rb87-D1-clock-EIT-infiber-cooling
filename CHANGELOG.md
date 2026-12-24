@@ -2,13 +2,13 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
-## 1.12.0
+## 1.13.0
 
-Chapter 27 follows the dark states of four clouds and puts the control into a standing wave. One percent of it running back raises ⟨n⟩ of the design to build now from 0.034 to 0.082. Chapter 25 adds the stretched pairs and other modes beside LP₀₂. The phase step proposed in 1.11.0 is not enough.
+Chapter 28 maps four clouds over the wavelength and the power of the lattice, with the photons that the atoms scatter from it. The design to build now reaches ⟨n⟩ = 0.021 at 810 nm, against 0.034 at 1064 nm.
 
-## 1.11.0
+## 1.11.0 and 1.12.0
 
-Chapter 25 puts the lattice into the LP₀₂ mode, and chapter 26 follows both beams through an optically thick cloud. Chapter 24 names the field error behind its comparison of the two pairs.
+Chapter 25 puts the lattice into the LP₀₂ mode, chapter 26 follows both beams through an optically thick cloud, and chapter 27 follows the dark states. One percent of the control running back raises ⟨n⟩ of the design to build now from 0.034 to 0.082. The phase step proposed in 1.11.0 is not enough.
 
 ## 1.10.0 and 1.10.1
 

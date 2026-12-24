@@ -1,0 +1,66 @@
+{
+ "n_10ms": 0.02184086677516779,
+ "sem": 0.0018644319883024116,
+ "P0_10ms": 0.9791948084778679,
+ "label": "%s, best lattice",
+ "start": "default",
+ "what": "D2 line, second tone on the EOM, in the lattice of the map where it cools best",
+ "clouds": {
+  "D1 stretched": {
+   "study": {
+    "wavelength_nm": 1064.0,
+    "power_W": 0.5,
+    "depth_uK": 536.922776931213,
+    "n_window": 0.010627513583860219
+   },
+   "best": {
+    "wavelength_nm": 810.0,
+    "power_W": 0.25,
+    "depth_uK": 2213.2543035789777,
+    "n_window": 0.004431353122311389
+   }
+  },
+  "D1": {
+   "study": {
+    "wavelength_nm": 1064.0,
+    "power_W": 0.5,
+    "depth_uK": 536.922776931213,
+    "n_window": 0.01576510860843452
+   },
+   "best": {
+    "wavelength_nm": 810.0,
+    "power_W": 0.25,
+    "depth_uK": 2213.2543035789777,
+    "n_window": 0.00870716238463713
+   }
+  },
+  "D2 stretched": {
+   "study": {
+    "wavelength_nm": 1064.0,
+    "power_W": 0.5,
+    "depth_uK": 536.922776931213,
+    "n_window": 0.010048300409361149
+   },
+   "best": {
+    "wavelength_nm": 830.0,
+    "power_W": 0.25,
+    "depth_uK": 1180.5015231286318,
+    "n_window": 0.005364966855514972
+   }
+  },
+  "D2 tone": {
+   "study": {
+    "wavelength_nm": 1064.0,
+    "power_W": 0.5,
+    "depth_uK": 536.922776931213,
+    "n_window": 0.033596911571037114
+   },
+   "best": {
+    "wavelength_nm": 810.0,
+    "power_W": 0.125,
+    "depth_uK": 1106.6271517894888,
+    "n_window": 0.02132298636304987
+   }
+  }
+ }
+}

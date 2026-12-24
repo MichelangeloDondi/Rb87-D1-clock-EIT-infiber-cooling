@@ -84,7 +84,7 @@ The [planned chapter on ⁸⁵Rb](planned/39_rb85.md) weighs the simpler light a
 
 At 1064 nm narrow-linewidth lasers of several watts are relatively cheap, and the hollow-core fiber guides the light with little loss ([apparatus](APPARATUS.md)). The wavelength lies far to the red of both D lines. There the lattice light scatters little and shifts the two clock states almost equally.
 
-A lattice at <!--v:tw_nm-->852<!--/v--> nm holds the atoms as deep with <!--v:tw_power-->0.17<!--/v--> W per beam. The light shift of both lines is then about half as large, and the design to build now cools to ⟨n⟩ = <!--v:tw_tone-->0.022<!--/v--> once its settings are searched again ([chapter 22](../chapters/22_trapping_wavelength/README.md)). This is an improvement for a later apparatus. It needs another lattice laser, other dichroic mirrors and a fiber with a low loss at this wavelength.
+A lattice at <!--v:tw_nm-->852<!--/v--> nm holds the atoms as deep with <!--v:tw_power-->0.17<!--/v--> W per beam. The light shift of both lines is then about half as large, and the design to build now cools to ⟨n⟩ = <!--v:tw_tone-->0.022<!--/v--> once its settings are searched again ([chapter 22](../chapters/22_trapping_wavelength/README.md)). [Chapter 28](../chapters/28_lattice_map/README.md) maps the clouds over the wavelength and the power. This is an improvement for a later apparatus. It needs another lattice laser, other dichroic mirrors and a fiber with a low loss at this wavelength.
 
 ## Ground states
 
@@ -203,7 +203,7 @@ From chapter 4 on the model keeps the carrier and the upper first-order sideband
 \frac{P_n}{P} = J_n(\beta)^2
 ```
 
-of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/29_modulator_sidebands.md) adds them with their phases.
+of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/30_modulator_sidebands.md) adds them with their phases.
 
 ## Transverse magnetic field
 

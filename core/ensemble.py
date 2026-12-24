@@ -78,8 +78,12 @@ def _job(args):
     for (kind, g), (b, i) in sites.where.items():
         if kind == "ground":
             names[b * max(sites.n) + i] = g
+    if len(sites.n) == 1:                                      # one block that holds every coherence: its ground sublevels come first, and the record leaves out the excited ones
+        names = names[:sum(g is not None for g in names)]
+        if None in names:
+            raise ValueError("the ground sublevels do not come first")
     return dict(n=r["n"], window=r["window"], lost_us=r["lost_us"], cause=r["cause"], photons=r["photons"], P0=r["P0"], R=r["R"][-1],
-                joint=r["joint"], block=r["block"], names=names, cpu=time.process_time() - t)
+                joint=r["joint"][:, :len(names)] if len(sites.n) == 1 else r["joint"], block=r["block"], names=names, cpu=time.process_time() - t)
 
 
 def summary(cld, res, times):

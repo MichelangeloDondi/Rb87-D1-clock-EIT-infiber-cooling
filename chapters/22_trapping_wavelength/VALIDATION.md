@@ -42,7 +42,7 @@ The cloud at 1064 nm repeats that of its chapter with other random numbers.
 
 The searches follow 1,100 atoms in the block model, which is faster, in two rounds from the settings of 1064 nm. With 0.5 W per beam one more round starts from the settings found at the lower power. The chapter shows there the colder of the two clouds, with these settings or with those of 1064 nm. For the design to build now they are equally cold. The block model holds the diagonal part of the tensor light shift alone, which does not suffice on the D2 line in a deep lattice ([chapter 16](../16_light_powers/VALIDATION.md)). At the same settings it gives ⟨n⟩ = <!--v:block_deep-->0.028<!--/v--> and the whole shift <!--v:whole_deep-->0.043<!--/v-->, so that this search gains nothing.
 
-The photons that the atoms scatter from the lattice are counted ([Appendix B](APPENDIX.md#b-the-photons-scattered-from-the-lattice)) and not followed in the clouds.
+The photons that the atoms scatter from the lattice are counted ([Appendix B](APPENDIX.md#b-the-photons-scattered-from-the-lattice)) and not followed in these clouds. [Chapter 28](../28_lattice_map/README.md#the-photons-of-the-lattice) follows them.
 
 ## Reproduction
 

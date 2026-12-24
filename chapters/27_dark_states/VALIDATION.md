@@ -1,7 +1,7 @@
 # Chapter 27 validation
 
 <!-- begin nav -->
-[← 26. An optically thick cloud](../26_optical_depth/README.md) · [27. Dark states and standing waves](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 26. An optically thick cloud](../26_optical_depth/README.md) · [27. Dark states and standing waves](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [28. Wavelength and power of the lattice →](../28_lattice_map/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

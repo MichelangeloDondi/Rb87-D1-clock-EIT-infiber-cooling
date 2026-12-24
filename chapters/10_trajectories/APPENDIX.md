@@ -52,7 +52,7 @@ An atom is lost in three ways, each counted with its cause. It reaches the wall 
 
 ## D. Statistics
 
-The atoms of the cloud are the orbits and starting phases of chapter 9, with the weights w_a. Atom a receives N_a trajectories in proportion to w_a and at least two. Let S_aj be 1 while the trajectory j of atom a is still trapped and 0 after its loss. Let X_aj be its ⟨n⟩ while it is trapped and 0 after. The ⟨n⟩ of the cloud at the time t is the ratio of two stratified means [6],
+The atoms of the cloud are the orbits and starting phases of chapter 9, with the weights w_a. Atom a receives N_a trajectories in proportion to w_a and at least two. The later chapters quote the number of trajectories asked for. With at least two for each of the 768 atoms a cloud holds 2,705 of them when it asks for 2,200, and 1,824 when it asks for 1,100. Let S_aj be 1 while the trajectory j of atom a is still trapped and 0 after its loss. Let X_aj be its ⟨n⟩ while it is trapped and 0 after. The ⟨n⟩ of the cloud at the time t is the ratio of two stratified means [6],
 
 ```math
 \bar n(t) = \frac{1}{D}\sum_a w_a \bar X_a, \qquad D = \sum_a w_a \bar S_a, \qquad \sigma^2(t) = \sum_a \frac{w_a^2 s_a^2(Z)}{N_a}, \qquad Z_{aj} = \frac{X_{aj} - \bar n S_{aj}}{D}.

@@ -35,7 +35,7 @@ Every chapter imports its physics, its numerical methods, its figures and its ch
 
 ## Figures, pages and checks
 
-- [`figures.py`](figures.py) and [`overview.py`](overview.py): the figures, each with a record of the results it was drawn from.
+- [`figures.py`](figures.py), [`overview.py`](overview.py) and [`lattice_maps.py`](lattice_maps.py): the figures, each with a record of its results.
 - [`level_scheme.py`](level_scheme.py) and [`style.py`](style.py): the level schemes and the style, which refuse a figure that breaks a rule.
 - [`pages.py`](pages.py), [`prose.py`](prose.py) and [`places.py`](places.py): the generated numbers of the pages, the limits of the prose and the folders of the chapters.
 - [`chapter.py`](chapter.py) and [`checks.py`](checks.py): the checks that every chapter shares.

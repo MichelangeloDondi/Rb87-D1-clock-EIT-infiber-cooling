@@ -9,7 +9,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-LATTICE, POWER, START, CASE = "LATTICE_NM", "LATTICE_POWER_W", "START_UK", "LATTICE_CASE"
+LATTICE, POWER, START, CASE, SHIFTS = "LATTICE_NM", "LATTICE_POWER_W", "START_UK", "LATTICE_CASE", "LATTICE_SHIFTS_NM"
 
 
 def enter(config):
@@ -20,6 +20,16 @@ def enter(config):
         config.TRAP_POWER_W = float(os.environ[POWER])
     if os.environ.get(START):
         config.STARTS = dict(config.STARTS, default=tuple(float(q) for q in os.environ[START].split("/")))
+    if os.environ.get(SHIFTS):
+        shifts_of(float(os.environ[SHIFTS]))
+
+
+def shifts_of(wavelength_nm):
+    """gives the levels 5P in the lattice of this process the light shifts, relative to its depth, that they have in a lattice of another wavelength (nm)"""
+    from . import polarizability as PZ
+    there, here = PZ.at(wavelength_nm), PZ.at()
+    mixed = PZ.Alpha(*[a * here.S / there.S for a in there])
+    PZ.at = lambda wavelength_nm=None: mixed
 
 
 def case():
@@ -36,7 +46,8 @@ class Serial:
 
 
 def farm(script, jobs, workers, stage="case"):
-    """the outputs of the jobs, each (wavelength in nm, power in W, start as "200/30" or None, inputs that json writes), from processes of script that run the stage. The last line that a
+    """the outputs of the jobs, each (wavelength in nm, power in W, start as "200/30" or None, inputs that json writes), from processes of script that run the stage. The input shifts_nm gives a
+    lattice the light shifts of another wavelength (shifts_of). The last line that a
     process prints is its output, and the lines before it are shown. The other jobs go on when one fails, and the failure is raised at the end"""
     folder, failed = os.path.dirname(os.path.abspath(script)), []
 
@@ -45,6 +56,8 @@ def farm(script, jobs, workers, stage="case"):
         env = dict(os.environ, **{LATTICE: repr(float(nm)), POWER: repr(float(power_W)), CASE: json.dumps(inputs)})
         if start:
             env[START] = start
+        if inputs.get("shifts_nm"):
+            env[SHIFTS] = repr(float(inputs["shifts_nm"]))
         r = subprocess.run([sys.executable, os.path.abspath(script), stage], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=folder, env=env)
         lines = r.stdout.strip().splitlines()
         if r.returncode or not lines:

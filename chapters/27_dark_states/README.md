@@ -1,7 +1,7 @@
 # 27. Dark states and standing waves
 
 <!-- begin nav -->
-[← 26. An optically thick cloud](../26_optical_depth/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 26. An optically thick cloud](../26_optical_depth/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [28. Wavelength and power of the lattice →](../28_lattice_map/README.md)
 <!-- end nav -->
 
 An atom cools until it reaches the dark state of its pair in the axial ground level. Another state that the light hardly excites would hold the atom with its quanta. A reflection would turn the control into a standing wave, whose intensity differs from site to site. This chapter looks for both in the four clouds of the study.

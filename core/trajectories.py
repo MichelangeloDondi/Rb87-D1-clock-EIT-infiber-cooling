@@ -855,6 +855,10 @@ class CoherentSites(Sites):
         return 0, new, float(self.u[k])
 
 
+class Unslaved(ValueError):
+    """raised by SlavedSites where a tone empties a ground sublevel about as fast as the excited ones decay, so that the excited amplitudes do not follow the ground ones"""
+
+
 class SlavedSites(CoherentSites):
     """the CoherentSites with the excited amplitudes slaved to the ground ones. The excited sublevels decay within tens of nanoseconds, much faster than
     a step, so that after a short transient the state lies in the span of the slow eigenvectors R of the effective Hamiltonian, one for each ground
@@ -873,7 +877,7 @@ class SlavedSites(CoherentSites):
             order = np.argsort(-lam.imag)                                    # Im(lambda) = -decay / 2: the slow ones first
             slow, gap = np.sort(order[:n * Nj]), lam.imag[order[n * Nj - 1]] - lam.imag[order[n * Nj]]
             if gap * self.step < 10:
-                raise ValueError("the excited sublevels do not decay within a step")
+                raise Unslaved("the excited sublevels do not decay within a step")
             R = S[:, slow]
             Rg, Re = R[:n * Nj], R[n * Nj:]
             inv = np.linalg.inv(Rg)
@@ -941,14 +945,19 @@ _SITES = {}
 
 
 def sites_for(problem, x, nodes=NODES, levels=OB.LEVELS, step_us=STEP_US):
-    """the Sites of the settings x for the problem, kept for the last settings and problem (problem_identity) used in this process"""
+    """the Sites of the settings x for the problem, kept for the last settings and problem (problem_identity) used in this process: with every coherence they are SlavedSites, or
+    CoherentSites, with every eigenvector of the excited sublevels, where the excited amplitudes cannot follow the ground ones (Unslaved)"""
     key = (problem_identity(problem), tuple(np.round(np.asarray(x, float), 12)), nodes, levels, step_us)
     if key not in _SITES:
         _SITES.clear()
         kind = SlavedSites if getattr(problem, "tensor", "diagonal") == "full" or getattr(problem, "coherent", False) else Sites
         if getattr(problem, "beat", None):                                   # two tones on the acousto-optic modulator, imported here since core.beat imports this module
             from .beat import BeatSites as kind
-        _SITES[key] = kind(problem, problem.settings(np.asarray(x)), nodes, levels, step_us)
+        inputs = problem, problem.settings(np.asarray(x)), nodes, levels, step_us
+        try:
+            _SITES[key] = kind(*inputs)
+        except Unslaved:
+            _SITES[key] = CoherentSites(*inputs)
     return _SITES[key]
 
 

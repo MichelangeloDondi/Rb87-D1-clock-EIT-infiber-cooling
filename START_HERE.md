@@ -6,7 +6,7 @@ This guide shows how to read the study, run it and change it. It assumes familia
 
 <img src="images/chapters.png" alt="The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum" width="760">
 
-*__README, Fig. 14. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK.*
+*__README, Fig. 15. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK.*
 
 1. The [README](README.md) gives the designs, the apparatus and the results.
 2. The [theory](theory/README.md) derives EIT sideband cooling step by step, from the two-level atom to the D1 line of ⁸⁷Rb. It is written as a course.
