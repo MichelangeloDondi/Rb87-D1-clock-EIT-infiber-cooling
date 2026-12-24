@@ -6,7 +6,7 @@
 
 The chapters before follow one atom at a time. A cloud of 10⁴ atoms puts several of them in one site, where they collide. All of them also share the light of a probe of a few nanowatts. This chapter computes both effects for up to 10⁵ atoms.
 
-The collisions raise ⟨n⟩ in proportion to the number of atoms. The atoms captured from the molasses form a cloud of <!--v:length-->1.1<!--/v--> mm rms length. With 10⁴ of them an atom has <!--v:partners_1e4-->1.4<!--/v--> partners in its site on average. The design to build now then reaches <!--v:n1e4_d2_tone-->0.041<!--/v--> in place of <!--v:n0_d2_tone-->0.027<!--/v-->, and the stretched pair on the same line <!--v:n1e4_d2_stretched-->0.017<!--/v--> in place of <!--v:n0_d2_stretched-->0.010<!--/v-->. The hot atoms absorb a part of the probe, which delays the last atoms by at most <!--v:delay_d2_stretched-->0.15<!--/v--> ms. A longer cloud has fewer collisions at the same optical depth.
+The collisions raise ⟨n⟩ in proportion to the number of atoms. The atoms captured from the molasses form a cloud of <!--v:length-->1.1<!--/v--> mm rms length. With 10⁴ of them an atom has <!--v:partners_1e4-->1.4<!--/v--> partners in its site on average. The design to build now then reaches <!--v:n1e4_d2_tone-->0.041<!--/v--> in place of <!--v:n0_d2_tone-->0.027<!--/v-->, and the stretched pair on the same line <!--v:n1e4_d2_stretched-->0.017<!--/v--> in place of <!--v:n0_d2_stretched-->0.010<!--/v-->. The hot atoms absorb a part of the probe, which delays the last atoms by at most <!--v:delay_d2_stretched-->0.16<!--/v--> ms. A longer cloud has fewer collisions at the same optical depth.
 
 ## The number of atoms in a site
 
@@ -56,7 +56,7 @@ Few atoms carry this occupation. With ten partners <!--v:P10_d2_tone-->95<!--/v-
 
 *__Fig. 23.3. The probe in a dense cloud.__ (a) The photons that an atom scatters until the time t. (b) The power of the probe behind the atoms over that in front of them for the two clouds of the D2 line, from Eq. (23.4).*
 
-The probe carries <!--v:P_d2_tone-->2.6<!--/v--> nW in the design to build now, <!--v:flux_d2_tone-->1.0 × 10⁷<!--/v--> photons in 1 ms. In the stretched pair on the D2 line it carries <!--v:P_d2_stretched-->0.4<!--/v--> nW. A hot atom there scatters <!--v:first_d2_stretched-->1.4<!--/v--> photons in the first 0.1 ms, so that 10⁴ hot atoms take up to <!--v:taken_d2_stretched-->9<!--/v--> percent of the probe.
+The probe carries <!--v:P_d2_tone-->2.6<!--/v--> nW in the design to build now, <!--v:flux_d2_tone-->1.0 × 10⁷<!--/v--> photons in 1 ms. In the stretched pair on the D2 line it carries <!--v:P_d2_stretched-->0.4<!--/v--> nW. A hot atom there scatters <!--v:first_d2_stretched-->1.6<!--/v--> photons in the first 0.1 ms, so that 10⁴ hot atoms take up to <!--v:taken_d2_stretched-->10<!--/v--> percent of the probe.
 
 A cold atom is in the dark state and scatters fewer photons. The cloud therefore becomes more transparent as it cools, first at the side where the probe enters. Behind x atoms the light has acted for the effective time τ at full power, with
 
@@ -64,7 +64,7 @@ A cold atom is in the dark state and scatters fewer photons. The cloud therefore
 \int_\tau^t \frac{dt'}{G(t')} = \frac{x}{\Phi}, \qquad (23.4)
 ```
 
-where Φ is the number of photons of the probe per unit time and G(t) the number that an atom scatters until t (Fig. 23.3a, [Appendix C](APPENDIX.md#c-the-probe-through-the-cloud)). The last atoms therefore wait for about NG/Φ. After 10 ms this delay is at most <!--v:delay_d2_tone-->0.05<!--/v--> ms for 10⁴ atoms with the design to build now and <!--v:delay_d2_stretched-->0.15<!--/v--> ms with the stretched pair. Even with 10⁵ atoms it stays below <!--v:delay_most-->2<!--/v--> ms, so that all the atoms are cold after 10 ms.
+where Φ is the number of photons of the probe per unit time and G(t) the number that an atom scatters until t (Fig. 23.3a, [Appendix C](APPENDIX.md#c-the-probe-through-the-cloud)). The last atoms therefore wait for about NG/Φ. After 10 ms this delay is at most <!--v:delay_d2_tone-->0.05<!--/v--> ms for 10⁴ atoms with the design to build now and <!--v:delay_d2_stretched-->0.16<!--/v--> ms with the stretched pair. Even with 10⁵ atoms it stays below <!--v:delay_most-->2<!--/v--> ms, so that all the atoms are cold after 10 ms.
 
 The scattered photons leave the core sideways. In a cloud of 10⁴ atoms another atom absorbs at most <!--v:second-->3<!--/v--> percent of them ([Appendix D](APPENDIX.md#d-the-scattered-photons)).
 

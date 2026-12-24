@@ -2,13 +2,17 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 1.16.1
+
+Chapter 23 weights its atoms in the light of the probe. The last of 10⁴ atoms wait for at most 0.16 ms (0.15 ms before).
+
 ## 1.16.0
 
-Chapter 31 cools ⁸⁵Rb in the lattice of the study, and the results section of the README holds its clouds. `config.ISOTOPE` selects the isotope.
+Chapter 31 cools ⁸⁵Rb in the lattice of the study. `config.ISOTOPE` selects the isotope.
 
 ## 1.15.0 to 1.15.2
 
-Chapter 30 reads the two designs of the D2 line with a Raman pulse after cooling in impure light. Two clouds of the design to build now are corrected. From the atoms carried into the core ⟨n⟩ is 0.027 (0.038 before, chapter 20). At the optical depth 100 it is 0.027 for the first atoms and 0.031 for the last ones (0.035 and 0.037 before, chapter 26).
+Chapter 30 reads the two designs of the D2 line with a Raman pulse after cooling in impure light. From the atoms carried into the core the design to build now has ⟨n⟩ = 0.027 (0.038 before, chapter 20). At the optical depth 100 it is 0.027 for the first atoms and 0.031 for the last ones (0.035 and 0.037 before, chapter 26).
 
 ## 1.14.0
 
@@ -18,7 +22,7 @@ Chapter 29 follows the clouds in fields that err and fluctuate. Chapter 16 adds 
 
 ## 1.8.0 to 1.13.1
 
-Chapters 22 and 28 change the lattice. One at 852 nm carries 1.3 times as many atoms into the core. Chapters 23 and 24 follow the atomic density and the tolerances. Chapter 25 puts the lattice into the LP₀₂ mode, chapter 26 follows an optically thick cloud, and chapter 27 the dark states. Since 1.10.1 a good memory has an optical depth of 100.
+Chapters 22 and 28 change the lattice. One at 852 nm carries 1.3 times as many atoms into the core. Chapters 23 and 24 follow the atomic density and the tolerances. Chapter 25 puts the lattice into the LP₀₂ mode, chapter 26 follows an optically thick cloud, and chapter 27 the dark states.
 
 ## 1.2.0 to 1.7.1
 

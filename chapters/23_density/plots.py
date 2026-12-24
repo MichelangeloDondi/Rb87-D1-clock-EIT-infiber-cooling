@@ -316,8 +316,8 @@ def radial_figure(d):
 
 def half_figure(d):
     """<n> at half the power of the probe against half of the time, on that at the full power"""
-    fig, ax = style.figure("one", 6.0)
-    fig.subplots_adjust(left=0.17, right=0.97, bottom=0.19, top=0.95)
+    fig, ax = style.figure("one", 6.8)
+    fig.subplots_adjust(left=0.17, right=0.97, bottom=0.17, top=0.84)
     t = np.array(d["probe"]["times_ms"])
     for name, look in LOOK.items():
         full, half = d["probe"]["clouds"][name]
@@ -326,7 +326,7 @@ def half_figure(d):
     ax.set(xscale="log", yscale="log", xlabel="time × power of the probe / full power (ms)", ylabel="⟨n⟩", xlim=(0.017, 12))
     ax.set_xticks([0.1, 1, 10], ["0.1", "1", "10"])
     ax.set_yticks([0.1, 1], ["0.1", "1"])
-    ax.legend(loc="lower left", frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=1.2)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=1.2, columnspacing=1.2)
     figures.save(fig, IMAGES, "figV1_half", [])
 
 
