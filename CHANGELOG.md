@@ -2,17 +2,13 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
-## 1.15.2
+## 1.16.0
 
-Chapter 26 gives every atom of its clouds its weight. At the optical depth 100 the design to build now ends with ⟨n⟩ = 0.027 for the first atoms and 0.031 for the last ones (0.035 and 0.037 before).
+Chapter 31 cools ⁸⁵Rb in the lattice of the study, and the results section of the README holds its clouds. `config.ISOTOPE` selects the isotope.
 
-## 1.15.1
+## 1.15.0 to 1.15.2
 
-Chapter 20: from the atoms carried into the core the design to build now has ⟨n⟩ = 0.027 (0.038 before), in the present model.
-
-## 1.15.0
-
-Chapter 30 reads the two designs of the D2 line with a Raman pulse after cooling in impure light, and gives the sequence of one run.
+Chapter 30 reads the two designs of the D2 line with a Raman pulse after cooling in impure light. Two clouds of the design to build now are corrected. From the atoms carried into the core ⟨n⟩ is 0.027 (0.038 before, chapter 20). At the optical depth 100 it is 0.027 for the first atoms and 0.031 for the last ones (0.035 and 0.037 before, chapter 26).
 
 ## 1.14.0
 

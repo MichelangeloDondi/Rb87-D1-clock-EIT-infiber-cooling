@@ -42,11 +42,14 @@ LIGHT = {"clock": lambda tilt: ((0.0, 1.0), (1.0, 0.0)),                        
          "circular": lambda tilt: ((1.0, 0.0), (1.0, 0.0)),                                        # both sigma+
          "elliptical": lambda tilt: (_unit(1.0, -np.tan(tilt / 2) ** 2),) * 2,                    # both without a sigma- part about the field
          "linear": lambda tilt: ((HALF, -HALF), (HALF, HALF))}                                     # in the plane of the field and the fiber, and across it
-_ALONG = dict(ground=((1, 1), (2, 1)), excited=(2, 2), more=(((1, 0), (2, 0)), ((2, 1), (1, 1))))
+K = d1.structure.SHIFT            # the largest m of a level labeled F is F + K: K = 0 for 87Rb, and K = 1 for 85Rb, whose levels F = 2 and 3 carry the labels 1 and 2 (core.structure)
+_ALONG = dict(ground=((1, 1 + K), (2, 1 + K)), excited=(2, 2 + K), more=(((1, K), (2, K)), ((2, 1 + K), (1, 1 + K))))
 _ACROSS = dict(ground=((1, 1), (2, 2)), excited=(2, 2), more=(((1, 0), (2, 1)), ((2, 1), (1, 1))))
 SCHEMES = {s.name: s for s in (Scheme("along", light="circular", **_ALONG), Scheme("along, elliptical", light="elliptical", **_ALONG),
                                Scheme("across", light="elliptical", **_ACROSS), Scheme("across, linear", light="linear", **_ACROSS),
-                               Scheme("clock", ((1, -1), (2, 1)), (2, 0), "clock", (((1, 0), (2, 2)), ((2, 1), (1, 1)))))}
+                               Scheme("clock", ((1, -1), (2, 1)), (2, 0), "clock", (((1, 0), (2, 2)), ((2, 1), (1, 1)))),
+                               Scheme("end", ((1, -1 - K), (2, 1 - K)), (2, -K), "clock", (((1, -K), (2, 2 - K)), ((2, 1 - K), (1, 1 - K)))))}          # the pair of the sublevel that a sigma-
+                                                                   # pump on the lower level leaves dark: the clock pair in 87Rb, |2,-2> and |3,0> in 85Rb
 
 
 @dataclass(frozen=True)

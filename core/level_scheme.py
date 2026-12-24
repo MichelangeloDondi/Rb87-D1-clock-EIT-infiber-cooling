@@ -353,7 +353,7 @@ class Annotation:
 
 
 def _ket(F, m, excited):
-    return "|%d%s,%s⟩" % (F, "′" if excited else "", ("%+d" % m).replace("+0", "0").replace("-", "−"))
+    return "|%d%s,%s⟩" % (F + structure.SHIFT, "′" if excited else "", ("%+d" % m).replace("+0", "0").replace("-", "−"))
 
 
 # the levels ------------------------------------------------------------------------------------------------------------------------------
@@ -692,7 +692,7 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
     # level names, in one column at the right
     for blk, F in sorted({(l.block, l.F) for l in lv}):
         ls = [l for l in lv if l.block == blk and l.F == F]
-        default = (current("name") + " F′ = %d" if blk == "excited" else "5S₁/₂ F = %d") % F
+        default = (current("name") + " F′ = %d" if blk == "excited" else "5S₁/₂ F = %d") % (F + structure.SHIFT)
         dr.name_texts.append(ax.text(x_name, float(np.mean([y[l] for l in ls])), (names or {}).get((blk, F), default),
                                      fontsize=style.TEXT_MIN_PT + 0.5, va="center", ha="left"))
     # rule 7: the resonances
@@ -1449,7 +1449,7 @@ def _place_populations(dr, top=False):
                 if cost == 0.0 or top:      # the highest row: the first that is free, the nearest to its sublevels, over the arrows
                     break
         if best is None:
-            _refuse(18, "no free row for the populations of %s" % ("5S₁/₂ F = %d" % F if blk == "ground" else current("name") + " F′ = %d" % F))
+            _refuse(18, "no free row for the populations of %s" % ("5S₁/₂ F = %d" % (F + structure.SHIFT) if blk == "ground" else current("name") + " F′ = %d" % (F + structure.SHIFT)))
         _, y, va, picks = best
         for l, x, ha in picks:
             placed.append(place(texts[l], x, y, ha, va))
@@ -2427,7 +2427,7 @@ def _zoom_legend(dr):
 
 
 def _zoom_title(blk, F, ls):
-    name = (current("name") + " F′ = %d" if blk == "excited" else "5S₁/₂ F = %d") % F
+    name = (current("name") + " F′ = %d" if blk == "excited" else "5S₁/₂ F = %d") % (F + structure.SHIFT)
     stark, zeeman = _shifts(ls)
     if abs(stark) < 5e-3 and abs(zeeman) < 5e-3:
         return "%s\nwithout field and trap light" % name

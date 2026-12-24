@@ -37,7 +37,8 @@
   "../chapters/27_dark_states/results/headline.json": "a5015eb3fffdfd1215b89e6302dc1d39ddfba1b5716320db11f463d12f93e190",
   "../chapters/28_lattice_map/results/headline.json": "dc3fc268044937d74987b08c25007ba8654952199403a6ea6e97c57d179a4924",
   "../chapters/29_field_noise/results/headline.json": "1eb8cf4915ef031c3bf44316001656e270c48e05cb39165a6510a233ccd5cf26",
-  "../chapters/30_thermometry_claims/results/headline.json": "b3694000adca93b1207beeeaae72d4af835c05d814bf7de3a83bd6d3d5b5cf57"
+  "../chapters/30_thermometry_claims/results/headline.json": "b3694000adca93b1207beeeaae72d4af835c05d814bf7de3a83bd6d3d5b5cf57",
+  "../chapters/31_rubidium85/results/headline.json": "d774a5e011c80b16600b8e53b01a08ee916bc8d41a0c0c031c87999e114f8a20"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "ea157a61e889c35478843db672a0a8fd070984844cb163a8d6589fc3e2aaab43",
@@ -190,7 +191,9 @@
   "../chapters/14_polarization/results/pump.json": "9573fe6b3d76f94962e101ae1c2a8d173048f3b9882bb80ef2f214e1a89b984b",
   "../chapters/17_stretched_pair/results/final.json": "7728dba15df1e690c367b5df2d029685342d7886454a4827d93c31e208108e82",
   "../chapters/17_stretched_pair/results/tolerance.json": "5032c22e6e8194b28fa438b00b5e11aad8bbfec44b26a25b9645d11f0779ba1a",
-  "../chapters/24_tolerances/results/headline.json": "5fc59575fe9be27fe4bc5fc224d543cb5c34a71b9e2bdc97e4b27775ed26d2ce"
+  "../chapters/24_tolerances/results/headline.json": "5fc59575fe9be27fe4bc5fc224d543cb5c34a71b9e2bdc97e4b27775ed26d2ce",
+  "../chapters/31_rubidium85/results/clouds.json": "7a8a3148c7767fe7eb8dbec346d11984fa84b850c6f806b0dc4d7f1a186368b8",
+  "../chapters/31_rubidium85/results/errors.json": "63f85b7371b7ba973259dfdf30e9070a798cfe9a6b9d9b39f7ca985dd655011c"
  },
  "schemes": {
   "../chapters/10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d"

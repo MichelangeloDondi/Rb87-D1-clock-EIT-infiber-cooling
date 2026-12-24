@@ -74,6 +74,25 @@ ALPHA_5P12_1064 = -1235.05
 ALPHA0_5P32_1064 = -1121.1
 ALPHA2_5P32_1064 = 550.6
 
+import config as _config
+if _config.ISOTOPE == 85:
+    # 85Rb [Steck85]: D. A. Steck, "Rubidium 85 D Line Data", revision 2.3.4 (2025), https://steck.us/alkalidata
+    MASS = 84.911789738 * AMU
+    I_NUCLEAR = 2.5
+    G_I = -0.00029364000
+    LEVELS = {
+        "5S1/2": dict(A_MHz=1011.9108130, g_J=2.00233113),
+        "5P1/2": dict(A_MHz=120.527, g_J=0.666),
+        "5P3/2": dict(A_MHz=25.0020, B_MHz=25.790, g_J=1.3362),
+    }
+    GROUND_HFS_MHZ = 3 * LEVELS["5S1/2"]["A_MHz"]
+    EXCITED_HFS_MHZ = 3 * LEVELS["5P1/2"]["A_MHz"]
+    D1 = dict(D1, f_Hz=377.107385690e12, wavelength_nm=794.979014933)
+    D2 = dict(D2, f_Hz=384.230406373e12, wavelength_nm=780.241368271)
+    D1_F_TEXT, D1_WAVELENGTH_TEXT = "377.107 385 690(46) THz", "794.979 014 933(96) nm"
+    D2_F_TEXT, D2_WAVELENGTH_TEXT = "384.230 406 373(14) THz", "780.241 368 271(27) nm"
+    GROUND_HFS_TEXT = "3.035 732 439 0(60) GHz"
+
 KHZ_PER_UK = KB * 1e-6 / H / 1e3        # one microkelvin over h, in kHz (20.8366 kHz)
 
 # the atomic data of the study as the pages list them (core.pages.atomic_data_block, Appendix 3): quantity, value as the source writes it

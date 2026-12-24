@@ -1,7 +1,7 @@
 # 30. Raman thermometry in impure light
 
 <!-- begin nav -->
-[← 29. Magnetic noise and lattice polarization](../29_field_noise/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 29. Magnetic noise and lattice polarization](../29_field_noise/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [31. ⁸⁵Rb in the same lattice →](../31_rubidium85/README.md)
 <!-- end nav -->
 
 A Raman pulse reads the atoms of one ground sublevel ([chapter 15](../15_raman_thermometry/README.md)). Impure cooling light leaves more atoms in the other sublevels, and these are the hotter ones. The reading then lies below the ⟨n⟩ of the cloud. This chapter follows the two designs of the D2 line through light of several extinction ratios. It gives the sequence of one run, what the pulse reads after it, and the ⟨n⟩ that a measurement can state.

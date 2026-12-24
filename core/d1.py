@@ -39,6 +39,9 @@ SECOND_BLOCK = dict(ground=((1, 0), (2, 2)), excited=((2, 1),))   # the second L
 # chapter 7: both Lambda systems with the interference through F' = 1 as well as F' = 2
 CLOCK_F1_BLOCK = dict(ground=CLOCK_BLOCK["ground"], excited=((2, 0), (1, 0)))
 SECOND_F1_BLOCK = dict(ground=SECOND_BLOCK["ground"], excited=((2, 1), (1, 1)))
+# every Lambda system |1,m> and |2,m+2> of the sigma+ probe and the sigma- control, with both excited levels: the two above in 87Rb, and four in 85Rb, whose lower ground level has five sublevels
+LAMBDA_BLOCKS = (CLOCK_F1_BLOCK, SECOND_F1_BLOCK) + tuple(
+    dict(ground=((1, m), (2, m + 2)), excited=tuple((F, m + 1) for F in (2, 1) if (F, m + 1) in structure.STATES)) for m in (-2, 1) if (1, m) in structure.STATES and (2, m + 2) in structure.STATES)
 
 
 @dataclass(frozen=True)

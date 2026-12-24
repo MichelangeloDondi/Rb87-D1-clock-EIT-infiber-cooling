@@ -513,14 +513,15 @@ def last_chapters_content(root):
 
 
 def best_content(root):
-    """the values of the section Results of the README: <n> between 7 and 10 ms of the five configurations of core.overview.BEST, the field of the stretched pair of the D1 line (G), and <n> of the design
-    to build now in the lattice of chapter 22"""
+    """the values of the section Results of the README: <n> between 7 and 10 ms of the five configurations of core.overview.BEST, the field of the stretched pair of the D1 line (G), <n> of the design to
+    build now in the lattice of chapter 22, and that of the clouds of 85Rb"""
     from . import optimize as O, overview
     if not all(c in places.numbered(root) for c in ("12_pump_laser", "13_second_drive", "17_stretched_pair", "22_trapping_wavelength")):
         return {}
     n = {k: q["n"] for k, q in overview.best_configurations(root).items()}
     read = lambda chapter, file: O.load(os.path.join(places.folder(root, chapter), "results"), file)
-    return dict(best_tone="%.3f" % n["D2 tone"], best_d2_pair="%.3f" % n["D2 stretched"], best_d1="%.3f" % n["D1"], best_later="%.3f" % n["D1 laser"], best_d1_pair="%.3f" % n["D1 stretched"],
+    heavy = {"best_85_" + name[:2].lower(): "%.3f" % q["n"] for name, q in overview.best_of_85(root).items() if name.endswith("stretched")}
+    return dict(heavy, best_tone="%.3f" % n["D2 tone"], best_d2_pair="%.3f" % n["D2 stretched"], best_d1="%.3f" % n["D1"], best_later="%.3f" % n["D1 laser"], best_d1_pair="%.3f" % n["D1 stretched"],
                 best_other="%.3f" % read("22_trapping_wavelength", "headline.json")["n_10ms"], best_field_d1="%.0f" % abs(read("17_stretched_pair", "final.json")["pairs"]["along"]["x"][6]))
 
 
@@ -670,23 +671,25 @@ PARTS = (
     ("Part VII. Raman light",
      "What a Raman pulse can state after cooling in impure light, and the sequence that one run needs.",
      ("30_thermometry_claims",)),
-    ("Part VIII. Additional coupling mechanisms",
+    ("Part VIII. Another isotope",
+     "The clouds of the study with ⁸⁵Rb in the same lattice.",
+     ("31_rubidium85",)),
+    ("Part IX. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.",
      (("The other sidebands of the EOM", "modulator_sidebands"),)),
-    ("Part IX. Engineering the light and the trap",
+    ("Part X. Engineering the light and the trap",
      "Each chapter changes one element of the apparatus, first the light and then the trap.",
      (("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
       ("Probe and control separated before the fiber", "separated_probe_control"),
       ("Fiber with a 10 µm mode", "fiber_10um"))),
-    ("Part X. Alternative cooling schemes and subsequent manipulation",
+    ("Part XI. Alternative cooling schemes and subsequent manipulation",
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
      (("Swapped roles of the control and the probe", "swapped_roles"),
       ("Double EIT in a tripod and a quadrupod", "double_eit"),
       ("Raman and degenerate Raman sideband cooling", "raman_sideband"),
-      ("⁸⁵Rb on the D1 line", "rb85"),
       ("Cesium on the D1 line", "cs"),
       ("Delta-kick cooling", "delta_kick"),
       ("Comparison with free space and with other fiber experiments", "comparisons"))),

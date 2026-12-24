@@ -676,7 +676,7 @@ class OrbitProblem(d1.FieldProblem):
     quasistatic = True
     cloud = None
 
-    def __init__(self, U_MHz, blocks=(d1.CLOCK_F1_BLOCK, d1.SECOND_F1_BLOCK), radii=RADII, levels=LEVELS, energies=ENERGIES,
+    def __init__(self, U_MHz, blocks=d1.LAMBDA_BLOCKS, radii=RADII, levels=LEVELS, energies=ENERGIES,
                  momenta=MOMENTA, phases=PHASES, step_us=STEP_US, nodes=None, m=LB.KRYLOV_DIM, outer=OUTER, force=FORCE,
                  table_points=TABLE_POINTS, line="D1", tensor="diagonal"):
         super().__init__(U_MHz, blocks, line, tensor)

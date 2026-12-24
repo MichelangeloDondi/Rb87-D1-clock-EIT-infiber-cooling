@@ -187,10 +187,10 @@ def opposite_scheme(ax, problem, s, ratio=0.1):
     return {tones[a.tone].name: (dr.tags[i], -tones[a.tone].q, tones[a.tone].direction) for i, a in enumerate(dr.arrows)}
 
 
-def stretched_scheme(ax, problem, x, least=0.01, ground=((1, 1), (2, 1), (2, 2))):
+def stretched_scheme(ax, problem, x, least=0.01, ground=((1, 1), (2, 1), (2, 2)), names=None):
     """on ax the stretched pair of core.stretched at the coordinates x: the sublevels ground, by default the three that |2',+2> feeds, the excited sublevels that light from them
     reaches, and the probe and the control with every component of their polarization about the field that carries more than the share least of their intensity, every arrow of
-    one width"""
+    one width. names replaces the names of hyperfine levels, {(block, F): text}"""
     from . import d1, stretched as ST, structure
     s, sc = problem.settings(x), problem.scheme
     S, turn = problem.tilted(s.B_G, s.tilt).S, d1.wigner_d1(s.tilt)
@@ -206,7 +206,7 @@ def stretched_scheme(ax, problem, x, least=0.01, ground=((1, 1), (2, 1), (2, 2))
         shown.append(LS.Tone(t.name, t.f_MHz, {q: v for q, v in pol.items() if v ** 2 > (least if t.name != "dark-state pump" else 0.5) * total}, t.rabi0_MHz, (g, e)))
     with LS.line(problem.line):
         lv = LS.levels(S.B_G, S.U_MHz, keep=keep, blocks=[dict(ground=sc.ground, excited=(sc.excited,))])
-        dr = LS.draw(ax, lv, shown, S.B_G, S.U_MHz, one_width=True, hf_gap=0.5)
+        dr = LS.draw(ax, lv, shown, S.B_G, S.U_MHz, one_width=True, hf_gap=0.5, names=names)
     dr.panel_label.remove()
     for l, ket in dr.kets.items():
         ket.set_path_effects([LS.matplotlib.patheffects.withStroke(linewidth=2.2, foreground="white")])      # legible where an arrow passes behind it

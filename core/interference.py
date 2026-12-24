@@ -36,7 +36,7 @@ def leak(line, detuning_MHz, g=(1, -1), g2=(1, 1), absorbed=1, emitted=-1):
 def rates(S, tones):
     """the rates (1/us) at which the tones take each ground sublevel (columns) to each one (rows, both in the order of core.structure.STATES), Eq. (1) summed over the tones, with S the
     core.d1.Structure at the atom. It leaves out the dark state of the probe and the control"""
-    G, out = S.gamma, np.zeros((8, 8))
+    G, out = S.gamma, np.zeros((d1.structure.N_STATES, d1.structure.N_STATES))
     for t in tones:
         drive = d1.TWO_PI * t.rabi0_MHz * (S.L[t.q] + (t.opposite or 0.0) * S.L[-t.q])
         a = 0.5 * drive / (d1.TWO_PI * (t.f_MHz - (S.Ee[:, None] - S.Eg[None, :])) + 0.5j * G)

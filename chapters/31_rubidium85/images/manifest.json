@@ -1,0 +1,15 @@
+{
+ "fig1_levels": {
+  "../results/levels.json": "41bcbfb50d052d317f60470a7c34d79d8f8368e7b8277b40ebb7860f2df07c84"
+ },
+ "fig2_scheme": {
+  "../results/clouds.json": "7a8a3148c7767fe7eb8dbec346d11984fa84b850c6f806b0dc4d7f1a186368b8"
+ },
+ "fig3_line": {
+  "../results/emptying.json": "ee8ffed24b9008836c64adfd6703a110faa90b0b24956b1e04176ba6900aa348"
+ },
+ "fig4_clouds": {
+  "../results/clouds.json": "7a8a3148c7767fe7eb8dbec346d11984fa84b850c6f806b0dc4d7f1a186368b8",
+  "../results/errors.json": "63f85b7371b7ba973259dfdf30e9070a798cfe9a6b9d9b39f7ca985dd655011c"
+ }
+}

@@ -41,3 +41,6 @@ COOLING_TIME_MS = 10.0               # the cooling time after which <n> is minim
 # the devices -----------------------------------------------------------------------------------------------------------------------------
 EOM_MAX_GHZ = 10.0                   # largest modulation frequency of the fiber electro-optic modulator
 R_MAX = 0.5                          # largest back-reflection: power of the backward beam at the atoms over that of the forward beam
+
+# the atom --------------------------------------------------------------------------------------------------------------------------------
+ISOTOPE = 87                         # 87 for 87Rb, the atom of the study, or 85 for 85Rb (chapter 32)

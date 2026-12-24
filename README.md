@@ -16,23 +16,24 @@ EIT cooling has brought trapped ions and neutral atoms near the motional ground 
 
 Fig. 2 compares the best configurations of the study by the mean ⟨n⟩ between 7 and 10 ms of cooling. Every prediction starts from a thermal cloud at 200/30 µK (radial/axial). It assumes that half of the light returns, that all the light is in the LP₀₁ mode with pure circular polarization, and that each site holds one atom. The lasers and the lattice have no noise. [Limitations](docs/LIMITATIONS.md#main-assumptions) gives a test of each assumption.
 
-![The mean axial occupation of the five best configurations in pure light, at 20 dB and over the unmeasured apparatus, and what each configuration adds to the laboratory](images/results.png)
+![The mean axial occupation of the best configurations of ⁸⁷Rb and of ⁸⁵Rb in pure light, at 20 dB and over the unmeasured apparatus, and what each configuration adds to the laboratory](images/results.png)
 
-*__Fig. 2. The best configurations.__ Each row names the ground sublevels |F,m_F⟩ that the light joins. (a) ⟨n⟩ of the moving cloud in pure light and at an extinction ratio of 20 dB. The bands hold 68 percent of the apparatus that the laboratory may have, with the median as a line. (b) The share of the atoms in the sublevel of the probe and the additions to a 780 nm laser, an EOM with one drive, an AOM in double pass and a pair of coils. The level of complexity counts these additions, with a field held to 1 G as none.*
+*__Fig. 2. The best configurations.__ Each row names the ground sublevels |F,m_F⟩ that the light joins, and triangles stand for ⁸⁵Rb. (a) ⟨n⟩ of the moving cloud in pure light and at an extinction ratio of 20 dB. The bands hold 68 percent of the apparatus that the laboratory may have, with the median as a line. (b) The share of the atoms in the sublevel of the probe and the additions to a 780 nm laser, an EOM with one drive, an AOM in double pass and a pair of coils. The level of complexity counts these additions, with a field held to 1 G as none.*
 
 - The clock pair |1,−1⟩, |2,+1⟩ on the D2 line with a second tone on the EOM is the design to build now (Fig. 3a). It reaches ⟨n⟩ = <!--v:best_tone-->0.027<!--/v-->, with <!--v:design_ground-->95 percent<!--/v--> of the atoms in the axial ground level. The returned light and light in the LP₀₂ mode limit it ([chapters 16](chapters/16_light_powers/README.md) and [19](chapters/19_guided_mode/README.md)).
 - The stretched pair |1,+1⟩, |2,+1⟩ on the D2 line reaches <!--v:best_d2_pair-->0.011<!--/v-->. It needs a field of <!--v:st_field_D2-->29<!--/v--> G that repeats within 10 mG and an extinction ratio above <!--v:st_same_dB-->18<!--/v--> dB ([chapters 17](chapters/17_stretched_pair/README.md) and [29](chapters/29_field_noise/README.md)).
 - The clock pair on the D1 line without a pump has the simplest level scheme and is the model system (Fig. 3b). It reaches <!--v:best_d1-->0.018<!--/v--> near zero field and needs the purest light ([chapters 10](chapters/10_trajectories/README.md) and [14](chapters/14_polarization/README.md)).
 - A pump laser at 780 nm takes this pair to 3.23 G, where the field may err by a gauss (Fig. 3c). It reaches <!--v:best_later-->0.023<!--/v-->. It needs a laser on each line ([chapter 12](chapters/12_pump_laser/README.md)). This is the long-term design, since one probe cools <!--v:od_more-->6<!--/v--> times more atoms on the D1 line ([chapter 26](chapters/26_optical_depth/README.md)).
 - The stretched pair on the D1 line reaches <!--v:best_d1_pair-->0.011<!--/v--> and is the coldest at 20 dB. It needs a field of <!--v:best_field_d1-->47<!--/v--> G that repeats within 20 mG ([chapter 17](chapters/17_stretched_pair/README.md)).
-
-Over the unmeasured properties of the apparatus the median ⟨n⟩ of the design to build now is <!--v:ap_median_tone-->0.14<!--/v-->, with 68 percent of the cases between <!--v:ap_low_tone-->0.074<!--/v--> and <!--v:ap_high_tone-->0.23<!--/v--> ([chapter 24](chapters/24_tolerances/README.md)). A better coupling lowers the median to <!--v:ap_coupled_tone-->0.053<!--/v-->. A lattice at 852 nm would lower ⟨n⟩ to <!--v:best_other-->0.017<!--/v--> ([below](#the-lattice-and-the-number-of-atoms)).
-
-The atoms should reach the core at about <!--v:tr_r-->100<!--/v-->/<!--v:tr_z-->17<!--/v--> µK, with <!--v:tr_followed-->98<!--/v--> percent on bound orbits inside it ([chapter 20](chapters/20_transport/README.md)). Of the cloud at 200/30 µK <!--v:c9_kept-->51.7<!--/v--> percent are on such orbits. The temperature in the core is not measured yet.
+- ⁸⁵Rb ends hotter in the same lattice. Its stretched pair |2,+2⟩, |3,+2⟩ reaches <!--v:best_85_d2-->0.022<!--/v--> on the D2 line and <!--v:best_85_d1-->0.016<!--/v--> on the D1 line, at 50 G. Its clock pair shares the atoms with three further Λ systems ([chapter 31](chapters/31_rubidium85/README.md)).
 
 ![The three designs and their tolerance to the magnetic field](images/designs.png)
 
 *__Fig. 3. Three designs.__ (a) The design to build now, with two drives on the EOM. (b) The model system, without a pump. (c) The long-term design, with a pump laser at 780 nm. (d) ⟨n⟩ of the moving cloud against the error of the field along the fiber.*
+
+Over the unmeasured properties of the apparatus the median ⟨n⟩ of the design to build now is <!--v:ap_median_tone-->0.14<!--/v-->, with 68 percent of the cases between <!--v:ap_low_tone-->0.074<!--/v--> and <!--v:ap_high_tone-->0.23<!--/v--> ([chapter 24](chapters/24_tolerances/README.md)). A better coupling lowers the median to <!--v:ap_coupled_tone-->0.053<!--/v-->. A lattice at 852 nm would lower ⟨n⟩ to <!--v:best_other-->0.017<!--/v--> ([below](#the-lattice-and-the-number-of-atoms)).
+
+The atoms should reach the core at about <!--v:tr_r-->100<!--/v-->/<!--v:tr_z-->17<!--/v--> µK, with <!--v:tr_followed-->98<!--/v--> percent on bound orbits inside it ([chapter 20](chapters/20_transport/README.md)). Of the cloud at 200/30 µK <!--v:c9_kept-->51.7<!--/v--> percent are on such orbits. The temperature in the core is not measured yet.
 
 ## Apparatus
 
@@ -125,7 +126,7 @@ One percent of the light in the LP₀₂ mode raises ⟨n⟩ of the design by <!
 
 ## Chapters
 
-The theory and <!--v:done_count-->thirty<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 16). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
+The theory and <!--v:done_count-->thirty-one<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 16). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](images/chapters.png)
 
@@ -159,6 +160,10 @@ The theory and <!--v:done_count-->thirty<!--/v--> chapters are done. Each chapte
 **Part VII. Raman light.** What a Raman pulse can state after cooling in impure light, and the sequence that one run needs.
 
 [30. Raman thermometry in impure light](chapters/30_thermometry_claims/README.md)
+
+**Part VIII. Another isotope.** The clouds of the study with ⁸⁵Rb in the same lattice.
+
+[31. ⁸⁵Rb in the same lattice](chapters/31_rubidium85/README.md)
 <!-- end chapters -->
 
 The [planned chapters](docs/planned/README.md) add the effects that the model still omits and compare other cooling schemes.
@@ -189,7 +194,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.15.2 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.16.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

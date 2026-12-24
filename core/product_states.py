@@ -33,29 +33,30 @@ def dot(a, b):
     return sum(x @ y for x, y in zip(a, b))
 
 
-L_, S_, I_ = spin(1.0), spin(0.5), spin(1.5)
-SG, IG = np.array([product(s, np.eye(4)) for s in S_]), np.array([product(np.eye(2), i) for i in I_])      # of 5S1/2
-RAISE = [product(np.eye(3)[:, [k]], np.eye(8)) for k in range(3)]                                         # |L = 1, m_L><L = 0| for m_L = +1, 0, -1. The two spins stay as they are
+L_, S_, I_ = spin(1.0), spin(0.5), spin(C.I_NUCLEAR)
+NI, NG, LOWER = int(2 * C.I_NUCLEAR) + 1, 2 * (int(2 * C.I_NUCLEAR) + 1), int(2 * C.I_NUCLEAR)                   # the sublevels of the nucleus, of 5S1/2 and of its lower hyperfine level
+SG, IG = np.array([product(s, np.eye(NI)) for s in S_]), np.array([product(np.eye(2), i) for i in I_])      # of 5S1/2
+RAISE = [product(np.eye(3)[:, [k]], np.eye(NG)) for k in range(3)]                                         # |L = 1, m_L><L = 0| for m_L = +1, 0, -1. The two spins stay as they are
 
 
 def ground(field, U):
     """energies and eigenvectors (columns) of 5S1/2 in the field vector (G) at the depth U (MHz)"""
     p = C.LEVELS["5S1/2"]
-    H = p["A_MHz"] * dot(IG, SG) + C.MU_B_MHZ_PER_G * sum(b * (p["g_J"] * s + C.G_I * i) for b, s, i in zip(field, SG, IG)) - U * np.eye(8)
+    H = p["A_MHz"] * dot(IG, SG) + C.MU_B_MHZ_PER_G * sum(b * (p["g_J"] * s + C.G_I * i) for b, s, i in zip(field, SG, IG)) - U * np.eye(NG)
     return np.linalg.eigh(H)
 
 
 def excited(line, field, U):
     """energies and eigenvectors of 5P1/2 or 5P3/2 in the 24 product states, with the light shifts of a lattice polarized along x"""
     p, _, j = LINES[line]
-    L, S, I = (np.array([product(*q) for q in qs]) for qs in ([(l, np.eye(2), np.eye(4)) for l in L_], [(np.eye(3), s, np.eye(4)) for s in S_], [(np.eye(3), np.eye(2), i) for i in I_]))
+    L, S, I = (np.array([product(*q) for q in qs]) for qs in ([(l, np.eye(2), np.eye(NI)) for l in L_], [(np.eye(3), s, np.eye(NI)) for s in S_], [(np.eye(3), np.eye(2), i) for i in I_]))
     w, v = np.linalg.eigh(dot(L, S))                                                                       # L.S = 1/2 in J = 3/2 and -1 in J = 1/2
     P = v[:, np.abs(w - (0.5 if j == 1.5 else -1.0)) < 1e-9]
     J, I = (np.array([P.conj().T @ a @ P for a in q]) for q in (L + S, I))
-    alpha, one, IJ, jj, ii = polarizability.at(), np.eye(P.shape[1]), dot(I, J), j * (j + 1), 3.75
+    alpha, one, IJ, jj, ii = polarizability.at(), np.eye(P.shape[1]), dot(I, J), j * (j + 1), C.I_NUCLEAR * (C.I_NUCLEAR + 1)
     H = p["A_MHz"] * IJ + C.MU_B_MHZ_PER_G * sum(b * (p["g_J"] * a + C.G_I * i) for b, a, i in zip(field, J, I)) - U * (alpha.P12 if j == 0.5 else alpha.P32) / alpha.S * one
     if j == 1.5:
-        H = H + p["B_MHz"] * (3 * IJ @ IJ + 1.5 * IJ - ii * jj * one) / 18 - U * alpha.P32_tensor / alpha.S * (3 * J[0] @ J[0] - jj * one) / 3
+        H = H + p["B_MHz"] * (3 * IJ @ IJ + 1.5 * IJ - ii * jj * one) / (2 * C.I_NUCLEAR * (2 * C.I_NUCLEAR - 1) * j * (2 * j - 1)) - U * alpha.P32_tensor / alpha.S * (3 * J[0] @ J[0] - jj * one) / 3
     w, v = np.linalg.eigh(H)
     return w, P @ v
 
@@ -83,9 +84,9 @@ def generator(line, field, U, tones, probe, control, N, keep=False, nodes=5):
     the Rabi frequencies about the fiber axis of a transition that takes m_L from 0 to +1 or to -1"""
     _, d, _ = LINES[line]
     (Eg, vg), (Ee, ve) = ground(field, U), excited(line, field, U)
-    site, k, gamma, n = Site(U, N), 2 * np.pi / (1e-3 * d["wavelength_nm"]), d["gamma_MHz"], 8 + (len(Ee) if keep else 0)
+    site, k, gamma, n = Site(U, N), 2 * np.pi / (1e-3 * d["wavelength_nm"]), d["gamma_MHz"], NG + (len(Ee) if keep else 0)
     r, one = [ve.conj().T @ R @ vg for R in RAISE], np.eye(N)
-    F = np.arange(8) < 3, np.arange(8) >= 3                                                                # the sublevels of F = 1 come first in energy
+    F = np.arange(NG) < LOWER, np.arange(NG) >= LOWER                                                                # the sublevels of F = 1 come first in energy
     v = [0.5 * (plus * r[0] + minus * r[2]) for f, plus, minus, s in tones]
     a = [q / (t[0] - (Ee[:, None] - Eg[None, :]) + 0.5j * gamma) for q, t in zip(v, tones)]                # the amplitude of every excited sublevel for every ground sublevel
     pair = [(probe, 0), (control, 1)]
@@ -99,7 +100,7 @@ def generator(line, field, U, tones, probe, control, N, keep=False, nodes=5):
         out = np.zeros((n, n), complex)
         out[rows, columns] = M
         return out
-    G, X = slice(0, 8), slice(8, None)
+    G, X = slice(0, NG), slice(NG, None)
     u, w = np.polynomial.legendre.leggauss(nodes)
     pattern = [3 / 8 * (1 + u ** 2), 3 / 4 * (1 - u ** 2), 3 / 8 * (1 + u ** 2)]                          # of the emission of the dipoles m_L = +1, 0 and -1, over the cosine u of the angle from the fiber
     jumps = []
@@ -136,7 +137,7 @@ def tones(tones_):
 def rates(line, field, U, tones_):
     """the rates (1/s) at which the tones take each ground sublevel (columns) to each other one (rows), in the order of their energies, summed over the tones, and the eigenvectors of 5S1/2"""
     (Eg, vg), (Ee, ve), gamma = ground(field, U), excited(line, field, U), LINES[line][1]["gamma_MHz"]
-    r, out = [ve.conj().T @ R @ vg for R in RAISE], np.zeros((8, 8))
+    r, out = [ve.conj().T @ R @ vg for R in RAISE], np.zeros((NG, NG))
     for f, plus, minus, _ in tones_:
         a = 0.5 * (plus * r[0] + minus * r[2]) / (f - (Ee[:, None] - Eg[None, :]) + 0.5j * gamma)
         for c in range(3):
@@ -147,7 +148,7 @@ def rates(line, field, U, tones_):
 def names(vg, axis):
     """(F, m along the unit vector axis) of the sublevels of 5S1/2, in the order of their energies"""
     m = np.real(np.diag(vg.conj().T @ sum(a * (s + i) for a, s, i in zip(axis, SG, IG)) @ vg))
-    return [(1 if i < 3 else 2, int(round(q))) for i, q in enumerate(m)]
+    return [(1 if i < LOWER else 2, int(round(q))) for i, q in enumerate(m)]
 
 
 def cool(L, site, n, labels, start, T_uK, t_us):
@@ -156,5 +157,5 @@ def cool(L, site, n, labels, start, T_uK, t_us):
     p = np.exp(-(site.E - site.E[0]) * 1e6 * C.H / (C.KB * T_uK * 1e-6))
     rho, i = np.zeros((n * N, n * N), complex), labels.index(start) * N
     rho[i:i + N, i:i + N] = np.diag(p / p.sum())
-    d = np.real(np.diag((sl.expm(L * t_us) @ rho.ravel()).reshape(n * N, n * N))).reshape(n, N)[:8]
+    d = np.real(np.diag((sl.expm(L * t_us) @ rho.ravel()).reshape(n * N, n * N))).reshape(n, N)[:NG]
     return dict(n=float(d.sum(0) @ np.arange(N) / d.sum()), ground={g: float(q) for g, q in zip(labels, d.sum(1) / d.sum())})

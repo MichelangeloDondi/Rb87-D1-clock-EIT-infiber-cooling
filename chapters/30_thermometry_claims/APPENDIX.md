@@ -1,7 +1,7 @@
 # Appendix 30. Reading and correction
 
 <!-- begin nav -->
-[← 29. Magnetic noise and lattice polarization](../29_field_noise/README.md) · [30. Raman thermometry in impure light](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 29. Magnetic noise and lattice polarization](../29_field_noise/README.md) · [30. Raman thermometry in impure light](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [31. ⁸⁵Rb in the same lattice →](../31_rubidium85/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

@@ -32,9 +32,12 @@ import config
 from . import constants as k, polarizability
 
 J = Rational(1, 2)
-I = Rational(3, 2)
-PRODUCT = [(mj, mi) for mj in (J, -J) for mi in (I, I - 1, I - 2, I - 3)]          # |m_J> |m_I>
-STATES = [(1, -1), (1, 0), (1, 1), (2, -2), (2, -1), (2, 0), (2, 1), (2, 2)]        # the order of every array returned here
+I = Rational(int(2 * k.I_NUCLEAR), 2)
+SHIFT = int(I - Rational(3, 2))                                                      # F less the label of a level: 0 for 87Rb and 1 for 85Rb
+M_I = [I - j for j in range(int(2 * I) + 1)]
+PRODUCT = [(mj, mi) for mj in (J, -J) for mi in M_I]                                 # |m_J> |m_I>
+STATES = [(F, m) for F in (1, 2) for m in range(-F - SHIFT, F + SHIFT + 1)]          # the order of every array returned here, F as a label
+N_STATES = len(STATES)
 M_TOTAL = np.array([float(mj + mi) for mj, mi in PRODUCT])
 CLOCK_PAIR = ((1, -1), (2, 1))                                                       # the two ground states of the clock transition
 PURITY_MIN = 0.9                                                                     # a name carried by less overlap is refused
@@ -52,13 +55,14 @@ def _angular():
                     IJ[b, a] += 0.5 * float((I * (I + 1) - mi * (mi + s)) ** 0.5 * (J * (J + 1) - mj * (mj - s)) ** 0.5)
     Jz = np.diag([float(mj) for mj, mi in PRODUCT])
     Iz = np.diag([float(mi) for mj, mi in PRODUCT])
-    V = np.array([[float(clebsch_gordan(J, I, Rational(F), mj, mi, Rational(m))) for F, m in STATES] for mj, mi in PRODUCT])
+    V = np.array([[float(clebsch_gordan(J, I, Rational(F + SHIFT), mj, mi, Rational(m))) for F, m in STATES] for mj, mi in PRODUCT])
     return IJ, Jz, Iz, V
 
 
 IJ, JZ, IZ, COUPLED = _angular()
-P2 = (IJ + 1.25 * np.eye(8)) / 2                     # I.J = +3/4 on F = 2 and -5/4 on F = 1
-P1 = (0.75 * np.eye(8) - IJ) / 2
+UP, DOWN = float(I) / 2, -(float(I) + 1) / 2           # I.J on the upper and on the lower ground level, +3/4 and -5/4 for 87Rb
+P2 = (IJ - DOWN * np.eye(N_STATES)) / (UP - DOWN)
+P1 = (UP * np.eye(N_STATES) - IJ) / (UP - DOWN)
 
 
 def _alpha_d_lines(wavelength_nm, offset_Hz=0.0):
@@ -88,16 +92,16 @@ def circular_field_G(depth_MHz, wavelength_nm=config.TRAP_WAVELENGTH_NM):
 def hyperfine_polarizability(F, wavelength_nm=config.TRAP_WAVELENGTH_NM):
     """eps_F: the polarizability of the ground hyperfine level F over that of the center of gravity, less one, relative to alpha(5S1/2).
     F = 2 lies 3/8 of the splitting above the center of gravity, F = 1 lies 5/8 below it"""
-    offset = (3 / 8 if F == 2 else -5 / 8) * k.GROUND_HFS_MHZ * 1e6
+    offset = (UP if F == 2 else DOWN) * k.LEVELS["5S1/2"]["A_MHz"] * 1e6
     return (_alpha_d_lines(wavelength_nm, offset) - _alpha_d_lines(wavelength_nm)) / polarizability.at(wavelength_nm).S
 
 
 def stark_operator(level, depth_MHz):
     """H_Stark in the product basis, MHz, for the ground-state depth U = depth_MHz at the atom"""
     if level == "5S1/2":
-        return -depth_MHz * (np.eye(8) + hyperfine_polarizability(1) * P1 + hyperfine_polarizability(2) * P2)
+        return -depth_MHz * (np.eye(N_STATES) + hyperfine_polarizability(1) * P1 + hyperfine_polarizability(2) * P2)
     alpha = polarizability.at()
-    return -alpha.P12 / alpha.S * depth_MHz * np.eye(8)
+    return -alpha.P12 / alpha.S * depth_MHz * np.eye(N_STATES)
 
 
 def hamiltonian(level, B_G, depth_MHz=0.0):
@@ -111,7 +115,7 @@ def eigenstates(level, B_G, depth_MHz=0.0):
     Hm = hamiltonian(level, B_G, depth_MHz)
     off_block = np.abs(Hm[M_TOTAL[:, None] != M_TOTAL[None, :]])
     assert off_block.max(initial=0.0) < 1e-12, "a term mixes m: the block diagonalization no longer applies"
-    w, v = np.zeros(8), np.zeros((8, 8))
+    w, v = np.zeros(N_STATES), np.zeros((N_STATES, N_STATES))
     for mt in np.unique(M_TOTAL):
         ix = np.where(M_TOTAL == mt)[0]
         wb, vb = np.linalg.eigh(Hm[np.ix_(ix, ix)])
@@ -128,8 +132,8 @@ def eigenstates(level, B_G, depth_MHz=0.0):
 
 # the excited level of the D2 line, 5P3/2: J = 3/2, its sixteen product states, its sixteen field-free states |F' m'> and its operators
 J2 = Rational(3, 2)
-PRODUCT_D2 = [(mj, mi) for mj in (J2, J2 - 1, J2 - 2, J2 - 3) for mi in (I, I - 1, I - 2, I - 3)]
-STATES_D2 = [(F, m) for F in (0, 1, 2, 3) for m in range(-F, F + 1)]
+PRODUCT_D2 = [(mj, mi) for mj in (J2, J2 - 1, J2 - 2, J2 - 3) for mi in M_I]
+STATES_D2 = [(F, m) for F in (0, 1, 2, 3) for m in range(-F - SHIFT, F + SHIFT + 1)]
 
 
 def _angular_j(Jv, product, states):
@@ -146,7 +150,7 @@ def _angular_j(Jv, product, states):
                     IJ_[b, a] += 0.5 * float((I * (I + 1) - mi * (mi + s)) ** 0.5 * (Jv * (Jv + 1) - mj * (mj - s)) ** 0.5)
             if mi2 == mi and abs(mj2 - mj) == 1:                                     # J_x = (J+ + J-) / 2
                 Jx[b, a] = 0.5 * float((Jv * (Jv + 1) - mj * mj2) ** 0.5)
-    V = np.array([[float(clebsch_gordan(Jv, I, Rational(F), mj, mi, Rational(m))) for F, m in states] for mj, mi in product])
+    V = np.array([[float(clebsch_gordan(Jv, I, Rational(F + SHIFT), mj, mi, Rational(m))) for F, m in states] for mj, mi in product])
     return IJ_, Jz, Jx, Iz, V
 
 
@@ -264,7 +268,7 @@ def rabi_dipole_Cm(line):
 
 def _dq(q):
     """<m_J' m_I| d_q |m_J m_I> / <J||d||J'> between excited (rows) and ground (columns) product states"""
-    M = np.zeros((8, 8))
+    M = np.zeros((N_STATES, N_STATES))
     for a, (mje, mie) in enumerate(PRODUCT):
         for b, (mjg, mig) in enumerate(PRODUCT):
             if mie == mig:
@@ -291,4 +295,4 @@ def clock_field(depth_MHz=0.0):
     def slope(B, h=1e-4):
         f = lambda b: (lambda e: e[i2] - e[i1])(eigenstates("5S1/2", b, depth_MHz)[0])
         return (f(B + h) - f(B - h)) / (2 * h)
-    return brentq(slope, 1.0, 6.0, xtol=1e-12)
+    return brentq(slope, 0.05 if SHIFT else 1.0, 6.0, xtol=1e-12)          # 0.36 G for 85Rb and 3.23 G for 87Rb
