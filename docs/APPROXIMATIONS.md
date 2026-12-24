@@ -18,7 +18,7 @@ Chapters 1 to 7 place the atoms on the fiber axis. The clouds from chapter 8 on 
 
 ## Independent atoms
 
-The chapters up to 22 compute one atom at a time, so the atoms do not collide and do not thermalize. Their results hold for a dilute filling of the lattice, up to about a thousand atoms in a cloud of 1.1 mm rms length. [Chapter 23](../chapters/23_density/README.md) puts several atoms in a site and follows the probe through the cloud. With 10⁴ atoms the collisions raise ⟨n⟩ of the design to build now to <!--v:dn_tone-->0.051<!--/v-->. The model still leaves out the light-assisted collisions in one site and the interaction of the atoms through the light that they scatter into the guided mode.
+The chapters up to 22 compute one atom at a time, so the atoms do not collide and do not thermalize. Their results hold for a dilute filling of the lattice, up to about a thousand atoms in a cloud of 1.1 mm rms length. [Chapter 23](../chapters/23_density/README.md) puts several atoms in a site and follows the probe through the cloud. With 10⁴ atoms the collisions raise ⟨n⟩ of the design to build now to <!--v:dn_tone-->0.041<!--/v-->. The model still leaves out the light-assisted collisions in one site and the interaction of the atoms through the light that they scatter into the guided mode.
 
 ## Initial state
 

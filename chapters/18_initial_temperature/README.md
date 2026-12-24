@@ -14,9 +14,9 @@ A hotter cloud reaches further from the axis, where the light of the lattice is 
 
 *__Fig. 18.1. Five clouds from three initial temperatures.__ (a) ⟨n⟩ between 7 and 10 ms and (b) the atoms of the core that end trapped in the axial ground level, with the settings searched at each temperature. The atoms above the depth of the trap count as lost in (b).*
 
-The atoms that stay trapped end almost as cold from every initial temperature. The stretched pair on the D2 line reaches <!--v:n_d2_stretched_colder-->0.0098<!--/v--> from 100/15 µK, <!--v:n_d2_stretched_default-->0.012<!--/v--> from 200/30 µK and <!--v:n_d2_stretched_hotter-->0.013<!--/v--> from 400/60 µK. The design to build now keeps ⟨n⟩ between <!--v:n_d2_tone_colder-->0.032<!--/v--> and <!--v:n_d2_tone_hotter-->0.038<!--/v-->. A new search at each temperature changes ⟨n⟩ by at most a third.
+The atoms that stay trapped end almost as cold from every initial temperature. The stretched pair on the D2 line reaches <!--v:n_d2_stretched_colder-->0.0098<!--/v--> from 100/15 µK, <!--v:n_d2_stretched_default-->0.012<!--/v--> from 200/30 µK and <!--v:n_d2_stretched_hotter-->0.013<!--/v--> from 400/60 µK. The design to build now keeps ⟨n⟩ between <!--v:n_d2_tone_colder-->0.023<!--/v--> and <!--v:n_d2_tone_hotter-->0.028<!--/v-->. A new search at each temperature changes ⟨n⟩ by at most a third.
 
-The number of atoms decides. From 400/60 µK <!--v:lost_d2_tone_hotter-->9.3<!--/v--> percent of the atoms of this design leave the trap in 10 ms, against <!--v:lost_d2_tone_colder-->0.5<!--/v--> percent from 100/15 µK. Many more start above the depth of the trap. Of all the atoms in the core <!--v:ground_d2_stretched_hotter-->28<!--/v--> percent then end in the axial ground level of the stretched pair, and <!--v:ground_d2_stretched_colder-->85<!--/v--> percent from 100/15 µK.
+The number of atoms decides. From 400/60 µK <!--v:lost_d2_tone_hotter-->8.7<!--/v--> percent of the atoms of this design leave the trap in 10 ms, against <!--v:lost_d2_tone_colder-->0.5<!--/v--> percent from 100/15 µK. Many more start above the depth of the trap. Of all the atoms in the core <!--v:ground_d2_stretched_hotter-->28<!--/v--> percent then end in the axial ground level of the stretched pair, and <!--v:ground_d2_stretched_colder-->85<!--/v--> percent from 100/15 µK.
 
 ## A second drive tone on the AOM
 
@@ -30,7 +30,7 @@ No superposition of the two sublevels is dark for two lines at once ([Sect. T.32
 
 ![The clouds with one and with two drive tones at settings searched again](images/fig3_tones.png)
 
-*__Fig. 18.3. The clouds with one and with two drive tones.__ (a) ⟨n⟩ between 7 and 10 ms from two initial temperatures, with the settings searched in the same way for one tone and for two. (b) The change that the second tone makes on the same atoms. The clouds of the D2 line hold the diagonal part of the tensor light shift, so that ⟨n⟩ differs from Fig. 18.1.*
+*__Fig. 18.3. The clouds with one and with two drive tones.__ (a) ⟨n⟩ between 7 and 10 ms from two initial temperatures, with the settings searched in the same way for one tone and for two. (b) The change that the second tone makes on the same atoms. The clouds of the D2 line hold the diagonal part of the tensor light shift and add the scattering paths as rates. Their ⟨n⟩ therefore differs from Fig. 18.1.*
 
 The settings are then searched again for one tone and for two, with the power of the probe free (Fig. 18.3). No cloud gains from the second tone beyond its error. The map favors the D1 line without a pump from 400/60 µK. There one tone with a stronger probe reaches <!--v:one_d1_hotter-->0.020<!--/v-->, and two tones reach <!--v:two_d1_hotter-->0.023<!--/v-->. The design to build now changes by <!--v:gain_d2_tone_default-->+26 ± 4<!--/v--> percent from 200/30 µK.
 

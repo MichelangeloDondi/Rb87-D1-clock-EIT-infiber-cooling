@@ -113,8 +113,13 @@ def allowed(p, x):
 
 
 def unmixed(name):
-    """the problem of a cloud of the D2 line whose excited sublevels keep the part of the tensor light shift that is diagonal in them"""
-    return ST.StretchedProblem("along", "D2", "diagonal", pump=CL.WEAK_LINE) if CL.kind(name) == "stretched" else CL.problem(name, True)
+    """the problem of a cloud of the D2 line whose excited sublevels keep the part of the tensor light shift that is diagonal in them, with the paths of a photon added as in the whole model"""
+    p = ST.StretchedProblem("along", "D2", "diagonal", pump=CL.WEAK_LINE) if CL.kind(name) == "stretched" else CL.problem(name, True)
+    p.coherent = p.every_path = True
+    for models in (getattr(p, "_models", None), getattr(p, "_tilted", None)):          # built before without the interference
+        if models:
+            models.clear()
+    return p
 
 
 def follow(name, points, count, photons=1.0, times=None, window=None, part="cloud", fine=False, diagonal=False):

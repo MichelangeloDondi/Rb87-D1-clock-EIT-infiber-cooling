@@ -14,6 +14,7 @@ import numpy as np
 
 from . import d1, keep, orbits as OB, search as SE, trajectories as TR, trap
 from .collisions import Collisions
+from .field_noise import FieldNoise
 from .lattice_photons import LatticePhotons
 
 FAST = dict(nodes=48, levels=20, step_us=2.0)              # radii up to the cut, axial levels, and time step, against 128, 32 and 1 us in chapter 10
@@ -30,7 +31,8 @@ TENSOR = dict(D1="diagonal", D2="full")                    # 5P1/2 has no tensor
 
 def problem(line="D1", tensor=None, **numerics):
     """the problem of chapter 10 on the line, with the field within +-50 G, epsilon within +-500 kHz and the probe up to the control. On the D2 line the
-    clouds hold the whole tensor light shift of 5P3/2 unless tensor is "diagonal", the block model of chapter 11"""
+    clouds hold the whole tensor light shift of 5P3/2, and the paths of a photon through its hyperfine levels interfere (core.d1.FieldProblem), unless tensor is "diagonal", the
+    block model of chapter 11"""
     tensor = tensor or TENSOR[line]
     p = OB.OrbitProblem(trap.depth_MHz(), line=line, tensor=tensor, **numerics)
     p.sidebands, p.bounded, p.frozen, p.B_RANGE_G = True, (5,), (), 50.0
@@ -72,6 +74,8 @@ def _job(args):
     sites.collisions = Collisions(partners, seeds[0]) if partners is not None else None
     scale = getattr(p, "lattice_photons", 0.0)                 # the photons scattered from the lattice, at scale times their rate (core.lattice_photons)
     sites.lattice_photons = LatticePhotons(seeds[0], scale) if scale else None
+    noise = getattr(p, "field_noise", None)                    # the field that changes during the cooling: the arguments of core.field_noise.FieldNoise
+    sites.field_noise = FieldNoise(seeds[0], **noise) if noise else None
     window = tuple(numerics.get("window_us", WINDOW_US))
     r = TR.follow(sites, pos, vel, levels, times, seeds, sublevels=states, window_us=window if times[-1] >= window[1] else None, joint=True)
     names = [None] * (len(sites.n) * max(sites.n))
@@ -110,10 +114,10 @@ def summary(cld, res, times):
                 ground=ground, joint={g: q.tolist() for g, q in joint.items()}, cpu_s=float(res["cpu"]))
 
 
-def evaluate(p, points, count, campaign, pool, state=(1, -1), times=None, numerics=None, keep=False, start="default"):
+def evaluate(p, points, count, campaign, pool, state=(1, -1), times=None, numerics=None, keep=False, start="default", atoms=None):
     """the summary of each point of points, coordinates of the problem p or pairs (problem, coordinates), from count trajectories of the
     campaign, on the pool of processes, from the temperatures of the start (config.STARTS). A list of problems in a pair deals the atoms among them in turn, as sites at different
-    phases of a standing wave. With keep, also the arrays of the trajectories, for a paired difference (paired)"""
+    phases of a standing wave. With keep, also the arrays of the trajectories, for a paired difference (paired). atoms takes the place of the cloud of the campaign (core.lowering.Atoms)"""
     times = np.array([100.0, 300.0, 1e3, 2e3, 3e3, 5e3, 7e3, 1e4]) if times is None else np.asarray(times, float)
     several = lambda q: list(q[0]) if isinstance(q, tuple) and isinstance(q[0], (list, tuple)) else [q[0] if isinstance(q, tuple) else p]
     if numerics is None:                                       # FAST_TENSOR for the coherent model, FAST for the others. All points hold the same atoms
@@ -121,7 +125,7 @@ def evaluate(p, points, count, campaign, pool, state=(1, -1), times=None, numeri
         if len(kinds) > 1:
             raise ValueError("points with and without the whole tensor light shift need numerics that name one set of atoms")
         numerics = FAST_TENSOR if kinds == {"full"} else FAST
-    cld = cloud(count, campaign, numerics["levels"], start)
+    cld = cloud(count, campaign, numerics["levels"], start) if atoms is None else atoms
     states = sublevels(state, len(cld), campaign)
     jobs, owner = [], []
     for i, q in enumerate(points):

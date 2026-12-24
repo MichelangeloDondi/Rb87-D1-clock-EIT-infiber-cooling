@@ -2,12 +2,12 @@
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md)
 
-[Part IV](../../README.md#chapters) gives the reference design, the moving cloud on both lines with and without a pump. Each of the <!--v:planned_count-->fourteen<!--/v--> proposals specifies a calculation, its numerical checks and the measurement it would inform. Numerical values from completed chapters serve as reference conditions.
+[Part IV](../../README.md#chapters) gives the reference design, the moving cloud on both lines with and without a pump. Each of the <!--v:planned_count-->thirteen<!--/v--> proposals specifies a calculation, its numerical checks and the measurement it would inform. Numerical values from completed chapters serve as reference conditions.
 
 <!-- begin planned_index -->
 **Part VII. Additional coupling mechanisms.** From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.
 
-[29. Interference of the decay channels](29_decay_interference.md) · [30. The other sidebands of the EOM](30_modulator_sidebands.md)
+[30. The other sidebands of the EOM](30_modulator_sidebands.md)
 
 **Part VIII. Engineering the light and the trap.** Each chapter changes one element of the apparatus, first the light and then the trap.
 

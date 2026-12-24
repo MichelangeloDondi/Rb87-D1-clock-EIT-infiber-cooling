@@ -14,11 +14,11 @@
 
 *__Fig. V14.1. One atom on the axis in the two models.__ ⟨n⟩ after 10 ms at the settings of the clouds, with 12 axial levels. These settings place the narrow resonance on the red sideband away from the axis, so that ⟨n⟩ on the axis is higher than in the chapters before.*
 
-The [optics page](../../docs/OPTICS.md#polarization-purity-at-10-db) adds the opposite component of each tone as a further tone, without the coherence of the two and at the frequencies of pure light. At 30 dB this estimate agrees with the model of this chapter within <!--v:estimate_30-->10<!--/v--> percent. At 20 dB it agrees within <!--v:estimate_20-->13<!--/v--> percent where the field separates the sublevels.
+The [optics page](../../docs/OPTICS.md#polarization-purity-at-10-db) adds the opposite component of each tone as a further tone, without the coherence of the two and at the frequencies of pure light. At 30 dB this estimate agrees with the model of this chapter within <!--v:estimate_30-->10<!--/v--> percent. At 20 dB it agrees within <!--v:estimate_20-->12<!--/v--> percent where the field separates the sublevels.
 
 At 10 dB the light shifts of the opposite components matter as well. On the D1 line at high field the estimate gives <!--v:guess_high_10-->0.64<!--/v--> instead of <!--v:model_high_10-->0.30<!--/v-->, and <!--v:followed_high_10-->0.32<!--/v--> once its tones follow these shifts.
 
-Near zero field the estimate misses the coherences that the opposite components create, such as the further Λ system of [Fig. 14.4](README.md#a-further-λ-system-near-zero-field). On the D1 line at 20 dB it gives <!--v:guess_d1_low_20-->0.052<!--/v--> instead of <!--v:model_d1_low_20-->0.075<!--/v-->. On the D2 line at 10 dB it gives <!--v:guess_d2_low_10-->0.067<!--/v-->, where the model gives <!--v:model_d2_low_10-->0.30<!--/v-->.
+Near zero field the estimate misses the coherences that the opposite components create, such as the further Λ system of [Fig. 14.4](README.md#a-further-λ-system-near-zero-field). On the D1 line at 20 dB it gives <!--v:guess_d1_low_20-->0.052<!--/v--> instead of <!--v:model_d1_low_20-->0.075<!--/v-->. On the D2 line at 10 dB it gives <!--v:guess_d2_low_10-->0.072<!--/v-->, where the model gives <!--v:model_d2_low_10-->0.30<!--/v-->.
 
 ## B. The angles of the ellipses
 
@@ -26,7 +26,7 @@ Near zero field the estimate misses the coherences that the opposite components 
 
 *__Fig. V14.2. The angles of the two ellipses.__ ⟨n⟩ after 10 ms of one atom on the axis at 20 dB, with each ellipse at 0, 45, 90 and 135 degrees from the polarization of the lattice. On the D1 line only the angle of the returned ellipse moves, since a common rotation changes nothing there.*
 
-On the D2 line without a pump the angles matter most. ⟨n⟩ at 20 dB ranges from <!--v:angle_lo_d2_low-->0.063<!--/v--> to <!--v:angle_hi_d2_low-->0.12<!--/v--> near zero field and from <!--v:angle_lo_d2_high-->0.15<!--/v--> to <!--v:angle_hi_d2_high-->0.33<!--/v--> at high field. With the second tone at the clock field it stays between <!--v:angle_lo_d2_tone-->0.098<!--/v--> and <!--v:angle_hi_d2_tone-->0.11<!--/v-->. The mean over the angles of the clouds lies within <!--v:mean_off-->2<!--/v--> percent of that over every angle.
+On the D2 line without a pump the angles matter most. ⟨n⟩ at 20 dB ranges from <!--v:angle_lo_d2_low-->0.056<!--/v--> to <!--v:angle_hi_d2_low-->0.099<!--/v--> near zero field and from <!--v:angle_lo_d2_high-->0.16<!--/v--> to <!--v:angle_hi_d2_high-->0.40<!--/v--> at high field. With the second tone at the clock field it stays between <!--v:angle_lo_d2_tone-->0.070<!--/v--> and <!--v:angle_hi_d2_tone-->0.087<!--/v-->. The mean over the angles of the clouds lies within <!--v:mean_off-->2<!--/v--> percent of that over every angle.
 
 ## C. The trajectories
 

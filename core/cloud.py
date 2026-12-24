@@ -181,6 +181,7 @@ class Site:
         kind = d1.CoherentModel if coherent else d1.Model                 # as core.d1.FieldProblem.model_at
         model = kind(S, block=spec[0], motion=self.motion, extra_blocks=spec[1:])
         model.emission_tilt = getattr(s, "tilt", 0.0)
+        model.every_path = getattr(self.problem, "every_path", False)
         return model
 
     def build(self, s, N=None, nodes=None):

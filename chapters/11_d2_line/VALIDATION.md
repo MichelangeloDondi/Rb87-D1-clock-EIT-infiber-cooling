@@ -16,7 +16,7 @@ Fig. V11.1 compares the quick evolution of [appendix C](APPENDIX.md#c-the-evolut
 
 *__Fig. V11.1. The numerical parameters on the axis.__ ⟨n⟩ after 10 ms at the two optima of each line, as the difference from the evolution of chapter 7 on all the levels.*
 
-The quick evolution on 28 levels stays within <!--v:v_quick-->4.2<!--/v--> percent of the evolution of chapter 7, and on 16 levels within <!--v:v_quick16-->5.2<!--/v--> percent. The coherent model agrees with the block model within <!--v:v_coherent-->0.5<!--/v--> percent. With the full tensor term the step from 12 to 16 levels changes ⟨n⟩ by at most <!--v:v_tensor-->0.1<!--/v--> percent.
+The quick evolution on 28 levels stays within <!--v:v_quick-->4.2<!--/v--> percent of the evolution of chapter 7, and on 16 levels within <!--v:v_quick16-->5.2<!--/v--> percent. The coherent model agrees with the block model within <!--v:v_coherent-->0.5<!--/v--> percent. With the full tensor term the step from 12 to 16 levels changes ⟨n⟩ by at most <!--v:v_tensor-->0.2<!--/v--> percent.
 
 ## B. The searches
 
@@ -36,7 +36,7 @@ All these searches hold f_A < 0. The opposite sign brings the F = 1 repumper nea
 
 ## C. The polarizabilities of 5P₃/₂
 
-The scalar and the tensor polarizability at 1064 nm come from a sum over states ([`core/constants.py`](../../core/constants.py)). Moving either by its standard deviation changes ⟨n⟩ at the two optima by at most <!--v:atomic_sd-->0.3<!--/v--> percent. The ratios of the light shifts measured in a deep trap at 1064 nm [1] give slightly different values. With them ⟨n⟩ changes by at most <!--v:atomic_held-->1.8<!--/v--> percent at the same tones, and by at most <!--v:atomic_set-->0.6<!--/v--> percent with the tones set again.
+The scalar and the tensor polarizability at 1064 nm come from a sum over states ([`core/constants.py`](../../core/constants.py)). Moving either by its standard deviation changes ⟨n⟩ at the two optima by at most <!--v:atomic_sd-->0.3<!--/v--> percent. The ratios of the light shifts measured in a deep trap at 1064 nm [1] give slightly different values. With them ⟨n⟩ changes by at most <!--v:atomic_held-->2.1<!--/v--> percent at the same tones, and by at most <!--v:atomic_set-->1<!--/v--> percent with the tones set again.
 
 ## D. The cloud
 
@@ -44,17 +44,17 @@ The searches of the cloud use the model of chapter 9 with fewer radii, fewer axi
 
 ![The mean occupation of the D2 cloud near zero field over the settings with which its search begins](images/figV3_low.png)
 
-*__Fig. V11.3. The search of the D2 cloud near zero field.__ ⟨n⟩ at 24 settings around the optimum of one atom on the axis, with 600 trajectories each and the whole tensor light shift, at (a) 64 mG and (b) 100 mG. The gray line is the final cloud.*
+*__Fig. V11.3. The search of the D2 cloud near zero field.__ ⟨n⟩ at 24 settings around the optimum of one atom on the axis, with 600 trajectories each and the whole tensor light shift, at (a) 64 mG and (b) 100 mG. These clouds add the scattering paths as rates. The gray line is the final cloud, which adds their amplitudes.*
 
-Near zero field the D2 line has a search of its own with that term (Fig. V11.3). A round of steps around its lowest point, with 1,100 trajectories each, finds no lower one. On the D1 line the final cloud gives ⟨n⟩ = <!--v:cloud_d1-->(1.68 ± 0.07) × 10⁻²<!--/v-->, against <!--v:cloud_ch10-->1.75 × 10⁻²<!--/v--> with the numerical parameters of chapter 10.
+Near zero field the D2 line has a search of its own with that term (Fig. V11.3). Two rounds of steps lead on from its lowest point, with 1,100 trajectories each. The second finds no point that lies lower by more than its statistical error. On the D1 line the final cloud gives ⟨n⟩ = <!--v:cloud_d1-->(1.68 ± 0.07) × 10⁻²<!--/v-->, against <!--v:cloud_ch10-->1.75 × 10⁻²<!--/v--> with the numerical parameters of chapter 10.
 
-Finer numerical parameters change ⟨n⟩ on the D2 line by less than two standard errors, on the same 2,200 atoms. In the block model 128 radii and 32 levels with a step of 1 µs, as in chapter 10, change it by <!--v:cloud_numerics-->−6 ± 4<!--/v--> percent. With the whole tensor light shift at high field 60 radii and 20 levels with this step change it by <!--v:cloud_finer-->−4 ± 5<!--/v--> percent.
+Finer numerical parameters change ⟨n⟩ on the D2 line by less than two standard errors, on the same 2,200 atoms. In the block model 128 radii and 32 levels with a step of 1 µs, as in chapter 10, change it by <!--v:cloud_numerics-->−6 ± 4<!--/v--> percent. With the whole tensor light shift at high field 60 radii and 20 levels with this step change it by <!--v:cloud_finer-->+12 ± 10<!--/v--> percent.
 
 The trajectories with the whole tensor term step the ground amplitudes alone ([Appendix D](APPENDIX.md#d-trajectories-with-the-whole-tensor-light-shift)). For atoms at rest they follow the master equation of the coherent model ([`core/test_ensemble.py`](../../core/test_ensemble.py)).
 
 ## E. Fields beyond 50 G
 
-The searches of this chapter hold the field within 50 G. Fig. V11.4 goes on to 65 G. On the axis every other setting is searched again at each field, in the block model. The clouds keep the settings of an optimum, with the tones referred to the transitions at each field.
+The searches of this chapter hold the field within 50 G. Fig. V11.4 goes on to 65 G. On the axis every other setting is searched again at each field, in the block model. The clouds keep the settings of an optimum, with the tones referred to the transitions at each field. Those of the D2 line add the scattering paths as rates, so that ⟨n⟩ at 30 G differs from Fig. 11.6.
 
 ![The mean occupation against the field from 45 to 65 G, on the axis and in the moving clouds](images/figV4_beyond.png)
 

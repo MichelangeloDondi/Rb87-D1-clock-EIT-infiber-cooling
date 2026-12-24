@@ -16,7 +16,7 @@ The rate of the dark state of the pair, Eq. (A2), is that of the photons of a co
 
 The clouds follow <!--v:count-->2,200<!--/v--> atoms, or half as many in impure light, in the model with every coherence. All the points of a figure hold the same atoms with the same random numbers. The first point of Fig. 27.4b has no light running back.
 
-The intensity of the control at the site makes the change in a standing wave. An atom at rest at the two extreme phases ends within <!--v:scaled_most-->23<!--/v--> percent of the ⟨n⟩ that it has without light running back, when the control has there the amplitude that it sees.
+The intensity of the control at the site makes the change in a standing wave. An atom at rest at the two extreme phases ends within <!--v:scaled_most-->20<!--/v--> percent of the ⟨n⟩ that it has without light running back, when the control has there the amplitude that it sees.
 
 The test without the coherence keeps the σ⁻ light of the control on |2,+2⟩ and takes it as a rate and a light shift. The model refuses this treatment elsewhere, since the two pairs lie within 0.2 MHz of the same resonance.
 

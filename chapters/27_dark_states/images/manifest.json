@@ -1,16 +1,16 @@
 {
  "fig1_states": {
-  "../results/states.json": "316d11ffe0850d781938989c9268726eb573e97f02b87e6d3c2d94fe64f326ae"
+  "../results/states.json": "a5e2e115114d9ac8c194a103c432d4ddb0422831086a55dcb972a6d401186936"
  },
  "fig2_resonances": {
   "../results/resonances.json": "b665f5f6e5f137e8287920bb2e8e541d60b3ffeabcadf98750b2e5aa74e61557"
  },
  "fig3_second": {
   "../results/impure.json": "35a80e9d96fbfddfa53d386121433354e55d826ee84dcc3005b0751fc31c5c7c",
-  "../results/states.json": "316d11ffe0850d781938989c9268726eb573e97f02b87e6d3c2d94fe64f326ae"
+  "../results/states.json": "a5e2e115114d9ac8c194a103c432d4ddb0422831086a55dcb972a6d401186936"
  },
  "fig4_standing": {
-  "../results/rest.json": "38ba5de7046f9afa084e5933533493b5d8ee5866bffe84b427fa2b5f8bcb5350",
-  "../results/standing.json": "d0a442409674e2043e0ea31948a1e0c5fbc156aed819b482581fed3ffb1fdf1d"
+  "../results/rest.json": "84ffd73c18a3743e0e326f3975a3729a70d5d3019478215664562ca7b14f14bb",
+  "../results/standing.json": "f508c5e243661503f17695b9233f184370d1db109a4e9e1ec96c1a1f9a33f93d"
  }
 }

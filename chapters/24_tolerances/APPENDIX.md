@@ -60,14 +60,14 @@ The coefficients of Eq. (24.3) come from a least-squares fit of ln⟨n⟩ to all
 <!-- begin law -->
 | Coefficient | clock pair | stretched pair |
 |---|---|---|
-| n₀ | 0.038 | 0.010 |
-| c_R | +0.56 | −0.10 |
-| c_s, per percent in LP₀₂ | +0.27 | +0.34 |
+| n₀ | 0.023 | 0.010 |
+| c_R | +0.67 | −0.10 |
+| c_s, per percent in LP₀₂ | +0.26 | +0.34 |
 | c_p, per partner | +0.12 | +0.23 |
-| c_ε, per percent of the wrong polarization | +0.14 | +0.34 |
-| c_T | +0.09 | +0.00 |
+| c_ε, per percent of the wrong polarization | +0.20 | +0.34 |
+| c_T | +0.24 | +0.00 |
 | c_B | none | +0.49 |
-| rms of the fit | 14 percent | 26 percent |
+| rms of the fit | 15 percent | 26 percent |
 <!-- end law -->
 
 *Table 24.3. The coefficients of Eq. (24.3) for the two designs of the D2 line.*

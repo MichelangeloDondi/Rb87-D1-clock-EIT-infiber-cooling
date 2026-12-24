@@ -104,6 +104,7 @@ class StretchedProblem(OB.OrbitProblem):
             S = d1.Structure(B_G, self.U_MHz, tilt, self.line, self.tensor)
             self._tilted[key] = (d1.CoherentModel if self.coherent else d1.Model)(S, block=self.blocks_spec[0], extra_blocks=self.blocks_spec[1:])
             self._tilted[key].emission_tilt = float(tilt)
+            self._tilted[key].every_path = getattr(self, "every_path", False)
         return self._tilted[key]
 
     def comb(self, x, model, delta_kHz=None):

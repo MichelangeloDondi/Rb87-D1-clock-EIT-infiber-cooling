@@ -7,6 +7,7 @@ Fig. 16.2 (images/fig2_light.png): <n> of the three clouds against R, with the s
 Fig. 16.3 (images/fig3_cause.png): the cloud at a low R with one repumper at a time at its power for R = 0.5.
 Fig. 16.4 (images/fig4_lattice.png): the same as Fig. 16.2 against the power of each lattice beam.
 Fig. 16.5 (images/fig5_settings.png): how the searched settings move with both powers.
+Fig. 16.6 (images/fig6_lowered.png): the design to build now in a lattice whose power falls after the capture, from two initial temperatures.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
 """
@@ -21,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
-from core import figures, optimize as O, pages, style, trap        # noqa: E402
+from core import figures, optimize as O, pages, parameters as par, style, trap          # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 16
@@ -38,15 +39,12 @@ minus = lambda text: str(text).replace("-", "−")
 
 
 def load(*names):
-    """the stored results, with the cloud of the D2 line at run.TENSOR_W from the search in the whole model. The block model fails at a higher power, so that no searched cloud
-    stands there"""
+    """the stored results, with the cloud of the D2 line at run.TENSOR_W from the search in the whole model"""
     d = {n: O.load(RESULTS, n + ".json") for n in names if os.path.exists(os.path.join(RESULTS, n + ".json"))}
     if "power" in d and "whole" in d:
         for r in d["power"]["clouds"]["D2 tone"]:
             if r["power_W"] == d["whole"]["power_W"]:
                 r.update(searched=d["whole"]["cloud"], x=d["whole"]["x"])
-            elif r["power_W"] > d["whole"]["power_W"]:
-                r.update(searched=None, x=None, block=r["searched"])
     return d
 
 
@@ -196,7 +194,38 @@ def cause_figure(d):
     figures.save(fig, IMAGES, "fig3_cause", [os.path.join(RESULTS, "cause.json")])
 
 
-FIGURES = dict(light=light_figure, power=lattice_figure, cause=cause_figure)
+LOWERED_LOOK = {"default": dict(color=style.COLOR["D2 line"], marker="s", ls="-"), "colder": dict(color=style.OKABE_ITO["blue"], marker="o", mfc="white", ls=style.DASHED)}
+
+
+def ends(r):
+    """the share of the captured atoms that end trapped in the axial ground level"""
+    return r["stay"] * (1 - r["cloud"]["lost_10ms"]) * r["cloud"]["P0"]
+
+
+def lowered_figure(d):
+    """(a) <n> and (b) the captured atoms that stay and those that end in the axial ground level, against the power of each beam during the cooling"""
+    fig, axs = style.figure("two", 6.6, ncols=2)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.165, top=0.84, wspace=0.24)
+    handles = {}
+    for start, look in LOWERED_LOOK.items():
+        rows = sorted((r for r in d["lowered"]["rows"] if r["start"] == start), key=lambda r: r["power_W"])
+        P = [r["power_W"] for r in rows]
+        handles[start] = axs[0].errorbar(P, [r["cloud"]["n_window"] for r in rows], yerr=[r["cloud"]["sem_window"] for r in rows], lw=1.2, ms=4, elinewidth=0.8, **look)
+        axs[1].plot(P, [100 * r["stay"] for r in rows], lw=1.0, ms=3, **dict(look, ls=style.DOTTED, marker="."))
+        axs[1].plot(P, [100 * ends(r) for r in rows], lw=1.2, ms=4, **look)
+    decimals(axs[0], 0.01, 0.02, 0.03, 0.05)
+    axs[0].set(ylim=(0.01, 0.05), ylabel="⟨n⟩ from 7 to 10 ms")
+    axs[1].set(ylim=(0, 104), ylabel="captured atoms (%)")
+    for a, letter in zip(axs, "ab"):
+        ticks(a, (0.125, 0.18, 0.25, 0.35, 0.5))
+        a.set(xlabel="power of each beam during the cooling (W)", xlim=(0.115, 0.55))
+        style.panel(a, letter, x=-0.13, y=1.04)
+    fig.legend(list(handles.values()) + [Line2D([], [], color=style.INK, lw=1.0, ls=style.DOTTED, marker=".", ms=3), Line2D([], [], color=style.INK, lw=1.2)],
+               ["from %.0f/%.0f µK" % par.STARTS[s] for s in handles] + ["(b) after the ramp", "(b) in n = 0 at the end"], loc="upper center", ncol=4, frameon=False, fontsize=style.TICK_PT, columnspacing=1.6)
+    figures.save(fig, IMAGES, "fig6_lowered", [os.path.join(RESULTS, "lowered.json")])
+
+
+FIGURES = dict(light=light_figure, power=lattice_figure, cause=cause_figure, lowered=lowered_figure)
 
 
 # the numbers and tables of the pages ------------------------------------------------------------------------------------------------------------
@@ -214,9 +243,6 @@ def page_values(d):
             for r in rows:
                 k = "%s_%s%g" % (tag, letter, r[key])
                 v["held_" + k] = two(r["held"]["n_window"])
-                if not r["searched"]:
-                    v["block_%gW" % r[key]] = two(r["block"]["n_window"])
-                    continue
                 v.update({"n_" + k: two(r["searched"]["n_window"]), "lost_" + k: "%.1f" % (100 * r["searched"]["lost_10ms"]),
                           "rise_" + k: pages.signed(100 * (r["searched"]["n_window"] / base["n_window"] - 1), 0), "over_" + k: "%.1f" % (r["searched"]["n_window"] / base["n_window"])})
     for name in ("D2 tone", "D1"):                                  # Delta/2pi (MHz) and delta_eff/2pi (kHz) at the ends of the two scans
@@ -239,6 +265,12 @@ def page_values(d):
         back = lambda i: 100 * (q[0]["n_window"] - q[i]["n_window"]) / (q[0]["n_window"] - base)
         v.update(cause_all=two(q[0]["n_window"]), cause_1=two(q[1]["n_window"]), cause_2=two(q[2]["n_window"]), cause_both=two(q[3]["n_window"]),
                  back_1="%.0f" % back(1), back_2="%.0f" % back(2), back_both="%.0f" % back(3))
+    if "lowered" in d:
+        q = d["lowered"]
+        v.update(captured="%d" % q["captured"], lowered_count="%d" % q["count"], ramp_gap="%.0f" % np.ceil(100 * max(abs(s - r["stay"]) for r in q["rows"] for s in r["stay_after"].values())))
+    for r in d.get("lowered", dict(rows=[]))["rows"]:               # of the captured atoms, in percent: stay_ after the ramp, ends_ in the axial ground level at the end
+        k = "%s_%g" % (r["start"], r["power_W"])
+        v.update({"stay_" + k: "%.0f" % (100 * r["stay"]), "ends_" + k: "%.0f" % (100 * ends(r)), "low_" + k: two(r["cloud"]["n_window"]), "Tr_" + k: "%.0f" % r["radial_uK"]})
     for w in (0.25, 0.5, 1.0, 2.0):
         v.update({"depth_%g" % w: "%.0f" % float("%.2g" % trap.depth_uK(w)), "wz_%g" % w: "%.0f" % trap.axial_frequency_kHz(w)})
     return v
@@ -255,7 +287,7 @@ def settings_block(d):
 
 
 def page_content():
-    d = load("light", "power", "cause", "tensor", "whole")
+    d = load("light", "power", "cause", "tensor", "whole", "lowered")
     values, blocks = page_values(d), dict(settings=settings_block(d))
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -264,7 +296,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("light", "power", "cause", "tensor", "whole")
+    d = load("light", "power", "cause", "tensor", "whole", "lowered")
     which = sys.argv[1:]
     if not which or "powers" in which:
         powers_figure()

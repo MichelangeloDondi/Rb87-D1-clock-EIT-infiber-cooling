@@ -28,7 +28,7 @@ Fig. 12.2 maps ⟨n⟩ against the power of the pump at two fields. The first is
 
 *__Fig. 12.2. The cloud with the pump.__ ⟨n⟩ averaged between 7 and 10 ms against the rate at which the pump would excite |1,0⟩ on resonance on the axis. (a) The D1 line near zero field. (b) The D1 line at the clock field. (c) The D2 line at the clock field. The gray band is the cloud without the pump at the same field, with its standard error.*
 
-At the clock field the cloud without a pump is hot. The second Λ system is far from two-photon resonance, and the probe heats the atoms in |1,0⟩ until they leave it. The pump takes them out before. On the D1 line a rate of about 10⁵ s⁻¹ suffices, and the line of the pump and its detuning matter little. On the D2 line ⟨n⟩ falls up to the highest rate of the map, 10⁶ s⁻¹. The pump on the D2 line is the better one there, since it returns more of its atoms to |1,−1⟩ at once.
+At the clock field the cloud without a pump is hot. The second Λ system is far from two-photon resonance, and the probe heats the atoms in |1,0⟩ until they leave it. The pump takes them out before. On the D1 line a rate of about 10⁵ s⁻¹ suffices, and the line of the pump and its detuning matter little. On the D2 line ⟨n⟩ is lowest near 3 × 10⁵ s⁻¹ with the pump on the same line and falls up to 10⁶ s⁻¹ with that on the D1 line. The pump on the D2 line is the better one at the lower rates, since it returns more of its atoms to |1,−1⟩ at once.
 
 ## The cloud with the pump
 
@@ -46,7 +46,7 @@ From the best point of each map, rounds of trajectories move the cooling tones a
 |---|---|---|---|---|---|
 | magnetic field B | 55 mG | 55 mG | 3.23 G | 29.67 G | 3.23 G |
 | detuning of the control Δ/2π | 38 MHz | 38 MHz | 38 MHz | 48 MHz | 52 MHz |
-| probe ratio Ω_p/Ω_c | 0.113 | 0.113 | 0.113 | 0.126 | 0.086 |
+| probe ratio Ω_p/Ω_c | 0.113 | 0.113 | 0.113 | 0.107 | 0.086 |
 | control Ω_c/2π | 7.7 MHz | 7.7 MHz | 7.7 MHz | 8.1 MHz | 8.3 MHz |
 | two-photon detuning δ_eff/2π | +8 kHz | +8 kHz | +8 kHz | +30 kHz | +4 kHz |
 | pump: line, detuning on the axis | none | D2, −4 MHz | D2, −4 MHz | none | D2, −4 MHz |
@@ -58,7 +58,7 @@ From the best point of each map, rounds of trajectories move the cooling tones a
 
 </details>
 
-On the D1 line the pump changes ⟨n⟩ near zero field by <!--v:change_zero-->−7 ± 5<!--/v--> percent only. At the clock field it lowers ⟨n⟩ by a factor of <!--v:gain_d1-->6.1<!--/v-->, to <!--v:n1_d1-->(2.10 ± 0.09) × 10⁻²<!--/v-->. That is close to the <!--v:n0_d1-->(1.73 ± 0.08) × 10⁻²<!--/v--> without a pump near zero field, and <!--v:home1_d1-->97<!--/v--> percent of the atoms end in |1,−1⟩. On the D2 line the pump lowers ⟨n⟩ by a factor of <!--v:factor_d2-->1.9<!--/v-->, from <!--v:n0_d2-->(6.40 ± 0.22) × 10⁻²<!--/v--> at 30 G without it to <!--v:n1_d2-->(3.42 ± 0.11) × 10⁻²<!--/v--> at the clock field. The losses fall from <!--v:lost0_d2-->5.3<!--/v--> to <!--v:lost1_d2-->3.1<!--/v--> percent, and the atoms in |1,−1⟩ are colder as well (Fig. 12.4d). The D2 line then stays <!--v:lines1-->1.6<!--/v--> times above the D1 line, against <!--v:lines0-->3.7<!--/v--> times without a pump.
+On the D1 line the pump changes ⟨n⟩ near zero field by <!--v:change_zero-->−7 ± 5<!--/v--> percent only. At the clock field it lowers ⟨n⟩ by a factor of <!--v:gain_d1-->6.1<!--/v-->, to <!--v:n1_d1-->(2.10 ± 0.09) × 10⁻²<!--/v-->. That is close to the <!--v:n0_d1-->(1.73 ± 0.08) × 10⁻²<!--/v--> without a pump near zero field, and <!--v:home1_d1-->97<!--/v--> percent of the atoms end in |1,−1⟩. On the D2 line the pump lowers ⟨n⟩ by a factor of <!--v:factor_d2-->2.2<!--/v-->, from <!--v:n0_d2-->(5.41 ± 0.31) × 10⁻²<!--/v--> at 30 G without it to <!--v:n1_d2-->(2.42 ± 0.11) × 10⁻²<!--/v--> at the clock field. The losses fall from <!--v:lost0_d2-->5.4<!--/v--> to <!--v:lost1_d2-->3.1<!--/v--> percent, and the atoms in |1,−1⟩ are colder as well (Fig. 12.4d). The D2 line then stays <!--v:lines1-->1.2<!--/v--> times above the D1 line, against <!--v:lines0-->3.1<!--/v--> times without a pump.
 
 ![The population of each ground sublevel and its share of the mean occupation, without and with the pump](images/fig4_sublevels.png)
 
@@ -74,7 +74,7 @@ Without the pump the field must sit at the one value where the second Λ system 
 
 On the D1 line the cloud without the pump heats up between 0.2 and 10 G by a factor of <!--v:rise0_lo_d1-->6.3<!--/v--> to <!--v:rise0_hi_d1-->18<!--/v-->. With the pump ⟨n⟩ stays within a factor of <!--v:rise1_d1-->1.2<!--/v--> from zero to 10 G. When every tone keeps its frequency, an error of 1 G changes it by at most <!--v:held1_d1-->+14 ± 8<!--/v--> percent.
 
-On the D2 line this holds from about 0.5 G on. Below, the tensor light shift mixes the excited sublevels, and the tones excite |1,−1⟩ more ([chapter 11](../11_d2_line/README.md#the-moving-cloud)). The highest ⟨n⟩ with the pump is <!--v:peak1_d2-->0.14<!--/v--> at 0.2 G.
+On the D2 line this holds from about 0.5 G on. Below, the tensor light shift mixes the excited sublevels, and the tones excite |1,−1⟩ more ([chapter 11](../11_d2_line/README.md#the-moving-cloud)). The highest ⟨n⟩ with the pump is <!--v:peak1_d2-->0.15<!--/v--> at 0.2 G.
 
 The pump therefore relaxes the demand on the field from some ten milligauss to a gauss along the fiber. A stray field of <!--v:stray-->50<!--/v--> mG across it tilts the total field by <!--v:tilt_clock-->0.9<!--/v-->°, against <!--v:tilt_zero-->40<!--/v-->° near zero field. Coils that give the clock field and cancel the one across the fiber can then replace a shield ([tolerances](../13_second_drive/README.md#tolerance-to-the-field)).
 

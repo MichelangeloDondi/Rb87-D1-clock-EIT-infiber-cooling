@@ -6,7 +6,7 @@
 
 The lattice attracts the ground level of the atom and repels the excited one. The chapters before give the excited sublevels their light shift at the antinode and move them in the potential of the ground state. This chapter gives each excited sublevel its own potential and compares four clouds with and without it.
 
-The change is small. In the design to build now it is <!--v:cloud_d2_tone-->+2 ± 3<!--/v--> percent of ⟨n⟩, and in no other cloud does it exceed twice the statistical error of this comparison. The other chapters therefore stand without it.
+The change is small. In the design to build now it is <!--v:cloud_d2_tone-->+3 ± 3<!--/v--> percent of ⟨n⟩, and in no other cloud does it exceed twice the statistical error of this comparison. The other chapters therefore stand without it.
 
 ## The potential of the excited level
 
@@ -34,6 +34,6 @@ Near the axis the excited potential lowers ⟨n⟩ of an atom at rest, and betwe
 
 A test on the D1 line supports this. The mean of the excited potential in each axial level acts as such a shift. This mean alone changes ⟨n⟩ by <!--v:mean_0-->−5.0<!--/v--> percent on the axis, against <!--v:whole_0-->−2.5<!--/v--> percent with the whole potential. At 14 µm the two are <!--v:mean_14-->+13.2<!--/v--> and <!--v:whole_14-->+15.5<!--/v--> percent.
 
-A moving atom passes all these distances, and the two signs partly compensate each other. The excited potential changes ⟨n⟩ of the design to build now by <!--v:cloud_d2_tone-->+2 ± 3<!--/v--> percent and that of the D1 line without a pump by <!--v:cloud_d1-->+14 ± 7<!--/v--> percent (Fig. 21.2b). For the stretched pair the changes are <!--v:cloud_d2_stretched-->−5 ± 13<!--/v--> percent on the D2 line and <!--v:cloud_d1_stretched-->+3 ± 4<!--/v--> percent on the D1 line.
+A moving atom passes all these distances, and the two signs partly compensate each other. The excited potential changes ⟨n⟩ of the design to build now by <!--v:cloud_d2_tone-->+3 ± 3<!--/v--> percent and that of the D1 line without a pump by <!--v:cloud_d1-->+14 ± 7<!--/v--> percent (Fig. 21.2b). For the stretched pair the changes are <!--v:cloud_d2_stretched-->−5 ± 13<!--/v--> percent on the D2 line and <!--v:cloud_d1_stretched-->+3 ± 4<!--/v--> percent on the D1 line.
 
 The [validation](VALIDATION.md) gives the numerical checks.

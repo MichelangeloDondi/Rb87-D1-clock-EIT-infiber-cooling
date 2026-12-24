@@ -4,7 +4,7 @@
    "optimum": "low",
    "left_out": "every coupling",
    "tones": "frozen",
-   "n_10ms": 0.01816012237185822
+   "n_10ms": 0.018160122371858295
   },
   {
    "optimum": "low",
@@ -22,37 +22,37 @@
    "optimum": "low",
    "left_out": "F' = 0",
    "tones": "set again",
-   "n_10ms": 0.017255051522313384
+   "n_10ms": 0.017255051522313342
   },
   {
    "optimum": "low",
    "left_out": "F' = 1",
    "tones": "frozen",
-   "n_10ms": 0.03450861999094675
+   "n_10ms": 0.034508619990946766
   },
   {
    "optimum": "low",
    "left_out": "F' = 1",
    "tones": "set again",
-   "n_10ms": 0.03416263604281215
+   "n_10ms": 0.03416263604281224
   },
   {
    "optimum": "low",
    "left_out": "F' = 3",
    "tones": "frozen",
-   "n_10ms": 0.09864321141715754
+   "n_10ms": 0.09864321141715775
   },
   {
    "optimum": "low",
    "left_out": "F' = 3",
    "tones": "set again",
-   "n_10ms": 0.01837613381830843
+   "n_10ms": 0.01837613381830851
   },
   {
    "optimum": "low",
    "left_out": "|2,-2> -> |3',-3>",
    "tones": "frozen",
-   "n_10ms": 0.017894795228158806
+   "n_10ms": 0.01789479522815889
   },
   {
    "optimum": "low",
@@ -64,13 +64,13 @@
    "optimum": "low",
    "left_out": "tensor light shift",
    "tones": "frozen",
-   "n_10ms": 0.01845174012363741
+   "n_10ms": 0.018451740123637473
   },
   {
    "optimum": "low",
    "left_out": "tensor light shift",
    "tones": "set again",
-   "n_10ms": 0.018402351027108885
+   "n_10ms": 0.01840235102710887
   },
   {
    "optimum": "high",
@@ -82,7 +82,7 @@
    "optimum": "high",
    "left_out": "every coupling",
    "tones": "set again",
-   "n_10ms": 0.01602794435434588
+   "n_10ms": 0.016027944354345965
   },
   {
    "optimum": "high",
@@ -94,7 +94,7 @@
    "optimum": "high",
    "left_out": "F' = 0",
    "tones": "set again",
-   "n_10ms": 0.015587410534878441
+   "n_10ms": 0.015587410534878514
   },
   {
    "optimum": "high",
@@ -106,13 +106,13 @@
    "optimum": "high",
    "left_out": "F' = 1",
    "tones": "set again",
-   "n_10ms": 0.20644757159392235
+   "n_10ms": 0.20644757159392246
   },
   {
    "optimum": "high",
    "left_out": "F' = 3",
    "tones": "frozen",
-   "n_10ms": 1.0673085506900724
+   "n_10ms": 1.0673085506900726
   },
   {
    "optimum": "high",
@@ -124,7 +124,7 @@
    "optimum": "high",
    "left_out": "|2,-2> -> |3',-3>",
    "tones": "frozen",
-   "n_10ms": 0.015975891207103167
+   "n_10ms": 0.015975891207103236
   },
   {
    "optimum": "high",
@@ -142,31 +142,31 @@
    "optimum": "high",
    "left_out": "tensor light shift",
    "tones": "set again",
-   "n_10ms": 0.020602091326186196
+   "n_10ms": 0.020602091326186275
   },
   {
    "optimum": "low",
    "left_out": "full",
    "tones": "frozen",
-   "n_10ms": 0.021484271095761804
+   "n_10ms": 0.018152055233709507
   },
   {
    "optimum": "low",
    "left_out": "full",
    "tones": "set again",
-   "n_10ms": 0.02452728217465664
+   "n_10ms": 0.02628621007730062
   },
   {
    "optimum": "high",
    "left_out": "full",
    "tones": "frozen",
-   "n_10ms": 0.01647005398665206
+   "n_10ms": 0.016856272295801014
   },
   {
    "optimum": "high",
    "left_out": "full",
    "tones": "set again",
-   "n_10ms": 0.01640714579898579
+   "n_10ms": 0.016879456030561027
   }
  ]
 }

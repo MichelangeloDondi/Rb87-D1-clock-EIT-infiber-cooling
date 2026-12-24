@@ -1,0 +1,23 @@
+{
+ "fig1_rates": {
+  "../results/rates.json": "51b6c2769656c0616aa2a87d3b89b1580308602a059050b8d5b38a12bb2d6547"
+ },
+ "fig2_slow": {
+  "../results/offsets.json": "1ef7b93c2d7005c51e3e9915942bfa255ce531ef0fb0232b1afa9c013116ef33"
+ },
+ "fig3_noise": {
+  "../results/frequency.json": "ceaf337fc18e2a50028fa97e5167192d67a734c200d7319e92a4e4c2978701d0",
+  "../results/mains.json": "2a204f9e8a10f9aeb2c7497c8f2e3392766a95e15845bf3967ec5d4c69eae978",
+  "../results/white.json": "dc4dac7757ea0df4ec4bea0f732dd7f0247d656ec8ba710c00803e853d20ed0c"
+ },
+ "fig4_lattice": {
+  "../results/lattice.json": "13f27f5b29439015f516b2b89b88a8b48bd4c4e42c30793daff00941a0b86a21"
+ },
+ "fig5_direction": {
+  "../results/direction.json": "3f0b53a17ddb7069548424b9006fe0fae5a71c13d5f19d0f55cfe286f1f8ddaa"
+ },
+ "fig6_tolerance": {
+  "../results/mains.json": "2a204f9e8a10f9aeb2c7497c8f2e3392766a95e15845bf3967ec5d4c69eae978",
+  "../results/offsets.json": "1ef7b93c2d7005c51e3e9915942bfa255ce531ef0fb0232b1afa9c013116ef33"
+ }
+}

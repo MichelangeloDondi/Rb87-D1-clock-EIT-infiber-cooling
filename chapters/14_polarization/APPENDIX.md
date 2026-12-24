@@ -30,7 +30,7 @@ The settings keep the meaning that they have in the earlier chapters. The two-ph
 \delta_\mathrm{eff} = \delta + \frac{\delta E_{|1,-1\rangle} - \delta E_{|2,+1\rangle}}{\hbar}, \qquad (14.2)
 ```
 
-and the light shifts δE now hold both components of every tone. The opposite component of the control shifts |2,+1⟩ through |2′,+2⟩, for instance. At 10 dB the frequency of the probe follows by up to <!--v:shift-->63<!--/v--> kHz. All the powers are scaled so that the control keeps its Rabi frequency on |2,+1⟩ → |2′,0⟩. The intended component thus keeps its power, and the total power is higher by the share ε, 1 percent at 20 dB and 10 percent at 10 dB. A laboratory does the same when it tunes the modulator and the power for the lowest temperature.
+and the light shifts δE now hold both components of every tone. The opposite component of the control shifts |2,+1⟩ through |2′,+2⟩, for instance. At 10 dB the frequency of the probe follows by up to <!--v:shift-->70<!--/v--> kHz. All the powers are scaled so that the control keeps its Rabi frequency on |2,+1⟩ → |2′,0⟩. The intended component thus keeps its power, and the total power is higher by the share ε, 1 percent at 20 dB and 10 percent at 10 dB. A laboratory does the same when it tunes the modulator and the power for the lowest temperature.
 
 ## C. The coherent model
 

@@ -1,14 +1,14 @@
 {
- "n_10ms": 0.16020719052140142,
+ "n_10ms": 0.13599012874098299,
  "label": "%s, median",
  "start": "default",
  "what": "D2 line, second tone on the EOM, median over the apparatus with the tones set again",
  "clouds": {
   "D2 tone": {
-   "median": 0.16020719052140142,
-   "low": 0.08356138000577443,
-   "high": 0.24744059932582918,
-   "coupled": 0.0681723173101165
+   "median": 0.13599012874098299,
+   "low": 0.07355838184585062,
+   "high": 0.23431049343566598,
+   "coupled": 0.052606264169883954
   },
   "D2 stretched": {
    "median": 0.035918281802878996,

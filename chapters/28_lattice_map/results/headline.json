@@ -1,7 +1,7 @@
 {
- "n_10ms": 0.02184086677516779,
- "sem": 0.0018644319883024116,
- "P0_10ms": 0.9791948084778679,
+ "n_10ms": 0.015485612190413146,
+ "sem": 0.000971271091818677,
+ "P0_10ms": 0.9852214989658881,
  "label": "%s, best lattice",
  "start": "default",
  "what": "D2 line, second tone on the EOM, in the lattice of the map where it cools best",
@@ -53,13 +53,13 @@
     "wavelength_nm": 1064.0,
     "power_W": 0.5,
     "depth_uK": 536.922776931213,
-    "n_window": 0.033596911571037114
+    "n_window": 0.026596373028137756
    },
    "best": {
     "wavelength_nm": 810.0,
     "power_W": 0.125,
     "depth_uK": 1106.6271517894888,
-    "n_window": 0.02132298636304987
+    "n_window": 0.01604658246852959
    }
   }
  }

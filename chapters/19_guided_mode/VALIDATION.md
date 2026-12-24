@@ -19,7 +19,7 @@ With all the light in one mode the clouds return those of their chapters.
 <!-- begin pure -->
 | ⟨n⟩ from 7 to 10 ms | this chapter | chapter of the cloud |
 |---|---|---|
-| D2 line, clock pair, second EOM tone | 0.0366 ± 0.0011 | 0.0359 ± 0.0005 |
+| D2 line, clock pair, second EOM tone | 0.0268 ± 0.0008 | 0.0277 ± 0.0007 |
 | D1 line, clock pair, no pump | 0.0209 ± 0.0025 | 0.0187 ± 0.0009 |
 | D2 line, stretched pair | 0.0122 ± 0.0018 | 0.0115 ± 0.0008 |
 | D1 line, stretched pair | 0.0115 ± 0.0008 | 0.0111 ± 0.0005 |

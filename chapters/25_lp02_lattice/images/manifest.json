@@ -1,18 +1,18 @@
 {
  "fig1_modes": {},
  "fig2_light": {
-  "../results/light.json": "db74dea2e074cf89710164384b4ccabf11b398d1b06a5f24d4c25b32cfc68d30"
+  "../results/light.json": "f57323cb9b5ae1b5995a015d79b379b36d0de35a8d405df37dc91d5f8400773a"
  },
  "fig3_rest": {
-  "../results/lobe.json": "e94a9eaecf0e7b828d96c5796ecdeafa4185280881775786b87384bfc9380b34"
+  "../results/lobe.json": "67d53542304211f5648fad280994f6af5fd920801c4caa55d6cf25ffa2214dbe"
  },
  "fig4_clouds": {
-  "../results/light.json": "db74dea2e074cf89710164384b4ccabf11b398d1b06a5f24d4c25b32cfc68d30",
-  "../results/lobe.json": "e94a9eaecf0e7b828d96c5796ecdeafa4185280881775786b87384bfc9380b34"
+  "../results/light.json": "f57323cb9b5ae1b5995a015d79b379b36d0de35a8d405df37dc91d5f8400773a",
+  "../results/lobe.json": "67d53542304211f5648fad280994f6af5fd920801c4caa55d6cf25ffa2214dbe"
  },
  "fig5_launch": {
-  "../results/admixture.json": "6459005c5305e8c06368cd990e12ac88df5307a4c11e8ee40efcbdb3577bcf0c",
-  "../results/higher.json": "1ad15b48203fad0592a165cb36ff4a9a1f4964dbacc1dbea72cd37874f0c08c0",
-  "../results/lobe.json": "e94a9eaecf0e7b828d96c5796ecdeafa4185280881775786b87384bfc9380b34"
+  "../results/admixture.json": "ff2768bf2e3ac1f5b88efb2ef6d6f5c96efc35ae60150e27a85bd415815a385f",
+  "../results/higher.json": "ca9c23d2a49206b169c4a90bc4af1e1215e799ccf7c5c482425ff0a29afd3267",
+  "../results/lobe.json": "67d53542304211f5648fad280994f6af5fd920801c4caa55d6cf25ffa2214dbe"
  }
 }

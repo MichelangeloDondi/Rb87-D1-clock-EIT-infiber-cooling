@@ -1,0 +1,8 @@
+{
+ "n_10ms": 0.011351122052002963,
+ "sem": 0.001095915406745775,
+ "P0_10ms": 0.9898697186277188,
+ "label": "%s, 10 mG ripple",
+ "start": "default",
+ "what": "D2 line, stretched pair, in a field that oscillates by 10 mG at 50 Hz"
+}

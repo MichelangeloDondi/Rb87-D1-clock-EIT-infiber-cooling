@@ -1,19 +1,24 @@
 {
  "fig1_scheme": {
-  "../results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9"
+  "../results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04"
  },
  "fig2_lines": {
-  "../results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9"
+  "../results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04"
  },
  "fig3_check": {
-  "../results/check.json": "4592798c0a9e983c01de3b569f4d77bf12fe6be6511c1f781f604d2215855f1c"
+  "../results/check.json": "33edc733ff63754327bf9f1a9f278ed2b63813c1e92eaf0e9ca9ea52238b53be"
  },
  "fig4_options": {
-  "../results/final.json": "04079ae83b7a2d5ea3b39207a6090da1894ce1c743865f32ce80cf86cf1194f9"
+  "../results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04"
  },
  "fig5_tolerance": {
-  "../results/field.json": "765aa445bdbe601f14bfcfd53f100f25262791fd01c344d9393c7cf11649c2f0",
-  "../results/tilt.json": "888797f583841f2475112db40ba78c4a8d1b875720059ef5e8fc410983761030"
+  "../results/field.json": "cf9c208a96f6a81289ca2f732776858d4c156b2ca0f3b3220451c5eb9d431a2a",
+  "../results/tilt.json": "086dddf0bdcd861303816f5f4bd709f1347db45558794adfc72abfc60f00cf5d"
+ },
+ "fig6_paths": {
+  "../results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04",
+  "../results/interference.json": "c66bde16e398f333786378c2348dd338f973e6fa44f768330a30fe55718c0bef",
+  "../results/paths.json": "ec4b602682c5e36e989eb63e4e929c2e7b97e8316463b0f9d799bccf4e183a19"
  },
  "figV1_map": {
   "../results/map.json": "56187b9abc0b8acc54da8620c89afdf4ba9008aac0e4551f14b6f166171c603b"

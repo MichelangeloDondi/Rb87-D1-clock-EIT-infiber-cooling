@@ -1,7 +1,7 @@
 # Appendix 28. Wavelength and power of the lattice
 
 <!-- begin nav -->
-[← 27. Dark states and standing waves](../27_dark_states/README.md) · [28. Wavelength and power of the lattice](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 27. Dark states and standing waves](../27_dark_states/README.md) · [28. Wavelength and power of the lattice](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [29. Magnetic noise and lattice polarization →](../29_field_noise/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

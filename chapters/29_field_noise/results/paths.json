@@ -1,0 +1,40 @@
+{
+ "rows": [
+  {
+   "cloud": "D2 tone",
+   "r_um": 0.0,
+   "without_paths": false,
+   "n_10ms": 0.06966612506950391
+  },
+  {
+   "cloud": "D2 tone",
+   "r_um": 0.0,
+   "without_paths": true,
+   "n_10ms": 0.03807323137349048
+  },
+  {
+   "cloud": "D2 stretched",
+   "r_um": 0.0,
+   "without_paths": false,
+   "n_10ms": 0.019878391085811173
+  },
+  {
+   "cloud": "D2 tone",
+   "r_um": 6.0,
+   "without_paths": false,
+   "n_10ms": 0.024598000340410955
+  },
+  {
+   "cloud": "D2 tone",
+   "r_um": 6.0,
+   "without_paths": true,
+   "n_10ms": 0.01664469955366753
+  },
+  {
+   "cloud": "D2 stretched",
+   "r_um": 6.0,
+   "without_paths": false,
+   "n_10ms": 0.009041787168798715
+  }
+ ]
+}

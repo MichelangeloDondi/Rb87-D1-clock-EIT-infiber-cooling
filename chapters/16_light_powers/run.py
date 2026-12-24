@@ -5,6 +5,7 @@
     python run.py power         results/power.json     the first and the last of them against the power of the two lattice beams
     python run.py whole         results/whole.json     the cloud of the design in a deeper lattice searched once more, with the whole tensor light shift and with the field free
     python run.py tensor        results/tensor.json    the same cloud before that search, with the whole tensor light shift and with its diagonal part alone
+    python run.py lowered       results/lowered.json   the cloud of the design after a capture at 0.5 W per beam, with the power lowered before the cooling
     python run.py headline      results/headline.json  the cloud at the lowest R that the present fiber may give, for the first page
     python run.py cause         results/cause.json     the cloud of the design at a low R with one of the two repumpers, or both, at its power for R = 0.5
 
@@ -211,9 +212,67 @@ def tensor():
 def tensor_case():
     x, num = json.loads(os.environ["LATTICE_CASE"]), dict(EN.FAST_TENSOR, batch=FINAL_COUNT["D2"] // 10)
     keys = ("n_window", "sem_window", "n_10ms", "sem", "lost_10ms", "P0", "photons")
+    cases = dict(full=problem("D2 tone"), diagonal=problem("D2 tone", "diagonal"))
+    q = cases["diagonal"]                                          # every coherence and the interference of the paths as in the whole model
+    q.coherent = q.every_path = True
+    q._models.clear()
     with Pool(WORKERS) as pool:
-        print(json.dumps({kind: {k: s[k] for k in keys} for kind in ("full", "diagonal") for s in EN.evaluate(
-            problem("D2 tone", None if kind == "full" else kind), [np.array(x)], FINAL_COUNT["D2"], CAMPAIGN + " final", pool, numerics=num)}))
+        print(json.dumps({kind: {k: s[k] for k in keys} for kind, p in cases.items() for s in EN.evaluate(
+            p, [np.array(x)], FINAL_COUNT["D2"], CAMPAIGN + " final", pool, numerics=num)}))
+
+
+LOWERED_W, LOWERED_STARTS, RAMP_US = (0.5, 0.35, 0.25, 0.18, 0.125), ("default", "colder"), 3000.0          # the power during the cooling of atoms captured at the power of the design
+OTHER_RAMPS_US = (1000.0, 10000.0)                                 # ramps that test how the atoms that stay depend on the duration
+CAPTURED = 6600                                                    # atoms at the start of the ramp, of which FINAL_COUNT of those that stay are followed
+
+
+def lowered_settings(power_W):
+    """the settings of the design to build now in a lattice of lower power at 1064 nm: those of the best clouds of chapter 28 at 0.5, 0.25 and 0.125 W, linear in the logarithm of the power between them"""
+    rows = {r["power_W"]: r for r in O.load(os.path.join(ROOT, "28_lattice_map", "results"), "lattices.json")["clouds"]["D2 tone"] if r["wavelength_nm"] == 1064.0}
+    best = lambda r: r["points"][min(range(len(r["clouds"])), key=lambda i: r["clouds"][i]["n_window"])]
+    at = np.array([best(rows[P]) for P in (0.125, 0.25, 0.5)], float)
+    return [float(np.interp(np.log2(power_W), (-3.0, -2.0, -1.0), column)) for column in at.T]
+
+
+def lowered():
+    """the design to build now after a capture at DESIGN_W per beam, with the power lowered in RAMP_US before the cooling (core.lowering)"""
+    rows = []
+    for start in LOWERED_STARTS:
+        cld = EN.cloud(CAPTURED, CAMPAIGN + " lowered", EN.FAST_TENSOR["levels"], start)
+        path = os.path.join(UNITS, "captured_%s.npz" % start)
+        os.makedirs(UNITS, exist_ok=True)
+        np.savez(path, pos=cld.pos, vel=cld.vel, levels=cld.levels, weight=(cld.weights / cld.counts)[cld.atom])
+        for P in LOWERED_W:
+            x = lowered_settings(P)
+            r = subprocess.run([sys.executable, os.path.abspath(__file__), "lowered_case"], capture_output=True, text=True, cwd=HERE, env=dict(os.environ, LATTICE_POWER_W="%g" % P, LATTICE_CASE=json.dumps([path, start, x])))
+            if r.returncode:
+                sys.exit(r.stderr[-2000:])
+            rows.append(dict(start=start, power_W=P, **json.loads(r.stdout.strip().splitlines()[-1])))
+            q = rows[-1]
+            print("%s, %g W: %.3f of the atoms stay, <n> = %.4f +- %.4f, lost %.3f" % (start, P, q["stay"], q["cloud"]["n_window"], q["cloud"]["sem_window"], q["cloud"]["lost_10ms"]), flush=True)
+    O.save(RESULTS, "lowered.json", dict(captured_W=DESIGN_W, ramp_us=RAMP_US, captured=CAPTURED, count=FINAL_COUNT["D2"], rows=rows))
+
+
+def lowered_case():
+    from core import lowering as LO
+    path, start, x = json.loads(os.environ["LATTICE_CASE"])
+    p, q, count = problem("D2 tone"), np.load(path), FINAL_COUNT["D2"]
+    for step in (0.0, -10.0, 10.0, -20.0, 20.0, -30.0, 30.0):         # f_A next to the interpolated one at which no two tones come near a further two-photon resonance
+        y = np.array(x, float)
+        y[4] += step
+        if p.accepts(y):
+            break
+    x = y.tolist()
+    pos, vel, stay = LO.lower(q["pos"], q["vel"], q["levels"], DESIGN_W, RAMP_US)
+    w = np.where(stay, q["weight"], 0.0)
+    pick = np.random.default_rng(16).choice(len(w), size=min(count, int(stay.sum())), replace=False, p=w / w.sum())
+    T_radial, n_start = LO.temperatures(pos, vel, q["levels"], stay)
+    share = lambda kept: float(np.where(kept, q["weight"], 0.0).sum() / q["weight"].sum())
+    others = {"%g" % T: share(LO.lower(q["pos"], q["vel"], q["levels"], DESIGN_W, T)[2]) for T in OTHER_RAMPS_US}
+    with Pool(WORKERS) as pool:
+        s = keep.unit(UNITS, "lowered_%s_P%g" % (start, config.TRAP_POWER_W), [x, len(pick), RAMP_US], lambda: short(EN.evaluate(
+            p, [y], len(pick), CAMPAIGN + " lowered", pool, numerics=numerics("D2 tone", len(pick)), atoms=LO.Atoms(pos[pick], vel[pick], q["levels"][pick]))[0]))
+    print(json.dumps(dict(x=x, stay=share(stay), stay_after=others, radial_uK=T_radial, n_start=n_start, depth_uK=float(trap.depth_uK()), cloud={k: v for k, v in s.items() if k != "joint_1m1"})))
 
 
 def headline():
@@ -222,11 +281,11 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%%s at R = %g" % CAUSE_R, start="default", what="D2 line, second tone on the EOM, R = %g" % CAUSE_R))
 
 
-STAGES = dict(light=light, power=power, cause=cause, tensor=tensor, whole=whole, headline=headline)
+STAGES = dict(light=light, power=power, cause=cause, tensor=tensor, whole=whole, lowered=lowered, headline=headline)
 
 if __name__ == "__main__":
-    if sys.argv[1:] in (["power_case"], ["tensor_case"], ["whole_case"]):
-        dict(power_case=power_case, tensor_case=tensor_case, whole_case=whole_case)[sys.argv[1]]()
+    if sys.argv[1:] in (["power_case"], ["tensor_case"], ["whole_case"], ["lowered_case"]):
+        dict(power_case=power_case, tensor_case=tensor_case, whole_case=whole_case, lowered_case=lowered_case)[sys.argv[1]]()
     else:
         for name in sys.argv[1:] or list(STAGES):
             print(name, flush=True)

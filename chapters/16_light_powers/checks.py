@@ -15,7 +15,7 @@ from core.checks import report, finish                        # noqa: E402
 import run                                                    # noqa: E402
 import plots                                                  # noqa: E402
 
-d = plots.load("light", "power", "cause", "tensor", "whole")
+d = plots.load("light", "power", "cause", "tensor", "whole", "lowered")
 for stage, key in (("light", "R"), ("power", "power_W")):
     for name, rows in d[stage]["clouds"].items():
         for r in rows:
@@ -46,5 +46,8 @@ report("the diagonal part alone of the tensor light shift lowers <n> of the deep
        "%.4f against %.4f at %g W" % (t["diagonal"]["n_window"], t["full"]["n_window"], t["power_W"]))
 report("the search in the whole model does not raise <n>", w["cloud"]["n_window"] < t["full"]["n_window"] + 2 * np.hypot(w["cloud"]["sem_window"], t["full"]["sem_window"]),
        "%.4f from %.4f" % (w["cloud"]["n_window"], t["full"]["n_window"]))
+rows = d["lowered"]["rows"]
+gap = max(abs(share - r["stay"]) for r in rows for share in r["stay_after"].values())
+report("the atoms that stay after the ramp of the lattice hardly depend on its duration, from 1 to 10 ms", gap < 0.02, "within %.3f of the captured atoms" % gap)
 chapter.refinement(HERE, plots.page_content())
 finish()

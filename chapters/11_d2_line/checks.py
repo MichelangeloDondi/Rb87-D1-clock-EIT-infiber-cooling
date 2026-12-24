@@ -21,13 +21,13 @@ for q in d["minima"]["minima"]:
     full = q["model"] == "full tensor"
     p = run.problem(q["line"], "full" if full else "diagonal")
     n = float(np.exp(run.log_n(p, np.array(q["x"]), run.TENSOR_LEVELS if full else p.N)))
-    report("%s at %.2f G: the quick evolution at the stored settings gives the stored <n> within 3 percent" % (q["line"], q["B_G"]),
-           abs(n / q["n_10ms"] - 1) < 0.03, "%.5f against %.5f" % (n, q["n_10ms"]))
+    stored = q["search_n_10ms"] if full else q["n_10ms"]          # with the full tensor light shift that of the search, on the same axial levels
+    report("%s at %.2f G: the quick evolution at the stored settings gives the stored <n> within 3 percent" % (q["line"], q["B_G"]), abs(n / stored - 1) < 0.03, "%.5f against %.5f" % (n, stored))
     rows = d["tensor"]["rows"] if full else d["sweep"]["lines"][q["line"]]
     lo, hi = q["window_G"]
     least = min(r["n_10ms"] for r in rows if lo <= r["B_G"] <= hi)
-    report("%s at %.2f G: no point of the sweep in this range of the field lies lower" % (q["line"], q["B_G"]), q["n_10ms"] <= 1.02 * least,
-           "%.5f, lowest of the sweep %.5f" % (q["n_10ms"], least))
+    report("%s at %.2f G: no point of the sweep in this range of the field lies lower" % (q["line"], q["B_G"]), stored <= 1.02 * least,
+           "%.5f, lowest of the sweep %.5f" % (stored, least))
 c = {(q["optimum"], q["left_out"], q["tones"]): q["n_10ms"] for q in d["couplings"]["rows"]}
 for f in ("low", "high"):
     a, b = c[(f, "every coupling", "frozen")], c[(f, "every coupling", "set again")]
@@ -51,8 +51,9 @@ if "cloud" in cloud:                                          # the moving cloud
     report("the clouds of the D2 line hold the whole tensor light shift, which the block model misses near zero field",
            m["full"]["n_10ms"] - m["block"]["n_10ms"] > 3 * np.hypot(m["full"]["sem"], m["block"]["sem"]), "%.4f against %.4f" % (m["full"]["n_10ms"], m["block"]["n_10ms"]))
     low = O.load(run.RESULTS, "cloud_low.json")
-    report("near zero field the final cloud of the D2 line is the end of its search, whose last round finds no lower point", low["x"] == p["D2 low"]["x"] and low["rounds"][-1]["best"] == 0,
-           "%.4f, lowest neighbor %.4f" % (low["rounds"][-1]["points"][0]["n_window"], min(q["n_window"] for q in low["rounds"][-1]["points"][1:])))
+    last = low["rounds"][-1]
+    report("near zero field the final cloud of the D2 line is the end of its search, whose last round finds no point lower by more than its statistical error", low["x"] == p["D2 low"]["x"] and (
+        last["best"] == 0 or last["difference"] > -last["difference_sem"]), "%.4f, lowest neighbor %.4f" % (low["rounds"][-1]["points"][0]["n_window"], min(q["n_window"] for q in low["rounds"][-1]["points"][1:])))
     e = {(r["line"], r["left_out"], tuple(r["sublevel"])): r["leaves"] for r in O.load(run.RESULTS, "emptying.json")["rows"]}
     a, b = e["D2", "nothing", (1, -1)], e["D1", "nothing", (1, -1)]
     report("an atom on the axis leaves |1,-1> more than three times as often on the D2 line as on the D1 line, less often without F' = 3 or without the mixing of the excited "

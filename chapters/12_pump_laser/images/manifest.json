@@ -3,21 +3,21 @@
   "../../10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d"
  },
  "fig2_map": {
-  "../results/map.json": "1abaf00c7889287867f7b472a5374e4b17d0701944d04fd0a816a847fcfb3554"
+  "../results/map.json": "638aa059c99ca6381c11af2de5b7792acceb240fad642992c6428b86557a54b9"
  },
  "fig3_clouds": {
-  "../results/final.json": "900832a23e10190733d8c8682dd3b177875dd5d243b3d3f6543dd1dd9b216c80",
-  "../results/reach.json": "baa26fdccf433c4851ab9b6cba60a14a138c269aabec35d69e1fce63fe77360b"
+  "../results/final.json": "25842fe7ae8fd71581160c1cd95e5d1a646e5ea96be0cd4fae673d1a7403719c",
+  "../results/reach.json": "4168473310b1074029aac5329af2a17652da7a7c61626440f9f29dd272608c2b"
  },
  "fig4_sublevels": {
-  "../results/final.json": "900832a23e10190733d8c8682dd3b177875dd5d243b3d3f6543dd1dd9b216c80"
+  "../results/final.json": "25842fe7ae8fd71581160c1cd95e5d1a646e5ea96be0cd4fae673d1a7403719c"
  },
  "fig5_field": {
-  "../results/field.json": "5185d24f23e42e2c38a0833b0b0c13afb01de603b7be3626c1a4b6c5948d4035"
+  "../results/field.json": "4e585bbed619b001a7ac302191c1875819e335aa507dd62e018eb356d60609c2"
  },
  "fig6_radius": {
   "../../10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d",
-  "../results/final.json": "900832a23e10190733d8c8682dd3b177875dd5d243b3d3f6543dd1dd9b216c80"
+  "../results/final.json": "25842fe7ae8fd71581160c1cd95e5d1a646e5ea96be0cd4fae673d1a7403719c"
  },
  "figV1_direction": {
   "../results/direction.json": "f2f66f71d7849ed1b0adddfbeb73a8d7686ca9f0f192ae862df8ef7a0e6b8d80"

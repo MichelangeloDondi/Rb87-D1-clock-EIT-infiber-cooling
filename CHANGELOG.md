@@ -2,25 +2,19 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
-## 1.13.1
+## 1.14.0
 
-The gain in atoms of chapter 28 is that of the atoms carried from the molasses, 1.3 times at 852 nm.
+The paths of a scattered photon through the excited hyperfine levels interfere. The clouds of the D2 line now add their amplitudes, where they added their rates ([chapter 13](chapters/13_second_drive/README.md#interference-of-the-scattering-paths)). ⟨n⟩ of the design to build now changes from (3.87 ± 0.13) × 10⁻² to (2.69 ± 0.13) × 10⁻². Every other cloud of the clock pair on this line changes in the same sense, near zero field from (6.02 ± 0.12) × 10⁻² to (4.70 ± 0.11) × 10⁻² with new settings.
 
-## 1.13.0
+Chapter 29 follows the clouds in fields that err and fluctuate. Chapter 16 adds a lattice whose power falls after the capture.
 
-Chapter 28 maps four clouds over the wavelength and the power of the lattice, with the photons that the atoms scatter from it. The design to build now reaches ⟨n⟩ = 0.021 to 0.025 from 810 to 976 nm, against 0.034 at 1064 nm.
+## 1.13.0 and 1.13.1
 
-## 1.11.0 and 1.12.0
+Chapter 28 maps four clouds over the wavelength and the power of the lattice, with the photons that the atoms scatter from it. A lattice at 852 nm carries 1.3 times as many atoms into the core.
 
-Chapter 25 puts the lattice into the LP₀₂ mode, chapter 26 follows both beams through an optically thick cloud, and chapter 27 follows the dark states. One percent of the control running back raises ⟨n⟩ of the design to build now from 0.034 to 0.082.
+## 1.9.0 to 1.12.0
 
-## 1.10.0 and 1.10.1
-
-Chapter 24 gives the tolerances of the two designs of the D2 line. Impure light needs the weak line of chapter 17. A good memory needs an optical depth of 100, not 10.
-
-## 1.9.0 and 1.9.1
-
-Chapter 23 puts several atoms in each site. With 10⁴ atoms the collisions raise ⟨n⟩ of the design to build now from 0.037 to 0.05. Since 1.9.1 the radial cooling has a condition.
+Chapters 23 and 24 follow the atomic density and the tolerances. Chapter 25 puts the lattice into the LP₀₂ mode, chapter 26 follows an optically thick cloud, and chapter 27 the dark states. Since 1.10.1 a good memory has an optical depth of 100.
 
 ## 1.8.0
 

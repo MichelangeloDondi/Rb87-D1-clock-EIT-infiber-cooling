@@ -7,6 +7,7 @@ Fig. 13.2 (images/fig2_lines.png): the lines of the modulator with its two drive
 Fig. 13.3 (images/fig3_check.png): <n> of the cloud with the second tone around the settings of the pump laser.
 Fig. 13.4 (images/fig4_options.png): <n> after 10 ms and the atoms lost without a pump, with the pump laser and with the second tone, on both lines.
 Fig. 13.5 (images/fig5_tolerance.png): <n> with the second tone when the field errs along the fiber and across it.
+Fig. 13.6 (images/fig6_paths.png): the paths of a photon through the excited hyperfine levels, the leak of the clock pair, and the clouds with their rates or amplitudes added.
 Fig. V13.1 (images/figV1_map.png): <n> of the cloud of the D2 line with the second tone far around its settings.
 
 The numbers that the pages quote are page_values(), and the generated tables page_content(), written into their markers by core.pages.sync_all.
@@ -32,6 +33,7 @@ IMAGES = os.path.join(HERE, "images")
 RESULTS = run.RESULTS
 INK = {"D1": style.COLOR["master equation"], "D2": style.COLOR["D2 line"]}
 OPTIONS = ("without the pump", "pump laser", "second tone on the EOM")
+FILES = ("check", "final", "field", "tilt", "map", "paths", "interference", "around")
 minus = lambda text: str(text).replace("-", "−")
 sci = pages.sci
 pm = lambda v, e: "(%.2f ± %.2f) × 10⁻²" % (100 * v, 100 * e)
@@ -147,6 +149,65 @@ def tolerance_figure(d):
     figures.save(fig, IMAGES, "fig5_tolerance", [os.path.join(RESULTS, n) for n in ("field.json", "tilt.json")])
 
 
+NAMES = {"D1 stretched": "D1, stretched", "D1 laser": "D1, clock, pump", "D1": "D1, clock", "D2 stretched": "D2, stretched", "D2 tone": "D2, clock, pump"}
+WAYS = {"rates": ("added as rates", dict(color=style.MUTED, marker="o", mfc="white")), "amplitudes": ("added as amplitudes", dict(color=style.COLOR["D2 line"], marker="s")),
+        "second program": ("independent program", dict(color=style.INK, marker="x"))}
+
+
+def paths_figure(d):
+    """(a) the amplitudes of the paths by which the probe of the design takes |1,-1> to |1,+1> on the D2 line; (b) the rate of this leak against the detuning, with the paths added as rates and as
+    amplitudes, on both lines; (c) the sublevels of one atom at rest after 10 ms; (d) <n> of the five clouds"""
+    q, c = d["paths"], d["interference"]["clouds"]
+    fig, axs = style.figure("two", 6.6, ncols=4, gridspec_kw=dict(width_ratios=(0.75, 1.05, 0.95, 1.25)))
+    fig.subplots_adjust(left=0.07, right=0.985, bottom=0.2, top=0.8, wspace=0.52)
+    way = leak_ways(d)
+    at = np.arange(len(way) + 1)
+    axs[0].axhline(0, color=style.INK, lw=style.FRAME_PT)
+    axs[0].bar(at, [v for _, v in way] + [sum(v for _, v in way)], width=0.62, color=[style.LIGHT] * len(way) + [style.COLOR["D2 line"]], edgecolor=style.INK, lw=0.6)
+    axs[0].set_xticks(at, [F for F, _ in way] + ["sum"])
+    axs[0].set(ylabel="amplitude of |1,−1⟩ → |1,+1⟩", xlabel="path through F′")
+    for line, color, name in (("D2", style.COLOR["D2 line"], "D2"), ("D1", style.COLOR["master equation"], "D1")):
+        r = q["leak"][line]
+        D, top = np.array(r["detuning_MHz"]), q["leak"]["D2"]["as_rates"][0]
+        axs[1].loglog(D, np.array(r["as_rates"]) / top, color=color, ls=style.DASHED, lw=1.0)
+        axs[1].loglog(D, np.array(r["as_amplitudes"]) / top, color=color, lw=1.4)
+        axs[1].text(D[-1], r["as_rates"][-1] / top * 1.8, name, color=color, ha="right", va="bottom", fontsize=style.TEXT_MIN_PT)
+    axs[1].axvline(design_detuning(d), color=style.LIGHT, lw=3, zorder=0)
+    axs[1].set(xlabel="detuning from F′ = 2 (MHz)", ylabel="rate of |1,−1⟩ → |1,+1⟩")
+    states = ("1,+0", "1,+1", "2,+1", "2,+2")
+    for k, (key, (label, kw)) in enumerate(WAYS.items()):
+        axs[2].semilogy(np.arange(4) + 0.18 * (k - 1), [100 * q["rest"]["D2 tone"][key][g] for g in states], ls="none", ms=4.5, label=label, **kw)
+    axs[2].set_xticks(range(4), ["|%s⟩" % g.replace("+0", "0") for g in states], rotation=45)
+    axs[2].set(xlabel="sublevel", ylabel="atoms at rest (percent)", ylim=(0.1, 20))
+    names = [n for n in NAMES if n in c]
+    for k, key in enumerate(("rates", "amplitudes")):
+        axs[3].errorbar([c[n][key]["n_window"] for n in names], np.arange(len(names)) + 0.14 * (1 - 2 * k), xerr=[c[n][key]["sem_window"] for n in names], ls="none", ms=4.5, capsize=2, lw=1.0, **WAYS[key][1])
+    axs[3].set_yticks(range(len(names)), [NAMES[n] for n in names])
+    axs[3].set(xlabel="⟨n⟩ from 7 to 10 ms", ylabel="moving cloud", xlim=(0, None), ylim=(-0.5, len(names) - 0.5))
+    fig.canvas.draw()
+    box = axs[3].get_position()                                    # room for the names of the clouds
+    axs[3].set_position([box.x0 + 0.075, box.y0, box.width - 0.075, box.height])
+    for ax, letter in zip(axs, "abcd"):
+        style.panel(ax, letter, y=1.03)
+    fig.legend([Line2D([], [], ls="none", ms=4.5, **kw) for _, kw in WAYS.values()] + [Line2D([], [], color=style.INK, lw=1.0, ls=style.DASHED), Line2D([], [], color=style.INK, lw=1.4)],
+               [label for label, _ in WAYS.values()] + ["(b) as rates", "(b) as amplitudes"], loc="upper left", ncol=5, bbox_to_anchor=(0.05, 1.0), columnspacing=1.2, handlelength=1.6)
+    figures.save(fig, IMAGES, "fig6_paths", [os.path.join(RESULTS, n) for n in ("paths.json", "interference.json", "final.json")])
+
+
+def design_detuning(d):
+    """the detuning (MHz) of the probe of the design from |1,-1> -> |2',0> on the D2 line"""
+    p, x, s, model = eom(d, "D2")
+    tones, probe, _ = s.tones(model)
+    return tones[probe].f_MHz - model.S.transition_MHz((1, -1), (2, 0))
+
+
+def leak_ways(d):
+    """[(F', the amplitude w / Delta of the path through it at the design, in units of that through F' = 2)] of the leak in a free atom"""
+    D, q = design_detuning(d), d["paths"]["leak"]["D2"]
+    way = {F: w / (D + q["below_MHz"][F]) for F, w in q["weights"].items()}
+    return [(F, v / way["2"]) for F, v in way.items()]
+
+
 # the tables ----------------------------------------------------------------------------------------------------------------------------------
 def drives_block(d):
     from core import optics as OP
@@ -226,6 +287,16 @@ def page_values(d):
         v.update({"field_" + low: percent(here[worst]["difference"] / here[0.0]["n_window"], here[worst]["difference_sem"] / here[0.0]["n_window"]),
                   "across_" + low: minus("%+.0f" % (100 * (across[0.1] / across[0.0] - 1)))})
     v["clock"] = "%.2f" % par.CLOCK_FIELD_G
+    way, c, rest = [a for _, a in leak_ways(d)], d["interference"]["clouds"], d["paths"]["rest"]
+    v.update(leak_less="%.0f" % (sum(a * a for a in way) / sum(way) ** 2), pair_count="{:,}".format(d["interference"]["count"]),
+             home_before="%.1f" % (100 * c["D2 tone"]["rates"]["share_home"]), home_after="%.1f" % (100 * c["D2 tone"]["amplitudes"]["share_home"]),
+             second_gap="%.2f" % (100 * max(abs(q["amplitudes"][g] - q["second program"][g]) for q in rest.values() for g in q["amplitudes"])),
+             rest_rates="%.1f" % (100 * rest["D2 tone"]["rates"]["1,+1"]), rest_second="%.1f" % (100 * rest["D2 tone"]["second program"]["1,+1"]))
+    for name, q in c.items():
+        v["paths_" + name.lower().replace(" ", "_")] = percent(q["difference"] / q["rates"]["n_window"], q["difference_sem"] / q["rates"]["n_window"])
+    r = d["around"]["round"]
+    here, low = r["points"][0]["n_window"], r["points"][r["best"]]["n_window"]
+    v.update(around_count="{:,}".format(d["around"]["count"]), around_gain="%.0f" % (100 * (1 - low / here)), around_error="%.0f" % (100 * r["difference_sem"] / here))
     q = d["map"]
     low = min(q["rows"], key=lambda r: r["n_window"])
     v.update(map_count="%d" % len(q["rows"]), map_design=pm(q["design"]["n_window"], q["design"]["sem_window"]), map_low=pm(low["n_window"], low["sem_window"]),
@@ -235,7 +306,7 @@ def page_values(d):
 
 
 def page_content():
-    d = load("check", "final", "field", "tilt", "map")
+    d = load(*FILES)
     nav = lambda page: pages.nav_block(HERE, page)
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
@@ -245,7 +316,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    data = load("check", "final", "field", "tilt", "map")
-    for draw in (scheme, lines_figure, check_figure, options_figure, tolerance_figure, map_figure):
+    data = load(*FILES)
+    for draw in (scheme, lines_figure, check_figure, options_figure, tolerance_figure, paths_figure, map_figure):
         draw(data)
     pages.sync_all(HERE, page_content())

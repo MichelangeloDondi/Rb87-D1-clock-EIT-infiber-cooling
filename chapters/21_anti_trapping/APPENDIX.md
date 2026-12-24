@@ -25,8 +25,8 @@ An atom in the axial ground level therefore sees the transition <!--v:shift_0-->
 <!-- begin rest -->
 | Cloud | Excited potential | 0 µm | 4 µm | 8 µm | 11 µm | 14 µm | 16.5 µm |
 |---|---|---|---|---|---|---|---|
-| D2, clock pair, second EOM tone | of the ground state | 0.10 | 0.060 | 0.024 | 0.041 | 0.044 | 2.9 |
-| D2, clock pair, second EOM tone | own | 0.094 | 0.057 | 0.024 | 0.043 | 0.037 | 2.9 |
+| D2, clock pair, second EOM tone | of the ground state | 0.070 | 0.042 | 0.017 | 0.031 | 0.039 | 2.8 |
+| D2, clock pair, second EOM tone | own | 0.067 | 0.040 | 0.017 | 0.033 | 0.030 | 2.8 |
 | D1, clock pair, no pump | of the ground state | 0.039 | 0.023 | 0.0081 | 0.036 | 0.39 | 1.6 |
 | D1, clock pair, no pump | own | 0.038 | 0.022 | 0.0083 | 0.038 | 0.45 | 1.7 |
 | D1, stretched pair | of the ground state | 0.040 | 0.023 | 0.0039 | 0.023 | 0.25 | 1.7 |

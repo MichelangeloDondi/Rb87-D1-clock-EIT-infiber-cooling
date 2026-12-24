@@ -18,15 +18,15 @@ H = A \mathbf{I}\cdot\mathbf{J} + B_\mathrm{hfs} Q + \mu_B B (g_J J_z + g_I I_z)
 
 Here A and B_hfs are the magnetic-dipole and electric-quadrupole constants, Q is the quadrupole operator of [1], and B is the field along the fiber axis z. U is the depth of the lattice at the atom and α_g the polarizability of the ground state. The lattice light is linearly polarized along x, across the fiber. The atomic data are those of [`core/constants.py`](../../core/constants.py). The code diagonalizes Eq. (11.1) at every field and depth ([`core/structure.py`](../../core/structure.py)).
 
-The tensor term holds J_x², which couples m_J to m_J ± 2. Near zero field the excited eigenstates therefore mix sublevels whose m_F differ by two. At <!--v:low_B-->64<!--/v--> mG an eigenstate of the whole Hamiltonian overlaps its counterpart with the diagonal term by as little as <!--v:overlap_low-->32<!--/v--> percent. At <!--v:high_B-->25<!--/v--> G the Zeeman splitting wins, and the overlap is at least <!--v:overlap_high-->97<!--/v--> percent.
+The tensor term holds J_x², which couples m_J to m_J ± 2. Near zero field the excited eigenstates therefore mix sublevels whose m_F differ by two. At <!--v:low_B-->60<!--/v--> mG an eigenstate of the whole Hamiltonian overlaps its counterpart with the diagonal term by as little as <!--v:overlap_low-->32<!--/v--> percent. At <!--v:high_B-->23<!--/v--> G the Zeeman splitting wins, and the overlap is at least <!--v:overlap_high-->97<!--/v--> percent.
 
 ## B. The two models
 
 **Block model.** The part of the tensor term that is diagonal in m_J shifts the sublevels and leaves m_F a good quantum number. The two Λ systems of the probe and the control then stay separate coherent blocks, as in chapter 7. Each holds its two ground sublevels, its sublevel of F′ = 2 and that of F′ = 1. Every other coupling, those to F′ = 0 and F′ = 3 included, is eliminated into a light shift and a scattering rate.
 
-**Coherent model.** With the whole tensor term one excited eigenstate decays into, and is reached from, ground sublevels of the two Λ systems. No block separates them. The model then holds the 8 ground and the 16 excited sublevels in one density matrix with the axial motion. The spontaneous emission of each F′ sums the dipole elements over its eigenstates, so that an emitted photon carries the coherence between ground sublevels.
+**Coherent model.** With the whole tensor term one excited eigenstate decays into, and is reached from, ground sublevels of the two Λ systems. No block separates them. The model then holds the 8 ground and the 16 excited sublevels in one density matrix with the axial motion. The spontaneous emission sums the dipole elements over all these eigenstates, so that an emitted photon carries the coherence between ground sublevels. The amplitudes of the paths through different F′ then add, where the block model adds their rates. [Chapter 13](../13_second_drive/README.md#interference-of-the-scattering-paths) shows what this changes.
 
-With the tensor term kept diagonal the two models must agree, and they do ([validation](VALIDATION.md)).
+With the tensor term kept diagonal and the paths of each F′ apart the two models must agree, and they do ([validation](VALIDATION.md)).
 
 ## C. The evolution in few solves
 

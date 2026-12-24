@@ -21,13 +21,13 @@ between the amplitudes of its sideband and of its carrier. Here Ω⁽⁰⁾ are 
 ## B. The settings of the clouds
 
 <!-- begin settings -->
-| Setting | R = 0.08 | R = 0.15 | R = 0.25 | R = 0.35 | design | 0.25 W | 1 W |
-|---|---|---|---|---|---|---|---|
-| Δ/2π (MHz) | 52 | 52 | 52 | 52 | 52 | 52 | 76 |
-| Ω_p/Ω_c | 0.095 | 0.095 | 0.086 | 0.086 | 0.086 | 0.086 | 0.086 |
-| ε/2π (kHz) | +17 | +21 | +25 | +25 | +25 | +5 | +5 |
-| δ_eff/2π (kHz) | −45 | −42 | −26 | −11 | +4 | +19 | +4 |
-| pump power over the design | 1.32 | 1.46 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Setting | R = 0.08 | R = 0.15 | R = 0.25 | R = 0.35 | design | 0.25 W | 1 W | 2 W |
+|---|---|---|---|---|---|---|---|---|
+| Δ/2π (MHz) | 52 | 52 | 52 | 52 | 52 | 44 | 76 | 51 |
+| Ω_p/Ω_c | 0.095 | 0.095 | 0.086 | 0.086 | 0.086 | 0.077 | 0.086 | 0.054 |
+| ε/2π (kHz) | +17 | +21 | +25 | +25 | +25 | +13 | +5 | +129 |
+| δ_eff/2π (kHz) | −45 | −42 | −26 | −11 | +4 | +3 | +4 | −52 |
+| pump power over the design | 1.32 | 1.46 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
 <!-- end settings -->
 
 *Table 16.1. The searched settings of the design to build now.*

@@ -491,9 +491,13 @@ def density_content(root):
 
 def last_chapters_content(root):
     """the values of chapters 25 to 27 that other pages quote: <n> of the design to build now in the lobe of an LP02 lattice and the power of its beams, <n> of the first and of the last
-    atoms of a cloud of the optical depth 100, with the atoms that the D1 line cools over those of this design, and <n> of this design in a standing wave of the control"""
+    atoms of a cloud of the optical depth 100, with the atoms that the D1 line cools over those of this design, and <n> of this design in a standing wave of the control. Also those of
+    chapter 16 for a lattice lowered to 0.25 W per beam after the capture: <n> and the percentage of the atoms that stay"""
     from . import optimize as O
-    v = {}
+    v, path = {}, os.path.join(places.folder(root, "16_light_powers"), "results") if "16_light_powers" in places.numbered(root) else ""
+    if os.path.exists(os.path.join(path, "lowered.json")):
+        q = next(r for r in O.load(path, "lowered.json")["rows"] if (r["start"], r["power_W"]) == ("default", 0.25))
+        v.update(lw_n=two_figures(q["cloud"]["n_window"]), lw_stay="%.0f" % (100 * q["stay"]))
     for chapter, take in (("25_lp02_lattice", lambda q: dict(lo_n="%.3f" % q["n_window"], lo_W="%.2f" % q["power_W"])),
                           ("26_optical_depth", lambda q: dict(od_first=two_figures(q["first"]), od_last=two_figures(q["last"]), od_more="%.0f" % q["more_d1"])),
                           ("27_dark_states", lambda q: dict(sw_1=two_figures(q["standing"]["1"]), sw_01=two_figures(q["standing"]["0.1"])))):
@@ -501,6 +505,20 @@ def last_chapters_content(root):
         if os.path.exists(os.path.join(path, "headline.json")):
             v.update(take(O.load(path, "headline.json")))
     return v
+
+
+def best_content(root):
+    """the values of the section Results of the README: <n> after 10 ms of the five configurations of core.overview.BEST, the field of the stretched pair of the D1 line (G), and <n> of the design to
+    build now in the lattice of chapter 22"""
+    from . import optimize as O
+    read = lambda chapter, file: O.load(os.path.join(places.folder(root, chapter), "results"), file)
+    if not all(c in places.numbered(root) for c in ("12_pump_laser", "13_second_drive", "17_stretched_pair", "22_trapping_wavelength")):
+        return {}
+    row = lambda rows, name: next(r for r in rows if r["name"] == name)["n_10ms"]
+    pairs = read("17_stretched_pair", "final.json")["pairs"]
+    n = dict(tone=row(read("13_second_drive", "final.json")["lines"]["D2"]["rows"], "second tone on the EOM"), d1=read("10_trajectories", "optimum.json")["n_10ms"],
+             later=row(read("12_pump_laser", "final.json")["lines"]["D1"]["rows"], "pump, clock field"), d1_pair=pairs["along"]["home"]["n_10ms"], other=read("22_trapping_wavelength", "headline.json")["n_10ms"])
+    return dict({"best_" + k: "%.3f" % v for k, v in n.items()}, best_field_d1="%.0f" % abs(pairs["along"]["x"][6]))
 
 
 def purity_clouds(root):
@@ -645,11 +663,10 @@ PARTS = (
      ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature", "19_guided_mode", "20_transport", "21_anti_trapping")),
     ("Part VI. The lattice, the density and the tolerances",
      "Lattices of other wavelengths and powers, clouds of many atoms, and what an apparatus with errors reaches.",
-     ("22_trapping_wavelength", "23_density", "24_tolerances", "25_lp02_lattice", "26_optical_depth", "27_dark_states", "28_lattice_map")),
+     ("22_trapping_wavelength", "23_density", "24_tolerances", "25_lp02_lattice", "26_optical_depth", "27_dark_states", "28_lattice_map", "29_field_noise")),
     ("Part VII. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.",
-     (("Interference of the decay channels", "decay_interference"),
-      ("The other sidebands of the EOM", "modulator_sidebands"))),
+     (("The other sidebands of the EOM", "modulator_sidebands"),)),
     ("Part VIII. Engineering the light and the trap",
      "Each chapter changes one element of the apparatus, first the light and then the trap.",
      (("Flat profile of one cooling beam", "flat_one_beam"),
@@ -1110,20 +1127,21 @@ def cloud_cases_content(path):
         lost = [100 * row(word)["lines"][l]["lost_10ms"] for l in plain + tone]
         v["lost_" + key] = "%.1f to %.1f" % (min(lost), max(lost))
     for key, word in (("tone_R25_d2", "R = 0.25"), ("tone_R10_d2", "R = 0.1")):
-        v[key] = "%.0f" % step(row(word), "D2, second tone")
+        q, q0 = row(word)["lines"]["D2, second tone"], rows[0]["lines"]["D2, second tone"]
+        error = 100 * q["n_window"] / q0["n_window"] * np.hypot(q["sem_window"] / q["n_window"], q0["sem_window"] / q0["n_window"])
+        v[key] = "%.0f ± %.0f" % (step(row(word), "D2, second tone"), error)
     rises = [step(row("R = 0.25"), l) for l in plain + tone]
     v["R25_range"] = "%.0f to %.0f" % (min(rises), max(rises))
     return v
 
 
-def hotter_start_content(path):
-    """the values of the section "A start at 400/60 µK" of docs/LIMITATIONS.md, from images/hotter_start.json of tools/hotter_start.py: the design to build now"""
-    with open(path, encoding="utf-8") as f:
-        q = json.load(f)
-    first, _, last = q["clouds"]["D2, second tone"]["rows"]
-    pm_ = lambda r: "(%.1f ± %.1f) × 10⁻²" % (100 * r["n_window"], 100 * r["sem_window"])
-    share = lambda r: "%.0f" % (100 * q["kept"][r["start"]] * (1 - r["lost_10ms"]) * r["P0"])
-    return dict(hot_now0=pm_(first), hot_now=pm_(last), hot_ground0=share(first), hot_ground=share(last))
+def start_content(root):
+    """the values of the section "A start at 400/60 µK" of docs/LIMITATIONS.md, from chapter 18: the design to build now from 200/30 and from 400/60 uK, each with its own settings"""
+    from . import cloud
+    with open(os.path.join(places.folder(root, "18_initial_temperature"), "results", "starts.json"), encoding="utf-8") as f:
+        q = {r["start"]: r["best"] for r in json.load(f)["clouds"]["D2 tone"]}
+    share = lambda s: "%.0f" % (100 * cloud.left_out(s)["kept"] * (1 - q[s]["lost_10ms"]) * q[s]["P0"])
+    return dict(hot_now0=two_figures(q["default"]["n_window"]), hot_now=two_figures(q["hotter"]["n_window"]), hot_ground0=share("default"), hot_ground=share("hotter"))
 
 
 def estimates_content(path):
@@ -1166,15 +1184,14 @@ def headline_content(root):
     cases = os.path.join(root, "images", "cloud_cases.json")
     if os.path.exists(cases):
         worth_values.update(cloud_cases_content(cases))
-    hot = os.path.join(root, "images", "hotter_start.json")
-    if os.path.exists(hot):
-        worth_values.update(hotter_start_content(hot))
+    if "18_initial_temperature" in places.numbered(root):
+        worth_values.update(start_content(root))
     small = os.path.join(root, "images", "estimates.json")
     if os.path.exists(small):
         worth_values.update(estimates_content(small))
     final = os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")
     if os.path.exists(final) and len(json.load(open(final, encoding="utf-8"))["lines"]) == 2:
-        worth_values.update(designs_content(root))
+        worth_values.update({k: v for k, v in designs_content(root).items() if k != "design_later"})          # which docs/DESIGN.md quotes alone
     light = os.path.join(places.folder(root, "14_polarization"), "results")          # the clouds with elliptical light (chapter 14)
     if os.path.exists(os.path.join(light, "final.json")):
         v, q = polarization_values(root), O.load(light, "final.json")["lines"]["D2 tone"]
@@ -1243,6 +1260,7 @@ def headline_content(root):
         o8 = O.load(r8, "optimum.json")
         values.update(c8_prev=nval(previous_value(r8, o8)), c8_n10=nval(o8["n_10ms"]))
     values.update(tolerances_content(root), **last_chapters_content(root))
+    values.update(best_content(root))
     values.update({k: v for k, v in density_content(root).items() if k in ("dn_tone", "dn_partners")})          # the cloud of 10^4 atoms (chapter 23)
     # the fits of the photographs of the guided light that the README and docs/APPARATUS.md show (tools/fiber_figures.py): the best one,
     # with the laser set to 6.5 W, and one with the laser at 10 W in the same fiber, at a slightly lower transmission. These are the output
@@ -1266,16 +1284,16 @@ def headline_content(root):
     if os.path.exists(os.path.join(path, "light.json")):
         design = next(q for q in O.load(os.path.join(places.folder(root, "13_second_drive"), "results"), "final.json")["lines"]["D2"]["rows"] if q["name"] == "second tone on the EOM")
         half = next(q for q in O.load(path, "light.json")["clouds"]["D2 tone"] if q["R"] == 0.25)
-        values["lp_rise_R25"] = "%.0f" % (100 * (half["searched"]["n_window"] / design["n_window"] - 1))
+        values.update({"lp_%s_R25" % key: "%.0f" % (100 * (half[row]["n_window"] / design["n_window"] - 1)) for key, row in (("rise", "searched"), ("held", "held"))})
     path = os.path.join(places.folder(root, "17_stretched_pair"), "results")      # the stretched pair on the D2 line beside the design (chapter 17)
     if os.path.exists(os.path.join(path, "final.json")):
         q = O.load(path, "final.json")["pairs"]["D2 along"]
         design = next(r for r in O.load(os.path.join(places.folder(root, "13_second_drive"), "results"), "final.json")["lines"]["D2"]["rows"] if r["name"] == "second tone on the EOM")
         home = q["home"]
-        values.update(st_field_D2="%.0f" % abs(q["x"][6]), st_angle_D2="%.0f" % q["x"][7], st_n_D2="(%.1f ± %.1f) × 10⁻²" % (100 * home["n_10ms"], 100 * home["sem"]),
+        values.update(st_field_D2="%.0f" % abs(q["x"][6]), st_angle_D2="%.0f" % q["x"][7],
                       st_gain_D2="%.1f" % (design["n_window"] / home["n_window"]), st_round_D2="%.3f" % home["n_10ms"])
-        other = O.load(path, "final.json")["pairs"]["along"]["home"]
-        values.update(st_n_D1="(%.1f ± %.1f) × 10⁻²" % (100 * other["n_10ms"], 100 * other["sem"]), **({"st_same_dB": "%.0f" % same_purity_dB(root)} if os.path.exists(os.path.join(path, "impure.json")) else {}))
+        if os.path.exists(os.path.join(path, "impure.json")):
+            values["st_same_dB"] = "%.0f" % same_purity_dB(root)
         impure = [r["n_window"] for r in O.load(path, "tolerance.json")["pairs"]["D2 along"] if r["extinction_dB"] == 20.0]
         if "pol_n_d2_tone_20" in worth_values:
             values["st_gain20_D2"] = "%.1f" % (float(worth_values["pol_n_d2_tone_20"]) / float(two_figures(max(impure))))

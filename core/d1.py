@@ -401,7 +401,11 @@ class CoherentModel(Model):
                  "eliminated into the light-shift and decay matrices of its tone within each ground hyperfine level")
     PARTS = ("full", "hermitian", "diagonal")
     coherent_jumps = None             # None: coherent jumps on the D2 line (build); False or True sets them, for the tests
+    every_path = False                # True: the paths of one photon through all the excited hyperfine levels of the line interfere (build). The problems set it on the D2 line
     excited_potential = False         # True: the excited sublevels move along the site in their own light shift (excited_lift), and not in the potential of the ground state
+
+    def held_levels(self):
+        return {e[0] for e in self.S.excited} if self.every_path else super().held_levels()
 
     def excited_lift(self):
         """the operator W (MHz) between the excited eigenstates that takes them from the potential of the ground state into their own. The light shift H_St of the excited level
@@ -444,13 +448,18 @@ class CoherentModel(Model):
         therefore the sum, over the excited eigenstates named in one hyperfine level F' and the ground sublevels of one hyperfine level F,
         of the conjugate dipole elements of one polarization (coherent_jumps). The photons that a tone scatters through the eigenstates of one
         F' are summed in the same way, so that the scattering does not depend on how the tensor shift splits that level. The cross terms
-        between two excited hyperfine levels, at least 72 MHz apart, are dropped, as on the D1 line. With the field along the axis and no tensor shift, each
-        excited sublevel decays with one polarization into one ground sublevel of each F, and the jumps reduce to those of the D1 line"""
+        between two excited hyperfine levels, at least 72 MHz apart, are dropped, as on the D1 line, unless every_path is set. With the field along the axis and no tensor
+        shift, each excited sublevel decays with one polarization into one ground sublevel of each F, and the jumps reduce to those of the D1 line.
+
+        With every_path each jump is the sum over all the excited sublevels of the line, and the probe and the control are retained on every transition. A photon of one tone that
+        takes the atom from one ground sublevel to another through two excited hyperfine levels then has the sum of the two amplitudes. The coherence between these levels does
+        not average out, since one tone drives both, and it is static in the frame of the Hamiltonian"""
         assert parts in self.PARTS
         S = self.S
         eta = T.ETA * S.eta_ratio if eta is None else eta
         G = S.gamma
-        coherent_jumps = (S.line != "D1" if self.coherent_jumps is None else bool(self.coherent_jumps)) and parts == "full"
+        coherent_jumps = (S.line != "D1" or self.every_path if self.coherent_jumps is None else bool(self.coherent_jumps)) and parts == "full"
+        together = lambda e: 0 if self.every_path else e[0]                # the excited sublevels whose paths interfere: all, or those of one F'
         N, nodes = N or self.motion.bound, nodes or EMISSION_NODES
         _refuse_near(self.raman_detunings(tones, probe, control), secular)
         states, ix = structure.STATES, S.g
@@ -496,7 +505,7 @@ class CoherentModel(Model):
             shift[np.ix_(idx, idx)] += S_jeF
             K[np.ix_(idx, idx)] += K_jeF
             if coherent_jumps:                                             # scattered together with the eigenstates of its F'
-                scattered.setdefault((j, F, e[0]), []).append((e, idx, amp))
+                scattered.setdefault((j, F, together(e)), []).append((e, idx, amp))
                 continue
             for g2, q, b in decay[e]:
                 kernel = jumps.setdefault(kix[(tones[j].direction, kind(q))], [])
@@ -527,12 +536,12 @@ class CoherentModel(Model):
             for g2, q, b in decay[e]:
                 jumps.setdefault(kix[(0, kind(q))], []).append(np.sqrt(G * b) * unit(ix[g2], ng + ie[e]))
         if coherent_jumps:                                                 # the excited eigenstates named in one F', together
-            for Fe in sorted({e[0] for e in excited}):
+            for Fe in sorted({together(e) for e in excited}):
                 for q in (-1, 0, 1):
                     for F2 in (1, 2):
                         J = np.zeros((n, n), complex)
                         for e in excited:
-                            if e[0] == Fe:
+                            if together(e) == Fe:
                                 for g2, c in emit(q, e, F2):
                                     J[ix[g2], ng + ie[e]] = np.sqrt(G) * c
                         if np.abs(J).max() > 0:
@@ -822,6 +831,7 @@ class FieldProblem(CombProblem):
 
     def __init__(self, U_MHz, blocks=(CLOCK_BLOCK, SECOND_BLOCK), line="D1", tensor="diagonal"):
         self.U_MHz, self.blocks_spec, self.line, self.tensor = U_MHz, tuple(blocks), line, tensor
+        self.every_path = line == "D2" and tensor == "full"          # the paths of a photon through the excited hyperfine levels interfere (CoherentModel)
         self._models = {}
         super().__init__(self.model_at(structure.clock_field(U_MHz)))
         self.lower = self.lower + [-self.B_RANGE_G]
@@ -843,6 +853,7 @@ class FieldProblem(CombProblem):
             coherent = transverse_G != 0 or getattr(self, "tensor", "diagonal") == "full" or getattr(self, "coherent", False)
             kind = CoherentModel if coherent else Model
             self._models[key] = kind(S, block=self.blocks_spec[0], extra_blocks=self.blocks_spec[1:])
+            self._models[key].every_path = getattr(self, "every_path", False)
         return self._models[key]
 
     def settings(self, x):

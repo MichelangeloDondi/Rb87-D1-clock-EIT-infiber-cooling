@@ -8,7 +8,7 @@
 
 The mean rate at which the atoms of the trajectories collide agrees with Eq. (23.2) within <!--v:rate_check-->5<!--/v--> percent. The axial energy that they gain agrees with the average over Eq. (A1) within <!--v:heat_check-->4<!--/v--> percent. With no partner the clouds are those of a site with one atom.
 
-The response to one collision (Fig. 23.2b) follows <!--v:response_count-->3,300<!--/v--> atoms from the axial ground level, with and without a round of collisions at the start. Eq. (23.3) with this response and the slopes of Fig. 23.2a agree within <!--v:slope_check-->19<!--/v--> percent.
+The response to one collision (Fig. 23.2b) follows <!--v:response_count-->3,300<!--/v--> atoms from the axial ground level, with and without a round of collisions at the start. Eq. (23.3) with this response and the slopes of Fig. 23.2a agree within <!--v:slope_check-->21<!--/v--> percent.
 
 The clouds follow <!--v:count-->2,200<!--/v--> atoms with <!--v:levels-->24<!--/v--> axial levels. An atom that a collision lifts above these levels counts as lost, although the site binds more of them. The other losses are evaporation, since a collision can also give an atom more radial energy than the depth of the trap. With 20 partners <!--v:lost_20-->16 to 19<!--/v--> percent of the atoms are lost in 10 ms.
 

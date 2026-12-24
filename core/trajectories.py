@@ -468,7 +468,7 @@ def follow(sites, pos, vel, levels, times_us, seeds, moving=True, recoil=True, w
             out[rows] = (p / np.sum(np.abs(psi[rows]) ** 2, axis=1, keepdims=True)).reshape(len(rows), max(sites.n), N)
         return dict(joint=out, block=block.copy())
 
-    events = [e for e in (getattr(sites, "collisions", None), getattr(sites, "lattice_photons", None)) if e is not None]          # core.collisions, core.lattice_photons
+    events = [e for e in (getattr(sites, name, None) for name in ("collisions", "lattice_photons", "field_noise")) if e is not None]          # of the modules core.collisions, ...
     turn = getattr(sites, "turn", None)                                      # the propagators of a step that depend on its phase in a beat (core.beat)
     for i in range(end):
         if turn is not None:

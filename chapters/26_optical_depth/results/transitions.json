@@ -3,12 +3,12 @@
  "atoms": 360,
  "probe_photons_per_ms": {
   "D2 tone": {
-   "every transition": 2.1555555555555554,
-   "without them": 0.7129629629629631
+   "every transition": 1.4296296296296296,
+   "without them": 0.6833333333333336
   },
   "D1": {
    "every transition": 0.441358024691358,
-   "without them": 0.3685185185185185
+   "without them": 0.37160493827160507
   }
  }
 }

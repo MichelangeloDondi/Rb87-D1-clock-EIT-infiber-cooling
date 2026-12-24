@@ -31,8 +31,22 @@ def home(name):
     return (1, 1) if kind(name) == "stretched" else (1, -1)
 
 
-def problem(name, quick=False):
-    """the problem of a cloud, on the D2 line with the whole tensor light shift unless quick asks for the block model"""
+def problem(name, quick=False, every_path=None):
+    """the problem of a cloud, on the D2 line with the whole tensor light shift unless quick asks for the block model. The paths of a photon through the excited hyperfine levels interfere on the
+    D2 line and add as rates on the D1 line and in the block model. every_path True or False sets this for any cloud (chapter 13). With True it holds every coherence"""
+    p = _problem(name, quick)
+    if every_path is not None and bool(every_path) != getattr(p, "every_path", False):
+        if quick:
+            raise ValueError("the block model holds no interference between the excited hyperfine levels")
+        p.every_path = bool(every_path)
+        p.coherent = p.coherent or p.every_path if hasattr(p, "coherent") else p.every_path
+        for models in (getattr(p, "_models", None), getattr(p, "_tilted", None)):          # built before with the other choice
+            if models:
+                models.clear()
+    return p
+
+
+def _problem(name, quick):
     tensor = "diagonal" if quick and line(name) == "D2" else None
     if kind(name) == "stretched":
         return ST.StretchedProblem("along", line(name), tensor, coherent=not quick, pump=WEAK_LINE if line(name) == "D2" else None)

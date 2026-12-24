@@ -32,7 +32,7 @@ The energies of the sublevels of 5S₁/₂ follow from the Breit–Rabi formula.
 \nu(2,m) - \nu(1,m') \simeq \nu_\mathrm{hfs}\left[1 + \frac{m + m'}{4}x + \frac{x^2}{2} - \frac{m^2 + m'^2}{16}x^2\right]. \qquad (A3)
 ```
 
-Both pairs have m + m′ = 2, so that their splittings are the same to first order. They differ in m² + m′², which is 2 for |1,+1⟩ and |2,+1⟩ and 4 for |1,0⟩ and |2,+2⟩. The splittings then differ by ν_hfs x²/8, <!--v:quadratic-->0.12<!--/v--> MHz at 29 G. With the moment of the nucleus and the light shifts it is <!--v:second_MHz-->0.15<!--/v--> MHz on the axis.
+Both pairs have m + m′ = 2, so that their splittings are the same to first order. They differ in m² + m′², which is 2 for |1,+1⟩ and |2,+1⟩ and 4 for |1,0⟩ and |2,+2⟩. The splittings then differ by ν_hfs x²/8, <!--v:quadratic-->0.12<!--/v--> MHz at 29 G. With the moment of the nucleus and the light shifts it is <!--v:second_MHz-->0.14<!--/v--> MHz on the axis.
 
 ## C. A standing wave of the control
 

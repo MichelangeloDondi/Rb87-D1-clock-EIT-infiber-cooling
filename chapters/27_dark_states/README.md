@@ -6,7 +6,7 @@
 
 An atom cools until it reaches the dark state of its pair in the axial ground level. Another state that the light hardly excites would hold the atom with its quanta. A reflection would turn the control into a standing wave, whose intensity differs from site to site. This chapter looks for both in the four clouds of the study.
 
-In pure light each cloud has one dark state, and the light empties every other state. Impure light gives the stretched pair of the D2 line a second dark state, which |1,0⟩ and |2,+2⟩ form at every field. It raises ⟨n⟩ to <!--v:pair_20-->0.030<!--/v--> at an extinction ratio of 20 dB and to <!--v:pair_15-->0.11<!--/v--> at 15 dB. A further weak line empties it and lowers these values to <!--v:line_20-->0.023<!--/v--> and <!--v:line_15-->0.046<!--/v-->. A reflection of one percent of the control raises ⟨n⟩ of the design to build now from <!--v:standing_0_d2_tone-->0.034<!--/v--> to <!--v:standing_1_d2_tone-->0.082<!--/v-->. At 0.1 percent no cloud changes by more than <!--v:most_0.1-->9<!--/v--> percent.
+In pure light each cloud has one dark state, and the light empties every other state. Impure light gives the stretched pair of the D2 line a second dark state, which |1,0⟩ and |2,+2⟩ form at every field. It raises ⟨n⟩ to <!--v:pair_20-->0.030<!--/v--> at an extinction ratio of 20 dB and to <!--v:pair_15-->0.11<!--/v--> at 15 dB. A further weak line empties it and lowers these values to <!--v:line_20-->0.023<!--/v--> and <!--v:line_15-->0.046<!--/v-->. A reflection of one percent of the control raises ⟨n⟩ of the design to build now from <!--v:standing_0_d2_tone-->0.026<!--/v--> to <!--v:standing_1_d2_tone-->0.063<!--/v-->. At 0.1 percent no cloud changes by more than <!--v:most_0.1-->9<!--/v--> percent.
 
 ## The states of an atom at rest
 
@@ -38,7 +38,7 @@ The two sublevels of the stretched pair, |1,+1⟩ and |2,+1⟩, are split like |
 \nu_\mathrm{hfs} + \frac{\mu_B B}{h}, \qquad (27.1)
 ```
 
-since the magnetic moments of the two pairs differ by the same amount. The control and the probe are therefore resonant with both pairs at every field. At 29 G only the quadratic Zeeman effect and the light shifts separate them, by <!--v:second_MHz-->0.15<!--/v--> MHz ([Appendix B](APPENDIX.md#b-the-splitting-of-the-two-pairs)).
+since the magnetic moments of the two pairs differ by the same amount. The control and the probe are therefore resonant with both pairs at every field. At 29 G only the quadratic Zeeman effect and the light shifts separate them, by <!--v:second_MHz-->0.14<!--/v--> MHz ([Appendix B](APPENDIX.md#b-the-splitting-of-the-two-pairs)).
 
 ![The rate of excitation of the second dark state against the distance from the axis, and the clouds of the stretched pair and of the clock pair in impure light](images/fig3_second.png)
 
@@ -48,7 +48,7 @@ The probe takes |1,0⟩ to |F′,+1⟩, and only the σ⁻ part of the control t
 
 The coherence causes this. With the same σ⁻ light taken as a rate and a light shift alone ⟨n⟩ at 15 dB falls from <!--v:pair_15-->0.11<!--/v--> to <!--v:test_15-->0.034<!--/v--> (Fig. 27.3b). It also depends on the phase of the opposite polarization, <!--v:impure_20_0_0-->0.030<!--/v--> at the phase 0 and <!--v:impure_20_180_0-->0.015<!--/v--> at π for 20 dB.
 
-A further weak line on |1,0⟩ → |1′,+1⟩ empties this sublevel and leaves |1,+1⟩ dark. ⟨n⟩ is then <!--v:line_20-->0.023<!--/v--> at 20 dB, <!--v:line_15-->0.046<!--/v--> at 15 dB and <!--v:line_10-->0.14<!--/v--> at 10 dB. Without the line the last value is <!--v:pair_10-->0.54<!--/v-->. The clock pair has <!--v:clock_20-->0.052<!--/v-->, <!--v:clock_15-->0.073<!--/v--> and <!--v:clock_10-->0.15<!--/v--> there. The line needs one more frequency on the drive of the electro-optic modulator.
+A further weak line on |1,0⟩ → |1′,+1⟩ empties this sublevel and leaves |1,+1⟩ dark. ⟨n⟩ is then <!--v:line_20-->0.023<!--/v--> at 20 dB, <!--v:line_15-->0.046<!--/v--> at 15 dB and <!--v:line_10-->0.14<!--/v--> at 10 dB. Without the line the last value is <!--v:pair_10-->0.54<!--/v-->. The clock pair has <!--v:clock_20-->0.041<!--/v-->, <!--v:clock_15-->0.061<!--/v--> and <!--v:clock_10-->0.14<!--/v--> there. The line needs one more frequency on the drive of the electro-optic modulator.
 
 The stretched pair of the D1 line does not need it. There impure light empties |1,0⟩ faster than pure light, at least <!--v:d1_15-->41,000<!--/v--> times per second at 8 µm and 15 dB against <!--v:d1_pure-->33,000<!--/v--> times.
 
@@ -62,7 +62,7 @@ The returned beam is shifted by f_A and makes no standing wave with the forward 
 
 A window that reflects the control back into the core keeps its frequency and the direction in which its field turns. With ρ the reflected share the amplitude of the control at a site lies between 1 − ρ^1/2 and 1 + ρ^1/2 of its value. For ρ = 0.01 the light shift differs by up to ±<!--v:wave-->20<!--/v--> percent from site to site, and the narrow resonance leaves the red sideband.
 
-An atom at rest feels this at the worst phase (Fig. 27.4a). In the moving clouds one percent raises ⟨n⟩ of the design to build now to <!--v:standing_1_d2_tone-->0.082<!--/v--> and that of the clock pair of the D1 line from <!--v:standing_0_d1-->0.018<!--/v--> to <!--v:standing_1_d1-->0.023<!--/v-->. The stretched pairs go from <!--v:standing_0_d2_stretched-->0.011<!--/v--> to <!--v:standing_1_d2_stretched-->0.014<!--/v--> on the D2 line and from <!--v:standing_0_d1_stretched-->0.012<!--/v--> to <!--v:standing_1_d1_stretched-->0.017<!--/v--> on the D1 line (Fig. 27.4b). No setting of the light corrects this, since every site sees another intensity.
+An atom at rest feels this at the worst phase (Fig. 27.4a). In the moving clouds one percent raises ⟨n⟩ of the design to build now to <!--v:standing_1_d2_tone-->0.063<!--/v--> and that of the clock pair of the D1 line from <!--v:standing_0_d1-->0.018<!--/v--> to <!--v:standing_1_d1-->0.023<!--/v-->. The stretched pairs go from <!--v:standing_0_d2_stretched-->0.011<!--/v--> to <!--v:standing_1_d2_stretched-->0.014<!--/v--> on the D2 line and from <!--v:standing_0_d1_stretched-->0.012<!--/v--> to <!--v:standing_1_d1_stretched-->0.017<!--/v--> on the D1 line (Fig. 27.4b). No setting of the light corrects this, since every site sees another intensity.
 
 The demand falls on the optics behind the fiber. A coated window reflects a few tenths of a percent, and a tilt of one degree sends this light out of the core. The light that the acousto-optic modulator does not diffract has the frequency of the control as well. In the stretched scheme it also has its polarization, so that the blocks behind the modulator must stop it.
 

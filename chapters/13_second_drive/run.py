@@ -9,6 +9,10 @@
     python run.py tilt          results/tilt.json       one atom on the axis at the same settings with a field across the fiber, every tone held
     python run.py map           results/map.json        the cloud of the D2 line with the second tone at 108 settings of the control and the probe, far beyond the steps of
                                                         the search of chapter 12
+    python run.py paths         results/paths.json      the paths of a photon through the excited hyperfine levels: their weights, the leak that the probe drives out of the clock
+                                                        pair, and one atom at rest, compared with core.product_states
+    python run.py interference  results/interference.json    five clouds with the paths added as rates and as amplitudes, the same atoms at the same settings
+    python run.py around        results/around.json     a round of a search around the settings of the design with the amplitudes added
 
 The cloud is that of core.ensemble and the pump that of core.pumping: the second radio-frequency tone gives the pump as the forward line (0, +1)
 of the electro-optic modulator, and every other line of the two tones above core.optics.FLOOR is kept. The pump then drives the line that
@@ -24,7 +28,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
-from core import ensemble as EN, keep, manifold as MF, optimize as O, parameters as par, pumping as PU          # noqa: E402
+from core import clouds as CL, ensemble as EN, interference as IF, keep, manifold as MF, optimize as O, parameters as par, pumping as PU          # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 RESULTS = os.path.join(HERE, "results")
@@ -33,7 +37,7 @@ CHAPTER12 = os.path.join(ROOT, "12_pump_laser", "results")
 WORKERS = int(os.environ.get("RUN_WORKERS", "10"))
 CAMPAIGN, CAMPAIGN12 = "chapter 13", "chapter 12 final"                 # the atoms of the check, and those of the final clouds of chapter 12
 LINES = ("D1", "D2")
-CHECK_COUNT, FINAL_COUNT = 2200, {"D1": 20000, "D2": 8800}      # the counts of the final clouds are those of chapter 12
+CHECK_COUNT, FINAL_COUNT = 2200, {"D1": 20000, "D2": 4400}      # the counts of the final clouds, on the atoms of chapter 12
 MOVES = (("at the settings of the laser", 0.0, 0.0), ("detuning − 6 MHz", -6.0, 0.0), ("detuning + 6 MHz", 6.0, 0.0),
          ("power × 1/3", 0.0, -0.2386), ("power × 3", 0.0, 0.2386))
 ERRORS_G, FIELD_COUNT = (-1.0, -0.3, 0.3, 1.0), {"D1": 4400, "D2": 2200}         # of the field along the fiber at the clock field
@@ -160,6 +164,44 @@ def tilt(lines=LINES):
     O.save(RESULTS, "tilt.json", dict(levels=AXIS_LEVELS, rows=[dict(line=line, across_G=B, n_10ms=v) for (line, _, B), v in zip(jobs, n)]))
 
 
+# the paths of a photon through the excited hyperfine levels (core.interference) -----------------------------------------------------------------
+CLOUDS, PAIR_COUNT, PAIR_CAMPAIGN = ("D2 tone", "D2 stretched", "D1", "D1 laser", "D1 stretched"), 4400, "chapter 29 pair"          # of the stage interference, with the name
+                                                                                                   # from which its random numbers derive
+SCAN_MHZ = np.geomspace(10.0, 1000.0, 161)                                                         # of the detuning of the probe from F' = 2, for the leak |1,-1> -> |1,+1>
+AT_REST, AROUND_COUNT = ("D2 tone", "D2 stretched", "D1 stretched"), 1100
+
+
+def _rest(name):
+    return IF.at_rest(lambda: CL.problem(name), CL.design(name), CL.home(name))
+
+
+def paths():
+    with Pool(min(WORKERS, len(AT_REST))) as pool:
+        rest = keep.unit(UNITS, "rest", [CL.design(n).tolist() for n in AT_REST], lambda: pool.map(_rest, AT_REST, chunksize=1))
+    O.save(RESULTS, "paths.json", dict(leak={line: IF.leak(line, SCAN_MHZ) for line in LINES}, rest_uK=IF.REST_UK, rest=dict(zip(AT_REST, rest))))
+
+
+def interference(names=CLOUDS):
+    """each cloud of core.clouds with the paths added as rates and as amplitudes (core.interference.pair)"""
+    out = {}
+    with Pool(WORKERS) as pool:
+        for name in names:
+            name = name.replace("_", " ")
+            q = out[name] = keep.unit(UNITS, "interference_%s" % name.replace(" ", "_"), [CL.design(name).tolist(), PAIR_COUNT], lambda: IF.pair(name, PAIR_COUNT, PAIR_CAMPAIGN, pool))
+            print(name, "%.4f as rates, %.4f as amplitudes, difference %+.4f +- %.4f" % (q["rates"]["n_window"], q["amplitudes"]["n_window"], q["difference"], q["difference_sem"]), flush=True)
+    before = O.load(RESULTS, "interference.json")["clouds"] if os.path.exists(os.path.join(RESULTS, "interference.json")) else {}
+    O.save(RESULTS, "interference.json", dict(count=PAIR_COUNT, clouds={**before, **out}))
+
+
+def around(name="D2 tone"):
+    """one round of a search around the settings of the design with the amplitudes added: the two neighbors of each setting and the joint step, on the same atoms"""
+    p, x, steps = CL.problem(name), CL.design(name), np.array(CL.STEPS[CL.kind(name)], float)
+    with Pool(WORKERS) as pool:
+        q = EN.search_rounds([p], x, steps, CL.SEARCHED[name], AROUND_COUNT, "chapter 29 search", pool, dict(CL.numerics(name), batch=AROUND_COUNT // 2), 1, lambda k, compute: keep.unit(
+            UNITS, "around", [x.tolist(), steps.tolist(), AROUND_COUNT], compute), p.accepts, state=CL.home(name))
+    O.save(RESULTS, "around.json", dict(count=AROUND_COUNT, searched=list(CL.SEARCHED[name]), x=x.tolist(), round=q["rounds"][0]))
+
+
 def settings_map():
     """the cloud of the D2 line with the second tone at every combination of the detunings and offsets of MAP_EPSILON_KHZ, MAP_RATIO and MAP_DELTA_KHZ, and at the settings of the final cloud, all
     from the same MAP_COUNT atoms. The repumper of F = 2 keeps its distance from F' = 1, and the pump its power and its detuning"""
@@ -174,7 +216,7 @@ def settings_map():
     O.save(RESULTS, "map.json", dict(count=MAP_COUNT, design=rows[0], rows=rows[1:]))
 
 
-STAGES = dict(check=check, final=final, field=field, tilt=tilt, map=settings_map)
+STAGES = dict(check=check, final=final, field=field, tilt=tilt, map=settings_map, paths=paths, interference=interference, around=around)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

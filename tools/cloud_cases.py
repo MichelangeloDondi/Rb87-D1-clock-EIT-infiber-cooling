@@ -37,7 +37,7 @@ CASES = (dict(name="the cloud of chapter 10"),
          dict(name="back-reflection R = 0.25", R=0.25), dict(name="back-reflection R = 0.1", R=0.1),
          dict(name="start at 100/15 µK", start="colder"), dict(name="start at 400/60 µK", start="hotter"),
          dict(name="start spread evenly over the eight sublevels", state="even"), dict(name="start spread evenly over F = 2", state="F = 2"))
-COUNT, CAMPAIGN = {"D1": 4400, "D2": 2200}, "cloud cases"
+COUNT, CAMPAIGN = {"D1": 4400, "D2": 1100}, "cloud cases"
 TONE = "%s, second tone"                                            # the clouds with the pump of chapter 13
 STATES = {"even": {(F, m): 1.0 for F in (1, 2) for m in range(-F, F + 1)}, "F = 2": {(2, m): 1.0 for m in range(-2, 3)}}
 

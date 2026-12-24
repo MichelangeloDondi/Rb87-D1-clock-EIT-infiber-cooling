@@ -6,7 +6,7 @@
 
 The chapters before take every beam in the fundamental mode LP₀₁ of the hollow core. The core guides more modes, and a beam that enters the fiber excites several of them. This chapter puts a share of the power into LP₀₂, the next mode with the symmetry of the model. It reads the photographs of the guided light with these two modes and follows four clouds in them.
 
-The flat top of the photographs needs at least <!--v:share_65-->1.35<!--/v--> percent of the power in LP₀₂. The two modes beat along the fiber, so that the same light is peaked a millimeter further and the depth of the lattice changes twofold. With one percent in every beam ⟨n⟩ of the design to build now rises from <!--v:pure_d2_tone-->0.037<!--/v--> to <!--v:both10_d2_tone-->0.053<!--/v-->. A beam of <!--v:waist_none-->18.4<!--/v--> µm at the entry of the fiber avoids this. It excites no LP₀₂ and still couples <!--v:power_none-->97<!--/v--> percent of its power into LP₀₁.
+The flat top of the photographs needs at least <!--v:share_65-->1.35<!--/v--> percent of the power in LP₀₂. The two modes beat along the fiber, so that the same light is peaked a millimeter further and the depth of the lattice changes twofold. With one percent in every beam ⟨n⟩ of the design to build now rises from <!--v:pure_d2_tone-->0.027<!--/v--> to <!--v:both10_d2_tone-->0.038<!--/v-->. A beam of <!--v:waist_none-->18.4<!--/v--> µm at the entry of the fiber avoids this. It excites no LP₀₂ and still couples <!--v:power_none-->97<!--/v--> percent of its power into LP₀₁.
 
 ## Two modes in the core
 
@@ -42,7 +42,7 @@ The flat top thus belongs to one place along the fiber. With the smallest share 
 
 *__Fig. 19.2. Four clouds in the light of two modes.__ ⟨n⟩ between 7 and 10 ms against the share of the power in LP₀₂, (a) in the lattice beams, (b) in the cooling light and (c) in both. Every setting is that of one mode. The atoms sit at every phase of the two modes.*
 
-One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:rise_both10_d2_tone-->45<!--/v--> percent (Fig. 19.2c). The D1 line without a pump rises by <!--v:rise_both10_d1-->35<!--/v--> percent and the stretched pairs by <!--v:rise_both10_d2_stretched-->48<!--/v--> percent on the D2 line and <!--v:rise_both10_d1_stretched-->75<!--/v--> percent on the D1 line. A share of 0.3 percent raises the design by <!--v:rise_both3_d2_tone-->16<!--/v--> percent and changes the other clouds by about their statistical errors. Three percent raise the four clouds <!--v:factor_lo-->2.6<!--/v--> to <!--v:factor_hi-->4.0<!--/v--> times.
+One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:rise_both10_d2_tone-->42<!--/v--> percent (Fig. 19.2c). The D1 line without a pump rises by <!--v:rise_both10_d1-->35<!--/v--> percent and the stretched pairs by <!--v:rise_both10_d2_stretched-->48<!--/v--> percent on the D2 line and <!--v:rise_both10_d1_stretched-->75<!--/v--> percent on the D1 line. A share of 0.3 percent raises the design by <!--v:rise_both3_d2_tone-->13<!--/v--> percent and changes the other clouds by about their statistical errors. Three percent raise the four clouds <!--v:factor_lo-->2.6<!--/v--> to <!--v:factor_hi-->4.0<!--/v--> times.
 
 For the design to build now the cooling light matters more than the lattice. The light shift that places the narrow resonance follows the intensity, while the axial frequency follows the square root of the depth. The same share therefore moves the resonance twice as far from the red sideband when it sits in the cooling light.
 

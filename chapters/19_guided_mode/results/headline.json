@@ -1,8 +1,8 @@
 {
- "n_10ms": 0.05029384152695162,
- "sem": 0.0027603302770012215,
- "P0_10ms": 0.957362478205196,
- "label": "%s, two modes",
+ "n_10ms": 0.03797073888899302,
+ "sem": 0.0022889260388263264,
+ "P0_10ms": 0.9669577342902138,
+ "label": "%s at 1 percent",
  "start": "default",
  "what": "D2 line, one percent of the light in the LP02 mode"
 }
