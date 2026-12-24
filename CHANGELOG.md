@@ -2,9 +2,13 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 1.15.1
+
+Chapter 20: from the atoms carried into the core the design to build now has ⟨n⟩ = 0.027 (0.038 before), since its cloud now adds the amplitudes of the scattering paths.
+
 ## 1.15.0
 
-Chapter 30 reads the two designs of the D2 line with a Raman pulse after cooling in impure light. It gives the outputs of the control system during one run, and the factor from the reading to ⟨n⟩ with its uncertainty.
+Chapter 30 reads the two designs of the D2 line with a Raman pulse after cooling in impure light, and gives the sequence of one run.
 
 ## 1.14.0
 
@@ -18,11 +22,9 @@ Chapters 22 and 28 change the wavelength and the power of the lattice. A lattice
 
 ## 1.2.0 to 1.7.1
 
-Chapters 15 to 21 read the clouds with a Raman pulse and change their light, field, start and loading. Since 1.7.1 the shares of the LP₀₂ mode are lower limits.
+Chapters 15 to 21 read the clouds with a Raman pulse and change their light, field, start and loading.
 
 ## 1.1.0
-
-Chapter 14 finds how pure the polarization must be, about 20 dB for the design to build now.
 
 Chapter 11 searches the cloud of the D2 line near zero field again, with the whole tensor light shift. Its ⟨n⟩ changes from (7.45 ± 0.13) × 10⁻² to (6.02 ± 0.12) × 10⁻².
 

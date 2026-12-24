@@ -205,7 +205,7 @@ def fields(names=STRETCHED):
 def headline():
     """the stretched pair of the D2 line in a field that oscillates by 10 mG at 50 Hz with a random phase"""
     q = next(r for r in O.load(RESULTS, "mains.json")["clouds"]["D2 stretched"] if r["case"].get("mains_G") == 0.01 and r["case"].get("mains_phase") is None)
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%s, 10 mG ripple", start="default", what="D2 line, stretched pair, in a field that oscillates by 10 mG at 50 Hz"))
+    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%s at 10 mG", start="default", what="D2 line, stretched pair, in a field that oscillates by 10 mG at 50 Hz"))
 
 
 STAGES = dict(rates=rates, paths=paths, offsets=offsets, mains=mains, frequency=frequency, white=white, lattice=lattice, direction=direction, fields=fields, headline=headline)

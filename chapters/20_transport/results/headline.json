@@ -1,7 +1,7 @@
 {
- "n_10ms": 0.03734159206190472,
- "sem": 0.002144086270330086,
- "P0_10ms": 0.9667263494142809,
+ "n_10ms": 0.027115905974962135,
+ "sem": 0.001765622213560123,
+ "P0_10ms": 0.9762342135975036,
  "label": "%s from 100/17",
  "start": "default",
  "what": "D2 line, second tone on the EOM, from the atoms carried into the core"

@@ -27,7 +27,7 @@
   "../chapters/17_stretched_pair/results/headline.json": "6c2ed63cc30bfd58c683bfc3fb2cbe557fea9e4c959b4950841bcd6eb9c740c1",
   "../chapters/18_initial_temperature/results/headline.json": "ef9ae0706eb1cf5331797ccc1e5316b092e00657451eb1c2d1bef5caa0086825",
   "../chapters/19_guided_mode/results/headline.json": "5106e1ff713bc0ec0572fe97c4c961ac63a459872210f8cebeee56e3b7823431",
-  "../chapters/20_transport/results/headline.json": "79824b92755026dd1d3cf8d291941453b4f7e54868902a08bad007289454277b",
+  "../chapters/20_transport/results/headline.json": "f702f767026946b413cd08fde83839ddb7488359317f05d3c1eed9dc0d0f889c",
   "../chapters/21_anti_trapping/results/headline.json": "2a4ad38c43ea553ee5ff2e4167e48d730f7795e0e104a6db3e7af977ea8249c6",
   "../chapters/22_trapping_wavelength/results/headline.json": "c69643549dd82f13a9f09cdc508167cc6f93d6591af76516d016d4ca84121f1f",
   "../chapters/23_density/results/headline.json": "8cf2ef4d61e27489874db4fc66158f8eb6cfdc291ae5de84111bf3c641b12560",
@@ -36,7 +36,7 @@
   "../chapters/26_optical_depth/results/headline.json": "ac387d093852125ab4e6de9a08c55ac53a2055abd9d4969a5454347a8d782dc9",
   "../chapters/27_dark_states/results/headline.json": "a5015eb3fffdfd1215b89e6302dc1d39ddfba1b5716320db11f463d12f93e190",
   "../chapters/28_lattice_map/results/headline.json": "dc3fc268044937d74987b08c25007ba8654952199403a6ea6e97c57d179a4924",
-  "../chapters/29_field_noise/results/headline.json": "9f0d08bdfc635c75310bb403d6a62162d46e3a909e98a358fbba508aee055d1e",
+  "../chapters/29_field_noise/results/headline.json": "1eb8cf4915ef031c3bf44316001656e270c48e05cb39165a6510a233ccd5cf26",
   "../chapters/30_thermometry_claims/results/headline.json": "b3694000adca93b1207beeeaae72d4af835c05d814bf7de3a83bd6d3d5b5cf57"
  },
  "cloud_cases": {

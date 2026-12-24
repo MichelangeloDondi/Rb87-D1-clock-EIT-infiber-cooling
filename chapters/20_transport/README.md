@@ -6,7 +6,7 @@
 
 The chapters before start from a thermal cloud in the core at an assumed temperature. This chapter follows the atoms from the molasses into the fiber as classical trajectories. It computes how many atoms the lattice captures and carries past the tip, and at which temperatures they arrive. The clouds then cool from these atoms.
 
-The atoms arrive at about <!--v:T_r-->100<!--/v--> µK across the fiber and <!--v:T_z-->17<!--/v--> µK along it, colder than the 200/30 µK of the other chapters. The lattice captures <!--v:captured-->2.2<!--/v--> per thousand of the molasses and carries <!--v:carried_100-->99<!--/v--> percent of these atoms into the core. From them the design to build now reaches ⟨n⟩ = <!--v:n_d2_tone-->0.038<!--/v--> and the stretched pair on the D2 line <!--v:n_d2_stretched-->0.0097<!--/v-->.
+The atoms arrive at about <!--v:T_r-->100<!--/v--> µK across the fiber and <!--v:T_z-->17<!--/v--> µK along it, colder than the 200/30 µK of the other chapters. The lattice captures <!--v:captured-->2.2<!--/v--> per thousand of the molasses and carries <!--v:carried_100-->99<!--/v--> percent of these atoms into the core. From them the design to build now reaches ⟨n⟩ = <!--v:n_d2_tone-->0.027<!--/v--> and the stretched pair on the D2 line <!--v:n_d2_stretched-->0.0097<!--/v-->.
 
 ## The moving lattice
 
@@ -48,6 +48,6 @@ The other chapters take 200/30 µK from a compression that keeps every atom. Thi
 
 The transport brings no atoms above the depth of the trap. Of the atoms in the core <!--v:followed-->98<!--/v--> percent belong to the population that the clouds of the other chapters follow, the bound atoms whose orbits stay inside the cut. In the thermal cloud at 200/30 µK this share is <!--v:thermal_followed-->52<!--/v--> percent (Fig. 20.3a).
 
-From the carried atoms ⟨n⟩ of the design to build now is <!--v:n_d2_tone-->0.038<!--/v--> between 7 and 10 ms, against <!--v:old_d2_tone-->0.027<!--/v--> from the thermal cloud (Fig. 20.3c). On the D2 line the stretched pair reaches <!--v:n_d2_stretched-->0.0097<!--/v--> and on the D1 line <!--v:n_d1_stretched-->0.011<!--/v-->. Of all the atoms that leave the molasses in the lattice <!--v:ground_d2_tone-->95<!--/v--> percent end in the axial ground level with the design to build now, and <!--v:ground_d2_stretched-->98<!--/v--> percent with the stretched pair.
+From the carried atoms ⟨n⟩ of the design to build now is <!--v:n_d2_tone-->0.027<!--/v--> between 7 and 10 ms, the same as from the thermal cloud (Fig. 20.3c). On the D2 line the stretched pair reaches <!--v:n_d2_stretched-->0.0097<!--/v--> and on the D1 line <!--v:n_d1_stretched-->0.011<!--/v-->. Of all the atoms that leave the molasses in the lattice <!--v:ground_d2_tone-->96<!--/v--> percent end in the axial ground level with the design to build now, and <!--v:ground_d2_stretched-->98<!--/v--> percent with the stretched pair.
 
 The number and the temperature of the atoms in the core are therefore the first test of this chapter. The [appendix](APPENDIX.md) lists every case, and the [validation](VALIDATION.md) states what the trajectories leave out.
