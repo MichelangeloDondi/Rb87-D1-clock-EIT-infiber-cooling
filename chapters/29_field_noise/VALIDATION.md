@@ -1,7 +1,7 @@
 # Chapter 29 validation
 
 <!-- begin nav -->
-[← 28. Wavelength and power of the lattice](../28_lattice_map/README.md) · [29. Magnetic noise and lattice polarization](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 28. Wavelength and power of the lattice](../28_lattice_map/README.md) · [29. Magnetic noise and lattice polarization](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [30. Raman thermometry in impure light →](../30_thermometry_claims/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

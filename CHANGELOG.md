@@ -2,23 +2,19 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 1.15.0
+
+Chapter 30 reads the two designs of the D2 line with a Raman pulse after cooling in impure light. It gives the outputs of the control system during one run, and the factor from the reading to ⟨n⟩ with its uncertainty.
+
 ## 1.14.0
 
 The paths of a scattered photon through the excited hyperfine levels interfere. The clouds of the D2 line now add their amplitudes, where they added their rates ([chapter 13](chapters/13_second_drive/README.md#interference-of-the-scattering-paths)). ⟨n⟩ of the design to build now changes from (3.87 ± 0.13) × 10⁻² to (2.69 ± 0.13) × 10⁻². Every other cloud of the clock pair on this line changes in the same sense, near zero field from (6.02 ± 0.12) × 10⁻² to (4.70 ± 0.11) × 10⁻² with new settings.
 
 Chapter 29 follows the clouds in fields that err and fluctuate. Chapter 16 adds a lattice whose power falls after the capture.
 
-## 1.13.0 and 1.13.1
+## 1.8.0 to 1.13.1
 
-Chapter 28 maps four clouds over the wavelength and the power of the lattice, with the photons that the atoms scatter from it. A lattice at 852 nm carries 1.3 times as many atoms into the core.
-
-## 1.9.0 to 1.12.0
-
-Chapters 23 and 24 follow the atomic density and the tolerances. Chapter 25 puts the lattice into the LP₀₂ mode, chapter 26 follows an optically thick cloud, and chapter 27 the dark states. Since 1.10.1 a good memory has an optical depth of 100.
-
-## 1.8.0
-
-Chapter 22 takes lattices from 820 to 1064 nm. With new settings the design to build now cools to ⟨n⟩ = 0.022 at 852 nm, against 0.037 at 1064 nm.
+Chapters 22 and 28 change the wavelength and the power of the lattice. A lattice at 852 nm carries 1.3 times as many atoms into the core. Chapters 23 and 24 follow the atomic density and the tolerances. Chapter 25 puts the lattice into the LP₀₂ mode, chapter 26 follows an optically thick cloud, and chapter 27 the dark states. Since 1.10.1 a good memory has an optical depth of 100.
 
 ## 1.2.0 to 1.7.1
 

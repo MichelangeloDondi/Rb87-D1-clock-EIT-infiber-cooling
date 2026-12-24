@@ -492,7 +492,8 @@ def density_content(root):
 def last_chapters_content(root):
     """the values of chapters 25 to 27 that other pages quote: <n> of the design to build now in the lobe of an LP02 lattice and the power of its beams, <n> of the first and of the last
     atoms of a cloud of the optical depth 100, with the atoms that the D1 line cools over those of this design, and <n> of this design in a standing wave of the control. Also those of
-    chapter 16 for a lattice lowered to 0.25 W per beam after the capture: <n> and the percentage of the atoms that stay"""
+    chapter 16 for a lattice lowered to 0.25 W per beam after the capture: <n> and the percentage of the atoms that stay. From chapter 30, the factor between the reading of the
+    Raman pulse after the clean-up and <n> of all the atoms of the design to build now, over the extinction ratios of at least 20 dB"""
     from . import optimize as O
     v, path = {}, os.path.join(places.folder(root, "16_light_powers"), "results") if "16_light_powers" in places.numbered(root) else ""
     if os.path.exists(os.path.join(path, "lowered.json")):
@@ -504,6 +505,10 @@ def last_chapters_content(root):
         path = os.path.join(places.folder(root, chapter), "results") if chapter in places.numbered(root) else ""
         if os.path.exists(os.path.join(path, "headline.json")):
             v.update(take(O.load(path, "headline.json")))
+    path = os.path.join(places.folder(root, "30_thermometry_claims"), "results", "trials.json") if "30_thermometry_claims" in places.numbered(root) else ""
+    if os.path.exists(path):
+        q = [r["n"] / r["reads"] for r in O.load(*os.path.split(path))["clouds"]["D2 tone"] if r["extinction_dB"] is None or r["extinction_dB"] >= 20]
+        v["rt_factor"] = "%.2f ± %.2f" % (np.mean(q), 0.5 * (max(q) - min(q)))
     return v
 
 
@@ -664,17 +669,20 @@ PARTS = (
     ("Part VI. The lattice, the density and the tolerances",
      "Lattices of other wavelengths and powers, clouds of many atoms, and what an apparatus with errors reaches.",
      ("22_trapping_wavelength", "23_density", "24_tolerances", "25_lp02_lattice", "26_optical_depth", "27_dark_states", "28_lattice_map", "29_field_noise")),
-    ("Part VII. Additional coupling mechanisms",
+    ("Part VII. Raman light",
+     "What a Raman pulse can state after cooling in impure light, and the sequence that one run needs.",
+     ("30_thermometry_claims",)),
+    ("Part VIII. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.",
      (("The other sidebands of the EOM", "modulator_sidebands"),)),
-    ("Part VIII. Engineering the light and the trap",
+    ("Part IX. Engineering the light and the trap",
      "Each chapter changes one element of the apparatus, first the light and then the trap.",
      (("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
       ("Probe and control separated before the fiber", "separated_probe_control"),
       ("Fiber with a 10 µm mode", "fiber_10um"))),
-    ("Part IX. Alternative cooling schemes and subsequent manipulation",
+    ("Part X. Alternative cooling schemes and subsequent manipulation",
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
      (("Swapped roles of the control and the probe", "swapped_roles"),

@@ -1,7 +1,7 @@
 # 29. Magnetic noise and lattice polarization
 
 <!-- begin nav -->
-[← 28. Wavelength and power of the lattice](../28_lattice_map/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 28. Wavelength and power of the lattice](../28_lattice_map/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [30. Raman thermometry in impure light →](../30_thermometry_claims/README.md)
 <!-- end nav -->
 
 The stretched pair cools the cloud of the D2 line about twice as well as the clock pair ([chapter 17](../17_stretched_pair/README.md)). Its two ground sublevels move against each other in the field by <!--v:slope_d2_stretched-->1.38<!--/v--> MHz/G. Those of the clock pair keep their distance to first order. This chapter asks how steady and how well known the field must be. The moving clouds cool in fields that err, scatter from run to run, oscillate at 50 Hz and fluctuate. A circular part of the lattice light acts as a field as well. The transitions on which the pair rests come first.

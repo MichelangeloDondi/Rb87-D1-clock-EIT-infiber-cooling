@@ -26,7 +26,7 @@ Fig. 2 compares the best configurations of the study. Every prediction starts fr
 - A pump laser at 780 nm takes this pair to 3.23 G, where the field may err by a gauss (Fig. 3c). It reaches <!--v:best_later-->0.021<!--/v-->. This is the long-term design, and it needs a laser on each line ([chapter 12](chapters/12_pump_laser/README.md)).
 - The stretched pair on the D1 line reaches <!--v:best_d1_pair-->0.012<!--/v--> and is the coldest at 20 dB. It needs a field of <!--v:best_field_d1-->47<!--/v--> G that repeats within 20 mG ([chapter 17](chapters/17_stretched_pair/README.md)).
 
-The unmeasured properties of the apparatus widen these predictions. Over them the median ⟨n⟩ of the design to build now is <!--v:ap_median_tone-->0.14<!--/v-->, with 68 percent of the cases between <!--v:ap_low_tone-->0.074<!--/v--> and <!--v:ap_high_tone-->0.23<!--/v--> ([chapter 24](chapters/24_tolerances/README.md)). A better coupling into the fiber lowers the median to <!--v:ap_coupled_tone-->0.053<!--/v-->. A lattice at 852 nm would lower ⟨n⟩ of the design to <!--v:best_other-->0.017<!--/v--> ([below](#the-lattice-and-the-number-of-atoms)).
+The unmeasured properties of the apparatus widen these predictions. Over their range the median ⟨n⟩ of the design to build now is <!--v:ap_median_tone-->0.14<!--/v-->, with 68 percent of the cases between <!--v:ap_low_tone-->0.074<!--/v--> and <!--v:ap_high_tone-->0.23<!--/v--> ([chapter 24](chapters/24_tolerances/README.md)). A better coupling lowers the median to <!--v:ap_coupled_tone-->0.053<!--/v-->. A lattice at 852 nm would lower ⟨n⟩ of the design to <!--v:best_other-->0.017<!--/v--> ([below](#the-lattice-and-the-number-of-atoms)).
 
 The atoms should reach the core at about <!--v:tr_r-->100<!--/v-->/<!--v:tr_z-->17<!--/v--> µK, with <!--v:tr_followed-->98<!--/v--> percent on bound orbits inside it ([chapter 20](chapters/20_transport/README.md)). Of the cloud at 200/30 µK <!--v:c9_kept-->51.7<!--/v--> percent are on such orbits. The temperature in the core is not measured yet.
 
@@ -87,7 +87,7 @@ Chapters 11 to 13 follow the moving cloud on both lines, without a pump and with
 
 *__Fig. 12. The predicted clouds after 10 ms of cooling.__ (a) ⟨n⟩ of all the atoms still trapped, and of those that a Raman pulse addresses, in |1,−1⟩ or for the stretched pair in |1,+1⟩. The open markers give the value that the pulse reads. (b) The share of the atoms that end trapped in the axial ground level. Every cloud starts at 200/30 µK (radial/axial).*
 
-A Raman pulse from one further laser near 781 nm can test these predictions inside the fiber ([chapter 15](chapters/15_raman_thermometry/README.md)). It addresses the atoms in |1,−1⟩ and reads <!--v:th_clouds_now-->0.8<!--/v--> times the ⟨n⟩ of the D2 design. The next measurements are the transport of the atoms into the core and their number and temperature there ([experimental steps](docs/APPLICATIONS.md#experimental-steps)).
+A Raman pulse from one further laser near 781 nm can test these predictions inside the fiber ([chapter 15](chapters/15_raman_thermometry/README.md)). It addresses the atoms in |1,−1⟩ and reads <!--v:th_clouds_now-->0.8<!--/v--> times the ⟨n⟩ of the D2 design. When the cooling light first cleans the sublevels, ⟨n⟩ is <!--v:rt_factor-->1.02 ± 0.05<!--/v--> times the reading in light of at least 20 dB ([chapter 30](chapters/30_thermometry_claims/README.md)). The next measurements are the transport of the atoms into the core and their number and temperature there ([experimental steps](docs/APPLICATIONS.md#experimental-steps)).
 
 ## Residual heating
 
@@ -125,7 +125,7 @@ One percent of the light in the LP₀₂ mode raises ⟨n⟩ of the design by <!
 
 ## Chapters
 
-The theory and <!--v:done_count-->twenty-nine<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 16). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
+The theory and <!--v:done_count-->thirty<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 16). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](images/chapters.png)
 
@@ -155,6 +155,10 @@ The theory and <!--v:done_count-->twenty-nine<!--/v--> chapters are done. Each c
 **Part VI. The lattice, the density and the tolerances.** Lattices of other wavelengths and powers, clouds of many atoms, and what an apparatus with errors reaches.
 
 [22. The trapping wavelength](chapters/22_trapping_wavelength/README.md) · [23. The atomic density](chapters/23_density/README.md) · [24. Tolerances and tuning](chapters/24_tolerances/README.md) · [25. Lattice in the LP₀₂ mode](chapters/25_lp02_lattice/README.md) · [26. An optically thick cloud](chapters/26_optical_depth/README.md) · [27. Dark states and standing waves](chapters/27_dark_states/README.md) · [28. Wavelength and power of the lattice](chapters/28_lattice_map/README.md) · [29. Magnetic noise and lattice polarization](chapters/29_field_noise/README.md)
+
+**Part VII. Raman light.** What a Raman pulse can state after cooling in impure light, and the sequence that one run needs.
+
+[30. Raman thermometry in impure light](chapters/30_thermometry_claims/README.md)
 <!-- end chapters -->
 
 The [planned chapters](docs/planned/README.md) add the effects that the model still omits and compare other cooling schemes.
@@ -185,7 +189,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.14.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.15.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

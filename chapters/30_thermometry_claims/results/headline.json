@@ -1,0 +1,8 @@
+{
+ "n_10ms": 0.04191969687359137,
+ "sem": 0.0019956771741594386,
+ "P0_10ms": 0.9625774893557066,
+ "label": "%s at 20 dB",
+ "start": "default",
+ "what": "D2 line, clock pair with the second EOM tone, at an extinction ratio of 20 dB"
+}

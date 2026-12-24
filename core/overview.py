@@ -807,6 +807,15 @@ def _field_noise(ax):
     ax.plot(x, 0.50 + 0.24 * np.sin(2 * np.pi * (x - 0.04) / 0.62) + rough, color=style.INK, lw=1.3)
 
 
+def _reading(ax):
+    """the two sidebands of a Raman spectrum, dashed with the hot atoms that the pulse misses in impure light"""
+    x = np.linspace(0.04, 0.96, 300)
+    peak = lambda c, h: h * np.exp(-((x - c) / 0.075) ** 2)
+    ax.plot([0.04, 0.96], [0.10, 0.10], color=GRAY, lw=0.9)
+    ax.plot(x, 0.10 + peak(0.27, 0.46), color=style.OKABE_ITO["vermilion"], lw=1.4, ls=style.DASHED)
+    ax.plot(x, 0.10 + peak(0.27, 0.22) + peak(0.73, 0.76), color=style.INK, lw=1.5)
+
+
 def _knobs(ax):
     """a curve of the occupation against a setting, with the range that a laboratory may err"""
     x = np.linspace(0.06, 0.94, 200)
@@ -819,14 +828,14 @@ ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _m
          "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
          "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature,
          "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti, "trapping_wavelength": _wavelength, "density": _shared_site, "tolerances": _knobs,
-         "lp02_lattice": _lobe, "optical_depth": _thick, "dark_states": _standing, "lattice_map": _lattice_map, "field_noise": _field_noise, "three_starts": _three_starts}
+         "lp02_lattice": _lobe, "optical_depth": _thick, "dark_states": _standing, "lattice_map": _lattice_map, "field_noise": _field_noise, "thermometry_claims": _reading, "three_starts": _three_starts}
 TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
           "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power", "stretched_pair": "stretched pair,\nD2 line", "initial_temperature": "temperature,\ntwo AOM tones", "guided_mode": "light in two\nguided modes",
           "transport": "loading and\ntransport", "anti_trapping": "anti-trapped\nexcited state", "trapping_wavelength": "the trapping\nwavelength", "density": "atomic\ndensity", "tolerances": "tolerances\nand tuning",
           "lp02_lattice": "lattice in\nLP$_{02}$", "optical_depth": "an optically\nthick cloud",
-          "dark_states": "dark states,\nstanding wave", "lattice_map": "map of the\nlattice", "field_noise": "noise of the\nmagnetic field", "three_starts": "three initial\ntemperatures"}
+          "dark_states": "dark states,\nstanding wave", "lattice_map": "map of the\nlattice", "field_noise": "noise of the\nmagnetic field", "thermometry_claims": "thermometry in\nimpure light", "three_starts": "three initial\ntemperatures"}
 
 def chapters_figure(root):
     """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row, the moving cloud in the second,

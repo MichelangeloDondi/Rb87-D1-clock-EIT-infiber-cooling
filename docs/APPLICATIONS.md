@@ -66,7 +66,7 @@ Superradiance and subradiance along a waveguide depend on the axial positions of
 
 ### Quantum gases and interferometers in the guided mode
 
-In free space a quantum gas formed in less than 10 ms, starting with EIT cooling in a lattice [10]. The axial motion would start here below the occupation of 0.17 reached there. The radial motion remains, which has been cooled to about 1 µK inside a fiber [7]. For guided interferometers [3, 7] the best start is the question of the [planned chapter on delta-kick cooling](planned/41_delta_kick.md).
+In free space a quantum gas formed in less than 10 ms, starting with EIT cooling in a lattice [10]. The axial motion would start here below the occupation of 0.17 reached there. The radial motion remains, which has been cooled to about 1 µK inside a fiber [7]. For guided interferometers [3, 7] the best start is the question of the [planned chapter on delta-kick cooling](planned/42_delta_kick.md).
 
 ## Transfer to other trapping geometries
 

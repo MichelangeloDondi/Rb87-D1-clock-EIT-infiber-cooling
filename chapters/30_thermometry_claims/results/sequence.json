@@ -1,0 +1,171 @@
+{
+ "cooling_us": 10000,
+ "end_us": 550,
+ "steps": {
+  "probe ramp": [
+   0,
+   20
+  ],
+  "clean-up": [
+   20,
+   220
+  ],
+  "removal": [
+   230,
+   330
+  ],
+  "Raman pulse": [
+   350,
+   400
+  ],
+  "first count": [
+   410,
+   460
+  ],
+  "pumping to F = 2": [
+   463,
+   473
+  ],
+  "second count": [
+   476,
+   526
+  ]
+ },
+ "outputs": [
+  {
+   "output": "lattice beams",
+   "segments": [
+    [
+     -10000,
+     407,
+     "on"
+    ]
+   ]
+  },
+  {
+   "output": "coils, field along the fiber",
+   "segments": [
+    [
+     -10000,
+     550,
+     "on"
+    ]
+   ]
+  },
+  {
+   "output": "laser AOM: control",
+   "segments": [
+    [
+     -10000,
+     220,
+     "on"
+    ]
+   ]
+  },
+  {
+   "output": "EOM drive 1: probe",
+   "segments": [
+    [
+     -10000,
+     0,
+     "on"
+    ],
+    [
+     0,
+     20,
+     "ramp"
+    ]
+   ]
+  },
+  {
+   "output": "EOM drive 2: pump",
+   "segments": [
+    [
+     -10000,
+     220,
+     "on"
+    ]
+   ]
+  },
+  {
+   "output": "AOM of the returned beam",
+   "segments": [
+    [
+     -10000,
+     220,
+     "on"
+    ]
+   ]
+  },
+  {
+   "output": "light on F = 2 \u2192 F\u2032 = 3",
+   "segments": [
+    [
+     230,
+     330,
+     "on"
+    ],
+    [
+     410,
+     460,
+     "on"
+    ],
+    [
+     476,
+     526,
+     "on"
+    ]
+   ]
+  },
+  {
+   "output": "Raman beams",
+   "segments": [
+    [
+     350,
+     400,
+     "bell"
+    ]
+   ]
+  },
+  {
+   "output": "Raman synthesizer",
+   "segments": [
+    [
+     -10000,
+     335,
+     "low"
+    ],
+    [
+     335,
+     550,
+     "moved"
+    ]
+   ]
+  },
+  {
+   "output": "light on F = 1 \u2192 F\u2032 = 2",
+   "segments": [
+    [
+     463,
+     473,
+     "on"
+    ]
+   ]
+  },
+  {
+   "output": "gate of the detector",
+   "segments": [
+    [
+     410,
+     460,
+     "on"
+    ],
+    [
+     476,
+     526,
+     "on"
+    ]
+   ]
+  }
+ ]
+}

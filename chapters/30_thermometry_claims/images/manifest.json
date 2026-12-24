@@ -1,0 +1,15 @@
+{
+ "fig1_sequence": {
+  "../results/sequence.json": "c2e4f716ddacdc8775df77547082e601eced3f299d27aebf97f19b8c370cb196"
+ },
+ "fig2_clouds": {
+  "../results/readings.json": "5e7a3b5b6098f07bb950638bc6350c81117d1463bacb4c89d15695a43766719f"
+ },
+ "fig3_readings": {
+  "../results/readings.json": "5e7a3b5b6098f07bb950638bc6350c81117d1463bacb4c89d15695a43766719f",
+  "../results/trials.json": "840057edea7b2c0b8064e78639cba4a07bc5730f45124a96893c0d215e07981b"
+ },
+ "fig4_claim": {
+  "../results/trials.json": "840057edea7b2c0b8064e78639cba4a07bc5730f45124a96893c0d215e07981b"
+ }
+}

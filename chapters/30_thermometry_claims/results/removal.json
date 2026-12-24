@@ -1,0 +1,187 @@
+{
+ "duration_us": 100.0,
+ "atoms": 1500,
+ "shift_MHz": 34.96009060047702,
+ "rows": [
+  {
+   "saturation": 1.0,
+   "detuning_MHz": 0.0,
+   "free": 0.008666666666666666,
+   "seen": 0.9996231487647674,
+   "photons": 26.720666666666666,
+   "velocity_m_s": 0.519663485093496,
+   "home_photons": 0.000312829664492483
+  },
+  {
+   "saturation": 1.0,
+   "detuning_MHz": 10.0,
+   "free": 0.17266666666666666,
+   "seen": 0.9848519189483548,
+   "photons": 102.062,
+   "velocity_m_s": 0.6572115687548554,
+   "home_photons": 0.000312829664492483
+  },
+  {
+   "saturation": 1.0,
+   "detuning_MHz": 20.0,
+   "free": 0.41,
+   "seen": 0.9365265880364304,
+   "photons": 212.07933333333332,
+   "velocity_m_s": 0.872588474266439,
+   "home_photons": 0.000312829664492483
+  },
+  {
+   "saturation": 1.0,
+   "detuning_MHz": 30.0,
+   "free": 0.36666666666666664,
+   "seen": 0.9099169345196203,
+   "photons": 196.15533333333335,
+   "velocity_m_s": 1.3468804125932503,
+   "home_photons": 0.000312829664492483
+  },
+  {
+   "saturation": 3.0,
+   "detuning_MHz": 0.0,
+   "free": 0.142,
+   "seen": 0.9759659395090057,
+   "photons": 93.042,
+   "velocity_m_s": 1.0622986803668069,
+   "home_photons": 0.0009384889934774489
+  },
+  {
+   "saturation": 3.0,
+   "detuning_MHz": 10.0,
+   "free": 0.5986666666666667,
+   "seen": 0.7882453126278152,
+   "photons": 295.7246666666667,
+   "velocity_m_s": 1.8378320307802487,
+   "home_photons": 0.0009384889934774489
+  },
+  {
+   "saturation": 3.0,
+   "detuning_MHz": 20.0,
+   "free": 0.7893333333333333,
+   "seen": 0.611475552339694,
+   "photons": 432.79333333333335,
+   "velocity_m_s": 2.71425385581755,
+   "home_photons": 0.0009384889934774489
+  },
+  {
+   "saturation": 3.0,
+   "detuning_MHz": 30.0,
+   "free": 0.5826666666666667,
+   "seen": 0.7241906255510673,
+   "photons": 331.7493333333333,
+   "velocity_m_s": 2.681202656115521,
+   "home_photons": 0.0009384889934774489
+  },
+  {
+   "saturation": 10.0,
+   "detuning_MHz": 0.0,
+   "free": 0.638,
+   "seen": 0.7662731136475924,
+   "photons": 364.83666666666664,
+   "velocity_m_s": 1.7941702624941516,
+   "home_photons": 0.00312829664492483
+  },
+  {
+   "saturation": 10.0,
+   "detuning_MHz": 10.0,
+   "free": 0.9753333333333334,
+   "seen": 0.36228396957948555,
+   "photons": 782.5793333333334,
+   "velocity_m_s": 3.6031174254080875,
+   "home_photons": 0.00312829664492483
+  },
+  {
+   "saturation": 10.0,
+   "detuning_MHz": 20.0,
+   "free": 0.9413333333333334,
+   "seen": 0.2894365802051397,
+   "photons": 771.98,
+   "velocity_m_s": 5.493432541519262,
+   "home_photons": 0.00312829664492483
+  },
+  {
+   "saturation": 10.0,
+   "detuning_MHz": 30.0,
+   "free": 0.7753333333333333,
+   "seen": 0.5064784984721591,
+   "photons": 545.4446666666666,
+   "velocity_m_s": 4.6894149435838335,
+   "home_photons": 0.00312829664492483
+  },
+  {
+   "saturation": 30.0,
+   "detuning_MHz": 0.0,
+   "free": 0.996,
+   "seen": 0.36907977650486484,
+   "photons": 784.1193333333333,
+   "velocity_m_s": 3.329343083004119,
+   "home_photons": 0.00938488993477449
+  },
+  {
+   "saturation": 30.0,
+   "detuning_MHz": 10.0,
+   "free": 1.0,
+   "seen": 0.17832602826061061,
+   "photons": 1048.58,
+   "velocity_m_s": 5.26381783454345,
+   "home_photons": 0.00938488993477449
+  },
+  {
+   "saturation": 30.0,
+   "detuning_MHz": 20.0,
+   "free": 0.9926666666666667,
+   "seen": 0.17085749891468427,
+   "photons": 990.6413333333334,
+   "velocity_m_s": 6.476338348353497,
+   "home_photons": 0.00938488993477449
+  },
+  {
+   "saturation": 30.0,
+   "detuning_MHz": 30.0,
+   "free": 0.928,
+   "seen": 0.3083891898594127,
+   "photons": 735.8406666666667,
+   "velocity_m_s": 6.239677444626819,
+   "home_photons": 0.00938488993477449
+  },
+  {
+   "saturation": 100.0,
+   "detuning_MHz": 0.0,
+   "free": 1.0,
+   "seen": 0.1765858447774927,
+   "photons": 1006.8973333333333,
+   "velocity_m_s": 5.180004668698373,
+   "home_photons": 0.0312829664492483
+  },
+  {
+   "saturation": 100.0,
+   "detuning_MHz": 10.0,
+   "free": 0.9993333333333333,
+   "seen": 0.16872883261312935,
+   "photons": 940.7186666666666,
+   "velocity_m_s": 5.312559883787015,
+   "home_photons": 0.0312829664492483
+  },
+  {
+   "saturation": 100.0,
+   "detuning_MHz": 20.0,
+   "free": 1.0,
+   "seen": 0.14710951422993598,
+   "photons": 974.0966666666667,
+   "velocity_m_s": 5.9574661873242825,
+   "home_photons": 0.0312829664492483
+  },
+  {
+   "saturation": 100.0,
+   "detuning_MHz": 30.0,
+   "free": 0.998,
+   "seen": 0.1863252593507476,
+   "photons": 863.138,
+   "velocity_m_s": 5.7954566529711,
+   "home_photons": 0.0312829664492483
+  }
+ ]
+}
