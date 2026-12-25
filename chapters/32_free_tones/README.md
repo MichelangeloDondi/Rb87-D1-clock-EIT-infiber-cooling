@@ -6,7 +6,7 @@
 
 The designs of this study take their light from one laser with an electro-optic modulator (EOM) and a returned beam. The tones of this light share their distances and their power ratios, and the returned beam holds at most half of the power. This chapter gives every tone its own frequency, power and end of the fiber. Modulators that deflect each tone into a beam of its own can make such light.
 
-Free tones cool the clock pair of the D2 line to ⟨n⟩ = <!--v:n_d2_clock-->0.012<!--/v-->, against <!--v:old_d2_clock-->0.027<!--/v--> in the light of the EOM. The stretched pair of this line reaches <!--v:n_d2_stretched-->0.0057<!--/v-->, against <!--v:old_d2_stretched-->0.011<!--/v-->. Every value is that of a moving cloud from 200/30 µK between 7 and 10 ms.
+Free tones cool the clock pair of the D2 line to ⟨n⟩ = <!--v:n_d2_clock-->0.012<!--/v-->, against <!--v:old_d2_clock-->0.027<!--/v--> in the light of the EOM. The stretched pair of this line reaches <!--v:n_d2_stretched-->0.0057<!--/v-->, against <!--v:old_d2_stretched-->0.011<!--/v--> with the EOM in 29 G and <!--v:own_pair_pure-->0.0090<!--/v--> in 50 G ([chapter 17](../17_stretched_pair/README.md)). Every value is that of a moving cloud from 200/30 µK between 7 and 10 ms.
 
 ## Four tones
 
@@ -28,7 +28,7 @@ A cloud now has nine settings. Four belong to the pair: its detuning, its light 
 
 The clock pair of the D2 line gains a factor of <!--v:gain_d2_clock-->2.3<!--/v--> and the stretched pair a factor of <!--v:gain_d2_stretched-->2.0<!--/v--> (Fig. 32.2). On the D1 line the two pairs reach <!--v:n_d1_clock-->0.014<!--/v--> and <!--v:n_d1_stretched-->0.0093<!--/v-->. The clock pair of this line no longer needs a field near zero. After 10 ms <!--v:home_d2_clock-->99<!--/v--> percent of the atoms of the D2 clock pair are in |1,−1⟩, and each atom has scattered <!--v:photons_d2_clock-->30<!--/v--> photons.
 
-⁸⁵Rb gains on the D1 line alone. The pair |2,−2⟩, |3,0⟩ reaches <!--v:n_85_d1_clock-->0.013<!--/v--> there, against <!--v:old_85_d1_clock-->0.028<!--/v--> in the light of the EOM ([chapter 31](../31_rubidium85/README.md)). The stretched pair reaches <!--v:n_85_d1_stretched-->0.012<!--/v-->, against <!--v:old_85_d1_stretched-->0.016<!--/v-->. On the D2 line the stretched pair ends at <!--v:n_85_d2_stretched-->0.027<!--/v-->, above the <!--v:old_85_d2_stretched-->0.022<!--/v--> that the light of the EOM reaches in a tilted field. A search for the first pair on this line ends above 0.1 in the estimate.
+⁸⁵Rb gains on the D1 line alone. The pair |2,−2⟩, |3,0⟩ reaches <!--v:n_85_d1_clock-->0.014<!--/v--> there, against <!--v:old_85_d1_clock-->0.028<!--/v--> in the light of the EOM ([chapter 31](../31_rubidium85/README.md)). The stretched pair reaches <!--v:n_85_d1_stretched-->0.012<!--/v-->, against <!--v:old_85_d1_stretched-->0.016<!--/v-->. On the D2 line the stretched pair ends at <!--v:n_85_d2_stretched-->0.027<!--/v-->, above the <!--v:old_85_d2_stretched-->0.022<!--/v--> that the light of the EOM reaches in a tilted field. A search for the first pair on this line ends above 0.1 in the estimate.
 
 ## Which freedom counts
 
@@ -48,9 +48,11 @@ The separate beams also spare the way back through the fiber. The returned light
 
 *__Fig. 32.4. Other conditions.__ ⟨n⟩ of the four pairs of ⁸⁷Rb against (a) the extinction ratio of every beam, (b) the scatter of the field from run to run and (c) the initial temperature. Every point has settings of its own. In (a) each value is the mean of two phases of the impurity.*
 
-At 20 dB the clock pair of the D2 line reaches <!--v:n_d2_clock_20-->0.015<!--/v--> and the stretched pair <!--v:n_d2_stretched_20-->0.012<!--/v--> (Fig. 32.4a). At 10 dB they reach <!--v:n_d2_clock_10-->0.033<!--/v--> and <!--v:n_d2_stretched_10-->0.014<!--/v-->. The stretched pair then takes a field of <!--v:field_stretched_10-->49<!--/v--> G, and its repumper stands <!--v:repumper_stretched_10-->138<!--/v--> MHz from the transition. A field that scatters from run to run by 10 mG raises the stretched pair to <!--v:n_d2_stretched_mG10-->0.0081<!--/v--> and one that scatters by 20 mG to <!--v:n_d2_stretched_mG20-->0.015<!--/v--> (Fig. 32.4b). The clock pair does not feel this field. From 400/60 µK the two pairs end at <!--v:n_d2_clock_hotter-->0.015<!--/v--> and <!--v:n_d2_stretched_hotter-->0.0063<!--/v--> (Fig. 32.4c).
+At 20 dB the clock pair of the D2 line reaches <!--v:n_d2_clock_20-->0.015<!--/v--> and the stretched pair <!--v:n_d2_stretched_20-->0.011<!--/v--> (Fig. 32.4a). At 10 dB they reach <!--v:n_d2_clock_10-->0.025<!--/v--> and <!--v:n_d2_stretched_10-->0.010<!--/v-->. The stretched pair then takes a field of <!--v:field_stretched_10-->50<!--/v--> G, and its repumper stands <!--v:repumper_stretched_10-->141<!--/v--> MHz from the transition. A field that scatters from run to run by 10 mG raises the stretched pair to <!--v:n_d2_stretched_mG10-->0.0070<!--/v--> and one that scatters by 20 mG to <!--v:n_d2_stretched_mG20-->0.012<!--/v--> (Fig. 32.4b). The clock pair does not feel this field. From 400/60 µK the two pairs end at <!--v:n_d2_clock_hotter-->0.014<!--/v--> and <!--v:n_d2_stretched_hotter-->0.0070<!--/v--> (Fig. 32.4c).
 
-On the D2 line the stretched pair is therefore the better choice in a field that repeats within 10 mG. In every other case the clock pair is.
+The light of one laser with its EOM brings the stretched pair to <!--v:own_pair_10-->0.0096<!--/v--> at 10 dB as well, in a field of 50 G at 9° from the fiber ([chapter 17](../17_stretched_pair/README.md)). Free tones gain nothing there.
+
+On the D2 line the stretched pair is therefore the better choice in a field that repeats within 10 mG, at every extinction ratio. With a scatter of 20 mG the two pairs are equally cold, and beyond it the clock pair is the better one.
 
 ## The power of each tone
 

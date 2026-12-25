@@ -32,6 +32,15 @@ class Scheme:
     light: str                    # the polarization of the two beams, a key of LIGHT
     more: tuple = ()              # a second Lambda system, whose excited sublevels keep the paths through F' = 1 coherent
 
+    @property
+    def probe(self):
+        """the ground sublevel of the probe, as a Scheme of core.free names it"""
+        return self.ground[0]
+
+    @property
+    def control(self):
+        return self.ground[1]
+
 
 def _unit(a, b):
     return a / np.hypot(a, b), b / np.hypot(a, b)

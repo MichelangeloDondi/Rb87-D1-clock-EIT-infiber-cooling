@@ -20,6 +20,7 @@
  },
  "fig6_errors": {
   "../results/impure.json": "87afd00dae28d24487e8b31a25b3872fecff8a50a0a5c7eb928f3234ac8af8ec",
+  "../results/own.json": "e3da151e4ddb19ef5a746bff3da77f245b2c49941c0b330d8a443bc2113327b4",
   "../results/tolerance.json": "5032c22e6e8194b28fa438b00b5e11aad8bbfec44b26a25b9645d11f0779ba1a"
  },
  "figA1_weak": {

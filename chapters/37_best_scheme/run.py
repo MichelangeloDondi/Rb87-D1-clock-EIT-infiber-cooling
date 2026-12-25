@@ -13,7 +13,8 @@
     python run.py errors     results/errors.json     the four schemes and the second clock pair in laboratories with errors of every kind at once, drawn at random, in the estimates of the searches
 
 The settings start from those of chapters 32 and 36, whose own conditions are read from their results. Every part is stored in units/ and read back by a run that was stopped. A stage runs for one pair as
-light:D2_clock. RUN_WORKERS sets the number of processes (default 8). In the stage errors the lattice and the start are parameters of config.py, so that each laboratory has a process of its own, which
+light:D2_clock. RUN_WORKERS sets the number of processes (default 8), and
+RUN_FROM_THE_END=1 lets a second computer take the clouds of the stage light from the last one. In the stage errors the lattice and the start are parameters of config.py, so that each laboratory has a process of its own, which
 sets them before core loads."""
 import json
 import os
@@ -128,7 +129,8 @@ def light(only=None):
                     for k, count in enumerate(CLOUDS_OF[len(c.parts())]):
                         jobs.append(("light_cloud_%s_%d_%d%s" % (key, i, k, "_half" * (count < COUNT)), (scheme, line, c, part, r["x"], count, "free tones" + " %d" % k * (k > 0), EN.FAST_TENSOR)))
                         owner.append((case, condition, i))
-        got = pool.map(_light_cloud, jobs, chunksize=1)
+        way = -1 if os.environ.get("RUN_FROM_THE_END") else 1          # two computers that share the folder units/ meet in the middle
+        got = pool.map(_light_cloud, jobs[::way], chunksize=1)[::way]
     for case, rows in found.items():
         each = {c: [[g for g, o in zip(got, owner) if o == (case, c, i)] for i in range(len(F.Condition(*c).parts()))] for c in sorted({o[1] for o in owner if o[0] == case}, key=str)}
         relative = F.spread([part for q in each.values() for part in q])          # of <n> of one cloud of COUNT trajectories, from the conditions with several clouds

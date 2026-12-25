@@ -6,7 +6,7 @@
 
 This chapter compares EIT cooling and Raman pulses on equal terms. Both have free tones, the same moving clouds, the same impurity of the polarization and the same scatter of the field. The settings of four schemes are searched for each of <!--v:conditions-->45<!--/v--> conditions, which join three initial temperatures, three extinction ratios and five scatters of the field.
 
-One atom in each site ends lowest with Raman pulses under every condition, from <!--v:pulses_low-->0.00044<!--/v--> to <!--v:pulses_high-->0.0039<!--/v-->. EIT cooling ends between <!--v:eit_low-->0.0043<!--/v--> and <!--v:eit_high-->0.033<!--/v-->. In a cloud of 10⁴ atoms collisions decide. With light searched for this cloud the two methods end at <!--v:shared_end-->0.0046<!--/v--> and <!--v:shared_stretched-->0.011<!--/v-->.
+One atom in each site ends lowest with Raman pulses under every condition, from <!--v:pulses_low-->0.00044<!--/v--> to <!--v:pulses_high-->0.0039<!--/v-->. EIT cooling ends between <!--v:eit_low-->0.0039<!--/v--> and <!--v:eit_high-->0.031<!--/v-->. In a cloud of 10⁴ atoms collisions decide. With light searched for this cloud the two methods end at <!--v:shared_end-->0.0046<!--/v--> and <!--v:shared_stretched-->0.011<!--/v-->.
 
 ## From one atom to the laboratory
 
@@ -14,7 +14,7 @@ One atom in each site ends lowest with Raman pulses under every condition, from 
 
 *__Fig. 37.1. The two methods__ from 200/30 µK. The first three rows hold one atom in each site and exact light, the medians of laboratories with errors with 68 percent of them, and the partners of a cloud of 10⁴ atoms. The last two hold the model with the light of two published experiments, read as they are read, and the values measured in one group [1–5].*
 
-The lead of the pulses is a factor of <!--v:alone_ratio-->11<!--/v--> for one atom in exact light. With errors of 5 percent in every power and of 10 mG in the field it falls to <!--v:errors_ratio-->3.5<!--/v-->, and with 1.4 partners in the site to <!--v:shared_ratio-->2.4<!--/v--> (Fig. 37.1). The two methods then differ by less than the unknown properties of the apparatus move each of them ([chapter 24](../24_tolerances/README.md)).
+The lead of the pulses is a factor of <!--v:alone_ratio-->11<!--/v--> for one atom in exact light. With errors of 5 percent in every power and of 10 mG in the field it falls to <!--v:errors_ratio-->3.3<!--/v-->, and with 1.4 partners in the site to <!--v:shared_ratio-->2.4<!--/v--> (Fig. 37.1). The two methods then differ by less than the unknown properties of the apparatus move each of them ([chapter 24](../24_tolerances/README.md)).
 
 Experiments do not separate the methods yet. One group measured 0.25 with Raman pulses in a hollow-core fiber [1]. In free-space lattices it reached 0.22 and 0.06(4) with Raman pulses [2, 3], and 0.07(4) and 0.17(4) with EIT cooling [4, 5]. All these values lie far above the limit of one atom.
 
@@ -30,7 +30,7 @@ Both experiments cool a part of their atoms worse than the others. The long puls
 
 The pulses on |1,−1⟩ are the best scheme in pure light and in a field that repeats within 20 mG (Fig. 37.2a to c). At 20 dB the pulses on |1,0⟩ reach the same values within a factor of 1.5. In light of 10 dB or in a field that scatters by 50 mG they are the best scheme, since neither disturbs them. Under every condition they end between <!--v:zero_low-->0.0019<!--/v--> and <!--v:zero_high-->0.0039<!--/v-->. The initial temperature moves this border little.
 
-Among the EIT schemes the stretched pair is the lowest in a field that repeats within 10 mG, at every extinction ratio (Fig. 37.2d to f). In light of 10 dB it takes a field close to 50 G. With a scatter of 20 mG the clock pair is the better one in light of at least 20 dB, and with 50 mG or more it is the only choice.
+Among the EIT schemes the stretched pair is the lowest in a field that repeats within 10 mG, at every extinction ratio (Fig. 37.2d to f). In light of 10 dB it takes a field close to 50 G. With a scatter of 20 mG the clock pair is the better one at 20 dB, and in pure light and at 10 dB the two end within 30 percent of each other. With 50 mG or more the clock pair is the only choice.
 
 ## Every scheme
 
@@ -38,7 +38,7 @@ Among the EIT schemes the stretched pair is the lowest in a field that repeats w
 
 *__Fig. 37.3. The schemes__ from 200/30 µK. (a) ⟨n⟩ in pure light and a steady field, at 20 dB and with a field that scatters by 20 mG from run to run. (b) What each scheme adds to the laser at 780 nm with its modulators, and the field that it bears.*
 
-With both methods ⁸⁵Rb ends hotter than ⁸⁷Rb. Its pulses on |2,−2⟩ → |3,−2⟩ reach <!--v:n_heavy_pure-->0.0036<!--/v-->. Degenerate Raman cooling ends at <!--v:n_degenerate_pure-->0.0081<!--/v--> and does not reach the pulses between the two hyperfine levels. On the D1 line two probes give EIT cooling a second channel, and the cloud ends at <!--v:n_probes_pure-->0.0074<!--/v--> ([chapter 34](../34_cooling_channels/README.md)). The stretched pair of this line bears impure light best among the EIT schemes, with <!--v:n_d1stretched_20-->0.010<!--/v--> at 20 dB and <!--v:n_d1stretched_10-->0.024<!--/v--> at 10 dB.
+With both methods ⁸⁵Rb ends hotter than ⁸⁷Rb. Its pulses on |2,−2⟩ → |3,−2⟩ reach <!--v:n_heavy_pure-->0.0036<!--/v-->. Degenerate Raman cooling ends at <!--v:n_degenerate_pure-->0.0081<!--/v--> and does not reach the pulses between the two hyperfine levels. On the D1 line two probes give EIT cooling a second channel, and the cloud ends at <!--v:n_probes_pure-->0.0074<!--/v--> ([chapter 34](../34_cooling_channels/README.md)). The stretched pair of this line has <!--v:n_d1stretched_20-->0.010<!--/v--> at 20 dB and <!--v:n_d1stretched_10-->0.022<!--/v--> at 10 dB. With the light of the EOM in place of free tones the stretched pair of the D2 line reaches <!--v:own_pair_pure-->0.0090<!--/v--> in pure light and <!--v:own_pair_10-->0.0096<!--/v--> at 10 dB ([chapter 17](../17_stretched_pair/README.md)).
 
 The Raman pulses take a second laser, 500 GHz from the D2 line, and a generator that times every pulse (Fig. 37.3b). The thermometry of [chapter 35](../35_repeated_pulses/README.md) takes both as well. EIT cooling takes one laser and constant light. The two methods combine. After 10 ms of EIT cooling in the light of the design to build now ten cycles of pulses, 0.2 ms, lower ⟨n⟩ from <!--v:after0_eom_10-->0.025<!--/v--> to <!--v:after02_eom_10-->0.0020<!--/v--> ([Appendix B](APPENDIX.md#b-pulses-after-eit-cooling)).
 
@@ -50,7 +50,7 @@ The Raman pulses take a second laser, 500 GHz from the D2 line, and a generator 
 
 The initial temperature sets a delay and hardly changes the value at the end. From 400/60 µK the pulses on |1,−1⟩ fall below 0.1 after <!--v:ms_end_hotter-->1.9<!--/v--> ms, against <!--v:ms_end_default-->1.4<!--/v--> ms from 200/30 µK. One cycle of a pulse and of the pumping light takes 20 µs. Within 12 µm of the axis it removes one quantum with a probability of 0.25 to 0.95. The 480 cycles in 10 ms are several times more than a hot atom needs.
 
-A hot cloud favors EIT cooling at first. From 400/60 µK the stretched pair falls below 0.1 after <!--v:ms_stretched_hotter-->1.5<!--/v--> ms, and the clock pair after <!--v:ms_clock_hotter-->2.8<!--/v--> ms, close to the <!--v:ms_zero_hotter-->2.5<!--/v--> ms of the pulses on |1,0⟩ (Fig. 37.4c). The pulses on |1,−1⟩ overtake the stretched pair before 3 ms. At the end the pulses are ahead from every initial temperature.
+A hot cloud favors EIT cooling at first. From 400/60 µK the stretched pair falls below 0.1 after <!--v:ms_stretched_hotter-->2.0<!--/v--> ms, and the clock pair after <!--v:ms_clock_hotter-->2.3<!--/v--> ms, close to the <!--v:ms_zero_hotter-->2.5<!--/v--> ms of the pulses on |1,0⟩ (Fig. 37.4c). The pulses on |1,−1⟩ overtake the stretched pair before 3 ms. At the end the pulses are ahead from every initial temperature.
 
 A hot cloud costs atoms. Of the thermal atoms in the core 28 percent start on bound orbits inside it at 400/60 µK, against 52 percent at 200/30 µK. Of these the cooling loses 5 percent and 1 percent. The clouds of this chapter hold the atoms that stay. Atoms above the depth of a site, which their angular momentum can keep in the core for some milliseconds, are not in them.
 
@@ -60,7 +60,7 @@ A hot cloud costs atoms. Of the thermal atoms in the core 28 percent start on bo
 
 *__Fig. 37.5. Laboratories with errors.__ Each point is a laboratory whose light, field, lattice and start are drawn at random ([Appendix D](APPENDIX.md#d-the-laboratories)). The settings are those searched for 20 dB and stay the same. The bars hold 68 percent of the laboratories, with the median as a line. The black marks give ⟨n⟩ without errors. The values are those of the estimates.*
 
-A laboratory has all its errors at once. With errors of 5 percent in every power and of 10 mG in the field the medians are <!--v:all_end_1-->0.0021<!--/v--> for the pulses on |1,−1⟩ and <!--v:all_zero_1-->0.0036<!--/v--> for those on |1,0⟩ (Fig. 37.5a). The stretched pair has <!--v:all_stretched_1-->0.0075<!--/v--> and the clock pair <!--v:all_clock_1-->0.014<!--/v-->.
+A laboratory has all its errors at once. With errors of 5 percent in every power and of 10 mG in the field the medians are <!--v:all_end_1-->0.0021<!--/v--> for the pulses on |1,−1⟩ and <!--v:all_zero_1-->0.0036<!--/v--> for those on |1,0⟩ (Fig. 37.5a). The stretched pair has <!--v:all_stretched_1-->0.0071<!--/v--> and the clock pair <!--v:all_clock_1-->0.014<!--/v-->.
 
 EIT cooling is the more delicate method here. With errors twice as large the pulses on |1,−1⟩ stay below <!--v:all_end_2_high-->0.0067<!--/v--> in 84 percent of the laboratories, and the clock pair below <!--v:all_clock_2_high-->0.11<!--/v--> (Fig. 37.5b). The spectrum of a pulse is about 100 kHz wide. The dark state bears an error of a few kilohertz in the two-photon detuning ([chapter 32](../32_free_tones/README.md#the-power-of-each-tone)), which the light shifts of the control and of the repumper exceed.
 

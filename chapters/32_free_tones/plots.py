@@ -25,7 +25,7 @@ from core import constants as C, figures, free as F, optimize as O, overview, pa
 CHAPTER, ROOT = 32, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
-FILES = ("searches", "conditions", "clouds", "freedoms", "powers", "other", "retuned", "robust", "atoms", "across", "numerics")
+FILES = ("searches", "conditions", "clouds", "freedoms", "powers", "other", "retuned", "robust", "atoms", "across", "numerics", "levels")
 
 
 def load(*names):
@@ -276,10 +276,16 @@ def page_values(d):
             old = modulators(iso, line, kind)
             if old:
                 v.update({"old_" + k: two(old[0]), "gain_" + k: "%.1f" % (old[0] / now["n_window"]), "old20_" + k: two(old[2])})
+    own = os.path.join(ROOT, "17_stretched_pair", "results")
+    if os.path.exists(os.path.join(own, "own.json")):              # the stretched pair in the light of one laser with its modulators, with settings searched for 10 dB
+        rows = {r["extinction_dB"]: r["n_window"] for r in O.load(own, "own.json")["pairs"]["D2 stretched"]}
+        v.update(own_pair_10=two(rows[10.0]), own_pair_pure=two(rows[None]))
     for k, r in zip(("lines", "lines_no_repumper", "lines_four"), d.get("freedoms", {}).get("lines", [])):
         v.update({k: two(r["n_window"]), "pm_" + k: pages.pm(r["n_window"], r["sem_window"])})
     for i, r in enumerate(steps(d)):
         v.update({"step_%d" % i: two(r["n_window"]), "pm_step_%d" % i: pages.pm(r["n_window"], r["sem_window"]), "step_estimate_%d" % i: two(r["n"])})
+    for n, q in d.get("levels", {}).items():                       # the cloud from 400/60 uK with n axial levels
+        v.update({"hot_n_" + n: pages.pm(q["n_window"], q["sem_window"]), "hot_share_" + n: "%.2g" % (100 * q["above_7"]), "hot_part_" + n: "%.0f" % (100 * q["part_above_7"]), "hot_P0_" + n: "%.1f" % (100 * q["P0"])})
     for r in d.get("numerics", dict(rows=[]))["rows"]:
         v["%s_%s" % ("finer" if r["finer"] else "base", "stretched" if "stretched" in r["case"] else "clock")] = pages.pm(r["n_window"], r["sem_window"])
     for case, q in d.get("other", {}).items():                      # the clock pair of the D2 line through the other excited level

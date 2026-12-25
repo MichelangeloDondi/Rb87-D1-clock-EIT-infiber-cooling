@@ -7,5 +7,5 @@ Each script stores its results in [`images/`](../images) or in `optics_results/`
 - [`worth.py`](worth.py): the settings of chapters 4 to 10 followed in the quantum trajectories ([optima of the chapters](../docs/CHAPTERS.md#worth-of-each-model)).
 - [`estimates.py`](estimates.py): the size of six effects that no chapter includes ([limitations](../docs/LIMITATIONS.md#small-omitted-effects)).
 - [`fiber_figures.py`](fiber_figures.py) and [`fringe_filter.py`](fringe_filter.py): the photographs of the fiber and the fits of the guided light ([apparatus](../docs/APPARATUS.md)).
-- [`lattice_image.py`](lattice_image.py): the photograph of the atoms above the fiber ([README, Fig. 5](../README.md#what-i-built-for-this-experiment)).
+- [`lattice_image.py`](lattice_image.py): the photograph of the atoms above the fiber ([README, Fig. 6](../README.md#what-i-built-for-this-experiment)).
 - [`camera_palette.txt`](camera_palette.txt): the false colors of the camera.

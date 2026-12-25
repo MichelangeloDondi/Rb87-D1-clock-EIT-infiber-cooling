@@ -229,8 +229,8 @@ def worse(d, pair, line=True):
 def errors_figure(d):
     """the clouds of the pair along the fiber on both lines with every tone held: in a field whose magnitude (a) or angle (b) errs, in light of a finite purity (c) and with less
     returned light (d), beside the clock pair on the D1 line without a pump (chapter 14) and with the second tone on the EOM (chapter 16)"""
-    fig, axs = style.figure("two", 7.6, ncols=4, sharey=True)
-    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.15, top=0.78, wspace=0.10)
+    fig, axs = style.figure("two", 8.2, ncols=4, sharey=True)
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.14, top=0.735, wspace=0.10)
     handles, fractions = {}, (0.08, 0.25, 0.5)
     for pair, look in TOLERANCE.items():
         rows = d["tolerance"]["pairs"].get(pair)
@@ -261,8 +261,12 @@ def errors_figure(d):
             at = {r["R"]: r["held"] for r in O.load(light, "light.json")["clouds"][cloud]}
             at[0.5] = clock_clouds(cloud[:2])["with a pump" if "tone" in cloud else "without a pump"]
             axs[3].errorbar(range(3), [at[R]["n_window"] for R in fractions], yerr=[at[R]["sem_window"] for R in fractions], lw=1.0, ms=4, elinewidth=0.8, **look)
+    for case, name, look in (("D2 stretched", "stretched pair, D2 line, searched at each ratio", TOLERANCE["D2 along"]), ("D2 clock", "clock pair, second EOM tone, searched at each ratio", open_(TOLERANCE["D2 along"]))):
+        q = sorted(d.get("own", dict(pairs={}))["pairs"].get(case, []), key=at_dB, reverse=True)
+        if q:
+            handles[name] = axs[2].errorbar([at_dB(r) for r in q], [r["n_window"] for r in q], yerr=[r["sem_window"] for r in q], elinewidth=0.8, **dict(look, marker="*", ms=7.0, ls=(0, (1.2, 1.4)), lw=1.0))
     decimals(axs[0], 0.01, 0.02, 0.05, 0.1, 0.2, 0.5)
-    axs[0].set(ylim=(0.008, 0.8), xlabel="error of the field (mG)", ylabel="⟨n⟩ from 7 to 10 ms")
+    axs[0].set(ylim=(0.005, 0.8), xlabel="error of the field (mG)", ylabel="⟨n⟩ from 7 to 10 ms")
     axs[1].set(xlabel="error of the angle (°)")
     axs[2].set(xlim=(PURE_DB + 1, 9), xlabel="extinction ratio (dB)")
     axs[2].set_xticks([PURE_DB, 20, 15, 10], ["pure", "20", "15", "10"])
@@ -271,7 +275,7 @@ def errors_figure(d):
     fig.legend(list(handles.values()), list(handles), loc="upper center", ncol=2, frameon=False, fontsize=style.TICK_PT, columnspacing=1.6, handlelength=2.2)
     for ax, letter in zip(axs, "abcd"):
         style.panel(ax, letter, x=0.02, y=1.02)
-    figures.save(fig, IMAGES, "fig6_errors", [os.path.join(RESULTS, n) for n in ("tolerance.json", "impure.json")])
+    figures.save(fig, IMAGES, "fig6_errors", [os.path.join(RESULTS, n) for n in ("tolerance.json", "impure.json", "own.json")])
 
 
 def weak_figure(d):
@@ -412,6 +416,20 @@ def page_values(d):
         clock = next(r["n_window"] for r in O.load(os.path.join(ROOT, "14_polarization", "results"), "pump.json")["lines"]["D2 tone"] if r["power_step"] == 0 and r["extinction_dB"] == 15.0)
         v.update(bare_20=both([r for r in bare if r["extinction_dB"] == 20.0]), bare_15=both([r for r in bare if r["extinction_dB"] == 15.0]), same_dB="%.0f" % pages.same_purity_dB(os.path.dirname(ROOT)),
                  collected_20=both([r for r in bare if r["extinction_dB"] == 20.0], "trapped", lambda x: "%.0f" % (100 * x)), line_15=both(of("D2 along", 15.0)), D1_15=both(of("along", 15.0)), clock_15=two(clock))
+    if "own_off" in d:                                            # without |2,+2> -> |2',+2>
+        q = d["own_off"]["pairs"]["D2 stretched"]
+        v.update(own_off=two(q["n_window"]), own_rates=two(q["rates"]), own_far="%.1f" % abs(q["detuning_MHz"]), own_far_pure="%.0f" % abs(q["detuning_pure_MHz"]))
+    if "own_levels" in d:                                         # the same cloud with 16 and 24 axial levels
+        v.update({"own_levels_" + n: pages.pm(q["n_window"], q["sem_window"]) for n, q in d["own_levels"]["levels"].items()})
+    if "own_moves" in d:                                          # the largest <n> with one setting moved, over the two phases
+        worst = lambda *knobs: two(max(np.mean(q["phases"]) for q in d["own_moves"]["pairs"]["D2 stretched"] if q["knob"] in knobs))
+        v.update(own_moved=worst("power", "probe", "angle", "laser"), own_weak=worst("weak"))
+    for case, k in (("D2 stretched", "own_pair"), ("D2 clock", "own_clock")):
+        for r in d.get("own", dict(pairs={}))["pairs"].get(case, []):
+            v["%s_%s" % (k, run.said(r["extinction_dB"]))] = two(r["n_window"])
+            if case == "D2 stretched" and r["extinction_dB"] == 10.0:
+                v.update(own_field="%.0f" % abs(r["y"][4]), own_angle="%.0f" % r["y"][5], own_line="%.0f" % r["y"][6], own_error=two(max([e["n_window"] for e in r.get("errors", [])] or [r["n_window"]])),
+                         own_phases="%s to %s" % tuple(two(f([e["n_window"] for e in r.get("further_phases", [])] + r["phases"])) for f in (min, max)))
     estimates = os.path.join(os.path.dirname(ROOT), "images", "estimates.json")
     if os.path.exists(estimates):
         v["vector_mG"] = "%.1f" % O.load(os.path.dirname(estimates), "estimates.json")["vector_mG"]
@@ -485,9 +503,26 @@ def settings_block(d):
                       line("shift of the returned light f_A", lambda x: "%.0f MHz" % x[4])])
 
 
+def own_block(d):
+    """the settings of both pairs of the D2 line searched for each extinction ratio, with their clouds"""
+    q = d.get("own", dict(pairs={}))["pairs"]
+    if not {"D2 stretched", "D2 clock"} <= set(q):
+        return ""
+    order = (None, 20.0, 15.0, 10.0)
+    row = lambda case, dB: next(r for r in q[case] if r["extinction_dB"] == dB)
+    sign = lambda x, f="%+.0f": minus(f % x)
+    lines = ["| Setting | " + " | ".join("%s, %s" % (said, "pure" if dB is None else "%g dB" % dB) for said in ("stretched", "clock") for dB in order) + " |", "|---" * 9 + "|"]
+    of = lambda f: [f(row("D2 stretched", dB)) for dB in order] + [f(row("D2 clock", dB)) for dB in order]
+    clock = lambda r: len(r["y"]) == 8 and abs(r["y"][5]) < 5 and abs(r["y"][4]) > 60          # the fifth setting of the clock pair is f_A
+    each = (("magnetic field (G)", lambda r: minus("%.1f" % (r["y"][5] if clock(r) else r["y"][4]))), ("angle of the field (°)", lambda r: "0" if clock(r) else "%.0f" % r["y"][5]), ("Δ/2π (MHz)", lambda r: "%.0f" % 10 ** r["y"][0]),
+            ("Ω_p/Ω_c", lambda r: "%.3f" % 10 ** r["y"][1]), ("ε/2π (kHz)", lambda r: sign(r["y"][2])), ("δ_eff/2π (kHz)", lambda r: sign(r["y"][3])), ("second drive, detuning (MHz)", lambda r: sign(r["y"][6])),
+            ("second drive, reduced Rabi frequency (MHz)", lambda r: "%.2f" % 10 ** r["y"][7]), ("⟨n⟩ of the cloud", lambda r: "%.4f ± %.4f" % (r["n_window"], r["sem_window"])))
+    return "\n".join(lines + ["| " + " | ".join([said] + of(f)) + " |" for said, f in each])
+
+
 def page_content():
-    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "impure", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across", "step")
-    values, blocks = page_values(d), dict(settings=settings_block(d))
+    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "impure", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across", "step", "own", "own_moves", "own_levels", "own_off")
+    values, blocks = page_values(d), dict(settings=settings_block(d), own=own_block(d))
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
                                  "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=contents("APPENDIX.md"), **blocks), values),
@@ -495,7 +530,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "impure", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across", "step")
+    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "impure", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across", "step", "own", "own_moves", "own_levels", "own_off")
     for key, draw in FIGURES.items():
         if key in dict(d, geometry=0, scheme=0, models=0) and (not sys.argv[1:] or key in sys.argv[1:]):
             draw(d)

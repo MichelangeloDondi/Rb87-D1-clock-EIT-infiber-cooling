@@ -528,8 +528,18 @@ def best_content(root):
     if "37_best_scheme" in places.numbered(root):                     # both methods over the conditions of chapter 37, and with the partners that an atom has in a cloud of 1e4 atoms
         q = read("37_best_scheme", "headline.json")
         heavy.update(pulses_one=plain(q["n_10ms"]), shared_end=plain(q["shared"]["end"]), shared_stretched=plain(q["shared"]["D2 stretched"]))
+        for name, ratio in (("pulses", q["shared"]["end"] / q["n_10ms"]), ("eit", q["shared"]["D2 stretched"] / overview.best_free(root)["D2", "stretched"]["n"])):
+            heavy["collisions_" + name] = "%.0f" % ratio if ratio >= 5 else "%.1f" % ratio
         r = next(r for r in read("37_best_scheme", "after.json")["rows"] if r["case"] == "modulators" and r["eit_us"] == 1e4)
         heavy.update(then_before=two_figures(r["n"][0]), then_after=plain(r["n"][r["times_us"].index(200.0)]))
+    own = overview.best_own(root)
+    if own:                                                           # the stretched pair with settings searched for impure light (chapter 17), and the clock pair in the same light
+        clock = next(r for r in read("17_stretched_pair", "own.json")["pairs"]["D2 clock"] if r["extinction_dB"] == 10.0)
+        heavy.update(own_pair_20=plain(own["impure"]), own_pair_10=plain(own["worst"]), own_clock_10=two_figures(clock["n_window"]))
+        if "32_free_tones" in places.numbered(root):                  # what the free tones gain at 10 dB for each pair
+            free = {kind: next(r["n_window"] for case, rows in read("32_free_tones", "clouds.json")["87"].items() if case.startswith("D2 " + kind) for r in rows
+                               if (r["start"], r["extinction_dB"], r["scatter_mG"]) == ("default", 10.0, 0.0)) for kind in ("clock", "stretched")}
+            heavy.update(free_clock_10=two_figures(free["clock"]), free_pair_10=plain(free["stretched"]))
     return dict(heavy, best_tone="%.3f" % n["D2 tone"], best_d2_pair="%.3f" % n["D2 stretched"], best_d1="%.3f" % n["D1"], best_later="%.3f" % n["D1 laser"], best_d1_pair="%.3f" % n["D1 stretched"],
                 best_other="%.3f" % read("22_trapping_wavelength", "headline.json")["n_10ms"], best_field_d1="%.0f" % abs(read("17_stretched_pair", "final.json")["pairs"]["along"]["x"][6]))
 

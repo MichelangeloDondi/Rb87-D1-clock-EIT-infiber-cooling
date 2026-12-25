@@ -245,33 +245,40 @@ GAIN = 0.07                                                        # the share b
 
 
 def again(pool, scheme, line, rows, lower, upper, unit, starts=(), report=print):
-    """second searches for the rows of a pair, each with a condition (start, extinction_dB, scatter_mG) and its settings x. A first search starts from the settings of pure light, and light of 10 dB can hold it
-    far above the lowest point. A second one follows for every row in impure light, and for a row under whose condition the settings of another row, or of starts, give an estimate that is lower by GAIN.
-    core.search.descent starts from the lowest of all these settings. New settings replace those of a row that they lower by GAIN, x_first keeps the first ones, and further turns follow while a row still
-    gains from another one. unit(name, inputs, compute) keeps the parts. Returns the rows with new settings"""
+    """a second search for every row of a pair, each with a condition (start, extinction_dB, scatter_mG) and its settings x. A first search starts from the settings of pure light, and light of 10 dB can hold
+    it far above the lowest point. The second one, core.search.descent, starts from the settings of any row, or from one of starts, that give the lowest estimate under the condition of the row. New settings
+    replace those of a row that they lower by GAIN, and x_first keeps the first ones. Further turns follow for the rows that the settings of another row would then lower by GAIN. unit(name, inputs, compute)
+    keeps the parts. Returns the rows with new settings"""
+    from concurrent.futures import ThreadPoolExecutor
     from .search import descent
     steps, moved = FreeProblem(scheme, line).steps, []
-    for turn in range(4):
-        X, changed = [list(r["x"]) for r in rows] + [list(x) for x in starts], 0
-        for own, r in enumerate(rows):
-            c = Condition(r["start"], r["extinction_dB"], r["scatter_mG"])
-            key = "%s_%s_%g_%d" % (r["start"], r["extinction_dB"], r["scatter_mG"], turn)
-            v = unit("among_" + key, [X, repr(c)], lambda: estimates(pool, scheme, line, c, X).tolist())
-            k = int(np.nanargmin(v))
-            if v[k] > (1 - GAIN) * v[own] and (turn or c.extinction_dB is None):
-                continue
 
-            def compute():
-                x, value, record = descent(lambda points: np.log(estimates(pool, scheme, line, c, points)), X[k], lower, upper, steps)
-                return dict(x=x.tolist(), n=float(np.exp(value)), evaluations=record["evaluations"])
-            q = unit("descent_" + key, [X[k], repr(c), list(lower), list(upper)], compute)
-            better = q["n"] < (1 - GAIN) * v[own]
-            report("%s, %s dB, %g mG: %.5f, %.5f with the settings of row %d, %.5f after the descent%s" % (r["start"], r["extinction_dB"], r["scatter_mG"], v[own], v[k], k, q["n"], "" if better else ", which stays out"), flush=True)
-            if better:
-                r.update(x_first=r.get("x_first", X[own]), x=q["x"], n=q["n"])
+    def searched(own, turn, X):
+        """(settings, estimate) that replace those of the row own, or None where it keeps them"""
+        r = rows[own]
+        c = Condition(r["start"], r["extinction_dB"], r["scatter_mG"])
+        key = "%s_%s_%g_%d" % (r["start"], r["extinction_dB"], r["scatter_mG"], turn)
+        v = unit("among_" + key, [X, repr(c)], lambda: estimates(pool, scheme, line, c, X).tolist())
+        k = int(np.nanargmin(v))
+        if turn and v[k] > (1 - GAIN) * v[own]:
+            return None
+
+        def compute():
+            x, value, record = descent(lambda points: np.log(estimates(pool, scheme, line, c, points)), X[k], lower, upper, steps)
+            return dict(x=x.tolist(), n=float(np.exp(value)), evaluations=record["evaluations"])
+        q = unit("descent_" + key, [X[k], repr(c), list(lower), list(upper)], compute)
+        better = q["n"] < (1 - GAIN) * v[own]
+        report("%s, %s dB, %g mG: %.5f, %.5f with the settings of row %d, %.5f after the descent%s" % (r["start"], r["extinction_dB"], r["scatter_mG"], v[own], v[k], k, q["n"], "" if better else ", which stays out"), flush=True)
+        return (q["x"], q["n"]) if better else None
+    for turn in range(4):
+        X = [list(r["x"]) for r in rows] + [list(x) for x in starts]
+        with ThreadPoolExecutor(6) as threads:                             # the rows of a turn side by side, whose evaluations share the pool
+            got = list(threads.map(lambda own: searched(own, turn, X), range(len(rows))))
+        for own, q in enumerate(got):
+            if q is not None:
+                rows[own].update(x_first=rows[own].get("x_first", X[own]), x=q[0], n=q[1])
                 moved.append(own)
-                changed += 1
-        if not changed:
+        if not any(q is not None for q in got):
             break
     return sorted(set(moved))
 

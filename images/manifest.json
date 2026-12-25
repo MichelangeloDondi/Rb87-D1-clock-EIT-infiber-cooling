@@ -44,7 +44,7 @@
   "../chapters/34_cooling_channels/results/headline.json": "6c77bc77581ccb5204f12871d795398520329545bf7a5c1984abea2cacf0d96d",
   "../chapters/35_repeated_pulses/results/headline.json": "6d614e352fe08959a78a5b48b21c2584a69386c9ff5f9e2670aecfaa6fb5af1c",
   "../chapters/36_raman_cooling/results/headline.json": "183cf91f0e7edbcb7f53f2708506c7820a673f9678cd439a55dcbe5486e71568",
-  "../chapters/37_best_scheme/results/headline.json": "6a949bf3256951eb56bd8ab90dd4c9ed0e49b52b9455a6548c56371a9e42a40b"
+  "../chapters/37_best_scheme/results/headline.json": "64eefc4ac9c0ccf1f7799a6c4ea98338e6473df2082117f702392b6f3967e1bf"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "ea157a61e889c35478843db672a0a8fd070984844cb163a8d6589fc3e2aaab43",
@@ -196,13 +196,14 @@
   "../chapters/14_polarization/results/plain.json": "ea157a61e889c35478843db672a0a8fd070984844cb163a8d6589fc3e2aaab43",
   "../chapters/14_polarization/results/pump.json": "9573fe6b3d76f94962e101ae1c2a8d173048f3b9882bb80ef2f214e1a89b984b",
   "../chapters/17_stretched_pair/results/final.json": "7728dba15df1e690c367b5df2d029685342d7886454a4827d93c31e208108e82",
+  "../chapters/17_stretched_pair/results/own.json": "e3da151e4ddb19ef5a746bff3da77f245b2c49941c0b330d8a443bc2113327b4",
   "../chapters/17_stretched_pair/results/tolerance.json": "5032c22e6e8194b28fa438b00b5e11aad8bbfec44b26a25b9645d11f0779ba1a",
   "../chapters/24_tolerances/results/headline.json": "5fc59575fe9be27fe4bc5fc224d543cb5c34a71b9e2bdc97e4b27775ed26d2ce",
   "../chapters/31_rubidium85/results/clouds.json": "7a8a3148c7767fe7eb8dbec346d11984fa84b850c6f806b0dc4d7f1a186368b8",
   "../chapters/31_rubidium85/results/errors.json": "63f85b7371b7ba973259dfdf30e9070a798cfe9a6b9d9b39f7ca985dd655011c",
-  "../chapters/32_free_tones/results/clouds.json": "1b558599733de466f0f6965a0fd84e0e72620d49b2fc0ee02ab422e2fe0cb69f",
+  "../chapters/32_free_tones/results/clouds.json": "023ea4d62db0a070b839761e66f59130b651a6e4c9582d0d2a5014fa51d5bae8",
   "../chapters/34_cooling_channels/results/clouds.json": "3607f49a9e316f1aba63e53ab6b1dbe21252c33d6dfbaf0dab5387daa0c6e28f",
-  "../chapters/34_cooling_channels/results/conditions.json": "bd83a62fbd1c609b11b090dbabd9cc7da3ce9b2152ffb7bd44c5499a7ef224d8"
+  "../chapters/34_cooling_channels/results/conditions.json": "1157115e01d22feecf2018d1a4bc94584dbca91561dceb29920dc095669e1ff6"
  },
  "schemes": {
   "../chapters/10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d"

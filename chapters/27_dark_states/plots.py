@@ -224,6 +224,9 @@ def page_values(d):
     if "scaled" in d:
         at, half = d["rest"]["r_um"].index(d["scaled"]["r_um"]), len(d["rest"]["phase"]) // 2
         v["scaled_most"] = "%.0f" % np.ceil(100 * max(abs(a / b - 1) for name, n in d["scaled"]["clouds"].items() for a, b in zip(n, (d["rest"]["clouds"][name][at]["n"][0], d["rest"]["clouds"][name][at]["n"][half]))))
+    own = os.path.join(os.path.dirname(HERE), "17_stretched_pair", "results")
+    if os.path.exists(os.path.join(own, "own.json")):              # the settings of 50 G searched for impure light
+        v["own_pair_10"] = pages.plain(next(r["n_window"] for r in O.load(own, "own.json")["pairs"]["D2 stretched"] if r["extinction_dB"] == 10.0))
     return v
 
 

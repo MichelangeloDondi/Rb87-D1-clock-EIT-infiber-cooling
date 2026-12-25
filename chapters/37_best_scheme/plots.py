@@ -31,7 +31,7 @@ IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
 FILES = ("light", "map", "after", "noise", "errors", "shared", "together", "removal", "collisions", "experiments")
 OTHERS = {"free": ("32_free_tones", "clouds.json"), "channels": ("34_cooling_channels", "clouds.json"), "channel_conditions": ("34_cooling_channels", "conditions.json"), "pulses": ("36_raman_cooling", "pairs.json"),
-          "published": ("36_raman_cooling", "published.json")}
+          "published": ("36_raman_cooling", "published.json"), "own": ("17_stretched_pair", "own.json"), "levels": ("32_free_tones", "levels.json")}
 STARTS, PURITIES, SCATTERS = ("colder", "default", "hotter"), (None, 20.0, 10.0), (0.0, 10.0, 20.0, 50.0, 100.0)
 WINE, INDIGO = "#882255", "#332288"
 LOOK = {"end": dict(color=WINE, marker="o"), "m = 0": dict(color=INDIGO, marker="^"), "D2 clock": dict(color=style.COLOR["D2 line"], marker="s"), "D2 stretched": dict(color=style.OKABE_ITO["vermilion"], marker="D")}
@@ -111,7 +111,7 @@ ROWS = (("Raman pulses", None), ("|1,−1⟩ → |2,−1⟩", ("pulses", "87", "
         ("EIT cooling, free tones", None), ("D2 line, stretched pair", ("free", "87", "D2 stretched"), (1, 0, 0, 0), "10 mG"), ("D2 line, clock pair", ("free", "87", "D2 clock"), (1, 0, 0, 0), "0.3 G"),
         ("D1 line, two probes", ("channels", "87", "D1 F'2 second"), (1, 1, 0, 0), "10 mG"), ("D1 line, stretched pair", ("free", "87", "D1 stretched"), (1, 1, 0, 0), "10 mG"), ("D1 line, clock pair", ("free", "87", "D1 clock"), (1, 1, 0, 0), "0.3 G"),
         ("⁸⁵Rb, D2 line, stretched pair", ("free", "85", "D2 stretched"), (1, 0, 0, 0), "10 mG"),
-        ("EIT cooling, one laser with an EOM", None), ("D2 line, clock pair", ("modulators", "D2 tone"), (0, 0, 0, 0), "1 G"), ("D2 line, stretched pair", ("modulators", "D2 stretched"), (0, 0, 0, 0), "10 mG"))
+        ("EIT cooling, one laser with an EOM", None), ("D2 line, clock pair", ("modulators", "D2 tone"), (0, 0, 0, 0), "1 G"), ("D2 line, stretched pair, 50 G", ("modulators", "D2 stretched"), (0, 0, 0, 0), "10 mG"))
 
 
 def values_of(d, where):
@@ -127,6 +127,9 @@ def values_of(d, where):
     if where[0] == "channels":
         q = d["channels"][where[1]].get(where[2])
         return dict(pick(d.get("channel_conditions", {}).get(where[1], {}).get(where[2], [])), pure=(q["n_window"], q["sem_window"])) if q else {}
+    if where[1] == "D2 stretched" and "own" in d:                  # with the settings searched for each extinction ratio (chapter 17)
+        own = {r["extinction_dB"]: (r["n_window"], r["sem_window"]) for r in d["own"]["pairs"][where[1]]}
+        return {"pure": own[None], "20 dB": own[20.0]}
     q = overview.best_configurations(os.path.dirname(ROOT))[where[1]]
     return {"pure": (q["n"], q["sem"]), "20 dB": (q["impure"], 0.0)}
 
@@ -164,7 +167,7 @@ def schemes_figure(d):
                fontsize=style.TEXT_MIN_PT)
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=0.0, y=1 + 0.45 / (tall - 2.3))
-    figures.save(fig, IMAGES, "fig3_schemes", path(*[n for n in ("free", "channels", "channel_conditions", "pulses") if n in d]))
+    figures.save(fig, IMAGES, "fig3_schemes", path(*[n for n in ("free", "channels", "channel_conditions", "pulses", "own") if n in d]))
 
 
 def time_figure(d):
@@ -426,6 +429,11 @@ def page_values(d):
         lines = {LABORATORY[n][0]: slope(rows) for n, rows in d["shared"].items()}
         v.update(partners="%.1f" % each, **{"per_partner_" + k: two(b) for k, (a, b) in lines.items()}, **{"kept_" + k: two(a + b * each) for k, (a, b) in lines.items()})
         v.update(alone_ratio="%.0f" % (lines["stretched"][0] / lines["end"][0]))
+    if "levels" in d:                                             # the hot cloud of EIT cooling with more axial levels
+        v["hot_levels"] = pages.pm(d["levels"]["24"]["n_window"], d["levels"]["24"]["sem_window"])
+    if "own" in d:                                                # the stretched pair with the EOM in 50 G
+        q = {r["extinction_dB"]: r["n_window"] for r in d["own"]["pairs"]["D2 stretched"]}
+        v.update(own_pair_pure=two(q[None]), own_pair_10=two(q[10.0]))
     if "together" in d:                                           # the settings searched for the partners: shared_ with those of a cloud of 1e4 atoms, five_ with five, and there_ the estimate of one atom in the first light
         q = {LABORATORY[n][0]: rows for n, rows in d["together"].items()}
         for k, rows in q.items():

@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The settings of the clouds](#a-the-settings-of-the-clouds) · [B. Weak fields](#b-weak-fields) · [C. The purity of the light on the axis](#c-the-purity-of-the-light-on-the-axis) · [D. The power of the lattice](#d-the-power-of-the-lattice)
+**Contents:** [A. The settings of the clouds](#a-the-settings-of-the-clouds) · [B. Weak fields](#b-weak-fields) · [C. The purity of the light on the axis](#c-the-purity-of-the-light-on-the-axis) · [D. The power of the lattice](#d-the-power-of-the-lattice) · [E. Impure light with settings of its own](#e-impure-light-with-settings-of-its-own)
 <!-- end contents -->
 
 ## A. The settings of the clouds
@@ -44,6 +44,8 @@ A model that keeps the coherence of the pair alone misses this effect. Both mode
 
 At 20 dB the least favorable phase raises ⟨n⟩ of the stretched pair from <!--v:axis_pure_along-->1.8 × 10⁻³<!--/v--> to <!--v:axis_20_along-->0.012<!--/v-->. The clock pair, which starts at <!--v:axis_pure_clock-->7.1 × 10⁻³<!--/v-->, then has <!--v:axis_20_clock-->0.012<!--/v--> as well. One atom at rest on the axis thus loses the advantage of the stretched pair. The moving cloud keeps it at this purity (Fig. 17.6c).
 
+The σ⁻ component takes both sublevels of the pair to m′ = 0. Without these transitions one atom on the axis of the D1 line cools at 10 dB as in pure light.
+
 ## D. The power of the lattice
 
 ![The mean axial occupation of the stretched clouds against the power of the lattice beams, beside the clock pair](images/figA3_lattice.png)
@@ -53,3 +55,33 @@ At 20 dB the least favorable phase raises ⟨n⟩ of the stretched pair from <!-
 The stretched pair bears a deeper lattice better than the clock pair of the D2 line. At 1 W per beam its cloud on this line stays at <!--v:held_D2_1W-->0.014<!--/v--> with the settings of 0.5 W and loses <!--v:lost_D2_1W-->0.1<!--/v--> percent of the atoms. The clock pair rises to <!--v:clock_1W-->0.085<!--/v--> there, and to <!--v:clock_1W_searched-->0.043<!--/v--> with its settings searched again. On the D1 line ⟨n⟩ falls to <!--v:held_D1_2W-->0.0096<!--/v--> at 2 W.
 
 At 0.25 W the atoms are lost faster, <!--v:lost_D2_0.25W-->10.3<!--/v--> percent of them on the D2 line. The settings then have to be searched again, which takes ⟨n⟩ from <!--v:held_D2_0.25W-->0.065<!--/v--> to <!--v:n_D2_0.25W-->0.014<!--/v-->. At 2 W on the D2 line the control meets the transition |2,+2⟩ → |2′,+1⟩, and the trajectories of this study do not follow so fast an emptying.
+
+## E. Impure light with settings of its own
+
+The searches use the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate) at two phases of the ellipse. They start from the settings of pure light and from the best ones of the other extinction ratios. For the stretched pair the weak line is searched as well. The returned fraction stays at 0.5, and f_A of this pair at −400 MHz.
+
+*__Table 17.2. The settings searched for each extinction ratio__ on the D2 line, with the clouds at these settings. The second drive makes the weak line of the stretched pair and the F = 1 pump of the clock pair.*
+
+<!-- begin own -->
+| Setting | stretched, pure | stretched, 20 dB | stretched, 15 dB | stretched, 10 dB | clock, pure | clock, 20 dB | clock, 15 dB | clock, 10 dB |
+|---|---|---|---|---|---|---|---|---|
+| magnetic field (G) | −49.9 | −49.9 | −49.9 | −50.0 | 0.7 | 0.8 | 0.9 | 0.9 |
+| angle of the field (°) | 9 | 9 | 9 | 9 | 0 | 0 | 0 | 0 |
+| Δ/2π (MHz) | 36 | 36 | 36 | 35 | 48 | 48 | 49 | 50 |
+| Ω_p/Ω_c | 0.067 | 0.067 | 0.067 | 0.058 | 0.082 | 0.090 | 0.100 | 0.117 |
+| ε/2π (kHz) | +38 | +35 | +35 | +33 | +15 | +16 | +19 | +28 |
+| δ_eff/2π (kHz) | −48 | −40 | −39 | −42 | −44 | −45 | −47 | −54 |
+| second drive, detuning (MHz) | +42 | +43 | +43 | +42 | +5 | +5 | +7 | +7 |
+| second drive, reduced Rabi frequency (MHz) | 0.42 | 0.41 | 0.41 | 0.48 | 0.74 | 0.59 | 0.53 | 0.48 |
+| ⟨n⟩ of the cloud | 0.0090 ± 0.0005 | 0.0081 ± 0.0002 | 0.0082 ± 0.0001 | 0.0096 ± 0.0002 | 0.0278 ± 0.0005 | 0.0418 ± 0.0006 | 0.0660 ± 0.0019 | 0.1277 ± 0.0016 |
+<!-- end own -->
+
+The model takes two tones as independent when neither belongs to the pair. A search may therefore not bring any two of them within 5 MHz of a two-photon resonance between two sublevels. This rule keeps the weak line of the stretched pair out of the lowest estimates.
+
+In 50 G the π part of the control lies <!--v:own_far-->0.2<!--/v--> MHz from the transition |2,+2⟩ → |2′,+2⟩, against <!--v:own_far_pure-->22<!--/v--> MHz at the settings of pure light. It empties |2,+2⟩ on resonance. Without this transition ⟨n⟩ at 10 dB is <!--v:own_off-->0.028<!--/v-->. The second dark state of [chapter 27](../27_dark_states/README.md#the-second-dark-state-of-the-stretched-pair) no longer raises ⟨n⟩. Without its coherence ⟨n⟩ is <!--v:own_rates-->0.014<!--/v-->.
+
+The two phases of the searches stand for every phase. Clouds of the stretched pair at 10 dB end at <!--v:own_phases-->0.0089 to 0.010<!--/v--> for six phases around the ellipse.
+
+An error of 10 percent in the power of the laser or of the probe leaves ⟨n⟩ of this pair at 10 dB at or below <!--v:own_moved-->0.011<!--/v-->. So does one of 2° in the angle of the field or of 3 MHz in the frequency of the laser. With 30 percent more or less of the weak line it reaches at most <!--v:own_weak-->0.014<!--/v-->.
+
+Impure light heats a few atoms near the edge of the core. With 24 axial levels in place of 16 they climb further, and ⟨n⟩ at 10 dB is <!--v:own_levels_24-->(1.16 ± 0.10) × 10⁻²<!--/v--> against <!--v:own_levels_16-->(9.93 ± 0.22) × 10⁻³<!--/v-->.

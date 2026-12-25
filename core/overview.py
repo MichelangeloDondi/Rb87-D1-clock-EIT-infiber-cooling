@@ -1137,6 +1137,17 @@ def best_of_85(root):
     return {n: dict(n=q[n]["n_window"], sem=q[n]["sem_window"], impure=max(r["n_window"] for r in e[n] if r["kind"] == "extinction"), share=q[n]["share_home"]) for n in BEST_85}
 
 
+BEST_OWN = ("D2 line, 50 G,\n" + _STRETCHED, (1, 0, 0, 0, 1, 1), "10 mG")          # the same light and pair with settings searched for impure light (chapter 17)
+
+
+def best_own(root):
+    """the same numbers for BEST_OWN, where the stage own of chapter 17 stands"""
+    if not os.path.exists(os.path.join(places.folder(root, "17_stretched_pair"), "results", "own.json")):
+        return None
+    rows = {r["extinction_dB"]: r for r in _load(root, "17_stretched_pair", "own.json")["pairs"]["D2 stretched"]}
+    return dict(n=rows[None]["n_window"], sem=rows[None]["sem_window"], impure=rows[20.0]["n_window"], share=rows[None]["home"], worst=rows[10.0]["n_window"])
+
+
 def best_free(root):
     """the same numbers for the clouds of BEST_FREE, where chapter 32 stands"""
     if "32_free_tones" not in places.numbered(root):
@@ -1159,6 +1170,10 @@ def results_figure(root):
     probe and what each adds to the laboratory"""
     d, heavy, free = best_configurations(root), best_of_85(root), best_free(root)
     looks, texts = dict({n: CONFIGURATIONS[n][1] for n in BEST if n in CONFIGURATIONS}, **{"D1 laser": dict(color=style.INK, marker="D")}), dict(BEST)
+    own = best_own(root)
+    if own:                                                        # beside the same pair at the settings of pure light
+        d["own"], looks["own"] = own, looks["D2 stretched"]
+        texts = {k: v for n, q in texts.items() for k, v in ((n, q),) + ((("own", BEST_OWN),) if n == "D2 stretched" else ())}
     for (line, kind), q in free.items():
         n = "free %s %s" % (line, kind)
         d[n], looks[n], texts[n] = q, dict(looks[{"stretched": "%s stretched" % line, "probes": "D1 laser"}.get(kind, "D2 tone")], marker="*"), BEST_FREE[line, kind]
@@ -1179,8 +1194,9 @@ def results_figure(root):
         ax.plot([q["n"], q["impure"]], [i + 0.08, i + 0.08], color=look["color"], lw=0.7, ls=style.DOTTED, zorder=2)
         ax.plot([q["impure"]], [i + 0.08], ls="none", marker="x", ms=5, mew=1.5, color=look["color"], zorder=3)
         ax.errorbar([q["n"]], [i + 0.08], xerr=[q["sem"]], ms=5.5, elinewidth=0.9, zorder=4, **look)
-        near = min(1.08, 0.97 * np.sqrt(q["impure"] / q["n"]))     # two close values stand apart
-        for v, side, step in ((q["n"], "right", near), (q["impure"], "left", 1 / near)):
+        low, high = sorted((q["n"], q["impure"]))
+        near = min(1.08, 0.97 * np.sqrt(high / low))               # two close values stand apart
+        for v, side, step in ((low, "right", near), (high, "left", 1 / near)):
             ax.text(v * step, i - 0.17, two(v), ha=side, va="bottom", fontsize=style.TEXT_MIN_PT, zorder=5)
         label, additions, field = texts[name]
         bx.text(at[0], i, "%.0f%%" % (100 * q["share"]), ha="center", va="center", fontsize=style.TICK_PT)
@@ -1209,7 +1225,7 @@ def results_figure(root):
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=0.0, y=1 + 0.55 / (tall - 2.56))
     files = [("12_pump_laser", "final.json"), ("13_second_drive", "final.json"), ("13_second_drive", "field.json"), ("14_polarization", "pump.json"), ("14_polarization", "plain.json"), ("17_stretched_pair", "final.json"),
-             ("17_stretched_pair", "tolerance.json"), ("24_tolerances", "headline.json")]
+             ("17_stretched_pair", "tolerance.json"), ("24_tolerances", "headline.json")] + ([("17_stretched_pair", "own.json")] if own else [])
     files += ([("31_rubidium85", f) for f in ("clouds.json", "errors.json")] if heavy else []) + ([("32_free_tones", "clouds.json")] if free else []) + ([("34_cooling_channels", f) for f in ("clouds.json", "conditions.json")] if ("D1", "probes") in free else [])
     save(fig, os.path.join(root, "images"), "results", [os.path.join(places.folder(root, c), "results", f) for c, f in files])
 

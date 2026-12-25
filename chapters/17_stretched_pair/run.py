@@ -11,6 +11,10 @@
     python run.py tolerance     results/tolerance.json  the same clouds in a field whose magnitude or angle errs, and in light of a finite purity, while every tone is held
     python run.py second_line   results/second_line.json  the cloud on the D2 line without and with the weak line of the second drive of the EOM
     python run.py impure        results/impure.json     the clouds of both lines in light of other purities, on the D2 line without and with this weak line
+    python run.py own           results/own.json        the clouds of both pairs of the D2 line and of this pair on the D1 line in light of 20, 15 and 10 dB, with settings searched for each
+    python run.py own_moves     results/own_moves.json  the cloud of this pair on the D2 line at 10 dB with one of these settings moved at a time
+    python run.py own_levels    results/own_levels.json the same cloud with 16 and with 24 axial levels
+    python run.py own_off       results/own_off.json    the same cloud without the transition |2,+2> -> |2',+2> of the pi part of the control
     python run.py numerics      results/numerics.json   the cloud of the pair along the fiber with one numerical parameter finer at a time
     python run.py strength      results/strength.json   the clouds of the pair along the fiber on both lines against the field, in the model of the final clouds
     python run.py weaker        results/weaker.json     the cloud of the D2 line searched again in two weaker fields
@@ -39,7 +43,7 @@ import config                                                      # noqa: E402
 
 config.TRAP_POWER_W = float(os.environ.get("LATTICE_POWER_W", config.TRAP_POWER_W))      # of each lattice beam in this process and in its workers (stage lattice)
 import numpy as np                                                 # noqa: E402
-from core import d1, ensemble as EN, keep, lindblad as LB, optimize as O, parameters as par, search as SE, stretched as ST          # noqa: E402
+from core import clouds as CL, d1, ensemble as EN, free as F, keep, lindblad as LB, optimize as O, parameters as par, pumping as PU, search as SE, stretched as ST          # noqa: E402
 
 RESULTS, UNITS = os.path.join(HERE, "results"), os.path.join(HERE, "units")
 CLOUD10 = os.path.join(os.path.dirname(HERE), "10_trajectories", "results")
@@ -540,7 +544,217 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], start="default", what="D2 line, stretched pair"))
 
 
-STAGES = dict(axis=axis, field=field, weak=weak, light=light, search=search, refine=refine, final=final, tolerance=tolerance, second_line=second_line, impure=impure, numerics=numerics, step=step, clouds=clouds, strength=strength, weaker=weaker, lattice=lattice, plane=plane, across=across, reading=reading, headline=headline)
+# impure light with settings of its own -------------------------------------------------------------------------------------------------------------
+OWN_DB, OWN_CLOUDS = (20.0, 15.0, 10.0, None), 4                   # the extinction ratios (None for pure light), and the clouds with atoms of their own at each of the two phases of the ellipse
+OWN_STEPS = {"stretched": (0.06, 0.08, 20.0, 12.0, 1.0, 1.5, 5.0, 0.15), "clock": (0.06, 0.08, 20.0, 5.0, 20.0, 0.2, 5.0, 0.2)}          # Delta, the ratio, epsilon, delta_eff, then the field, its angle and
+                                                                   # the weak line of the stretched pair (detuning, log10 of its Rabi frequency), or f_A, the field and the pump of the clock pair
+OWN_ERRORS_MG = (-10.0, 10.0)                                      # of the field, for the stretched pair at 10 dB
+OWN_PHASES = (0.0, 180.0, 90.0, 225.0, 270.0, 315.0)               # of the ellipse (degrees): the two of the searches, and further ones for the clouds of the stretched pair at 10 dB
+OWN_MOVES = (("power", 10.0), ("power", -10.0), ("probe", 10.0), ("probe", -10.0), ("weak", 30.0), ("weak", -30.0), ("angle", 2.0), ("angle", -2.0), ("laser", 3.0), ("laser", -3.0))          # one setting of the stretched pair at 10 dB moved: powers (percent, the first of the laser with every tone), the angle of the field (degrees), the frequency of the laser (MHz)
+OWN_FINE = 8                                                       # the clouds of the stretched pair at 10 dB at each phase, for each number of axial levels
+OWN_FAR = {"D2 stretched": [[1.58, -1.07, 14.7, -6.1, -50.0, 5.9, 26.0, -0.12]]}          # a further start, at the bound of the field
+
+
+def own_point(case, dB, phase, y, error_mG=0.0):
+    """(problem, coordinates, home sublevel) of a pair at one of the two phases of the ellipse, with the returned fraction at its limit and f_A of the stretched pair at AOM_MHZ, in a field that errs"""
+    R = float(np.log10(par.R_MAX))
+    if case.endswith("clock"):
+        p = PU.PumpProblem(case[:2], "eom", field_error_G=1e-3 * error_mG, extinction_dB=dB, angles_deg=((0, 0), (90, 90))[phase])
+        p.scheme = F.clock(2)
+        return p, list(y[:5]) + [R] + list(y[5:]), (1, -1)
+    pump = ((1, -1), (0, 0), float(y[6]), float(10 ** y[7])) if case.startswith("D2") else None
+    return ST.StretchedProblem("along", case[:2], field_error_G=1e-3 * error_mG, extinction_dB=dB, phase_deg=OWN_PHASES[phase], pump=pump), list(y[:4]) + [AOM_MHZ, R] + list(y[4:6]), HOME
+
+
+def own_start(case):
+    """the settings of pure light, and the box"""
+    if case.endswith("clock"):
+        x, p = CL.design("D2 tone"), PU.PumpProblem("D2", "eom")
+        keep_ = [0, 1, 2, 3, 4, 6, 7, 8]
+        return [float(x[k]) for k in keep_], [float(p.lower[k]) for k in keep_], [float(p.upper[k]) for k in keep_]
+    x = O.load(RESULTS, "search.json")["pairs"]["D2 along" if case.startswith("D2") else "along"]["x"]
+    y, low, high = list(x[:4]) + list(x[6:]), [1.0, -2.0, -280.0, -300.0, -50.0, 0.0], [2.6, 0.0, 600.0, 300.0, 50.0, 30.0]
+    if case.startswith("D2"):
+        return y + [PUMP["D2 along"][2], float(np.log10(PUMP["D2 along"][3]))], low + [-200.0, -2.0], high + [200.0, 1.0]
+    return y, low, high
+
+
+def _own(job):
+    """the estimate of core.level_rates for one phase, or nan where the model refuses the settings, also when two tones that it treats as incoherent lie near a two-photon resonance"""
+    from core import level_rates as LR
+    case, dB, phase, y = job
+    try:
+        p, x, _ = own_point(case, dB, phase, y)
+        if not p.accepts(x):
+            return np.nan
+        return min(float(LR.Estimate(p, x, **F.COARSE).mean()), 5.0)
+    except (ValueError, np.linalg.LinAlgError):
+        return np.nan
+
+
+def _own_cloud(args):
+    from core.lattices import Serial
+    key, (case, dB, phase, y, k, *error) = args
+
+    def compute():
+        p, x, state = own_point(case, dB, phase, y, *error)
+        s = EN.evaluate(p, [x], SEARCH_COUNT, CAMPAIGN + " own %d" % k, Serial(), state=state, numerics=dict(EN.FAST_TENSOR, batch=10 * SEARCH_COUNT))[0]
+        return dict({n: float(s[n]) for n in ("n_window", "lost_10ms", "P0", "photons")}, home=float(s["ground"]["%d,%+d" % state]["pop"]), n_t=[float(v) for v in s["n_t"]], times_us=[float(v) for v in s["times_us"]])
+    return keep.unit(UNITS, key, [list(y), dB, phase, k, SEARCH_COUNT] + error, compute)
+
+
+def said(dB):
+    return "pure" if dB is None else "%g" % dB
+
+
+def phases(dB):
+    return (0,) if dB is None else (0, 1)
+
+
+def own(only=("",)):
+    """the settings of each pair searched for each extinction ratio, from the lowest of those of pure light, of the purities before and of OWN_FAR, then once more from the lowest of all, and their clouds"""
+    from core.search import descent
+    cases = [c for c in ("D2 stretched", "D2 clock", "D1 stretched") if c.startswith(only[0].replace("_", " "))]
+    out = {}
+    with Pool(WORKERS) as pool:
+        def values(case, dB, points):
+            v = pool.map(_own, [(case, dB, phase, list(map(float, y))) for y in points for phase in phases(dB)], chunksize=1)
+            return np.reshape(v, (len(points), -1)).mean(axis=1)
+        for case in cases:
+            pure, low, high = own_start(case)
+            steps, found = OWN_STEPS[case.split(" ")[1]][:len(pure)], {}
+            for turn in (0, 1):
+                for dB in OWN_DB:
+                    starts = [pure] + OWN_FAR.get(case, []) + [q["y"] for q in found.values()]
+
+                    def compute():
+                        v = values(case, dB, starts)
+                        k = int(np.nanargmin(v))
+                        if turn and v[k] > 0.93 * found[dB]["n"]:
+                            return dict(found[dB])
+                        y, f, record = descent(lambda points: np.log(values(case, dB, points)), starts[k], low, high, steps, rounds=20)
+                        return dict(y=y.tolist(), n=float(np.exp(f)), held=float(v[0]), start=float(v[k]), evaluations=record["evaluations"])
+                    q = keep.unit(UNITS, "own_%s_%s_%d" % (case.replace(" ", "_"), said(dB), turn), [starts, dB, low, high, list(steps), "accepted settings"], compute)
+                    if dB not in found or q["n"] < found[dB]["n"]:
+                        found[dB] = q
+                    print("%s, %s dB, turn %d: %.4f with the settings of pure light, %.4f with those of the start, %.4f searched" % (case, said(dB), turn, q["held"], q["start"], q["n"]), np.round(q["y"], 3).tolist(), flush=True)
+            out[case] = found
+        jobs = [("own_cloud_%s_%s_%d_%d" % (case.replace(" ", "_"), said(dB), phase, k), (case, dB, phase, q["y"], k)) for case, rows in out.items() for dB, q in rows.items() for phase in phases(dB) for k in range(OWN_CLOUDS)]
+        got = dict(zip([j[0] for j in jobs], pool.map(_own_cloud, jobs, chunksize=1)))
+        whole = {case: pool.map(_own_cloud, [("own_whole_%s_%d" % (case.replace(" ", "_"), k), (case, None, 0, rows[None]["y"], k)) for k in range(2)], chunksize=1) for case, rows in out.items()}          # the share of the atoms at home
+        errs = {case: {e: [c["n_window"] for c in pool.map(_own_cloud, [("own_error_%s_%g_%d_%d" % (case.replace(" ", "_"), e, phase, k), (case, 10.0, phase, rows[10.0]["y"], k, e)) for phase in (0, 1) for k in range(2)], chunksize=1)] for e in OWN_ERRORS_MG}
+                for case, rows in out.items() if "stretched" in case}
+        further = {case: {p: [c["n_window"] for c in pool.map(_own_cloud, [("own_phase_%s_%d_%d" % (case.replace(" ", "_"), p, k), (case, 10.0, p, rows[10.0]["y"], k)) for k in range(2)], chunksize=1)] for p in range(2, len(OWN_PHASES))}
+                   for case, rows in out.items() if "stretched" in case}
+    done = {}
+    for case, rows in out.items():
+        done[case] = []
+        for dB, q in rows.items():
+            q_ = [[got["own_cloud_%s_%s_%d_%d" % (case.replace(" ", "_"), said(dB), phase, k)] for k in range(OWN_CLOUDS)] for phase in phases(dB)]
+            n = np.array([[c["n_window"] for c in part] for part in q_])
+            row = dict(extinction_dB=dB, y=q["y"], estimate=q["n"], held=q["held"], n_window=float(n.mean()), phases=n.mean(axis=1).tolist(), sem_window=float(np.sqrt((n.var(axis=1, ddof=1) / OWN_CLOUDS).sum()) / len(n)),
+                       lost_10ms=float(np.mean([c["lost_10ms"] for part in q_ for c in part])))
+            if dB is None:
+                row.update(home=float(np.mean([c["home"] for c in whole[case]])), photons=float(np.mean([c["photons"] for c in whole[case]])), times_us=whole[case][0]["times_us"], n_t=np.mean([c["n_t"] for c in whole[case]], axis=0).tolist())
+            if dB == 10.0 and case in errs:
+                row["errors"] = [dict(field_mG=e, n_window=float(np.mean(v)), sem_window=float(np.std(v, ddof=1) / np.sqrt(len(v)))) for e, v in errs[case].items()]
+                row["further_phases"] = [dict(phase_deg=OWN_PHASES[p], n_window=float(np.mean(v))) for p, v in further[case].items()]
+                print("   at further phases", [(e["phase_deg"], round(e["n_window"], 4)) for e in row["further_phases"]], flush=True)
+                print("   in a field that errs", [(e["field_mG"], round(e["n_window"], 4)) for e in row["errors"]], flush=True)
+            done[case].append(row)
+            print("%s, %s dB: %.4f +- %.4f, the phases" % (case, said(dB), row["n_window"], row["sem_window"]), np.round(row["phases"], 4).tolist(), flush=True)
+    save("own.json", "pairs", done)
+
+
+def own_moved(y, knob, by):
+    """these settings of the stretched pair with one of them moved (OWN_MOVES)"""
+    z, half = list(y), 0.5 * float(np.log10(1 + by / 100)) if knob in ("power", "probe", "weak") else by
+    for i in dict(power=(0, 7), probe=(1,), weak=(7,), angle=(5,), laser=(2,))[knob]:
+        z[i] += half
+    return z
+
+
+def _own_fine_cloud(args):
+    """_own_cloud with 24 axial levels in place of 16"""
+    from core.lattices import Serial
+    key, (case, dB, phase, y, k) = args
+
+    def compute():
+        p, x, state = own_point(case, dB, phase, y)
+        s = EN.evaluate(p, [x], SEARCH_COUNT, CAMPAIGN + " own %d" % k, Serial(), state=state, numerics=dict(EN.FAST_TENSOR, levels=24, batch=10 * SEARCH_COUNT))[0]
+        return {n: float(s[n]) for n in ("n_window", "lost_10ms", "P0")}
+    return keep.unit(UNITS, key, [list(y), dB, phase, k, SEARCH_COUNT, 24], compute)
+
+
+def _own_off_cloud(args):
+    """_own_cloud without the transition |2,+2> -> |2',+2>, by which the pi part of the control empties |2,+2>"""
+    d1.COUPLINGS_OFF = (((2, 2), (2, 2)),)
+    return _own_cloud(args)
+
+
+def _own_rates_cloud(args):
+    """a cloud of _own_cloud in which the control on |2,+2> -> m' = +1 acts as a rate and a light shift, so that |1,0> and |2,+2> form no dark state (chapter 27)"""
+    from core.lattices import Serial
+    key, (case, dB, phase, y, k) = args
+    held = d1.CoherentModel.coherent_coupling
+
+    def compute():
+        d1.CoherentModel.coherent_coupling = lambda model, j, g, e, probe, control: held(model, j, g, e, probe, control) and not (j == control and g == (2, 2) and e[1] == 1)
+        try:
+            p, x, state = own_point(case, dB, phase, y)
+            p.secular = False                                      # the model would refuse this resonance as incoherent
+            s = EN.evaluate(p, [x], SEARCH_COUNT, CAMPAIGN + " own %d" % k, Serial(), state=state, numerics=dict(EN.FAST_TENSOR, batch=10 * SEARCH_COUNT))[0]
+        finally:
+            d1.CoherentModel.coherent_coupling = held
+        return {n: float(s[n]) for n in ("n_window", "lost_10ms", "P0")}
+    return keep.unit(UNITS, key, [list(y), dB, phase, k, SEARCH_COUNT, "rates"], compute)
+
+
+def own_off():
+    """the stretched pair at 10 dB without this transition and without the coherence of the second dark state, and the detuning of the transition from the control in 50 G and at the settings of pure light"""
+    q = O.load(RESULTS, "own.json")["pairs"]["D2 stretched"]
+    y, pure = next(r["y"] for r in q if r["extinction_dB"] == 10.0), own_start("D2 stretched")[0]
+    with Pool(WORKERS) as pool:
+        jobs = lambda name: [("%s_%d_%d" % (name, phase, k), ("D2 stretched", 10.0, phase, y, k)) for phase in (0, 1) for k in range(2)]
+        got, rates = pool.map(_own_off_cloud, jobs("own_off"), chunksize=1), pool.map(_own_rates_cloud, jobs("own_rates"), chunksize=1)
+    far = [ST.closed_form(*own_point("D2 stretched", None, 0, z)[:2])["detuning_22_MHz"] for z in (y, pure)]
+    out = dict(clouds=[c["n_window"] for c in got], n_window=float(np.mean([c["n_window"] for c in got])), detuning_MHz=far[0], detuning_pure_MHz=far[1], rates=float(np.mean([c["n_window"] for c in rates])))
+    print(out, flush=True)
+    save("own_off.json", "pairs", {"D2 stretched": out})
+
+
+def own_levels():
+    """the stretched pair at 10 dB with 16 and with 24 axial levels, OWN_FINE clouds with atoms of their own at each of the two phases"""
+    y = next(q["y"] for q in O.load(RESULTS, "own.json")["pairs"]["D2 stretched"] if q["extinction_dB"] == 10.0)
+    out = {}
+    with Pool(WORKERS) as pool:
+        for levels, one, name in ((24, _own_fine_cloud, "own_fine"), (16, _own_cloud, "own_cloud")):
+            got = pool.map(one, [("%s_D2_stretched_10_%d_%d" % (name, phase, k), ("D2 stretched", 10.0, phase, y, k)) for k in range(OWN_FINE) for phase in (0, 1)], chunksize=1)
+            n = np.array([c["n_window"] for c in got])
+            out[str(levels)] = dict(n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n))), clouds=n.tolist())
+            print("%d levels: %.4f +- %.4f" % (levels, n.mean(), out[str(levels)]["sem_window"]), np.round(n, 4).tolist(), flush=True)
+    save("own_levels.json", "levels", out)
+
+
+def _own_moved_cloud(args):
+    """_own_cloud for a setting that is moved by hand: the weak line may then come closer than SECULAR_MIN_MHZ to a two-photon resonance with the probe, which joins |2,+2> and |2,-2> alone"""
+    d1.SECULAR_MIN_MHZ = 3.0
+    return _own_cloud(args)
+
+
+def own_moves():
+    """the stretched pair at 10 dB with one of its settings moved, a cloud at each of the two phases"""
+    y = next(q["y"] for q in O.load(RESULTS, "own.json")["pairs"]["D2 stretched"] if q["extinction_dB"] == 10.0)
+    jobs = [("own_move_%s_%g_%d" % (knob, by, phase), ("D2 stretched", 10.0, phase, own_moved(y, knob, by), 0)) for knob, by in OWN_MOVES for phase in (0, 1)]
+    with Pool(WORKERS) as pool:
+        got = pool.map(_own_moved_cloud, jobs, chunksize=1)
+    rows = [dict(knob=knob, by=by, phases=[got[2 * i + phase]["n_window"] for phase in (0, 1)]) for i, (knob, by) in enumerate(OWN_MOVES)]
+    for q in rows:
+        print("%s %+g: " % (q["knob"], q["by"]), np.round(q["phases"], 4).tolist(), flush=True)
+    save("own_moves.json", "pairs", {"D2 stretched": rows})
+
+
+STAGES = dict(axis=axis, field=field, weak=weak, light=light, search=search, refine=refine, final=final, tolerance=tolerance, second_line=second_line, own=own, own_moves=own_moves, own_levels=own_levels, own_off=own_off, impure=impure, numerics=numerics, step=step, clouds=clouds, strength=strength, weaker=weaker, lattice=lattice, plane=plane, across=across, reading=reading, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["lattice_case"]:

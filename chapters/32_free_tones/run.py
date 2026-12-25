@@ -13,6 +13,7 @@
     python run.py atoms      results/atoms.json       the photons that the weakest tone brings in 10 ms, those that an atom scatters, and the estimate with a weaker and with a stronger pump on F = 1
     python run.py across     results/across.json      the rates of cooling and heating against the distance from the axis, in the light of the modulators and in free light
     python run.py numerics   results/numerics.json    two clouds with finer radii, levels and time steps
+    python run.py levels     results/levels.json      the stretched pair of the D2 line from 400/60 uK with 16 and with 24 axial levels
     python run.py headline   results/headline.json    the clock pair of the D2 line in 87Rb, for the first page
 
 The isotope is a value of config.py, set here before core is loaded: RUN_ISOTOPE = 85 or 87 (default). Without a stage every stage runs for both isotopes. A stage runs for some cases as search:D1, those
@@ -33,6 +34,7 @@ import config                                                      # noqa: E402
 ISOTOPE = os.environ.get("RUN_ISOTOPE", "87")
 config.ISOTOPE = int(ISOTOPE)
 from core import clouds as CL, ensemble as EN, free as F, keep, optimize as O          # noqa: E402
+from core.lattices import Serial                                   # noqa: E402
 from core.level_rates import RADII                                 # noqa: E402
 
 RESULTS, UNITS = os.path.join(HERE, "results"), os.path.join(HERE, "units")
@@ -440,12 +442,34 @@ def numerics():
     O.save(RESULTS, "numerics.json", dict(rows=rows, finer=FINER))
 
 
+def _hot_cloud(args):
+    """a cloud of the stretched pair of the D2 line from 400/60 uK with this number of axial levels: its <n>, and the share of the atoms in each level after 10 ms"""
+    key, (x, count, k, levels) = args
+
+    def compute():
+        s = EN.evaluate(F.problem(F.stretched(), "D2"), [x], count, "free tones" + " %d" % k * (k > 0), Serial(), state=F.stretched().probe, start="hotter", numerics=dict(EN.FAST_TENSOR, levels=levels, batch=10 * count))[0]
+        return dict({n: s[n] for n in ("n_window", "lost_10ms", "P0")}, level=np.sum([np.sum(q, axis=0) for q in s["joint"].values()], axis=0).tolist())
+    return keep.unit(UNITS, key, [list(x), count, k, levels], compute)
+
+
+def levels():
+    """the hottest cloud with 16 and with 24 axial levels: eight clouds with atoms of their own for each"""
+    x, out = next(r["x"] for r in O.load(RESULTS, "clouds.json")["87"]["D2 stretched"] if (r["start"], r["extinction_dB"], r["scatter_mG"]) == ("hotter", None, 0.0)), {}
+    with Pool(WORKERS) as pool:
+        for n in (24, 16):
+            got = pool.map(_hot_cloud, [("levels_%d_%d" % (n, k), (x, COUNT, k, n)) for k in range(8)], chunksize=1)
+            w, p = np.array([c["n_window"] for c in got]), np.mean([c["level"] for c in got], axis=0)
+            out[str(n)] = dict(n_window=float(w.mean()), sem_window=float(w.std(ddof=1) / np.sqrt(len(w))), clouds=w.tolist(), P0=float(np.mean([c["P0"] for c in got])), above_7=float(p[8:].sum()), part_above_7=float(p[8:] @ np.arange(8, n) / (p @ np.arange(n))))
+            print("%d levels: %.4f +- %.4f, the share in the ground level %.4f, above level 7 %.5f with %.0f percent of <n>" % (n, w.mean(), out[str(n)]["sem_window"], out[str(n)]["P0"], out[str(n)]["above_7"], 100 * out[str(n)]["part_above_7"]), np.round(w, 4).tolist(), flush=True)
+    O.save(RESULTS, "levels.json", out)
+
+
 def headline():
     q = next(rows[0] for case, rows in O.load(RESULTS, "clouds.json")["87"].items() if case.startswith("D2 clock"))
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem_window"], P0_10ms=q["P0"], start="default", what="D2 line, clock pair with free tones"))
 
 
-STAGES = dict(search=search, conditions=conditions, again=again, clouds=clouds, polish=polish, freedoms=freedoms, powers=powers, other=lambda: powers(True), retuned=retuned, robust=robust, atoms=atoms, across=across, numerics=numerics, headline=headline)
+STAGES = dict(search=search, conditions=conditions, again=again, clouds=clouds, polish=polish, freedoms=freedoms, powers=powers, other=lambda: powers(True), retuned=retuned, robust=robust, atoms=atoms, across=across, numerics=numerics, levels=levels, headline=headline)
 BOTH = ("search", "conditions", "again", "clouds")                          # the stages that run for both isotopes
 
 if __name__ == "__main__":

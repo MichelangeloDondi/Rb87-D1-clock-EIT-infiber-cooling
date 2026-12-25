@@ -4,12 +4,26 @@ The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-E
 
 ## 2.0.0
 
-Chapter 36 cools the same clouds with Raman pulses. Its model is tested on the spectra of a published experiment, on the whole density matrix of one atom and on wave functions in three dimensions. Chapter 37 compares EIT cooling and Raman pulses with settings of their own under 45 conditions, in laboratories with errors, with several atoms in a site and beside published experiments. The first page now opens with these results. The results of every EIT configuration stand in [docs/RESULTS.md](docs/RESULTS.md). Second searches in chapter 32 lower ⟨n⟩ in impure light, and the stretched pair of the D2 line is now the better one at 10 dB as well.
+Chapter 36 cools the same clouds with Raman pulses. Its model is tested on the spectra of a published experiment, on the whole density matrix of one atom and on wave functions in three dimensions. Chapter 37 compares EIT cooling and Raman pulses with settings of their own under 45 conditions, in laboratories with errors, with several atoms in a site and beside published experiments. The first page now opens with these results. The results of every EIT configuration stand in [docs/RESULTS.md](docs/RESULTS.md). Second searches in chapters 17 and 32 lower ⟨n⟩ in impure light. The stretched pair of the D2 line now stays near 0.01 at an extinction ratio of 10 dB, with the EOM and with free tones.
 
 | ⟨n⟩ with free tones ([chapter 32](chapters/32_free_tones/README.md)) | 1.18.0 | 2.0.0 |
 |---|---|---|
-| ⁸⁷Rb, D1 line, clock pair, 10 dB | 0.071 | 0.044 |
-| ⁸⁷Rb, D2 line, stretched pair, 10 dB | 0.045 | 0.014 |
+| ⁸⁷Rb, D1 line, clock pair, 400/60 µK | 0.019 | 0.016 |
+| ⁸⁷Rb, D1 line, clock pair, 20 dB | 0.019 | 0.018 |
+| ⁸⁷Rb, D1 line, clock pair, 10 dB | 0.071 | 0.028 |
+| ⁸⁷Rb, D1 line, stretched pair, 400/60 µK | 0.012 | 0.0087 |
+| ⁸⁷Rb, D1 line, stretched pair, 10 dB | 0.024 | 0.022 |
+| ⁸⁷Rb, D2 line, clock pair, 100/15 µK | 0.010 | 0.0084 |
+| ⁸⁷Rb, D2 line, clock pair, 400/60 µK | 0.015 | 0.014 |
+| ⁸⁷Rb, D2 line, clock pair, 10 dB | 0.033 | 0.025 |
+| ⁸⁷Rb, D2 line, stretched pair, 100/15 µK | 0.0043 | 0.0039 |
+| ⁸⁷Rb, D2 line, stretched pair, 400/60 µK | 0.0063 | 0.0070 |
+| ⁸⁷Rb, D2 line, stretched pair, 20 dB | 0.012 | 0.011 |
+| ⁸⁷Rb, D2 line, stretched pair, 10 dB | 0.045 | 0.010 |
+| ⁸⁷Rb, D2 line, stretched pair, 10 mG | 0.0081 | 0.0070 |
+| ⁸⁷Rb, D2 line, stretched pair, 20 mG | 0.015 | 0.012 |
+| ⁸⁵Rb, D1 line, stretched pair, 20 dB | 0.012 | 0.011 |
+| ⁸⁵Rb, D2 line, stretched pair, 20 dB | 0.068 | 0.052 |
 
 ## 1.18.0
 

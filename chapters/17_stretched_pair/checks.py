@@ -44,5 +44,10 @@ q = d["tolerance"]["pairs"]["along"][0]
 a = d["final"]["pairs"]["along"]["home"]
 report("the center of the tolerances agrees with the final cloud within three standard errors", abs(q["n_window"] - a["n_window"]) < 3 * np.hypot(q["sem_window"], a["sem_window"]),
        "%.4f and %.4f" % (q["n_window"], a["n_window"]))
+own = {case: {r["extinction_dB"]: r for r in rows} for case, rows in plots.load("own")["own"]["pairs"].items()}
+n = {case: [own[case][dB]["n_window"] for dB in run.OWN_DB] for case in own}
+report("with settings searched for each extinction ratio the stretched pair of the D2 line stays within 20 percent of pure light down to 10 dB, and the clock pair does not",
+       max(n["D2 stretched"]) < 1.2 * own["D2 stretched"][None]["n_window"] and n["D2 clock"][2] > 2 * own["D2 clock"][None]["n_window"],
+       "%s against %s at 20, 15 and 10 dB and in pure light" % tuple(", ".join("%.4f" % v for v in n[c]) for c in ("D2 stretched", "D2 clock")))
 chapter.refinement(HERE, plots.page_content())
 finish()

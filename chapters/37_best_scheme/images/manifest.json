@@ -1,28 +1,29 @@
 {
  "fig1_answers": {
-  "../../32_free_tones/results/clouds.json": "1b558599733de466f0f6965a0fd84e0e72620d49b2fc0ee02ab422e2fe0cb69f",
+  "../../32_free_tones/results/clouds.json": "023ea4d62db0a070b839761e66f59130b651a6e4c9582d0d2a5014fa51d5bae8",
   "../../36_raman_cooling/results/pairs.json": "8d9cb41088b8b8622f6d8219961469b44dea7024d36e7ac36407f5c8167a013b",
   "../../36_raman_cooling/results/published.json": "d3a7a13e3d958bbd61e035b26ea115d9e1f8ba480c39066d6ac836e9bd76718b",
-  "../results/errors.json": "6a8f33836a68ed691c09c6d328efbf61fa231fd3baca89ff80720712f5dc413b",
+  "../results/errors.json": "948f2072ccb7c2c8a331b9a3d08c46c4f6e52c8674da72d0fedee8b2dd9592db",
   "../results/experiments.json": "b617e22d09abb20ea40c85d6cc3137de4cd02a170648e3854bbe2a8764faddc2",
   "../results/together.json": "49742ebccfc88b02765cec923acc0d5de75322dee10d1aa35bc359e60f0f4ece"
  },
  "fig2_regions": {
-  "../results/light.json": "f2903f01db74a3df40e9040883fcd0054b9b0082ea14fbe4b41279aefbc9636c",
+  "../results/light.json": "a76a42544b40c7c41ba9ee75467454456a89e306556ce5b00cfd16bcb73a5715",
   "../results/map.json": "adc8fcd33fa23a03dc4f06475d30e5e51b20f3226914bd1e75b9de2d3d780f0c"
  },
  "fig3_schemes": {
-  "../../32_free_tones/results/clouds.json": "1b558599733de466f0f6965a0fd84e0e72620d49b2fc0ee02ab422e2fe0cb69f",
+  "../../17_stretched_pair/results/own.json": "e3da151e4ddb19ef5a746bff3da77f245b2c49941c0b330d8a443bc2113327b4",
+  "../../32_free_tones/results/clouds.json": "023ea4d62db0a070b839761e66f59130b651a6e4c9582d0d2a5014fa51d5bae8",
   "../../34_cooling_channels/results/clouds.json": "3607f49a9e316f1aba63e53ab6b1dbe21252c33d6dfbaf0dab5387daa0c6e28f",
-  "../../34_cooling_channels/results/conditions.json": "bd83a62fbd1c609b11b090dbabd9cc7da3ce9b2152ffb7bd44c5499a7ef224d8",
+  "../../34_cooling_channels/results/conditions.json": "1157115e01d22feecf2018d1a4bc94584dbca91561dceb29920dc095669e1ff6",
   "../../36_raman_cooling/results/pairs.json": "8d9cb41088b8b8622f6d8219961469b44dea7024d36e7ac36407f5c8167a013b"
  },
  "fig4_time": {
-  "../results/light.json": "f2903f01db74a3df40e9040883fcd0054b9b0082ea14fbe4b41279aefbc9636c",
+  "../results/light.json": "a76a42544b40c7c41ba9ee75467454456a89e306556ce5b00cfd16bcb73a5715",
   "../results/map.json": "adc8fcd33fa23a03dc4f06475d30e5e51b20f3226914bd1e75b9de2d3d780f0c"
  },
  "fig5_errors": {
-  "../results/errors.json": "6a8f33836a68ed691c09c6d328efbf61fa231fd3baca89ff80720712f5dc413b"
+  "../results/errors.json": "948f2072ccb7c2c8a331b9a3d08c46c4f6e52c8674da72d0fedee8b2dd9592db"
  },
  "fig6_shared": {
   "../results/shared.json": "1bf867d8def81e4ab0e6accae55b54c3816afd212cba87ef725ad5d896c8b255",
@@ -31,7 +32,7 @@
  "figa1_after": {
   "../../18_initial_temperature/results/starts.json": "c4448252c4e6245db216f715fe66454b019b9e64a19cfc5a2d67e5f650fc51ad",
   "../results/after.json": "57b65293835e871c01ca3d796ce4b993b12a44d119af8632a3335f7dd8b1a781",
-  "../results/light.json": "f2903f01db74a3df40e9040883fcd0054b9b0082ea14fbe4b41279aefbc9636c"
+  "../results/light.json": "a76a42544b40c7c41ba9ee75467454456a89e306556ce5b00cfd16bcb73a5715"
  },
  "figv1_experiments": {
   "../results/experiments.json": "b617e22d09abb20ea40c85d6cc3137de4cd02a170648e3854bbe2a8764faddc2"
