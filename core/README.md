@@ -11,38 +11,41 @@ Every chapter imports its physics, numerical methods, figures and checks from th
 - [`constants.py`](constants.py): constants and atomic data, each with its source.
 - [`structure.py`](structure.py): the sublevels and dipole matrix elements of both lines.
 - [`trap.py`](trap.py): the guided mode, the lattice and the Rabi frequency of a guided beam.
-- [`motion.py`](motion.py) and [`oscillator.py`](oscillator.py): the axial motion in a site and the exact recoil operator.
-- [`dressed.py`](dressed.py) and [`spectrum.py`](spectrum.py): the closed forms of the theory and the Fano profile of an optimum.
-- [`polarizability.py`](polarizability.py) and [`tube.py`](tube.py): the polarizabilities and the radius of the mode at any wavelength.
-- [`parameters.py`](parameters.py): the parameters of the study, with the chapter in which each enters.
+- [`motion.py`](motion.py) and [`oscillator.py`](oscillator.py): the axial motion and the recoil.
+- [`dressed.py`](dressed.py) and [`spectrum.py`](spectrum.py): the closed forms and the Fano profile.
+- [`polarizability.py`](polarizability.py) and [`tube.py`](tube.py): polarizabilities and mode radii.
+- [`parameters.py`](parameters.py): the parameters and their chapters.
 
 ## Models
 
-- [`threelevel.py`](threelevel.py) and [`d1.py`](d1.py): the three-level atom of chapters 1 and 2, and the manifold of both lines.
-- [`cloud.py`](cloud.py), [`orbits.py`](orbits.py) and [`trajectories.py`](trajectories.py): the frozen cloud, the orbits and the trajectories of chapters 8 to 10.
-- [`ensemble.py`](ensemble.py), [`pumping.py`](pumping.py) and [`stretched.py`](stretched.py): the trajectories at many settings, the pump of |1,0⟩ and the stretched pairs.
-- [`clouds.py`](clouds.py): the clouds of both lines that several chapters compare, by name.
-- [`modes.py`](modes.py), [`collisions.py`](collisions.py) and [`lattice_photons.py`](lattice_photons.py): guided modes, partners in a site and photons of the lattice.
-- [`interference.py`](interference.py) and [`product_states.py`](product_states.py): the paths of a photon, and a second program without selection rules.
+- [`threelevel.py`](threelevel.py) and [`d1.py`](d1.py): the three-level atom and both D lines.
+- [`cloud.py`](cloud.py), [`orbits.py`](orbits.py) and [`trajectories.py`](trajectories.py): the clouds of chapters 8 to 10.
+- [`ensemble.py`](ensemble.py), [`pumping.py`](pumping.py) and [`stretched.py`](stretched.py): many settings at once, the pump of |1,0⟩ and the stretched pairs.
+- [`clouds.py`](clouds.py): the clouds that several chapters compare.
+- [`modes.py`](modes.py), [`collisions.py`](collisions.py) and [`lattice_photons.py`](lattice_photons.py): guided modes, collisions and photons of the lattice.
+- [`interference.py`](interference.py) and [`product_states.py`](product_states.py): the paths of a photon, and a second program for them.
 - [`field_noise.py`](field_noise.py) and [`lowering.py`](lowering.py): a changing field and a lowered lattice.
-- [`beat.py`](beat.py), [`transport.py`](transport.py) and [`bench.py`](bench.py): two tones on the AOM, the loading of the core and the knobs of a laboratory.
+- [`beat.py`](beat.py), [`transport.py`](transport.py) and [`bench.py`](bench.py): two tones on the AOM, the loading and the tolerances.
 - [`free.py`](free.py): free tones.
 - [`level_rates.py`](level_rates.py) and [`aom.py`](aom.py): a quick estimate of ⟨n⟩ and the modulators.
 - [`raman_cooling.py`](raman_cooling.py), [`raman_schemes.py`](raman_schemes.py) and [`shelving.py`](shelving.py): pulses that cool or count a cloud.
-- [`optics.py`](optics.py) and [`raman.py`](raman.py): the light of [Optics on the fiber axis](../docs/OPTICS.md), and the Raman pulse of chapter 15.
+- [`raman_cooling.py`](raman_cooling.py), [`raman_schemes.py`](raman_schemes.py) and [`shelving.py`](shelving.py): pulses that cool or count a cloud.
+- [`pulses_again.py`](pulses_again.py) and [`full_pulses.py`](full_pulses.py): a second program for the pulses, and one atom with its whole density matrix.
+- [`quantum_3d.py`](quantum_3d.py) and [`lattice_eit.py`](lattice_eit.py): one atom whose whole motion is a wave function, and EIT cooling in the light of published experiments.
+- [`optics.py`](optics.py) and [`raman.py`](raman.py): the [optics on the fiber axis](../docs/OPTICS.md) and the Raman pulse.
 
 ## Numerical methods
 
-- [`lindblad.py`](lindblad.py): a matrix-free solver of the master equation.
+- [`lindblad.py`](lindblad.py): the solver of the master equation.
 - [`optimize.py`](optimize.py), [`manifold.py`](manifold.py) and [`search.py`](search.py): the searches of the chapters.
 - [`lattices.py`](lattices.py): clouds in many lattices and from many starts.
 - [`keep.py`](keep.py): slow tables kept between runs.
 
 ## Figures, pages and checks
 
-- [`figures.py`](figures.py), [`overview.py`](overview.py) and [`lattice_maps.py`](lattice_maps.py): the figures, each with a record of its results.
+- [`figures.py`](figures.py), [`overview.py`](overview.py) and [`lattice_maps.py`](lattice_maps.py): the figures.
 - [`level_scheme.py`](level_scheme.py) and [`style.py`](style.py): the level schemes and the style of the figures.
-- [`pages.py`](pages.py), [`prose.py`](prose.py) and [`places.py`](places.py): the generated numbers of the pages, the limits of the prose and the folders of the chapters.
+- [`pages.py`](pages.py), [`prose.py`](prose.py) and [`places.py`](places.py): the generated numbers, the limits of the prose and the folders.
 - [`chapter.py`](chapter.py) and [`checks.py`](checks.py): the checks that every chapter shares.
-- [`published.py`](published.py): a master equation written from scratch, which reproduces two published results.
-- `test_*.py`: the tests, which [`run_checks.py`](../run_checks.py) runs. [`slow_test_force.py`](slow_test_force.py) takes minutes and is run by hand.
+- [`published.py`](published.py): a second master equation, which reproduces two published results.
+- `test_*.py`: the tests of [`run_checks.py`](../run_checks.py). [`slow_test_force.py`](slow_test_force.py) runs by hand.

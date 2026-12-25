@@ -270,6 +270,9 @@ def page_values(d):
             for t, p in (("20", dict(dB=20.0)), ("10", dict(dB=10.0)), ("mG10", dict(mG=10.0)), ("mG20", dict(mG=20.0)), ("colder", dict(start="colder")), ("hotter", dict(start="hotter"))):
                 if row(rows, **p):
                     v["n_%s_%s" % (k, t)] = two(row(rows, **p)["n_window"])
+            impure = row(rows, dB=10.0)
+            if impure:
+                v.update({"field_%s_10" % k[len(head) + 3:]: "%.0f" % abs(impure["x"][4]), "repumper_%s_10" % k[len(head) + 3:]: "%.0f" % abs(impure["x"][7])}) if line == "D2" and iso == "87" else None
             old = modulators(iso, line, kind)
             if old:
                 v.update({"old_" + k: two(old[0]), "gain_" + k: "%.1f" % (old[0] / now["n_window"]), "old20_" + k: two(old[2])})

@@ -113,3 +113,62 @@ def evolution(evaluate, x0, lower, upper, population=24, rounds=120, width=0.15,
         if k > patience and history[-patience - 1] - history[-1] < tol:
             break
     return lower + found[1] * (upper - lower), found[0], dict(evaluations=k * population, rounds=k, values=history, width=float(width))
+
+
+def descent(evaluate, x0, lower, upper, steps, rounds=30, reach=6.0, tol=5e-3, report=None):
+    """(x, f(x), record) by the method of Broyden, Fletcher, Goldfarb and Shanno for smooth functions in one valley, from x0. Every round takes the gradient from a pair of points a tenth of a step apart in each
+    coordinate and then eight lengths along the direction of the descent, and evaluate(points) returns the values of a whole batch. The first matrix holds the curvatures of the pairs. Where these lengths lower
+    the value by less than tol, a pair half a step apart in each coordinate follows, which finds the way over the narrow resonances of a second dark state. The search ends when these pairs lower it by less
+    than tol as well"""
+    lower, upper, steps = (np.asarray(v, float) for v in (lower, upper, steps))
+    n, eye, small = len(steps), np.eye(len(steps)), 0.1
+    low, high = lower / steps, upper / steps
+    x, count, path, H, before = np.clip(np.asarray(x0, float) / steps, low, high), 0, [], None, None
+
+    def values(points):
+        return np.array([finite(v) for v in evaluate(np.array(points) * steps)])
+    f = values([x])[0]
+    for k in range(1, rounds + 1):
+        # the pairs, one of each at a bound where the box ends
+        pairs = [np.clip(x + s * small * eye[i], low, high) for i in range(n) for s in (1, -1)]
+        v = values(pairs)
+        count += len(pairs)
+        up, down = np.array([pairs[2 * i][i] - x[i] for i in range(n)]), np.array([x[i] - pairs[2 * i + 1][i] for i in range(n)])
+        g = np.where((up > 0) & (down > 0), (v[0::2] - v[1::2]) / np.maximum(up + down, 1e-12), np.where(up > 0, (v[0::2] - f) / np.maximum(up, 1e-12), (f - v[1::2]) / np.maximum(down, 1e-12)))
+        bend = np.where((up > 0) & (down > 0), (v[0::2] + v[1::2] - 2 * f) / small ** 2, 0.0)
+        fresh = H is None
+        if fresh:
+            H = np.diag(1 / np.maximum(np.abs(bend), 0.02))
+        elif before is not None:
+            s, y = x - before[0], g - before[1]
+            if s @ y > 1e-10:
+                r = 1 / (s @ y)
+                A = eye - r * np.outer(s, y)
+                H = A @ H @ A.T + r * np.outer(s, s)
+        held = ((x <= low + 1e-9) & (g > 0)) | ((x >= high - 1e-9) & (g < 0))          # coordinates at a bound that the descent would leave
+        free = ~held
+        d = np.zeros(n)
+        d[free] = -H[np.ix_(free, free)] @ g[free]
+        if d @ g > 0:
+            d = -np.where(held, 0.0, g)
+        d *= min(1.0, reach / max(np.abs(d).max(), 1e-12))
+        trial = [np.clip(x + t * d, low, high) for t in (2.0, 1.4, 1.0, 0.7, 0.4, 0.2, 0.1, 0.03)]
+        w = np.concatenate([values(trial), v])
+        count += len(trial)
+        trial, before, compass = trial + pairs, (x, g), False
+        if f - w.min() < tol:
+            wide = [np.clip(x + s * 0.5 * eye[i], low, high) for i in range(n) for s in (1, -1)]
+            trial, w, compass = trial + wide, np.concatenate([w, values(wide)]), True
+            count += len(wide)
+        i = int(np.argmin(w))
+        gain = f - w[i]
+        if gain > 0:
+            x, f = trial[i], w[i]
+        if i >= 8:                                                 # not along the descent: the matrix does not fit
+            H = None
+        path.append(float(f))
+        if report is not None:
+            report(k, f, x * steps)
+        if compass and gain < tol:
+            break
+    return x * steps, float(f), dict(evaluations=count, rounds=k, values=path)

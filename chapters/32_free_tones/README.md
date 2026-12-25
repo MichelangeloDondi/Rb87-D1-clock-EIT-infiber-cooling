@@ -48,9 +48,9 @@ The separate beams also spare the way back through the fiber. The returned light
 
 *__Fig. 32.4. Other conditions.__ ⟨n⟩ of the four pairs of ⁸⁷Rb against (a) the extinction ratio of every beam, (b) the scatter of the field from run to run and (c) the initial temperature. Every point has settings of its own. In (a) each value is the mean of two phases of the impurity.*
 
-At 20 dB the clock pair of the D2 line reaches <!--v:n_d2_clock_20-->0.015<!--/v--> and the stretched pair <!--v:n_d2_stretched_20-->0.012<!--/v--> (Fig. 32.4a). At 10 dB the clock pair is the better one of this line, with <!--v:n_d2_clock_10-->0.033<!--/v--> against <!--v:n_d2_stretched_10-->0.045<!--/v-->. A field that scatters from run to run by 10 mG raises the stretched pair to <!--v:n_d2_stretched_mG10-->0.0081<!--/v--> and one that scatters by 20 mG to <!--v:n_d2_stretched_mG20-->0.015<!--/v--> (Fig. 32.4b). The clock pair does not feel this field. From 400/60 µK the two pairs end at <!--v:n_d2_clock_hotter-->0.015<!--/v--> and <!--v:n_d2_stretched_hotter-->0.0063<!--/v--> (Fig. 32.4c).
+At 20 dB the clock pair of the D2 line reaches <!--v:n_d2_clock_20-->0.015<!--/v--> and the stretched pair <!--v:n_d2_stretched_20-->0.012<!--/v--> (Fig. 32.4a). At 10 dB they reach <!--v:n_d2_clock_10-->0.033<!--/v--> and <!--v:n_d2_stretched_10-->0.014<!--/v-->. The stretched pair then takes a field of <!--v:field_stretched_10-->49<!--/v--> G, and its repumper stands <!--v:repumper_stretched_10-->138<!--/v--> MHz from the transition. A field that scatters from run to run by 10 mG raises the stretched pair to <!--v:n_d2_stretched_mG10-->0.0081<!--/v--> and one that scatters by 20 mG to <!--v:n_d2_stretched_mG20-->0.015<!--/v--> (Fig. 32.4b). The clock pair does not feel this field. From 400/60 µK the two pairs end at <!--v:n_d2_clock_hotter-->0.015<!--/v--> and <!--v:n_d2_stretched_hotter-->0.0063<!--/v--> (Fig. 32.4c).
 
-On the D2 line the stretched pair is therefore the better choice in a field that repeats within 10 mG and in light of at least 20 dB. In every other case the clock pair is.
+On the D2 line the stretched pair is therefore the better choice in a field that repeats within 10 mG. In every other case the clock pair is.
 
 ## The power of each tone
 

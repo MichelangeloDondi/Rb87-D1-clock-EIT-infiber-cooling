@@ -356,6 +356,14 @@ def visits(start, radii):
     return w / w.sum(), share
 
 
+def read_sidebands(kHz, share, low_kHz=140.0, high_kHz=440.0):
+    """<n> as an experiment reads it from a spectrum, the share of the atoms transferred at each detuning from the carrier: the ratio r of the areas of the first red and of the first blue sideband, between
+    low_kHz and high_kHz from the carrier, gives r / (1 - r), which is <n> for a thermal distribution"""
+    f, y = np.asarray(kHz, float), np.asarray(share, float)
+    red, blue = (np.sum(y[k]) for k in ((f >= -high_kHz) & (f <= -low_kHz), (f >= low_kHz) & (f <= high_kHz)))
+    return float(red / (blue - red))
+
+
 class Estimate:
     """<n> of the cloud of a start after repeated cycles of one pulse and one pumping time, from a Markov chain of the populations of the eight ground sublevels and their axial levels. An atom visits the
     distances of its orbit in proportion to the time that it spends there, and each cycle finds it at one of them. The coherence between two pulses and the motion during a pulse are left out. follow() gives
@@ -365,9 +373,10 @@ class Estimate:
         self.home, self.other = home, other
         self.start, self.levels, self.B_G, self.nodes, self.orbits = start, levels, B_G, nodes, None
 
-    def cycle(self, core, pump_us, shaken=0.0, pushed=0.0):
+    def cycle(self, core, pump_us, shaken=0.0, pushed=0.0, struck=None):
         """the matrix of one cycle at every node, on the row of the populations of (sublevel, level). shaken is pi^2 nu^2 S(2 nu) of the noise of the lattice depth on the axis (1/us), which moves an
-        atom by two levels, and pushed the quanta that a shaken lattice gives an atom on the axis in each us (core.level_rates.push_rate)"""
+        atom by two levels, and pushed the quanta that a shaken lattice gives an atom on the axis in each us (core.level_rates.push_rate). struck holds the collisions of an atom in each us and the shares of
+        the axial levels after one from n = 0 (core.level_rates.Estimate)"""
         N, out, period = self.levels, [], len(core.pulses[0]) * STEP_US + pump_us
         k, heat = np.arange(2, N), np.zeros((N, N))
         heat[k - 2, k] = heat[k, k - 2] = k * (k - 1) / 8
@@ -396,14 +405,17 @@ class Estimate:
                 out[-1] = out[-1] @ np.kron(np.eye(NG), expm(heat * shaken * q["p"] * period))
             if pushed:
                 out[-1] = out[-1] @ np.kron(np.eye(NG), expm(push * pushed * q["p"] ** 1.5 * period))
+            if struck:
+                to = np.array(struck[1], float)[:N]
+                out[-1] = out[-1] @ np.kron(np.eye(NG), (1 - struck[0] * period) * np.eye(N) + struck[0] * period * np.tile(to / to.sum(), (N, 1)))
         return np.array(out)
 
-    def __call__(self, pumps, pulse, pump_us, times_us=(1e3, 3e3, 7e3, 8.5e3, 1e4), shaken=0.0, pushed=0.0, **beams):
+    def __call__(self, pumps, pulse, pump_us, times_us=(1e3, 3e3, 7e3, 8.5e3, 1e4), shaken=0.0, pushed=0.0, struck=None, **beams):
         """(<n> at times_us, the share of the atoms still in the levels kept)"""
         core = Core(self.B_G, pumps, (pulse,), self.home, self.other, levels=self.levels, nodes=self.nodes, **beams)
         if self.orbits is None:
             self.orbits = visits(self.start, core.radii)
-        T, N, period = self.cycle(core, pump_us, shaken, pushed), self.levels, len(core.pulses[0]) * STEP_US + pump_us
+        T, N, period = self.cycle(core, pump_us, shaken, pushed, struck), self.levels, len(core.pulses[0]) * STEP_US + pump_us
         n, kept, ladder = np.zeros(len(times_us)), np.zeros(len(times_us)), np.tile(np.arange(N), NG)
         for w, share in zip(*self.orbits):
             q = core.sites[int(np.nonzero(share)[0][-1])]              # the atoms start at the outer turning point

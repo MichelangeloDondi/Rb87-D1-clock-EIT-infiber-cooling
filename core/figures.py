@@ -240,6 +240,23 @@ def free_scheme(ax, problem, x, ground=None, excited=None, names=None):
     return dr
 
 
+def center_scheme(ax, field_G, detuning_MHz, dark_MHz, empty_MHz):
+    """on ax the pumping light of the Raman pulses on m = 0 on the D2 line, every arrow of one width: both circular polarizations on F = 1 -> F' = 0 at the detuning given, which leave |1,0> dark, sigma- light
+    on F = 2 -> F' = 2 and sigma+ light on F = 2 -> F' = 1. dark_MHz and empty_MHz are the Rabi frequencies of the tones on F = 1 and on F = 2"""
+    from . import d1, structure, trap
+    keep = {("ground",) + g for g in structure.STATES} | {("excited",) + e for e in structure.STATES_D2 if e[0] < 3}
+    S = d1.Structure(field_G, trap.depth_MHz(), 0.0, "D2", "diagonal")
+    f = lambda F, Fe, q: np.mean([S.transition_MHz(g, e) for g in structure.STATES for e in S.excited if g[0] == F and e[0] == Fe and e[1] - g[1] in q])
+    tones = [LS.Tone("dark-state pump", f(1, 0, (1, -1)) + detuning_MHz, {1: 1.0, -1: 1.0}, dark_MHz, ((1, 1), (0, 0))), LS.Tone("F = 2 repumper", f(2, 2, (-1,)), {-1: 1.0}, empty_MHz, ((2, 0), (2, -1))),
+             LS.Tone("second probe", f(2, 1, (1,)), {1: 1.0}, 0.7 * empty_MHz, ((2, 0), (1, 1)))]          # the color of the last one stands for the second tone on F = 2
+    with LS.line("D2"):
+        lv = LS.levels(field_G, trap.depth_MHz(), keep=keep, blocks=[])
+        dr = LS.draw(ax, lv, tones, field_G, trap.depth_MHz(), one_width=True, hf_gap=0.5)
+    dr.panel_label.remove()
+    ax.spines["bottom"].set_position(("outward", 9))
+    return dr
+
+
 def manifold_scheme(problem, s, images, sources, name="fig1_scheme", internal=None, table_apart=False, annotations=None, zoom_marks=(),
                     annotation_meaning=None):
     """the figure of scheme_drawing(), saved; with table_apart the scheme without its table, whose figure is not saved. annotation_meaning

@@ -528,6 +528,8 @@ def best_content(root):
     if "37_best_scheme" in places.numbered(root):                     # both methods over the conditions of chapter 37, and with the partners that an atom has in a cloud of 1e4 atoms
         q = read("37_best_scheme", "headline.json")
         heavy.update(pulses_one=plain(q["n_10ms"]), shared_end=plain(q["shared"]["end"]), shared_stretched=plain(q["shared"]["D2 stretched"]))
+        r = next(r for r in read("37_best_scheme", "after.json")["rows"] if r["case"] == "modulators" and r["eit_us"] == 1e4)
+        heavy.update(then_before=two_figures(r["n"][0]), then_after=plain(r["n"][r["times_us"].index(200.0)]))
     return dict(heavy, best_tone="%.3f" % n["D2 tone"], best_d2_pair="%.3f" % n["D2 stretched"], best_d1="%.3f" % n["D1"], best_later="%.3f" % n["D1 laser"], best_d1_pair="%.3f" % n["D1 stretched"],
                 best_other="%.3f" % read("22_trapping_wavelength", "headline.json")["n_10ms"], best_field_d1="%.0f" % abs(read("17_stretched_pair", "final.json")["pairs"]["along"]["x"][6]))
 
@@ -687,8 +689,8 @@ PARTS = (
      "Every tone gets its own frequency and power, first in the model and then in the optics. More than one cooling channel follows.",
      ("32_free_tones", "33_aom_light", "34_cooling_channels")),
     ("Part X. Raman pulses, measurement and cooling",
-     "A thermometry whose reading does not depend on the place of the atom.",
-     ("35_repeated_pulses",)),
+     "A thermometry whose reading does not depend on the place of the atom, Raman sideband cooling, and the best scheme for each condition.",
+     ("35_repeated_pulses", "36_raman_cooling", "37_best_scheme")),
     ("Part XI. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.",
      (("The other sidebands of the EOM", "modulator_sidebands"),)),
@@ -702,7 +704,6 @@ PARTS = (
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
      (("Swapped roles of the control and the probe", "swapped_roles"),
-      ("Raman and degenerate Raman sideband cooling", "raman_sideband"),
       ("Cesium on the D1 line", "cs"),
       ("Delta-kick cooling", "delta_kick"),
       ("Comparison with free space and with other fiber experiments", "comparisons"))),
@@ -774,7 +775,7 @@ def chapters_block(root, planned_parts=False):
 MODE_PHOTO, MODE_PHOTO_10W = "6.5W__20", "10W__3"
 
 # the pages of the repository that hold the generated parts of the README content (headline_content), each holding those it marks
-ROOT_PAGES = ("README.md", "START_HERE.md", "docs/planned/README.md", "docs/CHAPTERS.md", "docs/APPARATUS.md", "docs/APPROXIMATIONS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md",
+ROOT_PAGES = ("README.md", "docs/RESULTS.md", "START_HERE.md", "docs/planned/README.md", "docs/CHAPTERS.md", "docs/APPARATUS.md", "docs/APPROXIMATIONS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md",
               "docs/APPLICATIONS.md", "docs/OPTICS.md")
 
 
@@ -1218,7 +1219,7 @@ def headline_content(root):
     if os.path.exists(os.path.join(light, "final.json")):
         v, q = polarization_values(root), O.load(light, "final.json")["lines"]["D2 tone"]
         pure, best = next(r for r in q if r["extinction_dB"] is None), next(r for r in q if r["searched"])
-        worth_values.update({k: v[k] for k in ("pol_n_d2_tone_20", "pol_rise_d2_tone_20", "pol_rise_d1_20")}, pol_design_20=rise(best["n_window"], pure["n_window"]), design_round="%.2f" % pure["n_window"])
+        worth_values.update({k: v[k] for k in ("pol_n_d2_tone_20", "pol_rise_d2_tone_20", "pol_rise_d1_20")}, pol_design_20=rise(best["n_window"], pure["n_window"]))
     values = {"done_count": number_word(len(done_chapters())), "planned_count": number_word(len(planned_pages())),
               **worth_values}
     # the model values that START_HERE.md and the pages quote in their text: the axial trap frequency of config.py, the clock field at the

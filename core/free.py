@@ -17,7 +17,8 @@ Further controls on other ground sublevels drive the same excited sublevel, and 
 
 A second probe has the other circular polarization and leaves the same ground sublevel as the probe. With the control that is there it makes a second Lambda system, through another
 excited sublevel and with another ground sublevel."""
-from dataclasses import dataclass, replace
+import copy
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
@@ -178,10 +179,12 @@ class FreeProblem(OB.OrbitProblem):
 
 @dataclass(frozen=True)
 class Condition:
-    """the start of the cloud, the extinction ratio of every beam (None for pure light) and the scatter of the field along the fiber from run to run (mG rms)"""
+    """the start of the cloud, the extinction ratio of every beam (None for pure light) and the scatter of the field along the fiber from run to run (mG rms). struck holds the collisions of an atom with the
+    partners in its site in each us and the shares of the axial levels after one from n = 0 (core.level_rates.Estimate)"""
     start: str = "default"
     extinction_dB: float = None
     scatter_mG: float = 0.0
+    struck: tuple = field(default=None, repr=False)
 
     def parts(self):
         """(phase of the impurity in degrees, error of the field in mG, weight) of the clouds whose mean is <n> under the condition. The opposite circular component of every tone has the phase 0
@@ -203,12 +206,21 @@ def problem(scheme, line, extinction_dB=None, phase_deg=0.0, error_mG=0.0):
     return _PROBLEMS[key]
 
 
+def given(scheme, line, condition, phase_deg=0.0, error_mG=0.0):
+    """the problem of a part of a condition, with the collisions of its atoms"""
+    p = problem(scheme, line, condition.extinction_dB, phase_deg, error_mG)
+    if condition.struck:
+        p = copy.copy(p)
+        p.struck = condition.struck
+    return p
+
+
 def estimate(job):
     """<n> of core.level_rates for the job (scheme, line, condition, part, x), for a pool of processes: nan for a setting that the model refuses, and at most five quanta"""
     from .level_rates import Estimate
     scheme, line, condition, (phase, error, _), x = job
     try:
-        n = Estimate(problem(scheme, line, condition.extinction_dB, phase, error), x, condition.start, **(COARSE if condition.extinction_dB else {})).mean()
+        n = Estimate(given(scheme, line, condition, phase, error), x, condition.start, **(COARSE if condition.extinction_dB else {})).mean()
         return min(float(n), 5.0)
     except (ValueError, np.linalg.LinAlgError):
         return np.nan
@@ -227,6 +239,41 @@ def search(scheme, line, x0, pool, condition=Condition(), lower=None, upper=None
     p = FreeProblem(scheme, line)
     x, value, record = evolution(lambda X: np.log(estimates(pool, scheme, line, condition, X)), x0, lower or p.lower, upper or p.upper, report=report, **options)
     return x, float(np.exp(value)), record
+
+
+GAIN = 0.07                                                        # the share by which a second search has to lower the estimate to replace a first one
+
+
+def again(pool, scheme, line, rows, lower, upper, unit, starts=(), report=print):
+    """second searches for the rows of a pair, each with a condition (start, extinction_dB, scatter_mG) and its settings x. A first search starts from the settings of pure light, and light of 10 dB can hold it
+    far above the lowest point. A second one follows for every row in impure light, and for a row under whose condition the settings of another row, or of starts, give an estimate that is lower by GAIN.
+    core.search.descent starts from the lowest of all these settings. New settings replace those of a row that they lower by GAIN, x_first keeps the first ones, and further turns follow while a row still
+    gains from another one. unit(name, inputs, compute) keeps the parts. Returns the rows with new settings"""
+    from .search import descent
+    steps, moved = FreeProblem(scheme, line).steps, []
+    for turn in range(4):
+        X, changed = [list(r["x"]) for r in rows] + [list(x) for x in starts], 0
+        for own, r in enumerate(rows):
+            c = Condition(r["start"], r["extinction_dB"], r["scatter_mG"])
+            key = "%s_%s_%g_%d" % (r["start"], r["extinction_dB"], r["scatter_mG"], turn)
+            v = unit("among_" + key, [X, repr(c)], lambda: estimates(pool, scheme, line, c, X).tolist())
+            k = int(np.nanargmin(v))
+            if v[k] > (1 - GAIN) * v[own] and (turn or c.extinction_dB is None):
+                continue
+
+            def compute():
+                x, value, record = descent(lambda points: np.log(estimates(pool, scheme, line, c, points)), X[k], lower, upper, steps)
+                return dict(x=x.tolist(), n=float(np.exp(value)), evaluations=record["evaluations"])
+            q = unit("descent_" + key, [X[k], repr(c), list(lower), list(upper)], compute)
+            better = q["n"] < (1 - GAIN) * v[own]
+            report("%s, %s dB, %g mG: %.5f, %.5f with the settings of row %d, %.5f after the descent%s" % (r["start"], r["extinction_dB"], r["scatter_mG"], v[own], v[k], k, q["n"], "" if better else ", which stays out"), flush=True)
+            if better:
+                r.update(x_first=r.get("x_first", X[own]), x=q["x"], n=q["n"])
+                moved.append(own)
+                changed += 1
+        if not changed:
+            break
+    return sorted(set(moved))
 
 
 def cloud(job):

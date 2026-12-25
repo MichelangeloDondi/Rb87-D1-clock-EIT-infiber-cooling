@@ -10,11 +10,11 @@ Cold atoms inside hollow-core fibers have shown slow light and all-optical switc
 
 ## Comparison with measured Raman sideband cooling
 
-Raman sideband cooling inside a fiber brought ⁸⁵Rb atoms in an 821 nm lattice from ⟨n⟩ = 3.3 to 0.25 in 120 cycles of pulses, at an axial frequency of 400 kHz [6]. For a thermal distribution this leaves 20 percent of the atoms outside the axial ground level.
+Raman sideband cooling inside a fiber brought ⁸⁵Rb atoms in an 821 nm lattice from ⟨n⟩ = 3.3 to 0.25 in 120 cycles of pulses, at 400 kHz [6]. For a thermal distribution this leaves 20 percent of the atoms outside the axial ground level. In the model of [chapter 36](../chapters/36_raman_cooling/README.md#tests-of-the-model) its long pulses miss the atoms away from the axis, which stay hotter than the sidebands read.
 
-The model of this study treats ⁸⁷Rb atoms in a 1064 nm lattice at 301 kHz on the axis. It predicts that 10 ms of continuous cooling bring them from ⟨n⟩ = 2.5 to <!--v:design_now-->(2.7 ± 0.1) × 10⁻²<!--/v--> on the D2 line ([chapter 13](../chapters/13_second_drive/README.md)) and to <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> on the D1 line ([chapter 10](../chapters/10_trajectories/README.md)). <!--v:design_out-->2.4<!--/v--> and 1.5 percent of the atoms are then outside the ground level. The D2 line thus aims a factor of <!--v:design_gain-->9<!--/v--> below the measured value and the D1 line an order of magnitude.
+The model of this study treats ⁸⁷Rb atoms in a 1064 nm lattice at 301 kHz on the axis. It predicts that 10 ms of continuous cooling bring them from ⟨n⟩ = 2.5 to <!--v:design_now-->(2.7 ± 0.1) × 10⁻²<!--/v--> on the D2 line ([chapter 13](../chapters/13_second_drive/README.md)) and to <!--v:c10_n10-->1.8 × 10⁻²<!--/v--> on the D1 line ([chapter 10](../chapters/10_trajectories/README.md)). <!--v:design_out-->2.4<!--/v--> and 1.5 percent of the atoms are outside the ground level. The D2 line thus aims a factor of <!--v:design_gain-->9<!--/v--> below the measured value and the D1 line an order of magnitude.
 
-This sets a computed number beside a measured one, in another isotope and lattice. The model follows the 51.7 percent of the thermal distribution that is bound in the inner core, and 97 to 98 percent of them stay trapped ([which atoms](LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)). [Raman thermometry](../chapters/15_raman_thermometry/README.md) would test the prediction for the D2 line with about <!--v:th_atoms_now-->3.6 × 10³<!--/v--> atoms in |1,−1⟩ per point of a spectrum, for a statistical uncertainty of ±<!--v:th_precision-->20<!--/v--> percent.
+The isotope and the lattice are not those of the experiment. The model follows the 51.7 percent of the thermal distribution that is bound in the inner core, and 97 to 98 percent of them stay trapped ([which atoms](LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)). [Raman thermometry](../chapters/15_raman_thermometry/README.md) would test the prediction for the D2 line with about <!--v:th_atoms_now-->3.6 × 10³<!--/v--> atoms in |1,−1⟩ per point of a spectrum, for a statistical uncertainty of ±<!--v:th_precision-->20<!--/v--> percent.
 
 ## Motional populations and spatial confinement
 
@@ -66,7 +66,7 @@ Superradiance and subradiance along a waveguide depend on the axial positions of
 
 ### Quantum gases and interferometers in the guided mode
 
-In free space a quantum gas formed in less than 10 ms, starting with EIT cooling in a lattice [10]. The axial motion would start here below the occupation of 0.17 reached there. The radial motion remains, which has been cooled to about 1 µK inside a fiber [7]. For guided interferometers [3, 7] the best start is the question of the [planned chapter on delta-kick cooling](planned/44_delta_kick.md).
+In free space a quantum gas formed in less than 10 ms, starting with EIT cooling in a lattice [10]. The axial motion would start here below the occupation of 0.17 reached there. The radial motion remains, which has been cooled to about 1 µK inside a fiber [7]. For guided interferometers [3, 7] the best start is the question of the [planned chapter on delta-kick cooling](planned/45_delta_kick.md).
 
 ## Transfer to other trapping geometries
 

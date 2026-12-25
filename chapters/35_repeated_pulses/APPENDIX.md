@@ -1,7 +1,7 @@
 # Appendix 35. The apparatus and the analysis
 
 <!-- begin nav -->
-[← 34. Two and three cooling channels](../34_cooling_channels/README.md) · [35. Raman thermometry by repeated pulses](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 34. Two and three cooling channels](../34_cooling_channels/README.md) · [35. Raman thermometry by repeated pulses](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [36. Raman sideband cooling of the same cloud →](../36_raman_cooling/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

@@ -97,7 +97,7 @@ Impure polarizations cost a factor of <!--v:op_ext_present-->3.0<!--/v--> withou
 
 ## Open questions for the cloud
 
-Two planned chapters carry the rest of this page to the moving cloud. [The other sidebands of the EOM](planned/36_modulator_sidebands.md) adds the lines of the EOM with their phases. [Probe and control separated before the fiber](../chapters/32_free_tones/README.md) compares other ways to separate the two beams.
+Two planned chapters carry the rest of this page to the moving cloud. [The other sidebands of the EOM](planned/38_modulator_sidebands.md) adds the lines of the EOM with their phases. [Probe and control separated before the fiber](../chapters/32_free_tones/README.md) compares other ways to separate the two beams.
 
 ## Reproduction
 

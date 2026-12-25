@@ -91,8 +91,8 @@ def _job(args):
 
 
 def summary(cld, res, times):
-    """the numbers of one setting from the joined batches"""
-    k = TR.at_10ms(times)
+    """the numbers of one setting from the joined batches, at 10 ms or at the end of a shorter run"""
+    k = TR.at_10ms(times) if times[-1] >= TR.AFTER_US else len(times) - 1
     mean, sem, kept = TR.stratified(res["n"], cld.atom, cld.weights, cld.counts)
     per = cld.weights[cld.atom] / cld.counts[cld.atom]
     P0, P0_sem, _ = TR.stratified(res["P0"][None, :], cld.atom, cld.weights, cld.counts)

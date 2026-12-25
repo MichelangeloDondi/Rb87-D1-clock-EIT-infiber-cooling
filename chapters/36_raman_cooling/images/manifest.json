@@ -1,0 +1,31 @@
+{
+ "fig1_cycle": {
+  "../results/final.json": "20529d9a6857640e6d05db28a4ddbcb84812ca0b57fb3e1fde3c6a5de5967ae4"
+ },
+ "fig2_tests": {
+  "../results/measured.json": "47f9dda9a654c4b9bc4da0cdceae3e2131c8161bc3d9ce48b873c54ba2e0ee7b",
+  "../results/motion.json": "8de5d556f775b54dc4920fe0e6a424321901691e3cc8be0ad1c46814ba8a5c08",
+  "../results/published.json": "d3a7a13e3d958bbd61e035b26ea115d9e1f8ba480c39066d6ac836e9bd76718b",
+  "../results/whole.json": "90e17f78335638a7c787a089eb5c33e159d875327862867db4321ab6c1a41538"
+ },
+ "fig3_time": {
+  "../../18_initial_temperature/results/starts.json": "c4448252c4e6245db216f715fe66454b019b9e64a19cfc5a2d67e5f650fc51ad",
+  "../results/final.json": "20529d9a6857640e6d05db28a4ddbcb84812ca0b57fb3e1fde3c6a5de5967ae4"
+ },
+ "fig4_across": {
+  "../results/across.json": "2e2fc81141e3dd769c0db2dc4f9ea6294f8b5ab82ac5a2b1ec805033d24f6da6",
+  "../results/remaining.json": "3ef7adfb71f4738b4fe6e1b3c251e3c4af41d1f4ae8b921588cf48963ac4ce08"
+ },
+ "fig5_pairs": {
+  "../results/pairs.json": "8d9cb41088b8b8622f6d8219961469b44dea7024d36e7ac36407f5c8167a013b"
+ },
+ "fig6_errors": {
+  "../results/errors.json": "b15db3815352593b46b5a07db931a7282a38c7736be3602d5cae21269426a408"
+ },
+ "figv1_whole": {
+  "../results/whole.json": "90e17f78335638a7c787a089eb5c33e159d875327862867db4321ab6c1a41538"
+ },
+ "figv2_published": {
+  "../results/published.json": "d3a7a13e3d958bbd61e035b26ea115d9e1f8ba480c39066d6ac836e9bd76718b"
+ }
+}

@@ -869,6 +869,24 @@ def _pulse_train(ax):
         ax.plot([0.03, 0.97], [y, y], color=GRAY, lw=0.8)
 
 
+def _raman(ax):
+    """a Raman pulse down one level of the well and the light that pumps the atom back"""
+    x = np.linspace(-1, 1, 100)
+    for c in (0.27, 0.73):
+        ax.plot(c + 0.20 * x, 0.12 + 0.62 * x ** 2 + (0.18 if c > 0.5 else 0.0), color=GRAY, lw=1.1)
+    _levels(ax, 0.26, (0.27,), 0.09)
+    _levels(ax, 0.50, (0.27,), 0.13)
+    _levels(ax, 0.44, (0.73,), 0.09)
+    _go(ax, (0.33, 0.50), (0.68, 0.46), "#882255", 1.6)
+    _go(ax, (0.70, 0.42), (0.36, 0.27), style.COLOR["dark-state pump"], 1.4)
+
+
+def _regions(ax):
+    """a map whose fields have the color of the best scheme"""
+    c = {"a": style.OKABE_ITO["blue"], "b": style.OKABE_ITO["vermilion"], "c": style.OKABE_ITO["bluish_green"]}
+    for i, row in enumerate(("aabb", "abbb", "acbb", "cccc")):
+        for j, k in enumerate(row):
+            ax.add_patch(Rectangle((0.08 + 0.215 * j, 0.08 + 0.215 * i), 0.195, 0.195, fc=c[k], ec="none", alpha=0.8))
 
 
 ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
@@ -876,7 +894,7 @@ ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _m
          "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature,
          "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti, "trapping_wavelength": _wavelength, "density": _shared_site, "tolerances": _knobs,
          "lp02_lattice": _lobe, "optical_depth": _thick, "dark_states": _standing, "lattice_map": _lattice_map, "field_noise": _field_noise, "thermometry_claims": _reading, "rubidium85": _heavier, "three_starts": _three_starts,
-         "free_tones": _free_tones, "aom_light": _two_arms, "cooling_channels": _channels, "repeated_pulses": _pulse_train}
+         "free_tones": _free_tones, "aom_light": _two_arms, "cooling_channels": _channels, "repeated_pulses": _pulse_train, "raman_cooling": _raman, "best_scheme": _regions}
 TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
@@ -884,7 +902,7 @@ TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\n
           "transport": "loading and\ntransport", "anti_trapping": "anti-trapped\nexcited state", "trapping_wavelength": "the trapping\nwavelength", "density": "atomic\ndensity", "tolerances": "tolerances\nand tuning",
           "lp02_lattice": "lattice in\nLP$_{02}$", "optical_depth": "an optically\nthick cloud",
           "dark_states": "dark states,\nstanding wave", "lattice_map": "map of the\nlattice", "field_noise": "noise of the\nmagnetic field", "thermometry_claims": "thermometry in\nimpure light", "rubidium85": "the isotope\n⁸⁵Rb", "free_tones": "every tone\nfree", "aom_light": "light from\nAOMs alone", "cooling_channels": "two and three\nchannels",
-          "repeated_pulses": "repeated\nRaman pulses", "three_starts": "three initial\ntemperatures"}
+          "repeated_pulses": "repeated\nRaman pulses", "raman_cooling": "Raman sideband\ncooling", "best_scheme": "the best\nscheme", "three_starts": "three initial\ntemperatures"}
 
 def chapters_figure(root):
     """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row, the moving cloud in the second,
@@ -1180,7 +1198,7 @@ def results_figure(root):
     ax.set_xticks(ticks, ["%g" % v for v in ticks])
     ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
     ax.spines["left"].set_visible(False)
-    for k, label in enumerate(("atoms in\nthe state",) + ADDED + ("level",)):
+    for k, label in enumerate(("atoms\nin state",) + ADDED + ("level",)):
         bx.text(at[k], -0.62, label, ha="center", va="bottom", fontsize=style.TEXT_MIN_PT, linespacing=1.05)
     bx.set(xlim=(-0.6, 7.6), ylim=(len(names) - 0.5, -0.5), xticks=[], yticks=[])
     bx.set_axis_off()

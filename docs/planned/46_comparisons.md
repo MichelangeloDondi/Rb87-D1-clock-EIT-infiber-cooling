@@ -1,4 +1,4 @@
-# 45. Comparison with free space and with other fiber experiments
+# 46. Comparison with free space and with other fiber experiments
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
@@ -8,7 +8,7 @@ How do the predictions of this design compare with EIT cooling in free space, an
 
 ![The predicted clouds after 10 ms of cooling](../../images/clouds.png)
 
-*__Fig. 12 of the [README](../../README.md#predicted-clouds). The predicted clouds after 10 ms of cooling.__ (a) ⟨n⟩ of all the atoms and the reading of the Raman pulse. (b) The share of the atoms of the start that end trapped in the axial ground level.*
+*__Fig. 12 of the [README](../RESULTS.md#predicted-clouds). The predicted clouds after 10 ms of cooling.__ (a) ⟨n⟩ of all the atoms and the reading of the Raman pulse. (b) The share of the atoms of the start that end trapped in the axial ground level.*
 
 ## Physical model
 

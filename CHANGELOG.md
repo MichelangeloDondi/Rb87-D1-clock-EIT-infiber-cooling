@@ -2,6 +2,15 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.0.0
+
+Chapter 36 cools the same clouds with Raman pulses. Its model is tested on the spectra of a published experiment, on the whole density matrix of one atom and on wave functions in three dimensions. Chapter 37 compares EIT cooling and Raman pulses with settings of their own under 45 conditions, in laboratories with errors, with several atoms in a site and beside published experiments. The first page now opens with these results. The results of every EIT configuration stand in [docs/RESULTS.md](docs/RESULTS.md). Second searches in chapter 32 lower ⟨n⟩ in impure light, and the stretched pair of the D2 line is now the better one at 10 dB as well.
+
+| ⟨n⟩ with free tones ([chapter 32](chapters/32_free_tones/README.md)) | 1.18.0 | 2.0.0 |
+|---|---|---|
+| ⁸⁷Rb, D1 line, clock pair, 10 dB | 0.071 | 0.044 |
+| ⁸⁷Rb, D2 line, stretched pair, 10 dB | 0.045 | 0.014 |
+
 ## 1.18.0
 
 Chapter 35 repeats the Raman pulses until every atom above the axial ground level is counted, at every distance from the axis alike. With 10⁵ atoms the train states ⟨n⟩ of the design to build now within 6 percent, against 15 percent for the ratio of the sidebands. The page also gives the Raman beams for cooling light that returns through the fiber.

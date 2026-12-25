@@ -22,7 +22,7 @@ With w the radius at the molasses the atoms would arrive at about <!--v:T_ax-->2
 
 Inside the fiber the lattice is the guided J₀² mode of the same radius, whose radial curvature is smaller. The same compression then gives about <!--v:T_ax_mode-->26<!--/v--> µK axially and <!--v:T_rad_mode-->153<!--/v--> µK radially (`loading` in [`core/trap.py`](../core/trap.py)). Neither estimate includes the finite depth of the lattice at the molasses, which captures the coldest atoms alone. The trajectories of [chapter 20](../chapters/20_transport/README.md) include it and give about <!--v:tr_r-->100<!--/v--> µK radially and <!--v:tr_z-->17<!--/v--> µK axially. The chapters start from 200/30 µK (radial/axial) by default, and chapters 1 to 7 also from 100/15 and 400/60 µK.
 
-[Fig. 3b of the README](../README.md#apparatus) draws the molasses, the fiber tip and the lattice beams to scale.
+[Fig. 3b of the README](../README.md#what-i-built-for-this-experiment) draws the molasses, the fiber tip and the lattice beams to scale.
 
 In the fiber the axial trap frequency is ω_z/2π = <!--v:omega_z-->301.2<!--/v--> kHz and the radial one ω_r/2π = <!--v:omega_r-->3.33<!--/v--> kHz. The Lamb–Dicke parameter of a 795 nm photon along the axis is η = <!--v:eta-->0.110<!--/v-->. A cloud at 200/30 µK holds ⟨n⟩ = <!--v:nbar_z-->1.7<!--/v--> axial quanta and about <!--v:nbar_r-->1252<!--/v--> radial ones. Radially it is far from the Lamb–Dicke regime, and this study cools the axial motion only. Our group is also studying radial cooling with the control beam in the LP11 and LP21 modes of the fiber. The low radial frequency is one of its challenges.
 

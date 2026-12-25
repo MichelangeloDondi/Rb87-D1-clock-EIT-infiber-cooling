@@ -38,7 +38,7 @@ for the orbits of [chapter 9](../09_radial_motion/README.md) with their thermal 
 
 ## B. The search
 
-Each search begins from one or two sets of settings, the best ones of coarser searches. Every round draws at least 24 settings from a normal distribution and moves its mean and its shape toward the better half [1]. It ends when 20 rounds lower ⟨n⟩ by less than half a percent, and after 80 rounds at most. For another purity, field or start the search begins from the settings of pure light. A field that scatters enters as the mean over the five nodes of Gauss and Hermite, and impure light as the mean over the phases 0 and 180° of the opposite component.
+Each search begins from one or two sets of settings, the best ones of coarser searches. Every round draws at least 24 settings from a normal distribution and moves its mean and its shape toward the better half [1]. It ends when 20 rounds lower ⟨n⟩ by less than half a percent, and after 80 rounds at most. For another purity, field or start the search begins from the settings of pure light. Light of 10 dB can hold it in a valley above the lowest one. A second search therefore follows in impure light, from the lowest of the settings of every condition, and for the stretched pair also from two settings close to 50 G. A field that scatters enters as the mean over the five nodes of Gauss and Hermite, and impure light as the mean over the phases 0 and 180° of the opposite component.
 
 ## C. The settings
 

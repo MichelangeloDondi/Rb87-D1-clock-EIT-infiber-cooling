@@ -2,7 +2,9 @@
 
     python run.py search     results/searches.json    for every pair, line and isotope the settings of the free tones in pure light and a steady field, searched with the estimate of core.level_rates
     python run.py conditions results/conditions.json  the best pair of each kind searched again for each start, extinction ratio and scatter of the field
+    python run.py again      results/conditions.json  a second search for impure light, from the lowest of the settings of every condition of the pair
     python run.py clouds     results/clouds.json      the moving clouds of core.ensemble at all these settings
+    python run.py polish     results/polished.json    one pair searched further from its settings with the moving clouds themselves, for a pair whose clouds end far above the estimate, as polish:D2_stretched
     python run.py freedoms   results/freedoms.json    the clock pair of the D2 line in 87Rb from the light of one laser with its modulators to free light, one freedom after the other
     python run.py powers     results/powers.json      the estimate against the power of each tone and the two-photon detuning, and clouds with one tone stronger or weaker by 20 percent, or by 5 and 10 percent
     python run.py other      results/other.json       the same and the cloud for the clock pair of the D2 line through the other excited level
@@ -126,6 +128,67 @@ def conditions(only=None):
                     r = found(pool, line, case.split(" ", 1)[1], q[case]["x"], c, "condition_%s" % tag(case, c), population=POPULATION["condition"], rounds=ROUNDS["condition"], width=0.06, patience=10, tol=0.01)
                     rows.append(dict(start=c.start, extinction_dB=c.extinction_dB, scatter_mG=c.scatter_mG, x=r["x"], n=r["n"]))
                     save("conditions.json", {case: rows})
+
+
+# further starts of the second searches of a pair: two for light of 10 dB, at the bound of the field and with the repumper far from its transition, and two for pure light
+FAR = {"87": {"D2 stretched": [[1.71, -1.31, 14.0, -28.9, -50.0, -2.6, -0.51, -141.0, -0.18], [1.68, -1.07, 72.0, 11.0, -50.0, -8.5, -0.20, -82.0, -0.14],
+                               [1.71, -1.21, 31.44, 20.87, -29.9, -53.98, -0.66, -12.86, 0.4], [1.52, -0.83, 97.55, 44.5, -22.37, -57.37, -0.25, -5.11, 0.55]]}}
+
+
+def again(only=None):
+    """the second searches of core.free.again for the rows of the stage conditions"""
+    q = O.load(RESULTS, "conditions.json")[ISOTOPE]
+    with Pool(WORKERS) as pool:
+        for case, rows in q.items():
+            line, name = case.split(" ", 1)
+            if only is None or case.startswith(only):
+                print(case, flush=True)
+                F.again(pool, SCHEMES[name], line, rows, *bounds(line, name), lambda key, inputs, compute: keep.unit(UNITS, "%s_%s" % (tag(case), key), inputs + [RADII], compute), FAR.get(ISOTOPE, {}).get(case, []))
+                save("conditions.json", {case: rows})
+
+
+POLISH_ROUNDS, POLISH_COUNT, POLISH_CLOUDS = 5, 550, 2             # the rounds, the trajectories of a cloud and the clouds of each setting
+
+
+def _polished(job):
+    """ln <n> of one moving cloud of POLISH_COUNT trajectories, with the same atoms and random numbers for every setting"""
+    scheme, line, x, k = job
+    try:
+        return float(np.log(F.cloud((scheme, line, F.Condition(), F.Condition().parts()[0], x, POLISH_COUNT, "polish %d" % k, EN.FAST_TENSOR))["n_window"]))
+    except (ValueError, np.linalg.LinAlgError):
+        return np.nan
+
+
+def polish(only):
+    """rounds of steps in every setting and of two joint steps to the lowest points of the parabolas through them. The steps halve when no point lies lower by 2 percent"""
+    line, name = only.split(" ", 1)
+    x, (lower, upper) = np.array(O.load(RESULTS, "conditions.json")[ISOTOPE][only][0]["x"], float), (np.array(b, float) for b in bounds(line, name))
+    step, path = np.array(F.FreeProblem(SCHEMES[name], line).steps, float), []
+    with Pool(WORKERS) as pool:
+        def values(points, key):
+            points = [np.clip(p, lower, upper).tolist() for p in points]
+            v = keep.unit(UNITS, "polish_%s_%s" % (tag(only), key), [points, POLISH_COUNT, POLISH_CLOUDS], lambda: pool.map(_polished, [(SCHEMES[name], line, p, k) for p in points for k in range(POLISH_CLOUDS)], chunksize=1))
+            return points, np.reshape(np.array(v, float), (len(points), POLISH_CLOUDS)).mean(axis=1)
+        for k in range(POLISH_ROUNDS):
+            points, v = values([x] + [x + s * step * e for e in np.eye(len(x)) for s in (-1, 1)], "%d_a" % k)
+            v, d = np.where(np.isfinite(v), v, 3.0), np.zeros(len(x))
+            for i in range(len(x)):
+                a, b, c = v[1 + 2 * i], v[0], v[2 + 2 * i]
+                bend = a + c - 2 * b
+                d[i] = np.clip(0.5 * (a - c) / bend, -1.5, 1.5) if bend > 0 else (1.5 if c < a else -1.5)
+            more, w = values([x + f * d * step for f in (1.0, 0.7, 0.4)], "%d_b" % k)
+            points, v = points + more, np.concatenate([v, np.where(np.isfinite(w), w, 3.0)])
+            best = int(np.argmin(v))
+            path.append(dict(x=points[best], n=float(np.exp(v[best])), start=float(np.exp(v[0])), steps=step.tolist()))
+            print(only, "round %d: %.4f from %.4f" % (k, path[-1]["n"], path[-1]["start"]), np.round(points[best], 3).tolist(), flush=True)
+            if v[best] > v[0] - 0.02:
+                step = 0.5 * step
+            x = np.array(points[best])
+        jobs = [(SCHEMES[name], line, F.Condition(), F.Condition().parts()[0], x.tolist(), COUNT, "free tones" + " %d" % s * (s > 0), EN.FAST_TENSOR) for s in range(CLOUDS["best"])]
+        got = pool.map(F.cloud, jobs, chunksize=1)
+    row = dict(start="default", extinction_dB=None, scatter_mG=0.0, x=x.tolist(), **F.mean_cloud(F.Condition().parts(), [got]))
+    print(only, "%.4f +- %.4f after the search with clouds" % (row["n_window"], row["sem_window"]), flush=True)
+    save("polished.json", {only: dict(path=path, cloud=row)})
 
 
 def clouds(only=None):
@@ -382,13 +445,13 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem_window"], P0_10ms=q["P0"], start="default", what="D2 line, clock pair with free tones"))
 
 
-STAGES = dict(search=search, conditions=conditions, clouds=clouds, freedoms=freedoms, powers=powers, other=lambda: powers(True), retuned=retuned, robust=robust, atoms=atoms, across=across, numerics=numerics, headline=headline)
-BOTH = ("search", "conditions", "clouds")                          # the stages that run for both isotopes
+STAGES = dict(search=search, conditions=conditions, again=again, clouds=clouds, polish=polish, freedoms=freedoms, powers=powers, other=lambda: powers(True), retuned=retuned, robust=robust, atoms=atoms, across=across, numerics=numerics, headline=headline)
+BOTH = ("search", "conditions", "again", "clouds")                          # the stages that run for both isotopes
 
 if __name__ == "__main__":
     if len(sys.argv) == 1:                                         # both isotopes, each in processes of its own
         for isotope in ("87", "85"):
-            subprocess.run([sys.executable, os.path.abspath(__file__), *(STAGES if isotope == "87" else BOTH)], env=dict(os.environ, RUN_ISOTOPE=isotope), check=True)
+            subprocess.run([sys.executable, os.path.abspath(__file__), *([s for s in STAGES if s != "polish"] if isotope == "87" else BOTH)], env=dict(os.environ, RUN_ISOTOPE=isotope), check=True)
     for name in sys.argv[1:]:
         print(name, ISOTOPE, flush=True)
         name, _, arg = name.partition(":")

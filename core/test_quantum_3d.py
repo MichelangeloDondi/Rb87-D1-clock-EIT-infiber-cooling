@@ -1,0 +1,28 @@
+"""The atom whose whole motion is a wave function (core.quantum_3d): its radial states against the oscillator of the core, their orthogonality, and an atom in the dark state under the pulses of chapter 36:
+python core/test_quantum_3d.py"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import numpy as np                                                 # noqa: E402
+from core import constants as C, free as F, orbits as OB, quantum_3d as Q3, raman_cooling as RC, raman_schemes as RS, trap          # noqa: E402
+from core.checks import finish, report                             # noqa: E402
+
+x, c = [233.7, 17.4, 209.4, 2.0, 1.324, 0.151, -11.2], F.Condition()          # the pulses on |1,-1> of chapter 36: detuning, length, peak, pumping
+core = RC.Core(RS.FIELD_G, RS.light("end", x, c), (RS.pulse("end", x, c, 0.0),), *RS.SCHEMES["end"]["pair"], levels=16, nodes=80)
+site = Q3.Site(core)
+curve = 2e6 * np.pi * trap.depth_MHz() * float(-2 * (trap.profile(0.05) - 1) / 0.05 ** 2)          # V'' / hbar on the axis (1/s um^2), from the depth and the profile of the mode
+omega = float(np.sqrt(curve * 1e12 * C.HBAR / C.MASS)) * 1e-6      # rad/us, of an atom in the axial ground level near the axis
+zero = float(site.zero[0])
+for L in (1, 7):                                                   # the lowest states of the angular momentum L of an oscillator: omega (2k + L + 1). follow takes L = 1 in place of 0
+    e, B, first, last = site.basis(L, zero, zero + 14 * omega, 0)
+    expected = zero + omega * (2 * np.arange(3) + L + 1)
+    report("the lowest radial states of L = %d are those of an oscillator within 5 percent of its quantum" % L, np.abs(e[:3] - expected).max() < 0.05 * omega * (L + 5),
+           "from %s, expected %s quanta" % (np.round((e[:3] - zero) / omega, 2).tolist(), np.round((expected - zero) / omega, 2).tolist()))
+    report("they are orthogonal on the points of the wave function (L = %d)" % L, np.abs(B.T @ B - np.eye(len(e))).max() < 0.02, "largest overlap %.1e" % np.abs(B.T @ B - np.eye(len(e))).max())
+cycle, speed = [("pulse", 0), ("pump", x[3])], np.sqrt(2 * 200.0 / OB.KIN)
+rows = [Q3.follow(site, cycle, np.array([6.0, 0.0]), np.array([0.0, 0.6 * speed]), 0, (200.0,), k) for k in range(2)]
+report("an atom of n = 0 stays there under the pulses", all(q["n"][0] < 0.01 for q in rows), "<n> after 0.2 ms: %s, photons %s" % (["%.1e" % q["n"][0] for q in rows], [q["photons"] for q in rows]))
+hot = Q3.follow(site, cycle, np.array([6.0, 0.0]), np.array([0.0, 0.6 * speed]), 2, (200.0,), 3)
+report("the energy windows keep the state of an atom that starts in n = 2", hot["cut"] < 0.01, "cut %.1e, <n> = %.2f after 0.2 ms and %d photons" % (hot["cut"], hot["n"][0], hot["photons"]))
+finish()

@@ -231,6 +231,7 @@ class Estimate:
         self.b = mean(b * self.down[:, 0] / dark) / np.maximum(self.cooling[:, 0], 1e-12)
         self.pushed = 0.0                                                    # the quanta that the shaking of the lattice along the fiber gives an atom on the axis in each us (push_rate), which a caller may set
         self.depth, self.shaken = mean(p), 0.0                               # the mean depth of the lattice on the orbit, and pi^2 nu^2 S(2 nu) of its noise on the axis (1/us), which a caller may set
+        self.struck = getattr(problem, "struck", None)                       # the collisions with the partners in the site: their number in each us, and the shares of the axial levels after one from n = 0
         T = par.STARTS[start][1]
         self.n0 = mean(np.minimum(1 / np.expm1(d1.TWO_PI * 1e-3 * trap.axial_frequency_kHz() * np.sqrt(p) / (KB_OVER_HBAR * T)), 12.0))
 
@@ -257,6 +258,11 @@ class Estimate:
             for chain in (0, LEVELS):
                 flow(chain + n, chain + n - 1, self.pushed * self.depth[o] ** 1.5 * n)
                 flow(chain + n - 1, chain + n, self.pushed * self.depth[o] ** 1.5 * n)
+        if self.struck:                                                     # most atoms are in n = 0 when a collision counts, so that every level takes the shares of n = 0
+            rate, to = self.struck[0], np.array(self.struck[1], float)[:LEVELS]
+            for chain in (0, LEVELS):
+                for k in range(LEVELS):
+                    flow(chain + k, chain + m, rate * to[k] / to.sum())
         return A
 
     def levels(self, times_us, kept=LEVELS):

@@ -28,6 +28,7 @@ if K == 0:
 NAMES = ["detuning of the pulse (kHz)", "length of the pulse (us)", "peak Rabi frequency (kHz)", "pumping time (us)", "log10 Rabi frequency on the upper ground level (MHz)", "log10 Rabi frequency on the lower ground level (MHz)"]
 LOWER, UPPER = [60.0, 6.0, 10.0, 2.0, 0.0, -1.3], [420.0, 60.0, 400.0, 30.0, 1.8, 1.6]
 CONDITIONS = [F.Condition(s) for s in ("default", "colder", "hotter")] + [F.Condition(extinction_dB=v) for v in (20.0, 10.0)] + [F.Condition(scatter_mG=v) for v in (10.0, 20.0, 50.0, 100.0)]
+SHARED_LEVELS = 24                                                 # the axial levels with several atoms in a site, since a collision gives several quanta (chapter 23)
 _ESTIMATES = {}
 
 
@@ -83,13 +84,14 @@ def bounds(name):
 def estimate(job):
     """<n> of core.raman_cooling.Estimate for the job (name, condition, error of the field in mG, settings), at most five quanta, and nan for settings that the model refuses"""
     name, condition, error, x = job
-    key = (name, condition.start)
+    levels = max(LEVELS[condition.start], SHARED_LEVELS) if condition.struck else LEVELS[condition.start]
+    key = (name, condition.start, levels)
     with tilted(name) as field:
         if key not in _ESTIMATES:
-            _ESTIMATES[key] = RC.Estimate(condition.start, LEVELS[condition.start], field, home=SCHEMES[name]["pair"][0], other=SCHEMES[name]["pair"][1])
+            _ESTIMATES[key] = RC.Estimate(condition.start, levels, field, home=SCHEMES[name]["pair"][0], other=SCHEMES[name]["pair"][1])
         try:
             q = pulse(name, x, condition, error)
-            n, _ = _ESTIMATES[key](light(name, x, condition), q, x[3], (7e3, 8.5e3, 1e4), **beams(q))
+            n, _ = _ESTIMATES[key](light(name, x, condition), q, x[3], (7e3, 8.5e3, 1e4), struck=condition.struck, **beams(q))
             return min(float(np.mean(n)), 5.0)
         except (ValueError, np.linalg.LinAlgError):
             return np.nan

@@ -1,4 +1,4 @@
-# 38. Flat profiles of both cooling beams
+# 40. Flat profiles of both cooling beams
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 
@@ -18,8 +18,8 @@ The last is the cooling rate on the narrow resonance, [Eq. (T.28)](../../theory/
 
 ## Numerical protocol
 
-The base is the model of Part IV. Both cooling beams take the flat profile of [Flat profile of one cooling beam](37_flat_one_beam.md) and the lattice the LP01 mode. The result is compared with the base and with the better case of that chapter. The search starts at the optimum of that case. It reports ⟨n⟩ after 10 ms and 1 − P₀. It also reports the fraction of atoms lost and the spread of the offset ε(r) across the cloud. Finally it reports the tolerance to a difference in size or centering between the two flat beams. Two limits test the code. For an atom on the axis, with the flat beams normalized to the intensities of the base there, it must reproduce the base. With the lattice made uniform as well, frozen atoms at every radius must cool as one atom on the axis at the same depth.
+The base is the model of Part IV. Both cooling beams take the flat profile of [Flat profile of one cooling beam](39_flat_one_beam.md) and the lattice the LP01 mode. The result is compared with the base and with the better case of that chapter. The search starts at the optimum of that case. It reports ⟨n⟩ after 10 ms and 1 − P₀. It also reports the fraction of atoms lost and the spread of the offset ε(r) across the cloud. Finally it reports the tolerance to a difference in size or centering between the two flat beams. Two limits test the code. For an atom on the axis, with the flat beams normalized to the intensities of the base there, it must reproduce the base. With the lattice made uniform as well, frozen atoms at every radius must cool as one atom on the axis at the same depth.
 
 ## Experimental decision
 
-Whether the gain justifies shaping both launches. Also how much of the remaining gap belongs to the lattice, the question of [Flat lattice](39_flat_lattice.md). The test is ⟨n⟩ against the launches of both beams. It also reads the width of the red motional sideband, which the spread of ω_z across the cloud broadens. The cost is a shaped and stable launch for each beam, with the near-field images that verify it.
+Whether the gain justifies shaping both launches. Also how much of the remaining gap belongs to the lattice, the question of [Flat lattice](41_flat_lattice.md). The test is ⟨n⟩ against the launches of both beams. It also reads the width of the red motional sideband, which the spread of ω_z across the cloud broadens. The cost is a shaped and stable launch for each beam, with the near-field images that verify it.

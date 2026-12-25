@@ -72,6 +72,32 @@ The part after the colon restricts a stage to one initial temperature: default, 
 git checkout -- chapters/02_lattice_motion/
 ```
 
+## On a cluster
+
+The searches and the clouds of chapters 32 to 37 suit one node of a cluster. A job file for SLURM takes the folder of a chapter and its stages:
+
+```bash
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=56
+#SBATCH --mem-per-cpu=2G
+#SBATCH --time=08:00:00
+#SBATCH --output=%x_%j.out
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg PYTHONDONTWRITEBYTECODE=1
+export RUN_WORKERS=$SLURM_CPUS_PER_TASK RUN_ISOTOPE=${ISOTOPE:-87}
+cd "$SLURM_SUBMIT_DIR/chapters/$1" || exit 1
+for stage in "${@:2}"; do "$SLURM_SUBMIT_DIR/.venv/bin/python" -u run.py "$stage"; done
+```
+
+It starts from the root of the clone:
+
+```bash
+sbatch --job-name=clouds job.slurm 32_free_tones clouds
+```
+
+Each search and each cloud is stored in `units/` when it ends. A job that reaches its time limit therefore resumes there when it is submitted again. On 56 processors the clouds of chapter 32 take about 20 minutes, a search for one of its pairs 45 minutes and the pulses of chapter 36 under nine conditions 45 minutes. The longest stage is `light` of chapter 37 with several hours.
+
 ## Figures, pages and settings
 
 The figures and the generated numbers of the README and of the pages in `docs/` come from the stored results through [`core/figures.py`](../core/figures.py) and [`core/pages.py`](../core/pages.py). Every chapter's `plots.py` calls `core.pages.sync_all` after drawing its own figures. It rewrites the generated parts of the README and `START_HERE.md`, of `DESIGN.md` and `INDEX.md` and of the pages in `docs/`. It also redraws the figures of the repository in `images/`. A `plots.py` run takes under a minute. The figures of the fiber photographs come from [`tools/fiber_figures.py`](../tools/fiber_figures.py), and the fringe filter of the photographs is [`tools/fringe_filter.py`](../tools/fringe_filter.py). The searches and figures of [the optics on the fiber axis](OPTICS.md#reproduction) come from [`tools/optics.py`](../tools/optics.py). That page gives the time of each search.

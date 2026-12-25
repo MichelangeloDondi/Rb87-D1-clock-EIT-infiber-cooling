@@ -1,7 +1,7 @@
 # 35. Raman thermometry by repeated pulses
 
 <!-- begin nav -->
-[← 34. Two and three cooling channels](../34_cooling_channels/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 34. Two and three cooling channels](../34_cooling_channels/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [36. Raman sideband cooling of the same cloud →](../36_raman_cooling/README.md)
 <!-- end nav -->
 
 The Raman pulse of [chapter 15](../15_raman_thermometry/README.md) reads the atoms near the axis better than the others, and these are colder. Its reading has to be multiplied by a factor from the model of the cooling ([chapter 30](../30_thermometry_claims/README.md)). This chapter repeats the pulses until nearly every atom above the axial ground level has changed its hyperfine level. The count of these atoms then depends neither on the distance from the axis nor on the axial level.
