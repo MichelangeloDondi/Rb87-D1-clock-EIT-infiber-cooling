@@ -69,7 +69,8 @@ def _job(args):
     """one batch of one setting, reduced to what the summary needs"""
     p, x, numerics, pos, vel, levels, times, seeds, states = args
     t = time.process_time()
-    sites = TR.sites_for(p, x, numerics["nodes"], numerics["levels"], numerics["step_us"])
+    make = p.sites if hasattr(p, "sites") else lambda *args: TR.sites_for(p, *args)          # light that changes during the cooling (core.ramps)
+    sites = make(x, numerics["nodes"], numerics["levels"], numerics["step_us"])
     partners = getattr(p, "partners", None)                    # the atoms that share each site (core.collisions.Partners)
     sites.collisions = Collisions(partners, seeds[0]) if partners is not None else None
     scale = getattr(p, "lattice_photons", 0.0)                 # the photons scattered from the lattice, at scale times their rate (core.lattice_photons)

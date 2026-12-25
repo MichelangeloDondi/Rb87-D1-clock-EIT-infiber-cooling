@@ -10,13 +10,16 @@
  "budget": {
   "../chapters/13_second_drive/results/field.json": "cf9c208a96f6a81289ca2f732776858d4c156b2ca0f3b3220451c5eb9d431a2a",
   "../chapters/13_second_drive/results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04",
+  "../chapters/14_polarization/results/pump.json": "9573fe6b3d76f94962e101ae1c2a8d173048f3b9882bb80ef2f214e1a89b984b",
   "../chapters/16_light_powers/results/light.json": "665f775091a433066317dee4aef7eed318c46214e0d7a651bb1304060553bd8b",
-  "../chapters/17_stretched_pair/results/own.json": "e3da151e4ddb19ef5a746bff3da77f245b2c49941c0b330d8a443bc2113327b4",
+  "../chapters/17_stretched_pair/results/own.json": "7b37404cdc93553d81f445c5c9dc0eaec3a8d76f285cde820d3ca7484fee4f59",
   "../chapters/19_guided_mode/results/searched.json": "80e7ba28c22aaca557d46882cd13b22c6ba061534f2def7eaf61bf4bd90a4a05",
   "../chapters/23_density/results/headline.json": "8cf2ef4d61e27489874db4fc66158f8eb6cfdc291ae5de84111bf3c641b12560",
-  "../chapters/32_free_tones/results/clouds.json": "023ea4d62db0a070b839761e66f59130b651a6e4c9582d0d2a5014fa51d5bae8",
+  "../chapters/32_free_tones/results/clouds.json": "6bfb2ec11db57ae573ab8a90500251cbbe9c8546eaba0a39841f6435e54a07bf",
   "../chapters/32_free_tones/results/freedoms.json": "001e0d7cec0c3d8ff2fc3ca74b73c6cc70190f998a98dc4b4d0f7a3dea7c2d01",
-  "../chapters/37_best_scheme/results/after.json": "57b65293835e871c01ca3d796ce4b993b12a44d119af8632a3335f7dd8b1a781"
+  "../chapters/37_best_scheme/results/after.json": "57b65293835e871c01ca3d796ce4b993b12a44d119af8632a3335f7dd8b1a781",
+  "../chapters/38_changing_light/results/clouds.json": "b97d750071f3c78cae7b799f24171b18b337ea8d86dc1b91efaf7c2d556f7c5e",
+  "../chapters/38_changing_light/results/design.json": "d22e6dbac8c03fd2c9e870134920c2d8d579705127841241c775c5a719426962"
  },
  "chapters": {
   "../chapters/01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
@@ -54,8 +57,9 @@
   "../chapters/33_aom_light/results/headline.json": "4162fa77b0ad90a913ce4b0ad865318f1e3fb6d3d8f0ae8453ecef8633e32235",
   "../chapters/34_cooling_channels/results/headline.json": "6c77bc77581ccb5204f12871d795398520329545bf7a5c1984abea2cacf0d96d",
   "../chapters/35_repeated_pulses/results/headline.json": "6d614e352fe08959a78a5b48b21c2584a69386c9ff5f9e2670aecfaa6fb5af1c",
-  "../chapters/36_raman_cooling/results/headline.json": "183cf91f0e7edbcb7f53f2708506c7820a673f9678cd439a55dcbe5486e71568",
-  "../chapters/37_best_scheme/results/headline.json": "64eefc4ac9c0ccf1f7799a6c4ea98338e6473df2082117f702392b6f3967e1bf"
+  "../chapters/36_raman_cooling/results/headline.json": "e43d02d87f0e45747311b9bb287ea76eebe8ff9f4a8c89e5820055e2154f9706",
+  "../chapters/37_best_scheme/results/headline.json": "64eefc4ac9c0ccf1f7799a6c4ea98338e6473df2082117f702392b6f3967e1bf",
+  "../chapters/38_changing_light/results/headline.json": "14ac49844847a4ebb8e35f13ecec1e54775b97c76d3eba73dd45a69f138d8f84"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "ea157a61e889c35478843db672a0a8fd070984844cb163a8d6589fc3e2aaab43",
@@ -207,14 +211,14 @@
   "../chapters/14_polarization/results/plain.json": "ea157a61e889c35478843db672a0a8fd070984844cb163a8d6589fc3e2aaab43",
   "../chapters/14_polarization/results/pump.json": "9573fe6b3d76f94962e101ae1c2a8d173048f3b9882bb80ef2f214e1a89b984b",
   "../chapters/17_stretched_pair/results/final.json": "7728dba15df1e690c367b5df2d029685342d7886454a4827d93c31e208108e82",
-  "../chapters/17_stretched_pair/results/own.json": "e3da151e4ddb19ef5a746bff3da77f245b2c49941c0b330d8a443bc2113327b4",
+  "../chapters/17_stretched_pair/results/own.json": "7b37404cdc93553d81f445c5c9dc0eaec3a8d76f285cde820d3ca7484fee4f59",
   "../chapters/17_stretched_pair/results/tolerance.json": "5032c22e6e8194b28fa438b00b5e11aad8bbfec44b26a25b9645d11f0779ba1a",
   "../chapters/24_tolerances/results/headline.json": "5fc59575fe9be27fe4bc5fc224d543cb5c34a71b9e2bdc97e4b27775ed26d2ce",
   "../chapters/31_rubidium85/results/clouds.json": "7a8a3148c7767fe7eb8dbec346d11984fa84b850c6f806b0dc4d7f1a186368b8",
   "../chapters/31_rubidium85/results/errors.json": "63f85b7371b7ba973259dfdf30e9070a798cfe9a6b9d9b39f7ca985dd655011c",
-  "../chapters/32_free_tones/results/clouds.json": "023ea4d62db0a070b839761e66f59130b651a6e4c9582d0d2a5014fa51d5bae8",
-  "../chapters/34_cooling_channels/results/clouds.json": "3607f49a9e316f1aba63e53ab6b1dbe21252c33d6dfbaf0dab5387daa0c6e28f",
-  "../chapters/34_cooling_channels/results/conditions.json": "1157115e01d22feecf2018d1a4bc94584dbca91561dceb29920dc095669e1ff6"
+  "../chapters/32_free_tones/results/clouds.json": "6bfb2ec11db57ae573ab8a90500251cbbe9c8546eaba0a39841f6435e54a07bf",
+  "../chapters/34_cooling_channels/results/clouds.json": "ddcf0f2be37ffa6264f534249459fb296f870660b9d7a267bc947650552a7e52",
+  "../chapters/34_cooling_channels/results/conditions.json": "0a56456bbfc5c9664c36a6882c7d1d252643a3979d00257174cc852d11c602a1"
  },
  "schemes": {
   "../chapters/10_trajectories/results/optimum.json": "3cdc118bea7a527c358ba99ff1363f5e387eefff2cb08ed408bcff48f66ebb6d"

@@ -14,6 +14,7 @@
     python run.py across     results/across.json      the rates of cooling and heating against the distance from the axis, in the light of the modulators and in free light
     python run.py numerics   results/numerics.json    two clouds with finer radii, levels and time steps
     python run.py levels     results/levels.json      the stretched pair of the D2 line from 400/60 uK with 16 and with 24 axial levels
+    python run.py revalue    results/clouds.json      the estimate of every stored setting again, after a change of core/level_rates.py, also in searches.json and conditions.json
     python run.py headline   results/headline.json    the clock pair of the D2 line in 87Rb, for the first page
 
 The isotope is a value of config.py, set here before core is loaded: RUN_ISOTOPE = 85 or 87 (default). Without a stage every stage runs for both isotopes. A stage runs for some cases as search:D1, those
@@ -464,12 +465,27 @@ def levels():
     O.save(RESULTS, "levels.json", out)
 
 
+def revalue():
+    """the estimates of all stored settings with the rates of core.level_rates as they are now. The settings themselves come from searches with an earlier rule for the return to the dark state"""
+    with Pool(WORKERS) as pool:
+        for name in ("searches.json", "conditions.json", "clouds.json"):
+            q = O.load(RESULTS, name)
+            for case, rows in q[ISOTOPE].items():
+                line, scheme = case.split(" ", 1)
+                rows = [rows] if isinstance(rows, dict) else rows
+                old = [r.get("estimate", r["n"]) for r in rows]
+                for r, n in zip(rows, F.revalued(pool, SCHEMES[scheme], line, rows)):
+                    r.update({k: n for k in ("n", "estimate") if k in r})
+                print(name, case, "from", np.round(old, 4).tolist(), "to", np.round([r["n"] for r in rows], 4).tolist(), flush=True)
+            O.save(RESULTS, name, q)
+
+
 def headline():
     q = next(rows[0] for case, rows in O.load(RESULTS, "clouds.json")["87"].items() if case.startswith("D2 clock"))
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem_window"], P0_10ms=q["P0"], start="default", what="D2 line, clock pair with free tones"))
 
 
-STAGES = dict(search=search, conditions=conditions, again=again, clouds=clouds, polish=polish, freedoms=freedoms, powers=powers, other=lambda: powers(True), retuned=retuned, robust=robust, atoms=atoms, across=across, numerics=numerics, levels=levels, headline=headline)
+STAGES = dict(search=search, conditions=conditions, again=again, clouds=clouds, polish=polish, freedoms=freedoms, powers=powers, other=lambda: powers(True), retuned=retuned, robust=robust, atoms=atoms, across=across, numerics=numerics, levels=levels, revalue=revalue, headline=headline)
 BOTH = ("search", "conditions", "again", "clouds")                          # the stages that run for both isotopes
 
 if __name__ == "__main__":

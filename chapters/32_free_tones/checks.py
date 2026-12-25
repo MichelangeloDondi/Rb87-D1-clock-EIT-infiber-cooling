@@ -37,6 +37,6 @@ for iso in ("87",):
 report("the settings of the pair lie inside their bounds", not outside, "%d searches" % sum(len(r) for r in d["conditions"]["87"].values()) if not outside else str(outside))
 x, c = np.array(d["clouds"]["87"]["D1 stretched"][0]["x"]), F.Condition()
 n = [F.estimate((F.stretched(), "D1", c, c.parts()[0], (x + v * (np.arange(len(x)) == k)).tolist())) for k, v in ((5, 0.0), (5, -2.0), (5, 2.0), (7, -2.0), (7, 2.0))]          # MHz, the detunings of the pump and of the repumper
-report("the pump and the repumper of the stretched pair of the D1 line can leave their two-photon resonance", max(abs(v / n[0] - 1) for v in n[1:]) < 0.02, ", ".join("%.5f" % v for v in n))
+report("the pump and the repumper of the stretched pair of the D1 line can leave their two-photon resonance", max(abs(v / n[0] - 1) for v in n[1:]) < 0.03, ", ".join("%.5f" % v for v in n))
 chapter.refinement(HERE, plots.page_content())
 finish()

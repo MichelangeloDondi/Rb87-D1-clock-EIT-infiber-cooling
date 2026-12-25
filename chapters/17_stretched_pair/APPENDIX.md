@@ -65,15 +65,16 @@ The searches use the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the
 <!-- begin own -->
 | Setting | stretched, pure | stretched, 20 dB | stretched, 15 dB | stretched, 10 dB | clock, pure | clock, 20 dB | clock, 15 dB | clock, 10 dB |
 |---|---|---|---|---|---|---|---|---|
-| magnetic field (G) | −49.9 | −49.9 | −49.9 | −50.0 | 0.7 | 0.8 | 0.9 | 0.9 |
+| magnetic field (G) | −49.9 | −49.9 | −49.9 | −50.0 | 3.1 | 2.8 | 2.7 | 2.1 |
 | angle of the field (°) | 9 | 9 | 9 | 9 | 0 | 0 | 0 | 0 |
-| Δ/2π (MHz) | 36 | 36 | 36 | 35 | 48 | 48 | 49 | 50 |
-| Ω_p/Ω_c | 0.067 | 0.067 | 0.067 | 0.058 | 0.082 | 0.090 | 0.100 | 0.117 |
-| ε/2π (kHz) | +38 | +35 | +35 | +33 | +15 | +16 | +19 | +28 |
-| δ_eff/2π (kHz) | −48 | −40 | −39 | −42 | −44 | −45 | −47 | −54 |
-| second drive, detuning (MHz) | +42 | +43 | +43 | +42 | +5 | +5 | +7 | +7 |
-| second drive, reduced Rabi frequency (MHz) | 0.42 | 0.41 | 0.41 | 0.48 | 0.74 | 0.59 | 0.53 | 0.48 |
-| ⟨n⟩ of the cloud | 0.0090 ± 0.0005 | 0.0081 ± 0.0002 | 0.0082 ± 0.0001 | 0.0096 ± 0.0002 | 0.0278 ± 0.0005 | 0.0418 ± 0.0006 | 0.0660 ± 0.0019 | 0.1277 ± 0.0016 |
+| Δ/2π (MHz) | 36 | 36 | 36 | 35 | 56 | 60 | 61 | 68 |
+| Ω_p/Ω_c | 0.067 | 0.067 | 0.067 | 0.058 | 0.081 | 0.086 | 0.096 | 0.096 |
+| ε/2π (kHz) | +38 | +35 | +35 | +33 | +11 | +2 | +2 | −6 |
+| δ_eff/2π (kHz) | −48 | −40 | −39 | −42 | −15 | −10 | −8 | +28 |
+| shift of the returned light f_A (MHz) | −400 | −400 | −400 | −400 | −243 | −255 | −257 | −268 |
+| second drive, detuning (MHz) | +42 | +43 | +43 | +42 | −6 | −7 | −7 | −9 |
+| second drive, reduced Rabi frequency (MHz) | 0.42 | 0.41 | 0.41 | 0.48 | 0.75 | 0.54 | 0.49 | 0.38 |
+| ⟨n⟩ of the cloud | 0.0090 ± 0.0005 | 0.0081 ± 0.0002 | 0.0082 ± 0.0001 | 0.0096 ± 0.0002 | 0.0177 ± 0.0003 | 0.0251 ± 0.0006 | 0.0363 ± 0.0005 | 0.0634 ± 0.0012 |
 <!-- end own -->
 
 The model takes two tones as independent when neither belongs to the pair. A search may therefore not bring any two of them within 5 MHz of a two-photon resonance between two sublevels. This rule keeps the weak line of the stretched pair out of the lowest estimates.
@@ -82,7 +83,7 @@ In 50 G the tones empty every sublevel outside the pair near a resonance. The π
 
 Without |1,0⟩ → |1′,+1⟩ ⟨n⟩ at 10 dB is <!--v:own_off_line-->0.093<!--/v-->, and without |2,+2⟩ → |2′,+2⟩ it is <!--v:own_off-->0.028<!--/v-->. The second dark state of [chapter 27](../27_dark_states/README.md#the-second-dark-state-of-the-stretched-pair) consists of |1,0⟩ and |2,+2⟩ and no longer raises ⟨n⟩. Without its coherence ⟨n⟩ is <!--v:own_rates-->0.014<!--/v-->.
 
-In the Helmholtz pair of 10 cm radius this field takes <!--v:own_turns-->560<!--/v--> ampere-turns in each coil. In a weaker field the light has to follow these transitions, the control by Δ and the weak line by the second drive. This study has not searched weaker fields for impure light.
+In the Helmholtz pair of 10 cm radius this field takes <!--v:own_turns-->560<!--/v--> ampere-turns in each coil. In a weaker field the light has to follow these transitions, the control by Δ and the weak line by the second drive. Each field of Fig. 17.4c has settings of its own, searched in this way for pure light and for light of 10 dB.
 
 The two phases of the searches stand for every phase. Clouds of the stretched pair at 10 dB end at <!--v:own_phases-->0.0089 to 0.010<!--/v--> for six phases around the ellipse.
 

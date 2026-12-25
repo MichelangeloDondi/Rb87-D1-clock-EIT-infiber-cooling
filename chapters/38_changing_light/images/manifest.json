@@ -1,0 +1,26 @@
+{
+ "fig1_ramps": {
+  "../results/searches.json": "57399eec07f168e88919ac9448e8d584d00644c1ee36b97e44dd4d59c1478973"
+ },
+ "fig2_held": {
+  "../results/held.json": "81d85b7cab1b7dd897691d2d548abbaa31fcff51736514dbca8356e3b2d1a8f2"
+ },
+ "fig3_time": {
+  "../results/clouds.json": "b97d750071f3c78cae7b799f24171b18b337ea8d86dc1b91efaf7c2d556f7c5e"
+ },
+ "fig4_knobs": {
+  "../results/clouds.json": "b97d750071f3c78cae7b799f24171b18b337ea8d86dc1b91efaf7c2d556f7c5e",
+  "../results/lab.json": "68b0414ab1e51c0946a3548ae5261b046649611f4111972cde11c0d3d8850ff6",
+  "../results/searches.json": "57399eec07f168e88919ac9448e8d584d00644c1ee36b97e44dd4d59c1478973"
+ },
+ "fig5_gains": {
+  "../results/clouds.json": "b97d750071f3c78cae7b799f24171b18b337ea8d86dc1b91efaf7c2d556f7c5e",
+  "../results/shared.json": "e80335ef233bb78cba577b19a58538bf39544cf56006133f89544778936a2139"
+ },
+ "fig6_servo": {
+  "../results/servo.json": "fe90b44de9192a01130079bb4255a61978d5b4bfc2b2dca34e3b1ed781104b22"
+ },
+ "figA1_aom": {
+  "../results/aom.json": "774053195443e9ff7b0465497428fae72a17504d95a8a4f0556f2a1ccb1fb1f0"
+ }
+}

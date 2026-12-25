@@ -16,7 +16,7 @@
     python run.py own_levels    results/own_levels.json the same cloud with 16 and with 24 axial levels
     python run.py own_off       results/own_off.json    the same cloud without the transition |2,+2> -> |2',+2> of the pi part of the control, and without |1,0> -> |1',+1> of the weak line
     python run.py own_even      results/own_even.json   the same cloud and that in pure light from an even spread over the ground sublevels
-    python run.py own_weaker    results/own_weaker.json the same cloud in weaker fields, with the control and the weak line kept on the transitions that they meet in 50 G
+    python run.py own_fields    results/own_fields.json the same pair at 10 dB and in pure light searched in fields of 50 to 20 G
     python run.py numerics      results/numerics.json   the cloud of the pair along the fiber with one numerical parameter finer at a time
     python run.py strength      results/strength.json   the clouds of the pair along the fiber on both lines against the field, in the model of the final clouds
     python run.py weaker        results/weaker.json     the cloud of the D2 line searched again in two weaker fields
@@ -553,9 +553,10 @@ OWN_STEPS = {"stretched": (0.06, 0.08, 20.0, 12.0, 1.0, 1.5, 5.0, 0.15), "clock"
 OWN_ERRORS_MG = (-10.0, 10.0)                                      # of the field, for the stretched pair at 10 dB
 OWN_PHASES = (0.0, 180.0, 90.0, 225.0, 270.0, 315.0)               # of the ellipse (degrees): the two of the searches, and further ones for the clouds of the stretched pair at 10 dB
 OWN_MOVES = (("power", 10.0), ("power", -10.0), ("probe", 10.0), ("probe", -10.0), ("weak", 30.0), ("weak", -30.0), ("angle", 2.0), ("angle", -2.0), ("laser", 3.0), ("laser", -3.0))          # one setting of the stretched pair at 10 dB moved: powers (percent, the first of the laser with every tone), the angle of the field (degrees), the frequency of the laser (MHz)
-OWN_WEAKER_G = (40.0, 30.0)                                        # fields for the pair at 10 dB without a search
+OWN_FIELDS_G = (50.0, 40.0, 30.0, 20.0)                            # fields for the pair, each with a search
 OWN_FINE = 8                                                       # the clouds of the stretched pair at 10 dB at each phase, for each number of axial levels
-OWN_FAR = {"D2 stretched": [[1.58, -1.07, 14.7, -6.1, -50.0, 5.9, 26.0, -0.12]]}          # a further start, at the bound of the field
+OWN_FAR = {"D2 stretched": [[1.58, -1.07, 14.7, -6.1, -50.0, 5.9, 26.0, -0.12]],          # further starts: at the bound of the field, and with the AOM at 241 MHz, the constant light that chapter 38 finds
+           "D2 clock": [[1.741, -1.088, 11.464, -14.563, -240.946, 3.082, -7.683, -0.128]]}
 
 
 def own_point(case, dB, phase, y, error_mG=0.0):
@@ -724,25 +725,51 @@ def near(y, dB=None):
     return dict(control_22=off("control", (2, 2), (2, 2)), control_20=off("control", (2, 0), (2, 1)), line_10=off("dark-state pump", (1, 0), (1, 1)), probe=[off("probe", (1, -1), e) for e in ((1, -1), (1, 0))])
 
 
-def own_weaker():
-    """the stretched pair at 10 dB in weaker fields without a search: the detuning of the pair keeps the control on |2,+2> -> |2',+2> and that of the second drive keeps the weak line on |1,0> -> |1',+1>, both as far
-    from resonance as in 50 G, and the other settings are held"""
-    y, out = next(r["y"] for r in O.load(RESULTS, "own.json")["pairs"]["D2 stretched"] if r["extinction_dB"] == 10.0), {}
-    want, rows = near(y), {}
-    for field in OWN_WEAKER_G:
+def own_fields():
+    """the stretched pair at 10 dB and in pure light with the field held at each of OWN_FIELDS_G and every other setting searched, and its clouds. Each search starts from the lowest of four settings: those of the field
+    before, the same and those of 50 G with the control and the weak line moved to the transitions |2,+2> -> |2',+2> and |1,0> -> |1',+1>, and those of the first search in pure light"""
+    from core.search import descent
+    own = {r["extinction_dB"]: r["y"] for r in O.load(RESULTS, "own.json")["pairs"]["D2 stretched"]}
+    pure, low, high = own_start("D2 stretched")
+    steps, out = OWN_STEPS["stretched"], {}
+
+    def followed(y, field):
+        """the settings y in another field, with both tones as far from their transitions as in 50 G"""
         z = list(y)
-        z[4] = float(np.sign(y[4])) * field
+        z[4], want = float(np.sign(y[4])) * field, near(own[10.0])
         for _ in range(8):
             q = near(z)
-            z[0], z[6] = float(np.log10(10 ** z[0] - (q["control_22"] - want["control_22"]))), z[6] - (q["line_10"] - want["line_10"])
-        rows[field] = z
+            z[0], z[6] = float(np.log10(max(10 ** z[0] - (q["control_22"] - want["control_22"]), 3.0))), z[6] - (q["line_10"] - want["line_10"])
+        return z
     with Pool(WORKERS) as pool:
-        got = pool.map(_own_moved_cloud, [("own_weaker_%g_%d_%d" % (field, phase, k), ("D2 stretched", 10.0, phase, z, k)) for field, z in rows.items() for phase in (0, 1) for k in range(2)], chunksize=1)
-    for i, (field, z) in enumerate(rows.items()):
-        n = [c["n_window"] for c in got[4 * i:4 * i + 4]]
-        out["%g" % field] = dict(y=z, near=near(z), clouds=n, n_window=float(np.mean(n)))
-        print(field, "G: %.4f" % np.mean(n), np.round(n, 4).tolist(), "Delta %.1f MHz, line %+.1f MHz" % (10 ** z[0], z[6]), near(z), flush=True)
-    save("own_weaker.json", "pairs", {"D2 stretched": dict(near=near(y), near_pure=near(own_start("D2 stretched")[0]), fields=out)})
+        def values(dB, points):
+            v = pool.map(_own, [("D2 stretched", dB, phase, list(map(float, y))) for y in points for phase in phases(dB)], chunksize=1)
+            return np.log(np.reshape(v, (len(points), -1)).mean(axis=1))
+        rows = {}
+        for dB in (10.0, None):
+            y = own[dB]
+            for field in OWN_FIELDS_G:
+                sign = float(np.sign(y[4]))
+                l, h = list(low), list(high)
+                l[4], h[4] = sorted((sign * field - 1e-6, sign * field + 1e-6))
+                starts = [np.clip(z, l, h).tolist() for z in (list(y[:4]) + [sign * field] + list(y[5:]), followed(y, field), followed(own[dB], field), pure[:4] + [sign * field] + pure[5:])]
+
+                def compute():
+                    v = values(dB, starts)
+                    k = int(np.nanargmin(v))
+                    z, f, record = descent(lambda points: values(dB, points), starts[k], l, h, steps, rounds=16)
+                    return dict(y=z.tolist(), n=float(np.exp(f)), starts=np.exp(v).tolist(), evaluations=record["evaluations"])
+                q = keep.unit(UNITS, "own_field_%s_%g" % (said(dB), field), [starts, dB, l, h, list(steps), "second rule"], compute)
+                y = q["y"]
+                rows[dB, field] = q
+                print("%s dB, %g G: %.4f" % (said(dB), field, q["n"]), np.round(y, 3).tolist(), "the starts", np.round(q["starts"], 4).tolist(), {k: np.round(v, 1).tolist() for k, v in near(y).items()}, flush=True)
+        jobs = [((dB, field), ("own_field_cloud_%s_%g_%d_%d" % (said(dB), field, phase, k), ("D2 stretched", dB, phase, q["y"], k))) for (dB, field), q in rows.items() for phase in phases(dB) for k in range(2 if dB else 4)]
+        got = pool.map(_own_moved_cloud, [j for _, j in jobs], chunksize=1)
+    for (dB, field), q in rows.items():
+        n = [c["n_window"] for c, (o, _) in zip(got, jobs) if o == (dB, field)]
+        out.setdefault(said(dB), {})["%g" % field] = dict(q, clouds=n, n_window=float(np.mean(n)), sem_window=float(np.std(n, ddof=1) / np.sqrt(len(n))), near=near(q["y"]))
+        print("%s dB, %g G: %.4f in the clouds (estimate %.4f)" % (said(dB), field, np.mean(n), q["n"]), np.round(n, 4).tolist(), flush=True)
+    save("own_fields.json", "pairs", {"D2 stretched": out})
 
 
 def _own_off_cloud(args):
@@ -814,7 +841,7 @@ def own_moves():
     save("own_moves.json", "pairs", {"D2 stretched": rows})
 
 
-STAGES = dict(axis=axis, field=field, weak=weak, light=light, search=search, refine=refine, final=final, tolerance=tolerance, second_line=second_line, own=own, own_moves=own_moves, own_levels=own_levels, own_off=own_off, own_even=own_even, own_weaker=own_weaker, impure=impure, numerics=numerics, step=step, clouds=clouds, strength=strength, weaker=weaker, lattice=lattice, plane=plane, across=across, reading=reading, headline=headline)
+STAGES = dict(axis=axis, field=field, weak=weak, light=light, search=search, refine=refine, final=final, tolerance=tolerance, second_line=second_line, own=own, own_moves=own_moves, own_levels=own_levels, own_off=own_off, own_even=own_even, own_fields=own_fields, impure=impure, numerics=numerics, step=step, clouds=clouds, strength=strength, weaker=weaker, lattice=lattice, plane=plane, across=across, reading=reading, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["lattice_case"]:

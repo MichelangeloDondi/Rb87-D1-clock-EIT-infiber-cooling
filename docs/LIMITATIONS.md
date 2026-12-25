@@ -34,7 +34,7 @@ Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahert
 
 ### Light across the core
 
-In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. A second tone on the AOM follows the light shift across the core and gains nothing ([chapter 18](../chapters/18_initial_temperature/README.md)). Beams with flat profiles would make it uniform ([planned](planned/39_flat_one_beam.md)).
+In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. A second tone on the AOM follows the light shift across the core and gains nothing ([chapter 18](../chapters/18_initial_temperature/README.md)). Beams with flat profiles would make it uniform ([planned](planned/40_flat_one_beam.md)).
 
 ### Field noise
 
@@ -96,7 +96,7 @@ The two lattice beams are linearly polarized and parallel, so that their light h
 
 ### Mode profiles
 
-Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. A part of the light in the LP₀₂ mode changes both along the fiber, with a period of <!--v:md_beat-->2<!--/v--> mm. One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:md_rise1-->42<!--/v--> percent, to <!--v:md_n1-->0.038<!--/v--> ([chapter 19](../chapters/19_guided_mode/README.md)). The photographs of the guided light need at least <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent. Modes that displace the light from the axis are left out. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md#guided-mode)). Planned chapters take [flat profiles](planned/39_flat_one_beam.md).
+Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. A part of the light in the LP₀₂ mode changes both along the fiber, with a period of <!--v:md_beat-->2<!--/v--> mm. One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:md_rise1-->42<!--/v--> percent, to <!--v:md_n1-->0.038<!--/v--> ([chapter 19](../chapters/19_guided_mode/README.md)). The photographs of the guided light need at least <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent. Modes that displace the light from the axis are left out. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md#guided-mode)). Planned chapters take [flat profiles](planned/40_flat_one_beam.md).
 
 ## Cloud selection in chapters 8 to 10
 

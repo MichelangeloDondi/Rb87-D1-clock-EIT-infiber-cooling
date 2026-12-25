@@ -502,7 +502,7 @@ def remaining():
 def headline():
     """the cloud from 200/30 uK with pulses of one frequency and pumping light on the D2 line"""
     q = O.load(RESULTS, "final.json")["clouds"]["one frequency; default"]
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_t"][-1], sem=q["sem_t"][-1], P0_10ms=q["P0"], label="%s, D2 pump", start="default", what="Raman sideband cooling, pulses of one frequency, pumping light on the D2 line"))
+    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_t"][-1], sem=q["sem_t"][-1], P0_10ms=q["P0"], label="%s, pulses", start="default", what="Raman sideband cooling, pulses of one frequency, pumping light on the D2 line"))
 
 
 STAGES = dict(search=search, final=final, errors=errors, pairs=pairs, tolerance=tolerance, whole=whole, across=across, motion=motion, published=published, remaining=remaining, headline=headline)

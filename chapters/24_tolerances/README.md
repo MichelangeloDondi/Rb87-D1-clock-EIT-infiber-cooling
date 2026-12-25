@@ -78,4 +78,16 @@ The returned light and the light in LP₀₂ decide most of the spread of the cl
 
 A better coupling returns at least 35 percent of the light and puts at most 0.3 percent of it into LP₀₂. With an extinction ratio of at least 25 dB the medians then fall to <!--v:median_coupled_tone-->0.053<!--/v--> and <!--v:median_coupled_stretched-->0.022<!--/v--> (thick lines in Fig. 24.4a). The coupling into the fiber is therefore the first thing to measure and to improve.
 
+## Both pairs in impure light
+
+![The mean axial occupation of both pairs in the same apparatus against the extinction ratio of the light, and the ratio of the two](images/fig5_impure.png)
+
+*__Fig. 24.5. Both pairs in the same apparatus__ with light of 10 to 35 dB. (a) ⟨n⟩ of the clock pair and of the stretched pair, whose field scatters by 10 or 20 mG from run to run. The lines are smooth fits. (b) ⟨n⟩ of the stretched pair over that of the clock pair.*
+
+The apparatus above have light of at least 18 dB. A further set of 32 begins at 10 dB. Both pairs take the settings that [chapter 17](../17_stretched_pair/README.md#tolerances) finds for the extinction ratio of each apparatus. The clock pair has the AOM between 120 and 134 MHz, and the stretched pair a field of 50 G.
+
+The clock pair has a median ⟨n⟩ of <!--v:imp_clock-->0.17<!--/v-->, with <!--v:imp_low_clock-->0.19<!--/v--> below 20 dB and <!--v:imp_high_clock-->0.14<!--/v--> above. The stretched pair has <!--v:imp_s10-->0.048<!--/v--> in a field that scatters by 10 mG and <!--v:imp_s20-->0.067<!--/v--> with 20 mG. In the same apparatus it is <!--v:imp_ratio_s10-->4.1<!--/v--> and <!--v:imp_ratio_s20-->3.2<!--/v--> times colder in the median. It is the warmer one in <!--v:imp_warmer_s10-->1<!--/v--> and <!--v:imp_warmer_s20-->6<!--/v--> of the <!--v:draws-->32<!--/v--> apparatus.
+
+The purity of the light decides little of the spread. The correlation of ln⟨n⟩ with the extinction ratio is <!--v:imp_corr_clock_dB-->−0.2<!--/v--> for the clock pair and <!--v:imp_corr_s10_dB-->+0.1<!--/v--> for the stretched pair in a field with 10 mG. That of the clock pair is <!--v:imp_corr_clock_R-->−0.6<!--/v--> with the returned light and <!--v:imp_corr_clock_share-->+0.6<!--/v--> with the light in LP₀₂. For the stretched pair it is <!--v:imp_corr_s10_partners-->+0.6<!--/v--> with the number of partners in a site and <!--v:imp_corr_s10_field_mG-->+0.5<!--/v--> with the error of the field.
+
 The [validation](VALIDATION.md) lists the ranges and the numerical parameters.

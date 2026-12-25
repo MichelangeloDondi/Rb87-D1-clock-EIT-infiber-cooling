@@ -534,8 +534,8 @@ def best_content(root):
         heavy.update(then_before=two_figures(r["n"][0]), then_after=plain(r["n"][r["times_us"].index(200.0)]))
     own = overview.best_own(root)
     if own:                                                           # the stretched pair with settings searched for impure light (chapter 17), and the clock pair in the same light
-        clock = next(r for r in read("17_stretched_pair", "own.json")["pairs"]["D2 clock"] if r["extinction_dB"] == 10.0)
-        heavy.update(own_pair_20=plain(own["impure"]), own_pair_10=plain(own["worst"]), own_clock_10=two_figures(clock["n_window"]))
+        clock = {r["extinction_dB"]: r["n_window"] for r in read("17_stretched_pair", "own.json")["pairs"]["D2 clock"]}
+        heavy.update(own_pair_20=plain(own["impure"]), own_pair_10=plain(own["worst"]), own_clock_10=two_figures(clock[10.0]), own_clock_20=two_figures(clock[20.0]))
         if "32_free_tones" in places.numbered(root):                  # what the free tones gain at 10 dB for each pair
             free = {kind: next(r["n_window"] for case, rows in read("32_free_tones", "clouds.json")["87"].items() if case.startswith("D2 " + kind) for r in rows
                                if (r["start"], r["extinction_dB"], r["scatter_mG"]) == ("default", 10.0, 0.0)) for kind in ("clock", "stretched")}
@@ -580,7 +580,12 @@ def tolerances_content(root):
     if not os.path.exists(os.path.join(path, "headline.json")):
         return {}
     two = lambda x: "%.*f" % (2 if x >= 0.095 else 3, x)          # two significant digits
-    return {"ap_%s_%s" % (k, tag): two(q[k]) for name, tag in (("D2 tone", "tone"), ("D2 stretched", "pair")) for q in (O.load(path, "headline.json")["clouds"][name],) for k in ("median", "low", "high", "coupled")}
+    values = {"ap_%s_%s" % (k, tag): two(q[k]) for name, tag in (("D2 tone", "tone"), ("D2 stretched", "pair")) for q in (O.load(path, "headline.json")["clouds"][name],) for k in ("median", "low", "high", "coupled")}
+    if os.path.exists(os.path.join(path, "impure.json")):          # the same pairs in light of 10 to 35 dB
+        for q in O.load(path, "impure.json")["rows"]:
+            if (q["cloud"], q["field_sd_mG"]) != ("D2 stretched", 20.0):
+                values["imp_clock" if q["cloud"] == "D2 clock" else "imp_s10"] = two(float(np.median([c["set_again"]["n_window"] for c in q["clouds"]])))
+    return values
 
 
 def design_content(root):
@@ -701,16 +706,19 @@ PARTS = (
     ("Part X. Raman pulses, measurement and cooling",
      "A thermometry whose reading does not depend on the place of the atom, Raman sideband cooling, and the best scheme for each condition.",
      ("35_repeated_pulses", "36_raman_cooling", "37_best_scheme")),
-    ("Part XI. Additional coupling mechanisms",
+    ("Part XI. Light that changes in time",
+     "Programs of the power and the frequency of each tone during the cooling, and the stability that the light needs.",
+     ("38_changing_light",)),
+    ("Part XII. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.",
      (("The other sidebands of the EOM", "modulator_sidebands"),)),
-    ("Part XII. Engineering the light and the trap",
+    ("Part XIII. Engineering the light and the trap",
      "Each chapter changes one element of the apparatus, first the light and then the trap.",
      (("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
       ("Fiber with a 10 µm mode", "fiber_10um"))),
-    ("Part XIII. Alternative cooling schemes and subsequent manipulation",
+    ("Part XIV. Alternative cooling schemes and subsequent manipulation",
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
      (("Swapped roles of the control and the probe", "swapped_roles"),
@@ -760,8 +768,8 @@ def number_word(k):
 
 
 def chapters_block(root, planned_parts=False):
-    """the chapters by part, each a link to its page, with the sentences that say what the part does and from which model it starts: the parts done for the README of the
-    repository, or the planned ones (planned_parts=True) for docs/planned/README.md"""
+    """the chapters by part, each a link to its page: the parts done for the README of the repository, or the planned ones (planned_parts=True) for docs/planned/README.md, there with the sentence that says
+    what the part does"""
     planned = {title: (number, path) for number, title, path in planned_pages()}
     out = []
     for title, intro, chapters in PARTS:
@@ -777,7 +785,7 @@ def chapters_block(root, planned_parts=False):
                 continue
             with open(os.path.join(places.folder(root, c), "README.md"), encoding="utf-8") as f:
                 links.append("[%s](%s/README.md)" % (f.readline().lstrip("# ").strip(), places.path(c)))
-        out += ["**%s.** %s" % (title, intro), "", " · ".join(links), ""]
+        out += ["**%s.**%s" % (title, " " + intro if planned_parts else ""), "", " · ".join(links), ""]          # Fig. 15 of the README draws what each chapter adds
     return "\n".join(out).rstrip()
 
 
@@ -1355,6 +1363,11 @@ def headline_content(root):
     r10 = os.path.join(places.folder(root, "10_trajectories"), "results")
     if os.path.exists(os.path.join(r10, "optimum.json")):         # the cloud as trajectories against one atom on the axis
         values["cloud_factor"] = factor(O.load(r10, "optimum.json")["n_10ms"] / o7["n_10ms"])
+    if "38_changing_light" in places.numbered(root):
+        q = O.load(os.path.join(places.folder(root, "38_changing_light"), "results"), "clouds.json")
+        if "modulators" in q:
+            values["later_modulators"] = plain(q["modulators"]["default, constant"]["n_window"])
+        values.update({"program_" + k: plain(q["D2 " + k]["default, ramp"]["n_window"]) for k in ("clock", "stretched")})
     if os.path.exists(os.path.join(r7, "start_states.json")):
         ch = start_state_changes(O.load(r7, "start_states.json"))
         values.update(start_F1=signed(ch["F = 1, equal"], 0), start_F2=signed(ch["F = 2, equal"], 0), start_all=signed(ch["all eight, equal"], 0))

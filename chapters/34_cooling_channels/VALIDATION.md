@@ -14,7 +14,7 @@
 
 ## B. The estimate
 
-The estimate and the clouds are shown together in [Fig. 34.2](README.md#two-and-three-channels). The ratio of the cloud to the estimate lies between <!--v:ratio_low-->1.2<!--/v--> and <!--v:ratio_high-->1.8<!--/v-->, as in [chapter 32](../32_free_tones/VALIDATION.md#b-the-estimate-for-the-moving-clouds). With ten distances from the axis in place of sixteen a search finds settings whose resonances lie on these distances, and the estimate falls below the cloud by a factor of two.
+The estimate and the clouds are shown together in [Fig. 34.2](README.md#two-and-three-channels). The ratio of the cloud to the estimate lies between <!--v:ratio_low-->1.1<!--/v--> and <!--v:ratio_high-->1.5<!--/v-->, as in [chapter 32](../32_free_tones/VALIDATION.md#b-the-estimate-for-the-moving-clouds). With ten distances from the axis in place of sixteen a search finds settings whose resonances lie on these distances, and the estimate falls below the cloud by a factor of two.
 
 ## Reproduction
 

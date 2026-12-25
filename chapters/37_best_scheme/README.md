@@ -1,7 +1,7 @@
 # 37. The best scheme for each condition
 
 <!-- begin nav -->
-[← 36. Raman sideband cooling of the same cloud](../36_raman_cooling/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 36. Raman sideband cooling of the same cloud](../36_raman_cooling/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [38. Light that changes during the cooling →](../38_changing_light/README.md)
 <!-- end nav -->
 
 This chapter compares EIT cooling and Raman pulses on equal terms. Both have free tones, the same moving clouds, the same impurity of the polarization and the same scatter of the field. The settings of four schemes are searched for each of <!--v:conditions-->45<!--/v--> conditions, which join three initial temperatures, three extinction ratios and five scatters of the field.
@@ -14,7 +14,7 @@ One atom in each site ends lowest with Raman pulses under every condition, from 
 
 *__Fig. 37.1. The two methods__ from 200/30 µK. The first three rows hold one atom in each site and exact light, the medians of laboratories with errors with 68 percent of them, and the partners of a cloud of 10⁴ atoms. The last two hold the model with the light of two published experiments, read as they are read, and the values measured in one group [1–5].*
 
-The lead of the pulses is a factor of <!--v:alone_ratio-->11<!--/v--> for one atom in exact light. With errors of 5 percent in every power and of 10 mG in the field it falls to <!--v:errors_ratio-->3.3<!--/v-->, and with 1.4 partners in the site to <!--v:shared_ratio-->2.4<!--/v--> (Fig. 37.1). The two methods then differ by less than the unknown properties of the apparatus move each of them ([chapter 24](../24_tolerances/README.md)).
+The lead of the pulses is a factor of <!--v:alone_ratio-->11<!--/v--> for one atom in exact light. With errors of 5 percent in every power and of 10 mG in the field it falls to <!--v:errors_ratio-->3.8<!--/v-->, and with 1.4 partners in the site to <!--v:shared_ratio-->2.4<!--/v--> (Fig. 37.1). The two methods then differ by less than the unknown properties of the apparatus move each of them ([chapter 24](../24_tolerances/README.md)).
 
 Experiments do not separate the methods yet. One group measured 0.25 with Raman pulses in a hollow-core fiber [1]. In free-space lattices it reached 0.22 and 0.06(4) with Raman pulses [2, 3], and 0.07(4) and 0.17(4) with EIT cooling [4, 5]. All these values lie far above the limit of one atom.
 
@@ -60,15 +60,15 @@ A hot cloud costs atoms. Of the thermal atoms in the core 28 percent start on bo
 
 *__Fig. 37.5. Laboratories with errors.__ Each point is a laboratory whose light, field, lattice and start are drawn at random ([Appendix D](APPENDIX.md#d-the-laboratories)). The settings are those searched for 20 dB and stay the same. The bars hold 68 percent of the laboratories, with the median as a line. The black marks give ⟨n⟩ without errors. The values are those of the estimates.*
 
-A laboratory has all its errors at once. With errors of 5 percent in every power and of 10 mG in the field the medians are <!--v:all_end_1-->0.0021<!--/v--> for the pulses on |1,−1⟩ and <!--v:all_zero_1-->0.0036<!--/v--> for those on |1,0⟩ (Fig. 37.5a). The stretched pair has <!--v:all_stretched_1-->0.0071<!--/v--> and the clock pair <!--v:all_clock_1-->0.014<!--/v-->.
+A laboratory has all its errors at once. With errors of 5 percent in every power and of 10 mG in the field the medians are <!--v:all_end_1-->0.0021<!--/v--> for the pulses on |1,−1⟩ and <!--v:all_zero_1-->0.0036<!--/v--> for those on |1,0⟩ (Fig. 37.5a). The stretched pair has <!--v:all_stretched_1-->0.0081<!--/v--> and the clock pair <!--v:all_clock_1-->0.016<!--/v-->.
 
-EIT cooling is the more delicate method here. With errors twice as large the pulses on |1,−1⟩ stay below <!--v:all_end_2_high-->0.0067<!--/v--> in 84 percent of the laboratories, and the clock pair below <!--v:all_clock_2_high-->0.11<!--/v--> (Fig. 37.5b). The spectrum of a pulse is about 100 kHz wide. The dark state bears an error of a few kilohertz in the two-photon detuning ([chapter 32](../32_free_tones/README.md#the-power-of-each-tone)), which the light shifts of the control and of the repumper exceed.
+EIT cooling is the more delicate method here. With errors twice as large the pulses on |1,−1⟩ stay below <!--v:all_end_2_high-->0.0067<!--/v--> in 84 percent of the laboratories, and the clock pair below <!--v:all_clock_2_high-->0.12<!--/v--> (Fig. 37.5b). The spectrum of a pulse is about 100 kHz wide. The dark state bears an error of a few kilohertz in the two-photon detuning ([chapter 32](../32_free_tones/README.md#the-power-of-each-tone)), which the light shifts of the control and of the repumper exceed.
 
 ## The noise of the lattice
 
 The clouds of both methods hold no noise of the lattice. A fluctuation of its depth near twice the axial frequency, 600 kHz, heats the atoms ([appendix of chapter 15](../15_raman_thermometry/APPENDIX.md#a-lattice-noise-and-parametric-heating)). With a noise of −115 dB/Hz ⟨n⟩ of the four schemes rises by at most <!--v:depth_few-->0.00032<!--/v-->. At −105 dB/Hz the pulses on |1,−1⟩ rise by <!--v:depth_end-->0.0011<!--/v--> and the clock pair by <!--v:depth_clock-->0.0033<!--/v-->.
 
-The relative phase of the two lattice beams shakes the atoms along the fiber. Its noise near the axial frequency, 300 kHz, is the more critical one ([Appendix C](APPENDIX.md#c-the-noise-of-the-lattice)). At −130 dBc/Hz ⟨n⟩ rises by at most <!--v:phase_few-->0.00042<!--/v-->. At −120 dBc/Hz the pulses rise by <!--v:phase_end-->0.0011<!--/v--> and the clock pair by <!--v:phase_clock-->0.0042<!--/v-->. The order of the schemes stays the same.
+The relative phase of the two lattice beams shakes the atoms along the fiber. Its noise near the axial frequency, 300 kHz, is the more critical one ([Appendix C](APPENDIX.md#c-the-noise-of-the-lattice)). At −130 dBc/Hz ⟨n⟩ rises by at most <!--v:phase_few-->0.00041<!--/v-->. At −120 dBc/Hz the pulses rise by <!--v:phase_end-->0.0011<!--/v--> and the clock pair by <!--v:phase_clock-->0.0041<!--/v-->. The order of the schemes stays the same.
 
 ## Several atoms in a site
 

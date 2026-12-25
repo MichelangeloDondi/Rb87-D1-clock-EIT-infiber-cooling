@@ -1,7 +1,7 @@
 # Appendix 37. The conditions of the comparison
 
 <!-- begin nav -->
-[← 36. Raman sideband cooling of the same cloud](../36_raman_cooling/README.md) · [37. The best scheme for each condition](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 36. Raman sideband cooling of the same cloud](../36_raman_cooling/README.md) · [37. The best scheme for each condition](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [38. Light that changes during the cooling →](../38_changing_light/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

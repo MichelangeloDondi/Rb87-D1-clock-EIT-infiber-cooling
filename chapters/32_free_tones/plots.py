@@ -322,6 +322,8 @@ def page_values(d):
         half, base, strong = q["n"]
         v.update({"pump_photons_" + kind: many(q["photons"]), "cloud_photons_" + kind: many(1e4 * q["scattered"]), "pump_share_" + kind: "%.0f" % (1e6 * q["scattered"] / q["photons"]), "half_pump_" + kind: "%.0f" % (100 * (half / base - 1)),
                   "strong_pump_" + kind: "%.0f" % (100 * (strong / base - 1)), "strong_factor_" + kind: {3.0: "three", 10.0: "ten"}[q["factors"][-1]]})
+        if kind == "stretched":
+            v["half_pump_under"] = "%.0f" % max(1, np.ceil(100 * abs(half / base - 1)))
     return v
 
 

@@ -72,12 +72,12 @@ The beams no longer share one path either. Their relative phase enters the dark 
 \delta\nu = \frac{v}{\lambda}. \qquad (32.1)
 ```
 
-An error of <!--v:detuned_clock-->6<!--/v--> kHz raises ⟨n⟩ of the clock pair by half. It takes a speed of <!--v:path_speed_clock-->4.5<!--/v--> mm/s, far above the slow drifts of optical fibers and mirrors. An error of the field of <!--v:field_error_clock-->0.34<!--/v--> G gives the same detuning.
+An error of <!--v:detuned_clock-->6<!--/v--> kHz raises ⟨n⟩ of the clock pair by half. It takes a speed of <!--v:path_speed_clock-->4.7<!--/v--> mm/s, far above the slow drifts of optical fibers and mirrors. An error of the field of <!--v:field_error_clock-->0.36<!--/v--> G gives the same detuning.
 
 ## The number of atoms
 
 The weak tones also limit the number of atoms. In 10 ms the pump of the clock pair brings <!--v:pump_photons_clock-->3.7 × 10⁶<!--/v--> photons into the fiber and that of the stretched pair <!--v:pump_photons_stretched-->5.4 × 10⁵<!--/v-->. A cloud of 10⁴ atoms scatters <!--v:cloud_photons_clock-->3 × 10⁵<!--/v--> and <!--v:cloud_photons_stretched-->1.3 × 10⁵<!--/v--> photons from all the tones together.
 
-The pump therefore loses at most <!--v:pump_share_clock-->8<!--/v--> and <!--v:pump_share_stretched-->24<!--/v--> percent of its light along this cloud. With half of the pump the estimate rises by only <!--v:half_pump_clock-->19<!--/v--> and <!--v:half_pump_stretched-->4<!--/v--> percent. Ten times more atoms need a stronger pump. Three times its power raises the estimate of the clock pair by <!--v:strong_pump_clock-->8<!--/v--> percent, and ten times its power that of the stretched pair by <!--v:strong_pump_stretched-->16<!--/v--> percent.
+The pump therefore loses at most <!--v:pump_share_clock-->8<!--/v--> and <!--v:pump_share_stretched-->24<!--/v--> percent of its light along this cloud. With half of the pump the estimate of the clock pair rises by only <!--v:half_pump_clock-->15<!--/v--> percent, and that of the stretched pair by less than <!--v:half_pump_under-->1<!--/v--> percent. Ten times more atoms need a stronger pump. Three times its power raises the estimate of the clock pair by <!--v:strong_pump_clock-->8<!--/v--> percent, and ten times its power that of the stretched pair by <!--v:strong_pump_stretched-->18<!--/v--> percent.
 
 The [appendix](APPENDIX.md) derives the estimate and lists the settings, and the [validation](VALIDATION.md) compares the estimate with the master equation and with the clouds.

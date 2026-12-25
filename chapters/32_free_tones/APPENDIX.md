@@ -26,12 +26,18 @@ R_{fi} = 2 \mathrm{Re} \mathrm{Tr}\left(\mathcal{V}_{fi}^\dagger \sigma_{fi}\rig
 
 with the jumps J_k of the photons and their recoils κ_k. The matrix elements are those of the lattice site. The coupling is weak in the frame in which the control gives no recoil. There its light shift is the same for every axial level, and the probe carries the recoil of both beams.
 
-A cooling photon leaves most atoms outside the dark state. The integral of the internal state after this photon over the time gives the time τ that the atom needs to return, and the photons of the return change n on the way. The same integral gives the probability that the light takes the atom back up before it scatters. The estimate therefore follows two chains, one for the atoms in the dark state and one for the others.
-
-An atom of the cloud visits many distances within one step of its cooling. Its rates are the averages over its orbit,
+A cooling photon leaves most atoms outside the dark state. The estimate therefore follows two chains, one for the atoms in the dark state and one for the others. Let P(t) be the population outside the dark state and P̄ its stationary value. An atom that starts outside, as the stationary state holds it, returns within
 
 ```math
-\bar{R} = \frac{1}{T}\int_0^T R\left(r(t)\right) \mathrm{d}t, \qquad (\text{A}32.3)
+\tau = \frac{1}{1 - \bar{P}} \int_0^\infty \left(P(t) - \bar{P}\right) \mathrm{d}t. \qquad (\text{A}32.3)
+```
+
+The integral of P(t) − P̄ after a cooling photon is bτ, with b the probability that this photon leaves the atom outside. The photons of the return change n on the way, and some atoms go back up before they scatter. Where the light holds less than 60 percent of the atoms in the dark state the return takes 10 ms.
+
+An atom of the cloud visits many distances within one step of its cooling, and it crosses the core much faster than it returns to the dark state. Its rates and its share outside are the averages over its orbit,
+
+```math
+\bar{R} = \frac{1}{T}\int_0^T R\left(r(t)\right) \mathrm{d}t, \qquad (\text{A}32.4)
 ```
 
 for the orbits of [chapter 9](../09_radial_motion/README.md) with their thermal weights. The estimate leaves out the losses and the correlation of a photon with the place on the orbit.

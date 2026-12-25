@@ -40,7 +40,7 @@ On the D1 line one channel cools at one distance from the axis, <!--v:r_one-->7.
 
 On the D2 line one channel already cools from the axis to <!--v:r_d2-->14<!--/v--> µm (Fig. 34.3b). The narrow resonance stays within <!--v:res_most_d2-->17<!--/v--> kHz of the red sideband there. On the D1 line it moves from <!--v:res_axis_d1-->73<!--/v--> kHz above the sideband on the axis to <!--v:res_edge_d1-->86<!--/v--> kHz below it at 14 µm.
 
-The next hyperfine level makes this difference. The control lies between F′ = 2 and F′ = 3, which shift |2,+1⟩ in opposite directions. The frequency of the probe makes up for the shift by F′ = 3 on the axis. Farther out this shift falls while the frequency stays, and the resonance follows the sideband. In an atom without F′ = 3 the same light cools near <!--v:r_less-->3.5<!--/v--> µm alone, and the estimate of ⟨n⟩ rises from <!--v:n_with-->0.0095<!--/v--> to <!--v:n_less-->0.13<!--/v-->.
+The next hyperfine level makes this difference. The control lies between F′ = 2 and F′ = 3, which shift |2,+1⟩ in opposite directions. The frequency of the probe makes up for the shift by F′ = 3 on the axis. Farther out this shift falls while the frequency stays, and the resonance follows the sideband. In an atom without F′ = 3 the same light cools near <!--v:r_less-->3.5<!--/v--> µm alone, and the estimate of ⟨n⟩ rises from <!--v:n_with-->0.011<!--/v--> to <!--v:n_less-->0.15<!--/v-->.
 
 ## Field and purity
 
@@ -48,7 +48,7 @@ The next hyperfine level makes this difference. The control lies between F′ = 
 
 *__Fig. 34.4. The price of the second channel__ on the D1 line. (a) The estimate against a steady error of the field at fixed settings. (b) The moving clouds with settings searched for each condition.*
 
-The second channel uses |2,−1⟩, which moves with the field against |1,−1⟩ by 1.4 kHz/mG. The two channels therefore need a steady field, as the stretched pair does (Fig. 34.4a). At fixed settings an error of 10 mG raises the estimate from <!--v:field_both_0-->0.0050<!--/v--> to <!--v:field_both_10-->0.010<!--/v--> at most, and one of 20 mG to <!--v:field_both_20-->0.038<!--/v-->. The stretched pair with a second probe is less sensitive and stays at <!--v:field_swapped_20-->0.0089<!--/v--> with 20 mG. The clock pair alone keeps its value within 100 mG.
+The second channel uses |2,−1⟩, which moves with the field against |1,−1⟩ by 1.4 kHz/mG. The two channels therefore need a steady field, as the stretched pair does (Fig. 34.4a). At fixed settings an error of 10 mG raises the estimate from <!--v:field_both_0-->0.0059<!--/v--> to <!--v:field_both_10-->0.011<!--/v--> at most, and one of 20 mG to <!--v:field_both_20-->0.041<!--/v-->. The stretched pair with a second probe is less sensitive and stays at <!--v:field_swapped_20-->0.0092<!--/v--> with 20 mG. The clock pair alone keeps its value within 100 mG.
 
 With settings searched for a field that scatters by 20 mG the two clouds with two channels end at <!--v:n_both_d1_mG20-->0.011<!--/v--> and <!--v:n_mirror_d1_mG20-->0.0095<!--/v-->, below the clock pair at <!--v:n_clock_d1-->0.014<!--/v--> (Fig. 34.4b). At 20 dB they end at <!--v:n_both_d1_20dB-->0.0082<!--/v--> and <!--v:n_mirror_d1_20dB-->0.0090<!--/v-->. Two channels are the best EIT cooling of the D1 line under each of these conditions.
 

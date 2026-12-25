@@ -148,7 +148,7 @@ Co-propagating beams have k_p − k_c ≈ 0, so that the dark state does not cou
 
 ## Control and probe power allocation
 
-The strong control drives |2,+1⟩ → |2′,0⟩ and the weak probe |1,−1⟩ → |2′,0⟩. The dark state is therefore mostly |1,−1⟩. The transition of the control has the dipole factor 1/4 against 1/12 for that of the probe, so that the same Rabi frequency needs a third of the power. The control is also the carrier of the forward beam, which has the full power, while the backward beam returns at most half of it. The planned chapter on the [swapped roles](planned/43_swapped_roles.md) compares the other assignment with its own settings.
+The strong control drives |2,+1⟩ → |2′,0⟩ and the weak probe |1,−1⟩ → |2′,0⟩. The dark state is therefore mostly |1,−1⟩. The transition of the control has the dipole factor 1/4 against 1/12 for that of the probe, so that the same Rabi frequency needs a third of the power. The control is also the carrier of the forward beam, which has the full power, while the backward beam returns at most half of it. The planned chapter on the [swapped roles](planned/44_swapped_roles.md) compares the other assignment with its own settings.
 
 ## A vertical fiber
 
@@ -203,7 +203,7 @@ From chapter 4 on the model keeps the carrier and the upper first-order sideband
 \frac{P_n}{P} = J_n(\beta)^2
 ```
 
-of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/38_modulator_sidebands.md) adds them with their phases.
+of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/39_modulator_sidebands.md) adds them with their phases.
 
 ## Transverse magnetic field
 

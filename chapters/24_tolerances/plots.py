@@ -221,7 +221,44 @@ def apparatus_figure(d):
     figures.save(fig, IMAGES, "fig4_apparatus", [])
 
 
-FIGURES = {"fig1_knobs": (knobs_figure, ("knobs",)), "fig2_resonances": (resonances_figure, ("knobs",)), "fig3_tuning": (tuning_figure, ("tuning", "knobs")), "fig4_apparatus": (apparatus_figure, ("apparatus",))}
+PAIRS = {("D2 clock", 50.0): ("clock pair", dict(color=style.COLOR["D2 line"], marker="s", mfc="white")), ("D2 stretched", 10.0): ("stretched pair, 10 mG", dict(color=style.OKABE_ITO["vermilion"], marker="o")),
+         ("D2 stretched", 20.0): ("stretched pair, 20 mG", dict(color=style.OKABE_ITO["bluish_green"], marker="^"))}
+
+
+def impure_rows(d):
+    """for each pair and scatter of the field of the stage impure: the extinction ratios of its apparatus and <n>"""
+    return {(q["cloud"], q["field_sd_mG"]): (np.array([r["dB"] for r in q["clouds"]]), np.array([r["set_again"]["n_window"] for r in q["clouds"]])) for q in d["impure"]["rows"]}
+
+
+def impure_figure(d):
+    """both pairs of the D2 line in the same apparatus with light of any purity: <n> against the extinction ratio, and that of the stretched pair over that of the clock pair"""
+    rows = impure_rows(d)
+    fig, (ax, bx) = style.figure("two", 7.2, ncols=2)
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.155, top=0.86, wspace=0.22)
+    clock = rows["D2 clock", 50.0]
+    for key, (said, look) in PAIRS.items():
+        dB, n = rows[key]
+        ax.plot(dB, n, ls="none", ms=4.4, label=said, **look)
+        fit = np.polyfit(dB, np.log(n), 2)                         # a smooth line through the points
+        x = np.linspace(dB.min(), dB.max(), 60)
+        ax.plot(x, np.exp(np.polyval(fit, x)), color=look["color"], lw=1.0, ls=style.DASHED if key[0] == "D2 clock" else "-", zorder=1)
+        if key != ("D2 clock", 50.0):
+            bx.plot(dB, n / clock[1], ls="none", ms=4.4, **look)
+    ax.set(yscale="log", xlabel="extinction ratio (dB)", ylabel="⟨n⟩ from 7 to 10 ms")
+    ax.set_yticks([0.01, 0.03, 0.1, 0.3, 1.0], ["0.01", "0.03", "0.1", "0.3", "1"])
+    bx.set(yscale="log", xlabel="extinction ratio (dB)", ylabel="⟨n⟩ over that of the clock pair")
+    bx.axhline(1, color=style.INK, lw=style.FRAME_PT)
+    bx.set_yticks([0.03, 0.1, 0.3, 1.0], ["0.03", "0.1", "0.3", "1"])
+    for a in (ax, bx):
+        a.yaxis.set_minor_formatter(style.plt.NullFormatter())
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.065, 1.0), ncol=3, frameon=False, fontsize=style.TICK_PT, columnspacing=1.8)
+    style.panel(ax, "a", x=0.0, y=1.02)
+    style.panel(bx, "b", x=0.0, y=1.02)
+    figures.save(fig, IMAGES, "fig5_impure", [])
+
+
+FIGURES = {"fig1_knobs": (knobs_figure, ("knobs",)), "fig2_resonances": (resonances_figure, ("knobs",)), "fig3_tuning": (tuning_figure, ("tuning", "knobs")), "fig4_apparatus": (apparatus_figure, ("apparatus",)),
+           "fig5_impure": (impure_figure, ("impure",))}
 
 
 # the numbers of the pages ---------------------------------------------------------------------------------------------------------------------
@@ -276,6 +313,19 @@ def page_values(d):
             n = [r["set_again"]["n_window"] for r in row["clouds"]]
             v["median_sd%g" % row["field_sd_mG"]] = two(float(np.median(n)))
             v["warmer_sd%g" % row["field_sd_mG"]] = "%d" % sum(a > b["set_again"]["n_window"] for a, b in zip(n, d["apparatus"]["clouds"]["D2 tone"]))
+    if "impure" in d:                                              # both pairs in light of any purity
+        rows = impure_rows(d)
+        dB, clock = rows["D2 clock", 50.0]
+        low, high = dB < 20, dB >= 20
+        for key, k in ((("D2 clock", 50.0), "clock"), (("D2 stretched", 10.0), "s10"), (("D2 stretched", 20.0), "s20")):
+            n = rows[key][1]
+            v.update({"imp_" + k: two(np.median(n)), "imp_low_" + k: two(np.median(n[low])), "imp_high_" + k: two(np.median(n[high])), "imp_from_" + k: two(np.quantile(n, 0.16)), "imp_to_" + k: two(np.quantile(n, 0.84))})
+            if k != "clock":
+                v.update({"imp_ratio_" + k: "%.1f" % np.median(clock / n), "imp_ratio_low_" + k: "%.1f" % np.median((clock / n)[low]), "imp_ratio_high_" + k: "%.1f" % np.median((clock / n)[high]), "imp_warmer_" + k: "%d" % np.sum(n > clock)})
+        v["imp_count_low"] = "%d" % low.sum()
+        for q, key, names in zip(d["impure"]["rows"], ("clock", "s10", "s20"), (("dB", "R", "share"), ("dB", "field_mG", "partners"), ("dB", "field_mG", "partners"))):          # what follows ln <n> of each pair
+            log = np.log([c["set_again"]["n_window"] for c in q["clouds"]])
+            v.update({"imp_corr_%s_%s" % (key, name): ("%+.1f" % np.corrcoef(np.abs([c[name] for c in q["clouds"]]), log)[0, 1]).replace("-", "−") for name in names})
     return v
 
 
@@ -290,7 +340,7 @@ def law_block(d):
 
 
 def page_content():
-    d = load("knobs", "tuning", "apparatus", "scatter")
+    d = load("knobs", "tuning", "apparatus", "scatter", "impure")
     values = page_values(d)
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
                                  "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=pages.contents_block(os.path.join(HERE, "APPENDIX.md")), law=law_block(d)), values),
@@ -298,7 +348,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("knobs", "tuning", "apparatus", "scatter")
+    d = load("knobs", "tuning", "apparatus", "scatter", "impure")
     for name, (draw, needs) in FIGURES.items():
         if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
             draw(d)

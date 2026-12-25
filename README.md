@@ -12,15 +12,15 @@ The motion along the fiber limits how well light is stored in the atoms and retr
 
 ## Cooling with one laser
 
-The design to build now cools the clock pair |1,−1⟩, |2,+1⟩ with the 780 nm laser of the laboratory, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM). It takes a field of 3.23 G that may err by a gauss. After 10 ms the atoms still trapped have **⟨n⟩ = <!--v:best_tone-->0.027<!--/v-->**. Of all the atoms at the start <!--v:design_ground-->95 percent<!--/v--> are then in the axial ground level and <!--v:design_lost-->3 percent<!--/v--> are lost.
+The design to build now cools the clock pair |1,−1⟩, |2,+1⟩ with the 780 nm laser of the laboratory, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM). It takes a field of 3.23 G that may err by a gauss. After 10 ms the atoms still trapped have **⟨n⟩ = <!--v:best_tone-->0.027<!--/v-->**. Of all the atoms at the start <!--v:design_ground-->95 percent<!--/v--> are then in the axial ground level and <!--v:design_lost-->3 percent<!--/v--> are lost. Settings found later, with the AOM at 120 MHz in place of 99 MHz, lower ⟨n⟩ to <!--v:later_modulators-->0.018<!--/v--> in pure light. At an extinction ratio of 20 dB they lower it from 0.041 to <!--v:own_clock_20-->0.025<!--/v--> ([chapters 17](chapters/17_stretched_pair/README.md) and [38](chapters/38_changing_light/README.md)).
 
 ![The mean axial occupation of the best configurations of ⁸⁷Rb and of ⁸⁵Rb in pure light, at 20 dB and over the unmeasured apparatus, and what each configuration adds to the laboratory](images/results.png)
 
 *__Fig. 2. The EIT configurations.__ Each row names the ground sublevels |F,m_F⟩ that the light joins. Triangles stand for ⁸⁵Rb and stars for free tones from AOMs. (a) ⟨n⟩ of the moving cloud in pure light and at an extinction ratio of 20 dB. The bands hold 68 percent of the apparatus that the laboratory may have, with the median as a line. (b) The share of the atoms in the sublevel of the probe and the additions to a 780 nm laser, an EOM with one drive, an AOM in double pass and a pair of coils. The level is the number of these additions.*
 
-The same laser and modulators cool the stretched pair |1,+1⟩, |2,+1⟩ in a field of 50 G that repeats within 10 mG, without the quarter-wave plate behind the AOM. At an extinction ratio of 10 dB this pair stays near 0.01, and the clock pair ends at <!--v:own_clock_10-->0.13<!--/v--> ([chapter 17](chapters/17_stretched_pair/README.md)).
+The same laser and modulators cool the stretched pair |1,+1⟩, |2,+1⟩ in a field of 50 G that repeats within 10 mG, without the quarter-wave plate behind the AOM. At an extinction ratio of 10 dB this pair stays near 0.01, and the clock pair ends at <!--v:own_clock_10-->0.063<!--/v--> ([chapter 17](chapters/17_stretched_pair/README.md)).
 
-In pure light an AOM for each tone in place of the EOM lowers ⟨n⟩ of the clock pair to <!--v:free_d2_clock-->0.012<!--/v--> and that of the stretched pair to <!--v:free_d2_stretched-->0.0057<!--/v--> ([chapters 32](chapters/32_free_tones/README.md) and [33](chapters/33_aom_light/README.md)). At 10 dB they bring the two pairs to <!--v:free_clock_10-->0.025<!--/v--> and <!--v:free_pair_10-->0.010<!--/v-->, so that the stretched pair gains nothing. Five AOMs make these tones from the one laser, without an EOM.
+In pure light an AOM for each tone in place of the EOM lowers ⟨n⟩ of the clock pair to <!--v:free_d2_clock-->0.012<!--/v--> and that of the stretched pair to <!--v:free_d2_stretched-->0.0057<!--/v--> ([chapters 32](chapters/32_free_tones/README.md) and [33](chapters/33_aom_light/README.md)). Light that changes during the cooling takes them to <!--v:program_clock-->0.0093<!--/v--> and <!--v:program_stretched-->0.0040<!--/v--> ([chapter 38](chapters/38_changing_light/README.md)). At 10 dB constant light brings the two pairs to <!--v:free_clock_10-->0.025<!--/v--> and <!--v:free_pair_10-->0.010<!--/v-->, so that the stretched pair gains nothing. Five AOMs make these tones from the one laser, without an EOM.
 
 ## What limits the result
 
@@ -106,7 +106,7 @@ The fiber in the vacuum chamber is about 1.5 m long. I designed and characterize
 
 ## Chapters
 
-The theory and <!--v:done_count-->thirty-seven<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again. [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move.
+The theory and <!--v:done_count-->thirty-eight<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again. [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move.
 
 <details>
 <summary><b>The chapters by part (Fig. 14)</b></summary>
@@ -116,45 +116,49 @@ The theory and <!--v:done_count-->thirty-seven<!--/v--> chapters are done. Each 
 *__Fig. 14. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK. A card names any other condition, such as a start at 400/60 µK or one percent of the light in LP₀₂.*
 
 <!-- begin chapters -->
-**Part I. EIT cooling of one atom on the fiber axis.** From a three-level atom to the sixteen D1 sublevels in the light of one laser.
+**Part I. EIT cooling of one atom on the fiber axis.**
 
 [Theory](theory/README.md) · [1. Three-level model](chapters/01_three_level/README.md) · [2. Lattice-site motion](chapters/02_lattice_motion/README.md) · [3. D1 manifold](chapters/03_d1_manifold/README.md) · [4. Single-laser tone generation](chapters/04_eom_aom/README.md) · [5. Zeeman and Stark shifts](chapters/05_stark_zeeman/README.md)
 
-**Part II. Dark states and the magnetic field.** The field becomes a setting, and every path of the dark state counts.
+**Part II. Dark states and the magnetic field.**
 
 [6. Second dark resonance](chapters/06_second_dark_state/README.md) · [7. F′ = 1 interference](chapters/07_f1_interference/README.md)
 
-**Part III. A thermal cloud in the core.** The atoms spread across the core and move through it.
+**Part III. A thermal cloud in the core.**
 
 [8. Frozen three-dimensional cloud](chapters/08_cloud/README.md) · [9. Radial motion](chapters/09_radial_motion/README.md) · [10. Quantum trajectories](chapters/10_trajectories/README.md)
 
-**Part IV. The D2 line and optical pumping.** The same light on the D2 line, a pump for |1,0⟩, then slightly elliptical light.
+**Part IV. The D2 line and optical pumping.**
 
 [11. The D2 line](chapters/11_d2_line/README.md) · [12. Optical pumping with an additional laser](chapters/12_pump_laser/README.md) · [13. Optical pumping by a second tone on the EOM](chapters/13_second_drive/README.md) · [14. Polarization purity](chapters/14_polarization/README.md)
 
-**Part V. The cloud in the laboratory.** What a Raman pulse reads, and how the clouds depend on the light, the field and the loading of an apparatus.
+**Part V. The cloud in the laboratory.**
 
 [15. Raman thermometry](chapters/15_raman_thermometry/README.md) · [16. Returned light and lattice power](chapters/16_light_powers/README.md) · [17. A stretched pair in a tilted field](chapters/17_stretched_pair/README.md) · [18. Initial temperature and a second drive tone](chapters/18_initial_temperature/README.md) · [19. Light in two guided modes](chapters/19_guided_mode/README.md) · [20. Loading and transport](chapters/20_transport/README.md) · [21. The anti-trapped excited state](chapters/21_anti_trapping/README.md)
 
-**Part VI. The lattice, the density and the tolerances.** Lattices of other wavelengths and powers, clouds of many atoms, and what an apparatus with errors reaches.
+**Part VI. The lattice, the density and the tolerances.**
 
 [22. The trapping wavelength](chapters/22_trapping_wavelength/README.md) · [23. The atomic density](chapters/23_density/README.md) · [24. Tolerances and tuning](chapters/24_tolerances/README.md) · [25. Lattice in the LP₀₂ mode](chapters/25_lp02_lattice/README.md) · [26. An optically thick cloud](chapters/26_optical_depth/README.md) · [27. Dark states and standing waves](chapters/27_dark_states/README.md) · [28. Wavelength and power of the lattice](chapters/28_lattice_map/README.md) · [29. Magnetic noise and lattice polarization](chapters/29_field_noise/README.md)
 
-**Part VII. Raman light.** What a Raman pulse can state after cooling in impure light, and the sequence that one run needs.
+**Part VII. Raman light.**
 
 [30. Raman thermometry in impure light](chapters/30_thermometry_claims/README.md)
 
-**Part VIII. Another isotope.** The clouds of the study with ⁸⁵Rb in the same lattice.
+**Part VIII. Another isotope.**
 
 [31. ⁸⁵Rb in the same lattice](chapters/31_rubidium85/README.md)
 
-**Part IX. Light from acousto-optic modulators alone.** Every tone gets its own frequency and power, first in the model and then in the optics. More than one cooling channel follows.
+**Part IX. Light from acousto-optic modulators alone.**
 
 [32. Light with free tones](chapters/32_free_tones/README.md) · [33. Light from acousto-optic modulators alone](chapters/33_aom_light/README.md) · [34. Two and three cooling channels](chapters/34_cooling_channels/README.md)
 
-**Part X. Raman pulses, measurement and cooling.** A thermometry whose reading does not depend on the place of the atom, Raman sideband cooling, and the best scheme for each condition.
+**Part X. Raman pulses, measurement and cooling.**
 
 [35. Raman thermometry by repeated pulses](chapters/35_repeated_pulses/README.md) · [36. Raman sideband cooling of the same cloud](chapters/36_raman_cooling/README.md) · [37. The best scheme for each condition](chapters/37_best_scheme/README.md)
+
+**Part XI. Light that changes in time.**
+
+[38. Light that changes during the cooling](chapters/38_changing_light/README.md)
 <!-- end chapters -->
 
 </details>
@@ -187,7 +191,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 2.0.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 2.1.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

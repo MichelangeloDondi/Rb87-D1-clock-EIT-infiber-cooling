@@ -527,6 +527,18 @@ def errors():
     O.save(RESULTS, "errors.json", dict(spread=SPREAD, sizes=out))
 
 
+def revalue():
+    """the estimates of the settings of light.json with the rates of core.level_rates as they are now, as the stage of this name in chapter 32"""
+    schemes, q = {"D2 clock 2": F.clock(2), "D2 clock 1": F.clock(1), "D2 stretched": F.stretched()}, O.load(RESULTS, "light.json")
+    with Pool(WORKERS) as pool:
+        for case, rows in q.items():
+            old = [r["estimate"] for r in rows]
+            for r, n in zip(rows, F.revalued(pool, schemes[case], case.split(" ", 1)[0], rows)):
+                r.update({k: n for k in ("n", "estimate") if k in r})
+            print(case, "from", np.round(old, 4).tolist(), "to", np.round([r["estimate"] for r in rows], 4).tolist(), flush=True)
+    O.save(RESULTS, "light.json", q)
+
+
 def headline():
     """for the first page: the cloud of the pulses on |1,-1>, the lowest and the highest of the best <n> of both methods over the conditions, and <n> with the partners that an atom has in a cloud of 1e4 atoms
     and the light searched for them"""
@@ -538,7 +550,7 @@ def headline():
                                           best={f: [min(v), max(v)] for f, v in lows.items()}, partners=plots.partners_of(1e4), shared={n: rows[0]["n_window"] for n, rows in d["together"].items()}))
 
 
-STAGES = dict(map=map_, light=light, after=after, noise=noise, shared=shared, removal=removal, sampled=sampled, together=together, experiments=experiments, errors=errors, headline=headline)
+STAGES = dict(map=map_, light=light, after=after, noise=noise, shared=shared, removal=removal, sampled=sampled, together=together, experiments=experiments, errors=errors, revalue=revalue, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["one"]:

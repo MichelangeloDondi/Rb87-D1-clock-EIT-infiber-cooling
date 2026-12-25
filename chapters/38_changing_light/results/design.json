@@ -1,0 +1,188 @@
+{
+ "chapter 13": {
+  "x": [
+   1.718864852172308,
+   -1.0637783590223038,
+   24.611839429948418,
+   3.9871461116147806,
+   -198.24741405409327,
+   -0.3010299956639812,
+   3.2289127095719046,
+   -4.0,
+   -0.08740328946057224
+  ],
+  "modulators": {
+   "eom_MHz": 7032.779985982624,
+   "beta": 0.36715194712632565,
+   "second_tone_MHz": 6615.567893944555,
+   "second_beta": 0.09761995516922671,
+   "aom_MHz": -198.24741405409327
+  },
+  "B_G": 3.2289127095719046,
+  "rows": [
+   {
+    "kind": "field",
+    "field_error_G": -1.0,
+    "returned": null,
+    "extinction_dB": null,
+    "n": 0.025823712309593794
+   },
+   {
+    "kind": "field",
+    "field_error_G": -0.3,
+    "returned": null,
+    "extinction_dB": null,
+    "n": 0.02526065625833117
+   },
+   {
+    "kind": "field",
+    "field_error_G": 0.0,
+    "returned": null,
+    "extinction_dB": null,
+    "n": 0.025251262739515057
+   },
+   {
+    "kind": "field",
+    "field_error_G": 0.3,
+    "returned": null,
+    "extinction_dB": null,
+    "n": 0.0253617630622818
+   },
+   {
+    "kind": "field",
+    "field_error_G": 1.0,
+    "returned": null,
+    "extinction_dB": null,
+    "n": 0.02608737059891803
+   },
+   {
+    "kind": "returned light",
+    "field_error_G": 0.0,
+    "returned": 0.35,
+    "extinction_dB": null,
+    "n": 0.03270095697138511
+   },
+   {
+    "kind": "returned light",
+    "field_error_G": 0.0,
+    "returned": 0.15,
+    "extinction_dB": null,
+    "n": 0.06730369552737536
+   },
+   {
+    "kind": "20 dB",
+    "field_error_G": 0.0,
+    "returned": null,
+    "extinction_dB": 20.0,
+    "n": 0.04394228953322092
+   },
+   {
+    "kind": "20 dB",
+    "field_error_G": 0.0,
+    "returned": null,
+    "extinction_dB": 20.0,
+    "n": 0.03298338667256773
+   },
+   {
+    "kind": "four tones",
+    "field_error_G": 0.0,
+    "returned": null,
+    "extinction_dB": null,
+    "n": 0.017476647140608585
+   }
+  ]
+ },
+ "this chapter": {
+  "x": [
+   1.741206665862136,
+   -1.08846503958622,
+   11.464304932562152,
+   -14.563205874749917,
+   -240.94553357440685,
+   -0.3010299956639812,
+   3.081799182755363,
+   -7.683024153761352,
+   -0.12830603239356814
+  ],
+  "modulators": {
+   "eom_MHz": 7075.478460148356,
+   "beta": 0.3485583420339702,
+   "second_tone_MHz": 6609.101523972771,
+   "second_beta": 0.0910914317820025,
+   "aom_MHz": -240.94553357440685
+  },
+  "B_G": 3.081799182755363,
+  "rows": [
+   {
+    "kind": "field",
+    "field_error_G": -1.0,
+    "returned": null,
+    "extinction_dB": null,
+    "n": 0.016565198118313182
+   },
+   {
+    "kind": "field",
+    "field_error_G": -0.3,
+    "returned": null,
+    "extinction_dB": null,
+    "n": 0.016083037723950897
+   },
+   {
+    "kind": "field",
+    "field_error_G": 0.0,
+    "returned": null,
+    "extinction_dB": null,
+    "n": 0.015955943249490567
+   },
+   {
+    "kind": "field",
+    "field_error_G": 0.3,
+    "returned": null,
+    "extinction_dB": null,
+    "n": 0.01585245496386737
+   },
+   {
+    "kind": "field",
+    "field_error_G": 1.0,
+    "returned": null,
+    "extinction_dB": null,
+    "n": 0.015669370271883552
+   },
+   {
+    "kind": "returned light",
+    "field_error_G": 0.0,
+    "returned": 0.35,
+    "extinction_dB": null,
+    "n": 0.021630424773985607
+   },
+   {
+    "kind": "returned light",
+    "field_error_G": 0.0,
+    "returned": 0.15,
+    "extinction_dB": null,
+    "n": 0.045438335774882224
+   },
+   {
+    "kind": "20 dB",
+    "field_error_G": 0.0,
+    "returned": null,
+    "extinction_dB": 20.0,
+    "n": 0.02906034929159677
+   },
+   {
+    "kind": "20 dB",
+    "field_error_G": 0.0,
+    "returned": null,
+    "extinction_dB": 20.0,
+    "n": 0.022304643584308233
+   },
+   {
+    "kind": "four tones",
+    "field_error_G": 0.0,
+    "returned": null,
+    "extinction_dB": null,
+    "n": 0.01195468558831213
+   }
+  ]
+ }
+}

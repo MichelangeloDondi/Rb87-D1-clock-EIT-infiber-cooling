@@ -233,6 +233,16 @@ def estimates(pool, scheme, line, condition, points):
     return np.reshape(v, (len(points), len(parts))) @ np.array([w for _, _, w in parts])
 
 
+def revalued(pool, scheme, line, rows):
+    """the estimates of stored settings, for rows with the settings x and, where they have one, a condition (start, extinction_dB, scatter_mG)"""
+    conditions = [Condition(r.get("start", "default"), r.get("extinction_dB"), r.get("scatter_mG", 0.0)) for r in rows]
+    jobs = [(k, q[2], (scheme, line, c, q, list(map(float, r["x"])))) for k, (r, c) in enumerate(zip(rows, conditions)) for q in c.parts()]
+    out = np.zeros(len(rows))
+    for (k, w, _), n in zip(jobs, pool.map(estimate, [j for _, _, j in jobs], chunksize=1)):
+        out[k] += w * n
+    return out.tolist()
+
+
 def search(scheme, line, x0, pool, condition=Condition(), lower=None, upper=None, report=None, **options):
     """core.search.evolution of the estimate under the condition from x0: (x, <n>, record)"""
     from .search import evolution

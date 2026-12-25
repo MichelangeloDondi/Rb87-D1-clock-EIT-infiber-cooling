@@ -2,6 +2,21 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.1.0
+
+Chapter 38 lets the light change during the cooling. With an AOM for each tone a program of the light lowers ⟨n⟩ of the stretched pair from 0.0066 to 0.0040 and that of the clock pair from 0.012 to 0.0093. The chapter also finds constant light for the design to build now that cools further, with the AOM near 120 MHz in place of 99 MHz. Chapter 17 searches the clock pair in impure light from these settings, and the stretched pair in fields from 20 to 50 G. Chapter 24 compares both pairs in the same apparatus with light of 10 to 35 dB.
+
+The fast estimate of the clouds has a better rule for the return to the dark state ([chapter 32](chapters/32_free_tones/APPENDIX.md#a-the-estimate)). The median ratio of the clouds to it is now 1.19 (1.37 before). It moves the medians of chapter 37 over laboratories with errors.
+
+| ⟨n⟩ on the D2 line | 2.0.0 | 2.1.0 |
+|---|---|---|
+| clock pair with the EOM, pure light, settings searched | 0.028 | 0.018 |
+| the same at 20 dB | 0.042 | 0.025 |
+| the same at 15 dB | 0.066 | 0.036 |
+| the same at 10 dB | 0.13 | 0.063 |
+| clock pair with free tones, median with errors of 5 percent and 10 mG | 0.014 | 0.016 |
+| stretched pair with free tones, median with the same errors | 0.0071 | 0.0081 |
+
 ## 2.0.0
 
 Chapter 36 cools the same clouds with Raman pulses. Its model is tested on the spectra of a published experiment, on the whole density matrix of one atom and on wave functions in three dimensions. Chapter 37 compares EIT cooling and Raman pulses with settings of their own under 45 conditions, in laboratories with errors, with several atoms in a site and beside published experiments. The first page now opens with these results. The results of every EIT configuration stand in [docs/RESULTS.md](docs/RESULTS.md). Second searches in chapters 17 and 32 lower ⟨n⟩ in impure light. The stretched pair of the D2 line now stays near 0.01 at an extinction ratio of 10 dB, with the EOM and with free tones.

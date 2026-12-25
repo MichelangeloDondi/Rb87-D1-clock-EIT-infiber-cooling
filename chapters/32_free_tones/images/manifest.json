@@ -1,25 +1,25 @@
 {
  "fig1_scheme": {
-  "../results/searches.json": "b70a7edaf37cacfacbb3915e792079b74691f57e70c17f3809dec82b1d3f9de7"
+  "../results/searches.json": "b8e058baa1e92d62792202555e55a92c20515656073ad40ce85aa5fb6881d7fe"
  },
  "fig2_clouds": {
-  "../results/clouds.json": "023ea4d62db0a070b839761e66f59130b651a6e4c9582d0d2a5014fa51d5bae8"
+  "../results/clouds.json": "6bfb2ec11db57ae573ab8a90500251cbbe9c8546eaba0a39841f6435e54a07bf"
  },
  "fig3_freedoms": {
-  "../results/across.json": "f72812dbd0eedd6c2b8171bf62087f97270e5510285410da00c143b7a84554b2",
-  "../results/clouds.json": "023ea4d62db0a070b839761e66f59130b651a6e4c9582d0d2a5014fa51d5bae8",
+  "../results/across.json": "e00af93295c9c9259e9c581dfadbbafde36ddb0164c277b78f474343d45e4d9c",
+  "../results/clouds.json": "6bfb2ec11db57ae573ab8a90500251cbbe9c8546eaba0a39841f6435e54a07bf",
   "../results/freedoms.json": "001e0d7cec0c3d8ff2fc3ca74b73c6cc70190f998a98dc4b4d0f7a3dea7c2d01"
  },
  "fig4_conditions": {
-  "../results/clouds.json": "023ea4d62db0a070b839761e66f59130b651a6e4c9582d0d2a5014fa51d5bae8"
+  "../results/clouds.json": "6bfb2ec11db57ae573ab8a90500251cbbe9c8546eaba0a39841f6435e54a07bf"
  },
  "fig5_powers": {
-  "../results/clouds.json": "023ea4d62db0a070b839761e66f59130b651a6e4c9582d0d2a5014fa51d5bae8",
-  "../results/other.json": "2126dae032ec585df9e118c656459e4ab9c1910edb46d3e3a7b3a04c981a09f9",
-  "../results/powers.json": "e873fc27bad92f84879879ad6c9b9cd1458e4caf5dd39b1dfccfa8ba98d11bdc",
-  "../results/retuned.json": "088c83f134f2275f3798f22afe5163f8bf19a85564a85064e354788c63afd673"
+  "../results/clouds.json": "6bfb2ec11db57ae573ab8a90500251cbbe9c8546eaba0a39841f6435e54a07bf",
+  "../results/other.json": "29ef655100795c772085dc31d3a225dfa1a3fa68104c1dcd169a2db76fce9591",
+  "../results/powers.json": "2e3bc6bc394aa0293fd48edae76cd36e96903ce723846b06f2297b8b479c1cc4",
+  "../results/retuned.json": "f48342ff8bb97bdffce4822301b09b125f5ca8256a77e362951cc68f0e0b486a"
  },
  "figv1_estimate": {
-  "../results/clouds.json": "023ea4d62db0a070b839761e66f59130b651a6e4c9582d0d2a5014fa51d5bae8"
+  "../results/clouds.json": "6bfb2ec11db57ae573ab8a90500251cbbe9c8546eaba0a39841f6435e54a07bf"
  }
 }

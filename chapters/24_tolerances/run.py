@@ -4,6 +4,7 @@
     python run.py tuning        results/tuning.json    a laboratory that starts from errors of every knob and scans one knob after the other
     python run.py apparatus     results/apparatus.json the same designs over draws of the properties of the apparatus that are not measured
     python run.py scatter       results/scatter.json   the stretched pair over the same draws in a field that scatters more
+    python run.py impure        results/impure.json    both pairs of the D2 line over the same draws with an extinction ratio down to 10 dB, with the settings that chapter 17 finds for each ratio
     python run.py headline      results/headline.json  the median of these draws for the design to build now, for the first page
 
 The clouds are in the model with every coherence. Every cloud is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 10).
@@ -134,7 +135,8 @@ DRAWS, ATOMS, PHASES, NUMERICS = 32, 440, 2, dict(nodes=28, levels=16, step_us=2
 FIELD_SD_MG = {"D2 tone": 50.0, "D2 stretched": 5.0}
 
 
-RANGES = {"unknown": dict(R=(0.08, 0.5), dB=(18.0, 35.0), share=(0.0, 0.03)), "coupled": dict(R=(0.35, 0.5), dB=(25.0, 35.0), share=(0.0, 0.003))}          # before and after work on the coupling
+RANGES = {"unknown": dict(R=(0.08, 0.5), dB=(18.0, 35.0), share=(0.0, 0.03)), "coupled": dict(R=(0.35, 0.5), dB=(25.0, 35.0), share=(0.0, 0.003)),          # before and after work on the coupling
+          "impure": dict(R=(0.08, 0.5), dB=(10.0, 35.0), share=(0.0, 0.03))}
 
 
 def draws(name, ranges="unknown", count=DRAWS, field_sd_mG=None):
@@ -169,42 +171,59 @@ def light(name, q):
     return [replace(t, rabi0_MHz=a * t.rabi0_MHz * (np.sqrt(q["R"] / 10 ** x[5]) if t.direction < 0 else 1.0)) for t in tones]
 
 
+def own_case(name, q):
+    """(problem, coordinates, home sublevel) of a pair of the D2 line, "D2 clock" or "D2 stretched", in the apparatus q, with the settings that chapter 17 finds for the nearest extinction ratio
+    (own.json, those of pure light above 25 dB)"""
+    y = min(O.load(os.path.join(CL.CHAPTERS, "17_stretched_pair", "results"), "own.json")["pairs"][name], key=lambda r: abs((r["extinction_dB"] or 30.0) - q["dB"]))["y"]
+    if name.endswith("clock"):
+        return PU.PumpProblem("D2", "eom", extinction_dB=q["dB"], angles_deg=tuple(q["angles"]), field_error_G=1e-3 * q["field_mG"]), list(y[:5]) + [0.0] + list(y[5:]), (1, -1)
+    p = ST.StretchedProblem("along", "D2", None, field_error_G=1e-3 * q["field_mG"], extinction_dB=q["dB"], phase_deg=2 * q["angles"][0], pump=CL.WEAK_LINE[:2] + (float(y[6]), float(10 ** y[7])))
+    return p, list(y[:4]) + [float(CL.design("D2 stretched")[4]), 0.0] + list(y[4:6]), (1, 1)
+
+
 def draw_case():
     """one apparatus: the cloud with the tones of the design (light), and with the tones set again to the lines and to the axial frequency of this apparatus"""
     q, name, out = DRAW, DRAW["cloud"], {}
-    with open(DRAW["tones"], "rb") as f:
-        tones = pickle.load(f)
+    if q.get("own"):
+        d1.SECULAR_MIN_MHZ = 3.0                                    # the weak line may stand closer to a two-photon resonance in the light of an apparatus than in a search
     for case in q.get("cases", ("held", "set again")):
-        p, x = problem(name, q), CL.design(name)
+        p, x, home = own_case(name, q) if q.get("own") else (problem(name, q), CL.design(name), CL.home(name))
+        x = np.array(x, float)
         if case == "held":
+            with open(DRAW["tones"], "rb") as f:
+                tones = pickle.load(f)
             s = p.settings(x)
             s = replace(s, R=q["R"], fixed=tuple(tones))
             p.settings = lambda _, s=s: s
         p.case = case                                          # enters the identity of the problem, by which core.trajectories keeps the sites
         x[5] = np.log10(q["R"])
         p.partners = Partners(q["partners"], q["T_uK"])
-        s = M.evaluate([(p, x, q["share"], q["share"])], ATOMS, CAMPAIGN, _Serial(), NUMERICS, PHASES, CL.home(name))[0]
+        s = M.evaluate([(p, x, q["share"], q["share"])], ATOMS, CAMPAIGN, _Serial(), NUMERICS, PHASES, home)[0]
         out[case] = {k: s[k] for k in ("n_window", "sem_window", "n_10ms", "lost_10ms", "P0")}
     print(json.dumps(out))
 
 
-def _draws(name, ranges, count, part, cases, field_sd_mG=None):
-    """the clouds of count apparatus, each in a process of its own"""
-    def one(k, q):
-        def compute():
-            tones = os.path.join(UNITS, "tones_%s_%d.pkl" % (part, k))
+def _draw(name, ranges, part, cases, k, q, own=False):
+    """the clouds of one apparatus, in a process of its own"""
+    def compute():
+        tones = os.path.join(UNITS, "tones_%s_%d.pkl" % (part, k))
+        if "held" in cases:
             with open(tones, "wb") as f:
                 pickle.dump(light(name, q), f)
-            r = subprocess.run([sys.executable, os.path.abspath(__file__), "draw_case"], stdout=subprocess.PIPE, text=True, cwd=HERE,
-                               env=dict(os.environ, APPARATUS_DRAW=json.dumps(dict(q, cloud=name, tones=tones, cases=cases))))
-            if r.returncode:
-                raise RuntimeError("draw %d of %s failed" % (k, name))
-            return json.loads(r.stdout.strip().splitlines()[-1])
-        res = keep.unit(UNITS, "%s_%d" % (part, k), [q, ATOMS, PHASES, sorted(NUMERICS.items())], compute)
-        print(name, ranges, k, ", ".join("%s %.4f" % (c, res[c]["n_window"]) for c in cases), flush=True)
-        return dict(q, **{c.replace(" ", "_"): res[c] for c in cases})
+        r = subprocess.run([sys.executable, os.path.abspath(__file__), "draw_case"], stdout=subprocess.PIPE, text=True, cwd=HERE,
+                           env=dict(os.environ, APPARATUS_DRAW=json.dumps(dict(q, cloud=name, tones=tones, cases=cases, **(dict(own=True) if own else {})))))
+        if r.returncode:
+            raise RuntimeError("draw %d of %s failed" % (k, name))
+        return json.loads(r.stdout.strip().splitlines()[-1])
+    res = keep.unit(UNITS, "%s_%d" % (part, k), [q, ATOMS, PHASES, sorted(NUMERICS.items())] + (["own"] if own else []), compute)
+    print(name, ranges, k, ", ".join("%s %.4f" % (c, res[c]["n_window"]) for c in cases), flush=True)
+    return dict(q, **{c.replace(" ", "_"): res[c] for c in cases})
+
+
+def _draws(name, ranges, count, part, cases, field_sd_mG=None):
+    """the clouds of count apparatus"""
     with ThreadPoolExecutor(WORKERS) as pool:
-        return list(pool.map(lambda job: one(*job), enumerate(draws(name, ranges, count, field_sd_mG))))
+        return list(pool.map(lambda job: _draw(name, ranges, part, cases, *job), enumerate(draws(name, ranges, count, field_sd_mG))))
 
 
 def apparatus(names=CLOUDS):
@@ -225,6 +244,23 @@ def scatter(name="D2 stretched"):
     O.save(RESULTS, "scatter.json", dict(atoms=ATOMS, phases=PHASES, cloud=name, rows=out))
 
 
+IMPURE_MG = (("D2 clock", 50.0), ("D2 stretched", 10.0), ("D2 stretched", 20.0))          # the pairs and the scatter of the field in the stage impure
+
+
+def impure(only=()):
+    """both pairs of the D2 line with the settings that chapter 17 finds for the extinction ratio of each apparatus, from 10 to 35 dB. impure:D2_stretched stores the clouds of this pair alone, for a computer with
+    several nodes, and writes no results"""
+    os.makedirs(UNITS, exist_ok=True)
+    pairs = [q for q in IMPURE_MG if not only or q[0] == only[0].replace("_", " ")]
+    jobs = [(name, "impure", "impure_%s_%g" % (name.replace(" ", "_"), sd), ["set again"], k, q, True) for k in range(DRAWS) for name, sd in pairs for q in [draws(name, "impure", DRAWS, sd)[k]]]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        done = list(pool.map(lambda job: _draw(*job), jobs))
+    if only:
+        return
+    rows = [dict(cloud=name, field_sd_mG=sd, clouds=[r for r, j in zip(done, jobs) if j[2] == "impure_%s_%g" % (name.replace(" ", "_"), sd)]) for name, sd in IMPURE_MG]
+    O.save(RESULTS, "impure.json", dict(atoms=ATOMS, phases=PHASES, ranges=RANGES["impure"], rows=rows))
+
+
 def headline():
     import plots
     q = O.load(RESULTS, "apparatus.json")
@@ -232,7 +268,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=out["D2 tone"]["median"], label="%s, median", start="default", what="D2 line, second tone on the EOM, median over the apparatus with the tones set again", clouds=out))
 
 
-STAGES = dict(knobs=knobs, tuning=tuning, apparatus=apparatus, scatter=scatter, headline=headline)
+STAGES = dict(knobs=knobs, tuning=tuning, apparatus=apparatus, scatter=scatter, impure=impure, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["draw_case"]:

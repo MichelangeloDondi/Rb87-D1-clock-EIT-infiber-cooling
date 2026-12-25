@@ -1,29 +1,29 @@
 {
  "fig1_answers": {
-  "../../32_free_tones/results/clouds.json": "023ea4d62db0a070b839761e66f59130b651a6e4c9582d0d2a5014fa51d5bae8",
+  "../../32_free_tones/results/clouds.json": "6bfb2ec11db57ae573ab8a90500251cbbe9c8546eaba0a39841f6435e54a07bf",
   "../../36_raman_cooling/results/pairs.json": "8d9cb41088b8b8622f6d8219961469b44dea7024d36e7ac36407f5c8167a013b",
   "../../36_raman_cooling/results/published.json": "d3a7a13e3d958bbd61e035b26ea115d9e1f8ba480c39066d6ac836e9bd76718b",
-  "../results/errors.json": "948f2072ccb7c2c8a331b9a3d08c46c4f6e52c8674da72d0fedee8b2dd9592db",
+  "../results/errors.json": "f72c09579cec8286a7fd06462e08d7c826ab50008c43673671ac3a9616f92f01",
   "../results/experiments.json": "b617e22d09abb20ea40c85d6cc3137de4cd02a170648e3854bbe2a8764faddc2",
   "../results/together.json": "49742ebccfc88b02765cec923acc0d5de75322dee10d1aa35bc359e60f0f4ece"
  },
  "fig2_regions": {
-  "../results/light.json": "a76a42544b40c7c41ba9ee75467454456a89e306556ce5b00cfd16bcb73a5715",
+  "../results/light.json": "7df7768f02df39ea40cf02e6062a14a37763d914db302ae4d84b47e2c35f1523",
   "../results/map.json": "adc8fcd33fa23a03dc4f06475d30e5e51b20f3226914bd1e75b9de2d3d780f0c"
  },
  "fig3_schemes": {
-  "../../17_stretched_pair/results/own.json": "e3da151e4ddb19ef5a746bff3da77f245b2c49941c0b330d8a443bc2113327b4",
-  "../../32_free_tones/results/clouds.json": "023ea4d62db0a070b839761e66f59130b651a6e4c9582d0d2a5014fa51d5bae8",
-  "../../34_cooling_channels/results/clouds.json": "3607f49a9e316f1aba63e53ab6b1dbe21252c33d6dfbaf0dab5387daa0c6e28f",
-  "../../34_cooling_channels/results/conditions.json": "1157115e01d22feecf2018d1a4bc94584dbca91561dceb29920dc095669e1ff6",
+  "../../17_stretched_pair/results/own.json": "7b37404cdc93553d81f445c5c9dc0eaec3a8d76f285cde820d3ca7484fee4f59",
+  "../../32_free_tones/results/clouds.json": "6bfb2ec11db57ae573ab8a90500251cbbe9c8546eaba0a39841f6435e54a07bf",
+  "../../34_cooling_channels/results/clouds.json": "ddcf0f2be37ffa6264f534249459fb296f870660b9d7a267bc947650552a7e52",
+  "../../34_cooling_channels/results/conditions.json": "0a56456bbfc5c9664c36a6882c7d1d252643a3979d00257174cc852d11c602a1",
   "../../36_raman_cooling/results/pairs.json": "8d9cb41088b8b8622f6d8219961469b44dea7024d36e7ac36407f5c8167a013b"
  },
  "fig4_time": {
-  "../results/light.json": "a76a42544b40c7c41ba9ee75467454456a89e306556ce5b00cfd16bcb73a5715",
+  "../results/light.json": "7df7768f02df39ea40cf02e6062a14a37763d914db302ae4d84b47e2c35f1523",
   "../results/map.json": "adc8fcd33fa23a03dc4f06475d30e5e51b20f3226914bd1e75b9de2d3d780f0c"
  },
  "fig5_errors": {
-  "../results/errors.json": "948f2072ccb7c2c8a331b9a3d08c46c4f6e52c8674da72d0fedee8b2dd9592db"
+  "../results/errors.json": "f72c09579cec8286a7fd06462e08d7c826ab50008c43673671ac3a9616f92f01"
  },
  "fig6_shared": {
   "../results/shared.json": "1bf867d8def81e4ab0e6accae55b54c3816afd212cba87ef725ad5d896c8b255",
@@ -32,7 +32,7 @@
  "figa1_after": {
   "../../18_initial_temperature/results/starts.json": "c4448252c4e6245db216f715fe66454b019b9e64a19cfc5a2d67e5f650fc51ad",
   "../results/after.json": "57b65293835e871c01ca3d796ce4b993b12a44d119af8632a3335f7dd8b1a781",
-  "../results/light.json": "a76a42544b40c7c41ba9ee75467454456a89e306556ce5b00cfd16bcb73a5715"
+  "../results/light.json": "7df7768f02df39ea40cf02e6062a14a37763d914db302ae4d84b47e2c35f1523"
  },
  "figv1_experiments": {
   "../results/experiments.json": "b617e22d09abb20ea40c85d6cc3137de4cd02a170648e3854bbe2a8764faddc2"

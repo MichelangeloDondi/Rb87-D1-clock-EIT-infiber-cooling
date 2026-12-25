@@ -222,13 +222,29 @@ def field(only=None):
 VARIED = (1, 2, 3, 6, 8)                                           # the ratio, the light shift, the two-photon detuning and the powers of the two pumps change
 
 
+def revalue():
+    """the estimates of all stored settings with the rates of core.level_rates as they are now, as the stage of this name in chapter 32"""
+    with Pool(WORKERS) as pool:
+        for name in ("searches.json", "conditions.json", "clouds.json"):
+            q = O.load(RESULTS, name)
+            for case, rows in q[ISOTOPE].items():
+                line, scheme = case.split(" ", 1)
+                rows = [rows] if isinstance(rows, dict) else rows
+                value = lambda r: r.get("estimate", r.get("n"))
+                old = [value(r) for r in rows]
+                for r, n in zip(rows, F.revalued(pool, SCHEMES[scheme], line, rows)):
+                    r.update({k: n for k in ("n", "estimate") if k in r})
+                print(name, case, "from", np.round(old, 4).tolist(), "to", np.round([value(r) for r in rows], 4).tolist(), flush=True)
+            O.save(RESULTS, name, q)
+
+
 def headline():
     """the clock pair of the D1 line with a second probe, for the first page"""
     r = O.load(RESULTS, "clouds.json")["87"]["D1 F'2 second"]
     O.save(RESULTS, "headline.json", dict(n_10ms=r["n_window"], sem=r["sem_window"], start="default", label="%s on D1", what="D1 line, clock pair and stretched pair with two probes, <n> from 7 to 10 ms"))
 
 
-STAGES = dict(search=search, clouds=clouds, across=across, field=field, conditions=conditions, headline=headline)
+STAGES = dict(search=search, clouds=clouds, across=across, field=field, conditions=conditions, revalue=revalue, headline=headline)
 
 
 if __name__ == "__main__":

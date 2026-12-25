@@ -278,17 +278,21 @@ def budget_rows(root):
     """(<n> of the design to build now, the rows of budget_figure). A row holds a condition of the cloud, <n> with this condition alone changed, and what removes the limit or what the improvement takes"""
     best = best_configurations(root)["D2 tone"]                   # the values of results_figure
     base = best["n"]
-    pure = {q["extinction_dB"]: q["n_window"] for q in _load(root, "17_stretched_pair", "own.json")["pairs"]["D2 clock"]}
+    own = {pair: {q["extinction_dB"]: q["n_window"] for q in _load(root, "17_stretched_pair", "own.json")["pairs"][pair]} for pair in ("D2 clock", "D2 stretched")}
+    lowest = min(q["n_window"] for q in _load(root, "14_polarization", "pump.json")["lines"]["D2 tone"] if q["extinction_dB"] == 10.0)          # with the settings of the design and the best pump
+    instead = lambda dB: "settings for this light, %.3f, or the stretched pair" % own["D2 clock"][dB]
     returned = next(q["searched"]["n_window"] for q in _load(root, "16_light_powers", "light.json")["clouds"]["D2 tone"] if q["R"] == 0.25)
     field = max((q["n_window"] for q in _load(root, "13_second_drive", "field.json")["lines"]["D2"] if abs(q["error_G"]) == 1.0), key=lambda v: abs(v - base))
     idle = next(q["n_window"] for q in _load(root, "32_free_tones", "freedoms.json")["lines"] if q["name"] == "every line but the F = 1 repumper")
     after = next(q for q in _load(root, "37_best_scheme", "after.json")["rows"] if q["case"] == "modulators" and q["eit_us"] == 1e4)
-    return base, (("extinction ratio of 10 dB", pure[10.0], "the stretched pair in 50 G"),
-                  ("extinction ratio of 20 dB", best["impure"], "the stretched pair in 50 G"),
+    later = _load(root, "38_changing_light", "clouds.json")["modulators"]["default, constant"]["n_window"]
+    return base, (("extinction ratio of 10 dB", lowest, instead(10.0)),
+                  ("extinction ratio of 20 dB", best["impure"], instead(20.0)),
                   ("10⁴ atoms, 1.4 partners in a site", _load(root, "23_density", "headline.json")["n_10ms"], "fewer atoms, or a longer cloud"),
                   ("1 percent of the light in LP$_{02}$", _load(root, "19_guided_mode", "searched.json")["clouds"]["D2 tone"]["cloud"]["n_window"], "mode matching at the fiber"),
                   ("half of the returned light", returned, "an AOM for each tone"),
                   ("1 G of error in the field", field, "nothing to remove"),
+                  ("settings of chapter 38", later, "the AOM at %.0f MHz in place of 99 MHz" % (0.5 * abs(_load(root, "38_changing_light", "design.json")["this chapter"]["modulators"]["aom_MHz"]))),
                   ("no idle line of the EOM", idle, "probe and control in separate beams"),
                   ("an AOM for each tone", best_free(root)["D2", "clock"]["n"], "five AOMs, no EOM, no returned light"),
                   ("the stretched pair in 50 G", best_own(root)["n"], "a second pair of coils, a field held to 10 mG"),
@@ -297,14 +301,14 @@ def budget_rows(root):
 
 def budget_figure(root):
     """the design to build now with one condition changed at a time: what raises <n> and what removes this limit, and what lowers it and what it takes"""
-    if not all(c in places.numbered(root) for c in ("32_free_tones", "37_best_scheme")):
+    if not all(c in places.numbered(root) for c in ("32_free_tones", "37_best_scheme", "38_changing_light")):
         return
     base, rows = budget_rows(root)
     up = [k for k, q in enumerate(rows) if q[1] > 1.1 * base]
     down = [k for k, q in enumerate(rows) if q[1] < base / 1.1]
     y = np.arange(len(rows), dtype=float)
     y[down[0]:] += 1.25                                            # the improvements stand apart
-    tall = 9.4
+    tall = 10.1
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, tall * style.CM))
     style.setup()
     ax = fig.add_axes([0.262, 1.2 / tall, 0.33, 1 - 2.05 / tall])
@@ -327,7 +331,7 @@ def budget_figure(root):
     ax.text(base, -1.15, "the design, %.3f" % base, ha="center", va="center", fontsize=style.TEXT_MIN_PT, color=INK["D2"])
     save(fig, os.path.join(root, "images"), "budget", [os.path.join(places.folder(root, c), "results", f) for c, f in (
         ("13_second_drive", "final.json"), ("13_second_drive", "field.json"), ("16_light_powers", "light.json"), ("17_stretched_pair", "own.json"), ("19_guided_mode", "searched.json"),
-        ("23_density", "headline.json"), ("32_free_tones", "clouds.json"), ("32_free_tones", "freedoms.json"), ("37_best_scheme", "after.json"))])
+        ("23_density", "headline.json"), ("32_free_tones", "clouds.json"), ("32_free_tones", "freedoms.json"), ("37_best_scheme", "after.json"), ("38_changing_light", "clouds.json"), ("38_changing_light", "design.json"), ("14_polarization", "pump.json"))])
 
 
 LATTICE_NOISE_DB = -115                    # the relative intensity noise of the lattice light near twice the axial frequency (dB/Hz) of rates_figure and of docs/LIMITATIONS.md
@@ -947,12 +951,19 @@ def _regions(ax):
             ax.add_patch(Rectangle((0.08 + 0.215 * j, 0.08 + 0.215 * i), 0.195, 0.195, fc=c[k], ec="none", alpha=0.8))
 
 
+def _program(ax):
+    """the power of two tones that relax to their last values"""
+    x = np.linspace(0, 1, 60)
+    ax.plot(0.1 + 0.8 * x, 0.25 + 0.6 * np.exp(-5 * x), color=style.OKABE_ITO["vermilion"], lw=1.8, solid_capstyle="round")
+    ax.plot(0.1 + 0.8 * x, 0.6 - 0.42 * np.exp(-5 * x), color=style.OKABE_ITO["blue"], lw=1.8, solid_capstyle="round")
+
+
 ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
          "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
          "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature,
          "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti, "trapping_wavelength": _wavelength, "density": _shared_site, "tolerances": _knobs,
          "lp02_lattice": _lobe, "optical_depth": _thick, "dark_states": _standing, "lattice_map": _lattice_map, "field_noise": _field_noise, "thermometry_claims": _reading, "rubidium85": _heavier, "three_starts": _three_starts,
-         "free_tones": _free_tones, "aom_light": _two_arms, "cooling_channels": _channels, "repeated_pulses": _pulse_train, "raman_cooling": _raman, "best_scheme": _regions}
+         "free_tones": _free_tones, "aom_light": _two_arms, "cooling_channels": _channels, "repeated_pulses": _pulse_train, "raman_cooling": _raman, "best_scheme": _regions, "changing_light": _program}
 TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
@@ -960,7 +971,7 @@ TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\n
           "transport": "loading and\ntransport", "anti_trapping": "anti-trapped\nexcited state", "trapping_wavelength": "the trapping\nwavelength", "density": "atomic\ndensity", "tolerances": "tolerances\nand tuning",
           "lp02_lattice": "lattice in\nLP$_{02}$", "optical_depth": "an optically\nthick cloud",
           "dark_states": "dark states,\nstanding wave", "lattice_map": "map of the\nlattice", "field_noise": "noise of the\nmagnetic field", "thermometry_claims": "thermometry in\nimpure light", "rubidium85": "the isotope\n⁸⁵Rb", "free_tones": "every tone\nfree", "aom_light": "light from\nAOMs alone", "cooling_channels": "two and three\nchannels",
-          "repeated_pulses": "repeated\nRaman pulses", "raman_cooling": "Raman sideband\ncooling", "best_scheme": "the best\nscheme", "three_starts": "three initial\ntemperatures"}
+          "repeated_pulses": "repeated\nRaman pulses", "raman_cooling": "Raman sideband\ncooling", "best_scheme": "the best\nscheme", "changing_light": "light that\nchanges in time", "three_starts": "three initial\ntemperatures"}
 
 def chapters_figure(root):
     """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row, the moving cloud in the second,

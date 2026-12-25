@@ -2,7 +2,7 @@
  "n_10ms": 0.0014584580976976641,
  "sem": 0.000181098462527076,
  "P0_10ms": 0.99908082736656,
- "label": "%s, D2 pump",
+ "label": "%s, pulses",
  "start": "default",
  "what": "Raman sideband cooling, pulses of one frequency, pumping light on the D2 line"
 }

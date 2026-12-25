@@ -4,7 +4,8 @@
     D1             the clock pair on the D1 line without a pump (chapter 10)
     D1 laser       the same with a pump laser at 780 nm (chapter 12)
     D1 stretched   the stretched pair on the D1 line (chapter 17)
-    D2 stretched   the stretched pair on the D2 line, with a weak line of the second drive of the EOM (chapter 17)"""
+    D2 stretched   the stretched pair on the D2 line, with a weak line of the second drive of the EOM (chapter 17)
+    D2 stretched, 50 G   the same pair in 50 G, with the settings of the second search, which serve impure light as well (chapter 17, own.json)"""
 import os
 from dataclasses import replace
 from functools import partial
@@ -17,6 +18,13 @@ CHAPTERS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 WEAK_LINE = ((1, -1), (0, 0), -15.0, 0.4)                          # on |1,-1> -> |0',0>: its transition, its detuning on the axis and its reduced Rabi frequency (MHz)
 STEPS = {"clock": (0.08, 0.1, 20.0, 15.0, 25.0, 0.0, 0.2, 5.0, 0.25), "stretched": (0.08, 0.1, 20.0, 15.0, 12.0, 0.0, 10.0, 3.0)}      # of a round of a search
 SEARCHED = {"D2 tone": (0, 1, 2, 3, 8), "D1": (0, 1, 2, 3, 6), "D1 laser": (0, 1, 2, 3, 8), "D1 stretched": (0, 1, 2, 3, 6, 7), "D2 stretched": (0, 1, 2, 3, 6, 7)}
+
+
+def second():
+    """the settings of the stretched pair of the D2 line in 50 G: the coordinates of core.stretched, and the detuning (MHz) and the reduced Rabi frequency (MHz) of the weak line"""
+    y = next(r["y"] for r in O.load(os.path.join(CHAPTERS, "17_stretched_pair", "results"), "own.json")["pairs"]["D2 stretched"] if r["extinction_dB"] is None)
+    first = O.load(os.path.join(CHAPTERS, "17_stretched_pair", "results"), "final.json")["pairs"]["D2 along"]["x"]
+    return np.array(y[:4] + list(first[4:6]) + y[4:6], float), (y[6], 10 ** y[7])
 
 
 def line(name):
@@ -49,7 +57,7 @@ def problem(name, quick=False, every_path=None):
 def _problem(name, quick):
     tensor = "diagonal" if quick and line(name) == "D2" else None
     if kind(name) == "stretched":
-        return ST.StretchedProblem("along", line(name), tensor, coherent=not quick, pump=WEAK_LINE if line(name) == "D2" else None)
+        return ST.StretchedProblem("along", line(name), tensor, coherent=not quick, pump=WEAK_LINE[:2] + second()[1] if name.endswith("50 G") else WEAK_LINE if line(name) == "D2" else None)
     if name.endswith("tone"):
         return PU.PumpProblem(line(name), "eom", tensor=tensor)
     if name.endswith("laser"):
@@ -62,6 +70,8 @@ def design(name):
     read = lambda chapter, file="final.json": O.load(os.path.join(CHAPTERS, chapter, "results"), file)
     if name == "D1":
         return np.array(read("10_trajectories", "optimum.json")["refinement"]["x"], float)[:7]
+    if name.endswith("50 G"):
+        return second()[0]
     if kind(name) == "stretched":
         return np.array(read("17_stretched_pair")["pairs"]["along" if line(name) == "D1" else "D2 along"]["x"], float)
     if name.endswith("laser"):
@@ -74,10 +84,10 @@ def _held(s, x):
     return s
 
 
-def altered(name, change, label):
-    """the problem of a cloud whose tones change(tone) replaces, at the settings of its chapter. The numbers of label enter the identity of the problem, by which core.trajectories keeps
+def altered(name, change, label, x=None):
+    """the problem of a cloud whose tones change(tone) replaces, at the settings of its chapter or at x. The numbers of label enter the identity of the problem, by which core.trajectories keeps
     the sites"""
-    p, x = problem(name), design(name)
+    p, x = problem(name), design(name) if x is None else np.array(x, float)
     s = p.settings(x)
     fixed = tuple(change(t) for t in s.tones(p.model_at(s.B_G))[0])
     s = replace(s, fixed=fixed) if kind(name) == "stretched" else d1.FixedTones(s.Delta_MHz, s.placement, s.ratio, s.delta_eff_kHz, s.aom_MHz, s.R, s.B_G, fixed)

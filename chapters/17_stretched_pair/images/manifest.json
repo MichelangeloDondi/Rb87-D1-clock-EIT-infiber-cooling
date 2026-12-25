@@ -12,6 +12,8 @@
  "fig4_field": {
   "../results/field.json": "07c357e463f2e2e507069abe62c043f2e65c6660dc3e8dbf2c1bab798c0519da",
   "../results/final.json": "7728dba15df1e690c367b5df2d029685342d7886454a4827d93c31e208108e82",
+  "../results/own.json": "7b37404cdc93553d81f445c5c9dc0eaec3a8d76f285cde820d3ca7484fee4f59",
+  "../results/own_fields.json": "b089095bd7cd116e58704ee47aa7629b0231acf289827a80d651da64448f6c75",
   "../results/strength.json": "87a42c9ccb356663e2e60c8388f071b3bd975894863752e26cc20b13bdb3f9fd",
   "../results/weaker.json": "d4f95eb660ec148530ee43086482b641e29666365d79adb74c5ddc8bc6caa51e"
  },
@@ -20,7 +22,7 @@
  },
  "fig6_errors": {
   "../results/impure.json": "87afd00dae28d24487e8b31a25b3872fecff8a50a0a5c7eb928f3234ac8af8ec",
-  "../results/own.json": "e3da151e4ddb19ef5a746bff3da77f245b2c49941c0b330d8a443bc2113327b4",
+  "../results/own.json": "7b37404cdc93553d81f445c5c9dc0eaec3a8d76f285cde820d3ca7484fee4f59",
   "../results/tolerance.json": "5032c22e6e8194b28fa438b00b5e11aad8bbfec44b26a25b9645d11f0779ba1a"
  },
  "figA1_weak": {

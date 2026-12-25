@@ -1,16 +1,16 @@
 {
  "fig1_scheme": {
-  "../results/searches.json": "6cdefca04e9f01488f84966bcbc92c4b208b3bf0824aa744836b121d6bd0e548"
+  "../results/searches.json": "6dda7fe459bd3f7ae16f5bae18f2930b62efe0e39058f03009d1ec8eedce598e"
  },
  "fig2_channels": {
-  "../results/clouds.json": "3607f49a9e316f1aba63e53ab6b1dbe21252c33d6dfbaf0dab5387daa0c6e28f"
+  "../results/clouds.json": "ddcf0f2be37ffa6264f534249459fb296f870660b9d7a267bc947650552a7e52"
  },
  "fig3_across": {
-  "../results/across.json": "bfa85ebd854dccb1080ffc0501e8d71457ca1b762014926fa2492a16e049f70a"
+  "../results/across.json": "b2f0bd0eb5cd037a1ecbb772fb6b581e6f10f24c99ec8dee5998f05af269124a"
  },
  "fig4_conditions": {
-  "../results/clouds.json": "3607f49a9e316f1aba63e53ab6b1dbe21252c33d6dfbaf0dab5387daa0c6e28f",
-  "../results/conditions.json": "1157115e01d22feecf2018d1a4bc94584dbca91561dceb29920dc095669e1ff6",
-  "../results/field.json": "5d63e1d910dfec0233247e72d77fc1324467e1c4f2c03e7ed7f1865f0060b21f"
+  "../results/clouds.json": "ddcf0f2be37ffa6264f534249459fb296f870660b9d7a267bc947650552a7e52",
+  "../results/conditions.json": "0a56456bbfc5c9664c36a6882c7d1d252643a3979d00257174cc852d11c602a1",
+  "../results/field.json": "365291ded30a2f90faa666152bbd09844ef1ff99d97c30c839558cc17900ee72"
  }
 }

@@ -1,0 +1,8 @@
+{
+ "n_10ms": 0.004156436234282278,
+ "sem": 7.956707409628406e-05,
+ "P0_10ms": 0.9961631996137067,
+ "start": "default",
+ "label": "%s, ramp",
+ "what": "D2 line, stretched pair with free tones that follow a program"
+}

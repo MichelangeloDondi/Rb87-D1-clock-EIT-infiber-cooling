@@ -99,8 +99,9 @@ def _linked(n, coupled, jumps):
 
 def pair_rates(L, E, home, pairs=PAIRS):
     """(down, up, populations, after) of an atom at rest: the rates (1/us) of n -> n - 1 and of n - 1 -> n for the upper levels n of pairs, the stationary populations of the internal states, and
-    after = (b, time, share outside, quanta up, quanta down): the probability that a cooling photon leaves the atom outside the dark state, the time that it then loses, the stationary share of
-    the atoms outside, and the expected number of transitions 0 -> 1 and 1 -> 0 before the return. home is the internal state of the probe, which the dark state is made of"""
+    after = (b, time, share outside, quanta up, quanta down, heating): the probability that a cooling photon leaves the atom outside the dark state, the time that an atom outside takes to return, the
+    stationary share of the atoms outside, the expected number of transitions 0 -> 1 and 1 -> 0 after the photon, and the rate of the transitions 1 -> 0 of an atom outside. home is the internal state of the
+    probe, which the dark state is made of"""
     n, N = L.n, L.N
     I = np.eye(n)
     H, K = L.H.reshape(n, N, n, N), L.K.reshape(n, N, n, N)[:, 0, :, 0]
@@ -161,13 +162,19 @@ def pair_rates(L, E, home, pairs=PAIRS):
     out[place[home, home]] -= dark / inside
     outside = float(np.clip(1 - dark, 0.0, 0.95))
     if outside > OUTSIDE_MAX:
-        return down, up, populations, (1.0, NO_RETURN, outside, 0.0, 0.0)
+        return down, up, populations, (1.0, NO_RETURN, outside, 0.0, 0.0, 0.0)
     y1 = decay(Q / np.sum(diag * Q) - rho)
-    m1, m2 = float(np.real(out @ y1)), float(np.real(out @ decay(y1)))      # for one exponential b exp(-g t) the integrals b / g and b / g^2 of the population outside
-    if m1 <= 0 or m2 <= 0:
-        return down, up, populations, (1.0, NO_RETURN, outside, 0.0, 0.0)
-    y = y1 - np.real(y1[place[home, home]]) / inside * rho                # the atoms outside alone, integrated over the time of the return
-    return down, up, populations, (m1 * m1 / m2, m1, outside, transitions(f, i, y)[0], transitions(i, f, y)[0])
+    m1 = float(np.real(out @ y1))                                           # the time that the photon costs, for one exponential b times the time of the return
+    # the time of the return, from an atom outside as the stationary state holds it: its population outside falls from one to the stationary share
+    z = np.zeros(size, complex)
+    for g in range(n):
+        if g != home and place[g, g] >= 0:
+            z[place[g, g]] = max(populations[g] - (abs(rho[place[home, g]]) ** 2 / inside if place[home, g] >= 0 else 0.0), 0.0)
+    y2 = decay(z / z.sum() - rho)
+    m2 = max(float(np.real(out @ y2)), 1e-6)
+    back = max(m2 / (1 - outside), m1)
+    alone = lambda y: y - np.real(y[place[home, home]]) / inside * rho      # the atoms outside alone, integrated over the time of the return
+    return down, up, populations, (max(m1, 0.0) / back, back, outside, transitions(f, i, alone(y1))[0], transitions(i, f, alone(y1))[0], transitions(i, f, alone(y2))[0] / m2)
 
 
 def local(problem, s, r_um, tones, pairs=PAIRS):
@@ -212,21 +219,22 @@ class Estimate:
         self.radii, self.weights, self.share = orbits(start, count) if rest_um is None else (np.array([rest_um]), np.ones(1), np.ones((1, 1)))
         count = len(self.radii)
         used, p, n = self.share.sum(0) > 0, trap.profile(self.radii), np.arange(1, LEVELS)
-        self.down, self.up, self.after, self.populations = np.zeros((count, LEVELS - 1)), np.zeros((count, LEVELS - 1)), np.zeros((count, 5)), {}
+        self.down, self.up, self.after, self.populations = np.zeros((count, LEVELS - 1)), np.zeros((count, LEVELS - 1)), np.zeros((count, 6)), {}
         self.after[:, :2] = 1.0
         for i in np.nonzero(used)[0]:
             used_pairs, (down, up, self.populations[i], self.after[i]) = local(problem, s, self.radii[i], tones, pairs)
             back = max(self.after[i, 3] - self.after[i, 4], 0.0)            # the light that cooled the atom also takes it back up before it scatters: once per photon, for each n, with this probability
             down = np.maximum(down, 0.0) / (1 + back * np.array(used_pairs))
             self.down[i], self.up[i] = (n * np.interp(n, used_pairs, np.maximum(v, 0.0) / np.array(used_pairs)) for v in (down, up))
-        b, lost, outside, _, less = self.after.T
-        b = np.minimum(b, 1.0)
-        back, dark = b / lost, 1 - outside                                  # the rate of return to the dark state, and the share of the atoms in it
-        hot = np.maximum(less / lost, 0.0)                                  # the recoils of an atom outside, as many up as down
+        b, lost, outside, _, _, hot = self.after.T
+        back, dark = 1 / lost, 1 - outside                                  # the rate of return to the dark state, and the share of the atoms in it
+        hot = np.maximum(hot, 0.0)                                          # the recoils of an atom outside, as many up as down
         cold = np.maximum(self.up[:, 0] - outside * hot, 0.0) / dark        # the heating of an atom in the dark state
         mean = lambda v: self.share @ (v * used)
         self.cooling = self.share @ (self.down / dark[:, None])
-        self.back, self.leave, away = mean(back), mean(back * outside / dark), np.maximum(mean(outside), 1e-12)
+        away = np.maximum(mean(outside), 1e-12)
+        self.back = mean(back)
+        self.leave = self.back * away / (1 - away)                          # an atom crosses the core much faster than it returns
         self.heat_out, self.heat_in = mean(outside * hot) / away, mean(dark * cold) / (1 - away)
         self.b = mean(b * self.down[:, 0] / dark) / np.maximum(self.cooling[:, 0], 1e-12)
         self.pushed = 0.0                                                    # the quanta that the shaking of the lattice along the fiber gives an atom on the axis in each us (push_rate), which a caller may set

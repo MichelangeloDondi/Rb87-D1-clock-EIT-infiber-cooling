@@ -18,9 +18,9 @@
 
 *__Fig. V32.1. The estimate against the moving cloud__ for every condition of the chapter. The band is a factor of 1.5 on either side.*
 
-Over <!--v:ratio_count-->30<!--/v--> clouds the median of the ratio of the cloud to the estimate is <!--v:ratio_mid-->1.37<!--/v-->, and 80 percent of the ratios lie between <!--v:ratio_low-->1.13<!--/v--> and <!--v:ratio_high-->1.56<!--/v--> (Fig. V32.1). The estimate ranks the settings. Every value that a page quotes is that of a cloud.
+Over <!--v:ratio_count-->30<!--/v--> clouds the median of the ratio of the cloud to the estimate is <!--v:ratio_mid-->1.19<!--/v-->, and 80 percent of the ratios lie between <!--v:ratio_low-->0.99<!--/v--> and <!--v:ratio_high-->1.39<!--/v--> (Fig. V32.1). The estimate ranks the settings. Every value that a page quotes is that of a cloud.
 
-The pump and the repumper of a pair can stand at a two-photon resonance of two other sublevels. The model takes both tones as rates and leaves this coherence out. With either tone 2 MHz away the estimate of the stretched pair of the D1 line changes by 1 percent, so that a laboratory can avoid the resonance.
+The pump and the repumper of a pair can stand at a two-photon resonance of two other sublevels. The model takes both tones as rates and leaves this coherence out. With either tone 2 MHz away the estimate of the stretched pair of the D1 line changes by at most 2 percent, so that a laboratory can avoid the resonance.
 
 ## C. The numerics of the clouds
 

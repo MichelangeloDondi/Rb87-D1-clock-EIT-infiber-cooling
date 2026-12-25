@@ -1,7 +1,7 @@
 # Chapter 37 validation
 
 <!-- begin nav -->
-[← 36. Raman sideband cooling of the same cloud](../36_raman_cooling/README.md) · [37. The best scheme for each condition](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 36. Raman sideband cooling of the same cloud](../36_raman_cooling/README.md) · [37. The best scheme for each condition](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [38. Light that changes during the cooling →](../38_changing_light/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -14,7 +14,7 @@
 
 ## B. The estimates
 
-The searches use estimates, and the clouds give the values. Over the conditions of Fig. 37.2 the ratio of the cloud to the estimate has the median <!--v:ratio_mid-->1.2<!--/v-->, and 80 percent of the ratios lie between <!--v:ratio_first-->1.0<!--/v--> and <!--v:ratio_last-->1.5<!--/v-->.
+The searches use estimates, and the clouds give the values. Over the conditions of Fig. 37.2 the ratio of the cloud to the estimate has the median <!--v:ratio_mid-->1.2<!--/v-->, and 80 percent of the ratios lie between <!--v:ratio_first-->1.0<!--/v--> and <!--v:ratio_last-->1.4<!--/v-->.
 
 From 400/60 µK the clouds of the pulses hold 24 axial levels and those of EIT cooling 16. With 24 levels the stretched pair ends at <!--v:hot_levels-->(10.0 ± 2.4) × 10⁻³<!--/v--> from there, since one atom in some thousands climbs to them ([chapter 32](../32_free_tones/VALIDATION.md#c-the-numerics-of-the-clouds)). The order of the schemes stays the same.
 
