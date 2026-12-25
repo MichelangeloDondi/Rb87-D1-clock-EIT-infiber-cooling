@@ -208,7 +208,7 @@ In Bologna I co-developed the all-fiber 780 nm laser of a new rubidium apparatus
 
 ## Acknowledgments
 
-I thank Francesco Minardi and Marco Prevedelli for the supervision of my PhD and for scientific discussions. I thank Valeria Pioli, who began under my supervision a first study of EIT cooling without most constraints of the fiber ([EIT_cooling_simulation](https://github.com/valepioli/EIT_cooling_simulation)). The experiment is part of CRYST³, which has received funding from the European Union's Horizon 2020 research and innovation programme under grant agreement No 964531. I thank our CRYST³ partners in Bordeaux for the loan of a fiber electro-optic modulator.
+I thank Francesco Minardi and Marco Prevedelli for the supervision of my PhD and for scientific discussions. The experiment is part of CRYST³, which has received funding from the European Union's Horizon 2020 research and innovation programme under grant agreement No 964531. I thank our CRYST³ partners in Bordeaux for the loan of a fiber electro-optic modulator.
 
 ## License
 
