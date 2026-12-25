@@ -1,0 +1,6 @@
+{
+ "n_10ms": 0.055402090598731774,
+ "label": "error %s \u27e8n\u27e9",
+ "start": "default",
+ "what": "the relative uncertainty of <n> from 1e5 atoms with the train, clock pair of the D2 line"
+}

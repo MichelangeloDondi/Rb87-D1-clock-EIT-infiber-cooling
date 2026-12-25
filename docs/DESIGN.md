@@ -28,7 +28,7 @@ EIT cooling and Raman sideband cooling both remove motional quanta through a two
 
 EIT cooling should therefore be the more robust to the axial temperature. The optimum of chapter 7 was found at 200/30 µK. An atom that starts from ⟨n⟩ = <!--v:transfer_nh-->3.97<!--/v--> reaches <!--v:transfer_h-->6.3 × 10⁻³<!--/v--> with it, against <!--v:own_h-->5.5 × 10⁻³<!--/v--> with the settings found for that start. From ⟨n⟩ = <!--v:transfer_nc-->0.63<!--/v--> the two values are <!--v:transfer_c-->4.8 × 10⁻³<!--/v--> and <!--v:own_c-->4.5 × 10⁻³<!--/v--> ([chapter 7](../chapters/07_f1_interference/README.md)).
 
-The argument is weaker across the core (Fig. 1). The light shift that places the narrow resonance falls about as the intensity of the control over its detuning, while the axial frequency falls as the square root of the depth. The resonance therefore meets the red sideband at one distance from the axis only. The same holds for a resonance that the laser frequencies or the field place. An atom crosses this distance many times during the cooling. Which scheme cools a radially warm cloud better is a quantitative question, which the [planned chapter on Raman sideband cooling](planned/41_raman_sideband.md) will answer for the same cloud. Its Raman beams can lie gigahertz from resonance.
+The argument is weaker across the core (Fig. 1). The light shift that places the narrow resonance falls about as the intensity of the control over its detuning, while the axial frequency falls as the square root of the depth. The resonance therefore meets the red sideband at one distance from the axis only. The same holds for a resonance that the laser frequencies or the field place. An atom crosses this distance many times during the cooling. Which scheme cools a radially warm cloud better is a quantitative question, which the [planned chapter on Raman sideband cooling](planned/42_raman_sideband.md) will answer for the same cloud. Its Raman beams can lie gigahertz from resonance.
 
 <img src="../images/schemes.png" alt="The red sideband of an atom across the core, and the resonances that cool it" width="430">
 
@@ -148,7 +148,7 @@ Co-propagating beams have k_p − k_c ≈ 0, so that the dark state does not cou
 
 ## Control and probe power allocation
 
-The strong control drives |2,+1⟩ → |2′,0⟩ and the weak probe |1,−1⟩ → |2′,0⟩. The dark state is therefore mostly |1,−1⟩. The transition of the control has the dipole factor 1/4 against 1/12 for that of the probe, so that the same Rabi frequency needs a third of the power. The control is also the carrier of the forward beam, which has the full power, while the backward beam returns at most half of it. The planned chapter on the [swapped roles](planned/40_swapped_roles.md) compares the other assignment with its own settings.
+The strong control drives |2,+1⟩ → |2′,0⟩ and the weak probe |1,−1⟩ → |2′,0⟩. The dark state is therefore mostly |1,−1⟩. The transition of the control has the dipole factor 1/4 against 1/12 for that of the probe, so that the same Rabi frequency needs a third of the power. The control is also the carrier of the forward beam, which has the full power, while the backward beam returns at most half of it. The planned chapter on the [swapped roles](planned/41_swapped_roles.md) compares the other assignment with its own settings.
 
 ## A vertical fiber
 
@@ -203,7 +203,7 @@ From chapter 4 on the model keeps the carrier and the upper first-order sideband
 \frac{P_n}{P} = J_n(\beta)^2
 ```
 
-of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/35_modulator_sidebands.md) adds them with their phases.
+of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/36_modulator_sidebands.md) adds them with their phases.
 
 ## Transverse magnetic field
 

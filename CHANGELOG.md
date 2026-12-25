@@ -2,23 +2,23 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 1.18.0
+
+Chapter 35 repeats the Raman pulses until every atom above the axial ground level is counted, at every distance from the axis alike. With 10⁵ atoms the train states ⟨n⟩ of the design to build now within 6 percent, against 15 percent for the ratio of the sidebands. The page also gives the Raman beams for cooling light that returns through the fiber.
+
 ## 1.17.0
 
-Chapter 32 gives every tone of the cooling light its own frequency and power. The clock pair of the D2 line then ends at ⟨n⟩ = 0.012 (0.027 in the light of the EOM), and the stretched pair at 0.0057 (0.011). Chapter 33 makes this light from one laser with five AOMs. Chapter 34 adds a second and a third cooling channel. On the D1 line a second probe takes the clock pair from ⟨n⟩ = 0.014 to 0.0074. The D2 line gains nothing from it.
+Chapter 32 gives every tone of the cooling light its own frequency and power. The clock pair of the D2 line then ends at ⟨n⟩ = 0.012 (0.027 in the light of the EOM), and the stretched pair at 0.0057 (0.011). Chapter 33 makes this light from one laser with five AOMs. On the D1 line a second probe takes the clock pair from ⟨n⟩ = 0.014 to 0.0074 (chapter 34).
 
 ## 1.16.2
 
-Chapters 30 and 31 read the D2 clouds with a Raman pulse and cool ⁸⁵Rb. From the atoms carried into the core the design to build now has ⟨n⟩ = 0.027 (0.038 before, chapter 20). At the optical depth 100 it is 0.027 for the first atoms and 0.031 for the last ones (0.035 and 0.037 before, chapter 26).
+From the atoms carried into the core the design to build now has ⟨n⟩ = 0.027 (0.038 before, chapter 20). At the optical depth 100 it is 0.027 for the first atoms and 0.031 for the last ones (0.035 and 0.037 before, chapter 26).
 
-## 1.14.0
+## 1.2.0 to 1.16.1
 
-The paths of a scattered photon through the excited hyperfine levels interfere. The clouds of the D2 line now add their amplitudes, where they added their rates ([chapter 13](chapters/13_second_drive/README.md#interference-of-the-scattering-paths)). ⟨n⟩ of the design to build now changes from (3.87 ± 0.13) × 10⁻² to (2.69 ± 0.13) × 10⁻². Near zero field ⟨n⟩ changes from (6.02 ± 0.12) × 10⁻² to (4.70 ± 0.11) × 10⁻² with new settings.
+Chapters 15 to 31 change the light, the start and the density of the clouds and read them with a Raman pulse.
 
-Chapter 29 follows the clouds in fields that err and fluctuate. Chapter 16 adds a lattice whose power falls after the capture.
-
-## 1.2.0 to 1.13.1
-
-Chapters 15 to 28 read the clouds with a Raman pulse. They change the light, the start and the density of the atoms. A lattice at 852 nm carries 1.3 times as many atoms into the core.
+Since 1.14.0 the clouds of the D2 line add the amplitudes of a scattered photon through the excited hyperfine levels, where they added the rates ([chapter 13](chapters/13_second_drive/README.md#interference-of-the-scattering-paths)). ⟨n⟩ of the design to build now changed from (3.87 ± 0.13) × 10⁻² to (2.69 ± 0.13) × 10⁻², and near zero field from (6.02 ± 0.12) × 10⁻² to (4.70 ± 0.11) × 10⁻².
 
 ## 1.1.0
 

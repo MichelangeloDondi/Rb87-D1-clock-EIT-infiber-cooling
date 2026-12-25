@@ -41,7 +41,8 @@
   "../chapters/31_rubidium85/results/headline.json": "d774a5e011c80b16600b8e53b01a08ee916bc8d41a0c0c031c87999e114f8a20",
   "../chapters/32_free_tones/results/headline.json": "b6f7c27f4de002b69648404af71c1fdd6cf8f24b4a1b9d0bf93c02512e4b4606",
   "../chapters/33_aom_light/results/headline.json": "4162fa77b0ad90a913ce4b0ad865318f1e3fb6d3d8f0ae8453ecef8633e32235",
-  "../chapters/34_cooling_channels/results/headline.json": "6c77bc77581ccb5204f12871d795398520329545bf7a5c1984abea2cacf0d96d"
+  "../chapters/34_cooling_channels/results/headline.json": "6c77bc77581ccb5204f12871d795398520329545bf7a5c1984abea2cacf0d96d",
+  "../chapters/35_repeated_pulses/results/headline.json": "6d614e352fe08959a78a5b48b21c2584a69386c9ff5f9e2670aecfaa6fb5af1c"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "ea157a61e889c35478843db672a0a8fd070984844cb163a8d6589fc3e2aaab43",

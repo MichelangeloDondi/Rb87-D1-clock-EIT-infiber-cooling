@@ -859,6 +859,15 @@ def _channels(ax):
     _go(ax, (0.84, 0.32), (0.72, 0.90), style.COLOR["control"], 1.6)
 
 
+def _pulse_train(ax):
+    """a train of Raman pulses, with the light that follows each of them"""
+    x = np.linspace(0, 1, 40)
+    for k in range(4):
+        ax.fill_between(0.05 + 0.23 * k + 0.17 * x, 0.42, 0.42 + 0.42 * np.sin(np.pi * x) ** 2, color="#882255", lw=0)
+        ax.add_patch(Rectangle((0.225 + 0.23 * k, 0.12), 0.035, 0.20, fc=style.OKABE_ITO["bluish_green"], ec="none"))
+    for y in (0.42, 0.12):
+        ax.plot([0.03, 0.97], [y, y], color=GRAY, lw=0.8)
+
 
 
 
@@ -867,14 +876,15 @@ ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _m
          "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature,
          "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti, "trapping_wavelength": _wavelength, "density": _shared_site, "tolerances": _knobs,
          "lp02_lattice": _lobe, "optical_depth": _thick, "dark_states": _standing, "lattice_map": _lattice_map, "field_noise": _field_noise, "thermometry_claims": _reading, "rubidium85": _heavier, "three_starts": _three_starts,
-         "free_tones": _free_tones, "aom_light": _two_arms, "cooling_channels": _channels}
+         "free_tones": _free_tones, "aom_light": _two_arms, "cooling_channels": _channels, "repeated_pulses": _pulse_train}
 TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
           "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power", "stretched_pair": "stretched pair,\nD2 line", "initial_temperature": "temperature,\ntwo AOM tones", "guided_mode": "light in two\nguided modes",
           "transport": "loading and\ntransport", "anti_trapping": "anti-trapped\nexcited state", "trapping_wavelength": "the trapping\nwavelength", "density": "atomic\ndensity", "tolerances": "tolerances\nand tuning",
           "lp02_lattice": "lattice in\nLP$_{02}$", "optical_depth": "an optically\nthick cloud",
-          "dark_states": "dark states,\nstanding wave", "lattice_map": "map of the\nlattice", "field_noise": "noise of the\nmagnetic field", "thermometry_claims": "thermometry in\nimpure light", "rubidium85": "the isotope\n⁸⁵Rb", "free_tones": "every tone\nfree", "aom_light": "light from\nAOMs alone", "cooling_channels": "two and three\nchannels", "three_starts": "three initial\ntemperatures"}
+          "dark_states": "dark states,\nstanding wave", "lattice_map": "map of the\nlattice", "field_noise": "noise of the\nmagnetic field", "thermometry_claims": "thermometry in\nimpure light", "rubidium85": "the isotope\n⁸⁵Rb", "free_tones": "every tone\nfree", "aom_light": "light from\nAOMs alone", "cooling_channels": "two and three\nchannels",
+          "repeated_pulses": "repeated\nRaman pulses", "three_starts": "three initial\ntemperatures"}
 
 def chapters_figure(root):
     """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row, the moving cloud in the second,

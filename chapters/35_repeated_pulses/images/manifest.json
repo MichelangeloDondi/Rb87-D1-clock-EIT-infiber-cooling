@@ -1,0 +1,17 @@
+{
+ "fig1_sequence": {
+  "../results/train.json": "5dc6cc6693ce63838e5e945fd87fe1af83762d6acae4856863b22d3edae85ed6"
+ },
+ "fig2_train": {
+  "../results/train.json": "5dc6cc6693ce63838e5e945fd87fe1af83762d6acae4856863b22d3edae85ed6"
+ },
+ "fig3_apparatus": {
+  "../results/trials.json": "160ab25d79f443129199caccd1e18af11f8f0e52737972c0df58bdd285450648"
+ },
+ "fig4_trials": {
+  "../results/trials.json": "160ab25d79f443129199caccd1e18af11f8f0e52737972c0df58bdd285450648"
+ },
+ "fig5_returned": {
+  "../results/echo.json": "ca616c4505428c1bff3461d64a3641b3ada1d091fe25a229f67b2ffd635dd90c"
+ }
+}

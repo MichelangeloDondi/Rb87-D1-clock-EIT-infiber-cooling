@@ -28,6 +28,7 @@ Every chapter imports its physics, numerical methods, figures and checks from th
 - [`beat.py`](beat.py), [`transport.py`](transport.py) and [`bench.py`](bench.py): two tones on the AOM, the loading of the core and the knobs of a laboratory.
 - [`free.py`](free.py): free tones.
 - [`level_rates.py`](level_rates.py) and [`aom.py`](aom.py): a quick estimate of ⟨n⟩ and the modulators.
+- [`raman_cooling.py`](raman_cooling.py), [`raman_schemes.py`](raman_schemes.py) and [`shelving.py`](shelving.py): pulses that cool or count a cloud.
 - [`optics.py`](optics.py) and [`raman.py`](raman.py): the light of [Optics on the fiber axis](../docs/OPTICS.md), and the Raman pulse of chapter 15.
 
 ## Numerical methods

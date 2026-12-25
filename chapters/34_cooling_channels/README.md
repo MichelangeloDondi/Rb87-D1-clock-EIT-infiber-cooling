@@ -1,7 +1,7 @@
 # 34. Two and three cooling channels
 
 <!-- begin nav -->
-[← 33. Light from acousto-optic modulators alone](../33_aom_light/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 33. Light from acousto-optic modulators alone](../33_aom_light/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [35. Raman thermometry by repeated pulses →](../35_repeated_pulses/README.md)
 <!-- end nav -->
 
 The light of the earlier chapters cools through one Λ system. Its control shifts the excited dressed state by the axial frequency at one distance from the axis, and the cooling is slower at the others. A second Λ system with another light shift could cool the atoms that the first one leaves. This chapter gives the free tones of [chapter 32](../32_free_tones/README.md) a second and a third cooling channel.

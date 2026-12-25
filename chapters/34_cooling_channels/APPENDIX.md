@@ -1,7 +1,7 @@
 # Appendix 34. The frame and the settings
 
 <!-- begin nav -->
-[← 33. Light from acousto-optic modulators alone](../33_aom_light/README.md) · [34. Two and three cooling channels](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 33. Light from acousto-optic modulators alone](../33_aom_light/README.md) · [34. Two and three cooling channels](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [35. Raman thermometry by repeated pulses →](../35_repeated_pulses/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

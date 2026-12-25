@@ -1,4 +1,4 @@
-# 36. Flat profile of one cooling beam
+# 37. Flat profile of one cooling beam
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

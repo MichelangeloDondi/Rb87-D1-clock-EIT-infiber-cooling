@@ -127,7 +127,7 @@ One percent of the light in the LP₀₂ mode raises ⟨n⟩ of the design by <!
 
 ## Chapters
 
-The theory and <!--v:done_count-->thirty-four<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 16). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
+The theory and <!--v:done_count-->thirty-five<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again (Fig. 16). [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move, and [design choices](docs/DESIGN.md) gives the reasons behind each part of the scheme.
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](images/chapters.png)
 
@@ -169,6 +169,10 @@ The theory and <!--v:done_count-->thirty-four<!--/v--> chapters are done. Each c
 **Part IX. Light from acousto-optic modulators alone.** Every tone gets its own frequency and power, first in the model and then in the optics. More than one cooling channel follows.
 
 [32. Light with free tones](chapters/32_free_tones/README.md) · [33. Light from acousto-optic modulators alone](chapters/33_aom_light/README.md) · [34. Two and three cooling channels](chapters/34_cooling_channels/README.md)
+
+**Part X. Raman pulses, measurement and cooling.** A thermometry whose reading does not depend on the place of the atom.
+
+[35. Raman thermometry by repeated pulses](chapters/35_repeated_pulses/README.md)
 <!-- end chapters -->
 
 The [planned chapters](docs/planned/README.md) add the effects that the model still omits and compare other cooling schemes.
@@ -199,7 +203,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.17.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 1.18.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 
