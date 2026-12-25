@@ -7,6 +7,17 @@
  "atoms": {
   "../chapters/09_radial_motion/results/orbits.json": "b42242d9eeaba039cd5988fe28b99bc2e8fe81c9972d07c3e23374d0c4f63afb"
  },
+ "budget": {
+  "../chapters/13_second_drive/results/field.json": "cf9c208a96f6a81289ca2f732776858d4c156b2ca0f3b3220451c5eb9d431a2a",
+  "../chapters/13_second_drive/results/final.json": "07cef30b2cda15ad2b336b369c262b2487f224c51fc25d6f167d34ade99f8d04",
+  "../chapters/16_light_powers/results/light.json": "665f775091a433066317dee4aef7eed318c46214e0d7a651bb1304060553bd8b",
+  "../chapters/17_stretched_pair/results/own.json": "e3da151e4ddb19ef5a746bff3da77f245b2c49941c0b330d8a443bc2113327b4",
+  "../chapters/19_guided_mode/results/searched.json": "80e7ba28c22aaca557d46882cd13b22c6ba061534f2def7eaf61bf4bd90a4a05",
+  "../chapters/23_density/results/headline.json": "8cf2ef4d61e27489874db4fc66158f8eb6cfdc291ae5de84111bf3c641b12560",
+  "../chapters/32_free_tones/results/clouds.json": "023ea4d62db0a070b839761e66f59130b651a6e4c9582d0d2a5014fa51d5bae8",
+  "../chapters/32_free_tones/results/freedoms.json": "001e0d7cec0c3d8ff2fc3ca74b73c6cc70190f998a98dc4b4d0f7a3dea7c2d01",
+  "../chapters/37_best_scheme/results/after.json": "57b65293835e871c01ca3d796ce4b993b12a44d119af8632a3335f7dd8b1a781"
+ },
  "chapters": {
   "../chapters/01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",
   "../chapters/02_lattice_motion/results/optimum.json": "9c437450fbacab0554357d840022ab4d9fccc730efd9ffa71b15f10f2def13b3",

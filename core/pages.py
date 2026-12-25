@@ -1205,7 +1205,7 @@ def designs_content(root):
     worst = max(abs(r["difference"]) for r in held.values()) / held[0.0]["n_window"]
     pm_ = lambda r: "(%.1f ± %.1f) × 10⁻²" % (100 * r["n_10ms"], 100 * r["sem"])
     return dict(design_now=pm_(q["now"]), design_later=pm_(q["later"]), design_field="%.0f" % (100 * worst), design_ground="%.0f percent" % (100 * (1 - q["now"]["lost_10ms"]) * q["now"]["P0"]),
-                design_out="%.1f" % (100 * (1 - q["now"]["P0"])), design_gain="%.0f" % (0.25 / q["now"]["n_10ms"]))        # against <n> = 0.25, measured after Raman sideband cooling in a fiber
+                design_out="%.1f" % (100 * (1 - q["now"]["P0"])), design_lost="%.0f percent" % (100 * q["now"]["lost_10ms"]), design_gain="%.0f" % (0.25 / q["now"]["n_10ms"]))        # against <n> = 0.25, measured after Raman sideband cooling in a fiber
 
 
 def headline_content(root):

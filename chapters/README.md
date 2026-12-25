@@ -4,7 +4,7 @@ Each chapter adds one effect to the model and optimizes the settings again. Its 
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](../images/chapters.png)
 
-*__README, Fig. 13. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK.*
+*__README, Fig. 14. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK.*
 
 One atom on the fiber axis, D1 line: [1. Three-level model](01_three_level/README.md) · [2. Lattice-site motion](02_lattice_motion/README.md) · [3. D1 manifold](03_d1_manifold/README.md) · [4. Single-laser tone generation](04_eom_aom/README.md) · [5. Zeeman and Stark shifts](05_stark_zeeman/README.md) · [6. Second dark resonance](06_second_dark_state/README.md) · [7. F′ = 1 interference](07_f1_interference/README.md)
 

@@ -2,7 +2,7 @@
 
 [← README](../README.md) · [Design choices](DESIGN.md) · [The apparatus and the guided mode](APPARATUS.md) · [Index](INDEX.md)
 
-The cooling scheme needs four tones. The probe and the control travel along the fiber in opposite directions. Each ground hyperfine level has a repumper. One laser gives all four through two modulators. A fiber electro-optic modulator (EOM) acts in the forward beam and an acousto-optic modulator (AOM) in the back-reflection ([README, Fig. 5a](../README.md#what-i-built-for-this-experiment)). This page explains how each modulator works and how the model describes them. It is written for a reader who has not used them. The formulas that the code uses are in [Appendix 4](../chapters/04_eom_aom/APPENDIX.md).
+The cooling scheme needs four tones. The probe and the control travel along the fiber in opposite directions. Each ground hyperfine level has a repumper. One laser gives all four through two modulators. A fiber electro-optic modulator (EOM) acts in the forward beam and an acousto-optic modulator (AOM) in the back-reflection ([README, Fig. 6a](../README.md#what-i-built-for-this-experiment)). This page explains how each modulator works and how the model describes them. It is written for a reader who has not used them. The formulas that the code uses are in [Appendix 4](../chapters/04_eom_aom/APPENDIX.md).
 
 ## The electro-optic modulator
 
@@ -67,4 +67,4 @@ A fraction R of the forward power returns to the atoms. The magnetic field along
 
 For the stretched pair of [chapter 17](../chapters/17_stretched_pair/README.md) the quarter-wave plate behind the AOM is taken out.
 
-Fig. 5c of the README shows the spectra of the two beams at the optimum of chapter 7, as a scanning Fabry-Perot interferometer with a resolution of 20 MHz would record them. The assumed noise floor is 10⁻⁴ of the forward power.
+Fig. 6c of the README shows the spectra of the two beams at the optimum of chapter 7, as a scanning Fabry-Perot interferometer with a resolution of 20 MHz would record them. The assumed noise floor is 10⁻⁴ of the forward power.

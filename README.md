@@ -6,27 +6,37 @@ I designed and built a 1064 nm optical conveyor belt to transport ⁸⁷Rb atoms
 
 ![EIT cooling of ⁸⁷Rb atoms in the fiber lattice](images/concept.png)
 
-*__Fig. 1. EIT cooling of ⁸⁷Rb atoms in the fiber lattice.__ (a) The control (+z, σ⁻) and the probe (−z, σ⁺) run along the fiber and the magnetic field B. The atoms sit in the sites of the lattice, at different distances r from the axis. (b) The computed excitation of the probe for one atom on the axis. The transition n = 1 → 0 samples it at +<!--v:concept_sideband-->299<!--/v--> kHz and cools. Its reverse heats and is <!--v:concept_ratio-->834<!--/v--> times weaker ([chapter <!--v:concept_chapter-->7<!--/v-->](chapters/07_f1_interference/README.md#the-two-paths-of-each-λ-system)). (c) ⟨n⟩ of the moving cloud against time for three designs.*
+*__Fig. 1. EIT cooling of ⁸⁷Rb atoms in the fiber lattice.__ (a) The control (+z, σ⁻) and the probe (−z, σ⁺) run along the fiber and the magnetic field B. The atoms sit in the sites of the lattice, at different distances r from the axis. (b) The computed excitation of the probe for one atom on the axis. The transition n = 1 → 0 samples it at +<!--v:concept_sideband-->299<!--/v--> kHz and cools. Its reverse heats and is <!--v:concept_ratio-->834<!--/v--> times weaker ([chapter <!--v:concept_chapter-->7<!--/v-->](chapters/07_f1_interference/README.md#the-two-paths-of-each-λ-system)). (c) The mean axial occupation ⟨n⟩ of the moving cloud against time for three designs.*
 
 The motion along the fiber limits how well light is stored in the atoms and retrieved ([applications](docs/APPLICATIONS.md)). Raman sideband cooling has brought ⁸⁵Rb in such a fiber to a mean axial occupation of 0.25, the lowest value measured there ([comparison](docs/APPLICATIONS.md#comparison-with-measured-raman-sideband-cooling)). EIT cooling has brought trapped ions and neutral atoms near the motional ground state, also in optical lattices ([Sect. T.1](theory/two_level_atom.md#t1-motivation)). This study proposes it for the axial motion inside the fiber. The model holds every sublevel of the D1 and D2 lines and follows a cloud that moves through the core.
 
 ## Cooling with one laser
 
-The design to build now uses the 780 nm laser of the laboratory with one electro-optic modulator (EOM) and one acousto-optic modulator (AOM). It cools in a field of 3.23 G that may err by a gauss. After 10 ms the moving cloud has **⟨n⟩ = <!--v:best_tone-->0.027<!--/v-->**, with 95 percent of the atoms in the axial ground level.
+The design to build now cools the clock pair |1,−1⟩, |2,+1⟩ with the 780 nm laser of the laboratory, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM). It takes a field of 3.23 G that may err by a gauss. After 10 ms the atoms still trapped have **⟨n⟩ = <!--v:best_tone-->0.027<!--/v-->**. Of all the atoms at the start <!--v:design_ground-->95 percent<!--/v--> are then in the axial ground level and <!--v:design_lost-->3 percent<!--/v--> are lost.
 
 ![The mean axial occupation of the best configurations of ⁸⁷Rb and of ⁸⁵Rb in pure light, at 20 dB and over the unmeasured apparatus, and what each configuration adds to the laboratory](images/results.png)
 
-*__Fig. 2. The EIT configurations.__ Each row names the ground sublevels |F,m_F⟩ that the light joins. Triangles stand for ⁸⁵Rb and stars for free tones from AOMs. (a) ⟨n⟩ of the moving cloud in pure light and at an extinction ratio of 20 dB. The bands hold 68 percent of the apparatus that the laboratory may have, with the median as a line. (b) The share of the atoms in the sublevel of the probe and the additions to a 780 nm laser, an EOM with one drive, an AOM in double pass and a pair of coils.*
+*__Fig. 2. The EIT configurations.__ Each row names the ground sublevels |F,m_F⟩ that the light joins. Triangles stand for ⁸⁵Rb and stars for free tones from AOMs. (a) ⟨n⟩ of the moving cloud in pure light and at an extinction ratio of 20 dB. The bands hold 68 percent of the apparatus that the laboratory may have, with the median as a line. (b) The share of the atoms in the sublevel of the probe and the additions to a 780 nm laser, an EOM with one drive, an AOM in double pass and a pair of coils. The level is the number of these additions.*
 
-Each limit of this design has a remedy. Without the quarter-wave plate behind the AOM the same optics cool the stretched pair |1,+1⟩, |2,+1⟩ in a field of 50 G that repeats within 10 mG. At an extinction ratio of 10 dB this pair stays near 0.01, and the clock pair ends at <!--v:own_clock_10-->0.13<!--/v--> ([chapter 17](chapters/17_stretched_pair/README.md)).
+The same laser and modulators cool the stretched pair |1,+1⟩, |2,+1⟩ in a field of 50 G that repeats within 10 mG, without the quarter-wave plate behind the AOM. At an extinction ratio of 10 dB this pair stays near 0.01, and the clock pair ends at <!--v:own_clock_10-->0.13<!--/v--> ([chapter 17](chapters/17_stretched_pair/README.md)).
 
-In pure light an AOM for each tone in place of the EOM lowers ⟨n⟩ of the clock pair to <!--v:free_d2_clock-->0.012<!--/v--> and that of the stretched pair to <!--v:free_d2_stretched-->0.0057<!--/v--> ([chapters 32](chapters/32_free_tones/README.md) and [33](chapters/33_aom_light/README.md)). At 10 dB they bring the two pairs to <!--v:free_clock_10-->0.025<!--/v--> and <!--v:free_pair_10-->0.010<!--/v-->, so that the stretched pair gains nothing. Five AOMs make these tones from the one laser, without an EOM. [The results in full](docs/RESULTS.md) follow each configuration through the conditions of the apparatus.
+In pure light an AOM for each tone in place of the EOM lowers ⟨n⟩ of the clock pair to <!--v:free_d2_clock-->0.012<!--/v--> and that of the stretched pair to <!--v:free_d2_stretched-->0.0057<!--/v--> ([chapters 32](chapters/32_free_tones/README.md) and [33](chapters/33_aom_light/README.md)). At 10 dB they bring the two pairs to <!--v:free_clock_10-->0.025<!--/v--> and <!--v:free_pair_10-->0.010<!--/v-->, so that the stretched pair gains nothing. Five AOMs make these tones from the one laser, without an EOM.
+
+## What limits the result
+
+![The mean axial occupation of the design to build now with one condition changed at a time, with what removes each limit and what each improvement takes](images/budget.png)
+
+*__Fig. 3. The limits of the design to build now.__ ⟨n⟩ of the moving cloud from 200/30 µK (radial/axial) with one condition changed at a time. The vertical line is the design itself, with one atom in each site, pure light in the LP₀₁ mode and half of the light returned.*
+
+An idle line of the EOM runs with the control, excites the dark sublevel and causes a third of ⟨n⟩ ([chapter 32](chapters/32_free_tones/README.md)). Impure light costs the clock pair most, and the stretched pair in 50 G tolerates it. [The results in full](docs/RESULTS.md#residual-heating) also give the sources of residual heat for a single atom.
+
+The returned light, the modes of the guided light, the temperature and the number of atoms in the core are not measured yet. Drawn from their likely ranges, they give the clock pair a median of <!--v:ap_median_tone-->0.14<!--/v--> with 68 percent of the cases between <!--v:ap_low_tone-->0.074<!--/v--> and <!--v:ap_high_tone-->0.23<!--/v-->. The coupling into the fiber decides most of this spread, so that it is the first thing to measure ([chapter 24](chapters/24_tolerances/README.md)).
 
 ## EIT cooling and Raman pulses
 
 ![The mean occupation of both methods for one atom in a site, in laboratories with errors, in a cloud of ten thousand atoms and in published experiments](chapters/37_best_scheme/images/fig1_answers.png)
 
-*__Fig. 3. The two methods__ from 200/30 µK. The first three rows hold one atom in each site and exact light, laboratories with errors of 5 percent and 10 mG (medians and 68 percent of them) and a cloud of 10⁴ atoms. The last two hold the model with the light of two published experiments, read as they are read, and the values measured in one group.*
+*__Fig. 4. The two methods__ from 200/30 µK. The first three rows hold one atom in each site and exact light, laboratories with errors of 5 percent and 10 mG (medians and 68 percent of them) and a cloud of 10⁴ atoms. The last two hold the model with the light of two published experiments, read as they are read, and the values measured in one group.*
 
 Raman pulses of about 20 µs cover the sidebands of nearly all the atoms that move through the core. One atom in a site ends at <!--v:pulses_one-->0.00051<!--/v--> with these pulses and at <!--v:free_d2_stretched-->0.0057<!--/v--> with EIT cooling. Pulses on |1,0⟩ → |2,0⟩ stay below 0.004 in light of 10 dB and in a field that scatters by 100 mG. In a cloud of 10⁴ atoms the atoms of a site collide. With light searched for this cloud the two methods end at <!--v:shared_end-->0.0046<!--/v--> and <!--v:shared_stretched-->0.011<!--/v--> ([chapter 37](chapters/37_best_scheme/README.md)). The collisions raise ⟨n⟩ of the pulses by a factor of <!--v:collisions_pulses-->9<!--/v--> and that of EIT cooling by a factor of <!--v:collisions_eit-->1.9<!--/v-->.
 
@@ -40,7 +50,7 @@ A Raman pulse reads the atoms near the axis better than the others, so that the 
 
 ![The outputs of the control system during one run with the train, and one cycle of it](chapters/35_repeated_pulses/images/fig1_sequence.png)
 
-*__Fig. 4. The sequence of the measurement.__ (a) The outputs of the control system after the cooling. (b) One cycle of the train.*
+*__Fig. 5. The sequence of the measurement.__ (a) The outputs of the control system after the cooling. (b) One cycle of the train.*
 
 ## What I built for this experiment
 
@@ -48,42 +58,42 @@ The light at 780 nm comes from the all-fiber laser system that I co-developed ([
 
 ![The path of the cooling light and the loading of the atoms](images/setup.png)
 
-*__Fig. 5. The path of the cooling light and the loading of the atoms.__ (a) The optics I designed for the D2 line. The width of each line follows the logarithm of its power, for 70 percent coupled at each entry into the hollow core and 85 percent diffracted at each pass of the AOM ([details](docs/MODULATORS.md#the-path-of-the-cooling-light)). (b) The molasses and the lattice beams above the fiber tip, to scale ([details](docs/APPARATUS.md#optical-lattice-and-atom-loading)). (c) The computed spectrum of the light at the atoms, over an assumed detector noise. (d) The fiber face.*
+*__Fig. 6. The path of the cooling light and the loading of the atoms.__ (a) The optics I designed for the D2 line. The width of each line follows the logarithm of its power, for 70 percent coupled at each entry into the hollow core and 85 percent diffracted at each pass of the AOM ([details](docs/MODULATORS.md#the-path-of-the-cooling-light)). (b) The molasses and the lattice beams above the fiber tip, to scale ([details](docs/APPARATUS.md#optical-lattice-and-atom-loading)). (c) The computed spectrum of the light at the atoms, over an assumed detector noise. (d) The fiber face.*
 
 ![⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip](images/apparatus/atoms_in_lattice_40ms.png)
 
-*__Fig. 6. ⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip,__ 40 ms after their loading, with the background subtracted. One camera pixel spans about 11 µm at the atoms ([drawing](tools/lattice_image.py)). Image courtesy of L. Razzai and F. Nasoni, University of Bologna.*
+*__Fig. 7. ⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip,__ 40 ms after their loading, with the background subtracted. One camera pixel spans about 11 µm at the atoms ([drawing](tools/lattice_image.py)). Image courtesy of L. Razzai and F. Nasoni, University of Bologna.*
 
 In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission of the light coupled into it. [The apparatus](docs/APPARATUS.md) has more photographs and the analysis of the guided mode.
 
 <details>
-<summary><b>The trap, the fiber face and the guided light (Figs. 7 to 12)</b></summary>
+<summary><b>The trap, the fiber face and the guided light (Figs. 8 to 13)</b></summary>
 
 ![The magneto-optical trap through a viewport of the vacuum chamber](images/apparatus/mot_chamber_viewport.jpg)
 
-*__Fig. 7. The magneto-optical trap, through a viewport of the vacuum chamber.__ The thin straight line is a resonant 780 nm beam focused on the trap. It marked the axis on which the photodiode that monitors the trap and its collection lens were aligned.*
+*__Fig. 8. The magneto-optical trap, through a viewport of the vacuum chamber.__ The thin straight line is a resonant 780 nm beam focused on the trap. It marked the axis on which the photodiode that monitors the trap and its collection lens were aligned.*
 
 ![The fiber face, under my microscope and a second camera](images/apparatus/fiber_face.png)
 
-*__Fig. 8. The fiber face.__ (a) Guided 1064 nm light in the test fiber of Fig. 9 under my microscope. (b) The core under a second camera ([processing](docs/APPARATUS.md#independent-imaging-of-the-test-fiber)). (c) The core in LED light under my microscope ([dimensions](docs/APPARATUS.md#the-guided-mode)).*
+*__Fig. 9. The fiber face.__ (a) Guided 1064 nm light in the test fiber of Fig. 10 under my microscope. (b) The core under a second camera ([processing](docs/APPARATUS.md#independent-imaging-of-the-test-fiber)). (c) The core in LED light under my microscope ([dimensions](docs/APPARATUS.md#the-guided-mode)).*
 
-The fiber in the vacuum chamber is about 1.5 m long. I designed and characterized the coupling at both of its ends and aligned it under a horizontal microscope of about 40× magnification, with the transmitted power read in real time. Its transmission includes the coupling at both ends, so that it does not locate the loss ([guided mode](docs/APPARATUS.md#the-guided-mode)). I photographed the light of the test fiber with the laser set to 6.5 W (Figs. 9 and 10) and to 10 W (Figs. 11 and 12). The power in the fiber was much lower, so that the camera did not saturate.
+The fiber in the vacuum chamber is about 1.5 m long. I designed and characterized the coupling at both of its ends and aligned it under a horizontal microscope of about 40× magnification, with the transmitted power read in real time. Its transmission includes the coupling at both ends, so that it does not locate the loss ([guided mode](docs/APPARATUS.md#the-guided-mode)). I photographed the light of the test fiber with the laser set to 6.5 W (Figs. 10 and 11) and to 10 W (Figs. 12 and 13). The power in the fiber was much lower, so that the camera did not saturate.
 
 ![The guided 1064 nm light, against a Gaussian and a rounded hexagonal mode, with the residuals of both fits](images/apparatus/profiles/6.5W__20_3d.png)
 
-*__Fig. 9. The guided 1064 nm light at 96 to 97 percent transmission, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ The photograph (a to c), the two fits (d and e) and their residuals (f and g) ([details](docs/APPARATUS.md#transverse-intensity-profile)).*
+*__Fig. 10. The guided 1064 nm light at 96 to 97 percent transmission, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ The photograph (a to c), the two fits (d and e) and their residuals (f and g) ([details](docs/APPARATUS.md#transverse-intensity-profile)).*
 
 ![The profile of the guided light along six cuts, with the laser at 6.5 W](images/apparatus/profiles/6.5W__20.png)
 
-*__Fig. 10. The guided light along six cuts, with the laser at 6.5 W.__ (a) The fitted hexagons and the cuts. (b to i) The residuals and the intensity along each cut.*
+*__Fig. 11. The guided light along six cuts, with the laser at 6.5 W.__ (a) The fitted hexagons and the cuts. (b to i) The residuals and the intensity along each cut.*
 
 ![The guided light with the laser at 10 W, in three dimensions](images/apparatus/profiles/10W__3_3d.png)
 
-*__Fig. 11. The guided light with the laser at 10 W, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ As Fig. 9.*
+*__Fig. 12. The guided light with the laser at 10 W, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ As Fig. 10.*
 
 ![The profile of the guided light along six cuts, with the laser at 10 W](images/apparatus/profiles/10W__3.png)
 
-*__Fig. 12. The guided light along six cuts, with the laser at 10 W.__ As Fig. 10.*
+*__Fig. 13. The guided light along six cuts, with the laser at 10 W.__ As Fig. 11.*
 
 </details>
 
@@ -99,11 +109,11 @@ The fiber in the vacuum chamber is about 1.5 m long. I designed and characterize
 The theory and <!--v:done_count-->thirty-seven<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again. [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move.
 
 <details>
-<summary><b>The chapters by part (Fig. 13)</b></summary>
+<summary><b>The chapters by part (Fig. 14)</b></summary>
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](images/chapters.png)
 
-*__Fig. 13. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK. A card names any other condition, such as a start at 400/60 µK or one percent of the light in LP₀₂.*
+*__Fig. 14. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK. A card names any other condition, such as a start at 400/60 µK or one percent of the light in LP₀₂.*
 
 <!-- begin chapters -->
 **Part I. EIT cooling of one atom on the fiber axis.** From a three-level atom to the sixteen D1 sublevels in the light of one laser.

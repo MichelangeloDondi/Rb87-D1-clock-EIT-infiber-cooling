@@ -4,6 +4,7 @@
     clouds_figure(root)         images/clouds.png        <n> of the ten final clouds, what the Raman pulse reads of them, and the atoms that reach the axial ground level
     comparison_figure(root)     images/comparison.png    the clock pair and the stretched pair on both lines when one condition of the apparatus changes
     limits_figure(root)         images/limits.png        by how much each source of residual heat raises <n>
+    budget_figure(root)         images/budget.png        the design to build now with one condition changed at a time
 """
 import json
 import os
@@ -271,6 +272,63 @@ def limits_figure(root):
     save(fig, os.path.join(root, "images"), "limits", [os.path.join(root, "images", "optics.json")] + [os.path.join(places.folder(root, c), "results", f) for c, f in (
         ("06_second_dark_state", "optimum.json"), ("07_f1_interference", "optimum.json"), ("07_f1_interference", "previous.json"), ("07_f1_interference", "field.json"),
         ("10_trajectories", "optimum.json"), ("11_d2_line", "minima.json"))])
+
+
+def budget_rows(root):
+    """(<n> of the design to build now, the rows of budget_figure). A row holds a condition of the cloud, <n> with this condition alone changed, and what removes the limit or what the improvement takes"""
+    best = best_configurations(root)["D2 tone"]                   # the values of results_figure
+    base = best["n"]
+    pure = {q["extinction_dB"]: q["n_window"] for q in _load(root, "17_stretched_pair", "own.json")["pairs"]["D2 clock"]}
+    returned = next(q["searched"]["n_window"] for q in _load(root, "16_light_powers", "light.json")["clouds"]["D2 tone"] if q["R"] == 0.25)
+    field = max((q["n_window"] for q in _load(root, "13_second_drive", "field.json")["lines"]["D2"] if abs(q["error_G"]) == 1.0), key=lambda v: abs(v - base))
+    idle = next(q["n_window"] for q in _load(root, "32_free_tones", "freedoms.json")["lines"] if q["name"] == "every line but the F = 1 repumper")
+    after = next(q for q in _load(root, "37_best_scheme", "after.json")["rows"] if q["case"] == "modulators" and q["eit_us"] == 1e4)
+    return base, (("extinction ratio of 10 dB", pure[10.0], "the stretched pair in 50 G"),
+                  ("extinction ratio of 20 dB", best["impure"], "the stretched pair in 50 G"),
+                  ("10⁴ atoms, 1.4 partners in a site", _load(root, "23_density", "headline.json")["n_10ms"], "fewer atoms, or a longer cloud"),
+                  ("1 percent of the light in LP$_{02}$", _load(root, "19_guided_mode", "searched.json")["clouds"]["D2 tone"]["cloud"]["n_window"], "mode matching at the fiber"),
+                  ("half of the returned light", returned, "an AOM for each tone"),
+                  ("1 G of error in the field", field, "nothing to remove"),
+                  ("no idle line of the EOM", idle, "probe and control in separate beams"),
+                  ("an AOM for each tone", best_free(root)["D2", "clock"]["n"], "five AOMs, no EOM, no returned light"),
+                  ("the stretched pair in 50 G", best_own(root)["n"], "a second pair of coils, a field held to 10 mG"),
+                  ("ten cycles of Raman pulses after it", after["n"][after["times_us"].index(200.0)], "a second laser and timed pulses"))
+
+
+def budget_figure(root):
+    """the design to build now with one condition changed at a time: what raises <n> and what removes this limit, and what lowers it and what it takes"""
+    if not all(c in places.numbered(root) for c in ("32_free_tones", "37_best_scheme")):
+        return
+    base, rows = budget_rows(root)
+    up = [k for k, q in enumerate(rows) if q[1] > 1.1 * base]
+    down = [k for k, q in enumerate(rows) if q[1] < base / 1.1]
+    y = np.arange(len(rows), dtype=float)
+    y[down[0]:] += 1.25                                            # the improvements stand apart
+    tall = 9.4
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, tall * style.CM))
+    style.setup()
+    ax = fig.add_axes([0.262, 1.2 / tall, 0.33, 1 - 2.05 / tall])
+    ax.axvline(base, color=INK["D2"], lw=1.2, zorder=1)
+    for k, (yi, (name, value, cure)) in enumerate(zip(y, rows)):
+        color, marker = (style.OKABE_ITO["vermilion"], ">") if k in up else (style.OKABE_ITO["blue"], "<") if k in down else (GRAY, "o")
+        ax.plot([base, value], [yi, yi], color=color, lw=3.2, alpha=0.45, solid_capstyle="butt", zorder=2)
+        ax.plot([value], [yi], ls="none", marker=marker, ms=5.5, color=color, zorder=3)
+        side = -1 if k in down else 1
+        ax.text(value * (1 + 0.16 * side), yi, "%.4f" % value if value < 0.00995 else "%.3f" % value if value < 0.1 else "%.2f" % value, ha="left" if side > 0 else "right", va="center", **SMALL)
+        ax.text(1.05, yi, cure, transform=ax.get_yaxis_transform(), ha="left", va="center", **SMALL)
+    row_names(ax, y, [q[0] for q in rows])
+    ax.set(xscale="log", xlim=(0.0007, 0.32), ylim=(y[-1] + 0.6, -0.6), xlabel="⟨n⟩ from 7 to 10 ms")
+    ax.set_xticks([0.003, 0.01, 0.03, 0.1], ["0.003", "0.01", "0.03", "0.1"])
+    ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
+    head = dict(va="center", fontsize=style.TEXT_MIN_PT + 1, fontweight="bold")
+    for yi, left, right in ((-1.15, "what raises ⟨n⟩", "what removes it"), (y[down[0]] - 1.05, "what lowers ⟨n⟩", "what it takes")):
+        ax.text(-0.012, yi, left, transform=ax.get_yaxis_transform(), ha="right", **head)
+        ax.text(1.05, yi, right, transform=ax.get_yaxis_transform(), ha="left", **head)
+    ax.text(base, -1.15, "the design, %.3f" % base, ha="center", va="center", fontsize=style.TEXT_MIN_PT, color=INK["D2"])
+    save(fig, os.path.join(root, "images"), "budget", [os.path.join(places.folder(root, c), "results", f) for c, f in (
+        ("13_second_drive", "final.json"), ("13_second_drive", "field.json"), ("16_light_powers", "light.json"), ("17_stretched_pair", "own.json"), ("19_guided_mode", "searched.json"),
+        ("23_density", "headline.json"), ("32_free_tones", "clouds.json"), ("32_free_tones", "freedoms.json"), ("37_best_scheme", "after.json"))])
+
 
 LATTICE_NOISE_DB = -115                    # the relative intensity noise of the lattice light near twice the axial frequency (dB/Hz) of rates_figure and of docs/LIMITATIONS.md
 
@@ -1301,6 +1359,6 @@ def optics_figure(root):
 
 def draw_all(root):
     """the figures of this module that the README and the pages of docs/ show"""
-    for draw in (designs_figure, results_figure, clouds_figure, limits_figure, comparison_figure, lattice_figure, cases_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
+    for draw in (designs_figure, results_figure, budget_figure, clouds_figure, limits_figure, comparison_figure, lattice_figure, cases_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
                  optics_figure, mode_figure, isotopes_figure, loading_figure, approximations_figure, registers_figure, steps_figure, workflow_figure, cost_figure):
         draw(root)

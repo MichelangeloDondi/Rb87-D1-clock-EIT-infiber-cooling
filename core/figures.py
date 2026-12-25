@@ -1826,7 +1826,7 @@ def modulators_figures(root):
     style.panel(ax, "a", y=1.07)
     ax2 = fig.add_axes([0.38, 0.17, 0.2, 0.72])
     tones = {0: ("control", style.COLOR["control"]), 1: ("F = 1 repumper", style.COLOR["F = 1 repumper"])}
-    hw = 0.5 * 20.0 / s8["eom_MHz"]             # the half width of the resolution of Fig. 5c of the README, a scanning interferometer, in units of f_EOM
+    hw = 0.5 * 20.0 / s8["eom_MHz"]             # the half width of the resolution of Fig. 6c of the README, a scanning interferometer, in units of f_EOM
     u = np.linspace(-np.arctan(0.6 / hw), np.arctan(0.6 / hw), 4001)          # samples dense near each line, x = n + hw tan(u)
     for n in range(-4, 5):
         name, color = tones.get(n, (None, style.LIGHT))
