@@ -170,6 +170,7 @@ KNOCKOUT_PT = 0.4                  # the white edge on each side of a dash of a 
 MARK_PT = 0.8                      # the width of the outline of the markers of the resonances, points
 TAG_PT, TAG_GAP_PT = 9.0, 3.0      # the size of the tags, and their distance from the virtual level or the ground sublevel, points
 TAG_ROW_GAP_PT = 2.5               # the space between two tags in one row, points
+TAG_REACH_PX = 80.0                # rule 6: the largest distance of a tag from its virtual level
 DASH_PT = (3.0, 2.0)               # the dash and the gap of a backward arrow, points, whatever its width
 HALO_PT, HALO_ALPHA = 6.0, 0.3     # the shading of the ground sublevels of a dark state: its width in points and its opacity
 ZOOM_SHARES = (0.70, 0.10)         # the shares of the height of the zoom column for 5P1/2 and for each ground hyperfine level
@@ -994,6 +995,11 @@ def _place_line(ax, r, line, texts_of, anchor_of, g, h, placed, segments, obstac
     return [_set_row(texts_of(row), x, best[1], "center", best[2], ax, r) for row, x in zip(line, xs)]
 
 
+def _apart(box, x, y):
+    """the distance of a point from a box, pixels"""
+    return np.hypot(max(box.x0 - x, x - box.x1, 0.0), max(box.y0 - y, y - box.y1, 0.0))
+
+
 def _place_tags(dr):
     """the tags of the arrows that leave each ground sublevel in a row under it, in the colors of their tones; then the tags of the virtual
     levels, in rows (_tag_rows), each above its virtual level when nothing is there, and otherwise below or beside it, off the arrows"""
@@ -1015,8 +1021,20 @@ def _place_tags(dr):
     placed, segments = _texts_placed(dr, r, kets=False), _arrow_points(dr)
     anchor = lambda row: ax.transData.transform(first[row[0]].tip)
     for line in _lines(_tag_rows(dr), lambda row: anchor(row)[1], _row_height(ax)):
-        boxes = _place_line(ax, r, line, lambda row: [dr.tag_texts[t] for t in row], anchor, g, _row_height(ax), placed, segments,
-                            _obstacles(dr, skip=[t for row in line for t in row]))
+        put = lambda rows: _place_line(ax, r, rows, lambda row: [dr.tag_texts[t] for t in row], anchor, g, _row_height(ax), placed, segments,
+                                       _obstacles(dr, skip=[t for row in line for t in row]))
+        boxes = put(line)
+        if len(line) > 1 and (boxes is None or any(_apart(b, *anchor(row)) > TAG_REACH_PX for b, row in zip(boxes, line))):
+            boxes = []                                             # one common line would put a tag far from its level: each row on its own
+            for row in sorted(line, key=lambda q: anchor(q)[1]):
+                b = put([row])
+                if b is None:
+                    break
+                placed += b
+                boxes += b
+            else:
+                continue
+            boxes = None
         if boxes is None:
             _refuse(6, "no free line for the tags %s" % "; ".join(", ".join(row) for row in line))
         placed += boxes
@@ -2134,7 +2152,7 @@ def check(dr, with_legend=False):
             _refuse(6, "the tags of coinciding virtual levels are not side by side in one row, in the order of their ground sublevels")
         box = matplotlib.transforms.Bbox.union(boxes)
         x, y = dr.ax.transData.transform(first[row[0]].tip)
-        if np.hypot(max(box.x0 - x, x - box.x1, 0.0), max(box.y0 - y, y - box.y1, 0.0)) > 80.0:
+        if _apart(box, x, y) > TAG_REACH_PX:
             _refuse(6, "the tags %s are far from their virtual level" % ", ".join(row))
     anchor = lambda row: dr.ax.transData.transform(first[row[0]].tip)
     for line in _lines(_tag_rows(dr), lambda row: anchor(row)[1], _row_height(dr.ax)):
@@ -3948,7 +3966,7 @@ def selftest(verbose=True):
     ok &= _expect_refusal(8, lambda: draw(ax, lv, tn3, B, U))
     colors = [style.tone_color(n).lower() for n in style.TONES]
     # the pump from a second drive and the pump laser are the same transition in the same color, and share no figure
-    ok &= len(set(colors)) == len(style.TONES) - 1 == 5 and style.tone_color("pump laser") == style.tone_color("dark-state pump") and not set(colors) & {c.lower() for c in DARK_COLORS} and \
+    ok &= len(set(colors)) == len(style.TONES) - 2 == 5 and style.tone_color("pump laser") == style.tone_color("dark-state pump") and style.tone_color("second probe") == style.tone_color("F = 1 repumper") and not set(colors) & {c.lower() for c in DARK_COLORS} and \
         all(c in [v.lower() for v in style.TONE_PALETTE] for c in colors)
     saved = dict(style.COLOR)
     try:                                                # two tones of one color, and a tone in the color of a dark state, are refused

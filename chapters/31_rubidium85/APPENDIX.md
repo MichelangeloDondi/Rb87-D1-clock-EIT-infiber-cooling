@@ -1,7 +1,7 @@
 # Appendix 31. Data and settings
 
 <!-- begin nav -->
-[← 30. Raman thermometry in impure light](../30_thermometry_claims/README.md) · [31. ⁸⁵Rb in the same lattice](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 30. Raman thermometry in impure light](../30_thermometry_claims/README.md) · [31. ⁸⁵Rb in the same lattice](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [32. Light with free tones →](../32_free_tones/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

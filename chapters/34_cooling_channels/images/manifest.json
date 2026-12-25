@@ -1,0 +1,16 @@
+{
+ "fig1_scheme": {
+  "../results/searches.json": "6cdefca04e9f01488f84966bcbc92c4b208b3bf0824aa744836b121d6bd0e548"
+ },
+ "fig2_channels": {
+  "../results/clouds.json": "3607f49a9e316f1aba63e53ab6b1dbe21252c33d6dfbaf0dab5387daa0c6e28f"
+ },
+ "fig3_across": {
+  "../results/across.json": "bfa85ebd854dccb1080ffc0501e8d71457ca1b762014926fa2492a16e049f70a"
+ },
+ "fig4_conditions": {
+  "../results/clouds.json": "3607f49a9e316f1aba63e53ab6b1dbe21252c33d6dfbaf0dab5387daa0c6e28f",
+  "../results/conditions.json": "bd83a62fbd1c609b11b090dbabd9cc7da3ce9b2152ffb7bd44c5499a7ef224d8",
+  "../results/field.json": "5d63e1d910dfec0233247e72d77fc1324467e1c4f2c03e7ed7f1865f0060b21f"
+ }
+}

@@ -69,3 +69,47 @@ def model_search(f, x0, steps, lower, upper, rounds=12, tol=0.01, free=None, eva
         small = small + 1 if gain < tol else 0
         path.append((x.tolist(), fx))
     return x, fx, dict(evaluations=count, rounds=k, converged=small >= 2, path=path, steps=h.tolist())
+
+
+def evolution(evaluate, x0, lower, upper, population=24, rounds=120, width=0.15, seed=7, patience=30, tol=2e-3, report=None):
+    """(x, f(x), record) from the covariance matrix adaptation of Hansen and Ostermeier, Evol. Comput. 9, 159 (2001), for functions with several valleys. Every round draws population points from a
+    normal distribution in the coordinates scaled to the box, and evaluate(points) returns their values, so that a pool of processes works on a whole round. The better half moves the
+    mean and shapes the covariance. A point outside the box counts at its edge, with a penalty. The search ends after rounds, or when patience of them lower the best value by less than tol"""
+    lower, upper = np.asarray(lower, float), np.asarray(upper, float)
+    n, best = len(lower), min(population // 2, population)
+    w = np.log(best + 0.5) - np.log(np.arange(1, best + 1))
+    w /= w.sum()
+    m = 1 / np.sum(w ** 2)
+    c_path, c_step = (4 + m / n) / (n + 4 + 2 * m / n), (m + 2) / (n + m + 5)
+    c_one = 2 / ((n + 1.3) ** 2 + m)
+    c_rank = min(1 - c_one, 2 * (m - 2 + 1 / m) / ((n + 2) ** 2 + m))
+    damping = 1 + 2 * max(0.0, np.sqrt((m - 1) / (n + 1)) - 1) + c_step
+    length = np.sqrt(n) * (1 - 1 / (4 * n) + 1 / (21 * n ** 2))             # the mean length of a normal vector
+    mean, path, turn, C = (np.asarray(x0, float) - lower) / (upper - lower), np.zeros(n), np.zeros(n), np.eye(n)
+    rng, found, history = np.random.default_rng(seed), (np.inf, None), []
+    for k in range(1, rounds + 1):
+        scale, axes = np.linalg.eigh(C)
+        scale = np.sqrt(np.maximum(scale, 1e-20))
+        steps = rng.standard_normal((population, n)) * scale @ axes.T
+        if k == 1:
+            steps[0] = 0.0                                                 # the start itself
+        points = mean + width * steps
+        inside = np.clip(points, 0.0, 1.0)
+        values = np.array([finite(v) for v in evaluate(lower + inside * (upper - lower))])
+        order = np.argsort(values + 5.0 * np.sum((points - inside) ** 2, axis=1))
+        i = int(np.argmin(values))
+        if values[i] < found[0]:
+            found = (float(values[i]), inside[i].copy())
+        move = w @ steps[order[:best]]
+        mean = mean + width * move
+        turn = (1 - c_step) * turn + np.sqrt(c_step * (2 - c_step) * m) * axes @ (axes.T @ move / scale)
+        short = np.linalg.norm(turn) / np.sqrt(1 - (1 - c_step) ** (2 * k)) < (1.4 + 2 / (n + 1)) * length
+        path = (1 - c_path) * path + short * np.sqrt(c_path * (2 - c_path) * m) * move
+        C = (1 - c_one - c_rank) * C + c_one * (np.outer(path, path) + (1 - short) * c_path * (2 - c_path) * C) + c_rank * (steps[order[:best]].T * w) @ steps[order[:best]]
+        width *= np.exp((c_step / damping) * (np.linalg.norm(turn) / length - 1))
+        history.append(found[0])
+        if report is not None:
+            report(k, found[0], lower + found[1] * (upper - lower), width)
+        if k > patience and history[-patience - 1] - history[-1] < tol:
+            break
+    return lower + found[1] * (upper - lower), found[0], dict(evaluations=k * population, rounds=k, values=history, width=float(width))

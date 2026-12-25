@@ -106,6 +106,25 @@ def deflect(v, w, c, turn):
     return 0.5 * (v + w) + half, 0.5 * (v + w) - half, 0.5 * speed * along
 
 
+def quanta(T_uK=config.STARTS["default"][0], z0_um=None, count=20000, levels=40):
+    """the probability that a collision leaves an atom of the axial ground level in each axial level of a harmonic site with the zero-point amplitude z0_um (that of a site on the axis by default), when
+    both atoms have the temperature T_uK across the core: the mean over drawn collisions of the Poisson distribution of the kick"""
+    from . import motion as MO
+    from .orbits import KIN
+    z0 = z0_um or MO.LATTICE.eta_t / (2 * np.pi / (config.TRAP_WAVELENGTH_NM * 1e-3))
+    rng, s = np.random.default_rng(23), np.sqrt(T_uK / KIN)
+    v, w = s * rng.standard_normal((2, 2 * count, 2))
+    speed = np.hypot(*(v - w).T)
+    E = 0.25 * KIN * speed ** 2
+    p = cross_section_um2(E) * speed
+    drawn = rng.choice(len(E), size=count, p=p / p.sum())
+    c = np.array([np.interp(q, table()[1][np.argmin(np.abs(ENERGIES_UK - E[i]))], COSINES) for q, i in zip(rng.random(count), drawn)])
+    kick = np.array([deflect(v[i], w[i], x, q)[2] for i, x, q in zip(drawn, c, rng.random(count))])
+    eta2 = (C.MASS * kick / C.HBAR * 1e-6 * z0)[:, None] ** 2
+    each = np.exp(-eta2) * np.cumprod(np.hstack([np.ones((count, 1)), eta2 / np.arange(1, levels)]), axis=1)
+    return each.mean(axis=0)
+
+
 class Partners:
     """the other atoms of a site: their number and their temperature across the core (uK)"""
 

@@ -221,6 +221,25 @@ def stretched_scheme(ax, problem, x, least=0.01, ground=((1, 1), (2, 1), (2, 2))
     return dr
 
 
+def free_scheme(ax, problem, x, ground=None, excited=None, names=None):
+    """on ax the tones of core.free at the coordinates x, each from the ground sublevels of its own level: the control and the probe on every transition and each pump on those of the excited level of its
+    reference, every arrow of one width. ground and excited name the sublevels that are drawn, by default all. names replaces the names of hyperfine levels, {(block, F): text}"""
+    from . import structure
+    s, sc = problem.settings(x), problem.scheme
+    S = problem.model.S
+    excited = excited or (structure.STATES if problem.line == "D1" else structure.STATES_D2)
+    keep = {("ground",) + tuple(g) for g in ground or structure.STATES} | {("excited",) + tuple(e) for e in excited}
+    refs = {"control": (sc.control, sc.excited), "probe": (sc.probe, sc.excited), **{q.name: (q.ground, q.excited) for q in sc.pumps}, **{"further control %d" % (k + 1): (g, sc.excited) for k, (g, _) in enumerate(sc.more)},
+            "second probe": (sc.probe, sc.second[0][1]) if sc.second else None}
+    shown = [LS.Tone(t.name, t.f_MHz, {t.q: 1.0}, t.rabi0_MHz, refs[t.name]) for t in s.fixed]
+    with LS.line(problem.line):
+        lv = LS.levels(S.B_G, S.U_MHz, keep=keep, blocks=[dict(ground=(sc.probe, sc.control), excited=(sc.excited,))])
+        dr = LS.draw(ax, lv, shown, S.B_G, S.U_MHz, one_width=True, hf_gap=0.5, names=names)
+    dr.panel_label.remove()
+    ax.spines["bottom"].set_position(("outward", 9))
+    return dr
+
+
 def manifold_scheme(problem, s, images, sources, name="fig1_scheme", internal=None, table_apart=False, annotations=None, zoom_marks=(),
                     annotation_meaning=None):
     """the figure of scheme_drawing(), saved; with table_apart the scheme without its table, whose figure is not saved. annotation_meaning

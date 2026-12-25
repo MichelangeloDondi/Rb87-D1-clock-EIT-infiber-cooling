@@ -28,7 +28,7 @@ EIT cooling and Raman sideband cooling both remove motional quanta through a two
 
 EIT cooling should therefore be the more robust to the axial temperature. The optimum of chapter 7 was found at 200/30 µK. An atom that starts from ⟨n⟩ = <!--v:transfer_nh-->3.97<!--/v--> reaches <!--v:transfer_h-->6.3 × 10⁻³<!--/v--> with it, against <!--v:own_h-->5.5 × 10⁻³<!--/v--> with the settings found for that start. From ⟨n⟩ = <!--v:transfer_nc-->0.63<!--/v--> the two values are <!--v:transfer_c-->4.8 × 10⁻³<!--/v--> and <!--v:own_c-->4.5 × 10⁻³<!--/v--> ([chapter 7](../chapters/07_f1_interference/README.md)).
 
-The argument is weaker across the core (Fig. 1). The light shift that places the narrow resonance falls about as the intensity of the control over its detuning, while the axial frequency falls as the square root of the depth. The resonance therefore meets the red sideband at one distance from the axis only. The same holds for a resonance that the laser frequencies or the field place. An atom crosses this distance many times during the cooling. Which scheme cools a radially warm cloud better is a quantitative question, which the [planned chapter on Raman sideband cooling](planned/40_raman_sideband.md) will answer for the same cloud. Its Raman beams can lie gigahertz from resonance.
+The argument is weaker across the core (Fig. 1). The light shift that places the narrow resonance falls about as the intensity of the control over its detuning, while the axial frequency falls as the square root of the depth. The resonance therefore meets the red sideband at one distance from the axis only. The same holds for a resonance that the laser frequencies or the field place. An atom crosses this distance many times during the cooling. Which scheme cools a radially warm cloud better is a quantitative question, which the [planned chapter on Raman sideband cooling](planned/41_raman_sideband.md) will answer for the same cloud. Its Raman beams can lie gigahertz from resonance.
 
 <img src="../images/schemes.png" alt="The red sideband of an atom across the core, and the resonances that cool it" width="430">
 
@@ -56,7 +56,7 @@ A cloud cools worse than one atom on the axis, since its atoms sample the light 
 
 A site may hold several atoms. With two of them, one atom collides once in <!--v:pair_thermal-->0.25<!--/v--> s at 200/30 µK and in <!--v:pair_ground-->0.12<!--/v--> s in the axial ground state. These times follow from the scattering length of about 100 a₀ [van Kempen 2002] and upper bounds for the speed and the density ([`core/trap.py`](../core/trap.py)). The latter is <!--v:pair_factor-->12<!--/v--> times the 10 ms of the cooling, and the collisions still matter, since each gives an atom about two axial quanta. Every partner in the site raises ⟨n⟩ by <!--v:dn_low-->0.005<!--/v--> to <!--v:dn_high-->0.011<!--/v--> ([chapter 23](../chapters/23_density/README.md)). A low ⟨n⟩ therefore asks for few atoms in each site.
 
-Our group studies two ways to improve the axial cooling of a cloud. A lattice in the LP₀₂ mode has a narrower central lobe, which holds the atoms where the cooling light varies little. In it the D2 cloud reaches <!--v:lo_n-->0.022<!--/v--> with <!--v:lo_W-->0.21<!--/v--> W per beam ([chapter 25](../chapters/25_lp02_lattice/README.md)). We also observed flat-topped profiles of the guided light at 96 to 97 percent transmission ([Fig. 7 of the README](../README.md#apparatus)). Such profiles would make the lattice and the cooling light nearly uniform across the core. A flat top holds a part of the light in a higher mode, which changes the depth from site to site ([chapter 19](../chapters/19_guided_mode/README.md)).
+Our group studies two ways to improve the axial cooling of a cloud. A lattice in the LP₀₂ mode has a narrower central lobe, which holds the atoms where the cooling light varies little. In it the D2 cloud reaches <!--v:lo_n-->0.022<!--/v--> with <!--v:lo_W-->0.21<!--/v--> W per beam ([chapter 25](../chapters/25_lp02_lattice/README.md)). We also observed flat-topped profiles of the guided light at 96 to 97 percent transmission ([Fig. 8 of the README](../README.md#apparatus)). Such profiles would make the lattice and the cooling light nearly uniform across the core. A flat top holds a part of the light in a higher mode, which changes the depth from site to site ([chapter 19](../chapters/19_guided_mode/README.md)).
 
 ## Transition
 
@@ -70,15 +70,15 @@ On the D1 line a Λ system detuned by tens of megahertz from F′ = 2 stays 817 
 
 ## Isotope
 
-The apparatus traps ⁸⁷Rb, and the isotope suits EIT cooling. Its ground hyperfine splitting is 6.835 GHz, against 3.036 GHz for ⁸⁵Rb [Steck]. Each tone therefore lies more than twice as far from the transitions of the other ground hyperfine level, and the scattering falls as the square of this detuning. At the optimum of chapter 7 these couplings already account for half of the rate at which the light excites |1,−1⟩. ⁸⁷Rb also has 8 ground sublevels against 12, and an atom can leak into fewer of them.
+The apparatus traps ⁸⁷Rb, and the isotope suits EIT cooling. Its ground hyperfine splitting is 6.835 GHz, against 3.036 GHz for ⁸⁵Rb [Steck]. Each tone therefore lies more than twice as far from the transitions of the other ground hyperfine level, and the scattering falls as the square of this detuning. At the optimum of chapter 7 these couplings already account for half of the rate at which the light excites |1,−1⟩. ⁸⁷Rb also has 8 ground sublevels against 12.
 
-⁸⁵Rb would make the light simpler. A combination of acousto-optic modulators reaches its splitting, so that every tone could have its own frequency and power, with no back-reflection. The scheme for ⁸⁷Rb takes an EOM and a microwave source at 6.835 GHz. Multiplied from the same reference, this source carries more phase noise than one at 3.036 GHz, by
+Five AOMs make the free tones of either isotope without a microwave source ([chapter 33](../chapters/33_aom_light/README.md)). One of them bridges the ground splitting by its two orders, in one pass near 1.5 GHz for ⁸⁵Rb and in two passes near 1.7 GHz for ⁸⁷Rb. With an EOM the microwave source for ⁸⁷Rb carries more phase noise than that for ⁸⁵Rb from the same reference, by
 
 ```math
 20\log_{10}\frac{6.835}{3.036} \approx 7\ \mathrm{dB}.
 ```
 
-[Chapter 31](../chapters/31_rubidium85/README.md) cools ⁸⁵Rb with the light of the study. Its clouds end hotter than those of ⁸⁷Rb with every pair of sublevels. The simpler light is not computed.
+[Chapter 31](../chapters/31_rubidium85/README.md) cools ⁸⁵Rb with the light of the study. Its clouds end hotter than those of ⁸⁷Rb with every pair of sublevels.
 
 ## Lattice wavelength
 
@@ -148,7 +148,7 @@ Co-propagating beams have k_p − k_c ≈ 0, so that the dark state does not cou
 
 ## Control and probe power allocation
 
-The strong control drives |2,+1⟩ → |2′,0⟩ and the weak probe |1,−1⟩ → |2′,0⟩. The dark state is therefore mostly |1,−1⟩. The transition of the control has the dipole factor 1/4 against 1/12 for that of the probe, so that the same Rabi frequency needs a third of the power. The control is also the carrier of the forward beam, which has the full power, while the backward beam returns at most half of it. The planned chapter on the [swapped roles](planned/38_swapped_roles.md) compares the other assignment with its own settings.
+The strong control drives |2,+1⟩ → |2′,0⟩ and the weak probe |1,−1⟩ → |2′,0⟩. The dark state is therefore mostly |1,−1⟩. The transition of the control has the dipole factor 1/4 against 1/12 for that of the probe, so that the same Rabi frequency needs a third of the power. The control is also the carrier of the forward beam, which has the full power, while the backward beam returns at most half of it. The planned chapter on the [swapped roles](planned/40_swapped_roles.md) compares the other assignment with its own settings.
 
 ## A vertical fiber
 
@@ -174,14 +174,14 @@ The tones are phase coherent, as the dark state requires, without a second laser
 
 The price is that the tones are tied together through f_EOM, f_A and R. Nearly every search ends at the bound R = 0.5. R has not been measured in the apparatus ([limitations](LIMITATIONS.md#back-reflection)). The default optima of chapters 4 to 10 place the radio frequency of the AOM between <!--v:aom_rf_low-->450<!--/v--> and <!--v:aom_rf_high-->492<!--/v--> MHz. On the D2 line it lies near 100 MHz.
 
-Other optics separate the probe from the control before the fiber, and each beam then enters its own end. They free the powers and the detunings of the two beams at the cost of separate repumpers. [Optics on the fiber axis](OPTICS.md) computes one such separation, and a [planned chapter](planned/36_separated_probe_control.md) compares six.
+Other optics separate the probe from the control before the fiber, and each beam then enters its own end. They free the powers and the detunings of the two beams at the cost of separate repumpers. [Optics on the fiber axis](OPTICS.md) computes one such separation for an atom on the axis. [Chapter 32](../chapters/32_free_tones/README.md) gives every tone its own frequency and power in the moving cloud, and [chapter 33](../chapters/33_aom_light/README.md) makes this light with AOMs alone. On the D2 line the clock pair then reaches ⟨n⟩ = <!--v:free_d2_clock-->0.012<!--/v-->. Six further optics, each with a lock of its own, separate the two tones of one EOM:
 
-- An EOM driven at the first zero of J₀, β ≈ 2.405, leaves no carrier on one branch of a split laser. The microwave power must be held at the zero.
-- A fiber Bragg grating after the EOM reflects the carrier toward one end of the fiber and transmits the sideband toward the other. It must be stabilized against temperature and strain.
-- A single-sideband modulator on one branch suppresses the carrier and the other sideband. Its three biases must be locked.
-- An unbalanced Mach–Zehnder interferometer with a path difference of c/(2 f_EOM) sends the carrier and the first sidebands to different ports. The path difference must be locked to a small fraction of a wavelength.
-- A Fabry–Pérot cavity transmits the sideband and reflects the carrier. It must be locked to the sideband.
-- A second laser is injection locked to the sideband. Its free-running frequency must stay within the locking range.
+- An EOM driven at the first zero of J₀, β ≈ 2.405, leaves no carrier on one branch of a split laser.
+- A fiber Bragg grating after the EOM reflects the carrier toward one end of the fiber and transmits the sideband toward the other.
+- A single-sideband modulator on one branch suppresses the carrier and the other sideband.
+- An unbalanced Mach–Zehnder interferometer with a path difference of c/(2 f_EOM) sends the carrier and the first sidebands to different ports.
+- A Fabry–Pérot cavity transmits the sideband and reflects the carrier.
+- A second laser is injection locked to the sideband.
 
 ## Sign of the acousto-optic frequency shift
 
@@ -191,7 +191,7 @@ The probe is the upper sideband of the backward beam and the control the carrier
 f_\mathrm{EOM} + f_A \approx 6.83\ \mathrm{GHz}.
 ```
 
-With f_A < 0 the backward carrier lies |f_A| below the control. As the F = 2 repumper it can then be tuned close to the transitions of F = 2 to F′ = 1, about 0.8 GHz below F′ = 2 on the D1 line. Being σ⁺, it is the only tone that empties |2,−2⟩. The control empties |2,−1⟩, |2,0⟩ and |2,+2⟩, and the probe |1,+1⟩. The sublevel |1,0⟩ is the dark state of the second Λ system and is cooled where it is. The F = 1 repumper lies far from every transition it can drive and repumps nothing at the optimum. As the upper sideband of the forward beam it cannot be removed. It scatters from |1,−1⟩, the main component of the dark state, faster than any other tone ([chapter 7](../chapters/07_f1_interference/README.md#clock-state-light-shifts-and-scattering)).
+With f_A < 0 the backward carrier lies |f_A| below the control. As the F = 2 repumper it can then be tuned close to the transitions of F = 2 to F′ = 1, about 0.8 GHz below F′ = 2 on the D1 line. Being σ⁺, it is the only tone that empties |2,−2⟩. The control empties |2,−1⟩, |2,0⟩ and |2,+2⟩, and the probe |1,+1⟩. The sublevel |1,0⟩ is the dark state of the second Λ system and is cooled where it is. The F = 1 repumper lies far from every transition it can drive and repumps nothing at the optimum. As the upper sideband of the forward beam it cannot be removed. It scatters from |1,−1⟩, the main component of the dark state, faster than any other tone ([chapter 7](../chapters/07_f1_interference/README.md#clock-state-light-shifts-and-scattering)). Without it the moving cloud of the design to build now would end at <!--v:free_lines-->0.018<!--/v--> in place of <!--v:best_tone-->0.027<!--/v--> ([chapter 32](../chapters/32_free_tones/README.md#which-freedom-counts)).
 
 With f_A > 0 the F = 2 repumper would lie above F′ = 2, far from every F = 2 transition, and no tone would empty |2,−2⟩. The searches of chapters 4 to 7 allow either sign and settle at f_A = <!--v:aom_low-->−0.89<!--/v--> to <!--v:aom_high-->−1.02<!--/v--> GHz for the three initial temperatures. This shift is a double pass in the order −1 of a modulator driven at <!--v:drive_low-->444<!--/v--> to <!--v:drive_high-->511<!--/v--> MHz. A quadruple pass would halve this frequency, to <!--v:drive4_low-->222<!--/v--> to <!--v:drive4_high-->255<!--/v--> MHz.
 
@@ -203,7 +203,7 @@ From chapter 4 on the model keeps the carrier and the upper first-order sideband
 \frac{P_n}{P} = J_n(\beta)^2
 ```
 
-of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/32_modulator_sidebands.md) adds them with their phases.
+of the power. The omitted orders carry <!--v:sb_share-->2.7<!--/v--> percent of it at the optimum of chapter 7, with β = <!--v:sb_beta-->0.333<!--/v-->. Added as incoherent tones they change ⟨n⟩ after 10 ms by <!--v:sb_change-->+0.03<!--/v--> percent. A forward sideband n and a backward sideband n + 1 are two-photon resonant like the control and the probe. The largest of their Raman couplings is <!--v:sb_raman-->0.93<!--/v--> percent of that of the probe and the control. At the larger index of chapter 8 (β = <!--v:sb_beta8-->1.05<!--/v-->) the omitted orders carry <!--v:sb_share8-->24<!--/v--> percent of the power, and <!--v:sb_share9-->7<!--/v--> percent at that of chapters 9 and 10 (β = <!--v:sb_beta9-->0.53<!--/v-->). [The planned chapter on these orders](planned/35_modulator_sidebands.md) adds them with their phases.
 
 ## Transverse magnetic field
 

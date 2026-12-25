@@ -1,7 +1,7 @@
 # 31. ⁸⁵Rb in the same lattice
 
 <!-- begin nav -->
-[← 30. Raman thermometry in impure light](../30_thermometry_claims/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 30. Raman thermometry in impure light](../30_thermometry_claims/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [32. Light with free tones →](../32_free_tones/README.md)
 <!-- end nav -->
 
 ⁸⁵Rb is the isotope of the Raman sideband cooling measured inside a hollow-core fiber [1]. This chapter cools it by EIT in the lattice of the study, with the same light tuned to its lines. It takes the pairs of sublevels that the other chapters use for ⁸⁷Rb and follows their moving clouds.
@@ -54,7 +54,7 @@ The stretched pairs keep <!--v:share_d1_stretched-->95<!--/v--> percent of the a
 
 Of natural rubidium 72 percent are ⁸⁵Rb [2]. The lasers at 780 nm reach both isotopes, whose lines lie about a gigahertz apart, and the EOM runs at <!--v:ground-->3.04<!--/v--> GHz in place of <!--v:ground_87-->6.83<!--/v--> GHz. The stretched pair moves by <!--v:pair_85-->1.87<!--/v--> MHz/G, against <!--v:pair_87-->1.40<!--/v--> MHz/G in ⁸⁷Rb, so that the same error of the field shifts it further. A field that errs by 10 mG raises ⟨n⟩ to <!--v:mG10_d1_stretched-->0.018<!--/v--> on the D1 line and to <!--v:mG10_d2_stretched-->0.039<!--/v--> on the D2 line, and one that errs by 20 mG to <!--v:mG20_d1_stretched-->0.023<!--/v--> and <!--v:mG20_d2_stretched-->0.18<!--/v-->. The end pair stays at <!--v:mG20_d1_end-->0.031<!--/v--> with 20 mG and rises to <!--v:mG50_d1_end-->0.050<!--/v--> with 50 mG.
 
-At <!--v:ground-->3.04<!--/v--> GHz a modulator for each tone could make the light without the EOM. Neither this light nor the collisions of ⁸⁵Rb are computed here.
+At <!--v:ground-->3.04<!--/v--> GHz a modulator for each tone makes the light without the EOM ([chapter 33](../33_aom_light/README.md)). The collisions of ⁸⁵Rb are not computed here.
 
 The [appendix](APPENDIX.md) gives the atomic data and the settings, and the [validation](VALIDATION.md) the tests of the model with this isotope.
 

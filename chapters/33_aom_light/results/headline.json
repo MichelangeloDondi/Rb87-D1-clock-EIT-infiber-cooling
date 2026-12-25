@@ -1,0 +1,8 @@
+{
+ "n_10ms": 0.011416669709238344,
+ "sem": 0.00043035260988722135,
+ "P0_10ms": 0.9904801671199401,
+ "start": "default",
+ "what": "D2 line, clock pair, with the tones of acousto-optic modulators alone",
+ "label": "%s, from AOMs"
+}

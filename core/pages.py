@@ -514,13 +514,20 @@ def last_chapters_content(root):
 
 def best_content(root):
     """the values of the section Results of the README: <n> between 7 and 10 ms of the five configurations of core.overview.BEST, the field of the stretched pair of the D1 line (G), <n> of the design to
-    build now in the lattice of chapter 22, and that of the clouds of 85Rb"""
+    build now in the lattice of chapter 22, that of the clouds of 85Rb, and that of the clouds with free tones, with the cloud of the design to build now without the F = 1 repumper"""
     from . import optimize as O, overview
     if not all(c in places.numbered(root) for c in ("12_pump_laser", "13_second_drive", "17_stretched_pair", "22_trapping_wavelength")):
         return {}
     n = {k: q["n"] for k, q in overview.best_configurations(root).items()}
     read = lambda chapter, file: O.load(os.path.join(places.folder(root, chapter), "results"), file)
     heavy = {"best_85_" + name[:2].lower(): "%.3f" % q["n"] for name, q in overview.best_of_85(root).items() if name.endswith("stretched")}
+    for (line, kind), q in overview.best_free(root).items():
+        heavy["free_%s_%s" % (line.lower(), kind)] = plain(q["n"])
+    if "free_d2_clock" in heavy:
+        heavy["free_lines"] = two_figures(next(r["n_window"] for r in read("32_free_tones", "freedoms.json")["lines"] if r["name"] == "every line but the F = 1 repumper"))
+    if "37_best_scheme" in places.numbered(root):                     # both methods over the conditions of chapter 37, and with the partners that an atom has in a cloud of 1e4 atoms
+        q = read("37_best_scheme", "headline.json")
+        heavy.update(pulses_one=plain(q["n_10ms"]), shared_end=plain(q["shared"]["end"]), shared_stretched=plain(q["shared"]["D2 stretched"]))
     return dict(heavy, best_tone="%.3f" % n["D2 tone"], best_d2_pair="%.3f" % n["D2 stretched"], best_d1="%.3f" % n["D1"], best_later="%.3f" % n["D1 laser"], best_d1_pair="%.3f" % n["D1 stretched"],
                 best_other="%.3f" % read("22_trapping_wavelength", "headline.json")["n_10ms"], best_field_d1="%.0f" % abs(read("17_stretched_pair", "final.json")["pairs"]["along"]["x"][6]))
 
@@ -638,6 +645,8 @@ def design_content(root):
     values.update(gravity_site="%.2f" % g["site_kHz"], gravity_nu="%.0f" % trap.axial_frequency_kHz(), gravity_depth="%.2f" % U,
                   gravity_sag="%.1f" % g["sag_pm"], gravity_coupling="%.0f" % g["coupling_Hz"], gravity_x0="%.1f" % g["x0_nm"],
                   gravity_barrier=sci(g["barrier"], 0))
+    best = best_content(root)
+    values.update({k: best[k] for k in ("best_tone", "free_d2_clock", "free_lines") if k in best})
     return {}, values
 
 
@@ -674,21 +683,22 @@ PARTS = (
     ("Part VIII. Another isotope",
      "The clouds of the study with ⁸⁵Rb in the same lattice.",
      ("31_rubidium85",)),
-    ("Part IX. Additional coupling mechanisms",
+    ("Part IX. Light from acousto-optic modulators alone",
+     "Every tone gets its own frequency and power, first in the model and then in the optics. More than one cooling channel follows.",
+     ("32_free_tones", "33_aom_light", "34_cooling_channels")),
+    ("Part X. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.",
      (("The other sidebands of the EOM", "modulator_sidebands"),)),
-    ("Part X. Engineering the light and the trap",
+    ("Part XI. Engineering the light and the trap",
      "Each chapter changes one element of the apparatus, first the light and then the trap.",
      (("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
-      ("Probe and control separated before the fiber", "separated_probe_control"),
       ("Fiber with a 10 µm mode", "fiber_10um"))),
-    ("Part XI. Alternative cooling schemes and subsequent manipulation",
+    ("Part XII. Alternative cooling schemes and subsequent manipulation",
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
      (("Swapped roles of the control and the probe", "swapped_roles"),
-      ("Double EIT in a tripod and a quadrupod", "double_eit"),
       ("Raman and degenerate Raman sideband cooling", "raman_sideband"),
       ("Cesium on the D1 line", "cs"),
       ("Delta-kick cooling", "delta_kick"),
@@ -1269,7 +1279,7 @@ def headline_content(root):
         o8 = O.load(r8, "optimum.json")
         values.update(c8_prev=nval(previous_value(r8, o8)), c8_n10=nval(o8["n_10ms"]))
     values.update(tolerances_content(root), **last_chapters_content(root))
-    values.update(best_content(root))
+    values.update({k: v for k, v in best_content(root).items() if k != "free_lines"})          # which docs/DESIGN.md quotes alone
     values.update({k: v for k, v in density_content(root).items() if k in ("dn_tone", "dn_partners")})          # the cloud of 10^4 atoms (chapter 23)
     # the fits of the photographs of the guided light that the README and docs/APPARATUS.md show (tools/fiber_figures.py): the best one,
     # with the laser set to 6.5 W, and one with the laser at 10 W in the same fiber, at a slightly lower transmission. These are the output

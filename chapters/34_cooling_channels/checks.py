@@ -1,0 +1,38 @@
+"""The checks of chapter 34, on the results that exist: the further tones against the settings without them, the estimate against the clouds, the settings against their bounds, and the pages and figures
+(core.chapter.refinement). core/test_free.py tests the frame of a further tone.
+
+    python checks.py
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+sys.path.insert(0, HERE)
+import numpy as np                                            # noqa: E402
+import run                                                    # noqa: E402
+from core import chapter                                      # noqa: E402
+from core.checks import finish, report                        # noqa: E402
+import plots                                                  # noqa: E402
+
+d = plots.load(*plots.FILES)
+s, c = d["searches"]["87"], d["clouds"]["87"]
+fewer = {"upper+lower": ("upper", "lower", "one"), "upper": ("one",), "lower": ("one",), "second": ("one",)}
+pairs = [(case, case.rsplit(" ", 1)[0] + " " + less) for case in s for less in fewer.get(case.rsplit(" ", 1)[1], ()) if case.rsplit(" ", 1)[0] + " " + less in s]
+worse = {"%s against %s" % (a, b): round(s[a]["n"] / s[b]["n"], 3) for a, b in pairs if s[a]["n"] > 1.1 * s[b]["n"]}
+report("a further tone lowers the estimate of the search or leaves it within 10 percent", not worse, "%d pairs of searches" % len(pairs) if not worse else str(worse))
+ratio = np.array([r["n_window"] / r["estimate"] for r in c.values()])
+report("the moving clouds lie within a factor of two of the estimate", (np.abs(np.log(ratio)) < np.log(2)).all(), "ratios from %.2f to %.2f over %d clouds" % (ratio.min(), ratio.max(), len(ratio)))
+a, b = c["D1 F'2 one"], c["D1 F'2 second"]
+report("the second probe cools the clock pair of the D1 line further, by more than three standard errors", a["n_window"] - b["n_window"] > 3 * np.hypot(a["sem_window"], b["sem_window"]), "%.4f and %.4f, +- %.4f" % (a["n_window"], b["n_window"], np.hypot(a["sem_window"], b["sem_window"])))
+q = d["across"]["87"]
+wide = lambda case: float(np.ptp(np.array(q[case]["r_um"])[np.array(q[case]["cooling"]) > 0.25 * max(q[case]["cooling"])]))
+with_, less = wide("D2 F'2 one"), wide("D2 F'2 one" + run.WITHOUT)
+report("without F' = 3 the light of the D2 line cools over less than half of the distances from the axis", less < 0.5 * with_, "above a quarter of the largest rate over %.1f um, and over %.1f um with F' = 3" % (less, with_))
+outside = []
+for case, r in s.items():
+    lower, upper = run.bounds(*case.split(" ", 1))
+    outside += [(case, i) for i in (0, 1, 2, 3) if not lower[i] < r["x"][i] < upper[i]]
+report("the settings of the pair lie inside their bounds", not outside, "%d searches" % len(s) if not outside else str(outside))
+chapter.refinement(HERE, plots.page_content())
+finish()

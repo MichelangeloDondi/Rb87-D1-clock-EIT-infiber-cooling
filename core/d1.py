@@ -55,6 +55,7 @@ class Tone:
     opposite: complex = 0.0   # the amplitude of the opposite circular component over that of q, with its phase: an elliptical polarization, whose two
                               # components CoherentModel holds coherent
     reflected: complex = 0.0  # the amplitude of the same light that runs back over that of the tone, with its phase at the center of the site: a standing wave
+    leg: int = 0              # 1 or 2: beside the probe or the control, a further tone that CoherentModel holds coherent on this ground level (CoherentModel.rotation)
 
 
 def wigner_d1(theta):
@@ -423,17 +424,40 @@ class CoherentModel(Model):
         """whether the coupling of tone j from g to e is retained in the Hamiltonian"""
         return ((j == probe and g[0] == 1) or (j == control and g[0] == 2)) and e[0] in self.held_levels()
 
+    def retained(self, tones, j, g, e, probe, control):
+        """coherent_coupling, with the further tones that name a ground level (Tone.leg). Beside such a tone, only the transitions of the polarization that names each tone are static
+        in the frame of rotation()"""
+        if not any(t.leg for t in tones):
+            return self.coherent_coupling(j, g, e, probe, control)
+        level = 1 if j == probe else 2 if j == control else tones[j].leg
+        return g[0] == level and e[1] - g[1] == tones[j].q and e[0] in self.held_levels()
+
+    def rotation(self, tones, probe, control):
+        """the slope a (MHz) of the rotation of the sublevels in m that makes the further coherent tones static: each excited sublevel m' turns by a m' and each ground sublevel m by
+        a (m + q), with q the polarization of the probe or the control on its level. A tone f' of the polarization q' beside the tone f of the polarization q on one ground level then
+        needs a = (f' - f) / (q' - q). A second such tone is static only at the frequency that gives the same slope. Zero without such tones"""
+        slopes = [0.0]
+        for t in tones:
+            if t.leg:
+                first = tones[probe if t.leg == 1 else control]
+                if t.q == first.q:
+                    raise ValueError("%s and %s drive the same transitions, and no frame holds both" % (t.name, first.name))
+                slopes.append((t.f_MHz - first.f_MHz) / (t.q - first.q))
+        if len(slopes) > 2 and max(slopes[1:]) - min(slopes[1:]) > 1e-6:
+            raise ValueError("no frame holds the further coherent tones: slopes %s MHz" % slopes[1:])
+        return slopes[-1]
+
     def classify(self, tones, probe, control):
         """every coupling (tone index, ground sublevel, excited sublevel) of the tones, classified as "retained", in the Hamiltonian, or
         "eliminated", into the light-shift and decay matrices of its tone"""
-        return {(j, g, e): "retained" if self.coherent_coupling(j, g, e, probe, control) else "eliminated"
+        return {(j, g, e): "retained" if self.retained(tones, j, g, e, probe, control) else "eliminated"
                 for j, g, e, Om, D in self.couplings(tones)}
 
     def _left_out(self, tones, probe, control, a, b, e):
         """the pairs that raman_detunings leaves out, whose coherence the model represents: two retained couplings, and two eliminated
         couplings of one tone from one ground hyperfine level, which the light-shift and decay matrices of that tone hold; and the pairs
         incoherent by construction. Every other pair, of two tones or of two hyperfine levels, is treated incoherently and listed"""
-        ca, cb = self.coherent_coupling(*a, e, probe, control), self.coherent_coupling(*b, e, probe, control)
+        ca, cb = self.retained(tones, *a, e, probe, control), self.retained(tones, *b, e, probe, control)
         if (ca and cb) or (a[0] == b[0] and a[1][0] == b[1][0] and not ca and not cb):
             return True
         return self.by_construction(tones, probe, control, a, b, e)
@@ -474,6 +498,9 @@ class CoherentModel(Model):
         f = {1: tones[probe].f_MHz, 2: tones[control].f_MHz}
         ref = S.Ee[ie[self.block["excited"][0]]]
         frame = [TWO_PI * (S.Eg[ix[g]] + f[g[0]] - ref) for g in states] + [TWO_PI * (S.Ee[ie[e]] - ref) for e in excited]
+        slope = TWO_PI * self.rotation(tones, probe, control)
+        if slope:
+            frame = [w - slope * (g[1] + tones[probe if g[0] == 1 else control].q) for w, g in zip(frame, states)] + [w - slope * e[1] for w, e in zip(frame[ng:], excited)]
         H = np.kron(np.diag(frame), IN).astype(complex) + np.kron(np.eye(n), a_n)
         if self.excited_potential:
             lift = np.zeros((n, n))
@@ -488,9 +515,10 @@ class CoherentModel(Model):
         eliminated = {}                                                    # (tone, excited sublevel, ground hyperfine level) -> couplings
         kinds = self.classify(tones, probe, control)
         for j, g, e, Om, D in self.couplings(tones):
-            if kinds[(j, g, e)] == "retained":
-                term = np.kron(unit(ng + ie[e], ix[g]), 0.5 * Om * self.absorbed(N, tones[j], eta))
-                H = H + term + term.conj().T
+            if kinds[(j, g, e)] == "retained":                             # added to its two blocks of N levels alone
+                term, r, c = 0.5 * Om * self.absorbed(N, tones[j], eta), (ng + ie[e]) * N, ix[g] * N
+                H[r:r + N, c:c + N] += term
+                H[c:c + N, r:r + N] += term.conj().T
             else:
                 eliminated.setdefault((j, e, g[0]), []).append((g, Om * abs(1 + tones[j].reflected), D))
         shift, K = np.zeros((n, n), complex), np.zeros((n, n), complex)

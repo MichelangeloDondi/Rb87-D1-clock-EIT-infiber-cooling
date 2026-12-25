@@ -77,7 +77,7 @@ A flat top is not a mode of the core. The fundamental mode with a part of the po
 
 The waist and the divergence of the beam of the 1064 nm fiber laser (IPG Photonics) change with its pump current, and so with its output power. With the laser at 10 W the transmission was slightly lower. The light keeps its outer size, <!--v:mode10_r10-->21.2<!--/v--> µm at 10 percent, and its flat top narrows to <!--v:mode10_r90-->8.7<!--/v--> µm at 90 percent. The fit gives r₀ = <!--v:mode10_r0-->15.0<!--/v--> ± 0.5 µm, s = <!--v:mode10_s-->2.8<!--/v--> ± 0.2 µm and a corner radius of 11.5 ± 3.4 µm, with half-widths in the ratio <!--v:mode10_hratio-->1.05<!--/v-->. The residual is <!--v:mode10_rms_f-->5.7<!--/v--> percent, against <!--v:mode10_rms_g-->7.4<!--/v--> percent for the Gaussian. Its scale is coarser, so that the imaging may soften its edge.
 
-The scales come from the inscribed circle of the core (49 µm) or from the kagome period and hold within 2.5 percent. Figs. 7 to 10 of the README show both photographs with their fits. [`tools/fiber_figures.py`](../tools/fiber_figures.py) fits and draws them from the crops in [`images/apparatus/profiles/data/`](../images/apparatus/profiles/data). The full photographs are not in the repository.
+The scales come from the inscribed circle of the core (49 µm) or from the kagome period and hold within 2.5 percent. Figs. 8 to 11 of the README show both photographs with their fits. [`tools/fiber_figures.py`](../tools/fiber_figures.py) fits and draws them from the crops in [`images/apparatus/profiles/data/`](../images/apparatus/profiles/data). The full photographs are not in the repository.
 
 ## Independent imaging of the test fiber
 

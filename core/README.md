@@ -1,6 +1,6 @@
 # Shared code
 
-Every chapter imports its physics, its numerical methods, its figures and its checks from this folder. [Start here](../START_HERE.md#parameter-changes-and-regression-tests) shows how the files of a chapter use it.
+Every chapter imports its physics, numerical methods, figures and checks from this folder. [Start here](../START_HERE.md#parameter-changes-and-regression-tests) shows how the files of a chapter use it.
 
 ![The files of a chapter in the order in which they are used, and the chapters that read the results of others](../images/workflow.png)
 
@@ -19,13 +19,15 @@ Every chapter imports its physics, its numerical methods, its figures and its ch
 ## Models
 
 - [`threelevel.py`](threelevel.py) and [`d1.py`](d1.py): the three-level atom of chapters 1 and 2, and the manifold of both lines.
-- [`cloud.py`](cloud.py), [`orbits.py`](orbits.py) and [`trajectories.py`](trajectories.py): the frozen cloud, the radial orbits and the quantum trajectories of chapters 8 to 10.
+- [`cloud.py`](cloud.py), [`orbits.py`](orbits.py) and [`trajectories.py`](trajectories.py): the frozen cloud, the orbits and the trajectories of chapters 8 to 10.
 - [`ensemble.py`](ensemble.py), [`pumping.py`](pumping.py) and [`stretched.py`](stretched.py): the trajectories at many settings, the pump of |1,0⟩ and the stretched pairs.
 - [`clouds.py`](clouds.py): the clouds of both lines that several chapters compare, by name.
-- [`modes.py`](modes.py), [`collisions.py`](collisions.py) and [`lattice_photons.py`](lattice_photons.py): several guided modes, partners in a site and the photons of the lattice.
-- [`interference.py`](interference.py) and [`product_states.py`](product_states.py): the paths of a photon through the excited levels, and a second program without selection rules.
-- [`field_noise.py`](field_noise.py) and [`lowering.py`](lowering.py): a changing field and a lattice lowered before the cooling.
+- [`modes.py`](modes.py), [`collisions.py`](collisions.py) and [`lattice_photons.py`](lattice_photons.py): guided modes, partners in a site and photons of the lattice.
+- [`interference.py`](interference.py) and [`product_states.py`](product_states.py): the paths of a photon, and a second program without selection rules.
+- [`field_noise.py`](field_noise.py) and [`lowering.py`](lowering.py): a changing field and a lowered lattice.
 - [`beat.py`](beat.py), [`transport.py`](transport.py) and [`bench.py`](bench.py): two tones on the AOM, the loading of the core and the knobs of a laboratory.
+- [`free.py`](free.py): free tones.
+- [`level_rates.py`](level_rates.py) and [`aom.py`](aom.py): a quick estimate of ⟨n⟩ and the modulators.
 - [`optics.py`](optics.py) and [`raman.py`](raman.py): the light of [Optics on the fiber axis](../docs/OPTICS.md), and the Raman pulse of chapter 15.
 
 ## Numerical methods

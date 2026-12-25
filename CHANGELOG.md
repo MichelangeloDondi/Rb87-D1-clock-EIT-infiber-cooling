@@ -2,21 +2,13 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 1.17.0
+
+Chapter 32 gives every tone of the cooling light its own frequency and power. The clock pair of the D2 line then ends at ⟨n⟩ = 0.012 (0.027 in the light of the EOM), and the stretched pair at 0.0057 (0.011). Chapter 33 makes this light from one laser with five AOMs. Chapter 34 adds a second and a third cooling channel. On the D1 line a second probe takes the clock pair from ⟨n⟩ = 0.014 to 0.0074. The D2 line gains nothing from it.
+
 ## 1.16.2
 
-Chapter 31 names the path of the control through F′ = 4 on the D2 line of ⁸⁵Rb and its effect.
-
-## 1.16.1
-
-Chapter 23 weights its atoms in the light of the probe. The last of 10⁴ atoms wait for at most 0.16 ms (0.15 ms before).
-
-## 1.16.0
-
-Chapter 31 cools ⁸⁵Rb in the lattice of the study. `config.ISOTOPE` selects the isotope.
-
-## 1.15.0 to 1.15.2
-
-Chapter 30 reads the two designs of the D2 line with a Raman pulse after cooling in impure light. From the atoms carried into the core the design to build now has ⟨n⟩ = 0.027 (0.038 before, chapter 20). At the optical depth 100 it is 0.027 for the first atoms and 0.031 for the last ones (0.035 and 0.037 before, chapter 26).
+Chapters 30 and 31 read the D2 clouds with a Raman pulse and cool ⁸⁵Rb. From the atoms carried into the core the design to build now has ⟨n⟩ = 0.027 (0.038 before, chapter 20). At the optical depth 100 it is 0.027 for the first atoms and 0.031 for the last ones (0.035 and 0.037 before, chapter 26).
 
 ## 1.14.0
 
@@ -24,13 +16,9 @@ The paths of a scattered photon through the excited hyperfine levels interfere. 
 
 Chapter 29 follows the clouds in fields that err and fluctuate. Chapter 16 adds a lattice whose power falls after the capture.
 
-## 1.8.0 to 1.13.1
+## 1.2.0 to 1.13.1
 
-Chapters 22 to 28 change the lattice, the density and the tolerances of the apparatus. A lattice at 852 nm carries 1.3 times as many atoms into the core.
-
-## 1.2.0 to 1.7.1
-
-Chapters 15 to 21 read the clouds with a Raman pulse and change their light, field, start and loading.
+Chapters 15 to 28 read the clouds with a Raman pulse. They change the light, the start and the density of the atoms. A lattice at 852 nm carries 1.3 times as many atoms into the core.
 
 ## 1.1.0
 

@@ -2,7 +2,7 @@
 
 [← README](../README.md) · [Design choices](DESIGN.md) · [The apparatus and the guided mode](APPARATUS.md) · [Index](INDEX.md)
 
-The cooling scheme needs four tones. The probe and the control travel along the fiber in opposite directions. Each ground hyperfine level has a repumper. One laser gives all four through two modulators. A fiber electro-optic modulator (EOM) acts in the forward beam and an acousto-optic modulator (AOM) in the back-reflection ([README, Fig. 3a](../README.md#apparatus)). This page explains how each modulator works and how the model describes them. It is written for a reader who has not used them. The formulas that the code uses are in [Appendix 4](../chapters/04_eom_aom/APPENDIX.md).
+The cooling scheme needs four tones. The probe and the control travel along the fiber in opposite directions. Each ground hyperfine level has a repumper. One laser gives all four through two modulators. A fiber electro-optic modulator (EOM) acts in the forward beam and an acousto-optic modulator (AOM) in the back-reflection ([README, Fig. 4a](../README.md#apparatus)). This page explains how each modulator works and how the model describes them. It is written for a reader who has not used them. The formulas that the code uses are in [Appendix 4](../chapters/04_eom_aom/APPENDIX.md).
 
 ## The electro-optic modulator
 

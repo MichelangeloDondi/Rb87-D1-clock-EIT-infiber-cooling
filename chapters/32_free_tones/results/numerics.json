@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "case": "87_D2_clock_2",
+   "finer": false,
+   "n_window": 0.011754436642227998,
+   "sem_window": 0.0004265417618029594,
+   "lost_10ms": 0.025936967151233906
+  },
+  {
+   "case": "87_D2_clock_2",
+   "finer": true,
+   "n_window": 0.011808748937258261,
+   "sem_window": 0.0007327104283702024,
+   "lost_10ms": 0.02769404494839789
+  },
+  {
+   "case": "87_D2_stretched",
+   "finer": false,
+   "n_window": 0.005652561537811192,
+   "sem_window": 0.0001887420358314793,
+   "lost_10ms": 0.014016066804102972
+  },
+  {
+   "case": "87_D2_stretched",
+   "finer": true,
+   "n_window": 0.005309452164586705,
+   "sem_window": 0.0005588629990676809,
+   "lost_10ms": 0.018562086901267483
+  }
+ ],
+ "finer": {
+  "nodes": 64,
+  "levels": 20,
+  "step_us": 1.0,
+  "batch": 1100
+ }
+}

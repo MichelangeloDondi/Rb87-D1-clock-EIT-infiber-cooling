@@ -1,0 +1,7 @@
+{
+ "n_10ms": 0.007413636622382054,
+ "sem": 0.0003921684630131315,
+ "start": "default",
+ "label": "%s on D1",
+ "what": "D1 line, clock pair and stretched pair with two probes, <n> from 7 to 10 ms"
+}

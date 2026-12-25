@@ -1,0 +1,279 @@
+"""The moving cloud as a chain of axial levels, a deterministic estimate of <n> that takes a second where the trajectories of core.ensemble take minutes. The searches of
+chapters 32 and 34 use it, and the trajectories then decide.
+
+At every distance from the axis the rates n -> n - 1 and n - 1 -> n follow from second-order perturbation theory in the coupling of two neighboring axial levels, for the full
+internal master equation of core.d1.CoherentModel at the light of that distance. The matrix elements of the recoil are those of the lattice site, so that the Lamb-Dicke
+parameter is not expanded. The perturbation is small in the frame in which the first control gives no recoil: there its light shift is the same for every level, and the
+probe carries the recoil of both beams (moving_frame).
+
+A photon that cools leaves the atom outside the dark state with the probability b, for the time that the pumps need to bring it back. Its recoils heat it meanwhile. Each atom
+is therefore in one of two chains, in the dark state or outside it, with rates that are the averages over its orbit. The orbits and their weights are those of
+core.trajectories. The estimate leaves out the losses and the correlation of a photon with the place on the orbit."""
+from dataclasses import replace
+from functools import lru_cache
+
+import numpy as np
+import scipy.linalg as sla
+
+import config
+from . import cloud, constants as C, d1, keep, lindblad as LB, orbits as OB, parameters as par, trajectories as TR, trap
+
+LEVELS = 24                             # axial levels of the chains
+PAIRS = (1, 2, 4, 7, 11)                # the upper levels n of the pairs (n - 1, n) that are computed, the rates of the others interpolated
+RADII = 16                              # distances from the axis, from zero to the cut of core.orbits. The rates peak where the light shift meets the axial frequency, and with ten a search finds settings whose peaks lie on them
+ORBIT_SAMPLES = 400
+OUTSIDE_MAX = 0.4                       # above this population outside the dark state the light does not hold the atom there, and the return takes the time NO_RETURN
+NO_RETURN = 1e4                         # us
+KB_OVER_HBAR = 2 * np.pi * 0.0208366191 # rad/us per uK
+
+
+class Matrices:
+    """the matrices of a generator, without the eigenvectors that core.lindblad.Lindblad prepares for its solves"""
+
+    def __init__(self, H, K, channels, dims):
+        self.n, self.N = dims
+        self.H, self.K = np.asarray(H, complex), np.asarray(K, complex)
+        self.channels = [([np.asarray(A, complex) for A in As], np.array([w for w, _ in kernel], float), np.array([M for _, M in kernel], complex)) for As, kernel in channels]
+
+
+_RECOILS = {}                           # of each site: the recoil matrices of its photons, which do not depend on the light
+
+
+def _recoils(motion, site, N, eta, nodes, tilt):
+    """core.d1._kernels of the site named site, a number that names its depth, kept in this process"""
+    key = (site, N, round(eta, 12), nodes, tilt)
+    if site is None or key not in _RECOILS:
+        found = d1._kernels(N, eta, nodes, motion, tilt)
+        if site is None:
+            return found
+        _RECOILS[key] = found
+    return _RECOILS[key]
+
+
+def moving_frame(model, tones, N, eta, site=None):
+    """the Matrices of model.build in the frame in which the first tone, the control, gives no recoil. The excited sublevels carry its recoil instead: every other retained tone has the
+    difference of its recoil to that of the control, and a photon emitted from them the sum. The Doppler term of the excited sublevels, smaller than the detuning by the ratio of the
+    axial frequency to it, is left out. site names the depth of the site, for _recoils"""
+    make, kernels, first, absorbed = LB.Lindblad, d1._kernels, tones[0].direction, {}
+
+    def moved(N, eta, nodes, motion, tilt):
+        d1._kernels = kernels
+        out, index = _recoils(motion, site, N, eta, nodes, tilt)
+        return out, {**index, **{(0, kind): index[(first, kind)] for kind in ("sigma", "pi")}}
+
+    def absorb(N, tone, eta):
+        turn, back = tone.direction - first, tone.reflected
+        if (turn, back) not in absorbed:
+            absorbed[turn, back] = model.motion.recoil(N, turn * eta) + (back * model.motion.recoil(N, (-tone.direction - first) * eta) if back else 0.0)
+        return absorbed[turn, back]
+    model.absorbed = absorb
+    LB.Lindblad, d1._kernels = Matrices, moved
+    try:
+        return model.build(tones, 1, 0, N, eta=eta, nodes=4, secular=False)
+    finally:
+        LB.Lindblad, d1._kernels = make, kernels
+        del model.absorbed
+
+
+@lru_cache(maxsize=64)
+def _linked(n, coupled, jumps):
+    """the elements (row, column) of the internal density matrix that a generator links to the populations, from the bytes of the pattern of its couplings and those of the patterns of its jumps:
+    (rows, columns, index of each element or -1, index of its transpose, whether two elements share the column, whether they share the row)"""
+    I = np.eye(n)
+    pattern = np.frombuffer(coupled, bool).reshape(n, n)
+    linked = (np.kron(pattern, I) + np.kron(I, pattern)) > 0
+    for bits in jumps:
+        r, c = np.nonzero(np.frombuffer(bits, bool).reshape(n, n))
+        linked[(r[:, None] * n + r).ravel(), (c[:, None] * n + c).ravel()] = True
+    reach = I.ravel() > 0
+    while True:
+        more = linked[:, reach].any(axis=1) | reach
+        if (more == reach).all():
+            break
+        reach = more
+    ro, co = np.divmod(np.nonzero(reach)[0], n)
+    place = np.full((n, n), -1)
+    place[ro, co] = np.arange(len(ro))
+    return ro, co, place, place[co, ro], co[:, None] == co[None, :], ro[:, None] == ro[None, :]
+
+
+def pair_rates(L, E, home, pairs=PAIRS):
+    """(down, up, populations, after) of an atom at rest: the rates (1/us) of n -> n - 1 and of n - 1 -> n for the upper levels n of pairs, the stationary populations of the internal states, and
+    after = (b, time, share outside, quanta up, quanta down): the probability that a cooling photon leaves the atom outside the dark state, the time that it then loses, the stationary share of
+    the atoms outside, and the expected number of transitions 0 -> 1 and 1 -> 0 before the return. home is the internal state of the probe, which the dark state is made of"""
+    n, N = L.n, L.N
+    I = np.eye(n)
+    H, K = L.H.reshape(n, N, n, N), L.K.reshape(n, N, n, N)[:, 0, :, 0]
+    ro, co, place, flip, same_column, same_row = _linked(n, (np.abs(H[:, 0, :, 0]) + np.abs(K) + I > 1e-14).tobytes(), tuple((A != 0).tobytes() for As, _, _ in L.channels for A in As))
+    size, diag = len(ro), (ro == co).astype(float)
+    left = lambda A: A[ro[:, None], ro] * same_column
+    right = lambda A: A.conj()[co[:, None], co] * same_row
+    trace = lambda X, s: np.sum(X[co, ro] * s)                              # Tr X s
+
+    def returned(As):
+        """the matrix of sum A rho A^dagger on the linked elements, from the few elements of each jump A"""
+        J = np.zeros((size, size), complex)
+        for A in As:
+            r, c = np.nonzero(A)
+            v, to, of = A[r, c], place[r[:, None], r], place[c[:, None], c]
+            keep = (to >= 0) & (of >= 0)
+            J[to[keep], of[keep]] += (v[:, None] * v.conj())[keep]
+        return J
+    channels = [(w, M, returned(As), sum(A.conj().T @ A for A in As)) for As, w, M in L.channels]
+    overlap = lambda w, M, a, b, c, d: np.sum(w * M[:, a, b] * M[:, c, d].conj())
+    Heff = {j: H[:, j, :, j] - E[j] * I - 0.5j * K for j in {q for k in pairs for q in (k - 1, k)}}
+    first, solvers = pairs[0] - 1, {}
+    # the internal state alone, in which every recoil keeps the atom: one matrix for every level, with the trace in the place of the first element, a population
+    G = -1j * (left(Heff[first]) - right(Heff[first])) + sum(np.sum(w) * J for w, _, J, _ in channels)
+    G[0] = diag
+    factors = sla.lu_factor(G, check_finite=False)
+    unit = np.zeros(size, complex)
+    unit[0] = 1.0
+    rho = sla.lu_solve(factors, unit, check_finite=False)
+
+    def decay(v):
+        """the integral over the time of the decay of the traceless vector v"""
+        rhs = -v
+        rhs[0] = 0.0
+        return sla.lu_solve(factors, rhs, check_finite=False)
+
+    def transitions(i, f, state):
+        """the rate of the transitions from the level i to the level f in the internal state, and the coherence of the two levels that carries them"""
+        V = H[:, f, :, i]
+        if (i, f) not in solvers:
+            G = -1j * (left(Heff[f]) - right(Heff[i])) + sum(overlap(w, M, f, f, i, i) * J for w, M, J, _ in channels) - 1j * (E[f] - E[i]) * np.eye(size)
+            solvers[i, f] = sla.lu_factor(G, check_finite=False), -1j * left(V) + sum(overlap(w, M, f, i, i, i) * J for w, M, J, _ in channels)
+        lu, start = solvers[i, f]
+        s = -sla.lu_solve(lu, start @ state, check_finite=False)
+        rate = 2 * np.real(1j * trace(V.conj().T, s) + sum(overlap(w, M, f, f, f, i) * trace(JJ, s) for w, M, _, JJ in channels))
+        return rate + np.real(sum(overlap(w, M, f, i, f, i) * trace(JJ, state) for w, M, _, JJ in channels)), s
+    up = np.array([transitions(k - 1, k, rho)[0] for k in pairs])
+    found = [transitions(k, k - 1, rho) for k in pairs]
+    down, populations = np.array([q[0] for q in found]), np.zeros(n)
+    populations[ro[ro == co]] = np.real(rho[ro == co])
+    # the internal state after a cooling photon, and the integrals of its approach to the stationary one
+    f, i, cooled = pairs[0] - 1, pairs[0], found[0][1]
+    Q = 1j * right(H[:, f, :, i]) @ cooled + sum(overlap(w, M, f, i, f, f) * (J @ cooled) for w, M, J, _ in channels)
+    Q = Q + Q[flip].conj() + sum(overlap(w, M, f, i, f, i) * (J @ rho) for w, M, J, _ in channels)
+    inside = max(populations[home], 1e-12)
+    dark = inside + sum(abs(rho[place[home, c]]) ** 2 for c in range(n) if c != home and place[home, c] >= 0) / inside
+    out = diag.copy()                                                       # the population outside the dark state, which holds a share of the control sublevels
+    out[place[home, home]] -= dark / inside
+    outside = float(np.clip(1 - dark, 0.0, 0.95))
+    if outside > OUTSIDE_MAX:
+        return down, up, populations, (1.0, NO_RETURN, outside, 0.0, 0.0)
+    y1 = decay(Q / np.sum(diag * Q) - rho)
+    m1, m2 = float(np.real(out @ y1)), float(np.real(out @ decay(y1)))      # for one exponential b exp(-g t) the integrals b / g and b / g^2 of the population outside
+    if m1 <= 0 or m2 <= 0:
+        return down, up, populations, (1.0, NO_RETURN, outside, 0.0, 0.0)
+    y = y1 - np.real(y1[place[home, home]]) / inside * rho                # the atoms outside alone, integrated over the time of the return
+    return down, up, populations, (m1 * m1 / m2, m1, outside, transitions(f, i, y)[0], transitions(i, f, y)[0])
+
+
+def local(problem, s, r_um, tones, pairs=PAIRS):
+    """(pairs that the site binds, pair_rates) of an atom at rest at the distance r_um from the axis, for the settings s with the tones on the axis"""
+    site = cloud.Site(problem, r_um)
+    N = min(max(pairs) + 1, site.motion.bound)
+    pairs = tuple(k for k in pairs if k < N)
+    model = site.model(s)
+    here = [replace(t, rabi0_MHz=np.sqrt(site.p) * t.rabi0_MHz) for t in tones]
+    return pairs, pair_rates(moving_frame(model, here, N, site.eta, round(float(site.p), 12)), site.motion.energies(N), model.S.g[problem.scheme.probe], pairs)
+
+
+@keep.kept("level_rates.py", "orbits.py", "trajectories.py", *keep.SITE_SOURCES)
+def orbits(start, count):
+    """(radii, weights of the orbits, share of its period that each orbit spends at each radius) of the cloud of the start"""
+    radii = np.linspace(0.0, OB.cut_radius_um(), count)
+    found, rows = TR.atoms(start)
+    w, share = np.zeros(len(found)), np.zeros((len(found), count))
+    for i, q, _, _ in rows:
+        w[i] += q
+    for i, o in enumerate(found):
+        period, path = OB.motion(o["E_uK"], o["L"])
+        y = path.sol((np.arange(ORBIT_SAMPLES) + 0.5) * period / ORBIT_SAMPLES)
+        node = np.minimum(np.rint(np.hypot(y[0], y[1]) / radii[1]).astype(int), count - 1)
+        share[i] = np.bincount(node, minlength=count) / ORBIT_SAMPLES
+    return radii, w / w.sum(), share
+
+
+def push_rate(phase_noise_dB):
+    """the quanta (1/us) that an atom on the axis gains when the relative phase of the two lattice beams fluctuates with the noise L in dBc/Hz at the axial frequency: omega_z^3 L / (16 omega_r), with omega_r the
+    recoil frequency of a lattice photon"""
+    w, k = 2e3 * np.pi * trap.axial_frequency_kHz(), 2e9 * np.pi / config.TRAP_WAVELENGTH_NM
+    return 1e-6 * w ** 3 * 10 ** (phase_noise_dB / 10) / (16 * C.HBAR * k ** 2 / (2 * C.MASS))
+
+
+class Estimate:
+    """the chains of the cloud at the coordinates x of a problem of core.free, or of one atom that rests at the distance rest_um from the axis"""
+
+    def __init__(self, problem, x, start="default", count=RADII, pairs=PAIRS, rest_um=None):
+        s = problem.settings(x)
+        tones = list(s.tones(problem.model)[0])
+        self.radii, self.weights, self.share = orbits(start, count) if rest_um is None else (np.array([rest_um]), np.ones(1), np.ones((1, 1)))
+        count = len(self.radii)
+        used, p, n = self.share.sum(0) > 0, trap.profile(self.radii), np.arange(1, LEVELS)
+        self.down, self.up, self.after, self.populations = np.zeros((count, LEVELS - 1)), np.zeros((count, LEVELS - 1)), np.zeros((count, 5)), {}
+        self.after[:, :2] = 1.0
+        for i in np.nonzero(used)[0]:
+            used_pairs, (down, up, self.populations[i], self.after[i]) = local(problem, s, self.radii[i], tones, pairs)
+            back = max(self.after[i, 3] - self.after[i, 4], 0.0)            # the light that cooled the atom also takes it back up before it scatters: once per photon, for each n, with this probability
+            down = np.maximum(down, 0.0) / (1 + back * np.array(used_pairs))
+            self.down[i], self.up[i] = (n * np.interp(n, used_pairs, np.maximum(v, 0.0) / np.array(used_pairs)) for v in (down, up))
+        b, lost, outside, _, less = self.after.T
+        b = np.minimum(b, 1.0)
+        back, dark = b / lost, 1 - outside                                  # the rate of return to the dark state, and the share of the atoms in it
+        hot = np.maximum(less / lost, 0.0)                                  # the recoils of an atom outside, as many up as down
+        cold = np.maximum(self.up[:, 0] - outside * hot, 0.0) / dark        # the heating of an atom in the dark state
+        mean = lambda v: self.share @ (v * used)
+        self.cooling = self.share @ (self.down / dark[:, None])
+        self.back, self.leave, away = mean(back), mean(back * outside / dark), np.maximum(mean(outside), 1e-12)
+        self.heat_out, self.heat_in = mean(outside * hot) / away, mean(dark * cold) / (1 - away)
+        self.b = mean(b * self.down[:, 0] / dark) / np.maximum(self.cooling[:, 0], 1e-12)
+        self.pushed = 0.0                                                    # the quanta that the shaking of the lattice along the fiber gives an atom on the axis in each us (push_rate), which a caller may set
+        self.depth, self.shaken = mean(p), 0.0                               # the mean depth of the lattice on the orbit, and pi^2 nu^2 S(2 nu) of its noise on the axis (1/us), which a caller may set
+        T = par.STARTS[start][1]
+        self.n0 = mean(np.minimum(1 / np.expm1(d1.TWO_PI * 1e-3 * trap.axial_frequency_kHz() * np.sqrt(p) / (KB_OVER_HBAR * T)), 12.0))
+
+    def generator(self, o):
+        """the matrix of the two chains of the orbit o: the levels in the dark state, then those outside it"""
+        A, n, m = np.zeros((2 * LEVELS, 2 * LEVELS)), np.arange(1, LEVELS), np.arange(LEVELS)
+
+        def flow(to, of, rate):
+            A[to, of] += rate
+            A[of, of] -= rate
+        flow(n - 1, n, (1 - self.b[o]) * self.cooling[o])
+        flow(LEVELS + n - 1, n, self.b[o] * self.cooling[o])
+        flow(m, LEVELS + m, self.back[o])
+        flow(LEVELS + m, m, self.leave[o])
+        flow(n, n - 1, self.heat_in[o] * n)
+        flow(LEVELS + n, LEVELS + n - 1, self.heat_out[o] * n)
+        flow(LEVELS + n - 1, LEVELS + n, self.heat_out[o] * n)
+        if self.shaken:                                                     # the noise moves an atom by two levels, and <n> grows by shaken (<n> + 1/2)
+            k = np.arange(2, LEVELS)
+            for chain in (0, LEVELS):
+                flow(chain + k, chain + k - 2, self.shaken * self.depth[o] * k * (k - 1) / 8)
+                flow(chain + k - 2, chain + k, self.shaken * self.depth[o] * k * (k - 1) / 8)
+        if self.pushed:                                                     # the shaking moves an atom by one level, and <n> grows by pushed, as the cube of the axial frequency
+            for chain in (0, LEVELS):
+                flow(chain + n, chain + n - 1, self.pushed * self.depth[o] ** 1.5 * n)
+                flow(chain + n - 1, chain + n, self.pushed * self.depth[o] ** 1.5 * n)
+        return A
+
+    def levels(self, times_us, kept=LEVELS):
+        """the populations of the axial levels of every orbit at the given times (orbits x times x levels), from the thermal start over the lowest kept levels"""
+        out = np.zeros((len(self.weights), len(times_us), LEVELS))
+        for o, n0 in enumerate(self.n0):
+            A, start, t0 = self.generator(o), np.where(np.arange(LEVELS) < kept, (n0 / (1 + n0)) ** np.arange(LEVELS), 0.0), 0.0
+            v = np.concatenate([start / start.sum(), np.zeros(LEVELS)])
+            for j, t in enumerate(times_us):
+                v, t0 = sla.expm(A * (t - t0)) @ v, t
+                out[o, j] = v[:LEVELS] + v[LEVELS:]
+        return out
+
+    def n(self, times_us):
+        """<n> of every orbit at the given times (orbits x times)"""
+        return self.levels(times_us) @ np.arange(LEVELS)
+
+    def mean(self, times_us=(7e3, 8.5e3, 1e4)):
+        """<n> of the cloud over the window of core.ensemble, 7 to 10 ms"""
+        return float(self.weights @ self.n(times_us).mean(axis=1))
