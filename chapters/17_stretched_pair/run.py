@@ -14,7 +14,7 @@
     python run.py own           results/own.json        the clouds of both pairs of the D2 line and of this pair on the D1 line in light of 20, 15 and 10 dB, with settings searched for each
     python run.py own_moves     results/own_moves.json  the cloud of this pair on the D2 line at 10 dB with one of these settings moved at a time
     python run.py own_levels    results/own_levels.json the same cloud with 16 and with 24 axial levels
-    python run.py own_off       results/own_off.json    the same cloud without the transition |2,+2> -> |2',+2> of the pi part of the control
+    python run.py own_off       results/own_off.json    the same cloud without the transition |2,+2> -> |2',+2> of the pi part of the control, and without |1,0> -> |1',+1> of the weak line
     python run.py own_even      results/own_even.json   the same cloud and that in pure light from an even spread over the ground sublevels
     python run.py own_weaker    results/own_weaker.json the same cloud in weaker fields, with the control and the weak line kept on the transitions that they meet in 50 G
     python run.py numerics      results/numerics.json   the cloud of the pair along the fiber with one numerical parameter finer at a time
@@ -746,8 +746,8 @@ def own_weaker():
 
 
 def _own_off_cloud(args):
-    """_own_cloud without the transition |2,+2> -> |2',+2>, by which the pi part of the control empties |2,+2>"""
-    d1.COUPLINGS_OFF = (((2, 2), (2, 2)),)
+    """_own_cloud without the transition |2,+2> -> |2',+2>, by which the pi part of the control empties |2,+2>, or for a name with _10 without |1,0> -> |1',+1>, by which the weak line empties |1,0>"""
+    d1.COUPLINGS_OFF = ((((1, 0), (1, 1)) if "_10_" in args[0] else ((2, 2), (2, 2))),)
     return _own_cloud(args)
 
 
@@ -770,14 +770,15 @@ def _own_rates_cloud(args):
 
 
 def own_off():
-    """the stretched pair at 10 dB without this transition and without the coherence of the second dark state, and the detuning of the transition from the control in 50 G and at the settings of pure light"""
+    """the stretched pair at 10 dB without each of these transitions and without the coherence of the second dark state, and the detuning of the first from the control in 50 G and at the settings of pure light"""
     q = O.load(RESULTS, "own.json")["pairs"]["D2 stretched"]
     y, pure = next(r["y"] for r in q if r["extinction_dB"] == 10.0), own_start("D2 stretched")[0]
     with Pool(WORKERS) as pool:
         jobs = lambda name: [("%s_%d_%d" % (name, phase, k), ("D2 stretched", 10.0, phase, y, k)) for phase in (0, 1) for k in range(2)]
         got, rates = pool.map(_own_off_cloud, jobs("own_off"), chunksize=1), pool.map(_own_rates_cloud, jobs("own_rates"), chunksize=1)
+        line = pool.map(_own_off_cloud, jobs("own_off_10"), chunksize=1)
     far = [ST.closed_form(*own_point("D2 stretched", None, 0, z)[:2])["detuning_22_MHz"] for z in (y, pure)]
-    out = dict(clouds=[c["n_window"] for c in got], n_window=float(np.mean([c["n_window"] for c in got])), detuning_MHz=far[0], detuning_pure_MHz=far[1], rates=float(np.mean([c["n_window"] for c in rates])))
+    out = dict(clouds=[c["n_window"] for c in got], n_window=float(np.mean([c["n_window"] for c in got])), detuning_MHz=far[0], detuning_pure_MHz=far[1], rates=float(np.mean([c["n_window"] for c in rates])), without_line=float(np.mean([c["n_window"] for c in line])))
     print(out, flush=True)
     save("own_off.json", "pairs", {"D2 stretched": out})
 

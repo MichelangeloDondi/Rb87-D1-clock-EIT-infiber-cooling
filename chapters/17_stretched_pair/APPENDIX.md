@@ -80,9 +80,9 @@ The model takes two tones as independent when neither belongs to the pair. A sea
 
 In 50 G the tones empty every sublevel outside the pair near a resonance. The π part of the control lies <!--v:own_far-->0.2<!--/v--> MHz from |2,+2⟩ → |2′,+2⟩, against <!--v:own_far_pure-->22<!--/v--> MHz at the settings of pure light, and <!--v:own_20-->4<!--/v--> MHz from |2,0⟩ → |2′,+1⟩. The weak line, which Table 17.2 counts from |1,−1⟩ → |0′,0⟩, lies <!--v:own_line_off-->0.5<!--/v--> MHz from |1,0⟩ → |1′,+1⟩. The probe lies within <!--v:own_probe-->11<!--/v--> MHz of two transitions of |1,−1⟩.
 
-Without |2,+2⟩ → |2′,+2⟩ ⟨n⟩ at 10 dB is <!--v:own_off-->0.028<!--/v-->. The second dark state of [chapter 27](../27_dark_states/README.md#the-second-dark-state-of-the-stretched-pair) consists of |1,0⟩ and |2,+2⟩ and no longer raises ⟨n⟩. Without its coherence ⟨n⟩ is <!--v:own_rates-->0.014<!--/v-->.
+Without |1,0⟩ → |1′,+1⟩ ⟨n⟩ at 10 dB is <!--v:own_off_line-->0.093<!--/v-->, and without |2,+2⟩ → |2′,+2⟩ it is <!--v:own_off-->0.028<!--/v-->. The second dark state of [chapter 27](../27_dark_states/README.md#the-second-dark-state-of-the-stretched-pair) consists of |1,0⟩ and |2,+2⟩ and no longer raises ⟨n⟩. Without its coherence ⟨n⟩ is <!--v:own_rates-->0.014<!--/v-->.
 
-In a weaker field the light has to follow these transitions, the control by Δ and the weak line by the second drive. This study has not searched weaker fields for impure light.
+In the Helmholtz pair of 10 cm radius this field takes <!--v:own_turns-->560<!--/v--> ampere-turns in each coil. In a weaker field the light has to follow these transitions, the control by Δ and the weak line by the second drive. This study has not searched weaker fields for impure light.
 
 The two phases of the searches stand for every phase. Clouds of the stretched pair at 10 dB end at <!--v:own_phases-->0.0089 to 0.010<!--/v--> for six phases around the ellipse.
 

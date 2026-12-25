@@ -424,7 +424,7 @@ def page_values(d):
         v.update({"own_at_%s" % f: two(r["n_window"]) for f, r in d["own_weaker"]["pairs"]["D2 stretched"]["fields"].items()})
     if "own_off" in d:                                            # without |2,+2> -> |2',+2>
         q = d["own_off"]["pairs"]["D2 stretched"]
-        v.update(own_off=two(q["n_window"]), own_rates=two(q["rates"]), own_far="%.1f" % abs(q["detuning_MHz"]), own_far_pure="%.0f" % abs(q["detuning_pure_MHz"]))
+        v.update(own_off=two(q["n_window"]), own_rates=two(q["rates"]), own_off_line=two(q["without_line"]), own_far="%.1f" % abs(q["detuning_MHz"]), own_far_pure="%.0f" % abs(q["detuning_pure_MHz"]))
     if "own_levels" in d:                                         # the same cloud with 16 and 24 axial levels
         v.update({"own_levels_" + n: pages.pm(q["n_window"], q["sem_window"]) for n, q in d["own_levels"]["levels"].items()})
     if "own_moves" in d:                                          # the largest <n> with one setting moved, over the two phases
@@ -434,7 +434,7 @@ def page_values(d):
         for r in d.get("own", dict(pairs={}))["pairs"].get(case, []):
             v["%s_%s" % (k, run.said(r["extinction_dB"]))] = two(r["n_window"])
             if case == "D2 stretched" and r["extinction_dB"] == 10.0:
-                v.update(own_field="%.0f" % abs(r["y"][4]), own_angle="%.0f" % r["y"][5], own_line="%.0f" % r["y"][6], own_error=two(max([e["n_window"] for e in r.get("errors", [])] or [r["n_window"]])),
+                v.update(own_field="%.0f" % abs(r["y"][4]), own_angle="%.0f" % r["y"][5], own_line="%.0f" % r["y"][6], own_turns="%.0f" % float("%.2g" % (1e-4 * abs(r["y"][4]) * 0.1 / (0.8 ** 1.5 * 4e-7 * np.pi))), own_error=two(max([e["n_window"] for e in r.get("errors", [])] or [r["n_window"]])),
                          own_phases="%s to %s" % tuple(two(f([e["n_window"] for e in r.get("further_phases", [])] + r["phases"])) for f in (min, max)))
     estimates = os.path.join(os.path.dirname(ROOT), "images", "estimates.json")
     if os.path.exists(estimates):
