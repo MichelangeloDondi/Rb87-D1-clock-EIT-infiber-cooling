@@ -1189,11 +1189,11 @@ def estimates_content(path):
 
 
 def configurations_content(root):
-    """<n> of the cloud on the D1 line with the second tone on the EOM, and how many times higher it is on the D2 line with the same optics (chapter 13)"""
+    """<n> of the cloud on the D1 line with the second tone on the EOM (chapter 13)"""
     from . import optimize as O
     lines = O.load(os.path.join(places.folder(root, "13_second_drive"), "results"), "final.json")["lines"]
     tone = {line: next(r for r in lines[line]["rows"] if r["name"] == "second tone on the EOM") for line in lines}
-    return dict(conf_tone_d1="(%.1f ± %.1f) × 10⁻²" % (100 * tone["D1"]["n_10ms"], 100 * tone["D1"]["sem"]), conf_ratio="%.1f" % (tone["D2"]["n_10ms"] / tone["D1"]["n_10ms"]))
+    return dict(conf_tone_d1="(%.1f ± %.1f) × 10⁻²" % (100 * tone["D1"]["n_10ms"], 100 * tone["D1"]["sem"]))
 
 
 def designs_content(root):

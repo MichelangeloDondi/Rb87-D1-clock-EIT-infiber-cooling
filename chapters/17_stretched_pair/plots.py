@@ -416,6 +416,12 @@ def page_values(d):
         clock = next(r["n_window"] for r in O.load(os.path.join(ROOT, "14_polarization", "results"), "pump.json")["lines"]["D2 tone"] if r["power_step"] == 0 and r["extinction_dB"] == 15.0)
         v.update(bare_20=both([r for r in bare if r["extinction_dB"] == 20.0]), bare_15=both([r for r in bare if r["extinction_dB"] == 15.0]), same_dB="%.0f" % pages.same_purity_dB(os.path.dirname(ROOT)),
                  collected_20=both([r for r in bare if r["extinction_dB"] == 20.0], "trapped", lambda x: "%.0f" % (100 * x)), line_15=both(of("D2 along", 15.0)), D1_15=both(of("along", 15.0)), clock_15=two(clock))
+    if "own_even" in d:                                           # from an even spread over the ground sublevels
+        q = d["own_even"]["pairs"]["D2 stretched"]
+        v.update(own_even_10=two(q["10"]["n_window"]), own_even_pure=two(q["pure"]["n_window"]),
+                 own_line_off="%.1f" % abs(q["near"]["line_10"]), own_20="%.0f" % abs(q["near"]["control_20"]), own_probe="%.0f" % max(abs(b) for b in q["near"]["probe"]))
+    if "own_weaker" in d:                                         # the clouds in weaker fields
+        v.update({"own_at_%s" % f: two(r["n_window"]) for f, r in d["own_weaker"]["pairs"]["D2 stretched"]["fields"].items()})
     if "own_off" in d:                                            # without |2,+2> -> |2',+2>
         q = d["own_off"]["pairs"]["D2 stretched"]
         v.update(own_off=two(q["n_window"]), own_rates=two(q["rates"]), own_far="%.1f" % abs(q["detuning_MHz"]), own_far_pure="%.0f" % abs(q["detuning_pure_MHz"]))
@@ -521,7 +527,7 @@ def own_block(d):
 
 
 def page_content():
-    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "impure", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across", "step", "own", "own_moves", "own_levels", "own_off")
+    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "impure", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across", "step", "own", "own_moves", "own_levels", "own_off", "own_even", "own_weaker")
     values, blocks = page_values(d), dict(settings=settings_block(d), own=own_block(d))
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -530,7 +536,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "impure", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across", "step", "own", "own_moves", "own_levels", "own_off")
+    d = load("axis", "field", "weak", "light", "search", "final", "tolerance", "second_line", "impure", "numerics", "clouds", "strength", "weaker", "lattice", "plane", "reading", "across", "step", "own", "own_moves", "own_levels", "own_off", "own_even", "own_weaker")
     for key, draw in FIGURES.items():
         if key in dict(d, geometry=0, scheme=0, models=0) and (not sys.argv[1:] or key in sys.argv[1:]):
             draw(d)

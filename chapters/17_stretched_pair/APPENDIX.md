@@ -78,10 +78,14 @@ The searches use the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the
 
 The model takes two tones as independent when neither belongs to the pair. A search may therefore not bring any two of them within 5 MHz of a two-photon resonance between two sublevels. This rule keeps the weak line of the stretched pair out of the lowest estimates.
 
-In 50 G the π part of the control lies <!--v:own_far-->0.2<!--/v--> MHz from the transition |2,+2⟩ → |2′,+2⟩, against <!--v:own_far_pure-->22<!--/v--> MHz at the settings of pure light. It empties |2,+2⟩ on resonance. Without this transition ⟨n⟩ at 10 dB is <!--v:own_off-->0.028<!--/v-->. The second dark state of [chapter 27](../27_dark_states/README.md#the-second-dark-state-of-the-stretched-pair) no longer raises ⟨n⟩. Without its coherence ⟨n⟩ is <!--v:own_rates-->0.014<!--/v-->.
+In 50 G the tones empty every sublevel outside the pair near a resonance. The π part of the control lies <!--v:own_far-->0.2<!--/v--> MHz from |2,+2⟩ → |2′,+2⟩, against <!--v:own_far_pure-->22<!--/v--> MHz at the settings of pure light, and <!--v:own_20-->4<!--/v--> MHz from |2,0⟩ → |2′,+1⟩. The weak line, which Table 17.2 counts from |1,−1⟩ → |0′,0⟩, lies <!--v:own_line_off-->0.5<!--/v--> MHz from |1,0⟩ → |1′,+1⟩. The probe lies within <!--v:own_probe-->11<!--/v--> MHz of two transitions of |1,−1⟩.
+
+Without |2,+2⟩ → |2′,+2⟩ ⟨n⟩ at 10 dB is <!--v:own_off-->0.028<!--/v-->. The second dark state of [chapter 27](../27_dark_states/README.md#the-second-dark-state-of-the-stretched-pair) consists of |1,0⟩ and |2,+2⟩ and no longer raises ⟨n⟩. Without its coherence ⟨n⟩ is <!--v:own_rates-->0.014<!--/v-->.
+
+In a weaker field the light has to follow these transitions, the control by Δ and the weak line by the second drive. This study has not searched weaker fields for impure light.
 
 The two phases of the searches stand for every phase. Clouds of the stretched pair at 10 dB end at <!--v:own_phases-->0.0089 to 0.010<!--/v--> for six phases around the ellipse.
 
 An error of 10 percent in the power of the laser or of the probe leaves ⟨n⟩ of this pair at 10 dB at or below <!--v:own_moved-->0.011<!--/v-->. So does one of 2° in the angle of the field or of 3 MHz in the frequency of the laser. With 30 percent more or less of the weak line it reaches at most <!--v:own_weak-->0.014<!--/v-->.
 
-Impure light heats a few atoms near the edge of the core. With 24 axial levels in place of 16 they climb further, and ⟨n⟩ at 10 dB is <!--v:own_levels_24-->(1.16 ± 0.10) × 10⁻²<!--/v--> against <!--v:own_levels_16-->(9.93 ± 0.22) × 10⁻³<!--/v-->.
+From an even spread over the eight ground sublevels the clouds end at <!--v:own_even_10-->0.010<!--/v--> at 10 dB and at <!--v:own_even_pure-->0.0083<!--/v--> in pure light. Impure light heats a few atoms near the edge of the core. With 24 axial levels in place of 16 they climb further, and ⟨n⟩ at 10 dB is <!--v:own_levels_24-->(1.16 ± 0.10) × 10⁻²<!--/v--> against <!--v:own_levels_16-->(9.93 ± 0.22) × 10⁻³<!--/v-->.
