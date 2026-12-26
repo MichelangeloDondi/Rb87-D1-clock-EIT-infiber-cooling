@@ -72,13 +72,15 @@ EIT cooling takes one laser and constant light. To my knowledge it has not been 
 
 The model follows the spectra of the Raman cooling published for a hollow-core fiber. It was also tested on one atom with its whole density matrix and on clouds whose whole motion is a wave function in three dimensions ([chapter 36](chapters/36_raman_cooling/README.md#tests-of-the-model)).
 
-## A measurement without a model of the cooling
+## One run of the experiment
 
-A Raman pulse reads the atoms near the axis better than the others, so that the usual ratio of the sidebands depends on the cooling itself. A train of sixteen cycles of pulses counts the atoms above the ground level alike at every distance from the axis. Three runs with this train give the share of these atoms within a few percent ([chapter 35](chapters/35_repeated_pulses/README.md)).
+![The outputs of the control system during one run, from the molasses in the lattice to the two counts](chapters/41_sequences/images/fig1_run.png)
 
-![The outputs of the control system during one run with the train, and one cycle of it](chapters/35_repeated_pulses/images/fig1_sequence.png)
+*__Fig. 8. One run.__ Each row is an output of the control system, over its largest value. The five windows have times of their own. The loading of the trap before the first window takes a second, which is assumed.*
 
-*__Fig. 8. The sequence of the measurement.__ (a) The outputs of the control system after the cooling. (b) One cycle of the train.*
+A run takes <!--v:seq_run-->56<!--/v--> ms after the loading of the trap. The lattice carries the atoms into the core within <!--v:seq_transport-->24<!--/v--> ms, and the cooling light is on for 10 ms. The clock pair can cool as soon as the atoms arrive, while the coils still settle. A laboratory that begins with errors in every knob finds its settings within ten runs of 10⁴ atoms ([chapter 41](chapters/41_sequences/README.md)).
+
+The usual ratio of two Raman sidebands favors the atoms near the axis and so depends on the cooling itself. A train of sixteen cycles of pulses counts the atoms above the ground level alike at every distance from the axis. Three runs with this train give their share within a few percent ([chapter 35](chapters/35_repeated_pulses/README.md)). Every sequence is a table that a control system can read ([format](chapters/41_sequences/README.md#a-file-for-the-control-system)).
 
 ## Uses of the cooled cloud
 
@@ -88,9 +90,7 @@ A Raman pulse reads the atoms near the axis better than the others, so that the 
 
 A slow release of the cooled atoms leaves <!--v:use_T_low-->77<!--/v--> nK along the fiber. A pulse of an atom interferometer then moves <!--v:use_moved-->93<!--/v--> percent of the atoms on the axis. The atoms also sense the noise of the light that holds them ([chapter 40](chapters/40_uses/README.md)).
 
-A memory for light depends on the motion across the core, which this cooling leaves as it is. Circular lattice light at <!--v:use_zero-->5.25<!--/v--> G removes the light shift that limits it. In a uniform field a pulse then returns 90 percent of what comes back at once for <!--v:use_t_still-->87<!--/v--> ms, against <!--v:use_t_linear-->0.41<!--/v--> ms in linear light. The atoms cool as well as before.
-
-None of the cooling schemes needs a magnetic shield. The memory needs coils that make the field even along the cloud, and a shield only for long storage in a cloud of centimeters ([chapter 39](chapters/39_circular_lattice/README.md#the-field-without-and-with-a-shield)).
+A memory for light depends on the motion across the core, which this cooling leaves as it is. Circular lattice light at <!--v:use_zero-->5.25<!--/v--> G removes the light shift that limits it. 90 percent of a pulse then come back up to <!--v:use_t_still-->87<!--/v--> ms, against <!--v:use_t_linear-->0.41<!--/v--> ms in linear light, and the atoms cool as well as before ([chapter 39](chapters/39_circular_lattice/README.md)).
 
 [Applications](docs/APPLICATIONS.md) sets these uses beside published experiments and says what each of them still lacks. [Implementations](docs/IMPLEMENTATIONS.md) compares eight ways to build the setup.
 
@@ -138,7 +138,7 @@ The fiber in the vacuum chamber is about 1.5 m long. I designed and characterize
 
 ## Chapters
 
-The theory and <!--v:done_count-->forty<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again. [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move.
+The theory and <!--v:done_count-->forty-one<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again. [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move.
 
 <details>
 <summary><b>The chapters by part (Fig. 16)</b></summary>
@@ -195,6 +195,10 @@ The theory and <!--v:done_count-->forty<!--/v--> chapters are done. Each chapter
 **Part XII. Uses of the cooled cloud.**
 
 [39. A lattice of circular light](chapters/39_circular_lattice/README.md) · [40. Uses of the cooled cloud](chapters/40_uses/README.md)
+
+**Part XIII. The experiment.**
+
+[41. The sequences of the experiment](chapters/41_sequences/README.md)
 <!-- end chapters -->
 
 </details>
@@ -227,7 +231,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 2.2.2 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 2.3.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

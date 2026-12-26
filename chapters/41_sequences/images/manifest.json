@@ -1,0 +1,21 @@
+{
+ "fig1_run": {
+  "../../../core/sequence.py": "3b998fdecb35416eb2d8aa111da3c8be7a831f7a0939906530ba6e540a719053"
+ },
+ "fig2_settling": {
+  "../results/settling.json": "77d3c7e494218cadbce71f4564ea00d828311725b4c3189caf921453e8f2336f"
+ },
+ "fig3_tuning": {
+  "../results/tuning.json": "57ac5db69b4707f78fb241a4222853db4637e24605138a74d8c6b212fc57fb5f"
+ },
+ "fig4_others": {
+  "../../../core/sequence.py": "3b998fdecb35416eb2d8aa111da3c8be7a831f7a0939906530ba6e540a719053"
+ },
+ "fig5_pulses": {
+  "../results/second_laser.json": "9be14c6f21f8e75c5c968d86cd38acc09cf3203386ffd6ab841bbae6d9c64242",
+  "../results/trains.json": "7add687b0a550213506e6e1e2a6a12681814d67d681ec4f5828ada2ff8bf4f72"
+ },
+ "fig6_one_laser": {
+  "../results/one_laser.json": "c06332228965db67f2115d2fe89717442fc1343507f714d587c33fd9f8615447"
+ }
+}

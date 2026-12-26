@@ -1100,13 +1100,36 @@ def _pulse_stored(ax):
     ax.plot([0.38, 0.46, 0.54, 0.62], [0.36] * 4, ls="none", marker="o", ms=3.4, color=style.INK, zorder=4)
 
 
-ICONS = {"three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
+def _timeline(ax):
+    """the outputs of a control system, one above the other"""
+    for y, color, on in ((0.70, style.OKABE_ITO["vermilion"], ((0.0, 0.28),)), (0.42, style.OKABE_ITO["blue"], ((0.28, 0.66),)), (0.14, style.OKABE_ITO["bluish_green"], ((0.70, 0.76), (0.80, 0.86), (0.90, 0.96)))):
+        ax.plot([0.02, 0.98], [y, y], color=GRAY, lw=0.8)
+        for a, b in on:
+            ax.add_patch(Rectangle((max(a, 0.02), y), b - max(a, 0.02), 0.18, fc=color, ec="none"))
+
+
+def _noisy(ax):
+    """a noisy signal and what a servo leaves of it"""
+    x, rng = np.linspace(0.02, 0.98, 70), np.random.default_rng(7)
+    ax.plot(x, 0.68 + 0.10 * rng.standard_normal(70), color=style.OKABE_ITO["vermilion"], lw=0.9)
+    ax.plot(x, 0.24 + 0.018 * rng.standard_normal(70), color=style.OKABE_ITO["blue"], lw=1.1)
+
+
+def _two_readings(ax):
+    """two independent measurements of one value"""
+    ax.axvspan(0.44, 0.56, color=style.LIGHT, alpha=0.7, lw=0)
+    for y, x, e, color in ((0.68, 0.52, 0.15, style.OKABE_ITO["blue"]), (0.30, 0.47, 0.11, style.OKABE_ITO["vermilion"])):
+        ax.plot([x - e, x + e], [y, y], color=color, lw=1.4)
+        ax.plot([x], [y], ls="none", marker="o", ms=5, color=color)
+
+
+ICONS = {"sequences": _timeline, "noise": _noisy, "claims": _two_readings, "three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
          "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
          "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature,
          "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti, "trapping_wavelength": _wavelength, "density": _shared_site, "tolerances": _knobs,
          "lp02_lattice": _lobe, "optical_depth": _thick, "dark_states": _standing, "lattice_map": _lattice_map, "field_noise": _field_noise, "thermometry_claims": _reading, "rubidium85": _heavier, "three_starts": _three_starts,
          "free_tones": _free_tones, "aom_light": _two_arms, "cooling_channels": _channels, "repeated_pulses": _pulse_train, "raman_cooling": _raman, "best_scheme": _regions, "changing_light": _program, "circular_lattice": _turning, "uses": _pulse_stored}
-TITLES = {"three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
+TITLES = {"sequences": "the sequences\nof a run", "noise": "noise and its\nmitigation", "claims": "from reading\nto claim", "three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
           "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power", "stretched_pair": "stretched pair,\nD2 line", "initial_temperature": "temperature,\ntwo AOM tones", "guided_mode": "light in two\nguided modes",
@@ -1130,7 +1153,7 @@ def chapters_figure(root):
     page.set(xlim=(0, 17.8), ylim=(0, H))
     sources = []
     for i, (row, name) in enumerate(zip(rows, ("one atom on the fiber axis", "a cloud that fills the core", "its measurement, light, field, start and loading", "the lattice, the density, the tolerances and the dark states" if len(last) == 1 else "the lattice, the density and the tolerances",
-                                             "dark states, lattice map, field noise, thermometry and ⁸⁵Rb", "free tones and what they allow", "uses of the cooled cloud"))):
+                                             "dark states, lattice map, field noise, thermometry and ⁸⁵Rb", "free tones and what they allow", "uses of the cooled cloud, and the experiment"))):
         y0 = H - 4.18 - 4.4 * i
         page.text(0.35, y0 + 3.86, name, ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1.5)
         for j, c in enumerate(row):

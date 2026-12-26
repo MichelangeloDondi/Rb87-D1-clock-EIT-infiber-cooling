@@ -1,0 +1,33 @@
+time_us,phase,output,value,unit,ramp_us,shape
+0.0,loading of the trap,trap and molasses light,1.0,,0.0,step
+1000000.0,molasses in the lattice,upper lattice beam,0.5,W,0.0,step
+1000000.0,molasses in the lattice,lower lattice beam,0.5,W,0.0,step
+1020000.0,molasses in the lattice,trap and molasses light,0.0,,0.0,step
+1020000.0,transport,lattice frequency difference,1.879699,MHz,10000.0,linear
+1020000.0,transport,field along the fiber,3.23,G,100.0,linear
+1030477.8,transport,lattice frequency difference,0.0,MHz,10000.0,linear
+1040477.8,cooling,cooling light,1.0,,0.0,step
+1040477.8,cooling,first drive of the EOM,1.0,,0.0,step
+1040477.8,cooling,second drive of the EOM,1.0,,0.0,step
+1040477.8,cooling,AOM of the returned light,1.0,,0.0,step
+1050477.8,clean-up,first drive of the EOM,0.0,,20.0,linear
+1050697.8,release and interferometer,upper lattice beam,0.0,W,5000.0,linear
+1050697.8,release and interferometer,lattice frequency difference,0.092168,MHz,5000.0,linear
+1050697.8,clean-up,cooling light,0.0,,0.0,step
+1050697.8,clean-up,second drive of the EOM,0.0,,0.0,step
+1050697.8,clean-up,AOM of the returned light,0.0,,0.0,step
+1055797.8,release and interferometer,pulses of the interferometer,1.0,,20.0,Blackman
+1056797.8,release and interferometer,pulses of the interferometer,1.0,,40.0,Blackman
+1057797.8,release and interferometer,pulses of the interferometer,1.0,,20.0,Blackman
+1057997.8,two counts,upper lattice beam,0.0,W,0.0,step
+1057997.8,two counts,lower lattice beam,0.0,W,0.0,step
+1058007.8,two counts,light on F = 2 → F′ = 3,1.0,,0.0,step
+1058007.8,two counts,photon counter,1.0,,0.0,step
+1058057.8,two counts,light on F = 2 → F′ = 3,0.0,,0.0,step
+1058057.8,two counts,photon counter,0.0,,0.0,step
+1058065.8,two counts,light on F = 1 → F′ = 2,1.0,,0.0,step
+1058079.8,two counts,light on F = 1 → F′ = 2,0.0,,0.0,step
+1058087.8,two counts,light on F = 2 → F′ = 3,1.0,,0.0,step
+1058087.8,two counts,photon counter,1.0,,0.0,step
+1058137.8,two counts,light on F = 2 → F′ = 3,0.0,,0.0,step
+1058137.8,two counts,photon counter,0.0,,0.0,step

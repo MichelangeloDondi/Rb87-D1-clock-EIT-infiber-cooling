@@ -1,0 +1,38 @@
+time_us,phase,output,value,unit,ramp_us,shape
+0.0,loading of the trap,trap and molasses light,1.0,,0.0,step
+1000000.0,molasses in the lattice,upper lattice beam,0.5,W,0.0,step
+1000000.0,molasses in the lattice,lower lattice beam,0.5,W,0.0,step
+1020000.0,molasses in the lattice,trap and molasses light,0.0,,0.0,step
+1020000.0,transport,lattice frequency difference,1.879699,MHz,10000.0,linear
+1020000.0,transport,field along the fiber,3.23,G,100.0,linear
+1030477.8,transport,lattice frequency difference,0.0,MHz,10000.0,linear
+1040477.8,cooling,cooling light,1.0,,0.0,step
+1040477.8,cooling,first drive of the EOM,1.0,,0.0,step
+1040477.8,cooling,second drive of the EOM,1.0,,0.0,step
+1040477.8,cooling,AOM of the returned light,1.0,,0.0,step
+1050477.8,clean-up,first drive of the EOM,0.0,,20.0,linear
+1050697.8,storage of light,field along the fiber,4.4,G,100.0,linear
+1050697.8,clean-up,cooling light,0.0,,0.0,step
+1050697.8,clean-up,second drive of the EOM,0.0,,0.0,step
+1050697.8,clean-up,AOM of the returned light,0.0,,0.0,step
+1052697.8,storage of light,control of the memory,1.0,,0.0,step
+1052702.8,storage of light,signal pulse,1.0,,1.0,Blackman
+1052703.4,storage of light,control of the memory,0.0,,0.2,linear
+1062703.4,storage of light,control of the memory,1.0,,0.2,linear
+1062703.4,storage of light,photon counter,1.0,,0.0,step
+1062708.4,storage of light,photon counter,0.0,,0.0,step
+1062713.4,storage of light,control of the memory,0.0,,0.0,step
+1062717.8,storage of light,control of the memory,1.0,,0.0,step
+1062722.8,storage of light,signal pulse,1.0,,1.0,Blackman
+1062723.4,storage of light,control of the memory,0.0,,0.2,linear
+1072723.4,storage of light,control of the memory,1.0,,0.2,linear
+1072723.4,storage of light,photon counter,1.0,,0.0,step
+1072728.4,storage of light,photon counter,0.0,,0.0,step
+1072733.4,storage of light,control of the memory,0.0,,0.0,step
+1072737.8,storage of light,control of the memory,1.0,,0.0,step
+1072742.8,storage of light,signal pulse,1.0,,1.0,Blackman
+1072743.4,storage of light,control of the memory,0.0,,0.2,linear
+1082743.4,storage of light,control of the memory,1.0,,0.2,linear
+1082743.4,storage of light,photon counter,1.0,,0.0,step
+1082748.4,storage of light,photon counter,0.0,,0.0,step
+1082753.4,storage of light,control of the memory,0.0,,0.0,step

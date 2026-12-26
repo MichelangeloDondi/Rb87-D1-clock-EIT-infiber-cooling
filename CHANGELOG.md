@@ -2,6 +2,14 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.3.0
+
+Chapter 41 puts the parts of the experiment into the order of a run, from the trap above the fiber to the last count. A run takes 56 ms after the loading of the trap. The clock pair needs no wait for the field, and the stretched pair waits for seven time constants of the coils. Simulated laboratories with errors in every knob find their settings within ten runs of 10⁴ atoms.
+
+A second laser 500 GHz below the D2 line gives the Raman pulses, with an EOM in one of its two beams. Two linear polarizations at right angles drive the pulses without a light shift. With the light of the lattice in its place a train takes eight times longer. The same pulses cool the cloud to 0.0035 at 20 dB and to 0.0048 at 10 dB.
+
+[tools/sequence.py](tools/sequence.py) writes and checks the table of each sequence for a control system.
+
 ## 2.2.2
 
 Chapter 20 adds a motion of the lattice that is smooth over the whole way, along one polynomial of fifth order. Without a stray reflection it leaves the atoms as cold as the other motions. With a reflected power of 10⁻⁴ it brings 96 percent of them into the core at the mean axial occupation 3.9. A lattice that takes the same 24 ms, but stops within 0.2 ms, brings 98 percent at 1.0.

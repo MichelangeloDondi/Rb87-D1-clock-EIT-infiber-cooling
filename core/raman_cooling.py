@@ -71,6 +71,8 @@ class Pulse:
     end_kHz: float = None
     shape: str = "blackman"
     phase: float = 0.0
+    shift: float = 0.0                                             # the light shift of the transition over the Rabi frequency, and the part of it on the axis that the frequency of the beams follows (core.one_laser)
+    follow: float = 0.0
 
     def steps(self):
         """for each time step of the pulse the pairs (Rabi frequency, detuning), both in rad/us, of its PARTS parts"""
@@ -151,7 +153,7 @@ class Core:
             U, last = np.eye(2 * N, dtype=complex), step
             for rabi, delta in step:
                 for h, q, R in zip(H, self.sites, kick):
-                    h[:N, :N], h[N:, N:] = np.diag(q["E"]), np.diag(q["E"] + delta)
+                    h[:N, :N], h[N:, N:] = np.diag(q["E"]), np.diag(q["E"] + delta + pulse.shift * rabi * (q["p"] - pulse.follow))
                     h[N:, :N] = 0.5 * rabi * q["p"] * R
                     h[:N, N:] = h[N:, :N].conj().T
                 E, V = np.linalg.eigh(H)

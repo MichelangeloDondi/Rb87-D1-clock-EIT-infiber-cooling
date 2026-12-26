@@ -1,4 +1,4 @@
-# 45. Fiber with a 10 µm mode
+# 46. Fiber with a 10 µm mode
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

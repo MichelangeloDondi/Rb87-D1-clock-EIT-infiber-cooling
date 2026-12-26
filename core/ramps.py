@@ -45,10 +45,11 @@ def given(scheme, line, condition, phase_deg=0.0, error_mG=0.0):
 
 
 class Ramp:
-    """the change of the light at the start: x, a step for each coordinate, powers {tone: ln of the factor}, shifts_kHz {tone: kHz} and the time tau_ms in which it decays"""
+    """the change of the light at the start: x, a step for each coordinate, powers {tone: ln of the factor}, shifts_kHz {tone: kHz} and the time tau_ms in which it decays. field_mG is an error of the
+    field at the start, which decays in the same way while every tone keeps its frequency, as after the switching of a coil"""
 
-    def __init__(self, x=None, powers=None, shifts_kHz=None, tau_ms=1.0):
-        self.x, self.powers, self.shifts_kHz, self.tau_ms = x, dict(powers or {}), dict(shifts_kHz or {}), float(tau_ms)
+    def __init__(self, x=None, powers=None, shifts_kHz=None, tau_ms=1.0, field_mG=0.0):
+        self.x, self.powers, self.shifts_kHz, self.tau_ms, self.field_mG = x, dict(powers or {}), dict(shifts_kHz or {}), float(tau_ms), float(field_mG)
 
     def parts(self, problem, x):
         """[(problem, coordinates)] of the intervals. The problems share their diagonalizations"""
@@ -58,6 +59,8 @@ class Ramp:
             if self.powers or self.shifts_kHz:
                 q.powers = {**problem.powers, **{n: problem.powers.get(n, 1.0) * float(np.exp(v * e)) for n, v in self.powers.items()}}
                 q.shifts_kHz = {**problem.shifts_kHz, **{n: problem.shifts_kHz.get(n, 0.0) + float(v * e) for n, v in self.shifts_kHz.items()}}
+            if self.field_mG:
+                q.field_error_G = problem.field_error_G + 1e-3 * self.field_mG * float(e)
             out.append((q, np.asarray(x, float) + (0.0 if self.x is None else e * np.asarray(self.x, float))))
         return out
 

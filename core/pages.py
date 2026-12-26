@@ -766,16 +766,19 @@ PARTS = (
     ("Part XII. Uses of the cooled cloud",
      "A lattice for a memory, and what the cooled cloud is worth.",
      ("39_circular_lattice", "40_uses")),
-    ("Part XIII. Additional coupling mechanisms",
+    ("Part XIII. The experiment",
+     "The sequences of the control system, from the trap to the last count.",
+     ("41_sequences",)),
+    ("Part XIV. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.",
      (("The other sidebands of the EOM", "modulator_sidebands"),)),
-    ("Part XIV. Engineering the light and the trap",
+    ("Part XV. Engineering the light and the trap",
      "Each chapter changes one element of the apparatus, first the light and then the trap.",
      (("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
       ("Fiber with a 10 µm mode", "fiber_10um"))),
-    ("Part XV. Alternative cooling schemes and subsequent manipulation",
+    ("Part XVI. Alternative cooling schemes and subsequent manipulation",
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
      (("Swapped roles of the control and the probe", "swapped_roles"),
@@ -1415,6 +1418,14 @@ def headline_content(root):
     if os.path.exists(os.path.join(r10, "optimum.json")):         # the cloud as trajectories against one atom on the axis
         values["cloud_factor"] = factor(O.load(r10, "optimum.json")["n_10ms"] / o7["n_10ms"])
     values.update({k: v for k, v in uses_content(root).items() if k not in ("use_shift", "use_bear_stretched", "use_bear_end")})          # those of docs/DESIGN.md
+    if "41_sequences" in places.numbered(root):
+        from . import sequence as SQ
+        run = SQ.measurement()
+        values.update(seq_run="%.0f" % (1e-3 * (run.length_us - SQ.LOADING_US)), seq_transport="%.0f" % (1e-3 * next(p.length_us for p in run.phases if p.name == "transport")))
+        tuned = O.load(os.path.join(places.folder(root, "41_sequences"), "results"), "tuning.json")
+        for design, k in (("D2 tone", "clock"), ("D2 stretched", "stretched")):
+            middle = np.median(np.array(tuned["designs"][design]["runs"]["1"]), axis=0)
+            values.update({"seq_start_" + k: plain(middle[0]), "seq_tuned_" + k: plain(middle[2]), "seq_design_" + k: plain(tuned["designs"][design]["exact"])})
     if "38_changing_light" in places.numbered(root):
         q = O.load(os.path.join(places.folder(root, "38_changing_light"), "results"), "clouds.json")
         values.update({"program_" + k: plain(q["D2 " + k]["default, ramp"]["n_window"]) for k in ("clock", "stretched")})

@@ -58,7 +58,8 @@
   "../chapters/37_best_scheme/results/headline.json": "fd2fcb43c178347ef68218d1b37c7e12ec037fc250c2f58a03ad6e9536a05170",
   "../chapters/38_changing_light/results/headline.json": "14ac49844847a4ebb8e35f13ecec1e54775b97c76d3eba73dd45a69f138d8f84",
   "../chapters/39_circular_lattice/results/headline.json": "87d78a2977bba211b0f2c920cd7983445d086792d4b3dba0b61321c6dd6d556d",
-  "../chapters/40_uses/results/headline.json": "60bded052d358da74c8059c3d87c3a8feeb7645129e3d93ce37bfceb0c64fc2b"
+  "../chapters/40_uses/results/headline.json": "60bded052d358da74c8059c3d87c3a8feeb7645129e3d93ce37bfceb0c64fc2b",
+  "../chapters/41_sequences/results/headline.json": "a6cf24e49ba71440f5bb45caa31d9dba361c963d1589191e433090733d9b4224"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "ea157a61e889c35478843db672a0a8fd070984844cb163a8d6589fc3e2aaab43",

@@ -88,6 +88,14 @@ A cloud with an optical depth of 100, as a good memory needs, absorbs the probe 
 
 The lattice shifts the two sublevels of the clock pair by different amounts, which depend on the orbit of each atom. In linear light the light that a stored pulse returns therefore stays above 90 percent of its initial value for <!--v:use_t_linear-->0.41<!--/v--> ms only. Circular lattice light at <!--v:use_zero-->5.25<!--/v--> G removes this shift, and the time becomes <!--v:use_t_still-->87<!--/v--> ms. A field <!--v:use_lower-->22<!--/v--> mG lower extends it to <!--v:use_t_best-->142<!--/v--> ms, and a spread of 1 mG along the cloud shortens it to <!--v:use_t_1mG-->26<!--/v--> ms. Without a magnetic shield a gradient of <!--v:use_free_gradient-->1.5<!--/v--> mG/cm has been reached, which leaves <!--v:use_t_held-->110<!--/v--> ms. In the same light the clock pair reaches ⟨n⟩ = <!--v:circular_eom-->0.014<!--/v--> with the EOM, slightly less than in linear light. The gain grows with the depth. At <!--v:circular_deep_W-->2<!--/v--> W per beam the pair ends at <!--v:circular_deep-->0.0083<!--/v-->, against <!--v:circular_deep_lin-->0.015<!--/v--> in linear light ([chapter 39](../chapters/39_circular_lattice/README.md)). [Chapter 40](../chapters/40_uses/README.md) computes what the cooled cloud is worth for further uses.
 
+## The tuning of a laboratory
+
+![The mean axial occupation of simulated laboratories at the start and after each of four scans, for one, three and ten runs in each point](../chapters/41_sequences/images/fig3_tuning.png)
+
+*__Fig. 8. From errors in every knob to the design.__ ⟨n⟩ of 24 simulated laboratories for each pair, at the start and after each scan of five values, with the median and 68 percent of them. The dashed line is the design.*
+
+A laboratory begins with settings that err. With rms errors of 2 MHz for the laser, 10 percent for its power and 15 kHz for the modulation frequency the median ⟨n⟩ is <!--v:seq_start_clock-->0.045<!--/v--> for the clock pair and <!--v:seq_start_stretched-->0.014<!--/v--> for the stretched pair. Two scans of five values bring them to <!--v:seq_tuned_clock-->0.028<!--/v--> and <!--v:seq_tuned_stretched-->0.011<!--/v-->, close to the designs at <!--v:seq_design_clock-->0.025<!--/v--> and <!--v:seq_design_stretched-->0.010<!--/v--> in the same estimate. These are ten runs of about a second ([chapter 41](../chapters/41_sequences/README.md#finding-the-settings)).
+
 ## The guided mode
 
 One percent of the light in the LP₀₂ mode raises ⟨n⟩ of the design by <!--v:md_rise1-->42<!--/v--> percent. My photographs of the guided light need at least <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent, and a slightly larger beam at the entry of the fiber would avoid it ([chapter 19](../chapters/19_guided_mode/README.md)). [Limitations](LIMITATIONS.md#main-assumptions) gives a test of each assumption.
