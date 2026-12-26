@@ -40,7 +40,7 @@ An atom that falls inside the fiber measures the acceleration along it, close to
 
 Those methods cool all motions to about 1 µK. EIT cooling followed by a slow release leaves <!--v:use_T_low-->77<!--/v--> nK along the fiber, and a pulse of 20 µs then moves <!--v:use_moved-->93<!--/v--> percent of the atoms on the axis ([chapter 40](../chapters/40_uses/README.md#release-and-interferometers)). The two approaches complement each other, since one acts across the core and the other along it.
 
-What is missing: cooling across the core. Our group studies it with the control beam in the LP11 and LP21 modes. The [planned chapter on delta-kick cooling](planned/49_delta_kick.md) asks for the best start of a guided interferometer.
+What is missing: cooling across the core. Our group studies it with the control beam in the LP11 and LP21 modes. The [planned chapter on delta-kick cooling](planned/50_delta_kick.md) asks for the best start of a guided interferometer.
 
 ## Motional states and sensors of noise
 

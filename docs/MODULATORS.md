@@ -67,4 +67,4 @@ A fraction R of the forward power returns to the atoms. The magnetic field along
 
 For the stretched pair of [chapter 17](../chapters/17_stretched_pair/README.md) the quarter-wave plate behind the AOM is taken out.
 
-Fig. 8c of the README shows the spectra of the two beams at the optimum of chapter 7, as a scanning Fabry-Perot interferometer with a resolution of 20 MHz would record them. The assumed noise floor is 10⁻⁴ of the forward power.
+Fig. 2c of the README shows the spectra of the two beams at the optimum of chapter 7, as a scanning Fabry-Perot interferometer with a resolution of 20 MHz would record them. The assumed noise floor is 10⁻⁴ of the forward power.

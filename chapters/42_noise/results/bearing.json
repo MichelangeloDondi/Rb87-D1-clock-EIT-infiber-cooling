@@ -1,0 +1,184 @@
+{
+ "rise": 1.5,
+ "rows": {
+  "field": {
+   "D2 clock 2": {
+    "at": null,
+    "largest": 20.0
+   },
+   "D2 stretched": {
+    "at": 9.078515165915011,
+    "largest": 20.0
+   },
+   "end": {
+    "at": null,
+    "largest": 20.0
+   },
+   "m = 0": {
+    "at": null,
+    "largest": 20.0
+   }
+  },
+  "laser frequency": {
+   "D2 clock 2": {
+    "at": 2.660175122949565,
+    "largest": 5.0
+   },
+   "D2 stretched": {
+    "at": 2.3075915906858757,
+    "largest": 5.0
+   },
+   "end": {
+    "at": null,
+    "largest": 5.0
+   },
+   "m = 0": {
+    "at": 3.254963896443539,
+    "largest": 5.0
+   }
+  },
+  "two-photon frequency": {
+   "D2 clock 2": {
+    "at": 10.827242924525951,
+    "largest": 20.0
+   },
+   "D2 stretched": {
+    "at": 14.07578609806593,
+    "largest": 20.0
+   },
+   "end": {
+    "at": null,
+    "largest": 20.0
+   },
+   "m = 0": {
+    "at": null,
+    "largest": 20.0
+   }
+  },
+  "power of every tone": {
+   "D2 clock 2": {
+    "at": null,
+    "largest": 10.0
+   },
+   "D2 stretched": {
+    "at": null,
+    "largest": 10.0
+   },
+   "end": {
+    "at": null,
+    "largest": 10.0
+   },
+   "m = 0": {
+    "at": null,
+    "largest": 10.0
+   }
+  },
+  "control alone": {
+   "D2 clock 2": {
+    "at": 6.190331689151648,
+    "largest": 10.0
+   },
+   "D2 stretched": {
+    "at": null,
+    "largest": 10.0
+   },
+   "end": {
+    "at": null,
+    "largest": 10.0
+   },
+   "m = 0": {
+    "at": null,
+    "largest": 10.0
+   }
+  },
+  "repumper on F = 2 alone": {
+   "D2 clock 2": {
+    "at": 9.142072727478451,
+    "largest": 10.0
+   },
+   "D2 stretched": {
+    "at": null,
+    "largest": 10.0
+   },
+   "end": {
+    "at": null,
+    "largest": 10.0
+   },
+   "m = 0": {
+    "at": null,
+    "largest": 10.0
+   }
+  },
+  "power of the lattice": {
+   "D2 clock 2": {
+    "at": null,
+    "largest": 4.0
+   },
+   "D2 stretched": {
+    "at": null,
+    "largest": 4.0
+   },
+   "end": {
+    "at": null,
+    "largest": 4.0
+   },
+   "m = 0": {
+    "at": null,
+    "largest": 4.0
+   }
+  },
+  "depth of the lattice, 600 kHz": {
+   "D2 clock 2": {
+    "at": -101.75117494577202,
+    "largest": -95.0
+   },
+   "D2 stretched": {
+    "at": -103.52339259846565,
+    "largest": -95.0
+   },
+   "end": {
+    "at": -110.27985711827446,
+    "largest": -95.0
+   },
+   "m = 0": {
+    "at": -103.04292908116862,
+    "largest": -95.0
+   }
+  },
+  "phase of the lattice, 300 kHz": {
+   "D2 clock 2": {
+    "at": -117.5562175452233,
+    "largest": -110.0
+   },
+   "D2 stretched": {
+    "at": -120.71314678723978,
+    "largest": -110.0
+   },
+   "end": {
+    "at": -125.24274274067506,
+    "largest": -110.0
+   },
+   "m = 0": {
+    "at": -117.6276315079074,
+    "largest": -110.0
+   }
+  },
+  "beat of probe and control": {
+   "D2 clock 2": {
+    "at": 7.466529095246028,
+    "largest": 20.0
+   },
+   "D2 stretched": {
+    "at": 4.580843168986492,
+    "largest": 20.0
+   }
+  },
+  "field at 50 Hz": {
+   "D2 stretched": {
+    "at": 15.56002969154796,
+    "largest": 100.0
+   }
+  }
+ },
+ "trigger_mG": 30.564591390016425
+}

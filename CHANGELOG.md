@@ -2,6 +2,14 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.4.0
+
+Chapter 42 compares ten kinds of noise by the amplitude that raises ⟨n⟩ by half, and computes the techniques against them. A trigger at the best phase of the mains doubles the field at 50 Hz that the stretched pair bears. A coil that cancels nine tenths of it keeps ⟨n⟩ at 0.0047 in 100 mG. One laser for both lattice beams, over paths equal within 1.2 m, keeps their relative phase below the noise that warms the atoms.
+
+![The amplitude of ten kinds of noise that each scheme bears, over that of the most sensitive scheme](chapters/42_noise/images/fig1_budget.png)
+
+*The amplitude of ten kinds of noise at which ⟨n⟩ rises by half, for four schemes, over that of the most sensitive one.*
+
 ## 2.3.0
 
 Chapter 41 puts the parts of the experiment into the order of a run, from the trap above the fiber to the last count. A run takes 56 ms after the loading of the trap. The clock pair needs no wait for the field, and the stretched pair waits for seven time constants of the coils. Simulated laboratories with errors in every knob find their settings within ten runs of 10⁴ atoms.

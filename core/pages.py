@@ -699,6 +699,13 @@ def design_content(root):
     return {}, values
 
 
+def noise_content(bearing):
+    """the smallest amplitudes of the noise of chapter 42 at which <n> of any scheme rises by half, for the pages that name them"""
+    one = lambda x: "%.0f" % x if abs(x) >= 9.5 else "%.1f" % x
+    least = lambda name: min(q["at"] for q in bearing["rows"][name].values() if q["at"] is not None)
+    return dict(tol_laser=one(least("laser frequency")), tol_ratio="%.0f" % least("control alone"), tol_field="%.0f" % least("field"), tol_phase="−%.0f" % abs(least("phase of the lattice, 300 kHz")), tol_mains="%.0f" % least("field at 50 Hz"), tol_trigger="%.0f" % bearing.get("trigger_mG", 0))
+
+
 def uses_content(root):
     """the numbers of chapters 39 and 40 that docs/APPLICATIONS.md quotes"""
     from . import constants as C, optimize as O
@@ -767,8 +774,8 @@ PARTS = (
      "A lattice for a memory, and what the cooled cloud is worth.",
      ("39_circular_lattice", "40_uses")),
     ("Part XIII. The experiment",
-     "The sequences of the control system, from the trap to the last count.",
-     ("41_sequences",)),
+     "The sequences of the control system, and the noise of a laboratory with what reduces it.",
+     ("41_sequences", "42_noise")),
     ("Part XIV. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.",
      (("The other sidebands of the EOM", "modulator_sidebands"),)),
@@ -845,7 +852,7 @@ def chapters_block(root, planned_parts=False):
                 continue
             with open(os.path.join(places.folder(root, c), "README.md"), encoding="utf-8") as f:
                 links.append("[%s](%s/README.md)" % (f.readline().lstrip("# ").strip(), places.path(c)))
-        out += ["**%s.**%s" % (title, " " + intro if planned_parts else ""), "", " · ".join(links), ""]          # Fig. 16 of the README draws what each chapter adds
+        out += ["**%s.**%s" % (title, " " + intro if planned_parts else ""), "", " · ".join(links), ""]          # Fig. 17 of the README draws what each chapter adds
     return "\n".join(out).rstrip()
 
 
@@ -1426,6 +1433,8 @@ def headline_content(root):
         for design, k in (("D2 tone", "clock"), ("D2 stretched", "stretched")):
             middle = np.median(np.array(tuned["designs"][design]["runs"]["1"]), axis=0)
             values.update({"seq_start_" + k: plain(middle[0]), "seq_tuned_" + k: plain(middle[2]), "seq_design_" + k: plain(tuned["designs"][design]["exact"])})
+    if "42_noise" in places.numbered(root):
+        values.update(noise_content(O.load(os.path.join(places.folder(root, "42_noise"), "results"), "bearing.json")))
     if "38_changing_light" in places.numbered(root):
         q = O.load(os.path.join(places.folder(root, "38_changing_light"), "results"), "clouds.json")
         values.update({"program_" + k: plain(q["D2 " + k]["default, ramp"]["n_window"]) for k in ("clock", "stretched")})
@@ -3446,7 +3455,7 @@ def index_content(root):
                     found.setdefault(m.group(1), (p, anchor))
                 c = CAPTION.match(re.sub(r"<!--v:\S+?-->(.*?)<!--/v-->", r"\1", line).strip())      # the values of a caption as text
                 if c and c.group(1) == "Fig.":           # the title of a figure, or the first sentence of its caption, without the links
-                    first = c.group(3).split(".__")[0] if ".__" in c.group(3) else _first_sentence(c.group(3).strip("*")).rstrip(".")
+                    first = c.group(3).split(".__")[0] if ".__" in c.group(3) else _first_sentence(c.group(3).strip("*").replace("__", "")).rstrip(".")
                     figures.setdefault(c.group(2), (re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", first), "%s/%s%s" % (link, p, anchor)))
         labels = [details_label(d, p) for p in pages[1:]]          # Appendix and Validation, a details page or a part by its title
         chapters.append("- [%s](%s/README.md)%s" % (_title(os.path.join(d, "README.md")), link, ": " + " · ".join(

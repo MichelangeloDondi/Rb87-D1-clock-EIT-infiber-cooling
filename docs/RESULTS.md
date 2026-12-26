@@ -96,6 +96,14 @@ The lattice shifts the two sublevels of the clock pair by different amounts, whi
 
 A laboratory begins with settings that err. With rms errors of 2 MHz for the laser, 10 percent for its power and 15 kHz for the modulation frequency the median ⟨n⟩ is <!--v:seq_start_clock-->0.045<!--/v--> for the clock pair and <!--v:seq_start_stretched-->0.014<!--/v--> for the stretched pair. Two scans of five values bring them to <!--v:seq_tuned_clock-->0.028<!--/v--> and <!--v:seq_tuned_stretched-->0.011<!--/v-->, close to the designs at <!--v:seq_design_clock-->0.025<!--/v--> and <!--v:seq_design_stretched-->0.010<!--/v--> in the same estimate. These are ten runs of about a second ([chapter 41](../chapters/41_sequences/README.md#finding-the-settings)).
 
+## Noise and tolerances
+
+![The mean axial occupation of the stretched pair against the phase of the mains at the start of the cooling, and against its amplitude with and without a trigger](../chapters/42_noise/images/fig2_mains.png)
+
+*__Fig. 9. The field of the mains and the stretched pair.__ (a) ⟨n⟩ against the phase of the mains at the start of the cooling. (b) ⟨n⟩ against the amplitude, without a trigger, with one at the best phase and with a coil that cancels nine tenths of the field.*
+
+Three errors raise ⟨n⟩ by half where a scheme is most sensitive. These are <!--v:tol_laser-->2.3<!--/v--> MHz in the frequency of the laser, <!--v:tol_ratio-->6<!--/v--> percent in the ratio of the control to the repumper of the clock pair and <!--v:tol_field-->9<!--/v--> mG in the field of the stretched pair. The mains may reach <!--v:tol_mains-->16<!--/v--> mG without a trigger and <!--v:tol_trigger-->31<!--/v--> mG with one. For the Raman pulses the phase noise of the lattice at 300 kHz has to stay below <!--v:tol_phase-->−125<!--/v--> dBc/Hz ([chapter 42](../chapters/42_noise/README.md)).
+
 ## The guided mode
 
 One percent of the light in the LP₀₂ mode raises ⟨n⟩ of the design by <!--v:md_rise1-->42<!--/v--> percent. My photographs of the guided light need at least <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent, and a slightly larger beam at the entry of the fiber would avoid it ([chapter 19](../chapters/19_guided_mode/README.md)). [Limitations](LIMITATIONS.md#main-assumptions) gives a test of each assumption.

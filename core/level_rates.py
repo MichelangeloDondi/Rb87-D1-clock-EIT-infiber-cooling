@@ -193,6 +193,17 @@ def pair_rates(L, E, home, pairs=PAIRS):
     return down, up, populations, (max(m1, 0.0) / back, back, outside, transitions(f, i, alone(y1))[0], transitions(i, f, alone(y1))[0], transitions(i, f, alone(y2))[0] / m2)
 
 
+def dephased(L, width_kHz):
+    """the Matrices L with a relative phase of the light on F = 1 and on F = 2 that diffuses, as between two beams without a common path: their beat has the Lorentzian linewidth width_kHz (FWHM), and the coherences
+    between the two ground levels decay at pi times it. The jump operator is the square root of twice this rate times the projector on F = 2"""
+    from .structure import STATES
+    rate, P = 2e-3 * np.pi * width_kHz, np.zeros((L.n, L.n), complex)
+    P[range(len(STATES)), range(len(STATES))] = [F == 2 for F, _ in STATES]
+    L.K = L.K + rate * np.kron(P, np.eye(L.N))
+    L.channels = L.channels + [([P], np.array([rate]), np.array([np.eye(L.N, dtype=complex)]))]
+    return L
+
+
 def local(problem, s, r_um, tones, pairs=PAIRS):
     """(pairs that the site binds, pair_rates) of an atom at rest at the distance r_um from the axis, for the settings s with the tones on the axis"""
     site = cloud.Site(problem, r_um)
@@ -201,7 +212,10 @@ def local(problem, s, r_um, tones, pairs=PAIRS):
     model = site.model(s)
     amp = 1.0 if site.uniform else np.sqrt(getattr(site, "light", site.p))          # core.modes gives the cooling light a profile of its own
     here = [replace(t, rabi0_MHz=amp * t.rabi0_MHz) for t in tones]
-    return pairs, pair_rates(moving_frame(model, here, N, site.eta, round(float(site.p), 12)), site.motion.energies(N), model.S.g[problem.scheme.probe], pairs)
+    L = moving_frame(model, here, N, site.eta, round(float(site.p), 12))
+    if getattr(problem, "beat_kHz", 0.0):
+        L = dephased(L, problem.beat_kHz)
+    return pairs, pair_rates(L, site.motion.energies(N), model.S.g[problem.scheme.probe], pairs)
 
 
 @keep.kept("level_rates.py", "orbits.py", "trajectories.py", *keep.SITE_SOURCES)

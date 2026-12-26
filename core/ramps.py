@@ -46,20 +46,24 @@ def given(scheme, line, condition, phase_deg=0.0, error_mG=0.0):
 
 class Ramp:
     """the change of the light at the start: x, a step for each coordinate, powers {tone: ln of the factor}, shifts_kHz {tone: kHz} and the time tau_ms in which it decays. field_mG is an error of the
-    field at the start, which decays in the same way while every tone keeps its frequency, as after the switching of a coil"""
+    field at the start, which decays in the same way while every tone keeps its frequency, as after the switching of a coil. It may also be a function of the time (ms), whose mean over each interval counts.
+    edges_ms are the ends of the intervals, by default EDGES_MS"""
 
-    def __init__(self, x=None, powers=None, shifts_kHz=None, tau_ms=1.0, field_mG=0.0):
-        self.x, self.powers, self.shifts_kHz, self.tau_ms, self.field_mG = x, dict(powers or {}), dict(shifts_kHz or {}), float(tau_ms), float(field_mG)
+    def __init__(self, x=None, powers=None, shifts_kHz=None, tau_ms=1.0, field_mG=0.0, edges_ms=None):
+        self.edges = EDGES_MS if edges_ms is None else np.asarray(edges_ms, float)
+        self.x, self.powers, self.shifts_kHz, self.tau_ms, self.field_mG = x, dict(powers or {}), dict(shifts_kHz or {}), float(tau_ms), field_mG
 
     def parts(self, problem, x):
         """[(problem, coordinates)] of the intervals. The problems share their diagonalizations"""
-        a, b, out = EDGES_MS[:-1], EDGES_MS[1:], []
-        for e in self.tau_ms * (np.exp(-a / self.tau_ms) - np.exp(-b / self.tau_ms)) / (b - a):
+        a, b, out = self.edges[:-1], self.edges[1:], []
+        for t0, t1, e in zip(a, b, self.tau_ms * (np.exp(-a / self.tau_ms) - np.exp(-b / self.tau_ms)) / (b - a)):
             q = copy.copy(problem)
             if self.powers or self.shifts_kHz:
                 q.powers = {**problem.powers, **{n: problem.powers.get(n, 1.0) * float(np.exp(v * e)) for n, v in self.powers.items()}}
                 q.shifts_kHz = {**problem.shifts_kHz, **{n: problem.shifts_kHz.get(n, 0.0) + float(v * e) for n, v in self.shifts_kHz.items()}}
-            if self.field_mG:
+            if callable(self.field_mG):
+                q.field_error_G = problem.field_error_G + 1e-3 * float(np.mean(self.field_mG(np.linspace(t0, t1, 33))))
+            elif self.field_mG:
                 q.field_error_G = problem.field_error_G + 1e-3 * self.field_mG * float(e)
             out.append((q, np.asarray(x, float) + (0.0 if self.x is None else e * np.asarray(self.x, float))))
         return out
@@ -72,8 +76,8 @@ def _angle(problem, x):
 
 
 def levels(problem, x, ramp, times_us=WINDOW_US, start="default", **options):
-    """the weights of the orbits and the populations of their axial levels at the times (orbits x times x levels). After the last of EDGES_MS the light stays at x"""
-    parts, N, edges = ramp.parts(problem, x), LR.LEVELS, 1e3 * EDGES_MS
+    """the weights of the orbits and the populations of their axial levels at the times (orbits x times x levels). After the last interval of the ramp the light stays at x"""
+    parts, N, edges = ramp.parts(problem, x), LR.LEVELS, 1e3 * ramp.edges
     if max(times_us) > edges[-1]:
         parts, edges = parts + [(problem, np.asarray(x, float))], np.append(edges, max(times_us))
     estimates, angles = [LR.Estimate(q, y, start, **options) for q, y in parts], [_angle(q, y) for q, y in parts]
@@ -128,7 +132,7 @@ class Changing:
             kind = TR.CoherentSites
             first = build(0, kind)
         now = [0]
-        starts = {int(np.rint(1e3 * t / step_us)): k for k, t in enumerate(EDGES_MS[:-1])}
+        starts = {int(np.rint(1e3 * t / step_us)): k for k, t in enumerate(self.ramp.edges[:-1])}
 
         def turn(i):
             k = starts.get(i, now[0])

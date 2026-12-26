@@ -1,7 +1,7 @@
 # 41. The sequences of the experiment
 
 <!-- begin nav -->
-[← 40. Uses of the cooled cloud](../40_uses/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 40. Uses of the cooled cloud](../40_uses/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [42. Noise and its mitigation →](../42_noise/README.md)
 <!-- end nav -->
 
 The chapters before compute the parts of an experiment one by one. This chapter puts them into the order of a run, from the trap above the fiber to the last count. Every output of the control system stands in one table, from which the figures and a file for the controller are made. The chapter also computes two numbers that a sequence needs. These are the wait after the coils switch and the runs that a laboratory takes to find its settings.
@@ -26,7 +26,7 @@ The train of Raman pulses follows, with three detunings in each of its sixteen c
 
 ![The mean axial occupation of both pairs against the wait between the switching of the coils and the start of the cooling](images/fig2_settling.png)
 
-*__Fig. 41.2. The wait for the field.__ ⟨n⟩ of (a) the clock pair and (b) the stretched pair, in the light of the EOM, against the time between the switching of the coils and the start of the cooling. The error of the field decays with the time constant of the coils and of the currents in the chamber. The dashed line is a steady field.*
+*__Fig. 41.2. The wait for the field.__ The estimate of ⟨n⟩ ([chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate)) for (a) the clock pair and (b) the stretched pair, in the light of the EOM, against the time between the switching of the coils and the start of the cooling. The error of the field decays with the time constant of the coils and of the currents in the chamber. The dashed line is a steady field.*
 
 The clock pair needs no wait (Fig. 41.2a). Its two sublevels move together, by 4.5 kHz at most between zero field and 3.23 G. ⟨n⟩ stays within <!--v:clock_change-->1<!--/v--> percent of <!--v:steady_clock-->0.016<!--/v--> when the coils switch at the start of the cooling itself.
 
@@ -36,7 +36,7 @@ The transition of the stretched pair moves by 1.4 kHz/mG and by 70 MHz over its 
 
 ![The mean axial occupation of simulated laboratories at the start and after each of four scans, for one, three and ten runs in each point](images/fig3_tuning.png)
 
-*__Fig. 41.3. Tuning with counting noise.__ ⟨n⟩ of 24 simulated laboratories for each pair, at the start and after each scan of five values (median and 68 percent of them). Every knob of the light starts with an error. The dashed line is the design.*
+*__Fig. 41.3. Tuning with counting noise.__ The estimate of ⟨n⟩ for 24 simulated laboratories for each pair, at the start and after each scan of five values (median and 68 percent of them). Every knob of the light starts with an error. The dashed line is the design.*
 
 Each laboratory starts with an error in every knob of its light. The rms values are 2 MHz for the laser, 10 percent for its power and 15 kHz for the first drive ([Appendix C](APPENDIX.md#c-the-simulated-laboratories)). The median of ⟨n⟩ is then <!--v:start_clock-->0.045<!--/v--> for the clock pair and <!--v:start_stretched-->0.014<!--/v--> for the stretched pair. The laboratory reads ⟨n⟩ with the train at five values of a knob, sets the knob to the lowest point and goes on with the next one.
 
