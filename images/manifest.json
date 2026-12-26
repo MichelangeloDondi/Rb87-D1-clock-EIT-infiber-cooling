@@ -106,7 +106,7 @@
  },
  "fiber": {
   "../config.py": "db1cf001fb90006c9c4a81e4793663a5a0eef213db03b049118d9ec3d3ad9068",
-  "../core/transport.py": "5a2761b7a08e785bdec946f3891e186b2af978023ab7e05d1d9d5ffe15eb5a6e"
+  "../core/transport.py": "46701022cb273d093081b383efe99c92440533a6e72405f1de5035e7537bf0bc"
  },
  "headline": {
   "../chapters/01_three_level/results/optimum.json": "57c6534302819744dbc01a309c16f9af8bb3c477e745fe42d4ee369ada752390",

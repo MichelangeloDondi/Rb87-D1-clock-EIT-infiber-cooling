@@ -3,7 +3,7 @@ atoms in one site, absorption of the probe along the column of atoms, photons sc
 and the radial force of the cooling light. Beside them the field that would shift the ground sublevels as a circular share of the lattice light does.
 
     python tools/estimates.py               images/estimates.json
-    python tools/estimates.py --self-test   the tensor sum against the shift of the hyperfine interval that the model uses, and the limits"""
+    python tools/estimates.py --self-test   the sum over the excited levels against the shift of the hyperfine interval of core.ground_shift, and the limits"""
 import json
 import os
 import sys
@@ -109,10 +109,10 @@ if __name__ == "__main__":
     q = compute()
     if "--self-test" in sys.argv:
         from core.checks import report, finish
-        from core import structure
-        eps = structure.hyperfine_polarizability(2) - structure.hyperfine_polarizability(1)
-        report("the sum over the excited hyperfine levels gives the shift of the hyperfine interval that the model uses",
-               abs(q["hyperfine_kHz"] / (-1e3 * trap.depth_MHz() * eps) - 1) < 0.15, "%.3f against %.3f kHz" % (q["hyperfine_kHz"], -1e3 * trap.depth_MHz() * eps))
+        from core import ground_shift
+        apart = -1e3 * trap.depth_MHz() * ground_shift.effects(config.TRAP_WAVELENGTH_NM)[1]          # the dipole elements held, as in the sum here
+        report("the sum over the excited hyperfine levels gives the shift of the hyperfine interval of core.ground_shift with equal dipole elements within 5 percent",
+               abs(q["hyperfine_kHz"] / apart - 1) < 0.05, "%.3f against %.3f kHz" % (q["hyperfine_kHz"], apart))
         report("an atom absorbs less at the detuning of the probe than on resonance", q["absorption"]["D1"] < 0.01 * absorption("D1", 0.0))
         report("the clock leg of the probe has the cross section (3 lambda^2 / 2 pi) / 12 on both lines", all(abs(
             absorption(line, 0.0, 1) * np.pi * (trap.core_radius_um() * 1e-6) ** 2 * j1(jn_zeros(0, 1)[0]) ** 2

@@ -144,11 +144,12 @@ def site(U_MHz, N, basis=240):
     return E[:N] - E[0], lambda s: c.T @ of(lambda y: np.exp(1j * s * y)) @ c
 
 
-def chapter6(tones, B_G, U_MHz, polarizability_ratio, eta, gamma_MHz=5.75, N=10, nodes=8):
+def chapter6(tones, B_G, U_MHz, polarizability_ratio, eta, gamma_MHz=5.75, N=10, nodes=8, apart_MHz=0.0):
     """(stationary <n>, {ground sublevel: population}) of the model of chapter 6 with N axial levels: the two Lambda systems through F' = 2 coherent, every other coupling
     of the tones (name, frequency in MHz, q, direction, reduced Rabi frequency in MHz) eliminated into a light shift and a rate. The lattice lowers the ground level by
-    U_MHz and raises 5P1/2 by polarizability_ratio times that. eta is the Lamb-Dicke parameter of one photon of the cooling light"""
-    G, S, P = TWO_PI * gamma_MHz, hyperfine(A_5S, GJ_5S, B_G, -U_MHz), hyperfine(A_5P, GJ_5P, B_G, polarizability_ratio * U_MHz)
+    U_MHz and raises 5P1/2 by polarizability_ratio times that. It also moves F = 2 by apart_MHz against F = 1. eta is the Lamb-Dicke parameter of one photon of the
+    cooling light"""
+    G, S, P = TWO_PI * gamma_MHz, hyperfine(A_5S + 0.5 * apart_MHz, GJ_5S, B_G, -U_MHz), hyperfine(A_5P, GJ_5P, B_G, polarizability_ratio * U_MHz)
     dipole = {(q, e, g): float(P[e][1] @ np.kron(CLEBSCH[q], np.eye(4)) @ S[g][1]) for q in (-1, 0, 1) for g in S for e in P}
     E, kick = site(U_MHz, N)
     frequency = {1: next(t[1] for t in tones if t[0] == "probe"), 2: next(t[1] for t in tones if t[0] == "control")}

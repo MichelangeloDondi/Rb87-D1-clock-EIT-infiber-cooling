@@ -4,7 +4,7 @@
 
 Fig. 20.1 (images/fig1_paths.png): the paths of atoms from the molasses into the core, and the energies that they carry there against the height at which they started.
 Fig. 20.2 (images/fig2_conditions.png): the temperatures in the core and the number of atoms against the height and the temperature of the molasses and the power of the lattice.
-Fig. 20.3 (images/fig3_stray.png): three motions of the lattice, and what arrives in the core against the power that a stray reflection of one beam returns.
+Fig. 20.3 (images/fig3_stray.png): four motions of the lattice, and what arrives in the core against the power that a stray reflection of one beam returns.
 Fig. 20.4 (images/fig4_clouds.png): the cooling of the atoms carried, beside that of the thermal cloud of the other chapters.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
@@ -146,8 +146,8 @@ def conditions_figure(d):
     figures.save(fig, IMAGES, "fig2_conditions", [])
 
 
-MOVED = {"slow": dict(color=style.OKABE_ITO["blue"], ls=style.DASHED, marker="s"), "design": dict(color=style.OKABE_ITO["vermilion"], ls=(0, (1, 1.2)), marker="^"), "fast": dict(color=style.OKABE_ITO["bluish_green"], ls="-", marker="o")}
-SAID = {"slow": "5.3 cm/s", "design": "1 m/s, slow stop", "fast": "0.7 m/s, fast stop"}
+MOVED = {"slow": dict(color=style.OKABE_ITO["blue"], ls=style.DASHED, marker="s"), "design": dict(color=style.OKABE_ITO["vermilion"], ls=(0, (1, 1.2)), marker="^"), "smooth": dict(color=style.OKABE_ITO["reddish_purple"], ls=(0, (5, 1.5, 1, 1.5)), marker="D"), "fast": dict(color=style.OKABE_ITO["bluish_green"], ls="-", marker="o")}
+SAID = {"slow": "5.3 cm/s, 246 ms", "design": "1 m/s, slow stop, 23 ms", "smooth": "one smooth curve, 24 ms", "fast": "0.7 m/s, fast stop, 24 ms"}
 
 
 def path_of(name, count=2000):
@@ -193,7 +193,7 @@ def stray_figure(d):
         a.xaxis.set_minor_formatter(style.plt.NullFormatter())
     bx.set(ylim=(0.6, 20), ylabel="⟨n⟩ in the core")
     cx.set(ylim=(0, 104), ylabel="atoms in the core (%)")
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT, handlelength=2.6, columnspacing=2.0)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.6, columnspacing=1.6)
     for a, letter, at in zip(axs, "abc", (-0.10, -0.22, -0.22)):
         style.panel(a, letter, x=at, y=1.03)
     figures.save(fig, IMAGES, "fig3_stray", [])
@@ -289,6 +289,7 @@ def page_values(d):
             v["ms_" + name] = whole(shaken(name, 0.0)["time_ms"])
         z, beat, nu = path_of("slow")
         r = shaken("fast", 0.0, True)
+        v["stop_periods"] = "%.0f" % (1e-3 * run.MOTIONS["fast"]["stop_us"] * trap.axial_frequency_kHz())
         v.update(meets="%.0f" % z[int(np.argmin(abs(nu - beat[len(beat) // 2])))], beat_slow=whole(beat[len(beat) // 2]), beat_fast="%.2f" % (1e-3 * path_of("fast")[1].max()), shaken="{:,}".format(d["stray"]["atoms"]),
                  lowered_more="%.1f" % (r["captured"] * r["carried"] / shaken("fast", 0.0)["captured"] / shaken("fast", 0.0)["carried"]), lowered_T="%.0f" % (10 * round(r["T_radial_uK"] / 10)), lowered_n="%.1f" % r["n"])
     if "clouds" in d:

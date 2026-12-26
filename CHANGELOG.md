@@ -2,15 +2,21 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.2.2
+
+Chapter 20 adds a motion of the lattice that is smooth over the whole way, along one polynomial of fifth order. Without a stray reflection it leaves the atoms as cold as the other motions. With a reflected power of 10⁻⁴ it brings 96 percent of them into the core at the mean axial occupation 3.9. A lattice that takes the same 24 ms, but stops within 0.2 ms, brings 98 percent at 1.0.
+
+The tests of chapters 1 and 6 to 9 now take the light shift between the two ground levels that version 2.2.0 introduced. With it the independent program of `core/published.py` gives ⟨n⟩ of chapter 6 within 2 × 10⁻⁵ of the model.
+
 ## 2.2.1
 
 Chapter 20 adds a stray reflection of one lattice beam to the transport. Version 2.2.0 stated that the lattice may move at any speed. This holds for two perfect beams alone.
 
 With a reflected power of 10⁻⁴ a lattice at 5.3 cm/s brings 54 percent of the captured atoms into the core, at the mean axial occupation 7.8. A smooth start, 0.7 m/s and a stop within 0.2 ms bring 98 percent, at 1.0.
 
-![The frequency difference of the lattice beams for three motions, and what arrives in the core against the reflected power](chapters/20_transport/images/fig3_stray.png)
+![The frequency difference of the lattice beams for the motions, and what arrives in the core against the reflected power](chapters/20_transport/images/fig3_stray.png)
 
-*Three motions of the lattice with a stray reflection of one beam. [Chapter 20](chapters/20_transport/README.md#a-stray-reflection-of-a-lattice-beam) describes the figure.*
+*Motions of the lattice with a stray reflection of one beam. [Chapter 20](chapters/20_transport/README.md#a-stray-reflection-of-a-lattice-beam) describes the figure.*
 
 Chapter 34 no longer sets the D2 line against an atom without the level F′ = 3, in which the light had been held. The D1 line with and without the shifting tone makes the same point with a real atom and every setting optimized (0.0049 against 0.015).
 

@@ -4,7 +4,7 @@ import os
 import sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from core import constants as C, d1, manifold as MF, optimize as O, published, trap
+from core import constants as C, d1, manifold as MF, optimize as O, published, structure, trap
 from core.checks import report, finish
 
 N = 10
@@ -20,7 +20,8 @@ L = model.build(tones, probe, control, N)
 rho = L.stationary(model.start(L, 30.0), model.S.gamma)
 rho = rho[0] if isinstance(rho, tuple) else rho
 here, there = MF.occupation(L, rho), MF.ground_populations(model, MF.internal_populations(L, rho))
-n, populations = published.chapter6([(t.name, t.f_MHz, t.q, t.direction, t.rabi0_MHz) for t in tones], s.B_G, trap.depth_MHz(), ratio, trap.lamb_dicke(), N=N)
+n, populations = published.chapter6([(t.name, t.f_MHz, t.q, t.direction, t.rabi0_MHz) for t in tones], s.B_G, trap.depth_MHz(), ratio, trap.lamb_dicke(), N=N,
+                                    apart_MHz=-trap.depth_MHz() * (structure.hyperfine_polarizability(2) - structure.hyperfine_polarizability(1)))
 report("the stationary <n> of chapter 6 with ten axial levels agrees with the independent code within 0.1 percent", abs(n / here - 1) < 1e-3, "%.4e against %.4e" % (n, here))
 gap = max(abs(populations[g] - there[g]) for g in there)
 report("and every population of the ground sublevels within 0.001", gap < 1e-3, "largest difference %.1e" % gap)

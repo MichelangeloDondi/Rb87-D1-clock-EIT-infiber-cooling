@@ -7,7 +7,8 @@ the lattice is the guided mode of core.trap. An atom at the distance r from the 
 
 with D the depth of the site, R(z) = z + z_R^2 / z the radius of the wavefronts and s(t) the displacement of the lattice, which the difference of the two frequencies sets.
 Gravity acts along -z. The atoms start in the molasses, at its temperature and in the antinodes of the lattice at rest, and those of negative energy are captured. The lattice then
-moves down and stops, so that every atom ends inside the fiber: at a constant acceleration up to the velocity v and with the same deceleration (ramp), or with a smooth start and a smooth stop (glide).
+moves down and stops, so that every atom ends inside the fiber: at a constant acceleration up to the velocity v and with the same deceleration (ramp), with a smooth start and a smooth stop (glide), or along
+one smooth curve (smooth).
 
 A reflection of one lattice beam, of the amplitude rho relative to the beam and with the phase alpha, beats with both beams. The square of the cosine in (1) gains
 
@@ -141,6 +142,14 @@ def glide(distance_um, v, start_us, stop_us):
     return s, end
 
 
+def smooth(distance_um, end_us):
+    """the displacement of the lattice s(t) (um, negative) and the end of the motion (us) along one polynomial of fifth order, whose velocity and acceleration vanish at both ends"""
+    def s(t):
+        x = min(max(t / end_us, 0.0), 1.0)
+        return -distance_um * x ** 3 * (10 - 15 * x + 6 * x ** 2)
+    return s, end_us
+
+
 def acceleration(pos, s, power_W, stray=None):
     x, y, z = pos.T
     r = np.sqrt(x * x + y * y) + 1e-9
@@ -155,7 +164,7 @@ def acceleration(pos, s, power_W, stray=None):
 
 
 def carry(pos, vel, motion, power_W=config.TRAP_POWER_W, hold_us=0.0, stray=None, watch=None, every=1000):
-    """the atoms after a motion of the lattice, s(t) and its end from ramp() or glide(), and a hold: positions, velocities, and whether each is trapped in the fiber. An atom is lost when its energy in
+    """the atoms after a motion of the lattice, s(t) and its end from ramp(), glide() or smooth(), and a hold: positions, velocities, and whether each is trapped in the fiber. An atom is lost when its energy in
     the frame of the lattice is positive, when it reaches the wall of the core inside the fiber, or when it stays above the tip. The power of each beam is a number or a function of s, and
     stray = (rho, alpha) a reflection of one beam (Eq. 2). watch(t, positions) is called every so many steps"""
     from . import cloud

@@ -2,7 +2,7 @@
 
     python run.py cases         the atoms captured from the molasses and carried into the fiber (core.transport), when one condition at a time leaves the design: the speed of the
                                 lattice, its acceleration, the power of its beams, the height and the temperature of the molasses
-    python run.py stray         results/stray.json      three motions of the lattice against the power that a stray reflection of one beam returns
+    python run.py stray         results/stray.json      four motions of the lattice against the power that a stray reflection of one beam returns
     python run.py paths         results/paths.json      the paths of a few atoms from the molasses into the core, for the first figure
     python run.py clouds        results/clouds.json     the clouds of core.clouds that start from the atoms carried in the design, in place of a thermal distribution
     python run.py headline      results/headline.json   the cloud of the design to build now from these atoms, for the first page
@@ -72,7 +72,8 @@ def _store(name, job):
 
 
 INSIDE_MM, SHAKEN = 6.0, 1000                                      # the place in the fiber where the stage stray stops the middle of the cloud, and the atoms of each of its cases
-MOTIONS = dict(slow=dict(speed=0.053, acceleration=53.0), design=dict(speed=1.0, acceleration=100.0), fast=dict(speed=0.7, start_us=1e4, stop_us=200.0))          # m/s, m/s^2 and us
+MOTIONS = dict(slow=dict(speed=0.053, acceleration=53.0), design=dict(speed=1.0, acceleration=100.0), smooth=dict(length_us=23671.4), fast=dict(speed=0.7, start_us=1e4, stop_us=200.0))
+                                                                   # m/s, m/s^2 and us. The smooth motion takes as long as the fast one
 REFLECTED, ALPHA = (0.0, 1e-5, 3e-5, 1e-4, 3e-4, 1e-3), 1.0        # the power of the reflection of one beam over that of the beam, and its phase
 LOADED_W = 2.0                                                     # of each beam at the molasses in the case whose power falls to that of the design on the way to the tip
 
@@ -80,6 +81,8 @@ LOADED_W = 2.0                                                     # of each bea
 def motion(name):
     """the displacement of the lattice and its end for one of MOTIONS"""
     q, L = MOTIONS[name], 1e3 * (DESIGN["height"] + INSIDE_MM)
+    if "length_us" in q:
+        return TP.smooth(L, q["length_us"])
     return TP.glide(L, q["speed"], q["start_us"], q["stop_us"]) if "start_us" in q else TP.ramp(L, q["speed"], 1e-6 * q["acceleration"])
 
 

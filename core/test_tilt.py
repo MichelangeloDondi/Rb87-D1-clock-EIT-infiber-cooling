@@ -190,8 +190,8 @@ for Bt, diagonal, hermitian, full in ((0.01, 5.19437e-03, 0.98, 4.863927e-03), (
         L = p.model.build(tones, probe, control, 6, parts=parts)
         n[parts], _ = stationary(L, p.model.start(L, 30.0))
     report("chapter 7 optimum with %g mG across the axis: stationary <n> (N = 6) with diagonal eliminated tones, with their off-diagonal light "
-           "shifts, and of the model" % (1e3 * Bt), abs(n["diagonal"] / diagonal - 1) < 2e-5 and abs(n["hermitian"] / n["diagonal"] - hermitian) < 5e-3
-           and abs(n["full"] / full - 1) < 2e-5, "%.6e against %.5e, factor %.4f against %.2f, %.6e against %.6e"
+           "shifts, and of the model" % (1e3 * Bt), abs(n["diagonal"] / diagonal - 1) < 3e-4 and abs(n["hermitian"] / n["diagonal"] - hermitian) < 5e-3
+           and abs(n["full"] / full - 1) < 3e-4, "%.6e against %.5e, factor %.4f against %.2f, %.6e against %.6e"
            % (n["diagonal"], diagonal, n["hermitian"] / n["diagonal"], hermitian, n["full"], full))
     held = p.held(p.coordinates(s), s.B_G)
     report("FieldProblem.held keeps the model and the transverse field of the problem", p.model.S.tilt > 0 and p.transverse_G == Bt
