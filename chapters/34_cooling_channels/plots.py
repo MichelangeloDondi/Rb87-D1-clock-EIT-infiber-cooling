@@ -103,9 +103,6 @@ def across_figure(d):
             c = all_of.get("%s %s" % (line, case))
             if c:
                 ax.plot(c["r_um"], c["cooling"], lw=style.DATA_PT + 0.3, **look)
-        c = all_of.get("%s F'2 one, without F' = 3" % line)
-        if c:
-            ax.plot(c["r_um"], c["cooling"], lw=1.2, color=style.OKABE_ITO["reddish_purple"], ls="-.", label="clock pair alone, without F′ = 3")
         ax.fill_between(s, 0.05, 0.05 * (60 / 0.05) ** (0.32 * w), color=style.LIGHT, alpha=0.45, lw=0, zorder=0, label="time of the atoms (arbitrary scale)")
         ax.set(yscale="log", ylim=(0.05, 90), xlim=(0, 18), xticks=range(0, 19, 6), xlabel="distance from the axis (µm)")
         ax.text(0.97, 0.95, "%s line" % line, transform=ax.transAxes, ha="right", va="top", fontsize=style.TICK_PT)
@@ -182,10 +179,9 @@ def page_values(d):
         j, k = int(np.argmax(np.where(near, both[1], 0.0))), int(np.argmax(np.where(near, 0.0, both[1])))
         v.update(r_one="%.1f" % one[0][i], axis_less="%.0f" % (one[1][i] / one[1][0]), r_near="%.1f" % both[0][j], r_far="%.1f" % both[0][k], rate_one="%.0f" % one[1][i], rate_near="%.0f" % both[1][j], rate_far="%.0f" % both[1][k],
                  between="%.1f" % both[1][j:k].min())
-    if "D2 F'2 one, without F' = 3" in a:
-        one, less = a["D2 F'2 one"], a["D2 F'2 one, without F' = 3"]
-        wide = np.array(one["r_um"])[np.array(one["cooling"]) > 0.25 * max(one["cooling"])]
-        v.update(r_d2="%.0f" % wide.max(), r_less="%.1f" % less["r_um"][int(np.argmax(less["cooling"]))], n_with=two(one["n"]), n_less=two(less["n"]))
+    if "D2 F'2 one" in a:
+        one = a["D2 F'2 one"]
+        v["r_d2"] = "%.0f" % np.array(one["r_um"])[np.array(one["cooling"]) > 0.25 * max(one["cooling"])].max()
     if "shifting" in d:                                                # tone_ with and bare_ without the shifting tone: <n> of the clouds, and of the estimate at 20 dB and with 14 partners, and the mean rates (1/ms)
         for case, q in d["shifting"]["87"].items():
             key = "%s_%s" % (case.split()[0].lower(), "clock" if "F'2" in case else "stretched")
@@ -249,7 +245,7 @@ def page_values(d):
             n = [r["core"][-1] for r in q[key]]
             v.update({"again_axis_" + word: two(n[0]), "again_edge_" + word: two(n[-1]), "again_most_" + word: two(max(n)), "again_least_" + word: two(min(n))})
         v["again_r"] = "%.0f" % q["no further tone"][-1]["r_um"]
-    if "paths" in d:                                                   # the light shifts of |2,+1> through F' = 3 by both tones on F = 2, and the estimate without each of these paths
+    if "paths" in d:                                                   # the light shifts of |2,+1> through F' = 3 by both tones on F = 2
         q = d["paths"]["87"]
         f = q["followed"]
         for line, g in f.items():
@@ -258,7 +254,7 @@ def page_values(d):
         if all("carrier" in g for g in f.values()):                    # the largest excitation on the carrier over that on the red sideband (percent) on both lines
             v["carrier_most"] = "%.1g" % (100 * max(max(g["carrier"]) for g in f.values()))
         v.update({"S_" + line.lower(): ("%.2f" % (f[line]["others_kHz"] / f[line]["axial_kHz"])).replace("-", "−") for line in f}, **{"rule_gap_" + line.lower(): "%.0f" % max(1, abs(np.subtract(g["closed_kHz"], g["whole_kHz"])).max()) for line, g in f.items()})
-        v.update({"f3_" + k: "%.0f" % abs(q["shifts_kHz"][n + ", F' = 3"]) for k, n in (("control", "control"), ("repumper", "F = 2 repumper"))}, **{"n_less_" + k: two(q["without"][k]["n"]) for k in ("control", "repumper")})
+        v.update({"f3_" + k: "%.0f" % abs(q["shifts_kHz"][n + ", F' = 3"]) for k, n in (("control", "control"), ("repumper", "F = 2 repumper"))})
     for line in ("D1", "D2"):                                          # the narrow resonance above the red sideband on the axis and at 14 um, its largest distance from it within 14 um, and both in its full width
         q = a.get("%s F'2 one" % line, {})
         if "resonance_kHz" in q:

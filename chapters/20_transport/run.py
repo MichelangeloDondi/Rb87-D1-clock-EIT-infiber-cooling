@@ -2,6 +2,7 @@
 
     python run.py cases         the atoms captured from the molasses and carried into the fiber (core.transport), when one condition at a time leaves the design: the speed of the
                                 lattice, its acceleration, the power of its beams, the height and the temperature of the molasses
+    python run.py stray         results/stray.json      three motions of the lattice against the power that a stray reflection of one beam returns
     python run.py paths         results/paths.json      the paths of a few atoms from the molasses into the core, for the first figure
     python run.py clouds        results/clouds.json     the clouds of core.clouds that start from the atoms carried in the design, in place of a thermal distribution
     python run.py headline      results/headline.json   the cloud of the design to build now from these atoms, for the first page
@@ -38,7 +39,7 @@ def _part(job):
     pos, vel, volume = TP.capture(COUNT // PARTS, H, SIGMA_UM, q["temperature"], P, k, q["loading"])
     start = TP.energies(pos, vel, 0.0, P)
     L = H + 3 * SIGMA_UM
-    p, v, ok, more = TP.carry(pos, vel, L, q["speed"], 1e-6 * q["acceleration"], P)
+    p, v, ok, more = TP.carry(pos, vel, TP.ramp(L, q["speed"], 1e-6 * q["acceleration"]), P)
     end = TP.energies(p, v, -L, P)
     return dict(height_um=pos[:, 2].tolist(), carried=ok.tolist(), radial=end["radial"].tolist(), axial=end["axial"].tolist(), followed=end["followed"].tolist(), volume=volume,
                 start_radial=start["kinetic"].tolist(), start_axial=start["axial"].tolist(), kinetic=end["kinetic"].tolist(), **more)
@@ -70,6 +71,51 @@ def _store(name, job):
     return keep.unit(UNITS, name, [job, COUNT, PARTS, SIGMA_UM], lambda: _part(job))
 
 
+INSIDE_MM, SHAKEN = 6.0, 1000                                      # the place in the fiber where the stage stray stops the middle of the cloud, and the atoms of each of its cases
+MOTIONS = dict(slow=dict(speed=0.053, acceleration=53.0), design=dict(speed=1.0, acceleration=100.0), fast=dict(speed=0.7, start_us=1e4, stop_us=200.0))          # m/s, m/s^2 and us
+REFLECTED, ALPHA = (0.0, 1e-5, 3e-5, 1e-4, 3e-4, 1e-3), 1.0        # the power of the reflection of one beam over that of the beam, and its phase
+LOADED_W = 2.0                                                     # of each beam at the molasses in the case whose power falls to that of the design on the way to the tip
+
+
+def motion(name):
+    """the displacement of the lattice and its end for one of MOTIONS"""
+    q, L = MOTIONS[name], 1e3 * (DESIGN["height"] + INSIDE_MM)
+    return TP.glide(L, q["speed"], q["start_us"], q["stop_us"]) if "start_us" in q else TP.ramp(L, q["speed"], 1e-6 * q["acceleration"])
+
+
+def _shaken(job):
+    """a part of the atoms that a motion carries while one beam is reflected: which of them arrive, and the axial level and the kinetic energy across the fiber (uK) of each"""
+    name, reflected, lowered, k = job
+    H, P = 1e3 * DESIGN["height"], DESIGN["power"]
+    power = (lambda s: float(np.interp(H + s, [0.0, H], [P, LOADED_W]))) if lowered else (lambda _: P)
+    pos, vel, volume = TP.capture(SHAKEN // PARTS, H, SIGMA_UM, DESIGN["temperature"], power(0.0), 100 + k, DESIGN["loading"])
+    s, end = motion(name)
+    p, v, ok, more = TP.carry(pos, vel, (s, end), power, 200.0, (np.sqrt(reflected), ALPHA) if reflected else None)
+    e, D, level = TP.energies(p, v, s(end), P), TP.depth(np.hypot(p[:, 0], p[:, 1]), p[:, 2], P)[0], np.full(len(ok), -1)
+    level[ok] = TP.quanta(e["axial"][ok], D[ok])
+    return dict(carried=ok.tolist(), level=level.tolist(), kinetic=np.round(e["kinetic"], 2).tolist(), volume=volume, **more)
+
+
+def stray():
+    """the atoms carried and their mean axial level against the power that a stray reflection of one lattice beam returns, for each of MOTIONS"""
+    jobs = [(name, R, False) for name in MOTIONS for R in REFLECTED] + [("fast", R, True) for R in (0.0, 1e-4)]
+    with Pool(WORKERS) as pool:
+        unit = lambda q, k: ("stray_%s_%g_%d_%d" % (q[0], q[1], q[2], k), [*q, k, MOTIONS[q[0]], DESIGN, INSIDE_MM, SHAKEN, ALPHA, LOADED_W])
+        waiting = [[pool.apply_async(_kept, (*unit(q, k), (*q, k))) for k in range(PARTS)] for q in jobs]
+        rows = []
+        for (name, R, lowered), parts in zip(jobs, waiting):
+            parts = [w.get() for w in parts]
+            ok, level, kinetic = (np.concatenate([np.asarray(p[key]) for p in parts]) for key in ("carried", "level", "kinetic"))
+            rows.append(dict(motion=name, reflected=R, lowered=lowered, captured=float(np.mean([p["volume"] for p in parts])) / ((2 * np.pi) ** 1.5 * SIGMA_UM ** 3), carried=float(ok.mean()), n=float(level[ok].mean()),
+                             sem=float(level[ok].std() / np.sqrt(ok.sum())), ground=float((level[ok] == 0).mean()), T_radial_uK=float(kinetic[ok].mean()), time_ms=1e-3 * motion(name)[1]))
+            print(rows[-1], flush=True)
+    O.save(RESULTS, "stray.json", dict(motions=MOTIONS, inside_mm=INSIDE_MM, atoms=SHAKEN, rows=rows))
+
+
+def _kept(name, key, job):
+    return keep.unit(UNITS, name, key, lambda: _shaken(job))
+
+
 PATHS = 40                                                         # atoms whose paths are stored
 
 
@@ -78,7 +124,7 @@ def paths():
     def compute():
         pos, vel, _ = TP.capture(PATHS, 1e3 * DESIGN["height"], SIGMA_UM, DESIGN["temperature"], DESIGN["power"], 99, DESIGN["loading"])
         seen = []
-        ok = TP.carry(pos, vel, 1e3 * DESIGN["height"] + 3 * SIGMA_UM, DESIGN["speed"], 1e-6 * DESIGN["acceleration"], DESIGN["power"], watch=lambda t, p: seen.append((t, p.copy())), every=150)[2]
+        ok = TP.carry(pos, vel, TP.ramp(1e3 * DESIGN["height"] + 3 * SIGMA_UM, DESIGN["speed"], 1e-6 * DESIGN["acceleration"]), DESIGN["power"], watch=lambda t, p: seen.append((t, p.copy())), every=150)[2]
         return dict(time_us=[round(t, 1) for t, _ in seen], height_um=np.round([p[:, 2] for _, p in seen], 1).T.tolist(), radius_um=np.round([np.hypot(p[:, 0], p[:, 1]) for _, p in seen], 2).T.tolist(),
                     carried=ok.tolist())
     O.save(RESULTS, "paths.json", keep.unit(UNITS, "paths", [DESIGN, PATHS], compute))
@@ -92,7 +138,7 @@ def _arrive(k):
     part of its classical action over hbar. The boundaries between the levels lie halfway between their energies"""
     L = 1e3 * DESIGN["height"] + 3 * SIGMA_UM
     pos, vel, _ = TP.capture(450, 1e3 * DESIGN["height"], SIGMA_UM, DESIGN["temperature"], DESIGN["power"], 1000 + k, DESIGN["loading"])
-    p, v, ok, _ = TP.carry(pos, vel, L, DESIGN["speed"], 1e-6 * DESIGN["acceleration"], DESIGN["power"])
+    p, v, ok, _ = TP.carry(pos, vel, TP.ramp(L, DESIGN["speed"], 1e-6 * DESIGN["acceleration"]), DESIGN["power"])
     p, v = p[ok], v[ok]
     axial = TP.energies(p, v, -L, DESIGN["power"])["axial"]
     E = M.levels_at(trap.profile(np.hypot(p[:, 0], p[:, 1])), EN.FAST["levels"])
@@ -138,7 +184,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%%s from %.0f/%.0f" % (start["T_radial_uK"], start["T_axial_uK"]), start="default", what="D2 line, second tone on the EOM, from the atoms carried into the core"))
 
 
-STAGES = dict(cases=cases, paths=paths, clouds=clouds, headline=headline)
+STAGES = dict(cases=cases, stray=stray, paths=paths, clouds=clouds, headline=headline)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

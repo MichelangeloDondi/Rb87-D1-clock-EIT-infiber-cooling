@@ -41,3 +41,15 @@ At <!--v:height-->7<!--/v--> mm the beams are <!--v:grow_load-->6.6<!--/v--> tim
 <!-- end cases -->
 
 *Table 20.1. The atoms captured per thousand of the molasses, the share of them that reaches the core, and their temperatures there. Every row after the first changes one condition of the design.*
+
+## C. The heating by a reflection
+
+The reflected light and the beam that it comes from add the potential −½Dρ cos(2kz + φ) to that of the moving lattice, with D the depth of a site and φ an arbitrary phase. An atom at the distance z′ from the bottom of its moving site feels the force
+
+```math
+F = -D \rho k \sin(2\pi\Delta\nu t + \varphi) \qquad (kz' \ll 1). \qquad (A2)
+```
+
+When its frequency passes that of the oscillator with the rate β, such a force transfers the energy πF₀²/4mβ on average over the phase, with F₀ = Dρk. The depth is D = mω_z²/2k². The energy over ħω_z is Eq. (20.2).
+
+The reflected light also beats with the other beam, which has the same direction. This changes the depth of every site by the factor 1 + ρ cos(2πΔνt + φ). In the trajectories of Fig. 20.3 this part alone loses no atoms ([validation](VALIDATION.md#b-the-trajectories)).

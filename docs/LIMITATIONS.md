@@ -116,7 +116,7 @@ Every atom starts in |1,−1⟩, one state of the clock pair, as after a complet
 
 ### The temperatures
 
-The atoms start in thermal distributions at a default of 200 µK radially and 30 µK axially. The temperature after the transport is not measured. Trajectories from the molasses into the core give about <!--v:tr_r-->100<!--/v--> and <!--v:tr_z-->17<!--/v--> µK ([chapter 20](../chapters/20_transport/README.md)), so that the default is conservative.
+The atoms start in thermal distributions at a default of 200 µK radially and 30 µK axially. The temperature after the transport is not measured. Trajectories from the molasses into the core give about <!--v:tr_r-->100<!--/v--> and <!--v:tr_z-->17<!--/v--> µK ([chapter 20](../chapters/20_transport/README.md)). The default is conservative if the lattice [moves fast](../chapters/20_transport/README.md#a-stray-reflection-of-a-lattice-beam).
 
 ## Effects omitted from the cooling models
 

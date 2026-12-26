@@ -4,7 +4,8 @@
 
 Fig. 20.1 (images/fig1_paths.png): the paths of atoms from the molasses into the core, and the energies that they carry there against the height at which they started.
 Fig. 20.2 (images/fig2_conditions.png): the temperatures in the core and the number of atoms against the height and the temperature of the molasses and the power of the lattice.
-Fig. 20.3 (images/fig3_clouds.png): the cooling of the atoms carried, beside that of the thermal cloud of the other chapters.
+Fig. 20.3 (images/fig3_stray.png): three motions of the lattice, and what arrives in the core against the power that a stray reflection of one beam returns.
+Fig. 20.4 (images/fig4_clouds.png): the cooling of the atoms carried, beside that of the thermal cloud of the other chapters.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
 """
@@ -21,7 +22,7 @@ import numpy as np                                                 # noqa: E402
 from scipy.ndimage import gaussian_filter1d                        # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
 import config                                                      # noqa: E402
-from core import cloud, figures, optimize as O, pages, style, transport as TP, trap          # noqa: E402
+from core import cloud, curves, figures, optimize as O, pages, style, transport as TP, trap          # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 20
@@ -145,6 +146,59 @@ def conditions_figure(d):
     figures.save(fig, IMAGES, "fig2_conditions", [])
 
 
+MOVED = {"slow": dict(color=style.OKABE_ITO["blue"], ls=style.DASHED, marker="s"), "design": dict(color=style.OKABE_ITO["vermilion"], ls=(0, (1, 1.2)), marker="^"), "fast": dict(color=style.OKABE_ITO["bluish_green"], ls="-", marker="o")}
+SAID = {"slow": "5.3 cm/s", "design": "1 m/s, slow stop", "fast": "0.7 m/s, fast stop"}
+
+
+def path_of(name, count=2000):
+    """a motion of the lattice as the height (mm) of the middle of the cloud, the difference of the frequencies of the two beams and the axial frequency of a site there (kHz)"""
+    s, end = run.motion(name)
+    t = np.linspace(0.0, end, count)
+    z = 1e3 * run.DESIGN["height"] + np.array([s(x) for x in t])
+    beat = 2 * np.abs(np.gradient(z, t)) / (config.TRAP_WAVELENGTH_NM * 1e-3) * 1e3
+    return 1e-3 * z, beat, trap.axial_frequency_kHz() * np.sqrt(TP.depth(np.zeros(count), z)[0] / trap.depth_uK())
+
+
+def stray_figure(d):
+    fig, axs = style.figure("two", 6.2, ncols=3)
+    ax, bx, cx = axs
+    for q, (x0, w) in zip(axs, ((0.080, 0.345), (0.505, 0.195), (0.795, 0.195))):
+        q.set_position([x0, 0.18, w, 0.66])
+    z, _, nu = path_of("fast")
+    ax.fill_between(z, nu, 2 * nu, color=style.LIGHT, alpha=0.55, lw=0, zorder=0)
+    ax.text(-3.0, 1.42 * trap.axial_frequency_kHz(), "axial frequency\nto its double", ha="center", va="center", fontsize=style.TEXT_MIN_PT, color=style.MUTED, linespacing=1.0)
+    for name, look in MOVED.items():
+        z, beat, _ = path_of(name)
+        ax.plot([z[0], *z, z[-1]], [1.0, *np.maximum(beat, 1.0), 1.0], color=look["color"], ls=look["ls"], lw=1.6, label=SAID[name])
+    ax.axvline(0.0, color=style.MUTED, lw=style.FRAME_PT)
+    for x, side, said in ((-0.35, "left", "in the fiber"), (0.35, "right", "above the tip")):
+        ax.text(x, 14, said, ha=side, va="bottom", fontsize=style.TEXT_MIN_PT, color=style.MUTED)
+    ax.set(xlim=(7.4, -6.4), ylim=(10, 3000), xticks=(6, 4, 2, 0, -2, -4, -6), xlabel="height of the cloud (mm)", ylabel="frequency difference (kHz)")
+    decimals(ax, 10, 100, 1000)
+    for a in (bx, cx):
+        a.set_xscale("log")
+    decimals(bx, 1, 2, 5, 10, 20)
+    zero = 0.35 * run.REFLECTED[1]                                 # the place of the case without a reflection on the logarithmic axis
+    for name, look in MOVED.items():
+        rows = sorted((r for r in d["stray"]["rows"] if r["motion"] == name and not r["lowered"]), key=lambda r: r["reflected"])
+        x, n, sem, kept = (np.array([r[k] for r in rows]) for k in ("reflected", "n", "sem", "carried"))
+        off = np.sqrt(np.maximum(kept * (1 - kept), 1e-3) / d["stray"]["atoms"])
+        for a, y, e, shape in ((bx, n, sem, "rising"), (cx, 100 * kept, 100 * off, "falling")):
+            curves.draw(a, x[1:], y[1:], e[1:], shape=shape, ms=3.8, lw=1.4, **look)
+            a.errorbar([zero], y[:1], yerr=e[:1], color=look["color"], marker=look["marker"], ms=3.8, ls="none", elinewidth=0.8)
+    for a in (bx, cx):
+        a.set(xlim=(0.6 * zero, 1.6 * run.REFLECTED[-1]), xlabel="reflected power")
+        a.xaxis.set_major_locator(style.plt.FixedLocator((zero, 1e-5, 1e-4, 1e-3)))
+        a.xaxis.set_major_formatter(style.plt.FixedFormatter(("0", "10⁻⁵", "10⁻⁴", "10⁻³")))
+        a.xaxis.set_minor_formatter(style.plt.NullFormatter())
+    bx.set(ylim=(0.6, 20), ylabel="⟨n⟩ in the core")
+    cx.set(ylim=(0, 104), ylabel="atoms in the core (%)")
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT, handlelength=2.6, columnspacing=2.0)
+    for a, letter, at in zip(axs, "abc", (-0.10, -0.22, -0.22)):
+        style.panel(a, letter, x=at, y=1.03)
+    figures.save(fig, IMAGES, "fig3_stray", [])
+
+
 def before():
     """the clouds of the other chapters from the thermal start at 200/30 uK (chapter 18)"""
     q = O.load(os.path.join(ROOT, "18_initial_temperature", "results"), "starts.json")["clouds"]
@@ -193,10 +247,10 @@ def clouds_figure(d):
                fontsize=style.TEXT_MIN_PT, handlelength=2.2, columnspacing=1.4)
     for a, letter in zip(axs, "abc"):
         style.panel(a, letter, x=-0.14, y=1.03)
-    figures.save(fig, IMAGES, "fig3_clouds", [])
+    figures.save(fig, IMAGES, "fig4_clouds", [])
 
 
-FIGURES = {"fig1_paths": (paths_figure, ("paths", "cases")), "fig2_conditions": (conditions_figure, ("cases",)), "fig3_clouds": (clouds_figure, ("cases", "clouds"))}
+FIGURES = {"fig1_paths": (paths_figure, ("paths", "cases")), "fig2_conditions": (conditions_figure, ("cases",)), "fig3_stray": (stray_figure, ("stray",)), "fig4_clouds": (clouds_figure, ("cases", "clouds"))}
 
 
 # the numbers of the pages ---------------------------------------------------------------------------------------------------------------------
@@ -225,7 +279,18 @@ def page_values(d):
              thermal_followed=whole(100 * cloud.left_out("default")["kept"]), carried_1e4=whole(100 * at(acceleration=1e4)["carried"]), start_r="%.1f" % q["start_radial_uK"],
              start_z="%.1f" % q["start_axial_uK"], grow_load="%.1f" % np.sqrt(1 + (1e3 * design["height"] / TP.ZR) ** 2), law_r=whole(ld["T_radial_uK"]), law_z=whole(ld["T_axial_uK"]))
     if at(acceleration=1e4)["carried"] > 0.03 or max(abs(at(speed=s)["T_radial_uK"] / q["T_radial_uK"] - 1) for s in run.SCANS["speed"]) > 0.1:
-        raise ValueError("the page states that the lattice may move at any speed and that 1e4 m/s^2 loses the atoms")
+        raise ValueError("the page states that a lattice of two perfect beams may move at any speed and that 1e4 m/s^2 loses the atoms")
+    if "stray" in d:
+        shaken = lambda name, R, lowered=False: next(r for r in d["stray"]["rows"] if (r["motion"], r["reflected"], r["lowered"]) == (name, R, lowered))
+        for name in run.MOTIONS:
+            for word, R in (("still", 0.0), ("weak", 1e-4), ("strong", 1e-3)):
+                r = shaken(name, R)
+                v.update({"%s_%s_carried" % (word, name): whole(100 * r["carried"]), "%s_%s_n" % (word, name): "%.1f" % r["n"], "%s_%s_T" % (word, name): "%.0f" % (10 * round(r["T_radial_uK"] / 10))})
+            v["ms_" + name] = whole(shaken(name, 0.0)["time_ms"])
+        z, beat, nu = path_of("slow")
+        r = shaken("fast", 0.0, True)
+        v.update(meets="%.0f" % z[int(np.argmin(abs(nu - beat[len(beat) // 2])))], beat_slow=whole(beat[len(beat) // 2]), beat_fast="%.2f" % (1e-3 * path_of("fast")[1].max()), shaken="{:,}".format(d["stray"]["atoms"]),
+                 lowered_more="%.1f" % (r["captured"] * r["carried"] / shaken("fast", 0.0)["captured"] / shaken("fast", 0.0)["carried"]), lowered_T="%.0f" % (10 * round(r["T_radial_uK"] / 10)), lowered_n="%.1f" % r["n"])
     if "clouds" in d:
         old = before()
         v.update(atoms="{:,}".format(d["clouds"]["atoms"]), n_start="%.1f" % d["clouds"]["n_start"])
@@ -252,7 +317,7 @@ def cases_block(d):
 
 
 def page_content():
-    d = load("cases", "paths", "clouds")
+    d = load("cases", "stray", "paths", "clouds")
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -261,7 +326,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("cases", "paths", "clouds")
+    d = load("cases", "stray", "paths", "clouds")
     for name, (draw, needs) in FIGURES.items():
         if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
             draw(d)

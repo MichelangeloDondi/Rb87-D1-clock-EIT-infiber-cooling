@@ -2,6 +2,18 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.2.1
+
+Chapter 20 adds a stray reflection of one lattice beam to the transport. Version 2.2.0 stated that the lattice may move at any speed. This holds for two perfect beams alone.
+
+With a reflected power of 10⁻⁴ a lattice at 5.3 cm/s brings 54 percent of the captured atoms into the core, at the mean axial occupation 7.8. A smooth start, 0.7 m/s and a stop within 0.2 ms bring 98 percent, at 1.0.
+
+![The frequency difference of the lattice beams for three motions, and what arrives in the core against the reflected power](chapters/20_transport/images/fig3_stray.png)
+
+*Three motions of the lattice with a stray reflection of one beam. [Chapter 20](chapters/20_transport/README.md#a-stray-reflection-of-a-lattice-beam) describes the figure.*
+
+Chapter 34 no longer sets the D2 line against an atom without the level F′ = 3, in which the light had been held. The D1 line with and without the shifting tone makes the same point with a real atom and every setting optimized (0.0049 against 0.015).
+
 ## 2.2.0
 
 Chapter 34 gives the light shift of a pair with which the narrow resonance follows the red sideband across the core (Eq. 34.2). The D1 line lacks this shift, and two changes supply it.

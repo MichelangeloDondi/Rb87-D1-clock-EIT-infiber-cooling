@@ -26,7 +26,7 @@ for name, f in (("depth", TP.depth), ("phase", TP.phase)):
 report("the depth on the axis is that of the lattice in the fiber and falls as the square of the radius above the tip",
        abs(TP.depth(np.zeros(1), np.array([-1.0]))[0][0] / trap.depth_uK() - 1) < 1e-9 and abs(TP.depth(np.zeros(1), np.array([7000.0]))[0][0] / trap.loading()["depth_uK"] - 1) < 0.03)
 pos, vel, _ = TP.capture(60, 7000.0, 200.0, 4.0, seed=3)
-end = TP.carry(pos, vel, 1e-3, 1e-6, 1e-6, hold_us=300.0)     # the lattice at rest
+end = TP.carry(pos, vel, TP.ramp(1e-3, 1e-6, 1e-6), hold_us=300.0)          # the lattice at rest
 energy = lambda p, v: 0.5 * TP.KIN * np.sum(v ** 2, axis=1) - TP.depth(np.hypot(p[:, 0], p[:, 1]), p[:, 2])[0] * np.cos(TP.phase(np.hypot(p[:, 0], p[:, 1]), p[:, 2])[0]) ** 2 + TP.G / TP.ACC * p[:, 2]
 change = np.abs(energy(end[0], end[1]) - energy(pos, vel))
 report("an atom keeps its energy in the lattice at rest", change.max() < 0.01 * trap.loading()["depth_uK"], "%.3f of %.1f uK at most" % (change.max(), trap.loading()["depth_uK"]))

@@ -285,42 +285,23 @@ def resonance(name, line, x, radii, wide=False):
 
 
 def _across(job):
-    """the rates across the core, with the couplings to the excited hyperfine levels off left out"""
-    from core import d1
+    """the rates across the core"""
     from core.level_rates import Estimate
-    name, line, x, off = job
-    d1.EXCITED_OFF = off
+    name, line, x = job
     e = Estimate(F.FreeProblem(SCHEMES[name], line), x, count=24)
-    d1.EXCITED_OFF = ()
     used = e.share.sum(0) > 0
-    more = resonance(name, line, x, e.radii[used]) if name == "F'2 one" and not off else {}
+    more = resonance(name, line, x, e.radii[used]) if name == "F'2 one" else {}
     return dict(more, r_um=e.radii[used].tolist(), cooling=(1e3 * e.down[used, 0]).tolist(), heating=(1e3 * e.up[used, 0]).tolist(), outside=e.after[used, 2].tolist(), back_us=e.after[used, 1].tolist(),
                 visited=(e.weights @ e.share)[used].tolist(), n=e.mean())
 
 
-WITHOUT = ", without F' = 3"
-
-
 def across(only=None):
     q = found(only)
-    jobs = {case: (case.split(" ", 1)[1], case.split()[0], r["x"], ()) for case, r in q.items()}
-    jobs.update({case + WITHOUT: jobs[case][:3] + ((3,),) for case in ("D2 F'2 one",) if case in jobs})
+    jobs = {case: (case.split(" ", 1)[1], case.split()[0], r["x"]) for case, r in q.items()}
     with Pool(min(WORKERS, len(jobs))) as pool:
         got = pool.map(_across, list(jobs.values()), chunksize=1)
     store("across.json", dict(zip(jobs, got)))
     print({c: round(g["n"], 4) for c, g in zip(jobs, got)}, flush=True)
-
-
-def _without(job):
-    """the estimate of the clock pair of the D2 line and its narrow resonance without some couplings of the upper ground level to F' = 3"""
-    from core import d1
-    from core.level_rates import Estimate
-    x, off = job
-    d1.COUPLINGS_OFF = off
-    try:
-        return dict(resonance("F'2 one", "D2", x, PATH_RADII), n=Estimate(F.FreeProblem(SCHEMES["F'2 one"], "D2"), x, count=24).mean())
-    finally:
-        d1.COUPLINGS_OFF = ()
 
 
 PATH_RADII = (0.0, 4.0, 8.0, 11.0, 14.0)
@@ -347,7 +328,6 @@ def _followed(line, scheme=None, x=None):
 
 def paths():
     """which tones act through F' = 3 on |2,+1>. The control is the only sigma- tone on F = 2 and the repumper the only sigma+ one, so that the excited sublevel names the tone"""
-    from core import structure
     x = found("D2 F'2 one")["D2 F'2 one"]["x"]
     p = F.FreeProblem(SCHEMES["F'2 one"], "D2")
     s, shifts = p.settings(x), {}
@@ -356,12 +336,8 @@ def paths():
         if g == p.scheme.control:
             key = "%s, F' = %d" % (tones[j].name, e[0])
             shifts[key] = shifts.get(key, 0.0) + 1e3 * abs(Om) ** 2 * D / (p.model.S.gamma ** 2 + 2 * abs(Om) ** 2 + 4 * D ** 2) / (2 * np.pi)
-    of = {q: tuple((g, (3, g[1] + q)) for g in structure.STATES if g[0] == 2) for q in (-1, 1)}
-    cases = {"whole atom": (), "control": of[-1], "repumper": of[1], "both": of[-1] + of[1]}
-    with Pool(min(WORKERS, len(cases))) as pool:
-        got = dict(zip(cases, pool.map(_without, [(x, off) for off in cases.values()], chunksize=1)))
-    store("paths.json", dict(shifts_kHz=shifts, r_um=list(PATH_RADII), without=got, followed={line: _followed(line) for line in ("D1", "D2")}))
-    print({k: round(v, 1) for k, v in shifts.items()}, {k: round(v["n"], 4) for k, v in got.items()}, flush=True)
+    store("paths.json", dict(shifts_kHz=shifts, r_um=list(PATH_RADII), followed={line: _followed(line) for line in ("D1", "D2")}))
+    print({k: round(v, 1) for k, v in shifts.items()}, flush=True)
 
 
 def _rates(job):

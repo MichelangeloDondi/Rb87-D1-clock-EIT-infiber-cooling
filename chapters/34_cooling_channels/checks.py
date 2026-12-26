@@ -27,8 +27,7 @@ a, b = c["D1 F'2 one"], c["D1 F'2 second"]
 report("the second probe cools the clock pair of the D1 line further, by more than three standard errors", a["n_window"] - b["n_window"] > 3 * np.hypot(a["sem_window"], b["sem_window"]), "%.4f and %.4f, +- %.4f" % (a["n_window"], b["n_window"], np.hypot(a["sem_window"], b["sem_window"])))
 q = d["across"]["87"]
 wide = lambda case: float(np.ptp(np.array(q[case]["r_um"])[np.array(q[case]["cooling"]) > 0.25 * max(q[case]["cooling"])]))
-with_, less = wide("D2 F'2 one"), wide("D2 F'2 one" + run.WITHOUT)
-report("without F' = 3 the light of the D2 line cools over less than half of the distances from the axis", less < 0.5 * with_, "above a quarter of the largest rate over %.1f um, and over %.1f um with F' = 3" % (less, with_))
+report("one channel of the D2 line cools over more than twice the distances of one of the D1 line", wide("D2 F'2 one") > 2 * wide("D1 F'2 one"), "above a quarter of the largest rate over %.1f and %.1f um" % (wide("D2 F'2 one"), wide("D1 F'2 one")))
 if "paths" in d:
     f = d["paths"]["87"]["followed"]
     gap = {line: float(np.abs(np.subtract(g["closed_kHz"], g["whole_kHz"])).max()) for line, g in f.items()}

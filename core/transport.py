@@ -7,7 +7,13 @@ the lattice is the guided mode of core.trap. An atom at the distance r from the 
 
 with D the depth of the site, R(z) = z + z_R^2 / z the radius of the wavefronts and s(t) the displacement of the lattice, which the difference of the two frequencies sets.
 Gravity acts along -z. The atoms start in the molasses, at its temperature and in the antinodes of the lattice at rest, and those of negative energy are captured. The lattice then
-moves down at the acceleration a up to the velocity v and stops with the same deceleration, so that every atom ends inside the fiber.
+moves down and stops, so that every atom ends inside the fiber: at a constant acceleration up to the velocity v and with the same deceleration (ramp), or with a smooth start and a smooth stop (glide).
+
+A reflection of one lattice beam, of the amplitude rho relative to the beam and with the phase alpha, beats with both beams. The square of the cosine in (1) gains
+
+    (rho / 2) [cos(2 theta - alpha) + cos(2 k s - alpha)].                                                                                        (2)
+
+The first term is a lattice at rest. In the moving sites it shakes the atoms at the difference of the two frequencies. The second one changes the depth of every site at this frequency.
 
 Lengths are in um, times in us, energies in uK (E / k_B), as in core.orbits: a speed of 1 um/us is 1 m/s."""
 import numpy as np
@@ -120,30 +126,50 @@ def ramp(distance_um, v, a):
     return s, end
 
 
-def acceleration(pos, s, power_W):
+def glide(distance_um, v, start_us, stop_us):
+    """the displacement of the lattice s(t) (um, negative) and the end of the motion (us): the speed rises to v (um/us) along half a cosine within start_us and falls to zero in the same way within stop_us"""
+    end = distance_um / v + 0.5 * (start_us + stop_us)
+    way = lambda t, T: 0.5 * v * (t - T / np.pi * np.sin(np.pi * t / T))          # within a start of the length T
+
+    def s(t):
+        t = min(max(t, 0.0), end)
+        if t < start_us:
+            return -way(t, start_us)
+        if t < end - stop_us:
+            return -(0.5 * v * start_us + v * (t - start_us))
+        return -(distance_um - way(end - t, stop_us))
+    return s, end
+
+
+def acceleration(pos, s, power_W, stray=None):
     x, y, z = pos.T
     r = np.sqrt(x * x + y * y) + 1e-9
     D, Dr, Dz = depth(r, z, power_W)
     th, tr, tz = phase(r, z)
     c, d = np.cos(th - K * s) ** 2, -np.sin(2 * (th - K * s))      # the square of the cosine and its derivative with the phase
+    if stray:                                                      # Eq. (2)
+        rho, alpha = stray
+        c, d = c + 0.5 * rho * (np.cos(2 * th - alpha) + np.cos(2 * K * s - alpha)), d - rho * np.sin(2 * th - alpha)
     fr, fz = Dr * c + D * d * tr, Dz * c + D * d * tz              # the force -dU/dr, -dU/dz (uK/um)
     return np.column_stack([ACC * fr * x / r, ACC * fr * y / r, ACC * fz - G])
 
 
-def carry(pos, vel, distance_um, v, a, power_W=config.TRAP_POWER_W, hold_us=0.0, watch=None, every=1000):
-    """the atoms after the ramp and a hold: positions, velocities, and whether each is trapped in the fiber. An atom is lost when its energy in the frame of the lattice is positive,
-    when it reaches the wall of the core inside the fiber, or when it stays above the tip. watch(t, positions) is called every so many steps"""
+def carry(pos, vel, motion, power_W=config.TRAP_POWER_W, hold_us=0.0, stray=None, watch=None, every=1000):
+    """the atoms after a motion of the lattice, s(t) and its end from ramp() or glide(), and a hold: positions, velocities, and whether each is trapped in the fiber. An atom is lost when its energy in
+    the frame of the lattice is positive, when it reaches the wall of the core inside the fiber, or when it stays above the tip. The power of each beam is a number or a function of s, and
+    stray = (rho, alpha) a reflection of one beam (Eq. 2). watch(t, positions) is called every so many steps"""
     from . import cloud
-    s, end = ramp(distance_um, v, a)
+    s, end = motion
+    power = power_W if callable(power_W) else (lambda _: power_W)
     pos, vel, wall = pos.copy(), vel.copy(), cloud.wall_radius_um()
     alive = np.ones(len(pos), bool)
-    t, acc, n = 0.0, acceleration(pos, 0.0, power_W), 0
+    t, acc, n = 0.0, acceleration(pos, 0.0, power(0.0), stray), 0
     while t < end + hold_us:
         if n % 200 == 0:                                           # the step follows the deepest site reached, and the atoms that hit the wall are taken out
             r = np.hypot(pos[:, 0], pos[:, 1])
-            alive &= ~((pos[:, 2] < 0) & (r > wall)) & (np.abs(vel).max(axis=1) < 20 + v)
+            alive &= ~((pos[:, 2] < 0) & (r > wall)) & (np.abs(vel).max(axis=1) < 21)
             low = max(float(pos[alive, 2].min()) if alive.any() else 0.0, 0.0)
-            wz = K * np.sqrt(2 * gaussian_depth_uK(power_W) / (1 + (max(low - 250.0, 0.0) / ZR) ** 2) * ACC)
+            wz = K * np.sqrt(2 * gaussian_depth_uK(power(s(t))) / (1 + (max(low - 250.0, 0.0) / ZR) ** 2) * ACC)
             dt = 2 * np.pi / wz / STEPS_PER_PERIOD
         if watch is not None and n % every == 0:
             watch(t, pos)
@@ -151,10 +177,10 @@ def carry(pos, vel, distance_um, v, a, power_W=config.TRAP_POWER_W, hold_us=0.0,
         vel += 0.5 * dt * acc
         pos += dt * vel
         t += dt
-        acc = acceleration(pos, s(t), power_W)
+        acc = acceleration(pos, s(t), power(s(t)), stray)
         vel += 0.5 * dt * acc
     r = np.hypot(pos[:, 0], pos[:, 1])
-    D = depth(r, pos[:, 2], power_W)[0]
+    D = depth(r, pos[:, 2], power(s(t)))[0]
     E = 0.5 * KIN * np.sum(vel ** 2, axis=1) - D * np.cos(phase(r, pos[:, 2])[0] - K * s(t)) ** 2
     return pos, vel, alive & (pos[:, 2] < 0) & (r < wall) & (E < 0), dict(time_us=t, steps=n)
 
@@ -173,3 +199,12 @@ def energies(pos, vel, s, power_W=config.TRAP_POWER_W):
     L = (pos[:, 0] * vel[:, 1] - pos[:, 1] * vel[:, 0])
     radial = kinetic + V(r)
     return dict(kinetic=kinetic, axial=axial, radial=radial, followed=(r < r_cut) & (radial < U) & (radial <= V(r_cut) + 0.5 * KIN * (L / r_cut) ** 2))
+
+
+def quanta(axial, D):
+    """the axial level of atoms of the energy axial (uK) above the bottom of a site of the depth D (uK): the integer part of the action of the motion over h. The action of a harmonic site is axial / nu, and
+    the anharmonic one is larger by (4 / pi) times the integral of cos^2(x) / (1 - m sin^2(x))^1/2 from 0 to pi / 2, with m = axial / D"""
+    axial, D = np.asarray(axial, float), np.asarray(D, float)
+    x, m = np.pi * (np.arange(200) + 0.5) / 400, np.clip(axial / D, 0.0, 1 - 1e-6)[..., None]
+    one = C.H / C.KB * 1e12 * K / (2 * np.pi) * np.sqrt(2 * D * ACC)                     # h nu (uK)
+    return np.floor(axial / one * 2 * np.mean(np.cos(x) ** 2 / np.sqrt(1 - m * np.sin(x) ** 2), axis=-1)).astype(int)

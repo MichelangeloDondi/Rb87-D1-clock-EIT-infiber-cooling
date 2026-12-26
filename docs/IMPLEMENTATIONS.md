@@ -34,7 +34,7 @@ The lattice at 1064 nm uses strong and cheap lasers and scatters 1.9 photons per
 
 With the light optimized in each lattice ⟨n⟩ of the clock pair falls from <!--v:lat_at_0.5_d2c-->0.015<!--/v--> at 1064 nm to <!--v:lat_nm_852_d2c-->0.011<!--/v--> at 852 nm for the same depth, which needs a third of the power there. It takes another laser, other dichroic mirrors and a fiber with low loss there.
 
-The two lattice beams can differ in frequency by some tens of kilohertz. The lattice then moves and carries the atoms from the molasses into the fiber ([chapter 20](../chapters/20_transport/README.md)). The same control lowers the lattice in free fall for the release of [chapter 40](../chapters/40_uses/README.md#release-and-interferometers).
+The two lattice beams can differ in frequency. The lattice then moves and carries the atoms from the molasses into the fiber. A difference of 1.3 MHz moves it at 0.7 m/s, which keeps the atoms cold when a surface reflects a small part of one beam ([chapter 20](../chapters/20_transport/README.md#a-stray-reflection-of-a-lattice-beam)). The same control lowers the lattice in free fall for the release of [chapter 40](../chapters/40_uses/README.md#release-and-interferometers).
 
 ## The fiber
 

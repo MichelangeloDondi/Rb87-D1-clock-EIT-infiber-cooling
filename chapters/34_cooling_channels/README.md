@@ -34,7 +34,7 @@ On the D2 line no further tone helps. With a second probe the search keeps the s
 
 ![The narrow resonance of the clock pair and the red sideband against the distance from the axis on both lines, and the cooling rate of each channel alone and of both](images/fig3_across.png)
 
-*__Fig. 34.3. The cooling across the core.__ (a) The red sideband of an atom and the narrow resonance of the clock pair on both lines, with its full width as a band. (b) The rate of cooling on the D1 line and (c) on the D2 line, for an atom in the dark state with n = 1. The dash-dotted line in (c) has the light of the clock pair and an atom without F′ = 3. The gray area shows where the atoms spend their time.*
+*__Fig. 34.3. The cooling across the core.__ (a) The red sideband of an atom and the narrow resonance of the clock pair on both lines, with its full width as a band. (b) The rate of cooling on the D1 line and (c) on the D2 line, for an atom in the dark state with n = 1. The gray area shows where the atoms spend their time.*
 
 On the D1 line one channel cools at one distance from the axis, <!--v:r_one-->7.8<!--/v--> µm (Fig. 34.3b). The rate on the axis is <!--v:axis_less-->23<!--/v--> times lower. With two channels the light cools at <!--v:r_near-->3.5<!--/v--> µm and at <!--v:r_far-->10.4<!--/v--> µm, on both sides of the distance of one channel. Each maximum is lower than that of one channel, and the two together act on more of the orbits. The atoms at the edge and those near the axis then both cool.
 
@@ -42,7 +42,7 @@ On the D2 line one channel already cools from the axis to <!--v:r_d2-->14<!--/v-
 
 The next hyperfine level makes this difference. F′ = 3 lies above the repumper on F = 2 and above the control. Both push |2,+1⟩ down through it, by <!--v:f3_repumper-->130<!--/v--> and <!--v:f3_control-->74<!--/v--> kHz on the axis, and the frequency of the probe makes up for these shifts there. Farther out the shifts fall while the frequency stays, which lifts the narrow resonance to the sideband.
 
-In an atom without F′ = 3 the same light cools near <!--v:r_less-->3.5<!--/v--> µm alone, and the estimate of ⟨n⟩ rises from <!--v:n_with-->0.011<!--/v--> to <!--v:n_less-->0.15<!--/v-->. The repumper has the larger part. The estimate is <!--v:n_less_repumper-->0.077<!--/v--> without its path through F′ = 3 and <!--v:n_less_control-->0.031<!--/v--> without that of the control.
+The D1 line has no level close above F′ = 2 that could add such a shift. A further tone can supply it there (Fig. 34.5).
 
 One formula holds for both lines ([Appendix B](APPENDIX.md#b-the-narrow-resonance-across-the-core)). Where the guided light has the share p(r) of its intensity on the axis the narrow resonance lies at the two-photon detuning
 

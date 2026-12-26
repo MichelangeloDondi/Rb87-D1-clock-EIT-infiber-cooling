@@ -8,6 +8,8 @@ The chapters before start from a thermal cloud in the core at an assumed tempera
 
 The atoms arrive at about <!--v:T_r-->100<!--/v--> µK across the fiber and <!--v:T_z-->17<!--/v--> µK along it, colder than the 200/30 µK of the other chapters. The lattice captures <!--v:captured-->2.2<!--/v--> per thousand of the molasses and carries <!--v:carried_100-->99<!--/v--> percent of these atoms into the core. From them the design to build now reaches ⟨n⟩ = <!--v:n_d2_tone-->0.027<!--/v--> and the stretched pair on the D2 line <!--v:n_d2_stretched-->0.0097<!--/v-->.
 
+A stray reflection of one lattice beam can heat the atoms on the way. If it returns 10⁻⁴ of the power, a lattice at 5.3 cm/s brings <!--v:weak_slow_carried-->54<!--/v--> percent of the captured atoms into the core. A lattice at 0.7 m/s that stops within 0.2 ms brings <!--v:weak_fast_carried-->98<!--/v--> percent, with the mean axial occupation <!--v:weak_fast_n-->1.0<!--/v-->.
+
 ## The moving lattice
 
 ![The paths of atoms from the molasses into the core, and their temperatures in the core against the height at which they start](images/fig1_paths.png)
@@ -24,7 +26,7 @@ with D the depth of the site, z_R the Rayleigh length and R(z) the radius of the
 
 The molasses is <!--v:height-->7<!--/v--> mm above the tip, at <!--v:T_mol-->4<!--/v--> µK and with an rms width of <!--v:sigma-->1.2<!--/v--> mm. The lattice holds the atoms of negative energy that the molasses has within its beams, and the molasses cools them there. The lattice then accelerates downward at <!--v:acceleration-->100<!--/v--> m/s² and brakes with the same value. Every atom ends in the fiber after <!--v:time-->20<!--/v--> ms.
 
-The lattice may move at any speed. Between 0.05 and 1 m/s neither the temperatures nor the number of atoms change. The shallow sites at the molasses limit the acceleration. At 1000 m/s² the lattice carries <!--v:carried_1000-->83<!--/v--> percent of the captured atoms, and at 10⁴ m/s² <!--v:carried_1e4-->1<!--/v--> percent.
+A lattice of two perfect beams may move at any speed. Between 0.05 and 1 m/s neither the temperatures nor the number of atoms change. The shallow sites at the molasses limit the acceleration. At 1000 m/s² the lattice carries <!--v:carried_1000-->83<!--/v--> percent of the captured atoms, and at 10⁴ m/s² <!--v:carried_1e4-->1<!--/v--> percent.
 
 ## The temperatures in the core
 
@@ -40,14 +42,42 @@ If the molasses cools the atoms along the lattice alone, they stay spread across
 
 The other chapters take 200/30 µK from a compression that keeps every atom. This is hotter than every case of Fig. 20.2 at 0.5 W per beam, so that their clouds are conservative.
 
+## A stray reflection of a lattice beam
+
+A window or the end of a fiber can reflect a small part of one lattice beam. The reflected light forms a lattice at rest with this beam. The moving sites pass it and shake the atoms at the frequency difference Δν of the two beams.
+
+Let ρ be the amplitude of the reflected light over that of the beam. When Δν passes the axial frequency ω_z/2π of a harmonic site, the mean axial occupation rises by ([Appendix C](APPENDIX.md#c-the-heating-by-a-reflection))
+
+```math
+\Delta\langle n\rangle = \frac{\pi \rho^2 m \omega_z^3}{16 \hbar k^2 \beta}, \qquad \beta = \left|\frac{\mathrm{d}}{\mathrm{d}t}(2\pi\Delta\nu - \omega_z)\right|. \qquad (20.2)
+```
+
+At twice the axial frequency the reflection modulates the curvature of the sites and heats the atoms again. Both passages have to be fast.
+
+![The frequency difference of the lattice beams along the way for three motions, and the occupation and the share of the atoms in the core against the reflected power](images/fig3_stray.png)
+
+*__Fig. 20.3. A stray reflection during the transport.__ (a) The frequency difference of the lattice beams against the height of the middle of the cloud, for three motions of the lattice. (b) The mean axial occupation of the atoms in the core and (c) the share of the captured atoms that arrive. The horizontal axis is the power of the reflection over that of the beam.*
+
+At 5.3 cm/s the frequency difference is <!--v:beat_slow-->100<!--/v--> kHz. This is the axial frequency <!--v:meets-->3<!--/v--> mm above the tip, and the lattice passes the resonance slowly (Fig. 20.3a). With a reflected power of 10⁻⁴ only <!--v:weak_slow_carried-->54<!--/v--> percent of the captured atoms arrive. Their mean occupation is <!--v:weak_slow_n-->7.8<!--/v-->, against <!--v:still_slow_n-->1.0<!--/v--> without a reflection.
+
+The design accelerates to 1 m/s and brakes inside the fiber at 100 m/s². The sites are deep there, and the passage is slow. At 10⁻⁴ it carries <!--v:weak_design_carried-->96<!--/v--> percent of the atoms and leaves them at <!--v:weak_design_n-->4.1<!--/v-->. At 10⁻³ it carries <!--v:strong_design_carried-->55<!--/v--> percent.
+
+A better motion starts smoothly within 10 ms and moves at 0.7 m/s, with a frequency difference of <!--v:beat_fast-->1.32<!--/v--> MHz. It stops smoothly within 0.2 ms, 6 mm inside the fiber. The atoms arrive after <!--v:ms_fast-->24<!--/v--> ms with ⟨n⟩ = <!--v:weak_fast_n-->1.0<!--/v--> at 10⁻⁴ and <!--v:strong_fast_n-->1.7<!--/v--> at 10⁻³. The frequency has to change in steps that are shorter than the axial period, as an experiment with a conveyor belt showed [1].
+
+More power at the molasses captures more atoms. If the power of each beam falls from 2 to 0.5 W on the way to the tip, <!--v:lowered_more-->2.7<!--/v--> times as many atoms arrive, at <!--v:lowered_T-->80<!--/v--> µK across the fiber.
+
 ## The cooling of the carried atoms
 
-![The radial energy of the carried atoms, their cooling and the mean axial occupation against that of the thermal cloud](images/fig3_clouds.png)
+![The radial energy of the carried atoms, their cooling and the mean axial occupation against that of the thermal cloud](images/fig4_clouds.png)
 
-*__Fig. 20.3. The cooling of the carried atoms.__ (a) Their radial energy over the depth of the trap in the core, beside that of the thermal cloud at 200/30 µK. (b) ⟨n⟩ of four clouds that start from them, at the settings of the design. (c) ⟨n⟩ between 7 and 10 ms from the carried atoms (filled) and from the thermal cloud (open).*
+*__Fig. 20.4. The cooling of the carried atoms.__ (a) Their radial energy over the depth of the trap in the core, beside that of the thermal cloud at 200/30 µK. (b) ⟨n⟩ of four clouds that start from them, at the settings of the design. (c) ⟨n⟩ between 7 and 10 ms from the carried atoms (filled) and from the thermal cloud (open).*
 
-The transport brings no atoms above the depth of the trap. Of the atoms in the core <!--v:followed-->98<!--/v--> percent belong to the population that the clouds of the other chapters follow, the bound atoms whose orbits stay inside the cut. In the thermal cloud at 200/30 µK this share is <!--v:thermal_followed-->52<!--/v--> percent (Fig. 20.3a).
+The transport brings no atoms above the depth of the trap. Of the atoms in the core <!--v:followed-->98<!--/v--> percent belong to the population that the clouds of the other chapters follow, the bound atoms whose orbits stay inside the cut. In the thermal cloud at 200/30 µK this share is <!--v:thermal_followed-->52<!--/v--> percent (Fig. 20.4a).
 
-From the carried atoms ⟨n⟩ of the design to build now is <!--v:n_d2_tone-->0.027<!--/v--> between 7 and 10 ms, the same as from the thermal cloud (Fig. 20.3c). On the D2 line the stretched pair reaches <!--v:n_d2_stretched-->0.0097<!--/v--> and on the D1 line <!--v:n_d1_stretched-->0.011<!--/v-->. Of all the atoms that leave the molasses in the lattice <!--v:ground_d2_tone-->96<!--/v--> percent end in the axial ground level with the design to build now, and <!--v:ground_d2_stretched-->98<!--/v--> percent with the stretched pair.
+From the carried atoms ⟨n⟩ of the design to build now is <!--v:n_d2_tone-->0.027<!--/v--> between 7 and 10 ms, the same as from the thermal cloud (Fig. 20.4c). On the D2 line the stretched pair reaches <!--v:n_d2_stretched-->0.0097<!--/v--> and on the D1 line <!--v:n_d1_stretched-->0.011<!--/v-->. Of all the atoms that leave the molasses in the lattice <!--v:ground_d2_tone-->96<!--/v--> percent end in the axial ground level with the design to build now, and <!--v:ground_d2_stretched-->98<!--/v--> percent with the stretched pair.
 
 The number and the temperature of the atoms in the core are therefore the first test of this chapter. The [appendix](APPENDIX.md) lists every case, and the [validation](VALIDATION.md) states what the trajectories leave out.
+
+## References
+
+1. G. T. Hickman and M. Saffman, Phys. Rev. A **101**, 063411 (2020).
