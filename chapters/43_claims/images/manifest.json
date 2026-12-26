@@ -1,0 +1,19 @@
+{
+ "fig1_velocities": {
+  "../results/mapping.json": "32e851405e37ad3d0e9b6883f9cc763ffd6bf8225ba2e6050eed8fb5cf5a3f5a",
+  "../results/pulse.json": "9bc18d1cce254606b08edbb244bc48219c9310497118693ba02856a1fecccdea"
+ },
+ "fig2_errors": {
+  "../results/known.json": "62f8170f9816b6f9a86d7fca0e8bb35ae7d50a8b92a9cb9bbed5ba876af6ba4f",
+  "../results/reading.json": "7b8eaa8e1447c974d93b36ef30a98ef7836d7e99891c0570b1dde128598c0f9f"
+ },
+ "fig3_estimators": {
+  "../results/estimators.json": "7a9f331c8552010e6b06cfbb8429d8f75360c54e063fe747400ddacfac5e850e"
+ },
+ "fig4_limits": {
+  "../results/limits.json": "ea0ef2177c56c004b1fc326dcec3aca47dd8ea51b063a9b3b105da06743f9c2f"
+ },
+ "fig5_order": {
+  "../results/order.json": "f7e74cb4aab160d2bf2f743acfce9e8840838d776981bcd7f6224319512b3b8f"
+ }
+}

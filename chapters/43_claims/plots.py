@@ -1,0 +1,224 @@
+"""The figures of chapter 43 and the generated numbers of its pages.
+
+Fig. 43.1 (images/fig1_velocities.png): the velocities of the atoms of each axial level after the lattice is lowered, and the swept pulse that counts the fast ones.
+Fig. 43.2 (images/fig2_errors.png): the reading of the velocities with errors of the pulse and of the ramp, for four clouds, without and with a known step of the lattice.
+Fig. 43.3 (images/fig3_estimators.png): the reading of five estimators over the true value in 64 apparatus.
+Fig. 43.4 (images/fig4_limits.png): the uncertainty of the share of the excited atoms from two measurements and from both.
+Fig. 43.5 (images/fig5_order.png): the error of a difference between two settings for five orders of the runs."""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+sys.path.insert(0, HERE)
+import numpy as np                                                 # noqa: E402
+from scipy.ndimage import gaussian_filter1d                        # noqa: E402
+from core import figures, optimize as O, pages, style              # noqa: E402
+import run                                                         # noqa: E402
+
+STEP_RAD = 0.2                             # the step of the lattice in the measurement
+IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
+FILES = ("mapping", "held", "pulse", "reading", "known", "estimators", "limits", "order")
+LEVEL = ((style.INK, "-"), (style.OKABE_ITO["vermilion"], "-"), (style.OKABE_ITO["blue"], style.DASHED), (style.OKABE_ITO["bluish_green"], style.DOTTED))
+CLOUDS = {"design to build now": (style.OKABE_ITO["blue"], "o"), "later settings": (style.OKABE_ITO["bluish_green"], "^"), "stretched pair with a program": (style.OKABE_ITO["vermilion"], "s"), "after ten cycles of pulses": (style.OKABE_ITO["reddish_purple"], "D")}
+two = lambda x: "%.*f" % (2 if x >= 0.095 else 3 if x >= 0.0095 else 4, x)
+
+
+def path(*names):
+    return [os.path.join(RESULTS, n + ".json") for n in names]
+
+
+def load():
+    return {n: O.load(RESULTS, n + ".json") for n in FILES if os.path.exists(os.path.join(RESULTS, n + ".json"))}
+
+
+def velocities_figure(d):
+    q, p = d["mapping"], d["pulse"]
+    fig, (ax, bx) = style.figure("two", 6.6, ncols=2)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.165, top=0.90, wspace=0.24)
+    edges = np.array(q["edges"])
+    centers, width = 0.5 * (edges[1:] + edges[:-1]), edges[1] - edges[0]
+    for n, (color, ls) in enumerate(LEVEL):
+        h = np.array(next(r["histogram"] for r in q["rows"] if (r["time_us"], r["T_uK"]) == (run.RAMP_US, 200.0))[n])
+        ax.plot(centers, gaussian_filter1d(h, 3.0, mode="reflect") / width, color=color, ls=ls, lw=style.DATA_PT, label="n = %d" % n)          # smooth over 0.075 recoils
+    ax.set(xlim=(0, 4.4), ylim=(0, 1.15), xlabel="axial speed (recoils of a lattice photon)", ylabel="share of the atoms per recoil")
+    ax.legend(loc="lower left", bbox_to_anchor=(0.05, 1.0), ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.0, handlelength=1.8)
+    for c, (color, ls), z in zip([c for c in p["curves"] if c["shift_kHz"] == 0.0], (LEVEL[0], LEVEL[2], (LEVEL[1][0], style.DOTTED)), (2.2, 2.4, 2.0)):
+        for k, moved in enumerate(c["moved"]):
+            bx.plot(p["v"], moved, color=color, ls=ls, lw=1.1, zorder=z, label="%.0f%% light" % (100 * c["power"]) if k == 0 else None)
+    for n in range(4):                                             # the zones of the levels
+        bx.axvspan(n, n + 1, color=style.LIGHT, alpha=0.45 if n % 2 == 0 else 0.0, lw=0, zorder=0)
+        bx.text(n + 0.5 if n else 0.5, 1.09, "n = %d" % n, ha="center", va="center", fontsize=style.TEXT_MIN_PT)
+    bx.set(xlim=(0, 4), ylim=(-0.02, 1.16), xlabel="axial speed (recoils of a lattice photon)", ylabel="share of the atoms counted")
+    bx.legend(loc="lower left", bbox_to_anchor=(0.05, 1.0), ncol=3, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.0, handlelength=1.8, title=None)
+    style.panel(ax, "a", x=0.0, y=1.02)
+    style.panel(bx, "b", x=0.0, y=1.02)
+    figures.save(fig, IMAGES, "fig1_velocities", path("mapping", "pulse"))
+
+
+WRONG = (("power 0.7", "30 percent less light"), ("power 0.85", "15 percent less light"), ("frequency +0.3 kHz", "frequency 0.3 kHz too high"), ("frequency -0.3 kHz", "frequency 0.3 kHz too low"), ("160 uK", "160 µK across the core"), ("240 uK", "240 µK across the core"))
+
+
+def errors_figure(d):
+    rows, steps = d["reading"]["rows"], [q for q in d["known"]["rows"] if q["step_rad"] == STEP_RAD]
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 6.6 * style.CM))
+    style.setup()
+    ax, bx = fig.add_axes([0.215, 0.18, 0.36, 0.66]), fig.add_axes([0.615, 0.18, 0.36, 0.66])
+    for a in (ax, bx):
+        for y in range(0, len(WRONG), 2):
+            a.axhspan(y - 0.5, y + 0.5, color=style.LIGHT, alpha=0.25, lw=0, zorder=0)
+        a.axvline(0, color=style.INK, lw=style.FRAME_PT, zorder=1)
+        a.set(xlabel="error of P(n ≥ 1) (percent)", ylim=(len(WRONG) - 0.5, -0.5), xlim=(-20, 20), yticks=[])
+        a.spines["left"].set_visible(False)
+    for r in rows:
+        color, marker = CLOUDS[r["cloud"]]
+        ax.plot([100 * (r["wrong"].get(k, 1.0) - 1) for k, _ in WRONG], np.arange(len(WRONG)), ls="none", marker=marker, ms=5, color=color, label=r["cloud"])
+        one = next(q["over"] for q in steps if q["cloud"] == r["cloud"])
+        bx.plot([100 * (one[k] - 1) for k, _ in WRONG], np.arange(len(WRONG)), ls="none", marker=marker, ms=5, color=color)
+    figures.row_names(ax, range(len(WRONG)), [q for _, q in WRONG])
+    ax.set_title("factor of the simulation", fontsize=style.TICK_PT)
+    bx.set_title("step of the lattice, no factor", fontsize=style.TICK_PT)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.0, handletextpad=0.2)
+    style.panel(ax, "a", x=0.0, y=1.02)
+    style.panel(bx, "b", x=0.0, y=1.02)
+    figures.save(fig, IMAGES, "fig2_errors", path("reading", "known"))
+
+
+ESTIMATORS = (("ratio of the sidebands", "ratio of the sidebands, ⟨n⟩"), ("train, <n>", "train of pulses, ⟨n⟩"), ("train, P1", "train of pulses, P(n ≥ 1)"), ("velocities, P1", "velocities, P(n ≥ 1)"), ("velocities with a step, P1", "velocities and a step, P(n ≥ 1)"), ("every atom", "addressed over all atoms, P(n ≥ 1)"))
+DESIGNS = (("D2 tone", "clock pair", style.OKABE_ITO["blue"], "s"), ("D2 stretched", "stretched pair", style.OKABE_ITO["vermilion"], "o"))
+
+
+def estimators_figure(d):
+    q, rng = d["estimators"]["over"], np.random.default_rng(3)
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 7.2 * style.CM))
+    style.setup()
+    ax = fig.add_axes([0.27, 0.165, 0.70, 0.74])
+    for y in range(0, len(ESTIMATORS), 2):
+        ax.axhspan(y - 0.5, y + 0.5, color=style.LIGHT, alpha=0.25, lw=0, zorder=0)
+    for k, (design, said, color, marker) in enumerate(DESIGNS):
+        for y, (name, _) in enumerate(ESTIMATORS):
+            x, at = np.array(q[design][name]), y - 0.2 + 0.4 * k
+            ax.plot(x, at + 0.09 * (rng.random(len(x)) - 0.5) * 2, ls="none", marker=marker, ms=2.6, color=color, alpha=0.35, mew=0)
+            low, mid, high = np.quantile(x, (0.16, 0.5, 0.84))
+            ax.plot([low, high], [at, at], color=color, lw=1.6, zorder=3)
+            ax.plot([mid], [at], marker=marker, ms=6, color=color, mec="white", mew=0.7, ls="none", zorder=4, label=said if y == 0 else None)
+    ax.axvline(1, color=style.INK, lw=style.FRAME_PT, zorder=1)
+    figures.row_names(ax, range(len(ESTIMATORS)), [s for _, s in ESTIMATORS])
+    ax.set(xlabel="reading over the true value", ylim=(len(ESTIMATORS) - 0.5, -0.5), xlim=(0.45, 1.35))
+    ax.spines["left"].set_visible(False)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=2, frameon=False, fontsize=style.TICK_PT, columnspacing=2.0)
+    figures.save(fig, IMAGES, "fig3_estimators", path("estimators"))
+
+
+def limits_figure(d):
+    q = d["limits"]
+    fig, axs = style.figure("two", 6.4, ncols=3, sharey=True)
+    fig.subplots_adjust(left=0.08, right=0.985, bottom=0.17, top=0.86, wspace=0.07)
+    shown = ("design to build now", "stretched pair with a program", "after ten cycles of pulses")
+    for ax, name, letter in zip(axs, shown, "abc"):
+        r = next(r for r in q["rows"] if r["cloud"] == name)
+        for key, said, color, ls in (("train", "train of pulses", style.OKABE_ITO["blue"], style.DASHED), ("speed", "velocities", style.OKABE_ITO["vermilion"], style.DOTTED), ("both", "both", style.INK, "-")):
+            ax.plot(q["atoms"], 100 * np.array(r[key]), color=color, ls=ls, label=said)
+        ax.set(xscale="log", yscale="log", xlabel="atoms", title="%s,\nP(n ≥ 1) = %s" % (name, two(r["P1"])), ylim=(1, 300))
+        ax.title.set_fontsize(style.TICK_PT)
+        ax.set_yticks([2, 5, 10, 20, 50, 100, 200], ["2", "5", "10", "20", "50", "100", "200"])
+        ax.yaxis.set_minor_formatter(style.plt.NullFormatter())
+        ax.axhline(100 / 1.645, color=style.MUTED, lw=0.7, ls=style.DASHED, zorder=0)
+        style.panel(ax, letter, x=0.0, y=1.02)
+    axs[0].set_ylabel("uncertainty of P(n ≥ 1) (percent)")
+    axs[0].legend(loc="upper right", frameon=False, fontsize=style.TEXT_MIN_PT)
+    figures.save(fig, IMAGES, "fig4_limits", path("limits"))
+
+
+KINDS = (("line", "a line over an hour", style.OKABE_ITO["blue"], "o"), ("walk", "a random walk", style.OKABE_ITO["bluish_green"], "^"), ("wave", "a wave of 20 minutes", style.OKABE_ITO["reddish_purple"], "D"), ("all", "all three", style.OKABE_ITO["vermilion"], "s"))
+
+
+def order_figure(d):
+    q = d["order"]
+    names = list(q["rms"]["all"])
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 5.6 * style.CM))
+    style.setup()
+    ax = fig.add_axes([0.235, 0.205, 0.70, 0.68])
+    for y in range(0, len(names), 2):
+        ax.axhspan(y - 0.5, y + 0.5, color=style.LIGHT, alpha=0.25, lw=0, zorder=0)
+    for k, (kind, said, color, marker) in enumerate(KINDS):
+        ax.plot([100 * q["rms"][kind][n] for n in names], np.arange(len(names)) + 0.14 * (k - 1.5), ls="none", marker=marker, ms=4.6, color=color, label=said)
+    ax.axvline(100 * q["rms"]["counting"][names[2]], color=style.INK, lw=style.FRAME_PT, zorder=1)
+    figures.row_names(ax, range(len(names)), names)
+    ax.set(xscale="log", xlabel="rms error of the difference of two settings (percent of ⟨n⟩)", ylim=(len(names) - 0.5, -0.5), xlim=(0.6, 8), xticks=[1, 2, 5], xticklabels=["1", "2", "5"])
+    ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
+    ax.spines["left"].set_visible(False)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=4, frameon=False, fontsize=style.TICK_PT, columnspacing=1.4, handletextpad=0.2)
+    figures.save(fig, IMAGES, "fig5_order", path("order"))
+
+
+# the numbers of the pages ---------------------------------------------------------------------------------------------------------------------------
+def page_values(d):
+    v = {}
+    if "pulse" in d:
+        low, high = d["pulse"]["curves"][0]["counted"]              # of the levels in the two windows
+        v.update(c0="%.2f" % (100 * low[0]), c1="%.0f" % (100 * low[1]), c2="%.0f" % (100 * high[2]))
+    if "mapping" in d:
+        q = {(r["time_us"], r["T_uK"]): r for r in d["mapping"]["rows"]}
+        one = q[run.RAMP_US, 200.0]["beyond"]
+        v.update(cross="%.1f" % (100 * one["1"][0]), leak="%.2f" % (100 * one["1.6"][0]), ramp_ms="%g" % (1e-3 * run.RAMP_US), axis_cross="%.1f" % (100 * q[run.RAMP_US, None]["beyond"]["1"][0]))
+        v.update({"leak_%g" % (1e-3 * t): "%.2f" % (100 * q[t, 200.0]["beyond"]["1.6"][0]) for t in run.RAMPS_US})
+        v.update({"axis_%g" % (1e-3 * t): "%.1f" % (100 * q[t, None]["beyond"]["1"][0]) for t in run.RAMPS_US})
+    if "held" in d:
+        q = {r["T_uK"]: r for r in d["held"]["rows"]}
+        v.update(held="%.0f" % (100 * q[200.0]["held"]), held_over="%.2f" % q[200.0]["over"], held_lo="%.2f" % min(r["over"] for r in q.values()), held_hi="%.2f" % max(r["over"] for r in q.values()), raised_leak="%.1f" % (100 * d["held"]["raised"]["beyond"]["1.6"][0]))
+    if "reading" in d:
+        q = {r["cloud"]: r for r in d["reading"]["rows"]}
+        a, b = q["design to build now"], q["after ten cycles of pulses"]
+        v.update(n_high=two(a["n"]), P_design=two(a["P1"]), shift_design="%.0f" % (100 * max(abs(a["wrong"][k] - a["over"]) for k in ("frequency +0.3 kHz", "frequency -0.3 kHz"))), shift_after="%.0f" % (100 * max(abs(b["wrong"][k] - b["over"]) for k in ("frequency +0.3 kHz", "frequency -0.3 kHz"))),
+                 shake_130=two(100 * a["shaken"]["-130"]), shake_120=two(100 * a["shaken"]["-120"]), leak_after="%.0f" % (100 * b["background"]))
+    if "known" in d:
+        one = next(q for q in d["known"]["rows"] if q["cloud"] == "design to build now" and q["step_rad"] == STEP_RAD)
+        w = one["over"]
+        last = next(q["over"] for q in d["known"]["rows"] if q["cloud"] == "after ten cycles of pulses" and q["step_rad"] == STEP_RAD)
+        v.update(step_after="%.0f" % (100 * max(abs(last[k] - last["exact"]) for k in ("frequency +0.3 kHz", "frequency -0.3 kHz"))))
+        v.update(step_rad="%g" % STEP_RAD, added="%.0f" % (100 * one["added"]), step_design="%.0f" % np.ceil(100 * max(abs(w[k] - 1) for k, _ in WRONG[:4])), step_T="%.0f" % (100 * max(abs(w[k] - w["exact"]) for k in ("160 uK", "240 uK"))))
+    if "estimators" in d:
+        for design, k in (("D2 tone", "clock"), ("D2 stretched", "stretched")):
+            for name, key in (("ratio of the sidebands", "ratio"), ("train, P1", "train"), ("velocities with a step, P1", "step"), ("every atom", "every")):
+                low, mid, high = np.quantile(d["estimators"]["over"][design][name], (0.16, 0.5, 0.84))
+                v.update({"est_%s_%s" % (key, k): "%.2f" % mid, "est_%s_width_%s" % (key, k): "%.0f" % (50 * (high - low) / mid)})
+    if "limits" in d:
+        q = d["limits"]
+        i, rows = int(np.argmin(np.abs(np.array(q["atoms"]) - 1e5))), {r["cloud"]: r for r in q["rows"]}
+        for name, k in (("design to build now", "design"), ("stretched pair with a program", "program"), ("after ten cycles of pulses", "after")):
+            v["both_" + k] = "%.0f" % (100 * rows[name]["both"][i])
+        a = rows["design to build now"]
+        v.update(clash="%.0f" % (196 * np.hypot(a["train"][i], a["speed"][i])), atoms_design="10⁵", atoms_after="10⁴", spread_design="%.0f" % (100 * rows["design to build now"]["spread"]), spread_after="%.0f" % (100 * rows["after ten cycles of pulses"]["spread"]), scattered="%.2f" % (100 * q["scattered"]))
+        b = rows["after ten cycles of pulses"]
+        assert b["P1"] * (1 + 1.645 * b["both"][int(np.argmin(np.abs(np.array(q["atoms"]) - 1e4)))]) < 0.005
+    if "order" in d:
+        q = d["order"]["rms"]
+        v.update(order_first="%.1f" % (100 * q["all"]["one setting after the other"]), order_noise="%.1f" % (100 * q["counting"]["in turn"]), order_random="%.1f" % (100 * q["all"]["at random"]))
+    light = {r["R"]: r["held"]["n_window"] for r in O.load(os.path.join(os.path.dirname(HERE), "16_light_powers", "results"), "light.json")["clouds"]["D2 tone"]}
+    design = next(r["n_window"] for r in O.load(os.path.join(os.path.dirname(HERE), "13_second_drive", "results"), "final.json")["lines"]["D2"]["rows"] if r["name"] == "second tone on the EOM")
+    v["returned_10"] = "%.0f" % (100 * (light[0.35] / design - 1) * np.log(0.9) / np.log(0.35 / 0.5))          # the rise of <n> with 10 percent less returned light, from that with 30 percent less
+    servo = O.load(os.path.join(os.path.dirname(HERE), "38_changing_light", "results"), "servo.json")
+    split = servo["knobs"]["split"]
+    far = [n / servo["exact"]["D2 clock 2"] for x, n in zip(split["offset"], split["n"]["D2 clock 2"]) if abs(x) == 20]
+    v["refute"] = "%.1f to %.1f" % (min(far), max(far))
+    return v
+
+
+def page_content():
+    values = page_values(load())
+    contents = lambda page: pages.contents_block(os.path.join(HERE, page))
+    return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values), "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=contents("APPENDIX.md")), values),
+                                 "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
+
+
+FIGURES = {"velocities": (velocities_figure, ("mapping", "pulse")), "errors": (errors_figure, ("reading", "known")), "estimators": (estimators_figure, ("estimators",)), "limits": (limits_figure, ("limits",)), "order": (order_figure, ("order",))}
+
+
+if __name__ == "__main__":
+    d = load()
+    for name, (make, needs) in FIGURES.items():
+        if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
+            make(d)
+    if not sys.argv[1:]:
+        pages.sync_all(HERE, page_content())

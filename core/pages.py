@@ -774,8 +774,8 @@ PARTS = (
      "A lattice for a memory, and what the cooled cloud is worth.",
      ("39_circular_lattice", "40_uses")),
     ("Part XIII. The experiment",
-     "The sequences of the control system, and the noise of a laboratory with what reduces it.",
-     ("41_sequences", "42_noise")),
+     "The sequences of the control system, the noise of a laboratory with what reduces it, and what a reading can claim.",
+     ("41_sequences", "42_noise", "43_claims")),
     ("Part XIV. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.",
      (("The other sidebands of the EOM", "modulator_sidebands"),)),
@@ -852,7 +852,7 @@ def chapters_block(root, planned_parts=False):
                 continue
             with open(os.path.join(places.folder(root, c), "README.md"), encoding="utf-8") as f:
                 links.append("[%s](%s/README.md)" % (f.readline().lstrip("# ").strip(), places.path(c)))
-        out += ["**%s.**%s" % (title, " " + intro if planned_parts else ""), "", " · ".join(links), ""]          # Fig. 17 of the README draws what each chapter adds
+        out += ["**%s.**%s" % (title, " " + intro if planned_parts else ""), "", " · ".join(links), ""]          # Fig. 18 of the README draws what each chapter adds
     return "\n".join(out).rstrip()
 
 
@@ -1435,6 +1435,10 @@ def headline_content(root):
             values.update({"seq_start_" + k: plain(middle[0]), "seq_tuned_" + k: plain(middle[2]), "seq_design_" + k: plain(tuned["designs"][design]["exact"])})
     if "42_noise" in places.numbered(root):
         values.update(noise_content(O.load(os.path.join(places.folder(root, "42_noise"), "results"), "bearing.json")))
+    if "43_claims" in places.numbered(root):
+        said = O.load(os.path.join(places.folder(root, "43_claims"), "results"), "limits.json")
+        k = int(np.argmin(np.abs(np.array(said["atoms"]) - 1e5)))
+        values.update({"claim_" + key: "%.0f" % (100 * next(q["both"][k] for q in said["rows"] if q["cloud"] == name)) for name, key in (("design to build now", "design"), ("after ten cycles of pulses", "after"))})
     if "38_changing_light" in places.numbered(root):
         q = O.load(os.path.join(places.folder(root, "38_changing_light"), "results"), "clouds.json")
         values.update({"program_" + k: plain(q["D2 " + k]["default, ramp"]["n_window"]) for k in ("clock", "stretched")})

@@ -1,0 +1,47 @@
+{
+ "runs": 240,
+ "cycle_s": 1.05,
+ "drifts": {
+  "line": 0.2,
+  "walk": 0.2,
+  "wave": 0.1
+ },
+ "noise": 0.06,
+ "rms": {
+  "counting": {
+   "one setting after the other": 0.007642091942007491,
+   "in blocks of ten": 0.007645115659357966,
+   "in turn": 0.007710675290479547,
+   "in turn, forth and back": 0.0076631269408568466,
+   "at random": 0.007877634549524377
+  },
+  "line": {
+   "one setting after the other": 0.01031687712885715,
+   "in blocks of ten": 0.007665376934411148,
+   "in turn": 0.007710784841309859,
+   "in turn, forth and back": 0.0076631269408568466,
+   "at random": 0.007887341927956712
+  },
+  "walk": {
+   "one setting after the other": 0.03099270260400918,
+   "in blocks of ten": 0.008057988060782922,
+   "in turn": 0.007715965283423628,
+   "in turn, forth and back": 0.0076676247413001684,
+   "at random": 0.008316828759233383
+  },
+  "wave": {
+   "one setting after the other": 0.045721027633085234,
+   "in blocks of ten": 0.008497077809693438,
+   "in turn": 0.007717478287601308,
+   "in turn, forth and back": 0.007663109544839099,
+   "at random": 0.008510441072579493
+  },
+  "all": {
+   "one setting after the other": 0.05546728322001864,
+   "in blocks of ten": 0.008896444464836915,
+   "in turn": 0.0077232974384946595,
+   "in turn, forth and back": 0.00766760800789887,
+   "at random": 0.008948554158380776
+  }
+ }
+}

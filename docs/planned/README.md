@@ -7,13 +7,13 @@
 <!-- begin planned_index -->
 **Part XIV. Additional coupling mechanisms.** From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.
 
-[43. The other sidebands of the EOM](43_modulator_sidebands.md)
+[44. The other sidebands of the EOM](44_modulator_sidebands.md)
 
 **Part XV. Engineering the light and the trap.** Each chapter changes one element of the apparatus, first the light and then the trap.
 
-[44. Flat profile of one cooling beam](44_flat_one_beam.md) · [45. Flat profiles of both cooling beams](45_flat_both_beams.md) · [46. Flat lattice](46_flat_lattice.md) · [47. Fiber with a 10 µm mode](47_fiber_10um.md)
+[45. Flat profile of one cooling beam](45_flat_one_beam.md) · [46. Flat profiles of both cooling beams](46_flat_both_beams.md) · [47. Flat lattice](47_flat_lattice.md) · [48. Fiber with a 10 µm mode](48_fiber_10um.md)
 
 **Part XVI. Alternative cooling schemes and subsequent manipulation.** Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.
 
-[48. Swapped roles of the control and the probe](48_swapped_roles.md) · [49. Cesium on the D1 line](49_cs.md) · [50. Delta-kick cooling](50_delta_kick.md) · [51. Comparison with free space and with other fiber experiments](51_comparisons.md)
+[49. Swapped roles of the control and the probe](49_swapped_roles.md) · [50. Cesium on the D1 line](50_cs.md) · [51. Delta-kick cooling](51_delta_kick.md) · [52. Comparison with free space and with other fiber experiments](52_comparisons.md)
 <!-- end planned_index -->

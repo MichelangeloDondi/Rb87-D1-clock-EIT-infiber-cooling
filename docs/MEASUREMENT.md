@@ -28,7 +28,7 @@ The microwave line |1,−1⟩ → |2,−1⟩ moves by −1.40 MHz/G and calibrat
 
 ### Axial state and survival
 
-The ratio of the Raman sidebands gives ⟨n⟩ ([Raman thermometry](../chapters/15_raman_thermometry/README.md)). The number of surviving atoms shows how much of an apparent cooling could come from the loss of hot atoms.
+The ratio of the Raman sidebands gives ⟨n⟩ with a factor from a model ([Raman thermometry](../chapters/15_raman_thermometry/README.md)). Two further measurements need no factor. A train of pulses counts every atom above the ground level ([chapter 35](../chapters/35_repeated_pulses/README.md)). The velocities after a slow lowering of the lattice give the same share, calibrated by a known step of the lattice ([chapter 43](../chapters/43_claims/README.md#a-known-step-of-the-lattice)). The number of surviving atoms shows how much of an apparent cooling could come from the loss of hot atoms.
 
 ### Radial extent of the cloud
 

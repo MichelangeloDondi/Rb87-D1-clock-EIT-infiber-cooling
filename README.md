@@ -90,11 +90,21 @@ A run takes <!--v:seq_run-->56<!--/v--> ms after the loading of the trap. The la
 
 The usual ratio of two Raman sidebands favors the atoms near the axis and so depends on the cooling itself. A train of sixteen cycles of pulses counts the atoms above the ground level alike at every distance from the axis. Three runs with this train give their share within a few percent ([chapter 35](chapters/35_repeated_pulses/README.md)). Every sequence is a table that a control system can read ([format](chapters/41_sequences/README.md#a-file-for-the-control-system)).
 
+## From a reading to a claim
+
+![The reading of five estimators over the true value in 64 simulated apparatus, for the clock pair and the stretched pair, and the share of excited atoms at the addressed sublevel over that of all the atoms](chapters/43_claims/images/fig3_estimators.png)
+
+*__Fig. 10. The bias and the spread of five estimators__ in 64 simulated apparatus with unknown properties. Each small symbol is one apparatus. The large symbols are medians, with bars that hold 68 percent.*
+
+A second measurement lowers the lattice within 2 ms, so that each axial level becomes a range of velocities. Swept Raman pulses count the atoms in two of these ranges. A known step of the lattice before it excites a known share of the atoms and calibrates the counts. This estimator and the train lie within 3 percent of the true share of excited atoms, without a factor from a model. The ratio of the sidebands reads 10 to 14 percent too low.
+
+With 10⁵ atoms both measurements together give this share for the design to build now within <!--v:claim_design-->3<!--/v--> percent, and one of 0.0020 within <!--v:claim_after-->24<!--/v--> percent. [Chapter 43](chapters/43_claims/README.md) also gives the order of the runs against drifts. For each claim of the experiment it states the number of atoms that it needs and the result that would refute it.
+
 ## Uses of the cooled cloud
 
 ![The gain of six uses of the cloud over the cloud as loaded, after the cooling and with a further step, and what limits each use then](chapters/40_uses/images/fig1_uses.png)
 
-*__Fig. 10. Six uses of the cooled cloud.__ The gain over the cloud as loaded, with the values themselves, after 10 ms of cooling with one laser and with one further step.*
+*__Fig. 11. Six uses of the cooled cloud.__ The gain over the cloud as loaded, with the values themselves, after 10 ms of cooling with one laser and with one further step.*
 
 A slow release of the cooled atoms leaves <!--v:use_T_low-->77<!--/v--> nK along the fiber. A pulse of an atom interferometer then moves <!--v:use_moved-->93<!--/v--> percent of the atoms on the axis. The atoms also sense the noise of the light that holds them ([chapter 40](chapters/40_uses/README.md)).
 
@@ -107,33 +117,33 @@ A memory for light depends on the motion across the core, which this cooling lea
 [The apparatus](docs/APPARATUS.md) describes the trap, the fiber and the analysis of these images.
 
 <details>
-<summary><b>The trap, the fiber face and the guided light (Figs. 11 to 16)</b></summary>
+<summary><b>The trap, the fiber face and the guided light (Figs. 12 to 17)</b></summary>
 
 ![The magneto-optical trap through a viewport of the vacuum chamber](images/apparatus/mot_chamber_viewport.jpg)
 
-*__Fig. 11. The magneto-optical trap, through a viewport of the vacuum chamber.__ The thin straight line is a resonant 780 nm beam focused on the trap. It marked the axis on which the photodiode that monitors the trap and its collection lens were aligned.*
+*__Fig. 12. The magneto-optical trap, through a viewport of the vacuum chamber.__ The thin straight line is a resonant 780 nm beam focused on the trap. It marked the axis on which the photodiode that monitors the trap and its collection lens were aligned.*
 
 ![The fiber face, under my microscope and a second camera](images/apparatus/fiber_face.png)
 
-*__Fig. 12. The fiber face.__ (a) Guided 1064 nm light in the test fiber of Fig. 13 under my microscope. (b) The core under a second camera ([processing](docs/APPARATUS.md#independent-imaging-of-the-test-fiber)). (c) The core in LED light under my microscope ([dimensions](docs/APPARATUS.md#the-guided-mode)).*
+*__Fig. 13. The fiber face.__ (a) Guided 1064 nm light in the test fiber of Fig. 14 under my microscope. (b) The core under a second camera ([processing](docs/APPARATUS.md#independent-imaging-of-the-test-fiber)). (c) The core in LED light under my microscope ([dimensions](docs/APPARATUS.md#the-guided-mode)).*
 
-The fiber in the vacuum chamber is about 1.5 m long. I designed and characterized the coupling at both of its ends and aligned it under a horizontal microscope of about 40× magnification, with the transmitted power read in real time. Its transmission includes the coupling at both ends, so that it does not locate the loss ([guided mode](docs/APPARATUS.md#the-guided-mode)). I photographed the light of the test fiber with the laser set to 6.5 W (Figs. 13 and 14) and to 10 W (Figs. 15 and 16). The power in the fiber was much lower, so that the camera did not saturate.
+The fiber in the vacuum chamber is about 1.5 m long. I designed and characterized the coupling at both of its ends and aligned it under a horizontal microscope of about 40× magnification, with the transmitted power read in real time. Its transmission includes the coupling at both ends, so that it does not locate the loss ([guided mode](docs/APPARATUS.md#the-guided-mode)). I photographed the light of the test fiber with the laser set to 6.5 W (Figs. 14 and 15) and to 10 W (Figs. 16 and 17). The power in the fiber was much lower, so that the camera did not saturate.
 
 ![The guided 1064 nm light, against a Gaussian and a rounded hexagonal mode, with the residuals of both fits](images/apparatus/profiles/6.5W__20_3d.png)
 
-*__Fig. 13. The guided 1064 nm light at 96 to 97 percent transmission, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ The photograph (a to c), the two fits (d and e) and their residuals (f and g) ([details](docs/APPARATUS.md#transverse-intensity-profile)).*
+*__Fig. 14. The guided 1064 nm light at 96 to 97 percent transmission, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ The photograph (a to c), the two fits (d and e) and their residuals (f and g) ([details](docs/APPARATUS.md#transverse-intensity-profile)).*
 
 ![The profile of the guided light along six cuts, with the laser at 6.5 W](images/apparatus/profiles/6.5W__20.png)
 
-*__Fig. 14. The guided light along six cuts, with the laser at 6.5 W.__ (a) The fitted hexagons and the cuts. (b to i) The residuals and the intensity along each cut.*
+*__Fig. 15. The guided light along six cuts, with the laser at 6.5 W.__ (a) The fitted hexagons and the cuts. (b to i) The residuals and the intensity along each cut.*
 
 ![The guided light with the laser at 10 W, in three dimensions](images/apparatus/profiles/10W__3_3d.png)
 
-*__Fig. 15. The guided light with the laser at 10 W, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ As Fig. 13.*
+*__Fig. 16. The guided light with the laser at 10 W, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ As Fig. 14.*
 
 ![The profile of the guided light along six cuts, with the laser at 10 W](images/apparatus/profiles/10W__3.png)
 
-*__Fig. 16. The guided light along six cuts, with the laser at 10 W.__ As Fig. 14.*
+*__Fig. 17. The guided light along six cuts, with the laser at 10 W.__ As Fig. 15.*
 
 </details>
 
@@ -146,14 +156,14 @@ The fiber in the vacuum chamber is about 1.5 m long. I designed and characterize
 
 ## Chapters
 
-The theory and <!--v:done_count-->forty-two<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again. [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move.
+The theory and <!--v:done_count-->forty-three<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again. [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move.
 
 <details>
-<summary><b>The chapters by part (Fig. 17)</b></summary>
+<summary><b>The chapters by part (Fig. 18)</b></summary>
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](images/chapters.png)
 
-*__Fig. 17. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK. A card names any other condition, such as a start at 400/60 µK or one percent of the light in LP₀₂.*
+*__Fig. 18. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK. A card names any other condition, such as a start at 400/60 µK or one percent of the light in LP₀₂.*
 
 <!-- begin chapters -->
 **Part I. EIT cooling of one atom on the fiber axis.**
@@ -206,7 +216,7 @@ The theory and <!--v:done_count-->forty-two<!--/v--> chapters are done. Each cha
 
 **Part XIII. The experiment.**
 
-[41. The sequences of the experiment](chapters/41_sequences/README.md) · [42. Noise and its mitigation](chapters/42_noise/README.md)
+[41. The sequences of the experiment](chapters/41_sequences/README.md) · [42. Noise and its mitigation](chapters/42_noise/README.md) · [43. From a reading to a claim](chapters/43_claims/README.md)
 <!-- end chapters -->
 
 </details>
@@ -239,7 +249,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 2.4.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 2.5.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

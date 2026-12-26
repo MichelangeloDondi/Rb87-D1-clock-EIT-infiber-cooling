@@ -1,4 +1,4 @@
-# 48. Swapped roles of the control and the probe
+# 49. Swapped roles of the control and the probe
 
 [← All chapters](../../README.md#chapters) · [Index](../INDEX.md) · [Planned chapters](README.md)
 

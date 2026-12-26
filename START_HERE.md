@@ -6,7 +6,7 @@ This guide shows how to read the study, run it and change it. It assumes familia
 
 <img src="images/chapters.png" alt="The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum" width="760">
 
-*__README, Fig. 17. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK.*
+*__README, Fig. 18. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK.*
 
 1. The [README](README.md) gives the designs, the apparatus and the results.
 2. The [theory](theory/README.md) derives EIT sideband cooling step by step, from the two-level atom to the D1 line of ⁸⁷Rb. It is written as a course.
@@ -17,7 +17,7 @@ This guide shows how to read the study, run it and change it. It assumes familia
 7. Chapters [15](chapters/15_raman_thermometry/README.md) and [35](chapters/35_repeated_pulses/README.md) measure the result with Raman pulses. Chapters [16](chapters/16_light_powers/README.md) to [30](chapters/30_thermometry_claims/README.md) change one condition of the apparatus each, and [chapter 31](chapters/31_rubidium85/README.md) the isotope.
 8. Chapters [32](chapters/32_free_tones/README.md) to [34](chapters/34_cooling_channels/README.md) give every tone its own frequency and power. [Chapter 36](chapters/36_raman_cooling/README.md) cools with Raman pulses, and [chapter 37](chapters/37_best_scheme/README.md) compares both methods. [Chapter 38](chapters/38_changing_light/README.md) lets the light change during the cooling, and [chapter 39](chapters/39_circular_lattice/README.md) gives the lattice circular light.
 9. [Chapter 40](chapters/40_uses/README.md) computes what the cooled cloud is worth for six uses. [Applications](docs/APPLICATIONS.md) and [implementations](docs/IMPLEMENTATIONS.md) set it beside published work.
-10. [Chapter 41](chapters/41_sequences/README.md) puts every part into the order of a run, from the trap to the last count. Its tables can go to a control system. [Chapter 42](chapters/42_noise/README.md) gives the noise that each scheme bears and the techniques that reduce it.
+10. [Chapter 41](chapters/41_sequences/README.md) puts every part into the order of a run, from the trap to the last count. Its tables can go to a control system. [Chapter 42](chapters/42_noise/README.md) gives the noise that each scheme bears and the techniques that reduce it. [Chapter 43](chapters/43_claims/README.md) leads from the counts to the claims.
 11. The pages of [`docs/`](docs/README.md) hold the apparatus, the limitations and the thermometry. The [planned chapters](docs/planned/README.md) state the open questions.
 
 ## Chapter structure

@@ -2,6 +2,14 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.5.0
+
+Chapter 43 leads from the counts to the claims. A second measurement reads the axial levels from the velocities of the atoms after the lattice is lowered. A known step of the lattice calibrates it in the experiment. The chapter compares five estimators in 64 apparatus with unknown properties and gives the order of the runs against drifts. For each claim it states the number of atoms that it needs.
+
+![The reading of five estimators over the true value in 64 simulated apparatus](chapters/43_claims/images/fig3_estimators.png)
+
+*The bias and the spread of five estimators in 64 simulated apparatus, for the clock pair and the stretched pair.*
+
 ## 2.4.0
 
 Chapter 42 compares ten kinds of noise by the amplitude that raises ⟨n⟩ by half, and computes the techniques against them. A trigger at the best phase of the mains doubles the field at 50 Hz that the stretched pair bears. A coil that cancels nine tenths of it keeps ⟨n⟩ at 0.0047 in 100 mG. One laser for both lattice beams, over paths equal within 1.2 m, keeps their relative phase below the noise that warms the atoms.
