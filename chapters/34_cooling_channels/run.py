@@ -6,12 +6,24 @@
     python run.py conditions results/conditions.json one and two channels searched again in light of 20 dB and in a field that scatters, and their clouds
     python run.py across     results/across.json    the rates of cooling and heating against the distance from the axis with one and with more channels
     python run.py paths      results/paths.json    what the level F' = 3 of the D2 line does for one channel: the light shifts of the control sublevel by each tone and level, and the estimate without them
+    python run.py shifting   results/shifting.json one channel without and with a tone far below resonance that shifts the two sublevels apart: searches for one atom, at 20 dB and in a dense cloud, rates and clouds
+    python run.py followed   results/followed.json the narrow resonance with this tone across the core, its light shifts and its power
+    python run.py toned      results/toned.json   the clock pair of the D1 line with this tone from three starts, in impure light, in a field that scatters and in dense clouds
+    python run.py toned_field  results/toned_field.json  the estimate of this pair with an error of the field, at the settings of one atom in pure light
+    python run.py asked      results/asked.json    the shift S of Eq. (34.1) in every light that chapter 14 has optimized, and the terms that Eq. (34.2) needs
+    python run.py wide       results/wide.json     the clock pair in cooling light much wider than the lattice, against the detuning of the control
+    python run.py still      results/still.json    the same on the D1 line while the lattice leaves the line unshifted
+    python run.py nearer     the same file, with the tone also searched from other detunings
+    python run.py place      results/place.json    the same against the detuning of the tone, with its power searched
+    python run.py strength   results/strength.json the estimate of this pair against the shift S of Eq. (34.1), which the power of the tone sets, with every other setting searched at each power
+    python run.py again      results/again.json    the clock pair of the D1 line without and with this tone, held at eight distances from the axis, in core.d1 and in the independent core.product_states
     python run.py field      results/field.json     the estimate against an error of the field for each number of channels
     python run.py elsewhere  results/elsewhere.json the estimate of every case from the hottest start and in clouds with several atoms in a site, with settings searched for each
     python run.py headline   results/headline.json  the cloud of the D1 line with a second probe, for the first page
 
 The isotope is a value of config.py, set here before core is loaded: RUN_ISOTOPE = 85 or 87 (default). A stage runs for some cases as search:D1, whose names begin so. Every part is stored in units/
 and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 8)."""
+import json
 import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -19,6 +31,7 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import subprocess
 import sys
 import time
+from dataclasses import replace
 from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,6 +40,8 @@ import numpy as np                                                 # noqa: E402
 import config                                                      # noqa: E402
 ISOTOPE = os.environ.get("RUN_ISOTOPE", "87")
 config.ISOTOPE = int(ISOTOPE)
+from core import lattices                                          # noqa: E402
+lattices.enter(config)
 from core import ensemble as EN, free as F, keep, optimize as O    # noqa: E402
 from core.level_rates import RADII                                 # noqa: E402
 
@@ -248,23 +263,25 @@ def sideband(radii):
     return np.array([1e3 * np.diff(motion.Lattice(config.TRAP_POWER_W * q).energies(2))[0] / (2 * np.pi) for q in np.atleast_1d(trap.profile(np.asarray(radii, float)))])
 
 
-def resonance(name, line, x, radii):
-    """how far (kHz) the narrow resonance of a pair with one channel stands above the red sideband at the distances radii, and its full width at half maximum: the maximum of the spectrum of a weak probe
-    (core.spectrum). The probe and the control act together on the shared excited sublevels, and every other coupling of the two sublevels is a light shift and a loss"""
+def resonance(name, line, x, radii, wide=False):
+    """how far (kHz) the narrow resonance of a pair with one channel stands above the red sideband at the distances radii, its full width at half maximum, and the excitation on the carrier over that on the red sideband: from
+    the spectrum of a weak probe (core.spectrum). The probe and the control act together on the shared excited sublevels, and every other coupling of the two sublevels is a light shift and a loss. wide light is as strong everywhere
+    as on the axis"""
     from dataclasses import replace
     from types import SimpleNamespace
     from core import d1, motion, spectrum, trap
     s = SCHEMES.get(name, name)                                    # the name of a case, or a scheme itself
     p = F.FreeProblem(s, line)
     tones, probe, control = p.settings(x).tones(p.model)
-    at, width = [], []
+    at, width, carrier = [], [], []
     for q in np.atleast_1d(trap.profile(np.asarray(radii, float))):
         model = d1.CoherentModel(d1.Structure(x[4], p.U_MHz * q, 0.0, line, p.tensor), block=p.blocks_spec[0], extra_blocks=p.blocks_spec[1:])
-        here = [replace(t, rabi0_MHz=t.rabi0_MHz * np.sqrt(q)) for t in tones]
+        here = [replace(t, rabi0_MHz=t.rabi0_MHz * (1.0 if wide else np.sqrt(q))) for t in tones]
         f = spectrum.d1(SimpleNamespace(model=model, motion=motion.Lattice(config.TRAP_POWER_W * q)), SimpleNamespace(tones=lambda _: (here, probe, control)))
         at.append(1e3 * (f.peak()[0] - f.sideband) / (2 * np.pi))
         width.append(1e3 * f.narrow()[1] / (2 * np.pi))
-    return dict(resonance_kHz=at, width_kHz=width)
+        carrier.append(float(np.divide(*f.spectrum([0.0, f.sideband]))))
+    return dict(resonance_kHz=at, width_kHz=width, carrier=carrier)
 
 
 def _across(job):
@@ -309,11 +326,11 @@ def _without(job):
 PATH_RADII = (0.0, 4.0, 8.0, 11.0, 14.0)
 
 
-def _followed(line):
-    """the terms of Eq. (34.1) for the clock pair of a line at the settings of one channel, and the narrow resonance from it and from the spectrum at the distances PATH_RADII"""
+def _followed(line, scheme=None, x=None):
+    """the terms of Eq. (34.1) for the clock pair of a line, with one channel at its settings or in another scheme at the settings x, and the narrow resonance from it and from the spectrum at the distances PATH_RADII"""
     from core import trap
-    x = found(line + " F'2 one")[line + " F'2 one"]["x"]
-    p = F.FreeProblem(SCHEMES["F'2 one"], line)
+    scheme, x = scheme or SCHEMES["F'2 one"], found(line + " F'2 one")[line + " F'2 one"]["x"] if x is None else x
+    p = F.FreeProblem(scheme, line)
     tones = p.settings(x).tones(p.model)[0]
     S0, sch, wz, profile, red = p.model.S, p.scheme, trap.axial_frequency_kHz(), np.asarray(trap.profile(np.array(PATH_RADII)), float), sideband(PATH_RADII)
     others = [1e3 * v / (2 * np.pi) for v in p.pair_shifts(p.model, tones)[:2]]
@@ -323,8 +340,9 @@ def _followed(line):
     moved, D = S0.frequency(sch.control, sch.excited, 0.0) - bare.frequency(sch.control, sch.excited, 0.0), 10 ** x[0]          # of the line by the lattice on the axis, and the detuning there (MHz)
     S = others[0] - others[1]
     closed = own * profile / (1 + moved / D * (1 - profile)) + S * (1 - profile) - x[3]
+    seen = resonance(scheme, line, x, PATH_RADII)
     return dict(own_kHz=own, others_kHz=S, moved_MHz=moved, Delta_MHz=D, delta_eff_kHz=float(x[3]), axial_kHz=wz, closed_kHz=closed.tolist(), sideband_kHz=red.tolist(),
-                whole_kHz=(red + resonance("F'2 one", line, x, PATH_RADII)["resonance_kHz"]).tolist())
+                whole_kHz=(red + seen["resonance_kHz"]).tolist(), carrier=seen["carrier"])
 
 
 def paths():
@@ -344,6 +362,448 @@ def paths():
         got = dict(zip(cases, pool.map(_without, [(x, off) for off in cases.values()], chunksize=1)))
     store("paths.json", dict(shifts_kHz=shifts, r_um=list(PATH_RADII), without=got, followed={line: _followed(line) for line in ("D1", "D2")}))
     print({k: round(v, 1) for k, v in shifts.items()}, {k: round(v["n"], 4) for k, v in got.items()}, flush=True)
+
+
+def _rates(job):
+    """the rates of cooling and of heating of a pair at the settings x, averaged over the time that the atoms spend at each distance"""
+    from core.level_rates import Estimate
+    scheme, line, x = job
+    e = Estimate(F.FreeProblem(scheme, line), x, count=24)
+    used = e.share.sum(0) > 0
+    w = (e.weights @ e.share)[used]
+    return dict(r_um=e.radii[used].tolist(), cooling=(1e3 * e.down[used, 0]).tolist(), heating=(1e3 * e.up[used, 0]).tolist(), n=e.mean(), mean_cooling=float(1e3 * w @ e.down[used, 0] / w.sum()),
+                mean_heating=float(1e3 * w @ e.up[used, 0] / w.sum()))
+
+
+FAR_MHz, SHIFTING_LOG = -1500.0, (1.7, 1.8, 1.9, 2.0)              # the detuning of the shifting tone and the logarithms of its reduced Rabi frequency (MHz) at the starts of its search
+DENSE = 14                                                         # the partners of an atom in a cloud of 1e5 atoms
+SHIFTED = {"D1 F'2 one": "D1 clock, AOMs", "D1 stretched one": "D1 stretched, AOMs", "D2 F'2 one": "D2 clock, AOMs", "D2 stretched one": "D2 stretched, AOMs"}          # the pairs, and their names in the common search of chapter 14
+
+
+def shifting(only=None):
+    """one channel without and with a tone far below resonance that shifts its two sublevels apart, with every setting searched: one atom in a site in pure light, one at 20 dB, and a cloud of 1e5 atoms"""
+    from core import optima as OPT
+    from core.search import evolution
+    common = {(q["name"], q["extinction_dB"]): q["y"] for q in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"]}
+    conditions = {"alone": F.Condition(), "impure": F.Condition(extinction_dB=20.0), "dense": F.Condition(struck=OPT.struck(DENSE))}
+    with Pool(WORKERS) as pool:
+        for case in (only,) if only else SHIFTED:
+            (line, kind), out = case.split(" ", 1), {}
+            base, x0 = SCHEMES[kind], list(map(float, common.get((SHIFTED[case], None), found(case)[case]["x"])))
+            for name, c in conditions.items():
+                for tone in (False, True):
+                    scheme = F.shifted(base) if tone else base
+                    p = F.FreeProblem(scheme, line)
+                    starts = [list(x0) + [FAR_MHz, v] for v in SHIFTING_LOG] if tone else [list(x0)]
+                    if tone:
+                        starts += [q[:2] + [10.0, 0.0] + q[4:] for q in starts] + [list(x0) + [FAR_MHz, -1.0]]
+                    if name != "alone":                            # and from the settings of one atom in pure light
+                        starts.append(out["alone, %s" % ("shifting tone" if tone else "no further tone")]["x"])
+
+                    def compute():
+                        v = F.estimates(pool, scheme, line, c, starts)
+                        x, best, record = evolution(lambda X: np.log(F.estimates(pool, scheme, line, c, X)), np.array(starts[int(np.nanargmin(v))]), p.lower, p.upper, population=24, rounds=90, width=0.10, patience=22, tol=0.003)
+                        return dict(x=[float(q) for q in x], n=float(np.exp(best)), evaluations=record["evaluations"])
+                    key = "%s, %s" % (name, "shifting tone" if tone else "no further tone")
+                    out[key] = keep.unit(UNITS, "shifting_%s_%s_%s" % (case.replace(" ", "_").replace("'", ""), name, tone), [starts, repr(c)], compute)
+                    print("%-18s %-28s estimate %.4f" % (case, key, out[key]["n"]), np.round(out[key]["x"], 2).tolist(), flush=True)
+            first = {k: q["x"] for k, q in out.items()}
+            for key in list(out):                                  # and along the gradient from the best settings of every condition
+                name, said = key.split(", ")
+                points = [x for k, x in first.items() if k.endswith(said)]
+                s = keep.unit(UNITS, "shifting_settled_%s_%s_%s" % (case.replace(" ", "_").replace("'", ""), name, said.split(" ")[0]), [points, repr(conditions[name])],
+                              lambda: F.settle(pool, F.shifted(base) if said == "shifting tone" else base, line, conditions[name], points))
+                if s["n"] < out[key]["n"]:
+                    out[key] = s
+                print("%-18s %-28s estimate %.4f" % (case, key, out[key]["n"]), np.round(out[key]["x"], 2).tolist(), flush=True)
+            jobs = {k: (F.shifted(base) if "no further" not in k else base, line, q["x"]) for k, q in out.items() if k.startswith("alone")}
+            for k, q in zip(jobs, pool.map(_rates, list(jobs.values()), chunksize=1)):
+                out[k]["rates"] = q
+            c = conditions["alone"]
+            for k, (scheme, _, x) in jobs.items():
+                tag = "shifting_cloud_%s_%s" % (case.replace(" ", "_").replace("'", ""), "tone" if "no further" not in k else "none")
+                got = pool.map(_cloud, [("%s_%d" % (tag, i), (scheme, line, c, c.parts()[0], x, COUNT, "free tones" + " %d" % i * (i > 0), EN.FAST_TENSOR)) for i in range(CLOUDS["best"])], chunksize=1)
+                out[k]["cloud"] = F.mean_cloud(c.parts(), [got])
+                print("%-18s %-28s clouds %.4f +- %.4f, lost %.3f, %.0f photons" % (case, k, out[k]["cloud"]["n_window"], out[k]["cloud"]["sem_window"], out[k]["cloud"]["lost_10ms"], out[k]["cloud"]["photons"]), flush=True)
+            store("shifting.json", {case: out})
+
+
+def _off(job):
+    """the estimate with the power of some tones in error by one factor, while every frequency stays"""
+    from core.level_rates import Estimate
+    scheme, line, x, tones, factor = job
+    return Estimate(F.FreeProblem(scheme, line, powers={t: factor for t in tones}), x).mean()
+
+
+POWER_ERRORS = (0.90, 0.95, 0.98, 1.0, 1.02, 1.05, 1.10)
+
+
+def followed(only=None):
+    """the narrow resonance of each pair without and with its shifting tone across the core, and the terms of the tone: its light shifts of the two sublevels, and the power that it takes"""
+    from core import aom, constants, d1, trap
+    out, radii = {}, np.linspace(0.0, 18.0, 37)
+    for case, q in O.load(RESULTS, "shifting.json")[ISOTOPE].items():
+        (line, kind), rows = case.split(" ", 1), {}
+        for key, tone in (("no further tone", False), ("shifting tone", True)):
+            x = q["alone, " + key]["x"]
+            scheme = F.shifted(SCHEMES[kind]) if tone else SCHEMES[kind]
+            rows[key] = dict(resonance(scheme, line, x, radii), terms=_followed(line, scheme, x))          # the terms of Eq. (34.1)
+            if tone:
+                p = F.FreeProblem(scheme, line)
+                tones = list(p.settings(x).tones(p.model)[0])
+                k = len(tones) - 1
+                moved = {g: sum(1e3 * abs(Om) ** 2 * D / (p.model.S.gamma ** 2 + 2 * abs(Om) ** 2 + 4 * D ** 2) / (2 * np.pi) for j, g2, e, Om, D in p.model.couplings(tones) if (j, g2) == (k, g)) for g in (scheme.probe, scheme.control)}
+                line_of = lambda B: (lambda S: S.frequency(scheme.probe, scheme.excited, 0.0) - S.frequency(scheme.control, scheme.excited, 0.0))(d1.Structure(B, p.U_MHz, 0.0, line, p.tensor))
+                rows[key]["slope_Hz_mG"] = float(1e3 * (line_of(x[4] + 0.05) - line_of(x[4] - 0.05)) / 0.1)          # of the transition of the pair with the field, 1 MHz/G = 1000 Hz/mG
+                rows[key].update(probe_kHz=moved[scheme.probe], control_kHz=moved[scheme.control], detuning_MHz=float(x[-2]), power_uW=1e6 * aom.power_W(line, 10 ** x[-1]), control_uW=1e6 * aom.power_W(line, tones[0].rabi0_MHz),
+                                 field_G=float(x[4]), aom_MHz=0.5 * abs(tones[0].f_MHz - tones[k].f_MHz),          # of an AOM in double pass that makes the tone from the light of the control
+                                 beat_MHz=min(abs(abs(t.f_MHz - tones[k].f_MHz) - h) for t in tones[:k] for h in (0.0, constants.GROUND_HFS_MHZ)))          # how far its beat notes stay from the Raman transitions
+                groups = {"control": ("control",), "shifting tone": ("shifting tone",), "every tone": tuple(t.name for t in tones)}          # the last for light from one laser
+                with Pool(WORKERS) as pool:
+                    n = pool.map(_off, [(scheme, line, x, names, v) for names in groups.values() for v in POWER_ERRORS], chunksize=1)
+                rows[key]["errors"] = {name: n[i * len(POWER_ERRORS):(i + 1) * len(POWER_ERRORS)] for i, name in enumerate(groups)}
+        rows["dense"] = dict(terms=_followed(line, scheme, q["dense, shifting tone"]["x"]))          # and those of the settings for a cloud of 1e5 atoms with the tone
+        out[case] = rows
+        print(case, {k: round(v, 2) for k, v in rows["shifting tone"].items() if isinstance(v, float)}, {k: np.round(v, 4).tolist() for k, v in rows["shifting tone"]["errors"].items()}, flush=True)
+    store("followed.json", dict(out, factors=list(POWER_ERRORS), r_um=radii.tolist(), sideband_kHz=sideband(radii).tolist()))
+
+
+def asked():
+    """the terms of Eq. (34.1) for the lights that chapter 14 has optimized for each extinction ratio and chapter 28 for each depth of the lattice at 1064 nm. None of their searches holds Eq. (34.2). edge has p_e
+    in each lattice"""
+    from core import narrow
+    here = narrow.edge()
+    rows = [dict(name=r["name"], extinction_dB=r["extinction_dB"], n_window=r["n_window"], terms=narrow.terms(r["name"], r["y"], r["extinction_dB"])) for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"]]
+    for r in rows:
+        print("%-20s %-5s S = %+.2f, asked %+.2f" % (r["name"], r["extinction_dB"], r["terms"]["others_kHz"] / r["terms"]["axial_kHz"], narrow.asked(r["terms"], here["p"])), flush=True)
+    lights = {}
+    for r in O.load(os.path.join(os.path.dirname(HERE), "28_lattice_map", "results"), "optima.json")["rows"].values():
+        if r["wavelength_nm"] == config.TRAP_WAVELENGTH_NM:
+            lights.setdefault(r["power_W"], []).append([r["name"], r["y"]])
+    depths = lattices.farm(__file__, [(config.TRAP_WAVELENGTH_NM, W, None, dict(lights=lights[W])) for W in sorted(lights)], min(WORKERS, 4), "asked_here")
+    store("asked.json", dict(edge=here, rows=rows, depths=depths))
+
+
+def asked_here():
+    """p_e and the terms of Eq. (34.1) for the given lights in the lattice of this process"""
+    from core import narrow, trap
+    print(json.dumps(dict(power_W=config.TRAP_POWER_W, depth_uK=trap.depth_uK(), edge=narrow.edge(), rows=[dict(name=name, terms=narrow.terms(name, y)) for name, y in lattices.case()["lights"]])))
+
+
+STRENGTHS = (0.02, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0)       # of the stage strength: the power of the shifting tone over that of its best settings
+
+
+def _at_strength(job):
+    """the lowest estimate with the frequency of the shifting tone and, where held names it, its power held, from the settings with the tone and from those without it"""
+    from core.level_rates import Estimate
+    from core.search import descent
+    scheme, line, starts, held = job
+    p = F.FreeProblem(scheme, line)
+    lower, upper, best = np.array(p.lower, float), np.array(p.upper, float), None
+    for i, v in zip((-2, -1), held):
+        if v is not None:
+            lower[i], upper[i] = v - 1e-9, v + 1e-9
+
+    def value(points):
+        out = []
+        for x in points:
+            try:
+                out.append(np.log(Estimate(F.FreeProblem(scheme, line), x).mean()))
+            except (ValueError, FloatingPointError, StopIteration, np.linalg.LinAlgError):
+                out.append(np.inf)
+        return np.array(out)
+    for x in starts:
+        y, v, _ = descent(value, np.clip(x, lower, upper), lower, upper, p.steps, rounds=16)
+        if best is None or v < best[1]:
+            best = (y, v)
+    return dict(n=float(np.exp(best[1])), x=[float(v) for v in best[0]])
+
+
+def strength():
+    """the estimate of the clock pair of the D1 line against the shift S that the tone gives it, and the terms of Eq. (34.1) at each point"""
+    line, kind = TONED.split(" ", 1)
+    q, scheme = O.load(RESULTS, "shifting.json")[ISOTOPE][TONED], F.shifted(SCHEMES[kind])
+    tone, bare = q["alone, shifting tone"]["x"], q["alone, no further tone"]["x"]
+    jobs = [(scheme, line, [tone, list(bare) + tone[-2:]], [tone[-2], tone[-1] + 0.5 * float(np.log10(part))]) for part in STRENGTHS]
+    with Pool(WORKERS) as pool:
+        got = pool.map(_at_strength, jobs, chunksize=1)
+    rows = [dict(part=part, terms=_followed(line, scheme, r["x"]), **r) for part, r in zip(STRENGTHS, got)]
+    for r in rows:
+        print("%.2f of the power: S = %.2f, estimate %.4f" % (r["part"], r["terms"]["others_kHz"] / r["terms"]["axial_kHz"], r["n"]), flush=True)
+    store("strength.json", dict(rows=rows))
+
+
+NEARER_MHZ = (300.0, 600.0, 1200.0)                                # of the stage nearer, below the transitions of F = 2
+
+
+MOVED_KHZ = (-120.0, -60.0, 60.0)                                  # of the stage nearer: the tones of the pair from the dark resonance, both detunings together
+
+
+def nearer(only=None):
+    """the searches of the stage shifting once more. With the tone they start from the same light shift at other detunings of the tone, since the estimate changes little along this direction and the first search can end anywhere in
+    the valley. Without it they start with the dark resonance moved, which is the other way to fulfill Eq. (34.2). Where the settings improve, the clouds of one atom in a site follow"""
+    from core import optima as OPT
+    whole = O.load(RESULTS, "shifting.json")[ISOTOPE]
+    conditions = {"alone": F.Condition(), "impure": F.Condition(extinction_dB=20.0), "dense": F.Condition(struck=OPT.struck(DENSE))}
+    with Pool(WORKERS) as pool:
+        for case in (only,) if only else whole:
+            (line, kind), out, tag = case.split(" ", 1), dict(whole[case]), case.replace(" ", "_").replace("'", "")
+            scheme = F.shifted(SCHEMES[kind])
+            for name, c in conditions.items():
+                key = name + ", no further tone"
+                x = list(out[key]["x"])
+                points = [x[:2] + [x[2] + d, x[3] + d] + x[4:] for d in MOVED_KHZ] + [list(out["alone, no further tone"]["x"])] * (name != "alone")
+                found_ = [keep.unit(UNITS, "bare_%s_%s_%d" % (tag, name, i), [q, repr(c)], lambda: F.settle(pool, SCHEMES[kind], line, c, [q])) for i, q in enumerate(points)]
+                best = min(found_, key=lambda q: q["n"])
+                print("%-18s %-24s %.5f before, now %s" % (case, key, out[key]["n"], np.round([q["n"] for q in found_], 5).tolist()), flush=True)
+                if best["n"] < 0.99 * out[key]["n"]:
+                    out[key] = dict(best)
+                    if name == "alone":
+                        out[key]["rates"] = _rates((SCHEMES[kind], line, best["x"]))
+                        got = pool.map(_cloud, [("shifting_cloud_%s_none_%d" % (tag, i), (SCHEMES[kind], line, c, c.parts()[0], best["x"], COUNT, "free tones" + " %d" % i * (i > 0), EN.FAST_TENSOR)) for i in range(CLOUDS["best"])], chunksize=1)
+                        out[key]["cloud"] = F.mean_cloud(c.parts(), [got])
+                        print("   clouds %.4f +- %.4f" % (out[key]["cloud"]["n_window"], out[key]["cloud"]["sem_window"]), np.round(best["x"], 2).tolist(), flush=True)
+            for name, c in conditions.items():
+                key = name + ", shifting tone"
+                x = list(out[key]["x"])
+                D0, v0 = (abs(x[-2]), x[-1]) if x[-1] > 0.5 else (600.0, 1.6)          # a tone that the search has turned off starts with a shift of the size that the D1 line needs
+                points = [x[:-2] + [-D, v0 + 0.5 * float(np.log10(D / D0))] for D in NEARER_MHZ] + [list(out["alone, shifting tone"]["x"])] * (name != "alone")
+                found_ = [keep.unit(UNITS, "nearer_%s_%s_%d" % (tag, name, i), [q, repr(c)], lambda: F.settle(pool, scheme, line, c, [q])) for i, q in enumerate(points)]
+                best = min(found_, key=lambda q: q["n"])
+                print("%-18s %-24s %.5f before, now %s at %s MHz" % (case, key, out[key]["n"], np.round([q["n"] for q in found_], 5).tolist(), np.round([q["x"][-2] for q in found_]).tolist()), flush=True)
+                if best["n"] < 0.99 * out[key]["n"]:
+                    out[key] = dict(best)
+                    if name == "alone":
+                        out[key]["rates"] = _rates((scheme, line, best["x"]))
+                        got = pool.map(_cloud, [("shifting_cloud_%s_tone_%d" % (tag, i), (scheme, line, c, c.parts()[0], best["x"], COUNT, "free tones" + " %d" % i * (i > 0), EN.FAST_TENSOR)) for i in range(CLOUDS["best"])], chunksize=1)
+                        out[key]["cloud"] = F.mean_cloud(c.parts(), [got])
+                        print("   clouds %.4f +- %.4f" % (out[key]["cloud"]["n_window"], out[key]["cloud"]["sem_window"]), np.round(best["x"], 2).tolist(), flush=True)
+            store("shifting.json", {case: out})
+
+
+PLACES_MHZ = (150.0, 300.0, 500.0, 800.0, 1200.0, 2500.0, 4000.0)   # of the stage place, below the transitions of F = 2
+
+
+def place():
+    """the estimate of the clock pair of the D1 line against the detuning of the shifting tone, with its power and every other setting searched at each point: how far from the lines the tone has to be"""
+    line, kind = TONED.split(" ", 1)
+    q, scheme = O.load(RESULTS, "shifting.json")[ISOTOPE][TONED], F.shifted(SCHEMES[kind])
+    tone = q["alone, shifting tone"]["x"]
+    far = lambda D: list(tone[:-2]) + [-D, tone[-1] + 0.5 * float(np.log10(D / abs(tone[-2])))]          # the same shift on the axis
+    with Pool(WORKERS) as pool:
+        got = pool.map(_at_strength, [(scheme, line, [far(D)], [-D, None]) for D in PLACES_MHZ], chunksize=1)
+    rows = [dict(detuning_MHz=-D, **r) for D, r in zip(PLACES_MHZ, got)] + [dict(detuning_MHz=float(tone[-2]), n=q["alone, shifting tone"]["n"], x=tone)]
+    rows.sort(key=lambda r: r["detuning_MHz"])
+    for r in rows:
+        print("%.0f MHz: estimate %.4f" % (r["detuning_MHz"], r["n"]), np.round(r["x"], 2).tolist(), flush=True)
+    store("place.json", dict(rows=rows))
+
+
+WIDE_MHZ, WIDE_CLOUDS = (16.0, 22.0, 31.0, 45.0, 63.0, 90.0, 130.0), 6          # of the stage wide: the detunings of the control, and the clouds at the best one
+
+
+def _wide(job):
+    """the lowest estimate of the clock pair at one detuning of the control with every other setting searched, in the light of the guided mode or in light as strong everywhere as on the axis (uniform)"""
+    from core.level_rates import Estimate
+    from core.search import descent
+    line, light, MHz, turn, starts = job
+    p = F.FreeProblem(SCHEMES["F'2 one"], line)
+    p.wide = light == "uniform"
+    lower, upper = np.array(p.lower, float), np.array(p.upper, float)
+    lower[0], upper[0] = np.log10(MHz) - 1e-9, np.log10(MHz) + 1e-9
+
+    def value(points):
+        out = []
+        for x in points:
+            try:
+                out.append(np.log(Estimate(p, x).mean()))
+            except (ValueError, FloatingPointError, StopIteration, np.linalg.LinAlgError):
+                out.append(np.inf)
+        return np.array(out)
+
+    def compute():
+        got = [descent(value, np.clip(x, lower, upper), lower, upper, p.steps, rounds=25)[:2] for x in starts]
+        y, v = min(got, key=lambda q: q[1])
+        return dict(line=line, light=light, MHz=MHz, n=float(np.exp(v)), x=[float(q) for q in y])
+    return keep.unit(UNITS, "wide_%s_%s_%g_%d" % (line, light, MHz, turn), [[list(map(float, x)) for x in starts]], compute)
+
+
+def _wide_cloud(job):
+    """one moving cloud at the settings x in one of the two lights"""
+    line, light, x, k = job
+
+    def compute():
+        p = F.FreeProblem(SCHEMES["F'2 one"], line)
+        p.wide = light == "uniform"
+        s = EN.evaluate(p, [np.array(x)], 1100, "wide light %d" % k, lattices.Serial(), state=SCHEMES["F'2 one"].probe, start="default", numerics=dict(EN.FAST_TENSOR, batch=11000, levels=16))[0]
+        return {q: float(s[q]) for q in ("n_window", "lost_10ms", "P0", "photons")}
+    return keep.unit(UNITS, "wide_cloud_%s_%s_%d" % (line, light, k), [[float(q) for q in x]], compute)
+
+
+def wide():
+    """the clock pair in cooling light much wider than the lattice, against the detuning of the control, beside the same in the guided mode"""
+    from core import trap
+    cases, found_ = [(line, light) for line in ("D1", "D2") for light in ("guided", "uniform")], {}
+    known = {line: O.load(RESULTS, "searches.json")[ISOTOPE][line + " F'2 one"]["x"] for line in ("D1", "D2")}
+    with Pool(WORKERS) as pool:
+        for turn in range(2):
+            jobs = []
+            for line, light in cases:
+                for i, MHz in enumerate(WIDE_MHZ):
+                    if turn:                                       # from the settings at this and at the neighboring detunings
+                        starts = [found_[line, light, m]["x"] for m in WIDE_MHZ[max(i - 1, 0):i + 2]]
+                    else:
+                        starts = [known[line], known[line][:2] + [30.0, 20.0] + known[line][4:]]
+                    jobs.append((line, light, MHz, turn, starts))
+            for r in pool.imap(_wide, jobs, chunksize=1):
+                k = (r["line"], r["light"], r["MHz"])
+                if k not in found_ or r["n"] < found_[k]["n"]:
+                    found_[k] = r
+                print("%s, %s light, %3.0f MHz, turn %d: %.5f" % (*k, turn, r["n"]), np.round(r["x"], 2).tolist(), flush=True)
+        best = {c: min((r for k, r in found_.items() if k[:2] == c), key=lambda r: r["n"]) for c in cases}
+        got = pool.map(_wide_cloud, [(*c, best[c]["x"], k) for c in cases for k in range(WIDE_CLOUDS)], chunksize=1)
+    clouds = []
+    for i, c in enumerate(cases):
+        part = got[i * WIDE_CLOUDS:(i + 1) * WIDE_CLOUDS]
+        n = np.array([q["n_window"] for q in part])
+        terms = _followed(c[0], SCHEMES["F'2 one"], best[c]["x"])
+        if c[1] == "uniform":                                      # Eq. (A34.3), and the narrow resonance in this light
+            p = np.asarray(trap.profile(np.array(PATH_RADII)), float)
+            terms["closed_kHz"] = (terms["own_kHz"] / (1 + terms["moved_MHz"] / terms["Delta_MHz"] * (1 - p)) - terms["delta_eff_kHz"]).tolist()
+            terms["whole_kHz"] = (sideband(PATH_RADII) + resonance("F'2 one", c[0], best[c]["x"], PATH_RADII, True)["resonance_kHz"]).tolist()
+        clouds.append(dict(line=c[0], light=c[1], MHz=best[c]["MHz"], x=best[c]["x"], estimate=best[c]["n"], n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n))), r_um=list(PATH_RADII), terms=terms,
+                           **{q: float(np.mean([v[q] for v in part])) for q in ("lost_10ms", "P0", "photons")}))
+        print("%s, %s light, clouds at %.0f MHz: %.5f +- %.5f" % (*c, clouds[-1]["MHz"], clouds[-1]["n_window"], clouds[-1]["sem_window"]), flush=True)
+    store("wide.json", dict(rows=list(found_.values()), clouds=clouds))
+
+
+def still():
+    """the clock pair of the D1 line in wide light while the lattice leaves the line unshifted: the lowest estimate at some of the detunings of the stage wide, which tests that this shift moves the narrow resonance"""
+    best = next(c for c in O.load(RESULTS, "wide.json")[ISOTOPE]["clouds"] if (c["line"], c["light"]) == ("D1", "uniform"))["x"]
+    jobs = [(config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W, None, dict(lines=1e-6, MHz=MHz, x=best)) for MHz in (31.0, 45.0, 63.0, 90.0)]
+    rows = lattices.farm(__file__, jobs, WORKERS, "still_here")
+    store("still.json", dict(rows=rows))
+
+
+def still_here():
+    """one detuning of the stage still, in the lattice of this process"""
+    q = lattices.case()
+    print(json.dumps(_wide(("D1", "uniform", q["MHz"], 90, [q["x"][:2] + [e] + q["x"][3:] for e in (q["x"][2], 0.0, 80.0)]))))
+
+
+AGAIN_UM, AGAIN_LEVELS, AGAIN_UK, AGAIN_US = (0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0), 6, 8.0, (1e3, 3e3, 1e4)          # of the stage again: the distances, the axial levels, the axial temperature at the start and the times
+
+
+def _held_there(job):
+    """<n> of an atom held at a distance from the axis, from the master equation of core.d1 and from core.product_states, which shares only the measured constants with it"""
+    from core import cloud, manifold as MF, product_states as PS
+    scheme, line, x, r_um = job
+    p = F.FreeProblem(scheme, line)
+    p.every_path = True                                            # the paths through the excited sublevels as amplitudes
+    s, site = p.settings(np.asarray(x, float)), cloud.Site(p, r_um)
+    tones, probe, control = s.tones(p.model_at(s.B_G))
+    here, model = [replace(t, rabi0_MHz=np.sqrt(site.p) * t.rabi0_MHz) for t in tones], site.model(s)
+    L = model.build(here, probe, control, AGAIN_LEVELS, eta=site.eta, nodes=4, secular=False)
+    rho, t0, one, along, B = model.start(L, AGAIN_UK, state=scheme.probe), 0.0, [], np.array([0.0, 0.0, 1.0]), s.B_G
+    for t in AGAIN_US:
+        rho, t0 = L.evolve_quick(rho, t - t0, order=12, tol=1e-9), t
+        one.append(float(MF.occupation(L, rho)))
+    G, levels, vg, n = PS.generator(line, B * along, p.U_MHz * site.p, PS.tones(here), probe, control, AGAIN_LEVELS)
+    return dict(r_um=r_um, core=one, second=[PS.cool(G, levels, n, PS.names(vg, along), scheme.probe, AGAIN_UK, t)["n"] for t in AGAIN_US])
+
+
+def again():
+    """the clock pair of the D1 line without and with the shifting tone, held at a distance from the axis, in two programs"""
+    q, base = O.load(RESULTS, "shifting.json")[ISOTOPE][TONED], SCHEMES[TONED.split(" ", 1)[1]]
+    cases = [(key, r) for key in ("no further tone", "shifting tone") for r in AGAIN_UM]
+    jobs = [(F.shifted(base) if key == "shifting tone" else base, "D1", q["alone, " + key]["x"], r) for key, r in cases]
+    out = {}
+    with Pool(WORKERS) as pool:
+        for (key, r), got in zip(cases, pool.imap(_held_there, jobs, chunksize=1)):
+            out.setdefault(key, []).append(got)
+            print("%-16s %4.0f um: %s against %s" % (key, r, np.round(got["core"], 4).tolist(), np.round(got["second"], 4).tolist()), flush=True)
+    store("again.json", dict(rows=out, times_us=list(AGAIN_US), levels=AGAIN_LEVELS, start_uK=AGAIN_UK))
+
+
+TONED = "D1 F'2 one"                                                # the pair whose shifting tone the stage toned follows through the conditions of the study
+TONED_CONDITIONS = (F.Condition(), F.Condition("colder"), F.Condition("hotter"), F.Condition(extinction_dB=20.0), F.Condition(extinction_dB=10.0), F.Condition(scatter_mG=100.0))
+
+
+def _crowded(job):
+    """one cloud whose atoms collide with a number of partners in their sites (core.collisions)"""
+    from core import optima as OPT
+    from core.collisions import Partners
+    from core.lattices import Serial
+    key, scheme, line, x, number, k = job
+
+    def compute():
+        p = F.FreeProblem(scheme, line)
+        p.partners = Partners(number)
+        s = EN.evaluate(p, [x], COUNT, "free tones" + " %d" % k * (k > 0), Serial(), state=scheme.probe, numerics=dict(EN.FAST_TENSOR, levels=OPT.SHARED_LEVELS, batch=10 * COUNT))[0]
+        return dict({q: float(s[q]) for q in ("n_window", "lost_10ms", "P0", "photons")}, home=float(s["ground"]["%d,%+d" % scheme.probe]["pop"]))
+    return keep.unit(UNITS, key, [scheme.name, list(map(float, x)), number, k, COUNT, OPT.SHARED_LEVELS], compute)
+
+
+def alone(c, x0):
+    """the row of one atom in a site in pure light and a steady field, from the stage shifting"""
+    q = O.load(RESULTS, "shifting.json")[ISOTOPE][TONED]["alone, shifting tone"]
+    return dict(start=c.start, extinction_dB=c.extinction_dB, scatter_mG=c.scatter_mG, partners=0.0, x=list(map(float, x0)), estimate=q["n"], **{k: q["cloud"][k] for k in ("n_window", "sem_window", "lost_10ms", "P0", "photons", "home")})
+
+
+def toned():
+    """the clock pair of the D1 line with the shifting tone from three starts, in impure light, in a field that scatters and in clouds of 1e4 and 1e5 atoms: the settings searched for each condition, and the clouds. A second run
+    goes on from the settings of the first one and from those of one atom in pure light"""
+    from core import optima as OPT
+    line, kind = TONED.split(" ", 1)
+    scheme, x0, rows = F.shifted(SCHEMES[kind]), O.load(RESULTS, "shifting.json")[ISOTOPE][TONED]["alone, shifting tone"]["x"], []
+    p = F.FreeProblem(scheme, line)
+    crowds = [(number, F.Condition(struck=OPT.struck(number))) for number in OPT.PARTNERS[1:]]
+    first = O.load(RESULTS, "toned.json")[ISOTOPE]["rows"] if os.path.exists(os.path.join(RESULTS, "toned.json")) else []
+    with Pool(WORKERS) as pool:
+        for number, c in [(0.0, c) for c in TONED_CONDITIONS] + crowds:
+            if c == F.Condition() and not number:                  # the clouds of the stage shifting
+                rows.append(alone(c, x0))
+                continue
+            before = [r["x"] for r in first if (r["start"], r["extinction_dB"], r["scatter_mG"], r["partners"]) == (c.start, c.extinction_dB, c.scatter_mG, number)]
+            key = "toned_%s_%s_%g_%g" % (c.start, c.extinction_dB, c.scatter_mG, number)
+
+            def compute():
+                if c == F.Condition() or c.scatter_mG:             # a scatter leaves the clock pair as it is
+                    return dict(x=list(map(float, x0)), n=float(F.estimates(pool, scheme, line, c, [x0])[0]))
+                if before:
+                    return min((F.settle(pool, scheme, line, c, [x]) for x in before + [list(map(float, x0))]), key=lambda q: q["n"])
+                x, n, record = F.search(scheme, line, x0, pool, c, p.lower, p.upper, population=28, rounds=60, width=0.08, patience=16, tol=0.01)
+                return F.settle(pool, scheme, line, c, [x.tolist(), x0])
+            q = keep.unit(UNITS, key, [list(map(float, x0)), repr(c), number, p.lower, p.upper] + ([before] if before else []), compute)
+            parts = c.parts()
+            each = CLOUDS["best"] if len(parts) == 1 else CLOUDS[len(parts)]
+            if number:
+                got = pool.map(_crowded, [("%s_cloud_%d" % (key, k), scheme, line, q["x"], number, k) for k in range(each)], chunksize=1)
+                n = np.array([g["n_window"] for g in got])
+                m = dict({k: float(np.mean([g[k] for g in got])) for k in ("lost_10ms", "P0", "photons", "home")}, n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n))))
+            else:
+                got = pool.map(_cloud, [("%s_cloud_%d_%d" % (key, i, k), (scheme, line, c, part, q["x"], COUNT, "free tones" + " %d" % k * (k > 0), EN.FAST_TENSOR)) for i, part in enumerate(parts) for k in range(each)], chunksize=1)
+                m = F.mean_cloud(parts, [got[i * each:(i + 1) * each] for i in range(len(parts))])
+            rows.append(dict(start=c.start, extinction_dB=c.extinction_dB, scatter_mG=c.scatter_mG, partners=number, x=q["x"], estimate=q["n"], **m))
+            print("%s, %s dB, %g mG, %g partners: %.4f +- %.4f (estimate %.4f), lost %.3f" % (c.start, c.extinction_dB, c.scatter_mG, number, m["n_window"], m["sem_window"], q["n"], m["lost_10ms"]), np.round(q["x"], 2).tolist(), flush=True)
+    store("toned.json", dict(rows=rows))
+
+
+TONED_ERRORS_mG = (0.0, 25.0, 50.0, 100.0, 150.0, 200.0, 300.0, 400.0, 500.0, 700.0, 1000.0)
+
+
+def toned_field():
+    """the estimate of the pair of the stage toned with an error of the field of both signs, the higher one of the two"""
+    line, kind = TONED.split(" ", 1)
+    x = O.load(RESULTS, "shifting.json")[ISOTOPE][TONED]["alone, shifting tone"]["x"]
+    jobs = [(F.shifted(SCHEMES[kind]), line, F.Condition(), (0.0, sign * e, 1.0), x) for e in TONED_ERRORS_mG for sign in (1, -1)]
+    with Pool(WORKERS) as pool:
+        n = np.reshape(pool.map(F.estimate, jobs, chunksize=1), (-1, 2)).max(axis=1)
+    store("toned_field.json", dict(errors_mG=TONED_ERRORS_mG, n=n.tolist()))
+    print(dict(zip(TONED_ERRORS_mG, np.round(n, 5).tolist())), flush=True)
+
+
+ERRORS_mG = (-100.0, -85.0, -70.0, -60.0, -50.0, -40.0, -30.0, -20.0, -15.0, -10.0, -5.0, 0.0, 5.0, 10.0, 15.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 85.0, 100.0)
 
 
 def field(only=None):
@@ -377,10 +837,10 @@ def revalue():
 def headline():
     """the clock pair of the D1 line with a second probe, for the first page"""
     r = O.load(RESULTS, "clouds.json")["87"]["D1 F'2 second"]
-    O.save(RESULTS, "headline.json", dict(n_10ms=r["n_window"], sem=r["sem_window"], start="default", label="%s on D1", what="D1 line, clock pair and stretched pair with two probes, <n> from 7 to 10 ms"))
+    O.save(RESULTS, "headline.json", dict(n_window=r["n_window"], sem=r["sem_window"], start="default", label="%s on D1", what="D1 line, clock pair and stretched pair with two probes, <n> from 7 to 10 ms"))
 
 
-STAGES = dict(elsewhere=elsewhere, search=search, clouds=clouds, across=across, paths=paths, field=field, conditions=conditions, revalue=revalue, headline=headline)
+STAGES = dict(elsewhere=elsewhere, search=search, clouds=clouds, across=across, paths=paths, shifting=shifting, followed=followed, toned=toned, toned_field=toned_field, asked=asked, asked_here=asked_here, strength=strength, nearer=nearer, place=place, wide=wide, still=still, still_here=still_here, again=again, field=field, conditions=conditions, revalue=revalue, headline=headline)
 if ISOTOPE == "87":
     STAGES["occupied"] = occupied                                  # the collisions of 85Rb, with other scattering lengths, are not in the model
 
@@ -389,7 +849,7 @@ if __name__ == "__main__":
     if len(sys.argv) == 1:                                         # both isotopes, each in processes of its own
         for isotope in ("87", "85"):
             subprocess.run([sys.executable, os.path.abspath(__file__), *STAGES], env=dict(os.environ, RUN_ISOTOPE=isotope), check=True)
-    for name in sys.argv[1:]:
+    for name in " ".join(sys.argv[1:]).split():
         print(name, ISOTOPE, flush=True)
         name, _, arg = name.partition(":")
         STAGES[name](*([arg.replace("_", " ")] if arg else []))

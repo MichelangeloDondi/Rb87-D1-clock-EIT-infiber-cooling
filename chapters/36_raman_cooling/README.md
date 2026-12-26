@@ -34,7 +34,7 @@ with p(r) the profile of the guided mode and η_R the Lamb–Dicke parameter of 
 
 The clouds hold the motion along the fiber and the two sublevels of a pulse as quantum states. The motion across the core is a classical orbit, and the pumping light acts through rates.
 
-The first test is the published cooling in a hollow-core fiber [1], with its lattice, its start and its 120 cycles of 250 µs. The spectrum before the cooling gives the Rabi frequency, <!--v:spec_rabi-->45<!--/v--> kHz (Fig. 36.2a). After the cooling the areas of the two sidebands read ⟨n⟩ = 0.25 in the experiment. The model reads <!--v:read_axis-->0.46<!--/v--> with pulses at the axial frequency, as in the paper. With pulses <!--v:within_low-->295<!--/v--> to <!--v:within_high-->345<!--/v--> kHz below the carrier it reads <!--v:read_low-->0.18<!--/v--> to <!--v:read_high-->0.22<!--/v-->.
+The first test is the published cooling in a hollow-core fiber [1], with its 120 cycles of 250 µs. The spectrum before the cooling gives the Rabi frequency, <!--v:spec_rabi-->45<!--/v--> kHz (Fig. 36.2a). After the cooling the areas of the two sidebands read ⟨n⟩ = 0.25 in the experiment. The model reads <!--v:read_axis-->0.46<!--/v--> with pulses at the axial frequency on the axis. With pulses <!--v:within_low-->295<!--/v--> to <!--v:within_high-->345<!--/v--> kHz below the carrier it reads <!--v:read_low-->0.18<!--/v--> to <!--v:read_high-->0.22<!--/v-->. The paper does not state the frequency of its cooling pulses.
 
 This reading holds for a thermal distribution, which the long pulses do not leave. In the first case only <!--v:cold_axis-->75<!--/v--> percent of the atoms end in n = 0, and the others keep <!--v:hot_quanta-->4<!--/v--> quanta on average. Their orbits lie away from the axis, where the pulses miss their sideband (Fig. 36.4b). ⟨n⟩ of all the atoms is <!--v:true_axis-->1.0<!--/v-->. Pulses of 20 µs cover these sidebands and would end at <!--v:pub_short-->2 × 10⁻³<!--/v--> there.
 
@@ -64,7 +64,7 @@ The long pulses of the published cooling show this effect in a cloud. With pulse
 
 The search ends at short pulses for this reason. Pulses of 17 µs cover the sidebands of nearly every atom. Their rate changes by <!--v:rate_flat-->3<!--/v--> percent out to 8 µm, falls to half at <!--v:half_um-->12<!--/v--> µm and holds <!--v:rate_14-->4<!--/v--> per millisecond at 14 µm. Such a pulse needs a peak Rabi frequency of 210 kHz on the axis, close to its detuning from the carrier. The smooth shape brings the atoms on the carrier back to where they started.
 
-Degenerate Raman cooling with pulses is fastest near 8 µm, where its field brings the two states together. It keeps more than half of this rate from the axis out to 12 µm. EIT cooling is slower than the pulses at every distance, by a factor of <!--v:eit_slower-->4<!--/v--> on the axis.
+Degenerate Raman cooling with pulses is fastest near 8 µm. Its field of 0.33 G brings the two states together 11 µm from the axis. It keeps more than half of this rate from the axis out to 12 µm. EIT cooling is slower than the pulses at every distance, by a factor of <!--v:eit_slower-->4<!--/v--> on the axis.
 
 ## Degenerate Raman cooling
 

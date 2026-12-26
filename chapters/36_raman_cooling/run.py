@@ -233,23 +233,34 @@ def pairs(names=None):
 ACROSS_mG, AREAS = (0.0, 10.0, 30.0, 100.0, 300.0), (0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3)
 
 
+def _estimate(name, x, pulse):
+    """the estimate of <n> of a scheme in a steady field and pure light, with the pulse given"""
+    c = RS.CONDITIONS[0]
+    e = RC.Estimate(c.start, RS.LEVELS[c.start], RS.FIELD_G, home=RS.SCHEMES[name]["pair"][0], other=RS.SCHEMES[name]["pair"][1])
+    return float(np.mean(e(RS.light(name, x, c), pulse, x[3], (7e3, 8.5e3, 1e4), **RS.beams(pulse))[0]))
+
+
+ALONG_mG = (0.0, 3.0, 6.0, 10.0, 15.0, 20.0, 27.0, 35.0, 50.0, 70.0, 100.0, 150.0, 200.0, 300.0, 500.0, 1000.0)          # an error of the field along the fiber
+
+
+def along(name, x):
+    """the estimate for an error of the field along the fiber, of the worse sign"""
+    return [max(_estimate(name, x, RS.pulse(name, x, RS.CONDITIONS[0], sign * e)) for sign in ((1, -1) if e else (1,))) for e in ALONG_mG]
+
+
 def tolerance():
     """a component of the field across the fiber turns the axis of the atoms, and the light along the fiber then has parts of the other polarizations about it. A pulse of too large an area turns the atoms of
     high axial levels by more than half a period. turned holds the share of the atoms of each axial level on the axis that the pulse of each area takes to the other sublevel"""
-    c, out = RS.CONDITIONS[0], dict(mG=ACROSS_mG, areas=AREAS, across={}, area={}, turned={})
-
-    def estimate(name, x, pulse):
-        e = RC.Estimate(c.start, RS.LEVELS[c.start], RS.FIELD_G, home=RS.SCHEMES[name]["pair"][0], other=RS.SCHEMES[name]["pair"][1])
-        return float(np.mean(e(RS.light(name, x, c), pulse, x[3], (7e3, 8.5e3, 1e4), **RS.beams(pulse))[0]))
+    c, out = RS.CONDITIONS[0], dict(mG=ACROSS_mG, areas=AREAS, across={}, area={}, turned={}, errors_mG=ALONG_mG, along={})
     for name in ("end", "m = 0"):
         x = O.load(RESULTS, "pairs.json")["87"][name][0]["x"]
         p = RS.pulse(name, x, c, 0.0)
         out["across"][name], pulses = [], [replace(p, rabi_kHz=p.rabi_kHz * f) for f in AREAS]
         for mG in ACROSS_mG:
             RC.TILT_DEG = float(np.degrees(np.arctan(1e-3 * mG / RS.FIELD_G)))
-            out["across"][name].append(estimate(name, x, p))
+            out["across"][name].append(_estimate(name, x, p))
         RC.TILT_DEG = 0.0
-        out["area"][name] = [estimate(name, x, q) for q in pulses]
+        out["area"][name], out["along"][name] = [_estimate(name, x, q) for q in pulses], along(name, x)
         core, N = RC.Core(RS.FIELD_G, RS.light(name, x, c), pulses, *RS.SCHEMES[name]["pair"], levels=RS.LEVELS[c.start], nodes=RC.QUICK_NODES), RS.LEVELS[c.start]
         rows = [np.linalg.multi_dot([step[0] for step in q]) for q in core.pulses]                # the propagator of each pulse on the axis, for the row of amplitudes
         out["turned"][name] = [np.sum(np.abs(U[:N, N:]) ** 2, axis=1).tolist() for U in rows]

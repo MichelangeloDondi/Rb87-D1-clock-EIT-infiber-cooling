@@ -517,9 +517,12 @@ def best_content(root):
         heavy["free_%s_%s" % (line.lower(), kind)] = plain(q["n"])
     if "free_d2_clock" in heavy:
         heavy["free_lines"] = two_figures(next(r["n_window"] for r in read("32_free_tones", "freedoms.json")["lines"] if r["name"] == "every line but the F = 1 repumper"))
+    if "34_cooling_channels" in places.numbered(root):                # the clouds of the clock pair of the D1 line without and with the tone that shifts its two sublevels
+        q = read("34_cooling_channels", "shifting.json")["87"]["D1 F'2 one"]
+        heavy.update(free_d1_shifted=plain(q["alone, shifting tone"]["cloud"]["n_window"]), free_d1_bare=plain(overview.alike(root)["D1 clock, AOMs"][None]["n_window"]))
     if "37_best_scheme" in places.numbered(root):                     # both methods over the conditions of chapter 37, and with the partners that an atom has in clouds of 1e4 and of 1e5 atoms
         q = read("37_best_scheme", "headline.json")
-        heavy.update(pulses_one=plain(q["n_10ms"]), shared_end=plain(q["shared"]["end"]), shared_stretched=plain(q["shared"]["D2 stretched"]))
+        heavy.update(pulses_one=plain(q["n_window"]), shared_end=plain(q["shared"]["end"]), shared_stretched=plain(q["shared"]["D2 stretched"]))
         heavy.update({"many_" + tag: plain(q["many"][name]) for tag, name in (("end", "end"), ("stretched", "D2 stretched")) if name in q.get("many", {})})
         r = next(r for r in read("37_best_scheme", "after.json")["rows"] if r["case"] == "modulators" and r["eit_us"] == 1e4)
         heavy.update(then_before=two_figures(r["n"][0]), then_after=plain(r["n"][r["times_us"].index(200.0)]))
@@ -689,10 +692,33 @@ def design_content(root):
                   gravity_sag="%.1f" % g["sag_pm"], gravity_coupling="%.0f" % g["coupling_Hz"], gravity_x0="%.1f" % g["x0_nm"],
                   gravity_barrier=sci(g["barrier"], 0))
     best = best_content(root)
-    values.update({k: best[k] for k in ("best_tone", "free_d2_clock", "free_lines") if k in best})
+    values.update({k: best[k] for k in ("best_tone", "free_d2_clock", "free_d1_shifted", "free_lines") if k in best})
+    values.update({k: v for k, v in uses_content(root).items() if k in ("use_shift", "use_home", "use_circle_d1", "use_circle_free", "use_t_held", "use_t_long", "use_free_gradient", "use_bear_stretched", "use_bear_end")})
     lattice = lattice_content(root)
     values.update({k: lattice[k] for k in ("lat_nm_852_d2c", "lat_at_0.5_d2c", "lat_range_lo_d2c", "lat_range_hi_d2c", "lat_tol_lo_now", "lat_tol_hi_now", "lat_deep_W", "lat_deep_clock", "lat_deep_share_clock") if k in lattice})
     return {}, values
+
+
+def uses_content(root):
+    """the numbers of chapters 39 and 40 that docs/APPLICATIONS.md quotes"""
+    from . import constants as C, optimize as O
+    done = places.numbered(root)
+    if "39_circular_lattice" not in done or "40_uses" not in done:
+        return {}
+    read = lambda c, f: O.load(os.path.join(places.folder(root, c), "results"), f + ".json")
+    s, r, y, n, h = read("39_circular_lattice", "storage"), read("40_uses", "release"), read("40_uses", "rydberg"), read("40_uses", "sensing"), read("39_circular_lattice", "shield")
+    ms = lambda name: 1e-3 * s["cases"][name]["useful_us"]
+    own = next(q for q in read("17_stretched_pair", "own")["pairs"]["D2 clock"] if q["extinction_dB"] is None)
+    shot = 1 / (2 * np.pi * 1e6 * C.GROUND_HFS_MHZ * 0.05 * 100)          # two pulses 50 ms apart, 1e4 atoms
+    circular = [r["n_window"] for r in read("39_circular_lattice", "clouds")["rows"] if r["light"] == "EOM" and r["circular"] == 1 and r["extinction_dB"] is None]
+    even = next(c["n_window"] for c in read("34_cooling_channels", "wide")["87"]["clouds"] if (c["line"], c["light"]) == ("D1", "uniform"))          # in cooling light as strong at every distance from the axis
+    crowded = {"use_circle_%s" % key: plain(r["n_window"]) for r in read("39_circular_lattice", "stretched")["circular"]["-1"]["D1 stretched, EOM"]["rows"] for key, k in (("few", 1.4), ("many", 14.0)) if r["partners"] == k}
+    circled, freed = (next(r["n_window"] for r in read("39_circular_lattice", "stretched")["circular"]["-1"]["D1 stretched, " + light]["rows"] if r["extinction_dB"] is None and not r["partners"]) for light in ("EOM", "AOMs"))
+    top = max(read("39_circular_lattice", "deep")["rows"], key=lambda r: r["power_W"])          # the deepest lattice, in circular and in linear light
+    below = next(r["n_window"] for r in read("28_lattice_map", "equal")["rows"] if r["name"] == "D2 clock, EOM" and r["wavelength_nm"] == 1064.0 and r["power_W"] == top["power_W"])
+    return dict(circular_eom=plain(min(circular)), circular_deep=plain(top["n_window"]), circular_deep_lin=plain(below), circular_deep_W="%g" % top["power_W"], use_wide=plain(even), use_circle_d1=plain(circled), use_circle_free=plain(freed), **crowded, use_shift=plain(abs(1e3 * read("39_circular_lattice", "shifts")["others_kHz"]["clock"]["0"])), use_home="%.0f" % (100 * own["home"]), use_t_linear="%.2f" % ms("linear"), use_zero="%.2f" % s["zero_G"], use_t_still="%.0f" % ms("circular, still field"), use_t_1mG="%.0f" % ms("gradient 1 mG"), use_t_held=plain(h["free_space_ms"]), use_t_long=plain(h["long_ms"]), use_free_gradient=plain(float(np.mean(h["gradient"]["free space"]))), use_bear_stretched="%.0f" % h["schemes"]["D2 stretched, EOM"]["twice_mG"], use_bear_end="%.0f" % h["schemes"]["end"]["twice_mG"], use_t_best="%.0f" % ms("lower field, gradient 0 mG"), use_lower="%.0f" % abs(1e3 * s["lower_G"]), use_T_low="%.0f" % (1e3 * r["cases"]["cooled, lowered"]["T_uK"]),
+                use_moved="%.0f" % (100 * np.interp(20.0, r["taus_us"], r["cases"]["cooled, lowered"]["transferred"])), use_noise="%.0f" % abs(n["rows"][0]["intensity_dB"]), use_ryd_loaded=plain(y["coherence"]["as loaded, lowered"]["fall_us"]),
+                use_ryd_low=plain(y["coherence"]["cooled, lowered"]["fall_us"]), use_clock=sci(shot, 1))
 
 
 def _with_kept(left):
@@ -717,36 +743,39 @@ PARTS = (
      "The same light on the D2 line, a pump for |1,0⟩, then slightly elliptical light.",
      ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization")),
     ("Part V. The cloud in the laboratory",
-     "What a Raman pulse reads, and how the clouds depend on the light, the field and the loading of an apparatus.",
+     "The light, the field and the loading of an apparatus, and what a Raman pulse reads.",
      ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature", "19_guided_mode", "20_transport", "21_anti_trapping")),
     ("Part VI. The lattice, the density and the tolerances",
-     "Lattices of other wavelengths and powers, clouds of many atoms, and what an apparatus with errors reaches.",
+     "Other lattices, many atoms, and an apparatus with errors.",
      ("22_trapping_wavelength", "23_density", "24_tolerances", "25_lp02_lattice", "26_optical_depth", "27_dark_states", "28_lattice_map", "29_field_noise")),
     ("Part VII. Raman light",
-     "What a Raman pulse can state after cooling in impure light, and the sequence that one run needs.",
+     "What a Raman pulse can state in impure light.",
      ("30_thermometry_claims",)),
     ("Part VIII. Another isotope",
-     "The clouds of the study with ⁸⁵Rb in the same lattice.",
+     "The same clouds with ⁸⁵Rb.",
      ("31_rubidium85",)),
     ("Part IX. Light from acousto-optic modulators alone",
-     "Every tone gets its own frequency and power, first in the model and then in the optics. More than one cooling channel follows.",
+     "Every tone gets its own frequency and power.",
      ("32_free_tones", "33_aom_light", "34_cooling_channels")),
     ("Part X. Raman pulses, measurement and cooling",
-     "A thermometry whose reading does not depend on the place of the atom, Raman sideband cooling, and the best scheme for each condition.",
+     "A thermometry without a model of the cooling, and a second way to cool.",
      ("35_repeated_pulses", "36_raman_cooling", "37_best_scheme")),
     ("Part XI. Light that changes in time",
-     "Programs of the power and the frequency of each tone during the cooling, and the stability that the light needs.",
+     "Programs of the light, and the stability that it needs.",
      ("38_changing_light",)),
-    ("Part XII. Additional coupling mechanisms",
+    ("Part XII. Uses of the cooled cloud",
+     "A lattice for a memory, and what the cooled cloud is worth.",
+     ("39_circular_lattice", "40_uses")),
+    ("Part XIII. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.",
      (("The other sidebands of the EOM", "modulator_sidebands"),)),
-    ("Part XIII. Engineering the light and the trap",
+    ("Part XIV. Engineering the light and the trap",
      "Each chapter changes one element of the apparatus, first the light and then the trap.",
      (("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
       ("Fiber with a 10 µm mode", "fiber_10um"))),
-    ("Part XIV. Alternative cooling schemes and subsequent manipulation",
+    ("Part XV. Alternative cooling schemes and subsequent manipulation",
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
      (("Swapped roles of the control and the probe", "swapped_roles"),
@@ -813,7 +842,7 @@ def chapters_block(root, planned_parts=False):
                 continue
             with open(os.path.join(places.folder(root, c), "README.md"), encoding="utf-8") as f:
                 links.append("[%s](%s/README.md)" % (f.readline().lstrip("# ").strip(), places.path(c)))
-        out += ["**%s.**%s" % (title, " " + intro if planned_parts else ""), "", " · ".join(links), ""]          # Fig. 15 of the README draws what each chapter adds
+        out += ["**%s.**%s" % (title, " " + intro if planned_parts else ""), "", " · ".join(links), ""]          # Fig. 16 of the README draws what each chapter adds
     return "\n".join(out).rstrip()
 
 
@@ -821,7 +850,7 @@ def chapters_block(root, planned_parts=False):
 MODE_PHOTO, MODE_PHOTO_10W = "6.5W__20", "10W__3"
 
 # the pages of the repository that hold the generated parts of the README content (headline_content), each holding those it marks
-ROOT_PAGES = ("README.md", "docs/RESULTS.md", "START_HERE.md", "docs/planned/README.md", "docs/CHAPTERS.md", "docs/APPARATUS.md", "docs/APPROXIMATIONS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md",
+ROOT_PAGES = ("README.md", "docs/RESULTS.md", "docs/IMPLEMENTATIONS.md", "START_HERE.md", "docs/planned/README.md", "docs/CHAPTERS.md", "docs/APPARATUS.md", "docs/APPROXIMATIONS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md",
               "docs/APPLICATIONS.md", "docs/OPTICS.md")
 
 
@@ -1372,6 +1401,10 @@ def headline_content(root):
         percent = {n: (100 * q["change"] / q["plain"]["n_window"], 100 * q["change_sem"] / q["plain"]["n_window"]) for n, q in O.load(path, "clouds.json")["clouds"].items()}
         values.update(an_design="%s ± %.0f" % (signed(percent["D2 tone"][0], 0), percent["D2 tone"][1]), an_most="%.0f" % max(abs(c) for c, _ in percent.values()))
     values.update(lattice_content(root))
+    returned = os.path.join(places.folder(root, "16_light_powers"), "results", "returned.json")
+    if os.path.exists(returned):                                   # the clock pair of the D2 line with a quarter of the light returned and every setting optimized for it (chapter 16)
+        with open(returned, encoding="utf-8") as f:
+            values.update({"ret_quarter": plain(r["n_window"]) for r in json.load(f)["rows"] if (r["name"], r["R"], r["held"]) == ("D2 clock, EOM", 0.25, False)})
     values.update(alike_content(root))
     path = os.path.join(root, "images", "optics.json")             # the optics of the cooling light on the axis, docs/OPTICS.md
     if os.path.exists(path):
@@ -1381,6 +1414,7 @@ def headline_content(root):
     r10 = os.path.join(places.folder(root, "10_trajectories"), "results")
     if os.path.exists(os.path.join(r10, "optimum.json")):         # the cloud as trajectories against one atom on the axis
         values["cloud_factor"] = factor(O.load(r10, "optimum.json")["n_10ms"] / o7["n_10ms"])
+    values.update({k: v for k, v in uses_content(root).items() if k not in ("use_shift", "use_bear_stretched", "use_bear_end")})          # those of docs/DESIGN.md
     if "38_changing_light" in places.numbered(root):
         q = O.load(os.path.join(places.folder(root, "38_changing_light"), "results"), "clouds.json")
         values.update({"program_" + k: plain(q["D2 " + k]["default, ramp"]["n_window"]) for k in ("clock", "stretched")})

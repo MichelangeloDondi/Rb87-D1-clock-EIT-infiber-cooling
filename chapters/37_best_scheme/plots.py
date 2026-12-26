@@ -30,7 +30,7 @@ CHAPTER, ROOT = 37, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
 minus = lambda text: text.replace("-", "−")
-FILES = ("light", "map", "after", "noise", "errors", "shared", "together", "removal", "collisions", "experiments", "steady", "crossed")
+FILES = ("one_laser", "light", "map", "after", "noise", "errors", "errors_d1", "shared", "together", "removal", "collisions", "experiments", "steady", "crossed", "longer", "longer_own")
 OTHERS = {"free": ("32_free_tones", "clouds.json"), "channels": ("34_cooling_channels", "clouds.json"), "channel_conditions": ("34_cooling_channels", "conditions.json"), "pulses": ("36_raman_cooling", "pairs.json"),
           "published": ("36_raman_cooling", "published.json"), "levels": ("32_free_tones", "levels.json")}
 STARTS, PURITIES, SCATTERS = ("colder", "default", "hotter"), (None, 20.0, 10.0), (0.0, 10.0, 20.0, 50.0, 100.0)
@@ -38,6 +38,7 @@ WINE, INDIGO = "#882255", "#332288"
 LOOK = {"end": dict(color=WINE, marker="o"), "m = 0": dict(color=INDIGO, marker="^"), "D2 clock": dict(color=style.COLOR["D2 line"], marker="s"), "D2 stretched": dict(color=style.OKABE_ITO["vermilion"], marker="D")}
 SAID = {"end": "pulses on |1,−1⟩", "m = 0": "pulses on |1,0⟩", "D2 clock": "EIT, clock pair", "D2 stretched": "EIT, stretched pair"}
 DEGENERATE = dict(color="#777777", marker="v", mfc="white", ls=(0, (4, 1.6)))
+ONE_LASER = dict(color=style.OKABE_ITO["vermilion"], marker="D", mfc="white", ls=(0, (2.2, 1.2)))          # the stretched pair in the light of one laser with an EOM, which in impure light ends below that of four free tones
 FAMILIES = (("Raman pulses", ("end", "m = 0")), ("EIT cooling", ("D2 clock", "D2 stretched")))
 STEADY = ("m = 0", "D2 clock")                                     # the schemes that a scatter of 100 mG leaves as they are
 
@@ -96,11 +97,23 @@ def rising(x, y, e):
     return u[u >= 0], v[u >= 0]
 
 
+def one_laser(d, dB):
+    """[(scatter of the field in mG, <n>, its error)] of the stretched pair of the D2 line in the light of one laser with an EOM, with its settings optimized for each point: in the steady field from chapter 14"""
+    r = overview.alike(os.path.dirname(ROOT))["D2 stretched, EOM"][dB]
+    return [(0.0, r["n_window"], r["sem_window"])] + sorted((r["scatter_mG"], r["n_window"], r["sem_window"]) for r in d.get("one_laser", dict(rows=[]))["rows"] if r["extinction_dB"] == dB and r["scatter_mG"] >= 10)
+
+
+def draw_one_laser(ax, d, dB):
+    x, y, e = np.array(one_laser(d, dB)).T
+    ax.plot(*rising(x, y, e), color=ONE_LASER["color"], ls=ONE_LASER["ls"], lw=1.2, gid=curves.AS_COMPUTED, zorder=3)
+    ax.errorbar(x, y, yerr=e, color=ONE_LASER["color"], marker=ONE_LASER["marker"], mfc="white", ls="none", ms=4.0, mew=0.9, elinewidth=0.8, zorder=5)
+
+
 def methods_figure(d):
     """<n> of the Raman pulses, of degenerate Raman cooling and of EIT cooling against the scatter of the field, in pure light and at two extinction ratios, from 200/30 uK, with the range of the three starts"""
     t = table(d)
-    fig, axs = style.figure("two", 6.9, ncols=3, sharey=True)
-    fig.subplots_adjust(left=0.075, right=0.99, bottom=0.165, top=0.835, wspace=0.07)
+    fig, axs = style.figure("two", 7.2, ncols=3, sharey=True)
+    fig.subplots_adjust(left=0.075, right=0.99, bottom=0.16, top=0.80, wspace=0.07)
     third = {("default", r["extinction_dB"], r["scatter_mG"]): r for r in d["pulses"]["87"]["degenerate"] if r["start"] == "default"}
     for ax, dB, letter in zip(axs, PURITIES, "abc"):
         for rows, look in [(t[n], LOOK[n]) for n in LOOK] + [(third, DEGENERATE)]:
@@ -114,14 +127,16 @@ def methods_figure(d):
                 ax.fill_between(u, low, high, color=look["color"], alpha=0.16, lw=0, zorder=1)
             own = np.array([rows["default", dB, mG]["scatter_mG"] == mG for mG in x])                                # a cloud of its own, and not that of the steady field
             ax.errorbar(x[own], y[own], yerr=[np.minimum(e, 0.6 * y)[own], e[own]], color=look["color"], marker=look["marker"], mfc=look.get("mfc", look["color"]), ls="none", ms=4.0, mew=0.9, elinewidth=0.8, zorder=4)
+        if dB is not None:
+            draw_one_laser(ax, d, dB)
         ax.set(yscale="log", xlim=(-3, 103), ylim=(2.5e-4, 0.6), xlabel="scatter of the field (mG rms)", title="pure light" if dB is None else "extinction ratio %g dB" % dB)
         ax.title.set_fontsize(style.TICK_PT)
         style.panel(ax, letter, x=0.0, y=1.02)
     axs[0].set_ylabel("⟨n⟩ from 7 to 10 ms")
-    looks = list(LOOK.items()) + [("degenerate", DEGENERATE)]
-    fig.legend([style.plt.Line2D([], [], color=q["color"], ls=q.get("ls", "-"), marker=q["marker"], mfc=q.get("mfc", q["color"]), ms=4.4, lw=1.5) for _, q in looks], [dict(SAID, degenerate="degenerate Raman pulses")[n] for n, _ in looks],
-               loc="upper center", ncol=5, frameon=False, fontsize=style.TICK_PT, columnspacing=1.3, handletextpad=0.5)
-    figures.save(fig, IMAGES, "fig2_methods", path("map", "light", "pulses"))
+    looks = list(LOOK.items()) + [("one laser", ONE_LASER), ("degenerate", DEGENERATE)]
+    fig.legend([style.plt.Line2D([], [], color=q["color"], ls=q.get("ls", "-"), marker=q["marker"], mfc=q.get("mfc", q["color"]), ms=4.4, lw=1.5) for _, q in looks], [dict(SAID, **{"degenerate": "degenerate Raman pulses", "one laser": "EIT, stretched pair, one laser"})[n] for n, _ in looks],
+               loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT, columnspacing=1.3, handletextpad=0.5)
+    figures.save(fig, IMAGES, "fig2_methods", path("map", "light", "pulses", "one_laser"))
 
 
 CONDITIONS = {"pure": ("default", None, 0.0), "20 dB": ("default", 20.0, 0.0), "20 mG": ("default", None, 20.0)}
@@ -132,9 +147,19 @@ ROWS = (("Raman pulses", None), ("|1,−1⟩ → |2,−1⟩", ("pulses", "87", "
         ("Degenerate Raman cooling", None), ("|1,−1⟩ → |1,0⟩", ("pulses", "87", "degenerate"), (0, 0, 1, 1), "50 mG"),
         ("EIT cooling, free tones", None), ("D2 line, stretched pair", ("free", "87", "D2 stretched"), (1, 0, 0, 0), "10 mG"), ("D2 line, clock pair", ("free", "87", "D2 clock"), (1, 0, 0, 0), "0.3 G"),
         ("D1 line, two probes", ("channels", "87", "D1 F'2 second"), (1, 1, 0, 0), "10 mG"), ("D1 line, stretched pair", ("free", "87", "D1 stretched"), (1, 1, 0, 0), "10 mG"), ("D1 line, clock pair", ("free", "87", "D1 clock"), (1, 1, 0, 0), "0.3 G"),
+        ("D1 line, clock pair, shifting tone", ("toned",), (1, 1, 0, 0), "0.2 G"), ("D1 line, stretched pair, circular lattice", ("circled", "AOMs"), (1, 1, 0, 0), "5 mG"),
         ("⁸⁵Rb, D2 line, stretched pair", ("free", "85", "D2 stretched"), (1, 0, 0, 0), "10 mG"),
         ("EIT cooling, one laser with an EOM", None), ("D2 line, stretched pair, 50 G", ("alike", "D2 stretched, EOM"), (0, 0, 0, 0), "10 mG"), ("D2 line, clock pair", ("alike", "D2 clock, EOM"), (0, 0, 0, 0), "0.3 G"),
+        ("D1 line, stretched pair, circular lattice", ("circled", "EOM"), (0, 1, 0, 0), "7 mG"),
         ("the design to build now", ("modulators", "D2 tone"), (0, 0, 0, 0), "1 G"))
+
+
+LATER = {"toned": ("34_cooling_channels", "toned.json"), "toned_field": ("34_cooling_channels", "toned_field.json"), "circled": ("39_circular_lattice", "stretched.json")}          # results of other chapters, once they exist
+
+
+def later(name):
+    f = os.path.join(ROOT, LATER[name][0], "results", LATER[name][1])
+    return O.load(os.path.dirname(f), LATER[name][1]) if os.path.exists(f) else None
 
 
 def values_of(d, where):
@@ -143,6 +168,11 @@ def values_of(d, where):
     pick = lambda rows, flat=False: {n: (q["n_window"], q["sem_window"]) for n, c in CONDITIONS.items() for q in ({key(r): r for r in rows}.get(c) or ({key(r): r for r in rows}.get(CONDITIONS["pure"]) if flat and n == "20 mG" else None),) if q}
     if where[0] == "alike":                                        # the common search of chapter 14
         rows = overview.alike(os.path.dirname(ROOT)).get(where[1], {})
+        return {n: (rows[dB]["n_window"], rows[dB]["sem_window"]) for n, dB in (("pure", None), ("20 dB", 20.0)) if dB in rows}
+    if where[0] == "toned":                                        # the light of chapter 34 that shifts the two sublevels
+        return pick([r for r in later("toned")["87"]["rows"] if not r["partners"]], True) if later("toned") else {}
+    if where[0] == "circled":                                      # the lattice light of chapter 39
+        rows = {r["extinction_dB"]: r for r in later("circled")["circular"]["-1"]["D1 stretched, " + where[1]]["rows"] if not r["partners"]} if later("circled") else {}
         return {n: (rows[dB]["n_window"], rows[dB]["sem_window"]) for n, dB in (("pure", None), ("20 dB", 20.0)) if dB in rows}
     if where[0] not in d and where[0] != "modulators":
         return {}
@@ -159,6 +189,12 @@ def values_of(d, where):
 
 def borne(where, field):
     """the error of the field at which <n> of a scheme rises by half, from chapter 14 where it has the configuration"""
+    if where[0] in ("toned", "circled"):
+        q = later("toned_field")["87"] if where[0] == "toned" and later("toned_field") else later("circled")["circular"]["-1"]["D1 stretched, " + where[1]] if where[0] == "circled" and later("circled") else None
+        if q is None:
+            return field
+        e, n = np.array(q["errors_mG"]), np.maximum.accumulate(q["n"] if "n" in q else q["errors"])
+        return overview.said_field(float(np.interp(overview.BORNE_RISE * n[0], n, e)))
     name = {"alike": where[-1], "free": where[-1] + ", AOMs"}.get(where[0]) if "85" not in where else None
     found = overview.borne_mG(os.path.dirname(ROOT))
     return overview.said_field(found[name]) if name in found else field
@@ -169,12 +205,12 @@ def schemes_figure(d):
     n = sum(1 if len(r) > 2 else 1.15 for r in ROWS)
     tall = 2.4 + 0.62 * n
     fig, (ax, bx) = style.figure("two", tall, ncols=2, gridspec_kw=dict(width_ratios=(1, 1.02)))
-    fig.subplots_adjust(left=0.235, right=0.99, bottom=1.25 / tall, top=1 - 1.05 / tall, wspace=0.03)
+    fig.subplots_adjust(left=0.285, right=0.99, bottom=1.25 / tall, top=1 - 1.05 / tall, wspace=0.03)
     y, at = 0.0, np.arange(len(ADDED))
     for r in ROWS:
         if r[1] is None:
             y += 0.15
-            ax.text(-0.60, y, r[0], transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=style.TICK_PT, fontweight="bold")
+            ax.text(-0.82, y, r[0], transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=style.TICK_PT, fontweight="bold")
             y += 1.0
             continue
         name, where, adds, field = r[0], r[1], r[2], borne(r[1], r[3])
@@ -197,7 +233,7 @@ def schemes_figure(d):
                fontsize=style.TEXT_MIN_PT)
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=0.0, y=1 + 0.45 / (tall - 2.3))
-    figures.save(fig, IMAGES, "fig3_schemes", path(*[n for n in ("free", "channels", "channel_conditions", "pulses") if n in d]) + [os.path.join(os.path.dirname(HERE), "14_polarization", "results", f) for f in ("equal.json", "errors.json")])
+    figures.save(fig, IMAGES, "fig3_schemes", path(*[n for n in ("free", "channels", "channel_conditions", "pulses") if n in d]) + [os.path.join(os.path.dirname(HERE), "14_polarization", "results", f) for f in ("equal.json", "errors.json")] + [os.path.join(ROOT, *v[:1], "results", v[1]) for v in LATER.values() if os.path.exists(os.path.join(ROOT, v[0], "results", v[1]))])
 
 
 def time_figure(d):
@@ -242,14 +278,22 @@ def after_figure(d):
 
 
 LABORATORY = {"end": ("end", SAID["end"], LOOK["end"]), "m = 0": ("zero", SAID["m = 0"], LOOK["m = 0"]), "D2 stretched": ("stretched", SAID["D2 stretched"], LOOK["D2 stretched"]),
-              "D2 clock 2": ("clock", "EIT, clock pair, F′ = 2", LOOK["D2 clock"]), "D2 clock 1": ("other", "EIT, clock pair, F′ = 1", dict(LOOK["D2 clock"], marker="v"))}          # the tag of its values, label and look of a row
+              "D2 clock 2": ("clock", "EIT, clock pair, F′ = 2", LOOK["D2 clock"]), "D2 clock 1": ("other", "EIT, clock pair, F′ = 1", dict(LOOK["D2 clock"], marker="v")),
+              "toned": ("toned", "EIT on D1, shifting tone", dict(color=style.OKABE_ITO["bluish_green"], marker="P")), "circled": ("circled", "EIT on D1, circular lattice", dict(color=style.OKABE_ITO["blue"], marker="^"))}          # the tag of its values, label and look of a row
+
+
+def laboratories_of(d):
+    """{size of the errors: dict(exact, n)} of every scheme, those of the stage errors_d1 among them"""
+    more = d.get("errors_d1", {}).get("sizes", {})
+    return {size: dict(r, exact=dict(r["exact"], **more.get(size, {}).get("exact", {})), n=dict(r["n"], **more.get(size, {}).get("n", {}))) for size, r in d["errors"]["sizes"].items()}
 
 
 def errors_figure(d):
     """<n> of the four schemes in laboratories with errors of every kind, for errors of two sizes"""
-    q = d["errors"]["sizes"]
-    fig, axs = style.figure("two", 6.8, ncols=len(q), sharey=True, sharex=True)
-    fig.subplots_adjust(left=0.18, right=0.985, bottom=0.155, top=0.90, wspace=0.05)
+    q = laboratories_of(d)
+    many = max(len(r["n"]) for r in q.values()) > 5
+    fig, axs = style.figure("two", 8.6 if many else 6.8, ncols=len(q), sharey=True, sharex=True)
+    fig.subplots_adjust(left=0.19, right=0.985, bottom=0.125 if many else 0.155, top=0.92 if many else 0.90, wspace=0.05)
     rng = np.random.default_rng(1)
     for ax, letter, (size, r) in zip(axs, "ab", q.items()):
         shown = [name for name in LABORATORY if name in r["n"]]
@@ -268,7 +312,7 @@ def errors_figure(d):
         ax.title.set_fontsize(style.LABEL_PT)
         ax.spines["left"].set_visible(False)
         style.panel(ax, letter, x=0.0, y=1.03)
-    figures.save(fig, IMAGES, "fig5_errors", path("errors"))
+    figures.save(fig, IMAGES, "fig5_errors", path(*[n for n in ("errors", "errors_d1") if n in d]))
 
 
 LENGTH_MM = 1.1                                                    # the rms length of the cloud that the lattice captures from the molasses (chapters 20 and 23)
@@ -448,6 +492,17 @@ def page_values(d):
     v = {}
     if not ("map" in d and "light" in d):
         return v
+    if "longer" in d:                                              # the light of one laser followed to 20 ms, beside the clouds of chapter 14 after 10 ms
+        before = {(r["name"], r["extinction_dB"]): r["n_window"] for r in O.load(os.path.join(ROOT, "14_polarization", "results"), "equal.json")["rows"]}
+        for r in d["longer"]["rows"]:
+            if r["name"] in ("D2 clock, EOM", "D2 stretched, EOM"):
+                key = "%s_%s" % ("clock" if "clock" in r["name"] else "stretched", "pure" if r["extinction_dB"] is None else "%.0f" % r["extinction_dB"])
+                v.update({"long_" + key: pages.plain(r["n_window"]), "held_" + key: pages.plain(before[r["name"], r["extinction_dB"]])})
+                if key == "clock_pure":
+                    v.update({"lost_%dms" % t: "%.1f" % (100 * (1 - r["kept_t"][r["times_us"].index(1e3 * t)])) for t in (10, 20)})
+    if "longer_own" in d:
+        r = next(r for r in d["longer_own"]["rows"] if r["name"] == "D2 clock, EOM" and r["extinction_dB"] is None)
+        v["long_gain"] = "%.0f" % (100 * (1 - r["estimate"] / r["held"]))
     t = table(d)
     for n, k in KEY.items():
         for s in STARTS:
@@ -519,12 +574,14 @@ def page_values(d):
     if "levels" in d:                                             # the hot cloud of EIT cooling with more axial levels
         v["hot_levels"] = pages.pm(d["levels"]["24"]["n_window"], d["levels"]["24"]["sem_window"])
     q = overview.alike(os.path.dirname(ROOT))["D2 stretched, EOM"]          # the stretched pair with the EOM in 50 G
-    v.update(own_pair_pure=two(q[None]["n_window"]), own_pair_10=two(q[10.0]["n_window"]))
+    v.update(own_pair_pure=two(q[None]["n_window"]), own_pair_20=two(q[20.0]["n_window"]), own_pair_10=two(q[10.0]["n_window"]))
     if "together" in d:                                           # the settings optimized for the partners: shared_ with those of a cloud of 1e4 atoms, five_ with five, and there_ the estimate of one atom in the first light
         q = {LABORATORY[n][0]: rows for n, rows in d["together"].items()}
         for k, rows in q.items():
             v.update({"shared_" + k: two(rows[0]["n_window"]), "five_" + k: two(rows[1]["n_window"]), "there_" + k: two(rows[0]["estimate_alone"])})
             v.update({"many_" + k: two(r["n_window"]) for r in rows if r["partners"] == 14.0})
+            v.update({"yield_" + k: "%.0f" % (100 * r["P0"] * (1 - r["lost_10ms"])) for r in rows if r["partners"] == 14.0})          # of the atoms at the start, in the axial ground level
+            v["each_" + k] = "%.4f" % np.polyfit([r["partners"] for r in rows], [r["n_window"] for r in rows], 1, w=[1 / r["sem_window"] for r in rows])[0]          # what each further partner adds
         v["shared_ratio"] = "%.1f" % (q["stretched"][0]["n_window"] / q["end"][0]["n_window"])
         if all(len(rows) > 2 for rows in q.values()):
             v["many_ratio"] = "%.1f" % (q["stretched"][2]["n_window"] / q["end"][2]["n_window"])
@@ -549,7 +606,7 @@ def page_values(d):
         v["laboratories"] = "%d" % len(d["errors"]["sizes"]["1"]["draws"])
         middle = lambda name: np.median([x for x in d["errors"]["sizes"]["1"]["n"][name] if x is not None])
         v["errors_ratio"] = "%.1f" % (middle("D2 stretched") / middle("end"))
-    for size, r in d.get("errors", {}).get("sizes", {}).items():    # all_SCHEME_SIZE, the median over the laboratories, with _low and _high for 68 percent
+    for size, r in (laboratories_of(d) if "errors" in d else {}).items():    # all_SCHEME_SIZE, the median over the laboratories, with _low and _high for 68 percent
         for name, values in r["n"].items():
             u = np.array([x for x in values if x is not None])
             k = "all_%s_%s" % (LABORATORY[name][0], size)
@@ -560,6 +617,9 @@ def page_values(d):
         for c, (m, _) in values_of(d, where).items():
             v["n_%s_%s" % (name, c.replace(" ", ""))] = two(m)
     v.update({"n_d1stretched_%g" % r["extinction_dB"]: two(r["n_window"]) for r in d["free"]["87"]["D1 stretched"] if r["extinction_dB"]})
+    for key, where in (("n_toned", ("toned",)), ("n_circled", ("circled", "EOM")), ("n_circled_free", ("circled", "AOMs"))):          # the results of chapters 34 and 39
+        if values_of(d, where):
+            v[key] = two(values_of(d, where)["pure"][0])
     return v
 
 

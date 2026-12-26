@@ -12,5 +12,21 @@
   "../results/clouds.json": "ddcf0f2be37ffa6264f534249459fb296f870660b9d7a267bc947650552a7e52",
   "../results/conditions.json": "dde4758acb460fe652abcea78d3f50f7938364796b637ff963d63ea7e3191ba2",
   "../results/field.json": "f765940ac5da95593b52bf110a90076802d25467452ccbec20717e9c77fbe7b1"
+ },
+ "fig5_shifting": {
+  "../results/followed.json": "24317cf0ebc4e0d132616c5d674023850718f4e53d72ab9efe27967475a4cf29",
+  "../results/shifting.json": "3e895560489317c31cac362daa61a96a4778e0f1bc6f208fd10891b2bbb2d3a9"
+ },
+ "fig6_strength": {
+  "../results/asked.json": "4fc15668cdc04c67f0211ea3549a67910722177a44209f9659c0bd9a4660cecb",
+  "../results/followed.json": "24317cf0ebc4e0d132616c5d674023850718f4e53d72ab9efe27967475a4cf29",
+  "../results/strength.json": "dccc3dccbdb26a0ac4ed161eec4081dddd146a53c5b70cf0fc9ed6b05817ebea"
+ },
+ "figA1_wide": {
+  "../results/asked.json": "4fc15668cdc04c67f0211ea3549a67910722177a44209f9659c0bd9a4660cecb",
+  "../results/wide.json": "1274f34f11c520110dca168e735a464c0f290e59d93efdb13735f4e02308f05c"
+ },
+ "figV1_again": {
+  "../results/again.json": "a33b40917f592cf2b3cbbd04badbed9823453f2e523e50ae5c443ed17f852b00"
  }
 }

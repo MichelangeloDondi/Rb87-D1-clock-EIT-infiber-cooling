@@ -50,7 +50,7 @@ One formula holds for both lines ([Appendix B](APPENDIX.md#b-the-narrow-resonanc
 x(p) = \frac{\delta_c p}{1 + (\delta_L / \Delta) (1 - p)} + S (1 - p) - \delta_\mathrm{eff}, \qquad (34.1)
 ```
 
-with δ_c the light shift by the control through |2′,0⟩ on the axis and δ_L the shift of the line by the lattice. S is the shift of |1,−1⟩ on the axis by all the other couplings, less that of |2,+1⟩. The first term falls faster than the red sideband ω_z p^{1/2}, and the second one rises. For S near half of ω_z the sum follows the sideband across the core. The D2 line has S = <!--v:S_d2-->0.61<!--/v--> ω_z and the D1 line <!--v:S_d1-->−0.11<!--/v--> ω_z.
+with δ_c the light shift by the control through |2′,0⟩ on the axis and δ_L the shift of the line by the lattice. S is the shift of |1,−1⟩ on the axis by all the other couplings, less that of |2,+1⟩. The first term falls faster than the red sideband ω_z p^{1/2}, and the second one rises. For S near half of ω_z the sum follows the sideband across the core. The zero of the spectrum moves with S as well, but the carrier absorbs at most <!--v:carrier_most-->0.2<!--/v--> percent of the rate on the red sideband at every distance. The D2 line has S = <!--v:S_d2-->0.61<!--/v--> ω_z and the D1 line <!--v:S_d1-->−0.11<!--/v--> ω_z.
 
 ## Field and purity
 
@@ -61,5 +61,43 @@ with δ_c the light shift by the control through |2′,0⟩ on the axis and δ_L
 The second channel uses |2,−1⟩, which moves with the field against |1,−1⟩ by 1.4 kHz/mG. The two channels therefore need a steady field, as the stretched pair does (Fig. 34.4a). At fixed settings an error of 10 mG raises the estimate from <!--v:field_both_0-->0.0059<!--/v--> to <!--v:field_both_10-->0.011<!--/v--> at most, and one of 20 mG to <!--v:field_both_20-->0.041<!--/v-->. The stretched pair with a second probe is less sensitive and stays at <!--v:field_swapped_20-->0.0092<!--/v--> with 20 mG. The clock pair alone keeps its value within 100 mG.
 
 With settings optimized for a field that scatters by 20 mG the two clouds with two channels end at <!--v:n_both_d1_mG20-->0.011<!--/v--> and <!--v:n_mirror_d1_mG20-->0.0095<!--/v-->, below the clock pair at <!--v:n_clock_d1-->0.014<!--/v--> (Fig. 34.4b). At 20 dB they end at <!--v:n_both_d1_20dB-->0.0082<!--/v--> and <!--v:n_mirror_d1_20dB-->0.0090<!--/v-->. Two channels are the best EIT cooling of the D1 line under each of these conditions. With several atoms in a site the two probes on |1,−1⟩ end at <!--v:n_both_1.4-->0.015<!--/v--> in a cloud of 10⁴ atoms and at <!--v:n_both_14-->0.050<!--/v--> in one of 10⁵, with light optimized for their collisions.
+
+## A tone that shifts the two sublevels
+
+![The narrow resonance of the clock pair of the D1 line with a shifting tone beside the red sideband, its cooling rate across the core, and the mean occupation of the pairs without and with the tone](images/fig5_shifting.png)
+
+*__Fig. 34.5. A shifting tone.__ (a) The narrow resonance of the clock pair of the D1 line without and with the tone, and the red sideband. (b) The cooling rate at each distance from the axis. (c) ⟨n⟩ of one atom in a site from the moving clouds (filled) and of a cloud of 10⁵ atoms from the estimate (open). Every setting is optimized for each symbol.*
+
+Equation (34.1) gives the shift S that the D1 line lacks. The narrow resonance meets the red sideband on the axis, and once more at the distance where the intensity has fallen to the share p_e, for
+
+```math
+\frac{S}{\omega_z} = \frac{1}{1 - p_e} \left[ \sqrt{p_e} + d - \frac{(1 + d) p_e}{1 + (\delta_L / \Delta) (1 - p_e)} \right], \qquad d = \frac{\delta_\mathrm{eff}}{\omega_z}. \qquad (34.2)
+```
+
+In the lattice of the study the atoms spend <!--v:edge_share-->85<!--/v--> percent of their time within <!--v:edge_um-->14<!--/v--> µm, where p_e = <!--v:edge_p-->0.38<!--/v-->. With this p_e the equation asks for <!--v:rule_d2-->0.57<!--/v--> ω_z in the light of the D2 line, close to its S = <!--v:S_d2-->0.61<!--/v--> ω_z. The D1 line would need <!--v:rule_d1-->0.47<!--/v--> ω_z and has <!--v:S_d1-->−0.11<!--/v--> ω_z.
+
+A tone far from resonance can supply this shift. It has the polarization and the direction of the control and lies <!--v:tone_GHz-->0.6<!--/v--> GHz below the transitions of F = 2. Those of F = 1 lie 6.8 GHz higher, so that the tone lowers |2,+1⟩ by <!--v:tone_control-->261<!--/v--> kHz and |1,−1⟩ by <!--v:tone_probe-->25<!--/v--> kHz. It takes <!--v:tone_uW-->0.87<!--/v--> µW in the fiber, <!--v:tone_more-->3<!--/v--> times the power of the control. An AOM near <!--v:tone_aom-->0.7<!--/v--> GHz in double pass makes it from the light of the control ([Appendix C](APPENDIX.md#c-the-shifting-tone)).
+
+With the tone the narrow resonance follows the red sideband on the D1 line as well (Fig. 34.5a). The search varies every setting without Eq. (34.2), and it ends at S = <!--v:tone_S-->0.63<!--/v--> ω_z where the equation asks for <!--v:tone_rule-->0.69<!--/v--> ω_z. In a cloud of 10⁵ atoms the two are <!--v:dense_S-->0.93<!--/v--> and <!--v:dense_rule-->0.94<!--/v--> ω_z.
+
+The clock pair ends at <!--v:tone_d1_clock-->0.0049<!--/v-->, against <!--v:bare_d1_clock-->0.015<!--/v--> without the tone, each with its settings optimized. The mean cooling rate over the orbits rises from <!--v:bare_d1_clock_cooling-->7<!--/v--> to <!--v:tone_d1_clock_cooling-->7<!--/v--> per millisecond, and the heating falls from <!--v:bare_d1_clock_heating-->0.044<!--/v--> to <!--v:tone_d1_clock_heating-->0.023<!--/v-->. The transition of the pair still moves by only <!--v:tone_slope-->27<!--/v--> Hz per milligauss.
+
+In light of 20 and 10 dB the pair ends at <!--v:toned_20-->0.0055<!--/v--> and <!--v:toned_10-->0.012<!--/v-->, and in pure light at <!--v:toned_100mG-->0.0051<!--/v--> in a field that scatters by 100 mG from run to run. In a field that scatters by more than 10 mG these are the lowest values of EIT cooling in this study. In clouds of 10⁴ and 10⁵ atoms it ends at <!--v:toned_few-->0.012<!--/v--> and <!--v:toned_many-->0.038<!--/v-->. The estimate for the denser cloud falls from <!--v:bare_d1_clock_dense-->0.053<!--/v--> to <!--v:tone_d1_clock_dense-->0.036<!--/v--> with the tone.
+
+![The light shift of the pair in every optimized light against that of Eq. (34.2), the estimate against this shift, and the estimate against errors of the powers](images/fig6_strength.png)
+
+*__Fig. 34.6. The shift of the pair.__ (a) S in the 36 lights that [chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) has optimized and in two lights with the shifting tone, against the shift that Eq. (34.2) asks for. The 36 lights differ in the pair, the modulators and the extinction ratio. The small symbols are those of [chapter 28](../28_lattice_map/README.md) for nine depths of the lattice. (b) The estimate of the clock pair of the D1 line against S, which the power of the tone sets, with every other setting searched at each point. (c) The same against an error of the power of one tone or of every tone, with all the settings held.*
+
+No search holds Eq. (34.2), so that the optimized lights test it (Fig. 34.6a). The <!--v:asked_count-->16<!--/v--> lights of the D2 line give their pairs the shift that the equation asks for with a standard deviation of <!--v:asked_rms-->0.07<!--/v--> ω_z, from pure light to 10 dB. In lattices from <!--v:deep_lo-->0.13<!--/v--> to <!--v:deep_hi-->2.1<!--/v--> mK the cloud changes its size. The distance with this share of the time falls from <!--v:deep_um_hi-->15<!--/v--> to <!--v:deep_um_lo-->7<!--/v--> µm, and the <!--v:deep_count-->36<!--/v--> lights optimized there follow the equation with a standard deviation of <!--v:deep_rms-->0.10<!--/v--> ω_z.
+
+On the D1 line S lies between <!--v:asked_d1_lo-->−0.12<!--/v--> and <!--v:asked_d1_hi-->0.02<!--/v--> ω_z in every light. With the tone this line meets the equation too.
+
+The estimate has one minimum as a function of S (Fig. 34.6b), and lies within a tenth of it for S between <!--v:strong_lo-->0.5<!--/v--> and <!--v:strong_hi-->0.8<!--/v--> ω_z. Equation (34.2) is fulfilled at <!--v:strong_meet-->0.8<!--/v--> ω_z.
+
+The powers of the control and of the tone have to keep their ratio (Fig. 34.6c). An error of 2 percent in one of them raises the estimate from <!--v:tone_est-->0.0045<!--/v--> to <!--v:tone_one_2-->0.0055<!--/v--> at most. An error of 5 percent that all the tones of one laser share leaves it at <!--v:tone_all_5-->0.0050<!--/v-->.
+
+The stretched pair of the D1 line gains from the tone as well, from <!--v:bare_d1_stretched-->0.0086<!--/v--> to <!--v:tone_d1_stretched-->0.0048<!--/v--> for one atom in a site and in the estimate from <!--v:bare_d1_stretched_dense-->0.046<!--/v--> to <!--v:tone_d1_stretched_dense-->0.033<!--/v--> for a cloud of 10⁵ atoms. On the D2 line F′ = 3 supplies the shift, and the search turns the tone off.
+
+In light wider than the lattice, as in free space, the lattice alone can make the resonance follow. The D1 line then ends at <!--v:wide_d1_uniform-->0.0033<!--/v--> without a further tone ([Appendix D](APPENDIX.md#d-cooling-light-wider-than-the-lattice)).
 
 The [appendix](APPENDIX.md) gives the frame of the further tones and the settings, and the [validation](VALIDATION.md) the tests.

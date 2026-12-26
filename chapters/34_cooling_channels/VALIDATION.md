@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The further tones](#a-the-further-tones) · [B. The estimate](#b-the-estimate) · [Reproduction](#reproduction)
+**Contents:** [A. The further tones](#a-the-further-tones) · [B. The estimate](#b-the-estimate) · [C. The shifting tone](#c-the-shifting-tone) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 ## A. The further tones
@@ -15,6 +15,18 @@
 ## B. The estimate
 
 The estimate and the clouds are shown together in [Fig. 34.2](README.md#two-and-three-channels). The ratio of the cloud to the estimate lies between <!--v:ratio_low-->1.1<!--/v--> and <!--v:ratio_high-->1.5<!--/v-->, as in [chapter 32](../32_free_tones/VALIDATION.md#b-the-estimate-for-the-moving-clouds). With ten distances from the axis in place of sixteen a search finds settings whose resonances lie on these distances, and the estimate falls below the cloud by a factor of two.
+
+## C. The shifting tone
+
+![The mean axial occupation of an atom held at a distance from the axis, without and with the shifting tone, from the model and from an independent program](images/figV1_again.png)
+
+*__Fig. V34.1. The clock pair of the D1 line in two programs.__ ⟨n⟩ after 10 ms of an atom held at each distance from the axis, from an axial temperature of 8 µK and with six axial levels. The lines are the master equation of `core/d1.py` and the symbols that of `core/product_states.py`. Each case has the settings of its search.*
+
+`core/product_states.py` shares only the measured constants with the model. It starts from the products of the electron spin, the nuclear spin and the orbital angular momentum, so that the selection rules and the line strengths are results of its diagonalization. The two programs agree within <!--v:again_gap-->8<!--/v--> percent at every distance, with the tone and without it.
+
+Without the tone ⟨n⟩ of the held atom has one minimum, at the distance where the narrow resonance meets the red sideband. It is <!--v:again_axis_bare-->0.035<!--/v--> on the axis and <!--v:again_edge_bare-->0.21<!--/v--> at <!--v:again_r-->14<!--/v--> µm. With the tone it is <!--v:again_axis_tone-->0.0084<!--/v--> on the axis and <!--v:again_edge_tone-->0.0092<!--/v--> at <!--v:again_r-->14<!--/v--> µm. The moving clouds average over these distances.
+
+The tone enters the model by its rates and light shifts alone. Its detuning exceeds its Rabi frequency by a factor of about <!--v:tone_over-->24<!--/v-->. It therefore keeps at most <!--v:tone_excited-->0.045<!--/v--> percent of an atom in the excited level.
 
 ## Reproduction
 

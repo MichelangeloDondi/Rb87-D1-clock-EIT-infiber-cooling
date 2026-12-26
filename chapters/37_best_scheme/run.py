@@ -2,6 +2,7 @@
 
     python run.py light      results/light.json      EIT cooling with free tones on the D2 line, the clock pair and the stretched pair for every start, extinction ratio and scatter of the field together
     python run.py map        results/map.json        the Raman pulses of chapter 36 for the same conditions together
+    python run.py one_laser  results/one_laser.json  the stretched pair of the D2 line in the light of one laser with an EOM, in impure light and in a field that scatters, with settings searched for each point
     python run.py steady     results/steady.json     the schemes whose settings of a steady field serve every scatter, with the largest scatter
     python run.py after      results/after.json      Raman pulses that follow EIT cooling, in the light of the design to build now and with free tones
     python run.py noise      results/noise.json      the four schemes with a lattice whose depth fluctuates
@@ -11,8 +12,12 @@
     python run.py together   results/together.json   the four schemes with settings searched for 1.4, 5 and 14 partners in the site
     python run.py crossed    results/crossed.json    the two leading schemes with 5 partners, for two numbers of axial levels and two distributions of the partners' velocities
     python run.py experiments results/experiments.json  the model of EIT cooling with the light of two published experiments on 85Rb in free-space lattices (core.lattice_eit)
+    python run.py longer     results/longer.json     the schemes of the D2 line followed to 20 ms, twice the time of the study, in pure light and at 20 and 10 dB
+    python run.py longer_own results/longer_own.json both pairs with settings searched for the last 3 of 20 ms, and their clouds
+    python run.py rates      results/rates.json      <n> of both pairs against the time up to 50 ms in the rate model of the searches, on both lines in the light of one laser
     python run.py headline   results/headline.json   the numbers of the first page, from the other results
     python run.py errors     results/errors.json     the four schemes and the second clock pair in laboratories with errors of every kind at once, drawn at random, in the estimates of the searches
+    python run.py errors_d1  results/errors_d1.json  the same laboratories for the two lights of the D1 line whose sublevels a further tone (chapter 34) or the lattice (chapter 39) shifts
 
 The settings start from those of chapters 32 and 36, whose own conditions are read from their results. Every part is stored in units/ and read back by a run that was stopped. A stage runs for one pair as
 light:D2_clock. RUN_WORKERS sets the number of processes (default 8), and
@@ -39,6 +44,7 @@ DRAW = json.loads(os.environ.get("LABORATORY", "null"))            # the laborat
 if DRAW:
     config.TRAP_POWER_W, config.MODE_RADIUS_UM = config.TRAP_POWER_W * DRAW["lattice"], DRAW["radius_um"]
     config.STARTS = dict(config.STARTS, default=(DRAW["T_uK"], 0.15 * DRAW["T_uK"]))
+config.LATTICE_CIRCULAR = float(os.environ.get("RUN_CIRCULAR", "0"))          # of the stage errors_d1
 if sys.argv[1:] == ["experiments"]:                                # a stage of its own process, for the other isotope
     config.ISOTOPE = 85
 import numpy as np                                                 # noqa: E402
@@ -48,6 +54,9 @@ from core.level_rates import RADII                                 # noqa: E402
 from core.shelving import Atoms                                    # noqa: E402
 
 RESULTS, UNITS = os.path.join(HERE, "results"), os.path.join(HERE, "units")
+if os.environ.get("RUN_LATE"):                                     # the estimates of the stage longer_own, in every process of its pool
+    from core import level_rates
+    level_rates.Estimate.mean.__defaults__ = ((1.7e4, 1.85e4, 2e4),)
 FREE, PULSES = (os.path.join(os.path.dirname(HERE), c, "results") for c in ("32_free_tones", "36_raman_cooling"))
 WORKERS, COUNT = int(os.environ.get("RUN_WORKERS", "8")), 1100
 STARTS, PURITIES, SCATTERS = ("colder", "default", "hotter"), (None, 20.0, 10.0), (0.0, 10.0, 20.0, 50.0, 100.0)
@@ -610,6 +619,54 @@ def errors():
     O.save(RESULTS, "errors.json", dict(spread=SPREAD, sizes=out))
 
 
+def lights_d1():
+    """{name: (scheme, settings)} of the two lights of the D1 line in the lattice light of this process, searched at 20 dB: the clock pair with the shifting tone (chapter 34) in linear light, the stretched pair with an AOM for each
+    tone (chapter 39) in circular light"""
+    of_chapter = lambda c, f: O.load(os.path.join(os.path.dirname(HERE), c, "results"), f)
+    if config.LATTICE_CIRCULAR:
+        return {"circled": (F.stretched(), next(r["y"] for r in of_chapter("39_circular_lattice", "stretched.json")["circular"]["%g" % config.LATTICE_CIRCULAR]["D1 stretched, AOMs"]["rows"] if r["extinction_dB"] == 20.0))}
+    return {"toned": (F.shifted(F.clock(2)), next(r["x"] for r in of_chapter("34_cooling_channels", "toned.json")["87"]["rows"] if r["extinction_dB"] == 20.0))}
+
+
+def in_laboratory_d1(q):
+    """the estimate of <n> of these lights in the laboratory q. The power of the shifting tone has an error of its own"""
+    from core.level_rates import Estimate
+    rates, out = heating(q["depth_dB"], q["shake_dB"]), {}
+    for name, (scheme, x) in lights_d1().items():
+        try:
+            e = Estimate(F.FreeProblem(scheme, "D1", extinction_dB=q["dB"], phase_deg=q["phase_deg"], field_error_G=1e-3 * q["field_mG"], powers=dict(zip(TONES + ("shifting tone",), q["powers"]))), x, **F.COARSE)
+            e.shaken, e.pushed = rates["shaken"], rates["pushed"]
+            out[name] = e.mean()
+        except (ValueError, np.linalg.LinAlgError):
+            out[name] = None
+    return out
+
+
+def _laboratory_d1(q, circular):
+    r = subprocess.run([sys.executable, os.path.abspath(__file__), "one_d1"], stdout=subprocess.PIPE, text=True, cwd=HERE, env=dict(os.environ, LABORATORY=json.dumps(q), RUN_CIRCULAR="%g" % circular))
+    if r.returncode:
+        raise RuntimeError("a laboratory failed")
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+
+def errors_d1():
+    """the laboratories of the stage errors for the two lights of the D1 line of chapters 34 and 39"""
+    exact, out = dict(dB=None, phase_deg=0.0, lattice=1.0, radius_um=config.MODE_RADIUS_UM, T_uK=200.0, field_mG=0.0, powers=[1.0] * 5, phase_dB=-300.0, depth_dB=-300.0, shake_dB=-300.0, background=0.0), {}
+    own = np.random.default_rng(34).standard_normal(LABORATORIES)          # the error of the fifth tone
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for size in SIZES:
+            draws = [exact] + [dict(q, powers=q["powers"] + [float(max(1 + SPREAD["power"] * size * v, 0.1))]) for q, v in zip(laboratories(size), own)]
+            got = {}
+            for circular in (0.0, -1.0):
+                parts = keep.unit(UNITS, "errors_d1_%g_%g" % (size, circular), [draws, circular, RADII], lambda: list(pool.map(lambda q: _laboratory_d1(q, circular), draws)))
+                got.update({n: [g[n] for g in parts] for n in parts[0]})
+            out["%g" % size] = dict(exact={n: v[0] for n, v in got.items()}, n={n: v[1:] for n, v in got.items()})
+            for n, v in got.items():
+                w = np.array([a for a in v[1:] if a is not None])
+                print("errors x %g, %s: %.5f without errors, median %.5f, 68 percent from %.5f to %.5f, worst %.3f" % ((size, n, v[0], np.median(w)) + tuple(np.quantile(w, (0.16, 0.84))) + (w.max(),)), flush=True)
+    O.save(RESULTS, "errors_d1.json", dict(sizes=out))
+
+
 def revalue():
     """the estimates of the settings of light.json with the rates of core.level_rates as they are now, as the stage of this name in chapter 32"""
     schemes, q = {"D2 clock 2": F.clock(2), "D2 clock 1": F.clock(1), "D2 stretched": F.stretched()}, O.load(RESULTS, "light.json")
@@ -622,6 +679,94 @@ def revalue():
     O.save(RESULTS, "light.json", q)
 
 
+LONG_US, LATE_US = (100.0, 300.0, 1e3, 2e3, 3e3, 5e3, 7e3, 1e4, 1.3e4, 1.7e4, 2e4), (1.7e4, 2e4)          # the times of the stage longer, and the window at its end
+LONG = {"D2 clock, EOM": (None, 20.0, 10.0), "D2 stretched, EOM": (None, 20.0, 10.0), "end": (None,), "m = 0": (None,)}          # one laser with the EOM, and the Raman pulses
+
+
+def _followed(job):
+    """a cloud followed to 20 ms, at the settings that serve it best at 10 ms: that of chapter 14 with the same atoms and random numbers, or one of the pulses"""
+    from core import optima as OPT
+    name, dB, phase, x, j = job
+    if name in RS.SCHEMES:
+        c = F.Condition("default", dB, 0.0)
+        q = RS.pulse(name, x, c, 0.0)
+        core = RC.Core(RS.FIELD_G, RS.light(name, x, c), (q,), *RS.SCHEMES[name]["pair"], levels=RS.LEVELS["default"], **RS.beams(q))
+        r = RC.evaluate(core, [("pulse", 0), ("pump", x[3])], COUNT, "%s %d" % (RS.CAMPAIGN, j), "default", LONG_US[2:-2] + (1.7e4, 1.8e4, 1.9e4, 2e4), seed=5 + j)
+        return {k: (float(v) if np.ndim(v) == 0 else np.asarray(v, float).tolist()) for k, v in r.items() if k in ("n_window", "sem_window", "n_t", "times_us", "kept_t", "photons")}
+    p, y = OPT.point(name, x, dB, phase)
+    s = EN.evaluate(p, [y], COUNT, "equal freedom %d" % j, Serial(), state=OPT.home(name), times=LONG_US, numerics=dict(EN.FAST_TENSOR, batch=10 * COUNT, levels=OPT.levels("default"), window_us=LATE_US))[0]
+    return {k: (float(s[k]) if np.ndim(s[k]) == 0 else [float(v) for v in s[k]]) for k in ("n_window", "sem_window", "n_t", "times_us", "kept_t", "photons")}
+
+
+def longer():
+    own, pulses, jobs = O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"], O.load(RESULTS, "map.json"), []
+    for name, purities in LONG.items():
+        for dB in purities:
+            x = next(r["y"] for r in own if (r["name"], r["extinction_dB"]) == (name, dB)) if name not in RS.SCHEMES else next(r["x"] for r in pulses[name] if key_of(r) == ("default", dB, 0.0))
+            jobs += [(name, dB, phase, x, j) for phase in ((0,) if dB is None else (0, 1)) for j in range(4 if dB is None else 2)]
+    named = lambda j: "longer_%s_%s_%d_%d" % (j[0].replace(", ", "_").replace(" ", "_").replace("=", ""), j[1], j[2], j[4])
+    with Pool(WORKERS) as pool:
+        got = [pool.apply_async(keep.unit, (UNITS, named(j), [list(map(str, j[:3])), list(j[3]), COUNT, LONG_US], partial(_followed, j))) for j in jobs]
+        got, rows = [g.get() for g in got], []
+    for name, purities in LONG.items():
+        for dB in purities:
+            r = [q for j, q in zip(jobs, got) if (j[0], j[1]) == (name, dB)]
+            n = np.array([q["n_window"] for q in r])
+            rows.append(dict(name=name, extinction_dB=dB, clouds=len(r), n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n))), times_us=r[0]["times_us"], n_t=np.mean([q["n_t"] for q in r], axis=0).tolist(),
+                             kept_t=np.mean([q["kept_t"] for q in r], axis=0).tolist() if "kept_t" in r[0] else None, photons=float(np.mean([q["photons"] for q in r])) if "photons" in r[0] else None))
+            print("%s, %s dB: from 17 to 20 ms %.5f +- %.5f, %s" % (name, dB, n.mean(), rows[-1]["sem_window"], np.round(rows[-1]["n_t"][-6:], 5).tolist()), flush=True)
+    O.save(RESULTS, "longer.json", dict(window_us=LATE_US, rows=rows))
+
+
+def _rates(job):
+    from core import level_rates as LR, optima as OPT
+    name, dB, y = job
+    curves = []
+    for phase in ((0,) if dB is None else (0, 1)):
+        p, x = OPT.point(name, y, dB, phase)
+        e = LR.Estimate(p, x, "default", **OPT.FINE)
+        curves.append(e.weights @ e.n(RATE_US))
+    return np.mean(curves, axis=0).tolist()
+
+
+EARLY_US, LAST_US = (7e3, 8.5e3, 1e4), (1.7e4, 1.85e4, 2e4)
+RATE_US = tuple(sorted({float(t) for t in np.round(np.geomspace(100.0, 5e4, 46), 1)} | set(EARLY_US + LAST_US)))
+
+
+def rates():
+    rows = [r for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["name"].endswith("EOM") and not r["name"].startswith("85")]
+    with Pool(min(WORKERS, 4)) as pool:
+        got = pool.map(_rates, [(r["name"], r["extinction_dB"], r["y"]) for r in rows], chunksize=1)
+    window = lambda n, times: float(np.mean([n[RATE_US.index(t)] for t in times]))
+    out = [dict(name=r["name"], extinction_dB=r["extinction_dB"], n_t=n, early=window(n, EARLY_US), late=window(n, LAST_US)) for r, n in zip(rows, got)]
+    for r in out:
+        print("%s, %s dB: %.5f from 7 to 10 ms, %.5f from 17 to 20 ms (%+.1f percent)" % (r["name"], r["extinction_dB"], r["early"], r["late"], 100 * (r["late"] / r["early"] - 1)), flush=True)
+    O.save(RESULTS, "rates.json", dict(times_us=list(RATE_US), rows=out))
+
+
+def longer_part():
+    """the settings of both pairs with the lowest estimate from 17 to 20 ms, in a process with RUN_LATE, and their clouds"""
+    from core import optima as OPT
+    own, rows = O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"], []
+    with Pool(WORKERS) as pool:
+        for name in ("D2 clock, EOM", "D2 stretched, EOM"):
+            for dB in LONG[name]:
+                starts = [r["y"] for r in own if r["name"] == name and r["extinction_dB"] in (dB, None)]
+                starts += [y[:2] + [y[2] + d, y[3] + d] + y[4:] for y in starts[:1] for d in (-40.0, 40.0)] + [[y[0], y[1] - 0.15] + y[2:] for y in starts[:1]]
+                key = "%s_%s" % (name.replace(", ", "_").replace(" ", "_"), dB)
+                q = keep.unit(UNITS, "longer_own_" + key, [starts], lambda: OPT.search(name, starts, pool, dB, best=2))
+                jobs = [(name, dB, phase, q["y"], j) for phase in ((0,) if dB is None else (0, 1)) for j in range(4 if dB is None else 2)]
+                r = [g.get() for g in [pool.apply_async(keep.unit, (UNITS, "longer_own_cloud_%s_%d_%d" % (key, j[2], j[4]), [list(map(str, j[:3])), list(j[3]), COUNT, LONG_US], partial(_followed, j))) for j in jobs]]
+                n = np.array([c["n_window"] for c in r])
+                rows.append(dict(name=name, extinction_dB=dB, y=q["y"], estimate=q["n"], held=q["starts"][0], n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n))), times_us=r[0]["times_us"], n_t=np.mean([c["n_t"] for c in r], axis=0).tolist()))
+                print("%s, %s dB: estimate %.5f from %.5f, clouds %.5f +- %.5f" % (name, dB, q["n"], q["starts"][0], n.mean(), rows[-1]["sem_window"]), flush=True)
+    O.save(RESULTS, "longer_own.json", dict(window_us=LATE_US, rows=rows))
+
+
+def longer_own():
+    subprocess.run([sys.executable, "-u", os.path.abspath(__file__), "longer_part"], cwd=HERE, env=dict(os.environ, RUN_LATE="1"), check=True)
+
+
 def headline():
     """for the first page: the cloud of the pulses on |1,-1>, the lowest and the highest of the best <n> of both methods over the conditions, and <n> with the partners that an atom has in clouds of 1e4 (shared)
     and of 1e5 atoms (many) and the light optimized for them"""
@@ -629,16 +774,61 @@ def headline():
     d = plots.load()
     t, r = plots.table(d), O.load(PULSES, "pairs.json")["87"]["end"][0]
     lows = {f: [plots.best_of(t, names, c)[1]["n_window"] for c in ((s, dB, mG) for s in plots.STARTS for dB in plots.PURITIES for mG in plots.SCATTERS) if any(c in t[n] for n in names)] for f, names in plots.FAMILIES}
-    O.save(RESULTS, "headline.json", dict(n_10ms=r["n_window"], sem=r["sem_window"], start="default", label="%s, pulses", what="Raman pulses on |1,-1>, <n> from 7 to 10 ms",
+    O.save(RESULTS, "headline.json", dict(n_window=r["n_window"], sem=r["sem_window"], start="default", label="%s, pulses", what="Raman pulses on |1,-1>, <n> from 7 to 10 ms",
                                           best={f: [min(v), max(v)] for f, v in lows.items()}, partners=plots.partners_of(1e4), shared={n: rows[0]["n_window"] for n, rows in d["together"].items()},
                                           many={n: r["n_window"] for n, rows in d["together"].items() for r in rows if r["partners"] == TOGETHER[-1]}))
 
 
-STAGES = dict(map=map_, light=light, steady=steady, after=after, noise=noise, shared=shared, removal=removal, sampled=sampled, together=together, crossed=crossed, experiments=experiments, errors=errors, revalue=revalue, headline=headline)
+ONE, ONE_MG, QUICK = "D2 stretched, EOM", (0.0, 3.0, 10.0, 30.0), ((-np.sqrt(3), 1 / 6), (0.0, 2 / 3), (np.sqrt(3), 1 / 6))          # QUICK: the nodes of the field in a search, exact for polynomials of degree 5. The clouds take the
+                                                                   # five nodes of core.free
+
+
+def _at(mG, nodes):
+    """(phase of the ellipse, error of the field in mG, weight) of the clouds of a scatter"""
+    return [(phase, k * mG, 0.5 * w) for phase in (0, 1) for k, w in (nodes if mG else ((0.0, 1.0),))]
+
+
+def one_laser():
+    """each scatter starts from the settings of the smaller one and from those of chapter 14 for every extinction ratio"""
+    from core import optima as OPT
+    from core.search import descent
+    os.makedirs(UNITS, exist_ok=True)
+    _, lower, upper, steps = OPT.box(ONE)
+    home, rows = [r for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["name"] == ONE], []
+    with Pool(WORKERS) as pool:
+        for dB in PURITIES[1:]:
+            known = [r["y"] for r in sorted(home, key=lambda r: r["extinction_dB"] != dB)] + OPT.KNOWN[ONE] + OPT.others(ONE)
+            for mG in ONE_MG:
+                parts = _at(mG, QUICK)
+
+                def values(points):
+                    v = pool.map(OPT.estimate, [(ONE, [float(q) for q in y], dB, phase, e, "default") for y in points for phase, e, _ in parts], chunksize=1)
+                    return np.reshape(v, (len(points), len(parts))) @ np.array([w for *_, w in parts])
+
+                def searched():
+                    first, best = [np.clip(np.array(s, float), lower, upper).tolist() for s in known], None
+                    v = values(first)
+                    for i in [i for i in np.argsort(np.where(np.isfinite(v), v, np.inf)) if np.isfinite(v[i])][:1 if mG else 2]:
+                        y, value, _ = descent(lambda points: np.log(values(points)), first[i], lower, upper, steps, rounds=14)
+                        best = (y.tolist(), float(value)) if best is None or value < best[1] else best
+                    return dict(y=best[0], n=float(np.exp(best[1])))
+                q = keep.unit(UNITS, "one_laser_%g_%g" % (dB, mG), [known, dB, mG], searched)
+                nodes, count = _at(mG, F.NODES), 3 if mG else 6      # clouds of 1100 atoms for each phase and node
+                got = iter(pool.starmap(OPT.cloud, [(UNITS, "one_laser_%g_%g_%d_%d" % (dB, mG, i, k), ONE, q["y"], k, dB, phase, e) for i, (phase, e, _) in enumerate(nodes) for k in range(count)], chunksize=1))
+                clouds, weights = [[next(got) for _ in range(count)] for _ in nodes], [(0, 0, w) for *_, w in nodes]
+                n, mean = F.joined(weights, clouds), lambda key: np.sum([w * np.mean([c[key] for c in part], axis=0) for (*_, w), part in zip(nodes, clouds)], axis=0)
+                rows.append(dict(name=ONE, extinction_dB=dB, scatter_mG=mG, R=0.5, y=q["y"], estimate=q["n"], n_window=float(n.mean()), sem_window=float(F.alike([(weights, clouds)]) * n.mean() / np.sqrt(len(n))),
+                                 **{key: float(mean(key)) for key in ("lost_10ms", "P0", "photons", "home")}, times_us=clouds[0][0]["times_us"], n_t=mean("n_t").tolist()))
+                print("%g dB, %g mG: %.4f +- %.4f (estimate %.4f)" % (dB, mG, rows[-1]["n_window"], rows[-1]["sem_window"], q["n"]), flush=True)
+                known = [q["y"]] + known
+    O.save(RESULTS, "one_laser.json", dict(rows=rows))
+
+
+STAGES = dict(rates=rates, longer=longer, longer_own=longer_own, longer_part=longer_part, map=map_, light=light, one_laser=one_laser, steady=steady, after=after, noise=noise, shared=shared, removal=removal, sampled=sampled, together=together, crossed=crossed, experiments=experiments, errors=errors, errors_d1=errors_d1, revalue=revalue, headline=headline)
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["one"]:
-        print(json.dumps(in_laboratory(DRAW)))
+    if sys.argv[1:] in (["one"], ["one_d1"]):
+        print(json.dumps((in_laboratory if sys.argv[1] == "one" else in_laboratory_d1)(DRAW)))
         sys.exit()
     for name in sys.argv[1:] or list(STAGES):
         print(name, flush=True)

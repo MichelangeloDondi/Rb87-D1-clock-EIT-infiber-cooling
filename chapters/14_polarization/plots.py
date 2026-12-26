@@ -432,6 +432,9 @@ def page_values(d):
     if "equal" in d:                                              # alike_LINE_PAIR_LIGHT_RATIO, with every setting optimized
         for (line, pair, light), rows in alike(d).items():
             v.update({"alike_%s_%s_%s_%s" % (line.lower(), pair, light.lower(), "pure" if db is None else "%g" % db): pages.plain(r["n_window"]) for db, r in rows.items()})
+        for db, tag in ((None, "pure"), (10.0, "10")):                # the field (G) of the stretched pair of the D2 line with the EOM and its angle to the fiber (degrees)
+            y = next(r["y"] for r in d["equal"]["rows"] if (r["name"], r["extinction_dB"]) == ("D2 stretched, EOM", db))
+            v.update({"alike_field_" + tag: "%.0f" % abs(y[5]), "alike_tilt_" + tag: "%.0f" % abs(y[6])})
         v["alike_fA"] = "%.0f" % abs(next(r["y"][4] for r in d["equal"]["rows"] if (r["name"], r["extinction_dB"]) == ("D2 clock, EOM", None)))          # the shift of the returned light (MHz) of the clock pair
         errors = [100 * r["sem_window"] / r["n_window"] for r in d["equal"]["rows"]]          # the smallest and the largest standard error of these clouds, in percent of <n>
         v.update(alike_error_low="%.0f" % min(errors), alike_error_high="%.0f" % max(errors))

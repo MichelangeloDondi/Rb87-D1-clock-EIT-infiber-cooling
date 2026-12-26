@@ -81,7 +81,7 @@ TAGS = {DESIGN: "now", "D2 clock, EOM": "d2c", "D2 stretched, EOM": "d2s", "D2 c
 
 def values(path):
     """what the pages quote of each scheme (TAGS) from the folder path: tol_lo_ and tol_hi_, how far in percent the depth may fall and grow before <n> with the tones held reaches FACTOR times its value, held_DEPTH_ and
-    heldnm_WAVELENGTH_, <n> with the tones held, at_POWER_ and nm_WAVELENGTH_, <n> with the light optimized there, and range_lo_ and range_hi_, its range from 0.25 to 0.7 W per beam. Of the maps of both pairs: the lattice of
+    heldnm_WAVELENGTH_, <n> with the tones held, at_POWER_ and nm_WAVELENGTH_, <n> with the light optimized there, and range_lo_ and range_hi_, its range from 0.25 to 2 W per beam. Of the maps of both pairs: the lattice of
     the lowest <n> (map_) and the one that keeps the most atoms in the axial ground level at an <n> that is no higher than in the study (most_)"""
     from .pages import plain as two
     v = dict(tolerance="%.1f" % FACTOR)
@@ -90,7 +90,7 @@ def values(path):
         if rows:
             x, n, _ = against_depth(rows)
             v.update({"at_%g_%s" % (round(STUDY_W * a, 4), tag): two(b) for a, b in zip(x, n)})
-            near = [b for a, b in zip(STUDY_W * x, n) if 0.249 < a < 0.701]
+            near = [b for a, b in zip(STUDY_W * x, n) if 0.249 < a < 2.01]
             v.update({"range_lo_" + tag: two(min(near)), "range_hi_" + tag: two(max(near)), "lowest_" + tag: two(min(n)), "highest_" + tag: two(max(n))})
             v.update({"nm_%g_%s" % (a, tag): two(b) for a, b in against_wavelength(rows)[:2].T})
             v.update({"lost_%g_%s" % (r["power_W"], tag): "%.2g" % (100 * r["lost_10ms"]) if r["lost_10ms"] >= 0.0095 else "%.1f" % (100 * r["lost_10ms"]) for r in rows if r["wavelength_nm"] == STUDY_NM and "lost_10ms" in r})

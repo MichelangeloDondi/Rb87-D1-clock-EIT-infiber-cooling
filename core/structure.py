@@ -6,12 +6,11 @@ Each level has J = 1/2 and I = 3/2. Its Hamiltonian is written in the eight-dime
     H = A I.J + mu_B B (g_J J_z + g_I I_z) + H_Stark,
 
 with the magnetic field B along the quantization axis z, which is the fiber axis. The trap light shifts 5S1/2 by
-H_Stark = -U (1 + eps_1 P_1 + eps_2 P_2), where U is the depth of the lattice at the atom, P_F the projector on F written through I.J,
-and eps_F the hyperfine part of the polarizability (from the D1 and D2 lines, whose detunings from 1064 nm differ for F = 1 and F = 2 by the
-hyperfine energy). It shifts 5P1/2 by +|alpha_5P| / alpha_5S U, the same for every sublevel. Both levels have J = 1/2, so the electronic
-part of the polarizability has no tensor term; the tensor term that the hyperfine interaction admits for F >= 1 is neglected, and the vector
-term vanishes for the linear polarization assumed here (circular_field_G gives its size for circular light). B along z and this Stark term
-conserve m = m_J + m_I, so each block of one m (at most two states) is diagonalized exactly; nothing is expanded in B or U.
+H_Stark = -U (1 + eps), where U is the depth of the lattice at the atom and eps, below 10^-4, is the part that the hyperfine interaction
+adds for each sublevel (core.ground_shift). It shifts 5P1/2 by +|alpha_5P| / alpha_5S U, the same for every sublevel. Both levels have
+J = 1/2, so the electronic part of the polarizability has no tensor term, and the vector term vanishes for linear light (circular_field_G
+gives its size for circular light). B along z and this Stark term conserve m = m_J + m_I, so each block of one m (at most two states) is
+diagonalized exactly; nothing is expanded in B or U.
 
 The excited level of the D2 line, 5P3/2, has J = 3/2: its Hamiltonian adds the electric-quadrupole term B_hfs of [Steck, Eq. 16] and the
 tensor part of the light shift of the lattice, -(U / alpha_5S) alpha_2 (3 J_x^2 - J(J + 1)) / (J(2J - 1)) for light polarized along x across
@@ -89,19 +88,21 @@ def circular_field_G(depth_MHz, wavelength_nm=config.TRAP_WAVELENGTH_NM):
     return -depth_MHz * ratio / (k.LEVELS["5S1/2"]["g_J"] * k.MU_B_MHZ_PER_G)
 
 
-def hyperfine_polarizability(F, wavelength_nm=config.TRAP_WAVELENGTH_NM):
-    """eps_F: the polarizability of the ground hyperfine level F over that of the center of gravity, less one, relative to alpha(5S1/2).
-    F = 2 lies 3/8 of the splitting above the center of gravity, F = 1 lies 5/8 below it"""
-    offset = (UP if F == 2 else DOWN) * k.LEVELS["5S1/2"]["A_MHz"] * 1e6
-    return (_alpha_d_lines(wavelength_nm, offset) - _alpha_d_lines(wavelength_nm)) / polarizability.at(wavelength_nm).S
+def hyperfine_polarizability(F, wavelength_nm=None):
+    """eps_F: the scalar polarizability of the ground hyperfine level F over that of the center of gravity, less one (core.ground_shift)"""
+    from . import ground_shift
+    return ground_shift.scalar(F, config.TRAP_WAVELENGTH_NM if wavelength_nm is None else wavelength_nm)
 
 
 def stark_operator(level, depth_MHz):
     """H_Stark in the product basis, MHz, for the ground-state depth U = depth_MHz at the atom"""
+    A = config.LATTICE_CIRCULAR
     if level == "5S1/2":
-        return -depth_MHz * (np.eye(N_STATES) + hyperfine_polarizability(1) * P1 + hyperfine_polarizability(2) * P2)
+        from . import ground_shift
+        return -depth_MHz * ground_shift.operator(config.TRAP_WAVELENGTH_NM, A)
     alpha = polarizability.at()
-    return -alpha.P12 / alpha.S * depth_MHz * np.eye(N_STATES)
+    H = -alpha.P12 / alpha.S * depth_MHz * np.eye(N_STATES)
+    return H - A * depth_MHz / alpha.S * polarizability.vector("5p1/2") * 2 * JZ if A else H
 
 
 def hamiltonian(level, B_G, depth_MHz=0.0):
@@ -160,12 +161,16 @@ IJ_D2, JZ_D2, JX_D2, IZ_D2, COUPLED_D2 = _angular_j(J2, PRODUCT_D2, STATES_D2)
 def tensor_operator(tensor="full", tilt=0.0):
     """(3 (J.e)^2 - J(J + 1)) / (J(2J - 1)) of 5P3/2 in its product basis quantized along the field, for the lattice light with the linear polarization e = x across the
     fiber: in full, its part diagonal in m_J, or zero. The field lies in the plane of e and the fiber, at the angle tilt (rad) from the fiber, so that
-    e = cos(tilt) x' - sin(tilt) z' in the axes of the field (the rotation of core.d1.wigner_d1). Along the fiber the operator is that of J_x^2"""
+    e = cos(tilt) x' - sin(tilt) z' in the axes of the field (the rotation of core.d1.wigner_d1). Along the fiber the operator is that of J_x^2.
+    Elliptical light with the circular part A = config.LATTICE_CIRCULAR has (J.e)^2 = c J_x^2 + (1 - c) J_y^2 with c = (1 + (1 - A^2)^(1/2)) / 2 along the fiber. Circular light has the diagonal part alone"""
     jj = float(J2 * (J2 + 1))
     norm = float(J2 * (2 * J2 - 1))
     n = len(PRODUCT_D2)
     if tensor == "full":
         Je = np.cos(tilt) * JX_D2 - np.sin(tilt) * JZ_D2 if tilt else JX_D2
+        if config.LATTICE_CIRCULAR:
+            c = 0.5 * (1 + np.sqrt(1 - config.LATTICE_CIRCULAR ** 2))
+            return (3 * (c * Je @ Je + (1 - c) * (jj * np.eye(n) - JX_D2 @ JX_D2 - JZ_D2 @ JZ_D2)) - jj * np.eye(n)) / norm
         return (3 * Je @ Je - jj * np.eye(n)) / norm
     if tensor == "diagonal":
         return (1.5 * np.sin(tilt) ** 2 - 0.5) * (3 * JZ_D2 @ JZ_D2 - jj * np.eye(n)) / norm
@@ -183,6 +188,9 @@ def hamiltonian_d2(B_G, depth_MHz=0.0, tensor="full", tilt=0.0):
     quad = (3 * IJ_D2 @ IJ_D2 + 1.5 * IJ_D2 - Iv * (Iv + 1) * Jv * (Jv + 1) * np.eye(n)) / (2 * Iv * (2 * Iv - 1) * Jv * (2 * Jv - 1))
     alpha = polarizability.at()
     stark = -depth_MHz / alpha.S * (alpha.P32 * np.eye(n) + alpha.P32_tensor * tensor_operator(tensor, tilt))
+    if config.LATTICE_CIRCULAR:                                    # the vector part, along the fiber
+        Jf = np.cos(tilt) * JZ_D2 + np.sin(tilt) * JX_D2 if tilt else JZ_D2
+        stark = stark - config.LATTICE_CIRCULAR * depth_MHz / alpha.S * polarizability.vector("5p3/2") * Jf / Jv
     return p["A_MHz"] * IJ_D2 + p["B_MHz"] * quad + k.MU_B_MHZ_PER_G * B_G * (p["g_J"] * JZ_D2 + k.G_I * IZ_D2) + stark
 
 

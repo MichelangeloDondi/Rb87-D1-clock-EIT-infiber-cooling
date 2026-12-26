@@ -10,22 +10,27 @@
  "fig2_methods": {
   "../../36_raman_cooling/results/pairs.json": "6508099c1c26c93d277b3fcc2133faf8beac886f23e4547e2c3b5c3c2c72078f",
   "../results/light.json": "8fd711bee86b4beefe7e72c5f899bdc9c3944277ecdf425b64ebae671fd61ac8",
-  "../results/map.json": "fe4516c98e85deb6647277539b0486d373df1ea855585aebe6f5c45a58fd230b"
+  "../results/map.json": "fe4516c98e85deb6647277539b0486d373df1ea855585aebe6f5c45a58fd230b",
+  "../results/one_laser.json": "c4c7ad6ed55f05a4717e015e501a6a13e9c5a5a60a934891df57c3713e436208"
  },
  "fig3_schemes": {
-  "../../14_polarization/results/equal.json": "6b43d9fa6ca4e837b8cd0311c9b2134ceafb70a86b0ec5c9a8fd75efc7ff2f84",
+  "../../14_polarization/results/equal.json": "0f2c61b6b4ea12c2bc59044e3a701ca3991352391387d6d5f3cfb60472208d2f",
   "../../14_polarization/results/errors.json": "85c072a135fa803392e0ebfbc068cf3cbe51000fc698108a1c93491e8236fb35",
   "../../32_free_tones/results/clouds.json": "785ae017650533aeb47b99dafcaeb974b915587f788502881819f4b7c401a5ac",
   "../../34_cooling_channels/results/clouds.json": "ddcf0f2be37ffa6264f534249459fb296f870660b9d7a267bc947650552a7e52",
   "../../34_cooling_channels/results/conditions.json": "dde4758acb460fe652abcea78d3f50f7938364796b637ff963d63ea7e3191ba2",
-  "../../36_raman_cooling/results/pairs.json": "6508099c1c26c93d277b3fcc2133faf8beac886f23e4547e2c3b5c3c2c72078f"
+  "../../34_cooling_channels/results/toned.json": "c771174a91d2a871eca24de2e3e8c30f6835ebb237a181e0da27b66ef21876ad",
+  "../../34_cooling_channels/results/toned_field.json": "bc6dd2df6ca2296bc6a501a93ccb2879d5f5190efef158e70a5b144a85f01593",
+  "../../36_raman_cooling/results/pairs.json": "6508099c1c26c93d277b3fcc2133faf8beac886f23e4547e2c3b5c3c2c72078f",
+  "../../39_circular_lattice/results/stretched.json": "968bc01f9a69e295f357841f5fa3ae49798224c7e70212304ce81e10f69aba69"
  },
  "fig4_time": {
   "../results/light.json": "8fd711bee86b4beefe7e72c5f899bdc9c3944277ecdf425b64ebae671fd61ac8",
   "../results/map.json": "fe4516c98e85deb6647277539b0486d373df1ea855585aebe6f5c45a58fd230b"
  },
  "fig5_errors": {
-  "../results/errors.json": "f72c09579cec8286a7fd06462e08d7c826ab50008c43673671ac3a9616f92f01"
+  "../results/errors.json": "f72c09579cec8286a7fd06462e08d7c826ab50008c43673671ac3a9616f92f01",
+  "../results/errors_d1.json": "c186fdaf8460558516c2651baf5184e47a6e6c214b1ebadd044dd2f5653e250d"
  },
  "fig6_shared": {
   "../results/shared.json": "2efbbd64b64bcf89fc94507b6b22e6bab5d213dc0c0368b0e7159a7c7d08d8f7",

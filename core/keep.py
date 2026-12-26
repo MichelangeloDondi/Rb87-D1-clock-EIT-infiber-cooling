@@ -15,8 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def settings():
-    """the values of config.py in use, as text"""
-    return repr(sorted((k, v) for k, v in vars(config).items() if k.isupper()))
+    """the values of config.py in use, as text. The polarization of the lattice enters where it is not linear"""
+    return repr(sorted((k, v) for k, v in vars(config).items() if k.isupper() and not (k == "LATTICE_CIRCULAR" and v == 0)))
 
 
 READ, MISSING = "KEEP_READ", 3                                     # the variable of a process that reads stored parts alone, and its exit code when one is missing

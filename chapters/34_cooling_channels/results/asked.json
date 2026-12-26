@@ -1,0 +1,1264 @@
+{
+ "87": {
+  "edge": {
+   "share": 0.85,
+   "p": 0.38316604002256877,
+   "r_um": 14.121977829598839
+  },
+  "rows": [
+   {
+    "name": "D2 clock, EOM",
+    "extinction_dB": null,
+    "n_window": 0.015940373192615414,
+    "terms": {
+     "own_kHz": 372.15200019952624,
+     "others_kHz": 238.62350374093694,
+     "lattice_kHz": 0.8225600686273538,
+     "moved_MHz": 29.338394026784954,
+     "Delta_MHz": 84.3919150733509,
+     "delta_eff_kHz": 59.140959761234626,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 clock, EOM",
+    "extinction_dB": 20.0,
+    "n_window": 0.02278859533617454,
+    "terms": {
+     "own_kHz": 372.47524430744505,
+     "others_kHz": 241.31949045229504,
+     "lattice_kHz": 0.8225600695368485,
+     "moved_MHz": 29.338336894973963,
+     "Delta_MHz": 83.9857372289116,
+     "delta_eff_kHz": 61.376244528017025,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 clock, EOM",
+    "extinction_dB": 15.0,
+    "n_window": 0.03433920648916445,
+    "terms": {
+     "own_kHz": 372.8906395974127,
+     "others_kHz": 246.6694165653612,
+     "lattice_kHz": 0.8225600749938167,
+     "moved_MHz": 29.33825970964699,
+     "Delta_MHz": 83.58102844195355,
+     "delta_eff_kHz": 62.327983088231576,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 clock, EOM",
+    "extinction_dB": 10.0,
+    "n_window": 0.0620572528945043,
+    "terms": {
+     "own_kHz": 318.55798574954713,
+     "others_kHz": 172.10753793021343,
+     "lattice_kHz": 0.8225608253269456,
+     "moved_MHz": 29.32590066832381,
+     "Delta_MHz": 67.7161943335509,
+     "delta_eff_kHz": 10.106565693757716,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 stretched, EOM",
+    "extinction_dB": null,
+    "n_window": 0.007317197018798775,
+    "terms": {
+     "own_kHz": 291.6023974634449,
+     "others_kHz": 101.28878000109653,
+     "lattice_kHz": 0.8222387414207333,
+     "moved_MHz": 32.15737231234107,
+     "Delta_MHz": 32.90003684032445,
+     "delta_eff_kHz": -50.27293904690778,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 stretched, EOM",
+    "extinction_dB": 20.0,
+    "n_window": 0.006922786371640628,
+    "terms": {
+     "own_kHz": 292.79768827894054,
+     "others_kHz": 103.73370890041744,
+     "lattice_kHz": 0.8222387414207333,
+     "moved_MHz": 32.15737231234107,
+     "Delta_MHz": 32.90003684032445,
+     "delta_eff_kHz": -49.072939046400535,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 stretched, EOM",
+    "extinction_dB": 15.0,
+    "n_window": 0.007485072790689953,
+    "terms": {
+     "own_kHz": 293.4004026528567,
+     "others_kHz": 106.72293098844565,
+     "lattice_kHz": 0.8222387414207333,
+     "moved_MHz": 32.16661406853882,
+     "Delta_MHz": 32.809265456412504,
+     "delta_eff_kHz": -47.93717948347731,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 stretched, EOM",
+    "extinction_dB": 10.0,
+    "n_window": 0.008858549299376317,
+    "terms": {
+     "own_kHz": 293.69996371338004,
+     "others_kHz": 115.7536073962041,
+     "lattice_kHz": 0.8222387414207333,
+     "moved_MHz": 32.211406297873964,
+     "Delta_MHz": 32.789148118271896,
+     "delta_eff_kHz": -46.67497387331932,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 clock, AOMs",
+    "extinction_dB": null,
+    "n_window": 0.012124457275483195,
+    "terms": {
+     "own_kHz": 312.0294796042956,
+     "others_kHz": 171.08162445340312,
+     "lattice_kHz": 0.8225324218074093,
+     "moved_MHz": 29.79540204056866,
+     "Delta_MHz": 63.686958339286775,
+     "delta_eff_kHz": -2.7975489789936603,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 clock, AOMs",
+    "extinction_dB": 20.0,
+    "n_window": 0.01326740651132199,
+    "terms": {
+     "own_kHz": 309.66262227263314,
+     "others_kHz": 168.08195407034728,
+     "lattice_kHz": 0.8225241463151178,
+     "moved_MHz": 29.9153068202927,
+     "Delta_MHz": 71.98762294416292,
+     "delta_eff_kHz": -5.673578072529921,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 clock, AOMs",
+    "extinction_dB": 15.0,
+    "n_window": 0.01667641950998667,
+    "terms": {
+     "own_kHz": 316.96752612129194,
+     "others_kHz": 176.5306301707117,
+     "lattice_kHz": 0.8225206947827246,
+     "moved_MHz": 29.96298888455658,
+     "Delta_MHz": 72.52519201579389,
+     "delta_eff_kHz": -0.7186051190526257,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 clock, AOMs",
+    "extinction_dB": 10.0,
+    "n_window": 0.023777868376262064,
+    "terms": {
+     "own_kHz": 270.8896637655545,
+     "others_kHz": 129.6419592680124,
+     "lattice_kHz": 0.8225161227528588,
+     "moved_MHz": 30.024099166718315,
+     "Delta_MHz": 75.5321968915091,
+     "delta_eff_kHz": -47.33760550212335,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 stretched, AOMs",
+    "extinction_dB": null,
+    "n_window": 0.0051741544689864576,
+    "terms": {
+     "own_kHz": 342.89629092581396,
+     "others_kHz": 211.00335195443634,
+     "lattice_kHz": 0.8223910554079339,
+     "moved_MHz": 30.86358034697514,
+     "Delta_MHz": 49.72784855672171,
+     "delta_eff_kHz": 25.58017225702727,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 stretched, AOMs",
+    "extinction_dB": 20.0,
+    "n_window": 0.009733377232402224,
+    "terms": {
+     "own_kHz": 307.15885893149164,
+     "others_kHz": 197.7603010333025,
+     "lattice_kHz": 0.8223592540161917,
+     "moved_MHz": 31.087091889712156,
+     "Delta_MHz": 50.94413691521322,
+     "delta_eff_kHz": 4.31439284748032,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 stretched, AOMs",
+    "extinction_dB": 15.0,
+    "n_window": 0.012003688856493774,
+    "terms": {
+     "own_kHz": 314.0976587815822,
+     "others_kHz": 197.09724869944358,
+     "lattice_kHz": 0.8223214172176085,
+     "moved_MHz": 31.38526719058609,
+     "Delta_MHz": 54.00959071104808,
+     "delta_eff_kHz": 11.70329945052464,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D2 stretched, AOMs",
+    "extinction_dB": 10.0,
+    "n_window": 0.009742531017429225,
+    "terms": {
+     "own_kHz": 302.53445199462334,
+     "others_kHz": 179.99643342558255,
+     "lattice_kHz": 0.8222387414207333,
+     "moved_MHz": 32.4309624371499,
+     "Delta_MHz": 56.25751559450873,
+     "delta_eff_kHz": 1.4762655470228196,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 clock, EOM",
+    "extinction_dB": null,
+    "n_window": 0.020609220231667797,
+    "terms": {
+     "own_kHz": 372.70283650095456,
+     "others_kHz": -17.87982191787062,
+     "lattice_kHz": 0.8225604578910861,
+     "moved_MHz": 31.29172099194966,
+     "Delta_MHz": 48.19122983171292,
+     "delta_eff_kHz": -7.2025591878290705,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 clock, EOM",
+    "extinction_dB": 20.0,
+    "n_window": 0.01844681140445749,
+    "terms": {
+     "own_kHz": 346.48924478491205,
+     "others_kHz": -29.774222620158262,
+     "lattice_kHz": 0.8224948014685651,
+     "moved_MHz": 31.29172101979657,
+     "Delta_MHz": 61.129987149339286,
+     "delta_eff_kHz": -22.561366124005154,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 clock, EOM",
+    "extinction_dB": 15.0,
+    "n_window": 0.025131031702738366,
+    "terms": {
+     "own_kHz": 341.12110810895496,
+     "others_kHz": -35.906960456696034,
+     "lattice_kHz": 0.8224947823691764,
+     "moved_MHz": 31.291721019797023,
+     "Delta_MHz": 62.835751462177086,
+     "delta_eff_kHz": -28.068190794083712,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 clock, EOM",
+    "extinction_dB": 10.0,
+    "n_window": 0.03286918122208837,
+    "terms": {
+     "own_kHz": 177.0929484484744,
+     "others_kHz": -30.15151126378414,
+     "lattice_kHz": 0.822493822852266,
+     "moved_MHz": 31.291721019808392,
+     "Delta_MHz": 73.3711887459217,
+     "delta_eff_kHz": -139.48094338688833,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 stretched, EOM",
+    "extinction_dB": null,
+    "n_window": 0.0064856895631082365,
+    "terms": {
+     "own_kHz": 224.39782707859013,
+     "others_kHz": 6.698624829729838,
+     "lattice_kHz": 0.8222387414207333,
+     "moved_MHz": 31.29172082462628,
+     "Delta_MHz": 55.08679546937992,
+     "delta_eff_kHz": -105.7155149397686,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 stretched, EOM",
+    "extinction_dB": 20.0,
+    "n_window": 0.008541994731826414,
+    "terms": {
+     "own_kHz": 217.16237057764297,
+     "others_kHz": -0.46086586849842903,
+     "lattice_kHz": 0.8222387414207333,
+     "moved_MHz": 31.29172082462628,
+     "Delta_MHz": 54.171030115261146,
+     "delta_eff_kHz": -112.86317301188238,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 stretched, EOM",
+    "extinction_dB": 15.0,
+    "n_window": 0.013279411191431795,
+    "terms": {
+     "own_kHz": 205.59732453849153,
+     "others_kHz": -12.07343561287684,
+     "lattice_kHz": 0.8222387414207333,
+     "moved_MHz": 31.29172082462628,
+     "Delta_MHz": 52.61017309216277,
+     "delta_eff_kHz": -125.489483042259,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 stretched, EOM",
+    "extinction_dB": 10.0,
+    "n_window": 0.02359570042608064,
+    "terms": {
+     "own_kHz": 196.68940988726303,
+     "others_kHz": -19.750308790385994,
+     "lattice_kHz": 0.8222467185987625,
+     "moved_MHz": 31.29172082861578,
+     "Delta_MHz": 60.15991618719545,
+     "delta_eff_kHz": -135.54392801615535,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 clock, laser",
+    "extinction_dB": null,
+    "n_window": 0.020006572872818,
+    "terms": {
+     "own_kHz": 363.71099053493845,
+     "others_kHz": -17.711380293423446,
+     "lattice_kHz": 0.8225605379266199,
+     "moved_MHz": 31.291720991559032,
+     "Delta_MHz": 51.10886433466294,
+     "delta_eff_kHz": -11.52196980691022,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 clock, laser",
+    "extinction_dB": 20.0,
+    "n_window": 0.032352396107071156,
+    "terms": {
+     "own_kHz": 366.10494696778915,
+     "others_kHz": -19.935073122084116,
+     "lattice_kHz": 0.8225605461120722,
+     "moved_MHz": 31.29172099151492,
+     "Delta_MHz": 52.61070521322836,
+     "delta_eff_kHz": -10.177884433047705,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 clock, laser",
+    "extinction_dB": 15.0,
+    "n_window": 0.05417636080094085,
+    "terms": {
+     "own_kHz": 358.89659865911744,
+     "others_kHz": -24.20591862549865,
+     "lattice_kHz": 0.8225605479310616,
+     "moved_MHz": 31.291720991494458,
+     "Delta_MHz": 56.478254365916655,
+     "delta_eff_kHz": -13.863039656585368,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 clock, laser",
+    "extinction_dB": 10.0,
+    "n_window": 0.09636873700783877,
+    "terms": {
+     "own_kHz": 236.29328427222245,
+     "others_kHz": -28.06584918810233,
+     "lattice_kHz": 0.8225604224207927,
+     "moved_MHz": 31.291720992106548,
+     "Delta_MHz": 64.12630473015543,
+     "delta_eff_kHz": -100.7364728440972,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 clock, AOMs",
+    "extinction_dB": null,
+    "n_window": 0.014973997789438774,
+    "terms": {
+     "own_kHz": 358.1232693742633,
+     "others_kHz": -33.24652711155644,
+     "lattice_kHz": 0.8225360179494601,
+     "moved_MHz": 31.291721014370523,
+     "Delta_MHz": 60.26912083604384,
+     "delta_eff_kHz": -22.075292878822744,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 clock, AOMs",
+    "extinction_dB": 20.0,
+    "n_window": 0.015103595735391507,
+    "terms": {
+     "own_kHz": 190.09975074434587,
+     "others_kHz": -21.547010499557775,
+     "lattice_kHz": 0.8224839775721193,
+     "moved_MHz": 31.291721019743363,
+     "Delta_MHz": 65.78041842466018,
+     "delta_eff_kHz": -131.05117272341462,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 clock, AOMs",
+    "extinction_dB": 15.0,
+    "n_window": 0.01838415509153124,
+    "terms": {
+     "own_kHz": 182.13466766531204,
+     "others_kHz": -25.970428632777388,
+     "lattice_kHz": 0.8224770981541951,
+     "moved_MHz": 31.291721019523266,
+     "Delta_MHz": 73.60940745200469,
+     "delta_eff_kHz": -134.7632140892215,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 clock, AOMs",
+    "extinction_dB": 10.0,
+    "n_window": 0.031531981303426604,
+    "terms": {
+     "own_kHz": 170.99554827213686,
+     "others_kHz": -35.57283366107737,
+     "lattice_kHz": 0.8224759676522808,
+     "moved_MHz": 31.291721019475972,
+     "Delta_MHz": 79.990968050226,
+     "delta_eff_kHz": -143.69494178326573,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 stretched, AOMs",
+    "extinction_dB": null,
+    "n_window": 0.008601171123412401,
+    "terms": {
+     "own_kHz": 343.7788409107615,
+     "others_kHz": -11.339811489099182,
+     "lattice_kHz": 0.822619972495886,
+     "moved_MHz": 31.29172101524273,
+     "Delta_MHz": 75.75669672843969,
+     "delta_eff_kHz": -21.47728730601778,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 stretched, AOMs",
+    "extinction_dB": 20.0,
+    "n_window": 0.009054823124863928,
+    "terms": {
+     "own_kHz": 202.14374258331418,
+     "others_kHz": -7.3932767612323165,
+     "lattice_kHz": 0.822619972495886,
+     "moved_MHz": 31.29172101524273,
+     "Delta_MHz": 79.64769734099764,
+     "delta_eff_kHz": -117.10859562603311,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 stretched, AOMs",
+    "extinction_dB": 15.0,
+    "n_window": 0.011075344306580113,
+    "terms": {
+     "own_kHz": 199.46102028160948,
+     "others_kHz": -12.046672738323188,
+     "lattice_kHz": 0.822619972495886,
+     "moved_MHz": 31.29172101524273,
+     "Delta_MHz": 74.60505665140954,
+     "delta_eff_kHz": -121.29003738282199,
+     "axial_kHz": 301.2406311535739
+    }
+   },
+   {
+    "name": "D1 stretched, AOMs",
+    "extinction_dB": 10.0,
+    "n_window": 0.014734099643108883,
+    "terms": {
+     "own_kHz": 183.94049059292075,
+     "others_kHz": -25.480209790699767,
+     "lattice_kHz": 0.822619972495886,
+     "moved_MHz": 31.29172101524273,
+     "Delta_MHz": 71.21452039101769,
+     "delta_eff_kHz": -135.69444649333153,
+     "axial_kHz": 301.2406311535739
+    }
+   }
+  ],
+  "depths": [
+   {
+    "power_W": 0.125,
+    "depth_uK": 134.23069423280324,
+    "edge": {
+     "share": 0.85,
+     "p": 0.32420880899964555,
+     "r_um": 15.133741251389058
+    },
+    "rows": [
+     {
+      "name": "D2 clock, EOM",
+      "terms": {
+       "own_kHz": 229.52893653152304,
+       "others_kHz": 100.53531229025914,
+       "lattice_kHz": 0.20564003534673247,
+       "moved_MHz": 7.355028570183549,
+       "Delta_MHz": 60.58062003194482,
+       "delta_eff_kHz": 70.02157003101395,
+       "axial_kHz": 150.62031557678694
+      }
+     },
+     {
+      "name": "D2 stretched, EOM",
+      "terms": {
+       "own_kHz": 180.3932767694955,
+       "others_kHz": 68.88648939383266,
+       "lattice_kHz": 0.20555968603730435,
+       "moved_MHz": 7.801913080399572,
+       "Delta_MHz": 36.59897957737576,
+       "delta_eff_kHz": 23.219152919579855,
+       "axial_kHz": 150.62031557678694
+      }
+     },
+     {
+      "name": "D2 clock, AOMs",
+      "terms": {
+       "own_kHz": 229.7911352120913,
+       "others_kHz": 97.13578964188915,
+       "lattice_kHz": 0.2056400981018669,
+       "moved_MHz": 7.353936680573952,
+       "Delta_MHz": 54.05523045825248,
+       "delta_eff_kHz": 67.22568827804994,
+       "axial_kHz": 150.62031557678694
+      }
+     },
+     {
+      "name": "D2 stretched, AOMs",
+      "terms": {
+       "own_kHz": 196.96591541558107,
+       "others_kHz": 105.25488880233794,
+       "lattice_kHz": 0.20560968732752372,
+       "moved_MHz": 7.569813356424675,
+       "Delta_MHz": 41.413733813399176,
+       "delta_eff_kHz": 46.37900953634059,
+       "axial_kHz": 150.62031557678694
+      }
+     },
+     {
+      "name": "D1 clock, EOM",
+      "terms": {
+       "own_kHz": 189.36332203149263,
+       "others_kHz": -4.777862570391971,
+       "lattice_kHz": 0.205640100830351,
+       "moved_MHz": 7.8229302480485785,
+       "Delta_MHz": 25.282922373360634,
+       "delta_eff_kHz": 2.449205178835019,
+       "axial_kHz": 150.62031557678694
+      }
+     },
+     {
+      "name": "D1 stretched, EOM",
+      "terms": {
+       "own_kHz": 147.0455193464787,
+       "others_kHz": 2.758315511807962,
+       "lattice_kHz": 0.20555968603730435,
+       "moved_MHz": 7.822930206156343,
+       "Delta_MHz": 41.12465791080194,
+       "delta_eff_kHz": -19.60885815851019,
+       "axial_kHz": 150.62031557678694
+      }
+     }
+    ]
+   },
+   {
+    "power_W": 0.18,
+    "depth_uK": 193.29219969523672,
+    "edge": {
+     "share": 0.85,
+     "p": 0.3255052696317822,
+     "r_um": 15.110960736078363
+    },
+    "rows": [
+     {
+      "name": "D2 clock, EOM",
+      "terms": {
+       "own_kHz": 243.77866373460202,
+       "others_kHz": 114.03740282818487,
+       "lattice_kHz": 0.29612161051773,
+       "moved_MHz": 10.586998727490936,
+       "Delta_MHz": 64.13503905187554,
+       "delta_eff_kHz": 57.02743710568481,
+       "axial_kHz": 180.7443786921443
+      }
+     },
+     {
+      "name": "D2 stretched, EOM",
+      "terms": {
+       "own_kHz": 201.02844151756844,
+       "others_kHz": 76.84098564597612,
+       "lattice_kHz": 0.29600594643852673,
+       "moved_MHz": 11.297276004938794,
+       "Delta_MHz": 36.4247235440489,
+       "delta_eff_kHz": 9.367604121070556,
+       "axial_kHz": 180.7443786921443
+      }
+     },
+     {
+      "name": "D2 clock, AOMs",
+      "terms": {
+       "own_kHz": 270.4301321969668,
+       "others_kHz": 149.54959038035273,
+       "lattice_kHz": 0.29612182788696373,
+       "moved_MHz": 10.583144328405524,
+       "Delta_MHz": 62.73425611061293,
+       "delta_eff_kHz": 84.24946685393994,
+       "axial_kHz": 180.7443786921443
+      }
+     },
+     {
+      "name": "D2 stretched, AOMs",
+      "terms": {
+       "own_kHz": 238.80751843682512,
+       "others_kHz": 134.32807948184993,
+       "lattice_kHz": 0.2960749152407516,
+       "moved_MHz": 10.931435885765495,
+       "Delta_MHz": 43.94739227890295,
+       "delta_eff_kHz": 54.001038550370794,
+       "axial_kHz": 180.7443786921443
+      }
+     },
+     {
+      "name": "D1 clock, EOM",
+      "terms": {
+       "own_kHz": 230.64245177277448,
+       "others_kHz": -6.998011325154537,
+       "lattice_kHz": 0.29612173966597766,
+       "moved_MHz": 11.265019557212781,
+       "Delta_MHz": 30.696776561600018,
+       "delta_eff_kHz": 0.9960919475674492,
+       "axial_kHz": 180.7443786921443
+      }
+     },
+     {
+      "name": "D1 stretched, EOM",
+      "terms": {
+       "own_kHz": 162.21649911324872,
+       "others_kHz": 4.100139397487464,
+       "lattice_kHz": 0.29600594643852673,
+       "moved_MHz": 11.26501949686508,
+       "Delta_MHz": 44.519629589543456,
+       "delta_eff_kHz": -37.21570197509213,
+       "axial_kHz": 180.7443786921443
+      }
+     }
+    ]
+   },
+   {
+    "power_W": 0.25,
+    "depth_uK": 268.4613884656065,
+    "edge": {
+     "share": 0.85,
+     "p": 0.3321899167548712,
+     "r_um": 14.993502710466627
+    },
+    "rows": [
+     {
+      "name": "D2 clock, EOM",
+      "terms": {
+       "own_kHz": 276.08110673674577,
+       "others_kHz": 142.53018916351732,
+       "lattice_kHz": 0.41128006614599144,
+       "moved_MHz": 14.694872051015864,
+       "Delta_MHz": 69.9538046703824,
+       "delta_eff_kHz": 56.55195626550278,
+       "axial_kHz": 213.0092930576076
+      }
+     },
+     {
+      "name": "D2 stretched, EOM",
+      "terms": {
+       "own_kHz": 242.7746946792398,
+       "others_kHz": 89.75768915676257,
+       "lattice_kHz": 0.411119371165114,
+       "moved_MHz": 15.807282422254502,
+       "Delta_MHz": 35.26854208880468,
+       "delta_eff_kHz": 6.108625392848111,
+       "axial_kHz": 213.0092930576076
+      }
+     },
+     {
+      "name": "D2 clock, AOMs",
+      "terms": {
+       "own_kHz": 237.5284816895677,
+       "others_kHz": 96.54348446528692,
+       "lattice_kHz": 0.4112706537853228,
+       "moved_MHz": 14.853480744151966,
+       "Delta_MHz": 56.09092797957646,
+       "delta_eff_kHz": 14.906924640940446,
+       "axial_kHz": 213.0092930576076
+      }
+     },
+     {
+      "name": "D2 stretched, AOMs",
+      "terms": {
+       "own_kHz": 263.1046242273489,
+       "others_kHz": 144.51282134713077,
+       "lattice_kHz": 0.41121178946923465,
+       "moved_MHz": 15.228066100937667,
+       "Delta_MHz": 44.26844672821062,
+       "delta_eff_kHz": 42.09513744298059,
+       "axial_kHz": 213.0092930576076
+      }
+     },
+     {
+      "name": "D1 clock, EOM",
+      "terms": {
+       "own_kHz": 263.3647241060922,
+       "others_kHz": -9.088330636040501,
+       "lattice_kHz": 0.4112801934752497,
+       "moved_MHz": 15.645860496142177,
+       "Delta_MHz": 36.17165207247217,
+       "delta_eff_kHz": -1.476601491412458,
+       "axial_kHz": 213.0092930576076
+      }
+     },
+     {
+      "name": "D1 stretched, EOM",
+      "terms": {
+       "own_kHz": 173.17253490999533,
+       "others_kHz": 4.06040125853314,
+       "lattice_kHz": 0.411119371165114,
+       "moved_MHz": 15.645860412313596,
+       "Delta_MHz": 46.69684188414476,
+       "delta_eff_kHz": -58.8811503019374,
+       "axial_kHz": 213.0092930576076
+      }
+     }
+    ]
+   },
+   {
+    "power_W": 0.35,
+    "depth_uK": 375.8459438518491,
+    "edge": {
+     "share": 0.85,
+     "p": 0.3481710370441563,
+     "r_um": 14.716140974256529
+    },
+    "rows": [
+     {
+      "name": "D2 clock, EOM",
+      "terms": {
+       "own_kHz": 329.1081760452385,
+       "others_kHz": 187.55671639059494,
+       "lattice_kHz": 0.5757920289397589,
+       "moved_MHz": 20.558156149234037,
+       "Delta_MHz": 76.50181682038738,
+       "delta_eff_kHz": 66.75665698498472,
+       "axial_kHz": 252.03599445409077
+      }
+     },
+     {
+      "name": "D2 stretched, EOM",
+      "terms": {
+       "own_kHz": 251.81859728623584,
+       "others_kHz": 88.74257493577022,
+       "lattice_kHz": 0.5755671190854628,
+       "moved_MHz": 22.290110866812483,
+       "Delta_MHz": 33.625895978348126,
+       "delta_eff_kHz": -27.940008343046088,
+       "axial_kHz": 252.03599445409077
+      }
+     },
+     {
+      "name": "D2 clock, AOMs",
+      "terms": {
+       "own_kHz": 279.5682713083032,
+       "others_kHz": 136.64197002662718,
+       "lattice_kHz": 0.5757740591434413,
+       "moved_MHz": 20.85559777263552,
+       "Delta_MHz": 61.81879808779058,
+       "delta_eff_kHz": 16.519102312028053,
+       "axial_kHz": 252.03599445409077
+      }
+     },
+     {
+      "name": "D2 stretched, AOMs",
+      "terms": {
+       "own_kHz": 286.7426891568511,
+       "others_kHz": 162.06040971614323,
+       "lattice_kHz": 0.5756872269557789,
+       "moved_MHz": 21.42931382903089,
+       "Delta_MHz": 45.74130567300699,
+       "delta_eff_kHz": 24.330126942497486,
+       "axial_kHz": 252.03599445409077
+      }
+     },
+     {
+      "name": "D1 clock, EOM",
+      "terms": {
+       "own_kHz": 309.9199881500146,
+       "others_kHz": -13.176511919390553,
+       "lattice_kHz": 0.5757923727287562,
+       "moved_MHz": 21.904204694110376,
+       "Delta_MHz": 42.32166731577354,
+       "delta_eff_kHz": -4.192801209591355,
+       "axial_kHz": 252.03599445409077
+      }
+     },
+     {
+      "name": "D1 stretched, EOM",
+      "terms": {
+       "own_kHz": 183.3361002751396,
+       "others_kHz": 4.279945845373968,
+       "lattice_kHz": 0.5755671190854628,
+       "moved_MHz": 21.904204577238943,
+       "Delta_MHz": 47.88536863669151,
+       "delta_eff_kHz": -87.01812533241512,
+       "axial_kHz": 252.03599445409077
+      }
+     }
+    ]
+   },
+   {
+    "power_W": 0.5,
+    "depth_uK": 536.922776931213,
+    "edge": {
+     "share": 0.85,
+     "p": 0.38316604002256877,
+     "r_um": 14.121977829598839
+    },
+    "rows": [
+     {
+      "name": "D2 clock, EOM",
+      "terms": {
+       "own_kHz": 372.675278035903,
+       "others_kHz": 239.71765109917516,
+       "lattice_kHz": 0.8225601231970359,
+       "moved_MHz": 29.337428318723596,
+       "Delta_MHz": 84.3919150733509,
+       "delta_eff_kHz": 59.98713353455361,
+       "axial_kHz": 301.2406311535739
+      }
+     },
+     {
+      "name": "D2 stretched, EOM",
+      "terms": {
+       "own_kHz": 294.8213899149687,
+       "others_kHz": 105.26072651322575,
+       "lattice_kHz": 0.8222387414207333,
+       "moved_MHz": 32.149022158066145,
+       "Delta_MHz": 33.651396998397104,
+       "delta_eff_kHz": -46.03498200190988,
+       "axial_kHz": 301.2406311535739
+      }
+     },
+     {
+      "name": "D2 clock, AOMs",
+      "terms": {
+       "own_kHz": 330.6516315619951,
+       "others_kHz": 184.03184210404166,
+       "lattice_kHz": 0.8225340261560632,
+       "moved_MHz": 29.77122530906763,
+       "Delta_MHz": 65.13196382465276,
+       "delta_eff_kHz": 11.625092357854243,
+       "axial_kHz": 301.2406311535739
+      }
+     },
+     {
+      "name": "D2 stretched, AOMs",
+      "terms": {
+       "own_kHz": 343.2337843907057,
+       "others_kHz": 211.2981553912039,
+       "lattice_kHz": 0.8223912263929378,
+       "moved_MHz": 30.862420371903227,
+       "Delta_MHz": 49.71692432647069,
+       "delta_eff_kHz": 25.653555350116932,
+       "axial_kHz": 301.2406311535739
+      }
+     },
+     {
+      "name": "D1 clock, EOM",
+      "terms": {
+       "own_kHz": 372.49453729613333,
+       "others_kHz": -17.870639309982796,
+       "lattice_kHz": 0.8225605288316729,
+       "moved_MHz": 31.291720991609054,
+       "Delta_MHz": 48.242344033466,
+       "delta_eff_kHz": -7.430477793711322,
+       "axial_kHz": 301.2406311535739
+      }
+     },
+     {
+      "name": "D1 stretched, EOM",
+      "terms": {
+       "own_kHz": 224.40017213943847,
+       "others_kHz": 6.780425629156707,
+       "lattice_kHz": 0.8222387414207333,
+       "moved_MHz": 31.29172082462628,
+       "Delta_MHz": 54.63559523765662,
+       "delta_eff_kHz": -105.68448208548197,
+       "axial_kHz": 301.2406311535739
+      }
+     }
+    ]
+   },
+   {
+    "power_W": 0.7,
+    "depth_uK": 751.6918877036982,
+    "edge": {
+     "share": 0.85,
+     "p": 0.45168235760608055,
+     "r_um": 12.993978099227059
+    },
+    "rows": [
+     {
+      "name": "D2 clock, EOM",
+      "terms": {
+       "own_kHz": 333.5280324069926,
+       "others_kHz": 200.85727933711667,
+       "lattice_kHz": 1.1515781461639563,
+       "moved_MHz": 41.1343830279493,
+       "Delta_MHz": 83.72854999603214,
+       "delta_eff_kHz": -34.70672615993692,
+       "axial_kHz": 356.4327215631653
+      }
+     },
+     {
+      "name": "D2 stretched, EOM",
+      "terms": {
+       "own_kHz": 383.37212260136107,
+       "others_kHz": 286.26896122805425,
+       "lattice_kHz": 1.1513128029037034,
+       "moved_MHz": 43.52849253857494,
+       "Delta_MHz": 52.74994981499822,
+       "delta_eff_kHz": 12.369558301636573,
+       "axial_kHz": 356.4327215631653
+      }
+     },
+     {
+      "name": "D2 clock, AOMs",
+      "terms": {
+       "own_kHz": 347.65565062753643,
+       "others_kHz": 202.25583922074702,
+       "lattice_kHz": 1.1515334335854277,
+       "moved_MHz": 41.84442904109801,
+       "Delta_MHz": 69.49495899240719,
+       "delta_eff_kHz": -27.366656117188086,
+       "axial_kHz": 356.4327215631653
+      }
+     },
+     {
+      "name": "D2 stretched, AOMs",
+      "terms": {
+       "own_kHz": 363.1260412981213,
+       "others_kHz": 242.32492665323335,
+       "lattice_kHz": 1.1513051422298304,
+       "moved_MHz": 43.781380787657326,
+       "Delta_MHz": 54.77562366032953,
+       "delta_eff_kHz": -10.317690750347168,
+       "axial_kHz": 356.4327215631653
+      }
+     },
+     {
+      "name": "D1 clock, EOM",
+      "terms": {
+       "own_kHz": 449.2344432994318,
+       "others_kHz": -24.20878664489458,
+       "lattice_kHz": 1.1515847409100388,
+       "moved_MHz": 43.808409388242126,
+       "Delta_MHz": 54.17443608379563,
+       "delta_eff_kHz": -10.105775182555526,
+       "axial_kHz": 356.4327215631653
+      }
+     },
+     {
+      "name": "D1 stretched, EOM",
+      "terms": {
+       "own_kHz": 232.2750410712408,
+       "others_kHz": 16.358734232164622,
+       "lattice_kHz": 1.1511342363519361,
+       "moved_MHz": 43.80840915447652,
+       "Delta_MHz": 84.91013066611458,
+       "delta_eff_kHz": -139.65340903772602,
+       "axial_kHz": 356.4327215631653
+      }
+     }
+    ]
+   },
+   {
+    "power_W": 1.0,
+    "depth_uK": 1073.845553862426,
+    "edge": {
+     "share": 0.85,
+     "p": 0.5551493489517165,
+     "r_um": 11.332477847811885
+    },
+    "rows": [
+     {
+      "name": "D2 clock, EOM",
+      "terms": {
+       "own_kHz": 396.37698498829747,
+       "others_kHz": 289.3474964241352,
+       "lattice_kHz": 1.6451114306619274,
+       "moved_MHz": 58.706663166338785,
+       "Delta_MHz": 97.14852760329086,
+       "delta_eff_kHz": -46.00952849504097,
+       "axial_kHz": 426.0185861152152
+      }
+     },
+     {
+      "name": "D2 stretched, EOM",
+      "terms": {
+       "own_kHz": 395.1033902007012,
+       "others_kHz": 323.9785712724592,
+       "lattice_kHz": 1.644651623792015,
+       "moved_MHz": 63.54037639344142,
+       "Delta_MHz": 57.10856952827089,
+       "delta_eff_kHz": -46.15591071358318,
+       "axial_kHz": 426.0185861152152
+      }
+     },
+     {
+      "name": "D2 clock, AOMs",
+      "terms": {
+       "own_kHz": 299.1013421241121,
+       "others_kHz": 156.08337462111956,
+       "lattice_kHz": 1.6451106803287985,
+       "moved_MHz": 58.719809869548044,
+       "Delta_MHz": 89.17090184476729,
+       "delta_eff_kHz": -137.96062388706707,
+       "axial_kHz": 426.0185861152152
+      }
+     },
+     {
+      "name": "D2 stretched, AOMs",
+      "terms": {
+       "own_kHz": 373.066438750639,
+       "others_kHz": 272.8187629464393,
+       "lattice_kHz": 1.6446403569716495,
+       "moved_MHz": 63.90495606899185,
+       "Delta_MHz": 58.83237292722379,
+       "delta_eff_kHz": -70.07467618398175,
+       "axial_kHz": 426.0185861152152
+      }
+     },
+     {
+      "name": "D1 clock, EOM",
+      "terms": {
+       "own_kHz": 560.5185190467852,
+       "others_kHz": -34.1537686528805,
+       "lattice_kHz": 1.6451210558443563,
+       "moved_MHz": 62.58344198321993,
+       "Delta_MHz": 59.570638684253026,
+       "delta_eff_kHz": -9.833796290616704,
+       "axial_kHz": 426.0185861152152
+      }
+     },
+     {
+      "name": "D1 stretched, EOM",
+      "terms": {
+       "own_kHz": 266.59098438881676,
+       "others_kHz": 58.28090537597668,
+       "lattice_kHz": 1.6444774819319719,
+       "moved_MHz": 62.58344164925256,
+       "Delta_MHz": 107.47704736779997,
+       "delta_eff_kHz": -172.86162055988902,
+       "axial_kHz": 426.0185861152152
+      }
+     }
+    ]
+   },
+   {
+    "power_W": 1.4,
+    "depth_uK": 1503.3837754073963,
+    "edge": {
+     "share": 0.85,
+     "p": 0.6845459348285307,
+     "r_um": 9.217964262808025
+    },
+    "rows": [
+     {
+      "name": "D2 clock, EOM",
+      "terms": {
+       "own_kHz": 325.50643496167623,
+       "others_kHz": 251.0527288566563,
+       "lattice_kHz": 2.3031525379337836,
+       "moved_MHz": 82.25297512419593,
+       "Delta_MHz": 101.66609386081154,
+       "delta_eff_kHz": -189.86090472682105,
+       "axial_kHz": 504.07198890818154
+      }
+     },
+     {
+      "name": "D2 stretched, EOM",
+      "terms": {
+       "own_kHz": 368.4793383981908,
+       "others_kHz": 378.75825237270226,
+       "lattice_kHz": 2.302379441971425,
+       "moved_MHz": 91.57181539083831,
+       "Delta_MHz": 64.5462315916111,
+       "delta_eff_kHz": -145.23680525198608,
+       "axial_kHz": 504.07198890818154
+      }
+     },
+     {
+      "name": "D2 clock, AOMs",
+      "terms": {
+       "own_kHz": 324.7997584945328,
+       "others_kHz": 267.1435893507552,
+       "lattice_kHz": 2.303152893546212,
+       "moved_MHz": 82.2472161376354,
+       "Delta_MHz": 92.02606756763134,
+       "delta_eff_kHz": -188.7463409457522,
+       "axial_kHz": 504.07198890818154
+      }
+     },
+     {
+      "name": "D2 stretched, AOMs",
+      "terms": {
+       "own_kHz": 342.5937224293415,
+       "others_kHz": 309.0106056276757,
+       "lattice_kHz": 2.302358527231263,
+       "moved_MHz": 92.22437629767774,
+       "Delta_MHz": 65.91420128945038,
+       "delta_eff_kHz": -174.0986113816386,
+       "axial_kHz": 504.07198890818154
+      }
+     },
+     {
+      "name": "D1 clock, EOM",
+      "terms": {
+       "own_kHz": 607.6480324727202,
+       "others_kHz": -40.00028937411524,
+       "lattice_kHz": 2.3031694754536147,
+       "moved_MHz": 87.61681877652018,
+       "Delta_MHz": 66.71540697194905,
+       "delta_eff_kHz": -8.14391595599271,
+       "axial_kHz": 504.07198890818154
+      }
+     },
+     {
+      "name": "D1 stretched, EOM",
+      "terms": {
+       "own_kHz": 255.79782640092265,
+       "others_kHz": 61.77083408836516,
+       "lattice_kHz": 2.3023178027870017,
+       "moved_MHz": 87.61681833361718,
+       "Delta_MHz": 118.70769736785905,
+       "delta_eff_kHz": -256.94121451617355,
+       "axial_kHz": 504.07198890818154
+      }
+     }
+    ]
+   },
+   {
+    "power_W": 2.0,
+    "depth_uK": 2147.691107724852,
+    "edge": {
+     "share": 0.85,
+     "p": 0.8030724442663645,
+     "r_um": 7.082120966598932
+    },
+    "rows": [
+     {
+      "name": "D2 clock, EOM",
+      "terms": {
+       "own_kHz": 224.69599970163424,
+       "others_kHz": 161.66025559867836,
+       "lattice_kHz": 3.290219647169579,
+       "moved_MHz": 117.9967155159793,
+       "Delta_MHz": 99.52316803142867,
+       "delta_eff_kHz": -385.42883428682484,
+       "axial_kHz": 602.4812623071477
+      }
+     },
+     {
+      "name": "D2 stretched, EOM",
+      "terms": {
+       "own_kHz": 320.9317139220097,
+       "others_kHz": 391.38228280946623,
+       "lattice_kHz": 3.288954962954449,
+       "moved_MHz": 134.55015446749712,
+       "Delta_MHz": 60.007857444924866,
+       "delta_eff_kHz": -298.5124383180637,
+       "axial_kHz": 602.4812623071477
+      }
+     },
+     {
+      "name": "D2 clock, AOMs",
+      "terms": {
+       "own_kHz": 222.99267145782326,
+       "others_kHz": 206.41190245668068,
+       "lattice_kHz": 3.290227688012237,
+       "moved_MHz": 117.98812943657367,
+       "Delta_MHz": 100.07691143789043,
+       "delta_eff_kHz": -387.2459413328344,
+       "axial_kHz": 602.4812623071477
+      }
+     },
+     {
+      "name": "D2 stretched, AOMs",
+      "terms": {
+       "own_kHz": 298.07451414118924,
+       "others_kHz": 297.17160661283333,
+       "lattice_kHz": 3.288954962954449,
+       "moved_MHz": 134.55015446749712,
+       "Delta_MHz": 60.900240866306376,
+       "delta_eff_kHz": -324.3487394714198,
+       "axial_kHz": 602.4812623071477
+      }
+     },
+     {
+      "name": "D1 clock, EOM",
+      "terms": {
+       "own_kHz": 685.932566657607,
+       "others_kHz": -52.600097084070036,
+       "lattice_kHz": 3.2902421207836596,
+       "moved_MHz": 125.1668839663912,
+       "Delta_MHz": 75.48665768552519,
+       "delta_eff_kHz": 9.384882129250876,
+       "axial_kHz": 602.4812623071477
+      }
+     },
+     {
+      "name": "D1 stretched, EOM",
+      "terms": {
+       "own_kHz": 237.3750710141755,
+       "others_kHz": 57.01676426278445,
+       "lattice_kHz": 3.288999069809506,
+       "moved_MHz": 125.16688332055855,
+       "Delta_MHz": 129.65121286789963,
+       "delta_eff_kHz": -370.69002291346385,
+       "axial_kHz": 602.4812623071477
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

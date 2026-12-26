@@ -261,7 +261,9 @@ def scheme_values(d):
         mine = {(q["case"], q["factor"]): q["n"] for q in d["causes", "200/30"]["rows"] if q["name"] == name}
         v["cause_most_" + TAGS[name]] = "%.0f" % (100 * (max(n for (case, _), n in mine.items() if case in ("frequency", "lines")) / mine["none", 1.0] - 1))
     v.update(apart_lo="%g" % run.APART[0], apart_hi="%g" % run.APART[1])
-    estimates = {(q["name"], q["wavelength_nm"], q["power_W"]): q["n"] for q in d[("optima", "200/30")]["rows"].values()} if ("optima", "200/30") in d else {}
+    found = d[("optima", "200/30")]["rows"].values() if ("optima", "200/30") in d else []
+    v.update({"field_%g_d2c" % q["power_W"]: "%.2g" % abs(q["y"][5]) for q in found if (q["name"], q["wavelength_nm"]) == ("D2 clock, EOM", run.STUDY_NM)})          # the field of the best light (G)
+    estimates = {(q["name"], q["wavelength_nm"], q["power_W"]): q["n"] for q in found}
     if estimates and ("equal", "200/30") in d:                     # the clouds over the estimate that led to their settings, and the estimate with the tones as numbers over that of the search
         ratios = [r["n_window"] / estimates[r["name"], r["wavelength_nm"], r["power_W"]] for r in d["equal", "200/30"]["rows"]]
         v.update(ratio_lo="%.1f" % min(ratios), ratio_hi="%.1f" % max(ratios), ratio_mid="%.2f" % np.median(ratios))

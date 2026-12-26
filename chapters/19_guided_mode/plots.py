@@ -4,7 +4,7 @@
 
 Fig. 19.1 (images/fig1_modes.png): the depth of the lattice along the fiber with the light of two modes, and the photographed profile beside it.
 Fig. 19.2 (images/fig2_shares.png): <n> of four clouds against the share of the LP02 mode, in the lattice, in the cooling light and in both.
-Fig. 19.3 (images/fig3_clouds.png): the clouds in one mode, in two modes, and in two modes with the settings optimized again.
+Fig. 19.3 (images/fig3_clouds.png): the configurations of chapter 14 on the D2 line in one mode, in two modes, and in two modes with the settings optimized for them.
 Fig. 19.4 (images/fig4_test.png): what shows the second mode in the laboratory, the spread of the axial frequency, and the share that a launched beam gives.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
@@ -23,7 +23,7 @@ import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
 from scipy.ndimage import gaussian_filter1d                        # noqa: E402
 from scipy.optimize import minimize_scalar                         # noqa: E402
-from core import cloud, figures, modes as M, optimize as O, pages, style, trap          # noqa: E402
+from core import cloud, figures, modes as M, optima as OPT, optimize as O, pages, style, trap          # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 19
@@ -106,32 +106,25 @@ def shares_figure(d):
     figures.save(fig, IMAGES, "fig2_shares", [])
 
 
-CASES = (("pure", "one mode", dict(marker="o", mfc="white")), ("held", "1 percent in LP$_{02}$, settings of one mode", dict(marker="D")),
-         ("searched", "1 percent in LP$_{02}$, settings optimized again", dict(marker="s")))
-
-
-def _case(d, name, case):
-    q = d["shares"]["clouds"][name]
-    if case == "pure":
-        return q["pure"]
-    if case == "held":
-        return next(r for r in q["both"] if r["share"] == run.SEARCH_SHARE)
-    return d["searched"]["clouds"][name]["cloud"]
+CASES = (("one", "one mode", dict(marker="o", mfc="white")), ("held", "1 percent in LP$_{02}$, settings of one mode", dict(marker="D")),
+         ("searched", "1 percent in LP$_{02}$, settings optimized for it", dict(marker="s")))
+LIGHTS = {"D2 clock, EOM": "clock pair, one laser with the EOM", "D2 stretched, EOM": "stretched pair, one laser with the EOM", "D2 clock, AOMs": "clock pair, an AOM for each tone", "D2 stretched, AOMs": "stretched pair, an AOM for each tone"}
 
 
 def clouds_figure(d):
     fig, axs = style.figure("two", 6.2, ncols=2, sharey=True, width_ratios=(1.35, 1))
-    fig.subplots_adjust(left=0.235, right=0.985, bottom=0.18, top=0.80, wspace=0.08)
-    rows = [n for n in NAMES if n in d["shares"]["clouds"]]
+    fig.subplots_adjust(left=0.265, right=0.985, bottom=0.18, top=0.80, wspace=0.08)
+    rows = [n for n in LIGHTS if n in d["optimized"]["clouds"]]
     for y, name in enumerate(rows):
+        color = style.COLOR["D2 line"] if "clock" in name else style.OKABE_ITO["vermilion"]
         for k, (case, _, look) in enumerate(CASES):
-            q, at, color = _case(d, name, case), y + 0.22 * (k - 1), LOOK[name]["color"]
+            q, at = d["optimized"]["clouds"][name]["clouds"][case], y + 0.22 * (k - 1)
             axs[0].errorbar([q["n_window"]], [at], xerr=[q["sem_window"]], color=color, ls="none", ms=4.6, elinewidth=0.9, **look)
             axs[1].plot([100 * q["lost_10ms"]], [at], color=color, ls="none", ms=4.6, **look)
-    figures.row_names(axs[0], range(len(rows)), [NAMES[n].replace(", clock pair, ", ", ") for n in rows])
-    axs[0].set(ylim=(len(rows) - 0.45, -0.55), xlabel="⟨n⟩ from 7 to 10 ms", xscale="log")
-    axs[0].xaxis.set_major_locator(style.plt.FixedLocator((0.01, 0.02, 0.05, 0.1)))
-    axs[0].xaxis.set_major_formatter(style.plt.FixedFormatter(["0.01", "0.02", "0.05", "0.1"]))
+    figures.row_names(axs[0], range(len(rows)), [LIGHTS[n] for n in rows])
+    axs[0].set(ylim=(len(rows) - 0.45, -0.55), xlabel="⟨n⟩ from 7 to 10 ms", xscale="log", xlim=(0.004, 0.04))
+    axs[0].xaxis.set_major_locator(style.plt.FixedLocator((0.005, 0.01, 0.02, 0.04)))
+    axs[0].xaxis.set_major_formatter(style.plt.FixedFormatter(["0.005", "0.01", "0.02", "0.04"]))
     axs[0].xaxis.set_minor_formatter(style.plt.NullFormatter())
     axs[1].set(xlabel="atoms lost in 10 ms (%)")
     axs[1].set_xlim(left=0)
@@ -186,7 +179,7 @@ def test_figure(d):
     figures.save(fig, IMAGES, "fig4_test", [])
 
 
-FIGURES = {"fig1_modes": (modes_figure, ()), "fig2_shares": (shares_figure, ("shares",)), "fig3_clouds": (clouds_figure, ("shares", "searched")), "fig4_test": (test_figure, ())}
+FIGURES = {"fig1_modes": (modes_figure, ()), "fig2_shares": (shares_figure, ("shares",)), "fig3_clouds": (clouds_figure, ("optimized",)), "fig4_test": (test_figure, ())}
 
 
 # the numbers and tables of the pages ------------------------------------------------------------------------------------------------------------
@@ -216,8 +209,7 @@ def page_values(d):
              depth_lo="%.0f" % (U * axis(s65, np.pi)), depth_hi="%.0f" % (U * axis(s65, 0.0)), depth_ratio="%.1f" % (axis(s65, 0.0) / axis(s65, np.pi)), wz="%.0f" % wz,
              wz_hi_1="%.0f" % (wz * np.sqrt(axis(0.01, 0.0))), waist_best="%.1f" % best, power_best="%.0f" % (100 * M.share_of_gaussian(best)[0]), share_best="%.1f" % (100 * share(best)),
              waist_none="%.1f" % none, power_none="%.0f" % (100 * M.share_of_gaussian(none)[0]), waist_photo="%.0f" % (100 * (1 - smaller / best)), bend="%.0f" % bend,
-             x0="%.0f" % trap.gravity()["x0_nm"], shift_11="%.0f" % shift, kept_one="%.0f" % (100 * M.sample(M.Two(), 400, 16, (5,))[3]), count="{:,}".format(run.COUNT), batches="%d" % run.BATCHES,
-             count_search="{:,}".format(run.SEARCH_COUNT), batches_search="%d" % run.SEARCH_BATCHES)
+             x0="%.0f" % trap.gravity()["x0_nm"], shift_11="%.0f" % shift, kept_one="%.0f" % (100 * M.sample(M.Two(), 400, 16, (5,))[3]), count="{:,}".format(run.COUNT), batches="%d" % run.BATCHES)
     for name, q in d["shares"]["clouds"].items():
         t, base = TAG[name], q["pure"]
         v.update({"pure_" + t: two(base["n_window"]), "lost_pure_" + t: "%.1f" % (100 * base["lost_10ms"])})
@@ -231,18 +223,22 @@ def page_values(d):
     v.update(deep_d2_stretched=two(float(np.mean(deep[:run.BATCHES // 5]))), rest_d2_stretched=two(float(np.mean(deep[run.BATCHES // 5:]))))
     strong = O.load(os.path.join(os.path.dirname(HERE), "17_stretched_pair", "results"), "lattice.json")["pairs"]["D2 along"]
     v["strong_d2_stretched"] = two(next(r["held"]["n_window"] for r in strong if r["power_W"] == 1.0))
-    for name, q in d.get("searched", dict(clouds={}))["clouds"].items():
-        v["searched_" + TAG[name]] = two(q["cloud"]["n_window"])
+    for name, q in d.get("optimized", dict(clouds={}))["clouds"].items():          # the configurations of chapter 14 in one mode, with one percent in LP02 at the same settings, and with every setting searched for this light
+        tag = "two_" + name.lower().replace(", ", "_").replace(" ", "_")
+        v.update({"%s_%s" % (tag, key): two(q["clouds"][key]["n_window"]) for key in ("one", "held", "searched")})
+    if "optimized" in d:                                           # what the search gains in the estimate, over the settings of one mode
+        v.update({"two_rise_" + name.lower().replace(", ", "_").replace(" ", "_"): "%.0f" % (100 * (q["estimates"]["searched"] / q["estimates"]["one"] - 1)) for name, q in d["optimized"]["clouds"].items()})
+        v["two_gain"] = "%.0f" % max(100 * (1 - q["estimates"]["searched"] / q["estimates"]["held"]) for q in d["optimized"]["clouds"].values())
     return v
 
 
 def settings_block(d):
-    """Table 19.1: the settings of each cloud in one mode and those searched in two"""
-    rows = ["| Cloud | Δ/2π (MHz) | Ω_p/Ω_c | ε/2π (kHz) | δ_eff/2π (kHz) | B (G) |", "|---|---|---|---|---|---|"]
-    for name, q in d["searched"]["clouds"].items():
-        for label, x in (("one mode", d["shares"]["clouds"][name]["x"]), ("two modes", q["x"])):
-            rows.append("| %s, %s | %.0f | %.3f | %s | %s | %s |" % (NAMES[name].replace(" line,", ","), label, 10 ** x[0], 10 ** x[1], minus("%+.0f" % x[2]), minus("%+.0f" % x[3]),
-                                                                  minus("%.2f" % x[6] if abs(x[6]) < 10 else "%.0f" % x[6])))
+    """Table 19.1: the settings of each configuration for one mode and those searched with one percent in the second mode"""
+    rows = ["| Light | Δ/2π (MHz) | Ω_p/Ω_c | ε/2π (kHz) | δ_eff/2π (kHz) | B (G) |", "|---|---|---|---|---|---|"]
+    for name, q in d["optimized"]["clouds"].items():
+        field = next(i for i, n in enumerate(OPT.box(name)[0]) if n.startswith(("B (", "field (")))
+        for label, x in (("one mode", q["y"]), ("two modes", q["y_two"])):
+            rows.append("| %s, %s | %.0f | %.3f | %s | %s | %s |" % (LIGHTS[name], label, 10 ** x[0], 10 ** x[1], minus("%+.0f" % x[2]), minus("%+.0f" % x[3]), minus("%.1f" % x[field])))
     return "\n".join(rows)
 
 
@@ -259,7 +255,7 @@ def pure_block(d):
 
 
 def page_content():
-    d = load("shares", "searched")
+    d = load("shares", "optimized")
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -268,7 +264,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("shares", "searched")
+    d = load("shares", "optimized")
     for name, (draw, needs) in FIGURES.items():
         if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
             draw(d)

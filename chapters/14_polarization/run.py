@@ -15,9 +15,11 @@
                                                        the search
     python run.py equal         results/equal.json     every configuration of core.optima with all its settings searched for each extinction ratio, and its clouds at each phase of the ellipse
     python run.py families      results/equal.json     the settings of each ratio followed to every other one, with clouds where two families of settings lie close
+    python run.py moved         results/equal.json     the same configurations searched with the dark resonance moved
+    python run.py elsewhere     results/equal.json     the clouds of the pairs of the D1 line at the settings that chapter 34 finds for pure light
     python run.py component     results/component.json the estimate of the clock pair of the D1 line at its settings of 20 dB with one beam impure or none
     python run.py occupied      results/occupied.json  the same in pure light with a few and with many atoms in each site, whose collisions heat them
-    python run.py waves         results/waves.json     three of them with the motion of every atom in all three dimensions as a wave function, beside the classical orbits across the core
+    python run.py waves         results/waves.json     two of them with the motion of every atom in all three dimensions as a wave function, beside the classical orbits across the core
     python run.py errors        results/errors.json    the estimate of these configurations in pure light when the field errs and every tone stays
 
 Every tone, the lines of the modulator included, has the same extinction ratio: the power of its circular component over that of the opposite one. The two components
@@ -402,6 +404,43 @@ def families(names=None):
                         _store_equal({(name, db): row})
 
 
+MOVED_KHZ = (-120.0, -60.0, 60.0)                                  # of the stage moved: the dark resonance from its place, with both detunings of the pair together
+
+
+def moved(names=None):
+    """every configuration once more from its settings with the dark resonance moved. Settings that keep the narrow resonance on the red sideband across the core lie apart in this direction (Eq. 34.2). Where the estimate falls by
+    more than one percent the settings get the clouds of the stage equal, and the colder ones stay in results/equal.json"""
+    from core import optima as OPT
+    with Pool(WORKERS) as pool:
+        for name in [n for n in OPT.NAMES if names is None or n in names]:
+            tag, last = name.replace(", ", "_").replace(" ", "_"), []
+            rows = {q["extinction_dB"]: q for q in O.load(RESULTS, "equal.json")["rows"] if q["name"] == name}
+            for db, row in rows.items():
+                starts = [row["y"][:2] + [row["y"][2] + d, row["y"][3] + d] + row["y"][4:] for d in MOVED_KHZ] + last
+                q = keep.unit(UNITS, "moved_%s_%s" % (tag, db), [starts, db], lambda: OPT.search(name, starts, pool, db, best=4))
+                print("%s, %s dB: %.5f before, %.5f from" % (name, db, row["estimate"], q["n"]), [None if v is None else round(v, 4) for v in q["starts"]], np.round(q["y"], 2).tolist(), flush=True)
+                if q["n"] < 0.99 * row["estimate"]:
+                    last = [q["y"]]
+                    new = _equal_clouds(pool, "moved_cloud_" + tag, name, {db: q})[name, db]
+                    print("   clouds %.4f +- %.4f, %.4f before" % (new["n_window"], new["sem_window"], row["n_window"]), flush=True)
+                    if new["n_window"] < row["n_window"]:
+                        _store_equal({(name, db): new})
+
+
+def elsewhere():
+    """the pairs of the D1 line with an AOM for each tone in pure light at the settings of chapter 34, which searches them again beside those with a further tone. The estimates of both searches lie within a few percent, so that
+    the clouds of the stage equal decide"""
+    found = O.load(os.path.join(os.path.dirname(HERE), "34_cooling_channels", "results"), "shifting.json")["87"]
+    with Pool(WORKERS) as pool:
+        for name, case in (("D1 clock, AOMs", "D1 F'2 one"), ("D1 stretched, AOMs", "D1 stretched one")):
+            q = found[case]["alone, no further tone"]
+            new = _equal_clouds(pool, "elsewhere_cloud_" + name.replace(", ", "_").replace(" ", "_"), name, {None: dict(y=q["x"], n=q["n"])})[name, None]
+            old = next(r for r in O.load(RESULTS, "equal.json")["rows"] if (r["name"], r["extinction_dB"]) == (name, None))
+            print("   clouds %.4f +- %.4f, %.4f +- %.4f before" % (new["n_window"], new["sem_window"], old["n_window"], old["sem_window"]), flush=True)
+            if new["n_window"] < old["n_window"]:
+                _store_equal({(name, None): new})
+
+
 def equal(names=None):
     """every configuration with the same freedom: the search at each ratio starts from the settings known for pure light, those of chapter 28 among them, and from those found at the other ratios, twice through all of them. Several
     processes may compute one configuration each"""
@@ -492,71 +531,23 @@ def occupied(names=None):
             store(rows)
 
 
-WAVES, WAVES_US = ("D2 clock, EOM", "D2 stretched, AOMs", "D1 clock, EOM"), (200.0, 500.0, 1e3, 2e3, 3e3, 5e3, 7e3, 1e4)          # of the stage waves: both lines, both pairs and both kinds of light
-WAVE_DRAWN, WAVE_ATOMS, WAVE_CHUNK, WAVE_ORBITS = 600, 300, 3, 8   # the atoms drawn at even steps of the weight, in random order, how many of them are followed, those of one stored part, and the classical orbits of each
-_WAVES = {}
-
-
-def _waves(job):
-    """<n> and the share of the axial ground level of a few atoms of the cloud as wave functions in three dimensions (core.eit_3d) and on WAVE_ORBITS classical orbits each, from the same places and velocities"""
-    from core import eit_3d as E3, optima as OPT, quantum_3d as Q3, trajectories as TR
-    name, y, first = job
-
-    def compute():
-        if name not in _WAVES:
-            _WAVES.clear()
-            p, x = OPT.point(name, y)
-            _WAVES[name] = p, x, Q3.Site(E3.Light(p, x, OPT.home(name)))
-        p, x, site = _WAVES[name]
-        cld = EN.cloud(4400, "waves", 16, "default")
-        per = cld.weights[cld.atom] / cld.counts[cld.atom]
-        atoms = np.searchsorted(np.cumsum(per) / per.sum(), (np.random.default_rng(14).permutation(WAVE_DRAWN) + 0.5) / WAVE_DRAWN)[first:first + WAVE_CHUNK]
-        whole = [E3.follow(site, cld.pos[i], cld.vel[i], int(cld.levels[i]), WAVES_US, (int(i), first + k)) for k, i in enumerate(atoms)]
-        idx = np.repeat(atoms, WAVE_ORBITS)
-        orbit = TR.follow(TR.sites_for(p, x, 40, 16, 2.0), cld.pos[idx], cld.vel[idx], cld.levels[idx], WAVES_US, [(14, first, k) for k in range(len(idx))], sublevels=[OPT.home(name)] * len(idx))
-        return dict(level=[int(cld.levels[i]) for i in atoms], waves=[q["n"] for q in whole], P0=[q["P0"] for q in whole], photons=[q["photons"] for q in whole], cut=[q["cut"] for q in whole],
-                    orbits=orbit["n"].T.reshape(len(atoms), WAVE_ORBITS, -1).tolist(), orbit_P0=np.reshape(orbit["P0"], (len(atoms), WAVE_ORBITS)).tolist(), orbit_photons=orbit["photons_t"][-1].reshape(len(atoms), WAVE_ORBITS).tolist())
-    return keep.unit(UNITS, "waves_%s_%d" % (name.replace(", ", "_").replace(" ", "_"), first), [y, first, WAVE_DRAWN, WAVE_CHUNK, WAVE_ORBITS, list(WAVES_US), E3.STEP_US, E3.NODES], compute)
-
-
-def _summary(mine, y):
-    """the means over the atoms of the parts mine of one configuration: <n> at WAVES_US and from 7 to 10 ms, for the wave functions and for the classical orbits, each with the error from the spread of the atoms"""
-    n, orbits = (np.array([row for q in mine for row in q[k]], float) for k in ("waves", "orbits"))          # atoms x times, atoms x orbits x times, nan once lost
-    P0, orbit_P0 = (np.array([row for q in mine for row in q[k]], float) for k in ("P0", "orbit_P0"))
-    row = dict(y=y, atoms=len(n), photons=float(np.mean([v for q in mine for v in q["photons"]])), orbit_photons=float(np.mean([v for q in mine for v in q["orbit_photons"]])), cut=float(np.mean([v for q in mine for v in q["cut"]])))
-    late = [k for k, t in enumerate(WAVES_US) if t >= 7e3]
-
-    def mean(v):                                                   # over atoms x orbits x times, with the error from the atoms
-        alive = np.isfinite(v)
-        m = np.nansum(v, axis=(0, 1)) / alive.sum(axis=(0, 1))
-        each = np.where(alive, np.nan_to_num(v) - m, 0.0).mean(axis=1)
-        return m, each, alive.mean(axis=(0, 1))
-    for key, v in (("waves", n[:, None, :]), ("orbits", orbits)):
-        m, each, alive = mean(v)
-        end, spread, left = mean(v[:, :, late].reshape(len(v), -1)[:, :, None])
-        row[key] = dict(n=m.tolist(), sem=(each.std(axis=0, ddof=1) / np.sqrt(len(v)) / alive).tolist(), kept=alive.tolist(), n_window=float(end[0]), sem_window=float(spread[:, 0].std(ddof=1) / np.sqrt(len(v)) / left[0]))
-    row["P0"] = dict(waves=float(np.nanmean(P0[:, -1])), orbits=float(np.nanmean(orbit_P0)), error=float(np.nanstd(P0[:, -1] - np.nanmean(orbit_P0, axis=1)) / np.sqrt(len(P0))))
-    return row
+WAVES = ("D2 clock, EOM", "D2 stretched, AOMs")                     # of the stage waves: both pairs and both kinds of light
 
 
 def waves(names=WAVES):
-    """the clouds of three configurations with the whole motion of every atom as a wave function, beside the classical orbits across the core that all the clouds of the study take"""
+    """the clouds of two configurations with the whole motion of every atom as a wave function, beside the classical orbits across the core that all the clouds of the study take"""
+    from core import waves_and_orbits as WO
     path = os.path.join(RESULTS, "waves.json")
     if os.path.exists(path):                                       # the settings stay those of the first run: the test needs good settings, and no search follows it
         alone = {n: q["y"] for n, q in O.load(RESULTS, "waves.json")["configurations"].items()}
     else:
         found = O.load(os.path.join(os.path.dirname(HERE), "28_lattice_map", "results"), "optima.json")["rows"]
         alone = {n: found[n + "|1064|0.5"]["y"] for n in names}
-        O.save(RESULTS, "waves.json", dict(times_us=list(WAVES_US), configurations={n: dict(y=y) for n, y in alone.items()}))
-    jobs = [(name, alone[name], first) for name in names for first in range(0, WAVE_ATOMS, WAVE_CHUNK)]
+        O.save(RESULTS, "waves.json", dict(times_us=list(WO.TIMES_US), configurations={n: dict(y=y) for n, y in alone.items()}))
     with Pool(WORKERS) as pool:
-        got, out = keep.parts(pool, _waves, jobs), {}
-    for name in names:
-        out[name] = row = _summary([q for j, q in zip(jobs, got) if j[0] == name], alone[name])
-        print(name, "waves", np.round(row["waves"]["n"], 4).tolist(), "+-", np.round(row["waves"]["sem"], 4).tolist(), "orbits", np.round(row["orbits"]["n"], 4).tolist(), "in n = 0", row["P0"],
-              "photons %.1f and %.1f" % (row["photons"], row["orbit_photons"]), flush=True)
+        out = WO.compare(pool, UNITS, {n: alone[n] for n in names})
     before = O.load(RESULTS, "waves.json")["configurations"]
-    O.save(RESULTS, "waves.json", dict(times_us=list(WAVES_US), configurations={n: out.get(n, before.get(n)) for n in WAVES}))
+    O.save(RESULTS, "waves.json", dict(times_us=list(WO.TIMES_US), configurations={n: out.get(n, before.get(n)) for n in WAVES}))
 
 
 def component(name="D1 clock, EOM", dB=20.0, free="D2 stretched, AOMs"):
@@ -593,7 +584,7 @@ def errors():
     O.save(RESULTS, "errors.json", dict(errors_mG=ERRORS_MG, configurations=out))
 
 
-STAGES = dict(equal=equal, families=families, component=component, occupied=occupied, waves=waves, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
+STAGES = dict(equal=equal, families=families, moved=moved, elsewhere=elsewhere, component=component, occupied=occupied, waves=waves, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
 
 if __name__ == "__main__":
     os.makedirs(RESULTS, exist_ok=True)

@@ -48,13 +48,13 @@ For the design to build now the cooling light matters more than the lattice. The
 
 For the stretched pair on the D2 line the deepest sites are the hottest. With one percent in the lattice beams alone it has ⟨n⟩ = <!--v:deep_d2_stretched-->0.029<!--/v--> in the fifth of the sites with the deepest lattice, and <!--v:rest_d2_stretched-->0.012<!--/v--> in the others. There the red sideband and the line move with the depth, while the light keeps its settings. In a lattice twice as deep, with the light adjusted to it, the same pair reaches <!--v:strong_d2_stretched-->0.014<!--/v--> ([chapter 17](../17_stretched_pair/APPENDIX.md)).
 
-## Settings optimized again
+## Light optimized for two modes
 
-![The mean axial occupation and the atoms lost of the four clouds in one mode and in two modes at old and new settings](images/fig3_clouds.png)
+![The mean axial occupation and the atoms lost of four configurations on the D2 line in one mode and in two modes, at the settings of one mode and at settings optimized for two](images/fig3_clouds.png)
 
-*__Fig. 19.3. The clouds with one percent of the light in LP₀₂.__ (a) ⟨n⟩ between 7 and 10 ms and (b) the atoms lost in 10 ms, at the settings of one mode and at settings optimized again.*
+*__Fig. 19.3. The configurations of the D2 line with one percent of the light in LP₀₂.__ (a) ⟨n⟩ between 7 and 10 ms and (b) the atoms lost in 10 ms. The settings are those of [chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) for one mode, or optimized for this light.*
 
-A search of the settings with one percent of the light in LP₀₂ finds no better ones (Fig. 19.3a). It moves the two Rabi frequencies, the two detunings and the pump or the field. Three clouds keep their settings, so that their two values in the figure differ by the statistical spread alone. On the D1 line without a pump the search raises Ω_p/Ω_c, and ⟨n⟩ of the final cloud stays at <!--v:searched_d1-->0.029<!--/v-->.
+With one percent in LP₀₂ and every setting searched for this light the clock pair with one EOM ends at <!--v:two_d2_clock_eom_searched-->0.022<!--/v-->, against <!--v:two_d2_clock_eom_one-->0.015<!--/v--> in one mode (Fig. 19.3a). The stretched pair with an AOM for each tone ends at <!--v:two_d2_stretched_aoms_searched-->0.0088<!--/v-->, against <!--v:two_d2_stretched_aoms_one-->0.0057<!--/v-->. The search lowers the estimate by <!--v:two_gain-->5<!--/v--> percent at most.
 
 The second mode changes the depth and the light shift from site to site, and one set of settings serves all the sites. A smaller share therefore helps more than other settings, and the launch sets the share.
 

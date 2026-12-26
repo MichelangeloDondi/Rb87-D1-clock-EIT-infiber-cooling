@@ -119,7 +119,7 @@ Fig. 6.4(c) follows the populations of the ground sublevels to 1 s. In the first
 
 The broad resonance (mostly |2′,0⟩) is the probe transition, shifted by the control. The narrow one (mostly |2,+1⟩) is the F = 2 sublevel that the control mixes with the excited state. Below the narrow resonance the amplitudes cancel and the atom is dark (c). Above it they add and the narrow peak appears. The best cancellation lies at ν/2π = +4.2 kHz. There the two amplitudes have equal moduli and opposite phases within 0.1 percent, and 2|A|/S₀ falls to 1.4 × 10⁻⁵.
 
-The narrow peak lies 0.9 kHz above the red sideband at +299.2 kHz (e). It is γ/2π = 34.3 kHz wide at half maximum, 6.0 × 10⁻³ Γ, and excites the red sideband 1.1 × 10³ times more strongly than the blue one. The second Λ system is driven through |2′,+1⟩. Its narrow peak lies 2.4 kHz below the red sideband, is 23.1 kHz wide and excites the red sideband 612 times more strongly than the blue one.
+The narrow peak lies 0.9 kHz above the red sideband at +299.2 kHz (e). It is γ/2π = 34.3 kHz wide at half maximum, 6.0 × 10⁻³ Γ, and excites the red sideband 1.1 × 10³ times more strongly than the blue one. The second Λ system is driven through |2′,+1⟩. Its narrow peak lies 2.5 kHz below the red sideband, is 23.1 kHz wide and excites the red sideband 612 times more strongly than the blue one.
 <!-- end fano_text -->
 
 ### The two Λ systems
@@ -131,7 +131,7 @@ The narrow peak lies 0.9 kHz above the red sideband at +299.2 kHz (e). It is γ/
 
 The probe and the control drive two Λ systems, the clock system |1,−1⟩–|2′,0⟩–|2,+1⟩ and the second system |1,0⟩–|2′,+1⟩–|2,+2⟩. Each has a Fano profile of its own. The amplitudes of its broad and its narrow resonance cancel at its two-photon resonance, at ν/2π = +4.2 kHz for the clock system and at +99.3 kHz for the second one (a to d). Of the difference of 95 kHz the Zeeman shifts at B = +52 mG give 73 kHz, and the light shifts by the other tones give 22 kHz.
 
-The narrow peaks lie at +300.1 kHz and at +296.8 kHz, within 2.4 kHz of the red sideband at +299.2 kHz (e). The probe leg of the second system has the dipole factor 1/4, against 1/12 for the clock system, so that each of its atoms is excited on the red sideband 2.9 times as fast.
+The narrow peaks lie at +300.1 kHz and at +296.7 kHz, within 2.5 kHz of the red sideband at +299.2 kHz (e). The probe leg of the second system has the dipole factor 1/4, against 1/12 for the clock system, so that each of its atoms is excited on the red sideband 2.9 times as fast.
 
 The two systems do not interfere, since their ground sublevels differ in m_F by an odd number ([Sect. T.20](../../theory/magnetic_field.md#t20-the-second-λ-system)). An atom is in one system or in the other. The rates add with the populations of the systems after 10 ms as weights, 0.82 and 0.17 (f). The second system gives 37 percent of the weighted rate on the red sideband, which cools. On the blue sideband, which heats, it gives 52 percent.
 <!-- end interference_text -->

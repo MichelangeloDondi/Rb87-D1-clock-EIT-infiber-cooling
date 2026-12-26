@@ -15,7 +15,7 @@ from core.checks import report, finish                        # noqa: E402
 import run                                                    # noqa: E402
 import plots                                                  # noqa: E402
 
-d = plots.load("shares", "searched")
+d = plots.load("shares", "optimized")
 r = np.linspace(0.5, 24.0, 48)
 one, two = M.Two(), M.Two(0.01, 2.0)
 report("without the second mode the profile and its slope are those of core.trap and core.orbits",

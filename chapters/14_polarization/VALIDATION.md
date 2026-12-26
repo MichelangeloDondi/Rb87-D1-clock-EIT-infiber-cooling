@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. Two coherent components against an estimate](#a-two-coherent-components-against-an-estimate) · [B. The angles of the ellipses](#b-the-angles-of-the-ellipses) · [C. The trajectories](#c-the-trajectories) · [Reproduction](#reproduction)
+**Contents:** [A. Two coherent components against an estimate](#a-two-coherent-components-against-an-estimate) · [B. The angles of the ellipses](#b-the-angles-of-the-ellipses) · [C. The trajectories](#c-the-trajectories) · [D. The motion across the core as a wave function](#d-the-motion-across-the-core-as-a-wave-function) · [Reproduction](#reproduction)
 <!-- end contents -->
 
 ## A. Two coherent components against an estimate
@@ -31,6 +31,16 @@ On the D2 line without a pump the angles matter most. ⟨n⟩ at 20 dB ranges fr
 ## C. The trajectories
 
 With pure light the clouds of this chapter repeat those of chapters 11 to 13 in another model, and [`checks.py`](checks.py) compares them. For atoms at rest the trajectories with elliptical light follow the master equation on both lines, near zero field and at the clock field ([`core/test_ensemble.py`](../../core/test_ensemble.py)). On the D1 line the clouds hold 40 radii and 16 axial levels, against 48 and 20 in chapter 12.
+
+## D. The motion across the core as a wave function
+
+![The mean axial occupation against the time of three clouds with their whole motion as a wave function and of the same atoms on classical orbits](images/figV3_waves.png)
+
+*__Fig. V14.3. Wave functions against classical orbits.__ ⟨n⟩ of the same atoms from 200/30 µK in pure light. Their whole motion is a wave function in three dimensions (circles), or a classical orbit across the core with quantum states along the fiber (squares, eight orbits for each atom).*
+
+Every cloud of the study moves its atoms across the core on classical orbits. [`core/eit_3d.py`](../../core/eit_3d.py) replaces the orbits by the stationary states of the potential across the core. The light then acts on a wave function that covers a range of radii, and each photon changes the angular momentum about the axis. The equations are those of [Appendix E of chapter 36](../36_raman_cooling/APPENDIX.md#e-the-motion-in-three-dimensions), with the light of EIT cooling in place of the pulses.
+
+The test takes both pairs and both kinds of light on the D2 line. From 7 to 10 ms <!--v:wave_atoms-->300<!--/v--> atoms of the clock pair end at ⟨n⟩ = <!--v:wave_d2_clock_eom-->0.015 ± 0.002<!--/v--> as wave functions and at <!--v:orbit_d2_clock_eom-->0.016 ± 0.001<!--/v--> on their orbits. For the stretched pair the two values are <!--v:wave_d2_stretched_aoms-->0.0062 ± 0.0021<!--/v--> and <!--v:orbit_d2_stretched_aoms-->0.0048 ± 0.0009<!--/v-->. The two motions differ by at most <!--v:wave_off-->0.6<!--/v--> standard errors, so that the clouds of the study keep their classical orbits. [Chapter 39](../39_circular_lattice/VALIDATION.md#c-the-stretched-pair-in-two-other-programs) holds the same test on the D1 line.
 
 ## Reproduction
 

@@ -10,6 +10,7 @@ the density matrix is a dense matrix, and its exponential gives the state after 
 import numpy as np
 import scipy.linalg as sl
 
+import config
 from . import constants as C, polarizability
 
 LINES = {"D1": (C.LEVELS["5P1/2"], C.D1, 0.5), "D2": (C.LEVELS["5P3/2"], C.D2, 1.5)}
@@ -39,24 +40,33 @@ SG, IG = np.array([product(s, np.eye(NI)) for s in S_]), np.array([product(np.ey
 RAISE = [product(np.eye(3)[:, [k]], np.eye(NG)) for k in range(3)]                                         # |L = 1, m_L><L = 0| for m_L = +1, 0, -1. The two spins stay as they are
 
 
+def twist():
+    """the vector part of the light shift of 5S1/2 over its scalar part for circular lattice light and g_F m_F = 1, from the two D lines with the terms that rotate against the light"""
+    f, (a, b) = 1e-12 * C.C / (1e-9 * config.TRAP_WAVELENGTH_NM), [1e-12 * q["f_Hz"] for q in (C.D1, C.D2)]
+    return ((1 / (b - f) - 1 / (b + f)) - (1 / (a - f) - 1 / (a + f))) / (2 / (b - f) + 2 / (b + f) + 1 / (a - f) + 1 / (a + f))
+
+
 def ground(field, U):
-    """energies and eigenvectors (columns) of 5S1/2 in the field vector (G) at the depth U (MHz)"""
+    """energies and eigenvectors (columns) of 5S1/2 in the field vector (G) at the depth U (MHz), in lattice light with the circular part config.LATTICE_CIRCULAR about z"""
     p = C.LEVELS["5S1/2"]
-    H = p["A_MHz"] * dot(IG, SG) + C.MU_B_MHZ_PER_G * sum(b * (p["g_J"] * s + C.G_I * i) for b, s, i in zip(field, SG, IG)) - U * np.eye(NG)
+    H = p["A_MHz"] * dot(IG, SG) + C.MU_B_MHZ_PER_G * sum(b * (p["g_J"] * s + C.G_I * i) for b, s, i in zip(field, SG, IG)) - U * (np.eye(NG) + 2 * config.LATTICE_CIRCULAR * twist() * SG[2])
     return np.linalg.eigh(H)
 
 
 def excited(line, field, U):
-    """energies and eigenvectors of 5P1/2 or 5P3/2 in the 24 product states, with the light shifts of a lattice polarized along x"""
+    """energies and eigenvectors of 5P1/2 or 5P3/2 in the 24 product states, with the light shifts of a lattice polarized along x, or with the circular part config.LATTICE_CIRCULAR about z"""
     p, _, j = LINES[line]
     L, S, I = (np.array([product(*q) for q in qs]) for qs in ([(l, np.eye(2), np.eye(NI)) for l in L_], [(np.eye(3), s, np.eye(NI)) for s in S_], [(np.eye(3), np.eye(2), i) for i in I_]))
     w, v = np.linalg.eigh(dot(L, S))                                                                       # L.S = 1/2 in J = 3/2 and -1 in J = 1/2
     P = v[:, np.abs(w - (0.5 if j == 1.5 else -1.0)) < 1e-9]
     J, I = (np.array([P.conj().T @ a @ P for a in q]) for q in (L + S, I))
     alpha, one, IJ, jj, ii = polarizability.at(), np.eye(P.shape[1]), dot(I, J), j * (j + 1), C.I_NUCLEAR * (C.I_NUCLEAR + 1)
+    along = 0.5 * (1 + np.sqrt(1 - config.LATTICE_CIRCULAR ** 2))                                          # the share of the intensity along x
     H = p["A_MHz"] * IJ + C.MU_B_MHZ_PER_G * sum(b * (p["g_J"] * a + C.G_I * i) for b, a, i in zip(field, J, I)) - U * (alpha.P12 if j == 0.5 else alpha.P32) / alpha.S * one
     if j == 1.5:
-        H = H + p["B_MHz"] * (3 * IJ @ IJ + 1.5 * IJ - ii * jj * one) / (2 * C.I_NUCLEAR * (2 * C.I_NUCLEAR - 1) * j * (2 * j - 1)) - U * alpha.P32_tensor / alpha.S * (3 * J[0] @ J[0] - jj * one) / 3
+        H = H + p["B_MHz"] * (3 * IJ @ IJ + 1.5 * IJ - ii * jj * one) / (2 * C.I_NUCLEAR * (2 * C.I_NUCLEAR - 1) * j * (2 * j - 1)) - U * alpha.P32_tensor / alpha.S * (3 * along * J[0] @ J[0] + 3 * (1 - along) * J[1] @ J[1] - jj * one) / 3
+    if config.LATTICE_CIRCULAR:
+        H = H - U * config.LATTICE_CIRCULAR * polarizability.vector("5p1/2" if j == 0.5 else "5p3/2") / alpha.S * J[2] / j
     w, v = np.linalg.eigh(H)
     return w, P @ v
 

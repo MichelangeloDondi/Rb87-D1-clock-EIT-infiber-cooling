@@ -7,18 +7,14 @@
 ## A. The settings optimized in two modes
 
 <!-- begin settings -->
-| Cloud | Δ/2π (MHz) | Ω_p/Ω_c | ε/2π (kHz) | δ_eff/2π (kHz) | B (G) |
+| Light | Δ/2π (MHz) | Ω_p/Ω_c | ε/2π (kHz) | δ_eff/2π (kHz) | B (G) |
 |---|---|---|---|---|---|
-| D2, clock pair, second EOM tone, one mode | 52 | 0.086 | +25 | +4 | 3.23 |
-| D2, clock pair, second EOM tone, two modes | 52 | 0.086 | +25 | +4 | 3.23 |
-| D1, clock pair, no pump, one mode | 38 | 0.113 | +82 | +8 | 0.05 |
-| D1, clock pair, no pump, two modes | 38 | 0.142 | +82 | +8 | 0.05 |
-| D2, stretched pair, one mode | 43 | 0.086 | +20 | +4 | −29 |
-| D2, stretched pair, two modes | 43 | 0.086 | +20 | +4 | −29 |
-| D1, stretched pair, one mode | 50 | 0.120 | +98 | +4 | −47 |
-| D1, stretched pair, two modes | 50 | 0.120 | +98 | +4 | −47 |
+| clock pair, one laser with the EOM, one mode | 84 | 0.073 | −15 | +88 | 4.4 |
+| clock pair, one laser with the EOM, two modes | 84 | 0.077 | −16 | +91 | 4.4 |
+| stretched pair, an AOM for each tone, one mode | 50 | 0.058 | +44 | +26 | −31.3 |
+| stretched pair, an AOM for each tone, two modes | 50 | 0.066 | +41 | +26 | −31.7 |
 <!-- end settings -->
 
-*Table 19.1. The settings of the clouds with one percent of the power of every beam in LP₀₂. The search starts from the settings of one mode, in the first line of each cloud.*
+*Table 19.1. The settings of the configurations of [chapter 14](../14_polarization/README.md) for one mode, and those searched with one percent of the power of every beam in LP₀₂.*
 
-The search follows <!--v:count_search-->1,100<!--/v--> atoms at <!--v:batches_search-->5<!--/v--> pairs of phases of the two modes, in the model with the coherence of the pair alone. A round moves the settings to the lowest ⟨n⟩ among their neighbors and the joint step.
+The search follows the gradient of the [estimate](../32_free_tones/APPENDIX.md#a-the-estimate) from the settings of one mode. The estimate is the mean over five pairs of phases of the two modes, in the lattice and in the cooling light. At each pair 128 atoms move for 3 ms in the potential of the two modes, which gives the time that they spend at each distance from the axis.

@@ -53,25 +53,34 @@ Ee0, _, _ = S.eigenstates("5P1/2", 0.0, 0.0)
 report("excited Stark shift is +|alpha_5P / alpha_5S| U", np.allclose(Ee - Ee0, -k.ALPHA_5P12_1064 / k.ALPHA_5S_1064 * U, atol=1e-9),
        "%.4f MHz" % (Ee - Ee0)[0])
 
-# the hyperfine part of the polarizability from the derivative of omega_t / (omega_t^2 - omega^2) with respect to omega_t
-w = 2 * np.pi * k.C / (config.TRAP_WAVELENGTH_NM * 1e-9)
-num, den = 0.0, 0.0
-for line in (k.D1, k.D2):
-    wt = 2 * np.pi * line["f_Hz"]
-    weight = line["dipole_Cm"] ** 2 * wt / (wt ** 2 - w ** 2)
-    num += weight * (wt ** 2 + w ** 2) / (wt * (wt ** 2 - w ** 2))
-    den += weight
-alpha_lines = 2 * den / (3 * k.HBAR) / k.AU_POLARIZABILITY
-estimate = 2 * np.pi * k.GROUND_HFS_MHZ * 1e6 * num / den * alpha_lines / k.ALPHA_5S_1064
+# the scalar part of each ground hyperfine level, against the sum over the excited hyperfine levels F' with the relative strengths (2F' + 1) 2 {1/2 J' 1; F' F I}^2 of [Steck]
+from core import ground_shift as G                                  # noqa: E402
+from sympy import Rational as Q                                     # noqa: E402
+from sympy.physics.wigner import clebsch_gordan as cg, wigner_6j    # noqa: E402
+f = k.C / (config.TRAP_WAVELENGTH_NM * 1e-9)
+
+
+def alpha_F(F):
+    E, out = (S.UP if F == 2 else S.DOWN) * k.LEVELS["5S1/2"]["A_MHz"], 0.0
+    for J, level, line in ((Q(1, 2), k.LEVELS["5P1/2"], k.D1), (Q(3, 2), k.LEVELS["5P3/2"], k.D2)):
+        j = float(J)
+        for x in range(int(abs(J - Q(3, 2))), int(J + Q(3, 2)) + 1):
+            K = x * (x + 1) - 3.75 - j * (j + 1)
+            e = level["A_MHz"] * K / 2 + (level["B_MHz"] * (1.5 * K * (K + 1) - 7.5 * j * (j + 1)) / (12 * j * (2 * j - 1)) if j == 1.5 else 0.0)
+            strength = (2 * x + 1) * 2 * float(wigner_6j(Q(1, 2), J, 1, x, F, Q(3, 2))) ** 2
+            f0 = line["f_Hz"] + 1e6 * (e - E)
+            out += line["dipole_Cm"] ** 2 / (3 * k.H * k.AU_POLARIZABILITY) * strength * (1 / (f0 - f) + 1 / (f0 + f)) * (1 + 2 * G.change_of_elements() * E)
+    return out
+
+
+by_hand = (alpha_F(2) - alpha_F(1)) / k.ALPHA_5S_1064
 exact = S.hyperfine_polarizability(2) - S.hyperfine_polarizability(1)
-report("eps_2 - eps_1 against the first-order expansion in the hyperfine splitting", abs(exact / estimate - 1) < 0.01,
-       "%.4e against %.4e" % (exact, estimate))
+report("eps_2 - eps_1 against the sum over the excited hyperfine levels with the 6j symbols", abs(exact / by_hand - 1) < 1e-6, "%.5e against %.5e" % (exact, by_hand))
 
 # the field equivalent to circular trap light, against the sum over the excited sublevels of the D1 and D2 lines with sympy
 # Clebsch-Gordan coefficients: the shift of |1/2 m> in light of spherical component q is -sum |<J' m+q| d_q |1/2 m>|^2 r + |<J' m-q| d_-q
 # |1/2 m>|^2 c, up to a common factor, and the shift of either m in linear (q = 0) light is the scalar shift -U
-from sympy import Rational as Q                                     # noqa: E402
-from sympy.physics.wigner import clebsch_gordan as cg               # noqa: E402
+w = 2 * np.pi * f
 
 
 def shift(m, q):

@@ -199,7 +199,8 @@ def local(problem, s, r_um, tones, pairs=PAIRS):
     N = min(max(pairs) + 1, site.motion.bound)
     pairs = tuple(k for k in pairs if k < N)
     model = site.model(s)
-    here = [replace(t, rabi0_MHz=np.sqrt(site.p) * t.rabi0_MHz) for t in tones]
+    amp = 1.0 if site.uniform else np.sqrt(getattr(site, "light", site.p))          # core.modes gives the cooling light a profile of its own
+    here = [replace(t, rabi0_MHz=amp * t.rabi0_MHz) for t in tones]
     return pairs, pair_rates(moving_frame(model, here, N, site.eta, round(float(site.p), 12)), site.motion.energies(N), model.S.g[problem.scheme.probe], pairs)
 
 
@@ -227,12 +228,12 @@ def push_rate(phase_noise_dB):
 
 
 class Estimate:
-    """the chains of the cloud at the coordinates x of a problem of core.free, or of one atom that rests at the distance rest_um from the axis"""
+    """the chains of the cloud at the coordinates x of a problem of core.free, or of one atom that rests at the distance rest_um from the axis. paths takes the place of orbits() for the light of core.modes"""
 
-    def __init__(self, problem, x, start="default", count=RADII, pairs=PAIRS, rest_um=None):
+    def __init__(self, problem, x, start="default", count=RADII, pairs=PAIRS, rest_um=None, paths=None):
         s = problem.settings(x)
         tones = list(s.tones(problem.model)[0])
-        self.radii, self.weights, self.share = orbits(start, count) if rest_um is None else (np.array([rest_um]), np.ones(1), np.ones((1, 1)))
+        self.radii, self.weights, self.share = paths or (orbits(start, count) if rest_um is None else (np.array([rest_um]), np.ones(1), np.ones((1, 1))))
         count = len(self.radii)
         used, p, n = self.share.sum(0) > 0, trap.profile(self.radii), np.arange(1, LEVELS)
         self.down, self.up, self.after, self.populations = np.zeros((count, LEVELS - 1)), np.zeros((count, LEVELS - 1)), np.zeros((count, 6)), {}

@@ -147,12 +147,12 @@ def radial_nodes(start, n=NODES):
 
 class Site:
     """an atom frozen at the radius r_um, for the problem of the cloud (a core.d1.FieldProblem): build and initial as for a problem. With
-    uniform, the 795 nm tones keep their Rabi frequencies on the axis while the lattice follows the profile, a comparison that isolates the
-    role of the profile of the cooling light"""
+    uniform, the cooling light keeps its Rabi frequencies on the axis while the lattice follows the profile, as beams much wider than the
+    lattice do. A problem with the attribute wide has such light everywhere"""
     uniform = False
 
-    def __init__(self, problem, r_um, uniform=False):
-        self.problem, self.r_um, self.uniform = problem, float(r_um), uniform
+    def __init__(self, problem, r_um, uniform=None):
+        self.problem, self.r_um, self.uniform = problem, float(r_um), getattr(problem, "wide", False) if uniform is None else uniform
         self.p = float(trap.profile(self.r_um))
         self.power_W = config.TRAP_POWER_W * self.p
         line = getattr(getattr(problem, "model", None), "S", None)       # the line of the light: its photons set the Lamb-Dicke parameter

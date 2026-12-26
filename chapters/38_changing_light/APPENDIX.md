@@ -1,7 +1,7 @@
 # Appendix 38. The programs and their search
 
 <!-- begin nav -->
-[← 37. The best scheme for each condition](../37_best_scheme/README.md) · [38. Light that changes during the cooling](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 37. The best scheme for each condition](../37_best_scheme/README.md) · [38. Light that changes during the cooling](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [39. A lattice of circular light →](../39_circular_lattice/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

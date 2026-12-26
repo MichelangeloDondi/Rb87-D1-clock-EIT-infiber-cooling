@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. A frame for a third coherent tone](#a-a-frame-for-a-third-coherent-tone) · [B. The narrow resonance across the core](#b-the-narrow-resonance-across-the-core) · [C. The settings](#c-the-settings)
+**Contents:** [A. A frame for a third coherent tone](#a-a-frame-for-a-third-coherent-tone) · [B. The narrow resonance across the core](#b-the-narrow-resonance-across-the-core) · [C. The shifting tone](#c-the-shifting-tone) · [D. Cooling light wider than the lattice](#d-cooling-light-wider-than-the-lattice) · [E. The settings](#e-the-settings)
 <!-- end contents -->
 
 ## A. A frame for a third coherent tone
@@ -34,7 +34,45 @@ The shifts of the other couplings also change a little with the detuning, which 
 
 In the light of the D2 line δ_c/2π is <!--v:own_d2-->330<!--/v--> kHz, S/2π <!--v:others_d2-->184<!--/v--> kHz and δ_L/Δ <!--v:moved_d2-->0.47<!--/v-->. The D1 line has <!--v:own_d1-->369<!--/v--> kHz, <!--v:others_d1-->−35<!--/v--> kHz and <!--v:moved_d1-->0.51<!--/v-->.
 
-## C. The settings
+## C. The shifting tone
+
+A tone couples a ground sublevel g to the excited sublevels e with the Rabi frequencies Ω_eg at the detunings D_eg. Far from every transition it moves g by
+
+```math
+\delta_g = \sum_e \frac{\Omega_{eg}^2 D_{eg}}{\Gamma^2 + 2 \Omega_{eg}^2 + 4 D_{eg}^2} \simeq \sum_e \frac{\Omega_{eg}^2}{4 D_{eg}} \qquad (\text{A}34.2)
+```
+
+Below the lines the shift is negative. The transitions of F = 1 lie 6.8 GHz above those of F = 2. The detuning of the tone from them is <!--v:tone_ratio-->12.7<!--/v--> times larger, and its shift of |1,−1⟩ is smaller by about this factor. The difference of the two shifts adds <!--v:tone_more_S-->235<!--/v--> kHz to S on the axis. At r it falls as p(r), like the other parts of S.
+
+The tone also scatters photons, at the rate Γδ_g/D for each sublevel. An atom in |1,−1⟩ scatters <!--v:tone_photons-->1.2<!--/v--> of them in 10 ms and one in |2,+1⟩ about <!--v:tone_rate-->16<!--/v--> per millisecond. The dark state holds less than one percent of |2,+1⟩. Closer to the lines the tone needs less power and scatters more. The estimate therefore has a flat minimum. With every other setting searched at each detuning it stays within a tenth of its lowest value between <!--v:place_lo-->0.3<!--/v--> and <!--v:place_hi-->1.6<!--/v--> GHz below the lines, so that the laboratory can take the modulator that it has.
+
+The rates and the light shifts of the tone enter the model like those of the pump and the repumper. Its beat notes with the other tones lie more than <!--v:tone_beat-->0.6<!--/v--> GHz from the Raman transitions within F = 2 and between the two ground levels. The tone has to come without a partner at the frequency of the probe. Together with a partner on two-photon resonance it would share the dark state, which such a pair does not shift.
+
+## D. Cooling light wider than the lattice
+
+In free space the beams of the cooling light can be much wider than those of the lattice. Their intensity is then the same at every distance from the axis, and only the lattice changes along an orbit. The shifts of the other couplings stay as on the axis. The narrow resonance lies at
+
+```math
+x(r) = \frac{\delta_c}{1 + (\delta_L / \Delta) (1 - p)} - \delta_\mathrm{eff} \qquad (\text{A}34.3)
+```
+
+and meets the red sideband on the axis and where p = p_e for
+
+```math
+\Delta = \delta_L \left( 1 + \sqrt{p_e} \right) \left( \sqrt{p_e} + d \right), \qquad d = \frac{\delta_\mathrm{eff}}{\omega_z}. \qquad (\text{A}34.4)
+```
+
+With d = 0 this detuning is the light shift of the line by the lattice for the cloud of the study, and twice this shift for a cloud close to the axis. A pair without any further shift then cools across the whole lattice.
+
+![The estimate of the clock pair of both lines against the detuning of the control, and the narrow resonance of the D1 line across the core, in guided light and in light wider than the lattice](images/figA1_wide.png)
+
+*__Fig. A34.1. Cooling light wider than the lattice.__ (a) The estimate of the clock pair against the detuning of the control, in the light of the guided mode (dashed) and in light of uniform intensity (solid). Every other setting is searched at each point. The band reaches from the detuning of Eq. (A34.4) for this cloud to twice the light shift of the line, both with d = 0. (b) The narrow resonance on the D1 line at the best detuning in both lights, from Eqs. (34.1) and (A34.3) (lines) and from the computed spectrum (symbols), with the red sideband (gray).*
+
+The lattice of the study shifts the D1 line by <!--v:wide_d1_uniform_line-->31<!--/v--> MHz. In wide light the estimate is lowest at <!--v:wide_d1_uniform_MHz-->45<!--/v--> MHz, and moving clouds end at <!--v:wide_d1_uniform-->0.0033<!--/v-->. In guided light they end at <!--v:wide_d1_guided-->0.015<!--/v-->. Equation (A34.3) gives the resonance within <!--v:wide_d1_uniform_gap-->1<!--/v--> kHz of the computed spectrum (Fig. A34.1b).
+
+The gain has two parts. The lowest estimate falls from <!--v:guided_low-->0.011<!--/v--> in guided light to <!--v:still_n-->0.0055<!--/v--> in wide light when the lattice leaves the D1 line unshifted. The light shift of the control then stays constant along an orbit. With the shift of the line, which moves the narrow resonance along with the sideband, it falls to <!--v:wide_low-->0.0023<!--/v-->. On the D2 line the two values are <!--v:wide_d2_uniform-->0.0095<!--/v--> and <!--v:wide_d2_guided-->0.011<!--/v-->, since the level F′ = 3 already makes the resonance follow in guided light.
+
+## E. The settings
 
 *__Table 34.1. The settings of the clouds with a second probe,__ in pure light and a steady field, from 200/30 µK.*
 
@@ -53,3 +91,21 @@ In the light of the D2 line δ_c/2π is <!--v:own_d2-->330<!--/v--> kHz, S/2π <
 | ratio of the second probe | 0.065 | 0.059 | 0.060 | 0.006 |
 | two-photon detuning of the second pair | −75 kHz | −28 kHz | +36 kHz | −33 kHz |
 <!-- end settings -->
+
+*__Table 34.2. The settings of the clock pair of the D1 line without and with the shifting tone.__ One atom in a site from 200/30 µK, in pure light and a steady field.*
+
+<!-- begin tone -->
+| Setting | without the tone | with the tone |
+|---|---|---|
+| magnetic field B | 21.8 G | 34.5 G |
+| detuning of the pair Δ/2π | 60 MHz | 78 MHz |
+| probe ratio Ω_p/Ω_c | 0.138 | 0.070 |
+| offset of the narrow resonance ε/2π | +59 kHz | +70 kHz |
+| two-photon detuning δ_eff/2π | −22 kHz | +49 kHz |
+| detuning of the pump | −6 MHz | −4 MHz |
+| its reduced Rabi frequency | 2.5 MHz | 2.0 MHz |
+| detuning of the repumper | +13 MHz | +28 MHz |
+| its reduced Rabi frequency  | 1.0 MHz | 2.4 MHz |
+| detuning of the shifting tone | none | −0.58 GHz |
+| its reduced Rabi frequency   | none | 41 MHz |
+<!-- end tone -->

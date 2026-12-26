@@ -19,12 +19,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import numpy as np                                                 # noqa: E402
 import config                                                      # noqa: E402
-from core import curves, figures, free as F, motion as MO, optimize as O, pages, structure, style, trap              # noqa: E402
+from core import constants as C, curves, figures, free as F, motion as MO, narrow, optimize as O, pages, structure, style, trap              # noqa: E402
 
 CHAPTER, ROOT = 34, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
-FILES = ("searches", "clouds", "conditions", "across", "paths", "field", "occupied")
+FILES = ("searches", "clouds", "conditions", "across", "paths", "shifting", "followed", "toned", "asked", "strength", "place", "wide", "still", "again", "field", "occupied")
 INK = {"D1": style.INK, "D2": style.COLOR["D2 line"]}
 # the cases in the order of the figures: (name in the results, what it holds, number of channels, marker)
 SHOWN = (("F'2 one", "clock pair", 1), ("stretched one", "stretched pair", 1), ("F'2 second", "clock pair and stretched pair, |1,−1⟩", 2), ("stretched second", "stretched pair and clock pair, |1,+1⟩", 2),
@@ -150,6 +150,19 @@ def conditions_figure(d):
 KEY = {"F'2 one": "clock", "stretched one": "stretched", "F'2 second": "both", "stretched second": "mirror", "F'2 upper": "controls", "F'1 one": "one1", "F'1 upper": "upper1", "F'1 lower": "lower1", "F'1 upper+lower": "three1"}
 
 
+EDGE = O.load(RESULTS, "asked.json")["87"]["edge"] if os.path.exists(os.path.join(RESULTS, "asked.json")) else None          # p_e in the lattice of the study
+
+
+def rule(q, p=None):
+    """S of Eq. (34.2) in units of the axial frequency for the terms q, with p_e of the lattice of the study or of another one"""
+    return narrow.asked(q, EDGE["p"] if p is None else p)
+
+
+def shift(q):
+    """S in units of the axial frequency"""
+    return q["others_kHz"] / q["axial_kHz"]
+
+
 def page_values(d):
     v = {}
     for case, r in d.get("clouds", {}).get("87", {}).items():
@@ -173,11 +186,77 @@ def page_values(d):
         one, less = a["D2 F'2 one"], a["D2 F'2 one, without F' = 3"]
         wide = np.array(one["r_um"])[np.array(one["cooling"]) > 0.25 * max(one["cooling"])]
         v.update(r_d2="%.0f" % wide.max(), r_less="%.1f" % less["r_um"][int(np.argmax(less["cooling"]))], n_with=two(one["n"]), n_less=two(less["n"]))
+    if "shifting" in d:                                                # tone_ with and bare_ without the shifting tone: <n> of the clouds, and of the estimate at 20 dB and with 14 partners, and the mean rates (1/ms)
+        for case, q in d["shifting"]["87"].items():
+            key = "%s_%s" % (case.split()[0].lower(), "clock" if "F'2" in case else "stretched")
+            alike = {r["name"]: r["n_window"] for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["extinction_dB"] is None}
+            for word, name in (("bare", "no further tone"), ("tone", "shifting tone")):
+                v.update({"%s_%s" % (word, key): two(q["alone, " + name]["cloud"]["n_window"]), "%s_%s_20" % (word, key): two(q["impure, " + name]["n"]), "%s_%s_dense" % (word, key): two(q["dense, " + name]["n"]),
+                          "%s_%s_cooling" % (word, key): "%.0f" % q["alone, " + name]["rates"]["mean_cooling"], "%s_%s_heating" % (word, key): two(q["alone, " + name]["rates"]["mean_heating"])})
+            v["bare_" + key] = two(alike["%s, AOMs" % key.replace("d1", "D1").replace("d2", "D2").replace("_", " ")])          # the value of chapter 14, which every page quotes
+    if "toned" in d:                                                   # the clock pair with the tone under the conditions of the study: its purity, a field that scatters by 100 mG, the start and the partners in a site
+        for r in d["toned"]["87"]["rows"]:
+            key = "few" if r["partners"] and r["partners"] < 5 else "many" if r["partners"] else "100mG" if r["scatter_mG"] else r["start"] if r["start"] != "default" else "pure" if r["extinction_dB"] is None else "%g" % r["extinction_dB"]
+            v["toned_" + key] = two(r["n_window"])
+    if "followed" in d:
+        q = d["followed"]["87"]["D1 F'2 one"]["shifting tone"]
+        v.update(tone_GHz="%.1f" % abs(1e-3 * q["detuning_MHz"]), tone_control="%.0f" % abs(q["control_kHz"]), tone_probe="%.0f" % abs(q["probe_kHz"]), tone_uW=two(q["power_uW"]), tone_more="%.0f" % (q["power_uW"] / q["control_uW"]),
+                 tone_B="%.0f" % abs(q["field_G"]))
+        D, gamma = abs(q["detuning_MHz"]), 2e6 * np.pi * C.D1["gamma_MHz"]          # the photons of the tone that an atom scatters in 10 ms in each sublevel of the pair: the light shift over the detuning, times Gamma
+        v.update(tone_ratio="%.1f" % ((D + C.GROUND_HFS_MHZ) / D), tone_more_S="%.0f" % abs(q["control_kHz"] - q["probe_kHz"]), tone_photons=two(1e-2 * gamma * 1e-3 * abs(q["probe_kHz"]) / (D + C.GROUND_HFS_MHZ)),
+                 tone_rate=two(1e-3 * gamma * 1e-3 * abs(q["control_kHz"]) / D), tone_over="%.0f" % np.sqrt(D / (4e-3 * abs(q["control_kHz"]))), tone_excited=two(100 * 1e-3 * abs(q["control_kHz"]) / D))
+        v.update(tone_slope="%.0f" % abs(q["slope_Hz_mG"]), tone_aom="%.1f" % (1e-3 * q["aom_MHz"]), tone_beat="%.1f" % (1e-3 * np.floor(q["beat_MHz"] / 100) * 100))
+        for key, g in (("tone", q["terms"]), ("dense", d["followed"]["87"]["D1 F'2 one"]["dense"]["terms"])):
+            v.update({key + "_S": "%.2f" % (g["others_kHz"] / g["axial_kHz"]), key + "_rule": "%.2f" % rule(g)})
+        v.update(edge_um="%.0f" % EDGE["r_um"], edge_p="%.2f" % EDGE["p"], edge_share="%.0f" % (100 * EDGE["share"]))
+        at, e = d["followed"]["87"]["factors"].index, q["errors"]
+        v.update(tone_less=two(e["shifting tone"][at(0.95)]), tone_excess=two(e["shifting tone"][at(1.05)]))      # the estimate with an error of 2 percent in one power, and of 5 percent in all of them
+        v.update(tone_est=two(e["control"][at(1.0)]), tone_one_2=two(max(e[k][at(f)] for k in ("control", "shifting tone") for f in (0.98, 1.02))), tone_all_5=two(max(e["every tone"][at(f)] for f in (0.95, 1.05))))
+    if "place" in d:                                                   # the detunings of the tone between which the estimate lies within a tenth of its lowest value
+        D, n = np.array(sorted((-r["detuning_MHz"], r["n"]) for r in d["place"]["87"]["rows"])).T
+        x, y = curves.through(D, n, True, True)
+        near = x[y < 1.1 * y.min()]
+        v.update(place_lo="%.1f" % (1e-3 * near.min()), place_hi="%.1f" % (1e-3 * near.max()))
+    if "asked" in d:                                                   # the standard deviation of S from the value of Eq. (34.2) over the lights of the D2 line, their number, and the range of S on the D1 line
+        gap = [shift(r["terms"]) - rule(r["terms"]) for r in d["asked"]["87"]["rows"] if r["name"].startswith("D2")]
+        rms = lambda e: "%.2f" % np.sqrt(np.mean(np.square(e)))
+        S1 = [shift(r["terms"]) for r in d["asked"]["87"]["rows"] if r["name"].startswith("D1")]
+        deep = d["asked"]["87"]["depths"]                              # the same in the other depths of the lattice, with p_e of each
+        off = [shift(r["terms"]) - rule(r["terms"], q["edge"]["p"]) for q in deep for r in q["rows"] if r["name"].startswith("D2")]
+        v.update(deep_count="%d" % len(off), deep_rms=rms(off), deep_lo="%.2f" % (1e-3 * deep[0]["depth_uK"]), deep_hi="%.1f" % (1e-3 * deep[-1]["depth_uK"]), deep_um_lo="%.0f" % deep[-1]["edge"]["r_um"], deep_um_hi="%.0f" % deep[0]["edge"]["r_um"])
+        v.update(asked_rms=rms(gap), asked_count="%d" % len(gap), asked_d1_lo=("%.2f" % min(S1)).replace("-", "−"), asked_d1_hi=("%.2f" % max(S1)).replace("-", "−"))
+    if "wide" in d:                                                    # the clouds of the clock pair in light much wider than the lattice and in guided light, the detunings of the lowest estimate, the light shift of the line by the lattice and the detuning of Eq. (A34.4)
+        for c in d["wide"]["87"]["clouds"]:
+            key, q = "wide_%s_%s" % (c["line"].lower(), c["light"]), c["terms"]
+            v.update({key: two(c["n_window"]), key + "_MHz": "%.0f" % c["MHz"]})
+            if c["light"] == "uniform":
+                v[key + "_gap"] = "%.0f" % np.ceil(np.abs(np.subtract(q["closed_kHz"], q["whole_kHz"])).max())
+                e = np.sqrt(EDGE["p"])
+                v.update({key + "_line": "%.0f" % q["moved_MHz"], key + "_rule": "%.0f" % (q["moved_MHz"] * (1 + e) * (e + q["delta_eff_kHz"] / q["axial_kHz"])), key + "_ratio": "%.1f" % (c["MHz"] / q["moved_MHz"])})
+    if "still" in d:                                                   # the lowest estimate in wide light while the lattice leaves the line unshifted, beside those with its shift in wide and in guided light
+        low = lambda light: min(r["n"] for r in d["wide"]["87"]["rows"] if (r["line"], r["light"]) == ("D1", light))
+        v.update(still_n=two(min(r["n"] for r in d["still"]["87"]["rows"])), wide_low=two(low("uniform")), guided_low=two(low("guided")))
+    if "strength" in d:                                                # the lowest estimate and the shift there, the range of S within a tenth of it, and where the tone gives the shift of Eq. (34.2)
+        rows = sorted(d["strength"]["87"]["rows"], key=lambda r: r["terms"]["others_kHz"])
+        s, n, asked = (np.array(a) for a in zip(*[(r["terms"]["others_kHz"] / r["terms"]["axial_kHz"], r["n"], rule(r["terms"])) for r in rows]))
+        u, w = curves.through(s, n)
+        flat = u[w < 1.1 * w.min()]
+        v.update(strong_lo="%.1f" % flat.min(), strong_hi="%.1f" % flat.max(), strong_meet="%.1f" % np.interp(0.0, s - asked, s))
+    if "again" in d:                                                   # the largest difference (percent) of the two programs for a held atom after 10 ms, and <n> on the axis and at the outermost distance
+        q = d["again"]["87"]["rows"]
+        v["again_gap"] = "%.0f" % np.ceil(100 * max(abs(r["second"][-1] / r["core"][-1] - 1) for rows in q.values() for r in rows))
+        for key, word in (("no further tone", "bare"), ("shifting tone", "tone")):
+            n = [r["core"][-1] for r in q[key]]
+            v.update({"again_axis_" + word: two(n[0]), "again_edge_" + word: two(n[-1]), "again_most_" + word: two(max(n)), "again_least_" + word: two(min(n))})
+        v["again_r"] = "%.0f" % q["no further tone"][-1]["r_um"]
     if "paths" in d:                                                   # the light shifts of |2,+1> through F' = 3 by both tones on F = 2, and the estimate without each of these paths
         q = d["paths"]["87"]
         f = q["followed"]
         for line, g in f.items():
             v.update({"own_" + line.lower(): "%.0f" % g["own_kHz"], "others_" + line.lower(): ("%.0f" % g["others_kHz"]).replace("-", "−"), "moved_" + line.lower(): "%.2f" % (g["moved_MHz"] / g["Delta_MHz"])})
+        v.update({"rule_" + line.lower(): "%.2f" % rule(g) for line, g in f.items()})
+        if all("carrier" in g for g in f.values()):                    # the largest excitation on the carrier over that on the red sideband (percent) on both lines
+            v["carrier_most"] = "%.1g" % (100 * max(max(g["carrier"]) for g in f.values()))
         v.update({"S_" + line.lower(): ("%.2f" % (f[line]["others_kHz"] / f[line]["axial_kHz"])).replace("-", "−") for line in f}, **{"rule_gap_" + line.lower(): "%.0f" % max(1, abs(np.subtract(g["closed_kHz"], g["whole_kHz"])).max()) for line, g in f.items()})
         v.update({"f3_" + k: "%.0f" % abs(q["shifts_kHz"][n + ", F' = 3"]) for k, n in (("control", "control"), ("repumper", "F = 2 repumper"))}, **{"n_less_" + k: two(q["without"][k]["n"]) for k in ("control", "repumper")})
     for line in ("D1", "D2"):                                          # the narrow resonance above the red sideband on the axis and at 14 um, its largest distance from it within 14 um, and both in its full width
@@ -204,6 +283,47 @@ def page_values(d):
     return v
 
 
+PAIRS = (("D1 F'2 one", "clock pair, D1"), ("D2 F'2 one", "clock pair, D2"), ("D1 stretched one", "stretched pair, D1"), ("D2 stretched one", "stretched pair, D2"))
+BARE, TONED = dict(color=style.OKABE_ITO["blue"], marker="o"), dict(color=style.OKABE_ITO["vermilion"], marker="D")
+
+
+def shifting_figure(d):
+    """(a) the narrow resonance of the clock pair of the D1 line without and with the shifting tone beside the red sideband, (b) its cooling rate, and (c) <n> of every pair without and with the tone"""
+    q, f = d["shifting"]["87"], d["followed"]["87"]
+    fig, (ax, bx, cx) = style.figure("two", 7.0, ncols=3, gridspec_kw=dict(width_ratios=(1, 1, 1.05)))
+    fig.subplots_adjust(left=0.068, right=0.985, bottom=0.15, top=0.80, wspace=0.30)
+    r, red, case = np.array(f["r_um"]), np.array(f["sideband_kHz"]), "D1 F'2 one"
+    ax.plot(r, red, color=style.INK, lw=2.2, label="red sideband")
+    for key, look, ls in (("no further tone", BARE, style.DASHED), ("shifting tone", TONED, "-")):
+        ax.plot(*curves.through(r, red + np.array(f[case][key]["resonance_kHz"])), color=look["color"], ls=ls, lw=1.5)
+        e = q[case]["alone, " + key]["rates"]
+        bx.plot(*curves.through(e["r_um"], e["cooling"], ylog=True), color=look["color"], ls=ls, lw=1.5)
+    ax.set(xlim=(0, 18), ylim=(0, 430), xticks=range(0, 19, 6), yticks=(0, 100, 200, 300), xlabel="distance from the axis (µm)", ylabel="two-photon detuning (kHz)")
+    ax.legend(loc="lower left", frameon=False, fontsize=style.TEXT_MIN_PT)
+    bx.set(yscale="log", ylim=(0.05, 90), xlim=(0, 18), xticks=range(0, 19, 6), xlabel="distance from the axis (µm)", ylabel="cooling rate for n = 1 (ms⁻¹)")
+    shown = [(case, label) for case, label in PAIRS if case in q]
+    for k, (case, label) in enumerate(shown):
+        y = len(shown) - 1 - k
+        for name, shift, small in (("alone", 0.16, False), ("dense", -0.20, True)):
+            both = [q[case]["%s, %s" % (name, key)] for key in ("no further tone", "shifting tone")]
+            n = [v["cloud"]["n_window"] if "cloud" in v else v["n"] for v in both]
+            cx.plot(n, [y + shift] * 2, color=style.LIGHT, lw=1.2, zorder=1)
+            for v, look in zip(n, (BARE, TONED)):
+                cx.plot([v], [y + shift], ls="none", ms=5.0, mfc="white" if small else look["color"], mec=look["color"], marker=look["marker"], zorder=3)
+        cx.text(1.0, y + 0.42, label, transform=cx.get_yaxis_transform(), ha="right", va="center", fontsize=style.TICK_PT)
+    cx.set(xscale="log", xlim=(3e-3, 0.12), ylim=(-0.55, len(shown) - 0.35), yticks=[], xlabel="⟨n⟩")
+    cx.set_xticks([0.005, 0.01, 0.02, 0.05, 0.1], ["0.005", "0.01", "0.02", "0.05", "0.1"])
+    cx.xaxis.set_minor_formatter(style.plt.NullFormatter())
+    cx.spines["left"].set_visible(False)
+    line = style.plt.Line2D
+    fig.legend([line([], [], color=BARE["color"], ls=style.DASHED, marker="o", ms=4.6, lw=1.4), line([], [], color=TONED["color"], marker="D", ms=4.6, lw=1.4), line([], [], ls="none", marker="o", ms=4.6, mfc=style.MUTED, mec=style.MUTED),
+                line([], [], ls="none", marker="o", ms=4.6, mfc="white", mec=style.MUTED)], ["without a further tone", "with the shifting tone", "one atom in a site, clouds", "cloud of 10⁵ atoms, estimate"], loc="upper center", ncol=4, frameon=False,
+               fontsize=style.TEXT_MIN_PT, columnspacing=1.3)
+    for a, letter in ((ax, "a"), (bx, "b"), (cx, "c")):
+        style.panel(a, letter, x=0.0, y=1.03)
+    figures.save(fig, IMAGES, "fig5_shifting", path("shifting", "followed"))
+
+
 def settings_block(d):
     """the settings of the clouds with a second probe"""
     minus, names = lambda s: s.replace("-", "−"), ("F'2 second", "stretched second")
@@ -217,15 +337,119 @@ def settings_block(d):
                       row("ratio of the second probe", lambda q: "%.3f" % 10 ** q[9]), row("two-photon detuning of the second pair", lambda q: "%+.0f kHz" % q[10])])
 
 
+def strength_figure(d):
+    """the estimate of the clock pair of the D1 line (a) against the shift S that the tone gives it, with every other setting searched at each point, and (b) against an error of the power of one tone or of all of them, with every setting held"""
+    rows, q = d["strength"]["87"]["rows"], d["followed"]["87"]
+    fig, (sx, ax, bx) = style.figure("two", 7.2, ncols=3)
+    fig.subplots_adjust(left=0.07, right=0.988, bottom=0.145, top=0.79, wspace=0.31)
+    sx.plot([-0.27, 1.05], [-0.27, 1.05], color=style.LIGHT, lw=1.2, zorder=0)
+    share = shift
+    for r, p, small in [(r, None, False) for r in d["asked"]["87"]["rows"]] + [(r, q["edge"]["p"], True) for q in d["asked"]["87"]["depths"] for r in q["rows"]]:
+        line, pair = r["name"].split(",")[0].split()
+        sx.plot([rule(r["terms"], p)], [share(r["terms"])], ls="none", marker="o" if pair == "clock" else "s", ms=2.4 if small else 4.4, color=INK[line], mfc=INK[line] if line == "D2" else "white", mew=0.6 if small else 1.0, alpha=0.6 if small else 1.0, zorder=2 if small else 3)
+    for key in ("shifting tone", "dense"):
+        g = q["D1 F'2 one"][key]["terms"]
+        sx.plot([rule(g)], [share(g)], ls="none", marker=TONED["marker"], ms=5.6, color=TONED["color"], zorder=4)
+    sx.set(xlim=(-0.27, 1.32), ylim=(-0.27, 1.05), xticks=(0, 0.5, 1), yticks=(0, 0.5, 1), xlabel="S/ω$_z$ from Eq. (34.2)", ylabel="S/ω$_z$ of the optimized light")
+    line2 = style.plt.Line2D
+    fig.legend([line2([], [], ls="none", marker="o", ms=4.4, color=INK["D2"]), line2([], [], ls="none", marker="s", ms=4.4, color=INK["D2"]), line2([], [], ls="none", marker="o", ms=4.4, color=INK["D1"], mfc="white"), line2([], [], ls="none", marker="s", ms=4.4, color=INK["D1"], mfc="white"),
+                line2([], [], ls="none", marker=TONED["marker"], ms=5.6, color=TONED["color"])], ["D2 line, clock pair", "D2 line, stretched pair", "D1 line, clock pair", "D1 line, stretched pair", "D1 line, clock pair with the shifting tone"], loc="upper left", bbox_to_anchor=(0.055, 1.0), ncol=3, frameon=False,
+               fontsize=style.TEXT_MIN_PT, columnspacing=1.6, handletextpad=0.3)
+    S, n, asked = (np.array(a) for a in zip(*[(r["terms"]["others_kHz"] / r["terms"]["axial_kHz"], r["n"], rule(r["terms"])) for r in rows]))
+    order = np.argsort(S)
+    S, n, asked = S[order], n[order], asked[order]
+    curves.draw(ax, S, n, color=TONED["color"], marker=TONED["marker"], ls="-", lw=1.5, ms=5.0)
+    meet = float(np.interp(0.0, S - asked, S))                     # where the shift is the one that Eq. (34.2) asks for
+    ax.axvline(meet, color=style.MUTED, ls=":", lw=1.2, zorder=0)
+    ax.text(meet + 0.02, 0.965, "Eq. (34.2)", transform=ax.get_xaxis_transform(), ha="left", va="top", fontsize=style.TEXT_MIN_PT, color=style.MUTED)
+    ax.set(ylim=(0, 1.08 * n.max()), xlabel="light shift S/ω$_z$ of the pair", ylabel="⟨n⟩, estimate")
+    bx.set(yscale="log", xticks=(-10, -5, 0, 5, 10), xlabel="error of the power (%)", ylabel="⟨n⟩, estimate")
+    e = 100 * (np.array(q["factors"]) - 1)
+    for (name, y), color, ls, m in zip(q["D1 F'2 one"]["shifting tone"]["errors"].items(), (style.OKABE_ITO["blue"], TONED["color"], style.INK), ("-", style.DASHED, "-."), ("o", "D", "s")):
+        curves.draw(bx, e, y, color=color, ls=ls, marker=m, lw=1.4, ms=4.4, label=dict(control="the control alone").get(name, {"shifting tone": "the shifting tone alone", "every tone": "every tone"}.get(name)))
+    bx.set_ylim(bx.get_ylim()[0], 6 * bx.get_ylim()[1])            # room for the legend
+    ticks = [t for t in (0.005, 0.01, 0.02, 0.05) if bx.get_ylim()[0] < t < bx.get_ylim()[1]]
+    bx.set_yticks(ticks, ["%g" % t for t in ticks])
+    bx.legend(loc="upper center", frameon=False, fontsize=style.TEXT_MIN_PT)
+    for a, letter in ((sx, "a"), (ax, "b"), (bx, "c")):
+        style.panel(a, letter, x=0.0, y=1.03)
+    figures.save(fig, IMAGES, "fig6_strength", path("asked", "strength", "followed"))
+
+
+def wide_figure(d):
+    """the clock pair in the light of the guided mode and in light much wider than the lattice: (a) the estimate on both lines against the detuning of the control, and (b) the narrow resonance on the D1 line across the core at the best detuning"""
+    rows, clouds = d["wide"]["87"]["rows"], {(c["line"], c["light"]): c for c in d["wide"]["87"]["clouds"]}
+    fig, (ax, bx) = style.figure("two", 6.6, ncols=2)
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.155, top=0.83, wspace=0.24)
+    shift_MHz = clouds["D1", "uniform"]["terms"]["moved_MHz"]
+    ax.axvspan(np.log10(shift_MHz * (1 + np.sqrt(EDGE["p"])) * np.sqrt(EDGE["p"])), np.log10(2 * shift_MHz), color=style.LIGHT, alpha=0.45, lw=0, zorder=0)          # from Eq. (A34.4) with d = 0, for p_e of the cloud and for p_e = 1
+    for line in ("D2", "D1"):
+        for light, ls in (("guided", style.DASHED), ("uniform", "-")):
+            q = sorted((r["MHz"], r["n"]) for r in rows if (r["line"], r["light"]) == (line, light))
+            x, y = np.array(q).T
+            wide = light == "uniform"
+            curves.draw(ax, np.log10(x), y, color=INK[line], ls=ls, lw=1.5 if wide else 1.1, marker="o" if line == "D2" else "s", ms=4.4, mfc=INK[line] if wide else "white", label="%s line, %s light" % (line, "wide" if wide else "guided"))
+    ticks = (20, 50, 100)
+    ax.set(yscale="log", xlabel="detuning of the control Δ/2π (MHz)", ylabel="⟨n⟩, estimate")
+    ax.set_xticks(np.log10(ticks), ["%d" % t for t in ticks])
+    at = [t for t in (0.002, 0.005, 0.01, 0.02, 0.05, 0.1) if ax.get_ylim()[0] < t < ax.get_ylim()[1]]
+    ax.set_yticks(at, ["%g" % t for t in at])
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.4)
+    r = np.array(clouds["D1", "uniform"]["r_um"])                  # the sideband, and the resonance from the formulas (lines) and from the computed spectrum (symbols)
+    bx.plot(*curves.through(r, clouds["D1", "uniform"]["terms"]["sideband_kHz"]), color=style.LIGHT, lw=3.4, label="red sideband", zorder=0)
+    for light, ls in (("guided", style.DASHED), ("uniform", "-")):
+        q, wide = clouds["D1", light]["terms"], light == "uniform"
+        bx.plot(*curves.through(r, q["closed_kHz"]), color=INK["D1"], ls=ls, lw=1.5 if wide else 1.1, label="%s light" % ("wide" if wide else "guided"))
+        bx.plot(r, q["whole_kHz"], ls="none", marker="s", ms=4.4, color=INK["D1"], mfc=INK["D1"] if wide else "white")
+    bx.set(xlim=(-0.35, 14.5), ylim=(0, None), xticks=range(0, 15, 2), xlabel="distance from the axis (µm)", ylabel="narrow resonance (kHz)")
+    bx.legend(loc="lower left", frameon=False, fontsize=style.TEXT_MIN_PT)
+    for a, letter in ((ax, "a"), (bx, "b")):
+        style.panel(a, letter, x=0.0, y=1.03)
+    figures.save(fig, IMAGES, "figA1_wide", path("wide", "asked"))
+
+
+def again_figure(d):
+    """<n> of an atom held at a distance from the axis after 10 ms, without and with the shifting tone, from the model (lines) and from the program of product states (symbols)"""
+    q = d["again"]["87"]
+    fig, ax = style.figure("one", 6.4)
+    fig.subplots_adjust(left=0.16, right=0.97, bottom=0.16, top=0.87)
+    for key, look, ls in (("no further tone", BARE, style.DASHED), ("shifting tone", TONED, "-")):
+        rows = q["rows"][key]
+        r = [v["r_um"] for v in rows]
+        ax.plot(*curves.through(r, [v["core"][-1] for v in rows], ylog=True), color=look["color"], ls=ls, lw=1.4)
+        ax.plot(r, [v["second"][-1] for v in rows], ls="none", marker=look["marker"], ms=5.0, mfc="white", mec=look["color"], mew=1.2)
+    ax.set(yscale="log", xlim=(-0.6, 14.6), xticks=range(0, 15, 2), xlabel="distance from the axis (µm)", ylabel="⟨n⟩ after 10 ms")
+    ticks = [v for v in (0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2) if ax.get_ylim()[0] < v < ax.get_ylim()[1]]
+    ax.set_yticks(ticks, ["%g" % v for v in ticks])
+    line = style.plt.Line2D
+    fig.legend([line([], [], color=BARE["color"], ls=style.DASHED, lw=1.4), line([], [], color=TONED["color"], lw=1.4), line([], [], color=style.MUTED, lw=1.4), line([], [], ls="none", marker="o", ms=5.0, mfc="white", mec=style.MUTED, mew=1.2)],
+               ["without a further tone", "with the shifting tone", "the model", "second program"], loc="upper center", ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.3)
+    figures.save(fig, IMAGES, "figV1_again", path("again"))
+
+
+def tone_block(d):
+    """the settings of the clock pair of the D1 line without and with the shifting tone, for one atom in a site"""
+    minus, q = lambda s: s.replace("-", "−"), d["shifting"]["87"]["D1 F'2 one"]
+    x = [q["alone, no further tone"]["x"], q["alone, shifting tone"]["x"]]
+    row = lambda name, f: "| %s | %s |" % (name, " | ".join(minus(f(y)) for y in x))
+    return "\n".join(["| Setting | without the tone | with the tone |", "|---|---|---|", row("magnetic field B", lambda y: "%.1f G" % y[4]), row("detuning of the pair Δ/2π", lambda y: "%.0f MHz" % 10 ** y[0]),
+                      row("probe ratio Ω_p/Ω_c", lambda y: "%.3f" % 10 ** y[1]), row("offset of the narrow resonance ε/2π", lambda y: "%+.0f kHz" % y[2]), row("two-photon detuning δ_eff/2π", lambda y: "%+.0f kHz" % y[3]),
+                      row("detuning of the pump", lambda y: "%+.0f MHz" % y[5]), row("its reduced Rabi frequency", lambda y: "%.1f MHz" % 10 ** y[6]), row("detuning of the repumper", lambda y: "%+.0f MHz" % y[7]),
+                      row("its reduced Rabi frequency ", lambda y: "%.1f MHz" % 10 ** y[8]), row("detuning of the shifting tone", lambda y: "%+.2f GHz" % (1e-3 * y[9]) if len(y) > 9 else "none"),
+                      row("its reduced Rabi frequency  ", lambda y: "%.0f MHz" % 10 ** y[10] if len(y) > 9 else "none")])
+
+
 def page_content():
     d = load(*FILES)
     values, blocks = page_values(d), {"settings": settings_block(d)} if "searches" in d else {}
+    if "shifting" in d:
+        blocks["tone"] = tone_block(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values), "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=contents("APPENDIX.md"), **blocks), values),
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
-FIGURES = {"scheme": (scheme_figure, ("searches",)), "channels": (channels_figure, ("clouds",)), "across": (across_figure, ("across",)), "conditions": (conditions_figure, ("field", "conditions", "clouds"))}
+FIGURES = {"scheme": (scheme_figure, ("searches",)), "channels": (channels_figure, ("clouds",)), "across": (across_figure, ("across",)), "conditions": (conditions_figure, ("field", "conditions", "clouds")), "shifting": (shifting_figure, ("shifting", "followed")), "strength": (strength_figure, ("asked", "strength", "followed")), "wide": (wide_figure, ("wide", "asked")), "again": (again_figure, ("again",))}
 
 if __name__ == "__main__":
     d = load(*FILES)

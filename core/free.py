@@ -35,6 +35,7 @@ class Pump:
     ground: tuple                       # its reference transition
     excited: tuple
     side: int                           # +1 for the end of the control, -1 for that of the probe
+    far: bool = False                   # a tone far below its transition, which shifts the sublevels and hardly excites them
 
     @property
     def q(self):
@@ -59,6 +60,14 @@ class Scheme:
 
 PUMP_LOW = Pump("dark-state pump", (1, -K), (1, -1 - K), 1)                                                   # sigma-, leaves |F, -F> of the lower ground level dark
 PUMP_HIGH = Pump("F = 2 repumper", (2, -1 - K), (1, -K), -1)                                             # sigma+, on the upper ground level
+
+
+SHIFTER = Pump("shifting tone", (2, 1 - K), (1, -K), 1, True)                                             # sigma- like the control and from its end, far below the transitions of the upper ground level
+
+
+def shifted(scheme):
+    """the scheme with a further tone that only shifts its two sublevels, by different amounts since the hyperfine splitting separates their detunings"""
+    return replace(scheme, name=scheme.name + ", shifting tone", pumps=scheme.pumps + (SHIFTER,))
 
 
 SECOND = {"clock": ((2, -1 - K), (2, -2 - K), -1), "stretched": ((2, -1 + K), (2, K), -1)}                 # the second pair of each kind: sigma- light on both sublevels of the clock pair, sigma- probe and sigma+ control beside the stretched pair
@@ -101,7 +110,7 @@ class FreeProblem(OB.OrbitProblem):
         rows = [("log10 Delta/2pi (MHz)", 1.0, 2.6, 0.06), ("log10 of the ratio of the Rabi frequencies", -2.0, 0.0, 0.08), ("epsilon/2pi (kHz)", -280.0, 1500.0, 25.0),
                 ("delta_eff/2pi (kHz)", -300.0, 300.0, 12.0), ("B (G)", -50.0, 50.0, 1.0)]
         for p in scheme.pumps:
-            rows += [("detuning of the %s/2pi (MHz)" % p.name, -200.0, 200.0, 5.0), ("log10 rabi0 of the %s/2pi (MHz)" % p.name, -2.0, 1.3, 0.15)]
+            rows += [("detuning of the %s/2pi (MHz)" % p.name, *((-4000.0, -150.0, 100.0) if p.far else (-200.0, 200.0, 5.0))), ("log10 rabi0 of the %s/2pi (MHz)" % p.name, -2.0, 2.6 if p.far else 1.3, 0.15)]
         for k, _ in enumerate(scheme.more):
             rows.append(("shift of further control %d/2pi (kHz)" % (k + 1), 0.0, 1500.0, 40.0))
         if scheme.more:                                                    # the frame of core.d1.CoherentModel.rotation holds a second further control at one frequency alone
@@ -249,6 +258,15 @@ def search(scheme, line, x0, pool, condition=Condition(), lower=None, upper=None
     p = FreeProblem(scheme, line)
     x, value, record = evolution(lambda X: np.log(estimates(pool, scheme, line, condition, X)), x0, lower or p.lower, upper or p.upper, report=report, **options)
     return x, float(np.exp(value)), record
+
+
+def settle(pool, scheme, line, condition, points, rounds=25):
+    """the settings that core.search.descent finds under the condition from the best of points. The first steps of core.search.evolution are wide, so that it can keep a good start which is no optimum"""
+    from .search import descent
+    p = FreeProblem(scheme, line)
+    v = estimates(pool, scheme, line, condition, points)
+    x, value, record = descent(lambda X: np.log(estimates(pool, scheme, line, condition, X)), np.array(points[int(np.nanargmin(v))], float), p.lower, p.upper, p.steps, rounds=rounds)
+    return dict(x=[float(q) for q in x], n=float(np.exp(value)), evaluations=record["evaluations"])
 
 
 GAIN = 0.07                                                        # the share by which a second search has to lower the estimate to replace a first one

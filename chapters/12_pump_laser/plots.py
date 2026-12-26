@@ -340,7 +340,7 @@ def page_values(d):
         f = d["field"]["lines"][line]
         pick = lambda name, lo, hi: [q["n_window"] for q in f if q["name"] == name and lo <= q["B_G"] <= hi]
         near = next(q["n_window"] for q in f if q["name"] == "without the pump" and abs(q["B_G"] - a["x"][6]) < 1e-9)
-        at = next(q for q in f if q["name"] == "with the pump" and abs(q["B_G"] - par.CLOCK_FIELD_G) < 1e-9)
+        at = next(q for q in f if q["name"] == "with the pump" and abs(q["B_G"] - par.CLOCK_FIELD_G) < 1e-4)
         here = at["n_window"]
         far = pick("without the pump", 0.2, 10.0)
 

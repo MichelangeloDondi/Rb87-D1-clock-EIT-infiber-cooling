@@ -20,6 +20,7 @@ import os
 from contextlib import contextmanager
 from copy import copy
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
 from scipy.integrate import trapezoid
@@ -28,7 +29,7 @@ from scipy.special import erfinv, j0, j1, jn_zeros
 from scipy.stats import qmc
 
 import config
-from . import cloud, constants as C, ensemble as EN, keep, motion as MO, orbits as OB, parameters as par, trajectories as TR, trap
+from . import cloud, constants as C, ensemble as EN, keep, level_rates as LR, motion as MO, orbits as OB, parameters as par, trajectories as TR, trap
 
 U02 = 5.520078110286311                    # second zero of J0
 DARK = 1e-3                                # the least intensity of the light of a Part
@@ -157,6 +158,10 @@ def guided(lattice, cooling):
     potential = (lambda r: U * (1 - lattice.profile(r)), lambda r: -U * lattice.gradient(r), -U * lattice.curvature(), r_cut, trap.core_radius_um())
 
     class Site(cloud.Site):
+        def __init__(self, *args, **more):
+            super().__init__(*args, **more)
+            self.light = float(cooling.profile(self.r_um))         # for core.level_rates
+
         def build(self, s, N=None, nodes=None):
             depth, self.p = self.p, float(cooling.profile(self.r_um))              # core.cloud.Site scales the tones with p, which is that of the lattice elsewhere
             try:
@@ -303,6 +308,35 @@ def phases(count):
     mid = (np.arange(count) + 0.5) * np.pi / count
     step = next(s for s in range(max(2, int(round(0.38 * count))), count + 2) if np.gcd(s, count) == 1)
     return [(float(mid[i]), float(mid[(i * step + step // 2) % count])) for i in range(count)]
+
+
+@lru_cache(maxsize=None)
+def paths(lattice, start="default", count=12, atoms=128, levels=16, time_us=3000.0, step_us=0.5):
+    """what core.level_rates.orbits gives in the LP01 mode, for a lattice of two modes: (radii, weights of the atoms, share of its time that each atom spends at each radius), and the share of the thermal atoms that the
+    population keeps. Each of the atoms of sample() moves for time_us in the potential of the lattice"""
+    pos, vel, _, kept = sample(lattice, atoms, levels, (19, atoms), start)
+    U, radii, share = trap.depth_uK(), np.linspace(0.0, cut_radius_um(lattice), count), np.zeros((atoms, count))
+    pull = lambda q: (U / OB.KIN * lattice.gradient(np.hypot(*q.T)) / np.maximum(np.hypot(*q.T), 1e-9))[:, None] * q
+    a, steps, row = pull(pos), int(time_us / step_us), np.arange(atoms)
+    for _ in range(steps):
+        vel = vel + 0.5 * step_us * a
+        pos = pos + step_us * vel
+        a = pull(pos)
+        vel = vel + 0.5 * step_us * a
+        np.add.at(share, (row, np.minimum(np.rint(np.hypot(*pos.T) / radii[1]).astype(int), count - 1)), 1.0 / steps)
+    return (radii, np.full(atoms, 1.0 / atoms), share), kept
+
+
+def estimate(p, x, share, pairs=5, start="default", levels=(1, 3, 8)):
+    """<n> of core.level_rates with this share of the power of every beam in the LP02 mode, over pairs of phases of the two modes"""
+    out = []
+    for a, b in phases(pairs):
+        lattice, cooling = Two(share, a), Two(share, b)
+        with guided(lattice, cooling):
+            way, kept = paths(lattice, start)
+            out.append((kept, LR.Estimate(p, x, start, pairs=levels, paths=way).mean()))
+    w, n = np.array(out).T
+    return float(w @ n / w.sum())
 
 
 def _job(args):

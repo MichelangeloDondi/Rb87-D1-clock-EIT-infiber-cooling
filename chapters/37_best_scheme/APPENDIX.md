@@ -10,7 +10,7 @@
 
 ## A. The conditions
 
-Every scheme starts from the same thermal cloud on bound orbits, at 100/15, 200/30 or 400/60 µK, in the lattice of the study. ⟨n⟩ is the mean over the trapped atoms from 7 to 10 ms.
+Every scheme starts from the same thermal cloud on bound orbits, at 100/15, 200/30 or 400/60 µK, in the lattice of the study. ⟨n⟩ is the mean over the trapped atoms from 7 to 10 ms. For the pulses it is the mean over the cycles that end in this time, and the losses are those at the end of the first cycle that ends at or after 10 ms.
 
 - An extinction ratio X gives every beam the opposite circular polarization with the share 10^(−X/10) of its power. For the EIT schemes ⟨n⟩ is the mean over two phases of the ellipse, since both components of a tone are coherent. The pumping light of the pulses keeps no such coherence. The two Raman beams lose twice this share of their Rabi frequency.
 - A scatter of the field from run to run is a Gaussian distribution of errors, and ⟨n⟩ is the mean over its five nodes. The tones keep their frequencies and powers in every run.
@@ -49,7 +49,7 @@ with ω_r the recoil frequency of a lattice photon. ⟨n⟩ then grows by Γ_φ.
 
 ## D. The laboratories
 
-Each of the <!--v:laboratories-->64<!--/v--> laboratories has the errors of Table 37.1, drawn from a scrambled Sobol sequence. In Fig. 37.5b the first four are twice as large.
+Each of the <!--v:laboratories-->64<!--/v--> laboratories has the errors of Table 37.1, drawn from a scrambled Sobol sequence. In Fig. 37.5b the first four are twice as large. The power of the shifting tone of [chapter 34](../34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels) has an error of its own. The circular lattice light of [chapter 39](../39_circular_lattice/README.md) keeps its polarization.
 
 *__Table 37.1. The errors of a laboratory.__ A normal error is given by its standard deviation.*
 

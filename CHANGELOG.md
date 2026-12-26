@@ -2,6 +2,33 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.2.0
+
+Chapter 34 gives the light shift of a pair with which the narrow resonance follows the red sideband across the core (Eq. 34.2). The D1 line lacks this shift, and two changes supply it.
+
+- A further tone far from resonance brings the clock pair of this line to 0.0049, against 0.015 without the tone.
+- Circular lattice light moves the two sublevels of the stretched pair apart. This pair ends at 0.0034 in the light of one laser with an EOM, against 0.0065 in linear light, and at 0.0026 with an AOM for each tone (chapter 39).
+
+At 5.25 G circular light also removes the light shift that limits a memory. In a uniform field a stored pulse then returns 90 percent of what comes back at once for 87 ms, against 0.41 ms in linear light. None of the cooling schemes needs a magnetic shield.
+
+A wider search corrects chapter 28. In a lattice of 2 W per beam the clock pair of the D2 line ends at 0.015 with its light and field optimized, against 0.031 in 2.1.1. A field of 11 G there undoes the mixing of the excited sublevels by the lattice. In circular light the pair ends at 0.0083 there.
+
+![The clock pair of the D2 line in linear and in circular lattice light, in the lattice of the study and against its power](chapters/39_circular_lattice/images/fig4_cooling.png)
+
+*The clock pair of the D2 line in linear and in circular lattice light, (a) in the lattice of the study and (b) against its power.*
+
+The light shift between the two hyperfine levels of the ground state now includes the hyperfine structure of 5P and the change of the dipole elements. It is 820 Hz in this lattice (670 before).
+
+With all errors at once these lights have the lowest medians of EIT cooling (0.0069 and 0.0047, chapter 37).
+
+Chapter 40 computes six uses of the cooled cloud. [Applications](docs/APPLICATIONS.md) and [implementations](docs/IMPLEMENTATIONS.md) are written anew, and the first page begins with the apparatus.
+
+Chapter 14 finds better settings for both pairs of the D1 line with an AOM for each tone. At 20, 15 and 10 dB the stretched pair ends at 0.0091, 0.011 and 0.015 (0.011, 0.013 and 0.020 before). At 20 and 15 dB the clock pair ends at 0.015 and 0.018 (0.017 and 0.023 before).
+
+Chapter 19 now optimizes the light for two guided modes. With one percent in LP₀₂ the clock pair with one EOM ends at 0.022, against 0.016 without.
+
+A smaller core gives no more optical depth, against the statement of 2.0.0. With the molasses 7 mm above the tip the mode of 19 µm is at the maximum ([implementations](docs/IMPLEMENTATIONS.md#the-fiber)).
+
 ## 2.1.1
 
 Every configuration of EIT cooling now has all its settings optimized for each case. Chapter 14 does this for four extinction ratios and for clouds of 10⁴ and 10⁵ atoms, chapter 16 for the returned light, and chapter 28 for the depth and the wavelength of the lattice. Results at held settings stand beside them and are named as such.

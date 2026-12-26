@@ -33,6 +33,20 @@ if "paths" in d:
     f = d["paths"]["87"]["followed"]
     gap = {line: float(np.abs(np.subtract(g["closed_kHz"], g["whole_kHz"])).max()) for line, g in f.items()}
     report("Eq. (34.1) gives the narrow resonance within 3 percent of the axial frequency on both lines", max(gap.values()) < 0.03 * f["D2"]["axial_kHz"], ", ".join("%s %.0f kHz" % q for q in gap.items()))
+if "asked" in d:
+    from core import narrow
+    q = d["asked"]["87"]
+    off = lambda rows, line, p: [abs(r["terms"]["others_kHz"] / r["terms"]["axial_kHz"] - narrow.asked(r["terms"], p)) for r in rows if r["name"].startswith(line)]
+    gap = {l: max(off(q["rows"], l, q["edge"]["p"])) for l in ("D2", "D1")}
+    report("every optimized light of the D2 line gives the shift of Eq. (34.2) within 0.12 of the axial frequency", gap["D2"] < 0.12, "%.2f, and %.2f on the D1 line" % (gap["D2"], gap["D1"]))
+    deep = np.sqrt(np.mean(np.square([v for e in q["depths"] for v in off(e["rows"], "D2", e["edge"]["p"])])))
+    report("the lights of the D2 line in the other depths have it with a standard deviation below 0.15", deep < 0.15, "%.2f" % deep)
+if "followed" in d and "terms" in d["followed"]["87"]["D1 F'2 one"]["shifting tone"]:
+    g = d["followed"]["87"]["D1 F'2 one"]["shifting tone"]["terms"]
+    report("with the shifting tone Eq. (34.1) gives the maximum of the spectrum within 5 kHz", np.abs(np.subtract(g["closed_kHz"], g["whole_kHz"])).max() < 5.0, "%.1f kHz" % np.abs(np.subtract(g["closed_kHz"], g["whole_kHz"])).max())
+if "again" in d:
+    q = [abs(r["second"][-1] / r["core"][-1] - 1) for rows in d["again"]["87"]["rows"].values() for r in rows]
+    report("the independent program gives <n> of a held atom within ten percent, with the shifting tone and without it", max(q) < 0.10, "largest difference %.0f percent" % (100 * max(q)))
 outside = []
 for case, r in s.items():
     lower, upper = run.bounds(*case.split(" ", 1))

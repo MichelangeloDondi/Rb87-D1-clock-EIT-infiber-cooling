@@ -2,6 +2,7 @@
 
     python run.py optima        results/optima.json    the lowest estimate of every configuration of core.optima in each lattice of the curves, with its settings
     python run.py polish        results/optima.json    further searches at 1064 nm, from the best settings of all the lattices
+    python run.py wander        results/optima.json    searches at 1064 nm from many settings drawn about the known ones
     python run.py chart         results/optima.json    the further lattices of the map of both pairs in the light of an EOM
     python run.py equal         results/equal.json     the clouds at these settings
     python run.py held          results/held.json      the clouds of the study in other lattices, while every tone keeps its frequency and its power
@@ -225,9 +226,9 @@ def equal_case():
         def compute():
             LR.orbits("default", OP.FINE["count"])                 # once, before the processes read it
             with Pool(PROCESSES) as pool:
-                return OP.search(name, q["starts"], pool, best=q["best"], known=q["turn"] % 10 > 0)
-        out.update(keep.unit(UNITS, "optimum_%s_%d" % (here, q["turn"]), [q["starts"], q["best"]], compute))
-        print("%-20s %5g nm %6.4g W %5.0f uK turn %d: %.4f from" % (name, config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W, trap.depth_uK(), q["turn"], out["n"]), [None if v is None else round(v, 4) for v in out["starts"]],
+                return OP.search(name, q["starts"], pool, best=q["best"], known=q["turn"] % 10 > 0, apart=q.get("apart", 0.0))
+        out.update(keep.unit(UNITS, "optimum_%s_%d" % (here, q["turn"]), [q["starts"], q["best"]] + ([q["apart"]] if "apart" in q else []), compute))
+        print("%-20s %5g nm %6.4g W %5.0f uK turn %d: %.4f from" % (name, config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W, trap.depth_uK(), q["turn"], out["n"]), [None if v is None else round(v, 4) for v in out["starts"][:8]],
               np.round(out["y"], 2).tolist(), flush=True)
     else:
         out.update(k=q["k"], held=q["tones"] is not None, **OP.cloud(UNITS, "%s_%s_%d" % (q["part"], here, q["k"]), name, q["y"], q["k"], tones=q["tones"], photons=1.0, numerics=COARSE))
@@ -303,6 +304,44 @@ def polish(names=CONFIGURATIONS):
         O.save(RESULTS, "optima.json", dict(names={n: OP.box(n)[0] for n in CONFIGURATIONS}, rows=rows))
         print("polish %d: %d of %d searches gained" % (turn, sum(gained.values()), len(jobs)), gained, flush=True)
         again = [n for n in again if n in gained]
+        if not again:
+            break
+
+
+DRAWN, WIDTHS, FAR = 60, (1.0, 3.0, 8.0), 4.0                     # of the stage wander: the settings drawn about each known one, their spread and the distance between the starts of its three descents, both in steps of the search
+
+
+def drawn(name, about, seed):
+    """DRAWN settings about each of the settings about"""
+    from core import optima as OP
+    rng, steps = np.random.default_rng(seed), np.array(OP.box(name)[3], float)
+    return [(y + rng.normal(size=len(y)) * steps * rng.choice(WIDTHS)).tolist() for y in about for _ in range(DRAWN)]
+
+
+def wander(names=CONFIGURATIONS):
+    """a still wider search at every depth at 1064 nm. The model refuses a part of the settings, and those of a neighboring lattice can lie there after their move, so that no descent begins at them. This stage draws settings about
+    those of the lattice and of its two neighbors, and descends from the best three that lie apart. A further turn follows beside the lattices in which a search gained"""
+    from core import optima as OP
+    rows = O.load(RESULTS, "optima.json")["rows"]
+    key, grow = lambda name, W: "%s|%g|%g" % (name, STUDY_NM, W), lambda V, W: np.sqrt(W / V)
+    again = [(name, W) for name in names for W in CURVE_W]
+    for turn in range(3):
+        jobs = []
+        for name, W in again:
+            i = CURVE_W.index(W)
+            about = [np.array(OP.moved(name, rows[key(name, V)]["y"], grow(V, W)), float) for V in CURVE_W[max(i - 1, 0):i + 2]]
+            starts = [rows[key(name, W)]["y"]] + [y.tolist() for y in about] + drawn(name, about, [turn, i])
+            jobs.append((STUDY_NM, W, START, dict(kind="optimum", name=name, starts=starts, best=3, apart=FAR, turn=200 + 10 * turn)))
+        gained = []
+        for job, r in zip(jobs, lattices.farm(__file__, jobs, max(1, WORKERS // PROCESSES), "equal_case")):
+            k = key(r["name"], r["power_W"])
+            if r["n"] < 0.99 * rows[k]["n"]:
+                gained.append((r["name"], r["power_W"]))
+                print("%s: %.4f in place of %.4f" % (k, r["n"], rows[k]["n"]), flush=True)
+                rows[k] = {q: r[q] for q in ("name", "wavelength_nm", "power_W", "depth_uK", "axial_kHz", "y", "n")}
+        O.save(RESULTS, "optima.json", dict(names={n: OP.box(n)[0] for n in CONFIGURATIONS}, rows=rows))
+        print("wander %d: %d of %d searches gained" % (turn, len(gained), len(jobs)), flush=True)
+        again = [(name, W) for name in names for i, W in enumerate(CURVE_W) if any((name, V) in gained for V in CURVE_W[max(i - 1, 0):i + 2])]
         if not again:
             break
 
@@ -603,7 +642,8 @@ def scalar(name=CONFIGURATIONS[0]):
         for W in SCALAR_W:
             others = [V for V in known if V != W]
             starts = [found[W]["y"]] + [OP.moved(name, known[V]["y"], grow(V, W)) for V in others] + [known[V]["y"] for V in others]
-            jobs.append((STUDY_NM, W, START, dict(kind="optimum", name=name, starts=[list(map(float, y)) for y in starts], best=3 if not turn else 2, turn=60 + 10 * turn, scalar=True)))
+            starts += drawn(name, [np.array(y, float) for y in starts[:1]], [turn, CURVE_W.index(W)])
+            jobs.append((STUDY_NM, W, START, dict(kind="optimum", name=name, starts=[list(map(float, y)) for y in starts], best=3 if not turn else 2, apart=FAR, turn=60 + 10 * turn, scalar=True)))
         gained = 0
         for job, q in zip(jobs, lattices.farm(__file__, jobs, max(1, WORKERS // PROCESSES), "equal_case")):
             if q["n"] < 0.99 * found[job[1]]["n"]:
@@ -664,7 +704,7 @@ def headline():
                                           **{k: q[k] for k in ("wavelength_nm", "power_W", "depth_uK", "n_window")}))
 
 
-STAGES = dict(optima=optima, chart=chart, polish=polish, equal=equal, held=held, design=design, pulses=pulses, causes=causes, photons=photons, numerics=steps_and_radii, anchors=anchors, lattices=lattice_map, scalar=scalar, spread=spread, longer=longer, carried=carried, headline=headline)
+STAGES = dict(optima=optima, chart=chart, polish=polish, wander=wander, equal=equal, held=held, design=design, pulses=pulses, causes=causes, photons=photons, numerics=steps_and_radii, anchors=anchors, lattices=lattice_map, scalar=scalar, spread=spread, longer=longer, carried=carried, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] in (["case"], ["equal_case"], ["raman_case"], ["cause_case"]):

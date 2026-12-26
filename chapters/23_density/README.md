@@ -76,7 +76,7 @@ The scattered photons leave the core sideways. In a cloud of 10⁴ atoms another
 
 *__Fig. 23.4. A cloud that is cold and optically thick.__ (a) The largest efficiency with which atoms can store a pulse of light and return it, against their resonant optical depth [3]. (b) ⟨n⟩ of the two clouds of the D2 line against the same depth, for three rms lengths. Each line ends at 20 partners in a site.*
 
-A cloud that is to store light must be optically thick as well as cold ([applications](../../docs/APPLICATIONS.md#an-atomphoton-interface-in-one-guided-mode)). For guided light on the transition of the probe N atoms have the resonant optical depth
+A cloud that is to store light must be optically thick as well as cold ([applications](../../docs/APPLICATIONS.md#a-memory-for-light)). For guided light on the transition of the probe N atoms have the resonant optical depth
 
 ```math
 D = N \frac{3\lambda^2}{2\pi} a^2 \frac{\langle J_0^2(j_{01} r/a_\mathrm{c}) \rangle}{\pi a_\mathrm{c}^2 J_1^2(j_{01})}, \qquad (23.5)

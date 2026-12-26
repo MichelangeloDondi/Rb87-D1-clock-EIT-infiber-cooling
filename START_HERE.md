@@ -6,7 +6,7 @@ This guide shows how to read the study, run it and change it. It assumes familia
 
 <img src="images/chapters.png" alt="The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum" width="760">
 
-*__README, Fig. 15. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK.*
+*__README, Fig. 16. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK.*
 
 1. The [README](README.md) gives the designs, the apparatus and the results.
 2. The [theory](theory/README.md) derives EIT sideband cooling step by step, from the two-level atom to the D1 line of ⁸⁷Rb. It is written as a course.
@@ -15,8 +15,9 @@ This guide shows how to read the study, run it and change it. It assumes familia
 5. The other chapters each add one effect. Chapters [2](chapters/02_lattice_motion/README.md) and [5](chapters/05_stark_zeeman/README.md) to [7](chapters/07_f1_interference/README.md) treat one atom on the axis, and chapters [8](chapters/08_cloud/README.md) to [10](chapters/10_trajectories/README.md) the cloud in the core.
 6. Chapters [11](chapters/11_d2_line/README.md), [12](chapters/12_pump_laser/README.md) and [13](chapters/13_second_drive/README.md) compare the D1 and the D2 line and give the design to build now. [Chapter 14](chapters/14_polarization/README.md) asks how pure its light must be.
 7. Chapters [15](chapters/15_raman_thermometry/README.md) and [35](chapters/35_repeated_pulses/README.md) measure the result with Raman pulses. Chapters [16](chapters/16_light_powers/README.md) to [30](chapters/30_thermometry_claims/README.md) change one condition of the apparatus each, and [chapter 31](chapters/31_rubidium85/README.md) the isotope.
-8. Chapters [32](chapters/32_free_tones/README.md) to [34](chapters/34_cooling_channels/README.md) give every tone its own frequency and power. [Chapter 36](chapters/36_raman_cooling/README.md) cools with Raman pulses, and [chapter 37](chapters/37_best_scheme/README.md) compares both methods. [Chapter 38](chapters/38_changing_light/README.md) lets the light change during the cooling.
-9. The pages of [`docs/`](docs/README.md) hold the apparatus, the limitations, the thermometry and the applications. The [planned chapters](docs/planned/README.md) state the open questions.
+8. Chapters [32](chapters/32_free_tones/README.md) to [34](chapters/34_cooling_channels/README.md) give every tone its own frequency and power. [Chapter 36](chapters/36_raman_cooling/README.md) cools with Raman pulses, and [chapter 37](chapters/37_best_scheme/README.md) compares both methods. [Chapter 38](chapters/38_changing_light/README.md) lets the light change during the cooling, and [chapter 39](chapters/39_circular_lattice/README.md) gives the lattice circular light.
+9. [Chapter 40](chapters/40_uses/README.md) computes what the cooled cloud is worth for six uses. [Applications](docs/APPLICATIONS.md) and [implementations](docs/IMPLEMENTATIONS.md) set it beside published work.
+10. The pages of [`docs/`](docs/README.md) hold the apparatus, the limitations and the thermometry. The [planned chapters](docs/planned/README.md) state the open questions.
 
 ## Chapter structure
 

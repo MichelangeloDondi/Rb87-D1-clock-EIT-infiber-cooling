@@ -141,9 +141,9 @@ def mean_estimates(name, points, pool, dB=None, start="default", partners=0.0):
     return np.reshape(v, (len(points), len(phases))).mean(axis=1)
 
 
-def search(name, starts, pool, dB=None, start="default", rounds=20, best=2, known=False, report=None, partners=0.0):
+def search(name, starts, pool, dB=None, start="default", rounds=20, best=2, known=False, report=None, partners=0.0, apart=0.0):
     """the lowest estimate that core.search.descent finds from the best of the starts: dict(y, n, starts, evaluations). known says that the first start is the end of an earlier search, which stays when no
-    other start lies below it"""
+    other start lies below it. The starts from which it descends differ from each other by more than apart steps in one setting or more"""
     from .search import descent
     _, lower, upper, steps = box(name)
     starts = [np.clip(np.array(s, float), lower, upper).tolist() for s in starts]
@@ -153,7 +153,11 @@ def search(name, starts, pool, dB=None, start="default", rounds=20, best=2, know
         raise ValueError("the model refuses every start of " + name)
     if known and order[0] == 0:
         return dict(y=starts[0], n=float(v[0]), starts=[None if not np.isfinite(q) else float(q) for q in v], evaluations=count)
-    for i in order[:best]:
+    chosen = []
+    for i in order:
+        if len(chosen) < best and all(np.max(np.abs(np.subtract(starts[i], starts[j])) / steps) > apart for j in chosen):
+            chosen.append(i)
+    for i in chosen:
         y, value, record = descent(lambda points: np.log(mean_estimates(name, points, pool, dB, start, partners)), starts[i], lower, upper, steps, rounds=rounds, report=report)
         count += record["evaluations"]
         if found is None or value < found[1]:

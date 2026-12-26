@@ -44,3 +44,4 @@ R_MAX = 0.5                          # largest back-reflection: power of the bac
 
 # the atom --------------------------------------------------------------------------------------------------------------------------------
 ISOTOPE = 87                         # 87 for 87Rb, the atom of the study, or 85 for 85Rb (chapter 31)
+LATTICE_CIRCULAR = 0.0               # the Stokes parameter S_3 / S_0 of the lattice light about the fiber axis: 0 linear, the light of the study, +1 sigma+ and -1 sigma- (chapter 39)

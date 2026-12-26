@@ -62,6 +62,55 @@ def scalar_and_tensor(level, wavelength_nm):
     return scalar, tensor
 
 
+def _three_j(J_k, J, m_k, q, m):
+    """the square of the 3j symbol (J_k 1 J; -m_k q m)"""
+    from sympy import Rational
+    from sympy.physics.wigner import wigner_3j
+    r = lambda x: Rational(int(round(2 * x)), 2)
+    return float(wigner_3j(r(J_k), 1, r(J), r(-m_k), q, r(m)) ** 2) if abs(m_k) <= J_k else 0.0
+
+
+@lru_cache(maxsize=None)
+def circular(level, wavelength_nm):
+    """{m_J: polarizability (a.u.)} of the sublevels of level in light with sigma+ polarization about the quantization axis. An atom that absorbs a photon first goes from m to m + 1 and one that emits
+    first to m - 1, so that
+
+        alpha(m) = sum_k |<k||D||v>|^2 [ (J_k 1 J; -(m+1) 1 m)^2 / (E_k - w) + (J_k 1 J; -(m-1) -1 m)^2 / (E_k + w) ],                                        (3)
+
+    with the core and the tail as scalars. In sigma- light m and -m change places"""
+    half = {"1/2": 0.5, "3/2": 1.5, "5/2": 2.5}
+    w, J = 1e7 / wavelength_nm / HARTREE_CM, half[level[-3:]]
+    out = {}
+    for m in np.arange(-J, J + 1):
+        out[float(m)] = CORE[level] + TAIL[level][0] / (1 - (1e7 / wavelength_nm / TAIL_CM) ** 2) + sum(
+            d ** 2 * (_three_j(half[name[-3:]], J, m + 1, 1, m) / (E - w) + _three_j(half[name[-3:]], J, m - 1, -1, m) / (E + w))
+            for name, d in DIPOLES[level].items() for E in [(ENERGY_CM[name] - ENERGY_CM[level]) / HARTREE_CM])
+    return out
+
+
+@lru_cache(maxsize=None)
+def vector(level, wavelength_nm=None):
+    """alpha_v (a.u.): in light of the degree of circular polarization A the light shift of a sublevel gains -A alpha_v (m_J / J) I / (2 eps0 c)"""
+    q = circular(level, float(config.TRAP_WAVELENGTH_NM if wavelength_nm is None else wavelength_nm))
+    return 0.5 * (q[max(q)] - q[min(q)])
+
+
+# measured: <5P1/2||D||5S1/2> (e a_0), the squared ratio of the elements of the two D lines, the core with its correction by the valence electron and the vector part of this correction (a.u.) [A. J. Fallon, E. R. Moan, E. A. Larson
+# and C. A. Sackett, Phys. Rev. A 105, L030802 (2022)], whose vector polarizability is twice alpha_v
+MEASURED = dict(d1=4.234, ratio=1.99217, core=9.116 - 0.37, vector=-0.02)
+
+
+def ground(wavelength_nm, d1=None, ratio=None, core=None, vector=0.0):
+    """(alpha_0, alpha_v) of 5S1/2 (a.u.) at a wavelength (nm), with other elements of the D lines (MEASURED) where they are given. The parts of a level of J_k = 1/2 and 3/2 in alpha_v have opposite signs, so that it is the small
+    difference of the two D lines and follows the ratio of their elements closely"""
+    d, w = dict(DIPOLES["5s1/2"]), 1e7 / wavelength_nm / HARTREE_CM
+    if d1:
+        d["5p1/2"], d["5p3/2"] = d1, d1 * np.sqrt(ratio)
+    E = {name: ENERGY_CM[name] / HARTREE_CM for name in d}
+    scalar = sum(E[n] * v ** 2 / (E[n] ** 2 - w ** 2) for n, v in d.items()) / 3 + (CORE["5s1/2"] if core is None else core) + TAIL["5s1/2"][0] / (1 - (1e7 / wavelength_nm / TAIL_CM) ** 2)
+    return scalar, vector + sum((-1.0 if n.endswith("1/2") else 0.5) * w * v ** 2 / (E[n] ** 2 - w ** 2) for n, v in d.items()) / 3
+
+
 @lru_cache(maxsize=None)
 def sum_over_states(wavelength_nm):
     """the polarizabilities (Alpha) at a wavelength (nm) from Eq. (1), static ones for a wavelength of infinity"""

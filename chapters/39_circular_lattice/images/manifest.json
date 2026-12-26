@@ -1,0 +1,35 @@
+{
+ "fig1_shift": {
+  "../results/shifts.json": "d335da90dac3c8ed0b366d69138de7ac08a531a6d03ba1d1e1460c61d268ada8"
+ },
+ "fig2_storage": {
+  "../results/echo.json": "935ea081d064e2746c5a0b760663a8f7b81274045f67d02be970b7217bd2e93f",
+  "../results/storage.json": "74b508c7a7516bd2bf836320bf3f933dde883a6586a6f13f63c9d42c4e1c3d01"
+ },
+ "fig3_tolerance": {
+  "../results/storage.json": "74b508c7a7516bd2bf836320bf3f933dde883a6586a6f13f63c9d42c4e1c3d01"
+ },
+ "fig4_cooling": {
+  "../results/clouds.json": "5715a6ae0f54418209fc983c68257366eaaf79951a25bf400ec6be7878c1e312",
+  "../results/deep.json": "66b9284fa3d9ac00f3487488508b2ccb8e5592f138f5973fcb467303b39f3f61"
+ },
+ "fig5_stretched": {
+  "../results/stretched.json": "968bc01f9a69e295f357841f5fa3ae49798224c7e70212304ce81e10f69aba69"
+ },
+ "fig6_shield": {
+  "../results/shield.json": "f473735ef2610b6d0ac8188cccf2e60509cdea6f0889a39aed0c1903e3f9fe87"
+ },
+ "figA1_limits": {
+  "../results/fields.json": "defcf484d96c662d62a18a14be36458451856f1b84243ff0573bd85638c76879",
+  "../results/stretched.json": "968bc01f9a69e295f357841f5fa3ae49798224c7e70212304ce81e10f69aba69",
+  "../results/two_modes.json": "16ad96a0a7f5977d5ae808d526c2725b6d9c9a971ab70ac6405bcc7ef98542c7"
+ },
+ "figv1_published": {
+  "../results/published.json": "dadefa45e786bf51dcc702e98b3398dda1a5d6f262a7340663488ecc516de353",
+  "../results/shifts.json": "d335da90dac3c8ed0b366d69138de7ac08a531a6d03ba1d1e1460c61d268ada8"
+ },
+ "figv2_programs": {
+  "../results/second.json": "20371b0a10030f5c721609ad4f49eee01f026b980d77ffc81ab66f287706359f",
+  "../results/waves.json": "0fac4efc87dc35e9209d4c7eb1ea0896321f751cbca52a010663fd7eec47d61a"
+ }
+}
