@@ -96,7 +96,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    figures.manifold_figures(PROBLEM, RESULTS, IMAGES, previous=("optimum of chapter 7", os.path.join(PREVIOUS, "optimum.json")),
+    figures.manifold_figures(PROBLEM, RESULTS, IMAGES, levels=15, previous=("optimum of chapter 7", os.path.join(PREVIOUS, "optimum.json")),
                              table_apart=True)
     if os.path.exists(os.path.join(RESULTS, "sites.json")):
         figures.sites_figure(O.load(RESULTS, "sites.json"), IMAGES, [os.path.join(RESULTS, "sites.json")], "fig6_sites", mark=MARK)

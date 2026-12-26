@@ -1,0 +1,228 @@
+"""The configurations that the study compares, each with every setting of its light and of its field free, in the lattice of this process.
+
+A comparison holds only between configurations that were searched with the same freedom. point() gives the problem of core.ensemble for the settings y of a configuration, box() their bounds and steps, search() the lowest
+estimate of core.level_rates from several starts, and cloud() the moving cloud at these settings. The returned fraction of the light of the EOM stays at its limit, or at the value that RETURNED_R names, and everything else
+moves, the shift of the acousto-optic modulator included. Both take the number of partners that an atom has in its site, whose collisions heat it.
+
+    D2 clock, EOM         one laser, an EOM with two drives and an AOM in double pass, |1,-1> and |2,+1>
+    D2 stretched, EOM     the same parts, |1,+1> and |2,+1> in a tilted field, with the weak line of the second drive
+    D2 clock, AOMs        an AOM for each tone
+    D2 stretched, AOMs
+    D1 ...                the same on the D1 line, and "D1 clock, laser" with a pump laser on the D2 line in the place of the second drive
+
+A laboratory holds the frequency and the power of its tones when the lattice changes. frozen() writes the tones of a configuration as numbers, and thawed() gives them back to the problem in another lattice."""
+import os
+from dataclasses import asdict, fields
+from functools import lru_cache
+
+import numpy as np
+
+import config
+from . import d1, ensemble as EN, free as F, keep, level_rates as LR, optimize as O, parameters as par, places, pumping as PU, stretched as ST, trap
+
+NAMES = ("D2 clock, EOM", "D2 stretched, EOM", "D2 clock, AOMs", "D2 stretched, AOMs", "D1 clock, EOM", "D1 stretched, EOM", "D1 clock, laser", "D1 clock, AOMs", "D1 stretched, AOMs")
+FINE = dict(count=12, pairs=(1, 3, 8))                             # the radii and the pairs of levels of the estimate. Twice the radii change it by at most four percent
+ANGLES, PHASES = ((0, 0), (90, 90)), (0.0, 180.0)                  # of the ellipse of impure light (degrees), whose mean is the value at an extinction ratio
+WEAK = {"D2": ((1, -1), (0, 0)), "D1": ((1, -1), (1, 0))}          # the transition from which the detuning of the weak line of the second drive counts
+PARTNERS, SHARED_LEVELS = (0.0, 1.4, 14.0), 24                     # of an atom in its site: one atom alone, and the mean number in clouds of 1e4 and of 1e5 atoms with the length of the molasses (chapter 23). A
+                                                                   # collision gives several quanta, so that such clouds take more axial levels
+RETURNED = "RETURNED_R"                                             # the variable of the environment that gives a process another returned fraction (chapter 16)
+R = float(np.log10(float(os.environ.get(RETURNED, par.R_MAX))))
+# starts: the settings of the chapters that searched a configuration last (17, 32, 38), in the lattice of the study
+KNOWN = {"D2 clock, EOM": [[1.741, -1.088, 11.464, -14.563, -240.946, 3.082, -7.683, -0.128], [1.928, -1.138, -14.265, 87.288, -275.0, 4.219, -8.895, -0.073], [1.779, -1.066, 1.911, -10.386, -255.392, 2.782, -6.573, -0.264],
+                           [1.719, -1.064, 24.612, 3.987, -198.247, 3.229, -4.0, -0.087]],
+         "D2 stretched, EOM": [[1.556, -1.172, 37.814, -47.76, -400.0, -49.908, 9.345, 26.0, -0.4], [1.58, -1.07, 14.7, -6.1, -400.0, -50.0, 5.9, 26.0, -0.12], [1.629, -1.064, 20.065, 3.943, -400.0, -28.717, 10.539, -15.0, -0.398]],
+         "D1 clock, EOM": [[1.575, -0.948, 81.5, 7.775, -956.234, 3.229, -5.0, 0.258], [1.70, -0.94, 60.0, 0.0, -962.0, 3.229, -5.0, 0.1]],
+         "D1 stretched, EOM": [[1.732, -1.137, 31.10, -106.44, -400.0, -50.0, 11.52, -5.96, -0.498], [1.695, -0.919, 97.5, 4.143, -400.0, -47.0, 13.083, 0.0, -1.5]],
+         "D1 clock, laser": [[1.575, -0.948, 81.5, 7.775, -956.234, 3.229, -4.0, -0.024], [1.70, -0.94, 60.0, 0.0, -962.0, 3.229, -4.0, -0.1]],
+         "D2 clock, AOMs": [[1.80, -1.09, 30.0, 13.0, 3.2, -5.2, -0.22, -43.0, 1.26], [1.80, -1.09, 30.0, 13.0, 23.0, -5.2, -0.22, -43.0, 1.26]],
+         "D2 stretched, AOMs": [[1.70, -1.22, 43.0, 27.0, -30.6, -56.0, -0.64, -17.5, 0.52]],
+         "D1 clock, AOMs": [[1.782, -0.86, 69.677, -15.339, 21.146, -4.793, 0.4, 14.326, 0.128]],
+         "D1 stretched, AOMs": [[1.883, -0.904, 16.658, -39.655, 50.0, -8.283, 0.096, -8.198, -0.12]]}
+
+
+def parts(name):
+    """(line, pair, light) of a configuration"""
+    head, light = name.split(", ")
+    return tuple(head.split(" ")) + (light,)
+
+
+def home(name):
+    return (1, 1) if parts(name)[1] == "stretched" else (1, -1)
+
+
+def others(name):
+    """the settings y that chapters 17 and 32 found for the configuration in impure light, from other initial temperatures and in a field that scatters, as further starts of a search"""
+    line, pair, light = parts(name)
+    read = lambda chapter, file: O.load(os.path.join(places.folder(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), chapter), "results"), file)
+    if light == "AOMs":
+        return [r["x"] for r in read("32_free_tones", "clouds.json")["87"].get("%s %s" % (line, "clock 2" if pair == "clock" else "stretched"), [])]
+    rows = read("17_stretched_pair", "own.json")["pairs"].get("%s %s" % (line, pair), []) if light == "EOM" else []
+    return [r["y"] if pair == "clock" else r["y"][:4] + [-400.0] + r["y"][4:] for r in rows]
+
+
+def scheme(name):
+    return F.stretched() if parts(name)[1] == "stretched" else F.clock(2)
+
+
+def point(name, y, dB=None, phase=0, error_mG=0.0):
+    """(problem, coordinates) of the configuration at the settings y, in light of an extinction ratio (dB, None for pure light) at one of two phases of its ellipse, in a field that errs"""
+    line, pair, light = parts(name)
+    y = [float(v) for v in y]
+    if light == "AOMs":
+        return F.problem(scheme(name), line, dB, PHASES[phase] if dB is not None else 0.0, error_mG), np.array(y)
+    more = dict(field_error_G=1e-3 * error_mG, extinction_dB=dB)
+    if pair == "stretched":
+        p = ST.StretchedProblem("along", line, phase_deg=PHASES[phase], pump=WEAK[line] + (y[7], float(10 ** y[8])), **more)
+        return p, np.array(y[:5] + [R] + y[5:7])
+    p = PU.PumpProblem(line, "eom", angles_deg=ANGLES[phase], **more) if light == "EOM" else PU.PumpProblem(line, "laser", pump_line="D2" if line == "D1" else "", angles_deg=ANGLES[phase], **more)
+    p.scheme, p.coherent = scheme(name), True                      # every coherence on both lines
+    return p, np.array(y[:5] + [R] + y[5:])
+
+
+STUDY_KHZ = 301.3                                                  # the axial frequency in the lattice of the study, at 0.5 W
+
+
+def box(name):
+    """(names, lower, upper, steps) of the settings y"""
+    line, pair, light = parts(name)
+    wide = max(1.0, trap.axial_frequency_kHz() / STUDY_KHZ)         # the offsets follow the axial frequency, so that a deeper lattice takes wider ranges of them
+    if light == "AOMs":
+        p = F.problem(scheme(name), line)
+        lower, upper = list(p.lower), list(p.upper)
+        lower[2:4], upper[2:4], upper[8] = [-500.0 * wide, wide * lower[3]], [wide * v for v in upper[2:4]], 1.8
+        return list(p.names), lower, upper, list(p.steps)
+    near = (-800.0, -60.0) if line == "D2" or pair == "stretched" else (-1500.0, -500.0)          # of the shift by the AOM in double pass
+    common = [("log10 Delta/2pi (MHz)", 1.0, 2.6 if line == "D2" else 3.0, 0.06), ("log10 of the ratio of the Rabi frequencies", -2.0, 0.0, 0.08), ("epsilon/2pi (kHz)", -500.0 * wide, 900.0 * wide, 20.0),
+              ("delta_eff/2pi (kHz)", -300.0 * wide, 300.0 * wide, 6.0 if pair == "clock" else 12.0), ("f_A (MHz)", near[0], near[1], 15.0)]
+    if pair == "stretched":
+        rows = common + [("field (G)", -50.0, 50.0, 1.0), ("angle of the field (degrees)", 0.0, 30.0, 1.5), ("detuning of the weak line (MHz)", -200.0, 200.0, 5.0), ("log10 rabi0 of the weak line (MHz)", -2.5, 1.0, 0.15)]
+    else:
+        rows = common + [("B (G)", -50.0, 50.0, 0.2), ("detuning of the pump (MHz)", -60.0, 60.0, 5.0), ("log10 rabi0 of the pump (MHz)", -2.0, 0.7, 0.2)]
+    return tuple(list(c) for c in zip(*rows))
+
+
+def moved(name, y, grow):
+    """the settings y as a first guess in a lattice with grow times the axial frequency: the offsets follow this frequency, and the detuning its square root"""
+    _, lower, upper, _ = box(name)
+    y = np.array(y, float)
+    y[0] += 0.5 * np.log10(grow)
+    y[2:4] *= grow
+    return np.clip(y, lower, upper).tolist()
+
+
+@lru_cache(maxsize=None)
+def struck(partners):
+    """the collisions of a cold atom with its partners: their number in each us, and the shares of the axial levels after one (chapter 37)"""
+    there = os.path.join(places.folder(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "37_best_scheme"), "results")
+    return 1e-3 * partners * O.load(there, "collisions.json")["amplitude"][0], tuple(O.load(there, "removal.json")["collision"])
+
+
+def estimate(job):
+    """the fast estimate for the job (name, y, extinction ratio, phase, error of the field in mG, start, partners in the site), or nan where the model refuses the settings"""
+    name, y, dB, phase, error_mG, start, partners = tuple(job) + (0.0,) * (7 - len(job))
+    try:
+        p, x = point(name, y, dB, phase)
+        if hasattr(p, "accepts") and not p.accepts(x):             # judged in the right field, since an error of some milligauss moves the two-photon resonances of the other tones by far less than their distances
+            return np.nan
+        if error_mG:
+            p, x = point(name, y, dB, phase, error_mG)
+        if partners:
+            p.struck = struck(partners)
+        return min(float(LR.Estimate(p, x, start, **FINE).mean()), 5.0)
+    except (ValueError, np.linalg.LinAlgError):
+        return np.nan
+
+
+def mean_estimates(name, points, pool, dB=None, start="default", partners=0.0):
+    """the estimates of several settings, each the mean over the phases of the ellipse"""
+    phases = (0,) if dB is None else (0, 1)
+    v = pool.map(estimate, [(name, [float(q) for q in y], dB, f, 0.0, start, partners) for y in points for f in phases], chunksize=1)
+    return np.reshape(v, (len(points), len(phases))).mean(axis=1)
+
+
+def search(name, starts, pool, dB=None, start="default", rounds=20, best=2, known=False, report=None, partners=0.0):
+    """the lowest estimate that core.search.descent finds from the best of the starts: dict(y, n, starts, evaluations). known says that the first start is the end of an earlier search, which stays when no
+    other start lies below it"""
+    from .search import descent
+    _, lower, upper, steps = box(name)
+    starts = [np.clip(np.array(s, float), lower, upper).tolist() for s in starts]
+    v = mean_estimates(name, starts, pool, dB, start, partners)
+    order, found, count = [int(i) for i in np.argsort(np.where(np.isfinite(v), v, np.inf)) if np.isfinite(v[i])], None, len(starts)
+    if not order:
+        raise ValueError("the model refuses every start of " + name)
+    if known and order[0] == 0:
+        return dict(y=starts[0], n=float(v[0]), starts=[None if not np.isfinite(q) else float(q) for q in v], evaluations=count)
+    for i in order[:best]:
+        y, value, record = descent(lambda points: np.log(mean_estimates(name, points, pool, dB, start, partners)), starts[i], lower, upper, steps, rounds=rounds, report=report)
+        count += record["evaluations"]
+        if found is None or value < found[1]:
+            found = (y.tolist(), float(value))
+    return dict(y=found[0], n=float(np.exp(found[1])), starts=[None if not np.isfinite(q) else float(q) for q in v], evaluations=count)
+
+
+def levels(start="default"):
+    """the axial levels of a cloud in the lattice of this process, which hold all but one percent of the start"""
+    kT = config.STARTS[start][1] * 0.0208366 / (1e-3 * trap.axial_frequency_kHz())
+    return int(np.clip(np.ceil(4.6 * kT) + 1, 16, 24))
+
+
+def cloud(units, key, name, y, k, dB=None, phase=0, error_mG=0.0, count=1100, tones=None, label="equal freedom", start="default", photons=0.0, numerics=None, partners=0.0):
+    """the moving cloud of count atoms, number k, at the settings y, or with the frozen tones of another lattice (thawed), kept in the folder units. photons scales the rate of the photons of the lattice, and numerics changes the
+    radii and the time step of core.ensemble.FAST_TENSOR. partners is the mean number of atoms that share the site, with which the atom collides (core.collisions)"""
+    from .collisions import Partners
+    from .lattices import Serial
+    kept = max(levels(start), SHARED_LEVELS) if partners else levels(start)
+
+    def compute():
+        p, x = point(name, y, dB, phase, error_mG)
+        if error_mG:
+            p.secular = False                                      # as in estimate()
+        if tones is not None:
+            thawed(p, tones)
+        if photons:
+            p.lattice_photons = float(photons)
+        if partners:
+            p.partners = Partners(partners, config.STARTS[start][0])
+        s = EN.evaluate(p, [x], count, label + " %d" % k, Serial(), state=home(name), start=start, numerics=dict(EN.FAST_TENSOR, batch=10 * count, levels=kept, **(numerics or {})))[0]
+        return dict({n: float(s[n]) for n in ("n_window", "sem_window", "n_10ms", "lost_10ms", "P0", "photons")}, home=float(s["ground"]["%d,%+d" % home(name)]["pop"]), n_t=[float(v) for v in s["n_t"]], times_us=[float(v) for v in s["times_us"]])
+    return keep.unit(units, key, [name, [float(q) for q in y], dB, phase, error_mG, count, k, tones, start, photons, levels(start), config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W, config.MODE_RADIUS_UM] + ([numerics] if numerics else []) + ([partners, kept] if partners else []), compute)
+
+
+def frozen(name, y, dB=None, phase=0):
+    """the tones of the configuration in the lattice of this process, as numbers: their frequencies from the free atom, their powers and polarizations, and the further numbers of its settings, the field among them"""
+    p, x = point(name, y, dB, phase)
+    s = p.settings(x)
+    tones = [asdict(t) for t in s.tones(p.model_at(s.B_G))[0]]
+    for t in tones:
+        for k, v in t.items():
+            if isinstance(v, complex):
+                t[k] = ["complex", v.real, v.imag]
+    numbers = {f.name: getattr(s, f.name) for f in fields(s) if isinstance(getattr(s, f.name), (int, float, np.floating))}
+    return dict(tones=tones, tilted=hasattr(s, "tilt"), numbers={k: float(v) for k, v in numbers.items()})
+
+
+def thawed(p, data):
+    """gives the problem p the tones of frozen(), whatever the lattice of this process shifts"""
+    back = lambda v: complex(v[1], v[2]) if isinstance(v, (list, tuple)) and len(v) == 3 and v[0] == "complex" else v
+    fixed, n = tuple(d1.Tone(**{k: back(v) for k, v in t.items()}) for t in data["tones"]), data["numbers"]
+    s = d1.FixedTones(*[n[k] for k in ("Delta_MHz", "placement", "ratio", "delta_eff_kHz", "aom_MHz", "R", "B_G")], fixed)
+    if data["tilted"]:
+        s = ST.TiltedTones(**{f.name: getattr(s, f.name) for f in fields(s)}, tilt=n["tilt"])
+    p.settings = lambda x: s
+    p.altered = [float(v) for t in fixed for v in (t.f_MHz, t.rabi0_MHz)]
+    return p
+
+
+def frozen_estimate(job):
+    """the estimate for the job (name, y, frozen tones), with the tones held in the lattice of this process"""
+    name, y, tones = job
+    try:
+        p, x = point(name, y)
+        saved = p.settings
+        try:
+            return min(float(LR.Estimate(thawed(p, tones), x, **FINE).mean()), 5.0)
+        finally:
+            p.settings = saved
+    except (ValueError, np.linalg.LinAlgError):
+        return np.nan

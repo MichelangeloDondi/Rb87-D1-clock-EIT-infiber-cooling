@@ -18,7 +18,7 @@ H = A \mathbf{I}\cdot\mathbf{J} + B_\mathrm{hfs} Q + \mu_B B (g_J J_z + g_I I_z)
 
 Here A and B_hfs are the magnetic-dipole and electric-quadrupole constants, Q is the quadrupole operator of [1], and B is the field along the fiber axis z. U is the depth of the lattice at the atom and α_g the polarizability of the ground state. The lattice light is linearly polarized along x, across the fiber. The atomic data are those of [`core/constants.py`](../../core/constants.py). The code diagonalizes Eq. (11.1) at every field and depth ([`core/structure.py`](../../core/structure.py)).
 
-The tensor term holds J_x², which couples m_J to m_J ± 2. Near zero field the excited eigenstates therefore mix sublevels whose m_F differ by two. At <!--v:low_B-->60<!--/v--> mG an eigenstate of the whole Hamiltonian overlaps its counterpart with the diagonal term by as little as <!--v:overlap_low-->32<!--/v--> percent. At <!--v:high_B-->23<!--/v--> G the Zeeman splitting wins, and the overlap is at least <!--v:overlap_high-->97<!--/v--> percent.
+The tensor term holds J_x², which couples m_J to m_J ± 2. Near zero field the excited eigenstates therefore mix sublevels whose m_F differ by two. At <!--v:low_B-->60<!--/v--> mG an eigenstate of the whole Hamiltonian overlaps its counterpart with the diagonal term by as little as <!--v:overlap_low-->32<!--/v--> percent. At <!--v:high_B-->23<!--/v--> G the Zeeman splitting is the larger one, and the overlap is at least <!--v:overlap_high-->97<!--/v--> percent.
 
 ## B. The two models
 

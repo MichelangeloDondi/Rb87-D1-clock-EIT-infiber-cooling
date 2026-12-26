@@ -303,22 +303,36 @@ def cloud(job):
     return dict({k: s[k] for k in ("n_window", "sem_window", "n_10ms", "sem", "lost_10ms", "P0", "photons", "times_us", "n_t", "sem_t")}, home=s["ground"]["%d,%+d" % scheme.probe]["pop"])
 
 
-def spread(clouds):
-    """the standard deviation of <n> of one cloud over its mean, from the lists of clouds with atoms of their own in clouds, one list for each condition or part of it"""
-    n = [np.array([c["n_window"] for c in part]) for part in clouds if len(part) > 1]
+def joined(parts, clouds):
+    """<n> of each sample of a condition: the weighted sum over its parts of the clouds with one number. These clouds hold the same atoms and random numbers in every part, so that together they are one sample"""
+    return np.array([q[2] for q in parts]) @ np.array([[c["n_window"] for c in part] for part in clouds])
+
+
+def spread(samples):
+    """the standard deviation of <n> of one sample over its mean, from lists of samples (joined), one list for each condition"""
+    n = [np.asarray(v, float) for v in samples if len(v) > 1]
     return float(np.sqrt(sum(np.sum((v / v.mean() - 1) ** 2) for v in n) / sum(len(v) - 1 for v in n)))
+
+
+def alike(conditions):
+    """the spread of one sample of conditions with the same number of parts, from pairs (parts, clouds): that of the samples (joined), and at least that of parts whose clouds are independent, since a few samples can agree by chance"""
+    n = [np.array([np.mean([c["n_window"] for c in part]) for part in clouds]) * [q[2] for q in parts] for parts, clouds in conditions]
+    single = spread([[c["n_window"] for c in part] for _, clouds in conditions for part in clouds])
+    return max(spread([joined(*q) for q in conditions]), single * float(np.mean([np.sqrt(np.sum(v ** 2)) / v.sum() for v in n])))
 
 
 def mean_cloud(parts, clouds, relative=None):
     """the weighted mean over the parts of a condition, each a cloud or a list of clouds with atoms of their own, with the error of <n>. A few hot atoms carry much of a low <n>, so that the strata of one
-    cloud understate its error. With several clouds the error follows from their spread relative to <n>, taken as the same for every part. relative gives it from more conditions, since two clouds alone say little"""
+    cloud understate its error. With several clouds the error follows from the spread of the samples (joined) relative to <n>. relative gives this spread from more conditions with the same number of parts (alike), since
+    two samples alone say little. The clouds of many parts average one another in part, so that the samples of an impure or scattered condition spread less than those of a steady one.
+    With one cloud for each part the errors of the parts add up, an upper limit for clouds that share their atoms"""
     clouds = [c if isinstance(c, list) else [c] for c in clouds]
     w, mean = np.array([q[2] for q in parts]), lambda k: np.array([np.mean([c[k] for c in part], axis=0) for part in clouds])
     out = {k: float(w @ mean(k)) for k in ("n_window", "n_10ms", "lost_10ms", "P0", "photons", "home")}
     if min(len(part) for part in clouds) > 1:
-        relative = spread(clouds) if relative is None else relative
-        error = [relative * n / np.sqrt(len(part)) for n, part in zip(mean("n_window"), clouds)]
-        out["spread"] = relative
+        n = joined(parts, clouds)
+        out["spread"] = relative = alike([(parts, clouds)]) if relative is None else relative
+        error = relative * n.mean() / np.sqrt(len(n))
     else:
-        error = [part[0]["sem_window"] for part in clouds]
-    return dict(out, sem_window=float(np.sqrt(np.sum((w * error) ** 2))), clouds=sum(len(part) for part in clouds), times_us=clouds[0][0]["times_us"], n_t=(w @ mean("n_t")).tolist())
+        error = w @ [part[0]["sem_window"] for part in clouds]
+    return dict(out, sem_window=float(error), clouds=sum(len(part) for part in clouds), times_us=clouds[0][0]["times_us"], n_t=(w @ mean("n_t")).tolist())

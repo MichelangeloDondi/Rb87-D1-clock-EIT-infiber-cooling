@@ -22,7 +22,7 @@ The start is the cloud after 10 ms of cooling in the model of Part IV, atom by a
 
 ## Experimental decision
 
-Whether the axial ground state is the best start for an interferometer in the fiber, and which expansion time and potential it needs. The test is the axial velocity spread. It is read from the width of velocity-selective Raman transitions. The counter-propagating cooling beams drive them with the momentum 2ħk. The cost is the source of the kick.
+Whether the axial ground state is the best start for an interferometer in the fiber, and which expansion time and potential it needs. The test is the axial velocity spread. It is read from the width of velocity-selective Raman transitions. The counter-propagating cooling beams drive them with the momentum 2ħk. It takes a source of the kick.
 
 ## References
 

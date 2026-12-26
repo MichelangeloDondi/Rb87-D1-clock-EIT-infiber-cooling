@@ -245,7 +245,7 @@ def spectra():
     A = O.load(RESULTS, "design.json")["budget"]["pulse_area"]
     found = {(line, name): q for line, name, q in final_clouds()}
     names = ["before"] + ["%s, %s" % k for k in SPECTRA]
-    states = [before()] + [joint_cloud(found[k]["joint"]) for k in SPECTRA]
+    states = [before()] + [joint_cloud(found[k]["joint"], smooth=True) for k in SPECTRA]
     parts = np.array_split(SCAN_KHZ, 4)
     with Pool(WORKERS) as pool:
         res = pool.map(_transfer, [(s, A, d) for s in states for d in parts], chunksize=1)

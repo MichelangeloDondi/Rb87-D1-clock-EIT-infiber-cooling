@@ -5,232 +5,232 @@
    {
     "kind": "none",
     "value": 0.0,
-    "n_window": 0.0015127876893240993,
-    "sem_window": 0.00027963822780591093
+    "n_window": 0.0012573106975676306,
+    "sem_window": 0.00019925626978878238
    },
    {
     "kind": "extinction ratio (dB)",
     "value": 25.0,
-    "n_window": 0.0015955743362341672,
-    "sem_window": 0.00010536032292788625
+    "n_window": 0.0017958662955121676,
+    "sem_window": 8.497280292074049e-05
    },
    {
     "kind": "extinction ratio (dB)",
     "value": 20.0,
-    "n_window": 0.0028756353432353512,
-    "sem_window": 0.00028354312515335576
+    "n_window": 0.003229547674700649,
+    "sem_window": 0.00011032795913737411
    },
    {
     "kind": "extinction ratio (dB)",
     "value": 15.0,
-    "n_window": 0.007676555592456754,
-    "sem_window": 0.0008145810287334584
+    "n_window": 0.008370657377570298,
+    "sem_window": 0.00028570386580253356
    },
    {
     "kind": "extinction ratio (dB)",
     "value": 10.0,
-    "n_window": 0.021250353032981263,
-    "sem_window": 0.001116153211221867
+    "n_window": 0.024089535140537095,
+    "sem_window": 0.0005926376061765132
    },
    {
     "kind": "field (mG)",
     "value": -50.0,
-    "n_window": 0.008613786419787528,
-    "sem_window": 0.0003224470165946355
+    "n_window": 0.008439574416831186,
+    "sem_window": 0.000347206314134566
    },
    {
     "kind": "field (mG)",
     "value": -20.0,
-    "n_window": 0.0013489579534786524,
-    "sem_window": 5.798845605134981e-05
+    "n_window": 0.0014062111976508192,
+    "sem_window": 0.00013104368887187782
    },
    {
     "kind": "field (mG)",
     "value": -10.0,
-    "n_window": 0.0014425888169901486,
-    "sem_window": 0.00025246157960959436
+    "n_window": 0.0011064812932558802,
+    "sem_window": 0.00011627764386514143
    },
    {
     "kind": "field (mG)",
     "value": 10.0,
-    "n_window": 0.0014998461576896066,
-    "sem_window": 0.0002523303923124165
+    "n_window": 0.0014034876096858068,
+    "sem_window": 0.00023336590498412288
    },
    {
     "kind": "field (mG)",
     "value": 20.0,
-    "n_window": 0.0012976398887776916,
-    "sem_window": 0.00012024542286825883
+    "n_window": 0.001231201347078922,
+    "sem_window": 0.00010256188625587664
    },
    {
     "kind": "field (mG)",
     "value": 50.0,
-    "n_window": 0.0033810185863465754,
-    "sem_window": 0.0002076406198691178
+    "n_window": 0.003655871804882228,
+    "sem_window": 0.00024116233416234206
    },
    {
     "kind": "Rabi frequency (percent)",
     "value": -20.0,
-    "n_window": 0.0014925020687355387,
-    "sem_window": 0.0001295335997362156
+    "n_window": 0.0015099364537313322,
+    "sem_window": 0.00011881804031912616
    },
    {
     "kind": "Rabi frequency (percent)",
     "value": -10.0,
-    "n_window": 0.0017621359053166328,
-    "sem_window": 0.000199924229244931
+    "n_window": 0.001538569528889862,
+    "sem_window": 0.0002730539865056089
    },
    {
     "kind": "Rabi frequency (percent)",
     "value": 10.0,
-    "n_window": 0.0012565806669133255,
-    "sem_window": 0.00017392757789958947
+    "n_window": 0.00108815696204679,
+    "sem_window": 8.584641721963977e-05
    },
    {
     "kind": "Rabi frequency (percent)",
     "value": 20.0,
-    "n_window": 0.0017613491876453165,
-    "sem_window": 0.00012245383252728435
+    "n_window": 0.0015739388875994549,
+    "sem_window": 7.499662089676672e-05
    },
    {
     "kind": "extinction ratio of the tone on F = 1 (dB)",
     "value": 20.0,
-    "n_window": 0.002476522436835947,
-    "sem_window": 3.9843690931838406e-05
+    "n_window": 0.0029418098295401927,
+    "sem_window": 8.371783082400898e-05
    },
    {
     "kind": "extinction ratio of the tones on F = 2 (dB)",
     "value": 20.0,
-    "n_window": 0.0011788483203943874,
-    "sem_window": 6.532432213020595e-05
+    "n_window": 0.0011812980935804749,
+    "sem_window": 7.693621461949107e-05
    },
    {
     "kind": "update time of the pulse (us)",
     "value": 1.0,
-    "n_window": 0.001262348115697454,
-    "sem_window": 0.00011926530062788328
+    "n_window": 0.0011270509899619467,
+    "sem_window": 0.00011171835679127547
    },
    {
     "kind": "update time of the pulse (us)",
     "value": 2.0,
-    "n_window": 0.00956275012897325,
-    "sem_window": 0.00020503110676295944
+    "n_window": 0.009199862381557415,
+    "sem_window": 0.000246240467184564
    }
   ],
   "swept": [
    {
     "kind": "none",
     "value": 0.0,
-    "n_window": 0.0012333460904803283,
-    "sem_window": 0.0002010623833062697
+    "n_window": 0.001384341517837305,
+    "sem_window": 0.00020925516503233878
    },
    {
     "kind": "extinction ratio (dB)",
     "value": 25.0,
-    "n_window": 0.002038751018131684,
-    "sem_window": 0.0003236466902487914
+    "n_window": 0.0019420952660005,
+    "sem_window": 0.00011824570655050051
    },
    {
     "kind": "extinction ratio (dB)",
     "value": 20.0,
-    "n_window": 0.0029748738194392654,
-    "sem_window": 0.00024168727474504202
+    "n_window": 0.0033220415971028316,
+    "sem_window": 0.00011155540582481967
    },
    {
     "kind": "extinction ratio (dB)",
     "value": 15.0,
-    "n_window": 0.008068502399415294,
-    "sem_window": 0.00065990576173368
+    "n_window": 0.008567788455181847,
+    "sem_window": 0.0006486405582473339
    },
    {
     "kind": "extinction ratio (dB)",
     "value": 10.0,
-    "n_window": 0.021554623939364782,
-    "sem_window": 0.0005614014648719993
+    "n_window": 0.024448088083146285,
+    "sem_window": 0.00040140847609100117
    },
    {
     "kind": "field (mG)",
     "value": -50.0,
-    "n_window": 0.0027767369913153424,
-    "sem_window": 0.0001219856380308925
+    "n_window": 0.00275880637588145,
+    "sem_window": 0.00020797904471884184
    },
    {
     "kind": "field (mG)",
     "value": -20.0,
-    "n_window": 0.0015793464772777116,
-    "sem_window": 8.277617837147125e-05
+    "n_window": 0.0014673345354036414,
+    "sem_window": 9.84983922184231e-05
    },
    {
     "kind": "field (mG)",
     "value": -10.0,
-    "n_window": 0.0012953078084081845,
-    "sem_window": 6.366734743536109e-05
+    "n_window": 0.0012350930928131847,
+    "sem_window": 9.499665566273433e-05
    },
    {
     "kind": "field (mG)",
     "value": 10.0,
-    "n_window": 0.0013996943969061175,
-    "sem_window": 0.00017941006857873364
+    "n_window": 0.0013461981869929485,
+    "sem_window": 0.00017053333395139218
    },
    {
     "kind": "field (mG)",
     "value": 20.0,
-    "n_window": 0.0016979867220961282,
-    "sem_window": 0.00022797160134987524
+    "n_window": 0.0014978258350435898,
+    "sem_window": 0.0001574491724609403
    },
    {
     "kind": "field (mG)",
     "value": 50.0,
-    "n_window": 0.05733395190039018,
-    "sem_window": 0.0019470697851263665
+    "n_window": 0.058403892747850274,
+    "sem_window": 0.0018769657203101845
    },
    {
     "kind": "Rabi frequency (percent)",
     "value": -20.0,
-    "n_window": 0.0014197780827957546,
-    "sem_window": 6.943857112905066e-05
+    "n_window": 0.001200962251478773,
+    "sem_window": 4.2069028865028714e-05
    },
    {
     "kind": "Rabi frequency (percent)",
     "value": -10.0,
-    "n_window": 0.0013859835119812206,
-    "sem_window": 0.00010762061069873933
+    "n_window": 0.001113871137431696,
+    "sem_window": 4.408299830734331e-05
    },
    {
     "kind": "Rabi frequency (percent)",
     "value": 10.0,
-    "n_window": 0.0014852413739003714,
-    "sem_window": 0.00016896028953552612
+    "n_window": 0.0013818409855656216,
+    "sem_window": 0.00011899435361893502
    },
    {
     "kind": "Rabi frequency (percent)",
     "value": 20.0,
-    "n_window": 0.0017419865817065777,
-    "sem_window": 0.00020377222276485326
+    "n_window": 0.0012279694792375869,
+    "sem_window": 8.341237708816838e-05
    },
    {
     "kind": "extinction ratio of the tone on F = 1 (dB)",
     "value": 20.0,
-    "n_window": 0.0031182987083632845,
-    "sem_window": 8.793297579794283e-05
+    "n_window": 0.0031693245252874995,
+    "sem_window": 9.544941163921639e-05
    },
    {
     "kind": "extinction ratio of the tones on F = 2 (dB)",
     "value": 20.0,
-    "n_window": 0.0013446915657490985,
-    "sem_window": 0.00018124803071438086
+    "n_window": 0.001294820960640211,
+    "sem_window": 0.0001310075151582846
    },
    {
     "kind": "update time of the pulse (us)",
     "value": 1.0,
-    "n_window": 0.0014897462261232912,
-    "sem_window": 0.00017001187593529928
+    "n_window": 0.001230913239242355,
+    "sem_window": 0.00011587651835498789
    },
    {
     "kind": "update time of the pulse (us)",
     "value": 2.0,
-    "n_window": 0.0038143695067621923,
-    "sem_window": 0.0003734187726603692
+    "n_window": 0.0039312112726425,
+    "sem_window": 4.6272659814307615e-05
    }
   ]
  }

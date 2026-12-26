@@ -4,7 +4,7 @@
 [← 18. Initial temperature and a second drive tone](../18_initial_temperature/README.md) · [19. Light in two guided modes](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [20. Loading and transport →](../20_transport/README.md)
 <!-- end nav -->
 
-## A. The settings searched in two modes
+## A. The settings optimized in two modes
 
 <!-- begin settings -->
 | Cloud | Δ/2π (MHz) | Ω_p/Ω_c | ε/2π (kHz) | δ_eff/2π (kHz) | B (G) |

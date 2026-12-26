@@ -27,7 +27,7 @@ Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->0.4<!--
 <!-- begin routes -->
 ![Independent numerical routes](images/figV2_routes.png)
 
-*__Fig. V3.2. Independent numerical routes.__ The relative change of ⟨n⟩ after 10 ms with 16 instead of 8 Gauss–Legendre nodes of the emission pattern and with a Krylov space of 36 instead of 24 vectors. The relative change of the stationary ⟨n⟩ with 29 instead of 20 axial levels. The changes are shown at the optimum of each initial temperature, on a logarithmic scale.*
+*__Fig. V3.2. Independent numerical routes.__ The relative change of ⟨n⟩ after 10 ms with 16 in place of 8 Gauss–Legendre nodes of the emission pattern and with a Krylov space of 36 in place of 24 vectors. The relative change of the stationary ⟨n⟩ with 29 in place of 20 axial levels. The changes are shown at the optimum of each initial temperature, on a logarithmic scale.*
 <!-- end routes -->
 
 The largest relative change of a route is below <!--v:routes_largest-->7 × 10⁻⁵<!--/v-->. [`checks.py`](checks.py) also recomputes ⟨n⟩ after 10 ms at the stored settings of the optimum for 200/30 µK, and requires agreement with the stored value within 10⁻⁶.

@@ -287,12 +287,12 @@ def validation_content(opt, v, split=False):
     d = v["dense"]["n_10ms"]
     routes = "\n".join([
         "| check | result |", "|---|---|",
-        "| emission pattern with 16 instead of 8 Gauss–Legendre nodes | relative change %s of ⟨n⟩ after 10 ms and %s of the stationary "
+        "| emission pattern with 16 in place of 8 Gauss–Legendre nodes | relative change %s of ⟨n⟩ after 10 ms and %s of the stationary "
         "⟨n⟩ |" % (sci(rel(v["nodes"]["n_10ms"], opt["n_10ms"]), 1), sci(rel(v["nodes"]["n_ss"], opt["n_ss"]), 1)),
-        "| %s an equal mixture of \\|g₁⟩ and \\|g₂⟩ instead of \\|g₁⟩ | ⟨n⟩ after 10 ms changes by %s percent |"
+        "| %s an equal mixture of \\|g₁⟩ and \\|g₂⟩ in place of \\|g₁⟩ | ⟨n⟩ after 10 ms changes by %s percent |"
         % ("initial internal state" if split else "start in", signed(100 * (v["start"]["n_10ms"] / opt["n_10ms"] - 1), 1)),
-        "| Krylov space of 36 instead of 24 vectors | relative change %s of ⟨n⟩ after 10 ms |" % sci(rel(v["krylov"]["n_10ms"], opt["n_10ms"]), 1),
-        "| stationary state from the Krylov space at N = %d instead of the direct solution at N = 20 | relative change %s |"
+        "| Krylov space of 36 in place of 24 vectors | relative change %s of ⟨n⟩ after 10 ms |" % sci(rel(v["krylov"]["n_10ms"], opt["n_10ms"]), 1),
+        "| stationary state from the Krylov space at N = %d in place of the direct solution at N = 20 | relative change %s |"
         % (kept, sci(rel(v["krylov"]["n_ss"], opt["n_ss"]), 1)),
         "| ⟨n⟩(t) from 0.1 µs to 10 ms against the exact diagonalization of the dense generator, both at N = 16 | largest relative "
         "difference %s |" % sci(max(rel(a, e) for a, e in zip(d["krylov"], d["exact"])), 1),
@@ -335,13 +335,13 @@ def manifold_validation(opt, v, quadrature=None):
     n_kept = v["N=%d" % kept]
     routes = "\n".join([
         "| check | result |", "|---|---|",
-        "| emission pattern with 16 instead of 8 Gauss–Legendre nodes | relative change %s of ⟨n⟩ after 10 ms |" % sci(rel(v["nodes"], n_kept), 1),
-        "| Krylov space of 36 instead of 24 vectors | relative change %s of ⟨n⟩ after 10 ms |" % sci(rel(v["krylov"], n_kept), 1),
-        "| stationary state at 29 instead of 20 axial levels | relative change %s of the stationary ⟨n⟩ |"
+        "| emission pattern with 16 in place of 8 Gauss–Legendre nodes | relative change %s of ⟨n⟩ after 10 ms |" % sci(rel(v["nodes"], n_kept), 1),
+        "| Krylov space of 36 in place of 24 vectors | relative change %s of ⟨n⟩ after 10 ms |" % sci(rel(v["krylov"], n_kept), 1),
+        "| stationary state at 29 in place of 20 axial levels | relative change %s of the stationary ⟨n⟩ |"
         % sci(rel(v["stationary N=29"], opt["n_ss"]), 1),
         "| recomputation of the optimum from the stored settings | agreement within 10⁻⁶ |"])
     if quadrature is not None:                 # the cloud of chapter 8: its radial quadrature with twice the radii
-        routes += ("\n| radial quadrature of the cloud with %d instead of %d radii | relative change %s of ⟨n⟩ after 10 ms and %s of the "
+        routes += ("\n| radial quadrature of the cloud with %d in place of %d radii | relative change %s of ⟨n⟩ after 10 ms and %s of the "
                    "stationary ⟨n⟩ |" % (quadrature["nodes"], quadrature["nodes_optimum"], sci(abs(quadrature["change_10ms"]), 1),
                                         sci(abs(quadrature["change_ss"]), 1)))
     values = dict(N_kept="%d" % kept, change_below=percent(100 * rel(v["N=%d" % (kept - 4)], n_kept)),
@@ -461,21 +461,17 @@ def wavelength_content(root):
         return {}
     rows = O.load(path, "searched.json")["rows"]
     tone = next(r["clouds"]["D2 tone"] for r in rows if "D2 tone" in r["clouds"])
-    return dict(tw_nm="%.0f" % rows[0]["wavelength_nm"], tw_power="%.2f" % rows[0]["power_W"], tw_tone="%.3f" % tone["n_window"])
+    return dict(tw_nm="%.0f" % rows[0]["wavelength_nm"], tw_power="%.2f" % rows[0]["power_W"])
 
 
 def lattice_content(root):
-    """the values of chapter 28 that other pages quote: of the design to build now <n> in the lattice of the study and the range of its lowest <n> at the shorter wavelengths, and how many more atoms
-    than there a lattice at 852 nm brings into the core"""
+    """the values of chapter 28 that other pages quote, those of core.lattice_maps.values with lat_ before their names, and how many more atoms than in the lattice of the study one at 852 nm brings into the core (lm_more)"""
     from . import lattice_maps as L, optimize as O
     path = os.path.join(places.folder(root, "28_lattice_map"), "results")
-    if not all(os.path.exists(os.path.join(path, name + ".json")) for name in ("lattices", "carried")):
+    if not all(os.path.exists(os.path.join(path, name + ".json")) for name in ("equal", "held", "pulses", "carried")):
         return {}
-    rows, n = O.load(path, "lattices.json")["clouds"]["D2 tone"], lambda q: L.best(q)["n_window"]
-    study = next(q for q in rows if (q["wavelength_nm"], q["power_W"]) == (1064.0, 0.5))
-    lowest = [min(n(q) for q in rows if q["wavelength_nm"] == nm) for nm in {q["wavelength_nm"] for q in rows} - {1064.0}]
     arrive = {q["wavelength_nm"]: q["captured"] * q["carried"] * q["followed"] for q in O.load(path, "carried.json")["lattices"]}
-    return dict(lm_study=two_figures(n(study)), lm_lo=two_figures(min(lowest)), lm_hi=two_figures(max(lowest)), lm_more="%.1f" % (arrive[852.0] / arrive[1064.0]))
+    return dict({"lat_" + k: v for k, v in L.values(path).items()}, lm_more="%.1f" % (arrive[852.0] / arrive[1064.0]))
 
 
 def density_content(root):
@@ -490,16 +486,12 @@ def density_content(root):
 
 
 def last_chapters_content(root):
-    """the values of chapters 25 to 27 that other pages quote: <n> of the design to build now in the lobe of an LP02 lattice and the power of its beams, <n> of the first and of the last
-    atoms of a cloud of the optical depth 100, with the atoms that the D1 line cools over those of this design, and <n> of this design in a standing wave of the control. Also those of
-    chapter 16 for a lattice lowered to 0.25 W per beam after the capture: <n> and the percentage of the atoms that stay. From chapter 30, the factor between the reading of the
+    """the values of chapters 25 to 27 that other pages quote: <n> of the clock pair in the lobe of an LP02 lattice and in the LP01 lattice of the study with the light optimized in both, and the power of the beams in LP02, <n> of the first and of the last
+    atoms of a cloud of the optical depth 100, with the atoms that the D1 line cools over those of this design, and <n> of this design in a standing wave of the control. From chapter 30, the factor between the reading of the
     Raman pulse after the clean-up and <n> of all the atoms of the design to build now, over the extinction ratios of at least 20 dB"""
     from . import optimize as O
-    v, path = {}, os.path.join(places.folder(root, "16_light_powers"), "results") if "16_light_powers" in places.numbered(root) else ""
-    if os.path.exists(os.path.join(path, "lowered.json")):
-        q = next(r for r in O.load(path, "lowered.json")["rows"] if (r["start"], r["power_W"]) == ("default", 0.25))
-        v.update(lw_n=two_figures(q["cloud"]["n_window"]), lw_stay="%.0f" % (100 * q["stay"]))
-    for chapter, take in (("25_lp02_lattice", lambda q: dict(lo_n="%.3f" % q["n_window"], lo_W="%.2f" % q["power_W"])),
+    v = {}
+    for chapter, take in (("25_lp02_lattice", lambda q: dict(lo_n="%.3f" % q["n_window"], lo_study="%.3f" % q["study"], lo_W="%.2f" % q["power_W"])),
                           ("26_optical_depth", lambda q: dict(od_first=two_figures(q["first"]), od_last=two_figures(q["last"]), od_more="%.0f" % q["more_d1"])),
                           ("27_dark_states", lambda q: dict(sw_1=two_figures(q["standing"]["1"]), sw_01=two_figures(q["standing"]["0.1"])))):
         path = os.path.join(places.folder(root, chapter), "results") if chapter in places.numbered(root) else ""
@@ -525,23 +517,56 @@ def best_content(root):
         heavy["free_%s_%s" % (line.lower(), kind)] = plain(q["n"])
     if "free_d2_clock" in heavy:
         heavy["free_lines"] = two_figures(next(r["n_window"] for r in read("32_free_tones", "freedoms.json")["lines"] if r["name"] == "every line but the F = 1 repumper"))
-    if "37_best_scheme" in places.numbered(root):                     # both methods over the conditions of chapter 37, and with the partners that an atom has in a cloud of 1e4 atoms
+    if "37_best_scheme" in places.numbered(root):                     # both methods over the conditions of chapter 37, and with the partners that an atom has in clouds of 1e4 and of 1e5 atoms
         q = read("37_best_scheme", "headline.json")
         heavy.update(pulses_one=plain(q["n_10ms"]), shared_end=plain(q["shared"]["end"]), shared_stretched=plain(q["shared"]["D2 stretched"]))
-        for name, ratio in (("pulses", q["shared"]["end"] / q["n_10ms"]), ("eit", q["shared"]["D2 stretched"] / overview.best_free(root)["D2", "stretched"]["n"])):
-            heavy["collisions_" + name] = "%.0f" % ratio if ratio >= 5 else "%.1f" % ratio
+        heavy.update({"many_" + tag: plain(q["many"][name]) for tag, name in (("end", "end"), ("stretched", "D2 stretched")) if name in q.get("many", {})})
         r = next(r for r in read("37_best_scheme", "after.json")["rows"] if r["case"] == "modulators" and r["eit_us"] == 1e4)
         heavy.update(then_before=two_figures(r["n"][0]), then_after=plain(r["n"][r["times_us"].index(200.0)]))
-    own = overview.best_own(root)
-    if own:                                                           # the stretched pair with settings searched for impure light (chapter 17), and the clock pair in the same light
-        clock = {r["extinction_dB"]: r["n_window"] for r in read("17_stretched_pair", "own.json")["pairs"]["D2 clock"]}
-        heavy.update(own_pair_20=plain(own["impure"]), own_pair_10=plain(own["worst"]), own_clock_10=two_figures(clock[10.0]), own_clock_20=two_figures(clock[20.0]))
-        if "32_free_tones" in places.numbered(root):                  # what the free tones gain at 10 dB for each pair
-            free = {kind: next(r["n_window"] for case, rows in read("32_free_tones", "clouds.json")["87"].items() if case.startswith("D2 " + kind) for r in rows
-                               if (r["start"], r["extinction_dB"], r["scatter_mG"]) == ("default", 10.0, 0.0)) for kind in ("clock", "stretched")}
-            heavy.update(free_clock_10=two_figures(free["clock"]), free_pair_10=plain(free["stretched"]))
-    return dict(heavy, best_tone="%.3f" % n["D2 tone"], best_d2_pair="%.3f" % n["D2 stretched"], best_d1="%.3f" % n["D1"], best_later="%.3f" % n["D1 laser"], best_d1_pair="%.3f" % n["D1 stretched"],
-                best_other="%.3f" % read("22_trapping_wavelength", "headline.json")["n_10ms"], best_field_d1="%.0f" % abs(read("17_stretched_pair", "final.json")["pairs"]["along"]["x"][6]))
+    return dict(heavy, best_tone="%.3f" % n["D2 tone"], best_d1="%.3f" % n["D1"])
+
+
+def alike_content(root):
+    """<n> of the configurations of core.optima with every setting optimized at each extinction ratio (chapter 14): eq_LINE_PAIR_LIGHT_RATIO, such as eq_d2_clock_eom_pure, with the frequency of the acousto-optic modulator of the
+    clock pair of the D2 line (MHz) and the field of its stretched pair (G) in the light of one EOM"""
+    from . import optimize as O
+    path = os.path.join(places.folder(root, "14_polarization"), "results") if "14_polarization" in places.numbered(root) else ""
+    if not os.path.exists(os.path.join(path, "equal.json")):
+        return {}
+    v = {}
+    for r in O.load(path, "equal.json")["rows"]:
+        head, light = r["name"].split(", ")
+        v["eq_%s_%s_%s" % (head.replace(" ", "_").lower(), light.lower(), "pure" if r["extinction_dB"] is None else "%g" % r["extinction_dB"])] = plain(r["n_window"])
+        if r["extinction_dB"] is None and r["name"] == "D2 clock, EOM":
+            v["eq_aom"] = "%.0f" % (0.5 * abs(r["y"][4]))
+        if r["extinction_dB"] is None and r["name"] == "D2 stretched, EOM":
+            v["eq_field"] = "%.0f" % abs(r["y"][5])
+    n = {(r["name"], r["extinction_dB"]): r["n_window"] for r in O.load(path, "equal.json")["rows"]}
+    v.update({"eq_ratio_" + ("pure" if dB is None else "%g" % dB): "%.1f" % (n["D2 clock, EOM", dB] / n["D2 stretched, EOM", dB]) for dB in (None, 20.0, 10.0) if ("D2 clock, EOM", dB) in n and ("D2 stretched, EOM", dB) in n})
+    from . import overview
+    if os.path.exists(os.path.join(path, "occupied.json")):       # in pure light with 1.4 and 14 partners in a site, of optimized light: oc_LINE_PAIR_LIGHT_PARTNERS, and oc_now_PARTNERS of the design to build now
+        for name, rows in overview.occupied(root).items():
+            v.update({"oc_%s_%g" % ("now" if name.startswith("design") else name.replace(", ", "_").replace(" ", "_").replace("'", "").lower(), n): plain(r["n_window"]) for n, r in rows.items()})
+    v.update(wave_content(root))
+    return v
+
+
+def wave_content(root):
+    """<n> from 7 to 10 ms of the clouds of chapter 14 whose whole motion is a wave function, wave_LINE_PAIR_LIGHT, and on the classical orbits of the same atoms, orbit_LINE_PAIR_LIGHT, with their errors, the number of these
+    atoms and the largest difference of the two in its standard error"""
+    from . import optimize as O
+    path, v = os.path.join(places.folder(root, "14_polarization"), "results"), {}
+    if not os.path.exists(os.path.join(path, "waves.json")):
+        return v
+    rows = {n: r for n, r in O.load(path, "waves.json")["configurations"].items() if "waves" in r}
+    for name, r in rows.items():
+        for kind, key in (("waves", "wave"), ("orbits", "orbit")):
+            n, e = (r[kind][k] for k in ("n_window", "sem_window"))
+            v["%s_%s" % (key, name.replace(", ", "_").replace(" ", "_").lower())] = "%.4f ± %.4f" % (n, e) if n < 0.0095 else "%.3f ± %.3f" % (n, e)
+    if rows:
+        v.update(wave_atoms="%d" % min(r["atoms"] for r in rows.values()),
+                 wave_off="%.1f" % max(abs(r["waves"]["n_window"] - r["orbits"]["n_window"]) / np.hypot(r["waves"]["sem_window"], r["orbits"]["sem_window"]) for r in rows.values()))
+    return v
 
 
 def purity_clouds(root):
@@ -626,7 +651,8 @@ def design_content(root):
                   cross_iso="%.0f" % noise_crossing(field7, opt7["n_10ms"], high["n_10ms"], "isotropic"))
     if os.path.exists(os.path.join(results, "highfield.json")):         # its tolerance with the tones held, and the field reversed
         values.update({k: v for k, v in highfield_values(O.load(results, "highfield.json")).items() if k in ("hf_axial10", "hf_rel10")})
-    values.update({k: v for k, v in designs_content(root).items() if k in ("design_now", "design_later")}, **configurations_content(root), **wavelength_content(root))   # the choice of the line (Transition)
+    values.update({k: v for k, v in designs_content(root).items() if k in ("design_now", "design_later")}, **wavelength_content(root),
+                  **{k: v for k, v in alike_content(root).items() if k in ("eq_d2_clock_eom_pure", "eq_d1_clock_eom_pure", "eq_d2_clock_aoms_pure", "eq_d1_clock_aoms_pure")})   # the choice of the line (Transition)
     sb = O.load(results, "sidebands.json")           # the sidebands of the electro-optic modulator that the model omits (run.py sidebands)
     values.update(sb_beta="%.3f" % sb["beta"], sb_share="%.1f" % (100 * sb["omitted_power_share"]), sb_change=signed(100 * sb["change"], 2),
                   sb_raman="%.2f" % (100 * sb["raman_ratio"]))
@@ -646,7 +672,7 @@ def design_content(root):
     collide = {"thermal": trap.pair_collision_time_s(Tr, Tz), "ground": trap.pair_collision_time_s(Tr, 0.0)}
     values.update(pair_thermal="%.2f" % collide["thermal"], pair_ground="%.2f" % collide["ground"],
                   pair_factor="%.0f" % (collide["ground"] / (1e-3 * config.COOLING_TIME_MS)))
-    values.update({k: v for k, v in density_content(root).items() if k in ("dn_low", "dn_high")}, **{k: v for k, v in last_chapters_content(root).items() if k in ("lo_n", "lo_W", "sw_1")})
+    values.update({k: v for k, v in density_content(root).items() if k in ("dn_low", "dn_high")}, **{k: v for k, v in last_chapters_content(root).items() if k in ("lo_n", "lo_study", "lo_W", "sw_1")})
     tr = O.load(results, "transfer.json")           # the settings found at 200/30 uK, from the colder and the hotter start
     values.update(transfer_nc="%.2f" % O.load(results, "optimum_colder.json")["nbar_start"], transfer_c=nval(tr["colder"]),
                   transfer_nh="%.2f" % O.load(results, "optimum_hotter.json")["nbar_start"], transfer_h=nval(tr["hotter"]),
@@ -664,6 +690,8 @@ def design_content(root):
                   gravity_barrier=sci(g["barrier"], 0))
     best = best_content(root)
     values.update({k: best[k] for k in ("best_tone", "free_d2_clock", "free_lines") if k in best})
+    lattice = lattice_content(root)
+    values.update({k: lattice[k] for k in ("lat_nm_852_d2c", "lat_at_0.5_d2c", "lat_range_lo_d2c", "lat_range_hi_d2c", "lat_tol_lo_now", "lat_tol_hi_now", "lat_deep_W", "lat_deep_clock", "lat_deep_share_clock") if k in lattice})
     return {}, values
 
 
@@ -1091,9 +1119,13 @@ def root_content(root):
     return out
 
 
+OFFERED = ("eq_", "oc_", "lat_", "wave_", "orbit_", "free_")           # the values of chapters 14, 28 and 32 for every scheme, of which the pages quote a few
+
+
 def root_missing(root):
-    """the generated blocks and values of headline_content that no page of ROOT_PAGES marks"""
+    """the generated blocks and values of headline_content that no page of ROOT_PAGES marks, but for the families OFFERED, which hold every configuration"""
     blocks, values = headline_content(root)
+    values = {k: v for k, v in values.items() if not k.startswith(OFFERED)}
     marked = set()
     for page in ROOT_PAGES:
         with open(os.path.join(root, page), encoding="utf-8") as f:
@@ -1194,14 +1226,6 @@ def estimates_content(path):
     return dict(tunneling=power(q["tunneling_cut_Hz"]), lattice_photons="%.2f" % q["lattice_photons"],
                 tensor_Hz="%.0f" % q["tensor_Hz"], light_force=nval(q["light_force"]), vector_mG="%.1f" % q["vector_mG"],
                 vector_kHz="%.1f" % (q["vector_mG"] * MU_B_MHZ_PER_G))          # the vector light shift of 1 percent of circular lattice light, as a field and on the second Lambda system
-
-
-def configurations_content(root):
-    """<n> of the cloud on the D1 line with the second tone on the EOM (chapter 13)"""
-    from . import optimize as O
-    lines = O.load(os.path.join(places.folder(root, "13_second_drive"), "results"), "final.json")["lines"]
-    tone = {line: next(r for r in lines[line]["rows"] if r["name"] == "second tone on the EOM") for line in lines}
-    return dict(conf_tone_d1="(%.1f ± %.1f) × 10⁻²" % (100 * tone["D1"]["n_10ms"], 100 * tone["D1"]["sem"]))
 
 
 def designs_content(root):
@@ -1321,23 +1345,16 @@ def headline_content(root):
     path = os.path.join(places.folder(root, "15_raman_thermometry"), "results", "design.json")        # the Raman thermometry of chapter 15
     if os.path.exists(path):
         values.update({k: v for k, v in thermometry_content(path).items() if k in ("th_atoms_now", "th_clouds_now", "th_precision")})
-    path = os.path.join(places.folder(root, "16_light_powers"), "results")        # the cloud of the design with half of its returned light, searched again
+    path = os.path.join(places.folder(root, "16_light_powers"), "results")        # the cloud of the design with half of its returned light, optimized again
     if os.path.exists(os.path.join(path, "light.json")):
         design = next(q for q in O.load(os.path.join(places.folder(root, "13_second_drive"), "results"), "final.json")["lines"]["D2"]["rows"] if q["name"] == "second tone on the EOM")
         half = next(q for q in O.load(path, "light.json")["clouds"]["D2 tone"] if q["R"] == 0.25)
         values.update({"lp_%s_R25" % key: "%.0f" % (100 * (half[row]["n_window"] / design["n_window"] - 1)) for key, row in (("rise", "searched"), ("held", "held"))})
     path = os.path.join(places.folder(root, "17_stretched_pair"), "results")      # the stretched pair on the D2 line beside the design (chapter 17)
     if os.path.exists(os.path.join(path, "final.json")):
-        q = O.load(path, "final.json")["pairs"]["D2 along"]
-        design = next(r for r in O.load(os.path.join(places.folder(root, "13_second_drive"), "results"), "final.json")["lines"]["D2"]["rows"] if r["name"] == "second tone on the EOM")
-        home = q["home"]
-        values.update(st_field_D2="%.0f" % abs(q["x"][6]), st_angle_D2="%.0f" % q["x"][7],
-                      st_gain_D2="%.1f" % (design["n_window"] / home["n_window"]))
+        values["st_angle_D2"] = "%.0f" % O.load(path, "final.json")["pairs"]["D2 along"]["x"][7]
         if os.path.exists(os.path.join(path, "impure.json")):
             values["st_same_dB"] = "%.0f" % same_purity_dB(root)
-        impure = [r["n_window"] for r in O.load(path, "tolerance.json")["pairs"]["D2 along"] if r["extinction_dB"] == 20.0]
-        if "pol_n_d2_tone_20" in worth_values:
-            values["st_gain20_D2"] = "%.1f" % (float(worth_values["pol_n_d2_tone_20"]) / float(two_figures(max(impure))))
     path = os.path.join(places.folder(root, "19_guided_mode"), "results")         # the light of two guided modes (chapter 19)
     if os.path.exists(os.path.join(path, "shares.json")):
         from . import modes
@@ -1355,6 +1372,7 @@ def headline_content(root):
         percent = {n: (100 * q["change"] / q["plain"]["n_window"], 100 * q["change_sem"] / q["plain"]["n_window"]) for n, q in O.load(path, "clouds.json")["clouds"].items()}
         values.update(an_design="%s ± %.0f" % (signed(percent["D2 tone"][0], 0), percent["D2 tone"][1]), an_most="%.0f" % max(abs(c) for c, _ in percent.values()))
     values.update(lattice_content(root))
+    values.update(alike_content(root))
     path = os.path.join(root, "images", "optics.json")             # the optics of the cooling light on the axis, docs/OPTICS.md
     if os.path.exists(path):
         op_values, op_blocks = optics_content(path)
@@ -1365,8 +1383,6 @@ def headline_content(root):
         values["cloud_factor"] = factor(O.load(r10, "optimum.json")["n_10ms"] / o7["n_10ms"])
     if "38_changing_light" in places.numbered(root):
         q = O.load(os.path.join(places.folder(root, "38_changing_light"), "results"), "clouds.json")
-        if "modulators" in q:
-            values["later_modulators"] = plain(q["modulators"]["default, constant"]["n_window"])
         values.update({"program_" + k: plain(q["D2 " + k]["default, ramp"]["n_window"]) for k in ("clock", "stretched")})
     if os.path.exists(os.path.join(r7, "start_states.json")):
         ch = start_state_changes(O.load(r7, "start_states.json"))
@@ -1643,8 +1659,8 @@ def convergence_blocks(optima, validations, chapter, truncation_image, routes_im
                   % (truncation_image, chapter, numbers[0], each, _listed(["%d" % N for N in levels]), kept,
                      ", with that of the stationary ⟨n⟩ (open markers)" if stationary else ""))
     rows = rows if rows is not None else figures.manifold_routes(optima, validations)
-    routes_text = routes_text or ("The relative change of ⟨n⟩ after 10 ms with 16 instead of 8 Gauss–Legendre nodes of the emission pattern and "
-                                  "with a Krylov space of 36 instead of 24 vectors. The relative change of the stationary ⟨n⟩ with 29 instead "
+    routes_text = routes_text or ("The relative change of ⟨n⟩ after 10 ms with 16 in place of 8 Gauss–Legendre nodes of the emission pattern and "
+                                  "with a Krylov space of 36 in place of 24 vectors. The relative change of the stationary ⟨n⟩ with 29 in place "
                                   "of 20 axial levels")
     routes = ("![Independent numerical routes](../images/%s.png)\n\n*__Fig. V%d.%d. Independent numerical routes.__ %s. The changes are "
               "shown %s, on a logarithmic scale.*" % (routes_image, chapter, numbers[1], routes_text, each))
@@ -1685,9 +1701,9 @@ def table_figure_blocks(problem, results, chapter, spec):
         quad = O.load(results, "quadrature.json") if os.path.exists(os.path.join(results, "quadrature.json")) else None
         text = None
         if quad is not None:
-            text = ("The relative change of ⟨n⟩ after 10 ms with 16 instead of 8 Gauss–Legendre nodes of the emission pattern and with a "
-                    "Krylov space of 36 instead of 24 vectors. Its relative change with a radial quadrature of the cloud on %d instead of %d "
-                    "radii. The relative change of the stationary ⟨n⟩ with 29 instead of 20 axial levels" % (quad["nodes"], quad["nodes_optimum"]))
+            text = ("The relative change of ⟨n⟩ after 10 ms with 16 in place of 8 Gauss–Legendre nodes of the emission pattern and with a "
+                    "Krylov space of 36 in place of 24 vectors. Its relative change with a radial quadrature of the cloud on %d in place of %d "
+                    "radii. The relative change of the stationary ⟨n⟩ with 29 in place of 20 axial levels" % (quad["nodes"], quad["nodes_optimum"]))
         vblocks, vvalues = convergence_blocks(optima, validations, chapter, spec["truncation"], spec["routes"],
                                               rows=figures.manifold_routes(optima, validations, quad), routes_text=text)
     return blocks, vblocks, vvalues
@@ -1895,13 +1911,12 @@ def far_note(problem, results, chapter):
     d = O.load(results if own else os.path.join(places.folder(root, "07_f1_interference"), "results"), "far.json")
     full, near = d["full"], d["without_far"]
     rel = 100 * (1 - near["n_10ms"] / full["n_10ms"])
-    if own:         # the section of the chapter that gives what they cost, so the note only points to it
-        where = ("[Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) gives what they cost at the "
-                 "optimum.")
+    if own:         # the section of the chapter that gives their effect, so the note only points to it
+        where = "[Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) gives their effect at the optimum."
         return ("The rows without a letter in the table are %d couplings of the tones to the other ground hyperfine level, %s GHz from "
                 "resonance. %s" % (len(far), span, where))
     place = "At the optimum of [chapter 7](../07_f1_interference/README.md#clock-state-light-shifts-and-scattering) for one atom on the axis"
-    where = ("%s, a model without them would give ⟨n⟩ after 10 ms = %s instead of %s, %s percent less."
+    where = ("%s, a model without them would give ⟨n⟩ after 10 ms = %s in place of %s, %s percent less."
              % (place, sci(near["n_10ms"], 2), sci(full["n_10ms"], 2), percent_text(rel)))
     return ("The rows without a letter in the table are %d couplings of the tones to the other ground hyperfine level, %s GHz from "
             "resonance. %s" % (len(far), span, where))
@@ -1922,14 +1937,14 @@ def far_block(problem, results, chapter, number):
     width = o["settings"].get("narrow_width_kHz")
     outside = ""
     if abs(near["outside_10ms"] / full["outside_10ms"] - 1) > 0.05:          # where the couplings change where the atoms are
-        outside = ". That model would also leave %s of the atoms outside the clock pair after 10 ms instead of %s" % (
+        outside = ". That model would also leave %s of the atoms outside the clock pair after 10 ms in place of %s" % (
             _pct_of(near["outside_10ms"]), _pct_of(full["outside_10ms"]))
     return ("Each tone also drives the sublevels of the other ground hyperfine level, %s GHz from resonance: %d of the %d couplings of "
             "the tones (Fig. %d.%d). The dark state lies mostly in |1,−1⟩, and there these weak couplings act in two ways. They "
             "shift it: through them %s %s |1,−1⟩ by %s kHz%s. The probe must be placed with this shift. And they excite it: with "
-            "them, the eliminated couplings excite |1,−1⟩ at %s s⁻¹ instead of %s s⁻¹. Every photon scattered heats the axial motion "
+            "them, the eliminated couplings excite |1,−1⟩ at %s s⁻¹ in place of %s s⁻¹. Every photon scattered heats the axial motion "
             "and may leave the atom outside the clock pair. With the laboratory tones of the optimum held, a model that neglected them "
-            "would give ⟨n⟩ after 10 ms = %s instead of %s. This value is %s percent lower, and the stationary ⟨n⟩ is %s percent lower%s "
+            "would give ⟨n⟩ after 10 ms = %s in place of %s. This value is %s percent lower, and the stationary ⟨n⟩ is %s percent lower%s "
             "(`python run.py far`). The model keeps every coupling of every tone."
             % (far_range(problem, o), d["far_couplings"], d["couplings"], chapter, number, by, "lower" if shift[0] < 0 else "raise", "%.1f" % abs(shift[0]),
                ", against a narrow resonance %.0f kHz wide" % width if width else "", "%.0f" % full["rate_g1_per_s"],
@@ -2192,6 +2207,15 @@ def interference_block(f, second, weights, chapter, number, image, paths=False, 
     return _section("interference", "The two Λ systems", image, caption, "%s\n\n%s\n\n%s" % (first, second_par, third), short)
 
 
+def searched_fields(most_G):
+    """the lowest and the highest <n> of an atom at rest on the D1 line between 1 G and most_G, over that at the best field, with the settings optimized at every field (chapter 11), as numbers of the pages"""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "chapters", "11_d2_line", "results", "sweep.json")
+    with open(path, encoding="utf-8") as f:
+        rows = {r["B_G"]: r["n_10ms"] for r in json.load(f)["lines"]["D1"]}
+    far = [n / min(rows.values()) for B, n in rows.items() if 1.0 <= abs(B) <= most_G]
+    return "%.0f" % min(far), "%.0f" % max(far)
+
+
 def field_block(field, f, clock_field_G, chapter, number, image, split=False, table=True, f2=None):
     """the generated section on the magnetic field: the figure of core.figures.field_figure, its caption and the numbers it shows, with the
     width of the narrow resonance from the Fano profile f; with split, the two blocks field and field_text of a split page (_section). Without
@@ -2236,8 +2260,8 @@ def field_block(field, f, clock_field_G, chapter, number, image, split=False, ta
     tilted = ("at B_t = 1, 10 and 50 mG, ⟨n⟩ after 10 ms is %s, %s and %s" % (nval(transverse[1.0]), nval(transverse[10.0]), nval(transverse[50.0]))
               if tilt else None)
     if split:
-        wide = ("⟨n⟩ after 10 ms for 1 G ≤ |B| ≤ %g G is %s to %s times its value at the optimum field (Fig. %d.%da)."
-                % (steps["wide"][0], factor(min(far) / n0), factor(max(far) / n0), chapter, number))
+        wide = ("⟨n⟩ after 10 ms for 1 G ≤ |B| ≤ %g G is %s to %s times its value at the optimum field (Fig. %d.%da), with the other settings held. With the settings optimized at each field it is %s to %s times "
+                "([chapter 11](../11_d2_line/README.md#the-magnetic-field))." % (steps["wide"][0], factor(min(far) / n0), factor(max(far) / n0), chapter, number, *searched_fields(steps["wide"][0])))
         tilted = ("a transverse field of 10 mG raises ⟨n⟩ after 10 ms by %s percent, and one of 50 mG by a factor of %s"
                   % (_percent(100 * (transverse[10.0] / n0 - 1)), factor(transverse[50.0] / n0)) if tilt else None)
     caption = ("*__Fig. %d.%d. Cooling against the magnetic field.__ ⟨n⟩ after 10 ms from %s at the settings "
@@ -2522,7 +2546,7 @@ def highfield_block(problem, results, chapter, numbers, names, start_label):
           "At %s the Zeeman energy %s the detuning of the probe and the control,\n\n```math\n\\mu_B B/h = %.1f\\ \\mathrm{MHz}, \\qquad "
           "\\Delta/2\\pi = %.1f\\ \\mathrm{MHz}.\n```\n\nThe tones then lie "
           "%.0f to %.0f MHz from the transitions out of the leak sublevels and %.1f MHz from those of the clock pair. The cooling light itself "
-          "thus returns the leaked atoms. %s At 1 G neither mechanism acts, and ⟨n⟩ is %s to %s times its value at the two optima (%sa, b)."
+          "thus returns the leaked atoms. %s At 1 G neither mechanism acts, and with the other settings held ⟨n⟩ is %s to %s times its value at the two optima (%sa, b)."
           % (LEAKS_ANCHOR, field_text(s_low["B_G"]), numbers.get("fano_title", "Fano profile and the two Λ systems"), paths,
              field_text(s_high["B_G"]), match, muB, s_high["Delta_MHz"],
              min(abs(x) for x in leaks), max(abs(x) for x in leaks), D[("probe", 1, -1)], minimum,
@@ -2670,7 +2694,7 @@ def sites_block(sites, opt, chapter, number, image, previous_n=None, split=False
         r_u = _down_crossing(r, eps_u)
         at_best = uniform[int(np.argmin(n))]["n_10ms"]
         text += ("The fall of the intensity brings the resonance onto the red sideband. With the 795 nm intensity of the axis at every radius it "
-                 "%s, and the atom at r = %.1f µm reaches ⟨n⟩ = %s instead (a, b). "
+                 "%s. With the same settings the atom at r = %.1f µm then reaches ⟨n⟩ = %s (a, b). "
                  % ("stays at least %.0f kHz above the red sideband inside the cut" % eps_u.min() if r_u is None else
                     "reaches the red sideband only at r = %.1f µm" % r_u, best["r_um"], sci(at_best)))
     else:

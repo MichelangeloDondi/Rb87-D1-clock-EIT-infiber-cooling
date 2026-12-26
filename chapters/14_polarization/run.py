@@ -13,6 +13,12 @@
     python run.py search        results/search.json    rounds of a search of the settings at SEARCH_DB (core.ensemble.search_rounds) for the clouds SEARCHED
     python run.py final         results/final.json     the three designs with pure light and at SEARCH_DB, with the best power of the pump of the map and at the end of
                                                        the search
+    python run.py equal         results/equal.json     every configuration of core.optima with all its settings searched for each extinction ratio, and its clouds at each phase of the ellipse
+    python run.py families      results/equal.json     the settings of each ratio followed to every other one, with clouds where two families of settings lie close
+    python run.py component     results/component.json the estimate of the clock pair of the D1 line at its settings of 20 dB with one beam impure or none
+    python run.py occupied      results/occupied.json  the same in pure light with a few and with many atoms in each site, whose collisions heat them
+    python run.py waves         results/waves.json     three of them with the motion of every atom in all three dimensions as a wave function, beside the classical orbits across the core
+    python run.py errors        results/errors.json    the estimate of these configurations in pure light when the field errs and every tone stays
 
 Every tone, the lines of the modulator included, has the same extinction ratio: the power of its circular component over that of the opposite one. The two components
 are coherent (core.pumping.elliptical, core.d1.CoherentModel). The other settings are those of the clouds of chapters 11 and 13. The maps rank their points by the mean
@@ -30,7 +36,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
-from core import d1, ensemble as EN, keep, manifold as MF, optics as OP, optimize as O, parameters as par, pumping as PU    # noqa: E402
+from core import d1, ensemble as EN, free as F, keep, manifold as MF, optics as OP, optimize as O, parameters as par, pumping as PU    # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 RESULTS = os.path.join(HERE, "results")
@@ -204,7 +210,7 @@ def follow(name, rows, count, campaign, pool):
     res, out = iter(EN.evaluate(None, points, count, campaign, pool, numerics=NUMERICS[line])), []
     for r, angles in zip(rows, each):
         s = [short(next(res)) for _ in angles]
-        q = dict(s[0], **{k: float(np.mean([a[k] for a in s])) for k in MEANS}, **{k: float(np.sqrt(np.mean([a[k] ** 2 for a in s]) / len(s))) for k in ("sem", "sem_window")})
+        q = dict(s[0], **{k: float(np.mean([a[k] for a in s])) for k in MEANS}, **{k: float(np.mean([a[k] for a in s])) for k in ("sem", "sem_window")})          # the angles hold the same atoms: the mean of their errors is an upper limit
         out.append(dict(r, **q, by_angles=[dict(angles_deg=a, n_window=b["n_window"], sem_window=b["sem_window"]) for a, b in zip(angles, s)]))
     return out
 
@@ -326,7 +332,268 @@ def store(name, count, out):
     O.save(RESULTS, name, dict(count=count, lines=dict(sorted({**before, **out}.items()))))
 
 
-STAGES = dict(axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
+EQUAL_DB, EQUAL_CLOUDS = (None, 20.0, 15.0, 10.0), 6               # of the stage equal, with twice as many clouds in pure light, whose spread gives the error: a few hot atoms carry much of <n>
+
+
+def _equal_cloud(job):
+    from core import optima as OPT
+    key, name, y, k, db, phase = job
+    return OPT.cloud(UNITS, key, name, y, k, dB=db, phase=phase)
+
+
+def _equal_clouds(pool, keys, name, found):
+    """the row of results/equal.json for the settings found at each ratio, from the clouds of both phases of the ellipse. keys names the stored parts, and every stage follows the same atoms with the same random numbers"""
+    said, rows = lambda db: "pure" if db is None else "%g" % db, {}
+    jobs = [("%s_%s_%d_%d" % (keys, said(db), phase, k), name, q["y"], k, db, phase) for db, q in found.items() for phase in ((0,) if db is None else (0, 1)) for k in range(EQUAL_CLOUDS * (2 if db is None else 1))]
+    got = pool.map(_equal_cloud, jobs, chunksize=1)
+    for db, q in found.items():
+        c = [[g for g, j in zip(got, jobs) if j[4] == db and j[5] == phase] for phase in ((0,) if db is None else (0, 1))]
+        n = [np.array([v["n_window"] for v in part]) for part in c]
+        every = [v for part in c for v in part]
+        rows[name, db] = dict(name=name, extinction_dB=db, y=q["y"], estimate=q["n"], n_window=float(np.mean([v.mean() for v in n])), phases=[float(v.mean()) for v in n],
+                              sem_window=float(F.alike([([(0, 0, 1 / len(c))] * len(c), c)]) * np.mean(n) / np.sqrt(len(n[0]))), clouds=len(every),          # the two phases of one number hold the same atoms and are one sample
+                              **{k: float(np.mean([v[k] for v in every])) for k in ("lost_10ms", "P0", "photons", "home")}, times_us=every[0]["times_us"], n_t=np.mean([v["n_t"] for v in every], axis=0).tolist())
+        print("   %s, %s dB: %.4f +- %.4f, the phases %s, lost %.3f" % (name, said(db), rows[name, db]["n_window"], rows[name, db]["sem_window"], np.round(rows[name, db]["phases"], 4).tolist(), rows[name, db]["lost_10ms"]), flush=True)
+    return rows
+
+
+def _store_equal(rows):
+    """the rows into results/equal.json, beside those that other processes store"""
+    import fcntl
+    from core import optima as OPT
+    with open(os.path.join(UNITS, "equal.lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        old = {(q["name"], q["extinction_dB"]): q for q in O.load(RESULTS, "equal.json")["rows"]} if os.path.exists(os.path.join(RESULTS, "equal.json")) else {}
+        rows = {**old, **rows}
+        O.save(RESULTS, "equal.json", dict(names={n: OPT.box(n)[0] for n in OPT.NAMES}, rows=[rows[k] for k in sorted(rows, key=lambda k: (OPT.NAMES.index(k[0]), EQUAL_DB.index(k[1])))]))
+
+
+FAMILY, APART = 1.6, 3.0                                           # of the stage families: the estimate over the lowest one up to which a family gets clouds, and by how many steps of the search one of its settings has to differ
+PATH_DB = (None, 30.0, 25.0, 20.0, 17.5, 15.0, 12.5, 10.0)         # the ratios through which a family is followed
+
+
+def families(names=None):
+    """every configuration again: its best settings in pure light followed to 10 dB, and those at 10 dB to pure light, through ratios so close that each descent starts near its end. Two families of settings can lie close in the
+    estimate and apart in the clouds. Each family near the lowest estimate therefore gets the clouds of the stage equal, and the coldest one stays in results/equal.json"""
+    from core import optima as OPT
+    said = lambda db: "pure" if db is None else "%g" % db
+    with Pool(WORKERS) as pool:
+        for name in [n for n in OPT.NAMES if names is None or n in names]:
+            tag, steps = name.replace(", ", "_").replace(" ", "_"), np.array(OPT.box(name)[3], float)
+            rows = {q["extinction_dB"]: q for q in O.load(RESULTS, "equal.json")["rows"] if q["name"] == name}
+            first, near = {db: (q["y"], q["estimate"]) for db, q in rows.items()}, {db: [q["y"]] for db, q in rows.items()}
+            for way, path in (("down", PATH_DB), ("up", PATH_DB[::-1])):
+                y = first[path[0]][0]
+                for db in path[1:]:
+                    q = keep.unit(UNITS, "family_%s_%s_%s" % (tag, way, said(db)), [y, db], lambda: OPT.search(name, [y], pool, db, best=1))
+                    y = q["y"]
+                    print("%s, %s, %s dB: %.4f from %.4f" % (name, way, said(db), q["n"], q["starts"][0]), np.round(y, 3).tolist(), flush=True)
+                    if db not in first:
+                        continue
+                    far = min(float(np.max(np.abs(np.subtract(y, other)) / steps)) for other in near[db])
+                    print("   %.1f steps from the settings of %.4f" % (far, first[db][1]), flush=True)
+                    if far < APART or q["n"] > FAMILY * first[db][1]:
+                        continue
+                    near[db].append(y)
+                    row = _equal_clouds(pool, "family_cloud_%s_%s" % (tag, way), name, {db: q})[name, db]
+                    if row["n_window"] < rows[db]["n_window"]:
+                        print("   colder than the %.4f of the family before" % rows[db]["n_window"], flush=True)
+                        rows[db] = row
+                        _store_equal({(name, db): row})
+
+
+def equal(names=None):
+    """every configuration with the same freedom: the search at each ratio starts from the settings known for pure light, those of chapter 28 among them, and from those found at the other ratios, twice through all of them. Several
+    processes may compute one configuration each"""
+    from core import optima as OPT
+    other = os.path.join(os.path.dirname(HERE), "28_lattice_map", "results")
+    lattice = O.load(other, "optima.json")["rows"] if os.path.exists(os.path.join(other, "optima.json")) else {}
+    names, said = [n for n in OPT.NAMES if names is None or n in names], lambda db: "pure" if db is None else "%g" % db
+    with Pool(WORKERS) as pool:
+        for name in names:
+            found, tag = {}, name.replace(", ", "_").replace(" ", "_")
+            known = OPT.KNOWN[name] + [q["y"] for q in [lattice.get(name + "|1064|0.5")] if q]
+            for turn in range(2):
+                for db in EQUAL_DB:
+                    starts = [found[d]["y"] for d in (db,) if d in found] + [q["y"] for d, q in found.items() if d != db] + (known if not turn else [])
+                    q = keep.unit(UNITS, "equal_%s_%s_%d" % (tag, said(db), turn), [starts, db], lambda: OPT.search(name, starts, pool, db, best=1))
+                    if db not in found or q["n"] < found[db]["n"]:
+                        found[db] = q
+                    print("%s, %s dB, turn %d: %.4f from" % (name, said(db), turn, q["n"]), [None if v is None else round(v, 4) for v in q["starts"]], np.round(q["y"], 3).tolist(), flush=True)
+            for db in EQUAL_DB if OPT.others(name) else ():        # the settings of other chapters for every condition, which lie apart from those of pure light
+                starts = [found[db]["y"]] + OPT.others(name)
+                q = keep.unit(UNITS, "equal_%s_%s_others" % (tag, said(db)), [starts, db], lambda: OPT.search(name, starts, pool, db, best=2))
+                print("%s, %s dB, starts of other chapters: %.4f from" % (name, said(db), q["n"]), [None if v is None else round(v, 4) for v in q["starts"]], np.round(q["y"], 3).tolist(), flush=True)
+                if q["n"] < found[db]["n"]:
+                    found[db] = q
+            for db in EQUAL_DB:                                    # once more from the best settings of every ratio, with descents from the two lowest starts, since two families of settings can lie close in the estimate
+                starts = [found[db]["y"]] + [found[d]["y"] for d in EQUAL_DB if d != db]
+                q = keep.unit(UNITS, "equal_%s_%s_last" % (tag, said(db)), [starts, db], lambda: OPT.search(name, starts, pool, db, best=2))
+                print("%s, %s dB, last turn: %.4f from" % (name, said(db), q["n"]), [None if v is None else round(v, 4) for v in q["starts"]], np.round(q["y"], 3).tolist(), flush=True)
+                if q["n"] < found[db]["n"]:
+                    found[db] = q
+            _store_equal(_equal_clouds(pool, "equal_cloud_" + tag, name, found))
+
+
+DESIGN = "design to build now"                                      # of the stage occupied, with its constant settings, the last of core.optima.KNOWN
+OCCUPIED_CLOUDS, OCCUPIED_HELD = 8, 4                              # of the stage occupied: the clouds at the settings found, and those with the light of one atom
+
+
+def _occupied_cloud(job):
+    from core import optima as OPT
+    key, name, y, k, number = job
+    return OPT.cloud(UNITS, key, name, y, k, partners=number)
+
+
+def occupied(names=None):
+    """every configuration in pure light with a few and with many atoms in each site (core.optima.PARTNERS), whose collisions heat them: the settings searched for each number from those of one atom, and the clouds there and
+    with the light of one atom. Several processes may compute one configuration each"""
+    import fcntl
+    from core import optima as OPT
+    asked, names, path = names, [n for n in OPT.NAMES if names is None or n in names], os.path.join(RESULTS, "occupied.json")
+    alone = {q["name"]: q for q in O.load(RESULTS, "equal.json")["rows"] if q["extinction_dB"] is None} if names else {}
+    order = [DESIGN] + list(OPT.NAMES)
+
+    def store(rows):
+        with open(os.path.join(UNITS, "occupied.lock"), "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            before = {(q["name"], q["partners"]): q for q in O.load(RESULTS, "occupied.json")["rows"]} if os.path.exists(path) else {}
+            every = {**before, **rows}
+            O.save(RESULTS, "occupied.json", dict(rows=[every[k] for k in sorted(every, key=lambda k: (order.index(k[0]), k[1]))]))
+    with Pool(WORKERS) as pool:
+        if asked is None or DESIGN in asked:
+            y, rows = OPT.KNOWN["D2 clock, EOM"][-1], {}
+            jobs = [("occupied_cloud_design_%g_%d" % (number, k), "D2 clock, EOM", y, k, number) for number in OPT.PARTNERS for k in range(OCCUPIED_CLOUDS)]
+            got = pool.map(_occupied_cloud, jobs, chunksize=1)
+            for number in OPT.PARTNERS:
+                c = [g for g, j in zip(got, jobs) if j[4] == number]
+                n = np.array([v["n_window"] for v in c])
+                rows[DESIGN, number] = dict(name=DESIGN, partners=number, y=y, n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n))), clouds=n.tolist(), **{k: float(np.mean([v[k] for v in c])) for k in ("lost_10ms", "P0", "photons", "home")})
+                print("%s, %g partners: %.4f +- %.4f, in n = 0 %.3f, lost %.3f" % (DESIGN, number, *[rows[DESIGN, number][k] for k in ("n_window", "sem_window", "P0", "lost_10ms")]), flush=True)
+            store(rows)
+        for name in names:
+            y, found, tag = alone[name]["y"], {}, name.replace(", ", "_").replace(" ", "_")
+            for turn in range(2):
+                for number in OPT.PARTNERS[1:]:
+                    starts = [found[m]["y"] for m in sorted(found, key=lambda m: m != number)] + ([y] + OPT.KNOWN[name] if not turn else [])
+                    q = keep.unit(UNITS, "occupied_%s_%g_%d" % (tag, number, turn), [starts, number], lambda: OPT.search(name, starts, pool, best=2, partners=number))
+                    if number not in found or q["n"] < found[number]["n"]:
+                        found[number] = q
+                    print("%s, %g partners, turn %d: %.4f from" % (name, number, turn, q["n"]), [None if v is None else round(v, 4) for v in q["starts"]], np.round(q["y"], 3).tolist(), flush=True)
+            jobs = [("occupied_cloud_%s_%g_%s%d" % (tag, number, "held_" * held, k), name, y if held else q["y"], k, number) for number, q in found.items() for held in (False, True) for k in range(OCCUPIED_HELD if held else OCCUPIED_CLOUDS)]
+            got, rows = pool.map(_occupied_cloud, jobs, chunksize=1), {}
+            for number, q in found.items():
+                c, h = ([g for g, j in zip(got, jobs) if j[4] == number and ("held" in j[0]) == held] for held in (False, True))
+                n, e = np.array([v["n_window"] for v in c]), np.array([v["n_window"] for v in h])
+                rows[name, number] = dict(name=name, partners=number, y=q["y"], estimate=q["n"], n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n))), clouds=n.tolist(), held=float(e.mean()),
+                                          held_sem=float(e.std(ddof=1) / np.sqrt(len(e))), **{k: float(np.mean([v[k] for v in c])) for k in ("lost_10ms", "P0", "photons", "home")}, times_us=c[0]["times_us"],
+                                          n_t=np.mean([v["n_t"] for v in c], axis=0).tolist())
+                print("   %s, %g partners: %.4f +- %.4f, with the light of one atom %.4f +- %.4f, in n = 0 %.3f, lost %.3f" % (name, number, *[rows[name, number][k] for k in ("n_window", "sem_window", "held", "held_sem", "P0", "lost_10ms")]), flush=True)
+            store(rows)
+
+
+WAVES, WAVES_US = ("D2 clock, EOM", "D2 stretched, AOMs", "D1 clock, EOM"), (200.0, 500.0, 1e3, 2e3, 3e3, 5e3, 7e3, 1e4)          # of the stage waves: both lines, both pairs and both kinds of light
+WAVE_DRAWN, WAVE_ATOMS, WAVE_CHUNK, WAVE_ORBITS = 600, 300, 3, 8   # the atoms drawn at even steps of the weight, in random order, how many of them are followed, those of one stored part, and the classical orbits of each
+_WAVES = {}
+
+
+def _waves(job):
+    """<n> and the share of the axial ground level of a few atoms of the cloud as wave functions in three dimensions (core.eit_3d) and on WAVE_ORBITS classical orbits each, from the same places and velocities"""
+    from core import eit_3d as E3, optima as OPT, quantum_3d as Q3, trajectories as TR
+    name, y, first = job
+
+    def compute():
+        if name not in _WAVES:
+            _WAVES.clear()
+            p, x = OPT.point(name, y)
+            _WAVES[name] = p, x, Q3.Site(E3.Light(p, x, OPT.home(name)))
+        p, x, site = _WAVES[name]
+        cld = EN.cloud(4400, "waves", 16, "default")
+        per = cld.weights[cld.atom] / cld.counts[cld.atom]
+        atoms = np.searchsorted(np.cumsum(per) / per.sum(), (np.random.default_rng(14).permutation(WAVE_DRAWN) + 0.5) / WAVE_DRAWN)[first:first + WAVE_CHUNK]
+        whole = [E3.follow(site, cld.pos[i], cld.vel[i], int(cld.levels[i]), WAVES_US, (int(i), first + k)) for k, i in enumerate(atoms)]
+        idx = np.repeat(atoms, WAVE_ORBITS)
+        orbit = TR.follow(TR.sites_for(p, x, 40, 16, 2.0), cld.pos[idx], cld.vel[idx], cld.levels[idx], WAVES_US, [(14, first, k) for k in range(len(idx))], sublevels=[OPT.home(name)] * len(idx))
+        return dict(level=[int(cld.levels[i]) for i in atoms], waves=[q["n"] for q in whole], P0=[q["P0"] for q in whole], photons=[q["photons"] for q in whole], cut=[q["cut"] for q in whole],
+                    orbits=orbit["n"].T.reshape(len(atoms), WAVE_ORBITS, -1).tolist(), orbit_P0=np.reshape(orbit["P0"], (len(atoms), WAVE_ORBITS)).tolist(), orbit_photons=orbit["photons_t"][-1].reshape(len(atoms), WAVE_ORBITS).tolist())
+    return keep.unit(UNITS, "waves_%s_%d" % (name.replace(", ", "_").replace(" ", "_"), first), [y, first, WAVE_DRAWN, WAVE_CHUNK, WAVE_ORBITS, list(WAVES_US), E3.STEP_US, E3.NODES], compute)
+
+
+def _summary(mine, y):
+    """the means over the atoms of the parts mine of one configuration: <n> at WAVES_US and from 7 to 10 ms, for the wave functions and for the classical orbits, each with the error from the spread of the atoms"""
+    n, orbits = (np.array([row for q in mine for row in q[k]], float) for k in ("waves", "orbits"))          # atoms x times, atoms x orbits x times, nan once lost
+    P0, orbit_P0 = (np.array([row for q in mine for row in q[k]], float) for k in ("P0", "orbit_P0"))
+    row = dict(y=y, atoms=len(n), photons=float(np.mean([v for q in mine for v in q["photons"]])), orbit_photons=float(np.mean([v for q in mine for v in q["orbit_photons"]])), cut=float(np.mean([v for q in mine for v in q["cut"]])))
+    late = [k for k, t in enumerate(WAVES_US) if t >= 7e3]
+
+    def mean(v):                                                   # over atoms x orbits x times, with the error from the atoms
+        alive = np.isfinite(v)
+        m = np.nansum(v, axis=(0, 1)) / alive.sum(axis=(0, 1))
+        each = np.where(alive, np.nan_to_num(v) - m, 0.0).mean(axis=1)
+        return m, each, alive.mean(axis=(0, 1))
+    for key, v in (("waves", n[:, None, :]), ("orbits", orbits)):
+        m, each, alive = mean(v)
+        end, spread, left = mean(v[:, :, late].reshape(len(v), -1)[:, :, None])
+        row[key] = dict(n=m.tolist(), sem=(each.std(axis=0, ddof=1) / np.sqrt(len(v)) / alive).tolist(), kept=alive.tolist(), n_window=float(end[0]), sem_window=float(spread[:, 0].std(ddof=1) / np.sqrt(len(v)) / left[0]))
+    row["P0"] = dict(waves=float(np.nanmean(P0[:, -1])), orbits=float(np.nanmean(orbit_P0)), error=float(np.nanstd(P0[:, -1] - np.nanmean(orbit_P0, axis=1)) / np.sqrt(len(P0))))
+    return row
+
+
+def waves(names=WAVES):
+    """the clouds of three configurations with the whole motion of every atom as a wave function, beside the classical orbits across the core that all the clouds of the study take"""
+    path = os.path.join(RESULTS, "waves.json")
+    if os.path.exists(path):                                       # the settings stay those of the first run: the test needs good settings, and no search follows it
+        alone = {n: q["y"] for n, q in O.load(RESULTS, "waves.json")["configurations"].items()}
+    else:
+        found = O.load(os.path.join(os.path.dirname(HERE), "28_lattice_map", "results"), "optima.json")["rows"]
+        alone = {n: found[n + "|1064|0.5"]["y"] for n in names}
+        O.save(RESULTS, "waves.json", dict(times_us=list(WAVES_US), configurations={n: dict(y=y) for n, y in alone.items()}))
+    jobs = [(name, alone[name], first) for name in names for first in range(0, WAVE_ATOMS, WAVE_CHUNK)]
+    with Pool(WORKERS) as pool:
+        got, out = keep.parts(pool, _waves, jobs), {}
+    for name in names:
+        out[name] = row = _summary([q for j, q in zip(jobs, got) if j[0] == name], alone[name])
+        print(name, "waves", np.round(row["waves"]["n"], 4).tolist(), "+-", np.round(row["waves"]["sem"], 4).tolist(), "orbits", np.round(row["orbits"]["n"], 4).tolist(), "in n = 0", row["P0"],
+              "photons %.1f and %.1f" % (row["photons"], row["orbit_photons"]), flush=True)
+    before = O.load(RESULTS, "waves.json")["configurations"]
+    O.save(RESULTS, "waves.json", dict(times_us=list(WAVES_US), configurations={n: out.get(n, before.get(n)) for n in WAVES}))
+
+
+def component(name="D1 clock, EOM", dB=20.0, free="D2 stretched, AOMs"):
+    """whether the light of a configuration optimized at an extinction ratio uses its impurity: its estimate with both beams at this ratio, with the forward or the returned one alone, and with pure light. For the tones of
+    free, which are independent of one another, the estimate at the settings of 15 and 10 dB, there and in pure light"""
+    from core import level_rates as LR, optima as OPT
+    found = {(q["name"], q["extinction_dB"]): q["y"] for q in O.load(RESULTS, "equal.json")["rows"]}
+    y, rows = found[name, dB], {}
+    for beams, ratio in (("both", dB), ("forward", (dB, None)), ("returned", (None, dB)), ("none", None)):
+        rows[beams] = float(np.mean([LR.Estimate(*OPT.point(name, y, ratio, phase), "default", **OPT.FINE).mean() for phase in (0, 1)]))
+        print("%s at its settings of %g dB, impure beams: %s, estimate %.4f" % (name, dB, beams, rows[beams]), flush=True)
+    others = {}
+    for ratio in (15.0, 10.0):
+        others["%g" % ratio] = {kind: float(np.mean([LR.Estimate(*OPT.point(free, found[free, ratio], r, phase), "default", **OPT.FINE).mean() for phase in (0, 1)])) for kind, r in (("impure", ratio), ("pure", None))}
+        print("%s at its settings of %g dB: estimate %.4f, in pure light %.4f" % (free, ratio, others["%g" % ratio]["impure"], others["%g" % ratio]["pure"]), flush=True)
+    O.save(RESULTS, "component.json", dict(name=name, extinction_dB=dB, y=y, n=rows, free=dict(name=free, n=others)))
+
+
+ERRORS_MG = (1.0, 2.0, 4.0, 7.0, 10.0, 15.0, 20.0, 30.0, 50.0, 80.0, 130.0, 200.0, 300.0, 500.0, 800.0, 1000.0)          # of the field, with both signs
+
+
+def errors():
+    """the estimate of every configuration at its settings for pure light in a field that errs, over that in the right field"""
+    from core import optima as OPT
+    rows, out = {(q["name"], q["extinction_dB"]): q for q in O.load(RESULTS, "equal.json")["rows"]}, {}
+    with Pool(WORKERS) as pool:
+        for name in OPT.NAMES:
+            if (name, None) in rows:
+                y = rows[name, None]["y"]
+                n = pool.map(OPT.estimate, [(name, y, None, 0, e, "default") for e in (0.0,) + tuple(s * v for v in ERRORS_MG for s in (1, -1))], chunksize=1)
+                worse = np.nanmax(np.where(np.isfinite(n[1:]), n[1:], 5.0).reshape(-1, 2), axis=1) / n[0]
+                out[name] = dict(alone=n[0], rise=worse.tolist())
+                print("%-20s %.4f, times" % (name, n[0]), dict(zip(ERRORS_MG, np.round(worse, 2).tolist())), flush=True)
+    O.save(RESULTS, "errors.json", dict(errors_mG=ERRORS_MG, configurations=out))
+
+
+STAGES = dict(equal=equal, families=families, component=component, occupied=occupied, waves=waves, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
 
 if __name__ == "__main__":
     os.makedirs(RESULTS, exist_ok=True)

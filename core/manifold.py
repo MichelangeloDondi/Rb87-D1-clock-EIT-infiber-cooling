@@ -974,6 +974,20 @@ def run_field(problem, directory, index=-1, workers=WORKERS, levels=None):
     os.remove(os.path.join(directory, "field_partial.json"))
 
 
+NEAR_G, NEAR_STEP_G = 1.25, 0.025                                # of the scan about zero field in finer steps (run_field_near)
+
+
+def run_field_near(problem, directory, index=-1, workers=WORKERS):
+    """adds to field.json, under "near", the axial scan of run_field about zero field in the steps that its resonances need"""
+    x = np.array(O.load(directory, "optimum.json")["refinement"]["x"], float)
+    B = np.linspace(-NEAR_G, NEAR_G, int(round(2 * NEAR_G / NEAR_STEP_G)) + 1)
+    vals = _resumable(directory, "field_near_partial.json", [(problem, x, float(b), 0.0, index) for b in B], _field_point, workers)
+    field = O.load(directory, "field.json")
+    field["near"] = [dict(B_G=float(b), n_10ms=float(n)) for b, n in zip(B, vals)]
+    O.save(directory, "field.json", field)
+    os.remove(os.path.join(directory, "field_near_partial.json"))
+
+
 def _fixed_point(args):
     """<n> after 10 ms with the tones of the coordinates x held in the laboratory (problem.held) at the field (Bz, Bt); with the problem's
     axial levels, or with N, a fifth argument (run_field_fixed with levels)"""

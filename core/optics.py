@@ -250,7 +250,7 @@ class OpticsProblem(d1.FieldProblem):
     def build(self, s, N=None, nodes=None):
         self.model = self.model_at(s.B_G, getattr(self, "transverse_G", 0.0))
         tones, probe, control = s.tones(self.model)
-        near = raman_pairs(self.model, tones, probe, control)["near"]
+        near = raman_pairs(self.model, tones, probe, control, smallest=False)["near"]
         if near and near[0]["raman_ratio"] > RAMAN_MAX:
             r = near[0]
             raise d1.SecularError("%s and %s on %s, %s: %.4f MHz from two-photon resonance, Raman coupling %.3g of the probe and control's"
@@ -281,19 +281,19 @@ def start_of(config):
     return x7 + ([float(np.log10(PUMP_START))] if config in PUMPED_CONFIGS else [])
 
 
-def raman_pairs(model, tones, probe, control, limit_MHz=d1.SECULAR_MIN_MHZ):
+def raman_pairs(model, tones, probe, control, limit_MHz=d1.SECULAR_MIN_MHZ, smallest=True):
     """the pairs of couplings that the model treats incoherently (core.d1.Model.raman_detunings) within limit_MHz of a two-photon resonance,
     merged over their common excited sublevels: (tone, tone, g, g', two-photon detuning in MHz, Raman coupling relative to that of the probe
     and the control on the clock pair). The coupling of a pair is sum_e Omega_a Omega_b / (D_a + D_b), the paths through F' = 1 and F' = 2
-    added with their signs; the smallest detuning of all incoherent pairs is returned beside the list"""
+    added with their signs; the smallest detuning of all incoherent pairs is returned beside the list, unless smallest is False, which looks at the near pairs alone"""
     by = {}
     for j, g, e, Om, D in model.couplings(tones):
         by.setdefault((j, g), {})[e] = (Om, D)
     coupling = lambda a, b: sum(by[a][e][0] * by[b][e][0] / (by[a][e][1] + by[b][e][1]) for e in set(by[a]) & set(by[b]))
     main = abs(coupling((probe, G1), (control, G2)))
     index = {t.name: j for j, t in enumerate(tones)}
-    pairs = model.raman_detunings(tones, probe, control)
-    smallest = min((abs(p[-1]) for p in pairs), default=float("inf"))
+    pairs = model.raman_detunings(tones, probe, control) if smallest or limit_MHz > d1.SECULAR_MIN_MHZ else model.near(tones, probe, control)
+    least = min((abs(p[-1]) for p in pairs), default=float("inf"))
     near = {}
     for nj, nk, g, g2, e, det in pairs:
         if abs(det) < limit_MHz:
@@ -302,7 +302,7 @@ def raman_pairs(model, tones, probe, control, limit_MHz=d1.SECULAR_MIN_MHZ):
     for (nj, nk, g, g2), det in near.items():
         ratio = abs(coupling((index[nj], g), (index[nk], g2))) / main
         out.append(dict(tones=[nj, nk], ground=[list(g), list(g2)], detuning_MHz=det, raman_ratio=ratio))
-    return dict(main_kHz=main / TWO_PI * 1e3, smallest_MHz=smallest, near=sorted(out, key=lambda r: -r["raman_ratio"]))
+    return dict(main_kHz=main / TWO_PI * 1e3, smallest_MHz=least, near=sorted(out, key=lambda r: -r["raman_ratio"]))
 
 
 def pump_rates(model, tones, probe, control, sublevels):

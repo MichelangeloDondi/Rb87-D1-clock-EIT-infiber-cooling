@@ -26,7 +26,7 @@ from matplotlib.lines import Line2D                                # noqa: E402
 from scipy.interpolate import PchipInterpolator                    # noqa: E402
 from scipy.special import ive, j0, j1                              # noqa: E402
 import config                                                      # noqa: E402
-from core import clouds, collisions as CO, constants as C, figures, optimize as O, orbits as OB, pages, style, trajectories as TR, trap          # noqa: E402
+from core import clouds, collisions as CO, constants as C, curves, figures, optimize as O, orbits as OB, pages, style, trajectories as TR, trap          # noqa: E402
 from core.collisions import Partners                               # noqa: E402
 import run                                                         # noqa: E402
 
@@ -52,6 +52,12 @@ def per_site(atoms, length_mm):
 def partners_of(atoms, length_mm):
     """the mean number of partners of an atom of this cloud, whose sites hold random numbers of atoms"""
     return per_site(atoms, length_mm) / np.sqrt(2)
+
+
+def alone(atoms, length_mm):
+    """the share of the atoms of this cloud that have a site for themselves"""
+    m = per_site(atoms, length_mm) * np.exp(-0.5 * np.linspace(-5, 5, 2001) ** 2)
+    return float(np.sum(m * np.exp(-m)) / np.sum(m))
 
 
 def zero_point_um():
@@ -321,7 +327,7 @@ def half_figure(d):
     t = np.array(d["probe"]["times_ms"])
     for name, look in LOOK.items():
         full, half = d["probe"]["clouds"][name]
-        ax.plot(t, full["n"], color=look["color"], ls=look.get("ls", "-"), lw=1.1)
+        ax.plot(*curves.fit(t, full["n"], full["n_sem"], "falling", True, True)[:2], color=look["color"], ls=look.get("ls", "-"), lw=1.1)
         ax.plot(t / 2, half["n"], color=look["color"], ls="none", marker=look["marker"], mfc=look.get("mfc", look["color"]), ms=3.8, label=NAMES[name])
     ax.set(xscale="log", yscale="log", xlabel="time × power of the probe / full power (ms)", ylabel="⟨n⟩", xlim=(0.017, 12))
     ax.set_xticks([0.1, 1, 10], ["0.1", "1", "10"])
@@ -394,7 +400,8 @@ def page_values(d):
              quanta_200="%.1f" % quanta(200.0), floor="%.0f" % (trap.axial_frequency_kHz() / C.KHZ_PER_UK), resonance="%.0f" % E[top],
              peak="%.1f" % (sigma[top] / (8 * np.pi * (CO.LENGTH_A0 * C.A0 * 1e6) ** 2)), rate_check="%.0f" % np.ceil(100 * abs(rate - 1)), heat_check="%.0f" % np.ceil(100 * abs(heat - 1)),
              count="{:,}".format(run.COUNT), levels="%d" % run.LEVELS, elastic="%.0f" % (pair_rate(100.0)), uniform="%.1f" % (1e4 * 0.5e-3 * config.TRAP_WAVELENGTH_NM / (1e3 * LENGTHS_MM[0])),
-             partners_1e4="%.1f" % partners_of(1e4, LENGTHS_MM[0]))
+             partners_1e4="%.1f" % partners_of(1e4, LENGTHS_MM[0]), partners_1e5="%.0f" % partners_of(1e5, LENGTHS_MM[0]), alone_1e3="%.0f" % (100 * alone(1e3, LENGTHS_MM[0])),
+             alone_1e4="%.0f" % (100 * alone(1e4, LENGTHS_MM[0])))
     for name in ("D2 tone", "D2 stretched"):
         dark, rest = light_assisted(name)
         one, rows = depth_per_atom(name), d["clouds"]["clouds"][name]

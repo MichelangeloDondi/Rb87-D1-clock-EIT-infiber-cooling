@@ -18,12 +18,13 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import numpy as np                                                 # noqa: E402
-from core import figures, free as F, optimize as O, pages, structure, style              # noqa: E402
+import config                                                      # noqa: E402
+from core import curves, figures, free as F, motion as MO, optimize as O, pages, structure, style, trap              # noqa: E402
 
 CHAPTER, ROOT = 34, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
-FILES = ("searches", "clouds", "conditions", "across", "field")
+FILES = ("searches", "clouds", "conditions", "across", "paths", "field", "occupied")
 INK = {"D1": style.INK, "D2": style.COLOR["D2 line"]}
 # the cases in the order of the figures: (name in the results, what it holds, number of channels, marker)
 SHOWN = (("F'2 one", "clock pair", 1), ("stretched one", "stretched pair", 1), ("F'2 second", "clock pair and stretched pair, |1,−1⟩", 2), ("stretched second", "stretched pair and clock pair, |1,+1⟩", 2),
@@ -79,25 +80,42 @@ LOOK = {"F'2 one": dict(color=style.OKABE_ITO["blue"], ls="-", label="clock pair
 
 
 def across_figure(d):
-    """the rates of cooling and of heating of an atom in the dark state against its distance from the axis"""
-    fig, axs = style.figure("two", 7.0, ncols=2, sharey=True)
-    fig.subplots_adjust(left=0.08, right=0.985, bottom=0.15, top=0.80, wspace=0.07)
-    for ax, line, letter in zip(axs, ("D1", "D2"), "ab"):
+    """(a) the red sideband and the narrow resonance of the clock pair with its full width against the distance from the axis on both lines, and (b) and (c) the rates of cooling of an atom in the dark state"""
+    fig, (rx, *axs) = style.figure("two", 7.2, ncols=3, gridspec_kw=dict(width_ratios=(1.02, 1, 1)))
+    fig.subplots_adjust(left=0.068, right=0.99, bottom=0.145, top=0.755, wspace=0.27)
+    all_of = d["across"]["87"]
+    c = all_of["D2 F'2 one"]
+    r = np.array(c["r_um"])
+    s, w, _ = curves.fit(r, np.array(c["visited"]) / max(c["visited"]), 0.12, "maximum")
+    w = np.maximum(w, 0.0) / max(w)
+    rx.fill_between(s, 0, 75 * w, color=style.LIGHT, alpha=0.45, lw=0, zorder=0)
+    level = np.array([1e3 * np.diff(MO.Lattice(config.TRAP_POWER_W * float(trap.profile(q))).energies(2))[0] / (2 * np.pi) for q in r])          # from n = 1 to n = 0 (kHz)
+    rx.plot(*curves.through(r, level), color=style.INK, lw=2.2, label="red sideband")
+    for line, color, ls in (("D2", style.OKABE_ITO["vermilion"], "-"), ("D1", style.OKABE_ITO["blue"], style.DASHED)):
+        at, half = np.array(all_of["%s F'2 one" % line]["resonance_kHz"]), np.array(all_of["%s F'2 one" % line]["width_kHz"]) / 2
+        (s, low), (_, high) = curves.through(r, level + at - half), curves.through(r, level + at + half)
+        rx.fill_between(s, low, high, color=color, alpha=0.22, lw=0, zorder=1)
+        rx.plot(*curves.through(r, level + at), color=color, ls=ls, lw=1.5, label="narrow resonance, %s line" % line)
+    rx.set(xlim=(0, 18), ylim=(0, 405), xticks=range(0, 19, 6), yticks=(0, 100, 200, 300), xlabel="distance from the axis (µm)", ylabel="two-photon detuning (kHz)")
+    rx.legend(loc="lower center", bbox_to_anchor=(0.45, 1.04), frameon=False, fontsize=style.TEXT_MIN_PT, labelspacing=0.3)
+    for ax, line, letter in zip(axs, ("D1", "D2"), "bc"):
         for case, look in LOOK.items():
-            c = d["across"]["87"].get("%s %s" % (line, case))
+            c = all_of.get("%s %s" % (line, case))
             if c:
                 ax.plot(c["r_um"], c["cooling"], lw=style.DATA_PT + 0.3, **look)
-        c = d["across"]["87"].get("%s F'2 one, without F' = 3" % line)
+        c = all_of.get("%s F'2 one, without F' = 3" % line)
         if c:
             ax.plot(c["r_um"], c["cooling"], lw=1.2, color=style.OKABE_ITO["reddish_purple"], ls="-.", label="clock pair alone, without F′ = 3")
-        c = d["across"]["87"]["%s F'2 one" % line]
-        v = np.array(c["visited"]) / max(c["visited"])
-        ax.fill_between(c["r_um"], 0.05, 0.05 * (60 / 0.05) ** (0.32 * v), color=style.LIGHT, alpha=0.45, lw=0, zorder=0, label="time of the atoms (arbitrary scale)")
-        ax.set(yscale="log", ylim=(0.05, 100), xlim=(0, max(c["r_um"])), xlabel="distance from the axis (µm)", title="%s line" % line)
-        ax.title.set_fontsize(style.LABEL_PT)
+        ax.fill_between(s, 0.05, 0.05 * (60 / 0.05) ** (0.32 * w), color=style.LIGHT, alpha=0.45, lw=0, zorder=0, label="time of the atoms (arbitrary scale)")
+        ax.set(yscale="log", ylim=(0.05, 90), xlim=(0, 18), xticks=range(0, 19, 6), xlabel="distance from the axis (µm)")
+        ax.text(0.97, 0.95, "%s line" % line, transform=ax.transAxes, ha="right", va="top", fontsize=style.TICK_PT)
         style.panel(ax, letter, x=0.0, y=1.03)
+    style.panel(rx, "a", x=0.0, y=1.03)
     axs[0].set_ylabel("cooling rate for n = 1 (ms⁻¹)")
-    fig.legend(*axs[1].get_legend_handles_labels(), loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT)
+    axs[1].tick_params(labelleft=False)
+    box = axs[1].get_position()
+    axs[1].set_position([box.x0 - 0.045, box.y0, box.width + 0.045, box.height])
+    fig.legend(*axs[1].get_legend_handles_labels(), loc="upper right", bbox_to_anchor=(0.995, 1.0), ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, labelspacing=0.3, columnspacing=1.2)
     figures.save(fig, IMAGES, "fig3_across", path("across"))
 
 
@@ -155,11 +173,21 @@ def page_values(d):
         one, less = a["D2 F'2 one"], a["D2 F'2 one, without F' = 3"]
         wide = np.array(one["r_um"])[np.array(one["cooling"]) > 0.25 * max(one["cooling"])]
         v.update(r_d2="%.0f" % wide.max(), r_less="%.1f" % less["r_um"][int(np.argmax(less["cooling"]))], n_with=two(one["n"]), n_less=two(less["n"]))
-    for line in ("D1", "D2"):                                          # the narrow resonance above the red sideband on the axis and at 14 um, and its largest distance from it within 14 um
+    if "paths" in d:                                                   # the light shifts of |2,+1> through F' = 3 by both tones on F = 2, and the estimate without each of these paths
+        q = d["paths"]["87"]
+        f = q["followed"]
+        for line, g in f.items():
+            v.update({"own_" + line.lower(): "%.0f" % g["own_kHz"], "others_" + line.lower(): ("%.0f" % g["others_kHz"]).replace("-", "−"), "moved_" + line.lower(): "%.2f" % (g["moved_MHz"] / g["Delta_MHz"])})
+        v.update({"S_" + line.lower(): ("%.2f" % (f[line]["others_kHz"] / f[line]["axial_kHz"])).replace("-", "−") for line in f}, **{"rule_gap_" + line.lower(): "%.0f" % max(1, abs(np.subtract(g["closed_kHz"], g["whole_kHz"])).max()) for line, g in f.items()})
+        v.update({"f3_" + k: "%.0f" % abs(q["shifts_kHz"][n + ", F' = 3"]) for k, n in (("control", "control"), ("repumper", "F = 2 repumper"))}, **{"n_less_" + k: two(q["without"][k]["n"]) for k in ("control", "repumper")})
+    for line in ("D1", "D2"):                                          # the narrow resonance above the red sideband on the axis and at 14 um, its largest distance from it within 14 um, and both in its full width
         q = a.get("%s F'2 one" % line, {})
         if "resonance_kHz" in q:
-            r, k = np.array(q["r_um"]), np.array(q["resonance_kHz"])
-            v.update({"res_axis_" + line.lower(): "%.0f" % k[0], "res_edge_" + line.lower(): "%.0f" % abs(np.interp(14.0, r, k)), "res_most_" + line.lower(): "%.0f" % np.abs(k[r <= 14.0]).max()})
+            r, k, w = np.array(q["r_um"]), np.array(q["resonance_kHz"]), np.array(q["width_kHz"])
+            v.update({"res_axis_" + line.lower(): "%.0f" % k[0], "res_edge_" + line.lower(): "%.0f" % abs(np.interp(14.0, r, k)), "res_most_" + line.lower(): "%.0f" % np.abs(k[r <= 14.0]).max(),
+                      "width_axis_" + line.lower(): "%.0f" % w[0], "width_edge_" + line.lower(): "%.0f" % np.interp(14.0, r, w), "widths_axis_" + line.lower(): two(k[0] / w[0]), "widths_edge_" + line.lower(): "%.0f" % abs(np.interp(14.0, r, k) / np.interp(14.0, r, w)),
+                      "widths_most_" + line.lower(): "%.2f" % np.abs(k / w)[r <= 14.0].max()})
+    v.update({"n_both_%g" % r["partners"]: two(r["n_window"]) for r in d.get("occupied", dict(rows=[]))["rows"]})          # the two probes with several atoms in a site
     f = d.get("field", {}).get("87", {})
     for case, key in (("D1 F'2 second", "both"), ("D1 F'2 one", "clock"), ("D1 stretched one", "stretched"), ("D1 stretched second", "swapped")):
         if case in f:

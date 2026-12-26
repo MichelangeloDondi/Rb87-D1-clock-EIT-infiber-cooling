@@ -25,7 +25,7 @@ def git_files(*args):
 
 
 def files_on_disk():
-    """in a copy without git, such as a ZIP archive: every file outside the hidden folders and the virtual environments, relative to
+    """in a copy without git, such as a ZIP file: every file outside the hidden folders and the virtual environments, relative to
     the root with / between folders, as git writes them"""
     found = []
     for d, dirs, names in os.walk(ROOT):

@@ -4,7 +4,7 @@
 
 Fig. 19.1 (images/fig1_modes.png): the depth of the lattice along the fiber with the light of two modes, and the photographed profile beside it.
 Fig. 19.2 (images/fig2_shares.png): <n> of four clouds against the share of the LP02 mode, in the lattice, in the cooling light and in both.
-Fig. 19.3 (images/fig3_clouds.png): the clouds in one mode, in two modes, and in two modes with the settings searched again.
+Fig. 19.3 (images/fig3_clouds.png): the clouds in one mode, in two modes, and in two modes with the settings optimized again.
 Fig. 19.4 (images/fig4_test.png): what shows the second mode in the laboratory, the spread of the axial frequency, and the share that a launched beam gives.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
+from scipy.ndimage import gaussian_filter1d                        # noqa: E402
 from scipy.optimize import minimize_scalar                         # noqa: E402
 from core import cloud, figures, modes as M, optimize as O, pages, style, trap          # noqa: E402
 import run                                                         # noqa: E402
@@ -106,7 +107,7 @@ def shares_figure(d):
 
 
 CASES = (("pure", "one mode", dict(marker="o", mfc="white")), ("held", "1 percent in LP$_{02}$, settings of one mode", dict(marker="D")),
-         ("searched", "1 percent in LP$_{02}$, settings searched again", dict(marker="s")))
+         ("searched", "1 percent in LP$_{02}$, settings optimized again", dict(marker="s")))
 
 
 def _case(d, name, case):
@@ -141,7 +142,7 @@ def clouds_figure(d):
     figures.save(fig, IMAGES, "fig3_clouds", [])
 
 
-def frequencies(share, each=4000, batches=10):
+def frequencies(share, each=8000, batches=48):
     """the axial frequency (kHz) of the atoms of the cloud, over the phases of the lattice"""
     out = []
     for k, (a, _) in enumerate(M.phases(batches)):
@@ -155,11 +156,15 @@ def test_figure(d):
     fig, axs = style.figure("two", 6.2, ncols=2)
     fig.subplots_adjust(left=0.085, right=0.985, bottom=0.18, top=0.92, wspace=0.26)
     ax, bx = axs
-    edges = np.linspace(50, 450, 41)
+    edges = np.linspace(50, 450, 201)
     for share, look in ((0.0, dict(color=style.MUTED, ls="-", lw=1.0)), (0.003, dict(color=style.OKABE_ITO["blue"], ls=style.DASHED, lw=1.2)), (0.01, dict(color=style.COLOR["lattice light"], ls="-", lw=1.4)),
                         (0.03, dict(color=style.INK, ls=(0, (1.2, 1.4)), lw=1.3))):
-        h, _ = np.histogram(frequencies(share), bins=edges, density=True)
-        ax.stairs(1e3 * h, edges, label="LP$_{01}$ alone" if share == 0 else "%g percent in LP$_{02}$" % (100 * share), **look)
+        f = frequencies(share)
+        h, _ = np.histogram(f, bins=edges, density=True)
+        middle, last = 0.5 * (edges[1:] + edges[:-1]), f.max()        # a site on the axis has the largest frequency, where the distribution ends at once
+        inside = middle < last
+        y = gaussian_filter1d(h[inside], 1.6, mode="nearest")
+        ax.plot(np.append(middle[inside], [last, last]), 1e3 * np.append(y, [y[-1], 0.0]), label="LP$_{01}$ alone" if share == 0 else "%g percent in LP$_{02}$" % (100 * share), **look)
     ax.set(xlim=(50, 450), xlabel="axial frequency ω$_z$/2π (kHz)", ylabel="atoms per kHz (10⁻³)")
     ax.set_ylim(0, 16)
     ax.legend(loc="upper left", frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.0)
@@ -170,11 +175,12 @@ def test_figure(d):
     for (label, name), marker in zip(PHOTOGRAPHS.items(), "os"):
         s = 100 * M.match(name)[0]
         bx.axhline(s, color=style.COLOR["lattice light"], lw=0.9, ls=style.DASHED if marker == "s" else "-")
-        bx.text(18.9, s * (1.08 if marker == "o" else 0.92), "photograph at %s" % label, ha="center", va="bottom" if marker == "o" else "top", fontsize=style.TEXT_MIN_PT, color=style.COLOR["lattice light"])
+        bx.plot([], [], color=style.COLOR["lattice light"], lw=0.9, ls=style.DASHED if marker == "s" else "-", label="photograph at %s" % label)
     best = minimize_scalar(lambda v: -M.share_of_gaussian(v)[0], bounds=(0.4 * a, a), method="bounded").x
     bx.axvline(best, color=style.LIGHT, lw=style.FRAME_PT, zorder=0)
     bx.set(yscale="log", ylim=(0.01, 20), xlim=(w[0], w[-1]), xlabel="1/e² radius of the launched beam (µm)", ylabel="power in LP$_{02}$ (%)")
     bx.set_yticks([0.01, 0.1, 1, 10], ["0.01", "0.1", "1", "10"])
+    bx.legend(loc="lower right", frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=1.8)
     for q, letter in ((ax, "a"), (bx, "b")):
         style.panel(q, letter, x=-0.10, y=1.03)
     figures.save(fig, IMAGES, "fig4_test", [])

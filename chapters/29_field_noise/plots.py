@@ -286,6 +286,8 @@ def page_values(d):
     slope = lambda name: (lambda s: s[structure.STATES.index((2, 1))] - s[structure.STATES.index((1, 1) if name in run.STRETCHED else (1, -1))])(FN.slopes(CL.design(name)[6], trap.depth_MHz()))
     v.update({"slope_" + TAG[n]: "%.2f" % abs(slope(n)) for n in run.STRETCHED})
     v.update({"field_" + TAG[n]: "%.0f" % B[n] for n in B}, part="%.0f × 10⁻⁴" % (1e4 * 0.01 / B["D2 stretched"]))
+    pair = os.path.join(os.path.dirname(HERE), "17_stretched_pair", "results")          # the stretched pair of the D2 line with every setting optimized at two fields
+    v.update(searched_20=two(next(r["n_window"] for r in O.load(pair, "weaker.json")["rows"] if r["B_G"] == -20.0)), searched_50=two(next(r["n_window"] for r in O.load(pair, "own.json")["pairs"]["D2 stretched"] if r["extinction_dB"] is None)))
     if "rates" in d:
         q = d["rates"]
         i = {g: k for k, g in enumerate(q["states"])}

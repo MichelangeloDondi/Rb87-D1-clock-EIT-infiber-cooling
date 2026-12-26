@@ -197,6 +197,8 @@ def page_values(d):
     v = dict(ground="%.2f" % (1e-3 * a["ground_MHz"]), ground_87="%.2f" % (1e-3 * b["ground_MHz"]), pair_85="%.2f" % pair(a, 2), pair_87="%.2f" % pair(b, 1), d2_top="%.0f" % a["d2_MHz"][-1], step="%.2f" % step(a), step_87="%.2f" % step(b), clock_85="%.2f" % a["clock_field_G"], clock_87="%.2f" % b["clock_field_G"],
              neighbor="%.2f" % (step(a) * a["clock_field_G"]), neighbor_87="%.1f" % (step(b) * b["clock_field_G"]), sideband="%.2f" % (1e-3 * a["axial_kHz"]),
              rates_gap="%.2f" % max(0.01, 100 * max(r["gap"] for q in (a, b) for r in q["rates"])))
+    for iso, q in O.load(os.path.join(os.path.dirname(HERE), "32_free_tones", "results"), "clouds.json").items():          # free_ISOTOPE_LINE, the stretched pair with free tones
+        v.update({"free_%s_%s" % (iso, line.lower()): two(q["%s stretched" % line][0]["n_window"]) for line in ("D1", "D2")})
     for name, q in d.get("clouds", dict(clouds={}))["clouds"].items():
         k, home = TAG[name], max(q["ground"].items(), key=lambda g: g[1]["pop"])
         v.update({"n_" + k: pages.pm(q["n_window"], q["sem_window"]), "p_" + k: two(q["n_window"]), "n10_" + k: pages.pm(q["n_10ms"], q["sem"]), "share_" + k: "%.0f" % (100 * q["share_home"]), "lost_" + k: "%.1f" % (100 * q["lost_10ms"]),

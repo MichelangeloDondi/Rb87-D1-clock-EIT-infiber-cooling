@@ -1,21 +1,16 @@
 {
  "fig1_powers": {},
  "fig2_light": {
-  "../results/light.json": "665f775091a433066317dee4aef7eed318c46214e0d7a651bb1304060553bd8b"
+  "../results/light.json": "665f775091a433066317dee4aef7eed318c46214e0d7a651bb1304060553bd8b",
+  "../results/returned.json": "2fb3198918b9a08d0f0d3e75fcc232374c0384599a4a7b04ec5516b9d4c27bbb"
  },
  "fig3_cause": {
   "../results/cause.json": "e2efcff71e6ed4065672a401b7c91fe12037df756a3c2a272f61e2aad0c1d7cd"
  },
  "fig4_lattice": {
-  "../results/power.json": "2e971fbd1b0a24961dba41c8a53e31cd2554043493c91a0bee9e1aaa691ffd49",
-  "../results/whole.json": "0aec59269cd173208766eccecedba4e8aa2b3132eae51521b7bba56c5f69fba7"
+  "../../28_lattice_map/results/equal.json": "443d7201ab5b50d35c61d79abb0fa11b2ab72a999f660e86eb06a06861b6b7a5"
  },
- "fig5_settings": {
-  "../results/light.json": "665f775091a433066317dee4aef7eed318c46214e0d7a651bb1304060553bd8b",
-  "../results/power.json": "2e971fbd1b0a24961dba41c8a53e31cd2554043493c91a0bee9e1aaa691ffd49",
-  "../results/whole.json": "0aec59269cd173208766eccecedba4e8aa2b3132eae51521b7bba56c5f69fba7"
- },
- "fig6_lowered": {
-  "../results/lowered.json": "230b91d1b85495f43a197270a4232c0e05b9a43cc023f64832f224edd917b2b2"
+ "fig5_lowered": {
+  "../results/lowered.json": "27c27cc83cd6c8af1cb2f653593592aae99ea3bac9e8e6db5e1e8e0e1f9f6929"
  }
 }

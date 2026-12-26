@@ -20,7 +20,7 @@ This program writes the atom in the product states of the orbital, the electroni
 
 The trajectories of the moving clouds hold the numerics of the earlier chapters. With 64 radii in place of 40, 20 axial levels in place of 16 and half the time step the stretched pairs end at <!--v:finer_d1_stretched-->0.016<!--/v--> on the D1 line and <!--v:finer_d2_stretched-->0.024<!--/v--> on the D2 line. The same atoms give <!--v:base_d1_stretched-->0.016<!--/v--> and <!--v:base_d2_stretched-->0.023<!--/v--> with the numerics of the chapter.
 
-The block model keeps the probe and the control coherent on their pair alone. It gives <!--v:block_d1_stretched-->0.015<!--/v--> and <!--v:block_d2_stretched-->0.024<!--/v-->. The searches of these pairs begin in the block model. One round in the whole model follows on the D1 line, and three follow on the D2 line. The clock pair and the end pair, near zero field, are searched in the whole model alone.
+The block model keeps the probe and the control coherent on their pair alone. It gives <!--v:block_d1_stretched-->0.015<!--/v--> and <!--v:block_d2_stretched-->0.024<!--/v-->. The searches of these pairs begin in the block model. One round in the whole model follows on the D1 line, and three follow on the D2 line. The clock pair and the end pair, near zero field, are optimized in the whole model alone.
 
 ## D. ⁸⁷Rb with the same code
 

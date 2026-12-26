@@ -29,6 +29,10 @@ q = d["across"]["87"]
 wide = lambda case: float(np.ptp(np.array(q[case]["r_um"])[np.array(q[case]["cooling"]) > 0.25 * max(q[case]["cooling"])]))
 with_, less = wide("D2 F'2 one"), wide("D2 F'2 one" + run.WITHOUT)
 report("without F' = 3 the light of the D2 line cools over less than half of the distances from the axis", less < 0.5 * with_, "above a quarter of the largest rate over %.1f um, and over %.1f um with F' = 3" % (less, with_))
+if "paths" in d:
+    f = d["paths"]["87"]["followed"]
+    gap = {line: float(np.abs(np.subtract(g["closed_kHz"], g["whole_kHz"])).max()) for line, g in f.items()}
+    report("Eq. (34.1) gives the narrow resonance within 3 percent of the axial frequency on both lines", max(gap.values()) < 0.03 * f["D2"]["axial_kHz"], ", ".join("%s %.0f kHz" % q for q in gap.items()))
 outside = []
 for case, r in s.items():
     lower, upper = run.bounds(*case.split(" ", 1))

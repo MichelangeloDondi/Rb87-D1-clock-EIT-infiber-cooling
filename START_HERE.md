@@ -6,7 +6,7 @@ This guide shows how to read the study, run it and change it. It assumes familia
 
 <img src="images/chapters.png" alt="The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum" width="760">
 
-*__README, Fig. 14. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK.*
+*__README, Fig. 15. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK.*
 
 1. The [README](README.md) gives the designs, the apparatus and the results.
 2. The [theory](theory/README.md) derives EIT sideband cooling step by step, from the two-level atom to the D1 line of ⁸⁷Rb. It is written as a course.
@@ -29,7 +29,7 @@ Each chapter is one page, its `README.md`. It opens with the result. The level s
 ## Running the checks
 
 ```bash
-git clone https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.git
+git clone --depth 1 https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.git
 ```
 
 ```bash
@@ -54,12 +54,12 @@ Every chapter stores its results, so that its checks take from 1 s to about half
 
 ![The files of a chapter in the order in which they are used, and the chapters that read the results of others](images/workflow.png)
 
-*__Fig. 1. The workflow.__ (a) The files of a chapter in the order in which they are used. (b) The chapters whose results each chapter reads.*
+*__Fig. 1. The workflow.__ (a) The files of a chapter in the order in which they are used. (b) A dot stands where the run of a chapter reads the stored results of another one. An open circle marks a later chapter.*
 
 A change goes where it belongs, never into the results or into generated text. The modeling choices are in [`config.py`](config.py), the physics and the methods in [`core/`](core/README.md) and the stages of a chapter in its `run.py`. After a change:
 
 1. Run the unit tests concerned, for example `.venv/bin/python core/test_d1.py`.
-2. Recompute the affected chapters in the order of their numbers, each with `run.py` and then `plots.py`. A change to chapter k leaves every later chapter out of date (Fig. 1b). The theory reads chapters 6 and 7.
+2. Recompute the affected chapters in the order of their numbers, each with `run.py` and then `plots.py`. A change to a chapter leaves those out of date that read it, directly or through others (Fig. 1b). The theory reads chapters 6 and 7.
 3. Run `run_checks.py`.
 
 `run.py` without arguments overwrites the stored results of its chapter, which takes from 25 minutes to two days. Run [one stage at a time](docs/REPRODUCTION.md#running-one-stage) instead, after timing one evaluation and checking the memory. Git restores the tracked files of a chapter:
@@ -70,7 +70,7 @@ git checkout -- chapters/07_f1_interference/
 
 A few settings are outside `config.py`. The bounds of the search coordinates are `PROBLEM.lower`, `PROBLEM.upper` and `PROBLEM.B_RANGE_G`, changed in a chapter's `run.py` as in [chapter 7](chapters/07_f1_interference/run.py). Chapters 8 to 10 hold some coordinates with `PROBLEM.frozen`. The cut of the cloud is `PROFILE_MIN` in [`core/cloud.py`](core/cloud.py). The smallest two-photon detuning between tones treated incoherently is `SECULAR_MIN_MHZ` in [`core/d1.py`](core/d1.py), 5 MHz.
 
-To try one change, set `TRAP_POWER_W` in `config.py` to 0.6 W instead of 0.5 W and run the checks of chapter 1, which take about 10 s:
+To try one change, set `TRAP_POWER_W` in `config.py` to 0.6 W in place of 0.5 W and run the checks of chapter 1, which take about 10 s:
 
 ```bash
 .venv/bin/python run_checks.py 01
@@ -156,7 +156,7 @@ Chapters 1 to 9 minimize ⟨n⟩ after 10 ms with the master equation of their m
 x \to x \pm h_i e_i \quad \text{with the lowest } \langle n\rangle, \qquad h \to h/2 \quad \text{if none lowers } \log\langle n\rangle \text{ by } 10^{-4}. \qquad (1)
 ```
 
-It ends when every step is below its tolerance. The coordinates are the logarithms of Δ and of the probe ratio, ε, δ_eff and the settings that a chapter adds. Each search starts at the optimum of the previous chapter, which is also the comparison that the chapter reports. Where ⟨n⟩ has a second basin, `run.py restart` searches from a point in it and keeps the better optimum.
+It ends when every step is below its tolerance. The coordinates are the logarithms of Δ and of the probe ratio, ε, δ_eff and the settings that a chapter adds. Each search starts at the optimum of the previous chapter, which is also the comparison that the chapter reports. Where ⟨n⟩ has a second minimum, `run.py restart` searches from a point in it and keeps the better optimum.
 
 Chapter 10 searches with quantum trajectories and moves only when a neighbor lowers ⟨n⟩ by more than 2.5 standard errors of the difference. Chapters 11 to 13 search the axis with a compass round whose parabolas give a joint step ([`core/search.py`](core/search.py)). In the moving cloud they rank the settings by ⟨n⟩ averaged between 7 and 10 ms. A repeated run agrees with the stored one within its standard errors, since rounding moves the times of some jumps ([Appendix 10D](chapters/10_trajectories/APPENDIX.md#d-statistics)).
 

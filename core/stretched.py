@@ -165,7 +165,7 @@ class StretchedProblem(OB.OrbitProblem):
         """whether no two tones that the model treats as incoherent lie within core.d1.SECULAR_MIN_MHZ of a two-photon resonance"""
         try:
             s = self.settings(x)
-            d1._refuse_near(self.tilted(s.B_G, s.tilt).raman_detunings(list(s.fixed), 1, 0), self.secular)
+            d1._refuse_near(self.tilted(s.B_G, s.tilt).near(list(s.fixed), 1, 0), self.secular)
             return True
         except d1.SecularError:
             return False

@@ -1,14 +1,125 @@
-"""Maps of a cloud over the wavelength and the power of the lattice (chapters 28 and 29), from the rows that chapters/28_lattice_map/run.py writes."""
+"""The schemes of the study in other lattices, from the rows that chapters/28_lattice_map/run.py writes: curves against the depth and the wavelength, and maps over the wavelength and the power (chapters 28 and 29)."""
+import os
+
 import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.tri import LinearTriInterpolator, Triangulation
 from scipy.interpolate import RBFInterpolator
 
 import config
-from . import polarizability as PZ, style, trap
+from . import curves, optimize as O, polarizability as PZ, style, trap
 
-OCCUPATION, SHARE = (0.005, 0.3), (0.0, 1.0)                       # the ranges of the colors
+OCCUPATION, SHARE = (0.0035, 0.03), (0.0, 1.0)                       # the ranges of the colors
 LABELS_NM = 960.0                                                  # where the contours carry their numbers
+
+
+STUDY_NM, STUDY_W = 1064.0, 0.5
+BLUE, RED, GREEN = style.OKABE_ITO["blue"], style.OKABE_ITO["vermilion"], style.OKABE_ITO["bluish_green"]
+# scheme: its column, its name within the column and its look. The color tells the pair, and the line and the filling tell the light
+DESIGN = "the design to build now"
+SCHEMES = {DESIGN: ("D2", DESIGN, dict(color=style.MUTED, marker="v", ls=style.DOTTED)), "D2 clock, EOM": ("D2", "clock pair, EOM", dict(color=BLUE, marker="s", ls="-")), "D2 stretched, EOM": ("D2", "stretched pair, EOM", dict(color=RED, marker="o", ls="-")),
+           "D2 clock, AOMs": ("D2", "clock pair, AOMs", dict(color=BLUE, marker="s", ls=style.DASHED, mfc="white")), "D2 stretched, AOMs": ("D2", "stretched pair, AOMs", dict(color=RED, marker="o", ls=style.DASHED, mfc="white")),
+           "D1 clock, EOM": ("D1", "clock pair, EOM", dict(color=BLUE, marker="s", ls="-")), "D1 stretched, EOM": ("D1", "stretched pair, EOM", dict(color=RED, marker="o", ls="-")),
+           "pulses, |1,-1>": ("pulses", "|1,−1⟩", dict(color=style.INK, marker="^", ls="-")), "pulses, |1,0>": ("pulses", "|1,0⟩", dict(color=GREEN, marker="D", ls=style.DASHED, mfc="white"))}
+COLUMNS = {"D2": "EIT cooling, D2 line", "D1": "EIT cooling, D1 line", "pulses": "Raman pulses"}
+FACTOR = 1.5                                                       # the rise of <n> that gives the tolerance
+
+
+def series(path, name, held):
+    """the rows of a scheme in the folder path with the light optimized in each lattice, or with the tones of the study held. The lattice of the study, with its searched light, belongs to both"""
+    file = "pulses.json" if name.startswith("pulses") else "held.json" if held else "equal.json"
+    rows = [q for q in O.load(path, file)["rows"] if q["name"] == name and q["held"] == held] if os.path.exists(os.path.join(path, file)) else []
+    if held and rows and name != DESIGN:
+        rows += [q for q in series(path, name, False) if (q["wavelength_nm"], q["power_W"]) == (STUDY_NM, STUDY_W)]
+    return rows
+
+
+def against_depth(rows):
+    """(depth over that of the study, <n>, its error) at the wavelength of the study"""
+    return np.array(sorted((r["power_W"] / STUDY_W, r["n_window"], r["sem_window"]) for r in rows if r["wavelength_nm"] == STUDY_NM)).T
+
+
+def against_wavelength(rows):
+    """(wavelength in nm, <n>, its error) at the depth of the study"""
+    U = trap.depth_uK(STUDY_W)
+    return np.array(sorted((r["wavelength_nm"], r["n_window"], r["sem_window"]) for r in rows if abs(r["depth_uK"] / U - 1) < 0.02)).T
+
+
+def tolerated(path, name, factor=FACTOR):
+    """the depths, over that of the study, between which <n> with the tones held stays below factor times its value there, from the smooth curve, and whether each end lies beyond the lattices computed"""
+    x, n, e = against_depth(series(path, name, True))
+    cx, cy = curves.fit(x, n, e, "minimum", True, True)[:2]
+    limit = factor * np.interp(1.0, cx, cy)
+    below, above = [q for q, v in zip(cx, cy) if q < 1 and v > limit], [q for q, v in zip(cx, cy) if q > 1 and v > limit]
+    return (max(below) if below else x[0]), (min(above) if above else x[-1]), not below, not above
+
+
+def tolerance_bars(ax, path, names, size=style.TICK_PT):
+    """the depths, over that of the study, between which <n> of each scheme with its light held stays below FACTOR times its value there, as horizontal bars. An arrow marks an end beyond the depths computed"""
+    for y, name in enumerate(names):
+        low, high, open_low, open_high = tolerated(path, name)
+        column, said, look = SCHEMES[name]
+        ax.plot([low, high], [y, y], color=look["color"], lw=5.0, solid_capstyle="butt", alpha=0.85 if look["ls"] == "-" else 0.45)
+        for x, beyond, m in ((low, open_low, "<"), (high, open_high, ">")):
+            if beyond:
+                ax.plot([x], [y], marker=m, ms=5.0, color=look["color"], ls="none")
+        ax.text(-0.02, y, said if name == DESIGN else "%s, %s" % (dict(D2="D2 line", D1="D1 line", pulses="pulses")[column], said), transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=size)
+    ax.axvline(1.0, color=style.LIGHT, lw=0.8, zorder=0)
+    ax.set(xscale="log", xlim=(0.57, 1.58), ylim=(len(names) - 0.4, -0.6), yticks=[])
+    ax.set_xticks([0.6, 0.8, 1.0, 1.25, 1.5], ["0.6", "0.8", "1", "1.25", "1.5"])
+    ax.xaxis.set_minor_locator(style.plt.NullLocator())
+    ax.spines["left"].set_visible(False)
+
+
+def columns(path, held):
+    """the schemes with results, by their column"""
+    return {c: [n for n, (column, _, _) in SCHEMES.items() if column == c and series(path, n, held)] for c in COLUMNS}
+
+
+TAGS = {DESIGN: "now", "D2 clock, EOM": "d2c", "D2 stretched, EOM": "d2s", "D2 clock, AOMs": "d2ca", "D2 stretched, AOMs": "d2sa", "D1 clock, EOM": "d1c", "D1 stretched, EOM": "d1s", "pulses, |1,-1>": "end", "pulses, |1,0>": "zero"}
+
+
+def values(path):
+    """what the pages quote of each scheme (TAGS) from the folder path: tol_lo_ and tol_hi_, how far in percent the depth may fall and grow before <n> with the tones held reaches FACTOR times its value, held_DEPTH_ and
+    heldnm_WAVELENGTH_, <n> with the tones held, at_POWER_ and nm_WAVELENGTH_, <n> with the light optimized there, and range_lo_ and range_hi_, its range from 0.25 to 0.7 W per beam. Of the maps of both pairs: the lattice of
+    the lowest <n> (map_) and the one that keeps the most atoms in the axial ground level at an <n> that is no higher than in the study (most_)"""
+    from .pages import plain as two
+    v = dict(tolerance="%.1f" % FACTOR)
+    for name, tag in TAGS.items():
+        rows = series(path, name, False)
+        if rows:
+            x, n, _ = against_depth(rows)
+            v.update({"at_%g_%s" % (round(STUDY_W * a, 4), tag): two(b) for a, b in zip(x, n)})
+            near = [b for a, b in zip(STUDY_W * x, n) if 0.249 < a < 0.701]
+            v.update({"range_lo_" + tag: two(min(near)), "range_hi_" + tag: two(max(near)), "lowest_" + tag: two(min(n)), "highest_" + tag: two(max(n))})
+            v.update({"nm_%g_%s" % (a, tag): two(b) for a, b in against_wavelength(rows)[:2].T})
+            v.update({"lost_%g_%s" % (r["power_W"], tag): "%.2g" % (100 * r["lost_10ms"]) if r["lost_10ms"] >= 0.0095 else "%.1f" % (100 * r["lost_10ms"]) for r in rows if r["wavelength_nm"] == STUDY_NM and "lost_10ms" in r})
+        rows = series(path, name, True)
+        if rows:
+            low, high, _, _ = tolerated(path, name)
+            v.update({"tol_lo_" + tag: "%.0f" % (100 * (1 - low)), "tol_hi_" + tag: "%.0f" % (100 * (high - 1))})
+            v.update({"held_%g_%s" % (round(a, 3), tag): two(b) for a, b in against_depth(rows)[:2].T})
+            v.update({"heldnm_%g_%s" % (a, tag): two(b) for a, b in against_wavelength(rows)[:2].T})
+    for name, tag in (("D2 clock, EOM", "clock"), ("D2 stretched, EOM", "stretched")):
+        rows = alike(path, name) if os.path.exists(os.path.join(path, "equal.json")) else []
+        if rows:
+            n = lambda r: best(r)["n_window"]
+            low, here = min(rows, key=n), next(r for r in rows if (r["wavelength_nm"], r["power_W"]) == (STUDY_NM, STUDY_W))
+            most = max((r for r in rows if n(r) <= n(here)), key=share)
+            deep = max((r for r in rows if r["wavelength_nm"] == 852.0), key=lambda r: r["power_W"])          # the deepest lattice of the map at 852 nm
+            v.update({"deep_" + tag: two(n(deep)), "deep_share_" + tag: "%.0f" % (100 * share(deep)), "deep_W": "%.2g" % deep["power_W"], "deep_times": "%.1f" % (deep["depth_uK"] / here["depth_uK"])})
+            v.update({"map_n_" + tag: two(n(low)), "map_nm_" + tag: "%.0f" % low["wavelength_nm"], "map_W_" + tag: "%.2g" % low["power_W"], "map_share_" + tag: "%.0f" % (100 * share(here)), "map_count": "%d" % len(rows),
+                      "most_share_" + tag: "%.0f" % (100 * share(most)), "most_nm_" + tag: "%.0f" % most["wavelength_nm"], "most_W_" + tag: "%.2g" % most["power_W"], "most_n_" + tag: two(n(most))})
+    return v
+
+
+def scheme_key(fig, now=False, thin=None, **place):
+    """the legend of the schemes, with the design to build now if it is drawn and with what the thin lines show. In four columns each holds one pair of entries"""
+    line = lambda label, **look: Line2D([], [], ms=3.8, lw=1.2, label=label, **look)
+    first = [line(DESIGN, **SCHEMES[DESIGN][2])] * now + ([Line2D([], [], color=style.MUTED, lw=0.7, alpha=0.8, label=thin)] if thin else [Line2D([], [], ls="none", label=" ")] * (now and place.get("ncol") == 4))
+    fig.legend(handles=first + [line("clock pair", **SCHEMES["D2 clock, EOM"][2]), line("stretched pair", **SCHEMES["D2 stretched, EOM"][2]), line("light of an EOM", color=style.MUTED),
+                                line("an AOM for each tone", color=style.MUTED, ls=style.DASHED), line("pulses on |1,−1⟩", **SCHEMES["pulses, |1,-1>"][2]), line("pulses on |1,0⟩", **SCHEMES["pulses, |1,0>"][2])],
+               **dict(dict(loc="upper center", ncol=6 + now + bool(thin), frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.5, handlelength=2.3), **place))
 
 
 def best(q):
@@ -19,6 +130,11 @@ def share(q):
     """the part of the thermal atoms in the core that ends trapped in the axial ground level: the atoms that the cloud follows, bound and inside the cut, less those lost"""
     s = best(q)
     return q["followed"] * (1 - s["lost_10ms"]) * s["P0"]
+
+
+def alike(path, name):
+    """the lattices of one configuration whose light was optimized in each of them (results/equal.json of chapter 28), as rows of these maps"""
+    return [dict(wavelength_nm=q["wavelength_nm"], power_W=q["power_W"], depth_uK=q["depth_uK"], followed=q["followed"], clouds=[q], low=0) for q in O.load(path, "equal.json")["rows"] if q["name"] == name]
 
 
 def surface(rows, value, error, n=160):
@@ -51,7 +167,7 @@ def draw_map(ax, rows, what):
     if what == "n":
         X, Y, Z = surface(rows, lambda q: np.log10(best(q)["n_window"]), 0.02)
         mesh = ax.pcolormesh(X, Y, Z, cmap="viridis", vmin=np.log10(OCCUPATION[0]), vmax=np.log10(OCCUPATION[1]), shading="gouraud", rasterized=True)
-        lines = ax.contour(X, Y, 10 ** Z, levels=(0.01, 0.02, 0.05, 0.1), colors="white", linewidths=0.8)
+        lines = ax.contour(X, Y, 10 ** Z, levels=(0.006, 0.01, 0.015, 0.02), colors="white", linewidths=0.8)
         low = min(rows, key=lambda q: best(q)["n_window"])
     else:
         X, Y, Z = surface(rows, share, 0.01)
@@ -84,7 +200,7 @@ def bar(fig, mesh, what, **place):
     """the scale of the colors of a map"""
     b = fig.colorbar(mesh, **place)
     if what == "n":
-        ticks = (0.005, 0.01, 0.02, 0.05, 0.1, 0.3)
+        ticks = (0.004, 0.005, 0.007, 0.01, 0.015, 0.02, 0.03)
         b.set_ticks(np.log10(ticks), labels=["%g" % t for t in ticks])
         b.set_label("⟨n⟩ from 7 to 10 ms")
     else:

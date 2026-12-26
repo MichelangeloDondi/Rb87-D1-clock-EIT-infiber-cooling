@@ -3,13 +3,14 @@
     python plots.py
 
 Fig. 37.1 (images/fig1_answers.png): <n> of both methods for one atom in a site, in laboratories with errors, in a cloud of 1e4 atoms and in the published experiments.
-Fig. 37.2 (images/fig2_regions.png): the lowest <n> of Raman pulses and of EIT cooling for every start, extinction ratio and scatter of the field, with the scheme that reaches it.
+Fig. 37.2 (images/fig2_methods.png): <n> of the Raman pulses, of degenerate Raman cooling and of EIT cooling against the scatter of the field, in pure light and at two extinction ratios.
 Fig. 37.3 (images/fig3_schemes.png): every scheme of both isotopes under three conditions, and what each adds to the laboratory.
 Fig. 37.4 (images/fig4_time.png): <n> against the time for four schemes from the three starts.
 Fig. 37.5 (images/fig5_errors.png): the four schemes in laboratories with errors of every kind at once.
 Fig. 37.6 (images/fig6_shared.png): the four schemes with several atoms in a site.
 Fig. A37.1 (images/figa1_after.png): Raman pulses that follow EIT cooling.
-Fig. V37.1 (images/figv1_experiments.png): the model of EIT cooling with the light of two published experiments.
+Fig. V37.1 (images/figv1_crossed.png): the two leading schemes with five partners, for two numbers of axial levels and two distributions of the partners' velocities.
+Fig. V37.2 (images/figv2_experiments.png): the model of EIT cooling with the light of two published experiments.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
 """
@@ -22,20 +23,21 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import numpy as np                                                 # noqa: E402
-from matplotlib.patches import Rectangle                           # noqa: E402
 import config                                                      # noqa: E402
-from core import constants as C, figures, optimize as O, overview, pages, raman_cooling as RC, style, trap          # noqa: E402
+from core import constants as C, curves, figures, optimize as O, overview, pages, raman_cooling as RC, style, trap          # noqa: E402
 
 CHAPTER, ROOT = 37, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
-FILES = ("light", "map", "after", "noise", "errors", "shared", "together", "removal", "collisions", "experiments")
+minus = lambda text: text.replace("-", "−")
+FILES = ("light", "map", "after", "noise", "errors", "shared", "together", "removal", "collisions", "experiments", "steady", "crossed")
 OTHERS = {"free": ("32_free_tones", "clouds.json"), "channels": ("34_cooling_channels", "clouds.json"), "channel_conditions": ("34_cooling_channels", "conditions.json"), "pulses": ("36_raman_cooling", "pairs.json"),
-          "published": ("36_raman_cooling", "published.json"), "own": ("17_stretched_pair", "own.json"), "levels": ("32_free_tones", "levels.json")}
+          "published": ("36_raman_cooling", "published.json"), "levels": ("32_free_tones", "levels.json")}
 STARTS, PURITIES, SCATTERS = ("colder", "default", "hotter"), (None, 20.0, 10.0), (0.0, 10.0, 20.0, 50.0, 100.0)
 WINE, INDIGO = "#882255", "#332288"
 LOOK = {"end": dict(color=WINE, marker="o"), "m = 0": dict(color=INDIGO, marker="^"), "D2 clock": dict(color=style.COLOR["D2 line"], marker="s"), "D2 stretched": dict(color=style.OKABE_ITO["vermilion"], marker="D")}
 SAID = {"end": "pulses on |1,−1⟩", "m = 0": "pulses on |1,0⟩", "D2 clock": "EIT, clock pair", "D2 stretched": "EIT, stretched pair"}
+DEGENERATE = dict(color="#777777", marker="v", mfc="white", ls=(0, (4, 1.6)))
 FAMILIES = (("Raman pulses", ("end", "m = 0")), ("EIT cooling", ("D2 clock", "D2 stretched")))
 STEADY = ("m = 0", "D2 clock")                                     # the schemes that a scatter of 100 mG leaves as they are
 
@@ -45,6 +47,14 @@ def load():
     for name, (chapter, file) in OTHERS.items():
         if os.path.exists(os.path.join(ROOT, chapter, "results", file)):
             d[name] = O.load(os.path.join(ROOT, chapter, "results"), file)
+    common, shared = overview.alike(os.path.dirname(ROOT)), overview.occupied(os.path.dirname(ROOT))          # the common search of chapter 14, which replaces a row of the same scheme where its estimate is lower
+    for case, rows in [q for n in ("free", "light") if n in d for q in (d[n]["87"] if n == "free" else d[n]).items()]:
+        name = "%s, AOMs" % " ".join(case.split()[:2])
+        if not case.endswith("1"):                                 # the pair through F' = 1 is not in that search
+            rows[:] = [overview.better(r, common.get(name, {}).get(r["extinction_dB"])) if r["start"] == "default" and (not r["scatter_mG"]) else r for r in rows]
+    for case, rows in d.get("together", {}).items():
+        if case.startswith("D2"):
+            rows[:] = [overview.better(r, shared.get("%s, AOMs" % " ".join(case.split()[:2]), {}).get(r["partners"])) for r in rows]
     return d
 
 
@@ -58,8 +68,8 @@ def table(d):
     out = {n: {key(r): r for r in rows} for n, rows in d["map"].items()}
     for case, rows in d["light"].items():
         out["D2 stretched" if "stretched" in case else "D2 clock"] = {key(r): r for r in rows}
-    for n in STEADY:
-        out[n].update({(s, dB, mG): out[n][s, dB, 0.0] for s in STARTS for dB in PURITIES for mG in SCATTERS if (s, dB, 0.0) in out[n]})
+    for n in STEADY:                                               # a row of its own where a scatter was computed, and that of the steady field for the others
+        out[n] = {**{(s, dB, mG): out[n][s, dB, 0.0] for s in STARTS for dB in PURITIES for mG in SCATTERS if (s, dB, 0.0) in out[n]}, **out[n]}
     return out
 
 
@@ -71,53 +81,69 @@ def best_of(t, names, condition):
     return [n for r, n in rows if alike(r)], low
 
 
-def regions_figure(d):
-    """the lowest <n> of each family for every condition, in units of 10^-3"""
+def rising(x, y, e):
+    """a smooth curve of <n> against the scatter of the field, even in the scatter. A scatter can only raise <n>, so that neighbors that fall share their weighted mean"""
+    if len(x) < 3:
+        return np.array(x, float), np.array(y, float)
+    groups = []                                                    # [mean, weight, number of points]
+    for a, w in zip(y, 1 / np.maximum(e, 0.02 * np.asarray(y)) ** 2):
+        groups.append([a, w, 1])
+        while len(groups) > 1 and groups[-2][0] > groups[-1][0]:
+            (a, w, n), (b, v, m) = groups.pop(-2), groups.pop(-1)
+            groups.append([(w * a + v * b) / (w + v), w + v, n + m])
+    flat = np.concatenate([[a] * n for a, _, n in groups])
+    u, v = curves.through(np.r_[-np.asarray(x)[:0:-1], x], np.r_[flat[:0:-1], flat], ylog=True, count=601)
+    return u[u >= 0], v[u >= 0]
+
+
+def methods_figure(d):
+    """<n> of the Raman pulses, of degenerate Raman cooling and of EIT cooling against the scatter of the field, in pure light and at two extinction ratios, from 200/30 uK, with the range of the three starts"""
     t = table(d)
-    fig, axs = style.figure("two", 10.4, nrows=2, ncols=3, sharex=True, sharey=True)
-    fig.subplots_adjust(left=0.115, right=0.985, bottom=0.105, top=0.885, wspace=0.06, hspace=0.28)
-    for row, (family, names) in zip(axs, FAMILIES):
-        for ax, start in zip(row, STARTS):
-            for i, dB in enumerate(PURITIES):
-                for j, mG in enumerate(SCATTERS):
-                    alike, low = best_of(t, names, (start, dB, mG))
-                    ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, fc=LOOK[alike[0]]["color"], alpha=0.16, ec="none", zorder=0))
-                    for k, n in enumerate(alike):
-                        ax.plot([j + 0.18 * (k - 0.5 * (len(alike) - 1)) * 2], [i - 0.24], ls="none", ms=4.0, zorder=3, **LOOK[n])
-                    ax.text(j, i + 0.18, two(1e3 * low["n_window"]), ha="center", va="center", fontsize=style.TICK_PT)
-            ax.set(xlim=(-0.5, 4.5), ylim=(2.5, -0.5), title="%s, %.0f/%.0f µK" % ((family,) + tuple(config.STARTS[start])))
-            ax.title.set_fontsize(style.TICK_PT)
-            ax.set_xticks(range(5), ["%g" % v for v in SCATTERS])
-            ax.set_yticks(range(3), ["pure", "20", "10"])
-            ax.tick_params(length=0)
-            ax.set_xticks(np.arange(0.5, 4), minor=True)
-            ax.set_yticks(np.arange(0.5, 2), minor=True)
-            ax.grid(which="minor", color="white", lw=1.5)
-        row[0].set_ylabel("extinction ratio (dB)")
-    for ax in axs[1]:
-        ax.set_xlabel("scatter of the field (mG rms)")
-    for ax, letter in zip(axs.flat, "abcdef"):
-        style.panel(ax, letter, x=0.0, y=1.03)
-    fig.legend([style.plt.Line2D([], [], ls="none", ms=4.6, **LOOK[n]) for n in LOOK], [SAID[n] for n in LOOK], loc="upper center", ncol=4, frameon=False, fontsize=style.TICK_PT)
-    figures.save(fig, IMAGES, "fig2_regions", path("map", "light"))
+    fig, axs = style.figure("two", 6.9, ncols=3, sharey=True)
+    fig.subplots_adjust(left=0.075, right=0.99, bottom=0.165, top=0.835, wspace=0.07)
+    third = {("default", r["extinction_dB"], r["scatter_mG"]): r for r in d["pulses"]["87"]["degenerate"] if r["start"] == "default"}
+    for ax, dB, letter in zip(axs, PURITIES, "abc"):
+        for rows, look in [(t[n], LOOK[n]) for n in LOOK] + [(third, DEGENERATE)]:
+            x = np.array([mG for mG in SCATTERS if ("default", dB, mG) in rows])
+            y, e = (np.array([rows["default", dB, mG][k] for mG in x]) for k in ("n_window", "sem_window"))
+            if len(x) > 2:
+                ax.plot(*rising(x, y, e), color=look["color"], ls=look.get("ls", "-"), lw=1.6 if rows is not third else 1.1, gid=curves.AS_COMPUTED, zorder=3)
+            if rows is not third:                                  # the lowest and the highest of the three starts
+                of = np.array([[rows[s, dB, mG]["n_window"] for s in STARTS] for mG in x])
+                (u, low), (_, high) = (rising(x, q, 0.1 * q) for q in (of.min(1), of.max(1)))
+                ax.fill_between(u, low, high, color=look["color"], alpha=0.16, lw=0, zorder=1)
+            own = np.array([rows["default", dB, mG]["scatter_mG"] == mG for mG in x])                                # a cloud of its own, and not that of the steady field
+            ax.errorbar(x[own], y[own], yerr=[np.minimum(e, 0.6 * y)[own], e[own]], color=look["color"], marker=look["marker"], mfc=look.get("mfc", look["color"]), ls="none", ms=4.0, mew=0.9, elinewidth=0.8, zorder=4)
+        ax.set(yscale="log", xlim=(-3, 103), ylim=(2.5e-4, 0.6), xlabel="scatter of the field (mG rms)", title="pure light" if dB is None else "extinction ratio %g dB" % dB)
+        ax.title.set_fontsize(style.TICK_PT)
+        style.panel(ax, letter, x=0.0, y=1.02)
+    axs[0].set_ylabel("⟨n⟩ from 7 to 10 ms")
+    looks = list(LOOK.items()) + [("degenerate", DEGENERATE)]
+    fig.legend([style.plt.Line2D([], [], color=q["color"], ls=q.get("ls", "-"), marker=q["marker"], mfc=q.get("mfc", q["color"]), ms=4.4, lw=1.5) for _, q in looks], [dict(SAID, degenerate="degenerate Raman pulses")[n] for n, _ in looks],
+               loc="upper center", ncol=5, frameon=False, fontsize=style.TICK_PT, columnspacing=1.3, handletextpad=0.5)
+    figures.save(fig, IMAGES, "fig2_methods", path("map", "light", "pulses"))
 
 
 CONDITIONS = {"pure": ("default", None, 0.0), "20 dB": ("default", 20.0, 0.0), "20 mG": ("default", None, 20.0)}
 SHOWN = {"pure": ("pure light, steady field", style.OKABE_ITO["blue"], "o"), "20 dB": ("extinction ratio 20 dB", style.OKABE_ITO["orange"], "D"), "20 mG": ("field scatters by 20 mG", style.OKABE_ITO["bluish_green"], "^")}
-ADDED = ("AOM for\neach tone", "laser at\n795 nm", "laser 500 GHz\nfrom D2", "pulses\ntimed", "field\nheld to")
-# scheme: its label, what it adds to the laboratory (True or False for the first four columns) and the field that it bears
+ADDED = ("AOM for\neach tone", "laser at\n795 nm", "laser far\nfrom D2", "pulses\ntimed", "field\nheld to")
+# scheme: its label, what it adds to the laboratory (True or False for the first four columns) and the field that it bears, which chapter 14 computes for its configurations (borne)
 ROWS = (("Raman pulses", None), ("|1,−1⟩ → |2,−1⟩", ("pulses", "87", "end"), (0, 0, 1, 1), "20 mG"), ("|1,0⟩ → |2,0⟩", ("pulses", "87", "m = 0"), (0, 0, 1, 1), "1 G"), ("⁸⁵Rb, |2,−2⟩ → |3,−2⟩", ("pulses", "85", "end"), (0, 0, 1, 1), "20 mG"),
-        ("Degenerate Raman cooling", None), ("|1,−1⟩ → |1,0⟩", ("pulses", "87", "degenerate"), (0, 0, 1, 0), "20 mG"),
+        ("Degenerate Raman cooling", None), ("|1,−1⟩ → |1,0⟩", ("pulses", "87", "degenerate"), (0, 0, 1, 1), "50 mG"),
         ("EIT cooling, free tones", None), ("D2 line, stretched pair", ("free", "87", "D2 stretched"), (1, 0, 0, 0), "10 mG"), ("D2 line, clock pair", ("free", "87", "D2 clock"), (1, 0, 0, 0), "0.3 G"),
         ("D1 line, two probes", ("channels", "87", "D1 F'2 second"), (1, 1, 0, 0), "10 mG"), ("D1 line, stretched pair", ("free", "87", "D1 stretched"), (1, 1, 0, 0), "10 mG"), ("D1 line, clock pair", ("free", "87", "D1 clock"), (1, 1, 0, 0), "0.3 G"),
         ("⁸⁵Rb, D2 line, stretched pair", ("free", "85", "D2 stretched"), (1, 0, 0, 0), "10 mG"),
-        ("EIT cooling, one laser with an EOM", None), ("D2 line, clock pair", ("modulators", "D2 tone"), (0, 0, 0, 0), "1 G"), ("D2 line, stretched pair, 50 G", ("modulators", "D2 stretched"), (0, 0, 0, 0), "10 mG"))
+        ("EIT cooling, one laser with an EOM", None), ("D2 line, stretched pair, 50 G", ("alike", "D2 stretched, EOM"), (0, 0, 0, 0), "10 mG"), ("D2 line, clock pair", ("alike", "D2 clock, EOM"), (0, 0, 0, 0), "0.3 G"),
+        ("the design to build now", ("modulators", "D2 tone"), (0, 0, 0, 0), "1 G"))
 
 
 def values_of(d, where):
     """{condition of CONDITIONS: (<n>, its error)} of a scheme of ROWS"""
     key = lambda r: (r.get("start", "default"), r["extinction_dB"], r["scatter_mG"])
     pick = lambda rows, flat=False: {n: (q["n_window"], q["sem_window"]) for n, c in CONDITIONS.items() for q in ({key(r): r for r in rows}.get(c) or ({key(r): r for r in rows}.get(CONDITIONS["pure"]) if flat and n == "20 mG" else None),) if q}
+    if where[0] == "alike":                                        # the common search of chapter 14
+        rows = overview.alike(os.path.dirname(ROOT)).get(where[1], {})
+        return {n: (rows[dB]["n_window"], rows[dB]["sem_window"]) for n, dB in (("pure", None), ("20 dB", 20.0)) if dB in rows}
     if where[0] not in d and where[0] != "modulators":
         return {}
     if where[0] == "pulses":
@@ -127,11 +153,15 @@ def values_of(d, where):
     if where[0] == "channels":
         q = d["channels"][where[1]].get(where[2])
         return dict(pick(d.get("channel_conditions", {}).get(where[1], {}).get(where[2], [])), pure=(q["n_window"], q["sem_window"])) if q else {}
-    if where[1] == "D2 stretched" and "own" in d:                  # with the settings searched for each extinction ratio (chapter 17)
-        own = {r["extinction_dB"]: (r["n_window"], r["sem_window"]) for r in d["own"]["pairs"][where[1]]}
-        return {"pure": own[None], "20 dB": own[20.0]}
     q = overview.best_configurations(os.path.dirname(ROOT))[where[1]]
     return {"pure": (q["n"], q["sem"]), "20 dB": (q["impure"], 0.0)}
+
+
+def borne(where, field):
+    """the error of the field at which <n> of a scheme rises by half, from chapter 14 where it has the configuration"""
+    name = {"alike": where[-1], "free": where[-1] + ", AOMs"}.get(where[0]) if "85" not in where else None
+    found = overview.borne_mG(os.path.dirname(ROOT))
+    return overview.said_field(found[name]) if name in found else field
 
 
 def schemes_figure(d):
@@ -147,7 +177,7 @@ def schemes_figure(d):
             ax.text(-0.60, y, r[0], transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=style.TICK_PT, fontweight="bold")
             y += 1.0
             continue
-        name, where, adds, field = r
+        name, where, adds, field = r[0], r[1], r[2], borne(r[1], r[3])
         ax.axhline(y, color=style.LIGHT, lw=0.4, zorder=0)
         bx.plot([-0.6, len(adds) - 0.6], [y, y], color=style.LIGHT, lw=0.4, zorder=0)
         for (c, (m, e)), shift in zip(values_of(d, where).items(), (0.0, 0.0, 0.0)):
@@ -167,7 +197,7 @@ def schemes_figure(d):
                fontsize=style.TEXT_MIN_PT)
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=0.0, y=1 + 0.45 / (tall - 2.3))
-    figures.save(fig, IMAGES, "fig3_schemes", path(*[n for n in ("free", "channels", "channel_conditions", "pulses", "own") if n in d]))
+    figures.save(fig, IMAGES, "fig3_schemes", path(*[n for n in ("free", "channels", "channel_conditions", "pulses") if n in d]) + [os.path.join(os.path.dirname(HERE), "14_polarization", "results", f) for f in ("equal.json", "errors.json")])
 
 
 def time_figure(d):
@@ -256,25 +286,41 @@ def slope(rows):
     return float(a), float(b)
 
 
+def bent(rows, alone):
+    """(b, c) of <n> = alone + b N^c for the settings optimized for each number of partners N. The held settings heat by the same amount for each partner, c = 1, and the optimized ones follow the lower envelope of such lines"""
+    x, y = np.log([r["partners"] for r in rows]), np.log([r["n_window"] - alone for r in rows])
+    c = float(np.clip(np.polyfit(x, y, 1)[0], 0.0, 1.0))
+    return float(np.exp(np.mean(y - c * x))), c
+
+
 def shared_figure(d):
-    """<n> of the four schemes against the number of partners of an atom in its site, with the settings of one atom and with those searched for the partners, and the atoms of a cloud of the molasses above"""
-    fig, ax = style.figure("one", 7.2)
-    fig.subplots_adjust(left=0.17, right=0.97, bottom=0.155, top=0.755)
-    x = np.linspace(0, 10.4, 50)
+    """<n> of the four schemes against the number of partners of an atom in its site, with the settings optimized for each number (thick lines) and with those of one atom (thin lines), and the atoms of a cloud of the molasses above"""
+    fig, ax = style.figure("one", 7.8)
+    fig.subplots_adjust(left=0.17, right=0.97, bottom=0.145, top=0.735)
+    ax.set_yscale("log")
+    most, alone = max(r["partners"] for rows in d["together"].values() for r in rows), table(d)
     for name in LABORATORY:
         if name in d["shared"]:
-            rows, (_, label, look) = d["shared"][name], LABORATORY[name]
-            a, b = slope(rows)
-            ax.plot(x, a + b * x, color=look["color"], lw=style.DATA_PT, ls="-" if name in ("end", "m = 0") else style.DASHED)
-            ax.errorbar([r["partners"] for r in rows], [r["n_window"] for r in rows], [r["sem_window"] for r in rows], ls="none", ms=4.2, elinewidth=0.9, label=label, **look)
-            best = d["together"][name]
-            ax.errorbar([r["partners"] for r in best], [r["n_window"] for r in best], [r["sem_window"] for r in best], ls="none", ms=6.0, elinewidth=0.9, mfc="white", mew=1.2, zorder=4, **look)
-    ax.axvline(partners_of(1e4), color=style.MUTED, lw=0.9, ls=style.DOTTED)
-    ax.set(yscale="log", ylim=(2e-4, 0.3), xlim=(-0.4, 10.4), xlabel="partners in a site", ylabel="⟨n⟩ from 7 to 10 ms")
+            rows, best, (_, label, look), ls = d["shared"][name], d["together"][name], LABORATORY[name], "-" if name in ("end", "m = 0") else style.DASHED
+            one, (a, slope_) = dict(alone[name.removesuffix(" 2")]["default", None, 0.0], partners=0.0), slope(rows)
+            b, c = bent(best, one["n_window"])
+            x = np.linspace(0, 1.05 * most, 300)
+            ax.plot(x, one["n_window"] + b * x ** c, color=look["color"], lw=1.6, ls=ls)
+            ax.errorbar([r["partners"] for r in [one] + best], [r["n_window"] for r in [one] + best], [r["sem_window"] for r in [one] + best], ls="none", ms=4.6, elinewidth=0.9, **look)
+            ax.plot([], [], color=look["color"], lw=1.6, ls=ls, marker=look["marker"], ms=4.6, label=label)
+            ax.plot(x[x < 10.5], a + slope_ * x[x < 10.5], color=look["color"], lw=0.7, ls=ls, alpha=0.7)
+            ax.plot([r["partners"] for r in rows[1:]], [r["n_window"] for r in rows[1:]], ls="none", ms=2.6, alpha=0.7, **look)
+    for atoms in (1e4, 1e5):
+        if partners_of(atoms) < 1.05 * most:
+            ax.axvline(partners_of(atoms), color=style.MUTED, lw=0.9, ls=style.DOTTED, zorder=0)
+    ax.set(ylim=(3e-4, 0.3), xlim=(-0.03 * most, 1.05 * most), xlabel="other atoms in the site of an atom", ylabel="⟨n⟩ from 7 to 10 ms")
     top = ax.secondary_xaxis("top", functions=(lambda N: N / partners_of(1.0) / 1e4, lambda a: a * 1e4 * partners_of(1.0)))
     top.set_xlabel("atoms in a cloud of the molasses (10⁴)", fontsize=style.TICK_PT)
     top.tick_params(labelsize=style.TICK_PT)
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.0)
+    line = style.plt.Line2D
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles + [line([], [], color=style.MUTED, lw=1.6), line([], [], color=style.MUTED, lw=0.7, alpha=0.8)], labels + ["light optimized for each number", "light of one atom"], loc="upper center", ncol=2, frameon=False,
+               fontsize=style.TEXT_MIN_PT, columnspacing=1.0)
     figures.save(fig, IMAGES, "fig6_shared", path("shared", "together"))
 
 
@@ -298,10 +344,15 @@ def of_the_model(d):
     return out
 
 
+CLOUDS = ((1.4, "cloud of 10⁴ atoms,\n1.4 partners in a site"), (14.0, "cloud of 10⁵ atoms,\n14 partners in a site"))
+
+
 def answers_figure(d):
-    """<n> of both methods for one atom in each site in exact light, in laboratories with errors, with the partners of a cloud of 1e4 atoms, and for the published experiments, computed and measured"""
-    fig, ax = style.figure("two", 7.4)
-    fig.subplots_adjust(left=0.235, right=0.985, bottom=0.14, top=0.89)
+    """<n> of both methods for one atom in each site in exact light, in laboratories with errors, with the partners of clouds of 1e4 and of 1e5 atoms, and for the published experiments, computed and measured"""
+    shared = [q for q in CLOUDS if all(any(r["partners"] == q[0] for r in rows) for rows in d["together"].values())]
+    tall, after = 5.2 + 1.1 * len(shared), 2 + len(shared)
+    fig, ax = style.figure("two", tall)
+    fig.subplots_adjust(left=0.235, right=0.985, bottom=1.04 / tall, top=1 - 0.81 / tall)
     e = d["errors"]["sizes"]["1"]["n"]
     first = {"end": d["pulses"]["87"]["end"][0], "m = 0": d["pulses"]["87"]["m = 0"][0], **{n: next(r for case, r in d["free"]["87"].items() if case.startswith(n))[0] for n in ("D2 clock", "D2 stretched")}}
     case = {"end": "end", "m = 0": "m = 0", "D2 clock": "D2 clock 2", "D2 stretched": "D2 stretched"}
@@ -312,25 +363,26 @@ def answers_figure(d):
         low, mid, high = np.quantile([v for v in e[case[n]] if v is not None], (0.16, 0.5, 0.84))
         ax.plot([low, high], [1 + dy] * 2, color=look["color"], lw=1.8)
         ax.plot([mid], [1 + dy], ls="none", ms=5, **look)
-        r = d["together"][case[n]][0]
-        ax.errorbar([r["n_window"]], [2 + dy], xerr=[r["sem_window"]], ls="none", ms=5, elinewidth=1.0, **look)
+        for i, (partners, _) in enumerate(shared):
+            r = next(r for r in d["together"][case[n]] if r["partners"] == partners)
+            ax.errorbar([r["n_window"]], [2 + i + dy], xerr=[r["sem_window"]], ls="none", ms=5, elinewidth=1.0, **look)
     colors = {"Raman": (WINE, "o", -0.15), "EIT": (LOOK["D2 clock"]["color"], "s", 0.15)}
     for method, (n, low, high) in of_the_model(d).items():
         color, marker, dy = colors[method]
-        ax.plot([low, high], [3 + dy] * 2, color=color, lw=1.8)
-        ax.plot([n], [3 + dy], ls="none", marker=marker, ms=5, color=color)
+        ax.plot([low, high], [after + dy] * 2, color=color, lw=1.8)
+        ax.plot([n], [after + dy], ls="none", marker=marker, ms=5, color=color)
     for method, values in MEASURED.items():
         color, marker, dy = colors[method]
         for n, s, said, side in values:
-            ax.errorbar([n], [4 + dy], xerr=None if s is None else [s], ls="none", marker=marker, ms=5, mfc="white", mew=1.1, color=color, elinewidth=1.0)
+            ax.errorbar([n], [after + 1 + dy], xerr=None if s is None else [s], ls="none", marker=marker, ms=5, mfc="white", mew=1.1, color=color, elinewidth=1.0)
             x, y, ha, va = {"right": (1.09, 0.0, "left", "center"), "left": (1 / 1.09, 0.0, "right", "center"), "above": (1.0, -0.13, "center", "bottom"), "below": (1.0, 0.13, "center", "top")}[side]
-            ax.text(n * x, 4 + dy + y, said, ha=ha, va=va, fontsize=style.TEXT_MIN_PT, color=color)
-    names = ("one atom in a site,\nexact light", "errors of 5 percent\nand 10 mG", "cloud of 10⁴ atoms,\ncollisions in a site", "published experiments,\ncomputed", "published experiments,\nmeasured")
+            ax.text(n * x, after + 1 + dy + y, said, ha=ha, va=va, fontsize=style.TEXT_MIN_PT, color=color)
+    names = ("one atom in a site,\nexact light", "errors of 5 percent\nand 10 mG", *[said for _, said in shared], "published experiments,\ncomputed", "published experiments,\nmeasured")
     for i, text in enumerate(names):
         ax.text(-0.02, i, text, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=style.TICK_PT, linespacing=1.1)
         if i:
-            ax.axhline(i - 0.5, color=style.LIGHT, lw=0.5 if i != 3 else 1.1, zorder=0)
-    ax.set(xscale="log", xlim=(2.5e-4, 1.0), ylim=(4.62, -0.5), yticks=[], xlabel="⟨n⟩")
+            ax.axhline(i - 0.5, color=style.LIGHT, lw=0.5 if i != after else 1.1, zorder=0)
+    ax.set(xscale="log", xlim=(2.5e-4, 1.0), ylim=(after + 1.62, -0.5), yticks=[], xlabel="⟨n⟩")
     ax.spines["left"].set_visible(False)
     fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2)
     figures.save(fig, IMAGES, "fig1_answers", path("pulses", "free", "errors", "together", "published", "experiments"))
@@ -365,11 +417,30 @@ def experiments_figure(d):
     bx.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2)
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=-0.05, y=1.09)
-    figures.save(fig, IMAGES, "figv1_experiments", path("experiments"))
+    figures.save(fig, IMAGES, "figv2_experiments", path("experiments"))
+
+
+def crossed_figure(d):
+    """<n> of the two leading schemes with five partners at fixed settings, for two numbers of axial levels and two distributions of the partners' velocities"""
+    rows = {(r["scheme"], r["levels"], r["bound"]): r for r in d["crossed"]["rows"]}
+    levels, names = sorted({k[1] for k in rows}), ("end", "D2 stretched")
+    fig, ax = style.figure("one", 6.2)
+    fig.subplots_adjust(left=0.155, right=0.98, bottom=0.17, top=0.84)
+    for name, dx in zip(names, (-0.09, 0.09)):
+        n = [rows[name, m, b] for m, b in ((levels[0], False), (levels[1], False), (levels[0], True), (levels[1], True))]
+        ax.errorbar(np.arange(4) + dx, [1e3 * r["n_window"] for r in n], [1e3 * r["sem_window"] for r in n], ls="none", ms=5.5, elinewidth=1.0, capsize=2.5, label=SAID[name], **LOOK[name])
+    ax.set(xlim=(-0.5, 3.5), xlabel="axial levels of the clouds, velocities of the partners", ylabel="⟨n⟩ (10⁻³)")
+    ax.set_ylim(0, None)
+    ax.set_xticks(range(4), ["%d\n%s" % (m, b) for b in ("all", "bound") for m in levels])
+    ax.legend(loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2, handletextpad=0.4)
+    figures.save(fig, IMAGES, "figv1_crossed", path("crossed"))
 
 
 # the numbers of the pages -------------------------------------------------------------------------------------------------------------------------
 KEY = {"end": "end", "m = 0": "zero", "D2 clock": "clock", "D2 stretched": "stretched"}
+
+
+run_levels = lambda q: min(k[1] for k in q)                       # the axial levels of the clouds of the chapter
 
 
 def page_values(d):
@@ -384,6 +455,7 @@ def page_values(d):
             if r:
                 v["n_%s_%s" % (k, s)] = two(r["n_window"])
                 x, y = 1e-3 * np.array(r["times_us"]), np.log(np.maximum(r["n_t"], 1e-6))
+                v.update({"at%g_%s_%s" % (ms, k, s): two(r["n_t"][r["times_us"].index(1e3 * ms)]) for ms in (1, 2, 3) if 1e3 * ms in r["times_us"]})
                 under = np.nonzero(y < np.log(0.1))[0]
                 if len(under) and under[0]:
                     i = under[0]
@@ -428,19 +500,36 @@ def page_values(d):
         v["cold_one"] = "%.1f" % (100 * next(r["P0"] for r in d["shared"]["end"] if r["partners"] == 1))
         lines = {LABORATORY[n][0]: slope(rows) for n, rows in d["shared"].items()}
         v.update(partners="%.1f" % each, **{"per_partner_" + k: two(b) for k, (a, b) in lines.items()}, **{"kept_" + k: two(a + b * each) for k, (a, b) in lines.items()})
-        v.update(alone_ratio="%.0f" % (lines["stretched"][0] / lines["end"][0]))
+        one = lambda name: table(d)[name]["default", None, 0.0]["n_window"]
+        v.update(alone_ratio="%.0f" % (one("D2 stretched") / one("end")))
+    if "steady" in d:                                             # the largest change of <n> from a steady field to the largest scatter, from clouds with the same atoms
+        q = {(r["scheme"], r["extinction_dB"], r["scatter_mG"]): np.array(r["clouds"]) for r in d["steady"]}
+        far = {k: q[k[:2] + (max(SCATTERS),)] - n for k, n in q.items() if k[2] == 0.0}
+        for name, key in (("m = 0", "zero"), ("D2 clock 2", "clock")):
+            k = max((k for k in far if k[0] == name), key=lambda k: abs(far[k].mean() / q[k].mean()))
+            v["steady_" + key] = minus("%+.0f ± %.0f" % (100 * far[k].mean() / q[k].mean(), 100 * far[k].std(ddof=1) / np.sqrt(len(far[k])) / q[k].mean()))
+    if "crossed" in d:                                            # both approximations of the collisions removed, against the clouds of the chapter
+        q = {(r["scheme"], r["levels"], r["bound"]): r for r in d["crossed"]["rows"]}
+        most = max(k[1] for k in q)
+        for name, key in (("end", "end"), ("D2 stretched", "stretched")):
+            a, b = q[name, run_levels(q), False], q[name, most, True]
+            v.update({"crossed_" + key: pages.pm(b["n_window"], b["sem_window"]), "crossed_base_" + key: pages.pm(a["n_window"], a["sem_window"]),
+                      "crossed_change_" + key: minus("%+.0f ± %.0f" % (100 * (b["n_window"] / a["n_window"] - 1), 100 * b["n_window"] / a["n_window"] * np.hypot(a["sem_window"] / a["n_window"], b["sem_window"] / b["n_window"])))})
+        v["crossed_partners"] = "%g" % d["crossed"]["partners"]
     if "levels" in d:                                             # the hot cloud of EIT cooling with more axial levels
         v["hot_levels"] = pages.pm(d["levels"]["24"]["n_window"], d["levels"]["24"]["sem_window"])
-    if "own" in d:                                                # the stretched pair with the EOM in 50 G
-        q = {r["extinction_dB"]: r["n_window"] for r in d["own"]["pairs"]["D2 stretched"]}
-        v.update(own_pair_pure=two(q[None]), own_pair_10=two(q[10.0]))
-    if "together" in d:                                           # the settings searched for the partners: shared_ with those of a cloud of 1e4 atoms, five_ with five, and there_ the estimate of one atom in the first light
+    q = overview.alike(os.path.dirname(ROOT))["D2 stretched, EOM"]          # the stretched pair with the EOM in 50 G
+    v.update(own_pair_pure=two(q[None]["n_window"]), own_pair_10=two(q[10.0]["n_window"]))
+    if "together" in d:                                           # the settings optimized for the partners: shared_ with those of a cloud of 1e4 atoms, five_ with five, and there_ the estimate of one atom in the first light
         q = {LABORATORY[n][0]: rows for n, rows in d["together"].items()}
         for k, rows in q.items():
             v.update({"shared_" + k: two(rows[0]["n_window"]), "five_" + k: two(rows[1]["n_window"]), "there_" + k: two(rows[0]["estimate_alone"])})
+            v.update({"many_" + k: two(r["n_window"]) for r in rows if r["partners"] == 14.0})
         v["shared_ratio"] = "%.1f" % (q["stretched"][0]["n_window"] / q["end"][0]["n_window"])
+        if all(len(rows) > 2 for rows in q.values()):
+            v["many_ratio"] = "%.1f" % (q["stretched"][2]["n_window"] / q["end"][2]["n_window"])
         x, y = np.array(q["end"][0]["x"]), np.array(d["pulses"]["87"]["end"][0]["x"])
-        v.update(pump_more="%.0f" % 10 ** (2 * np.mean(x[4:6] - y[4:6])), pulse_shared="%.0f" % x[1], pulse_alone="%.0f" % y[1])
+        v.update(pump_more="%.0f" % 10 ** (2 * np.mean(x[4:6] - y[4:6])), pulse_shared="%.0f" % RC.clocked(x[1]), pulse_alone="%.0f" % RC.clocked(y[1]))
         probe = lambda s: 10 ** (s[0] + 2 * s[1]) * (301.0 + s[2])          # the power of the probe but for a constant: the detuning, the ratio of the two Rabi frequencies and the light shift of the control
         v["probe_more"] = "%.1f" % (probe(q["stretched"][0]["x"]) / probe(next(r for case, r in d["free"]["87"].items() if case.startswith("D2 stretched"))[0]["x"]))
     tried = of_the_model(d)
@@ -465,6 +554,8 @@ def page_values(d):
             u = np.array([x for x in values if x is not None])
             k = "all_%s_%s" % (LABORATORY[name][0], size)
             v.update({k: two(np.median(u)), k + "_low": two(np.quantile(u, 0.16)), k + "_high": two(np.quantile(u, 0.84))})
+    third = {(r["extinction_dB"], r["scatter_mG"]): r["n_window"] for r in d["pulses"]["87"]["degenerate"] if r["start"] == "default"}
+    v.update(n_degenerate_10=two(third[10.0, 0.0]), n_degenerate_mG50=two(third[None, 50.0]))
     for name, where in (("degenerate", ("pulses", "87", "degenerate")), ("heavy", ("pulses", "85", "end")), ("probes", ("channels", "87", "D1 F'2 second"))):
         for c, (m, _) in values_of(d, where).items():
             v["n_%s_%s" % (name, c.replace(" ", ""))] = two(m)
@@ -480,8 +571,9 @@ def page_content():
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
-FIGURES = {"regions": (regions_figure, ("map", "light")), "schemes": (schemes_figure, ("free", "pulses")), "time": (time_figure, ("map", "light")), "after": (after_figure, ("after", "light")), "errors": (errors_figure, ("errors",)),
-           "shared": (shared_figure, ("shared", "together")), "answers": (answers_figure, ("together", "errors", "pulses", "free", "published", "experiments")), "experiments": (experiments_figure, ("experiments",))}
+FIGURES = {"methods": (methods_figure, ("map", "light", "pulses")), "schemes": (schemes_figure, ("free", "pulses")), "time": (time_figure, ("map", "light")), "after": (after_figure, ("after", "light")), "errors": (errors_figure, ("errors",)),
+           "shared": (shared_figure, ("shared", "together")), "answers": (answers_figure, ("together", "errors", "pulses", "free", "published", "experiments")), "experiments": (experiments_figure, ("experiments",)),
+           "crossed": (crossed_figure, ("crossed",))}
 
 if __name__ == "__main__":
     d = load()

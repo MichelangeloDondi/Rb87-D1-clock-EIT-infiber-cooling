@@ -19,24 +19,70 @@ def settings():
     return repr(sorted((k, v) for k, v in vars(config).items() if k.isupper()))
 
 
+READ, MISSING = "KEEP_READ", 3                                     # the variable of a process that reads stored parts alone, and its exit code when one is missing
+
+
+def rounded(v):
+    """a value that json writes, with every number to nine digits: processors of different kinds differ in the last ones"""
+    if isinstance(v, float):
+        return float("%.9g" % v) + 0.0
+    if isinstance(v, dict):
+        return {k: rounded(q) for k, q in v.items()}
+    return [rounded(q) for q in v] if isinstance(v, (list, tuple)) else v
+
+
 def unit(folder, name, inputs, compute):
-    """the value of compute(), read from folder/name.json when that file holds the same inputs (any value that json writes) and the same config.py, or computed and
-    written there. A file with other inputs is set aside as name.old.json"""
+    """the value of compute(), read from folder/name.json when that file holds the same inputs (any value that json writes, the numbers to nine digits) and the same config.py, or computed and
+    written there. A file with other inputs is set aside as name.old.json. A process with READ in its environment computes nothing and leaves with the code MISSING where the file does not hold these inputs"""
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, name + ".json")
-    key = hashlib.sha256((json.dumps(inputs, sort_keys=True) + settings()).encode()).hexdigest()
+    exact, key = (hashlib.sha256((json.dumps(v, sort_keys=True) + settings()).encode()).hexdigest() for v in (inputs, rounded(inputs)))
     if os.path.exists(path):
         with open(path, encoding="utf-8") as fh:
             q = json.load(fh)
-        if isinstance(q, dict) and q.get("inputs") == key:
+        if isinstance(q, dict) and q.get("inputs") in (key, exact):    # parts stored before hold every digit
             return q["value"]
+        if os.environ.get(READ):
+            raise SystemExit(MISSING)
         os.replace(path, os.path.join(folder, name + ".old.json"))
         print("%s: other inputs than those of the stored part, which is now %s.old.json" % (name, name), flush=True)
+    if os.environ.get(READ):
+        raise SystemExit(MISSING)
     value = compute()
     with open(path + ".tmp", "w", encoding="utf-8", newline="\n") as fh:
         json.dump(dict(inputs=key, value=value), fh)
     os.replace(path + ".tmp", path)
     return value
+
+
+PART = "FARM_PART"                                                 # "2/5": of the jobs of a stage this process computes every fifth one, from the third, and other computers the others
+
+
+def _stored(args):
+    """the stored value of one job, or None where it is missing"""
+    function, job = args
+    os.environ[READ] = "1"
+    try:
+        return function(job)
+    except SystemExit:
+        return None
+    finally:
+        del os.environ[READ]
+
+
+def parts(pool, function, jobs):
+    """function(job) of every job, each of which it keeps with unit(): with PART in the environment this process computes its part, takes the stored values of the others and stops the run where some are missing"""
+    mine, count = (int(v) for v in os.environ.get(PART, "0/1").split("/"))
+    own, others, out = list(range(mine, len(jobs), count)), [i for i in range(len(jobs)) if i % count != mine], [None] * len(jobs)
+    for i, q in zip(own, pool.imap(function, [jobs[i] for i in own], chunksize=1)):
+        out[i] = q
+    for i, q in zip(others, pool.imap(_stored, [(function, jobs[i]) for i in others], chunksize=1)):
+        out[i] = q
+    missing = sum(q is None for q in out)
+    if missing:
+        print("part %d of %d done, %d of %d jobs belong to other parts and are not stored yet" % (mine, count, missing, len(jobs)), flush=True)
+        raise SystemExit(0)
+    return out
 
 
 def kept(*sources):

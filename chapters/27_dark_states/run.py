@@ -33,7 +33,7 @@ WORKERS = int(os.environ.get("RUN_WORKERS", "10"))
 CAMPAIGN = "chapter 27"
 CLOUDS = ("D2 tone", "D1", "D2 stretched", "D1 stretched")
 WITHOUT = "D2 stretched, no weak line"
-RADII_UM = np.arange(0.0, 16.1, 1.0)
+RADII_UM = np.arange(0.0, 16.1, 0.25)
 SHARES = (1e-3, 3e-3, 1e-2, 3e-2)                                  # of the power of the control, running back
 PHASES = 6                                                         # of the standing wave at the center of a site, evenly over a turn
 COUNT = 2200
@@ -213,6 +213,12 @@ STRONG_MHZ = 0.8                                                   # the further
 STRONGER = [(dB, phase, STRONG_MHZ) for dB in (20.0, 15.0, 10.0) for phase in ELLIPSES_DEG] + [(None, 0.0, STRONG_MHZ)] + [(dB, 0.0, 2 * STRONG_MHZ) for dB in (15.0, 10.0, None)]
 
 
+def impure_states(dB, phase, further):
+    """the slow states of the stretched pair of the D2 line across the core in impure light"""
+    p = impure_problem(dB, phase, further, STRONG_MHZ)
+    return [slow_states("D2 stretched", r, p) for r in RADII_UM]
+
+
 def impure():
     name, x = "D2 stretched", CL.design("D2 stretched")
     jobs = [dict(dB=dB, phase=phase, case=case, rabi_MHz=FURTHER[3]) for dB in PURITIES_DB for phase in ELLIPSES_DEG for case in CASES]
@@ -222,7 +228,7 @@ def impure():
     for dB in PURITIES_DB:
         for phase in ELLIPSES_DEG:
             for further in (False, True):
-                q = [slow_states(name, r, impure_problem(dB, phase, further, STRONG_MHZ)) for r in RADII_UM]
+                q = impure_states(dB, phase, further)
                 rows.append(dict(dB=dB, phase=phase, further=further, rate_per_s=[[a[0] for a in row] for row in q], shares=[[a[1] for a in row] for row in q]))
     O.save(RESULTS, "impure.json", dict(x=x.tolist(), count=IMPURE_COUNT, r_um=RADII_UM.tolist(), states=rows, clouds=clouds))
 

@@ -63,8 +63,8 @@ def draw():
     fig.subplots_adjust(left=0.075, right=0.985, bottom=0.155, top=0.86, wspace=0.28)
     ax = axs[0]
     ink, light = style.COLOR["master equation"], style.MUTED
-    ax.plot(x, [r["own_n_10ms"] for r in rows], color=light, marker="s", mfc="white", ms=4.5, lw=0.9, ls=style.DASHED)
-    ax.errorbar(x, [r["n_10ms"] for r in rows], yerr=[r["sem"] for r in rows], color=ink, marker="o", ms=4.5, lw=1.0, capsize=2)
+    ax.plot(x, [r["own_n_10ms"] for r in rows], color=light, marker="s", mfc="white", ms=4.5, lw=0.9, ls=style.DASHED, gid="as computed")
+    ax.errorbar(x, [r["n_10ms"] for r in rows], yerr=[r["sem"] for r in rows], color=ink, marker="o", ms=4.5, lw=1.0, capsize=2, gid="as computed")
     ax.set(yscale="log", xlabel="chapter whose search chose the settings", ylabel="⟨n⟩ after 10 ms", xticks=x)
     ax = axs[1]
     ax.bar(x, [r["hours"] for r in rows], color=style.LIGHT, edgecolor=ink, lw=0.6, width=0.6)

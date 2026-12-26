@@ -23,7 +23,7 @@ With the settings optimized for the initial temperature of 200/30 µK (radial/ax
 *__Fig. 7.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ The optimum of [Table 7.1](#optimum-tolerances-and-initial-temperatures). Both Λ systems of the probe and the control are coherent through both excited hyperfine levels. The clock pair runs through |2′,0⟩ and |1′,0⟩ (vermilion), and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple). Each system has the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The scheme is drawn as [Fig. 3.1](../03_d1_manifold/README.md#level-scheme-and-transitions). <!--v:annotations-->Red marks what this chapter adds: the paths through |1′,0⟩ and |1′,+1⟩, now coherent.<!--/v-->*
 
 <!-- begin far_note -->
-The rows without a letter in the table are 24 couplings of the tones to the other ground hyperfine level, 5.9 to 8.7 GHz from resonance. [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) gives what they cost at the optimum.
+The rows without a letter in the table are 24 couplings of the tones to the other ground hyperfine level, 5.9 to 8.7 GHz from resonance. [Clock-state light shifts and scattering](#clock-state-light-shifts-and-scattering) gives their effect at the optimum.
 <!-- end far_note -->
 
 ### F′ = 1 excitation paths
@@ -77,7 +77,7 @@ This chapter adds or changes the parameters below. Every other one keeps its val
 
 ![Optimization maps](images/fig2_map.png)
 
-*__Fig. 7.2. Optimization maps.__ ⟨n⟩ after 10 ms (a) and in the stationary state (b) on a grid of <!--v:map_grid-->7 × 7<!--/v--> detunings and probe ratios around the optimum (star). The offset ε of the narrow resonance from the red sideband is held. So are δ_eff, f_A, R and B. The powers therefore follow the detuning. White lines are contours.*
+*__Fig. 7.2. Optimization maps.__ ⟨n⟩ after 10 ms (a) and in the stationary state (b) on a grid of <!--v:map_grid-->7 × 7<!--/v--> detunings and probe ratios around the optimum (star). The offset ε of the narrow resonance from the red sideband is held. So are δ_eff, f_A, R and B. The powers therefore follow the detuning. The colors are a smooth surface through the points computed (dots), and white lines are contours.*
 
 At small probe ratios the cooling does not reach its stationary value within 10 ms. The lowest stationary ⟨n⟩ of the map is <!--v:ss_low-->4.2 × 10⁻³<!--/v--> and lies at Ω_p/Ω_c = <!--v:ss_low_ratio-->0.0508<!--/v-->. This probe is weaker than at the optimum after 10 ms, where Ω_p/Ω_c = <!--v:ratio-->0.0689<!--/v-->.
 
@@ -144,7 +144,7 @@ Every scan re-tunes the four tones at each field, as an experiment recalibrated 
 \frac{\gamma/2\pi}{1.40\ \mathrm{MHz/G}} \approx 18\ \mathrm{mG}.
 ```
 
-⟨n⟩ reaches 1.1 times its value at offsets of −10 mG and +10 mG from the optimum, and twice its value at −40 mG and +27 mG (b). ⟨n⟩ after 10 ms for 1 G ≤ |B| ≤ 4 G is 18 to 32 times its value at the optimum field (Fig. 7.7a).
+⟨n⟩ reaches 1.1 times its value at offsets of −10 mG and +10 mG from the optimum, and twice its value at −40 mG and +27 mG (b). ⟨n⟩ after 10 ms for 1 G ≤ |B| ≤ 4 G is 18 to 32 times its value at the optimum field (Fig. 7.7a), with the other settings held. With the settings optimized at each field it is 5 to 8 times ([chapter 11](../11_d2_line/README.md#the-magnetic-field)).
 
 A transverse field tilts the quantization axis. Each beam then also drives π transitions and those of the opposite σ out of the dark state (c). A transverse field of 10 mG raises ⟨n⟩ after 10 ms by 4.4 percent, and one of 50 mG by a factor of 7.0.
 
@@ -170,7 +170,7 @@ At +30.0 G the Zeeman energy matches the detuning of the probe and the control,
 \mu_B B/h = 42.0\ \mathrm{MHz}, \qquad \Delta/2\pi = 42.7\ \mathrm{MHz}.
 ```
 
-The tones then lie 13 to 29 MHz from the transitions out of the leak sublevels and 42.7 MHz from those of the clock pair. The cooling light itself thus returns the leaked atoms. The minimum lies near μ_B B = ħΔ, where the probe stands midway between the transitions out of |1,0⟩ and |1,+1⟩ and empties both quickly ([Sect. T.23](../../theory/magnetic_field.md#t23-the-optimum-at-high-field)). At 1 G neither mechanism acts, and ⟨n⟩ is 30 to 31 times its value at the two optima (Fig. 7.8a, b).
+The tones then lie 13 to 29 MHz from the transitions out of the leak sublevels and 42.7 MHz from those of the clock pair. The cooling light itself thus returns the leaked atoms. The minimum lies near μ_B B = ħΔ, where the probe stands midway between the transitions out of |1,0⟩ and |1,+1⟩ and empties both quickly ([Sect. T.23](../../theory/magnetic_field.md#t23-the-optimum-at-high-field)). At 1 G neither mechanism acts, and with the other settings held ⟨n⟩ is 30 to 31 times its value at the two optima (Fig. 7.8a, b).
 
 Near zero field |1,0⟩ holds up to 30 percent of the atoms after 1.2 ms and still 15 percent after 10 ms (Fig. 7.8d). At high field it holds up to 16 percent after 0.13 ms and 0.38 percent after 10 ms, and |1,+1⟩ and |2,−1⟩ stay below 6.2 percent and 0.32 percent. After 1 ms ⟨n⟩ is 2.6 × 10⁻¹ at high field and 1.4 × 10⁻¹ near zero field (Fig. 7.8c). The search that begins at the optimum at high field of chapter 6, within ±50 G converges at B = +30.0 G, with ⟨n⟩ after 10 ms = 8.2 × 10⁻³ (Table 7.2). This value is 1.58 times that of the optimum near zero field, and 99.4 percent of the atoms are in the axial ground level. The control is detuned by Δ/2π = 42.7 MHz, against 45.4 MHz near zero field.
 
@@ -235,7 +235,7 @@ The narrow peak lies 0.3 kHz below the red sideband at +299.2 kHz (e). It is γ/
 <!-- end processes_text -->
 
 <!-- begin far -->
-Each tone also drives the sublevels of the other ground hyperfine level, 5.9 to 8.7 GHz from resonance: 24 of the 48 couplings of the tones (Fig. 7.12). The dark state lies mostly in |1,−1⟩, and there these weak couplings act in two ways. They shift it: through them the control and the F = 2 repumper lower |1,−1⟩ by 4.8 kHz, against a narrow resonance 39 kHz wide. The probe must be placed with this shift. And they excite it: with them, the eliminated couplings excite |1,−1⟩ at 53 s⁻¹ instead of 28 s⁻¹. Every photon scattered heats the axial motion and may leave the atom outside the clock pair. With the laboratory tones of the optimum held, a model that neglected them would give ⟨n⟩ after 10 ms = 5.00 × 10⁻³ instead of 5.17 × 10⁻³. This value is 3.3 percent lower, and the stationary ⟨n⟩ is 7.5 percent lower (`python run.py far`). The model keeps every coupling of every tone.
+Each tone also drives the sublevels of the other ground hyperfine level, 5.9 to 8.7 GHz from resonance: 24 of the 48 couplings of the tones (Fig. 7.12). The dark state lies mostly in |1,−1⟩, and there these weak couplings act in two ways. They shift it: through them the control and the F = 2 repumper lower |1,−1⟩ by 4.8 kHz, against a narrow resonance 39 kHz wide. The probe must be placed with this shift. And they excite it: with them, the eliminated couplings excite |1,−1⟩ at 53 s⁻¹ in place of 28 s⁻¹. Every photon scattered heats the axial motion and may leave the atom outside the clock pair. With the laboratory tones of the optimum held, a model that neglected them would give ⟨n⟩ after 10 ms = 5.00 × 10⁻³ in place of 5.17 × 10⁻³. This value is 3.3 percent lower, and the stationary ⟨n⟩ is 7.5 percent lower (`python run.py far`). The model keeps every coupling of every tone.
 <!-- end far -->
 
 Together the tones shift |1,−1⟩ by <!--v:shift_g1-->−4.0<!--/v--> kHz and |2,+1⟩ by <!--v:shift_g2-->−4.9<!--/v--> kHz (Fig. 7.12a). Through the same couplings the tones empty |1,−1⟩ at <!--v:rate_g1-->53<!--/v--> s⁻¹. This is the main component of the dark state. The <!--v:dominant-->F = 1 repumper<!--/v--> gives the largest share of <!--v:rate_dominant-->28<!--/v--> s⁻¹ (Fig. 7.12b). It repumps nothing at the optimum ([Design choices](../../docs/DESIGN.md#sign-of-the-acousto-optic-frequency-shift)). After 10 ms a fraction <!--v:outside-->0.17<!--/v--> of the atoms is outside the clock pair, mostly in <!--v:outside_1-->|1,0⟩<!--/v--> (<!--v:outside_1_pop-->0.15<!--/v-->) and <!--v:outside_2-->|1,+1⟩<!--/v--> (<!--v:outside_2_pop-->0.01<!--/v-->).

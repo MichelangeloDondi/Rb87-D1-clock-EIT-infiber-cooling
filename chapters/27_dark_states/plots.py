@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
-from core import clouds as CL, constants as k, figures, optimize as O, pages, style          # noqa: E402
+from core import clouds as CL, constants as k, figures, optimize as O, overview, pages, style          # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 27
@@ -63,7 +63,7 @@ def states_figure(d):
         for g, rate in sorted(curves(d, name).items()):
             ax.plot(r, rate, color=COLORS[g][1], ls=line_of(g), lw=2.8 if g == CL.home(name) else 1.3, zorder=4 if g == CL.home(name) else 3)
         if name == "D2 stretched":
-            ax.plot(r, curves(d, run.WITHOUT)[(1, -1)], color=COLORS[(1, -1)][1], lw=0.8, marker="o", ms=2.4, mfc="white", mew=0.7, markevery=2)
+            ax.plot(r, curves(d, run.WITHOUT)[(1, -1)], color=COLORS[(1, -1)][1], lw=0.8, marker="o", ms=2.4, mfc="white", mew=0.7, markevery=8)
         ax.set(yscale="log", xlim=(0, 16), ylim=(30, 6e6), xticks=(0, 5, 10, 15), xlabel="distance from the axis (µm)")
         ax.set_title(SHORT[name], fontsize=style.LABEL_PT, pad=5)
         style.panel(ax, letter, x=0.0 if letter != "a" else -0.08, y=1.02)
@@ -224,9 +224,8 @@ def page_values(d):
     if "scaled" in d:
         at, half = d["rest"]["r_um"].index(d["scaled"]["r_um"]), len(d["rest"]["phase"]) // 2
         v["scaled_most"] = "%.0f" % np.ceil(100 * max(abs(a / b - 1) for name, n in d["scaled"]["clouds"].items() for a, b in zip(n, (d["rest"]["clouds"][name][at]["n"][0], d["rest"]["clouds"][name][at]["n"][half]))))
-    own = os.path.join(os.path.dirname(HERE), "17_stretched_pair", "results")
-    if os.path.exists(os.path.join(own, "own.json")):              # the settings of 50 G searched for impure light
-        v["own_pair_10"] = pages.plain(next(r["n_window"] for r in O.load(own, "own.json")["pairs"]["D2 stretched"] if r["extinction_dB"] == 10.0))
+    alike = overview.alike(os.path.dirname(os.path.dirname(HERE)))         # every setting optimized for each extinction ratio (chapter 14)
+    v.update({"own_%s_%g" % (key, dB): pages.plain(r["n_window"]) for key, name in (("pair", "D2 stretched, EOM"), ("clock", "D2 clock, EOM")) for dB, r in alike[name].items() if dB})
     return v
 
 

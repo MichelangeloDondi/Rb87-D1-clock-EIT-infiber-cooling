@@ -21,18 +21,20 @@ sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
 from scipy.interpolate import PchipInterpolator                    # noqa: E402
+from scipy.optimize import nnls                                    # noqa: E402
 from scipy.special import j0, j1                                   # noqa: E402
-from core import clouds, constants as C, figures, optimize as O, pages, style, trap          # noqa: E402
+from core import clouds, constants as C, curves, figures, optimize as O, pages, style, trap          # noqa: E402
 from core.collisions import Partners                               # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 26
 IMAGES = os.path.join(HERE, "images")
 RESULTS = run.RESULTS
-NAMES = {"D2 tone": "D2 line, clock pair, second EOM tone", "D1": "D1 line, clock pair, no pump", "D2 stretched": "D2 line, stretched pair", "D1 stretched": "D1 line, stretched pair"}
-LOOK = {"D2 tone": dict(color=style.COLOR["D2 line"], ls=style.DASHED), "D1": dict(color=style.INK, ls=style.DASHED), "D1 stretched": dict(color=style.OKABE_ITO["vermilion"], ls="-"),
-        "D2 stretched": dict(color=style.COLOR["D2 line"], ls="-")}
-TAG = {"D2 tone": "d2_tone", "D1": "d1", "D1 stretched": "d1_stretched", "D2 stretched": "d2_stretched"}
+NAMES = {"D2 tone": "D2 line, clock pair, second EOM tone", "D1 tone": "D1 line, clock pair, second EOM tone", "D1 laser": "D1 line, clock pair, pump laser", "D1": "D1 line, clock pair, no pump", "D2 stretched": "D2 line, stretched pair",
+         "D1 stretched": "D1 line, stretched pair"}
+LOOK = {"D2 tone": dict(color=style.COLOR["D2 line"], ls=style.DASHED), "D2 stretched": dict(color=style.COLOR["D2 line"], ls="-"), "D1 tone": dict(color=style.INK, ls=style.DASHED),
+        "D1 stretched": dict(color=style.INK, ls="-"), "D1 laser": dict(color=style.OKABE_ITO["reddish_purple"], ls="-."), "D1": dict(color=style.OKABE_ITO["orange"], ls=":")}
+TAG = {"D2 tone": "d2_tone", "D1 tone": "d1_tone", "D1 laser": "d1_laser", "D1": "d1", "D1 stretched": "d1_stretched", "D2 stretched": "d2_stretched"}
 QUARTER = 0.25
 DEPTH = 100.0                                                      # of the cloud of Figs. 26.1 and 26.2, on the transition of the probe
 SLICES, STEP_MS, COOLING_MS = 200, 0.02, 20.0                      # of a march, and the time of cooling of a thick cloud
@@ -95,13 +97,50 @@ def taken(d, name):
     return full - other, other
 
 
+GRID_TAU, GRID_F, TABLES = np.linspace(np.log(0.02), np.log(60.0), 500), np.linspace(np.log(1e-3), np.log(4.0), 300), {}          # of the tables of <n>
+
+
+def cold(d, name):
+    """<n> of the cold atoms against the power f of the probe over that of the design, a + b/f + c f: the other light heats as long as the cooling by the probe lasts, and a strong probe widens the narrow resonance.
+    The three constants come from the clouds at the powers computed, and none is negative"""
+    rows = d["budget"]["clouds"][name]
+    f, n, e = (np.array([q[k] if k in q else 0.05 * q["n_late"] for q in rows], float) for k in ("power", "n_late", "n_late_sem"))
+    a, b, c = nnls(np.column_stack([np.ones(len(f)), 1 / f, f]) / e[:, None], n / e)[0]
+    return lambda x: a + b / x + c * x
+
+
+def table(d, name):
+    """ln<n> of an atom at the logarithms GRID_TAU of the effective time and GRID_F of the power of the probe over that of the design: smooth curves through the clouds at the three powers, whose late part follows cold"""
+    rows = d["budget"]["clouds"][name]
+    key = (name, tuple(q["n_late"] for q in rows))
+    if key not in TABLES:
+        at = {}
+        for q in rows:
+            n, e = occupation(q), np.where(run.TIMES_MS >= run.LATE_MS[0], q.get("n_late_sem", 0.0), q.get("n_sem", 0.0))
+            s, w, _ = curves.fit(run.TIMES_MS, n, e, "falling", True, True) if np.ptp(n) else (run.TIMES_MS, n, 0.0)
+            at[q["power"]] = np.interp(GRID_TAU, np.log(s), np.log(w))
+        powers = sorted(at)
+        between = PchipInterpolator(np.log(powers), np.array([at[f] for f in powers]), axis=0)
+        hot = np.exp(between(np.clip(GRID_F, np.log(powers[0]), np.log(powers[-1]))))
+        TABLES[key] = np.log(hot + (1 - hot / hot[:, :1]) * (cold(d, name)(np.exp(GRID_F))[:, None] - hot[:, -1:]))
+    return TABLES[key]
+
+
+def looked_up(q, tau, f):
+    """<n> from a table at the effective times tau and the powers f"""
+    a = np.clip((np.log(np.maximum(tau, 1e-9)) - GRID_TAU[0]) / (GRID_TAU[1] - GRID_TAU[0]), 0, len(GRID_TAU) - 1.001)
+    b = np.clip((np.log(np.maximum(f, 1e-9)) - GRID_F[0]) / (GRID_F[1] - GRID_F[0]), 0, len(GRID_F) - 1.001)
+    i, j = a.astype(int), b.astype(int)
+    u, v = a - i, b - j
+    return np.exp((1 - v) * ((1 - u) * q[j, i] + u * q[j, i + 1]) + v * ((1 - u) * q[j + 1, i] + u * q[j + 1, i + 1]))
+
+
 def march(d, name, atoms, ends=False, end_ms=COOLING_MS, entry=1.0):
     """the probe through the cloud, slice by slice, Eq. (26.2): the times, the power of the probe in every slice over that of the design, and <n> of its atoms. The probe enters with the
     power entry. With ends it comes from both ends in turn, so quickly that an atom sees the mean of the two"""
     t, W = run.TIMES_MS, taken(d, name)[0]
     G, h = smooth(t, np.maximum.accumulate(np.maximum(W, 1e-6))), 1e-3
-    powers = sorted(q["power"] for q in d["budget"]["clouds"][name])
-    clouds_ = np.array([np.log(occupation(at_power(d, name, f))) for f in powers])               # each at the same effective times
+    n = table(d, name)
     times, tau, each = np.arange(0.0, end_ms + STEP_MS / 2, STEP_MS), np.zeros(SLICES), atoms / SLICES / flux(name)
     power, warm = np.zeros((len(times), SLICES)), np.zeros((len(times), SLICES))
 
@@ -112,11 +151,7 @@ def march(d, name, atoms, ends=False, end_ms=COOLING_MS, entry=1.0):
     for i in range(len(times)):
         k = each * (G(tau + h) - G(tau)) / h                                                     # photons per atom and effective ms: the same share of a stronger and of a weaker probe
         f = entry * (0.5 * (through(k) + through(k[::-1])[::-1]) if ends else through(k))
-        u = np.log(np.maximum(tau, t[0]))
-        rows = np.array([np.interp(u, np.log(t), row) for row in clouds_])
-        x = np.interp(np.log(np.maximum(f, 1e-9)), np.log(powers), np.arange(len(powers)))        # between the clouds at the powers computed
-        j = np.minimum(x.astype(int), len(powers) - 2)
-        power[i], warm[i] = f, np.exp((1 - (x - j)) * rows[j, np.arange(SLICES)] + (x - j) * rows[j + 1, np.arange(SLICES)])
+        power[i], warm[i] = f, looked_up(n, tau, f)
         tau = tau + f * STEP_MS
     return times, power, warm
 
@@ -212,16 +247,17 @@ def cloud_figure(d):
     figures.save(fig, IMAGES, "fig2_cloud", [os.path.join(RESULTS, "budget.json")])
 
 
-ATOMS = np.geomspace(1e5, 3e7, 31)
+ATOMS = np.concatenate([np.geomspace(1e5, 1.2e6, 6)[:-1], np.geomspace(1.2e6, 3e7, 36)])
 
 
 def atoms_figure(d):
-    fig, axs = style.figure("two", 6.6, ncols=2, sharey=True)
-    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.17, top=0.78, wspace=0.08)
+    fig, axs = style.figure("two", 7.2, ncols=2, sharey=True)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.155, top=0.73, wspace=0.08)
     for ax, ends, letter in zip(axs, (False, True), "ab"):
         for cloud, look in LOOK.items():
             if cloud in d["budget"]["clouds"]:
-                ax.plot(ATOMS, [warmest(d, cloud, N, ends) for N in ATOMS], lw=1.4, **look)
+                s, w = curves.through(np.log(ATOMS), np.log([warmest(d, cloud, N, ends) for N in ATOMS]))
+                ax.plot(np.exp(s), np.exp(w), lw=1.4, **look)
                 N = DEPTH / depth_per_atom(cloud)
                 ax.plot([N], [warmest(d, cloud, N, ends)], marker="o", ms=4.5, color=look["color"], mfc="white" if look["ls"] != "-" else look["color"], zorder=5)
         ax.set(xscale="log", yscale="log", xlim=(ATOMS[0], ATOMS[-1]), ylim=(0.007, 3), xlabel="atoms in the cloud")
@@ -269,8 +305,10 @@ def page_values(d):
     hot = [at_power(d, n, 1.0)["n"][k] / at_power(d, n, f)["n"][k] for n in names for f in (QUARTER, 2.0) for k in range(len(run.TIMES_MS)) if at_power(d, n, 1.0)["n"][k] > 0.2]
     v["scaling"] = "%.1f" % max(max(hot), 1 / min(hot))
     v.update({"lost_%s" % TAG[n]: "%.0f" % (100 * (1 - at_power(d, n, 1.0)["trapped"])) for n in names})
+    if "D1 tone" in d["budget"]["clouds"]:                        # both lines in the light of one EOM with a second drive
+        v.update(more_d1="%.0f" % (crossing(d, "D1 tone")[0] / crossing(d, "D2 tone")[0]))
     if "D1" in d["budget"]["clouds"]:
-        v.update(flux_ratio_d1="%.1f" % (flux("D1") / flux("D2 tone")), more_d1="%.0f" % (crossing(d, "D1")[0] / crossing(d, "D2 tone")[0]))
+        v.update(flux_ratio_d1="%.1f" % (flux("D1") / flux("D2 tone")))
     return v
 
 

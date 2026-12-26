@@ -42,7 +42,7 @@ Near the fiber axis circular light is almost pure σ⁺ with a small π part. Th
 \mathbf{e} \propto \hat{\mathbf{x}} + i\cos\theta_B\hat{\mathbf{y}} \qquad (T.55)
 ```
 
-has no σ⁻ part about a field in the plane of x and z. It is circular at 0° and linear at 90°. Between the two it keeps the optical pumping toward m = +2 at the price of a π part of the probe.
+has no σ⁻ part about a field in the plane of x and z. It is circular at 0° and linear at 90°. Between the two it keeps the optical pumping toward m = +2 and gives the probe a π part.
 
 ## T.36 The sublevel that collects the atoms
 
@@ -62,7 +62,7 @@ An excited atom reaches |2,+2⟩ before |1,+1⟩ with the probability 2/5. By th
 
 The first factor is the limit of the Λ system alone (Eq. T.27). Fig. T.14d compares this form with the master equation of the sixteen sublevels. With the transitions of |2′,+2⟩ alone the two agree within <!--v:sp_closed_dev-->28<!--/v--> percent between 4° and 24°.
 
-The tilt has a price. It gives the probe a π part, which excites |1,+1⟩ → |F′,+1⟩ out of the dark state, and the same for the control on |2,+1⟩. These excitations grow as θ_B² and lead to |1,0⟩ and |2,0⟩. With every transition ⟨n⟩ is lowest near <!--v:sp_best-->12<!--/v-->°.
+The tilt also gives the probe a π part, which excites |1,+1⟩ → |F′,+1⟩ out of the dark state, and the same for the control on |2,+1⟩. These excitations grow as θ_B² and lead to |1,0⟩ and |2,0⟩. With every transition ⟨n⟩ is lowest near <!--v:sp_best-->12<!--/v-->°.
 
 **Discussion.** The wait multiplies the limit by the cooling rate. A weaker probe therefore lowers ⟨n⟩ of an atom at rest, as long as the cooling ends within the time available. In the moving cloud the cooling must act during the short crossings of Sect. T.30, and a weaker probe is not free. The same argument holds for any pair whose decays lead to sublevels outside it.
 
@@ -88,7 +88,7 @@ The field also sets how far the cooling tones lie from the transitions that empt
 \frac{\Delta_{22}}{2\pi} \simeq \frac{\Delta}{2\pi} + \frac{\mu_BB}{2h}, \qquad \frac{\Delta_{10}}{2\pi} \simeq \frac{\Delta}{2\pi} + \frac{2\mu_BB}{3h}. \qquad (T.59)
 ```
 
-On the D2 line the second slope is 7μ_B/6h, since the g-factor of F′ = 2 is 2/3 there instead of 1/6. A field along the axis moves both tones away from these transitions. A field against it moves them closer, while the pair keeps its detuning and its dark state. At −50 G and the settings of Fig. T.14d the two tones lie only <!--v:sp_d22-->2<!--/v--> and <!--v:sp_d10-->9<!--/v--> MHz from resonance. The control and the probe then empty |2,+2⟩ and |1,0⟩ fast (Fig. T.15a).
+On the D2 line the second slope is 7μ_B/6h, since the g-factor of F′ = 2 is 2/3 there in place of 1/6. A field along the axis moves both tones away from these transitions. A field against it moves them closer, while the pair keeps its detuning and its dark state. At −50 G and the settings of Fig. T.14d the two tones lie only <!--v:sp_d22-->2<!--/v--> and <!--v:sp_d10-->9<!--/v--> MHz from resonance. The control and the probe then empty |2,+2⟩ and |1,0⟩ fast (Fig. T.15a).
 
 ![The rates at which the cooling tones empty two sublevels and the mean occupation against the field](images/fig15_strong_field.png)
 

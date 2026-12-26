@@ -20,7 +20,7 @@ sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
 import config                                                      # noqa: E402
-from core import cloud, figures, optimize as O, pages, style       # noqa: E402
+from core import cloud, curves, figures, optimize as O, pages, style       # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 18
@@ -86,13 +86,16 @@ def map_figure(d):
     fig.subplots_adjust(left=0.075, right=0.985, bottom=0.165, top=0.74, wspace=0.10)
     starts = (("default", dict(color=style.OKABE_ITO["blue"], marker="o")), ("hotter", dict(color=style.OKABE_ITO["vermilion"], marker="^")))
     for ax, letter, (name, rows) in zip(np.atleast_1d(axs), "abcde", clouds):
+        ax.set_yscale("log")
         for start, look in starts:
             r = next(q for q in rows if q["start"] == start)
             for xi, fill in zip(run.XI_MAP, ("white", None)):
-                p = sorted(((-q["side"] * q["separation_kHz"], q["n_window"] / r["one_in_map"]["n_window"]) for q in r["map"] if q["xi"] == xi))
-                ax.plot([a for a, _ in p], [b for _, b in p], lw=0.9, ms=3.8, **dict(look, mfc=fill or look["color"]))
+                one = r["one_in_map"]["n_window"]
+                for side in (-1, 1):                              # the further tone on each side of the first is a curve of its own
+                    p = np.array(sorted((-q["side"] * q["separation_kHz"], q["n_window"] / one, q["sem_window"] / one) for q in r["map"] if q["xi"] == xi and q["side"] == side)).T
+                    curves.draw(ax, *p, lw=0.9, ms=3.8, mfc=fill or look["color"], **look)
         ax.axhline(1.0, color=style.MUTED, lw=0.8, ls=":")
-        ax.set(xlabel="separation (kHz)", xlim=(-145, 145), xticks=(-100, 0, 100), yscale="log", ylim=(0.6, 7))
+        ax.set(xlabel="separation (kHz)", xlim=(-145, 145), xticks=(-100, 0, 100), ylim=(0.6, 7))
         ax.yaxis.set_major_locator(style.plt.FixedLocator((0.7, 1, 2, 4)))
         ax.yaxis.set_major_formatter(style.plt.FixedFormatter(("0.7", "1", "2", "4")))
         ax.yaxis.set_minor_formatter(style.plt.NullFormatter())

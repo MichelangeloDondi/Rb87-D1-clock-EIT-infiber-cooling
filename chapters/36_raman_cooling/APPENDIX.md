@@ -13,7 +13,7 @@
 In the frame of a pulse the state of an atom at the distance r from the axis holds the axial levels of |1,−1⟩ and of |2,−1⟩. It evolves with
 
 ```math
-\frac{H}{\hbar} = \sum_n \omega_n(r) |n\rangle\langle n| - \delta(t) |b\rangle\langle b| + \frac{\Omega(t) p(r)}{2}\left(|b\rangle\langle a| e^{i k_R z} + \mathrm{h.c.}\right), \qquad (A36.1)
+\frac{H}{\hbar} = \sum_n \omega_n(r) |n\rangle\langle n| + \delta(t) |b\rangle\langle b| + \frac{\Omega(t) p(r)}{2}\left(|b\rangle\langle a| e^{i k_R z} + \mathrm{h.c.}\right), \qquad (A36.1)
 ```
 
 with a and b the two sublevels, k_R the sum of the wave numbers of the two beams and δ the detuning below the carrier. The levels ω_n and the matrix elements of the recoil are those of the anharmonic site at r. The Rabi frequency Ω(t) has the Blackman shape, whose spectrum has no strong side lobes that would drive the carrier. The atom moves across the core in steps of 2 µs, and the shape of the pulse follows in steps of 0.5 µs. Held over 2 µs the pulse would have a spectrum that repeats every 500 kHz. Its copy then lies on the blue sidebands and heats.
@@ -34,7 +34,7 @@ Every scheme is searched from 200/30 µK, and its settings serve the other two t
 \mathbf{p}_{k+1} = \mathbf{p}_k \sum_j w_j U_j e^{G_j t_\mathrm{p}}, \qquad (A36.2)
 ```
 
-with U_j the transfers of the pulse at the distance r_j, G_j the rates of the pumping light there and t_p the pumping time. The weight w_j is the share of its period that the atom spends at r_j. Two rounds in the whole model follow, with <!--v:count_search-->550<!--/v--> atoms per point and the same random numbers at every point. The estimate does not hold for light that stays on. This scheme is searched in the whole model alone, in up to six rounds with half as many atoms. A sweep may end no closer than 40 kHz to the carrier, and <!--v:at_bound-->neither<!--/v--> of the two searches with sweeps ends there.
+with U_j the transfers of the pulse at the distance r_j, G_j the rates of the pumping light there and t_p the pumping time. The weight w_j is the share of its period that the atom spends at r_j. Two rounds in the whole model follow, with <!--v:count_search-->550<!--/v--> atoms per point and the same random numbers at every point. The estimate does not hold for light that stays on. This scheme is optimized in the whole model alone, in up to six rounds with half as many atoms. A sweep may end no closer than 40 kHz to the carrier, and <!--v:at_bound-->neither<!--/v--> of the two searches with sweeps ends there.
 
 *__Table 36.1. The settings of every scheme.__ The times are those of the whole model, in steps of 2 µs. The two tones on F = 2 have the Rabi frequency given and 0.7 times it, for a dipole factor of one. The third tone drives F = 1 → F′ = 1.*
 

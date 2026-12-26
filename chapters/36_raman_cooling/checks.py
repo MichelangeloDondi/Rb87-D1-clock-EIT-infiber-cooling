@@ -54,6 +54,6 @@ if "motion" in d:                                             # both follow the 
     report("the clouds of wave functions and of classical orbits agree within three standard errors at every time", max(apart.values()) < 3, "; ".join("%s: %.1f" % q for q in apart.items()))
 if "published" in d:
     v = plots.page_values(d)
-    report("the sidebands of the model with the published pulses read <n> on both sides of the measured one", float(v["read_peak"]) < 0.25 < float(v["read_axis"]), "%s and %s against 0.25" % (v["read_peak"], v["read_axis"]))
+    report("the sidebands of the model with the published pulses read <n> on both sides of the measured one", float(v["read_high"]) < 0.25 < float(v["read_axis"]), "%s and %s against 0.25" % (v["read_high"], v["read_axis"]))
 chapter.refinement(HERE, plots.page_content())
 finish()

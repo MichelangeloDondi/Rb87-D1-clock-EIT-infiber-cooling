@@ -6,11 +6,11 @@
   "../results/clouds.json": "ddcf0f2be37ffa6264f534249459fb296f870660b9d7a267bc947650552a7e52"
  },
  "fig3_across": {
-  "../results/across.json": "b2f0bd0eb5cd037a1ecbb772fb6b581e6f10f24c99ec8dee5998f05af269124a"
+  "../results/across.json": "80ddc4af00b38e9f0e290c37afc0fc894df26ecdc4fcd078b4ef983eba8d17f2"
  },
  "fig4_conditions": {
   "../results/clouds.json": "ddcf0f2be37ffa6264f534249459fb296f870660b9d7a267bc947650552a7e52",
-  "../results/conditions.json": "0a56456bbfc5c9664c36a6882c7d1d252643a3979d00257174cc852d11c602a1",
-  "../results/field.json": "365291ded30a2f90faa666152bbd09844ef1ff99d97c30c839558cc17900ee72"
+  "../results/conditions.json": "dde4758acb460fe652abcea78d3f50f7938364796b637ff963d63ea7e3191ba2",
+  "../results/field.json": "f765940ac5da95593b52bf110a90076802d25467452ccbec20717e9c77fbe7b1"
  }
 }

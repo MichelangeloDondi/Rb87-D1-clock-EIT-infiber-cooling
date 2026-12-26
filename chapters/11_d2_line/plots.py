@@ -321,7 +321,7 @@ def low_figure(d):
 
 
 def beyond_figure(d):
-    """<n> against the field from 45 to 65 G: (a) one atom on the axis, with the other settings searched again; (b) the moving clouds at the settings of an optimum"""
+    """<n> against the field from 45 to 65 G: (a) one atom on the axis, with the other settings optimized again; (b) the moving clouds at the settings of an optimum"""
     q = d["beyond"]
     fig, (ax, bx) = style.figure("two", 6.6, ncols=2)
     fig.subplots_adjust(left=0.085, right=0.985, bottom=0.175, top=0.845, wspace=0.25)
@@ -446,6 +446,12 @@ def emptying(d):
     return out
 
 
+def peak_block():
+    """<n> of the D2 line at 0.5 G over that at 0.06 G in the sweep of the block model, whose settings are optimized as those of the D1 line"""
+    n = {r["B_G"]: r["n_10ms"] for r in O.load(RESULTS, "sweep.json")["lines"]["D2"]}
+    return n[0.5] / n[0.06]
+
+
 def page_values(d):
     U = trap.depth_MHz()
     lo, hi = {l: best(d, l, 0, 8) for l in run.LINES}, {"D1": best(d, "D1", 8, 50), "D2": best(d, "D2", 8, 33)}
@@ -472,7 +478,7 @@ def page_values(d):
              d2_top=sci(top["n_10ms"], 1), d2_top_B="%.0f" % top["B_G"],
              d1_ch7=sci(O.load(run.CHAPTER7, "optimum_highfield.json")["n_10ms"], 1), d1_ch7_B="%.0f" % run.starts("D1")["high"][6],
              d1_high_B="%.0f" % hi["D1"]["B_G"], d2_high_B="%.0f" % hi["D2"]["B_G"], peak_B="%g" % peak,
-             d1_peak="%.0f" % (at_peak["D1"] / lo["D1"]["n_10ms"]), d2_peak="%.0f" % (at_peak["D2"] / lo["D2"]["n_10ms"]),
+             d1_peak="%.0f" % (at_peak["D1"] / lo["D1"]["n_10ms"]), d2_peak="%.0f" % (at_peak["D2"] / lo["D2"]["n_10ms"]), d2_peak_block="%.1f" % peak_block(),
              neg_d1="%.1f" % neg["D1"], neg_d2="%.1f" % neg["D2"], pop_high_d2="%.0f to %.0f" % tuple(sorted(100 * q["ground"]["1,-1"]["pop"] for q in (hi["D2"], top))),
              pop_low_d2="%.0f" % (100 * lo["D2"]["ground"]["1,-1"]["pop"]), ratio_low="%.1f" % (lo["D2"]["n_10ms"] / lo["D1"]["n_10ms"]),
              ratio_high="%.1f" % (min(hi["D2"]["n_10ms"], top["n_10ms"]) / hi["D1"]["n_10ms"]), aom_d2="%.0f to %.0f" % tuple(sorted(abs(q["settings"]["aom_MHz"]) / 2 for q in (lo["D2"], hi["D2"], top))[::2]),

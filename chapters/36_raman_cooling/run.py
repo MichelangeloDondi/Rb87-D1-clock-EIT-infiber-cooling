@@ -156,7 +156,7 @@ def final():
     with Pool(WORKERS) as pool:
         for scheme, start in [(s, t) for t in STARTS for s in SCHEMES if "%s; default" % s in found]:
             key, q = "%s; %s" % (scheme, start), found["%s; default" % scheme]
-            rows = keep.unit(UNITS, "final_%s" % key.replace("; ", "_").replace(", ", "_").replace(" ", "_"), [q["x"], FINAL_COUNT], lambda: pool.map(_one, [(scheme, q["x"], start, FINAL_COUNT // parts, 1 + k) for k in range(parts)], chunksize=1))
+            rows = keep.unit(UNITS, "final_%s" % key.replace("; ", "_").replace(", ", "_").replace(" ", "_"), [q["x"], FINAL_COUNT, RC.SAMPLED], lambda: pool.map(_one, [(scheme, q["x"], start, FINAL_COUNT // parts, 1 + k) for k in range(parts)], chunksize=1))
             n = np.array([r["n_t"] for r in rows])
             out[key] = dict(x=q["x"], times_us=rows[0]["times_us"], n_t=n.mean(0).tolist(), sem_t=(n.std(0, ddof=1) / np.sqrt(parts)).tolist(), kept_t=np.mean([r["kept_t"] for r in rows], axis=0).tolist(),
                             n_window=float(np.mean([r["n_window"] for r in rows])), sem_window=float(np.std([r["n_window"] for r in rows], ddof=1) / np.sqrt(parts)),
@@ -200,7 +200,7 @@ def errors():
             x = found["%s; default" % scheme]["x"]
             cases = [("none", 0.0)] + [(kind, v) for kind, values in ERRORS.items() for v in values]
             jobs = [(scheme, x, kind, v, ERROR_COUNT // parts, 11 + k) for kind, v in cases for k in range(parts)]
-            rows = keep.unit(UNITS, "errors_%s" % scheme.replace(", ", "_").replace(" ", "_"), [x, [list(c) for c in cases], ERROR_COUNT], lambda: pool.map(_error, jobs, chunksize=1))
+            rows = keep.unit(UNITS, "errors_%s" % scheme.replace(", ", "_").replace(" ", "_"), [x, [list(c) for c in cases], ERROR_COUNT, RC.SAMPLED], lambda: pool.map(_error, jobs, chunksize=1))
             out[scheme] = []
             for i, (kind, v) in enumerate(cases):
                 n = np.array([r["n_window"] for r in rows[parts * i:parts * (i + 1)]])
@@ -342,7 +342,7 @@ def _at_rest(name):
     """the same for the pulses of a scheme at every node: the rate from ten cycles that start in n = 1, and <n> after 10 ms from the axial temperature of 30 uK"""
     core, cycle = _motion_core(name, 40)
     e = RC.Estimate("default", core.N, RS.FIELD_G)
-    T, N, h, period = e.cycle(core, cycle[1][1]), core.N, core.home * core.N, len(core.pulses[0]) * RC.STEP_US + cycle[1][1]
+    T, N, h, period = e.cycle(core, cycle[1][1]), core.N, core.home * core.N, len(core.pulses[0]) * RC.STEP_US + RC.clocked(cycle[1][1])
     out, ladder = dict(r_um=core.radii.tolist(), rate=[], n=[], period_us=period), np.tile(np.arange(N), RC.NG)
     for j, q in enumerate(core.sites):
         one = np.zeros(RC.NG * N)
@@ -406,6 +406,11 @@ PULSES = [(LONG, rabi, delta, both) for both in (False, True) for delta in (367.
 SPECTRUM_kHz, PROBES_US, PROBE_RABI, SEEDS = tuple(range(-920, 921, 20)), (25.0, 50.0, 100.0, 150.0, 250.0), (20.0, 30.0, 45.0, 65.0), 2
 
 
+def _after(q, cycles):
+    """the time (us) at which a number of cycles of the pulses q ends"""
+    return cycles * (RC.clocked(q["duration_us"]) + RC.clocked(q["pump_us"]))
+
+
 def _published_core(q, rabi, delta, both):
     """the pulses and the pumping light of the paper. The field lies along the fiber. pi light on F = 2 -> F' = 2 of the D1 line enters from the side of the fiber and leaves |2, 0> dark, and linearly polarized
     light along the fiber on F = 3 -> F' = 3 empties the upper level"""
@@ -418,7 +423,7 @@ def _published(job):
     """<n> of the cloud after a number of cycles"""
     q, rabi, delta, both, seed = job
     core = _published_core(q, rabi, delta, both)
-    return RC.evaluate(core, [("pulse", 0), ("pump", q["pump_us"])], 110, "published %d" % seed, "default", [c * (q["duration_us"] + q["pump_us"]) for c in q["cycles"]], seed)
+    return RC.evaluate(core, [("pulse", 0), ("pump", q["pump_us"])], 110, "published %d" % seed, "default", [_after(q, c) for c in q["cycles"]], seed)
 
 
 def _spectrum(job):
@@ -426,7 +431,7 @@ def _spectrum(job):
     rabi, both, cooling, seed = job
     core, cld, state = _published_core(LONG, rabi, cooling or 0.0, both), EN.cloud(110, "published %d" % seed, 26, "default"), None
     if cooling is not None:
-        state = RC.follow(core, [("pulse", 0), ("pump", LONG["pump_us"])], cld, [LONG["cycles"][-1] * (LONG["duration_us"] + LONG["pump_us"])], seed)["state"]
+        state = RC.follow(core, [("pulse", 0), ("pump", LONG["pump_us"])], cld, [_after(LONG, LONG["cycles"][-1])], seed)["state"]
     per, out = cld.weights[cld.atom] / cld.counts[cld.atom], []
     for f in SPECTRUM_kHz:
         core.pulses = [core.propagators(RC.Pulse(-f, rabi, PROBES_US[-1], None, "square"))]
@@ -450,7 +455,7 @@ def published():
     points = O.load(RESULTS, "measured.json")                      # the points of Fig. 2b of the paper, read from the figure
     at = lambda name: np.interp(np.array(SPECTRUM_kHz) * 1e-3, points["MHz"], points[name])
     with Pool(WORKERS) as pool:
-        run = lambda name, f, jobs: [g.get() for g in [pool.apply_async(keep.unit, (UNITS, "%s_%d" % (name, i), list(j), partial(f, j))) for i, j in enumerate(jobs)]]
+        run = lambda name, f, jobs: [g.get() for g in [pool.apply_async(keep.unit, (UNITS, "%s_%d" % (name, i), list(j) + [RC.SAMPLED], partial(f, j))) for i, j in enumerate(jobs)]]
         got = run("published", _published, jobs)
         first = [(rabi, both, None, s) for both in (False, True) for rabi in PROBE_RABI for s in range(SEEDS)]
         before = np.mean(np.reshape(run("spectrum", _spectrum, first), (2, len(PROBE_RABI), SEEDS, len(SPECTRUM_kHz), len(PROBES_US))), axis=2)
@@ -465,7 +470,7 @@ def published():
     for k, (q, rabi, delta, both) in enumerate(PULSES):
         c = got[k * seeds:(k + 1) * seeds]
         n = np.array([v["n_t"] for v in c])
-        rows.append(dict(rabi_kHz=rabi, delta_kHz=delta, both=both, ms=[1e-3 * n_ * (q["duration_us"] + q["pump_us"]) for n_ in q["cycles"]], n=n.mean(axis=0).tolist(), sem=(n.std(axis=0, ddof=1) / np.sqrt(seeds)).tolist(), P0=float(np.mean([v["P0"] for v in c])),
+        rows.append(dict(rabi_kHz=rabi, delta_kHz=delta, both=both, ms=[1e-3 * _after(q, n_) for n_ in q["cycles"]], n=n.mean(axis=0).tolist(), sem=(n.std(axis=0, ddof=1) / np.sqrt(seeds)).tolist(), P0=float(np.mean([v["P0"] for v in c])),
                          lost=float(np.mean([v["lost_10ms"] for v in c])), **q))
         print("%g us, %g kHz, %g kHz below the carrier%s:" % (q["duration_us"], rabi, delta, ", both pairs" * both), np.round(rows[-1]["n"], 3).tolist(), "P0 %.2f" % rows[-1]["P0"], flush=True)
     cld = EN.cloud(4400, "published", 26)
@@ -488,14 +493,14 @@ def orbit_sidebands(cld, steps=4000, step_us=0.5):
 
 def _remaining(delta):
     """<n> of each trajectory of one cloud after the published cycles at the Rabi frequency of the fitted spectrum, None once it is lost"""
-    r = RC.follow(_published_core(LONG, 45.0, delta, False), [("pulse", 0), ("pump", LONG["pump_us"])], EN.cloud(110, "published 0", 26, "default"), [LONG["cycles"][-1] * (LONG["duration_us"] + LONG["pump_us"])], 0)
+    r = RC.follow(_published_core(LONG, 45.0, delta, False), [("pulse", 0), ("pump", LONG["pump_us"])], EN.cloud(110, "published 0", 26, "default"), [_after(LONG, LONG["cycles"][-1])], 0)
     return [float(v) if np.isfinite(v) else None for v in r["n"][-1]]
 
 
 def remaining():
     deltas, cld = (367.0, 320.0), EN.cloud(110, "published 0", 26, "default")
     with Pool(min(WORKERS, len(deltas))) as pool:
-        n = [g.get() for g in [pool.apply_async(keep.unit, (UNITS, "remaining_%g" % d, [d], partial(_remaining, d))) for d in deltas]]
+        n = [g.get() for g in [pool.apply_async(keep.unit, (UNITS, "remaining_%g" % d, [d, RC.SAMPLED], partial(_remaining, d))) for d in deltas]]
     O.save(RESULTS, "remaining.json", dict(delta_kHz=deltas, n=n, sideband_kHz=orbit_sidebands(cld).round(2).tolist(), weight=(cld.weights[cld.atom] / cld.counts[cld.atom]).tolist()))
 
 

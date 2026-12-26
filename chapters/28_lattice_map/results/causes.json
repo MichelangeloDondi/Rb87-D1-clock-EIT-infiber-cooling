@@ -1,0 +1,340 @@
+{
+ "rows": [
+  {
+   "name": "D2 clock, EOM",
+   "case": "none",
+   "factor": 1.0,
+   "n": 0.0139683311418463
+  },
+  {
+   "name": "D2 clock, EOM",
+   "case": "both",
+   "factor": 0.8,
+   "n": 0.03964127868759156
+  },
+  {
+   "name": "D2 clock, EOM",
+   "case": "frequency",
+   "factor": 0.8,
+   "n": 0.2175694504353329
+  },
+  {
+   "name": "D2 clock, EOM",
+   "case": "lines",
+   "factor": 0.8,
+   "n": 0.0293994533167231
+  },
+  {
+   "name": "D2 clock, EOM",
+   "case": "both",
+   "factor": 1.25,
+   "n": 0.017654198581915685
+  },
+  {
+   "name": "D2 clock, EOM",
+   "case": "frequency",
+   "factor": 1.25,
+   "n": 0.04605883345105702
+  },
+  {
+   "name": "D2 clock, EOM",
+   "case": "lines",
+   "factor": 1.25,
+   "n": 0.05701385336476127
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "case": "none",
+   "factor": 1.0,
+   "n": 0.006435695056854112
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "case": "both",
+   "factor": 0.8,
+   "n": 0.018085116344927765
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "case": "frequency",
+   "factor": 0.8,
+   "n": 0.10384640498640157
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "case": "lines",
+   "factor": 0.8,
+   "n": 0.011892511159003874
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "case": "both",
+   "factor": 1.25,
+   "n": 0.010146159496393326
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "case": "frequency",
+   "factor": 1.25,
+   "n": 0.015829128577171996
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "case": "lines",
+   "factor": 1.25,
+   "n": 0.02099157927962063
+  },
+  {
+   "name": "D2 clock, AOMs",
+   "case": "none",
+   "factor": 1.0,
+   "n": 0.009912284755363272
+  },
+  {
+   "name": "D2 clock, AOMs",
+   "case": "both",
+   "factor": 0.8,
+   "n": 0.04658504196685111
+  },
+  {
+   "name": "D2 clock, AOMs",
+   "case": "frequency",
+   "factor": 0.8,
+   "n": 0.20686158569335752
+  },
+  {
+   "name": "D2 clock, AOMs",
+   "case": "lines",
+   "factor": 0.8,
+   "n": 0.02028593810943445
+  },
+  {
+   "name": "D2 clock, AOMs",
+   "case": "both",
+   "factor": 1.25,
+   "n": 0.013568333313740175
+  },
+  {
+   "name": "D2 clock, AOMs",
+   "case": "frequency",
+   "factor": 1.25,
+   "n": 0.03143135677530899
+  },
+  {
+   "name": "D2 clock, AOMs",
+   "case": "lines",
+   "factor": 1.25,
+   "n": 0.05279218567426304
+  },
+  {
+   "name": "D2 stretched, AOMs",
+   "case": "none",
+   "factor": 1.0,
+   "n": 0.0039034357402002403
+  },
+  {
+   "name": "D2 stretched, AOMs",
+   "case": "both",
+   "factor": 0.8,
+   "n": 0.01055145071404175
+  },
+  {
+   "name": "D2 stretched, AOMs",
+   "case": "frequency",
+   "factor": 0.8,
+   "n": 0.05219008818217881
+  },
+  {
+   "name": "D2 stretched, AOMs",
+   "case": "lines",
+   "factor": 0.8,
+   "n": 0.006954288806383645
+  },
+  {
+   "name": "D2 stretched, AOMs",
+   "case": "both",
+   "factor": 1.25,
+   "n": 0.005352142830536609
+  },
+  {
+   "name": "D2 stretched, AOMs",
+   "case": "frequency",
+   "factor": 1.25,
+   "n": 0.00839572653099192
+  },
+  {
+   "name": "D2 stretched, AOMs",
+   "case": "lines",
+   "factor": 1.25,
+   "n": 0.01584651375795762
+  },
+  {
+   "name": "D1 clock, EOM",
+   "case": "none",
+   "factor": 1.0,
+   "n": 0.013527419948559449
+  },
+  {
+   "name": "D1 clock, EOM",
+   "case": "both",
+   "factor": 0.8,
+   "n": 0.015186697430888713
+  },
+  {
+   "name": "D1 clock, EOM",
+   "case": "frequency",
+   "factor": 0.8,
+   "n": 0.017053146983092494
+  },
+  {
+   "name": "D1 clock, EOM",
+   "case": "lines",
+   "factor": 0.8,
+   "n": 0.016221024495186157
+  },
+  {
+   "name": "D1 clock, EOM",
+   "case": "both",
+   "factor": 1.25,
+   "n": 0.014526164303009853
+  },
+  {
+   "name": "D1 clock, EOM",
+   "case": "frequency",
+   "factor": 1.25,
+   "n": 0.015488524943183542
+  },
+  {
+   "name": "D1 clock, EOM",
+   "case": "lines",
+   "factor": 1.25,
+   "n": 0.018460959443435242
+  },
+  {
+   "name": "D1 stretched, EOM",
+   "case": "none",
+   "factor": 1.0,
+   "n": 0.005071132475588467
+  },
+  {
+   "name": "D1 stretched, EOM",
+   "case": "both",
+   "factor": 0.8,
+   "n": 0.283227435738606
+  },
+  {
+   "name": "D1 stretched, EOM",
+   "case": "frequency",
+   "factor": 0.8,
+   "n": 0.4786602709424421
+  },
+  {
+   "name": "D1 stretched, EOM",
+   "case": "lines",
+   "factor": 0.8,
+   "n": 0.007162791225507495
+  },
+  {
+   "name": "D1 stretched, EOM",
+   "case": "both",
+   "factor": 1.25,
+   "n": 0.014761240428370246
+  },
+  {
+   "name": "D1 stretched, EOM",
+   "case": "frequency",
+   "factor": 1.25,
+   "n": 0.04818872101361649
+  },
+  {
+   "name": "D1 stretched, EOM",
+   "case": "lines",
+   "factor": 1.25,
+   "n": 0.012909252021830324
+  },
+  {
+   "name": "pulses, |1,-1>",
+   "case": "none",
+   "factor": 1.0,
+   "n": 0.00047462096501675876
+  },
+  {
+   "name": "pulses, |1,-1>",
+   "case": "both",
+   "factor": 0.8,
+   "n": 0.0006190787495849397
+  },
+  {
+   "name": "pulses, |1,-1>",
+   "case": "frequency",
+   "factor": 0.8,
+   "n": 0.0006167683833976051
+  },
+  {
+   "name": "pulses, |1,-1>",
+   "case": "lines",
+   "factor": 0.8,
+   "n": 0.0004721413530795566
+  },
+  {
+   "name": "pulses, |1,-1>",
+   "case": "both",
+   "factor": 1.25,
+   "n": 0.0007870722408670714
+  },
+  {
+   "name": "pulses, |1,-1>",
+   "case": "frequency",
+   "factor": 1.25,
+   "n": 0.0005314593440860949
+  },
+  {
+   "name": "pulses, |1,-1>",
+   "case": "lines",
+   "factor": 1.25,
+   "n": 0.0007376883325132972
+  },
+  {
+   "name": "pulses, |1,0>",
+   "case": "none",
+   "factor": 1.0,
+   "n": 0.0026544061035199576
+  },
+  {
+   "name": "pulses, |1,0>",
+   "case": "both",
+   "factor": 0.8,
+   "n": 0.004853760510354191
+  },
+  {
+   "name": "pulses, |1,0>",
+   "case": "frequency",
+   "factor": 0.8,
+   "n": 0.0034615060188513303
+  },
+  {
+   "name": "pulses, |1,0>",
+   "case": "lines",
+   "factor": 0.8,
+   "n": 0.003723836876163828
+  },
+  {
+   "name": "pulses, |1,0>",
+   "case": "both",
+   "factor": 1.25,
+   "n": 0.005302490820358073
+  },
+  {
+   "name": "pulses, |1,0>",
+   "case": "frequency",
+   "factor": 1.25,
+   "n": 0.0023725850564422276
+  },
+  {
+   "name": "pulses, |1,0>",
+   "case": "lines",
+   "factor": 1.25,
+   "n": 0.005783913612824993
+  }
+ ]
+}

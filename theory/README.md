@@ -4,7 +4,7 @@
 [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [Motivation and the two-level atom →](two_level_atom.md)
 <!-- end nav -->
 
-The theory derives cooling by electromagnetically induced transparency (EIT) of the axial motion of ⁸⁷Rb on the D1 line. It has eight steps for a reader who knows the two-level atom and has not met EIT. Each closed form is written once in [`core/dressed.py`](../core/dressed.py), derived in the [appendix](APPENDIX.md) and checked against an exact computation ([validation](VALIDATION.md)).
+The theory derives cooling by electromagnetically induced transparency (EIT) of the axial motion of ⁸⁷Rb on the D1 line. It has eight steps for readers who know the two-level atom and are new to EIT. Each closed form is written once in [`core/dressed.py`](../core/dressed.py), derived in the [appendix](APPENDIX.md) and checked against an exact computation ([validation](VALIDATION.md)).
 
 1. **[The two-level atom](two_level_atom.md).** Far from resonance, light shifts the ground state by Ω²/4D and broadens it only by ΓΩ²/4D².
 2. **[The Λ system](dark_states.md).** The two excitation paths of the dark state cancel. The control dresses the other ground state into a narrow resonance δ₊ ≃ Ω²/4Δ above the dark state, of width γ₊ ≃ Γδ₊/Δ. The probe sees a Fano profile, zero at two-photon resonance and peaked at δ₊.

@@ -1,40 +1,45 @@
 {
  "fig1_answers": {
-  "../../32_free_tones/results/clouds.json": "6bfb2ec11db57ae573ab8a90500251cbbe9c8546eaba0a39841f6435e54a07bf",
-  "../../36_raman_cooling/results/pairs.json": "8d9cb41088b8b8622f6d8219961469b44dea7024d36e7ac36407f5c8167a013b",
-  "../../36_raman_cooling/results/published.json": "d3a7a13e3d958bbd61e035b26ea115d9e1f8ba480c39066d6ac836e9bd76718b",
+  "../../32_free_tones/results/clouds.json": "785ae017650533aeb47b99dafcaeb974b915587f788502881819f4b7c401a5ac",
+  "../../36_raman_cooling/results/pairs.json": "6508099c1c26c93d277b3fcc2133faf8beac886f23e4547e2c3b5c3c2c72078f",
+  "../../36_raman_cooling/results/published.json": "22c0cb7ab2925c4dce4f9029631aa165f200063f0485a2b434e3eb7e048f886a",
   "../results/errors.json": "f72c09579cec8286a7fd06462e08d7c826ab50008c43673671ac3a9616f92f01",
   "../results/experiments.json": "b617e22d09abb20ea40c85d6cc3137de4cd02a170648e3854bbe2a8764faddc2",
-  "../results/together.json": "49742ebccfc88b02765cec923acc0d5de75322dee10d1aa35bc359e60f0f4ece"
+  "../results/together.json": "e64bde7acd0f9e8af8aba374b7c437d4ad8c8458199c5e970021b713483eb264"
  },
- "fig2_regions": {
-  "../results/light.json": "7df7768f02df39ea40cf02e6062a14a37763d914db302ae4d84b47e2c35f1523",
-  "../results/map.json": "adc8fcd33fa23a03dc4f06475d30e5e51b20f3226914bd1e75b9de2d3d780f0c"
+ "fig2_methods": {
+  "../../36_raman_cooling/results/pairs.json": "6508099c1c26c93d277b3fcc2133faf8beac886f23e4547e2c3b5c3c2c72078f",
+  "../results/light.json": "8fd711bee86b4beefe7e72c5f899bdc9c3944277ecdf425b64ebae671fd61ac8",
+  "../results/map.json": "fe4516c98e85deb6647277539b0486d373df1ea855585aebe6f5c45a58fd230b"
  },
  "fig3_schemes": {
-  "../../17_stretched_pair/results/own.json": "7b37404cdc93553d81f445c5c9dc0eaec3a8d76f285cde820d3ca7484fee4f59",
-  "../../32_free_tones/results/clouds.json": "6bfb2ec11db57ae573ab8a90500251cbbe9c8546eaba0a39841f6435e54a07bf",
+  "../../14_polarization/results/equal.json": "6b43d9fa6ca4e837b8cd0311c9b2134ceafb70a86b0ec5c9a8fd75efc7ff2f84",
+  "../../14_polarization/results/errors.json": "85c072a135fa803392e0ebfbc068cf3cbe51000fc698108a1c93491e8236fb35",
+  "../../32_free_tones/results/clouds.json": "785ae017650533aeb47b99dafcaeb974b915587f788502881819f4b7c401a5ac",
   "../../34_cooling_channels/results/clouds.json": "ddcf0f2be37ffa6264f534249459fb296f870660b9d7a267bc947650552a7e52",
-  "../../34_cooling_channels/results/conditions.json": "0a56456bbfc5c9664c36a6882c7d1d252643a3979d00257174cc852d11c602a1",
-  "../../36_raman_cooling/results/pairs.json": "8d9cb41088b8b8622f6d8219961469b44dea7024d36e7ac36407f5c8167a013b"
+  "../../34_cooling_channels/results/conditions.json": "dde4758acb460fe652abcea78d3f50f7938364796b637ff963d63ea7e3191ba2",
+  "../../36_raman_cooling/results/pairs.json": "6508099c1c26c93d277b3fcc2133faf8beac886f23e4547e2c3b5c3c2c72078f"
  },
  "fig4_time": {
-  "../results/light.json": "7df7768f02df39ea40cf02e6062a14a37763d914db302ae4d84b47e2c35f1523",
-  "../results/map.json": "adc8fcd33fa23a03dc4f06475d30e5e51b20f3226914bd1e75b9de2d3d780f0c"
+  "../results/light.json": "8fd711bee86b4beefe7e72c5f899bdc9c3944277ecdf425b64ebae671fd61ac8",
+  "../results/map.json": "fe4516c98e85deb6647277539b0486d373df1ea855585aebe6f5c45a58fd230b"
  },
  "fig5_errors": {
   "../results/errors.json": "f72c09579cec8286a7fd06462e08d7c826ab50008c43673671ac3a9616f92f01"
  },
  "fig6_shared": {
-  "../results/shared.json": "1bf867d8def81e4ab0e6accae55b54c3816afd212cba87ef725ad5d896c8b255",
-  "../results/together.json": "49742ebccfc88b02765cec923acc0d5de75322dee10d1aa35bc359e60f0f4ece"
+  "../results/shared.json": "2efbbd64b64bcf89fc94507b6b22e6bab5d213dc0c0368b0e7159a7c7d08d8f7",
+  "../results/together.json": "e64bde7acd0f9e8af8aba374b7c437d4ad8c8458199c5e970021b713483eb264"
  },
  "figa1_after": {
   "../../18_initial_temperature/results/starts.json": "c4448252c4e6245db216f715fe66454b019b9e64a19cfc5a2d67e5f650fc51ad",
   "../results/after.json": "57b65293835e871c01ca3d796ce4b993b12a44d119af8632a3335f7dd8b1a781",
-  "../results/light.json": "7df7768f02df39ea40cf02e6062a14a37763d914db302ae4d84b47e2c35f1523"
+  "../results/light.json": "8fd711bee86b4beefe7e72c5f899bdc9c3944277ecdf425b64ebae671fd61ac8"
  },
- "figv1_experiments": {
+ "figv1_crossed": {
+  "../results/crossed.json": "c9eb8521b10b49f6fce3c1df0fea7e923bc50f65b77d02e9f097090fbcd8fd33"
+ },
+ "figv2_experiments": {
   "../results/experiments.json": "b617e22d09abb20ea40c85d6cc3137de4cd02a170648e3854bbe2a8764faddc2"
  }
 }

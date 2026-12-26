@@ -20,12 +20,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import numpy as np                                                 # noqa: E402
-from core import constants as C, figures, free as F, optimize as O, overview, pages, structure, style              # noqa: E402
+from core import constants as C, curves, figures, free as F, optimize as O, overview, pages, structure, style              # noqa: E402
 
 CHAPTER, ROOT = 32, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
-FILES = ("searches", "conditions", "clouds", "freedoms", "powers", "other", "retuned", "robust", "atoms", "across", "numerics", "levels")
+FILES = ("searches", "conditions", "clouds", "freedoms", "steps", "powers", "other", "retuned", "robust", "atoms", "across", "numerics", "levels")
 
 
 def load(*names):
@@ -66,18 +66,17 @@ def scheme_figure(d):
     figures.save(fig, IMAGES, "fig1_scheme", path("searches"))
 
 
-OF_MODULATORS = {("87", "D2", "clock"): "D2 tone", ("87", "D2", "stretched"): "D2 stretched", ("87", "D1", "clock"): "D1", ("87", "D1", "stretched"): "D1 stretched",
-                 ("85", "D1", "clock"): "D1 end", ("85", "D1", "stretched"): "D1 stretched", ("85", "D2", "stretched"): "D2 stretched"}
+OF_MODULATORS = {("85", "D1", "clock"): "D1 end", ("85", "D1", "stretched"): "D1 stretched", ("85", "D2", "stretched"): "D2 stretched"}          # of chapter 31
 
 
 def modulators(isotope, line, kind):
-    """<n>, its error and <n> at 20 dB of the same pair in the light of one laser with its modulators, from the chapter that found it"""
+    """<n>, its error and <n> at 20 dB of the same pair in the light of one laser with its modulators: with every setting optimized as here for 87Rb (chapter 14), from chapter 31 for 85Rb"""
+    if isotope == "87":
+        q = overview.alike(os.path.dirname(ROOT)).get("%s %s, EOM" % (line, kind))
+        return q and (q[None]["n_window"], q[None]["sem_window"], q[20.0]["n_window"])
     name = OF_MODULATORS.get((isotope, line, kind))
     if name is None:
         return None
-    if isotope == "87":
-        q = overview.best_configurations(os.path.dirname(ROOT))[name]
-        return q["n"], q["sem"], q["impure"]
     q, e = (O.load(os.path.join(ROOT, "31_rubidium85", "results"), f)["clouds"][name] for f in ("clouds.json", "errors.json"))
     return q["n_window"], q["sem_window"], max(r["n_window"] for r in e if r["kind"] == "extinction")
 
@@ -117,9 +116,14 @@ ACROSS = {"modulators": dict(color=style.MUTED, ls=style.DOTTED, label="one lase
 LINES = {"every line": "every line of the modulators", "every line but the F = 1 repumper": "without the F = 1 repumper", "four tones": "the four tones of Fig. 32.1 alone"}
 
 
+def freed(d):
+    """the steps from the light of the modulators with every setting optimized again, or from the design to build now where they are not computed"""
+    return d.get("steps") or d.get("freedoms") or dict(rows=[], lines=[])
+
+
 def steps(d):
     """the rows of the freedoms, the last one with the larger cloud of the stage clouds when its settings are the same"""
-    rows, clock = [dict(r) for r in d.get("freedoms", dict(rows=[]))["rows"]], cases(d).get(("D2", "clock"))
+    rows, clock = [dict(r) for r in freed(d)["rows"]], cases(d).get(("D2", "clock"))
     if rows and clock and np.allclose(rows[-1]["x"], row(clock)["x"]):
         rows[-1].update({k: row(clock)[k] for k in ("n_window", "sem_window")})
     return rows
@@ -127,7 +131,7 @@ def steps(d):
 
 def freedoms_figure(d):
     """(a) <n> of the clock pair of the D2 line with the lines of the modulators, with the four tones alone and after each freedom, and (b) the rate of cooling against the distance from the axis"""
-    q = [dict(r, name=LINES[r["name"]]) for r in d["freedoms"]["lines"]] + [dict(r, name="+ " + r["name"]) for r in steps(d)[1:]]
+    q = [dict(r, name=LINES[r["name"]]) for r in freed(d)["lines"]] + [dict(r, name="+ " + r["name"]) for r in steps(d)[1:]]
     fig, (ax, bx) = style.figure("two", 7.0, ncols=2, gridspec_kw=dict(width_ratios=(1.0, 1.0)))
     fig.subplots_adjust(left=0.265, right=0.985, bottom=0.155, top=0.91, wspace=0.24)
     for i, r in enumerate(q):
@@ -136,23 +140,24 @@ def freedoms_figure(d):
             ax.plot([r["n"]], [i], ls="none", marker="|", ms=9, mew=1.4, color=style.MUTED, zorder=2)
         ax.text(-0.04, i, r["name"], transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=style.TICK_PT)
     ax.set(ylim=(len(q) - 0.5, -0.5), yticks=[], xlim=(0, None), xlabel="⟨n⟩ from 7 to 10 ms")
+    ax.set_xticks(np.arange(0.0, ax.get_xlim()[1], 0.005), ["%g" % v for v in np.arange(0.0, ax.get_xlim()[1], 0.005)])
     ax.spines["left"].set_visible(False)
     ax.legend([style.plt.Line2D([], [], color=INK["D2"], marker="s", ms=5, ls="none"), style.plt.Line2D([], [], ls="none", marker="|", ms=9, mew=1.4, color=style.MUTED)], ["moving cloud", "estimate"], loc="upper left", frameon=False, fontsize=style.TEXT_MIN_PT)
     for name, look in ACROSS.items():
-        c = d["across"][name]
+        c = d["across"].get(name + ", searched", d["across"][name])
         bx.plot(c["r_um"], c["cooling"], lw=style.DATA_PT, **look)
     c = d["across"]["free, clock pair"]
-    v = np.array(c["visited"]) / max(c["visited"])
-    bx.fill_between(c["r_um"], 0.05, 0.05 * (60 / 0.05) ** (0.32 * v), color=style.LIGHT, alpha=0.45, lw=0, zorder=0, label="time of the atoms (arbitrary scale)")
+    s, w, _ = curves.fit(c["r_um"], np.array(c["visited"]) / max(c["visited"]), 0.12, "maximum")
+    bx.fill_between(s, 0.05, 0.05 * (60 / 0.05) ** (0.32 * np.maximum(w, 0.0) / max(w)), color=style.LIGHT, alpha=0.45, lw=0, zorder=0, label="time of the atoms (arbitrary scale)")
     bx.set(yscale="log", ylim=(0.05, 100), xlim=(0, max(c["r_um"])), xlabel="distance from the axis (µm)", ylabel="cooling rate for n = 1 (ms⁻¹)")
     bx.legend(loc="upper right", frameon=False, fontsize=style.TEXT_MIN_PT)
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=0.0, y=1.03)
-    figures.save(fig, IMAGES, "fig3_freedoms", path("freedoms", "across", "clouds"))
+    figures.save(fig, IMAGES, "fig3_freedoms", path("steps" if "steps" in d else "freedoms", "across", "clouds"))
 
 
 def conditions_figure(d):
-    """<n> of the pairs of 87Rb against (a) the extinction ratio, (b) the scatter of the field and (c) the start, each with its settings searched again"""
+    """<n> of the pairs of 87Rb against (a) the extinction ratio, (b) the scatter of the field and (c) the start, each with its settings optimized again"""
     c = cases(d)
     fig, axs = style.figure("two", 6.6, ncols=3, sharey=True)
     fig.subplots_adjust(left=0.085, right=0.985, bottom=0.17, top=0.83, wspace=0.10)
@@ -276,12 +281,12 @@ def page_values(d):
             old = modulators(iso, line, kind)
             if old:
                 v.update({"old_" + k: two(old[0]), "gain_" + k: "%.1f" % (old[0] / now["n_window"]), "old20_" + k: two(old[2])})
-    own = os.path.join(ROOT, "17_stretched_pair", "results")
-    if os.path.exists(os.path.join(own, "own.json")):              # the stretched pair in the light of one laser with its modulators, with settings searched for 10 dB
-        rows = {r["extinction_dB"]: r["n_window"] for r in O.load(own, "own.json")["pairs"]["D2 stretched"]}
-        v.update(own_pair_10=two(rows[10.0]), own_pair_pure=two(rows[None]))
-    for k, r in zip(("lines", "lines_no_repumper", "lines_four"), d.get("freedoms", {}).get("lines", [])):
-        v.update({k: two(r["n_window"]), "pm_" + k: pages.pm(r["n_window"], r["sem_window"])})
+    v["own_pair_10"] = two(overview.alike(os.path.dirname(ROOT))["D2 stretched, EOM"][10.0]["n_window"])         # the stretched pair in the light of one laser with its modulators, with settings optimized for 10 dB
+    for head, q in (("", freed(d)), ("now_", d.get("freedoms", {}))):
+        for k, r in zip(("lines", "lines_no_repumper", "lines_four"), q.get("lines", [])):
+            v.update({head + k: two(r["n_window"]), "pm_" + head + k: pages.pm(r["n_window"], r["sem_window"])})
+        if q.get("lines"):
+            v[head + "lines_share"] = "%.0f" % (100 * (q["lines"][0]["n_window"] / q["lines"][1]["n_window"] - 1))
     for i, r in enumerate(steps(d)):
         v.update({"step_%d" % i: two(r["n_window"]), "pm_step_%d" % i: pages.pm(r["n_window"], r["sem_window"]), "step_estimate_%d" % i: two(r["n"])})
     for n, q in d.get("levels", {}).items():                       # the cloud from 400/60 uK with n axial levels
@@ -291,7 +296,7 @@ def page_values(d):
     for case, q in d.get("other", {}).items():                      # the clock pair of the D2 line through the other excited level
         v.update(n_other=two(q["cloud"]["n_window"]), pm_other=pages.pm(q["cloud"]["n_window"], q["cloud"]["sem_window"]), other_level=case[-1], field_other="%.1f" % abs(q["x"][4]), **moved(q, "other"))
     if "across" in d:
-        a, b = d["across"]["modulators"], d["across"]["free, clock pair"]
+        a, b = d["across"].get("modulators, searched", d["across"]["modulators"]), d["across"]["free, clock pair"]
         v.update(axis_cooling="%.1f" % (b["cooling"][0] / a["cooling"][0]), axis_heating="%.0f" % (100 * (1 - b["heating"][0] / a["heating"][0])))
     ratio = [r["n_window"] / r["estimate"] for iso in d.get("clouds", {}).values() for rows in iso.values() for r in rows]
     if ratio:
@@ -313,7 +318,7 @@ def page_values(d):
             error = min(z for z in tolerance(q["detuned_kHz"], q["detuned"]) if z is not None)
             v.update({"detuned_" + kind: "%.0f" % error, "path_speed_" + kind: "%.1f" % (error * C.D2["wavelength_nm"] * 1e-3)})         # lambda times the error
             v["field_error_" + kind] = two(error / abs(slope_kHz_per_G(kind, row(cases(d)["D2", kind])["x"][4])))
-    today = next(r["searched"]["n_window"] for r in O.load(os.path.join(ROOT, "16_light_powers", "results"), "light.json")["clouds"]["D2 tone"] if r["R"] == 0.15)
+    today = next(r["n_window"] for r in O.load(os.path.join(ROOT, "16_light_powers", "results"), "returned.json")["rows"] if (r["name"], r["R"], r["held"]) == ("D2 clock, EOM", 0.15, False))
     if "D2" in {line for line, _ in cases(d)}:
         v.update(returned_today=two(today), returned_factor="%.1f" % (today / row(cases(d)["D2", "clock"])["n_window"]))
     many = lambda x: "%s × 10%s" % (("%.2g" % (x / 10 ** np.floor(np.log10(x)))), "".join("⁰¹²³⁴⁵⁶⁷⁸⁹"[int(c)] for c in "%d" % np.floor(np.log10(x))))
@@ -350,7 +355,7 @@ def page_content():
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
-FIGURES = {"scheme": (scheme_figure, ("searches",)), "clouds": (clouds_figure, ("clouds",)), "freedoms": (freedoms_figure, ("freedoms", "across", "clouds")), "conditions": (conditions_figure, ("clouds",)),
+FIGURES = {"scheme": (scheme_figure, ("searches",)), "clouds": (clouds_figure, ("clouds",)), "freedoms": (freedoms_figure, ("freedoms", "steps", "across", "clouds")), "conditions": (conditions_figure, ("clouds",)),
            "powers": (powers_figure, ("powers", "clouds")), "estimate": (estimate_figure, ("clouds",))}
 
 if __name__ == "__main__":

@@ -27,7 +27,7 @@ s = np.hypot(q[0]["sem_window"], four["sem_window"])
 report("four tones of the modulators give the same cloud in the model of chapter 13 and in that of free tones", abs(q[0]["n_window"] - four["n_window"]) < 3 * s, "%.4f and %.4f, +- %.4f" % (q[0]["n_window"], four["n_window"], s))
 report("every freedom lowers the estimate or leaves it", all(b["n"] < 1.01 * a["n"] for a, b in zip(q, q[1:])), ", ".join("%.4f" % r["n"] for r in q))
 better = {c: (row["n_window"], o[0]) for c, r in plots.cases(d).items() for row, o in [(plots.row(r), plots.modulators("87", *c))]}
-report("free tones cool every pair of 87Rb further than the light of one laser", all(a < b for a, b in better.values()), ", ".join("%s %s %.4f against %.4f" % (*c, a, b) for c, (a, b) in better.items()))
+report("free tones cool every pair of 87Rb further than the light of one laser, except for the stretched pair of the D1 line, whose light from one laser works in a tilted field", all((a < b) == (c != ("D1", "stretched")) for c, (a, b) in better.items()), ", ".join("%s %s %.4f against %.4f" % (*c, a, b) for c, (a, b) in better.items()))
 outside = []
 for iso in ("87",):
     for case, r in d["conditions"][iso].items():

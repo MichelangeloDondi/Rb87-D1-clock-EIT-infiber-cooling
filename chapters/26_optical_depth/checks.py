@@ -18,8 +18,8 @@ d = plots.load("budget", "transitions")
 root = os.path.dirname(HERE)
 q23 = O.load(os.path.join(root, "23_density", "results"), "probe.json")
 names = list(d["budget"]["clouds"])
-five = {n: (np.interp(5.0, plots.at_power(d, n, 1.0)["times_ms"], plots.at_power(d, n, 1.0)["photons"]), np.interp(5.0, q23["times_ms"], q23["clouds"][n][0]["photons"])) for n in names}
-report("the atoms of the four clouds scatter as many photons in 5 ms as in chapter 23, within 10 percent", max(abs(a / b - 1) for a, b in five.values()) < 0.10,
+five = {n: (np.interp(5.0, plots.at_power(d, n, 1.0)["times_ms"], plots.at_power(d, n, 1.0)["photons"]), np.interp(5.0, q23["times_ms"], q23["clouds"][n][0]["photons"])) for n in names if n in q23["clouds"]}
+report("the atoms of the clouds of chapter 23 scatter as many photons in 5 ms as there, within 10 percent", max(abs(a / b - 1) for a, b in five.values()) < 0.10,
        ", ".join("%.1f and %.1f" % q for q in five.values()))
 share = [plots.at_power(d, n, 1.0)["lower"][-1] / plots.at_power(d, n, 1.0)["photons"][-1] for n in names]
 report("between a fifth and four fifths of the photons end in F = 1", 0.2 < min(share) and max(share) < 0.8, ", ".join("%.2f" % x for x in share))

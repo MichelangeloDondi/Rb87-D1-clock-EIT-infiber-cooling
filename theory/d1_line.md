@@ -80,7 +80,7 @@ Two thirds of its decays leave the clock pair. The off-resonant excitation of th
 
 The tones themselves bring most of these atoms back. The control drives |2,−1⟩, |2,0⟩ and |2,+2⟩ to F′ = 2 at nearly its detuning Δ. The probe drives |1,+1⟩ and |1,0⟩. No σ⁻ transition leaves |2,−2⟩. The F = 2 repumper empties it. This repumper is σ⁺ and tuned near the transitions from F = 2 to F′ = 1. The atoms that fall into |1,0⟩ meet the second Λ system of the probe and the control, |1,0⟩–|2′,+1⟩–|2,+2⟩. This system can cool them where they are ([Sect. T.20](magnetic_field.md#t20-the-second-λ-system)). Chapters 3 and 4 add the repumping tones and every eliminated coupling. [DESIGN.md](../docs/DESIGN.md#sign-of-the-acousto-optic-frequency-shift) states which tone empties which sublevel at the optima.
 
-**Discussion.** Every leak costs heating: each photon scattered outside the dark state kicks the atom, and an atom outside the clock pair is not cooled until it returns. A good configuration either returns the leaked atoms quickly or cools them where they land. The two optima of the field found in chapters 6 and 7 are these two strategies (Sects. T.21 and T.22).
+**Discussion.** Every leak heats the atom: each photon scattered outside the dark state kicks the atom, and an atom outside the clock pair is not cooled until it returns. A good configuration either returns the leaked atoms quickly or cools them where they land. The two optima of the field found in chapters 6 and 7 are these two strategies (Sects. T.21 and T.22).
 
 ## T.19 The light shifts of the lattice
 

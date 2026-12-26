@@ -8,7 +8,9 @@
 """
 import json
 import os
+import re
 import numpy as np
+from scipy.interpolate import PchipInterpolator
 from scipy.special import j0
 from matplotlib.lines import Line2D
 from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, Rectangle
@@ -195,14 +197,16 @@ def cases_figure(root):
     assumptions_figure(root, (("D2, second tone", "D2, second\nEOM tone"), ("D2", "D2, no pump,\nhigh field"), ("D1, second tone", "D1, second\nEOM tone"), ("D1", "D1, no pump,\nlow field")), "cloud_cases")
 
 @keep.kept("cloud.py", "trap.py", "motion.py")
-def _atoms(points=300):
+def _atoms_across(points=300):
     """the thermal distribution at 200/30 uK over points radii from the axis to the wall, all the atoms, those above the depth of the trap and those that the model follows,
     unnormalized, and the shares of core.cloud.left_out for each start"""
     from . import cloud, parameters as par
     cut, (T_r, T_ax) = cloud.cut_radius_um(), par.STARTS["default"]
     r = np.linspace(0.0, cloud.wall_radius_um(), points)
     U = np.array([float(cloud.radial_potential_uK(x)) for x in r])
-    every = r * np.exp(-U / T_r) * np.array([float(cloud.axial_weight(x, T_ax)) for x in r])
+    radii, A = cloud._axial_weights(float(T_ax))
+    whole = (radii < 22.3) | (radii == radii[-1])                 # near the wall the bound axial levels end one after the other. The figure takes a smooth curve across these steps
+    every = r * np.exp(-U / T_r) * PchipInterpolator(radii[whole], A[whole])(r)
     kept = np.array([e * float(cloud.kept_fraction(x, T_r)) if x < cut else 0.0 for x, e in zip(r, every)])
     return r, every, every * np.exp(-(trap.depth_uK() - U) / T_r), kept, {k: cloud.left_out(k) for k in ("colder", "default", "hotter")}
 
@@ -211,7 +215,7 @@ def atoms_figure(root):
     other bound atoms and those above the depth of the trap; (b) the three shares for each initial temperature (core.cloud)"""
     from . import cloud, parameters as par
     cut, wall = cloud.cut_radius_um(), cloud.wall_radius_um()
-    r, every, unbound, kept, shares = _atoms()
+    r, every, unbound, kept, shares = _atoms_across()
     total = every.sum() * (r[1] - r[0])
     fig, (ax, bx) = style.figure("two", 5.6, ncols=2, gridspec_kw=dict(width_ratios=[1.35, 1]))
     fig.subplots_adjust(left=0.085, right=0.985, bottom=0.19, top=0.80, wspace=0.42)
@@ -274,28 +278,36 @@ def limits_figure(root):
         ("10_trajectories", "optimum.json"), ("11_d2_line", "minima.json"))])
 
 
+def alike(root):
+    """{configuration of core.optima: {extinction ratio: row}} with every setting optimized at each ratio (chapter 14)"""
+    out = {}
+    for r in _load(root, "14_polarization", "equal.json")["rows"]:
+        out.setdefault(r["name"], {})[r["extinction_dB"]] = r
+    return out
+
+
 def budget_rows(root):
     """(<n> of the design to build now, the rows of budget_figure). A row holds a condition of the cloud, <n> with this condition alone changed, and what removes the limit or what the improvement takes"""
     best = best_configurations(root)["D2 tone"]                   # the values of results_figure
     base = best["n"]
-    own = {pair: {q["extinction_dB"]: q["n_window"] for q in _load(root, "17_stretched_pair", "own.json")["pairs"][pair]} for pair in ("D2 clock", "D2 stretched")}
+    own = alike(root)
     lowest = min(q["n_window"] for q in _load(root, "14_polarization", "pump.json")["lines"]["D2 tone"] if q["extinction_dB"] == 10.0)          # with the settings of the design and the best pump
-    instead = lambda dB: "settings for this light, %.3f, or the stretched pair" % own["D2 clock"][dB]
+    instead = lambda dB: "settings for this light, %.3f, or the stretched pair" % own["D2 clock, EOM"][dB]["n_window"]
     returned = next(q["searched"]["n_window"] for q in _load(root, "16_light_powers", "light.json")["clouds"]["D2 tone"] if q["R"] == 0.25)
     field = max((q["n_window"] for q in _load(root, "13_second_drive", "field.json")["lines"]["D2"] if abs(q["error_G"]) == 1.0), key=lambda v: abs(v - base))
     idle = next(q["n_window"] for q in _load(root, "32_free_tones", "freedoms.json")["lines"] if q["name"] == "every line but the F = 1 repumper")
     after = next(q for q in _load(root, "37_best_scheme", "after.json")["rows"] if q["case"] == "modulators" and q["eit_us"] == 1e4)
-    later = _load(root, "38_changing_light", "clouds.json")["modulators"]["default, constant"]["n_window"]
+    again = own["D2 clock, EOM"][None]
     return base, (("extinction ratio of 10 dB", lowest, instead(10.0)),
                   ("extinction ratio of 20 dB", best["impure"], instead(20.0)),
-                  ("10⁴ atoms, 1.4 partners in a site", _load(root, "23_density", "headline.json")["n_10ms"], "fewer atoms, or a longer cloud"),
+                  ("a cloud of 10⁴ atoms", _load(root, "23_density", "headline.json")["n_10ms"], "fewer atoms, or a longer cloud"),
                   ("1 percent of the light in LP$_{02}$", _load(root, "19_guided_mode", "searched.json")["clouds"]["D2 tone"]["cloud"]["n_window"], "mode matching at the fiber"),
                   ("half of the returned light", returned, "an AOM for each tone"),
                   ("1 G of error in the field", field, "nothing to remove"),
-                  ("settings of chapter 38", later, "the AOM at %.0f MHz in place of 99 MHz" % (0.5 * abs(_load(root, "38_changing_light", "design.json")["this chapter"]["modulators"]["aom_MHz"]))),
+                  ("light optimized again", again["n_window"], "the AOM at %.0f MHz in place of 99 MHz" % (0.5 * abs(again["y"][4]))),
                   ("no idle line of the EOM", idle, "probe and control in separate beams"),
-                  ("an AOM for each tone", best_free(root)["D2", "clock"]["n"], "five AOMs, no EOM, no returned light"),
-                  ("the stretched pair in 50 G", best_own(root)["n"], "a second pair of coils, a field held to 10 mG"),
+                  ("an AOM for each tone", own["D2 clock, AOMs"][None]["n_window"], "six AOMs, no EOM, no returned light"),
+                  ("the stretched pair in %.0f G" % abs(own["D2 stretched, EOM"][None]["y"][5]), own["D2 stretched, EOM"][None]["n_window"], "a second pair of coils, a field held to 10 mG"),
                   ("ten cycles of Raman pulses after it", after["n"][after["times_us"].index(200.0)], "a second laser and timed pulses"))
 
 
@@ -330,8 +342,8 @@ def budget_figure(root):
         ax.text(1.05, yi, right, transform=ax.get_yaxis_transform(), ha="left", **head)
     ax.text(base, -1.15, "the design, %.3f" % base, ha="center", va="center", fontsize=style.TEXT_MIN_PT, color=INK["D2"])
     save(fig, os.path.join(root, "images"), "budget", [os.path.join(places.folder(root, c), "results", f) for c, f in (
-        ("13_second_drive", "final.json"), ("13_second_drive", "field.json"), ("16_light_powers", "light.json"), ("17_stretched_pair", "own.json"), ("19_guided_mode", "searched.json"),
-        ("23_density", "headline.json"), ("32_free_tones", "clouds.json"), ("32_free_tones", "freedoms.json"), ("37_best_scheme", "after.json"), ("38_changing_light", "clouds.json"), ("38_changing_light", "design.json"), ("14_polarization", "pump.json"))])
+        ("13_second_drive", "final.json"), ("13_second_drive", "field.json"), ("16_light_powers", "light.json"), ("14_polarization", "equal.json"), ("19_guided_mode", "searched.json"),
+        ("23_density", "headline.json"), ("32_free_tones", "freedoms.json"), ("37_best_scheme", "after.json"), ("14_polarization", "pump.json"))])
 
 
 LATTICE_NOISE_DB = -115                    # the relative intensity noise of the lattice light near twice the axial frequency (dB/Hz) of rates_figure and of docs/LIMITATIONS.md
@@ -562,9 +574,26 @@ def steps_figure(root):
         ax.text(x + 0.55, 3.05, words[state], ha="left", va="center", **SMALL)
     save(fig, os.path.join(root, "images"), "steps", [os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")])
 
+def needs(root):
+    """{chapter: the chapters whose results its run.py reads}, from the names of the folders in the file and from the clouds of core.clouds that it follows"""
+    clouds, out = (('"D2 tone"', 13), ('"D1 tone"', 13), ('"D1"', 10), ('stretched"', 17), ('"D1 pump"', 12)), {}
+    for name in places.numbered(root):
+        with open(os.path.join(places.folder(root, name), "run.py"), encoding="utf-8") as f:
+            text = f.read()
+        read = {int(k) for k in re.findall(r'"(\d\d)_[a-z0-9_]+"', text)}
+        if "clouds as CL" in text:
+            read |= {k for word, k in clouds if word in text}
+        out[int(name[:2])] = sorted(read - {int(name[:2])})
+    return out
+
 def workflow_figure(root):
     """for START_HERE.md: (a) the files of a chapter in the order in which they are used, (b) which chapter reads the results of which"""
-    fig, ax = _canvas(5.9)
+    top, low = 4.35, 7.6                                           # the heights of the two parts (cm)
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, (top + low) * style.CM))
+    ax = fig.add_axes([0.0, low / (top + low), 1.0, top / (top + low)])
+    ax.set(xlim=(0, style.WIDTH_CM["two"]), ylim=(1.95, 1.95 + top), xticks=[], yticks=[])
+    ax.axis("off")
+    ax.set_gid("decoration")
     BLUE, PALE = style.OKABE_ITO["blue"], "#DCE7F2"
     w, h, y, gap = 2.42, 1.15, 3.95, 0.46
     boxes = (("config.py\nmodeling choices", PALE), ("core/\nphysics and\nnumerical methods", PALE), ("run.py\ncomputes", BLUE), ("results/\nstored numbers", PALE), ("plots.py\ndraws and writes", BLUE),
@@ -577,21 +606,22 @@ def workflow_figure(root):
     _box(ax, x[2], 2.55, x[5] + w - x[2], 0.62, "checks.py compares the code, the stored numbers, the figures and the pages", BLUE, "white")
     for k in (2, 3, 4, 5):
         _to(ax, (x[k] + w / 2, y - 0.03), (x[k] + w / 2, 3.20))
-    names = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]
-    r, step, y0 = 0.27, 1.27, 1.02
-    cx = {n: 1.15 + k * step for k, n in enumerate(names)}
-    for n in names:
-        ax.add_patch(Ellipse((cx[n], y0), 2 * r, 2 * r, fc=PALE, ec=BLUE, lw=0.9, zorder=3))
-        ax.text(cx[n], y0, n, ha="center", va="center", zorder=4, **SMALL)
-    for m, n in zip(names, names[1:]):
-        _to(ax, (cx[m] + r + 0.02, y0), (cx[n] - r - 0.02, y0))
-    for m, n in (("8", "10"), ("10", "12")):
-        _to(ax, (cx[m] + 0.12, y0 + r), (cx[n] - 0.12, y0 + r), -0.45)
-    ax.text(cx["1"] - r, 0.42, "one atom on the axis, D1 line", ha="left", va="center", **SMALL)
-    ax.text(cx["9"], 0.42, "cloud in the core", ha="center", va="center", **SMALL)
-    ax.text(cx["12"], 0.42, "D1 and D2 lines, pumps", ha="center", va="center", **SMALL)
-    for letter, yy in (("(a)", 5.45), ("(b)", 1.95)):
-        ax.text(0.15, yy, letter, ha="left", va="center", fontweight="bold", fontsize=style.LABEL_PT)
+    ax.text(0.15, 5.45, "(a)", ha="left", va="center", fontweight="bold", fontsize=style.LABEL_PT)
+    read = needs(root)
+    rows = sorted({k for q in read.values() for k in q})
+    bx = fig.add_axes([0.075, 1.35 / (top + low), 0.91, (low - 1.75) / (top + low)])
+    for n, q in read.items():
+        if n % 2 == 0:
+            bx.axvspan(n - 0.5, n + 0.5, color=style.LIGHT, alpha=0.25, lw=0, zorder=0)
+        for k in q:
+            later = k > n
+            bx.plot([n], [rows.index(k)], ls="none", marker="o", ms=3.6, mfc="white" if later else BLUE, mec=style.OKABE_ITO["vermilion"] if later else BLUE, mew=0.9, zorder=3)
+    bx.set(xlim=(0.5, max(read) + 0.5), ylim=(len(rows) - 0.4, -0.6), xlabel="chapter that reads", ylabel="chapter read")
+    bx.set_xticks([k for k in read if k == 1 or k % 2 == 0])
+    bx.set_yticks(range(len(rows)), [str(k) for k in rows], fontsize=style.TEXT_MIN_PT)
+    bx.tick_params(length=2.0)
+    bx.spines[["top", "right"]].set_visible(False)
+    style.panel(bx, "b", x=-0.045, y=1.07)
     save(fig, os.path.join(root, "images"), "workflow", [])
 
 # the computing time of every chapter and of two tools (hours), the processes and the memory of each (GB), as measured on a ten-core computer
@@ -1059,8 +1089,9 @@ def schemes_figure(root):
     r, wz, narrow, width = _resonances(tuple(_load(root, "10_trajectories", "optimum.json")["refinement"]["x"]))
     fig, ax = style.figure("one", 6.6)
     fig.subplots_adjust(left=0.17, right=0.965, bottom=0.165, top=0.80)
-    P = np.array([cloud.radial_density(x, "default") for x in r])
-    ax.fill_between(r, 60, 60 + 70 * P / P.max(), color=style.LIGHT, alpha=0.6, lw=0, zorder=1)
+    R = r[-1] * np.sin(0.5 * np.pi * np.linspace(0, 1, 160))         # dense at the cut, where the density falls as a root
+    P = np.array([cloud.radial_density(x, "default") for x in R])
+    ax.fill_between(R, 60, 60 + 70 * P / P.max(), color=style.LIGHT, alpha=0.6, lw=0, zorder=1)
     ax.text(9.0, 72, "atoms at 200/30 µK", ha="center", va="center", **SMALL)
     ax.fill_between(r, narrow - width / 2, narrow + width / 2, color=style.COLOR["control"], alpha=0.25, lw=0, zorder=2)
     ax.plot(r, narrow, color=style.COLOR["control"], lw=style.DATA_PT, zorder=3, label="resonance of EIT cooling, with its width")
@@ -1160,7 +1191,7 @@ def configurations(root):
             add("modes", name, [(0.0, cloud_["pure"])] + [(100 * r["share"], r) for r in cloud_["both"]])
     return out
 
-ADDED = ("second\nEOM drive", "AOM for\neach tone", "laser at\n795 nm", "pump\nlaser", "field\nheld to", "second\ncoil pair")            # what a configuration may add to a 780 nm laser, an EOM with one drive, an AOM in double pass
+ADDED = ("second\ndrive", "AOMs\nalone", "795 nm\nlaser", "pump\nlaser", "field\nheld to", "second\ncoils")            # what a configuration may add to a 780 nm laser, an EOM with one drive, an AOM in double pass
                                                                                                                   # and a pair of coils. The number of its additions is its level in the README
 _CLOCK, _STRETCHED = "clock pair |1,−1⟩, |2,+1⟩", "stretched pair |1,+1⟩, |2,+1⟩"
 # configuration: its label, its additions in the order of ADDED, and the error of the field that it bears
@@ -1206,7 +1237,7 @@ def best_of_85(root):
     return {n: dict(n=q[n]["n_window"], sem=q[n]["sem_window"], impure=max(r["n_window"] for r in e[n] if r["kind"] == "extinction"), share=q[n]["share_home"]) for n in BEST_85}
 
 
-BEST_OWN = ("D2 line, 50 G,\n" + _STRETCHED, (1, 0, 0, 0, 1, 1), "10 mG")          # the same light and pair with settings searched for impure light (chapter 17)
+BEST_OWN = ("D2 line, 50 G,\n" + _STRETCHED, (1, 0, 0, 0, 1, 1), "10 mG")          # the same light and pair with settings optimized for impure light (chapter 17)
 
 
 def best_own(root):
@@ -1217,11 +1248,18 @@ def best_own(root):
     return dict(n=rows[None]["n_window"], sem=rows[None]["sem_window"], impure=rows[20.0]["n_window"], share=rows[None]["home"], worst=rows[10.0]["n_window"])
 
 
+def better(own, other):
+    """the row own of a search, or the one of another search of the same scheme under the same condition whose estimate is lower, with its settings and its clouds"""
+    if other is None or other["estimate"] >= own["estimate"]:
+        return own
+    return dict(own, x=other["y"] if "y" in other else other["x"], **{k: other[k] for k in ("estimate", "n_window", "sem_window", "lost_10ms", "P0", "photons", "home") if k in own and k in other})
+
+
 def best_free(root):
-    """the same numbers for the clouds of BEST_FREE, where chapter 32 stands"""
+    """the same numbers for the clouds of BEST_FREE, where chapter 32 stands: of its search or of the common one of chapter 14, whichever lowers the estimate further"""
     if "32_free_tones" not in places.numbered(root):
         return {}
-    out, q = {}, _load(root, "32_free_tones", "clouds.json")["87"]
+    out, q, common = {}, _load(root, "32_free_tones", "clouds.json")["87"], alike(root)
     for (line, kind) in BEST_FREE:
         if kind == "probes":
             if "34_cooling_channels" in places.numbered(root):
@@ -1229,74 +1267,143 @@ def best_free(root):
                 out[line, kind] = dict(n=now["n_window"], sem=now["sem_window"], impure=next(r["n_window"] for r in then if r["extinction_dB"] == 20.0), share=now["home"])
             continue
         rows = next(r for case, r in q.items() if case.startswith("%s %s" % (line, kind)))
-        find = lambda dB: next(r for r in rows if (r["start"], r["extinction_dB"], r["scatter_mG"]) == ("default", dB, 0.0))
+        find = lambda dB: better(next(r for r in rows if (r["start"], r["extinction_dB"], r["scatter_mG"]) == ("default", dB, 0.0)), common.get("%s %s, AOMs" % (line, kind), {}).get(dB))
         out[line, kind] = dict(n=find(None)["n_window"], sem=find(None)["sem_window"], impure=find(20.0)["n_window"], share=find(None)["home"])
     return out
 
 
+_NOW = "design to build now, D2,\n" + _CLOCK
+# configuration of core.optima: its label and its additions in the order of ADDED
+ALIKE = {"D2 clock, EOM": ("D2 line, one EOM,\n" + _CLOCK, (1, 0, 0, 0, 0, 0)), "D2 stretched, EOM": ("D2 line, one EOM,\n" + _STRETCHED, (1, 0, 0, 0, 1, 1)),
+         "D2 clock, AOMs": ("D2 line, AOMs alone,\n" + _CLOCK, (0, 1, 0, 0, 0, 0)), "D2 stretched, AOMs": ("D2 line, AOMs alone,\n" + _STRETCHED, (0, 1, 0, 0, 1, 0)),
+         "D1 clock, EOM": ("D1 line, one EOM,\n" + _CLOCK, (1, 0, 1, 0, 0, 0)), "D1 clock, laser": ("D1 line, 780 nm pump,\n" + _CLOCK, (0, 0, 1, 1, 0, 0)), "D1 stretched, EOM": ("D1 line, one EOM,\n" + _STRETCHED, (1, 0, 1, 0, 1, 1)),
+         "D1 clock, AOMs": ("D1 line, AOMs alone,\n" + _CLOCK, (0, 1, 1, 0, 0, 0)), "D1 stretched, AOMs": ("D1 line, AOMs alone,\n" + _STRETCHED, (0, 1, 1, 0, 1, 0))}
+HEAVY = {"D2 stretched": "⁸⁵Rb, D2 line, one EOM,\n" + _HEAVY, "D1 clock 1": "⁸⁵Rb, D1 line, AOMs alone,\nend pair |2,−2⟩, |3,0⟩", "D1 stretched": "⁸⁵Rb, D1 line, AOMs alone,\n" + _HEAVY}
+BORNE_RISE = 1.5                                                   # of <n>, which gives the error of the field that a configuration bears
+
+
+def borne_mG(root):
+    """{configuration of core.optima: the error of the field (mG), of the worse sign, at which the estimate rises to BORNE_RISE times its value}, from chapter 14"""
+    path = os.path.join(places.folder(root, "14_polarization"), "results")
+    if not os.path.exists(os.path.join(path, "errors.json")):
+        return {}
+    d, out = _load(root, "14_polarization", "errors.json"), {}
+    for name, q in d["configurations"].items():
+        x, y = np.log([0.3] + d["errors_mG"]), np.maximum.accumulate([1.0] + q["rise"])
+        k = next((k for k, v in enumerate(y) if v > BORNE_RISE), None)
+        out[name] = np.exp(x[-1]) if k is None else float(np.exp(np.interp(BORNE_RISE, y[k - 1:k + 1], x[k - 1:k + 1])))
+    return out
+
+
+def said_field(mG):
+    """an error of the field with one figure, rounded down"""
+    step = 10 ** np.floor(np.log10(mG * 1.0001))
+    v = step * np.floor(mG * 1.0001 / step)
+    return "%g G" % (1e-3 * v) if v >= 100 else "%g mG" % v
+
+
+def alike_rows(root):
+    """the rows of results_figure: (label, pair, light, {extinction ratio: <n>}, the standard error in pure light, the share of the atoms in the sublevel of the probe, additions, error of the field that it bears, (median, low, high)
+    over the apparatus or None)"""
+    best, borne = best_configurations(root), borne_mG(root)
+    now, pump = best["D2 tone"], [r for r in _load(root, "14_polarization", "pump.json")["lines"]["D2 tone"] if r["power_step"] == 0]
+    n = lambda dB: next(r["n_window"] for r in pump if r["extinction_dB"] == dB)
+    rows = [(_NOW, "clock", "EOM", {None: now["n"], 20.0: n(20.0), 10.0: n(10.0)}, now["sem"], now["share"], (1, 0, 0, 0, 0, 0), "1 G", (now["median"], now["low"], now["high"]))]
+    found = {}
+    for r in _load(root, "14_polarization", "equal.json")["rows"]:
+        found.setdefault(r["name"], {})[r["extinction_dB"]] = r
+    for name, (label, additions) in ALIKE.items():
+        if name in found:
+            q = found[name]
+            rows.append((label, name.split(", ")[0].split(" ")[1], name.split(", ")[1], {dB: q[dB]["n_window"] for dB in (None, 20.0, 10.0) if dB in q}, q[None]["sem_window"], q[None]["home"], additions,
+                         said_field(borne[name]) if name in borne else "", None))
+    if "34_cooling_channels" in places.numbered(root):
+        one, then = (_load(root, "34_cooling_channels", f + ".json")["87"]["D1 F'2 second"] for f in ("clouds", "conditions"))
+        rows.append((BEST_FREE["D1", "probes"][0], "both", "AOMs", {None: one["n_window"], **{r["extinction_dB"]: r["n_window"] for r in then if r["extinction_dB"] in (20.0, 10.0)}}, one["sem_window"], one["home"], (0, 1, 1, 0, 1, 0), "10 mG", None))
+    if "32_free_tones" in places.numbered(root):
+        heavy = best_of_85(root)["D2 stretched"]
+        rows.append((HEAVY["D2 stretched"], "stretched", "EOM", {None: heavy["n"], 20.0: heavy["impure"]}, heavy["sem"], heavy["share"], (1, 0, 0, 0, 1, 1), "10 mG", None))
+        for case in ("D1 clock 1", "D1 stretched"):
+            q = {r["extinction_dB"]: r for r in _load(root, "32_free_tones", "clouds.json")["85"][case] if (r["start"], r["scatter_mG"]) == ("default", 0.0)}
+            rows.append((HEAVY[case], "stretched" if "stretched" in case else "clock", "AOMs", {dB: r["n_window"] for dB, r in q.items() if dB in (None, 20.0, 10.0)}, q[None]["sem_window"], q[None]["home"], (0, 1, 1, 0, 1, 0), "10 mG", None))
+    return rows
+
+
+def occupied(root):
+    """{configuration of core.optima: {partners of an atom in its site: row}} in pure light, with every setting optimized for the collisions (chapters 14 and 34, and chapter 37 for the light of AOMs on the D2 line)"""
+    out, there = {}, lambda chapter, file: chapter in places.numbered(root) and os.path.exists(os.path.join(places.folder(root, chapter), "results", file))
+    for chapter in ("14_polarization", "34_cooling_channels"):
+        if there(chapter, "occupied.json"):
+            for r in _load(root, chapter, "occupied.json")["rows"]:
+                out.setdefault(r["name"], {})[r["partners"]] = r
+    if there("37_best_scheme", "together.json"):
+        q = _load(root, "37_best_scheme", "together.json")
+        for case, name in (("D2 clock 2", "D2 clock, AOMs"), ("D2 stretched", "D2 stretched, AOMs")):
+            for r in q.get(case, []):
+                rows = out.setdefault(name, {})
+                rows[r["partners"]] = better(r, rows.get(r["partners"]))
+    return out
+
+
 def results_figure(root):
-    """the best configurations: (a) <n> in pure light, at 20 dB and over the apparatus that the laboratory may have, with the value measured in a fiber, and (b) the share of the atoms in the sublevel of the
-    probe and what each adds to the laboratory"""
-    d, heavy, free = best_configurations(root), best_of_85(root), best_free(root)
-    looks, texts = dict({n: CONFIGURATIONS[n][1] for n in BEST if n in CONFIGURATIONS}, **{"D1 laser": dict(color=style.INK, marker="D")}), dict(BEST)
-    own = best_own(root)
-    if own:                                                        # beside the same pair at the settings of pure light
-        d["own"], looks["own"] = own, looks["D2 stretched"]
-        texts = {k: v for n, q in texts.items() for k, v in ((n, q),) + ((("own", BEST_OWN),) if n == "D2 stretched" else ())}
-    for (line, kind), q in free.items():
-        n = "free %s %s" % (line, kind)
-        d[n], looks[n], texts[n] = q, dict(looks[{"stretched": "%s stretched" % line, "probes": "D1 laser"}.get(kind, "D2 tone")], marker="*"), BEST_FREE[line, kind]
-    for n, q in heavy.items():
-        d["85 " + n], looks["85 " + n], texts["85 " + n] = q, dict(looks["D1" if n == "D1 end" else n], marker="^"), BEST_85[n]
-    names, tall = list(texts), 2.7 + 1.06 * len(texts)              # one row for each configuration
-    fig, (ax, bx) = style.figure("two", tall, ncols=2, gridspec_kw=dict(width_ratios=(1, 1.45)))
-    fig.subplots_adjust(left=0.215, right=0.99, bottom=1.36 / tall, top=1 - 1.2 / tall, wspace=0.03)
-    two = lambda v: "%.4f" % v if v < 0.00995 else "%.3f" % v if v < 0.1 else "%.2f" % v
-    at = (0.0, 1.15, 2.4, 3.5, 4.4, 5.3, 6.35, 7.25)               # the columns of (b)
-    for i, name in enumerate(names):
-        q, look = d[name], dict(looks[name], ls="none")
-        for a in (ax, bx):
+    """the configurations of the study: <n> of the moving cloud (a) with one atom in each site in pure light, at 20 dB and at 10 dB, (b) in pure light with one, a few and many atoms in each site, and (c) what each configuration
+    adds to the laboratory"""
+    rows, pairs = alike_rows(root), {"clock": dict(color=style.OKABE_ITO["blue"], marker="s"), "stretched": dict(color=style.OKABE_ITO["vermilion"], marker="o"), "both": dict(color=style.INK, marker="D")}
+    shared, names = occupied(root), {_NOW: "design to build now", BEST_FREE["D1", "probes"][0]: "D1 F'2 second", **{label: name for name, (label, _) in ALIKE.items()}}
+    tall = 3.5 + 0.88 * len(rows)
+    fig, (ax, bx, cx) = style.figure("two", tall, ncols=3, gridspec_kw=dict(width_ratios=(1.0, 1.0, 1.42)))
+    fig.subplots_adjust(left=0.190, right=0.99, bottom=2.1 / tall, top=1 - 1.15 / tall, wspace=0.05)
+    at = (0.0, 1.05, 2.12, 3.22, 4.3, 5.4, 6.35)                     # the columns of (c)
+    for i, (label, pair, light, n, sem, share, additions, field, band) in enumerate(rows):
+        look = dict(pairs[pair], ls="none", mfc=pairs[pair]["color"] if light != "AOMs" else "white")
+        for a in (ax, bx, cx):
             a.axhspan(i - 0.5, i + 0.5, color=style.LIGHT, alpha=0.25 if i % 2 == 0 else 0.0, lw=0, zorder=0)
-        if "median" in q:
-            ax.plot([q["low"], q["high"]], [i + 0.08, i + 0.08], color=look["color"], lw=5, alpha=0.3, solid_capstyle="butt", zorder=1)
-            ax.plot([q["median"]] * 2, [i - 0.08, i + 0.24], color=look["color"], lw=1.6, zorder=2)
-        ax.plot([q["n"], q["impure"]], [i + 0.08, i + 0.08], color=look["color"], lw=0.7, ls=style.DOTTED, zorder=2)
-        ax.plot([q["impure"]], [i + 0.08], ls="none", marker="x", ms=5, mew=1.5, color=look["color"], zorder=3)
-        ax.errorbar([q["n"]], [i + 0.08], xerr=[q["sem"]], ms=5.5, elinewidth=0.9, zorder=4, **look)
-        low, high = sorted((q["n"], q["impure"]))
-        near = min(1.08, 0.97 * np.sqrt(high / low))               # two close values stand apart
-        for v, side, step in ((low, "right", near), (high, "left", 1 / near)):
-            ax.text(v * step, i - 0.17, two(v), ha=side, va="bottom", fontsize=style.TEXT_MIN_PT, zorder=5)
-        label, additions, field = texts[name]
-        bx.text(at[0], i, "%.0f%%" % (100 * q["share"]), ha="center", va="center", fontsize=style.TICK_PT)
-        for k, on in enumerate(additions, 1):
-            if k == 5:
-                bx.text(at[k], i, field, ha="center", va="center", fontsize=style.TICK_PT, fontweight="bold" if on else "normal", color=style.INK if on else GRAY)
+        if band:
+            ax.plot(band[1:], [i, i], color=look["color"], lw=7, alpha=0.22, solid_capstyle="butt", zorder=1)
+            ax.plot([band[0]] * 2, [i - 0.2, i + 0.2], color=look["color"], lw=1.6, zorder=2)
+        ax.plot([min(n.values()), max(n.values())], [i, i], color=look["color"], lw=0.8, zorder=2)
+        more = shared.get(names.get(label), {})
+        for a in (ax, bx) if more else (ax,):
+            a.errorbar([n[None]], [i], xerr=[sem], ms=5.0, elinewidth=0.9, zorder=5, **look)
+        for dB, m in ((20.0, "x"), (10.0, "|")):
+            if dB in n:
+                ax.plot([n[dB]], [i], ls="none", marker=m, ms=5 if m == "x" else 9, mew=1.5, color=look["color"], zorder=4)
+        if more:
+            bx.plot([n[None], max(r["n_window"] for r in more.values())], [i, i], color=look["color"], lw=0.8, zorder=2)
+        for partners, m in ((1.4, "^"), (14.0, "*")):
+            if partners in more:
+                bx.errorbar([more[partners]["n_window"]], [i], xerr=[more[partners]["sem_window"]], ls="none", marker=m, ms=5.0 if m == "^" else 7.5, color=look["color"], mfc="white" if light == "AOMs" else look["color"], elinewidth=0.9, zorder=4)
+        ax.text(-0.03, i, label, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=style.TEXT_MIN_PT, linespacing=1.05)
+        for x, k in zip(at[:6], range(6)):
+            on = additions[k]
+            if k == 4:
+                cx.text(x, i, field, ha="center", va="center", fontsize=style.TEXT_MIN_PT, fontweight="bold" if on else "normal", color=style.INK if on else GRAY)
             else:
-                bx.plot([at[k]], [i], ls="none", marker="o", ms=6.5 if on else 2.2, color=style.INK if on else GRAY)
-        bx.text(at[7], i, "%d" % sum(additions), ha="center", va="center", fontsize=style.LABEL_PT, fontweight="bold")
-        ax.text(-0.02, i, label, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=style.TICK_PT, linespacing=1.05)
-    ax.axvline(0.25, color=GRAY, lw=1.0, ls=style.DASHED, zorder=1)
-    ax.text(0.262, -0.62, "measured in a fiber\nby Raman cooling", ha="right", va="bottom", fontsize=style.TEXT_MIN_PT, color=GRAY, linespacing=1.05)
-    ax.set(xscale="log", xlim=(0.0017 if free else 0.0066, 0.45), ylim=(len(names) - 0.5, -0.5), yticks=[], xlabel="⟨n⟩ from 7 to 10 ms")
-    ticks = [0.003, 0.01, 0.03, 0.1, 0.3] if free else [0.01, 0.02, 0.05, 0.1, 0.2]
-    ax.set_xticks(ticks, ["%g" % v for v in ticks])
-    ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
-    ax.spines["left"].set_visible(False)
-    for k, label in enumerate(("atoms\nin state",) + ADDED + ("level",)):
-        bx.text(at[k], -0.62, label, ha="center", va="bottom", fontsize=style.TEXT_MIN_PT, linespacing=1.05)
-    bx.set(xlim=(-0.6, 7.6), ylim=(len(names) - 0.5, -0.5), xticks=[], yticks=[])
-    bx.set_axis_off()
-    fig.legend([Line2D([], [], ls="none", marker="o", ms=5.5, color=style.INK), Line2D([], [], ls="none", marker="x", ms=5, mew=1.5, color=style.INK),
-                Line2D([], [], color=style.INK, lw=5, alpha=0.3, solid_capstyle="butt")], ["the design in pure light", "in light of 20 dB", "over the unmeasured apparatus, median and 68 percent"], loc="lower left",
-               bbox_to_anchor=(0.005, -0.012), ncol=3,
-               frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2, handletextpad=0.5)
-    for a, letter in ((ax, "a"), (bx, "b")):
-        style.panel(a, letter, x=0.0, y=1 + 0.55 / (tall - 2.56))
-    files = [("12_pump_laser", "final.json"), ("13_second_drive", "final.json"), ("13_second_drive", "field.json"), ("14_polarization", "pump.json"), ("14_polarization", "plain.json"), ("17_stretched_pair", "final.json"),
-             ("17_stretched_pair", "tolerance.json"), ("24_tolerances", "headline.json")] + ([("17_stretched_pair", "own.json")] if own else [])
-    files += ([("31_rubidium85", f) for f in ("clouds.json", "errors.json")] if heavy else []) + ([("32_free_tones", "clouds.json")] if free else []) + ([("34_cooling_channels", f) for f in ("clouds.json", "conditions.json")] if ("D1", "probes") in free else [])
-    save(fig, os.path.join(root, "images"), "results", [os.path.join(places.folder(root, c), "results", f) for c, f in files])
+                cx.plot([x], [i], ls="none", marker="o", ms=6.0 if on else 2.0, color=style.INK if on else GRAY)
+        cx.text(at[6], i, "%d" % sum(additions), ha="center", va="center", fontsize=style.TICK_PT, fontweight="bold")
+    for a in (ax, bx):
+        a.axvline(0.25, color=GRAY, lw=1.0, ls=style.DASHED, zorder=1)
+        a.set(xscale="log", xlim=(0.003, 0.4), ylim=(len(rows) - 0.5, -0.5), yticks=[], xlabel="⟨n⟩ from 7 to 10 ms")
+        a.set_xticks([0.01, 0.03, 0.1, 0.3], ["0.01", "0.03", "0.1", "0.3"])
+        a.xaxis.set_minor_formatter(style.plt.NullFormatter())
+        a.spines["left"].set_visible(False)
+    ax.set_title("one atom in a site", fontsize=style.LABEL_PT, pad=5)
+    bx.set_title("10⁴ and 10⁵ atoms", fontsize=style.LABEL_PT, pad=5)
+    for x, label in zip(at, ADDED + ("level",)):
+        cx.text(x, -0.62, label, ha="center", va="bottom", fontsize=style.TEXT_MIN_PT, linespacing=1.05)
+    cx.set(xlim=(-0.65, 6.9), ylim=(len(rows) - 0.5, -0.5), xticks=[], yticks=[])
+    cx.set_axis_off()
+    point = lambda **kw: Line2D([], [], ls="none", color=style.INK, **kw)
+    fig.legend([point(marker="o", ms=5.0), point(marker="o", ms=5.0, mfc="white"), point(marker="x", ms=5, mew=1.5), point(marker="|", ms=9, mew=1.5), point(marker="^", ms=5.0), point(marker="*", ms=7.5),
+                Line2D([], [], color=style.INK, lw=5, alpha=0.3, solid_capstyle="butt"), Line2D([], [], color=GRAY, lw=1.0, ls=style.DASHED)],
+               ["pure light, one atom, one EOM", "the same, AOMs alone", "light of 20 dB", "light of 10 dB", "cloud of 10⁴ atoms", "cloud of 10⁵ atoms", "over the unmeasured apparatus", "measured by Raman cooling in a fiber"],
+               loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2, handletextpad=0.5)
+    for a, letter in ((ax, "a"), (bx, "b"), (cx, "c")):
+        style.panel(a, letter, x=0.0, y=1 + 0.18 / (tall - 3.25))
+    files = [("12_pump_laser", "final.json"), ("13_second_drive", "final.json"), ("14_polarization", "pump.json"), ("14_polarization", "equal.json"), ("14_polarization", "occupied.json"), ("14_polarization", "errors.json"),
+             ("24_tolerances", "headline.json"), ("31_rubidium85", "clouds.json"), ("31_rubidium85", "errors.json"), ("32_free_tones", "clouds.json"), ("34_cooling_channels", "clouds.json"), ("34_cooling_channels", "conditions.json"), ("34_cooling_channels", "occupied.json"), ("37_best_scheme", "together.json")]
+    paths = [os.path.join(places.folder(root, c), "results", f) for c, f in files if c in places.numbered(root)]
+    save(fig, os.path.join(root, "images"), "results", [p for p in paths if os.path.exists(p)])
 
 
 CONDITIONS = {"field": ("error of the field (G)", lambda v: max(v, 4e-3)), "purity": ("extinction ratio (dB)", lambda v: {None: 0, 20.0: 1, 10.0: 2}[v]),
@@ -1304,17 +1411,19 @@ CONDITIONS = {"field": ("error of the field (G)", lambda v: max(v, 4e-3)), "puri
               "start": ("initial temperature (µK)", lambda v: ("colder", "default", "hotter").index(v)), "modes": ("power in the LP$_{02}$ mode (%)", lambda v: max(v, 0.1))}
 
 def comparison_figure(root):
-    """the four configurations with every setting held when one condition of the apparatus changes, in two rows"""
+    """the four configurations with every setting held when one condition of the apparatus changes, in two rows. The depth of the lattice has a figure of its own (depth_figure)"""
     import config
     d = configurations(root)
-    shown = [k for k in CONDITIONS if d[k]]
+    shown = [k for k in CONDITIONS if d[k] and k != "lattice"]
     fig, axs = style.figure("two", 11.8, nrows=2, ncols=3, sharey=True)
-    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.095, top=0.865, wspace=0.10, hspace=0.42)
-    for ax in list(axs.flat)[len(shown):]:
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.095, top=0.955, wspace=0.10, hspace=0.42)
+    free = list(axs.flat)[len(shown):]
+    place_ = free[0].get_position() if free else None              # the cell of the legend
+    for ax in free:
         ax.remove()
     cells, first = list(axs.flat)[:len(shown)], list(axs[:, 0])
     handles, ticks = {}, {"field": ((4e-3, 1e-2, 1e-1, 1.0), ("0", "0.01", "0.1", "1"), (3e-3, 2.0)), "purity": (range(3), ("pure", "20", "10"), (-0.3, 2.3)),
-                          "light": ((0.08, 0.15, 0.25, 0.5), ("0.08", "0.15", "0.25", "0.5"), (0.07, 0.58)), "lattice": ((0.25, 0.5, 1.0, 2.0), ("0.25", "0.5", "1", "2"), (0.22, 2.3)),
+                          "light": ((0.08, 0.15, 0.25, 0.5), ("0.08", "0.15", "0.25", "0.5"), (0.07, 0.58)),
                           "start": (range(3), ["%.0f/%.0f" % config.STARTS[s] for s in ("colder", "default", "hotter")], (-0.3, 2.3)), "modes": ((0.1, 0.3, 1.0, 3.0), ("0", "0.3", "1", "3"), (0.075, 4.0))}
     for condition, ax, letter in zip(shown, cells, "abcdef"):
         label, place = CONDITIONS[condition]
@@ -1323,7 +1432,7 @@ def comparison_figure(root):
                 rows = sorted((place(v), n, e) for v, n, e in d[condition][name])
                 handles[name] = ax.errorbar([r[0] for r in rows], [r[1] for r in rows], yerr=[r[2] for r in rows], lw=1.1, ms=4, elinewidth=0.8, **look)
         at, names, limits = ticks[condition]
-        ax.set(xlabel=label, xlim=limits, xscale="log" if condition in ("field", "light", "lattice", "modes") else "linear", yscale="log", ylim=(0.007, 0.8))
+        ax.set(xlabel=label, xlim=limits, xscale="log" if condition in ("field", "light", "modes") else "linear", yscale="log", ylim=(0.007, 0.8))
         ax.set_xticks(at, names)
         ax.xaxis.set_minor_locator(style.plt.NullLocator())
         ax.yaxis.set_major_locator(style.plt.FixedLocator((0.01, 0.02, 0.05, 0.1, 0.2, 0.5)))
@@ -1333,23 +1442,75 @@ def comparison_figure(root):
     for ax in first:
         ax.set_ylabel("⟨n⟩ from 7 to 10 ms")
     names = [n for n in CONFIGURATIONS if n in handles]
-    fig.legend([handles[n] for n in names], [CONFIGURATIONS[n][0] for n in names], frameon=False, handlelength=2.2, loc="upper center", ncol=2, columnspacing=1.8, **SMALL)
+    fig.legend([handles[n] for n in names], [CONFIGURATIONS[n][0] for n in names], frameon=False, handlelength=2.2, loc="center", bbox_to_anchor=(place_.x0 + 0.5 * place_.width, place_.y0 + 0.5 * place_.height), ncol=1, labelspacing=0.9,
+               **SMALL)
     files = [("13_second_drive", "field.json"), ("11_d2_line", "cloud_field.json"), ("14_polarization", "pump.json"), ("14_polarization", "plain.json"), ("16_light_powers", "light.json"),
-             ("16_light_powers", "power.json"), ("17_stretched_pair", "tolerance.json"), ("17_stretched_pair", "lattice.json"), ("18_initial_temperature", "starts.json"), ("19_guided_mode", "shares.json"), ("27_dark_states", "impure.json")]
+             ("17_stretched_pair", "tolerance.json"), ("18_initial_temperature", "starts.json"), ("19_guided_mode", "shares.json"), ("27_dark_states", "impure.json")]
     paths = [os.path.join(places.folder(root, c), "results", f) for c, f in files if c in places.numbered(root)]
     save(fig, os.path.join(root, "images"), "comparison", [p for p in paths if os.path.exists(p)])
 
-def lattice_figure(root):
-    """the two pairs on the D2 line over the wavelength and the power of the lattice (chapter 28): <n> of both, and the atoms of the core that end in the axial ground level of the clock pair"""
-    file = os.path.join(places.folder(root, "28_lattice_map"), "results", "lattices.json")
-    if not os.path.exists(file):
+def depth_figure(root):
+    """the schemes in lattices of other depths and wavelengths (chapter 28), with the light of an EOM or as pulses: <n> against the depth at 1064 nm (a) on the D2 line and (b) on the D1 line and with the Raman pulses, and (c) on
+    the D2 line against the wavelength at the depth of the study. The thick lines have the light optimized in each lattice, and the thin ones hold that of the study. (d) The depths that every scheme bears with its light held"""
+    path = os.path.join(places.folder(root, "28_lattice_map"), "results")
+    if not all(os.path.exists(os.path.join(path, name + ".json")) for name in ("equal", "held", "pulses")):
         return
-    from . import lattice_maps as L, optimize as O
-    rows = O.load(os.path.dirname(file), "lattices.json")["clouds"]
+    from . import curves, lattice_maps as L, trap
+    style.setup()
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 11.8 * style.CM))
+    ax = fig.add_axes([0.075, 0.555, 0.425, 0.315])
+    bx = fig.add_axes([0.560, 0.555, 0.425, 0.315], sharey=ax)
+    cx = fig.add_axes([0.075, 0.095, 0.425, 0.315], sharey=ax)
+    dx = fig.add_axes([0.735, 0.095, 0.250, 0.315])
+    U = 1e-3 * trap.depth_uK(L.STUDY_W)
+    for a in (ax, bx, cx):
+        a.set_yscale("log")
+    for a in (ax, bx):
+        a.set_xscale("log")
+        a.axvline(U, color=style.LIGHT, lw=0.8, zorder=0)
+    thin, thick = dict(ms=2.4, lw=0.7, alpha=0.6), dict(ms=3.8, lw=1.6)
+    for name, (column, _, look) in L.SCHEMES.items():
+        if name.endswith("AOMs"):
+            continue
+        a, again, held = ax if column == "D2" else bx, L.series(path, name, False), L.series(path, name, True)
+        for rows, how in ((again, thick), (held, thin if name != L.DESIGN else dict(ms=3.4, lw=1.0))):
+            if rows:
+                x, n, e = L.against_depth(rows)
+                curves.draw(a, U * x, n, e, "minimum", **how, **look)
+                if column == "D2" and name != L.DESIGN:
+                    curves.draw(cx, *L.against_wavelength(rows), "falling" if how is thin else None, **how, **look)
+    L.tolerance_bars(dx, path, [n for n in L.SCHEMES if L.series(path, n, True)], style.TEXT_MIN_PT)
+    dx.set_xlabel("depth over that of the study")
+    for a in (ax, bx):
+        a.set(xlim=(0.12, 2.4), xlabel="depth at 1064 nm (mK)")
+        a.set_xticks([0.2, 0.5, 1, 2], ["0.2", "0.5", "1", "2"])
+        a.xaxis.set_minor_formatter(style.plt.NullFormatter())
+    cx.set(xlim=(802, 1072), xlabel="wavelength at %.2f mK (nm)" % U, ylabel="⟨n⟩ from 7 to 10 ms")
+    cx.set_xticks([850, 900, 950, 1000, 1050])
+    ax.set(ylim=(2e-4, 2.0), ylabel="⟨n⟩ from 7 to 10 ms")
+    bx.tick_params(labelleft=False)
+    ax.set_yticks([1e-3, 1e-2, 0.1, 1], ["0.001", "0.01", "0.1", "1"])
+    for a, letter, title in zip((ax, bx, cx, dx), "abcd", ("D2 line, one EOM", "D1 line, one EOM, and Raman pulses", "D2 line, one EOM", "depths tolerated, light held")):
+        a.set_title(title, fontsize=style.LABEL_PT, pad=5)
+        style.panel(a, letter, x=-0.72 if a is dx else 0.0, y=1.03)
+    line = lambda label, **look: style.plt.Line2D([], [], label=label, **look)
+    looks = {n: q[2] for n, q in L.SCHEMES.items()}
+    fig.legend(handles=[line("clock pair", ms=3.8, lw=1.6, **looks["D2 clock, EOM"]), line("stretched pair", ms=3.8, lw=1.6, **looks["D2 stretched, EOM"]), line("pulses on |1,−1⟩", ms=3.8, lw=1.6, **looks["pulses, |1,-1>"]),
+                        line("pulses on |1,0⟩", ms=3.8, lw=1.6, **looks["pulses, |1,0>"]), line("light optimized in each lattice", color=style.MUTED, lw=1.6), line("light held as at %.2f mK" % U, color=style.MUTED, lw=0.7, alpha=0.8),
+                        line(L.DESIGN + ", held", ms=3.4, lw=1.0, **looks[L.DESIGN])], loc="upper center", ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.5, handlelength=2.3)
+    save(fig, os.path.join(root, "images"), "depth", [os.path.join(path, name + ".json") for name in ("equal", "held", "pulses")])
+
+
+def lattice_figure(root):
+    """the two pairs on the D2 line in the light of an EOM over the wavelength and the power of the lattice (chapter 28): <n> of both, and the atoms of the core that end in the axial ground level of the clock pair"""
+    path = os.path.join(places.folder(root, "28_lattice_map"), "results")
+    if not os.path.exists(os.path.join(path, "equal.json")):
+        return
+    from . import lattice_maps as L
     fig, axs = style.figure("two", 7.2, ncols=3, sharey=True)
     fig.subplots_adjust(left=0.07, right=0.845, bottom=0.155, top=0.825, wspace=0.08)
-    for ax, (name, what, title), letter in zip(axs, (("D2 tone", "n", "clock pair"), ("D2 stretched", "n", "stretched pair"), ("D2 tone", "share", "clock pair")), "abc"):
-        mesh = L.draw_map(ax, rows[name], what)
+    for ax, (name, what, title), letter in zip(axs, (("D2 clock, EOM", "n", "clock pair"), ("D2 stretched, EOM", "n", "stretched pair"), ("D2 clock, EOM", "share", "clock pair")), "abc"):
+        mesh = L.draw_map(ax, L.alike(path, name), what)
         ax.set_title(title, fontsize=style.LABEL_PT, pad=4)
         ax.set_xlabel("wavelength of the lattice (nm)")
         style.panel(ax, letter, x=-0.02 if letter != "a" else -0.12, y=1.01)
@@ -1358,7 +1519,8 @@ def lattice_figure(root):
             L.bar(fig, mesh, what, cax=fig.add_axes([0.858 if letter == "b" else 0.945, place.y0, 0.012, place.height]))
     axs[0].set_ylabel("power of each beam (W)")
     L.key(fig, loc="upper center", ncol=3)
-    save(fig, os.path.join(root, "images"), "lattice", [file])
+    save(fig, os.path.join(root, "images"), "lattice", [os.path.join(path, "equal.json")])
+
 
 def optics_figure(root):
     """the optics of the cooling light alone, panel (a) of the setup figure of the README"""
@@ -1370,6 +1532,6 @@ def optics_figure(root):
 
 def draw_all(root):
     """the figures of this module that the README and the pages of docs/ show"""
-    for draw in (designs_figure, results_figure, budget_figure, clouds_figure, limits_figure, comparison_figure, lattice_figure, cases_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
+    for draw in (designs_figure, results_figure, budget_figure, clouds_figure, limits_figure, comparison_figure, depth_figure, lattice_figure, cases_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
                  optics_figure, mode_figure, isotopes_figure, loading_figure, approximations_figure, registers_figure, steps_figure, workflow_figure, cost_figure):
         draw(root)

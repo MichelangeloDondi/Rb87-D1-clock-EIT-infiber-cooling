@@ -6,6 +6,7 @@
     python run.py whole         results/whole.json     the cloud of the design in a deeper lattice searched once more, with the whole tensor light shift and with the field free
     python run.py tensor        results/tensor.json    the same cloud before that search, with the whole tensor light shift and with its diagonal part alone
     python run.py lowered       results/lowered.json   the cloud of the design after a capture at 0.5 W per beam, with the power lowered before the cooling
+    python run.py returned      results/returned.json  three configurations of core.optima with every setting free at each R, the shift of the acousto-optic modulator included, and with the settings of R = 0.5 held
     python run.py headline      results/headline.json  the cloud at the lowest R that the present fiber may give, for the first page
     python run.py cause         results/cause.json     the cloud of the design at a low R with one of the two repumpers, or both, at its power for R = 0.5
 
@@ -227,11 +228,8 @@ CAPTURED = 6600                                                    # atoms at th
 
 
 def lowered_settings(power_W):
-    """the settings of the design to build now in a lattice of lower power at 1064 nm: those of the best clouds of chapter 28 at 0.5, 0.25 and 0.125 W, linear in the logarithm of the power between them"""
-    rows = {r["power_W"]: r for r in O.load(os.path.join(ROOT, "28_lattice_map", "results"), "lattices.json")["clouds"]["D2 tone"] if r["wavelength_nm"] == 1064.0}
-    best = lambda r: r["points"][min(range(len(r["clouds"])), key=lambda i: r["clouds"][i]["n_window"])]
-    at = np.array([best(rows[P]) for P in (0.125, 0.25, 0.5)], float)
-    return [float(np.interp(np.log2(power_W), (-3.0, -2.0, -1.0), column)) for column in at.T]
+    """the settings y of core.optima of the clock pair in the light of an EOM, with every one of them searched in the lattice of this power at 1064 nm (chapter 28)"""
+    return O.load(os.path.join(ROOT, "28_lattice_map", "results"), "optima.json")["rows"]["D2 clock, EOM|1064|%g" % power_W]["y"]
 
 
 def lowered():
@@ -254,15 +252,10 @@ def lowered():
 
 
 def lowered_case():
-    from core import lowering as LO
+    from core import lowering as LO, optima as OP
     path, start, x = json.loads(os.environ["LATTICE_CASE"])
-    p, q, count = problem("D2 tone"), np.load(path), FINAL_COUNT["D2"]
-    for step in (0.0, -10.0, 10.0, -20.0, 20.0, -30.0, 30.0):         # f_A next to the interpolated one at which no two tones come near a further two-photon resonance
-        y = np.array(x, float)
-        y[4] += step
-        if p.accepts(y):
-            break
-    x = y.tolist()
+    p, y = OP.point("D2 clock, EOM", x)
+    q, count = np.load(path), FINAL_COUNT["D2"]
     pos, vel, stay = LO.lower(q["pos"], q["vel"], q["levels"], DESIGN_W, RAMP_US)
     w = np.where(stay, q["weight"], 0.0)
     pick = np.random.default_rng(16).choice(len(w), size=min(count, int(stay.sum())), replace=False, p=w / w.sum())
@@ -275,17 +268,68 @@ def lowered_case():
     print(json.dumps(dict(x=x, stay=share(stay), stay_after=others, radial_uK=T_radial, n_start=n_start, depth_uK=float(trap.depth_uK()), cloud={k: v for k, v in s.items() if k != "joint_1m1"})))
 
 
+RETURNED_R, SEARCHED_ALIKE = (0.5, 0.35, 0.25, 0.15, 0.08), ("D2 clock, EOM", "D2 stretched, EOM", "D1 clock, EOM")          # the fractions and the configurations of the stage returned
+RETURNED_CLOUDS, RETURNED_PROCESSES = 2, int(os.environ.get("RUN_PROCESSES", "8"))
+
+
+def returned_case():
+    """one job of the stage returned: a search with every setting free at one returned fraction, or one cloud"""
+    from core import lattices, level_rates as LR, optima as OPT
+    q = lattices.case()
+    os.environ[OPT.RETURNED], OPT.R = "%g" % q["R"], float(np.log10(q["R"]))          # for the processes of the pool as well
+    here = "%s_R%g" % (q["name"].replace(", ", "_").replace(" ", "_"), q["R"])
+    out = dict(name=q["name"], R=q["R"], held=q.get("held", False))
+    if "starts" in q:
+        def compute():
+            LR.orbits("default", OPT.FINE["count"])
+            with Pool(RETURNED_PROCESSES) as pool:
+                return OPT.search(q["name"], q["starts"], pool, best=q["best"])
+        out.update(keep.unit(UNITS, "returned_%s_%d" % (here, q["turn"]), [q["starts"], q["best"]], compute))
+        print("%-20s R = %g, turn %d: %.4f from" % (q["name"], q["R"], q["turn"], out["n"]), [None if v is None else round(v, 4) for v in out["starts"]], np.round(out["y"], 2).tolist(), flush=True)
+    else:
+        out.update(k=q["k"], **OPT.cloud(UNITS, "returned_%s_%s_%d" % ("held" if q["held"] else "cloud", here, q["k"]), q["name"], q["y"], q["k"]))
+    print(json.dumps(out))
+
+
+def returned():
+    """the configurations with every setting of the light and of the field free at each returned fraction, and with the settings of R = 0.5 held"""
+    from core import lattices, optima as OPT
+    study, found = O.load(os.path.join(ROOT, "28_lattice_map", "results"), "optima.json")["rows"], {}
+    lattice, workers = (config.TRAP_WAVELENGTH_NM, DESIGN_W, None), max(1, WORKERS // RETURNED_PROCESSES)
+    for turn in range(3):
+        jobs = []
+        for name in SEARCHED_ALIKE:
+            for i, r in enumerate(RETURNED_R):
+                near = [found[name, RETURNED_R[k]]["y"] for k in (i - 1, i + 1) if 0 <= k < len(RETURNED_R) and (name, RETURNED_R[k]) in found]
+                starts = [study["%s|1064|0.5" % name]["y"]] + OPT.KNOWN[name] if not turn else [found[name, r]["y"]] + near
+                jobs.append((*lattice, dict(name=name, R=r, starts=starts, best=2 if not turn else 1, turn=turn)))
+        for q in lattices.farm(__file__, jobs, workers, "returned_case"):
+            if (q["name"], q["R"]) not in found or q["n"] < found[q["name"], q["R"]]["n"]:
+                found[q["name"], q["R"]] = q
+    jobs = [(*lattice, dict(name=name, R=r, y=found[name, 0.5 if held else r]["y"], k=k, held=held)) for name in SEARCHED_ALIKE for r in RETURNED_R for held in (False, True) for k in range(RETURNED_CLOUDS) if r != 0.5 or not held]
+    points = {}
+    for q in lattices.farm(__file__, jobs, WORKERS, "returned_case"):
+        points.setdefault((q["name"], q["R"], q["held"]), []).append(q)
+    rows = []
+    for (name, r, held), c in points.items():
+        n, e = (np.array([v[k] for v in c]) for k in ("n_window", "sem_window"))
+        rows.append(dict(name=name, R=r, held=held, y=found[name, 0.5 if held else r]["y"], estimate=found[name, r]["n"] if not held else None, n_window=float(n.mean()), sem_window=float(np.sqrt(np.mean(e ** 2) / len(e))),
+                         **{k: float(np.mean([v[k] for v in c])) for k in ("n_10ms", "lost_10ms", "P0", "photons", "home")}))
+        print("%-20s R = %g %s: %.4f +- %.4f, lost %.3f" % (name, r, "held" if held else "searched", rows[-1]["n_window"], rows[-1]["sem_window"], rows[-1]["lost_10ms"]), flush=True)
+    O.save(RESULTS, "returned.json", dict(names={n: OPT.box(n)[0] for n in SEARCHED_ALIKE}, rows=rows))
+
+
 def headline():
     """the cloud that the figure of the chapters on the first page quotes: the design with the little light that the present fiber would return"""
     q = next(r["searched"] for r in O.load(RESULTS, "light.json")["clouds"]["D2 tone"] if r["R"] == CAUSE_R)
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem"], P0_10ms=q["P0"], label="%%s at R = %g" % CAUSE_R, start="default", what="D2 line, second tone on the EOM, R = %g" % CAUSE_R))
 
 
-STAGES = dict(light=light, power=power, cause=cause, tensor=tensor, whole=whole, lowered=lowered, headline=headline)
+STAGES = dict(light=light, power=power, cause=cause, tensor=tensor, whole=whole, lowered=lowered, returned=returned, headline=headline)
 
 if __name__ == "__main__":
-    if sys.argv[1:] in (["power_case"], ["tensor_case"], ["whole_case"], ["lowered_case"]):
-        dict(power_case=power_case, tensor_case=tensor_case, whole_case=whole_case, lowered_case=lowered_case)[sys.argv[1]]()
+    if sys.argv[1:] in (["power_case"], ["tensor_case"], ["whole_case"], ["lowered_case"], ["returned_case"]):
+        dict(power_case=power_case, tensor_case=tensor_case, whole_case=whole_case, lowered_case=lowered_case, returned_case=returned_case)[sys.argv[1]]()
     else:
         for name in sys.argv[1:] or list(STAGES):
             print(name, flush=True)

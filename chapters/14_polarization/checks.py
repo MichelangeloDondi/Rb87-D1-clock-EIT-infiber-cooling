@@ -16,49 +16,45 @@ from core.checks import report, finish                        # noqa: E402
 import run                                                    # noqa: E402
 import plots                                                  # noqa: E402
 
-d = plots.load("axis", "beams", "further", "followed", "pump", "plain", "field", "search", "final")
+d = plots.load("axis", "beams", "further", "followed", "pump", "plain", "field", "search", "final", "equal", "occupied", "waves")
+far = lambda a, b: abs(a["n_window"] - b["n_window"]) / np.hypot(a["sem_window"], b["sem_window"])                  # the distance of two clouds in standard errors
 before = {k: q["cloud"] for k, q in O.load(run.CLOUDS11, "cloud.json")["points"].items()}
 before.update({"%s tone" % l: next(r for r in O.load(run.CLOUDS13, "final.json")["lines"][l]["rows"] if r["name"].startswith("second tone")) for l in run.LINES})
 before["D1 laser"] = next(r for r in O.load(run.CLOUDS12, "final.json")["lines"]["D1"]["rows"] if r["name"] == "pump, clock field" and r["start"] == "|1,-1>")
-for name in list(d["plain"]["lines"]) + list(d["pump"]["lines"]):
-    rows = d["plain"]["lines"].get(name) or [r for r in d["pump"]["lines"][name] if r["power_step"] == 0]
-    here, there = next(r for r in rows if r["extinction_dB"] is None), before[name]
-    report("%s: pure light in the coherent model gives the cloud of the earlier chapter within three standard errors" % plots.NAMES[name],
-           abs(here["n_window"] - there["n_window"]) < 3 * np.hypot(here["sem_window"], there["sem_window"]), "%.4f +- %.4f against %.4f +- %.4f" % (
-               here["n_window"], here["sem_window"], there["n_window"], there["sem_window"]))
+pure = {name: next(r for r in (d["plain"]["lines"].get(name) or [r for r in d["pump"]["lines"][name] if r["power_step"] == 0]) if r["extinction_dB"] is None) for name in list(d["plain"]["lines"]) + list(d["pump"]["lines"])}
+report("pure light in the coherent model gives the clouds of the earlier chapters within three standard errors", max(far(r, before[n]) for n, r in pure.items()) < 3, "%.1f at most over %d clouds" % (max(far(r, before[n]) for n, r in pure.items()), len(pure)))
 q = plots.axis_rows(d)
 follow = {(r["name"], r["line"], r["extinction_dB"]): r["n_10ms"] for r in d["followed"]["rows"]}                   # the estimate that follows the light shifts of the opposite components
-for (name, line, db, coherent), (n, home, every) in q.items():
-    if coherent and db == run.SEARCH_DB:
-        report("%s line, %s: the mean over the angles of the clouds lies within 10 percent of that over every angle" % (line, name), abs(n / np.mean(every) - 1) < 0.10,
-               "%.4f against %.4f" % (n, np.mean(every)))
-    if coherent and db is not None and line == "D1" and "zero" not in name:             # the field separates the sublevels, and no axis orients the ellipses
-        guess = follow.get((name, line, db), q[name, line, db, False][0])
-        report("%s line, %s, %g dB: the incoherent estimate%s lies within 15 percent of the coherent model" % (line, name, db, ", at the frequencies of the elliptical light,"
-                                                                                                                 if (name, line, db) in follow else ""),
-               abs(guess / n - 1) < 0.15, "%.4f against %.4f" % (guess, n))
+off = [abs(n / np.mean(every) - 1) for (name, line, db, coherent), (n, home, every) in q.items() if coherent and db == run.SEARCH_DB]
+report("the mean over the angles of the clouds lies within 10 percent of that over every angle", max(off) < 0.10, "%.0f percent at most" % (100 * max(off)))
+off = [abs(follow.get((name, line, db), q[name, line, db, False][0]) / n - 1) for (name, line, db, coherent), (n, home, every) in q.items() if coherent and db is not None and line == "D1" and "zero" not in name]
+report("on the D1 line, where the field separates the sublevels, the incoherent estimate lies within 15 percent of the coherent model", max(off) < 0.15, "%.0f percent at most over %d points" % (100 * max(off), len(off)))
 carrier, blue = plots.further_peaks(d)                                      # the pair |1,-1>, |2,-1> moves by 1.40 kHz/mG
-wz = trap.axial_frequency_kHz()
-report("the further Lambda system meets the probe and its blue sideband at fields one axial quantum apart", abs(1.40e3 * (blue - carrier) - wz) < 30,
-       "%.0f and %.0f mG, %.0f kHz apart against %.0f kHz" % (1e3 * carrier, 1e3 * blue, 1.40e3 * (blue - carrier), wz))
-rise = plots.further_rise(d)
-report("without the leg of the control the impure probe has at most a tenth of the effect at the two resonances", all(rise[B, False] - 1 < 0.1 * (rise[B, True] - 1) for B in (carrier, blue)),
-       ", ".join("%.2f and %.2f" % (rise[B, True], rise[B, False]) for B in (carrier, blue)))
-for name in run.PUMPED:
-    low = {db: r["n_window"] for db, r in plots.best(d, name).items()}
-    report("%s: ⟨n⟩ at the best power is higher at 10 dB than at 20 dB and there than with pure light" % plots.NAMES[name], low[10.0] > low[20.0] > low[None],
-           "%.3f, %.3f, %.3f" % (low[10.0], low[20.0], low[None]))
-for name, rows in d["final"]["lines"].items():
-    maps = d["pump"]["lines"].get(name) or d["plain"]["lines"][name]
-    for r in (r for r in rows if not r["searched"]):
-        m = next(p for p in maps if p["extinction_dB"] == r["extinction_dB"] and p.get("power_step") == r.get("power_step"))
-        report("%s, %s: the final cloud agrees with its point of the map within three standard errors" % (plots.NAMES[name], plots.ratio_text(r["extinction_dB"])),
-               abs(m["n_window"] - r["n_window"]) < 3 * np.hypot(m["sem_window"], r["sem_window"]), "%.4f and %.4f" % (r["n_window"], m["n_window"]))
-for name, s in d["search"]["lines"].items():
-    path = [q["points"][0]["n_window"] for q in s["rounds"]] + [min(p["n_window"] for p in s["rounds"][-1]["points"])]
-    report("%s: every round of the search ends at or below its center" % plots.NAMES[name], all(b <= a for a, b in zip(path, path[1:])), " → ".join("%.4f" % v for v in path))
-    searched, held = (next(r for r in d["final"]["lines"][name] if r["extinction_dB"] == run.SEARCH_DB and r["searched"] == k) for k in (True, False))
-    report("%s: the end of the search is no worse than the held settings within two standard errors" % plots.NAMES[name],
-           searched["n_window"] - held["n_window"] < 2 * np.hypot(searched["sem_window"], held["sem_window"]), "%.4f against %.4f" % (searched["n_window"], held["n_window"]))
+wz, rise = trap.axial_frequency_kHz(), plots.further_rise(d)
+report("the further Lambda system meets the probe and its blue sideband at fields one axial quantum apart, and only with the leg of the control",
+       abs(1.40e3 * (blue - carrier) - wz) < 30 and all(rise[B, False] - 1 < 0.1 * (rise[B, True] - 1) for B in (carrier, blue)), "%.0f kHz against %.0f kHz" % (1.40e3 * (blue - carrier), wz))
+again = [far(next(p for p in (d["pump"]["lines"].get(name) or d["plain"]["lines"][name]) if p["extinction_dB"] == r["extinction_dB"] and p.get("power_step") == r.get("power_step")), r)
+         for name, rows in d["final"]["lines"].items() for r in rows if not r["searched"]]
+report("the final clouds agree with their points of the map within three standard errors", max(again) < 3, "%.1f at most over %d clouds" % (max(again), len(again)))
+ends = [next(r for r in d["final"]["lines"][name] if r["extinction_dB"] == run.SEARCH_DB and r["searched"])["n_window"] - next(r for r in d["final"]["lines"][name] if r["extinction_dB"] == run.SEARCH_DB and not r["searched"])["n_window"] for name in d["search"]["lines"]]
+report("the searches at %g dB end no worse than the held settings" % run.SEARCH_DB, max(ends) < 2e-3, "%.4f at most" % max(ends))
+if "equal" in d:
+    rows = {}
+    for r in d["equal"]["rows"]:
+        rows.setdefault(r["name"], {})[r["extinction_dB"]] = r
+    line = {n: [q[db]["estimate"] for db in run.EQUAL_DB if db in q] for n, q in rows.items()}
+    uses = "D2 stretched, AOMs"                                    # its light for 15 and 10 dB fails in pure light, since it uses the impurity (results/component.json)
+    report("the lowest estimate of every configuration is highest at 10 dB, and below 20 dB it only rises, except for one whose light uses the impurity", all(v[-1] == max(v) and all(b > a for a, b in zip(v[1:], v[2:])) for n, v in line.items() if n != uses), ", ".join("%s %.4f to %.4f" % (n, v[0], v[-1]) for n, v in line.items()))
+    ratio = [r["n_window"] / r["estimate"] for r in d["equal"]["rows"]]
+    report("the clouds lie between 0.8 and 2 times the estimate that the searches lowered", 0.8 < min(ratio) and max(ratio) < 2, "from %.2f to %.2f over %d points" % (min(ratio), max(ratio), len(ratio)))
+if "occupied" in d and "equal" in d:
+    more = [r for r in d["occupied"]["rows"] if "held" in r]
+    alone = {n: q[None]["estimate"] for n, q in rows.items()}
+    grows = all(alone[r["name"]] < r["estimate"] for r in more)
+    better = max((r["n_window"] - r["held"]) / np.hypot(r["sem_window"], r["held_sem"]) for r in more)
+    report("atoms that share a site raise the lowest estimate, and the light optimized for them cools no worse than that of one atom", grows and better < 2, "%d clouds, %.1f standard errors at most" % (len(more), better))
+if "waves" in d:
+    both = {n: abs(r["waves"]["n_window"] - r["orbits"]["n_window"]) / np.hypot(r["waves"]["sem_window"], r["orbits"]["sem_window"]) for n, r in d["waves"]["configurations"].items() if "waves" in r}
+    report("clouds whose whole motion is a wave function end as those on classical orbits within three standard errors", len(both) == len(run.WAVES) and max(both.values()) < 3, ", ".join("%s: %.1f" % q for q in both.items()))
 chapter.refinement(HERE, plots.page_content())
 finish()

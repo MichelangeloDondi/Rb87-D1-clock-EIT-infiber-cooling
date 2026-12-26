@@ -91,9 +91,9 @@ Without the pump and <!--v:op_field_text-->with the tones held, ⟨n⟩ after 10
 
 <img src="../images/optics_purity.png" alt="The mean occupation after 10 ms with pure polarizations and with an extinction ratio of 10 dB" width="430">
 
-*__Fig. 6. The cost of impure polarizations.__ ⟨n⟩ after 10 ms at each optimum with pure tones and with the opposite circular polarization <!--v:op_ext_db-->10<!--/v--> dB below each tone in power, added as further incoherent tones.*
+*__Fig. 6. The effect of impure polarizations.__ ⟨n⟩ after 10 ms at each optimum with pure tones and with the opposite circular polarization <!--v:op_ext_db-->10<!--/v--> dB below each tone in power, added as further incoherent tones.*
 
-Impure polarizations cost a factor of <!--v:op_ext_present-->3.0<!--/v--> without the pump and of <!--v:op_ext_present_pump-->18<!--/v--> with it (Fig. 6). The σ⁺ part of the pump excites |1,−1⟩ through |1′,0⟩ on resonance, at <!--v:op_ext_pump_rate-->820<!--/v--> s⁻¹. The pump therefore needs a purer polarization than the other tones. Impure polarizations also raised the cooling limit of a trapped ion by about a factor of 3, through scattering from a fourth level [5]. The factors are estimates, since they omit the coherent coupling of the two polarizations of each tone. [Chapter 14](../chapters/14_polarization/README.md) computes both in the moving cloud, with the coherence of the two.
+Impure polarizations raise ⟨n⟩ by a factor of <!--v:op_ext_present-->3.0<!--/v--> without the pump and of <!--v:op_ext_present_pump-->18<!--/v--> with it (Fig. 6). The σ⁺ part of the pump excites |1,−1⟩ through |1′,0⟩ on resonance, at <!--v:op_ext_pump_rate-->820<!--/v--> s⁻¹. The pump therefore needs a purer polarization than the other tones. Impure polarizations also raised the cooling limit of a trapped ion by about a factor of 3, through scattering from a fourth level [5]. The factors are estimates, since they omit the coherent coupling of the two polarizations of each tone. [Chapter 14](../chapters/14_polarization/README.md) computes both in the moving cloud, with the coherence of the two.
 
 ## Open questions for the cloud
 

@@ -5,7 +5,7 @@
 Fig. 17.1 (images/fig1_scheme.png): the pair along the fiber as a level scheme on both lines.
 Fig. 17.2 (images/fig2_geometry.png): the field, the light and the coils around the fiber.
 Fig. 17.3 (images/fig3_angle.png): <n> of one atom on the axis against the angle between the field and the fiber, and the sublevels that hold the atom.
-Fig. 17.4 (images/fig4_field.png): <n> against the field, for one atom on the axis and for the moving cloud, with the settings searched at each field.
+Fig. 17.4 (images/fig4_field.png): <n> against the field, for one atom on the axis and for the moving cloud, with the settings optimized at each field.
 Fig. 17.5 (images/fig5_clouds.png): the moving clouds of both stretched pairs beside those of the clock pair.
 Fig. 17.6 (images/fig6_errors.png): the cloud in a field whose magnitude or angle errs and in light of a finite purity.
 Fig. A17.1 (images/figA1_weak.png, APPENDIX.md): one atom on the axis in a weak field, where the Zeeman splitting meets the axial frequency.
@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
-from core import figures, optimize as O, pages, style, stretched as ST, trap              # noqa: E402
+from core import figures, optimize as O, overview, pages, style, stretched as ST, trap              # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 17
@@ -167,7 +167,7 @@ def cloud_points(d, pair):
 
 
 def own_field_points(d, light):
-    """(field, <n> between 7 and 10 ms, its standard error) of the clouds of the D2 pair with settings searched at each field, in pure light ("pure") or at 10 dB ("10")"""
+    """(field, <n> between 7 and 10 ms, its standard error) of the clouds of the D2 pair with settings optimized at each field, in pure light ("pure") or at 10 dB ("10")"""
     return sorted((-float(b), q["n_window"], q["sem_window"]) for b, q in d["own_fields"]["pairs"]["D2 stretched"][light].items())
 
 
@@ -183,7 +183,7 @@ def field_figure(d):
     ax.set(yscale="log", xlim=(-69, 54), ylim=(1e-3, 2e-2), xlabel="field along the axis of σ$^+$ (G)", ylabel="⟨n⟩ after 10 ms, on the axis")
     for pair, look in TOLERANCE.items():
         q, own = np.array(cloud_points(d, pair)), dict(look)
-        if pair == "D2 along" and "weaker" in d:                       # searched again at each field, with the scan at the settings of the final cloud behind it
+        if pair == "D2 along" and "weaker" in d:                       # optimized again at each field, with the scan at the settings of the final cloud behind it
             bx.plot(q[:, 0], q[:, 1], lw=0.9, ms=3.6, label="D2 line, settings of −%.0f G" % abs(d["final"]["pairs"][pair]["x"][6]), **dict(look, mfc="white", ls=style.DASHED))
             home = d["final"]["pairs"][pair]
             q = [(r["B_G"], r["n_window"], r["sem_window"]) for r in d["weaker"]["rows"]] + [(home["x"][6], home["home"]["n_window"], home["home"]["sem_window"])]
@@ -281,7 +281,7 @@ def errors_figure(d):
             at = {r["R"]: r["held"] for r in O.load(light, "light.json")["clouds"][cloud]}
             at[0.5] = clock_clouds(cloud[:2])["with a pump" if "tone" in cloud else "without a pump"]
             axs[3].errorbar(range(3), [at[R]["n_window"] for R in fractions], yerr=[at[R]["sem_window"] for R in fractions], lw=1.0, ms=4, elinewidth=0.8, **look)
-    for case, name, look in (("D2 stretched", "stretched pair, D2 line, searched at each ratio", TOLERANCE["D2 along"]), ("D2 clock", "clock pair, second EOM tone, searched at each ratio", open_(TOLERANCE["D2 along"]))):
+    for case, name, look in (("D2 stretched", "stretched pair, D2 line, optimized at each ratio", TOLERANCE["D2 along"]), ("D2 clock", "clock pair, second EOM tone, optimized at each ratio", open_(TOLERANCE["D2 along"]))):
         q = sorted(d.get("own", dict(pairs={}))["pairs"].get(case, []), key=at_dB, reverse=True)
         if q:
             handles[name] = axs[2].errorbar([at_dB(r) for r in q], [r["n_window"] for r in q], yerr=[r["sem_window"] for r in q], elinewidth=0.8, **dict(look, marker="*", ms=7.0, ls=(0, (1.2, 1.4)), lw=1.0))
@@ -334,7 +334,7 @@ def purity_figure(d):
 
 def lattice_figure(d):
     """the clouds of the pair on both lines against the power of each lattice beam, beside the clock pair with the second tone on the EOM (chapter 16), all at their settings for
-    0.5 W, and on the D2 line with the settings searched at each power"""
+    0.5 W, and on the D2 line with the settings optimized at each power"""
     fig, ax = style.figure("one", 7.4)
     fig.subplots_adjust(left=0.17, right=0.97, bottom=0.15, top=0.76)
     ax.set(xscale="log", yscale="log")
@@ -346,7 +346,7 @@ def lattice_figure(d):
             draw(sorted([(r["power_W"], r["held"]) for r in q] + [(0.5, home)], key=lambda r: r[0]), open_(look), "stretched pair, %s line" % line)
             again = [(r["power_W"], r["searched"]) for r in q if "searched" in r]
             if again:
-                draw(sorted(again + [(0.5, home)], key=lambda r: r[0]), look, "the same, settings searched")
+                draw(sorted(again + [(0.5, home)], key=lambda r: r[0]), look, "the same, settings optimized")
     power = O.load(os.path.join(ROOT, "16_light_powers", "results"), "power.json")["clouds"]["D2 tone"]
     draw(sorted([(r["power_W"], r["held"]) for r in power] + [(0.5, clock_clouds("D2")["with a pump"])], key=lambda r: r[0]), open_(LOOK["clock"]), "clock pair, D2 line")
     decimals(ax, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5)
@@ -436,13 +436,16 @@ def page_values(d):
         clock = next(r["n_window"] for r in O.load(os.path.join(ROOT, "14_polarization", "results"), "pump.json")["lines"]["D2 tone"] if r["power_step"] == 0 and r["extinction_dB"] == 15.0)
         v.update(bare_20=both([r for r in bare if r["extinction_dB"] == 20.0]), bare_15=both([r for r in bare if r["extinction_dB"] == 15.0]), same_dB="%.0f" % pages.same_purity_dB(os.path.dirname(ROOT)),
                  collected_20=both([r for r in bare if r["extinction_dB"] == 20.0], "trapped", lambda x: "%.0f" % (100 * x)), line_15=both(of("D2 along", 15.0)), D1_15=both(of("along", 15.0)), clock_15=two(clock))
+    if "own" in d and "D2 along" in d["final"]["pairs"]:          # the clock pair of the D2 line with its settings optimized alike, over this pair in 29 and in 50 G
+        pure = {k: next(r["n_window"] for r in d["own"]["pairs"][k] if r["extinction_dB"] is None) for k in ("D2 clock", "D2 stretched")}
+        v.update(alike_D2="%.1f" % (pure["D2 clock"] / d["final"]["pairs"]["D2 along"]["home"]["n_window"]), alike_50="%.1f" % (pure["D2 clock"] / pure["D2 stretched"]))
     if "own_even" in d:                                           # from an even spread over the ground sublevels
         q = d["own_even"]["pairs"]["D2 stretched"]
         v.update(own_even_10=two(q["10"]["n_window"]), own_even_pure=two(q["pure"]["n_window"]),
                  own_line_off="%.1f" % abs(q["near"]["line_10"]), own_20="%.0f" % abs(q["near"]["control_20"]), own_probe="%.0f" % max(abs(b) for b in q["near"]["probe"]))
     if "own_weaker" in d:                                         # the clouds in weaker fields
         v.update({"own_at_%s" % f: two(r["n_window"]) for f, r in d["own_weaker"]["pairs"]["D2 stretched"]["fields"].items()})
-    if "own_fields" in d:                                         # settings searched at each field
+    if "own_fields" in d:                                         # settings optimized at each field
         for light, tag in (("pure", "own_f_"), ("10", "own_f10_")):
             v.update({tag + b: two(q["n_window"]) for b, q in d["own_fields"]["pairs"]["D2 stretched"][light].items()})
         v["own_f10_gain"] = "%.0f" % (next(q["n_window"] for q in d["own"]["pairs"]["D2 clock"] if q["extinction_dB"] == 10.0) / d["own_fields"]["pairs"]["D2 stretched"]["10"]["30"]["n_window"])
@@ -460,6 +463,9 @@ def page_values(d):
             if case == "D2 stretched" and r["extinction_dB"] == 10.0:
                 v.update(own_field="%.0f" % abs(r["y"][4]), own_angle="%.0f" % r["y"][5], own_line="%.0f" % r["y"][6], own_turns="%.0f" % float("%.2g" % (1e-4 * abs(r["y"][4]) * 0.1 / (0.8 ** 1.5 * 4e-7 * np.pi))), own_error=two(max([e["n_window"] for e in r.get("errors", [])] or [r["n_window"]])),
                          own_phases="%s to %s" % tuple(two(f([e["n_window"] for e in r.get("further_phases", [])] + r["phases"])) for f in (min, max)))
+    if "own" in d:                                                # how much lower the further searches of chapter 14 end
+        alike = overview.alike(os.path.dirname(ROOT))
+        v["own_further"] = "%.0f" % (100 * (1 - min(alike[case + ", EOM"][r["extinction_dB"]]["n_window"] / r["n_window"] for case in ("D2 stretched", "D2 clock") for r in d["own"]["pairs"][case])))
     estimates = os.path.join(os.path.dirname(ROOT), "images", "estimates.json")
     if os.path.exists(estimates):
         v["vector_mG"] = "%.1f" % O.load(os.path.dirname(estimates), "estimates.json")["vector_mG"]
@@ -496,7 +502,7 @@ def page_values(d):
     rows = d["tolerance"]["pairs"]["along"]
     n0 = next(r for r in rows if r["field_mG"] == 0 and r["angle_deg"] == 0 and r["extinction_dB"] is None and r["R"] == 0.5)["n_window"]
     at_R = lambda R: next(r for r in rows if r["R"] == R and r["extinction_dB"] is None and r["field_mG"] == 0 and r["angle_deg"] == 0)["n_window"]
-    v.update(rise_R008="%.0f" % (100 * (at_R(0.08) / n0 - 1)), rise_R025="%.0f" % (100 * (at_R(0.25) / n0 - 1)))
+    v.update(D1_R008=two(at_R(0.08)), rise_R008="%.0f" % (100 * (at_R(0.08) / n0 - 1)), rise_R025="%.0f" % (100 * (at_R(0.25) / n0 - 1)))
     rise = lambda pick: max(100 * (r["n_window"] / n0 - 1) for r in rows if pick(r))
     v.update(D1_20mG=two(max(r["n_window"] for r in rows if r["field_mG"] != 0)), err_mG="%.0f" % max(run.FIELD_ERRORS_MG), err_field="%.0f" % rise(lambda r: r["field_mG"] != 0), err_field_10="%.0f" % rise(lambda r: abs(r["field_mG"]) == 10),
              err_deg="%.0f" % max(run.ANGLE_ERRORS_DEG), err_angle="%.0f" % rise(lambda r: r["angle_deg"] != 0),
@@ -513,7 +519,8 @@ def page_values(d):
     light = os.path.join(ROOT, "16_light_powers", "results")
     if os.path.exists(os.path.join(light, "light.json")):
         r = next(r for r in O.load(light, "light.json")["clouds"]["D2 tone"] if r["R"] == 0.08)
-        v.update(clock_R008=two(r["held"]["n_window"]), clock_R008_searched=two(r["searched"]["n_window"]))
+        every = next(q for q in O.load(light, "returned.json")["rows"] if (q["name"], q["R"], q["held"]) == ("D2 clock, EOM", 0.08, False))
+        v.update(clock_R008=two(r["held"]["n_window"]), clock_R008_searched=two(every["n_window"]))
     impure = pages.polarization_values(os.path.dirname(ROOT)).get("pol_n_d2_tone_20")                    # the design to build now at 20 dB (chapter 14)
     if impure and "n_20dB_D2" in v:
         v.update(clock_20dB_D2=impure, gain_20dB_D2="%.1f" % (float(impure) / float(v["n_20dB_D2"])))
@@ -534,7 +541,7 @@ def settings_block(d):
 
 
 def own_block(d):
-    """the settings of both pairs of the D2 line searched for each extinction ratio, with their clouds"""
+    """the settings of both pairs of the D2 line optimized for each extinction ratio, with their clouds"""
     q = d.get("own", dict(pairs={}))["pairs"]
     if not {"D2 stretched", "D2 clock"} <= set(q):
         return ""

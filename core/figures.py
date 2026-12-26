@@ -21,7 +21,7 @@ import matplotlib.ticker
 from matplotlib.colors import LogNorm
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter, LogLocator, MultipleLocator, NullFormatter
-from . import places, style, level_scheme as LS, threelevel as T
+from . import curves, places, style, level_scheme as LS, threelevel as T
 
 ME, CF = style.COLOR["master equation"], style.COLOR["closed form"]
 PREVIOUS = style.MUTED
@@ -361,7 +361,7 @@ def fano_figure(f, images, sources, name, second=None):
     if second is not None:
         ax5.plot(nu / kHz, second.spectrum(nu) / second.S0, lw=SUM_LW, **SECOND, **SYSTEM_MARKS[1])
     marks = ((0.0, "carrier"), (f.sideband, "red"), (-f.sideband, "blue"))
-    where = {"carrier": ((-5, 0), "right", "center"), "red": ((6, 0), "left", "center"), "blue": ((-5, -4), "right", "top")}
+    where = {"carrier": ((-5, 0), "right", "center"), "red": ((-5, 1), "right", "bottom"), "blue": ((-5, -4), "right", "top")}
     for x, label in marks:
         y = float(f.spectrum([x])[0] / S0)
         ax5.plot([x / kHz], [y], ls="none", marker="o", ms=3.0, color=SYSTEM_COLORS[0], zorder=5)
@@ -500,7 +500,7 @@ def _sci_mpl(x):
 
 def axial_scan(field):
     """the axial scans of core.manifold.run_field merged into one sorted array of (B, <n>), finite values only"""
-    rows = {round(r["B_G"], 6): r["n_10ms"] for name in ("wide", "fine", "finest") for r in field.get(name, [])}
+    rows = {round(r["B_G"], 6): r["n_10ms"] for name in ("wide", "near", "fine", "finest") for r in field.get(name, [])}
     a = np.array(sorted(rows.items()))
     return a[np.isfinite(a[:, 1])]
 
@@ -720,7 +720,7 @@ def orbits_figure(orbits, images, sources, name, start="default", mark=None):
     handles, labels = ax3.get_legend_handles_labels()
     handler = {}
     if mark:
-        key, entry, handler = style.legend_entry(wrap=52)
+        key, entry, handler = style.legend_entry(wrap=46)
         handles, labels = handles + [key], labels + [entry]
     ax3.legend(handles, labels, loc="upper right", handler_map=handler)
     rows = d["orbits"]
@@ -811,6 +811,32 @@ def trajectory_optimum_figure(opt, images, sources, previous=None, previous_here
     save(fig, images, name, sources)
 
 
+def smooth_map(ax, D, R, grid, norm, error=None):
+    """the map of <n> over the detuning and the probe ratio: a smooth surface through the values computed (core.curves.surface), its contours and dots where the values were computed. The contours lie at the powers of ten,
+    and also at 2 and 5 times them in a map of less than two decades. A contour has its number at its middle if it is long enough"""
+    x, y, z = curves.surface(D, R, grid, error)
+    mesh = ax.pcolormesh(x, y, 10 ** z, norm=norm, cmap="cividis", shading="gouraud", rasterized=True)
+    ax.set(xscale="log", yscale="log")
+    steps = (1.0, 2.0, 5.0) if np.ptp(z) < 2.0 else (1.0,)
+    levels = [np.log10(s * 10.0 ** k) for k in range(-6, 1) for s in steps if z.min() < np.log10(s * 10.0 ** k) < z.max()]
+    if levels:
+        cs = ax.contour(x, y, z, levels=levels, colors="white", linewidths=0.7, linestyles="solid")
+        size = np.array([np.log(x[-1] / x[0]), np.log(y[-1] / y[0])])
+        middle = []
+        for segments in cs.allsegs:
+            best = max(segments, key=lambda q: np.hypot(*(np.diff(np.log(q), axis=0) / size).T).sum(), default=None)
+            if best is not None:
+                along = np.concatenate([[0.0], np.cumsum(np.hypot(*(np.diff(np.log(best), axis=0) / size).T))])
+                at = best[int(np.searchsorted(along, 0.5 * along[-1]))]
+                place = np.log(at / np.array([x[0], y[0]])) / size
+                if along[-1] > 0.35 and place.min() > 0.05 and place.max() < 0.95:
+                    middle.append(tuple(at))
+        say = lambda v: "%g" % float("%.1g" % 10 ** v) if v > -3.5 else "10$^{%d}$" % round(v)
+        ax.clabel(cs, fmt={v: say(v) for v in cs.levels}, fontsize=style.TEXT_MIN_PT, inline=True, inline_spacing=2, manual=middle)
+    ax.plot(*(v.ravel() for v in np.meshgrid(D, R)), ls="none", marker="o", ms=1.1, color="white", mew=0, alpha=0.7)
+    return mesh
+
+
 def trajectory_map_figure(m, opt, images, sources, name="fig3_map"):
     """the map of the trajectories (core.trajectories.run_map): (a) <n> after 10 ms over the detuning and the probe ratio around the optimum
     (star); (b) the same points against the quasi-static description of chapter 9 at the same settings, with their standard errors and the
@@ -822,10 +848,8 @@ def trajectory_map_figure(m, opt, images, sources, name="fig3_map"):
     fig, axs = style.figure("two", 7.0, ncols=2)
     fig.subplots_adjust(left=0.08, right=0.97, bottom=0.17, top=0.9, wspace=0.55)
     ax = axs[0]
-    edges = lambda v: np.exp(np.concatenate([[1.5 * np.log(v[0]) - 0.5 * np.log(v[1])], 0.5 * (np.log(v[1:]) + np.log(v[:-1])),
-                                            [1.5 * np.log(v[-1]) - 0.5 * np.log(v[-2])]]))
     norm = LogNorm(vmin=10 ** np.floor(np.log10(np.nanmin(grid))), vmax=10 ** np.ceil(np.log10(np.nanmax(grid))))
-    mesh = ax.pcolormesh(edges(D), edges(R), grid, norm=norm, cmap="cividis", shading="flat")
+    mesh = smooth_map(ax, D, R, grid, norm, float(np.median([p["sem"] / p["n_10ms"] for p in m["points"]])))
     s = opt["settings"]
     ax.plot([s["Delta_MHz"]], [s["ratio"]], marker="*", ms=9, mfc="white", mec=style.INK, mew=0.8, ls="none")
     ax.set(xscale="log", yscale="log", xlabel="detuning Δ/2π (MHz)", ylabel="probe ratio Ω$_p$/Ω$_c$")
@@ -904,7 +928,7 @@ def rest_figure(fixed, images, sources, name):
         mean, sem, master = (np.array(atom[k]) for k in ("mean", "sem", "master"))
         keep = (t > 0) & (sem > 0)
         _band(a, t[keep], (mean / master)[keep], (sem / master)[keep], TRAJ, lw=1.0, ls=ls)
-        b.plot(t[keep], ((mean - master) / sem)[keep], color=TRAJ, lw=1.0, ls=ls)
+        b.plot(t[keep], ((mean - master) / sem)[keep], color=TRAJ, lw=1.0, ls=ls, gid=curves.AS_COMPUTED)          # a random sequence
         handles.append(Line2D([], [], color=TRAJ, lw=1.0, ls=ls))
         labels.append("atom at rest at r = %.1f µm, p = %.3f" % (atom["r_um"], atom["p"]))
     a.axhline(1.0, color=style.LIGHT, lw=0.8, ls=DOTTED, zorder=0)
@@ -931,7 +955,7 @@ def trajectories_figure(tr, images, sources, name="fig6_trajectories", mark=None
     t = np.array(tr["times_us"]) * 1e-3
     for row in tr["samples"]:
         row = np.array(row, float)
-        ax.plot(t, np.where(row > 0, row, np.nan), color=style.LIGHT, lw=0.6)
+        ax.plot(t, np.where(row > 0, row, np.nan), color=style.LIGHT, lw=0.6, gid=curves.AS_COMPUTED)          # with the jumps
     _band(ax, t, tr["n_t"], tr["sem_t"], TRAJ)
     ax.set(xscale="log", yscale="log", xlabel="time (ms)", ylabel="⟨n⟩", xlim=(t[0], t[-1]))
     ax = axs[1]
@@ -1084,8 +1108,6 @@ def map_figure(m, opt, images, sources, name="fig3_map", surfaces=False):
         i, j = R.tolist().index(p["ratio"]), D.tolist().index(p["Delta_MHz"])
         for key in grid:
             grid[key][i, j] = p[key]
-    edges = lambda v: np.exp(np.concatenate([[1.5 * np.log(v[0]) - 0.5 * np.log(v[1])], 0.5 * (np.log(v[1:]) + np.log(v[:-1])),
-                                            [1.5 * np.log(v[-1]) - 0.5 * np.log(v[-2])]]))
     lo, hi = min(np.nanmin(g) for g in grid.values()), max(np.nanmax(g) for g in grid.values())
     norm = LogNorm(vmin=10 ** np.floor(np.log10(lo)), vmax=10 ** np.ceil(np.log10(hi)))
     single = len(keys) == 1
@@ -1097,9 +1119,7 @@ def map_figure(m, opt, images, sources, name="fig3_map", surfaces=False):
     fig.subplots_adjust(left=0.17 if single else 0.08, right=0.8 if single else 0.88, bottom=y(0.17), top=y(0.9), wspace=0.25)
     s = opt["settings"]
     for ax, key, letter in zip(axs, keys, "ab"):
-        mesh = ax.pcolormesh(edges(D), edges(R), grid[key], norm=norm, cmap="cividis", shading="flat")
-        cs = ax.contour(D, R, np.log10(grid[key]), levels=[-4, -3, -2, -1], colors="white", linewidths=0.5, linestyles="solid")
-        ax.clabel(cs, fmt={v: "10$^{%d}$" % v for v in cs.levels}, fontsize=style.TEXT_MIN_PT, inline=True, inline_spacing=2)
+        mesh = smooth_map(ax, D, R, grid[key], norm)
         ax.plot([s["Delta_MHz"]], [s["ratio"]], marker="*", ms=9, mfc="white", mec=style.INK, mew=0.8, ls="none")
         ax.set(xscale="log", yscale="log", xlabel="detuning Δ/2π (MHz)", ylabel="probe ratio Ω$_p$/Ω$_c$")
         for axis in (ax.xaxis, ax.yaxis):                 # plain numbers at 1, 2 and 5 times a power of ten, also within one decade
@@ -1121,11 +1141,12 @@ def map_figure(m, opt, images, sources, name="fig3_map", surfaces=False):
 
 # the optimum --------------------------------------------------------------------------------------------------------------------------------
 def optimum_figure(opt, images, sources, previous=None, closed_form=False, name="fig4_optimum",
-                   delta_label="two-photon detuning δ/2π (kHz)", previous_here=None, fixed_power=None):
+                   delta_label="two-photon detuning δ/2π (kHz)", previous_here=None, fixed_power=None, noise=0.0):
     """(a) <n>(t) at the optimum, at the best settings with delta = 0 and, if given, at the previous chapter's optimum in its own model
     (previous is (label, optimum dict)) and in the model of this chapter (previous_here is (label, dict of times_us and n_t)); with
     closed_form, the closed-form rate equation at the delta = 0 settings. (b, c) the tolerances; in (c), if given, the scan of the
-    detuning with the powers of the tones held (fixed_power, the record of run_fixed_power in chapter 7)"""
+    detuning with the powers of the tones held (fixed_power, the record of run_fixed_power in chapter 7). With a relative error noise
+    of <n>, from the finite sample of orbits, a scan is the smooth curve with one minimum through its points"""
     OPT = style.OKABE_ITO["blue"]                          # this chapter's optimum, as in the headline figure; earlier optima in gray
     fig, axs = style.figure("two", 6.2, ncols=3)
     fig.subplots_adjust(left=0.08, right=0.99, bottom=0.2, top=0.8, wspace=0.42)
@@ -1164,7 +1185,8 @@ def optimum_figure(opt, images, sources, previous=None, closed_form=False, name=
     for ax, key, xlabel in ((axs[1], "scan_power", "change of both powers (%)"), (axs[2], "scan_delta", delta_label)):
         x = [q["value"] for q in opt[key]]
         y = [q["n_10ms"] for q in opt[key]] + [q["n_ss"] for q in opt[key]]
-        ax.plot(x, [q["n_10ms"] for q in opt[key]], color=OPT, lw=1.2)
+        scan = np.array([q["n_10ms"] for q in opt[key]])
+        ax.plot(*(curves.fit(x, scan, noise * scan, "minimum")[:2] if noise else (x, scan)), color=OPT, lw=1.2)
         ax.plot(x, [q["n_ss"] for q in opt[key]], color=OPT, lw=thin, ls=DOTTED)
         if key == "scan_delta" and fixed_power is not None:
             held = fixed_power["points"]
@@ -1353,10 +1375,10 @@ def populations_panel(ax, record):
             raise style.FigureError("the curve of %s is drawn with a corner of %.2f line widths: its times do not resolve it" % (label, kink))
 
 
-def dynamics_figure(optima, images, sources, name="fig5_dynamics", populations=None):
+def dynamics_figure(optima, images, sources, name="fig5_dynamics", populations=None, levels=25):
     """(a) <n>(t) from each start, each at its own optimum (optima maps a start name to its optimum); (b) the axial distribution P_n at a
     few times, from the default start; with the record of core.manifold.run_populations, (c) the populations of the ground sublevels
-    against time from the default start to the stationary state (populations_panel)"""
+    against time from the default start to the stationary state (populations_panel). levels is the highest axial level of (b), below the edge of the basis and in a cloud below the last levels of its outer sites"""
     from matplotlib import colormaps
     if populations is None:
         fig, axs = style.figure("two", 6.4, ncols=2)
@@ -1389,11 +1411,11 @@ def dynamics_figure(optima, images, sources, name="fig5_dynamics", populations=N
     for i, (t, p) in enumerate(zip(times, o["populations"])):
         p = np.array(p)
         n = np.arange(len(p))
-        keep = p > 1e-12
+        keep = (p > 1e-9) & (n <= levels)
         ax.plot(n[keep], p[keep], color=shade(i, len(times)), lw=1.0, marker="o", ms=2.5)
         handles.append(Line2D([], [], color=shade(i, len(times)), lw=1.0, marker="o", ms=2.5))
         labels.append("%g ms" % (1e-3 * t))
-    ax.set(yscale="log", ylim=(1e-12, 1.5), xlabel="axial level n", ylabel="population P$_n$")
+    ax.set(yscale="log", ylim=(1e-9, 1.5), xlabel="axial level n", ylabel="population P$_n$")
     for ax, letter in zip(axs, "ab"):
         style.panel(ax, letter, y=1.06)
     fig.legend(handles, labels, loc="upper right", ncol=len(labels), bbox_to_anchor=(0.99, 1.0), handlelength=1.4, columnspacing=0.7)
@@ -1826,7 +1848,7 @@ def modulators_figures(root):
     style.panel(ax, "a", y=1.07)
     ax2 = fig.add_axes([0.38, 0.17, 0.2, 0.72])
     tones = {0: ("control", style.COLOR["control"]), 1: ("F = 1 repumper", style.COLOR["F = 1 repumper"])}
-    hw = 0.5 * 20.0 / s8["eom_MHz"]             # the half width of the resolution of Fig. 6c of the README, a scanning interferometer, in units of f_EOM
+    hw = 0.5 * 20.0 / s8["eom_MHz"]             # the half width of the resolution of Fig. 7c of the README, a scanning interferometer, in units of f_EOM
     u = np.linspace(-np.arctan(0.6 / hw), np.arctan(0.6 / hw), 4001)          # samples dense near each line, x = n + hw tan(u)
     for n in range(-4, 5):
         name, color = tones.get(n, (None, style.LIGHT))
@@ -2118,7 +2140,7 @@ def headline_figure(root):
         ax.axvspan(x0, x[-1] + 0.5, color=style.LIGHT, alpha=0.18, lw=0, zorder=0)
         ax.text(x0 + 0.1, 0.03, "the cloud", fontsize=style.TEXT_MIN_PT, color=PREVIOUS, va="bottom",
                 transform=matplotlib.transforms.blended_transform_factory(ax.transData, ax.transAxes))
-    ax.plot(x, n, color=light_blue, lw=1.0, zorder=2)
+    ax.plot(x, n, color=light_blue, lw=1.0, zorder=2, gid="as computed")          # the chapters are separate models, with nothing between them
     for xi, a, b, kept in zip(x, n, before, [r[6] for r in rows]):
         if np.isfinite(b) and b > 1.02 * a and not kept:
             ax.add_patch(style.Arrow((xi, b), (xi, a), color=PREVIOUS, lw=0.7, shrinkA=3, shrinkB=3, zorder=3))
@@ -2673,16 +2695,16 @@ START_ROW_SHIFT = {"colder": 0.1, "default": 0.0, "hotter": -0.1}    # the initi
 
 def manifold_routes(optima, validations, quadrature=None):
     """the independent numerical routes of a chapter on the D1 manifold (core.manifold.run_validation), as rows (text, {start: relative change})
-    for changes_figure: the emission pattern on 16 instead of 8 nodes and a Krylov space of 36 instead of 24 vectors, against <n> after 10 ms
-    at the N of the optimum, and the stationary state with 29 instead of 20 axial levels, against the stationary <n> of the optimum; with the
+    for changes_figure: the emission pattern on 16 in place of 8 nodes and a Krylov space of 36 in place of 24 vectors, against <n> after 10 ms
+    at the N of the optimum, and the stationary state with 29 in place of 20 axial levels, against the stationary <n> of the optimum; with the
     radial quadrature of the cloud of chapter 8 (quadrature.json), its quadrature with twice the radii, for the start it was computed for"""
     rows = []
-    for key, text in (("nodes", "emission pattern: 16 instead of 8 nodes"), ("krylov", "Krylov space: 36 instead of 24 vectors"),
-                      ("stationary N=29", "stationary state: 29 instead of 20 levels")):
+    for key, text in (("nodes", "emission pattern: 16 in place of 8 nodes"), ("krylov", "Krylov space: 36 in place of 24 vectors"),
+                      ("stationary N=29", "stationary state: 29 in place of 20 levels")):
         ref = lambda k: optima[k]["n_ss"] if key == "stationary N=29" else _n10(validations[k]["N=%d" % optima[k]["N"]])
         rows.append((text, {k: abs(validations[k][key] / ref(k) - 1) for k in STARTS if k in validations}))
     if quadrature is not None:
-        rows.append(("radial quadrature: %d instead of %d radii" % (quadrature["nodes"], quadrature["nodes_optimum"]),
+        rows.append(("radial quadrature: %d in place of %d radii" % (quadrature["nodes"], quadrature["nodes_optimum"]),
                      {quadrature["start"]: abs(quadrature["change_10ms"])}))
     return rows
 
@@ -2780,11 +2802,12 @@ def table_figures(problem, results, images, spec):
 
 # the figures of a chapter on the D1 manifold ----------------------------------------------------------------------------------------------
 def manifold_figures(problem, results, images, previous=None, scheme=True, table_apart=False, annotations=None, zoom_marks=(),
-                     surfaces=False):
+                     surfaces=False, levels=25, noise=0.0):
     """the five figures of every chapter after chapter 1 (core.manifold): the scheme of the optimum, the map, the optimum against the
     previous chapter (previous is (label, path of its optimum.json)), the dynamics from the three starts, and the Fano profile. A chapter whose first figure is
     its own passes scheme=False; a split page draws the scheme without its table (table_apart, manifold_scheme). annotations and zoom_marks
-    are those of the scheme (core.level_scheme, rule 21), and surfaces adds the maps as surfaces (map_figure)"""
+    are those of the scheme (core.level_scheme, rule 21), and surfaces adds the maps as surfaces (map_figure).
+    levels is the highest level of the axial distribution (dynamics_figure), and noise the relative error of <n> in the scans of the optimum (optimum_figure)"""
     from . import optimize as O, parameters as par
     path = lambda name: os.path.join(results, name)
     opt = O.load(results, "optimum.json")
@@ -2799,12 +2822,12 @@ def manifold_figures(problem, results, images, previous=None, scheme=True, table
     held = O.load(results, "fixed_power.json") if os.path.exists(path("fixed_power.json")) else None
     optimum_figure(opt, images, [path("optimum.json")] + ([previous[1]] if previous else []) + ([path("previous.json")] if here else [])
                    + ([path("fixed_power.json")] if held else []),
-                   previous=prev, name="fig3_optimum", previous_here=here, fixed_power=held,
+                   previous=prev, name="fig3_optimum", previous_here=here, fixed_power=held, noise=noise,
                    delta_label="two-photon detuning δ$_{eff}$/2π (kHz)" if "delta_eff_kHz" in opt["settings"] else "two-photon detuning δ/2π (kHz)")
     optima = {s: O.load(results, O.filename("optimum", s)) for s in par.STARTS if os.path.exists(path(O.filename("optimum", s)))}
     pops = O.load(results, "populations.json") if os.path.exists(path("populations.json")) else None
     dynamics_figure(optima, images, [path(O.filename("optimum", s)) for s in optima] + ([path("populations.json")] if pops else []),
-                    name="fig4_dynamics", populations=pops)
+                    name="fig4_dynamics", populations=pops, levels=levels)
     from . import spectrum as SP
     s = problem.settings(np.array(opt["refinement"]["x"]))
     second = SP.d1(problem, s, block=1) if len(getattr(problem.model, "coherent", [])) > 1 else None

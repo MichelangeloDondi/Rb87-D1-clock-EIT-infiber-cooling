@@ -30,7 +30,7 @@ One atom on the axis is searched first, at each angle from eight starts. They co
 
 ![The mean axial occupation on the axis in a weak field, with every coherence and with that of the pair alone](images/figA1_weak.png)
 
-*__Fig. A17.1. One atom on the axis in a weak field,__ 10° from the fiber, at the settings searched at 3 G. The bars mark the fields at which the Zeeman splitting equals one and two axial frequencies.*
+*__Fig. A17.1. One atom on the axis in a weak field,__ 10° from the fiber, at the settings optimized at 3 G. The bars mark the fields at which the Zeeman splitting equals one and two axial frequencies.*
 
 The pair does not cool in every field. The two parts of the control couple |2,+1⟩ and |2,+2⟩ to the same excited sublevel. When the Zeeman splitting equals ω_z, the state |2,+2⟩ with n − 1 quanta meets the red sideband of the probe on two-photon resonance. It forms a dark state there, and the cooling transition stops. This happens at 0.43 G (Fig. A17.1).
 
@@ -50,17 +50,17 @@ The σ⁻ component takes both sublevels of the pair to m′ = 0. Without these 
 
 ![The mean axial occupation of the stretched clouds against the power of the lattice beams, beside the clock pair](images/figA3_lattice.png)
 
-*__Fig. A17.3. The clouds against the lattice power.__ ⟨n⟩ between 7 and 10 ms at the settings of 0.5 W and, on the D2 line, with the settings searched at each power. The clock pair is the design of chapter 13 at its settings for 0.5 W ([chapter 16](../16_light_powers/README.md#the-power-of-the-lattice)).*
+*__Fig. A17.3. The clouds against the lattice power.__ ⟨n⟩ between 7 and 10 ms at the settings of 0.5 W and, on the D2 line, with the settings optimized at each power. The clock pair is the design of chapter 13 at its settings for 0.5 W ([chapter 16](../16_light_powers/README.md#the-power-of-the-lattice)).*
 
-The stretched pair bears a deeper lattice better than the clock pair of the D2 line. At 1 W per beam its cloud on this line stays at <!--v:held_D2_1W-->0.014<!--/v--> with the settings of 0.5 W and loses <!--v:lost_D2_1W-->0.1<!--/v--> percent of the atoms. The clock pair rises to <!--v:clock_1W-->0.085<!--/v--> there, and to <!--v:clock_1W_searched-->0.043<!--/v--> with its settings searched again. On the D1 line ⟨n⟩ falls to <!--v:held_D1_2W-->0.0096<!--/v--> at 2 W.
+The stretched pair bears a deeper lattice better than the clock pair of the D2 line. At 1 W per beam its cloud on this line stays at <!--v:held_D2_1W-->0.014<!--/v--> with the settings of 0.5 W and loses <!--v:lost_D2_1W-->0.1<!--/v--> percent of the atoms. The clock pair rises to <!--v:clock_1W-->0.085<!--/v--> there, and to <!--v:clock_1W_searched-->0.043<!--/v--> with its settings optimized again. On the D1 line ⟨n⟩ falls to <!--v:held_D1_2W-->0.0096<!--/v--> at 2 W.
 
-At 0.25 W the atoms are lost faster, <!--v:lost_D2_0.25W-->10.3<!--/v--> percent of them on the D2 line. The settings then have to be searched again, which takes ⟨n⟩ from <!--v:held_D2_0.25W-->0.065<!--/v--> to <!--v:n_D2_0.25W-->0.014<!--/v-->. At 2 W on the D2 line the control meets the transition |2,+2⟩ → |2′,+1⟩, and the trajectories of this study do not follow so fast an emptying.
+At 0.25 W the atoms are lost faster, <!--v:lost_D2_0.25W-->10.3<!--/v--> percent of them on the D2 line. The settings then have to be optimized again, which takes ⟨n⟩ from <!--v:held_D2_0.25W-->0.065<!--/v--> to <!--v:n_D2_0.25W-->0.014<!--/v-->. At 2 W on the D2 line the control meets the transition |2,+2⟩ → |2′,+1⟩, and the trajectories of this study do not follow so fast an emptying.
 
 ## E. Impure light with settings of its own
 
-The searches use the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate) at two phases of the ellipse. They start from the settings of pure light and from the best ones of the other extinction ratios. For the stretched pair the weak line is searched as well. The returned fraction stays at 0.5, and f_A of this pair at −400 MHz.
+The searches use the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate) at two phases of the ellipse. They start from the settings of pure light and from the best ones of the other extinction ratios. For the stretched pair the weak line is searched as well. The returned fraction stays at 0.5, and f_A of this pair at −400 MHz. [Chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) continues these searches for every configuration, and ⟨n⟩ ends up to <!--v:own_further-->19<!--/v--> percent lower there.
 
-*__Table 17.2. The settings searched for each extinction ratio__ on the D2 line, with the clouds at these settings. The second drive makes the weak line of the stretched pair and the F = 1 pump of the clock pair.*
+*__Table 17.2. The settings optimized for each extinction ratio__ on the D2 line, with the clouds at these settings. The second drive makes the weak line of the stretched pair and the F = 1 pump of the clock pair.*
 
 <!-- begin own -->
 | Setting | stretched, pure | stretched, 20 dB | stretched, 15 dB | stretched, 10 dB | clock, pure | clock, 20 dB | clock, 15 dB | clock, 10 dB |
@@ -74,7 +74,7 @@ The searches use the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the
 | shift of the returned light f_A (MHz) | −400 | −400 | −400 | −400 | −243 | −255 | −257 | −268 |
 | second drive, detuning (MHz) | +42 | +43 | +43 | +42 | −6 | −7 | −7 | −9 |
 | second drive, reduced Rabi frequency (MHz) | 0.42 | 0.41 | 0.41 | 0.48 | 0.75 | 0.54 | 0.49 | 0.38 |
-| ⟨n⟩ of the cloud | 0.0090 ± 0.0005 | 0.0081 ± 0.0002 | 0.0082 ± 0.0001 | 0.0096 ± 0.0002 | 0.0177 ± 0.0003 | 0.0251 ± 0.0006 | 0.0363 ± 0.0005 | 0.0634 ± 0.0012 |
+| ⟨n⟩ of the cloud | 0.0090 ± 0.0005 | 0.0081 ± 0.0002 | 0.0082 ± 0.0002 | 0.0096 ± 0.0002 | 0.0177 ± 0.0003 | 0.0251 ± 0.0006 | 0.0363 ± 0.0005 | 0.0634 ± 0.0012 |
 <!-- end own -->
 
 The model takes two tones as independent when neither belongs to the pair. A search may therefore not bring any two of them within 5 MHz of a two-photon resonance between two sublevels. This rule keeps the weak line of the stretched pair out of the lowest estimates.

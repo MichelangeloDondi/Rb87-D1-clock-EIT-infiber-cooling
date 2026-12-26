@@ -1,4 +1,4 @@
-"""The checks of chapter 28, on the results that exist: the photons of the lattice, the clouds against their chapters, the lattices of the map, and the pages and figures
+"""The checks of chapter 28: the photons of the lattice, the clouds against their chapters, the lattices of every scheme, the light searched against the light held, and the pages and figures
 (core.chapter.refinement). core/test_lattice_photons.py tests the quantum jumps of these photons.
 
     python checks.py
@@ -30,19 +30,20 @@ if q:
                  for name, rows in q["clouds"].items()]
         off = [abs(a["n_window"] - b["n_window"]) / np.hypot(a["sem_window"], b["sem_window"]) for a, b in pairs]
         report("%.0f nm: without the photons of the lattice the four clouds agree with those of chapter 22 within %.0f standard errors" % (nm, limit), max(off) < limit, ", ".join("%.1f" % v for v in off))
-q = d.get(("lattices", "200/30"))
-if q:
-    want = set(run.shown())
-    report("the map holds every lattice for every cloud", all({(r["wavelength_nm"], r["power_W"]) for r in rows} == want for rows in q["clouds"].values()) and set(q["clouds"]) == set(run.CLOUDS), "%d lattices" % len(want))
-    depth = max(abs(r["depth_uK"] / run.depth_uK(r["wavelength_nm"], r["power_W"]) - 1) for rows in q["clouds"].values() for r in rows)
-    report("the depth of each lattice follows its power and the polarizability at its wavelength", depth < 1e-9, "%.1e" % depth)
-    power = O.load(os.path.join(root, "16_light_powers", "results"), "power.json")["clouds"]
-    pair = O.load(os.path.join(root, "17_stretched_pair", "results"), "lattice.json")["pairs"]["D2 along"]
-    pairs = [(name, r["power_W"], r["searched"]) for name in ("D2 tone", "D1") for r in power[name]] + [("D2 stretched", r["power_W"], r["searched"]) for r in pair if "searched" in r]
-    above = [(plots.best(plots.of(q["clouds"][name], run.STUDY_NM, W))["n_window"], s, name, W) for name, W, s in pairs]
-    worst = max(above, key=lambda v: (v[0] - v[1]["n_window"]) / np.hypot(v[1]["sem_window"], 0.05 * v[0]))
-    report("at 1064 nm no cloud of the map lies above the searched one of chapters 16 and 17 by more than three standard errors", (worst[0] - worst[1]["n_window"]) / np.hypot(worst[1]["sem_window"], 0.05 * worst[0]) < 3,
-           "%s at %g W: %.4f and %.4f" % (worst[2], worst[3], worst[0], worst[1]["n_window"]))
+rows = {name: O.load(run.RESULTS, name + ".json")["rows"] for name in ("equal", "held", "pulses", "causes")}
+near = lambda a, b: abs(a / b - 1) < 0.002                         # two powers that round to the same four digits
+short = [name for name in run.CONFIGURATIONS for nm, W in run.lattices_of(name) if not any(r["name"] == name and r["wavelength_nm"] == nm and near(r["power_W"], W) for r in rows["equal"])]
+off = max(abs(r["depth_uK"] / run.depth_uK(r["wavelength_nm"], r["power_W"]) - 1) for name in ("equal", "held", "pulses") for r in rows[name])
+report("every configuration has its clouds in every lattice of its curves and of its map, at the depth of the power and of the polarizability", not short and off < 1e-9, "%d clouds, depth within %.0e" % (len(rows["equal"]), off))
+found = {(r["name"], r["wavelength_nm"], "%.2g" % r["power_W"]): r for r in rows["equal"] + [r for r in rows["pulses"] if not r["held"]]}
+pairs = [(r, found[r["name"], r["wavelength_nm"], "%.2g" % r["power_W"]]) for r in rows["held"] + [r for r in rows["pulses"] if r["held"]] if (r["name"], r["wavelength_nm"], "%.2g" % r["power_W"]) in found]
+worst = max((b["n_window"] - a["n_window"]) / np.hypot(a["sem_window"], b["sem_window"]) for a, b in pairs)
+report("no light searched in a lattice cools worse than the light of the study held there, by three standard errors", worst < 3, "%d pairs, %.1f at most" % (len(pairs), worst))
+light = O.load(run.RESULTS, "optima.json")["rows"]
+over = [r["n_window"] / light["%s|%g|%g" % (r["name"], r["wavelength_nm"], r["power_W"])]["n"] for r in rows["equal"]]
+report("every cloud ends between 0.7 and 3 times the estimate that its search lowered", 0.7 < min(over) and max(over) < 3, "from %.2f to %.2f times" % (min(over), max(over)))
+gap = max(abs(r["n"] / light["%s|%g|%g" % (r["name"], run.STUDY_NM, run.STUDY_W)]["n"] - 1) for r in rows["causes"] if r["case"] == "none" and r["name"] in run.CONFIGURATIONS)
+report("with neither the axial frequency nor the lines changed the estimate is that of the search", gap < 1e-3, "%.0e" % gap)
 q = d.get(("anchors", "200/30"))
 if q:
     rise = [r["after"] / r["before"] for rows in q["clouds"].values() for r in rows]

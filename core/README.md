@@ -26,12 +26,13 @@ Every chapter imports its physics, numerical methods, figures and checks from th
 - [`interference.py`](interference.py) and [`product_states.py`](product_states.py): the paths of a photon, and a second program for them.
 - [`field_noise.py`](field_noise.py) and [`lowering.py`](lowering.py): a changing field and a lowered lattice.
 - [`beat.py`](beat.py), [`transport.py`](transport.py) and [`bench.py`](bench.py): two tones on the AOM, the loading and the tolerances.
-- [`free.py`](free.py): free tones.
-- [`level_rates.py`](level_rates.py) and [`aom.py`](aom.py): a quick estimate of ⟨n⟩ and the modulators.
-- [`raman_cooling.py`](raman_cooling.py), [`raman_schemes.py`](raman_schemes.py) and [`shelving.py`](shelving.py): pulses that cool or count a cloud.
+- [`free.py`](free.py) and [`ramps.py`](ramps.py): free tones, and light that changes during the cooling.
+- [`level_rates.py`](level_rates.py) and [`optima.py`](optima.py): a quick estimate of ⟨n⟩ and the configurations that are optimized alike.
+- [`aom.py`](aom.py) and [`vapor.py`](vapor.py): the frequency plans with acousto-optic modulators and the lines of a vapor cell.
 - [`raman_cooling.py`](raman_cooling.py), [`raman_schemes.py`](raman_schemes.py) and [`shelving.py`](shelving.py): pulses that cool or count a cloud.
 - [`pulses_again.py`](pulses_again.py) and [`full_pulses.py`](full_pulses.py): a second program for the pulses, and one atom with its whole density matrix.
-- [`quantum_3d.py`](quantum_3d.py) and [`lattice_eit.py`](lattice_eit.py): one atom whose whole motion is a wave function, and EIT cooling in the light of published experiments.
+- [`quantum_3d.py`](quantum_3d.py) and [`eit_3d.py`](eit_3d.py): one atom whose whole motion is a wave function, for pulses and for EIT cooling.
+- [`lattice_eit.py`](lattice_eit.py): EIT cooling in the light of published experiments.
 - [`optics.py`](optics.py) and [`raman.py`](raman.py): the [optics on the fiber axis](../docs/OPTICS.md) and the Raman pulse.
 
 ## Numerical methods
@@ -39,12 +40,12 @@ Every chapter imports its physics, numerical methods, figures and checks from th
 - [`lindblad.py`](lindblad.py): the solver of the master equation.
 - [`optimize.py`](optimize.py), [`manifold.py`](manifold.py) and [`search.py`](search.py): the searches of the chapters.
 - [`lattices.py`](lattices.py): clouds in many lattices and from many starts.
-- [`keep.py`](keep.py): slow tables kept between runs.
+- [`keep.py`](keep.py): slow tables and finished parts of runs.
 
 ## Figures, pages and checks
 
 - [`figures.py`](figures.py), [`overview.py`](overview.py) and [`lattice_maps.py`](lattice_maps.py): the figures.
-- [`level_scheme.py`](level_scheme.py) and [`style.py`](style.py): the level schemes and the style of the figures.
+- [`level_scheme.py`](level_scheme.py), [`style.py`](style.py) and [`curves.py`](curves.py): the level schemes, the style of the figures and smooth curves through computed points.
 - [`pages.py`](pages.py), [`prose.py`](prose.py) and [`places.py`](places.py): the generated numbers, the limits of the prose and the folders.
 - [`chapter.py`](chapter.py) and [`checks.py`](checks.py): the checks that every chapter shares.
 - [`published.py`](published.py): a second master equation, which reproduces two published results.

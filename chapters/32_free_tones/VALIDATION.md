@@ -40,9 +40,9 @@ A few atoms near the edge of the core heat up in a hot cloud and in impure light
 
 ## D. The light of the modulators
 
-The free tones and the model of [chapter 13](../13_second_drive/README.md) meet at one point, the four tones of the design to build now without the further lines of the EOM. The model of chapter 13 gives a cloud of <!--v:pm_lines_four-->(1.771 ± 0.047) × 10⁻²<!--/v--> there and that of the free tones <!--v:pm_step_0-->(1.768 ± 0.052) × 10⁻²<!--/v-->.
+The free tones and the model of [chapter 13](../13_second_drive/README.md) meet at one point, the four tones of the design to build now without the further lines of the EOM. The model of chapter 13 gives a cloud of <!--v:pm_lines_four-->(1.242 ± 0.052) × 10⁻²<!--/v--> there and that of the free tones <!--v:pm_step_0-->(1.275 ± 0.064) × 10⁻²<!--/v-->.
 
-The estimate at this point is <!--v:step_estimate_0-->0.035<!--/v-->, twice the value of the clouds. The point lies far from the settings that the searches find, where both agree within the band of Fig. V32.1.
+The estimate at this point is <!--v:step_estimate_0-->0.018<!--/v-->, twice the value of the clouds. The point lies far from the settings that the searches find, where both agree within the band of Fig. V32.1.
 
 ## Reproduction
 

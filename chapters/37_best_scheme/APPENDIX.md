@@ -14,10 +14,10 @@ Every scheme starts from the same thermal cloud on bound orbits, at 100/15, 200/
 
 - An extinction ratio X gives every beam the opposite circular polarization with the share 10^(−X/10) of its power. For the EIT schemes ⟨n⟩ is the mean over two phases of the ellipse, since both components of a tone are coherent. The pumping light of the pulses keeps no such coherence. The two Raman beams lose twice this share of their Rabi frequency.
 - A scatter of the field from run to run is a Gaussian distribution of errors, and ⟨n⟩ is the mean over its five nodes. The tones keep their frequencies and powers in every run.
-- The settings of a scheme are searched for the mean over these parts. The estimates of chapters [32](../32_free_tones/APPENDIX.md#a-the-estimate) and [36](../36_raman_cooling/APPENDIX.md#c-the-search) lead the searches, and moving clouds give the values. For EIT cooling a second search starts from the lowest of the settings of all conditions ([chapter 32](../32_free_tones/APPENDIX.md#b-the-search)).
+- The settings of a scheme are optimized for the mean over these parts. The estimates of chapters [32](../32_free_tones/APPENDIX.md#a-the-estimate) and [36](../36_raman_cooling/APPENDIX.md#c-the-search) lead the searches, and moving clouds give the values. For EIT cooling a second search starts from the lowest of the settings of all conditions ([chapter 32](../32_free_tones/APPENDIX.md#b-the-search)).
 - With several atoms in a site the estimates hold the collisions of an atom in n = 0, with the rate and the axial levels of the [validation](VALIDATION.md#c-the-collisions). The clouds hold all collisions.
 
-The pulses on |1,0⟩ and the clock pair of EIT cooling move by less than 0.4 kHz with 100 mG, except for the clock pair at 23 G, which moves by 1.7 kHz. Their clouds are computed in a steady field and stand for every scatter.
+The pulses on |1,0⟩ and the clock pair of EIT cooling move by less than 0.4 kHz with 100 mG, except for the clock pair at 23 G, which moves by 1.7 kHz. Their clouds are computed in a steady field and stand for every scatter. A test follows them with a scatter of 100 mG at these settings, in pure light and at 10 dB. The largest change of ⟨n⟩ is <!--v:steady_zero-->+4 ± 4<!--/v--> percent for the pulses on |1,0⟩ and <!--v:steady_clock-->+2 ± 1<!--/v--> percent for the clock pair.
 
 ## B. Pulses after EIT cooling
 

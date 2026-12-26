@@ -297,7 +297,7 @@ CONDITIONS = {"D2 tone": ("D2 line, second EOM tone", dict(color=style.COLOR["D2
 
 def addressed():
     """<n> of the atoms in |1,-1> over that of the cloud after 10 ms, for the clouds of CONDITIONS: {condition: {cloud: [(value, ratio)]}}, from chapters 14, 16 and 18. Every point has the
-    settings searched again at its value, but those of the purity, which hold them"""
+    settings optimized again at its value, but those of the purity, which hold them"""
     there = lambda folder: os.path.join(run.ROOT, folder, "results")
     out = {k: {} for k in ("purity", "R", "power", "start")}
     for name in CONDITIONS:

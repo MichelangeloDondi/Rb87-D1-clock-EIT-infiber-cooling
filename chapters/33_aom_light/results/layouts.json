@@ -1,0 +1,5288 @@
+{
+ "85": {
+  "D2 stretched": {
+   "cases": [
+    "D2 stretched"
+   ],
+   "found": 34,
+   "best": [
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      4
+     ],
+     "strength": 0.5751896849842013,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1164.6835163,
+     "quality": 0.7955330753186332,
+     "ways": {
+      "control": [
+       1,
+       "80"
+      ],
+      "F = 2 repumper": [
+       2,
+       "80"
+      ],
+      "probe": [
+       1,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1508.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 5
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      1,
+      2
+     ],
+     "strength": 0.7998826189996832,
+     "cell_passes": 1,
+     "cell_MHz": 123.0,
+     "laser": 1549.3224228,
+     "quality": 0.7853380513067577,
+     "ways": {
+      "control": [
+       1,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "110"
+      ],
+      "probe": [
+       1,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 2,
+      "sign": -1,
+      "drives": [
+       1496.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 6
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6824316583764478,
+     "cell_passes": 1,
+     "cell_MHz": 125.0,
+     "laser": -1442.0235163,
+     "quality": 0.901054002522701,
+     "ways": {
+      "control": [
+       1,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "110"
+      ],
+      "probe": [
+       1,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1646.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 6
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3,
+      4
+     ],
+     "strength": 1.0,
+     "cell_passes": 1,
+     "cell_MHz": -91.0,
+     "laser": -1134.0035163,
+     "quality": 0.9006540025227013,
+     "ways": {
+      "control": [
+       1,
+       "110"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       1,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1492.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 6
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      4
+     ],
+     "strength": 0.8010739132189209,
+     "cell_passes": 1,
+     "cell_MHz": -123.0,
+     "laser": -1133.7035163,
+     "quality": 0.8946540025227023,
+     "ways": {
+      "control": [
+       1,
+       "110"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       1,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1492.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 6
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 0.530678821015373,
+     "cell_passes": 1,
+     "cell_MHz": -100.0,
+     "laser": 1850.4089228,
+     "quality": 0.8924052205227008,
+     "ways": {
+      "control": [
+       1,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "110"
+      ],
+      "probe": [
+       1,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 2,
+      "sign": -1,
+      "drives": [
+       1646.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 6
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3
+     ],
+     "strength": 0.31997167861502596,
+     "cell_passes": 2,
+     "cell_MHz": 156.0,
+     "laser": -1441.3235163,
+     "quality": 0.8870540025227001,
+     "ways": {
+      "control": [
+       1,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "110"
+      ],
+      "probe": [
+       1,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1646.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 6
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.7738895007743133,
+     "cell_passes": 2,
+     "cell_MHz": -132.0,
+     "laser": 1850.7089228,
+     "quality": 0.8864052205227018,
+     "ways": {
+      "control": [
+       1,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "110"
+      ],
+      "probe": [
+       1,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 2,
+      "sign": -1,
+      "drives": [
+       1646.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 6
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      4
+     ],
+     "strength": 0.5751896849842013,
+     "cell_passes": 2,
+     "cell_MHz": 244.0,
+     "laser": -1408.6835163,
+     "quality": 0.7910661506372663,
+     "ways": {
+      "control": [
+       2,
+       "80"
+      ],
+      "F = 2 repumper": [
+       1,
+       "80"
+      ],
+      "probe": [
+       1,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1630.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 6
+    },
+    {
+     "isotope": "87",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.39701143020652657,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -2424.4962290000003,
+     "quality": 0.5352513492699018,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       1,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": 1,
+      "drives": [
+       1536.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1425.333333333332
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "87",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 0.23979965023454555,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -2291.1702790000004,
+     "quality": 0.5119153798451088,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": 1,
+      "drives": [
+       1404.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1425.333333333332
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      1,
+      2
+     ],
+     "strength": 0.32498826643527656,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 4198.390132,
+     "quality": 0.5003535799225005,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1694.66666666665
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": -1,
+      "drives": [
+       1404.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      2
+     ],
+     "strength": 0.2723982253260884,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 4276.860432,
+     "quality": 0.5091305619870036,
+     "ways": {
+      "control": [
+       1,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "110"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 4,
+      "sign": -1,
+      "drives": [
+       1430.0
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": -1,
+      "drives": [
+       1444.0
+      ]
+     },
+     "gigahertz_passes": 6,
+     "modulators": 7
+    },
+    {
+     "isotope": "87",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.39701143020652657,
+     "cell_passes": 1,
+     "cell_MHz": 110.0,
+     "laser": -2534.4962290000003,
+     "quality": 0.8959809117559325,
+     "ways": {
+      "control": [
+       1,
+       "110"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       1,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": 1,
+      "drives": [
+       1400.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1461.3333333333298
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "87",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 0.23979965023454555,
+     "cell_passes": 2,
+     "cell_MHz": 242.0,
+     "laser": -2533.1702790000004,
+     "quality": 0.8839892565229275,
+     "ways": {
+      "control": [
+       1,
+       "110"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       1,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": 1,
+      "drives": [
+       1400.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1461.3333333333298
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      2
+     ],
+     "strength": 0.2723982253260884,
+     "cell_passes": 1,
+     "cell_MHz": 68.0,
+     "laser": 4208.860432,
+     "quality": 0.5091305619870036,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1698.6666666666497
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": -1,
+      "drives": [
+       1410.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    },
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      1,
+      2
+     ],
+     "strength": 0.32498826643527656,
+     "cell_passes": 1,
+     "cell_MHz": 67.0,
+     "laser": 4131.390132,
+     "quality": 0.4128588379390999,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1673.3333333333178
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": -1,
+      "drives": [
+       1424.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    }
+   ]
+  },
+  "D1 stretched": {
+   "cases": [
+    "D1 stretched"
+   ],
+   "found": 14,
+   "best": [
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6657963845309036,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 1740.7119228,
+     "quality": 0.616497088394167,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "80"
+      ],
+      "probe": [
+       1,
+       "350"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 2,
+      "sign": -1,
+      "drives": [
+       1598.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 5
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 1.0,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 1921.5029227999999,
+     "quality": 0.55068286966688,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "80"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       1,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 2,
+      "sign": -1,
+      "drives": [
+       1688.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 5
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.9777069472699329,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1295.0205163,
+     "quality": 0.6087132209853553,
+     "ways": {
+      "control": [
+       2,
+       "110"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1484.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 5
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.9777069472699329,
+     "cell_passes": 1,
+     "cell_MHz": 124.0,
+     "laser": -1419.0205163,
+     "quality": 0.7546332355836967,
+     "ways": {
+      "control": [
+       1,
+       "350"
+      ],
+      "F = 2 repumper": [
+       1,
+       "110"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1546.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 6
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6657963845309036,
+     "cell_passes": 1,
+     "cell_MHz": 67.0,
+     "laser": 1673.7119228,
+     "quality": 0.9628854761001844,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 2,
+      "sign": -1,
+      "drives": [
+       1564.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 6
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 1.0,
+     "cell_passes": 2,
+     "cell_MHz": 248.0,
+     "laser": 1673.5029227999999,
+     "quality": 0.9596586943394527,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 2,
+      "sign": -1,
+      "drives": [
+       1564.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 6
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3
+     ],
+     "strength": 0.42892051599445336,
+     "cell_passes": 1,
+     "cell_MHz": 89.0,
+     "laser": -1203.2295163,
+     "quality": 0.6092146957357863,
+     "ways": {
+      "control": [
+       2,
+       "80"
+      ],
+      "F = 2 repumper": [
+       1,
+       "350"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1438.0
+      ]
+     },
+     "gigahertz_passes": 2,
+     "modulators": 6
+    },
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      2
+     ],
+     "strength": 0.38386858730761386,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 4655.505631999999,
+     "quality": 0.9449483841001893,
+     "ways": {
+      "control": [
+       2,
+       "350"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "350"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 4,
+      "sign": -1,
+      "drives": [
+       1602.0
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": -1,
+      "drives": [
+       1640.0
+      ]
+     },
+     "gigahertz_passes": 6,
+     "modulators": 7
+    },
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      2
+     ],
+     "strength": 0.38386858730761386,
+     "cell_passes": 2,
+     "cell_MHz": -136.0,
+     "laser": 4791.505631999999,
+     "quality": 0.9698967682003786,
+     "ways": {
+      "control": [
+       2,
+       "110"
+      ],
+      "F = 2 repumper": [
+       2,
+       "350"
+      ],
+      "probe": [
+       1,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 4,
+      "sign": -1,
+      "drives": [
+       1407.0
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": -1,
+      "drives": [
+       1400.0
+      ]
+     },
+     "gigahertz_passes": 6,
+     "modulators": 8
+    }
+   ]
+  }
+ },
+ "87": {
+  "D2 clock 2": {
+   "cases": [
+    "D2 clock 2"
+   ],
+   "found": 55,
+   "best": [
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      1,
+      2
+     ],
+     "strength": 0.32498826643527656,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 4198.390132,
+     "quality": 0.7147716840538123,
+     "ways": {
+      "control": [
+       2,
+       "80"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       1,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 4,
+      "sign": -1,
+      "drives": [
+       1628.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 6
+    },
+    {
+     "isotope": "87",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 0.23979965023454555,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -2291.1702790000004,
+     "quality": 0.5291028996052046,
+     "ways": {
+      "control": [
+       1,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1562.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 6
+    },
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      2
+     ],
+     "strength": 0.2723982253260884,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 4276.860432,
+     "quality": 0.4906600014203377,
+     "ways": {
+      "control": [
+       2,
+       "80"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       1,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 4,
+      "sign": -1,
+      "drives": [
+       1647.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 6
+    },
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      2
+     ],
+     "strength": 0.2723982253260884,
+     "cell_passes": 1,
+     "cell_MHz": 80.0,
+     "laser": 4196.860432,
+     "quality": 0.7453300007101689,
+     "ways": {
+      "control": [
+       2,
+       "80"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       1,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 4,
+      "sign": -1,
+      "drives": [
+       1627.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      1,
+      2
+     ],
+     "strength": 0.32498826643527656,
+     "cell_passes": 1,
+     "cell_MHz": -83.0,
+     "laser": 4281.390132,
+     "quality": 0.6955628527758563,
+     "ways": {
+      "control": [
+       2,
+       "80"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       1,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 4,
+      "sign": -1,
+      "drives": [
+       1648.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "87",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.39701143020652657,
+     "cell_passes": 2,
+     "cell_MHz": -138.0,
+     "laser": -2286.4962290000003,
+     "quality": 0.6211178507810837,
+     "ways": {
+      "control": [
+       1,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1561.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "87",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 0.23979965023454555,
+     "cell_passes": 2,
+     "cell_MHz": 260.0,
+     "laser": -2551.1702790000004,
+     "quality": 0.5123177289809859,
+     "ways": {
+      "control": [
+       1,
+       "80"
+      ],
+      "F = 2 repumper": [
+       2,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1627.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      4
+     ],
+     "strength": 0.5751896849842013,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1164.6835163,
+     "quality": 0.507476809452703,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1700.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1698.6666666666497
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 0.530678821015373,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 1750.4089228,
+     "quality": 0.6203434678028634,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       1,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1551.9999999999914
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1400.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3
+     ],
+     "strength": 0.31997167861502596,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1285.3235163,
+     "quality": 0.6187814475621599,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1620.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1452.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.7738895007743133,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 1718.7089228,
+     "quality": 0.6181326655616886,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1541.3333333333253
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1402.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6824316583764478,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1317.0235163,
+     "quality": 0.6127814475621562,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1588.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1460.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3,
+      4
+     ],
+     "strength": 1.0,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1225.0035163,
+     "quality": 0.6123814475621657,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1680.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1437.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      4
+     ],
+     "strength": 0.8010739132189209,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1256.7035163,
+     "quality": 0.6063814475621621,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1648.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1444.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      1,
+      2
+     ],
+     "strength": 0.7998826189996832,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 1672.3224228,
+     "quality": 0.5994784678028237,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1526.6666666666595
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1424.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3
+     ],
+     "strength": 0.31997167861502596,
+     "cell_passes": 1,
+     "cell_MHz": -113.0,
+     "laser": -1172.3235163,
+     "quality": 0.5834867964809973,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1696.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      4
+     ],
+     "strength": 0.8010739132189209,
+     "cell_passes": 1,
+     "cell_MHz": -85.0,
+     "laser": -1171.7035163,
+     "quality": 0.5829768094527026,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1696.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6824316583764478,
+     "cell_passes": 2,
+     "cell_MHz": -144.0,
+     "laser": -1173.0235163,
+     "quality": 0.5659867964810019,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1696.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3,
+      4
+     ],
+     "strength": 1.0,
+     "cell_passes": 1,
+     "cell_MHz": -75.0,
+     "laser": -1150.0035163,
+     "quality": 0.5321747335131022,
+     "ways": {
+      "control": [
+       1,
+       "80"
+      ],
+      "F = 2 repumper": [
+       2,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1400.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      4
+     ],
+     "strength": 0.5751896849842013,
+     "cell_passes": 1,
+     "cell_MHz": -66.0,
+     "laser": -1098.6835163,
+     "quality": 0.5244867964809942,
+     "ways": {
+      "control": [
+       1,
+       "80"
+      ],
+      "F = 2 repumper": [
+       2,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1452.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1685.3333333333171
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      1,
+      2
+     ],
+     "strength": 0.7998826189996832,
+     "cell_passes": 1,
+     "cell_MHz": -66.0,
+     "laser": 1738.3224228,
+     "quality": 0.61947846780286,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       1,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1547.9999999999916
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1406.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 0.530678821015373,
+     "cell_passes": 1,
+     "cell_MHz": 68.0,
+     "laser": 1682.4089228,
+     "quality": 0.620343467802827,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1529.333333333326
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1420.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.7738895007743133,
+     "cell_passes": 2,
+     "cell_MHz": 256.0,
+     "laser": 1462.7089228,
+     "quality": 0.6181326655619795,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1455.9999999999968
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1530.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    }
+   ]
+  },
+  "D2 stretched": {
+   "cases": [
+    "D2 stretched"
+   ],
+   "found": 52,
+   "best": [
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      1,
+      2
+     ],
+     "strength": 0.32498826643527656,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 4198.390132,
+     "quality": 0.47711583194862894,
+     "ways": {
+      "control": [
+       2,
+       "110"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       1,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 4,
+      "sign": -1,
+      "drives": [
+       1624.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 6
+    },
+    {
+     "isotope": "87",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 0.23979965023454555,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -2291.1702790000004,
+     "quality": 0.7752422227794478,
+     "ways": {
+      "control": [
+       2,
+       "110"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1682.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 6
+    },
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      2
+     ],
+     "strength": 0.2723982253260884,
+     "cell_passes": 1,
+     "cell_MHz": 116.0,
+     "laser": 4160.860432,
+     "quality": 0.6436894848630255,
+     "ways": {
+      "control": [
+       2,
+       "110"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       1,
+       "110"
+      ],
+      "dark-state pump": [
+       1,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 4,
+      "sign": -1,
+      "drives": [
+       1614.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      4
+     ],
+     "strength": 0.5751896849842013,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1164.6835163,
+     "quality": 0.5111673625255935,
+     "ways": {
+      "control": [
+       1,
+       "80"
+      ],
+      "F = 2 repumper": [
+       1,
+       "110"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1428.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1685.3333333333171
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3,
+      4
+     ],
+     "strength": 1.0,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1225.0035163,
+     "quality": 0.7457496845618061,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1692.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1693.3333333333167
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      4
+     ],
+     "strength": 0.8010739132189209,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1256.7035163,
+     "quality": 0.6352828882152426,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1660.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      1,
+      2
+     ],
+     "strength": 0.32498826643527656,
+     "cell_passes": 1,
+     "cell_MHz": 68.0,
+     "laser": 4130.390132,
+     "quality": 0.5071211555199625,
+     "ways": {
+      "control": [
+       2,
+       "110"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       1,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 4,
+      "sign": -1,
+      "drives": [
+       1607.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "87",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.39701143020652657,
+     "cell_passes": 1,
+     "cell_MHz": -123.0,
+     "laser": -2301.4962290000003,
+     "quality": 0.7919827227794439,
+     "ways": {
+      "control": [
+       2,
+       "110"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1685.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3
+     ],
+     "strength": 0.31997167861502596,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1285.3235163,
+     "quality": 0.34908288821524364,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1632.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "87",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 0.23979965023454555,
+     "cell_passes": 1,
+     "cell_MHz": 65.0,
+     "laser": -2356.1702790000004,
+     "quality": 0.3429242136313951,
+     "ways": {
+      "control": [
+       2,
+       "80"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1699.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      1,
+      2
+     ],
+     "strength": 0.7998826189996832,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 1672.3224228,
+     "quality": 0.6996154512804015,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       1,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1530.6666666666592
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1400.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6824316583764478,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1317.0235163,
+     "quality": 0.7924623630199676,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1600.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1439.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.7738895007743133,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 1718.7089228,
+     "quality": 0.23575045128039618,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1545.333333333325
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1400.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3
+     ],
+     "strength": 0.31997167861502596,
+     "cell_passes": 2,
+     "cell_MHz": -130.0,
+     "laser": -1155.3235163,
+     "quality": 0.5597223827656762,
+     "ways": {
+      "control": [
+       1,
+       "80"
+      ],
+      "F = 2 repumper": [
+       1,
+       "110"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1436.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1682.6666666666506
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3,
+      4
+     ],
+     "strength": 1.0,
+     "cell_passes": 1,
+     "cell_MHz": -66.0,
+     "laser": -1159.0035163,
+     "quality": 0.5549779062125526,
+     "ways": {
+      "control": [
+       1,
+       "110"
+      ],
+      "F = 2 repumper": [
+       1,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1460.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1682.6666666666506
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      4
+     ],
+     "strength": 0.8010739132189209,
+     "cell_passes": 2,
+     "cell_MHz": -130.0,
+     "laser": -1126.7035163,
+     "quality": 0.5429779062125454,
+     "ways": {
+      "control": [
+       1,
+       "110"
+      ],
+      "F = 2 repumper": [
+       1,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1492.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1671.9999999999845
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6824316583764478,
+     "cell_passes": 1,
+     "cell_MHz": -108.0,
+     "laser": -1209.0235163,
+     "quality": 0.7826871057022686,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1692.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      4
+     ],
+     "strength": 0.5751896849842013,
+     "cell_passes": 2,
+     "cell_MHz": -252.0,
+     "laser": -912.6835163000001,
+     "quality": 0.774187105701867,
+     "ways": {
+      "control": [
+       1,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1400.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1601.333333333322
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.7738895007743133,
+     "cell_passes": 1,
+     "cell_MHz": 80.0,
+     "laser": 1638.7089228,
+     "quality": 0.7940342407794515,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1518.66666666666
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1400.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 0.530678821015373,
+     "cell_passes": 1,
+     "cell_MHz": 112.0,
+     "laser": 1638.4089228,
+     "quality": 0.7910342407794496,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1518.66666666666
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1400.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      1,
+      2
+     ],
+     "strength": 0.7998826189996832,
+     "cell_passes": 1,
+     "cell_MHz": 66.0,
+     "laser": 1606.3224228,
+     "quality": 0.7901692407794463,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1507.9999999999939
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1416.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    }
+   ]
+  },
+  "D2 clock 2 and D2 stretched": {
+   "cases": [
+    "D2 clock 2",
+    "D2 stretched"
+   ],
+   "found": 34,
+   "best": [
+    {
+     "isotope": "87",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 0.23979965023454555,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -2291.1702790000004,
+     "quality": 0.42082420710627955,
+     "ways": {
+      "control": [
+       1,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0,
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1562.0,
+       1545.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 6
+    },
+    {
+     "isotope": "87",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.39701143020652657,
+     "cell_passes": 1,
+     "cell_MHz": -130.0,
+     "laser": -2294.4962290000003,
+     "quality": 0.4625838996052062,
+     "ways": {
+      "control": [
+       1,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0,
+       0.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1563.0,
+       1546.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      4
+     ],
+     "strength": 0.5751896849842013,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1164.6835163,
+     "quality": 0.4455444765531365,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1700.0,
+       1700.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1698.6666666666497,
+       1673.3333333333178
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      1,
+      2
+     ],
+     "strength": 0.7998826189996832,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 1672.3224228,
+     "quality": 0.5994784678028237,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       1,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1526.6666666666595,
+       1523.999999999993
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1438.0,
+       1400.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3
+     ],
+     "strength": 0.31997167861502596,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1285.3235163,
+     "quality": 0.6187814475621599,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1620.0,
+       1616.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1452.0,
+       1431.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6824316583764478,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1317.0235163,
+     "quality": 0.6127814475621562,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1588.0,
+       1584.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1460.0,
+       1439.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3,
+      4
+     ],
+     "strength": 1.0,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1225.0035163,
+     "quality": 0.6123814475621657,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1680.0,
+       1676.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1437.0,
+       1416.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      4
+     ],
+     "strength": 0.8010739132189209,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1256.7035163,
+     "quality": 0.6063814475621621,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1648.0,
+       1644.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1444.0,
+       1424.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.7738895007743133,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 1718.7089228,
+     "quality": 0.23575045128039618,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1541.3333333333253,
+       1539.999999999992
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1422.0,
+       1400.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3
+     ],
+     "strength": 0.31997167861502596,
+     "cell_passes": 1,
+     "cell_MHz": -103.0,
+     "laser": -1182.3235163,
+     "quality": 0.5019444765531352,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1684.0,
+       1688.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983,
+       1678.6666666666508
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      4
+     ],
+     "strength": 0.8010739132189209,
+     "cell_passes": 1,
+     "cell_MHz": -75.0,
+     "laser": -1181.7035163,
+     "quality": 0.49574447655313636,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1688.0,
+       1688.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983,
+       1678.6666666666508
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6824316583764478,
+     "cell_passes": 2,
+     "cell_MHz": -136.0,
+     "laser": -1181.0235163,
+     "quality": 0.48894447655313344,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1688.0,
+       1688.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983,
+       1678.6666666666508
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3,
+      4
+     ],
+     "strength": 1.0,
+     "cell_passes": 1,
+     "cell_MHz": -65.0,
+     "laser": -1160.0035163,
+     "quality": 0.39047680945270713,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "80"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       1,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1700.0,
+       1700.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1697.3333333333164,
+       1671.9999999999845
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      4
+     ],
+     "strength": 0.5751896849842013,
+     "cell_passes": 2,
+     "cell_MHz": -240.0,
+     "laser": -924.6835163000001,
+     "quality": 0.49779184063139836,
+     "ways": {
+      "control": [
+       2,
+       "80"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1400.0,
+       1416.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1626.6666666666538,
+       1605.3333333333217
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 0.530678821015373,
+     "cell_passes": 1,
+     "cell_MHz": 72.0,
+     "laser": 1678.4089228,
+     "quality": 0.620343467802827,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       1,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1527.9999999999927,
+       1526.6666666666595
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1436.0,
+       1400.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      1,
+      2
+     ],
+     "strength": 0.7998826189996832,
+     "cell_passes": 1,
+     "cell_MHz": 66.0,
+     "laser": 1606.3224228,
+     "quality": 0.6194784678027873,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1503.999999999994,
+       1502.6666666666608
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1458.0,
+       1416.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.7738895007743133,
+     "cell_passes": 2,
+     "cell_MHz": 256.0,
+     "laser": 1462.7089228,
+     "quality": 0.6181326655619795,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1455.9999999999968,
+       1454.6666666666636
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1530.0,
+       1488.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    }
+   ]
+  },
+  "D1 clock 2": {
+   "cases": [
+    "D1 clock 2"
+   ],
+   "found": 20,
+   "best": [
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      2
+     ],
+     "strength": 0.38386858730761386,
+     "cell_passes": 2,
+     "cell_MHz": 130.0,
+     "laser": 4525.505631999999,
+     "quality": 0.5160977979616109,
+     "ways": {
+      "control": [
+       1,
+       "110"
+      ],
+      "F = 2 repumper": [
+       2,
+       "350"
+      ],
+      "probe": [
+       1,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 4,
+      "sign": -1,
+      "drives": [
+       1685.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3
+     ],
+     "strength": 0.42892051599445336,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1114.2295163,
+     "quality": 0.5238829709115908,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "350"
+      ],
+      "dark-state pump": [
+       1,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1400.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      2
+     ],
+     "strength": 0.38386858730761386,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 4655.505631999999,
+     "quality": 0.1369641049620486,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       1,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 5,
+      "sign": -1,
+      "drives": [
+       1432.7999999999981
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6657963845309036,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 1740.7119228,
+     "quality": 0.7100305228889784,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1415.999999999999
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1414.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.9777069472699329,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1295.0205163,
+     "quality": 0.2683872847225189,
+     "ways": {
+      "control": [
+       2,
+       "350"
+      ],
+      "F = 2 repumper": [
+       2,
+       "80"
+      ],
+      "probe": [
+       2,
+       "80"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1452.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1466.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3
+     ],
+     "strength": 0.42892051599445336,
+     "cell_passes": 1,
+     "cell_MHz": -66.0,
+     "laser": -1048.2295163,
+     "quality": 0.7194449138890059,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "350"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1460.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1693.3333333333167
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.9777069472699329,
+     "cell_passes": 2,
+     "cell_MHz": -218.0,
+     "laser": -1077.0205163,
+     "quality": 0.7116977688967109,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "350"
+      ],
+      "dark-state pump": [
+       2,
+       "80"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1432.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6657963845309036,
+     "cell_passes": 1,
+     "cell_MHz": -68.0,
+     "laser": 1808.7119228,
+     "quality": 0.5649011969620414,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       1,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1438.6666666666645
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1402.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 1.0,
+     "cell_passes": 1,
+     "cell_MHz": 109.0,
+     "laser": 1812.5029227999999,
+     "quality": 0.5648294476484079,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       1,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1439.9999999999977
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1400.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    }
+   ]
+  },
+  "D1 stretched": {
+   "cases": [
+    "D1 stretched"
+   ],
+   "found": 17,
+   "best": [
+    {
+     "isotope": "87",
+     "F": 1,
+     "excited": [
+      2
+     ],
+     "strength": 0.38386858730761386,
+     "cell_passes": 2,
+     "cell_MHz": 164.0,
+     "laser": 4491.505631999999,
+     "quality": 0.36271277177391764,
+     "ways": {
+      "control": [
+       2,
+       "110"
+      ],
+      "F = 2 repumper": [
+       2,
+       "350"
+      ],
+      "probe": [
+       1,
+       "350"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 4,
+      "sign": -1,
+      "drives": [
+       1700.0
+      ]
+     },
+     "upper": {
+      "passes": 0,
+      "sign": 0,
+      "drives": [
+       0.0
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6657963845309036,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 1740.7119228,
+     "quality": 0.5742944225613337,
+     "ways": {
+      "control": [
+       2,
+       "350"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1518.66666666666
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1426.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.9777069472699329,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1295.0205163,
+     "quality": 0.5716188135613356,
+     "ways": {
+      "control": [
+       2,
+       "350"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1520.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1472.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3
+     ],
+     "strength": 0.42892051599445336,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1114.2295163,
+     "quality": 0.563708813561334,
+     "ways": {
+      "control": [
+       2,
+       "350"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1700.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1427.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3
+     ],
+     "strength": 0.42892051599445336,
+     "cell_passes": 1,
+     "cell_MHz": -100.0,
+     "laser": -1014.2295162999999,
+     "quality": 0.3826849434663791,
+     "ways": {
+      "control": [
+       1,
+       "350"
+      ],
+      "F = 2 repumper": [
+       2,
+       "350"
+      ],
+      "probe": [
+       2,
+       "350"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1400.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.9777069472699329,
+     "cell_passes": 2,
+     "cell_MHz": -260.0,
+     "laser": -1035.0205163,
+     "quality": 0.3255362114220861,
+     "ways": {
+      "control": [
+       2,
+       "350"
+      ],
+      "F = 2 repumper": [
+       1,
+       "350"
+      ],
+      "probe": [
+       2,
+       "350"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1696.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 1.0,
+     "cell_passes": 1,
+     "cell_MHz": 129.0,
+     "laser": 1792.5029227999999,
+     "quality": 0.576384422561332,
+     "ways": {
+      "control": [
+       2,
+       "350"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1535.9999999999923
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1400.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6657963845309036,
+     "cell_passes": 1,
+     "cell_MHz": 68.0,
+     "laser": 1672.7119228,
+     "quality": 0.5742944225613337,
+     "ways": {
+      "control": [
+       2,
+       "350"
+      ],
+      "F = 2 repumper": [
+       2,
+       "110"
+      ],
+      "probe": [
+       2,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1495.9999999999945
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1460.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    }
+   ]
+  },
+  "D1 clock 2 and D1 stretched": {
+   "cases": [
+    "D1 clock 2",
+    "D1 stretched"
+   ],
+   "found": 14,
+   "best": [
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6657963845309036,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": 1740.7119228,
+     "quality": 0.09843296984774043,
+     "ways": {
+      "control": [
+       2,
+       "350"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       1,
+       "200"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1486.6666666666617,
+       1522.6666666666597
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1400.0,
+       1432.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.9777069472699329,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1295.0205163,
+     "quality": 0.09575736084788787,
+     "ways": {
+      "control": [
+       2,
+       "350"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1424.0,
+       1532.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1456.0,
+       1472.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3
+     ],
+     "strength": 0.42892051599445336,
+     "cell_passes": 0,
+     "cell_MHz": 0.0,
+     "laser": -1114.2295163,
+     "quality": 0.08784736084788619,
+     "ways": {
+      "control": [
+       2,
+       "350"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1604.0,
+       1700.0
+      ]
+     },
+     "upper": {
+      "passes": 4,
+      "sign": 1,
+      "drives": [
+       1410.0,
+       1427.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 7
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      3
+     ],
+     "strength": 0.42892051599445336,
+     "cell_passes": 2,
+     "cell_MHz": -246.0,
+     "laser": -868.2295162999999,
+     "quality": 0.11960776889671251,
+     "ways": {
+      "control": [
+       1,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "350"
+      ],
+      "probe": [
+       2,
+       "350"
+      ],
+      "dark-state pump": [
+       2,
+       "110"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1400.0,
+       1432.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1646.6666666666526,
+       1653.333333333319
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 3,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.9777069472699329,
+     "cell_passes": 2,
+     "cell_MHz": -238.0,
+     "laser": -1057.0205163,
+     "quality": 0.08394270953437627,
+     "ways": {
+      "control": [
+       2,
+       "200"
+      ],
+      "F = 2 repumper": [
+       2,
+       "200"
+      ],
+      "probe": [
+       2,
+       "350"
+      ],
+      "dark-state pump": [
+       1,
+       "200"
+      ]
+     },
+     "lower": {
+      "passes": 1,
+      "sign": -1,
+      "drives": [
+       1452.0,
+       1508.0
+      ]
+     },
+     "upper": {
+      "passes": 3,
+      "sign": 1,
+      "drives": [
+       1699.999999999983,
+       1699.999999999983
+      ]
+     },
+     "gigahertz_passes": 4,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      2,
+      3
+     ],
+     "strength": 0.6657963845309036,
+     "cell_passes": 2,
+     "cell_MHz": 254.0,
+     "laser": 1486.7119228,
+     "quality": 0.11843296984788594,
+     "ways": {
+      "control": [
+       2,
+       "350"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1402.6666666666665,
+       1438.6666666666645
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1520.0,
+       1552.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    },
+    {
+     "isotope": "85",
+     "F": 2,
+     "excited": [
+      3
+     ],
+     "strength": 1.0,
+     "cell_passes": 2,
+     "cell_MHz": 242.0,
+     "laser": 1679.5029227999999,
+     "quality": 0.11052296984777968,
+     "ways": {
+      "control": [
+       2,
+       "350"
+      ],
+      "F = 2 repumper": [
+       1,
+       "200"
+      ],
+      "probe": [
+       2,
+       "110"
+      ],
+      "dark-state pump": [
+       2,
+       "350"
+      ]
+     },
+     "lower": {
+      "passes": 3,
+      "sign": -1,
+      "drives": [
+       1466.6666666666629,
+       1502.6666666666608
+      ]
+     },
+     "upper": {
+      "passes": 2,
+      "sign": 1,
+      "drives": [
+       1424.0,
+       1456.0
+      ]
+     },
+     "gigahertz_passes": 5,
+     "modulators": 8
+    }
+   ]
+  }
+ }
+}

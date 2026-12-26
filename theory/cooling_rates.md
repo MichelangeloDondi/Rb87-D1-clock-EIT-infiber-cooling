@@ -88,7 +88,7 @@ The rate equation (T.24) maps a thermal distribution onto a thermal distribution
 
 *__Fig. T.8. Cooling dynamics from the three initial temperatures.__ The rate equation (T.24) at the settings of Table T.1. (a) ⟨n⟩ against time from the three initial temperatures of the study, radial/axial. (b) The populations P_n of the axial levels from the default initial temperature at 0 and 10 ms and at 0.3, 1 and 3 ms. The distribution remains thermal while it cools.*
 
-**Discussion.** This holds to second order in η and for a weak excitation. The master equation of chapter 1 adds the higher orders and the saturation of the narrow resonance, Eq. (T.29). The higher orders make the cooling rate of a level depend on n. The distribution then no longer remains thermal. A hotter initial temperature costs more than this logarithmic delay. At the settings of Table T.1 the master equation gives ⟨n⟩ = <!--v:dir_counter-->1.2 × 10⁻⁴<!--/v--> after 10 ms (Fig. T.6b). This is above the stationary <!--v:n_ss-->3.3 × 10⁻⁵<!--/v--> that the rate equation reaches within <!--v:t_cool-->3.0<!--/v--> ms.
+**Discussion.** This holds to second order in η and for a weak excitation. The master equation of chapter 1 adds the higher orders and the saturation of the narrow resonance, Eq. (T.29). The higher orders make the cooling rate of a level depend on n. The distribution then no longer remains thermal. A hotter initial temperature delays the cooling by more than this logarithm. At the settings of Table T.1 the master equation gives ⟨n⟩ = <!--v:dir_counter-->1.2 × 10⁻⁴<!--/v--> after 10 ms (Fig. T.6b). This is above the stationary <!--v:n_ss-->3.3 × 10⁻⁵<!--/v--> that the rate equation reaches within <!--v:t_cool-->3.0<!--/v--> ms.
 
 ## T.14 Approximations of the closed forms
 

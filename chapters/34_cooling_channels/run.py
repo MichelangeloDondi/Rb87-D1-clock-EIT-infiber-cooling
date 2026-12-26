@@ -5,7 +5,9 @@
     python run.py clouds     results/clouds.json    the moving clouds of core.ensemble at the best settings of each case
     python run.py conditions results/conditions.json one and two channels searched again in light of 20 dB and in a field that scatters, and their clouds
     python run.py across     results/across.json    the rates of cooling and heating against the distance from the axis with one and with more channels
+    python run.py paths      results/paths.json    what the level F' = 3 of the D2 line does for one channel: the light shifts of the control sublevel by each tone and level, and the estimate without them
     python run.py field      results/field.json     the estimate against an error of the field for each number of channels
+    python run.py elsewhere  results/elsewhere.json the estimate of every case from the hottest start and in clouds with several atoms in a site, with settings searched for each
     python run.py headline   results/headline.json  the cloud of the D1 line with a second probe, for the first page
 
 The isotope is a value of config.py, set here before core is loaded: RUN_ISOTOPE = 85 or 87 (default). A stage runs for some cases as search:D1, whose names begin so. Every part is stored in units/
@@ -162,22 +164,107 @@ def conditions(only=None):
             store("conditions.json", {case: out[case]})
 
 
+OCCUPIED, OCCUPIED_CLOUDS = "D1 F'2 second", 8                      # the case with two probes in sites with partners, and the clouds for each number of them
+
+
+def _occupied(job):
+    """one cloud of the case with two probes whose atoms collide with a number of partners in their sites (core.collisions)"""
+    from core import optima as OPT
+    from core.collisions import Partners
+    from core.lattices import Serial
+    key, x, number, k = job
+    line, name = OCCUPIED.split(" ", 1)
+
+    def compute():
+        p = F.FreeProblem(SCHEMES[name], line)
+        p.partners = Partners(number)
+        s = EN.evaluate(p, [x], COUNT, "free tones" + " %d" % k * (k > 0), Serial(), state=SCHEMES[name].probe, numerics=dict(EN.FAST_TENSOR, levels=OPT.SHARED_LEVELS, batch=10 * COUNT))[0]
+        return dict({q: float(s[q]) for q in ("n_window", "lost_10ms", "P0", "photons")}, home=float(s["ground"]["%d,%+d" % SCHEMES[name].probe]["pop"]))
+    return keep.unit(UNITS, key, [list(map(float, x)), number, k, COUNT, OPT.SHARED_LEVELS], compute)
+
+
+def occupied():
+    """two probes with a few and with many atoms in each site (core.optima.PARTNERS): the settings searched for each number from those of one atom, and the clouds there"""
+    from core import optima as OPT
+    line, name = OCCUPIED.split(" ", 1)
+    alone, rows = O.load(RESULTS, "clouds.json")["87"][OCCUPIED]["x"], []
+    (lower, upper), near = bounds(line, name), alone
+    with Pool(WORKERS) as pool:
+        for number in OPT.PARTNERS[1:]:
+            c = F.Condition(struck=OPT.struck(number))
+
+            def compute():
+                x, n, record = F.search(SCHEMES[name], line, near, pool, c, lower, upper, population=28, rounds=50, width=0.08, patience=15, tol=0.01)
+                return dict(x=x.tolist(), n=n, evaluations=record["evaluations"], before=float(F.estimates(pool, SCHEMES[name], line, c, [alone])[0]))
+            q = keep.unit(UNITS, "occupied_%g" % number, [list(map(float, near)), number, lower, upper, RADII], compute)
+            near = q["x"]
+            got = pool.map(_occupied, [("occupied_cloud_%g_%d" % (number, k), q["x"], number, k) for k in range(OCCUPIED_CLOUDS)], chunksize=1)
+            n = np.array([g["n_window"] for g in got])
+            rows.append(dict(name=OCCUPIED, partners=number, x=q["x"], estimate=q["n"], estimate_before=q["before"], n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n))), clouds=n.tolist(),
+                             **{k: float(np.mean([g[k] for g in got])) for k in ("lost_10ms", "P0", "photons", "home")}))
+            print("%s, %g partners: %.4f +- %.4f, estimate %.4f, with the settings of one atom %.4f" % (OCCUPIED, number, rows[-1]["n_window"], rows[-1]["sem_window"], q["n"], q["before"]), np.round(q["x"], 3).tolist(), flush=True)
+    O.save(RESULTS, "occupied.json", dict(rows=rows))
+
+
+ELSEWHERE = ("hot", "few", "many")                                 # of the stage elsewhere: from 400/60 uK, and in clouds of 1e4 and of 1e5 atoms with the length of the molasses
+
+
+def elsewhere(only=None):
+    """the estimate of every case where a cooling channel more could pay: from the hottest start and in clouds with several atoms in a site, whose collisions the light has to undo again and again. The settings are searched for
+    each condition, from those of one atom, from those of the condition before and, with further tones, from the best settings without them"""
+    from core import optima as OPT
+    conditions = dict(hot=F.Condition("hotter"), few=F.Condition(struck=OPT.struck(OPT.PARTNERS[1])), many=F.Condition(struck=OPT.struck(OPT.PARTNERS[2])))
+    alone, rows = O.load(RESULTS, "searches.json")[ISOTOPE], {}
+    with Pool(WORKERS) as pool:
+        for line, name in CASES:
+            case, kind = label(line, name), name.split()[0]
+            if only is not None and not case.startswith(only):
+                continue
+            lower, upper = bounds(line, name)
+            for where in ELSEWHERE:
+                c, one = conditions[where], rows.get((label(line, kind + " one"), where))
+                starts = [alone[case]["x"]] + ([list(one["x"]) + more for more in extra(name)] if one and not name.endswith("one") else []) + ([rows[case, "few"]["x"]] if where == "many" else [])
+                starts, t = [np.clip(s, lower, upper).tolist() for s in starts], time.time()
+
+                def compute():
+                    first = F.estimates(pool, SCHEMES[name], line, c, starts)
+                    best = None
+                    for k in np.argsort(np.where(np.isfinite(first), first, np.inf))[:2]:
+                        x, n, record = F.search(SCHEMES[name], line, starts[k], pool, c, lower, upper, population=28, rounds=50, seed=int(k), width=0.06, patience=15, tol=0.01)
+                        if best is None or n < best["n"]:
+                            best = dict(x=x.tolist(), n=n, evaluations=record["evaluations"])
+                    return dict(best, starts=[None if not np.isfinite(v) else float(v) for v in first])
+                q = rows[case, where] = keep.unit(UNITS, "elsewhere_%s_%s_%s" % (ISOTOPE, case.replace(" ", "_").replace("'", ""), where), [starts, repr(c), lower, upper, RADII], compute)
+                print("%sRb %s, %s: %.4f from" % (ISOTOPE, case, where, q["n"]), [None if v is None else round(v, 4) for v in q["starts"]], np.round(q["x"], 3).tolist(), "%.0f s" % (time.time() - t), flush=True)
+    import fcntl
+    with open(os.path.join(UNITS, "elsewhere.lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        store("elsewhere.json", {"%s; %s" % k: q for k, q in rows.items()})
+
+
+def sideband(radii):
+    """the frequency (kHz) of the red sideband from n = 1 at the distances radii, from the levels of a site"""
+    from core import motion, trap
+    return np.array([1e3 * np.diff(motion.Lattice(config.TRAP_POWER_W * q).energies(2))[0] / (2 * np.pi) for q in np.atleast_1d(trap.profile(np.asarray(radii, float)))])
+
+
 def resonance(name, line, x, radii):
-    """how far (kHz) the narrow resonance of a pair with one channel stands above the red sideband at the distances radii: the light shift of the control sublevel by every coupling, the shared excited sublevel
-    included, less that of the probe sublevel, the two-photon detuning of the tones and the local axial frequency"""
+    """how far (kHz) the narrow resonance of a pair with one channel stands above the red sideband at the distances radii, and its full width at half maximum: the maximum of the spectrum of a weak probe
+    (core.spectrum). The probe and the control act together on the shared excited sublevels, and every other coupling of the two sublevels is a light shift and a loss"""
     from dataclasses import replace
-    from core import d1, trap
-    p, s = F.FreeProblem(SCHEMES[name], line), SCHEMES[name]
-    tones, S0, out = list(p.settings(x).tones(p.model)[0]), p.model.S, []
-    offset = 1e3 * ((tones[1].f_MHz - tones[0].f_MHz) - (S0.frequency(s.probe, s.excited, 0.0) - S0.frequency(s.control, s.excited, 0.0)))
+    from types import SimpleNamespace
+    from core import d1, motion, spectrum, trap
+    s = SCHEMES.get(name, name)                                    # the name of a case, or a scheme itself
+    p = F.FreeProblem(s, line)
+    tones, probe, control = p.settings(x).tones(p.model)
+    at, width = [], []
     for q in np.atleast_1d(trap.profile(np.asarray(radii, float))):
         model = d1.CoherentModel(d1.Structure(x[4], p.U_MHz * q, 0.0, line, p.tensor), block=p.blocks_spec[0], extra_blocks=p.blocks_spec[1:])
-        shift = dict.fromkeys((s.probe, s.control), 0.0)
-        for j, g, e, Om, D in model.couplings([replace(t, rabi0_MHz=t.rabi0_MHz * np.sqrt(q)) for t in tones]):
-            if g in shift:
-                shift[g] += 1e3 * abs(Om) ** 2 * D / (model.S.gamma ** 2 + 2 * abs(Om) ** 2 + 4 * D ** 2) / (2 * np.pi)
-        out.append(shift[s.control] - shift[s.probe] - offset - trap.axial_frequency_kHz() * np.sqrt(q))
-    return out
+        here = [replace(t, rabi0_MHz=t.rabi0_MHz * np.sqrt(q)) for t in tones]
+        f = spectrum.d1(SimpleNamespace(model=model, motion=motion.Lattice(config.TRAP_POWER_W * q)), SimpleNamespace(tones=lambda _: (here, probe, control)))
+        at.append(1e3 * (f.peak()[0] - f.sideband) / (2 * np.pi))
+        width.append(1e3 * f.narrow()[1] / (2 * np.pi))
+    return dict(resonance_kHz=at, width_kHz=width)
 
 
 def _across(job):
@@ -189,7 +276,7 @@ def _across(job):
     e = Estimate(F.FreeProblem(SCHEMES[name], line), x, count=24)
     d1.EXCITED_OFF = ()
     used = e.share.sum(0) > 0
-    more = dict(resonance_kHz=resonance(name, line, x, e.radii[used])) if name == "F'2 one" and not off else {}
+    more = resonance(name, line, x, e.radii[used]) if name == "F'2 one" and not off else {}
     return dict(more, r_um=e.radii[used].tolist(), cooling=(1e3 * e.down[used, 0]).tolist(), heating=(1e3 * e.up[used, 0]).tolist(), outside=e.after[used, 2].tolist(), back_us=e.after[used, 1].tolist(),
                 visited=(e.weights @ e.share)[used].tolist(), n=e.mean())
 
@@ -207,7 +294,56 @@ def across(only=None):
     print({c: round(g["n"], 4) for c, g in zip(jobs, got)}, flush=True)
 
 
-ERRORS_mG = (-100.0, -50.0, -20.0, -10.0, 0.0, 10.0, 20.0, 50.0, 100.0)
+def _without(job):
+    """the estimate of the clock pair of the D2 line and its narrow resonance without some couplings of the upper ground level to F' = 3"""
+    from core import d1
+    from core.level_rates import Estimate
+    x, off = job
+    d1.COUPLINGS_OFF = off
+    try:
+        return dict(resonance("F'2 one", "D2", x, PATH_RADII), n=Estimate(F.FreeProblem(SCHEMES["F'2 one"], "D2"), x, count=24).mean())
+    finally:
+        d1.COUPLINGS_OFF = ()
+
+
+PATH_RADII = (0.0, 4.0, 8.0, 11.0, 14.0)
+
+
+def _followed(line):
+    """the terms of Eq. (34.1) for the clock pair of a line at the settings of one channel, and the narrow resonance from it and from the spectrum at the distances PATH_RADII"""
+    from core import trap
+    x = found(line + " F'2 one")[line + " F'2 one"]["x"]
+    p = F.FreeProblem(SCHEMES["F'2 one"], line)
+    tones = p.settings(x).tones(p.model)[0]
+    S0, sch, wz, profile, red = p.model.S, p.scheme, trap.axial_frequency_kHz(), np.asarray(trap.profile(np.array(PATH_RADII)), float), sideband(PATH_RADII)
+    others = [1e3 * v / (2 * np.pi) for v in p.pair_shifts(p.model, tones)[:2]]
+    own = next(1e3 * (np.hypot(D, abs(Om)) - D) / 2 / (2 * np.pi) for j, g, e, Om, D in p.model.couplings(tones) if (j, g, e) == (0, sch.control, sch.excited))
+    from core import d1
+    bare = d1.Structure(x[4], 0.0, 0.0, line, p.tensor)
+    moved, D = S0.frequency(sch.control, sch.excited, 0.0) - bare.frequency(sch.control, sch.excited, 0.0), 10 ** x[0]          # of the line by the lattice on the axis, and the detuning there (MHz)
+    S = others[0] - others[1]
+    closed = own * profile / (1 + moved / D * (1 - profile)) + S * (1 - profile) - x[3]
+    return dict(own_kHz=own, others_kHz=S, moved_MHz=moved, Delta_MHz=D, delta_eff_kHz=float(x[3]), axial_kHz=wz, closed_kHz=closed.tolist(), sideband_kHz=red.tolist(),
+                whole_kHz=(red + resonance("F'2 one", line, x, PATH_RADII)["resonance_kHz"]).tolist())
+
+
+def paths():
+    """which tones act through F' = 3 on |2,+1>. The control is the only sigma- tone on F = 2 and the repumper the only sigma+ one, so that the excited sublevel names the tone"""
+    from core import structure
+    x = found("D2 F'2 one")["D2 F'2 one"]["x"]
+    p = F.FreeProblem(SCHEMES["F'2 one"], "D2")
+    s, shifts = p.settings(x), {}
+    tones = s.tones(p.model)[0]
+    for j, g, e, Om, D in p.model.couplings(tones):
+        if g == p.scheme.control:
+            key = "%s, F' = %d" % (tones[j].name, e[0])
+            shifts[key] = shifts.get(key, 0.0) + 1e3 * abs(Om) ** 2 * D / (p.model.S.gamma ** 2 + 2 * abs(Om) ** 2 + 4 * D ** 2) / (2 * np.pi)
+    of = {q: tuple((g, (3, g[1] + q)) for g in structure.STATES if g[0] == 2) for q in (-1, 1)}
+    cases = {"whole atom": (), "control": of[-1], "repumper": of[1], "both": of[-1] + of[1]}
+    with Pool(min(WORKERS, len(cases))) as pool:
+        got = dict(zip(cases, pool.map(_without, [(x, off) for off in cases.values()], chunksize=1)))
+    store("paths.json", dict(shifts_kHz=shifts, r_um=list(PATH_RADII), without=got, followed={line: _followed(line) for line in ("D1", "D2")}))
+    print({k: round(v, 1) for k, v in shifts.items()}, {k: round(v["n"], 4) for k, v in got.items()}, flush=True)
 
 
 def field(only=None):
@@ -244,7 +380,9 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=r["n_window"], sem=r["sem_window"], start="default", label="%s on D1", what="D1 line, clock pair and stretched pair with two probes, <n> from 7 to 10 ms"))
 
 
-STAGES = dict(search=search, clouds=clouds, across=across, field=field, conditions=conditions, revalue=revalue, headline=headline)
+STAGES = dict(elsewhere=elsewhere, search=search, clouds=clouds, across=across, paths=paths, field=field, conditions=conditions, revalue=revalue, headline=headline)
+if ISOTOPE == "87":
+    STAGES["occupied"] = occupied                                  # the collisions of 85Rb, with other scattering lengths, are not in the model
 
 
 if __name__ == "__main__":

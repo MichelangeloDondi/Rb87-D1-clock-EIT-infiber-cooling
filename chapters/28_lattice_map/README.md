@@ -4,65 +4,81 @@
 [← 27. Dark states and standing waves](../27_dark_states/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [29. Magnetic noise and lattice polarization →](../29_field_noise/README.md)
 <!-- end nav -->
 
-[Chapter 22](../22_trapping_wavelength/README.md) compared lattices at a few wavelengths, at the depth or at the power of the study. This chapter maps the four clouds over the wavelength and the power of the lattice, from 810 to 1064 nm and from 0.06 to 2 W per beam. The atoms now also scatter the photons of the lattice while they cool.
+The depth of the lattice sets the axial frequency, and it shifts every line that the cooling light uses. This chapter asks how each scheme of the study bears another depth, from another power or from another wavelength. First the light is optimized again in each lattice, with every setting free. Then every tone stays as it is, as in a laboratory whose lattice is not the one expected.
 
-The design to build now cools best closer to the D lines. From 810 to 976 nm it reaches ⟨n⟩ = <!--v:valley_lo-->0.016<!--/v--> to <!--v:valley_hi-->0.017<!--/v-->, against <!--v:study_n_d2_tone-->0.027<!--/v--> in the lattice of the study, both with searched settings. The stretched pair of the D2 line falls to <!--v:low_n_d2_stretched-->0.0054<!--/v-->. A deeper lattice also captures more atoms from the molasses. The photons of the lattice hardly change any cloud.
+With the light optimized the depth is nearly a free choice. From 0.25 to 0.7 W per beam at 1064 nm the clock pair of the D2 line in the light of an EOM lies between <!--v:range_lo_d2c-->0.015<!--/v--> and <!--v:range_hi_d2c-->0.018<!--/v-->. With its light held the design to build now keeps ⟨n⟩ below 1.5 times its value until the depth falls by <!--v:tol_lo_now-->17<!--/v--> or grows by <!--v:tol_hi_now-->27<!--/v--> percent. A lattice of another wavelength always needs other light. With it every scheme cools at least as far as at 1064 nm.
+
+## The light optimized in each lattice
+
+![The mean axial occupation of eight schemes with their light optimized in each lattice, against the depth at 1064 nm and against the wavelength at the depth of the study](images/fig1_optimized.png)
+
+*__Fig. 28.1. The light optimized in each lattice.__ ⟨n⟩ from 200/30 µK (a) to (c) against the depth at 1064 nm and (d) to (f) against the wavelength at the depth of the study (gray line). Every setting of the light and of the field is optimized at each point. In (d) to (f) the thin lines keep the tones of 1064 nm. The clouds hold the photons that they scatter from the lattice.*
+
+A deeper lattice keeps more of the hot atoms. The clock pair of the D2 line loses <!--v:lost_0.125_d2c-->23<!--/v--> percent in 10 ms at 0.125 W per beam, <!--v:lost_0.5_d2c-->2.3<!--/v--> percent at 0.5 W and fewer than 0.1 percent at 2 W.
+
+A deeper lattice also cools further in most schemes. On the D1 line ⟨n⟩ falls from <!--v:at_0.125_d1c-->0.037<!--/v--> to <!--v:at_2_d1c-->0.012<!--/v--> for the clock pair and from <!--v:at_0.125_d1s-->0.010<!--/v--> to <!--v:at_2_d1s-->0.0031<!--/v--> for the stretched pair (Fig. 28.1b). The stretched pair of the D2 line stays between <!--v:lowest_d2s-->0.0051<!--/v--> and <!--v:highest_d2s-->0.0075<!--/v--> at every depth (Fig. 28.1a).
+
+The orbits of the atoms make this gain. At 200 µK they stay closer to the axis of a deeper lattice, where the light shifts vary less. A cloud of 50 µK across the core fills the lattice of 0.5 W as one of 200 µK fills that of 2 W. The estimate for the clock pair of the D1 line then falls from <!--v:same_0.5_d1c-->0.014<!--/v--> to <!--v:cold_d1c-->0.0050<!--/v--> at 0.5 W. At 2 W it rises from <!--v:same_2.0_d1c-->0.0082<!--/v--> to <!--v:hot_d1c-->0.025<!--/v--> for a cloud of 800 µK.
+
+Two schemes are exceptions. The clock pair of the D2 line in the light of an EOM is coldest near 0.5 W per beam, with <!--v:at_0.5_d2c-->0.015<!--/v-->, and reaches <!--v:at_2_d2c-->0.031<!--/v--> at 2 W. The tensor light shift of 5P₃/₂ causes this rise ([below](#the-tensor-light-shift)). The pulses on |1,−1⟩ rise from <!--v:at_0.125_end-->0.00034<!--/v--> at 0.125 W to <!--v:at_2_end-->0.0011<!--/v--> at 2 W (Fig. 28.1c).
+
+At the same depth every scheme cools further at a shorter wavelength (Fig. 28.1d to f). At 852 nm the same clock pair reaches <!--v:nm_852_d2c-->0.011<!--/v-->, and the clock pair of the D1 line <!--v:nm_852_d1c-->0.014<!--/v--> in place of <!--v:at_0.5_d1c-->0.020<!--/v--> at 1064 nm.
+
+The tones of 1064 nm miss the lines at another wavelength (thin lines), since the shift of a line over the depth falls toward the D lines ([chapter 22](../22_trapping_wavelength/README.md#the-polarizabilities)). With them ⟨n⟩ of this clock pair is <!--v:heldnm_1020_d2c-->0.039<!--/v--> at 1020 nm and <!--v:heldnm_852_d2c-->0.83<!--/v--> at 852 nm.
+
+## The light held while the depth changes
+
+![The mean axial occupation of eight schemes against the depth of the lattice, with every tone held, and the depths that each scheme tolerates](images/fig2_held.png)
+
+*__Fig. 28.2. The light held while the depth changes.__ (a) to (c) ⟨n⟩ from 200/30 µK against the depth of the lattice at 1064 nm. Every tone keeps the frequency and the power that are best at the depth of the study (gray line). The thin lines have the light optimized at each depth. (d) The depths between which ⟨n⟩ with the light held stays below 1.5 times its value at the gray line. An arrow marks an end beyond the depths computed.*
+
+Each curve has one minimum near the depth at which its light was optimized (Fig. 28.2a to c). A shallower lattice raises ⟨n⟩ more than a deeper one. The clock pair on the D2 line with optimized light bears <!--v:tol_lo_d2c-->16<!--/v--> percent less depth and <!--v:tol_hi_d2c-->41<!--/v--> percent more. The light is therefore best set for the lowest depth expected.
+
+The two pairs of the D1 line are the extremes (Fig. 28.2b). The clock pair stays below this limit everywhere. The stretched pair bears <!--v:tol_lo_d1s-->6<!--/v--> percent less depth and <!--v:tol_hi_d1s-->15<!--/v--> percent more, and at 0.7 of the depth its cooling fails.
+
+The Raman pulses bear changes of the same size (Fig. 28.2c). The limits are <!--v:tol_lo_end-->24<!--/v--> and <!--v:tol_hi_end-->20<!--/v--> percent on |1,−1⟩ and <!--v:tol_lo_zero-->13<!--/v--> and <!--v:tol_hi_zero-->19<!--/v--> percent on |1,0⟩. At 0.6 of the depth the pulses still end at <!--v:held_0.6_end-->0.0020<!--/v--> and <!--v:held_0.6_zero-->0.025<!--/v-->.
+
+On the D2 line two effects of the depth nearly cancel. A weaker lattice lowers the red sideband, as the root of the depth. It also shifts the lines less, so that the held tones stand further above them. The light shift that places the narrow resonance then falls as well.
+
+The estimate shows this. At <!--v:apart_lo-->0.8<!--/v--> of the depth ⟨n⟩ of the clock pair rises from <!--v:cause_none_d2c-->0.014<!--/v--> to <!--v:cause_both_lo_d2c-->0.040<!--/v-->. The axial frequency alone would raise it to <!--v:cause_frequency_lo_d2c-->0.22<!--/v-->.
+
+On the D1 line the shift of the line compensates little. At <!--v:apart_lo-->0.8<!--/v--> of the depth this shift alone changes ⟨n⟩ of the stretched pair from <!--v:cause_none_d1s-->0.0051<!--/v--> to <!--v:cause_lines_lo_d1s-->0.0072<!--/v-->, and the axial frequency alone raises it to <!--v:cause_frequency_lo_d1s-->0.48<!--/v-->. For its clock pair each change alone raises ⟨n⟩ by at most <!--v:cause_most_d1c-->36<!--/v--> percent.
+
+The radius of the guided mode is known within <!--v:radius_error-->0.8<!--/v--> µm ([apparatus](../../docs/APPARATUS.md#the-guided-mode)), which is <!--v:radius_depth-->9<!--/v--> percent of the depth at a given power. A reading of the axial frequency within 5 kHz fixes the depth within 3 percent, after which the light can be set for the lattice at hand.
+
+## The map of the D2 line
+
+![The mean axial occupation of both pairs of the D2 line in the light of an EOM over the wavelength and the power of the lattice, and the atoms that end in the axial ground level](images/fig3_map.png)
+
+*__Fig. 28.3. Both pairs of the D2 line in the light of an EOM.__ (a) and (c) ⟨n⟩ between 7 and 10 ms of the clock pair and of the stretched pair, with the light optimized in every lattice. (b) and (d) The share of the atoms in the core, of a thermal cloud at 200/30 µK, that end trapped in the axial ground level. The dots are the lattices computed, and the colors are a smooth surface through them.*
+
+The clock pair cools further toward the D lines at every depth, and a deeper lattice keeps more atoms (Fig. 28.3). At 1064 nm and 0.5 W per beam <!--v:map_share_clock-->50<!--/v--> percent of the thermal atoms in the core end trapped in the axial ground level on this pair. Among the lattices whose ⟨n⟩ is no higher, the one at <!--v:most_nm_clock-->852<!--/v--> nm and <!--v:most_W_clock-->0.47<!--/v--> W keeps the most, <!--v:most_share_clock-->96<!--/v--> percent with ⟨n⟩ = <!--v:most_n_clock-->0.0091<!--/v-->. For the stretched pair the two shares are <!--v:map_share_stretched-->51<!--/v--> and <!--v:most_share_stretched-->99<!--/v--> percent, the second one at <!--v:most_nm_stretched-->1064<!--/v--> nm and <!--v:most_W_stretched-->2<!--/v--> W.
+
+The lowest ⟨n⟩ of the clock pair is <!--v:map_n_clock-->0.0091<!--/v--> at <!--v:map_nm_clock-->852<!--/v--> nm and <!--v:map_W_clock-->0.47<!--/v--> W. That of the stretched pair is <!--v:map_n_stretched-->0.0038<!--/v--> at <!--v:map_nm_stretched-->830<!--/v--> nm and <!--v:map_W_stretched-->0.08<!--/v--> W. Such a lattice needs another laser and other mirrors, and it scatters more photons ([below](#the-photons-of-the-lattice)).
+
+## The tensor light shift
+
+![The part of a second sublevel in the excited state of the clock pair against the depth of the lattice, and the mean axial occupation of the clock pairs of both lines with their light optimized at each depth](images/fig4_shifts.png)
+
+*__Fig. 28.4. The tensor light shift of 5P₃/₂.__ (a) The part of |2′,−2⟩ in the excited state |2′,0⟩ of the clock pair, against the depth at 1064 nm in two fields. (b) ⟨n⟩ of the clock pairs in the light of an EOM, from the estimate, with every setting optimized at each depth. The open squares leave out the tensor part of the light shift. The gray lines mark the depth of the study.*
+
+The clock pair of the D2 line has the excited state |2′,0⟩, and |2′,−2⟩ lies 6 MHz away in the field of 3.23 G. The tensor part of the light shift has no matrix element inside F′ = 2. It joins the two sublevels through F′ = 1 and F′ = 3, so that their coupling grows with the square of the depth. At the depth of the study |2′,−2⟩ makes up <!--v:mixed_0.5-->0.38<!--/v--> percent of the excited state, and at 2 W per beam <!--v:mixed_2-->52<!--/v--> percent (Fig. 28.4a). A stronger field separates the two sublevels and keeps the state purer.
+
+Fig. 28.4b tests this cause with the light optimized at each depth. Without the tensor part ⟨n⟩ no longer rises. At 2 W it is <!--v:scalar_2-->0.012<!--/v-->, where the whole model gives <!--v:tensor_2-->0.028<!--/v-->. 5P₁/₂ has no tensor light shift, and the clock pair of the D1 line behaves in the same way. A lattice closer to the D lines has a smaller tensor shift for the same depth ([chapter 22](../22_trapping_wavelength/README.md#the-polarizabilities)).
 
 ## The photons of the lattice
 
-![The photons that an atom scatters from the lattice per second against its wavelength, and the mean axial occupation of four clouds against the rate of these photons](images/fig1_photons.png)
+![The photons that an atom scatters from the lattice per second against its wavelength, and the mean axial occupation of four clouds against the rate of these photons](images/fig5_photons.png)
 
-*__Fig. 28.1. The photons of the lattice.__ (a) The photons that an atom at an antinode on the axis scatters per second, at the power and at the depth of the study. The dotted line counts those that act on the spin of the electron. (b) ⟨n⟩ of the four clouds at 852 nm and 0.5 W per beam against the rate of these photons over its true value.*
+*__Fig. 28.5. The photons of the lattice.__ (a) The photons that an atom at an antinode on the axis scatters per second, at the power and at the depth of the study. The dotted line counts those that act on the spin of the electron. (b) ⟨n⟩ of the four clouds at 852 nm and 0.5 W per beam against the rate of these photons over its true value.*
 
-In the lattice of the study an atom scatters <!--v:rate_1064-->1.9<!--/v--> photons per second. At the same power it scatters <!--v:rate_852-->35<!--/v--> at 852 nm and <!--v:rate_810-->340<!--/v--> at 810 nm (Fig. 28.1a). In 10 ms of cooling these are <!--v:in10_1064-->0.019<!--/v-->, <!--v:in10_852-->0.35<!--/v--> and <!--v:in10_810-->3.4<!--/v--> photons. The trajectories draw them as random events ([Appendix A](APPENDIX.md#a-the-photons-of-the-lattice-as-quantum-jumps)).
+In the lattice of the study an atom scatters <!--v:rate_1064-->1.9<!--/v--> photons per second. At the same power it scatters <!--v:rate_852-->35<!--/v--> at 852 nm and <!--v:rate_810-->340<!--/v--> at 810 nm (Fig. 28.5a). In 10 ms of cooling these are <!--v:in10_1064-->0.019<!--/v-->, <!--v:in10_852-->0.35<!--/v--> and <!--v:in10_810-->3.4<!--/v--> photons. The trajectories draw them as random events ([Appendix A](APPENDIX.md#a-the-photons-of-the-lattice-as-quantum-jumps)).
 
 A photon heats the atom in two ways. Its recoil adds <!--v:quanta_study-->0.0027<!--/v--> axial quanta on average. A share of the photons, <!--v:spin_1064-->0.1<!--/v--> percent at 1064 nm and <!--v:spin_852-->1.4<!--/v--> percent at 852 nm, acts on the spin of the electron and can take the atom out of the dark state. The cooling light then has to bring it back.
 
-At their true rate the effect of these photons is too small to see. ⟨n⟩ with and without them differs by at most <!--v:ph_most-->10<!--/v--> percent, about twice the statistical error of a cloud. A thousand times this rate at 852 nm multiplies ⟨n⟩ by <!--v:ph_lo_1000-->1.6<!--/v--> to <!--v:ph_hi_1000-->2.4<!--/v--> (Fig. 28.1b). The true rate therefore adds about a thousandth to ⟨n⟩ there. The maps below hold these photons at every wavelength.
+At their true rate the effect of these photons is too small to see. ⟨n⟩ with and without them differs by at most <!--v:ph_most-->10<!--/v--> percent, about twice the statistical error of a cloud. A thousand times this rate at 852 nm multiplies ⟨n⟩ by <!--v:ph_lo_1000-->1.6<!--/v--> to <!--v:ph_hi_1000-->2.4<!--/v--> (Fig. 28.5b). The true rate therefore adds about a thousandth to ⟨n⟩ there. The clouds of EIT cooling in the figures above hold these photons at every wavelength.
 
 The photons matter more once the cooling light is off. An atom in the axial ground level then gains <!--v:heat_1064-->0.0052<!--/v--> quanta per second in the lattice of the study and <!--v:heat_852-->0.068<!--/v--> at 852 nm with the same power. A photon takes it out of |1,−1⟩ after <!--v:stay_1064-->700<!--/v--> s and <!--v:stay_852-->2<!--/v--> s on average.
-
-## The design to build now
-
-![The mean axial occupation of the design to build now and the atoms that end in the axial ground level, over the wavelength and the power of the lattice](images/fig2_design.png)
-
-*__Fig. 28.2. The design to build now in other lattices.__ (a) ⟨n⟩ between 7 and 10 ms and (b) the share of the atoms in the core, of a thermal cloud at 200/30 µK, that end trapped in the axial ground level. The dots are the lattices computed, and the colors are a smooth surface through them. Lattices shallower than <!--v:least_depth-->120<!--/v--> µK or deeper than <!--v:most_depth-->2.3<!--/v--> mK are left out.*
-
-At 1064 nm this cloud is coldest at 0.25 W per beam, with ⟨n⟩ = <!--v:map_0.25_d2_tone-->0.018<!--/v--> against <!--v:map_0.5_d2_tone-->0.027<!--/v--> at 0.5 W (Fig. 28.2a). This lattice holds only half as many atoms, unless its power falls after the capture ([chapter 16](../16_light_powers/README.md#a-lattice-lowered-after-the-capture)). Closer to the D lines a valley opens, in which ⟨n⟩ lies between 0.016 and 0.022. It follows the depths from 0.2 to 0.5 mK and reaches 1.2 mK at 810 and 830 nm. In the deepest lattices ⟨n⟩ rises to <!--v:deep_810_d2_tone-->0.027<!--/v--> at 810 nm, <!--v:deep_900_d2_tone-->0.045<!--/v--> at 900 nm and <!--v:map_2_d2_tone-->0.20<!--/v--> at 1064 nm.
-
-The depth decides how many atoms of a hot cloud are cooled (Fig. 28.2b). Of a thermal cloud at 200/30 µK <!--v:study_share_d2_tone-->49<!--/v--> percent of the atoms in the core end in the axial ground level in the lattice of the study. In a lattice of <!--v:most_mK_d2_tone-->1.2<!--/v--> mK, at <!--v:most_nm_d2_tone-->830<!--/v--> nm and <!--v:most_W_d2_tone-->0.25<!--/v--> W per beam, <!--v:most_share_d2_tone-->88<!--/v--> percent do.
-
-The atoms that the lattice carries from the molasses arrive colder ([chapter 20](../20_transport/README.md)). In five lattices of the map they reach the core at <!--v:arrive_lo-->69<!--/v--> to <!--v:arrive_hi-->107<!--/v--> µK across the fiber and <!--v:arrive_z_lo-->13<!--/v--> to <!--v:arrive_z_hi-->22<!--/v--> µK along it, with at least <!--v:arrive_followed-->98<!--/v--> percent of them on the orbits that the clouds follow. The deeper lattice then gains by the atoms that it captures. At 852 nm and 0.25 W per beam <!--v:more_852-->1.3<!--/v--> times as many atoms arrive as in the lattice of the study.
-
-The lattices from 810 to 976 nm cool about equally well, so that lasers and photons decide between them. At 852 nm, the wavelength of the D2 line of cesium, ⟨n⟩ is <!--v:n_852-->0.017<!--/v--> with 0.25 W per beam. A photon takes an atom out of |1,−1⟩ after <!--v:stay_852_0-->5<!--/v--> s there, and after <!--v:stay_low-->0.1<!--/v--> s at <!--v:low_nm_d2_tone-->810<!--/v--> nm and <!--v:low_W_d2_tone-->0.125<!--/v--> W. An experiment has held ⁸⁵Rb in a lattice at 821 nm inside a hollow-core fiber ([applications](../../docs/APPLICATIONS.md#comparison-with-measured-raman-sideband-cooling)). Our apparatus would need another laser and other dichroic mirrors, and the loss of its fiber at these wavelengths is not measured.
-
-## The other clouds
-
-![The same maps for the clock pair of the D1 line and for the stretched pair of both lines](images/fig3_others.png)
-
-*__Fig. 28.3. Three other clouds in the same lattices.__ (a) to (c) ⟨n⟩ between 7 and 10 ms and (d) to (f) the share of the thermal atoms in the core that end trapped in the axial ground level.*
-
-On the D1 line the stretched pair hardly depends on the lattice. Its ⟨n⟩ stays between <!--v:low_n_d1_stretched-->0.0044<!--/v--> and <!--v:worst_n_d1_stretched-->0.014<!--/v--> over the whole map. The clock pair of this line gains from depth, and its ⟨n⟩ falls from <!--v:worst_n_d1-->0.056<!--/v--> in the shallowest lattice at 1064 nm to <!--v:low_n_d1-->0.0087<!--/v--> at <!--v:low_nm_d1-->810<!--/v--> nm and <!--v:low_W_d1-->0.25<!--/v--> W per beam.
-
-The stretched pair of the D2 line reaches ⟨n⟩ = <!--v:low_n_d2_stretched-->0.0054<!--/v--> at <!--v:low_nm_d2_stretched-->830<!--/v--> nm and <!--v:low_W_d2_stretched-->0.25<!--/v--> W per beam. The polarization of this lattice must be pure. A circular part S₃/S₀ of 0.01 acts on the ground sublevels as a magnetic field of <!--v:vector_pair-->22<!--/v--> mG along the fiber. The pair tolerates 10 mG, which asks for S₃/S₀ below <!--v:stokes_pair-->0.004<!--/v-->.
-
-## The light shifts of the excited levels
-
-![The mean axial occupation of the two clouds of the D2 line against the power of a lattice at 1064 nm, in the whole model and with parts of the light shifts changed](images/fig4_shifts.png)
-
-*__Fig. 28.4. The D2 line in deep lattices at 1064 nm.__ ⟨n⟩ between 7 and 10 ms of (a) the design to build now and (b) the stretched pair against the power of each beam, with the settings of their chapters and the offsets scaled by the axial frequency. Two of the curves change the light shifts of 5P₃/₂ at the same depth.*
-
-A deep lattice at 1064 nm heats both clouds of the D2 line (Fig. 28.4). With the settings of the lattice of the study ⟨n⟩ rises to <!--v:whole_2_d2_tone-->0.40<!--/v--> for the design to build now and to <!--v:whole_2_d2_stretched-->0.12<!--/v--> for the stretched pair at 2 W per beam. The searched settings of Fig. 28.2 and Fig. 28.3 lower these values to <!--v:map_2_d2_tone-->0.20<!--/v--> and <!--v:map_2_d2_stretched-->0.062<!--/v-->.
-
-The light shifts of 5P₃/₂ cause this heating. The lattice raises this level and mixes its sublevels through the tensor part of the light shift. Without the mixing ⟨n⟩ at 2 W is <!--v:unmixed_2_d2_tone-->0.12<!--/v--> and <!--v:unmixed_2_d2_stretched-->0.035<!--/v-->. With the light shifts that 5P₃/₂ has at the same depth in a lattice at 900 nm it is <!--v:shifts_2_d2_tone-->0.058<!--/v--> and <!--v:shifts_2_d2_stretched-->0.010<!--/v-->. Relative to the depth these shifts fall toward the D lines ([chapter 22](../22_trapping_wavelength/README.md#the-polarizabilities)), which opens the deeper lattices to the D2 line.
-
-## The settings
-
-![The searched detuning, ratio of the Rabi frequencies and offsets of the four clouds against the depth of the lattice](images/fig5_settings.png)
-
-*__Fig. 28.5. The settings in eight lattices__ against their depth on the axis. (a) The detuning Δ of the control and (b) the ratio of the Rabi frequencies. (c) The offset ε of the narrow resonance from the red sideband and (d) the two-photon detuning, both on the axis.*
-
-The best detuning rises with the depth, from 20 to 45 MHz in the shallowest lattices to 30 to 75 MHz in the deepest (Fig. 28.5a). On the D1 line the offset ε grows with the axial frequency, from about 40 to 160 kHz. On the D2 line it stays within 50 kHz of zero, except for the design to build now in the deepest lattice at 1064 nm. The probe has between 5 and 12 percent of the Rabi frequency of the control in every lattice.
 
 ## Longer cooling
 
@@ -70,6 +86,6 @@ The best detuning rises with the depth, from 20 to 45 MHz in the shallowest latt
 
 *__Fig. 28.6. Clouds followed for 50 ms,__ the lattice of the study (black) and the lattices in which ⟨n⟩ still falls after 10 ms. The color gives the depth of the lattice.*
 
-The cooling has nearly ended after 10 ms (Fig. 28.6). From then to 50 ms ⟨n⟩ of no cloud changes by more than <!--v:long_sigma-->1.9<!--/v--> standard errors. In the lattice of the study the design to build now has ⟨n⟩ = <!--v:long_10_d2_tone-->0.024<!--/v--> after 10 ms and <!--v:long_50_d2_tone-->0.022<!--/v--> after 50 ms. Longer cooling costs atoms. This cloud has lost <!--v:long_lost_10_d2_tone-->2<!--/v--> percent of them after 10 ms and <!--v:long_lost_50_d2_tone-->6<!--/v--> percent after 50 ms.
+The cooling has nearly ended after 10 ms (Fig. 28.6). From then to 50 ms ⟨n⟩ of no cloud changes by more than <!--v:long_sigma-->1.9<!--/v--> standard errors. In the lattice of the study the design to build now has ⟨n⟩ = <!--v:long_10_d2_tone-->0.024<!--/v--> after 10 ms and <!--v:long_50_d2_tone-->0.022<!--/v--> after 50 ms. Longer cooling loses atoms. This cloud has lost <!--v:long_lost_10_d2_tone-->2<!--/v--> percent of them after 10 ms and <!--v:long_lost_50_d2_tone-->6<!--/v--> percent after 50 ms.
 
-The [appendix](APPENDIX.md) gives the quantum jumps of the lattice photons and the search of the settings. The [validation](VALIDATION.md) holds their tests.
+The [appendix](APPENDIX.md) gives the quantum jumps of the lattice photons and the searches. The [validation](VALIDATION.md) holds their tests.

@@ -686,7 +686,7 @@ def draw(ax, lv, tones, B_G, depth_MHz, window_MHz=1500.0, max_gap_MHz=1500.0, s
     names_y = sorted({float(np.mean([y[l] for l in lv if l.block == "excited" and l.F == F])) for F in {l.F for l in lv if l.block == "excited"}})
     edges = [min(ex) - 0.5 * scale_MHz] + names_y + [top]
     lo, hi = max(zip(edges, edges[1:]), key=lambda p: p[1] - p[0])
-    y0 = 0.5 * (lo + hi) - 0.5 * scale_MHz
+    y0 = hi - scale_MHz if dr.annotations and lo == names_y[-1] else 0.5 * (lo + hi) - 0.5 * scale_MHz          # at the top above the highest level, where a red note may stand beside it
     bar, = ax.plot([x_name + 0.1, x_name + 0.1], [y0, y0 + scale_MHz], color=style.INK, lw=LEVEL_PT, solid_capstyle="butt")
     bar_text = ax.text(x_name + 0.3, y0 + scale_MHz / 2, "%g MHz" % scale_MHz, fontsize=style.TEXT_MIN_PT, ha="left", va="center")
     dr.scale = (bar, bar_text, scale_MHz)

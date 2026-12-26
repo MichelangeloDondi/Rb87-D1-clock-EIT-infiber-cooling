@@ -16,9 +16,9 @@
 
 The [optics page](../../docs/OPTICS.md#polarization-purity-at-10-db) adds the opposite component of each tone as a further tone, without the coherence of the two and at the frequencies of pure light. At 30 dB this estimate agrees with the model of this chapter within <!--v:estimate_30-->10<!--/v--> percent. At 20 dB it agrees within <!--v:estimate_20-->12<!--/v--> percent where the field separates the sublevels.
 
-At 10 dB the light shifts of the opposite components matter as well. On the D1 line at high field the estimate gives <!--v:guess_high_10-->0.64<!--/v--> instead of <!--v:model_high_10-->0.30<!--/v-->, and <!--v:followed_high_10-->0.32<!--/v--> once its tones follow these shifts.
+At 10 dB the light shifts of the opposite components matter as well. On the D1 line at high field the estimate gives <!--v:guess_high_10-->0.64<!--/v--> in place of <!--v:model_high_10-->0.30<!--/v-->, and <!--v:followed_high_10-->0.32<!--/v--> once its tones follow these shifts.
 
-Near zero field the estimate misses the coherences that the opposite components create, such as the further Λ system of [Fig. 14.4](README.md#a-further-λ-system-near-zero-field). On the D1 line at 20 dB it gives <!--v:guess_d1_low_20-->0.052<!--/v--> instead of <!--v:model_d1_low_20-->0.075<!--/v-->. On the D2 line at 10 dB it gives <!--v:guess_d2_low_10-->0.072<!--/v-->, where the model gives <!--v:model_d2_low_10-->0.30<!--/v-->.
+Near zero field the estimate misses the coherences that the opposite components create, such as the further Λ system of [Fig. 14.4](README.md#a-further-λ-system-near-zero-field). On the D1 line at 20 dB it gives <!--v:guess_d1_low_20-->0.052<!--/v--> in place of <!--v:model_d1_low_20-->0.075<!--/v-->. On the D2 line at 10 dB it gives <!--v:guess_d2_low_10-->0.072<!--/v-->, where the model gives <!--v:model_d2_low_10-->0.30<!--/v-->.
 
 ## B. The angles of the ellipses
 

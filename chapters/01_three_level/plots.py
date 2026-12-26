@@ -43,9 +43,9 @@ PAGES = {"README.md": ("fano", "starts"), "details/MODEL.md": ("parameters",), "
 # the figures that take the place of tables (core.figures and core.pages): their numbers and image names
 FIGURES = dict(starts=(7, "fig7_starts"), benchmark=(1, "figV1_benchmark"), slowest=(2, "figV2_slowest"), truncation=(3, "figV3_truncation"),
                routes=(4, "figV4_routes"))
-ROUTES = (("nodes", "n_10ms", "emission pattern: 16 instead of 8 nodes, ⟨n⟩ after 10 ms"),
-          ("nodes", "n_ss", "emission pattern: 16 instead of 8 nodes, stationary ⟨n⟩"),
-          ("krylov", "n_10ms", "Krylov space: 36 instead of 24 vectors"),
+ROUTES = (("nodes", "n_10ms", "emission pattern: 16 in place of 8 nodes, ⟨n⟩ after 10 ms"),
+          ("nodes", "n_ss", "emission pattern: 16 in place of 8 nodes, stationary ⟨n⟩"),
+          ("krylov", "n_10ms", "Krylov space: 36 in place of 24 vectors"),
           ("krylov", "n_ss", "stationary state: Krylov space at N = %d, not direct at N = %d" % (T.N_BOUND, T.N_STATIONARY)),
           ("dense", "n_10ms", "⟨n⟩(t) against the dense generator at N = 16"))
 
@@ -58,8 +58,8 @@ def optima_and_validations():
 
 def routes(optima, validations):
     """the independent numerical routes at the optimum of each initial temperature, as rows (text, {start: relative change}) of
-    core.figures.changes_figure: the emission pattern on 16 instead of 8 nodes, for <n> after 10 ms and stationary; a Krylov space of 36
-    instead of 24 vectors; the stationary state from the Krylov space at the N of the optimum instead of the direct solution at N = 20; and
+    core.figures.changes_figure: the emission pattern on 16 in place of 8 nodes, for <n> after 10 ms and stationary; a Krylov space of 36
+    in place of 24 vectors; the stationary state from the Krylov space at the N of the optimum in place of the direct solution at N = 20; and
     the largest relative difference of <n>(t) from 0.1 us to 10 ms against the exact diagonalization of the dense generator, both at N = 16"""
     rows = []
     for key, q, text in ROUTES:
@@ -141,9 +141,9 @@ def page_content():
     vblocks, bounds = pages.convergence_blocks(optima, validations, CHAPTER, FIGURES["truncation"][1], FIGURES["routes"][1],
                                                numbers=(FIGURES["truncation"][0], FIGURES["routes"][0]), rows=routes(optima, validations),
                                                routes_text="Four relative changes of the numerical routes. (1) ⟨n⟩ after 10 ms and the stationary ⟨n⟩ "
-                                               "with 16 instead of 8 Gauss–Legendre nodes of the emission pattern. (2) ⟨n⟩ after 10 ms with a "
-                                               "Krylov space of 36 instead of 24 vectors. (3) The stationary ⟨n⟩ from the Krylov space at the N of "
-                                               "the optimum instead of the direct solution at N = 20. (4) The largest relative difference of "
+                                               "with 16 in place of 8 Gauss–Legendre nodes of the emission pattern. (2) ⟨n⟩ after 10 ms with a "
+                                               "Krylov space of 36 in place of 24 vectors. (3) The stationary ⟨n⟩ from the Krylov space at the N of "
+                                               "the optimum in place of the direct solution at N = 20. (4) The largest relative difference of "
                                                "⟨n⟩(t) from 0.1 µs to 10 ms against the exact diagonalization of the dense generator at N = 16",
                                                stationary=True)
     vvalues.update(bounds, start_change=pages.signed(100 * (v["start"]["n_10ms"] / o["n_10ms"] - 1), 1))
@@ -261,7 +261,7 @@ def slowest(sl):
     ax.plot(sl["levels"], sl["W"], **at)
     ax.plot(sl["levels"], sl["W_weak"], **weak)
     for n, w, ww in zip(sl["levels"], sl["W"], sl["W_weak"]):
-        ax.annotate("%.0f" % w, (n, w), textcoords="offset points", xytext=(0, 5), ha="center", va="bottom", fontsize=style.TEXT_MIN_PT)
+        ax.annotate("%.0f" % w, (n, w), textcoords="offset points", xytext=(0, -5), ha="center", va="top", fontsize=style.TEXT_MIN_PT)
         ax.annotate("%.1f" % ww, (n, ww), textcoords="offset points", xytext=(0, -5), ha="center", va="top", fontsize=style.TEXT_MIN_PT)
     ax.set(yscale="log", ylim=(0.3 * min(sl["W_weak"]), 3 * sl["W_closed"]), xlim=(min(sl["levels"]) - 2, max(sl["levels"]) + 2),
            xticks=sl["levels"], xlabel="number of axial levels N", ylabel="slowest decay rate (s$^{-1}$)")

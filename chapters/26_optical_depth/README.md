@@ -6,7 +6,7 @@
 
 The probe and the control enter the fiber from opposite ends. A cloud that absorbs them could therefore cool well only where both are strong. This chapter follows the two beams through clouds of up to <!--v:atoms_most-->3 × 10⁷<!--/v--> atoms and asks how much warmer the last atoms are than the first ones.
 
-The control hardly changes along the cloud. The probe has <!--v:control_over_probe-->57<!--/v--> times fewer photons in the design to build now, and the hot atoms absorb it. At the optical depth of <!--v:depth-->100<!--/v--> that a good memory needs, the last atoms of this design have ⟨n⟩ = <!--v:last_20_d2_tone-->0.031<!--/v--> after 20 ms, against <!--v:first_20_d2_tone-->0.027<!--/v--> for the first ones. The clock pair of the D1 line cools <!--v:more_d1-->6<!--/v--> times more atoms.
+The control hardly changes along the cloud. The probe has <!--v:control_over_probe-->57<!--/v--> times fewer photons in the design to build now, and the hot atoms absorb it. At the optical depth of <!--v:depth-->100<!--/v--> that a good memory needs, the last atoms of this design have ⟨n⟩ = <!--v:last_20_d2_tone-->0.029<!--/v--> after 20 ms, against <!--v:first_20_d2_tone-->0.027<!--/v--> for the first ones. In the light of one EOM the probe of the D1 line cools <!--v:more_d1-->12<!--/v--> times more atoms.
 
 ## The light along the cloud
 
@@ -20,7 +20,7 @@ An atom scatters photons of both beams. The populations of F = 1 and F = 2 are s
 W(\tau, f) = W_\mathrm{p}(\tau) + \frac{W_0(\tau)}{f} \qquad (26.1)
 ```
 
-photons from the light on F = 1, W_p of them from the probe. Clouds with the probe at its power and at a quarter of it give both terms. Eq. (26.1) then returns the photons of a cloud at twice the power within <!--v:photon_check-->5<!--/v--> percent.
+photons from the light on F = 1, W_p of them from the probe. Clouds with the probe at its power and at a quarter of it give both terms. Eq. (26.1) then returns the photons of a cloud at twice the power within <!--v:photon_check-->6<!--/v--> percent.
 
 A cold atom of the design to build now still takes <!--v:rate_d2_tone-->1.4<!--/v--> photons per ms from the probe (Fig. 26.1b). On the D2 line the probe also drives |1,−1⟩ to F′ = 0 and F′ = 1, two transitions that the dark state does not protect. Without them an atom at rest at <!--v:rest_um-->8<!--/v--> µm from the axis takes <!--v:rest_without_d2_tone-->0.68<!--/v--> photons per ms in place of <!--v:rest_all_d2_tone-->1.4<!--/v-->. On the D1 line F′ = 1 lies 817 MHz away. A cold atom of the clock pair takes <!--v:rate_d1-->0.43<!--/v--> photons per ms there, from a probe with <!--v:flux_ratio_d1-->1.9<!--/v--> times the photons.
 
@@ -52,9 +52,9 @@ The probe that has crossed the cold cloud is weaker by the factor
 e^{-N/N_\mathrm{c}}, \qquad N_\mathrm{c} = \frac{\Phi}{w_\mathrm{c}}, \qquad (26.3)
 ```
 
-with w_c the photons that a cold atom takes from it per unit time. N_c is <!--v:Nc_d2_tone-->7.3 × 10⁶<!--/v--> atoms for the design to build now, <!--v:Nc_d2_stretched-->2.6 × 10⁶<!--/v--> for the stretched pair on the D2 line and <!--v:Nc_d1-->4.3 × 10⁷<!--/v--> for the clock pair on the D1 line. Below N_c the whole cloud cools (Fig. 26.3a). Above it the probe never reaches the last atoms.
+with w_c the photons that a cold atom takes from it per unit time. N_c is <!--v:Nc_d2_tone-->7.3 × 10⁶<!--/v--> atoms for the design to build now and <!--v:Nc_d1_tone-->8.5 × 10⁷<!--/v--> for the same light on the D1 line. The stretched pair on the D2 line has <!--v:Nc_d2_stretched-->2.6 × 10⁶<!--/v-->. Below N_c the whole cloud cools (Fig. 26.3a). Above it the probe never reaches the last atoms.
 
-Four measures help. The first is time, since the cold atoms wait in the dark state for the others. In the design to build now <!--v:lost_d2_tone-->3<!--/v--> percent of them leave the trap within 15 ms. The second is a stronger probe. With twice the power at its entry the last atoms of the design to build now reach <!--v:last_double_d2_tone-->0.027<!--/v--> at the optical depth <!--v:depth-->100<!--/v-->, and the first ones <!--v:first_double_d2_tone-->0.027<!--/v-->. The third is a probe from both ends in turn, for which the two beams exchange their roles. It cools about twice as many atoms (Fig. 26.3b).
+Four measures help. The first is time, since the cold atoms wait in the dark state for the others. In the design to build now <!--v:lost_d2_tone-->3<!--/v--> percent of them leave the trap within 15 ms. The second is a stronger probe. With twice the power at its entry the last atoms of the design to build now reach <!--v:last_double_d2_tone-->0.026<!--/v--> at the optical depth <!--v:depth-->100<!--/v-->, and the first ones <!--v:first_double_d2_tone-->0.027<!--/v-->. The third is a probe from both ends in turn, for which the two beams exchange their roles. It cools about twice as many atoms (Fig. 26.3b).
 
 The fourth is a memory on another transition than the cooling. On |1,−1⟩ → |1′,0⟩ of the D2 line the cloud has 4.4 times the optical depth that the probe meets ([chapter 23](../23_density/README.md#the-optical-depth-of-the-cold-cloud)). The optical depth <!--v:depth-->100<!--/v--> then takes <!--v:atoms_strong-->6.3 × 10⁵<!--/v--> atoms, far below N_c, and the collisions in the sites limit the cloud before the probe does.
 

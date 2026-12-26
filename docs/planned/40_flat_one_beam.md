@@ -22,4 +22,4 @@ The base is the model of Part IV, every beam in the LP01 mode. In two cases the 
 
 ## Experimental decision
 
-Which of the two launches is worth shaping, if either. The test is ⟨n⟩ from the sideband asymmetry against the launch of one 795 nm beam, with its profile photographed at the fiber output. The cost is a shaped launch held stable, since a flat top made of several guided modes changes along the fiber.
+Which of the two launches is worth shaping, if either. The test is ⟨n⟩ from the sideband asymmetry against the launch of one 795 nm beam, with its profile photographed at the fiber output. It takes a shaped launch held stable, since a flat top made of several guided modes changes along the fiber.

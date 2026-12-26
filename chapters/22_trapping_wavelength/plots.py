@@ -5,7 +5,7 @@
 Fig. 22.1 (images/fig1_polarizabilities.png): the polarizabilities against the wavelength of the lattice, the shifts of the two lines over the depth, and the power for the depth of
 the design.
 Fig. 22.2 (images/fig2_clouds.png): the four clouds against the wavelength, at the same depth and at the same power.
-Fig. 22.3 (images/fig3_searched.png): the clouds at 852 nm with the settings searched again, at the depth and at the power of the design, and the design for atoms at rest across the core.
+Fig. 22.3 (images/fig3_searched.png): the clouds at 852 nm with the settings optimized again, at the depth and at the power of the design, and the design for atoms at rest across the core.
 Fig. 22.4 (images/fig4_light.png): the photons of the lattice that an atom scatters, and the depth of a lattice of two unequal beams.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
@@ -22,7 +22,7 @@ sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
 from scipy.optimize import brentq                                  # noqa: E402
-from core import clouds, figures, optimize as O, pages, polarizability as PZ, structure, style, trap          # noqa: E402
+from core import clouds, figures, optimize as O, pages, places, polarizability as PZ, structure, style, trap          # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 22
@@ -97,7 +97,7 @@ def clouds_figure(d):
     figures.save(fig, IMAGES, "fig2_clouds", [])
 
 
-CASES = (("1064 nm, 0.5 W", dict(marker="o", mfc="white")), ("852 nm, 0.17 W, settings of 1064 nm", dict(marker="D")), ("852 nm, 0.17 W, searched again", dict(marker="s")),
+CASES = (("1064 nm, 0.5 W", dict(marker="o", mfc="white")), ("852 nm, 0.17 W, settings of 1064 nm", dict(marker="D")), ("852 nm, 0.17 W, optimized again", dict(marker="s")),
          ("852 nm, 0.5 W, the better settings", dict(marker="^")))
 
 
@@ -268,6 +268,7 @@ def page_values(d):
         v.update({"deeper_" + TAG[n]: two(q["n_window"]) for n, q in deep(d).items()})
         tone = next(r["clouds"]["D2 tone"] for r in d["deeper"]["rows"] if "D2 tone" in r["clouds"])
         v.update(block_deep=two(tone["block"]["n_window"]), whole_deep=two(tone["n_window"]))
+    v.update({k: q for k, q in pages.lattice_content(places.top(HERE)).items() if k.startswith("lat_")})          # with the light optimized in each lattice (chapter 28)
     return v
 
 

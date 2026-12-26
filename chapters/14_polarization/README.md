@@ -4,9 +4,9 @@
 [← 13. Optical pumping by a second tone on the EOM](../13_second_drive/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [15. Raman thermometry →](../15_raman_thermometry/README.md)
 <!-- end nav -->
 
-The chapters before this one take every tone as purely σ⁺ or σ⁻ about the field. Real light in the fiber also has a small opposite component. It opens the dark state and lets the pump excite the atoms that it should leave alone. This chapter gives every tone the same extinction ratio, the power of its circular component over that of the opposite one. It then follows the moving clouds of chapters 11 to 13 again, with the power of the pump chosen for each ratio.
+The chapters before this one take every tone as purely σ⁺ or σ⁻ about the field. Real light in the fiber also has a small opposite component. It opens the dark state and lets the pump excite the atoms that it should leave alone. This chapter gives every tone the same extinction ratio, the power of its circular component over that of the opposite one. It then follows the moving clouds of chapters 11 to 13 again, with the power of the pump chosen for each ratio. The last section searches every setting at each ratio, for both pairs of sublevels and for each kind of light.
 
-On the D2 line with the second tone on the EOM ⟨n⟩ rises from <!--v:pol_n_d2_tone_pure-->0.026<!--/v--> with pure light to <!--v:pol_n_d2_tone_20-->0.041<!--/v--> at 20 dB and <!--v:pol_n_d2_tone_10-->0.14<!--/v--> at 10 dB. This design therefore needs about 20 dB at the atoms.
+With the light of the design to build now ⟨n⟩ rises from <!--v:pol_n_d2_tone_pure-->0.026<!--/v--> with pure light to <!--v:pol_n_d2_tone_20-->0.041<!--/v--> at 20 dB and <!--v:pol_n_d2_tone_10-->0.14<!--/v--> at 10 dB. With every setting optimized the three values are <!--v:alike_d2_clock_eom_pure-->0.016<!--/v-->, <!--v:alike_d2_clock_eom_20-->0.023<!--/v--> and <!--v:alike_d2_clock_eom_10-->0.062<!--/v-->. The clock pair therefore needs about 20 dB at the atoms. The stretched pair of the same line reaches <!--v:alike_d2_stretched_eom_10-->0.0089<!--/v--> at 10 dB.
 
 ## The exposure of the dark state
 
@@ -30,7 +30,7 @@ The opposite components also create coherences between further sublevels, which 
 
 *__Fig. 14.2. The pumped clouds at the clock field against the purity of the light.__ ⟨n⟩ averaged between 7 and 10 ms. Each curve holds one power of the pump, as a fraction of that of chapters 12 and 13. The points at the right end hold pure light.*
 
-Too little pump leaves atoms in |1,0⟩ and |1,+1⟩, and too much heats those in |1,−1⟩. On the D2 line the full power stays best down to 20 dB (Fig. 14.2a). At 15 and 10 dB a third of it is better, and ⟨n⟩ is <!--v:pol_n_d2_tone_10-->0.14<!--/v--> at 10 dB instead of <!--v:pol_full_d2_tone_10-->0.23<!--/v-->.
+Too little pump leaves atoms in |1,0⟩ and |1,+1⟩, and too much heats those in |1,−1⟩. On the D2 line the full power stays best down to 20 dB (Fig. 14.2a). At 15 and 10 dB a third of it is better, and ⟨n⟩ is <!--v:pol_n_d2_tone_10-->0.14<!--/v--> at 10 dB in place of <!--v:pol_full_d2_tone_10-->0.23<!--/v-->.
 
 On the D1 line the pump from the 780 nm laser is best at a third of its power from 30 to 20 dB and at a tenth below (Fig. 14.2b). At 20 dB this lowers ⟨n⟩ from <!--v:pol_full_d1_laser_20-->0.053<!--/v--> to <!--v:pol_n_d1_laser_20-->0.038<!--/v-->. A laboratory can thus trade the power of the pump against the purity that it reaches.
 
@@ -38,7 +38,7 @@ On the D1 line the pump from the 780 nm laser is best at a third of its power fr
 
 ![The mean axial occupation of every configuration against the extinction ratio](images/fig3_configurations.png)
 
-*__Fig. 14.3. The configurations of chapters 11 to 13 against the purity of the light.__ Open markers are the clouds without a pump, filled ones those with a pump at the best power of Fig. 14.2.*
+*__Fig. 14.3. The configurations of chapters 11 to 13 against the purity of the light.__ Open markers are the clouds without a pump, filled ones those with a pump at the best power of Fig. 14.2. The other settings are those of pure light.*
 
 On the D2 line the second tone gives the lowest ⟨n⟩ at every ratio (Fig. 14.3a). It gains a factor of <!--v:gain_pure-->2.0<!--/v--> over the better cloud without a pump with pure light, <!--v:gain_20-->1.4<!--/v--> at 20 dB and <!--v:gain_10-->2.0<!--/v--> at 10 dB. Its ⟨n⟩ exceeds that of pure light by 25 percent at <!--v:needed_d2_tone-->24<!--/v--> dB.
 
@@ -64,34 +64,24 @@ At the clock field both resonances are far away, and the factor of <!--v:further
 
 A higher field moves the transitions of the opposite components away from the tones. On the D2 line this gives no gain up to 15 G. At 20 dB ⟨n⟩ is <!--v:f_d2_3-->0.041 ± 0.001<!--/v--> at the clock field and <!--v:f_d2_10-->0.054 ± 0.002<!--/v--> at 10 G. On the D1 line with the 780 nm pump ⟨n⟩ falls from <!--v:f_d1_3-->0.038 ± 0.002<!--/v--> at the clock field to <!--v:f_d1_20-->0.030 ± 0.002<!--/v--> at 20 G.
 
-## The final clouds
+## Every configuration optimized alike
 
-![The final clouds of the three designs with pure light and at 20 dB](images/fig6_final.png)
+![The mean axial occupation of the clock pair and of the stretched pair on both lines and with each light against the extinction ratio, with every setting optimized at each ratio](images/fig6_alike.png)
 
-*__Fig. 14.6. The three designs at 20 dB.__ (a) ⟨n⟩ averaged between 7 and 10 ms, (b) the atoms outside the axial ground level after 10 ms and (c) the atoms lost. The settings are those of the earlier chapters with the best power of the pump (squares) and those of a search at 20 dB (diamonds).*
+*__Fig. 14.6. Every setting optimized at each purity.__ ⟨n⟩ between 7 and 10 ms from 200/30 µK of (a) the clock pair and (b) the stretched pair, on the D2 line (brown) and on the D1 line (black). The light is that of an EOM with two drives, of an AOM for each tone, or of an EOM with one drive and a pump laser at 780 nm.*
 
-At 20 dB the design to build now reaches ⟨n⟩ = <!--v:final_n_d2_tone_held-->(4.1 ± 0.1) × 10⁻²<!--/v-->, against <!--v:final_n_d2_tone_pure-->(2.7 ± 0.1) × 10⁻²<!--/v--> with pure light (Fig. 14.6a). The search at this purity moves its settings little and lowers the power of the pump to <!--v:searched_pump-->74<!--/v--> percent. It reaches <!--v:final_n_d2_tone_searched-->(3.6 ± 0.1) × 10⁻²<!--/v-->. The settings of pure light thus come close to the best ones at this purity.
+The clouds above keep most settings that earlier chapters found for pure light. A laboratory would set its light for the purity that it has. Fig. 14.6 therefore searches every setting at each ratio, in the same way for each configuration ([Appendix E](APPENDIX.md#e-the-common-search)).
 
-On the D1 line the search takes the cloud with the 780 nm pump to <!--v:searched_B-->22<!--/v--> G. The transitions of the opposite components lie further from the tones there, and ⟨n⟩ is <!--v:final_n_d1_laser_searched-->(2.6 ± 0.2) × 10⁻²<!--/v-->. That is close to the <!--v:final_n_d1_laser_pure-->(2.2 ± 0.1) × 10⁻²<!--/v--> of pure light. The cloud without a pump stays near zero field, at <!--v:final_n_d1_searched-->(5.2 ± 0.1) × 10⁻²<!--/v--> against <!--v:final_n_d1_pure-->(1.8 ± 0.1) × 10⁻²<!--/v-->. In real light the long-term design is therefore the coldest of the three.
+The stretched pair of the D2 line bears impure light best (Fig. 14.6b). In the light of an EOM it ends at <!--v:alike_d2_stretched_eom_pure-->0.0073<!--/v--> with pure light and at <!--v:alike_d2_stretched_eom_10-->0.0089<!--/v--> at 10 dB. The clock pair of the same line goes from <!--v:alike_d2_clock_eom_pure-->0.016<!--/v--> to <!--v:alike_d2_clock_eom_10-->0.062<!--/v--> (Fig. 14.6a). An AOM for each tone lowers the clock pair at every ratio, to <!--v:alike_d2_clock_aoms_10-->0.024<!--/v--> at 10 dB.
 
-<details>
-<summary><b>The settings that the search finds at 20 dB (Table 14.1)</b></summary>
+On the D1 line the clock pair bears impure light better than on the D2 line, and the stretched pair bears it worse. In the light of an EOM they go from <!--v:alike_d1_clock_eom_pure-->0.021<!--/v--> and <!--v:alike_d1_stretched_eom_pure-->0.0065<!--/v--> in pure light to <!--v:alike_d1_clock_eom_10-->0.033<!--/v--> and <!--v:alike_d1_stretched_eom_10-->0.024<!--/v--> at 10 dB. A pump laser in place of the second drive leaves the clock pair at <!--v:alike_d1_clock_laser_10-->0.096<!--/v--> there.
 
-<!-- begin searched -->
-| Setting | D2, second EOM tone, pure light | D2, second EOM tone, 20 dB | D1, no pump, pure light | D1, no pump, 20 dB | D1, 780 nm pump, pure light | D1, 780 nm pump, 20 dB |
-|---|---|---|---|---|---|---|
-| magnetic field B | 3.23 G | 2.58 G | 55 mG | 47 mG | 3.23 G | 22.00 G |
-| detuning of the control Δ/2π | 52 MHz | 51 MHz | 38 MHz | 38 MHz | 38 MHz | 45 MHz |
-| probe ratio Ω_p/Ω_c | 0.086 | 0.091 | 0.113 | 0.090 | 0.113 | 0.113 |
-| offset of the narrow resonance ε/2π | +25 kHz | +23 kHz | +82 kHz | +88 kHz | +82 kHz | +82 kHz |
-| two-photon detuning δ_eff/2π | +4 kHz | −17 kHz | +8 kHz | 0 kHz | +8 kHz | −7 kHz |
-| shift of the returned light f_A | −198 MHz | −198 MHz | −956 MHz | −956 MHz | −956 MHz | −956 MHz |
-| pump: detuning on the axis | −4 MHz | −4 MHz | none | none | −4 MHz | −7 MHz |
-| pump: power over that of the earlier chapter | 1.0 | 0.74 | none | none | 1.0 | 0.64 |
-<!-- end searched -->
+At 20 dB the clock pair in the light of the EOM ends lower than in pure light, with <!--v:alike_d1_clock_eom_20-->0.018<!--/v--> in a field of 35 G. Its light uses the impurity. The estimate is <!--v:component_both-->0.013<!--/v--> with both beams at 20 dB, <!--v:component_forward-->0.012<!--/v--> when the forward beam alone has this ratio and <!--v:component_returned-->0.22<!--/v--> with a pure forward beam.
 
-*Table 14.1. The settings of the three designs with pure light and after the search at 20 dB. The power of the pump is relative to that of the earlier chapter.*
+The stretched pair with an AOM for each tone uses the impurity as well. It ends at <!--v:alike_d2_stretched_aoms_10-->0.0097<!--/v--> at 10 dB, below its <!--v:alike_d2_stretched_aoms_15-->0.012<!--/v--> at 15 dB. In pure light the estimate at the settings of 10 dB is <!--v:component_free_10_pure-->2.2<!--/v-->.
 
-</details>
+The experiment does not control the phase between the two circular components. The values are means over two opposite phases. The clouds of one phase alone lie within <!--v:alike_phase_most-->10<!--/v--> percent of them.
+
+Every value holds for one atom in each site. The first page gives the same configurations with [several atoms in a site](../../README.md#cooling-with-one-laser) and light optimized for them.
 
 The derivations behind this chapter are in its [appendix](APPENDIX.md), and its numerical checks in its [validation](VALIDATION.md).

@@ -26,7 +26,7 @@ from matplotlib.lines import Line2D                                # noqa: E402
 from scipy.integrate import trapezoid                              # noqa: E402
 from scipy.optimize import brentq                                  # noqa: E402
 from scipy.special import j0, j1, jn_zeros                         # noqa: E402
-from core import cloud, clouds, constants as C, d1, dressed, figures, modes as M, optimize as O, pages, style, threelevel, trap, tube          # noqa: E402
+from core import cloud, clouds, constants as C, d1, dressed, figures, modes as M, optimize as O, overview, pages, style, threelevel, trap, tube          # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 25
@@ -169,7 +169,7 @@ def rest_figure(d):
     there, old = run.lobe(), clouds.design(name)
     red = style.COLOR["lattice light"]
     cases = (("LP$_{01}$, settings of the design", old, M.Two(), np.linspace(0, 19, 20), dict(color=style.MUTED, ls="-")), ("LP$_{02}$, settings of the design", old, there, np.linspace(0, 8.6, 18), dict(color=red, ls=style.DASHED)),
-             ("LP$_{02}$, settings searched", q["x"], there, np.linspace(0, 8.6, 18), dict(color=red, ls="-")))
+             ("LP$_{02}$, settings optimized", q["x"], there, np.linspace(0, 8.6, 18), dict(color=red, ls="-")))
     for label, x, lattice, r, look in cases:
         ax.plot(lattice.profile(r), [offset(x, v, lattice) for v in r], lw=1.5, label=label, **look)
     ax.axhline(0, color=style.LIGHT, lw=style.FRAME_PT, zorder=0)
@@ -200,16 +200,18 @@ def in_modes(d, name):
 
 
 def clouds_figure(d):
-    rows = [n for n in NAMES if n in d["lobe"]["clouds"]]
+    rows = [(NAMES[n].replace(", clock pair, ", ", ").replace("second EOM tone", "design to build now"), LOOK[n]["color"], in_modes(d, n)) for n in NAMES if n in d["lobe"]["clouds"]]
+    if "later" in d:
+        rows.insert(1, ("D2 line, clock pair, optimized alike", LOOK["D2 tone"]["color"], [d["later"]["study"]["cloud"], d["later"]["lobe"]["cloud"], None]))
     fig, axs = style.figure("two", 5.4, ncols=2, sharey=True, width_ratios=(1.35, 1))
     fig.subplots_adjust(left=0.235, right=0.985, bottom=0.21, top=0.76, wspace=0.08)
-    for y, name in enumerate(rows):
-        for k, (q, (_, look)) in enumerate(zip(in_modes(d, name), CASES)):
+    for y, (_, color, found) in enumerate(rows):
+        for k, (q, (_, look)) in enumerate(zip(found, CASES)):
             if q:
-                at, color = y + 0.22 * (k - 1), LOOK[name]["color"]
+                at = y + 0.22 * (k - 1)
                 axs[0].errorbar([q["n_window"]], [at], xerr=[q["sem_window"]], color=color, ls="none", ms=4.6, elinewidth=0.9, **look)
                 axs[1].plot([100 * q["lost_10ms"]], [at], color=color, ls="none", ms=4.6, **look)
-    figures.row_names(axs[0], range(len(rows)), [NAMES[n].replace(", clock pair, ", ", ") for n in rows])
+    figures.row_names(axs[0], range(len(rows)), [label for label, _, _ in rows])
     axs[0].set(ylim=(len(rows) - 0.45, -0.55), xlabel="⟨n⟩ from 7 to 10 ms", xscale="log")
     axs[0].xaxis.set_major_locator(style.plt.FixedLocator((0.003, 0.005, 0.01, 0.02, 0.05)))
     axs[0].xaxis.set_major_formatter(style.plt.FixedFormatter(["0.003", "0.005", "0.01", "0.02", "0.05"]))
@@ -219,7 +221,7 @@ def clouds_figure(d):
     for ax, letter in zip(axs, "ab"):
         style.panel(ax, letter, x=-0.03, y=1.03)
     fig.legend(handles=[Line2D([], [], color=style.INK, ls="none", ms=4.6, label=label, **look) for label, look in CASES], loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT, columnspacing=1.8)
-    figures.save(fig, IMAGES, "fig4_clouds", [os.path.join(RESULTS, n) for n in ("lobe.json", "light.json")])
+    figures.save(fig, IMAGES, "fig4_clouds", [os.path.join(RESULTS, n + ".json") for n in ("lobe", "light") + ("later",) * ("later" in d)])
 
 
 def launch_figure(d):
@@ -308,6 +310,13 @@ def page_values(d):
                  offset_old="%.0f" % max(offset(old, b, there) for b in inside), offset_new="%.0f" % max(abs(offset(x, b, there)) for b in inside))
     if "held" in d:
         v["old_d2_tone"] = two(d["held"]["n_window"])
+    if "later" in d:                                              # every setting free in both modes
+        one, two_ = (d["later"][k]["cloud"] for k in ("lobe", "study"))
+        v.update(later_lobe=two(one["n_window"]), later_study=two(two_["n_window"]), pm_later_lobe=pages.pm(one["n_window"], one["sem_window"]), pm_later_study=pages.pm(two_["n_window"], two_["sem_window"]),
+                 later_gain="%.1f" % (two_["n_window"] / one["n_window"]), later_lost_lobe="%.1f" % (100 * one["lost_10ms"]), later_lost_study="%.1f" % (100 * two_["lost_10ms"]), later_f_A="%.0f" % abs(d["later"]["lobe"]["x"][4]))
+    alike = overview.alike(os.path.dirname(os.path.dirname(HERE))).get("D1 stretched, EOM")
+    if alike:                                                      # with every setting free in LP01 (chapter 14)
+        v["alike_d1_stretched"] = two(alike[None]["n_window"])
     if "shared" in d:
         few = d["shared"]["rows"][0]
         dense = O.load(os.path.join(os.path.dirname(HERE), "23_density", "results"), "headline.json")
@@ -351,7 +360,7 @@ def settings_block(d):
 
 
 def page_content():
-    d = load("light", "lobe", "held", "shared", "scan", "ring", "admixture", "higher", "plate")
+    d = load("light", "lobe", "later", "held", "shared", "scan", "ring", "admixture", "higher", "plate")
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
@@ -360,7 +369,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("light", "lobe", "held", "shared", "scan", "ring", "admixture", "higher", "plate")
+    d = load("light", "lobe", "later", "held", "shared", "scan", "ring", "admixture", "higher", "plate")
     for name, (draw, needs) in FIGURES.items():
         if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
             draw(d)

@@ -20,7 +20,7 @@ The quick evolution on 28 levels stays within <!--v:v_quick-->4.2<!--/v--> perce
 
 ## B. The searches
 
-At each field of Fig. 11.2 two searches start from the optimum near zero field and from that at high field. A third starts from the settings of the better neighboring field. On the D1 line the first two end within 5 percent of each other at <!--v:agree_d1-->40<!--/v--> of the <!--v:fields-->44<!--/v--> fields, and on the D2 line at <!--v:agree_d2-->7<!--/v-->. Where they differ, the figure keeps the lower value. A point of Fig. 11.2 is therefore the best cooling found, an upper bound of the lowest ⟨n⟩ at that field. These searches hold 16 axial levels, and the values are computed on all of them. All the levels raise ⟨n⟩ by at most <!--v:levels_d2-->8<!--/v--> percent on the D2 line and by up to <!--v:levels_d1-->28<!--/v--> percent on the D1 line at high field, where a few hot atoms sit high in the lattice.
+At each field of Fig. 11.2 two searches start from the optimum near zero field and from that at high field. A third starts from the settings of the better neighboring field. On the D1 line the first two end within 5 percent of each other at <!--v:agree_d1-->40<!--/v--> of the <!--v:fields-->62<!--/v--> fields, and on the D2 line at <!--v:agree_d2-->7<!--/v-->. Where they differ, the figure keeps the lower value. A point of Fig. 11.2 is therefore the best cooling found, an upper bound of the lowest ⟨n⟩ at that field. These searches hold 16 axial levels, and the values are computed on all of them. All the levels raise ⟨n⟩ by at most <!--v:levels_d2-->8<!--/v--> percent on the D2 line and by up to <!--v:levels_d1-->28<!--/v--> percent on the D1 line at high field, where a few hot atoms sit high in the lattice.
 
 The optima of Table 11.1 come from a last search with every setting free. On the D1 line it holds 28 axial levels, and the values are those of the evolution of chapter 7 on all of them. On the D2 line it holds the full tensor light shift on 12 levels, and the values are computed on 28.
 
@@ -54,11 +54,11 @@ The trajectories with the whole tensor term step the ground amplitudes alone ([A
 
 ## E. Fields beyond 50 G
 
-The searches of this chapter hold the field within 50 G. Fig. V11.4 goes on to 65 G. On the axis every other setting is searched again at each field, in the block model. The clouds keep the settings of an optimum, with the tones referred to the transitions at each field. Those of the D2 line add the scattering paths as rates, so that ⟨n⟩ at 30 G differs from Fig. 11.6.
+The searches of this chapter hold the field within 50 G. Fig. V11.4 goes on to 65 G. On the axis every other setting is optimized again at each field, in the block model. The clouds keep the settings of an optimum, with the tones referred to the transitions at each field. Those of the D2 line add the scattering paths as rates, so that ⟨n⟩ at 30 G differs from Fig. 11.6.
 
 ![The mean occupation against the field from 45 to 65 G, on the axis and in the moving clouds](images/figV4_beyond.png)
 
-*__Fig. V11.4. Fields up to <!--v:beyond_max-->65<!--/v--> G.__ (a) One atom on the axis, with the other settings searched again at each field. (b) The moving clouds, each at the settings of an optimum, with the first point at its own field.*
+*__Fig. V11.4. Fields up to <!--v:beyond_max-->65<!--/v--> G.__ (a) One atom on the axis, with the other settings optimized again at each field. (b) The moving clouds, each at the settings of an optimum, with the first point at its own field.*
 
 No cloud gains from a field above 50 G. On the D1 line ⟨n⟩ stays within the statistical errors of its <!--v:beyond_d1-->(2.93 ± 0.14) × 10⁻²<!--/v--> at <!--v:beyond_d1_B-->47.5<!--/v--> G up to <!--v:beyond_max-->65<!--/v--> G. The cloud of the D2 line is coldest at <!--v:beyond_d2_B-->29.7<!--/v--> G, with <!--v:beyond_d2-->(6.01 ± 0.25) × 10⁻²<!--/v-->. At 45 G its ⟨n⟩ is <!--v:beyond_d2_45-->2.0<!--/v--> times higher. The settings that suit one atom on the axis at <!--v:beyond_top_B-->44.9<!--/v--> G do not suit the cloud, whose ⟨n⟩ is <!--v:beyond_top-->5.9<!--/v--> times higher with them.
 

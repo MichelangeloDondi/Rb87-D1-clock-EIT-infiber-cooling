@@ -18,8 +18,8 @@
  "fig5_field": {
   "../results/field.json": "5375b9b6fd153e9c3104d1a1e2cc56816b319b7f49a8ed7e0ae17a0a8cd1394c"
  },
- "fig6_final": {
-  "../results/final.json": "42aa3e403780bf9f5c2aaa5bff77709f8c2d8a0f982f26352a2e1af341c5f6ae"
+ "fig6_alike": {
+  "../results/equal.json": "6b43d9fa6ca4e837b8cd0311c9b2134ceafb70a86b0ec5c9a8fd75efc7ff2f84"
  },
  "figV1_axis": {
   "../results/axis.json": "bdbd10797d6cfb56aa7cd23b7d293348719b1addb92aa0a95524277ba77440c7"

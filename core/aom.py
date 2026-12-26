@@ -1,20 +1,17 @@
-"""Light from acousto-optic modulators alone (chapter 33). One modulator in the gigahertz range takes the light of one laser down and up by half the ground splitting through its orders -1 and +1, in one pass
-for 85Rb and in two for 87Rb. The two arms then stand near the lines of the two ground levels, and a common modulator makes each tone. The laser itself stands far from every line. The light of one arm
-passes the vapor cell, and the lock holds this arm at a hyperfine line or at a crossover resonance.
+"""Light from acousto-optic modulators alone (chapter 33). The laser is locked to a line of the vapor near the lines of one ground level. Modulators in the gigahertz range take a part of its light to the lines of the other
+ground level, and a common modulator makes each tone. layouts() goes through every line and crossover of both isotopes that the laser can be locked to and through every number of passes.
 
-The frequencies are in MHz from the center of the line of 85Rb, on the D1 or the D2 line, for free atoms without field (lines) and for the tones of a design (tones), which hold the light shift of the lattice."""
+The frequencies of the layouts are in MHz from the center of the line of 85Rb, on the D1 or the D2 line, those of lines() from the center of the line of the isotope of config.py. The tones hold the light shift of the lattice."""
 import itertools
 
 import numpy as np
 
 from . import constants as C, structure
 
-COMMON_MHZ, MIDDLE_MHZ = (60.0, 250.0), 110.0          # the drive frequencies of the modulator of one tone, one pass, and the one that the plan prefers, as for the lattice beams
 # of one pass of the modulator of a tone, of the splitting of the laser into two arms and of an arm into two tones, of a fiber coupler with one output in use, and of an injection into a fiber
 TONE_EFFICIENCY, SPLIT, COUPLER, INJECTION = 0.85, 0.5, 0.5, 0.70
 # shifts published with their total efficiency: (drive in MHz, passes, efficiency, reference of the page)
 PUBLISHED = {"two passes": (1500.0, 2, 0.05, 2), "eight passes": (350.0, 8, 0.20, 3), "twelve passes": (350.0, 12, 0.11, 4), "four passes": (400.0, 4, 0.30, 5)}          # the last with sodium light at 589 nm
-PASSES = {"85": 1, "87": 2}             # of each arm through the gigahertz modulator. Light left after k passes: the published efficiency of the two passes to the power k / 2
 
 
 def lines(line):
@@ -35,42 +32,85 @@ def center_THz(line):
     return (C.D1 if line == "D1" else C.D2)["f_Hz"] * 1e-12
 
 
-def arms(tones, passes, line):
-    """the plan for the tones {name: (ground level of its line, frequency)}: the frequency of the laser and of both arms, the drive of the gigahertz modulator and that of every tone with its order. One arm
-    stands at a hyperfine line or a crossover of its ground level, the one that keeps the drives of its two tones nearest to MIDDLE_MHZ and within COMMON_MHZ. The other arm follows from the drive of the gigahertz
-    modulator, so that it can stand where the drives of its own tones are best. lock holds (ground level, excited levels), or None when no line serves"""
-    upper_level = max(F for F, _ in tones.values())
-    groups = {arm: {n: f for n, (F, f) in tones.items() if (F == upper_level) == (arm == "lower")} for arm in ("lower", "upper")}          # the lines of the upper ground level have the lower frequencies
-    level = {"lower": upper_level, "upper": upper_level - 1}
+# the layouts --------------------------------------------------------------------------------------------------------------------------------------------
+# A laser stands at a line of the vapor, or beside it by a modulator in front of the cell. Each of the two ground levels has an arm of light, the laser itself or its light after n passes of gigahertz modulators, and a common
+# modulator in one or two passes takes the arm to each tone. A drive counts only when it stays MARGIN_MHZ inside the range of its modulator at every setting that the tones have to reach.
+CLASSES = {"80": (60.0, 100.0), "110": (85.0, 135.0), "200": (150.0, 250.0)}          # the ranges (MHz) of common modulators by their centers
+FAR_CLASSES = {**CLASSES, "350": (300.0, 400.0)}                   # for the D1 line, whose two excited levels lie 0.8 GHz apart in 87Rb
+GIGAHERTZ_MHZ, MARGIN_MHZ, CELL_MHZ = (1400.0, 1700.0), 8.0, (65.0, 130.0)          # the drives around the published 1.5 GHz, the margin, and the drives of a modulator in front of the vapor cell
 
-    def drives(group, nu):
-        return {n: (1 if f > nu else -1, abs(f - nu)) for n, f in group.items()}
 
-    def worst(d):
-        """how far the drives lie from MIDDLE_MHZ, after any that no common modulator reaches"""
-        return (any(not COMMON_MHZ[0] - 1e-6 <= x <= COMMON_MHZ[1] for _, x in d.values()), max(abs(x - MIDDLE_MHZ) for _, x in d.values()))
-    found = []
-    for arm, group in groups.items():
-        for (F, excited), f in lines(line).items():
-            d = drives(group, f)
-            if F == level[arm] and all(COMMON_MHZ[0] <= x <= COMMON_MHZ[1] for _, x in d.values()):
-                found.append((worst(d), arm, f, (F, excited)))
+def quality(shift, way, classes):
+    """how far the drive of a common modulator stands from the edges of its range, over half the range (1 at the center), for a shift (MHz) made in the way (passes, class), or -inf outside the margin"""
+    passes, name = way
+    a, b = classes[name]
+    d = np.abs(shift) / passes
+    edge = np.minimum(d - a, b - d)
+    return np.where(edge >= MARGIN_MHZ / passes, edge / (0.5 * (b - a)), -np.inf)
 
-    def place(group, signs):
-        """the frequency of an arm whose tones lie at these signs from it, with the drives nearest to MIDDLE_MHZ and, on one side of the arm, none below COMMON_MHZ"""
-        base = [f - s * MIDDLE_MHZ for f, s in zip(group.values(), signs)]
-        nu = 0.5 * (max(base) + min(base))
-        return nu - signs[0] * max(COMMON_MHZ[0] - min(abs(f - nu) for f in group.values()), 0.0) if len(set(signs)) == 1 else nu
-    places = {arm: [place(g, signs) for signs in itertools.product((1, -1), repeat=len(g))] for arm, g in groups.items()}
-    free, lock = {arm: min(places[arm], key=lambda nu: worst(drives(g, nu))) for arm, g in groups.items()}, None
-    if found:
-        _, arm, free[arm], lock = min(found)
-        other, q = "upper" if arm == "lower" else "lower", lines(line)          # of the places that serve the tones of the other arm alike, the one that needs the drive nearest to the ground splitting
-        splitting = q[upper_level - 1, (upper_level - 1,)] - q[upper_level, (upper_level - 1,)]
-        free[other] = min(places[other], key=lambda nu: (worst(drives(groups[other], nu))[0], round(worst(drives(groups[other], nu))[1], 3), abs(abs(nu - free[arm]) - splitting)))
-    d = {**drives(groups["lower"], free["lower"]), **drives(groups["upper"], free["upper"])}
-    return dict(laser=0.5 * (free["lower"] + free["upper"]), lower=free["lower"], upper=free["upper"], drive=(free["upper"] - free["lower"]) / (2 * passes), passes=passes, lock=lock,
-                tones={n: dict(order=s, drive=float(x)) for n, (s, x) in d.items()}, worst=float(worst(d)[1]))
+
+def _arm(L, tones, n, sign, classes):
+    """the best arm of one ground level for the lasers L (an array): its quality, the way of each tone and the drive (MHz) of the gigahertz modulator for each pair. tones holds for each tone the frequencies at every setting
+    of every pair. The ways are the same for all the pairs, while the gigahertz drive follows the pair"""
+    names, ways, pairs = list(tones), [(p, c) for c in classes for p in (1, 2)], len(next(iter(tones.values())))
+    least = lambda name, i, A: np.stack([np.min([quality(f - A, w, classes) for f in tones[name][i]], axis=0) for w in ways])
+    out, chosen, drives = np.full(len(L), -np.inf), np.zeros((len(names), len(L)), int), np.zeros((pairs, len(L)))
+    if n == 0:
+        q = np.stack([np.min([least(m, i, L) for i in range(pairs)], axis=0) for m in names])          # tones x ways x lasers
+        return q.max(axis=1).min(axis=0), q.argmax(axis=1), drives, ways
+    F = np.arange(GIGAHERTZ_MHZ[0], GIGAHERTZ_MHZ[1] + 0.1, 4.0 / n)
+    table = [[least(m, i, L[:, None] + sign * n * F[None]) for i in range(pairs)] for m in names]          # ways x lasers x drives
+    for combo in itertools.product(range(len(ways)), repeat=len(names)):
+        q = [np.min([table[k][i][w] for k, w in enumerate(combo)], axis=0) for i in range(pairs)]
+        best = np.min([v.max(axis=1) for v in q], axis=0)
+        better = best > out
+        out = np.where(better, best, out)
+        chosen[:, better] = np.array(combo)[:, None]
+        for i, v in enumerate(q):
+            drives[i][better] = F[v.argmax(axis=1)][better]
+    return out, chosen, drives, ways
+
+
+def layouts(tones, line, strengths, least=0.25, most_passes=5, classes=CLASSES, allowed=None):
+    """every layout that reaches the tones {name: (arm "lower" or "upper", [the frequencies of each pair])}, in MHz from the center of the line of 85Rb: for each reference line or crossover whose signal in the vapor is at least
+    least (strengths, relative to the strongest one), with and without a modulator in front of the cell and for every number of passes of the gigahertz modulators in each arm the one with the best drives. allowed(L) tells for an
+    array of frequencies where the laser may stand"""
+    from . import vapor
+    lower, upper = ({m: v for m, (arm, v) in tones.items() if arm == side} for side in ("lower", "upper"))
+    out = []
+    for isotope, F, excited, nu in vapor.features(line):
+        strength = strengths["%s %d %s" % (isotope, F, "+".join(map(str, excited)))]
+        if strength < least:
+            continue
+        for cell in (0, 1, 2):                                      # passes of the modulator in front of the cell
+            shifts = np.array([0.0]) if cell == 0 else np.concatenate([s * cell * np.arange(CELL_MHZ[0], CELL_MHZ[1] + 1) for s in (1, -1)])
+            L, arms = nu - shifts, {}
+            for side, group in (("lower", lower), ("upper", upper)):
+                arms[side] = [(n, s) + _arm(L, group, n, s, classes) for n in range(most_passes + 1) for s in ((0,) if n == 0 else (1, -1))]
+                arms[side] = [a for a in arms[side] if np.isfinite(a[2]).any()]
+            for a, b in itertools.product(arms["lower"], arms["upper"]):
+                q = np.minimum(a[2], b[2]) if allowed is None else np.where(allowed(L), np.minimum(a[2], b[2]), -np.inf)
+                if not np.isfinite(q).any():
+                    continue
+                i = int(np.argmax(q))
+                ways = {m: a[5][k] for m, k in zip(lower, a[3][:, i])}
+                ways.update({m: b[5][k] for m, k in zip(upper, b[3][:, i])})
+                out.append(dict(isotope=isotope, F=F, excited=list(excited), strength=strength, cell_passes=cell, cell_MHz=float(shifts[i]), laser=float(L[i]), quality=float(q[i]), ways={m: [w[0], w[1]] for m, w in ways.items()},
+                                lower=dict(passes=a[0], sign=a[1], drives=[float(d) for d in a[4][:, i]]), upper=dict(passes=b[0], sign=b[1], drives=[float(d) for d in b[4][:, i]]),
+                                gigahertz_passes=a[0] + b[0], modulators=len(tones) + (cell > 0) + (a[0] + 1) // 2 + (b[0] + 1) // 2))
+    return sorted(out, key=lambda q: (q["modulators"], q["gigahertz_passes"], sum(w[0] for w in q["ways"].values()), -q["quality"]))
+
+
+def built(layout, pair, tones, levels):
+    """the plan of one pair in a layout: the laser and its line, both arms and the drive, the passes and the order of the modulator of every tone. tones holds {name: frequency} at the settings of the pair, and levels the arm of
+    each tone"""
+    at = {side: layout["laser"] + layout[side]["sign"] * layout[side]["passes"] * layout[side]["drives"][pair] for side in ("lower", "upper")}
+    out = {}
+    for name, f in tones.items():
+        shift, passes = f - at[levels[name]], layout["ways"][name][0]
+        out[name] = dict(arm=levels[name], order=1 if shift > 0 else -1, passes=passes, drive=float(abs(shift) / passes), kind=layout["ways"][name][1], MHz=float(f))
+    return dict(laser=layout["laser"], lock=[layout["isotope"], layout["F"], layout["excited"]], cell_passes=layout["cell_passes"], cell_MHz=layout["cell_MHz"], lower=at["lower"], upper=at["upper"],
+                gigahertz={side: dict(passes=layout[side]["passes"], sign=layout[side]["sign"], drive=layout[side]["drives"][pair]) for side in ("lower", "upper")}, modulators=layout["modulators"], quality=layout["quality"], tones=out)
 
 
 def left(passes):
@@ -80,9 +120,10 @@ def left(passes):
 
 
 def noise_dB(plan):
-    """the phase noise between the probe and the control over that of one synthesizer (dB), when every modulator has a synthesizer of its own: the sum of the squares of the passes that each drive acts in.
-    The arms share one drive, with opposite signs"""
-    return float(10 * np.log10((2 * plan["passes"]) ** 2 + 2))
+    """the phase noise between the probe and the control over that of one synthesizer (dB), when the modulators of the tones have synthesizers of their own and one source drives the gigahertz passes: the sum of the squares of
+    the passes that each drive acts in"""
+    giga = sum(a["sign"] * a["passes"] * (1 if side == "upper" else -1) for side, a in plan["gigahertz"].items())
+    return float(10 * np.log10(giga ** 2 + plan["tones"]["probe"]["passes"] ** 2 + plan["tones"]["control"]["passes"] ** 2))
 
 
 def scattered_per_s(ratio, bright_kHz, noise_dBc):
@@ -91,15 +132,11 @@ def scattered_per_s(ratio, bright_kHz, noise_dBc):
     return float(ratio ** 2 * (2e3 * np.pi * bright_kHz) ** 2 * 10 ** (noise_dBc / 10))
 
 
-def after_arm_W(arm_W):
-    """the power of one tone in the hollow-core fiber from that of its arm: the splitting into two tones, the modulator of the tone, the coupler and the injections into the single-mode and into the
-    hollow-core fiber"""
-    return arm_W * SPLIT * TONE_EFFICIENCY * INJECTION * COUPLER * INJECTION
-
-
-def at_hand_W(laser_W, isotope):
-    """the power that a tone can have in the hollow-core fiber, from half of the laser in each arm"""
-    return after_arm_W(laser_W * SPLIT * left(PASSES[isotope]))
+def at_hand_W(laser_W, plan, name):
+    """the power that a tone of the plan can have in the hollow-core fiber: half of the laser goes to each arm and half of the arm to each tone. Then come the passes of its modulators, the coupler and the injections into the
+    single-mode and into the hollow-core fiber"""
+    tone = plan["tones"][name]
+    return laser_W * SPLIT * left(plan["gigahertz"][tone["arm"]]["passes"]) * SPLIT * TONE_EFFICIENCY ** tone["passes"] * INJECTION * COUPLER * INJECTION
 
 
 def power_W(line, rabi0_MHz):

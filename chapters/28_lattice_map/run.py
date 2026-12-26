@@ -1,13 +1,22 @@
 """The computations of chapter 28. Each stage writes a file in results/, which plots.py and checks.py read:
 
+    python run.py optima        results/optima.json    the lowest estimate of every configuration of core.optima in each lattice of the curves, with its settings
+    python run.py polish        results/optima.json    further searches at 1064 nm, from the best settings of all the lattices
+    python run.py chart         results/optima.json    the further lattices of the map of both pairs in the light of an EOM
+    python run.py equal         results/equal.json     the clouds at these settings
+    python run.py held          results/held.json      the clouds of the study in other lattices, while every tone keeps its frequency and its power
+    python run.py design        results/held.json      the same for the design to build now, at its settings of chapter 13
+    python run.py pulses        results/pulses.json    the Raman pulses of chapter 36 in the same lattices, searched and held
+    python run.py causes        results/causes.json    the estimate with the tones held, when only the axial frequency or only the lines follow the depth
     python run.py photons       results/photons.json   the four clouds of core.clouds at 1064 nm and at 852 nm, with the photons of the lattice at their rate and many times more often
     python run.py numerics      results/numerics.json  the two designs of the D2 line with the radii and the time step of this chapter and with those of the others
-    python run.py anchors       results/anchors.json   the settings of the four clouds searched in the lattices of ANCHORS
-    python run.py lattices      results/lattices.json  the clouds in every lattice of the map, with the settings between those of the anchors and with those of the nearest one
-    python run.py shifts        results/shifts.json    the two clouds of the D2 line at 1064 nm without the mixing of its excited sublevels by the lattice light, and with the light shifts of 900 nm
+    python run.py anchors       results/anchors.json   the settings of these four clouds searched with trajectories in the lattices of ANCHORS
+    python run.py lattices      results/lattices.json  the clouds of these four in every lattice of a map, with the settings between those of the anchors and with those of the nearest one
+    python run.py scalar        results/scalar.json    the clock pair of the D2 line with the light optimized again at each depth at 1064 nm, without the tensor part of the light shift of 5P3/2
+    python run.py spread        results/spread.json    three schemes at two depths from clouds that fill the core as at the other depth, with the light optimized for them
     python run.py longer        results/longer.json    the clouds that still cool after 10 ms, for 50 ms
     python run.py carried       results/carried.json   the atoms that the transport of chapter 20 brings into the core in some of the lattices
-    python run.py headline      results/headline.json  the clouds that the first page quotes
+    python run.py headline      results/headline.json  the cloud that the first page quotes
 
 A cloud in a lattice is one job of core.lattices.farm, on one core. The atoms start at 200/30 uK, or at the temperatures that START_UK names, for which the files carry them in their names.
 Every search and every cloud is stored in units/ and read back by a run that was stopped. A stage runs for one cloud as lattices:D2_tone. RUN_WORKERS sets the number of processes
@@ -181,6 +190,300 @@ def case():
     print(json.dumps(out))
 
 
+# every configuration with the same freedom ---------------------------------------------------------------------------------------------------------------
+CONFIGURATIONS = ("D2 clock, EOM", "D2 stretched, EOM", "D2 clock, AOMs", "D2 stretched, AOMs", "D1 clock, EOM", "D1 stretched, EOM")
+CURVE_W = (0.125, 0.18, 0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0)      # W per beam at 1064 nm
+MAP_NM, MAP_UK = (810.0, 830.0, 852.0, 900.0, 976.0), (190.0, 380.0, 760.0, 1520.0)          # the further lattices of the two pairs in the light of the EOM
+SAME_UK_NM = (810.0, 830.0, 852.0, 876.0, 900.0, 940.0, 976.0, 1020.0)          # at the depth of the study
+HELD = (0.6, 0.7, 0.8, 0.9, 1.1, 1.2, 1.35, 1.5)                   # the depth over that of the study, with the tones held
+PROCESSES = int(os.environ.get("RUN_PROCESSES", "8"))              # of one search
+CLOUDS_EACH = lambda name, curve=True: (12 if "stretched" in name else 6) // (1 if curve else 2)          # the clouds of one point of a curve, and of one point of the map alone. A few hot atoms carry much of <n> of a stretched pair, so that
+                                                                   # its coldest clouds of 1100 atoms scatter by a quarter
+
+
+def power_for(nm, uK):
+    """the power (W per beam) that gives a lattice at nm the depth uK"""
+    return float("%.4g" % (STUDY_W * uK / depth_uK(nm, STUDY_W)))
+
+
+def lattices_of(name, whole=True):
+    """(wavelength, power) of every lattice of a configuration: the curves over the power and the wavelength, and for the two pairs in the light of the EOM the further points of the map"""
+    out = [(STUDY_NM, W) for W in CURVE_W] + [(nm, power_for(nm, depth_uK(STUDY_NM, STUDY_W))) for nm in SAME_UK_NM]
+    if whole and name in CONFIGURATIONS[:2]:
+        out += [(nm, power_for(nm, uK)) for nm in MAP_NM for uK in MAP_UK]
+    return out
+
+
+def equal_case():
+    """one job of the stages optima, equal and held: a search with PROCESSES processes, or one cloud"""
+    from multiprocessing import Pool
+    from core import level_rates as LR, optima as OP
+    q = lattices.case()
+    name, here = q["name"], "%s_%g_%g" % (q["name"].replace(", ", "_").replace(" ", "_"), config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W)
+    out = dict(name=q.get("label", name), wavelength_nm=config.TRAP_WAVELENGTH_NM, power_W=config.TRAP_POWER_W, depth_uK=float(trap.depth_uK()), axial_kHz=float(trap.axial_frequency_kHz()), followed=float(cloud.left_out("default")["kept"]))
+    if q["kind"] == "optimum":
+        def compute():
+            LR.orbits("default", OP.FINE["count"])                 # once, before the processes read it
+            with Pool(PROCESSES) as pool:
+                return OP.search(name, q["starts"], pool, best=q["best"], known=q["turn"] % 10 > 0)
+        out.update(keep.unit(UNITS, "optimum_%s_%d" % (here, q["turn"]), [q["starts"], q["best"]], compute))
+        print("%-20s %5g nm %6.4g W %5.0f uK turn %d: %.4f from" % (name, config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W, trap.depth_uK(), q["turn"], out["n"]), [None if v is None else round(v, 4) for v in out["starts"]],
+              np.round(out["y"], 2).tolist(), flush=True)
+    else:
+        out.update(k=q["k"], held=q["tones"] is not None, **OP.cloud(UNITS, "%s_%s_%d" % (q["part"], here, q["k"]), name, q["y"], q["k"], tones=q["tones"], photons=1.0, numerics=COARSE))
+    print(json.dumps(out))
+
+
+def chart(names=CONFIGURATIONS[:2]):
+    """the stage optima for the further lattices of the map"""
+    optima(names, True)
+
+
+def optima(names=CONFIGURATIONS, whole=False):
+    """the lowest estimate of every configuration in each of its lattices: from the settings of the study moved to the lattice, then from those of the neighboring lattices, until no search gains"""
+    from core import optima as OP
+    file, found, study = os.path.join(RESULTS, "optima.json"), {}, depth_uK(STUDY_NM, STUDY_W)
+    if os.path.exists(file):
+        found = {tuple(k.split("|")): v for k, v in O.load(RESULTS, "optima.json")["rows"].items()}
+    key = lambda name, nm, W: (name, "%g" % nm, "%g" % W)
+    grow = lambda a, b: np.sqrt(depth_uK(*b) / depth_uK(*a)) * a[0] / b[0]          # of the axial frequency from the lattice a to b
+    workers = max(1, WORKERS // PROCESSES)
+    for turn in range(4):
+        jobs = []
+        for name in names:
+            for at in lattices_of(name, whole):
+                mine = found.get(key(name, *at))
+                if turn == 0 and mine and whole:                   # a point of the curves
+                    continue
+                if turn == 0:
+                    starts = [OP.moved(name, y, grow((STUDY_NM, STUDY_W), at)) for y in OP.KNOWN[name]]
+                    if mine:
+                        starts = [mine["y"]] + starts
+                else:
+                    others = sorted((b for b in lattices_of(name, whole) if b != at and key(name, *b) in found), key=lambda b: abs(np.log(depth_uK(*b) / depth_uK(*at))) + 4 * abs(np.log(b[0] / at[0])))[:4]
+                    starts = [mine["y"]] + [OP.moved(name, found[key(name, *b)]["y"], grow(b, at)) for b in others]
+                jobs.append((at[0], at[1], START, dict(kind="optimum", name=name, starts=starts, best=1, turn=turn + 10 * whole)))
+        gained = 0
+        for job, r in zip(jobs, lattices.farm(__file__, jobs, workers, "equal_case")):
+            k = key(job[3]["name"], job[0], job[1])
+            if k not in found or r["n"] < 0.99 * found[k]["n"]:
+                gained += k in found
+                found[k] = {q: r[q] for q in ("name", "wavelength_nm", "power_W", "depth_uK", "axial_kHz", "y", "n")}
+        O.save(RESULTS, "optima.json", dict(names={n: OP.box(n)[0] for n in CONFIGURATIONS}, rows={"|".join(k): v for k, v in found.items()}))
+        print("turn %d: %d of %d searches gained" % (turn, gained, len(jobs)), flush=True)
+        if turn and not gained:
+            break
+
+
+DESCENTS = (5, 3, 2)                                               # of the stage polish: the descents of a search in each turn
+
+
+def polish(names=CONFIGURATIONS):
+    """a wider search at every depth at 1064 nm, since the searches of neighboring lattices can end in different families of settings: descents from the best of the settings of all the lattices of the configuration, moved to the
+    lattice or as they are. A further turn follows for the configurations in which a search gained"""
+    from core import optima as OP
+    rows, again = O.load(RESULTS, "optima.json")["rows"], list(names)
+    grow = lambda a, b: np.sqrt(depth_uK(*b) / depth_uK(*a)) * a[0] / b[0]
+    for turn, best in enumerate(DESCENTS):
+        jobs = []
+        for name in again:
+            mine = [q for q in rows.values() if q["name"] == name]
+            for W in CURVE_W:
+                at, here = (STUDY_NM, W), rows["%s|%g|%g" % (name, STUDY_NM, W)]
+                others = [q for q in mine if q is not here]
+                starts = [here["y"]] + [OP.moved(name, q["y"], grow((q["wavelength_nm"], q["power_W"]), at)) for q in others] + [q["y"] for q in others]
+                jobs.append((*at, START, dict(kind="optimum", name=name, starts=starts, best=best, turn=100 + 10 * turn)))
+        gained = {}
+        for job, r in zip(jobs, lattices.farm(__file__, jobs, max(1, WORKERS // PROCESSES), "equal_case")):
+            k = "%s|%g|%g" % (r["name"], r["wavelength_nm"], r["power_W"])
+            if r["n"] < 0.99 * rows[k]["n"]:
+                gained[r["name"]] = gained.get(r["name"], 0) + 1
+                print("%s: %.4f in place of %.4f" % (k, r["n"], rows[k]["n"]), flush=True)
+                rows[k] = {q: r[q] for q in ("name", "wavelength_nm", "power_W", "depth_uK", "axial_kHz", "y", "n")}
+        O.save(RESULTS, "optima.json", dict(names={n: OP.box(n)[0] for n in CONFIGURATIONS}, rows=rows))
+        print("polish %d: %d of %d searches gained" % (turn, sum(gained.values()), len(jobs)), gained, flush=True)
+        again = [n for n in again if n in gained]
+        if not again:
+            break
+
+
+def equal(names=CONFIGURATIONS):
+    """the moving clouds at the settings of the stage optima, with the photons of the lattice"""
+    rows = [q for q in O.load(RESULTS, "optima.json")["rows"].values() if q["name"] in names]
+    curve = lambda q: q["wavelength_nm"] == STUDY_NM or abs(q["depth_uK"] / depth_uK(STUDY_NM, STUDY_W) - 1) < 0.01
+    jobs = [(q["wavelength_nm"], q["power_W"], START, dict(kind="cloud", part="equal", name=q["name"], y=q["y"], k=k, tones=None)) for q in rows for k in range(CLOUDS_EACH(q["name"], curve(q)))]
+    gather("equal.json", jobs, lattices.farm(__file__, jobs, WORKERS, "equal_case"))
+
+
+APART = (0.8, 1.25)                                                # of the stage causes: the depths over that of the study
+
+
+def cause_case():
+    """the estimate of one scheme with its tones held in the lattice of this process, whose lines may shift as in a lattice of another depth (core.lattices.lines_as)"""
+    from core import optima as OP
+    q = lattices.case()
+    if q["name"] in PULSES:
+        from dataclasses import replace
+        from core import free as F, raman_cooling as RC, raman_schemes as RS
+        scheme, c = PULSES[q["name"]], F.Condition("default")
+        pumps = RS.light(scheme, q["x"], c)
+        pumps = [replace(t, detuning_MHz=float(f - g)) for t, f, g in zip(pumps, q["MHz"], pumping_MHz(scheme, pumps))]
+        pulse = RS.pulse(scheme, q["x"], c, 0.0)
+        with RS.tilted(scheme) as field:
+            e = RC.Estimate("default", RS.LEVELS["default"], field, home=RS.SCHEMES[scheme]["pair"][0], other=RS.SCHEMES[scheme]["pair"][1])
+            n = float(np.mean(e(pumps, pulse, q["x"][3], (7e3, 8.5e3, 1e4), **RS.beams(pulse))[0]))
+    else:
+        n = OP.frozen_estimate((q["name"], q["y"], q["tones"]))
+    print(json.dumps(dict(name=q["name"], case=q["case"], factor=q["factor"], n=n)))
+
+
+def causes():
+    """why a change of the depth heats: the estimate of every scheme with its tones held, in a weaker and in a deeper lattice, with both the axial frequency and the light shifts of the lines changed, and with either of them alone"""
+    from core import free as F, optima as OP, raman_schemes as RS
+    rows, jobs = O.load(RESULTS, "optima.json")["rows"], []
+    pulsed = {r["name"]: r["x"] for r in O.load(RESULTS, "pulses.json")["rows"] if (r["held"], r["wavelength_nm"], r["power_W"]) == (False, STUDY_NM, STUDY_W)} if os.path.exists(os.path.join(RESULTS, "pulses.json")) else {}
+    for name in CONFIGURATIONS + tuple(pulsed):
+        if name in PULSES:
+            pumps = RS.light(PULSES[name], pulsed[name], F.Condition("default"))
+            light = dict(x=pulsed[name], MHz=[f + t.detuning_MHz for f, t in zip(pumping_MHz(PULSES[name], pumps), pumps)])
+        else:
+            y = rows["%s|%g|%g" % (name, STUDY_NM, STUDY_W)]["y"]
+            light = dict(y=y, tones=OP.frozen(name, y))
+        jobs.append((STUDY_NM, STUDY_W, START, dict(light, name=name, case="none", factor=1.0)))
+        for f in APART:
+            deeper = float("%.4g" % (STUDY_W * f))
+            jobs += [(STUDY_NM, deeper, START, dict(light, name=name, case="both", factor=f)), (STUDY_NM, deeper, START, dict(light, name=name, case="frequency", factor=f, lines=1 / f)),
+                     (STUDY_NM, STUDY_W, START, dict(light, name=name, case="lines", factor=f, lines=f))]
+    got = lattices.farm(__file__, jobs, WORKERS, "cause_case")
+    for name in dict.fromkeys(q["name"] for q in got):
+        print(name, {"%s %g" % (q["case"], q["factor"]): round(q["n"], 5) for q in got if q["name"] == name}, flush=True)
+    O.save(RESULTS, "causes.json", dict(rows=got))
+
+
+def gather(file, jobs, got):
+    """the mean of the clouds of each point, written to results/file beside the points of other configurations"""
+    points, out = {}, []
+    for job, r in zip(jobs, got):
+        points.setdefault((r["name"], job[0], job[1]), []).append(r)
+    for (name, nm, W), c in points.items():
+        n, e = (np.array([v[k] for v in c]) for k in ("n_window", "sem_window"))
+        out.append(dict({k: c[0][k] for k in ("name", "wavelength_nm", "power_W", "depth_uK", "axial_kHz", "followed", "held", "times_us")}, n_window=float(n.mean()), sem_window=float(max(np.sqrt(np.mean(e ** 2) / len(e)), n.std(ddof=1) / np.sqrt(len(n)) if len(n) > 2 else 0.0)),
+                        **{k: float(np.mean([v[k] for v in c])) for k in ("n_10ms", "lost_10ms", "P0", "photons", "home")}, n_t=np.mean([v["n_t"] for v in c], axis=0).tolist()))
+        print("%-20s %5g nm %6.4g W %5.0f uK %s %.4f +- %.4f, lost %.3f" % (name, nm, W, c[0]["depth_uK"], "held" if c[0]["held"] else "searched", out[-1]["n_window"], out[-1]["sem_window"], out[-1]["lost_10ms"]), flush=True)
+    before = O.load(RESULTS, file)["rows"] if os.path.exists(os.path.join(RESULTS, file)) else []
+    O.save(RESULTS, file, dict(rows=[q for q in before if q["name"] not in {p[0] for p in points}] + out))
+
+
+def held(names=CONFIGURATIONS):
+    """the clouds of the study in weaker and deeper lattices at 1064 nm and in lattices of other wavelengths at the same depth, while every tone keeps its frequency and its power"""
+    from core import optima as OP
+    rows, jobs = O.load(RESULTS, "optima.json")["rows"], []
+    for name in names:
+        y = rows["%s|%g|%g" % (name, STUDY_NM, STUDY_W)]["y"]
+        tones = OP.frozen(name, y)
+        for at in [(STUDY_NM, float("%.4g" % (STUDY_W * f))) for f in HELD] + [(nm, power_for(nm, depth_uK(STUDY_NM, STUDY_W))) for nm in SAME_UK_NM]:
+            jobs += [(at[0], at[1], START, dict(kind="cloud", part="held", name=name, y=y, k=k, tones=tones)) for k in range(CLOUDS_EACH(name))]
+    gather("held.json", jobs, lattices.farm(__file__, jobs, WORKERS, "equal_case"))
+
+
+DESIGN = "the design to build now"
+
+
+def design_jobs():
+    """the clouds of the design to build now at its settings of chapter 13, with every tone held, at the depths of the stage held and at that of the study"""
+    from core import optima as OP
+    y = np.delete(CL.design("D2 tone"), 5).tolist()                # without the returned fraction
+    tones = OP.frozen(CONFIGURATIONS[0], y)
+    return [(STUDY_NM, float("%.4g" % (STUDY_W * f)), START, dict(kind="cloud", part="design", label=DESIGN, name=CONFIGURATIONS[0], y=y, k=k, tones=tones)) for f in sorted(HELD + (1.0,)) for k in range(CLOUDS_EACH(DESIGN))]
+
+
+def design():
+    jobs = design_jobs()
+    gather("held.json", jobs, lattices.farm(__file__, jobs, WORKERS, "equal_case"))
+
+
+# Raman pulses in the same lattices ---------------------------------------------------------------------------------------------------------------------
+PULSES = {"pulses, |1,-1>": "end", "pulses, |1,0>": "m = 0"}      # the schemes of chapter 36 by the names of this chapter
+
+
+def pumping_MHz(scheme, pumps):
+    """the frequencies of the pumping tones: the mean resonance on the axis of this lattice from the free atom, and the detuning"""
+    from core import d1, raman_cooling as RC, raman_schemes as RS
+    with RS.tilted(scheme) as field:
+        return [float(np.mean(t.resonances(d1.Structure(field, trap.depth_MHz(), np.radians(RC.TILT_DEG), t.line, RC.TENSOR[t.line])))) for t in pumps]
+
+
+def raman_case():
+    """one job of the stage pulses: a search of the settings in the lattice of this process with its clouds, or one cloud with the pulses and the pumping tones held as in the lattice of the study"""
+    from dataclasses import replace
+    from multiprocessing import Pool
+    from core import free as F, optima as OP, raman_cooling as RC, raman_schemes as RS
+    q = lattices.case()
+    scheme, grow, c = PULSES[q["name"]], trap.axial_frequency_kHz() / STUDY_KHZ, F.Condition("default")
+    RS.LEVELS["default"], RS.LOWER[0], RS.UPPER[0] = OP.levels(), RS.LOWER[0] * min(1.0, grow), RS.UPPER[0] * max(1.0, grow)          # the sidebands follow the axial frequency
+    here = "%s_%g_%g" % (scheme.replace(" ", "").replace("=", ""), config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W)
+    unit = lambda part, inputs, compute: keep.unit(UNITS, "raman_%s_%s_%s" % (here, q["part"], part), [config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W, RS.LEVELS["default"], inputs], compute)
+    out = dict(name=q["name"], held=q["part"] == "held", wavelength_nm=config.TRAP_WAVELENGTH_NM, power_W=config.TRAP_POWER_W, depth_uK=float(trap.depth_uK()), axial_kHz=float(trap.axial_frequency_kHz()))
+    if q["part"] == "held":
+        def compute():
+            pumps = RS.light(scheme, q["x"], c)
+            pumps = [replace(t, detuning_MHz=float(f - g)) for t, f, g in zip(pumps, q["MHz"], pumping_MHz(scheme, pumps))]
+            with RS.tilted(scheme) as field:
+                pulse = RS.pulse(scheme, q["x"], c, 0.0)
+                core = RC.Core(field, pumps, (pulse,), *RS.SCHEMES[scheme]["pair"], levels=RS.LEVELS["default"], **RS.beams(pulse))
+            s = RC.evaluate(core, [("pulse", 0), ("pump", q["x"][3])], RS.COUNT, "%s %d" % (CAMPAIGN, q["k"]), "default", seed=5 + q["k"])
+            return {k: s[k] for k in ("n_window", "lost_10ms", "P0", "photons", "home")}
+        out.update(k=q["k"], **unit("cloud_%d" % q["k"], [q["x"], q["MHz"], RS.COUNT, RC.SAMPLED], compute))
+    else:
+        with Pool(PROCESSES) as pool:
+            out.update(RS.searched(pool, unit, scheme, c, q["x"], True))
+        print("%-16s %5g nm %6.4g W %5.0f uK %s: %.5f, the clouds %.5f +- %.5f" % (q["name"], config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W, trap.depth_uK(), q["part"], out["estimate"], out["n_window"], out["sem_window"]),
+              np.round(out["x"], 2).tolist(), flush=True)
+    print(json.dumps(out))
+
+
+def pulses(names=tuple(PULSES)):
+    """the Raman pulses of chapter 36 on both pairs: searched in every lattice of the curves, again from the settings of the neighboring lattices, and held as in the lattice of the study"""
+    from core import free as F, raman_schemes as RS
+    study, rows, jobs = O.load(os.path.join(os.path.dirname(HERE), "36_raman_cooling", "results"), "pairs.json")["87"], [], []
+    grow = lambda a, b: np.sqrt(depth_uK(*b) / depth_uK(*a)) * a[0] / b[0]          # of the axial frequency from the lattice a to b
+    places = [at for at in lattices_of("", False)]
+    moved = lambda x, a, b: [x[0] * grow(a, b)] + list(x[1:])
+    found = {(name, *at): dict(x=moved(study[PULSES[name]][0]["x"], (STUDY_NM, STUDY_W), at), n_window=np.inf) for name in names for at in places}
+    for turn in range(2):
+        jobs = []
+        for name in names:
+            for at in places:
+                near = sorted((b for b in places if b != at), key=lambda b: abs(np.log(depth_uK(*b) / depth_uK(*at))) + 4 * abs(np.log(b[0] / at[0])))[:3] if turn else []
+                best = min([at] + near, key=lambda b: found[(name, *b)]["n_window"])
+                if turn and best == at:
+                    continue
+                jobs.append((at[0], at[1], START, dict(name=name, part="turn%d" % turn, x=moved(found[(name, *best)]["x"], best, at))))
+        for job, r in zip(jobs, lattices.farm(__file__, jobs, max(1, WORKERS // PROCESSES), "raman_case")):
+            k = (job[3]["name"], job[0], job[1])
+            if r["n_window"] < found[k]["n_window"]:
+                found[k] = r
+        rows = [q for q in found.values() if "held" in q]
+        O.save(RESULTS, "pulses.json", dict(names=RS.NAMES + ["detuning of the pumping light (MHz)"], rows=rows))
+        print("pulses, turn %d: %d searches" % (turn, len(jobs)), flush=True)
+    jobs = []
+    for name in names:
+        x = found[(name, STUDY_NM, STUDY_W)]["x"]
+        pumps = RS.light(PULSES[name], x, F.Condition("default"))
+        MHz = [f + t.detuning_MHz for f, t in zip(pumping_MHz(PULSES[name], pumps), pumps)]
+        for at in [(STUDY_NM, float("%.4g" % (STUDY_W * f))) for f in HELD] + [(nm, power_for(nm, depth_uK(STUDY_NM, STUDY_W))) for nm in SAME_UK_NM]:
+            jobs += [(at[0], at[1], START, dict(name=name, part="held", x=x, MHz=MHz, k=k)) for k in range(RS.CLOUDS[1])]
+    points = {}
+    for job, r in zip(jobs, lattices.farm(__file__, jobs, WORKERS, "raman_case")):
+        points.setdefault((r["name"], job[0], job[1]), []).append(r)
+    for c in points.values():
+        n = np.array([v["n_window"] for v in c])
+        rows.append(dict({k: c[0][k] for k in ("name", "held", "wavelength_nm", "power_W", "depth_uK", "axial_kHz")}, n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n))),
+                         **{k: float(np.mean([v[k] for v in c])) for k in ("lost_10ms", "P0", "photons", "home")}))
+        print("%-16s %5g nm %6.4g W held: %.5f +- %.5f" % (rows[-1]["name"], rows[-1]["wavelength_nm"], rows[-1]["power_W"], rows[-1]["n_window"], rows[-1]["sem_window"]), flush=True)
+    O.save(RESULTS, "pulses.json", dict(names=RS.NAMES + ["detuning of the pumping light (MHz)"], rows=rows))
+
+
 # the stages ----------------------------------------------------------------------------------------------------------------------------------------
 def save(file, out):
     """writes the clouds out into results/file beside those that this run did not compute"""
@@ -285,19 +588,51 @@ def steps_and_radii():
     O.save(RESULTS, "numerics.json", dict(clouds=[dict(q, fine=job[3]["fine"]) for q, job in zip(lattices.farm(__file__, jobs, WORKERS), jobs)]))
 
 
-SHIFTED_W, SHIFTED_NM = (0.5, 1.0, 2.0), 900.0                      # of the stage shifts: the powers at 1064 nm, and the wavelength whose light shifts these lattices take
+SCALAR_W = CURVE_W[2:]                                             # of the stage scalar: the powers at 1064 nm
 
 
-def shifts():
-    """the two clouds of the D2 line in lattices at 1064 nm, with the settings of their chapters and the offsets scaled by the axial frequency, which favor none of the cases: in the whole model,
-    without the part of the tensor light shift that mixes the excited sublevels, and with the light shifts that the excited levels have at SHIFTED_NM, relative to the depth"""
-    cases, jobs = (("whole", {}), ("unmixed", dict(diagonal=True)), ("shifts", dict(shifts_nm=SHIFTED_NM))), []
-    for name in ("D2 stretched", "D2 tone"):
-        for W in SHIFTED_W:
-            x = CL.design(name)
-            x[2:4] *= np.sqrt(W / STUDY_W)
-            jobs += [(STUDY_NM, W, START, dict(kind="follow", cloud=name, points=[x.tolist()], count=COUNT, part=what, **case)) for what, case in cases]
-    O.save(RESULTS, "shifts.json", dict(shifts_nm=SHIFTED_NM, clouds=[dict(q, what=job[3]["part"]) for q, job in zip(lattices.farm(__file__, jobs, WORKERS), jobs)]))
+def scalar(name=CONFIGURATIONS[0]):
+    """the lowest estimate of the clock pair of the D2 line at each depth at 1064 nm, with every setting free, in a lattice that neither splits nor mixes the sublevels of 5P3/2: from the settings of the whole model at every depth,
+    then from those that the first turn finds"""
+    from core import optima as OP
+    rows = O.load(RESULTS, "optima.json")["rows"]
+    whole = {W: rows["%s|%g|%g" % (name, STUDY_NM, W)] for W in CURVE_W}
+    found, grow = {W: dict(y=whole[W]["y"], n=np.inf) for W in SCALAR_W}, lambda a, b: np.sqrt(b / a)          # of the axial frequency from the power a to b
+    for turn in range(3):
+        known, jobs = whole if not turn else found, []
+        for W in SCALAR_W:
+            others = [V for V in known if V != W]
+            starts = [found[W]["y"]] + [OP.moved(name, known[V]["y"], grow(V, W)) for V in others] + [known[V]["y"] for V in others]
+            jobs.append((STUDY_NM, W, START, dict(kind="optimum", name=name, starts=[list(map(float, y)) for y in starts], best=3 if not turn else 2, turn=60 + 10 * turn, scalar=True)))
+        gained = 0
+        for job, q in zip(jobs, lattices.farm(__file__, jobs, max(1, WORKERS // PROCESSES), "equal_case")):
+            if q["n"] < 0.99 * found[job[1]]["n"]:
+                gained, found[job[1]] = gained + 1, q
+        print("scalar, turn %d: %d of %d gained" % (turn, gained, len(jobs)), {W: round(q["n"], 4) for W, q in found.items()}, flush=True)
+        if not gained:
+            break
+    O.save(RESULTS, "scalar.json", dict(name=name, rows=[dict(power_W=W, depth_uK=depth_uK(STUDY_NM, W), y=q["y"], n=q["n"], n_whole=whole[W]["n"]) for W, q in found.items()]))
+
+
+SPREAD = ((0.5, "50/30"), (2.0, "800/30"))                         # of the stage spread: the power at 1064 nm and the start, whose radial temperature over the depth is that of 200/30 uK at 2 W and at 0.5 W
+
+
+def spread(names=("D1 clock, EOM", "D1 stretched, EOM", "D2 stretched, EOM")):
+    """whether a deeper lattice cools further because its atoms stay closer to the axis: the lowest estimate, with every setting free, at 0.5 W and at 2 W for clouds that fill the core as those of 200/30 uK do at the other depth"""
+    from core import optima as OP
+    rows, jobs, grow = O.load(RESULTS, "optima.json")["rows"], [], lambda a, b: np.sqrt(b / a)
+    for name in names:
+        y = {W: rows["%s|%g|%g" % (name, STUDY_NM, W)]["y"] for W in CURVE_W}
+        for W, start in SPREAD:
+            others = [V for V in CURVE_W if V != W]
+            starts = [y[W]] + [OP.moved(name, y[V], grow(V, W)) for V in others] + [y[V] for V in others]
+            jobs.append((STUDY_NM, W, start, dict(kind="optimum", name=name, starts=[list(map(float, q)) for q in starts], best=3, turn=200 + int(10 * W))))
+    out = []
+    for job, q in zip(jobs, lattices.farm(__file__, jobs, max(1, WORKERS // PROCESSES), "equal_case")):
+        same = {W: rows["%s|%g|%g" % (q["name"], STUDY_NM, W)]["n"] for W, _ in SPREAD}
+        out.append(dict(name=q["name"], power_W=job[1], start=job[2], n=q["n"], y=q["y"], at_200_30=same))
+        print("%-20s %g W from %s uK: %.4f, from 200/30 uK" % (q["name"], job[1], job[2], q["n"]), {W: round(v, 4) for W, v in same.items()}, flush=True)
+    O.save(RESULTS, "spread.json", dict(rows=out))
 
 
 LONG_US, LONG_WINDOW_US = [100.0, 300.0, 1e3, 2e3, 3e3, 5e3, 7e3, 1e4, 1.5e4, 2e4, 3e4, 4e4, 5e4], [4.5e4, 5e4]
@@ -323,21 +658,17 @@ def carried():
 
 
 def headline():
-    """the clouds that other pages quote: of each cloud the lattice of the study and the coldest one, from the atoms at 200/30 uK"""
-    rows, out = O.load(RESULTS, "lattices.json")["clouds"], {}
-    take = lambda q: dict(wavelength_nm=q["wavelength_nm"], power_W=q["power_W"], depth_uK=q["depth_uK"], n_window=q["clouds"][q["low"]]["n_window"])
-    for name, mine in rows.items():
-        out[name] = dict(study=take(next(q for q in mine if (q["wavelength_nm"], q["power_W"]) == (STUDY_NM, STUDY_W))), best=take(min(mine, key=lambda q: q["clouds"][q["low"]]["n_window"])))
-    q = min(rows["D2 tone"], key=lambda q: q["clouds"][q["low"]]["n_window"])
-    c = q["clouds"][q["low"]]
-    O.save(RESULTS, "headline.json", dict(n_10ms=c["n_10ms"], sem=c["sem"], P0_10ms=c["P0"], label="%s, best lattice", start="default", what="D2 line, second tone on the EOM, in the lattice of the map where it cools best", clouds=out))
+    """the cloud that the first page quotes: the clock pair in the light of an EOM, searched in the lattice where it cools best"""
+    q = min((r for r in O.load(RESULTS, "equal.json")["rows"] if r["name"] == CONFIGURATIONS[0]), key=lambda r: r["n_window"])
+    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem_window"], P0_10ms=q["P0"], label="%s, best lattice", start="default", what="D2 line, clock pair, one laser with an EOM, in the lattice of the map where it cools best",
+                                          **{k: q[k] for k in ("wavelength_nm", "power_W", "depth_uK", "n_window")}))
 
 
-STAGES = dict(photons=photons, numerics=steps_and_radii, anchors=anchors, lattices=lattice_map, shifts=shifts, longer=longer, carried=carried, headline=headline)
+STAGES = dict(optima=optima, chart=chart, polish=polish, equal=equal, held=held, design=design, pulses=pulses, causes=causes, photons=photons, numerics=steps_and_radii, anchors=anchors, lattices=lattice_map, scalar=scalar, spread=spread, longer=longer, carried=carried, headline=headline)
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["case"]:
-        case()
+    if sys.argv[1:] in (["case"], ["equal_case"], ["raman_case"], ["cause_case"]):
+        dict(case=case, equal_case=equal_case, raman_case=raman_case, cause_case=cause_case)[sys.argv[1]]()
     else:
         for name in sys.argv[1:] or list(STAGES):
             print(name, START, flush=True)

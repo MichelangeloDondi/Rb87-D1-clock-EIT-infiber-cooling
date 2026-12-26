@@ -4,7 +4,7 @@
 [← 10. Quantum trajectories](../10_trajectories/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [12. Optical pumping with an additional laser →](../12_pump_laser/README.md)
 <!-- end nav -->
 
-The chapters before this one cool on the D1 line at 795 nm, the simpler model system. This chapter moves the same four tones to the D2 line at 780 nm, where the lasers of the apparatus already work. It compares the two lines against the magnetic field, for one atom and for the moving cloud. One atom sits on the fiber axis in the model of [chapter 7](../07_f1_interference/README.md). One laser, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM) still make every tone. Only the settings are searched again.
+The chapters before this one cool on the D1 line at 795 nm, the simpler model system. This chapter moves the same four tones to the D2 line at 780 nm, where the lasers of the apparatus already work. It compares the two lines against the magnetic field, for one atom and for the moving cloud. One atom sits on the fiber axis in the model of [chapter 7](../07_f1_interference/README.md). One laser, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM) still make every tone. Only the settings are optimized again.
 
 ## The excited level of the D2 line
 
@@ -26,21 +26,21 @@ The chapter uses two models of it, derived in the [appendix](APPENDIX.md). The b
 
 ## The magnetic field
 
-The field along the fiber sets the detunings of the two Λ systems from their two-photon resonances and mixes the excited sublevels. Fig. 11.2 shows ⟨n⟩ after 10 ms against the field. The other six settings are searched again at each of its <!--v:fields-->44<!--/v--> values, so that each point is the best cooling found at that field. With the full tensor light shift the Raman resonance moves, and the two-photon detuning is searched once more.
+The field along the fiber sets the detunings of the two Λ systems from their two-photon resonances and mixes the excited sublevels. Fig. 11.2 shows ⟨n⟩ after 10 ms against the field. The other six settings are optimized again at each of its <!--v:fields-->62<!--/v--> values, so that each point is the best cooling found at that field. With the full tensor light shift the Raman resonance moves, and the two-photon detuning is searched once more.
 
 ![The mean axial occupation against the magnetic field on both lines](images/fig2_field.png)
 
-*__Fig. 11.2. The cooling against the magnetic field on the two lines, with the other settings searched again at each field.__ (a) ⟨n⟩ after 10 ms on the D1 line and on the D2 line, the latter in the block model and with the full tensor light shift. The field axis is linear between −1 and +1 G and logarithmic beyond. (b) The populations of |1,−1⟩ and |1,0⟩ after 10 ms at the same settings.*
+*__Fig. 11.2. The cooling against the magnetic field on the two lines, with the other settings optimized again at each field.__ (a) ⟨n⟩ after 10 ms on the D1 line and on the D2 line, the latter in the block model and with the full tensor light shift. The field axis is linear between −1 and +1 G and logarithmic beyond. (b) The populations of |1,−1⟩ and |1,0⟩ after 10 ms at the same settings.*
 
-Both lines cool best near zero field and at high field. Near zero field, at about 60 mG, ⟨n⟩ is <!--v:d1_low-->5.2 × 10⁻³<!--/v--> on the D1 line and <!--v:d2_low-->1.6 × 10⁻²<!--/v--> on the D2 line. The minimum is narrow. At <!--v:peak_B-->0.5<!--/v--> G ⟨n⟩ is <!--v:d1_peak-->10<!--/v--> times higher on the D1 line and <!--v:d2_peak-->17<!--/v--> times higher on the D2 line.
+Both lines cool best near zero field and at high field. Near zero field, at about 60 mG, ⟨n⟩ is <!--v:d1_low-->5.2 × 10⁻³<!--/v--> on the D1 line and <!--v:d2_low-->1.6 × 10⁻²<!--/v--> on the D2 line. The minimum is narrow. At <!--v:peak_B-->0.5<!--/v--> G ⟨n⟩ is <!--v:d1_peak-->10<!--/v--> times higher on the D1 line and <!--v:d2_peak_block-->5.7<!--/v--> times higher on the D2 line in the block model, with six settings optimized on both.
 
-At high field the minima are broad. The D1 line reaches <!--v:d1_high-->7.6 × 10⁻³<!--/v--> at <!--v:d1_high_B-->43<!--/v--> G, a little below the <!--v:d1_ch7-->8.2 × 10⁻³<!--/v--> that chapter 7 found at <!--v:d1_ch7_B-->30<!--/v--> G. The D2 line has two minima, <!--v:d2_high-->1.6 × 10⁻²<!--/v--> at <!--v:d2_high_B-->23<!--/v--> G and <!--v:d2_top-->1.6 × 10⁻²<!--/v--> at <!--v:d2_top_B-->45<!--/v--> G. A negative field is worse on both lines, by a factor of at least <!--v:neg_d1-->3.4<!--/v--> on the D1 line and <!--v:neg_d2-->3.6<!--/v--> on the D2 line.
+At high field the minima are broad. The D1 line reaches <!--v:d1_high-->7.6 × 10⁻³<!--/v--> at <!--v:d1_high_B-->43<!--/v--> G, below the <!--v:d1_ch7-->8.2 × 10⁻³<!--/v--> of chapter 7 at <!--v:d1_ch7_B-->30<!--/v--> G. The D2 line has two minima, <!--v:d2_high-->1.6 × 10⁻²<!--/v--> at <!--v:d2_high_B-->23<!--/v--> G and <!--v:d2_top-->1.6 × 10⁻²<!--/v--> at <!--v:d2_top_B-->45<!--/v--> G. A negative field is worse on both lines, by a factor of at least <!--v:neg_d1-->3.4<!--/v--> on the D1 line and <!--v:neg_d2-->3.6<!--/v--> on the D2 line.
 
 The high field also empties |1,0⟩ (Fig. 11.2b). On the D2 line <!--v:pop_high_d2-->91 to 96<!--/v--> percent of the atoms are then in |1,−1⟩, against <!--v:pop_low_d2-->48<!--/v--> percent near zero field.
 
 ## The optima of the two lines
 
-The D1 line cools better at both fields. Near zero field ⟨n⟩ is <!--v:ratio_low-->3.1<!--/v--> times lower than on the D2 line, and at high field <!--v:ratio_high-->2.1<!--/v--> times. The D2 line is easier to build. Its F = 2 repumper sits below the control by the smaller hyperfine interval of 5P₃/₂, so that the AOM runs at <!--v:aom_d2-->100 to 111<!--/v--> MHz instead of <!--v:aom_d1-->488<!--/v--> MHz. One atom on the axis also needs less returned light there, R = <!--v:R_d2_low-->0.50<!--/v-->, <!--v:R_d2_high-->0.24<!--/v--> and <!--v:R_d2_top-->0.07<!--/v--> at the three optima. In the moving cloud the D2 line reaches the bound of 0.5, as the D1 line does.
+The D1 line cools better at both fields. Near zero field ⟨n⟩ is <!--v:ratio_low-->3.1<!--/v--> times lower than on the D2 line, and at high field <!--v:ratio_high-->2.1<!--/v--> times. The D2 line is easier to build. Its F = 2 repumper sits below the control by the smaller hyperfine interval of 5P₃/₂, so that the AOM runs at <!--v:aom_d2-->100 to 111<!--/v--> MHz in place of <!--v:aom_d1-->488<!--/v--> MHz. One atom on the axis also needs less returned light there, R = <!--v:R_d2_low-->0.50<!--/v-->, <!--v:R_d2_high-->0.24<!--/v--> and <!--v:R_d2_top-->0.07<!--/v--> at the three optima. In the moving cloud the D2 line reaches the bound of 0.5, as the D1 line does.
 
 The neighbors of F′ = 2 limit the cooling on the D2 line. In |1,−1⟩ itself its atoms stay at ⟨n⟩ = <!--v:n1m1_d2-->1.4 × 10⁻²<!--/v--> near zero field, against <!--v:n1m1_d1-->1.6 × 10⁻³<!--/v--> on the D1 line. The control and the probe reach |1′,0⟩, |0′,0⟩ and |3′,0⟩ from the same detuning as |2′,0⟩, and no superposition of the clock states is dark on all of these paths ([Sect. T.26](../../theory/four_paths.md#t26-no-exact-dark-state)).
 
@@ -119,7 +119,7 @@ Near zero field <!--v:low_zero-->42<!--/v--> percent of the atoms of the D2 line
 
 The levels near F′ = 2 cause the difference, above all F′ = 3. With F′ = 2 alone and the same tones the probability for |1,−1⟩ on the D2 line falls to <!--v:empt_alone-->9<!--/v--> percent, and without F′ = 3 to <!--v:empt_f3-->7<!--/v--> percent. The mixing of the excited sublevels by the tensor light shift matters less. Without it the probability is <!--v:empt_mixing-->17<!--/v--> percent.
 
-The mixing also moves the best settings, since the control then shifts |2,+1⟩ through three excited eigenstates instead of one. At the optimum that the block model finds near zero field, the whole tensor term raises ⟨n⟩ from <!--v:cloud_block_n-->(5.64 ± 0.25) × 10⁻²<!--/v--> to <!--v:cloud_full_n-->(8.92 ± 0.35) × 10⁻²<!--/v-->. This cloud is therefore searched with the whole term from the start ([validation](VALIDATION.md#d-the-cloud)).
+The mixing also moves the best settings, since the control then shifts |2,+1⟩ through three excited eigenstates in place of one. At the optimum that the block model finds near zero field, the whole tensor term raises ⟨n⟩ from <!--v:cloud_block_n-->(5.64 ± 0.25) × 10⁻²<!--/v--> to <!--v:cloud_full_n-->(8.92 ± 0.35) × 10⁻²<!--/v-->. This cloud is therefore searched with the whole term from the start ([validation](VALIDATION.md#d-the-cloud)).
 
 ### Tolerance to the field
 
@@ -135,7 +135,7 @@ These errors point along the fiber. [Chapter 7](../07_f1_interference/README.md#
 
 ## Choice of the line
 
-The D1 line cools better, <!--v:ratio_high-->2.1<!--/v--> to <!--v:ratio_low-->3.1<!--/v--> times for one atom on the axis and <!--v:cloud_ratio-->2.8<!--/v--> times in the moving cloud. Its cloud cools best near zero field, where the field must hold to about 20 mG. On the D2 line the cloud cools nearly as well at tens of gauss as near zero field. There |1,0⟩ stays nearly empty without a pump, and the field may err by some tenths of a gauss instead of about 20 mG. The D2 line is easier to build. Its AOM runs near 100 MHz, and its light can come from the 780 nm laser system of the magneto-optical trap.
+The D1 line cools better, <!--v:ratio_high-->2.1<!--/v--> to <!--v:ratio_low-->3.1<!--/v--> times for one atom on the axis and <!--v:cloud_ratio-->2.8<!--/v--> times in the moving cloud. Its cloud cools best near zero field, where the field must hold to about 20 mG. On the D2 line the cloud cools nearly as well at tens of gauss as near zero field. There |1,0⟩ stays nearly empty without a pump, and the field may err by some tenths of a gauss in place of about 20 mG. The D2 line is easier to build. Its AOM runs near 100 MHz, and its light can come from the 780 nm laser system of the magneto-optical trap.
 
 [Chapter 12](../12_pump_laser/README.md) empties |1,0⟩ with a further laser, which frees the choice of the field. [Chapter 13](../13_second_drive/README.md) empties it with a second tone on the EOM. On the D2 line that is the design to build now, since one 780 nm laser makes all its light.
 

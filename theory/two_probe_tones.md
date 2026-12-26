@@ -70,7 +70,7 @@ A_\mp = (2\eta)^2\sum_k P_kS(\delta_\mathrm{eff} + \nu_k \pm \omega_z), \qquad (
 
 with P_k the power of the line k over that of the single probe and ν_k its offset.
 
-The dark state of Eq. (T.6) belongs to one two-photon detuning. No superposition is dark for two lines at once. An atom in the dark state of one line scatters the other on the carrier, at the rate P_kS(ν_k). By Eq. (T.16) this rate grows as ν_k² for small offsets. Each such photon heats the atom by its recoil, and two in three take it out of the clock pair. This is the price of the second tone.
+The dark state of Eq. (T.6) belongs to one two-photon detuning. No superposition is dark for two lines at once. An atom in the dark state of one line scatters the other on the carrier, at the rate P_kS(ν_k). By Eq. (T.16) this rate grows as ν_k² for small offsets. Each such photon heats the atom by its recoil, and two in three take it out of the clock pair. This limits the gain of the second tone.
 
 Two separations are to be avoided. Near the axial frequency the carrier of one line falls on the narrow resonance of another. This frequency falls from <!--v:pt_wz_axis-->301<!--/v--> kHz on the axis to <!--v:pt_wz_edge-->95<!--/v--> kHz at 20 µm. Near twice the radial frequency, about 6.7 kHz, the beat of the light shifts would drive the radial motion.
 

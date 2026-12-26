@@ -91,6 +91,9 @@ with tempfile.TemporaryDirectory() as folder:
     part = lambda count: keep.unit(folder, "part", dict(count=count), lambda: calls.append(count) or [count])
     values = part(1), part(1), part(2), part(2)
     aside = sorted(os.listdir(folder))
+    near = [keep.unit(folder, "near", [x, dict(y=[x, 2])], lambda: calls.append(x) or [x]) for x in (0.1, 0.1 * (1 + 4e-16), 0.1 * (1 + 1e-6))]
+report("a part whose inputs differ in the last digits, as between two processors, is read back", near[0] == near[1] == [0.1] and near[2] != [0.1], str(calls[2:]))
+calls = calls[:2]
 report("a part of a stage is read back for the same inputs and computed again for others", values == ([1], [1], [2], [2]) and calls == [1, 2] and aside == ["part.json", "part.old.json"], str(calls))
 refuses("a fraction lost that is not finite", lambda: OB.lost_checked(np.array([0.0, np.nan]), np.zeros(2), 1.0), LB.SolverError)
 finish()

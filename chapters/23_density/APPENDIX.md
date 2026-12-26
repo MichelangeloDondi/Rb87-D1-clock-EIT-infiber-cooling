@@ -64,7 +64,7 @@ An atom has the energy 2k_B T_r in its motion across the core. A collision takes
 2 k_\mathrm{B} \frac{dT_r}{dt} = -\Gamma_\mathrm{c}(T_r) \varepsilon_\mathrm{c}(T_r) + \frac{2}{3} \gamma_\mathrm{s} E_\mathrm{rec}. \qquad (A6)
 ```
 
-A cold atom of the stretched pair on the D2 line scatters <!--v:cold_rate-->2.1<!--/v--> photons per ms, and each collision costs about <!--v:per_collision-->3<!--/v--> more. The light must keep the axial motion cold meanwhile. The equation holds down to k_B T_r ≃ ħω_z, or <!--v:floor-->14<!--/v--> µK, where a collision can no longer excite the axial motion.
+A cold atom of the stretched pair on the D2 line scatters <!--v:cold_rate-->2.1<!--/v--> photons per ms, and each collision takes about <!--v:per_collision-->3<!--/v--> more. The light must keep the axial motion cold meanwhile. The equation holds down to k_B T_r ≃ ħω_z, or <!--v:floor-->14<!--/v--> µK, where a collision can no longer excite the axial motion.
 
 ## References
 

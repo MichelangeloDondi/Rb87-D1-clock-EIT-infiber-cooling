@@ -3,6 +3,7 @@
     python run.py light         results/light.json     the clouds of the clock pair on both lines with the cooling light in LP01 modes of several radii, over the lattice of the study
     python run.py lobe          results/lobe.json      the clouds in the lobe of a lattice in the LP02 mode, as deep on the axis as that of the study and at its power: atoms at rest across the
                                                          lobe with the settings of the study and with the best ones for them, then the moving cloud with its settings searched from there
+    python run.py later         results/later.json     the design to build now with every setting free, in this lobe and in the lattice of the study
     python run.py held          results/held.json      the cloud of the design to build now in the lobe as deep as the lattice of the study, with its settings in the LP01 lattice
     python run.py shared        results/shared.json    the cloud of the design to build now in the lobe with several atoms in each site
     python run.py scan          results/scan.json      atoms at rest across the lobe against the offset of the light shift, for three two-photon detunings
@@ -183,6 +184,39 @@ def in_lobe(names=CLOUDS):
     save("lobe.json", out)
 
 
+FREE, LATER_ROUNDS = (0, 1, 2, 3, 4, 6, 7, 8), 4                  # of the stage later: every setting but the returned light, and the rounds of its search
+MORE_MHZ = (-241.0, -267.0)                                        # the shifts of the AOM that its starts from the settings of the lobe take
+
+
+def later(name="D2 tone"):
+    """the design to build now with every setting of its light and its field free, in the lobe as deep as the lattice of the study and in that lattice itself, each searched in the whole model from the same kinds of start"""
+    from core import optima as OP
+    whole, there, out = "D2 clock, EOM", lobe(), {}
+    p = OP.point(whole, OP.KNOWN[whole][0])[0]
+    known = [OP.point(whole, y)[1] for y in OP.KNOWN[whole]]
+    own = np.array(O.load(RESULTS, "lobe.json")["clouds"][name]["depth"]["x"], float)
+    steps, accepts = np.array(CL.STEPS["clock"], float)[:len(own)], getattr(p, "accepts", lambda y: True)
+    with Pool(WORKERS) as pool:
+        for place, light in (("lobe", there), ("study", 0.0)):
+            starts = known + ([np.concatenate([own[:4], [f], own[5:]]) for f in MORE_MHZ] if place == "lobe" else [])
+            starts = [y for y in map(p.clip, starts) if accepts(y)]
+
+            def evaluate(points, numerics):
+                res = M.evaluate([(q, y, light, 0.0) for q, y in points], SEARCH_COUNT, CAMPAIGN + " later", pool, numerics, SEARCH_BATCHES, CL.home(name), keep=True)
+                return [(a, c) for a, _, c in res], res[0][1]
+            tried = keep.unit(UNITS, "later_starts_" + place, [[list(map(float, y)) for y in starts], repr(light), SEARCH_COUNT], lambda: [
+                s["n_window"] for s in M.evaluate([(p, y, light, 0.0) for y in starts], SEARCH_COUNT, CAMPAIGN + " later", pool, CL.numerics(name), SEARCH_BATCHES, CL.home(name))])
+            print(place, "starts", np.round(tried, 4).tolist(), flush=True)
+            x0 = starts[int(np.argmin(tried))]
+            q = EN.search_rounds([p], x0, steps, FREE, SEARCH_COUNT, CAMPAIGN + " later", pool, CL.numerics(name), LATER_ROUNDS,
+                                 lambda k, compute: keep.unit(UNITS, "later_%s_%d" % (place, k), [list(map(float, x0)), steps.tolist(), repr(light)], compute), accepts, state=CL.home(name), evaluate_with=evaluate)
+            end = keep.unit(UNITS, "later_cloud_" + place, [q["x"], repr(light), COUNT], lambda: CL.short(M.evaluate([(p, np.array(q["x"]), light, 0.0)], COUNT, CAMPAIGN, pool, CL.numerics(name), BATCHES, CL.home(name))[0], name))
+            out[place] = dict(starts=tried, x=q["x"], rounds=[q["rounds"][0]["points"][0]["n_window"]] + [r["points"][r["best"]]["n_window"] for r in q["rounds"]], cloud=end)
+            say(name, place, end)
+            print("   ", np.round(q["x"], 3).tolist(), np.round(out[place]["rounds"], 4).tolist(), flush=True)
+    O.save(RESULTS, "later.json", dict(count=COUNT, power_W=STUDY_W / BRIGHTER, **out))
+
+
 def held(name="D2 tone"):
     with Pool(WORKERS) as pool:
         s = follow(name, CL.design(name), [(lobe(), 0.0)], pool, "held")[0]
@@ -238,7 +272,7 @@ def mixed(name, x, lights, pool):
     """the cloud with a share of its atoms in each of these lattices"""
     parts = M.evaluate([(CL.problem(name), np.array(x), a, 0.0) for a in lights], COUNT // len(lights), CAMPAIGN, pool, CL.numerics(name), 1, CL.home(name))
     n = np.array([q["n_window"] for q in parts])
-    return dict(n_window=float(n.mean()), sem_window=float(np.sqrt(np.sum([q["sem_window"] ** 2 for q in parts])) / len(parts)), by_phase=n.tolist(), lost_10ms=float(np.mean([q["lost_10ms"] for q in parts])),
+    return dict(n_window=float(n.mean()), sem_window=float(np.mean([q["sem_window"] for q in parts])), by_phase=n.tolist(), lost_10ms=float(np.mean([q["lost_10ms"] for q in parts])),
                 depth=[float(a.profile(0.0)) for a in lights])
 
 
@@ -315,13 +349,13 @@ def save(name, out):
 
 
 def headline():
-    q = O.load(RESULTS, "lobe.json")["clouds"]["D2 tone"]["depth"]
-    c = q["cloud"]
-    O.save(RESULTS, "headline.json", dict(n_10ms=c["n_10ms"], sem=c["sem"], P0_10ms=c["P0"], label="%s in LP$_{02}$", start="default", what="D2 line, second tone on the EOM, in the lobe of a lattice in the LP02 mode",
-                                          n_window=c["n_window"], power_W=q["power_W"]))
+    q = O.load(RESULTS, "later.json")
+    c = q["lobe"]["cloud"]
+    O.save(RESULTS, "headline.json", dict(n_10ms=c["n_10ms"], sem=c["sem"], P0_10ms=c["P0"], label="%s in LP$_{02}$", start="default", what="D2 line, second tone on the EOM, in the lobe of a lattice in the LP02 mode, every setting optimized",
+                                          n_window=c["n_window"], study=q["study"]["cloud"]["n_window"], power_W=q["power_W"]))
 
 
-STAGES = dict(light=light, lobe=in_lobe, held=held, shared=shared, scan=scan, ring=ring, admixture=admixture, higher=higher, plate=plate, headline=headline)
+STAGES = dict(light=light, lobe=in_lobe, later=later, held=held, shared=shared, scan=scan, ring=ring, admixture=admixture, higher=higher, plate=plate, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["lobe_case"]:

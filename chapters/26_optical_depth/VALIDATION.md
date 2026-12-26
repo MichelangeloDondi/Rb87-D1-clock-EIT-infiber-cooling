@@ -11,7 +11,9 @@
 
 ## The effective time
 
-The clouds follow <!--v:count-->1,100<!--/v--> atoms with the probe at a quarter, once and twice its power. The photons that they take obey [Eq. (26.1)](README.md#the-light-along-the-cloud) within <!--v:photon_check-->5<!--/v--> percent. ⟨n⟩ follows the effective time less closely. While the atoms are hot it differs by up to a factor of <!--v:scaling-->2.3<!--/v--> between the powers at the same effective time, since the motion across the core mixes the atoms of the slower cloud for longer. Later the weaker probe settles at a higher ⟨n⟩. The march therefore takes ⟨n⟩ from the clouds at the power that each slice sees.
+The clouds follow <!--v:count-->1,100<!--/v--> atoms with the probe at a quarter, once and twice its power. The photons that they take obey [Eq. (26.1)](README.md#the-light-along-the-cloud) within <!--v:photon_check-->6<!--/v--> percent. ⟨n⟩ follows the effective time less closely. While the atoms are hot it differs by up to a factor of <!--v:scaling-->2.9<!--/v--> between the powers at the same effective time, since the motion across the core mixes the atoms of the slower cloud for longer. Later the weaker probe settles at a higher ⟨n⟩. The march therefore takes ⟨n⟩ from the clouds at the power that each slice sees.
+
+Between the three powers and below the lowest one ⟨n⟩ of the cold atoms is a + b/f + cf. The other light heats for as long as the cooling by the probe lasts, which gives the second term. The third one stands for the wider resonance of a strong probe.
 
 This leaves one approximation. The last atoms see a probe that grows as the cloud becomes transparent, and they are given the ⟨n⟩ of a constant probe. After 20 ms ⟨n⟩ no longer changes, so that its history does not matter.
 

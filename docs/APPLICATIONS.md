@@ -56,13 +56,13 @@ and pointing noise at the axial frequency. From ⟨n⟩ = 0.018 a heating of 0.0
 
 ### An atom–photon interface in one guided mode
 
-After the cooling 85 percent of the trapped atoms are in |1,−1⟩, the initial state of an EIT memory on the clock pair. Storage in a fiber was limited by differential light shifts and stray fields. The radial profiles of light and atoms cost more than a factor of two [5]. [Planned chapters](planned/README.md) address them.
+After the cooling 85 percent of the trapped atoms are in |1,−1⟩, the initial state of an EIT memory on the clock pair. Storage in a fiber was limited by differential light shifts and stray fields. The radial profiles of light and atoms lower it by more than a factor of two [5]. [Planned chapters](planned/README.md) address them.
 
 A good memory needs an optical depth of 100 or more, at which it returns at most 91 percent of the light. That takes several 10⁵ atoms, spread over centimeters to stay cold ([chapter 23](../chapters/23_density/README.md#the-optical-depth-of-the-cold-cloud)). The cooling and the memory can use different lines. In cesium an EIT memory reached 92 percent on the D1 line, against 65 percent on the D2 line [15].
 
 ### Collective emission along the fiber
 
-Superradiance and subradiance along a waveguide depend on the axial positions of the atoms [14]. On the axis their rms spread falls from 34 nm as loaded to 14 nm, a ninth of the reduced wavelength λ/2π of the D1 line. The lattice period of 532 nm is not a multiple of half this wavelength, so the column has no Bragg order.
+Superradiance and subradiance along a waveguide depend on the axial positions of the atoms [14]. On the axis their rms spread falls from 34 nm as loaded to 14 nm, a ninth of the reduced wavelength λ/2π of the D1 line. No multiple of half this wavelength equals the lattice period of 532 nm, so the column has no Bragg order.
 
 ### Quantum gases and interferometers in the guided mode
 

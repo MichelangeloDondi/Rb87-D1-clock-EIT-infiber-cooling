@@ -25,7 +25,7 @@ sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
 import config                                                      # noqa: E402
-from core import cloud, constants as C, field_noise, figures, motion as MO, optimize as O, orbits as OB, overview, pages, parameters as par, quantum_3d, raman_cooling as RC, raman_schemes as RS, structure, style, trap          # noqa: E402
+from core import cloud, constants as C, curves, field_noise, figures, motion as MO, optimize as O, overview, pages, parameters as par, quantum_3d, raman_cooling as RC, raman_schemes as RS, structure, style, trap          # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 36
@@ -52,7 +52,7 @@ def load(*names):
 
 def ran(t_us):
     """(us) the time that a pulse or a pumping time of the search lasts in the whole model, whose step is RC.STEP_US"""
-    return RC.STEP_US * max(int(round(t_us / RC.STEP_US)), 1)
+    return RC.clocked(t_us)
 
 
 def with_error(n, error):
@@ -83,9 +83,8 @@ def cycle_figure(d):
     ax, bx = axs
     r = np.linspace(0, 20, 81)
     first, second = np.array([sidebands(x) for x in r]).T
-    nodes = OB.cut_radius_um() / 39 * np.arange(41)
-    w, share = RC.visits("default", nodes)
-    p = np.convolve(w @ share, np.array([1, 4, 8, 10, 8, 4, 1]) / 36, "same")             # over 1 um, since the cloud holds a finite number of orbits
+    nodes = cloud.cut_radius_um() * np.sin(0.5 * np.pi * np.linspace(0, 1, 160))
+    p = np.array([cloud.radial_density(x, "default") for x in nodes])
     ax.fill_between(nodes, 0, 90 * p / p.max(), color=style.LIGHT, alpha=0.5, lw=0)
     ax.text(5.0, 25, "atoms", ha="center", va="center", fontsize=style.TEXT_MIN_PT, color=style.MUTED)
     ax.plot(r, first, color=style.INK, lw=1.4)
@@ -177,7 +176,8 @@ def across_figure(d):
     fig.subplots_adjust(left=0.065, right=0.985, bottom=0.15, top=0.735, wspace=0.24)
     q, radii = d["across"], np.array(d["across"]["schemes"]["end"]["r_um"])
     share = np.array(q["visited"]) / (radii[1] - radii[0])
-    ax.fill_between(radii, 0, 9 * share / share.max(), color=style.LIGHT, alpha=0.6, lw=0, label="atoms")
+    s, w, _ = curves.fit(radii, share / share.max(), 0.12, "maximum")
+    ax.fill_between(s, 0, 9 * np.maximum(w, 0.0) / w.max(), color=style.LIGHT, alpha=0.6, lw=0, label="atoms")
     for name, (color, ls, said) in ACROSS.items():
         s = q["schemes"][name]
         ax.plot(s["r_um"], s["rate"], color=color, ls=ls, lw=style.DATA_PT, label=said)
@@ -300,7 +300,7 @@ PAIRS = {("87", "end"): ("⁸⁷Rb, |1,−1⟩ → |2,−1⟩", dict(color=WINE,
 
 
 def pairs_figure(d):
-    """(a) the pumping light of the pulses on m = 0, and <n> of the three pairs against (b) the scatter of the field and (c) the extinction ratio, with the settings searched for each condition"""
+    """(a) the pumping light of the pulses on m = 0, and <n> of the three pairs against (b) the scatter of the field and (c) the extinction ratio, with the settings optimized for each condition"""
     q = d["pairs"]
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 8.6 * style.CM))
     style.setup()
@@ -365,6 +365,18 @@ FIGURES = dict(cycle=cycle_figure, tests=tests_figure, time=time_figure, across=
 
 
 # the numbers and tables of the pages ------------------------------------------------------------------------------------------------------------
+def late_values(rows):
+    """{(scheme, extinction ratio, distance): (<n> after many cycles of the whole density matrix, of the rates)}: the runs from n = 0 and from n = 1 end at one value, and their difference decays by the same factor in every cycle"""
+    each, out = {}, {}
+    for q in rows:
+        if not q["one_frequency"]:
+            each.setdefault((q["name"], q["extinction_dB"], round(q["r_um"], 3)), {})[q["start"]] = q
+    for key, q in each.items():
+        ends = [(np.array(q[0][kind]), np.array(q[1][kind])) for kind in ("whole", "chain")]
+        out[key] = tuple(float(a[-1] / (1 - (b[-1] - a[-1]) / (b[0] - a[0]))) for a, b in ends)
+    return out
+
+
 def page_values(d):
     """the numbers that the pages quote, for a scheme or an EIT cloud and a start: n_ (7 to 10 ms), ms_NUMBER_ at that time, lost_, photons_, ground_ (percent of the atoms of the core), and the settings"""
     v, share = dict(count="{:,}".format(run.FINAL_COUNT), count_search="{:,}".format(run.SEARCH_COUNT)), followed()
@@ -392,14 +404,21 @@ def page_values(d):
                 v.update(whole_dark=two(q["whole"][4]), chain_dark=two(q["chain"][4]))
         for name, key in (("end", "end"), ("m = 0", "zero")):
             v["gap_" + key] = "%.0f" % (100 * max(abs(q["chain"][-1] / q["whole"][-1] - 1) for q in same if q["name"] == name))
-    if "published" in d:                                            # the cooling at the Rabi frequency of the fitted spectrum, at the detuning whose spectrum fits best and over all of them
+        late = late_values(tested)
+        for name, key in (("end", "end"), ("m = 0", "zero")):      # the whole density matrix against the rates after many cycles, in percent: the range over the distances in pure light, and the axis at 20 dB
+            pure = [100 * (w / c - 1) for (n, dB, r), (w, c) in late.items() if n == name and dB is None]
+            v.update({"late_first_" + key: "%.0f" % abs(max(pure)), "late_last_" + key: "%.0f" % abs(min(pure)), "late_impure_" + key: "%.0f" % abs(100 * (late[name, 20.0, 0.0][0] / late[name, 20.0, 0.0][1] - 1))})
+            if max(pure) > 0 or (late[name, 20.0, 0.0][0] > late[name, 20.0, 0.0][1]) != (name == "end"):
+                raise ValueError("the validation states another sign of the difference between the density matrix and the rates")
+    if "published" in d:                                            # the cooling at the Rabi frequency of the fitted spectrum, at the detuning of the paper and over all of them
         s = d["published"]["spectra"]
         long = {r["delta_kHz"]: r for r in d["published"]["rows"] if r["shape"] == "square" and r["both"] == s["both"] and r["rabi_kHz"] == s["rabi_kHz"]}
         short = next(r for r in d["published"]["rows"] if r["shape"] == "blackman")
         read, true = {a["delta_kHz"]: RC.read_sidebands(s["kHz"], a["share"]) for a in s["after"]}, {delta: r["n"][-1] for delta, r in long.items()}
-        axis, peak = max(true), min(true, key=true.get)              # the pulses at the axial frequency on the axis, as the paper states, and those that cool the model best
+        axis = max(true)                                             # the pulses at the axial frequency on the axis, as the paper states, and the others, within the sideband of the atoms
+        within = sorted(k for k in true if k != axis)
         v.update(spec_rabi="%.0f" % s["rabi_kHz"], spec_us="%.0f" % s["us"], spec_chi="%.1f" % s["fit"][0], after_chi="%.0f to %.0f" % (min(a["fit"][0] for a in s["after"]), max(a["fit"][0] for a in s["after"])),
-                 pub_axial="%.0f" % d["published"]["axial_kHz"], peak_kHz="%.0f" % peak, read_axis="%.2f" % read[axis], read_peak="%.2f" % read[peak], true_axis="%.1f" % true[axis], true_peak="%.2f" % true[peak],
+                 pub_axial="%.0f" % d["published"]["axial_kHz"], within_low="%.0f" % within[0], within_high="%.0f" % within[-1], read_axis="%.2f" % read[axis], read_low="%.2f" % min(read[k] for k in within), read_high="%.2f" % max(read[k] for k in within), true_axis="%.1f" % true[axis],
                  more_low="%.1f" % min(true[k] / read[k] for k in true), more_high="%.1f" % max(true[k] / read[k] for k in true), cold_axis="%.0f" % (100 * long[axis]["P0"]), hot_quanta="%.0f" % (true[axis] / (1 - long[axis]["P0"])),
                  tried_low="%.2f" % min(true.values()), tried_high="%.1f" % max(true.values()), pub_short=pages.sci(short["n"][-1], 0))
     if "remaining" in d:
@@ -444,6 +463,11 @@ def page_values(d):
             v["%s_%s" % (key, "%g" % r["extinction_dB"] if r["extinction_dB"] else "mG%g" % r["scatter_mG"] if r["scatter_mG"] else r["start"])] = two(r["n_window"])
     purity = overview.configurations(os.path.dirname(os.path.dirname(HERE)))["purity"]["D2 tone"]          # of the design to build now
     v.update({"eit_db%g" % dB: two(max(n for x, n, _ in purity if x == dB)) for dB in (20.0, 10.0)})
+    there = lambda chapter, file: O.load(os.path.join(os.path.dirname(HERE), chapter, "results"), file)          # EIT cooling with settings of its own: at 10 dB, and from 400/60 uK after 3 ms
+    own = overview.alike(os.path.dirname(os.path.dirname(HERE)))          # the common search of chapter 14
+    v.update({"own_" + key: two(own[name][10.0]["n_window"]) for key, name in (("pair", "D2 stretched, EOM"), ("clock", "D2 clock, EOM"))}, own_clock_pure=two(own["D2 clock, EOM"][None]["n_window"]))
+    r = next(r for r in there("37_best_scheme", "light.json")["D2 stretched"] if (r["start"], r["extinction_dB"], r["scatter_mG"]) == ("hotter", None, 0.0))
+    v["ms3_free_hotter"] = two(r["n_t"][r["times_us"].index(3e3)])
     if "final" in d:                                                # the power of each Raman beam in the fiber at the settings from 200/30 uK, from the design of chapter 15
         budget = O.load(os.path.join(os.path.dirname(HERE), "15_raman_thermometry", "results"), "design.json")["budget"]
         for name in NAMES:

@@ -71,7 +71,7 @@ CLOCK_G = (0.06, -0.06)                                            # the clock p
 AXIS_STEPS = (0.08, 0.12, 6.0, 8.0, 15.0, 0.0, 0.2, 0.0)           # the field steps by a fifth of itself
 AXIS_FREE = (0, 1, 2, 3, 4, 6)
 FIELD_MIN_G = 1.5                                                  # of the searches: below it the Zeeman splitting meets the axial frequency (stage field)
-FIELDS_G = tuple(round(float(b), 3) for b in sorted({*np.geomspace(0.1, 10.0, 25), *np.arange(0.3, 1.0, 0.04)}))
+FIELDS_G = tuple(round(float(b), 3) for b in sorted({*np.geomspace(0.1, 10.0, 41), *np.arange(0.3, 1.31, 0.02)}))
 NUMERICS = dict(EN.FAST, levels=16, nodes=40, batch=550)
 STEPS = (0.08, 0.1, 20.0, 15.0, 12.0, 0.0, 0.2, 3.0)               # of a round of the search of the cloud: Delta, the ratio, epsilon, delta_eff, f_A, R, the field, which
 SEARCHED = (0, 1, 2, 3, 4, 6, 7)                                   # steps by a fifth of itself, and its angle. Those that move
@@ -656,7 +656,7 @@ def own(only=("",)):
         for dB, q in rows.items():
             q_ = [[got["own_cloud_%s_%s_%d_%d" % (case.replace(" ", "_"), said(dB), phase, k)] for k in range(OWN_CLOUDS)] for phase in phases(dB)]
             n = np.array([[c["n_window"] for c in part] for part in q_])
-            row = dict(extinction_dB=dB, y=q["y"], estimate=q["n"], held=q["held"], n_window=float(n.mean()), phases=n.mean(axis=1).tolist(), sem_window=float(np.sqrt((n.var(axis=1, ddof=1) / OWN_CLOUDS).sum()) / len(n)),
+            row = dict(extinction_dB=dB, y=q["y"], estimate=q["n"], held=q["held"], n_window=float(n.mean()), phases=n.mean(axis=1).tolist(), sem_window=float(n.mean(axis=0).std(ddof=1) / np.sqrt(OWN_CLOUDS)),          # the phases of one number hold the same atoms and are one sample
                        lost_10ms=float(np.mean([c["lost_10ms"] for part in q_ for c in part])))
             if dB is None:
                 row.update(home=float(np.mean([c["home"] for c in whole[case]])), photons=float(np.mean([c["photons"] for c in whole[case]])), times_us=whole[case][0]["times_us"], n_t=np.mean([c["n_t"] for c in whole[case]], axis=0).tolist())
@@ -666,6 +666,8 @@ def own(only=("",)):
                 print("   at further phases", [(e["phase_deg"], round(e["n_window"], 4)) for e in row["further_phases"]], flush=True)
                 print("   in a field that errs", [(e["field_mG"], round(e["n_window"], 4)) for e in row["errors"]], flush=True)
             done[case].append(row)
+            same = [([(0, 0, 1 / len(phases(v)))] * len(phases(v)), [[got["own_cloud_%s_%s_%d_%d" % (case.replace(" ", "_"), said(v), phase, k)] for k in range(OWN_CLOUDS)] for phase in phases(v)]) for v in rows if len(phases(v)) == len(phases(dB))]
+            row["sem_window"] = F.alike(same) * row["n_window"] / np.sqrt(OWN_CLOUDS)          # from the samples of the pair with as many phases, since four of them alone say little
             print("%s, %s dB: %.4f +- %.4f, the phases" % (case, said(dB), row["n_window"], row["sem_window"]), np.round(row["phases"], 4).tolist(), flush=True)
     save("own.json", "pairs", done)
 

@@ -49,8 +49,8 @@ WORKERS = int(os.environ.get("RUN_WORKERS", "10"))
 LINES = ("D1", "D2")
 D2_DELTA_MAX_MHZ = 150.0                                  # on D2 the control stays below F' = 3, 266.65 MHz above F' = 2
 SWEEP_LEVELS, SWEEP_NODES = 16, 4                         # the axial levels, and the nodes of the emission pattern
-FIELDS_G = sorted(s * B for s in (-1, 1) for B in (0.06, 0.25, 0.5, 1.0, 1.75, 2.5, 3.75, 5.0, 7.5, 10.0, 12.5, 15.0, 17.5, 20.0, 22.5, 25.0, 27.5,
-                                                  30.0, 35.0, 40.0, 45.0, 50.0))
+FIELDS_G = sorted(s * B for s in (-1, 1) for B in (0.06, 0.1, 0.15, 0.25, 0.35, 0.5, 0.7, 1.0, 1.35, 1.75, 2.5, 3.75, 5.0, 7.5, 10.0, 12.5, 15.0, 17.5, 20.0, 22.5, 25.0, 27.5,
+                                                  30.0, 32.5, 35.0, 37.5, 40.0, 42.5, 45.0, 47.5, 50.0))
 SEARCHED = (0, 1, 2, 3, 4, 5)                             # the coordinates searched at each field: all but the field
 
 

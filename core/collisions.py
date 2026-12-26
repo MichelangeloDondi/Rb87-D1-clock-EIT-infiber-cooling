@@ -15,8 +15,9 @@ The cross section. Two identical bosons scatter in even partial waves alone. Bel
     f(chi) = sum_(l = 0, 2) (2l + 1) (exp(2 i eta_l) - 1) P_l(cos chi) / (i k),        sigma(E) = (8 pi / k^2) sum_l (2l + 1) sin^2 eta_l.                          (3)
 
 phase_shifts() solves the radial Schroedinger equation for the van der Waals potential -C6 / r^6 with a repulsive core, whose radius sets the scattering length. C6 and the scattering
-length are those of N. R. Thomas, N. Kjaergaard, P. S. Julienne, and A. C. Wilson, Phys. Rev. Lett. 93, 173201 (2004). The d wave has a shape resonance near 0.3 mK, where the cross
-section is four times 8 pi a^2, as they found.
+length of 87Rb are those of N. R. Thomas, N. Kjaergaard, P. S. Julienne, and A. C. Wilson, Phys. Rev. Lett. 93, 173201 (2004). The d wave has a shape resonance near 0.3 mK, where the cross
+section is four times 8 pi a^2, as they found. Two atoms of 85Rb in the stretched states attract, with the triplet length of E. G. M. van Kempen, S. J. J. M. F. Kokkelmans, D. J. Heinzen, and
+B. J. Verhaar, Phys. Rev. Lett. 88, 093201 (2002). Their s wave then has no phase shift near 0.36 mK, a Ramsauer-Townsend minimum, and the cross section is small from 0.2 to 0.5 mK.
 
 The partners stay in equilibrium at T_r, and only the atom that is followed changes."""
 from functools import lru_cache
@@ -28,7 +29,8 @@ from scipy.special import spherical_jn, spherical_yn
 import config
 from . import constants as C, trap
 
-C6_AU, LENGTH_A0 = 4707.0, 98.96                                   # E_h a_0^6 and a_0, of the triplet potential
+SPECIES = {87: (4707.0, 98.96, (20.05, 20.15)), 85: (4707.0, -388.0, (20.50, 20.60))}          # C6 (E_h a_0^6) and the scattering length (a_0) of the triplet potential, and two core radii that hold one solution
+C6_AU, LENGTH_A0, CORES_A0 = SPECIES[config.ISOTOPE]
 HARTREE_UK = 4.3597447222071e-18 / C.KB * 1e6
 MU_AU = 0.5 * C.MASS / 9.1093837015e-31                            # the reduced mass of two atoms in electron masses
 ENERGIES_UK = np.concatenate([np.arange(2.0, 60.0, 8.0), np.arange(60.0, 700.0, 10.0), np.arange(700.0, 2001.0, 100.0)])
@@ -57,7 +59,7 @@ def _wave(E_uK, l, core, end):
 
 
 @lru_cache(maxsize=None)
-def core_radius(low=20.05, high=20.15):
+def core_radius(low=CORES_A0[0], high=CORES_A0[1]):
     """the radius (a_0) of the repulsive core that gives the scattering length, between two values that hold one solution. The phase shifts below 1 mK do not depend on which"""
     def length(core):
         u, slope = _wave(0.0, 0, core, 3000.0)
@@ -126,17 +128,26 @@ def quanta(T_uK=config.STARTS["default"][0], z0_um=None, count=20000, levels=40)
 
 
 class Partners:
-    """the other atoms of a site: their number and their temperature across the core (uK)"""
+    """the other atoms of a site: their number and their temperature across the core (uK). They have the velocities of the whole thermal distribution, or with bound those of the atoms that the lattice holds,
+    whose energy lies below the edge of the site"""
 
-    def __init__(self, number, T_uK=config.STARTS["default"][0]):
+    def __init__(self, number, T_uK=config.STARTS["default"][0], bound=False):
         from . import orbits as OB
-        self.number, self.T_uK = float(number), float(T_uK)
+        self.number, self.T_uK, self.bound = float(number), float(T_uK), bound
         self.r = np.linspace(0.0, trap.core_radius_um(), 2001)
         U = trap.depth_uK()
         V = np.minimum(OB._POTENTIAL[0](self.r), U)
         rho = np.exp(-V / self.T_uK) - np.exp(-U / self.T_uK)      # the bound part of the thermal distribution, integrated over the transverse velocities
-        self.rho = rho / (np.sum(2 * np.pi * self.r * rho) * self.r[1])
+        self.rho, self.left = rho / (np.sum(2 * np.pi * self.r * rho) * self.r[1]), np.exp((V - U) / self.T_uK)          # left: the share of the whole distribution that no site holds at each distance
         self.speed = np.sqrt(self.T_uK / OB.KIN)                   # the rms velocity of a partner along one direction, um/us
+
+    def velocities(self, normal, r_um):
+        """the transverse velocities (um/us) of partners at the distances r_um from pairs of normal random numbers"""
+        v = self.speed * normal
+        if self.bound:                                             # exp(-s^2 / 2) of a pair with the length s is uniform. The bound part of the distribution takes the values above left
+            s2, left = np.sum(normal ** 2, axis=1), np.interp(r_um, self.r, self.left)
+            v = v * np.sqrt(-2 * np.log(left + (1 - left) * np.exp(-0.5 * s2)) / np.maximum(s2, 1e-300))[:, None]
+        return v
 
     def density(self, r_um):
         """rho(r), the density across the core of one partner (um^-2)"""
@@ -185,7 +196,7 @@ class Collisions:
         self.each = np.zeros(M, int) if self.each is None else self.each
         if self.z0_um is None:                                     # the zero-point amplitude of each site, eta_t / k_t of core.motion.Lattice
             self.z0_um = np.array([nd["motion"].eta_t for nd in sites.nodes]) / (2 * np.pi / (config.TRAP_WAVELENGTH_NM * 1e-3))
-        other = q.speed * self.rng.standard_normal((M, 2))
+        other = q.velocities(self.rng.standard_normal((M, 2)), np.hypot(pos[:, 0], pos[:, 1]))
         u, chi, turn, stay = self.rng.random((4, M))
         g = vel - other
         speed = np.hypot(g[:, 0], g[:, 1])

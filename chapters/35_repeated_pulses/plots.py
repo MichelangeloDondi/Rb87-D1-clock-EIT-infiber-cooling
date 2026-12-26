@@ -19,7 +19,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import numpy as np                                                 # noqa: E402
-from core import constants as C, figures, optimize as O, pages, raman as RA, shelving as SH, style, trajectories as TR, trap              # noqa: E402
+from core import constants as C, curves, figures, optimize as O, pages, raman as RA, shelving as SH, style, trajectories as TR, trap              # noqa: E402
 
 CHAPTER, ROOT = 35, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
@@ -96,7 +96,9 @@ def train_figure(d):
     fig, (ax, bx) = style.figure("two", 7.0, ncols=2)
     fig.subplots_adjust(left=0.08, right=0.985, bottom=0.15, top=0.80, wspace=0.24)
     for r in q["levels"]:
-        ax.plot(q["cycles"], np.maximum(r["cycles"], 1e-4), ms=4, lw=style.DATA_PT, label="n = %d" % r["level"], **LEVEL[r["level"]])
+        share = np.array(r["cycles"], float)
+        look = dict(LEVEL[r["level"]], **({} if r["level"] else dict(ls="none")))          # so few atoms of n = 0 that a line would say too much
+        ax.plot(q["cycles"], np.where(share > 0, share, np.nan), ms=4, lw=style.DATA_PT, label="n = %d" % r["level"], **look)
     ax.plot(q["cycles"], np.mean([r["cycles"] for r in q["carrier"]], axis=0), color=style.MUTED, lw=style.DATA_PT, marker="v", ms=4, mfc="white", label="on the carrier")
     ax.plot(q["cycles"], q["scattered"], color=style.MUTED, lw=style.DATA_PT, ls=style.DOTTED, label="Raman scattering")
     ax.set(yscale="log", ylim=(1e-4, 1.6), xlim=(0, 21), xlabel="number of cycles", ylabel="share of the atoms counted")
@@ -106,10 +108,10 @@ def train_figure(d):
     mid = 0.5 * (np.array(q["bins_um"][:-1]) + np.array(q["bins_um"][1:]))
     for r in q["levels"]:
         if r["level"]:
-            pts = [(m, v[k]) for m, v in zip(mid, r["rings"]) if v is not None]
-            bx.plot(*zip(*pts), ms=4, lw=style.DATA_PT, label="train, n = %d" % r["level"], **LEVEL[r["level"]])
+            pts = np.array([(m, v[k]) for m, v in zip(mid, r["rings"]) if v is not None])
+            curves.draw(bx, *pts.T, 0.02 * np.ones(len(pts)), ms=4, lw=style.DATA_PT, label="train, n = %d" % r["level"], **LEVEL[r["level"]])
     one = [(s["r_um"], s["red"][1]) for s in q["single"] if len(s["red"]) > 1]
-    bx.plot([a for a, _ in one], np.array([b for _, b in one]) / one[0][1], color=style.MUTED, lw=style.DATA_PT, ls=style.DASHED, label="single pulse, n = 1")
+    bx.plot(*curves.fit([a for a, _ in one], np.array([b for _, b in one]) / one[0][1], 0.02, "falling")[:2], color=style.MUTED, lw=style.DATA_PT, ls=style.DASHED, label="single pulse, n = 1")
     bx.set(ylim=(0, 1.15), xlim=(0, 20), xlabel="distance from the axis (µm)", ylabel="share of the atoms counted")
     bx.legend(loc="lower center", frameon=False, fontsize=style.TEXT_MIN_PT, bbox_to_anchor=(0.53, 1.0), ncol=2)
     for a, letter in ((ax, "a"), (bx, "b")):

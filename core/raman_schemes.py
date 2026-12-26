@@ -71,8 +71,9 @@ def _per_area():
 def beams(q, phase_noise_dB=None):
     """what the Raman beams do beside the pulse q (core.raman_cooling.Core): their photons, and for a phase noise in dBc/Hz near the detuning of the pulse the transfers on the carrier and the sidebands
     together, the noise times a quarter of the integral of the squared Rabi frequency"""
-    area = 2e-3 * np.pi * q.rabi_kHz * 0.42 * q.duration_us
-    flips = 0.0 if phase_noise_dB is None else 10 ** (phase_noise_dB / 10) * 0.25 * 0.3046e-6 * q.duration_us * (2e3 * np.pi * q.rabi_kHz) ** 2
+    us = RC.clocked(q.duration_us)
+    area = 2e-3 * np.pi * q.rabi_kHz * 0.42 * us
+    flips = 0.0 if phase_noise_dB is None else 10 ** (phase_noise_dB / 10) * 0.25 * 0.3046e-6 * us * (2e3 * np.pi * q.rabi_kHz) ** 2
     return dict(photons=tuple(v * area for v in _per_area()), flips=flips)
 
 
@@ -126,7 +127,7 @@ def searched(pool, unit, name, condition, x0, fresh):
         return dict(x=x.tolist(), n=float(np.exp(v)), evaluations=record["evaluations"])
     q = unit("pulse_" + key, [list(map(float, x0)), repr(condition), fresh], compute)
     each = CLOUDS[len(parts)]
-    got = unit("clouds_" + key, [q["x"], repr(condition), COUNT, each], lambda: pool.map(cloud, [(name, condition, e, q["x"], i * each + k) for i, (e, _) in enumerate(parts) for k in range(each)], chunksize=1))
+    got = unit("clouds_" + key, [q["x"], repr(condition), COUNT, each, RC.SAMPLED], lambda: pool.map(cloud, [(name, condition, e, q["x"], i * each + k) for i, (e, _) in enumerate(parts) for k in range(each)], chunksize=1))
     w = np.array([v for _, v in parts])
     of = lambda k: np.reshape([g[k] for g in got], (len(parts), each, -1))                    # parts x clouds x times
     mean = {k: float(w @ of(k).mean(axis=1)[:, 0]) for k in ("n_window", "lost_10ms", "P0", "photons", "home")}

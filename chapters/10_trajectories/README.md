@@ -23,7 +23,7 @@ This chapter runs 99993 quantum trajectories from the initial temperature of 200
 *__Fig. 10.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ The optimum of [Table 10.1](#optimum-map-and-cooling-beyond-10-ms), for an atom on the fiber axis. Both Λ systems of the probe and the control are coherent through both excited hyperfine levels. The clock pair runs through |2′,0⟩ and |1′,0⟩ (vermilion). The second pair runs through |2′,+1⟩ and |1′,+1⟩ (purple). Each system has the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The scheme is drawn as [Fig. 3.1](../03_d1_manifold/README.md#level-scheme-and-transitions), with the populations averaged over the trajectories of the cloud.*
 
 <!-- begin far_note -->
-The rows without a letter in the table are 24 couplings of the tones to the other ground hyperfine level, 5.9 to 8.7 GHz from resonance. At the optimum of [chapter 7](../07_f1_interference/README.md#clock-state-light-shifts-and-scattering) for one atom on the axis, a model without them would give ⟨n⟩ after 10 ms = 5.00 × 10⁻³ instead of 5.17 × 10⁻³, 3.3 percent less.
+The rows without a letter in the table are 24 couplings of the tones to the other ground hyperfine level, 5.9 to 8.7 GHz from resonance. At the optimum of [chapter 7](../07_f1_interference/README.md#clock-state-light-shifts-and-scattering) for one atom on the axis, a model without them would give ⟨n⟩ after 10 ms = 5.00 × 10⁻³ in place of 5.17 × 10⁻³, 3.3 percent less.
 <!-- end far_note -->
 
 ### Trajectories along the orbits
@@ -60,7 +60,7 @@ An atom in the dark state |D, n⟩ couples to the light only through its motion 
 |D, n\rangle \xrightarrow{\ nA_-\ } |D, n - 1\rangle, \qquad |D, n\rangle \xrightarrow{\ (n + 1)A_+\ } |D, n + 1\rangle. \qquad (4)
 ```
 
-Each step passes through the narrow state, which is mostly |g₂⟩, and ends with a decay into |g₁⟩. A quantum removed therefore costs several photons. The other tones also excite the clock states, at the rates of [Fig. 9.7](../09_radial_motion/README.md#clock-state-light-shifts-and-scattering). A trajectory stays dark in its axial ground level for long stretches, and its ⟨n⟩ jumps at a heating photon ([Fig. 10.6](#trajectories-at-the-optimum)).
+Each step passes through the narrow state, which is mostly |g₂⟩, and ends with a decay into |g₁⟩. A quantum removed therefore takes several photons. The other tones also excite the clock states, at the rates of [Fig. 9.7](../09_radial_motion/README.md#clock-state-light-shifts-and-scattering). A trajectory stays dark in its axial ground level for long stretches, and its ⟨n⟩ jumps at a heating photon ([Fig. 10.6](#trajectories-at-the-optimum)).
 
 Each emitted photon kicks the atom by ħku along the axis and by ħk√(1 − u²) across it. On average the kick adds
 
@@ -72,7 +72,7 @@ with ⟨u²⟩ = 2/5 for a σ photon and 1/5 for a π photon ([Appendix B](APPEN
 
 An atom cooled into |D, 0⟩ in the region of best cooling reaches the weakly lit edge still dark and in its axial ground level. It leaves this state only through a photon, which the weak light there makes rare. The quasi-static description of [chapter 9](../09_radial_motion/README.md#the-dressed-states-along-an-orbit) keeps only ⟨n⟩ at each radius and misses this correlation (Fig. 10.2).
 
-⟨n⟩ of the cloud is the mean over the atoms still trapped, and the survival is the fraction of the atoms of the cloud that they form ([which atoms](../../docs/LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)). The survival is not a loading efficiency, since the model follows neither the molasses nor the transport. The [Raman thermometry](../../chapters/15_raman_thermometry/README.md) and the [measured loss](../../docs/MEASUREMENT.md#selective-loss-and-the-axial-occupation) test these predictions.
+⟨n⟩ of the cloud is the mean over the atoms still trapped, and the survival is the fraction of the atoms of the cloud that they form ([which atoms](../../docs/LIMITATIONS.md#cloud-selection-in-chapters-8-to-10)). The loading efficiency lies outside the model, which follows neither the molasses nor the transport. The [Raman thermometry](../../chapters/15_raman_thermometry/README.md) and the [measured loss](../../docs/MEASUREMENT.md#selective-loss-and-the-axial-occupation) test these predictions.
 
 ### Parameters
 
@@ -134,7 +134,7 @@ With the radial recoil the <!--v:previous_count-->40008<!--/v--> trajectories gi
 
 ![Optimization map](images/fig3_map.png)
 
-*__Fig. 10.3. Optimization map.__ (a) ⟨n⟩ after 10 ms of <!--v:map_count-->4351<!--/v--> trajectories at each point of a grid of 7 × 7 detunings and probe ratios around the optimum (star). The quantities ε and δ_eff are held. The settings f_A, R and B are held as well. The powers follow the detuning. (b) The same points against the quasi-static description of chapter 9 at the same settings. The panel shows their standard errors and the line of equal values (dashed).*
+*__Fig. 10.3. Optimization map.__ (a) ⟨n⟩ after 10 ms of <!--v:map_count-->4351<!--/v--> trajectories at each point of a grid of 7 × 7 detunings and probe ratios around the optimum (star). The quantities ε and δ_eff are held. The settings f_A, R and B are held as well. The powers follow the detuning. The colors are a smooth surface through the points computed (dots), within their errors. (b) The same points against the quasi-static description of chapter 9 at the same settings. The panel shows their standard errors and the line of equal values (dashed).*
 
 Over the <!--v:map_points-->49<!--/v--> points of the map the trajectories give between <!--v:map_low-->0.42<!--/v--> and <!--v:map_high-->0.77<!--/v--> times the quasi-static value. At the optimum they give <!--v:map_center-->0.54<!--/v--> times<!--v:map_lowest-->, where both descriptions give their lowest ⟨n⟩<!--/v--> (Fig. 10.3b). <!--v:discussion_optimum-->The quasi-static description overestimates ⟨n⟩ over the whole map. Within the resolution of the search, it still finds the settings that minimize ⟨n⟩. Every neighbor of the optimum of chapter 9 in the search raises ⟨n⟩ after 10 ms. The trajectories of the map are lowest at the same settings (Figs. 10.3 and 10.4).<!--/v-->
 

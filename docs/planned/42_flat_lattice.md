@@ -22,4 +22,4 @@ The base is [Flat profiles of both cooling beams](41_flat_both_beams.md), with t
 
 ## Experimental decision
 
-Whether a flat lattice is worth its loss of depth, or needs the power of [Lattice power](../../chapters/16_light_powers/README.md). With every atom at the same ω_z, the motional sidebands of the cloud narrow to those of one atom. This is a direct test of the flatness. Their frequency measures the depth. The cost is a shaped 1064 nm launch ([README, Fig. 10](../../README.md#what-i-built-for-this-experiment)). It must be held stable during the transport.
+Whether a flat lattice is worth its loss of depth, or needs the power of [Lattice power](../../chapters/16_light_powers/README.md). With every atom at the same ω_z, the motional sidebands of the cloud narrow to those of one atom. This is a direct test of the flatness. Their frequency measures the depth. It takes a shaped 1064 nm launch ([README, Fig. 11](../../README.md#what-i-built-for-this-experiment)) that stays stable during the transport.

@@ -4,7 +4,7 @@
 [← 28. Wavelength and power of the lattice](../28_lattice_map/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [30. Raman thermometry in impure light →](../30_thermometry_claims/README.md)
 <!-- end nav -->
 
-The stretched pair cools the cloud of the D2 line about twice as well as the clock pair ([chapter 17](../17_stretched_pair/README.md)). Its two ground sublevels move against each other in the field by <!--v:slope_d2_stretched-->1.38<!--/v--> MHz/G. Those of the clock pair keep their distance to first order. This chapter asks how steady and how well known the field must be. The moving clouds cool in fields that err, scatter from run to run, oscillate at 50 Hz and fluctuate. A circular part of the lattice light acts as a field as well. The transitions on which the pair rests come first.
+The stretched pair cools the cloud of the D2 line about twice as well as the clock pair, with the light of either optimized alike ([chapter 14](../14_polarization/README.md#every-configuration-optimized-alike)). Its two ground sublevels move against each other in the field by <!--v:slope_d2_stretched-->1.38<!--/v--> MHz/G. Those of the clock pair keep their distance to first order. This chapter asks how steady and how well known the field must be. The moving clouds cool in fields that err, scatter from run to run, oscillate at 50 Hz and fluctuate. A circular part of the lattice light acts as a field as well. The transitions on which the pair rests come first.
 
 ## The transitions of the two pairs
 
@@ -24,7 +24,7 @@ An independent program confirms these rates and the cooling of both pairs. It ho
 
 *__Fig. 29.2. Slow errors of the field,__ along the fiber or along the tilted field of the stretched pairs, with every tone held. (a) The same error in every run, positive where the field is too strong. (b) The mean over runs whose field scatters with a normal distribution, from the curves of (a). The clock pair of the D1 line, near zero field, is that of [chapter 11](../11_d2_line/README.md).*
 
-An error of the field shifts the two-photon resonance of the stretched pair by 1.4 kHz for each milligauss. ⟨n⟩ of its D2 cloud rises to <!--v:slow_m10_d2_stretched-->0.021<!--/v--> where the field is 10 mG too weak and to <!--v:slow_m20_d2_stretched-->0.056<!--/v--> at 20 mG (Fig. 29.2a). A field that is too strong costs less, <!--v:slow_p20_d2_stretched-->0.018<!--/v--> at 20 mG. A field set 5 mG too strong is therefore the safest choice. The stretched pair of the D1 line bears ±20 mG, and the clock pair of the D2 line does not change within ±30 mG.
+An error of the field shifts the two-photon resonance of the stretched pair by 1.4 kHz for each milligauss. ⟨n⟩ of its D2 cloud rises to <!--v:slow_m10_d2_stretched-->0.021<!--/v--> where the field is 10 mG too weak and to <!--v:slow_m20_d2_stretched-->0.056<!--/v--> at 20 mG (Fig. 29.2a). A field that is too strong has less effect, <!--v:slow_p20_d2_stretched-->0.018<!--/v--> at 20 mG. A field set 5 mG too strong is therefore the safest choice. The stretched pair of the D1 line bears ±20 mG, and the clock pair of the D2 line does not change within ±30 mG.
 
 A field that scatters from run to run by 10 mG rms gives a mean ⟨n⟩ of <!--v:scatter_10_d2_stretched-->0.017<!--/v--> on the D2 line and <!--v:scatter_10_d1_stretched-->0.013<!--/v--> on the D1 line (Fig. 29.2b). At 20 mG these values are <!--v:scatter_20_d2_stretched-->0.058<!--/v--> and <!--v:scatter_20_d1_stretched-->0.020<!--/v-->. The D2 cloud is then warmer than that of the clock pair. Most of its mean comes from the runs in which the field is too weak.
 
@@ -48,7 +48,7 @@ A flat noise dephases the two sublevels at a rate that grows with the square of 
 
 Circular light shifts the sublevels as a field along the fiber does. On the axis one percent of circular light equals <!--v:circular_mG-->1.7<!--/v--> mG. At S₃/S₀ = 0.1 ⟨n⟩ of the stretched pair on the D2 line is <!--v:circular_10_d2_stretched-->0.022<!--/v--> for one sense of rotation and <!--v:circular_m10_d2_stretched-->0.012<!--/v--> for the other. This circular part belongs to an extinction ratio of 26 dB of an elliptical lattice beam. The clock pair does not feel this light.
 
-The field of the coils can cancel the mean of this shift. The rest follows the depth of the sites, which differs across the core, and costs nothing. With the field set again ⟨n⟩ is <!--v:circular_20_set_d2_stretched-->0.011<!--/v--> even at S₃/S₀ = 0.2. A calibration of the field on the atoms therefore removes this shift, as long as the polarization of the lattice stays the same.
+The field of the coils can cancel the mean of this shift. The rest follows the depth of the sites, which differs across the core, and has no effect. With the field set again ⟨n⟩ is <!--v:circular_20_set_d2_stretched-->0.011<!--/v--> even at S₃/S₀ = 0.2. A calibration of the field on the atoms therefore removes this shift, as long as the polarization of the lattice stays the same.
 
 ## The direction of the field
 
@@ -56,17 +56,17 @@ The field of the coils can cancel the mean of this shift. The rest follows the d
 
 *__Fig. 29.5. The size and the direction of the field.__ ⟨n⟩ after 10 ms of one atom at rest on the axis, with the tones set on the pair at each field and the other settings held. A negative field points against the light. The model refuses the cells without a number, where two tones come near a further two-photon resonance.*
 
-The angle decides on the D1 line (Fig. 29.5b). With the field along the fiber the cooling fails at every field, since no light empties |2,+2⟩. The tilt gives the control a π part, which does ([chapter 17](../17_stretched_pair/README.md)). Between 4° and 14° ⟨n⟩ of the atom lies between <!--v:d1_low-->0.031<!--/v--> and <!--v:d1_high-->0.054<!--/v--> at every field against the light, so that the size of the field hardly matters.
+The angle decides on the D1 line (Fig. 29.5b). With the field along the fiber the cooling fails at every field, since no light empties |2,+2⟩. The tilt gives the control a π part, which does ([chapter 17](../17_stretched_pair/README.md)). Between 4° and 14° ⟨n⟩ of the atom lies between <!--v:d1_low-->0.031<!--/v--> and <!--v:d1_high-->0.054<!--/v--> at every field against the light, so that the size of the field hardly matters at these settings.
 
 On the D2 line the field has to point against the light (Fig. 29.5a). At −30 G the atom cools at every angle up to 10°, to between <!--v:d2_30_low-->0.024<!--/v--> and <!--v:d2_30_high-->0.030<!--/v-->. A stronger field needs the tilt and then cools an atom on the axis further, to <!--v:d2_45-->0.013<!--/v--> at −45 G and 10°. With the field along the light ⟨n⟩ stays above <!--v:d2_forward-->0.035<!--/v-->.
 
-The moving cloud of the D2 line accepts less than an atom at rest. With the other settings held its ⟨n⟩ is <!--v:cloud_own_d2_stretched-->0.011<!--/v--> at its own field and <!--v:cloud_m45_d2_stretched-->0.057<!--/v--> at −45 G and 10°. At −60 G and 20° it is <!--v:cloud_m60_d2_stretched-->0.048<!--/v-->, and at −20 G and 4° <!--v:cloud_m20_d2_stretched-->0.15<!--/v-->. The search of [chapter 17](../17_stretched_pair/README.md) moved the field together with the other settings and ended at −29 G.
+The moving cloud of the D2 line accepts less than an atom at rest. With the other settings held its ⟨n⟩ is <!--v:cloud_own_d2_stretched-->0.011<!--/v--> at its own field and <!--v:cloud_m45_d2_stretched-->0.057<!--/v--> at −45 G and 10°. At −60 G and 20° it is <!--v:cloud_m60_d2_stretched-->0.048<!--/v-->, and at −20 G and 4° <!--v:cloud_m20_d2_stretched-->0.15<!--/v-->. These are the settings of the cloud at −29 G. With every setting optimized at each field ⟨n⟩ is <!--v:searched_20-->0.015<!--/v--> at −20 G and <!--v:searched_50-->0.0090<!--/v--> at −50 G ([chapter 17](../17_stretched_pair/README.md)).
 
 The cloud of the D1 line follows the map. It has ⟨n⟩ = <!--v:cloud_own_d1_stretched-->0.011<!--/v--> at its own −47 G, <!--v:cloud_m20_d1_stretched-->0.013<!--/v--> at −20 G and <!--v:cloud_m10_d1_stretched-->0.017<!--/v--> at −10 G. In a weaker field the same relative error of the current gives fewer milligauss.
 
 ## Demands on the laboratory
 
-The two pairs ask different things of the laboratory. The clock pair needs its field of 3.23 G within a gauss, which any pair of coils gives. The stretched pair of the D2 line needs <!--v:field_d2_stretched-->29<!--/v--> G that repeat within some ten milligauss. From run to run a scatter of <!--v:equal_mG-->14<!--/v--> mG rms, <!--v:equal_part-->5 × 10⁻⁴<!--/v--> of the field, raises its mean ⟨n⟩ to the <!--v:n_clock-->0.027<!--/v--> of the clock pair.
+The two pairs ask different things of the laboratory. The clock pair needs its field of 3.23 G within a gauss, which any pair of coils gives. The stretched pair of the D2 line needs <!--v:field_d2_stretched-->29<!--/v--> G that repeat within some ten milligauss. From run to run a scatter of <!--v:equal_mG-->14<!--/v--> mG rms, <!--v:equal_part-->5 × 10⁻⁴<!--/v--> of the field, raises its mean ⟨n⟩ to the <!--v:n_clock-->0.027<!--/v--> of the design to build now.
 
 ![The error of the field at which the mean occupation rises by half, for four clouds and four kinds of error](images/fig6_tolerance.png)
 

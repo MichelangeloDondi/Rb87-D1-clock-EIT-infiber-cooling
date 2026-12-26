@@ -32,6 +32,8 @@ W_0(\tau) = \frac{W(\tau, \tfrac{1}{4}) - W(\tau, 1)}{3}, \qquad W_\mathrm{p}(\t
 | D2 line, stretched pair | 1.7 × 10⁶ | 0.67 | 2.6 × 10⁶ | 5.9 × 10⁵ |
 | D1 line, clock pair, no pump | 1.9 × 10⁷ | 0.43 | 4.3 × 10⁷ | 3.4 × 10⁶ |
 | D1 line, stretched pair | 5.0 × 10⁶ | 0.35 | 1.4 × 10⁷ | 5.7 × 10⁵ |
+| D1 line, clock pair, pump laser | 1.9 × 10⁷ | 0.32 | 5.7 × 10⁷ | 3.4 × 10⁶ |
+| D1 line, clock pair, second EOM tone | 1.9 × 10⁷ | 0.22 | 8.5 × 10⁷ | 3.4 × 10⁶ |
 <!-- end budget -->
 
 *Table 26.1. The probe and one cold atom of each cloud.*

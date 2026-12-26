@@ -5,7 +5,9 @@
 Fig. 33.1 (images/fig1_arms.png): the laser, its two arms near the hyperfine lines of the D2 line and the tones that a modulator each makes from them, for both isotopes.
 Fig. 33.2 (images/fig2_layout.png): the path of the light from the laser to the two ends of the fiber.
 Fig. 33.3 (images/fig3_power.png): the efficiency of published modulators against the shift that the arms need, and the power of every tone in the fiber against the power at hand.
-Fig. 33.4 (images/fig4_leftover.png): the estimate of <n> when an electro-optic modulator makes the light on the lower ground level, against its drive, and with a tone that runs back along the fiber.
+Fig. 33.4 (images/fig4_leftover.png): the estimate of <n> with light of the laser itself in the fiber, when an electro-optic modulator makes the light on the lower ground level, and with a tone that runs back along the fiber.
+Fig. A33.1 (images/figA1_ranking.png): the signal of every line of the vapor and the modulators of the best plan with the laser there.
+Fig. V33.1 (images/figV1_pump.png): the signal of the closed lines against the intensity of the pump beam.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
 """
@@ -24,12 +26,11 @@ from core import aom, figures, optimize as O, pages, style         # noqa: E402
 CHAPTER, ROOT = 33, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 LASER_W, SYNTHESIZER_dBc, POOR_dBc = 20e-3, -130.0, -110.0          # the laser at 780 nm, and the noise of a good and of a poor synthesizer a few hundred kilohertz from its carrier (dBc/Hz)
-FILES = ("lines", "plan", "leftover", "mirrored")
+FILES = ("lines", "vapor", "layouts", "plan", "leftover", "mirrored", "leak", "guarded", "clouds")
 INK = {"85": style.OKABE_ITO["vermilion"], "87": style.MUTED}
 NAME = {"85": "⁸⁵Rb", "87": "⁸⁷Rb"}
 GROUND = {"85": (3, 2), "87": (2, 1)}                              # the upper ground level first, whose lines have the lower frequency
 SHOWN = {"85": "D2 stretched", "87": "D2 clock 2"}                 # the pair whose plan stands in the figures
-SPAN_MHZ = 600.0                                                   # of each panel of Fig. 33.1
 SAID = {"control": "control", "probe": "probe", "dark-state pump": "pump", "F = 2 repumper": "repumper"}
 
 
@@ -45,16 +46,16 @@ def levels(d, isotope, F, line="D2"):
     return [q["MHz"] for q in d["lines"][isotope][line]["lines"] if q["F"] == F and len(q["excited"]) == 1]
 
 
-def shift(d, isotope, line="D2"):
-    """half the distance between the lines of the two ground levels"""
+def splitting(d, isotope, line="D2"):
+    """the distance between the lines of the two ground levels to one excited level"""
     a, b = ({tuple(q["excited"]): q["MHz"] for q in d["lines"][isotope][line]["lines"] if q["F"] == F} for F in GROUND[isotope])
     common = next(e for e in a if e in b and len(e) == 1)
-    return 0.5 * (b[common] - a[common])
+    return b[common] - a[common]
 
 
-def at_hand_W(isotope):
-    """the power that a tone of the plan of the isotope can have in the fiber"""
-    return aom.at_hand_W(LASER_W, isotope)
+def at_hand_W(plan, name):
+    """the power that a tone of the plan can have in the fiber"""
+    return aom.at_hand_W(LASER_W, plan, name)
 
 
 def shown(d, isotope):
@@ -63,106 +64,119 @@ def shown(d, isotope):
     return q.get(SHOWN[isotope]) or next(iter(q.values()), None)
 
 
+ARM = {"lower": ("control", "F = 2 repumper"), "upper": ("probe", "dark-state pump")}          # the tones of each arm
+SPAN_MHZ = {"85": (-290.0, 285.0), "87": (-565.0, 235.0)}          # of the panels of Fig. 33.1, from the line to the highest excited level
+
+
+def times(r, digits=0):
+    """a shift as the passes times the drive"""
+    return "%s%s%.*f MHz" % ("+" if r["order"] > 0 else "−", "" if r["passes"] == 1 else "%d × " % r["passes"], digits, r["drive"])
+
+
 def arms_figure(d):
-    """for each isotope a panel near the lines of each ground level, with the arm and its two tones, and between the panels the laser with the shifts to both arms"""
+    """the absorption of the cell with the laser of each isotope and its second arm, and below it the signal near the lines of each ground level with the arm and its two tones"""
     style.setup()
-    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 9.6 * style.CM))
-    over = fig.add_axes([0, 0, 1, 1])
-    over.set_axis_off()
-    over.set_gid("decoration")
-    over.set(xlim=(0, 1), ylim=(0, 1))
-    left, width, height = (0.075, 0.685), 0.30, 0.285
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 14.6 * style.CM))
+    ax, s = fig.add_axes([0.075, 0.750, 0.905, 0.215]), d["vapor"]["lines"]["D2"]
+    nu, bare, pumped = (np.array(s[k]) for k in ("MHz", "bare", "pumped"))
+    ax.plot(1e-3 * nu, bare, color=style.LIGHT, lw=1.0, label="without the pump beam")
+    ax.plot(1e-3 * nu, pumped, color=style.INK, lw=0.8, label="with the pump beam")
+    ax.set(xlim=(-3.1, 4.9), ylim=(0, 1.62), yticks=(0, 0.5, 1.0), xlabel="frequency from the center of the D2 line of ⁸⁵Rb (GHz)", ylabel="absorption (relative)")
+    ax.yaxis.set_label_coords(-0.052, 0.36)
+    ax.legend(loc="upper left", bbox_to_anchor=(0.03, 1.10), ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT)
+    for iso, F, x in (("87", 2, -2.62), ("85", 3, -0.60), ("85", 2, 1.17), ("87", 1, 4.42)):
+        ax.text(x, 0.42 if iso == "87" and F == 2 else 0.50 if iso == "85" else 0.27, "%s\nF = %d" % (NAME[iso], F), ha="center", va="bottom", fontsize=style.TICK_PT, color=INK[iso], linespacing=1.05)
+    for iso, y in (("85", 1.17), ("87", 1.38)):
+        q = shown(d, iso)
+        a, b, g = 1e-3 * q["laser"], 1e-3 * q["upper"], q["gigahertz"]["upper"]
+        for x in (a, b):
+            ax.plot([x, x], [pumped[np.argmin(np.abs(1e-3 * nu - x))], y], color=INK[iso], lw=0.7, ls=style.DOTTED, zorder=1)
+        ax.add_patch(style.Arrow((a, y), (b, y), color=INK[iso], lw=1.1))
+        ax.plot([a], [y], marker="D", ms=5.0, color=INK[iso], ls="none", zorder=5)
+        ax.text(0.5 * (a + b), y + 0.03, "%s, %d × %.2f GHz" % (NAME[iso], g["passes"], 1e-3 * g["drive"]), ha="center", va="bottom", fontsize=style.TICK_PT, color=INK[iso])
+    style.panel(ax, "a", x=-0.045, y=1.03)
     for row, iso in enumerate(("85", "87")):
-        q, y0, axes = shown(d, iso), 0.60 - 0.475 * row, []
-        line = next(k for k, v in d["plan"][iso].items() if v is q).split()[0]
-        found = {(r["F"], tuple(r["excited"])): r["MHz"] for r in d["lines"][iso][line]["lines"]}
-        for k, F in enumerate(GROUND[iso]):
-            ax, arm = fig.add_axes([left[k], y0, width, height]), q[("lower", "upper")[k]]
-            axes.append(ax)
+        q = shown(d, iso)
+        found = {(r["F"], tuple(r["excited"])): r["MHz"] for r in d["lines"][iso]["D2"]["lines"]}
+        for k, (side, F) in enumerate(zip(("lower", "upper"), GROUND[iso])):
+            bx = fig.add_axes([0.075 + 0.480 * k, 0.405 - 0.335 * row, 0.425, 0.205])
             rows = {e[0]: f for (g, e), f in found.items() if g == F and len(e) == 1}
-            zero = rows[max(rows)]                                   # the line to the highest excited level
+            zero, arm = rows[max(rows)], q[side]
+            x = nu - zero
+            near = (x > SPAN_MHZ[iso][0]) & (x < SPAN_MHZ[iso][1])
+            y = (bare - pumped)[near]
+            bx.plot(x[near], 0.62 + 0.42 * y / y.max(), color=INK[iso], lw=0.9)
             for e, f in rows.items():
-                ax.vlines(f - zero, 0.80, 0.98, color=INK[iso], lw=1.2)
-                ax.text(f - zero, 1.03, "%d" % e, ha="center", va="bottom", fontsize=style.TICK_PT, color=INK[iso])
-            if q["lock"] and q["lock"][0] == F:
-                ax.plot([arm - zero] * 2, [0.36, 0.80], color=style.MUTED, lw=0.8, ls=style.DOTTED, zorder=1)
-                ax.text(arm - zero, 0.60, " lock", ha="left", va="center", fontsize=style.TEXT_MIN_PT, color=style.MUTED)
-            ax.plot([arm - zero], [0.30], marker="D", ms=5.0, color=style.INK, ls="none", zorder=5)
-            pair = [q["tones"][n] for n in (("control", "F = 2 repumper") if k == 0 else ("probe", "dark-state pump"))]
-            alike = pair[0]["order"] == pair[1]["order"]           # both tones on one side of the arm: the label of the farther one stands beside its line
-            for name in ("control", "F = 2 repumper") if k == 0 else ("probe", "dark-state pump"):
-                f = q["tones"][name]
-                ax.add_patch(style.Arrow((arm - zero, 0.30), (f["MHz"] - zero, 0.30), color=style.COLOR[name], lw=1.2))
-                ax.vlines(f["MHz"] - zero, 0.30, 0.72, color=style.COLOR[name], lw=1.4)
-                x, y = (f["MHz"] - zero + 12 * f["order"], 0.70) if alike and f["drive"] == max(p["drive"] for p in pair) else (arm - zero + 12 * f["order"], 0.22)
-                ax.text(x, y, "%s\n%s%.0f MHz" % (SAID[name], "+" if f["order"] > 0 else "−", f["drive"]), ha="left" if f["order"] > 0 else "right", va="top", fontsize=style.TEXT_MIN_PT, linespacing=1.05)
-            inside = [f - zero for f in rows.values()] + [q["tones"][n]["MHz"] - zero for n in (("control", "F = 2 repumper") if k == 0 else ("probe", "dark-state pump"))]
-            center = 0.5 * (min(inside) + max(inside))
-            ax.set(xlim=(center - SPAN_MHZ / 2, center + SPAN_MHZ / 2), ylim=(0, 1.0), yticks=[], xlabel="frequency from F = %d → F′ = %d (MHz)" % (F, max(rows)))
-            ax.text(0.10, 1.20, "%s, lines from F = %d" % (NAME[iso], F), transform=ax.transAxes, ha="left", va="bottom", fontsize=style.LABEL_PT, color=INK[iso])
-            style.panel(ax, "abcd"[2 * row + k], x=0.0, y=1.20)
-            ax.spines["left"].set_visible(False)
-        y = y0 + 0.30 * height
-        middle = 0.53
-        over.plot([middle], [y], marker="D", ms=6.5, color=style.INK, ls="none", zorder=5)
-        over.text(middle, y - 0.035, "laser", ha="center", va="top", fontsize=style.TICK_PT)
-        for k, s in enumerate((-1, 1)):
-            x1 = left[0] + width + 0.012 if s < 0 else left[1] - 0.012
-            over.add_patch(style.Arrow((middle + 0.012 * s, y), (x1, y), color=style.INK, lw=1.2))
-            over.text(0.5 * (middle + x1), y + 0.02, "%s%s%.2f GHz" % ("−" if s < 0 else "+", "" if q["passes"] == 1 else "%d × " % q["passes"], 1e-3 * q["drive"]), ha="center", va="bottom", fontsize=style.TICK_PT, linespacing=1.05)
-    figures.save(fig, IMAGES, "fig1_arms", path("lines", "plan"))
+                bx.vlines(f - zero, 1.10, 1.16, color=INK[iso], lw=0.9)
+                bx.text(f - zero, 1.18, "%d" % e, ha="center", va="bottom", fontsize=style.TEXT_MIN_PT, color=INK[iso])
+            bx.text(SPAN_MHZ[iso][0], 1.14, "F′ =", ha="left", va="bottom", fontsize=style.TEXT_MIN_PT, color=INK[iso])
+            first = side == "lower"
+            bx.plot([arm - zero] * 2, [0.10, 1.06 if first else 0.50], color=style.INK, lw=0.7, ls=style.DOTTED, zorder=1)
+            for n, name in enumerate(ARM[side]):
+                r, y0 = q["tones"][name], 0.40 - 0.25 * n
+                z = r["MHz"] - zero
+                bx.add_patch(style.Arrow((arm - zero, y0), (z, y0), color=style.COLOR[name], lw=1.3))
+                bx.vlines(z, y0 - 0.07, y0 + 0.07, color=style.COLOR[name], lw=1.6)
+                bx.text(arm - zero - 0.022 * (SPAN_MHZ[iso][1] - SPAN_MHZ[iso][0]) * r["order"], y0, "%s\n%s" % (SAID[name], times(r)), ha="left" if r["order"] < 0 else "right", va="center", fontsize=style.TEXT_MIN_PT, linespacing=1.05)
+                bx.plot([arm - zero], [y0], marker="D", ms=4.2, mfc=style.INK if first else "white", mec=style.INK, mew=0.8, ls="none", zorder=5)
+            bx.set(xlim=SPAN_MHZ[iso], ylim=(0, 1.20), yticks=[], xlabel="frequency from F = %d → F′ = %d (MHz)" % (F, max(rows)))
+            bx.set_xticks(range(-200 if iso == "85" else -500, 201, 100))
+            bx.spines["left"].set_visible(False)
+            style.panel(bx, "bcde"[2 * row + k], x=0.0, y=1.13)
+            bx.text(0.075, 1.13, "%s, %s" % (NAME[iso], "laser and lower arm" if first else "upper arm"), transform=bx.transAxes, ha="left", va="bottom", fontsize=style.TICK_PT, color=INK[iso])
+    figures.save(fig, IMAGES, "fig1_arms", path("lines", "plan", "vapor"))
 
 
 def power_figure(d):
-    """(a) the shift and the total efficiency of published modulators, with the shifts that the arms need, and (b) the power that every tone needs in the fiber against that at hand"""
-    fig, (ax, bx) = style.figure("two", 6.4, ncols=2, gridspec_kw=dict(width_ratios=(1, 1.15)))
-    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.17, top=0.91, wspace=0.44)
+    """(a) the shift and the total efficiency of published modulators, with the shifts that the upper arms need, and (b) for every tone the power that the atoms need and the power at hand"""
+    fig, (ax, bx) = style.figure("two", 7.4, ncols=2, gridspec_kw=dict(width_ratios=(1, 1.1)))
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.145, top=0.91, wspace=0.50)
     for name, (drive, passes, eta, ref) in aom.PUBLISHED.items():
         x = 1e-3 * drive * passes
         ax.plot([x], [100 * eta], marker="s" if drive > 1000 else "o", ms=5.5, color=style.OKABE_ITO["blue"] if drive > 1000 else style.INK, ls="none")
-        at, ha, va = {"two passes": ((2.58, 3.8), "center", "top"), "four passes": ((1.74, 30.0), "left", "center"), "eight passes": ((2.50, 15.0), "center", "top"), "twelve passes": ((4.42, 8.4), "center", "top")}[name]
+        at, ha, va = {"two passes": ((2.72, 5.0), "right", "center"), "four passes": ((1.60, 42.0), "center", "bottom"), "eight passes": ((3.08, 21.0), "left", "center"), "twelve passes": ((4.45, 8.6), "center", "top")}[name]
         ax.text(*at, "%d × %s [%d]" % (passes, "%.1f GHz" % (1e-3 * drive) if drive > 1000 else "%.0f MHz" % drive, ref), ha=ha, va=va, fontsize=style.TEXT_MIN_PT)
     for iso in ("85", "87"):
-        x = 1e-3 * shift(d, iso)
-        ax.axvline(x, color=INK[iso], lw=1.2, ls=style.DASHED if iso == "85" else "-", zorder=0)
-        ax.text(x + 0.06, 1.15, "%s,\narm" % NAME[iso], ha="left", va="bottom", fontsize=style.TEXT_MIN_PT, color=INK[iso], linespacing=1.05)
-    ax.set(yscale="log", ylim=(1, 100), xlim=(0, 5.4), xlabel="shift (GHz)", ylabel="light in the shifted beam (%)")
-    ax.set_yticks((1, 10, 100), ["1", "10", "100"])
-    y, ticks = 0, []
+        g = shown(d, iso)["gigahertz"]["upper"]
+        x, eta = 1e-3 * g["passes"] * g["drive"], 100 * aom.left(g["passes"])
+        ax.axvline(x, color=INK[iso], lw=1.0, ls=style.DASHED if iso == "85" else "-", zorder=0)
+        ax.text(x - 0.10, 0.125, "%s, upper arm" % NAME[iso], ha="right", va="bottom", fontsize=style.TEXT_MIN_PT, color=INK[iso])
+        if g["passes"] > 2:
+            ax.plot([x], [eta], marker="s", ms=5.5, mfc="white", mec=style.OKABE_ITO["blue"], mew=1.1, ls="none", zorder=4)
+            ax.text(x - 0.22, eta, "%d × %.1f GHz" % (g["passes"], 1e-3 * g["drive"]), ha="right", va="center", fontsize=style.TEXT_MIN_PT)
+    ax.set(yscale="log", ylim=(0.1, 100), xlim=(0, 7.0), xlabel="shift (GHz)", ylabel="light in the shifted beam (%)")
+    ax.set_yticks((0.1, 1, 10, 100), ["0.1", "1", "10", "100"])
+    y, marks = 0.0, {"control": "o", "F = 2 repumper": "D", "probe": "s", "dark-state pump": "^"}
     for iso in ("85", "87"):
-        if iso not in d.get("plan", {}):
-            continue
-        have = 1e9 * at_hand_W(iso)
-        first = y
         for case, q in d["plan"][iso].items():
             if not case.startswith("D2"):
                 continue
-            for name, r in q["tones"].items():
-                bx.plot([r["power_nW"]], [y], marker={"control": "o", "probe": "s", "dark-state pump": "^", "F = 2 repumper": "D"}[name], color=style.COLOR[name], ms=4.6, ls="none", zorder=3)
-            ticks.append((y, "%s, %s pair" % (NAME[iso], "stretched" if "stretched" in case else "clock" if iso == "87" else "end")))
-            y += 1
-        if y > first:
-            bx.plot([have, have], [first - 0.4, y - 0.6], color=INK[iso], lw=2.0)
-    for v, text in ticks:
-        bx.text(-0.02, v, text, transform=bx.get_yaxis_transform(), ha="right", va="center", fontsize=style.TICK_PT)
-    bx.set(xscale="log", xlim=(3e-3, 3e6), ylim=(max(y, 1) - 0.5, -0.5), yticks=[], xlabel="power in the fiber (nW)")
+            bx.text(-0.02, y + 1.5, "%s\n%s pair" % (NAME[iso], "stretched" if "stretched" in case else "clock"), transform=bx.get_yaxis_transform(), ha="right", va="center", fontsize=style.TICK_PT, linespacing=1.1)
+            for name, marker in marks.items():
+                need, have = q["tones"][name]["power_nW"], 1e9 * at_hand_W(q, name)
+                bx.plot([need, have], [y, y], color=style.COLOR[name], lw=1.0, zorder=2)
+                bx.plot([need], [y], marker=marker, color=style.COLOR[name], ms=4.4, ls="none", zorder=3)
+                bx.plot([have], [y], marker=marker, mfc="white", mec=style.COLOR[name], mew=1.0, ms=4.4, ls="none", zorder=3)
+                y += 1
+            y += 0.9
+    bx.set(xscale="log", xlim=(3e-3, 3e6), ylim=(y - 0.9, -1.0), yticks=[], xlabel="power in the fiber (nW)")
+    bx.set_xticks((1e-2, 1, 1e2, 1e4, 1e6), ["0.01", "1", "100", "10⁴", "10⁶"])
     bx.spines["left"].set_visible(False)
-    names = {"control": "control", "probe": "probe", "dark-state pump": "pump", "F = 2 repumper": "repumper"}
-    bx.legend([style.plt.Line2D([], [], color=style.COLOR[n], marker=m, ms=4.6, ls="none") for n, m in (("control", "o"), ("probe", "s"), ("dark-state pump", "^"), ("F = 2 repumper", "D"))] + [style.plt.Line2D([], [], color=style.INK, lw=2.0)],
-              list(names.values()) + ["at hand"], loc="upper center", bbox_to_anchor=(0.42, 1.13), ncol=5, frameon=False, fontsize=style.TEXT_MIN_PT, handletextpad=0.3, columnspacing=0.9)
+    keys = [style.plt.Line2D([], [], color=style.COLOR[n], marker=m, ms=4.4, ls="none") for n, m in marks.items()]
+    bx.legend(keys, [SAID[n] for n in marks], loc="upper center", bbox_to_anchor=(0.40, 1.12), ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT, handletextpad=0.3, columnspacing=1.0)
     for a, letter in ((ax, "a"), (bx, "b")):
-        style.panel(a, letter, x=-0.10 if letter == "a" else -0.36, y=1.04)
+        style.panel(a, letter, x=-0.10 if letter == "a" else -0.33, y=1.04)
     figures.save(fig, IMAGES, "fig3_power", path("lines", "plan"))
 
 
 def layout_figure(d):
     """in centimeters, the light from the laser through the modulators to both ends of the fiber"""
     style.setup()
-    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 6.7 * style.CM))
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 6.9 * style.CM))
     ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
     ax.set_gid("decoration")
     ax.set_axis_off()
-    ax.set(xlim=(0, 17.8), ylim=(1.05, 7.75))
+    ax.set(xlim=(0, 17.8), ylim=(0.95, 7.85))
     small = dict(fontsize=style.TEXT_MIN_PT)
 
     def box(x, y, w, h, label, fc="white"):
@@ -178,24 +192,27 @@ def layout_figure(d):
             ax.plot([0.5 * (x0 + x1)], [0.5 * (y0 + y1)], marker=m, color=color, ms=3.6, ls="none", zorder=4)
     light, grey, plans = "#8C1C13", "#E8E8E8", {iso: shown(d, iso) for iso in ("85", "87")}
     box(0.95, 4.4, 1.4, 0.95, "laser\n780 nm\n20 mW")
-    box(2.45, 4.4, 1.0, 0.75, "beam\nsplitter")
-    beam([(1.65, 4.4), (1.95, 4.4)], light)
-    said = "\n".join("%s\n%s%.2f GHz" % (NAME[iso], "" if q["passes"] == 1 else "%d × " % q["passes"], 1e-3 * q["drive"]) for iso, q in plans.items() if q)
-    box(4.35, 4.4, 1.55, 5.1, "AOM 1\n\n" + said, fc=grey)
-    for s in (1, -1):
-        y = 4.4 + 2.0 * s
-        beam([(2.45, 4.4 + 0.38 * s), (2.45, y), (3.57, y)], light, at=1)
-        beam([(5.13, y), (6.55, y)], light)
-        ax.text(5.2, y + 0.10 * s, "order %s1" % ("+" if s == 1 else "−"), ha="left", va="bottom" if s == 1 else "top", **small)
-    names = {"probe": "AOM 2\nprobe", "dark-state pump": "AOM 3\npump", "F = 2 repumper": "AOM 4\nrepumper", "control": "AOM 5\ncontrol"}
+    box(2.55, 4.4, 1.0, 0.75, "beam\nsplitter")
+    beam([(1.65, 4.4), (2.05, 4.4)], light)
+    said = "\n".join("%s: %d × %.2f GHz" % (NAME[iso], q["gigahertz"]["upper"]["passes"], 1e-3 * q["gigahertz"]["upper"]["drive"]) for iso, q in plans.items())
+    beam([(2.55, 4.78), (2.55, 6.4), (6.20, 6.4)], light, at=0)
+    box(4.32, 6.4, 2.65, 1.25, "gigahertz AOM\n" + said, fc=grey)
+    ax.text(5.78, 6.52, "upper\narm", ha="left", va="bottom", linespacing=1.0, **small)
+    beam([(2.55, 4.02), (2.55, 2.4), (6.20, 2.4)], light, at=0)
+    ax.text(5.78, 2.28, "lower\narm", ha="left", va="top", linespacing=1.0, **small)
+    locks = "\n".join("%s: F = %d → F′ = %s" % (NAME[iso], q["lock"][1], " and ".join(map(str, q["lock"][2]))) for iso, q in plans.items())
+    beam([(3.05, 4.4), (3.72, 4.4)], light, ls=style.DOTTED, at=0)
+    box(4.98, 4.4, 2.5, 0.95, "vapor cell, lock\n" + locks)
+
+    def passes(name):
+        k = sorted({q["tones"][name]["passes"] for q in plans.values()})
+        return "%s pass%s" % (" or ".join(map(str, k)), "" if k == [1] else "es")
     for s, tones in ((1, ("probe", "dark-state pump")), (-1, ("F = 2 repumper", "control"))):
         y = 4.4 + 2.0 * s
         for k, tone in enumerate(tones):
             yt = y + (0.62 if k == 0 else -0.62)
-            beam([(6.55, y), (6.55, yt), (6.95, yt)], light)
-            box(7.85, yt, 1.75, 0.72, names[tone], fc=grey)
-    box(6.62, 4.4, 2.0, 0.72, "vapor cell,\nlock of one arm")
-    beam([(5.75, 2.4), (5.75, 4.03)], light, ls=style.DOTTED, at=0)
+            beam([(6.20, y), (6.50, y), (6.50, yt), (6.90, yt)], light)
+            box(7.85, yt, 2.02, 0.80, "AOM, %s\n%s" % (SAID[tone], passes(tone)), fc=grey)
     box(10.35, 5.78, 1.2, 0.72, "coupler\n2 × 2")
     box(10.35, 3.02, 1.2, 0.72, "coupler\n2 × 2")
     c = style.COLOR
@@ -216,44 +233,104 @@ def layout_figure(d):
     figures.save(fig, IMAGES, "fig2_layout", path("lines", "plan"))
 
 
+def ranking_figure(d):
+    """for each isotope the lines and crossovers of the cell that a laser can be locked to, with the height of their signal and the number of modulators of the best layout with and without one in front of the cell"""
+    style.setup()
+    fig, axes = style.figure("two", 8.6, ncols=2)
+    fig.subplots_adjust(left=0.125, right=0.985, bottom=0.12, top=0.90, wspace=0.42)
+    heights = {(v["isotope"], v["F"], tuple(v["excited"])): v for v in d["vapor"]["lines"]["D2"]["features"]}
+    for ax, iso, letter in zip(axes, ("85", "87"), "ab"):
+        found = d["layouts"][iso]
+        case = max((k for k in found if k.startswith("D2") and "D1" not in k), key=lambda k: len(found[k]["cases"]))
+        best = {}
+        for v in found[case]["best"]:
+            best.setdefault((v["isotope"], v["F"], tuple(v["excited"])), {})[v["cell_passes"] > 0] = v
+        plan = shown(d, iso)["lock"]
+        rows = sorted((k for k in heights if k in best or k[0] == iso and heights[k]["height"] > 0), key=lambda k: -heights[k]["MHz"])
+        for y, k in enumerate(rows):
+            chosen = [k[0], k[1], list(k[2])] == plan
+            ax.barh(y, heights[k]["height"], height=0.62, color=INK[k[0]], alpha=1.0 if chosen else 0.35, zorder=2)
+            text = " or ".join("%d%s" % (best[k][c]["modulators"], "*" if c else "") for c in (False, True) if k in best and c in best[k]) or "none"
+            ax.text(1.12, y, text, ha="center", va="center", fontsize=style.TICK_PT, fontweight="bold" if chosen else "normal")
+            ax.text(-0.02, y, "%s, %d → %s" % (NAME[k[0]], k[1], ", ".join(map(str, k[2]))), ha="right", va="center", fontsize=style.TICK_PT, color=INK[k[0]])
+        ax.axvline(d["layouts"].get("least", 0.2), color=style.MUTED, lw=0.7, ls=style.DOTTED, zorder=1)
+        ax.set(xlim=(0, 1.25), ylim=(len(rows) - 0.4, -0.6), yticks=[], xlabel="height of the signal (relative)")
+        ax.set_xticks((0, 0.5, 1.0))
+        ax.text(1.12, -0.95, "AOMs", ha="center", va="bottom", fontsize=style.TICK_PT)
+        ax.spines["left"].set_visible(False)
+        style.panel(ax, letter, x=-0.27, y=1.03)
+        ax.text(0.0, 1.03, "cooling light for %s" % NAME[iso], transform=ax.transAxes, ha="left", va="bottom", fontsize=style.LABEL_PT, color=INK[iso])
+    figures.save(fig, IMAGES, "figA1_ranking", path("vapor", "layouts", "plan"))
+
+
+def pumps_figure(d):
+    """the height of the signal of the closed line of each isotope against the intensity of the pump beam, with crossed and with parallel polarizations of the two beams"""
+    fig, ax = style.figure("one", 5.8)
+    fig.subplots_adjust(left=0.16, right=0.97, bottom=0.185, top=0.95)
+    for iso in ("85", "87"):
+        for crossed in (True, False):
+            x, y = np.array([(q["saturation"], q[iso]) for q in d["vapor"]["pumps"] if q["crossed"] == crossed]).T
+            ax.plot(x, 100 * y, color=INK[iso], lw=1.4, ls="-" if crossed else style.DASHED, label="%s, %s" % (NAME[iso], "crossed" if crossed else "parallel"))
+    ax.axhline(0, color=style.LIGHT, lw=0.8, zorder=0)
+    ax.axvline(d["vapor"]["saturation"], color=style.LIGHT, lw=0.8, zorder=0)
+    ax.set(xscale="log", xlim=(0.1, 10), ylim=(-8, 42), xlabel="pump intensity over saturation", ylabel="signal over the absorption (%)")
+    ax.set_xticks((0.1, 1, 10), ["0.1", "1", "10"])
+    ax.legend(loc="upper left", frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.2)
+    figures.save(fig, IMAGES, "figV1_pump", path("vapor"))
+
+
+PAIR_COLOR = {("87", "D2 clock 2"): style.OKABE_ITO["blue"], ("87", "D2 stretched"): style.OKABE_ITO["vermilion"], ("85", "D2 stretched"): style.INK}
+
+
+def pair_name(iso, case):
+    return "%s, %s pair" % (NAME[iso], "stretched" if "stretched" in case else "clock")
+
+
 def leftover_figure(d):
-    """the estimate of <n> over that of the tones alone, (a) with the light of the laser itself in the arm of an electro-optic modulator, against the drive of the modulator, and (b) with a part of one tone that
-    runs back along the fiber, against its share"""
-    q = d["leftover"]
-    cases = [(iso, case, v) for iso in ("85", "87") if iso in q for case, v in q[iso]["cases"].items()]
-    fig, (ax, bx) = style.figure("two", 6.2, ncols=2, gridspec_kw=dict(width_ratios=(1.2, 1)))
-    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.165, top=0.85, wspace=0.25)
-    colors = {"D2 clock 2": style.OKABE_ITO["blue"], "D2 clock 1": style.OKABE_ITO["sky_blue"], "D2 stretched": style.OKABE_ITO["vermilion"]}
-    for iso, case, v in cases:
-        if iso != "87":
-            continue
+    """the estimate of <n> over that of the tones alone, (a) with light of the laser itself in the fiber, against its frequency, (b) with the light of the laser that an electro-optic modulator leaves in its arm, against the drive
+    of the modulator, and (c) with a part of one tone that runs back along the fiber, against its share"""
+    fig, (ax, bx, cx) = style.figure("two", 6.6, ncols=3, gridspec_kw=dict(width_ratios=(1.15, 1.15, 1)))
+    fig.subplots_adjust(left=0.065, right=0.985, bottom=0.155, top=0.78, wspace=0.36)
+    for iso in ("85", "87"):
+        q = d["leak"][iso]
+        for case, v in q["cases"].items():
+            n = np.array(v["scan"]) / v["alone"]
+            ax.plot(q["MHz"], n, color=PAIR_COLOR[iso, case], lw=1.2, ls=style.DASHED if iso == "85" else "-", label=pair_name(iso, case))
+    ax.axvline(0, color=style.MUTED, lw=0.7, ls=style.DOTTED, zorder=1)
+    ax.plot([0], [0.85], marker="D", ms=4.5, color=style.INK, ls="none", clip_on=False, zorder=5)
+    ax.set(yscale="log", xlim=(-560, 200), ylim=(0.85, 5), xlabel="laser from the closed line (MHz)", ylabel="⟨n⟩ over that of the tones alone")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.46, 1.0), ncol=1, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=1.9)
+    q = d["leftover"]["87"]
+    for case, v in q["cases"].items():
         for dB, n in v["n"].items():
-            ax.plot(q[iso]["offsets_MHz"], np.array(n) / v["alone"], color=colors[case], ls="-" if dB == "0" else style.DASHED, lw=1.4 if dB == "0" else 1.1, label="%s pair, %s" % ("stretched" if "stretched" in case else "clock", "equal power" if dB == "0" else "a tenth"))
-    ax.axhline(1.0, color=style.LIGHT, lw=0.8, zorder=0)
-    ax.set(yscale="log", xlim=(-300, 300), ylim=(0.9, 200), xlabel="drive above the ground splitting (MHz)", ylabel="⟨n⟩ relative to a pure sideband")
-    ax.set_yticks((1, 10, 100), ["1", "10", "100"])
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=1.9, columnspacing=1.0)
+            bx.plot(q["offsets_MHz"], np.array(n) / v["alone"], color=PAIR_COLOR["87", case], ls="-" if dB == "0" else style.DASHED, lw=1.2, label="%s pair, %s" % ("stretched" if "stretched" in case else "clock", "equal power" if dB == "0" else "a tenth"))
+    bx.set(yscale="log", xlim=(-300, 300), ylim=(0.75, 150), xlabel="drive above the splitting (MHz)", ylabel="⟨n⟩ over that of the tones alone")
+    bx.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=1, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=1.9)
     m = d["mirrored"]["87"]
     for case, v in m["cases"].items():
-        for tone, ls, marker in (("control", "-", "o"), ("F = 2 repumper", style.DASHED, "D"), ("probe", style.DOTTED, "s")):
-            bx.plot(100 * np.array(m["shares"]), np.array(v["n"][tone]) / v["alone"], color=colors[case], ls=ls, marker=marker, ms=3.6, lw=1.3)
-    for tone, ls, marker in (("control", "-", "o"), ("F = 2 repumper", style.DASHED, "D"), ("probe", style.DOTTED, "s")):
-        bx.plot([], [], color=style.MUTED, ls=ls, marker=marker, ms=3.6, lw=1.3, label=SAID[tone])          # the colors are those of (a)
-    bx.axhline(1.0, color=style.LIGHT, lw=0.8, zorder=0)
-    bx.set(xscale="log", yscale="log", ylim=(0.9, 8), xlabel="power that runs back (percent)", ylabel="⟨n⟩ relative to no light back")
-    bx.set_xticks((0.01, 0.1, 1), ["0.01", "0.1", "1"])
-    bx.set_yticks((1, 2, 5), ["1", "2", "5"])
-    bx.yaxis.set_minor_formatter(style.plt.NullFormatter())
-    bx.legend(loc="lower center", bbox_to_anchor=(0.52, 1.0), ncol=3, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.2, columnspacing=1.0)
-    for a, letter in ((ax, "a"), (bx, "b")):
-        style.panel(a, letter, x=-0.03, y=1.12)
-    figures.save(fig, IMAGES, "fig4_leftover", path("leftover", "mirrored"))
+        for tone, ls in (("control", "-"), ("F = 2 repumper", style.DASHED), ("probe", style.DOTTED)):
+            cx.plot(100 * np.array(m["shares"]), np.array(v["n"][tone]) / v["alone"], color=PAIR_COLOR["87", case], ls=ls, lw=1.3)
+    for tone, ls in (("control", "-"), ("F = 2 repumper", style.DASHED), ("probe", style.DOTTED)):
+        cx.plot([], [], color=style.MUTED, ls=ls, lw=1.3, label=SAID[tone])          # the colors are those of (a)
+    cx.set(xscale="log", yscale="log", ylim=(0.92, 8), xlabel="power that runs back (%)", ylabel="⟨n⟩ over that of the tones alone")
+    cx.set_xticks((0.01, 0.1, 1), ["0.01", "0.1", "1"])
+    cx.set_yticks((1, 2, 5), ["1", "2", "5"])
+    cx.yaxis.set_minor_formatter(style.plt.NullFormatter())
+    cx.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=1, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.2)
+    for a, ticks in ((ax, (1, 2, 5)), (bx, (1, 10, 100))):
+        a.set_yticks(ticks, [str(v) for v in ticks])
+        a.yaxis.set_minor_formatter(style.plt.NullFormatter())
+    for a, letter in ((ax, "a"), (bx, "b"), (cx, "c")):
+        a.axhline(1.0, color=style.LIGHT, lw=0.8, zorder=0)
+        style.panel(a, letter, x=-0.05, y=1.18)
+    figures.save(fig, IMAGES, "fig4_leftover", path("leftover", "mirrored", "leak"))
 
 
 # the numbers of the pages -------------------------------------------------------------------------------------------------------------------------
 def page_values(d):
-    v = {"half_87": "%.1f" % shift(d, "87"), "half_85_GHz": "%.1f" % (1e-3 * shift(d, "85")), "half_87_GHz": "%.1f" % (1e-3 * shift(d, "87")), "half_85_twice": "%.2f" % (2e-3 * shift(d, "85")), "half_87_twice": "%.2f" % (2e-3 * shift(d, "87")),
-         "laser_mW": "%.0f" % (1e3 * LASER_W)}
+    from core import polarizability as PZ, trap
+    v = {"split_" + iso: "%.2f" % (1e-3 * splitting(d, iso)) for iso in ("85", "87")}
+    v["laser_mW"] = "%.0f" % (1e3 * LASER_W)
     clouds = O.load(os.path.join(ROOT, "32_free_tones", "results"), "clouds.json")
     clock = next(rows[0] for case, rows in clouds["87"].items() if case.startswith("D2 clock"))
     v.update(n_clock=pages.plain(clock["n_window"]), photons="%.0f" % clock["photons"])
@@ -261,44 +338,69 @@ def page_values(d):
     cooling = {iso: max(levels(d, iso, GROUND[iso][0])) for iso in ("85", "87")}                                    # F -> F' = F + 1
     repump = {iso: max(levels(d, iso, GROUND[iso][1])) for iso in ("85", "87")}
     v.update(mot_cooling="%.1f" % (1e-3 * (cooling["85"] - cooling["87"])), mot_repump="%.1f" % (1e-3 * (repump["87"] - repump["85"])))
-    v.update({"left_" + iso: "%.0f" % (100 * aom.left(aom.PASSES[iso])) for iso in ("85", "87")})
-    v.update({"have_" + iso: "%.0f" % float("%.2g" % (1e6 * at_hand_W(iso))) for iso in ("85", "87")})
-    on = {iso: {case: q for case, q in d.get("plan", {}).get(iso, {}).items() if case.startswith("D2")} for iso in ("85", "87")}
-    every, drives = ([r[k] for q in on.values() for c in q.values() for r in c["tones"].values()] for k in ("power_nW", "drive"))
+    # the reference line and the layouts
+    lines = d["vapor"]["lines"]["D2"]["features"]
+    height = lambda iso, F, *excited: next(q["height"] for q in lines if (q["isotope"], q["F"], tuple(q["excited"])) == (iso, F, excited))
+    least = 0.2
+    v.update(least="%.0f" % (100 * least), candidates="%d" % sum(q["height"] >= least for q in lines), weak_line="%.0f" % (100 * height("87", 2, 1)), closed_85="%.0f" % (100 * height("85", 3, 4)), closed_87="%.0f" % (100 * height("87", 2, 3)))
+    words = {5: "five", 6: "six", 7: "seven", 8: "eight"}
+    on = {iso: {case: q for case, q in d["plan"][iso].items() if case.startswith("D2")} for iso in ("85", "87")}
     for iso in ("85", "87"):
         q = shown(d, iso)
-        if q:
-            v.update({"drive_" + iso: "%.2f" % (1e-3 * q["drive"]), "noise_" + iso: "%.0f" % q["noise_dB"]})
-    if on["87"]:
-        q = on["87"][SHOWN["87"]]
-        v.update(need=pages.plain(1e-3 * max(every)), drive_low="%.0f" % min(drives), drive_high="%.0f" % max(drives), theta="%.3f" % q["ratio"], bright="%.2f" % (1e-3 * q["bright_kHz"]), control_drive="%.0f" % q["tones"]["control"]["drive"],
-                 repumper_drive="%.0f" % q["tones"]["F = 2 repumper"]["drive"], theta2="%.1f" % (100 * q["ratio"] ** 2 / (1 + q["ratio"] ** 2)))
-        v.update({"scatter_" + key: pages.plain(aom.scattered_per_s(q["ratio"], q["bright_kHz"], noise + q["noise_dB"])) for key, noise in (("87", SYNTHESIZER_dBc), ("poor", POOR_dBc))})
-    if "mirrored" in d and "87" in d["mirrored"]:                 # back_TONE_KIND_PERCENT, the estimate, and base_KIND
-        m = d["mirrored"]["87"]
-        for case, c in m["cases"].items():
-            kind = "stretched" if "stretched" in case else "clock"
-            v["base_" + kind] = pages.plain(c["alone"])
-            for tone, key in (("control", "control"), ("F = 2 repumper", "repumper"), ("probe", "probe")):
-                v.update({"back_%s_%s_%g" % (key, kind, 100 * s): pages.plain(n) for s, n in zip(m["shares"], c["n"][tone])})
-                v["rise_%s_%s" % (key, kind)] = "%.0f" % (100 * (c["n"][tone][-1] / c["alone"] - 1))
-    if "leftover" in d and "87" in d["leftover"]:
-        q = d["leftover"]["87"]
-        good = [np.array(c["n"]["0"])[[q["offsets_MHz"].index(f) for f in (-100, 100)]] / c["alone"] for c in q["cases"].values()]
-        v.update(leftover_good="%.0f" % np.ceil(100 * np.max(np.abs(np.array(good) - 1))), leftover_worst="%.1f" % max(max(c["n"]["0"]) / c["alone"] for c in q["cases"].values()), leftover_10dB="%.0f" % np.ceil(100 * max(max(c["n"]["10"]) / c["alone"] - 1 for c in q["cases"].values())))
+        g = q["gigahertz"]["upper"]
+        v.update({"mods_" + iso: words[q["modulators"]], "giga_" + iso: "%.2f" % (1e-3 * g["drive"]), "noise_" + iso: "%.0f" % q["noise_dB"], "left_" + iso: pages.plain(100 * aom.left(g["passes"])),
+                  "have_weak_" + iso: pages.plain(1e6 * min(at_hand_W(c, n) for c in on[iso].values() for n in ARM["upper"])),
+                  "found_" + iso: "%d" % max((f for k, f in d["layouts"][iso].items() if k.startswith("D2")), key=lambda f: len(f["cases"]))["found"]})
+    tones = [(c, n, r) for q in on.values() for c in q.values() for n, r in c["tones"].items()]
+    drives = [r["drive"] for _, _, r in tones]
+    v.update(need=pages.plain(1e-3 * max(r["power_nW"] for _, _, r in tones)), need_weak=pages.plain(max(r["power_nW"] for _, n, r in tones if n in ARM["upper"])), have_strong="%.1f" % (1e3 * min(at_hand_W(c, "control") for c, _, _ in tones)),
+             reserve="%d" % (1000 * int(min(1e9 * at_hand_W(c, n) / r["power_nW"] for c, n, r in tones) / 1000)), drive_low="%.0f" % min(drives), drive_high="%.0f" % max(drives))
+    a = PZ.at()
+    shift = trap.depth_MHz() * (1 - a.P32 / a.S)
+    v.update(line_shift="%.0f" % shift, margin="%.0f" % aom.MARGIN_MHZ, depth_margin="%d" % (5 * int(100 * aom.MARGIN_MHZ / shift / 5)))
+    q = on["87"][SHOWN["87"]]
+    v.update(theta="%.3f" % q["ratio"], bright="%.2f" % (1e-3 * q["bright_kHz"]), theta2="%.1f" % (100 * q["ratio"] ** 2 / (1 + q["ratio"] ** 2)))
+    v.update({"scatter_" + key: pages.plain(aom.scattered_per_s(q["ratio"], q["bright_kHz"], noise + q["noise_dB"])) for key, noise in (("87", SYNTHESIZER_dBc), ("poor", POOR_dBc))})
+    near = lambda iso, crossed: next(q[iso] for q in d["vapor"]["pumps"] if q["crossed"] == crossed and abs(q["saturation"] - 1) < 1e-6)
+    v.update({"%s_%s" % (key, iso): "%.0f" % (100 * near(iso, crossed)) for iso in ("85", "87") for key, crossed in (("crossed", True), ("parallel", False))})
+    # the light beside the tones
+    rise = lambda share: [100 * (c["worst"][q["shares"].index(share)] / c["alone"] - 1) for q in d["leak"].values() for c in q["cases"].values()]
+    v.update(share="%g" % (100 * d["leak"]["87"]["share"]), leak3_low="%.0f" % min(rise(1e-3)), leak3_high="%.0f" % max(rise(1e-3)), leak4_high="%.0f" % np.ceil(max(rise(1e-4))))
+    q, c = d["leak"]["87"], d["leak"]["87"]["cases"][SHOWN["87"]]
+    k = int(np.argmax(c["scan"]))
+    pair = q["cases"]["D2 stretched"]
+    m = int(np.argmax(pair["scan"]))
+    v.update(worst_below="%.0f" % -q["MHz"][m], worst_pair="%.1f" % (pair["scan"][m] / pair["alone"]))
+    v.update(worst_above="%.0f" % q["MHz"][k], worst_factor="%.1f" % (c["scan"][k] / c["alone"]), **{"guard_" + key: "%.0f" % d["guarded"][iso][case]["below_MHz"] for key, iso, case in (("clock", "87", "D2 clock 2"), ("stretched", "87", "D2 stretched"), ("85", "85", "D2 stretched"))})
+    m = d["mirrored"]["87"]                                        # back_TONE_KIND_PERCENT, the estimate, and base_KIND
+    for case, c in m["cases"].items():
+        kind = "stretched" if "stretched" in case else "clock"
+        v["base_" + kind] = pages.plain(c["alone"])
+        for tone, key in (("control", "control"), ("F = 2 repumper", "repumper"), ("probe", "probe")):
+            v.update({"back_%s_%s_%g" % (key, kind, 100 * s): pages.plain(n) for s, n in zip(m["shares"], c["n"][tone])})
+            v["rise_%s_%s" % (key, kind)] = "%.0f" % (100 * (c["n"][tone][-1] / c["alone"] - 1))
+    for iso, q in d.get("clouds", {}).items():                     # rise_cloud_KIND_ISOTOPE, that of <n> in the clouds with its error, and rise_estimate_KIND_ISOTOPE
+        for case, c in q.items():
+            key = "%s_%s" % ("stretched" if "stretched" in case else "clock", iso)
+            v.update({"rise_cloud_" + key: "%.0f ± %.0f" % (100 * c["rise"], np.ceil(100 * c["rise_error"])), "rise_estimate_" + key: "%.0f" % (100 * (c["estimate"][1] / c["estimate"][0] - 1))})
+    q = d["leftover"]["87"]
+    good = [np.array(c["n"]["0"])[[q["offsets_MHz"].index(f) for f in (-100, 100)]] / c["alone"] for c in q["cases"].values()]
+    v.update(leftover_good="%.0f" % np.ceil(100 * np.max(np.abs(np.array(good) - 1))))
     return v
 
 
 def tones_block(d, isotope, line):
-    """the drive of every modulator for the pairs of an isotope on a line"""
+    """the plan of every pair of an isotope on a line: the lock of the laser, the arms and the drive of the modulator of each tone"""
     names = (("control", "control"), ("F = 2 repumper", "repumper"), ("probe", "probe"), ("dark-state pump", "pump"))
     said = lambda case: "%s pair" % ("stretched" if "stretched" in case else "clock" if isotope == "87" else "end")
-    lock = lambda q: "none" if not q["lock"] else "F = %d → F′ = %s" % (q["lock"][0], " and ".join(str(e) for e in q["lock"][1]))
-    drive = lambda r: "%s%.1f" % ("+" if r["order"] > 0 else "−", r["drive"])
-    rows = ["| Pair | arms | lock | %s |" % " | ".join(n for _, n in names), "|---" * (3 + len(names)) + "|"]
+    lock = lambda q: "%s, F = %d → F′ = %s" % (NAME[q["lock"][0]], q["lock"][1], " and ".join(str(e) for e in q["lock"][2]))
+    times_ = lambda sign, passes, drive: "%s%s%.1f" % ("+" if sign > 0 else "−", "" if passes == 1 else "%d × " % passes, drive)
+    arm = lambda g: "laser" if g["passes"] == 0 else times_(g["sign"], g["passes"], g["drive"])
+    rows = ["| Pair | lock | lower arm | upper arm | %s |" % " | ".join(n for _, n in names), "|---" * (4 + len(names)) + "|"]
     for case, q in d["plan"][isotope].items():
         if case.startswith(line):
-            rows.append("| %s, %s | ±%s%.1f | %s | %s |" % (NAME[isotope], said(case), "" if q["passes"] == 1 else "%d × " % q["passes"], q["drive"], lock(q), " | ".join(drive(q["tones"][n]) for n, _ in names)))
+            cells = [times_(q["tones"][n]["order"], q["tones"][n]["passes"], q["tones"][n]["drive"]) for n, _ in names]
+            rows.append("| %s, %s | %s | %s | %s | %s |" % (NAME[isotope], said(case), lock(q), arm(q["gigahertz"]["lower"]), arm(q["gigahertz"]["upper"]), " | ".join(cells)))
     return rows
 
 
@@ -312,7 +414,7 @@ def page_content():
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
-FIGURES = {"arms": (arms_figure, ("lines", "plan")), "layout": (layout_figure, ("lines", "plan")), "power": (power_figure, ("lines", "plan")), "leftover": (leftover_figure, ("leftover", "mirrored"))}
+FIGURES = {"arms": (arms_figure, ("lines", "plan", "vapor")), "layout": (layout_figure, ("lines", "plan")), "power": (power_figure, ("lines", "plan")), "pumps": (pumps_figure, ("vapor",)), "ranking": (ranking_figure, ("vapor", "layouts", "plan")), "leftover": (leftover_figure, ("leftover", "mirrored", "leak"))}
 
 if __name__ == "__main__":
     d = load(*FILES)

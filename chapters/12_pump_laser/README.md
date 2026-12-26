@@ -4,7 +4,7 @@
 [← 11. The D2 line](../11_d2_line/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [13. Optical pumping by a second tone on the EOM →](../13_second_drive/README.md)
 <!-- end nav -->
 
-In the cloud of [chapter 10](../10_trajectories/README.md) some of the atoms decay into |1,0⟩ and |1,+1⟩ instead of |1,−1⟩. The second Λ system then cools the atoms in |1,0⟩ where they are. It does so only within a few tens of milligauss around <!--v:near_zero-->55<!--/v--> mG, where both dark resonances lie on the red sideband. Light that empties both sublevels and leaves |1,−1⟩ dark can take the place of the second Λ system. This chapter takes that light from an additional laser, on either line, and follows it in the moving cloud. Cooling on the D1 line with a pump at 780 nm is the long-term design of the study.
+In the cloud of [chapter 10](../10_trajectories/README.md) some of the atoms decay into |1,0⟩ and |1,+1⟩ in place of |1,−1⟩. The second Λ system then cools the atoms in |1,0⟩ where they are. It does so only within a few tens of milligauss around <!--v:near_zero-->55<!--/v--> mG, where both dark resonances lie on the red sideband. Light that empties both sublevels and leaves |1,−1⟩ dark can take the place of the second Λ system. This chapter takes that light from an additional laser, on either line, and follows it in the moving cloud. Cooling on the D1 line with a pump at 780 nm is the long-term design of the study.
 
 ## A pump that leaves |1,−1⟩ dark
 
@@ -58,7 +58,7 @@ From the best point of each map, rounds of trajectories move the cooling tones a
 
 </details>
 
-On the D1 line the pump changes ⟨n⟩ near zero field by <!--v:change_zero-->−7 ± 5<!--/v--> percent only. At the clock field it lowers ⟨n⟩ by a factor of <!--v:gain_d1-->6.1<!--/v-->, to <!--v:n1_d1-->(2.10 ± 0.09) × 10⁻²<!--/v-->. That is close to the <!--v:n0_d1-->(1.73 ± 0.08) × 10⁻²<!--/v--> without a pump near zero field, and <!--v:home1_d1-->97<!--/v--> percent of the atoms end in |1,−1⟩. On the D2 line the pump lowers ⟨n⟩ by a factor of <!--v:factor_d2-->2.2<!--/v-->, from <!--v:n0_d2-->(5.41 ± 0.31) × 10⁻²<!--/v--> at 30 G without it to <!--v:n1_d2-->(2.42 ± 0.11) × 10⁻²<!--/v--> at the clock field. The losses fall from <!--v:lost0_d2-->5.4<!--/v--> to <!--v:lost1_d2-->3.1<!--/v--> percent, and the atoms in |1,−1⟩ are colder as well (Fig. 12.4d). The D2 line then stays <!--v:lines1-->1.2<!--/v--> times above the D1 line, against <!--v:lines0-->3.1<!--/v--> times without a pump.
+On the D1 line the pump changes ⟨n⟩ near zero field by <!--v:change_zero-->−7 ± 5<!--/v--> percent only. At the clock field it lowers ⟨n⟩ by a factor of <!--v:gain_d1-->6.1<!--/v-->, to <!--v:n1_d1-->(2.10 ± 0.09) × 10⁻²<!--/v-->, against a cloud without it at the settings of the field near zero. That is close to the <!--v:n0_d1-->(1.73 ± 0.08) × 10⁻²<!--/v--> without a pump near zero field, and <!--v:home1_d1-->97<!--/v--> percent of the atoms end in |1,−1⟩. On the D2 line the pump lowers ⟨n⟩ by a factor of <!--v:factor_d2-->2.2<!--/v-->, from <!--v:n0_d2-->(5.41 ± 0.31) × 10⁻²<!--/v--> at 30 G without it to <!--v:n1_d2-->(2.42 ± 0.11) × 10⁻²<!--/v--> at the clock field. The losses fall from <!--v:lost0_d2-->5.4<!--/v--> to <!--v:lost1_d2-->3.1<!--/v--> percent, and the atoms in |1,−1⟩ are colder as well (Fig. 12.4d). At these settings the D2 line stays <!--v:lines1-->1.2<!--/v--> times above the D1 line, against <!--v:lines0-->3.1<!--/v--> times without a pump. Settings optimized alike turn this order around ([chapter 14](../14_polarization/README.md#every-configuration-optimized-alike)).
 
 ![The population of each ground sublevel and its share of the mean occupation, without and with the pump](images/fig4_sublevels.png)
 
@@ -72,7 +72,7 @@ Without the pump the field must sit at the one value where the second Λ system 
 
 *__Fig. 12.5. The cloud against the field along the fiber.__ (a) The D1 line. (b) The D2 line. ⟨n⟩ is averaged between 7 and 10 ms. The circles refer the settings to the transitions at each field, without the pump (open) and with it (filled). The crosses hold every frequency while the field moves. On the D2 line the pump and the F = 2 repumper come close to a two-photon resonance above 15 G, which the model does not treat.*
 
-On the D1 line the cloud without the pump heats up between 0.2 and 10 G by a factor of <!--v:rise0_lo_d1-->6.3<!--/v--> to <!--v:rise0_hi_d1-->18<!--/v-->. With the pump ⟨n⟩ stays within a factor of <!--v:rise1_d1-->1.2<!--/v--> from zero to 10 G. When every tone keeps its frequency, an error of 1 G changes it by at most <!--v:held1_d1-->+14 ± 8<!--/v--> percent.
+On the D1 line the cloud without the pump, at the settings of the field near zero, heats up between 0.2 and 10 G by a factor of <!--v:rise0_lo_d1-->6.3<!--/v--> to <!--v:rise0_hi_d1-->18<!--/v-->. With the pump ⟨n⟩ stays within a factor of <!--v:rise1_d1-->1.2<!--/v--> from zero to 10 G. When every tone keeps its frequency, an error of 1 G changes it by at most <!--v:held1_d1-->+14 ± 8<!--/v--> percent.
 
 On the D2 line this holds from about 0.5 G on. Below, the tensor light shift mixes the excited sublevels, and the tones excite |1,−1⟩ more ([chapter 11](../11_d2_line/README.md#the-moving-cloud)). The highest ⟨n⟩ with the pump is <!--v:peak1_d2-->0.15<!--/v--> at 0.2 G.
 
@@ -94,7 +94,7 @@ The reach of the pump is not the limit (Fig. 12.3). A pump that is resonant at e
 
 ## Omitted effects
 
-Every tone is purely σ⁺ or σ⁻. A σ⁺ component of the pump drives |1,−1⟩ → |1′,0⟩ on resonance and heats the atoms that were cold. For one atom on the axis the [optics page](../../docs/OPTICS.md#polarization-purity-at-10-db) gives the cost of an extinction ratio of 10 dB. [Chapter 14](../14_polarization/README.md) follows the cloud with impure light and chooses the power of the pump for it.
+Every tone is purely σ⁺ or σ⁻. A σ⁺ component of the pump drives |1,−1⟩ → |1′,0⟩ on resonance and heats the atoms that were cold. For one atom on the axis the [optics page](../../docs/OPTICS.md#polarization-purity-at-10-db) gives the effect of an extinction ratio of 10 dB. [Chapter 14](../14_polarization/README.md) follows the cloud with impure light and chooses the power of the pump for it.
 
 A pump that enters with the control returns through the acousto-optic modulator as σ⁺ light, shifted by f_A. On the cooling line it would then excite |1,−1⟩ at <!--v:returned_d1-->0.48<!--/v--> s⁻¹ on the D1 line and at <!--v:returned_d2-->82<!--/v--> s⁻¹ on the D2 line. The clouds of this chapter leave this light out, as for a laser that enters from the far end of the fiber and does not come back. [Chapter 13](../13_second_drive/README.md) keeps the returned lines of its pump.
 

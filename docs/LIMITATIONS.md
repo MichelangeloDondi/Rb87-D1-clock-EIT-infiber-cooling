@@ -54,7 +54,7 @@ Fig. 2 changes one number of the apparatus or of the start at a time. It does so
 
 *__Fig. 2. The weight of each assumption on four clouds.__ ⟨n⟩ between 7 and 10 ms over its value for the design, when one assumption changes, with the atoms lost in the 10 ms of cooling at the right. (a and c) The second tone on the EOM at the clock field. (b) The D2 line at high field. (d) The D1 line near zero field.*
 
-With the second tone on the D2 line, half of the returned light raises ⟨n⟩ by <!--v:tone_R25_d2-->85 ± 10<!--/v--> percent and a fifth of it by <!--v:tone_R10_d2-->262 ± 18<!--/v--> percent. The laser then needs a larger index of the EOM for the same probe, and the F = 2 repumper weakens. Over the four clouds half of the returned light costs <!--v:R25_range-->19 to 85<!--/v--> percent. The other settings are those found at R = 0.5. A new search at each R recovers a part of the rise ([chapter 16](../chapters/16_light_powers/README.md#the-returned-light)).
+With the second tone on the D2 line, half of the returned light raises ⟨n⟩ by <!--v:tone_R25_d2-->85 ± 10<!--/v--> percent and a fifth of it by <!--v:tone_R10_d2-->262 ± 18<!--/v--> percent. The laser then needs a larger index of the EOM for the same probe, and the F = 2 repumper weakens. Over the four clouds half of the returned light raises ⟨n⟩ by <!--v:R25_range-->19 to 85<!--/v--> percent. The other settings are those found at R = 0.5. A new search at each R recovers a part of the rise ([chapter 16](../chapters/16_light_powers/README.md#the-returned-light)).
 
 The mode of the fiber was measured at <!--v:guided_radius-->18.7 ± 0.8<!--/v--> µm for 1064 nm ([apparatus](APPARATUS.md#the-guided-mode)), and the clouds take 19 µm for all the light. At 780 to 795 nm the radius is expected within two percent of that value, since the wall of the core sets it ([chapter 25](../chapters/25_lp02_lattice/README.md#the-modes-of-the-core)). A radius of 17 or 21 µm changes ⟨n⟩ by at most <!--v:tone_radius-->57<!--/v--> percent with the second tone and <!--v:case_radius-->16<!--/v--> percent without a pump.
 
@@ -62,13 +62,13 @@ The temperature of the start decides the losses. They are <!--v:lost_cold-->0.2 
 
 ### A start at 400/60 µK
 
-The temperature of the cloud after its transport is the least known of these numbers. [Chapter 18](../chapters/18_initial_temperature/README.md) starts five clouds from half and from twice the default temperatures, each with settings searched again.
+The temperature of the cloud after its transport is the least known of these numbers. [Chapter 18](../chapters/18_initial_temperature/README.md) starts five clouds from half and from twice the default temperatures, each with settings optimized again.
 
 ![The mean occupation of five clouds from three initial temperatures, and the atoms of the core that end in the axial ground level](../chapters/18_initial_temperature/images/fig1_starts.png)
 
 *__[Chapter 18](../chapters/18_initial_temperature/README.md), Fig. 18.1. Five clouds from three initial temperatures.__ (a) ⟨n⟩ between 7 and 10 ms and (b) the atoms of the core that end trapped in the axial ground level.*
 
-The atoms that stay trapped cool almost as well. ⟨n⟩ of the design to build now goes from <!--v:hot_now0-->0.027<!--/v--> to <!--v:hot_now-->0.028<!--/v-->. The cost lies in the number of atoms. At 400/60 µK <!--v:hot_ground-->27<!--/v--> percent of the atoms in the core end trapped in the axial ground level, against <!--v:hot_ground0-->49<!--/v--> percent at 200/30 µK. Fewer of them start below the depth of the trap.
+The atoms that stay trapped cool almost as well. ⟨n⟩ of the design to build now goes from <!--v:hot_now0-->0.027<!--/v--> to <!--v:hot_now-->0.028<!--/v-->. The loss lies in the number of atoms. At 400/60 µK <!--v:hot_ground-->27<!--/v--> percent of the atoms in the core end trapped in the axial ground level, against <!--v:hot_ground0-->49<!--/v--> percent at 200/30 µK. Fewer of them start below the depth of the trap.
 
 ### Back-reflection
 

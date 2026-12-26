@@ -15,28 +15,28 @@ from core.checks import report, finish                        # noqa: E402
 import run                                                    # noqa: E402
 import plots                                                  # noqa: E402
 
-d = plots.load("light", "power", "cause", "tensor", "whole", "lowered")
-for stage, key in (("light", "R"), ("power", "power_W")):
-    for name, rows in d[stage]["clouds"].items():
-        for r in rows:
-            a, b = r["searched"], r["held"]
-            if not a:                                          # no search holds at this power
-                continue
-            report("%s, %s = %g: the searched settings are no worse than those of the design within two standard errors" % (plots.NAMES[name], key, r[key]),
-                   a["n_window"] - b["n_window"] < 2 * np.hypot(a["sem_window"], b["sem_window"]), "%.4f against %.4f" % (a["n_window"], b["n_window"]))
-for name, rows in d["power"]["clouds"].items():
-    report("%s: the depth and the axial frequency of every point are those of its power" % plots.NAMES[name], all(
-        abs(r["depth_uK"] / trap.depth_uK(r["power_W"]) - 1) < 1e-9 and abs(r["axial_kHz"] / trap.axial_frequency_kHz(r["power_W"]) - 1) < 1e-9 for r in rows))
-x = run.design("D2 tone")
+d = plots.load("light", "power", "cause", "tensor", "whole", "lowered", "returned")
+far = lambda a, b: (a["n_window"] - b["n_window"]) / np.hypot(a["sem_window"], b["sem_window"])
+rows = [(r["searched"], r["held"]) for stage in ("light", "power") for q in d[stage]["clouds"].values() for r in q if r["searched"]]
+worst = max(far(a, b) for a, b in rows)
+report("no settings optimized for a returned fraction or a power of the lattice cool worse than those of the design there, by two standard errors", worst < 2, "%d pairs, %.1f at most" % (len(rows), worst))
+every = d["returned"]["rows"]
+held = {(q["name"], q["R"]): q for q in every if q["held"]}
+worst = max(far(q, held[q["name"], q["R"]]) for q in every if (q["name"], q["R"]) in held and not q["held"])
+report("no light optimized with every setting free cools worse than that of R = 0.5 held there, by two standard errors", worst < 2, "%d pairs, %.1f at most" % (len(held), worst))
+line = {name: [q["estimate"] for q in sorted((q for q in every if q["name"] == name and not q["held"]), key=lambda q: -q["R"])] for name in run.SEARCHED_ALIKE}
+report("the estimate of optimized light never falls when less light returns", all(b > 0.99 * a for v in line.values() for a, b in zip(v, v[1:])), ", ".join("%s from %.4f to %.4f" % (n, v[0], v[-1]) for n, v in line.items()))
+off = max(max(abs(r["depth_uK"] / trap.depth_uK(r["power_W"]) - 1), abs(r["axial_kHz"] / trap.axial_frequency_kHz(r["power_W"]) - 1)) for q in d["power"]["clouds"].values() for r in q)
+report("the depth and the axial frequency of every point are those of its power", off < 1e-9, "%.0e" % off)
+x, off = run.design("D2 tone"), []
 for R in (0.5, run.CAUSE_R):
     y = x.copy()
     y[5] = np.log10(R)
     p = run.problem("D2 tone")
     s = p.settings(y)
     t = {q.name: q.rabi0_MHz for q in s.tones(p.model_at(s.B_G))[0]}
-    report("R = %g: the F = 1 repumper carries the power of the probe over R and the F = 2 repumper that of the control times R" % R,
-           abs(t["F = 1 repumper"] / (t["probe"] / np.sqrt(R)) - 1) < 1e-6 and abs(t["F = 2 repumper"] / (t["control"] * np.sqrt(R)) - 1) < 1e-6,
-           "%.3f and %.3f MHz" % (t["F = 1 repumper"], t["F = 2 repumper"]))
+    off += [abs(t["F = 1 repumper"] / (t["probe"] / np.sqrt(R)) - 1), abs(t["F = 2 repumper"] / (t["control"] * np.sqrt(R)) - 1)]
+report("the F = 1 repumper carries the power of the probe over R and the F = 2 repumper that of the control times R", max(off) < 1e-6, "%.0e" % max(off))
 q = d["cause"]["rows"]
 held = next(r["held"] for r in d["light"]["clouds"]["D2 tone"] if r["R"] == run.CAUSE_R)
 report("the cloud with every tone as it is repeats that of the stage light", abs(q[0]["n_window"] - held["n_window"]) < 3 * np.hypot(q[0]["sem_window"], held["sem_window"]),

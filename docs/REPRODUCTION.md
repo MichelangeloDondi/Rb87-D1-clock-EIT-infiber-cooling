@@ -2,13 +2,13 @@
 
 [← README](../README.md) · [Start here](../START_HERE.md) · [Index](INDEX.md)
 
-The code requires Python 3.12 and the packages in [`requirements.txt`](../requirements.txt). The commands are those of macOS and Linux. On Windows the interpreter of the environment is `.venv\Scripts\python`. The checks also run in a copy downloaded as a ZIP archive.
+The code requires Python 3.12 and the packages in [`requirements.txt`](../requirements.txt). The commands are those of macOS and Linux. On Windows the interpreter of the environment is `.venv\Scripts\python`. The checks also run in a copy downloaded as a ZIP file.
 
 ```bash
-git clone https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.git
+git clone --depth 1 https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.git
 ```
 
-A shallow clone with `git clone --depth 1` takes the last commit alone, which suffices to run and check the study.
+The option `--depth 1` takes the last commit alone, which suffices to run and check the study. The whole history adds about 300 MB of earlier figures and results.
 
 ```bash
 cd Rb87-D1-clock-EIT-infiber-cooling
@@ -42,11 +42,13 @@ The theory is the one to try first. Its computation, figures and checks take one
 cd theory && ../.venv/bin/python run.py && ../.venv/bin/python plots.py && ../.venv/bin/python checks.py
 ```
 
-![The computing time of every chapter and the memory of its processes](../images/cost.png)
+![The computing time of chapters 1 to 15 and the memory of their processes](../images/cost.png)
 
-*__Fig. 1. The cost of recomputing each chapter.__ (a) The computing time on a ten-core computer. (b) The memory of the run, as the number of processes times the largest memory of each. Chapters 8 to 10 are computed for the default initial temperature. The last two rows are tools, which take the word `run`.*
+*__Fig. 1. The time and memory to recompute chapters 1 to 15.__ (a) The computing time on a ten-core computer. (b) The memory of the run, as the number of processes times the largest memory of each. Chapters 8 to 10 are computed for the default initial temperature. The last two rows are tools, which take the word `run`.*
 
-The first optimization to try is chapter 2, which takes about 25 minutes on eight processes. The times assume the number of processes of Fig. 1b. Those of chapters 4 and 5 were measured on a ten-core computer that ran other computations at the same time. Each search of chapters 2 to 10 starts from the stored optimum of the chapter before ([Start here](../START_HERE.md#parameter-changes-and-regression-tests)). Recomputing every chapter therefore takes about 105 hours, one chapter after the other. Chapter 11 is much faster than the others, since its searches use the [quick evolution](../chapters/11_d2_line/APPENDIX.md#c-the-evolution-in-few-solves) and few evaluations.
+The first optimization to try is chapter 2, which takes about 25 minutes on eight processes. The times assume the number of processes of Fig. 1b. Those of chapters 4 and 5 were measured on a ten-core computer that ran other computations at the same time. Each search of chapters 2 to 10 starts from the stored optimum of the chapter before ([Start here](../START_HERE.md#parameter-changes-and-regression-tests)). Recomputing these chapters therefore takes about 105 hours, one after the other. Chapter 11 is much faster than the others, since its searches use the [quick evolution](../chapters/11_d2_line/APPENDIX.md#c-the-evolution-in-few-solves) and few evaluations.
+
+Most of chapters 16 to 31 take between ten minutes and nine hours each on ten processes. Chapter 28 and chapters 32 to 38 take between one and ten hours each on a node with 56 processors ([On a cluster](#on-a-cluster)). [Start here](../START_HERE.md#parameter-changes-and-regression-tests) shows which chapter reads the results of which.
 
 `RUN_WORKERS` sets the number of processes. Its default is 8 up to chapter 10, in [`core/optimize.py`](../core/optimize.py), and 10 from chapter 11 on. The compass search evaluates 2d points in each iteration, for d coordinates ([Start here](../START_HERE.md#optimization-method)). First check that the number of processes times the memory per process stays well below the free memory. Then set `RUN_WORKERS` at or above 2d and above the number of cores. On a processor with performance and efficiency cores the processes then share all cores, and the fast ones complete more evaluations. The linear algebra must use one thread per process. `run.py` and `plots.py` enforce this through `OPENBLAS_NUM_THREADS`, `OMP_NUM_THREADS` and `VECLIB_MAXIMUM_THREADS`. One thread also keeps a redrawn figure identical to the byte.
 
@@ -74,29 +76,30 @@ git checkout -- chapters/02_lattice_motion/
 
 ## On a cluster
 
-The searches and the clouds of chapters 32 to 37 suit one node of a cluster. A job file for SLURM takes the folder of a chapter and its stages:
+The searches and the clouds of chapters 14 and 28 and of chapters 32 to 38 suit a cluster. Each search and each cloud is stored in `units/` when it ends, so that a task that stops loses little and the next one goes on from there. An array of short tasks also starts sooner than one long job. This job file for SLURM gives each task one line of a list:
 
 ```bash
 #!/bin/bash
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=56
+#SBATCH --cpus-per-task=24
 #SBATCH --mem-per-cpu=2G
-#SBATCH --time=08:00:00
-#SBATCH --output=%x_%j.out
+#SBATCH --time=02:00:00
+#SBATCH --output=%x_%A_%a.out
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg PYTHONDONTWRITEBYTECODE=1
 export RUN_WORKERS=$SLURM_CPUS_PER_TASK RUN_ISOTOPE=${ISOTOPE:-87}
 cd "$SLURM_SUBMIT_DIR/chapters/$1" || exit 1
-for stage in "${@:2}"; do "$SLURM_SUBMIT_DIR/.venv/bin/python" -u run.py "$stage"; done
+"$SLURM_SUBMIT_DIR/.venv/bin/python" -u run.py "$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "$SLURM_SUBMIT_DIR/$2")"
 ```
 
-It starts from the root of the clone:
+It starts from the root of the clone with the folder of a chapter and a list that holds a stage in each line:
 
 ```bash
-sbatch --job-name=clouds job.slurm 32_free_tones clouds
+printf "%s\n" equal:D2_clock,_EOM equal:D2_stretched,_EOM > stages.txt
+sbatch --job-name=clouds --array=0-1 job.slurm 14_polarization stages.txt
 ```
 
-Each search and each cloud is stored in `units/` when it ends. A job that reaches its time limit therefore resumes there when it is submitted again. On 56 processors the clouds of chapter 32 take about 20 minutes, a search for one of its pairs 45 minutes and the pulses of chapter 36 under nine conditions 45 minutes. The longest stage is `light` of chapter 37 with several hours.
+The stages of chapter 28 divide their work in another way. A process with `FARM_PART=0/9` in its environment computes the first of nine parts, and the one that finds every part stored writes the result. On 56 processors the clouds of chapter 32 take about 20 minutes, a search for one of its pairs 45 minutes and the pulses of chapter 36 under nine conditions 45 minutes. The longest stage is `light` of chapter 37 with several hours.
 
 ## Figures, pages and settings
 

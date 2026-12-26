@@ -1,0 +1,200 @@
+{
+ "87": {
+  "D2 clock 2": {
+   "laser": -2356.1702790000004,
+   "lock": [
+    "87",
+    2,
+    [
+     3
+    ]
+   ],
+   "cell_passes": 1,
+   "cell_MHz": 65.0,
+   "lower": -2356.1702790000004,
+   "upper": 3955.8297209999996,
+   "gigahertz": {
+    "lower": {
+     "passes": 0,
+     "sign": 0,
+     "drive": 0.0
+    },
+    "upper": {
+     "passes": 4,
+     "sign": 1,
+     "drive": 1578.0
+    }
+   },
+   "modulators": 7,
+   "quality": 0.3549270915923944,
+   "tones": {
+    "control": {
+     "arm": "lower",
+     "order": -1,
+     "passes": 1,
+     "drive": 118.54834307984993,
+     "kind": "110",
+     "MHz": -2474.7186220798503
+    },
+    "probe": {
+     "arm": "upper",
+     "order": 1,
+     "passes": 2,
+     "drive": 202.06351900468576,
+     "kind": "200",
+     "MHz": 4359.956759009371
+    },
+    "dark-state pump": {
+     "arm": "upper",
+     "order": 1,
+     "passes": 2,
+     "drive": 79.52396030115574,
+     "kind": "80",
+     "MHz": 4114.877641602311
+    },
+    "F = 2 repumper": {
+     "arm": "lower",
+     "order": -1,
+     "passes": 2,
+     "drive": 169.6670134942649,
+     "kind": "200",
+     "MHz": -2695.50430598853
+    }
+   },
+   "below_MHz": 65.000049910891,
+   "rise": 0.0005603995308081089
+  },
+  "D2 stretched": {
+   "laser": -2618.4962290000003,
+   "lock": [
+    "87",
+    2,
+    [
+     2,
+     3
+    ]
+   ],
+   "cell_passes": 2,
+   "cell_MHz": 194.0,
+   "lower": -2618.4962290000003,
+   "upper": 3889.5037709999997,
+   "gigahertz": {
+    "lower": {
+     "passes": 0,
+     "sign": 0,
+     "drive": 0.0
+    },
+    "upper": {
+     "passes": 4,
+     "sign": 1,
+     "drive": 1627.0
+    }
+   },
+   "modulators": 7,
+   "quality": 0.534686414212556,
+   "tones": {
+    "control": {
+     "arm": "lower",
+     "order": 1,
+     "passes": 1,
+     "drive": 102.70015868122982,
+     "kind": "110",
+     "MHz": -2515.7960703187705
+    },
+    "probe": {
+     "arm": "upper",
+     "order": 1,
+     "passes": 2,
+     "drive": 193.3519988532248,
+     "kind": "200",
+     "MHz": 4276.207768706449
+    },
+    "dark-state pump": {
+     "arm": "upper",
+     "order": 1,
+     "passes": 2,
+     "drive": 81.62420533369959,
+     "kind": "80",
+     "MHz": 4052.752181667399
+    },
+    "F = 2 repumper": {
+     "arm": "lower",
+     "order": -1,
+     "passes": 1,
+     "drive": 82.388294067493,
+     "kind": "80",
+     "MHz": -2700.8845230674933
+    }
+   },
+   "below_MHz": 327.3259999108909,
+   "rise": 0.0028296488875176884
+  }
+ },
+ "85": {
+  "D2 stretched": {
+   "laser": -1442.0235163,
+   "lock": [
+    "85",
+    3,
+    [
+     2,
+     3
+    ]
+   ],
+   "cell_passes": 1,
+   "cell_MHz": 125.0,
+   "lower": -1442.0235163,
+   "upper": 1849.9764837,
+   "gigahertz": {
+    "lower": {
+     "passes": 0,
+     "sign": 0,
+     "drive": 0.0
+    },
+    "upper": {
+     "passes": 2,
+     "sign": 1,
+     "drive": 1646.0
+    }
+   },
+   "modulators": 6,
+   "quality": 0.901054002522701,
+   "tones": {
+    "control": {
+     "arm": "lower",
+     "order": 1,
+     "passes": 1,
+     "drive": 195.96038231920897,
+     "kind": "200",
+     "MHz": -1246.063133980791
+    },
+    "probe": {
+     "arm": "upper",
+     "order": -1,
+     "passes": 1,
+     "drive": 107.87223549390956,
+     "kind": "110",
+     "MHz": 1742.1042482060905
+    },
+    "dark-state pump": {
+     "arm": "upper",
+     "order": -1,
+     "passes": 2,
+     "drive": 108.2862898996749,
+     "kind": "110",
+     "MHz": 1633.4039039006502
+    },
+    "F = 2 repumper": {
+     "arm": "lower",
+     "order": 1,
+     "passes": 1,
+     "drive": 111.48261766650057,
+     "kind": "110",
+     "MHz": -1330.5408986334994
+    }
+   },
+   "below_MHz": 277.34000005000007,
+   "rise": 0.0005926495064809689
+  }
+ }
+}

@@ -255,6 +255,20 @@ class Model:
                         out.append((tones[j].name, tones[k2].name, g, g2, e, Eg(g) + tones[j].f_MHz - Eg(g2) - tones[k2].f_MHz))
         return out
 
+    def near(self, tones, probe, control):
+        """the pairs of raman_detunings within SECULAR_MIN_MHZ of a two-photon resonance, found without the list of the others"""
+        by_e, out = {}, []
+        for j, g, e, Om, D in self.couplings(tones):
+            by_e.setdefault(e, []).append((j, g))
+        for e, lst in by_e.items():
+            x = np.array([self.S.Eg[self.S.g[g]] + tones[j].f_MHz for j, g in lst])
+            gap = x[:, None] - x[None, :]
+            for a, b in zip(*np.nonzero(np.triu(np.abs(gap) < SECULAR_MIN_MHZ, 1))):
+                (j, g), (k2, g2) = lst[a], lst[b]
+                if g != g2 and not self._left_out(tones, probe, control, (j, g), (k2, g2), e):
+                    out.append((tones[j].name, tones[k2].name, g, g2, e, float(gap[a, b])))
+        return out
+
     def held_levels(self):
         """the excited hyperfine levels F' of which the coherent blocks hold sublevels"""
         return {e[0] for blk in self.coherent for e in blk["excited"]}
@@ -286,7 +300,7 @@ class Model:
         N, nodes = N or self.motion.bound, nodes or EMISSION_NODES
         eta = T.ETA * self.S.eta_ratio if eta is None else eta
         G = self.S.gamma
-        _refuse_near(self.raman_detunings(tones, probe, control), secular)
+        _refuse_near(self.near(tones, probe, control), secular)
         coherent = self.coherent
         inside = [g for blk in coherent for g in blk["ground"]]              # the ground sublevels of the coherent blocks
         outside = [s for s in structure.STATES if s not in inside]
@@ -488,7 +502,7 @@ class CoherentModel(Model):
         coherent_jumps = (S.line != "D1" or self.every_path if self.coherent_jumps is None else bool(self.coherent_jumps)) and parts == "full"
         together = lambda e: 0 if self.every_path else e[0]                # the excited sublevels whose paths interfere: all, or those of one F'
         N, nodes = N or self.motion.bound, nodes or EMISSION_NODES
-        _refuse_near(self.raman_detunings(tones, probe, control), secular)
+        _refuse_near(self.near(tones, probe, control), secular)
         states, ix = structure.STATES, S.g
         excited, ie = list(S.excited), S.ge
         ng = len(states)

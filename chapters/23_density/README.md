@@ -6,7 +6,7 @@
 
 The chapters before follow one atom at a time. A cloud of 10⁴ atoms puts several of them in one site, where they collide. All of them also share the light of a probe of a few nanowatts. This chapter computes both effects for up to 10⁵ atoms.
 
-The collisions raise ⟨n⟩ in proportion to the number of atoms. The atoms captured from the molasses form a cloud of <!--v:length-->1.1<!--/v--> mm rms length. With 10⁴ of them an atom has <!--v:partners_1e4-->1.4<!--/v--> partners in its site on average. The design to build now then reaches <!--v:n1e4_d2_tone-->0.041<!--/v--> in place of <!--v:n0_d2_tone-->0.027<!--/v-->, and the stretched pair on the same line <!--v:n1e4_d2_stretched-->0.017<!--/v--> in place of <!--v:n0_d2_stretched-->0.010<!--/v-->. The hot atoms absorb a part of the probe, which delays the last atoms by at most <!--v:delay_d2_stretched-->0.16<!--/v--> ms. A longer cloud has fewer collisions at the same optical depth.
+The collisions raise ⟨n⟩ in proportion to the number of atoms. The atoms captured from the molasses form a cloud of <!--v:length-->1.1<!--/v--> mm rms length. With 10⁴ of them an atom has <!--v:partners_1e4-->1.4<!--/v--> partners in its site on average. With its settings for one atom in a site the design to build now then reaches <!--v:n1e4_d2_tone-->0.041<!--/v--> in place of <!--v:n0_d2_tone-->0.027<!--/v-->, and the stretched pair on the same line <!--v:n1e4_d2_stretched-->0.017<!--/v--> in place of <!--v:n0_d2_stretched-->0.010<!--/v-->. The hot atoms absorb a part of the probe, which delays the last atoms by at most <!--v:delay_d2_stretched-->0.16<!--/v--> ms. A longer cloud has fewer collisions at the same optical depth.
 
 ## The number of atoms in a site
 
@@ -21,6 +21,8 @@ N_\mathrm{s} = \frac{\lambda_\mathrm{t}}{2} \frac{N}{(2\pi)^{1/2} \sigma_z} \qqu
 ```
 
 atoms. The atoms captured from the molasses have σ_z = <!--v:length-->1.1<!--/v--> mm, which gives one atom per site for N = <!--v:one_per_site-->5,200<!--/v--> (Fig. 23.1a). An atom of this cloud has on average $`N_\mathrm{s}/2^{1/2}`$ partners in its site. The shape of the cloud matters as much as its length. Spread evenly over <!--v:length-->1.1<!--/v--> mm, 10⁴ atoms would have <!--v:uniform-->4.8<!--/v--> partners each. The results below are therefore given for the number of partners.
+
+Three clouds of this length serve as benchmarks in the study. Of 10³ atoms <!--v:alone_1e3-->87<!--/v--> percent have a site for themselves, which the chapters with one atom in a site describe. Of 10⁴ atoms <!--v:alone_1e4-->30<!--/v--> percent are alone, and an atom has <!--v:partners_1e4-->1.4<!--/v--> partners on average. In a cloud of 10⁵ atoms it has <!--v:partners_1e5-->14<!--/v-->.
 
 ## The collisions between the atoms of a site
 
@@ -38,7 +40,7 @@ With one partner an atom collides every <!--v:pair_ms-->110<!--/v--> ms at 200 �
 
 ![The mean axial occupation of four clouds against the number of partners in a site, and the occupation that a collision leaves against the time after it](images/fig2_clouds.png)
 
-*__Fig. 23.2. The cost of the collisions.__ (a) ⟨n⟩ between 7 and 10 ms at 200/30 µK against the number of partners in a site. The upper axis gives the atoms in a cloud of the length of the molasses whose atoms have as many partners on average. (b) The mean occupation Δn that one collision of an atom in n = 0 leaves after the time t.*
+*__Fig. 23.2. The effect of the collisions.__ (a) ⟨n⟩ between 7 and 10 ms at 200/30 µK against the number of partners in a site. The upper axis gives the atoms in a cloud of the length of the molasses whose atoms have as many partners on average. (b) The mean occupation Δn that one collision of an atom in n = 0 leaves after the time t.*
 
 ⟨n⟩ grows in proportion to the number of partners (Fig. 23.2a). The slope is
 

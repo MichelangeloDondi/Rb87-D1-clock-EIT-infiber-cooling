@@ -84,10 +84,10 @@ def _held(s, x):
     return s
 
 
-def altered(name, change, label, x=None):
-    """the problem of a cloud whose tones change(tone) replaces, at the settings of its chapter or at x. The numbers of label enter the identity of the problem, by which core.trajectories keeps
-    the sites"""
-    p, x = problem(name), design(name) if x is None else np.array(x, float)
+def altered(name, change, label, x=None, p=None):
+    """the problem of a cloud whose tones change(tone) replaces, at the settings of its chapter or at x, or the problem p of this kind at x. The numbers of label enter the identity of the problem, by which core.trajectories
+    keeps the sites"""
+    p, x = p or problem(name), design(name) if x is None else np.array(x, float)
     s = p.settings(x)
     fixed = tuple(change(t) for t in s.tones(p.model_at(s.B_G))[0])
     s = replace(s, fixed=fixed) if kind(name) == "stretched" else d1.FixedTones(s.Delta_MHz, s.placement, s.ratio, s.delta_eff_kHz, s.aom_MHz, s.R, s.B_G, fixed)

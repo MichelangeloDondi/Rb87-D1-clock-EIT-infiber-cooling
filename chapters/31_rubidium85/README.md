@@ -6,7 +6,9 @@
 
 ⁸⁵Rb is the isotope of the Raman sideband cooling measured inside a hollow-core fiber [1]. This chapter cools it by EIT in the lattice of the study, with the same light tuned to its lines. It takes the pairs of sublevels that the other chapters use for ⁸⁷Rb and follows their moving clouds.
 
-The stretched pair cools best, as it does in ⁸⁷Rb. It reaches ⟨n⟩ = <!--v:p_d1_stretched-->0.016<!--/v--> on the D1 line and <!--v:p_d2_stretched-->0.022<!--/v--> on the D2 line, with a weak line that empties the other sublevels. The same pair of ⁸⁷Rb reaches <!--v:p87_d1_stretched-->0.011<!--/v--> on both lines. The clock pair of ⁸⁵Rb shares the atoms with three further Λ systems and holds <!--v:share_d1_clock-->29<!--/v--> percent of them. ⁸⁷Rb therefore stays the isotope of the designs.
+The stretched pair cools best, as it does in ⁸⁷Rb. It reaches ⟨n⟩ = <!--v:p_d1_stretched-->0.016<!--/v--> on the D1 line and <!--v:p_d2_stretched-->0.022<!--/v--> on the D2 line, with a weak line that empties the other sublevels. The same pair of ⁸⁷Rb reaches <!--v:p87_d1_stretched-->0.011<!--/v--> on both lines, in fields of its own ([chapter 17](../17_stretched_pair/README.md)). The clock pair of ⁸⁵Rb shares the atoms with three further Λ systems and holds <!--v:share_d1_clock-->29<!--/v--> percent of them.
+
+The free tones of [chapter 32](../32_free_tones/README.md) were optimized alike for both isotopes. The stretched pair then ends at <!--v:free_85_d1-->0.012<!--/v--> on the D1 line, against <!--v:free_87_d1-->0.0093<!--/v--> for ⁸⁷Rb. On the D2 line it ends at <!--v:free_85_d2-->0.027<!--/v--> against <!--v:free_87_d2-->0.0057<!--/v-->. ⁸⁷Rb therefore stays the isotope of the designs.
 
 ## Levels and pairs
 

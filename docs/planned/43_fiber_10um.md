@@ -4,7 +4,7 @@
 
 ## Research objective
 
-A fiber with a smaller core concentrates the same power into a smaller mode. With every beam in the fundamental mode of 1/e² radius w = 10 µm and 500 mW per lattice beam, does the cloud cool better? What does the smaller core cost in loading?
+A fiber with a smaller core concentrates the same power into a smaller mode. With every beam in the fundamental mode of 1/e² radius w = 10 µm and 500 mW per lattice beam, does the cloud cool better? How many atoms does the smaller core still load?
 
 ## Physical model
 
@@ -22,4 +22,4 @@ The base is the model of Part IV, with w = 10 µm for every beam at 500 mW per l
 
 ## Experimental decision
 
-Whether a smaller core is worth a new fiber, a harder loading through the smaller waist and fewer atoms. The first measurement after the change is the axial trap frequency, which Eq. (P1) predicts from that of the present fiber. The cost is the fiber itself, a new launch and a molasses placed for the shorter Rayleigh length.
+Whether a smaller core is worth a new fiber, a harder loading through the smaller waist and fewer atoms. The first measurement after the change is the axial trap frequency, which Eq. (P1) predicts from that of the present fiber. It takes the fiber itself, a new launch and a molasses placed for the shorter Rayleigh length.

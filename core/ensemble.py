@@ -173,7 +173,7 @@ def search_rounds(problems, x, steps, searched, count, campaign, pool, numerics,
         return [res[i:i + len(problems)] for i in range(0, len(res), len(problems))]
 
     mean = lambda group, key="n_window": float(np.mean([s[key] for s, _ in group]))
-    error = lambda values: float(np.sqrt(np.sum(np.square(values)))) / len(values)
+    error = lambda values: float(np.mean(values))                  # the problems hold the same atoms and random numbers, so that the mean of their errors is an upper limit
     for k in range(limit):
         def compute():
             every = [x] + [problems[0].clip(x + s * h[i] * np.eye(len(x))[i]) for i in searched for s in (-1, 1)]

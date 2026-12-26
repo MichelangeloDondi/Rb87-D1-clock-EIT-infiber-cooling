@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The image of the atoms trapped in the lattice above the fiber tip, Fig. 7 of the README.
+"""The image of the atoms trapped in the lattice above the fiber tip, Fig. 8 of the README.
 
     python tools/lattice_image.py               images/apparatus/atoms_in_lattice_40ms.pdf and .png
     python tools/lattice_image.py --self-test

@@ -4,7 +4,7 @@ Two beams far below the D2 line travel in opposite directions along the fiber an
 detuning delta below the transition takes an atom from the axial level n to n - 1 where the red sideband is resonant. Light on the D2 line then pumps it back to a. In the frame of the pulse the state of
 an atom at the distance r from the axis evolves with
 
-    H / hbar = sum_n omega_n(r) |n><n| - delta |b><b| + (Omega(t) p(r) / 2) [ |b><a| exp(i k_R z) + h.c. ],        k_R = k_1 + k_2,                                              (1)
+    H / hbar = sum_n omega_n(r) |n><n| + delta |b><b| + (Omega(t) p(r) / 2) [ |b><a| exp(i k_R z) + h.c. ],        k_R = k_1 + k_2,                                              (1)
 
 where p(r) is the profile of the guided mode, since the Rabi frequency follows the product of the two amplitudes. The pumping light acts between the pulses. Each of its tones takes a ground sublevel g to
 g' at the rate of core.interference, Eq. (1), with the recoil of the absorbed and of the emitted photon. The pumping keeps no coherence between ground sublevels. In continuous cooling both kinds of light
@@ -53,6 +53,14 @@ class Pump:
         return [axis.transition_MHz(g, e) for g in structure.STATES for e in axis.excited if g[0] == self.F and e[0] == self.excited and e[1] - g[1] in q]
 
 
+SAMPLED = "at the ends of the cycles"                              # where evaluate() reads <n>, an input of every stored cloud
+
+
+def clocked(us):
+    """a duration as the clock of the propagation gives it, whole steps of STEP_US and at least one"""
+    return STEP_US * max(int(round(us / STEP_US)), 1)
+
+
 @dataclass(frozen=True)
 class Pulse:
     """a Raman pulse: its detuning below the carrier (kHz, positive on the red sidebands), at its start and at its end, its Rabi frequency on the axis at the peak (kHz), its duration (us) and its shape,
@@ -66,7 +74,7 @@ class Pulse:
 
     def steps(self):
         """for each time step of the pulse the pairs (Rabi frequency, detuning), both in rad/us, of its PARTS parts"""
-        n = PARTS * max(int(round(self.duration_us / STEP_US)), 1)
+        n = PARTS * int(round(clocked(self.duration_us) / STEP_US))
         t = (np.arange(n) + 0.5) / n
         w = 0.42 - 0.5 * np.cos(2 * np.pi * t) + 0.08 * np.cos(4 * np.pi * t) if self.shape == "blackman" else np.ones(n)
         end = self.delta_kHz if self.end_kHz is None else self.end_kHz
@@ -164,8 +172,7 @@ class _Sites:
 
 def follow(core, cycle, cld, times_us, seed, idx=None, partners=None, state=None):
     """the atoms idx of the cloud cld through the cycle, a list of ("pulse", number of the pulse), ("pump", duration in us) and ("both", number of the pulse), the pulse with the pumping light on, that
-    repeats until the last of times_us. Returns <n> of each atom at times_us (nan
-    once it is lost), the shares of its state in the home sublevel and in the axial ground level at the end, the photons it scattered, and upper, the share of its state in F = 2 at times_us
+    repeats until the last of times_us and then ends whole. Returns <n> of each atom at times_us (nan once it is lost), the shares of its state in the home sublevel and in the axial ground level at the end, the photons it scattered, and upper, the share of its state in F = 2 at times_us
     (nan for an atom lost from F = 1, and one for an atom lost from F = 2). With partners (core.collisions.Partners) the atoms collide with those that share their sites,
     and hits is the number of collisions of each. state holds the positions, the velocities, the amplitudes and the atoms still trapped at the end, and another run can start from it"""
     idx = np.arange(len(cld)) if idx is None else np.asarray(idx)
@@ -295,7 +302,7 @@ def follow(core, cycle, cld, times_us, seed, idx=None, partners=None, state=None
             upper[len(times_us) - len(times)] = np.where(alive, seen, np.where(seen > 0.5, 1.0, np.nan))
             times.pop(0)
     rest = [g for g in range(NG) if g not in pair]
-    while times:
+    while times or k % len(cycle):
         kind, what = cycle[k % len(cycle)]
         k += 1
         if kind in ("pulse", "both"):
@@ -313,7 +320,7 @@ def follow(core, cycle, cld, times_us, seed, idx=None, partners=None, state=None
             if core.photons[0] or core.flips:
                 disturb(node)
         else:
-            for _ in range(max(int(round(what / STEP_US)), 1)):
+            for _ in range(int(round(clocked(what) / STEP_US))):
                 node = move()
                 scatter(node)
                 finish(node)
@@ -327,11 +334,18 @@ def follow(core, cycle, cld, times_us, seed, idx=None, partners=None, state=None
 
 def evaluate(core, cycle, count, campaign, start="default", times_us=(1e3, 2e3, 3e3, 5e3, 7e3, 8e3, 9e3, 1e4), seed=0, partners=None):
     """<n> of the cloud against the time with its standard error, the share of the atoms still trapped, the photons of each atom and the shares of the trapped atoms in the home
-    sublevel and in the axial ground level at the end"""
+    sublevel and in the axial ground level at the end. During a pulse the atoms are in superpositions of the axial levels, so that every value is taken at the end of a cycle, the first one that ends at or
+    after the time. n_window is the mean over all cycles that end in the window of core.ensemble, or over the last four times of a run of another length"""
     cld = EN.cloud(count, campaign, core.N, start)
-    r = follow(core, cycle, cld, times_us, seed, partners=partners)
+    period = sum(clocked(q) if kind == "pump" else STEP_US * len(core.pulses[q]) for kind, q in cycle)
+    ends = period * np.ceil(np.asarray(times_us, float) / period - 1e-9)
+    first, last = EN.WINDOW_US
+    late = period * np.arange(np.ceil(first / period - 1e-9), np.floor(last / period + 1e-9) + 1) if times_us[-1] == last else ends[-4:]
+    every = np.unique(np.concatenate([ends, late]))
+    r = follow(core, cycle, cld, every, seed, partners=partners)
+    r["n"], window = r["n"][np.searchsorted(every, ends)], np.mean(r["n"][np.searchsorted(every, late)], axis=0)          # nan for an atom lost
     mean, sem, kept = TR.stratified(r["n"], cld.atom, cld.weights, cld.counts)
-    late, late_sem, _ = TR.stratified(np.mean(r["n"][-4:], axis=0)[None, :], cld.atom, cld.weights, cld.counts)          # nan for an atom lost
+    late, late_sem, _ = TR.stratified(window[None, :], cld.atom, cld.weights, cld.counts)
     per = cld.weights[cld.atom] / cld.counts[cld.atom]
     mean_of = lambda a: float(np.nansum(per * a) / np.sum(per[np.isfinite(a)]))
     return dict(times_us=list(times_us), n_t=mean.tolist(), sem_t=sem.tolist(), kept_t=kept.tolist(), n_window=float(late[0]), sem_window=float(late_sem[0]), lost_10ms=float(1 - kept[-1]),
@@ -377,7 +391,8 @@ class Estimate:
         """the matrix of one cycle at every node, on the row of the populations of (sublevel, level). shaken is pi^2 nu^2 S(2 nu) of the noise of the lattice depth on the axis (1/us), which moves an
         atom by two levels, and pushed the quanta that a shaken lattice gives an atom on the axis in each us (core.level_rates.push_rate). struck holds the collisions of an atom in each us and the shares of
         the axial levels after one from n = 0 (core.level_rates.Estimate)"""
-        N, out, period = self.levels, [], len(core.pulses[0]) * STEP_US + pump_us
+        N, out, pump_us = self.levels, [], clocked(pump_us)
+        period = len(core.pulses[0]) * STEP_US + pump_us
         k, heat = np.arange(2, N), np.zeros((N, N))
         heat[k - 2, k] = heat[k, k - 2] = k * (k - 1) / 8
         heat -= np.diag(heat.sum(axis=1))
@@ -415,7 +430,7 @@ class Estimate:
         core = Core(self.B_G, pumps, (pulse,), self.home, self.other, levels=self.levels, nodes=self.nodes, **beams)
         if self.orbits is None:
             self.orbits = visits(self.start, core.radii)
-        T, N, period = self.cycle(core, pump_us, shaken, pushed, struck), self.levels, len(core.pulses[0]) * STEP_US + pump_us
+        T, N, period = self.cycle(core, pump_us, shaken, pushed, struck), self.levels, len(core.pulses[0]) * STEP_US + clocked(pump_us)
         n, kept, ladder = np.zeros(len(times_us)), np.zeros(len(times_us)), np.tile(np.arange(N), NG)
         for w, share in zip(*self.orbits):
             q = core.sites[int(np.nonzero(share)[0][-1])]              # the atoms start at the outer turning point

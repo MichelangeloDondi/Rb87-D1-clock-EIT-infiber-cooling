@@ -12,15 +12,17 @@ The motion along the fiber limits how well light is stored in the atoms and retr
 
 ## Cooling with one laser
 
-The design to build now cools the clock pair |1,−1⟩, |2,+1⟩ with the 780 nm laser of the laboratory, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM). It takes a field of 3.23 G that may err by a gauss. After 10 ms the atoms still trapped have **⟨n⟩ = <!--v:best_tone-->0.027<!--/v-->**. Of all the atoms at the start <!--v:design_ground-->95 percent<!--/v--> are then in the axial ground level and <!--v:design_lost-->3 percent<!--/v--> are lost. Settings found later, with the AOM at 120 MHz in place of 99 MHz, lower ⟨n⟩ to <!--v:later_modulators-->0.018<!--/v--> in pure light. At an extinction ratio of 20 dB they lower it from 0.041 to <!--v:own_clock_20-->0.025<!--/v--> ([chapters 17](chapters/17_stretched_pair/README.md) and [38](chapters/38_changing_light/README.md)).
+The design to build now cools the clock pair |1,−1⟩, |2,+1⟩ with the 780 nm laser of the laboratory, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM). It takes a field of 3.23 G that may err by a gauss. After 10 ms the atoms still trapped have **⟨n⟩ = <!--v:best_tone-->0.027<!--/v-->**. Of all the atoms at the start <!--v:design_ground-->95 percent<!--/v--> are then in the axial ground level and <!--v:design_lost-->3 percent<!--/v--> are lost. With every setting of this light optimized again, the AOM at <!--v:eq_aom-->134<!--/v--> MHz in place of 99 MHz, ⟨n⟩ falls to <!--v:eq_d2_clock_eom_pure-->0.016<!--/v-->. At an extinction ratio of 20 dB it falls from 0.041 to <!--v:eq_d2_clock_eom_20-->0.023<!--/v--> ([chapter 14](chapters/14_polarization/README.md#every-configuration-optimized-alike)).
 
 ![The mean axial occupation of the best configurations of ⁸⁷Rb and of ⁸⁵Rb in pure light, at 20 dB and over the unmeasured apparatus, and what each configuration adds to the laboratory](images/results.png)
 
-*__Fig. 2. The EIT configurations.__ Each row names the ground sublevels |F,m_F⟩ that the light joins. Triangles stand for ⁸⁵Rb and stars for free tones from AOMs. (a) ⟨n⟩ of the moving cloud in pure light and at an extinction ratio of 20 dB. The bands hold 68 percent of the apparatus that the laboratory may have, with the median as a line. (b) The share of the atoms in the sublevel of the probe and the additions to a 780 nm laser, an EOM with one drive, an AOM in double pass and a pair of coils. The level is the number of these additions.*
+*__Fig. 2. The configurations of EIT cooling.__ Each row names the light and the ground sublevels |F,m_F⟩ that it joins. The first row is the design to build now at its settings. The others have every setting optimized for each case. (a) ⟨n⟩ of the moving cloud with one atom in a site, in pure light and at extinction ratios of 20 and 10 dB. The band holds 68 percent of the apparatus that the laboratory may have, with the median as a line. (b) The same in pure light with several atoms in a site. (c) The additions to a 780 nm laser, an EOM with one drive, an AOM in double pass and a pair of coils. The level counts them. The field may err by the value given before ⟨n⟩ rises by half.*
 
-The same laser and modulators cool the stretched pair |1,+1⟩, |2,+1⟩ in a field of 50 G that repeats within 10 mG, without the quarter-wave plate behind the AOM. At an extinction ratio of 10 dB this pair stays near 0.01, and the clock pair ends at <!--v:own_clock_10-->0.063<!--/v--> ([chapter 17](chapters/17_stretched_pair/README.md)).
+The same laser and modulators cool the stretched pair |1,+1⟩, |2,+1⟩ in a field of 50 G that repeats within 10 mG, without the quarter-wave plate behind the AOM. At an extinction ratio of 10 dB this pair ends at <!--v:eq_d2_stretched_eom_10-->0.0089<!--/v--> and the clock pair at <!--v:eq_d2_clock_eom_10-->0.062<!--/v--> ([chapters 14](chapters/14_polarization/README.md) and [17](chapters/17_stretched_pair/README.md)).
 
-In pure light an AOM for each tone in place of the EOM lowers ⟨n⟩ of the clock pair to <!--v:free_d2_clock-->0.012<!--/v--> and that of the stretched pair to <!--v:free_d2_stretched-->0.0057<!--/v--> ([chapters 32](chapters/32_free_tones/README.md) and [33](chapters/33_aom_light/README.md)). Light that changes during the cooling takes them to <!--v:program_clock-->0.0093<!--/v--> and <!--v:program_stretched-->0.0040<!--/v--> ([chapter 38](chapters/38_changing_light/README.md)). At 10 dB constant light brings the two pairs to <!--v:free_clock_10-->0.025<!--/v--> and <!--v:free_pair_10-->0.010<!--/v-->, so that the stretched pair gains nothing. Five AOMs make these tones from the one laser, without an EOM.
+With an AOM for each tone in place of the EOM the two pairs end at <!--v:eq_d2_clock_aoms_pure-->0.012<!--/v--> and <!--v:eq_d2_stretched_aoms_pure-->0.0052<!--/v--> in pure light, and at <!--v:eq_d2_clock_aoms_10-->0.024<!--/v--> and <!--v:eq_d2_stretched_aoms_10-->0.0097<!--/v--> at 10 dB ([chapters 32](chapters/32_free_tones/README.md) and [33](chapters/33_aom_light/README.md)). In pure light a program of the light during the cooling takes them to <!--v:program_clock-->0.0093<!--/v--> and <!--v:program_stretched-->0.0040<!--/v--> ([chapter 38](chapters/38_changing_light/README.md)). Six AOMs make these tones from one laser that is locked to a line of a vapor cell, and five do for ⁸⁵Rb.
+
+These values hold for one atom in each site. In a cloud of 10⁴ atoms an atom has 1.4 partners in its site on average, and in one of 10⁵ atoms 14. Their collisions give back heat (Fig. 2b). With light optimized for them the clock pair with one EOM ends at <!--v:oc_d2_clock_eom_1.4-->0.022<!--/v--> and <!--v:oc_d2_clock_eom_14-->0.060<!--/v-->, and the stretched pair with AOMs at <!--v:oc_d2_stretched_aoms_1.4-->0.011<!--/v--> and <!--v:oc_d2_stretched_aoms_14-->0.032<!--/v-->.
 
 ## What limits the result
 
@@ -28,21 +30,31 @@ In pure light an AOM for each tone in place of the EOM lowers ⟨n⟩ of the clo
 
 *__Fig. 3. The limits of the design to build now.__ ⟨n⟩ of the moving cloud from 200/30 µK (radial/axial) with one condition changed at a time. The vertical line is the design itself, with one atom in each site, pure light in the LP₀₁ mode and half of the light returned.*
 
-An idle line of the EOM runs with the control, excites the dark sublevel and causes a third of ⟨n⟩ ([chapter 32](chapters/32_free_tones/README.md)). Impure light costs the clock pair most, and the stretched pair in 50 G tolerates it. [The results in full](docs/RESULTS.md#residual-heating) also give the sources of residual heat for a single atom.
+An idle line of the EOM runs with the control, excites the dark sublevel and causes a third of ⟨n⟩ ([chapter 32](chapters/32_free_tones/README.md)). Impure light harms the clock pair most, and the stretched pair in 50 G tolerates it. [The results in full](docs/RESULTS.md#residual-heating) also give the sources of residual heat for a single atom.
 
 The returned light, the modes of the guided light, the temperature and the number of atoms in the core are not measured yet. Drawn from their likely ranges, they give the clock pair a median of <!--v:ap_median_tone-->0.14<!--/v--> with 68 percent of the cases between <!--v:ap_low_tone-->0.074<!--/v--> and <!--v:ap_high_tone-->0.23<!--/v-->. The coupling into the fiber decides most of this spread, so that it is the first thing to measure ([chapter 24](chapters/24_tolerances/README.md)).
+
+## The depth of the lattice
+
+![The mean axial occupation of the schemes against the depth and the wavelength of the lattice, with the light optimized in each lattice and with the light held, and the depths that each scheme tolerates with its light held](images/depth.png)
+
+*__Fig. 4. Robustness to the lattice.__ ⟨n⟩ from 200/30 µK (a) and (b) against the depth at 1064 nm and (c) against the wavelength at the depth of the study. The thick lines have every setting of the light optimized in each lattice, and the thin lines keep the tones of the study. (d) The depths within which ⟨n⟩ with the light held stays below 1.5 times its value at the depth of the study.*
+
+With its light optimized a deeper lattice cools as well or better, with two exceptions (Fig. 4a and b). The clock pair of the D2 line in the light of an EOM is coldest near 0.5 W per beam, since the tensor light shift of 5P₃/₂ mixes a second sublevel into its excited state. From 0.25 to 0.7 W its ⟨n⟩ stays between <!--v:lat_range_lo_d2c-->0.015<!--/v--> and <!--v:lat_range_hi_d2c-->0.018<!--/v-->, and at 2 W it reaches <!--v:lat_at_2_d2c-->0.031<!--/v-->. The pulses on |1,−1⟩ rise from <!--v:lat_at_0.125_end-->0.00034<!--/v--> at 0.125 W to <!--v:lat_at_2_end-->0.0011<!--/v--> at 2 W.
+
+With its light held the design to build now bears a depth lower by <!--v:lat_tol_lo_now-->17<!--/v--> or higher by <!--v:lat_tol_hi_now-->27<!--/v--> percent (Fig. 4d). The sidebands of the thermometry give the depth within a few percent, after which the light can be set for it ([chapter 28](chapters/28_lattice_map/README.md)).
 
 ## EIT cooling and Raman pulses
 
 ![The mean occupation of both methods for one atom in a site, in laboratories with errors, in a cloud of ten thousand atoms and in published experiments](chapters/37_best_scheme/images/fig1_answers.png)
 
-*__Fig. 4. The two methods__ from 200/30 µK. The first three rows hold one atom in each site and exact light, laboratories with errors of 5 percent and 10 mG (medians and 68 percent of them) and a cloud of 10⁴ atoms. The last two hold the model with the light of two published experiments, read as they are read, and the values measured in one group.*
+*__Fig. 5. The two methods__ from 200/30 µK. The first four rows hold one atom in each site and exact light, laboratories with errors of 5 percent and 10 mG (medians and 68 percent of them) and clouds of 10⁴ and of 10⁵ atoms. The last two hold the model with the light of two published experiments, read as they are read, and the values measured in one group.*
 
-Raman pulses of about 20 µs cover the sidebands of nearly all the atoms that move through the core. One atom in a site ends at <!--v:pulses_one-->0.00051<!--/v--> with these pulses and at <!--v:free_d2_stretched-->0.0057<!--/v--> with EIT cooling. Pulses on |1,0⟩ → |2,0⟩ stay below 0.004 in light of 10 dB and in a field that scatters by 100 mG. In a cloud of 10⁴ atoms the atoms of a site collide. With light searched for this cloud the two methods end at <!--v:shared_end-->0.0046<!--/v--> and <!--v:shared_stretched-->0.011<!--/v--> ([chapter 37](chapters/37_best_scheme/README.md)). The collisions raise ⟨n⟩ of the pulses by a factor of <!--v:collisions_pulses-->9<!--/v--> and that of EIT cooling by a factor of <!--v:collisions_eit-->1.9<!--/v-->.
+Raman pulses of about 20 µs cover the sidebands of nearly all the atoms that move through the core. One atom in a site ends at <!--v:pulses_one-->0.00051<!--/v--> with these pulses and at <!--v:free_d2_stretched-->0.0052<!--/v--> with EIT cooling. Pulses on |1,0⟩ → |2,0⟩ stay below 0.004 in light of 10 dB and in a field that scatters by 100 mG. In a cloud of 10⁴ atoms the atoms of a site collide. With light optimized for this cloud the two methods end at <!--v:shared_end-->0.0052<!--/v--> and <!--v:shared_stretched-->0.011<!--/v--> ([chapter 37](chapters/37_best_scheme/README.md)). With 10⁵ atoms they end at <!--v:many_end-->0.026<!--/v--> and <!--v:many_stretched-->0.032<!--/v-->.
 
-EIT cooling takes one laser and constant light. To my knowledge it has not been demonstrated in such a fiber yet. From 400/60 µK its stretched pair is ahead of the pulses in the first two milliseconds. The pulses take a second laser and a timed sequence, which the measurement below uses as well. The two methods combine. Ten cycles of pulses after the EIT cooling of Fig. 2 lower its ⟨n⟩ from <!--v:then_before-->0.025<!--/v--> to <!--v:then_after-->0.0020<!--/v-->.
+EIT cooling takes one laser and constant light. To my knowledge it has not been demonstrated in such a fiber yet. From 400/60 µK its stretched pair cools about as fast as the pulses in the first two milliseconds. The pulses come from a second laser in a timed sequence, which the measurement below uses as well. The two methods combine. Ten cycles of pulses after the EIT cooling of Fig. 2 lower its ⟨n⟩ from <!--v:then_before-->0.025<!--/v--> to <!--v:then_after-->0.0020<!--/v-->.
 
-The model follows the spectra of the Raman cooling published for a hollow-core fiber. It was also tested on one atom with its whole density matrix and on atoms whose whole motion is a wave function ([chapter 36](chapters/36_raman_cooling/README.md#tests-of-the-model)).
+The model follows the spectra of the Raman cooling published for a hollow-core fiber. It was also tested on one atom with its whole density matrix and on clouds whose whole motion is a wave function in three dimensions ([chapter 36](chapters/36_raman_cooling/README.md#tests-of-the-model)).
 
 ## A measurement without a model of the cooling
 
@@ -50,7 +62,7 @@ A Raman pulse reads the atoms near the axis better than the others, so that the 
 
 ![The outputs of the control system during one run with the train, and one cycle of it](chapters/35_repeated_pulses/images/fig1_sequence.png)
 
-*__Fig. 5. The sequence of the measurement.__ (a) The outputs of the control system after the cooling. (b) One cycle of the train.*
+*__Fig. 6. The sequence of the measurement.__ (a) The outputs of the control system after the cooling. (b) One cycle of the train.*
 
 ## What I built for this experiment
 
@@ -58,42 +70,42 @@ The light at 780 nm comes from the all-fiber laser system that I co-developed ([
 
 ![The path of the cooling light and the loading of the atoms](images/setup.png)
 
-*__Fig. 6. The path of the cooling light and the loading of the atoms.__ (a) The optics I designed for the D2 line. The width of each line follows the logarithm of its power, for 70 percent coupled at each entry into the hollow core and 85 percent diffracted at each pass of the AOM ([details](docs/MODULATORS.md#the-path-of-the-cooling-light)). (b) The molasses and the lattice beams above the fiber tip, to scale ([details](docs/APPARATUS.md#optical-lattice-and-atom-loading)). (c) The computed spectrum of the light at the atoms, over an assumed detector noise. (d) The fiber face.*
+*__Fig. 7. The path of the cooling light and the loading of the atoms.__ (a) The optics I designed for the D2 line. The width of each line follows the logarithm of its power, for 70 percent coupled at each entry into the hollow core and 85 percent diffracted at each pass of the AOM ([details](docs/MODULATORS.md#the-path-of-the-cooling-light)). (b) The molasses and the lattice beams above the fiber tip, to scale ([details](docs/APPARATUS.md#optical-lattice-and-atom-loading)). (c) The computed spectrum of the light at the atoms, over an assumed detector noise. (d) The fiber face.*
 
 ![⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip](images/apparatus/atoms_in_lattice_40ms.png)
 
-*__Fig. 7. ⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip,__ 40 ms after their loading, with the background subtracted. One camera pixel spans about 11 µm at the atoms ([drawing](tools/lattice_image.py)). Image courtesy of L. Razzai and F. Nasoni, University of Bologna.*
+*__Fig. 8. ⁸⁷Rb atoms trapped in the 1064 nm lattice above the fiber tip,__ 40 ms after their loading, with the background subtracted. One camera pixel spans about 11 µm at the atoms ([drawing](tools/lattice_image.py)). Image courtesy of L. Razzai and F. Nasoni, University of Bologna.*
 
 In a 50 cm test fiber outside vacuum I reached 96 to 97 percent transmission of the light coupled into it. [The apparatus](docs/APPARATUS.md) has more photographs and the analysis of the guided mode.
 
 <details>
-<summary><b>The trap, the fiber face and the guided light (Figs. 8 to 13)</b></summary>
+<summary><b>The trap, the fiber face and the guided light (Figs. 9 to 14)</b></summary>
 
 ![The magneto-optical trap through a viewport of the vacuum chamber](images/apparatus/mot_chamber_viewport.jpg)
 
-*__Fig. 8. The magneto-optical trap, through a viewport of the vacuum chamber.__ The thin straight line is a resonant 780 nm beam focused on the trap. It marked the axis on which the photodiode that monitors the trap and its collection lens were aligned.*
+*__Fig. 9. The magneto-optical trap, through a viewport of the vacuum chamber.__ The thin straight line is a resonant 780 nm beam focused on the trap. It marked the axis on which the photodiode that monitors the trap and its collection lens were aligned.*
 
 ![The fiber face, under my microscope and a second camera](images/apparatus/fiber_face.png)
 
-*__Fig. 9. The fiber face.__ (a) Guided 1064 nm light in the test fiber of Fig. 10 under my microscope. (b) The core under a second camera ([processing](docs/APPARATUS.md#independent-imaging-of-the-test-fiber)). (c) The core in LED light under my microscope ([dimensions](docs/APPARATUS.md#the-guided-mode)).*
+*__Fig. 10. The fiber face.__ (a) Guided 1064 nm light in the test fiber of Fig. 11 under my microscope. (b) The core under a second camera ([processing](docs/APPARATUS.md#independent-imaging-of-the-test-fiber)). (c) The core in LED light under my microscope ([dimensions](docs/APPARATUS.md#the-guided-mode)).*
 
-The fiber in the vacuum chamber is about 1.5 m long. I designed and characterized the coupling at both of its ends and aligned it under a horizontal microscope of about 40× magnification, with the transmitted power read in real time. Its transmission includes the coupling at both ends, so that it does not locate the loss ([guided mode](docs/APPARATUS.md#the-guided-mode)). I photographed the light of the test fiber with the laser set to 6.5 W (Figs. 10 and 11) and to 10 W (Figs. 12 and 13). The power in the fiber was much lower, so that the camera did not saturate.
+The fiber in the vacuum chamber is about 1.5 m long. I designed and characterized the coupling at both of its ends and aligned it under a horizontal microscope of about 40× magnification, with the transmitted power read in real time. Its transmission includes the coupling at both ends, so that it does not locate the loss ([guided mode](docs/APPARATUS.md#the-guided-mode)). I photographed the light of the test fiber with the laser set to 6.5 W (Figs. 11 and 12) and to 10 W (Figs. 13 and 14). The power in the fiber was much lower, so that the camera did not saturate.
 
 ![The guided 1064 nm light, against a Gaussian and a rounded hexagonal mode, with the residuals of both fits](images/apparatus/profiles/6.5W__20_3d.png)
 
-*__Fig. 10. The guided 1064 nm light at 96 to 97 percent transmission, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ The photograph (a to c), the two fits (d and e) and their residuals (f and g) ([details](docs/APPARATUS.md#transverse-intensity-profile)).*
+*__Fig. 11. The guided 1064 nm light at 96 to 97 percent transmission, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ The photograph (a to c), the two fits (d and e) and their residuals (f and g) ([details](docs/APPARATUS.md#transverse-intensity-profile)).*
 
 ![The profile of the guided light along six cuts, with the laser at 6.5 W](images/apparatus/profiles/6.5W__20.png)
 
-*__Fig. 11. The guided light along six cuts, with the laser at 6.5 W.__ (a) The fitted hexagons and the cuts. (b to i) The residuals and the intensity along each cut.*
+*__Fig. 12. The guided light along six cuts, with the laser at 6.5 W.__ (a) The fitted hexagons and the cuts. (b to i) The residuals and the intensity along each cut.*
 
 ![The guided light with the laser at 10 W, in three dimensions](images/apparatus/profiles/10W__3_3d.png)
 
-*__Fig. 12. The guided light with the laser at 10 W, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ As Fig. 10.*
+*__Fig. 13. The guided light with the laser at 10 W, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ As Fig. 11.*
 
 ![The profile of the guided light along six cuts, with the laser at 10 W](images/apparatus/profiles/10W__3.png)
 
-*__Fig. 13. The guided light along six cuts, with the laser at 10 W.__ As Fig. 11.*
+*__Fig. 14. The guided light along six cuts, with the laser at 10 W.__ As Fig. 12.*
 
 </details>
 
@@ -109,11 +121,11 @@ The fiber in the vacuum chamber is about 1.5 m long. I designed and characterize
 The theory and <!--v:done_count-->thirty-eight<!--/v--> chapters are done. Each chapter adds one effect to the model and optimizes the settings again. [Optima of the chapters](docs/CHAPTERS.md) shows how the settings move.
 
 <details>
-<summary><b>The chapters by part (Fig. 14)</b></summary>
+<summary><b>The chapters by part (Fig. 15)</b></summary>
 
 ![The chapters, with a drawing of what each one adds and the mean axial occupation at its optimum](images/chapters.png)
 
-*__Fig. 14. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK. A card names any other condition, such as a start at 400/60 µK or one percent of the light in LP₀₂.*
+*__Fig. 15. The chapters.__ What each one adds to the model, and ⟨n⟩ after 10 ms at its optimum from 200/30 µK. A card names any other condition, such as a start at 400/60 µK or one percent of the light in LP₀₂.*
 
 <!-- begin chapters -->
 **Part I. EIT cooling of one atom on the fiber axis.**
@@ -173,7 +185,7 @@ Every chapter stores its results. [`run_checks.py`](run_checks.py) checks that t
 <summary><b>Run the checks from a fresh clone (Python 3.12, macOS or Linux)</b></summary>
 
 ```bash
-git clone https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.git
+git clone --depth 1 https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.git
 cd Rb87-D1-clock-EIT-infiber-cooling
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python run_checks.py 01      # the checks of chapter 1, about 10 s
@@ -191,7 +203,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 2.1.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 2.1.1 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

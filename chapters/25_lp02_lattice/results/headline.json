@@ -1,10 +1,11 @@
 {
- "n_10ms": 0.018844470307453353,
- "sem": 0.0013732455074746905,
- "P0_10ms": 0.9827129090646306,
+ "n_10ms": 0.013436929829601367,
+ "sem": 0.0010998181624665506,
+ "P0_10ms": 0.9876635723855561,
  "label": "%s in LP$_{02}$",
  "start": "default",
- "what": "D2 line, second tone on the EOM, in the lobe of a lattice in the LP02 mode",
- "n_window": 0.02207940248221451,
- "power_W": 0.21479419499208802
+ "what": "D2 line, second tone on the EOM, in the lobe of a lattice in the LP02 mode, every setting optimized",
+ "n_window": 0.013758639287026815,
+ "study": 0.017374158549123428,
+ "power_W": 0.21479419499208818
 }

@@ -951,7 +951,9 @@ def _band_points(ax):
 
 
 def save(fig, stem):
-    """check the figure, then write stem.pdf and stem.png (300 dpi) with a white margin of 0.25 inch"""
+    """make the curves of the results smooth (core.curves), check the figure, then write stem.pdf and stem.png (300 dpi) with a white margin of 0.25 inch"""
+    from . import curves
+    curves.smooth(fig)
     check(fig)
     for ext in ("pdf", "png"):
         # no creation date in the file, so that a figure drawn again from the same results is the same file

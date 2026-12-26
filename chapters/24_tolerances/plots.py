@@ -22,7 +22,7 @@ sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.colors import LogNorm                              # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
-from core import bench as BE, clouds, figures, optimize as O, pages, style          # noqa: E402
+from core import bench as BE, clouds, curves, figures, optimize as O, pages, style          # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 24
@@ -158,7 +158,7 @@ def tuning_figure(d):
         q = d["tuning"]["clouds"][name]
         n = [s["n"][2] for s in q["scans"]] + [q["n"]]
         e = [s["sem"][2] for s in q["scans"]] + [q["sem"]]
-        ax.errorbar(range(len(n)), n, yerr=e, ms=4.2, lw=1.2, elinewidth=0.8, label=NAMES[name], **LOOK[name])
+        ax.errorbar(range(len(n)), n, yerr=e, ms=4.2, lw=1.2, elinewidth=0.8, label=NAMES[name], **LOOK[name]).lines[0].set_gid(curves.AS_COMPUTED)          # one step after the other
         ax.axhline(d["knobs"]["clouds"][name]["base"]["n_window"], color=LOOK[name]["color"], lw=0.8, ls=style.DOTTED, zorder=0)
         names = ["start"] + [s["knob"].replace(", ", ",\n").replace("laser ", "laser\n") for s in q["scans"]]
     ax.set(yscale="log", xlabel="after the scan of", ylabel="⟨n⟩ from 7 to 10 ms", xlim=(-0.4, len(names) - 0.6))
@@ -198,7 +198,7 @@ def apparatus_figure(d):
     for name in LOOK:
         for group, case, lw, alpha in shades:
             n = np.sort([r[case]["n_window"] for r in d["apparatus"][group][name]])
-            ax.plot(n, (np.arange(len(n)) + 0.5) / len(n), color=LOOK[name]["color"], ls=LOOK[name]["ls"], alpha=alpha, lw=lw)
+            ax.plot(np.append(n[0], n), np.arange(len(n) + 1) / len(n), color=LOOK[name]["color"], ls=LOOK[name]["ls"], alpha=alpha, lw=lw, drawstyle="steps-post")
         _, c, _ = law(d, name)
         for i, (k, _, ends) in enumerate(PROPERTIES):
             if k in c:                                         # the factor of <n> from the better to the worse end of the range
@@ -239,7 +239,7 @@ def impure_figure(d):
     for key, (said, look) in PAIRS.items():
         dB, n = rows[key]
         ax.plot(dB, n, ls="none", ms=4.4, label=said, **look)
-        fit = np.polyfit(dB, np.log(n), 2)                         # a smooth line through the points
+        fit = np.polyfit(dB, np.log(n), 1)                         # the trend, since the other properties of the apparatus scatter the points
         x = np.linspace(dB.min(), dB.max(), 60)
         ax.plot(x, np.exp(np.polyval(fit, x)), color=look["color"], lw=1.0, ls=style.DASHED if key[0] == "D2 clock" else "-", zorder=1)
         if key != ("D2 clock", 50.0):

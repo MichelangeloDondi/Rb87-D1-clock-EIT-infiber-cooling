@@ -118,7 +118,7 @@ class PumpProblem(OB.OrbitProblem):
         try:
             s = self.settings(x)
             model = self.model_at(s.B_G)
-            d1._refuse_near(model.raman_detunings(*s.tones(model)), self.secular)
+            d1._refuse_near(model.near(*s.tones(model)), self.secular)
             return True
         except d1.SecularError:
             return False
@@ -129,7 +129,7 @@ class PumpProblem(OB.OrbitProblem):
         base = {f.name: getattr(s, f.name) for f in fields(s)}
         if self.kind == "eom":
             s = OP.TwoTone(**base, config="present_pump" if rabi > 0 else "present", pump_rabi0=rabi, pump_detuning=float(x[7]))
-            near = OP.raman_pairs(self.model, *s.tones(self.model))["near"]
+            near = OP.raman_pairs(self.model, *s.tones(self.model), smallest=False)["near"]
             if near and near[0]["raman_ratio"] > OP.RAMAN_MAX:
                 raise d1.SecularError("%s and %s near two-photon resonance with a Raman coupling %.3g of that of the probe and the control"
                                       % (near[0]["tones"][0], near[0]["tones"][1], near[0]["raman_ratio"]))

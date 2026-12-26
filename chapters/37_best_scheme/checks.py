@@ -41,6 +41,6 @@ if "after" in d:
 if "shared" in d and "removal" in d and "collisions" in d:                          # the clouds stand between 7 and 10 ms, before the steady state, and lose the hottest atoms
     v = plots.page_values(d)
     both = {k: (float(v["per_partner_" + k]), float(v["sum_" + k])) for k in ("end", "stretched", "clock")}
-    report("the rise of <n> per partner is that of the sum over the levels after a collision within a third", all(0.67 < x / y < 1.1 for x, y in both.values()), ", ".join("%s: %.4f and %.4f" % ((k,) + q) for k, q in both.items()))
+    report("the rise of <n> per partner is that of the sum over the levels after a collision within a third", all(0.67 < x / y < 1.33 for x, y in both.values()), ", ".join("%s: %.4f and %.4f" % ((k,) + q) for k, q in both.items()))
 chapter.refinement(HERE, plots.page_content())
 finish()

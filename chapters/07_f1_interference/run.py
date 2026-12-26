@@ -14,6 +14,7 @@
     python run.py previous      results/previous.json       <n>(t) with the laboratory tones of the optimum of chapter 6, in the model of
                                                             this chapter
     python run.py field         results/field.json          <n> after 10 ms against the magnetic field, and averaged over field noise
+    python run.py near          results/field.json          adds the axial field about zero in finer steps
     python run.py fixed         results/field.json          the same with the four tones held at their frequencies at the optimum
     python run.py refine        results/refined_field.json  the field and delta_eff of the optimum refined to 1 mG and 0.05 kHz
     python run.py highcurves    results/optimum_highfield.json  the curves and scans of the optimum at high field, as for the optimum near
@@ -148,6 +149,7 @@ STAGES["continue"] = STAGES.pop("continue_")
 STAGES["start_states"] = lambda st: MF.run_start_states(PROBLEM, RESULTS)
 STAGES["tolerance"] = lambda st: MF.run_highfield_tolerance(PROBLEM, RESULTS)
 STAGES["sweep"] = lambda st: MF.run_field_sweep(PROBLEM, RESULTS)
+STAGES["near"] = lambda st: MF.run_field_near(PROBLEM, RESULTS)
 STAGES["refine"] = lambda st: MF.run_refine_field(PROBLEM, RESULTS)
 STAGES["highcurves"] = lambda st: MF.run_highfield_curves(PROBLEM, RESULTS)
 STAGES["far"] = lambda st: MF.run_far(PROBLEM, RESULTS)
@@ -155,7 +157,7 @@ STAGES["fixed_power"] = lambda st: run_fixed_power()
 STAGES["populations"] = lambda st: MF.run_populations(PROBLEM, RESULTS)
 ONCE = {"populations", "far", "refine", "highcurves", "start_states", "tolerance", "sweep", "restart", "continue", "highfield", "map", "transfer", "previous", "field", "fixed", "sidebands", "fixed_power"}
 ORDER = ["optimum:default", "resume:default", "optimum:colder", "optimum:hotter", "resume", "map", "validation", "transfer", "previous",
-         "restart", "highfield", "continue", "field", "fixed", "sidebands", "start_states", "tolerance", "sweep", "refine", "highcurves", "far", "fixed_power", "populations"]
+         "restart", "highfield", "continue", "field", "near", "fixed", "sidebands", "start_states", "tolerance", "sweep", "refine", "highcurves", "far", "fixed_power", "populations"]
 
 if __name__ == "__main__":
     for arg in sys.argv[1:] or ORDER:

@@ -92,7 +92,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    figures.manifold_figures(PROBLEM, RESULTS, IMAGES, previous=("optimum of chapter 8", os.path.join(PREVIOUS, "optimum.json")),
+    figures.manifold_figures(PROBLEM, RESULTS, IMAGES, levels=15, noise=0.005, previous=("optimum of chapter 8", os.path.join(PREVIOUS, "optimum.json")),
                              table_apart=True, surfaces=True)
     if os.path.exists(os.path.join(RESULTS, "orbits.json")):
         figures.orbits_figure(O.load(RESULTS, "orbits.json"), IMAGES, [os.path.join(RESULTS, "orbits.json")], "fig6_orbits", mark=MARK)

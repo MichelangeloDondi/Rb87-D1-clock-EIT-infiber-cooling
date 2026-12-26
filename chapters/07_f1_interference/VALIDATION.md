@@ -27,14 +27,14 @@ Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->less th
 <!-- begin routes -->
 ![Independent numerical routes](images/figV2_routes.png)
 
-*__Fig. V7.2. Independent numerical routes.__ The relative change of ⟨n⟩ after 10 ms with 16 instead of 8 Gauss–Legendre nodes of the emission pattern and with a Krylov space of 36 instead of 24 vectors. The relative change of the stationary ⟨n⟩ with 29 instead of 20 axial levels. The changes are shown at the optimum of each initial temperature, on a logarithmic scale.*
+*__Fig. V7.2. Independent numerical routes.__ The relative change of ⟨n⟩ after 10 ms with 16 in place of 8 Gauss–Legendre nodes of the emission pattern and with a Krylov space of 36 in place of 24 vectors. The relative change of the stationary ⟨n⟩ with 29 in place of 20 axial levels. The changes are shown at the optimum of each initial temperature, on a logarithmic scale.*
 <!-- end routes -->
 
 The largest relative change of a route is below <!--v:routes_largest-->3 × 10⁻⁷<!--/v-->. [`checks.py`](checks.py) also recomputes ⟨n⟩ after 10 ms at the stored settings of the optimum for 200/30 µK, and requires agreement with the stored value within 10⁻⁶.
 
 ## Refinement of the field and the two-photon detuning
 
-The search of the optimum stops when its steps fall below 10 mG in the field and 0.2 kHz in δ_eff. The two coordinates are searched again alone, starting from the minima of the stored scans. The search runs to <!--v:refine_B_tol-->1<!--/v--> mG and <!--v:refine_d_tol-->0.05<!--/v--> kHz (`run.py refine`, <!--v:refine_evals-->21<!--/v--> evaluations). The field then moves from <!--v:refine_B0-->+59 mG<!--/v--> to <!--v:refine_B-->+59.7 mG<!--/v--> and δ_eff from <!--v:refine_d0-->+25.77<!--/v--> to <!--v:refine_d-->+29.38<!--/v--> kHz, which <!--v:refine_sign-->lowers<!--/v--> ⟨n⟩ after 10 ms by <!--v:refine_change-->0.2<!--/v--> percent. The pages quote the optimum of the search, whose ⟨n⟩ is within this change of the refined one.
+The search of the optimum stops when its steps fall below 10 mG in the field and 0.2 kHz in δ_eff. The two coordinates are optimized again alone, starting from the minima of the stored scans. The search runs to <!--v:refine_B_tol-->1<!--/v--> mG and <!--v:refine_d_tol-->0.05<!--/v--> kHz (`run.py refine`, <!--v:refine_evals-->21<!--/v--> evaluations). The field then moves from <!--v:refine_B0-->+59 mG<!--/v--> to <!--v:refine_B-->+59.7 mG<!--/v--> and δ_eff from <!--v:refine_d0-->+25.77<!--/v--> to <!--v:refine_d-->+29.38<!--/v--> kHz, which <!--v:refine_sign-->lowers<!--/v--> ⟨n⟩ after 10 ms by <!--v:refine_change-->0.2<!--/v--> percent. The pages quote the optimum of the search, whose ⟨n⟩ is within this change of the refined one.
 
 ## Model approximations
 

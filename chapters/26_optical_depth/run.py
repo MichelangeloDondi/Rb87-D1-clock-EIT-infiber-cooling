@@ -1,6 +1,6 @@
 """The computations of chapter 26. Each stage writes a file in results/, which plots.py and checks.py read:
 
-    python run.py budget        results/budget.json    <n> and the photons that one atom takes from the light on F = 1 and on F = 2 against time, for four clouds with the probe at its
+    python run.py budget        results/budget.json    <n> and the photons that one atom takes from the light on F = 1 and on F = 2 against time, for six clouds with the probe at its
                                                          power, at a quarter and at twice of it
 
     python run.py transitions   results/transitions.json  the photons that a cold atom at rest takes from the probe, with and without the transitions that its dark state does not protect
@@ -23,7 +23,7 @@ from core import clouds as CL, d1, ensemble as EN, keep, optimize as O, orbits a
 RESULTS, UNITS = os.path.join(HERE, "results"), os.path.join(HERE, "units")
 WORKERS = int(os.environ.get("RUN_WORKERS", "10"))
 CAMPAIGN = "chapter 26"
-CLOUDS = ("D2 tone", "D1", "D2 stretched", "D1 stretched")
+CLOUDS = ("D2 tone", "D1 tone", "D1 laser", "D1", "D2 stretched", "D1 stretched")
 COUNT = 1100
 TIMES_MS = np.array([0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0, 1.5, 2.0, 3.0, 5.0, 7.0, 10.0, 15.0])          # of the probe at its power
 POWERS = {1.0: 1.0, 0.25: 4.0, 2.0: 0.5}                           # of the probe over that of the design, and the factor of the times
@@ -103,7 +103,7 @@ def headline():
     q = plots.at_power(d, name, 1.0)
     O.save(RESULTS, "headline.json", dict(n_10ms=n, sem=n * q["n_late_sem"] / q["n_late"], P0_10ms=1 / (1 + n), label="%s, depth 100", start="default",
                                           what="D2 line, second tone on the EOM, the mean over a cloud of the optical depth 100 after 20 ms",
-                                          first=float(warm[0]), last=float(warm[-1]), more_d1=plots.crossing(d, "D1")[0] / plots.crossing(d, name)[0]))
+                                          first=float(warm[0]), last=float(warm[-1]), more_d1=plots.crossing(d, "D1 tone")[0] / plots.crossing(d, name)[0]))
 
 
 STAGES = dict(budget=budget, transitions=transitions, headline=headline)

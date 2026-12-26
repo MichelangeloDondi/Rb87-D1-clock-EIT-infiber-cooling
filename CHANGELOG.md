@@ -2,6 +2,26 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.1.1
+
+Every configuration of EIT cooling now has all its settings optimized for each case. Chapter 14 does this for four extinction ratios and for clouds of 10⁴ and 10⁵ atoms, chapter 16 for the returned light, and chapter 28 for the depth and the wavelength of the lattice. Results at held settings stand beside them and are named as such.
+
+On the D2 line the clock pair with one EOM ends at 0.016 in pure light (0.018 before), and at 0.023, 0.034 and 0.062 at 20, 15 and 10 dB (0.025, 0.036 and 0.063 before). With the same light the clock pair of the D1 line ends at 0.021. Version 2.1.0 put the D1 line ahead, with 0.022 against 0.027, since the settings of the D2 line had been searched less.
+
+With optimized light a deeper lattice cools as well or better, except for the clock pair of the D2 line with an EOM and for the Raman pulses on |1,−1⟩ (chapter 28). In the deepest one at 1064 nm, 2 W per beam, the clock pair and the stretched pair of the D2 line end at 0.031 and 0.0051. Version 2.1.0 gave 0.20 and 0.062 there, after a shorter search.
+
+![The mean axial occupation of the schemes against the depth and the wavelength of the lattice, with the light optimized in each lattice and with the light held](images/depth.png)
+
+*The schemes in lattices of other depths and wavelengths, with the light optimized in each lattice (thick) and held as at 0.54 mK (thin). The [first page](README.md#the-depth-of-the-lattice) describes the figure.*
+
+Chapter 34 corrects the reason for the wide range of the D2 line. Two thirds of the light shift through F′ = 3 come from the F = 2 repumper, and one third from the control. The narrow resonance, now taken from the computed spectrum, stays within two thirds of its width of the red sideband on the D2 line.
+
+The Raman pulses are now read at the end of every cycle between 7 and 10 ms, as EIT cooling is. Those on |1,0⟩ end at 0.0025 (0.0032 before), and degenerate Raman cooling at 0.0086 (0.0081 before). The simulated run of the published cooling ends with a whole cycle, and its sidebands read 0.18 to 0.46 (0.12 to 0.39 before). Eq. (A36.1) had the wrong sign of the detuning, while the program had the right one.
+
+In the light of one EOM the probe of the D1 line serves 12 times more atoms than that of the D2 line (6 before, for two kinds of light, chapter 26). With every setting optimized in both modes of the lattice, the clock pair of the D2 line ends at 0.014 in the lobe of LP₀₂ and at 0.017 in LP₀₁ (chapter 25).
+
+The standard errors of the clouds in impure light were too small, by 16 percent on average (chapters 14, 17, 25, 32, 34 and 37). The means stay.
+
 ## 2.1.0
 
 Chapter 38 lets the light change during the cooling. With an AOM for each tone a program of the light lowers ⟨n⟩ of the stretched pair from 0.0066 to 0.0040 and that of the clock pair from 0.012 to 0.0093. The chapter also finds constant light for the design to build now that cools further, with the AOM near 120 MHz in place of 99 MHz. Chapter 17 searches the clock pair in impure light from these settings, and the stretched pair in fields from 20 to 50 G. Chapter 24 compares both pairs in the same apparatus with light of 10 to 35 dB.

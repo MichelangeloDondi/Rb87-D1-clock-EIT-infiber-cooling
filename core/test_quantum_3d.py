@@ -1,11 +1,11 @@
-"""The atom whose whole motion is a wave function (core.quantum_3d): its radial states against the oscillator of the core, their orthogonality, and an atom in the dark state under the pulses of chapter 36:
-python core/test_quantum_3d.py"""
+"""The atom whose whole motion is a wave function (core.quantum_3d): its radial states against the oscillator of the core, their orthogonality, and an atom in the dark state under the pulses of chapter 36 and in the
+light of EIT cooling (core.eit_3d): python core/test_quantum_3d.py"""
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np                                                 # noqa: E402
-from core import constants as C, free as F, orbits as OB, quantum_3d as Q3, raman_cooling as RC, raman_schemes as RS, trap          # noqa: E402
+from core import constants as C, eit_3d as E3, free as F, optima as OPT, orbits as OB, quantum_3d as Q3, raman_cooling as RC, raman_schemes as RS, trap          # noqa: E402
 from core.checks import finish, report                             # noqa: E402
 
 x, c = [233.7, 17.4, 209.4, 2.0, 1.324, 0.151, -11.2], F.Condition()          # the pulses on |1,-1> of chapter 36: detuning, length, peak, pumping
@@ -25,4 +25,12 @@ rows = [Q3.follow(site, cycle, np.array([6.0, 0.0]), np.array([0.0, 0.6 * speed]
 report("an atom of n = 0 stays there under the pulses", all(q["n"][0] < 0.01 for q in rows), "<n> after 0.2 ms: %s, photons %s" % (["%.1e" % q["n"][0] for q in rows], [q["photons"] for q in rows]))
 hot = Q3.follow(site, cycle, np.array([6.0, 0.0]), np.array([0.0, 0.6 * speed]), 2, (200.0,), 3)
 report("the energy windows keep the state of an atom that starts in n = 2", hot["cut"] < 0.01, "cut %.1e, <n> = %.2f after 0.2 ms and %d photons" % (hot["cut"], hot["n"][0], hot["photons"]))
+name = "D2 stretched, AOMs"                                         # the settings of core.optima, whose clouds chapter 14 compares with classical orbits
+site = Q3.Site(E3.Light(*OPT.point(name, OPT.KNOWN[name][0]), OPT.home(name)))
+start = np.array([6.0, 0.0]), np.array([0.0, 0.6 * speed])
+rows = [E3.follow(site, *start, 0, (200.0,), k) for k in range(2)]
+report("an atom of n = 0 stays there in the light of EIT cooling", all(q["n"][0] < 0.05 for q in rows), "<n> after 0.2 ms: %s, photons %s" % (["%.1e" % q["n"][0] for q in rows], [q["photons"] for q in rows]))
+rows = [E3.follow(site, *start, 2, (300.0,), k) for k in range(6)]
+report("atoms of n = 2 cool there", np.mean([q["n"][0] for q in rows]) < 1.0, "<n> after 0.3 ms: %s, photons %s" % ([round(q["n"][0], 2) for q in rows], [q["photons"] for q in rows]))
+report("the energy windows keep their states", max(q["cut"] for q in rows) < 0.03, "cut %.1e at most" % max(q["cut"] for q in rows))
 finish()

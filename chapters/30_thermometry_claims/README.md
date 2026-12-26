@@ -24,7 +24,7 @@ The Raman pulse follows with the detuning of the run. Its two beams run along th
 
 ![The share of the atoms outside the home sublevel and the mean occupation of all the atoms and of those inside, against the extinction ratio](images/fig2_clouds.png)
 
-*__Fig. 30.2. The two clouds in impure light__ after 10 ms of cooling. The bars reach from one orientation of the ellipse to the other. (a) The atoms outside the home sublevel, |1,−1⟩ for the clock pair and |1,+1⟩ for the stretched pair. (b) ⟨n⟩ of all the atoms and, as dotted lines, of those in the home sublevel.*
+*__Fig. 30.2. The two clouds in impure light__ after 10 ms of cooling. The bars reach from one orientation of the ellipse to the other. At 15 and 10 dB the stretched pair has the weak line of [chapter 27](../27_dark_states/README.md) and the clock pair a third of its pump. (a) The atoms outside the home sublevel, |1,−1⟩ for the clock pair and |1,+1⟩ for the stretched pair. (b) ⟨n⟩ of all the atoms and, as dotted lines, of those in the home sublevel.*
 
 In pure light <!--v:out_d2_tone_pure-->4.0<!--/v--> percent of the atoms of the clock pair and <!--v:out_d2_stretched_pure-->2.7<!--/v--> percent of the stretched pair on the D2 line are outside the home sublevel. At 20 dB these shares are <!--v:out_d2_tone_20-->5.8<!--/v--> and <!--v:out_d2_stretched_20-->6.6<!--/v--> percent, and at 10 dB <!--v:out_d2_tone_10-->22.0<!--/v--> and <!--v:out_d2_stretched_10-->20.0<!--/v--> percent (Fig. 30.2a). A cloud without a pump spreads over the sublevels in any light ([Fig. 12.4](../12_pump_laser/README.md#the-cloud-with-the-pump)).
 

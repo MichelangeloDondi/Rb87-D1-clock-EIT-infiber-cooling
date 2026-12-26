@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
+from scipy.ndimage import gaussian_filter1d                        # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
 import config                                                      # noqa: E402
 from core import cloud, figures, optimize as O, pages, style, transport as TP, trap          # noqa: E402
@@ -157,7 +158,10 @@ def clouds_figure(d):
         q.set_position([x0, 0.17, w, 0.60])
     each, U = d["cases"]["rows"][0]["each"], trap.depth_uK()
     E = np.array(each["radial"]) / U
-    ax.hist(E, bins=np.linspace(0, 1.2, 25), density=True, color=style.INK, histtype="step", lw=1.3)
+    edges = np.linspace(0, 1.0, 101)
+    h = np.histogram(E, bins=edges)[0] / len(E) / edges[1]
+    h = gaussian_filter1d(np.concatenate([-h[::-1], h, -h[::-1]]), 6.0)[100:200]          # smooth over 0.06 of the depth, for a finite number of atoms, and zero at both ends
+    ax.plot(np.concatenate([[0], 0.5 * (edges[1:] + edges[:-1]), [1]]), np.concatenate([[0], h, [0]]), color=style.INK, lw=1.3)
     e = np.linspace(0, 1.5, 400)                                   # the thermal distribution of all the atoms in the core: the density of states times the Boltzmann factor
     V, r = lambda x: 1 - trap.profile(x), np.linspace(0, cloud.wall_radius_um(), 2000)
     states = np.array([np.sum(r[V(r) < v]) for v in e])

@@ -40,4 +40,4 @@ The average over r ≤ r_cut is a Gauss–Legendre quadrature of six points. The
 
 ## C. Search
 
-Each evaluation of the cloud costs six evaluations of the model of chapter 7. The search for the initial temperature of 200/30 µK therefore begins at the optimum of chapter 7 with steps four times smaller. The searches for 100/15 and 400/60 µK do so from the optimum for 200/30 µK. A step still doubles while the search keeps moving along its coordinate.
+Each evaluation of the cloud takes six evaluations of the model of chapter 7. The search for the initial temperature of 200/30 µK therefore begins at the optimum of chapter 7 with steps four times smaller. The searches for 100/15 and 400/60 µK do so from the optimum for 200/30 µK. A step still doubles while the search keeps moving along its coordinate.

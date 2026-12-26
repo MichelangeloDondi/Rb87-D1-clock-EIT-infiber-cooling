@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The photons of the lattice as quantum jumps](#a-the-photons-of-the-lattice-as-quantum-jumps) · [B. The map](#b-the-map)
+**Contents:** [A. The photons of the lattice as quantum jumps](#a-the-photons-of-the-lattice-as-quantum-jumps) · [B. The searches](#b-the-searches) · [C. The light held](#c-the-light-held) · [D. The searches with trajectories](#d-the-searches-with-trajectories)
 <!-- end contents -->
 
 ## A. The photons of the lattice as quantum jumps
@@ -32,10 +32,20 @@ At the center of a site the light has its maximum, so that the absorbed photon g
 
 quanta to an atom in the axial ground level, <!--v:quanta_study-->0.0027<!--/v--> in the lattice of the study. The radial motion gains three fifths of the recoil energy, <!--v:radial_uK-->0.058<!--/v--> µK.
 
-## B. The map
+## B. The searches
 
-The map takes <!--v:wavelengths-->6<!--/v--> wavelengths and <!--v:powers-->6<!--/v--> powers and leaves out lattices with a depth below <!--v:least_depth-->120<!--/v--> µK or above <!--v:most_depth-->2.3<!--/v--> mK. At eight of the lattices, three at each of 1064 and 900 nm and two at 830 nm, the settings of every cloud are searched. A search starts from the settings of the cloud in its chapter, with the offsets multiplied by the ratio of the axial frequencies and the detuning by its square root. The stretched pair of the D2 line keeps its detuning in lattices below 0.52 mK and above 2 mK. Below 0.52 mK it starts from the settings that [chapter 17](../17_stretched_pair/README.md) found at 1064 nm and 0.25 W per beam. Each round follows the same atoms at every neighbor of the best point and at a joint step. A search has up to three rounds, or two when it holds every coherence. It goes on, up to five rounds, while the last one lowers ⟨n⟩ by more than a fifth. The design to build now has a single round at 1064 nm and 2 W, where ⟨n⟩ stays above 0.1.
+Figs. 28.1 to 28.3 follow the configurations of [chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) and the Raman pulses of [chapter 36](../36_raman_cooling/README.md). In every lattice each setting of the light and of the field is free, and a search lowers the fast estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate).
 
-The settings of the other lattices lie between those of the eight. They are linear in the logarithm of the depth at each wavelength, and then in the inverse of the wavelength. Each cloud is followed with these settings and with those of the nearest of the eight. At 1064 nm it is also followed with those that chapters 16 and 17 searched at the same power. The coldest one enters the map.
+A first search starts from the settings of the study, with the offsets scaled by the axial frequency. The next ones start from the settings of the four nearest lattices, until none of them gains one percent. At 1064 nm neighboring lattices can still end in different families of settings. There the best of the settings of all lattices start up to five further searches each, until no lattice gains one percent.
 
-The searches take the model with the coherence of the pair alone. Two cases hold every coherence. These are the stretched pair of the D2 line, and its clock pair in lattices deeper than <!--v:full_mK-->0.8<!--/v--> mK. Every cloud of the map holds them too. Searches and clouds take half as many radii and twice the time step of the other chapters ([Validation](VALIDATION.md#the-map)). Where two tones that the model holds incoherent come within 5 MHz of a two-photon resonance the shift f_A of the acousto-optic modulator moves in steps of 10 MHz.
+Moving clouds of 1100 atoms give ⟨n⟩ at the settings found, with the photons of Sec. A. A few hot atoms carry much of ⟨n⟩ in the coldest clouds, which scatter by up to a quarter of their value. Each point of a curve is the mean of twelve clouds of a stretched pair or of six of a clock pair, and their spread gives its error. The Raman pulses follow the search of chapter 36, with the sidebands at the axial frequency of the lattice. Their clouds leave out the photons of the lattice, which add less than 10⁻⁴ to ⟨n⟩.
+
+## C. The light held
+
+For Fig. 28.2 the frequency and the Rabi frequency of every tone are stored as numbers at the optimum of the study ([`core/optima.py`](../../core/optima.py)). The lattice then changes around them. The light shifts of all the lines and the motion follow the new depth. A thermal cloud at 200/30 µK fills it.
+
+The estimate can also change one effect of the depth alone. The lines shift as in the lattice of another depth while the axial motion stays, or the motion changes while the lines stay ([`core/lattices.py`](../../core/lattices.py)).
+
+## D. The searches with trajectories
+
+Figs. 28.4 to 28.6 and the clouds of [chapter 16](../16_light_powers/README.md) at other powers take the four clouds of chapters 10, 13 and 17. Their settings were searched with trajectories in eight lattices, at the shift f_A of each chapter, and lie between these in the others. These clouds therefore end hotter than those of Fig. 28.1.

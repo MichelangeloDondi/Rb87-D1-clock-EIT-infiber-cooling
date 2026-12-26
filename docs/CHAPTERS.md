@@ -2,7 +2,7 @@
 
 [← README](../README.md) · [Index](INDEX.md)
 
-Each chapter adds one physical effect or one change of the apparatus to the model and optimizes the settings again. Fig. 1 shows what this changes in the mean axial occupation ⟨n⟩ after 10 ms of cooling. An open square gives ⟨n⟩ at the optimum of the previous chapter in the model of this chapter. The filled circle gives it at the chapter's own optimum. The arrow between them is the gain from optimizing again. The step from a filled circle to the next open square is the cost of the refinement at fixed settings.
+Each chapter adds one physical effect or one change of the apparatus to the model and optimizes the settings again. Fig. 1 shows what this changes in the mean axial occupation ⟨n⟩ after 10 ms of cooling. An open square gives ⟨n⟩ at the optimum of the previous chapter in the model of this chapter. The filled circle gives it at the chapter's own optimum. The arrow between them is the gain from optimizing again. The step from a filled circle to the next open square is the change that the refinement brings at fixed settings.
 
 ![⟨n⟩ after 10 ms through the chapters](../images/headline.png)
 

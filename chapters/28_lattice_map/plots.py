@@ -2,11 +2,11 @@
 
     python plots.py
 
-Fig. 28.1 (images/fig1_photons.png): the photons that the atoms scatter from the lattice, and the clouds with these photons many times more often.
-Fig. 28.2 (images/fig2_design.png): the map of the design to build now, <n> and the share of the atoms of the core that end in the axial ground level.
-Fig. 28.3 (images/fig3_others.png): the same maps for the three other clouds.
-Fig. 28.4 (images/fig4_shifts.png): the two clouds of the D2 line at 1064 nm, and what each light shift does to them.
-Fig. 28.5 (images/fig5_settings.png): the searched settings against the depth of the lattice.
+Fig. 28.1 (images/fig1_optimized.png): every scheme with its light optimized in each lattice, against the depth and against the wavelength.
+Fig. 28.2 (images/fig2_held.png): every scheme against the depth of the lattice, with its light held, and the depths that it tolerates.
+Fig. 28.3 (images/fig3_map.png): both pairs of the D2 line in the light of an EOM over the wavelength and the power of the lattice.
+Fig. 28.4 (images/fig4_shifts.png): the tensor light shift, which mixes the excited sublevels of the D2 line, and what it costs the clock pair.
+Fig. 28.5 (images/fig5_photons.png): the photons that the atoms scatter from the lattice, and the clouds with these photons many times more often.
 Fig. 28.6 (images/fig6_longer.png): clouds followed for 50 ms.
 
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
@@ -22,9 +22,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
-from core import constants as C, figures, motion as MO, optimize as O, pages, polarizability as PZ, structure, style, trap          # noqa: E402
+from core import constants as C, curves, figures, motion as MO, optimize as O, pages, polarizability as PZ, structure, style, trap          # noqa: E402
 from core.lattice_photons import spin_shares                       # noqa: E402
-from core.lattice_maps import bar, best, draw_map, grid, key, share          # noqa: E402
+from core.lattice_maps import COLUMNS, DESIGN, FACTOR, SCHEMES, TAGS, against_depth, against_wavelength, alike, bar, best, columns, draw_map, key, scheme_key, series, tolerance_bars, values          # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 28
@@ -40,24 +40,103 @@ two = pages.plain
 
 def load():
     """the results that exist, by the stage and the start"""
-    return {(stage, start): O.load(RESULTS, stage + tag + ".json") for stage in ("photons", "numerics", "anchors", "lattices", "shifts", "longer", "carried") for start, tag in STARTS.items() if os.path.exists(os.path.join(RESULTS, stage + tag + ".json"))}
+    return {(stage, start): O.load(RESULTS, stage + tag + ".json") for stage in ("photons", "numerics", "anchors", "lattices", "scalar", "spread", "longer", "carried", "optima", "equal", "held", "pulses", "causes") for start, tag in STARTS.items() if os.path.exists(os.path.join(RESULTS, stage + tag + ".json"))}
 
 
-def design_figure(d, start="200/30", name="D2 tone", file="fig2_design"):
-    rows = d["lattices", start]["clouds"][name]
-    fig, axs = style.figure("two", 7.2, ncols=2)
-    fig.subplots_adjust(left=0.07, right=0.965, bottom=0.155, top=0.875, wspace=0.30)
-    for ax, what, letter in zip(axs, ("n", "share"), "ab"):
-        bar(fig, draw_map(ax, rows, what), what, ax=ax, pad=0.03)
-        ax.set(xlabel="wavelength of the lattice (nm)", ylabel="power of each beam (W)")
+# every scheme against the depth of the lattice ------------------------------------------------------------------------------------------------------------
+def optimized_figure(d):
+    """the light optimized in each lattice: (a) to (c) <n> against the depth at 1064 nm, and (d) to (f) against the wavelength at the depth of the study, with the tones of the study held in the thin lines"""
+    shown = {c: v for c, v in columns(RESULTS, False).items() if v}
+    fig, axs = style.figure("two", 11.6, nrows=2, ncols=len(shown), sharey=True)
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.095, top=0.90, wspace=0.10, hspace=0.33)
+    U = 1e-3 * trap.depth_uK(run.STUDY_W)
+    for k, (c, names) in enumerate(shown.items()):
+        ax, bx, held = axs[0, k], axs[1, k], False
+        for a in (ax, bx):
+            a.set_yscale("log")
+        ax.set_xscale("log")
+        for name in names:
+            look, rows = SCHEMES[name][2], series(RESULTS, name, False)
+            q = against_depth(rows)
+            if q.size:
+                curves.draw(ax, U * q[0], q[1], q[2], "minimum", ms=3.6, lw=1.2, **look)
+            curves.draw(bx, *against_wavelength(rows), ms=3.6, lw=1.2, **look)
+            q = against_wavelength(series(RESULTS, name, True))
+            if q.size:
+                curves.draw(bx, *q, ms=2.0, lw=0.7, alpha=0.55, **look)
+                held = True
+        ax.axvline(U, color=style.LIGHT, lw=0.8, zorder=0)
+        ax.set(xlim=(0.12, 2.4), xlabel="depth at 1064 nm (mK)")
+        ax.set_xticks([0.2, 0.5, 1, 2], ["0.2", "0.5", "1", "2"])
+        ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
+        bx.set(xlim=(802, 1072), xlabel="wavelength at %.2f mK (nm)" % U)
+        bx.set_xticks([850, 900, 950, 1000, 1050])
+        ax.set_title(COLUMNS[c], fontsize=style.LABEL_PT, pad=5)
+        style.panel(ax, "abc"[k], x=0.0, y=1.03)
+        style.panel(bx, "def"[k], x=0.0, y=1.03)
+        ax.text(0.95, 0.94, "light optimized\nat each depth", transform=ax.transAxes, ha="right", va="top", fontsize=style.TEXT_MIN_PT, color=style.MUTED)
+        eit = bx is not axs[1, -1]                                 # below the curves of EIT cooling, and above those of the pulses
+        bx.text(0.95, 0.05 if eit else 0.94, "light optimized at each wavelength" + "\nthin: tones of 1064 nm" * held, transform=bx.transAxes, ha="right", va="bottom" if eit else "top", fontsize=style.TEXT_MIN_PT, color=style.MUTED)
+    axs[0, 0].set_ylim(1e-4, 2.0)
+    axs[0, 0].set_yticks([1e-3, 1e-2, 0.1, 1], ["0.001", "0.01", "0.1", "1"])
+    for a in axs[:, 0]:
+        a.set_ylabel("⟨n⟩ from 7 to 10 ms")
+    scheme_key(fig)
+    figures.save(fig, IMAGES, "fig1_optimized", [os.path.join(RESULTS, n + ".json") for n in ("equal", "held", "pulses")])
+
+
+def held_figure(d):
+    """(a) to (c) <n> against the depth at 1064 nm, while every tone keeps its frequency and its power, beside the light optimized at each depth (thin), and (d) the depths that each scheme tolerates"""
+    shown = {c: v for c, v in columns(RESULTS, True).items() if v}
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 12.0 * style.CM))
+    style.setup()
+    first = None
+    for k, (c, names) in enumerate(shown.items()):
+        ax = fig.add_axes([0.075 + 0.313 * k, 0.555, 0.283, 0.318], sharey=first)
+        first = first or ax
+        ax.set(xscale="log", yscale="log")
+        for name in names:
+            look, best = SCHEMES[name][2], against_depth(series(RESULTS, name, False))
+            if best.size:
+                curves.draw(ax, *best, "minimum", lw=0.7, alpha=0.6, **dict(look, marker=None))
+            curves.draw(ax, *against_depth(series(RESULTS, name, True)), "minimum", ms=3.8, lw=1.2, **look)
+        ax.axvline(1.0, color=style.LIGHT, lw=0.8, zorder=0)
+        ax.set(xlim=(0.57, 1.58), xlabel="depth over that of the study")
+        ax.set_xticks([0.6, 0.8, 1.0, 1.25, 1.5], ["0.6", "0.8", "1", "1.25", "1.5"])
+        ax.xaxis.set_minor_locator(style.plt.NullLocator())
+        ax.set_title(COLUMNS[c], fontsize=style.LABEL_PT, pad=5)
+        style.panel(ax, "abc"[k], x=0.0, y=1.03)
+        ax.text(0.96, 0.95, "light held at its\noptimum for %.2f mK" % (1e-3 * trap.depth_uK(run.STUDY_W)), transform=ax.transAxes, ha="right", va="top", fontsize=style.TEXT_MIN_PT, color=style.MUTED)
+        if k:
+            ax.tick_params(labelleft=False)
+    first.set_ylabel("⟨n⟩ from 7 to 10 ms")
+    first.set(ylim=(3e-4, 2.0))
+    first.set_yticks([1e-3, 1e-2, 0.1, 1], ["0.001", "0.01", "0.1", "1"])
+    bx = fig.add_axes([0.30, 0.095, 0.60, 0.345])
+    names = [n for v in shown.values() for n in v]
+    tolerance_bars(bx, RESULTS, names)
+    bx.set_xlabel("depth over that of the study, with ⟨n⟩ below %.1f times its value there" % FACTOR)
+    style.panel(bx, "d", x=-0.40, y=1.02)
+    scheme_key(fig, DESIGN in names, "light optimized at each depth", ncol=4)
+    figures.save(fig, IMAGES, "fig2_held", [os.path.join(RESULTS, n + ".json") for n in ("held", "equal", "pulses")])
+
+
+def map_figure(d):
+    """both pairs of the D2 line in the light of an EOM over the wavelength and the power: <n>, and the share of the thermal atoms of the core that end trapped in the axial ground level"""
+    fig, axs = style.figure("two", 12.6, nrows=2, ncols=2, sharex=True)
+    fig.subplots_adjust(left=0.07, right=0.965, bottom=0.085, top=0.90, wspace=0.30, hspace=0.20)
+    for row, (name, title) in zip(axs, (("D2 clock, EOM", "clock pair"), ("D2 stretched, EOM", "stretched pair"))):
+        rows = alike(RESULTS, name)
+        for ax, what in zip(row, ("n", "share")):
+            bar(fig, draw_map(ax, rows, what), what, ax=ax, pad=0.03)
+            ax.set_ylabel("power of each beam (W)")
+            ax.set_title(title, fontsize=style.LABEL_PT, pad=4)
+    for ax in axs[1]:
+        ax.set_xlabel("wavelength of the lattice (nm)")
+    for ax, letter in zip(axs.ravel(), "abcd"):
         style.panel(ax, letter, x=-0.10, y=1.02)
     key(fig, loc="upper center", ncol=3)
-    figures.save(fig, IMAGES, file, [os.path.join(RESULTS, "lattices%s.json" % STARTS[start])])
-
-
-def others_figure(d, start="200/30", file="fig3_others"):
-    rows = d["lattices", start]["clouds"]
-    figures.save(grid(rows, [n for n in run.CLOUDS[1:] if n in rows], NAMES), IMAGES, file, [os.path.join(RESULTS, "lattices%s.json" % STARTS[start])])
+    figures.save(fig, IMAGES, "fig3_map", [os.path.join(RESULTS, "equal.json")])
 
 
 def photons_figure(d):
@@ -85,53 +164,49 @@ def photons_figure(d):
     fig.legend(*bx.get_legend_handles_labels(), loc="upper right", bbox_to_anchor=(0.995, 1.0), ncol=1, frameon=False, fontsize=style.TEXT_MIN_PT, handlelength=2.6)
     for a, letter in ((ax, "a"), (bx, "b")):
         style.panel(a, letter, x=-0.09, y=1.03)
-    figures.save(fig, IMAGES, "fig1_photons", [os.path.join(RESULTS, "photons.json")])
+    figures.save(fig, IMAGES, "fig5_photons", [os.path.join(RESULTS, "photons.json")])
 
 
-CASES = {"whole": ("the whole model", dict(color=style.INK, marker="o", ls="-")),
-         "unmixed": ("without the mixing by the tensor light shift", dict(color=style.OKABE_ITO["blue"], marker="^", ls=style.DASHED)),
-         "shifts": ("with the light shifts of a lattice at %.0f nm" % run.SHIFTED_NM, dict(color=style.OKABE_ITO["vermilion"], marker="s", ls=style.DOTTED))}
+def admixture(depths_mK, B_G=3.23, state=(2, 0), other=(2, -2)):
+    """the share of the excited sublevel other in the eigenstate that comes from state, at each of the rising depths of a lattice at 1064 nm: the tensor light shift mixes sublevels whose m differ by two. The eigenstate is
+    followed from the first depth, near zero, through the crossings with others"""
+    out, last = [], None
+    for u in depths_mK:
+        v = structure.COUPLED_D2.T @ structure.eigenstates_d2(B_G, u * C.KHZ_PER_UK, "full")[1]
+        k = structure.STATES_D2.index(state) if last is None else int(np.argmax(np.abs(last @ v)))
+        last = v[:, k]
+        out.append(float(last[structure.STATES_D2.index(other)] ** 2))
+    return out
 
 
 def shifts_figure(d):
-    fig, axs = style.figure("two", 6.2, ncols=2, sharey=True)
-    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.175, top=0.83, wspace=0.08)
-    for ax, name, letter in zip(axs, ("D2 tone", "D2 stretched"), "ab"):
-        for what, (label, look) in CASES.items():
-            q = sorted((r for r in d["shifts", "200/30"]["clouds"] if (r["cloud"], r["what"]) == (name, what)), key=lambda r: r["power_W"])
-            ax.errorbar([r["power_W"] for r in q], [best(r)["n_window"] for r in q], yerr=[best(r)["sem_window"] for r in q], ms=4.4, lw=1.3, elinewidth=0.8, label=label, **look)
-        ax.set(xscale="log", yscale="log", xlim=(0.45, 2.2), ylim=(0.005, 1.0), xlabel="power of each beam at 1064 nm (W)")
-        ax.set_xticks([0.5, 1, 2], ["0.5", "1", "2"])
-        ax.set_yticks([0.01, 0.1, 1], ["0.01", "0.1", "1"])
-        ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
-        ax.set_title(NAMES[name].replace(", second EOM tone", ""), fontsize=style.LABEL_PT, pad=4)
-        style.panel(ax, letter, x=-0.10 if letter == "a" else -0.03, y=1.02)
-    axs[0].set_ylabel("⟨n⟩ from 7 to 10 ms")
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT, handlelength=2.6)
-    figures.save(fig, IMAGES, "fig4_shifts", [os.path.join(RESULTS, "shifts.json")])
-
-
-SETTINGS = ((0, "Δ/2π (MHz)", lambda x: 10 ** x), (1, "Ω$_p$/Ω$_c$", lambda x: 10 ** x), (2, "ε/2π (kHz)", lambda x: x), (3, "δ$_{eff}$/2π (kHz)", lambda x: x))
-
-
-def settings_figure(d, start="200/30"):
-    fig, axs = style.figure("two", 6.0, ncols=4)
-    fig.subplots_adjust(left=0.065, right=0.99, bottom=0.18, top=0.79, wspace=0.42)
-    marks = {1064.0: "o", 900.0: "s", 830.0: "^"}
-    for ax, (i, label, take), letter in zip(axs, SETTINGS, "abcd"):
-        for name, rows in d["anchors", start]["clouds"].items():
-            look = {k: v for k, v in LOOK[name].items() if k in ("color", "ls")}
-            for nm, mark in marks.items():
-                q = sorted((r for r in rows if r["wavelength_nm"] == nm), key=lambda r: r["depth_uK"])
-                ax.plot([1e-3 * r["depth_uK"] for r in q], [take(r["x"][i]) for r in q], marker=mark, ms=3.4, lw=0.8, mfc="white", **look)
-        ax.set(xscale="log", xlim=(0.1, 6), xlabel="depth (mK)", ylabel=label)
-        ax.set_xticks([0.1, 1], ["0.1", "1"])
-        style.panel(ax, letter, x=-0.18, y=1.02)
-    clouds = [Line2D([], [], lw=1.2, label=NAMES[n], color=LOOK[n]["color"], ls=LOOK[n].get("ls", "-")) for n in d["anchors", start]["clouds"]]
-    lattices = [Line2D([], [], color=style.MUTED, marker=m, mfc="white", ms=3.8, ls="none", label="%g nm" % nm) for nm, m in marks.items()]
-    rows = [h for pair in zip(clouds, lattices) for h in pair] + clouds[len(lattices):]          # the clouds above, the wavelengths below
-    fig.legend(handles=rows, loc="upper center", ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.6, handlelength=2.4)
-    figures.save(fig, IMAGES, "fig5_settings", [os.path.join(RESULTS, "anchors.json")])
+    """(a) the part of |2',-2> in the excited state of the clock pair of the D2 line against the depth at 1064 nm, in two fields, and (b) the estimate for the clock pairs of both lines with their light optimized at each depth, for
+    the D2 line with and without the tensor part of the light shift"""
+    q, rows = d["scalar", "200/30"], d["optima", "200/30"]["rows"]
+    fig, (ax, bx) = style.figure("two", 6.8, ncols=2)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.165, top=0.83, wspace=0.27)
+    U = np.linspace(0.0, 2.3, 231)
+    for B, ls in ((3.23, "-"), (23.0, style.DASHED)):
+        ax.plot(U, 100 * np.array(admixture(U, B)), color=style.OKABE_ITO["blue"], lw=1.4, ls=ls, label="%.3g G" % B)
+    ax.axvline(1e-3 * trap.depth_uK(run.STUDY_W), color=style.LIGHT, lw=0.8, zorder=0)
+    ax.set(xlim=(0, 2.3), ylim=(0, None), xlabel="depth at 1064 nm (mK)", ylabel="part of |2′,−2⟩ (%)")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2, handlelength=2.2)
+    curve = lambda name: np.array(sorted((r["depth_uK"] * 1e-3, r["n"]) for r in rows.values() if r["name"] == name and r["wavelength_nm"] == run.STUDY_NM and r["power_W"] >= run.SCALAR_W[0])).T
+    bx.set(xscale="log", yscale="log")
+    for (x, n), look, label in ((curve("D2 clock, EOM"), dict(color=style.OKABE_ITO["blue"], marker="s"), "D2 line"),
+                                (np.array(sorted((r["depth_uK"] * 1e-3, r["n"]) for r in q["rows"])).T, dict(color=style.OKABE_ITO["blue"], marker="s", mfc="white", ls=style.DASHED), "D2 line, no tensor shift"),
+                                (curve("D1 clock, EOM"), dict(color=style.INK, marker="D"), "D1 line")):
+        curves.draw(bx, x, n, 0.03 * n, "minimum", ms=4.0, lw=1.3, label=label, **look)
+    bx.axvline(1e-3 * trap.depth_uK(run.STUDY_W), color=style.LIGHT, lw=0.8, zorder=0)
+    bx.set(xlim=(0.24, 2.4), ylim=(0.005, 0.05), xlabel="depth at 1064 nm (mK), light optimized at each", ylabel="⟨n⟩ in the estimate")
+    bx.set_xticks([0.3, 0.5, 1, 2], ["0.3", "0.5", "1", "2"])
+    bx.set_yticks([0.005, 0.01, 0.02, 0.05], ["0.005", "0.01", "0.02", "0.05"])
+    for a in (bx.xaxis, bx.yaxis):
+        a.set_minor_formatter(style.plt.NullFormatter())
+    bx.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2, handlelength=2.2)
+    for a, letter in ((ax, "a"), (bx, "b")):
+        style.panel(a, letter, x=-0.16, y=1.03)
+    figures.save(fig, IMAGES, "fig4_shifts", [os.path.join(RESULTS, n) for n in ("scalar.json", "optima.json")])
 
 
 def longer_figure(d, start="200/30"):
@@ -144,7 +219,9 @@ def longer_figure(d, start="200/30"):
             s = q["clouds"][0]
             c = colors(shade(q["depth_uK"]))
             here = (q["wavelength_nm"], q["power_W"]) == (run.STUDY_NM, run.STUDY_W)
-            ax.plot(1e-3 * np.array(s["times_us"]), s["n_t"], color=style.INK if here else c, lw=2.0 if here else 1.0)
+            keep = np.array(s["times_us"]) >= 1e3
+            t, n, e = (np.array(s[k])[keep] for k in ("times_us", "n_t", "sem_t"))
+            ax.plot(*curves.fit(1e-3 * t, n, e, "falling", True, True)[:2], color=style.INK if here else c, lw=2.0 if here else 1.0)
         ax.set(xscale="log", yscale="log", xlim=(1, 50), ylim=(0.004, 2), xlabel="time (ms)")
         ax.set_xticks([1, 3, 10, 30], ["1", "3", "10", "30"])
         ax.set_title(NAMES[name].split(", ")[0] + ", " + NAMES[name].split(", ")[1], fontsize=style.LABEL_PT, pad=4)
@@ -157,8 +234,8 @@ def longer_figure(d, start="200/30"):
     figures.save(fig, IMAGES, "fig6_longer", [os.path.join(RESULTS, "longer.json")])
 
 
-FIGURES = {"fig1_photons": (photons_figure, "photons"), "fig2_design": (design_figure, "lattices"), "fig3_others": (others_figure, "lattices"), "fig4_shifts": (shifts_figure, "shifts"), "fig5_settings": (settings_figure, "anchors"),
-           "fig6_longer": (longer_figure, "longer")}
+FIGURES = {"fig1_optimized": (optimized_figure, ("equal", "held", "pulses")), "fig2_held": (held_figure, ("held", "equal", "pulses")), "fig3_map": (map_figure, ("equal",)), "fig4_shifts": (shifts_figure, ("scalar", "optima")),
+           "fig5_photons": (photons_figure, ("photons",)), "fig6_longer": (longer_figure, ("longer",))}
 
 
 # the numbers of the pages ---------------------------------------------------------------------------------------------------------------------
@@ -172,13 +249,35 @@ def late(s):
     return abs(n[5e4] - n[1e4]) / np.hypot(e[1e4], e[5e4])
 
 
+RADIUS_UM, RADIUS_ERROR_UM = 18.7, 0.8                             # of the guided light in the photographs (docs/APPARATUS.md)
+
+
+def scheme_values(d):
+    """the values of every scheme (core.lattice_maps.values), and cause_CASE_, the estimates that change the axial frequency and the lines alone or together"""
+    v = dict(values(RESULTS), radius_error="%g" % RADIUS_ERROR_UM, radius_depth="%.0f" % (200 * RADIUS_ERROR_UM / RADIUS_UM))
+    for q in d[("causes", "200/30")]["rows"] if ("causes", "200/30") in d else ():
+        v["cause_%s%s_%s" % (q["case"], "" if q["case"] == "none" else "_lo" if q["factor"] < 1 else "_hi", TAGS[q["name"]])] = two(q["n"])
+    for name in {q["name"] for q in d["causes", "200/30"]["rows"]}:          # the largest rise (percent) from one of the two changes alone
+        mine = {(q["case"], q["factor"]): q["n"] for q in d["causes", "200/30"]["rows"] if q["name"] == name}
+        v["cause_most_" + TAGS[name]] = "%.0f" % (100 * (max(n for (case, _), n in mine.items() if case in ("frequency", "lines")) / mine["none", 1.0] - 1))
+    v.update(apart_lo="%g" % run.APART[0], apart_hi="%g" % run.APART[1])
+    estimates = {(q["name"], q["wavelength_nm"], q["power_W"]): q["n"] for q in d[("optima", "200/30")]["rows"].values()} if ("optima", "200/30") in d else {}
+    if estimates and ("equal", "200/30") in d:                     # the clouds over the estimate that led to their settings, and the estimate with the tones as numbers over that of the search
+        ratios = [r["n_window"] / estimates[r["name"], r["wavelength_nm"], r["power_W"]] for r in d["equal", "200/30"]["rows"]]
+        v.update(ratio_lo="%.1f" % min(ratios), ratio_hi="%.1f" % max(ratios), ratio_mid="%.2f" % np.median(ratios))
+    off = [abs(q["n"] / estimates[q["name"], run.STUDY_NM, run.STUDY_W] - 1) for q in (d[("causes", "200/30")]["rows"] if ("causes", "200/30") in d else ()) if q["case"] == "none" and (q["name"], run.STUDY_NM, run.STUDY_W) in estimates]
+    if off:
+        v["frozen_off"] = "%g" % float("%.1g" % max(100 * max(off), 0.1))
+    return v
+
+
 def page_values(d):
-    """the photons of the lattice at three wavelengths, the clouds with more of them, and of each cloud the lattice of the study, the coldest one, the one with the most atoms in the ground level
-    and the change in 50 ms"""
+    """the values of every scheme, the photons of the lattice at three wavelengths, the clouds with more of them, those with other light shifts, and the change in 50 ms"""
     U0, eta = trap.depth_MHz(run.STUDY_W), MO.LATTICE.eta_t
     recoil_uK = C.H ** 2 / (2 * C.MASS * (1e-9 * run.STUDY_NM) ** 2) / C.KB * 1e6
-    v = dict( wavelengths="%d" % len(run.WAVELENGTHS_NM), powers="%d" % len(run.POWERS_W), lattices="%d" % len(run.shown()),
-             least_depth="%.0f" % run.DEPTHS_UK[0], most_depth="%.1f" % (1e-3 * run.DEPTHS_UK[1]), full_mK="%.1f" % (1e-3 * run.FULL_UK), quanta_study=two(0.4 * eta ** 2), radial_uK=two(0.6 * recoil_uK))
+    v = dict(scheme_values(d), quanta_study=two(0.4 * eta ** 2), radial_uK=two(0.6 * recoil_uK))
+    found = [q["n"] for q in O.load(RESULTS, "optima.json")["rows"].values() if (q["name"], q["wavelength_nm"]) == ("D2 stretched, EOM", run.STUDY_NM)]
+    v["rise_d2s"] = "%.1f" % (max(found) / min(found))
     for nm in (1064, 852, 830, 810):
         grow = PZ.at(float(nm)).S / PZ.at(run.STUDY_NM).S
         rate, change = PZ.scattering(float(nm), U0)
@@ -217,33 +316,17 @@ def page_values(d):
         here = of(rows, run.STUDY_NM, run.STUDY_W)
         v.update({"more_%g" % r["wavelength_nm"]: "%.1f" % (arrive(r) / arrive(here)) for r in rows if r is not here}, arrive_lo="%.0f" % min(r["radial_uK"] for r in rows), arrive_hi="%.0f" % max(r["radial_uK"] for r in rows),
                  arrive_z_lo="%.0f" % min(r["axial_uK"] for r in rows), arrive_z_hi="%.0f" % max(r["axial_uK"] for r in rows), arrive_followed="%.0f" % np.floor(100 * min(r["followed"] for r in rows)))
-    q = d.get(("shifts", "200/30"))
-    for r in q["clouds"] if q else ():                              # at 1064 nm, by the power: the whole model, without the mixing by the tensor light shift, and with the light shifts of 900 nm
-        v["%s_%g_%s" % (r["what"], r["power_W"], TAG[r["cloud"]])] = two(best(r)["n_window"])
+    q = d.get(("scalar", "200/30"))
+    for r in q["rows"] if q else ():                                # the clock pair of the D2 line with the light optimized at 1064 nm, by the power: the estimate without the tensor light shift, and that of the whole model
+        v.update({"scalar_%g" % r["power_W"]: two(r["n"]), "tensor_%g" % r["power_W"]: two(r["n_whole"]), "mixed_%g" % r["power_W"]: two(100 * admixture(np.linspace(0.0, 1e-3 * r["depth_uK"], 100))[-1])})
+    q = d.get(("spread", "200/30"))
+    for r in q["rows"] if q else ():                                # the estimate at 0.5 and at 2 W for clouds that fill the core as those of 200/30 uK do at the other depth (cold_, hot_), and for 200/30 uK there
+        tag = TAGS[r["name"]]
+        v.update({("cold_" if r["power_W"] < 1 else "hot_") + tag: two(r["n"]), **{"same_%s_%s" % (W, tag): two(n) for W, n in r["at_200_30"].items()}})
+    q = d.get(("lattices", "200/30"))
+    if q:
+        v["cooling_photons"] = "%.0f" % float("%.1g" % np.mean([best(of(rows, run.STUDY_NM, run.STUDY_W))["photons"] for rows in q["clouds"].values()]))
     for start, label in STARTS.items():
-        q = d.get(("lattices", start))
-        for name, rows in (q["clouds"] if q else {}).items():
-            tag = TAG[name] + label
-            low, here = min(rows, key=lambda r: best(r)["n_window"]), of(rows, run.STUDY_NM, run.STUDY_W)
-            most = max((r for r in rows if best(r)["n_window"] <= best(here)["n_window"]), key=share)          # the most atoms in the ground level at an <n> that is no higher than in the study
-            v.update({"low_n_" + tag: two(best(low)["n_window"]), "low_nm_" + tag: "%.0f" % low["wavelength_nm"], "low_W_" + tag: "%g" % low["power_W"], "low_mK_" + tag: two(1e-3 * low["depth_uK"]),
-                      "study_n_" + tag: two(best(here)["n_window"]), "study_share_" + tag: "%.0f" % (100 * share(here)), "most_share_" + tag: "%.0f" % (100 * share(most)), "most_nm_" + tag: "%.0f" % most["wavelength_nm"],
-                      "most_W_" + tag: "%g" % most["power_W"], "most_n_" + tag: two(best(most)["n_window"]), "most_mK_" + tag: two(1e-3 * most["depth_uK"]), "low_share_" + tag: "%.0f" % (100 * share(low)),
-                      "worst_n_" + tag: two(max(best(r)["n_window"] for r in rows))})
-        if q and start == "200/30":
-            v.update({"map_%g_%s" % (r["power_W"], TAG[name]): two(best(r)["n_window"]) for name, rows in q["clouds"].items() for r in rows if r["wavelength_nm"] == run.STUDY_NM})          # at 1064 nm, by the power
-            v.update({"deep_%g_d2_tone" % nm: two(best(max((r for r in q["clouds"]["D2 tone"] if r["wavelength_nm"] == nm), key=lambda r: r["depth_uK"]))["n_window"]) for nm in run.WAVELENGTHS_NM})
-            pairs = [r for rows in q["clouds"].values() for r in rows if len(r["clouds"]) > 1]
-            v["near_better"] = "%.0f percent" % (100 * np.mean([r["low"] == 1 for r in pairs]))
-            pair = min(q["clouds"]["D2 stretched"], key=lambda r: best(r)["n_window"])          # the circular part of the light of its coldest lattice acts as a field on the stretched pair
-            mG = 10 * abs(structure.circular_field_G(pair["depth_uK"] * trap.depth_MHz() / trap.depth_uK(), pair["wavelength_nm"]))
-            cold = min(q["clouds"]["D2 tone"], key=lambda r: best(r)["n_window"])               # the time until a photon of the coldest lattice of the design takes an atom out of |1,-1>
-            v.update(vector_pair="%.0f" % mG, stokes_pair="%.3f" % (0.01 * 10 / mG),
-                     stay_low="%.1g" % stay(cold))
-            at852 = of(q["clouds"]["D2 tone"], 852.0, 0.25)
-            lowest = [min(best(r)["n_window"] for r in q["clouds"]["D2 tone"] if r["wavelength_nm"] == nm) for nm in run.WAVELENGTHS_NM if nm != run.STUDY_NM]          # of each shorter wavelength
-            v.update(n_852=two(best(at852)["n_window"]), stay_852_0=("%.1g" % stay(at852)), valley_lo=two(min(lowest)), valley_hi=two(max(lowest)))
-            v["cooling_photons"] = "%.0f" % float("%.1g" % np.mean([best(of(rows, run.STUDY_NM, run.STUDY_W))["photons"] for rows in q["clouds"].values()]))
         q = d.get(("longer", start))
         if q:
             v["long_sigma" + label] = "%.1f" % max(late(r["clouds"][0]) for rows in q["clouds"].values() for r in rows)
@@ -259,17 +342,17 @@ def page_values(d):
 
 def page_content():
     d = load()
-    values = page_values(d)
+    found = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
-    return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
-                                 "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=contents("APPENDIX.md")), values),
-                                 "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
+    return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), found),
+                                 "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=contents("APPENDIX.md")), found),
+                                 "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), found)})
 
 
 if __name__ == "__main__":
     d = load()
     for name, (draw, needs) in FIGURES.items():
-        if (not sys.argv[1:] or name in sys.argv[1:]) and (needs, "200/30") in d:
+        if (not sys.argv[1:] or name in sys.argv[1:]) and all((need, "200/30") in d for need in needs):
             draw(d)
     if not sys.argv[1:]:
         pages.sync_all(HERE, page_content())

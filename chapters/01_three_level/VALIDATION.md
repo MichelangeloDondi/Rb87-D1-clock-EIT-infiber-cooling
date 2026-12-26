@@ -26,7 +26,7 @@ Over Fig. V1.1a (Ω_p/Ω_c ≤ 0.017) and Fig. V1.1c, the stationary ⟨n⟩ agr
 
 ## Slowest relaxation rate
 
-At the lattice Lamb–Dicke parameter the relaxation of ⟨n⟩ is not a single exponential. The slowest rate depends on the number of axial levels retained, whereas at η/10 it does not. Fig. V1.2 gives the slowest decay rate of the populations at the cooling condition with Δ/2π = <!--v:slow_Delta-->200<!--/v--> MHz, δ = 0 and r = <!--v:slow_ratio-->0.0169<!--/v-->. Eq. (T.22) gives <!--v:slow_closed-->3618<!--/v--> s⁻¹ at η and a hundredth of it at η/10.
+At the lattice Lamb–Dicke parameter the relaxation of ⟨n⟩ holds several exponentials. The slowest rate depends on the number of axial levels retained, whereas at η/10 it does not. Fig. V1.2 gives the slowest decay rate of the populations at the cooling condition with Δ/2π = <!--v:slow_Delta-->200<!--/v--> MHz, δ = 0 and r = <!--v:slow_ratio-->0.0169<!--/v-->. Eq. (T.22) gives <!--v:slow_closed-->3618<!--/v--> s⁻¹ at η and a hundredth of it at η/10.
 
 <!-- begin slowest -->
 ![The slowest relaxation rate](images/figV2_slowest.png)
@@ -51,7 +51,7 @@ Removing four levels changes ⟨n⟩ after 10 ms by <!--v:change_below-->1.3<!--
 <!-- begin routes -->
 ![Independent numerical routes](images/figV4_routes.png)
 
-*__Fig. V1.4. Independent numerical routes.__ Four relative changes of the numerical routes. (1) ⟨n⟩ after 10 ms and the stationary ⟨n⟩ with 16 instead of 8 Gauss–Legendre nodes of the emission pattern. (2) ⟨n⟩ after 10 ms with a Krylov space of 36 instead of 24 vectors. (3) The stationary ⟨n⟩ from the Krylov space at the N of the optimum instead of the direct solution at N = 20. (4) The largest relative difference of ⟨n⟩(t) from 0.1 µs to 10 ms against the exact diagonalization of the dense generator at N = 16. The changes are shown at the optimum of each initial temperature, on a logarithmic scale.*
+*__Fig. V1.4. Independent numerical routes.__ Four relative changes of the numerical routes. (1) ⟨n⟩ after 10 ms and the stationary ⟨n⟩ with 16 in place of 8 Gauss–Legendre nodes of the emission pattern. (2) ⟨n⟩ after 10 ms with a Krylov space of 36 in place of 24 vectors. (3) The stationary ⟨n⟩ from the Krylov space at the N of the optimum in place of the direct solution at N = 20. (4) The largest relative difference of ⟨n⟩(t) from 0.1 µs to 10 ms against the exact diagonalization of the dense generator at N = 16. The changes are shown at the optimum of each initial temperature, on a logarithmic scale.*
 <!-- end routes -->
 
 The largest relative change of a route is below <!--v:routes_largest-->2 × 10⁻⁵<!--/v-->. [`checks.py`](checks.py) also recomputes ⟨n⟩ after 10 ms at the stored settings of the optimum, and requires agreement with the stored value within 10⁻⁶. The chapter quotes ⟨n⟩ for atoms initially in \|g₁⟩, and an equal mixture of \|g₁⟩ and \|g₂⟩ as the initial internal state changes ⟨n⟩ after 10 ms by <!--v:start_change-->+5.4<!--/v--> percent.

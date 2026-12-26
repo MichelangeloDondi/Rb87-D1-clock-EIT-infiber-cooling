@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import numpy as np                                                 # noqa: E402
 import config                                                      # noqa: E402
-from core import figures, free as F, optimize as O, pages, style   # noqa: E402
+from core import figures, free as F, optimize as O, overview, pages, style          # noqa: E402
 
 CHAPTER, ROOT = 38, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
@@ -242,7 +242,7 @@ SETTINGS = {"log10 Delta/2pi (MHz)": "detuning Δ of the pair", "log10 of the ra
 
 
 def aom_figure(d):
-    """the estimate of the design to build now against the shift of the returned light, with the other settings searched at each value"""
+    """the estimate of the design to build now against the shift of the returned light, with the other settings optimized at each value"""
     fig, ax = style.figure("one", 6.2)
     fig.subplots_adjust(left=0.165, right=0.97, bottom=0.17, top=0.86)
     for name, said, color, marker, ls in (("10 dB", "10 dB", style.OKABE_ITO["vermilion"], "s", style.DASHED), ("pure", "pure light", style.OKABE_ITO["blue"], "o", "-")):
@@ -319,13 +319,16 @@ def page_values(d):
         better = [1 - r["n"] / old[r["kind"], r["returned"]] for r in q["rows"] if r["kind"] == "returned light"]
         v.update(mod_eom="%.1f" % m["eom_MHz"], mod_beta="%.3f" % m["beta"], mod_second="%.1f" % m["second_tone_MHz"], mod_beta2="%.3f" % m["second_beta"], mod_aom="%.1f" % abs(m["aom_MHz"]), mod_field="%.2f" % q["B_G"],
                  mod_err="%.0f" % (100 * (max(fields) / fields[2] - 1)), mod_less="%.0f" % (100 * min(better)), mod_four=two(next(r["n"] for r in q["rows"] if r["kind"] == "four tones")), mod_four_old=two(old["four tones", None]))
+    common = overview.alike(os.path.dirname(os.path.dirname(HERE))).get("D2 clock, EOM", {}).get(None)
+    if common:                                                     # the common search of chapter 14, which goes on from there
+        v.update(common_n=two(common["n_window"]), common_aom="%.0f" % (0.5 * abs(common["y"][4])))
     if "aom" in d:                                                 # the search at each shift of the returned light
         for name, k in (("pure", "pure"), ("10 dB", "10")):
             have = [q for q in d["aom"][name] if q["n"] is not None]
             best = min(have, key=lambda q: q["n"])
             near = [0.5 * abs(q["f_A_MHz"]) for q in have if q["n"] < 1.3 * best["n"]]
             v.update({"aom_best_" + k: "%.0f" % (0.5 * abs(best["f_A_MHz"])), "aom_n_" + k: two(best["n"]), "aom_from_" + k: "%.0f" % min(near), "aom_to_" + k: "%.0f" % max(near), "aom_100_" + k: two(next(q["n"] for q in have if q["f_A_MHz"] == -200.0))})
-    if "shared" in d:                                              # with 1.4 partners in the site, for settings searched for one atom and for this cloud
+    if "shared" in d:                                              # with 1.4 partners in the site, for settings optimized for one atom and for this cloud
         q = d["shared"]["D2 stretched"]
         v.update({"sh_" + n: two(q[k]["cloud"]["n_window"]) for n, k in (("c1", "constant, alone"), ("r1", "ramp, alone"), ("c", "constant, together"), ("r", "ramp, together")) if "cloud" in q[k]})
     if "servo" in d:

@@ -642,11 +642,25 @@ def tail_readings(A, nbar, P0):
     return out
 
 
-def joint_cloud(joint, sublevel="1,-1"):
+def joint_cloud(joint, sublevel="1,-1", smooth=False):
     """(W, pops) of the atoms of one ground sublevel from the joint record of core.ensemble, the population of every axial level in each ring of
-    the distance from the axis: each ring stands at the radius of sites() nearest to its middle"""
+    the distance from the axis: each ring stands at the radius of sites() nearest to its middle. With smooth the density and the populations pass
+    smoothly from ring to ring, as a drawn spectrum needs: a few radii alone leave ripples on the flanks of its sidebands"""
     from . import ensemble
     radii, levels, _, _ = sites()
+    if smooth:
+        from scipy.interpolate import PchipInterpolator
+        from . import cloud
+        rings, step, cut = np.asarray(joint[sublevel], float), ensemble.RADII_UM[1] - ensemble.RADII_UM[0], cloud.cut_radius_um()
+        full = rings.sum(axis=1) > 0
+        middle, share = ensemble.RADII_UM[:len(rings)][full] + 0.5 * step, rings[full] / rings[full].sum(axis=1, keepdims=True)
+        inside = radii < cut
+        W = np.where(inside, PchipInterpolator(np.concatenate([[0.0], middle, [max(cut, middle[-1] + 0.1)]]), np.concatenate([[0.0], rings[full].sum(axis=1), [0.0]]))(np.minimum(radii, cut)), 0.0) * np.gradient(radii)
+        pops = []
+        for r, E in zip(radii, levels):
+            p = np.array([np.interp(r, middle, share[:, n]) if n < share.shape[1] else 0.0 for n in range(len(E))])
+            pops.append(p / p.sum())
+        return W / W.sum(), pops
     W, pops = np.zeros(len(radii)), [thermal(0.0, len(E)) for E in levels]
     half = 0.5 * (ensemble.RADII_UM[1] - ensemble.RADII_UM[0])
     for r, ring in zip(ensemble.RADII_UM, np.asarray(joint[sublevel], float)):

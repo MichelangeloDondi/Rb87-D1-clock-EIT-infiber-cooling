@@ -4,7 +4,7 @@
 
 ## Research objective
 
-Does the clock scheme cool the cloud better with the roles of the control and the probe swapped, once every setting is searched again?
+Does the clock scheme cool the cloud better with the roles of the control and the probe swapped, once every setting is optimized again?
 
 ## Physical model
 

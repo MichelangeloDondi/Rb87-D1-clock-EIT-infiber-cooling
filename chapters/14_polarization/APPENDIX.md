@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. One tone with two circular components](#a-one-tone-with-two-circular-components) · [B. The settings of elliptical light](#b-the-settings-of-elliptical-light) · [C. The coherent model](#c-the-coherent-model) · [D. The search](#d-the-search)
+**Contents:** [A. One tone with two circular components](#a-one-tone-with-two-circular-components) · [B. The settings of elliptical light](#b-the-settings-of-elliptical-light) · [C. The coherent model](#c-the-coherent-model) · [D. The search](#d-the-search) · [E. The common search](#e-the-common-search)
 <!-- end contents -->
 
 ## A. One tone with two circular components
@@ -47,3 +47,13 @@ A pump on the other line of the doublet acts through its rates and light shifts 
 ## D. The search
 
 A round of the search evaluates the two neighbors of every setting that moves, and the joint step that the parabola through each three points predicts ([`core/ensemble.py`](../../core/ensemble.py)). All points follow the same atoms with the same random numbers, at the same angles of the ellipses. Their value is ⟨n⟩ averaged between 7 and 10 ms and over the angles. The round moves to its lowest point when that lies below the center by more than the standard error of the paired difference. The search ends when it stays, or after two rounds. It starts at the lowest point of Figs. 14.2 and 14.5 at 20 dB, or at the settings of chapters 10 and 11 for a cloud without a pump.
+
+## E. The common search
+
+In Fig. 14.6 every setting of the tones and of the field moves, eight or nine for each configuration, and the returned fraction stays at its limit. The search lowers the fast estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate). It starts from the settings that chapters 17, 28, 32 and 38 found in pure and in impure light and from those that it finds at the other ratios, and it passes twice through the four ratios.
+
+Twelve moving clouds of 1100 atoms then give ⟨n⟩ at the settings found, six for each of the two phases of the ellipse, and their spread gives its error.
+
+For sites with several atoms the estimate and the clouds hold the collisions of [chapter 23](../23_density/README.md). The partners of an atom keep their radial temperature of 200 µK. The search starts again for 1.4 and for 14 partners, the numbers in clouds of 10⁴ and of 10⁵ atoms with the length of the molasses. Eight clouds with 24 axial levels give ⟨n⟩ for each of them, since a collision can give several quanta.
+
+The module [`core/optima.py`](../../core/optima.py) holds the nine configurations. Chapters 25, 26 and 28 use it for the lattices and the numbers of atoms that they compare.

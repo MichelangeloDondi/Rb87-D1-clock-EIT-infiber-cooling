@@ -6,6 +6,7 @@
     python run.py clouds     results/clouds.json      the moving clouds of core.ensemble at all these settings
     python run.py polish     results/polished.json    one pair searched further from its settings with the moving clouds themselves, for a pair whose clouds end far above the estimate, as polish:D2_stretched
     python run.py freedoms   results/freedoms.json    the clock pair of the D2 line in 87Rb from the light of one laser with its modulators to free light, one freedom after the other
+    python run.py steps      results/steps.json       the same from the light of the modulators with every setting searched again (chapter 28)
     python run.py powers     results/powers.json      the estimate against the power of each tone and the two-photon detuning, and clouds with one tone stronger or weaker by 20 percent, or by 5 and 10 percent
     python run.py other      results/other.json       the same and the cloud for the clock pair of the D2 line through the other excited level
     python run.py retuned    results/retuned.json     the estimate against the power of the control and of the repumper, with the probe set again to the best frequency
@@ -208,12 +209,13 @@ def clouds(only=None):
     with Pool(WORKERS) as pool:
         got = [pool.apply_async(_cloud, (("cloud_%s_%d" % (tag(case, c), i) + "_%d" % s * (s > 0), job),)) for job, (case, k, i, c, s) in zip(jobs, owner)]
         got = [g.get() for g in got]
-    out = {}
+    out, of = {}, lambda r: F.Condition(r["start"], r["extinction_dB"], r["scatter_mG"]).parts()
+    clouds_of = lambda case, k, r: [[g for g, o in zip(got, owner) if o[:3] == (case, k, i)] for i in range(len(of(r)))]
     for case, k, r in rows:
-        parts = F.Condition(r["start"], r["extinction_dB"], r["scatter_mG"]).parts()
-        mine = [[g for g, o in zip(got, owner) if o[:3] == (case, k, i)] for i in range(len(parts))]
-        same = [[g for g, o in zip(got, owner) if o[:3] == key] for key in dict.fromkeys(o[:3] for o in owner if o[0] == case)]          # every condition of the pair, for the spread of its clouds
-        out.setdefault(case, []).append(dict(r, estimate=r["n"], **F.mean_cloud(parts, mine, F.spread(same))))
+        parts, mine = of(r), clouds_of(case, k, r)
+        same = [(of(b), clouds_of(a, j, b)) for a, j, b in rows if len(of(b)) == len(parts) and (a == case or len(parts) > 1)]          # the conditions with as many parts, for the spread of their samples:
+                                                                   # those of the pair in a steady field, and those of every pair in impure light or in a field that scatters
+        out.setdefault(case, []).append(dict(r, estimate=r["n"], **F.mean_cloud(parts, mine, F.alike(same))))
         m = out[case][-1]
         print("%sRb %s, %s, %s dB, %g mG: %.4f +- %.4f (estimate %.4f), lost %.3f" % (ISOTOPE, case, r["start"], r["extinction_dB"], r["scatter_mG"], m["n_window"], m["sem_window"], r["n"], m["lost_10ms"]), flush=True)
     save("clouds.json", out)
@@ -224,12 +226,18 @@ def _cloud(args):
     return keep.unit(UNITS, key, [list(job[4]), job[3], job[5], job[7]], lambda: F.cloud(job))
 
 
-def modulators():
-    """the coordinates of core.free for the tones that matter of the design to build now, whose light comes from one laser with its modulators (chapter 13): the control, the probe, the pump
+def searched_design():
+    """(problem, settings) of the light of the EOM with every setting searched again, the shift of its acousto-optic modulator included (chapter 28)"""
+    from core import optima as OP
+    return OP.point("D2 clock, EOM", O.load(os.path.join(os.path.dirname(HERE), "28_lattice_map", "results"), "optima.json")["rows"]["D2 clock, EOM|1064|0.5"]["y"])
+
+
+def modulators(searched=False):
+    """the coordinates of core.free for the tones that matter of the design to build now, whose light comes from one laser with its modulators (chapter 13), or of this light searched again: the control, the probe, the pump
     and the returned carrier, which empties F = 2"""
-    p, x = CL.problem("D2 tone"), CL.design("D2 tone")
+    p, x = searched_design() if searched else (CL.problem("D2 tone"), CL.design("D2 tone"))
     s = p.settings(x)
-    tones = {q.name: q for q in s.tones(p.model)[0]}
+    tones = {q.name: q for q in s.tones(p.model_at(s.B_G))[0]}
     free = F.FreeProblem(F.clock(2), "D2")
     model = free.model_at(s.B_G)
     S, (pump, back) = model.S, free.scheme.pumps
@@ -250,23 +258,24 @@ MAIN = ("control", "probe", "dark-state pump", "F = 2 repumper")
 LINES = ("every line", "every line but the F = 1 repumper", "four tones")          # of the light of the modulators that a cloud holds
 
 
-def _modulated(which):
-    """the cloud of the design to build now with these lines of its modulators, on the atoms of this chapter"""
+def _modulated(job):
+    """a cloud of the design to build now, or of its light searched again, with these lines of the modulators, on the atoms of this chapter. Its number gives it atoms and random numbers of its own"""
     from dataclasses import replace
     from core.lattices import Serial
-    x = CL.design("D2 tone")
+    which, searched, k = job
+    base, x = searched_design() if searched else (None, CL.design("D2 tone"))
     kept = {"every line": lambda t: True, "every line but the F = 1 repumper": lambda t: t.name != "F = 1 repumper", "four tones": lambda t: t.name in MAIN}[which]
 
     def compute():
-        p = CL.altered("D2 tone", lambda t: t if kept(t) else replace(t, rabi0_MHz=0.0), [float(LINES.index(which))])
-        s = EN.evaluate(p, [x], MORE, "free tones", Serial(), state=(1, -1), numerics=dict(EN.FAST_TENSOR, batch=10 * MORE))[0]
-        return {k: s[k] for k in ("n_window", "sem_window", "lost_10ms", "photons")}
-    return keep.unit(UNITS, "lines_%d" % LINES.index(which), [x.tolist(), which, MORE], compute)
+        p = CL.altered("D2 tone", lambda t: t if kept(t) else replace(t, rabi0_MHz=0.0), [float(LINES.index(which))], x if searched else None, base)
+        s = EN.evaluate(p, [x], COUNT, "free tones" + " %d" % k * (k > 0), Serial(), state=(1, -1), numerics=dict(EN.FAST_TENSOR, batch=10 * COUNT))[0]
+        return {q: s[q] for q in ("n_window", "lost_10ms", "photons")}
+    return keep.unit(UNITS, ("searched_" if searched else "") + "lines_%d_%d" % (LINES.index(which), k), [x.tolist(), which, COUNT], compute)
 
 
-def freedoms():
-    """each step frees more coordinates and searches them again, the others held where the modulators put them. Then several clouds of each step"""
-    y, (lower, upper), rows = modulators(), bounds("D2", "clock 2"), []
+def freedoms(searched=False):
+    """each step frees more coordinates and searches them again, the others held where the modulators put them, in the design to build now or with its light searched again. Then several clouds of each step"""
+    y, (lower, upper), rows, head = modulators(searched), bounds("D2", "clock 2"), [], "searched_" if searched else ""
     with Pool(WORKERS) as pool:
         x = np.array(y)
         rows.append(dict(name=FREED[0][0], x=y, n=float(F.estimates(pool, SCHEMES["clock 2"], "D2", F.Condition(), [y])[0])))
@@ -276,7 +285,7 @@ def freedoms():
             def compute():
                 q, n, record = F.search(SCHEMES["clock 2"], "D2", np.clip(x, lo, up), pool, F.Condition(), list(lo), list(up), population=16, rounds=30, width=0.08, patience=10, tol=0.01)
                 return dict(x=q.tolist(), n=n)
-            r = keep.unit(UNITS, "freed_%d" % len(rows), [x.tolist(), list(free), RADII], compute)
+            r = keep.unit(UNITS, head + "freed_%d" % len(rows), [x.tolist(), list(free), RADII], compute)
             if len(free) == len(x):                                # every setting is free: the best start of the stage search
                 r = min(r, O.load(RESULTS, "searches.json")["87"]["D2 clock 2"], key=lambda q: q["n"])
                 r = dict(x=r["x"], n=r["n"])
@@ -284,13 +293,18 @@ def freedoms():
             rows.append(dict(name=name, **r))
             print("%s: %.4f" % (name, r["n"]), np.round(r["x"], 3).tolist(), flush=True)
         part, seeds = F.Condition().parts()[0], range(CLOUDS[1])
-        jobs = [("freed_cloud_%d" % i + "_%d" % s * (s > 0), (SCHEMES["clock 2"], "D2", F.Condition(), part, r["x"], COUNT, "free tones" + " %d" % s * (s > 0), EN.FAST_TENSOR)) for i, r in enumerate(rows) for s in seeds]
-        light, got = pool.map_async(_modulated, LINES, chunksize=1), pool.map(_cloud, jobs, chunksize=1)
+        jobs = [(head + "freed_cloud_%d" % i + "_%d" % s * (s > 0), (SCHEMES["clock 2"], "D2", F.Condition(), part, r["x"], COUNT, "free tones" + " %d" % s * (s > 0), EN.FAST_TENSOR)) for i, r in enumerate(rows) for s in seeds]
+        each = CLOUDS["best"]
+        light, got = pool.map_async(_modulated, [(n, searched, k) for n in LINES for k in range(each)], chunksize=1), pool.map(_cloud, jobs, chunksize=1)
         for i, r in enumerate(rows):
             c = F.mean_cloud([part], [got[i * len(seeds):(i + 1) * len(seeds)]])
             r.update({k: c[k] for k in ("n_window", "sem_window", "lost_10ms", "photons")})
-        lines = [dict(name=name, **c) for name, c in zip(LINES, light.get())]
-    O.save(RESULTS, "freedoms.json", dict(rows=rows, lines=lines))
+        lines = []
+        for i, name in enumerate(LINES):
+            c = light.get()[i * each:(i + 1) * each]
+            n = np.array([q["n_window"] for q in c])
+            lines.append(dict(name=name, n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(each)), clouds=n.tolist(), **{q: float(np.mean([s[q] for s in c])) for q in ("lost_10ms", "photons")}))
+    O.save(RESULTS, "steps.json" if searched else "freedoms.json", dict(rows=rows, lines=lines))
     print([(r["name"], round(r["n_window"], 4)) for r in lines], flush=True)
     print([(r["name"], round(r["n"], 4), round(r["n_window"], 4)) for r in rows], flush=True)
 
@@ -417,7 +431,7 @@ def across():
     """the rate of n = 1 -> 0 per atom in the dark state, the rate of n = 0 -> 1, the share of the atoms outside the dark state and the time that a cooling photon costs, against the distance from the axis"""
     from core.level_rates import Estimate
     q, out = O.load(RESULTS, "searches.json")[ISOTOPE], {}
-    cases = {"modulators": (SCHEMES["clock 2"], "D2", modulators()), "free, clock pair": (SCHEMES["clock 2"], "D2", q["D2 clock 2"]["x"]), "free, stretched pair": (SCHEMES["stretched"], "D2", q["D2 stretched"]["x"])}
+    cases = {"modulators": (SCHEMES["clock 2"], "D2", modulators()), "modulators, searched": (SCHEMES["clock 2"], "D2", modulators(True)), "free, clock pair": (SCHEMES["clock 2"], "D2", q["D2 clock 2"]["x"]), "free, stretched pair": (SCHEMES["stretched"], "D2", q["D2 stretched"]["x"])}
     for name, (scheme, line, x) in cases.items():
         e = Estimate(F.FreeProblem(scheme, line), x, count=24)
         used = e.share.sum(0) > 0
@@ -485,7 +499,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem_window"], P0_10ms=q["P0"], start="default", what="D2 line, clock pair with free tones"))
 
 
-STAGES = dict(search=search, conditions=conditions, again=again, clouds=clouds, polish=polish, freedoms=freedoms, powers=powers, other=lambda: powers(True), retuned=retuned, robust=robust, atoms=atoms, across=across, numerics=numerics, levels=levels, revalue=revalue, headline=headline)
+STAGES = dict(search=search, conditions=conditions, again=again, clouds=clouds, polish=polish, freedoms=freedoms, steps=lambda: freedoms(True), powers=powers, other=lambda: powers(True), retuned=retuned, robust=robust, atoms=atoms, across=across, numerics=numerics, levels=levels, revalue=revalue, headline=headline)
 BOTH = ("search", "conditions", "again", "clouds")                          # the stages that run for both isotopes
 
 if __name__ == "__main__":

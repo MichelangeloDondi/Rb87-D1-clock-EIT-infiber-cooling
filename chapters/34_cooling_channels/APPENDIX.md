@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. A frame for a third coherent tone](#a-a-frame-for-a-third-coherent-tone) · [B. The settings](#b-the-settings)
+**Contents:** [A. A frame for a third coherent tone](#a-a-frame-for-a-third-coherent-tone) · [B. The narrow resonance across the core](#b-the-narrow-resonance-across-the-core) · [C. The settings](#c-the-settings)
 <!-- end contents -->
 
 ## A. A frame for a third coherent tone
@@ -20,7 +20,21 @@ for each unit of m. Any frequency of one further tone fits this condition. A sec
 
 `core/test_free.py` compares the static generator with the master equation in which the further tone turns in time. The populations agree within 10⁻¹⁰ for a second control and for a second probe.
 
-## B. The settings
+## B. The narrow resonance across the core
+
+At the distance r from the axis every beam has the share p(r) of its intensity on the axis, and the lattice has the depth pU. Three things then change for the clock pair.
+
+The control shifts |2,+1⟩ through |2′,0⟩ by δ_c on the axis, close to Ω²/4Δ. The intensity falls with p. The lattice shifts the line by δ_L on the axis and by pδ_L at r, so that the detuning grows to Δ + δ_L(1 − p). Both together give the first term of Eq. (34.1).
+
+The other couplings shift |1,−1⟩ and |2,+1⟩ as well. S is the shift of |1,−1⟩ less that of |2,+1⟩ by them on the axis, and the tones are set for it there. At r these shifts have fallen to pS. The difference S(1 − p) moves the narrow resonance up against tones that keep their frequency.
+
+The tones stand δ_eff from the two-photon resonance of the shifted pair on the axis, which gives the last term. For p → 1 the formula returns δ_c − δ_eff. For small 1 − p its slope in p is δ_c(1 + δ_L/Δ) − S, against ω_z/2 of the red sideband.
+
+The shifts of the other couplings also change a little with the detuning, which the formula leaves out. From the axis to 14 µm it lies within <!--v:rule_gap_d2-->7<!--/v--> kHz of the maximum of the computed spectrum of a weak probe on the D2 line, and within <!--v:rule_gap_d1-->1<!--/v--> kHz on the D1 line.
+
+In the light of the D2 line δ_c/2π is <!--v:own_d2-->330<!--/v--> kHz, S/2π <!--v:others_d2-->184<!--/v--> kHz and δ_L/Δ <!--v:moved_d2-->0.47<!--/v-->. The D1 line has <!--v:own_d1-->369<!--/v--> kHz, <!--v:others_d1-->−35<!--/v--> kHz and <!--v:moved_d1-->0.51<!--/v-->.
+
+## C. The settings
 
 *__Table 34.1. The settings of the clouds with a second probe,__ in pure light and a steady field, from 200/30 µK.*
 

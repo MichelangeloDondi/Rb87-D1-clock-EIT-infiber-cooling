@@ -10,10 +10,12 @@ A photon that cools leaves the atom outside the dark state with the probability 
 is therefore in one of two chains, in the dark state or outside it, with rates that are the averages over its orbit. The orbits and their weights are those of
 core.trajectories. The estimate leaves out the losses and the correlation of a photon with the place on the orbit."""
 from dataclasses import replace
-from functools import lru_cache
+from functools import lru_cache, partial
 
 import numpy as np
 import scipy.linalg as sla
+import scipy.sparse as sp
+from scipy.sparse.linalg import splu
 
 import config
 from . import cloud, constants as C, d1, keep, lindblad as LB, orbits as OB, parameters as par, trajectories as TR, trap
@@ -22,6 +24,7 @@ LEVELS = 24                             # axial levels of the chains
 PAIRS = (1, 2, 4, 7, 11)                # the upper levels n of the pairs (n - 1, n) that are computed, the rates of the others interpolated
 RADII = 16                              # distances from the axis, from zero to the cut of core.orbits. The rates peak where the light shift meets the axial frequency, and with ten a search finds settings whose peaks lie on them
 ORBIT_SAMPLES = 400
+SPARSE = 400                            # linked elements of the density matrix above which pair_rates takes sparse matrices: a tilted field links all 576 of the D2 line
 OUTSIDE_MAX = 0.4                       # above this population outside the dark state the light does not hold the atom there, and the return takes the time NO_RETURN
 NO_RETURN = 1e4                         # us
 KB_OVER_HBAR = 2 * np.pi * 0.0208366191 # rad/us per uK
@@ -107,12 +110,21 @@ def pair_rates(L, E, home, pairs=PAIRS):
     H, K = L.H.reshape(n, N, n, N), L.K.reshape(n, N, n, N)[:, 0, :, 0]
     ro, co, place, flip, same_column, same_row = _linked(n, (np.abs(H[:, 0, :, 0]) + np.abs(K) + I > 1e-14).tobytes(), tuple((A != 0).tobytes() for As, _, _ in L.channels for A in As))
     size, diag = len(ro), (ro == co).astype(float)
-    left = lambda A: A[ro[:, None], ro] * same_column
-    right = lambda A: A.conj()[co[:, None], co] * same_row
+    large = size > SPARSE                                                    # the same equations with sparse matrices, which such a pattern fills to a few percent
+    if large:
+        index, eye = ro * n + co, sp.identity(n, format="csr")
+        linked = lambda A, B: sp.kron(A, B, format="csr")[index][:, index]
+        left = lambda A: linked(sp.csr_matrix(A), eye)
+        right = lambda A: linked(eye, sp.csr_matrix(A.conj()))
+    else:
+        left = lambda A: A[ro[:, None], ro] * same_column
+        right = lambda A: A.conj()[co[:, None], co] * same_row
     trace = lambda X, s: np.sum(X[co, ro] * s)                              # Tr X s
 
     def returned(As):
         """the matrix of sum A rho A^dagger on the linked elements, from the few elements of each jump A"""
+        if large:
+            return sum(linked(sp.csr_matrix(A), sp.csr_matrix(A.conj())) for A in As)
         J = np.zeros((size, size), complex)
         for A in As:
             r, c = np.nonzero(A)
@@ -126,26 +138,30 @@ def pair_rates(L, E, home, pairs=PAIRS):
     first, solvers = pairs[0] - 1, {}
     # the internal state alone, in which every recoil keeps the atom: one matrix for every level, with the trace in the place of the first element, a population
     G = -1j * (left(Heff[first]) - right(Heff[first])) + sum(np.sum(w) * J for w, _, J, _ in channels)
-    G[0] = diag
-    factors = sla.lu_factor(G, check_finite=False)
+    if large:
+        G = sp.vstack([sp.csr_matrix(diag.astype(complex)), G.tocsr()[1:]], format="csc")
+    else:
+        G[0] = diag
+    factor = (lambda G: splu(sp.csc_matrix(G), permc_spec="MMD_AT_PLUS_A").solve) if large else (lambda G: partial(sla.lu_solve, sla.lu_factor(G, check_finite=False), check_finite=False))
+    solve = factor(G)
     unit = np.zeros(size, complex)
     unit[0] = 1.0
-    rho = sla.lu_solve(factors, unit, check_finite=False)
+    rho = solve(unit)
 
     def decay(v):
         """the integral over the time of the decay of the traceless vector v"""
         rhs = -v
         rhs[0] = 0.0
-        return sla.lu_solve(factors, rhs, check_finite=False)
+        return solve(rhs)
 
     def transitions(i, f, state):
         """the rate of the transitions from the level i to the level f in the internal state, and the coherence of the two levels that carries them"""
         V = H[:, f, :, i]
         if (i, f) not in solvers:
-            G = -1j * (left(Heff[f]) - right(Heff[i])) + sum(overlap(w, M, f, f, i, i) * J for w, M, J, _ in channels) - 1j * (E[f] - E[i]) * np.eye(size)
-            solvers[i, f] = sla.lu_factor(G, check_finite=False), -1j * left(V) + sum(overlap(w, M, f, i, i, i) * J for w, M, J, _ in channels)
-        lu, start = solvers[i, f]
-        s = -sla.lu_solve(lu, start @ state, check_finite=False)
+            G = -1j * (left(Heff[f]) - right(Heff[i])) + sum(overlap(w, M, f, f, i, i) * J for w, M, J, _ in channels) - 1j * (E[f] - E[i]) * (sp.identity(size, format="csr") if large else np.eye(size))
+            solvers[i, f] = factor(G), -1j * left(V) + sum(overlap(w, M, f, i, i, i) * J for w, M, J, _ in channels)
+        invert, start = solvers[i, f]
+        s = -invert(start @ state)
         rate = 2 * np.real(1j * trace(V.conj().T, s) + sum(overlap(w, M, f, f, f, i) * trace(JJ, s) for w, M, _, JJ in channels))
         return rate + np.real(sum(overlap(w, M, f, i, f, i) * trace(JJ, state) for w, M, _, JJ in channels)), s
     up = np.array([transitions(k - 1, k, rho)[0] for k in pairs])

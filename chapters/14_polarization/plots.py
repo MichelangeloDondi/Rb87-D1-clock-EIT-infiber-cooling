@@ -7,9 +7,10 @@ Fig. 14.2 (images/fig2_pump.png): <n> of the pumped clouds against the extinctio
 Fig. 14.3 (images/fig3_configurations.png): <n> of every configuration against the extinction ratio, the pumped ones at the best power of the pump.
 Fig. 14.4 (images/fig4_further.png): the further Lambda system of the impure probe, and its effect on one atom on the axis against the field.
 Fig. 14.5 (images/fig5_field.png): <n> of the pumped clouds against the field along the fiber, with pure light and at the extinction ratio of run.FIELD_DB.
-Fig. 14.6 (images/fig6_final.png): the final clouds of the three designs, with pure light and at run.SEARCH_DB with the settings held and searched again.
+Fig. 14.6 (images/fig6_alike.png): every configuration with all its settings optimized at each extinction ratio.
 Fig. V14.1 (images/figV1_axis.png): <n> of one atom on the axis with the two components of each tone coherent, and with the opposite one as a further incoherent tone.
 Fig. V14.2 (images/figV2_angles.png): <n> of the same atom over the angles of the two ellipses.
+Fig. V14.3 (images/figV3_waves.png): <n> against the time of clouds whose whole motion is a wave function, and on classical orbits across the core.
 
 The numbers that the pages quote are page_values(), and the generated tables page_content(), written into their markers by core.pages.sync_all.
 """
@@ -24,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from matplotlib.lines import Line2D                                # noqa: E402
-from core import cloud, d1, figures, optimize as O, pages, places, pumping as PU, style        # noqa: E402
+from core import cloud, curves, d1, figures, optimize as O, pages, places, pumping as PU, style        # noqa: E402
 import run                                                         # noqa: E402
 
 CHAPTER = 14
@@ -237,26 +238,68 @@ def paths_figure():
     figures.save(fig, IMAGES, "fig1_paths", [os.path.join(run.CLOUDS11, "cloud.json"), os.path.join(run.CLOUDS12, "final.json"), os.path.join(run.CLOUDS13, "final.json")])
 
 
-def final_figure(d):
-    """the final clouds of the three designs: <n>, the atoms outside the axial ground level and the atoms lost"""
-    looks = ((None, False, dict(marker="o", mfc=style.INK, mec=style.INK), "pure light"), (run.SEARCH_DB, False, dict(marker="s", mfc="white", mec=style.OKABE_ITO["vermilion"]), "%g dB, same settings" % run.SEARCH_DB),
-             (run.SEARCH_DB, True, dict(marker="D", mfc=style.OKABE_ITO["vermilion"], mec=style.OKABE_ITO["vermilion"]), "%g dB, searched again" % run.SEARCH_DB))
-    fig, axs = style.figure("two", 5.0, ncols=3)
-    fig.subplots_adjust(left=0.205, right=0.985, bottom=0.23, top=0.80, wspace=0.12)
-    for y, name in enumerate(ORDER):
-        for k, (db, searched, kw, label) in enumerate(looks):
-            r = next((q for q in d["final"]["lines"][name] if q["extinction_dB"] == db and q["searched"] == searched), None)
-            if r is None:
-                continue
-            at = y + 0.22 * (k - 1)
-            for ax, v, e in zip(axs, (r["n_window"], 100 * (1 - r["P0"]), 100 * r["lost_10ms"]), (r["sem_window"], None, None)):
-                ax.errorbar([v], [at], xerr=None if e is None else [e], ls="none", ms=4.4, lw=1.0, capsize=1.5, ecolor=kw["mec"], label=label if y == 0 and ax is axs[0] else None, **kw)
-    figures.row_names(axs[0], range(len(ORDER)), [NAMES[n] for n in ORDER])
-    for ax, label, top, letter in zip(axs, ("⟨n⟩ from 7 to 10 ms", "atoms outside n = 0 (%)", "atoms lost (%)"), (0.08, 8, 6), "abc"):
-        ax.set(xlim=(0, top), ylim=(len(ORDER) - 0.5, -0.5), xlabel=label, yticks=[])
-        style.panel(ax, letter, y=1.02)
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.59, 1.0), ncol=3, handlelength=1.0, columnspacing=1.8, fontsize=style.TEXT_MIN_PT)
-    figures.save(fig, IMAGES, "fig6_final", [os.path.join(RESULTS, "final.json")])
+LINES = {"D2": style.COLOR["D2 line"], "D1": style.INK}
+LIGHTS = {"EOM": dict(ls="-", marker="s"), "AOMs": dict(ls=style.DASHED, marker="o", mfc="white"), "laser": dict(ls=style.DOTTED, marker="D")}
+SAID_LIGHT = {"EOM": "light of an EOM", "AOMs": "an AOM for each tone", "laser": "an EOM and a pump laser"}
+
+
+def alike(d):
+    """{(line, pair, light): {extinction ratio: row}} of the configurations with every setting optimized at each ratio"""
+    out = {}
+    for r in d["equal"]["rows"]:
+        head, light = r["name"].split(", ")
+        out.setdefault((*head.split(" "), light), {})[r["extinction_dB"]] = r
+    return out
+
+
+def alike_figure(d):
+    """<n> of (a) the clock pair and (b) the stretched pair on both lines and with each light, against the extinction ratio, with every setting optimized at each ratio"""
+    fig, axs = style.figure("two", 7.0, ncols=2, sharey=True)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.16, top=0.80, wspace=0.06)
+    q, places_ = alike(d), {None: 0, 20.0: 1, 15.0: 2, 10.0: 3}
+    for ax, pair, letter in zip(axs, ("clock", "stretched"), "ab"):
+        ax.set_yscale("log")
+        for (line, kind, light), rows in q.items():
+            if kind == pair:
+                x, n, e = np.array([(places_[db], r["n_window"], r["sem_window"]) for db, r in rows.items()]).T
+                curves.draw(ax, x, n, e, "rising", color=LINES[line], ms=4.4, lw=1.3, **LIGHTS[light])
+        ax.set(xlim=(-0.2, 3.2), ylim=(0.004, 0.12), xlabel="extinction ratio (dB)")
+        ax.set_xticks(range(4), ["pure", "20", "15", "10"])
+        ax.set_title("%s pair" % pair, fontsize=style.LABEL_PT, pad=4)
+        style.panel(ax, letter, x=-0.02 if letter == "b" else -0.09, y=1.02)
+    axs[0].set_ylabel("⟨n⟩ from 7 to 10 ms")
+    axs[0].set_yticks([0.005, 0.01, 0.02, 0.05, 0.1], ["0.005", "0.01", "0.02", "0.05", "0.1"])
+    axs[0].yaxis.set_minor_formatter(style.plt.NullFormatter())
+    line = style.plt.Line2D
+    fig.legend(handles=[line([], [], color=c, lw=1.8, label="%s line" % n) for n, c in LINES.items()] + [line([], [], color=style.MUTED, lw=1.3, ms=4.4, label=SAID_LIGHT[n], **look) for n, look in LIGHTS.items()],
+               loc="upper center", ncol=5, frameon=False, fontsize=style.TICK_PT, columnspacing=1.6, handlelength=2.6)
+    figures.save(fig, IMAGES, "fig6_alike", [os.path.join(RESULTS, "equal.json")])
+
+
+SAID = {"D2 clock, EOM": "D2 line, clock pair, EOM", "D2 stretched, AOMs": "D2 line, stretched pair, AOMs", "D1 clock, EOM": "D1 line, clock pair, EOM"}          # the configurations of run.WAVES
+
+
+def waves_figure(d):
+    """<n> against the time for run.WAVES: the whole motion of every atom as a wave function in three dimensions, and the same atoms on classical orbits across the core with quantum states along the fiber"""
+    q = d["waves"]
+    t, have = 1e-3 * np.array(q["times_us"]), [(n, r) for n, r in q["configurations"].items() if "waves" in r]
+    fig, axs = style.figure("two", 6.4, ncols=len(have), sharey=True)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.17, top=0.80, wspace=0.07)
+    for k, (ax, (name, r)) in enumerate(zip(np.atleast_1d(axs), have)):
+        color = LINES[name.split()[0]]
+        ax.set(xscale="log", yscale="log")
+        for key, look in (("orbits", dict(ls="-", marker="s", mfc="white", ms=3.6, lw=1.3)), ("waves", dict(ls=style.DASHED, marker="o", ms=4.0, lw=1.0))):
+            n, e = np.array(r[key]["n"]), np.array(r[key]["sem"])
+            curves.draw(ax, t, n, np.minimum(e, 0.9 * n), "falling", color=color, **look)
+        ax.set(xlim=(0.17, 12), ylim=(0.002, 5), xlabel="time (ms)")
+        ax.set_xticks([0.2, 1, 3, 10], ["0.2", "1", "3", "10"])
+        ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
+        ax.set_title(SAID[name], fontsize=style.TICK_PT, pad=4)
+        style.panel(ax, "abc"[k], x=-0.02 if k else -0.12, y=1.02)
+    np.atleast_1d(axs)[0].set_ylabel("⟨n⟩")
+    fig.legend(handles=[Line2D([], [], color=style.MUTED, lw=1.0, ls=style.DASHED, marker="o", ms=4.0, label="wave functions in three dimensions"), Line2D([], [], color=style.MUTED, lw=1.3, marker="s", mfc="white", ms=3.6, label="classical orbits across the core")],
+               loc="upper center", ncol=2, frameon=False, fontsize=style.TICK_PT, columnspacing=1.8, handlelength=2.6)
+    figures.save(fig, IMAGES, "figV3_waves", [os.path.join(RESULTS, "waves.json")])
 
 
 def _axis_names():
@@ -326,25 +369,6 @@ def needed(rows):
 ORDER = run.DESIGNS
 
 
-def searched_block(d):
-    """the settings of each searched cloud, those of the earlier chapter and those of the search"""
-    names = [n for n in ORDER if n in run.SEARCHED]
-    short = {"D2 tone": "D2, second EOM tone", "D1": "D1, no pump", "D1 laser": "D1, 780 nm pump"}
-    field = lambda B: "%.0f mG" % (1e3 * B) if abs(B) < 1 else "%.2f G" % B
-    signed = lambda v, unit: minus("%+.0f %s" % (v, unit)) if abs(v) >= 0.5 else "0 %s" % unit
-    columns = []
-    for n in names:
-        x0 = run.pumped(n) if n in run.PUMPED else run.cloud(n)
-        for what, x in (("pure light", x0), ("%g dB" % run.SEARCH_DB, np.array(d["search"]["lines"][n]["x"]))):
-            pump = (minus("%+.0f MHz" % x[7]), two_figures(10 ** (2 * (x[8] - x0[8])))) if n in run.PUMPED else ("none", "none")
-            columns.append(("%s, %s" % (short[n], what), field(x[6]), "%.0f MHz" % 10 ** x[0], "%.3f" % 10 ** x[1], signed(x[2], "kHz"), signed(x[3], "kHz"),
-                            minus("%.0f MHz" % x[4]), *pump))
-    rows = ("Setting", "magnetic field B", "detuning of the control Δ/2π", "probe ratio Ω_p/Ω_c", "offset of the narrow resonance ε/2π", "two-photon detuning δ_eff/2π",
-            "shift of the returned light f_A", "pump: detuning on the axis", "pump: power over that of the earlier chapter")
-    out = ["| %s | %s |" % (row, " | ".join(c[k] for c in columns)) for k, row in enumerate(rows)]
-    return "\n".join([out[0], "|---" * (1 + len(columns)) + "|", *out[1:]])
-
-
 def axis_rows(d):
     """{(name, line, extinction ratio, coherent): (<n> and the population of |1,-1>, as means over the angles that the clouds take, and <n> at every angle computed)}"""
     out = {}
@@ -405,26 +429,44 @@ def page_values(d):
         f = lambda db, angles: (lambda p: (lambda s: s.tones(p.model_at(s.B_G))[0][1].f_MHz)(p.settings(x)))(run.problem(line, db, angles=angles))
         moved += [abs(1e3 * (f(10.0, a) - f(None, (0, 0)))) for a in run.ANGLES[key or line + " tone"]]
     v["shift"] = "%.0f" % max(moved)
+    if "equal" in d:                                              # alike_LINE_PAIR_LIGHT_RATIO, with every setting optimized
+        for (line, pair, light), rows in alike(d).items():
+            v.update({"alike_%s_%s_%s_%s" % (line.lower(), pair, light.lower(), "pure" if db is None else "%g" % db): pages.plain(r["n_window"]) for db, r in rows.items()})
+        v["alike_fA"] = "%.0f" % abs(next(r["y"][4] for r in d["equal"]["rows"] if (r["name"], r["extinction_dB"]) == ("D2 clock, EOM", None)))          # the shift of the returned light (MHz) of the clock pair
+        errors = [100 * r["sem_window"] / r["n_window"] for r in d["equal"]["rows"]]          # the smallest and the largest standard error of these clouds, in percent of <n>
+        v.update(alike_error_low="%.0f" % min(errors), alike_error_high="%.0f" % max(errors))
+        v["alike_phase_most"] = "%.0f" % max(50 * abs(np.subtract(*r["phases"])) / np.mean(r["phases"]) for rows in alike(d).values() for db, r in rows.items() if db is not None)          # one phase against the mean of both
+    v.update(pages.wave_content(places.top(HERE)))
+    if "component" in d:                                           # the light of the D1 clock pair at 20 dB with one beam impure
+        v.update({"component_" + k: two_figures(n) for k, n in d["component"]["n"].items()})
+        v.update({"component_free_%s_%s" % (dB, k): two_figures(n) for dB, q in d["component"].get("free", dict(n={}))["n"].items() for k, n in q.items()})          # and that of the stretched pair with independent tones at 15 and 10 dB
+    for name, r in d.get("waves", dict(configurations={}))["configurations"].items():
+        if "waves" in r:
+            key = name.replace(", ", "_").replace(" ", "_").lower()
+            v.update({"wave_photons_" + key: "%.0f" % r["photons"], "orbit_photons_" + key: "%.0f" % r["orbit_photons"]})
     return v
 
 
 def page_content():
-    d = load("axis", "beams", "further", "followed", "pump", "plain", "field", "search", "final")
+    d = load("axis", "beams", "further", "followed", "pump", "plain", "field", "search", "final", "equal", "waves", "component")
     values = page_values(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
-    return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md"), searched=searched_block(d)), values),
+    return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
                                  "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=contents("APPENDIX.md")), values),
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
 if __name__ == "__main__":
-    data = load("axis", "further", "pump", "plain", "field", "final")
+    data = load("axis", "further", "pump", "plain", "field", "final", "equal", "waves")
     paths_figure()
     pump_figure(data)
     configurations_figure(data)
     further_figure(data)
     field_figure(data)
-    final_figure(data)
+    if "equal" in data:
+        alike_figure(data)
+    if any("waves" in q for q in data.get("waves", dict(configurations={}))["configurations"].values()):
+        waves_figure(data)
     axis_figure(data)
     angles_figure(data)
     pages.sync_all(HERE, page_content())

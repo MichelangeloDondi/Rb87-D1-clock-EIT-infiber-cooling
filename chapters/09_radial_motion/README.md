@@ -23,7 +23,7 @@ With the settings optimized for the initial temperature of 200/30 µK (radial/ax
 *__Fig. 9.1. The D1 manifold with the paths through F′ = 1 at the optimum.__ The optimum of [Table 9.1](#optimum-tolerances-and-cooling-dynamics), for an atom on the fiber axis. Both Λ systems of the probe and the control are coherent through both excited hyperfine levels. The clock pair runs through |2′,0⟩ and |1′,0⟩ (vermilion) and the second pair through |2′,+1⟩ and |1′,+1⟩ (purple). Each pair has the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The scheme is drawn as [Fig. 3.1](../03_d1_manifold/README.md#level-scheme-and-transitions), with the populations averaged over the atoms of the cloud.*
 
 <!-- begin far_note -->
-The rows without a letter in the table are 24 couplings of the tones to the other ground hyperfine level, 5.9 to 8.7 GHz from resonance. At the optimum of [chapter 7](../07_f1_interference/README.md#clock-state-light-shifts-and-scattering) for one atom on the axis, a model without them would give ⟨n⟩ after 10 ms = 5.00 × 10⁻³ instead of 5.17 × 10⁻³, 3.3 percent less.
+The rows without a letter in the table are 24 couplings of the tones to the other ground hyperfine level, 5.9 to 8.7 GHz from resonance. At the optimum of [chapter 7](../07_f1_interference/README.md#clock-state-light-shifts-and-scattering) for one atom on the axis, a model without them would give ⟨n⟩ after 10 ms = 5.00 × 10⁻³ in place of 5.17 × 10⁻³, 3.3 percent less.
 <!-- end far_note -->
 
 ### Quasi-static radial motion
@@ -110,7 +110,7 @@ This chapter adds or changes the parameters below. Every other one keeps its val
 
 ![Optimization maps](images/fig2_map.png)
 
-*__Fig. 9.2. Optimization maps.__ ⟨n⟩ of the moving cloud after 10 ms (a) and in the stationary state (b) on a grid of <!--v:map_grid-->7 × 7<!--/v--> detunings and probe ratios around the optimum (star). The offset ε of the narrow resonance from the red sideband is held, as are δ_eff and f_A. R and B are held too. The powers therefore follow the detuning. White lines are contours. Panels (c) and (d) show the same maps as surfaces, with the computed points as dots. Each face interpolates bilinearly between its four corners on logarithmic axes. Its color is that of (a) and (b) for its mean ⟨n⟩, shaded by its slope.*
+*__Fig. 9.2. Optimization maps.__ ⟨n⟩ of the moving cloud after 10 ms (a) and in the stationary state (b) on a grid of <!--v:map_grid-->7 × 7<!--/v--> detunings and probe ratios around the optimum (star). The offset ε of the narrow resonance from the red sideband is held, as are δ_eff and f_A. R and B are held too. The powers therefore follow the detuning. The colors are a smooth surface through the points computed (dots), and white lines are contours. Panels (c) and (d) show the same maps as surfaces, with the computed points as dots. Each face interpolates bilinearly between its four corners on logarithmic axes. Its color is that of (a) and (b) for its mean ⟨n⟩, shaded by its slope.*
 
 At small probe ratios the cooling does not reach its stationary value within 10 ms. The lowest stationary ⟨n⟩ of the map is <!--v:ss_low-->2.5 × 10⁻²<!--/v-->. It lies at Ω_p/Ω_c = <!--v:ss_low_ratio-->0.0612<!--/v-->, a weaker probe than at the optimum after 10 ms (Ω_p/Ω_c = <!--v:ratio-->0.113<!--/v-->).
 

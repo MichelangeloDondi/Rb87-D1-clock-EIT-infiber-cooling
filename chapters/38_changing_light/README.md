@@ -8,7 +8,7 @@ The chapters before hold the light for the whole cooling. The modulators of [cha
 
 With an AOM for each tone the stretched pair ends at ⟨n⟩ = <!--v:r_stretched_default-->0.0040<!--/v--> in place of <!--v:c_stretched_default-->0.0066<!--/v-->, and the clock pair at <!--v:r_clock_default-->0.0093<!--/v--> in place of <!--v:c_clock_default-->0.012<!--/v-->. One knob, the power of the probe or a chirp of the laser, gives most of this in the stretched pair and about half of it in the clock pair.
 
-The same search finds lower constant light for the design to build now. With the AOM at 120 MHz in place of 99 MHz ⟨n⟩ falls from 0.028 to <!--v:c_modulators_default-->0.018<!--/v--> with the same set of parts ([appendix](APPENDIX.md#e-the-design-to-build-now-with-later-settings)).
+The same search finds lower constant light for the design to build now. With the AOM at 120 MHz in place of 99 MHz ⟨n⟩ falls from 0.028 to <!--v:c_modulators_default-->0.018<!--/v--> with the same set of parts ([appendix](APPENDIX.md#e-the-design-to-build-now-with-another-aom-frequency)). The common search of [chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) goes on from there and ends at <!--v:common_aom-->134<!--/v--> MHz with <!--v:common_n-->0.016<!--/v-->.
 
 ## The programs
 
@@ -64,13 +64,13 @@ One ramp is therefore enough for either pair, on the radio-frequency power of th
 
 ![The gain of a program for six kinds of light after three milliseconds and at the end, and the mean occupation against the number of partners in a site](images/fig5_gains.png)
 
-*__Fig. 38.5. Where a program pays.__ ⟨n⟩ of the moving clouds (a) after 3 ms and (b) from 7 to 10 ms, from constant light (symbol) to the program (arrow), each with settings of its own. (c) The estimate for the stretched pair against the number of partners in a site, with settings searched for one atom or for 1.4 partners. The symbols are clouds.*
+*__Fig. 38.5. Where a program pays.__ ⟨n⟩ of the moving clouds (a) after 3 ms and (b) from 7 to 10 ms, from constant light (symbol) to the program (arrow), each with settings of its own. (c) The estimate for the stretched pair against the number of partners in a site, with settings optimized for one atom or for 1.4 partners. The symbols are clouds.*
 
 With an AOM for each tone every pair of both lines gains, apart from the two probes of the D1 line ([chapter 34](../34_cooling_channels/README.md)). These end at <!--v:r_d1_clock_default-->0.0075<!--/v--> with a program and at <!--v:c_d1_clock_default-->0.0071<!--/v--> without one. The stretched pair of the D1 line falls from <!--v:c_d1_stretched_default-->0.0089<!--/v--> to <!--v:r_d1_stretched_default-->0.0063<!--/v-->.
 
 The light of one EOM can follow a program as well, through the powers and the frequencies of its two drives. The clock pair then falls from <!--v:c_modulators_default-->0.018<!--/v--> to <!--v:r_modulators_default-->0.015<!--/v-->. The stretched pair in 50 G gains time alone. After 3 ms it stands at <!--v:r3_pair50_default-->0.0099<!--/v-->, against <!--v:c3_pair50_default-->0.019<!--/v--> in constant light, and both end near 0.008.
 
-Several atoms in a site take the gain away. A program ends in light that cools slowly, and an atom that a collision has heated returns slowly there. With 1.4 partners ⟨n⟩ is <!--v:sh_r1-->0.021<!--/v--> with the program for one atom and <!--v:sh_c1-->0.013<!--/v--> in constant light. Settings searched for this cloud bring constant light to <!--v:sh_c-->0.0097<!--/v-->, and in the estimate a program then gains nothing.
+Several atoms in a site take the gain away. A program ends in light that cools slowly, and an atom that a collision has heated returns slowly there. With 1.4 partners ⟨n⟩ is <!--v:sh_r1-->0.021<!--/v--> with the program for one atom and <!--v:sh_c1-->0.013<!--/v--> in constant light. Settings optimized for this cloud bring constant light to <!--v:sh_c-->0.0097<!--/v-->, and in the estimate a program then gains nothing.
 
 ## Errors of the light
 
