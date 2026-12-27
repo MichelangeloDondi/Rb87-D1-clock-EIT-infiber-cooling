@@ -357,7 +357,7 @@ def headline():
     """the uncertainty of the share of the excited atoms of the design to build now with 1e5 atoms, for the figure of the chapters"""
     q = O.load(RESULTS, "limits.json")
     r = next(r for r in q["rows"] if r["cloud"] == "design to build now")
-    O.save(RESULTS, "headline.json", dict(n_10ms=r["both"][int(np.argmin(np.abs(np.array(q["atoms"]) - 1e5)))], start="default", label="error %s P(n ≥ 1)", what="the relative uncertainty of the share of the excited atoms of the design to build now from two measurements with 1e5 atoms"))
+    O.save(RESULTS, "headline.json", dict(n_10ms=r["both"][int(np.argmin(np.abs(np.array(q["atoms"]) - 1e5)))], start="default", label="error %s", what="the relative uncertainty of the share of the excited atoms of the design to build now from two measurements with 1e5 atoms"))
 
 
 STAGES = dict(mapping=mapping, held=held_atoms, pulse=pulse, reading=reading, known=known, estimators=estimators, limits=limits, order=order, headline=headline)

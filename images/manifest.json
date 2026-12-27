@@ -61,7 +61,9 @@
   "../chapters/40_uses/results/headline.json": "60bded052d358da74c8059c3d87c3a8feeb7645129e3d93ce37bfceb0c64fc2b",
   "../chapters/41_sequences/results/headline.json": "a6cf24e49ba71440f5bb45caa31d9dba361c963d1589191e433090733d9b4224",
   "../chapters/42_noise/results/headline.json": "f9aa612080969b5ae091954bcb927a13ed409e0b07ddcaa41caeb7d407c89c2e",
-  "../chapters/43_claims/results/headline.json": "c6a6c3b04adec84df74832d93a936f72a9f5825db796224333562cc98f2cb4fb"
+  "../chapters/43_claims/results/headline.json": "9605e21a76435d04b21f0db928afd7cdfd40b321d38c6dcb11b1f41a86a8d8ed",
+  "../chapters/44_tripods/results/headline.json": "19d2baa90088c3f495ee5568c8d7ba8cedb157d0ea980faf394f38964588d477",
+  "../chapters/45_lattice_light/results/headline.json": "6f8dfdf1e6dbe8d8a46a13c3fadf54ddaa53fc25b30873219ff4c1111a2a52a7"
  },
  "cloud_cases": {
   "../chapters/14_polarization/results/plain.json": "ea157a61e889c35478843db672a0a8fd070984844cb163a8d6589fc3e2aaab43",
@@ -134,7 +136,7 @@
  },
  "implementations": {
   "../chapters/14_polarization/results/equal.json": "0f2c61b6b4ea12c2bc59044e3a701ca3991352391387d6d5f3cfb60472208d2f",
-  "../chapters/34_cooling_channels/results/clouds.json": "ddcf0f2be37ffa6264f534249459fb296f870660b9d7a267bc947650552a7e52",
+  "../chapters/34_cooling_channels/results/clouds.json": "cf11580bf6b332279794a22e76ba17b41409f315ca9d931bc0641e0c1fbf7235",
   "../chapters/37_best_scheme/results/after.json": "57b65293835e871c01ca3d796ce4b993b12a44d119af8632a3335f7dd8b1a781",
   "../chapters/39_circular_lattice/results/clouds.json": "5715a6ae0f54418209fc983c68257366eaaf79951a25bf400ec6be7878c1e312"
  },
@@ -230,7 +232,7 @@
   "../chapters/31_rubidium85/results/clouds.json": "7a8a3148c7767fe7eb8dbec346d11984fa84b850c6f806b0dc4d7f1a186368b8",
   "../chapters/31_rubidium85/results/errors.json": "63f85b7371b7ba973259dfdf30e9070a798cfe9a6b9d9b39f7ca985dd655011c",
   "../chapters/32_free_tones/results/clouds.json": "785ae017650533aeb47b99dafcaeb974b915587f788502881819f4b7c401a5ac",
-  "../chapters/34_cooling_channels/results/clouds.json": "ddcf0f2be37ffa6264f534249459fb296f870660b9d7a267bc947650552a7e52",
+  "../chapters/34_cooling_channels/results/clouds.json": "cf11580bf6b332279794a22e76ba17b41409f315ca9d931bc0641e0c1fbf7235",
   "../chapters/34_cooling_channels/results/conditions.json": "dde4758acb460fe652abcea78d3f50f7938364796b637ff963d63ea7e3191ba2",
   "../chapters/34_cooling_channels/results/occupied.json": "9e3c8f5d5fdfe8dac10c9aa61b78d03d6c6abb32a5a37f66fbec4169f87a89bb",
   "../chapters/34_cooling_channels/results/toned.json": "c771174a91d2a871eca24de2e3e8c30f6835ebb237a181e0da27b66ef21876ad",

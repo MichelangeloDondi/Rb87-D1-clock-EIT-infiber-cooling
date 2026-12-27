@@ -776,16 +776,22 @@ PARTS = (
     ("Part XIII. The experiment",
      "The sequences of the control system, the noise of a laboratory with what reduces it, and what a reading can claim.",
      ("41_sequences", "42_noise", "43_claims")),
-    ("Part XIV. Additional coupling mechanisms",
+    ("Part XIV. A third ground sublevel",
+     "A second control or a second probe on the clock pair, at rest and in the moving cloud.",
+     ("44_tripods",)),
+    ("Part XV. The light of the lattice",
+     "Pulses with the laser of the trap, which read the axial levels and cool, and a microwave in their place.",
+     ("45_lattice_light",)),
+    ("Part XVI. Additional coupling mechanisms",
      "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.",
      (("The other sidebands of the EOM", "modulator_sidebands"),)),
-    ("Part XV. Engineering the light and the trap",
+    ("Part XVII. Engineering the light and the trap",
      "Each chapter changes one element of the apparatus, first the light and then the trap.",
      (("Flat profile of one cooling beam", "flat_one_beam"),
       ("Flat profiles of both cooling beams", "flat_both_beams"),
       ("Flat lattice", "flat_lattice"),
       ("Fiber with a 10 µm mode", "fiber_10um"))),
-    ("Part XVI. Alternative cooling schemes and subsequent manipulation",
+    ("Part XVIII. Alternative cooling schemes and subsequent manipulation",
      "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
      "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
      (("Swapped roles of the control and the probe", "swapped_roles"),
@@ -852,7 +858,7 @@ def chapters_block(root, planned_parts=False):
                 continue
             with open(os.path.join(places.folder(root, c), "README.md"), encoding="utf-8") as f:
                 links.append("[%s](%s/README.md)" % (f.readline().lstrip("# ").strip(), places.path(c)))
-        out += ["**%s.**%s" % (title, " " + intro if planned_parts else ""), "", " · ".join(links), ""]          # Fig. 18 of the README draws what each chapter adds
+        out += ["**%s.**%s" % (title, " " + intro if planned_parts else ""), "", " · ".join(links), ""]          # Fig. 19 of the README draws what each chapter adds
     return "\n".join(out).rstrip()
 
 
@@ -1439,6 +1445,14 @@ def headline_content(root):
         said = O.load(os.path.join(places.folder(root, "43_claims"), "results"), "limits.json")
         k = int(np.argmin(np.abs(np.array(said["atoms"]) - 1e5)))
         values.update({"claim_" + key: "%.0f" % (100 * next(q["both"][k] for q in said["rows"] if q["cloud"] == name)) for name, key in (("design to build now", "design"), ("after ten cycles of pulses", "after"))})
+    path = os.path.join(places.folder(root, "44_tripods"), "results") if "44_tripods" in places.numbered(root) else ""
+    if os.path.exists(os.path.join(path, "clouds.json")):
+        values["tripod"] = two_figures(next(r["n_window"] for r in O.load(path, "clouds.json")["rows"] if (r["line"], r["kind"]) == ("D1", "upper")))
+    path = os.path.join(places.folder(root, "45_lattice_light"), "results") if "45_lattice_light" in places.numbered(root) else ""
+    if os.path.exists(os.path.join(path, "limits.json")):
+        said, one = O.load(path, "limits.json"), next(r for r in O.load(path, "sweeps.json")["rows"] if (r["power_mW"], r["length_us"], r["level"]) == (10.0, 2000.0, 1))
+        k = int(np.argmin(np.abs(np.array(said["atoms"]) - 1e5)))
+        values.update(ll_one="%.0f" % (100 * one["share"]), ll_limit="%.0f" % (100 * said["rows"]["lattice light, 10 mW"][k]))
     if "38_changing_light" in places.numbered(root):
         q = O.load(os.path.join(places.folder(root, "38_changing_light"), "results"), "clouds.json")
         values.update({"program_" + k: plain(q["D2 " + k]["default, ramp"]["n_window"]) for k in ("clock", "stretched")})

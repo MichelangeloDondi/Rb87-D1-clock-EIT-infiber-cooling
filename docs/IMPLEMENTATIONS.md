@@ -16,13 +16,13 @@ The cheapest additions come first. Wave plates give the lattice circular light, 
 
 ## The light
 
-One laser with an EOM and an AOM makes all the tones of the design ([modulators](MODULATORS.md)). It ties them to each other. The probe is a sideband that returns through the fiber, so that the coupling of the returned light decides the result ([chapter 16](../chapters/16_light_powers/README.md)).
+One laser with an EOM and an AOM makes all the tones of the design ([modulators](MODULATORS.md)). The probe is a sideband that returns through the fiber, so that the coupling of the returned light decides the result ([chapter 16](../chapters/16_light_powers/README.md)).
 
 AOMs alone make the same tones from this laser, each with its own power and frequency ([chapter 33](../chapters/33_aom_light/README.md)). One of them works in the gigahertz range. An EOM in one arm can take its place and serves both isotopes. Both ways take five radio-frequency sources with a common clock ([chapter 33](../chapters/33_aom_light/README.md#noise)).
 
-A laser at 795 nm gives the D1 line. The dark state scatters less there, so that one probe cools <!--v:od_more-->12<!--/v--> times more atoms in the same light ([chapter 26](../chapters/26_optical_depth/README.md)). One more tone far from resonance then brings the clock pair to <!--v:free_d1_shifted-->0.0049<!--/v--> ([chapter 34](../chapters/34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels)).
+A laser at 795 nm gives the D1 line. The dark state scatters less there, so that one probe cools <!--v:od_more-->12<!--/v--> times more atoms ([chapter 26](../chapters/26_optical_depth/README.md)). One more tone far from resonance then brings the clock pair to <!--v:free_d1_shifted-->0.0049<!--/v--> ([chapter 34](../chapters/34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels)).
 
-Raman pulses take a second laser at 781.25 nm, about 500 GHz from the D2 line. An EOM or the two arms of the AOM light make its second frequency, and its beams share the path of the cooling light ([chapter 35](../chapters/35_repeated_pulses/README.md#the-raman-beams-and-the-returned-light)).
+Raman pulses take a second laser at 781.25 nm, about 500 GHz from the D2 line, or a part of the lattice light ([chapter 45](../chapters/45_lattice_light/README.md)). An EOM or the two arms of the AOM light make its second frequency, and its beams share the path of the cooling light ([chapter 35](../chapters/35_repeated_pulses/README.md#the-raman-beams-and-the-returned-light)).
 
 ## The lattice
 
@@ -44,7 +44,7 @@ The core sets the power of the lattice, the number of atoms and the optical dept
 
 *__Fig. 3. The radius of the guided mode__ at the lattice depth of this study. (a) The power per lattice beam, with fibers that have held cold atoms [1, 2]. (b) The atoms that the lattice captures from the molasses of the laboratory at three heights above the tip, over those of this study. (c) The optical depth of these atoms in the core.*
 
-A smaller mode gives each atom more optical depth, as 1/w². Its lattice also widens faster above the tip and captures fewer atoms, and the two nearly cancel. With the molasses 7 mm above the tip the present mode of 19 µm is at the maximum (Fig. 3c). A mode of 12 µm would reach 90 percent of it from a height of 3 mm, with 0.2 W per beam in place of 0.5 W. More optical depth therefore takes more atoms from the molasses, whatever the core. The [planned chapter](planned/48_fiber_10um.md) on a mode of 10 µm follows such a cloud through the cooling.
+A smaller mode gives each atom more optical depth, as 1/w². Its lattice also widens faster above the tip and captures fewer atoms, and the two nearly cancel. With the molasses 7 mm above the tip the present mode of 19 µm is at the maximum (Fig. 3c). A mode of 12 µm would reach 90 percent of it from a height of 3 mm, with 0.2 W per beam in place of 0.5 W. More optical depth therefore takes more atoms from the molasses, whatever the core. The [planned chapter](planned/50_fiber_10um.md) on a mode of 10 µm follows such a cloud through the cooling.
 
 The polarization inside the core matters more for the cooling than the loss. With the light optimized for each extinction ratio ⟨n⟩ of the clock pair rises from <!--v:eq_d2_clock_eom_pure-->0.016<!--/v--> to <!--v:eq_d2_clock_eom_20-->0.023<!--/v--> at 20 dB and to <!--v:eq_d2_clock_eom_10-->0.062<!--/v--> at 10 dB ([chapter 14](../chapters/14_polarization/README.md#every-configuration-optimized-alike)). The atoms can measure it ([measurements](MEASUREMENT.md#polarization-purity)). Fibers with a low birefringence, short and without bends, keep it best.
 

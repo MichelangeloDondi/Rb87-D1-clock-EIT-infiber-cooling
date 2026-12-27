@@ -22,10 +22,10 @@ Every prediction starts from a thermal cloud at 200/30 µK (radial/axial). It as
 
 *__Fig. 2. Three designs.__ (a) The design to build now, with two drives on the EOM. (b) The model system, without a pump. (c) The long-term design, with a pump laser at 780 nm. (d) ⟨n⟩ of the moving cloud against the error of the field along the fiber.*
 
-Four cases complete the comparison.
+These cases complete the comparison.
 
-- A second probe on the D1 line cools the clock pair and the stretched pair at once, to <!--v:free_d1_probes-->0.0074<!--/v--> ([chapter 34](../chapters/34_cooling_channels/README.md)).
-- On the D1 line a tone far from resonance that shifts the two sublevels of the clock pair makes the narrow resonance follow the red sideband across the core. With this tone the pair ends at <!--v:free_d1_shifted-->0.0049<!--/v--> and stays insensitive to the field ([chapter 34](../chapters/34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels)).
+- On the D1 line a second probe brings the clock pair to <!--v:free_d1_probes-->0.0074<!--/v--> ([chapter 34](../chapters/34_cooling_channels/README.md)), and a second control brings it to <!--v:tripod-->0.0099<!--/v--> ([chapter 44](../chapters/44_tripods/README.md)).
+- On this line a tone far from resonance that shifts the two sublevels makes the narrow resonance follow the red sideband across the core. With this tone the pair ends at <!--v:free_d1_shifted-->0.0049<!--/v--> and stays insensitive to the field ([chapter 34](../chapters/34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels)).
 - Circular lattice light gives the stretched pair of the D1 line the same shift without a further tone. In the light of one laser with an EOM it ends at <!--v:use_circle_d1-->0.0034<!--/v-->. With an AOM for each tone it ends at <!--v:use_circle_free-->0.0026<!--/v-->, the lowest value of EIT cooling in this study ([chapter 39](../chapters/39_circular_lattice/README.md#the-stretched-pair-in-circular-light)).
 - Light that changes during the cooling takes the two pairs of the D2 line to <!--v:program_clock-->0.0093<!--/v--> and <!--v:program_stretched-->0.0040<!--/v--> with an AOM for each tone ([chapter 38](../chapters/38_changing_light/README.md)).
 - ⁸⁵Rb ends hotter. Its stretched pair |2,+2⟩, |3,+2⟩ reaches <!--v:best_85_d2-->0.022<!--/v--> on the D2 line and <!--v:best_85_d1-->0.016<!--/v--> on the D1 line with one EOM ([chapter 31](../chapters/31_rubidium85/README.md)).

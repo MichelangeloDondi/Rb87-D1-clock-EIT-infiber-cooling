@@ -3966,7 +3966,7 @@ def selftest(verbose=True):
     ok &= _expect_refusal(8, lambda: draw(ax, lv, tn3, B, U))
     colors = [style.tone_color(n).lower() for n in style.TONES]
     # the pump from a second drive and the pump laser are the same transition in the same color, and share no figure
-    ok &= len(set(colors)) == len(style.TONES) - 2 == 5 and style.tone_color("pump laser") == style.tone_color("dark-state pump") and style.tone_color("second probe") == style.tone_color("F = 1 repumper") and not set(colors) & {c.lower() for c in DARK_COLORS} and \
+    ok &= len(set(colors)) == len(style.TONES) - 3 == 5 and style.tone_color("second control") == style.tone_color("second probe") and style.tone_color("pump laser") == style.tone_color("dark-state pump") and style.tone_color("second probe") == style.tone_color("F = 1 repumper") and not set(colors) & {c.lower() for c in DARK_COLORS} and \
         all(c in [v.lower() for v in style.TONE_PALETTE] for c in colors)
     saved = dict(style.COLOR)
     try:                                                # two tones of one color, and a tone in the color of a dark state, are refused

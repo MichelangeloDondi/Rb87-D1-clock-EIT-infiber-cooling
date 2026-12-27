@@ -1,0 +1,7 @@
+{
+ "n_10ms": 0.11754666688463833,
+ "sem": 0.01379101373042289,
+ "start": "default",
+ "label": "%s, sweeps",
+ "what": "sweeps with 100 mW of the lattice light in the resonant line at 20 dB, <n> after 10 ms"
+}

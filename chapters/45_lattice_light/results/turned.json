@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "name": "D2 clock, EOM",
+   "angle_deg": 0.0,
+   "n_window": 0.01550341290925689,
+   "sem_window": 0.0002941696842034565
+  },
+  {
+   "name": "D2 clock, EOM",
+   "angle_deg": 30.0,
+   "n_window": 0.016591767298160975,
+   "sem_window": 0.0006289689613770076
+  },
+  {
+   "name": "D2 clock, EOM",
+   "angle_deg": 45.0,
+   "n_window": 0.018913201008403067,
+   "sem_window": 0.0007594701985969876
+  },
+  {
+   "name": "D2 clock, EOM",
+   "angle_deg": 60.0,
+   "n_window": 0.022352743836447954,
+   "sem_window": 0.00028222412182462805
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "angle_deg": 0.0,
+   "n_window": 0.006861305858013043,
+   "sem_window": 0.00022131362052340447
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "angle_deg": 30.0,
+   "n_window": 0.006806578557456329,
+   "sem_window": 0.00012961581409726375
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "angle_deg": 45.0,
+   "n_window": 0.007952833621019732,
+   "sem_window": 0.0003467076876768529
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "angle_deg": 60.0,
+   "n_window": 0.010410748582951476,
+   "sem_window": 0.00035674957972011676
+  }
+ ]
+}

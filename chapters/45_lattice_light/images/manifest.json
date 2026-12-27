@@ -1,0 +1,21 @@
+{
+ "fig1_pairs": {
+  "../results/theory.json": "b78356234ba912af33873fadb1aa8d3232fe96a7ee1dff8616a5dbe95e26c524"
+ },
+ "fig2_sweeps": {
+  "../results/errors.json": "e0bf274436386aff282c74550055c144bd80c04125221cd02d0b02c597b41c3a",
+  "../results/sweeps.json": "02cae7668d578ffb3e6b30679429d6e66fc4fa2632a0ca0f06be3e4db2399ae3"
+ },
+ "fig3_reading": {
+  "../results/limits.json": "e3132f718c8d2b093f0eaf71c398dd4be85e9d0992a1531e59fb27fd6e3e1a00",
+  "../results/spectrum.json": "4ef27bf02ab1a43535b57f33a681bcd11f60672ecb6015871adc1a5becb07fe8"
+ },
+ "fig4_cooling": {
+  "../results/cooling.json": "e372a33e2dd3cf68e6a5509dd9d2d1ffc9bb69c842521ffa114ab27b07743353",
+  "../results/heated.json": "e66e4cd84da495e6baa3b33cb14fbe93d829a861803c734ece784467a97ab3fd"
+ },
+ "fig5_microwave": {
+  "../results/microwave.json": "67612f13186cacc1927030ed8e3d88e0d323f5697a4efc4a1ff737f13a753b2b",
+  "../results/turned.json": "232104c70aa02d88cadf18c266fe37825d0d2b9ecd0551146eb29bc1b80c79af"
+ }
+}

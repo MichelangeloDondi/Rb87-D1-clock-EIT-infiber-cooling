@@ -1,0 +1,139 @@
+{
+ "power_mW": 10.0,
+ "length_us": 2000.0,
+ "level": 1,
+ "rows": [
+  {
+   "off_kHz": -60.0,
+   "start": "colder",
+   "shape": "constant",
+   "share": 0.11420843620541368
+  },
+  {
+   "off_kHz": -40.0,
+   "start": "colder",
+   "shape": "constant",
+   "share": 0.22145043881830112
+  },
+  {
+   "off_kHz": -20.0,
+   "start": "colder",
+   "shape": "constant",
+   "share": 0.2662895110234488
+  },
+  {
+   "off_kHz": 0.0,
+   "start": "colder",
+   "shape": "constant",
+   "share": 0.26483467303927244
+  },
+  {
+   "off_kHz": 20.0,
+   "start": "colder",
+   "shape": "constant",
+   "share": 0.26832808661550606
+  },
+  {
+   "off_kHz": 40.0,
+   "start": "colder",
+   "shape": "constant",
+   "share": 0.2614140135519133
+  },
+  {
+   "off_kHz": 60.0,
+   "start": "colder",
+   "shape": "constant",
+   "share": 0.2564379282812057
+  },
+  {
+   "off_kHz": -60.0,
+   "start": "default",
+   "shape": "constant",
+   "share": 0.13186673265893042
+  },
+  {
+   "off_kHz": -40.0,
+   "start": "default",
+   "shape": "constant",
+   "share": 0.201870571370575
+  },
+  {
+   "off_kHz": -20.0,
+   "start": "default",
+   "shape": "constant",
+   "share": 0.22687575209132083
+  },
+  {
+   "off_kHz": 0.0,
+   "start": "default",
+   "shape": "constant",
+   "share": 0.22438751981372998
+  },
+  {
+   "off_kHz": 20.0,
+   "start": "default",
+   "shape": "constant",
+   "share": 0.2273457266061023
+  },
+  {
+   "off_kHz": 40.0,
+   "start": "default",
+   "shape": "constant",
+   "share": 0.21445728615962006
+  },
+  {
+   "off_kHz": 60.0,
+   "start": "default",
+   "shape": "constant",
+   "share": 0.20696455942650846
+  },
+  {
+   "off_kHz": -60.0,
+   "start": "hotter",
+   "shape": "constant",
+   "share": 0.1351928446739947
+  },
+  {
+   "off_kHz": -40.0,
+   "start": "hotter",
+   "shape": "constant",
+   "share": 0.19079539964543873
+  },
+  {
+   "off_kHz": -20.0,
+   "start": "hotter",
+   "shape": "constant",
+   "share": 0.2088003050867423
+  },
+  {
+   "off_kHz": 0.0,
+   "start": "hotter",
+   "shape": "constant",
+   "share": 0.20590276151672124
+  },
+  {
+   "off_kHz": 20.0,
+   "start": "hotter",
+   "shape": "constant",
+   "share": 0.20803176007977642
+  },
+  {
+   "off_kHz": 40.0,
+   "start": "hotter",
+   "shape": "constant",
+   "share": 0.1928159228603268
+  },
+  {
+   "off_kHz": 60.0,
+   "start": "hotter",
+   "shape": "constant",
+   "share": 0.18386874328346323
+  },
+  {
+   "off_kHz": 0.0,
+   "start": "default",
+   "shape": "blackman",
+   "share": 0.12212011139401588
+  }
+ ]
+}

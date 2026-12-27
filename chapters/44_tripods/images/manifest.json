@@ -1,0 +1,19 @@
+{
+ "fig1_scheme": {
+  "../results/share.json": "cc3982d5bda10d8e27ba99963883863f7cde83fb2241dea9a5cb750264e30927"
+ },
+ "fig2_dark_points": {
+  "../results/share.json": "cc3982d5bda10d8e27ba99963883863f7cde83fb2241dea9a5cb750264e30927"
+ },
+ "fig3_detuning": {
+  "../results/moving.json": "351553bbdd2eb10e81b52bef46c0648e09085f0524e8716f268c3b8082ec7456",
+  "../results/rest.json": "2b2e98ac981acb429c85370a93296381754c907e6fb27915d03fd0036c42260a"
+ },
+ "fig4_across": {
+  "../results/across.json": "4c255dc0285a86f6cbabc97332002ea542d4ece2568398d3513c61382fdb0f77"
+ },
+ "fig5_one_more": {
+  "../results/clouds.json": "a7b61121cdf335f4f546e49fb0d58f177975ab127c438a28643413d75631ecbb",
+  "../results/field.json": "1731987f3a8fad756c6a9b9c0023a42b08ec6c4125d2a450bd5ec93725b62419"
+ }
+}

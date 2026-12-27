@@ -231,7 +231,7 @@ def free_scheme(ax, problem, x, ground=None, excited=None, names=None):
     keep = {("ground",) + tuple(g) for g in ground or structure.STATES} | {("excited",) + tuple(e) for e in excited}
     refs = {"control": (sc.control, sc.excited), "probe": (sc.probe, sc.excited), **{q.name: (q.ground, q.excited) for q in sc.pumps}, **{"further control %d" % (k + 1): (g, sc.excited) for k, (g, _) in enumerate(sc.more)},
             "second probe": (sc.probe, sc.second[0][1]) if sc.second else None}
-    shown = [LS.Tone(t.name, t.f_MHz, {t.q: 1.0}, t.rabi0_MHz, refs[t.name]) for t in s.fixed]
+    shown = [LS.Tone({"further control 1": "second control"}.get(t.name, t.name), t.f_MHz, {t.q: 1.0}, t.rabi0_MHz, refs[t.name]) for t in s.fixed]
     with LS.line(problem.line):
         lv = LS.levels(S.B_G, S.U_MHz, keep=keep, blocks=[dict(ground=(sc.probe, sc.control), excited=(sc.excited,))])
         dr = LS.draw(ax, lv, shown, S.B_G, S.U_MHz, one_width=True, hf_gap=0.5, names=names)

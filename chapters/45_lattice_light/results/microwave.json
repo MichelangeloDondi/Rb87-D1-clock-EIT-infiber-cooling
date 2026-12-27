@@ -1,0 +1,221 @@
+{
+ "angle_deg": 45.0,
+ "rows": [
+  {
+   "rabi_kHz": 10.0,
+   "length_us": 2000.0,
+   "level": 1,
+   "share": 0.062249357268951935
+  },
+  {
+   "rabi_kHz": 10.0,
+   "length_us": 2000.0,
+   "level": 0,
+   "share": 6.696647408595341e-10
+  },
+  {
+   "rabi_kHz": 10.0,
+   "length_us": 2000.0,
+   "level": 2,
+   "share": 0.11859472206380771
+  },
+  {
+   "rabi_kHz": 20.0,
+   "length_us": 2000.0,
+   "level": 1,
+   "share": 0.21598597260090072
+  },
+  {
+   "rabi_kHz": 20.0,
+   "length_us": 2000.0,
+   "level": 0,
+   "share": 2.418633132414499e-09
+  },
+  {
+   "rabi_kHz": 20.0,
+   "length_us": 2000.0,
+   "level": 2,
+   "share": 0.32367096635263437
+  },
+  {
+   "rabi_kHz": 33.0,
+   "length_us": 2000.0,
+   "level": 1,
+   "share": 0.3877893314469619
+  },
+  {
+   "rabi_kHz": 33.0,
+   "length_us": 2000.0,
+   "level": 0,
+   "share": 5.242425774868493e-09
+  },
+  {
+   "rabi_kHz": 33.0,
+   "length_us": 2000.0,
+   "level": 2,
+   "share": 0.4847851873288672
+  },
+  {
+   "rabi_kHz": 50.0,
+   "length_us": 2000.0,
+   "level": 1,
+   "share": 0.47157589141819317
+  },
+  {
+   "rabi_kHz": 50.0,
+   "length_us": 2000.0,
+   "level": 0,
+   "share": 9.606061936540785e-09
+  },
+  {
+   "rabi_kHz": 50.0,
+   "length_us": 2000.0,
+   "level": 2,
+   "share": 0.5126762479278821
+  },
+  {
+   "rabi_kHz": 66.0,
+   "length_us": 2000.0,
+   "level": 1,
+   "share": 0.5089504504929541
+  },
+  {
+   "rabi_kHz": 66.0,
+   "length_us": 2000.0,
+   "level": 0,
+   "share": 1.9039638395545772e-08
+  },
+  {
+   "rabi_kHz": 66.0,
+   "length_us": 2000.0,
+   "level": 2,
+   "share": 0.5309984896983528
+  },
+  {
+   "rabi_kHz": 100.0,
+   "length_us": 2000.0,
+   "level": 1,
+   "share": 0.5349104403293172
+  },
+  {
+   "rabi_kHz": 100.0,
+   "length_us": 2000.0,
+   "level": 0,
+   "share": 5.2298986354181506e-08
+  },
+  {
+   "rabi_kHz": 100.0,
+   "length_us": 2000.0,
+   "level": 2,
+   "share": 0.606983764183807
+  },
+  {
+   "rabi_kHz": 10.0,
+   "length_us": 1000.0,
+   "level": 1,
+   "share": 0.03353431951868961
+  },
+  {
+   "rabi_kHz": 10.0,
+   "length_us": 1000.0,
+   "level": 0,
+   "share": 5.302310752239204e-10
+  },
+  {
+   "rabi_kHz": 10.0,
+   "length_us": 1000.0,
+   "level": 2,
+   "share": 0.06350221539894213
+  },
+  {
+   "rabi_kHz": 20.0,
+   "length_us": 1000.0,
+   "level": 1,
+   "share": 0.12180830807330462
+  },
+  {
+   "rabi_kHz": 20.0,
+   "length_us": 1000.0,
+   "level": 0,
+   "share": 2.198029609631905e-09
+  },
+  {
+   "rabi_kHz": 20.0,
+   "length_us": 1000.0,
+   "level": 2,
+   "share": 0.20904460599540386
+  },
+  {
+   "rabi_kHz": 33.0,
+   "length_us": 1000.0,
+   "level": 1,
+   "share": 0.2699832688019068
+  },
+  {
+   "rabi_kHz": 33.0,
+   "length_us": 1000.0,
+   "level": 0,
+   "share": 5.418280259697523e-09
+  },
+  {
+   "rabi_kHz": 33.0,
+   "length_us": 1000.0,
+   "level": 2,
+   "share": 0.399071723815395
+  },
+  {
+   "rabi_kHz": 50.0,
+   "length_us": 1000.0,
+   "level": 1,
+   "share": 0.41250621334834936
+  },
+  {
+   "rabi_kHz": 50.0,
+   "length_us": 1000.0,
+   "level": 0,
+   "share": 1.3495262666757043e-08
+  },
+  {
+   "rabi_kHz": 50.0,
+   "length_us": 1000.0,
+   "level": 2,
+   "share": 0.4985993521589252
+  },
+  {
+   "rabi_kHz": 66.0,
+   "length_us": 1000.0,
+   "level": 1,
+   "share": 0.4914215327188754
+  },
+  {
+   "rabi_kHz": 66.0,
+   "length_us": 1000.0,
+   "level": 0,
+   "share": 3.095083537943199e-08
+  },
+  {
+   "rabi_kHz": 66.0,
+   "length_us": 1000.0,
+   "level": 2,
+   "share": 0.5234261132223461
+  },
+  {
+   "rabi_kHz": 100.0,
+   "length_us": 1000.0,
+   "level": 1,
+   "share": 0.5448224694759738
+  },
+  {
+   "rabi_kHz": 100.0,
+   "length_us": 1000.0,
+   "level": 0,
+   "share": 3.1274351353892134e-08
+  },
+  {
+   "rabi_kHz": 100.0,
+   "length_us": 1000.0,
+   "level": 2,
+   "share": 0.6038544846712226
+  }
+ ]
+}

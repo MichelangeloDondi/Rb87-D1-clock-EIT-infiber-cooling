@@ -1123,13 +1123,32 @@ def _two_readings(ax):
         ax.plot([x], [y], ls="none", marker="o", ms=5, color=color)
 
 
-ICONS = {"sequences": _timeline, "noise": _noisy, "claims": _two_readings, "three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
+def _tripod(ax):
+    """three ground sublevels on one excited sublevel"""
+    _levels(ax, 0.08, (0.16,), 0.11)
+    _levels(ax, 0.30, (0.50, 0.84), 0.11)
+    _levels(ax, 0.92, (0.50,), 0.13)
+    _go(ax, (0.16, 0.08), (0.42, 0.90), style.COLOR["probe"])
+    _go(ax, (0.50, 0.30), (0.50, 0.90), style.COLOR["control"], 1.6)
+    _go(ax, (0.84, 0.30), (0.58, 0.90), style.OKABE_ITO["vermilion"], 1.6)
+
+
+def _two_beams(ax):
+    """an atom in its site, with the light of the lattice from both ends and a second beam"""
+    x = np.linspace(0, 1, 160)
+    ax.plot(x, 0.30 - 0.20 * np.cos(2 * np.pi * (x - 0.5)), color=style.OKABE_ITO["vermilion"], lw=1.3)
+    ax.plot([0.5], [0.17], ls="none", marker="o", ms=5, color=style.OKABE_ITO["blue"], zorder=4)
+    for a, b, y, color in ((0.04, 0.38, 0.84, style.OKABE_ITO["vermilion"]), (0.96, 0.62, 0.84, style.OKABE_ITO["vermilion"]), (0.04, 0.38, 0.66, style.OKABE_ITO["reddish_purple"])):
+        _go(ax, (a, y), (b, y), color, 1.5)
+
+
+ICONS = {"lattice_light": _two_beams, "tripods": _tripod, "sequences": _timeline, "noise": _noisy, "claims": _two_readings, "three_level": _three_level, "lattice_motion": _site, "d1_manifold": _manifold, "eom_aom": _tones, "stark_zeeman": _shifts, "second_dark_state": _fano, "f1_interference": _two_paths,
          "cloud": lambda ax: _core(ax, True), "radial_motion": _orbit, "trajectories": _jumps, "d2_line": _d2, "pump_laser": _pump, "second_drive": lambda ax: _tones(ax, True),
          "polarization": _ellipse, "raman_thermometry": _sidebands, "light_powers": _powers, "stretched_pair": _stretched, "initial_temperature": _temperature,
          "guided_mode": _guided_mode, "transport": _transport, "anti_trapping": _anti, "trapping_wavelength": _wavelength, "density": _shared_site, "tolerances": _knobs,
          "lp02_lattice": _lobe, "optical_depth": _thick, "dark_states": _standing, "lattice_map": _lattice_map, "field_noise": _field_noise, "thermometry_claims": _reading, "rubidium85": _heavier, "three_starts": _three_starts,
          "free_tones": _free_tones, "aom_light": _two_arms, "cooling_channels": _channels, "repeated_pulses": _pulse_train, "raman_cooling": _raman, "best_scheme": _regions, "changing_light": _program, "circular_lattice": _turning, "uses": _pulse_stored}
-TITLES = {"sequences": "the sequences\nof a run", "noise": "noise and its\nmitigation", "claims": "from reading\nto claim", "three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
+TITLES = {"lattice_light": "pulses with the\nlattice light", "tripods": "tripods and\ndouble EIT", "sequences": "the sequences\nof a run", "noise": "noise and its\nmitigation", "claims": "from reading\nto claim", "three_level": "three-level\nmodel", "lattice_motion": "lattice-site\nmotion", "d1_manifold": "the sixteen\nD1 sublevels", "eom_aom": "four tones\nof one laser",
           "stark_zeeman": "Zeeman and\nStark shifts", "second_dark_state": "second dark\nresonance", "f1_interference": "paths through\nF′ = 1", "cloud": "thermal\ncloud",
           "radial_motion": "radial\nmotion", "trajectories": "quantum\ntrajectories", "d2_line": "the D2 line", "pump_laser": "a pump laser,\nD1 line", "second_drive": "a second EOM\ntone, D2 line",
           "polarization": "polarization\npurity", "raman_thermometry": "Raman\nthermometry", "light_powers": "returned light,\nlattice power", "stretched_pair": "stretched pair,\nD2 line", "initial_temperature": "temperature,\ntwo AOM tones", "guided_mode": "light in two\nguided modes",

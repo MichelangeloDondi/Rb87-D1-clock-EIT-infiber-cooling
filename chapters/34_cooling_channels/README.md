@@ -26,7 +26,7 @@ The dark state has to be dark for every probe at once. With one second probe it 
 
 *__Fig. 34.2. The moving clouds with one, two and three channels,__ from 200/30 µK in pure light. The settings of each case are searched on their own. The bars are the estimate of the search.*
 
-Near F′ = 2 of the D1 line one more probe nearly halves ⟨n⟩ of the clock pair (Fig. 34.2). A second control in its place gains nothing, since the search turns it off. Near F′ = 1 the second control on |2,−1⟩ lowers ⟨n⟩ from <!--v:n_one1_d1-->0.026<!--/v--> to <!--v:n_upper1_d1-->0.015<!--/v-->, and the one on |1,+1⟩ to <!--v:n_lower1_d1-->0.023<!--/v-->. Both together reach <!--v:n_three1_d1-->0.017<!--/v-->, still above the pairs through F′ = 2.
+Near F′ = 2 of the D1 line one more probe nearly halves ⟨n⟩ of the clock pair (Fig. 34.2). A second control in its place brings it to <!--v:n_controls_d1-->0.0099<!--/v-->. The settings of this case come from the wide search of [chapter 44](../44_tripods/README.md), since a search from those of one control turns the second one off. Near F′ = 1 the second control on |2,−1⟩ lowers ⟨n⟩ from <!--v:n_one1_d1-->0.026<!--/v--> to <!--v:n_upper1_d1-->0.015<!--/v-->, and the one on |1,+1⟩ to <!--v:n_lower1_d1-->0.023<!--/v-->. Both together reach <!--v:n_three1_d1-->0.017<!--/v-->, still above the pairs through F′ = 2.
 
 On the D2 line no further tone helps. With a second probe the search keeps the stretched pair and turns the probe of the clock pair down to <!--v:off_both_d2-->1<!--/v--> percent of the amplitude of the control. The cloud then ends at <!--v:n_both_d2-->0.0074<!--/v-->, against <!--v:n_stretched_d2-->0.0057<!--/v--> with the stretched pair |1,+1⟩, |2,+1⟩ alone.
 

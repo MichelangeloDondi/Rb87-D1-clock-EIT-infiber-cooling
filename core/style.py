@@ -65,6 +65,7 @@ COLOR = {
     "dark-state pump": OKABE_ITO["sky_blue"],     # the forward +1 sideband of a second drive of the electro-optic modulator
     "pump laser": OKABE_ITO["sky_blue"],          # the same pump from an additional laser (chapter 12), never in one figure with the other
     "second probe": TOL_MUTED["indigo"],          # the probe of the second cooling channel (chapter 34), never in one figure with the F = 1 repumper
+    "second control": TOL_MUTED["indigo"],        # the further control of a tripod (chapter 44), never in one figure with these two
     "interference sublevel": OKABE_ITO["vermilion"],     # the first (clock) Lambda system and its dark state
     "second dark state": OKABE_ITO["reddish_purple"],   # the second Lambda system and its dark state, from chapter 6
     "master equation": OKABE_ITO["black"],        # an exact numerical solution: the master equation or a diagonalization
@@ -93,7 +94,7 @@ TONE_PALETTE = [OKABE_ITO["blue"], OKABE_ITO["bluish_green"], TOL_MUTED["olive"]
 # each tone of the repository: its sideband of the electro-optic modulator and its direction (+1 forward along +z, -1 backward along -z).
 # The dark-state pump is the +1 sideband of a second drive of the same modulator (docs/OPTICS.md) or an additional laser (chapter 12). The second probe of chapter 34 has a modulator of its own
 TONES = {"control": (0, +1), "probe": (1, -1), "F = 1 repumper": (1, +1), "F = 2 repumper": (0, -1),
-         "dark-state pump": ("second +1", +1), "pump laser": ("laser", +1), "second probe": ("own", -1)}
+         "dark-state pump": ("second +1", +1), "pump laser": ("laser", +1), "second probe": ("own", -1), "second control": ("own", +1)}
 
 
 def tone_color(name):

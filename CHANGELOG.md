@@ -2,6 +2,18 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.6.0
+
+Chapter 45 takes the Raman pulses of the measurement from the light of the lattice. A second beam at 1064 nm, with one line 6.8 GHz from the lattice and polarized across it, joins the two hyperfine levels. One slow sweep over the red sidebands counts the atoms above the axial ground level. The chapter gives the power, the errors of the frequency and the number of atoms that the reading needs, and the cooling by the same sweeps. A microwave can take the place of the beam when the linear polarizations of the two lattice beams differ.
+
+![The share of the atoms of each axial level that one sweep moves against the power of the second beam, and that of n = 1 against an error of its frequency](chapters/45_lattice_light/images/fig2_sweeps.png)
+
+*The atoms that one sweep of the lattice light moves to the other hyperfine level.*
+
+Chapter 44 adds a second control to the clock pair. The tripod has two dark points and two narrow resonances. An atom at rest gains nothing from it. In the moving cloud of the D1 line the two resonances meet the red sideband at two distances from the axis, and ⟨n⟩ falls from 0.014 to 0.0099. The second control needs the field within 40 mG, a second probe within 10 mG.
+
+Chapter 34 takes the settings of this case from chapter 44. ⟨n⟩ of the clock pair with two controls on the D1 line changes from 0.015 to 0.0099 there.
+
 ## 2.5.0
 
 Chapter 43 leads from the counts to the claims. A second measurement reads the axial levels from the velocities of the atoms after the lattice is lowered. A known step of the lattice calibrates it in the experiment. The chapter compares five estimators in 64 apparatus with unknown properties and gives the order of the runs against drifts. For each claim it states the number of atoms that it needs.

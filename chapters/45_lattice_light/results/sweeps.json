@@ -1,0 +1,259 @@
+{
+ "edge": 0.1,
+ "first_kHz": 345.0,
+ "last_kHz": 145.0,
+ "rows": [
+  {
+   "power_mW": 3.0,
+   "length_us": 2000.0,
+   "level": 1,
+   "share": 0.08155652347922886
+  },
+  {
+   "power_mW": 3.0,
+   "length_us": 2000.0,
+   "level": 0,
+   "share": 4.587830934670366e-06
+  },
+  {
+   "power_mW": 3.0,
+   "length_us": 2000.0,
+   "level": 2,
+   "share": 0.1489588406459899
+  },
+  {
+   "power_mW": 6.0,
+   "length_us": 2000.0,
+   "level": 1,
+   "share": 0.1490976753412012
+  },
+  {
+   "power_mW": 6.0,
+   "length_us": 2000.0,
+   "level": 0,
+   "share": 8.570589142546486e-06
+  },
+  {
+   "power_mW": 6.0,
+   "length_us": 2000.0,
+   "level": 2,
+   "share": 0.2465764745826059
+  },
+  {
+   "power_mW": 10.0,
+   "length_us": 2000.0,
+   "level": 1,
+   "share": 0.22438751981372998
+  },
+  {
+   "power_mW": 10.0,
+   "length_us": 2000.0,
+   "level": 0,
+   "share": 1.4425145200722043e-05
+  },
+  {
+   "power_mW": 10.0,
+   "length_us": 2000.0,
+   "level": 2,
+   "share": 0.3295304720856427
+  },
+  {
+   "power_mW": 20.0,
+   "length_us": 2000.0,
+   "level": 1,
+   "share": 0.364769153861523
+  },
+  {
+   "power_mW": 20.0,
+   "length_us": 2000.0,
+   "level": 0,
+   "share": 2.5294488659125675e-05
+  },
+  {
+   "power_mW": 20.0,
+   "length_us": 2000.0,
+   "level": 2,
+   "share": 0.4442257339281986
+  },
+  {
+   "power_mW": 30.0,
+   "length_us": 2000.0,
+   "level": 1,
+   "share": 0.4157086542387254
+  },
+  {
+   "power_mW": 30.0,
+   "length_us": 2000.0,
+   "level": 0,
+   "share": 4.047575980175719e-05
+  },
+  {
+   "power_mW": 30.0,
+   "length_us": 2000.0,
+   "level": 2,
+   "share": 0.5069259365265717
+  },
+  {
+   "power_mW": 50.0,
+   "length_us": 2000.0,
+   "level": 1,
+   "share": 0.47544490021714314
+  },
+  {
+   "power_mW": 50.0,
+   "length_us": 2000.0,
+   "level": 0,
+   "share": 6.332332127677689e-05
+  },
+  {
+   "power_mW": 50.0,
+   "length_us": 2000.0,
+   "level": 2,
+   "share": 0.5330340705487131
+  },
+  {
+   "power_mW": 100.0,
+   "length_us": 2000.0,
+   "level": 1,
+   "share": 0.5163375164030253
+  },
+  {
+   "power_mW": 100.0,
+   "length_us": 2000.0,
+   "level": 0,
+   "share": 0.00010669769238910781
+  },
+  {
+   "power_mW": 100.0,
+   "length_us": 2000.0,
+   "level": 2,
+   "share": 0.5479117517288934
+  },
+  {
+   "power_mW": 3.0,
+   "length_us": 1000.0,
+   "level": 1,
+   "share": 0.0440359815201161
+  },
+  {
+   "power_mW": 3.0,
+   "length_us": 1000.0,
+   "level": 0,
+   "share": 2.273857399412852e-06
+  },
+  {
+   "power_mW": 3.0,
+   "length_us": 1000.0,
+   "level": 2,
+   "share": 0.08138259470533804
+  },
+  {
+   "power_mW": 6.0,
+   "length_us": 1000.0,
+   "level": 1,
+   "share": 0.0843693391730169
+  },
+  {
+   "power_mW": 6.0,
+   "length_us": 1000.0,
+   "level": 0,
+   "share": 4.3692455645495255e-06
+  },
+  {
+   "power_mW": 6.0,
+   "length_us": 1000.0,
+   "level": 2,
+   "share": 0.14870745689376808
+  },
+  {
+   "power_mW": 10.0,
+   "length_us": 1000.0,
+   "level": 1,
+   "share": 0.13228032073689042
+  },
+  {
+   "power_mW": 10.0,
+   "length_us": 1000.0,
+   "level": 0,
+   "share": 6.876577018012733e-06
+  },
+  {
+   "power_mW": 10.0,
+   "length_us": 1000.0,
+   "level": 2,
+   "share": 0.22044320654701452
+  },
+  {
+   "power_mW": 20.0,
+   "length_us": 1000.0,
+   "level": 1,
+   "share": 0.23080133163712924
+  },
+  {
+   "power_mW": 20.0,
+   "length_us": 1000.0,
+   "level": 0,
+   "share": 1.4354539360392986e-05
+  },
+  {
+   "power_mW": 20.0,
+   "length_us": 1000.0,
+   "level": 2,
+   "share": 0.3388733632920976
+  },
+  {
+   "power_mW": 30.0,
+   "length_us": 1000.0,
+   "level": 1,
+   "share": 0.30350821226787184
+  },
+  {
+   "power_mW": 30.0,
+   "length_us": 1000.0,
+   "level": 0,
+   "share": 2.1120172732253306e-05
+  },
+  {
+   "power_mW": 30.0,
+   "length_us": 1000.0,
+   "level": 2,
+   "share": 0.40899258649386916
+  },
+  {
+   "power_mW": 50.0,
+   "length_us": 1000.0,
+   "level": 1,
+   "share": 0.4011286742123198
+  },
+  {
+   "power_mW": 50.0,
+   "length_us": 1000.0,
+   "level": 0,
+   "share": 3.33378751072455e-05
+  },
+  {
+   "power_mW": 50.0,
+   "length_us": 1000.0,
+   "level": 2,
+   "share": 0.47455558058626707
+  },
+  {
+   "power_mW": 100.0,
+   "length_us": 1000.0,
+   "level": 1,
+   "share": 0.5157139409603109
+  },
+  {
+   "power_mW": 100.0,
+   "length_us": 1000.0,
+   "level": 0,
+   "share": 5.880845768907164e-05
+  },
+  {
+   "power_mW": 100.0,
+   "length_us": 1000.0,
+   "level": 2,
+   "share": 0.5486010415235283
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 # Appendix 43. The velocities, the uncertainties and the drifts
 
 <!-- begin nav -->
-[← 42. Noise and its mitigation](../42_noise/README.md) · [43. From a reading to a claim](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 42. Noise and its mitigation](../42_noise/README.md) · [43. From a reading to a claim](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [44. Tripods and double EIT →](../44_tripods/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

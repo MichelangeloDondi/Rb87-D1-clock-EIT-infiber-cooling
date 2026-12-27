@@ -19,6 +19,7 @@
     python run.py again      results/again.json    the clock pair of the D1 line without and with this tone, held at eight distances from the axis, in core.d1 and in the independent core.product_states
     python run.py field      results/field.json     the estimate against an error of the field for each number of channels
     python run.py elsewhere  results/elsewhere.json the estimate of every case from the hottest start and in clouds with several atoms in a site, with settings searched for each
+    python run.py later      the clock pair of the D1 line with two controls near F' = 2 in searches.json, clouds.json and across.json, at the settings that the wide search of chapter 44 finds
     python run.py headline   results/headline.json  the cloud of the D1 line with a second probe, for the first page
 
 The isotope is a value of config.py, set here before core is loaded: RUN_ISOTOPE = 85 or 87 (default). A stage runs for some cases as search:D1, whose names begin so. Every part is stored in units/
@@ -302,6 +303,15 @@ def across(only=None):
         got = pool.map(_across, list(jobs.values()), chunksize=1)
     store("across.json", dict(zip(jobs, got)))
     print({c: round(g["n"], 4) for c, g in zip(jobs, got)}, flush=True)
+
+
+def later():
+    """the search above starts from the settings of one control and turns the second one off. Chapter 44 searches every setting widely and finds a lower <n> with it"""
+    case, rows = "D1 F'2 upper", O.load(os.path.join(os.path.dirname(HERE), "44_tripods", "results"), "clouds.json")["rows"]
+    r = next(r for r in rows if (r["line"], r["kind"]) == ("D1", "upper"))
+    store("searches.json", {case: dict(x=r["x"], n=r["estimate"])})
+    store("clouds.json", {case: {k: v for k, v in r.items() if k not in ("line", "kind")}})
+    store("across.json", {case: _across((case.split(" ", 1)[1], "D1", r["x"]))})
 
 
 PATH_RADII = (0.0, 4.0, 8.0, 11.0, 14.0)
@@ -816,7 +826,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_window=r["n_window"], sem=r["sem_window"], start="default", label="%s on D1", what="D1 line, clock pair and stretched pair with two probes, <n> from 7 to 10 ms"))
 
 
-STAGES = dict(elsewhere=elsewhere, search=search, clouds=clouds, across=across, paths=paths, shifting=shifting, followed=followed, toned=toned, toned_field=toned_field, asked=asked, asked_here=asked_here, strength=strength, nearer=nearer, place=place, wide=wide, still=still, still_here=still_here, again=again, field=field, conditions=conditions, revalue=revalue, headline=headline)
+STAGES = dict(later=later, elsewhere=elsewhere, search=search, clouds=clouds, across=across, paths=paths, shifting=shifting, followed=followed, toned=toned, toned_field=toned_field, asked=asked, asked_here=asked_here, strength=strength, nearer=nearer, place=place, wide=wide, still=still, still_here=still_here, again=again, field=field, conditions=conditions, revalue=revalue, headline=headline)
 if ISOTOPE == "87":
     STAGES["occupied"] = occupied                                  # the collisions of 85Rb, with other scattering lengths, are not in the model
 
