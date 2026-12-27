@@ -70,6 +70,15 @@ def shifted(scheme):
     return replace(scheme, name=scheme.name + ", shifting tone", pumps=scheme.pumps + (SHIFTER,))
 
 
+EMPTIER = Pump("weak line", (1, -1 - K), (0, -K), -1)                                                      # sigma+, on the lower ground level far from the sublevel of the probe
+
+
+def emptied(scheme):
+    """the stretched pair of the D2 line with the weak line that the second drive of an EOM gives it (chapter 17), as a fifth tone: it takes the atoms out of the sublevels of the lower ground level that no other tone drives,
+    where impure light sends many of them"""
+    return replace(scheme, name=scheme.name + ", weak line", pumps=scheme.pumps + (EMPTIER,))
+
+
 SECOND = {"clock": ((2, -1 - K), (2, -2 - K), -1), "stretched": ((2, -1 + K), (2, K), -1)}                 # the second pair of each kind: sigma- light on both sublevels of the clock pair, sigma- probe and sigma+ control beside the stretched pair
 LEGS = {"upper": ((2, -1 - K), 1), "lower": ((1, 1 - K), 1)}                                       # further controls of the clock pair: sigma+ from the upper ground level and sigma- from the lower one
 
@@ -240,6 +249,23 @@ def estimates(pool, scheme, line, condition, points):
     parts = condition.parts()
     v = pool.map(estimate, [(scheme, line, condition, q, list(map(float, x))) for x in points for q in parts], chunksize=1)
     return np.reshape(v, (len(points), len(parts))) @ np.array([w for _, _, w in parts])
+
+
+def follow(pool, scheme, line, x, lower, upper, stored, ratios=(17.0, 14.0, 12.0, 10.0)):
+    """the settings x for one extinction ratio followed through further ones, each descent of the estimate from the end of the one before: dict(x, n) at the last ratio. The ratios lie so close that a descent starts
+    near its end, since two families of settings can lie apart. stored(dB, inputs, compute) keeps the result of each"""
+    from .search import descent
+    steps = np.array(FreeProblem(scheme, line).steps, float)
+    for dB in ratios:
+        c = Condition(extinction_dB=dB)
+
+        def compute():
+            y, value, _ = descent(lambda points: np.log(estimates(pool, scheme, line, c, [np.asarray(p, float).tolist() for p in points])), x, lower, upper, steps, rounds=12)
+            return dict(x=y.tolist(), n=float(np.exp(value)))
+        q = stored(dB, [list(map(float, x)), repr(c)], compute)
+        x = q["x"]
+        print("   %s, %s line, %g dB: %.5f" % (scheme.name, line, dB, q["n"]), np.round(x, 2).tolist(), flush=True)
+    return q
 
 
 def revalued(pool, scheme, line, rows):

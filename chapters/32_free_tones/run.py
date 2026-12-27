@@ -496,7 +496,7 @@ def revalue():
 
 def headline():
     q = next(rows[0] for case, rows in O.load(RESULTS, "clouds.json")["87"].items() if case.startswith("D2 clock"))
-    O.save(RESULTS, "headline.json", dict(n_10ms=q["n_10ms"], sem=q["sem_window"], P0_10ms=q["P0"], start="default", what="D2 line, clock pair with free tones"))
+    O.save(RESULTS, "headline.json", dict(n_window=q["n_window"], sem=q["sem_window"], P0_10ms=q["P0"], start="default", what="D2 line, clock pair with free tones, <n> from 7 to 10 ms"))
 
 
 STAGES = dict(search=search, conditions=conditions, again=again, clouds=clouds, polish=polish, freedoms=freedoms, steps=lambda: freedoms(True), powers=powers, other=lambda: powers(True), retuned=retuned, robust=robust, atoms=atoms, across=across, numerics=numerics, levels=levels, revalue=revalue, headline=headline)

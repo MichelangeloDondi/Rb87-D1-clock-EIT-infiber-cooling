@@ -7,6 +7,8 @@ Fig. 24.2 (images/fig2_resonances.png): <n> against the shifts of the dark and o
 Fig. 24.3 (images/fig3_tuning.png): <n> while a laboratory that starts from errors of every knob scans one knob after the other.
 Fig. 24.4 (images/fig4_apparatus.png): <n> of the two designs over the apparatus that the laboratory may have, and what its properties explain of the spread.
 
+Fig. 24.5 (images/fig5_optimized.png): <n> of every configuration over the same apparatus with every setting of the light optimized for each of them, and the factor of each property.
+
 The numbers that the pages quote are page_values(), written into their markers by core.pages.sync_all.
 """
 import os
@@ -230,35 +232,79 @@ def impure_rows(d):
     return {(q["cloud"], q["field_sd_mG"]): (np.array([r["dB"] for r in q["clouds"]]), np.array([r["set_again"]["n_window"] for r in q["clouds"]])) for q in d["impure"]["rows"]}
 
 
-def impure_figure(d):
-    """both pairs of the D2 line in the same apparatus with light of any purity: <n> against the extinction ratio, and that of the stretched pair over that of the clock pair"""
-    rows = impure_rows(d)
-    fig, (ax, bx) = style.figure("two", 7.2, ncols=2)
-    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.155, top=0.86, wspace=0.22)
-    clock = rows["D2 clock", 50.0]
-    for key, (said, look) in PAIRS.items():
-        dB, n = rows[key]
-        ax.plot(dB, n, ls="none", ms=4.4, label=said, **look)
-        fit = np.polyfit(dB, np.log(n), 1)                         # the trend, since the other properties of the apparatus scatter the points
-        x = np.linspace(dB.min(), dB.max(), 60)
-        ax.plot(x, np.exp(np.polyval(fit, x)), color=look["color"], lw=1.0, ls=style.DASHED if key[0] == "D2 clock" else "-", zorder=1)
-        if key != ("D2 clock", 50.0):
-            bx.plot(dB, n / clock[1], ls="none", ms=4.4, **look)
-    ax.set(yscale="log", xlabel="extinction ratio (dB)", ylabel="⟨n⟩ from 7 to 10 ms")
-    ax.set_yticks([0.01, 0.03, 0.1, 0.3, 1.0], ["0.01", "0.03", "0.1", "0.3", "1"])
-    bx.set(yscale="log", xlabel="extinction ratio (dB)", ylabel="⟨n⟩ over that of the clock pair")
-    bx.axhline(1, color=style.INK, lw=style.FRAME_PT)
-    bx.set_yticks([0.03, 0.1, 0.3, 1.0], ["0.03", "0.1", "0.3", "1"])
-    for a in (ax, bx):
-        a.yaxis.set_minor_formatter(style.plt.NullFormatter())
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.065, 1.0), ncol=3, frameon=False, fontsize=style.TICK_PT, columnspacing=1.8)
-    style.panel(ax, "a", x=0.0, y=1.02)
-    style.panel(bx, "b", x=0.0, y=1.02)
-    figures.save(fig, IMAGES, "fig5_impure", [])
+# the configurations of the stages optimized and single: their key in the numbers of the pages, their label, color, marker and whether an EOM makes the light
+SEARCHED = {"87 D2 clock, EOM": ("ec", "⁸⁷Rb, one EOM, clock pair", "blue", "s", True), "87 D2 stretched, EOM": ("es", "⁸⁷Rb, one EOM, stretched pair", "orange", "o", True),
+            "87 D2 clock, AOMs": ("ac", "⁸⁷Rb, AOMs alone, clock pair", "blue", "s", False), "87 D2 stretched, AOMs": ("as", "⁸⁷Rb, AOMs alone, stretched pair", "orange", "o", False),
+            "85 D2 stretched, AOMs": ("hs", "⁸⁵Rb, AOMs alone, stretched pair", "bluish_green", "D", False)}
 
 
-FIGURES = {"fig1_knobs": (knobs_figure, ("knobs",)), "fig2_resonances": (resonances_figure, ("knobs",)), "fig3_tuning": (tuning_figure, ("tuning", "knobs")), "fig4_apparatus": (apparatus_figure, ("apparatus",)),
-           "fig5_impure": (impure_figure, ("impure",))}
+def searched_rows(d, name):
+    return list(d["optimized"]["clouds"].get(name, {}).values())
+
+
+def evenly(name, wide, count=2001):
+    """one property over its range of the draws, as an apparatus of evenly spaced values with the names of run.draws"""
+    u, k = (np.arange(count) + 0.5) / count, run.RANGES["impure"]
+    return {"returned light R": dict(R=k["R"][0] * (k["R"][1] / k["R"][0]) ** u), "light in LP₀₂": dict(share=k["share"][1] * u), "atoms in a site": dict(partners=wide["atoms in a site"] * u),
+            "impure light": dict(dB=k["dB"][0] + (k["dB"][1] - k["dB"][0]) * u), "temperature": dict(T_uK=100.0 + 100.0 * u)}[name]
+
+
+def searched_law(d, name):
+    """the least-squares fit of ln <n> over the apparatus with the light searched again for each: {property: the factor of <n> between the two ends of its range}, and the share of the variance of ln <n> that each property
+    makes over its range. The light of AOMs does not use the returned light, and 85Rb has 2.6 times the partners"""
+    rows = searched_rows(d, name)
+    wide = {"impure light": 100 * 10 ** (-run.RANGES["impure"]["dB"][0] / 10), "atoms in a site": 5.0 * (run.MORE_ATOMS if name.startswith("85") else 1.0)}          # the worse end where it is not that of PROPERTIES
+    use = [(k, f, (ends[0], wide.get(k, ends[1]))) for k, f, ends in PROPERTIES[:-1] if not (k == "returned light R" and name.endswith("AOMs"))]
+    X = np.column_stack([np.ones(len(rows))] + [[f(r) - ends[0] for r in rows] for _, f, ends in use])
+    y = np.log([r["n_window"] for r in rows])
+    c = np.linalg.lstsq(X, y, rcond=None)[0]
+    rest = np.sum((y - X @ c) ** 2) / (len(y) - len(c))           # the variance that the fit leaves
+    each = {k: float(c[i + 1] ** 2 * np.var(f(evenly(k, wide)))) for i, (k, f, _) in enumerate(use)}          # over the ranges themselves: 32 draws correlate by chance and move a share by up to 0.1
+    part = {k: v / (sum(each.values()) + rest) for k, v in each.items()}
+    return {k: float(np.exp(c[i + 1] * (ends[1] - ends[0]))) for i, (k, _, ends) in enumerate(use)}, part
+
+
+def picked_again(d, name, count=200):
+    """searched_law for apparatus picked again at random from those of a configuration, whose spread gives the errors of its factors and shares"""
+    rows, pick = searched_rows(d, name), np.random.default_rng(24)
+    return [searched_law(dict(optimized=dict(clouds={name: {str(j): rows[i] for j, i in enumerate(pick.integers(0, len(rows), len(rows)))}})), name) for _ in range(count)]
+
+
+def optimized_figure(d):
+    fig, (ax, bx) = style.figure("two", 8.6, ncols=2)
+    ax.set_position([0.085, 0.13, 0.43, 0.60])
+    bx.set_position([0.665, 0.13, 0.32, 0.60])
+    held = {q["cloud"]: [r["set_again"]["n_window"] for r in q["clouds"]] for q in d["impure"]["rows"] if (q["cloud"], q["field_sd_mG"]) in (("D2 clock", 50.0), ("D2 stretched", 10.0))}
+    steps = lambda n: (np.append(min(n), np.sort(n)), np.arange(len(n) + 1) / len(n))
+    keys = [k for k, _, _ in PROPERTIES[:-1]]
+    shown = [q for q in SEARCHED if len(searched_rows(d, q)) == run.OWN_DRAWS]
+    for j, name in enumerate(shown):
+        _, label, color, marker, eom = SEARCHED[name]
+        ink = style.OKABE_ITO[color]
+        ax.plot(*steps([r["n_window"] for r in searched_rows(d, name)]), color=ink, lw=2.2 if eom else 1.3, ls="-" if eom else style.DASHED, drawstyle="steps-post", label=label)
+        if eom:
+            ax.plot(*steps(held["D2 " + name.split()[2].rstrip(",")]), color=ink, lw=0.8, alpha=0.6, drawstyle="steps-post")
+        (factor, _), again = searched_law(d, name), picked_again(d, name)
+        for i, k in enumerate(keys):
+            if k in factor:
+                low, high = np.quantile([f[k] for f, _ in again], (0.16, 0.84))
+                bx.errorbar([factor[k]], [i + 0.13 * (j - 0.5 * (len(shown) - 1))], xerr=[[max(factor[k] - low, 0)], [max(high - factor[k], 0)]], ls="none", marker=marker, ms=5, color=ink, mfc=ink if eom else "white", elinewidth=0.8)
+    ax.set(xscale="log", xlabel="⟨n⟩ from 7 to 10 ms", ylabel="share of the apparatus below", ylim=(0, 1))
+    ax.set_xticks([0.01, 0.02, 0.05, 0.1, 0.2, 0.5], ["0.01", "0.02", "0.05", "0.1", "0.2", "0.5"])
+    ax.plot([], [], color=style.INK, lw=0.8, alpha=0.6, label="thin lines: only the tones adjusted")          # with the light that chapter 17 finds for the purity of the apparatus
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.075, 1.0), ncol=2, frameon=False, fontsize=style.TICK_PT, columnspacing=1.8, handlelength=2.4)
+    figures.row_names(bx, range(len(keys)), keys)
+    bx.axvline(1, color=style.INK, lw=style.FRAME_PT)
+    bx.set(xscale="log", ylim=(len(keys) - 0.4, -0.6), xlabel="factor of ⟨n⟩ over the range")
+    bx.set_xticks([1, 2, 5], ["1", "2", "5"])
+    for q in (ax, bx):
+        q.xaxis.set_minor_formatter(style.plt.NullFormatter())
+    style.panel(ax, "a", x=-0.10, y=1.03)
+    style.panel(bx, "b", x=-0.05, y=1.03)
+    figures.save(fig, IMAGES, "fig5_optimized", [os.path.join(RESULTS, "optimized.json"), os.path.join(RESULTS, "impure.json")])
+
+
+FIGURES = {"fig5_optimized": (optimized_figure, ("optimized", "impure")), "fig1_knobs": (knobs_figure, ("knobs",)), "fig2_resonances": (resonances_figure, ("knobs",)), "fig3_tuning": (tuning_figure, ("tuning", "knobs")), "fig4_apparatus": (apparatus_figure, ("apparatus",))}
 
 
 # the numbers of the pages ---------------------------------------------------------------------------------------------------------------------
@@ -323,6 +369,21 @@ def page_values(d):
             if k != "clock":
                 v.update({"imp_ratio_" + k: "%.1f" % np.median(clock / n), "imp_ratio_low_" + k: "%.1f" % np.median((clock / n)[low]), "imp_ratio_high_" + k: "%.1f" % np.median((clock / n)[high]), "imp_warmer_" + k: "%d" % np.sum(n > clock)})
         v["imp_count_low"] = "%d" % low.sum()
+    if "optimized" in d:                                           # the light searched again for each apparatus: opt_median_KEY, the 68 percent range, the atoms in n = 0, and factor and share of each property
+        for name, (key, *_) in SEARCHED.items():
+            rows = searched_rows(d, name)
+            if len(rows) == run.OWN_DRAWS:
+                n = np.array([r["n_window"] for r in rows])
+                v.update({"opt_median_" + key: two(np.median(n)), "opt_from_" + key: two(np.quantile(n, 0.16)), "opt_to_" + key: two(np.quantile(n, 0.84)), "opt_ground_" + key: "%.0f" % (100 * np.median([r["P0"] for r in rows])),
+                          "opt_lost_" + key: "%.0f" % (100 * np.median([r["lost_10ms"] for r in rows]))})
+                factor, part = searched_law(d, name)
+                again = picked_again(d, name)
+                v["opt_part_error_" + key] = "%.0f" % (100 * max(np.std([p[k] for _, p in again]) for k in part))
+                for i, (k, _, _) in enumerate(PROPERTIES[:-1]):
+                    if k in factor:
+                        v.update({"opt_factor_%d_%s" % (i, key): "%.1f" % factor[k], "opt_part_%d_%s" % (i, key): "%.0f" % (100 * part[k])})
+        aom = [-0.5 * r["y"][4] for r in searched_rows(d, "87 D2 clock, EOM")]          # MHz, the drive of the AOM that the returned beam passes twice
+        v.update(opt_aom="%.0f" % np.median(aom), opt_aom_from="%.0f" % np.quantile(aom, 0.16), opt_aom_to="%.0f" % np.quantile(aom, 0.84))
         for q, key, names in zip(d["impure"]["rows"], ("clock", "s10", "s20"), (("dB", "R", "share"), ("dB", "field_mG", "partners"), ("dB", "field_mG", "partners"))):          # what follows ln <n> of each pair
             log = np.log([c["set_again"]["n_window"] for c in q["clouds"]])
             v.update({"imp_corr_%s_%s" % (key, name): ("%+.1f" % np.corrcoef(np.abs([c[name] for c in q["clouds"]]), log)[0, 1]).replace("-", "−") for name in names})
@@ -340,7 +401,7 @@ def law_block(d):
 
 
 def page_content():
-    d = load("knobs", "tuning", "apparatus", "scatter", "impure")
+    d = load("knobs", "tuning", "apparatus", "scatter", "impure", "optimized", "single")
     values = page_values(d)
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
                                  "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=pages.contents_block(os.path.join(HERE, "APPENDIX.md")), law=law_block(d)), values),
@@ -348,7 +409,7 @@ def page_content():
 
 
 if __name__ == "__main__":
-    d = load("knobs", "tuning", "apparatus", "scatter", "impure")
+    d = load("knobs", "tuning", "apparatus", "scatter", "impure", "optimized", "single")
     for name, (draw, needs) in FIGURES.items():
         if (not sys.argv[1:] or name in sys.argv[1:]) and all(k in d for k in needs):
             draw(d)

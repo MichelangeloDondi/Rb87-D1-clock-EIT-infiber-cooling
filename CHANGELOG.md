@@ -2,6 +2,26 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.8.0
+
+Every comparison of the study now shows light that is optimized for the case at hand, within what an EOM or AOMs allow. Three figures had held the light of another case.
+
+![The mean axial occupation of the configurations on the D2 line with one condition of the apparatus changed at a time, with the light optimized for each condition](images/conditions.png)
+
+*⟨n⟩ on the D2 line with one condition of the apparatus changed at a time.*
+
+[Chapter 24](chapters/24_tolerances/README.md#light-optimized-for-each-apparatus) searches the light again for each of 32 likely apparatus. With one EOM the median ⟨n⟩ of the clock pair is 0.078 in place of 0.17, and that of the stretched pair 0.031 in place of 0.048. The returned light accounts for about half of the spread of the clock pair.
+
+[Chapter 33](chapters/33_aom_light/README.md#both-isotopes-from-the-same-vapor) compares ⁸⁵Rb and ⁸⁷Rb from the same vapor, which gives 2.6 times more ⁸⁵Rb, in the light of an AOM for each tone. With one atom in a site the stretched pair of ⁸⁵Rb ends at 0.0083 in place of 0.012 on the D1 line and at 0.023 in place of 0.027 on the D2 line, after the same search as for ⁸⁷Rb. In the clouds from the same vapor the two isotopes end equally cold on the D1 line. The collisions of ⁸⁵Rb are now computed.
+
+The stretched pair on the D2 line takes the weak line that empties |1,0⟩ as a fifth tone of the AOMs. It ends at 0.0073 in place of 0.0097 at 20 dB and at 0.0093 in place of 0.0097 at 10 dB ([chapter 14](chapters/14_polarization/README.md#every-configuration-optimized-alike)).
+
+Chapters 32, 34 and 37 take their values from the same searches, so that each case has one value on every page.
+
+The first page quotes the design to build now with its light optimized, which reaches 0.024 in pure light and 0.038 at 20 dB. The settings of chapter 13 reach 0.027. With the AOM of the returned beam at 134 MHz in place of 99 MHz the two optimized values are 0.016 and 0.023. Over the 32 apparatus the best frequency of this AOM lies between 122 and 133 MHz.
+
+The estimate of ⟨n⟩ for a tilted field takes half of its former time, with the same result.
+
 ## 2.7.1
 
 `sources.py` finds the file of results behind 3,176 of the 3,731 computed numbers, against 3,097 before. The test changes a file by one percent and compares twelve digits of every number. The numbers without a file follow from [`config.py`](config.py) and the modules of [`core/`](core/README.md). No result changes.

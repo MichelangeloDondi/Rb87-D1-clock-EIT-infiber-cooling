@@ -66,22 +66,20 @@ A higher field moves the transitions of the opposite components away from the to
 
 ## Every configuration optimized alike
 
+The clouds above keep most settings that earlier chapters found for pure light. A laboratory would set its light for the purity that it has. Fig. 14.6 therefore searches every setting at each ratio, in the same way for each configuration ([Appendix E](APPENDIX.md#e-the-common-search)). The light of AOMs has four tones, and for the stretched pair of the D2 line a fifth one. This is the weak σ⁺ line that the second drive gives the light of an EOM ([chapter 17](../17_stretched_pair/README.md)). It empties |1,0⟩, from which the four tones hardly scatter.
+
 ![The mean axial occupation of the clock pair and of the stretched pair on both lines and with each light against the extinction ratio, with every setting optimized at each ratio](images/fig6_alike.png)
 
 *__Fig. 14.6. Every setting optimized at each purity.__ ⟨n⟩ between 7 and 10 ms from 200/30 µK of (a) the clock pair and (b) the stretched pair, on the D2 line (brown) and on the D1 line (black). The light is that of an EOM with two drives, of an AOM for each tone, or of an EOM with one drive and a pump laser at 780 nm.*
 
-The clouds above keep most settings that earlier chapters found for pure light. A laboratory would set its light for the purity that it has. Fig. 14.6 therefore searches every setting at each ratio, in the same way for each configuration ([Appendix E](APPENDIX.md#e-the-common-search)).
-
 The stretched pair of the D2 line tolerates impure light best (Fig. 14.6b). In the light of an EOM it ends at <!--v:alike_d2_stretched_eom_pure-->0.0073<!--/v--> with pure light and at <!--v:alike_d2_stretched_eom_10-->0.0089<!--/v--> at 10 dB. The clock pair of the same line goes from <!--v:alike_d2_clock_eom_pure-->0.016<!--/v--> to <!--v:alike_d2_clock_eom_10-->0.062<!--/v--> (Fig. 14.6a). An AOM for each tone lowers the clock pair at every ratio, to <!--v:alike_d2_clock_aoms_10-->0.024<!--/v--> at 10 dB.
 
-On the D1 line the clock pair tolerates impure light better than on the D2 line, and the stretched pair tolerates it less. In the light of an EOM they go from <!--v:alike_d1_clock_eom_pure-->0.021<!--/v--> and <!--v:alike_d1_stretched_eom_pure-->0.0065<!--/v--> in pure light to <!--v:alike_d1_clock_eom_10-->0.033<!--/v--> and <!--v:alike_d1_stretched_eom_10-->0.024<!--/v--> at 10 dB. A pump laser in place of the second drive leaves the clock pair at <!--v:alike_d1_clock_laser_10-->0.096<!--/v--> there.
+On the D1 line the clock pair tolerates impure light better than on the D2 line, and the stretched pair tolerates it less. In the light of an EOM they go from <!--v:alike_d1_clock_eom_pure-->0.021<!--/v--> and <!--v:alike_d1_stretched_eom_pure-->0.0065<!--/v--> in pure light to <!--v:alike_d1_clock_eom_10-->0.033<!--/v--> and <!--v:alike_d1_stretched_eom_10-->0.024<!--/v--> at 10 dB. A pump laser in place of the second drive leaves the clock pair at <!--v:alike_d1_clock_laser_10-->0.096<!--/v--> there. With an AOM for each tone one more tone, which shifts the two sublevels, lowers both pairs of this line ([chapter 34](../34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels)).
 
 At 20 dB the clock pair in the light of the EOM ends lower than in pure light, with <!--v:alike_d1_clock_eom_20-->0.018<!--/v--> in a field of 35 G. Its light uses the impurity. The estimate is <!--v:component_both-->0.013<!--/v--> with both beams at 20 dB, <!--v:component_forward-->0.012<!--/v--> when the forward beam alone has this ratio and <!--v:component_returned-->0.22<!--/v--> with a pure forward beam.
 
-The stretched pair with an AOM for each tone uses the impurity as well. It ends at <!--v:alike_d2_stretched_aoms_10-->0.0097<!--/v--> at 10 dB, below its <!--v:alike_d2_stretched_aoms_15-->0.012<!--/v--> at 15 dB. In pure light the estimate at the settings of 10 dB is <!--v:component_free_10_pure-->2.2<!--/v-->.
+With its weak line the stretched pair in the light of AOMs ends at <!--v:alike_d2_stretched_aoms_20-->0.0073<!--/v--> at 20 dB and at <!--v:alike_d2_stretched_aoms_10-->0.0093<!--/v--> at 10 dB, close to the light of the EOM. At 15 and 10 dB its light uses the impurity as well. In pure light the estimates at these settings are <!--v:component_free_15_pure-->0.38<!--/v--> and <!--v:component_free_10_pure-->0.022<!--/v-->.
 
-The experiment does not control the phase between the two circular components. The values are means over two opposite phases. The clouds of one phase alone lie within <!--v:alike_phase_most-->10<!--/v--> percent of them.
-
-Every value holds for one atom in each site. The first page gives the same configurations with [several atoms in a site](../../README.md#cooling-with-one-laser) and light optimized for them.
+The experiment does not control the phase between the two circular components. The values are means over two opposite phases. The clouds of one phase alone lie within <!--v:alike_phase_most-->11<!--/v--> percent of them.
 
 The derivations behind this chapter are in its [appendix](APPENDIX.md), and its numerical checks in its [validation](VALIDATION.md).

@@ -3,5 +3,8 @@
  "fig2_resonances": {},
  "fig3_tuning": {},
  "fig4_apparatus": {},
- "fig5_impure": {}
+ "fig5_optimized": {
+  "../results/impure.json": "7c26c72391c45e93eb5d3e4529f135557db8551f5f5d0c3e2a9cdf3174131880",
+  "../results/optimized.json": "4d2db3b0ddc6083998752df250f8dbaf70a4808b04331eac92635f38500581ed"
+ }
 }

@@ -6,6 +6,7 @@ Fig. 33.1 (images/fig1_arms.png): the laser, its two arms near the hyperfine lin
 Fig. 33.2 (images/fig2_layout.png): the path of the light from the laser to the two ends of the fiber.
 Fig. 33.3 (images/fig3_power.png): the efficiency of published modulators against the shift that the arms need, and the power of every tone in the fiber against the power at hand.
 Fig. 33.4 (images/fig4_leftover.png): the estimate of <n> with light of the laser itself in the fiber, when an electro-optic modulator makes the light on the lower ground level, and with a tone that runs back along the fiber.
+Fig. 33.5 (images/fig5_isotopes.png): <n> of both isotopes from the same vapor, and the atoms that end in the axial ground level.
 Fig. A33.1 (images/figA1_ranking.png): the signal of every line of the vapor and the modulators of the best plan with the laser there.
 Fig. V33.1 (images/figV1_pump.png): the signal of the closed lines against the intensity of the pump beam.
 
@@ -21,17 +22,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import numpy as np                                                 # noqa: E402
 from matplotlib.patches import Ellipse, FancyBboxPatch, Rectangle  # noqa: E402
-from core import aom, figures, optimize as O, pages, style         # noqa: E402
+from core import aom, figures, optimize as O, overview, pages, style         # noqa: E402
 
 CHAPTER, ROOT = 33, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 LASER_W, SYNTHESIZER_dBc, POOR_dBc = 20e-3, -130.0, -110.0          # the laser at 780 nm, and the noise of a good and of a poor synthesizer a few hundred kilohertz from its carrier (dBc/Hz)
-FILES = ("lines", "vapor", "layouts", "plan", "leftover", "mirrored", "leak", "guarded", "clouds")
+FILES = ("lines", "vapor", "layouts", "plan", "leftover", "mirrored", "leak", "guarded", "clouds", "collisions", "alike", "vapors")
+MORE = 0.7217 / 0.2783                                             # atoms of 85Rb for each atom of 87Rb from the same vapor
+LOADED = (0.0, 1.4, 14.0)                                          # the partners of an atom of 87Rb with one atom in a site, 1e4 and 1e5 atoms. An atom of 85Rb has MORE times as many
 INK = {"85": style.OKABE_ITO["vermilion"], "87": style.MUTED}
 NAME = {"85": "⁸⁵Rb", "87": "⁸⁷Rb"}
 GROUND = {"85": (3, 2), "87": (2, 1)}                              # the upper ground level first, whose lines have the lower frequency
 SHOWN = {"85": "D2 stretched", "87": "D2 clock 2"}                 # the pair whose plan stands in the figures
 SAID = {"control": "control", "probe": "probe", "dark-state pump": "pump", "F = 2 repumper": "repumper"}
+
+
+two = lambda x: "%.*f" % (2 if x >= 0.095 else 3 if x >= 0.0095 else 4, x)          # two significant digits
 
 
 def load(*names):
@@ -327,6 +333,72 @@ def leftover_figure(d):
 
 
 # the numbers of the pages -------------------------------------------------------------------------------------------------------------------------
+def vapor_rows(d, isotope, case):
+    """the clouds of a pair under every condition. Those of 87Rb that other chapters hold for the same light come from there, so that a case has one value: the D2 line from chapters 14 and 37 and the clock pair of the D1 line
+    from chapter 34"""
+    root = os.path.dirname(os.path.dirname(HERE))
+    if isotope == "85":
+        return overview.heavy_rows(root).get(case, [])
+    rows = d.get("vapors", {}).get(isotope, {}).get(case, {}).get("rows", [])
+    if isotope == "87" and case.startswith("D2"):
+        name = "D2 stretched, AOMs" if "stretched" in case else "D2 clock, AOMs"
+        return [dict(r, partners=0.0) for r in overview.alike(root)[name].values()] + [dict(r, extinction_dB=None) for r in overview.occupied(root).get(name, {}).values()]
+    if (isotope, case) == ("87", "D1 clock 2"):
+        return [r for r in O.load(os.path.join(os.path.dirname(HERE), "34_cooling_channels", "results"), "toned.json")["87"]["rows"] if r["start"] == "default"]
+    return rows
+
+
+def same_vapor(d, isotope, case):
+    """the clouds of a pair in pure light with the partners that the same vapor gives, in the order of LOADED, or None where one is missing"""
+    rows = {r["partners"]: r for r in vapor_rows(d, isotope, case) if r["extinction_dB"] is None and not r.get("scatter_mG")}
+    wanted = [n * (MORE if isotope == "85" else 1.0) for n in LOADED]
+    found = [next((r for q, r in rows.items() if abs(q - n) <= 0.02 * n), None) for n in wanted]
+    return found if all(found) else None
+
+
+VAPOR = (("87", "D2 stretched"), ("87", "D2 clock 2"), ("85", "D2 stretched"), ("87", "D1 stretched"), ("87", "D1 clock 2"), ("85", "D1 stretched"), ("85", "D1 clock 1"))
+ENDS = {"87": "clock pair", "85": "end pair"}
+
+
+def isotopes_figure(d):
+    shown = [(iso, case, same_vapor(d, iso, case)) for iso, case in VAPOR]
+    shown = [q for q in shown if q[2]]
+    fig, axes = style.figure("two", 7.2, ncols=3, gridspec_kw=dict(width_ratios=(1, 1, 0.95)))
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.235, top=0.90, wspace=0.10)
+    x = np.arange(3)
+    for ax, line in zip(axes, ("D2", "D1")):
+        for iso, case, rows in shown:
+            if case.startswith(line):
+                pair = "stretched" in case
+                look = dict(color=INK[iso], marker="o" if pair else "s", mfc=INK[iso] if pair else "white", ms=5, lw=style.DATA_PT, ls="-" if pair else style.DASHED)
+                ax.errorbar(x, [r["n_window"] for r in rows], [r["sem_window"] for r in rows], elinewidth=0.8, label="%s, %s" % (NAME[iso], "stretched pair" if pair else ENDS[iso]), gid="as computed", **look)
+        ax.set(yscale="log", xlim=(-0.3, 2.3), ylim=(0.003, 0.12))
+        ax.set_xticks(x, ["one in\na site", "10⁴ or\n2.6 × 10⁴", "10⁵ or\n2.6 × 10⁵"])
+        ax.set_xlabel("atoms of ⁸⁷Rb or of ⁸⁵Rb")
+        ax.legend(loc="upper left", fontsize=style.TICK_PT)
+        ax.text(0.98, 0.03, "%s line" % line, transform=ax.transAxes, ha="right", va="bottom", fontsize=style.TICK_PT)
+    ticks = [0.003, 0.01, 0.03, 0.1]
+    axes[0].set_ylabel("⟨n⟩ from 7 to 10 ms")
+    for ax in axes[:2]:
+        ax.set_yticks(ticks, ["%g" % v for v in ticks] if ax is axes[0] else [""] * 4)
+        ax.yaxis.set_minor_formatter(style.plt.NullFormatter())
+    bx, k = axes[2], 0
+    for line in ("D2", "D1"):
+        for iso in ("87", "85"):
+            own = [q for q in shown if q[0] == iso and q[1].startswith(line)]
+            if own:
+                _, case, rows = min(own, key=lambda q: q[2][1]["n_window"])
+                r = rows[1]
+                bx.barh([k], [(MORE if iso == "85" else 1.0) * (1 - r["lost_10ms"]) * r["P0"]], height=0.62, color=INK[iso], lw=0)
+                bx.text(0.06, k, "%s, %s line" % (NAME[iso], line), va="center", ha="left", color="white", fontsize=style.TICK_PT)
+                k += 1
+    bx.set(xlim=(0, 2.75), ylim=(k - 0.45, -0.55), xlabel="atoms in n = 0 for each\natom of ⁸⁷Rb that is loaded")
+    bx.set_yticks([])
+    for ax, letter in zip(axes, "abc"):
+        style.panel(ax, letter, x=0.0, y=1.02)
+    figures.save(fig, IMAGES, "fig5_isotopes", path("vapors"))
+
+
 def page_values(d):
     from core import polarizability as PZ, trap
     v = {"split_" + iso: "%.2f" % (1e-3 * splitting(d, iso)) for iso in ("85", "87")}
@@ -383,6 +455,25 @@ def page_values(d):
         for case, c in q.items():
             key = "%s_%s" % ("stretched" if "stretched" in case else "clock", iso)
             v.update({"rise_cloud_" + key: "%.0f ± %.0f" % (100 * c["rise"], np.ceil(100 * c["rise_error"])), "rise_estimate_" + key: "%.0f" % (100 * (c["estimate"][1] / c["estimate"][0] - 1))})
+    if "collisions" in d:                                         # one partner in a site: the collisions in a second, the quanta of one, and how much less the cloud of 85Rb from the same vapor is heated
+        c = d["collisions"]
+        heat = {iso: q["per_ms"] * q["mean_quanta"] for iso, q in c.items()}
+        v.update({"met_" + iso: "%.1f" % (1e3 * q["per_ms"]) for iso, q in c.items()}, **{"quanta_" + iso: "%.1f" % q["mean_quanta"] for iso, q in c.items()}, heat_partner="%.0f" % (heat["87"] / heat["85"]),
+                 heat_vapor="%.1f" % (heat["87"] / heat["85"] / MORE), more="%.1f" % MORE)
+    dense = next((rows[2] for rows in [same_vapor(d, "85", "D1 stretched") if "vapors" in d else None] if rows), None)
+    if dense:                                                      # an atom out of the sublevel of the probe stands for one in F = 3, an upper limit. Of two atoms either one may be there
+        v.update(upper_85="%d" % np.ceil(100 * (1 - dense["home"])), exchange=pages.plain(100 * 1e-11 * 1e12 * d["collisions"]["85"]["density_um3"] * dense["partners"] * 2 * (1 - dense["home"]) * 0.01))
+    if "vapors" in d:                                              # sv_ISOTOPE_PAIR_CLOUD: <n> of the clouds of LOADED, and the atoms in n = 0 for each atom of 87Rb that is loaded
+        tag = {"D2 stretched": "d2s", "D2 clock 2": "d2c", "D1 stretched": "d1s", "D1 clock 2": "d1c", "D1 clock 1": "d1e"}
+        for iso, case in VAPOR:
+            rows = same_vapor(d, iso, case)
+            if rows:
+                v.update({"sv_%s_%s_%s" % (iso, tag[case], k): two(r["n_window"]) for k, r in zip(("one", "4", "5"), rows)}, **{"cold_%s_%s" % (iso, tag[case]): "%.1f" % ((MORE if iso == "85" else 1.0) * (1 - rows[1]["lost_10ms"]) * rows[1]["P0"])})
+            for r in vapor_rows(d, iso, case):
+                if r["extinction_dB"] in (20.0, 10.0) or r.get("scatter_mG") == 10.0:
+                    v["sv_%s_%s_%s" % (iso, tag[case], "%gdB" % r["extinction_dB"] if r["extinction_dB"] else "%gmG" % r["scatter_mG"])] = two(r["n_window"])
+    for (iso, case), mG in overview.borne_with_aoms(os.path.dirname(os.path.dirname(HERE))).items():          # borne_ISOTOPE_PAIR: the error of the field (mG) at which the estimate rises by half
+        v["borne_%s_%s" % (iso, {"D2 stretched": "d2s", "D2 clock 2": "d2c", "D1 stretched": "d1s", "D1 clock 2": "d1c", "D1 clock 1": "d1e"}[case])] = "%.0f" % mG
     q = d["leftover"]["87"]
     good = [np.array(c["n"]["0"])[[q["offsets_MHz"].index(f) for f in (-100, 100)]] / c["alone"] for c in q["cases"].values()]
     v.update(leftover_good="%.0f" % np.ceil(100 * np.max(np.abs(np.array(good) - 1))))
@@ -404,17 +495,35 @@ def tones_block(d, isotope, line):
     return rows
 
 
+def settings_block(d):
+    """Table A33.4: the settings of every pair of VAPOR for one atom in a site in pure light"""
+    minus, rows = lambda s: s.replace("-", "−"), {}
+    for iso, case in VAPOR:
+        q = next((r for r in d.get("alike", {}).get(iso, {}).get(case, {}).get("rows", []) if r["extinction_dB"] is None and not r["partners"] and not r.get("scatter_mG")), None)
+        if q:
+            rows[iso, case] = q["x"]
+    line = lambda name, f: "| %s | %s |" % (name, " | ".join(minus(f(x)) for x in rows.values()))
+    off = lambda x: 10 ** x[10] < 0.5                              # MHz, a tone that shifts the pair by less than a kilohertz
+    return "\n".join(["| Setting | %s |" % " | ".join("%s, %s, %s" % (NAME[iso], case.split()[0], "stretched" if "stretched" in case else ENDS[iso].split()[0]) for iso, case in rows), "|---" * (1 + len(rows)) + "|",
+                      line("magnetic field B (G)", lambda x: "%.1f" % x[4]), line("detuning of the pair Δ/2π (MHz)", lambda x: "%.0f" % 10 ** x[0]), line("probe ratio Ω_p/Ω_c", lambda x: "%.3f" % 10 ** x[1]),
+                      line("offset of the narrow resonance ε/2π (kHz)", lambda x: "%+.0f" % x[2]), line("two-photon detuning δ_eff/2π (kHz)", lambda x: "%+.0f" % x[3]), line("detuning of the pump (MHz)", lambda x: "%+.0f" % x[5]),
+                      line("its reduced Rabi frequency (MHz)", lambda x: "%.1f" % 10 ** x[6]), line("detuning of the repumper (MHz)", lambda x: "%+.0f" % x[7]), line("its reduced Rabi frequency  (MHz)", lambda x: "%.1f" % 10 ** x[8]),
+                      line("detuning of the shifting tone (MHz)", lambda x: "off" if off(x) else "%+.0f" % x[9]), line("its reduced Rabi frequency   (MHz)", lambda x: "off" if off(x) else "%.0f" % 10 ** x[10])])
+
+
 def page_content():
     d = load(*FILES)
     found = {line: [tones_block(d, iso, line) for iso in ("85", "87") if iso in d.get("plan", {})] for line in ("D1", "D2")}
     blocks = {"tones_" + line: "\n".join(rows[0][:2] + [row for part in rows for row in part[2:]]) for line, rows in found.items() if rows}
+    if "alike" in d:
+        blocks["settings"] = settings_block(d)
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     values = page_values(d)
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values), "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=contents("APPENDIX.md"), **blocks), values),
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
-FIGURES = {"arms": (arms_figure, ("lines", "plan", "vapor")), "layout": (layout_figure, ("lines", "plan")), "power": (power_figure, ("lines", "plan")), "pumps": (pumps_figure, ("vapor",)), "ranking": (ranking_figure, ("vapor", "layouts", "plan")), "leftover": (leftover_figure, ("leftover", "mirrored", "leak"))}
+FIGURES = {"isotopes": (isotopes_figure, ("vapors",)), "arms": (arms_figure, ("lines", "plan", "vapor")), "layout": (layout_figure, ("lines", "plan")), "power": (power_figure, ("lines", "plan")), "pumps": (pumps_figure, ("vapor",)), "ranking": (ranking_figure, ("vapor", "layouts", "plan")), "leftover": (leftover_figure, ("leftover", "mirrored", "leak"))}
 
 if __name__ == "__main__":
     d = load(*FILES)

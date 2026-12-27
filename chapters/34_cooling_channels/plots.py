@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import numpy as np                                                 # noqa: E402
 import config                                                      # noqa: E402
-from core import constants as C, curves, figures, free as F, motion as MO, narrow, optimize as O, pages, structure, style, trap              # noqa: E402
+from core import constants as C, curves, figures, free as F, motion as MO, narrow, optimize as O, overview, pages, structure, style, trap              # noqa: E402
 
 CHAPTER, ROOT = 34, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
@@ -34,7 +34,15 @@ MARK = {1: "o", 2: "s", 3: "^"}
 
 
 def load(*names):
-    return {n: O.load(RESULTS, n + ".json") for n in names if os.path.exists(os.path.join(RESULTS, n + ".json"))}
+    d = {n: O.load(RESULTS, n + ".json") for n in names if os.path.exists(os.path.join(RESULTS, n + ".json"))}
+    if "shifting" in d:                                            # one value for one case: the clouds of chapter 14 without the further tone, and for the stretched pair of the D1 line with it those of chapter 33. On the D2 line the tone ends off
+        common, toned = overview.alike(os.path.dirname(ROOT)), overview.toned_rows(os.path.dirname(ROOT))
+        for case, name in (("D1 F'2 one", "D1 clock, AOMs"), ("D1 stretched one", "D1 stretched, AOMs"), ("D2 F'2 one", "D2 clock, AOMs"), ("D2 stretched one", "D2 stretched, AOMs")):
+            bare = common.get(name, {}).get(None)
+            for key, r in (("alone, no further tone", bare), ("alone, shifting tone", toned.get(name, {}).get((None, 0.0)) if case.startswith("D1") else bare)):
+                if case in d["shifting"]["87"] and r:
+                    d["shifting"]["87"][case][key]["cloud"].update(n_window=r["n_window"], sem_window=r["sem_window"])
+    return d
 
 
 def path(*names):
@@ -185,11 +193,9 @@ def page_values(d):
     if "shifting" in d:                                                # tone_ with and bare_ without the shifting tone: <n> of the clouds, and of the estimate at 20 dB and with 14 partners, and the mean rates (1/ms)
         for case, q in d["shifting"]["87"].items():
             key = "%s_%s" % (case.split()[0].lower(), "clock" if "F'2" in case else "stretched")
-            alike = {r["name"]: r["n_window"] for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["extinction_dB"] is None}
             for word, name in (("bare", "no further tone"), ("tone", "shifting tone")):
                 v.update({"%s_%s" % (word, key): two(q["alone, " + name]["cloud"]["n_window"]), "%s_%s_20" % (word, key): two(q["impure, " + name]["n"]), "%s_%s_dense" % (word, key): two(q["dense, " + name]["n"]),
                           "%s_%s_cooling" % (word, key): "%.0f" % q["alone, " + name]["rates"]["mean_cooling"], "%s_%s_heating" % (word, key): two(q["alone, " + name]["rates"]["mean_heating"])})
-            v["bare_" + key] = two(alike["%s, AOMs" % key.replace("d1", "D1").replace("d2", "D2").replace("_", " ")])          # the value of chapter 14, which every page quotes
     if "toned" in d:                                                   # the clock pair with the tone under the conditions of the study: its purity, a field that scatters by 100 mG, the start and the partners in a site
         for r in d["toned"]["87"]["rows"]:
             key = "few" if r["partners"] and r["partners"] < 5 else "many" if r["partners"] else "100mG" if r["scatter_mG"] else r["start"] if r["start"] != "default" else "pure" if r["extinction_dB"] is None else "%g" % r["extinction_dB"]

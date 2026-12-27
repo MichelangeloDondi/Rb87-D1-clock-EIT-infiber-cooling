@@ -523,7 +523,8 @@ class CoherentModel(Model):
         unit = lambda r, c: np.outer(np.eye(n)[r], np.eye(n)[c])
         decay = {e: [(g, q, abs(S.A[q][ie[e], ix[g]]) ** 2) for g in states for q in (-1, 0, 1)
                      if abs(S.A[q][ie[e], ix[g]]) > 1e-12] for e in excited}
-        emit = lambda q, e, F: [(g, np.conj(S.A[q][ie[e], ix[g]])) for g in states if g[0] == F and abs(S.A[q][ie[e], ix[g]]) > 1e-12]
+        emitted = {q: np.where(np.abs(S.A[q]) > 1e-12, np.conj(S.A[q]), 0.0).T for q in (-1, 0, 1)}          # from the excited sublevels (columns) into the ground ones (rows) with the polarization q
+        ground = {F: [ix[g] for g in states if g[0] == F] for F in (1, 2)}
         kind = lambda q: "pi" if q == 0 else "sigma"
         jumps = {}                                                         # kernel -> the internal operators of its jumps
         eliminated = {}                                                    # (tone, excited sublevel, ground hyperfine level) -> couplings
@@ -561,12 +562,14 @@ class CoherentModel(Model):
                 else:
                     kernel.extend(np.sqrt(G * b) * abs(a) * unit(ix[g2], i) for i, a in zip(idx, amp))
         for (j, F, Fe), lst in scattered.items():                         # one jump per polarization and final hyperfine level
+            amps = np.zeros((len(excited), n), complex)
+            for e, idx, amp in lst:
+                amps[ie[e], idx] += amp
             for q in (-1, 0, 1):
+                every = np.sqrt(G) * emitted[q] @ amps
                 for F2 in (1, 2):
                     J = np.zeros((n, n), complex)
-                    for e, idx, amp in lst:
-                        for g2, c in emit(q, e, F2):
-                            J[ix[g2], idx] += np.sqrt(G) * c * amp
+                    J[ground[F2]] = every[ground[F2]]
                     if np.abs(J).max() > 0:
                         jumps.setdefault(kix[(tones[j].direction, kind(q))], []).append(J)
         for g, R, moved, to, direction in self.other_line(tones):          # the tones on the other line of the doublet, as in Model.build
@@ -584,11 +587,8 @@ class CoherentModel(Model):
             for Fe in sorted({together(e) for e in excited}):
                 for q in (-1, 0, 1):
                     for F2 in (1, 2):
-                        J = np.zeros((n, n), complex)
-                        for e in excited:
-                            if together(e) == Fe:
-                                for g2, c in emit(q, e, F2):
-                                    J[ix[g2], ng + ie[e]] = np.sqrt(G) * c
+                        J, named = np.zeros((n, n), complex), [ie[e] for e in excited if together(e) == Fe]
+                        J[np.ix_(ground[F2], [ng + k for k in named])] = np.sqrt(G) * emitted[q][np.ix_(ground[F2], named)]
                         if np.abs(J).max() > 0:
                             jumps.setdefault(kix[(0, kind(q))], []).append(J)
         H = H + np.kron(shift, IN)

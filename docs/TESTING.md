@@ -55,7 +55,7 @@ At this optimum both programs give the stationary value <!--v:ex_minimal-->8.4 Ã
 
 ![The values of second calculations against those of the study, and the model over the measured values of eight published quantities](../images/tests.png)
 
-*__Fig. 4. Two kinds of tests.__ (a) Every value that a second program computed, against that of the study. The band is 20 percent wide on each side. (b) The model over the measurement for eight published quantities. The blue bars hold the range of the model where the paper leaves a parameter open, and the gray boxes the error of the measurement where it is stated.*
+*__Fig. 4. Two kinds of tests.__ (a) Every value that a second program computed, against that of the study. The band is 20 percent wide on each side. (b) The model over the measurement for eight published quantities. The blue bars hold the range of the model where the paper leaves a parameter open, for the cubic lattice its standard error, and the gray boxes the error of the measurement where it is stated.*
 
 The second programs share no more than the measured constants with the study, or take one step in another way:
 

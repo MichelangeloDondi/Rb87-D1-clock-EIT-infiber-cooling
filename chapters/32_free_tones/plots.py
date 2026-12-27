@@ -42,10 +42,15 @@ LINE = {"clock": "-", "stretched": style.DASHED}
 PAIR = {"clock": {"87": "|1,−1⟩, |2,+1⟩", "85": "|2,−2⟩, |3,0⟩"}, "stretched": {"87": "|1,+1⟩, |2,+1⟩", "85": "|2,+2⟩, |3,+2⟩"}}
 
 
-def cases(d, isotope="87"):
-    """{(line, kind): the rows of the clouds} of an isotope"""
+def cases(d, isotope="87", own=False):
+    """{(line, kind): the rows of the clouds} of an isotope. For 87Rb in a steady field a row is that of the common search of chapter 14 with the same tones where its estimate is lower, unless own asks for this chapter alone"""
     q = d.get("clouds", {}).get(isotope, {})
-    return {(c.split()[0], "stretched" if "stretched" in c else "clock"): rows for c, rows in sorted(q.items())}
+    out = {(c.split()[0], "stretched" if "stretched" in c else "clock"): rows for c, rows in sorted(q.items())}
+    if own or isotope != "87":
+        return out
+    common = overview.alike(os.path.dirname(ROOT))
+    other = lambda key, r: common.get("%s %s, AOMs" % key, {}).get(r["extinction_dB"]) if (r["start"], r["scatter_mG"]) == ("default", 0.0) else None
+    return {key: [overview.better(r, o) if o and len(o["y"]) == len(r["x"]) else r for r in rows for o in [other(key, r)]] for key, rows in out.items()}
 
 
 def row(rows, start="default", dB=None, mG=0.0):
@@ -83,7 +88,7 @@ def modulators(isotope, line, kind):
 
 def clouds_figure(d):
     """<n> of every pair in both lights, in pure light and at 20 dB"""
-    rows = [(iso, line, kind, r) for iso in ("87", "85") for (line, kind), r in sorted(cases(d, iso).items(), key=lambda q: (q[0][0] == "D1", q[0][1]))]
+    rows = [(iso, line, kind, r) for iso in ("87",) for (line, kind), r in sorted(cases(d, iso).items(), key=lambda q: (q[0][0] == "D1", q[0][1]))]
     fig, ax = style.figure("two", 1.9 + 0.95 * len(rows))
     fig.subplots_adjust(left=0.31, right=0.985, bottom=1.25 / (1.9 + 0.95 * len(rows)), top=1 - 0.75 / (1.9 + 0.95 * len(rows)))
     for i, (iso, line, kind, r) in enumerate(rows):
@@ -123,7 +128,7 @@ def freed(d):
 
 def steps(d):
     """the rows of the freedoms, the last one with the larger cloud of the stage clouds when its settings are the same"""
-    rows, clock = [dict(r) for r in freed(d)["rows"]], cases(d).get(("D2", "clock"))
+    rows, clock = [dict(r) for r in freed(d)["rows"]], cases(d, own=True).get(("D2", "clock"))
     if rows and clock and np.allclose(rows[-1]["x"], row(clock)["x"]):
         rows[-1].update({k: row(clock)[k] for k in ("n_window", "sem_window")})
     return rows
@@ -187,7 +192,7 @@ COLOR = dict({n: style.COLOR[n] for n in list(TONES)[:4]}, **{"every tone": styl
 
 def powers_figure(d):
     """<n> against the power of each tone, the others held: lines for the estimate, scaled to the cloud at the settings, points for the clouds, and dotted lines for the probe set again to its best frequency"""
-    shown = [(case, q, row(cases(d)["D2", "stretched" if "stretched" in case else "clock"])) for case, q in sorted(d["powers"].items())] + [(case, q, q["cloud"]) for case, q in d.get("other", {}).items()]
+    shown = [(case, q, row(cases(d, own=True)["D2", "stretched" if "stretched" in case else "clock"])) for case, q in sorted(d["powers"].items())] + [(case, q, q["cloud"]) for case, q in d.get("other", {}).items()]
     shown.sort(key=lambda s: ("stretched" in s[0], -int(s[0][-1]) if s[0][-1].isdigit() else 0))
     fig, axs = style.figure("two", 6.8, ncols=len(shown), sharey=True)
     fig.subplots_adjust(left=0.085, right=0.985, bottom=0.16, top=0.80, wspace=0.06)
@@ -223,7 +228,7 @@ def estimate_figure(d):
     fig, ax = style.figure("one", 8.0)
     fig.subplots_adjust(left=0.17, right=0.97, bottom=0.14, top=0.97)
     for iso, mfc in (("87", None), ("85", "white")):
-        for (line, kind), rows in cases(d, iso).items():
+        for (line, kind), rows in cases(d, iso, own=True).items():
             ax.errorbar([r["estimate"] for r in rows], [r["n_window"] for r in rows], [r["sem_window"] for r in rows], color=INK[line], marker=MARKER[kind], mfc=mfc or INK[line], ms=4.4, ls="none", elinewidth=0.9,
                         label="%sRb, %s, %s pair" % ("⁸⁷" if iso == "87" else "⁸⁵", line, kind if iso == "87" or kind == "stretched" else "end"))
     x = np.array([0.003, 0.3])
@@ -281,7 +286,8 @@ def page_values(d):
             old = modulators(iso, line, kind)
             if old:
                 v.update({"old_" + k: two(old[0]), "gain_" + k: "%.1f" % (old[0] / now["n_window"]), "old20_" + k: two(old[2])})
-    v["own_pair_10"] = two(overview.alike(os.path.dirname(ROOT))["D2 stretched, EOM"][10.0]["n_window"])         # the stretched pair in the light of one laser with its modulators, with settings optimized for 10 dB
+    alike = overview.alike(os.path.dirname(ROOT))                  # the stretched pair in the light of one laser with its modulators, with settings optimized for 10 dB, and in free tones with the weak fifth one
+    v.update(own_pair_10=two(alike["D2 stretched, EOM"][10.0]["n_window"]), **{"lined_%.0f" % dB: two(alike["D2 stretched, AOMs"][dB]["n_window"]) for dB in (20.0, 10.0)})
     for head, q in (("", freed(d)), ("now_", d.get("freedoms", {}))):
         for k, r in zip(("lines", "lines_no_repumper", "lines_four"), q.get("lines", [])):
             v.update({head + k: two(r["n_window"]), "pm_" + head + k: pages.pm(r["n_window"], r["sem_window"])})
@@ -303,7 +309,7 @@ def page_values(d):
         v.update(ratio_low="%.2f" % np.quantile(ratio, 0.1), ratio_high="%.2f" % np.quantile(ratio, 0.9), ratio_mid="%.2f" % np.median(ratio), ratio_count="%d" % len(ratio))
     for case, q in d.get("powers", {}).items():
         kind = "stretched" if "stretched" in case else "clock"
-        base = row(cases(d)["D2", kind])["n_window"]
+        base = row(cases(d, own=True)["D2", kind])["n_window"]
         for r in q["clouds"]:
             v["power_%s_%s_%g" % (kind, r["tone"].replace("F = 2 ", "").replace("dark-state ", "").replace(" ", "_"), 100 * r["factor"])] = two(r["n_window"])
         v.update({"highest_" + kind: two(max(r["n_window"] for r in q["clouds"])), **moved(q, kind)})
@@ -317,7 +323,7 @@ def page_values(d):
         if "detuned" in q:
             error = min(z for z in tolerance(q["detuned_kHz"], q["detuned"]) if z is not None)
             v.update({"detuned_" + kind: "%.0f" % error, "path_speed_" + kind: "%.1f" % (error * C.D2["wavelength_nm"] * 1e-3)})         # lambda times the error
-            v["field_error_" + kind] = two(error / abs(slope_kHz_per_G(kind, row(cases(d)["D2", kind])["x"][4])))
+            v["field_error_" + kind] = two(error / abs(slope_kHz_per_G(kind, row(cases(d, own=True)["D2", kind])["x"][4])))
     today = next(r["n_window"] for r in O.load(os.path.join(ROOT, "16_light_powers", "results"), "returned.json")["rows"] if (r["name"], r["R"], r["held"]) == ("D2 clock, EOM", 0.15, False))
     if "D2" in {line for line, _ in cases(d)}:
         v.update(returned_today=two(today), returned_factor="%.1f" % (today / row(cases(d)["D2", "clock"])["n_window"]))
@@ -348,7 +354,7 @@ def settings_block(d, isotope):
 
 def page_content():
     d = load(*FILES)
-    values, blocks = page_values(d), {"settings_%s" % iso: settings_block(d, iso) for iso in ("87", "85") if cases(d, iso)}
+    values, blocks = page_values(d), {"settings_87": settings_block(d, "87")}
     contents = lambda page: pages.contents_block(os.path.join(HERE, page))
     return pages.restrict(HERE, {"README.md": (dict(nav=pages.nav_block(HERE, "README.md")), values),
                                  "APPENDIX.md": (dict(nav=pages.nav_block(HERE, "APPENDIX.md"), contents=contents("APPENDIX.md"), **blocks), values),

@@ -50,10 +50,10 @@ A round of the search evaluates the two neighbors of every setting that moves, a
 
 ## E. The common search
 
-In Fig. 14.6 every setting of the tones and of the field moves, eight or nine for each configuration, and the returned fraction stays at its limit. The search lowers the fast estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate). It starts from the settings that chapters 17, 28, 32 and 38 found in pure and in impure light and from those that it finds at the other ratios, and it passes twice through the four ratios.
+In Fig. 14.6 every setting of the tones and of the field moves, eight to eleven for each configuration, and the returned fraction stays at its limit. The search lowers the fast estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate). It starts from the settings that chapters 17, 28, 32 and 38 found in pure and in impure light and from those that it finds at the other ratios, and it passes twice through the four ratios. A last search on the D2 line starts from the settings that chapters 24 and 33 found for the same conditions.
 
 Twelve moving clouds of 1100 atoms then give ⟨n⟩ at the settings found, six for each of the two phases of the ellipse, and their spread gives its error.
 
-For sites with several atoms the estimate and the clouds hold the collisions of [chapter 23](../23_density/README.md). The partners of an atom keep their radial temperature of 200 µK. The search starts again for 1.4 and for 14 partners, the numbers in clouds of 10⁴ and of 10⁵ atoms with the length of the molasses. Eight clouds with 24 axial levels give ⟨n⟩ for each of them, since a collision can give several quanta.
+For sites with several atoms the estimate and the clouds hold the collisions of [chapter 23](../23_density/README.md). The partners of an atom keep their radial temperature of 200 µK. The search starts again for 1.4 and for 14 partners, as in clouds of 10⁴ and of 10⁵ atoms. Eight clouds with 24 axial levels give ⟨n⟩ for each of them, since a collision can give several quanta.
 
-The module [`core/optima.py`](../../core/optima.py) holds the nine configurations. Chapters 25, 26 and 28 use it for the lattices and the numbers of atoms that they compare.
+The module [`core/optima.py`](../../core/optima.py) holds the nine configurations, which chapters 25, 26 and 28 use as well.

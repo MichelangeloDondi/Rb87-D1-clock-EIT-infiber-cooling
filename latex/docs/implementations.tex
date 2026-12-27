@@ -12,15 +12,15 @@ The scheme of this study can be built in several ways. This page goes through th
   \caption{\pagefig{1}{fig:docs:implementations:1}\textbf{Ways to build the setup.} $\langle n\rangle$ of the moving cloud between 7 and 10~ms from 200/30~$\mu K$, in pure light and at extinction ratios of 20 and 10~dB, with settings optimized for each. Each row names what it adds to the design to build now.}
 \end{figure}
 
-The first row is the design to build now, with its light optimized again. It takes the 780~nm laser of the laboratory, one electro-optic modulator (EOM), one acousto-optic modulator (AOM) and one pair of coils. Every further row can be added later, since the fiber, the lattice and the detection stay the same.
+The first row has the parts of the design to build now, with its light optimized again and the AOM at 134~MHz. It takes the 780~nm laser of the laboratory, one electro-optic modulator (EOM), one acousto-optic modulator (AOM) and one pair of coils. The fiber, the lattice and the detection stay the same in every row.
 
-The cheapest additions come first. Wave plates give the lattice circular light, and a second pair of coils gives the stretched pair its field. Four more AOMs free every tone and make the returned light unnecessary. A second laser for Raman pulses gives the thermometry, and the same pulses lower $\langle n\rangle$ further.
+Wave plates give the lattice circular light, and a second pair of coils gives the stretched pair its field. Six AOMs in place of the EOM free every tone and need no returned light. A second laser for Raman pulses reads $\langle n\rangle$ and lowers it further.
 
 \section{The light}\label{docs:implementations:the-light}
 
 One laser with an EOM and an AOM makes all the tones of the design (\hyperref[docs:modulators]{modulators}). The probe is a sideband that returns through the fiber, so that the coupling of the returned light decides the result (\hyperref[chapters:16_light_powers]{chapter 16}).
 
-AOMs alone make the same tones from this laser, each with its own power and frequency (\hyperref[chapters:33_aom_light]{chapter 33}). One of them works in the gigahertz range. An EOM in one arm can take its place and serves both isotopes. Both ways take five radio-frequency sources with a common clock (\hyperref[chapters:33_aom_light:noise]{chapter 33}).
+AOMs alone give each tone its own power and frequency (\hyperref[chapters:33_aom_light]{chapter 33}). One of them works in the gigahertz range. An EOM in one arm can take its place and serves both isotopes. $^{85}$Rb takes five AOMs for its four tones, and the same vapor gives 2.6 times more of its atoms (\hyperref[chapters:33_aom_light:both-isotopes-from-the-same-vapor]{chapter 33}). Both ways take five radio-frequency sources with a common clock (\hyperref[chapters:33_aom_light:noise]{chapter 33}).
 
 A laser at 795~nm gives the D1 line. The dark state scatters less there, so that one probe cools 12 times more atoms (\hyperref[chapters:26_optical_depth]{chapter 26}). One more tone far from resonance then brings the clock pair to 0.0049 (\hyperref[chapters:34_cooling_channels:a-tone-that-shifts-the-two-sublevels]{chapter 34}).
 
@@ -28,7 +28,7 @@ Raman pulses take a second laser at 781.25~nm, about 500~GHz from the D2 line, o
 
 \section{The lattice}\label{docs:implementations:the-lattice}
 
-The lattice at 1064~nm uses strong and cheap lasers and scatters 1.9 photons per second. It repels the excited atoms and mixes their sublevels, which a field of about 10~G undoes (\hyperref[chapters:28_lattice_map]{chapter 28}). Circular light removes the mixing and the light shift of the clock pair (\hyperref[chapters:39_circular_lattice]{chapter 39}). Of all changes to the lattice this one takes the fewest parts.
+The lattice at 1064~nm uses strong and cheap lasers and scatters 1.9 photons per second. It repels the excited atoms and mixes their sublevels, which a field of about 10~G undoes (\hyperref[chapters:28_lattice_map]{chapter 28}). Circular light removes the mixing and the light shift of the clock pair (\hyperref[chapters:39_circular_lattice]{chapter 39}).
 
 \begin{figure}[tbp]
   \centering

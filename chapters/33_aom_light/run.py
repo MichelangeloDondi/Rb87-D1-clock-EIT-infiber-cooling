@@ -11,6 +11,14 @@
     python run.py leak       results/leak.json       for the same pairs the estimate when light of the laser itself, at its reference line, reaches the fiber
     python run.py clouds     results/clouds.json     clouds with and without this light, which test the estimate
     python run.py guarded    results/guarded.json    the layout whose laser stands where this light hardly matters
+    python run.py collisions results/collisions.json the collisions of an atom with one partner in its site for both isotopes, and the axial levels after one
+    python run.py alike      results/alike.json      every pair of both isotopes on both lines with four free tones and the shifting tone of chapter 34, each searched from the same kinds of starts: in pure
+                                                     light, at 20 and 10 dB, and with the partners that the same vapor gives each isotope
+    python run.py scattered  the same pairs in a field that scatters by 10 mG from run to run, searched from the settings of alike and added to its rows
+    python run.py followed   the same pairs at 10 dB from their settings at 20 dB, through ratios between the two
+    python run.py lined      the stretched pair of 85Rb on the D2 line in impure light with a weak line as its fifth tone
+    python run.py fields     results/fields.json     the estimate of the same pairs when the field errs and every tone stays
+    python run.py vapors     results/vapors.json     the moving clouds of the best pairs of alike.json
     python run.py headline   results/headline.json   the cloud of chapter 32 that these tones cool, for the first page
 
 The isotope is a value of config.py, set here before core is loaded: RUN_ISOTOPE = 85 or 87 (default). Without a stage every stage runs for both isotopes. The stages leftover, mirrored and leak take ten minutes on ten
@@ -38,10 +46,24 @@ SCHEMES = {"clock 2": F.clock(2), "clock 1": F.clock(1), "stretched": F.stretche
 LEVEL = {"control": 2, "F = 2 repumper": 2, "probe": 1, "dark-state pump": 1}          # the ground level of the line of each tone, by its label
 
 
+PAIRS = ("D2 stretched", "D2 clock 2", "D2 clock 1", "D1 stretched", "D1 clock 2", "D1 clock 1")
+
+
 def save(name, out):
     """writes the part of this isotope into results/NAME beside that of the other"""
     before = O.load(RESULTS, name) if os.path.exists(os.path.join(RESULTS, name)) else {}
     O.save(RESULTS, name, {**before, ISOTOPE: out})
+
+
+def rows_of():
+    """{pair: rows with its settings of the four tones for one atom in a site, that of pure light first}: those of the stage alike, or of chapter 32 where alike has not run"""
+    out = {case: rows for case, rows in O.load(TONES, "conditions.json")[ISOTOPE].items()}
+    for case in PAIRS:
+        path = "alike_%s_%s.json" % (ISOTOPE, case.replace(" ", "_"))
+        found = O.load(RESULTS, path)["rows"] if os.path.exists(os.path.join(RESULTS, path)) else (O.load(RESULTS, "alike.json").get(ISOTOPE, {}).get(case, {}).get("rows", []) if os.path.exists(os.path.join(RESULTS, "alike.json")) else [])
+        if found:
+            out[case] = [dict(start="default", extinction_dB=r["extinction_dB"], scatter_mG=r.get("scatter_mG", 0.0), x=r["x"][:9]) for r in found if not r["partners"]]
+    return out
 
 
 FRAME_MHZ = {"85": {"D1": 0.0, "D2": 0.0}, "87": {"D1": 77.583, "D2": 78.095}}          # the center of the line of the isotope from that of 85Rb (D. A. Steck)
@@ -100,9 +122,9 @@ SIDE = {"control": "lower", "F = 2 repumper": "lower", "probe": "upper", "dark-s
 
 
 def tones():
-    """the frequencies, from the center of the line of 85Rb, and the powers of the tones of every pair of chapter 32 for the conditions with the same pair: the three starts, 20 and 10 dB and a field that scatters"""
+    """the frequencies, from the center of the line of 85Rb, and the powers of the four tones of every pair (rows_of) in pure light, at 20 and 10 dB and in a field that scatters"""
     out = {}
-    for case, rows in O.load(TONES, "conditions.json")[ISOTOPE].items():
+    for case, rows in rows_of().items():
         line, name = case.split(" ", 1)
         out[case] = []
         for r in rows:
@@ -193,7 +215,7 @@ def leak():
     closed = max((f for (g, e), f in aom.lines("D2").items() if g == 2 + F.K and len(e) == 1))          # from the center of the line of the isotope
     scan = [int(f) for f in range(*AROUND_MHZ[ISOTOPE], 4)]
     with Pool(WORKERS) as pool:
-        for case, rows in O.load(TONES, "conditions.json")[ISOTOPE].items():
+        for case, rows in rows_of().items():
             line, name = case.split(" ", 1)
             if line != "D2" or case not in plans:
                 continue
@@ -226,7 +248,7 @@ def clouds():
     """the clouds of each pair of the D2 line with the four tones alone and with light of the laser at SHARE of the control beside them, on the same atoms, in the polarization and the direction that raise the estimate most"""
     plans, out, jobs = O.load(RESULTS, "plan.json")[ISOTOPE], {}, []
     with Pool(WORKERS) as pool:
-        for case, rows in O.load(TONES, "conditions.json")[ISOTOPE].items():
+        for case, rows in rows_of().items():
             line, name = case.split(" ", 1)
             if line != "D2" or case not in plans:
                 continue
@@ -288,7 +310,7 @@ def leftover():
     q, out = aom.lines("D2"), {}
     splitting = q[1 + F.K, (1 + F.K,)] - q[2 + F.K, (1 + F.K,)]
     with Pool(WORKERS) as pool:
-        for case, rows in O.load(TONES, "conditions.json")[ISOTOPE].items():
+        for case, rows in rows_of().items():
             line, name = case.split(" ", 1)
             if line != "D2":
                 continue
@@ -322,7 +344,7 @@ def _mirrored(job):
 def mirrored():
     out = {}
     with Pool(WORKERS) as pool:
-        for case, rows in O.load(TONES, "conditions.json")[ISOTOPE].items():
+        for case, rows in rows_of().items():
             line, name = case.split(" ", 1)
             if line != "D2":
                 continue
@@ -335,16 +357,297 @@ def mirrored():
     save("mirrored.json", dict(shares=SENT_BACK, phases=PHASES, cases=out))
 
 
+# both isotopes from the same vapor ---------------------------------------------------------------------------------------------------------------------------
+ABUNDANCE = {"87": 0.2783, "85": 0.7217}                           # of natural rubidium
+MORE = ABUNDANCE["85"] / ABUNDANCE["87"]                                   # atoms of 85Rb for each atom of 87Rb from the same vapor
+PARTNERS = {"87": (1.4, 14.0), "85": (1.4, 14.0, round(1.4 * MORE, 2), round(14.0 * MORE, 1))}          # of an atom in its site: with 1e4 and 1e5 atoms, and for 85Rb also in the clouds that the vapor of these numbers of 87Rb gives
+SHARED_LEVELS = 24                                                 # the axial levels of clouds with partners (chapter 23)
+FIELD_G, BELOW_NEXT = 50.0, {"87": {1: 120.0, 2: 200.0}, "85": {1: 50.0, 2: 95.0}}          # the largest field, and the largest detuning (MHz) of the control on the D2 line, where the next excited hyperfine level lies above (chapter 32)
+OFF, TONES_FAR = [-1500.0, -2.0], ([-600.0, 1.6], [-1500.0, 2.0], [-300.0, 1.3], [-600.0, -2.0])          # the shifting tone without power, and first guesses of its detuning (MHz) and of the logarithm of its Rabi frequency
+DRAWN, DEEP = 192, 5                                               # the random starts of a search, and the starts from which it descends
+
+
+class Workers:
+    """a pool of processes that raises an error when one of them is killed, where multiprocessing.Pool would wait for it without end"""
+
+    def __init__(self, count):
+        from concurrent.futures import ProcessPoolExecutor
+        self.executor, self._processes = ProcessPoolExecutor(count), count
+
+    def map(self, function, jobs, chunksize=1):
+        return list(self.executor.map(function, jobs, chunksize=chunksize))
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.executor.shutdown(cancel_futures=True)
+
+
+def struck(partners):
+    """the collisions of a cold atom with its partners, for the estimate: their number in each us, and the shares of the axial levels after one"""
+    q = O.load(RESULTS, "collisions.json")[ISOTOPE]
+    return (1e-3 * partners * q["per_ms"], tuple(q["after"])) if partners else None
+
+
+def collisions():
+    """the collisions of an atom of the cloud with one partner in a millisecond, and the shares of the axial levels after one of an atom in n = 0"""
+    from core import collisions as CO
+    after, E = CO.quanta(), [20.0, 50.0, 100.0, 200.0, 300.0, 400.0, 600.0, 800.0]
+    out = dict(per_ms=CO.met(), density_um3=CO.met(rounds=0), after=after.tolist(), mean_quanta=float(after @ np.arange(len(after))), energies_uK=E, cross_section_um2=CO.cross_section_um2(np.array(E)).tolist())
+    print(ISOTOPE, {k: v if not isinstance(v, list) else np.round(v[:8], 5).tolist() for k, v in out.items()}, flush=True)
+    save("collisions.json", out)
+
+
+def cases_of():
+    """the conditions of a pair, each with the partners of an atom"""
+    return [(0.0, F.Condition()), (0.0, F.Condition(extinction_dB=20.0)), (0.0, F.Condition(extinction_dB=10.0))] + [(n, F.Condition(struck=struck(n))) for n in PARTNERS[ISOTOPE]]
+
+
+def box(case):
+    """(scheme, line, lower, upper) of the search of a pair"""
+    line, name = case.split(" ", 1)
+    scheme = F.shifted(SCHEMES[name])
+    p = F.FreeProblem(scheme, line)
+    lower, upper = np.array(p.lower, float), np.array(p.upper, float)
+    if line == "D2":
+        upper[0] = np.log10(BELOW_NEXT[ISOTOPE][SCHEMES[name].excited[0]])
+    lower[4], upper[4] = -FIELD_G, FIELD_G
+    return scheme, line, lower, upper
+
+
+def known_settings(case):
+    """the settings that earlier chapters found for this pair of either isotope, with the shifting tone off or at one of its first guesses"""
+    base, there = [], lambda chapter, file: O.load(os.path.join(os.path.dirname(HERE), chapter, "results"), file)
+    for q in there("32_free_tones", "clouds.json").values():
+        base += [r["x"] for r in q.get(case, [])]
+    for q in there("32_free_tones", "searches.json").values():
+        base += [q[case]["x"]] if case in q else []
+    out = [list(x) + OFF for x in base] + [list(x) + t for x in base[:4] for t in TONES_FAR]
+    label = {"clock 2": "F'2", "stretched": "stretched"}.get(case.split(" ", 1)[1])
+    for q in there("34_cooling_channels", "shifting.json").values():
+        out += [r["x"] for r in q.get("%s %s one" % (case.split(" ")[0], label), {}).values() if len(r["x"]) == 11]
+    return out + MORE_STARTS.get(case, [])
+
+
+MORE_STARTS = {"D2 stretched": [[1.38, -1.12, 68.0, -52.0, b, -20.0, -0.86, d, 0.0] + OFF for b in (-50.0, 50.0) for d in (-60.0, 0.0, 60.0)], "D1 stretched": [[1.73, -1.05, -131.5, -144.6, 50.0, -10.5, 0.035, -9.9, 0.026] + OFF]}
+
+
+def drawn(lower, upper, seed):
+    """random starts over the part of the box in which the narrow resonance can meet the sideband"""
+    from scipy.stats import qmc
+    a, b = lower.copy(), upper.copy()
+    a[0], b[0], a[1], b[1], a[2], b[2], a[3], b[3] = 1.3, min(2.2, upper[0]), -1.5, -0.6, -150.0, 250.0, -160.0, 100.0
+    a[5:9], b[5:9] = [-80.0, -1.0, -120.0, -0.6], [80.0, 1.0, 120.0, 1.3]
+    a[9:], b[9:] = [-3000.0, -2.0], [-200.0, 2.2]
+    return (a + qmc.LatinHypercube(len(a), seed=seed).random(DRAWN) * (b - a)).tolist()
+
+
+def alike(only=None):
+    """each pair of PAIRS in turn: a search in pure light that descends from the best of the settings of the earlier chapters and of random ones, then one for every other condition from all the settings found so
+    far, and again until no setting of another condition lowers one of them"""
+    from core.search import descent, evolution
+    for case in [c for c in PAIRS if only in (None, c)]:
+        scheme, line, lower, upper = box(case)
+        steps, tag = np.array(F.FreeProblem(scheme, line).steps, float), "%s_%s" % (ISOTOPE, case.replace(" ", "_"))
+        with Workers(WORKERS) as pool:
+            f = lambda c: (lambda X: np.log(F.estimates(pool, scheme, line, c, [np.asarray(x, float).tolist() for x in X])))
+
+            def down(key, c, x, wide):
+                """a covariance search from x and a descent after it"""
+                def compute():
+                    y, _, _ = evolution(f(c), x, lower, upper, population=wide[0], rounds=wide[1], width=wide[2], seed=len(key), patience=wide[3], tol=5e-3)
+                    v = np.exp(f(c)([y, x]))
+                    z, value, record = descent(f(c), [y, x][int(np.nanargmin(v))], lower, upper, steps, rounds=20)
+                    return dict(x=z.tolist(), n=float(np.exp(value)), first=v.tolist())
+                return keep.unit(UNITS, "alike_%s_%s" % (tag, key), [np.asarray(x, float).tolist(), lower.tolist(), upper.tolist(), repr(c), list(c.struck or ()), wide], compute)
+            conditions, best = cases_of(), []
+            X = [np.clip(x, lower, upper).tolist() for x in known_settings(case) + drawn(lower, upper, 33)]
+            v = keep.unit(UNITS, "alike_%s_starts" % tag, [X], lambda: [None if not np.isfinite(q) else float(q) for q in np.exp(f(conditions[0][1])(X))])
+            order, chosen = sorted((q, k) for k, q in enumerate(v) if q is not None), []
+            for q, k in order:
+                if len(chosen) < DEEP and all(np.max(np.abs(np.subtract(X[k], X[j])) / steps) > 4 for j in chosen):
+                    chosen.append(k)
+            found = [down("pure_%d" % i, conditions[0][1], X[k], (32, 60, 0.05, 15)) for i, k in enumerate(chosen)]
+            print(ISOTOPE, case, "pure light from", [round(v[k], 4) for k in chosen], "to", [round(q["n"], 5) for q in found], flush=True)
+            best.append(min(found, key=lambda q: q["n"]))
+            for number, c in conditions[1:]:
+                key = "%s_%g" % ("pure" if c.extinction_dB is None else "%gdB" % c.extinction_dB, number)
+                mine = np.exp(f(c)([q["x"] for q in found + best]))
+                best.append(down(key, c, (found + best)[int(np.nanargmin(mine))]["x"], (24, 30, 0.04, 10)))
+                print(ISOTOPE, case, key, "%.5f" % best[-1]["n"], np.round(best[-1]["x"], 2).tolist(), flush=True)
+            for turn in range(3):                                      # the settings of one condition as the start of another
+                moved = False
+                for k, (number, c) in enumerate(conditions):
+                    mine = np.exp(f(c)([q["x"] for q in best]))
+                    j = int(np.nanargmin(mine))
+                    if j != k and mine[j] < 0.97 * best[k]["n"]:
+                        q = down("turn%d_%d" % (turn, k), c, best[j]["x"], (24, 20, 0.03, 8))
+                        if q["n"] < best[k]["n"]:
+                            best[k], moved = q, True
+                            print(ISOTOPE, case, "condition %d falls to %.5f from the settings of condition %d" % (k, q["n"], j), flush=True)
+                if not moved:
+                    break
+        bound = lambda x: [n for n, a, lo, hi, s in zip(F.FreeProblem(scheme, line).names, x, lower, upper, steps) if min(a - lo, hi - a) < 0.05 * s]
+        rows = [dict(extinction_dB=c.extinction_dB, partners=number, x=q["x"], n=q["n"], at_bound=bound(q["x"])) for (number, c), q in zip(conditions, best)]
+        for r in rows:
+            print(ISOTOPE, case, r["extinction_dB"], r["partners"], "%.5f" % r["n"], "at a bound: " + ", ".join(r["at_bound"]) if r["at_bound"] else "", flush=True)
+        O.save(RESULTS, "alike_%s.json" % tag, dict(rows=rows, starts=[round(q["n"], 6) for q in found]))
+
+
+SCATTER_MG = 10.0
+
+
+def scattered(only=None):
+    """each pair in a field that scatters from run to run by SCATTER_MG, the same for both isotopes: a search from all the settings of the pair, whose row joins the others of alike"""
+    from core.search import descent
+    for case in [c for c in PAIRS if only in (None, c)]:
+        file, (scheme, line, lower, upper) = "alike_%s_%s.json" % (ISOTOPE, case.replace(" ", "_")), box(case)
+        d, c, steps = O.load(RESULTS, file), F.Condition(scatter_mG=SCATTER_MG), np.array(F.FreeProblem(scheme, line).steps, float)
+        X = [r["x"] for r in d["rows"] if not r.get("scatter_mG") and not r.get("line")]
+        with Workers(WORKERS) as pool:
+            f = lambda points: np.log(F.estimates(pool, scheme, line, c, [np.asarray(x, float).tolist() for x in points]))
+
+            def compute():
+                v = np.exp(f(X))
+                found = [descent(f, X[k], lower, upper, steps, rounds=20) for k in np.argsort(v)[:2]]
+                x, value, _ = min(found, key=lambda q: q[1])
+                return dict(x=x.tolist(), n=float(np.exp(value)), first=v.tolist())
+            q = keep.unit(UNITS, "alike_%s_%s_%gmG" % (ISOTOPE, case.replace(" ", "_"), SCATTER_MG), [X, repr(c)], compute)
+        print(ISOTOPE, case, "%g mG: %.5f" % (SCATTER_MG, q["n"]), np.round(q["x"], 2).tolist(), flush=True)
+        d["rows"] = [r for r in d["rows"] if not r.get("scatter_mG")] + [dict(extinction_dB=None, partners=0.0, scatter_mG=SCATTER_MG, x=q["x"], n=q["n"], at_bound=[])]
+        O.save(RESULTS, file, d)
+
+
+def followed(only=None):
+    """each pair once more at 10 dB, from its settings for 20 dB (core/free.py, follow). The lower one of the two stays in the row of alike"""
+    for case in [c for c in PAIRS if only in (None, c)]:
+        file, (scheme, line, lower, upper) = "alike_%s_%s.json" % (ISOTOPE, case.replace(" ", "_")), box(case)
+        d = O.load(RESULTS, file)
+        first, last = (next(r for r in d["rows"] if r["extinction_dB"] == dB) for dB in (20.0, 10.0))
+        with Workers(WORKERS) as pool:
+            q = F.follow(pool, scheme, line, first["x"], lower, upper, lambda dB, inputs, compute: keep.unit(UNITS, "followed_%s_%s_%g" % (ISOTOPE, case.replace(" ", "_"), dB), inputs, compute))
+        print(ISOTOPE, case, "10 dB: %.5f before, %.5f followed" % (last["n"], q["n"]), flush=True)
+        if q["n"] < last["n"]:
+            last.update(x=q["x"], n=q["n"], at_bound=[])
+            O.save(RESULTS, file, d)
+
+
+def lined(case="D2 stretched"):
+    """the stretched pair of 85Rb on the D2 line in impure light with the weak line of core.free.emptied in place of the shifting tone, which ends without power on this line: the light that chapter 14 gives the same pair of
+    87Rb. A row of alike takes the new settings where the estimate falls"""
+    from core.optima import SOME_LINES
+    from core.search import descent
+    file, (_, line, lower, upper), scheme = "alike_%s_%s.json" % (ISOTOPE, case.replace(" ", "_")), box(case), F.emptied(SCHEMES[case.split(" ", 1)[1]])
+    d, steps = O.load(RESULTS, file), np.array(F.FreeProblem(scheme, line).steps, float)
+    lower[9:], upper[9:] = [-250.0, -3.0], [250.0, 1.0]
+    X = [r["x"][:9] + some for r in d["rows"] if not r["partners"] and not r.get("scatter_mG") for some in SOME_LINES + ([-100.0, 0.0], [100.0, -0.3], [0.0, -3.0])]
+    with Workers(WORKERS) as pool:
+        for r in d["rows"]:
+            if not r["extinction_dB"]:
+                continue
+            c = F.Condition(extinction_dB=r["extinction_dB"])
+            f = lambda points: np.log(F.estimates(pool, scheme, line, c, [np.asarray(x, float).tolist() for x in points]))
+
+            def compute():
+                v = np.exp(f(X))
+                found = [descent(f, X[k], lower, upper, steps, rounds=20) for k in np.argsort(v)[:3]]
+                x, value, _ = min(found, key=lambda q: q[1])
+                return dict(x=x.tolist(), n=float(np.exp(value)), first=v.tolist())
+            q = keep.unit(UNITS, "lined_%s_%s_%g" % (ISOTOPE, case.replace(" ", "_"), r["extinction_dB"]), [X, repr(c)], compute)
+            print(ISOTOPE, case, "%g dB: %.5f before, %.5f with a weak line" % (r["extinction_dB"], r["n"], q["n"]), np.round(q["x"], 2).tolist(), flush=True)
+            if q["n"] < r["n"]:
+                r.update(x=q["x"], n=q["n"], line=True, at_bound=[])
+    O.save(RESULTS, file, d)
+
+
+ERRORS_MG = (2.0, 3.0, 4.0, 5.0, 7.0, 10.0, 15.0, 20.0, 50.0, 100.0, 200.0, 500.0)
+
+
+def _erring(job):
+    from core.level_rates import Estimate
+    case, x, error = job
+    line, name = case.split(" ", 1)
+    try:
+        return min(float(Estimate(F.FreeProblem(F.shifted(SCHEMES[name]), line, field_error_G=1e-3 * error), np.array(x)).mean()), 5.0)
+    except (ValueError, np.linalg.LinAlgError):
+        return 5.0
+
+
+def fields():
+    """the estimate of the pairs of alike at their settings for pure light and a steady field when the field errs and every tone stays, over that in the right field, for the worse sign"""
+    out = O.load(RESULTS, "fields.json") if os.path.exists(os.path.join(RESULTS, "fields.json")) else {}
+    with Pool(WORKERS) as pool:
+        for case in PAIRS:
+            path = "alike_%s_%s.json" % (ISOTOPE, case.replace(" ", "_"))
+            if not os.path.exists(os.path.join(RESULTS, path)):
+                continue
+            x = O.load(RESULTS, path)["rows"][0]["x"]
+            n = pool.map(_erring, [(case, x, 0.0)] + [(case, x, s * e) for e in ERRORS_MG for s in (1, -1)], chunksize=1)
+            rise = np.max(np.reshape(n[1:], (-1, 2)), axis=1) / n[0]
+            out.setdefault(ISOTOPE, {})[case] = dict(errors_mG=ERRORS_MG, rise=rise.tolist())
+            print(ISOTOPE, case, dict(zip(ERRORS_MG, np.round(rise, 2).tolist())), flush=True)
+    O.save(RESULTS, "fields.json", out)
+
+
+VAPOR_CLOUDS, VAPOR_COUNT = dict(D1=12, D2=6), 440                                # the clouds for each condition, and the atoms of each
+
+
+def _vapor(job):
+    from core import ensemble as EN
+    from core.collisions import Partners
+    from core.lattices import Serial
+    case, r, phase, error, k = job
+    line, name = case.split(" ", 1)
+    scheme = F.emptied(SCHEMES[name]) if r.get("line") else F.shifted(SCHEMES[name])
+
+    def compute():
+        p = F.FreeProblem(scheme, line, extinction_dB=r["extinction_dB"], phase_deg=phase, field_error_G=1e-3 * error)
+        if r["partners"]:
+            p.partners = Partners(r["partners"])
+        q = EN.evaluate(p, [r["x"]], VAPOR_COUNT, "same vapor %d" % k, Serial(), state=scheme.probe, numerics=dict(EN.FAST_TENSOR, nodes=28, levels=SHARED_LEVELS if r["partners"] else 16, batch=10 * VAPOR_COUNT))[0]
+        return dict({n: float(q[n]) for n in ("n_window", "sem_window", "n_10ms", "lost_10ms", "P0", "photons")}, home=float(q["ground"]["%d,%+d" % scheme.probe]["pop"]))
+    key = "vapor_%s_%s_%s_%g_%g_%d" % (ISOTOPE, case.replace(" ", "_"), r["extinction_dB"], r["partners"], phase, k) + ("_%.1fmG" % error if error else "")
+    return keep.unit(UNITS, key, [scheme.name, r["x"], r["extinction_dB"], r["partners"], phase, k] + [error] * bool(error), compute)
+
+
+def vapors(only=None):
+    """the moving clouds at every row of alike.json of the pairs named, D2_stretched+D1_clock_1"""
+    names = [n.replace("_", " ") for n in only.replace(" ", "_").split("+")] if only else list(PAIRS)
+    found = {c: O.load(RESULTS, "alike_%s_%s.json" % (ISOTOPE, c.replace(" ", "_")))["rows"] for c in names}
+    errors = lambda r: [s * r["scatter_mG"] for s in (-1.0, 1.0)] if r.get("scatter_mG") else [0.0]          # the two nodes of Gauss and Hermite for a normal distribution
+    jobs = [(c, r, phase, error, k) for c in names for r in found[c] for k in range(VAPOR_CLOUDS[c[:2]]) for phase in ((0.0,) if r["extinction_dB"] is None else (0.0, 180.0)) for error in errors(r)
+            if (r["extinction_dB"] is None and not r.get("scatter_mG")) or k < VAPOR_CLOUDS[c[:2]] // 2]
+    with Workers(WORKERS) as pool:
+        got = pool.map(_vapor, jobs)
+    for c in names:
+        rows = []
+        for r in found[c]:
+            mine = [(j[4], q) for j, q in zip(jobs, got) if j[0] == c and j[1] is r]
+            each = [np.mean([q["n_window"] for k2, q in mine if k2 == k]) for k in sorted({k for k, _ in mine})]          # the two phases of the ellipse, or the two errors of the field, hold the same atoms
+            rows.append(dict(r, n_window=float(np.mean(each)), sem_window=float(np.std(each, ddof=1) / np.sqrt(len(each))), clouds=len(each), **{n: float(np.mean([q[n] for _, q in mine])) for n in ("lost_10ms", "P0", "photons", "home")}))
+            print(ISOTOPE, c, r["extinction_dB"], r["partners"], "%.4f +- %.4f (estimate %.4f), lost %.3f" % (rows[-1]["n_window"], rows[-1]["sem_window"], r["n"], rows[-1]["lost_10ms"]), flush=True)
+        O.save(RESULTS, "vapors_%s_%s.json" % (ISOTOPE, c.replace(" ", "_")), dict(rows=rows))
+
+
+def joined():
+    """the files of the pairs in one for each stage"""
+    for stage in ("alike", "vapors"):
+        out = {iso: {c: O.load(RESULTS, "%s_%s_%s.json" % (stage, iso, c.replace(" ", "_"))) for c in PAIRS if os.path.exists(os.path.join(RESULTS, "%s_%s_%s.json" % (stage, iso, c.replace(" ", "_"))))} for iso in ("87", "85")}
+        O.save(RESULTS, stage + ".json", out)
+
+
 def headline():
     q = O.load(TONES, "headline.json")
-    O.save(RESULTS, "headline.json", dict(q, label="%s, from AOMs", what="D2 line, clock pair, with the tones of acousto-optic modulators alone"))
+    O.save(RESULTS, "headline.json", dict(q, label="%s, from AOMs", what="D2 line, clock pair, with the tones of acousto-optic modulators alone, <n> from 7 to 10 ms"))
 
 
-STAGES = dict(lines=lines, vapor=spectrum, tones=tones, layouts=layouts, plan=plan, leftover=leftover, mirrored=mirrored, leak=leak, clouds=clouds, guarded=guarded, headline=headline)
+STAGES = dict(lines=lines, vapor=spectrum, tones=tones, layouts=layouts, plan=plan, leftover=leftover, mirrored=mirrored, leak=leak, clouds=clouds, guarded=guarded, collisions=collisions, alike=alike, followed=followed, scattered=scattered, lined=lined, fields=fields, vapors=vapors, joined=joined, headline=headline)
 
 if __name__ == "__main__":
     if len(sys.argv) == 1:                                         # both isotopes, each in a process of its own
         for isotope in ("85", "87"):
             subprocess.run([sys.executable, os.path.abspath(__file__), *STAGES], env=dict(os.environ, RUN_ISOTOPE=isotope), check=True)
-    for name in sys.argv[1:]:
-        STAGES[name]()
+    for name in sys.argv[1:]:                                      # alike:D2_stretched computes one pair, vapors:D2_stretched+D1_clock_1 two of them
+        name, *only = name.split(":")
+        STAGES[name](*[v.replace("_", " ") for v in only])

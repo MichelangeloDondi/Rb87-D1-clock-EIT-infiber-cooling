@@ -261,7 +261,7 @@ def _search_one(light, dB, field, pool, more=()):
     low, high, steps, b = np.array(low, float), np.array(high, float), np.array(steps, float), next(i for i, n in enumerate(names) if n.startswith(("B (", "field (")))
     low[b], high[b] = field - 1e-9, field + 1e-9
     free = [i for i in range(len(low)) if high[i] - low[i] > 1e-6]
-    starts = [np.clip(np.array(y, float), low, high) for y in (_here(light, dB) if light in NAMES else []) + list(more)]
+    starts = [np.clip(np.array(OPT.whole(name, y), float), low, high) for y in (_here(light, dB) if light in NAMES else []) + list(more)]
     v = OPT.mean_estimates(name, starts, pool, dB)
     far, chosen = (lambda a, c: abs(a[4] - c[4]) > 10.0) if name.endswith("EOM") else (lambda a, c: abs(a[2] - c[2]) > 15.0), []
     for j in np.argsort(v):

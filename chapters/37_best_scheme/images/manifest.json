@@ -14,7 +14,7 @@
   "../results/one_laser.json": "c4c7ad6ed55f05a4717e015e501a6a13e9c5a5a60a934891df57c3713e436208"
  },
  "fig3_schemes": {
-  "../../14_polarization/results/equal.json": "0f2c61b6b4ea12c2bc59044e3a701ca3991352391387d6d5f3cfb60472208d2f",
+  "../../14_polarization/results/equal.json": "6ecf4a9788060bcf2b017c03826803c68467fce16c3c0e9bccc73795986a50a5",
   "../../14_polarization/results/errors.json": "85c072a135fa803392e0ebfbc068cf3cbe51000fc698108a1c93491e8236fb35",
   "../../32_free_tones/results/clouds.json": "785ae017650533aeb47b99dafcaeb974b915587f788502881819f4b7c401a5ac",
   "../../34_cooling_channels/results/clouds.json": "cf11580bf6b332279794a22e76ba17b41409f315ca9d931bc0641e0c1fbf7235",

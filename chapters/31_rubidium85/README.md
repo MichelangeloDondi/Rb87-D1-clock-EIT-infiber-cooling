@@ -8,7 +8,7 @@
 
 The stretched pair cools best, as it does in ⁸⁷Rb. It reaches ⟨n⟩ = <!--v:p_d1_stretched-->0.016<!--/v--> on the D1 line and <!--v:p_d2_stretched-->0.022<!--/v--> on the D2 line, with a weak line that empties the other sublevels. The same pair of ⁸⁷Rb reaches <!--v:p87_d1_stretched-->0.011<!--/v--> on both lines, in fields of its own ([chapter 17](../17_stretched_pair/README.md)). The clock pair of ⁸⁵Rb shares the atoms with three further Λ systems and holds <!--v:share_d1_clock-->29<!--/v--> percent of them.
 
-The free tones of [chapter 32](../32_free_tones/README.md) were optimized alike for both isotopes. The stretched pair then ends at <!--v:free_85_d1-->0.012<!--/v--> on the D1 line, against <!--v:free_87_d1-->0.0093<!--/v--> for ⁸⁷Rb. On the D2 line it ends at <!--v:free_85_d2-->0.027<!--/v--> against <!--v:free_87_d2-->0.0057<!--/v-->. ⁸⁷Rb therefore stays the isotope of the designs.
+This chapter keeps the light of one laser with an EOM and one atom in a site. The same vapor holds 2.6 times more ⁸⁵Rb, and its atoms heat each other less. [Chapter 33](../33_aom_light/README.md#both-isotopes-from-the-same-vapor) therefore compares the clouds of both isotopes from the same vapor, in the light of an AOM for each tone and after one search for both.
 
 ## Levels and pairs
 
@@ -56,7 +56,7 @@ The stretched pairs keep <!--v:share_d1_stretched-->95<!--/v--> percent of the a
 
 Of natural rubidium 72 percent are ⁸⁵Rb [2]. The lasers at 780 nm reach both isotopes, whose lines lie about a gigahertz apart, and the EOM runs at <!--v:ground-->3.04<!--/v--> GHz in place of <!--v:ground_87-->6.83<!--/v--> GHz. The stretched pair moves by <!--v:pair_85-->1.87<!--/v--> MHz/G, against <!--v:pair_87-->1.40<!--/v--> MHz/G in ⁸⁷Rb, so that the same error of the field shifts it further. A field that errs by 10 mG raises ⟨n⟩ to <!--v:mG10_d1_stretched-->0.018<!--/v--> on the D1 line and to <!--v:mG10_d2_stretched-->0.039<!--/v--> on the D2 line, and one that errs by 20 mG to <!--v:mG20_d1_stretched-->0.023<!--/v--> and <!--v:mG20_d2_stretched-->0.18<!--/v-->. The end pair stays at <!--v:mG20_d1_end-->0.031<!--/v--> with 20 mG and rises to <!--v:mG50_d1_end-->0.050<!--/v--> with 50 mG.
 
-At <!--v:ground-->3.04<!--/v--> GHz a modulator for each tone makes the light without the EOM ([chapter 33](../33_aom_light/README.md)). The collisions of ⁸⁵Rb are not computed here.
+At <!--v:ground-->3.04<!--/v--> GHz a modulator for each tone makes the light without the EOM. [Chapter 33](../33_aom_light/README.md#both-isotopes-from-the-same-vapor) optimizes this light for both isotopes and follows the collisions in their clouds.
 
 The [appendix](APPENDIX.md) gives the atomic data and the settings, and the [validation](VALIDATION.md) the tests of the model with this isotope.
 

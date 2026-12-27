@@ -10,15 +10,15 @@ The scheme of this study can be built in several ways. This page goes through th
 
 *__Fig. 1. Ways to build the setup.__ ⟨n⟩ of the moving cloud between 7 and 10 ms from 200/30 µK, in pure light and at extinction ratios of 20 and 10 dB, with settings optimized for each. Each row names what it adds to the design to build now.*
 
-The first row is the design to build now, with its light optimized again. It takes the 780 nm laser of the laboratory, one electro-optic modulator (EOM), one acousto-optic modulator (AOM) and one pair of coils. Every further row can be added later, since the fiber, the lattice and the detection stay the same.
+The first row has the parts of the design to build now, with its light optimized again and the AOM at <!--v:eq_aom-->134<!--/v--> MHz. It takes the 780 nm laser of the laboratory, one electro-optic modulator (EOM), one acousto-optic modulator (AOM) and one pair of coils. The fiber, the lattice and the detection stay the same in every row.
 
-The cheapest additions come first. Wave plates give the lattice circular light, and a second pair of coils gives the stretched pair its field. Four more AOMs free every tone and make the returned light unnecessary. A second laser for Raman pulses gives the thermometry, and the same pulses lower ⟨n⟩ further.
+Wave plates give the lattice circular light, and a second pair of coils gives the stretched pair its field. Six AOMs in place of the EOM free every tone and need no returned light. A second laser for Raman pulses reads ⟨n⟩ and lowers it further.
 
 ## The light
 
 One laser with an EOM and an AOM makes all the tones of the design ([modulators](MODULATORS.md)). The probe is a sideband that returns through the fiber, so that the coupling of the returned light decides the result ([chapter 16](../chapters/16_light_powers/README.md)).
 
-AOMs alone make the same tones from this laser, each with its own power and frequency ([chapter 33](../chapters/33_aom_light/README.md)). One of them works in the gigahertz range. An EOM in one arm can take its place and serves both isotopes. Both ways take five radio-frequency sources with a common clock ([chapter 33](../chapters/33_aom_light/README.md#noise)).
+AOMs alone give each tone its own power and frequency ([chapter 33](../chapters/33_aom_light/README.md)). One of them works in the gigahertz range. An EOM in one arm can take its place and serves both isotopes. ⁸⁵Rb takes five AOMs for its four tones, and the same vapor gives 2.6 times more of its atoms ([chapter 33](../chapters/33_aom_light/README.md#both-isotopes-from-the-same-vapor)). Both ways take five radio-frequency sources with a common clock ([chapter 33](../chapters/33_aom_light/README.md#noise)).
 
 A laser at 795 nm gives the D1 line. The dark state scatters less there, so that one probe cools <!--v:od_more-->12<!--/v--> times more atoms ([chapter 26](../chapters/26_optical_depth/README.md)). One more tone far from resonance then brings the clock pair to <!--v:free_d1_shifted-->0.0049<!--/v--> ([chapter 34](../chapters/34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels)).
 
@@ -26,7 +26,7 @@ Raman pulses take a second laser at 781.25 nm, about 500 GHz from the D2 line, o
 
 ## The lattice
 
-The lattice at 1064 nm uses strong and cheap lasers and scatters 1.9 photons per second. It repels the excited atoms and mixes their sublevels, which a field of about 10 G undoes ([chapter 28](../chapters/28_lattice_map/README.md)). Circular light removes the mixing and the light shift of the clock pair ([chapter 39](../chapters/39_circular_lattice/README.md)). Of all changes to the lattice this one takes the fewest parts.
+The lattice at 1064 nm uses strong and cheap lasers and scatters 1.9 photons per second. It repels the excited atoms and mixes their sublevels, which a field of about 10 G undoes ([chapter 28](../chapters/28_lattice_map/README.md)). Circular light removes the mixing and the light shift of the clock pair ([chapter 39](../chapters/39_circular_lattice/README.md)).
 
 ![The mean axial occupation of both pairs on the D2 line over the wavelength and the power of the lattice, and the atoms that end in the axial ground level](../images/lattice.png)
 

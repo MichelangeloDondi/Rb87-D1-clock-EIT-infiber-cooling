@@ -1,25 +1,28 @@
 {
  "fig1_arms": {
   "../results/lines.json": "31d4f37589abb61f637472d5e7761ec587c80d65fc2de1b94eb4eec931911021",
-  "../results/plan.json": "db967f3ed9fa4b1e7b847f86b9434eba64253f681b9e7a4b39b3a562c286237b",
+  "../results/plan.json": "75ed76702c56c322f0d45e0e482a93dd162cfbb269453fb42802cb2f7b661e1b",
   "../results/vapor.json": "3e6e7afd9474c13284f98e5eab8cc06ea447dd1b7372f3d868f59cfc4b2ed54d"
  },
  "fig2_layout": {
   "../results/lines.json": "31d4f37589abb61f637472d5e7761ec587c80d65fc2de1b94eb4eec931911021",
-  "../results/plan.json": "db967f3ed9fa4b1e7b847f86b9434eba64253f681b9e7a4b39b3a562c286237b"
+  "../results/plan.json": "75ed76702c56c322f0d45e0e482a93dd162cfbb269453fb42802cb2f7b661e1b"
  },
  "fig3_power": {
   "../results/lines.json": "31d4f37589abb61f637472d5e7761ec587c80d65fc2de1b94eb4eec931911021",
-  "../results/plan.json": "db967f3ed9fa4b1e7b847f86b9434eba64253f681b9e7a4b39b3a562c286237b"
+  "../results/plan.json": "75ed76702c56c322f0d45e0e482a93dd162cfbb269453fb42802cb2f7b661e1b"
  },
  "fig4_leftover": {
-  "../results/leak.json": "29bc97e71cb2c9021c3bc1f0d9c536eaaa6ffa80b67dd626f72fd22442e3ce01",
-  "../results/leftover.json": "faa48472d968a9253121c3c7cd94ac3268b475002baa58ba38339b4485fff672",
-  "../results/mirrored.json": "589cb2be640f0a4bf576103bf1c7866817f33227d17c59973cdf603c1806b02d"
+  "../results/leak.json": "31ec868b02cde10fb5b53daff92a21f74a34e3cfd5c6df4120be17e5746ba34d",
+  "../results/leftover.json": "4b64a3f51822c6be9011aa1ad487d033433b9f174cf666eb1e85151fa3a4f87f",
+  "../results/mirrored.json": "5b2fcbbc364c6019b986a10d6eb0f77fdb8796a6311c05243920a19048b36232"
+ },
+ "fig5_isotopes": {
+  "../results/vapors.json": "c5f4431a17c931123f1952ae91af8c160628059c31cdb824f36ef2f7325d2624"
  },
  "figA1_ranking": {
-  "../results/layouts.json": "0e3cd212da57bfd6b9a264f134daa9aaa4c9b69164db2f5e8694f639296403da",
-  "../results/plan.json": "db967f3ed9fa4b1e7b847f86b9434eba64253f681b9e7a4b39b3a562c286237b",
+  "../results/layouts.json": "cb60bf197d6f6d5345dd65ea0caebd0c7c167970f656e4f0dceb51158f9b58b7",
+  "../results/plan.json": "75ed76702c56c322f0d45e0e482a93dd162cfbb269453fb42802cb2f7b661e1b",
   "../results/vapor.json": "3e6e7afd9474c13284f98e5eab8cc06ea447dd1b7372f3d868f59cfc4b2ed54d"
  },
  "figV1_pump": {

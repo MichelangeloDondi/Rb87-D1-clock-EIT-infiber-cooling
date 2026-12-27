@@ -10,9 +10,9 @@ Each question below says what the study already knows, what is missing and where
 
 ## In the apparatus
 
-![The mean axial occupation of the design to build now with one condition changed at a time, with what removes each limit and what each improvement takes](../images/budget.png)
+![The mean axial occupation of the configurations on the D2 line with one condition of the apparatus changed at a time, with the light optimized for each condition](../images/conditions.png)
 
-*__Fig. 2. What the unknown conditions can change.__ ⟨n⟩ of the moving cloud from 200/30 µK with one condition of the design to build now changed at a time. The vertical line is the design itself.*
+*__Fig. 2. What the unknown conditions can change.__ ⟨n⟩ of the moving cloud from 200/30 µK (radial/axial) on the D2 line with one condition of the apparatus changed at a time. Every setting of the light is optimized for each condition. The clouds of ⁸⁵Rb hold 2.6 times the atoms, as they come from the same vapor.*
 
 ### 1. The atoms in the core
 
@@ -20,11 +20,11 @@ The transport should bring the atoms into the core at about <!--v:tr_r-->100<!--
 
 ### 2. The returned light and its purity
 
-With a quarter of the light returned in place of a half ⟨n⟩ of the design rises by <!--v:lp_held_R25-->68<!--/v--> percent, or by <!--v:lp_rise_R25-->41<!--/v--> percent once the light is searched again. At an extinction ratio of 10 dB the clock pair ends at <!--v:eq_d2_clock_eom_10-->0.062<!--/v--> in place of <!--v:eq_d2_clock_eom_pure-->0.016<!--/v-->. The atoms can measure the purity of each beam inside the fiber. The first step is the pumping into |2,+2⟩ of [the calibrations](MEASUREMENT.md#polarization-purity).
+With a quarter of the light returned in place of a half ⟨n⟩ of the clock pair with one EOM goes from <!--v:fair_ideal_ec-->0.016<!--/v--> to <!--v:fair_R25_ec-->0.023<!--/v-->, in light optimized for each case. At an extinction ratio of 10 dB it ends at <!--v:eq_d2_clock_eom_10-->0.062<!--/v-->. The atoms can measure the purity of each beam inside the fiber. The first step is the pumping into |2,+2⟩ of [the calibrations](MEASUREMENT.md#polarization-purity).
 
 ### 3. The second guided mode
 
-One percent of the light in the LP₀₂ mode raises ⟨n⟩ of the design by <!--v:md_rise1-->42<!--/v--> percent, and the photographs of the guided light need about this much. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). Two settings of the coupling show whether a better launch removes it.
+One percent of the light in the LP₀₂ mode brings this pair to <!--v:fair_lp1_ec-->0.022<!--/v--> even with its light optimized again, and the photographs of the guided light need about this much. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). Two settings of the coupling show whether a better launch removes it.
 
 ## In the model
 
@@ -80,7 +80,7 @@ The cooling light acts along the fiber alone, and the atoms keep their radial te
 
 *__Fig. 3. The two rubidium isotopes and cesium.__ (a) The hyperfine interval of the ground level. (b) That of the excited level of the D1 line. (c) The number of ground sublevels.*
 
-⁸⁵Rb ends hotter than ⁸⁷Rb in the same fiber ([chapter 31](../chapters/31_rubidium85/README.md)). Cesium has a hyperfine interval of 1168 MHz in its excited D1 level, against 817 MHz in ⁸⁷Rb, which weakens the path through the second excited level ([Sect. T.26](../theory/four_paths.md#t26-no-exact-dark-state)). It also allows lattices whose light leaves the D2 line unshifted. Its data belong in [`core/constants.py`](../core/constants.py) beside those of the two isotopes, which `ISOTOPE` in [`config.py`](../config.py) selects.
+⁸⁵Rb gives 2.6 times more atoms from the same vapor and ends as cold as ⁸⁷Rb on the D1 line and hotter on the D2 line ([chapter 33](../chapters/33_aom_light/README.md#both-isotopes-from-the-same-vapor)). Cesium has a hyperfine interval of 1168 MHz in its excited D1 level, against 817 MHz in ⁸⁷Rb, which weakens the path through the second excited level ([Sect. T.26](../theory/four_paths.md#t26-no-exact-dark-state)). It also allows lattices whose light leaves the D2 line unshifted. Its data belong in [`core/constants.py`](../core/constants.py) beside those of the two isotopes, which `ISOTOPE` in [`config.py`](../config.py) selects.
 
 ### 11. The release of the cooled atoms
 

@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The choice of the reference](#a-the-choice-of-the-reference) · [B. The drives](#b-the-drives) · [C. The noise of the drives](#c-the-noise-of-the-drives) · [D. The parts](#d-the-parts) · [References](#references)
+**Contents:** [A. The choice of the reference](#a-the-choice-of-the-reference) · [B. The drives](#b-the-drives) · [C. The noise of the drives](#c-the-noise-of-the-drives) · [D. The parts](#d-the-parts) · [E. The search for both isotopes](#e-the-search-for-both-isotopes) · [References](#references)
 <!-- end contents -->
 
 ## A. The choice of the reference
@@ -35,7 +35,7 @@ The frequencies of the four tones are those of the clouds of [chapter 32](../32_
 <!-- begin tones_D2 -->
 | Pair | lock | lower arm | upper arm | control | repumper | probe | pump |
 |---|---|---|---|---|---|---|---|
-| ⁸⁵Rb, stretched pair | ⁸⁵Rb, F = 3 → F′ = 4 | laser | +2 × 1508.0 | −81.4 | −2 × 82.9 | −109.2 | −2 × 109.0 |
+| ⁸⁵Rb, stretched pair | ⁸⁵Rb, F = 3 → F′ = 4 | laser | +2 × 1506.0 | −85.4 | −2 × 83.6 | −106.4 | −190.3 |
 | ⁸⁷Rb, clock pair | ⁸⁷Rb, F = 2 → F′ = 3 | laser | +4 × 1562.0 | −183.5 | −2 × 202.2 | +2 × 201.6 | +2 × 79.0 |
 | ⁸⁷Rb, stretched pair | ⁸⁷Rb, F = 2 → F′ = 3 | laser | +4 × 1545.0 | −224.6 | −2 × 204.9 | +2 × 193.7 | +2 × 82.0 |
 <!-- end tones_D2 -->
@@ -45,7 +45,7 @@ The frequencies of the four tones are those of the clouds of [chapter 32](../32_
 <!-- begin tones_D1 -->
 | Pair | lock | lower arm | upper arm | control | repumper | probe | pump |
 |---|---|---|---|---|---|---|---|
-| ⁸⁵Rb, stretched pair | ⁸⁵Rb, F = 2 → F′ = 2 and 3 | −2 × 1598.0 | laser | +2 × 199.3 | −78.4 | +330.8 | −2 × 73.4 |
+| ⁸⁵Rb, stretched pair | ⁸⁵Rb, F = 2 → F′ = 3 | −2 × 1530.0 | laser | +78.0 | −2 × 200.1 | +2 × 73.4 | −334.1 |
 | ⁸⁷Rb, clock pair | ⁸⁵Rb, F = 2 → F′ = 2 and 3 | −3 × 1486.7 | +2 × 1400.0 | +2 × 308.6 | −216.4 | +192.0 | −2 × 335.2 |
 | ⁸⁷Rb, stretched pair | ⁸⁵Rb, F = 2 → F′ = 2 and 3 | −3 × 1522.7 | +2 × 1432.0 | +2 × 371.8 | −227.6 | +217.4 | −2 × 377.2 |
 <!-- end tones_D1 -->
@@ -81,6 +81,30 @@ The arms and the tones travel through separate fibers. Their relative phase drif
 Common drives reach the upper arm as well, in many passes. ⁸⁵Rb then needs eight passes at 380 MHz and ⁸⁷Rb eighteen at 350 MHz. Such a setup needs polarization optics and mirrors that send the beam back into the crystal, once for each pass.
 
 A diode laser that is injection-locked to one sideband of an EOM gives milliwatts at the frequency of an arm, with a relative linewidth below 1 Hz and a distance up to 15 GHz [2]. It helps where a beam needs more power than the cooling tones do.
+
+## E. The search for both isotopes
+
+The clouds of [Fig. 33.5](README.md#both-isotopes-from-the-same-vapor) come from one search for every pair of both isotopes. It begins with the settings that chapters 32 and 34 found for either isotope and with 192 random ones. From the best five it adapts the covariance of its steps ([Appendix 32A](../32_free_tones/APPENDIX.md#a-the-estimate)) and ends with a descent along the gradient. The settings of each condition then serve as starts for the others, until none of them falls by more than 3 percent. At 10 dB the settings for 20 dB were followed as well, through 17, 14 and 12 dB. For the stretched pair of ⁸⁵Rb on the D1 line this way leads to a second family of settings, where ⟨n⟩ is lower. The field stays within 50 G, and the control of the D2 line below the next hyperfine level.
+
+*__Table 33.4. The settings for one atom in a site__ in pure light and a steady field, from 200/30 µK. The reduced Rabi frequency is that of a transition with a Clebsch–Gordan coefficient of one.*
+
+<!-- begin settings -->
+| Setting | ⁸⁷Rb, D2, stretched | ⁸⁵Rb, D2, stretched | ⁸⁷Rb, D1, stretched | ⁸⁷Rb, D1, clock | ⁸⁵Rb, D1, stretched | ⁸⁵Rb, D1, end |
+|---|---|---|---|---|---|---|
+| magnetic field B (G) | −31.1 | −24.0 | 50.0 | 34.5 | 48.9 | −50.0 |
+| detuning of the pair Δ/2π (MHz) | 48 | 33 | 71 | 78 | 46 | 80 |
+| probe ratio Ω_p/Ω_c | 0.063 | 0.086 | 0.071 | 0.070 | 0.102 | 0.061 |
+| offset of the narrow resonance ε/2π (kHz) | +38 | −185 | +9 | +70 | +18 | +51 |
+| two-photon detuning δ_eff/2π (kHz) | +21 | −196 | −12 | +49 | −9 | +37 |
+| detuning of the pump (MHz) | −59 | −22 | −10 | −4 | −12 | −12 |
+| its reduced Rabi frequency (MHz) | 0.2 | 0.1 | 1.9 | 1.7 | 1.7 | 2.7 |
+| detuning of the repumper (MHz) | −16 | −20 | −8 | +28 | −10 | −37 |
+| its reduced Rabi frequency  (MHz) | 4.5 | 3.0 | 1.3 | 2.4 | 1.1 | 0.9 |
+| detuning of the shifting tone (MHz) | off | off | −1001 | −582 | −1542 | −488 |
+| its reduced Rabi frequency   (MHz) | off | off | 37 | 41 | 46 | 4 |
+<!-- end settings -->
+
+On the D2 line the shifting tone ends without power, and four tones are the best light. For the stretched pair of ⁸⁵Rb on the D1 line its detuning hardly matters. At 600 MHz from the transition, within reach of common AOMs, the estimate is the same within 1 percent.
 
 ## References
 

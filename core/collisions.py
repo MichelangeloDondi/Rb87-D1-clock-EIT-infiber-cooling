@@ -16,8 +16,9 @@ The cross section. Two identical bosons scatter in even partial waves alone. Bel
 
 phase_shifts() solves the radial Schroedinger equation for the van der Waals potential -C6 / r^6 with a repulsive core, whose radius sets the scattering length. C6 and the scattering
 length of 87Rb are those of N. R. Thomas, N. Kjaergaard, P. S. Julienne, and A. C. Wilson, Phys. Rev. Lett. 93, 173201 (2004). The d wave has a shape resonance near 0.3 mK, where the cross
-section is four times 8 pi a^2, as they found. Two atoms of 85Rb in the stretched states attract, with the triplet length of E. G. M. van Kempen, S. J. J. M. F. Kokkelmans, D. J. Heinzen, and
-B. J. Verhaar, Phys. Rev. Lett. 88, 093201 (2002). Their s wave then has no phase shift near 0.36 mK, a Ramsauer-Townsend minimum, and the cross section is small from 0.2 to 0.5 mK.
+section is four times 8 pi a^2, as they found. The atoms of 85Rb collect in F = 2, m = 2 or -2. Two of them attract, with a = -443 a_0 [1 - 10.71 G / (B - 155.04 G)] for m = -2, as measured by N. R. Claussen,
+S. J. J. M. F. Kokkelmans, S. T. Thompson, E. A. Donley, E. Hodby, and C. E. Wieman, Phys. Rev. A 67, 060701 (2003). For m = 2 the sign of the field turns. In the fields of the cooling this is -470 a_0 within 2 percent.
+Their s wave then has no phase shift near 0.37 mK, a Ramsauer-Townsend minimum, and the cross section is small from 0.2 to 0.5 mK.
 
 The partners stay in equilibrium at T_r, and only the atom that is followed changes."""
 from functools import lru_cache
@@ -29,7 +30,7 @@ from scipy.special import spherical_jn, spherical_yn
 import config
 from . import constants as C, trap
 
-SPECIES = {87: (4707.0, 98.96, (20.05, 20.15)), 85: (4707.0, -388.0, (20.50, 20.60))}          # C6 (E_h a_0^6) and the scattering length (a_0) of the triplet potential, and two core radii that hold one solution
+SPECIES = {87: (4707.0, 98.96, (20.05, 20.15)), 85: (4707.0, -470.0, (20.50, 20.60))}          # C6 (E_h a_0^6) and the scattering length (a_0) of two atoms in the sublevel of the probe, and two core radii that hold one solution
 C6_AU, LENGTH_A0, CORES_A0 = SPECIES[config.ISOTOPE]
 HARTREE_UK = 4.3597447222071e-18 / C.KB * 1e6
 MU_AU = 0.5 * C.MASS / 9.1093837015e-31                            # the reduced mass of two atoms in electron masses
@@ -125,6 +126,28 @@ def quanta(T_uK=config.STARTS["default"][0], z0_um=None, count=20000, levels=40)
     eta2 = (C.MASS * kick / C.HBAR * 1e-6 * z0)[:, None] ** 2
     each = np.exp(-eta2) * np.cumprod(np.hstack([np.ones((count, 1)), eta2 / np.arange(1, levels)]), axis=1)
     return each.mean(axis=0)
+
+
+def met(count=4000, rounds=200, start="default", atoms=None):
+    """the collisions of an atom of the cloud with one partner in each millisecond: the mean over the thermal cloud and over drawn velocities of the partner. The zero-point amplitude follows the depth of the lattice at
+    the distance of the atom from the axis. atoms gives the positions and the velocities of the cloud where core.modes.sample has drawn them. Without rounds the function returns the mean density of the partner at the
+    atom (1/um^3)"""
+    from . import ensemble as EN, motion as MO, orbits as OB
+    P, z = Partners(1.0, config.STARTS[start][0]), MO.LATTICE.eta_t / (2 * np.pi / (config.TRAP_WAVELENGTH_NM * 1e-3))
+    rng = np.random.default_rng(37)
+    if atoms is None:
+        cld = EN.cloud(count, "collisions", 24, start)
+        w, vel, r = cld.weights[cld.atom] / cld.counts[cld.atom], np.array(cld.vel), np.hypot(*np.array(cld.pos).T)
+    else:
+        w, vel, r = np.ones(len(atoms[0])), np.array(atoms[1]), np.hypot(*np.array(atoms[0]).T)
+    w, z0, out = w / w.sum(), z * trap.profile(r) ** -0.25, 0.0
+    if not rounds:
+        return float(np.sum(w * P.density(r) / (2 * np.sqrt(np.pi) * z0)))
+    for _ in range(rounds):
+        speed, angle = np.sqrt(-2 * P.T_uK / OB.KIN * np.log(1 - rng.random(len(r)))), 2 * np.pi * rng.random(len(r))
+        g = np.hypot(vel[:, 0] - speed * np.cos(angle), vel[:, 1] - speed * np.sin(angle))
+        out += 1e3 * np.sum(w * cross_section_um2(0.25 * OB.KIN * g ** 2) * g * P.density(r) / (2 * np.sqrt(np.pi) * z0)) / rounds
+    return float(out)
 
 
 class Partners:

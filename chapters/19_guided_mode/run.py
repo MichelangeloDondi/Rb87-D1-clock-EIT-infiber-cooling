@@ -81,7 +81,7 @@ def optimized(names=OPTIMIZED):
     with Pool(WORKERS) as pool:
         for name in (n.replace("_", " ") for n in names):
             _, lower, upper, steps = OPT.box(name)
-            first, key = found[name], name.replace(", ", "_").replace(" ", "_")
+            first, key = OPT.whole(name, found[name]), name.replace(", ", "_").replace(" ", "_")
             value = lambda points, share=s: np.array(pool.map(_estimate, [(name, [float(v) for v in y], share) for y in points], chunksize=1))
             y, n, record = keep.unit(UNITS, "optimized_" + key, [first, s], lambda: (lambda r: [r[0].tolist(), float(np.exp(r[1])), r[2]["evaluations"]])(
                 descent(lambda points: np.log(value(points)), np.array(first), lower, upper, steps, rounds=20)))

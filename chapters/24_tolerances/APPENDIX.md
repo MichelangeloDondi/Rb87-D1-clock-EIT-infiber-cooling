@@ -53,6 +53,10 @@ The draws of the apparatus come from a scrambled Sobol sequence, which fills the
 
 Each apparatus is followed twice. First the light is that of the design, set in the lattice of the study. Then the tones are set again to the lines and to the axial frequency of this apparatus, with its power and its returned fraction known. The first half of the draws is made again for a better coupling into the fiber, with the tones set again. A centered beam of the right radius leaves less than 0.3 percent of the light in LP₀₂ ([chapter 19](../19_guided_mode/README.md)).
 
+The apparatus of [Fig. 24.5](README.md#light-optimized-for-each-apparatus) take the first column of Table 24.2 with light of 10 to 35 dB. Their field scatters by 10 mG from run to run for every configuration. In a cloud of ⁸⁵Rb from the same vapor an atom has 2.6 times the partners. Every search begins with the settings that chapters 14, 16 and 33 found for either pair and light, ordered by their extinction ratio. It follows the gradient of the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate) with 12 radii and three pairs of axial levels. With eight radii it would find settings that fit these radii alone, whose clouds end three times hotter. A moving cloud of 440 atoms at the settings found gives ⟨n⟩.
+
+The same search gives the light for the apparatus of the study with one property changed ([one condition at a time](../../docs/RESULTS.md#one-condition-at-a-time)). The values that this chapter adds to that figure are means over four such clouds.
+
 ## D. The fit to the apparatus
 
 The coefficients of Eq. (24.3) come from a least-squares fit of ln⟨n⟩ to all the clouds whose tones are set again. The stretched pair has the further term c_B B², with B the error of the field in units of 10 mG.

@@ -11,6 +11,7 @@ It prints two numbers for <n> between 7 and 10 ms. The estimate comes from rates
 that moves across the core (core/trajectories.py), and its error is statistical. Without --optimize the light has the settings that chapter 14 found for the extinction ratio nearest to --purity."""
 import argparse
 import json
+import math
 import os
 import time
 
@@ -69,7 +70,7 @@ def outputs(given):
     with Pool(given.processes, **initializer) as pool:
         if given.optimize:
             t = time.time()
-            found = OP.search(name, [y] + [r["y"] for r in rows] + OP.KNOWN[name], pool, given.purity, start, partners=given.partners)
+            found = OP.search(name, [y] + known_settings(name, OP), pool, given.purity, start, partners=given.partners)
             y = found["y"]
             print("search     %d settings of the light tried in %.0f s: %s" % (found["evaluations"], time.time() - t, json.dumps([round(v, 3) for v in y])), flush=True)
         if given.tones:
@@ -94,6 +95,23 @@ def outputs(given):
     if given.plot:
         plot(given.plot, clouds[0]["times_us"], curve, name)
     return dict(estimate=estimate, n=mean("n_window"), error=error)
+
+
+def known_settings(name, OP):
+    """the settings that the study found for the scheme under every condition, as starts of a search: for other purities and numbers of atoms (chapter 14), with less returned light (chapter 16) and in the lattices of
+    chapter 28 whose axial frequency is nearest to that of this one"""
+    import config
+    from core import trap
+
+    def there(chapter, file):
+        with open(os.path.join(ROOT, "chapters", chapter, "results", file), encoding="utf-8") as f:
+            q = json.load(f)["rows"]
+        return [r for r in (q.values() if isinstance(q, dict) else q) if r["name"] == name]
+    nu = trap.axial_frequency_kHz()
+    near = sorted(there("28_lattice_map", "optima.json"), key=lambda r: abs(math.log(r["axial_kHz"] / nu)) + 1e-3 * abs(r["wavelength_nm"] - config.TRAP_WAVELENGTH_NM))
+    out = [r["y"] for r in there("14_polarization", "equal.json") + there("14_polarization", "occupied.json") + there("16_light_powers", "returned.json")] + OP.KNOWN[name]
+    out = OP.with_lines(name, out[:6]) + out[6:]                   # the stretched pair in the light of AOMs has a weak line as its fifth tone
+    return out + ([OP.moved(name, y, nu / OP.STUDY_KHZ) for y in out] if abs(nu / OP.STUDY_KHZ - 1) > 0.02 else []) + [r["y"] for r in near[:5]]
 
 
 def _prepare(without, start, temperatures, lattice):

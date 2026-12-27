@@ -11,6 +11,7 @@
     python run.py sampled    results/collisions.json the rate of the collisions of Eq. (23.2) and of the atoms of the cloud, one difference after the other, and with partners whose velocities the trap limits
     python run.py together   results/together.json   the four schemes with settings searched for 1.4, 5 and 14 partners in the site
     python run.py crossed    results/crossed.json    the two leading schemes with 5 partners, for two numbers of axial levels and two distributions of the partners' velocities
+    python run.py vapor      results/vapor.json       the pulses on 85Rb in the clouds that the vapor of 1e4 and of 1e5 atoms of 87Rb gives
     python run.py experiments results/experiments.json  the model of EIT cooling with the light of two published experiments on 85Rb in free-space lattices (core.lattice_eit)
     python run.py longer     results/longer.json     the schemes of the D2 line followed to 20 ms, twice the time of the study, in pure light and at 20 and 10 dB
     python run.py longer_own results/longer_own.json both pairs with settings searched for the last 3 of 20 ms, and their clouds
@@ -45,7 +46,7 @@ if DRAW:
     config.TRAP_POWER_W, config.MODE_RADIUS_UM = config.TRAP_POWER_W * DRAW["lattice"], DRAW["radius_um"]
     config.STARTS = dict(config.STARTS, default=(DRAW["T_uK"], 0.15 * DRAW["T_uK"]))
 config.LATTICE_CIRCULAR = float(os.environ.get("RUN_CIRCULAR", "0"))          # of the stage errors_d1
-if sys.argv[1:] == ["experiments"]:                                # a stage of its own process, for the other isotope
+if sys.argv[1:] in (["experiments"], ["vapor"]):                   # stages of their own process, for the other isotope
     config.ISOTOPE = 85
 import numpy as np                                                 # noqa: E402
 from core import clouds as CL, ensemble as EN, free as F, keep, optimize as O, raman_cooling as RC, raman_schemes as RS, trap          # noqa: E402
@@ -387,6 +388,45 @@ def together(only=None):
         fcntl.flock(lock, fcntl.LOCK_EX)
         before = O.load(RESULTS, "together.json") if os.path.exists(os.path.join(RESULTS, "together.json")) else {}
         O.save(RESULTS, "together.json", {**before, **out})
+
+
+MORE_85 = 0.7217 / 0.2783                                          # atoms of 85Rb for each atom of 87Rb from the same vapor
+
+
+def _vapor(job):
+    from core.collisions import Partners
+    x, number, k = job
+
+    def compute():
+        p = RS.pulse("end", x, F.Condition(), 0.0)
+        core = RC.Core(RS.FIELD_G, RS.light("end", x, F.Condition()), (p,), *RS.SCHEMES["end"]["pair"], levels=SHARED_LEVELS, **RS.beams(p))
+        q = RC.evaluate(core, [("pulse", 0), ("pump", x[3])], RS.COUNT, "%s %d" % (RS.CAMPAIGN, k), "default", seed=5 + k, partners=Partners(number))
+        return {n: float(q[n]) for n in ("n_window", "lost_10ms", "P0")}
+    return keep.unit(UNITS, "vapor_%g_%d" % (number, k), [list(map(float, x)), number, SHARED_LEVELS, RS.COUNT, RC.SAMPLED], compute)
+
+
+def vapor():
+    """the pulses on |2,-2> -> |3,-2> of 85Rb in the clouds that the vapor of 1e4 and of 1e5 atoms of 87Rb gives, with the search and the clouds of the stage together"""
+    from core import collisions as CO
+    from core.search import descent, evolution
+    x0 = next(r["x"] for r in O.load(PULSES, "pairs.json")["85"]["end"] if key_of(r) == ("default", None, 0.0))
+    (lower, upper), after, rows = RS.bounds("end"), tuple(CO.quanta()), []
+    each = keep.unit(UNITS, "vapor_met", [], lambda: CO.met())
+    with Pool(WORKERS) as pool:
+        for number in (1.4 * MORE_85, 14.0 * MORE_85):
+            c = F.Condition(struck=(1e-3 * number * each, after))
+            f = lambda X: np.log(pool.map(RS.estimate, [("end", c, 0.0, list(map(float, x))) for x in X], chunksize=1))
+
+            def compute():
+                x, _, _ = evolution(f, np.clip(rows[-1]["x"] if rows else x0, lower, upper), lower, upper, **TOGETHER_SEARCH)
+                y, v, _ = descent(f, x, lower, upper, (np.array(upper) - np.array(lower)) / 60, rounds=25)
+                return dict(x=y.tolist(), estimate=float(np.exp(v)))
+            q = keep.unit(UNITS, "vapor_search_%g" % number, [list(map(float, x0)), number, list(lower), list(upper), TOGETHER_SEARCH], compute)
+            got = pool.map(_vapor, [(q["x"], number, k) for k in range(TOGETHER_CLOUDS)], chunksize=1)
+            n = [g["n_window"] for g in got]
+            rows.append(dict(q, partners=number, **{k: float(np.mean([g[k] for g in got])) for k in got[0]}, sem_window=float(np.std(n, ddof=1) / np.sqrt(len(n))), clouds=n))
+            print("85Rb, %g partners: %.5f +- %.5f, estimate %.5f, lost %.3f" % (number, rows[-1]["n_window"], rows[-1]["sem_window"], q["estimate"], rows[-1]["lost_10ms"]), flush=True)
+    O.save(RESULTS, "vapor.json", dict(rows=rows))
 
 
 CROSSED, CROSSED_LEVELS, CROSSED_CLOUDS = 5.0, (SHARED_LEVELS, 40), 12          # the partners, the axial levels and the clouds of the test of the two approximations of the collisions
@@ -824,7 +864,7 @@ def one_laser():
     O.save(RESULTS, "one_laser.json", dict(rows=rows))
 
 
-STAGES = dict(rates=rates, longer=longer, longer_own=longer_own, longer_part=longer_part, map=map_, light=light, one_laser=one_laser, steady=steady, after=after, noise=noise, shared=shared, removal=removal, sampled=sampled, together=together, crossed=crossed, experiments=experiments, errors=errors, errors_d1=errors_d1, revalue=revalue, headline=headline)
+STAGES = dict(vapor=vapor, rates=rates, longer=longer, longer_own=longer_own, longer_part=longer_part, map=map_, light=light, one_laser=one_laser, steady=steady, after=after, noise=noise, shared=shared, removal=removal, sampled=sampled, together=together, crossed=crossed, experiments=experiments, errors=errors, errors_d1=errors_d1, revalue=revalue, headline=headline)
 
 if __name__ == "__main__":
     if sys.argv[1:] in (["one"], ["one_d1"]):

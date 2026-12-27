@@ -62,13 +62,31 @@ def others(name):
 
 
 def scheme(name):
-    return F.stretched() if parts(name)[1] == "stretched" else F.clock(2)
+    """the tones of an AOM each: four of them, and for the stretched pair of the D2 line the weak line that the light of an EOM has as well"""
+    if parts(name)[1] != "stretched":
+        return F.clock(2)
+    return F.emptied(F.stretched()) if name == "D2 stretched, AOMs" else F.stretched()
+
+
+NO_LINE = [0.0, -3.0]                                              # the detuning (MHz) and log10 of the Rabi frequency (MHz) of a weak line that does nothing
+SOME_LINES = ([39.0, -0.4], [39.0, -0.65], [0.0, -1.0], [-15.0, -0.4])          # further ones, since a descent from a line without power finds no slope
+
+
+def with_lines(name, points):
+    """the settings of a configuration, and where it has a weak line each of them with every one of SOME_LINES"""
+    return [list(y) for y in points] + ([list(y[:9]) + line for y in points for line in SOME_LINES] if name == "D2 stretched, AOMs" else [])
+
+
+def whole(name, y):
+    """the settings y of a configuration, with the weak line off where a search with four tones found them"""
+    y = [float(v) for v in y]
+    return y + NO_LINE if name == "D2 stretched, AOMs" and len(y) == 9 else y
 
 
 def point(name, y, dB=None, phase=0, error_mG=0.0):
     """(problem, coordinates) of the configuration at the settings y, in light of an extinction ratio (dB, None for pure light) at one of two phases of its ellipse, in a field that errs"""
     line, pair, light = parts(name)
-    y = [float(v) for v in y]
+    y = whole(name, y)
     if light == "AOMs":
         return F.problem(scheme(name), line, dB, PHASES[phase] if dB is not None else 0.0, error_mG), np.array(y)
     more = dict(field_error_G=1e-3 * error_mG, extinction_dB=dB)
@@ -91,6 +109,8 @@ def box(name):
         p = F.problem(scheme(name), line)
         lower, upper = list(p.lower), list(p.upper)
         lower[2:4], upper[2:4], upper[8] = [-500.0 * wide, wide * lower[3]], [wide * v for v in upper[2:4]], 1.8
+        if name == "D2 stretched, AOMs":
+            lower[9:], upper[9:] = [-250.0, NO_LINE[1]], [250.0, 1.0]
         return list(p.names), lower, upper, list(p.steps)
     near = (-800.0, -60.0) if line == "D2" or pair == "stretched" else (-1500.0, -500.0)          # of the shift by the AOM in double pass
     common = [("log10 Delta/2pi (MHz)", 1.0, 2.6 if line == "D2" else 3.0, 0.06), ("log10 of the ratio of the Rabi frequencies", -2.0, 0.0, 0.08), ("epsilon/2pi (kHz)", -500.0 * wide, 900.0 * wide, 20.0),
@@ -105,7 +125,7 @@ def box(name):
 def moved(name, y, grow):
     """the settings y as a first guess in a lattice with grow times the axial frequency: the offsets follow this frequency, and the detuning its square root"""
     _, lower, upper, _ = box(name)
-    y = np.array(y, float)
+    y = np.array(whole(name, y), float)
     y[0] += 0.5 * np.log10(grow)
     y[2:4] *= grow
     return np.clip(y, lower, upper).tolist()
@@ -146,7 +166,7 @@ def search(name, starts, pool, dB=None, start="default", rounds=20, best=2, know
     other start lies below it. The starts from which it descends differ from each other by more than apart steps in one setting or more"""
     from .search import descent
     _, lower, upper, steps = box(name)
-    starts = [np.clip(np.array(s, float), lower, upper).tolist() for s in starts]
+    starts = [np.clip(np.array(whole(name, s), float), lower, upper).tolist() for s in starts]
     v = mean_estimates(name, starts, pool, dB, start, partners)
     order, found, count = [int(i) for i in np.argsort(np.where(np.isfinite(v), v, np.inf)) if np.isfinite(v[i])], None, len(starts)
     if not order:

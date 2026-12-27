@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The lines](#a-the-lines) · [B. The spectrum of the vapor](#b-the-spectrum-of-the-vapor) · [C. The plans](#c-the-plans) · [D. The noise](#d-the-noise) · [E. The light beside the tones](#e-the-light-beside-the-tones) · [Reproduction](#reproduction) · [References](#references)
+**Contents:** [A. The lines](#a-the-lines) · [B. The spectrum of the vapor](#b-the-spectrum-of-the-vapor) · [C. The plans](#c-the-plans) · [D. The noise](#d-the-noise) · [E. The light beside the tones](#e-the-light-beside-the-tones) · [F. The collisions of both isotopes](#f-the-collisions-of-both-isotopes) · [Reproduction](#reproduction) · [References](#references)
 <!-- end contents -->
 
 ## A. The lines
@@ -42,6 +42,10 @@ The curves of [Fig. 33.4](README.md#light-of-the-laser-in-the-fiber) come from t
 | ⁸⁷Rb, clock pair | <!--v:rise_cloud_clock_87-->29 ± 5<!--/v--> % | <!--v:rise_estimate_clock_87-->12<!--/v--> % |
 | ⁸⁷Rb, stretched pair | <!--v:rise_cloud_stretched_87-->38 ± 19<!--/v--> % | <!--v:rise_estimate_stretched_87-->40<!--/v--> % |
 
+## F. The collisions of both isotopes
+
+The program solves the radial equation of two atoms in the van der Waals potential ([chapter 23](../23_density/APPENDIX.md)). The scattering length is 99 a₀ for ⁸⁷Rb. Two atoms of ⁸⁵Rb in F = 2, m = ±2 have −470 a₀ in the fields of the cooling, from a measured resonance at 155 G [3]. The clouds of the D1 line were followed with the triplet length of −388 a₀, with which a partner gives the same heat within 1 percent. At 0.05 µK both cross sections follow 8πa²/(1 + k²a²) within 4 percent. An atom meets one partner <!--v:met_85-->2.7<!--/v--> times per second in ⁸⁵Rb and <!--v:met_87-->7.1<!--/v--> times in ⁸⁷Rb. A thermal sample and the orbits of the moving clouds give the same numbers.
+
 ## Reproduction
 
 ```bash
@@ -55,3 +59,4 @@ python checks.py                    # one line PASS or FAIL per check
 
 1. D. A. Steck, *Rubidium 85 D Line Data*, revision 2.3.4 (2025), available online at https://steck.us/alkalidata.
 2. D. A. Steck, *Rubidium 87 D Line Data*, revision 2.3.4 (2025), available online at https://steck.us/alkalidata.
+3. N. R. Claussen, S. J. J. M. F. Kokkelmans, S. T. Thompson, E. A. Donley, E. Hodby, and C. E. Wieman, Phys. Rev. A **67**, 060701 (2003).

@@ -54,33 +54,16 @@ Each search begins from one or two sets of settings, the best ones of coarser se
 | Setting | D2, clock pair | D2, stretched pair | D1, clock pair | D1, stretched pair |
 |---|---|---|---|---|
 | excited level of the pair | F′ = 2 | F′ = 2 | F′ = 2 | F′ = 2 |
-| magnetic field B | 23.0 G | −30.6 G | 21.1 G | 50.0 G |
-| detuning of the pair Δ/2π | 63 MHz | 50 MHz | 61 MHz | 76 MHz |
-| probe ratio Ω_p/Ω_c | 0.081 | 0.060 | 0.138 | 0.125 |
-| offset of the narrow resonance ε/2π | +30 kHz | +43 kHz | +70 kHz | +17 kHz |
-| two-photon detuning δ_eff/2π | +13 kHz | +27 kHz | −15 kHz | −40 kHz |
-| detuning of the pump | −5 MHz | −56 MHz | −5 MHz | −8 MHz |
-| its reduced Rabi frequency | 0.6 MHz | 0.2 MHz | 2.5 MHz | 1.2 MHz |
-| detuning of the repumper | −43 MHz | −18 MHz | +14 MHz | −8 MHz |
-| its reduced Rabi frequency  | 18.2 MHz | 3.3 MHz | 1.3 MHz | 0.8 MHz |
+| magnetic field B | 23.3 G | −31.3 G | 21.8 G | 50.0 G |
+| detuning of the pair Δ/2π | 64 MHz | 50 MHz | 60 MHz | 76 MHz |
+| probe ratio Ω_p/Ω_c | 0.081 | 0.058 | 0.138 | 0.125 |
+| offset of the narrow resonance ε/2π | +12 kHz | +44 kHz | +59 kHz | +44 kHz |
+| two-photon detuning δ_eff/2π | −3 kHz | +26 kHz | −22 kHz | −21 kHz |
+| detuning of the pump | −6 MHz | −58 MHz | −6 MHz | −10 MHz |
+| its reduced Rabi frequency | 0.6 MHz | 0.2 MHz | 2.5 MHz | 1.4 MHz |
+| detuning of the repumper | −47 MHz | −18 MHz | +13 MHz | −9 MHz |
+| its reduced Rabi frequency  | 17.7 MHz | 4.5 MHz | 1.0 MHz | 0.9 MHz |
 <!-- end settings_87 -->
-
-*__Table 32.2. The settings of the free tones of ⁸⁵Rb.__*
-
-<!-- begin settings_85 -->
-| Setting | D2, stretched pair | D1, end pair | D1, stretched pair |
-|---|---|---|---|
-| excited level of the pair | F′ = 3 | F′ = 2 | F′ = 3 |
-| magnetic field B | −25.6 G | −50.0 G | 48.7 G |
-| detuning of the pair Δ/2π | 37 MHz | 90 MHz | 50 MHz |
-| probe ratio Ω_p/Ω_c | 0.096 | 0.052 | 0.108 |
-| offset of the narrow resonance ε/2π | −146 kHz | +58 kHz | −113 kHz |
-| two-photon detuning δ_eff/2π | −143 kHz | +53 kHz | −133 kHz |
-| detuning of the pump | −43 MHz | −11 MHz | −5 MHz |
-| its reduced Rabi frequency | 0.3 MHz | 2.7 MHz | 1.3 MHz |
-| detuning of the repumper | −18 MHz | −36 MHz | −5 MHz |
-| its reduced Rabi frequency  | 2.0 MHz | 0.7 MHz | 0.7 MHz |
-<!-- end settings_85 -->
 
 ## References
 

@@ -30,7 +30,7 @@ CHAPTER, ROOT = 37, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
 minus = lambda text: text.replace("-", "−")
-FILES = ("one_laser", "light", "map", "after", "noise", "errors", "errors_d1", "shared", "together", "removal", "collisions", "experiments", "steady", "crossed", "longer", "longer_own")
+FILES = ("one_laser", "light", "map", "after", "noise", "errors", "errors_d1", "shared", "together", "removal", "collisions", "experiments", "steady", "crossed", "longer", "longer_own", "vapor")
 OTHERS = {"free": ("32_free_tones", "clouds.json"), "channels": ("34_cooling_channels", "clouds.json"), "channel_conditions": ("34_cooling_channels", "conditions.json"), "pulses": ("36_raman_cooling", "pairs.json"),
           "published": ("36_raman_cooling", "published.json"), "levels": ("32_free_tones", "levels.json")}
 STARTS, PURITIES, SCATTERS = ("colder", "default", "hotter"), (None, 20.0, 10.0), (0.0, 10.0, 20.0, 50.0, 100.0)
@@ -146,9 +146,9 @@ ADDED = ("AOM for\neach tone", "laser at\n795 nm", "laser far\nfrom D2", "pulses
 ROWS = (("Raman pulses", None), ("|1,−1⟩ → |2,−1⟩", ("pulses", "87", "end"), (0, 0, 1, 1), "20 mG"), ("|1,0⟩ → |2,0⟩", ("pulses", "87", "m = 0"), (0, 0, 1, 1), "1 G"), ("⁸⁵Rb, |2,−2⟩ → |3,−2⟩", ("pulses", "85", "end"), (0, 0, 1, 1), "20 mG"),
         ("Degenerate Raman cooling", None), ("|1,−1⟩ → |1,0⟩", ("pulses", "87", "degenerate"), (0, 0, 1, 1), "50 mG"),
         ("EIT cooling, free tones", None), ("D2 line, stretched pair", ("free", "87", "D2 stretched"), (1, 0, 0, 0), "10 mG"), ("D2 line, clock pair", ("free", "87", "D2 clock"), (1, 0, 0, 0), "0.3 G"),
-        ("D1 line, two probes", ("channels", "87", "D1 F'2 second"), (1, 1, 0, 0), "10 mG"), ("D1 line, stretched pair", ("free", "87", "D1 stretched"), (1, 1, 0, 0), "10 mG"), ("D1 line, clock pair", ("free", "87", "D1 clock"), (1, 1, 0, 0), "0.3 G"),
+        ("D1 line, two probes", ("channels", "87", "D1 F'2 second"), (1, 1, 0, 0), "10 mG"), ("D1 line, stretched pair, shifting tone", ("vapor", "87", "D1 stretched"), (1, 1, 0, 0), "2 mG"),
         ("D1 line, clock pair, shifting tone", ("toned",), (1, 1, 0, 0), "0.2 G"), ("D1 line, stretched pair, circular lattice", ("circled", "AOMs"), (1, 1, 0, 0), "5 mG"),
-        ("⁸⁵Rb, D2 line, stretched pair", ("free", "85", "D2 stretched"), (1, 0, 0, 0), "10 mG"),
+        ("⁸⁵Rb, D2 line, stretched pair", ("vapor", "85", "D2 stretched"), (1, 0, 0, 0), "10 mG"), ("⁸⁵Rb, D1 line, stretched pair, shifting tone", ("vapor", "85", "D1 stretched"), (1, 1, 0, 0), "4 mG"),
         ("EIT cooling, one laser with an EOM", None), ("D2 line, stretched pair, 50 G", ("alike", "D2 stretched, EOM"), (0, 0, 0, 0), "10 mG"), ("D2 line, clock pair", ("alike", "D2 clock, EOM"), (0, 0, 0, 0), "0.3 G"),
         ("D1 line, stretched pair, circular lattice", ("circled", "EOM"), (0, 1, 0, 0), "7 mG"),
         ("the design to build now", ("modulators", "D2 tone"), (0, 0, 0, 0), "1 G"))
@@ -174,6 +174,9 @@ def values_of(d, where):
     if where[0] == "circled":                                      # the lattice light of chapter 39
         rows = {r["extinction_dB"]: r for r in later("circled")["circular"]["-1"]["D1 stretched, " + where[1]]["rows"] if not r["partners"]} if later("circled") else {}
         return {n: (rows[dB]["n_window"], rows[dB]["sem_window"]) for n, dB in (("pure", None), ("20 dB", 20.0)) if dB in rows}
+    if where[0] == "vapor":                                        # both isotopes in the light of AOMs, from chapter 33
+        rows = overview.lone_rows(os.path.dirname(ROOT), *where[1:])
+        return pick([dict(r, scatter_mG=r.get("scatter_mG") or 0.0) for r in rows])
     if where[0] not in d and where[0] != "modulators":
         return {}
     if where[0] == "pulses":
@@ -189,6 +192,9 @@ def values_of(d, where):
 
 def borne(where, field):
     """the error of the field at which <n> of a scheme rises by half, from chapter 14 where it has the configuration"""
+    if where[0] == "vapor":
+        steady = overview.borne_with_aoms(os.path.dirname(ROOT))
+        return overview.said_field(steady[where[1:]]) if where[1:] in steady else field
     if where[0] in ("toned", "circled"):
         q = later("toned_field")["87"] if where[0] == "toned" and later("toned_field") else later("circled")["circular"]["-1"]["D1 stretched, " + where[1]] if where[0] == "circled" and later("circled") else None
         if q is None:
@@ -574,7 +580,10 @@ def page_values(d):
     if "levels" in d:                                             # the hot cloud of EIT cooling with more axial levels
         v["hot_levels"] = pages.pm(d["levels"]["24"]["n_window"], d["levels"]["24"]["sem_window"])
     q = overview.alike(os.path.dirname(ROOT))["D2 stretched, EOM"]          # the stretched pair with the EOM in 50 G
-    v.update(own_pair_pure=two(q[None]["n_window"]), own_pair_20=two(q[20.0]["n_window"]), own_pair_10=two(q[10.0]["n_window"]))
+    lined = overview.alike(os.path.dirname(ROOT))["D2 stretched, AOMs"]          # the same in free tones with the weak fifth one
+    v.update(own_pair_pure=two(q[None]["n_window"]), own_pair_20=two(q[20.0]["n_window"]), own_pair_10=two(q[10.0]["n_window"]), lined_20=two(lined[20.0]["n_window"]), lined_10=two(lined[10.0]["n_window"]))
+    if "vapor" in d:                                              # the pulses on 85Rb in the clouds that the vapor of 1e4 and of 1e5 atoms of 87Rb gives
+        v.update({"vapor_" + k: two(r["n_window"]) for k, r in zip(("small", "large"), sorted(d["vapor"]["rows"], key=lambda r: r["partners"]))})
     if "together" in d:                                           # the settings optimized for the partners: shared_ with those of a cloud of 1e4 atoms, five_ with five, and there_ the estimate of one atom in the first light
         q = {LABORATORY[n][0]: rows for n, rows in d["together"].items()}
         for k, rows in q.items():

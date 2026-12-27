@@ -24,7 +24,7 @@ The light of the laser is the lower arm, from which common AOMs make the control
 \nu_\mathrm{u} = \nu_\mathrm{L} + N f. \qquad (33.1)
 ```
 
-For ⁸⁵Rb two passes at <!--v:giga_85-->1.51<!--/v--> GHz bridge the ground splitting, as published for rubidium [2]. For ⁸⁷Rb four passes at <!--v:giga_87-->1.56<!--/v--> GHz do the same with two such AOMs. The tones then take drives between <!--v:drive_low-->79<!--/v--> and <!--v:drive_high-->225<!--/v--> MHz, which common AOMs reach ([Appendix B](APPENDIX.md#b-the-drives)). Both pairs of ⁸⁷Rb use the same <!--v:mods_87-->six<!--/v--> AOMs at other drives.
+For ⁸⁵Rb two passes at <!--v:giga_85-->1.51<!--/v--> GHz bridge the ground splitting, as published for rubidium [2]. For ⁸⁷Rb four passes at <!--v:giga_87-->1.56<!--/v--> GHz do the same with two such AOMs. The tones then take drives between <!--v:drive_low-->79<!--/v--> and <!--v:drive_high-->225<!--/v--> MHz, which common AOMs reach ([Appendix B](APPENDIX.md#b-the-drives)). Both pairs of ⁸⁷Rb use the same <!--v:mods_87-->six<!--/v--> AOMs at other drives. In impure light a weak line that empties |1,0⟩ helps the stretched pair as a fifth tone, with one more AOM ([chapter 14](../14_polarization/README.md#every-configuration-optimized-alike)).
 
 The plan follows a change of the lattice. The lines of the trapped atoms lie <!--v:line_shift-->29<!--/v--> MHz above those of the free ones and move in proportion to the depth. Every tone can move by <!--v:margin-->8<!--/v--> MHz within the range of its AOM, enough for a change of the depth by <!--v:depth_margin-->25<!--/v--> percent.
 
@@ -46,7 +46,7 @@ The undiffracted light and the other orders leave each AOM at another angle, so 
 
 An AOM at 1.5 GHz shifted light of 795 nm by 3 GHz in two passes, with 5 percent of it left [2]. More light is left after many passes at common drives. Eight passes gave 2.8 GHz with more than 20 percent [3], and twelve passes 4.2 GHz with 11 percent [4]. Every pass is one more alignment, and here the light is no concern.
 
-With the efficiency of ref. [2] the upper arm keeps <!--v:left_85-->5.0<!--/v--> percent of its light for ⁸⁵Rb and <!--v:left_87-->0.25<!--/v--> percent for ⁸⁷Rb. This arm serves the two weak tones, whose larger one needs <!--v:need_weak-->0.64<!--/v--> nW. It can have <!--v:have_weak_85-->44<!--/v--> µW for ⁸⁵Rb and <!--v:have_weak_87-->2.2<!--/v--> µW for ⁸⁷Rb.
+With the efficiency of ref. [2] the upper arm keeps <!--v:left_85-->5.0<!--/v--> percent of its light for ⁸⁵Rb and <!--v:left_87-->0.25<!--/v--> percent for ⁸⁷Rb. This arm serves the two weak tones, whose larger one needs <!--v:need_weak-->0.64<!--/v--> nW. It can have <!--v:have_weak_85-->52<!--/v--> µW for ⁸⁵Rb and <!--v:have_weak_87-->2.2<!--/v--> µW for ⁸⁷Rb.
 
 The control needs up to <!--v:need-->0.098<!--/v--> µW and does not pass the gigahertz AOM. Behind the splittings, a coupler with one output in use and two injections of 70 percent it can have <!--v:have_strong-->1.0<!--/v--> mW. Every tone thus keeps a reserve of a factor of <!--v:reserve-->3000<!--/v--> or more (Fig. 33.3b).
 
@@ -66,7 +66,7 @@ The light behind a gigahertz AOM also carries the amplitude noise of its drive, 
 
 The laser stands near the closed transition of the trapped atoms, so that its own light has to stay out of the fiber. With <!--v:share-->0.1<!--/v--> percent of the power of the control the estimate of ⟨n⟩ rises by <!--v:leak3_low-->12<!--/v--> to <!--v:leak3_high-->40<!--/v--> percent, and with a tenth of this light by at most <!--v:leak4_high-->4<!--/v--> percent (Fig. 33.4a). In moving clouds the rise is <!--v:rise_cloud_clock_87-->29 ± 5<!--/v--> percent for the clock pair and <!--v:rise_cloud_stretched_87-->38 ± 19<!--/v--> percent for the stretched pair of ⁸⁷Rb ([validation](VALIDATION.md#e-the-light-beside-the-tones)). The extinction of each path behind its AOM thus has to reach 40 dB, which a photodiode measures with the drives off.
 
-The harm depends on where the laser stands. Light <!--v:worst_above-->56<!--/v--> MHz above this transition raises the estimate of the clock pair of ⁸⁷Rb by a factor of <!--v:worst_factor-->2.8<!--/v-->. For the stretched pair light <!--v:worst_below-->8<!--/v--> MHz below it gives a factor of <!--v:worst_pair-->3.3<!--/v-->. Between the lines the light of the laser does nothing. One more AOM in front of the cell moves the laser to such a place. This is <!--v:guard_clock-->65<!--/v--> MHz below the transition for the clock pair and <!--v:guard_stretched-->327<!--/v--> MHz for the stretched pair of ⁸⁷Rb, and <!--v:guard_85-->277<!--/v--> MHz for ⁸⁵Rb. The same light then changes the estimate by less than 2 percent.
+The harm depends on where the laser stands. Light <!--v:worst_above-->56<!--/v--> MHz above this transition raises the estimate of the clock pair of ⁸⁷Rb by a factor of <!--v:worst_factor-->2.8<!--/v-->. For the stretched pair light <!--v:worst_below-->8<!--/v--> MHz below it gives a factor of <!--v:worst_pair-->3.3<!--/v-->. Between the lines the light of the laser does nothing. One more AOM in front of the cell moves the laser to such a place. This is <!--v:guard_clock-->65<!--/v--> MHz below the transition for the clock pair and <!--v:guard_stretched-->327<!--/v--> MHz for the stretched pair of ⁸⁷Rb, and <!--v:guard_85-->279<!--/v--> MHz for ⁸⁵Rb. The same light then changes the estimate by less than 2 percent.
 
 ![The estimated occupation against the frequency of laser light in the fiber, against the drive of an electro-optic modulator in one arm, and against the power of a tone that runs back along the fiber](images/fig4_leftover.png)
 
@@ -92,9 +92,31 @@ A share of 1 percent varies the intensity by 20 percent. The control and the rep
 
 The light that leaves one end of the fiber runs into the collimator of the other end. Its angled connector and a small tilt of every window keep this light out of the core.
 
-## Two isotopes
+## Both isotopes from the same vapor
 
-Natural rubidium holds 72 percent of ⁸⁵Rb and 28 percent of ⁸⁷Rb [9]. The same vapor thus gives 2.6 times more atoms of ⁸⁵Rb. Its clouds end hotter. With free tones the stretched pair of the D2 line reaches <!--v:n_stretched_85-->0.027<!--/v-->, against <!--v:n_stretched_87-->0.0057<!--/v--> for ⁸⁷Rb ([chapter 32](../32_free_tones/README.md)).
+Natural rubidium holds 72 percent of ⁸⁵Rb and 28 percent of ⁸⁷Rb [9]. The same vapor thus gives <!--v:more-->2.6<!--/v--> times more atoms of ⁸⁵Rb. Every pair of both isotopes was searched in the same way, with the shifting tone of [chapter 34](../34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels) beside the four tones. The searches cover one atom in a site and the clouds that this vapor gives. Where the clouds of ⁸⁷Rb stand in chapters [14](../14_polarization/README.md), [34](../34_cooling_channels/README.md) and [37](../37_best_scheme/README.md) they are taken from there. Searches from other starts agree with them within 8 percent in the estimate.
+
+![The mean axial occupation of both isotopes for one atom in a site and in the clouds from the same vapor, and the atoms that end in the axial ground level](images/fig5_isotopes.png)
+
+*__Fig. 33.5. Both isotopes from the same vapor,__ in the light of an AOM for each tone, optimized for each cloud. ⟨n⟩ (a) on the D2 line and (b) on the D1 line, for one atom in a site and for the clouds that the vapor of 10⁴ and of 10⁵ atoms of ⁸⁷Rb gives. (c) The atoms that end trapped in the axial ground level for each atom of ⁸⁷Rb that is loaded, in the clouds of 10⁴ atoms.*
+
+On the D1 line the two isotopes end equally cold in the smaller cloud. The stretched pairs reach <!--v:sv_85_d1s_4-->0.010<!--/v--> with ⁸⁵Rb and <!--v:sv_87_d1s_4-->0.010<!--/v--> with ⁸⁷Rb (Fig. 33.5b). In the larger cloud ⁸⁵Rb is the colder one, at <!--v:sv_85_d1s_5-->0.020<!--/v--> against <!--v:sv_87_d1s_5-->0.034<!--/v-->. With one atom in a site it ends at <!--v:sv_85_d1s_one-->0.0083<!--/v-->, and ⁸⁷Rb at <!--v:sv_87_d1s_one-->0.0044<!--/v-->.
+
+On the D2 line ⁸⁷Rb stays the colder isotope. Its stretched pair reaches <!--v:sv_87_d2s_4-->0.011<!--/v--> in the smaller cloud, and that of ⁸⁵Rb <!--v:sv_85_d2s_4-->0.025<!--/v-->. No other pair of ⁸⁵Rb cools on this line.
+
+Nearly every atom that stays trapped is in n = 0 all the same. The smaller cloud of ⁸⁵Rb thus holds <!--v:cold_85_d1s-->2.5<!--/v--> atoms in the axial ground level for each atom of ⁸⁷Rb that is loaded on the D1 line, and <!--v:cold_85_d2s-->2.5<!--/v--> on the D2 line. ⁸⁷Rb gives <!--v:cold_87_d1s-->1.0<!--/v--> and <!--v:cold_87_d2s-->1.0<!--/v--> (Fig. 33.5c).
+
+The stretched pairs take a field that repeats from run to run. In light optimized for a steady field ⟨n⟩ on the D1 line rises by half when the field errs by <!--v:borne_85_d1s-->4<!--/v--> mG for ⁸⁵Rb and by <!--v:borne_87_d1s-->3<!--/v--> mG for ⁸⁷Rb. With a scatter by 10 mG and light optimized for it they end at <!--v:sv_85_d1s_10mG-->0.013<!--/v--> and <!--v:sv_87_d1s_10mG-->0.0074<!--/v-->. The clock pair of ⁸⁷Rb tolerates an error of a tenth of a gauss. In ⁸⁵Rb the pair that does not feel the field shares its atoms with three other Λ systems ([chapter 31](../31_rubidium85/README.md#the-moving-clouds)). The isotope ⁸⁵Rb therefore suits the uses that need many atoms in the ground level. The coldest atoms at 780 nm and a pair that tolerates a poor field come with ⁸⁷Rb.
+
+The collisions make the difference. An atom with N partners in its site gains axial quanta at the rate
+
+```math
+\left( \frac{\mathrm{d}\langle n \rangle}{\mathrm{d}t} \right)_\mathrm{coll} = N \gamma \overline{\Delta n}, \qquad (33.4)
+```
+
+with the rate γ of the collisions with one partner and the mean number $`\overline{\Delta n}`$ of axial quanta that one of them leaves to the atom. For ⁸⁵Rb γ is <!--v:met_85-->2.7<!--/v--> per second and $`\overline{\Delta n}`$ is <!--v:quanta_85-->0.9<!--/v-->. For ⁸⁷Rb they are <!--v:met_87-->7.1<!--/v--> per second and <!--v:quanta_87-->2.0<!--/v-->. The scattering length of ⁸⁵Rb is negative, so that its s wave vanishes near 0.37 mK, a Ramsauer–Townsend minimum. In ⁸⁷Rb the d wave has a resonance at this energy ([chapter 23](../23_density/README.md)). Each partner thus heats an atom of ⁸⁵Rb <!--v:heat_partner-->6<!--/v--> times less, and the whole cloud from the same vapor <!--v:heat_vapor-->2.3<!--/v--> times less.
+
+Collisions that change the hyperfine level are left out. They need an atom of ⁸⁵Rb in F = 3, where fewer than <!--v:upper_85-->4<!--/v--> percent of the atoms are while they are cooled. With a rate coefficient of 10⁻¹¹ cm³/s, near the largest that an s wave allows here, about <!--v:exchange-->0.73<!--/v--> percent of the atoms would meet such a partner within 10 ms in the densest cloud on the D1 line.
 
 The light of the magneto-optical trap and of the molasses has to change with the isotope, by <!--v:mot_cooling-->1.1<!--/v--> GHz, and that of their repumper by <!--v:mot_repump-->2.5<!--/v--> GHz. These beams carry milliwatts, and this plan covers the cooling light in the fiber alone.
 

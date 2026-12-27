@@ -81,7 +81,7 @@ def moving_frame(model, tones, N, eta, site=None):
 @lru_cache(maxsize=64)
 def _linked(n, coupled, jumps):
     """the elements (row, column) of the internal density matrix that a generator links to the populations, from the bytes of the pattern of its couplings and those of the patterns of its jumps:
-    (rows, columns, index of each element or -1, index of its transpose, whether two elements share the column, whether they share the row)"""
+    (rows, columns, index of each element or -1, index of its transpose)"""
     I = np.eye(n)
     pattern = np.frombuffer(coupled, bool).reshape(n, n)
     linked = (np.kron(pattern, I) + np.kron(I, pattern)) > 0
@@ -97,7 +97,7 @@ def _linked(n, coupled, jumps):
     ro, co = np.divmod(np.nonzero(reach)[0], n)
     place = np.full((n, n), -1)
     place[ro, co] = np.arange(len(ro))
-    return ro, co, place, place[co, ro], co[:, None] == co[None, :], ro[:, None] == ro[None, :]
+    return ro, co, place, place[co, ro]
 
 
 def pair_rates(L, E, home, pairs=PAIRS):
@@ -108,41 +108,52 @@ def pair_rates(L, E, home, pairs=PAIRS):
     n, N = L.n, L.N
     I = np.eye(n)
     H, K = L.H.reshape(n, N, n, N), L.K.reshape(n, N, n, N)[:, 0, :, 0]
-    ro, co, place, flip, same_column, same_row = _linked(n, (np.abs(H[:, 0, :, 0]) + np.abs(K) + I > 1e-14).tobytes(), tuple((A != 0).tobytes() for As, _, _ in L.channels for A in As))
+    ro, co, place, flip = _linked(n, (np.abs(H[:, 0, :, 0]) + np.abs(K) + I > 1e-14).tobytes(), tuple((A != 0).tobytes() for As, _, _ in L.channels for A in As))
     size, diag = len(ro), (ro == co).astype(float)
-    large = size > SPARSE                                                    # the same equations with sparse matrices, which such a pattern fills to a few percent
-    if large:
-        index, eye = ro * n + co, sp.identity(n, format="csr")
-        linked = lambda A, B: sp.kron(A, B, format="csr")[index][:, index]
-        left = lambda A: linked(sp.csr_matrix(A), eye)
-        right = lambda A: linked(eye, sp.csr_matrix(A.conj()))
-    else:
-        left = lambda A: A[ro[:, None], ro] * same_column
-        right = lambda A: A.conj()[co[:, None], co] * same_row
-    trace = lambda X, s: np.sum(X[co, ro] * s)                              # Tr X s
+    large, every = size > SPARSE, np.arange(n)                               # the same equations with sparse matrices, which such a pattern fills to a few percent
+
+    def placed(to, of, v):
+        """the elements v of a matrix on the linked elements, as (rows, columns, values)"""
+        keep = (to >= 0) & (of >= 0)
+        return to[keep], of[keep], v[keep]
+
+    def left(A):
+        """X -> A X"""
+        r, c = np.nonzero(A)
+        return placed(place[r[:, None], every], place[c[:, None], every], np.repeat(A[r, c][:, None], n, axis=1))
+
+    def right(A):
+        """X -> X A^dagger"""
+        r, c = np.nonzero(A)
+        return placed(place[every, r[:, None]], place[every, c[:, None]], np.repeat(A[r, c].conj()[:, None], n, axis=1))
 
     def returned(As):
-        """the matrix of sum A rho A^dagger on the linked elements, from the few elements of each jump A"""
-        if large:
-            return sum(linked(sp.csr_matrix(A), sp.csr_matrix(A.conj())) for A in As)
-        J = np.zeros((size, size), complex)
+        """X -> sum A X A^dagger, from the few elements of each jump A"""
+        found = []
         for A in As:
             r, c = np.nonzero(A)
-            v, to, of = A[r, c], place[r[:, None], r], place[c[:, None], c]
-            keep = (to >= 0) & (of >= 0)
-            J[to[keep], of[keep]] += (v[:, None] * v.conj())[keep]
-        return J
-    channels = [(w, M, returned(As), sum(A.conj().T @ A for A in As)) for As, w, M in L.channels]
+            found.append(placed(place[r[:, None], r], place[c[:, None], c], A[r, c][:, None] * A[r, c].conj()))
+        return tuple(np.concatenate(q) for q in zip(*found))
+
+    def added(terms, make=sp.coo_matrix):
+        """the sum of factor x matrix over terms, with the elements of every matrix as placed gives them. make is the kind of sparse matrix, for a product or for a solve"""
+        to, of, v = np.concatenate([m[0] for _, m in terms]), np.concatenate([m[1] for _, m in terms]), np.concatenate([x * m[2] for x, m in terms])
+        if large:
+            return make((v, (to, of)), shape=(size, size))
+        at = to * size + of
+        return (np.bincount(at, v.real, size ** 2) + 1j * np.bincount(at, v.imag, size ** 2)).reshape(size, size)
+    trace = lambda X, s: np.sum(X[co, ro] * s)                              # Tr X s
+    jumps = [returned(As) for As, _, _ in L.channels]
+    channels = [(w, M, added([(1.0, m)]), sum(A.conj().T @ A for A in As)) for (As, w, M), m in zip(L.channels, jumps)]
     overlap = lambda w, M, a, b, c, d: np.sum(w * M[:, a, b] * M[:, c, d].conj())
     Heff = {j: H[:, j, :, j] - E[j] * I - 0.5j * K for j in {q for k in pairs for q in (k - 1, k)}}
     first, solvers = pairs[0] - 1, {}
     # the internal state alone, in which every recoil keeps the atom: one matrix for every level, with the trace in the place of the first element, a population
-    G = -1j * (left(Heff[first]) - right(Heff[first])) + sum(np.sum(w) * J for w, _, J, _ in channels)
-    if large:
-        G = sp.vstack([sp.csr_matrix(diag.astype(complex)), G.tocsr()[1:]], format="csc")
-    else:
-        G[0] = diag
-    factor = (lambda G: splu(sp.csc_matrix(G), permc_spec="MMD_AT_PLUS_A").solve) if large else (lambda G: partial(sla.lu_solve, sla.lu_factor(G, check_finite=False), check_finite=False))
+    from_left, from_right = {j: left(A) for j, A in Heff.items()}, {j: right(A) for j, A in Heff.items()}
+    below = lambda m: tuple(q[m[0] > 0] for q in m)                         # without the first row
+    whole = (np.zeros(n, int), np.nonzero(diag)[0], np.ones(n, complex))
+    G = added([(-1j, below(from_left[first])), (1j, below(from_right[first]))] + [(np.sum(w), below(m)) for (w, *_), m in zip(channels, jumps)] + [(1.0, whole)], sp.csc_matrix)
+    factor = (lambda G: splu(G).solve) if large else (lambda G: partial(sla.lu_solve, sla.lu_factor(G, check_finite=False), check_finite=False))
     solve = factor(G)
     unit = np.zeros(size, complex)
     unit[0] = 1.0
@@ -158,8 +169,13 @@ def pair_rates(L, E, home, pairs=PAIRS):
         """the rate of the transitions from the level i to the level f in the internal state, and the coherence of the two levels that carries them"""
         V = H[:, f, :, i]
         if (i, f) not in solvers:
-            G = -1j * (left(Heff[f]) - right(Heff[i])) + sum(overlap(w, M, f, f, i, i) * J for w, M, J, _ in channels) - 1j * (E[f] - E[i]) * (sp.identity(size, format="csr") if large else np.eye(size))
-            solvers[i, f] = factor(G), -1j * left(V) + sum(overlap(w, M, f, i, i, i) * J for w, M, J, _ in channels)
+            if (f, i) in solvers:                                           # the Hermitian conjugate of the coherence follows the same equation
+                back = solvers[f, i][0]
+                invert = lambda v: back(v[flip].conj())[flip].conj()
+            else:
+                k = np.arange(size)
+                invert = factor(added([(-1j, from_left[f]), (1j, from_right[i]), (-1j * (E[f] - E[i]), (k, k, np.ones(size)))] + [(overlap(w, M, f, f, i, i), m) for (w, M, *_), m in zip(channels, jumps)], sp.csc_matrix))
+            solvers[i, f] = invert, added([(-1j, left(V))] + [(overlap(w, M, f, i, i, i), m) for (w, M, *_), m in zip(channels, jumps)])
         invert, start = solvers[i, f]
         s = -invert(start @ state)
         rate = 2 * np.real(1j * trace(V.conj().T, s) + sum(overlap(w, M, f, f, f, i) * trace(JJ, s) for w, M, _, JJ in channels))
@@ -170,7 +186,7 @@ def pair_rates(L, E, home, pairs=PAIRS):
     populations[ro[ro == co]] = np.real(rho[ro == co])
     # the internal state after a cooling photon, and the integrals of its approach to the stationary one
     f, i, cooled = pairs[0] - 1, pairs[0], found[0][1]
-    Q = 1j * right(H[:, f, :, i]) @ cooled + sum(overlap(w, M, f, i, f, f) * (J @ cooled) for w, M, J, _ in channels)
+    Q = added([(1j, right(H[:, f, :, i]))]) @ cooled + sum(overlap(w, M, f, i, f, f) * (J @ cooled) for w, M, J, _ in channels)
     Q = Q + Q[flip].conj() + sum(overlap(w, M, f, i, f, i) * (J @ rho) for w, M, J, _ in channels)
     inside = max(populations[home], 1e-12)
     dark = inside + sum(abs(rho[place[home, c]]) ** 2 for c in range(n) if c != home and place[home, c] >= 0) / inside

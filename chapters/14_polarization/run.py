@@ -17,6 +17,8 @@
     python run.py families      results/equal.json     the settings of each ratio followed to every other one, with clouds where two families of settings lie close
     python run.py moved         results/equal.json     the same configurations searched with the dark resonance moved
     python run.py elsewhere     results/equal.json     the clouds of the pairs of the D1 line at the settings that chapter 34 finds for pure light
+    python run.py gathered      results/equal.json     the configurations of the D2 line from the settings that chapters 24 and 33 find for the same conditions, also with several atoms in a site
+                                results/occupied.json
     python run.py component     results/component.json the estimate of the clock pair of the D1 line at its settings of 20 dB with one beam impure or none
     python run.py occupied      results/occupied.json  the same in pure light with a few and with many atoms in each site, whose collisions heat them
     python run.py waves         results/waves.json     two of them with the motion of every atom in all three dimensions as a wave function, beside the classical orbits across the core
@@ -441,6 +443,59 @@ def elsewhere():
                 _store_equal({(name, None): new})
 
 
+GATHERED = 0.95                                                    # of the stage gathered: the estimate over that of the row below which the clouds follow
+
+
+def from_others(name):
+    """{(extinction ratio, partners in a site): settings y} that chapter 24 finds for one condition of the apparatus at a time, and chapter 33 for the light of AOMs, for a configuration of the D2 line of 87Rb"""
+    out, there = {}, lambda chapter, file: os.path.join(ROOT, chapter, "results", file)
+    if os.path.exists(there("24_tolerances", "single.json")):
+        q = O.load(os.path.dirname(there("24_tolerances", "single.json")), "single.json")["clouds"].get("87 " + name, {})
+        for case, key in (("ideal", (None, 0.0)), ("20 dB", (20.0, 0.0)), ("10 dB", (10.0, 0.0)), ("1e4 atoms", (None, 1.4)), ("1e5 atoms", (None, 14.0))):
+            if case in q:
+                out.setdefault(key, []).append(q[case]["y"])
+    file = there("33_aom_light", "alike_87_%s.json" % name.split(",")[0].replace(" ", "_").replace("clock", "clock_2"))
+    if name.endswith("AOMs") and os.path.exists(file):
+        for r in O.load(os.path.dirname(file), os.path.basename(file))["rows"]:
+            if not r.get("scatter_mG"):
+                out.setdefault((r["extinction_dB"], float(r["partners"])), []).append(r["x"][:9])
+        out[15.0, 0.0] = out.get((20.0, 0.0), []) + out.get((10.0, 0.0), [])
+    return out
+
+
+def gathered(names=None):
+    """the configurations of the D2 line once more from the settings of from_others for the same conditions. Where the estimate then falls by more than 5 percent, the clouds of
+    the stages equal and occupied decide, on the same atoms as before. Chapter 37 holds the light of AOMs with several atoms in a site"""
+    from core import optima as OPT
+    with Pool(WORKERS) as pool:
+        for name in [n for n in OPT.NAMES if n.startswith("D2") and (names is None or n in names)]:
+            tag, steps, eom = name.replace(", ", "_").replace(" ", "_"), np.array(OPT.box(name)[3], float), name.endswith("EOM")
+            equal_, shared = ({(q["extinction_dB"], 0.0) if "extinction_dB" in q else (None, q["partners"]): q for q in O.load(RESULTS, file)["rows"] if q["name"] == name} for file in ("equal.json", "occupied.json"))
+            for (db, number), found in from_others(name).items():
+                row = (shared if number else equal_).get((db, number))
+                if row is None:
+                    continue
+                found = OPT.with_lines(name, found + [row["y"]])
+                q = keep.unit(UNITS, "gathered_%s_%s_%g" % (tag, "pure" if db is None else "%g" % db, number), [[row["y"]] + found, db, number], lambda: OPT.search(name, [row["y"]] + found, pool, db, best=2, partners=number, apart=0.5))
+                apart = float(np.max(np.abs(np.subtract(q["y"], OPT.whole(name, row["y"]))) / steps))
+                print("%s, %s dB, %g partners: %.5f before, %.5f from" % (name, db, number, row["estimate"], q["n"]), [None if v is None else round(v, 4) for v in q["starts"]], "%.1f steps apart" % apart, flush=True)
+                if q["n"] > GATHERED * row["estimate"]:
+                    continue
+                if number:
+                    c = pool.map(_occupied_cloud, [("gathered_cloud_%s_%g_%d" % (tag, number, k), name, q["y"], k, number) for k in range(OCCUPIED_CLOUDS)], chunksize=1)
+                    n = np.array([v["n_window"] for v in c])
+                    new = dict(row, y=q["y"], estimate=q["n"], n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n))), clouds=n.tolist(), **{k: float(np.mean([v[k] for v in c])) for k in ("lost_10ms", "P0", "photons", "home")},
+                               times_us=c[0]["times_us"], n_t=np.mean([v["n_t"] for v in c], axis=0).tolist())
+                else:
+                    new = _equal_clouds(pool, "gathered_cloud_" + tag, name, {db: q})[name, db]
+                print("   clouds %.4f +- %.4f, %.4f +- %.4f before" % (new["n_window"], new["sem_window"], row["n_window"], row["sem_window"]), flush=True)
+                if new["n_window"] < row["n_window"] and number:
+                    d = O.load(RESULTS, "occupied.json")
+                    O.save(RESULTS, "occupied.json", dict(d, rows=[new if (r["name"], r["partners"]) == (name, number) else r for r in d["rows"]]))
+                elif new["n_window"] < row["n_window"]:
+                    _store_equal({(name, db): new})
+
+
 def equal(names=None):
     """every configuration with the same freedom: the search at each ratio starts from the settings known for pure light, those of chapter 28 among them, and from those found at the other ratios, twice through all of them. Several
     processes may compute one configuration each"""
@@ -584,7 +639,7 @@ def errors():
     O.save(RESULTS, "errors.json", dict(errors_mG=ERRORS_MG, configurations=out))
 
 
-STAGES = dict(equal=equal, families=families, moved=moved, elsewhere=elsewhere, component=component, occupied=occupied, waves=waves, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
+STAGES = dict(equal=equal, families=families, moved=moved, elsewhere=elsewhere, gathered=gathered, component=component, occupied=occupied, waves=waves, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
 
 if __name__ == "__main__":
     os.makedirs(RESULTS, exist_ok=True)
