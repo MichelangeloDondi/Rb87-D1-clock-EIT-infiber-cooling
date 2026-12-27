@@ -1,7 +1,7 @@
 # 45. Raman pulses with the light of the lattice
 
 <!-- begin nav -->
-[← 44. Tripods and double EIT](../44_tripods/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 44. Tripods and double EIT](../44_tripods/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md)
 <!-- end nav -->
 
 The Raman pulses of [chapter 41](../41_sequences/README.md#pulses-from-a-second-laser) take a second laser near the D2 line. The lattice already sends strong light through the same core. This chapter lets it drive the pulses, together with a second beam at 1064 nm that shares its path. The same sweeps read the axial levels and cool them. A microwave can replace the second beam when the polarizations of the lattice are turned.
@@ -83,6 +83,26 @@ at every distance from the axis alike. At 45° the sites of |1,−1⟩ and |2,�
 A sweep of 1 ms at a Rabi frequency of 33 kHz moves <!--v:mw_one-->27<!--/v--> percent of n = 1 (Fig. 45.5b). This needs a microwave field of about 27 mG at the atoms. The strength at the end of a fiber depends on the metal around it and has to be measured there. A wave plate in one lattice beam sets the angle.
 
 The turned lattice also changes the EIT cooling, since the probe and the control then act between displaced sites. The clock pair ends at <!--v:t_clock_45-->0.019<!--/v--> at 45° in place of <!--v:t_clock_0-->0.016<!--/v-->, and the stretched pair at <!--v:t_stretched_45-->0.0080<!--/v--> in place of <!--v:t_stretched_0-->0.0069<!--/v--> (Fig. 45.5c).
+
+## The place of the modulator
+
+![The power in the lines of a modulated beam for two modulation indices, and the atoms that one sweep moves with the modulator in a lattice beam against the phase between its two polarizations](images/fig6_modulator.png)
+
+*__Fig. 45.6. A modulator in the second beam or in a lattice beam.__ (a) The power in each line of a phase-modulated beam for two modulation indices. (b) The atoms of n = 1 that one sweep of 2 ms moves with <!--v:m_total-->30<!--/v--> mW of modulated light, against the phase between the two polarizations of the lattice beam. The dashed line is the second beam.*
+
+A phase modulator at 6.8 GHz makes the resonant line. An index of 1.84 puts the largest possible share of the power, <!--v:m_first-->34<!--/v--> percent, into each first sideband (Fig. 45.6a). The carrier then keeps <!--v:m_carrier-->10<!--/v--> percent. An index of 2.405 empties the carrier and leaves <!--v:m_first_empty-->27<!--/v--> percent in each first sideband.
+
+The second beam has another frequency than the lattice, for example by 110 MHz. Only one of its first sidebands then meets the resonance. The patterns that all its lines form with the lattice light move at 58 m/s or faster, and the atoms see their mean. The carrier can stay, and 1.84 gives the strongest pulses.
+
+The modulator can also stand in a lattice beam, where a part of the light with the crossed polarization passes it. Both first sidebands are then resonant and give opposite momenta. With the phase φ between the two polarizations their couplings add to
+
+```math
+\hbar \Omega_\mathrm{R} \left[\cos \varphi + \cos(2 k_\mathrm{t} z + \varphi)\right], \qquad (45.4)
+```
+
+which replaces Eq. (45.2). At φ = 0 the red sideband is forbidden and only the carrier is driven. At 90° the carrier vanishes, and the sideband is twice as strong as with the second beam. One sweep then moves <!--v:m_locked-->44<!--/v--> percent of n = 1 (Fig. 45.6b).
+
+Below <!--v:m_equal-->34<!--/v--> degrees the second beam moves more atoms. The paths of the two polarizations therefore need a lock. This place also takes the index of 2.405, because a carrier with the crossed polarization would make the light of the trap elliptical.
 
 ## The three ways compared
 

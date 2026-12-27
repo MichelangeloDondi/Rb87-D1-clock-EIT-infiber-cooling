@@ -1,0 +1,99 @@
+% written by tools/latex.py from docs/OPEN_QUESTIONS.md
+
+\chapter{Open questions}\label{docs:open_questions}
+
+Each question below says what the study already knows, what is missing and where to begin. Fig.~\ref{fig:docs:open_questions:1} places them along the path of the atoms.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/questions.pdf}
+  \caption{\pagefig{1}{fig:docs:open_questions:1}\textbf{The open questions} along the path of the atoms, from the core of the fiber to the use of the cooled cloud. The color says what each one needs first.}
+\end{figure}
+
+\section{In the apparatus}\label{docs:open_questions:in-the-apparatus}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/budget.pdf}
+  \caption{\pagefig{2}{fig:docs:open_questions:2}\textbf{What the unknown conditions can change.} $\langle n\rangle$ of the moving cloud from 200/30~$\mu K$ with one condition of the design to build now changed at a time. The vertical line is the design itself.}
+\end{figure}
+
+\subsection{The atoms in the core}\label{docs:open_questions:1-the-atoms-in-the-core}
+
+The transport should bring the atoms into the core at about 100/17~$\mu K$, with 98~percent of them on bound orbits (\hyperref[chapters:20_transport]{chapter 20}). Neither their temperature nor their number has been measured there. A start at 400/60~$\mu K$ leaves 27~percent of the atoms trapped in the axial ground level, against 49~percent from 200/30~$\mu K$. The absorption of a weak probe gives the number. The lattice shifts the line by the local depth, so that the shape of the line should give their radial extent.
+
+\subsection{The returned light and its purity}\label{docs:open_questions:2-the-returned-light-and-its-purity}
+
+With a quarter of the light returned in place of a half $\langle n\rangle$ of the design rises by 68~percent, or by 41~percent once the light is searched again. At an extinction ratio of 10~dB the clock pair ends at 0.062 in place of 0.016. The atoms can measure the purity of each beam inside the fiber. The first step is the pumping into $|2,+2\rangle$ of \hyperref[docs:measurement:polarization-purity]{the calibrations}.
+
+\subsection{The second guided mode}\label{docs:open_questions:3-the-second-guided-mode}
+
+One percent of the light in the LP$_{02}$ mode raises $\langle n\rangle$ of the design by 42~percent, and the photographs of the guided light need about this much. The outer edge of the blue sideband measures the share at the atoms (\hyperref[chapters:19_guided_mode:tests-of-the-second-mode]{chapter 19}). Two settings of the coupling show whether a better launch removes it.
+
+\section{In the model}\label{docs:open_questions:in-the-model}
+
+\subsection{Light that the atoms exchange}\label{docs:open_questions:4-light-that-the-atoms-exchange}
+
+The atoms of a site collide in the model, and the cloud absorbs the probe along its length (chapters \hyperref[chapters:23_density]{23} and \hyperref[chapters:26_optical_depth]{26}). A photon that one atom scatters and another absorbs is left out, as are the collisions that the cooling light assists. A photon on resonance is absorbed again on its way out of the cloud with a probability of about
+\begin{equation}
+p \simeq \frac{N\sigma_0}{(2\pi)^{3/2}\ell_r\ell_z}, \qquad \sigma_0 = \frac{3\lambda^2}{2\pi},
+\pageeq{1}{eq:docs:open_questions:1}
+\end{equation}
+
+\noindent for $N$ atoms in a cloud of rms radius $\ell_r$ and length $\ell_z$. At 200~$\mu K$ across the core and a length of 1.1~mm this is 3~percent for $10^{4}$ atoms and a quarter for $10^{5}$. The detuning of the scattered light lowers it. The next step weighs this and adds the photon to the random events of \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/collisions.py}{\texttt{core/\allowbreak{}collisions.\allowbreak{}py}}.
+
+\subsection{The probe and the control swapped}\label{docs:open_questions:5-the-probe-and-the-control-swapped}
+
+The strong control drives $|2,+1\rangle$ and the dark state is mostly $|1,-1\rangle$. Swapped, the strong field drives $|1,-1\rangle \to |2',0\rangle$, whose dipole factor is 1/12 in place of 1/4. It needs three times the power for the same Rabi frequency, and the dark state lies mostly in $|2,+1\rangle$, which other tones empty. Free tones allow both assignments. A search from the swapped one with the problem of \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/free.py}{\texttt{core/\allowbreak{}free.\allowbreak{}py}} decides between them, as those of \hyperref[chapters:32_free_tones]{chapter 32} do for each pair.
+
+\subsection{All parameters at once}\label{docs:open_questions:6-all-parameters-at-once}
+
+The study moves one parameter at a time, or draws several from their likely ranges (\hyperref[chapters:24_tolerances]{chapter 24}). An analysis of the variance over all of them gives the share of each parameter, and of each pair of them, in the spread of $\langle n\rangle$. It starts from the stage \texttt{apparatus} of \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/24_tolerances/run.py}{\texttt{run.\allowbreak{}py}} in chapter 24, with more draws.
+
+\section{In the light and the fiber}\label{docs:open_questions:in-the-light-and-the-fiber}
+
+\subsection{Cooling beams with a flat profile}\label{docs:open_questions:7-cooling-beams-with-a-flat-profile}
+
+The light shift that places the narrow resonance falls away from the axis. With $p_c$($r$) the profile of the control and $p(r)$ that of the lattice the resonance lies at
+\begin{equation}
+\frac{\delta_+(r)}{\omega_z(r)} \simeq \frac{\Omega_c^2}{4\omega_z}\frac{p_c(r)}{p(r)^{1/2}\left\{\Delta + \omega_S\left[1 - p(r)\right]\right\}},
+\pageeq{2}{eq:docs:open_questions:2}
+\end{equation}
+
+\noindent with $\omega_S$ the shift of the line on the axis. Perfectly even light closes most of the gap to one atom on the axis on the D1 line, and little of it on the D2 line (\hyperref[chapters:34_cooling_channels_appendix:d-cooling-light-wider-than-the-lattice]{Appendix 34D}). Open are the profiles that a fiber can carry over its length and the tolerance to two launches of different sizes. The photographs of \hyperref[docs:apparatus:transverse-intensity-profile]{the guided mode} give a first profile.
+
+\subsection{Another core or a flat lattice}\label{docs:open_questions:8-another-core-or-a-flat-lattice}
+
+At a fixed power $P$ of each lattice beam the trap follows the 1/$e^{2}$ radius $w$ of the mode:
+\begin{equation}
+U \propto \frac{P}{w^2}, \qquad \omega_z \propto \frac{P^{1/2}}{w}, \qquad \omega_r \propto \frac{P^{1/2}}{w^2}, \qquad \eta \propto \frac{w^{1/2}}{P^{1/4}}.
+\pageeq{3}{eq:docs:open_questions:3}
+\end{equation}
+
+A mode of 10~$\mu m$ binds the atoms more tightly and captures fewer of them from the molasses (\hyperref[docs:implementations:the-fiber]{the fiber}). A flat lattice holds every atom at the same depth, in a shallower trap. Neither has been followed through the cooling. The first step for a smaller core is one command, \texttt{simulate.\allowbreak{}py -{}-mode-radius 10 -{}-optimize}. For a flat lattice \texttt{profile} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/trap.py}{\texttt{core/\allowbreak{}trap.\allowbreak{}py}} takes the new shape.
+
+\section{Beyond the axial motion}\label{docs:open_questions:beyond-the-axial-motion}
+
+\subsection{The motion across the core}\label{docs:open_questions:9-the-motion-across-the-core}
+
+The cooling light acts along the fiber alone, and the atoms keep their radial temperature. It limits a memory in linear light and an interferometer. Our group studies cooling across the core with the control beam in the LP$_{11}$ and LP$_{21}$ modes. In the model \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/modes.py}{\texttt{core/\allowbreak{}modes.\allowbreak{}py}} holds light in two guided modes, and \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/eit_3d.py}{\texttt{core/\allowbreak{}eit\_\allowbreak{}3d.\allowbreak{}py}} an atom whose whole motion is a wave function.
+
+\subsection{Another atom and another wavelength}\label{docs:open_questions:10-another-atom-and-another-wavelength}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/isotopes.pdf}
+  \caption{\pagefig{3}{fig:docs:open_questions:3}\textbf{The two rubidium isotopes and cesium.} (a) The hyperfine interval of the ground level. (b) That of the excited level of the D1 line. (c) The number of ground sublevels.}
+\end{figure}
+
+$^{85}$Rb ends hotter than $^{87}$Rb in the same fiber (\hyperref[chapters:31_rubidium85]{chapter 31}). Cesium has a hyperfine interval of 1168~MHz in its excited D1 level, against 817~MHz in $^{87}$Rb, which weakens the path through the second excited level (\hyperref[theory:four_paths:t26-no-exact-dark-state]{Sect.~\ref{theory:four_paths:t26-no-exact-dark-state}}). It also allows lattices whose light leaves the D2 line unshifted. Its data belong in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/constants.py}{\texttt{core/\allowbreak{}constants.\allowbreak{}py}} beside those of the two isotopes, which \texttt{ISOTOPE} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/config.py}{\texttt{config.\allowbreak{}py}} selects.
+
+\subsection{The release of the cooled atoms}\label{docs:open_questions:11-the-release-of-the-cooled-atoms}
+
+An atom released at once from the axial ground level keeps a spread of several photon momenta. A slow release brings the cloud to 77~nK along the fiber (\hyperref[chapters:40_uses]{chapter 40}). After a free expansion for a time $t$, a short harmonic kick of frequency $\omega_k$ and duration $\tau$ can remove the correlation of position and velocity:
+\begin{equation}
+\omega_k^2\tau = \frac{1}{t} \quad \Rightarrow \quad v_\mathrm{f} = -\frac{z_\mathrm{i}}{t}.
+\pageeq{4}{eq:docs:open_questions:4}
+\end{equation}
+
+The final spread is then the length of the cloud over $t$. Open are the potential of the kick inside the fiber and the time that gravity and the guide allow.

@@ -1,0 +1,86 @@
+% written by tools/latex.py from chapters/32_free_tones/APPENDIX.md
+
+\pageappendix{chapters:32_free_tones_appendix}
+
+\section{The estimate}\label{chapters:32_free_tones_appendix:a-the-estimate}
+
+The trajectories of \hyperref[chapters:10_trajectories]{chapter 10} take about a minute for one setting. The searches of this chapter need thousands of settings. They use a chain of the axial levels $n = 0$ to 23, whose rates follow from the master equation of an atom at rest (\texttt{core/\allowbreak{}level\_\allowbreak{}rates.\allowbreak{}py}).
+
+The atom stands at the distance $r$ from the axis. Let $\mathcal{L}$ be the generator of its internal state, with every tone and every sublevel, and $\rho$ its stationary state. The recoil of the light couples the axial levels $i$ and $f$. To second order in this coupling the coherence between them is
+\begin{equation}
+\sigma_{fi} = -\left(\mathcal{L}_{fi} - i\omega_{fi}\right)^{-1} \mathcal{V}_{fi} \rho,
+\pageeq{A32.1}{eq:A32.1}
+\end{equation}
+
+\noindent where $\mathcal{L}_{\mathrm{fi}}$ generates the internal state between the two levels, $\omega_{\mathrm{fi}}$ is their distance and $\mathcal{V}_{\mathrm{fi}}$ $\rho$ collects the terms that change the level. These are the couplings $- iV_{\mathrm{fi}}$ $\rho$ of the coherent tones and the photons that carry the recoil. The rate from $i$ to $f$ follows from the trace
+\begin{equation}
+R_{fi} = 2 \mathrm{Re} \mathrm{Tr}\left(\mathcal{V}_{fi}^\dagger \sigma_{fi}\right) + \sum_k \left|\langle f|e^{i\kappa_k z}|i\rangle\right|^2 \mathrm{Tr}\left(J_k \rho J_k^\dagger\right),
+\pageeq{A32.2}{eq:A32.2}
+\end{equation}
+
+\noindent with the jumps $J_k$ of the photons and their recoils $\kappa_k$. The matrix elements are those of the lattice site. The coupling is weak in the frame in which the control gives no recoil. There its light shift is the same for every axial level, and the probe carries the recoil of both beams.
+
+A cooling photon leaves most atoms outside the dark state. The estimate therefore follows two chains, one for the atoms in the dark state and one for the others. Let $P(t)$ be the population outside the dark state and $\bar{P}$ its stationary value. An atom that starts outside, as the stationary state holds it, returns within
+\begin{equation}
+\tau = \frac{1}{1 - \bar{P}} \int_0^\infty \left(P(t) - \bar{P}\right) \mathrm{d}t.
+\pageeq{A32.3}{eq:A32.3}
+\end{equation}
+
+The integral of $P(t) - \bar{P}$ after a cooling photon is $b \tau$, with $b$ the probability that this photon leaves the atom outside. The photons of the return change $n$ on the way, and some atoms go back up before they scatter. Where the light holds less than 60~percent of the atoms in the dark state the return takes 10~ms.
+
+An atom of the cloud visits many distances within one step of its cooling, and it crosses the core much faster than it returns to the dark state. Its rates and its share outside are the averages over its orbit,
+\begin{equation}
+\bar{R} = \frac{1}{T}\int_0^T R\left(r(t)\right) \mathrm{d}t,
+\pageeq{A32.4}{eq:A32.4}
+\end{equation}
+
+\noindent for the orbits of \hyperref[chapters:09_radial_motion]{chapter 9} with their thermal weights. The estimate leaves out the losses and the correlation of a photon with the place on the orbit.
+
+\section{The search}\label{chapters:32_free_tones_appendix:b-the-search}
+
+Each search begins from one or two sets of settings, the best ones of coarser searches. Every round draws at least 24 settings from a normal distribution and moves its mean and its shape toward the better half \cite{Hansen2001_159}. It ends when 20 rounds lower $\langle n\rangle$ by less than half a percent, and after 80 rounds at most. For another purity, field or start the search begins from the settings of pure light. Light of 10~dB can hold it in a valley above the lowest one. A second search therefore follows in impure light, from the lowest of the settings of every condition, and for the stretched pair also from two settings close to 50~G. A field that scatters enters as the mean over the five nodes of Gauss and Hermite, and impure light as the mean over the phases 0 and 180$^\circ$ of the opposite component.
+
+\section{The settings}\label{chapters:32_free_tones_appendix:c-the-settings}
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{32.1}{tab:32.1}\textbf{The settings of the free tones of $^{87}$Rb} in pure light and a steady field, from 200/30~$\mu K$. The reduced Rabi frequency is that of a transition whose dipole factor is one.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Setting & D2, clock pair & D2, stretched pair & D1, clock pair & D1, stretched pair \\
+\midrule
+excited level of the pair & $F' = 2$ & $F' = 2$ & $F' = 2$ & $F' = 2$ \\
+magnetic field $B$ & 23.0~G & $-30.6$~G & 21.1~G & 50.0~G \\
+detuning of the pair $\Delta/2\pi$ & 63~MHz & 50~MHz & 61~MHz & 76~MHz \\
+probe ratio $\Omega_p/\Omega_c$ & 0.081 & 0.060 & 0.138 & 0.125 \\
+offset of the narrow resonance $\varepsilon/2\pi$ & +30~kHz & +43~kHz & +70~kHz & +17~kHz \\
+two-photon detuning $\delta_{\mathrm{eff}}/2\pi$ & +13~kHz & +27~kHz & $-15$~kHz & $-40$~kHz \\
+detuning of the pump & $-5$~MHz & $-56$~MHz & $-5$~MHz & $-8$~MHz \\
+its reduced Rabi frequency & 0.6~MHz & 0.2~MHz & 2.5~MHz & 1.2~MHz \\
+detuning of the repumper & $-43$~MHz & $-18$~MHz & +14~MHz & $-8$~MHz \\
+its reduced Rabi frequency & 18.2~MHz & 3.3~MHz & 1.3~MHz & 0.8~MHz \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{32.2}{tab:32.2}\textbf{The settings of the free tones of $^{85}$Rb.}}
+\begin{tabular}{llll}
+\toprule
+Setting & D2, stretched pair & D1, end pair & D1, stretched pair \\
+\midrule
+excited level of the pair & $F' = 3$ & $F' = 2$ & $F' = 3$ \\
+magnetic field $B$ & $-25.6$~G & $-50.0$~G & 48.7~G \\
+detuning of the pair $\Delta/2\pi$ & 37~MHz & 90~MHz & 50~MHz \\
+probe ratio $\Omega_p/\Omega_c$ & 0.096 & 0.052 & 0.108 \\
+offset of the narrow resonance $\varepsilon/2\pi$ & $-146$~kHz & +58~kHz & $-113$~kHz \\
+two-photon detuning $\delta_{\mathrm{eff}}/2\pi$ & $-143$~kHz & +53~kHz & $-133$~kHz \\
+detuning of the pump & $-43$~MHz & $-11$~MHz & $-5$~MHz \\
+its reduced Rabi frequency & 0.3~MHz & 2.7~MHz & 1.3~MHz \\
+detuning of the repumper & $-18$~MHz & $-36$~MHz & $-5$~MHz \\
+its reduced Rabi frequency & 2.0~MHz & 0.7~MHz & 0.7~MHz \\
+\bottomrule
+\end{tabular}
+\end{table}

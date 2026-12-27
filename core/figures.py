@@ -41,13 +41,13 @@ def row_names(ax, y, names, x=-0.012, **kw):
         ax.text(x, yi, name, transform=ax.get_yaxis_transform(), ha="right", va="center", **dict(dict(fontsize=style.TEXT_MIN_PT), **kw))
 
 
-def save(fig, images, name, sources, scheme_drawing=None):
+def save(fig, images, name, sources, scheme_drawing=None, margin_inch=0.25):
     """check and save the figure images/name.{pdf,png}, and record the digests of its sources (paths of results files)"""
     os.makedirs(images, exist_ok=True)
     if scheme_drawing is not None:
         LS.save(fig, scheme_drawing, os.path.join(images, name))
     else:
-        style.save(fig, os.path.join(images, name))
+        style.save(fig, os.path.join(images, name), margin_inch)
     path = os.path.join(images, "manifest.json")
     manifest = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     manifest[name] = {os.path.relpath(src, images).replace(os.sep, "/"): _digest(src) for src in sources}

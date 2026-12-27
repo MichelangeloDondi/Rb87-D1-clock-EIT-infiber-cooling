@@ -1,0 +1,128 @@
+% written by tools/latex.py from docs/OPTICS.md
+
+\chapter{Optics of the cooling light on the fiber axis}\label{docs:optics}
+
+One laser, one fiber electro-optic modulator (EOM) and a back-reflection through an acousto-optic modulator (AOM) give the four tones of the cooling on the D1 line. This page shows where the residual heat of these optics sits and how far other optics lower it. It uses the model of \hyperref[chapters:07_f1_interference]{chapter 7} for one atom on the fiber axis, where $\langle n\rangle$ after 10~ms is $5.2\times10^{-3}$. \hyperref[chapters:12_pump_laser]{Chapter 12} and \hyperref[chapters:13_second_drive]{chapter 13} carry the pump of this page to the moving cloud.
+
+\section{Residual heating by ground sublevel}\label{docs:optics:residual-heating-by-ground-sublevel}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/optics_time.pdf}
+  \caption{\pagefig{1}{fig:docs:optics:1}\textbf{Cooling at the optimum of four configurations of the light.} (a) $\langle n\rangle$ against time from 200/30~$\mu K$ for one EOM, with the pump (solid) and without it (dashed). The dotted lines give the stationary values. (b) The same for split beams. (c) The stationary $\langle n\rangle$ of each optimum split by ground sublevel, as the population of a sublevel times the $\langle n\rangle$ of its atoms. The vertical bar marks the EIT limit ($\Gamma/4\Delta$)$^{2}$ at the detuning of each optimum.}
+\end{figure}
+
+Without a pump most of the heat sits outside the clock pair (Fig.~\ref{fig:docs:optics:1}$c$). At the optimum with one EOM 86~percent of the atoms are in $|1,-1\rangle$, with $\langle n\rangle = 1.4\times10^{-3}$. In the limit $\Delta \gg \Gamma$ the EIT cooling of a three-level atom reaches $\langle n\rangle$ $\approx$ ($\Gamma/4\Delta$)$^{2}$ \cite{Morigi2000_4458}, here $9.8\times10^{-4}$. The atoms in $|1,-1\rangle$ thus sit 1.41 times above the limit. The other sublevels hold 14~percent of the atoms and carry 74~percent of $\langle n\rangle$. The hottest are those in $|1,+1\rangle$, 1.1~percent of the atoms with 42~percent of $\langle n\rangle$.
+
+\section{Dark-state pump on $F = 1 \to F' = 1$}\label{docs:optics:dark-state-pump-on-f--1--f--1}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/optics_scheme.pdf}
+  \caption{\pagefig{2}{fig:docs:optics:2}\textbf{The D1 manifold with the dark-state pump at the optimum with one EOM.} (a) The pump (sky blue) is the forward +1 sideband of a second drive of the EOM. It drives $|1,0\rangle \to |1',-1\rangle$ and $|1,+1\rangle \to |1',0\rangle$ on resonance, which the stars mark. Its only coupling from $|1,-1\rangle$ leads to $|2',-2\rangle$. The open circles mark the two-photon resonances of the probe and the control. The gray figures above the sublevels are their populations after 10~ms. (b to e) Each hyperfine level enlarged, drawn as in \hyperref[chapters:01_three_level:level-scheme]{Fig.~\ref{fig:1.1}}. The table gives the Rabi frequency and the detuning of every drawn coupling.}
+\end{figure}
+
+A $\sigma^{-}$ tone on $F = 1 \to F' = 1$ excites $|1,0\rangle$ and $|1,+1\rangle$ and leaves $|1,-1\rangle$ dark, since $F' = 1$ has no sublevel $m' = -2$ \cite{Happer1972_169}. The only $\sigma^{-}$ transition of $|1,-1\rangle$ leads to $|2',-2\rangle$, 816.66~MHz higher \cite{Steck2025_revisi}. Such a pump empties the other two sublevels of $F = 1$ into the $F = 1$ state of the clock pair. The forward beam carries $\sigma^{-}$ light, so that the pump can travel with the control. A Rabi frequency of 0.087~MHz suffices.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/optics_rates.pdf}
+  \caption{\pagefig{3}{fig:docs:optics:3}\textbf{The excitation of the three sublevels of $F = 1$ by each tone,} at the optimum of Fig.~\ref{fig:docs:optics:2}, through the couplings outside the two coherent $\Lambda$ systems. Each rate is $\Gamma \Omega^{2}$/($\Gamma^{2} + 2\Omega^{2} + 4D^{2}$), summed over the excited sublevels that the tone reaches, with the Rabi frequency $\Omega$ and the detuning $D$ of each coupling.}
+\end{figure}
+
+The pump excites $|1,0\rangle$ and $|1,+1\rangle$ at 8200~$s^{-1}$ each and $|1,-1\rangle$ at 0.61~$s^{-1}$. This is 1.0~percent of the rate at which all the tones excite $|1,-1\rangle$. The control alone excites it at 36~$s^{-1}$, through its couplings far from resonance (Fig.~\ref{fig:docs:optics:3}).
+
+With the pump 99.1~percent of the atoms end in $|1,-1\rangle$, at $\langle n\rangle = 1.0\times10^{-3}$. The search then detunes the control further, to $\Delta/2\pi = 66.8$~MHz, where the limit is $4.6\times10^{-4}$. The other sublevels still carry 41~percent of $\langle n\rangle$.
+
+\section{Four configurations of the light}\label{docs:optics:four-configurations-of-the-light}
+
+The first configuration is that of the study, one EOM and the light returned through the AOM (\hyperref[docs:modulators:the-path-of-the-cooling-light]{optical path}). The second adds the pump as a second drive of the same EOM at the frequency $f_{2}$. It needs a second synthesizer and a combiner. The third splits the laser in two arms before the fiber. An AOM shifts the control arm by +80~MHz. The probe is the first order of an EOM in the other arm, which enters the fiber at its far end. A second laser gives the $F = 2$ repumper. The fourth adds the pump to the forward beam of the third.
+
+The pump follows $|1,0\rangle \to |1',-1\rangle$, which fixes the second drive near
+\begin{equation}
+f_2 \approx \frac{\omega_\mathrm{hfs} - \omega'_\mathrm{hfs} - \Delta}{2\pi},
+\pageeq{1}{eq:docs:optics:1}
+\end{equation}
+
+\noindent with the hyperfine splittings $\omega_{\mathrm{hfs}}/2\pi = 6834.68$~MHz of $5S_{1}/_{2}$ and $\omega'_{\mathrm{hfs}}/2\pi = 816.66$~MHz of $5P_{1}/_{2}$ \cite{Steck2025_revisi}. The Zeeman shifts move it by +55~kHz and the light shifts of the lattice by $-0.7$~kHz, to $f_{2} = 5951.24$~MHz. The index of this drive is 0.0313, and the control loses 0.05~percent of its power to it.
+
+Every configuration is searched over the seven settings of chapter 7, and those with the pump also over its strength. The EOM of the split beams runs at the index 2.405, the first zero of $J_{0}$, where its carrier vanishes. The model keeps every line of the EOM above $1\times10^{-3}$ of the amplitude of the laser, 22 tones with the pump and one EOM. It treats every pair of tones incoherently, apart from the probe and the control in the two $\Lambda$ systems. A setting is refused when the Raman coupling of another pair within 5~MHz of a two-photon resonance exceeds 1~percent of that of the clock pair.
+
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{1}{tab:docs:optics:1}The settings of the optimum of each configuration, for one atom on the axis from 200/30~$\mu K$.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Setting & One EOM & One EOM with the pump & Split beams & Split beams with the pump \\
+\midrule
+Detuning $\Delta/2\pi$ of the control (MHz) & 46.0 & 66.8 & 48.4 & 76.7 \\
+Rabi frequency $\Omega_c/2\pi$ of the control (MHz) & 7.61 & 9.57 & 7.78 & 10.13 \\
+Rabi frequency $\Omega_p/2\pi$ of the probe (MHz) & 0.524 & 0.443 & 0.574 & 0.499 \\
+$F = 2$ repumper: frequency $f_A$ from the control (MHz) & $-974.984$ & $-995.296$ & $-928.109$ & $-932.796$ \\
+$F = 2$ repumper: power $R$ against the control & 0.500 & 0.500 & 0.156 & 0.054 \\
+Axial field $B$ (mG) & 59 & 59 & 59 & 59 \\
+Frequency of the EOM (MHz) & 7809.695 & 7830.046 & 6914.712 & 6914.751 \\
+Two-photon detuning $\delta_{\mathrm{eff}}/2\pi$ between the light-shifted clock states (kHz) & +29.8 & +68.8 & +27.8 & +62.8 \\
+Modulation index of the EOM & 0.333 & 0.225 & 2.405 & 2.405 \\
+Second drive of the EOM $f_{2}$ (MHz) and its index $\beta_{2}$ & --- & 5951.242 and 0.0313 & --- & --- \\
+Rabi frequency of the pump on $|1,0\rangle \to |1',-1\rangle$ (MHz) & --- & 0.087 & --- & 0.090 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\section{Cooling at each optimum}\label{docs:optics:cooling-at-each-optimum}
+
+The pump lowers $\langle n\rangle$ after 10~ms by a factor of 3.0 with one EOM and of 3.5 with split beams (Fig.~\ref{fig:docs:optics:1}a, $b$). Without the pump the split beams gain only 6.5~percent over one EOM. The pump therefore matters far more than the separation of the beams.
+
+The other settings rely on the pump. Switched off at its optimum, it leaves $\langle n\rangle = 9.0\times10^{-3}$ with one EOM, above the optimum without the pump. A search started again from each optimum ends where it began in 3 of the 4 configurations. In the fourth it moves $f_A$ by 3~MHz and lowers $\langle n\rangle$ by 0.02~percent.
+
+\section{Tolerances}\label{docs:optics:tolerances}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/optics_tolerances.pdf}
+  \caption{\pagefig{4}{fig:docs:optics:4}\textbf{Tolerances of the four optima.} The change of $\langle n\rangle$ after 10~ms when one setting changes and the others are held: (a) the radio-frequency power of the EOM, (b) the power of the pump and (c) its frequency.}
+\end{figure}
+
+With one EOM the settings are forgiving (Fig.~\ref{fig:docs:optics:4}). An error of 10~percent of the radio-frequency power raises $\langle n\rangle$ by at most 0.8~percent with the pump. The power of the pump within $\pm30$~percent changes it by at most 0.9~percent and its frequency within $\pm1$~MHz by 0.3~percent. The split beams with the pump lose 29.4~percent at the same error of the radio-frequency power, since the carrier of their EOM then returns. Keeping more lines of the EOM changes $\langle n\rangle$ by less than 0.05~percent.
+
+\section{Axial field}\label{docs:optics:axial-field}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/optics_field.pdf}
+  \caption{\pagefig{5}{fig:docs:optics:5}\textbf{Cooling against the axial field.} $\langle n\rangle$ after 10~ms from 200/30~$\mu K$ for (a) one EOM and (b) split beams, with the pump (solid) and without it (dashed). Filled circles: the frequencies and powers of the tones held at the optimum, with the pump following its transition. Open squares: the tones placed anew at each field. The solid gray line marks the field of the optima and the dotted one the clock field of 3.23~G, where the frequency of the clock pair is insensitive to the field to first order \cite{Treutlein2004_203005}.}
+\end{figure}
+
+Without the pump and with the tones held, $\langle n\rangle$ after 10~ms rises above 0.1~G to 24 to 42 times its value at the optimum. Near the field of the optima the second $\Lambda$ system cools the atoms that decay into $|1,0\rangle$ (\hyperref[chapters:06_second_dark_state]{chapter 6}). Its two-photon resonance moves with the field, so that this cooling holds only near the field of the optima. The pump returns the atoms of $|1,0\rangle$ and $|1,+1\rangle$ to $|1,-1\rangle$ at every field, since it follows its transition. With the pump following its transition and the other tones held, $\langle n\rangle$ stays within 3.2 times its value at the optimum from 1~mG to the clock field. Placing the tones anew changes $\langle n\rangle$ by at most 3.2~percent up to 0.5~G. At the clock field it lowers $\langle n\rangle$ with the pump to $3.9\times10^{-3}$ with one EOM and $3.4\times10^{-3}$ with split beams. Both lie below the value of $5.2\times10^{-3}$ at the optimum of chapter 7. Without the pump the tones placed anew show a second minimum where $\mu_B$ B/$h$ reaches the detuning, near 33~G with one EOM and 35~G with split beams. The optimum of chapter 7 at high field arises there too. On the fields of the scan $\langle n\rangle$ is there 1.96 and 2.5 times the optimum near zero field. With the pump it stays within 2.7 and 9.1 times its optimum up to 40~G. Above 50~G $\langle n\rangle$ rises steeply.
+
+\section{Polarization purity at 10~dB}\label{docs:optics:polarization-purity-at-10-db}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/optics_purity.pdf}
+  \caption{\pagefig{6}{fig:docs:optics:6}\textbf{The effect of impure polarizations.} $\langle n\rangle$ after 10~ms at each optimum with pure tones and with the opposite circular polarization 10~dB below each tone in power, added as further incoherent tones.}
+\end{figure}
+
+Impure polarizations raise $\langle n\rangle$ by a factor of 3.0 without the pump and of 18 with it (Fig.~\ref{fig:docs:optics:6}). The $\sigma^{+}$ part of the pump excites $|1,-1\rangle$ through $|1',0\rangle$ on resonance, at 820~$s^{-1}$. The pump therefore needs a purer polarization than the other tones. Impure polarizations also raised the cooling limit of a trapped ion by about a factor of 3, through scattering from a fourth level \cite{SchmidtKaler2001_807}. The factors are estimates, since they omit the coherent coupling of the two polarizations of each tone. \hyperref[chapters:14_polarization]{Chapter 14} computes both in the moving cloud, with the coherence of the two.
+
+\section{From the axis to the cloud}\label{docs:optics:from-the-axis-to-the-cloud}
+
+The moving clouds from \hyperref[chapters:13_second_drive]{chapter 13} on keep the further lines of the EOM as tones. \hyperref[chapters:32_free_tones]{Chapter 32} separates the probe and the control before the fiber and compares other ways to do so.
+
+\section{Reproduction}\label{docs:optics:reproduction}
+
+The configurations are defined in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/optics.py}{\texttt{core/\allowbreak{}optics.\allowbreak{}py}} and tested by \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/test_optics.py}{\texttt{core/\allowbreak{}test\_\allowbreak{}optics.\allowbreak{}py}}. The searches, the evaluations and the figures come from \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/tools/optics.py}{\texttt{tools/\allowbreak{}optics.\allowbreak{}py}}. Each search took 1 to 9 hours on 2 processes. A stopped run resumes from the results on disk.
+
+\begin{pagecode}
+.venv/bin/python tools/optics.py --self-test
+.venv/bin/python tools/optics.py --search present_pump
+.venv/bin/python tools/optics.py --restart present_pump
+.venv/bin/python tools/optics.py --evaluate
+.venv/bin/python tools/optics.py --collect
+\end{pagecode}
+
+The restart of one EOM with the pump moves $f_A$, so that it prints FAIL and exits with status 1. The last command writes \texttt{images/\allowbreak{}optics.\allowbreak{}json} and draws the figures.

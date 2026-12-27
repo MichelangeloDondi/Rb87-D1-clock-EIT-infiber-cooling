@@ -1,7 +1,7 @@
 # Chapter 41 validation
 
 <!-- begin nav -->
-[← 40. Uses of the cooled cloud](../40_uses/README.md) · [41. The sequences of the experiment](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [42. Noise and its mitigation →](../42_noise/README.md)
+[← 40. Uses of the cooled cloud](../40_uses/README.md) · [41. The sequences of the experiment](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [42. Noise and its mitigation →](../42_noise/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

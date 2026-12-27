@@ -1,0 +1,73 @@
+% written by tools/latex.py from chapters/38_changing_light/APPENDIX.md
+
+\pageappendix{chapters:38_changing_light_appendix}
+
+\section{The light of each interval}\label{chapters:38_changing_light_appendix:a-the-light-of-each-interval}
+
+The program of Eq.~\eqref{eq:38.1} enters both models as constant light in each of eight intervals (\texttt{core/\allowbreak{}ramps.\allowbreak{}py}). They end after 0.2, 0.5, 0.9, 1.5, 2.3, 3.5, 5 and 10~ms. In the interval from $t_{1}$ to $t_{2}$ the settings stand at
+\begin{equation}
+\mathbf{x}_{12} = \mathbf{x} + \mathbf{a} \frac{\tau}{t_2 - t_1}\left(e^{-t_1/\tau} - e^{-t_2/\tau}\right),
+\pageeq{A38.1}{eq:A38.1}
+\end{equation}
+
+\noindent the mean of the program over the interval. The estimate of \hyperref[chapters:32_free_tones_appendix:a-the-estimate]{chapter 32} follows its two chains of axial levels through the intervals. The dark state changes with the ratio of the two Rabi frequencies. An atom in the dark state with the mixing angle $\theta_{1}$ is in that with $\theta_{2}$ with the probability cos$^{2}$($\theta_{2} - \theta_{1}$). The rest goes to the chain of the atoms outside.
+
+The clouds keep the amplitudes of each atom through the change, since the phases of the tones continue. They take the generators of the next interval at its first time step.
+
+\section{The search}\label{chapters:38_changing_light_appendix:b-the-search}
+
+Each search begins from the best constant light and from a change \textbf{a} of zero. A round draws 24 settings of $x$, a and log $\tau$ from a normal distribution and moves its mean and its shape toward the better half \cite{Hansen2001_159}. The search from 400/60 and from 100/15~$\mu K$ begins from the program found at 200/30~$\mu K$.
+
+A second search with constant light has the same box about the same start and the same number of rounds. The gain of a program is taken against its result. For the stretched pair this search lowers the estimate from 0.0040 to 0.0039, and for the clock pair from 0.010 to 0.0098.
+
+\section{The settings that have to change}\label{chapters:38_changing_light_appendix:c-the-settings-that-have-to-change}
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{38.1}{tab:38.1}\textbf{The estimate with one setting held} at its last value during the program, over that of the whole program.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Setting held & stretched pair, 200/30~$\mu K$ & stretched pair, 400/60~$\mu K$ & clock pair, 200/30~$\mu K$ & clock pair, 400/60~$\mu K$ \\
+\midrule
+detuning $\Delta$ of the pair & 1.2 & 1.9 & 1.0 & 1.1 \\
+ratio of the two Rabi frequencies & 1.4 & 3.1 & 1.0 & 1.7 \\
+offset $\varepsilon$ of the narrow resonance & 1.0 & 1.0 & 1.0 & 1.2 \\
+two-photon detuning & 1.4 & 2.9 & 1.0 & 1.1 \\
+detuning of the pump on $F = 1$ & 1.0 & 1.0 & 1.0 & 1.0 \\
+power of the pump on $F = 1$ & 1.0 & 1.0 & 1.0 & 1.6 \\
+detuning of the repumper on $F = 2$ & 1.0 & 1.0 & 1.0 & 1.0 \\
+power of the repumper on $F = 2$ & 1.0 & 1.0 & 3.4 & 44.4 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+In the clock pair one setting carries the program, the power of the repumper on $F = 2$, which grows with the time. With its last value from the start $\langle n\rangle$ is 3.4 times larger, and 44 times from 400/60~$\mu K$. The light of the end is too slow for the hot atoms of the first milliseconds (Fig.~\ref{fig:38.2}$b$).
+
+In the stretched pair three settings share the gain. They are the detuning, the ratio of the two Rabi frequencies and the two-photon detuning. Each of them held at its last value raises $\langle n\rangle$ by 22 to 36~percent. The field gains nothing from a change in either pair.
+
+\section{Programs of a few knobs}\label{chapters:38_changing_light_appendix:d-programs-of-a-few-knobs}
+
+The settings of Eq.~\eqref{eq:38.1} keep the light in two-photon resonance while the light shifts change. A laboratory moves powers and frequencies. The programs of Fig.~\ref{fig:38.4} therefore change the knobs themselves, as
+\begin{equation}
+P_t(t) = P_t \exp\left(p_t e^{-t/\tau}\right), \qquad f_t(t) = f_t + s_t e^{-t/\tau},
+\pageeq{A38.2}{eq:A38.2}
+\end{equation}
+
+\noindent with the power $P_t$ and the frequency $f_t$ of the tone $t$. A change of the laser moves the frequency of every tone. The frequency of the probe also follows on its own in every program, by the few tens of kilohertz that keep the resonance.
+
+\section{The design to build now with another AOM frequency}\label{chapters:38_changing_light_appendix:e-the-design-to-build-now-with-another-aom-frequency}
+
+The search with constant light also ran for the design to build now, from the settings of \hyperref[chapters:13_second_drive]{chapter 13}. It ends at $\langle n\rangle = 0.018$ in the moving cloud, against 0.028 at those settings. The light still comes from one laser, one EOM and one AOM. The first drive of the EOM has 7075.5~MHz at a depth of 0.349 rad, and the second one 6609.1~MHz at 0.091 rad. The AOM shifts the returned light by 240.9~MHz in two passes, in place of 198.2~MHz.
+
+The gain is that of the four tones that the scheme needs. With these alone the estimate falls from 0.017 to 0.012, so that the idle lines of the EOM do not make the difference.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/38_changing_light/images/figA1_aom.pdf}
+  \caption{\pagefig{A38.1}{fig:A38.1}\textbf{The frequency of the AOM.} $\langle n\rangle$ in the estimate against the frequency of the AOM in double pass, with every other setting optimized at each point. The dashed line marks the design to build now, 99~MHz.}
+\end{figure}
+
+The frequency of the AOM gives the gain (Fig.~\ref{fig:A38.1}). At 100~MHz the search of every other setting ends at 0.022 in pure light and at 0.096 at an extinction ratio of 10~dB. The lowest estimates are 0.014 and 0.057, both at 138~MHz. In pure light the estimate stays within 30~percent of the minimum from 125 to 150~MHz, so that an AOM with a center near 130~MHz serves every purity. Between 100 and 125~MHz the model has no estimate. The pump and the repumper there come close to a two-photon resonance of their own, which the model leaves out.
+
+The tolerances stay. An error of up to a gauss raises the estimate by at most 4~percent. With less returned light it is at least 32~percent lower than at the settings of chapter 13. The chapters from 13 on keep those settings for the design to build now. A comparison of two configurations holds only when both are optimized alike. \hyperref[chapters:14_polarization:every-configuration-optimized-alike]{Chapter 14} gives such values for every configuration and purity, and \hyperref[chapters:28_lattice_map:the-light-optimized-in-each-lattice]{chapter 28} for other lattices.

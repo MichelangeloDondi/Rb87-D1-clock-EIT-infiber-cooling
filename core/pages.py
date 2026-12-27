@@ -23,6 +23,7 @@ A chapter listed in PART_PAGES names its pages directly. Its README.md gives an 
 part stands whole on a page of its own, with its navigation and its contents. The theory (folder THEORY) is read before the numbered
 chapters NN_name and carries the letter T in place of a number: its sections, equations, figures and tables are T.1, T.2, ...
 """
+import importlib.util
 import json
 import os
 import posixpath
@@ -436,6 +437,12 @@ def sync_all(directory, content):
     figures.modulators_figures(root)
     figures.concept_figure(root)
     overview.draw_all(root)
+    export = os.path.join(root, "tools", "latex.py")
+    if os.path.exists(export):                              # the same pages as LaTeX, after every page has its numbers
+        spec = importlib.util.spec_from_file_location("latex", export)
+        latex = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(latex)
+        latex.write()
 
 
 def cloud_field_values(root):
@@ -733,91 +740,40 @@ def _with_kept(left):
     return dict(left, kept=left.get("kept", (1 - left["unbound"]) * (1 - left["beyond"])))
 
 
-# The chapters in parts, for the table of the chapters in the README of the repository (chapters_block). A part is (title, the sentence
-# that says what it does and from which model it starts, its chapters). A chapter done is its folder, a planned chapter its title; each
-# carries the sentence that says what it adds to the model and why. Planned chapters are numbered in order after the last folder.
-PARTS = (
-    ("Part I. EIT cooling of one atom on the fiber axis",
-     "From a three-level atom to the sixteen D1 sublevels in the light of one laser.",
-     (THEORY, "01_three_level", "02_lattice_motion", "03_d1_manifold", "04_eom_aom", "05_stark_zeeman")),
-    ("Part II. Dark states and the magnetic field",
-     "The field becomes a setting, and every path of the dark state counts.",
-     ("06_second_dark_state", "07_f1_interference")),
-    ("Part III. A thermal cloud in the core",
-     "The atoms spread across the core and move through it.",
-     ("08_cloud", "09_radial_motion", "10_trajectories")),
-    ("Part IV. The D2 line and optical pumping",
-     "The same light on the D2 line, a pump for |1,0⟩, then slightly elliptical light.",
-     ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization")),
-    ("Part V. The cloud in the laboratory",
-     "The light, the field and the loading of an apparatus, and what a Raman pulse reads.",
-     ("15_raman_thermometry", "16_light_powers", "17_stretched_pair", "18_initial_temperature", "19_guided_mode", "20_transport", "21_anti_trapping")),
-    ("Part VI. The lattice, the density and the tolerances",
-     "Other lattices, many atoms, and an apparatus with errors.",
-     ("22_trapping_wavelength", "23_density", "24_tolerances", "25_lp02_lattice", "26_optical_depth", "27_dark_states", "28_lattice_map", "29_field_noise")),
-    ("Part VII. Raman light",
-     "What a Raman pulse can state in impure light.",
-     ("30_thermometry_claims",)),
-    ("Part VIII. Another isotope",
-     "The same clouds with ⁸⁵Rb.",
-     ("31_rubidium85",)),
-    ("Part IX. Light from acousto-optic modulators alone",
-     "Every tone gets its own frequency and power.",
-     ("32_free_tones", "33_aom_light", "34_cooling_channels")),
-    ("Part X. Raman pulses, measurement and cooling",
-     "A thermometry without a model of the cooling, and a second way to cool.",
-     ("35_repeated_pulses", "36_raman_cooling", "37_best_scheme")),
-    ("Part XI. Light that changes in time",
-     "Programs of the light, and the stability that it needs.",
-     ("38_changing_light",)),
-    ("Part XII. Uses of the cooled cloud",
-     "A lattice for a memory, and what the cooled cloud is worth.",
-     ("39_circular_lattice", "40_uses")),
-    ("Part XIII. The experiment",
-     "The sequences of the control system, the noise of a laboratory with what reduces it, and what a reading can claim.",
-     ("41_sequences", "42_noise", "43_claims")),
-    ("Part XIV. A third ground sublevel",
-     "A second control or a second probe on the clock pair, at rest and in the moving cloud.",
-     ("44_tripods",)),
-    ("Part XV. The light of the lattice",
-     "Pulses with the laser of the trap, which read the axial levels and cool, and a microwave in their place.",
-     ("45_lattice_light",)),
-    ("Part XVI. Additional coupling mechanisms",
-     "From the end of Part IV, the reference design. Each chapter adds one effect that the model still omits.",
-     (("The other sidebands of the EOM", "modulator_sidebands"),)),
-    ("Part XVII. Engineering the light and the trap",
-     "Each chapter changes one element of the apparatus, first the light and then the trap.",
-     (("Flat profile of one cooling beam", "flat_one_beam"),
-      ("Flat profiles of both cooling beams", "flat_both_beams"),
-      ("Flat lattice", "flat_lattice"),
-      ("Fiber with a 10 µm mode", "fiber_10um"))),
-    ("Part XVIII. Alternative cooling schemes and subsequent manipulation",
-     "Starting from Part IV, each scheme is optimized with its own settings in the same apparatus and compared with the clock scheme. "
-     "Delta-kick cooling then narrows the axial momentum of the atoms released along the fiber.",
-     (("Swapped roles of the control and the probe", "swapped_roles"),
-      ("Cesium on the D1 line", "cs"),
-      ("Delta-kick cooling", "delta_kick"),
-      ("Comparison with free space and with other fiber experiments", "comparisons"))),
+# The chapters by theme, for the map of the chapters (core.overview.chapters_figure) and the list below it in chapters/README.md
+# (chapters_block): (title, the sentence that says what the theme answers, its chapters). The number of a chapter is that of its folder and
+# keeps the order in which the model grew. A new chapter joins a theme here, and its drawing and short title join ICONS and TITLES of core/overview.py.
+THEMES = (
+    ("One atom on the fiber axis",
+     "From a three-level atom to the sixteen sublevels of the D1 line in the light of one laser.",
+     (THEORY, "01_three_level", "02_lattice_motion", "03_d1_manifold", "04_eom_aom", "05_stark_zeeman", "06_second_dark_state", "07_f1_interference")),
+    ("The cloud in the core",
+     "The atoms fill the core, move through it, share sites and absorb the light.",
+     ("08_cloud", "09_radial_motion", "10_trajectories", "21_anti_trapping", "23_density", "26_optical_depth")),
+    ("The cooling light",
+     "The D2 line, optical pumping, impure light and other pairs of sublevels.",
+     ("11_d2_line", "12_pump_laser", "13_second_drive", "14_polarization", "17_stretched_pair", "18_initial_temperature", "27_dark_states")),
+    ("Free tones and further couplings",
+     "Every tone with its own frequency and power, further tones, and light that changes in time.",
+     ("32_free_tones", "33_aom_light", "34_cooling_channels", "38_changing_light", "44_tripods")),
+    ("The lattice and the guided mode",
+     "The power, the wavelength, the mode and the polarization of the light that holds the atoms.",
+     ("16_light_powers", "19_guided_mode", "22_trapping_wavelength", "25_lp02_lattice", "28_lattice_map", "39_circular_lattice")),
+    ("Raman pulses",
+     "They read ⟨n⟩ inside the fiber, they cool as well, and the lattice laser can drive them.",
+     ("15_raman_thermometry", "30_thermometry_claims", "35_repeated_pulses", "36_raman_cooling", "37_best_scheme", "45_lattice_light")),
+    ("The experiment",
+     "The loading and the tolerances, the noise and the sequences of a run, and what a reading can claim.",
+     ("20_transport", "24_tolerances", "29_field_noise", "41_sequences", "42_noise", "43_claims")),
+    ("Uses and other atoms",
+     "What the cooled cloud is worth, and the same design for another atom.",
+     ("31_rubidium85", "40_uses")),
 )
-PLANNED_DIR = "docs/planned"       # the page of each planned chapter: what it asks and how it will answer, before its computations
 
 
 def done_chapters():
-    """the folders of the numbered chapters done, in the order of PARTS, without the theory. The counts and the numbers of the README come
-    from PARTS alone, so that a chapter folder that PARTS does not list yet changes neither"""
-    return [entry for _, _, chapters in PARTS for entry in chapters if not isinstance(entry, tuple) and entry != THEORY]
-
-
-def planned_pages():
-    """(number, title, path) of every planned chapter, numbered after the last chapter done, in the order of PARTS"""
-    number = int(done_chapters()[-1][:2])
-    out = []
-    for _, _, chapters in PARTS:
-        for entry in chapters:
-            if isinstance(entry, tuple):
-                number += 1
-                out.append((number, entry[0], "%s/%02d_%s.md" % (PLANNED_DIR, number, entry[1])))
-    return out
+    """the folders of the numbered chapters of THEMES, without the theory. The counts of the README come from THEMES alone, so that a chapter folder that it does not list yet changes none of them"""
+    return [c for _, _, chapters in THEMES for c in chapters if c != THEORY]
 
 
 def excited(P0):
@@ -840,25 +796,16 @@ def number_word(k):
     return tens[k // 10 - 2] + ("-" + ones[k % 10] if k % 10 else "")
 
 
-def chapters_block(root, planned_parts=False):
-    """the chapters by part, each a link to its page: the parts done for the README of the repository, or the planned ones (planned_parts=True) for docs/planned/README.md, there with the sentence that says
-    what the part does"""
-    planned = {title: (number, path) for number, title, path in planned_pages()}
+def chapters_block(root):
+    """the chapters by theme, for chapters/README.md: a heading for each theme, the sentence that says what it answers, and its chapters, each a link to its page"""
     out = []
-    for title, intro, chapters in PARTS:
-        if len({isinstance(c, tuple) for c in chapters}) > 1:
-            raise ValueError("the part %r of PARTS lists both chapter folders and planned chapters. A part lists one kind only, so a promoted "
-                             "chapter goes in a part of its own (START_HERE.md, Registering the chapter)" % title)
-        if all(isinstance(c, tuple) for c in chapters) != planned_parts:
-            continue
+    for title, intro, chapters in THEMES:
         links = []
         for c in chapters:
-            if isinstance(c, tuple):
-                links.append("[%d. %s](%s)" % (planned[c[0]][0], c[0], os.path.basename(planned[c[0]][1])))
-                continue
             with open(os.path.join(places.folder(root, c), "README.md"), encoding="utf-8") as f:
-                links.append("[%s](%s/README.md)" % (f.readline().lstrip("# ").strip(), places.path(c)))
-        out += ["**%s.**%s" % (title, " " + intro if planned_parts else ""), "", " · ".join(links), ""]          # Fig. 19 of the README draws what each chapter adds
+                name = f.readline().lstrip("# ").strip()
+            links.append("[%s](%s/README.md)" % (name, posixpath.relpath(places.path(c), "chapters")))
+        out += ["### %s" % title, "", intro, "", " · ".join(links), ""]
     return "\n".join(out).rstrip()
 
 
@@ -866,7 +813,7 @@ def chapters_block(root, planned_parts=False):
 MODE_PHOTO, MODE_PHOTO_10W = "6.5W__20", "10W__3"
 
 # the pages of the repository that hold the generated parts of the README content (headline_content), each holding those it marks
-ROOT_PAGES = ("README.md", "docs/RESULTS.md", "docs/IMPLEMENTATIONS.md", "START_HERE.md", "docs/planned/README.md", "docs/CHAPTERS.md", "docs/APPARATUS.md", "docs/APPROXIMATIONS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md",
+ROOT_PAGES = ("README.md", "docs/RESULTS.md", "docs/IMPLEMENTATIONS.md", "START_HERE.md", "chapters/README.md", "docs/TESTING.md", "docs/NOTATION.md", "docs/OPEN_QUESTIONS.md", "docs/APPARATUS.md", "docs/LIMITATIONS.md", "docs/MEASUREMENT.md",
               "docs/APPLICATIONS.md", "docs/OPTICS.md")
 
 
@@ -1180,7 +1127,7 @@ def root_missing(root):
 
 
 def worth_content(path):
-    """the values of the section "Worth of each model" of docs/CHAPTERS.md, from the results of tools/worth.py"""
+    """the values of the section "Worth of each model" of chapters/README.md, from the results of tools/worth.py"""
     with open(path, encoding="utf-8") as f:
         rows = json.load(f)["rows"]
     q = {r["chapter"][:2]: r for r in rows}
@@ -1262,6 +1209,19 @@ def start_content(root):
     return dict(hot_now0=two_figures(q["default"]["n_window"]), hot_now=two_figures(q["hotter"]["n_window"]), hot_ground0=share("default"), hot_ground=share("hotter"))
 
 
+def examples_content(root):
+    """the values of docs/TESTING.md: the runs of simulate.py and minimal.py that tools/examples.py stores, and the published flat lattice of chapter 37"""
+    from . import overview
+    with open(os.path.join(root, "images", "examples.json"), encoding="utf-8") as f:
+        q = json.load(f)
+    runs, flat = q["commands"], next(r for r in overview.published_experiments(root) if "flat lattice" in r[0])
+    with open(os.path.join(places.folder(root, "16_light_powers"), "results", "returned.json"), encoding="utf-8") as f:
+        same = next(r for r in json.load(f)["rows"] if (r["name"], r["R"], r["held"]) == ("D2 clock, EOM", 0.25, False))
+    both = lambda n, sem: "%.3f ± %.3f" % (n, max(sem, 0.001))
+    return dict(ex_minimal=sci(q["minimal"]["at_the_optimum"], 1), ex_flat="%.0f to %.0f" % flat[1:3], ex_quarter=both(same["n_window"], same["sem_window"]),
+                **{k: both(runs[o]["n"], runs[o]["error"]) for k, o in (("ex_held", "--returned 0.25"), ("ex_again", "--returned 0.25 --optimize")) if o in runs})
+
+
 def estimates_content(path):
     """the values of the effects that the study leaves out because they are small, for docs/LIMITATIONS.md, from images/estimates.json of tools/estimates.py"""
     from .constants import MU_B_MHZ_PER_G
@@ -1290,7 +1250,7 @@ def headline_content(root):
     from . import optimize as O
     worth = os.path.join(root, "images", "worth.json")
     worth_values = worth_content(worth) if os.path.exists(worth) else {}
-    blocks = {"chapters": chapters_block(root), "planned_index": chapters_block(root, planned_parts=True)}
+    blocks = {"chapters": chapters_block(root)}
     cases = os.path.join(root, "images", "cloud_cases.json")
     if os.path.exists(cases):
         worth_values.update(cloud_cases_content(cases))
@@ -1299,6 +1259,8 @@ def headline_content(root):
     small = os.path.join(root, "images", "estimates.json")
     if os.path.exists(small):
         worth_values.update(estimates_content(small))
+    if os.path.exists(os.path.join(root, "images", "examples.json")):
+        worth_values.update(examples_content(root))
     final = os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")
     if os.path.exists(final) and len(json.load(open(final, encoding="utf-8"))["lines"]) == 2:
         worth_values.update({k: v for k, v in designs_content(root).items() if k != "design_later"})          # which docs/DESIGN.md quotes alone
@@ -1307,8 +1269,7 @@ def headline_content(root):
         v, q = polarization_values(root), O.load(light, "final.json")["lines"]["D2 tone"]
         pure, best = next(r for r in q if r["extinction_dB"] is None), next(r for r in q if r["searched"])
         worth_values.update({k: v[k] for k in ("pol_n_d2_tone_20", "pol_rise_d2_tone_20", "pol_rise_d1_20")}, pol_design_20=rise(best["n_window"], pure["n_window"]))
-    values = {"done_count": number_word(len(done_chapters())), "planned_count": number_word(len(planned_pages())),
-              **worth_values}
+    values = {"done_count": number_word(len(done_chapters())), "theme_count": number_word(len(THEMES)), **worth_values}
     # the model values that START_HERE.md and the pages quote in their text: the axial trap frequency of config.py, the clock field at the
     # depth of the lattice and the natural linewidth of 5P1/2, so that a change of config.py fails their check (START_HERE.md, Try one change)
     from . import trap as trap_mod, parameters as par_mod, constants as const_mod
@@ -3243,7 +3204,7 @@ INDEX = "docs/INDEX.md"
 DETAILS = "details"
 DETAILS_FIRST = ("MODEL.md", "OPTIMUM.md")          # the details pages that open the bar of a chapter; the others follow alphabetically,
 DETAILS_LAST = ("APPENDIX.md", "VALIDATION.md")     # and these two close it
-CHAPTER_LIST = "README.md#chapters"    # the list of the chapters in the README of the repository
+CHAPTER_LIST = "chapters/README.md"    # the map and the list of the chapters
 # the chapters whose text stands in one page per part, in reading order after README.md, which then gives an overview and the list of the
 # parts. Each part page holds one part of the chapter whole, under its title as the first heading, with its figures and its references
 PART_PAGES = {THEORY: ("two_level_atom.md", "dark_states.md", "motion.md", "cooling_rates.md", "d1_line.md", "magnetic_field.md",
@@ -3431,7 +3392,7 @@ QUESTIONS = (            # (question, the generated blocks or headings that answ
     ("light shifts and scattering rates", ("processes_text", "processes"), None),
     ("Fano profile and the two Λ systems", ("fano_text", "fano"), None),
     ("magnetic field and field noise", ("field_text", "field", "#the magnetic field"), None),
-    ("initial temperatures and initial states", ("starts_text", "starts", "reach"), ("docs/APPROXIMATIONS.md", "the weight of the approximations")),
+    ("initial temperatures and initial states", ("starts_text", "starts", "reach"), ("docs/LIMITATIONS.md#approximations-and-initial-temperatures", "the weight of the approximations")),
     ("convergence and numerical checks", ("truncation", "routes", "numerics", "fast"), None),
     ("reproduction commands", ("#reproduction",), ("docs/REPRODUCTION.md", "all chapters")),
     ("apparatus parameters", ("parameters",), ("docs/APPARATUS.md", "apparatus")),

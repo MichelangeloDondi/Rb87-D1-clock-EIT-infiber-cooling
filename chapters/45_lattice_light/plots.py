@@ -4,7 +4,8 @@ Fig. 45.1 (images/fig1_pairs.png): the two pairs of photons at the site of an at
 Fig. 45.2 (images/fig2_sweeps.png): the share of the atoms that one sweep moves, against the power and against an error of the frequency.
 Fig. 45.3 (images/fig3_reading.png): the spectrum before and after the cooling, and the uncertainty of the share of the excited atoms against the number of atoms.
 Fig. 45.4 (images/fig4_cooling.png): <n> against the time while the sweeps cool, for several powers and purities.
-Fig. 45.5 (images/fig5_microwave.png): the light of two beams whose polarizations stand at an angle, the sweep of a microwave, and the EIT cooling in such a lattice."""
+Fig. 45.5 (images/fig5_microwave.png): the light of two beams whose polarizations stand at an angle, the sweep of a microwave, and the EIT cooling in such a lattice.
+Fig. 45.6 (images/fig6_modulator.png): the power in the lines of a modulated beam, and the atoms that a sweep moves with the modulator in a lattice beam against the phase between its polarizations."""
 import os
 import sys
 
@@ -18,7 +19,7 @@ from core import curves, figures, lattice_raman as L, optimize as O, pages, styl
 import run                                                         # noqa: E402
 
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
-FILES = ("theory", "sweeps", "errors", "spectrum", "cooling", "heated", "microwave", "turned", "limits", "route")
+FILES = ("theory", "sweeps", "errors", "spectrum", "cooling", "heated", "microwave", "turned", "modulator", "limits", "route")
 BLUE, GREEN, VERM, ORANGE, PURPLE = (style.OKABE_ITO[k] for k in ("blue", "bluish_green", "vermilion", "orange", "reddish_purple"))
 LEVEL = {2: (ORANGE, "^", style.DASHED), 1: (GREEN, "o", "-"), 0: (style.INK, "s", "-")}
 BEFORE, AFTER = 1.7, 0.027                                         # the mean occupations of the spectrum
@@ -210,6 +211,33 @@ def microwave_figure(d):
     figures.save(fig, IMAGES, "fig5_microwave", path("microwave", "turned"))
 
 
+def modulator_figure(d):
+    fig, (ax, bx) = style.figure("two", 6.0, ncols=2)
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.18, top=0.90, wspace=0.24)
+    q = d["modulator"]
+    names = ["−3", "−2", "−1", "carrier", "+1", "+2", "+3"]
+    for (beta, power), side, color, look in zip(q["lines"].items(), (-1, 1), (BLUE, ORANGE), (None, "////")):
+        ax.bar(np.arange(7) + 0.2 * side, [100 * power[abs(n)] for n in range(-3, 4)], width=0.36, color=color, hatch=look, edgecolor="white", lw=0.4, label="index %.*f" % (2 if beta.startswith("1") else 3, float(beta)))
+    ax.set_xticks(range(7), names)
+    ax.tick_params(axis="x", length=0)
+    ax.set(ylim=(0, 47), xlabel="line of the modulated beam", ylabel="share of the power (percent)")
+    ax.legend(loc="upper left", frameon=False, fontsize=style.TICK_PT)
+    x, y = np.array(q["phases"]), 100 * np.array(q["locked"])
+    share = np.clip(y / 100, 1e-6, 1)
+    bx.plot(*curves.fit(x, y, 30 * np.sqrt(share * (1 - share) / run.COUNTED), "rising")[:2], color=GREEN, lw=style.DATA_PT)          # the clouds of every phase hold the same atoms, as in Fig. 45.2b
+    bx.plot(x, y, ls="none", marker="o", ms=4, color=GREEN)
+    level = 100 * q["second"]["%g" % run.INDICES[0]]
+    bx.axhline(level, color=BLUE, ls=style.DASHED, lw=style.DATA_PT)
+    bx.text(89, level - 1.4, "in a second beam, index 1.84", ha="right", va="top", color=BLUE, fontsize=style.TICK_PT)
+    bx.text(1, 46.5, "in a lattice beam, index 2.405", ha="left", va="center", color=GREEN, fontsize=style.TICK_PT)
+    bx.set(xlim=(-2, 92), ylim=(-1.5, 50), xlabel="phase between the two polarizations (degrees)", ylabel="atoms of n = 1 moved (percent)")
+    bx.set_xticks(range(0, 91, 15))
+    bx.set_yticks(range(0, 41, 10))
+    style.panel(ax, "a", x=0.0, y=1.02)
+    style.panel(bx, "b", x=0.0, y=1.02)
+    figures.save(fig, IMAGES, "fig6_modulator", path("modulator"))
+
+
 # the numbers of the pages ---------------------------------------------------------------------------------------------------------------------------------------------
 def page_values(d):
     v = {}
@@ -250,7 +278,16 @@ def page_values(d):
         v.update(kappa_five="%.5f" % d["theory"]["kappa"], kappa_closed="%.5f" % abs(PS.twist()), counted="%d" % run.COUNTED)
     if "route" in d:
         for r in d["route"]["rows"]:
-            v.update({"route_%g" % r["power_mW"]: "%.1f" % (100 * r["share"]), "known_%g" % r["power_mW"]: "%.1f" % (100 * r["program"])})
+            tag = "locked" if r.get("locked") else "%g" % r["power_mW"]
+            v.update({"route_" + tag: "%.1f" % (100 * r["share"]), "known_" + tag: "%.1f" % (100 * r["program"])})
+    if "modulator" in d:
+        q = d["modulator"]
+        a, b = (q["lines"]["%g" % k] for k in run.INDICES)
+        locked = PchipInterpolator(q["phases"], q["locked"])
+        fine = np.linspace(0, 90, 901)
+        v.update(m_first="%.0f" % (100 * a[1]), m_carrier="%.0f" % (100 * a[0]), m_first_empty="%.0f" % (100 * b[1]), m_total="%g" % q["modulated_mW"], m_second="%.0f" % (100 * q["second"]["%g" % run.INDICES[0]]),
+                 m_second_empty="%.0f" % (100 * q["second"]["%g" % run.INDICES[1]]), m_locked="%.0f" % (100 * q["locked"][-1]), m_equal="%.0f" % fine[np.argmin(abs(locked(fine) - q["second"]["%g" % run.INDICES[0]]))],
+                 m_line="%.0f" % (q["modulated_mW"] * b[1]))
     if "limits" in d:
         q = d["limits"]
         i = int(np.argmin(abs(np.array(q["atoms"]) - 1e5)))
@@ -265,7 +302,8 @@ def page_content():
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
-FIGURES = {"pairs": (pairs_figure, ("theory",)), "sweeps": (sweeps_figure, ("sweeps", "errors")), "reading": (reading_figure, ("spectrum", "limits")), "cooling": (cooling_figure, ("cooling", "heated")), "microwave": (microwave_figure, ("microwave", "turned"))}
+FIGURES = {"pairs": (pairs_figure, ("theory",)), "sweeps": (sweeps_figure, ("sweeps", "errors")), "reading": (reading_figure, ("spectrum", "limits")), "cooling": (cooling_figure, ("cooling", "heated")), "microwave": (microwave_figure, ("microwave", "turned")),
+           "modulator": (modulator_figure, ("modulator",))}
 
 if __name__ == "__main__":
     d = load()

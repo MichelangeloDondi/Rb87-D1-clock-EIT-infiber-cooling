@@ -41,7 +41,7 @@ The evaluations at each optimum (units):
   extinction     <n> after 10 ms with the opposite circular polarization added to every tone EXTINCTION_DB below it in power, as an
                  incoherent tone, with the rate at which each added tone empties the clock states. The pairs it forms near a two-photon
                  resonance are recorded, since the model treats them incoherently: the coherent couplings of an elliptical polarization
-                 are beyond this model (planned chapter 23)"""
+                 are beyond this model (chapter 14)"""
 import argparse
 import json
 import os

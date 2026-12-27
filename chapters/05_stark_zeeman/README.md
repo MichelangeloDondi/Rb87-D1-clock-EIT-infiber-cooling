@@ -1,7 +1,7 @@
 # 5. Zeeman and Stark shifts
 
 <!-- begin nav -->
-[← 4. Single-laser tone generation](../04_eom_aom/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [6. Second dark resonance →](../06_second_dark_state/README.md)
+[← 4. Single-laser tone generation](../04_eom_aom/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [6. Second dark resonance →](../06_second_dark_state/README.md)
 <!-- end nav -->
 
 Chapters 1 to 4 take the sublevels without magnetic field and lattice light. This chapter adds both. It diagonalizes the hyperfine, Zeeman and Stark terms together. A field of B = <!--v:B-->3.229<!--/v--> G along the fiber axis makes the frequency of the clock pair |1,−1⟩ ↔ |2,+1⟩ in the lattice stationary in B. The lattice of depth U/h = <!--v:U-->11.19<!--/v--> MHz shifts the ground and excited sublevels by different amounts. The optimum of chapter 4 stays nearly in place. Re-optimizing lowers the detuning Δ/2π of the control from <!--v:Delta_prev-->28.5<!--/v--> to <!--v:Delta-->23.7<!--/v--> MHz. It lowers ⟨n⟩ after 10 ms by a further factor of <!--v:gain-->1.05<!--/v--> (Table 5.1).

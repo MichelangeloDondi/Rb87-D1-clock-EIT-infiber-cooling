@@ -1,0 +1,99 @@
+% written by tools/latex.py from chapters/38_changing_light/README.md
+
+\chapter{Light that changes during the cooling}\label{chapters:38_changing_light}
+
+The chapters before hold the light for the whole cooling. The modulators of \hyperref[chapters:33_aom_light]{chapter 33} set the power and the frequency of each tone within a microsecond, so that both can also follow a program. This chapter asks how much such a program gains, in which light, and which knob has to move. It also gives the errors of the light that a servo has to remove.
+
+With an AOM for each tone the stretched pair ends at $\langle n\rangle = 0.0040$ in place of 0.0066, and the clock pair at 0.0093 in place of 0.012. One knob, the power of the probe or a chirp of the laser, gives most of this in the stretched pair and about half of it in the clock pair.
+
+The same search finds lower constant light for the design to build now. With the AOM at 120~MHz in place of 99~MHz $\langle n\rangle$ falls from 0.028 to 0.018 with the same set of parts (\hyperref[chapters:38_changing_light_appendix:e-the-design-to-build-now-with-another-aom-frequency]{appendix}). The common search of \hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14} goes on from there and ends at 134~MHz with 0.016.
+
+\section{The programs}\label{chapters:38_changing_light:the-programs}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/38_changing_light/images/fig1_ramps.pdf}
+  \caption{\pagefig{38.1}{fig:38.1}\textbf{The programs of the light} found from 200/30~$\mu K$. (a, b) The power of each tone over its power at the end. (c, d) Its frequency from that at the end.}
+\end{figure}
+
+Every setting of the light relaxes from a first to a last value,
+\begin{equation}
+\mathbf{x}(t) = \mathbf{x} + \mathbf{a} e^{-t/\tau}.
+\pageeq{38.1}{eq:38.1}
+\end{equation}
+
+The settings $x$ are those of \hyperref[chapters:32_free_tones]{chapter 32}. They give the detuning $\Delta$ and the ratio of the two Rabi frequencies, the place of both resonances, and the detuning and power of each pump. The magnetic field stays constant, since coils change it too slowly. The search takes $x$, a and $\tau$ together. It starts from the best constant light, which it finds again with the same number of trials (\hyperref[chapters:38_changing_light_appendix:b-the-search]{appendix}).
+
+In the stretched pair the probe starts 17 times stronger than it ends, and control and probe start 15~MHz closer to their transition (Fig.~\ref{fig:38.1}a and $c$). Both relax with $\tau = 1.8$~ms. In the clock pair the detuning hardly changes. Its probe starts 6 times stronger, and its repumper on $F = 2$ starts at 7~percent of its last power (Fig.~\ref{fig:38.1}$b$).
+
+\section{A fast light and a cold light}\label{chapters:38_changing_light:a-fast-light-and-a-cold-light}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/38_changing_light/images/fig2_held.pdf}
+  \caption{\pagefig{38.2}{fig:38.2}\textbf{The two ends of the ramp,} in the estimate from 200/30~$\mu K$. The dotted lines hold the light of the start or of the end of the ramp. The solid line changes from the one to the other. The vertical line marks the 10~ms of every search.}
+\end{figure}
+
+One constant light has to compromise between a fast cooling and a low limit. The light at the start of the ramp brings the stretched pair to 0.014 within 1.5~ms, close to its limit of 0.013 (Fig.~\ref{fig:38.2}a). The light at the end has the limit 0.0034 and needs 50~ms to reach it. The ramp arrives there within 7~ms.
+
+The closed forms of \hyperref[theory:cooling_rates:t11-cooling-condition-and-cooling-limit]{Sect.~\ref{theory:cooling_rates:t11-cooling-condition-and-cooling-limit}} hold the same trade-off. Their limit falls as $\Delta^{-2}$, and the rate at which an atom returns to the dark state falls as $\Delta^{-1}$. A stronger probe cools faster, up to this return. The start of the ramp has the smaller detuning and the stronger probe.
+
+For the clock pair the light at the start is not faster than the best constant light (Fig.~\ref{fig:38.2}$b$). Its ramp again ends at the limit of its last light, 0.0086, which lies 8~percent below that of the best constant light.
+
+\section{The clouds from three temperatures}\label{chapters:38_changing_light:the-clouds-from-three-temperatures}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/38_changing_light/images/fig3_time.pdf}
+  \caption{\pagefig{38.3}{fig:38.3}\textbf{The moving clouds} in the best constant light and with the ramp, from (left to right) 100/15, 200/30 and 400/60~$\mu K$. Every cloud has settings of its own.}
+\end{figure}
+
+The stretched pair gains time above all. With the program it stands at 0.0063 after 3~ms, where constant light has 0.026 (Fig.~\ref{fig:38.3}$b$). From 400/60~$\mu K$ the two values are 0.0083 and 0.035. A cooling of 3 to 5~ms then replaces one of 10~ms.
+
+At the end a hot cloud gains more than a cold one. From 400/60~$\mu K$ the stretched pair reaches 0.0042 in place of 0.0065, and the clock pair 0.0093 in place of 0.013. From 100/15~$\mu K$ the stretched pair ends at 0.0031 with the program and at 0.0038 without it. The program brings it to the same value from every initial temperature.
+
+\section{The knobs to program}\label{chapters:38_changing_light:the-knobs-to-program}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/38_changing_light/images/fig4_knobs.pdf}
+  \caption{\pagefig{38.4}{fig:38.4}\textbf{Programs of a few knobs.} $\langle n\rangle$ of (a) the stretched pair and (b) the clock pair of the D2 line, in the moving clouds (full) and in the estimate (open). The settings that a program does not name stay constant.}
+\end{figure}
+
+A laboratory would program as few knobs as possible. A chirp moves the laser and with it every tone alike. For the stretched pair it starts 16~MHz closer to the line and ends at $\langle n\rangle = 0.0043$, against 0.0066 in constant light. A ramp of the power of the probe alone does as much, with 0.0045. The probe then starts 19 times stronger than it ends and falls with $\tau = 2.0$~ms. Its frequency follows by 75~kHz, the light shift of the stronger probe.
+
+One knob gives about half of the gain in the clock pair. It ends at 0.010 with a chirp and at 0.010 with the probe alone, against 0.012 in constant light. With the powers of the probe and of both pumps it reaches 0.0098, and the whole program ends at 0.0093. The repumper on $F = 2$ is the one that has to change with the probe (\hyperref[chapters:38_changing_light_appendix:c-the-settings-that-have-to-change]{Appendix C}).
+
+One ramp is therefore enough for either pair, on the radio-frequency power of the AOM of the probe. The other knobs lower $\langle n\rangle$ by a further tenth.
+
+\section{Which light gains}\label{chapters:38_changing_light:which-light-gains}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/38_changing_light/images/fig5_gains.pdf}
+  \caption{\pagefig{38.5}{fig:38.5}\textbf{Where a program pays.} $\langle n\rangle$ of the moving clouds (a) after 3~ms and (b) from 7 to 10~ms, from constant light (symbol) to the program (arrow), each with settings of its own. (c) The estimate for the stretched pair against the number of partners in a site, with settings optimized for one atom or for 1.4 partners. The symbols are clouds.}
+\end{figure}
+
+With an AOM for each tone every pair of both lines gains, apart from the two probes of the D1 line (\hyperref[chapters:34_cooling_channels]{chapter 34}). These end at 0.0075 with a program and at 0.0071 without one. The stretched pair of the D1 line falls from 0.0089 to 0.0063.
+
+The light of one EOM can follow a program as well, through the powers and the frequencies of its two drives. The clock pair then falls from 0.018 to 0.015. The stretched pair in 50~G gains time alone. After 3~ms it stands at 0.0099, against 0.019 in constant light, and both end near 0.008.
+
+Several atoms in a site take the gain away. A program ends in light that cools slowly, and an atom that a collision has heated returns slowly there. With 1.4 partners $\langle n\rangle$ is 0.021 with the program for one atom and 0.013 in constant light. Settings optimized for this cloud bring constant light to 0.0097, and in the estimate a program then gains nothing.
+
+\section{Errors of the light}\label{chapters:38_changing_light:errors-of-the-light}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/38_changing_light/images/fig6_servo.pdf}
+  \caption{\pagefig{38.6}{fig:38.6}\textbf{One error at a time,} in constant light at an extinction ratio of 20~dB. Each panel gives $\langle n\rangle$ of four schemes of \hyperref[chapters:37_best_scheme]{chapter 37} over that with exact settings, in the estimate from 200/30~$\mu K$. A wrong power of the lattice also changes the axial frequency.}
+\end{figure}
+
+Most of these errors need no servo. An error of 4~percent in the power of the lattice changes $\langle n\rangle$ of every scheme by at most 7~percent (Fig.~\ref{fig:38.6}a). One of 10~percent in the power of the probe or of the pump on $F = 1$ changes that of the EIT schemes by at most 6~percent.
+
+The clock pair needs the right ratio of the control to its repumper on $F = 2$. With the control alone off by 10~percent $\langle n\rangle$ is 2.2 to 2.5 times larger, and with the repumper alone 1.4 to 1.6 times. With every tone off by the same 10~percent it rises by at most 19~percent, since the light shifts of the two then change together (Fig.~\ref{fig:38.6}$b$ and $c$). A drift of the laser power or of the coupling into a common fiber is therefore harmless.
+
+The laser has to stay within 2~MHz of its frequency, where $\langle n\rangle$ rises by at most 35~percent. At 5~MHz the EIT schemes are 2.1 to 3.7 times hotter (Fig.~\ref{fig:38.6}$d$). A lock to a line of saturated absorption keeps this limit. The difference of the two frequencies has to be right within 10~kHz (Fig.~\ref{fig:38.6}$e$). Radio-frequency sources with a common clock hold it far better, so that its setting matters and its stability does not.
+
+The field is the critical error of the stretched pair, with a factor of 1.6 at 10~mG and 2.4 at 20~mG (Fig.~\ref{fig:38.6}$f$). For the pulses it is the power of the Raman beams. With 10~percent too much $\langle n\rangle$ of the pulses on $|1,-1\rangle$ rises by a factor of 1.5.
+
+A servo thus pays in three places. It holds the control and the repumper of the clock pair within 5~percent of each other, the field of the stretched pair within 10~mG, and the power of the Raman beams within 5~percent.

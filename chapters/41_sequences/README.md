@@ -1,7 +1,7 @@
 # 41. The sequences of the experiment
 
 <!-- begin nav -->
-[← 40. Uses of the cooled cloud](../40_uses/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [42. Noise and its mitigation →](../42_noise/README.md)
+[← 40. Uses of the cooled cloud](../40_uses/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [42. Noise and its mitigation →](../42_noise/README.md)
 <!-- end nav -->
 
 The chapters before compute the parts of an experiment one by one. This chapter puts them into the order of a run, from the trap above the fiber to the last count. Every output of the control system stands in one table, from which the figures and a file for the controller are made. The chapter also computes two numbers that a sequence needs. These are the wait after the coils switch and the runs that a laboratory takes to find its settings.

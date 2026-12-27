@@ -1,6 +1,60 @@
-# Measurements that test the model
+# The measurement
 
-[← README](../README.md) · [Limitations](LIMITATIONS.md) · [Raman thermometry](../chapters/15_raman_thermometry/README.md) · [Index](INDEX.md)
+[← README](../README.md) · [The results](RESULTS.md) · [Limitations](LIMITATIONS.md) · [Index](INDEX.md)
+
+This page follows one run of the experiment, the ways to read ⟨n⟩ inside the fiber and what a reading can claim. It ends with the calibrations on which the predictions depend.
+
+## One run of the experiment
+
+![The outputs of the control system during one run, from the molasses in the lattice to the two counts](../chapters/41_sequences/images/fig1_run.png)
+
+*__Fig. 1. One run.__ Each row is an output of the control system, over its largest value. The five windows have times of their own. The loading of the trap before the first window takes a second, which is assumed.*
+
+A run takes <!--v:seq_run-->56<!--/v--> ms after the loading of the trap. The lattice carries the atoms into the core within <!--v:seq_transport-->24<!--/v--> ms, and the cooling light is on for 10 ms. The clock pair can cool as soon as the atoms arrive, while the coils still settle. A laboratory that begins with errors in every knob finds its settings within ten runs of 10⁴ atoms ([chapter 41](../chapters/41_sequences/README.md)). Every sequence is a table that a control system can read ([format](../chapters/41_sequences/README.md#a-file-for-the-control-system)).
+
+## The reading of ⟨n⟩
+
+A Raman pulse from |1,−1⟩ to |2,−1⟩ changes the axial level by one on each of its sidebands. An atom in the axial ground level has no red sideband, so that the ratio of the two sidebands reads ⟨n⟩ (Fig. 2). This ratio favors the atoms near the axis, and it depends on the cooling itself through a factor from the model. [Chapter 15](../chapters/15_raman_thermometry/README.md) gives the optics, the timing and the uncertainties, and [chapter 30](../chapters/30_thermometry_claims/README.md) the correction in impure light.
+
+![The Raman spectra before and after the cooling on both lines](../chapters/15_raman_thermometry/images/fig2_spectra.png)
+
+*__Fig. 2. The Raman spectra of the two lines.__ The transfer of the pulse against the two-photon detuning, before the cooling (dashed) and after 10 ms (solid). (a) The D2 line with the second tone on the EOM. (b) The D1 line without a pump.*
+
+A train of sixteen pulses on the red sidebands needs no such factor. Light between the pulses keeps the atoms that have changed their hyperfine level away from the next ones. The train counts the atoms above the ground level alike at every distance from the axis (Fig. 3). Three runs give their share within a few percent ([chapter 35](../chapters/35_repeated_pulses/README.md)). The Raman beams can share the optics of a returned cooling beam ([section](../chapters/35_repeated_pulses/README.md#the-raman-beams-and-the-returned-light)).
+
+![The atoms of each axial level that the train counts, against the number of cycles and against the distance from the axis](../chapters/35_repeated_pulses/images/fig2_train.png)
+
+*__Fig. 3. The atoms that the train counts,__ (a) against the number of cycles and (b) against the distance from the axis, for each axial level at the start. The dashed line is a single pulse.*
+
+### Pulses with the light of the lattice
+
+![The share of the atoms of each axial level that one sweep moves to F = 2 against the power of the second beam, and that of n = 1 against an error of its frequency for three initial temperatures](../chapters/45_lattice_light/images/fig2_sweeps.png)
+
+*__Fig. 4. The atoms that one sweep of the lattice light moves__ from |1,−1⟩ to |2,−1⟩. (a) From each axial level against the power in the resonant line of the second beam, for sweeps of 2 ms and of 1 ms. (b) From n = 1 against an error of the frequency, for 10 mW, 2 ms and three initial temperatures.*
+
+The laser of the lattice can give the pulses of the measurement in place of a second laser near the D2 line. A second beam at 1064 nm has one line 6.8 GHz from the lattice and the crossed linear polarization. With 30 mW of it in the core and a third of them in this line one sweep over the red sidebands moves <!--v:ll_one-->22<!--/v--> percent of the atoms in n = 1. Of those in n = 0 it moves fewer than 0.01 percent. A measurement with 10⁵ atoms then gives the share of the excited atoms within <!--v:ll_limit-->7<!--/v--> percent. The same sweeps cool, slower than the other methods, and a microwave can replace them in a lattice of turned polarizations ([chapter 45](../chapters/45_lattice_light/README.md)).
+
+## From a reading to a claim
+
+![The reading of five estimators over the true value in 64 simulated apparatus, for the clock pair and the stretched pair, and the share of excited atoms at the addressed sublevel over that of all the atoms](../chapters/43_claims/images/fig3_estimators.png)
+
+*__Fig. 5. The bias and the spread of five estimators__ in 64 simulated apparatus with unknown properties. Each small symbol is one apparatus. The large symbols are medians, with bars that hold 68 percent.*
+
+A second measurement lowers the lattice within 2 ms, so that each axial level becomes a range of velocities. Swept Raman pulses count the atoms in two of these ranges. A known step of the lattice before it excites a known share of the atoms and calibrates the counts. This estimator and the train lie within 3 percent of the true share of excited atoms, without a factor from a model. The ratio of the sidebands reads 10 to 14 percent too low.
+
+With 10⁵ atoms both measurements together give this share for the design to build now within <!--v:claim_design-->3<!--/v--> percent, and one of 0.0020 within <!--v:claim_after-->24<!--/v--> percent. [Chapter 43](../chapters/43_claims/README.md) also gives the order of the runs against drifts. For each claim of the experiment it states the number of atoms that it needs and the result that would refute it.
+
+### Selective loss and the axial occupation
+
+The loss of hot atoms lowers ⟨n⟩ of the atoms that remain, without any cooling. Let f be the fraction of the initial sample that is lost. If the remaining atoms keep their axial levels, the population of the ground level obeys
+
+```math
+(1 - f) P_{0,\mathrm{final}} \leq P_{0,\mathrm{initial}}. \qquad (1)
+```
+
+The lowest ⟨n⟩ that loss alone can leave follows from the measured initial distribution. The atoms are kept from the lowest level up until they make up the fraction 1 − f, the last level in part. A measured ⟨n⟩ below their mean cannot come from the loss alone. Both counts use the same initial sample and both hyperfine levels. The detection efficiency is checked with the cooling light off. The sideband reading is first corrected for the coupling across the core and for the selection of the internal state ([Raman thermometry](../chapters/15_raman_thermometry/README.md)). The uncertainties of the initial distribution and of f enter the bound.
+
+## Calibrations
 
 Each prediction of the study depends on settings that an experiment calibrates. Six measurements test the model.
 
@@ -34,21 +88,11 @@ The ratio of the Raman sidebands gives ⟨n⟩ with a factor from a model ([Rama
 
 The radial temperature after the transport and the number of atoms in the fiber decide which part of the cloud the prediction for one atom on the axis describes.
 
-## Selective loss and the axial occupation
-
-The loss of hot atoms lowers ⟨n⟩ of the atoms that remain, without any cooling. Let f be the fraction of the initial sample that is lost. If the remaining atoms keep their axial levels, the population of the ground level obeys
-
-```math
-(1 - f) P_{0,\mathrm{final}} \leq P_{0,\mathrm{initial}}. \qquad (1)
-```
-
-The lowest ⟨n⟩ that loss alone can leave follows from the measured initial distribution. The atoms are kept from the lowest level up until they make up the fraction 1 − f, the last level in part. A measured ⟨n⟩ below their mean cannot come from the loss alone. Both counts use the same initial sample and both hyperfine levels. The detection efficiency is checked with the cooling light off. The sideband reading is first corrected for the coupling across the core and for the selection of the internal state ([Raman thermometry](../chapters/15_raman_thermometry/README.md)). The uncertainties of the initial distribution and of f enter the bound.
-
 ## Low-field and high-field operating points
 
 ![Low-field and high-field operating points](../chapters/07_f1_interference/images/fig8_two_optima.png)
 
-*__Fig. 1. The two optima of the field, for one atom on the axis__ ([chapter 7](../chapters/07_f1_interference/README.md#high-field-optimum)). (a, b) ⟨n⟩ and the population outside the clock pair after 10 ms against the axial field. (c) ⟨n⟩ against time at each optimum. (d) The populations of the leak sublevels. (e, f) ⟨n⟩ against the powers and the two-photon detuning.*
+*__Fig. 6. The two optima of the field, for one atom on the axis__ ([chapter 7](../chapters/07_f1_interference/README.md#high-field-optimum)). (a, b) ⟨n⟩ and the population outside the clock pair after 10 ms against the axial field. (c) ⟨n⟩ against time at each optimum. (d) The populations of the leak sublevels. (e, f) ⟨n⟩ against the powers and the two-photon detuning.*
 
 The magnetic field along the fiber has two optima. The choice between them is one of engineering ([Design choices](DESIGN.md#two-field-configurations)). Two thirds of the photons that the clock pair scatters leave the atom outside it, uncooled. Near zero field (<!--v:track_B_low-->52<!--/v--> to <!--v:track_B_high-->59<!--/v--> mG) a second Λ system cools these atoms where they land, and ⟨n⟩ is lowest. At this optimum <!--v:noise_clause-->a quasi-static field noise of 14 mG rms in each of the three directions doubles ⟨n⟩ at fixed laser frequencies<!--/v-->.
 

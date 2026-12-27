@@ -1,0 +1,110 @@
+% written by tools/latex.py from chapters/13_second_drive/README.md
+
+\chapter{Optical pumping by a second tone on the EOM}\label{chapters:13_second_drive}
+
+\hyperref[chapters:12_pump_laser]{Chapter 12} empties $|1,0\rangle$ and $|1,+1\rangle$ with a pump from an additional laser. The cloud then cools at the clock field, where an error of the field matters far less than near zero field. The pump lies about 6~GHz above the control, within the reach of the electro-optic modulator (EOM) that already makes the repumper and the probe. A second radio-frequency tone on that modulator therefore gives the same pump without a laser. It also generates further lines, and this chapter keeps them all in the moving cloud. The model gains one refinement on the D2 line, the \hyperref[chapters:13_second_drive:interference-of-the-scattering-paths]{interference of the scattering paths}. On the D2 line this is the design to build now, since one 780~nm laser then makes all the light. Fig.~\ref{fig:13.1} shows the five tones on the D2 line.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/13_second_drive/images/fig1_scheme.pdf}
+  \caption{\pagefig{13.1}{fig:13.1}\textbf{One laser and a modulator with two drives on the D2 line.} The settings are those of the final cloud at the clock field, in the block model of \hyperref[chapters:11_d2_line]{chapter 11}. The frequencies and indices of the modulator therefore differ slightly from those of Table~\ref{tab:13.1}. (a) The sublevels of $5S_{1}/_{2}$ and $5P_{3}/_{2}$ with the four tones of the cooling and the pump. (b to g) Each hyperfine level enlarged. The table gives the Rabi frequency and the detuning of every transition on the axis. The same tones on the D1 line are in \hyperref[docs:optics:cooling-at-each-optimum]{Fig.~1 of the optics page}.}
+\end{figure}
+
+\section{The second drive and its lines}\label{chapters:13_second_drive:the-second-drive-and-its-lines}
+
+A modulator driven at $f_{\mathrm{EOM}}$ with index $\beta$ and at $f_{2}$ with index $\beta_{2}$ turns the laser at $\nu_L$ into lines at
+\begin{equation}
+\nu_{nm} = \nu_L + n f_\mathrm{EOM} + m f_2, \qquad A_{nm} = A J_n(\beta)J_m(\beta_2).
+\pageeq{13.1}{eq:13.1}
+\end{equation}
+
+The carrier (0, 0) is the control and the line (0, +1) is the pump. The frequency $f_{2}$ is therefore the difference between the frequencies of the pump and the control. The pump travels forward with $\sigma^{-}$ polarization, as required. The acousto-optic modulator returns every line with $\sigma^{+}$ polarization, shifted by $f_A$. Fig.~\ref{fig:13.2} shows all the lines above one part in $10^{6}$ of the control.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/13_second_drive/images/fig2_lines.pdf}
+  \caption{\pagefig{13.2}{fig:13.2}\textbf{The lines of the modulator with its two drives.} The power of each line over that of the control against its frequency from $|2,+1\rangle \to |2',0\rangle$, (a) on the D1 line and (b) on the D2 line. Solid stems with a right-pointing marker travel forward and dashed ones with a left-pointing marker return through the acousto-optic modulator. The gray bands mark $|2,+1\rangle \to |2',0\rangle$ at zero, $|1,0\rangle \to |1',-1\rangle$ and $|1,-1\rangle \to |2',0\rangle$.}
+\end{figure}
+
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{13.1}{tab:13.1}The two drives of the modulator at the settings of the final clouds.}
+\begin{tabularx}{\linewidth}{Xll}
+\toprule
+ & D1 line & D2 line \\
+\midrule
+first drive $f_{\mathrm{EOM}}$, index $\beta$ & 7791~MHz, 0.530 & 7033~MHz, 0.367 \\
+second drive $f_{2}$, index $\beta_{2}$ & 5978~MHz, 0.235 & 6616~MHz, 0.098 \\
+AOM: drive frequency & 478~MHz & 99~MHz \\
+power that the control loses to the second drive & 2.7~percent & 0.48~percent \\
+lines kept in the model & 46 & 30 \\
+strongest near Raman pair of the further lines over the clock pair & $8.4\times10^{-4}$ & $4.4\times10^{-4}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+The second drive is weak. It takes almost no power from the control, and the products of the two drives are weaker still. Two of the further lines can lie near a two-photon resonance. The model treats them as separate lines, and refuses settings where their Raman coupling is not negligible beside that of the probe and the control.
+
+\section{Around the settings of the laser}\label{chapters:13_second_drive:around-the-settings-of-the-laser}
+
+The cloud of chapter 12 at the clock field gives the first settings, with the pump on the line that cools. Fig.~\ref{fig:13.3} moves the detuning and the power of the pump around them, with the second drive as its source.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/13_second_drive/images/fig3_check.pdf}
+  \caption{\pagefig{13.3}{fig:13.3}\textbf{The second tone around the settings of the laser.} $\langle n\rangle$ of the cloud, averaged between 7 and 10~ms. (a) Steps of the detuning of the pump. (b) Factors on its power. The points at zero and at one hold the settings of the pump laser. Each error bar is one standard error.}
+\end{figure}
+
+\section{Comparison of the three options}\label{chapters:13_second_drive:comparison-of-the-three-options}
+
+The three options are a cloud without a pump at the optimum of its line, the pump laser on the cooling line and the second tone on the EOM, both at the clock field (Fig.~\ref{fig:13.4}). All clouds hold the same atoms with the same random numbers. The laser adds its lock and a combiner before the fiber, and the second tone a synthesizer and a microwave combiner.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/13_second_drive/images/fig4_options.pdf}
+  \caption{\pagefig{13.4}{fig:13.4}\textbf{The three options on both lines.} (a) $\langle n\rangle$ after 10~ms with its standard error. (b) The atoms lost in the same time.}
+\end{figure}
+
+With the second tone the cloud reaches $\langle n\rangle$ = (2.17 $\pm$ 0.09) $\times$ $10^{-2}$ on the D1 line and (2.69 $\pm$ 0.13) $\times$ $10^{-2}$ on the D2 line. The laser on the same line gives (2.16 $\pm$ 0.11) $\times$ $10^{-2}$ and (2.58 $\pm$ 0.14) $\times$ $10^{-2}$. These settings are those of \hyperref[chapters:12_pump_laser]{chapter 12}. With every setting optimized alike the D2 line is the colder one (\hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}). The further lines change $\langle n\rangle$ by +0 $\pm$ 6~percent on the D1 line and by +5 $\pm$ 8~percent on the D2 line. On this line the pump also returns through the acousto-optic modulator and then excites $|1,-1\rangle$, which a laser from the far end avoids (\hyperref[chapters:12_pump_laser:omitted-effects]{chapter 12}).
+
+On the D1 line the cloud without a pump stays the coldest where the field holds to some ten milligauss. The second tone changes $\langle n\rangle$ by +25 $\pm$ 8~percent and lets the field err by a gauss. On the D2 line it changes $\langle n\rangle$ by $-50$ $\pm$ 4~percent against the cloud without a pump at 30~G. It raises the share of the atoms trapped in $n = 0$ from 90.8~percent to 94.8~percent. These are comparisons of whole configurations, each at its own field and settings. \hyperref[chapters:12_pump_laser:the-cloud-with-the-pump]{Fig.~\ref{fig:12.3}} also has the clouds at the clock field with the pump off.
+
+\section{Tolerance to the field}\label{chapters:13_second_drive:tolerance-to-the-field}
+
+Fig.~\ref{fig:13.5} moves the field while every tone keeps its frequency and its power.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/13_second_drive/images/fig5_tolerance.pdf}
+  \caption{\pagefig{13.5}{fig:13.5}\textbf{The second tone in a field that errs.} $\langle n\rangle$ over its value at the clock field. (a) The moving cloud between 7 and 10~ms, from pairs of 4,400 trajectories on the D1 line and 2,200 on the D2 line. (b) One atom on the axis after 10~ms, with a field across the fiber.}
+\end{figure}
+
+An error of up to 1~G along the fiber changes $\langle n\rangle$ by at most +14 $\pm$ 13~percent on the D1 line and $-7$ $\pm$ 4~percent on the D2 line. A field across the fiber tilts the quantization axis. At 100~mG $\langle n\rangle$ on the axis changes by +12 and +4~percent. The field of the laboratory across the fiber must therefore be canceled to about a tenth of a gauss. Near zero field the same rise comes at some ten milligauss. All these fields are static, as is a noise slower than the 10~ms of cooling. \hyperref[chapters:29_field_noise]{Chapter 29} follows a noise that is faster.
+
+\section{Interference of the scattering paths}\label{chapters:13_second_drive:interference-of-the-scattering-paths}
+
+One tone drives several excited hyperfine levels at once. The scattered photon does not show through which one the atom went, so that the paths interfere. The chapters on the D1 line and the block model of the D2 line add them as separate rates. The clouds of the D2 line add their amplitudes. A tone then takes the atom from $|g\rangle$ to $|g'\rangle$ at the rate
+\begin{equation}
+R_{g\to g'} = \Gamma \sum_q \left|\sum_{e} \frac{\langle g'|d_q|e\rangle \Omega_{eg}}{2\Delta_e + i\Gamma}\right|^2.
+\pageeq{13.2}{eq:13.2}
+\end{equation}
+
+The inner sum runs over all the excited sublevels, with the Rabi frequency $\Omega_{\mathrm{eg}}$ and the detuning $\Delta_e$ of each. The operator $d_q$ belongs to the polarization $q$ of the emitted photon, normalized so that every excited sublevel decays at the rate $\Gamma$ (\hyperref[chapters:13_second_drive_appendix:c-the-amplitudes-of-the-paths]{appendix}).
+
+The leak of the clock pair from $|1,-1\rangle$ to $|1,+1\rangle$ shows the effect. The probe drives it when the atom absorbs a $\sigma^{+}$ photon and emits a $\sigma^{-}$ photon. The light acts on the electron alone, and its angular momentum of 1/2 changes the projection by at most one. The three paths through $F' = 0$, 1 and 2 therefore have the weights +4, $-5$ and +1, whose sum is zero. Only their different detunings leave a remainder. At the detuning of the design it is 13 times weaker than the sum of the three rates (Fig.~\ref{fig:13.6}a, $b$).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/13_second_drive/images/fig6_paths.pdf}
+  \caption{\pagefig{13.6}{fig:13.6}\textbf{The interference of the paths through the excited hyperfine levels.} (a) The amplitudes by which the probe of the D2 design takes $|1,-1\rangle$ to $|1,+1\rangle$ through each $F'$, relative to that through $F' = 2$, and their sum. (b) The rate of this leak in a free atom against the detuning of the probe from $F' = 2$, on both lines. The gray band marks the design. (c) The sublevels of one atom at rest on the axis after 10~ms, for the D2 design. (d) $\langle n\rangle$ of five moving clouds, with both sums on the same 4,400 atoms.}
+\end{figure}
+
+In the cloud of the D2 design $|1,-1\rangle$ holds 96.6~percent of the atoms in place of 94.5~percent, and $\langle n\rangle$ changes by $-28$ $\pm$ 3~percent (Fig.~\ref{fig:13.6}$d$). The settings stay the best ones among their neighbors (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/13_second_drive/VALIDATION.md\#d-the-interference-of-the-paths}{validation}). A shift of the acousto-optic modulator beyond these neighbors lowers $\langle n\rangle$ further (\hyperref[chapters:38_changing_light]{chapter 38}). The stretched pair of \hyperref[chapters:17_stretched_pair]{chapter 17} changes by +7 $\pm$ 10~percent, since its probe reaches one excited sublevel alone. On the D1 line the other hyperfine level lies 817~MHz away. The three clouds there change by $-9$ $\pm$ 5, +6 $\pm$ 6 and +0 $\pm$ 5~percent, and the chapters keep the sum of the rates.
+
+\section{Hardware of the two pumps}\label{chapters:13_second_drive:hardware-of-the-two-pumps}
+
+The second tone needs a synthesizer near 5978~MHz on the D1 line or 6616~MHz on the D2 line, and a microwave combiner in front of the modulator already in place. The pump follows the laser frequency by itself, since both come from one laser. A pump laser leaves the frequency and the power of the pump free, and on the other line a filter removes its reflection. It needs a lock and a combiner before the fiber.
+
+Both need coils that give 3.23~G along the fiber and cancel the stray field across it to about a tenth of a gauss. Both also need pure $\sigma^{-}$ light, since a $\sigma^{+}$ component drives $|1,-1\rangle$ near resonance (\hyperref[chapters:12_pump_laser:omitted-effects]{omitted effects}). A weaker pump relaxes this need. At a third of its power $\langle n\rangle$ rises by about 18~percent on both lines (Fig.~\ref{fig:13.3}$b$).

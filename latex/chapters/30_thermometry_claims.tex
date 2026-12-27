@@ -1,0 +1,59 @@
+% written by tools/latex.py from chapters/30_thermometry_claims/README.md
+
+\chapter{Raman thermometry in impure light}\label{chapters:30_thermometry_claims}
+
+A Raman pulse reads the atoms of one ground sublevel (\hyperref[chapters:15_raman_thermometry]{chapter 15}). Impure cooling light leaves more atoms in the other sublevels, and these are the hotter ones. The reading then lies below the $\langle n\rangle$ of the cloud. This chapter follows the two designs of the D2 line through light of several extinction ratios. It gives the sequence of one run, what the pulse reads after it, and the $\langle n\rangle$ that a measurement can state.
+
+\section{The sequence of one run}\label{chapters:30_thermometry_claims:the-sequence-of-one-run}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/30_thermometry_claims/images/fig1_sequence.pdf}
+  \caption{\pagefig{30.1}{fig:30.1}\textbf{One run after the cooling.} Each row is an output of the control system. The ramp of the first drive takes the probe away, and the control and the pump then clean the sublevels. The first 10~ms, the cooling, are cut.}
+\end{figure}
+
+The control system switches eleven outputs (Fig.~\ref{fig:30.1}). A field programmable gate array (FPGA) can hold the sequence, since no pulse is shorter than 10~$\mu s$ and 1~$\mu s$ is precise enough for every edge. Two parts add to the optics of \hyperref[chapters:15_raman_thermometry:optics-and-timing]{chapter 15}. An acousto-optic modulator (AOM) in front of the electro-optic one (EOM) switches the forward light. The light of the magneto-optical trap, on $F = 2 \to F' = 3$ and on $F = 1 \to F' = 2$, also enters the fiber. Each lattice beam has a modulator (\hyperref[docs:apparatus:optical-lattice-and-atom-loading]{apparatus}).
+
+The first drive of the modulator falls to zero within 20~$\mu s$ and takes the probe away. The dark state holds the part ($\Omega_p/\Omega_c$)$^{2}$ of each atom in the other sublevel of the pair. It then turns without a photon into the home sublevel, the one that the pulse reads. For the clean-up the control and the pump stay on for 200~$\mu s$ more. They empty every other sublevel and leave the home sublevel nearly dark.
+
+Light on $F = 2 \to F' = 3$ then removes the atoms left in $F = 2$. The lattice moves this transition up by 35~MHz at the antinodes on the axis. Light of thirty times the saturation intensity, 0.3~$\mu W$ in the core and 20~MHz above the line of the free atom, frees 99~percent of them in 100~$\mu s$. At about 6 m/$s$ they still give 17~percent of their signal in the count. An atom in $F = 1$ scatters 0.009 photons.
+
+The Raman pulse follows with the detuning of the run. Its two beams run along the fiber, so that they drive $|1,m\rangle \to |2,m\rangle$ alone, and an extinction ratio of 20~dB in each lowers the Rabi frequency by at most 2~percent. The other sublevels of $F = 2$ get less than $10^{-4}$ of it. The lattice is off during the two counts, since it shifts the lines. The first counts the atoms in $F = 2$. The second follows light on $F = 1 \to F' = 2$ and counts all of them. The free atoms spread by about 10~$\mu m$ meanwhile, and runs without the Raman pulse calibrate the ratio of the two counts.
+
+\section{Atoms outside the home sublevel}\label{chapters:30_thermometry_claims:atoms-outside-the-home-sublevel}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/30_thermometry_claims/images/fig2_clouds.pdf}
+  \caption{\pagefig{30.2}{fig:30.2}\textbf{The two clouds in impure light} after 10~ms of cooling. The bars reach from one orientation of the ellipse to the other. At 15 and 10~dB the stretched pair has the weak line of \hyperref[chapters:27_dark_states]{chapter 27} and the clock pair a third of its pump. (a) The atoms outside the home sublevel, $|1,-1\rangle$ for the clock pair and $|1,+1\rangle$ for the stretched pair. (b) $\langle n\rangle$ of all the atoms and, as dotted lines, of those in the home sublevel.}
+\end{figure}
+
+In pure light 4.0~percent of the atoms of the clock pair and 2.7~percent of the stretched pair on the D2 line are outside the home sublevel. At 20~dB these shares are 5.8 and 6.6~percent, and at 10~dB 22.0 and 20.0~percent (Fig.~\ref{fig:30.2}a). A cloud without a pump spreads over the sublevels in any light (\hyperref[chapters:12_pump_laser:the-cloud-with-the-pump]{Fig.~\ref{fig:12.4}}).
+
+The atoms outside have scattered photons more recently and are hotter. The pulse therefore reads a colder cloud than there is. Right after the cooling the reading at 20~dB is 0.77 of $\langle n\rangle$ for the clock pair and 0.57 for the stretched pair.
+
+\section{The reading after the clean-up}\label{chapters:30_thermometry_claims:the-reading-after-the-clean-up}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/30_thermometry_claims/images/fig3_readings.pdf}
+  \caption{\pagefig{30.3}{fig:30.3}\textbf{The clean-up and the reading.} The reading of the pulse over $\langle n\rangle$ of all the atoms at the end of the cooling, (a) without the clean-up and (b) after it. (c) The atoms that the pulse addresses after the clean-up.}
+\end{figure}
+
+The clean-up brings the hot atoms into the home sublevel, so that the pulse reads them as well. At 20~dB it then addresses 96.8~percent of the atoms of the clock pair and 94.8~percent of the stretched pair (Fig.~\ref{fig:30.3}$c$). The reading rises to 1.00 and 0.74 of $\langle n\rangle$.
+
+What remains comes from the pulse. Its Rabi frequency follows the profile of the mode, so that it weights the atoms near the axis, and these are colder. It also saturates the red sideband of the hottest atoms. In pure light the pulse reads 0.88 of the $\langle n\rangle$ that the clock pair has after the clean-up and 0.81 for the stretched pair. With a quarter of its area and the same axial levels at every distance it would read 0.96 and 0.93. The photons of the clean-up add a few thousandths of a quantum.
+
+\section{The $\langle n\rangle$ that a measurement states}\label{chapters:30_thermometry_claims:the-n-that-a-measurement-states}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/30_thermometry_claims/images/fig4_claim.pdf}
+  \caption{\pagefig{30.4}{fig:30.4}\textbf{The uncertainty of $\langle n\rangle$} of all the atoms at an extinction ratio of 20~dB. The counting noise falls with the number of atoms per point. The correction from the reading to $\langle n\rangle$ has an uncertainty of its own when the purity is known to be above 20~dB and no better.}
+\end{figure}
+
+A measurement can make three statements, each with its own uncertainty. The first is the reading itself, $\langle n\rangle_R$ of the atoms that the pulse addresses. It needs no model of the cooling. With $10^{4}$ atoms per point its uncertainty is 8~percent for the clock pair and 18~percent for the stretched pair.
+
+The second is $\langle n\rangle$ of all the atoms. The model gives the factor by which the reading has to be multiplied, 1.02 $\pm$ 0.05 for the clock pair and 1.28 $\pm$ 0.27 for the stretched pair. Its uncertainty covers every extinction ratio above 20~dB and both orientations of the ellipse. With the counting noise it gives 9 and 27~percent at $10^{4}$ atoms per point. In light of 10~dB the factor is 1.25 $\pm$ 0.03 and 1.27 $\pm$ 0.04.
+
+The third is the share of the atoms that the statement covers. Runs without the Raman pulse count the atoms left in $F = 2$, and a Raman pulse on the carrier of $|1,0\rangle \to |2,0\rangle$ counts those left in $|1,0\rangle$. The lines of the three sublevels of $F = 1$ are separated by 4.5~MHz at 3.23~G. The survival of the cooling belongs to this share, since the hottest atoms leave the trap and lower $\langle n\rangle$ of the others.

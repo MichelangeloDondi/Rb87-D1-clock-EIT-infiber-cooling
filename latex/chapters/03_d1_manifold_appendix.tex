@@ -1,0 +1,119 @@
+% written by tools/latex.py from chapters/03_d1_manifold/APPENDIX.md
+
+\pageappendix{chapters:03_d1_manifold_appendix}
+
+\section{Sublevels and couplings}\label{chapters:03_d1_manifold_appendix:a-sublevels-and-couplings}
+
+The ground level $5S_{1}/_{2}$ has the eight sublevels $|F, m_F\rangle$ with $F = 1$, 2. The excited level $5P_{1}/_{2}$ has the eight sublevels $|F', m'_F\rangle$ with $F' = 1$, 2. Their energies $E_g$ and $E_e$ and the dipole matrix elements
+\begin{equation}
+A_q[e, g] = \frac{\langle e|d_q|g\rangle}{\langle J\|er\|J'\rangle}
+\pageeq{A1}{eq:chapters:03_d1_manifold_appendix:A1}
+\end{equation}
+
+\noindent follow from the diagonalization of the hyperfine, Zeeman and Stark terms in the basis $|m_J\rangle |m_I\rangle$ (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/structure.py}{\texttt{core/\allowbreak{}structure.\allowbreak{}py}}). In this chapter the field and the lattice light are absent, so the sublevels of each hyperfine level are degenerate. The decay rate from $e$ to $g$ is $\Gamma$ $\Sigma_q$ |$A_q$[$e$, g]|$^{2}$. These rates sum to $\Gamma$ over $g$.
+
+A tone has the frequency $f$, measured from the D1 line between the hyperfine centers of gravity. Its polarization is $q$ (+1 for $\sigma^{+}$, $-1$ for $\sigma^{-}$). Its direction is $\zeta = \pm1$ along the axis. Its reduced Rabi frequency is $\Omega_{0} = \langle J\|er\|J'\rangle E_{0}/\hbar$. The tone drives every transition $g \to e$ with $A_q$[$e$, g] $\neq$ 0. The Rabi frequency and the detuning of each transition (both angular frequencies) are
+\begin{equation}
+\Omega_{ge} = \Omega_0 A_q[e, g], \qquad D_{ge} = 2\pi f - \frac{E_e - E_g}{\hbar},
+\pageeq{A2}{eq:chapters:03_d1_manifold_appendix:A2}
+\end{equation}
+
+The tone imparts the recoil exp[is$\eta$(a + $a^{\dagger}$)] on absorption.
+
+For instance, the control drives $|2,+1\rangle \to |1',0\rangle$ 817~MHz further from resonance than $|2,+1\rangle \to |2',0\rangle$. The control also drives the transitions from the $F = 1$ ground sublevels 5.9 to 6.8~GHz below resonance. On the transitions to $F' = 1$ neither repumper excites a clock state. A $\sigma^{-}$ tone cannot drive $|1,-1\rangle$ to $m' = -2$ within $F' = 1$. A $\sigma^{+}$ tone cannot drive $|2,+1\rangle$ to $m' = +2$ within $F' = 1$. Both repumpers drive the clock states through $F' = 2$, about 817~MHz further from resonance (\hyperref[chapters:03_d1_manifold:optimum]{Table~\ref{tab:3.1}}).
+
+\section{Coherent block}\label{chapters:03_d1_manifold_appendix:b-coherent-block}
+
+The probe on $|1,-1\rangle \to |2',0\rangle$ and the control on $|2,+1\rangle \to |2',0\rangle$ form the $\Lambda$ system of the theory and of chapters 1 and 2. These two couplings enter the Hamiltonian in the frame rotating with the two tones, exactly as in Eq.~\eqref{eq:T.17}. They carry the recoil of the absorbed photon. The three states form the coherent block. Its density matrix is evolved by the master equation, including all motional coherences.
+
+\section{Adiabatic elimination of off-resonant couplings}\label{chapters:03_d1_manifold_appendix:c-adiabatic-elimination-of-off-resonant-couplings}
+
+Every other coupling of a tone to a transition is detuned from resonance or drives a sublevel that is only transiently populated. Each is eliminated adiabatically as a driven two-level transition from $g$ to $e$ in the steady state \cite{CohenTannoudji1992}. It shifts the energy of $g$ by
+\begin{equation}
+\delta E_g = \frac{\hbar\Omega_{ge}^2 D_{ge}}{\Gamma^2 + 2\Omega_{ge}^2 + 4D_{ge}^2}
+\pageeq{A3}{eq:chapters:03_d1_manifold_appendix:A3}
+\end{equation}
+
+\noindent and excites it at the rate
+\begin{equation}
+\kappa_{ge} = \frac{\Gamma\Omega_{ge}^2}{\Gamma^2 + 2\Omega_{ge}^2 + 4D_{ge}^2},
+\pageeq{A4}{eq:chapters:03_d1_manifold_appendix:A4}
+\end{equation}
+
+\noindent after which $e$ decays to each ground sublevel $g'$ through a photon of polarization $q'$. The branching ratio is |$A_{q'}$[$e$, $g'$]|$^{2}$. The emitted photon imparts the recoil exp[$- i \eta u$(a + $a^{\dagger}$)]. The projection $u$ of its direction on the axis is distributed as 3(1 + $u^{2}$)/8 for $\sigma$ photons and 3(1 $-$ $u^{2}$)/4 for $\pi$ photons. Each eliminated process is a jump of the master equation from $g$ to $g'$ with the rate $\kappa_{\mathrm{ge}}$|$A_{q'}$[$e$, $g'$]|$^{2}$ and the recoil exp[i($\zeta - u$)$\eta$(a + $a^{\dagger}$)]. The shifts of $|1,-1\rangle$ and $|2,+1\rangle$ enter the Hamiltonian of the coherent block, and the rates enter its decay operator.
+
+The eliminated couplings also shift the excited sublevel $|2',0\rangle$ of the coherent block. The tones that couple it to the other ground sublevels shift it, each by $- \hbar \Omega_{g}e^{2}/4D_{\mathrm{ge}}$ for a large detuning. At the optimum the largest of these shifts comes from the control. Their sum is $h$ $\times$ +1.4~kHz. This sum changes $\Delta$ by the opposite amount. Through $d \delta_{+}/d \Delta$ = [$\Delta$/($\Delta^{2} + \Omega^{2} )^{1/2}$ $-$ 1]/2 it moves the narrow resonance by 5.6~Hz, far below its width $\gamma_{+}/2\pi = 22.63$~kHz. The model neglects this shift.
+
+The shifts of Eq.~\eqref{eq:chapters:03_d1_manifold_appendix:A3} move the two clock states by different amounts and change the two-photon detuning between them to
+\begin{equation}
+\delta_\mathrm{eff} = \delta + \frac{\delta E_{|1,-1\rangle} - \delta E_{|2,+1\rangle}}{\hbar},
+\pageeq{A5}{eq:chapters:03_d1_manifold_appendix:A5}
+\end{equation}
+
+The narrow resonance lies on the red sideband of the carrier when
+\begin{equation}
+\delta_+ - \delta_\mathrm{eff} = \omega_z.
+\pageeq{A6}{eq:chapters:03_d1_manifold_appendix:A6}
+\end{equation}
+
+The settings are therefore expressed through $\delta_{\mathrm{eff}}$.
+
+\section{Block-diagonal density matrix}\label{chapters:03_d1_manifold_appendix:d-block-diagonal-density-matrix}
+
+Two tones couple two ground sublevels through a common excited sublevel. The frequency difference of the tones must depart from the sublevel splitting by much more than the Raman coupling of the pair and the optical pumping rates of both sublevels. Every pair of tones other than the probe--control pair is held away from such a two-photon resonance. The processes these tones drive therefore add incoherently. The probe--control pair forms the coherent block. Under this condition no term of the master equation creates coherences between the coherent block and any other ground sublevel or between two other ground sublevels. The Hamiltonian is block diagonal. Every jump carries the population of one sublevel into one sublevel. A spontaneous photon of given polarization can also leave a coherence between two ground sublevels of different hyperfine levels. That coherence rotates at the hyperfine frequency of 6.8~GHz and is dropped (the secular approximation). The density matrix stays block diagonal. One block holds the three states of the $\Lambda$ system. Each of the six other ground sublevels has its own block. Each block carries its full motional density matrix. \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/lindblad.py}{\texttt{core/\allowbreak{}lindblad.\allowbreak{}py}} evolves only these blocks (\texttt{BlockLindblad}), in about the time of chapter 1.
+
+\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/d1.py}{\texttt{core/\allowbreak{}d1.\allowbreak{}py}} checks the condition at every evaluation. The check refuses settings at which any pair of tones other than the probe--control pair comes within 5~MHz of a two-photon resonance. Without this check the two repumpers tuned to their transitions to $F' = 1$ would pump atoms into a dark superposition.
+
+At zero field the probe and the control also form a second $\Lambda$ system, $|1,0\rangle \to |2',1\rangle \leftarrow |2,+2\rangle$. Both $\Lambda$ systems interfere through $|1',0\rangle$ and $|1',1\rangle$. The probe and the control are two-photon resonant on these paths as well, at the same $\delta$. This chapter treats them incoherently by construction. Chapter 5 detunes the second $\Lambda$ system with the magnetic field, chapter 6 adds its dark resonance and chapter 7 the interference through $F' = 1$.
+
+The \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/03_d1_manifold/VALIDATION.md}{validation} quantifies the interference through $|1',0\rangle$ at the optimum.
+
+\section{Optimum search}\label{chapters:03_d1_manifold_appendix:e-optimum-search}
+
+The search over the eight settings uses the coordinates log$_{10} \Delta$ and log$_{10}$($\Omega_p/\Omega_c$) together with $\varepsilon$ and $\delta_{\mathrm{eff}}$. It also uses the detuning and log$_{10}$ of the Rabi frequency of each repumper. Here $\varepsilon$ is the offset of the narrow resonance from the red sideband,
+\begin{equation}
+\delta_+ = \omega_z + \delta_\mathrm{eff} + \varepsilon.
+\pageeq{A7}{eq:chapters:03_d1_manifold_appendix:A7}
+\end{equation}
+
+At each iteration the parallel pattern search of \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/manifold.py}{\texttt{core/\allowbreak{}manifold.\allowbreak{}py}} evaluates $\langle n\rangle$ after 10~ms at the sixteen points $x \pm h_i$ $e_i$. The search moves to the best of them if it lowers log$\langle n\rangle$ by more than $10^{-4}$. Otherwise it halves every step $h_i$. It ends when each step is below its tolerance. The search for the initial temperature of 200/30~$\mu K$ begins at the optimum of chapter 2. The repumpers start at their first settings. The $F = 1$ repumper is 10~MHz below its transition to $F' = 1$. The $F = 2$ repumper is 10~MHz above its transition to $F' = 1$. Both are at $\Omega_{0}/2\pi = 1$~MHz. The searches for the initial temperatures of 100/15 and 400/60~$\mu K$ begin at the optimum for 200/30~$\mu K$, with steps four times smaller. The repumper detunings end on the grid of their first steps, at 0 and 10~MHz. The reason is that no step of either repumper down to the tolerance of 1~MHz lowers log$\langle n\rangle$ by more than $10^{-4}$.
+
+\section{Atomic data}\label{chapters:03_d1_manifold_appendix:f-atomic-data}
+
+Every atomic quantity of the model comes from the literature, from this chapter on and in the three-level model of chapters 1 and 2. The table names the value the model uses where the sources disagree beyond their uncertainties, as for A($5P_{1}/_{2}$).
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{A3.1}{tab:A3.1}The atomic data of the study, with the value each source gives. Where the model uses a different value, the table gives it too (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/constants.py}{\texttt{core/\allowbreak{}constants.\allowbreak{}py}}).}
+\begin{tabularx}{\linewidth}{XXl}
+\toprule
+quantity & value & source \\
+\midrule
+mass of $^{87}$Rb & 86.909 180 520(15) $u$ & [Steck], Table~2 \\
+nuclear spin I & 3/2 & [Steck], Table~2 \\
+nuclear g-factor $g_I$ & $-0.000$ 995 141 4(10) & [Steck], Table~6 \\
+D1 line, $5S_{1}/_{2} \to 5P_{1}/_{2}$: frequency of the hyperfine centers of gravity & 377.107 463 380(11) THz & [Steck], Table~4, and [Barwood] \\
+D1 line: vacuum wavelength & 794.978 851 156(23) nm & [Steck], Table~4 \\
+natural linewidth $\Gamma/2\pi$ of $5P_{1}/_{2}$ & 5.7500(56) MHz & [Steck], Table~4 \\
+reduced dipole matrix element $\langle J = 1/2\|er\|J' = 1/2\rangle$ & 2.5377(12) $\times$ $10^{-29}$ $C$ $m$, used as $2.537\times10^{-29}$ $C$ $m$ & [Steck], Table~7 \\
+ground hyperfine splitting, 2A($5S_{1}/_{2}$) & 6.834 682 610 904 290(90) GHz & [Steck], Table~5, and [Bize] \\
+hyperfine constant A($5P_{1}/_{2}$) & 408.330(56) MHz, against 407.25(63) MHz in [Steck], Table~5, and 406.147(15) MHz in [Banerjee] & [Maric] \\
+electronic g-factors $g_J$($5S_{1}/_{2}$) and $g_J$($5P_{1}/_{2}$) & 2.002 331 070(26) and 0.666 & [Steck], Table~6 \\
+D2 line, for the light shifts of the lattice: frequency, $\Gamma/2\pi$, reduced dipole & 384.230 484 468 5(62) THz, 6.0666~MHz, $3.584\times10^{-29}$ $C$ $m$ & [Steck] \\
+scalar polarizability $\alpha$($5S_{1}/_{2}$) at 1064~nm & 687.3 a.u. & [Chen] \\
+scalar polarizability $\alpha$($5P_{1}/_{2}$) at 1064~nm & $-1235$ a.u., a sum over states with the reduced matrix elements of [Arora] & [Arora] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sources of Table~\ref{tab:A3.1}:
+
+\begin{itemize}
+  \item [Steck] $D$. A. Steck, \emph{Rubidium 87 $D$ Line Data}, revision 2.3.4 (2025), available online at https://steck.us/alkalidata.
+  \item [Barwood] $G$. P. Barwood, P. Gill, and $W$. $R$. C. Rowley, Appl. Phys. $B$ \textbf{53}, 142 (1991).
+  \item [Bize] S. Bize, Y. Sortais, $M$. S. Santos, C. Mandache, A. Clairon, and C. Salomon, Europhys. Lett. \textbf{45}, 558 (1999).
+  \item [Maric] M. Maric, $J$. $J$. McFerran, and A. N. Luiten, Phys. Rev. A \textbf{77}, 032502 (2008).
+  \item [Banerjee] A. Banerjee, D. Das, and V. Natarajan, Europhys. Lett. \textbf{65}, 172 (2004).
+  \item [Chen] $Y$.-J. Chen, $L$. $F$. Gonçalves, and G. Raithel, Phys. Rev. A \textbf{92}, 060501($R$) (2015).
+  \item [Arora] $B$. Arora and $B$. K. Sahoo, Phys. Rev. A \textbf{86}, 033416 (2012); \textbf{99}, 049901($E$) (2019).
+\end{itemize}

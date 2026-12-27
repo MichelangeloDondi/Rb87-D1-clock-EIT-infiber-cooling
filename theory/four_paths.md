@@ -1,7 +1,7 @@
 # Theory: Four paths in two Λ systems
 
 <!-- begin nav -->
-[← Magnetic-field optimization](magnetic_field.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [Cooling across the core and two probe tones →](two_probe_tones.md)
+[← Magnetic-field optimization](magnetic_field.md) · [Theory](README.md) · [All chapters](../chapters/README.md) · [Index](../docs/INDEX.md) · [Cooling across the core and two probe tones →](two_probe_tones.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -49,7 +49,10 @@ A(\delta) = \chi_p + \frac{\chi_R^2}{\delta - \chi_c} = \chi_p\frac{\delta - \de
 with
 
 ```math
-\chi_p = \frac{\Omega_p^2}{4}\left(\Pi_2 + \kappa_p^2\Pi_1\right), \qquad \chi_c = \frac{\Omega_c^2}{4}\left(\Pi_2 + \kappa_c^2\Pi_1\right), \qquad \chi_R = \frac{\Omega_p\Omega_c}{4}\left(\Pi_2 + \kappa_c\kappa_p\Pi_1\right), \qquad \Pi_2 = \frac{1}{\Delta + i\Gamma/2}, \qquad \Pi_1 = \frac{1}{\Delta + \omega'_\mathrm{hfs} + i\Gamma/2}, \qquad (T.43)
+\begin{aligned}
+\chi_p &= \frac{\Omega_p^2}{4}\left(\Pi_2 + \kappa_p^2\Pi_1\right), \qquad \chi_c = \frac{\Omega_c^2}{4}\left(\Pi_2 + \kappa_c^2\Pi_1\right), \qquad \chi_R = \frac{\Omega_p\Omega_c}{4}\left(\Pi_2 + \kappa_c\kappa_p\Pi_1\right), \\
+\Pi_2 &= \frac{1}{\Delta + i\Gamma/2}, \qquad \Pi_1 = \frac{1}{\Delta + \omega'_\mathrm{hfs} + i\Gamma/2}, \qquad (T.43)
+\end{aligned}
 ```
 
 where δ is the two-photon detuning of the system. The Rabi frequencies on its path through F′ = 2 are Ω_c and Ω_p. Π₂ and Π₁ are the propagators of the two excited states, which are eliminated. Each term has a meaning. χ_p is the complex light shift of |g₁⟩ by the probe. It is the background that the broad resonances give. χ_c is the complex light shift of |g₂⟩ by the control through both excited levels. Its real part places the narrow resonance, and −2 Im χ_c = γ₊ is its width. χ_R is the two-photon coupling of the two paths with their signs. With one path (Π₁ = 0) Eq. (T.42) is the Fano profile of Sect. T.6, and δ₀ = 0. With two paths,

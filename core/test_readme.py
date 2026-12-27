@@ -5,7 +5,7 @@ import os
 import re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from core import pages, figures                                         # noqa: E402
+from core import figures, overview, pages, places                        # noqa: E402
 from core.checks import report, finish                                  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,17 +16,11 @@ missing = pages.root_missing(ROOT)
 report("every generated table and number of the README content is on one of its pages", not missing, ", ".join(missing))
 problems = pages.check(os.path.join(ROOT, "docs", "DESIGN.md"), *pages.design_content(ROOT))
 report("the numbers of DESIGN.md are those of the results of chapter 7 and of core.trap", not problems, "; ".join(problems))
-parts, mixed = pages.PARTS, pages.PARTS[-1]                             # a part that mixes a chapter folder with planned chapters
-pages.PARTS = parts[:-1] + ((mixed[0], mixed[1], ("10_trajectories",) + tuple(mixed[2])),)
-try:
-    pages.chapters_block(ROOT)
-    refused = ""
-except Exception as e:                                                  # noqa: BLE001, a failure of another kind is reported
-    refused = "%s: %s" % (type(e).__name__, e)
-finally:
-    pages.PARTS = parts
-report("the chapters of the README refuse a part that mixes chapter folders and planned chapters, and name it",
-       refused.startswith("ValueError") and mixed[0] in refused, refused)
+listed = [c for _, _, chapters in pages.THEMES for c in chapters]           # every chapter folder stands in one theme, and every theme on the map
+folders = [places.THEORY] + [c for c in places.numbered(ROOT) if os.path.exists(os.path.join(places.folder(ROOT, c), "README.md"))]
+report("the themes of the map hold every chapter once", sorted(listed) == sorted(folders), ", ".join(sorted(set(listed) ^ set(folders))) or "%d chapters in %d themes" % (len(listed) - 1, len(pages.THEMES)))
+bare = [c for c in listed if c != places.THEORY and not (c[3:] in overview.ICONS and c[3:] in overview.TITLES)]
+report("every chapter has its drawing and its short title on the map", not bare, ", ".join(bare))
 cff = open(os.path.join(ROOT, "CITATION.cff"), encoding="utf-8").read()   # the reference of the README is that of CITATION.cff
 field = {k: re.search(r'^%s: "?(.*?)"?$' % k, cff, re.M).group(1) for k in ("title", "version", "date-released")}
 readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()

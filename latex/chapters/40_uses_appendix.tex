@@ -1,0 +1,49 @@
+% written by tools/latex.py from chapters/40_uses/APPENDIX.md
+
+\pageappendix{chapters:40_uses_appendix}
+
+\section{The axial velocities after the release}\label{chapters:40_uses_appendix:a-the-axial-velocities-after-the-release}
+
+When the lattice goes out at once, an atom in the level $n$ of a site with the frequency $\omega_z$ has the velocity distribution of that level,
+\begin{equation}
+f_n(v) = \frac{H_n(v/v_0)^2 e^{-(v/v_0)^2}}{2^n n! \sqrt{\pi} v_0}, \qquad v_0 = \sqrt{\frac{\hbar\omega_z}{m}}.
+\pageeq{A40.1}{eq:A40.1}
+\end{equation}
+
+The cloud adds the levels with their populations and the sites with their frequencies across the core. For the cloud as loaded the populations are thermal at 30~$\mu K$ in each site. For the cooled cloud they are the ground level of the final cloud of \hyperref[chapters:13_second_drive]{chapter 13} and a geometric tail with its mean $\langle n\rangle$.
+
+When the lattice is lowered slowly, the level $n$ turns into the band $n$ of a weak lattice. Its atoms end with the velocities of the Brillouin zone $n$ + 1, between $n$ and $n$ + 1 recoils $v_L$ = h/$m \lambda$ of a lattice photon. For a thermal distribution with the Boltzmann factor $b = \langle n\rangle$/(1 + $\langle n\rangle$) the axial temperature is then
+\begin{equation}
+k_\mathrm{B} T = \frac{m v_L^2}{3} \frac{1 + 4b + b^2}{(1 - b)^2}.
+\pageeq{A40.2}{eq:A40.2}
+\end{equation}
+
+The same relation gave $\langle n\rangle = 0.07$ $\pm$ 0.04 from a measured 100 $\pm$ 20~nK in a free-space lattice \cite{Huang2021_013305}. The zones do not depend on the depth of the site, so that they are the same at every distance from the axis.
+
+The lowering is slow enough if the depth changes little within an axial period and, at the end, within the inverse of the band gap of a few kilohertz. A few milliseconds are enough. Gravity would pull the atoms through the bands of a weak lattice at rest. In the frame of a lattice that falls with them it vanishes.
+
+\section{The pulse and the guide}\label{chapters:40_uses_appendix:b-the-pulse-and-the-guide}
+
+A pulse of two photons from opposite ends with the duration $\tau$ and the Rabi frequency $\pi/\tau$ moves an atom of the velocity $v$ with the probability
+\begin{equation}
+P(v) = \frac{\Omega^2}{\Omega^2 + \delta^2} \sin^2\frac{\sqrt{\Omega^2 + \delta^2} \tau}{2}, \qquad \delta = \frac{4\pi v}{\lambda}.
+\pageeq{A40.3}{eq:A40.3}
+\end{equation}
+
+Its mean over the velocities is Fig.~\ref{fig:40.2}$b$, for atoms on the axis. In the guided mode the Rabi frequency follows the profile $p(r)$. The best power then moves 76~percent of atoms at rest along the fiber on orbits at 200~$\mu K$.
+
+With one lattice beam off and the other one held, the depth across the core falls to a quarter. The orbits of 2000 atoms in a potential that falls smoothly within 1 to 10~ms leave 54~percent of them in the core. Those have 0.3 of the kinetic energy that they had before.
+
+\section{The counting error}\label{chapters:40_uses_appendix:c-the-counting-error}
+
+A count of $N$ atoms finds the share $P = \langle n\rangle$/(1 + $\langle n\rangle$) above the ground level with the error [P(1 $-$ $P$)/N]\textasciicircum{}\{1/2\}. A change of $\langle n\rangle$ by $\delta$ therefore needs
+\begin{equation}
+N = \frac{P (1 - P) (1 + \langle n\rangle)^4}{\delta^2}
+\pageeq{A40.4}{eq:A40.4}
+\end{equation}
+
+\noindent atoms for one standard deviation. A rate of heating follows from two readings, with and without the wait. Intensity noise heats by Eq.~(1) of \hyperref[docs:applications:motional-states-and-sensors-of-noise]{Applications}. A lattice that shakes with the spectral density $S_x$($\omega$) heats by $\pi m \omega_z^{3} S_x$($\omega_z$)/$2\hbar$ quanta per second \cite{Gehm1998_3914}.
+
+\section{The Rydberg excitation}\label{chapters:40_uses_appendix:d-the-rydberg-excitation}
+
+The two photons leave the phase ($k_{2} - k_{1}$)$z$ in the coherence of an atom, with 480 and 780~nm from opposite ends. The coherence squared is $|\langle \exp[i(k_{2} - k_{1})vt]\rangle$|$^{2}$ over the velocities. The blockade radius is ($C_{6}/h \gamma )^{1/6}$ for the linewidth $\gamma$. $C_{6}$ follows from second-order perturbation theory with the levels $nP_{1}/_{2}$ and $nP_{3}/_{2}$, whose energies come from the measured quantum defects \cite{Li2003_052502} (\texttt{core/\allowbreak{}rydberg.\allowbreak{}py}).

@@ -1,7 +1,7 @@
 # 7. F′ = 1 interference
 
 <!-- begin nav -->
-[← 6. Second dark resonance](../06_second_dark_state/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [8. Frozen three-dimensional cloud →](../08_cloud/README.md)
+[← 6. Second dark resonance](../06_second_dark_state/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [8. Frozen three-dimensional cloud →](../08_cloud/README.md)
 <!-- end nav -->
 
 Chapters 3 to 6 eliminate the couplings to F′ = 1 adiabatically. This chapter adds the paths through |1′,0⟩ and |1′,+1⟩ coherently to those through |2′,0⟩ and |2′,+1⟩, in both Λ systems. The two paths of each system interfere, and neither system keeps an exact dark state. The paths through F′ = 1 lie <!--v:hfs-->816.66<!--/v--> MHz further from resonance than those through F′ = 2. Re-optimizing lowers the detuning Δ/2π of the control from <!--v:Delta_prev-->49.0<!--/v--> to <!--v:Delta-->45.4<!--/v--> MHz and raises the axial field from <!--v:B_prev-->+52 mG<!--/v--> to <!--v:B-->+59 mG<!--/v--> (Table 7.1). The smaller detuning lowers the weight Δ/(Δ + ω′_hfs) of the paths through F′ = 1 ([Sect. T.26](../../theory/four_paths.md#t26-no-exact-dark-state)).

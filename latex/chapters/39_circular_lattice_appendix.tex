@@ -1,0 +1,63 @@
+% written by tools/latex.py from chapters/39_circular_lattice/APPENDIX.md
+
+\pageappendix{chapters:39_circular_lattice_appendix}
+
+\section{The model of the memory}\label{chapters:39_circular_lattice_appendix:a-the-model-of-the-memory}
+
+A weak pulse enters the cloud beside the control beam. When the control goes out, the pulse remains as the coherence of the two sublevels in every atom. The amplitude that the atom $j$ holds is the ratio of the two Rabi frequencies at its place. Both beams have the profile of the guided mode, so that this ratio is the same everywhere.
+
+When the control returns, the atom emits with the product of the two amplitudes at its place, which is the profile p($r_j$) of the intensity. The emitted fields add up in the guided mode with their phases. This gives Eq.~\eqref{eq:39.1}. It leaves out the absorption of the light on its way through the cloud, which sets the part returned at once. The decay does not depend on it.
+
+The atoms are four sets of 2000 random draws from the population of \hyperref[chapters:08_cloud]{chapter 8}, thermal at 200~$\mu K$ across the core. The time with 90~percent returned differs between the sets by 2~ms rms. Each moves for up to 200~ms in the force of its axial level, in steps of 1~$\mu s$. The shift follows the depth at the atom, with the average over its axial level (\texttt{core/\allowbreak{}storage.\allowbreak{}py}).
+
+For two beams from opposite ends each photon pair gives the atom the kick $\Delta k$ = 2k. An atom in the axial level $n$ of a site with the frequency $\omega_z$ then keeps the overlap
+\begin{equation}
+M_n(t) = e^{-q/2 - i\lambda_0\lambda\sin\theta} L_n(q), \qquad q = \lambda_0^2 + \lambda^2 - 2\lambda_0\lambda\cos\theta, \qquad \theta = \int_0^t \omega_z(r_j(t')) dt',
+\pageeq{A39.1}{eq:A39.1}
+\end{equation}
+
+\noindent with $\lambda = \Delta k$ $z_{0}$, $z_{0}$ the spread of the ground level at the place of the atom, $\lambda_{0}$ its value at the writing and $L_n$ the Laguerre polynomial. The sites change slowly along the orbit, so that the atom keeps its level. The axial frequency changes along the orbit, so that the phases $\theta$ of the atoms spread within a few axial periods. The mean of $M_n$ over $\theta$ remains.
+
+The spread of the field gives each atom an offset of its own. The mean over normal offsets is taken for each atom, with the slope of the pair along its orbit. This slope rises from 1.01~kHz/$G$ without light to 1.89~kHz/$G$ on the axis.
+
+At the field of the longest storage the time means of the depth, $\bar{p}_j$, and of its square over each orbit decide. The phases spread least when the largest shift lies at the depth Cov($\bar{p}^{2}$, $\bar{p}$)/2 Var($\bar{p}$), with $\bar{p}^{2}$ the mean of the square. This depth is 0.62, and the field follows from it. Without the second order in the depth 100~percent of the light would come back after 100~ms at the field without a shift on the axis.
+
+The cooling hardly changes these orbits. Its 34 photons warm the motion across the core by 2.1~$\mu K$, and the atoms that it loses had the widest orbits. For the remaining atoms the times are 86 and 151~ms, against 87 and 142~ms.
+
+The model holds one atom in each site. The interaction with others shifts the pair by about 0.4~Hz at a density of $10^{12}$ cm$^{-3}$ ($D$. $M$. Harber et al., Phys. Rev. A \textbf{66}, 053616 (2002)). One partner in the site stands for $3\times10^{10}$ cm$^{-3}$ and moves the pair by 0.01~Hz. A collision heats the atoms along the fiber and changes their orbits (\hyperref[chapters:23_density]{chapter 23}). An atom scatters 1.9 photons of the lattice per second (\hyperref[chapters:28_lattice_map]{chapter 28}), 0.16 of them within the longest useful time.
+
+\section{The light shift of each sublevel}\label{chapters:39_circular_lattice_appendix:b-the-light-shift-of-each-sublevel}
+
+A level of the electronic angular momentum $J$ in lattice light of the circular part A = $S_{3}/S_{0}$ has the light shift
+\begin{equation}
+H = -\frac{U}{\alpha_{5S}}\left[\alpha_0 + A \alpha_\mathrm{v} \frac{J_z}{J} + \alpha_2 \frac{3\left(c J_x^2 + (1 - c) J_y^2\right) - J(J + 1)}{J(2J - 1)}\right], \qquad c = \frac{1 + \sqrt{1 - A^2}}{2},
+\pageeq{A39.2}{eq:A39.2}
+\end{equation}
+
+\noindent with $U$ the depth of the ground level and $z$ along the fiber. The parameter $c$ describes the ellipse of the light. In linear light the last term couples sublevels of $5P_{3}/_{2}$ that differ by two units of $m$. In circular light it is diagonal, and every sublevel keeps its name. Its diagonal elements are the same in both lights, since ($J_x^{2} + J_y^{2}$)/2 is the part of $J_x^{2}$ that conserves $m$.
+
+The polarizabilities come from the sums over states of \hyperref[chapters:22_trapping_wavelength:the-polarizabilities]{chapter 22}, taken for each sublevel and for $\sigma^{+}$ light. At 1064~nm the vector part $\alpha_v$ is $-14$ atomic units for $5S_{1}/_{2}$, $-325$ for $5P_{1}/_{2}$ and $-440$ for $5P_{3}/_{2}$. The scalar parts are 687, $-1234$ and $-1120$.
+
+The two hyperfine levels of $5S_{1}/_{2}$ differ by three effects of the hyperfine interaction (\texttt{core/\allowbreak{}ground\_\allowbreak{}shift.\allowbreak{}py}). The model sums both $D$ lines over all their sublevels:
+\begin{equation}
+\alpha_{ab} = \sum_{J'} \left\langle a \right| \left[ D^\dagger \frac{1}{H_{J'} - E_{ab} - hf} D + \tilde{D}^\dagger \frac{1}{H_{J'} - E_{ab} + hf} \tilde{D} \right] \left| b \right\rangle (1 + 2cE_{ab}),
+\pageeq{A39.3}{eq:A39.3}
+\end{equation}
+
+\noindent with $D$ the dipole operator along the polarization of the light and $\tilde{D}$ along its complex conjugate. $H'_J$ is the energy of the excited level with its hyperfine structure, and $E_{\mathrm{ab}}$ the mean hyperfine energy of the two ground sublevels.
+
+The ground levels stand at different distances from the light, which gives 670~Hz of the shift of the clock pair. The hyperfine structure of $5P_{1}/_{2}$ and $5P_{3}/_{2}$ changes it by $-8$~Hz. The interaction also mixes other $s$ states into $5S_{1}/_{2}$ and changes the dipole elements in proportion to the hyperfine energy, by 160~Hz. The coefficient $c$ of this part follows from the shift of the clock transition in a static field, $-1.240(4) \times 10^{-10}$ Hz/(V/$m$)$^{2}$ \cite{Safronova2010_022510}. The vector part changes with the hyperfine level twice as much relative to itself, because it is the difference of two lines. Without this change the model misses the measured cancellation at 806~nm by a factor of 7.
+
+\section{The settings}\label{chapters:39_circular_lattice_appendix:c-the-settings}
+
+The searches of Fig.~\ref{fig:39.4} start from the settings of \hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14} for linear lattice light and from older optima, and in deeper lattices also from those of \hyperref[chapters:28_lattice_map]{chapter 28}. They follow the best start of each of four families along the estimate of \hyperref[chapters:32_free_tones_appendix:a-the-estimate]{Appendix A of chapter 32}, with the model of Eq.~\eqref{eq:A39.2} and at a fixed field. The file \texttt{results/\allowbreak{}searches.\allowbreak{}json} holds the settings, with their names in the problem of each light.
+
+The searches of Fig.~\ref{fig:39.5} vary the field too. Each begins with the settings of chapter 14, from those of its two neighbors in the circular part, and from both with the tones moved by 60~kHz. They run once outward from linear light and once back. The estimate misses the few atoms that stay hot near the edge of the core. In linear light the settings of its lowest value leave the clouds of the D1 pair with one laser at 0.012. Fig.~\ref{fig:39.5}$c$ therefore keeps the settings of chapter 14 there, whose clouds end at 0.0065. In circular light the depths of the lattice for the two sublevels of the stretched pair differ by 2~percent and their axial frequencies by 1~percent, which the model leaves out.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/39_circular_lattice/images/figA1_limits.pdf}
+  \caption{\pagefig{A39.1}{fig:A39.1}\textbf{The stretched pair of the $D_{1}$ line with one laser.} The estimate of $\langle n\rangle$ (a) in circular lattice light against the field, with every other setting searched, (b) against an error of the field and (c) against the share of every beam in LP$_{02}$. In (b) and (c) the settings are those of the right field and of one guided mode.}
+\end{figure}
+
+A field of 15~G suffices for an estimate within half of the lowest one (Fig.~\ref{fig:A39.1}a). The vector shift follows the depth of the lattice, which a second guided mode changes along the fiber (\hyperref[chapters:19_guided_mode]{chapter 19}). With one percent of every beam in LP$_{02}$ the estimate rises from 0.0020 to 0.0067 in circular light and from 0.0049 to 0.015 in linear light. The pair therefore needs a purer mode than the pairs of the $D_{2}$ line.

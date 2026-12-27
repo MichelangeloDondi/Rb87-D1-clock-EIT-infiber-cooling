@@ -1,0 +1,36 @@
+% written by tools/latex.py from chapters/08_cloud/APPENDIX.md
+
+\pageappendix{chapters:08_cloud_appendix}
+
+\section{Local parameters}\label{chapters:08_cloud_appendix:a-local-parameters}
+
+An atom at the distance $r$ from the fiber axis sees the intensity profile $p(r) = J_{0}^{2}$($j_{01} r/a_c$) of the LP01 mode in the lattice and in every cooling beam. Here $a_c$ is the radius of that profile, as in chapter 1 (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/trap.py}{\texttt{core/\allowbreak{}trap.\allowbreak{}py}}). Its lattice site is that of a lattice of $p(r)$ times the power, with
+\begin{equation*}
+U(r) = U p(r), \qquad \omega_z(r) = \omega_z p(r)^{1/2}, \qquad \eta(r) = \eta p(r)^{-1/4}.
+\end{equation*}
+
+The bound levels of this site are computed as in chapter 2. The Stark shifts of the lattice scale with $p(r)$, and the sublevels at the atom are diagonalized at the local depth as in chapter 5. The 795~nm mode has the profile of the lattice mode, so the Rabi frequency of every cooling tone scales with $p(r)^{1/2}$. The frequencies of the tones are those set on the axis: the local detunings follow the local Stark shifts.
+
+In the experiment the laser frequency sets $\Delta$. The frequencies of the electro-optic and acousto-optic modulators (EOM and AOM) set the two-photon detuning and the repumpers. The powers set the Rabi frequencies. The coils set the field (\hyperref[chapters:08_cloud]{Table~\ref{tab:8.1}}). Eq.~(1) of the chapter carries them to every radius. The axial sidebands of the cloud spread accordingly from $\omega_z$($r_{\mathrm{cut}}$) to $\omega_z$. Their asymmetry gives a mean of $\langle n\rangle$ in which each atom is weighted by its coupling to the probing light.
+
+\section{Thermal distribution and quadrature}\label{chapters:08_cloud_appendix:b-thermal-distribution-and-quadrature}
+
+The atoms are thermal in the radial potential $V(r)$ = U[1 $-$ $p(r)$] of the lattice at the radial temperature $T_r$ of the initial temperature. In the bound axial levels of the site where they are, they are thermal at its axial temperature $T_{\mathrm{ax}}$. The cloud is the population of the radially bound atoms whose orbits in the plane of the core stay inside the radius $r_{\mathrm{cut}}$. The radial energy $E$ of these atoms is below the depth $U$. The radius $r_{\mathrm{cut}}$ is where $p(r) = 0.1$. At $r_{\mathrm{cut}}$ a site is a tenth as deep as on the axis and binds about a third as many axial levels. The cut defines the modeled population. An experiment would also detect the bound atoms of the shallow edge. The bound atoms whose orbits reach beyond it into the shallow edge of the core are left out with the atoms above the depth. With the angular momentum mL, the outer turning point of an orbit lies inside the cut when $E$ $\leq$ V($r_{\mathrm{cut}}$) + $mL^{2}/2r_{\mathrm{cut}}^{2}$. The velocities of the atoms at the distance $r$ in the plane have the two-dimensional Maxwell--Boltzmann distribution. Their radial and azimuthal components are $v_r$ and $v_{\varphi}$. The population keeps the fraction
+\begin{equation}
+K(r) = \mathrm{Prob}\left[v_r^2 + \left(1 - \frac{r^2}{r_\mathrm{cut}^2}\right)v_\varphi^2 \le \frac{2\left[V(r_\mathrm{cut}) - V(r)\right]}{m} \quad \mathrm{and} \quad v_r^2 + v_\varphi^2 < \frac{2\left[U - V(r)\right]}{m}\right],
+\pageeq{A1}{eq:chapters:08_cloud_appendix:A1}
+\end{equation}
+
+\noindent and its atoms are distributed in $r$ as
+\begin{equation}
+P(r) dr \propto r \exp\left[-\frac{V(r)}{k_B T_r}\right] K(r) A(r) dr, \qquad A(r) = \sum_n \exp\left[-\frac{E_n(r)}{k_B T_\mathrm{ax}}\right],
+\pageeq{A2}{eq:chapters:08_cloud_appendix:A2}
+\end{equation}
+
+\noindent with $E_n$($r$) the energy of the bound axial level $n$ of the local site above the bottom of the potential, its zero-point energy included. $A(r)$ weights each radius by the axial levels its site binds. Off the axis the site is shallower and its levels lie closer. Therefore at 30~$\mu K$ $A(r)$ is about three times larger at the cut than on the axis. An orbit above the depth with a large angular momentum can also turn inside the cut. Only the exact conservation of the angular momentum holds it there. A core that is not exactly circular breaks this conservation. Such atoms are left out with the others above the depth. The highest bound levels of the shallow outer sites lie near the barrier of the site. The model has neither tunneling to the neighboring sites nor the continuum above the barrier there. The population thus leaves out every atom that can reach the wall of the core, and the bound atoms whose orbits reach beyond the cut. The fraction of the thermal distribution in the core that it leaves out is given with \hyperref[chapters:08_cloud:cooling-across-the-core]{Fig.~\ref{fig:8.6}}.
+
+The average over $r \leq r_{\mathrm{cut}}$ is a Gauss--Legendre quadrature of six points. The $\langle n\rangle$ of the cloud is the mean over the atoms still trapped, $\Sigma_k$ $w_k$(1 $-$ $l_k$)$n_k / \Sigma_k$ $w_k$(1 $-$ $l_k$). Here $n_k$ and $l_k$ are the occupation and the lost fraction at the point $k$. The initial temperatures of 100/15, 200/30 and 400/60~$\mu K$ differ in $T_r$ and $T_{\mathrm{ax}}$. Their weights differ accordingly. The same population is the cloud of chapters 9 and 10.
+
+\section{Search}\label{chapters:08_cloud_appendix:c-search}
+
+Each evaluation of the cloud takes six evaluations of the model of chapter 7. The search for the initial temperature of 200/30~$\mu K$ therefore begins at the optimum of chapter 7 with steps four times smaller. The searches for 100/15 and 400/60~$\mu K$ do so from the optimum for 200/30~$\mu K$. A step still doubles while the search keeps moving along its coordinate.

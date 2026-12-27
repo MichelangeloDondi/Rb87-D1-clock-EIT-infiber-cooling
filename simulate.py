@@ -1,0 +1,134 @@
+"""Cool a cloud of atoms in the fiber and print its mean axial occupation <n>. The program takes about a minute on a laptop.
+
+    python simulate.py                                     the clock pair on the D2 line with one laser, one EOM and one AOM
+    python simulate.py --pair stretched --purity 10        the stretched pair in light with an extinction ratio of 10 dB
+    python simulate.py --returned 0.25 --optimize          a quarter of the light returned, with the light searched again for it
+    python simulate.py --start 400 60 --partners 1.4       a hotter cloud of 10^4 atoms, which share their sites
+    python simulate.py --power 1 --optimize                1 W in each lattice beam, with light for this lattice
+    python simulate.py --tones                             the frequency, the power and the polarization of every tone
+
+It prints two numbers for <n> between 7 and 10 ms. The estimate comes from rates between the axial levels, averaged over the orbits of the atoms (core/level_rates.py). The cloud follows each atom as a quantum trajectory
+that moves across the core (core/trajectories.py), and its error is statistical. Without --optimize the light has the settings that chapter 14 found for the extinction ratio nearest to --purity."""
+import argparse
+import json
+import os
+import time
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(variable, "1")                           # one thread of linear algebra for each process
+
+parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+light = parser.add_argument_group("the scheme")
+light.add_argument("--line", choices=("D1", "D2"), default="D2", help="the line that cools (default %(default)s)")
+light.add_argument("--pair", choices=("clock", "stretched"), default="clock", help="|1,-1> and |2,+1>, or |1,+1> and |2,+1> in a field of 50 G (default %(default)s)")
+light.add_argument("--light", choices=("eom", "aoms", "laser"), default="eom", help="one laser with an EOM and an AOM, an AOM for each tone, or a second laser for the pump of the D1 clock pair (default %(default)s)")
+light.add_argument("--settings", metavar="JSON", help="the settings of the light as a list of numbers, in the order that --tones prints")
+light.add_argument("--optimize", action="store_true", help="search every setting of the light again under the conditions below, with the estimate (some minutes)")
+apparatus = parser.add_argument_group("the apparatus")
+apparatus.add_argument("--purity", type=float, metavar="DB", help="the extinction ratio of every beam in dB (default: pure light)")
+apparatus.add_argument("--returned", type=float, metavar="R", default=0.5, help="the power of the returned light over that of the forward light (default %(default)s)")
+apparatus.add_argument("--field-error", type=float, metavar="MG", default=0.0, help="a steady error of the magnetic field in mG (default 0)")
+apparatus.add_argument("--power", type=float, metavar="W", default=0.5, help="the power of each lattice beam (default %(default)s)")
+apparatus.add_argument("--wavelength", type=float, metavar="NM", default=1064.0, help="the wavelength of the lattice (default %(default)s)")
+apparatus.add_argument("--mode-radius", type=float, metavar="UM", default=19.0, help="the 1/e^2 radius of the guided light (default %(default)s)")
+atoms = parser.add_argument_group("the atoms")
+atoms.add_argument("--start", type=float, nargs=2, metavar=("TR", "TZ"), default=(200.0, 30.0), help="the initial temperatures across and along the fiber in uK (default 200 30)")
+atoms.add_argument("--partners", type=float, metavar="N", default=0.0, help="the mean number of other atoms in the site of an atom: 1.4 in a cloud of 10^4 atoms and 14 in one of 10^5 (default 0)")
+atoms.add_argument("--without", type=int, nargs="+", metavar="F", default=(), help="excited hyperfine levels F' whose couplings to the light are switched off")
+run = parser.add_argument_group("the computation")
+run.add_argument("--atoms", type=int, metavar="N", default=440, help="the atoms of the cloud (default %(default)s). Four times as many halve the error")
+run.add_argument("--processes", type=int, metavar="N", default=min(8, os.cpu_count() or 1), help="the processes that share them (default %(default)s)")
+run.add_argument("--tones", action="store_true", help="print the tones of the light and leave the cloud out")
+run.add_argument("--plot", metavar="FILE", help="draw <n> against the time into this file")
+
+
+def outputs(given):
+    """the numbers that the program prints, for the parsed arguments: every choice of the apparatus goes into config.py before core/ reads it"""
+    import config
+    config.TRAP_POWER_W, config.TRAP_WAVELENGTH_NM, config.MODE_RADIUS_UM = given.power, given.wavelength, given.mode_radius
+    start = next((name for name, T in config.STARTS.items() if tuple(T) == tuple(given.start)), "chosen")
+    config.STARTS[start] = tuple(given.start)
+    os.environ["RETURNED_R"] = "%g" % given.returned
+    from multiprocessing import Pool
+    from core import aom, d1, optima as OP, trap
+    d1.EXCITED_OFF = tuple(given.without)
+    name = "%s %s, %s" % (given.line, given.pair, {"eom": "EOM", "aoms": "AOMs", "laser": "laser"}[given.light])
+    if name not in OP.NAMES:
+        parser.error("the study has no light of this kind for this pair. It has: " + "; ".join(OP.NAMES))
+    with open(os.path.join(ROOT, "chapters", "14_polarization", "results", "equal.json"), encoding="utf-8") as f:
+        rows = [r for r in json.load(f)["rows"] if r["name"] == name]
+    asked = 1e3 if given.purity is None else given.purity
+    known = min(rows, key=lambda r: abs((r["extinction_dB"] or 60.0) - min(asked, 60.0)))
+    y = json.loads(given.settings) if given.settings else known["y"]
+    print("scheme     %s pair of the %s line, %s" % (given.pair, given.line, {"eom": "one laser with an EOM and an AOM", "aoms": "an AOM for each tone", "laser": "one laser with an EOM and an AOM, and a second laser as the pump"}[given.light]))
+    print("lattice    %.0f nm, %g W in each beam: depth %.0f uK, axial frequency %.0f kHz" % (config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W, trap.depth_uK(), trap.axial_frequency_kHz()))
+    print("light      %s, a returned fraction of %g" % ("pure" if given.purity is None else "extinction ratio of %g dB" % given.purity, given.returned) + (", without F' = %s" % ", ".join(map(str, given.without)) if given.without else ""))
+    print("atoms      from %g uK across and %g uK along the fiber, %g partners in a site" % (*given.start, given.partners), flush=True)
+    initializer = dict(initializer=_prepare, initargs=(tuple(given.without), start, tuple(given.start), (given.power, given.wavelength, given.mode_radius)))
+    with Pool(given.processes, **initializer) as pool:
+        if given.optimize:
+            t = time.time()
+            found = OP.search(name, [y] + [r["y"] for r in rows] + OP.KNOWN[name], pool, given.purity, start, partners=given.partners)
+            y = found["y"]
+            print("search     %d settings of the light tried in %.0f s: %s" % (found["evaluations"], time.time() - t, json.dumps([round(v, 3) for v in y])), flush=True)
+        if given.tones:
+            show_tones(name, y, given, OP, aom)
+            return {}
+        t, phases = time.time(), (0,) if given.purity is None else (0, 1)
+        estimate = sum(OP.estimate((name, y, given.purity, f, given.field_error, start, given.partners)) for f in phases) / len(phases)
+        print("estimate   <n> = %.2g (%.0f s)" % (estimate, time.time() - t) if estimate == estimate else "estimate   not computed", flush=True)
+        try:
+            t, clouds = time.time(), [OP.sample(pool, given.processes, name, y, given.purity, f, given.field_error, -(-given.atoms // len(phases)), start, given.partners) for f in phases]
+        except d1.SecularError as e:
+            print("cloud      not computed: under these conditions two tones of this light come near a two-photon resonance that the model leaves out (%s).\n           --optimize finds light without one" % e)
+            return dict(estimate=estimate)
+    mean = lambda key: sum(c[key] for c in clouds) / len(clouds)
+    error = sum(c["sem_window"] ** 2 for c in clouds) ** 0.5 / len(clouds)
+    print("cloud      <n> = %.2g +- %.1g from %d atoms in %.0f s\n           %.1f percent of them lost, %.0f percent of the others in n = 0" % (mean("n_window"), error, given.atoms, time.time() - t, 100 * mean("lost_10ms"), 100 * mean("P0")))
+    curve = [sum(c["n_t"][i] for c in clouds) / len(clouds) for i in range(len(clouds[0]["n_t"]))]
+    print("time (ms)  " + "  ".join("%6.4g" % (1e-3 * v) for v in clouds[0]["times_us"]) + "\n<n>        " + "  ".join("%6.2g" % v for v in curve))
+    study = (given.power, given.wavelength, given.mode_radius, given.returned, given.field_error, given.partners) == (0.5, 1064.0, 19.0, 0.5, 0.0, 0.0) and start == "default" and not given.without
+    if study and known["extinction_dB"] == given.purity and not (given.settings or given.optimize):
+        print("chapter 14 <n> = %.2g +- %.1g for the same case, from %d atoms" % (known["n_window"], known["sem_window"], 1100 * len(known["clouds"]) if isinstance(known["clouds"], list) else 1100 * known["clouds"]))
+    if given.plot:
+        plot(given.plot, clouds[0]["times_us"], curve, name)
+    return dict(estimate=estimate, n=mean("n_window"), error=error)
+
+
+def _prepare(without, start, temperatures, lattice):
+    """the choices of the apparatus in each process, before it reads core/"""
+    import config
+    config.TRAP_POWER_W, config.TRAP_WAVELENGTH_NM, config.MODE_RADIUS_UM = lattice
+    config.STARTS[start] = temperatures
+    from core import d1
+    d1.EXCITED_OFF = without
+
+
+def show_tones(name, y, given, OP, aom):
+    """one line for each tone, and the settings by their names"""
+    p, x = OP.point(name, y, given.purity)
+    s = p.settings(x)
+    print("\ntone                     detuning (MHz)      power (uW)   polarization   direction")
+    for t in s.tones(p.model_at(s.B_G))[0]:
+        line = t.line or given.line
+        print("%-24s %+13.3f %15.3g   %-12s   %s" % (t.name, t.f_MHz, 1e6 * aom.power_W(line, t.rabi0_MHz), "sigma+" if t.q > 0 else "sigma-", "forward" if t.direction > 0 else "backward"))
+    print("The detuning counts from the center of gravity of the line. The power is that at the atoms.\n")
+    for label, value in zip(OP.box(name)[0], y):
+        print("%-48s %10.3f" % (label, value))
+    print("\n--settings '%s'" % json.dumps([round(float(v), 4) for v in y]))
+
+
+def plot(path, times_us, curve, name):
+    import matplotlib
+    matplotlib.use("Agg")
+    from core import style
+    fig, ax = style.figure("one", 6.0)
+    ax.plot([1e-3 * v for v in times_us], curve, "o-", color=style.OKABE_ITO["blue"], ms=4, lw=style.DATA_PT)
+    ax.set(yscale="log", xlabel="cooling time (ms)", ylabel="mean axial occupation ⟨n⟩", title=name)
+    fig.savefig(path, dpi=200, bbox_inches="tight")
+    print("figure     " + path)
+
+
+if __name__ == "__main__":
+    outputs(parser.parse_args())

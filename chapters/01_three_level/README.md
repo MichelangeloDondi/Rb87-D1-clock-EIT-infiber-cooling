@@ -1,7 +1,7 @@
 # 1. Three-level model
 
 <!-- begin nav -->
-[← Theory](../../theory/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
+[← Theory](../../theory/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
 <!-- end nav -->
 
 This chapter applies the [theory](../../theory/README.md) to the Λ system of the clock states |1,−1⟩ and |2,+1⟩ of ⁸⁷Rb and |2′,0⟩ of the D1 line. The axial motion of the atom is a harmonic oscillator in a site of the lattice. The master equation with the exact recoil operator replaces the closed forms. The closed forms overestimate the cooling rate and underestimate the stationary ⟨n⟩ at the lattice Lamb–Dicke parameter η = <!--v:eta-->0.110<!--/v-->. The four settings are the detuning of the control, the two-photon detuning and the two powers. They are optimized for ⟨n⟩ after 10 ms. The optimum lies where the cooling is just complete within that time (Table 1.2).

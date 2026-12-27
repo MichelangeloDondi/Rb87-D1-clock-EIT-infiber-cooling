@@ -8,6 +8,7 @@
     python run.py heated     results/heated.json    what a lattice that heats the atoms adds to <n> of these clouds and to that of EIT cooling, from the estimates
     python run.py microwave  results/microwave.json the share of the atoms of n = 0, 1 and 2 that one sweep of a microwave moves in a lattice whose polarizations stand at 45 degrees
     python run.py turned     results/turned.json    EIT cooling in such lattices against the angle
+    python run.py modulator  results/modulator.json the share of the atoms of n = 1 that one sweep moves with the modulator in the second beam, and with the modulator in a lattice beam against the phase between its polarizations
     python run.py limits     results/limits.json    the uncertainty of the share of the excited atoms against the number of atoms, beside that of the train of chapter 35
     python run.py route      results/route.json     the share of the atoms of n = 1 from an atom of two levels on classical orbits, for VALIDATION
     python run.py headline   results/headline.json  the lowest <n> of the cooling, for the first page
@@ -60,7 +61,10 @@ def theory():
 def sweep(job, radii):
     """the share of the atoms of an axial level that a pulse moves from |1,-1> to the other level, with the model at a number of radii across the core"""
     kind, strength, us, level, first, last, start, shape = job
-    L.use(L.microwave if kind == "microwave" else L.light)
+    if kind.startswith("locked"):                                  # the phase between the two polarizations of the lattice beam follows the name
+        L.use(L.locked, phase_deg=float(kind.split()[1]))
+    else:
+        L.use(L.microwave if kind == "microwave" else L.light)
     rabi, other = (strength, (2, -2)) if kind == "microwave" else (L.rabi_kHz(strength), (2, -1))
     pulse = L.Sweep(first, rabi, us, last, edge=EDGE) if shape == "constant" else RC.Pulse(first, rabi, us, last)
     cld = EN.cloud(COUNTED, "chapter 45", 16, start)
@@ -73,7 +77,7 @@ def sweep(job, radii):
 def _counted(job):
     kind, strength, us, level, first, last, start, shape = job
     radii = RADII.get(level, 128)
-    key = "%s_%g_%g_%d_%g_%s_%s_%s" % (kind, strength, us, level, first, "fixed" if last is None else "%g" % last, start, shape)
+    key = "%s_%g_%g_%d_%g_%s_%s_%s" % (kind.replace(" ", ""), strength, us, level, first, "fixed" if last is None else "%g" % last, start, shape)
     return keep.unit(UNITS, key, [COUNTED, EDGE, FIELD_G, radii], lambda: sweep(job, radii))
 
 
@@ -192,6 +196,20 @@ def turned():
     O.save(RESULTS, "turned.json", dict(rows=rows))
 
 
+# the modulator --------------------------------------------------------------------------------------------------------------------------------------------------------
+MODULATED_MW, INDICES, PHASES = 30.0, (1.841, 2.405), (0.0, 10.0, 20.0, 30.0, 45.0, 60.0, 75.0, 90.0)          # the modulated light in the core, the index of the strongest first sideband and that of an empty carrier
+
+
+def modulator():
+    from scipy.special import jv
+    line = {b: float(MODULATED_MW * jv(1, b) ** 2) for b in INDICES}
+    jobs = [("light", line[b], BASE[1], 1, FIRST, LAST, "default", "constant") for b in INDICES] + [("locked %g" % f, line[INDICES[1]], BASE[1], 1, FIRST, LAST, "default", "constant") for f in PHASES]
+    v = many(jobs)
+    out = dict(modulated_mW=MODULATED_MW, length_us=BASE[1], lines={"%g" % b: [float(jv(n, b) ** 2) for n in range(4)] for b in INDICES}, second={"%g" % b: s for b, s in zip(INDICES, v)}, phases=PHASES, locked=v[len(INDICES):])
+    print("second beam %s, lattice beam %s" % (np.round(v[:len(INDICES)], 4).tolist(), np.round(out["locked"], 4).tolist()), flush=True)
+    O.save(RESULTS, "modulator.json", out)
+
+
 # what a number of atoms can state ---------------------------------------------------------------------------------------------------------------------------------
 ATOMS, LEFT, STEADY, ORBITS = np.logspace(3, 7, 17), 5e-4, 0.05, 0.02          # the atoms that the clean-up leaves in F = 2, and the relative changes of this background and of the orbits
 SHARES = (0.60, 0.35, 0.05)                                        # of the atoms in the runs on the red sidebands, far from every line and on the blue sidebands
@@ -257,6 +275,9 @@ def route():
     jobs = [(P, us, 0.05) for P, us in ((10.0, 2000.0), (20.0, 1000.0), (100.0, 1000.0))]
     with Pool(min(WORKERS, len(jobs))) as pool:
         rows = [dict(power_mW=j[0], length_us=j[1], share=v, program=known[j[0], j[1], 1]) for j, v in zip(jobs, pool.map(_routed, jobs))]
+    q = O.load(RESULTS, "modulator.json")                          # with the modulator in a lattice beam at 90 degrees the sideband has twice its strength, as with four times the power
+    P = 4 * MODULATED_MW * q["lines"]["%g" % INDICES[1]][1]
+    rows.append(dict(power_mW=P, length_us=BASE[1], share=_routed((P, BASE[1], 0.05)), program=q["locked"][-1], locked=True))
     for r in rows:
         print("%g mW, %g us: %.3f against %.3f" % (r["power_mW"], r["length_us"], r["share"], r["program"]), flush=True)
     O.save(RESULTS, "route.json", dict(rows=rows))
@@ -268,7 +289,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=r["n_t"][k], sem=r["sem_t"][k], start="default", label="%s, sweeps", what="sweeps with 100 mW of the lattice light in the resonant line at 20 dB, <n> after 10 ms"))
 
 
-STAGES = dict(theory=theory, sweeps=sweeps, errors=errors, spectrum=spectrum, cooling=cooling, heated=heated, microwave=microwave, turned=turned, limits=limits, route=route, headline=headline)
+STAGES = dict(theory=theory, sweeps=sweeps, errors=errors, spectrum=spectrum, cooling=cooling, heated=heated, microwave=microwave, turned=turned, modulator=modulator, limits=limits, route=route, headline=headline)
 
 if __name__ == "__main__":
     os.makedirs(RESULTS, exist_ok=True)

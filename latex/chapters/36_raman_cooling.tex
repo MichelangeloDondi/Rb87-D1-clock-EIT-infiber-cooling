@@ -1,0 +1,121 @@
+% written by tools/latex.py from chapters/36_raman_cooling/README.md
+
+\chapter{Raman sideband cooling of the same cloud}\label{chapters:36_raman_cooling}
+
+Raman sideband cooling has reached the lowest axial occupation measured inside a hollow-core fiber so far (\hyperref[docs:applications:comparison-with-measured-raman-sideband-cooling]{comparison}). This chapter cools the clouds of the study with it, in the same lattice and in the same 10~ms, and compares the result with EIT cooling on the D2 line. The atoms start at the three initial temperatures of \hyperref[chapters:18_initial_temperature]{chapter 18} and move across the core as before.
+
+The pulses cool further and faster than EIT cooling with the light of one laser, from every initial temperature. From 200/30~$\mu K$ pulses of one frequency reach $\langle n\rangle = 0.0011$ between 7 and 10~ms, against 0.027 for the design to build now and 0.016 with its light optimized again. They take the two beams of the thermometry and about 450 timed cycles. \hyperref[chapters:37_best_scheme]{Chapter 37} compares both methods with the same freedom of the light and under the same conditions.
+
+\section{Pulses and pumping}\label{chapters:36_raman_cooling:pulses-and-pumping}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/36_raman_cooling/images/fig1_cycle.pdf}
+  \caption{\pagefig{36.1}{fig:36.1}\textbf{The pulses.} (a) The red sidebands of an atom at each distance from the axis, the frequency of the single-frequency pulses and the sweep, at the settings found from 200/30~$\mu K$. The gray area is the distribution of the atoms. (b) The first 250~$\mu s$ of both kinds of cycle.}
+\end{figure}
+
+Two beams 500~GHz below the D2 line run along the fiber in opposite directions, as for the thermometry of \hyperref[chapters:15_raman_thermometry]{chapter 15}. A pulse on the red sideband takes an atom from $|1,-1\rangle$ and the axial level $n$ to $|2,-1\rangle$ and $n$ $-$ 1. Resonant light then pumps it back to $|1,-1\rangle$. This cycle repeats until the end of the 10~ms (Fig.~\ref{fig:36.1}$b$).
+
+Three tones pump. $\sigma^{-}$ light on $F = 1 \to F' = 1$ leaves $|1,-1\rangle$ dark, $\sigma^{-}$ light on $F = 2 \to F' = 2$ empties $|2,-1\rangle$, and $\sigma^{+}$ light on $F = 2 \to F' = 1$ empties the sublevels that $\sigma^{-}$ light leaves. They can come from the D2 line or from the D1 line. On the D2 line $F' = 2$ lies only 157~MHz above $F' = 1$, so that the first tone also excites $|1,-1\rangle$. This excitation sets the limit of the pulses. Without it the estimate of the search (\hyperref[chapters:36_raman_cooling_appendix:c-the-search]{Appendix C}) falls from 0.0011 to 0.000076 at the settings found below. The power of the first tone is therefore a setting of its own.
+
+An atom at the distance $r$ from the axis has the red sideband at
+\begin{equation}
+\delta_\mathrm{sb}(r) = \omega_z \sqrt{p(r)}, \qquad \Omega_\mathrm{sb}(r) = \Omega_R \eta_R \sqrt{n} p(r)^{3/4},
+\pageeq{36.1}{eq:36.1}
+\end{equation}
+
+\noindent with $p(r)$ the profile of the guided mode and $\eta_R$ the Lamb--Dicke parameter of the two-photon transition on the axis. A pulse of one frequency meets the condition at one distance from the axis, and its spectral width covers a range around it. A sweep from above $\omega_z$ downward meets every atom once in each pulse. Both kinds are searched here, each with both lines for the pumping light. In a fifth scheme the Raman beams and the pumping light stay on together. The pumping then broadens $|2,-1\rangle$, and its rate sets the width of the sideband.
+
+\section{Tests of the model}\label{chapters:36_raman_cooling:tests-of-the-model}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/36_raman_cooling/images/fig2_tests.pdf}
+  \caption{\pagefig{36.2}{fig:36.2}\textbf{Three tests of the model.} (a) The spectrum of $^{85}$Rb in a hollow-core fiber before and after its published cooling \cite{Leong2020_5295} (symbols, read from the figure of the paper) and that of the model (lines). (b) $\langle n\rangle$ of an atom at rest from its whole density matrix (symbols) and from the rates of the model (lines). (c) $\langle n\rangle$ of clouds from 200/30~$\mu K$ with the whole motion of each atom as a wave function (symbols) and with classical orbits across the core (lines).}
+\end{figure}
+
+The clouds hold the motion along the fiber and the two sublevels of a pulse as quantum states. The motion across the core is a classical orbit, and the pumping light acts through rates.
+
+The first test is the published cooling in a hollow-core fiber \cite{Leong2020_5295}, with its 120 cycles of 250~$\mu s$. The spectrum before the cooling gives the Rabi frequency, 45~kHz (Fig.~\ref{fig:36.2}a). After the cooling the areas of the two sidebands read $\langle n\rangle = 0.25$ in the experiment. The model reads 0.46 with pulses at the axial frequency on the axis. With pulses 295 to 345~kHz below the carrier it reads 0.18 to 0.22. The paper does not state the frequency of its cooling pulses.
+
+This reading holds for a thermal distribution, which the long pulses do not leave. In the first case only 75~percent of the atoms end in $n = 0$, and the others keep 4 quanta on average. Their orbits lie away from the axis, where the pulses miss their sideband (Fig.~\ref{fig:36.4}$b$). $\langle n\rangle$ of all the atoms is 1.0. Pulses of 20~$\mu s$ cover these sidebands and would end at $2\times10^{-3}$ there.
+
+The second test keeps every coherence of the pumping light. After twelve cycles the rates of the model lie up to 51~percent above the whole density matrix for the pulses on $|1,-1\rangle$ (Fig.~\ref{fig:36.2}$b$). On $|1,0\rangle$ the two agree within 16~percent. The model errs on the high side.
+
+In the third test the whole motion of an atom is a wave function in three dimensions (\hyperref[chapters:36_raman_cooling_appendix:e-the-motion-in-three-dimensions]{Appendix E}). After 0.5~ms the wave functions of 896 atoms give $\langle n\rangle = 0.45$ $\pm$ 0.05 for the pulses on $|1,-1\rangle$, and their classical orbits 0.50 $\pm$ 0.04 (Fig.~\ref{fig:36.2}$c$). After 2~ms the two give 0.033 $\pm$ 0.014 and 0.026 $\pm$ 0.005. The other schemes agree as well. With pulses of 120~$\mu s$ $\langle n\rangle$ stays at 1.24 $\pm$ 0.07 after 2~ms.
+
+\section{The cooling from three temperatures}\label{chapters:36_raman_cooling:the-cooling-from-three-temperatures}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/36_raman_cooling/images/fig3_time.pdf}
+  \caption{\pagefig{36.3}{fig:36.3}\textbf{Raman sideband cooling and EIT cooling} of the same clouds. The Raman pulses have one frequency or sweep over the sidebands, or the light stays on. The pumping light acts on the D1 or on the D2 line. The settings of the Raman schemes are those found from 200/30~$\mu K$. The EIT clouds are those of chapter 18, with settings optimized at each temperature.}
+\end{figure}
+
+From 200/30~$\mu K$ the pulses of one frequency reach 0.0011 and the swept pulses 0.0014 (Fig.~\ref{fig:36.3}$b$). Pumping light on the D1 line, where $F' = 2$ lies 817~MHz above $F' = 1$, lowers them to 0.00055 and 0.00034. The detuning of the pumping light on $F = 1$ is fixed in these searches. Once it is searched as well, pumping light on the D2 line gives 0.00051 (Fig.~\ref{fig:36.5}). Of the EIT clouds the design to build now reaches 0.027 and the stretched pair 0.012. Raman light that stays on ends at 0.050, above both.
+
+A hotter cloud delays both methods and changes their end little. From 400/60~$\mu K$ the pulses of one frequency reach 0.0017, and from 100/15~$\mu K$ 0.0011. From 400/60~$\mu K$ the pulses stand at 0.028 after 3~ms. With an AOM for each tone the stretched pair of EIT cooling has 0.035 there (\hyperref[chapters:37_best_scheme]{chapter 37}).
+
+\section{Across the core}\label{chapters:36_raman_cooling:across-the-core}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/36_raman_cooling/images/fig4_across.pdf}
+  \caption{\pagefig{36.4}{fig:36.4}\textbf{The pulses away from the axis.} (a) The rate at which an atom at rest falls from $n = 1$ to $n = 0$, for pulses of three lengths and equal area, for degenerate Raman cooling and for EIT cooling with free tones. The gray area shows where the atoms spend their time. (b) The atoms that the published cooling of Fig.~\ref{fig:36.2}a leaves above half a quantum, against the axial frequency of their sites averaged over the orbit. The dotted lines are the detunings of the pulses.}
+\end{figure}
+
+A pulse cools the atoms whose red sideband lies within its spectrum. The sideband falls from 301~kHz on the axis to 229~kHz at 11~$\mu m$. A long pulse of the same area therefore cools in a thin ring alone. With 120~$\mu s$ the rate at 8~$\mu m$ is 2.5 per millisecond and close to zero 2~$\mu m$ away (Fig.~\ref{fig:36.4}a).
+
+The long pulses of the published cooling show this effect in a cloud. With pulses at the axial frequency 45~percent of the atoms whose mean sideband lies between 260 and 290~kHz stay above the ground level. Of those above 345~kHz it is 9~percent (Fig.~\ref{fig:36.4}$b$).
+
+The search ends at short pulses for this reason. Pulses of 17~$\mu s$ cover the sidebands of nearly every atom. Their rate changes by 3~percent out to 8~$\mu m$, falls to half at 12~$\mu m$ and holds 4 per millisecond at 14~$\mu m$. Such a pulse needs a peak Rabi frequency of 210~kHz on the axis, close to its detuning from the carrier. The smooth shape brings the atoms on the carrier back to where they started.
+
+Degenerate Raman cooling with pulses is fastest near 8~$\mu m$. Its field of 0.33~G brings the two states together 11~$\mu m$ from the axis. It keeps more than half of this rate from the axis out to 12~$\mu m$. EIT cooling is slower than the pulses at every distance, by a factor of 4 on the axis.
+
+\section{Degenerate Raman cooling}\label{chapters:36_raman_cooling:degenerate-raman-cooling}
+
+Degenerate Raman cooling needs no Raman beams \cite{Vuletic1998_5768,Kerman2000_439}. The lattice itself couples $|1, m\rangle$ and the level $n$ to $|1, m - 1\rangle$ and $n$ $-$ 1, which a magnetic field brings to the same energy. The coupling comes from the vector light shift between two lattice beams whose linear polarizations stand at an angle $\theta$. In a field tilted by $\theta_B$ from the fiber axis its Rabi frequency for $n = 1$ is
+\begin{equation}
+\Omega_\mathrm{dr} = \sqrt{2} \frac{|g_F| \mu_B B_c}{\hbar} k_t z_0 \sin\theta \sin\theta_B,
+\pageeq{36.2}{eq:36.2}
+\end{equation}
+
+\noindent where $B_c$ is the field that fully circular lattice light equals (\hyperref[chapters:29_field_noise_appendix:c-the-vector-light-shift-of-the-lattice]{appendix of chapter 29}), $k_t$ the wave number of the lattice and $z_{0}$ the extent of the axial ground level. At 1064~nm $B_c$ is only 0.17~G. With $\theta = 45 ^\circ$ and $\theta_B = 15 ^\circ$ the coupling is 2.5~kHz.
+
+A field of 0.43~G makes the two states degenerate for an atom on the axis. The sideband falls by 61~kHz within 10~$\mu m$ from the axis, so that this weak coupling acts in a thin ring alone. The tilt also turns 3~percent of the pumping light into $\pi$ light, which excites the dark sublevel. In free space the pumping light can travel along the field and across the lattice. In the fiber all the light travels along the lattice.
+
+Two Raman beams of one frequency along the fiber give a stronger coupling, in a field tilted by 5$^\circ$. Pulses between $|1,-1\rangle$ and $|1,0\rangle$ with such beams end at 0.0086, and at an extinction ratio of 20~dB at 0.013.
+
+\section{Pulses on $|1,0\rangle$ and on $^{85}$Rb}\label{chapters:36_raman_cooling:pulses-on-10-and-on-rb}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/36_raman_cooling/images/fig5_pairs.pdf}
+  \caption{\pagefig{36.5}{fig:36.5}\textbf{Pulses on three pairs of sublevels.} (a) The pumping light of the pulses on $|1,0\rangle$ on the D2 line. (b) $\langle n\rangle$ from 200/30~$\mu K$ against the scatter of the field from run to run and (c) against the extinction ratio. Every point has settings of its own.}
+\end{figure}
+
+The transition $|1,0\rangle \to |2,0\rangle$ moves by 3.7~Hz/mG at 3.23~G, 380 times less than $|1,-1\rangle \to |2,-1\rangle$. Its pumping light runs along the fiber with both circular polarizations (Fig.~\ref{fig:36.5}a). On $F = 1 \to F' = 0$ this light leaves $|1,0\rangle$ dark, since $F' = 0$ holds $m' = 0$ alone. On $F = 2$ its $\sigma^{-}$ part drives $F' = 2$ and its $\sigma^{+}$ part $F' = 1$. With one frequency for both parts some superpositions of $F = 2$ can stay dark (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/36_raman_cooling/VALIDATION.md\#b-one-atom-with-its-whole-density-matrix}{validation}).
+
+In Fig.~\ref{fig:36.5} the detuning of the tone on $F = 1$ is a setting too. In pure light and a steady field the pulses on $|1,-1\rangle$ then reach 0.00051 and those on $|1,0\rangle$ 0.0025. A field that scatters by 50~mG along the fiber raises the first to 0.018 and leaves the second as they are (Fig.~\ref{fig:36.5}$b$). At 10~dB the first end at 0.018 and the second at 0.0031, since their light holds both polarizations from the start (Fig.~\ref{fig:36.5}$c$). Pulses on $|2,-2\rangle \to |3,-2\rangle$ of $^{85}$Rb end at 0.0034.
+
+A field across the fiber turns the axis of the atoms, and the pumping light then has parts of every polarization. With 100~mG the estimate of the two pairs rises by a factor of 1.3 and 1.1, and with 300~mG by 3.5 and 1.7.
+
+The area of the pulse has an edge above the settings found. With 10~percent more the estimate of the pulses on $|1,-1\rangle$ rises from 0.00047 to 0.00095, and with 20~percent more to 0.0048. A pulse of this area turns the atoms of $n = 6$ and above on the axis by nearly a whole period, and at most 12~percent of them change their sublevel. With 20~percent less the estimate is 0.00052. A laboratory should therefore aim 10 to 15~percent below the area of the search.
+
+\section{Errors of the light and of the field}\label{chapters:36_raman_cooling:errors-of-the-light-and-of-the-field}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/36_raman_cooling/images/fig6_errors.pdf}
+  \caption{\pagefig{36.6}{fig:36.6}\textbf{Errors of the light and of the field} for the clouds from 200/30~$\mu K$, with every other setting held. (a) Light with the opposite circular polarization at the extinction ratio given. (b) The error of the field in the worse direction. (c) The Rabi frequency of the Raman beams.}
+\end{figure}
+
+With the settings of pure light the pulses of one frequency reach 0.0032 at 20~dB and 0.024 at 10~dB (Fig.~\ref{fig:36.6}a). The design to build now has 0.041 and 0.23 with its settings held. Settings optimized for 10~dB bring the pulses to 0.018. The stretched pair of EIT cooling then ends at 0.0089 and the clock pair at 0.062 (\hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}). The tone on $F = 1 \to F' = 1$ causes this rise. With the opposite polarization in this tone alone $\langle n\rangle$ at 20~dB is 0.0029, and with it in the other two tones 0.0012.
+
+The transition $|1,-1\rangle \to |2,-1\rangle$ moves by 1.4~kHz/mG. An error of the field of 20~mG leaves $\langle n\rangle$ as it is, and one of 50~mG raises it to 0.0084 in the worse direction (Fig.~\ref{fig:36.6}$b$). The clock pair of EIT cooling bears a gauss. A change of the Rabi frequency by 20~percent has no effect within the errors (Fig.~\ref{fig:36.6}$c$).
+
+The Raman beams carry 0.32~mW each in the fiber, 500~GHz below the D2 line. A generator has to time the cycles and to update the amplitude of every pulse each microsecond. With an update every 2~$\mu s$ $\langle n\rangle$ rises to 0.0092, since the spectrum of the pulse then repeats every 500~kHz and reaches the blue sidebands. The three pumping tones come from the D2 laser. The thermometry of \hyperref[chapters:30_thermometry_claims]{chapter 30} uses the same two beams.
+
+An atom scatters 48 photons in the design to build now and 11 with the pulses.
+
+Both methods are computed here without noise of the lasers, of the lattice and of the field, and with one atom in each site. Their $\langle n\rangle$ is the limit that the light and the motion set. Raman sideband cooling in a fiber has measured 0.25, with 120 longer pulses in another lattice \cite{Leong2020_5295}. Whether EIT cooling or Raman pulses come closer to their limits is a question for the experiment.

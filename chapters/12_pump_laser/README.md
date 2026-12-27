@@ -1,7 +1,7 @@
 # 12. Optical pumping with an additional laser
 
 <!-- begin nav -->
-[← 11. The D2 line](../11_d2_line/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [13. Optical pumping by a second tone on the EOM →](../13_second_drive/README.md)
+[← 11. The D2 line](../11_d2_line/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [13. Optical pumping by a second tone on the EOM →](../13_second_drive/README.md)
 <!-- end nav -->
 
 In the cloud of [chapter 10](../10_trajectories/README.md) some of the atoms decay into |1,0⟩ and |1,+1⟩ in place of |1,−1⟩. The second Λ system then cools the atoms in |1,0⟩ where they are. It does so only within a few tens of milligauss around <!--v:near_zero-->55<!--/v--> mG, where both dark resonances lie on the red sideband. Light that empties both sublevels and leaves |1,−1⟩ dark can take the place of the second Λ system. This chapter takes that light from an additional laser, on either line, and follows it in the moving cloud. Cooling on the D1 line with a pump at 780 nm is the long-term design of the study.

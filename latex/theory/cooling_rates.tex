@@ -1,0 +1,99 @@
+% written by tools/latex.py from theory/cooling_rates.md
+
+\pagegroup{Cooling rates, limit and dynamics}\label{theory:cooling_rates}
+
+\section{Cooling and heating rates}\label{theory:cooling_rates:t10-cooling-and-heating-rates}
+
+After the transition $|D, n\rangle \to |e, n - 1\rangle$ the atom evolves within the dressed states until it decays. Its energy is the initial energy plus one motional quantum, $E = \Delta + \omega_z$. After $|D, n\rangle \to |e, n + 1\rangle$ it evolves at $E = \Delta - \omega_z$. To second order in the coupling $H_{1}$ of Eq.~\eqref{eq:T.21} the rates of the two processes are $nA_{-}$ and ($n$ + 1)$A_{+}$, with \cite{Morigi2000_4458,Eschner2003_1003}
+\begin{equation}
+A_\mp = \Gamma V^2\left|G_\Omega(\Delta \pm \omega_z)\right|^2 = \frac{(2\eta)^2\Omega_p^2\Omega_c^2}{4\Omega^2} \frac{\Gamma}{\left(\Delta \pm \omega_z \mp \Omega^2/4\omega_z\right)^2 + \Gamma^2/4},
+\pageeq{T.22}{eq:T.22}
+\end{equation}
+
+\noindent where the probe contributes to the dressing through $\Omega^{2} = \Omega_c^{2} + \Omega_p^{2}$ (\hyperref[theory:appendix:c-the-cooling-and-heating-rates]{Appendix C}). For a weak probe $\Omega = \Omega_c$ up to corrections of order ($\Omega_p/\Omega_c$)$^{2}$, and comparison with Eq.~\eqref{eq:T.13} gives
+\begin{equation}
+A_\mp = (2\eta)^2 S(\pm\omega_z):
+\pageeq{T.23}{eq:T.23}
+\end{equation}
+
+\noindent the cooling and heating rates are the excitation spectrum of the atom at rest. It is scaled by the square of the effective Lamb--Dicke parameter and sampled at the red and blue motional sidebands (Fig.~\ref{fig:T.5}$c$). The dark state couples to the light only through the motion, so the carrier does not contribute. An atom in $|D, n\rangle$ scatters no photon without changing $n$. In a two-level atom a photon absorbed on the carrier and emitted spontaneously changes $n$ through the recoil $\eta u$ of the emitted photon. This adds to the heating a rate proportional to $\eta^{2} S$(0) \cite{Eschner2003_1003}. The exact zero of the Fano profile at $\delta = 0$ removes this term, the recoil heating that limits Doppler cooling.
+
+In the basis of the motional levels, the populations $P_n$ obey the rate equation
+\begin{equation}
+\dot P_n = A_-\left[(n + 1)P_{n+1} - nP_n\right] + A_+\left[nP_{n-1} - (n + 1)P_n\right],
+\pageeq{T.24}{eq:T.24}
+\end{equation}
+
+\noindent whose mean relaxes exponentially from any initial distribution,
+\begin{equation}
+\langle n\rangle(t) = \langle n\rangle_\mathrm{ss} + \left(\langle n\rangle_0 - \langle n\rangle_\mathrm{ss}\right)e^{-Wt}, \qquad W = A_- - A_+, \qquad \langle n\rangle_\mathrm{ss} = \frac{A_+}{A_- - A_+}.
+\pageeq{T.25}{eq:T.25}
+\end{equation}
+
+\textbf{Discussion.} Equation ($T$.23) reduces EIT cooling to the shape of one spectrum: the cooling is fast where S(+$\omega_z$) is large, and deep where S($- \omega_z$) is small. The Fano profile is the shape that makes both true at once, with its narrow peak at +$\omega_z$ and the wing of its zero at $- \omega_z$.
+
+\section{Cooling condition and cooling limit}\label{theory:cooling_rates:t11-cooling-condition-and-cooling-limit}
+
+The cooling rate $A_{-}$ is largest when the narrow dressed state lies on the red sideband ($\delta_{+} = \omega_z$). By Eq.~\eqref{eq:T.10} this condition is
+\begin{equation}
+\Omega^2 = 4\omega_z(\Delta + \omega_z).
+\pageeq{T.26}{eq:T.26}
+\end{equation}
+
+At this condition the denominator of $A_{-}$ reduces to $\Gamma^{2}$/4 and that of $A_{+}$ to ($2\Delta$)$^{2} + \Gamma^{2}$/4. The stationary occupation is therefore
+\begin{equation}
+\langle n\rangle_\mathrm{ss} = \left(\frac{\Gamma}{4\Delta}\right)^2
+\pageeq{T.27}{eq:T.27}
+\end{equation}
+
+\noindent exactly. In the form of Eq.~\eqref{eq:T.16} the limit reads S($- \omega_z$)/S(+$\omega_z$) = $\gamma_{+}^{2}/16\omega_z^{2}$. The blue sideband lies $2\omega_z$ below the narrow peak, in its Lorentzian wing. The interference factor ($\delta/\delta_{+}$)$^{2}$ equals 1 at both sidebands. The two powers are conveniently expressed through the probe ratio $\Omega_p/\Omega_c$ and the light-shift ratio $\Omega^{2}$/[$4\omega_z$($\Delta + \omega_z$)]. This ratio equals 1 at the condition of Eq.~\eqref{eq:T.26}, where the light shift $\delta_{+}$ of the narrow state equals $\omega_z$. Away from this value the cooling rate falls on the scale of the narrow width and the stationary occupation rises steeply (Fig.~\ref{fig:T.7}a, $b$). At the cooling condition the cooling rate and the width of the narrow state are
+\begin{equation}
+A_- = \frac{4V^2}{\Gamma} \simeq \frac{(2\eta)^2\Omega_p^2}{\Gamma}, \qquad \gamma_+ = \frac{\Gamma\omega_z}{\Delta + 2\omega_z}.
+\pageeq{T.28}{eq:T.28}
+\end{equation}
+
+The rates of Eq.~\eqref{eq:T.22} describe a weak excitation of the narrow resonance. An atom in $|D, n\rangle$ is excited on the red sideband at the rate $nA_{-}$ into the narrow state. This state consists mostly of $|B\rangle \simeq |g_{2}\rangle$. A decay into $|g_{2}\rangle$ leaves the atom there. It returns to $|D\rangle \simeq |g_{1}\rangle$ only through a decay into $|g_{1}\rangle$, at the rate $b_{1} \gamma_{+}$. The excitation is weak when this return is faster than the excitation for every occupied level,
+\begin{equation}
+n A_- \ll b_1\gamma_+.
+\pageeq{T.29}{eq:T.29}
+\end{equation}
+
+A stronger probe saturates the narrow resonance, and the cooling rate of the occupied levels no longer increases with $\Omega_p$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/theory/images/fig7_rates.pdf}
+  \caption{\pagefig{T.7}{fig:T.7}\textbf{Cooling and heating rates.} (a) The two rates, Eq.~\eqref{eq:T.22}. (b) The stationary occupation. Both are against $\Omega^{2}$/[$4\omega_z$($\Delta + \omega_z$)], which is 1 at the cooling condition (Eq.~\eqref{eq:T.26}). The detuning is $\Delta/2\pi = 250$~MHz and the probe ratio is $\Omega_p/\Omega_c = 0.015$. The dotted line is the limit ($\Gamma/4\Delta$)$^{2}$. (c) The stationary occupation ($\Gamma/4\Delta$)$^{2}$ of Eq.~\eqref{eq:T.27} and the ratio $\gamma_{+}/\omega_z$ of the narrow width to the trap frequency of Eq.~\eqref{eq:T.28}, against the detuning at the cooling condition. The ratio bounds the cooling rate through Eq.~\eqref{eq:T.29}.}
+\end{figure}
+
+\textbf{Discussion.} Equations ($T$.27) to ($T$.29) express the central trade-off of EIT cooling. A larger detuning lowers the stationary occupation as $\Delta^{-2}$, because the blue sideband moves deeper into the wing of the Fano profile. It also narrows the resonance as $\Delta^{-1}$, which limits the cooling rate that Eq.~\eqref{eq:T.29} allows (Fig.~\ref{fig:T.7}$c$). For a finite cooling time the optimal detuning is therefore finite.
+
+\section{Analytical rates for the 1064~nm lattice}\label{theory:cooling_rates:t12-analytical-rates-for-the-1064-nm-lattice}
+
+\hyperref[theory]{Table~T.1} evaluates the closed forms for the lattice of this study (\hyperref[chapters:01_three_level:parameters]{Table~\ref{tab:1.1} of chapter 1}) at a detuning close to the optimum found in chapter 1. The narrow resonance is resolved, with $\gamma_{+}/\omega_z = 0.023$. The spectrum is 1.000 $S_{0}$ on the red sideband and $3.31\times10^{-5}$ $S_{0}$ on the blue one, and the cooling rate is $A_{-} = 3.58\times10^{3}$ $s^{-1}$.
+
+The probe excites the narrow resonance on the red sideband at the rate ($2\eta$)$^{2} \Omega_p^{2}/\Gamma$. This is nearly as efficient as a resonant probe without the control. With this cooling rate Eq.~\eqref{eq:T.25} brings a thermal state at 30~$\mu K$ to twice the stationary occupation $3.3\times10^{-5}$ in 3.0~ms.
+
+\textbf{Discussion.} The probe sets the cooling rate through $S_{0}$. The control sets the position and the width of the narrow resonance through $\Delta$ and $\Omega_c$.
+
+\section{Cooling dynamics}\label{theory:cooling_rates:t13-cooling-dynamics}
+
+The rate equation ($T$.24) maps a thermal distribution onto a thermal distribution. The distribution $P_n$ remains geometric with the mean of Eq.~\eqref{eq:T.25}, $P_n$ $\propto$ [$\langle n\rangle$/(1 + $\langle n\rangle$)]$^{n}$ (Fig.~\ref{fig:T.8}$b$). The time needed to approach the stationary occupation therefore grows only logarithmically with the initial occupation. Between two initial temperatures it grows by ln($\langle n\rangle_{0}'/\langle n\rangle_{0}$)/$W$. At the settings of Table~T.1 atoms at the hotter initial temperature ($\langle n\rangle_{0} = 3.670$) reach the stationary occupation 0.23~ms later than at the default ($\langle n\rangle_{0} = 1.615$). Those at the colder one ($\langle n\rangle_{0} = 0.617$) reach it 0.27~ms earlier (Fig.~\ref{fig:T.8}a).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/theory/images/fig8_dynamics.pdf}
+  \caption{\pagefig{T.8}{fig:T.8}\textbf{Cooling dynamics from the three initial temperatures.} The rate equation ($T$.24) at the settings of Table~T.1. (a) $\langle n\rangle$ against time from the three initial temperatures of the study, radial/axial. (b) The populations $P_n$ of the axial levels from the default initial temperature at 0 and 10~ms and at 0.3, 1 and 3~ms. The distribution remains thermal while it cools.}
+\end{figure}
+
+\textbf{Discussion.} This holds to second order in $\eta$ and for a weak excitation. The master equation of chapter 1 adds the higher orders and the saturation of the narrow resonance, Eq.~\eqref{eq:T.29}. The higher orders make the cooling rate of a level depend on $n$. The distribution then no longer remains thermal. A hotter initial temperature delays the cooling by more than this logarithm. At the settings of Table~T.1 the master equation gives $\langle n\rangle = 1.2\times10^{-4}$ after 10~ms (Fig.~\ref{fig:T.6}$b$). This is above the stationary $3.3\times10^{-5}$ that the rate equation reaches within 3.0~ms.
+
+\section{Approximations of the closed forms}\label{theory:cooling_rates:t14-approximations-of-the-closed-forms}
+
+The closed forms rest on seven approximations. Chapter 1 removes the first two. They hold to second order in $\eta$, with ($2\eta$)$^{2}$(2$\langle n\rangle$ + 1) = 0.20 for the thermal initial state. They also take the narrow resonance as weakly excited, with $\langle n\rangle A_{-}/b_{1} \gamma_{+} = 0.53$ for that state and $b_{1} = 0.25$ (Eq.~\eqref{eq:T.29}).
+
+Two approximations concern the motion. The axial levels are equally spaced, while the spacing of the lattice site decreases by $E_r/h = 2.03$~kHz per quantum, against $\gamma_{+}/2\pi = 6.91$~kHz. Chapter 2 uses the bound states of the site. The atom sits at one position on the axis. \hyperref[theory:two_probe_tones:t29-the-cooling-condition-across-the-core]{Section $T$.29} moves it across the core, and chapters 8 to 10 include its radial distribution.
+
+The other three concern the atom and the light. The $\Lambda$ system is closed, while two thirds of the decays of $|2',0\rangle$ leave the clock pair (\hyperref[theory:d1_line:t18-leaks-out-of-the-clock-pair-and-repumpers]{Sect.~\ref{theory:d1_line:t18-leaks-out-of-the-clock-pair-and-repumpers}}). Chapter 3 includes the sixteen sublevels of the D1 line, and chapters 6 and 7 their further dark states. The two fields are independent, while chapter 4 derives the tones from one laser. The levels carry no Zeeman and Stark shifts, which chapter 5 adds.
+
+\hyperref[chapters:01_three_level]{Chapter 1} solves the master equation of Eq.~\eqref{eq:T.18} with the exact recoil operator and a motional space truncated at convergence. It determines where the closed forms hold. It optimizes the settings for the occupation after a finite cooling time of 10~ms. The next pages carry the theory to the real atom.

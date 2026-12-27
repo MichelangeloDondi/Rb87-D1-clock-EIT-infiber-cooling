@@ -1,0 +1,113 @@
+% written by tools/latex.py from theory/magnetic_field.md
+
+\pagegroup{Magnetic-field optimization}\label{theory:magnetic_field}
+
+\section{The second $\Lambda$ system}\label{theory:magnetic_field:t20-the-second-lambda-system}
+
+The selection rules of Sect.~\ref{theory:d1_line:t17-light-along-the-fiber-and-its-selection-rules} let the probe ($\sigma^{+}$) and the control ($\sigma^{-}$) join the ground sublevels $|1, m\rangle$ and $|2, m + 2\rangle$ through $|F', m + 1\rangle$ for every $m$ that exists in both hyperfine levels. For $m = -1$ this is the clock pair through $|2',0\rangle$. For $m = 0$ it is the pair $|1,0\rangle$ and $|2,+2\rangle$ through $|2',+1\rangle$. This second $\Lambda$ system is the clock one translated by one unit of $m_F$, with other line strengths (Fig.~\ref{fig:T.11}). The line strengths of the probe and the control legs are 1/12 and 1/4 in the clock system, and 1/4 and 1/6 in the second one.
+
+The second system has its own dark state, its own narrow resonance and its own Fano profile. Atoms reach it through the decays of Sect.~\ref{theory:d1_line:t18-leaks-out-of-the-clock-pair-and-repumpers}. The excited state $|2',0\rangle$ decays into $|1,0\rangle$ with the branching ratio 1/3.
+
+With $\sigma$ light and the field along the axis the two systems share no coherence. A product of two couplings of $\sigma \pm$ light changes $m_F$ by 0 or $\pm2$. The ground sublevels of the two systems differ in $m_F$ by 1 or 3. No coherent process therefore connects them, and an atom is in one system or the other (\hyperref[chapters:06_second_dark_state_appendix:a-two-coherent-blocks]{Appendix A of chapter 6}). An atom passes from one to the other only through a spontaneous emission. The rates of the two systems add, weighted by their populations.
+
+\textbf{Discussion.} Whether the second system cools or heats the atoms that fall into it depends on where its narrow resonance lies relative to the red sideband, which the magnetic field decides.
+
+\section{The optimum near zero field}\label{theory:magnetic_field:t21-the-optimum-near-zero-field}
+
+The two-photon detuning of the second system differs from that of the clock pair by the difference of their two Raman frequencies,
+\begin{equation}
+\delta_Z = \frac{\left[E(2,+2) - E(1,0)\right] - \left[E(2,+1) - E(1,-1)\right]}{\hbar} \simeq \frac{(g_J - g_I)\mu_B B}{2\hbar},
+\pageeq{T.36}{eq:T.36}
+\end{equation}
+
+\noindent so the probe reaches the two-photon resonance of the second system when its two-photon detuning on the clock pair is $\delta = \delta_Z$. By Eq.~\eqref{eq:T.32} $\delta_Z$ moves by ($g_J - g_I$)$\mu_B$/2h = 1.40~kHz per mG. The clock pair moves by 2.8~Hz per mG near zero field (Fig.~\ref{fig:T.9}$d$).
+
+Each system has its own narrow resonance, the light shift of Eq.~\eqref{eq:T.10} above its own dark resonance. The light shift grows with the square of the Rabi frequency of the control on that system. This control is weaker on the second system, so that
+\begin{equation}
+\delta_+^{(2)} = \frac{\sqrt{\Delta^2 + \Omega_2^2} - \Delta}{2} \simeq \frac{2}{3}\delta_+, \qquad \Omega_2^2 = \frac{2}{3}\Omega_c^2 + 3\Omega_p^2,
+\pageeq{T.37}{eq:T.37}
+\end{equation}
+
+\noindent with the factors 2/3 and 3 the ratios of the line strengths of the two systems. With the probe on the dark resonance of the clock pair ($\delta = 0$) and its narrow resonance on the red sideband ($\delta_{+} = \omega_z$) the clock pair cools as in Sect.~\ref{theory:cooling_rates:t11-cooling-condition-and-cooling-limit}. An atom in the second system has the two-photon detuning $- \delta_Z$. Its red sideband samples its own spectrum at $\omega_z - \delta_Z$, which its narrow resonance reaches when
+\begin{equation}
+\delta_Z = \omega_z - \delta_+^{(2)} \simeq \frac{\omega_z}{3}.
+\pageeq{T.38}{eq:T.38}
+\end{equation}
+
+At the settings of Table~T.1 $\delta_{+} ^{(2)}/2\pi = 201$~kHz. Eq.~\eqref{eq:T.38} then asks for $\delta_Z/2\pi = 100$~kHz, which the field $B = +71$~mG gives. The narrow resonances of both systems then lie on the red sideband, and both systems cool (Fig.~\ref{fig:T.10}$e$). The searches of chapters 6 and 7 find +52~mG and +59~mG, close to this estimate. At their optima the light shifts of Eq.~\eqref{eq:T.37} place the narrow resonance of the clock pair farther from its dark resonance than that of the second system. Chapter 7 includes the paths through $F' = 1$ of Sect.~\ref{theory:four_paths:t27-the-amplitude-of-two-paths}. The dark resonances of the two systems must lie as far apart. This distance is 95 and 87~kHz in chapters 6 and 7. The fields of the two optima supply $\delta_Z/2\pi = 73$ and 82~kHz. The light shifts of the ground sublevels by the other tones supply the rest.
+
+The second system pays for its cooling. Only one system can have its dark resonance at the frequency of the probe. The second one lies $\delta_Z$ below its dark resonance, where its spectrum does not vanish. Its atoms therefore also scatter photons on the carrier. This is $1.5\times10^{-5}$ of its own $S_{0}$ at the settings of Table~T.1, against none for the clock pair. Each of these photons heats through its recoil. The optimum balances this heating against the cooling the second system gives (\hyperref[chapters:06_second_dark_state:the-two-lambda-systems]{Fano profile in chapter 6}).
+
+\textbf{Discussion.} Near zero field the magnetic field is a fine tuning knob. It moves the dark resonance of the second system against that of the clock pair by 1.40~kHz per mG. An offset of about $\omega_z$/3 puts both narrow resonances on the red sideband. The atoms that leak into $|1,0\rangle$ are then cooled where they land.
+
+\section{The sign of the field}\label{theory:magnetic_field:t22-the-sign-of-the-field}
+
+The offset $\delta_Z$ must be positive. The narrow resonance of the second system lies closer to its dark resonance than that of the clock pair, by
+\begin{equation*}
+\delta_+ - \delta_+^{(2)} \simeq \frac{\omega_z}{3} > 0.
+\end{equation*}
+
+The field must raise the dark resonance of the second system by as much. Only $B > 0$ does this, with $\delta_Z \propto B$ (Fig.~\ref{fig:T.10}$e$). With $B < 0$ the narrow resonance of the second system moves toward the carrier and the blue sideband, where its atoms heat. With the four tones held at their frequencies at the optimum of chapter 7, reversing the field raises $\langle n\rangle$ after 10~ms from $5.2\times10^{-3}$ to $2.9\times10^{-2}$.
+
+The sign is relative to the helicities of the beams, as \hyperref[theory:appendix:d-the-breitrabi-formula-and-the-clock-field]{Appendix D} shows. The clock pair is the same for both signs, to the nuclear term of Eq.~\eqref{eq:T.33}. The second system moves to the other side of it (\hyperref[docs:design:sign-of-the-field]{DESIGN.md}).
+
+\textbf{Discussion.} An experiment must calibrate the sign of the field together with the helicities of the beams. Scanning the field through zero shows the two signs as two different values of $\langle n\rangle$, with the cooling as the signal (Fig.~\ref{fig:7.7}a of \hyperref[chapters:07_f1_interference:magnetic-field]{chapter 7}).
+
+\section{The optimum at high field}\label{theory:magnetic_field:t23-the-optimum-at-high-field}
+
+The searches of chapters 6 and 7 that start at the clock field (3.23~G) end at +30.0~G. This is five hundred times the field of the optimum near zero field, with $\langle n\rangle$ after 10~ms 1.58 times higher. With the settings of either optimum held, $\langle n\rangle$ has a minimum near 60~mG and another near 30~G (Fig.~\ref{fig:T.10}a). At 1~G it is about 30 times higher.
+
+The two minima are two ways of dealing with the atoms that leave the clock pair (Fig.~\ref{fig:T.10}$b$). The state $|2',0\rangle$ decays outside this pair two times in three (Sect.~\ref{theory:d1_line:t18-leaks-out-of-the-clock-pair-and-repumpers}), so that the atoms leave it repeatedly while they are cooled from $\langle n\rangle = 1.68$. Outside it an atom is not cooled, and the photons that bring it back heat it. The strong control empties $|2,-1\rangle$ at $1.9\times10^{5}$ $s^{-1}$, within microseconds at any field. The weak probe alone empties $|1,0\rangle$ and $|1,+1\rangle$, at rates that the field sets (Fig.~\ref{fig:T.10}$d$).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/theory/images/fig10_field.pdf}
+  \caption{\pagefig{T.10}{fig:T.10}\textbf{The magnetic field and its two optima.} (a) $\langle n\rangle$ after 10~ms of chapter 7 against the field, with the settings of its optimum near zero field (solid) or at high field (dashed) held. The stars mark the optima. (b) The populations outside the clock pair after 10~ms at the high-field settings. (c) The offset $\delta_Z/2\pi$ of the second $\Lambda$ system, Eq.~\eqref{eq:T.36}, with the frequency scales of Eqs.~\eqref{eq:T.38} and \eqref{eq:T.40}. (d) The rates at which the probe empties $|1,0\rangle$ and $|1,+1\rangle$ and the control $|2,-1\rangle$, Eq.~\eqref{eq:T.39}. (e) The dark resonance and the narrow peak of each system near zero field. That of the second one crosses the red sideband at +71~mG (dot). (f) The detunings of the probe and the control from the transitions out of the leak sublevels, with Eq.~\eqref{eq:T.40} dotted.}
+\end{figure}
+
+Below about 0.1~G the sublevel $|1,0\rangle$ is nearly dark, as a ground state of the second $\Lambda$ system near its two-photon resonance. At 1~mG the probe empties it at $1.6\times10^{-1}$ $s^{-1}$, and 39~percent of the atoms stay in it. Near +59~mG the narrow resonance of the second system lies on the red sideband, and these atoms are cooled where they stay.
+
+From about 0.1~G to a few gauss the second system no longer cools. At 1~G the probe empties $|1,0\rangle$ and $|1,+1\rangle$ at $3.1\times10^{3}$ and $8.7\times10^{3}$ $s^{-1}$, which leaves 8.3 and 3.4~percent there. An atom in $|1,0\rangle$ waits 0.3~ms on average, uncooled. $\langle n\rangle$ is largest near 0.5~G, $3.3\times10^{-1}$ with the settings of the optimum at high field.
+
+Near $\mu_B$ $B = \hbar \Delta$ the two rates are $3.1\times10^{4}$ and $7.8\times10^{4}$ $s^{-1}$, 10 and 9 times those at 1~G. They leave 0.38 and 0.15~percent. The cooling light itself returns the atoms to the clock pair.
+
+\textbf{The detunings at high field.} The Zeeman shifts separate the transitions out of different sublevels by tens of megahertz. The probe and the control are held at the detuning $\Delta$ from the transitions of the clock pair. Their detunings from the transitions out of the other sublevels then change to first order in $B$ as
+\begin{equation}
+\begin{aligned}
+D_\mathrm{probe}(|1, m\rangle \to |2', m + 1\rangle) &\simeq \Delta - \frac{2}{3}(m + 1)\frac{\mu_B B}{\hbar}, \\
+D_\mathrm{control}(|2, m\rangle \to |2', m - 1\rangle) &\simeq \Delta - \frac{1}{3}(1 - m)\frac{\mu_B B}{\hbar}, 
+\end{aligned}
+\pageeq{T.39}{eq:T.39}
+\end{equation}
+
+\noindent from the g-factors $g_F = -1$/2 for $F = 1$, +1/2 for $F = 2$ and +1/6 for $F' = 2$ \cite{Steck2025_ilable} (Fig.~\ref{fig:T.10}$f$). For $B > 0$ the probe approaches the transitions out of $|1,0\rangle$ and $|1,+1\rangle$. The control approaches those out of $|2,-1\rangle$ and $|2,0\rangle$. These are the sublevels into which $|2',0\rangle$ decays (Sect.~\ref{theory:d1_line:t18-leaks-out-of-the-clock-pair-and-repumpers}). Both tones stay $\Delta$ from the transitions of the clock pair. At the field
+\begin{equation}
+\mu_B B = \hbar\Delta,
+\pageeq{T.40}{eq:T.40}
+\end{equation}
+
+\noindent the probe lies midway between its two transitions, $\Delta$/3 from each. The control lies $\Delta$/3 and $2\Delta$/3 above those out of $|2,-1\rangle$ and $|2,0\rangle$. For equal Rabi frequencies a tone scatters an atom at the detuning $\Delta$/3 about ($\Delta/D$)$^{2}$ = 9 times faster than at $\Delta$. The tones therefore empty the leak sublevels within a few to tens of microseconds. The second system lies $\delta_Z \simeq \Delta$ from its two-photon resonance and no longer cools.
+
+At the optimum at high field of chapter 7 $\Delta/2\pi = 42.7$~MHz. Eq.~\eqref{eq:T.40} gives $B = 30.5$~G. From the diagonalization at the depth of the lattice, the probe lies +14.6~MHz from $|1,0\rangle \to |2',+1\rangle$ and $-13.2$~MHz from $|1,+1\rangle \to |2',+2\rangle$. The control lies +14.8~MHz from $|2,-1\rangle \to |2',-2\rangle$ and +28.8~MHz from $|2,0\rangle \to |2',-1\rangle$.
+
+\textbf{Minimum near $\mu_B$ $B = \hbar \Delta$.} The two exits are fastest at different fields. The probe reaches the transition out of $|1,+1\rangle$ at $\mu_B$ $B = 3 \hbar \Delta$/4 and that out of $|1,0\rangle$ only at $3\hbar \Delta$/2. In the full model the two sublevels together hold the fewest atoms after 10~ms at 31~G, 0.53~percent, and $\langle n\rangle$ is lowest at 30~G. At 50~G the sublevel $|1,+1\rangle$ holds 2.1~percent of the atoms and $\langle n\rangle$ is $3.0\times10^{-2}$, 3.7 times its minimum.
+
+The sign of the field matters here as well. With $B < 0$ Eq.~\eqref{eq:T.39} moves the tones away from the leak transitions. At $-30.0$~G $\langle n\rangle$ after 10~ms is 0.90, with the settings referred to the shifted transitions.
+
+\textbf{Discussion.} Near zero field the field moves the dark resonance of the second system, on the scale $\omega_z$/3 of Eq.~\eqref{eq:T.38}. At high field it moves the tones onto the transitions out of the leak sublevels, on the scale $\Delta$ of Eq.~\eqref{eq:T.40} (Fig.~\ref{fig:T.10}$c$). The cooling light itself then repumps, and the second system is given up.
+
+\section{The two configurations of the field}\label{theory:magnetic_field:t24-the-two-configurations-of-the-field}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig8_two_optima.pdf}
+  \caption{\pagefig{7.8}{fig:7.8}\textbf{The two optima of the field.} (a, b) $\langle n\rangle$ and the population outside the clock pair after 10~ms against the field. (c, d) $\langle n\rangle$ and the populations of the leak sublevels against time. (e, f) $\langle n\rangle$ against the powers and the two-photon detuning.}
+\end{figure}
+
+Near zero field $\langle n\rangle$ after 10~ms is lowest, $5.2\times10^{-3}$ in chapter 7. The offset $\delta_Z$ moves by 1.40~kHz per mG against a narrow resonance of 26~kHz. About 19~mG therefore move it off the red sideband. With the tones held a quasi-static noise of 25~mG rms along the fiber doubles $\langle n\rangle$, and so does one of 14~mG rms in each direction. A field of 10~mG across the fiber tilts the quantization axis by 9.7$^\circ$ and gives each beam a $\pi$ component.
+
+At high field $\langle n\rangle$ is $8.2\times10^{-3}$. A noise of tens of milligauss moves the leak transitions by tens of kilohertz against detunings of tens of megahertz, and the clock pair by 23~Hz per mG. $\langle n\rangle$ rises by 1~percent when the axial field moves by 0.2~G and by 10~percent at 0.6~G, 2~percent of the field. A field of 10~mG across the fiber tilts the axis by 0.33 mrad, and one of 1~G changes $\langle n\rangle$ by $-9$~percent.
+
+With the tones held the optimum near zero field cools better below about 17~mG rms of quasi-static field noise along the fiber, or 12~mG rms in each direction. The optimum at high field cools better above. The choice is therefore one of engineering. Near zero field the laboratory needs a field stable to some ten milligauss in every direction, with coils in a feedback loop or a magnetic shield. At high field it needs tens of gauss along the fiber, with a current stable to about a percent and switched on after the lattice is loaded (\hyperref[docs:design:two-field-configurations]{DESIGN.md}).
+
+\textbf{Discussion.} The low field gives the lower $\langle n\rangle$ and asks for a quiet field. The high field gives up a factor of 1.58 and is robust. Both are optima of the same apparatus and the same four tones, which the searches reach from different starting fields.

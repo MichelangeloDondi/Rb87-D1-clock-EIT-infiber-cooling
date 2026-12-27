@@ -1,7 +1,7 @@
 # 37. The best scheme for each condition
 
 <!-- begin nav -->
-[← 36. Raman sideband cooling of the same cloud](../36_raman_cooling/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [38. Light that changes during the cooling →](../38_changing_light/README.md)
+[← 36. Raman sideband cooling of the same cloud](../36_raman_cooling/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [38. Light that changes during the cooling →](../38_changing_light/README.md)
 <!-- end nav -->
 
 This chapter compares EIT cooling and Raman pulses on equal terms. Both have free tones, the same moving clouds, the same impurity of the polarization and the same scatter of the field. Three initial temperatures, three extinction ratios and five scatters of the field give <!--v:conditions-->45<!--/v--> conditions.

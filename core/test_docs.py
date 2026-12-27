@@ -38,8 +38,8 @@ TRACKED = git_files()
 UNTRACKED = git_files("--others", "--exclude-standard") if TRACKED else []
 TRACKED = TRACKED or files_on_disk()
 pages = [os.path.join(ROOT, f) for f in TRACKED + UNTRACKED if f.endswith(".md")]
-report("the pages are listed, README.md and docs/THERMOMETRY.md among them (%d pages)" % len(pages),
-       {"README.md", "docs/THERMOMETRY.md"} <= set(TRACKED))
+report("the pages are listed, README.md and docs/MEASUREMENT.md among them (%d pages)" % len(pages),
+       {"README.md", "docs/MEASUREMENT.md"} <= set(TRACKED))
 
 HELD = re.compile(r"<!--v:(\w+)-->\s*\?\s*<!--/v-->")                     # a generated value held as "?" until its result exists
 held = []
@@ -58,6 +58,7 @@ REFUSED = ("operatorname", "DeclareMathOperator", "newcommand", "renewcommand", 
 
 
 def breaches(text):
+    text = re.sub(r"```(?!math)\w*\n.*?```", "", text, flags=re.S)         # code, such as an example in LaTeX, is shown as it is written
     out = []
     if "$$" in text:
         out.append("$$ display math")

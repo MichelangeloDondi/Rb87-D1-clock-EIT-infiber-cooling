@@ -1,0 +1,67 @@
+% written by tools/latex.py from chapters/31_rubidium85/README.md
+
+\chapter{$^{85}$Rb in the same lattice}\label{chapters:31_rubidium85}
+
+$^{85}$Rb is the isotope of the Raman sideband cooling measured inside a hollow-core fiber \cite{Leong2020_5295}. This chapter cools it by EIT in the lattice of the study, with the same light tuned to its lines. It takes the pairs of sublevels that the other chapters use for $^{87}$Rb and follows their moving clouds.
+
+The stretched pair cools best, as it does in $^{87}$Rb. It reaches $\langle n\rangle = 0.016$ on the D1 line and 0.022 on the D2 line, with a weak line that empties the other sublevels. The same pair of $^{87}$Rb reaches 0.011 on both lines, in fields of its own (\hyperref[chapters:17_stretched_pair]{chapter 17}). The clock pair of $^{85}$Rb shares the atoms with three further $\Lambda$ systems and holds 29~percent of them.
+
+The free tones of \hyperref[chapters:32_free_tones]{chapter 32} were optimized alike for both isotopes. The stretched pair then ends at 0.012 on the D1 line, against 0.0093 for $^{87}$Rb. On the D2 line it ends at 0.027 against 0.0057. $^{87}$Rb therefore stays the isotope of the designs.
+
+\section{Levels and pairs}\label{chapters:31_rubidium85:levels-and-pairs}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/31_rubidium85/images/fig1_levels.pdf}
+  \caption{\pagefig{31.1}{fig:31.1}\textbf{What the isotope changes.} (a) The excited hyperfine levels of both lines, above the lowest one. (b) The two-photon resonance of each $\Lambda$ system of the $\sigma^{+}$ probe and the $\sigma^{-}$ control, relative to that of the clock pair. Each line names the sublevel of the probe. The shaded band has the width of the two red and blue sidebands on the axis.}
+\end{figure}
+
+The nuclear spin of $^{85}$Rb is $I = 5$/2. Its ground levels $F = 2$ and $F = 3$ lie 3.04~GHz apart, and together they have twelve sublevels in place of eight. The excited levels are less than half as far apart as in $^{87}$Rb (Fig.~\ref{fig:31.1}a). On the D2 line only 121~MHz separate $F' = 3$ from $F' = 4$, and the control has to stay between them.
+
+The probe and the control of the clock scheme join $|F = I - 1/2, m\rangle$ and $|F = I + 1/2, m + 2\rangle$. In a field $B$ along the fiber the two-photon resonance of this $\Lambda$ system moves by
+\begin{equation}
+\frac{\delta_m}{2\pi} = \frac{2 g_J \mu_\mathrm{B} B}{(2I + 1) h} (m + 1).
+\pageeq{31.1}{eq:31.1}
+\end{equation}
+
+The clock pair has $m = -1$. $^{85}$Rb has four $\Lambda$ systems where $^{87}$Rb has two, and they lie closer together, by 0.93~MHz/$G$. The frequency of its clock pair $|2,-1\rangle$, $|3,+1\rangle$ does not change with the field at 0.36~G, against 3.23~G for $^{87}$Rb. There the neighbors are 0.33~MHz away, about as far as the red sideband (Fig.~\ref{fig:31.1}$b$).
+
+A pump cannot select this pair either. $\sigma^{-}$ light on $F = 2 \to F' = 2$ leaves $|2,-2\rangle$ dark and empties $|2,-1\rangle$. It thus prepares another pair, $|2,-2\rangle$ and $|3,0\rangle$, called the end pair here. In $^{87}$Rb the same light leaves $|1,-1\rangle$ dark, so that its end pair is the clock pair. The third choice is the stretched pair $|2,+2\rangle$, $|3,+2\rangle$ in a tilted field (\hyperref[chapters:17_stretched_pair]{chapter 17}). Its probe drives $|3',+3\rangle$ alone, since no other excited level that it reaches has a sublevel $m' = 3$. The closer levels of $^{85}$Rb therefore open no second path for the probe. On the D2 line the control also drives $|3,+2\rangle$ to $|4',+3\rangle$. Without this path $\langle n\rangle$ of an atom at rest changes by at most 6~percent.
+
+\section{The stretched pair}\label{chapters:31_rubidium85:the-stretched-pair}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/31_rubidium85/images/fig2_scheme.pdf}
+  \caption{\pagefig{31.2}{fig:31.2}\textbf{The stretched pair of $^{85}$Rb, (a) on the D1 line and (b) on the D2 line.} The control is blue and the probe green and dashed, at the settings of the clouds. Each part above one percent of the power of its beam is drawn, and the weak line is left out. The shaded arrows form the $\Lambda$ system, and the circle marks its two-photon resonance. The star marks a part within a linewidth of its transition. The gray lines are the sublevels without the light of the lattice.}
+\end{figure}
+
+The light of this pair empties the other sublevels of $F = 2$ slowly. A second drive of the EOM adds a weak line near $F = 2 \to F' = 2$, as for the same pair of $^{87}$Rb on the D2 line (\hyperref[chapters:17_stretched_pair]{chapter 17}). On the D1 line an atom on the axis leaves $|2,-2\rangle$ at 190~$s^{-1}$ without this line and at 3,000~$s^{-1}$ with it (Fig.~\ref{fig:31.3}a). On the D2 line the rates fall away from the axis. At 10~$\mu m$ the weak line raises the smallest of them from 600 to 1,300~$s^{-1}$ (Fig.~\ref{fig:31.3}$b$). The dark sublevel $|2,+2\rangle$ keeps its atoms.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/31_rubidium85/images/fig3_line.pdf}
+  \caption{\pagefig{31.3}{fig:31.3}\textbf{The weak line.} The rate at which an atom leaves each sublevel of $F = 2$ in the axial ground level, against its distance from the axis (a) on the D1 line and (b) on the D2 line. The dotted lines leave the weak line out.}
+\end{figure}
+
+On the D2 line the cloud without the weak line ends at 0.041, and with it at 0.022.
+
+\section{The moving clouds}\label{chapters:31_rubidium85:the-moving-clouds}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/31_rubidium85/images/fig4_clouds.pdf}
+  \caption{\pagefig{31.4}{fig:31.4}\textbf{Both isotopes in the same schemes.} (a) $\langle n\rangle$ of the moving cloud from 200/30~$\mu K$, in pure light and in light of 20~dB, with the worse of two phases. (b) The atoms in the sublevel of the probe after 10~ms. The labels name the pairs of $^{85}$Rb. The end pair of $^{87}$Rb is its clock pair, with the pump laser of \hyperref[chapters:12_pump_laser]{chapter 12}.}
+\end{figure}
+
+The clock pair reaches $\langle n\rangle = 0.033$, 1.8 times the value of $^{87}$Rb (Fig.~\ref{fig:31.4}a). After 10~ms only 29~percent of its atoms are in $|2,-1\rangle$, and 46~percent in $|2,-2\rangle$ (Fig.~\ref{fig:31.4}$b$). A memory that uses the clock pair would lose the other atoms. With a pump the end pair reaches 0.028 and holds 77~percent of the atoms in $|2,-2\rangle$.
+
+The stretched pairs keep 95~percent of the atoms in $|2,+2\rangle$ on the D1 line and 98~percent on the D2 line. In light of 20~dB they reach 0.050 and 0.029, and the end pair 0.034.
+
+\section{The experiment}\label{chapters:31_rubidium85:the-experiment}
+
+Of natural rubidium 72~percent are $^{85}$Rb \cite{Steck2025_ilable}. The lasers at 780~nm reach both isotopes, whose lines lie about a gigahertz apart, and the EOM runs at 3.04~GHz in place of 6.83~GHz. The stretched pair moves by 1.87~MHz/$G$, against 1.40~MHz/$G$ in $^{87}$Rb, so that the same error of the field shifts it further. A field that errs by 10~mG raises $\langle n\rangle$ to 0.018 on the D1 line and to 0.039 on the D2 line, and one that errs by 20~mG to 0.023 and 0.18. The end pair stays at 0.031 with 20~mG and rises to 0.050 with 50~mG.
+
+At 3.04~GHz a modulator for each tone makes the light without the EOM (\hyperref[chapters:33_aom_light]{chapter 33}). The collisions of $^{85}$Rb are not computed here.
+
+The \hyperref[chapters:31_rubidium85_appendix]{appendix} gives the atomic data and the settings, and the \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/31_rubidium85/VALIDATION.md}{validation} the tests of the model with this isotope.

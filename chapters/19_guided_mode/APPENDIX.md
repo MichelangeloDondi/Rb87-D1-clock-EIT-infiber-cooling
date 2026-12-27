@@ -1,7 +1,7 @@
 # Appendix 19. Light in two guided modes
 
 <!-- begin nav -->
-[← 18. Initial temperature and a second drive tone](../18_initial_temperature/README.md) · [19. Light in two guided modes](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [20. Loading and transport →](../20_transport/README.md)
+[← 18. Initial temperature and a second drive tone](../18_initial_temperature/README.md) · [19. Light in two guided modes](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [20. Loading and transport →](../20_transport/README.md)
 <!-- end nav -->
 
 ## A. The settings optimized in two modes

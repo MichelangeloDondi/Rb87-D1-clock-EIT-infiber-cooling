@@ -1,0 +1,61 @@
+% written by tools/latex.py from chapters/40_uses/README.md
+
+\chapter{Uses of the cooled cloud}\label{chapters:40_uses}
+
+Cold atoms in a hollow-core fiber store light, sense forces and make photons interact. This chapter takes the cloud of the design to build now and computes what the axial ground level is worth for each of these uses. It also names the further step that each use needs, and the property that limits it then.
+
+The gain depends on the use (Fig.~\ref{fig:40.1}). Circular lattice light gives a memory with both beams from one end a factor of 160, with or without the cooling. A sensor of heating gains a factor of 19 from the cooling alone. The motion across the core, which this cooling leaves as it is, is the next limit of an interferometer.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/40_uses/images/fig1_uses.pdf}
+  \caption{\pagefig{40.1}{fig:40.1}\textbf{Six uses of the cloud.} The gain over the cloud as loaded, with the values themselves, after 10~ms of cooling with one laser (circles) and with one further step (filled diamonds). An open diamond has this step without the cooling.}
+\end{figure}
+
+\section{Release and interferometers}\label{chapters:40_uses:release-and-interferometers}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/40_uses/images/fig2_release.pdf}
+  \caption{\pagefig{40.2}{fig:40.2}\textbf{The atoms after the release.} (a) The axial velocities when the lattice is switched off or lowered slowly, and those of a thermal cloud at 1.1~$\mu K$. (b) The part of the atoms that a $\pi$ pulse of two photons at 780~nm from opposite ends moves, for atoms on the axis. The thin line marks 20~$\mu s$.}
+\end{figure}
+
+An atom interferometer splits and recombines each atom with pulses of two photons from opposite ends. It has worked in a hollow-core fiber \cite{Xin2018_e1701723}. A pulse moves the atoms whose Doppler shift lies within its spectrum. When the lattice is switched off after the cooling, the zero-point motion remains, with 23.9~mm/$s$ rms.
+
+A lattice that is lowered slowly does better. The atoms of the axial level $n$ then spread over the Brillouin zone $n$ + 1, which ends $n$ + 1 recoils of a lattice photon from rest. Nearly all the cooled atoms therefore move by less than one recoil, 4.3~mm/$s$. Their axial temperature is 77~nK, whereas the cloud as loaded ends at 2.9~$\mu K$ in the same way. In free space EIT cooling and a slow release have brought $^{85}$Rb to 100~nK \cite{Huang2021_013305}.
+
+A pulse of 20~$\mu s$ moves 93~percent of these atoms. Of the cloud as loaded it moves 47~percent after the same lowering and 14~percent when the lattice is switched off. Gray molasses and a delta kick have reached 1.1~$\mu K$ in a fiber \cite{Wang2022_L022058}, where the same pulse would move 54~percent. The lattice has to fall with the atoms while it is lowered. The difference of its two frequencies changes by 18~kHz per ms for this, which the modulators of a conveyor belt can give.
+
+The motion across the core limits the interferometer next. The two beams of the pulse have the profile of the mode, so that no pulse moves more than 76~percent of the atoms on orbits at 200~$\mu K$. The guide also becomes shallower. When one lattice beam goes out, the other one holds a quarter of the depth, and 54~percent of the atoms stay. Four times its power would hold them all.
+
+\section{A sensor of heating}\label{chapters:40_uses:a-sensor-of-heating}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/40_uses/images/fig3_sensing.pdf}
+  \caption{\pagefig{40.3}{fig:40.3}\textbf{The cloud as a sensor.} (a) The atoms to count for a change of $\langle n\rangle$ by 0.01 equal to the counting error. (b) The smallest rate of heating with $10^{4}$ atoms in each run, and the intensity noise of the lattice that it stands for.}
+\end{figure}
+
+After the cooling the atoms can wait in the lattice while its noise heats them. The heating shows as atoms above the ground level. In a cold cloud these are few, so that a small change stands out (Fig.~\ref{fig:40.3}a). The same change takes 380 times more atoms in the cloud as loaded.
+
+With $10^{4}$ atoms and a wait of 100~ms, one run resolves an intensity noise of $-133$~dB/Hz at 602~kHz, twice the axial frequency \cite{Gehm1998_3914}. A hundred runs reach $-143$~dB/Hz. For a lattice that shakes along the fiber, one run stands for $3\times10^{-15}$ m/Hz1/2 at 301~kHz. The atoms thus measure the noise of the guided light where they sit, which no detector outside the fiber does. The \hyperref[chapters:35_repeated_pulses]{thermometry} that counts every atom above the ground level reads this change without a model.
+
+\section{Rydberg excitation}\label{chapters:40_uses:rydberg-excitation}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/40_uses/images/fig4_rydberg.pdf}
+  \caption{\pagefig{40.4}{fig:40.4}\textbf{Rydberg levels in the fiber.} (a) The coherence of an excitation with photons of 780 and 480~nm from opposite ends, with the lattice off. (b) The blockade radius of two atoms in the level nS for a linewidth of 1~MHz, from the quantum defects of rubidium \cite{Li2003_052502}.}
+\end{figure}
+
+Photons interact strongly in a gas when one of them excites an atom to a Rydberg level and blocks the excitation of its neighbors. Cold Rydberg atoms have been observed in a hollow-core fiber \cite{Langbecker2017_R041402}. The lattice is off during the excitation, since its light repels these levels. The axial velocities then blur the phase that the two photons leave in the atoms.
+
+The coherence lasts 3.7~$\mu s$ in the cloud as loaded and 8.4~$\mu s$ after the cooling, with the lattice switched off. A slow lowering takes these times to 13 and 73~$\mu s$. At $n = 100$ the blockade radius is 20~$\mu m$, as large as the mode. The blocked spheres then form a single chain along the fiber.
+
+The optical depth within one sphere is still missing. A cloud of the optical depth 100 on a length of 1~cm has 0.3 within the diameter of a sphere at $n = 90$, and an interaction between single photons takes more than 1. It takes more atoms on each length. A smaller mode alone gives no more, since its lattice captures fewer atoms (\hyperref[docs:implementations:the-fiber]{implementations}).
+
+\section{Motional states}\label{chapters:40_uses:motional-states}
+
+Schrödinger cat states of the axial motion have been prepared with 15000 atoms in a fiber at once \cite{Leong2020_5295}. Such protocols start from the ground level, and every atom outside it is an error. This error is 69~percent in the cloud as loaded and 2.4~percent after the cooling. Ten cycles of Raman pulses bring it to 0.20~percent (\hyperref[chapters:37_best_scheme]{chapter 37}). The atoms that share a site limit it then, since their collisions heat (\hyperref[chapters:23_density]{chapter 23}).
+
+The \hyperref[chapters:39_circular_lattice]{memory} has a chapter of its own. \hyperref[docs:applications]{Applications} sets these numbers beside published experiments, and \hyperref[docs:implementations]{implementations} says what each way to build the setup takes.

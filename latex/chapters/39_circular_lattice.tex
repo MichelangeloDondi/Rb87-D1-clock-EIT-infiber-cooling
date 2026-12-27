@@ -1,0 +1,119 @@
+% written by tools/latex.py from chapters/39_circular_lattice/README.md
+
+\chapter{A lattice of circular light}\label{chapters:39_circular_lattice}
+
+A memory for light keeps a pulse as a superposition of two ground sublevels in every atom. The lattice shifts the two sublevels by different amounts, and the difference depends on the orbit of the atom. The atoms then lose their common phase within a millisecond, however cold they are along the fiber. In a lattice in free space circular light and a chosen field have removed this difference, and stored light had a lifetime of 0.4~s \cite{Dudin2010_R041805}. This chapter asks what the method gives in the fiber and whether the atoms still cool.
+
+Circular light and a field of 5.25~G remove the shift from the clock pair. In a uniform field a stored pulse then returns 90~percent of what comes back at once for 87~ms, against 0.41~ms in linear light. The gradient of the field along the cloud limits this time. In the cloud of this study coils can keep it small enough without a magnetic shield, and none of the cooling schemes needs one (\hyperref[chapters:39_circular_lattice:the-field-without-and-with-a-shield]{below}).
+
+The clock pair cools in this lattice as well, and slightly further. With the light of the EOM $\langle n\rangle$ falls from 0.016 to 0.014 in the field of the memory. One lattice and one field therefore serve the cooling and the storage. The same light gives the stretched pair of the D1 line the light shift that EIT cooling needs across the core, and its $\langle n\rangle$ falls from 0.0065 to 0.0034.
+
+\section{The light shift of the clock pair}\label{chapters:39_circular_lattice:the-light-shift-of-the-clock-pair}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/39_circular_lattice/images/fig1_shift.pdf}
+  \caption{\pagefig{39.1}{fig:39.1}\textbf{The light shift of the transition between the two sublevels of the clock pair.} (a) The shift on the axis of this lattice against the field, for linear light and for both senses of circular light. (b) The field at which it vanishes in $\sigma^{+}$ light, against the wavelength, for a lattice 30 recoil energies deep. The squares are measured \cite{Dudin2010_R041805,Chicireanu2011_063002}, and the circle is the lattice of this study, 180 times deeper.}
+\end{figure}
+
+The lattice shifts $|2,+1\rangle$ by 820~Hz more than $|1,-1\rangle$, out of 11~MHz. Most of this difference comes from the 6.8~GHz by which the transitions of $F = 2$ lie closer to the light than those of $F = 1$. The rest is a small change of the dipole elements by the hyperfine interaction (\hyperref[chapters:39_circular_lattice_appendix:b-the-light-shift-of-each-sublevel]{Appendix B}). Linear light has no wavelength at which the difference vanishes \cite{Chicireanu2011_063002}.
+
+Circular light shifts the sublevels as a magnetic field along the beam does, here by 0.17~G on the axis. It acts on the electron alone, whereas a real field acts on the nucleus as well. At the clock field the two parts of a real field cancel in the difference of the pair. The field of the light lacks the part of the nucleus, so that a shift remains, and in $\sigma^{+}$ light it has the opposite sign \cite{Chicireanu2011_063002}. At 3.23~G it leaves 36~percent of the shift.
+
+A field above 3.23~G completes the cancellation, since the pair then moves with any field to first order (Fig.~\ref{fig:39.1}a). At 5.25~G the shift on the axis is zero. The pair still changes by only 1.9~kHz/$G$ there, against 1400~kHz/$G$ for the stretched pair. Light of the other sense adds both shifts. The fields measured in two experiments agree with the model within 1.2~percent (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/39_circular_lattice/VALIDATION.md\#a-four-published-measurements}{validation}).
+
+\section{The storage of a light pulse}\label{chapters:39_circular_lattice:the-storage-of-a-light-pulse}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/39_circular_lattice/images/fig2_storage.pdf}
+  \caption{\pagefig{39.2}{fig:39.2}\textbf{The memory in the cooled cloud.} The light that comes back into the guided mode after a storage time, over that of a pulse returned at once. The atoms move on thermal orbits at 200~$\mu K$ across the core, in the axial ground level. The curves are smooth through the light of 8000 atoms. The thin line marks 90~percent. The circles are linear light with two echo pulses.}
+\end{figure}
+
+The two beams of the memory have the same profile, so that every atom stores the same amplitude. After the time $t$ the atom $j$ returns it with the profile $p$ of the mode at its place and with the phase $\varphi_j$ that the shift has given it on its orbit. The part of the pulse that comes back is
+\begin{equation}
+\mathcal{R}(t) = \frac{\left|\left\langle p(r_j(t)) e^{i\varphi_j(t)} \right\rangle\right|^2}{\left\langle p(r_j) \right\rangle^2}, \qquad \varphi_j(t) = \int_0^t \delta(r_j(t')) dt',
+\pageeq{39.1}{eq:39.1}
+\end{equation}
+
+\noindent with $\delta$ the shift of the pair at the distance $r_j$ from the axis and the mean over the atoms (\hyperref[chapters:39_circular_lattice_appendix:a-the-model-of-the-memory]{Appendix A}). It holds for two beams that run in the same direction, which the axial motion hardly disturbs. The part that comes back at once depends on the optical depth (\hyperref[chapters:23_density:the-optical-depth-of-the-cold-cloud]{chapter 23}).
+
+In linear light 90~percent come back up to 0.41~ms. The motion across the core sets this time, and the axial cooling does not change it. A cloud at 10~$\mu K$ across the core would keep the pulse for 4.8~ms. Circular light gives 1.1~ms at the clock field and 87~ms at 5.25~G with the hot orbits.
+
+Two echo pulses remove the shift as well. They exchange the two sublevels after a quarter and after three quarters of the storage time. The phases of both intervals then cancel, since an orbit keeps its mean shift. With pulses that transfer 99~percent, 94~percent of the light come back at every time up to 100~ms (circles in Fig.~\ref{fig:39.2}).
+
+These pulses act on every atom, whereas a stored photon is one excitation in the whole cloud. An error of 1~percent leaves about 200 of $10^{4}$ atoms in the sublevel from which the photon is read. A collision changes the orbit, so that the echo misses this atom. With one partner in its site an atom has about nine per second (\hyperref[chapters:23_density]{chapter 23}). Circular light needs no pulse and gives every orbit the same phase.
+
+Two beams from opposite ends write a grating of half a wavelength into the atoms, which their axial motion blurs. The cloud as loaded then returns 0.53 of the pulse and the cooled one 0.89. For this geometry the axial cooling is worth most.
+
+The stretched pair cools well but stores badly. With a field that differs by 0.1~mG along the cloud it holds 90~percent for only 0.29~ms. The clock pair is therefore the pair of the memory.
+
+\section{The tolerances of the memory}\label{chapters:39_circular_lattice:the-tolerances-of-the-memory}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/39_circular_lattice/images/fig3_tolerance.pdf}
+  \caption{\pagefig{39.3}{fig:39.3}\textbf{What the memory needs.} (a) The light shift of the clock pair against the depth at the atom, without a shift on the axis and at the field of the longest storage. The circles mark the largest shift, and the gray area is the distribution of the mean depth of the orbits. The time up to which 90~percent of the pulse come back (b) against the field, (c) against the circular part of the lattice light and (d) against the rms spread of the field along the cloud.}
+\end{figure}
+
+The light also shifts the pair in second order. The shift that vanishes on the axis is therefore $-3$~Hz at half the depth, and orbits of different depths collect different phases. A field lower by 22~mG moves the largest shift to 0.63 of the depth, close to the mean of the orbits (Fig.~\ref{fig:39.3}a). A small change of the depth then leaves the shift as it is, and the phases of the orbits differ least. After 100~ms 95~percent of the light come back, against 87~percent without this step, and the time grows to 142~ms.
+
+An error of 0.1~G leaves 19~ms (Fig.~\ref{fig:39.3}$b$). One percent more vector polarizability moves the best field by 0.06~G. The laboratory therefore searches it, with runs that read the pulse at once and after 50~ms by turns.
+
+The polarization need not be pure. With 90~percent of circular light and the field set again the pulse lasts for 109~ms (Fig.~\ref{fig:39.3}$c$).
+
+The spread of the field along the cloud limits the time next. With 1~mG rms it is 26~ms, and with 10~mG 2.9~ms (Fig.~\ref{fig:39.3}$d$). The lower field gains only where the spread is below 0.5~mG. What a laboratory reaches is the subject of the \hyperref[chapters:39_circular_lattice:the-field-without-and-with-a-shield]{last section}.
+
+\section{Cooling in circular light}\label{chapters:39_circular_lattice:cooling-in-circular-light}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/39_circular_lattice/images/fig4_cooling.pdf}
+  \caption{\pagefig{39.4}{fig:39.4}\textbf{The clock pair of the D2 line in linear and in circular lattice light.} $\langle n\rangle$ of the moving clouds from 200/30~$\mu K$ in pure cooling light, with the settings optimized for each point. (a) In the lattice of the study, at two fields. (b) With the EOM, against the power of the lattice. The field is 5.25~G in circular light. In linear light it is searched as well (\hyperref[chapters:28_lattice_map]{chapter 28}).}
+\end{figure}
+
+With the EOM $\langle n\rangle$ falls from 0.015 in linear to 0.014 in $\sigma^{+}$ lattice light at the field of the memory. An AOM for each tone gives 0.013 and 0.010. At the clock field the values differ from these by less than 10~percent (Fig.~\ref{fig:39.4}a).
+
+Two things distinguish the two lattices. Circular light adds vector light shifts, and linear light couples sublevels of $5P_{3}/_{2}$ that differ by two units of $m$ (\hyperref[chapters:39_circular_lattice_appendix:b-the-light-shift-of-each-sublevel]{Appendix B}). Without the vector shifts the estimate for the EOM in circular light is 0.013, against 0.012 with them and 0.014 in linear light. The coupling in linear light is therefore the reason.
+
+This coupling grows with the depth of the lattice, and so does the gain (Fig.~\ref{fig:39.4}$b$). At 2~W per beam $\langle n\rangle$ is 0.015 in linear and 0.0083 in circular light. A lattice this deep holds almost every atom of the cloud.
+
+\section{What it takes}\label{chapters:39_circular_lattice:what-it-takes}
+
+Both lattice fields have to turn in the same sense about the axis of the fiber, $\sigma^{+}$ for the clock pair. The standing wave then keeps its full contrast. A half-wave and a quarter-wave plate in each arm of the lattice make this light. They stand before the dichroic mirror that joins the arm with the cooling light, and they also undo the phase that this mirror adds between two polarizations. The cooling light keeps its own plates. An error of their angles changes the shift in second order only. A spectrum of the transition $|1,+1\rangle \to |2,+1\rangle$ reads the circular part in the core, since the line moves by 2.3~kHz for each percent of it.
+
+The direction of the field decides which sense is the right one. If the memory is worse than in linear light, the current in the coils has to be reversed. The clock pair cools in either direction once probe and control exchange their polarizations.
+
+\section{The stretched pair in circular light}\label{chapters:39_circular_lattice:the-stretched-pair-in-circular-light}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/39_circular_lattice/images/fig5_stretched.pdf}
+  \caption{\pagefig{39.5}{fig:39.5}\textbf{The stretched pair in circular lattice light.} (a) The estimate of $\langle n\rangle$ against the circular part of the lattice light, with every setting optimized for each point, in a field of 50~G. (b) The offset of the dark resonance on the $D_{1}$ line with one laser, as the search finds it and from Eq.~\eqref{eq:34.2}. (c) The moving clouds of the same light in linear and in circular lattice light, optimized for each condition.}
+\end{figure}
+
+Circular light moves the two sublevels of the stretched pair apart, by 230~kHz on the axis. This shift falls with the intensity of the lattice across the core. With a shift $S$ of this form the narrow resonance follows the red sideband, Eq.~\eqref{eq:34.2} of \hyperref[chapters:34_cooling_channels:a-tone-that-shifts-the-two-sublevels]{chapter 34}.
+
+In linear light the search fulfills Eq.~\eqref{eq:34.2} with $S$ close to zero. It sets the tones $-0.43$ $\omega_z$ from the dark resonance (Fig.~\ref{fig:39.5}$b$), so that the atoms absorb on the carrier. In circular light $S$ is 0.77 $\omega_z$ and the offset 0.21 $\omega_z$. The estimate falls from 0.0048 to 0.0021, and a circular part of 0.4 already gives 0.0029.
+
+The moving cloud ends at 0.0034 with one laser, against 0.0065 in linear lattice light (Fig.~\ref{fig:39.5}$c$). With an AOM for each tone it ends at 0.0026, and at 0.0030 and 0.0070 for extinction ratios of 20 and 10~dB. With the EOM and 10~dB the two values are 0.0098 and 0.024. With 14 partners in a site they are 0.025 and 0.043. The Raman pulses end at 0.026 there (\hyperref[chapters:37_best_scheme:several-atoms-in-a-site]{chapter 37}). The estimate rises by half for an error of 7~mG in the field, or of 4~percent in the power of the lattice.
+
+The pair $|1,+1\rangle$, $|2,+1\rangle$ takes $\sigma^{-}$ light. In $\sigma^{+}$ light the shift has the wrong sign. Eq.~\eqref{eq:34.2} then asks for offsets below $-0.5$ $\omega_z$, and the search stays above them (Fig.~\ref{fig:39.5}$b$). With a circular part of 0.4 the clouds end at 0.0049 in the right sense and at 0.017 in the wrong one, each in the light searched for it. Turning the wave plates of the lattice can thus test Eq.~\eqref{eq:34.2}.
+
+On the $D_{2}$ line the level $F' = 3$ supplies a large part of the shift. Circular light lowers $\langle n\rangle$ with one laser from 0.0073 to 0.0053. With independent tones it changes $\langle n\rangle$ from 0.0052 to 0.0077.
+
+\section{The field without and with a shield}\label{chapters:39_circular_lattice:the-field-without-and-with-a-shield}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/39_circular_lattice/images/fig6_shield.pdf}
+  \caption{\pagefig{39.6}{fig:39.6}\textbf{What needs a magnetic shield.} (a) $\langle n\rangle$ of the moving clouds in pure light on the $D_{2}$ line against an error of the field along the fiber. (b) The time up to which 90~percent of a stored pulse come back against the gradient of the field, for clouds of three rms lengths. The gray areas are measured fields, without a shield \cite{Dudin2010_R041805,al2022,Smith2011_205002,Xin2019_163901,Robertson2017_053622} and in one \cite{Farolfi2019_115114,Wodey2020_035117}.}
+\end{figure}
+
+The cooling needs the same field in every run. The clock pair and the Raman pulses on $|1,0\rangle$ bear an error of 1~G. For the stretched pair $\langle n\rangle$ doubles at 11~mG and for the pulses on $|1,-1\rangle$ at 27~mG (Fig.~\ref{fig:39.6}a). A laboratory without a shield measured 0.5~mG rms from the power line and jumps of about 10~mG from the activity around it \cite{al2022}. Field probes with feedback to coils held the field within 0.5~mG there. The cooling therefore needs no shield. The stretched pair needs this feedback, and at its field of 50~G a current stable to $2\times10^{-4}$.
+
+The memory needs the same field along the cloud. A change that all atoms share turns only the phase of the returned light. In a hollow-core fiber the field differed by 11~mG over 5~mm, mostly from magnetic parts of the fiber holder \cite{Xin2019_163901}. This gradient leaves 12~ms in the cloud of this study, 1.1~mm long (rms). A lattice in free space had about 1.5~mG/cm in the ambient field of its laboratory \cite{Dudin2010_R041805}. The same cloud then keeps the pulse for 110~ms (Fig.~\ref{fig:39.6}$b$). Without a shield a short cloud thus needs a holder without magnetic parts and a pair of gradient coils.
+
+An efficient memory needs an optical depth of 100 and with it a cloud of centimeters (\hyperref[chapters:23_density:the-optical-depth-of-the-cold-cloud]{chapter 23}). For 10~mm rms length 1~mG/cm leaves 27~ms. More time takes a shield, in which the gradient can be 1000 times smaller \cite{Wodey2020_035117}. The coils of the bias field then set the limit. A Helmholtz pair of 10~cm radius spreads 5.25~G by 5.3~mG rms over this cloud, and one of 20~cm radius by 0.36~mG. Microwave pulses that exchange both sublevels also undo a constant spread. With them a memory in a fiber has stored light for more than 50~ms \cite{Leong2020_033320}.
+
+The \hyperref[chapters:39_circular_lattice_appendix]{appendix} gives the model, and the \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/39_circular_lattice/VALIDATION.md}{validation} compares it with four published measurements.

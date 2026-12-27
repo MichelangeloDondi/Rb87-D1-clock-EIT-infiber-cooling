@@ -1,0 +1,121 @@
+% written by tools/latex.py from chapters/45_lattice_light/README.md
+
+\chapter{Raman pulses with the light of the lattice}\label{chapters:45_lattice_light}
+
+The Raman pulses of \hyperref[chapters:41_sequences:pulses-from-a-second-laser]{chapter 41} take a second laser near the D2 line. The lattice already sends strong light through the same core. This chapter lets it drive the pulses, together with a second beam at 1064~nm that shares its path. The same sweeps read the axial levels and cool them. A microwave can replace the second beam when the polarizations of the lattice are turned.
+
+With 30~mW in the core one sweep moves 22~percent of the atoms in $n = 1$ to the other hyperfine level. Of those in $n = 0$ it moves fewer than 0.01~percent. A measurement with $10^{5}$ atoms then gives the share of the excited atoms within 7~percent. For the microwave this uncertainty is 6~percent, and for the train of \hyperref[chapters:35_repeated_pulses]{chapter 35} near the D2 line 4~percent.
+
+\section{Two pairs of photons}\label{chapters:45_lattice_light:two-pairs-of-photons}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/45_lattice_light/images/fig1_pairs.pdf}
+  \caption{\pagefig{45.1}{fig:45.1}\textbf{The Raman transition in the lattice light.} (a) The second beam forms a pair with each of the two lattice beams. The pair of opposite directions transfers two photon momenta and changes the axial level. A red sideband lowers $n$ by one. (b) The strength of the first sideband at the distance from the axis where the lattice has a given depth, for the light and for a microwave.}
+\end{figure}
+
+Far from the $D$ lines only the vector part of the light shift joins the two hyperfine levels of the ground state. It acts as a magnetic field along the beams. At 1064~nm it is $\kappa = 0.021$ times the scalar part that makes the trap. Two beams of crossed linear polarizations let it oscillate at the difference of their frequencies. A second beam with one line 6.8~GHz from the lattice therefore drives $|1,-1\rangle \to |2,-1\rangle$ at the Rabi frequency
+\begin{equation}
+\Omega_\mathrm{R} = 2 \kappa \frac{\sqrt{U_1 U_2}}{\hbar} \langle 2, -1 | 2 S_z | 1, -1 \rangle = \sqrt{3} \kappa \frac{\sqrt{U_1 U_2}}{\hbar},
+\pageeq{45.1}{eq:45.1}
+\end{equation}
+
+\noindent with $U_{1}$ and $U_{2}$ the light shifts by one lattice beam and by that line. For 10~mW in the line this is 14~kHz, and for 100~mW 45~kHz.
+
+The atoms sit where the two lattice beams are in phase. The second beam pairs with both of them, and the coupling is the sum
+\begin{equation}
+\hbar \Omega_\mathrm{R} \left(1 + e^{2 i k_\mathrm{t} z}\right) / 2.
+\pageeq{45.2}{eq:45.2}
+\end{equation}
+
+The first term leaves the axial level as it is and doubles the strength of the carrier. The second term drives the sidebands. With the harmonic length $z_{0}$ of the site the transition $n \to n$ $-$ 1 has the strength 2ktz$_{0} \surd n$ $\Omega_R = 0.16 \surd n$ $\Omega_R$. It falls with the distance from the axis nearly as the depth does (Fig.~\ref{fig:45.1}$b$).
+
+\section{One sweep over the red sidebands}\label{chapters:45_lattice_light:one-sweep-over-the-red-sidebands}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/45_lattice_light/images/fig2_sweeps.pdf}
+  \caption{\pagefig{45.2}{fig:45.2}\textbf{The atoms that one sweep moves} from $|1,-1\rangle$ to $|2,-1\rangle$. (a) From each axial level against the power in the resonant line of the second beam, for sweeps of 2~ms and of 1~ms. (b) From $n = 1$ against an error of the frequency, for 10~mW, 2~ms and three initial temperatures. The lines join the computed points.}
+\end{figure}
+
+An atom on a wide orbit sees a shallower lattice, and its axial frequency falls from 301~kHz on the axis to less than 150~kHz. One sweep of the frequency from 345 to 145~kHz below the carrier passes the sidebands of nearly all the atoms. Its strength stays constant but for smooth edges. A pulse with the shape of a bell and the same peak moves only 12~percent of the atoms in $n = 1$.
+
+A sweep of 2~ms with 10~mW moves 22~percent of $n = 1$ and 33~percent of $n = 2$ (Fig.~\ref{fig:45.2}a). The atoms of $n = 0$ have no red sideband, and fewer than 0.01~percent of them arrive in $F = 2$. The smooth edges of the sweep keep its spectrum away from the carrier.
+
+The sweep is wide against the usual errors. A change of the field by 29~mG moves the line by 40~kHz. The ratio of the counts on both sides of the carrier then changes by at most 6~percent (Fig.~\ref{fig:45.2}$b$). A cloud loaded at 100/15~$\mu K$ or at 400/60~$\mu K$ in place of 200/30~$\mu K$ gives 26 and 21~percent of $n = 1$.
+
+\section{The reading}\label{chapters:45_lattice_light:the-reading}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/45_lattice_light/images/fig3_reading.pdf}
+  \caption{\pagefig{45.3}{fig:45.3}\textbf{The measurement.} (a) The atoms that a pulse of 0.5~ms with a fixed frequency moves, before and after the cooling. (b) The relative uncertainty of the share P($n$ $\geq$ 1) of the excited atoms against the number of atoms, for the design to build now with P($n$ $\geq$ 1) = 0.024.}
+\end{figure}
+
+After the cooling the red sidebands nearly vanish from the spectrum, while the blue ones stay (Fig.~\ref{fig:45.3}a). The measurement compares the two sides. The same sweep above the carrier moves the atoms of $n = 0$ to $n = 1$ with the strength of the red transition $n = 1$ $\to$ 0. Its count therefore gives the share of the atoms that one sweep reaches, without a model.
+
+The uncertainty joins the counting of three kinds of runs, on the red sidebands, on the blue ones and far from every line (Fig.~\ref{fig:45.3}$b$). It also holds an offset of the frequency by 20~kHz and leaves out the noise of the camera, as in \hyperref[chapters:43_claims:two-readings-of-one-cloud]{chapter 43}. Up to $10^{6}$ atoms the counts of the few excited atoms set the limit. The train counts four times as many of them.
+
+\section{Cooling with the same beam}\label{chapters:45_lattice_light:cooling-with-the-same-beam}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/45_lattice_light/images/fig4_cooling.pdf}
+  \caption{\pagefig{45.4}{fig:45.4}\textbf{Cooling by sweeps of the lattice light} on $|1,0\rangle \to |2,0\rangle$, with pumping light near the D2 line between them. (a) $\langle n\rangle$ against the time at 20~dB, for four powers in the resonant line. (b) $\langle n\rangle$ after 20~ms against the power for three purities of the pumping light. The open squares hold a lattice that heats by 28 quanta per second.}
+\end{figure}
+
+The sweeps cool when pumping light returns the atoms to $F = 1$ after each of them. A linearly polarized pump leaves $|1,0\rangle$ dark, as for the pulses near the D2 line. A sweep has to pass the whole range of axial frequencies and lasts between 0.12 and 0.4~ms. The cooling is therefore slower than that by the pulses near the D2 line, which last 18~$\mu s$.
+
+With 100~mW in the line $\langle n\rangle$ falls to 0.12 after 10~ms and to 0.013 after 20~ms at 20~dB (Fig.~\ref{fig:45.4}a). Light of 10~dB gives 0.017 after 20~ms. The transition between two sublevels with $m = 0$ forgives the impurity here as well.
+
+More power does not cool faster, since the time of a sweep and the pumping set the pace. After 20~ms the sweeps at 100~mW have passed the 0.023 that the EIT cooling of the clock pair reaches at 20~dB in 10~ms.
+
+The heating of the lattice adds to these values. In a conveyor belt for single atoms the relative phase of the two beams heated at 0.4~mK/$s$ \cite{Alt2003_033403}, which is 28 quanta per second here. After 20~ms it would add 0.014 at 100~mW and 0.10 at 20~mW (Fig.~\ref{fig:45.4}$b$). The EIT cooling removes a quantum sooner, and the same heating adds 0.0035 to it. The lattice light is therefore first of all the light for the reading. With enough power it also cools.
+
+\section{A microwave between displaced sites}\label{chapters:45_lattice_light:a-microwave-between-displaced-sites}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/45_lattice_light/images/fig5_microwave.pdf}
+  \caption{\pagefig{45.5}{fig:45.5}\textbf{A microwave in place of the second beam.} (a) The intensity and the circular part of the lattice light between two beams with polarizations at 45$^\circ$. (b) The atoms that one sweep on $|1,-1\rangle \to |2,-2\rangle$ moves against the Rabi frequency of the microwave. (c) $\langle n\rangle$ after EIT cooling against the angle, for both pairs on the D2 line in pure light. The lines are fits that grow with the square of the displacement.}
+\end{figure}
+
+A microwave has a wavelength of 44~mm and no momentum to give. It still changes the axial level when the two sublevels have their sites at different places, which has cooled cesium atoms in a free lattice \cite{Forster2009_233001}. With an angle $\theta$ between the linear polarizations of the two lattice beams the light is circular between the maxima of the intensity (Fig.~\ref{fig:45.5}a). The vector light shift then moves the site of $|F, m\rangle$ by
+\begin{equation}
+\delta z = \frac{\kappa g_F m_F \tan \theta}{2 k_\mathrm{t}},
+\pageeq{45.3}{eq:45.3}
+\end{equation}
+
+\noindent at every distance from the axis alike. At 45$^\circ$ the sites of $|1,-1\rangle$ and $|2,-2\rangle$ stand 2.7~nm apart, and the first sideband has 9~percent of the strength of the carrier.
+
+A sweep of 1~ms at a Rabi frequency of 33~kHz moves 27~percent of $n = 1$ (Fig.~\ref{fig:45.5}$b$). This needs a microwave field of about 27~mG at the atoms. The strength at the end of a fiber depends on the metal around it and has to be measured there. A wave plate in one lattice beam sets the angle.
+
+The turned lattice also changes the EIT cooling, since the probe and the control then act between displaced sites. The clock pair ends at 0.019 at 45$^\circ$ in place of 0.016, and the stretched pair at 0.0080 in place of 0.0069 (Fig.~\ref{fig:45.5}$c$).
+
+\section{The place of the modulator}\label{chapters:45_lattice_light:the-place-of-the-modulator}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/45_lattice_light/images/fig6_modulator.pdf}
+  \caption{\pagefig{45.6}{fig:45.6}\textbf{A modulator in the second beam or in a lattice beam.} (a) The power in each line of a phase-modulated beam for two modulation indices. (b) The atoms of $n = 1$ that one sweep of 2~ms moves with 30~mW of modulated light, against the phase between the two polarizations of the lattice beam. The dashed line is the second beam.}
+\end{figure}
+
+A phase modulator at 6.8~GHz makes the resonant line. An index of 1.84 puts the largest possible share of the power, 34~percent, into each first sideband (Fig.~\ref{fig:45.6}a). The carrier then keeps 10~percent. An index of 2.405 empties the carrier and leaves 27~percent in each first sideband.
+
+The second beam has another frequency than the lattice, for example by 110~MHz. Only one of its first sidebands then meets the resonance. The patterns that all its lines form with the lattice light move at 58 m/$s$ or faster, and the atoms see their mean. The carrier can stay, and 1.84 gives the strongest pulses.
+
+The modulator can also stand in a lattice beam, where a part of the light with the crossed polarization passes it. Both first sidebands are then resonant and give opposite momenta. With the phase $\varphi$ between the two polarizations their couplings add to
+\begin{equation}
+\hbar \Omega_\mathrm{R} \left[\cos \varphi + \cos(2 k_\mathrm{t} z + \varphi)\right],
+\pageeq{45.4}{eq:45.4}
+\end{equation}
+
+\noindent which replaces Eq.~\eqref{eq:45.2}. At $\varphi = 0$ the red sideband is forbidden and only the carrier is driven. At 90$^\circ$ the carrier vanishes, and the sideband is twice as strong as with the second beam. One sweep then moves 44~percent of $n = 1$ (Fig.~\ref{fig:45.6}$b$).
+
+Below 34 degrees the second beam moves more atoms. The paths of the two polarizations therefore need a lock. This place also takes the index of 2.405, because a carrier with the crossed polarization would make the light of the trap elliptical.
+
+\section{The three ways compared}\label{chapters:45_lattice_light:the-three-ways-compared}
+
+The pulses near the D2 line are fast and take 0.2~mW in each beam, with a laser of their own. The lattice light needs no further laser, since a modulator at 6.8~GHz makes the second beam from a part of the lattice light. Its pulses are slower and take 100 times more power. A microwave takes no light at all and asks for a source, an antenna and turned polarizations.
+
+All three read the same quantity with different errors. Two of them in one apparatus test each other, as the train and the velocities do in \hyperref[chapters:43_claims:two-readings-of-one-cloud]{chapter 43}.

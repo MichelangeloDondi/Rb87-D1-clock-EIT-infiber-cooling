@@ -1,0 +1,109 @@
+% written by tools/latex.py from docs/MODEL.md
+
+\chapter{The model}\label{docs:model}
+
+This page states the model that gives $\langle n\rangle$ of a moving cloud, from the light to the mean over the atoms. Every step names the chapter that derives it and the function that computes it. Chapters 1 to 10 build the model up one effect at a time, and the clouds from \hyperref[chapters:14_polarization]{chapter 14} on use it as it stands here.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/model.pdf}
+  \caption{\pagefig{1}{fig:docs:model:1}\textbf{The five steps of the model,} each with its equation and its files in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/README.md}{\texttt{core/\allowbreak{}}}.}
+\end{figure}
+
+\section{The light}\label{docs:model:the-light}
+
+One laser of frequency $\nu_L$ passes an electro-optic modulator (EOM) with the drive frequency $f_{\mathrm{EOM}}$ and the index $\beta$. The light leaves the fiber, passes an acousto-optic modulator (AOM) twice and returns with the shift $f_A$. The atoms see the lines of the modulator from both sides (\hyperref[chapters:04_eom_aom_appendix:a-phase-modulator-sidebands]{Appendix 4A}),
+\begin{equation}
+\nu_n^\mathrm{f} = \nu_L + n f_\mathrm{EOM}, \quad P_n^\mathrm{f} = J_n^2(\beta)P, \qquad \nu_n^\mathrm{b} = \nu_L + f_A + n f_\mathrm{EOM}, \quad P_n^\mathrm{b} = R J_n^2(\beta)P,
+\pageeq{1}{eq:docs:model:1}
+\end{equation}
+
+\noindent with $P$ the forward power in the core and $R$ the returned fraction. A second drive adds its own lines. The forward beam is $\sigma^{-}$ light along +$z$ and the returned beam $\sigma^{+}$ light along $- z$. Every tone has the profile of the guided mode, so that its amplitude at the distance $r$ from the axis is
+\begin{equation}
+E_0(r) = \left[\frac{2P}{\varepsilon_0 c \pi a_c^2 J_1^2(j_{01})}\right]^{1/2} p(r)^{1/2}, \qquad p(r) = J_0^2\left(\frac{j_{01}r}{a_c}\right).
+\pageeq{2}{eq:docs:model:2}
+\end{equation}
+
+A beam with the extinction ratio $X$ also has the other circular component, with $10^{-X/10}$ of the power and a phase that the angle of its ellipse sets (\hyperref[chapters:14_polarization_appendix:a-one-tone-with-two-circular-components]{Appendix 14A}). The functions are \texttt{rabi\_\allowbreak{}MHz} and \texttt{profile} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/trap.py}{\texttt{core/\allowbreak{}trap.\allowbreak{}py}}. \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/pumping.py}{\texttt{core/\allowbreak{}pumping.\allowbreak{}py}} builds the tones of the modulators, and \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/free.py}{\texttt{core/\allowbreak{}free.\allowbreak{}py}} those with a frequency and a power of their own.
+
+\section{The atom}\label{docs:model:the-atom}
+
+The sublevels $|g\rangle$ and $|e\rangle$ are the eigenstates of the hyperfine, Zeeman and Stark terms together (\hyperref[theory:d1_line:t15-hyperfine-structure-and-zeeman-sublevels]{Sect.~\ref{theory:d1_line:t15-hyperfine-structure-and-zeeman-sublevels}}, \hyperref[chapters:11_d2_line_appendix:a-the-hamiltonian-of-5p]{Appendix 11A}),
+\begin{equation}
+H_\mathrm{atom} = A \mathbf{I}\cdot\mathbf{J} + B_\mathrm{hfs}Q + \mu_B B\left(g_J J_z + g_I I_z\right) - \frac{U p(r)}{\alpha_g}\left[\alpha_0 + \alpha_2\frac{3J_x^2 - J(J + 1)}{J(2J - 1)}\right],
+\pageeq{3}{eq:docs:model:3}
+\end{equation}
+
+\noindent with $U$ the depth of the lattice on the axis, $\alpha_g$ the polarizability of the ground level and $x$ the polarization of the lattice. The quadrupole term $B_{\mathrm{hfs}}$ and the tensor term $\alpha_{2}$ exist for $5P_{3}/_{2}$ alone. A tone of polarization $q$ drives every transition $g \to e$ with
+\begin{equation}
+\Omega_{ge} = \frac{\langle J\Vert er\Vert J'\rangle E_0}{\hbar}A_q[e, g], \qquad A_q[e, g] = \frac{\langle e|d_q|g\rangle}{\langle J\Vert er\Vert J'\rangle}.
+\pageeq{4}{eq:docs:model:4}
+\end{equation}
+
+\texttt{hamiltonian} and \texttt{hamiltonian\_\allowbreak{}d2} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/structure.py}{\texttt{core/\allowbreak{}structure.\allowbreak{}py}} hold Eq.~\eqref{eq:docs:model:3}, and \texttt{eigenstates} diagonalizes it. The polarizabilities are sums over states in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/polarizability.py}{\texttt{core/\allowbreak{}polarizability.\allowbreak{}py}}. A field tilted from the fiber mixes the polarizations of the tones (\hyperref[chapters:17_stretched_pair]{chapter 17}).
+
+\section{The lattice site}\label{docs:model:the-lattice-site}
+
+Along the fiber the atom moves in one site of the standing wave (\hyperref[chapters:02_lattice_motion_appendix:a-site-spectrum]{Appendix 2A}),
+\begin{equation}
+H_z = \frac{p_z^2}{2m} + U p(r)\sin^2(k_t z), \qquad H_z|n\rangle = E_n(r)|n\rangle.
+\pageeq{5}{eq:docs:model:5}
+\end{equation}
+
+A photon whose wave vector has the projection ku on the axis changes the level through $\langle n'|e^{ikuz}|n\rangle$. These matrix elements are computed on a grid, without an expansion in the Lamb--Dicke parameter. The function is \texttt{Lattice} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/motion.py}{\texttt{core/\allowbreak{}motion.\allowbreak{}py}}.
+
+\section{The master equation}\label{docs:model:the-master-equation}
+
+The density matrix $\rho$ holds the ground and the excited sublevels with the axial levels. It obeys
+\begin{equation}
+\dot\rho = -\frac{i}{\hbar}[H, \rho] + \sum_j\left(L_j\rho L_j^\dagger - \tfrac{1}{2}\left\{L_j^\dagger L_j, \rho\right\}\right).
+\pageeq{6}{eq:docs:model:6}
+\end{equation}
+
+The probe acts on every sublevel of its ground level and the control on every sublevel of the other one. Both stand in $H$ with the recoil of the absorbed photon, in the frame that rotates with them. The other tones are weaker or far from resonance. They are eliminated, and each acts through a matrix $S$ of light shifts and a matrix $K$ of decay rates between the ground sublevels that it links (\hyperref[chapters:14_polarization_appendix:c-the-coherent-model]{Appendix 14C}),
+\begin{equation}
+S_{gg'} = \tfrac{1}{4}\left(\Omega_g^* c_{g'} + c_g^*\Omega_{g'}\right), \qquad K_{gg'} = \Gamma c_g^* c_{g'}, \qquad c_g = \frac{\Omega_g/2}{D_g + i\Gamma_g/2},
+\pageeq{7}{eq:docs:model:7}
+\end{equation}
+
+\noindent with $D_g$ the detuning of the transition out of $g$ and $\Gamma_g$ its saturated width. The jumps $L_j$ are the decays into each ground sublevel by a photon of polarization $q'$. The photon leaves with the projection $u$ of its direction on the axis and gives the recoil $e^{-ikuz}$. The distribution of $u$ is 3(1 + $u^{2}$)/8 for $\sigma$ light and 3(1 $-$ $u^{2}$)/4 for $\pi$ light. On the D2 line the paths through different excited levels interfere. \texttt{CoherentModel} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/d1.py}{\texttt{core/\allowbreak{}d1.\allowbreak{}py}} builds Eqs.~\eqref{eq:docs:model:6} and \eqref{eq:docs:model:7}. It refuses light in which two eliminated tones come near a two-photon resonance with a coupling that would matter.
+
+\section{The moving atom}\label{docs:model:the-moving-atom}
+
+A cloud has too many atoms and distances for Eq.~\eqref{eq:docs:model:6} as it stands. Each atom is therefore followed as a wave function $\psi$ of its internal state and its axial motion (\hyperref[chapters:10_trajectories_appendix:a-unraveling-of-the-block-generator]{Appendix 10A}). Between two photons
+\begin{equation}
+\psi(t) = e^{-i(H/\hbar - iK/2)t}\psi(0), \qquad K = \sum_j L_j^\dagger L_j,
+\pageeq{8}{eq:docs:model:8}
+\end{equation}
+
+\noindent and a photon comes at the rate $\langle \psi|K|\psi\rangle/\langle \psi|\psi\rangle$ and replaces $\psi$ by $L_j \psi$. The mean over many wave functions is the density matrix of Eq.~\eqref{eq:docs:model:6}. Across the core the atom moves on a classical orbit in the potential $V(r)$ = U[1 $-$ $p(r)$] (\hyperref[chapters:10_trajectories_appendix:b-radial-motion-and-transverse-recoil]{Appendix 10B}),
+\begin{equation}
+m\ddot{\mathbf{r}} = -\nabla V(r)\left[1 - \langle\psi|\sin^2(k_t z)|\psi\rangle\right], \qquad \Delta v = \frac{\hbar k}{m}\left(1 - u^2\right)^{1/2} \text{ for each photon},
+\pageeq{9}{eq:docs:model:9}
+\end{equation}
+
+\noindent and in every step of 2~$\mu s$ it has the light and the lattice of its present distance from the axis. An atom is lost at the wall of the core, or when a recoil lifts it above the bound levels. \texttt{follow} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/trajectories.py}{\texttt{core/\allowbreak{}trajectories.\allowbreak{}py}} solves Eqs.~\eqref{eq:docs:model:8} and \eqref{eq:docs:model:9}.
+
+\section{The cloud}\label{docs:model:the-cloud}
+
+Every atom starts in one sublevel, $|1,-1\rangle$ for the clock pair. Its axial level and its orbit follow from the two initial temperatures (\hyperref[chapters:09_radial_motion_appendix:b-thermal-orbits]{Appendix 9B}),
+\begin{equation}
+P(n) \propto e^{-E_n/k_BT_z}, \qquad P(E, L) \propto e^{-E/k_BT_r}T_r(E, L),
+\pageeq{10}{eq:docs:model:10}
+\end{equation}
+
+\noindent with $E$ the radial energy, $L$ the angular momentum and $T_r$($E$, $L$) the period of the orbit. The orbits stay within the radius at which the depth has fallen to a tenth. $\langle n\rangle$ is the mean over the atoms still trapped, and its error follows from their scatter (\hyperref[chapters:10_trajectories_appendix:d-statistics]{Appendix 10D}). \texttt{thermal\_\allowbreak{}orbits} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/orbits.py}{\texttt{core/\allowbreak{}orbits.\allowbreak{}py}} gives the orbits, and \texttt{evaluate} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/ensemble.py}{\texttt{core/\allowbreak{}ensemble.\allowbreak{}py}} follows the cloud.
+
+\section{The settings of the light}\label{docs:model:the-settings-of-the-light}
+
+A search looks for the lowest $\langle n\rangle$ between 7 and 10~ms. Its coordinates are the detuning $\Delta$ of the control, the ratio $\Omega_p/\Omega_c$ and the two-photon detuning $\delta_{\mathrm{eff}}$. The power of the control follows from the offset $\varepsilon$ of the narrow resonance from the red sideband,
+\begin{equation}
+\frac{\left(\Delta^2 + \Omega^2\right)^{1/2} - \Delta}{2} = \omega_z + \delta_\mathrm{eff} + \varepsilon,
+\pageeq{11}{eq:docs:model:11}
+\end{equation}
+
+\noindent with the settings of the other tones and the field beside them. Thousands of settings are compared with an estimate that takes a second. It solves a rate equation for the axial levels, with rates from Eq.~\eqref{eq:docs:model:6} in second order of the recoil and averaged over the orbit of each atom (\hyperref[chapters:32_free_tones_appendix:a-the-estimate]{Appendix 32A}). The moving clouds then give the value at the settings found. \texttt{Estimate} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/level_rates.py}{\texttt{core/\allowbreak{}level\_\allowbreak{}rates.\allowbreak{}py}} and \texttt{search} in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/optima.py}{\texttt{core/\allowbreak{}optima.\allowbreak{}py}} do this for every configuration that the study compares.
+
+\section{What the model leaves out}\label{docs:model:what-the-model-leaves-out}
+
+The motion across the core is classical and is not cooled. The excited atom moves in the potential of the ground state, and one atom does not absorb the light of another. The light, the field and the lattice have no noise unless a chapter adds it. \hyperref[docs:limitations]{Limitations} gives the weight of each approximation, and \hyperref[docs:testing:second-programs-and-published-experiments]{the tests} compare the model with second programs and with experiments.

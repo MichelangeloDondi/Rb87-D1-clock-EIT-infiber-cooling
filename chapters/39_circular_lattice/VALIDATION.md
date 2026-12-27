@@ -1,7 +1,7 @@
 # Chapter 39 validation
 
 <!-- begin nav -->
-[← 38. Light that changes during the cooling](../38_changing_light/README.md) · [39. A lattice of circular light](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [40. Uses of the cooled cloud →](../40_uses/README.md)
+[← 38. Light that changes during the cooling](../38_changing_light/README.md) · [39. A lattice of circular light](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [40. Uses of the cooled cloud →](../40_uses/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

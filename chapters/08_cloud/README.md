@@ -1,7 +1,7 @@
 # 8. Frozen three-dimensional cloud
 
 <!-- begin nav -->
-[← 7. F′ = 1 interference](../07_f1_interference/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [9. Radial motion →](../09_radial_motion/README.md)
+[← 7. F′ = 1 interference](../07_f1_interference/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [9. Radial motion →](../09_radial_motion/README.md)
 <!-- end nav -->
 
 Up to chapter 7 every atom sits on the fiber axis. This chapter spreads the atoms of the thermal cloud across the core. Each atom moves along the axis in its lattice site, where its motion is quantized. It also moves across the core in the radial potential of the site. Here the radial motion is frozen. Each atom stays at its distance r from the fiber axis for the whole cooling, and [chapter 9](../09_radial_motion/README.md) lets it move along its radial orbit. An atom at the distance r sees the LP01 intensity profile p(r) in every beam. It sees a shallower lattice site and weaker cooling beams, while the tones keep the frequencies set on the axis. Optimized for the cloud, the detuning Δ/2π of the control falls from <!--v:Delta_prev-->45.4<!--/v--> to <!--v:Delta-->32.4<!--/v--> MHz. The probe ratio Ω_p/Ω_c rises from <!--v:ratio_prev-->0.0689<!--/v--> to <!--v:ratio-->0.252<!--/v-->. With these settings the narrow resonance meets the red sideband away from the axis, where most atoms are (Table 8.1). In the experiment the powers, the field and the laser and modulator frequencies are common to all atoms of the cloud.

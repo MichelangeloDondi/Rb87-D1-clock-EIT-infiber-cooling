@@ -26,6 +26,18 @@ report("at an antinode the two pairs give 1 + exp(-2 k^2 z0^2) on the carrier an
        "%.4f and %.4f against %.4f and %.4f" % (m[0, 0], m[0, 1], *want))
 
 
+def beaten(z, phase, beta=2.405, steps=256):
+    """the part at the frequency of the modulator of the vector light shift of a lattice whose beam from below carries modulated light with the crossed polarization, from the fields themselves (z in units of 1/k)"""
+    t = 2 * np.pi * np.arange(steps) / steps
+    x, y = 2 * np.cos(z), np.exp(1j * (z + phase + beta * np.sin(t)))
+    return 2 * np.mean(np.imag(np.conj(x) * y) * np.sin(t))
+
+
+from scipy.special import jv                                  # noqa: E402
+gaps = [abs(beaten(z, f) - 2 * jv(1, 2.405) * (np.cos(f) + np.cos(2 * z + f))) for z in (0.0, 0.3, 1.1) for f in (0.0, 0.6, np.pi / 2)]
+report("the fields of a modulated lattice beam beat with the strength of Eq. (45.4) within 1e-9", max(gaps) < 1e-9, "%.0e" % max(gaps))
+
+
 def place_nm(F, mF, angle):
     """the place of the lowest energy of a sublevel, from the whole Hamiltonian of 5S1/2 in the light of two beams whose polarizations stand at the angle"""
     def energy(z):

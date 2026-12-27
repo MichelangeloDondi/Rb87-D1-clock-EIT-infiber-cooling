@@ -1,0 +1,107 @@
+% written by tools/latex.py from chapters/33_aom_light/README.md
+
+\chapter{Light from acousto-optic modulators alone}\label{chapters:33_aom_light}
+
+The free tones of \hyperref[chapters:32_free_tones]{chapter 32} cool the clock pair of the D2 line to $\langle n\rangle = 0.012$. They need a separate beam for each tone and light on both ground levels. These levels lie 6.83~GHz apart in $^{87}$Rb and 3.04~GHz in $^{85}$Rb. An acousto-optic modulator (AOM) deflects each order into a direction of its own.
+
+This chapter makes the four tones from one 780~nm laser of 20~mW with AOMs alone, five for $^{85}$Rb and six for $^{87}$Rb. No light has to return through the fiber, and no ratio ties the powers of the tones.
+
+\section{The reference line and the two arms}\label{chapters:33_aom_light:the-reference-line-and-the-two-arms}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/33_aom_light/images/fig1_arms.pdf}
+  \caption{\pagefig{33.1}{fig:33.1}\textbf{The frequency plan} on the D2 line. (a) The computed absorption of a cell with natural rubidium, with the laser (diamonds) of each isotope and its shift to the upper arm. (b) to (e) The signal of the pump beam near the lines of each ground level. The numbers name the lines by $F'$, and the peaks between two lines are their crossover resonances. An arrow is the shift by the AOM of a tone, for the stretched pair of $^{85}$Rb and the clock pair of $^{87}$Rb.}
+\end{figure}
+
+The laser is locked to a line of a vapor cell. This line needs a strong signal, which Fig.~\ref{fig:33.1} gives for a pump beam at the saturation intensity. The transition $F = 2 \to F' = 1$ of $^{87}$Rb reaches 1~percent of the strongest signal. Above 20~percent lie 12 lines and crossover resonances of both isotopes, which can hold a laser.
+
+For each of them the search goes through every plan of AOMs that reaches the four tones (\hyperref[chapters:33_aom_light_appendix:a-the-choice-of-the-reference]{Appendix A}). One plan takes the fewest AOMs for each isotope. Its laser stands at the closed transition $F = 3 \to F' = 4$ of $^{85}$Rb or $F = 2 \to F' = 3$ of $^{87}$Rb. Modulation transfer spectroscopy locks lasers to these two transitions \cite{McCarron2008_105601}.
+
+The light of the laser is the lower arm, from which common AOMs make the control and the repumper. A part of it passes $N$ times through AOMs in the gigahertz range at the drive frequency $f$ and becomes the upper arm for the probe and the pump,
+\begin{equation}
+\nu_\mathrm{u} = \nu_\mathrm{L} + N f.
+\pageeq{33.1}{eq:33.1}
+\end{equation}
+
+For $^{85}$Rb two passes at 1.51~GHz bridge the ground splitting, as published for rubidium \cite{Pati2011_22388}. For $^{87}$Rb four passes at 1.56~GHz do the same with two such AOMs. The tones then take drives between 79 and 225~MHz, which common AOMs reach (\hyperref[chapters:33_aom_light_appendix:b-the-drives]{Appendix B}). Both pairs of $^{87}$Rb use the same six AOMs at other drives.
+
+The plan follows a change of the lattice. The lines of the trapped atoms lie 29~MHz above those of the free ones and move in proportion to the depth. Every tone can move by 8~MHz within the range of its AOM, enough for a change of the depth by 25~percent.
+
+\section{From the laser to the fiber}\label{chapters:33_aom_light:from-the-laser-to-the-fiber}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/33_aom_light/images/fig2_layout.pdf}
+  \caption{\pagefig{33.2}{fig:33.2}\textbf{The path of the light,} not to scale. Fiber couplers combine the tones for each end of the hollow-core fiber. The colors are those of the level schemes, and dashed lines run along $- z$.}
+\end{figure}
+
+The last AOM of each tone sets its frequency and its power and switches it. The tones then travel in polarization-maintaining fibers (Fig.~\ref{fig:33.2}). A coupler combines the control and the pump for one end of the hollow-core fiber, and another one the probe and the repumper for the other end. A further tone takes one AOM and one input of a coupler.
+
+The undiffracted light and the other orders leave each AOM at another angle, so that the fiber behind it takes one order alone.
+
+\section{Efficiency and power}\label{chapters:33_aom_light:efficiency-and-power}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/33_aom_light/images/fig3_power.pdf}
+  \caption{\pagefig{33.3}{fig:33.3}\textbf{The power.} (a) The light left after the passes of published setups at gigahertz drives \cite{Pati2011_22388} (filled square) and at common drives [3 to 5] (circles). The open square is that expected from four passes near 1.6~GHz. The vertical lines mark the shift of each upper arm. (b) The power in the hollow-core fiber that each tone needs (filled) and can have (open).}
+\end{figure}
+
+An AOM at 1.5~GHz shifted light of 795~nm by 3~GHz in two passes, with 5~percent of it left \cite{Pati2011_22388}. More light is left after many passes at common drives. Eight passes gave 2.8~GHz with more than 20~percent \cite{He2021_5258}, and twelve passes 4.2~GHz with 11~percent \cite{Zhou2020_033201}. Every pass is one more alignment, and here the light is no concern.
+
+With the efficiency of ref. \cite{Pati2011_22388} the upper arm keeps 5.0~percent of its light for $^{85}$Rb and 0.25~percent for $^{87}$Rb. This arm serves the two weak tones, whose larger one needs 0.64 nW. It can have 44~$\mu W$ for $^{85}$Rb and 2.2~$\mu W$ for $^{87}$Rb.
+
+The control needs up to 0.098~$\mu W$ and does not pass the gigahertz AOM. Behind the splittings, a coupler with one output in use and two injections of 70~percent it can have 1.0~mW. Every tone thus keeps a reserve of a factor of 3000 or more (Fig.~\ref{fig:33.3}$b$).
+
+\section{Noise}\label{chapters:33_aom_light:noise}
+
+Each pass of an AOM adds the phase of its drive. A drive with the phase noise $S_k$ that acts in $N_k$ passes enters the phase between the probe and the control as
+\begin{equation}
+S_\varphi(f) = \sum_k N_k^2 S_k(f).
+\pageeq{33.2}{eq:33.2}
+\end{equation}
+
+This is 8~dB above one synthesizer for $^{85}$Rb and 13~dB for $^{87}$Rb. The atoms feel it 0.33~MHz from the carrier, where the bright state lies. A synthesizer of $-130$ dBc/Hz there makes an atom of $^{87}$Rb scatter 0.060 photons per second, and one of $-110$ dBc/Hz 6.0 (\hyperref[chapters:33_aom_light_appendix:c-the-noise-of-the-drives]{Appendix C}). It scatters 30 from the cooling light in 10~ms, so that common synthesizers are good enough.
+
+The light behind a gigahertz AOM also carries the amplitude noise of its drive, unless the amplifier runs in saturation \cite{Glorieux2010_772703}. The noise of the laser is common to all tones up to the difference of their paths. The drift of these paths is slower than the dark state can feel (\hyperref[chapters:32_free_tones:the-power-of-each-tone]{chapter 32}).
+
+\section{Light of the laser in the fiber}\label{chapters:33_aom_light:light-of-the-laser-in-the-fiber}
+
+The laser stands near the closed transition of the trapped atoms, so that its own light has to stay out of the fiber. With 0.1~percent of the power of the control the estimate of $\langle n\rangle$ rises by 12 to 40~percent, and with a tenth of this light by at most 4~percent (Fig.~\ref{fig:33.4}a). In moving clouds the rise is 29 $\pm$ 5~percent for the clock pair and 38 $\pm$ 19~percent for the stretched pair of $^{87}$Rb (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/33_aom_light/VALIDATION.md\#e-the-light-beside-the-tones}{validation}). The extinction of each path behind its AOM thus has to reach 40~dB, which a photodiode measures with the drives off.
+
+The harm depends on where the laser stands. Light 56~MHz above this transition raises the estimate of the clock pair of $^{87}$Rb by a factor of 2.8. For the stretched pair light 8~MHz below it gives a factor of 3.3. Between the lines the light of the laser does nothing. One more AOM in front of the cell moves the laser to such a place. This is 65~MHz below the transition for the clock pair and 327~MHz for the stretched pair of $^{87}$Rb, and 277~MHz for $^{85}$Rb. The same light then changes the estimate by less than 2~percent.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/33_aom_light/images/fig4_leftover.pdf}
+  \caption{\pagefig{33.4}{fig:33.4}\textbf{Light beside the four tones.} The estimate of $\langle n\rangle$ on the D2 line over that of the four tones alone. (a) With light of the laser itself in the fiber, 0.1~percent of the control, against its frequency. The diamond marks the plan. (b) With light of the laser left in the arm of an electro-optic modulator, as strong as the sideband (solid) or ten times weaker (dashed), against the drive of the modulator. (c) With a part of one tone that runs back along the fiber at its own frequency, in the colors of (a).}
+\end{figure}
+
+\section{An electro-optic modulator in one arm}\label{chapters:33_aom_light:an-electro-optic-modulator-in-one-arm}
+
+One electro-optic modulator (EOM) can take the place of the gigahertz AOMs. Its first sideband then stands at the lines of the lower ground level. Every tone still has an AOM and a beam of its own.
+
+The arm of the EOM also holds the light of the laser itself. It reaches the atoms near the lines of $F = 2$, where the dark state has only 0.7~percent of its weight. With a drive 100~MHz from the ground splitting it changes the estimate of $\langle n\rangle$ by at most 2~percent, even when it is as strong as the sideband (Fig.~\ref{fig:33.4}$b$). Only drives that make it resonant with $F = 2 \to F' = 2$ or $F' = 3$ raise it more. The arm thus needs no filter. Two experiments on EIT cooling in optical lattices made their light in this way, with an AOM for each beam and a filter behind the EOM \cite{Huang2021_013305,Xin2025_63}.
+
+The gigahertz AOM is a free-space optic with a focus of tens of micrometers and takes a source near 1.5~GHz. The EOM is a fiber component and takes a source at the full splitting. It serves both isotopes without a change of the optics.
+
+\section{Light that runs back}\label{chapters:33_aom_light:light-that-runs-back}
+
+No tone has to return through the fiber. A surface behind the fiber can still send a share $\rho$ of one back at its own frequency. The two directions then form a standing wave, whose phase $\varphi$ differs from site to site,
+\begin{equation}
+\frac{I(\phi)}{I_0} = 1 + \rho + 2 \sqrt{\rho}~\cos\phi.
+\pageeq{33.3}{eq:33.3}
+\end{equation}
+
+A share of 1~percent varies the intensity by 20~percent. The control and the repumper of the clock pair shift its two-photon resonance, so that every site sees another shift. With 1~percent of the control the estimate of $\langle n\rangle$ rises from 0.011 to 0.050, and with 0.1~percent to 0.014 (Fig.~\ref{fig:33.4}$c$). The stretched pair rises by 21~percent at 1~percent of the control. The probe may return without harm.
+
+The light that leaves one end of the fiber runs into the collimator of the other end. Its angled connector and a small tilt of every window keep this light out of the core.
+
+\section{Two isotopes}\label{chapters:33_aom_light:two-isotopes}
+
+Natural rubidium holds 72~percent of $^{85}$Rb and 28~percent of $^{87}$Rb \cite{Steck2025_ilable}. The same vapor thus gives 2.6 times more atoms of $^{85}$Rb. Its clouds end hotter. With free tones the stretched pair of the D2 line reaches 0.027, against 0.0057 for $^{87}$Rb (\hyperref[chapters:32_free_tones]{chapter 32}).
+
+The light of the magneto-optical trap and of the molasses has to change with the isotope, by 1.1~GHz, and that of their repumper by 2.5~GHz. These beams carry milliwatts, and this plan covers the cooling light in the fiber alone.
+
+The \hyperref[chapters:33_aom_light_appendix]{appendix} gives the choice of the reference line, the drives and the parts, and the \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/33_aom_light/VALIDATION.md}{validation} the tests.

@@ -1,0 +1,144 @@
+% written by tools/latex.py from theory/dark_states.md
+
+\pagegroup{Dark and dressed states of the $\Lambda$ system}\label{theory:dark_states}
+
+\section{The $\Lambda$ system}\label{theory:dark_states:t3-the-lambda-system}
+
+The atom of EIT has two ground states, $|g_{1}\rangle$ and $|g_{2}\rangle$. Its excited state $|e\rangle$ decays at the rate $\Gamma$. The branching ratio is $b_{1}$ into $|g_{1}\rangle$ and $b_{2}$ into $|g_{2}\rangle$. In the closed $\Lambda$ system of the theory and of chapters 1 and 2, $b_{1} + b_{2} = 1$. A weak probe of Rabi frequency $\Omega_p$ drives $|g_{1}\rangle \to |e\rangle$. A strong control of Rabi frequency $\Omega_c$ drives $|g_{2}\rangle \to |e\rangle$. In $^{87}$Rb the two ground states belong to the hyperfine levels $F = 1$ and $F = 2$. They are 6.83~GHz apart, so each field drives only its own transition. In the frame rotating at the two optical frequencies each ground state stands at the detuning of its field, as $|g\rangle$ does in Eq.~\eqref{eq:T.1}:
+\begin{equation}
+\frac{H_A}{\hbar} = (\Delta + \delta)|g_1\rangle\langle g_1| + \Delta|g_2\rangle\langle g_2| + \frac{\Omega_p}{2}\left(|e\rangle\langle g_1| + |g_1\rangle\langle e|\right) + \frac{\Omega_c}{2}\left(|e\rangle\langle g_2| + |g_2\rangle\langle e|\right),
+\pageeq{T.4}{eq:T.4}
+\end{equation}
+
+\noindent where $\Delta$ is the detuning of the control from $|g_{2}\rangle \to |e\rangle$, positive above resonance. The two-photon detuning $\delta$ is the detuning of the probe minus that of the control. At $\delta = 0$ the frequency difference of the two fields equals that of the two ground states. The pair of fields is then resonant with the Raman transition $|g_{1}\rangle \to |g_{2}\rangle$, and the two ground states are degenerate in this frame.
+
+\textbf{Discussion.} Each field alone is a two-level drive of Sect.~\ref{theory:two_level_atom:t2-the-driven-two-level-atom}, detuned by $\Delta$. Two things are new. The two fields share the excited state, so the atom can reach $|e\rangle$ along two paths. At $\delta = 0$ the two ground states are degenerate, so any superposition of them is an eigenstate of the uncoupled Hamiltonian.
+
+\section{Dark and bright states, and the interference of two paths}\label{theory:dark_states:t4-dark-and-bright-states-and-the-interference-of-two-paths}
+
+A ground-state superposition $c_{1} |g_{1}\rangle + c_{2} |g_{2}\rangle$ reaches $|e\rangle$ along two paths. One path is through the probe from $|g_{1}\rangle$ and the other through the control from $|g_{2}\rangle$. The amplitudes of the two paths add:
+\begin{equation}
+\frac{\langle e|H_A|\psi\rangle}{\hbar} = \frac{\Omega_p c_1}{2} + \frac{\Omega_c c_2}{2}.
+\pageeq{T.5}{eq:T.5}
+\end{equation}
+
+The light excites the atom with a probability proportional to the squared modulus of this sum. A screen behind two slits receives the squared modulus of the sum of two waves in the same way. The sum vanishes for one superposition, the dark state. It is largest for the orthogonal one, the bright state:
+\begin{equation}
+|D\rangle = \frac{\Omega_c|g_1\rangle - \Omega_p|g_2\rangle}{\Omega}, \qquad |B\rangle = \frac{\Omega_p|g_1\rangle + \Omega_c|g_2\rangle}{\Omega}, \qquad \Omega^2 = \Omega_c^2 + \Omega_p^2.
+\pageeq{T.6}{eq:T.6}
+\end{equation}
+
+In the dark state the two amplitudes of Eq.~\eqref{eq:T.5} are equal in modulus, $\Omega_p \Omega_c/2\Omega$. They are opposite in sign and cancel (Fig.~\ref{fig:T.2}a). Interference makes the atom transparent. The probe and the control both act on it, and their actions cancel. In the basis of Eq.~\eqref{eq:T.6} at $\delta = 0$, Eq.~\eqref{eq:T.4} reads
+\begin{equation}
+\frac{H_A}{\hbar} = \Delta|D\rangle\langle D| + \Delta|B\rangle\langle B| + \frac{\Omega}{2}\left(|e\rangle\langle B| + |B\rangle\langle e|\right).
+\pageeq{T.7}{eq:T.7}
+\end{equation}
+
+The dark state is decoupled from the light and does not decay. The bright state and $|e\rangle$ form a two-level atom of Rabi frequency $\Omega$ and detuning $\Delta$, which is Eq.~\eqref{eq:T.1} with $D = \Delta$. Spontaneous emission from $|e\rangle$ populates both ground states. An atom that falls into $|D\rangle$ stays there. The atom is optically pumped into the dark state, an effect called coherent population trapping \cite{Fleischhauer2005_633}. For a weak probe ($\Omega_p \ll \Omega_c$) the dark state is nearly $|g_{1}\rangle$, with the population ($\Omega_p/\Omega$)$^{2}$ in $|g_{2}\rangle$. The bright state is nearly $|g_{2}\rangle$.
+
+The relative sign of the two components of $|D\rangle$ refers to the phases of the two fields at the position of the atom. A field of wave number $k_j$ along the axis $z$ has the phase $k_j$ $z$ there. The superposition dark at $z = 0$ is therefore excited at the position $z$ with the amplitude ($\Omega_p \Omega_c/\Omega$)|sin[($k_p - k_c$)z/2]| (Fig.~\ref{fig:T.2}$b$). For counter-propagating fields |$k_p - k_c$| $\simeq$ 2k, with $k = 2 \pi/\lambda$ and $\lambda = 795$~nm. A displacement by a small fraction of $\lambda$ then makes the dark state partly bright. For co-propagating fields $k_p - k_c$ is a fraction $1.8\times10^{-5}$ of $k$. The dark state is then the same over the whole extent of the motion.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/theory/images/fig2_interference.pdf}
+  \caption{\pagefig{T.2}{fig:T.2}\textbf{The two excitation paths and their interference.} (a) The amplitude $\Omega_{p}c_{1}$/2 of the path of the probe, the real part $\Omega_{c}c_{2}$/2 of that of the control and the modulus of their sum (Eq.~T.5). They are drawn against the relative phase $\Phi$ of $c_{2}$ and $c_{1}$ for |$c_{1}/c_{2}$| = $\Omega_c/\Omega_p$, in units of $\Omega_p \Omega_c/2\Omega$. The sum vanishes at $\Phi = \pi$, the dark state, and is largest at $\Phi = 0$. (b) The amplitude with which counter-propagating and co-propagating light excites the state dark at $z = 0$, against the position $z$ of the atom. The unit is $\Omega_p \Omega_c/\Omega$. The dotted line marks the harmonic length $z_{0} = 13.9$~nm of the axial motion (Sect.~\ref{theory:motion:t7-the-trapped-atom-and-its-motional-sidebands}).}
+\end{figure}
+
+\textbf{Discussion.} The dark state is a property of the pair of fields. It is set by the ratio and the relative phase of their Rabi frequencies. Only when the fields counter-propagate does the motion of the atom change the relative phase, and with it the darkness. This coupling between the dark state and the motion is the one on which the cooling rests (\hyperref[theory:motion:t8-the-coupling-of-the-dark-state-to-the-motion]{Sect.~\ref{theory:motion:t8-the-coupling-of-the-dark-state-to-the-motion}}).
+
+\section{Dressed states and the Autler--Townes doublet}\label{theory:dark_states:t5-dressed-states-and-the-autlertownes-doublet}
+
+The bright state and $|e\rangle$ are the two-level atom of Eq.~\eqref{eq:T.1}, and Eq.~\eqref{eq:T.2} gives their dressed states. With the mixing angle $\theta$ they read
+\begin{equation}
+|+\rangle = \cos\theta|B\rangle + \sin\theta|e\rangle, \qquad |-\rangle = -\sin\theta|B\rangle + \cos\theta|e\rangle,
+\pageeq{T.8}{eq:T.8}
+\end{equation}
+
+\begin{equation}
+\tan 2\theta = \frac{\Omega}{\Delta}, \qquad 0 < \theta < \frac{\pi}{4} \ \text{for} \ \Delta > 0.
+\pageeq{T.9}{eq:T.9}
+\end{equation}
+
+For a blue detuning the mostly bright narrow state $|+\rangle$ lies above the dark state by the light shift of Sect.~\ref{theory:two_level_atom:t2-the-driven-two-level-atom},
+\begin{equation}
+\delta_+ = \frac{\sqrt{\Delta^2 + \Omega^2} - \Delta}{2} \simeq \frac{\Omega^2}{4\Delta},
+\pageeq{T.10}{eq:T.10}
+\end{equation}
+
+\noindent and the mostly excited broad state $|-\rangle$ lies $\delta_{+}$ below $|e\rangle$. When the splitting $\surd$($\Delta^{2} + \Omega^{2}$) of the dressed states is much larger than $\Gamma$ each of them decays at the rate set by its excited-state content \cite{CohenTannoudji1992},
+\begin{equation}
+\gamma_+ = \Gamma\sin^2\theta = \frac{\Gamma}{2}\left(1 - \frac{\Delta}{\sqrt{\Delta^2 + \Omega^2}}\right) \simeq \Gamma\frac{\delta_+}{\Delta}, \qquad \gamma_- = \Gamma\cos^2\theta.
+\pageeq{T.11}{eq:T.11}
+\end{equation}
+
+The narrow state is the light-shifted ground state of Sect.~\ref{theory:two_level_atom:t2-the-driven-two-level-atom}. Its shift and its width are those of Eqs.~\eqref{eq:T.2} and \eqref{eq:T.3} far from resonance. Its width is smaller than $\Gamma$ by the ratio of its light shift to the detuning (Fig.~\ref{fig:T.3}$b$).
+
+Two limits frame this picture (Fig.~\ref{fig:T.3}a). For a strong resonant control ($\Delta = 0$ and $\Omega \gg \Gamma$) the mixing angle is $\pi$/4. The two dressed states are then equal superpositions of $|B\rangle$ and $|e\rangle$, at $\pm \Omega$/2 from the dark state and each of width $\Gamma$/2. A weak probe from $|g_{1}\rangle$ finds two lines of equal strength split by $\Omega$. This is the Autler--Townes doublet \cite{Autler1955_703}, with the dark resonance midway between the lines (Fig.~\ref{fig:T.4}a). Far from resonance ($\Delta \gg \Omega$) the doublet becomes asymmetric. It has a broad line near the bare transition, of width close to $\Gamma$. It has a narrow line near the two-photon resonance, of width $\gamma_{+} \ll \Gamma$ (Fig.~\ref{fig:T.4}$b$).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/theory/images/fig3_dressed_states.pdf}
+  \caption{\pagefig{T.3}{fig:T.3}\textbf{Energies and widths of the dressed states.} (a) The energies of the narrow and the broad dressed state from the dark state against $\Omega/\Delta$, in units of $\Delta$, with the Autler--Townes doublet $\pm \Omega$/2 around $- \Delta$/2 (dotted). (b) The light shift $\delta_{+}$ of the narrow state (Eq.~T.10) with its limit $\Omega^{2}/4\Delta$ (dotted), and the widths $\gamma_{+}$ and $\gamma_{-}$ (Eq.~T.11). They are drawn against the Rabi frequency at $\Delta/2\pi = 250$~MHz. The dashed line marks $\omega_z$. The vertical lines mark the cooling condition, Eq.~\eqref{eq:T.26}, at $\Omega/\Delta = 0.069$.}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/theory/images/fig4_autler_townes.pdf}
+  \caption{\pagefig{T.4}{fig:T.4}\textbf{From the Autler--Townes doublet to the narrow resonance.} The excitation rate of an atom in $|g_{1}\rangle$ by a weak probe is Eq.~\eqref{eq:T.13}, against the two-photon detuning in units of $S_{0} = \Omega_p^{2}/\Gamma$. The control is that of Table~T.1, $\Omega_c/2\pi = 17.36$~MHz. The dotted line is without the control. (a) On resonance ($\Delta = 0$) there are two lines of height $S_{0}$ and width $\Gamma$/2 at $\delta = \pm \Omega_c$/2. The dark resonance lies between them. (b) At $\Delta/2\pi = 250$~MHz there is a broad line near $\delta = - \Delta$ and a narrow line at $\delta = \delta_{+}$.}
+\end{figure}
+
+\textbf{Discussion.} EIT cooling works far from resonance. There the narrow line is the dressed ground state $|g_{2}\rangle \simeq |B\rangle$. Its position $\delta_{+} \simeq \Omega^{2}/4\Delta$ and its width $\gamma_{+} \simeq \Gamma \delta_{+}/\Delta$ are both set by the control. The control therefore places a resonance of width $\gamma_{+} \ll \Gamma$ wherever it is needed. At the cooling condition of Table~T.1 the narrow line lies at $\delta_{+} = \omega_z$ and is 6.91~kHz wide.
+
+\section{The excitation spectrum and the Fano profile}\label{theory:dark_states:t6-the-excitation-spectrum-and-the-fano-profile}
+
+A weak probe excites an atom in $|g_{1}\rangle$ while the control dresses $|g_{2}\rangle$ and $|e\rangle$. The excited state then propagates as
+\begin{equation}
+G_\Omega(E) = \left[E + \frac{i\Gamma}{2} - \frac{\Omega^2/4}{E - \Delta}\right]^{-1},
+\pageeq{T.12}{eq:T.12}
+\end{equation}
+
+\noindent with $\Omega = \Omega_c$. The first two terms of the bracket are those of $|e\rangle$ alone with its decay. The third is the round trip that the control makes the atom take to $|g_{2}\rangle$ and back (\hyperref[theory:appendix:b-the-excitation-spectrum-of-the-lambda-system]{Appendix B}). G\_$\Omega$ denotes the same propagator for a control of Rabi frequency $\Omega$. The atom starts in $|g_{1}\rangle$ with the energy $E = \Delta + \delta$. To lowest order in $\Omega_p$ it is excited at the rate
+\begin{equation}
+S(\delta) = -2\mathrm{Im}[A(\delta)] = \Gamma\left(\frac{\Omega_p}{2}\right)^2\left|G_{\Omega_c}(\Delta + \delta)\right|^2 = \frac{\Gamma\Omega_p^2}{4} \frac{\delta^2}{\left|(\Delta + \delta + i\Gamma/2) \delta - \Omega_c^2/4\right|^2},
+\pageeq{T.13}{eq:T.13}
+\end{equation}
+
+\noindent where A($\delta$) = ($\Omega_p$/2)$^{2} G_{\Omega_c}$($\Delta + \delta$) is the amplitude of the probe. The Fano figures of every chapter show its modulus and phase in units of $S_{0}$/2.
+
+\textbf{Two resonances, two amplitudes.} For distinct poles the propagator has the exact expansion
+\begin{equation}
+G_\Omega(E) = \frac{r_+}{E - \lambda_+} + \frac{r_-}{E - \lambda_-}, \qquad r_\pm = \frac{\lambda_\pm - \Delta}{\lambda_\pm - \lambda_\mp},
+\pageeq{T.14}{eq:T.14}
+\end{equation}
+
+\noindent where $\lambda \pm$ are the complex eigenvalues of the non-Hermitian Hamiltonian of $|g_{2}\rangle$ and $|e\rangle$. It has $\Delta$ and $- i \Gamma$/2 on its diagonal and $\Omega$/2 off it. To lowest order in the widths, $\lambda_{+} = \Delta + \delta_{+} - i \gamma_{+}$/2 and $\lambda_{-} = - \delta_{+} - i \gamma_{-}$/2. In the limit of weak decay the residues approach $r_{+}$ = sin$^{2} \theta$ and $r_{-}$ = cos$^{2} \theta$. Each term is the amplitude of one dressed state, a resonance of complex energy $\lambda$ and strength $r$. The probe adds the two amplitudes before the rate is taken (Fig.~\ref{fig:T.5}a).
+
+For $\Omega > 0$ and distinct poles the two terms of Eq.~\eqref{eq:T.14} at two-photon resonance ($E = \Delta$) are
+\begin{equation}
+\frac{r_+}{\Delta - \lambda_+} = -\frac{1}{\lambda_+ - \lambda_-}, \qquad \frac{r_-}{\Delta - \lambda_-} = +\frac{1}{\lambda_+ - \lambda_-},
+\pageeq{T.15}{eq:T.15}
+\end{equation}
+
+\noindent equal in modulus and opposite in sign. Equation ($T$.13) gives zero excitation at $\delta = 0$ for every nonzero control. This is the dark state of Sect.~\ref{theory:dark_states:t4-dark-and-bright-states-and-the-interference-of-two-paths} seen from the probe. An atom in $|g_{1}\rangle$ at $\delta = 0$ is driven into $|D\rangle$, which the light does not excite.
+
+The poles are distinct for every $\Delta$ $\neq$ 0. For $\Delta = 0$ they coincide at $\Omega = \Gamma$/2, where Eq.~\eqref{eq:T.14} does not apply (\hyperref[theory:appendix:b-the-excitation-spectrum-of-the-lambda-system]{Appendix B}).
+
+For the detuned control in Fig.~\ref{fig:T.5} the phase of each amplitude turns by $\pi$ as the probe crosses its resonance, as the phase of a driven oscillator does (Fig.~\ref{fig:T.5}$b$). Between the broad and the narrow resonance the probe lies above the first and below the second. The two amplitudes then have opposite phases and interfere destructively. They cancel where their moduli are equal, at $\delta = 0$. Above the narrow resonance both phases have turned. The amplitudes add, and the absorption is enhanced. A zero on one side of a narrow resonance and an enhancement on the other is the profile that Fano derived for a discrete state coupled to a continuum \cite{Fano1961_1866}. Dark resonances show it \cite{Lounis1992_579}. Chow et al. resolved the asymmetric line in the fluorescence of a single trapped $^{87}$Rb atom and measured the temperature over the same resonance \cite{Chow2024_023154}.
+
+Near the narrow resonance (|$\delta$| $\ll$ $\Delta$) Eq.~\eqref{eq:T.13} takes the form (\hyperref[theory:appendix:b-the-excitation-spectrum-of-the-lambda-system]{Appendix B})
+\begin{equation}
+S(\delta) \simeq S_0\left(\frac{\delta}{\delta_+}\right)^2\frac{1}{1 + 4(\delta - \delta_+)^2/\gamma_+^2}, \qquad S_0 = \frac{\Omega_p^2}{\Gamma}:
+\pageeq{T.16}{eq:T.16}
+\end{equation}
+
+\noindent the Lorentzian of the narrow resonance, of height $S_{0}$ and full width $\gamma_{+}$ at $\delta = \delta_{+}$. It is multiplied by the interference factor ($\delta/\delta_{+}$)$^{2}$, which vanishes at the dark resonance. The narrow peak is as high as the bare transition probed on resonance, $S_{0}$ of Sect.~\ref{theory:two_level_atom:t2-the-driven-two-level-atom}. It is only $\gamma_{+}$ wide and lies $\delta_{+}$ above the zero. Both are set by the control. The ratio $2\delta_{+}/\gamma_{+} \simeq 2\Delta/\Gamma$ is the asymmetry parameter of Fano's profile. It is 87 at the settings of Table~T.1. Far below the narrow resonance the factor ($\delta/\delta_{+}$)$^{2}$ and the Lorentzian together tend to $S_{0} \gamma_{+}^{2}/4\delta_{+}^{2} \simeq S_{0}$($\Gamma/2\Delta$)$^{2}$. This is the wing of the broad resonance (Fig.~\ref{fig:T.5}$c$).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/theory/images/fig5_fano.pdf}
+  \caption{\pagefig{T.5}{fig:T.5}\textbf{The Fano profile, built from its two resonances.} At the settings of Table~T.1, against the two-photon detuning $\delta$. (a) The modulus of the amplitude ($\Omega_p$/2)$^{2}$$r \pm$/($\Delta + \delta - \lambda \pm$) of each dressed state (Eq.~T.14) and of their sum A, in units of $S_{0}$/2. (b) Their phases, those of $- A$, which turn from 0 to $\pi$ across each resonance. (c) The excitation rate S($\delta$) (Eq.~T.13) and its form near the narrow resonance (Eq.~T.16). The red sideband ($\blacktriangledown$) at $\delta$ = +$\omega_z$ cools, and the blue one ($\blacktriangle$) at $\delta = - \omega_z$ heats (Sect.~\ref{theory:cooling_rates:t10-cooling-and-heating-rates}).}
+\end{figure}
+
+\textbf{Discussion.} The spectrum of Eq.~\eqref{eq:T.13} is all that the probe can do to an atom held still. At $\delta = 0$ nothing is absorbed. Within $\gamma_{+}$ of $\delta_{+}$ the spectrum reaches the full strength $S_{0}$ of the transition, and elsewhere it is the weak wing $S_{0}$($\Gamma/2\Delta$)$^{2}$. At the settings of Table~T.1 the spectrum is 1.000 $S_{0}$ at +$\omega_z$ and $3.31\times10^{-5}$ $S_{0}$ at $- \omega_z$.
+
+\hyperref[theory:cooling_rates:t10-cooling-and-heating-rates]{Section $T$.10} shows that the motion samples the spectrum exactly at these two points. The chapters on the D1 line compute the same profile for the full atom, with more resonances. They draw it in the representation of Fig.~\ref{fig:T.5} (\hyperref[theory:four_paths:t28-closed-forms-of-the-fano-profiles-of-chapters-6-and-7]{Sect.~\ref{theory:four_paths:t28-closed-forms-of-the-fano-profiles-of-chapters-6-and-7}}).

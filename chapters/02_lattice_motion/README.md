@@ -1,7 +1,7 @@
 # 2. Lattice-site motion
 
 <!-- begin nav -->
-[← 1. Three-level model](../01_three_level/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [3. D1 manifold →](../03_d1_manifold/README.md)
+[← 1. Three-level model](../01_three_level/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [3. D1 manifold →](../03_d1_manifold/README.md)
 <!-- end nav -->
 
 Chapter 1 treats the axial motion as a harmonic oscillator. The lattice site is the potential U sin²(k_t z) of the standing wave. In this site the level spacing decreases by about one lattice-photon recoil energy per quantum, E_r/h = <!--v:recoil-->2.03<!--/v--> kHz. The red sideband of each level therefore lies at its own frequency, while the narrow resonance is only a few kilohertz wide. This chapter replaces the oscillator with the bound states of the site and re-optimizes the four settings. The optimum moves to a smaller detuning and a stronger probe. These changes widen the narrow resonance from <!--v:width1-->7.80<!--/v--> to <!--v:width2-->17.73<!--/v--> kHz so that it covers the red sidebands of more levels. This widening brings a higher limit (Γ/4Δ)² (Table 2.1).

@@ -951,13 +951,13 @@ def _band_points(ax):
     return np.concatenate(pts) if pts else np.zeros((0, 2))
 
 
-def save(fig, stem):
-    """make the curves of the results smooth (core.curves), check the figure, then write stem.pdf and stem.png (300 dpi) with a white margin of 0.25 inch"""
+def save(fig, stem, margin_inch=0.25):
+    """make the curves of the results smooth (core.curves), check the figure, then write stem.pdf and stem.png (300 dpi) with a white margin"""
     from . import curves
     curves.smooth(fig)
     check(fig)
     for ext in ("pdf", "png"):
         # no creation date in the file, so that a figure drawn again from the same results is the same file
         meta = {"CreationDate": None} if ext == "pdf" else {}
-        fig.savefig("%s.%s" % (stem, ext), dpi=300, bbox_inches="tight", pad_inches=0.25, facecolor="white", metadata=meta)
+        fig.savefig("%s.%s" % (stem, ext), dpi=300, bbox_inches="tight", pad_inches=margin_inch, facecolor="white", metadata=meta)
     plt.close(fig)

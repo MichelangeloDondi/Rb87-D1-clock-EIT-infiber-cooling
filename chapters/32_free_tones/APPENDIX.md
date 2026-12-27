@@ -1,7 +1,7 @@
 # Appendix 32. The estimate and the settings
 
 <!-- begin nav -->
-[← 31. ⁸⁵Rb in the same lattice](../31_rubidium85/README.md) · [32. Light with free tones](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [33. Light from acousto-optic modulators alone →](../33_aom_light/README.md)
+[← 31. ⁸⁵Rb in the same lattice](../31_rubidium85/README.md) · [32. Light with free tones](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [33. Light from acousto-optic modulators alone →](../33_aom_light/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

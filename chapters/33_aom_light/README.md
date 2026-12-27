@@ -1,7 +1,7 @@
 # 33. Light from acousto-optic modulators alone
 
 <!-- begin nav -->
-[← 32. Light with free tones](../32_free_tones/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [34. Two and three cooling channels →](../34_cooling_channels/README.md)
+[← 32. Light with free tones](../32_free_tones/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [34. Two and three cooling channels →](../34_cooling_channels/README.md)
 <!-- end nav -->
 
 The free tones of [chapter 32](../32_free_tones/README.md) cool the clock pair of the D2 line to ⟨n⟩ = <!--v:n_clock-->0.012<!--/v-->. They need a separate beam for each tone and light on both ground levels. These levels lie <!--v:split_87-->6.83<!--/v--> GHz apart in ⁸⁷Rb and <!--v:split_85-->3.04<!--/v--> GHz in ⁸⁵Rb. An acousto-optic modulator (AOM) deflects each order into a direction of its own.

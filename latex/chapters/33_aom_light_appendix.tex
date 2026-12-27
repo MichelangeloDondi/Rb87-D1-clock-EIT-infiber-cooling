@@ -1,0 +1,98 @@
+% written by tools/latex.py from chapters/33_aom_light/APPENDIX.md
+
+\pageappendix{chapters:33_aom_light_appendix}
+
+\section{The choice of the reference}\label{chapters:33_aom_light_appendix:a-the-choice-of-the-reference}
+
+The laser is locked to a line of the vapor, or beside it with one more AOM in front of the cell. Three demands select the plan.
+
+\begin{itemize}
+  \item The reference has a signal of at least 20~percent of the strongest one.
+  \item Each arm is the laser itself or its light after up to five passes of gigahertz AOMs at 1.4 to 1.7~GHz, around the published 1.5~GHz.
+  \item A common AOM at 80, 110 or 200~MHz makes each tone in one or two passes. It serves every initial temperature and every extinction ratio down to 20~dB of \hyperref[chapters:32_free_tones]{chapter 32}, and for $^{87}$Rb both pairs.
+\end{itemize}
+
+The absorption follows from the populations of all sublevels of both isotopes, with the pumping among them (\texttt{core/\allowbreak{}vapor.\allowbreak{}py}). A pump beam at the saturation intensity and a weak beam of the crossed polarization run against each other through a cell at 295~K. The closed lines need a pump of this intensity or more and crossed polarizations (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/33_aom_light/VALIDATION.md\#b-the-spectrum-of-the-vapor}{validation}).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/33_aom_light/images/figA1_ranking.pdf}
+  \caption{\pagefig{A33.1}{fig:A33.1}\textbf{The references} for the cooling light of (a) $^{85}$Rb and (b) both pairs of $^{87}$Rb. A bar gives the height of the signal of the line from $F$ to $F'$, or of the crossover resonance of two lines, relative to the strongest one. The numbers at the right are the AOMs of the best plan, with a star for a plan with an AOM in front of the cell. The dotted line is the demand on the signal, and the full bar is the choice.}
+\end{figure}
+
+For $^{85}$Rb 34 plans fulfill the demands and for both pairs of $^{87}$Rb 34. In each case a single one takes the fewest AOMs, with the laser at the closed transition of the upper ground level (Fig.~\ref{fig:A33.1}). It leaves the strong control on the arm without a gigahertz AOM. The strongest crossover resonances lie between the lines of the same level. A laser there needs one more AOM.
+
+Halfway between the two ground levels the vapor has no line. A crossover resonance of both would need atoms with a Doppler shift of half the ground splitting, which a cell at room temperature does not hold. A laser halfway with one arm locked, as in Raman beams for atom interferometry \cite{Li2016_033613}, reaches the same tones with both arms behind gigahertz AOMs.
+
+\section{The drives}\label{chapters:33_aom_light_appendix:b-the-drives}
+
+The frequencies of the four tones are those of the clouds of \hyperref[chapters:32_free_tones]{chapter 32} in pure light and a steady field, with the light shifts of the lattice.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{33.1}{tab:33.1}\textbf{The drives on the D2 line (MHz),} each with its sign and the number of passes. The arms count from the laser and the tones from their arm.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllllll}
+\toprule
+Pair & lock & lower arm & upper arm & control & repumper & probe & pump \\
+\midrule
+$^{85}$Rb, stretched pair & $^{85}$Rb, $F = 3 \to F' = 4$ & laser & +2 $\times$ 1508.0 & $-81.4$ & $-2$ $\times$ 82.9 & $-109.2$ & $-2$ $\times$ 109.0 \\
+$^{87}$Rb, clock pair & $^{87}$Rb, $F = 2 \to F' = 3$ & laser & +4 $\times$ 1562.0 & $-183.5$ & $-2$ $\times$ 202.2 & +2 $\times$ 201.6 & +2 $\times$ 79.0 \\
+$^{87}$Rb, stretched pair & $^{87}$Rb, $F = 2 \to F' = 3$ & laser & +4 $\times$ 1545.0 & $-224.6$ & $-2$ $\times$ 204.9 & +2 $\times$ 193.7 & +2 $\times$ 82.0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{33.2}{tab:33.2}\textbf{The drives on the D1 line (MHz),} with a laser at 795~nm in the place of that at 780~nm.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllllll}
+\toprule
+Pair & lock & lower arm & upper arm & control & repumper & probe & pump \\
+\midrule
+$^{85}$Rb, stretched pair & $^{85}$Rb, $F = 2 \to F' = 2$ and 3 & $-2$ $\times$ 1598.0 & laser & +2 $\times$ 199.3 & $-78.4$ & +330.8 & $-2$ $\times$ 73.4 \\
+$^{87}$Rb, clock pair & $^{85}$Rb, $F = 2 \to F' = 2$ and 3 & $-3$ $\times$ 1486.7 & +2 $\times$ 1400.0 & +2 $\times$ 308.6 & $-216.4$ & +192.0 & $-2$ $\times$ 335.2 \\
+$^{87}$Rb, stretched pair & $^{85}$Rb, $F = 2 \to F' = 2$ and 3 & $-3$ $\times$ 1522.7 & +2 $\times$ 1432.0 & +2 $\times$ 371.8 & $-227.6$ & +217.4 & $-2$ $\times$ 377.2 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+On the D1 line the excited levels $F' = 1$ and $F' = 2$ of $^{87}$Rb lie 817~MHz apart. Its pairs use $F' = 2$ and their pumps $F' = 1$, so that the tones of one arm lie far apart. Some of them need double passes near 350~MHz, and gigahertz AOMs then stand in both arms.
+
+\section{The noise of the drives}\label{chapters:33_aom_light_appendix:c-the-noise-of-the-drives}
+
+Let $\theta$ be the ratio of the Rabi frequencies of the probe and the control and $\delta_B$ the light shift between the dark and the bright state. A phase $\varphi(t)$ between the two tones takes the atom out of the dark state with the amplitude $\theta$ $d \varphi$/dt. The noise at the frequency of the bright state is resonant, so that the atom scatters
+\begin{equation}
+R = \theta^2 \delta_\mathrm{B}^2 S_\varphi(\delta_\mathrm{B}/2\pi)
+\pageeq{A33.1}{eq:A33.1}
+\end{equation}
+
+\noindent photons per second, with the two-sided density $S_{\varphi}$ of the phase, whose value in rad$^{2}$/Hz is that of the single-sideband noise. For the clock pair of $^{87}$Rb $\theta$ is 0.081 and $\delta_B/2\pi$ is 0.33~MHz.
+
+The arms and the tones travel through separate fibers. Their relative phase drifts with the temperature and with vibrations. A phase that changes at 1 rad/ms shifts the two-photon detuning by 0.16~kHz, against a width of the narrow resonance of tens of kilohertz. The power of each tone drifts on its own as well. \hyperref[chapters:32_free_tones:the-power-of-each-tone]{Chapter 32} gives the tolerance.
+
+\section{The parts}\label{chapters:33_aom_light_appendix:d-the-parts}
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{33.3}{tab:33.3}\textbf{What the cooling light takes} beside the laser at 780~nm and its lock, for the design to build now (\hyperref[chapters:13_second_drive]{chapter 13}) and for the two ways of this chapter.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Part & One beam with an EOM & Gigahertz AOMs in one arm & An EOM in one arm \\
+\midrule
+electro-optic modulator & 1 & none & 1 \\
+microwave sources & 2 near 6.8~GHz & none & 1 at the ground splitting \\
+gigahertz AOMs in a double pass & none & 1 for $^{85}$Rb, 2 for $^{87}$Rb & none \\
+common AOMs & 1 in a double pass & 4 in one or two passes & 4 in one or two passes \\
+radio sources & 1 & 5 & 4 \\
+fiber couplers & none & 2 & 2 \\
+light returned through the fiber & half of the forward power & none & none \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Common drives reach the upper arm as well, in many passes. $^{85}$Rb then needs eight passes at 380~MHz and $^{87}$Rb eighteen at 350~MHz. Such a setup needs polarization optics and mirrors that send the beam back into the crystal, once for each pass.
+
+A diode laser that is injection-locked to one sideband of an EOM gives milliwatts at the frequency of an arm, with a relative linewidth below 1~Hz and a distance up to 15~GHz \cite{Agnew2026_72}. It helps where a beam needs more power than the cooling tones do.

@@ -1,7 +1,7 @@
 # 11. The D2 line
 
 <!-- begin nav -->
-[← 10. Quantum trajectories](../10_trajectories/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [12. Optical pumping with an additional laser →](../12_pump_laser/README.md)
+[← 10. Quantum trajectories](../10_trajectories/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [12. Optical pumping with an additional laser →](../12_pump_laser/README.md)
 <!-- end nav -->
 
 The chapters before this one cool on the D1 line at 795 nm, the simpler model system. This chapter moves the same four tones to the D2 line at 780 nm, where the lasers of the apparatus already work. It compares the two lines against the magnetic field, for one atom and for the moving cloud. One atom sits on the fiber axis in the model of [chapter 7](../07_f1_interference/README.md). One laser, one electro-optic modulator (EOM) and one acousto-optic modulator (AOM) still make every tone. Only the settings are optimized again.

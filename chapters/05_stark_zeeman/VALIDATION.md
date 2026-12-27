@@ -1,7 +1,7 @@
 # Chapter 5 validation
 
 <!-- begin nav -->
-[← 4. Single-laser tone generation](../04_eom_aom/README.md) · [5. Zeeman and Stark shifts](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [6. Second dark resonance →](../06_second_dark_state/README.md)
+[← 4. Single-laser tone generation](../04_eom_aom/README.md) · [5. Zeeman and Stark shifts](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [6. Second dark resonance →](../06_second_dark_state/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

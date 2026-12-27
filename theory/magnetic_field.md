@@ -1,7 +1,7 @@
 # Theory: Magnetic-field optimization
 
 <!-- begin nav -->
-[← The D1 line of ⁸⁷Rb](d1_line.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [Four paths in two Λ systems →](four_paths.md)
+[← The D1 line of ⁸⁷Rb](d1_line.md) · [Theory](README.md) · [All chapters](../chapters/README.md) · [Index](../docs/INDEX.md) · [Four paths in two Λ systems →](four_paths.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -79,7 +79,10 @@ Near μ_B B = ħΔ the two rates are <!--v:ex10_hf-->3.1 × 10⁴<!--/v--> and <
 **The detunings at high field.** The Zeeman shifts separate the transitions out of different sublevels by tens of megahertz. The probe and the control are held at the detuning Δ from the transitions of the clock pair. Their detunings from the transitions out of the other sublevels then change to first order in B as
 
 ```math
-D_\mathrm{probe}(|1, m\rangle \to |2', m + 1\rangle) \simeq \Delta - \frac{2}{3}(m + 1)\frac{\mu_B B}{\hbar}, \qquad D_\mathrm{control}(|2, m\rangle \to |2', m - 1\rangle) \simeq \Delta - \frac{1}{3}(1 - m)\frac{\mu_B B}{\hbar}, \qquad (T.39)
+\begin{aligned}
+D_\mathrm{probe}(|1, m\rangle \to |2', m + 1\rangle) &\simeq \Delta - \frac{2}{3}(m + 1)\frac{\mu_B B}{\hbar}, \\
+D_\mathrm{control}(|2, m\rangle \to |2', m - 1\rangle) &\simeq \Delta - \frac{1}{3}(1 - m)\frac{\mu_B B}{\hbar}, \qquad (T.39)
+\end{aligned}
 ```
 
 from the g-factors g_F = −1/2 for F = 1, +1/2 for F = 2 and +1/6 for F′ = 2 [1] (Fig. T.10f). For B > 0 the probe approaches the transitions out of |1,0⟩ and |1,+1⟩. The control approaches those out of |2,−1⟩ and |2,0⟩. These are the sublevels into which |2′,0⟩ decays (Sect. T.18). Both tones stay Δ from the transitions of the clock pair. At the field

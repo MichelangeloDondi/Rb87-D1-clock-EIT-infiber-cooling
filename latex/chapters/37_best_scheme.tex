@@ -1,0 +1,115 @@
+% written by tools/latex.py from chapters/37_best_scheme/README.md
+
+\chapter{The best scheme for each condition}\label{chapters:37_best_scheme}
+
+This chapter compares EIT cooling and Raman pulses on equal terms. Both have free tones, the same moving clouds, the same impurity of the polarization and the same scatter of the field. Three initial temperatures, three extinction ratios and five scatters of the field give 45 conditions.
+
+The pulses on $|1,-1\rangle$ have settings optimized for each condition. The pulses on $|1,0\rangle$ and the clock pair of EIT cooling hardly feel the scatter, so that nine optimizations serve all their conditions (\hyperref[chapters:37_best_scheme_appendix:a-the-conditions]{appendix}). The stretched pair is computed up to a scatter of 20~mG.
+
+One atom in each site ends lowest with Raman pulses under every condition, from 0.00043 to 0.0038. EIT cooling ends between 0.0039 and 0.031. In a cloud of $10^{4}$ atoms collisions decide. With light optimized for this cloud the two methods end at 0.0052 and 0.011.
+
+\section{From one atom to the laboratory}\label{chapters:37_best_scheme:from-one-atom-to-the-laboratory}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/37_best_scheme/images/fig1_answers.pdf}
+  \caption{\pagefig{37.1}{fig:37.1}\textbf{The two methods} from 200/30~$\mu K$. The first four rows hold one atom in each site and exact light, the medians of laboratories with errors with 68~percent of them, and clouds of $10^{4}$ and of $10^{5}$ atoms with light optimized for them. The last two hold the model with the light of two published experiments, read as they are read, and the values measured in one group \cite{Leong2020_5295,Xin2021_183602,Leong2023_193601,Huang2021_013305,Xin2025_63}.}
+\end{figure}
+
+The lead of the pulses is a factor of 10 for one atom in exact light. In laboratories with errors of every kind and light of 18 to 35~dB it falls to 3.8, in a cloud of $10^{4}$ atoms to 2.2 and in one of $10^{5}$ to 1.2 (Fig.~\ref{fig:37.1}). The two methods then differ by less than the unknown properties of the apparatus move each of them (\hyperref[chapters:24_tolerances]{chapter 24}).
+
+Experiments do not separate the methods yet. One group measured 0.25 with Raman pulses in a hollow-core fiber \cite{Leong2020_5295}. In free-space lattices it reached 0.22 and 0.06(4) with Raman pulses \cite{Xin2021_183602,Leong2023_193601}, and 0.07(4) and 0.17(4) with EIT cooling \cite{Huang2021_013305,Xin2025_63}. All these values lie far above the limit of one atom.
+
+The model gives values of the same size for the light of two of these experiments, when it is read as they are. With the pulses of ref. \cite{Leong2020_5295} the areas of the sidebands read 0.18 to 0.46, depending on the detuning (\hyperref[chapters:36_raman_cooling:tests-of-the-model]{chapter 36}). With the light of ref. \cite{Xin2025_63} the atoms above the ground level give 0.23 $\pm$ 0.03 after the same 2~ms (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/37_best_scheme/VALIDATION.md\#e-published-eit-cooling}{validation}). For ref. \cite{Huang2021_013305} the model stays above the measured value. It ends at 0.48 $\pm$ 0.04 over all sites and at 0.26 for their colder half, against the 0.07(4) of the colder part of the cloud.
+
+Both experiments cool a part of their atoms worse than the others. The long pulses of ref. \cite{Leong2020_5295} miss the atoms away from the axis. The light of ref. \cite{Xin2025_63} changes from site to site, since every tone returns at its own frequency. A tenth of the sites end below 0.064 and a tenth above 0.60. The schemes of this chapter avoid both, with short pulses and with tones that run one way.
+
+\section{The methods in a field that scatters}\label{chapters:37_best_scheme:the-methods-in-a-field-that-scatters}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/37_best_scheme/images/fig2_methods.pdf}
+  \caption{\pagefig{37.2}{fig:37.2}\textbf{The methods in a field that scatters} from run to run, in (a) pure light and at an extinction ratio of (b) 20~dB and (c) 10~dB. Every point has its light optimized for its condition, from 200/30~$\mu K$. The shading spans the three initial temperatures. The EIT schemes have free tones, and the open diamonds are the stretched pair with one laser and an EOM. A line without further markers belongs to a scheme that the scatter leaves as it is.}
+\end{figure}
+
+The pulses on $|1,-1\rangle$ are the best scheme in pure light and in a field that repeats within 20~mG (Fig.~\ref{fig:37.2}a). At 20~dB the pulses on $|1,0\rangle$ reach the same values within a factor of 1.5. In light of 10~dB or in a field that scatters by 50~mG they are the best scheme, since neither disturbs them. Under every condition they end between 0.0019 and 0.0038. The initial temperature changes every scheme much less than the purity of the light and the scatter of the field.
+
+Among the EIT schemes the stretched pair is the lowest in a field that repeats within 10~mG, at every extinction ratio. In impure light it ends lower with one laser and an EOM than with free tones, at 0.0069 for 20~dB and 0.0089 for 10~dB. The four free tones lack the weak line of the EOM that empties $|1,0\rangle$ at 50~G (\hyperref[chapters:17_stretched_pair]{chapter 17}). With a scatter of 30~mG the clock pair is the better one. For 50~mG and more this chapter computes the clock pair alone.
+
+Degenerate Raman pulses end between the two methods in pure light, at 0.0086. A scatter of 50~mG raises this value to 0.011, and light of 10~dB to 0.057, above every other scheme. They need the pulses and the pumping light of the first method and a field tilted by 5$^\circ$, and they save the 6.8~GHz between the two Raman beams alone.
+
+\section{Every scheme}\label{chapters:37_best_scheme:every-scheme}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/37_best_scheme/images/fig3_schemes.pdf}
+  \caption{\pagefig{37.3}{fig:37.3}\textbf{The schemes} from 200/30~$\mu K$. (a) $\langle n\rangle$ in pure light and a steady field, at 20~dB and with a field that scatters by 20~mG from run to run. (b) What each scheme adds to the laser at 780~nm with its modulators, and the field that it bears.}
+\end{figure}
+
+With both methods $^{85}$Rb ends hotter than $^{87}$Rb. Its pulses on $|2,-2\rangle \to |3,-2\rangle$ reach 0.0034. On the D1 line two probes give EIT cooling a second channel, and the cloud ends at 0.0074 (\hyperref[chapters:34_cooling_channels]{chapter 34}). A tone that shifts the two sublevels brings the clock pair of this line to 0.0049 (\hyperref[chapters:34_cooling_channels:a-tone-that-shifts-the-two-sublevels]{chapter 34}). Circular lattice light brings the stretched pair to 0.0034 with one laser and to 0.0026 with free tones, the lowest value of EIT cooling (\hyperref[chapters:39_circular_lattice:the-stretched-pair-in-circular-light]{chapter 39}). The stretched pair of this line has 0.0091 at 20~dB and 0.015 at 10~dB. With the light of the EOM in place of free tones the stretched pair of the D2 line reaches 0.0073 in pure light and 0.0089 at 10~dB (\hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}).
+
+The pulses take light far from the D2 line, here from a second laser 500~GHz away, and a generator that times and shapes every one of them (Fig.~\ref{fig:37.3}$b$). The thermometry of \hyperref[chapters:35_repeated_pulses]{chapter 35} takes both as well. EIT cooling takes one laser and constant light. The two methods combine. After 10~ms of EIT cooling in the light of the design to build now ten cycles of pulses, 0.2~ms, lower $\langle n\rangle$ from 0.025 to 0.0020 (\hyperref[chapters:37_best_scheme_appendix:b-pulses-after-eit-cooling]{Appendix B}).
+
+\section{The speed}\label{chapters:37_best_scheme:the-speed}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/37_best_scheme/images/fig4_time.pdf}
+  \caption{\pagefig{37.4}{fig:37.4}\textbf{$\langle n\rangle$ against the cooling time} in pure light and a steady field, from (a) 100/15~$\mu K$, (b) 200/30~$\mu K$ and (c) 400/60~$\mu K$.}
+\end{figure}
+
+The initial temperature sets a delay and hardly changes the value at the end. From 400/60~$\mu K$ the pulses on $|1,-1\rangle$ fall below 0.1 after 1.9~ms, against 1.3~ms from 200/30~$\mu K$. One cycle of a pulse and of the pumping light takes 20~$\mu s$. Within 12~$\mu m$ of the axis it removes one quantum with a probability of 0.25 to 0.95. The 480 cycles in 10~ms are several times more than a hot atom needs.
+
+A hot cloud delays both methods alike. From 400/60~$\mu K$ the stretched pair falls below 0.1 after 2.0~ms, and the clock pair after 2.3~ms, close to the 2.5~ms of the pulses on $|1,0\rangle$ (Fig.~\ref{fig:37.4}$c$). The pulses on $|1,-1\rangle$ stand at 0.56 after 1~ms and at 0.074 after 2~ms, against 0.58 and 0.098 of the stretched pair. No light was optimized for these early times. At the end the pulses are ahead from every initial temperature.
+
+Longer cooling gains little. In the light of one laser the clock pair ends at 0.015 between 17 and 20~ms, against 0.016 between 7 and 10~ms, and at 0.060 against 0.062 in light of 10~dB. The stretched pair ends at 0.0071 and 0.0077, against 0.0073 and 0.0089. The atoms lost by the clock pair in pure light rise from 2.2 to 3.1~percent. Settings optimized for 20~ms lower the estimate of the clock pair by another 3~percent.
+
+A hot cloud loses atoms. Of the thermal atoms in the core 28~percent start on bound orbits inside it at 400/60~$\mu K$, against 52~percent at 200/30~$\mu K$. Of these the cooling loses 5~percent and 1~percent. The clouds of this chapter hold the atoms that stay. Atoms above the depth of a site, which their angular momentum can keep in the core for some milliseconds, are not in them.
+
+\section{Errors of every kind}\label{chapters:37_best_scheme:errors-of-every-kind}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/37_best_scheme/images/fig5_errors.pdf}
+  \caption{\pagefig{37.5}{fig:37.5}\textbf{Laboratories with errors.} Each point is a laboratory whose light, field, lattice and start are drawn at random (\hyperref[chapters:37_best_scheme_appendix:d-the-laboratories]{Appendix D}). The settings are those optimized for 20~dB and stay the same. The bars hold 68~percent of the laboratories, with the median as a line. The black marks give $\langle n\rangle$ without errors. The values are those of the estimates.}
+\end{figure}
+
+The first set of laboratories has errors of 5~percent in every power and of 10~mG in the field, light of 18 to 35~dB and the noise of the lattice and of the Raman beams. Its medians are 0.0021 for the pulses on $|1,-1\rangle$ and 0.0036 for those on $|1,0\rangle$ (Fig.~\ref{fig:37.5}a). On the D2 line the stretched pair has 0.0081 and the clock pair 0.016. On the D1 line the clock pair with the shifting tone has 0.0069 and the stretched pair in circular lattice light 0.0047, the lowest ones of EIT cooling.
+
+With errors twice as large those of the pulses are 0.0026 and 0.0040, those of the two pairs of the D2 line 0.012 and 0.027. The two lights of the D1 line have 0.016 and 0.011. The tail of EIT cooling grows most. The pulses on $|1,-1\rangle$ stay below 0.0067 in 84~percent of them, and the clock pair of the D2 line below 0.12. The tail is longest in circular lattice light, with 0.28 (Fig.~\ref{fig:37.5}$b$). The spectrum of a pulse is about 100~kHz wide. The dark state bears an error of a few kilohertz in the two-photon detuning (\hyperref[chapters:32_free_tones:the-power-of-each-tone]{chapter 32}), which the light shifts of the control and of the repumper exceed.
+
+\section{The noise of the lattice}\label{chapters:37_best_scheme:the-noise-of-the-lattice}
+
+The clouds of both methods hold no noise of the lattice. A fluctuation of its depth near twice the axial frequency, 600~kHz, heats the atoms (\hyperref[chapters:15_raman_thermometry_appendix:a-lattice-noise-and-parametric-heating]{appendix of chapter 15}). With a noise of $-115$~dB/Hz $\langle n\rangle$ of the four schemes rises by at most 0.00032. At $-105$~dB/Hz the pulses on $|1,-1\rangle$ rise by 0.0011 and the clock pair by 0.0033.
+
+The relative phase of the two lattice beams shakes the atoms along the fiber. Its noise near the axial frequency, 300~kHz, is the more critical one (\hyperref[chapters:37_best_scheme_appendix:c-the-noise-of-the-lattice]{Appendix C}). At $-130$ dBc/Hz $\langle n\rangle$ rises by at most 0.00041. At $-120$ dBc/Hz the pulses rise by 0.0011 and the clock pair by 0.0041. The order of the schemes stays the same.
+
+\section{Several atoms in a site}\label{chapters:37_best_scheme:several-atoms-in-a-site}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/37_best_scheme/images/fig6_shared.pdf}
+  \caption{\pagefig{37.6}{fig:37.6}\textbf{Several atoms in a site.} $\langle n\rangle$ against the mean number of other atoms in the site of an atom, its partners, from 200/30~$\mu K$ in pure light. The thick lines have the light optimized for each number of partners, and the thin lines keep the light of one atom. All follow Eq.~\eqref{eq:37.1}. The upper axis gives the atoms of a cloud with the length of the molasses, and the dotted lines mark $10^{4}$ and $10^{5}$ of them.}
+\end{figure}
+
+The cooling itself does not degrade with several atoms in a site. Collisions add heat to it. The light cools the motion along the fiber alone, and the motion across the core stays at 200~$\mu K$, which is 14 axial quanta. A collision turns a part of this energy into axial quanta (\hyperref[chapters:23_density]{chapter 23}).
+
+An atom of these clouds collides with one partner 7.1 times per second. Of these collisions 45~percent leave it in $n = 0$, and 14~percent give it five quanta or more. The mean is 2 quanta, and the hard collisions hold 60~percent of them. The light takes the quanta away one at a time. From an atom in $n = 5$ the pulses remove 9 in a millisecond and EIT cooling 7.
+
+The mean occupation of an atom with $N$ partners in its site follows
+\begin{equation}
+\langle n\rangle = n_1 + b N^{c},
+\pageeq{37.1}{eq:37.1}
+\end{equation}
+
+\noindent with $n_{1}$ the value of one atom. With the light of one atom every partner adds the same heat and $c = 1$. Here $b$ is 0.0065 for the pulses, 0.0061 for the stretched pair and 0.0085 for the clock pair (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/37_best_scheme/VALIDATION.md\#c-the-collisions}{validation}). Light optimized for $N$ partners cools faster and ends higher without them, so that $\langle n\rangle$ follows the lower envelope of such lines and $c$ is below 1.
+
+The rise looks large beside the 0.0005 of one atom. With one partner 99.8~percent of the atoms are still in $n = 0$.
+
+An atom in a cloud of $10^{4}$ atoms with the length of the molasses has 1.4 partners on average (\hyperref[chapters:23_density:the-number-of-atoms-in-a-site]{chapter 23}). The settings of one atom are too slow for this cloud. A search that holds the collisions brings the pulses from 0.0093 to 0.0052 and the stretched pair from 0.014 to 0.011 (thick lines in Fig.~\ref{fig:37.6}). The pumping light of the pulses is then 5 times stronger, and the probe of the stretched pair 3.5 times. One atom in a site would end higher in this light, at 0.0014 and 0.0056 in the estimates.
+
+In a cloud of $10^{5}$ atoms an atom has 14 partners. With the light optimized for them the pulses on $|1,-1\rangle$ and $|1,0\rangle$ end at 0.026 and 0.035, and the stretched pair and the clock pair at 0.032 and 0.054. With such light each further partner adds 0.0017 to $\langle n\rangle$ with the pulses on $|1,-1\rangle$ and 0.0017 with the stretched pair, since both cool equally fast. The clock pair cools more slowly, and each partner adds 0.0029. Of the atoms at the start 88~percent end trapped in the axial ground level with these pulses and 86~percent with the stretched pair. The lower limit of the pulses thus needs few atoms in each site, from a smaller or a longer cloud.
+
+Light can also excite two atoms of a site together, after which they can leave it (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/23_density/VALIDATION.md\#what-the-model-leaves-out}{chapter 23}). These clouds leave this loss out. In the lattice of ref. \cite{Xin2025_63} EIT cooling kept the sites with several atoms for 10~ms.
+
+The \hyperref[chapters:37_best_scheme_appendix]{appendix} gives the conditions, the pulses after EIT cooling and the model of the noise. The \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/37_best_scheme/VALIDATION.md}{validation} holds a second program for the pulses and the published experiments.

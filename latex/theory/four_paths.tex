@@ -1,0 +1,113 @@
+% written by tools/latex.py from theory/four_paths.md
+
+\pagegroup{Four paths in two $\Lambda$ systems}\label{theory:four_paths}
+
+\section{Two excited hyperfine levels, four paths}\label{theory:four_paths:t25-two-excited-hyperfine-levels-four-paths}
+
+The probe and the control reach the excited sublevel of each $\Lambda$ system in both excited hyperfine levels. $F' = 1$ lies $\omega'_{\mathrm{hfs}}/2\pi = 816.66$~MHz below $F' = 2$ (Fig.~\ref{fig:T.11}). The clock pair meets $|2',0\rangle$ and $|1',0\rangle$, and the second pair $|2',+1\rangle$ and $|1',+1\rangle$.
+
+The spectrum of the probe is the sum of four paths in two systems. The two paths of one system start and end in the same ground sublevels. Their amplitudes therefore add before the rate is taken, and they interfere. With $\sigma$ light and the field along the axis the two systems do not interfere (Sect.~\ref{theory:magnetic_field:t20-the-second-lambda-system}). Their rates add, weighted by their populations. This is the 2 $\times$ 2 structure of the Fano figures of chapters 6 and 7.
+
+The couplings of the paths through $F' = 1$ are those through $F' = 2$ times the ratios $\kappa_c$ for the control and $\kappa_p$ for the probe. These are ratios of dipole matrix elements of the diagonalization. The clock system has $\kappa_c = -1$ and $\kappa_p = +1$, and the second one $\kappa_c = - \surd$3 and $\kappa_p = +1/\surd$3.
+
+The signs follow from the electron and the nucleus. In the basis $|m'_J\rangle |m_I\rangle$ of $5P_{1}/_{2}$, $|F' = 2, 0\rangle$ and $|F' = 1, 0\rangle$ are the symmetric and the antisymmetric superposition of $|+1/2, -1/2\rangle$ and $|-1/2, +1/2\rangle$. A dipole transition changes $m_J$ and leaves $m_I$ unchanged, so the $\sigma^{+}$ probe takes $|1,-1\rangle$ only to $|+1/2, -1/2\rangle$ and the $\sigma^{-}$ control takes $|2,+1\rangle$ only to $|-1/2, +1/2\rangle$. The probe therefore reaches the two excited hyperfine levels with the same sign. The control reaches them with opposite signs. Hence $\kappa_c \kappa_p = -1$ in both systems.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/theory/images/fig11_paths_scheme.pdf}
+  \caption{\pagefig{T.11}{fig:T.11}\textbf{The four paths of the probe and the control.} The ground and excited sublevels of the clock (a) and the second (b) $\Lambda$ system. The couplings of the probe (dashed) and of the control (solid) are labeled with their dipole matrix elements. The probe propagates along $- z$ and the control along +$z$. The unit is $\langle J = 1/2\|er\|J' = 1/2\rangle$, from the diagonalization at zero field. The ratios $\kappa_c$ and $\kappa_p$ of the couplings through $F' = 1$ to those through $F' = 2$ are also given. The diagram shows the couplings and their signs. The energies of the sublevels are those of Fig.~\ref{fig:3.1} of \hyperref[chapters:03_d1_manifold:model-and-parameters]{chapter 3}.}
+\end{figure}
+
+\textbf{Discussion.} Without the excited hyperfine splitting the probe and the control would excite two orthogonal states, $|+1/2, -1/2\rangle$ and $|-1/2, +1/2\rangle$. They would form no $\Lambda$ system at all. The interference of EIT on the D1 line exists because the control is detuned from $F' = 2$ by $\Delta$, much less than $\omega'_{\mathrm{hfs}}$. One excited hyperfine level therefore dominates.
+
+\section{No exact dark state}\label{theory:four_paths:t26-no-exact-dark-state}
+
+A ground superposition $c_{1} |g_{1}\rangle + c_{2} |g_{2}\rangle$ is dark only if it is dark on every excited state it reaches. By Eq.~\eqref{eq:T.5} on each path $\Omega_p$ $c_{1} + \Omega_c$ $c_{2} = 0$ and $\kappa_p \Omega_p$ $c_{1} + \kappa_c \Omega_c$ $c_{2} = 0$. A nonzero superposition satisfies both only if
+\begin{equation}
+\kappa_c = \kappa_p,
+\pageeq{T.41}{eq:T.41}
+\end{equation}
+
+\noindent the same ratio of probe to control coupling on both paths. On the D1 line $\kappa_c = - \kappa_p$ in the clock system and $\kappa_c = -3 \kappa_p$ in the second. The superposition dark on the path through $F' = 2$ is therefore bright on the path through $F' = 1$, where its two amplitudes add. For the clock system its excitation through $|1',0\rangle$ is twice the sum of the incoherent rates of its two components (\hyperref[chapters:07_f1_interference_appendix:b-dark-state-on-f--1]{Appendix B of chapter 7}). Neither system keeps an exact dark state.
+
+The two paths also share the two-photon coupling between the ground states. This is the amplitude of the Raman transition $|g_{1}\rangle \to |g_{2}\rangle$. It is a sum over the excited states of $\Omega_p \Omega_c$/2D for each, with its signs. With $\kappa_c \kappa_p = -1$ the path through $F' = 1$ lowers it by the fraction $\Delta$/($\Delta + \omega'_{\mathrm{hfs}}$). This is 23~percent at the detuning of Table~T.1 and 5.3~percent at the optimum of chapter 7. For $\Delta \gg \omega'_{\mathrm{hfs}}$ the two paths cancel and the Raman coupling vanishes.
+
+\textbf{Discussion.} Eq.~\eqref{eq:T.41} fails for every setting, so no setting removes the path through $F' = 1$. The settings control only its weight, through the ratio of the two detunings $\Delta$/($\Delta + \omega'_{\mathrm{hfs}}$). This is a second reason for which the optima of the D1 line lie at $\Delta/2\pi$ of tens of megahertz. The first is the cooling rate that Eq.~\eqref{eq:T.29} allows.
+
+\section{The amplitude of two paths}\label{theory:four_paths:t27-the-amplitude-of-two-paths}
+
+With the two excited states eliminated (|$\delta$| $\ll$ $\Delta$) the amplitude of the probe of one system is (\hyperref[theory:appendix:e-two-excited-states]{Appendix E})
+\begin{equation}
+A(\delta) = \chi_p + \frac{\chi_R^2}{\delta - \chi_c} = \chi_p\frac{\delta - \delta_0}{\delta - \chi_c}, \qquad \delta_0 = \chi_c - \frac{\chi_R^2}{\chi_p},
+\pageeq{T.42}{eq:T.42}
+\end{equation}
+
+\noindent with
+\begin{equation}
+\begin{aligned}
+\chi_p &= \frac{\Omega_p^2}{4}\left(\Pi_2 + \kappa_p^2\Pi_1\right), \qquad \chi_c = \frac{\Omega_c^2}{4}\left(\Pi_2 + \kappa_c^2\Pi_1\right), \qquad \chi_R = \frac{\Omega_p\Omega_c}{4}\left(\Pi_2 + \kappa_c\kappa_p\Pi_1\right), \\
+\Pi_2 &= \frac{1}{\Delta + i\Gamma/2}, \qquad \Pi_1 = \frac{1}{\Delta + \omega'_\mathrm{hfs} + i\Gamma/2}, 
+\end{aligned}
+\pageeq{T.43}{eq:T.43}
+\end{equation}
+
+\noindent where $\delta$ is the two-photon detuning of the system. The Rabi frequencies on its path through $F' = 2$ are $\Omega_c$ and $\Omega_p$. $\Pi_{2}$ and $\Pi_{1}$ are the propagators of the two excited states, which are eliminated. Each term has a meaning. $\chi_p$ is the complex light shift of $|g_{1}\rangle$ by the probe. It is the background that the broad resonances give. $\chi_c$ is the complex light shift of $|g_{2}\rangle$ by the control through both excited levels. Its real part places the narrow resonance, and $-2$ Im $\chi_c = \gamma_{+}$ is its width. $\chi_R$ is the two-photon coupling of the two paths with their signs. With one path ($\Pi_{1} = 0$) Eq.~\eqref{eq:T.42} is the Fano profile of Sect.~\ref{theory:dark_states:t6-the-excitation-spectrum-and-the-fano-profile}, and $\delta_{0} = 0$. With two paths,
+\begin{equation}
+\delta_0 = \frac{\Omega_c^2}{4}\frac{(\kappa_c - \kappa_p)^2\Pi_2\Pi_1}{\Pi_2 + \kappa_p^2\Pi_1},
+\pageeq{T.44}{eq:T.44}
+\end{equation}
+
+\noindent which vanishes only for $\kappa_c = \kappa_p$, Eq.~\eqref{eq:T.41}. Equations ($T$.42) to ($T$.44) give each feature of the profile, here for $\Gamma \ll \Delta$ and with $\kappa_c \kappa_p = -1$:
+
+\emph{ The zero $\delta_{0}$ is complex. It lies below the real axis, so |A| has a nonzero minimum at Re $\delta_{0}$. For the clock system Re $\delta_{0}$ is $\Omega_c^{2}$/($2\Delta + \omega'_{\mathrm{hfs}}$). } The narrow peak lies at Re $\chi_c$ = ($\Omega_c^{2}$/4)[1/$\Delta + \kappa_c^{2}$/($\Delta + \omega'_{\mathrm{hfs}}$)]: the path through $F' = 1$ adds its own light shift to that of Eq.~\eqref{eq:T.10}. For the clock system it lies ($\Omega_c^{2}/4\Delta$)$\omega^{\prime 2}_{\mathrm{hfs}}$/[($\Delta + \omega'_{\mathrm{hfs}}$)($2\Delta + \omega'_{\mathrm{hfs}}$)] above the minimum, less than the $\delta_{+}$ of one path. \emph{ The width is $\gamma_{+} = \Gamma$($\Omega_c^{2}$/4)[1/$\Delta^{2} + \kappa_c^{2}$/($\Delta + \omega'_{\mathrm{hfs}}$)$^{2}$]: the path through $F' = 1$ adds its scattering. } The amplitude of each path vanishes where the ground superposition is dark on that path. For the clock system this is at $\Omega_c^{2}$/2($\Delta + \omega'_{\mathrm{hfs}}$) for the path through $F' = 2$ and at $\Omega_c^{2}/2\Delta$ for the path through $F' = 1$. They lie on the two sides of the narrow peak.
+
+The height of the narrow peak is 4|$\chi_R$|$^{2}/\gamma_{+}$. It is lower than the $S_{0}$ of one path, because the path through $F' = 1$ lowers the two-photon coupling and widens the resonance:
+\begin{equation}
+\frac{S_\mathrm{peak}}{S_0} = \frac{\omega_\mathrm{hfs}'^2}{(\Delta + \omega'_\mathrm{hfs})^2 + \kappa_c^2\Delta^2}.
+\pageeq{T.45}{eq:T.45}
+\end{equation}
+
+The depth of the minimum is set by the ratio of the natural width to the excited hyperfine splitting alone, whatever the detuning and the Rabi frequencies:
+\begin{equation}
+\frac{2|A|_\mathrm{min}}{S_0} = \left(\frac{\Gamma}{2\omega'_\mathrm{hfs}}\right)^2(\kappa_c - \kappa_p)^2(1 + \kappa_p^2),
+\pageeq{T.46}{eq:T.46}
+\end{equation}
+
+\noindent that is 2($\Gamma/\omega'_{\mathrm{hfs}}$)$^{2} = 9.9\times10^{-5}$ for the clock system and (16/9)($\Gamma/\omega'_{\mathrm{hfs}}$)$^{2} = 8.8\times10^{-5}$ for the second.
+
+Figure $T$.12 shows the two systems at the detuning and the probe ratio of Table~T.1. The control is lowered by the factor 0.900 to $\Omega_c/2\pi = 15.63$~MHz. The narrow peak of the clock system then lies on the red sideband again. With the control of Table~T.1 the path through $F' = 1$ adds 71~kHz to its light shift. The minimum of |A| of the clock system lies at 185.5~kHz, against 185.6~kHz from Eq.~\eqref{eq:T.44}. There 2|A|/$S_{0} = 9.9\times10^{-5}$. The narrow peak is 0.555 $S_{0}$ high, against 0.556 $S_{0}$ from Eq.~\eqref{eq:T.45}.
+
+The paths vanish at 114.5 and 488.0~kHz. On the carrier the clock system scatters $3.8\times10^{-5}$ $S_{0}$, where one path scatters nothing. The rate $-2$ Im A never exceeds 2|A|. Eq.~\eqref{eq:T.46} therefore bounds the rate at the minimum of |A|. The rate itself can be lower elsewhere, as on the carrier.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/theory/images/fig12_paths.pdf}
+  \caption{\pagefig{T.12}{fig:T.12}\textbf{The two paths of each $\Lambda$ system.} For $\Delta/2\pi = 250$~MHz, $\Omega_p/\Omega_c = 0.015$, $\Omega_c/2\pi = 15.63$~MHz and $\delta_Z/2\pi = 24$~kHz. Both narrow peaks then lie on the red sideband. All panels are against the offset $\nu$ of the probe from the dark resonance of the clock pair without $F' = 1$. (a, b) The modulus of the amplitude $b_k$[($\nu - H$)$^{-1} b$]\_k of each path (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/spectrum.py}{\texttt{core/\allowbreak{}spectrum.\allowbreak{}py}}) and of their sum, in units of $S_{0}$/2 of the clock system. (c, d) Their phases. (e) The excitation rate of each system, with both paths and without the path through $F' = 1$ (dotted), in units of $S_{0}$.}
+\end{figure}
+
+\textbf{Discussion.} The path through $F' = 1$ moves every feature of the Fano profile \cite{Fano1961_1866}, in ways that Eqs.~\eqref{eq:T.42} to \eqref{eq:T.46} quantify. It lifts the zero of |A| to a finite minimum of universal depth. It adds to the light shift and to the width of the narrow resonance. It lowers the height of the narrow resonance. All of these scale with $\Delta$/($\Delta + \omega'_{\mathrm{hfs}}$), so they are a few percent at the optima of chapter 7. The settings must be found with the paths included, since the light shift through $F' = 1$ alone moves the narrow peak by more than its width.
+
+\section{Closed forms of the Fano profiles of chapters 6 and 7}\label{theory:four_paths:t28-closed-forms-of-the-fano-profiles-of-chapters-6-and-7}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig6_interference.pdf}
+  \caption{\pagefig{7.6}{fig:7.6}\textbf{The two $\Lambda$ systems at its optimum.} (a to d) The moduli and the phases of the amplitudes of each path and of their sum. (e) The excitation rate of each system. (f) The rates weighted by the populations of the systems.}
+\end{figure}
+
+Figures 6.5 and 7.5 show the clock system and Figs.~\ref{fig:6.6} and \ref{fig:7.6} both systems, in the representation of Fig.~\ref{fig:T.5}. Their zero of $\nu$ is the probe at the optimum, so that the two-photon detuning of the clock pair is $\nu + \delta_{\mathrm{eff}}$.
+
+\begin{enumerate}
+  \item The minimum of the modulus of the sum marks the dark resonance. In chapter 6 it lies at $\nu = - \delta_{\mathrm{eff}} = +4.2$~kHz, and its small depth comes from the rate at which the other tones empty $|2,+1\rangle$. In chapter 7 it is the zero $\delta_{0}$ of Eq.~\eqref{eq:T.44} lifted off the real axis, at $\Omega_c^{2}$/($2\Delta + \omega'_{\mathrm{hfs}}$) $-$ $\delta_{\mathrm{eff}} = 62$ $-$ 26 = 36~kHz.
+  \item The zeros of single paths are not dark states. Each marks the superposition dark on that path only.
+  \item The narrow peak lies a light shift above the minimum, 297 and 264~kHz in chapters 6 and 7. The second system has its peak closer to its minimum by the factor of Eq.~\eqref{eq:T.37}. The field offsets its minimum by $\delta_Z$, so that both peaks reach the red sideband (Sect.~\ref{theory:magnetic_field:t21-the-optimum-near-zero-field}).
+  \item With one path the narrow peak is $S_{0}$ high and $\gamma_{+}$ wide, as in Eq.~\eqref{eq:T.16}. With two paths, in chapter 7, it is 0.895 $S_{0}$ high and 39.2~kHz wide.
+  \item The motion samples each spectrum at $\nu$ = +$\omega_z$ to cool and at $- \omega_z$ to heat, by Eq.~\eqref{eq:T.23}. A peak off the red sideband by more than its half-width reduces the cooling rate, while the heating barely changes.
+  \item Panel (f) weights the two spectra by the populations. The clock system dominates the cooling and the second system the scattering on the carrier, being off its own dark resonance there.
+\end{enumerate}
+
+The full model of chapters 6 and 7 adds the light shifts and the scattering by the other tones, which move each feature by a few kilohertz.
+
+\hyperref[chapters:01_three_level]{Chapter 1} solves the master equation without expanding the recoil in $\eta$ and optimizes the settings for $\langle n\rangle$ after 10~ms.
+
+The derivations behind the theory are in its \hyperref[theory:appendix]{appendix}, and its numerical checks in its \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/theory/VALIDATION.md}{validation}.

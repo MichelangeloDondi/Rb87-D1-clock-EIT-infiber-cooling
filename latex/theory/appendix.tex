@@ -1,0 +1,118 @@
+% written by tools/latex.py from theory/APPENDIX.md
+
+\pageappendix{theory:appendix}
+
+This appendix derives the results that the sections of the theory state. Each derivation starts from a Hamiltonian of the theory and uses only algebra, so that a reader can repeat it line by line.
+
+\section{The two-level atom in the rotating frame}\label{theory:appendix:a-the-two-level-atom-in-the-rotating-frame}
+
+In the laboratory frame the atom of Sect.~\ref{theory:two_level_atom:t2-the-driven-two-level-atom} has the Hamiltonian $\hbar \omega_{0} |e\rangle\langle e|$ $-$ $d \cdot E(t)$. The field is $E(t) = \mathcal{E}$ $\varepsilon$ cos $\omega t$, of amplitude $\mathcal{E}$ and polarization $\varepsilon$. With $\Omega = - \langle e|d\cdot\varepsilon|g\rangle \mathcal{E}/\hbar$ taken real, the coupling is $\hbar \Omega$ cos $\omega t$ ($|e\rangle\langle g| + |g\rangle\langle e|$). The frame that rotates with the field is defined by the unitary transformation exp($i \omega t |e\rangle\langle e|$). In it the coupling becomes ($\hbar \Omega$/2)(1 + $e^{2i\omega t}$)$|e\rangle\langle g| + h$.c. The state $|e\rangle$ acquires the energy $- \hbar$($\omega - \omega_{0}$) = $- \hbar D$. The rotating-wave approximation drops the terms at $2\omega$, which average out over times long compared with 1/$\omega$. Adding $\hbar D$ to every energy changes no dynamics and gives Eq.~\eqref{eq:T.1}. Its eigenvalues solve ($D$ $-$ E/$\hbar$)($- E/\hbar$) $-$ $\Omega^{2}$/4 = 0, which is Eq.~\eqref{eq:T.2}.
+
+The decay of $|e\rangle$ at the rate $\Gamma$ enters the master equation through the jump operator $\surd \Gamma |g\rangle\langle e|$. For the density matrix $\rho$ in the basis $|g\rangle$, $|e\rangle$ it gives the optical Bloch equations
+\begin{equation}
+\dot\rho_{ee} = -\Gamma\rho_{ee} - \frac{i\Omega}{2}\left(\rho_{ge} - \rho_{eg}\right), \qquad \dot\rho_{eg} = \left(iD - \frac{\Gamma}{2}\right)\rho_{eg} - \frac{i\Omega}{2}\left(\rho_{gg} - \rho_{ee}\right).
+\pageeq{A1}{eq:theory:appendix:A1}
+\end{equation}
+
+In the stationary state the second equation gives $\rho_{\mathrm{eg}}$ = ($\Omega$/2)($\rho_{\mathrm{gg}} - \rho_{\mathrm{ee}}$)/($D + i \Gamma$/2), and the first then gives $\Gamma \rho_{\mathrm{ee}} = \Gamma$($\Omega^{2}$/4)($\rho_{\mathrm{gg}} - \rho_{\mathrm{ee}}$)/($D^{2} + \Gamma^{2}$/4). With $\rho_{\mathrm{gg}} + \rho_{\mathrm{ee}} = 1$,
+\begin{equation}
+\rho_{ee} = \frac{\Omega^2/4}{D^2 + \Gamma^2/4 + \Omega^2/2} = \frac{1}{2}\frac{s}{1 + s}, \qquad s = \frac{2\Omega^2}{\Gamma^2 + 4D^2},
+\pageeq{A2}{eq:theory:appendix:A2}
+\end{equation}
+
+\noindent and $\Gamma \rho_{\mathrm{ee}}$ is the scattering rate of Eq.~\eqref{eq:T.3}. The same physics appears in the non-Hermitian Hamiltonian $H - i \hbar \Gamma |e\rangle\langle e|$/2. To second order in $\Omega$, its eigenvalue that continues $|g\rangle$ is
+\begin{equation}
+\lambda_g \simeq D + \frac{\Omega^2/4}{D + i\Gamma/2} = D + \frac{\Omega^2 D/4}{D^2 + \Gamma^2/4} - \frac{i}{2}\frac{\Gamma\Omega^2/4}{D^2 + \Gamma^2/4}:
+\pageeq{A3}{eq:theory:appendix:A3}
+\end{equation}
+
+\noindent its real part is the light shift of Eq.~\eqref{eq:T.2}, and its width $-2$ Im $\lambda_g$ is the weak-drive scattering rate of Eq.~\eqref{eq:T.3}. The width of the light-shifted ground state is the rate at which it scatters photons. Section $T$.5 uses this identity for the narrow dressed state.
+
+\section{The excitation spectrum of the $\Lambda$ system}\label{theory:appendix:b-the-excitation-spectrum-of-the-lambda-system}
+
+A weak probe drives the atom out of $|g_{1}\rangle$, which stays populated to lowest order in $\Omega_p$. In the frame of Eq.~\eqref{eq:T.4} $|g_{1}\rangle$ has the energy $E = \Delta + \delta$. The amplitudes $c_e$ and $c_{2}$ that the probe builds in $|e\rangle$ and $|g_{2}\rangle$ follow it at this energy. They obey the Schrödinger equation of the non-Hermitian Hamiltonian of $|e\rangle$ and $|g_{2}\rangle$ with the probe as a source,
+\begin{equation}
+\left(E + \frac{i\Gamma}{2}\right)c_e - \frac{\Omega_c}{2}c_2 = \frac{\Omega_p}{2}, \qquad (E - \Delta)c_2 - \frac{\Omega_c}{2}c_e = 0.
+\pageeq{A4}{eq:theory:appendix:A4}
+\end{equation}
+
+The second equation gives $c_{2}$ = ($\Omega_c$/2)$c_e$/($E - \Delta$), the round trip to $|g_{2}\rangle$. The first then gives $c_e$ = ($\Omega_p$/2)$G_{\Omega_c}$($E$) with the propagator of Eq.~\eqref{eq:T.12}. The atom leaves through the decay of $|e\rangle$ at the rate $\Gamma$|$c_e$|$^{2}$, which is Eq.~\eqref{eq:T.13}. Only $|e\rangle$ decays, so the same rate is $-2$ Im[($\Omega_p$/2)$c_e$] = $-2$ Im A. This is the optical theorem. Multiplying Eq.~\eqref{eq:theory:appendix:A4} by the conjugate amplitudes and taking the imaginary part gives $-2$ Im[($\Omega_p$/2)$c_e$] = $\Gamma$|$c_e$|$^{2}$. Multiplying out $G$ with $E = \Delta + \delta$ gives the last form of Eq.~\eqref{eq:T.13}.
+
+\textbf{The pole decomposition.} The denominator of G\_$\Omega$($E$) = ($E - \Delta$)/[($E + i \Gamma$/2)($E - \Delta$) $-$ $\Omega^{2}$/4] is the characteristic polynomial of the matrix with $\Delta$ and $- i \Gamma$/2 on its diagonal and $\Omega$/2 off it. It therefore equals ($E - \lambda_{+}$)($E - \lambda_{-}$). For $\lambda_{+} \neq \lambda_{-}$ the partial fractions of ($E - \Delta$)/[($E - \lambda_{+}$)($E - \lambda_{-}$)] are Eq.~\eqref{eq:T.14}, with $r_{+} + r_{-} = 1$. For $\Omega > 0$ at $E = \Delta$ each term is $r \pm$/($\Delta - \lambda \pm$) = $-1$/($\lambda \pm - \lambda \mp$). This gives Eq.~\eqref{eq:T.15}.
+
+The squared pole separation is ($\lambda_{+} - \lambda_{-}$)$^{2}$ = ($\Delta + i \Gamma$/2)$^{2} + \Omega^{2}$. At $\Delta = 0$ and $\Omega = \Gamma$/2 the denominator becomes ($E + i \Gamma$/4)$^{2}$. The numerator $E$ still vanishes at resonance. For $\Delta = 0$ the rate away from $\delta = 0$ is $S_{0}$ divided by 1 + 4($\delta - \Omega^{2}$/($4\delta$))$^{2}/\Gamma^{2}$. It reaches $S_{0}$ at $\delta = \pm \Omega$/2.
+
+\textbf{The form of Fano.} By Eq.~\eqref{eq:T.10} $\Omega_c^{2}$/4 = $\delta_{+}$($\Delta + \delta_{+}$). Hence ($\Delta + \delta$)$\delta - \Omega_c^{2}$/4 = ($\delta - \delta_{+}$)($\Delta + \delta + \delta_{+}$). Eq.~\eqref{eq:T.13} is therefore exactly
+\begin{equation}
+S(\delta) = \frac{\Gamma\Omega_p^2}{4}\frac{\delta^2}{(\Delta + \delta + \delta_+)^2\left[(\delta - \delta_+)^2 + \gamma(\delta)^2/4\right]}, \qquad \gamma(\delta) = \frac{\Gamma\delta}{\Delta + \delta + \delta_+},
+\pageeq{A5}{eq:theory:appendix:A5}
+\end{equation}
+
+\noindent with $\gamma$($\delta_{+}$) = $\Gamma \delta_{+}$/($\Delta + 2\delta_{+}$) = $\Gamma$ sin$^{2} \theta = \gamma_{+}$. For |$\delta$| $\ll$ $\Delta$ the slowly varying factors take their values at $\delta_{+}$. Then $\Delta + \delta + \delta_{+} \simeq \Delta + 2\delta_{+}$ and $\gamma$($\delta$) $\simeq$ $\gamma_{+}$. With ($\Delta + 2\delta_{+}$)$\gamma_{+} = \Gamma \delta_{+}$ Eq.~\eqref{eq:theory:appendix:A5} becomes Eq.~\eqref{eq:T.16}. The relative error is of order |$\delta$|/$\Delta$. It is of order $\Gamma/\Delta$ near the narrow peak, where $\gamma$($\delta$) varies. It is below 1~percent between the two sidebands at the settings of Table~T.1 (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/theory/VALIDATION.md\#the-excitation-spectrum}{validation}). At $\delta = \delta_{+}$ Eq.~\eqref{eq:theory:appendix:A5} gives $S = \Omega_p^{2}/\Gamma = S_{0}$ exactly.
+
+\section{The cooling and heating rates}\label{theory:appendix:c-the-cooling-and-heating-rates}
+
+The coupling $H_{1}$ of Eq.~\eqref{eq:T.21} takes $|D, n\rangle$ to $|e, n - 1\rangle$ with the amplitude $\surd n$ $V$ of Eq.~\eqref{eq:T.20}. The energy of $|D, n\rangle$ is $\Delta + n \omega_z$. Measured from the motional energy ($n$ $-$ 1)$\omega_z$ of the final state, the atom therefore arrives at the energy $E = \Delta + \omega_z$. There the control and the probe dress $|e, n - 1\rangle$ with $|B, n - 1\rangle$ as in Eq.~\eqref{eq:theory:appendix:A4}, with the Rabi frequency $\Omega$ of the bright state. The atom decays from $|e\rangle$. The rate is that of Appendix B with $\Omega_p$/2 replaced by $\surd n$ $V$ and $E$ by $\Delta + \omega_z$. It is $nA_{-}$ with $A_{-}$ of Eq.~\eqref{eq:T.22}, and likewise ($n$ + 1)$A_{+}$ at $E = \Delta - \omega_z$. With $E = \Delta \pm \omega_z$ the bracket of Eq.~\eqref{eq:T.12} is $\Delta \pm \omega_z + i \Gamma$/2 $\mp$ $\Omega^{2}/4\omega_z$. This gives the last form of Eq.~\eqref{eq:T.22}. At the cooling condition of Eq.~\eqref{eq:T.26} the real part of this bracket vanishes for $A_{-}$ and equals $2\Delta$ for $A_{+}$, so that
+\begin{equation}
+A_- = \frac{4V^2}{\Gamma}, \qquad A_+ = \frac{V^2\Gamma}{4\Delta^2 + \Gamma^2/4}, \qquad \frac{A_+}{A_- - A_+} = \frac{\Gamma^2}{16\Delta^2},
+\pageeq{A6}{eq:theory:appendix:A6}
+\end{equation}
+
+\noindent which are Eqs.~\eqref{eq:T.27} and \eqref{eq:T.28}. After a shift of the summation index in each term, the mean of the rate equation ($T$.24) obeys
+\begin{equation}
+\frac{d\langle n\rangle}{dt} = \sum_n n\dot P_n = -(A_- - A_+)\langle n\rangle + A_+,
+\pageeq{A7}{eq:theory:appendix:A7}
+\end{equation}
+
+\noindent whose solution is Eq.~\eqref{eq:T.25}.
+
+\section{The Breit--Rabi formula and the clock field}\label{theory:appendix:d-the-breitrabi-formula-and-the-clock-field}
+
+For $J = 1$/2 the Hamiltonian of Eq.~\eqref{eq:T.30} conserves $m_F$ and couples at most the two product states $|m_J = +1/2, m_I = m_F - 1/2\rangle$ and $|m_J = -1/2, m_I = m_F + 1/2\rangle$. With $A_{\mathrm{hfs}} = \hbar \omega_{\mathrm{hfs}}$/2 the hyperfine constant and $I \cdot J = I_{z}J_z$ + ($I_{+} J_{-} + I_{-} J_{+}$)/2, the block of $m_F$ is
+\begin{equation}
+\begin{pmatrix} \frac{A_\mathrm{hfs}}{2}\left(m_F - \frac{1}{2}\right) + \mu_B B\left[\frac{g_J}{2} + g_I\left(m_F - \frac{1}{2}\right)\right] & \frac{A_\mathrm{hfs}}{2}\sqrt{\left(I + \frac{1}{2}\right)^2 - m_F^2} \\ \frac{A_\mathrm{hfs}}{2}\sqrt{\left(I + \frac{1}{2}\right)^2 - m_F^2} & -\frac{A_\mathrm{hfs}}{2}\left(m_F + \frac{1}{2}\right) + \mu_B B\left[-\frac{g_J}{2} + g_I\left(m_F + \frac{1}{2}\right)\right] \end{pmatrix}.
+\pageeq{A8}{eq:theory:appendix:A8}
+\end{equation}
+
+Half its trace is $- A_{\mathrm{hfs}}$/4 + $g_I \mu_B$ $m_F$ $B$, and its eigenvalues lie $\pm(1/2)$[($A_{\mathrm{hfs}}$ $m_F$ + ($g_J - g_I$)$\mu_B$ $B$)$^{2} + A_{\mathrm{hfs}}^{2}((I + 1/2) ^{2} - m_F^{2}$)]\textasciicircum{}\{1/2\} from it. With $A_{\mathrm{hfs}}(2I + 1)$/2 = $\hbar \omega_{\mathrm{hfs}}$ the root is ($\hbar \omega_{\mathrm{hfs}}$/2)(1 + $4m_F$ x/(2I + 1) + $x^{2} )^{1/2}$, which gives Eq.~\eqref{eq:T.31}. Its expansion to first order in $x$ gives Eq.~\eqref{eq:T.32}.
+
+The clock pair has $m_F = +1$ in $F = 2$ and $m_F = -1$ in $F = 1$, so that its frequency is
+\begin{equation}
+\omega_\mathrm{clock} = \frac{2g_I\mu_B B}{\hbar} + \frac{\omega_\mathrm{hfs}}{2}\left[\sqrt{1 + x + x^2} + \sqrt{1 - x + x^2}\right] = \omega_\mathrm{hfs} + \frac{2g_I\mu_B B}{\hbar} + \frac{3}{8}\omega_\mathrm{hfs}x^2 + O(x^4),
+\pageeq{A9}{eq:theory:appendix:A9}
+\end{equation}
+
+This is Eq.~\eqref{eq:T.33}, and its derivative vanishes at Eq.~\eqref{eq:T.34}. The second pair has $m_F = +2$ in $F = 2$ and $m_F = 0$ in $F = 1$. The root is exactly 1 + $x$ for $m_F = +2$. The same steps give $\delta_Z$ = ($\omega_{\mathrm{hfs}}$/2)($x - x^{2}$/4) + O($x^{4}$), whose first term is Eq.~\eqref{eq:T.36}.
+
+\textbf{Reversing the field.} Reversing the field is equivalent to exchanging $\sigma^{+}$ and $\sigma^{-}$ between the two beams. This holds because the energy of $|F, m_F\rangle$ in the field $- B$ equals that of $|F, -m_F\rangle$ in the field $B$.
+
+\section{Two excited states}\label{theory:appendix:e-two-excited-states}
+
+The probe and the control reach two excited states with the couplings of Sect.~\ref{theory:four_paths:t25-two-excited-hyperfine-levels-four-paths}. The state $|F' = 2\rangle$ is at the detuning $\Delta$ and $|F' = 1\rangle$ is at $\Delta + \omega'_{\mathrm{hfs}}$. The equations of Appendix B then become
+\begin{equation}
+\begin{aligned}
+\left(E + \frac{i\Gamma}{2}\right)c_{2'} - \frac{\Omega_c}{2}c_2 &= \frac{\Omega_p}{2}, \qquad \left(E + \omega'_\mathrm{hfs} + \frac{i\Gamma}{2}\right)c_{1'} - \frac{\kappa_c\Omega_c}{2}c_2 = \frac{\kappa_p\Omega_p}{2}, \\
+(E - \Delta)c_2 &= \frac{\Omega_c}{2}c_{2'} + \frac{\kappa_c\Omega_c}{2}c_{1'}, 
+\end{aligned}
+\pageeq{A10}{eq:theory:appendix:A10}
+\end{equation}
+
+\noindent with $E = \Delta + \delta$. For |$\delta$| $\ll$ $\Delta$ the two excited states follow the ground states adiabatically. Then $E + i \Gamma$/2 $\simeq$ 1/$\Pi_{2}$ and $E + \omega'_{\mathrm{hfs}} + i \Gamma$/2 $\simeq$ 1/$\Pi_{1}$, with $\Pi_{2}$ and $\Pi_{1}$ of Eq.~\eqref{eq:T.43}. Hence $c_{2}' = \Pi_{2}$($\Omega_p + \Omega_c$ $c_{2}$)/2 and $c_{1}' = \Pi_{1}$($\kappa_p \Omega_p + \kappa_c \Omega_c$ $c_{2}$)/2. Inserted in the last equation, they give $\delta c_{2} = \chi_R + \chi_c$ $c_{2}$. Hence $c_{2} = \chi_R$/($\delta - \chi_c$). The amplitude of the probe is the sum of its two paths, A = ($\Omega_p$/2)$c_{2}'$ + ($\kappa_p \Omega_p$/2)$c_{1}' = \chi_p + \chi_R$ $c_{2}$. This is Eq.~\eqref{eq:T.42} with $\chi_p$, $\chi_c$ and $\chi_R$ of Eq.~\eqref{eq:T.43}. Its zero is $\delta_{0} = \chi_c - \chi_R^{2}/\chi_p$. Since ($\Pi_{2} + \kappa_c^{2} \Pi_{1}$)($\Pi_{2} + \kappa_p^{2} \Pi_{1}$) $-$ ($\Pi_{2} + \kappa_c \kappa_p \Pi_{1}$)$^{2}$ = ($\kappa_c - \kappa_p$)$^{2} \Pi_{2} \Pi_{1}$, the zero is Eq.~\eqref{eq:T.44}.
+
+\textbf{The zeros of the paths.} The path through $F' = 2$ vanishes for $c_{2} = - \Omega_p/\Omega_c$, at $\delta = \chi_c - \chi_R \Omega_c/\Omega_p$ = ($\Omega_c^{2}$/4)$\kappa_c$($\kappa_c - \kappa_p$)$\Pi_{1}$. The path through $F' = 1$ vanishes for $c_{2} = - \kappa_p \Omega_p/\kappa_c \Omega_c$, at $\delta$ = ($\Omega_c^{2}$/4)(1 $-$ $\kappa_c/\kappa_p$)$\Pi_{2}$. For the clock system ($\kappa_c = -1$ and $\kappa_p = 1$) these are $\Omega_c^{2}$/2($\Delta + \omega'_{\mathrm{hfs}}$) and $\Omega_c^{2}/2\Delta$.
+
+\textbf{The height.} To first order in $\Gamma$, Im $\Pi_{2} = - \Gamma \Pi_{2}^{2}$/2 and Im $\Pi_{1} = - \Gamma \Pi_{1}^{2}$/2. Hence $\gamma_{+} = -2$ Im $\chi_c = \Gamma$($\Omega_c^{2}$/4)($\Pi_{2}^{2} + \kappa_c^{2} \Pi_{1}^{2}$), with $\Pi_{2}$ and $\Pi_{1}$ real. At $\delta$ = Re $\chi_c$ the amplitude is A $\simeq$ $\chi_p$ $-$ 2$i \chi_R^{2}/\gamma_{+}$, and $S = -2$ Im A $\simeq$ $4\chi_R^{2}/\gamma_{+}$. With $\kappa_c \kappa_p = -1$ we have $\chi_R$ = ($\Omega_p \Omega_c$/4)($\Pi_{2} - \Pi_{1}$). Then S/$S_{0}$ = ($\Pi_{2} - \Pi_{1}$)$^{2}$/($\Pi_{2}^{2} + \kappa_c^{2} \Pi_{1}^{2}$), which is Eq.~\eqref{eq:T.45}.
+
+\textbf{The depth.} Near Re $\delta_{0}$ and far from $\chi_c$ the amplitude is A $\simeq$ $\chi_p$($\delta - \delta_{0}$)/(Re $\delta_{0} - \chi_c$). Its modulus is smallest at $\delta$ = Re $\delta_{0}$, where |A| = |$\chi_p$||Im $\delta_{0}$|/|$\chi_c - \delta_{0}$|. To first order in $\Gamma$,
+\begin{equation}
+\mathrm{Im}(\delta_0) = -\frac{\Gamma}{2}\frac{\Omega_c^2}{4}(\kappa_c - \kappa_p)^2(1 + \kappa_p^2)\frac{\Pi_2^2\Pi_1^2}{(\Pi_2 + \kappa_p^2\Pi_1)^2}, \qquad \chi_c - \delta_0 = \frac{\chi_R^2}{\chi_p} = \frac{\Omega_c^2}{4}\frac{(\Pi_2 + \kappa_c\kappa_p\Pi_1)^2}{\Pi_2 + \kappa_p^2\Pi_1},
+\pageeq{A11}{eq:theory:appendix:A11}
+\end{equation}
+
+\noindent and with |$\chi_p$| = ($\Omega_p^{2}$/4)($\Pi_{2} + \kappa_p^{2} \Pi_{1}$) and $S_{0} = \Omega_p^{2}/\Gamma$,
+\begin{equation}
+\frac{2|A|_\mathrm{min}}{S_0} = \frac{\Gamma^2}{4}(\kappa_c - \kappa_p)^2(1 + \kappa_p^2)\left(\frac{\Pi_2\Pi_1}{\Pi_2 + \kappa_c\kappa_p\Pi_1}\right)^2.
+\pageeq{A12}{eq:theory:appendix:A12}
+\end{equation}
+
+With $\kappa_c \kappa_p = -1$ we have $\Pi_{2} \Pi_{1}$/($\Pi_{2} - \Pi_{1}$) = 1/$\omega'_{\mathrm{hfs}}$ for real $\Pi_{2}$ and $\Pi_{1}$. This gives Eq.~\eqref{eq:T.46}. The depth does not depend on $\Delta$, $\Omega_c$ or $\Omega_p$.

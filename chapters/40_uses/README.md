@@ -1,7 +1,7 @@
 # 40. Uses of the cooled cloud
 
 <!-- begin nav -->
-[← 39. A lattice of circular light](../39_circular_lattice/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [41. The sequences of the experiment →](../41_sequences/README.md)
+[← 39. A lattice of circular light](../39_circular_lattice/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [41. The sequences of the experiment →](../41_sequences/README.md)
 <!-- end nav -->
 
 Cold atoms in a hollow-core fiber store light, sense forces and make photons interact. This chapter takes the cloud of the design to build now and computes what the axial ground level is worth for each of these uses. It also names the further step that each use needs, and the property that limits it then.

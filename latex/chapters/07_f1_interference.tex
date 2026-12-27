@@ -1,0 +1,275 @@
+% written by tools/latex.py from chapters/07_f1_interference/README.md
+
+\chapter{$F' = 1$ interference}\label{chapters:07_f1_interference}
+
+Chapters 3 to 6 eliminate the couplings to $F' = 1$ adiabatically. This chapter adds the paths through $|1',0\rangle$ and $|1',+1\rangle$ coherently to those through $|2',0\rangle$ and $|2',+1\rangle$, in both $\Lambda$ systems. The two paths of each system interfere, and neither system keeps an exact dark state. The paths through $F' = 1$ lie 816.66~MHz further from resonance than those through $F' = 2$. Re-optimizing lowers the detuning $\Delta/2\pi$ of the control from 49.0 to 45.4~MHz and raises the axial field from +52~mG to +59~mG (Table~\ref{tab:7.1}). The smaller detuning lowers the weight $\Delta$/($\Delta + \omega'_{\mathrm{hfs}}$) of the paths through $F' = 1$ (\hyperref[theory:four_paths:t26-no-exact-dark-state]{Sect.~\ref{theory:four_paths:t26-no-exact-dark-state}}).
+
+With the settings optimized for the initial temperature of 200/30~$\mu K$ (radial/axial), the mean axial occupation $\langle n\rangle$ falls from 1.680 to $5.2\times10^{-3}$ in 10~ms. After 10~ms 99.5~percent of the atoms are in the axial ground level. At the laser frequencies and the field of the optimum of chapter 6, the refinement of this chapter alone raises $\langle n\rangle$ after 10~ms by 8.4~percent. $\langle n\rangle$ after 10~ms goes from $5.0\times10^{-3}$ to $5.4\times10^{-3}$, and re-optimizing the settings brings it to $5.2\times10^{-3}$ (Table~\ref{tab:7.1}).
+
+\section{Model and parameters}\label{chapters:07_f1_interference:model-and-parameters}
+
+\subsection{Level scheme and transitions}\label{chapters:07_f1_interference:level-scheme-and-transitions}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig1_scheme.pdf}
+  \caption{\pagefig{7.1}{fig:7.1}\textbf{The D1 manifold with the paths through $F' = 1$ at the optimum.} The optimum of \hyperref[chapters:07_f1_interference:optimum-tolerances-and-initial-temperatures]{Table~\ref{tab:7.1}}. Both $\Lambda$ systems of the probe and the control are coherent through both excited hyperfine levels. The clock pair runs through $|2',0\rangle$ and $|1',0\rangle$ (vermilion), and the second pair through $|2',+1\rangle$ and $|1',+1\rangle$ (purple). Each system has the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The scheme is drawn as \hyperref[chapters:03_d1_manifold:level-scheme-and-transitions]{Fig.~\ref{fig:3.1}}. Red marks what this chapter adds: the paths through $|1',0\rangle$ and $|1',+1\rangle$, now coherent.}
+\end{figure}
+
+The rows without a letter in the table are 24 couplings of the tones to the other ground hyperfine level, 5.9 to 8.7~GHz from resonance. \hyperref[chapters:07_f1_interference:clock-state-light-shifts-and-scattering]{Clock-state light shifts and scattering} gives their effect at the optimum.
+
+\subsection{$F' = 1$ excitation paths}\label{chapters:07_f1_interference:f--1-excitation-paths}
+
+The clock pair $|1,-1\rangle$--$|2,+1\rangle$ is driven through $|2',0\rangle$ and $|1',0\rangle$, and the second pair $|1,0\rangle$--$|2,+2\rangle$ through $|2',+1\rangle$ and $|1',+1\rangle$. The master equation of this chapter keeps both excited sublevels of each $\Lambda$ system, with their coherences with its ground sublevels (\hyperref[chapters:07_f1_interference_appendix]{Appendix A}). The amplitudes of the two paths therefore add before the rate is taken.
+
+At the optimum the control is detuned to the blue by $\Delta/2\pi = 45.4$~MHz from $|2,+1\rangle \to |2',0\rangle$ and by 862~MHz from $|2,+1\rangle \to |1',0\rangle$. The two-photon couplings through the two sublevels have opposite signs, so that the path through $|1',0\rangle$ lowers the two-photon coupling of the clock pair by 5.3~percent. The dark state of the path through $|2',0\rangle$ (Eq.~(A2)) is not dark on $|1',0\rangle$. There its two amplitudes add, and it scatters through $|1',0\rangle$ at twice the rate of the incoherent treatment (\hyperref[chapters:07_f1_interference_appendix]{Appendix B}). At the field of the optimum the two-photon resonance of the second $\Lambda$ system lies 82~kHz from that of the clock pair.
+
+\subsection{Parameters}\label{chapters:07_f1_interference:parameters}
+
+This chapter adds or changes the parameters below. Every other one keeps its value from the previous chapters, beginning with \hyperref[chapters:01_three_level:parameters]{Table~\ref{tab:1.1}}.
+
+\begin{itemize}
+  \item Paths through $F' = 1$: each $\Lambda$ system also through $|1',0\rangle$ or $|1',+1\rangle$. The master equation keeps both excited sublevels of each $\Lambda$ system, and the two paths interfere.
+\end{itemize}
+
+\section{Optimum, tolerances and initial temperatures}\label{chapters:07_f1_interference:optimum-tolerances-and-initial-temperatures}
+
+\subsection{Optimum}\label{chapters:07_f1_interference:optimum}
+
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{7.1}{tab:7.1}The optimum for the initial temperature of 200/30~$\mu K$, and the settings of the apparatus that realize it.}
+\begin{tabularx}{\linewidth}{XX}
+\toprule
+setting & value \\
+\midrule
+initial internal state & $|F = 1, m_F = -1\rangle$, every other sublevel empty \\
+initial temperature, radial and axial, and initial $\langle n\rangle$ & 200~$\mu K$, 30~$\mu K$, 1.680 \\
+detuning of the control $\Delta/2\pi$ & 45.4~MHz \\
+two-photon detuning of the tones $\delta/2\pi$, and between the light-shifted clock states $\delta_{\mathrm{eff}}/2\pi$ & +24.8~kHz, +25.8~kHz \\
+control: $\Omega_c/2\pi$ & 7.51~MHz \\
+probe: $\Omega_p/2\pi$ & 0.518~MHz \\
+probe ratio $\Omega_p/\Omega_c$ & 0.0689 \\
+$\Omega^{2}$/[$4\omega_z$($\Delta + \omega_z$)] with $\Omega^{2} = \Omega_c^{2} + \Omega_p^{2}$, which is 1 where the light shift $\delta_{+}$ of the narrow dressed state of the three-level atom equals $\omega_z$ & 1.03 \\
+magnetic field along the fiber axis $B$ & +59~mG \\
+AOM, passed twice by the backward beam: shift $f_A$, drive frequency |$f_A$|/2, diffraction order & $-975$~MHz, 487~MHz, $-1$ \\
+back-reflection $R$, a setting of at most 0.5 & 0.50, at this bound \\
+EOM: $f_{\mathrm{EOM}}$, index $\beta$ & 7810~MHz, 0.333 \\
+forward power at the atoms & 0.125~$\mu W$ \\
+repumpers: detunings from $|1,+1\rangle \to |1',0\rangle$ and $|2,-1\rangle \to |1',0\rangle$ & +1837~MHz, $-113$~MHz \\
+$\langle n\rangle$ after 10~ms & $5.2\times10^{-3}$ \\
+population outside the axial ground level after 10~ms, 1 $-$ $P_{0}$ & $4.7\times10^{-3}$ \\
+stationary $\langle n\rangle$ & $4.5\times10^{-3}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\subsection{Map}\label{chapters:07_f1_interference:map}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig2_map.pdf}
+  \caption{\pagefig{7.2}{fig:7.2}\textbf{Optimization maps.} $\langle n\rangle$ after 10~ms (a) and in the stationary state (b) on a grid of 7 $\times$ 7 detunings and probe ratios around the optimum (star). The offset $\varepsilon$ of the narrow resonance from the red sideband is held. So are $\delta_{\mathrm{eff}}$, $f_A$, $R$ and $B$. The powers therefore follow the detuning. The colors are a smooth surface through the points computed (dots), and white lines are contours.}
+\end{figure}
+
+At small probe ratios the cooling does not reach its stationary value within 10~ms. The lowest stationary $\langle n\rangle$ of the map is $4.2\times10^{-3}$ and lies at $\Omega_p/\Omega_c = 0.0508$. This probe is weaker than at the optimum after 10~ms, where $\Omega_p/\Omega_c = 0.0689$.
+
+\subsection{Parameter tolerances and comparison with chapter 6}\label{chapters:07_f1_interference:parameter-tolerances-and-comparison-with-chapter-6}
+
+The frequencies and powers of the four tones and the field are held at the optimum of chapter 6. The model of this chapter then gives $\langle n\rangle$ after 10~ms = $5.4\times10^{-3}$, against $5.0\times10^{-3}$ in the model of chapter 6 (Fig.~\ref{fig:7.3}a). The red sideband is then excited at 0.882 $S_{0}$, against 0.893 $S_{0}$ at the optimum of this chapter. Here $S_{0} = \Omega_p^{2}/\Gamma$ is the peak rate of the probe transition alone. Re-optimizing lowers the detuning of the control from 49.0 to 45.4~MHz and the probe ratio from 0.0707 to 0.0689. It raises the field from +52~mG to +59~mG, and it brings $\langle n\rangle$ after 10~ms to $5.2\times10^{-3}$. This value lies a factor of 1.04 below that with the tones of chapter 6. It is 1.04 times the value of chapter 6 in its own model. The two-photon detuning $\delta_{\mathrm{eff}}$ between the light-shifted clock states leaves out the light shift of the paths through $F' = 1$, which this chapter makes coherent. The same probe therefore has a coordinate $\delta_{\mathrm{eff}}$ 17~kHz higher here than in chapter 6. The two-photon detuning $\delta$ of the tones does not depend on this, and the search raises it from +11.6 to +24.8~kHz.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig3_optimum.pdf}
+  \caption{\pagefig{7.3}{fig:7.3}\textbf{Cooling at the optimum and its tolerances.} (a) $\langle n\rangle$ against time from 200/30~$\mu K$ at the optimum and at the optimum of chapter 6. The latter is shown in its own model, and in the model of this chapter with its tones and field held. (b, c) $\langle n\rangle$ after 10~ms and in the stationary state around the optimum. In (b) the abscissa is a common change of the powers of the control and the probe. In (c) it is the two-photon detuning between the light-shifted clock states, with the other coordinates (solid) or the powers of the four tones (dashed) held.}
+\end{figure}
+
+A common change of the powers of the control and the probe by 1.6~percent raises $\langle n\rangle$ after 10~ms by 2.2~percent (Fig.~\ref{fig:7.3}$b$). In chapter 6 the rise is 1.9~percent. Over $\pm12$~kHz around the optimum in $\delta_{\mathrm{eff}}$, $\langle n\rangle$ after 10~ms rises by at most 3~percent (Fig.~\ref{fig:7.3}$c$). Along this scan the other coordinates of the search are held, $\varepsilon$ among them. The optical powers therefore change with $\delta_{\mathrm{eff}}$. With the powers of the four tones held instead, $\varepsilon$ moves opposite to $\delta_{\mathrm{eff}}$ (dashed). $\langle n\rangle$ after 10~ms then rises by 19~percent at $-12$~kHz and by 14~percent at +12~kHz. This second scan is the one that a measurement at fixed laboratory powers repeats.
+
+\subsection{Cooling from each initial temperature}\label{chapters:07_f1_interference:cooling-from-each-initial-temperature}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig4_dynamics.pdf}
+  \caption{\pagefig{7.4}{fig:7.4}\textbf{Cooling from 100/15, 200/30 and 400/60~$\mu K$.} (a) $\langle n\rangle$ against time from each initial temperature, at its own optimum. (b) The populations $P_n$ of the axial levels from 200/30~$\mu K$ at its optimum, at 0, 0.3, 1, 3 and 10~ms. (c) The populations of the ground sublevels from 200/30~$\mu K$ to 1~s (gray line at 10~ms) and in the stationary state (dots). The sublevels of $F = 1$ are solid. Those of $F = 2$ are dashed for odd $m_F$ and dotted for even $m_F$.}
+\end{figure}
+
+Fig.~\ref{fig:7.4}(c) follows the populations of the ground sublevels to 1~s. In the first tens of microseconds the populations oscillate while the dark state forms. Their frequency is that of the narrow dressed state, which the cooling condition places at $\delta_{+} = \omega_z$ (\hyperref[theory:cooling_rates:t11-cooling-condition-and-cooling-limit]{Sect.~\ref{theory:cooling_rates:t11-cooling-condition-and-cooling-limit}}). From 16~ms on the fraction outside the clock pair stays within 10~percent of its stationary value of 0.13. There $|1,0\rangle$ holds 0.12. This fraction balances the leaks out of the clock pair against the return of these atoms, and a longer cooling does not remove it. \hyperref[chapters:13_second_drive]{Chapter 13} empties $|1,0\rangle$ with a second tone on the EOM.
+
+\section{Fano profile and the two $\Lambda$ systems}\label{chapters:07_f1_interference:fano-profile-and-the-two-lambda-systems}
+
+\subsection{Fano profile}\label{chapters:07_f1_interference:fano-profile}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig5_fano.pdf}
+  \caption{\pagefig{7.5}{fig:7.5}\textbf{The Fano profile of the dark state at the optimum, built from its resonances.} The panels are those of \hyperref[chapters:01_three_level:fano-profile]{Fig.~\ref{fig:1.6}}. Panels a to $d$ give the modulus and the phase of each amplitude and of their sum. Panel $e$ gives the excitation spectrum in units of the peak rate $S_{0}$ of the probe transition alone. In (e) the spectrum of the second $\Lambda$ system is drawn in units of its own $S_{0}$.}
+\end{figure}
+
+The broad resonances (mostly $|1',0\rangle$ and $|2',0\rangle$) are the probe transition, shifted by the control. The narrow one (mostly $|2,+1\rangle$) is the $F = 2$ sublevel that the control mixes with the excited state. Below the narrow resonance the amplitudes cancel and the atom is dark (c). Above it they add and the narrow peak appears. The best cancellation lies at $\nu/2\pi = +36.4$~kHz. There the two amplitudes have equal moduli and opposite phases within 0.1~percent, and 2|A|/$S_{0}$ falls to $1.0\times10^{-4}$. The rate $S = -2$ Im A is lowest at $\nu/2\pi = +5.1$~kHz instead, where it is $4.8\times10^{-5}$ $S_{0}$.
+
+The narrow peak lies 0.1~kHz below the red sideband at +299.2~kHz (e). It is $\gamma/2\pi = 38.5$~kHz wide at half maximum, $6.7\times10^{-3}$ $\Gamma$, and excites the red sideband 834 times more strongly than the blue one. The second $\Lambda$ system is driven through $|2',+1\rangle$ and $|1',+1\rangle$. Its narrow peak lies 0.6~kHz above the red sideband, is 25.9~kHz wide and excites the red sideband 481 times more strongly than the blue one.
+
+\subsection{The two paths of each $\Lambda$ system}\label{chapters:07_f1_interference:the-two-paths-of-each-lambda-system}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig6_interference.pdf}
+  \caption{\pagefig{7.6}{fig:7.6}\textbf{The two $\Lambda$ systems of the probe and the control at the optimum, in the representation of Fano.} The clock system (vermilion) and the second one, moved by one unit of $m$ (purple). (a, b) The modulus of the amplitude of each system through each excited sublevel and of their sum A($\nu$) (Eq.~(1) of \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/spectrum.py}{\texttt{core/\allowbreak{}spectrum.\allowbreak{}py}}), in units of $S_{0}$/2 of the clock system. (c, d) Their phases. (e) The spectrum S($\nu$) = $-2$ Im A($\nu$) of each system, and their sum weighted by the populations $p$ after 10~ms. (f) The weighted rates pS/$S_{0}$ at the blue sideband, the carrier and the red sideband.}
+\end{figure}
+
+The probe and the control drive two $\Lambda$ systems, the clock system $|1,-1\rangle$--$|2',0\rangle$--$|2,+1\rangle$ and the second system $|1,0\rangle$--$|2',+1\rangle$--$|2,+2\rangle$. Each reaches its excited state through $F' = 2$ and through $F' = 1$, and the amplitudes of the two paths add before the rate is taken (a to d). The ratio of the probe to the control coupling has opposite signs on the two paths, +0.0689 and $-0.0689$ for the clock system. No superposition of the two ground sublevels is therefore dark on both. Without the decay of the $F = 2$ sublevel through the other tones, 2|A|/$S_{0}$ falls to zero within the precision of the search (below $10^{-9}$) for each path alone. With both paths it falls at best to $9.9\times10^{-5}$ for the clock system and to $8.8\times10^{-5}$ for the second one.
+
+The narrow peaks lie at +299.1~kHz and at +299.8~kHz, within 0.6~kHz of the red sideband at +299.2~kHz (e). The probe leg of the second system has the dipole factor 1/4, against 1/12 for the clock system, so that each of its atoms is excited on the red sideband 3.0 times as fast.
+
+The two systems do not interfere, since their ground sublevels differ in $m_F$ by an odd number (\hyperref[theory:magnetic_field:t20-the-second-lambda-system]{Sect.~\ref{theory:magnetic_field:t20-the-second-lambda-system}}). An atom is in one system or in the other. The rates add with the populations of the systems after 10~ms as weights, 0.83 and 0.15 (f). The second system gives 36~percent of the weighted rate on the red sideband, which cools. On the blue sideband, which heats, it gives 49~percent.
+
+The residual stays small because the path through $F' = 1$ lies 816.66~MHz further from resonance (\hyperref[chapters:07_f1_interference_appendix]{Appendix B}).
+
+\section{Magnetic field}\label{chapters:07_f1_interference:magnetic-field}
+
+\subsection{Magnetic-field robustness}\label{chapters:07_f1_interference:magnetic-field-robustness}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig7_field.pdf}
+  \caption{\pagefig{7.7}{fig:7.7}\textbf{Cooling against the magnetic field.} $\langle n\rangle$ after 10~ms from 200/30~$\mu K$ at the settings of the optimum. (a) Along the fiber axis over $\pm4$~G. The dotted line marks the clock field of chapter 5, +3.229~G, and the star the optimum. (b) Within $\pm30$~mG of the optimum. (c) Against a transverse field. (d) Averaged over a quasi-static Gaussian field noise along the axis (filled) or isotropic (open), against its rms in each component. The dotted lines are $\langle n\rangle$ without the transverse field and without noise. The dashed line is the average at the other optimum, $B = +30.0$~G.}
+\end{figure}
+
+Every scan re-tunes the four tones at each field, as an experiment recalibrated at each field would. The dash-dotted curves hold them at their frequencies. The field moves the two-photon resonance of the second $\Lambda$ system against that of the clock pair by 1.40~MHz/$G$, and the narrow peak of the second $\Lambda$ system is $\gamma/2\pi = 25.9$~kHz wide. The cooling therefore changes on the field scale
+\begin{equation*}
+\frac{\gamma/2\pi}{1.40\ \mathrm{MHz/G}} \approx 18\ \mathrm{mG}.
+\end{equation*}
+
+$\langle n\rangle$ reaches 1.1 times its value at offsets of $-10$~mG and +10~mG from the optimum, and twice its value at $-40$~mG and +27~mG (b). $\langle n\rangle$ after 10~ms for 1~G $\leq$ |B| $\leq$ 4~G is 18 to 32 times its value at the optimum field (Fig.~\ref{fig:7.7}a), with the other settings held. With the settings optimized at each field it is 5 to 8 times (\hyperref[chapters:11_d2_line:the-magnetic-field]{chapter 11}).
+
+A transverse field tilts the quantization axis. Each beam then also drives $\pi$ transitions and those of the opposite $\sigma$ out of the dark state (c). A transverse field of 10~mG raises $\langle n\rangle$ after 10~ms by 4.4~percent, and one of 50~mG by a factor of 7.0.
+
+The averages of panel (d) hold for noise slower than the 10~ms of cooling. An unshielded laboratory typically shows 1 to 10~mG at the line frequency, and a magnetic shield with active stabilization 0.1~mG or less. Up to 3~mG rms the averages lie within 2~percent of $\langle n\rangle$ at the exact field. The average rises 1.11 times for a noise of 10~mG rms along the axis and 1.23 times for an isotropic one (d). The average rises 2.3 times for a noise of 30~mG rms along the axis and 6.9 times for an isotropic one.
+
+With the tones held, $\langle n\rangle$ after 10~ms differs by at most 0.5~percent within $\pm30$~mG of the optimum, and by up to 347~percent in a transverse field of 200~mG. The averages over the noise change by at most 1.2~percent. With the field reversed to $B = -0.059$~G as well, $\langle n\rangle$ after 10~ms is 5.6 times that at the optimum. The two-photon resonance of the second $\Lambda$ system then lies on the other side of that of the clock pair (\hyperref[docs:design:sign-of-the-field]{Design choices}).
+
+With the tones held at their frequencies, $\langle n\rangle$ after 10~ms doubles under a quasi-static field noise of 13.6~mG rms in each Cartesian component or 24.9~mG rms along the axis. In \hyperref[chapters:06_second_dark_state]{chapter 6} the values are 13.4 and 25.2~mG. These tolerances are model estimates (\hyperref[docs:limitations:effects-omitted-from-the-cooling-models]{Known limitations}).
+
+\section{High-field optimum}\label{chapters:07_f1_interference:high-field-optimum}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig8_two_optima.pdf}
+  \caption{\pagefig{7.8}{fig:7.8}\textbf{The two optima of the field.} (a, b) $\langle n\rangle$ and the population outside the clock pair after 10~ms against the axial field, with every other setting of the optimum near zero field (solid) or at high field (dashed) held. The stars mark the two optima. (c) $\langle n\rangle$ against time at each optimum, and its stationary value (dotted). (d) The populations of the leak sublevels $|1,0\rangle$, $|1,+1\rangle$ and $|2,-1\rangle$ against time. (e, f) $\langle n\rangle$ after 10~ms relative to its value at each optimum, against a common change of the powers of the control and the probe and against $\delta_{\mathrm{eff}}$. The gray line marks a rise by 10~percent.}
+\end{figure}
+
+The two optima differ in what happens to the atoms that leave the clock pair. Two times in three $|2',0\rangle$ decays out of this pair, into $|1,0\rangle$, $|1,+1\rangle$ or $|2,-1\rangle$ (\hyperref[theory:d1_line:t18-leaks-out-of-the-clock-pair-and-repumpers]{Sect.~\ref{theory:d1_line:t18-leaks-out-of-the-clock-pair-and-repumpers}}). At +59~mG the narrow resonance of the second $\Lambda$ system lies near that of the clock system (\hyperref[chapters:07_f1_interference:fano-profile-and-the-two-lambda-systems]{Fano profile and the two $\Lambda$ systems}). The atoms in $|1,0\rangle$ are cooled where they are.
+
+At +30.0~G the Zeeman energy matches the detuning of the probe and the control,
+\begin{equation*}
+\mu_B B/h = 42.0\ \mathrm{MHz}, \qquad \Delta/2\pi = 42.7\ \mathrm{MHz}.
+\end{equation*}
+
+The tones then lie 13 to 29~MHz from the transitions out of the leak sublevels and 42.7~MHz from those of the clock pair. The cooling light itself thus returns the leaked atoms. The minimum lies near $\mu_B$ $B = \hbar \Delta$, where the probe stands midway between the transitions out of $|1,0\rangle$ and $|1,+1\rangle$ and empties both quickly (\hyperref[theory:magnetic_field:t23-the-optimum-at-high-field]{Sect.~\ref{theory:magnetic_field:t23-the-optimum-at-high-field}}). At 1~G neither mechanism acts, and with the other settings held $\langle n\rangle$ is 30 to 31 times its value at the two optima (Fig.~\ref{fig:7.8}a, $b$).
+
+Near zero field $|1,0\rangle$ holds up to 30~percent of the atoms after 1.2~ms and still 15~percent after 10~ms (Fig.~\ref{fig:7.8}$d$). At high field it holds up to 16~percent after 0.13~ms and 0.38~percent after 10~ms, and $|1,+1\rangle$ and $|2,-1\rangle$ stay below 6.2~percent and 0.32~percent. After 1~ms $\langle n\rangle$ is $2.6\times10^{-1}$ at high field and $1.4\times10^{-1}$ near zero field (Fig.~\ref{fig:7.8}$c$). The search that begins at the optimum at high field of chapter 6, within $\pm50$~G converges at $B = +30.0$~G, with $\langle n\rangle$ after 10~ms = $8.2\times10^{-3}$ (Table~\ref{tab:7.2}). This value is 1.58 times that of the optimum near zero field, and 99.4~percent of the atoms are in the axial ground level. The control is detuned by $\Delta/2\pi = 42.7$~MHz, against 45.4~MHz near zero field.
+
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{7.2}{tab:7.2}The optimum near zero field and the optimum at high field for the initial temperature of 200/30~$\mu K$ (radial/axial), with every atom initially in $|F = 1, m_F = -1\rangle$.}
+\begin{tabularx}{\linewidth}{Xll}
+\toprule
+ & near zero field & at high field \\
+\midrule
+field $B$ & +59~mG & +30.0~G \\
+$\langle n\rangle$ after 10~ms & $5.2\times10^{-3}$ & $8.2\times10^{-3}$ \\
+$\langle n\rangle$ in the stationary state & $4.5\times10^{-3}$ & $7.7\times10^{-3}$ \\
+atoms in the axial ground level after 10~ms & 99.5~percent & 99.4~percent \\
+atoms outside the clock pair after 10~ms & 17~percent & 0.89~percent \\
+detuning of the control $\Delta/2\pi$ & 45.4~MHz & 42.7~MHz \\
+probe ratio $\Omega_p/\Omega_c$ & 0.0689 & 0.0695 \\
+control and probe: $\Omega_c/2\pi$, $\Omega_p/2\pi$ & 7.51~MHz, 0.518~MHz & 7.43~MHz, 0.517~MHz \\
+two-photon detuning of the tones $\delta/2\pi$ & +24.8~kHz & +38.6~kHz \\
+EOM: frequency $f_{\mathrm{EOM}}$, index $\beta$ & 7810~MHz, 0.333 & 7731~MHz, 0.323 \\
+frequency shift $f_A$ of the AOM, its drive frequency |$f_A$|/2 & $-975$~MHz, 487~MHz & $-896$~MHz, 448~MHz \\
+back-reflection $R$ & 0.50 & 0.50 \\
+forward power at the atoms & 0.125~$\mu W$ & 0.125~$\mu W$ \\
+common change of the powers that raises $\langle n\rangle$ after 10~ms by 10~percent & $-3.4$/+3.3~percent & $\pm3.6$~percent \\
+change of $\delta_{\mathrm{eff}}$ that raises $\langle n\rangle$ after 10~ms by 10~percent & beyond $\pm12$~kHz & beyond $\pm12$~kHz \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig9_highfield.pdf}
+  \caption{\pagefig{7.9}{fig:7.9}\textbf{The level scheme at the optimum at high field.} At $B = +30.0$~G, drawn as Fig.~\ref{fig:7.1} with the population of each sublevel after 10~ms. Red marks the transitions out of the sublevels into which the atoms leak. The Zeeman shifts bring these transitions within 13 to 29~MHz of the tones, against 42.7~MHz for the transitions of the clock pair.}
+\end{figure}
+
+At +30.0~G the Zeeman shifts are 21~MHz per unit of $m$ in the ground state ($\mu_B$ B/2h) and 7~MHz in $F' = 2$ ($\mu_B$ B/6h, Fig.~\ref{fig:7.9}). The probe lies $-13.1$~MHz from $|1,+1\rangle \to |2',+2\rangle$ and +14.7~MHz from $|1,0\rangle \to |2',+1\rangle$. The control lies +14.8~MHz from $|2,-1\rangle \to |2',-2\rangle$ and +28.8~MHz from $|2,0\rangle \to |2',-1\rangle$. The second $\Lambda$ system lies 42~MHz from its two-photon resonance and no longer cools.
+
+With the tones held at their frequencies, the axial field at high field may move by $-0.61$/+0.55~G before $\langle n\rangle$ after 10~ms rises by 10~percent. Near zero field and with the tones held as well, $\langle n\rangle$ rises by 10~percent when the field moves by $-10$/+9~mG. \hyperref[chapters:07_f1_interference:magnetic-field]{Magnetic field} gives the offsets with tones that follow the field. A field of 1~G across the axis lowers $\langle n\rangle$ after 10~ms at high field by 9.0~percent. The search varies the field along the axis alone, so this optimum may still improve across it.
+
+The sign of the field matters here as well. With the field reversed to $B = -30.0$~G and every other setting referred to the shifted transitions, the Zeeman shifts move the tones away from the leak transitions. $\langle n\rangle$ after 10~ms is then $9.0\times10^{-1}$.
+
+$\langle n\rangle$ after 10~ms at high field is averaged over a quasi-static field noise of up to 30~mG rms along the axis or isotropic. This average changes by less than 0.1~percent (\hyperref[chapters:07_f1_interference:magnetic-field]{Magnetic field}).
+
+At high field the dark state of the clock pair keeps its Fano profile (Fig.~\ref{fig:7.10}). Its narrow peak lies 0.3~kHz below the red sideband. The second $\Lambda$ system lies 42~MHz from its two-photon resonance. It has no narrow peak near the motional sidebands of the clock pair, and the figure leaves it out. Fig.~\ref{fig:7.11} gives the light shifts and the scattering of the clock states by each tone there.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig10_highfield_fano.pdf}
+  \caption{\pagefig{7.10}{fig:7.10}\textbf{The Fano profile of the dark state at the optimum at high field, built from its resonances.} The panels are those of Fig.~\ref{fig:7.5}.}
+\end{figure}
+
+The profile has the structure of that of Fig.~\ref{fig:7.5}. The best cancellation lies at $\nu/2\pi = +21.7$~kHz. There the two amplitudes have equal moduli and opposite phases within 0.1~percent, and 2|A|/$S_{0}$ falls to $1.0\times10^{-4}$. The rate $S = -2$ Im A is lowest at $\nu/2\pi = -8.3$~kHz instead, where it is $4.8\times10^{-5}$ $S_{0}$.
+
+The narrow peak lies 0.3~kHz below the red sideband at +299.2~kHz (e). It is $\gamma/2\pi = 42.6$~kHz wide at half maximum, $7.4\times10^{-3}$ $\Gamma$, and excites the red sideband 810 times more strongly than the blue one.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig11_highfield_shifts.pdf}
+  \caption{\pagefig{7.11}{fig:7.11}\textbf{Light shifts and scattering of the clock states by each tone.} At the optimum at high field, through the couplings that the master equation eliminates. (a) The light shift of $|1,-1\rangle$ (filled) and of $|2,+1\rangle$ (hatched) by each tone and by the four together. (b) The rate at which each tone excites them. The couplings to the other ground hyperfine level, 6.0 to 8.7~GHz from resonance, shift $|1,-1\rangle$ by $-4.83$~kHz and $|2,+1\rangle$ by +0.11~kHz. A 0 marks a tone whose couplings the master equation keeps.}
+\end{figure}
+
+\section{Clock-state light shifts and scattering}\label{chapters:07_f1_interference:clock-state-light-shifts-and-scattering}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig12_shifts.pdf}
+  \caption{\pagefig{7.12}{fig:7.12}\textbf{Light shifts and scattering of the clock states by each tone.} At the optimum, through the couplings that the master equation eliminates. (a) The light shift of $|1,-1\rangle$ (filled) and of $|2,+1\rangle$ (hatched) by each tone and by the four together. (b) The rate at which each tone excites them. A 0 marks a tone whose couplings the master equation keeps.}
+\end{figure}
+
+Each tone also drives the sublevels of the other ground hyperfine level, 5.9 to 8.7~GHz from resonance: 24 of the 48 couplings of the tones (Fig.~\ref{fig:7.12}). The dark state lies mostly in $|1,-1\rangle$, and there these weak couplings act in two ways. They shift it: through them the control and the $F = 2$ repumper lower $|1,-1\rangle$ by 4.8~kHz, against a narrow resonance 39~kHz wide. The probe must be placed with this shift. And they excite it: with them, the eliminated couplings excite $|1,-1\rangle$ at 53~$s^{-1}$ in place of 28~$s^{-1}$. Every photon scattered heats the axial motion and may leave the atom outside the clock pair. With the laboratory tones of the optimum held, a model that neglected them would give $\langle n\rangle$ after 10~ms = $5.00\times10^{-3}$ in place of $5.17\times10^{-3}$. This value is 3.3~percent lower, and the stationary $\langle n\rangle$ is 7.5~percent lower (\texttt{python run.\allowbreak{}py far}). The model keeps every coupling of every tone.
+
+Together the tones shift $|1,-1\rangle$ by $-4.0$~kHz and $|2,+1\rangle$ by $-4.9$~kHz (Fig.~\ref{fig:7.12}a). Through the same couplings the tones empty $|1,-1\rangle$ at 53~$s^{-1}$. This is the main component of the dark state. The $F = 1$ repumper gives the largest share of 28~$s^{-1}$ (Fig.~\ref{fig:7.12}$b$). It repumps nothing at the optimum (\hyperref[docs:design:sign-of-the-acousto-optic-frequency-shift]{Design choices}). After 10~ms a fraction 0.17 of the atoms is outside the clock pair, mostly in $|1,0\rangle$ (0.15) and $|1,+1\rangle$ (0.01).
+
+\section{Temperature dependence of the optimum}\label{chapters:07_f1_interference:temperature-dependence-of-the-optimum}
+
+At the settings of the optimum for 200/30~$\mu K$, the initial temperatures of 100/15 and 400/60~$\mu K$ reach $\langle n\rangle$ after 10~ms = $4.79\times10^{-3}$ and $6.29\times10^{-3}$. Their own optima lower these by factors of 1.06 and 1.14 (Fig.~\ref{fig:7.13}$b$).
+
+The start at 400/60~$\mu K$ has more quanta to remove in 10~ms. The search therefore chooses a stronger probe, which cools faster. From 100/15 to 400/60~$\mu K$ the probe ratio rises from 0.0488 to 0.0805. The width $\gamma_{+}/2\pi$ of the narrow dressed state rises from 35.15 through 38.69 to 42.29~kHz (Fig.~\ref{fig:7.13}$f$, $g$).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig13_starts.pdf}
+  \caption{\pagefig{7.13}{fig:7.13}\textbf{The optimum against the initial temperature.} Each initial temperature (radial/axial) has its own search. (a) The initial $\langle n\rangle$. (b) $\langle n\rangle$ after 10~ms and in the stationary state, and after 10~ms at the settings for 200/30~$\mu K$ (squares). (c) The atoms lost in 10~ms, with an upper bound where the master equation does not resolve them. ($d$ to $i$) The settings at the optimum. The back-reflection $R$ is at its bound of 0.50 at every initial temperature. Diamonds give the optimum at high field from 200/30~$\mu K$, the open one its stationary $\langle n\rangle$.}
+\end{figure}
+
+\section{Initial internal state}\label{chapters:07_f1_interference:initial-internal-state}
+
+Every chapter starts each atom in $|1,-1\rangle$, one state of the clock pair. This is the state reached by a complete optical pumping, which the model does not include. The tones themselves pump an atom from the other sublevels. The control empties $|2,-1\rangle$, $|2,0\rangle$ and $|2,+2\rangle$. The probe empties $|1,+1\rangle$ and the $F = 2$ repumper empties $|2,-2\rangle$. The sublevel $|1,0\rangle$ is cooled by the second $\Lambda$ system where it is (\hyperref[docs:design:sign-of-the-acousto-optic-frequency-shift]{Design choices}). Started from mixtures over several sublevels, the atom at the optimum for 200/30~$\mu K$ reaches a $\langle n\rangle$ after 10~ms +8 to +10~percent higher (Fig.~\ref{fig:7.14}$b$). The pumping slows the first millisecond of the cooling (a), and the clock pair holds a few percent fewer atoms after 10~ms (c).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig14_start_states.pdf}
+  \caption{\pagefig{7.14}{fig:7.14}\textbf{Four initial internal states.} At the optimum for 200/30~$\mu K$, the atoms start from $|1,-1\rangle$ or from an equal mixture. The mixtures hold the sublevels of $F = 1$, those of $F = 2$ or all eight. The atoms have the thermal axial distribution of 200/30~$\mu K$. (a) $\langle n\rangle$ from each mixture relative to $\langle n\rangle$ from $|1,-1\rangle$, against time. (b) The change of $\langle n\rangle$ (filled) and of the population 1 $-$ $P_{0}$ outside the axial ground level (hatched) after 10~ms, against the start in $|1,-1\rangle$. (c) The population of the clock pair after 10~ms.}
+\end{figure}
+
+\section{Search with the opposite sign of $f_A$}\label{chapters:07_f1_interference:search-with-the-opposite-sign-of-fa}
+
+The search is repeated from the mirrored setting, with the frequency shift of the acousto-optic modulator (AOM) at $f_A > 0$. It converges after 165 iterations at $f_A = +980$~MHz, driven at 490~MHz. There $\langle n\rangle$ after 10~ms = $2.1\times10^{-2}$, which is 4.1 times the optimum. Two of its settings end on the bounds of their searched ranges: $\varepsilon$ at $-50$~kHz and $\delta_{\mathrm{eff}}$ at +300~kHz. The latter lies 1.2~kHz below the axial trap frequency $\omega_z/2\pi = 301.24$~kHz. There the two tones approach the resonance of Raman sideband cooling, a scheme this study does not search. With $f_A > 0$ the $F = 2$ repumper lies above $F' = 2$, far from every $F = 2$ transition. Only this repumper can empty $|2,-2\rangle$, which is therefore emptied slowly (\hyperref[docs:design:sign-of-the-acousto-optic-frequency-shift]{Design choices}). Within the searched ranges, $f_A < 0$ remains the better sign.
+
+\hyperref[chapters:08_cloud]{Chapter 8} spreads the atoms across the fiber core, where the lattice and the cooling beams are weaker.
+
+The derivations behind this chapter are in its \hyperref[chapters:07_f1_interference_appendix]{appendix}, and its numerical checks in its \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/07_f1_interference/VALIDATION.md}{validation}.

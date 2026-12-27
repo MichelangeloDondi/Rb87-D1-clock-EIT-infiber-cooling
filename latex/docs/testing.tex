@@ -1,0 +1,114 @@
+% written by tools/latex.py from docs/TESTING.md
+
+\chapter{Testing the simulation}\label{docs:testing}
+
+This page tests the model of the study, from one command that takes a minute to second programs and published experiments. \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/START_HERE.md\#running-the-checks}{Start here} installs the four packages that it needs.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/model.pdf}
+  \caption{\pagefig{1}{fig:docs:testing:1}\textbf{The model.} The light, the atom and the lattice site give the couplings of an atom at every distance from the axis. Each atom then crosses the core as a quantum trajectory, and the mean over a thermal cloud is $\langle n\rangle$. Every step names its equation and its files in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/README.md}{\texttt{core/\allowbreak{}}}.}
+\end{figure}
+
+\section{One command}\label{docs:testing:one-command}
+
+\begin{pagecode}
+.venv/bin/python simulate.py --purity 10
+\end{pagecode}
+
+The program cools a cloud with the light of one laser, one EOM and one AOM, here at an extinction ratio of 10~dB. It prints the lattice, an estimate, the cloud and the value of the study for the same case:
+
+\begin{pagecode}
+scheme     clock pair of the D2 line, one laser with an EOM and an AOM
+lattice    1064 nm, 0.5 W in each beam: depth 537 uK, axial frequency 301 kHz
+light      extinction ratio of 10 dB, a returned fraction of 0.5
+atoms      from 200 uK across and 30 uK along the fiber, 0 partners in a site
+estimate   <n> = 0.056 (5 s)
+cloud      <n> = 0.064 +- 0.002 from 440 atoms in 124 s
+           4.5 percent of them lost, 95 percent of the others in n = 0
+time (ms)     0.1     0.3       1       2       3       5       7      10
+<n>             2     1.5    0.78    0.34    0.18   0.085   0.062   0.064
+chapter 14 <n> = 0.062 +- 0.001 for the same case, from 13200 atoms
+\end{pagecode}
+
+The estimate takes seconds and comes from the rates between the axial levels, averaged over the orbits. The cloud follows each atom as a quantum trajectory, so that its error is statistical. Four times as many atoms halve it (\texttt{-{}-atoms 1760}).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/examples.pdf}
+  \caption{\pagefig{2}{fig:docs:testing:2}\textbf{Thirteen commands} and what they give on a laptop with eight processes. The estimate and the cloud are those of the program. The value of the study for the same case comes from \hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}, with 1100 atoms or more.}
+\end{figure}
+
+Every option changes one condition of the light, of the apparatus or of the atoms, and \texttt{-{}-help} lists them. \texttt{-{}-tones} prints the frequency, the power, the polarization and the direction of every tone. With \texttt{-{}-optimize} the program searches every setting of the light again for the new condition, as the study does before it compares two schemes. With a quarter of the light returned the pair ends at 0.041 $\pm$ 0.002 with the light of the study and at 0.021 $\pm$ 0.001 after the search. \hyperref[chapters:16_light_powers:the-returned-light]{Chapter 16} gives 0.023 $\pm$ 0.001 for this case, from other atoms and within the two errors.
+
+\section{One program to read from top to bottom}\label{docs:testing:one-program-to-read-from-top-to-bottom}
+
+\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/minimal.py}{\texttt{minimal.\allowbreak{}py}} solves the smallest version of the problem with NumPy alone and without \texttt{core/\allowbreak{}}. An atom of three levels oscillates in a harmonic site, and 80 lines hold its master equation, the stationary state and the cooling:
+
+\begin{pagecode}
+.venv/bin/python minimal.py
+\end{pagecode}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/minimal.pdf}
+  \caption{\pagefig{3}{fig:docs:testing:3}\textbf{EIT cooling from 80 lines.} (a) The stationary $\langle n\rangle$ against the detuning of the control, with the limit of \hyperref[theory:cooling_rates:t11-cooling-condition-and-cooling-limit]{Eq.~\eqref{eq:T.27}}. The recoil of the photons keeps $\langle n\rangle$ above it. (b) The cooling at the optimum of \hyperref[chapters:01_three_level]{chapter 1} from the start at 100/15~$\mu K$, with the model of the chapter.}
+\end{figure}
+
+At this optimum both programs give the stationary value $8.4\times10^{-5}$.
+
+\section{Second programs and published experiments}\label{docs:testing:second-programs-and-published-experiments}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/tests.pdf}
+  \caption{\pagefig{4}{fig:docs:testing:4}\textbf{Two kinds of tests.} (a) Every value that a second program computed, against that of the study. The band is 20~percent wide on each side. (b) The model over the measurement for eight published quantities. The blue bars hold the range of the model where the paper leaves a parameter open, and the gray boxes the error of the measurement where it is stated.}
+\end{figure}
+
+The second programs share no more than the measured constants with the study, or take one step in another way:
+
+\begin{itemize}
+  \item \emph{Wave functions} describe the whole motion of an atom in three dimensions. The study moves it across the core on a classical orbit (chapters \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/14_polarization/VALIDATION.md\#d-the-motion-across-the-core-as-a-wave-function}{14} and \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/39_circular_lattice/VALIDATION.md\#c-the-stretched-pair-in-two-other-programs}{39} for EIT cooling and \hyperref[chapters:36_raman_cooling:tests-of-the-model]{36} for the pulses).
+  \item \emph{Product states} build the atom from its nuclear and electronic spins, without the matrix elements of the study (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/34_cooling_channels/VALIDATION.md\#c-the-shifting-tone}{chapter 34}).
+  \item The \emph{density matrix} keeps every coherence that the pulses of \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/36_raman_cooling/VALIDATION.md\#b-one-atom-with-its-whole-density-matrix}{chapter 36} leave out.
+  \item A \emph{two-level atom} on its orbit repeats the sweeps of \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/45_lattice_light/VALIDATION.md}{chapter 45}.
+  \item A master equation written \emph{from scratch} repeats \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/01_three_level/VALIDATION.md\#independent-code-and-published-results}{chapter 1}.
+\end{itemize}
+
+The model takes the light of each experiment as the paper states it, and no parameter is adjusted. It agrees with the measured fields without a light shift, with the coherence of atoms inside a fiber and with the cooling of one ion in time. For Raman cooling inside a fiber the paper leaves the frequency of the pulses open, and the range of the model holds the measured value. In a cubic lattice the model ends above the measured $\langle n\rangle$, with overlapping errors.
+
+Two values of $\langle n\rangle$ disagree. In a flat lattice in free space the model ends 4 to 7 times above the measured $\langle n\rangle$. The experiment lowered its probe at the end, which the model leaves out, and quotes the colder part of the cloud (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/37_best_scheme/VALIDATION.md\#e-published-eit-cooling}{chapter 37}). One ion ended well above the model, which contains no heating by its trap (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/01_three_level/VALIDATION.md\#independent-code-and-published-results}{chapter 1}). EIT cooling inside a hollow-core fiber has no published measurement yet. The \hyperref[docs:measurement]{measurements that test the model} are therefore the next step.
+
+\section{From a number to its source}\label{docs:testing:from-a-number-to-its-source}
+
+\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/sources.py}{\texttt{sources.\allowbreak{}py}} names the file of results behind every computed number of a page, and the command that computes this file:
+
+\begin{pagecode}
+.venv/bin/python sources.py docs/RESULTS.md 0.0073
+\end{pagecode}
+
+\begin{pagecode}
+eats within 10 mG (chapter 29) and a second pair of coils. It reaches  >0.0073<   [eq_d2_stretched_eom_pure]
+    chapters/14_polarization/results/equal.json
+        cd chapters/14_polarization && python run.py equal
+        every configuration of core.optima with all its settings searched for each extinction ratio,
+        and its clouds at each phase of the ellipse
+\end{pagecode}
+
+The programs write these numbers into the pages, and a check refuses a page whose number differs from the results.
+
+\section{From an equation to its function}\label{docs:testing:from-an-equation-to-its-function}
+
+\hyperref[docs:model]{The model} states every equation from the light to the mean over the cloud on one page, with the chapter that derives it and the function that computes it.
+
+\section{The complete checks}\label{docs:testing:the-complete-checks}
+
+\begin{pagecode}
+.venv/bin/python run_checks.py
+\end{pagecode}
+
+The checks recompute $\langle n\rangle$ at the stored optima, repeat the tests of \texttt{core/\allowbreak{}} and compare every page and figure with the results. They take between 20 minutes and an hour. \texttt{run\_\allowbreak{}checks.\allowbreak{}py 14} runs those of one chapter. They also run on Linux and on Windows at every change of the repository. \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/docs/REPRODUCTION.md}{Reproduction} gives the time and the memory of a full computation of each chapter.
+
+\section{What the tests leave open}\label{docs:testing:what-the-tests-leave-open}
+
+The tests compare programs and published light. The atoms in the core and the light that reaches them have to be measured in the apparatus itself. \hyperref[docs:open_questions:in-the-apparatus]{The open questions} begin with these measurements. \hyperref[docs:limitations:main-assumptions]{Limitations} gives the weight of each of them on $\langle n\rangle$, and \hyperref[docs:limitations:approximations-and-initial-temperatures]{the approximations} those of the model.

@@ -1,7 +1,7 @@
 # 44. Tripods and double EIT
 
 <!-- begin nav -->
-[← 43. From a reading to a claim](../43_claims/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [45. Raman pulses with the light of the lattice →](../45_lattice_light/README.md)
+[← 43. From a reading to a claim](../43_claims/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [45. Raman pulses with the light of the lattice →](../45_lattice_light/README.md)
 <!-- end nav -->
 
 A second control on the excited sublevel of the clock pair gives the atom a second dark point and a second narrow resonance. In published proposals and experiments with ions this tripod lowers the final occupation, or it cools several motions at once. This chapter asks what it does for the atoms in the fiber.
@@ -72,6 +72,8 @@ On the D2 line the resonance of one control stays near the axial frequency from 
 *__Fig. 44.5. One more tone, used in three ways.__ (a) ⟨n⟩ of the clock pair in the moving clouds on both lines, with every setting searched for each symbol. The bars are standard errors. (b) The estimate for the D1 line against a steady error of the field, with the settings held.*
 
 One more tone can serve in three ways (Fig. 44.5a). A second control brings ⟨n⟩ of the D1 line from <!--v:more_none-->0.014<!--/v--> to <!--v:more_control-->0.0099<!--/v--> and a second probe to <!--v:more_probe-->0.0074<!--/v-->. A tone far from resonance that shifts the two sublevels brings it to <!--v:more_shift-->0.0049<!--/v--> ([chapter 34](../34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels)). On the D2 line the second probe takes the place of the first one, which the search turns nearly off. The stretched pair is left and ends at <!--v:more2_probe-->0.0074<!--/v-->, against <!--v:more2_none-->0.012<!--/v--> for the clock pair.
+
+Several further tones at once add nothing on the D1 line. Beside the shifting tone the searches turn a second and a third control off and end at an estimate of <!--v:s_upper_and_shift-->0.0045<!--/v-->, as with that tone alone (<!--v:s_shift-->0.0045<!--/v-->). A second probe beside it ends at <!--v:s_probes_and_shift-->0.0046<!--/v-->. Without the shifting tone two further controls reach <!--v:s_both_controls-->0.0078<!--/v-->, against <!--v:w_d1_upper-->0.0076<!--/v--> with one of them.
 
 The field tells them apart (Fig. 44.5b). Both |2,−1⟩ of the second control and the second pair of the second probe move with the field against the clock pair. The second control gains over the clock pair alone within <!--v:holds_control-->40<!--/v--> mG, and the second probe within <!--v:holds_probe-->10<!--/v--> mG. The shifting tone keeps its value at every error of this range.
 

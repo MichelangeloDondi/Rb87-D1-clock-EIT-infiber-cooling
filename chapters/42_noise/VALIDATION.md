@@ -1,7 +1,7 @@
 # Chapter 42 validation
 
 <!-- begin nav -->
-[← 41. The sequences of the experiment](../41_sequences/README.md) · [42. Noise and its mitigation](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [43. From a reading to a claim →](../43_claims/README.md)
+[← 41. The sequences of the experiment](../41_sequences/README.md) · [42. Noise and its mitigation](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [43. From a reading to a claim →](../43_claims/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

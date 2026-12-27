@@ -1,0 +1,53 @@
+% written by tools/latex.py from chapters/14_polarization/APPENDIX.md
+
+\pageappendix{chapters:14_polarization_appendix}
+
+\section{One tone with two circular components}\label{chapters:14_polarization_appendix:a-one-tone-with-two-circular-components}
+
+A tone of amplitude $\Omega_{0}$ whose polarization is an ellipse about the field has the two circular components
+\begin{equation}
+\boldsymbol{\Omega} = \Omega_0\left(\hat{e}_{q} + \sqrt{\varepsilon} e^{i\varphi} \hat{e}_{-q}\right), \qquad \varepsilon = 10^{-X/10},
+\pageeq{14.1}{eq:14.1}
+\end{equation}
+
+\noindent where $q = \pm1$ is the intended polarization and $X$ the extinction ratio in decibels. The phase $\varphi$ is 2$q \alpha$, with $\alpha$ the angle of the long axis of the ellipse from the linear polarization of the lattice. The amplitude of a transition $|F, m\rangle \to |F', m'\rangle$ is the sum of both components.
+
+The forward and the returned beam have an ellipse each. On the D1 line nothing singles out a direction across the fiber, so that only the angle between the two ellipses can matter. On the D2 line the polarization of the lattice does. The tensor light shift mixes excited sublevels whose $m$ differ by two, and both components may reach the same eigenstate. Their amplitudes then interfere, which gives the effect of the opposite component a part linear in $\surd \varepsilon$. This part changes its sign when the ellipse turns by 90 degrees.
+
+The angles are not known in an apparatus, and the clouds of this chapter are means over them. A cloud on the D2 line is the mean over both ellipses along the polarization of the lattice and both across it. Near zero field each beam takes the two directions independently. \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/14_polarization/VALIDATION.md\#b-the-angles-of-the-ellipses}{\texttt{VALIDATION.\allowbreak{}md}} compares these means with those over a finer grid of angles.
+
+\section{The settings of elliptical light}\label{chapters:14_polarization_appendix:b-the-settings-of-elliptical-light}
+
+The settings keep the meaning that they have in the earlier chapters. The two-photon detuning $\delta_{\mathrm{eff}}$ refers to the light-shifted clock states (\hyperref[chapters:03_d1_manifold_appendix]{Eq.~(A5) of chapter 3}),
+\begin{equation}
+\delta_\mathrm{eff} = \delta + \frac{\delta E_{|1,-1\rangle} - \delta E_{|2,+1\rangle}}{\hbar},
+\pageeq{14.2}{eq:14.2}
+\end{equation}
+
+\noindent and the light shifts $\delta E$ now hold both components of every tone. The opposite component of the control shifts $|2,+1\rangle$ through $|2',+2\rangle$, for instance. At 10~dB the frequency of the probe follows by up to 70~kHz. All the powers are scaled so that the control keeps its Rabi frequency on $|2,+1\rangle \to |2',0\rangle$. The intended component thus keeps its power, and the total power is higher by the share $\varepsilon$, 1~percent at 20~dB and 10~percent at 10~dB. A laboratory does the same when it tunes the modulator and the power for the lowest temperature.
+
+\section{The coherent model}\label{chapters:14_polarization_appendix:c-the-coherent-model}
+
+Both components of one tone have the same frequency. They link two ground sublevels of one hyperfine level whose $m$ differ by two through one excited sublevel. The $\sigma^{-}$ part of the probe also forms a further $\Lambda$ system with the control, $|1,-1\rangle$ and $|2,-1\rangle$ through $|2',-2\rangle$. The model of the earlier chapters holds the coherence of the first two $\Lambda$ systems alone and would lose these. This chapter therefore uses on both lines the model that keeps every sublevel in one density matrix (\hyperref[chapters:11_d2_line_appendix]{Appendix 11}). The probe acts on every sublevel of $F = 1$ and the control on every sublevel of $F = 2$, with both components in the Hamiltonian. Every other tone is eliminated. Its light shift and its decay are matrices between the sublevels that it links,
+\begin{equation}
+S_{gg'} = \tfrac{1}{4}\left(\Omega_g^* c_{g'} + c_g^*\Omega_{g'}\right), \qquad K_{gg'} = \Gamma c_g^* c_{g'}, \qquad c_g = \frac{\Omega_g/2}{D_g + i\Gamma_g/2},
+\pageeq{14.3}{eq:14.3}
+\end{equation}
+
+\noindent with $D_g$ the detuning of the transition out of $g$ and $\Gamma_g$ its saturated width. The trajectories follow the same model at every distance from the axis.
+
+A pump on the other line of the doublet acts through its rates and light shifts alone. The coherence between two sublevels that it links is left out. At the clock field these sublevels lie 4.5~MHz apart, far more than the rate of the pump.
+
+\section{The search}\label{chapters:14_polarization_appendix:d-the-search}
+
+A round of the search evaluates the two neighbors of every setting that moves, and the joint step that the parabola through each three points predicts (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/ensemble.py}{\texttt{core/\allowbreak{}ensemble.\allowbreak{}py}}). All points follow the same atoms with the same random numbers, at the same angles of the ellipses. Their value is $\langle n\rangle$ averaged between 7 and 10~ms and over the angles. The round moves to its lowest point when that lies below the center by more than the standard error of the paired difference. The search ends when it stays, or after two rounds. It starts at the lowest point of Figs.~\ref{fig:14.2} and \ref{fig:14.5} at 20~dB, or at the settings of chapters 10 and 11 for a cloud without a pump.
+
+\section{The common search}\label{chapters:14_polarization_appendix:e-the-common-search}
+
+In Fig.~\ref{fig:14.6} every setting of the tones and of the field moves, eight or nine for each configuration, and the returned fraction stays at its limit. The search lowers the fast estimate of \hyperref[chapters:32_free_tones_appendix:a-the-estimate]{chapter 32}. It starts from the settings that chapters 17, 28, 32 and 38 found in pure and in impure light and from those that it finds at the other ratios, and it passes twice through the four ratios.
+
+Twelve moving clouds of 1100 atoms then give $\langle n\rangle$ at the settings found, six for each of the two phases of the ellipse, and their spread gives its error.
+
+For sites with several atoms the estimate and the clouds hold the collisions of \hyperref[chapters:23_density]{chapter 23}. The partners of an atom keep their radial temperature of 200~$\mu K$. The search starts again for 1.4 and for 14 partners, the numbers in clouds of $10^{4}$ and of $10^{5}$ atoms with the length of the molasses. Eight clouds with 24 axial levels give $\langle n\rangle$ for each of them, since a collision can give several quanta.
+
+The module \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/optima.py}{\texttt{core/\allowbreak{}optima.\allowbreak{}py}} holds the nine configurations. Chapters 25, 26 and 28 use it for the lattices and the numbers of atoms that they compare.

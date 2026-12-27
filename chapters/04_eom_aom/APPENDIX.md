@@ -1,7 +1,7 @@
 # Appendix 4. Modulators and tones
 
 <!-- begin nav -->
-[← 3. D1 manifold](../03_d1_manifold/README.md) · [4. Single-laser tone generation](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [5. Zeeman and Stark shifts →](../05_stark_zeeman/README.md)
+[← 3. D1 manifold](../03_d1_manifold/README.md) · [4. Single-laser tone generation](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [5. Zeeman and Stark shifts →](../05_stark_zeeman/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -28,7 +28,7 @@ the output is a comb of sidebands at $`\nu_L + n f_\mathrm{EOM}`$ with the ampli
    The second-order sidebands then carry the fraction $`\beta^4/64`$ of the carrier power.
 3. The ratio $`J_1(\beta)/J_0(\beta)`$ increases monotonically from 0 to infinity as $`\beta`$ increases from 0 to 2.405. Any ratio of the first sideband to the carrier then corresponds to one index.
 
-This chapter retains the carrier and the upper first-order sideband, $`n = 0`$ and $`n = +1`$. The lower first-order and the second-order sidebands drive every transition far from resonance. At a large modulation index they carry as much power as the retained sidebands. The omitted sidebands carry 2.7 percent of the power at the index of chapter 7. They change ⟨n⟩ after 10 ms there by less than a tenth of a percent ([Design choices](../../docs/DESIGN.md#sidebands-of-the-electro-optic-modulator)). At the larger indices of chapters 10 and 8 they carry about 7 and 24 percent. [A planned chapter](../../docs/planned/46_modulator_sidebands.md) adds them as tones. The [validation](VALIDATION.md) evaluates their effect at the optimum.
+This chapter retains the carrier and the upper first-order sideband, $`n = 0`$ and $`n = +1`$. The lower first-order and the second-order sidebands drive every transition far from resonance. At a large modulation index they carry as much power as the retained sidebands. The omitted sidebands carry 2.7 percent of the power at the index of chapter 7. They change ⟨n⟩ after 10 ms there by less than a tenth of a percent ([Design choices](../../docs/DESIGN.md#sidebands-of-the-electro-optic-modulator)). At the larger indices of chapters 10 and 8 they carry about 7 and 24 percent. From [chapter 13](../13_second_drive/README.md) on the clouds keep them as tones. The [validation](VALIDATION.md) evaluates their effect at the optimum.
 
 ## B. Acousto-optic modulator and back-reflection
 

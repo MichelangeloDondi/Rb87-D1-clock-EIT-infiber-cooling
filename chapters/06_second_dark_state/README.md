@@ -1,7 +1,7 @@
 # 6. Second dark resonance
 
 <!-- begin nav -->
-[← 5. Zeeman and Stark shifts](../05_stark_zeeman/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [7. F′ = 1 interference →](../07_f1_interference/README.md)
+[← 5. Zeeman and Stark shifts](../05_stark_zeeman/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [7. F′ = 1 interference →](../07_f1_interference/README.md)
 <!-- end nav -->
 
 The probe and the control drive a second Λ system |1,0⟩ → |2′,+1⟩ ← |2,+2⟩. Chapters 3 to 5 treat it incoherently. This chapter treats it coherently and makes the axial field a setting of either sign. The field moves the second two-photon resonance against that of the clock pair. Near zero field (B = <!--v:B-->+52 mG<!--/v-->) the narrow resonances of both Λ systems lie on the red sideband and both pairs cool. Double-EIT cooling uses two dark resonances of one tripod system. The second resonance cancels the heating on the blue sideband ([Evers and Keitel 2004](https://doi.org/10.1209/epl/i2004-10207-5), [Qiao et al. 2021](https://doi.org/10.1103/PhysRevLett.126.023604)). Here the two resonances belong to two Λ systems, and each cools the atoms in its own ground states. Re-optimizing lowers ⟨n⟩ after 10 ms by a factor of <!--v:gain-->5.5<!--/v--> (Table 6.1).

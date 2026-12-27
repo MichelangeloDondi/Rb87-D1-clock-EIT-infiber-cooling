@@ -1,0 +1,44 @@
+"""Test of the programs at the top of the repository (docs/TESTING.md): minimal.py gives the stationary <n> of chapter 1, simulate.py gives <n> of chapter 14 with few atoms and prints the
+tones of its light, and docs/sources.json, which sources.py reads, holds every computed number of the pages with a file and a command that exist."""
+import json
+import os
+import re
+import subprocess
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from core import optimize as O                                          # noqa: E402
+from core.checks import report, finish                                  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def said(program, *options):
+    r = subprocess.run([sys.executable, os.path.join(ROOT, program), *options], capture_output=True, encoding="utf-8", errors="replace", cwd=ROOT)
+    return r.stdout if r.returncode == 0 else r.stderr[-600:]
+
+
+text = said("minimal.py")
+found = re.search(r"stationary <n> = (\S+), and (\S+) from the code of the study", text)
+report("minimal.py gives the stationary <n> of chapter 1", bool(found) and abs(float(found.group(1)) / float(found.group(2)) - 1) < 2e-3, found.group(0) if found else text)
+
+row = next(r for r in O.load(os.path.join(ROOT, "chapters", "14_polarization", "results"), "equal.json")["rows"] if r["name"] == "D2 stretched, EOM" and r["extinction_dB"] is None)
+text = said("simulate.py", "--pair", "stretched", "--atoms", "56", "--processes", "4")
+found = re.search(r"estimate +<n> = (\S+).*?cloud +<n> = (\S+) \+- (\S+) from", text, re.S)
+near = found and abs(float(found.group(2)) - row["n_window"]) < 5 * float(found.group(3)) and abs(float(found.group(1)) / row["estimate"] - 1) < 0.02 if "estimate" in row else \
+    found and abs(float(found.group(2)) - row["n_window"]) < 5 * float(found.group(3))
+report("simulate.py gives <n> of the stretched pair of chapter 14 with 56 atoms", bool(near), "%s +- %s against %.4f" % (found.group(2), found.group(3), row["n_window"]) if found else text)
+
+text = said("simulate.py", "--tones")
+tones = re.findall(r"^(\S.*?) +([+-][\d.]+) +([\d.e+-]+) +sigma[+-] +(?:forward|backward)$", text, re.M)
+report("simulate.py prints the tones of its light", len(tones) >= 5, ", ".join(t[0].strip() for t in tones) or text)
+
+import sources as trace                                                 # noqa: E402
+with open(trace.LIST, encoding="utf-8") as f:
+    sources = json.load(f)
+missing = ["%s: %s" % (page, name) for page in sources for name in trace.marked(page) if name not in sources[page]]
+report("docs/sources.json holds every computed number of its pages (python sources.py --build adds them)", not missing, "%d numbers on %d pages" % (sum(map(len, sources.values())), len(sources)) if not missing
+       else ", ".join(missing[:8]))
+files = sorted({path for names in sources.values() for paths in names.values() for path in paths})
+lost = [path for path in files if not os.path.exists(os.path.join(ROOT, path)) or not trace.command(path)[1]]
+report("every file of docs/sources.json exists and has a command that computes it", not lost, "%d files" % len(files) if not lost else ", ".join(lost[:8]))
+finish()

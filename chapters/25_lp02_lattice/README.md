@@ -1,7 +1,7 @@
 # 25. Lattice in the LP₀₂ mode
 
 <!-- begin nav -->
-[← 24. Tolerances and tuning](../24_tolerances/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [26. An optically thick cloud →](../26_optical_depth/README.md)
+[← 24. Tolerances and tuning](../24_tolerances/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [26. An optically thick cloud →](../26_optical_depth/README.md)
 <!-- end nav -->
 
 The other chapters guide the lattice and the cooling light in the fundamental mode LP₀₁ with one radius. This chapter puts the whole lattice into LP₀₂, whose bright lobe around the axis is narrower and deeper. It also asks how wide the mode of the cooling light is, since its wavelength differs from that of the lattice.

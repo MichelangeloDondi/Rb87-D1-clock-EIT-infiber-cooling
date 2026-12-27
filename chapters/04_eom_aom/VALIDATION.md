@@ -1,7 +1,7 @@
 # Chapter 4 validation
 
 <!-- begin nav -->
-[← 3. D1 manifold](../03_d1_manifold/README.md) · [4. Single-laser tone generation](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [5. Zeeman and Stark shifts →](../05_stark_zeeman/README.md)
+[← 3. D1 manifold](../03_d1_manifold/README.md) · [4. Single-laser tone generation](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [5. Zeeman and Stark shifts →](../05_stark_zeeman/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

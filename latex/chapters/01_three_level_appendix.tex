@@ -1,0 +1,38 @@
+% written by tools/latex.py from chapters/01_three_level/APPENDIX.md
+
+\pageappendix{chapters:01_three_level_appendix}
+
+The closed forms of EIT cooling are derived in the \hyperref[theory]{theory}. This appendix specifies what the model of chapter 1 adds to them. It covers the trap, the recoil and the branching ratio. It then gives the relation between Rabi frequencies and powers and the numerical method.
+
+\section{Trap, recoil and branching ratio}\label{chapters:01_three_level_appendix:a-trap-recoil-and-branching-ratio}
+
+Two counter-propagating trap beams of power $P = 500$~mW each in the LP01 mode form a standing wave with the peak intensity 4P/[$\pi a_c^{2} J_{1}^{2}$($j_{01}$)] at an antinode. Each beam has the intensity profile $J_{0}^{2}$($j_{01} r/a_c$) at the distance $r < a_c$ from the axis. Here $j_{01} = 2.405$ is the first zero of $J_{0}$. The radius $a_c = 26.08$~$\mu m$ is chosen so that the intensity falls to $e^{-2}$ of its on-axis value at the 1/$e^{2}$ radius $w = 19$~$\mu m$. The polarizability is $\alpha$($5S_{1}/_{2}$) = 687.3 a.u. at 1064~nm \cite{Chen2015_R060501}. The 37 harmonic levels with $\hbar \omega_z$($n$ + 1/2) < $U$ are retained.
+
+The depth is $U = \alpha I/2\varepsilon_{0} c$ \cite{Grimm2000_95}, $h$ $\times$ 11.19~MHz or 536.9~$\mu K$. The axial frequency at the bottom of the site $- U$ cos$^{2}$($k_t$ $z$) and the Lamb--Dicke parameter of one 795~nm photon of wave number $k$ are
+\begin{equation*}
+\omega_z = k_t\left(\frac{2U}{m}\right)^{1/2}, \qquad \eta = k\left(\frac{\hbar}{2m\omega_z}\right)^{1/2} = \left(\frac{\omega_R}{\omega_z}\right)^{1/2}, \qquad \omega_R = \frac{\hbar k^2}{2m}.
+\end{equation*}
+
+They are $\omega_z/2\pi = 301.24$~kHz, $\eta = 0.110$ and $\omega_R/2\pi = 3.632$~kHz.
+
+The photon emitted in either decay changes $m_F$ by one unit. Its direction therefore follows the $\sigma$ dipole pattern $(3/16\pi)(1 + \cos^2\vartheta)$ about the quantization axis, which is the fiber axis. The projection $u = \cos\vartheta$ of this direction on the axis is distributed as $\mathcal{N}(u) = 3(1 + u^2)/8$ on $[-1, 1]$ with $\langle u^2\rangle = 2/5$. The recoil is $e^{-i\eta u(a + a^\dagger)}$. The master equation integrates over $u$ with eight Gauss--Legendre nodes.
+
+The decay rates of $|e\rangle$ into $|g_1\rangle$ and $|g_2\rangle$ are $\Gamma|d_1|^2$ and $\Gamma|d_2|^2$. Here $d_{1,2}$ are the dipole matrix elements of the two legs in units of the reduced matrix element $\langle J\|er\|J'\rangle$. Without field and trap light, $|d_1|^2 = 1/12$ and $|d_2|^2 = 1/4$ \cite{Steck2025_ilable}. The remaining two thirds of the decays leave the $\Lambda$ system. Chapter 3 includes them through the sixteen sublevels of the D1 line. The closed model distributes the decay between the two ground states in this ratio, $b_1 = 1/4$ and $b_2 = 3/4$.
+
+\section{Rabi frequencies and powers}\label{chapters:01_three_level_appendix:b-rabi-frequencies-and-powers}
+
+A guided beam of power $P$ has the field amplitude on the axis
+\begin{equation*}
+E_0 = \sqrt{2I_0/\epsilon_0 c}, \qquad I_0 = \frac{P}{\pi a_c^2 J_1^2(j_{01})},
+\end{equation*}
+
+\noindent and drives a leg at
+\begin{equation*}
+\Omega = \frac{|d|\langle J\|er\|J'\rangle E_0}{\hbar},
+\end{equation*}
+
+\noindent with $\langle J\|er\|J'\rangle = 2.537 \times 10^{-29}$ $C$ $m$ \cite{Steck2025_ilable}. The 795~nm light is assumed to occupy an LP01 mode with the radius of the trap mode.
+
+\section{Numerical method}\label{chapters:01_three_level_appendix:c-numerical-method}
+
+The density matrix of the three internal states and the $N$ axial levels has dimension (3N)$^{2}$ = 12321 for $N = 37$. The master equation is solved without forming its generator as a matrix. The time evolution uses the shift-and-invert Krylov method of van den Eshof and Hochbruck \cite{Eshof2006_1438}, and the stationary state is computed directly with $N = 20$ levels. Both are described in \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/lindblad.py}{\texttt{core/\allowbreak{}lindblad.\allowbreak{}py}}, and the \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/01_three_level/VALIDATION.md}{validation} checks them against dense solutions. The recoil operator $e^{i\eta(a + a^\dagger)}$ is computed exactly in the harmonic basis from its Laguerre form \cite{Cahill1969_1857}. A recoil that would take the atom above the kept levels removes it from the trace, which is counted as loss.

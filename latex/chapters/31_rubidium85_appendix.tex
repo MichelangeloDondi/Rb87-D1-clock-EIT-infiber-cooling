@@ -1,0 +1,49 @@
+% written by tools/latex.py from chapters/31_rubidium85/APPENDIX.md
+
+\pageappendix{chapters:31_rubidium85_appendix}
+
+\section{The atom in the model}\label{chapters:31_rubidium85_appendix:a-the-atom-in-the-model}
+
+The model of the other chapters diagonalizes the hyperfine, Zeeman and lattice Stark terms in the product states of the electron and the nucleus. Only the nuclear spin and the constants change for $^{85}$Rb. \texttt{config.\allowbreak{}ISOTOPE} selects them. The polarizabilities and the linewidths are those of $^{87}$Rb.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{31.1}{tab:31.1}\textbf{The data of both isotopes} \cite{Steck2025_ilable,Steck2025_ilable}. The intervals follow from the constants.}
+\begin{tabular}{lll}
+\toprule
+Quantity & $^{87}$Rb & $^{85}$Rb \\
+\midrule
+nuclear spin I & 3/2 & 5/2 \\
+interval of the ground level (MHz) & 6834.68 & 3035.73 \\
+interval of $5P_{1}/_{2}$ (MHz) & 816.66 & 361.58 \\
+intervals of $5P_{3}/_{2}$ (MHz) & 72.22, 156.94, 266.65 & 29.37, 63.40, 120.64 \\
+ground sublevels & 8 & 12 \\
+$\Lambda$ systems of the clock scheme & 2 & 4 \\
+field of the clock pair ($G$) & 3.229 & 0.357 \\
+curvature of its frequency (Hz/$G^{2}$) & 431 & 1150 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The settings}\label{chapters:31_rubidium85_appendix:b-the-settings}
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{31.2}{tab:31.2}\textbf{The settings of the clouds of $^{85}$Rb.} The angle is that of the field from the fiber.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllll}
+\toprule
+Setting & D1, clock pair & D1, end pair & D1, stretched pair & D2, stretched pair & D2, stretched pair without the weak line \\
+\midrule
+magnetic field $B$ & 0.016~G & $-0.014$~G & $-50$~G & $-50$~G & $-50$~G \\
+angle of the field from the fiber & 0$^\circ$ & 0$^\circ$ & 8$^\circ$ & 18$^\circ$ & 18$^\circ$ \\
+detuning of the pair $\Delta/2\pi$ & 41~MHz & 64~MHz & 39~MHz & 24~MHz & 24~MHz \\
+probe ratio $\Omega_p/\Omega_c$ & 0.106 & 0.084 & 0.143 & 0.076 & 0.075 \\
+offset of the narrow resonance $\varepsilon/2\pi$ & +94~kHz & +65~kHz & +100~kHz & +68~kHz & +68~kHz \\
+two-photon detuning $\delta_{\mathrm{eff}}/2\pi$ & +30~kHz & $-9$~kHz & $-40$~kHz & $-52$~kHz & $-52$~kHz \\
+shift of the returned light $f_A$ & $-619$~MHz & $-619$~MHz & $-400$~MHz & $-400$~MHz & $-400$~MHz \\
+detuning of the pump or the weak line & -- & 0~MHz & +49~MHz & $-20$~MHz & -- \\
+its reduced Rabi frequency & -- & 0.27~MHz & 0.30~MHz & 0.14~MHz & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,7 +1,7 @@
 # 4. Single-laser tone generation
 
 <!-- begin nav -->
-[← 3. D1 manifold](../03_d1_manifold/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [5. Zeeman and Stark shifts →](../05_stark_zeeman/README.md)
+[← 3. D1 manifold](../03_d1_manifold/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [5. Zeeman and Stark shifts →](../05_stark_zeeman/README.md)
 <!-- end nav -->
 
 One laser supplies the four tones of chapter 3. A fiber electro-optic modulator (EOM) adds a sideband at the frequency f_EOM to the forward beam. The beam returns through an acousto-optic modulator (AOM) passed twice, which shifts its frequency by f_A. The fraction R of its power reaches the atoms. The probe and the control then fix the two repumpers, and the eight settings of chapter 3 reduce to six. Re-optimizing moves the detuning Δ/2π of the control from <!--v:Delta_prev-->80.8<!--/v--> to <!--v:Delta-->28.5<!--/v--> MHz and takes R at its bound. With these settings, ⟨n⟩ after 10 ms is <!--v:factor-->20<!--/v--> times that of chapter 3 (Table 4.1). In moving clouds of the whole model one laser raises ⟨n⟩ by a factor of 1.3 ([chapter 32](../32_free_tones/README.md)).

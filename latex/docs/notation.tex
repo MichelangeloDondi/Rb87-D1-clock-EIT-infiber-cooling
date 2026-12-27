@@ -1,0 +1,88 @@
+% written by tools/latex.py from docs/NOTATION.md
+
+\chapter{Conventions and notation}\label{docs:notation}
+
+This page collects the conventions of the pages and of the code, and the symbols that more than one chapter uses.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig1_scheme.pdf}
+  \caption{\pagefig{1}{fig:docs:notation:1}\textbf{A level scheme,} here that of \hyperref[chapters:07_f1_interference]{chapter 7}. Each tone is an arrow of its color, the same in every chapter, with a width proportional to its Rabi frequency. It is solid when the tone travels forward and dashed when it travels backward. The dark state of each $\Lambda$ system is shaded in its color. The populations after 10~ms stand above the sublevels, and the panels at the right enlarge each hyperfine level on a megahertz scale.}
+\end{figure}
+
+\section{Conventions}\label{docs:notation:conventions}
+
+\subsection{Initial state}\label{docs:notation:initial-state}
+
+Every atom starts in $|F = 1, m_F = -1\rangle$, as after a complete optical pumping. Its axial levels follow a Boltzmann distribution over the bound levels. The default initial temperature is 200/30~$\mu K$ (radial/axial). Chapters 1 to 7 also optimize for 100/15 and 400/60~$\mu K$.
+
+\subsection{Trapped atoms}\label{docs:notation:trapped-atoms}
+
+$\langle n\rangle$ is the mean axial occupation after 10~ms of the atoms still bound in their site. A recoil above the bound levels removes an atom. Up to chapter 7 every atom sits on the fiber axis, where $\omega_z/2\pi$ $\approx$ 301~kHz. From chapter 8 the atoms fill the core.
+
+\subsection{Comparison of chapters}\label{docs:notation:comparison-of-chapters}
+
+Each chapter reports $\langle n\rangle$ at the optimum of the previous chapter in the refined model, and at its own optimum.
+
+\subsection{Heating}\label{docs:notation:heating}
+
+The photons of the cooling light heat the motion. The model has no technical heating, and \hyperref[chapters:15_raman_thermometry_appendix:a-lattice-noise-and-parametric-heating]{the noise of the lattice} gives the levels below which this holds.
+
+\subsection{Atomic structure}\label{docs:notation:atomic-structure}
+
+Every sublevel energy and dipole matrix element comes from the full diagonalization of the hyperfine, Zeeman and Stark terms (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/structure.py}{\texttt{core/\allowbreak{}structure.\allowbreak{}py}}). A chapter that omits a term sets its field to zero.
+
+\subsection{Frame and signs}\label{docs:notation:frame-and-signs}
+
+Hamiltonians are written in the frame rotating with the control and the probe. Detunings are positive above resonance (blue). The field $B_z$ is the signed component along the fiber axis $z$, and sublevels and polarizations are labeled about +$z$. The control is $\sigma^{-}$ along +$z$ and the probe $\sigma^{+}$ along $- z$ (\hyperref[docs:design:laboratory-frame-and-notation]{Design choices}).
+
+\subsection{Units and numbers}\label{docs:notation:units-and-numbers}
+
+The code uses rad/$\mu s$ and $\mu s$. Pages and figures quote frequencies as $\omega/2\pi$. Equations, figures and tables are numbered by chapter, with $T$ for the theory and $V$ for a validation.
+
+\section{Symbols}\label{docs:notation:symbols}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+symbol & meaning \\
+\midrule
+$|g_{1}\rangle$, $|g_{2}\rangle$, $|e\rangle$ & the clock states $|F = 1, m_F = -1\rangle$ and $|F = 2, m_F = +1\rangle$, and the excited state $|F' = 2, m'_F = 0\rangle$ \\
+$\Gamma$ & natural linewidth of $5P_{1}/_{2}$, $\Gamma/2\pi = 5.75$~MHz \\
+$\Omega_c$, $\Omega_p$, $\Omega$ & Rabi frequencies of the control (on $|g_{2}\rangle \to |e\rangle$) and of the probe (on $|g_{1}\rangle \to |e\rangle$), and $\Omega^{2} = \Omega_c^{2} + \Omega_p^{2}$ \\
+$\Omega_p/\Omega_c$ & probe ratio \\
+$\Delta$ & detuning of the control from $|g_{2}\rangle \to |e\rangle$, positive above resonance \\
+$D$ & detuning of a tone from a transition, positive above resonance: of the two-level atom in the theory, and from chapter 3 on of any transition outside the $\Lambda$ system \\
+$s$ & saturation parameter $2\Omega^{2}$/($\Gamma^{2} + 4D^{2}$) of a transition of Rabi frequency $\Omega$ and detuning $D$, in the tables of the level schemes \\
+$\delta$ & two-photon detuning: the detuning of the probe minus that of the control \\
+$\Omega^{2}$/[$4\omega_z$($\Delta + \omega_z$)] & light-shift ratio, equal to 1 where the light shift $\delta_{+}$ of the narrow dressed state equals $\omega_z$. A ratio of 1 places the narrow resonance on the red sideband in the closed forms \\
+$\varepsilon$ & offset of the narrow resonance from the red sideband of the harmonic oscillator, $\delta_{+} = \omega_z + \delta + \varepsilon$ \\
+$\delta_{\mathrm{eff}}$ & two-photon detuning between the light-shifted clock states, from chapter 3 on \\
+$\omega_z$ & axial trap frequency \\
+$z_{0}$ & harmonic length ($\hbar$/2$m \omega_z )^{1/2}$ of the axial motion \\
+$k$, $\omega_R$ & wave number of a 795~nm photon, and its recoil frequency $\hbar k^{2}$/2m \\
+$\eta$ & Lamb--Dicke parameter kz$_{0}$ of one 795~nm photon along the fiber axis \\
+a, $a^{\dagger}$ & annihilation and creation operators of the axial motion \\
+$\langle n\rangle$ & mean axial occupation \\
+$N$ & number of axial levels retained \\
+$\delta_{+}$, $\gamma_{+}$ & light shift and width of the narrow dressed state \\
+G\_$\Omega$($E$) & propagator of the excited state dressed by a control of Rabi frequency $\Omega$, theory \\
+S($\delta$), $S_{0}$ & excitation rate of an atom in $|g_{1}\rangle$ by a weak probe, and its peak $S_{0} = \Omega_p^{2}/\Gamma$ without the control \\
+$\nu$ & offset of the probe frequency from its value at the optimum, in the Fano profile of each chapter \\
+$A_{-}$, $A_{+}$, $W$ & cooling and heating rates of the closed forms, and the relaxation rate $W = A_{-} - A_{+}$ \\
+$b_{1}$, $b_{2}$ & branching ratios of the decay of $|e\rangle$ into $|g_{1}\rangle$ and $|g_{2}\rangle$ in the three-level model \\
+$N_p$, $N_c$ & photon numbers of the probe and control modes in the dressed-atom picture, theory \\
+$u$, $\vartheta$, $\mathcal{N}$($u$) & projection $u$ = cos $\vartheta$ of the direction of an emitted photon on the fiber axis, and its distribution \\
+$\zeta$ & direction of propagation of a tone along the fiber axis, $\pm1$ \\
+$U$ & ground-state depth of the lattice at an antinode on the axis \\
+$r$, $p(r)$ & distance from the fiber axis, and the LP01 intensity profile $p(r) = J_{0}^{2}$($j_{01} r/a_c$) relative to the axis, with $a_c$ the radius at which it vanishes \\
+$a_c$, $w$ & radius of the LP01 profile, and its 1/$e^{2}$ intensity radius \\
+$k_t$, $E_r$ & wave number of the lattice light, and the recoil energy ($\hbar k_t$)$^{2}$/2m of one lattice photon \\
+$m$ & mass of $^{87}$Rb \\
+$f_{\mathrm{EOM}}$, $\beta$ & modulation frequency and modulation index of the electro-optic modulator \\
+$f_A$ & frequency shift of the backward beam by the acousto-optic modulator \\
+$R$ & power of the backward beam at the atoms relative to that of the forward beam \\
+$J_n$ & Bessel function of the first kind of order $n$ \\
+\bottomrule
+\end{tabularx}
+\end{center}

@@ -1,7 +1,7 @@
 # 43. From a reading to a claim
 
 <!-- begin nav -->
-[← 42. Noise and its mitigation](../42_noise/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [44. Tripods and double EIT →](../44_tripods/README.md)
+[← 42. Noise and its mitigation](../42_noise/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [44. Tripods and double EIT →](../44_tripods/README.md)
 <!-- end nav -->
 
 A measurement gives counts of atoms. A claim needs a value without bias, its interval and the reasons to trust both. This chapter adds a second measurement of the axial ground level, whose errors have other causes than those of the train of [chapter 35](../35_repeated_pulses/README.md). It calibrates this measurement in the experiment itself. It then compares five estimators and gives the order of the runs and the claims that the experiment can make.

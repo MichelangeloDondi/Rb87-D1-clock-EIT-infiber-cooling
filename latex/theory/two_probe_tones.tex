@@ -1,0 +1,81 @@
+% written by tools/latex.py from theory/two_probe_tones.md
+
+\pagegroup{Cooling across the core and two probe tones}\label{theory:two_probe_tones}
+
+\section{The cooling condition across the core}\label{theory:two_probe_tones:t29-the-cooling-condition-across-the-core}
+
+The sections before hold the atom on the fiber axis. In the cloud the atoms spread over the core. At the distance $r$ from the axis the lattice and the cooling light have the fraction $p(r)$ of their intensity on the axis, the profile of the guided mode. The axial frequency follows the square root of the lattice depth, $\omega_z$($r$) $\simeq$ $\omega_z(0) p(r)^{1/2}$. The light shift of the narrow resonance follows Eq.~\eqref{eq:T.10} with the local intensity and the local detuning,
+\begin{equation}
+\delta_+(r) \simeq \frac{\Omega^2p(r)}{4\Delta(r)}, \qquad \Delta(r) = \Delta(0) + \omega_S\left[1 - p(r)\right],
+\pageeq{T.47}{eq:T.47}
+\end{equation}
+
+\noindent where $\omega_S$ is the light shift of the transition by the lattice on the axis (Sect.~\ref{theory:d1_line:t19-the-light-shifts-of-the-lattice}). An atom cools at its full rate where the narrow resonance meets its red sideband. With the two-photon detuning $\delta_{\mathrm{eff}}$ of the probe from the light-shifted clock states, this condition is $\varepsilon(r) = 0$ for the offset
+\begin{equation}
+\varepsilon(r) = \delta_+(r) - \omega_z(r) - \delta_\mathrm{eff}(r).
+\pageeq{T.48}{eq:T.48}
+\end{equation}
+
+The light shift falls faster with the distance than the axial frequency. One probe therefore meets the condition on a circle around the axis (Fig.~\ref{fig:T.13}a). The atoms within the half-width $\gamma_{+}$($r$)/2 of it cool well.
+
+On the D1 line, at the optimum of \hyperref[chapters:10_trajectories]{chapter 10}, $\varepsilon/2\pi$ falls from +81~kHz on the axis to $-96$~kHz at 16~$\mu m$. The circle has a radius of 6.7~$\mu m$. On the D2 line, at the design of \hyperref[chapters:13_second_drive]{chapter 13}, $\varepsilon/2\pi$ stays between +25 and $-19$~kHz up to 15~$\mu m$. The half-width on the axis is 19~kHz there. One probe thus cools nearly the whole core.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/theory/images/fig13_probe_tones.pdf}
+  \caption{\pagefig{T.13}{fig:T.13}\textbf{One and two probe tones for atoms across the core.} (a) The offset $\varepsilon(r)$ of the narrow resonance from the red sideband at the designs of chapters 10 (D1) and 13 (D2), with its half-width $\gamma_{+}$($r$)/2 (shaded). Circles mark where one probe cools best. (b) The distance of one atom from the axis on the D1 line, and below it its cooling rate by the probe of the design and by a component 60~kHz lower. (c) The powers of the three returned lines and their sum (gray) against the amplitude ratio $\xi$ of the two drive tones, Eq.~\eqref{eq:T.51}. (d) The lowest $\langle n\rangle$ with two drive tones over the lowest with one, for the three-level atom.}
+\end{figure}
+
+\section{An atom that crosses the core}\label{theory:two_probe_tones:t30-an-atom-that-crosses-the-core}
+
+The radial motion takes each atom across the core and back in about 0.2~ms, while the cooling lasts a few milliseconds. What counts is the mean of the rates of Eq.~\eqref{eq:T.22} over the radial period $T_r$,
+\begin{equation}
+\overline{W} = \frac{1}{T_r}\int_0^{T_r}\left[A_-(r(t)) - A_+(r(t))\right]dt.
+\pageeq{T.49}{eq:T.49}
+\end{equation}
+
+An atom whose orbit crosses the circle is cooled in two short flashes per radial period (Fig.~\ref{fig:T.13}$b$). At 200~$\mu K$ this holds for 78~percent of the atoms on the D1 line. The others stay inside the circle (9~percent) or outside it (13~percent). At 400~$\mu K$ these parts are 5 and 16~percent.
+
+\textbf{Discussion.} An atom held off the circle would hardly cool with one probe. The radial motion brings most atoms through the circle many times. It already does most of what a second probe frequency is meant to do.
+
+\section{Two drive tones, three probes}\label{theory:two_probe_tones:t31-two-drive-tones-three-probes}
+
+Two radio-frequency tones $f_{1}$ and $f_{2} = f_{1} + \Delta f$ with the amplitude ratio $\xi$ drive the acousto-optic modulator (AOM) of the back-reflection. The sound wave then has the envelope 1 + $\xi e^{i\varphi}$ with $\varphi = 2\pi \Delta f$ $t$. The light passes the modulator twice. Where the modulator diffracts little light, each pass diffracts in proportion to this envelope and the returned field carries its square,
+\begin{equation}
+\left(1 + \xi e^{i\varphi}\right)^2 = 1 + 2\xi e^{i\varphi} + \xi^2e^{2i\varphi}.
+\pageeq{T.50}{eq:T.50}
+\end{equation}
+
+These are three lines, shifted by $-2 f_{1}$, $-$($f_{1} + f_{2}$) and $-2 f_{2}$. Their powers stand as 1 : $4\xi^{2}$ : $\xi^{4}$. The middle line carries the factor 4 because either tone can act in either passage, and the two amplitudes add. Each line holds a probe and an $F = 2$ repumper. A probe at the offset $\nu$ from the first one cools best on the circle where $\varepsilon(r) = \nu$.
+
+The design diffracts $\eta_A = 85$~percent of the light at each pass, and the modulator saturates there. The amplitude of one pass is then
+\begin{equation}
+a(\varphi) = \sin\left(\kappa_0\frac{\left|1 + \xi e^{i\varphi}\right|}{1 + \xi}\right)\frac{1 + \xi e^{i\varphi}}{\left|1 + \xi e^{i\varphi}\right|}, \qquad \sin^2\kappa_0 = \eta_\mathrm{A},
+\pageeq{T.51}{eq:T.51}
+\end{equation}
+
+\noindent for a drive whose peak is that of one tone, and the returned field is proportional to its square. The saturation protects the strong line (Fig.~\ref{fig:T.13}$c$). At $\xi = 0.2$ the first line keeps 0.61 and the second 0.07 of the power that one tone returns. All the lines together return 0.68 at $\xi = 0.2$ and 0.45 at $\xi = 1$. A stronger sideband of the electro-optic modulator can restore the power of the probe.
+
+\section{The atom under three probe lines}\label{theory:two_probe_tones:t32-the-atom-under-three-probe-lines}
+
+A weak probe drives the atom linearly. The amplitude of $|e\rangle$ is the sum of three terms, one for each line at its own detuning. The excitation rate contains their squares and cross terms that oscillate at $\Delta f$ and $2\Delta f$. When the beat is fast against the cooling, the cross terms average out. The rates of the lines then add,
+\begin{equation}
+A_\mp = (2\eta)^2\sum_k P_kS(\delta_\mathrm{eff} + \nu_k \pm \omega_z),
+\pageeq{T.52}{eq:T.52}
+\end{equation}
+
+\noindent with $P_k$ the power of the line $k$ over that of the single probe and $\nu_k$ its offset.
+
+The dark state of Eq.~\eqref{eq:T.6} belongs to one two-photon detuning. No superposition is dark for two lines at once. An atom in the dark state of one line scatters the other on the carrier, at the rate $P_{\mathrm{kS}}$($\nu_k$). By Eq.~\eqref{eq:T.16} this rate grows as $\nu_k^{2}$ for small offsets. Each such photon heats the atom by its recoil, and two in three take it out of the clock pair. This limits the gain of the second tone.
+
+Two separations are to be avoided. Near the axial frequency the carrier of one line falls on the narrow resonance of another. This frequency falls from 301~kHz on the axis to 95~kHz at 20~$\mu m$. Near twice the radial frequency, about 6.7~kHz, the beat of the light shifts would drive the radial motion.
+
+\section{The gain of a second tone}\label{theory:two_probe_tones:t33-the-gain-of-a-second-tone}
+
+Equations ($T$.49) and ($T$.52) give an estimate of $\langle n\rangle$ after 10~ms for the three-level atom on the orbits of the cloud. The heating holds the blue sideband and the recoil of the carrier photons. The first line keeps the power of the single probe, so that a second tone asks for more light. For each $\xi$ the separation and the frequency of the first line are chosen for the lowest $\langle n\rangle$ (Fig.~\ref{fig:T.13}$d$).
+
+On the D1 line the best second tone is weak. With $\xi = 0.3$ and lines 70~kHz lower it reduces $\langle n\rangle$ by 17~percent at 200/30~$\mu K$. At 400/60~$\mu K$ it gains 19~percent, with $\xi = 0.3$ and lines 100~kHz lower. The hotter cloud gains slightly more, since more of its atoms stay outside the circle. On the D2 line no second tone lowers $\langle n\rangle$.
+
+The estimate leaves out the leaks from the clock pair, which make every scattered photon more expensive. The gain of the real atom is therefore smaller. \hyperref[chapters:18_initial_temperature:a-second-drive-tone-on-the-aom]{Chapter 18} follows the moving cloud with the beat and finds none.
+
+\textbf{Discussion.} The spread of $\varepsilon(r)$ over the core against the width $\gamma_{+}$ decides whether a second tone can help. On the D1 line the spread is 3.0 times the width on the axis, on the D2 line 1.2 times. Where one probe covers the core, a second one only adds scattering.

@@ -1,0 +1,61 @@
+% written by tools/latex.py from chapters/10_trajectories/APPENDIX.md
+
+\pageappendix{chapters:10_trajectories_appendix}
+
+\section{Unraveling of the block generator}\label{chapters:10_trajectories_appendix:a-unraveling-of-the-block-generator}
+
+The master equation of chapter 8 at the radius $r$ has a generator that is block diagonal in the internal sublevels (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/lindblad.py}{\texttt{core/\allowbreak{}lindblad.\allowbreak{}py}}, \texttt{BlockLindblad}). Each block $b$ has a Hamiltonian $H_b$ and a decay operator $K_b$. The operator $K_b$ is the sum of the products $L^{\dagger} L$ of the jump operators that leave the block. The jump terms have a target block, an internal operator A and a recoil kernel. A kernel is a quadrature over the cosine $u$ of the emitted photon with weights $w_k$ and axial recoil operators $M_k$ (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/d1.py}{\texttt{core/\allowbreak{}d1.\allowbreak{}py}}, \texttt{\_\allowbreak{}kernels}). The generators are computed at radii equally spaced from the axis to the wall of the core. Within a step of the radial motion an atom uses the generator of the radius nearest to its position at the middle of the step. The state $\psi$ of the atom in one block evolves between jumps as
+\begin{equation*}
+\psi(t) = e^{-i(H_b - iK_b/2)t} \psi(0),
+\end{equation*}
+
+\noindent which \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/trajectories.py}{\texttt{core/\allowbreak{}trajectories.\allowbreak{}py}} evaluates through the eigendecomposition of $H_b - iK_b$/2. The squared norm of $\psi$ decays at the rate $\langle \psi|K_b|\psi\rangle$. A jump occurs when the squared norm falls to a uniform random number drawn at the previous jump, and its time is found by Brent's method to $10^{-7}$ $\mu s$. The jump term ($t$, A, kernel) and the node $k$ are then chosen with the probability
+\begin{equation*}
+p_k = \frac{w_k \lVert (A \otimes M_k)\psi \rVert^2}{\langle\psi|K_b|\psi\rangle},
+\end{equation*}
+
+\noindent and the state becomes the normalized (A $\otimes$ $M_k$)$\psi$ in the target block $t$. The probabilities sum to one less the probability of a recoil above the kept axial levels, which removes the atom. At a fixed radius the mean over the trajectories of the normalized projector $|\psi\rangle\langle \psi|/\langle \psi|\psi\rangle$ obeys the master equation \cite{Dalibard1992_580,Dum1992_4879,Molmer1993_524,Plenio1998_101}. The mean of $\langle n\rangle$ therefore converges to the value of the master equation as the inverse square root of the number of trajectories. Fig.~\ref{fig:10.2}a tests it for two atoms at rest (\hyperref[chapters:10_trajectories:validation-of-the-quasi-static-approximation]{Validation of the quasi-static approximation}).
+
+Each trajectory starts in $|1,-1\rangle$ with an axial level drawn from the thermal distribution of its starting site at the initial axial temperature. The mean over these pure initial states is the thermal density matrix of chapters 8 and 9.
+
+\section{Radial motion and transverse recoil}\label{chapters:10_trajectories_appendix:b-radial-motion-and-transverse-recoil}
+
+The atoms start at the positions and velocities of the orbits and starting phases of chapter 9. They move in the plane of the core under the force of Eq.~(3) of chapter 9,
+\begin{equation*}
+F(r) = -V'(r)\left[1 - \langle\psi|\sin^2(k_t z)|\psi\rangle\right], \qquad V(r) = U\left[1 - p(r)\right].
+\end{equation*}
+
+The expectation is taken in the axial state $\psi$ of the trajectory, its coherences between axial levels included. This is the Hellmann--Feynman theorem, with the state held fixed over a step. The equations are integrated by the velocity Verlet method \cite{Swope1982_637}. A photon replaces the axial state, and the force follows the new state from the next step on. The radial velocity is not adjusted. The energy a cooling photon takes from the axial motion is therefore not returned to the radial motion. A photon emitted with the cosine $u$ on the fiber axis carries the transverse momentum $\hbar k \surd$(1 $-$ $u^{2}$). The emission pattern of every channel is symmetric about the axis, which is the direction of the magnetic field. The azimuth $\varphi$ of the photon is therefore uniform, and the atom recoils by the velocity
+\begin{equation*}
+\Delta\mathbf{v} = -v_R \sqrt{1 - u^2} (\cos\varphi, \sin\varphi), \qquad v_R = \frac{h}{m\lambda}.
+\end{equation*}
+
+The kinetic energy of the atom changes by $m$\textbf{$v$}$\cdot \Delta$\textbf{$v$} + m|$\Delta$\textbf{$v$}|$^{2}$/2. The first term vanishes on average over $\varphi$. The second is $E_R$(1 $-$ $u^{2}$), with $E_R = mv_R^{2}$/2 = $h^{2}$/(2$m \lambda^{2}$). The emission pattern of a $\sigma$ photon is 3(1 + $u^{2}$)/8 and that of a $\pi$ photon 3(1 $-$ $u^{2}$)/4. The mean transverse recoil is therefore $3E_R$/5 for a $\sigma$ photon and $4E_R$/5 for a $\pi$ photon.
+
+The eight Gauss--Legendre nodes of the kernels give both exactly, and \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/10_trajectories/checks.py}{\texttt{checks.\allowbreak{}py}} verifies it. The absorbed photons of the guided beams travel along the axis and add no transverse momentum.
+
+The radial energy is the kinetic energy plus $V(r)$. Between photons it changes only by the work of the axial term $V'$($r$)$\langle \psi|\sin^{2}(k_t z)|\psi\rangle$ of the force (\hyperref[chapters:10_trajectories:model-and-parameters]{Model}). The integration accumulates this work. The error of this integration is of the order of ($\omega_r$ $\Delta t$)$^{2}$, with $\omega_r$ the radial frequency and $\Delta t$ the step. Over every trajectory the radial energy gained less the sum of $E_R$(1 $-$ $u^{2}$) over its photons and less that work therefore averages to zero. The validation tests this (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/10_trajectories/VALIDATION.md}{Validation}).
+
+\section{Losses}\label{chapters:10_trajectories_appendix:c-losses}
+
+An atom is lost in three ways, each counted with its cause. It reaches the wall of the core and sticks to it. The wall is the circle inscribed in the contour of the core. It enters a site that binds fewer axial levels than it occupies. The atom then leaves the trap with the population of the levels above the bound ones as its probability. Otherwise it stays with these levels removed and its state normalized again. Or a recoil takes it above the bound levels of its site, as in the master equation.
+
+\section{Statistics}\label{chapters:10_trajectories_appendix:d-statistics}
+
+The atoms of the cloud are the orbits and starting phases of chapter 9, with the weights $w_a$. Atom a receives $N_a$ trajectories in proportion to $w_a$ and at least two. The later chapters quote the number of trajectories asked for. With at least two for each of the 768 atoms a cloud holds 2,705 of them when it asks for 2,200, and 1,824 when it asks for 1,100. Let $S_{\mathrm{aj}}$ be 1 while the trajectory $j$ of atom a is still trapped and 0 after its loss. Let $X_{\mathrm{aj}}$ be its $\langle n\rangle$ while it is trapped and 0 after. The $\langle n\rangle$ of the cloud at the time $t$ is the ratio of two stratified means \cite{Cochran1977},
+\begin{equation*}
+\bar n(t) = \frac{1}{D}\sum_a w_a \bar X_a, \qquad D = \sum_a w_a \bar S_a, \qquad \sigma^2(t) = \sum_a \frac{w_a^2 s_a^2(Z)}{N_a}, \qquad Z_{aj} = \frac{X_{aj} - \bar n S_{aj}}{D}.
+\end{equation*}
+
+The bars are means over the $N_a$ trajectories of atom a. The variance $s_a^{2}$($Z$) runs over the same trajectories, the lost ones included. The standard error $\sigma$ follows from the first-order expansion of the ratio. It includes the fluctuation of the number of atoms still trapped. Every mean of the cloud stored in this chapter uses this estimator and this standard error.
+
+Two runs A and $B$ of the same trajectories are compared by the difference of their means. Each mean is over the atoms still trapped in its own run. The difference has the paired standard error
+\begin{equation*}
+\sigma_{B-A}^2 = \sum_a \frac{w_a^2 s_a^2(Z^B - Z^A)}{N_a},
+\end{equation*}
+
+\noindent with each $Z$ formed from the mean and the denominator of its own run. The mean difference over the trajectories trapped in both runs is a second comparison. It answers a narrower question, since it leaves out the atoms that one run loses and the other keeps. The stored comparisons of this chapter give both, each with its paired standard error.
+
+The random numbers of each trajectory come from a seed fixed by its campaign, its run and its index. Within one run mode of a campaign the same trajectory draws the same numbers. The validation draws the thresholds of the jumps, the channel of each jump, the azimuth of each transverse kick and its other random numbers from four generators per trajectory. A change that alters the number of draws of one kind then leaves the others in step, as a shorter step does. Every other run draws all numbers of a trajectory from one generator. Each campaign also draws the starting axial levels of its cloud from a stream of its own. No two campaigns therefore share random numbers.
+
+The seeds are fixed in the code, so that a repeated run draws the same random numbers. The last digits of the sums of the linear algebra still differ between runs, even on one machine. They move the times of some jumps, and the results of a repeated run agree with the stored ones within their standard errors.

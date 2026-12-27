@@ -1,0 +1,92 @@
+% written by tools/latex.py from theory/d1_line.md
+
+\pagegroup{The D1 line of $^{87}$Rb}\label{theory:d1_line}
+
+\section{Hyperfine structure and Zeeman sublevels}\label{theory:d1_line:t15-hyperfine-structure-and-zeeman-sublevels}
+
+The D1 line joins $5S_{1}/_{2}$ and $5P_{1}/_{2}$, both with the electronic angular momentum $J = 1$/2. The nuclear spin of $^{87}$Rb is $I = 3$/2. In each level the hyperfine interaction couples $J$ and I into the total angular momentum $F$ = I $\pm$ 1/2, which is $F = 1$ and 2. Each $F$ has 2F + 1 sublevels $|F, m_F\rangle$, which a magnetic field $B$ along the quantization axis splits. In the basis $|m_J\rangle |m_I\rangle$ the Hamiltonian of each level is
+\begin{equation}
+H_L = \frac{\hbar\omega_\mathrm{hfs}}{2}\mathbf{I}\cdot\mathbf{J} + \mu_B B\left(g_J J_z + g_I I_z\right),
+\pageeq{T.30}{eq:T.30}
+\end{equation}
+
+\noindent with I and $J$ in units of $\hbar$ and $\omega_{\mathrm{hfs}}$ the hyperfine splitting of the level. It is $\omega_{\mathrm{hfs}}/2\pi = 6.835$~GHz in $5S_{1}/_{2}$ and $\omega'_{\mathrm{hfs}}/2\pi = 816.66$~MHz in $5P_{1}/_{2}$ ($\hbar \omega_{\mathrm{hfs}}$/2 is the hyperfine constant of a level with $J = 1$/2 and $I = 3$/2). Here $\mu_B$ is the Bohr magneton, and $g_J$ and $g_I$ are the electronic and nuclear g-factors \cite{Steck2025_ilable}. A field along $z$ conserves $m_F = m_J + m_I$. Eq.~\eqref{eq:T.30} therefore splits into blocks of at most two states. Its eigenvalues are the formula of Breit and Rabi \cite{Breit1931_2082,Steck2025_ilable} (\hyperref[theory:appendix:d-the-breitrabi-formula-and-the-clock-field]{Appendix D}),
+\begin{equation}
+E(F = I \pm \tfrac{1}{2}, m_F) = -\frac{\hbar\omega_\mathrm{hfs}}{2(2I + 1)} + g_I\mu_B m_F B \pm \frac{\hbar\omega_\mathrm{hfs}}{2}\sqrt{1 + \frac{4m_F x}{2I + 1} + x^2}, \qquad x = \frac{(g_J - g_I)\mu_B B}{\hbar\omega_\mathrm{hfs}}.
+\pageeq{T.31}{eq:T.31}
+\end{equation}
+
+The shared code diagonalizes the same Hamiltonian with the Stark term of the lattice light (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/structure.py}{\texttt{core/\allowbreak{}structure.\allowbreak{}py}}). Its energies agree with Eq.~\eqref{eq:T.31} without the lattice light to $2\times10^{-6}$ Hz up to 40~G (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/theory/VALIDATION.md\#zeeman-sublevels}{validation}). For $x$ $\ll$ 1 (up to tens of gauss in both levels) each sublevel moves linearly with the field,
+\begin{equation}
+E(F, m_F) \simeq E_F + g_F\mu_B m_F B, \qquad g_{F = I \pm 1/2} = g_I \pm \frac{g_J - g_I}{2I + 1},
+\pageeq{T.32}{eq:T.32}
+\end{equation}
+
+\noindent with $g_F = +0.4998$ for $F = 2$ and $-0.5018$ for $F = 1$ in $5S_{1}/_{2}$. In $5P_{1}/_{2}$ the values are +0.1658 and $-0.1677$. The ground sublevels move by about 0.70~MHz/$G$ per unit of $m_F$ and those of $5P_{1}/_{2}$ by about 0.23~MHz/$G$. The two hyperfine levels of each move in opposite directions (Fig.~\ref{fig:T.9}a, $b$).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/theory/images/fig9_zeeman.pdf}
+  \caption{\pagefig{T.9}{fig:T.9}\textbf{The sublevels of the D1 line in a magnetic field.} From the diagonalization of Eq.~\eqref{eq:T.30}. (a, b) The Zeeman shifts of the sublevels of $5S_{1}/_{2}$ and $5P_{1}/_{2}$ against the field along the fiber, up to 40~G and without the lattice light. $F = 2$ is solid and $F = 1$ dashed, and the two pairs with their excited sublevels are in color. (c) The change of the frequency of the clock pair at the depth of the lattice, and its expansion to second order, Eq.~\eqref{eq:T.33}. The clock field $B_{0}$ is dotted. (d) The sensitivity of the clock pair and of the second pair to the field, Eq.~\eqref{eq:T.36}.}
+\end{figure}
+
+\textbf{Discussion.} The sublevels of $F = 1$ and $F = 2$ move in opposite directions because the electron spin points the other way relative to $F$ in the two levels: $g_F \simeq \pm1$/2. Every transition of the D1 line therefore moves with the field by an amount set by $m_F$ and $m'_F$, and the selection rules of Sect.~\ref{theory:d1_line:t17-light-along-the-fiber-and-its-selection-rules} decide which transitions each tone drives.
+
+\section{The clock pair and the clock field}\label{theory:d1_line:t16-the-clock-pair-and-the-clock-field}
+
+The two sublevels $|1,-1\rangle$ and $|2,+1\rangle$ both have $g_F$ $m_F$ $\simeq$ +1/2. They move together to first order in $B$ (Fig.~\ref{fig:T.9}a). Their frequency difference is the frequency of the Raman transition that the probe and the control drive. It depends on the field only through the small difference of their g-factors ($2g_I$) and through the curvature of Eq.~\eqref{eq:T.31}. Expanded to second order,
+\begin{equation}
+\omega_\mathrm{clock}(B) \simeq \omega_\mathrm{hfs} + \frac{2g_I\mu_B B}{\hbar} + \frac{3}{8}\frac{(g_J - g_I)^2\mu_B^2B^2}{\hbar^2\omega_\mathrm{hfs}},
+\pageeq{T.33}{eq:T.33}
+\end{equation}
+
+\noindent a linear term of $-2.79$~kHz/$G$ and a quadratic one of 431~Hz/$G^{2}$. The frequency is stationary at the clock field
+\begin{equation}
+B_0 = -\frac{8}{3}\frac{g_I\hbar\omega_\mathrm{hfs}}{(g_J - g_I)^2\mu_B},
+\pageeq{T.34}{eq:T.34}
+\end{equation}
+
+\noindent which gives $B_{0} = 3.229$~G. The diagonalization at the depth of the lattice keeps every order in $B$. It gives 3.229~G (Fig.~\ref{fig:T.9}$c$). There a field noise moves the two-photon resonance of the clock pair only at second order. This is why chapter 5 holds the field at $B_{0}$. At 30~G the clock pair moves by 23~Hz/mG. Near zero field it moves by 2.8~Hz/mG (Fig.~\ref{fig:T.9}$d$).
+
+\textbf{Discussion.} The clock pair gives the $\Lambda$ system a two-photon resonance almost insensitive to the field at every field of this study. The narrow resonance therefore stays where the control places it. Chapters 6 and 7 find that the best field is not $B_{0}$. The clock pair is insensitive enough everywhere, and the field is better used on the other sublevels (\hyperref[theory:magnetic_field:t21-the-optimum-near-zero-field]{Sect.~\ref{theory:magnetic_field:t21-the-optimum-near-zero-field}}).
+
+\section{Light along the fiber and its selection rules}\label{theory:d1_line:t17-light-along-the-fiber-and-its-selection-rules}
+
+Inside a hollow-core fiber light travels only along the fiber axis $z$. The guided LP01 mode is close to a plane wave. Its 1/$e^{2}$ radius $w = 19$~$\mu m$ spans many wavelengths, so its polarization is transverse to $z$. The longitudinal field component is of order 1/(kw) $\approx$ $7\times10^{-3}$ of the transverse one. The magnetic field is applied along the same axis. A polarization transverse to the quantization axis has only $\sigma^{+}$ and $\sigma^{-}$ components. Every beam therefore drives transitions with $\Delta m_F = \pm1$ and none with $\Delta m_F = 0$ ($\pi$).
+
+The probe is $\sigma^{+}$ and drives $|1, m\rangle \to |F', m + 1\rangle$. The control is $\sigma^{-}$ and drives $|2, m\rangle \to |F', m - 1\rangle$. They meet at $|2',0\rangle$ from $|1,-1\rangle$ and $|2,+1\rangle$, the clock $\Lambda$ system. In units of $|\langle J = 1/2\|er\|J' = 1/2\rangle$|$^{2}$ the line strength of its probe leg is 1/12 and that of its control leg 1/4.
+
+Each tone drives every other transition its polarization allows, to both excited hyperfine levels. Each transition has its own detuning, which Fig.~\ref{fig:3.1} of \hyperref[chapters:03_d1_manifold:model-and-parameters]{chapter 3} lists.
+
+A field component $B_t$ transverse to the fiber tilts the quantization axis by the angle $\theta_B$ away from the beams. Each beam then acquires a $\pi$ component and one of the opposite circular polarization, with the relative amplitudes
+\begin{equation*}
+a_\pi = \frac{\sin\theta_B}{\sqrt{2}}, \qquad a_{\bar\sigma} = \sin^2\frac{\theta_B}{2}, \qquad \theta_B = \arctan\frac{B_t}{B}.
+\end{equation*}
+
+These components open transitions out of the dark state. Chapter 6 models a transverse field and computes the effect of field noise.
+
+\textbf{Discussion.} The field along the fiber selects the clock $\Lambda$ system: with pure $\sigma^{+}$ and $\sigma^{-}$ light, the probe and the control reach $|2',0\rangle$ only from $|1,-1\rangle$ and $|2,+1\rangle$. The same selection rules make them drive a second $\Lambda$ system, one unit of $m_F$ higher (Sect.~\ref{theory:magnetic_field:t20-the-second-lambda-system}).
+
+\section{Leaks out of the clock pair and repumpers}\label{theory:d1_line:t18-leaks-out-of-the-clock-pair-and-repumpers}
+
+The excited state $|2',0\rangle$ decays to every ground sublevel it is coupled to by a dipole. It returns to the clock pair with the branching ratios 1/12 to $|1,-1\rangle$ and 1/4 to $|2,+1\rangle$. It leaves the pair with 1/3 to $|1,0\rangle$, 1/12 to $|1,+1\rangle$ and 1/4 to $|2,-1\rangle$.
+
+Two thirds of its decays leave the clock pair. The off-resonant excitation of the clock states by the other transitions of the tones adds further leaks, to every ground sublevel.
+
+The tones themselves bring most of these atoms back. The control drives $|2,-1\rangle$, $|2,0\rangle$ and $|2,+2\rangle$ to $F' = 2$ at nearly its detuning $\Delta$. The probe drives $|1,+1\rangle$ and $|1,0\rangle$. No $\sigma^{-}$ transition leaves $|2,-2\rangle$. The $F = 2$ repumper empties it. This repumper is $\sigma^{+}$ and tuned near the transitions from $F = 2$ to $F' = 1$. The atoms that fall into $|1,0\rangle$ meet the second $\Lambda$ system of the probe and the control, $|1,0\rangle$--$|2',+1\rangle$--$|2,+2\rangle$. This system can cool them where they are (\hyperref[theory:magnetic_field:t20-the-second-lambda-system]{Sect.~\ref{theory:magnetic_field:t20-the-second-lambda-system}}). Chapters 3 and 4 add the repumping tones and every eliminated coupling. \hyperref[docs:design:sign-of-the-acousto-optic-frequency-shift]{DESIGN.md} states which tone empties which sublevel at the optima.
+
+\textbf{Discussion.} Every leak heats the atom: each photon scattered outside the dark state kicks the atom, and an atom outside the clock pair is not cooled until it returns. A good configuration either returns the leaked atoms quickly or cools them where they land. The two optima of the field found in chapters 6 and 7 are these two strategies (Sects.~\ref{theory:magnetic_field:t21-the-optimum-near-zero-field} and \ref{theory:magnetic_field:t22-the-sign-of-the-field}).
+
+\section{The light shifts of the lattice}\label{theory:d1_line:t19-the-light-shifts-of-the-lattice}
+
+The 1064~nm lattice light shifts the levels of the D1 line by their scalar polarizabilities \cite{Grimm2000_95,Kien2013_92}. The ground level moves down by the depth $U$ of the lattice and the excited level moves up:
+\begin{equation}
+\Delta E(5S_{1/2}) = -U, \qquad \Delta E(5P_{1/2}) = +\frac{\left|\alpha(5P_{1/2})\right|}{\alpha(5S_{1/2})}U,
+\pageeq{T.35}{eq:T.35}
+\end{equation}
+
+\noindent with $\alpha$ the scalar polarizabilities at the wavelength of the lattice. At the antinode on the axis the lattice lowers $5S_{1}/_{2}$ by U/$h = 11.19$~MHz and raises $5P_{1}/_{2}$ by 20.10~MHz. The D1 transition moves up by 31.29~MHz, equally for every pair of sublevels.
+
+Both levels have $J = 1$/2, so the electronic part of the polarizability has no tensor term. The vector term vanishes for the linear polarization of the lattice. The ground hyperfine interval changes by $-0.82$~kHz through the small dependence of the polarizability on $F$. A circular component A of the lattice polarization would split the ground sublevels as a field of A $\times$ 0.169~G along the fiber would (\hyperref[chapters:05_stark_zeeman_appendix:a-hyperfine-zeeman-and-stark-terms]{Appendix A of chapter 5}).
+
+\textbf{Discussion.} The lattice light moves every transition of the D1 line by the same amount. The detuning $\Delta$ absorbs this shift when it is referred to the shifted transition. The lattice light leaves the two-photon resonances almost unchanged. The shared code diagonalizes the hyperfine, Zeeman and Stark terms together for every computation and every figure from chapter 5 on.

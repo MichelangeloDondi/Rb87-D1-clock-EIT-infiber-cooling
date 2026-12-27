@@ -1,0 +1,257 @@
+% written by tools/latex.py from chapters/08_cloud/README.md
+
+\chapter{Frozen three-dimensional cloud}\label{chapters:08_cloud}
+
+Up to chapter 7 every atom sits on the fiber axis. This chapter spreads the atoms of the thermal cloud across the core. Each atom moves along the axis in its lattice site, where its motion is quantized. It also moves across the core in the radial potential of the site. Here the radial motion is frozen. Each atom stays at its distance $r$ from the fiber axis for the whole cooling, and \hyperref[chapters:09_radial_motion]{chapter 9} lets it move along its radial orbit. An atom at the distance $r$ sees the LP01 intensity profile $p(r)$ in every beam. It sees a shallower lattice site and weaker cooling beams, while the tones keep the frequencies set on the axis. Optimized for the cloud, the detuning $\Delta/2\pi$ of the control falls from 45.4 to 32.4~MHz. The probe ratio $\Omega_p/\Omega_c$ rises from 0.0689 to 0.252. With these settings the narrow resonance meets the red sideband away from the axis, where most atoms are (Table~\ref{tab:8.1}). In the experiment the powers, the field and the laser and modulator frequencies are common to all atoms of the cloud.
+
+With the settings optimized for the initial temperature of 200/30~$\mu K$ (radial/axial), the mean axial occupation $\langle n\rangle$ falls from 2.497 to $1.0\times10^{-1}$ in 10~ms. After 10~ms 93~percent of the atoms of the cloud are in the axial ground level. At the settings of the optimum of chapter 7, the refinement of this chapter alone raises $\langle n\rangle$ after 10~ms by a factor of 209. $\langle n\rangle$ after 10~ms goes from $5.2\times10^{-3}$ to 1.1, and re-optimizing the settings brings it to $1.0\times10^{-1}$ (Table~\ref{tab:8.1}).
+
+\section{Model and parameters}\label{chapters:08_cloud:model-and-parameters}
+
+\subsection{Level scheme and transitions}\label{chapters:08_cloud:level-scheme-and-transitions}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/08_cloud/images/fig1_scheme.pdf}
+  \caption{\pagefig{8.1}{fig:8.1}\textbf{The D1 manifold with the paths through $F' = 1$ at the optimum.} The optimum of \hyperref[chapters:08_cloud:optimum-tolerances-and-cooling-dynamics]{Table~\ref{tab:8.1}}, for an atom on the fiber axis. Both $\Lambda$ systems of the probe and the control are coherent through both excited hyperfine levels. The clock pair runs through $|2',0\rangle$ and $|1',0\rangle$ (vermilion). The second pair runs through $|2',+1\rangle$ and $|1',+1\rangle$ (purple). Each system has the dark state of its two shaded ground sublevels. The settings of the EOM and the AOM stand above the scheme. The scheme is drawn as \hyperref[chapters:03_d1_manifold:level-scheme-and-transitions]{Fig.~\ref{fig:3.1}}, with the populations averaged over the atoms of the cloud.}
+\end{figure}
+
+The rows without a letter in the table are 24 couplings of the tones to the other ground hyperfine level, 5.9 to 8.7~GHz from resonance. At the optimum of \hyperref[chapters:07_f1_interference:clock-state-light-shifts-and-scattering]{chapter 7} for one atom on the axis, a model without them would give $\langle n\rangle$ after 10~ms = $5.00\times10^{-3}$ in place of $5.17\times10^{-3}$, 3.3~percent less.
+
+\subsection{Cloud model}\label{chapters:08_cloud:cloud-model}
+
+The lattice site of an atom at the distance $r$ from the axis is $p(r)$ times as deep. Its axial frequency, its Lamb--Dicke parameter, the Stark shifts and the Rabi frequency of every tone change accordingly (\hyperref[chapters:08_cloud_appendix:a-local-parameters]{Appendix A}). The laser frequencies stay those set on the axis (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/cloud.py}{\texttt{core/\allowbreak{}cloud.\allowbreak{}py}}).
+
+The atoms are thermal in the radial potential of the lattice and in the axial levels of their sites. The cloud is the population of the radially bound atoms whose orbits stay inside a cut, where the local depth falls to a tenth of its value on the axis. The atoms above the depth of the trap and the bound atoms whose orbits reach beyond the cut are left out (\hyperref[chapters:08_cloud_appendix:b-thermal-distribution-and-quadrature]{Appendix B}). Removing the four highest bound levels of every site changes $\langle n\rangle$ after 10~ms by 6.4~percent (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/08_cloud/VALIDATION.md}{Validation}).
+
+\subsection{The dressed states across the core}\label{chapters:08_cloud:the-dressed-states-across-the-core}
+
+The lattice and the 795~nm light travel in the same LP01 mode. Its field amplitude at the distance $r$ from the axis is $J_{0}$($j_{01} r/a_c$) = $p(r)^{1/2}$ times its value on the axis, with $j_{01}$ $\approx$ 2.405 the first zero of $J_{0}$ and $a_c$ the radius at which the profile vanishes (\hyperref[chapters:08_cloud_appendix]{Appendix A}). An atom at $r$ therefore sees the quantities of the \hyperref[theory]{theory} at local values,
+\begin{equation}
+\begin{aligned}
+\Omega_c(r) &= \Omega_c J_0(j_{01}r/a_c), \qquad \Omega_p(r) = \Omega_p J_0(j_{01}r/a_c), \qquad \omega_z(r) = \omega_z J_0(j_{01}r/a_c), \\
+\Delta(r) &= \Delta + \omega_S\left[1 - p(r)\right]. 
+\end{aligned}
+\pageeq{1}{eq:chapters:08_cloud:1}
+\end{equation}
+
+The Rabi frequencies follow the field amplitude. The axial frequency follows the square root of the local depth $U$ $p(r)$. The lattice lowers $5S_{1}/_{2}$ by $U$ $p(r)$ and raises $5P_{1}/_{2}$ by |$\alpha$($5P_{1}/_{2}$)/$\alpha$($5S_{1}/_{2}$)|$U$ $p(r)$ (\hyperref[chapters:05_stark_zeeman_appendix:a-hyperfine-zeeman-and-stark-terms]{chapter 5}). The D1 line therefore moves up by $\omega_S$ $p(r)$. Here $\omega_S$ = (1 + |$\alpha$($5P_{1}/_{2}$)/$\alpha$($5S_{1}/_{2}$)|)U/$\hbar$ is its Stark shift on the axis, given in the table under Fig.~\ref{fig:8.1}. The tones keep their frequencies. The control is detuned by $\Delta$ from the light-shifted transition $|2,+1\rangle \to |2',0\rangle$ on the axis, and therefore lies farther to the blue off it.
+
+The probe and the control share the profile. Their ratio $\Omega_p/\Omega_c$ is therefore the same at every radius, and so is the dark state $|D\rangle$ of \hyperref[theory:dark_states:t5-dressed-states-and-the-autlertownes-doublet]{Eq.~\eqref{eq:T.6}}. The profile changes the bright dressed states. The mixing angle $\theta(r)$ of Eq.~\eqref{eq:T.9} obeys tan $2\theta$($r$) = $\Omega$($r$)/$\Delta$($r$) and falls off the axis. Eqs.~\eqref{eq:T.10} and \eqref{eq:T.11} give the light shift of the narrow state above the dark state and its width,
+\begin{equation}
+\delta_+(r) = \frac{\sqrt{\Delta(r)^2 + \Omega(r)^2} - \Delta(r)}{2} \simeq \frac{\Omega^2 p(r)}{4\Delta(r)}, \qquad \gamma_+(r) \simeq \Gamma\frac{\delta_+(r)}{\Delta(r)}.
+\pageeq{2}{eq:chapters:08_cloud:2}
+\end{equation}
+
+The light shift falls with the intensity and with the growing detuning. It falls faster than the red sideband at $\omega_z$($r$), which falls as $p(r)^{1/2}$. The cooling condition $\delta_{+} = \omega_z$ of \hyperref[theory:cooling_rates:t11-cooling-condition-and-cooling-limit]{Eq.~\eqref{eq:T.26}} therefore holds at one radius at most. The ratio $\Omega^{2}$/[$4\omega_z$($\Delta + \omega_z$)] of Fig.~\ref{fig:T.7} equals 1 at that condition. At the distance $r$ it becomes
+\begin{equation}
+\frac{\Omega(r)^2}{4\omega_z(r)\left[\Delta(r) + \omega_z(r)\right]} = \frac{\Omega^2}{4\omega_z\left[\omega_z + \Delta(r)/J_0(j_{01}r/a_c)\right]}.
+\pageeq{3}{eq:chapters:08_cloud:3}
+\end{equation}
+
+It falls monotonically with $r$. Where it exceeds 1 on the axis it equals 1 on one circle of radius $r_{+}$. Inside it the narrow resonance lies above the red sideband, outside it below. The offset of the narrow resonance from the red sideband (\hyperref[chapters:03_d1_manifold_appendix:e-optimum-search]{chapter 3}) becomes local, $\varepsilon(r) = \delta_{+}$($r$) $-$ $\omega_z$($r$) $-$ $\delta_{\mathrm{eff}}$($r$). On the axis it is the coordinate $\varepsilon$ of the search. \hyperref[chapters:08_cloud:cooling-across-the-core]{Fig.~\ref{fig:8.6}} draws it with the band $\pm \gamma_{+}$($r$)/2.
+
+The local Fano profile shows the effect of the offset. An atom at $r$ has the spectrum of \hyperref[theory:dark_states:t6-the-excitation-spectrum-and-the-fano-profile]{Eq.~\eqref{eq:T.13}} at the local values, sampled at the local sidebands $\pm \omega_z$($r$). On the narrow resonance Eq.~\eqref{eq:T.28} gives the cooling rate ($2\eta$)$^{2} \Omega_p^{2} p(r)^{1/2}/\Gamma$. Near it the rate falls as a Lorentzian of half-width $\gamma_{+}$($r$)/2 in $\varepsilon(r)$. An atom therefore cools at nearly its full local rate only within the band of Fig.~\ref{fig:8.6}. The width $\gamma_{+}$($r$) $\propto$ $p(r)/\Delta$($r$)$^{2}$ falls faster than the cooling rate, so that the narrow resonance saturates sooner off the axis (Eq.~\eqref{eq:T.29}).
+
+The $\langle n\rangle$ of the cloud is the mean over the radial distribution of the atoms. In the harmonic approximation this distribution peaks at $r$ = ($k_B$ $T_r/m \omega_r^{2} )^{1/2}$, with the radial temperature $T_r$ and the radial frequency $\omega_r$ of \hyperref[theory:motion:t9-axial-selectivity-of-the-cooling-force]{Sect.~\ref{theory:motion:t9-axial-selectivity-of-the-cooling-force}}. Few atoms lie near the axis, and those near the cut cool slowly in the weak light. The optimum of the cloud therefore puts $r_{+}$ off the axis, where most atoms are. It leaves the atoms on the axis with the narrow resonance above their red sideband (\hyperref[chapters:08_cloud:fano-profile]{Fig.~\ref{fig:8.5}}).
+
+\subsection{Parameters}\label{chapters:08_cloud:parameters}
+
+This chapter adds or changes the parameters below. Every other one keeps its value from the previous chapters, beginning with \hyperref[chapters:01_three_level:parameters]{Table~\ref{tab:1.1}}.
+
+\begin{itemize}
+  \item Position of the atoms: Maxwell--Boltzmann in the radial and axial potential at the initial temperatures. The light shifts and Rabi frequencies vary across the cloud.
+\end{itemize}
+
+\section{Optimum, tolerances and cooling dynamics}\label{chapters:08_cloud:optimum-tolerances-and-cooling-dynamics}
+
+\subsection{Optimum}\label{chapters:08_cloud:optimum}
+
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{8.1}{tab:8.1}The optimum for the cloud from the initial temperature of 200/30~$\mu K$, and the settings of the apparatus that realize it. The Rabi frequencies, the detuning $\Delta$ and the cooling condition are those on the fiber axis. The initial $\langle n\rangle$ is the mean over the cloud. It exceeds that on the axis, since the shallower sites off the axis hold more quanta at 30~$\mu K$.}
+\begin{tabularx}{\linewidth}{XX}
+\toprule
+setting & value \\
+\midrule
+initial internal state & $|F = 1, m_F = -1\rangle$, every other sublevel empty \\
+initial temperature, radial and axial, and initial $\langle n\rangle$ & 200~$\mu K$, 30~$\mu K$, 2.497 \\
+detuning of the control $\Delta/2\pi$ & 32.4~MHz \\
+two-photon detuning of the tones $\delta/2\pi$, and between the light-shifted clock states $\delta_{\mathrm{eff}}/2\pi$ & +9.6~kHz, +21.8~kHz \\
+control: $\Omega_c/2\pi$ & 8.32~MHz \\
+probe: $\Omega_p/2\pi$ & 2.092~MHz \\
+probe ratio $\Omega_p/\Omega_c$ & 0.252 \\
+$\Omega^{2}$/[$4\omega_z$($\Delta + \omega_z$)] with $\Omega^{2} = \Omega_c^{2} + \Omega_p^{2}$, which is 1 where the light shift $\delta_{+}$ of the narrow dressed state of the three-level atom equals $\omega_z$ & 1.87 \\
+magnetic field along the fiber axis $B$ & +59~mG \\
+AOM, passed twice by the backward beam: shift $f_A$, drive frequency |$f_A$|/2, diffraction order & $-936$~MHz, 468~MHz, $-1$ \\
+back-reflection $R$, a setting of at most 0.5 & 0.50, at this bound \\
+EOM: $f_{\mathrm{EOM}}$, index $\beta$ & 7771~MHz, 1.053 \\
+forward power at the atoms & 0.262~$\mu W$ \\
+repumpers: detunings from $|1,+1\rangle \to |1',0\rangle$ and $|2,-1\rangle \to |1',0\rangle$ & +1785~MHz, $-87$~MHz \\
+$\langle n\rangle$ after 10~ms & $1.0\times10^{-1}$ \\
+population outside the axial ground level after 10~ms, 1 $-$ $P_{0}$ & $7.1\times10^{-2}$ \\
+stationary $\langle n\rangle$ & $9.3\times10^{-2}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\subsection{Map}\label{chapters:08_cloud:map}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/08_cloud/images/fig2_map.pdf}
+  \caption{\pagefig{8.2}{fig:8.2}\textbf{Optimization maps.} $\langle n\rangle$ of the cloud after 10~ms (a) and in the stationary state (b) on a grid of 7 $\times$ 7 detunings and probe ratios around the optimum (star). The offset $\varepsilon$ of the narrow resonance from the red sideband and $\delta_{\mathrm{eff}}$ are held. The settings $f_A$, $R$ and $B$ are held as well. The powers follow the detuning. The colors are a smooth surface through the points computed (dots), and white lines are contours.}
+\end{figure}
+
+At small probe ratios the cooling does not reach its stationary value within 10~ms. The lowest stationary $\langle n\rangle$ of the map is $8.3\times10^{-2}$ at $\Omega_p/\Omega_c = 0.1006$. This is a weaker probe than the one at the optimum after 10~ms, where $\Omega_p/\Omega_c = 0.252$.
+
+\subsection{Parameter tolerances and comparison with chapter 7}\label{chapters:08_cloud:parameter-tolerances-and-comparison-with-chapter-7}
+
+The optimum of chapter 7 was found for an atom on the axis. At its settings the model of this chapter gives $\langle n\rangle$ after 10~ms = 1.1 for the cloud (Fig.~\ref{fig:8.3}a). The narrow resonance then falls below the red sideband everywhere off the axis (\hyperref[chapters:08_cloud:cooling-across-the-core]{Cooling across the core}). Re-optimizing for the cloud gains a factor of 10 and brings $\langle n\rangle$ after 10~ms to $1.0\times10^{-1}$. This is 20 times the value of chapter 7 on the axis, $5.2\times10^{-3}$. The search lowers the detuning of the control from 45.4 to 32.4~MHz. It raises the probe ratio from 0.0689 to 0.252. The axial field lies at +59~mG. In chapter 7 it lay at +59~mG.
+
+A common change of the powers of the control and the probe by 1.6~percent raises $\langle n\rangle$ after 10~ms by 0.1~percent (Fig.~\ref{fig:8.3}$b$). In chapter 7 the rise is 2.2~percent. Over $\pm12$~kHz around the optimum in $\delta_{\mathrm{eff}}$, $\langle n\rangle$ after 10~ms rises by at most 18~percent (Fig.~\ref{fig:8.3}$c$). Along this scan the other coordinates of the search are held, $\varepsilon$ among them. The optical powers change with $\delta_{\mathrm{eff}}$. The scan is not at fixed laboratory powers (\hyperref[docs:limitations]{Limitations}).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/08_cloud/images/fig3_optimum.pdf}
+  \caption{\pagefig{8.3}{fig:8.3}\textbf{Cooling at the optimum and its tolerances.} (a) $\langle n\rangle$ against time from 200/30~$\mu K$ at the optimum, and at the optimum of chapter 7 in its own model and in the model of this chapter. (b, c) $\langle n\rangle$ after 10~ms and in the stationary state around the optimum. In (b) the abscissa is a common change of the powers of the control and the probe. In (c) it is the two-photon detuning between the light-shifted clock states.}
+\end{figure}
+
+\subsection{Cooling dynamics}\label{chapters:08_cloud:cooling-dynamics}
+
+This chapter reports the initial temperature of 200/30~$\mu K$ (radial/axial) with the optimum of Table~\ref{tab:8.1}. At this optimum \hyperref[theory:dark_states:t5-dressed-states-and-the-autlertownes-doublet]{Eq.~\eqref{eq:T.11}} of the three-level atom gives the narrow dressed state on the axis a width $\gamma_{+}/2\pi = 95.92$~kHz. A fraction $5.7\times10^{-3}$ of the atoms is lost in 10~ms.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/08_cloud/images/fig4_dynamics.pdf}
+  \caption{\pagefig{8.4}{fig:8.4}\textbf{Cooling dynamics.} (a) $\langle n\rangle$ of the cloud against time from 200/30~$\mu K$ at its optimum. (b) The populations $P_n$ of the axial levels at 0, 0.3, 1, 3 and 10~ms. (c) The populations of the ground sublevels of the trapped atoms from 200/30~$\mu K$ to 1~s (gray line at 10~ms) and in the stationary state (dots). The sublevels of $F = 1$ are solid. Those of $F = 2$ are dashed for odd $m_F$ and dotted for even $m_F$.}
+\end{figure}
+
+Fig.~\ref{fig:8.4}(c) follows the populations of the ground sublevels to 1~s. From 3.8~ms on the fraction outside the clock pair stays within 10~percent of its stationary value of 0.16. There $|1,0\rangle$ holds 0.11. This fraction balances the leaks out of the clock pair against the return of these atoms, and a longer cooling does not remove it.
+
+\section{Fano profile}\label{chapters:08_cloud:fano-profile}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/08_cloud/images/fig5_fano.pdf}
+  \caption{\pagefig{8.5}{fig:8.5}\textbf{The Fano profile of the dark state at the optimum, built from its resonances.} The panels are those of \hyperref[chapters:01_three_level:fano-profile]{Fig.~\ref{fig:1.6}}. Panels a to $d$ give the modulus and the phase of each amplitude and of their sum. Panel $e$ gives the excitation spectrum in units of the peak rate $S_{0}$ of the probe transition alone. In (e) the spectrum of the second $\Lambda$ system is drawn in units of its own $S_{0}$.}
+\end{figure}
+
+The broad resonances (mostly $|1',0\rangle$ and $|2',0\rangle$) are the probe transition, shifted by the control. The narrow one (mostly $|2,+1\rangle$) is the $F = 2$ sublevel that the control mixes with the excited state. Below the narrow resonance the amplitudes cancel and the atom is dark (c). Above it they add and the narrow peak appears. The best cancellation lies at $\nu/2\pi = +56.7$~kHz. There the two amplitudes have equal moduli and opposite phases within 0.1~percent, and 2|A|/$S_{0}$ falls to $1.0\times10^{-4}$. The rate $S = -2$ Im A is lowest at $\nu/2\pi = +17.2$~kHz instead, where it is $4.9\times10^{-5}$ $S_{0}$.
+
+The narrow peak lies 225.0~kHz above the red sideband at +299.2~kHz (e). It is $\gamma/2\pi = 89.9$~kHz wide at half maximum, 0.016 $\Gamma$, and excites the red sideband 10 times more strongly than the blue one. The second $\Lambda$ system is driven through $|2',+1\rangle$ and $|1',+1\rangle$. Its narrow peak lies 164.9~kHz above the red sideband, is 60.8~kHz wide and excites the red sideband 3 times more strongly than the blue one.
+
+The Fano profile is that of an atom on the fiber axis. Away from the axis the weaker cooling light moves the narrow resonance with respect to the local red sideband. The optimum of the cloud sets it for the atoms there (\hyperref[chapters:08_cloud:cooling-across-the-core]{Cooling across the core}).
+
+\section{Cooling across the core}\label{chapters:08_cloud:cooling-across-the-core}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/08_cloud/images/fig6_sites.pdf}
+  \caption{\pagefig{8.6}{fig:8.6}\textbf{Cooling across the fiber core.} (a) $\langle n\rangle$ after 10~ms from 200/30~$\mu K$ for an atom frozen at the distance $r$ from the axis, at the optimum and at the optimum of chapter 7. (b) The offset $\varepsilon(r) = \delta_{+} - \omega_z - \delta_{\mathrm{eff}}$ of the narrow resonance from the local red sideband. The band is $\pm \gamma_{+}$/2 at the optimum. (c) The radial distribution of Eq.~(A2) of \hyperref[chapters:08_cloud_appendix:b-thermal-distribution-and-quadrature]{Appendix B} at the initial temperatures of 100/15, 200/30 and 400/60~$\mu K$. The dotted lines mark the cut of the cloud, where the local depth falls to a tenth of its value on the axis. Red marks what this chapter adds: $r_{+}$ and the cut of the cloud.}
+\end{figure}
+
+Off the axis the light shift of the narrow resonance falls faster than the local red sideband. The intensity falls, and the detuning of the control grows from 32.4~MHz on the axis to 60.5~MHz at the cut. The narrow resonance therefore moves down across the red sideband as $r$ grows (b). At the optimum it lies $\varepsilon/2\pi = 235$~kHz above the red sideband on the axis, more than its half-width of 48~kHz, and reaches it at $r = 10.4$~$\mu m$. Near this radius an atom cools best (a). At $r = 10.9$~$\mu m$ it reaches $\langle n\rangle = 2.6\times10^{-2}$ after 10~ms, against $1.42\times10^{-1}$ on the axis. Half of the atoms of the cloud lie within 9.2~$\mu m$ of the axis (c). The optimum gives up the cooling of the few atoms on the axis for that of the many near this radius.
+
+The fall of the intensity brings the resonance onto the red sideband. With the 795~nm intensity of the axis at every radius it stays at least 145~kHz above the red sideband inside the cut. With the same settings the atom at $r = 10.9$~$\mu m$ then reaches $\langle n\rangle = 1.70\times10^{-1}$ (a, b). At the optimum of chapter 7 an atom on the axis cools to $5.17\times10^{-3}$, 27 times lower than here. Every atom beyond $r = 7.6$~$\mu m$ cools less there, and the cloud reaches 1.1 after 10~ms, against $1.0\times10^{-1}$ here.
+
+The cloud leaves out the atoms above the depth of the trap and the bound atoms whose orbits reach beyond the cut at 20.0~$\mu m$. They are a fraction 0.14, 0.48 and 0.70 of the thermal distribution at 100/15, 200/30 and 400/60~$\mu K$.
+
+\section{Clock-state light shifts and scattering}\label{chapters:08_cloud:clock-state-light-shifts-and-scattering}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/08_cloud/images/fig7_shifts.pdf}
+  \caption{\pagefig{8.7}{fig:8.7}\textbf{Light shifts and scattering of the clock states by each tone.} At the optimum for an atom on the fiber axis, through the couplings that the master equation eliminates. (a) The light shift of $|1,-1\rangle$ (filled) and of $|2,+1\rangle$ (hatched) by each tone and by the four together. (b) The rate at which each tone excites them. The couplings to the other ground hyperfine level, 5.9 to 8.7~GHz from resonance, shift $|1,-1\rangle$ by $-5.87$~kHz and $|2,+1\rangle$ by +1.92~kHz. A 0 marks a tone whose couplings the master equation keeps.}
+\end{figure}
+
+Together the tones shift $|1,-1\rangle$ by +7.7~kHz and $|2,+1\rangle$ by $-4.5$~kHz on the axis (Fig.~\ref{fig:8.7}a). Through the same couplings the tones empty $|1,-1\rangle$ at $5.4\times10^{2}$ $s^{-1}$. This sublevel is the main component of the dark state. The largest share goes through the $F = 1$ repumper ($5.1\times10^{2}$ $s^{-1}$, Fig.~\ref{fig:8.7}$b$). After 10~ms a fraction 0.16 of the atoms of the cloud is outside the clock pair, mostly in $|1,0\rangle$ (0.11) and $|2,+2\rangle$ (0.02).
+
+\section{Initial internal state}\label{chapters:08_cloud:initial-internal-state}
+
+Every atom starts in $|1,-1\rangle$ as in chapter 7. This is the state after a complete optical pumping, which the model does not include. Started instead with equal populations over $F = 1$, over $F = 2$ or over all eight ground sublevels, the cloud reaches nearly the same $\langle n\rangle$ after 10~ms (Fig.~\ref{fig:8.8}). The populations carry no coherence. The $\langle n\rangle$ of an atom on the axis rises more (\hyperref[chapters:07_f1_interference:initial-internal-state]{chapter 7, Initial internal state}).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/08_cloud/images/fig8_start_states.pdf}
+  \caption{\pagefig{8.8}{fig:8.8}\textbf{Four initial internal states.} At the optimum for 200/30~$\mu K$, the atoms start from $|1,-1\rangle$ or from an equal mixture. The mixtures hold the sublevels of $F = 1$, those of $F = 2$ or all eight. The atoms have the thermal distribution of the cloud of 200/30~$\mu K$. (a) $\langle n\rangle$ from each mixture relative to $\langle n\rangle$ from $|1,-1\rangle$, against time. (b) The change of $\langle n\rangle$ (filled) and of the population 1 $-$ $P_{0}$ outside the axial ground level (hatched) after 10~ms, against the start in $|1,-1\rangle$. (c) The population of the clock pair after 10~ms.}
+\end{figure}
+
+\section{High-field optimum}\label{chapters:08_cloud:high-field-optimum}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/08_cloud/images/fig9_two_optima.pdf}
+  \caption{\pagefig{8.9}{fig:8.9}\textbf{The two optima of the field.} (a, b) $\langle n\rangle$ and the population outside the clock pair after 10~ms against the axial field, with every other setting of the optimum near zero field (solid) or at high field (dashed) held. The stars mark the two optima. (c) $\langle n\rangle$ against time at each optimum, and its stationary value (dotted). (d) The populations of the leak sublevels $|1,0\rangle$, $|1,+1\rangle$ and $|2,-1\rangle$ against time. (e, f) $\langle n\rangle$ after 10~ms relative to its value at each optimum, against a common change of the powers of the control and the probe and against $\delta_{\mathrm{eff}}$. The gray line marks a rise by 10~percent.}
+\end{figure}
+
+The two optima differ in what happens to the atoms that leave the clock pair. Two times in three $|2',0\rangle$ decays out of this pair, into $|1,0\rangle$, $|1,+1\rangle$ or $|2,-1\rangle$ (\hyperref[theory:d1_line:t18-leaks-out-of-the-clock-pair-and-repumpers]{Sect.~\ref{theory:d1_line:t18-leaks-out-of-the-clock-pair-and-repumpers}}). At +59~mG the narrow resonance of the second $\Lambda$ system lies near that of the clock system (\hyperref[chapters:08_cloud:fano-profile]{Fano profile}). The atoms in $|1,0\rangle$ are cooled where they are.
+
+At +35.9~G the Zeeman energy is 1.48 times the detuning of the probe and the control,
+\begin{equation*}
+\mu_B B/h = 50.2\ \mathrm{MHz}, \qquad \Delta/2\pi = 33.9\ \mathrm{MHz}.
+\end{equation*}
+
+The tones then lie 0 to 33~MHz from the transitions out of the leak sublevels and 33.9~MHz from those of the clock pair. The cooling light itself thus returns the leaked atoms. The probe lies +0.4~MHz from the transition out of $|1,0\rangle$ and the control +0.7~MHz from that out of $|2,-1\rangle$, both within the natural width $\Gamma/2\pi = 5.75$~MHz, and empty these sublevels on resonance (\hyperref[theory:magnetic_field:t23-the-optimum-at-high-field]{Sect.~\ref{theory:magnetic_field:t23-the-optimum-at-high-field}}). At 1~G neither mechanism acts, and with the other settings held $\langle n\rangle$ is 2.4 to 3.6 times its value at the two optima (Fig.~\ref{fig:8.9}a, $b$).
+
+Near zero field $|1,0\rangle$ holds up to 22~percent of the atoms after 0.42~ms and still 11~percent after 10~ms (Fig.~\ref{fig:8.9}$d$). At high field it holds up to 2.7~percent after 0.018~ms and 0.45~percent after 10~ms, and $|1,+1\rangle$ and $|2,-1\rangle$ stay below 2.2~percent and 0.58~percent. After 1~ms $\langle n\rangle$ is $8.2\times10^{-1}$ at high field and $5.3\times10^{-1}$ near zero field (Fig.~\ref{fig:8.9}$c$). The search that begins at the optimum at high field of chapter 7, within $\pm50$~G converges at $B = +35.9$~G, with $\langle n\rangle$ after 10~ms = $2.0\times10^{-1}$ (Table~\ref{tab:8.2}). This value is 1.94 times that of the optimum near zero field, and 89~percent of the atoms are in the axial ground level. The control is detuned by $\Delta/2\pi = 33.9$~MHz, against 32.4~MHz near zero field.
+
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{8.2}{tab:8.2}The optimum near zero field and the optimum at high field for the initial temperature of 200/30~$\mu K$ (radial/axial), with every atom initially in $|F = 1, m_F = -1\rangle$.}
+\begin{tabularx}{\linewidth}{Xll}
+\toprule
+ & near zero field & at high field \\
+\midrule
+field $B$ & +59~mG & +35.9~G \\
+$\langle n\rangle$ after 10~ms & $1.0\times10^{-1}$ & $2.0\times10^{-1}$ \\
+$\langle n\rangle$ in the stationary state & $9.3\times10^{-2}$ & $1.9\times10^{-1}$ \\
+atoms in the axial ground level after 10~ms & 93~percent & 89~percent \\
+atoms outside the clock pair after 10~ms & 16~percent & 4.9~percent \\
+detuning of the control $\Delta/2\pi$ & 32.4~MHz & 33.9~MHz \\
+probe ratio $\Omega_p/\Omega_c$ & 0.252 & 0.233 \\
+control and probe: $\Omega_c/2\pi$, $\Omega_p/2\pi$ & 8.32~MHz, 2.092~MHz & 9.30~MHz, 2.165~MHz \\
+two-photon detuning of the tones $\delta/2\pi$ & +9.6~kHz & +6.2~kHz \\
+EOM: frequency $f_{\mathrm{EOM}}$, index $\beta$ & 7771~MHz, 1.053 & 7731~MHz, 0.957 \\
+frequency shift $f_A$ of the AOM, its drive frequency |$f_A$|/2 & $-936$~MHz, 468~MHz & $-896$~MHz, 448~MHz \\
+back-reflection $R$ & 0.50 & 0.50 \\
+forward power at the atoms & 0.262~$\mu W$ & 0.304~$\mu W$ \\
+common change of the powers that raises $\langle n\rangle$ after 10~ms by 10~percent & beyond $\pm8$~percent & beyond $\pm8$~percent \\
+change of $\delta_{\mathrm{eff}}$ that raises $\langle n\rangle$ after 10~ms by 10~percent & $-9.4$/+11.3~kHz & beyond $\pm12$~kHz \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/08_cloud/images/fig10_highfield.pdf}
+  \caption{\pagefig{8.10}{fig:8.10}\textbf{The level scheme at the optimum at high field.} At $B = +35.9$~G, drawn as Fig.~\ref{fig:8.1} with the population of each sublevel after 10~ms. Red marks the transitions out of the sublevels into which the atoms leak. The Zeeman shifts bring these transitions within 0 to 33~MHz of the tones, against 33.9~MHz for the transitions of the clock pair.}
+\end{figure}
+
+At +35.9~G the Zeeman shifts are 25~MHz per unit of $m$ in the ground state ($\mu_B$ B/2h) and 8~MHz in $F' = 2$ ($\mu_B$ B/6h, Fig.~\ref{fig:8.10}). The probe lies $-32.8$~MHz from $|1,+1\rangle \to |2',+2\rangle$ and +0.4~MHz from $|1,0\rangle \to |2',+1\rangle$. The control lies +0.7~MHz from $|2,-1\rangle \to |2',-2\rangle$ and +17.3~MHz from $|2,0\rangle \to |2',-1\rangle$. The second $\Lambda$ system lies 50~MHz from its two-photon resonance and no longer cools.
+
+At high field the dark state of the clock pair keeps its Fano profile (Fig.~\ref{fig:8.11}). Its narrow peak lies 335.7~kHz above the red sideband. The second $\Lambda$ system lies 50~MHz from its two-photon resonance. It has no narrow peak near the motional sidebands of the clock pair, and the figure leaves it out. Fig.~\ref{fig:8.12} gives the light shifts and the scattering of the clock states by each tone there.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/08_cloud/images/fig11_highfield_fano.pdf}
+  \caption{\pagefig{8.11}{fig:8.11}\textbf{The Fano profile of the dark state at the optimum at high field, built from its resonances.} The panels are those of Fig.~\ref{fig:8.5}.}
+\end{figure}
+
+The profile has the structure of that of Fig.~\ref{fig:8.5}. The best cancellation lies at $\nu/2\pi = +79.3$~kHz. There the two amplitudes have equal moduli and opposite phases within 0.1~percent, and 2|A|/$S_{0}$ falls to $1.0\times10^{-4}$. The rate $S = -2$ Im A is lowest at $\nu/2\pi = +31.8$~kHz instead, where it is $4.9\times10^{-5}$ $S_{0}$.
+
+The narrow peak lies 335.7~kHz above the red sideband at +299.2~kHz (e). It is $\gamma/2\pi = 102.0$~kHz wide at half maximum, 0.018 $\Gamma$, and excites the red sideband 5 times more strongly than the blue one.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/08_cloud/images/fig12_highfield_shifts.pdf}
+  \caption{\pagefig{8.12}{fig:8.12}\textbf{Light shifts and scattering of the clock states by each tone.} At the optimum at high field, through the couplings that the master equation eliminates. (a) The light shift of $|1,-1\rangle$ (filled) and of $|2,+1\rangle$ (hatched) by each tone and by the four together. (b) The rate at which each tone excites them. The couplings to the other ground hyperfine level, 6.0 to 8.7~GHz from resonance, shift $|1,-1\rangle$ by $-7.59$~kHz and $|2,+1\rangle$ by +1.94~kHz. A 0 marks a tone whose couplings the master equation keeps.}
+\end{figure}
+
+\hyperref[chapters:09_radial_motion]{Chapter 9} lets the atoms move on their radial orbits, through the weakly lit edge and the region of best cooling.
+
+The derivations behind this chapter are in its \hyperref[chapters:08_cloud_appendix]{appendix}, and its numerical checks in its \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/08_cloud/VALIDATION.md}{validation}.

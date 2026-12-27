@@ -1,7 +1,7 @@
 # 9. Radial motion
 
 <!-- begin nav -->
-[← 8. Frozen three-dimensional cloud](../08_cloud/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [10. Quantum trajectories →](../10_trajectories/README.md)
+[← 8. Frozen three-dimensional cloud](../08_cloud/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [10. Quantum trajectories →](../10_trajectories/README.md)
 <!-- end nav -->
 
 Chapter 8 freezes the atoms at their radial positions. The radial motion is a hundred times slower than the axial one and carries an atom across the core many times during the cooling. This chapter lets every bound atom move on its classical orbit and cool at each instant as an atom at rest at its present position would. The moving cloud crosses the region of best cooling. It ends at <!--v:factor-->0.28<!--/v--> times the ⟨n⟩ of the frozen cloud of chapter 8. At the same settings the atoms held at their starting positions reach <!--v:frozen-->4.24 × 10⁻¹<!--/v-->. In the design the adiabatic compression during the transport into the core is estimated to bring the atoms to about the initial temperature of 200/30 µK. The compression heats the radial motion more than the axial one. The cooling light does not lower the radial temperature.

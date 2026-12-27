@@ -9,6 +9,8 @@
 import json
 import os
 import re
+import sys
+import textwrap
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 from scipy.special import j0
@@ -531,7 +533,7 @@ def mode_figure(root):
 ATOMS = (("⁸⁷Rb", 6.835, 816.66, 8), ("⁸⁵Rb", 3.036, 361.6, 12), ("¹³³Cs", 9.193, 1167.7, 16))     # hyperfine intervals of the ground level (GHz) and of the D1 line (MHz), ground sublevels
 
 def isotopes_figure(root):
-    """for the planned chapters on other atoms: the hyperfine intervals of the ground level and of the excited level of the D1 line and the number of ground sublevels (ATOMS)"""
+    """for the comparison of atoms: the hyperfine intervals of the ground level and of the excited level of the D1 line and the number of ground sublevels (ATOMS)"""
     fig, axs = style.figure("two", 4.2, ncols=3)
     fig.subplots_adjust(left=0.075, right=0.985, bottom=0.27, top=0.88, wspace=0.18)
     y = np.arange(len(ATOMS))
@@ -1157,13 +1159,96 @@ TITLES = {"lattice_light": "pulses with the\nlattice light", "tripods": "tripods
           "dark_states": "dark states,\nstanding wave", "lattice_map": "map of the\nlattice", "field_noise": "noise of the\nmagnetic field", "thermometry_claims": "thermometry in\nimpure light", "rubidium85": "the isotope\n⁸⁵Rb", "free_tones": "every tone\nfree", "aom_light": "light from\nAOMs alone", "cooling_channels": "two and three\nchannels",
           "repeated_pulses": "repeated\nRaman pulses", "raman_cooling": "Raman sideband\ncooling", "best_scheme": "the best\nscheme", "changing_light": "light that\nchanges in time", "circular_lattice": "a lattice of\ncircular light", "uses": "uses of the\ncooled cloud", "three_starts": "three initial\ntemperatures"}
 
+# The five steps of the model for model_figure: the name, the drawing, what the step holds, its equation and its files
+MODEL = (
+    ("light", lambda ax: _tones(ax, True), "the tones of one laser,\none EOM and one AOM", r"$\mathit{\nu} = \mathit{\nu}_\mathrm{L} + \mathit{n}\mathit{f}_\mathrm{EOM} + \mathit{f}_\mathrm{A}$", "free.py\ntrap.py"),
+    ("atom", _manifold, "every sublevel, from the\nfull diagonalization", r"$\mathit{A}\,\mathbf{I}\cdot\mathbf{J} + \mathit{\mu}_\mathrm{B}\,\mathit{g}\,\mathit{B} - \mathit{\alpha E}^2/2$", "structure.py\nd1.py"),
+    ("lattice site", _site, "the bound levels and the\nrecoil of every photon", r"$\mathit{p}^2/2\mathit{m} + \mathit{U}(\mathit{r})\,\sin^2 \mathit{k}_\mathrm{t}\mathit{z}$", "trap.py\nmotion.py"),
+    ("moving atom", _orbit, "an orbit across the core,\nwith quantum jumps", r"$\mathit{i}\mathit{\hbar}\,\dot{\mathit{\psi}} = (\mathit{H} - \mathit{i\hbar}\Gamma/2)\,\mathit{\psi}$", "orbits.py\ntrajectories.py"),
+    ("cloud", lambda ax: _core(ax, True), "the mean over the atoms\nof a thermal cloud", r"$\langle\mathit{n}\rangle \pm$ standard error", "ensemble.py\noptima.py"))
+
+def model_figure(root):
+    """how the model works: the five steps from the light to the mean axial occupation of the cloud, each with its equation and its files in core/"""
+    H, WIDE, GAP = 5.7, 3.24, 0.36
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, H * style.CM))
+    style.setup()
+    page = fig.add_axes([0, 0, 1, 1])
+    page.set_gid("decoration")
+    page.set_axis_off()
+    page.set(xlim=(0, 17.8), ylim=(0, H))
+    for k, (name, draw, holds, equation, files) in enumerate(MODEL):
+        x0 = 0.08 + (WIDE + GAP) * k
+        page.add_patch(FancyBboxPatch((x0, 0.08), WIDE, H - 0.16, boxstyle="round,pad=0.0,rounding_size=0.10", fc="white", ec=style.LIGHT, lw=0.8))
+        page.add_patch(FancyBboxPatch((x0 + 0.04, H - 0.72), WIDE - 0.08, 0.60, boxstyle="round,pad=0.0,rounding_size=0.08", fc="#EAF1F7", ec="none"))
+        page.text(x0 + WIDE / 2, H - 0.42, "%d  %s" % (k + 1, name), ha="center", va="center", fontsize=style.TEXT_MIN_PT + 1.5)
+        side = 1.75
+        ax = fig.add_axes([(x0 + (WIDE - side) / 2) / 17.8, (H - 0.90 - side) / H, side / 17.8, side / H])
+        ax.set_gid("decoration")
+        ax.set_axis_off()
+        ax.set(xlim=(-0.02, 1.02), ylim=(-0.02, 1.02), aspect="equal")
+        draw(ax)
+        page.text(x0 + WIDE / 2, 2.42, holds, ha="center", va="center", linespacing=1.2, **SMALL)
+        page.text(x0 + WIDE / 2, 1.52, equation, ha="center", va="center", fontsize=style.TEXT_MIN_PT + 0.5)
+        page.text(x0 + WIDE / 2, 0.62, files, ha="center", va="center", family="monospace", color=style.OKABE_ITO["blue"], linespacing=1.25, **SMALL)
+        if k + 1 < len(MODEL):
+            page.add_patch(style.Arrow((x0 + WIDE + 0.02, H - 1.78), (x0 + WIDE + GAP - 0.02, H - 1.78), color=style.INK, lw=1.1))
+    save(fig, os.path.join(root, "images"), "model", [])
+
+def _dots_and_bars(ax):
+    for y, x, w, color in ((0.86, 0.30, 0.10, INK["D2"]), (0.62, 0.44, 0.14, INK["D2"]), (0.38, 0.60, 0.10, INK["D1"]), (0.14, 0.78, 0.16, INK["D1"])):
+        ax.plot([x - w, x + w], [y, y], color=color, lw=2.4)
+        ax.plot([x], [y], marker="o", ms=8, color=color)
+    ax.plot([0.02, 0.02, 1.0], [0.98, 0.0, 0.0], color=GRAY, lw=1.8)
+
+def _diagonal(ax):
+    ax.plot([0.02, 0.02, 1.0], [0.98, 0.0, 0.0], color=GRAY, lw=1.8)
+    ax.plot([0.06, 0.96], [0.04, 0.94], color=GRAY, lw=1.8, ls=style.DASHED)
+    for x, e in ((0.18, 0.015), (0.32, -0.02), (0.46, 0.02), (0.61, -0.01), (0.77, 0.02), (0.90, -0.015)):
+        ax.plot([x], [x - 0.02 + e], marker="s", ms=8, color=INK["D2"])
+
+def _prompt(ax):
+    ax.add_patch(FancyBboxPatch((0.0, 0.10), 1.0, 0.80, boxstyle="round,pad=0.0,rounding_size=0.05", fc="#22303C", ec="none"))
+    ax.plot([0.10, 0.20, 0.10], [0.74, 0.65, 0.56], color="white", lw=2.8)
+    ax.plot([0.28, 0.66], [0.65, 0.65], color=style.OKABE_ITO["sky_blue"], lw=4.4)
+    ax.plot([0.10, 0.80], [0.42, 0.42], color=style.LIGHT, lw=2.8)
+    ax.plot([0.10, 0.56], [0.27, 0.27], color=style.LIGHT, lw=2.8)
+
+def _page(ax):
+    ax.add_patch(Rectangle((0.14, 0.0), 0.72, 1.0, fc="white", ec=style.INK, lw=2))
+    x = np.linspace(0.24, 0.76, 60)
+    ax.plot(x, 0.60 + 0.28 * np.exp(-((x - 0.5) / 0.09) ** 2), color=style.COLOR["control"], lw=2.6)
+    ax.plot([0.24, 0.24, 0.76], [0.90, 0.58, 0.58], color=GRAY, lw=1.6)
+    for y, w in ((0.44, 0.52), (0.34, 0.52), (0.24, 0.52), (0.14, 0.34)):
+        ax.plot([0.24, 0.24 + w], [y, y], color=GRAY, lw=2.2)
+
+CARDS = (("results", _dots_and_bars, "Results", "every scheme,\nevery condition"), ("testing", _diagonal, "Tests", "one command,\none minute"),
+         ("start", _prompt, "Run and extend", "a guide and the\nopen questions"), ("latex", _page, "Text and figures", "LaTeX, PDF and\nvector figures"))
+
+def cards_figure(root):
+    """the four entries of the first page, one image each (images/card_NAME.png), which the README links to a page"""
+    W, H = style.WIDTH_CM["one"], 5.8
+    for name, draw, title, line in CARDS:
+        fig = style.plt.figure(figsize=(W * style.CM, H * style.CM))
+        style.setup()
+        page = fig.add_axes([0, 0, 1, 1])
+        page.set_gid("decoration")
+        page.set_axis_off()
+        page.set(xlim=(0, W), ylim=(0, H))
+        page.add_patch(FancyBboxPatch((0.05, 0.05), W - 0.10, H - 0.10, boxstyle="round,pad=0.0,rounding_size=0.28", fc="#F4F8FB", ec=style.OKABE_ITO["blue"], lw=1.6))
+        ax = fig.add_axes([0.70 / W, 2.45 / H, 2.8 / W, 2.8 / H])
+        ax.set_gid("decoration")
+        ax.set_axis_off()
+        ax.set(xlim=(-0.04, 1.04), ylim=(-0.04, 1.04), aspect="equal")
+        draw(ax)
+        page.text(3.95, 3.85, line, ha="left", va="center", linespacing=1.25, fontsize=2 * style.TEXT_MIN_PT)
+        page.text(W / 2, 1.18, title, ha="center", va="center", fontsize=3.1 * style.TEXT_MIN_PT, color=style.OKABE_ITO["blue"], fontweight="bold")
+        save(fig, os.path.join(root, "images"), "card_" + name, [], margin_inch=0.05)
+
 def chapters_figure(root):
-    """the map of the chapters: a drawing of what each one adds and <n> after 10 ms at its end, one atom on the fiber axis in the first row, the moving cloud in the second,
-    its measurement and its light in the third, the fiber and the lattice in the fourth, and comparisons over many clouds in the fifth"""
-    chapters = [d for d in places.numbered(root) if d[3:] in ICONS]
-    last = [chapters[21:]] if len(chapters) <= 28 else [chapters[21:26], chapters[26:31]] + [q for q in (chapters[31:38], chapters[38:]) if q]
-    rows = [chapters[:7], chapters[7:14], chapters[14:21]] + last
-    H = 4.4 * len(rows)
+    """the map of the chapters: a row for each theme of core.pages.THEMES, and for each chapter a drawing of what it adds and <n> after 10 ms at its end"""
+    from .pages import THEMES
+    WIDE, HIGH, ROW, LEFT = 2.15, 2.76, 2.90, 2.38                    # a card, the step from row to row and the column of the themes (cm)
+    H = ROW * len(THEMES) + 0.12
     fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, H * style.CM))
     style.setup()
     page = fig.add_axes([0, 0, 1, 1])
@@ -1171,12 +1256,12 @@ def chapters_figure(root):
     page.set_axis_off()
     page.set(xlim=(0, 17.8), ylim=(0, H))
     sources = []
-    for i, (row, name) in enumerate(zip(rows, ("one atom on the fiber axis", "a cloud that fills the core", "its measurement, light, field, start and loading", "the lattice, the density, the tolerances and the dark states" if len(last) == 1 else "the lattice, the density and the tolerances",
-                                             "dark states, lattice map, field noise, thermometry and ⁸⁵Rb", "free tones and what they allow", "uses of the cooled cloud, and the experiment"))):
-        y0 = H - 4.18 - 4.4 * i
-        page.text(0.35, y0 + 3.86, name, ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1.5)
-        for j, c in enumerate(row):
-            x0 = 0.35 + 2.46 * j
+    for i, (name, _, chapters) in enumerate(THEMES):
+        y0 = H - ROW * (i + 1) + 0.04
+        page.add_patch(FancyBboxPatch((0.06, y0), LEFT - 0.22, HIGH, boxstyle="round,pad=0.0,rounding_size=0.08", fc="#EAF1F7", ec="none"))
+        page.text(0.06 + (LEFT - 0.22) / 2, y0 + HIGH / 2, "\n".join(textwrap.wrap(name, 12)), ha="center", va="center", fontsize=style.TEXT_MIN_PT + 1.5, linespacing=1.25)
+        for j, c in enumerate(c for c in chapters if c[3:] in ICONS):
+            x0 = LEFT + (WIDE + 0.05) * j
             results = os.path.join(places.folder(root, c), "results")
             source = next((p for p in (os.path.join(results, "headline.json"), os.path.join(results, "optimum.json")) if os.path.exists(p)), None)
             if source is None:                                     # a chapter that is still being computed
@@ -1185,17 +1270,19 @@ def chapters_figure(root):
             with open(source, encoding="utf-8") as f:
                 q = json.load(f)
             n = q["n_10ms"] if "n_10ms" in q else q["n_window"]          # after 10 ms, or the mean from 7 to 10 ms
-            page.add_patch(FancyBboxPatch((x0, y0), 2.24, 3.5, boxstyle="round,pad=0.0,rounding_size=0.08", fc="white", ec=style.LIGHT, lw=0.8))
-            page.text(x0 + 0.14, y0 + 3.24, "%d" % int(c[:2]), ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1.5, fontweight="bold")
-            ax = fig.add_axes([(x0 + 0.42) / 17.8, (y0 + 1.68) / H, 1.4 / 17.8, 1.4 / H])
+            page.add_patch(FancyBboxPatch((x0, y0), WIDE, HIGH, boxstyle="round,pad=0.0,rounding_size=0.08", fc="white", ec=style.LIGHT, lw=0.8))
+            page.text(x0 + 0.12, y0 + HIGH - 0.24, "%d" % int(c[:2]), ha="left", va="center", fontsize=style.TEXT_MIN_PT + 1.5, fontweight="bold")
+            side = 1.14
+            ax = fig.add_axes([(x0 + (WIDE - side) / 2 + 0.08) / 17.8, (y0 + HIGH - side - 0.10) / H, side / 17.8, side / H])
             ax.set_gid("decoration")
             ax.set_axis_off()
             ax.set(xlim=(-0.02, 1.02), ylim=(-0.02, 1.02), aspect="equal")
             ICONS[c[3:]](ax)
-            page.text(x0 + 1.12, y0 + 1.12, TITLES[c[3:]], ha="center", va="center", linespacing=1.05, **SMALL)
-            page.text(x0 + 1.12, y0 + 0.34, q.get("label", NUMBER) % (_sci_text(n) if n < 0.01 else "%.*f" % (3 if n < 0.0995 else 2, n)), ha="center", va="center", **SMALL)
-            if j + 1 < len(row):
-                page.add_patch(style.Arrow((x0 + 2.25, y0 + 2.38), (x0 + 2.45, y0 + 2.38), color=GRAY, lw=0.8))
+            page.text(x0 + WIDE / 2, y0 + 1.08, TITLES[c[3:]], ha="center", va="center", linespacing=1.05, **SMALL)
+            label = q.get("label", NUMBER)
+            of_n = label.startswith("%s") and "µK" not in label          # "%s at 20 dB" is a value of <n> with its condition, which takes a line of its own
+            for y, words in ((0.47, NUMBER), (0.18, label[2:].lstrip(", "))) if of_n else ((0.47 if label == NUMBER else 0.33, label),):
+                page.text(x0 + WIDE / 2, y0 + y, words % (_sci_text(n) if n < 0.01 else "%.*f" % (3 if n < 0.0995 else 2, n)) if "%s" in words else words, ha="center", va="center", **SMALL)
     save(fig, os.path.join(root, "images"), "chapters", sources)
 
 def lines_figure(root):
@@ -1703,8 +1790,167 @@ def optics_figure(root):
     optics_axes(ax, root)
     save(fig, os.path.join(root, "images"), "optics_path", [os.path.join(places.folder(root, "13_second_drive"), "results", "final.json")])
 
+def second_calculations(root):
+    """{kind of the second calculation: [(its value, that of the study, their errors)]} of <n>, or of a share of the atoms, for the cases that a second program computed"""
+    pairs = lambda x, y, dx=None, dy=None: [(a, b, da, db) for a, b, da, db in zip(x, y, dx or [0.0] * len(x), dy or [0.0] * len(y)) if a > 0 and b > 0]
+    both = lambda r: pairs(r["waves"]["n"], r["orbits"]["n"], r["waves"]["sem"], r["orbits"]["sem"])
+    waves = [q for chapter in ("14_polarization", "39_circular_lattice") for r in _load(root, chapter, "waves.json")["configurations"].values() for q in both(r)]
+    waves += [q for r in _load(root, "36_raman_cooling", "motion.json")["schemes"].values() for q in pairs(r["whole"]["n"], r["orbits"]["n"], r["whole"]["sem"], r["orbits"]["sem"])]
+    states = [q for rows in _load(root, "34_cooling_channels", "again.json")["87"]["rows"].values() for r in rows for q in pairs(r["second"], r["core"])]
+    states += [q for rows in _load(root, "39_circular_lattice", "second.json").values() for r in rows for q in pairs([r["second"]], [r["model"]])]
+    whole = [q for r in _load(root, "36_raman_cooling", "whole.json")["rows"] if not r["one_frequency"] for q in pairs(r["whole"], r["chain"])]
+    first = pairs([_load(root, "01_three_level", "published.json")["chapter1"]["n_ss"]], [_load(root, "01_three_level", "optimum.json")["n_ss"]])
+    sweeps = [q for r in _load(root, "45_lattice_light", "route.json")["rows"] for q in pairs([r["share"]], [r["program"]])]
+    return {"wave functions": waves, "product states": states, "density matrix": whole, "two-level atom": sweeps, "from scratch": first}
+
+
+def published_experiments(root):
+    """[(what was measured, the lowest and the highest value of the model over the measured one, the relative error of the measurement)] for published experiments whose light the model takes as it is stated"""
+    from . import raman_cooling as RC
+    ion, lattices, fiber = _load(root, "01_three_level", "published.json")["calcium"], _load(root, "37_best_scheme", "experiments.json")["cases"], _load(root, "36_raman_cooling", "published.json")
+    light, shifts = _load(root, "39_circular_lattice", "published.json"), _load(root, "39_circular_lattice", "shifts.json")
+    free, more = shifts["free_space"], shifts["published"]
+    ends = lambda values, measured: (min(values) / measured, max(values) / measured)
+    read = [RC.read_sidebands(s["kHz"], a["share"]) for s in [fiber["spectra"]] for a in s["after"]]
+    best = {k: min(c["rows"], key=lambda r: r["n"][2]) for k, c in lattices.items()}
+    six, plane = best["six"], best["plane"]
+    colder = float(np.mean(plane["sites"][:len(plane["sites"]) // 2]))
+    rows = [("four fields without a light shift", *ends([free["model_G"][n] / G[0] for n, G in free["fields_G"].items()] + [more["model_zero_G"] / more["zero_G"]], 1.0), more["zero_error_G"] / more["zero_G"]),
+            ("coherence of an interferometer in a fiber", *ends([light[k]["model_ms"] for k in ("interferometer", "interferometer, 77 uK")], light["interferometer"]["measured_ms"]), light["interferometer"]["error_ms"] / light["interferometer"]["measured_ms"]),
+            ("lifetime of a memory in a fiber", *ends([light[k]["model_ms"] for k in ("memory", "memory, 70 uK")], light["memory"]["measured_ms"]), light["memory"]["error_ms"] / light["memory"]["measured_ms"]),
+            ("cooling time of one ion", *ends([r["time_s"] for r in ion["y"]], 250e-6), 0.0),
+            ("⟨n⟩ after Raman cooling in a fiber", *ends(read, 0.25), 0.0),
+            ("⟨n⟩ after EIT cooling in a cubic lattice", (six["n"][2] - six["sem"][2]) / 0.17, (six["n"][2] + six["sem"][2]) / 0.17, 0.04 / 0.17),
+            ("⟨n⟩ after EIT cooling in a flat lattice", colder / 0.07, plane["n"][2] / 0.07, 0.04 / 0.07),
+            ("⟨n⟩ of one ion after EIT cooling", *ends([r["n_ss"] for r in ion["y"]], 0.18), 0.0)]
+    return rows
+
+
+def tests_figure(root):
+    """(a) every value that a second program computed against that of the study and (b) the model over the measured values of published experiments"""
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, 7.4 * style.CM))
+    style.setup()
+    ax, bx = fig.add_axes([0.075, 0.155, 0.37, 0.77]), fig.add_axes([0.745, 0.155, 0.245, 0.77])
+    looks = dict(zip(("wave functions", "product states", "density matrix", "two-level atom", "from scratch"),
+                     (("sky_blue", "o"), ("bluish_green", "s"), ("orange", "^"), ("vermilion", "D"), ("reddish_purple", "*"))))
+    line = np.array([3e-5, 4.0])
+    ax.fill_between(line, line / 1.2, line * 1.2, color=style.LIGHT, alpha=0.6, lw=0)
+    ax.plot(line, line, color=style.INK, lw=0.8)
+    for name, points in second_calculations(root).items():
+        color, marker = looks[name]
+        x, y, dx, dy = np.array(points).T
+        ax.errorbar(x, y, xerr=dx, yerr=dy, ls="none", marker=marker, ms=7 if marker == "*" else 3.6, color=style.OKABE_ITO[color], mfc="white" if marker in "o^" else style.OKABE_ITO[color], elinewidth=0.6, label=name, zorder=4 if marker == "*" else 3)
+    ax.set(xscale="log", yscale="log", xlim=line, ylim=line, xlabel="value of a second calculation", ylabel="value of the study")
+    ax.legend(loc="upper left", frameon=False, fontsize=style.TICK_PT, labelspacing=0.35, handletextpad=0.4)
+    rows = published_experiments(root)
+    bx.axvline(1.0, color=style.INK, lw=0.8)
+    for i, (name, low, high, error) in enumerate(rows):
+        if error:
+            bx.fill_betweenx([i - 0.32, i + 0.32], 1 / (1 + error), 1 + error, color=style.LIGHT, lw=0)
+        bx.plot([low, high], [i, i], color=style.OKABE_ITO["blue"], lw=2.6, solid_capstyle="round", zorder=4)
+        bx.text(-0.04, i, name, transform=bx.get_yaxis_transform(), ha="right", va="center", fontsize=style.TICK_PT)
+    bx.set(xscale="log", xlim=(0.02, 12), ylim=(len(rows) - 0.4, -0.6), yticks=[], xlabel="model over measurement")
+    bx.set_xticks([0.1, 1, 10], ["0.1", "1", "10"])
+    bx.spines["left"].set_visible(False)
+    style.panel(ax, "a", x=0.0, y=1.02)
+    style.panel(bx, "b", x=0.0, y=1.02)
+    sources = [("01_three_level", "published.json"), ("01_three_level", "optimum.json"), ("14_polarization", "waves.json"), ("34_cooling_channels", "again.json"), ("36_raman_cooling", "motion.json"), ("36_raman_cooling", "whole.json"),
+               ("36_raman_cooling", "published.json"), ("37_best_scheme", "experiments.json"), ("39_circular_lattice", "waves.json"), ("39_circular_lattice", "second.json"), ("39_circular_lattice", "published.json"),
+               ("39_circular_lattice", "shifts.json"), ("45_lattice_light", "route.json")]
+    save(fig, os.path.join(root, "images"), "tests", [os.path.join(places.folder(root, c), "results", n) for c, n in sources])
+
+
+def examples_figure(root):
+    """what simulate.py gives for the commands of docs/TESTING.md (tools/examples.py): the estimate from rates, the cloud with its standard error, and the value of the study where it has the same case"""
+    sys.path.insert(0, os.path.join(root, "tools"))
+    from examples import COMMANDS, study
+    stored = os.path.join(root, "images", "examples.json")
+    with open(stored, encoding="utf-8") as f:
+        done = json.load(f)["commands"]
+    rows = [(options, case, done[options]) for options, case in COMMANDS if options in done]
+    fig, ax = style.figure("two", 1.75 + 0.50 * len(rows))
+    fig.subplots_adjust(left=0.335, right=0.90, bottom=1.12 / (1.75 + 0.50 * len(rows)), top=1 - 0.62 / (1.75 + 0.50 * len(rows)))
+    for y, (options, case, q) in enumerate(rows):
+        if case:
+            n, sem = study(case)
+            ax.plot([n, n], [y - 0.36, y + 0.36], color=style.OKABE_ITO["vermilion"], lw=2.2, solid_capstyle="butt", zorder=2, label="the study" if y == 0 else None)
+        ax.plot([q["estimate"]], [y], ls="none", marker="o", ms=4.6, mfc="white", mec=GRAY, zorder=3, label="estimate" if y == 0 else None)
+        ax.errorbar([q["n"]], [y], xerr=[2 * q["error"]], color=style.OKABE_ITO["blue"], marker="o", ms=4.6, lw=1.2, ls="none", capsize=2.0, zorder=4, label="cloud, two standard errors" if y == 0 else None)
+        ax.text(1.02, y, "%d" % q["seconds"], transform=ax.get_yaxis_transform(), ha="left", va="center", **SMALL)
+    ax.text(1.02, -0.95, "time (s)", transform=ax.get_yaxis_transform(), ha="left", va="center", **SMALL)
+    ax.set(ylim=(len(rows) - 0.4, -0.6), xscale="log", xlabel="mean axial occupation ⟨n⟩ between 7 and 10 ms")
+    ax.set_yticks([])
+    for y, (options, _, _) in enumerate(rows):
+        ax.text(-0.02, y, "simulate.py " + options, transform=ax.get_yaxis_transform(), ha="right", va="center", family="monospace", **SMALL)
+    low, high = min(min(q["n"] - 2 * q["error"], q["estimate"]) for _, _, q in rows), max(max(q["n"] + 2 * q["error"], q["estimate"]) for _, _, q in rows)
+    ax.set_xlim(0.8 * low, 1.25 * high)
+    ticks = [v for v in (0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5) if 0.8 * low <= v <= 1.25 * high]
+    ax.set_xticks(ticks, ["%g" % v for v in ticks])
+    ax.minorticks_off()
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.335, 1.0), ncol=3, columnspacing=1.2, handletextpad=0.5, **SMALL)
+    save(fig, os.path.join(root, "images"), "examples", [stored, os.path.join(places.folder(root, "14_polarization"), "results", "equal.json"), os.path.join(places.folder(root, "14_polarization"), "results", "occupied.json")])
+
+def minimal_figure(root):
+    """what minimal.py computes with NumPy alone (tools/examples.py): (a) the stationary <n> against the detuning with the limit of EIT cooling, (b) the cooling at the optimum of chapter 1, with the model of the chapter"""
+    stored = os.path.join(root, "images", "examples.json")
+    with open(stored, encoding="utf-8") as f:
+        q = json.load(f)["minimal"]
+    fig, (ax, bx) = style.figure("two", 6.0, ncols=2)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.19, top=0.91, wspace=0.27)
+    ax.plot(q["detuning_MHz"], q["limit"], color=style.INK, lw=style.FRAME_PT, ls=style.DASHED, label="limit (Γ/4Δ)²")
+    ax.plot(q["detuning_MHz"], q["stationary"], ls="none", marker="o", ms=5, color=style.OKABE_ITO["blue"], label="minimal.py")
+    ax.set(xscale="log", yscale="log", xlabel="detuning Δ/2π (MHz)", ylabel="stationary ⟨n⟩", xlim=(12, 310))
+    ax.set_xticks([20, 50, 100, 200], ["20", "50", "100", "200"])
+    ax.minorticks_off()
+    ax.legend(loc="upper right", **SMALL)
+    bx.plot([1e-3 * v for v in q["study_us"]], q["study"], color=style.INK, lw=style.DATA_PT, label="model of chapter 1")
+    bx.plot([1e-3 * v for v in q["times_us"]], q["cooling"], ls="none", marker="o", ms=5, color=style.OKABE_ITO["blue"], label="minimal.py")
+    bx.set(yscale="log", xlabel="time (ms)", ylabel="⟨n⟩", xlim=(-0.2, 10.2))
+    bx.legend(loc="upper right", **SMALL)
+    for axis, letter in ((ax, "a"), (bx, "b")):
+        style.panel(axis, letter, y=1.02)
+    save(fig, os.path.join(root, "images"), "minimal", [stored])
+
+# the questions of docs/OPEN_QUESTIONS.md by the place where they arise: the name of the place, its drawing, and for each question its number, its short name and what it needs first
+QUESTIONS = (("the atoms in the core", lambda ax: _core(ax, True), ((1, "temperature\nand number", "a measurement"), (4, "light that the\natoms exchange", "a computation"), (9, "motion across\nthe core", "new light"))),
+             ("the cooling light", lambda ax: _tones(ax, True), ((2, "returned light\nand its purity", "a measurement"), (5, "probe and control\nswapped", "a computation"), (7, "flat cooling\nbeams", "new light"))),
+             ("the fiber and the lattice", _guided_mode, ((3, "second guided\nmode", "a measurement"), (10, "another atom,\nwavelength", "a computation"), (8, "another core,\nflat lattice", "new light"))),
+             ("the cooled cloud", lambda ax: _pulse_stored(ax), ((6, "all parameters\nat once", "a computation"), (11, "release and\nshort kick", "new light"))))
+NEEDS = {"a measurement": style.OKABE_ITO["orange"], "a computation": style.OKABE_ITO["sky_blue"], "new light": style.OKABE_ITO["bluish_green"]}
+
+def questions_figure(root):
+    """the open questions of docs/OPEN_QUESTIONS.md at the place where each one arises, colored by what it needs first"""
+    H, WIDE, GAP, BOX = 7.45, 4.16, 0.34, 1.30
+    fig = style.plt.figure(figsize=(style.WIDTH_CM["two"] * style.CM, H * style.CM))
+    style.setup()
+    page = fig.add_axes([0, 0, 1, 1])
+    page.set_gid("decoration")
+    page.set_axis_off()
+    page.set(xlim=(0, 17.8), ylim=(0, H))
+    for k, (name, draw, questions) in enumerate(QUESTIONS):
+        x0 = 0.08 + (WIDE + GAP) * k
+        page.add_patch(FancyBboxPatch((x0, 0.70), WIDE, H - 0.78, boxstyle="round,pad=0.0,rounding_size=0.10", fc="#F6F9FB", ec=style.LIGHT, lw=0.8))
+        side = 1.45
+        ax = fig.add_axes([(x0 + 0.20) / 17.8, (H - 0.30 - side) / H, side / 17.8, side / H])
+        ax.set_gid("decoration")
+        ax.set_axis_off()
+        ax.set(xlim=(-0.02, 1.02), ylim=(-0.02, 1.02), aspect="equal")
+        draw(ax)
+        page.text(x0 + 1.85, H - 0.30 - side / 2, "\n".join(textwrap.wrap(name, 14)), ha="left", va="center", linespacing=1.2, fontsize=style.TEXT_MIN_PT + 1.5)
+        for i, (n, words, need) in enumerate(questions):
+            y0 = H - 2.10 - (BOX + 0.22) * (i + 1) + 0.22
+            page.add_patch(FancyBboxPatch((x0 + 0.18, y0), WIDE - 0.36, BOX, boxstyle="round,pad=0.0,rounding_size=0.08", fc="white", ec=NEEDS[need], lw=1.6))
+            page.text(x0 + 0.62, y0 + BOX / 2, "%d" % n, ha="center", va="center", fontsize=style.TEXT_MIN_PT + 3, fontweight="bold")
+            page.text(x0 + 1.12, y0 + BOX / 2, words, ha="left", va="center", linespacing=1.15, fontsize=style.TEXT_MIN_PT + 0.5)
+        if k + 1 < len(QUESTIONS):
+            page.add_patch(style.Arrow((x0 + WIDE + 0.02, H - 0.30 - side / 2), (x0 + WIDE + GAP - 0.02, H - 0.30 - side / 2), color=style.INK, lw=1.1))
+    for x, (need, color) in zip((3.6, 7.9, 12.2), NEEDS.items()):
+        page.add_patch(FancyBboxPatch((x, 0.16), 0.62, 0.30, boxstyle="round,pad=0.0,rounding_size=0.06", fc="white", ec=color, lw=1.6))
+        page.text(x + 0.80, 0.31, "needs %s" % need.replace("new light", "new light or parts"), ha="left", va="center", **SMALL)
+    save(fig, os.path.join(root, "images"), "questions", [])
+
 def draw_all(root):
     """the figures of this module that the README and the pages of docs/ show"""
     for draw in (designs_figure, results_figure, budget_figure, implementations_figure, fiber_figure, clouds_figure, limits_figure, comparison_figure, depth_figure, lattice_figure, cases_figure, atoms_figure, rates_figure, chapters_figure, schemes_figure, pairs_figure, lines_figure,
-                 optics_figure, mode_figure, isotopes_figure, loading_figure, approximations_figure, registers_figure, steps_figure, workflow_figure, cost_figure):
+                 optics_figure, mode_figure, isotopes_figure, loading_figure, approximations_figure, registers_figure, steps_figure, workflow_figure, cost_figure, tests_figure, model_figure, cards_figure, examples_figure, minimal_figure, questions_figure):
         draw(root)

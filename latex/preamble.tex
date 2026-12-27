@@ -1,0 +1,39 @@
+% The packages and the commands of study.tex. A document that reads single files of this folder needs the packages below and the commands
+% \pageeq, \pagefig, \pagetab, \pagegroup, \pageappendix and the environment pagecode.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx}
+\usepackage{fancyvrb}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+
+% The folder of the repository, from the document that reads the files
+\providecommand{\pageroot}{..}
+
+% The numbers of the pages. To let your own document number the equations, the figures and the tables, replace the three definitions by
+%   \newcommand{\pageeq}[2]{\label{#2}}   \newcommand{\pagefig}[2]{\label{#2}}   \newcommand{\pagetab}[2]{\label{#2}}
+\newcommand{\pageeq}[2]{\tag{#1}\label{#2}}
+\makeatletter
+\newcommand{\pagefig}[2]{\gdef\thefigure{#1}\gdef\@currentlabel{#1}\label{#2}}
+\newcommand{\pagetab}[2]{\gdef\thetable{#1}\gdef\@currentlabel{#1}\label{#2}}
+\makeatother
+
+% The heading of a page of the theory, whose sections T.1, T.2, ... run through all of its pages
+\newcommand{\pagegroup}[1]{\section*{#1}\phantomsection\addcontentsline{toc}{section}{\numberline{}\textit{#1}}}
+
+% The derivations of a chapter follow it, with letters for their sections
+\newcommand{\pageappendix}[1]{\setcounter{section}{0}\renewcommand{\thesection}{\thechapter\Alph{section}}\phantomsection\label{#1}}
+\let\pagechapter\chapter
+\renewcommand{\chapter}{\renewcommand{\thesection}{\thechapter.\arabic{section}}\pagechapter}
+
+\DefineVerbatimEnvironment{pagecode}{Verbatim}{fontsize=\footnotesize,xleftmargin=1em}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}

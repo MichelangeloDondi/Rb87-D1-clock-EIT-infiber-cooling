@@ -1,0 +1,33 @@
+% written by tools/latex.py from chapters/05_stark_zeeman/APPENDIX.md
+
+\pageappendix{chapters:05_stark_zeeman_appendix}
+
+\section{Hyperfine, Zeeman and Stark terms}\label{chapters:05_stark_zeeman_appendix:a-hyperfine-zeeman-and-stark-terms}
+
+In the basis $|m_J\rangle |m_I\rangle$ of each fine-structure level, the Hamiltonian has three terms. The first is A $I \cdot J$, the hyperfine term. The second is the Zeeman term $\mu_B$($g_J$ $J_z + g_I$ $I_z$)$B$ with the field along the fiber axis, in the convention and with the constants of \cite{Steck2025_ilable}. The third is the Stark term of the lattice light (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/structure.py}{\texttt{core/\allowbreak{}structure.\allowbreak{}py}}). The light field $E$ = ($\mathcal{E}$/2)$u$ $e^{-i\omega t} + c$.c. has the unit polarization vector $u$. The Stark term of a hyperfine level $F$ then has a scalar, a vector and a tensor part \cite{Kien2013_92}:
+\begin{equation}
+V = -\frac{|\mathcal{E}|^2}{4}\left[\alpha_s - i\alpha_v\frac{(\mathbf{u}^*\times\mathbf{u})\cdot\mathbf{F}}{2F} + \alpha_t\frac{3\left[(\mathbf{u}^*\cdot\mathbf{F})(\mathbf{u}\cdot\mathbf{F}) + (\mathbf{u}\cdot\mathbf{F})(\mathbf{u}^*\cdot\mathbf{F})\right] - 2\mathbf{F}^2}{2F(2F - 1)}\right],
+\pageeq{A1}{eq:chapters:05_stark_zeeman_appendix:A1}
+\end{equation}
+
+\noindent with $\alpha_s$, $\alpha_v$ and $\alpha_t$ the scalar, vector and tensor polarizabilities of the level at the frequency of the light. At the depth $U$ of the lattice at the antinode on the axis the scalar part shifts $5S_{1}/_{2}$ by $- U = -11.19$~MHz and $5P_{1}/_{2}$ by +|$\alpha$($5P_{1}/_{2}$)/$\alpha$($5S_{1}/_{2}$)|$U = +20.10$~MHz. Its dependence on $F$ changes the ground hyperfine interval by $-0.82$~kHz (\hyperref[chapters:39_circular_lattice_appendix:b-the-light-shift-of-each-sublevel]{chapter 39}). For $5P_{1}/_{2}$ this dependence is omitted. The electronic tensor part vanishes, since $J = 1$/2. The part that the hyperfine interaction admits for $F$ $\geq$ 1 moves the ground sublevels by about 10~Hz. The vector part vanishes for the linear polarization assumed.
+
+The D1 transition therefore moves up by 31.29~MHz at the antinode. An error of 1~percent in $\alpha$($5P_{1}/_{2}$) would move it by 0.20~MHz, small against the detuning $\Delta$. A circular component of the lattice light at the atoms would add a vector shift. Light with a degree of circular polarization A splits the sublevels of $5S_{1}/_{2}$ as a magnetic field of A $\times$ 0.169~G along the fiber would. That field acts on the electron spin and follows from the D1 and D2 lines with the counter-rotating terms (\texttt{circular\_\allowbreak{}field\_\allowbreak{}G}). For $A = 1$~percent the equivalent field is 1.7~mG. The polarization of the lattice light therefore enters the field budget of chapters 6 and 7.
+
+The field splits the sublevels of each hyperfine level by about 0.7~MHz/$G$ in the ground state and 0.23~MHz/$G$ in $F' = 2$. Without the couplings of this small part between sublevels of different $m_F$, the hyperfine, Zeeman and Stark terms commute with the total projection $m_F$. The Hamiltonian is therefore diagonalized in each subspace of fixed $m_F$. Each eigenstate keeps the name $|F, m_F\rangle$ of the field-free state with which it overlaps most. The dipole matrix elements $A_q$[$e$, g] of Eq.~\eqref{eq:chapters:05_stark_zeeman_appendix:A1} of chapter 3 are computed between these eigenstates.
+
+\section{Clock field}\label{chapters:05_stark_zeeman_appendix:b-clock-field}
+
+The two clock states $|1,-1\rangle$ and $|2,+1\rangle$ shift with the field by nearly the same amount. The frequency of the clock transition depends on $B$ through the second-order Zeeman shift and the small difference of the nuclear contributions. The field $B_{0}$ at which this frequency is stationary,
+\begin{equation}
+\frac{d\nu}{dB} = 0,
+\pageeq{B1}{eq:chapters:05_stark_zeeman_appendix:B1}
+\end{equation}
+
+\noindent is found numerically from the diagonalization at the lattice depth of the study (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/structure.py}{\texttt{core/\allowbreak{}structure.\allowbreak{}py}}, \texttt{clock\_\allowbreak{}field}) and is quoted in the chapter. At this field, field noise shifts the clock transition only to second order. The two-photon resonance of the cooling therefore stays stable against field fluctuations.
+
+\section{Settings}\label{chapters:05_stark_zeeman_appendix:c-settings}
+
+The settings are those of chapter 4. The detuning $\Delta$ is referred to the shifted transition $|2,+1\rangle \to |2',0\rangle$. The two-photon detuning $\delta_{\mathrm{eff}}$ is that between the clock states shifted by the field, the lattice and the eliminated couplings. The search for 200/30~$\mu K$ begins at the optimum of chapter 4. Those for 100/15 and 400/60~$\mu K$ begin at the optimum for 200/30~$\mu K$ with steps four times smaller.
+
+Every search uses the pattern search (Appendix D of chapter 4) with the doubling steps from its first iteration.

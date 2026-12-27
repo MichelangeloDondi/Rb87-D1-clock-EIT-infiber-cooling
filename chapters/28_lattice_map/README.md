@@ -1,7 +1,7 @@
 # 28. Wavelength and power of the lattice
 
 <!-- begin nav -->
-[← 27. Dark states and standing waves](../27_dark_states/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [29. Magnetic noise and lattice polarization →](../29_field_noise/README.md)
+[← 27. Dark states and standing waves](../27_dark_states/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [29. Magnetic noise and lattice polarization →](../29_field_noise/README.md)
 <!-- end nav -->
 
 The depth of the lattice sets the axial frequency, and it shifts every line that the cooling light uses. This chapter asks how each scheme of the study bears another depth, from another power or from another wavelength. First the light is optimized again in each lattice, with every setting free. Then every tone stays as it is, as in a laboratory whose lattice is not the one expected.

@@ -1,6 +1,6 @@
 # The apparatus and the guided mode
 
-[← README](../README.md) · [Approximations](APPROXIMATIONS.md) · [Measurements](MEASUREMENT.md) · [Index](INDEX.md)
+[← README](../README.md) · [Limitations](LIMITATIONS.md) · [The measurement](MEASUREMENT.md) · [Index](INDEX.md)
 
 ## Optical lattice and atom loading
 
@@ -40,7 +40,7 @@ The light guided in the test fiber has a second-moment radius of 18.7 µm in my 
 
 The fiber in the vacuum chamber is about 1.5 m long, with one end outside the chamber. At this core diameter the fiber guides many modes at 1064 nm, and the glass around the core can transmit as much light or more. I designed and characterized the injection optics at both ends to excite a good mode in the core. A few months after the installation the transmission first measured at 1064 nm exceeded 50 percent. It degraded slowly, to about 20 percent six months later. This measurement includes the coupling, so it does not separate the loss along the fiber from the loss at its ends. The most efficient coupling was usually reached for a mode smaller than the fundamental one and displaced by a few micrometers from the axis.
 
-While I designed the injection, I worked with a 50 cm test fiber outside vacuum. Of the 1064 nm light sent to it 96 to 97 percent came out, in a nearly Gaussian mode. The figures of the guided light on the README and on this page come from it.
+While I designed the injection, I worked with a 50 cm test fiber outside vacuum. Of the 1064 nm light sent to it 96 to 97 percent came out, in a nearly Gaussian mode. The figures of the guided light on this page come from it.
 
 Three instruments serve the alignment of the fiber in the vacuum chamber. A horizontal microscope of about 40× magnification views the fiber. I built it from two stages in 4f configuration, which keep the aberrations low. A dichroic mirror on the upper breadboard turns the collimated vertical beam horizontal and lets the cooling light enter along the same path. A powermeter behind this mirror reads the transmitted 1064 nm power in real time.
 
@@ -77,7 +77,7 @@ No single mode of the core has a flat top. The fundamental mode with a part of t
 
 The waist and the divergence of the beam of the 1064 nm fiber laser (IPG Photonics) change with its pump current, and so with its output power. With the laser at 10 W the transmission was slightly lower. The light keeps its outer size, <!--v:mode10_r10-->21.2<!--/v--> µm at 10 percent, and its flat top narrows to <!--v:mode10_r90-->8.7<!--/v--> µm at 90 percent. The fit gives r₀ = <!--v:mode10_r0-->15.0<!--/v--> ± 0.5 µm, s = <!--v:mode10_s-->2.8<!--/v--> ± 0.2 µm and a corner radius of 11.5 ± 3.4 µm, with half-widths in the ratio <!--v:mode10_hratio-->1.05<!--/v-->. The residual is <!--v:mode10_rms_f-->5.7<!--/v--> percent, against <!--v:mode10_rms_g-->7.4<!--/v--> percent for the Gaussian. Its scale is coarser, so that the imaging may soften its edge.
 
-The scales come from the inscribed circle of the core (49 µm) or from the kagome period and hold within 2.5 percent. Figs. 15 to 18 of the README show both photographs with their fits. [`tools/fiber_figures.py`](../tools/fiber_figures.py) fits and draws them from the crops in [`images/apparatus/profiles/data/`](../images/apparatus/profiles/data). The full photographs are not in the repository.
+The scales come from the inscribed circle of the core (49 µm) or from the kagome period and hold within 2.5 percent. Figs. 7 to 10 show both photographs with their fits. [`tools/fiber_figures.py`](../tools/fiber_figures.py) fits and draws them from the crops in [`images/apparatus/profiles/data/`](../images/apparatus/profiles/data). The full photographs are not in the repository.
 
 ## Independent imaging of the test fiber
 
@@ -90,6 +90,35 @@ A FLIR Blackfly S camera of 720 × 540 pixels imaged the core of the 50 cm test 
 The processing has three steps. The fringe filter removes the fringes within the core until no wave vector stands five times above the local level of the spectrum. The strongest stood 24 times above it before. An edge-preserving (bilateral) filter then averages each pixel with similar neighbors within 2 pixels, which lowers the noise from 1.3 to 0.85 camera counts. Last, a plane fitted to the logarithm of the intensity outside the core is divided out. The brightness of the walls is then even to 13 percent across the frame in place of 23 percent.
 
 The contrast is then stretched linearly between the 0.5th and the 99.9th percentiles ([`tools/fiber_figures.py`](../tools/fiber_figures.py) `test-fiber`). The scale comes from the circle through the six nearest apices of the core contour (49 µm across), as in Fig. 2c. Fig. 2b shows the processed image over the widest crop centered on the core. Its false colors lift the dark kagome cells.
+
+## Photographs of the trap and of the guided light
+
+![The magneto-optical trap through a viewport of the vacuum chamber](../images/apparatus/mot_chamber_viewport.jpg)
+
+*__Fig. 6. The magneto-optical trap, through a viewport of the vacuum chamber.__ The thin straight line is a resonant 780 nm beam focused on the trap. It marked the axis on which the photodiode that monitors the trap and its collection lens were aligned.*
+
+Figs. 7 to 10 show the two photographs of the [transverse profile](#transverse-intensity-profile) with their fits, in three dimensions and along six cuts.
+
+<details>
+<summary><b>The guided light with the laser at 6.5 W and at 10 W (Figs. 7 to 10)</b></summary>
+
+![The guided 1064 nm light, against a Gaussian and a rounded hexagonal mode, with the residuals of both fits](../images/apparatus/profiles/6.5W__20_3d.png)
+
+*__Fig. 7. The guided 1064 nm light at 96 to 97 percent transmission, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ The photograph (a to c), the two fits (d and e) and their residuals (f and g).*
+
+![The profile of the guided light along six cuts, with the laser at 6.5 W](../images/apparatus/profiles/6.5W__20.png)
+
+*__Fig. 8. The guided light along six cuts, with the laser at 6.5 W.__ (a) The fitted hexagons and the cuts. (b to i) The residuals and the intensity along each cut.*
+
+![The guided light with the laser at 10 W, in three dimensions](../images/apparatus/profiles/10W__3_3d.png)
+
+*__Fig. 9. The guided light with the laser at 10 W, against a Gaussian and a flat-topped hexagonal mode with rounded corners.__ As Fig. 7.*
+
+![The profile of the guided light along six cuts, with the laser at 10 W](../images/apparatus/profiles/10W__3.png)
+
+*__Fig. 10. The guided light along six cuts, with the laser at 10 W.__ As Fig. 8.*
+
+</details>
 
 ## References
 

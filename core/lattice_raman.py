@@ -67,6 +67,16 @@ def light(p, levels):
     return d
 
 
+def locked(p, levels, phase_deg=90.0):
+    """core.raman_cooling._motion with the coupling of a modulator in a lattice beam, through which the part of the light with the crossed polarization passes. phase_deg is the phase between the two polarizations. Both first
+    sidebands are resonant, and their pairs with the two lattice beams add to 2 cos(phase) + 2 cos(2 k z + phase) in the units of light()"""
+    d = dict(_plain(p, levels))
+    m, n, f = MO.Lattice(config.TRAP_POWER_W * p), d["n"], np.exp(1j * np.radians(phase_deg))
+    R = m.recoil(n, 2 * lamb_dicke(p))
+    d["raman"] = _padded(2 * f.real * np.eye(n) + f * R + np.conj(f) * R.conj().T, n, levels)
+    return d
+
+
 def microwave(p, levels, angle_deg=45.0):
     """core.raman_cooling._motion with the coupling of a microwave between two sites that stand apart. The propagator multiplies by p, the profile of light, which a microwave does not have"""
     d = dict(_plain(p, levels))

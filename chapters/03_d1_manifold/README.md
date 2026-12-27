@@ -1,7 +1,7 @@
 # 3. D1 manifold
 
 <!-- begin nav -->
-[← 2. Lattice-site motion](../02_lattice_motion/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [4. Single-laser tone generation →](../04_eom_aom/README.md)
+[← 2. Lattice-site motion](../02_lattice_motion/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [4. Single-laser tone generation →](../04_eom_aom/README.md)
 <!-- end nav -->
 
 Chapters 1 and 2 treat a closed Λ system. The excited state |2′,0⟩ also decays to three further sublevels of 5S₁/₂, so that two thirds of its decays leave the clock pair. This chapter replaces the Λ system with the sixteen sublevels of the D1 line without field and trap light. The chapter also adds two repumping tones, which return the atoms to the clock pair. The dark resonance through |2′,0⟩ stays coherent, and every other coupling enters through its light shift and scattering rate. Re-optimizing the four tones gains most through the repumpers. The off-resonant scattering of the dark state heats the motion (Table 3.1). The scattering comes mostly from the <!--v:dominant-->control<!--/v-->.

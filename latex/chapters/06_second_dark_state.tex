@@ -1,0 +1,265 @@
+% written by tools/latex.py from chapters/06_second_dark_state/README.md
+
+\chapter{Second dark resonance}\label{chapters:06_second_dark_state}
+
+The probe and the control drive a second $\Lambda$ system $|1,0\rangle \to |2',+1\rangle \leftarrow |2,+2\rangle$. Chapters 3 to 5 treat it incoherently. This chapter treats it coherently and makes the axial field a setting of either sign. The field moves the second two-photon resonance against that of the clock pair. Near zero field ($B = +52$~mG) the narrow resonances of both $\Lambda$ systems lie on the red sideband and both pairs cool. Double-EIT cooling uses two dark resonances of one tripod system. The second resonance cancels the heating on the blue sideband (\href{https://doi.org/10.1209/epl/i2004-10207-5}{Evers and Keitel 2004}, \href{https://doi.org/10.1103/PhysRevLett.126.023604}{Qiao et al. 2021}). Here the two resonances belong to two $\Lambda$ systems, and each cools the atoms in its own ground states. Re-optimizing lowers $\langle n\rangle$ after 10~ms by a factor of 5.5 (Table~\ref{tab:6.1}).
+
+With the settings optimized for the initial temperature of 200/30~$\mu K$ (radial/axial), the mean axial occupation $\langle n\rangle$ falls from 1.680 to $5.0\times10^{-3}$ in 10~ms. After 10~ms 99.6~percent of the atoms are in the axial ground level. At the settings of the optimum of chapter 5, the refinement of this chapter alone raises $\langle n\rangle$ after 10~ms by 7.4~percent. $\langle n\rangle$ after 10~ms goes from $2.5\times10^{-2}$ to $2.7\times10^{-2}$, and re-optimizing the settings brings it to $5.0\times10^{-3}$ (Table~\ref{tab:6.1}).
+
+\section{Model and parameters}\label{chapters:06_second_dark_state:model-and-parameters}
+
+\subsection{Level scheme and transitions}\label{chapters:06_second_dark_state:level-scheme-and-transitions}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/06_second_dark_state/images/fig1_scheme.pdf}
+  \caption{\pagefig{6.1}{fig:6.1}\textbf{The D1 manifold with both dark resonances at the optimum.} The optimum of \hyperref[chapters:06_second_dark_state:optimum]{Table~\ref{tab:6.1}}. Both $\Lambda$ systems of the probe and the control are coherent. The clock $\Lambda$ system runs through $|2',0\rangle$ (vermilion) and the second one through $|2',+1\rangle$ (purple). Each has the dark state of its two shaded ground sublevels. The settings of the electro-optic modulator (EOM) and the acousto-optic modulator (AOM) stand above the scheme. The scheme is drawn as \hyperref[chapters:03_d1_manifold:level-scheme-and-transitions]{Fig.~\ref{fig:3.1}}. Red marks what this chapter adds: the coherent second $\Lambda$ system $|1,0\rangle$--$|2',+1\rangle$--$|2,+2\rangle$ and its dark resonance.}
+\end{figure}
+
+The rows without a letter in the table are 24 couplings of the tones to the other ground hyperfine level, 5.9 to 8.7~GHz from resonance. \hyperref[chapters:06_second_dark_state:clock-state-light-shifts-and-scattering]{Clock-state light shifts and scattering} gives their effect at the optimum.
+
+\subsection{Two dark resonances}\label{chapters:06_second_dark_state:two-dark-resonances}
+
+The probe and the control connect the ground sublevels $|1,m\rangle$ and $|2,m+2\rangle$ through $|2',m+1\rangle$. The pair exists for $m = -1$, the clock pair, and for $m = 0$. The two blocks share no coherence, since their ground sublevels differ in $m_F$ by an odd number, which $\sigma^{+}$ and $\sigma^{-}$ light along the axis cannot connect. This chapter treats both coherently and makes the axial magnetic field a free setting of either sign (\hyperref[chapters:06_second_dark_state_appendix]{Appendix A and $B$}). In a field $B$ the two-photon resonance of the second pair is shifted from that of the clock pair by
+\begin{equation*}
+(g_2 - g_1) \mu_B B / h \approx 1.4\ \mathrm{MHz/G} \times B.
+\end{equation*}
+
+Here $g_{1} = -1$/2 and $g_{2} = +1$/2 are the Landé factors $g_F$ of $F = 1$ and $F = 2$, and $\mu_B$ is the Bohr magneton. Smaller corrections come from the quadratic Zeeman shift and from the light shifts of the tones.
+
+At the clock field of chapter 5 the two resonances lie 4.5~MHz apart. An atom that decays into $|1,0\rangle$ or $|2,+2\rangle$ then scatters photons and is heated until the repumpers return it. At the optimum, $B = +52$~mG, they lie 73~kHz apart. The second $\Lambda$ system has other Clebsch--Gordan coefficients and thus another light shift. At this field its narrow resonance also lies on the red sideband (\hyperref[chapters:06_second_dark_state:fano-profile-and-the-two-lambda-systems]{Fano profile}), so that these atoms cool as well.
+
+\subsection{Parameters}\label{chapters:06_second_dark_state:parameters}
+
+This chapter adds or changes the parameters below. Every other one keeps its value from the previous chapters, beginning with \hyperref[chapters:01_three_level:parameters]{Table~\ref{tab:1.1}}.
+
+\begin{itemize}
+  \item Coherent $\Lambda$ systems: the clock pair through $|2',0\rangle$, and $|1,0\rangle$ with $|2,+2\rangle$ through $|2',+1\rangle$. Two blocks of the master equation, each with its dark state.
+  \item Magnetic field: along the fiber axis. A setting of the search, which shifts the second dark resonance against the first.
+\end{itemize}
+
+\section{Optimum, tolerances and initial temperatures}\label{chapters:06_second_dark_state:optimum-tolerances-and-initial-temperatures}
+
+\subsection{Optimum}\label{chapters:06_second_dark_state:optimum}
+
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{6.1}{tab:6.1}The optimum for the initial temperature of 200/30~$\mu K$, with both dark resonances and the field as a setting. The table also gives the settings of the apparatus that realize it.}
+\begin{tabularx}{\linewidth}{XX}
+\toprule
+setting & value \\
+\midrule
+initial internal state & $|F = 1, m_F = -1\rangle$, every other sublevel empty \\
+initial temperature, radial and axial, and initial $\langle n\rangle$ & 200~$\mu K$, 30~$\mu K$, 1.680 \\
+detuning of the control $\Delta/2\pi$ & 49.0~MHz \\
+two-photon detuning of the tones $\delta/2\pi$, and between the light-shifted clock states $\delta_{\mathrm{eff}}/2\pi$ & +11.6~kHz, $-4.2$~kHz \\
+control: $\Omega_c/2\pi$ & 7.64~MHz \\
+probe: $\Omega_p/2\pi$ & 0.540~MHz \\
+probe ratio $\Omega_p/\Omega_c$ & 0.0707 \\
+$\Omega^{2}$/[$4\omega_z$($\Delta + \omega_z$)] with $\Omega^{2} = \Omega_c^{2} + \Omega_p^{2}$, which is 1 where the light shift $\delta_{+}$ of the narrow dressed state of the three-level atom equals $\omega_z$ & 0.987 \\
+magnetic field along the fiber axis $B$ & +52~mG \\
+AOM, passed twice by the backward beam: shift $f_A$, drive frequency |$f_A$|/2, diffraction order & $-984$~MHz, 492~MHz, $-1$ \\
+back-reflection $R$, a setting of at most 0.5 & 0.50, at this bound \\
+EOM: $f_{\mathrm{EOM}}$, index $\beta$ & 7819~MHz, 0.341 \\
+forward power at the atoms & 0.129~$\mu W$ \\
+repumpers: detunings from $|1,+1\rangle \to |1',0\rangle$ and $|2,-1\rangle \to |1',0\rangle$ & +1850~MHz, $-119$~MHz \\
+$\langle n\rangle$ after 10~ms & $5.0\times10^{-3}$ \\
+population outside the axial ground level after 10~ms, 1 $-$ $P_{0}$ & $4.5\times10^{-3}$ \\
+stationary $\langle n\rangle$ & $4.2\times10^{-3}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+The optimum lies at $B = +52$~mG, close to zero field. The backward beam is shifted by $f_A = -984$~MHz and carries $R = 0.5$ of the forward power. The electro-optic modulator (EOM) runs at $f_{\mathrm{EOM}} = 7819$~MHz with the index $\beta = 0.341$.
+
+\subsection{Map}\label{chapters:06_second_dark_state:map}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/06_second_dark_state/images/fig2_map.pdf}
+  \caption{\pagefig{6.2}{fig:6.2}\textbf{Optimization maps.} $\langle n\rangle$ after 10~ms (a) and in the stationary state (b) on a grid of 7 $\times$ 7 detunings and probe ratios around the optimum (star). The offset $\varepsilon$ of the narrow resonance from the red sideband is held, as are $\delta_{\mathrm{eff}}$ and $f_A$. $R$ and $B$ are held too. The powers therefore follow the detuning. The colors are a smooth surface through the points computed (dots), and white lines are contours.}
+\end{figure}
+
+The optimum lies at $\Delta/2\pi = 49.0$~MHz and $\Omega_p/\Omega_c = 0.0707$, against $\Delta/2\pi = 23.7$~MHz and $\Omega_p/\Omega_c = 0.0948$ in chapter 5.
+
+\subsection{Parameter tolerances and comparison with chapter 5}\label{chapters:06_second_dark_state:parameter-tolerances-and-comparison-with-chapter-5}
+
+The optimum of chapter 5 gives $\langle n\rangle$ after 10~ms = $2.7\times10^{-2}$ in this model (Fig.~\ref{fig:6.3}a). Re-optimizing gains a factor of 5.5 and brings $\langle n\rangle$ to $5.0\times10^{-3}$. This value is 0.20 times that of chapter 5. The second dark resonance turns from a loss channel into a second cooling channel. At an axial field of about 50~mG both $\Lambda$ systems have their narrow resonance on the red sideband. This makes it sensitive to the magnetic field (\hyperref[chapters:06_second_dark_state:magnetic-field]{Magnetic field}). Along the axis the second resonance moves at 1.4~MHz/$G$. At such a small field a transverse component of a few tens of milligauss tilts the quantization axis enough to open $\pi$ transitions.
+
+A common change of the powers of the control and the probe by 1.6~percent raises $\langle n\rangle$ after 10~ms by 1.9~percent (Fig.~\ref{fig:6.3}$b$). In chapter 5 the rise is 0.5~percent. Over $\pm12$~kHz around the optimum in $\delta_{\mathrm{eff}}$, $\langle n\rangle$ after 10~ms rises by at most 2~percent (Fig.~\ref{fig:6.3}$c$). Along this scan the other coordinates of the search are held, $\varepsilon$ among them. The optical powers therefore change with $\delta_{\mathrm{eff}}$. This scan is not one at fixed laboratory powers (\hyperref[docs:limitations]{Limitations}).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/06_second_dark_state/images/fig3_optimum.pdf}
+  \caption{\pagefig{6.3}{fig:6.3}\textbf{Cooling at the optimum and its tolerances.} (a) $\langle n\rangle$ against time from 200/30~$\mu K$ at the optimum and at the optimum of chapter 5, in its own model and in the model of this chapter. (b, c) $\langle n\rangle$ after 10~ms and in the stationary state around the optimum. In (b) the abscissa is a common change of the powers of the control and the probe. In (c) it is the two-photon detuning between the light-shifted clock states.}
+\end{figure}
+
+\subsection{Cooling from 100/15, 200/30 and 400/60~$\mu K$}\label{chapters:06_second_dark_state:cooling-from-10015-20030-and-40060-k}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/06_second_dark_state/images/fig4_dynamics.pdf}
+  \caption{\pagefig{6.4}{fig:6.4}\textbf{Cooling from 100/15, 200/30 and 400/60~$\mu K$.} (a) $\langle n\rangle$ against time from each initial temperature, at its own optimum. (b) The populations $P_n$ of the axial levels from 200/30~$\mu K$ at its optimum, at 0, 0.3, 1, 3 and 10~ms. (c) The populations of the ground sublevels from 200/30~$\mu K$ to 1~s (gray line at 10~ms) and in the stationary state (dots). The sublevels of $F = 1$ are solid. Those of $F = 2$ are dashed for odd $m_F$ and dotted for even $m_F$.}
+\end{figure}
+
+Fig.~\ref{fig:6.4}(c) follows the populations of the ground sublevels to 1~s. In the first tens of microseconds the populations oscillate while the dark state forms. Their frequency is that of the narrow dressed state, which the cooling condition places at $\delta_{+} = \omega_z$ (\hyperref[theory:cooling_rates:t11-cooling-condition-and-cooling-limit]{Sect.~\ref{theory:cooling_rates:t11-cooling-condition-and-cooling-limit}}). From 20~ms on the fraction outside the clock pair stays within 10~percent of its stationary value of 0.13. There $|1,0\rangle$ holds 0.12. This fraction balances the leaks out of the clock pair against the return of these atoms, and a longer cooling does not remove it.
+
+\section{Fano profile and the two $\Lambda$ systems}\label{chapters:06_second_dark_state:fano-profile-and-the-two-lambda-systems}
+
+\subsection{Fano profile}\label{chapters:06_second_dark_state:fano-profile}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/06_second_dark_state/images/fig5_fano.pdf}
+  \caption{\pagefig{6.5}{fig:6.5}\textbf{The Fano profile of the dark state at the optimum, built from its resonances.} The panels are those of \hyperref[chapters:01_three_level:fano-profile]{Fig.~\ref{fig:1.6}}. Panels a to $d$ give the modulus and the phase of each amplitude and of their sum. Panel $e$ gives the excitation spectrum in units of the peak rate $S_{0}$ of the probe transition alone. In (e) the solid purple line with square markers is the spectrum of the second $\Lambda$ system, in units of its own $S_{0}$.}
+\end{figure}
+
+The broad resonance (mostly $|2',0\rangle$) is the probe transition, shifted by the control. The narrow one (mostly $|2,+1\rangle$) is the $F = 2$ sublevel that the control mixes with the excited state. Below the narrow resonance the amplitudes cancel and the atom is dark (c). Above it they add and the narrow peak appears. The best cancellation lies at $\nu/2\pi = +4.2$~kHz. There the two amplitudes have equal moduli and opposite phases within 0.1~percent, and 2|A|/$S_{0}$ falls to $1.4\times10^{-5}$.
+
+The narrow peak lies 0.9~kHz above the red sideband at +299.2~kHz (e). It is $\gamma/2\pi = 34.3$~kHz wide at half maximum, $6.0\times10^{-3}$ $\Gamma$, and excites the red sideband $1.1\times10^{3}$ times more strongly than the blue one. The second $\Lambda$ system is driven through $|2',+1\rangle$. Its narrow peak lies 2.5~kHz below the red sideband, is 23.1~kHz wide and excites the red sideband 612 times more strongly than the blue one.
+
+\subsection{The two $\Lambda$ systems}\label{chapters:06_second_dark_state:the-two-lambda-systems}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/06_second_dark_state/images/fig6_interference.pdf}
+  \caption{\pagefig{6.6}{fig:6.6}\textbf{The two $\Lambda$ systems of the probe and the control at the optimum, in the representation of Fano.} The clock system (vermilion) and the second one, moved by one unit of $m$ (purple). (a, b) The modulus of the amplitude of the broad and the narrow resonance of each system (Eq.~2 of \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/spectrum.py}{\texttt{core/\allowbreak{}spectrum.\allowbreak{}py}}) and of their sum A($\nu$), in units of $S_{0}$/2 of the clock system. (c, d) Their phases. (e) The spectrum S($\nu$) = $-2$ Im A($\nu$) of each system, and their sum weighted by the populations $p$ after 10~ms. (f) The weighted rates pS/$S_{0}$ at the blue sideband, the carrier and the red sideband.}
+\end{figure}
+
+The probe and the control drive two $\Lambda$ systems, the clock system $|1,-1\rangle$--$|2',0\rangle$--$|2,+1\rangle$ and the second system $|1,0\rangle$--$|2',+1\rangle$--$|2,+2\rangle$. Each has a Fano profile of its own. The amplitudes of its broad and its narrow resonance cancel at its two-photon resonance, at $\nu/2\pi = +4.2$~kHz for the clock system and at +99.3~kHz for the second one (a to d). Of the difference of 95~kHz the Zeeman shifts at $B = +52$~mG give 73~kHz, and the light shifts by the other tones give 22~kHz.
+
+The narrow peaks lie at +300.1~kHz and at +296.7~kHz, within 2.5~kHz of the red sideband at +299.2~kHz (e). The probe leg of the second system has the dipole factor 1/4, against 1/12 for the clock system, so that each of its atoms is excited on the red sideband 2.9 times as fast.
+
+The two systems do not interfere, since their ground sublevels differ in $m_F$ by an odd number (\hyperref[theory:magnetic_field:t20-the-second-lambda-system]{Sect.~\ref{theory:magnetic_field:t20-the-second-lambda-system}}). An atom is in one system or in the other. The rates add with the populations of the systems after 10~ms as weights, 0.82 and 0.17 (f). The second system gives 37~percent of the weighted rate on the red sideband, which cools. On the blue sideband, which heats, it gives 52~percent.
+
+\section{Magnetic field}\label{chapters:06_second_dark_state:magnetic-field}
+
+\subsection{Magnetic-field robustness}\label{chapters:06_second_dark_state:magnetic-field-robustness}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/06_second_dark_state/images/fig7_field.pdf}
+  \caption{\pagefig{6.7}{fig:6.7}\textbf{Cooling against the magnetic field.} $\langle n\rangle$ after 10~ms from 200/30~$\mu K$ at the settings of the optimum. (a) Along the fiber axis over $\pm4$~G. The dotted line marks the clock field of chapter 5, +3.229~G, and the star the optimum. (b) Within $\pm30$~mG of the optimum. (c) Against a transverse field. (d) Averaged over a quasi-static Gaussian field noise along the axis (filled) or isotropic (open), against its rms in each component. The dotted lines are $\langle n\rangle$ without the transverse field and without noise. The dashed line is the average at the other optimum, $B = +30.0$~G.}
+\end{figure}
+
+Every scan re-tunes the four tones at each field, as an experiment recalibrated at each field would. The dash-dotted curves hold them at their frequencies. The field moves the two-photon resonance of the second $\Lambda$ system against that of the clock pair by 1.40~MHz/$G$, and the narrow peak of the second $\Lambda$ system is $\gamma/2\pi = 23.1$~kHz wide. The cooling therefore changes on the field scale
+\begin{equation*}
+\frac{\gamma/2\pi}{1.40\ \mathrm{MHz/G}} \approx 16\ \mathrm{mG}.
+\end{equation*}
+
+$\langle n\rangle$ reaches 1.1 times its value at offsets of $-9$~mG and +12~mG from the optimum, and twice its value at $-40$~mG and +29~mG (b). $\langle n\rangle$ after 10~ms for 1~G $\leq$ |B| $\leq$ 4~G is 21 to 35 times its value at the optimum field (Fig.~\ref{fig:6.7}a), with the other settings held. With the settings optimized at each field it is 5 to 8 times (\hyperref[chapters:11_d2_line:the-magnetic-field]{chapter 11}).
+
+A transverse field tilts the quantization axis. Each beam then also drives $\pi$ transitions and those of the opposite $\sigma$ out of the dark state (c). A transverse field of 10~mG raises $\langle n\rangle$ after 10~ms by 3.9~percent, and one of 50~mG by a factor of 7.0.
+
+The averages of panel (d) hold for noise slower than the 10~ms of cooling. An unshielded laboratory typically shows 1 to 10~mG at the line frequency, and a magnetic shield with active stabilization 0.1~mG or less. Up to 3~mG rms the averages lie within 2~percent of $\langle n\rangle$ at the exact field. The average rises 1.11 times for a noise of 10~mG rms along the axis and 1.23 times for an isotropic one (d). The average rises 2.2 times for a noise of 30~mG rms along the axis and 7.2 times for an isotropic one.
+
+With the tones held, $\langle n\rangle$ after 10~ms differs by at most 0.5~percent within $\pm30$~mG of the optimum, and by up to 360~percent in a transverse field of 200~mG. The averages over the noise change by at most 1.1~percent. With the field reversed to $B = -0.052$~G as well, $\langle n\rangle$ after 10~ms is 6.0 times that at the optimum. The two-photon resonance of the second $\Lambda$ system then lies on the other side of that of the clock pair (\hyperref[docs:design:sign-of-the-field]{Design choices}).
+
+\section{High-field optimum}\label{chapters:06_second_dark_state:high-field-optimum}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/06_second_dark_state/images/fig8_two_optima.pdf}
+  \caption{\pagefig{6.8}{fig:6.8}\textbf{The two optima of the field.} (a, b) $\langle n\rangle$ and the population outside the clock pair after 10~ms against the axial field, with every other setting of the optimum near zero field (solid) or at high field (dashed) held. The stars mark the two optima. (c) $\langle n\rangle$ against time at each optimum, and its stationary value (dotted). (d) The populations of the leak sublevels $|1,0\rangle$, $|1,+1\rangle$ and $|2,-1\rangle$ against time. (e, f) $\langle n\rangle$ after 10~ms relative to its value at each optimum, against a common change of the powers of the control and the probe and against $\delta_{\mathrm{eff}}$. The gray line marks a rise by 10~percent.}
+\end{figure}
+
+The two optima differ in what happens to the atoms that leave the clock pair. Two times in three $|2',0\rangle$ decays out of this pair, into $|1,0\rangle$, $|1,+1\rangle$ or $|2,-1\rangle$ (\hyperref[theory:d1_line:t18-leaks-out-of-the-clock-pair-and-repumpers]{Sect.~\ref{theory:d1_line:t18-leaks-out-of-the-clock-pair-and-repumpers}}). At +52~mG the narrow resonance of the second $\Lambda$ system lies near that of the clock system (\hyperref[chapters:06_second_dark_state:fano-profile-and-the-two-lambda-systems]{Fano profile and the two $\Lambda$ systems}). The atoms in $|1,0\rangle$ are cooled where they are.
+
+At +30.0~G the Zeeman energy matches the detuning of the probe and the control,
+\begin{equation*}
+\mu_B B/h = 42.0\ \mathrm{MHz}, \qquad \Delta/2\pi = 42.7\ \mathrm{MHz}.
+\end{equation*}
+
+The tones then lie 13 to 29~MHz from the transitions out of the leak sublevels and 42.7~MHz from those of the clock pair. The cooling light itself thus returns the leaked atoms. The minimum lies near $\mu_B$ $B = \hbar \Delta$, where the probe stands midway between the transitions out of $|1,0\rangle$ and $|1,+1\rangle$ and empties both quickly (\hyperref[theory:magnetic_field:t23-the-optimum-at-high-field]{Sect.~\ref{theory:magnetic_field:t23-the-optimum-at-high-field}}). At 1~G neither mechanism acts, and with the other settings held $\langle n\rangle$ is 34 to 34 times its value at the two optima (Fig.~\ref{fig:6.8}a, $b$).
+
+Near zero field $|1,0\rangle$ holds up to 30~percent of the atoms after 1.3~ms and still 16~percent after 10~ms (Fig.~\ref{fig:6.8}$d$). At high field it holds up to 17~percent after 0.1~ms and 0.35~percent after 10~ms, and $|1,+1\rangle$ and $|2,-1\rangle$ stay below 6.4~percent and 0.35~percent. After 1~ms $\langle n\rangle$ is $2.6\times10^{-1}$ at high field and $1.5\times10^{-1}$ near zero field (Fig.~\ref{fig:6.8}$c$). The search that begins at the optimum of chapter 5, at the clock field 3.229~G converges at $B = +30.0$~G, with $\langle n\rangle$ after 10~ms = $7.8\times10^{-3}$ (Table~\ref{tab:6.2}). This value is 1.57 times that of the optimum near zero field, and 99.5~percent of the atoms are in the axial ground level. The control is detuned by $\Delta/2\pi = 42.7$~MHz, against 49.0~MHz near zero field.
+
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{6.2}{tab:6.2}The optimum near zero field and the optimum at high field for the initial temperature of 200/30~$\mu K$ (radial/axial), with every atom initially in $|F = 1, m_F = -1\rangle$.}
+\begin{tabularx}{\linewidth}{Xll}
+\toprule
+ & near zero field & at high field \\
+\midrule
+field $B$ & +52~mG & +30.0~G \\
+$\langle n\rangle$ after 10~ms & $5.0\times10^{-3}$ & $7.8\times10^{-3}$ \\
+$\langle n\rangle$ in the stationary state & $4.2\times10^{-3}$ & $7.3\times10^{-3}$ \\
+atoms in the axial ground level after 10~ms & 99.6~percent & 99.5~percent \\
+atoms outside the clock pair after 10~ms & 18~percent & 0.83~percent \\
+detuning of the control $\Delta/2\pi$ & 49.0~MHz & 42.7~MHz \\
+probe ratio $\Omega_p/\Omega_c$ & 0.0707 & 0.0707 \\
+control and probe: $\Omega_c/2\pi$, $\Omega_p/2\pi$ & 7.64~MHz, 0.540~MHz & 7.26~MHz, 0.513~MHz \\
+two-photon detuning of the tones $\delta/2\pi$ & +11.6~kHz & +22.9~kHz \\
+EOM: frequency $f_{\mathrm{EOM}}$, index $\beta$ & 7819~MHz, 0.341 & 7730~MHz, 0.328 \\
+frequency shift $f_A$ of the AOM, its drive frequency |$f_A$|/2 & $-984$~MHz, 492~MHz & $-895$~MHz, 447~MHz \\
+back-reflection $R$ & 0.50 & 0.50 \\
+forward power at the atoms & 0.129~$\mu W$ & 0.119~$\mu W$ \\
+common change of the powers that raises $\langle n\rangle$ after 10~ms by 10~percent & $-3.6$/+3.8~percent & $-3.9$/+4.0~percent \\
+change of $\delta_{\mathrm{eff}}$ that raises $\langle n\rangle$ after 10~ms by 10~percent & beyond $\pm12$~kHz & beyond $\pm12$~kHz \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/06_second_dark_state/images/fig9_highfield.pdf}
+  \caption{\pagefig{6.9}{fig:6.9}\textbf{The level scheme at the optimum at high field.} At $B = +30.0$~G, drawn as Fig.~\ref{fig:6.1} with the population of each sublevel after 10~ms. Red marks the transitions out of the sublevels into which the atoms leak. The Zeeman shifts bring these transitions within 13 to 29~MHz of the tones, against 42.7~MHz for the transitions of the clock pair.}
+\end{figure}
+
+At +30.0~G the Zeeman shifts are 21~MHz per unit of $m$ in the ground state ($\mu_B$ B/2h) and 7~MHz in $F' = 2$ ($\mu_B$ B/6h, Fig.~\ref{fig:6.9}). The probe lies $-13.1$~MHz from $|1,+1\rangle \to |2',+2\rangle$ and +14.6~MHz from $|1,0\rangle \to |2',+1\rangle$. The control lies +14.8~MHz from $|2,-1\rangle \to |2',-2\rangle$ and +28.8~MHz from $|2,0\rangle \to |2',-1\rangle$. The second $\Lambda$ system lies 42~MHz from its two-photon resonance and no longer cools.
+
+With the tones held at their frequencies, the axial field at high field may move by $-0.59$/+0.55~G before $\langle n\rangle$ after 10~ms rises by 10~percent. Near zero field and with the tones held as well, $\langle n\rangle$ rises by 10~percent when the field moves by $-10$/+9~mG. \hyperref[chapters:06_second_dark_state:magnetic-field]{Magnetic field} gives the offsets with tones that follow the field. A field of 1~G across the axis lowers $\langle n\rangle$ after 10~ms at high field by 8.7~percent. The search varies the field along the axis alone, so this optimum may still improve across it.
+
+The sign of the field matters here as well. With the field reversed to $B = -30.0$~G and every other setting referred to the shifted transitions, the Zeeman shifts move the tones away from the leak transitions. $\langle n\rangle$ after 10~ms is then $9.2\times10^{-1}$.
+
+$\langle n\rangle$ after 10~ms at high field is averaged over a quasi-static field noise of up to 30~mG rms along the axis or isotropic. This average changes by less than 0.1~percent (\hyperref[chapters:06_second_dark_state:magnetic-field]{Magnetic field}).
+
+At high field the dark state of the clock pair keeps its Fano profile (Fig.~\ref{fig:6.10}). Its narrow peak lies 0.5~kHz below the red sideband. The second $\Lambda$ system lies 42~MHz from its two-photon resonance. It has no narrow peak near the motional sidebands of the clock pair, and the figure leaves it out. Fig.~\ref{fig:6.11} gives the light shifts and the scattering of the clock states by each tone there.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/06_second_dark_state/images/fig10_highfield_fano.pdf}
+  \caption{\pagefig{6.10}{fig:6.10}\textbf{The Fano profile of the dark state at the optimum at high field, built from its resonances.} The panels are those of Fig.~\ref{fig:6.5}.}
+\end{figure}
+
+The profile has the structure of that of Fig.~\ref{fig:6.5}. The best cancellation lies at $\nu/2\pi = -7.8$~kHz. There the two amplitudes have equal moduli and opposite phases within 0.1~percent, and 2|A|/$S_{0}$ falls to $1.6\times10^{-5}$.
+
+The narrow peak lies 0.5~kHz below the red sideband at +299.2~kHz (e). It is $\gamma/2\pi = 40.7$~kHz wide at half maximum, $7.1\times10^{-3}$ $\Gamma$, and excites the red sideband 921 times more strongly than the blue one.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/06_second_dark_state/images/fig11_highfield_shifts.pdf}
+  \caption{\pagefig{6.11}{fig:6.11}\textbf{Light shifts and scattering of the clock states by each tone.} At the optimum at high field, through the couplings that the master equation eliminates. (a) The light shift of $|1,-1\rangle$ (filled) and of $|2,+1\rangle$ (hatched) by each tone and by the four together. (b) The rate at which each tone excites them. The couplings to the other ground hyperfine level, 6.0 to 8.7~GHz from resonance, shift $|1,-1\rangle$ by $-4.61$~kHz and $|2,+1\rangle$ by +0.11~kHz.}
+\end{figure}
+
+The two configurations ask different things of the field. Near zero field the second $\Lambda$ system moves against the clock pair by 1.4~kHz per milligauss. The field must therefore be held to some ten milligauss in every direction (\hyperref[chapters:06_second_dark_state:magnetic-field]{Magnetic field}). Consider the tones held at their frequencies and a noise along the axis of 30~mG rms, above the noise at the line frequency of an unshielded laboratory. It raises $\langle n\rangle$ after 10~ms at the optimum near zero field to $1.1\times10^{-2}$, above that at high field. The optimum near zero field cools better only below about 17~mG rms. At 30~G the same noise is a relative change of $10^{-3}$. It moves every transition by tens of kilohertz against detunings of tens of megahertz. Which configuration to use is therefore a question of engineering. One option is a field near zero held to milligauss by a magnetic shield or by active compensation. The other is a field of 30~G along the fiber (\hyperref[docs:design:two-field-configurations]{Design choices}).
+
+\section{Clock-state light shifts and scattering}\label{chapters:06_second_dark_state:clock-state-light-shifts-and-scattering}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/06_second_dark_state/images/fig12_shifts.pdf}
+  \caption{\pagefig{6.12}{fig:6.12}\textbf{Light shifts and scattering of the clock states by each tone.} At the optimum, through the couplings that the master equation eliminates. (a) The light shift of $|1,-1\rangle$ (filled) and of $|2,+1\rangle$ (hatched) by each tone and by the four together. (b) The rate at which each tone excites them. The couplings to the other ground hyperfine level, 5.9 to 8.7~GHz from resonance, shift $|1,-1\rangle$ by $-4.96$~kHz and $|2,+1\rangle$ by +0.13~kHz.}
+\end{figure}
+
+Each tone also drives the sublevels of the other ground hyperfine level, 5.9 to 8.7~GHz from resonance: 24 of the 48 couplings of the tones (Fig.~\ref{fig:6.12}). The dark state lies mostly in $|1,-1\rangle$, and there these weak couplings act in two ways. They shift it: through them the control and the $F = 2$ repumper lower $|1,-1\rangle$ by 5.0~kHz, against a narrow resonance 35~kHz wide. The probe must be placed with this shift. And they excite it: with them, the eliminated couplings excite $|1,-1\rangle$ at 59~$s^{-1}$ in place of 33~$s^{-1}$. Every photon scattered heats the axial motion and may leave the atom outside the clock pair. With the laboratory tones of the optimum held, a model that neglected them would give $\langle n\rangle$ after 10~ms = $4.84\times10^{-3}$ in place of $4.97\times10^{-3}$. This value is 2.6~percent lower, and the stationary $\langle n\rangle$ is 7.9~percent lower (\texttt{python run.\allowbreak{}py far}). The model keeps every coupling of every tone.
+
+Together the tones shift $|1,-1\rangle$ by $-4.0$~kHz and $|2,+1\rangle$ by +11.8~kHz (Fig.~\ref{fig:6.12}a). Through the same couplings the tones empty $|1,-1\rangle$ at 59~$s^{-1}$. This sublevel is the main component of the dark state. The largest share comes through the $F = 1$ repumper (30~$s^{-1}$, Fig.~\ref{fig:6.12}$b$). After 10~ms a fraction 0.18 of the atoms is outside the clock pair, mostly in $|1,0\rangle$ (0.16) and $|1,+1\rangle$ (0.01).
+
+\section{Temperature dependence of the optimum}\label{chapters:06_second_dark_state:temperature-dependence-of-the-optimum}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/06_second_dark_state/images/fig13_starts.pdf}
+  \caption{\pagefig{6.13}{fig:6.13}\textbf{The optimum against the initial temperature.} Each initial temperature (radial/axial) has its own search. (a) The initial $\langle n\rangle$. (b) $\langle n\rangle$ after 10~ms and in the stationary state, and after 10~ms at the settings for 200/30~$\mu K$ (squares). (c) The atoms lost in 10~ms, with an upper bound where the master equation does not resolve them. ($d$ to $i$) The settings at the optimum. The back-reflection $R$ is at its bound of 0.50 at every initial temperature. Diamonds give the optimum at high field from 200/30~$\mu K$, the open one its stationary $\langle n\rangle$.}
+\end{figure}
+
+At the settings of the optimum for 200/30~$\mu K$, the initial temperatures of 100/15 and 400/60~$\mu K$ reach $\langle n\rangle$ after 10~ms = $4.52\times10^{-3}$ and $6.46\times10^{-3}$. Their own optima lower these (Fig.~\ref{fig:6.13}$b$) by factors of 1.06 and 1.21, to $4.3\times10^{-3}$ and $5.3\times10^{-3}$. At its own optimum the narrow resonance is $\gamma_{+}/2\pi = 30.87$~kHz wide for 100/15~$\mu K$ and 38.92~kHz for 400/60~$\mu K$, against 34.50~kHz for 200/30~$\mu K$ (Fig.~\ref{fig:6.13}$g$).
+
+\hyperref[chapters:07_f1_interference]{Chapter 7} adds the paths of both $\Lambda$ systems through $F' = 1$, which interfere with those through $F' = 2$.
+
+The derivations behind this chapter are in its \hyperref[chapters:06_second_dark_state_appendix]{appendix}, and its numerical checks in its \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/06_second_dark_state/VALIDATION.md}{validation}.

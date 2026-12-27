@@ -1,11 +1,11 @@
 # Appendix 45. The strength of the pulses, the displaced sites and the counting
 
 <!-- begin nav -->
-[← 44. Tripods and double EIT](../44_tripods/README.md) · [45. Raman pulses with the light of the lattice](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 44. Tripods and double EIT](../44_tripods/README.md) · [45. Raman pulses with the light of the lattice](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md)
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The Raman transition by the vector light shift](#a-the-raman-transition-by-the-vector-light-shift) · [B. The coupling at an antinode](#b-the-coupling-at-an-antinode) · [C. The sweep](#c-the-sweep) · [D. The displaced sites](#d-the-displaced-sites) · [E. The uncertainty of the reading](#e-the-uncertainty-of-the-reading) · [References](#references)
+**Contents:** [A. The Raman transition by the vector light shift](#a-the-raman-transition-by-the-vector-light-shift) · [B. The coupling at an antinode](#b-the-coupling-at-an-antinode) · [C. The sweep](#c-the-sweep) · [D. The displaced sites](#d-the-displaced-sites) · [E. The uncertainty of the reading](#e-the-uncertainty-of-the-reading) · [F. The modulator in a lattice beam](#f-the-modulator-in-a-lattice-beam) · [References](#references)
 <!-- end contents -->
 
 ## A. The Raman transition by the vector light shift
@@ -69,6 +69,22 @@ For the EIT cooling the slope of each ground sublevel at the maximum of the inte
 The runs on the red sidebands count the share s = cP₁ + b of the atoms, those on the blue ones about c(1 − P₁) + b and those far from every line b. Here P₁ is the share of the excited atoms, c the share that one sweep moves and b the atoms that are in F = 2 without a pulse. The clean-up leaves 5 × 10⁻⁴ of them there. The red sidebands get 60 percent of the atoms, the runs far from every line 35 percent and the blue sidebands 5 percent.
 
 The curve of Fig. 45.3b adds four errors as squares. These are the counting noise of the three kinds of runs, a change of b by 5 percent, the offset of the frequency by 20 kHz and 2 percent for the orbits of the atoms. For the microwave c is <!--v:mw_one-->27<!--/v--> percent.
+
+## F. The modulator in a lattice beam
+
+The beam from below carries the light of the lattice with one linear polarization and the modulated light, with the relative amplitude a, with the other one. The beam from above has the first polarization alone. The product of the two polarization components is
+
+```math
+E_x^* E_y = 2 a \cos(k_\mathrm{t} z) e^{i (k_\mathrm{t} z + \varphi)} e^{i \beta \sin \omega t}, \qquad (\text{A}45.5)
+```
+
+and its imaginary part gives the vector light shift. The part that oscillates at the frequency ω of the modulator is
+
+```math
+4 a J_1(\beta) \cos(k_\mathrm{t} z) \cos(k_\mathrm{t} z + \varphi) \sin \omega t = 2 a J_1(\beta) \left[\cos \varphi + \cos(2 k_\mathrm{t} z + \varphi)\right] \sin \omega t. \qquad (\text{A}45.6)
+```
+
+A second beam whose frequency differs from that of the lattice has one resonant line, and it leaves half of the amplitude, aJ₁(β)(1 + exp(2ik_t z)). Both hold for the same modulated power. At an antinode Eq. (A45.6) is −2aJ₁(β) sin(2k_t z) for φ = 90°, an odd function without a carrier.
 
 ## References
 

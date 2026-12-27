@@ -1,0 +1,112 @@
+% written by tools/latex.py from docs/MEASUREMENT.md
+
+\chapter{The measurement}\label{docs:measurement}
+
+This page follows one run of the experiment, the ways to read $\langle n\rangle$ inside the fiber and what a reading can claim. It ends with the calibrations on which the predictions depend.
+
+\section{One run of the experiment}\label{docs:measurement:one-run-of-the-experiment}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/41_sequences/images/fig1_run.pdf}
+  \caption{\pagefig{1}{fig:docs:measurement:1}\textbf{One run.} Each row is an output of the control system, over its largest value. The five windows have times of their own. The loading of the trap before the first window takes a second, which is assumed.}
+\end{figure}
+
+A run takes 56~ms after the loading of the trap. The lattice carries the atoms into the core within 24~ms, and the cooling light is on for 10~ms. The clock pair can cool as soon as the atoms arrive, while the coils still settle. A laboratory that begins with errors in every knob finds its settings within ten runs of $10^{4}$ atoms (\hyperref[chapters:41_sequences]{chapter 41}). Every sequence is a table that a control system can read (\hyperref[chapters:41_sequences:a-file-for-the-control-system]{format}).
+
+\section{The reading of $\langle n\rangle$}\label{docs:measurement:the-reading-of-n}
+
+A Raman pulse from $|1,-1\rangle$ to $|2,-1\rangle$ changes the axial level by one on each of its sidebands. An atom in the axial ground level has no red sideband, so that the ratio of the two sidebands reads $\langle n\rangle$ (Fig.~\ref{fig:docs:measurement:2}). This ratio favors the atoms near the axis, and it depends on the cooling itself through a factor from the model. \hyperref[chapters:15_raman_thermometry]{Chapter 15} gives the optics, the timing and the uncertainties, and \hyperref[chapters:30_thermometry_claims]{chapter 30} the correction in impure light.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/15_raman_thermometry/images/fig2_spectra.pdf}
+  \caption{\pagefig{2}{fig:docs:measurement:2}\textbf{The Raman spectra of the two lines.} The transfer of the pulse against the two-photon detuning, before the cooling (dashed) and after 10~ms (solid). (a) The D2 line with the second tone on the EOM. (b) The D1 line without a pump.}
+\end{figure}
+
+A train of sixteen pulses on the red sidebands needs no such factor. Light between the pulses keeps the atoms that have changed their hyperfine level away from the next ones. The train counts the atoms above the ground level alike at every distance from the axis (Fig.~\ref{fig:docs:measurement:3}). Three runs give their share within a few percent (\hyperref[chapters:35_repeated_pulses]{chapter 35}). The Raman beams can share the optics of a returned cooling beam (\hyperref[chapters:35_repeated_pulses:the-raman-beams-and-the-returned-light]{section}).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/35_repeated_pulses/images/fig2_train.pdf}
+  \caption{\pagefig{3}{fig:docs:measurement:3}\textbf{The atoms that the train counts,} (a) against the number of cycles and (b) against the distance from the axis, for each axial level at the start. The dashed line is a single pulse.}
+\end{figure}
+
+\subsection{Pulses with the light of the lattice}\label{docs:measurement:pulses-with-the-light-of-the-lattice}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/45_lattice_light/images/fig2_sweeps.pdf}
+  \caption{\pagefig{4}{fig:docs:measurement:4}\textbf{The atoms that one sweep of the lattice light moves} from $|1,-1\rangle$ to $|2,-1\rangle$. (a) From each axial level against the power in the resonant line of the second beam, for sweeps of 2~ms and of 1~ms. (b) From $n = 1$ against an error of the frequency, for 10~mW, 2~ms and three initial temperatures.}
+\end{figure}
+
+The laser of the lattice can give the pulses of the measurement in place of a second laser near the D2 line. A second beam at 1064~nm has one line 6.8~GHz from the lattice and the crossed linear polarization. With 30~mW of it in the core and a third of them in this line one sweep over the red sidebands moves 22~percent of the atoms in $n = 1$. Of those in $n = 0$ it moves fewer than 0.01~percent. A measurement with $10^{5}$ atoms then gives the share of the excited atoms within 7~percent. The same sweeps cool, slower than the other methods, and a microwave can replace them in a lattice of turned polarizations (\hyperref[chapters:45_lattice_light]{chapter 45}).
+
+\section{From a reading to a claim}\label{docs:measurement:from-a-reading-to-a-claim}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/43_claims/images/fig3_estimators.pdf}
+  \caption{\pagefig{5}{fig:docs:measurement:5}\textbf{The bias and the spread of five estimators} in 64 simulated apparatus with unknown properties. Each small symbol is one apparatus. The large symbols are medians, with bars that hold 68~percent.}
+\end{figure}
+
+A second measurement lowers the lattice within 2~ms, so that each axial level becomes a range of velocities. Swept Raman pulses count the atoms in two of these ranges. A known step of the lattice before it excites a known share of the atoms and calibrates the counts. This estimator and the train lie within 3~percent of the true share of excited atoms, without a factor from a model. The ratio of the sidebands reads 10 to 14~percent too low.
+
+With $10^{5}$ atoms both measurements together give this share for the design to build now within 3~percent, and one of 0.0020 within 24~percent. \hyperref[chapters:43_claims]{Chapter 43} also gives the order of the runs against drifts. For each claim of the experiment it states the number of atoms that it needs and the result that would refute it.
+
+\subsection{Selective loss and the axial occupation}\label{docs:measurement:selective-loss-and-the-axial-occupation}
+
+The loss of hot atoms lowers $\langle n\rangle$ of the atoms that remain, without any cooling. Let $f$ be the fraction of the initial sample that is lost. If the remaining atoms keep their axial levels, the population of the ground level obeys
+\begin{equation}
+(1 - f) P_{0,\mathrm{final}} \leq P_{0,\mathrm{initial}}.
+\pageeq{1}{eq:docs:measurement:1}
+\end{equation}
+
+The lowest $\langle n\rangle$ that loss alone can leave follows from the measured initial distribution. The atoms are kept from the lowest level up until they make up the fraction 1 $-$ $f$, the last level in part. A measured $\langle n\rangle$ below their mean cannot come from the loss alone. Both counts use the same initial sample and both hyperfine levels. The detection efficiency is checked with the cooling light off. The sideband reading is first corrected for the coupling across the core and for the selection of the internal state (\hyperref[chapters:15_raman_thermometry]{Raman thermometry}). The uncertainties of the initial distribution and of $f$ enter the bound.
+
+\section{Calibrations}\label{docs:measurement:calibrations}
+
+Each prediction of the study depends on settings that an experiment calibrates. Six measurements test the model.
+
+\subsection{Guided mode}\label{docs:measurement:guided-mode}
+
+The model assumes $w = 19$~$\mu m$. The axial trap frequency by motional sideband spectroscopy tests the depth of the lattice and $\omega_z$, at two lattice powers and at two launch settings. Near-field images of both beams show the size and the centering of the mode. A change of $\omega_z$ at equal delivered power tells the possible modes apart. A part of the light in the LP$_{02}$ mode spreads $\omega_z$ beyond its value on the axis, so that the outer edge of the blue sideband measures it (\hyperref[chapters:19_guided_mode:tests-of-the-second-mode]{chapter 19}).
+
+\subsection{Polarization purity}\label{docs:measurement:polarization-purity}
+
+The atoms read the polarization of each beam inside the fiber. Weak light of the returned beam on $F = 2 \to F' = 2$, without a repumper, keeps in $F = 2$ only the atoms that it pumps into $|2,+2\rangle$. A $\sigma^{-}$ share $\varepsilon$ of its power excites $|2,+2\rangle \to |2',+1\rangle$, from where half of the decays end in $F = 1$. Let $\gamma$ be the rate at which these atoms leave $F = 2$, and $\gamma_{0}$ the rate at which they start to leave it once the polarization is turned to $\sigma^{-}$:
+\begin{equation*}
+\varepsilon = 0.68 \frac{\gamma}{\gamma_0}, \qquad X = -10\log_{10}\varepsilon \text{ dB}
+\end{equation*}
+
+The factor accounts for the atoms that fall back into $F = 2$. It holds on both lines, since $\sigma^{+}$ light drives $|2,+2\rangle$ only to $|3',+3\rangle$, which returns every atom. The forward beam is tested in the same way with $|2,-2\rangle$. \hyperref[chapters:14_polarization:every-configuration-at-the-same-purity]{Chapter 14} gives the extinction ratio $X$ that each design needs.
+
+\subsection{Two-photon detuning and powers}\label{docs:measurement:two-photon-detuning-and-powers}
+
+The frequencies of the modulators and the powers in the fiber are calibrated independently. A scan of the two-photon detuning at fixed powers, with $\langle n\rangle$ read before and after the cooling, then shows whether the optimum is that of the narrow resonance or the effect of a power drift. \hyperref[chapters:24_tolerances:finding-the-settings]{Chapter 24} finds the settings from errors in every knob with scans of the laser power and of the first drive of the EOM.
+
+\subsection{Axial field}\label{docs:measurement:axial-field}
+
+The microwave line $|1,-1\rangle \to |2,-1\rangle$ moves by $-1.40$~MHz/$G$ and calibrates the field. Its noise is recorded over the 10~ms of cooling and between calibrations. At fixed laser frequencies $\langle n\rangle$ doubles for a quasi-static noise of 25~mG rms along the fiber, which sets the shielding that the optimum near zero field needs.
+
+\subsection{Axial state and survival}\label{docs:measurement:axial-state-and-survival}
+
+The ratio of the Raman sidebands gives $\langle n\rangle$ with a factor from a model (\hyperref[chapters:15_raman_thermometry]{Raman thermometry}). Two further measurements need no factor. A train of pulses counts every atom above the ground level (\hyperref[chapters:35_repeated_pulses]{chapter 35}). The velocities after a slow lowering of the lattice give the same share, calibrated by a known step of the lattice (\hyperref[chapters:43_claims:a-known-step-of-the-lattice]{chapter 43}). The number of surviving atoms shows how much of an apparent cooling could come from the loss of hot atoms.
+
+\subsection{Radial extent of the cloud}\label{docs:measurement:radial-extent-of-the-cloud}
+
+The radial temperature after the transport and the number of atoms in the fiber decide which part of the cloud the prediction for one atom on the axis describes.
+
+\section{Low-field and high-field operating points}\label{docs:measurement:low-field-and-high-field-operating-points}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/07_f1_interference/images/fig8_two_optima.pdf}
+  \caption{\pagefig{6}{fig:docs:measurement:6}\textbf{The two optima of the field, for one atom on the axis} (\hyperref[chapters:07_f1_interference:high-field-optimum]{chapter 7}). (a, b) $\langle n\rangle$ and the population outside the clock pair after 10~ms against the axial field. (c) $\langle n\rangle$ against time at each optimum. (d) The populations of the leak sublevels. (e, f) $\langle n\rangle$ against the powers and the two-photon detuning.}
+\end{figure}
+
+The magnetic field along the fiber has two optima. The choice between them is one of engineering (\hyperref[docs:design:two-field-configurations]{Design choices}). Two thirds of the photons that the clock pair scatters leave the atom outside it, uncooled. Near zero field (52 to 59~mG) a second $\Lambda$ system cools these atoms where they land, and $\langle n\rangle$ is lowest. At this optimum a quasi-static field noise of 14~mG rms in each of the three directions doubles $\langle n\rangle$ at fixed laser frequencies.
+
+At +30.0~G the Zeeman energy $\mu_B$ $B$ equals the detuning $\hbar \Delta$ of the probe and the control, and the cooling light itself returns the atoms to the clock pair (\hyperref[theory:magnetic_field:t23-the-optimum-at-high-field]{why}). $\langle n\rangle$ is then $8.2\times10^{-3}$, 1.58 times higher, and it rises by 10~percent when the field moves by 0.6~G. The high field is the better choice when the quasi-static field noise exceeds about 12~mG rms in each of the three directions.
+
+These values hold for one atom on the axis. In the moving cloud $\langle n\rangle$ at high field is 1.8 times higher, so that the low field stays the better choice up to a larger noise. An error of 20~mG along the fiber changes $\langle n\rangle$ of the cloud near zero field by at most 12~percent (\hyperref[chapters:11_d2_line:tolerance-to-the-field]{chapter 11}). A pump on $|1,0\rangle$ and $|1,+1\rangle$ removes the choice. The cloud then cools at the clock field, to $\langle n\rangle$ = (2.2 $\pm$ 0.1) $\times$ $10^{-2}$, where a noise of tens of milligauss does not matter (\hyperref[chapters:12_pump_laser:the-magnetic-field]{chapter 12}).

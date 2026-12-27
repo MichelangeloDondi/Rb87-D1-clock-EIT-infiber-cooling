@@ -1,7 +1,7 @@
 # 24. Tolerances and tuning
 
 <!-- begin nav -->
-[← 23. The atomic density](../23_density/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [25. Lattice in the LP₀₂ mode →](../25_lp02_lattice/README.md)
+[← 23. The atomic density](../23_density/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [25. Lattice in the LP₀₂ mode →](../25_lp02_lattice/README.md)
 <!-- end nav -->
 
 The chapters before set every tone relative to the lines of the atom, as if the laboratory knew them. This chapter turns the two designs of the D2 line into the knobs of a laboratory. It asks how far each knob may err and how a laboratory finds the settings. It then asks how far ⟨n⟩ spreads over the properties of the apparatus that are not measured yet.

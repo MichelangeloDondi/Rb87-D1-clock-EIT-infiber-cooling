@@ -1,0 +1,116 @@
+% written by tools/latex.py from chapters/34_cooling_channels/APPENDIX.md
+
+\pageappendix{chapters:34_cooling_channels_appendix}
+
+\section{A frame for a third coherent tone}\label{chapters:34_cooling_channels_appendix:a-a-frame-for-a-third-coherent-tone}
+
+The control, the probe and one further tone drive the atom coherently. The master equation has constant coefficients if every ground sublevel $m$ turns by a phase that is linear in $m$. Let the further tone of frequency $f'$ and polarization $q'$ drive the ground level on which the probe or the control has the frequency $f$ and the polarization $q$. The sublevels then have to turn by
+\begin{equation}
+a = \frac{f' - f}{q' - q}
+\pageeq{A34.1}{eq:A34.1}
+\end{equation}
+
+\noindent for each unit of $m$. Any frequency of one further tone fits this condition. A second one is static at the single frequency that gives the same a. For two further controls the search therefore varies the frequency of one of them.
+
+\texttt{core/\allowbreak{}test\_\allowbreak{}free.\allowbreak{}py} compares the static generator with the master equation in which the further tone turns in time. The populations agree within $10^{-10}$ for a second control and for a second probe.
+
+\section{The narrow resonance across the core}\label{chapters:34_cooling_channels_appendix:b-the-narrow-resonance-across-the-core}
+
+At the distance $r$ from the axis every beam has the share $p(r)$ of its intensity on the axis, and the lattice has the depth pU. Three things then change for the clock pair.
+
+The control shifts $|2,+1\rangle$ through $|2',0\rangle$ by $\delta_c$ on the axis, close to $\Omega^{2}/4\Delta$. The intensity falls with $p$. The lattice shifts the line by $\delta_L$ on the axis and by $p \delta_L$ at $r$, so that the detuning grows to $\Delta + \delta_L$(1 $-$ $p$). Both together give the first term of Eq.~\eqref{eq:34.1}.
+
+The other couplings shift $|1,-1\rangle$ and $|2,+1\rangle$ as well. $S$ is the shift of $|1,-1\rangle$ less that of $|2,+1\rangle$ by them on the axis, and the tones are set for it there. At $r$ these shifts have fallen to pS. The difference S(1 $-$ $p$) moves the narrow resonance up against tones that keep their frequency.
+
+The tones stand $\delta_{\mathrm{eff}}$ from the two-photon resonance of the shifted pair on the axis, which gives the last term. For $p$ $\to$ 1 the formula returns $\delta_c - \delta_{\mathrm{eff}}$. For small 1 $-$ $p$ its slope in $p$ is $\delta_c$(1 + $\delta_L/\Delta$) $-$ $S$, against $\omega_z$/2 of the red sideband.
+
+The shifts of the other couplings also change a little with the detuning, which the formula leaves out. From the axis to 14~$\mu m$ it lies within 7~kHz of the maximum of the computed spectrum of a weak probe on the D2 line, and within 1~kHz on the D1 line.
+
+In the light of the D2 line $\delta_c/2\pi$ is 330~kHz, S/$2\pi$ 184~kHz and $\delta_L/\Delta$ 0.47. The D1 line has 369~kHz, $-35$~kHz and 0.51.
+
+\section{The shifting tone}\label{chapters:34_cooling_channels_appendix:c-the-shifting-tone}
+
+A tone couples a ground sublevel $g$ to the excited sublevels $e$ with the Rabi frequencies $\Omega_{\mathrm{eg}}$ at the detunings $D_{\mathrm{eg}}$. Far from every transition it moves $g$ by
+\begin{equation}
+\delta_g = \sum_e \frac{\Omega_{eg}^2 D_{eg}}{\Gamma^2 + 2 \Omega_{eg}^2 + 4 D_{eg}^2} \simeq \sum_e \frac{\Omega_{eg}^2}{4 D_{eg}}
+\pageeq{A34.2}{eq:A34.2}
+\end{equation}
+
+Below the lines the shift is negative. The transitions of $F = 1$ lie 6.8~GHz above those of $F = 2$. The detuning of the tone from them is 12.7 times larger, and its shift of $|1,-1\rangle$ is smaller by about this factor. The difference of the two shifts adds 235~kHz to $S$ on the axis. At $r$ it falls as $p(r)$, like the other parts of $S$.
+
+The tone also scatters photons, at the rate $\Gamma \delta_g/D$ for each sublevel. An atom in $|1,-1\rangle$ scatters 1.2 of them in 10~ms and one in $|2,+1\rangle$ about 16 per millisecond. The dark state holds less than one percent of $|2,+1\rangle$. Closer to the lines the tone needs less power and scatters more. The estimate therefore has a flat minimum. With every other setting searched at each detuning it stays within a tenth of its lowest value between 0.3 and 1.6~GHz below the lines, so that the laboratory can take the modulator that it has.
+
+The rates and the light shifts of the tone enter the model like those of the pump and the repumper. Its beat notes with the other tones lie more than 0.6~GHz from the Raman transitions within $F = 2$ and between the two ground levels. The tone has to come without a partner at the frequency of the probe. Together with a partner on two-photon resonance it would share the dark state, which such a pair does not shift.
+
+\section{Cooling light wider than the lattice}\label{chapters:34_cooling_channels_appendix:d-cooling-light-wider-than-the-lattice}
+
+In free space the beams of the cooling light can be much wider than those of the lattice. Their intensity is then the same at every distance from the axis, and only the lattice changes along an orbit. The shifts of the other couplings stay as on the axis. The narrow resonance lies at
+\begin{equation}
+x(r) = \frac{\delta_c}{1 + (\delta_L / \Delta) (1 - p)} - \delta_\mathrm{eff}
+\pageeq{A34.3}{eq:A34.3}
+\end{equation}
+
+\noindent and meets the red sideband on the axis and where $p = p_e$ for
+\begin{equation}
+\Delta = \delta_L \left( 1 + \sqrt{p_e} \right) \left( \sqrt{p_e} + d \right), \qquad d = \frac{\delta_\mathrm{eff}}{\omega_z}.
+\pageeq{A34.4}{eq:A34.4}
+\end{equation}
+
+With $d = 0$ this detuning is the light shift of the line by the lattice for the cloud of the study, and twice this shift for a cloud close to the axis. A pair without any further shift then cools across the whole lattice.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/34_cooling_channels/images/figA1_wide.pdf}
+  \caption{\pagefig{A34.1}{fig:A34.1}\textbf{Cooling light wider than the lattice.} (a) The estimate of the clock pair against the detuning of the control, in the light of the guided mode (dashed) and in light of uniform intensity (solid). Every other setting is searched at each point. The band reaches from the detuning of Eq.~\eqref{eq:A34.4} for this cloud to twice the light shift of the line, both with $d = 0$. (b) The narrow resonance on the D1 line at the best detuning in both lights, from Eqs.~\eqref{eq:34.1} and \eqref{eq:A34.3} (lines) and from the computed spectrum (symbols), with the red sideband (gray).}
+\end{figure}
+
+The lattice of the study shifts the D1 line by 31~MHz. In wide light the estimate is lowest at 45~MHz, and moving clouds end at 0.0033. In guided light they end at 0.015. Equation (A34.3) gives the resonance within 1~kHz of the computed spectrum (Fig.~\ref{fig:A34.1}$b$).
+
+The gain has two parts. The lowest estimate falls from 0.011 in guided light to 0.0055 in wide light when the lattice leaves the D1 line unshifted. The light shift of the control then stays constant along an orbit. With the shift of the line, which moves the narrow resonance along with the sideband, it falls to 0.0023. On the D2 line the two values are 0.0095 and 0.011, since the level $F' = 3$ already makes the resonance follow in guided light.
+
+\section{The settings}\label{chapters:34_cooling_channels_appendix:e-the-settings}
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{34.1}{tab:34.1}\textbf{The settings of the clouds with a second probe,} in pure light and a steady field, from 200/30~$\mu K$.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Setting & D1, cooled in $|1,-1\rangle$ & D1, cooled in $|1,+1\rangle$ & D2, cooled in $|1,-1\rangle$ & D2, cooled in $|1,+1\rangle$ \\
+\midrule
+magnetic field $B$ & 38.5~G & $-50.0$~G & 14.8~G & $-30.6$~G \\
+detuning of the pair $\Delta/2\pi$ & 103~MHz & 65~MHz & 36~MHz & 50~MHz \\
+probe ratio $\Omega_p/\Omega_c$ & 0.060 & 0.087 & 0.011 & 0.064 \\
+offset of the narrow resonance $\varepsilon/2\pi$ & $-10$~kHz & +52~kHz & +267~kHz & +54~kHz \\
+two-photon detuning $\delta_{\mathrm{eff}}/2\pi$ & $-25$~kHz & $-43$~kHz & $-11$~kHz & +37~kHz \\
+detuning of the pump & $-6$~MHz & $-6$~MHz & $-6$~MHz & $-56$~MHz \\
+its reduced Rabi frequency & 1.2~MHz & 1.3~MHz & 0.5~MHz & 0.2~MHz \\
+detuning of the repumper & +30~MHz & $-7$~MHz & $-27$~MHz & $-14$~MHz \\
+its reduced Rabi frequency & 0.8~MHz & 0.9~MHz & 4.1~MHz & 2.8~MHz \\
+ratio of the second probe & 0.065 & 0.059 & 0.060 & 0.006 \\
+two-photon detuning of the second pair & $-75$~kHz & $-28$~kHz & +36~kHz & $-33$~kHz \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{34.2}{tab:34.2}\textbf{The settings of the clock pair of the D1 line without and with the shifting tone.} One atom in a site from 200/30~$\mu K$, in pure light and a steady field.}
+\begin{tabularx}{\linewidth}{Xll}
+\toprule
+Setting & without the tone & with the tone \\
+\midrule
+magnetic field $B$ & 21.8~G & 34.5~G \\
+detuning of the pair $\Delta/2\pi$ & 60~MHz & 78~MHz \\
+probe ratio $\Omega_p/\Omega_c$ & 0.138 & 0.070 \\
+offset of the narrow resonance $\varepsilon/2\pi$ & +59~kHz & +70~kHz \\
+two-photon detuning $\delta_{\mathrm{eff}}/2\pi$ & $-22$~kHz & +49~kHz \\
+detuning of the pump & $-6$~MHz & $-4$~MHz \\
+its reduced Rabi frequency & 2.5~MHz & 2.0~MHz \\
+detuning of the repumper & +13~MHz & +28~MHz \\
+its reduced Rabi frequency & 1.0~MHz & 2.4~MHz \\
+detuning of the shifting tone & none & $-0.58$~GHz \\
+its reduced Rabi frequency & none & 41~MHz \\
+\bottomrule
+\end{tabularx}
+\end{table}

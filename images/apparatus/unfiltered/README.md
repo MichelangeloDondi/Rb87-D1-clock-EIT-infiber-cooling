@@ -9,15 +9,15 @@ Left, each image as recorded. Right, the same image after the fringe filter of [
 - The width of each band.
 - The settings that repeat the filtering exactly.
 
-These are the two images of Fig. 9 of [The apparatus and the guided mode](../../../docs/APPARATUS.md#guided-mode-imaging).
+These are the two images of Fig. 3 of [The apparatus and the guided mode](../../../docs/APPARATUS.md#guided-mode-imaging).
 
 <p><img src="guided_mode_in_core.png" alt="Before the fringe filter" width="45%"> <img src="../guided_mode_in_core.png" alt="After the fringe filter" width="45%"></p>
 
-*__Fig. 14, top. 1064 nm light guided in the hollow core, with the kagome region lit around it__, in the false colors of the camera. This image is Fig. 14a of the README.*
+*__Fig. 3, top. 1064 nm light guided in the hollow core, with the kagome region lit around it__, in the false colors of the camera. This image is Fig. 2a of [the apparatus](../../../docs/APPARATUS.md#the-guided-mode).*
 
 <p><img src="guided_mode_closeup.jpg" alt="Before the fringe filter" width="45%"> <img src="../guided_mode_closeup.jpg" alt="After the fringe filter" width="45%"></p>
 
-*__Fig. 14, bottom. A closer image of the guided light.__*
+*__Fig. 3, bottom. A closer image of the guided light.__*
 
 ## The face of the test fiber
 
@@ -30,6 +30,6 @@ These are the two images of Fig. 9 of [The apparatus and the guided mode](../../
 | 3 | The uneven illumination by the LED is divided out. A plane is fitted to the logarithm of the image beyond the core, where the LED alone lights the face. It changes the brightness by a factor of 0.75 to 1.37 across the frame and by 1 at the center of the core. The brightness of the walls then varies by 13 percent across the frame, against 23 percent before |
 | 4 | A linear contrast stretch maps the 0.5th and the 99.9th percentiles of the result to black and white |
 
-No step retouches the image. The dust specks, their rings and the scratches stay. The scale is 9.50 pixels per µm to within 2.5 percent. The scale and the center of the core are in [`../calibration.json`](../calibration.json). They come from the circle through the six nearest apices of the core, 49 µm across. The processed image is Fig. 13b of [The apparatus and the guided mode](../../../docs/APPARATUS.md#independent-imaging-of-the-test-fiber). Over the widest crop centered on the core and in false colors, it is Fig. 12b of the README.
+No step retouches the image. The dust specks, their rings and the scratches stay. The scale is 9.50 pixels per µm to within 2.5 percent. The scale and the center of the core are in [`../calibration.json`](../calibration.json). They come from the circle through the six nearest apices of the core, 49 µm across. The processed image is Fig. 5b of [The apparatus and the guided mode](../../../docs/APPARATUS.md#independent-imaging-of-the-test-fiber). Over the widest crop centered on the core and in false colors, it is Fig. 2b of the same page.
 
 <p><img src="test_fiber_core_flir.png" alt="The face of the test fiber as recorded" width="45%"> <img src="../test_fiber_core_flir.png" alt="The face of the test fiber after processing" width="45%"></p>

@@ -1,7 +1,7 @@
 # 20. Loading and transport
 
 <!-- begin nav -->
-[← 19. Light in two guided modes](../19_guided_mode/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [21. The anti-trapped excited state →](../21_anti_trapping/README.md)
+[← 19. Light in two guided modes](../19_guided_mode/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [21. The anti-trapped excited state →](../21_anti_trapping/README.md)
 <!-- end nav -->
 
 The chapters before start from a thermal cloud in the core at an assumed temperature. This chapter follows the atoms from the molasses into the fiber as classical trajectories. It computes how many atoms the lattice captures and carries past the tip, and at which temperatures they arrive. The clouds then cool from these atoms.

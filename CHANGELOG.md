@@ -2,6 +2,22 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.7.0
+
+The repository has a shorter first page, a page that tests the simulation, a guide to its extension and the whole text as LaTeX.
+
+![The values of second calculations against those of the study, and the model over the measured values of eight published quantities](images/tests.png)
+
+*Every value that a second program computed against that of the study, and the model over eight published measurements.*
+
+`simulate.py` cools a cloud for one configuration under conditions of choice within a minute or two and sets ⟨n⟩ beside the value of the study. `minimal.py` solves the three-level atom of chapter 1 with NumPy alone and gives the same stationary value, 8.4 × 10⁻⁵. `sources.py` names the file and the command behind every computed number of a page. [Testing the simulation](docs/TESTING.md) explains the three programs. It gathers the second calculations and the published experiments. [The model](docs/MODEL.md) states every equation on one page, with its chapter and its function.
+
+The folder [`latex/`](latex/README.md) holds the theory, the chapters with their derivations and the pages of `docs/` as LaTeX, with vector figures and one list of references.
+
+The chapters keep their folders and are grouped by eight themes on [their map](chapters/README.md). [Open questions](docs/OPEN_QUESTIONS.md) replaces the pages of the planned chapters. [The measurement](docs/MEASUREMENT.md) now holds the page on thermometry, [the limitations](docs/LIMITATIONS.md) that on the approximations and the map of the chapters that on their optima.
+
+Chapter 44 adds estimates of the clock pair of the D1 line with two further tones at once. The searches combine a second probe, a second and a third control and the tone that shifts the two sublevels. This tone alone stays the best addition. Chapter 45 adds the modulator of the second beam. Its index sets the share of the carrier, and a modulator in a lattice beam drives the sidebands only when the two beams of the lattice differ in the phase of their sidebands.
+
 ## 2.6.0
 
 Chapter 45 takes the Raman pulses of the measurement from the light of the lattice. A second beam at 1064 nm, with one line 6.8 GHz from the lattice and polarized across it, joins the two hyperfine levels. One slow sweep over the red sidebands counts the atoms above the axial ground level. The chapter gives the power, the errors of the frequency and the number of atoms that the reading needs, and the cooling by the same sweeps. A microwave can take the place of the beam when the linear polarizations of the two lattice beams differ.
@@ -93,7 +109,7 @@ With optimized light a deeper lattice cools as well or better, except for the cl
 
 ![The mean axial occupation of the schemes against the depth and the wavelength of the lattice, with the light optimized in each lattice and with the light held](images/depth.png)
 
-*The schemes in lattices of other depths and wavelengths, with the light optimized in each lattice (thick) and held as at 0.54 mK (thin). The [first page](README.md#the-depth-of-the-lattice) describes the figure.*
+*The schemes in lattices of other depths and wavelengths, with the light optimized in each lattice (thick) and held as at 0.54 mK (thin). [The results](docs/RESULTS.md#the-lattice-and-the-number-of-atoms) describe the figure.*
 
 Chapter 34 corrects the reason for the wide range of the D2 line. Two thirds of the light shift through F′ = 3 come from the F = 2 repumper, and one third from the control. The narrow resonance, now taken from the computed spectrum, stays within two thirds of its width of the red sideband on the D2 line.
 

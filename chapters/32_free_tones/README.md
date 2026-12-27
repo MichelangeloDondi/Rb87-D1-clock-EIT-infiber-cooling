@@ -1,7 +1,7 @@
 # 32. Light with free tones
 
 <!-- begin nav -->
-[← 31. ⁸⁵Rb in the same lattice](../31_rubidium85/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [33. Light from acousto-optic modulators alone →](../33_aom_light/README.md)
+[← 31. ⁸⁵Rb in the same lattice](../31_rubidium85/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [33. Light from acousto-optic modulators alone →](../33_aom_light/README.md)
 <!-- end nav -->
 
 The designs of this study take their light from one laser with an electro-optic modulator (EOM) and a returned beam. The tones of this light share their distances and their power ratios, and the returned beam holds at most half of the power. This chapter gives every tone its own frequency, power and end of the fiber. Modulators that deflect each tone into a beam of its own can make such light.

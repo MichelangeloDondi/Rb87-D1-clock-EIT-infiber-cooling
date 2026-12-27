@@ -1,0 +1,58 @@
+% written by tools/latex.py from chapters/20_transport/APPENDIX.md
+
+\pageappendix{chapters:20_transport_appendix}
+
+\section{The adiabatic compression}\label{chapters:20_transport_appendix:a-the-adiabatic-compression}
+
+A lattice site at the height $h$ has the depth $D$ of the beams there. Their radius is $w(h) = w_{0}$(1 + $h^{2}/z_R^{2}$)\textasciicircum{}(1/2), so that $D$ falls as 1/$w^{2}$. In a harmonic site the axial frequency is proportional to $\surd D$ and the radial one to $\surd D/w$. A slow change of the site keeps the ratio of the energy to the frequency of each motion. Atoms that stay bound therefore arrive in the core at
+\begin{equation}
+\frac{T_r(0)}{T_r(h)} = \left[\frac{w(h)}{w_0}\right]^2, \qquad \frac{T_z(0)}{T_z(h)} = \frac{w(h)}{w_0}.
+\pageeq{A1}{eq:chapters:20_transport_appendix:A1}
+\end{equation}
+
+At 7~mm the beams are 6.6 times wider than at the tip and the lattice is 12~$\mu K$ deep. Eq.~\eqref{eq:chapters:20_transport_appendix:A1} takes atoms at 4~$\mu K$ there to 177~$\mu K$ across the fiber and 27~$\mu K$ along it. It assumes that the lattice holds every one of them. The energies of the captured atoms end at the edge of their sites instead. Their mean temperatures at the height of the molasses are 2.2~$\mu K$ across the beams and 2.4~$\mu K$ along them, below those of the molasses.
+
+\section{The conditions computed}\label{chapters:20_transport_appendix:b-the-conditions-computed}
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{20.1}{tab:20.1}The atoms captured per thousand of the molasses, the share of them that reaches the core, and their temperatures there. Every row after the first changes one condition of the design.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Condition & Captured ($10^{-3}$) & Carried (\%) & Across the fiber ($\mu K$) & Along the fiber ($\mu K$) \\
+\midrule
+design & 2.2 & 99 & 100 & 17 \\
+speed 0.05 m/$s$ & 2.2 & 98 & 105 & 17 \\
+speed 0.1 m/$s$ & 2.2 & 99 & 106 & 17 \\
+speed 0.3 m/$s$ & 2.2 & 99 & 104 & 17 \\
+acceleration 30 m/$s^{2}$ & 2.2 & 100 & 103 & 17 \\
+acceleration 300 m/$s^{2}$ & 2.2 & 96 & 99 & 17 \\
+acceleration 1,000 m/$s^{2}$ & 2.2 & 83 & 99 & 17 \\
+acceleration 10,000 m/$s^{2}$ & 2.2 & 1 & 32 & 33 \\
+0.25~W per beam & 1.0 & 96 & 58 & 10 \\
+1~W per beam & 4.0 & 99 & 158 & 26 \\
+2~W per beam & 6.1 & 100 & 182 & 30 \\
+molasses at 4~mm & 1.7 & 100 & 61 & 16 \\
+molasses at 5~mm & 2.0 & 100 & 76 & 18 \\
+molasses at 9~mm & 2.1 & 98 & 113 & 14 \\
+molasses at 2~$\mu K$ & 4.0 & 99 & 76 & 13 \\
+molasses at 8~$\mu K$ & 1.0 & 98 & 111 & 19 \\
+molasses at 16~$\mu K$ & 0.4 & 98 & 118 & 21 \\
+cooled along the lattice alone & 2.2 & 97 & 121 & 16 \\
+lattice after the molasses & 1.6 & 97 & 122 & 20 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{The heating by a reflection}\label{chapters:20_transport_appendix:c-the-heating-by-a-reflection}
+
+The reflected light and the beam that it comes from add the potential $- \tfrac{1}{2} D \rho$ cos(2kz + $\varphi$) to that of the moving lattice, with $D$ the depth of a site and $\varphi$ an arbitrary phase. An atom at the distance $z'$ from the bottom of its moving site feels the force
+\begin{equation}
+F = -D \rho k \sin(2\pi\Delta\nu t + \varphi) \qquad (kz' \ll 1).
+\pageeq{A2}{eq:chapters:20_transport_appendix:A2}
+\end{equation}
+
+When its frequency passes that of the oscillator with the rate $\beta$, such a force transfers the energy $\pi F_{0}^{2}$/4$m \beta$ on average over the phase, with $F_{0} = D \rho k$. The depth is $D = m \omega_z^{2}/2k^{2}$. The energy over $\hbar \omega_z$ is Eq.~\eqref{eq:20.2}.
+
+The reflected light also beats with the other beam, which has the same direction. This changes the depth of every site by the factor 1 + $\rho$ cos($2\pi \Delta \nu t + \varphi$). In the trajectories of Fig.~\ref{fig:20.3} this part alone loses no atoms (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/20_transport/VALIDATION.md\#b-the-trajectories}{validation}).

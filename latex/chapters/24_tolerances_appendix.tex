@@ -1,0 +1,80 @@
+% written by tools/latex.py from chapters/24_tolerances/APPENDIX.md
+
+\pageappendix{chapters:24_tolerances_appendix}
+
+\section{The tones and their knobs}\label{chapters:24_tolerances_appendix:a-the-tones-and-their-knobs}
+
+The settings of a design fix the frequency and the power of every tone at the atoms. From them follow the frequencies $f_{1}$ and $f_{2}$ of the two drives, their depths of modulation $\beta_{1}$ and $\beta_{2}$ and the field amplitude $E_{0}$ of the laser. Table~24.1 lists what an error of each knob does to the tones.
+
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+Knob & Tones that move & How \\
+\midrule
+laser frequency $\nu_L$ & all & by the same frequency \\
+laser power $P$ & all & their powers in proportion to $P$ \\
+first drive, frequency $f_{1}$ & probe and $F = 1$ repumper & by the same frequency \\
+first drive, power $P_{1}$ & the same two, and less the carriers & $\beta_{1}^{2}$ in proportion to $P_{1}$, powers $J_{1}^{2}$($\beta_{1}$) and $J_{0}^{2}$($\beta_{1}$) \\
+second drive, frequency $f_{2}$ & dark-state pump & by the same frequency \\
+second drive, power $P_{2}$ & the same tone, and less the carriers & $\beta_{2}^{2}$ in proportion to $P_{2}$ \\
+field along the fiber $B$ & none & the sublevels move instead \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+For the clock pair every line of the EOM above $10^{-6}$ of the power is kept, as in \hyperref[chapters:13_second_drive]{chapter 13}. For the stretched pair the second drive is weak, and its line is followed alone.
+
+\section{The scans}\label{chapters:24_tolerances_appendix:b-the-scans}
+
+Each scan takes five values of one knob around its present one, two on either side. A parabola through ln$\langle n\rangle$ gives the next value. If it has no minimum within the scan, the lowest of the five points gives it. The other knobs keep their errors meanwhile. The first scans of the laser power and of the first drive have steps of 10~percent and 12~kHz, and the second ones half of that. The scan of the second drive has steps of 4~MHz, that of the power of the first drive 20~percent and that of the laser frequency 2~MHz.
+
+\section{The apparatus}\label{chapters:24_tolerances_appendix:c-the-apparatus}
+
+The draws of the apparatus come from a scrambled Sobol sequence, which fills the ranges more evenly than independent random numbers. The ranges of Table~\ref{tab:24.2} are assumptions, wide enough to hold what the laboratory may find.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{24.2}{tab:24.2}The ranges of the apparatus. The normal distributions have the standard deviation that the table gives, and the others are uniform.}
+\begin{tabularx}{\linewidth}{XXl}
+\toprule
+Property & Unknown apparatus & Better coupling \\
+\midrule
+returned fraction $R$, uniform in its logarithm & 0.08 to 0.5 & 0.35 to 0.5 \\
+extinction ratio of both beams, with ellipses at any angle & 18 to 35~dB & 25 to 35~dB \\
+share of LP$_{02}$ in every beam & 0 to 3~percent & 0 to 0.3~percent \\
+power of the lattice, normal & 0.5~W $\pm$ 8~percent & the same \\
+radius of the mode & 18.2 to 19.8~$\mu m$ & the same \\
+radial temperature at the start, with 0.17 of it along the fiber & 100 to 200~$\mu K$ & the same \\
+error of the field, normal & $\pm$ 50~mG for the clock pair and $\pm$ 5~mG for the stretched pair & the same \\
+partners in a site & 0 to 5 & the same \\
+power of the cooling light at the atoms, normal & $\pm$ 10~percent & the same \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each apparatus is followed twice. First the light is that of the design, set in the lattice of the study. Then the tones are set again to the lines and to the axial frequency of this apparatus, with its power and its returned fraction known. The first half of the draws is made again for a better coupling into the fiber, with the tones set again. A centered beam of the right radius leaves less than 0.3~percent of the light in LP$_{02}$ (\hyperref[chapters:19_guided_mode]{chapter 19}).
+
+\section{The fit to the apparatus}\label{chapters:24_tolerances_appendix:d-the-fit-to-the-apparatus}
+
+The coefficients of Eq.~\eqref{eq:24.3} come from a least-squares fit of ln$\langle n\rangle$ to all the clouds whose tones are set again. The stretched pair has the further term $c_B$ $B^{2}$, with $B$ the error of the field in units of 10~mG.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{24.3}{tab:24.3}The coefficients of Eq.~\eqref{eq:24.3} for the two designs of the D2 line.}
+\begin{tabularx}{\linewidth}{Xll}
+\toprule
+Coefficient & clock pair & stretched pair \\
+\midrule
+$n_{0}$ & 0.023 & 0.010 \\
+$c_R$ & +0.67 & $-0.10$ \\
+$c_s$, per percent in LP$_{02}$ & +0.26 & +0.34 \\
+$c_p$, per partner & +0.12 & +0.23 \\
+$c_{\varepsilon}$, per percent of the wrong polarization & +0.20 & +0.34 \\
+$c_T$ & +0.24 & +0.00 \\
+$c_B$ & none & +0.49 \\
+rms of the fit & 15~percent & 26~percent \\
+\bottomrule
+\end{tabularx}
+\end{table}

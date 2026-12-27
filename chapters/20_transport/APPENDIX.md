@@ -1,7 +1,7 @@
 # Appendix 20. Loading and transport
 
 <!-- begin nav -->
-[← 19. Light in two guided modes](../19_guided_mode/README.md) · [20. Loading and transport](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [21. The anti-trapped excited state →](../21_anti_trapping/README.md)
+[← 19. Light in two guided modes](../19_guided_mode/README.md) · [20. Loading and transport](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [21. The anti-trapped excited state →](../21_anti_trapping/README.md)
 <!-- end nav -->
 
 ## A. The adiabatic compression

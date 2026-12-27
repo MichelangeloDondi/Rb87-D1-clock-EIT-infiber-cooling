@@ -1,7 +1,7 @@
 # Appendix 44. The resonances of a tripod
 
 <!-- begin nav -->
-[← 43. From a reading to a claim](../43_claims/README.md) · [44. Tripods and double EIT](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [45. Raman pulses with the light of the lattice →](../45_lattice_light/README.md)
+[← 43. From a reading to a claim](../43_claims/README.md) · [44. Tripods and double EIT](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [45. Raman pulses with the light of the lattice →](../45_lattice_light/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

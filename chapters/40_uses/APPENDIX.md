@@ -1,7 +1,7 @@
 # Appendix 40. The models of the uses
 
 <!-- begin nav -->
-[← 39. A lattice of circular light](../39_circular_lattice/README.md) · [40. Uses of the cooled cloud](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [41. The sequences of the experiment →](../41_sequences/README.md)
+[← 39. A lattice of circular light](../39_circular_lattice/README.md) · [40. Uses of the cooled cloud](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [41. The sequences of the experiment →](../41_sequences/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

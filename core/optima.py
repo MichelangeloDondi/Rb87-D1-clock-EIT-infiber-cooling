@@ -193,6 +193,19 @@ def cloud(units, key, name, y, k, dB=None, phase=0, error_mG=0.0, count=1100, to
     return keep.unit(units, key, [name, [float(q) for q in y], dB, phase, error_mG, count, k, tones, start, photons, levels(start), config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W, config.MODE_RADIUS_UM] + ([numerics] if numerics else []) + ([partners, kept] if partners else []), compute)
 
 
+def sample(pool, processes, name, y, dB=None, phase=0, error_mG=0.0, count=440, start="default", partners=0.0, nodes=28):
+    """the moving cloud of count atoms at the settings y, dealt among the processes of a pool: the summary of core.ensemble.evaluate, with the 28 radii of chapter 24 in place of 40, since each process computes the light at
+    every radius"""
+    from .collisions import Partners
+    p, x = point(name, y, dB, phase, error_mG)
+    if error_mG:
+        p.secular = False                                          # as in estimate()
+    if partners:
+        p.partners = Partners(partners, config.STARTS[start][0])
+    kept = max(levels(start), SHARED_LEVELS) if partners else levels(start)
+    return EN.evaluate(p, [x], count, "equal freedom 0", pool, state=home(name), start=start, numerics=dict(EN.FAST_TENSOR, nodes=nodes, batch=-(-count // processes), levels=kept))[0]
+
+
 def frozen(name, y, dB=None, phase=0):
     """the tones of the configuration in the lattice of this process, as numbers: their frequencies from the free atom, their powers and polarizations, and the further numbers of its settings, the field among them"""
     p, x = point(name, y, dB, phase)

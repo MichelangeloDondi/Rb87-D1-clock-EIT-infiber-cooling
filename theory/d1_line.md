@@ -1,7 +1,7 @@
 # Theory: The D1 line of ⁸⁷Rb
 
 <!-- begin nav -->
-[← Cooling rates, limit and dynamics](cooling_rates.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [Magnetic-field optimization →](magnetic_field.md)
+[← Cooling rates, limit and dynamics](cooling_rates.md) · [Theory](README.md) · [All chapters](../chapters/README.md) · [Index](../docs/INDEX.md) · [Magnetic-field optimization →](magnetic_field.md)
 <!-- end nav -->
 
 <!-- begin contents -->

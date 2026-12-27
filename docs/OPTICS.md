@@ -95,9 +95,9 @@ Without the pump and <!--v:op_field_text-->with the tones held, ⟨n⟩ after 10
 
 Impure polarizations raise ⟨n⟩ by a factor of <!--v:op_ext_present-->3.0<!--/v--> without the pump and of <!--v:op_ext_present_pump-->18<!--/v--> with it (Fig. 6). The σ⁺ part of the pump excites |1,−1⟩ through |1′,0⟩ on resonance, at <!--v:op_ext_pump_rate-->820<!--/v--> s⁻¹. The pump therefore needs a purer polarization than the other tones. Impure polarizations also raised the cooling limit of a trapped ion by about a factor of 3, through scattering from a fourth level [5]. The factors are estimates, since they omit the coherent coupling of the two polarizations of each tone. [Chapter 14](../chapters/14_polarization/README.md) computes both in the moving cloud, with the coherence of the two.
 
-## Open questions for the cloud
+## From the axis to the cloud
 
-Two planned chapters carry the rest of this page to the moving cloud. [The other sidebands of the EOM](planned/46_modulator_sidebands.md) adds the lines of the EOM with their phases. [Probe and control separated before the fiber](../chapters/32_free_tones/README.md) compares other ways to separate the two beams.
+The moving clouds from [chapter 13](../chapters/13_second_drive/README.md) on keep the further lines of the EOM as tones. [Chapter 32](../chapters/32_free_tones/README.md) separates the probe and the control before the fiber and compares other ways to do so.
 
 ## Reproduction
 

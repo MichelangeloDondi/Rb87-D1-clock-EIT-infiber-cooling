@@ -17,5 +17,8 @@
  "fig5_microwave": {
   "../results/microwave.json": "67612f13186cacc1927030ed8e3d88e0d323f5697a4efc4a1ff737f13a753b2b",
   "../results/turned.json": "232104c70aa02d88cadf18c266fe37825d0d2b9ecd0551146eb29bc1b80c79af"
+ },
+ "fig6_modulator": {
+  "../results/modulator.json": "fb093ee4a3f4692e9df73ec27a57f05e16f9a993ce7c95bd370a94c29272211c"
  }
 }

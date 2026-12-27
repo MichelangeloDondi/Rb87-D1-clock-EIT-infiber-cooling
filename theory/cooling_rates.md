@@ -1,7 +1,7 @@
 # Theory: Cooling rates, limit and dynamics
 
 <!-- begin nav -->
-[← The motion and its sidebands](motion.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [The D1 line of ⁸⁷Rb →](d1_line.md)
+[← The motion and its sidebands](motion.md) · [Theory](README.md) · [All chapters](../chapters/README.md) · [Index](../docs/INDEX.md) · [The D1 line of ⁸⁷Rb →](d1_line.md)
 <!-- end nav -->
 
 <!-- begin contents -->

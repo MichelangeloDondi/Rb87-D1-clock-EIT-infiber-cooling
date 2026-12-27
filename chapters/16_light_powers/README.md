@@ -1,7 +1,7 @@
 # 16. Returned light and lattice power
 
 <!-- begin nav -->
-[← 15. Raman thermometry](../15_raman_thermometry/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [17. A stretched pair in a tilted field →](../17_stretched_pair/README.md)
+[← 15. Raman thermometry](../15_raman_thermometry/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [17. A stretched pair in a tilted field →](../17_stretched_pair/README.md)
 <!-- end nav -->
 
 Two powers were held fixed in the chapters before. The fraction R = 0.5 of the forward light returns to the atoms, and each lattice beam carries P = 0.5 W in the fiber. Neither has been measured with atoms in the core. This chapter changes R by a factor of six and P by a factor of sixteen.

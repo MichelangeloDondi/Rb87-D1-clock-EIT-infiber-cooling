@@ -1,7 +1,7 @@
 # Appendix 36. The model of the Raman cooling
 
 <!-- begin nav -->
-[← 35. Raman thermometry by repeated pulses](../35_repeated_pulses/README.md) · [36. Raman sideband cooling of the same cloud](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [37. The best scheme for each condition →](../37_best_scheme/README.md)
+[← 35. Raman thermometry by repeated pulses](../35_repeated_pulses/README.md) · [36. Raman sideband cooling of the same cloud](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [37. The best scheme for each condition →](../37_best_scheme/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

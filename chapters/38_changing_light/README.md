@@ -1,7 +1,7 @@
 # 38. Light that changes during the cooling
 
 <!-- begin nav -->
-[← 37. The best scheme for each condition](../37_best_scheme/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [39. A lattice of circular light →](../39_circular_lattice/README.md)
+[← 37. The best scheme for each condition](../37_best_scheme/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [39. A lattice of circular light →](../39_circular_lattice/README.md)
 <!-- end nav -->
 
 The chapters before hold the light for the whole cooling. The modulators of [chapter 33](../33_aom_light/README.md) set the power and the frequency of each tone within a microsecond, so that both can also follow a program. This chapter asks how much such a program gains, in which light, and which knob has to move. It also gives the errors of the light that a servo has to remove.

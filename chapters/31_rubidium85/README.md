@@ -1,7 +1,7 @@
 # 31. ⁸⁵Rb in the same lattice
 
 <!-- begin nav -->
-[← 30. Raman thermometry in impure light](../30_thermometry_claims/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [32. Light with free tones →](../32_free_tones/README.md)
+[← 30. Raman thermometry in impure light](../30_thermometry_claims/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [32. Light with free tones →](../32_free_tones/README.md)
 <!-- end nav -->
 
 ⁸⁵Rb is the isotope of the Raman sideband cooling measured inside a hollow-core fiber [1]. This chapter cools it by EIT in the lattice of the study, with the same light tuned to its lines. It takes the pairs of sublevels that the other chapters use for ⁸⁷Rb and follows their moving clouds.

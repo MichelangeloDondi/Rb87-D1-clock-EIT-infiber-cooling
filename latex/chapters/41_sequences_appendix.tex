@@ -1,0 +1,78 @@
+% written by tools/latex.py from chapters/41_sequences/APPENDIX.md
+
+\pageappendix{chapters:41_sequences_appendix}
+
+\section{What the control system provides}\label{chapters:41_sequences_appendix:a-what-the-control-system-provides}
+
+A sequence uses at most 17 outputs. A field programmable gate array with direct digital synthesizers provides all of them. Its demands follow from the phases of Fig.~\ref{fig:41.1}.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{41.1}{tab:41.1}\textbf{The outputs and what they need.} The first column groups outputs of one kind.}
+\begin{tabularx}{\linewidth}{XXX}
+\toprule
+Outputs & Kind & Needs \\
+\midrule
+light of the trap and the molasses, cooling light, both lights of the counts, counter & switch & edges within 1~$\mu s$ \\
+two lattice beams & synthesizers near 110~MHz & a common clock, a difference up to 1.9~MHz that changes by 190~kHz per millisecond without a jump of the phase \\
+coils & current & settles to 0.1~percent of the field within the transport, to $2\times10^{-4}$ for the stretched pair \\
+two drives of the EOM, AOM of the returned light & synthesizers near 7.0, 6.6 and 0.1~GHz & constant frequencies on the common clock, a ramp of the first drive within 20~$\mu s$ \\
+Raman beams & amplitude and frequency & the Blackman shape in steps of 1~$\mu s$, a new frequency within 2~$\mu s$ with a continuous phase \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+One run with the train has 219 events, most of them in its 1.8~ms of pulses. A step of the program of \hyperref[chapters:38_changing_light]{chapter 38} changes four powers and four frequencies. Eight steps in 10~ms are enough for it (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/38_changing_light/VALIDATION.md\#b-the-number-of-intervals}{validation of chapter 38}).
+
+\section{The field that settles}\label{chapters:41_sequences_appendix:b-the-field-that-settles}
+
+The coordinates of the light stay fixed, and the field errs by $B$ exp($-$($t + t_w$)/$\tau_B$) at the time $t$ of the cooling, with $B$ the field of the pair and $t_w$ the wait. In each of eight intervals the error has its mean,
+\begin{equation}
+\delta B_{12} = B e^{-t_w/\tau_B} \frac{\tau_B}{t_2 - t_1}\left(e^{-t_1/\tau_B} - e^{-t_2/\tau_B}\right),
+\pageeq{A41.1}{eq:A41.1}
+\end{equation}
+
+\noindent in the estimate of \hyperref[chapters:32_free_tones_appendix:a-the-estimate]{chapter 32}. A real field also has slower parts, from currents in the chamber. Each part adds its own wait.
+
+\section{The simulated laboratories}\label{chapters:41_sequences_appendix:c-the-simulated-laboratories}
+
+Each laboratory starts with an error in every knob of its light, drawn from normal distributions with the widths of Table~\ref{tab:41.2}. It scans the power of the laser and the first drive of the EOM, twice each, over five values around its present setting. The steps are 10~percent and 12~kHz, then half as large. A parabola through ln$\langle n\rangle$ gives the new setting, as in \hyperref[chapters:24_tolerances:finding-the-settings]{chapter 24}.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\pagetab{41.2}{tab:41.2}\textbf{The errors at the start,} as rms values.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Laser frequency & Laser power & First drive & Second drive & Field \\
+\midrule
+2~MHz & 10~percent & 15~kHz, 20~percent of its power & 4~MHz, 40~percent of its power & 5~mG \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+At each value the laboratory counts the atoms of its runs. The train counts 94~percent of the atoms above the ground level and 0.6~percent of the others (\hyperref[chapters:35_repeated_pulses]{chapter 35}). The counts are binomial, with $10^{4}$ atoms in a run. This number is assumed. With fewer atoms the runs grow in proportion.
+
+\section{The polarization of the pulses}\label{chapters:41_sequences_appendix:d-the-polarization-of-the-pulses}
+
+Let $a \pm$ and $b \pm$ be the amplitudes of the $\sigma \pm$ components of the two beams, each normalized to one, and $P_a$ and $P_b$ their powers. Far below the D2 line the vector part of the polarizability joins the two hyperfine levels. The same part shifts $|1,-1\rangle$ and $|2,-1\rangle$ in opposite directions. For light along the field with one line in each beam the Rabi frequency and the light shift of the transition are
+\begin{equation}
+\Omega = \Omega_0 \left| a_+ b_+^* - a_- b_-^* \right|, \qquad \frac{|\delta_R|}{\Omega_0} = \frac{|P_a S_a + P_b S_b|}{\sqrt{3 P_a P_b}}, \qquad S_a = |a_+|^2 - |a_-|^2,
+\pageeq{A41.2}{eq:A41.2}
+\end{equation}
+
+\noindent with $S_b$ defined in the same way. The sum over every excited sublevel of both $D$ lines agrees with Eq.~\eqref{eq:A41.2} within 0.03 $\Omega_{0}$. This remainder is the difference of the scalar shifts of the two hyperfine levels. The other lines of the EOM add to the shift and leave $\Omega$ unchanged, so that two equal circular beams shift the transition by 1.9 $\Omega_{0}$ in Fig.~\ref{fig:41.5}$b$.
+
+\section{The Raman light of one modulated laser}\label{chapters:41_sequences_appendix:e-the-raman-light-of-one-modulated-laser}
+
+The forward beam holds the lines $k$ of the modulator with the amplitudes $J_k$($\beta$) at the frequencies $\nu_{0}$ + kf. The returned beam holds them with $\surd R$ $J_k$($\beta$) $e^{ik\theta}$ at $\nu_{0}$ + kf + $f_A$, where $\theta$ is the phase of its modulation at the atoms. With $f = \nu_{\mathrm{hfs}} - f_A$ the line $k$ + 1 of the returned beam stands the ground splitting above the line $k$ of the forward one. Every pair of this kind drives $|1,-1\rangle \to |2,-1\rangle$.
+
+Far below the excited levels all pairs have nearly the same detuning, and the two-photon Rabi frequency is that of two lasers of the same powers times
+\begin{equation}
+\sum_k J_k(\beta) J_{k+1}(\beta) e^{i(k+1)\theta} = e^{i(\theta + \pi)/2} J_1\left( 2 \beta \sin\frac{\theta}{2} \right),
+\pageeq{A41.3}{eq:A41.3}
+\end{equation}
+
+\noindent from the addition theorem of the Bessel functions. The largest value of $J_{1}$ is 0.58, which an index $\beta$ of 0.92 reaches at $\theta = \pi$. The phase $\theta = 4\pi$fL/$c$ grows with the distance $L$ between the atoms and the mirror. The pulse therefore repeats when $L$ changes by c/2f.
+
+The lines of both beams shift $|1,-1\rangle$ and $|2,-1\rangle$ by different amounts, since the detunings of the two sublevels differ by the ground splitting. The shift of the transition grows with the power like the Rabi frequency. Their ratio depends on the distance from the line and on $R$, and \texttt{core/\allowbreak{}one\_\allowbreak{}laser.\allowbreak{}py} sums it over every line and every excited sublevel of both $D$ lines.

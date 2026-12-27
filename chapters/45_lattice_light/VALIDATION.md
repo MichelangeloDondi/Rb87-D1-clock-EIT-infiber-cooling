@@ -1,7 +1,7 @@
 # Chapter 45 validation
 
 <!-- begin nav -->
-[← 44. Tripods and double EIT](../44_tripods/README.md) · [45. Raman pulses with the light of the lattice](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md)
+[← 44. Tripods and double EIT](../44_tripods/README.md) · [45. Raman pulses with the light of the lattice](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md)
 <!-- end nav -->
 
 <!-- begin contents -->
@@ -25,6 +25,8 @@ The atoms in n = 1 do not depend on the radii. Their share is 22.3, 22.4 and 22.
 For an atom at rest the steps of the pulse move the share of Landau and Zener within 0.1 percent.
 
 A second program follows an atom of two levels on classical orbits across the core. It shares only the starting points of the cloud with the first one. For 10 mW in 2 ms it finds <!--v:route_10-->22.9<!--/v--> percent of n = 1, against <!--v:known_10-->22.4<!--/v--> percent. For 20 and 100 mW in 1 ms it finds <!--v:route_20-->23.7<!--/v--> and <!--v:route_100-->49.4<!--/v--> percent, against <!--v:known_20-->23.1<!--/v--> and <!--v:known_100-->51.6<!--/v--> percent.
+
+With the modulator in a lattice beam at 90° (Fig. 45.6b) it finds <!--v:route_locked-->43.0<!--/v--> percent, against <!--v:known_locked-->43.7<!--/v--> percent.
 
 ## D. The turned lattice
 

@@ -10,6 +10,7 @@
     python run.py clouds     results/clouds.json   the moving clouds with their whole wave functions at the settings of the stage wide
     python run.py across     results/across.json   the rate of cooling at every distance from the axis, for the axial frequency there and for any other one
     python run.py field      results/field.json    the estimate against a steady error of the field, at the settings of the stage wide and of chapter 34, and against the frequency and the light shift of the second control
+    python run.py several    results/several.json  the lowest estimates with several further tones at once, from the best known settings and from random ones
     python run.py headline   results/headline.json <n> of the moving clouds with a second control on the D1 line, for the overview of the chapters
 
 RUN_WORKERS sets the number of processes (default 8). Every search is stored in units/ when it ends."""
@@ -340,13 +341,57 @@ def field():
     print("the second control elsewhere:", np.round(moved, 4).tolist(), "and weaker or stronger:", np.round(weaker, 4).tolist(), flush=True)
 
 
+SEVERAL = dict(KINDS, **{"both controls": F.clock(2, ("upper", "lower"))})
+SEVERAL.update({k + " and shift": F.shifted(v) for k, v in list(SEVERAL.items())})
+SEARCHED = {"one": (3, 5), "upper": (3, 4, 5, 6), "probes": (3,), "both controls": (0,), "one and shift": (1, 2), "upper and shift": (0, 1, 2), "probes and shift": (0, 1, 2), "both controls and shift": (0, 1)}          # their seeds on the D1 line
+RANDOM, SEVERAL_WIDE = 224, dict(population=56, rounds=90, patience=20, tol=0.01)          # the random points of which a search takes the best, and the evolution that follows
+
+
+def _several(job):
+    line, name, x = job
+    return mean(F.FreeProblem(SEVERAL[name], line), np.array(x, float), False)
+
+
+def known_settings(line, name):
+    """the best known settings of a scheme, put together from those of its parts: the stage wide, and for the tone that shifts the two sublevels chapter 34"""
+    base, shift = name.replace(" and shift", ""), name.endswith(" and shift")
+    q = {(r["line"], r["kind"]): r["x"] for r in O.load(RESULTS, "wide.json")["rows"]}
+    x = q[line, "upper" if base == "both controls" else base]
+    more = [x[9], 3.0, x[10]] if base == "both controls" else x[9:]
+    tone = O.load(os.path.join(ROOT, "chapters", "34_cooling_channels", "results"), "shifting.json")["87"][line + " F'2 one"]["alone, shifting tone"]["x"]
+    return list(tone if shift else x[:9]) + list(more)
+
+
+def several():
+    """the searches of SEARCHED, from the best known settings for the seed 0 and else from the best of RANDOM points spread about them by a quarter of the box in every coordinate"""
+    rows = {(r["line"], r["name"], r["seed"]): r for r in O.load(RESULTS, "several.json")["rows"]} if os.path.exists(os.path.join(RESULTS, "several.json")) else {}
+    with Pool(WORKERS) as pool:
+        for line, name, seed in [("D1", name, seed) for name, seeds in SEARCHED.items() for seed in seeds]:
+            p = F.FreeProblem(SEVERAL[name], line)
+
+            def compute():
+                low, high, rng, x0 = np.array(p.lower, float), np.array(p.upper, float), np.random.default_rng(100 + seed), np.array(known_settings(line, name), float)
+                ask = lambda points: np.array(pool.map(_several, [(line, name, list(map(float, x))) for x in points], chunksize=1))
+                first = np.clip(x0, low, high)
+                if seed:
+                    many = np.clip(x0 + 0.25 * (high - low) * rng.standard_normal((RANDOM, len(x0))), low, high)
+                    v = ask(many)
+                    first = many[int(np.argmin(np.where(np.isfinite(v), v, 9.0)))]
+                x, _, _ = evolution(ask, first, low, high, seed=seed, width=0.2 if seed else 0.12, **SEVERAL_WIDE)
+                x, v, _ = descent(ask, x, low, high, p.steps, rounds=25)
+                return dict(line=line, name=name, seed=seed, n=float(np.exp(v)), first=float(np.exp(ask([first])[0])), x=[float(u) for u in x])
+            r = rows[line, name, seed] = keep.unit(UNITS, "several_%s_%s_%d" % (line, name.replace(" ", "_"), seed), [SEVERAL_WIDE, RANDOM], compute)
+            print("%s %s, start %d: %.5f from %.5f" % (line, name, seed, r["n"], r["first"]), np.round(r["x"], 2).tolist(), flush=True)
+            O.save(RESULTS, "several.json", dict(rows=[rows[k] for k in sorted(rows)]))
+
+
 def headline():
     r = next(r for r in O.load(RESULTS, "clouds.json")["rows"] if (r["line"], r["kind"]) == ("D1", "upper"))
     O.save(RESULTS, "headline.json", dict(n_window=r["n_window"], sem=r["sem_window"], start="default", label="%s, tripod", what="D1 line, clock pair with a second control, moving clouds, 7 to 10 ms"))
 
 
 STAGES = dict(theory=theory, share=share, paths=paths, rest=lambda: searches(True, "rest.json"), moving=lambda: searches(False, "moving.json"),
-              follow_rest=lambda: follow(True, "rest.json"), follow_moving=lambda: follow(False, "moving.json"), wide=wide, clouds=clouds, across=across, field=field, headline=headline)
+              follow_rest=lambda: follow(True, "rest.json"), follow_moving=lambda: follow(False, "moving.json"), wide=wide, clouds=clouds, across=across, field=field, several=several, headline=headline)
 
 if __name__ == "__main__":
     os.makedirs(RESULTS, exist_ok=True)

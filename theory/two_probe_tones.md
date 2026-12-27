@@ -1,7 +1,7 @@
 # Theory: Cooling across the core and two probe tones
 
 <!-- begin nav -->
-[← Four paths in two Λ systems](four_paths.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [The stretched pairs in a tilted field →](stretched_pairs.md)
+[← Four paths in two Λ systems](four_paths.md) · [Theory](README.md) · [All chapters](../chapters/README.md) · [Index](../docs/INDEX.md) · [The stretched pairs in a tilted field →](stretched_pairs.md)
 <!-- end nav -->
 
 <!-- begin contents -->

@@ -24,7 +24,7 @@ After the cooling <!--v:use_home-->98<!--/v--> percent of the atoms wait in |1,�
 
 *__Fig. 2. The memory in the cooled cloud.__ The light that comes back into the guided mode after a storage time, over that of a pulse returned at once ([chapter 39](../chapters/39_circular_lattice/README.md)).*
 
-In linear lattice light the light that a pulse returns stays above 90 percent of its initial value up to <!--v:use_t_linear-->0.41<!--/v--> ms. Circular light and a field of <!--v:use_zero-->5.25<!--/v--> G extend this to <!--v:use_t_still-->87<!--/v--> ms without a further pulse, or to <!--v:use_t_1mG-->26<!--/v--> ms where the field differs by 1 mG along the cloud ([chapter 39](../chapters/39_circular_lattice/README.md)). Two echo pulses do as much in linear light. Their errors leave atoms in the sublevel from which the light is read. A telecom fiber of 0.2 dB/km loses the same 10 percent within 11 µs.
+In linear lattice light the light that a pulse returns stays above 90 percent of its initial value up to <!--v:use_t_linear-->0.41<!--/v--> ms. Circular light and a field of <!--v:use_zero-->5.25<!--/v--> G extend this to <!--v:use_t_still-->87<!--/v--> ms without a further pulse, and a field <!--v:use_lower-->22<!--/v--> mG lower to <!--v:use_t_best-->142<!--/v--> ms. A field that differs by 1 mG along the cloud leaves <!--v:use_t_1mG-->26<!--/v--> ms ([chapter 39](../chapters/39_circular_lattice/README.md)). Two echo pulses do as much in linear light. Their errors leave atoms in the sublevel from which the light is read. A telecom fiber of 0.2 dB/km loses the same 10 percent within 11 µs.
 
 The part that comes back at once depends on the optical depth. A good memory needs 100 or more, at which it returns at most 91 percent of the light. That takes several 10⁵ atoms, spread over centimeters to stay cold ([chapter 23](../chapters/23_density/README.md#the-optical-depth-of-the-cold-cloud)). The cooling and the memory can use different lines. In cesium a memory reached 92 percent on the D1 line, against 65 percent on the D2 line [15].
 
@@ -40,7 +40,7 @@ An atom that falls inside the fiber measures the acceleration along it, close to
 
 Those methods cool all motions to about 1 µK. EIT cooling followed by a slow release leaves <!--v:use_T_low-->77<!--/v--> nK along the fiber, and a pulse of 20 µs then moves <!--v:use_moved-->93<!--/v--> percent of the atoms on the axis ([chapter 40](../chapters/40_uses/README.md#release-and-interferometers)). The two approaches complement each other, since one acts across the core and the other along it.
 
-What is missing: cooling across the core. Our group studies it with the control beam in the LP11 and LP21 modes. The [planned chapter on delta-kick cooling](planned/53_delta_kick.md) asks for the best start of a guided interferometer.
+What is missing: cooling across the core. Our group studies it with the control beam in the LP11 and LP21 modes. The best release of the atoms for an interferometer is [an open question](OPEN_QUESTIONS.md#11-the-release-of-the-cooled-atoms).
 
 ## Motional states and sensors of noise
 
@@ -122,7 +122,7 @@ The isotope and the lattice are not those of the experiment. The model follows t
 
 The atoms are trapped above the fiber tip, and their transport into the core is under test ([apparatus](APPARATUS.md)). The number and the temperature of the atoms after the transport set the start of the cooling. Raman sideband spectroscopy then decides whether the axial ground level is reached ([measurements](MEASUREMENT.md)).
 
-On the D1 line the cloud ends <!--v:cloud_factor-->3.4<!--/v--> times above one atom on the axis, from a higher initial temperature. The cooling light varies across the core and causes most of this. In light as strong at every distance the clock pair with independent tones would end at <!--v:use_wide-->0.0033<!--/v--> in place of <!--v:free_d1_bare-->0.015<!--/v--> ([chapter 34](../chapters/34_cooling_channels/APPENDIX.md#d-cooling-light-wider-than-the-lattice)). Flat profiles address it in the [planned chapters](planned/README.md). Our group studies radial cooling with the control beam in the LP11 and LP21 modes. For a long-lived qubit the field is ramped to <!--v:clock_field2-->3.23<!--/v--> G after the cooling, where the clock pair is insensitive to the field to first order [12]. Its coherence has lasted more than a second on an atom chip [12].
+On the D1 line the cloud ends <!--v:cloud_factor-->3.4<!--/v--> times above one atom on the axis, from a higher initial temperature. The cooling light varies across the core and causes most of this. In light as strong at every distance the clock pair with independent tones would end at <!--v:use_wide-->0.0033<!--/v--> in place of <!--v:free_d1_bare-->0.015<!--/v--> ([chapter 34](../chapters/34_cooling_channels/APPENDIX.md#d-cooling-light-wider-than-the-lattice)). Beams with a flat profile would come close to this ([open question](OPEN_QUESTIONS.md#7-cooling-beams-with-a-flat-profile)). Our group studies radial cooling with the control beam in the LP11 and LP21 modes. For a long-lived qubit the field is ramped to <!--v:clock_field2-->3.23<!--/v--> G after the cooling, where the clock pair is insensitive to the field to first order [12]. Its coherence has lasted more than a second on an atom chip [12].
 
 ## References
 

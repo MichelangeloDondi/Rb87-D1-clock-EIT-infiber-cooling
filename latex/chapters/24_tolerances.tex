@@ -1,0 +1,101 @@
+% written by tools/latex.py from chapters/24_tolerances/README.md
+
+\chapter{Tolerances and tuning}\label{chapters:24_tolerances}
+
+The chapters before set every tone relative to the lines of the atom, as if the laboratory knew them. This chapter turns the two designs of the D2 line into the knobs of a laboratory. It asks how far each knob may err and how a laboratory finds the settings. It then asks how far $\langle n\rangle$ spreads over the properties of the apparatus that are not measured yet.
+
+The laser frequency, the laser power and the frequency of the first drive matter most. A laboratory that starts with errors in every knob reaches the designs with one scan of the power and one of the first drive. The apparatus matters more than the knobs. With its properties as uncertain as they are now the median of $\langle n\rangle$ is 0.14 for the clock pair and 0.036 for the stretched pair. A better coupling of the light into the fiber lowers them to 0.053 and 0.022.
+
+\section{The knobs of the laboratory}\label{chapters:24_tolerances:the-knobs-of-the-laboratory}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/24_tolerances/images/fig1_knobs.pdf}
+  \caption{\pagefig{24.1}{fig:24.1}\textbf{One knob at a time.} $\langle n\rangle$ between 7 and 10~ms over that of the design, for the clock pair with the second tone of the EOM and for the stretched pair, both on the D2 line. The gray bands show what common equipment holds: 1~MHz for the laser, 2~percent for the powers and 5~mG for the field.}
+\end{figure}
+
+One laser, one EOM with two drives and one AOM make all the light. The laser has the frequency $\nu_L$ and the power $P$. The two drives have the frequencies $f_{1}$ and $f_{2}$ and the powers $P_{1}$ and $P_{2}$. The forward beam then holds the lines
+\begin{equation}
+\nu_\mathrm{L} + m f_1 + n f_2 \quad \text{with the amplitudes} \quad E_0 J_m(\beta_1) J_n(\beta_2),
+\pageeq{24.1}{eq:24.1}
+\end{equation}
+
+\noindent with $E_{0}^{2}$ proportional to $P$, and the squares of the depths of modulation $\beta_{1}$ and $\beta_{2}$ proportional to $P_{1}$ and $P_{2}$. The returned beam holds the same lines, shifted by $f_A$. A knob therefore moves several tones at once.
+
+Three knobs matter most (Fig.~\ref{fig:24.1}). In the clock pair $\langle n\rangle$ stays within 25~percent of the design while the laser frequency errs by $-1.7$ to +3.8~MHz, or the first drive by $-6.9$ to +15~kHz. In the stretched pair the ranges are $-0.8$ to +4.7~MHz and $-4.3$ to +20~kHz. The laser power may err by about ten percent. The powers of the two drives and the frequency of the second one hardly matter over the whole range of the figure.
+
+The ranges are not symmetric. A laboratory should therefore start in their middle, with the laser 1 to 2~MHz above the design. There the stretched pair is even 20 $\pm$ 8~percent colder.
+
+The field separates the two designs. The clock pair does not notice an error of 1~G. The stretched pair tolerates $-3.6$ to +15~mG, counted positive where the field is too strong.
+
+\section{What the knobs move}\label{chapters:24_tolerances:what-the-knobs-move}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/24_tolerances/images/fig2_resonances.pdf}
+  \caption{\pagefig{24.2}{fig:24.2}\textbf{The two resonances behind the knobs.} Each symbol is a point of Fig.~\ref{fig:24.1} for one of three knobs, at the shifts that its error causes on the axis. The star is the design, and the color is $\langle n\rangle$ over its value there.}
+\end{figure}
+
+Two positions decide the cooling. The dark resonance of the probe and the control must lie at the carrier, within a few kHz. The narrow resonance lies above it by the light shift
+\begin{equation}
+\delta_\mathrm{s} = \frac{1}{2} \left[ (\Delta^2 + \Omega_\mathrm{c}^2 + \Omega_\mathrm{p}^2)^{1/2} - \Delta \right]
+\pageeq{24.2}{eq:24.2}
+\end{equation}
+
+\noindent and must meet the red sideband at $\omega_z$. The first drive moves the dark resonance alone (Fig.~\ref{fig:24.2}). The laser frequency changes $\Delta$ and with it the light shift, by $-6.1$~kHz per MHz in the clock pair. The power moves both, the light shift by +3.3~kHz per percent and the dark resonance by +1.3~kHz per percent.
+
+The occupation has a valley in this plane, along which both resonances move together. An error of the power runs along the valley and matters least. Errors of the laser frequency and of the first drive run across it.
+
+Three knobs act on two positions, so that the power and the first drive reach every point of the plane. An error of the laser frequency needs no correction of its own. For each MHz the power changes by +1.9~percent and the first drive by $-3.3$~kHz, and both resonances are back in their places. In the stretched pair 1~mG moves the dark resonance by +1.4~kHz. The first drive undoes a constant error of the field as well, so that only its changes during a run count.
+
+\section{Finding the settings}\label{chapters:24_tolerances:finding-the-settings}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/24_tolerances/images/fig3_tuning.pdf}
+  \caption{\pagefig{24.3}{fig:24.3}\textbf{Tuning from errors in every knob.} $\langle n\rangle$ at the start and after each scan of one knob over five values. The scans of the laser power and of the first drive are repeated with half the steps. The dotted lines are the designs.}
+\end{figure}
+
+A laboratory does not know the errors of its knobs. It reads $\langle n\rangle$ with a Raman pulse (\hyperref[chapters:15_raman_thermometry]{chapter 15}) and scans one knob at a time. Fig.~\ref{fig:24.3} follows such scans from errors in every knob. The laser errs by +3~MHz and $-15$~percent in power. The first drive errs by +20~kHz and +30~percent, and the second one by $-6$~MHz and +60~percent. The field of the stretched pair is +10~mG too strong. $\langle n\rangle$ is then 0.21 in the clock pair and 0.038 in the stretched pair.
+
+One scan of the power and one of the first drive bring $\langle n\rangle$ to 0.026 and 0.012, close to the 0.027 and 0.011 of the designs. The other errors are still there. The last scan finds the best laser frequency at an error of +3.7 and +2.9~MHz, that of the start, since the power has already made up for it. The further scans end at 0.025 and 0.0090 and hardly improve the clouds. Two knobs and five readings of $\langle n\rangle$ for each scan are therefore enough.
+
+\section{The apparatus that is not measured}\label{chapters:24_tolerances:the-apparatus-that-is-not-measured}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/24_tolerances/images/fig4_apparatus.pdf}
+  \caption{\pagefig{24.4}{fig:24.4}\textbf{The prediction for an apparatus that is only partly known.} (a) The share of the apparatus whose $\langle n\rangle$ lies below a value, with the light of the design and with the tones set again. The thick lines are the apparatus with a better coupling. (b) The factor by which each property raises $\langle n\rangle$ between the two ends of its range, from Eq.~\eqref{eq:24.3}, for the clock pair (open) and the stretched pair (full).}
+\end{figure}
+
+Nine properties of the apparatus are not measured yet. Four of them belong to the cooling light: the returned part, the purity, the share in LP$_{02}$ and the power at the atoms. Two belong to the lattice, its power and the radius of its mode. The others are the temperature, the field and the number of atoms in a site. The study draws 32 apparatus from the assumed ranges of \hyperref[chapters:24_tolerances_appendix:c-the-apparatus]{Appendix C}. Each of them cools a cloud with the light of the design, and then with its tones set again.
+
+With the light of the design the clock pair hardly cools in most of these apparatus, with a median $\langle n\rangle$ of 0.82. The stretched pair has 0.20 (Fig.~\ref{fig:24.4}a). The tones must be set to the lines and to the axial frequency of the apparatus. The median is then 0.14 for the clock pair and 0.036 for the stretched pair. In 68~percent of the apparatus $\langle n\rangle$ lies between 0.074 and 0.23, and between 0.023 and 0.064.
+
+The effects of the properties multiply. All these clouds follow
+\begin{equation}
+\langle n\rangle \simeq n_0 \left(\frac{0.5}{R}\right)^{c_R} \exp\left(c_s s + c_p N_\mathrm{p} + c_\varepsilon \varepsilon + c_T \frac{T_r}{100\ \mu\mathrm{K}}\right)
+\pageeq{24.3}{eq:24.3}
+\end{equation}
+
+\noindent within 15~percent rms for the clock pair, with $s$ and $\varepsilon$ the shares of the light in LP$_{02}$ and in the wrong polarization in percent. \hyperref[chapters:24_tolerances_appendix:d-the-fit-to-the-apparatus]{Appendix D} gives the coefficients. A laboratory that has measured its apparatus reads its prediction from this law.
+
+The returned light and the light in LP$_{02}$ decide most of the spread of the clock pair. Over their ranges they raise $\langle n\rangle$ by factors of 3.4 and 2.2. Both come from the coupling of the light into the fiber. The stretched pair hardly depends on the returned light. In the same apparatus it is 4 times colder than the clock pair in the median, and never warmer. This holds for the extinction ratios of the draws, 18~dB and better. Below about 18~dB it needs settings optimized for impure light and a field of 30~G or more to stay the colder one (\hyperref[chapters:17_stretched_pair:tolerances]{chapter 17}). It also takes a field whose error scatters by 5~mG rms. With 10 and 20~mG rms its median rises to 0.039 and 0.051, and it is the warmer one in 1 and 5 of the 32 apparatus. Its $\langle n\rangle$ follows the atoms in a site and the light in LP$_{02}$.
+
+A better coupling returns at least 35~percent of the light and puts at most 0.3~percent of it into LP$_{02}$. With an extinction ratio of at least 25~dB the medians then fall to 0.053 and 0.022 (thick lines in Fig.~\ref{fig:24.4}a). The coupling into the fiber is therefore the first thing to measure and to improve.
+
+\section{Both pairs in impure light}\label{chapters:24_tolerances:both-pairs-in-impure-light}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/24_tolerances/images/fig5_impure.pdf}
+  \caption{\pagefig{24.5}{fig:24.5}\textbf{Both pairs in the same apparatus} with light of 10 to 35~dB. (a) $\langle n\rangle$ of the clock pair and of the stretched pair, whose field scatters by 10 or 20~mG from run to run. The lines are trends. (b) $\langle n\rangle$ of the stretched pair over that of the clock pair.}
+\end{figure}
+
+The apparatus above have light of at least 18~dB. A further set of 32 begins at 10~dB. Both pairs take the settings that \hyperref[chapters:17_stretched_pair:tolerances]{chapter 17} finds for the extinction ratio of each apparatus. The clock pair has the AOM between 120 and 134~MHz, and the stretched pair a field of 50~G.
+
+The clock pair has a median $\langle n\rangle$ of 0.17, with 0.19 below 20~dB and 0.14 above. The stretched pair has 0.048 in a field that scatters by 10~mG and 0.067 with 20~mG. In the same apparatus it is 4.1 and 3.2 times colder in the median. It is the warmer one in 1 and 6 of the 32 apparatus.
+
+The purity of the light decides little of the spread. The correlation of ln$\langle n\rangle$ with the extinction ratio is $-0.2$ for the clock pair and +0.1 for the stretched pair in a field with 10~mG. That of the clock pair is $-0.6$ with the returned light and +0.6 with the light in LP$_{02}$. For the stretched pair it is +0.6 with the number of partners in a site and +0.5 with the error of the field.
+
+The \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/24_tolerances/VALIDATION.md}{validation} lists the ranges and the numerical parameters.

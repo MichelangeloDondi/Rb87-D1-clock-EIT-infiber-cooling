@@ -1,0 +1,69 @@
+% written by tools/latex.py from chapters/44_tripods/APPENDIX.md
+
+\pageappendix{chapters:44_tripods_appendix}
+
+\section{The excitation by a weak probe}\label{chapters:44_tripods_appendix:a-the-excitation-by-a-weak-probe}
+
+The probe couples $|1\rangle$ to $|e\rangle$ with the Rabi frequency $\Omega_{1}$, and the controls couple $|2\rangle$ and $|3\rangle$ to $|e\rangle$ with $\Omega_{2}$ and $\Omega_{3}$. The first control stands $\Delta$ above its transition. The probe stands $x$ above the two-photon resonance of $|1\rangle$ with $|2\rangle$, and the second control places the resonance with $|3\rangle$ at $x = s$. For a weak probe the amplitude of $|1\rangle$ stays one, and the stationary amplitudes of the others obey
+\begin{equation}
+\left( \Delta + x + \frac{i\Gamma}{2} \right) c_e = \frac{\Omega_1}{2} + \frac{\Omega_2}{2} c_2 + \frac{\Omega_3}{2} c_3, \qquad x c_2 = \frac{\Omega_2}{2} c_e, \qquad (x - s) c_3 = \frac{\Omega_3}{2} c_e.
+\pageeq{A44.1}{eq:A44.1}
+\end{equation}
+
+The solution is $c_e = \Omega_{1}$/2D with
+\begin{equation}
+D(x) = \Delta + x + \frac{i\Gamma}{2} - \frac{\Omega_2^2}{4x} - \frac{\Omega_3^2}{4(x - s)}.
+\pageeq{A44.2}{eq:A44.2}
+\end{equation}
+
+With the light shifts $\delta_{2} = \Omega_{2}^{2}/4\Delta$ and $\delta_{3} = \Omega_{3}^{2}/4\Delta$ this is Eq.~\eqref{eq:44.1}.
+
+\section{The two narrow resonances}\label{chapters:44_tripods_appendix:b-the-two-narrow-resonances}
+
+For |x| far below $\Delta$ the real part of $D$ vanishes where $\delta_{2}/x + \delta_{3}$/($x - s$) = 1. This is a quadratic equation in $x$, whose solutions are Eq.~\eqref{eq:44.2}. Near one of them the real part of $D$ grows with the slope
+\begin{equation}
+\frac{d \mathrm{Re} D}{dx} \simeq \Delta \left[ \frac{\delta_2}{x^2} + \frac{\delta_3}{(x - s)^2} \right],
+\pageeq{A44.3}{eq:A44.3}
+\end{equation}
+
+\noindent while the imaginary part stays $\Gamma$/2. Each resonance is therefore a Lorentzian of the full width
+\begin{equation}
+\gamma_\pm = \frac{\Gamma}{\Delta} \left[ \frac{\delta_2}{x_\pm^2} + \frac{\delta_3}{(x_\pm - s)^2} \right]^{-1}.
+\pageeq{A44.4}{eq:A44.4}
+\end{equation}
+
+With one control $x_{+} = \delta_{2}$ and $\gamma_{+} = \Gamma \delta_{2}/\Delta$, the narrow resonance of the $\Lambda$ system.
+
+\section{The dark point on the blue sideband}\label{chapters:44_tripods_appendix:c-the-dark-point-on-the-blue-sideband}
+
+The red sideband needs $x_{+} = \omega_z$ and the blue one $s = - \omega_z$. The condition of Section $B$ at $x = \omega_z$ then reads $\delta_{2}/\omega_z + \delta_{3}/2\omega_z = 1$, so that
+\begin{equation}
+\delta_3 = 2 (\omega_z - \delta_2).
+\pageeq{A44.5}{eq:A44.5}
+\end{equation}
+
+The figures use the share $g$ of the light shift with $\delta_{2}$ = (1 $-$ $g$)$\omega_z$ and $\delta_{3}$ = 2$g \omega_z$. The other resonance lies at $x_{-} = - \delta_{2}$, between the blue sideband and the carrier. For a small $g$ it comes close to the blue sideband, which explains the rise of the solid blue line in Fig.~\ref{fig:44.2}$b$ at 3~percent.
+
+\section{The second control in $^{87}$Rb}\label{chapters:44_tripods_appendix:d-the-second-control-in-rb}
+
+Light along the fiber offers two further ground sublevels that share $|2',0\rangle$ with the clock pair. $\sigma^{+}$ light joins $|2,-1\rangle$ to it, and $\sigma^{-}$ light $|1,+1\rangle$. The figures show the first one. The wide searches of the moving cloud turn the second one off on both lines.
+
+The excited sublevel decays to both. A tripod therefore needs no repumper for its third sublevel, which joins the dark state.
+
+\section{The branches across the core}\label{chapters:44_tripods_appendix:e-the-branches-across-the-core}
+
+In $^{87}$Rb every tone also couples the three ground sublevels to other excited ones. A coupling with the Rabi frequency $\Omega$ and the detuning $D$ adds the complex shift
+\begin{equation}
+\lambda = \frac{\Omega^2}{4 (D + i\Gamma/2)}
+\pageeq{A44.6}{eq:A44.6}
+\end{equation}
+
+\noindent to its sublevel, whose imaginary part is minus half the loss. The sum over the other couplings gives $\lambda_{1}$, $\lambda_{2}$ and $\lambda_{3}$. For a photon at the frequency $\nu$ above that of the probe the amplitude of Eq.~\eqref{eq:A44.2} becomes
+\begin{equation}
+D(\nu) = \Delta_1 + \nu + \lambda_1 + \frac{i\Gamma}{2} - \sum_{j = 2, 3} \frac{\Omega_j^2}{4 (\Delta_1 - \Delta_j + \nu + \lambda_1 - \lambda_j)},
+\pageeq{A44.7}{eq:A44.7}
+\end{equation}
+
+\noindent with $\Delta_{1}$, $\Delta_{2}$ and $\Delta_{3}$ the detunings of the probe and of the two controls from their transitions to $|e\rangle$. An atom on the red sideband absorbs at $\nu = \omega_z$. At each distance from the axis the light has the profile of the mode, and the lattice shifts the line. The dashed lines in Fig.~\ref{fig:44.4} are the maxima of 1/|D|$^{2}$.
+
+The repumper on $F = 2$ drives $|2,-1\rangle$ close to a resonance. The second dark point is therefore broad, and the two branches keep their distance.

@@ -1,0 +1,77 @@
+% written by tools/latex.py from chapters/19_guided_mode/README.md
+
+\chapter{Light in two guided modes}\label{chapters:19_guided_mode}
+
+The chapters before take every beam in the fundamental mode LP$_{01}$ of the hollow core. The core guides more modes, and a beam that enters the fiber excites several of them. This chapter puts a share of the power into LP$_{02}$, the next mode with the symmetry of the model. It reads the photographs of the guided light with these two modes and follows four clouds in them.
+
+The flat top of the photographs needs at least 1.35~percent of the power in LP$_{02}$. The two modes beat along the fiber, so that the same light is peaked a millimeter further and the depth of the lattice changes twofold. With one percent in every beam $\langle n\rangle$ of the design to build now rises from 0.027 to 0.038. A beam of 18.4~$\mu m$ at the entry of the fiber avoids this. It excites no LP$_{02}$ and still couples 97~percent of its power into LP$_{01}$.
+
+\section{Two modes in the core}\label{chapters:19_guided_mode:two-modes-in-the-core}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/19_guided_mode/images/fig1_modes.pdf}
+  \caption{\pagefig{19.1}{fig:19.1}\textbf{The lattice in the light of two modes.} (a) The depth of the lattice along the fiber, with contours at 100, 300, 500 and 700~$\mu K$, when each beam has 1.35~percent of its power in LP$_{02}$. The arrow marks the phase of the photograph. (b) The intensity across the core in the photograph at 6.5~W, in LP$_{01}$ and in the two modes. (c) The rms difference between each photograph and the light of two modes, at the phase that fits best.}
+\end{figure}
+
+A share $s$ of the power in LP$_{02}$ gives the field
+\begin{equation}
+e(r,\varphi) = \sqrt{1-s} J_0(u_{01}r/a_\mathrm{c}) + \sqrt{s} \frac{J_1(u_{01})}{|J_1(u_{02})|} e^{i\varphi} J_0(u_{02}r/a_\mathrm{c}),
+\pageeq{19.1}{eq:19.1}
+\end{equation}
+
+\noindent relative to that of LP$_{01}$ on the axis at the same power. The radius $a_c$ belongs to the \hyperref[docs:apparatus:the-guided-mode]{guided mode}, and $u_{01}$ and $u_{02}$ are the first two zeros of $J_{0}$. The two modes propagate at different speeds, so that the phase $\varphi$ grows along the fiber. It returns after the beat length
+\begin{equation}
+L_\mathrm{b} = \frac{4\pi k a_\mathrm{c}^2}{u_{02}^2 - u_{01}^2},
+\pageeq{19.2}{eq:19.2}
+\end{equation}
+
+\noindent which is 2.0~mm for the lattice and 2.8~mm for light at 780~nm. A cloud of a few millimeters therefore meets every phase.
+
+The two amplitudes add on the axis, so that a small share changes the intensity much. One percent in LP$_{02}$ takes it from 0.71 to 1.32 times that of LP$_{01}$ within a millimeter.
+
+The \hyperref[docs:apparatus:transverse-intensity-profile]{photograph} of the light guided at 96 to 97~percent transmission has a flat top. Eq.~\eqref{eq:19.1} returns it with $\varphi = \pi$ and $s = 1.35$~percent, within 4~percent rms over the core. LP$_{01}$ alone misses it by 20~percent. The photograph with the laser at 10~W takes 0.76~percent. The radius of the laser beam changes with its power, and with it the share that it launches (Fig.~\ref{fig:19.4}$b$).
+
+These shares are lower limits. The phase at the end of the fiber is not known, and more light in LP$_{02}$ at another phase fits almost as well (Fig.~\ref{fig:19.1}$c$). At $\varphi = 130 ^\circ$ the photograph takes 3.2~percent, within 5~percent rms. The reading also assumes a linear camera and the modes of a round core.
+
+The flat top thus belongs to one place along the fiber. With the smallest share in both lattice beams the depth on the axis varies between 358 and 735~$\mu K$ (Fig.~\ref{fig:19.1}a).
+
+\section{The clouds}\label{chapters:19_guided_mode:the-clouds}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/19_guided_mode/images/fig2_shares.pdf}
+  \caption{\pagefig{19.2}{fig:19.2}\textbf{Four clouds in the light of two modes.} $\langle n\rangle$ between 7 and 10~ms against the share of the power in LP$_{02}$, (a) in the lattice beams, (b) in the cooling light and (c) in both. Every setting is that of one mode. The atoms sit at every phase of the two modes.}
+\end{figure}
+
+One percent in every beam raises $\langle n\rangle$ of the design to build now by 42~percent (Fig.~\ref{fig:19.2}$c$). The D1 line without a pump rises by 35~percent and the stretched pairs by 48~percent on the D2 line and 75~percent on the D1 line. A share of 0.3~percent raises the design by 13~percent and changes the other clouds by about their statistical errors. Three percent raise the four clouds 2.6 to 4.0 times.
+
+For the design to build now the cooling light matters more than the lattice. The light shift that places the narrow resonance follows the intensity, while the axial frequency follows the square root of the depth. The same share therefore moves the resonance twice as far from the red sideband when it sits in the cooling light.
+
+For the stretched pair on the D2 line the deepest sites are the hottest. With one percent in the lattice beams alone it has $\langle n\rangle = 0.029$ in the fifth of the sites with the deepest lattice, and 0.012 in the others. There the red sideband and the line move with the depth, while the light keeps its settings. In a lattice twice as deep, with the light adjusted to it, the same pair reaches 0.014 (\hyperref[chapters:17_stretched_pair_appendix]{chapter 17}).
+
+\section{Light optimized for two modes}\label{chapters:19_guided_mode:light-optimized-for-two-modes}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/19_guided_mode/images/fig3_clouds.pdf}
+  \caption{\pagefig{19.3}{fig:19.3}\textbf{The configurations of the D2 line with one percent of the light in LP$_{02}$.} (a) $\langle n\rangle$ between 7 and 10~ms and (b) the atoms lost in 10~ms. The settings are those of \hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14} for one mode, or optimized for this light.}
+\end{figure}
+
+With one percent in LP$_{02}$ and every setting searched for this light the clock pair with one EOM ends at 0.022, against 0.015 in one mode (Fig.~\ref{fig:19.3}a). The stretched pair with an AOM for each tone ends at 0.0088, against 0.0057. The search lowers the estimate by 5~percent at most.
+
+The second mode changes the depth and the light shift from site to site, and one set of settings serves all the sites. A smaller share therefore helps more than other settings, and the launch sets the share.
+
+\section{Tests of the second mode}\label{chapters:19_guided_mode:tests-of-the-second-mode}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/19_guided_mode/images/fig4_test.pdf}
+  \caption{\pagefig{19.4}{fig:19.4}\textbf{What shows the second mode, and what launches it.} (a) The axial frequencies of the atoms at the start for four shares in the lattice beams. (b) The share that a centered Gaussian beam gives against its 1/$e^{2}$ radius at the entry of the fiber. The gray line marks the best coupling into LP$_{01}$.}
+\end{figure}
+
+The axial frequency follows the local depth. In one mode no atom oscillates above 301~kHz, and the blue sideband of the \hyperref[chapters:15_raman_thermometry]{Raman pulse} ends there. One percent in LP$_{02}$ moves this edge to 346~kHz (Fig.~\ref{fig:19.4}a). The outer edge of the blue sideband therefore measures the share in the lattice.
+
+The launch sets the share. A centered beam of 16.8~$\mu m$ couples best into LP$_{01}$, with 98~percent of its power, and leaves 0.6~percent of the guided power in LP$_{02}$ (Fig.~\ref{fig:19.4}$b$). A beam of 18.4~$\mu m$ excites no LP$_{02}$ and still couples 97~percent into LP$_{01}$. The photograph corresponds to a beam at least 5~percent smaller than the best one.
+
+A beam off the axis also excites modes without this symmetry, which the model omits (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/19_guided_mode/VALIDATION.md\#b-the-light}{validation}). The settings are in the \hyperref[chapters:19_guided_mode_appendix]{appendix}.

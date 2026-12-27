@@ -1,7 +1,7 @@
 # 39. A lattice of circular light
 
 <!-- begin nav -->
-[← 38. Light that changes during the cooling](../38_changing_light/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [40. Uses of the cooled cloud →](../40_uses/README.md)
+[← 38. Light that changes during the cooling](../38_changing_light/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [40. Uses of the cooled cloud →](../40_uses/README.md)
 <!-- end nav -->
 
 A memory for light keeps a pulse as a superposition of two ground sublevels in every atom. The lattice shifts the two sublevels by different amounts, and the difference depends on the orbit of the atom. The atoms then lose their common phase within a millisecond, however cold they are along the fiber. In a lattice in free space circular light and a chosen field have removed this difference, and stored light had a lifetime of 0.4 s [1]. This chapter asks what the method gives in the fiber and whether the atoms still cool.

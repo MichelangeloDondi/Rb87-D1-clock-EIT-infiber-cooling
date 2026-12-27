@@ -1,7 +1,7 @@
 # 36. Raman sideband cooling of the same cloud
 
 <!-- begin nav -->
-[← 35. Raman thermometry by repeated pulses](../35_repeated_pulses/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [37. The best scheme for each condition →](../37_best_scheme/README.md)
+[← 35. Raman thermometry by repeated pulses](../35_repeated_pulses/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [37. The best scheme for each condition →](../37_best_scheme/README.md)
 <!-- end nav -->
 
 Raman sideband cooling has reached the lowest axial occupation measured inside a hollow-core fiber so far ([comparison](../../docs/APPLICATIONS.md#comparison-with-measured-raman-sideband-cooling)). This chapter cools the clouds of the study with it, in the same lattice and in the same 10 ms, and compares the result with EIT cooling on the D2 line. The atoms start at the three initial temperatures of [chapter 18](../18_initial_temperature/README.md) and move across the core as before.

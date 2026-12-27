@@ -1,7 +1,7 @@
 # Chapter 1 validation
 
 <!-- begin nav -->
-[← Theory](../../theory/README.md) · [1. Three-level model](README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
+[← Theory](../../theory/README.md) · [1. Three-level model](README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [2. Lattice-site motion →](../02_lattice_motion/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

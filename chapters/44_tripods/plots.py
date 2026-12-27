@@ -16,7 +16,7 @@ from core import curves, figures, free as F, optimize as O, pages, style, trap, 
 import run                                                         # noqa: E402
 
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
-FILES = ("theory", "share", "paths", "rest", "moving", "wide", "clouds", "across", "field")
+FILES = ("theory", "share", "paths", "rest", "moving", "wide", "clouds", "across", "field", "several")
 C, line = style.OKABE_ITO, style.plt.Line2D
 LOOK = {"one": (C["blue"], "o", "-", "one control and one probe"), "upper": (C["vermilion"], "s", style.DASHED, "a second control"), "probes": (C["bluish_green"], "D", "-.", "a second probe")}
 SHOWN = (80.0, 0.25)                                               # the detuning (MHz) and the share of the second control in Figs. 44.1 and 44.2a
@@ -235,6 +235,12 @@ def page_values(d):
                         apart += [(k["kind"], abs(m - u)) for m, u in zip(tops_here, found)]
         v.update({"apart_" + kind: "%.0f" % np.ceil(max(v for name, v in apart if name == kind)) for kind in ("one", "upper")})
         v.update(top_one="%.1f" % tops(own["D1", "one"])[0], top_near="%.1f" % a, top_far="%.1f" % b)
+    if "several" in d:
+        low = {}
+        for r in d["several"]["rows"]:
+            low[r["name"]] = min(r["n"], low.get(r["name"], 9.0))
+        v.update({"s_" + k.replace(" ", "_"): two(n) for k, n in low.items()}, s_starts="%d" % sum(r["seed"] > 0 for r in d["several"]["rows"]))
+        v["s_shift"] = two(O.load(os.path.join(run.ROOT, "chapters", "34_cooling_channels", "results"), "shifting.json")["87"]["D1 F'2 one"]["alone, shifting tone"]["n"])
     if "field" in d:
         q, one = d["field"], d["field"]["n"]["one"][0]
         inside = lambda kind: max(abs(e) for e in q["error_mG"] if max(n for f, n in zip(q["error_mG"], q["n"][kind]) if abs(f) <= abs(e)) < one)

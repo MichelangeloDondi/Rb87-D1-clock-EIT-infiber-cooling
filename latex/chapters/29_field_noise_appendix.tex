@@ -1,0 +1,43 @@
+% written by tools/latex.py from chapters/29_field_noise/APPENDIX.md
+
+\pageappendix{chapters:29_field_noise_appendix}
+
+\section{The two pairs in a field}\label{chapters:29_field_noise_appendix:a-the-two-pairs-in-a-field}
+
+The energy of a ground sublevel changes with the field as E($F$, $m$) $\approx$ $\pm g_J$ $\mu_B$ $m$ B/4 at first order, with the plus sign for $F = 2$. The nuclear moment adds less than one part in a thousand. The interval of a pair $|1, m_{1}\rangle$ and $|2, m_{2}\rangle$ therefore moves by
+\begin{equation}
+\frac{\mathrm{d}\nu}{\mathrm{d}B} = \frac{g_J \mu_B}{4h}(m_1 + m_2).
+\pageeq{A29.1}{eq:A29.1}
+\end{equation}
+
+For the clock pair $m_{1} + m_{2} = 0$ and only the quadratic term is left. For the stretched pair $m_{1} + m_{2} = 2$, which gives 1.38~MHz/$G$ at the field of the D2 cloud and 1.36~MHz/$G$ at that of the D1 cloud, with the quadratic term.
+
+\section{The noise in the trajectories}\label{chapters:29_field_noise_appendix:b-the-noise-in-the-trajectories}
+
+The tones keep the frequencies of the calibrated field $B_{0}$, and the field of a run is $B_{0} + b(t)$. The amplitude of each ground sublevel gets in every time step the phase
+\begin{equation}
+\phi = -2\pi \frac{\mathrm{d}E}{\mathrm{d}B} \int b \mathrm{d}t, \qquad b(t) = b_0 + b_1\cos(2\pi f t + \varphi) + b_w(t).
+\pageeq{A29.2}{eq:A29.2}
+\end{equation}
+
+The offset $b_{0}$ and the phase $\varphi$ of the mains belong to the run, and each trajectory stands for a run of its own (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/field_noise.py}{\texttt{core/\allowbreak{}field\_\allowbreak{}noise.\allowbreak{}py}}). The noise $b_w$ has the one-sided spectral density $S_B$, so that its integral over a step dt is normal with the variance $S_B$ dt/2. Steps of 2~$\mu s$ hold the noise up to 250~kHz. The excited sublevels keep their energies, which milligauss move by much less than the natural width. A field across $B_{0}$ turns the axis by its ratio to $B_{0}$, 0.3 mrad for 10~mG at 29~G, and is left out.
+
+A flat noise dephases the two sublevels of the pair at the rate
+\begin{equation}
+\gamma = \pi^2 \left(\frac{\mathrm{d}\nu}{\mathrm{d}B}\right)^2 S_B.
+\pageeq{A29.3}{eq:A29.3}
+\end{equation}
+
+At 20 $\mu$G/Hz\textasciicircum{}1/2 it is 7,500~$s^{-1}$ for the stretched pair, and it grows with the square of the spectral density. A dephased atom leaves the dark state with the share 2($\Omega_p \Omega_c/\Omega^{2}$)$^{2}$ of its state, which the light then scatters.
+
+\section{The vector light shift of the lattice}\label{chapters:29_field_noise_appendix:c-the-vector-light-shift-of-the-lattice}
+
+Light with the Stokes parameter $S_{3}$ shifts the sublevels $m_J = \pm1$/2 of $5S_{1}/_{2}$ in opposite directions. The shift equals that of the field
+\begin{equation}
+B_v = \frac{S_3}{S_0} \frac{2 U}{g_J \mu_B} \frac{\alpha_v}{\alpha_s}
+\pageeq{A29.4}{eq:A29.4}
+\end{equation}
+
+\noindent along the beam, with $\alpha_v/\alpha_s$ the ratio of the vector to the scalar polarizability from the D1 and D2 lines (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/structure.py}{\texttt{core/\allowbreak{}structure.\allowbreak{}py}}, \texttt{circular\_\allowbreak{}field\_\allowbreak{}G}). On the axis $B_v$ is 1.7~mG for each percent of $S_{3}/S_{0}$. It follows the depth $U$, which an atom sees change along its orbit.
+
+Two lattice beams with different polarizations also give a circular part that changes along the fiber. For two linear polarizations at the angle $\theta$ its gradient at the center of a site moves the two sublevels of the stretched pair apart by less than 1~nm up to $\theta = 10 ^\circ$. This is small against the 14~nm of the axial ground state.

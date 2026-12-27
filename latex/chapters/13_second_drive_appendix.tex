@@ -1,0 +1,43 @@
+% written by tools/latex.py from chapters/13_second_drive/APPENDIX.md
+
+\pageappendix{chapters:13_second_drive_appendix}
+
+\section{The index of the second drive}\label{chapters:13_second_drive_appendix:a-the-index-of-the-second-drive}
+
+The pump is the line with $n = 0$ and $m = +1$ of Eq.~\eqref{eq:13.1}, and the control is the carrier. The ratio of their amplitudes therefore fixes the index of the second drive,
+\begin{equation}
+\frac{\Omega_\mathrm{pump}}{\Omega_c} = \frac{J_1(\beta_2)}{J_0(\beta_2)}, \qquad f_2 = \nu_\mathrm{pump} - \nu_c.
+\pageeq{A13.1}{eq:A13.1}
+\end{equation}
+
+Both Rabi frequencies are the reduced ones, which the dipole factor of a transition multiplies. The probe and the $F = 2$ repumper fix $\beta$ and $f_{\mathrm{EOM}}$ as before (\hyperref[chapters:04_eom_aom]{chapter 4}). The amplitude A of the laser follows from the control, which keeps the factor $J_{0}$($\beta$)$J_{0}$($\beta_{2}$).
+
+The code keeps every line whose power exceeds a set fraction of that of the control, forward and returned (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/optics.py}{\texttt{core/\allowbreak{}optics.\allowbreak{}py}}). Each enters the model as one more incoherent tone.
+
+\section{Lines near a two-photon resonance}\label{chapters:13_second_drive_appendix:b-lines-near-a-two-photon-resonance}
+
+Two lines whose frequencies differ by nearly the interval of two ground sublevels can drive a Raman transition between them. The model leaves out that coherence. For each such pair the code computes the Raman coupling
+\begin{equation}
+\Omega_R = \sum_e \frac{\Omega_{1e} \Omega_{2e}}{D_{1e} + D_{2e}}
+\pageeq{A13.2}{eq:A13.2}
+\end{equation}
+
+\noindent through every excited sublevel $e$, with the Rabi frequencies and the detunings of the two lines there, and compares it with that of the probe and the control. A setting is refused when a pair within 5~MHz of a two-photon resonance has more than 1~percent of the coupling of the clock pair. Table~\ref{tab:13.1} gives the largest ratio at the settings of the final clouds.
+
+\section{The amplitudes of the paths}\label{chapters:13_second_drive_appendix:c-the-amplitudes-of-the-paths}
+
+A photon of one tone leaves the atom in a superposition of the excited sublevels,
+\begin{equation}
+|\psi_e\rangle = \sum_{e,g} \frac{\Omega_{eg}}{2\Delta_{eg} + i\Gamma} |e\rangle\langle g|\psi\rangle.
+\pageeq{A13.3}{eq:A13.3}
+\end{equation}
+
+Its parts keep their relative phases, since one tone drives them all. A spontaneous photon of the polarization $q$ then takes this state to $d_q |\psi_e\rangle$. The quantum jump holds the sum over the excited sublevels,
+\begin{equation}
+L_{q,F} = \sqrt{\Gamma} P_F d_q \sum_{e,g} \frac{\Omega_{eg}}{2\Delta_{eg} + i\Gamma} |e\rangle\langle g|,
+\pageeq{A13.4}{eq:A13.4}
+\end{equation}
+
+\noindent with $P_F$ the projector on the ground hyperfine level in which the atom ends. The photons that leave the atom in $F = 1$ and in $F = 2$ differ by 6.8~GHz, and their amplitudes do not interfere. Each jump also carries the recoil of both photons. For the probe and the control the model keeps the excited sublevels in the state, and the jump of Eq.~\eqref{eq:A13.4} acts on them as $\surd \Gamma$ $P_F$ $d_q$.
+
+The weights of a path are the products of its two dipole matrix elements. With all the excited levels at one energy their sum is $\langle g'|d_q d_p^{\dagger}|g\rangle$, where $p$ is the polarization absorbed. This operator acts on the electron alone. For $p = \sigma^{+}$ and $q = \sigma^{-}$ it would change $m_J$ by two, so that it vanishes in $5S_{1}/_{2}$. The weights of $|1,-1\rangle \to |1,+1\rangle$ are +4, $-5$ and +1 for $F' = 0$, 1 and 2 on the D2 line, in units of 1/12, and $-1$ and +1 for $F' = 1$ and 2 on the D1 line. At detunings far above the hyperfine splitting the leak falls as the fourth power of the detuning, and the sum of the rates as its square.

@@ -1,7 +1,7 @@
 # Theory: The stretched pairs in a tilted field
 
 <!-- begin nav -->
-[← Cooling across the core and two probe tones](two_probe_tones.md) · [Theory](README.md) · [All chapters](../README.md#chapters) · [Index](../docs/INDEX.md) · [1. Three-level model →](../chapters/01_three_level/README.md)
+[← Cooling across the core and two probe tones](two_probe_tones.md) · [Theory](README.md) · [All chapters](../chapters/README.md) · [Index](../docs/INDEX.md) · [1. Three-level model →](../chapters/01_three_level/README.md)
 <!-- end nav -->
 
 <!-- begin contents -->

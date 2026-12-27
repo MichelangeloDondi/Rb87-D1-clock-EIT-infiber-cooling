@@ -36,6 +36,12 @@ if "moving" in d:
     best = min(r["n"] for r in d["moving"]["rows"] if (r["line"], r["kind"]) == ("D1", "one"))
     known = run.found("D1 F'2 one")["n"]
     report("the best detuning of the moving cloud gives the estimate of chapter 34", abs(best / known - 1) < 0.10, "%.4f and %.4f" % (best, known))
+if "several" in d:
+    known = {r["kind"]: r["n"] for r in d["wide"]["rows"] if r["line"] == "D1"}
+    known["one and shift"] = float(run.O.load(os.path.join(run.ROOT, "chapters", "34_cooling_channels", "results"), "shifting.json")["87"]["D1 F'2 one"]["alone, shifting tone"]["n"])
+    known.update({k: known["one and shift"] for k in ("upper and shift", "probes and shift", "both controls and shift")}, **{"both controls": known["upper"]})
+    below = [(r["name"], r["seed"], round(r["n"], 5)) for r in d["several"]["rows"] if r["n"] < 0.95 * known[r["name"]]]
+    report("no search with more tones or from random settings ends more than 5 percent below the settings of the page", not below, "%d searches" % len(d["several"]["rows"]) if not below else str(below))
 if "across" in d:
     v = plots.page_values(d)
     report("the maxima of the cooling rate lie on the branches of Eq. (A44.7) within 5 percent of the axial frequency", float(v["apart_one"]) < 15 and float(v["apart_upper"]) < 15, "within %s and %s kHz" % (v["apart_one"], v["apart_upper"]))

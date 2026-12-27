@@ -1,8 +1,8 @@
 # Limitations of the cooling models
 
-[← README](../README.md) · [Approximations](APPROXIMATIONS.md) · [Measurements](MEASUREMENT.md) · [Index](INDEX.md)
+[← README](../README.md) · [Testing the simulation](TESTING.md) · [The measurement](MEASUREMENT.md) · [Index](INDEX.md)
 
-The predictions rest mainly on the polarizations and the mode profiles of the light inside the fiber. They also depend on state preparation, the initial temperature distribution and the selection of bound atoms. The last two sections describe the effects that every model omits.
+The predictions rest mainly on the polarizations and the mode profiles of the light inside the fiber. They also depend on state preparation, the initial temperature distribution and the selection of bound atoms. The last sections describe the effects that every model omits and the weight of the approximations.
 
 ## Sources of residual heating
 
@@ -34,7 +34,7 @@ Their balance with the cooling rate keeps the optimal Δ/2π at tens of megahert
 
 ### Light across the core
 
-In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. A second tone on the AOM follows the light shift across the core and gains nothing ([chapter 18](../chapters/18_initial_temperature/README.md)). Beams with flat profiles would make it uniform ([planned](planned/47_flat_one_beam.md)).
+In the thermal cloud of chapter 10 ⟨n⟩ after 10 ms is <!--v:cloud_factor-->3.4<!--/v--> times that on the axis. The cloud differs from the axis in its start, its motion and the light across the core. A second tone on the AOM follows the light shift across the core and gains nothing ([chapter 18](../chapters/18_initial_temperature/README.md)). Beams with flat profiles would make it uniform ([open question 7](OPEN_QUESTIONS.md#7-cooling-beams-with-a-flat-profile)).
 
 ### Field noise
 
@@ -96,7 +96,7 @@ The two lattice beams are linearly polarized and parallel, so that their light h
 
 ### Mode profiles
 
-Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. A part of the light in the LP₀₂ mode changes both along the fiber, with a period of <!--v:md_beat-->2<!--/v--> mm. One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:md_rise1-->42<!--/v--> percent, to <!--v:md_n1-->0.038<!--/v--> ([chapter 19](../chapters/19_guided_mode/README.md)). The photographs of the guided light need at least <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent. Modes that displace the light from the axis are left out. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md#guided-mode)). Planned chapters take [flat profiles](planned/47_flat_one_beam.md).
+Every beam has the profile J₀² of the fundamental mode, with w = 19 µm and centered on the axis. It sets the Rabi frequencies across the core and the depth of each site. A part of the light in the LP₀₂ mode changes both along the fiber, with a period of <!--v:md_beat-->2<!--/v--> mm. One percent in every beam raises ⟨n⟩ of the design to build now by <!--v:md_rise1-->42<!--/v--> percent, to <!--v:md_n1-->0.038<!--/v--> ([chapter 19](../chapters/19_guided_mode/README.md)). The photographs of the guided light need at least <!--v:md_low-->0.8<!--/v--> and <!--v:md_high-->1.3<!--/v--> percent. Modes that displace the light from the axis are left out. The spread of the axial trap frequency over the atoms tests the profile ([measurements](MEASUREMENT.md#guided-mode)). [Flat profiles](OPEN_QUESTIONS.md#7-cooling-beams-with-a-flat-profile) are an open question.
 
 ## Cloud selection in chapters 8 to 10
 
@@ -138,25 +138,45 @@ Here ν = ω_z/2π and S is the one-sided spectrum of the relative intensity noi
 
 The lattice repels the excited state. The model includes its light shift and moves the excited atom in the potential of the ground state. [Chapter 21](../chapters/21_anti_trapping/README.md) gives it a potential of its own, which changes ⟨n⟩ of the design to build now by <!--v:an_design-->+3 ± 3<!--/v--> percent and that of three other clouds by at most <!--v:an_most-->14<!--/v--> percent. The clouds of the D2 line include the interference between the paths through its excited sublevels ([chapter 13](../chapters/13_second_drive/README.md#interference-of-the-scattering-paths)). On the D1 line it changes ⟨n⟩ by a tenth or less and is left out.
 
-### Several atoms in a site
-
-The clouds of chapters 8 to 22 hold one atom in each site, which describes up to a thousand atoms in a cloud of 1.1 mm rms length. With 10⁴ atoms each has <!--v:dn_partners-->1.4<!--/v--> partners on average, and the collisions raise ⟨n⟩ of the design to build now to <!--v:dn_tone-->0.041<!--/v--> ([chapter 23](../chapters/23_density/README.md)).
-
 ### The field
 
 The field is constant during the 10 ms of cooling, as for drifts and slow noise. [Chapter 29](../chapters/29_field_noise/README.md) alone follows the clouds in a field that oscillates and in a flat noise. In a tilted field the model rotates the polarizations of the tones but keeps the emission pattern of the decay about the fiber axis. The tolerances to a transverse field are therefore estimates. Whether the tones follow the field or keep their laboratory frequencies changes ⟨n⟩ by at most <!--v:held_max-->1.0<!--/v--> percent within ±30 mG of the optimum.
 
 ### The motion across the core
 
-The axial state of a moving atom keeps the amplitude of each level as the depth of its site changes. This assumes an adiabatic change between two emissions.
+The axial state of a moving atom keeps the amplitude of each level as the depth of its site changes. This assumes an adiabatic change between two emissions. The radial and axial motions are coupled only through the local depth of the site ([chapter 9](../chapters/09_radial_motion/README.md)).
 
 ### The spectrum of the EOM
 
-Added as incoherent tones, the further lines of the EOM change ⟨n⟩ on the axis by <!--v:op_tol_orders-->less than 0.05<!--/v--> percent ([optics](OPTICS.md#tolerances)).
+Added as tones, the further lines of the EOM change ⟨n⟩ on the axis by <!--v:op_tol_orders-->less than 0.05<!--/v--> percent ([optics](OPTICS.md#tolerances)).
 
 ## Small omitted effects
 
 An atom scatters <!--v:lattice_photons-->0.02<!--/v--> photons of the lattice in 10 ms ([chapter 28](../chapters/28_lattice_map/README.md#the-photons-of-the-lattice)). Tunneling between sites stays below <!--v:tunneling-->10⁻¹⁴<!--/v--> Hz. The tensor light shift of the ground level is at most <!--v:tensor_Hz-->6<!--/v--> Hz. The radial force of the cooling light is <!--v:light_force-->2.4 × 10⁻⁴<!--/v--> of that of the lattice on an atom in |1,−1⟩ ([`tools/estimates.py`](../tools/estimates.py)).
+
+## Approximations and initial temperatures
+
+![The weight of four approximations of the model for the three initial temperatures](../images/approximations.png)
+
+*__Fig. 5. The weight of the approximations for the three initial temperatures.__ (a) The parameter of the Lamb–Dicke expansion, which must be small for the closed forms of the theory. (b) The thermal ⟨n⟩ of the harmonic oscillator of chapter 1 and of the lattice site. (c) The thermal population of the highest bound level relative to the lowest one, and the atoms lost in 10 ms at the optimum of chapter 7. At 100/15 µK the loss is below 10⁻⁹. (d) The rms radius of the cloud against the core.*
+
+The approximations weigh differently for the three initial temperatures, since a hotter cloud fills higher levels of the site and spreads further from the axis.
+
+### The axial motion
+
+The master equation does not expand in η, so that Fig. 5a concerns the closed forms alone. Chapter 1 keeps harmonic levels up to the trap depth. From chapter 2 on the 46 lowest bound states of the site replace them. In every chapter the thermal state is restricted to the bound levels. An atom recoiled above them counts as lost, and ⟨n⟩ refers to the atoms still trapped.
+
+### The radial motion
+
+Chapters 1 to 7 place the atoms on the fiber axis. The clouds from chapter 8 on fill the core, and from chapter 10 on each atom moves across it on a classical orbit. Clouds in Raman pulses whose whole motion is a wave function in three dimensions reach the same ⟨n⟩ within the errors ([chapter 36](../chapters/36_raman_cooling/README.md#tests-of-the-model)). The radial motion is not cooled in any chapter.
+
+### Independent atoms
+
+The chapters up to 22 compute one atom at a time, without collisions. Their results hold for a dilute filling of the lattice, up to about a thousand atoms in a cloud of 1.1 mm rms length. [Chapter 23](../chapters/23_density/README.md) puts several atoms in a site and follows the probe through the cloud. With 10⁴ atoms each has <!--v:dn_partners-->1.4<!--/v--> partners on average, and the collisions raise ⟨n⟩ of the design to build now to <!--v:dn_tone-->0.041<!--/v-->. [The results](RESULTS.md#the-best-configurations) give every scheme with 1.4 and with 14 partners in a site. The model leaves out light-assisted collisions and [the light that the atoms exchange](OPEN_QUESTIONS.md#4-light-that-the-atoms-exchange).
+
+### One setting for every initial temperature
+
+The optimum of chapter 7 was found at 200/30 µK. There an atom on the axis that starts from ⟨n⟩ = <!--v:transfer_nc-->0.63<!--/v--> or <!--v:transfer_nh-->3.97<!--/v--> still reaches <!--v:transfer_c-->4.8 × 10⁻³<!--/v--> or <!--v:transfer_h-->6.3 × 10⁻³<!--/v--> after 10 ms ([Design choices](DESIGN.md#cooling-scheme)).
 
 ## References
 

@@ -1,0 +1,93 @@
+# Open questions
+
+[← README](../README.md) · [Start here](../START_HERE.md) · [Limitations](LIMITATIONS.md) · [Index](INDEX.md)
+
+Each question below says what the study already knows, what is missing and where to begin. Fig. 1 places them along the path of the atoms.
+
+![The eleven open questions along the path of the atoms, colored by what each one needs first](../images/questions.png)
+
+*__Fig. 1. The open questions__ along the path of the atoms, from the core of the fiber to the use of the cooled cloud. The color says what each one needs first.*
+
+## In the apparatus
+
+![The mean axial occupation of the design to build now with one condition changed at a time, with what removes each limit and what each improvement takes](../images/budget.png)
+
+*__Fig. 2. What the unknown conditions can change.__ ⟨n⟩ of the moving cloud from 200/30 µK with one condition of the design to build now changed at a time. The vertical line is the design itself.*
+
+### 1. The atoms in the core
+
+The transport should bring the atoms into the core at about <!--v:tr_r-->100<!--/v-->/<!--v:tr_z-->17<!--/v--> µK, with <!--v:tr_followed-->98<!--/v--> percent of them on bound orbits ([chapter 20](../chapters/20_transport/README.md)). Neither their temperature nor their number has been measured there. A start at 400/60 µK leaves <!--v:hot_ground-->27<!--/v--> percent of the atoms trapped in the axial ground level, against <!--v:hot_ground0-->49<!--/v--> percent from 200/30 µK. The absorption of a weak probe gives the number. The lattice shifts the line by the local depth, so that the shape of the line should give their radial extent.
+
+### 2. The returned light and its purity
+
+With a quarter of the light returned in place of a half ⟨n⟩ of the design rises by <!--v:lp_held_R25-->68<!--/v--> percent, or by <!--v:lp_rise_R25-->41<!--/v--> percent once the light is searched again. At an extinction ratio of 10 dB the clock pair ends at <!--v:eq_d2_clock_eom_10-->0.062<!--/v--> in place of <!--v:eq_d2_clock_eom_pure-->0.016<!--/v-->. The atoms can measure the purity of each beam inside the fiber. The first step is the pumping into |2,+2⟩ of [the calibrations](MEASUREMENT.md#polarization-purity).
+
+### 3. The second guided mode
+
+One percent of the light in the LP₀₂ mode raises ⟨n⟩ of the design by <!--v:md_rise1-->42<!--/v--> percent, and the photographs of the guided light need about this much. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). Two settings of the coupling show whether a better launch removes it.
+
+## In the model
+
+### 4. Light that the atoms exchange
+
+The atoms of a site collide in the model, and the cloud absorbs the probe along its length (chapters [23](../chapters/23_density/README.md) and [26](../chapters/26_optical_depth/README.md)). A photon that one atom scatters and another absorbs is left out, as are the collisions that the cooling light assists. A photon on resonance is absorbed again on its way out of the cloud with a probability of about
+
+```math
+p \simeq \frac{N\sigma_0}{(2\pi)^{3/2}\ell_r\ell_z}, \qquad \sigma_0 = \frac{3\lambda^2}{2\pi}, \qquad (1)
+```
+
+for N atoms in a cloud of rms radius ℓ_r and length ℓ_z. At 200 µK across the core and a length of 1.1 mm this is 3 percent for 10⁴ atoms and a quarter for 10⁵. The detuning of the scattered light lowers it. The next step weighs this and adds the photon to the random events of [`core/collisions.py`](../core/collisions.py).
+
+### 5. The probe and the control swapped
+
+The strong control drives |2,+1⟩ and the dark state is mostly |1,−1⟩. Swapped, the strong field drives |1,−1⟩ → |2′,0⟩, whose dipole factor is 1/12 in place of 1/4. It needs three times the power for the same Rabi frequency, and the dark state lies mostly in |2,+1⟩, which other tones empty. Free tones allow both assignments. A search from the swapped one with the problem of [`core/free.py`](../core/free.py) decides between them, as those of [chapter 32](../chapters/32_free_tones/README.md) do for each pair.
+
+### 6. All parameters at once
+
+The study moves one parameter at a time, or draws several from their likely ranges ([chapter 24](../chapters/24_tolerances/README.md)). An analysis of the variance over all of them gives the share of each parameter, and of each pair of them, in the spread of ⟨n⟩. It starts from the stage `apparatus` of [`run.py`](../chapters/24_tolerances/run.py) in chapter 24, with more draws.
+
+## In the light and the fiber
+
+### 7. Cooling beams with a flat profile
+
+The light shift that places the narrow resonance falls away from the axis. With p_c(r) the profile of the control and p(r) that of the lattice the resonance lies at
+
+```math
+\frac{\delta_+(r)}{\omega_z(r)} \simeq \frac{\Omega_c^2}{4\omega_z}\frac{p_c(r)}{p(r)^{1/2}\left\{\Delta + \omega_S\left[1 - p(r)\right]\right\}}, \qquad (2)
+```
+
+with ω_S the shift of the line on the axis. Perfectly even light closes most of the gap to one atom on the axis on the D1 line, and little of it on the D2 line ([Appendix 34D](../chapters/34_cooling_channels/APPENDIX.md#d-cooling-light-wider-than-the-lattice)). Open are the profiles that a fiber can carry over its length and the tolerance to two launches of different sizes. The photographs of [the guided mode](APPARATUS.md#transverse-intensity-profile) give a first profile.
+
+### 8. Another core or a flat lattice
+
+At a fixed power P of each lattice beam the trap follows the 1/e² radius w of the mode:
+
+```math
+U \propto \frac{P}{w^2}, \qquad \omega_z \propto \frac{P^{1/2}}{w}, \qquad \omega_r \propto \frac{P^{1/2}}{w^2}, \qquad \eta \propto \frac{w^{1/2}}{P^{1/4}}. \qquad (3)
+```
+
+A mode of 10 µm binds the atoms more tightly and captures fewer of them from the molasses ([the fiber](IMPLEMENTATIONS.md#the-fiber)). A flat lattice holds every atom at the same depth, in a shallower trap. Neither has been followed through the cooling. The first step for a smaller core is one command, `simulate.py --mode-radius 10 --optimize`. For a flat lattice `profile` in [`core/trap.py`](../core/trap.py) takes the new shape.
+
+## Beyond the axial motion
+
+### 9. The motion across the core
+
+The cooling light acts along the fiber alone, and the atoms keep their radial temperature. It limits a memory in linear light and an interferometer. Our group studies cooling across the core with the control beam in the LP₁₁ and LP₂₁ modes. In the model [`core/modes.py`](../core/modes.py) holds light in two guided modes, and [`core/eit_3d.py`](../core/eit_3d.py) an atom whose whole motion is a wave function.
+
+### 10. Another atom and another wavelength
+
+![The hyperfine intervals and the ground sublevels of the two rubidium isotopes and of cesium](../images/isotopes.png)
+
+*__Fig. 3. The two rubidium isotopes and cesium.__ (a) The hyperfine interval of the ground level. (b) That of the excited level of the D1 line. (c) The number of ground sublevels.*
+
+⁸⁵Rb ends hotter than ⁸⁷Rb in the same fiber ([chapter 31](../chapters/31_rubidium85/README.md)). Cesium has a hyperfine interval of 1168 MHz in its excited D1 level, against 817 MHz in ⁸⁷Rb, which weakens the path through the second excited level ([Sect. T.26](../theory/four_paths.md#t26-no-exact-dark-state)). It also allows lattices whose light leaves the D2 line unshifted. Its data belong in [`core/constants.py`](../core/constants.py) beside those of the two isotopes, which `ISOTOPE` in [`config.py`](../config.py) selects.
+
+### 11. The release of the cooled atoms
+
+An atom released at once from the axial ground level keeps a spread of several photon momenta. A slow release brings the cloud to <!--v:use_T_low-->77<!--/v--> nK along the fiber ([chapter 40](../chapters/40_uses/README.md)). After a free expansion for a time t, a short harmonic kick of frequency ω_k and duration τ can remove the correlation of position and velocity:
+
+```math
+\omega_k^2\tau = \frac{1}{t} \quad \Rightarrow \quad v_\mathrm{f} = -\frac{z_\mathrm{i}}{t}. \qquad (4)
+```
+
+The final spread is then the length of the cloud over t. Open are the potential of the kick inside the fiber and the time that gravity and the guide allow.

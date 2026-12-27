@@ -1,7 +1,7 @@
 # 19. Light in two guided modes
 
 <!-- begin nav -->
-[← 18. Initial temperature and a second drive tone](../18_initial_temperature/README.md) · [All chapters](../../README.md#chapters) · [Index](../../docs/INDEX.md) · [20. Loading and transport →](../20_transport/README.md)
+[← 18. Initial temperature and a second drive tone](../18_initial_temperature/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [20. Loading and transport →](../20_transport/README.md)
 <!-- end nav -->
 
 The chapters before take every beam in the fundamental mode LP₀₁ of the hollow core. The core guides more modes, and a beam that enters the fiber excites several of them. This chapter puts a share of the power into LP₀₂, the next mode with the symmetry of the model. It reads the photographs of the guided light with these two modes and follows four clouds in them.

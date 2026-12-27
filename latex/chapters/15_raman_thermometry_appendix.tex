@@ -1,0 +1,33 @@
+% written by tools/latex.py from chapters/15_raman_thermometry/APPENDIX.md
+
+\pageappendix{chapters:15_raman_thermometry_appendix}
+
+\section{Lattice noise and parametric heating}\label{chapters:15_raman_thermometry_appendix:a-lattice-noise-and-parametric-heating}
+
+The depth of the lattice sets every trap frequency, and its fluctuations heat the atoms \cite{Savard1997_R1095}. Let $S(f)$ be the one-sided spectral density of the fractional fluctuation of the depth and $S_x(f)$ that of the position of the sites. A motion of frequency $\nu$ gains
+\begin{equation}
+\frac{d\langle n\rangle}{dt} = \pi^{2}\nu^{2} S(2\nu)\left(\langle n\rangle + \frac{1}{2}\right) + \frac{m (2\pi\nu)^{3}}{4\hbar} S_x(\nu), \qquad S_x = \frac{S_\varphi}{4k_{\rm L}^{2}}.
+\pageeq{A1}{eq:chapters:15_raman_thermometry_appendix:A1}
+\end{equation}
+
+The sites move when the relative phase $\varphi$ of the two lattice beams changes, with the density $S_{\varphi}$ and $k_L = 2\pi$/(1064~nm). The cooling relaxes $\langle n\rangle$ toward its stationary value $n_{\mathrm{ss}}$ at the rate $W$. On the axis $n_{\mathrm{ss}} = 4.5\times10^{-3}$ and $W = 260$~$s^{-1}$ over the last 5~ms of \hyperref[chapters:07_f1_interference]{chapter 7}. Each term of Eq.~\eqref{eq:chapters:15_raman_thermometry_appendix:A1} divided by $W$ is the rise of the stationary $\langle n\rangle$.
+
+The chapters leave this noise out. This holds, within 10~percent of the stationary $\langle n\rangle$, below three levels. Near $2\omega_z/2\pi = 602$~kHz the depth may carry $-126$~dB/Hz. Near $\omega_z$ the relative phase may carry $-145$ dBc/Hz of single-sideband noise. The frequency noise of the laser must stay below 4~Hz/$\surd$Hz $\times$ (1 m/$\Delta L$) for a difference $\Delta L$ of the two paths. At twice the radial frequency, 6.7~kHz, $-71$~dB/Hz raise the radial energy by 10~percent in 10~ms. The light does not cool this motion. The levels are estimates with one rate and one source of noise at a time.
+
+A calibrated noise of the depth also tests the cooling. On the axis $-116$~dB/Hz near $2\omega_z$ doubles the stationary $\langle n\rangle$, and the change of the sideband ratio then gives the cooling rate.
+
+\section{Other measurements of the axial motion}\label{chapters:15_raman_thermometry_appendix:b-other-measurements-of-the-axial-motion}
+
+A modulation of the lattice power near $2\omega_z$ gives a first value of $\omega_z$ before the Raman beams are installed. It drives the transition $n = 0$ $\to$ 2, at 596~kHz on the axis and 184~kHz at the edge of the trapped population, and the atoms leave the trap. The loss spectrum also shows the spread of $\omega_z$ across the core.
+
+A microwave pulse on $|1,-1\rangle \to |2,-1\rangle$ sees the carrier alone, since its Lamb--Dicke parameter is $2\times10^{-6}$. It calibrates the axial field. In a lattice that depends on the internal state such a pulse has motional sidebands, which read the axial ground level of Cs atoms after EIT cooling \cite{Kampschulte2014_033404}. Here this would need a circular component of the lattice light (\hyperref[theory:d1_line:t19-the-light-shifts-of-the-lattice]{Sect.~\ref{theory:d1_line:t19-the-light-shifts-of-the-lattice}}).
+
+\section{The addressed atoms against the conditions of the apparatus}\label{chapters:15_raman_thermometry_appendix:c-the-addressed-atoms-against-the-conditions-of-the-apparatus}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/15_raman_thermometry/images/figA1_conditions.pdf}
+  \caption{\pagefig{A15.1}{fig:A15.1}\textbf{The atoms in $|1,-1\rangle$ against the whole cloud.} $\langle n\rangle$ of the atoms that the pulse addresses over that of all the atoms after 10~ms, (a) against the purity of the light (\hyperref[chapters:14_polarization]{chapter 14}), with every setting held. Then with the settings optimized again (b) against the returned light and (c) the power of each lattice beam (\hyperref[chapters:16_light_powers]{chapter 16}), and (d) from three initial temperatures (\hyperref[chapters:18_initial_temperature]{chapter 18}).}
+\end{figure}
+
+In the cloud of the D2 design the addressed atoms keep 0.8 to 0.9 times $\langle n\rangle$ of the cloud when the returned light, the lattice or the initial temperature change (Fig.~\ref{fig:A15.1}). The pump holds most of the atoms in $|1,-1\rangle$ under all these conditions. On the D1 line without a pump the ratio is lower and varies more, from 0.4 to 0.6, since a part of the hot atoms stays in the other sublevels. One calibration with the model therefore serves the D2 design, while the D1 line needs the populations of the sublevels at each setting.

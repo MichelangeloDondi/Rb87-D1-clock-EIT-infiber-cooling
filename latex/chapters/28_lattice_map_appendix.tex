@@ -1,0 +1,45 @@
+% written by tools/latex.py from chapters/28_lattice_map/APPENDIX.md
+
+\pageappendix{chapters:28_lattice_map_appendix}
+
+\section{The photons of the lattice as quantum jumps}\label{chapters:28_lattice_map_appendix:a-the-photons-of-the-lattice-as-quantum-jumps}
+
+An atom at an antinode turns photons of the lattice into photons of another direction or polarization at the rate $\gamma$ of \hyperref[chapters:22_trapping_wavelength_appendix:b-the-photons-scattered-from-the-lattice]{Appendix 22}. In the field cos($k_t$ $z$) its rate is $\gamma \langle \cos^{2}(k_t z)\rangle$. The trajectories draw these photons as random events beside those of the cooling light. A photon that leaves at the cosine $u$ to the fiber takes the axial state $\psi$ to
+\begin{equation}
+\cos(k_\mathrm{t} z)~e^{-iuk_\mathrm{t} z}~\psi.
+\pageeq{A1}{eq:chapters:28_lattice_map_appendix:A1}
+\end{equation}
+
+The first part of the amplitude keeps the internal state and radiates as a dipole along the polarization \textbf{$x$} of the lattice. The second part is the sum of two dipoles,
+\begin{equation}
+i a_\mathrm{v}~\mathbf{e}'^{*} \cdot (\mathbf{x} \times \boldsymbol{\sigma}) = i a_\mathrm{v} \left( e'^{*}_z \sigma_y - e'^{*}_y \sigma_z \right),
+\pageeq{A2}{eq:chapters:28_lattice_map_appendix:A2}
+\end{equation}
+
+\noindent one along the fiber ($z$) and one across it. The Pauli matrix $\sigma_z$ of the electron keeps $m_F$ and can change $F$, and $\sigma_y$ changes $m_F$ by one. From $|1,-1\rangle$ the matrix $\sigma_z$ leads to $|2,-1\rangle$ with the share 3/4.
+
+At the center of a site the light has its maximum, so that the absorbed photon gives no momentum. The emitted one does. For a dipole across the fiber the mean of $u^{2}$ is 2/5, and a photon adds on average
+\begin{equation}
+\frac{2}{5}~\eta_\mathrm{t}^2 = \frac{2}{5}~\frac{\hbar k_\mathrm{t}^2}{2 m \omega_z}
+\pageeq{A3}{eq:chapters:28_lattice_map_appendix:A3}
+\end{equation}
+
+\noindent quanta to an atom in the axial ground level, 0.0027 in the lattice of the study. The radial motion gains three fifths of the recoil energy, 0.058~$\mu K$.
+
+\section{The searches}\label{chapters:28_lattice_map_appendix:b-the-searches}
+
+Figs.~\ref{fig:28.1} to \ref{fig:28.3} follow the configurations of \hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14} and the Raman pulses of \hyperref[chapters:36_raman_cooling]{chapter 36}. In every lattice each setting of the light and of the field is free, and a search lowers the fast estimate of \hyperref[chapters:32_free_tones_appendix:a-the-estimate]{chapter 32}.
+
+A first search starts from the settings of the study, with the offsets scaled by the axial frequency. The next ones start from the settings of the four nearest lattices, until none of them gains one percent. At 1064~nm neighboring lattices can still end in different families of settings. There the best of the settings of all lattices start up to five further searches each, until no lattice gains one percent.
+
+Moving clouds of 1100 atoms give $\langle n\rangle$ at the settings found, with the photons of Sec. A. A few hot atoms carry much of $\langle n\rangle$ in the coldest clouds, which scatter by up to a quarter of their value. Each point of a curve is the mean of twelve clouds of a stretched pair or of six of a clock pair, and their spread gives its error. The Raman pulses follow the search of chapter 36, with the sidebands at the axial frequency of the lattice. Their clouds leave out the photons of the lattice, which add less than $10^{-4}$ to $\langle n\rangle$.
+
+\section{The light held}\label{chapters:28_lattice_map_appendix:c-the-light-held}
+
+For Fig.~\ref{fig:28.2} the frequency and the Rabi frequency of every tone are stored as numbers at the optimum of the study (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/optima.py}{\texttt{core/\allowbreak{}optima.\allowbreak{}py}}). The lattice then changes around them. The light shifts of all the lines and the motion follow the new depth. A thermal cloud at 200/30~$\mu K$ fills it.
+
+The estimate can also change one effect of the depth alone. The lines shift as in the lattice of another depth while the axial motion stays, or the motion changes while the lines stay (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/core/lattices.py}{\texttt{core/\allowbreak{}lattices.\allowbreak{}py}}).
+
+\section{The searches with trajectories}\label{chapters:28_lattice_map_appendix:d-the-searches-with-trajectories}
+
+Figs.~\ref{fig:28.4} to \ref{fig:28.6} and the clouds of \hyperref[chapters:16_light_powers]{chapter 16} at other powers take the four clouds of chapters 10, 13 and 17. Their settings were searched with trajectories in eight lattices, at the shift $f_A$ of each chapter, and lie between these in the others. These clouds therefore end hotter than those of Fig.~\ref{fig:28.1}.
