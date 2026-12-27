@@ -152,7 +152,7 @@ A pump relaxes the choice. A σ⁻ pump on F = 1 → F′ = 1 empties |1,0⟩ an
 
 *__Fig. 5. What needs a magnetic shield.__ (a) ⟨n⟩ of the moving clouds on the D₂ line against an error of the field along the fiber. (b) The time up to which 90 percent of a stored pulse come back against the gradient of the field, for clouds of three rms lengths. The gray areas are measured fields ([chapter 39](../chapters/39_circular_lattice/README.md#the-field-without-and-with-a-shield)).*
 
-The cooling needs no shield. The clock pair with a pump bears an error of 1 G. The stretched pair bears <!--v:use_bear_stretched-->11<!--/v--> mG and the Raman pulses on |1,−1⟩ <!--v:use_bear_end-->27<!--/v--> mG before ⟨n⟩ doubles. Feedback to coils holds the field within 0.5 mG in an open laboratory.
+The cooling needs no shield. The clock pair with a pump tolerates an error of 1 G. The stretched pair tolerates <!--v:use_bear_stretched-->11<!--/v--> mG and the Raman pulses on |1,−1⟩ <!--v:use_bear_end-->27<!--/v--> mG before ⟨n⟩ doubles. Feedback to coils holds the field within 0.5 mG in an open laboratory.
 
 A memory needs a field that is even along the cloud. In the cloud of this study a gradient of <!--v:use_free_gradient-->1.5<!--/v--> mG/cm, reached in free space without a shield, leaves <!--v:use_t_held-->110<!--/v--> ms. A cloud of 10 mm rms length keeps a pulse for <!--v:use_t_long-->27<!--/v--> ms at 1 mG/cm. Longer storage in such a cloud takes a shield with a long solenoid, or microwave pulses that exchange both sublevels.
 

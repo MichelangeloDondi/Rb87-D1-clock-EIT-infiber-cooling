@@ -9,7 +9,9 @@
 Every computed number of a page stands between two comments in its source, <!--v:NAME-->...<!--/v-->, and core/pages.py writes it there from the files in results/. The list
 docs/sources.json holds the files of each number. It is found by a test: the content of every page is generated again with one file changed at random, and the numbers that move
 come from this file. A number without a file follows from config.py and the modules of core/ alone."""
+import ast
 import fnmatch
+import importlib.machinery
 import importlib.util
 import json
 import os
@@ -17,6 +19,7 @@ import random
 import re
 import sys
 import textwrap
+import warnings
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 LIST = os.path.join(ROOT, "docs", "sources.json")
@@ -25,9 +28,10 @@ STAGE = re.compile(r"^ +python run\.py ?(\S*) +(results/\S+) *(.*)$")
 TOOLS = {"images/worth.json": "tools/worth.py run", "images/estimates.json": "tools/estimates.py", "images/cloud_cases.json": "tools/cloud_cases.py run",
          "images/optics.json": "tools/optics.py --collect", "images/examples.json": "tools/examples.py run",
          "images/apparatus/profiles/10W__3_widths.json": "tools/fiber_figures.py profile 10W__3", "images/apparatus/profiles/6.5W__20_widths.json": "tools/fiber_figures.py profile 6.5W__20"}
-# the passes of the test: by what factor at most the numbers of a file move, and with how many digits a number of the file counts as computed. The round ones name the cases, so that they move in the last
-# pass alone. Each pass takes the numbers of the pages that the passes before it left as they are
-PASSES = ((1.25, 5), (2.5, 5), (2.5, 1))
+# the passes of the test: by what factor at most the numbers of a file move, with how many digits a number of the file counts as computed, and whether the pages write twelve digits. The round
+# numbers of a file name the cases, so that they move in the last pass alone. Each pass takes the numbers of the pages that the passes before it left as they are
+PASSES = ((1.01, 5, True), (1.25, 5, False), (2.5, 5, False), (2.5, 1, False))
+DIGITS = (re.compile(r"(%[-+ #0]*)(\.\*|\.\d+)?([feg])"), re.compile(r"(\{[^{}]*:[^{}.]*)\.\d+([feg]\})"), re.compile(r"^([^.]*)\.\d+([feg])$"))          # the formats of a number in a module: "%.2f" or "%.*f", "{:.2f}" and that of an f-string
 
 
 def below(path):
@@ -65,6 +69,39 @@ def command(path):
 
 
 # the numbers of the pages, and the test that finds their files -----------------------------------------------------------------------------------
+class Loader(importlib.machinery.SourceFileLoader):
+    """loads a module of the study for the test. The pages compare their numbers with each other and stop at a contradiction, which a changed file would be: these stops are left out. With twelve
+    digits in every format of a number a change of one percent shows in each number that follows from it, and the modules that draw keep their formats"""
+    twelve = False
+
+    def get_code(self, name):
+        path = self.get_filename(name)
+        tree, file = ast.parse(self.get_data(path)), os.path.basename(path)
+        if file in ("pages.py", "plots.py"):
+            tree = ast.fix_missing_locations(Unstopped().visit(tree))
+        for node in ast.walk(tree) if self.twelve and file not in ("figures.py", "level_scheme.py", "overview.py", "style.py") else ():
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                old = lambda m: ("%.0s" if m.group(2) == ".*" else "") + m.group(1) + ".12" + m.group(3)          # %.0s takes the argument of the star and prints nothing
+                node.value = DIGITS[1].sub(r"\1.12\2", DIGITS[0].sub(old, node.value))
+            elif isinstance(node, ast.FormattedValue) and node.format_spec:
+                for part in node.format_spec.values:
+                    if isinstance(part, ast.Constant):
+                        part.value = DIGITS[2].sub(r"\1.12\2", part.value)
+        return compile(tree, path, "exec")
+
+
+class Unstopped(ast.NodeTransformer):
+    def visit_Raise(self, node):
+        return ast.Pass()
+
+
+def finder(folder):
+    """the finder of the modules of the study, which loads them through Loader"""
+    if os.path.abspath(folder) != ROOT and not below(folder).startswith(("core", "chapters", "theory", "tools")):
+        raise ImportError(folder)
+    return importlib.machinery.FileFinder(folder, (Loader, [".py"]))
+
+
 def content(folder):
     """{page: {name: the number as the page writes it}} of the pages that one plots.py writes, or of the pages of the repository for the folder "". The scripts of another folder are
     forgotten first. The modules of core/ stay, with the physics that they have computed"""
@@ -81,7 +118,7 @@ def content(folder):
     here = os.path.join(ROOT, folder)
     sys.path.insert(0, here)
     os.chdir(here)
-    spec = importlib.util.spec_from_file_location("plots", os.path.join(here, "plots.py"))
+    spec = importlib.util.find_spec("plots")
     plots = importlib.util.module_from_spec(spec)
     sys.modules["plots"] = plots
     spec.loader.exec_module(plots)
@@ -104,6 +141,14 @@ def entries(q):
         held = lambda v: isinstance(v, float) or isinstance(v, list) and any(held(w) for w in v)
         return {k for k, v in q.items() if held(v)}.union(*(entries(v) for v in q.values()))
     return set().union(*(entries(v) for v in q)) if isinstance(q, list) else set()
+
+
+def prepare(twelve):
+    """a process of the test, whose modules write twelve digits or those of the pages"""
+    warnings.simplefilter("ignore")
+    Loader.twelve = twelve
+    sys.path_hooks.insert(0, finder)
+    sys.path_importer_cache.clear()
 
 
 def generate(job):
@@ -131,19 +176,22 @@ def build(asked=()):
     folders = ["" if d == "pages" else d for d in asked] or \
         ["", "theory"] + ["chapters/" + d for d in sorted(os.listdir(here)) if re.match(r"\d\d_", d) and os.path.exists(os.path.join(here, d, "plots.py"))]
     known = json.load(open(LIST, encoding="utf-8")) if asked and os.path.exists(LIST) else {}
-    with get_context("spawn").Pool(int(os.environ.get("RUN_WORKERS", "8"))) as pool:
-        still, files = {}, []
-        for (folder, *_), values, read in pool.imap_unordered(generate, [(folder, None, None, 1.0, 5) for folder in folders]):
-            if values is None:
-                raise SystemExit("the content of %s fails: %s" % (folder or "the pages of the repository", read))
-            still[folder] = values
-            files += [(folder, path) for path in read if path.endswith(".json") and "manifest" not in path]
-        out = {page: {k: [] for k in marked(page)} for values in still.values() for page in values}
-        print("%d files of results behind %d pages" % (len(files), len(out)), flush=True)
-        for by, digits in PASSES:
-            open_ = {(page, k) for page, names in out.items() for k, paths in names.items() if not paths}
-            left = {folder for folder, values in still.items() if any((page, k) in open_ for page, names in values.items() for k in names)}
-            jobs = [(folder, path, None, by, digits) for folder, path in files if folder in left]
+    out, files = {}, {}
+    for by, digits, twelve in PASSES:
+        with get_context("spawn").Pool(int(os.environ.get("RUN_WORKERS", "8")), prepare, (twelve,)) as pool:
+            still = {}
+            for (folder, *_), values, read in pool.imap_unordered(generate, [(folder, None, None, 1.0, 5) for folder in folders]):
+                if values is None and not twelve:
+                    raise SystemExit("the content of %s fails: %s" % (folder or "the pages of the repository", read))
+                if values is None:                                  # a figure of this folder has no room for twelve digits: the next passes test it
+                    print("%s keeps its digits: %s" % (folder, read), flush=True)
+                    continue
+                still[folder], files[folder] = values, [path for path in read if path.endswith(".json") and "manifest" not in path]
+                for page in values:
+                    out.setdefault(page, {k: [] for k in marked(page)})
+            left = {(page, k) for page, names in out.items() for k, paths in names.items() if not paths}
+            folders = [folder for folder in folders if folder not in still or any((page, k) in left for page, names in still[folder].items() for k in names)]
+            jobs = [(folder, path, None, by, digits) for folder in folders if folder in still for path in files[folder]]
             while jobs:
                 again = []
                 for k, ((folder, path, only, *_), values, why) in enumerate(pool.imap_unordered(generate, sorted(jobs, key=str), chunksize=4), 1):
@@ -156,7 +204,7 @@ def build(asked=()):
                         continue
                     for page, names in values.items():
                         for name, v in names.items():
-                            if (page, name) in open_ and v != still[folder][page].get(name):
+                            if (page, name) in left and v != still[folder][page].get(name):
                                 out[page][name].append(path)
                 jobs = again
     out = {**known, **{page: {k: sorted(set(v)) for k, v in names.items()} for page, names in out.items() if names}}

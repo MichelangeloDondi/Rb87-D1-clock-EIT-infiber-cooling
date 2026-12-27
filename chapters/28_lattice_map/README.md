@@ -4,7 +4,7 @@
 [← 27. Dark states and standing waves](../27_dark_states/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [29. Magnetic noise and lattice polarization →](../29_field_noise/README.md)
 <!-- end nav -->
 
-The depth of the lattice sets the axial frequency, and it shifts every line that the cooling light uses. This chapter asks how each scheme of the study bears another depth, from another power or from another wavelength. First the light is optimized again in each lattice, with every setting free. Then every tone stays as it is, as in a laboratory whose lattice is not the one expected.
+The depth of the lattice sets the axial frequency, and it shifts every line that the cooling light uses. This chapter asks how each scheme of the study tolerates another depth, from another power or from another wavelength. First the light is optimized again in each lattice, with every setting free. Then every tone stays as it is, as in a laboratory whose lattice is not the one expected.
 
 With the light optimized the depth is nearly a free choice. From 0.25 to 2 W per beam at 1064 nm the clock pair of the D2 line in the light of an EOM lies between <!--v:range_lo_d2c-->0.015<!--/v--> and <!--v:range_hi_d2c-->0.018<!--/v-->. With its light held the design to build now keeps ⟨n⟩ below 1.5 times its value until the depth falls by <!--v:tol_lo_now-->17<!--/v--> or grows by <!--v:tol_hi_now-->27<!--/v--> percent. A lattice of another wavelength always needs other light. With it every scheme cools at least as far as at 1064 nm.
 
@@ -32,11 +32,11 @@ The tones of 1064 nm miss the lines at another wavelength (thin lines), since th
 
 *__Fig. 28.2. The light held while the depth changes.__ (a) to (c) ⟨n⟩ from 200/30 µK against the depth of the lattice at 1064 nm. Every tone keeps the frequency and the power that are best at the depth of the study (gray line). The thin lines have the light optimized at each depth. (d) The depths between which ⟨n⟩ with the light held stays below 1.5 times its value at the gray line. An arrow marks an end beyond the depths computed.*
 
-Each curve has one minimum near the depth at which its light was optimized (Fig. 28.2a to c). A shallower lattice raises ⟨n⟩ more than a deeper one. The clock pair on the D2 line with optimized light bears <!--v:tol_lo_d2c-->16<!--/v--> percent less depth and <!--v:tol_hi_d2c-->41<!--/v--> percent more. The light is therefore best set for the lowest depth expected.
+Each curve has one minimum near the depth at which its light was optimized (Fig. 28.2a to c). A shallower lattice raises ⟨n⟩ more than a deeper one. The clock pair on the D2 line with optimized light tolerates <!--v:tol_lo_d2c-->16<!--/v--> percent less depth and <!--v:tol_hi_d2c-->41<!--/v--> percent more. The light is therefore best set for the lowest depth expected.
 
-The two pairs of the D1 line are the extremes (Fig. 28.2b). The clock pair stays below this limit everywhere. The stretched pair bears <!--v:tol_lo_d1s-->6<!--/v--> percent less depth and <!--v:tol_hi_d1s-->15<!--/v--> percent more, and at 0.7 of the depth its cooling fails.
+The two pairs of the D1 line are the extremes (Fig. 28.2b). The clock pair stays below this limit everywhere. The stretched pair tolerates <!--v:tol_lo_d1s-->6<!--/v--> percent less depth and <!--v:tol_hi_d1s-->15<!--/v--> percent more, and at 0.7 of the depth its cooling fails.
 
-The Raman pulses bear changes of the same size (Fig. 28.2c). The limits are <!--v:tol_lo_end-->24<!--/v--> and <!--v:tol_hi_end-->20<!--/v--> percent on |1,−1⟩ and <!--v:tol_lo_zero-->13<!--/v--> and <!--v:tol_hi_zero-->19<!--/v--> percent on |1,0⟩. At 0.6 of the depth the pulses still end at <!--v:held_0.6_end-->0.0020<!--/v--> and <!--v:held_0.6_zero-->0.025<!--/v-->.
+The Raman pulses tolerate changes of the same size (Fig. 28.2c). The limits are <!--v:tol_lo_end-->24<!--/v--> and <!--v:tol_hi_end-->20<!--/v--> percent on |1,−1⟩ and <!--v:tol_lo_zero-->13<!--/v--> and <!--v:tol_hi_zero-->19<!--/v--> percent on |1,0⟩. At 0.6 of the depth the pulses still end at <!--v:held_0.6_end-->0.0020<!--/v--> and <!--v:held_0.6_zero-->0.025<!--/v-->.
 
 On the D2 line two effects of the depth nearly cancel. A weaker lattice lowers the red sideband, as the root of the depth. It also shifts the lines less, so that the held tones stand further above them. The light shift that places the narrow resonance then falls as well.
 

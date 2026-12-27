@@ -145,7 +145,9 @@
 "eta": [
 "chapters/01_three_level/results/benchmark.json"
 ],
-"excess": [],
+"excess": [
+"chapters/01_three_level/results/optimum.json"
+],
 "excess_high": [
 "chapters/01_three_level/results/benchmark.json"
 ],
@@ -165,7 +167,9 @@
 "chapters/01_three_level/results/optimum_hotter.json",
 "chapters/01_three_level/results/transfer.json"
 ],
-"heat_ratio": [],
+"heat_ratio": [
+"chapters/01_three_level/results/optimum.json"
+],
 "hot_trunc": [
 "chapters/01_three_level/results/validation_hotter.json"
 ],
@@ -199,8 +203,12 @@
 "nstart_hotter": [
 "chapters/01_three_level/results/optimum_hotter.json"
 ],
-"p0": [],
-"power_rise": [],
+"p0": [
+"chapters/01_three_level/results/optimum.json"
+],
+"power_rise": [
+"chapters/01_three_level/results/optimum.json"
+],
 "power_step": [],
 "probe_width": [
 "chapters/01_three_level/results/optimum.json"
@@ -804,12 +812,16 @@
 "outside_1_pop": [
 "chapters/04_eom_aom/results/optimum.json"
 ],
-"outside_1_ss": [],
+"outside_1_ss": [
+"chapters/04_eom_aom/results/populations.json"
+],
 "outside_2": [],
 "outside_2_pop": [
 "chapters/04_eom_aom/results/optimum.json"
 ],
-"outside_ss": [],
+"outside_ss": [
+"chapters/04_eom_aom/results/populations.json"
+],
 "power_step": [],
 "power_tol": [
 "chapters/04_eom_aom/results/optimum.json"
@@ -1150,12 +1162,16 @@
 "outside_1_pop": [
 "chapters/06_second_dark_state/results/optimum.json"
 ],
-"outside_1_ss": [],
+"outside_1_ss": [
+"chapters/06_second_dark_state/results/populations.json"
+],
 "outside_2": [],
 "outside_2_pop": [
 "chapters/06_second_dark_state/results/optimum.json"
 ],
-"outside_ss": [],
+"outside_ss": [
+"chapters/06_second_dark_state/results/populations.json"
+],
 "power_step": [],
 "power_tol": [
 "chapters/06_second_dark_state/results/optimum.json"
@@ -1309,6 +1325,7 @@
 ],
 "doubling_text": [
 "chapters/06_second_dark_state/results/field.json",
+"chapters/06_second_dark_state/results/optimum.json",
 "chapters/07_f1_interference/results/field.json",
 "chapters/07_f1_interference/results/optimum.json"
 ],
@@ -1323,6 +1340,7 @@
 "chapters/07_f1_interference/results/optimum.json"
 ],
 "factor": [
+"chapters/06_second_dark_state/results/optimum.json",
 "chapters/07_f1_interference/results/optimum.json"
 ],
 "gain": [
@@ -1345,14 +1363,18 @@
 "n10_other": [
 "chapters/07_f1_interference/results/optimum.json"
 ],
-"n10_prev": [],
+"n10_prev": [
+"chapters/06_second_dark_state/results/optimum.json"
+],
 "n10_previous_config": [
 "chapters/07_f1_interference/results/previous.json"
 ],
 "omega_z": [
 "chapters/07_f1_interference/results/optimum.json"
 ],
-"other_factor": [],
+"other_factor": [
+"chapters/07_f1_interference/results/optimum.json"
+],
 "other_iterations": [],
 "outside": [
 "chapters/07_f1_interference/results/optimum.json"
@@ -1375,7 +1397,9 @@
 "power_tol": [
 "chapters/07_f1_interference/results/optimum.json"
 ],
-"power_tol_prev": [],
+"power_tol_prev": [
+"chapters/06_second_dark_state/results/optimum.json"
+],
 "rate_dominant": [
 "chapters/07_f1_interference/results/optimum.json"
 ],
@@ -1539,14 +1563,18 @@
 "outside_1_pop": [
 "chapters/08_cloud/results/optimum.json"
 ],
-"outside_1_ss": [],
+"outside_1_ss": [
+"chapters/08_cloud/results/populations.json"
+],
 "outside_2": [
 "chapters/08_cloud/results/optimum.json"
 ],
 "outside_2_pop": [
 "chapters/08_cloud/results/optimum.json"
 ],
-"outside_ss": [],
+"outside_ss": [
+"chapters/08_cloud/results/populations.json"
+],
 "power_step": [],
 "power_tol": [
 "chapters/08_cloud/results/optimum.json"
@@ -1788,12 +1816,10 @@
 "chapters/10_trajectories/results/optimum.json"
 ],
 "qs_step_high": [
-"chapters/09_radial_motion/results/map.json",
-"chapters/09_radial_motion/results/optimum.json"
+"chapters/09_radial_motion/results/map.json"
 ],
 "qs_step_low": [
-"chapters/09_radial_motion/results/map.json",
-"chapters/09_radial_motion/results/optimum.json"
+"chapters/09_radial_motion/results/map.json"
 ],
 "recoil": [
 "chapters/10_trajectories/results/previous.json"
@@ -2156,8 +2182,7 @@
 "chapters/11_d2_line/results/atomic_data.json"
 ],
 "beyond_d1": [
-"chapters/11_d2_line/results/beyond.json",
-"chapters/11_d2_line/results/cloud.json"
+"chapters/11_d2_line/results/beyond.json"
 ],
 "beyond_d1_B": [
 "chapters/11_d2_line/results/cloud.json"
@@ -2202,7 +2227,6 @@
 ],
 "mirrored_count": [],
 "random_below": [
-"chapters/11_d2_line/results/random.json",
 "chapters/11_d2_line/results/sweep.json"
 ],
 "random_starts": [],
@@ -2227,8 +2251,12 @@
 "chapters/12_pump_laser/results/final.json"
 ],
 "clock": [],
-"dark_d1": [],
-"dark_d2": [],
+"dark_d1": [
+"chapters/10_trajectories/results/optimum.json"
+],
+"dark_d2": [
+"chapters/10_trajectories/results/optimum.json"
+],
 "edge": [],
 "factor_d2": [
 "chapters/12_pump_laser/results/final.json"
@@ -2242,7 +2270,9 @@
 "home1_d1": [
 "chapters/12_pump_laser/results/final.json"
 ],
-"home_d2": [],
+"home_d2": [
+"chapters/10_trajectories/results/optimum.json"
+],
 "lines0": [
 "chapters/12_pump_laser/results/final.json"
 ],
@@ -2288,10 +2318,16 @@
 "peak1_d2": [
 "chapters/12_pump_laser/results/field.json"
 ],
-"photons_d1": [],
-"photons_d2": [],
+"photons_d1": [
+"chapters/10_trajectories/results/optimum.json"
+],
+"photons_d2": [
+"chapters/10_trajectories/results/optimum.json"
+],
 "pump_power_d1": [],
-"pumped_f2": [],
+"pumped_f2": [
+"chapters/10_trajectories/results/optimum.json"
+],
 "radial": [],
 "reach_d1": [
 "chapters/12_pump_laser/results/reach.json"
@@ -2470,8 +2506,7 @@
 },
 "chapters/14_polarization/APPENDIX.md": {
 "shift": [
-"chapters/11_d2_line/results/cloud.json",
-"chapters/13_second_drive/results/final.json"
+"chapters/11_d2_line/results/cloud.json"
 ]
 },
 "chapters/14_polarization/README.md": {
@@ -2554,7 +2589,6 @@
 "chapters/14_polarization/results/field.json"
 ],
 "further_at_design": [
-"chapters/11_d2_line/results/cloud.json",
 "chapters/14_polarization/results/further.json"
 ],
 "further_blue": [],
@@ -2691,16 +2725,13 @@
 "chapters/16_light_powers/results/power.json"
 ],
 "ad_hi_d2": [
-"chapters/14_polarization/results/final.json",
 "chapters/16_light_powers/results/power.json"
 ],
 "ad_lo_d1": [
-"chapters/14_polarization/results/final.json",
-"chapters/18_initial_temperature/results/starts.json"
+"chapters/16_light_powers/results/power.json"
 ],
 "ad_lo_d2": [
-"chapters/16_light_powers/results/light.json",
-"chapters/18_initial_temperature/results/starts.json"
+"chapters/16_light_powers/results/whole.json"
 ],
 "th_eta_mw": [
 "chapters/15_raman_thermometry/results/design.json"
@@ -2744,12 +2775,10 @@
 },
 "chapters/15_raman_thermometry/README.md": {
 "ad_hi_d2": [
-"chapters/14_polarization/results/final.json",
 "chapters/16_light_powers/results/power.json"
 ],
 "ad_lo_d2": [
-"chapters/16_light_powers/results/light.json",
-"chapters/18_initial_temperature/results/starts.json"
+"chapters/16_light_powers/results/whole.json"
 ],
 "im_over_d1": [
 "chapters/14_polarization/results/final.json"
@@ -2864,7 +2893,9 @@
 "th_n10c3": [
 "chapters/15_raman_thermometry/results/design.json"
 ],
-"th_nR10": [],
+"th_nR10": [
+"chapters/15_raman_thermometry/results/design.json"
+],
 "th_n_side": [],
 "th_od": [],
 "th_period": [
@@ -2912,7 +2943,9 @@
 "th_tail": [
 "chapters/15_raman_thermometry/results/design.json"
 ],
-"th_tail_hi": [],
+"th_tail_hi": [
+"chapters/15_raman_thermometry/results/design.json"
+],
 "th_tail_lo": [
 "chapters/15_raman_thermometry/results/design.json"
 ],
@@ -3255,7 +3288,9 @@
 "chapters/17_stretched_pair/results/impure.json"
 ],
 "err_deg": [],
-"field": [],
+"field": [
+"chapters/17_stretched_pair/results/final.json"
+],
 "field_D2": [
 "chapters/17_stretched_pair/results/final.json"
 ],
@@ -3265,7 +3300,9 @@
 "field_across_D2": [
 "chapters/17_stretched_pair/results/across.json"
 ],
-"field_axial": [],
+"field_axial": [
+"chapters/17_stretched_pair/results/final.json"
+],
 "gain_D2": [
 "chapters/13_second_drive/results/final.json",
 "chapters/17_stretched_pair/results/final.json"
@@ -3359,7 +3396,8 @@
 "chapters/17_stretched_pair/results/own_fields.json"
 ],
 "own_f10_gain": [
-"chapters/17_stretched_pair/results/own.json"
+"chapters/17_stretched_pair/results/own.json",
+"chapters/17_stretched_pair/results/own_fields.json"
 ],
 "own_f_50": [
 "chapters/17_stretched_pair/results/own_fields.json"
@@ -3394,12 +3432,16 @@
 "raman_D2": [
 "chapters/17_stretched_pair/results/reading.json"
 ],
-"raman_along": [],
+"raman_along": [
+"chapters/17_stretched_pair/results/reading.json"
+],
 "slope": [],
 "trapped_share": [
 "chapters/17_stretched_pair/results/second_line.json"
 ],
-"uniform": [],
+"uniform": [
+"chapters/17_stretched_pair/results/final.json"
+],
 "vector_mG": [
 "images/estimates.json"
 ],
@@ -3418,7 +3460,9 @@
 "num_nodes": [
 "chapters/17_stretched_pair/results/numerics.json"
 ],
-"num_sem": [],
+"num_sem": [
+"chapters/17_stretched_pair/results/numerics.json"
+],
 "plane_across": [
 "chapters/17_stretched_pair/results/plane.json"
 ],
@@ -3628,7 +3672,9 @@
 "hot_T_r": [
 "chapters/20_transport/results/cases.json"
 ],
-"hot_number": [],
+"hot_number": [
+"chapters/20_transport/results/cases.json"
+],
 "low_T_r": [
 "chapters/20_transport/results/cases.json"
 ],
@@ -3894,7 +3940,9 @@
 "second_d2_stretched": [
 "chapters/17_stretched_pair/results/final.json"
 ],
-"second_d2_tone": []
+"second_d2_tone": [
+"chapters/13_second_drive/results/final.json"
+]
 },
 "chapters/23_density/README.md": {
 "P10_d2_stretched": [
@@ -3934,18 +3982,26 @@
 "depth_d2_stretched": [
 "chapters/17_stretched_pair/results/final.json"
 ],
-"depth_d2_tone": [],
+"depth_d2_tone": [
+"chapters/13_second_drive/results/final.json"
+],
 "eff_10": [],
 "eff_100": [],
 "eff_1000": [],
 "events_dark": [
-"chapters/17_stretched_pair/results/final.json"
+"chapters/17_stretched_pair/results/final.json",
+"chapters/23_density/results/clouds.json",
+"chapters/23_density/results/probe.json"
 ],
 "events_rest": [
-"chapters/17_stretched_pair/results/final.json"
+"chapters/17_stretched_pair/results/final.json",
+"chapters/23_density/results/clouds.json",
+"chapters/23_density/results/probe.json"
 ],
 "events_tone": [
-"chapters/13_second_drive/results/final.json"
+"chapters/13_second_drive/results/final.json",
+"chapters/23_density/results/clouds.json",
+"chapters/23_density/results/probe.json"
 ],
 "first_d2_stretched": [
 "chapters/23_density/results/probe.json"
@@ -3968,6 +4024,7 @@
 "chapters/23_density/results/clouds.json"
 ],
 "n100_d2_stretched": [
+"chapters/17_stretched_pair/results/final.json",
 "chapters/23_density/results/clouds.json"
 ],
 "n1e4_d2_stretched": [
@@ -3984,7 +4041,9 @@
 "partners100_d2_tone": [
 "chapters/13_second_drive/results/final.json"
 ],
-"partners100_strong": [],
+"partners100_strong": [
+"chapters/13_second_drive/results/final.json"
+],
 "partners_1e4": [],
 "partners_1e5": [],
 "quanta_200": [],
@@ -3998,7 +4057,9 @@
 "slope_d2_tone": [
 "chapters/23_density/results/clouds.json"
 ],
-"stronger": [],
+"stronger": [
+"chapters/13_second_drive/results/final.json"
+],
 "taken_d2_stretched": [
 "chapters/17_stretched_pair/results/final.json",
 "chapters/23_density/results/probe.json"
@@ -4194,7 +4255,9 @@
 "narrow_P_tone": [
 "chapters/13_second_drive/results/final.json"
 ],
-"narrow_nu_tone": [],
+"narrow_nu_tone": [
+"chapters/13_second_drive/results/final.json"
+],
 "nu_high_stretched": [
 "chapters/24_tolerances/results/knobs.json"
 ],
@@ -4213,7 +4276,8 @@
 "rise": [],
 "same_dB": [
 "chapters/14_polarization/results/pump.json",
-"chapters/17_stretched_pair/results/impure.json"
+"chapters/17_stretched_pair/results/impure.json",
+"chapters/17_stretched_pair/results/tolerance.json"
 ],
 "sd_study": [
 "chapters/24_tolerances/results/apparatus.json"
@@ -4337,7 +4401,9 @@
 "one_most": [
 "chapters/25_lp02_lattice/results/lobe.json"
 ],
-"partners": [],
+"partners": [
+"chapters/25_lp02_lattice/results/shared.json"
+],
 "plate_hi": [
 "chapters/25_lp02_lattice/results/plate.json"
 ],
@@ -4428,8 +4494,7 @@
 "chapters/13_second_drive/results/final.json"
 ],
 "control_lost": [
-"chapters/13_second_drive/results/final.json",
-"chapters/26_optical_depth/results/budget.json"
+"chapters/13_second_drive/results/final.json"
 ],
 "control_over_probe": [
 "chapters/13_second_drive/results/final.json"
@@ -4444,9 +4509,11 @@
 "chapters/26_optical_depth/results/budget.json"
 ],
 "first_20_d2_tone": [
+"chapters/13_second_drive/results/final.json",
 "chapters/26_optical_depth/results/budget.json"
 ],
 "first_double_d2_tone": [
+"chapters/13_second_drive/results/final.json",
 "chapters/26_optical_depth/results/budget.json"
 ],
 "flux_ratio_d1": [
@@ -4458,6 +4525,7 @@
 "chapters/26_optical_depth/results/budget.json"
 ],
 "last_double_d2_tone": [
+"chapters/13_second_drive/results/final.json",
 "chapters/26_optical_depth/results/budget.json"
 ],
 "lost_d2_tone": [
@@ -4496,7 +4564,9 @@
 "again_d2_stretched": [
 "chapters/17_stretched_pair/results/final.json"
 ],
-"again_d2_tone": [],
+"again_d2_tone": [
+"chapters/13_second_drive/results/final.json"
+],
 "count": [],
 "finer": [],
 "photon_check": [
@@ -4615,7 +4685,9 @@
 "share_15_0_0": [
 "chapters/27_dark_states/results/impure.json"
 ],
-"share_1m1": [],
+"share_1m1": [
+"chapters/27_dark_states/results/standing.json"
+],
 "share_20_0_0": [
 "chapters/27_dark_states/results/impure.json"
 ],
@@ -4995,18 +5067,17 @@
 "chapters/29_field_noise/results/offsets.json"
 ],
 "equal_part": [
-"chapters/17_stretched_pair/results/final.json"
+"chapters/17_stretched_pair/results/final.json",
+"chapters/29_field_noise/results/offsets.json"
 ],
 "field_d2_stretched": [
 "chapters/17_stretched_pair/results/final.json"
 ],
 "freq_high_d1_stretched": [
-"chapters/29_field_noise/results/frequency.json",
-"chapters/29_field_noise/results/mains.json"
+"chapters/29_field_noise/results/frequency.json"
 ],
 "freq_high_d2_stretched": [
-"chapters/29_field_noise/results/frequency.json",
-"chapters/29_field_noise/results/mains.json"
+"chapters/29_field_noise/results/frequency.json"
 ],
 "freq_low_d1_stretched": [
 "chapters/29_field_noise/results/frequency.json"
@@ -5721,7 +5792,9 @@
 "theta2": [
 "chapters/33_aom_light/results/plan.json"
 ],
-"weak_line": [],
+"weak_line": [
+"chapters/33_aom_light/results/vapor.json"
+],
 "worst_above": [
 "chapters/33_aom_light/results/leak.json"
 ],
@@ -6016,7 +6089,8 @@
 "chapters/34_cooling_channels/results/strength.json"
 ],
 "strong_meet": [
-"chapters/34_cooling_channels/results/asked.json"
+"chapters/34_cooling_channels/results/asked.json",
+"chapters/34_cooling_channels/results/strength.json"
 ],
 "tone_GHz": [
 "chapters/34_cooling_channels/results/followed.json"
@@ -6268,12 +6342,15 @@
 "chapters/36_raman_cooling/results/final.json"
 ],
 "raman_photons": [
-"chapters/15_raman_thermometry/results/design.json"
+"chapters/15_raman_thermometry/results/design.json",
+"chapters/36_raman_cooling/results/final.json"
 ],
 "wave_nm": []
 },
 "chapters/36_raman_cooling/README.md": {
-"across_end_100": [],
+"across_end_100": [
+"chapters/36_raman_cooling/results/tolerance.json"
+],
 "across_end_300": [
 "chapters/36_raman_cooling/results/tolerance.json"
 ],
@@ -6357,8 +6434,12 @@
 "far_hot": [
 "chapters/36_raman_cooling/results/remaining.json"
 ],
-"gap_end": [],
-"gap_zero": [],
+"gap_end": [
+"chapters/36_raman_cooling/results/whole.json"
+],
+"gap_zero": [
+"chapters/36_raman_cooling/results/whole.json"
+],
 "half_um": [
 "chapters/36_raman_cooling/results/across.json"
 ],
@@ -6459,7 +6540,9 @@
 "read_high": [
 "chapters/36_raman_cooling/results/published.json"
 ],
-"read_low": [],
+"read_low": [
+"chapters/36_raman_cooling/results/published.json"
+],
 "sideband_11": [
 "chapters/36_raman_cooling/results/across.json"
 ],
@@ -6483,16 +6566,30 @@
 "after_chi": [
 "chapters/36_raman_cooling/results/published.json"
 ],
-"chain_dark": [],
+"chain_dark": [
+"chapters/36_raman_cooling/results/whole.json"
+],
 "estimate_gap": [
 "chapters/36_raman_cooling/results/search.json"
 ],
-"late_first_end": [],
-"late_first_zero": [],
-"late_impure_end": [],
-"late_impure_zero": [],
-"late_last_end": [],
-"late_last_zero": [],
+"late_first_end": [
+"chapters/36_raman_cooling/results/whole.json"
+],
+"late_first_zero": [
+"chapters/36_raman_cooling/results/whole.json"
+],
+"late_impure_end": [
+"chapters/36_raman_cooling/results/whole.json"
+],
+"late_impure_zero": [
+"chapters/36_raman_cooling/results/whole.json"
+],
+"late_last_end": [
+"chapters/36_raman_cooling/results/whole.json"
+],
+"late_last_zero": [
+"chapters/36_raman_cooling/results/whole.json"
+],
 "more_high": [
 "chapters/36_raman_cooling/results/published.json"
 ],
@@ -6508,7 +6605,9 @@
 "read_axis": [
 "chapters/36_raman_cooling/results/published.json"
 ],
-"read_low": [],
+"read_low": [
+"chapters/36_raman_cooling/results/published.json"
+],
 "spec_chi": [
 "chapters/36_raman_cooling/results/published.json"
 ],
@@ -6522,8 +6621,12 @@
 "tried_low": [
 "chapters/36_raman_cooling/results/published.json"
 ],
-"whole_dark": [],
-"whole_gap": []
+"whole_dark": [
+"chapters/36_raman_cooling/results/whole.json"
+],
+"whole_gap": [
+"chapters/36_raman_cooling/results/whole.json"
+]
 },
 "chapters/37_best_scheme/APPENDIX.md": {
 "after02_eom_10": [
@@ -6586,7 +6689,9 @@
 "all_toned_1": [
 "chapters/37_best_scheme/results/errors_d1.json"
 ],
-"all_toned_2": [],
+"all_toned_2": [
+"chapters/37_best_scheme/results/errors_d1.json"
+],
 "all_zero_1": [
 "chapters/37_best_scheme/results/errors.json"
 ],
@@ -6595,7 +6700,6 @@
 ],
 "alone_ratio": [
 "chapters/14_polarization/results/equal.json",
-"chapters/37_best_scheme/results/light.json",
 "chapters/37_best_scheme/results/map.json"
 ],
 "at1_end_hotter": [
@@ -6659,7 +6763,9 @@
 "fifth_stretched": [
 "chapters/37_best_scheme/results/removal.json"
 ],
-"hard_quanta": [],
+"hard_quanta": [
+"chapters/37_best_scheme/results/removal.json"
+],
 "held_clock_10": [
 "chapters/14_polarization/results/equal.json"
 ],
@@ -6928,14 +7034,16 @@
 "chapters/37_best_scheme/results/shared.json"
 ],
 "ratio_first": [
-"chapters/37_best_scheme/results/light.json",
 "chapters/37_best_scheme/results/map.json"
 ],
 "ratio_last": [
+"chapters/14_polarization/results/equal.json",
+"chapters/37_best_scheme/results/map.json"
+],
+"ratio_mid": [
 "chapters/37_best_scheme/results/light.json",
 "chapters/37_best_scheme/results/map.json"
 ],
-"ratio_mid": [],
 "sum_clock": [
 "chapters/37_best_scheme/results/collisions.json",
 "chapters/37_best_scheme/results/removal.json"
@@ -8223,7 +8331,6 @@
 "chapters/44_tripods/results/wide.json"
 ],
 "wide_gain": [
-"chapters/44_tripods/results/moving.json",
 "chapters/44_tripods/results/wide.json"
 ],
 "width_gap": [
@@ -8388,7 +8495,9 @@
 "chapters/09_radial_motion/results/optimum.json",
 "chapters/10_trajectories/results/optimum.json"
 ],
-"c10_sem": [],
+"c10_sem": [
+"chapters/10_trajectories/results/optimum.json"
+],
 "c8_n10": [
 "chapters/08_cloud/results/optimum.json"
 ],
@@ -8403,9 +8512,7 @@
 "chapters/06_second_dark_state/results/optimum.json"
 ],
 "track_B_low": [
-"chapters/06_second_dark_state/results/optimum.json",
-"chapters/09_radial_motion/results/optimum.json",
-"chapters/10_trajectories/results/optimum.json"
+"chapters/06_second_dark_state/results/optimum.json"
 ],
 "track_R": [],
 "worth_axis": [
@@ -8591,29 +8698,16 @@
 "chapters/07_f1_interference/results/optimum.json"
 ],
 "aom_high": [
-"chapters/04_eom_aom/results/optimum_colder.json",
-"chapters/06_second_dark_state/results/optimum.json",
-"chapters/06_second_dark_state/results/optimum_colder.json",
-"chapters/07_f1_interference/results/optimum.json"
+"chapters/06_second_dark_state/results/optimum_colder.json"
 ],
 "aom_low": [
-"chapters/04_eom_aom/results/optimum.json",
-"chapters/05_stark_zeeman/results/optimum.json",
-"chapters/06_second_dark_state/results/optimum_colder.json",
-"chapters/06_second_dark_state/results/optimum_highfield.json",
-"chapters/06_second_dark_state/results/optimum_hotter.json",
-"chapters/07_f1_interference/results/optimum_hotter.json"
+"chapters/05_stark_zeeman/results/optimum_hotter.json"
 ],
 "aom_rf_high": [
-"chapters/06_second_dark_state/results/optimum.json",
-"chapters/09_radial_motion/results/optimum.json",
-"chapters/10_trajectories/results/optimum.json"
+"chapters/06_second_dark_state/results/optimum.json"
 ],
 "aom_rf_low": [
-"chapters/04_eom_aom/results/optimum.json",
-"chapters/05_stark_zeeman/results/optimum.json",
-"chapters/07_f1_interference/results/optimum.json",
-"chapters/08_cloud/results/optimum.json"
+"chapters/05_stark_zeeman/results/optimum.json"
 ],
 "best_tone": [
 "chapters/13_second_drive/results/final.json",
@@ -8635,10 +8729,12 @@
 "chapters/11_d2_line/results/cloud.json"
 ],
 "cross_axial": [
+"chapters/07_f1_interference/results/field.json",
 "chapters/07_f1_interference/results/optimum.json"
 ],
 "cross_iso": [
-"chapters/07_f1_interference/results/field.json"
+"chapters/07_f1_interference/results/field.json",
+"chapters/07_f1_interference/results/optimum.json"
 ],
 "design_later": [
 "chapters/12_pump_laser/results/final.json"
@@ -8653,34 +8749,16 @@
 "chapters/23_density/results/headline.json"
 ],
 "drive4_high": [
-"chapters/04_eom_aom/results/optimum_colder.json",
-"chapters/06_second_dark_state/results/optimum.json",
-"chapters/06_second_dark_state/results/optimum_colder.json",
-"chapters/07_f1_interference/results/optimum.json"
+"chapters/06_second_dark_state/results/optimum_colder.json"
 ],
 "drive4_low": [
-"chapters/04_eom_aom/results/optimum.json",
-"chapters/05_stark_zeeman/results/optimum.json",
-"chapters/05_stark_zeeman/results/optimum_hotter.json",
-"chapters/06_second_dark_state/results/optimum_colder.json",
-"chapters/06_second_dark_state/results/optimum_highfield.json",
-"chapters/06_second_dark_state/results/optimum_hotter.json",
-"chapters/07_f1_interference/results/optimum_hotter.json"
+"chapters/05_stark_zeeman/results/optimum_hotter.json"
 ],
 "drive_high": [
-"chapters/04_eom_aom/results/optimum_colder.json",
-"chapters/06_second_dark_state/results/optimum.json",
-"chapters/06_second_dark_state/results/optimum_colder.json",
-"chapters/07_f1_interference/results/optimum.json"
+"chapters/06_second_dark_state/results/optimum_colder.json"
 ],
 "drive_low": [
-"chapters/04_eom_aom/results/optimum.json",
-"chapters/05_stark_zeeman/results/optimum.json",
-"chapters/05_stark_zeeman/results/optimum_hotter.json",
-"chapters/06_second_dark_state/results/optimum_colder.json",
-"chapters/06_second_dark_state/results/optimum_highfield.json",
-"chapters/06_second_dark_state/results/optimum_hotter.json",
-"chapters/07_f1_interference/results/optimum_hotter.json"
+"chapters/05_stark_zeeman/results/optimum_hotter.json"
 ],
 "eq_d1_clock_aoms_pure": [
 "chapters/14_polarization/results/equal.json"
@@ -8769,6 +8847,7 @@
 "chapters/07_f1_interference/results/field.json"
 ],
 "noise_axial7": [
+"chapters/07_f1_interference/results/field.json",
 "chapters/07_f1_interference/results/optimum.json"
 ],
 "own_c": [
@@ -9008,7 +9087,8 @@
 "chapters/07_f1_interference/results/optimum.json"
 ],
 "hf_cross": [
-"chapters/07_f1_interference/results/field.json"
+"chapters/07_f1_interference/results/field.json",
+"chapters/07_f1_interference/results/optimum.json"
 ],
 "hf_factor": [
 "chapters/07_f1_interference/results/optimum.json"
@@ -9051,11 +9131,18 @@
 "chapters/19_guided_mode/results/shares.json"
 ],
 "noise_axial": [
+"chapters/07_f1_interference/results/field.json",
 "chapters/07_f1_interference/results/optimum.json"
 ],
-"op_gain_present": [],
-"op_split_gain": [],
-"op_split_n10": [],
+"op_gain_present": [
+"images/optics.json"
+],
+"op_split_gain": [
+"images/optics.json"
+],
+"op_split_n10": [
+"images/optics.json"
+],
 "op_tol_orders": [
 "images/optics.json"
 ],
@@ -9153,7 +9240,8 @@
 "chapters/07_f1_interference/results/highfield.json"
 ],
 "hf_cross": [
-"chapters/07_f1_interference/results/field.json"
+"chapters/07_f1_interference/results/field.json",
+"chapters/07_f1_interference/results/optimum.json"
 ],
 "hf_factor": [
 "chapters/07_f1_interference/results/optimum.json"
@@ -9168,6 +9256,7 @@
 "chapters/45_lattice_light/results/sweeps.json"
 ],
 "noise_axial": [
+"chapters/07_f1_interference/results/field.json",
 "chapters/07_f1_interference/results/optimum.json"
 ],
 "noise_clause": [
@@ -9183,9 +9272,7 @@
 "chapters/06_second_dark_state/results/optimum.json"
 ],
 "track_B_low": [
-"chapters/06_second_dark_state/results/optimum.json",
-"chapters/09_radial_motion/results/optimum.json",
-"chapters/10_trajectories/results/optimum.json"
+"chapters/06_second_dark_state/results/optimum.json"
 ]
 },
 "docs/NOTATION.md": {
@@ -9254,42 +9341,80 @@
 "op_ext_db": [
 "images/optics.json"
 ],
-"op_ext_present": [],
-"op_ext_present_pump": [],
+"op_ext_present": [
+"images/optics.json"
+],
+"op_ext_present_pump": [
+"images/optics.json"
+],
 "op_ext_pump_rate": [
 "images/optics.json"
 ],
-"op_f2_fine": [],
+"op_f2_fine": [
+"images/optics.json"
+],
 "op_f2_trap": [
 "images/optics.json"
 ],
-"op_f2_zeeman": [],
+"op_f2_zeeman": [
+"images/optics.json"
+],
 "op_field_text": [
 "images/optics.json"
 ],
 "op_floor": [
 "images/optics.json"
 ],
-"op_gain_present": [],
-"op_gain_split": [],
-"op_hfs_e": [],
-"op_hfs_g": [],
+"op_gain_present": [
+"images/optics.json"
+],
+"op_gain_split": [
+"images/optics.json"
+],
+"op_hfs_e": [
+"images/optics.json"
+],
+"op_hfs_g": [
+"images/optics.json"
+],
 "op_hot": [],
-"op_hot_pop": [],
-"op_hot_share": [],
+"op_hot_pop": [
+"images/optics.json"
+],
+"op_hot_share": [
+"images/optics.json"
+],
 "op_lines": [],
-"op_minor_pop": [],
-"op_minor_share": [],
-"op_n1m1": [],
-"op_n7": [],
-"op_pop1m1": [],
-"op_pp_delta": [],
+"op_minor_pop": [
+"images/optics.json"
+],
+"op_minor_share": [
+"images/optics.json"
+],
+"op_n1m1": [
+"images/optics.json"
+],
+"op_n7": [
+"images/optics.json"
+],
+"op_pop1m1": [
+"images/optics.json"
+],
+"op_pp_delta": [
+"images/optics.json"
+],
 "op_pp_eit": [
 "images/optics.json"
 ],
-"op_pp_minor_share": [],
-"op_pp_n1m1": [],
-"op_pp_pop1m1": [],
+"op_pp_minor_share": [
+"images/optics.json"
+],
+"op_pp_n1m1": [
+"images/optics.json"
+],
+"op_pp_pop1m1": [
+"images/optics.json"
+],
 "op_pump_10": [
 "images/optics.json"
 ],
@@ -9305,7 +9430,9 @@
 "op_raman_max": [
 "images/optics.json"
 ],
-"op_restart_gain": [],
+"op_restart_gain": [
+"images/optics.json"
+],
 "op_restart_same": [],
 "op_rf_pp": [
 "images/optics.json"
@@ -9316,7 +9443,9 @@
 "op_search_hi": [
 "images/optics.json"
 ],
-"op_search_lo": [],
+"op_search_lo": [
+"images/optics.json"
+],
 "op_search_workers": [],
 "op_secular": [
 "images/optics.json"
@@ -9324,7 +9453,9 @@
 "op_shift": [
 "images/optics.json"
 ],
-"op_split_gain": [],
+"op_split_gain": [
+"images/optics.json"
+],
 "op_tol_orders": [
 "images/optics.json"
 ],
@@ -9591,6 +9722,7 @@
 "chapters/17_stretched_pair/results/final.json"
 ],
 "st_same_dB": [
+"chapters/14_polarization/results/pump.json",
 "chapters/17_stretched_pair/results/impure.json",
 "chapters/17_stretched_pair/results/tolerance.json"
 ],
@@ -10046,10 +10178,12 @@
 "dip_probe": [],
 "dip_probe2": [],
 "dz6": [
-"chapters/06_second_dark_state/results/optimum.json"
+"chapters/06_second_dark_state/results/optimum.json",
+"theory/results/theory.json"
 ],
 "dz7": [
-"chapters/07_f1_interference/results/optimum.json"
+"chapters/07_f1_interference/results/optimum.json",
+"theory/results/theory.json"
 ],
 "dz_need": [
 "theory/results/theory.json"
@@ -10085,6 +10219,7 @@
 "chapters/07_f1_interference/results/field_sweep.json"
 ],
 "field_scale": [
+"chapters/07_f1_interference/results/optimum.json",
 "theory/results/theory.json"
 ],
 "hf_B": [

@@ -66,7 +66,7 @@ Fig. 4 changes one condition of the apparatus at a time and holds every setting.
 
 With its light optimized a deeper lattice cools as well or better (Fig. 5a and b). From 0.25 to 2 W per beam ⟨n⟩ of the clock pair on the D2 line stays between <!--v:lat_range_lo_d2c-->0.015<!--/v--> and <!--v:lat_range_hi_d2c-->0.018<!--/v-->. The pulses on |1,−1⟩ are the exception and rise from <!--v:lat_at_0.125_end-->0.00034<!--/v--> at 0.125 W to <!--v:lat_at_2_end-->0.0011<!--/v--> at 2 W.
 
-With its light held the design to build now bears a depth lower by <!--v:lat_tol_lo_now-->17<!--/v--> or higher by <!--v:lat_tol_hi_now-->27<!--/v--> percent (Fig. 5d). The sidebands of the thermometry give the depth within a few percent, after which the light can be set for it ([chapter 28](../chapters/28_lattice_map/README.md)).
+With its light held the design to build now tolerates a depth lower by <!--v:lat_tol_lo_now-->17<!--/v--> or higher by <!--v:lat_tol_hi_now-->27<!--/v--> percent (Fig. 5d). The sidebands of the thermometry give the depth within a few percent, after which the light can be set for it ([chapter 28](../chapters/28_lattice_map/README.md)).
 
 A lattice shallower than expected raises ⟨n⟩ more than a deeper one. The clock pair of the D1 line with one EOM hardly depends on the depth, and the stretched pair of this line is the most sensitive scheme ([chapter 28](../chapters/28_lattice_map/README.md#the-light-held-while-the-depth-changes)).
 
@@ -96,9 +96,9 @@ A laboratory begins with settings that err. With rms errors of 2 MHz for the las
 
 ## Noise and what removes it
 
-![The amplitude of ten kinds of noise that each scheme bears, over that of the most sensitive scheme, with what a laboratory has without and with a remedy](../chapters/42_noise/images/fig1_budget.png)
+![The amplitude of ten kinds of noise that each scheme tolerates, over that of the most sensitive scheme, with what a laboratory has without and with a remedy](../chapters/42_noise/images/fig1_budget.png)
 
-*__Fig. 8. What each scheme bears.__ The amplitude of ten kinds of noise at which ⟨n⟩ rises by half, over that of the most sensitive scheme, which the row names. The gray arrows lead from a laboratory without the technique to one with it, both assumed.*
+*__Fig. 8. What each scheme tolerates.__ The amplitude of ten kinds of noise at which ⟨n⟩ rises by half, over that of the most sensitive scheme, which the row names. The gray arrows lead from a laboratory without the technique to one with it, both assumed.*
 
 Four demands remain, and common equipment meets each of them with one technique ([chapter 42](../chapters/42_noise/README.md)). A lock to a line of rubidium keeps the laser within <!--v:tol_laser-->2.3<!--/v--> MHz. Two servos hold the ratio of the strong tones of the clock pair within <!--v:tol_ratio-->6<!--/v--> percent. A trigger on the mains and a calibration between the runs hold the field of the stretched pair within <!--v:tol_field-->9<!--/v--> mG. One laser for both lattice beams, over equal paths, keeps their relative phase below <!--v:tol_phase-->−125<!--/v--> dBc/Hz at 300 kHz.
 

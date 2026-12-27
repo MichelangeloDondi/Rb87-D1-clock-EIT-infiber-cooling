@@ -10,11 +10,11 @@ Four demands remain. The laser stays within <!--v:tol_laser-->2.3<!--/v--> MHz o
 
 ## The budget
 
-![The amplitude of ten kinds of noise that each scheme bears, over that of the most sensitive scheme, with what a laboratory has without and with a remedy](images/fig1_budget.png)
+![The amplitude of ten kinds of noise that each scheme tolerates, over that of the most sensitive scheme, with what a laboratory has without and with a remedy](images/fig1_budget.png)
 
-*__Fig. 42.1. What each scheme bears.__ The amplitude at which the estimate of ⟨n⟩ ([chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate)) rises by half, over that of the most sensitive scheme, which the row names. Open symbols with an arrow bear more than the largest amplitude computed. The gray arrows lead from the noise of a laboratory without the technique to that with it. Both values are assumed ([Appendix A](APPENDIX.md#a-the-assumed-laboratory)).*
+*__Fig. 42.1. What each scheme tolerates.__ The amplitude at which the estimate of ⟨n⟩ ([chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate)) rises by half, over that of the most sensitive scheme, which the row names. Open symbols with an arrow tolerate more than the largest amplitude computed. The gray arrows lead from the noise of a laboratory without the technique to that with it. Both values are assumed ([Appendix A](APPENDIX.md#a-the-assumed-laboratory)).*
 
-The critical noise differs from scheme to scheme (Fig. 42.1). A slow error of the field up to 20 mG matters for the stretched pair alone. Raman pulses on |1,−1⟩ bear it as well, and at 50 mG their ⟨n⟩ is <!--v:pulses_50-->6.7<!--/v--> times higher ([chapter 36](../36_raman_cooling/README.md)). The ratio of two tones matters for the clock pair alone, whose control and repumper shift the two-photon resonance in opposite directions ([chapter 32](../32_free_tones/README.md#the-power-of-each-tone)). A change of all powers by 10 percent changes no scheme by half, so that a drift of the coupling into the fiber is harmless.
+The critical noise differs from scheme to scheme (Fig. 42.1). A slow error of the field up to 20 mG matters for the stretched pair alone. Raman pulses on |1,−1⟩ tolerate it as well, and at 50 mG their ⟨n⟩ is <!--v:pulses_50-->6.7<!--/v--> times higher ([chapter 36](../36_raman_cooling/README.md)). The ratio of two tones matters for the clock pair alone, whose control and repumper shift the two-photon resonance in opposite directions ([chapter 32](../32_free_tones/README.md#the-power-of-each-tone)). A change of all powers by 10 percent changes no scheme by half, so that a drift of the coupling into the fiber is harmless.
 
 The Raman pulses on |1,−1⟩ reach the lowest ⟨n⟩. The noise of the lattice heats every scheme by the same number of quanta per second, so that it shows first in these pulses. For EIT cooling the lattice may be louder by <!--v:louder-->5 to 9<!--/v--> dB.
 

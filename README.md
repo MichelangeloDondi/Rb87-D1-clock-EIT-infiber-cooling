@@ -39,7 +39,7 @@ The design to build now cools the clock pair |1,−1⟩, |2,+1⟩ with the 780 n
 
 *__Fig. 4. The configurations of EIT cooling.__ Each row names the light and the ground sublevels |F,m_F⟩ that it joins. The first row is the design to build now at its settings. The others have every setting optimized for each case. (a) The calculated ⟨n⟩ of the moving cloud with one atom in a site, in pure light and at extinction ratios of 20 and 10 dB. The band holds 68 percent of the apparatus that the laboratory may have, with the median as a line. (b) The same in pure light with several atoms in a site. (c) The additions to a 780 nm laser, an EOM with one drive, an AOM in double pass and a pair of coils. The level counts them. The field may err by the value given before ⟨n⟩ rises by half.*
 
-With every setting of this light optimized again ⟨n⟩ falls to <!--v:eq_d2_clock_eom_pure-->0.016<!--/v-->, and to <!--v:eq_d2_clock_eom_20-->0.023<!--/v--> at an extinction ratio of 20 dB. The same laser and modulators cool the stretched pair |1,+1⟩, |2,+1⟩ in a field of 50 G that repeats within 10 mG. This pair bears impure light. At 10 dB it ends at <!--v:eq_d2_stretched_eom_10-->0.0089<!--/v--> and the clock pair at <!--v:eq_d2_clock_eom_10-->0.062<!--/v-->.
+With every setting of this light optimized again ⟨n⟩ falls to <!--v:eq_d2_clock_eom_pure-->0.016<!--/v-->, and to <!--v:eq_d2_clock_eom_20-->0.023<!--/v--> at an extinction ratio of 20 dB. The same laser and modulators cool the stretched pair |1,+1⟩, |2,+1⟩ in a field of 50 G that repeats within 10 mG. This pair tolerates impure light. At 10 dB it ends at <!--v:eq_d2_stretched_eom_10-->0.0089<!--/v--> and the clock pair at <!--v:eq_d2_clock_eom_10-->0.062<!--/v-->.
 
 Further equipment lowers ⟨n⟩. With an AOM for each tone the two pairs reach <!--v:eq_d2_clock_aoms_pure-->0.012<!--/v--> and <!--v:eq_d2_stretched_aoms_pure-->0.0052<!--/v--> ([chapter 33](chapters/33_aom_light/README.md)). With a laser at 795 nm one more tone brings the clock pair to <!--v:free_d1_shifted-->0.0049<!--/v--> ([chapter 34](chapters/34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels)). In circular lattice light the stretched pair ends at <!--v:use_circle_d1-->0.0034<!--/v--> ([chapter 39](chapters/39_circular_lattice/README.md#the-stretched-pair-in-circular-light)).
 
@@ -51,7 +51,7 @@ These values hold for one atom in each site. In a cloud of 10⁴ atoms an atom s
 
 *__Fig. 5. The limits of the design to build now.__ ⟨n⟩ of the moving cloud from 200/30 µK (radial/axial) with one condition changed at a time. The vertical line is the design itself, with one atom in each site, pure light in the LP₀₁ mode and half of the light returned.*
 
-An idle line of the EOM runs with the control, excites the dark sublevel and causes a third of ⟨n⟩ ([chapter 32](chapters/32_free_tones/README.md)). Impure light harms the clock pair most. A lattice deeper by <!--v:lat_tol_hi_now-->27<!--/v--> or shallower by <!--v:lat_tol_lo_now-->17<!--/v--> percent raises ⟨n⟩ by half as long as the light is held. The sidebands of the thermometry give the depth within a few percent, after which the light can be set for it.
+An idle line of the EOM runs with the control, excites the dark sublevel and causes a third of ⟨n⟩ ([chapter 32](chapters/32_free_tones/README.md)). Impure light raises ⟨n⟩ of the clock pair most. A lattice deeper by <!--v:lat_tol_hi_now-->27<!--/v--> or shallower by <!--v:lat_tol_lo_now-->17<!--/v--> percent raises ⟨n⟩ by half as long as the light is held. The sidebands of the thermometry give the depth within a few percent, after which the light can be set for it.
 
 The returned light, the modes of the guided light, the temperature and the number of atoms in the core are not measured yet. Drawn from their likely ranges, they give the clock pair a median of <!--v:ap_median_tone-->0.14<!--/v--> with 68 percent of the cases between <!--v:ap_low_tone-->0.074<!--/v--> and <!--v:ap_high_tone-->0.23<!--/v-->. The coupling into the fiber decides most of this spread, so that it is the first thing to measure ([chapter 24](chapters/24_tolerances/README.md)). Light optimized for a quarter of the returned light still brings the clock pair to <!--v:ret_quarter-->0.023<!--/v--> ([chapter 16](chapters/16_light_powers/README.md)). [Limitations](docs/LIMITATIONS.md) gives every assumption, its weight and a test for it.
 
@@ -107,7 +107,7 @@ The [theory](theory/README.md) derives EIT cooling from the two-level atom to th
 
 ## Citation
 
-- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 2.7.0 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
+- M. Dondi, *A design for EIT cooling of ⁸⁷Rb to the axial ground state in a hollow-core fiber*, version 2.7.1 (2026), https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling.
 
 [`CITATION.cff`](CITATION.cff) gives the same reference, and [`CHANGELOG.md`](CHANGELOG.md) lists the contents of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases).
 

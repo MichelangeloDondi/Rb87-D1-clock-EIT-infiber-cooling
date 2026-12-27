@@ -2,6 +2,10 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.7.1
+
+`sources.py` finds the file of results behind 3,176 of the 3,731 computed numbers, against 3,097 before. The test changes a file by one percent and compares twelve digits of every number. The numbers without a file follow from [`config.py`](config.py) and the modules of [`core/`](core/README.md). No result changes.
+
 ## 2.7.0
 
 The repository has a shorter first page, a page that tests the simulation, a guide to its extension and the whole text as LaTeX.

@@ -52,7 +52,7 @@ A second guided mode does as much harm. One percent of the light in LP₀₂ rai
 
 ## The field and its control
 
-The clock pair works at 3.23 G and bears an error of a gauss while it cools. The memory asks for more, a field that is even within a milligauss along the cloud. The stretched pair needs 29 to 50 G that repeat within 10 mG, from a supply that holds its current to 2 × 10⁻⁴ ([chapter 17](../chapters/17_stretched_pair/README.md#tolerances)).
+The clock pair works at 3.23 G and tolerates an error of a gauss while it cools. The memory asks for more, a field that is even within a milligauss along the cloud. The stretched pair needs 29 to 50 G that repeat within 10 mG, from a supply that holds its current to 2 × 10⁻⁴ ([chapter 17](../chapters/17_stretched_pair/README.md#tolerances)).
 
 ## The control system
 

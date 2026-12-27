@@ -24,7 +24,7 @@ An independent program confirms these rates and the cooling of both pairs. It ho
 
 *__Fig. 29.2. Slow errors of the field,__ along the fiber or along the tilted field of the stretched pairs, with every tone held. (a) The same error in every run, positive where the field is too strong. (b) The mean over runs whose field scatters with a normal distribution, from the curves of (a). The clock pair of the D1 line, near zero field, is that of [chapter 11](../11_d2_line/README.md).*
 
-An error of the field shifts the two-photon resonance of the stretched pair by 1.4 kHz for each milligauss. ⟨n⟩ of its D2 cloud rises to <!--v:slow_m10_d2_stretched-->0.021<!--/v--> where the field is 10 mG too weak and to <!--v:slow_m20_d2_stretched-->0.056<!--/v--> at 20 mG (Fig. 29.2a). A field that is too strong has less effect, <!--v:slow_p20_d2_stretched-->0.018<!--/v--> at 20 mG. A field set 5 mG too strong is therefore the safest choice. The stretched pair of the D1 line bears ±20 mG, and the clock pair of the D2 line does not change within ±30 mG.
+An error of the field shifts the two-photon resonance of the stretched pair by 1.4 kHz for each milligauss. ⟨n⟩ of its D2 cloud rises to <!--v:slow_m10_d2_stretched-->0.021<!--/v--> where the field is 10 mG too weak and to <!--v:slow_m20_d2_stretched-->0.056<!--/v--> at 20 mG (Fig. 29.2a). A field that is too strong has less effect, <!--v:slow_p20_d2_stretched-->0.018<!--/v--> at 20 mG. A field set 5 mG too strong is therefore the safest choice. The stretched pair of the D1 line tolerates ±20 mG, and the clock pair of the D2 line does not change within ±30 mG.
 
 A field that scatters from run to run by 10 mG rms gives a mean ⟨n⟩ of <!--v:scatter_10_d2_stretched-->0.017<!--/v--> on the D2 line and <!--v:scatter_10_d1_stretched-->0.013<!--/v--> on the D1 line (Fig. 29.2b). At 20 mG these values are <!--v:scatter_20_d2_stretched-->0.058<!--/v--> and <!--v:scatter_20_d1_stretched-->0.020<!--/v-->. The D2 cloud is then warmer than that of the clock pair. Most of its mean comes from the runs in which the field is too weak.
 
@@ -70,7 +70,7 @@ The two pairs ask different things of the laboratory. The clock pair needs its f
 
 ![The error of the field at which the mean occupation rises by half, for four clouds and four kinds of error](images/fig6_tolerance.png)
 
-*__Fig. 29.6. What each cloud bears.__ The error of the field at which ⟨n⟩ between 7 and 10 ms rises by half. The field is too weak or too strong in every run, scatters from run to run, or oscillates at 50 Hz with a random phase. An arrow marks a lower limit, the largest error computed.*
+*__Fig. 29.6. What each cloud tolerates.__ The error of the field at which ⟨n⟩ between 7 and 10 ms rises by half. The field is too weak or too strong in every run, scatters from run to run, or oscillates at 50 Hz with a random phase. An arrow marks a lower limit, the largest error computed.*
 
 The current of the coils and the field of the room share this error. The current has to repeat within a few parts in ten thousand, which a supply with a current loop reaches. The room adds the field of the mains and that of other coils, which a trigger on the mains and a calibration in the same sequence keep small.
 

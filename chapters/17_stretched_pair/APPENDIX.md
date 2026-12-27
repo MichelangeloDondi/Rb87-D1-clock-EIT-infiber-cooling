@@ -52,7 +52,7 @@ The σ⁻ component takes both sublevels of the pair to m′ = 0. Without these 
 
 *__Fig. A17.3. The clouds against the lattice power.__ ⟨n⟩ between 7 and 10 ms at the settings of 0.5 W and, on the D2 line, with the settings optimized at each power. The clock pair is the design of chapter 13 at its settings for 0.5 W ([chapter 16](../16_light_powers/README.md#the-power-of-the-lattice)).*
 
-The stretched pair bears a deeper lattice better than the clock pair of the D2 line. At 1 W per beam its cloud on this line stays at <!--v:held_D2_1W-->0.014<!--/v--> with the settings of 0.5 W and loses <!--v:lost_D2_1W-->0.1<!--/v--> percent of the atoms. The clock pair rises to <!--v:clock_1W-->0.085<!--/v--> there, and to <!--v:clock_1W_searched-->0.043<!--/v--> with its settings optimized again. On the D1 line ⟨n⟩ falls to <!--v:held_D1_2W-->0.0096<!--/v--> at 2 W.
+The stretched pair tolerates a deeper lattice better than the clock pair of the D2 line. At 1 W per beam its cloud on this line stays at <!--v:held_D2_1W-->0.014<!--/v--> with the settings of 0.5 W and loses <!--v:lost_D2_1W-->0.1<!--/v--> percent of the atoms. The clock pair rises to <!--v:clock_1W-->0.085<!--/v--> there, and to <!--v:clock_1W_searched-->0.043<!--/v--> with its settings optimized again. On the D1 line ⟨n⟩ falls to <!--v:held_D1_2W-->0.0096<!--/v--> at 2 W.
 
 At 0.25 W the atoms are lost faster, <!--v:lost_D2_0.25W-->10.3<!--/v--> percent of them on the D2 line. The settings then have to be optimized again, which takes ⟨n⟩ from <!--v:held_D2_0.25W-->0.065<!--/v--> to <!--v:n_D2_0.25W-->0.014<!--/v-->. At 2 W on the D2 line the control meets the transition |2,+2⟩ → |2′,+1⟩, and the trajectories of this study do not follow so fast an emptying.
 
