@@ -46,11 +46,13 @@ Photons interact strongly in a gas when one of them excites an atom to a Rydberg
 
 The coherence lasts <!--v:ryd_loaded-->3.7<!--/v--> µs in the cloud as loaded and <!--v:ryd_cooled-->8.4<!--/v--> µs after the cooling, with the lattice switched off. A slow lowering takes these times to <!--v:ryd_loaded_low-->13<!--/v--> and <!--v:ryd_low-->73<!--/v--> µs. At n = 100 the blockade radius is <!--v:radius_100-->20<!--/v--> µm, as large as the mode. The blocked spheres then form a single chain along the fiber.
 
-The optical depth within one sphere is still missing. A cloud of the optical depth 100 on a length of 1 cm has <!--v:depth_reach-->0.3<!--/v--> within the diameter of a sphere at n = 90, and an interaction between single photons takes more than 1. It takes more atoms on each length. A smaller mode alone gives no more, since its lattice captures fewer atoms ([implementations](../../docs/IMPLEMENTATIONS.md#the-fiber)).
+Stray electric fields from the walls limit the level. The polarizability of 100S is <!--v:alpha_100-->6.2<!--/v--> GHz/(V/cm)², so that a field of 10 mV/cm moves it by <!--v:stark_100-->0.3<!--/v--> MHz. In a fiber with a core of 60 µm the shift of the level 29S corresponds to a field of 2.0 ± 1.3 V/cm [6]. The same field would move 100S by more than the distance to its neighbors. This field therefore has to be measured first, with a low level.
+
+The optical depth within one sphere is still missing. A cloud of the optical depth 100 on a length of 1 cm has <!--v:depth_reach-->0.3<!--/v--> within the diameter of a sphere at n = 90, and an interaction between single photons takes more than 1. A smaller mode alone gives no more, since its lattice captures fewer atoms ([implementations](../../docs/IMPLEMENTATIONS.md#the-fiber)).
 
 ## Motional states
 
-Schrödinger cat states of the axial motion have been prepared with 15000 atoms in a fiber at once [7]. Such protocols start from the ground level, and every atom outside it is an error. This error is <!--v:P_loaded-->69<!--/v--> percent in the cloud as loaded and 2.4 percent after the cooling. Ten cycles of Raman pulses bring it to 0.20 percent ([chapter 37](../37_best_scheme/README.md)). The atoms that share a site limit it then, since their collisions heat ([chapter 23](../23_density/README.md)).
+Schrödinger cat states of the axial motion have been prepared with 15000 atoms in a fiber at once [7]. Every atom outside the ground level is an error there, <!--v:P_loaded-->69<!--/v--> percent of the cloud as loaded and 2.4 percent after the cooling. Ten cycles of Raman pulses bring it to 0.20 percent ([chapter 37](../37_best_scheme/README.md)). The atoms that share a site limit it then, since their collisions heat ([chapter 23](../23_density/README.md)).
 
 The [memory](../39_circular_lattice/README.md) has a chapter of its own. [Applications](../../docs/APPLICATIONS.md) sets these numbers beside published experiments, and [implementations](../../docs/IMPLEMENTATIONS.md) says what each way to build the setup takes.
 

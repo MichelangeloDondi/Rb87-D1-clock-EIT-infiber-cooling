@@ -7,6 +7,7 @@
     python run.py plan       results/plan.json       the layout with the fewest modulators, with its drives, their noise and the powers in the fiber
     python run.py leftover   results/leftover.json   for the pairs of the D2 line the estimate of <n> when an electro-optic modulator makes the light on the lower ground level and leaves light of the laser
                                                      itself in this arm, against the drive of the modulator
+    python run.py two_modulators results/two_modulators.json the estimate for the pairs of the D2 line when two electro-optic modulators make the tones, one for each beam, with all their further lines
     python run.py mirrored   results/mirrored.json   for the same pairs the estimate when a surface sends a part of one tone back along the fiber at its own frequency
     python run.py leak       results/leak.json       for the same pairs the estimate when light of the laser itself, at its reference line, reaches the fiber
     python run.py clouds     results/clouds.json     clouds with and without this light, which test the estimate
@@ -19,6 +20,8 @@
     python run.py lined      the stretched pair of 85Rb on the D2 line in impure light with a weak line as its fifth tone
     python run.py fields     results/fields.json     the estimate of the same pairs when the field errs and every tone stays
     python run.py vapors     results/vapors.json     the moving clouds of the best pairs of alike.json
+    python run.py several    results/several.json    the stretched pair of 85Rb on the D2 line with its four tones alone, at four purities and in four scatters of the field, each with settings and moving clouds of its own
+    python run.py weak       results/weak.json       the pairs of the D2 line with the same four tones in fields up to 5 G, at the same purities: the estimate of every pair, and the moving clouds of the best one of each isotope
     python run.py headline   results/headline.json   the cloud of chapter 32 that these tones cool, for the first page
 
 The isotope is a value of config.py, set here before core is loaded: RUN_ISOTOPE = 85 or 87 (default). Without a stage every stage runs for both isotopes. The stages leftover, mirrored and leak take ten minutes on ten
@@ -38,6 +41,7 @@ import config                                                      # noqa: E402
 ISOTOPE = os.environ.get("RUN_ISOTOPE", "87")
 config.ISOTOPE = int(ISOTOPE)
 import numpy as np                                                 # noqa: E402
+from scipy.optimize import brentq                                  # noqa: E402
 from core import aom, free as F, keep, optimize as O, trap         # noqa: E402
 
 RESULTS, UNITS, TONES = os.path.join(HERE, "results"), os.path.join(HERE, "units"), os.path.join(os.path.dirname(HERE), "32_free_tones", "results")
@@ -322,6 +326,59 @@ def leftover():
     save("leftover.json", dict(offsets_MHz=OFFSETS_MHZ, splitting_MHz=splitting, cases=out))
 
 
+class TwoModulators(F.FreeProblem):
+    """the problem of a pair whose tones come from two electro-optic modulators, one for each beam, with every further line of both. In each beam the tone on the upper ground level is the carrier and that on the lower one the
+    first sideband. A beam without a tone of its own polarization on the upper level leaves its carrier PARKED_MHZ below the lines, by the drive of its modulator, with the index PARKED_INDEX"""
+    ORDERS, PARKED_MHZ, PARKED_INDEX = (-2, -1, 2), 1500.0, 1.0
+
+    def settings(self, x):
+        from scipy.special import jv
+        s = super().settings(x)
+        self.comb, more = [], []
+        beams = {(t.direction, t.q) for t in s.fixed if t.name in LEVEL}
+        for direction, q in sorted(beams):
+            mine = {LEVEL[t.name]: t for t in s.fixed if t.name in LEVEL and (t.direction, t.q) == (direction, q)}
+            if 1 not in mine:                                      # light of the laser with an AOM alone
+                continue
+            top = mine[1]
+            if 2 in mine:
+                carrier = mine[2]
+                index = brentq(lambda b: jv(1, b) / jv(0, b) - abs(top.rabi0_MHz / carrier.rabi0_MHz), 1e-9, 2.4)
+            else:
+                index = self.PARKED_INDEX
+                carrier = replace(top, name="parked carrier", f_MHz=top.f_MHz - self.splitting_MHz - self.PARKED_MHZ, rabi0_MHz=top.rabi0_MHz * jv(0, index) / jv(1, index))
+                more.append(carrier)
+            drive = top.f_MHz - carrier.f_MHz
+            more += [replace(carrier, name="line %+d of the %s" % (n, carrier.name), f_MHz=carrier.f_MHz + n * drive, rabi0_MHz=abs(carrier.rabi0_MHz * jv(n, index) / jv(0, index))) for n in self.ORDERS]
+            self.comb.append(dict(direction=direction, drive_MHz=float(drive), index=float(index), carrier=carrier.name, carrier_MHz=float(carrier.f_MHz), sideband=top.name))
+        return replace(s, fixed=s.fixed + tuple(more))
+
+
+def two_modulators():
+    """<n> of the pairs of the D2 line at their settings of chapter 14 when two electro-optic modulators make the tones, one for each beam, over the estimate of the tones alone, with the drives and the indices of both, and in pure
+    light every line at the atoms with its frequency and its Rabi frequency"""
+    from core import optima as OP
+    from core.level_rates import Estimate
+    if ISOTOPE != "87":                                            # AOMs alone reach the tones of 85Rb with less
+        return
+    q, rows = aom.lines("D2"), O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"]
+    splitting, out = q[1 + F.K, (1 + F.K,)] - q[2 + F.K, (1 + F.K,)], []
+    for name in ("D2 clock, AOMs", "D2 stretched, AOMs"):
+        for r in (r for r in rows if r["name"] == name and r["extinction_dB"] in (None, 20.0, 10.0)):
+            n, dB = {False: [], True: []}, r["extinction_dB"]
+            for phase in (0.0,) if dB is None else (0.0, 180.0):
+                for whole in n:
+                    p = (TwoModulators if whole else F.FreeProblem)(OP.scheme(name), "D2", extinction_dB=dB, phase_deg=phase)
+                    p.splitting_MHz = float(splitting)
+                    n[whole].append(Estimate(p, np.array(OP.whole(name, r["y"]))).mean())
+            out.append(dict(name=name, extinction_dB=dB, alone=float(np.mean(n[False])), modulators=float(np.mean(n[True])), comb=p.comb))
+            if dB is None:
+                s = p.settings(np.array(OP.whole(name, r["y"])))
+                out[-1]["lines"] = [dict(name=t.name, direction=t.direction, q=t.q, f_MHz=float(t.f_MHz), rabi0_MHz=float(abs(t.rabi0_MHz))) for t in s.fixed]
+            print(name, dB, "%.5f from the tones alone, %.5f with two modulators," % (out[-1]["alone"], out[-1]["modulators"]), [(c["sideband"], round(c["drive_MHz"], 1), round(c["index"], 3), round(c["carrier_MHz"], 1)) for c in p.comb], flush=True)
+    save("two_modulators.json", out)
+
+
 SENT_BACK, PHASES = tuple(float("%.4g" % 10 ** (-4 + 0.25 * k)) for k in range(9)), 6                 # the share of the power of a tone that runs back, and the phases of its standing wave at the center of a site, evenly over a turn
 
 
@@ -593,7 +650,7 @@ def fields():
 VAPOR_CLOUDS, VAPOR_COUNT = dict(D1=12, D2=6), 440                                # the clouds for each condition, and the atoms of each
 
 
-def _vapor(job):
+def _vapor(job, stage="vapor"):
     from core import ensemble as EN
     from core.collisions import Partners
     from core.lattices import Serial
@@ -606,8 +663,8 @@ def _vapor(job):
         if r["partners"]:
             p.partners = Partners(r["partners"])
         q = EN.evaluate(p, [r["x"]], VAPOR_COUNT, "same vapor %d" % k, Serial(), state=scheme.probe, numerics=dict(EN.FAST_TENSOR, nodes=28, levels=SHARED_LEVELS if r["partners"] else 16, batch=10 * VAPOR_COUNT))[0]
-        return dict({n: float(q[n]) for n in ("n_window", "sem_window", "n_10ms", "lost_10ms", "P0", "photons")}, home=float(q["ground"]["%d,%+d" % scheme.probe]["pop"]))
-    key = "vapor_%s_%s_%s_%g_%g_%d" % (ISOTOPE, case.replace(" ", "_"), r["extinction_dB"], r["partners"], phase, k) + ("_%.1fmG" % error if error else "")
+        return dict({n: float(q[n]) for n in ("n_window", "sem_window", "n_10ms", "lost_10ms", "P0", "photons")}, home=float(q["ground"]["%d,%+d" % scheme.probe]["pop"]), **{n: np.asarray(q[n], float).tolist() for n in ("times_us", "n_t")})
+    key = "%s_%s_%s_%s_%g_%g_%d" % (stage, ISOTOPE, case.replace(" ", "_"), r["extinction_dB"], r["partners"], phase, k) + ("_%.1fmG" % error if error else "")
     return keep.unit(UNITS, key, [scheme.name, r["x"], r["extinction_dB"], r["partners"], phase, k] + [error] * bool(error), compute)
 
 
@@ -637,12 +694,167 @@ def joined():
         O.save(RESULTS, stage + ".json", out)
 
 
+SEVERAL, SEVERAL_DB, SEVERAL_MG = "D2 stretched", (None, 20.0, 15.0, 10.0), (0.0, 10.0, 20.0, 50.0)          # the pair of the stage several, its extinction ratios and the scatters of the field (mG rms)
+THREE = ((-np.sqrt(3.0), 1 / 6), (0.0, 2 / 3), (np.sqrt(3.0), 1 / 6))          # the nodes of Gauss and Hermite and their weights for the searches in a field that scatters
+SEVERAL_CLOUDS = {0.0: 6, 10.0: 3, 20.0: 2, 50.0: 2}               # the clouds of each part of a condition, with the same atoms in every part
+
+
+def _parts(c, most=10.0):
+    """(phase of the impurity in degrees, error of the field in mG, weight) of the parts of a condition, with three nodes for a scatter up to most and the five of core.free above it"""
+    phases = (0.0,) if c.extinction_dB is None else (0.0, 180.0)
+    return [(phase, k * c.scatter_mG, w / len(phases)) for phase in phases for k, w in ((0.0, 1.0),) * (not c.scatter_mG) or (THREE if c.scatter_mG <= most else F.NODES)]
+
+
+def _several_cloud(job):
+    return _vapor(job, "several_cloud")
+
+
+def several(only=None):
+    """a pair with its four tones alone under every condition of SEVERAL_DB and SEVERAL_MG. The descents go through the ratios in the steady field first and then in each scatter, each from the best of all the settings known, and
+    again where those of another condition are lower by 2 percent. They take three nodes of the field, and the clouds five in the two larger scatters. several:searches stops before the clouds, and several:0+10 takes the scatters named alone"""
+    from core.search import descent
+    line, name = SEVERAL.split(" ", 1)
+    scheme, problem, tag = SCHEMES[name], F.FreeProblem(SCHEMES[name], line), "%s_%s" % (ISOTOPE, SEVERAL.replace(" ", "_"))
+    lower, upper, steps = (np.array(v, float)[:len(problem.names)] for v in (*box(SEVERAL)[2:], problem.steps))
+    known = [r["x"][:len(steps)] for r in O.load(RESULTS, "alike_%s.json" % tag)["rows"] if not r["partners"] and not r.get("line")]
+    asked = [float(v) for v in only.replace("searches", "").strip(":+").split("+") if v] if only else []
+    asked = asked or list(SEVERAL_MG)
+    conditions = [F.Condition(extinction_dB=dB, scatter_mG=mG) for mG in SEVERAL_MG if mG in asked for dB in SEVERAL_DB]
+    label = lambda c: "%s_%g" % ("pure" if c.extinction_dB is None else "%g" % c.extinction_dB, c.scatter_mG)
+    with Workers(WORKERS) as pool:
+        def f(c):
+            parts = _parts(c, np.inf)
+
+            def values(points):
+                v = pool.map(F.estimate, [(scheme, line, c, q, np.asarray(x, float).tolist()) for x in points for q in parts], chunksize=1)
+                return np.log(np.reshape(v, (len(points), len(parts))) @ np.array([w for *_, w in parts]))
+            return values
+
+        def down(key, c, starts):
+            def compute():
+                v = np.exp(f(c)(starts))
+                x, value, _ = descent(f(c), starts[int(np.nanargmin(v))], lower, upper, steps, rounds=15)
+                return dict(x=x.tolist(), n=float(np.exp(value)), first=float(np.nanmin(v)))
+            q = keep.unit(UNITS, "several_%s_%s" % (tag, key), [starts, repr(c)], compute)
+            print(ISOTOPE, SEVERAL, key, "%.5f from %.5f" % (q["n"], q["first"]), np.round(q["x"], 2).tolist(), flush=True)
+            return q
+        best = []
+        for c in conditions:
+            best.append(down(label(c), c, known + [q["x"] for q in best]))
+
+        def turned():
+            """the settings of one condition as the start of another"""
+            for turn in range(2):
+                moved = False
+                for k, c in enumerate(conditions):
+                    v = np.exp(f(c)([q["x"] for q in best]))
+                    j = int(np.nanargmin(v))
+                    if j != k and v[j] < 0.98 * best[k]["n"]:
+                        q = down("%s_turn%d" % (label(c), turn), c, [best[j]["x"]])
+                        if q["n"] < best[k]["n"]:
+                            best[k], moved = q, True
+                if not moved:
+                    break
+            return best
+        best = keep.unit(UNITS, "several_%s_best_%s" % (tag, "_".join("%g" % v for v in asked)), [[q["x"] for q in best]], turned)
+        rows = [dict(extinction_dB=c.extinction_dB, scatter_mG=c.scatter_mG, partners=0.0, x=q["x"], n=q["n"]) for c, q in zip(conditions, best)]
+        if only and only.startswith("searches"):
+            return
+        jobs = [(i, part, k) for i, c in enumerate(conditions) for k in range(SEVERAL_CLOUDS[c.scatter_mG]) for part in range(len(_parts(c)))]
+        mine, parts = (int(v) for v in os.environ.get(keep.PART, "0/1").split("/"))
+        got = pool.map(_several_cloud, [(SEVERAL, dict(rows[i], x=rows[i]["x"] + OFF), *_parts(conditions[i])[part][:2], k) for i, part, k in jobs][mine::parts])
+    if parts > 1:
+        return
+    found = dict(zip(jobs, got))
+    for i, c in enumerate(conditions):
+        q = F.mean_cloud(_parts(c), [[found[i, part, k] for k in range(SEVERAL_CLOUDS[c.scatter_mG])] for part in range(len(_parts(c)))])
+        rows[i].update({k: q[k] for k in ("n_window", "sem_window", "lost_10ms", "P0", "photons", "home", "times_us", "n_t")})
+        print(ISOTOPE, SEVERAL, label(c), "%.4f +- %.4f (estimate %.4f), lost %.3f" % (q["n_window"], q["sem_window"], rows[i]["n"], q["lost_10ms"]), flush=True)
+    O.save(RESULTS, "several.json", dict(isotope=ISOTOPE, pair=SEVERAL, rows=rows))
+
+
+WEAK_G, WEAK_PAIRS, WEAK_CLOUDS = 5.0, ("D2 stretched", "D2 clock 2", "D2 clock 1"), 6          # the largest field of the stage weak, its pairs, and the clouds for each phase of the impurity
+
+
+def weak(only=None, pair=None):
+    """each pair of WEAK_PAIRS with its four tones alone in a field of at most WEAK_G. Every known setting is tried in several such fields, the descents go from the best ones, and the settings of one ratio are tried at the others.
+    weak:D2_stretched searches one pair, and weak:clouds follows the moving clouds of the pair with the lowest estimate in pure light, or of the one named after it"""
+    from core.search import descent
+    file = lambda case: "weak_%s_%s.json" % (ISOTOPE, case.replace(" ", "_"))
+    conditions = [F.Condition(extinction_dB=dB) for dB in SEVERAL_DB]
+    if only == "clouds":
+        rows = {c: O.load(RESULTS, file(c))["rows"] for c in WEAK_PAIRS if os.path.exists(os.path.join(RESULTS, file(c)))}
+        case = pair or min(rows, key=lambda c: rows[c][0]["n"])
+        jobs = [(case, dict(r, x=r["x"] + OFF), phase, 0.0, k) for r in rows[case] for phase in ((0.0,) if r["extinction_dB"] is None else (0.0, 180.0)) for k in range(WEAK_CLOUDS)]
+        mine, parts = (int(v) for v in os.environ.get(keep.PART, "0/1").split("/"))
+        with Workers(WORKERS) as pool:
+            got = pool.map(_weak_cloud, jobs[mine::parts])
+        if parts > 1:
+            return
+        for r, c in zip(rows[case], conditions):
+            mine = [q for j, q in zip(jobs, got) if j[1]["extinction_dB"] == r["extinction_dB"]]
+            q = F.mean_cloud(_parts(c), [mine[i:i + WEAK_CLOUDS] for i in range(0, len(mine), WEAK_CLOUDS)])
+            r.update({k: q[k] for k in ("n_window", "sem_window", "lost_10ms", "P0", "photons", "home", "times_us", "n_t")})
+            print(ISOTOPE, case, r["extinction_dB"], "%.4f +- %.4f (estimate %.4f)" % (q["n_window"], q["sem_window"], r["n"]), flush=True)
+        out = O.load(RESULTS, "weak.json") if os.path.exists(os.path.join(RESULTS, "weak.json")) else {}
+        out.setdefault(ISOTOPE, dict(largest_G=WEAK_G, pairs={}))["pairs"].update({c: r for c, r in rows.items() if c == case or "n_window" not in out[ISOTOPE]["pairs"].get(c, [{}])[0]})
+        O.save(RESULTS, "weak.json", out)
+        return
+    for case in [c for c in WEAK_PAIRS if only in (None, c)]:
+        line, name = case.split(" ", 1)
+        scheme, problem, tag = SCHEMES[name], F.FreeProblem(SCHEMES[name], line), "%s_%s" % (ISOTOPE, case.replace(" ", "_"))
+        lower, upper, steps = (np.array(v, float)[:len(problem.names)] for v in (*box(case)[2:], problem.steps))
+        lower[4], upper[4] = -WEAK_G, WEAK_G
+        base = [list(x[:len(steps)]) for x in known_settings(case)]
+        if os.path.exists(os.path.join(RESULTS, "alike_%s.json" % tag)):
+            base += [r["x"][:len(steps)] for r in O.load(RESULTS, "alike_%s.json" % tag)["rows"] if not r.get("line")]
+        X = [np.clip(x[:4] + [b] + x[5:], lower, upper).tolist() for x in base for b in (x[4], -5.0, -3.2, -1.5, -0.5, 0.5, 1.5, 3.2, 5.0)]
+        X = [x for i, x in enumerate(X) if x not in X[:i]]
+        with Workers(WORKERS) as pool:
+            f = lambda c: (lambda points: np.log(F.estimates(pool, scheme, line, c, [np.asarray(x, float).tolist() for x in points])))
+
+            def down(key, c, x):
+                def compute():
+                    y, value, _ = descent(f(c), x, lower, upper, steps, rounds=15)
+                    return dict(x=y.tolist(), n=float(np.exp(value)))
+                q = keep.unit(UNITS, "weak_%s_%s" % (tag, key), [list(x), repr(c), WEAK_G], compute)
+                print(ISOTOPE, case, key, "%.5f" % q["n"], np.round(q["x"], 2).tolist(), flush=True)
+                return q
+            v = keep.unit(UNITS, "weak_%s_starts" % tag, [X], lambda: [None if not np.isfinite(q) else float(q) for q in np.exp(f(conditions[0])(X))])
+            chosen = []
+            for q, k in sorted((q, k) for k, q in enumerate(v) if q is not None):
+                if len(chosen) < DEEP and all(np.max(np.abs(np.subtract(X[k], X[j])) / steps) > 4 for j in chosen):
+                    chosen.append(k)
+            print(ISOTOPE, case, len(X), "starts, the best", [round(v[k], 4) for k in chosen], flush=True)
+            found = [down("pure_%d" % i, conditions[0], X[k]) for i, k in enumerate(chosen)]
+            best = [min(found, key=lambda q: q["n"])]
+            for c in conditions[1:]:
+                n = np.exp(f(c)([q["x"] for q in found + best]))
+                best.append(down("%gdB" % c.extinction_dB, c, (found + best)[int(np.nanargmin(n))]["x"]))
+            for turn in range(2):
+                moved = False
+                for k, c in enumerate(conditions):
+                    n = np.exp(f(c)([q["x"] for q in best]))
+                    j = int(np.nanargmin(n))
+                    if j != k and n[j] < 0.98 * best[k]["n"]:
+                        q = down("%s_turn%d" % (c.extinction_dB, turn), c, best[j]["x"])
+                        if q["n"] < best[k]["n"]:
+                            best[k], moved = q, True
+                if not moved:
+                    break
+        O.save(RESULTS, file(case), dict(rows=[dict(extinction_dB=c.extinction_dB, partners=0.0, x=q["x"], n=q["n"]) for c, q in zip(conditions, best)]))
+
+
+def _weak_cloud(job):
+    return _vapor(job, "weak_cloud")
+
+
 def headline():
     q = O.load(TONES, "headline.json")
     O.save(RESULTS, "headline.json", dict(q, label="%s, from AOMs", what="D2 line, clock pair, with the tones of acousto-optic modulators alone, <n> from 7 to 10 ms"))
 
 
-STAGES = dict(lines=lines, vapor=spectrum, tones=tones, layouts=layouts, plan=plan, leftover=leftover, mirrored=mirrored, leak=leak, clouds=clouds, guarded=guarded, collisions=collisions, alike=alike, followed=followed, scattered=scattered, lined=lined, fields=fields, vapors=vapors, joined=joined, headline=headline)
+STAGES = dict(lines=lines, vapor=spectrum, tones=tones, layouts=layouts, plan=plan, leftover=leftover, two_modulators=two_modulators, mirrored=mirrored, leak=leak, clouds=clouds, guarded=guarded, collisions=collisions, alike=alike, followed=followed, scattered=scattered, lined=lined, fields=fields, vapors=vapors, joined=joined, several=several, weak=weak, headline=headline)
 
 if __name__ == "__main__":
     if len(sys.argv) == 1:                                         # both isotopes, each in a process of its own

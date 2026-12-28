@@ -5,6 +5,7 @@
     python run.py tables     results/*.csv          the tables of the sequences for a control system
     python run.py one_laser  results/one_laser.json the Raman light of the cooling laser itself, moved below the line: its strength, photons and light shift, the reading of the cooled clouds with it, and the cooling by its pulses
     python run.py second_laser results/second_laser.json the pulses of a second laser far below the line: their strength and light shift against the polarization, their photons, and the cooling by them
+    python run.py near       results/near.json      the cooling by pulses whose light comes from the cooling laser through AOMs, halfway between the two ground levels and closer to one of them
     python run.py trains     results/trains.json    the atoms that a train of pulses counts with this laser and with the light of the lattice
     python run.py pumped     results/pumped.json    the pumping light of the Raman cooling with the whole density matrix of an atom, against its power
     python run.py headline   results/headline.json  the runs of a whole tuning, for the first page
@@ -258,6 +259,66 @@ def second_laser():
     O.save(RESULTS, "second_laser.json", dict(below_GHz=ONE.FAR_GHZ, index=ONE.FAR_INDEX, power_uW=ONE.power_uW(60.0, bare), shift=bare["shift"], polarization=polar, distance=distance, rows=rows))
 
 
+NEAR_GHZ, NEAR_CLOUDS = (0.5 * 6.834, 1.5), 4                         # the distances of both beams from their lines, the first one halfway between the two ground levels, and the clouds for each sense of the ellipse
+
+
+def _near_estimate(job):
+    from core import one_laser as ONE
+    return ONE.estimate_near(job)
+
+
+def _near_cloud(job):
+    from core import one_laser as ONE
+    key, *rest = job
+    return keep.unit(UNITS, key, [str(rest[0]), str(rest[2]), rest[1], *rest[3:]], lambda: {k: (float(v) if np.ndim(v) == 0 else np.asarray(v, float).tolist()) for k, v in ONE.cloud_near(tuple(rest)).items()})
+
+
+def _of_chapter_24(name, below, dB):
+    """the settings of a scheme in chapter 24 for the ideal apparatus or for one of these extinction ratios, or None. Here the impurity of the Raman beams lowers the Rabi frequency, and there it is the one of the pulse"""
+    path = os.path.join(OTHERS, "24_tolerances", "results", "pulses.json")
+    row = O.load(os.path.dirname(path), "pulses.json")["single"].get("87 %s, near" % name, {}).get("ideal" if dB is None else "%g dB" % dB) if os.path.exists(path) and below > 3.0 else None
+    if row is None:
+        return None
+    x = list(row["x"])
+    x[2] /= 1.0 if dB is None else 1 - 2 * 10 ** (-dB / 10)
+    return x
+
+
+def near():
+    """both schemes of chapter 36 with light of the cooling laser, one frequency in each beam: the settings of the lowest estimate at each distance and purity, the photons and the power of the pulses, and their moving clouds"""
+    from core import one_laser as ONE, raman_cooling as RC, structure
+    from core.search import evolution
+    rows = []
+    with Pool(WORKERS) as pool:
+        for below in NEAR_GHZ:
+            for name, limits in ONE.NEAR.items():
+                known = limits["start"]
+                for dB in (None, 20.0, 10.0):
+                    signs = (1,) if dB is None or name == "end" else (1, -1)
+                    tag = "near_%s_%.4g_%s" % (name.replace(" = ", ""), below, "pure" if dB is None else "%g" % dB)
+
+                    def value(X):
+                        v = pool.map(_near_estimate, [(name, list(map(float, x)), dB, sign, below) for x in X for sign in signs], chunksize=1)
+                        return np.log(np.reshape(v, (len(X), len(signs))).mean(axis=1))
+
+                    def compute():
+                        x, v, _ = evolution(value, np.clip(known, limits["lower"], limits["upper"]), limits["lower"], limits["upper"], population=12, rounds=14, width=0.08, patience=7, tol=0.01)
+                        return dict(x=[float(q) for q in x], estimate=float(np.exp(v)))
+                    q = keep.unit(UNITS, tag, [list(known), str(dB), below], compute)
+                    other = _of_chapter_24(name, below, dB)            # the settings that chapter 24 found for the same pulses among its other conditions
+                    if other is not None and float(np.exp(value([other])[0])) < 0.98 * q["estimate"]:
+                        q = dict(x=other, estimate=float(np.exp(value([other])[0])))
+                    known = q["x"] if dB is None else known
+                    got = pool.map(_near_cloud, [("%s_cloud_%d_%d" % (tag, sign, k), name, q["x"], dB, sign, below, k) for sign in signs for k in range(NEAR_CLOUDS)], chunksize=1)
+                    n = np.array([g["n_window"] for g in got])
+                    _, _, photons, _, light = ONE._near((name, q["x"], dB, 1, below))
+                    home = structure.STATES.index(ONE.RS.SCHEMES[name]["pair"][0])
+                    rows.append(dict(scheme=name, below_GHz=below, extinction_dB=dB, x=q["x"], estimate=q["estimate"], n_window=float(n.mean()), sem_window=float(n.std(ddof=1) / np.sqrt(len(n))), pulse_photons=float(photons[home].sum()),
+                                     power_uW=ONE.power_uW(q["x"][2], light), cloud_photons=float(np.mean([g["photons"] for g in got])), lost_10ms=float(np.mean([g["lost_10ms"] for g in got]))))
+                    print(tag, "%.5f +- %.5f, estimate %.5f, photons in a pulse %.4f, power %.2f uW" % tuple(rows[-1][k] for k in ("n_window", "sem_window", "estimate", "pulse_photons", "power_uW")), flush=True)
+    O.save(RESULTS, "near.json", dict(rows=rows))
+
+
 COUNTED, LEVELS_COUNTED = 440, (0, 1, 2)                           # atoms of each axial level in the stage trains
 LATTICE_LIGHT = dict(vector=0.02064, single_MHz=11.19 / 4, element=np.sqrt(3) / 2)          # at 1064 nm: the vector over the scalar polarizability of 5S (chapter 39), the light shift by one lattice beam on the axis, and <2,-1|sigma_z|1,-1>
 
@@ -336,7 +397,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=float(np.median(np.array(q["designs"]["D2 tone"]["runs"]["3"])[:, -1])), start="default", label="%s, tuned", what="the design to build now after a tuning of %d runs from errors in every knob, estimate" % runs, runs=runs))
 
 
-STAGES = dict(settling=settling, tuning=tuning, tables=tables, one_laser=one_laser, second_laser=second_laser, trains=trains, pumped=pumped, headline=headline)
+STAGES = dict(settling=settling, tuning=tuning, tables=tables, one_laser=one_laser, second_laser=second_laser, near=near, trains=trains, pumped=pumped, headline=headline)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

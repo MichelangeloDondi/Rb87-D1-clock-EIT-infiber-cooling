@@ -28,7 +28,7 @@ cloud      <n> = 0.064 +- 0.002 from 440 atoms in 124 s
            4.5 percent of them lost, 95 percent of the others in n = 0
 time (ms)     0.1     0.3       1       2       3       5       7      10
 <n>             2     1.5    0.78    0.34    0.18   0.085   0.062   0.064
-chapter 14 <n> = 0.062 +- 0.001 for the same case, from 13200 atoms
+chapter 14 <n> = 0.064 +- 0.0008 for the same case, from 26400 atoms
 \end{pagecode}
 
 The estimate takes seconds and comes from the rates between the axial levels, averaged over the orbits. The cloud follows each atom as a quantum trajectory, so that its error is statistical. Four times as many atoms halve it (\texttt{-{}-atoms 1760}).
@@ -36,10 +36,27 @@ The estimate takes seconds and comes from the rates between the axial levels, av
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/images/examples.pdf}
-  \caption{\pagefig{2}{fig:docs:testing:2}\textbf{Thirteen commands} and what they give on a laptop with eight processes. The estimate and the cloud are those of the program. The value of the study for the same case comes from \hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}, with 1100 atoms or more.}
+  \caption{\pagefig{2}{fig:docs:testing:2}\textbf{Fourteen commands} and what they give on a laptop with eight processes. The estimate and the cloud are those of the program. The value of the study for the same case comes from \hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}.}
 \end{figure}
 
-Every option changes one condition of the light, of the apparatus or of the atoms, and \texttt{-{}-help} lists them. \texttt{-{}-tones} prints the frequency, the power, the polarization and the direction of every tone. With \texttt{-{}-optimize} the program searches every setting of the light again for the new condition, as the study does before it compares two schemes. With a quarter of the light returned the pair ends at 0.041 $\pm$ 0.002 with the light of the study and at 0.021 $\pm$ 0.001 after the search. \hyperref[chapters:16_light_powers:the-returned-light]{Chapter 16} gives 0.023 $\pm$ 0.001 for this case, from other atoms and within the two errors.
+Every option changes one condition of the light, of the apparatus or of the atoms, and \texttt{-{}-help} lists them. With \texttt{-{}-optimize} the program searches every setting of the light again for the new condition, as the study does before it compares two schemes. With a quarter of the light returned the pair ends at 0.041 $\pm$ 0.002 with the light of the study and at 0.021 $\pm$ 0.001 after the search. \hyperref[chapters:16_light_powers:the-returned-light]{Chapter 16} gives 0.023 $\pm$ 0.001 for this case, from other atoms.
+
+An apparatus with other parts takes other light. This command searches it for an acousto-optic modulator that is driven between 60 and 100~MHz:
+
+\begin{pagecode}
+.venv/bin/python simulate.py --aom 60 100 --optimize --tones
+\end{pagecode}
+
+\texttt{-{}-tones} prints the frequency, the power and the polarization of every tone. It then prints what the laboratory sets, here for the design to build now:
+
+\begin{pagecode}
+in the laboratory:
+  the laser                155.8 MHz below the line F = 2 to F' = 3 of the free atom
+  first drive of the EOM   7101.6 MHz, modulation index 0.304 (F = 1 repumper)
+  second drive of the EOM  6578.8 MHz, modulation index 0.077 (dark-state pump)
+  the AOM                  133.5 MHz in two passes, where 0.5 of the forward power returns
+  the field                4.39 G along the fiber
+\end{pagecode}
 
 \section{One program to read from top to bottom}\label{docs:testing:one-program-to-read-from-top-to-bottom}
 
@@ -68,7 +85,7 @@ At this optimum both programs give the stationary value $8.4\times10^{-5}$.
 The second programs share no more than the measured constants with the study, or take one step in another way:
 
 \begin{itemize}
-  \item \emph{Wave functions} describe the whole motion of an atom in three dimensions. The study moves it across the core on a classical orbit (chapters \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/14_polarization/VALIDATION.md\#d-the-motion-across-the-core-as-a-wave-function}{14} and \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/39_circular_lattice/VALIDATION.md\#c-the-stretched-pair-in-two-other-programs}{39} for EIT cooling and \hyperref[chapters:36_raman_cooling:tests-of-the-model]{36} for the pulses).
+  \item \emph{Wave functions} describe the whole motion of an atom in three dimensions. The study moves it across the core on a classical orbit. For EIT cooling the ratio of the two values of $\langle n\rangle$ is 1.05 $\pm$ 0.08 for both pairs of the D2 line with one EOM (chapters \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/14_polarization/VALIDATION.md\#d-the-motion-across-the-core-as-a-wave-function}{14} and \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/39_circular_lattice/VALIDATION.md\#c-the-stretched-pair-in-two-other-programs}{39} for EIT cooling and \hyperref[chapters:36_raman_cooling:tests-of-the-model]{36} for the pulses).
   \item \emph{Product states} build the atom from its nuclear and electronic spins, without the matrix elements of the study (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/34_cooling_channels/VALIDATION.md\#c-the-shifting-tone}{chapter 34}).
   \item The \emph{density matrix} keeps every coherence that the pulses of \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/36_raman_cooling/VALIDATION.md\#b-one-atom-with-its-whole-density-matrix}{chapter 36} leave out.
   \item A \emph{two-level atom} on its orbit repeats the sweeps of \href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/45_lattice_light/VALIDATION.md}{chapter 45}.

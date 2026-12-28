@@ -12,7 +12,9 @@
 
 The program takes κ from the light shift of every sublevel, with the hyperfine structure of both lines and with the terms that rotate against the light. It finds <!--v:kappa_five-->0.02087<!--/v-->. The two D lines with their fine structure alone give <!--v:kappa_closed-->0.02065<!--/v-->.
 
-The whole Hamiltonian of 5S₁/₂ in the light of two turned beams places |1,−1⟩ and |2,−2⟩ 2.69 nm apart at 45°, against 2.65 nm from Eq. (45.3).
+The whole Hamiltonian of 5S₁/₂ in the light of two turned beams places |1,−1⟩ and |2,−2⟩ 2.69 nm apart at 45°, against 2.65 nm from Eq. (45.4).
+
+The Hamiltonian of the ground level with its hyperfine structure gives the elements of Eq. (A45.7). In a field of 3 G across the fiber it moves |1,−1⟩ → |2,−2⟩ by <!--v:across_whole-->6.2<!--/v--> kHz for C = 0.8, and Eq. (A45.8) by <!--v:across_formula-->6.3<!--/v--> kHz.
 
 ## B. The atoms of n = 0
 
@@ -26,7 +28,7 @@ For an atom at rest the steps of the pulse move the share of Landau and Zener wi
 
 A second program follows an atom of two levels on classical orbits across the core. It shares only the starting points of the cloud with the first one. For 10 mW in 2 ms it finds <!--v:route_10-->22.9<!--/v--> percent of n = 1, against <!--v:known_10-->22.4<!--/v--> percent. For 20 and 100 mW in 1 ms it finds <!--v:route_20-->23.7<!--/v--> and <!--v:route_100-->49.4<!--/v--> percent, against <!--v:known_20-->23.1<!--/v--> and <!--v:known_100-->51.6<!--/v--> percent.
 
-With the modulator in a lattice beam at 90° (Fig. 45.6b) it finds <!--v:route_locked-->43.0<!--/v--> percent, against <!--v:known_locked-->43.7<!--/v--> percent.
+With the modulator in a lattice beam (Fig. 45.6b) the atoms near the axis are also shifted by the ellipse. The second program finds <!--v:route_red-->23.4<!--/v--> percent of n = 1 on the red side and <!--v:route_blue-->23.8<!--/v--> percent of n = 0 on the blue side. The first one finds <!--v:known_red-->23.5<!--/v--> and <!--v:known_blue-->23.5<!--/v--> percent.
 
 ## D. The turned lattice
 

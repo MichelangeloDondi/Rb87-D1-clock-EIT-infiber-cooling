@@ -617,8 +617,8 @@ def in_laboratory(q):
         try:
             if name in RS.SCHEMES:                                 # the first power is that of the Raman beams, whose product gives the Rabi frequency, the others those of the pumping light
                 c = F.Condition("default", q["dB"])
-                p = RS.pulse(name, x, c, q["field_mG"])
-                p = RC.Pulse(p.delta_kHz + split, p.rabi_kHz * q["powers"][0], p.duration_us)
+                p = RS.pulse(name, x, c, (q["field_mG"], np.sqrt(2) * np.sin(np.radians(q["phase_deg"]))))          # the rms of the sense is that of two beams
+                p = replace(p, delta_kHz=p.delta_kHz + split, rabi_kHz=p.rabi_kHz * q["powers"][0])
                 y = list(x[:4]) + [x[4] + 0.5 * np.log10(q["powers"][1]), x[5] + 0.5 * np.log10(q["powers"][2])] + list(x[6:])
                 e = RC.Estimate("default", RS.LEVELS["default"], RS.FIELD_G, home=RS.SCHEMES[name]["pair"][0], other=RS.SCHEMES[name]["pair"][1])
                 extra = q["background"] * 1e-4 * (RC.clocked(p.duration_us) + RC.clocked(x[3]))         # resonant photons of the Raman laser in each cycle, half of which change the hyperfine level

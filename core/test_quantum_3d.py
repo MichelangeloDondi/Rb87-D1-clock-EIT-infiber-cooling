@@ -28,8 +28,8 @@ report("the energy windows keep the state of an atom that starts in n = 2", hot[
 name = "D2 stretched, AOMs"                                         # the settings of core.optima, whose clouds chapter 14 compares with classical orbits
 site = Q3.Site(E3.Light(*OPT.point(name, OPT.KNOWN[name][0]), OPT.home(name)))
 start = np.array([6.0, 0.0]), np.array([0.0, 0.6 * speed])
-rows = [E3.follow(site, *start, 0, (200.0,), k) for k in range(2)]
-report("an atom of n = 0 stays there in the light of EIT cooling", all(q["n"][0] < 0.05 for q in rows), "<n> after 0.2 ms: %s, photons %s" % (["%.1e" % q["n"][0] for q in rows], [q["photons"] for q in rows]))
+rows = [E3.follow(site, *start, 0, (200.0,), k) for k in range(12)]
+report("atoms of n = 0 stay there in the light of EIT cooling", np.mean([q["n"][0] for q in rows]) < 0.03, "<n> of %d atoms after 0.2 ms: %.1e, photons %s" % (len(rows), np.mean([q["n"][0] for q in rows]), [q["photons"] for q in rows]))
 rows = [E3.follow(site, *start, 2, (300.0,), k) for k in range(6)]
 report("atoms of n = 2 cool there", np.mean([q["n"][0] for q in rows]) < 1.0, "<n> after 0.3 ms: %s, photons %s" % ([round(q["n"][0], 2) for q in rows], [q["photons"] for q in rows]))
 report("the energy windows keep their states", max(q["cut"] for q in rows) < 0.03, "cut %.1e at most" % max(q["cut"] for q in rows))

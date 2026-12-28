@@ -5,7 +5,7 @@
 <!-- end nav -->
 
 <!-- begin contents -->
-**Contents:** [A. The Raman transition by the vector light shift](#a-the-raman-transition-by-the-vector-light-shift) · [B. The coupling at an antinode](#b-the-coupling-at-an-antinode) · [C. The sweep](#c-the-sweep) · [D. The displaced sites](#d-the-displaced-sites) · [E. The uncertainty of the reading](#e-the-uncertainty-of-the-reading) · [F. The modulator in a lattice beam](#f-the-modulator-in-a-lattice-beam) · [References](#references)
+**Contents:** [A. The Raman transition by the vector light shift](#a-the-raman-transition-by-the-vector-light-shift) · [B. The coupling at an antinode](#b-the-coupling-at-an-antinode) · [C. The sweep](#c-the-sweep) · [D. The displaced sites](#d-the-displaced-sites) · [E. The uncertainty of the reading](#e-the-uncertainty-of-the-reading) · [F. The modulator in a lattice beam](#f-the-modulator-in-a-lattice-beam) · [G. A field across the fiber](#g-a-field-across-the-fiber) · [H. The moving pattern](#h-the-moving-pattern) · [References](#references)
 <!-- end contents -->
 
 ## A. The Raman transition by the vector light shift
@@ -56,7 +56,7 @@ Two lattice beams with linear polarizations at the angle θ have the intensity 1
 U_{F,m}(z) = -\frac{U_0}{2} \left[1 + \cos \theta \cos 2 k_\mathrm{t} z + \kappa g_F m_F \sin \theta \sin 2 k_\mathrm{t} z\right]. \qquad (\text{A}45.4)
 ```
 
-Its minimum lies at tan 2k_t z = κ g_F m_F tan θ, which is Eq. (45.3) for a small κ. The depth between the maxima and the minima of the intensity falls with cos θ. The calculation keeps the depth of the sites, which takes a power larger by 1/cos θ. The light that then stays in the minima deepens the trap across the core and is left out.
+Its minimum lies at tan 2k_t z = κ g_F m_F tan θ, which is Eq. (45.4) for a small κ. The depth between the maxima and the minima of the intensity falls with cos θ. The calculation keeps the depth of the sites, which takes a power larger by 1/cos θ. The light that then stays in the minima deepens the trap across the core and is left out.
 
 The two sublevels |1,−1⟩ and |2,−2⟩ differ by 3/2 in g_F m_F. A state of one site has the overlap ⟨n′|exp(−iδz p̂/ħ)|n⟩ with those of the other one, and the first sideband has the strength δz/2z₀ of the carrier.
 
@@ -72,19 +72,57 @@ The curve of Fig. 45.3b adds four errors as squares. These are the counting nois
 
 ## F. The modulator in a lattice beam
 
-The beam from below carries the light of the lattice with one linear polarization and the modulated light, with the relative amplitude a, with the other one. The beam from above has the first polarization alone. The product of the two polarization components is
+The beam from below passes the modulator and then the wave plate. Its field has a part along the polarization of the beam from above, with the amplitude of that beam, and the crossed part iξ. The product of the two polarization components of the lattice light is
 
 ```math
-E_x^* E_y = 2 a \cos(k_\mathrm{t} z) e^{i (k_\mathrm{t} z + \varphi)} e^{i \beta \sin \omega t}, \qquad (\text{A}45.5)
+E_x^* E_y = i \xi \left[1 + e^{i (2 k_\mathrm{t} z + \beta \sin \omega_\mathrm{m} t)}\right], \qquad (\text{A}45.5)
 ```
 
-and its imaginary part gives the vector light shift. The part that oscillates at the frequency ω of the modulator is
+and twice its imaginary part gives Eq. (45.5). The term 1 comes from the modulated beam alone. Its phases cancel, so that the lines of one beam drive nothing. A quarter-wave plate at the angle χ to the linear polarization behind the modulator gives ξ = tan χ, <!--v:arm_plate-->19<!--/v-->° for the ratio of the chapter. The mean of the intensity over a period of the drive is 2 + ξ² + 2J₀(β) cos(2k_t z) in units of the other beam. The interference and with it the squared axial frequency therefore fall by J₀(β).
+
+For a crossed part of the amplitude a and the phase φ against the part along the other beam, the part that oscillates at the frequency of the modulator is
 
 ```math
-4 a J_1(\beta) \cos(k_\mathrm{t} z) \cos(k_\mathrm{t} z + \varphi) \sin \omega t = 2 a J_1(\beta) \left[\cos \varphi + \cos(2 k_\mathrm{t} z + \varphi)\right] \sin \omega t. \qquad (\text{A}45.6)
+4 a J_1(\beta) \cos(2 k_\mathrm{t} z + \varphi) \sin \omega_\mathrm{m} t \qquad (\text{A}45.6)
 ```
 
-A second beam whose frequency differs from that of the lattice has one resonant line, and it leaves half of the amplitude, aJ₁(β)(1 + exp(2ik_t z)). Both hold for the same modulated power. At an antinode Eq. (A45.6) is −2aJ₁(β) sin(2k_t z) for φ = 90°, an odd function without a carrier.
+in units of the vector light shift κU₁ by one circular beam, with z from the maximum of the intensity. The ellipse has a = ξ and φ = 90° and gives −4ξJ₁(β) sin(2k_t z), an odd function without a carrier. Two linear polarizations at an angle have φ = 0, and an even function drives the carrier alone. A line of a second beam with the relative amplitude a′ gives 2a′[1 + exp(2ik_t z)] in the same units, so that the sidebands are equal for a′ = 2ξJ₁(β).
+
+## G. A field across the fiber
+
+The oscillating part of Eq. (A45.2) and the circular part of the lattice light both act along the fiber. In a field along the fiber they are diagonal in m. In a field across it the operator 2S_z becomes 2S_x in the basis of the field and changes m by one. Its elements from |1,−1⟩ are
+
+```math
+\langle 2,-2|2S_x|1,-1\rangle = \frac{\sqrt{3}}{2}, \qquad \langle 2,0|2S_x|1,-1\rangle = \langle 1,0|2S_x|1,-1\rangle = \frac{1}{2\sqrt{2}}, \qquad (\text{A}45.7)
+```
+
+apart from signs. The first one equals that of |1,−1⟩ → |2,−1⟩ in the field along the fiber. The last one is smaller by √6 and drives |1,−1⟩ → |1,0⟩.
+
+The circular part C acts on every ground sublevel as the magnetic field B_C = κCUp/μ_B along the fiber, which is 0.17 G for C = 1 on the axis. It adds to a field B₀ across the fiber as a vector, and the field at the atom grows by
+
+```math
+\delta B = \frac{B_C^2}{2 B_0}. \qquad (\text{A}45.8)
+```
+
+For C = 0.8 and B₀ = 3 G this is 3 mG, or <!--v:vec_across-->6<!--/v--> kHz on |1,−1⟩ → |2,−2⟩, which moves by 2.1 kHz/mG.
+
+The field turns by 90° after the cooling. The atoms stay in their sublevel when this takes much longer than a Larmor period of 0.5 µs.
+
+## H. The moving pattern
+
+The part of the second beam with the polarization of the lattice has the light shift U_w. With that of the lattice beam from above, U₁, it gives the potential
+
+```math
+V(z, t) = -2 \sqrt{U_1 U_\mathrm{w}} \cos\left(2 k_\mathrm{t} z - \Omega t\right), \qquad (\text{A}45.9)
+```
+
+with Ω the difference of the two frequencies. It pulls the atom with the force F₀ sin Ωt, where F₀ = 4k_t(U₁U_w)^(1/2). For Ω far above the axial frequency the atom follows with the small velocity F₀/mΩ. When the pattern appears at once, an oscillation of this velocity remains. The mean over its phases is
+
+```math
+\langle n \rangle = \left(\frac{F_0}{2 m \Omega \omega_z z_0}\right)^2, \qquad (\text{A}45.10)
+```
+
+which falls as Ω⁻². At 110 MHz it is <!--v:beat_formula-->0.0000004<!--/v-->. A pattern that grows slowly leaves less.
 
 ## References
 

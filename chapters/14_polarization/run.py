@@ -18,6 +18,8 @@
     python run.py moved         results/equal.json     the same configurations searched with the dark resonance moved
     python run.py elsewhere     results/equal.json     the clouds of the pairs of the D1 line at the settings that chapter 34 finds for pure light
     python run.py gathered      results/equal.json     the configurations of the D2 line from the settings that chapters 24 and 33 find for the same conditions, also with several atoms in a site
+    python run.py across        results/equal.json     every configuration from the settings that the stages before found for its other extinction ratios
+    python run.py fresh         results/equal.json     the values of every row from further clouds, which took no part in the choice of its settings
                                 results/occupied.json
     python run.py component     results/component.json the estimate of the clock pair of the D1 line at its settings of 20 dB with one beam impure or none
     python run.py occupied      results/occupied.json  the same in pure light with a few and with many atoms in each site, whose collisions heat them
@@ -345,10 +347,14 @@ def _equal_cloud(job):
     return OPT.cloud(UNITS, key, name, y, k, dB=db, phase=phase)
 
 
-def _equal_clouds(pool, keys, name, found):
+def _equal_jobs(keys, name, found, first=0, count=EQUAL_CLOUDS):
+    said = lambda db: "pure" if db is None else "%g" % db
+    return [("%s_%s_%d_%d" % (keys, said(db), phase, k), name, q["y"], k, db, phase) for db, q in found.items() for phase in ((0,) if db is None else (0, 1)) for k in range(first, first + count * (2 if db is None else 1))]
+
+
+def _equal_clouds(pool, keys, name, found, first=0, count=EQUAL_CLOUDS):
     """the row of results/equal.json for the settings found at each ratio, from the clouds of both phases of the ellipse. keys names the stored parts, and every stage follows the same atoms with the same random numbers"""
-    said, rows = lambda db: "pure" if db is None else "%g" % db, {}
-    jobs = [("%s_%s_%d_%d" % (keys, said(db), phase, k), name, q["y"], k, db, phase) for db, q in found.items() for phase in ((0,) if db is None else (0, 1)) for k in range(EQUAL_CLOUDS * (2 if db is None else 1))]
+    said, rows, jobs = lambda db: "pure" if db is None else "%g" % db, {}, _equal_jobs(keys, name, found, first, count)
     got = pool.map(_equal_cloud, jobs, chunksize=1)
     for db, q in found.items():
         c = [[g for g, j in zip(got, jobs) if j[4] == db and j[5] == phase] for phase in ((0,) if db is None else (0, 1))]
@@ -496,6 +502,53 @@ def gathered(names=None):
                     _store_equal({(name, db): new})
 
 
+def across(names=None):
+    """every configuration once more from the settings that the stages before found for its other extinction ratios, since each of them stores one ratio alone. Where an estimate there lies more than one percent below that of the
+    row, a descent follows. The row takes its settings if their clouds are colder as well, until no ratio gains"""
+    from core import optima as OPT
+    with Pool(WORKERS) as pool:
+        for name in [n for n in OPT.NAMES if names is None or n in names]:
+            tag, refused = name.replace(", ", "_").replace(" ", "_"), set()          # the ratios whose clouds were not colder at the new settings
+            for turn in range(4):
+                rows = {q["extinction_dB"]: q for q in O.load(RESULTS, "equal.json")["rows"] if q["name"] == name}
+                better = {}
+                for db, row in rows.items():
+                    others = [q["y"] for d, q in rows.items() if d != db]
+                    n = OPT.mean_estimates(name, others, pool, db)
+                    if db not in refused and np.nanmin(n) < 0.99 * row["estimate"]:
+                        better[db] = keep.unit(UNITS, "across_%s_%s" % (tag, db), [others, db], lambda: OPT.search(name, others, pool, db, best=2))
+                        print("%s, %s dB: %.5f before, %.5f from" % (name, db, row["estimate"], better[db]["n"]), [None if v is None else round(v, 4) for v in better[db]["starts"]], np.round(better[db]["y"], 2).tolist(), flush=True)
+                if not better:
+                    break
+                for key, new in _equal_clouds(pool, "across_cloud_%s_%d" % (tag, turn), name, better).items():
+                    print("   clouds %.4f +- %.4f, %.4f before" % (new["n_window"], new["sem_window"], rows[key[1]]["n_window"]), flush=True)
+                    if new["n_window"] < rows[key[1]]["n_window"]:
+                        _store_equal({key: new})
+                    else:
+                        refused.add(key[1])
+
+
+FRESH, FRESH_CLOUDS = 100, 12                                      # of the stage fresh: the number of its first cloud, and the clouds of each phase of the ellipse, twice as many in pure light
+
+
+def fresh(names=None):
+    """the values of every row of results/equal.json from further clouds with atoms of their own. The stages before keep the coldest of several settings by the clouds, and the lowest of several values with errors lies below its true
+    one. The clouds of this stage take no part in the choice, and chosen keeps the value that did"""
+    from core import optima as OPT
+    names = [n for n in OPT.NAMES if names is None or n in names]
+    rows = {(q["name"], q["extinction_dB"]): q for q in O.load(RESULTS, "equal.json")["rows"]}
+    found = {name: {db: dict(y=q["y"], n=q["estimate"]) for (n, db), q in rows.items() if n == name} for name in names}
+    keys = {name: "fresh_cloud_" + name.replace(", ", "_").replace(" ", "_") for name in names}
+    k, parts = (int(v) for v in os.environ.get(keep.PART, "0/1").split("/"))
+    with Pool(WORKERS) as pool:
+        if parts > 1:                                              # a part of the clouds, stored in units/
+            pool.map(_equal_cloud, [j for name in names for j in _equal_jobs(keys[name], name, found[name], FRESH, FRESH_CLOUDS)][k::parts], chunksize=1)
+            return
+        for name in names:
+            for key, new in _equal_clouds(pool, keys[name], name, found[name], FRESH, FRESH_CLOUDS).items():
+                _store_equal({key: dict(new, chosen=rows[key].get("chosen", [rows[key]["n_window"], rows[key]["sem_window"]]))})
+
+
 def equal(names=None):
     """every configuration with the same freedom: the search at each ratio starts from the settings known for pure light, those of chapter 28 among them, and from those found at the other ratios, twice through all of them. Several
     processes may compute one configuration each"""
@@ -586,23 +639,22 @@ def occupied(names=None):
             store(rows)
 
 
-WAVES = ("D2 clock, EOM", "D2 stretched, AOMs")                     # of the stage waves: both pairs and both kinds of light
+WAVES = [(n, None) for n in ("D2 clock, EOM", "D2 stretched, EOM", "D2 clock, AOMs", "D2 stretched, AOMs", "D1 clock, EOM", "D1 stretched, EOM", "D1 clock, AOMs", "D1 stretched, AOMs")] + [(n, 10.0) for n in ("D2 clock, EOM", "D2 stretched, EOM", "D2 clock, AOMs", "D2 stretched, AOMs")]          # of the stage waves: every configuration in pure light, and those of the D2 line at an extinction ratio of 10 dB
+said_wave = lambda name, dB: name if dB is None else "%s, %g dB" % (name, dB)
+FEWER = 150                                                        # the atoms of every configuration but the first two, whose clouds the study quotes most. The ratios of all of them are averaged
 
 
-def waves(names=WAVES):
-    """the clouds of two configurations with the whole motion of every atom as a wave function, beside the classical orbits across the core that all the clouds of the study take"""
+def waves(only=None):
+    """the clouds of the configurations with the whole motion of every atom as a wave function, beside the classical orbits across the core that all the clouds of the study take. waves:D2_stretched,_EOM_10 takes one of them"""
     from core import waves_and_orbits as WO
-    path = os.path.join(RESULTS, "waves.json")
-    if os.path.exists(path):                                       # the settings stay those of the first run: the test needs good settings, and no search follows it
-        alone = {n: q["y"] for n, q in O.load(RESULTS, "waves.json")["configurations"].items()}
-    else:
-        found = O.load(os.path.join(os.path.dirname(HERE), "28_lattice_map", "results"), "optima.json")["rows"]
-        alone = {n: found[n + "|1064|0.5"]["y"] for n in names}
-        O.save(RESULTS, "waves.json", dict(times_us=list(WO.TIMES_US), configurations={n: dict(y=y) for n, y in alone.items()}))
+    found = {(r["name"], r["extinction_dB"]): r["y"] for r in O.load(RESULTS, "equal.json")["rows"]}
+    mine = [q for q in WAVES if only is None or only[0].replace("_", " ") in ("%s %g" % (q[0], q[1] or 0.0), q[0])]
     with Pool(WORKERS) as pool:
-        out = WO.compare(pool, UNITS, {n: alone[n] for n in names})
-    before = O.load(RESULTS, "waves.json")["configurations"]
-    O.save(RESULTS, "waves.json", dict(times_us=list(WO.TIMES_US), configurations={n: out.get(n, before.get(n)) for n in WAVES}))
+        out = WO.compare(pool, UNITS, {said_wave(*q): (q[0], found[q], q[1], WO.ATOMS if q in WAVES[:2] else FEWER) for q in mine})
+    path = os.path.join(RESULTS, "waves.json")
+    before = O.load(RESULTS, "waves.json") if os.path.exists(path) else {}
+    before = before["configurations"] if before.get("times_us") == list(WO.TIMES_US) else {}
+    O.save(RESULTS, "waves.json", dict(times_us=list(WO.TIMES_US), configurations={said_wave(*q): out.get(said_wave(*q), before.get(said_wave(*q))) for q in WAVES if said_wave(*q) in out or said_wave(*q) in before}))
 
 
 def component(name="D1 clock, EOM", dB=20.0, free="D2 stretched, AOMs"):
@@ -639,7 +691,7 @@ def errors():
     O.save(RESULTS, "errors.json", dict(errors_mG=ERRORS_MG, configurations=out))
 
 
-STAGES = dict(equal=equal, families=families, moved=moved, elsewhere=elsewhere, gathered=gathered, component=component, occupied=occupied, waves=waves, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
+STAGES = dict(equal=equal, families=families, moved=moved, elsewhere=elsewhere, gathered=gathered, across=across, fresh=fresh, component=component, occupied=occupied, waves=waves, errors=errors, axis=axis, beams=beams, further=further, followed=followed, pump=pump, field=field, plain=plain, search=search, final=final)
 
 if __name__ == "__main__":
     os.makedirs(RESULTS, exist_ok=True)

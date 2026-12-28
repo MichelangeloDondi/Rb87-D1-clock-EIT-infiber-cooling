@@ -50,9 +50,15 @@ A round of the search evaluates the two neighbors of every setting that moves, a
 
 ## E. The common search
 
-In Fig. 14.6 every setting of the tones and of the field moves, eight to eleven for each configuration, and the returned fraction stays at its limit. The search lowers the fast estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate). It starts from the settings that chapters 17, 28, 32 and 38 found in pure and in impure light and from those that it finds at the other ratios, and it passes twice through the four ratios. A last search on the D2 line starts from the settings that chapters 24 and 33 found for the same conditions.
+In Fig. 14.6 every setting of the tones and of the field moves, eight to eleven for each configuration, and the returned fraction stays at its limit. The search lowers the fast estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate). It starts from the settings that chapters 17, 28, 32 and 38 found in pure and in impure light and from those that it finds at the other ratios, and it passes twice through the four ratios. A further search on the D2 line starts from the settings that chapters 24 and 33 found for the same conditions. At the end the settings of each ratio are tried at the three others once more.
 
-Twelve moving clouds of 1100 atoms then give ⟨n⟩ at the settings found, six for each of the two phases of the ellipse, and their spread gives its error.
+Where two families of settings have nearly the same estimate, the coldest clouds decide. This choice lowers the value. For k families with the same true n and clouds of the standard error s the lowest of the k values is on average
+
+```math
+\langle \min(n_1, \ldots, n_k) \rangle = n - e_k s, \qquad e_2 = 0.56, \quad e_3 = 0.85. \qquad (14.4)
+```
+
+The ⟨n⟩ of the pages therefore comes from <!--v:fresh_clouds-->24<!--/v--> further clouds of 1100 atoms, half of them for each of the two phases of the ellipse. They hold other atoms and took no part in the choice. Their ⟨n⟩ is <!--v:fresh_ratio-->1.01<!--/v--> ± <!--v:fresh_ratio_error-->0.01<!--/v--> times that of the clouds that chose, on average over the configurations and the ratios. Their spread gives the error.
 
 For sites with several atoms the estimate and the clouds hold the collisions of [chapter 23](../23_density/README.md). The partners of an atom keep their radial temperature of 200 µK. The search starts again for 1.4 and for 14 partners, as in clouds of 10⁴ and of 10⁵ atoms. Eight clouds with 24 axial levels give ⟨n⟩ for each of them, since a collision can give several quanta.
 

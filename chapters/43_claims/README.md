@@ -72,6 +72,8 @@ The two measurements err for different reasons. The train loses atoms to the mix
 
 With 10⁵ atoms the mean of both is known within <!--v:both_design-->3<!--/v--> percent for the design to build now. For the stretched pair with a program it is <!--v:both_program-->14<!--/v--> percent and after the pulses <!--v:both_after-->24<!--/v--> percent. A disagreement of more than <!--v:clash-->16<!--/v--> percent between the two readings of the design shows an error that neither budget holds, at 95 percent.
 
+Both budgets leave out the noise of the camera and the heating by the lattice during the measurement. A lattice that heats by 28 quanta per second, as one of [chapter 45](../45_lattice_light/README.md#cooling-with-the-same-beam) did, adds 0.025 quanta in half of the 1.8 ms of the train. This is as much as the design holds. Runs that wait before the measurement give the heating, and their noise adds to that of the others.
+
 ## Runs that drift
 
 ![The error of the difference of two settings for five orders of the runs and three kinds of drift](images/fig5_order.png)

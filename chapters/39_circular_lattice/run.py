@@ -535,7 +535,7 @@ def waves_part():
     from core import waves_and_orbits as WO
     name = "D1 stretched, EOM"
     with Pool(WORKERS) as pool:
-        out = WO.compare(pool, os.path.join(UNITS, "waves_%g" % config.LATTICE_CIRCULAR), {name: _best(name, config.LATTICE_CIRCULAR)["y"]})
+        out = WO.compare(pool, os.path.join(UNITS, "waves_%g" % config.LATTICE_CIRCULAR), {name: (name, _best(name, config.LATTICE_CIRCULAR)["y"], None)})
     O.save(RESULTS, "waves.json", dict(circular=config.LATTICE_CIRCULAR, times_us=list(WO.TIMES_US), configurations=out))
 
 

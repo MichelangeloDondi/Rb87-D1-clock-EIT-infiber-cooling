@@ -4,7 +4,7 @@
 [← 32. Light with free tones](../32_free_tones/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md) · [34. Two and three cooling channels →](../34_cooling_channels/README.md)
 <!-- end nav -->
 
-The free tones of [chapter 32](../32_free_tones/README.md) cool the clock pair of the D2 line to ⟨n⟩ = <!--v:n_clock-->0.012<!--/v-->. They need a separate beam for each tone and light on both ground levels. These levels lie <!--v:split_87-->6.83<!--/v--> GHz apart in ⁸⁷Rb and <!--v:split_85-->3.04<!--/v--> GHz in ⁸⁵Rb. An acousto-optic modulator (AOM) deflects each order into a direction of its own.
+The free tones of [chapter 32](../32_free_tones/README.md) cool the clock pair of the D2 line to ⟨n⟩ = <!--v:n_clock-->0.011<!--/v-->. They need a separate beam for each tone and light on both ground levels. These levels lie <!--v:split_87-->6.83<!--/v--> GHz apart in ⁸⁷Rb and <!--v:split_85-->3.04<!--/v--> GHz in ⁸⁵Rb. An acousto-optic modulator (AOM) deflects each order into a direction of its own.
 
 This chapter makes the four tones from one 780 nm laser of <!--v:laser_mW-->20<!--/v--> mW with AOMs alone, <!--v:mods_85-->five<!--/v--> for ⁸⁵Rb and <!--v:mods_87-->six<!--/v--> for ⁸⁷Rb. No light has to return through the fiber, and no ratio ties the powers of the tones.
 
@@ -80,6 +80,18 @@ The arm of the EOM also holds the light of the laser itself. It reaches the atom
 
 The gigahertz AOM is a free-space optic with a focus of tens of micrometers and takes a source near 1.5 GHz. The EOM is a fiber component and takes a source at the full splitting. It serves both isotopes without a change of the optics.
 
+## An electro-optic modulator for each beam
+
+Two EOMs need no AOM for each tone. In each beam the carrier is the tone on the upper ground level and the first sideband that on the lower one (Fig. 33.5a). For the clock pair of ⁸⁷Rb the EOM of the control takes a drive of <!--v:two_pump-->6587<!--/v--> MHz for the pump, and that of the other beam <!--v:two_probe-->7060<!--/v--> MHz for the probe. Their indices are <!--v:two_index_pump-->0.065<!--/v--> and <!--v:two_index_probe-->0.17<!--/v-->. One AOM sets the <!--v:two_apart-->225<!--/v--> MHz between the two carriers.
+
+![The power of every line of two electro-optic modulators against its frequency, for the clock pair and for the stretched pair](images/fig5_combs.png)
+
+*__Fig. 33.5. The light of two EOMs at the atoms,__ (a) for the clock pair and (b) for the stretched pair of ⁸⁷Rb in pure light. Each line stands at its frequency with its power over that of the control. The beam of the control points up and that of the probe down. Colored lines are the four tones, and gray ones the further lines with their orders. The bands hold the transitions from F = 2 and from F = 1. The dashed line comes from an AOM.*
+
+For the stretched pair the carrier beside the probe has no task (Fig. 33.5b). A drive of <!--v:two_parked-->8.3<!--/v--> GHz holds it 1.5 GHz below the lines. The repumper of F = 2 has the other circular polarization. It comes from the laser through an AOM and joins the beam at a polarizing beam splitter.
+
+Every further line of both modulators lies gigahertz from a transition. With all of them the estimate of ⟨n⟩ of either pair changes by at most <!--v:two_change-->0.4<!--/v--> percent, in pure light, at 20 dB and at 10 dB. The values of this study for independent tones therefore hold for two EOMs as well as for AOMs alone.
+
 ## Light that runs back
 
 No tone has to return through the fiber. A surface behind the fiber can still send a share ρ of one back at its own frequency. The two directions then form a standing wave, whose phase φ differs from site to site,
@@ -96,17 +108,17 @@ The light that leaves one end of the fiber runs into the collimator of the other
 
 Natural rubidium holds 72 percent of ⁸⁵Rb and 28 percent of ⁸⁷Rb [9]. The same vapor thus gives <!--v:more-->2.6<!--/v--> times more atoms of ⁸⁵Rb. Every pair of both isotopes was searched in the same way, with the shifting tone of [chapter 34](../34_cooling_channels/README.md#a-tone-that-shifts-the-two-sublevels) beside the four tones. The searches cover one atom in a site and the clouds that this vapor gives. Where the clouds of ⁸⁷Rb stand in chapters [14](../14_polarization/README.md), [34](../34_cooling_channels/README.md) and [37](../37_best_scheme/README.md) they are taken from there. Searches from other starts agree with them within 8 percent in the estimate.
 
-![The mean axial occupation of both isotopes for one atom in a site and in the clouds from the same vapor, and the atoms that end in the axial ground level](images/fig5_isotopes.png)
+![The mean axial occupation of both isotopes for one atom in a site and in the clouds from the same vapor, and the atoms that end in the axial ground level](images/fig6_isotopes.png)
 
-*__Fig. 33.5. Both isotopes from the same vapor,__ in the light of an AOM for each tone, optimized for each cloud. ⟨n⟩ (a) on the D2 line and (b) on the D1 line, for one atom in a site and for the clouds that the vapor of 10⁴ and of 10⁵ atoms of ⁸⁷Rb gives. (c) The atoms that end trapped in the axial ground level for each atom of ⁸⁷Rb that is loaded, in the clouds of 10⁴ atoms.*
+*__Fig. 33.6. Both isotopes from the same vapor,__ in the light of an AOM for each tone, optimized for each cloud. ⟨n⟩ (a) on the D2 line and (b) on the D1 line, for one atom in a site and for the clouds that the vapor of 10⁴ and of 10⁵ atoms of ⁸⁷Rb gives. (c) The atoms that end trapped in the axial ground level for each atom of ⁸⁷Rb that is loaded, in the clouds of 10⁴ atoms.*
 
-On the D1 line the two isotopes end equally cold in the smaller cloud. The stretched pairs reach <!--v:sv_85_d1s_4-->0.010<!--/v--> with ⁸⁵Rb and <!--v:sv_87_d1s_4-->0.010<!--/v--> with ⁸⁷Rb (Fig. 33.5b). In the larger cloud ⁸⁵Rb is the colder one, at <!--v:sv_85_d1s_5-->0.020<!--/v--> against <!--v:sv_87_d1s_5-->0.034<!--/v-->. With one atom in a site it ends at <!--v:sv_85_d1s_one-->0.0083<!--/v-->, and ⁸⁷Rb at <!--v:sv_87_d1s_one-->0.0044<!--/v-->.
+On the D1 line the two isotopes end equally cold in the smaller cloud. The stretched pairs reach <!--v:sv_85_d1s_4-->0.010<!--/v--> with ⁸⁵Rb and <!--v:sv_87_d1s_4-->0.010<!--/v--> with ⁸⁷Rb (Fig. 33.6b). In the larger cloud ⁸⁵Rb is the colder one, at <!--v:sv_85_d1s_5-->0.020<!--/v--> against <!--v:sv_87_d1s_5-->0.034<!--/v-->. With one atom in a site it ends at <!--v:sv_85_d1s_one-->0.0083<!--/v-->, and ⁸⁷Rb at <!--v:sv_87_d1s_one-->0.0044<!--/v-->.
 
 On the D2 line ⁸⁷Rb stays the colder isotope. Its stretched pair reaches <!--v:sv_87_d2s_4-->0.011<!--/v--> in the smaller cloud, and that of ⁸⁵Rb <!--v:sv_85_d2s_4-->0.025<!--/v-->. No other pair of ⁸⁵Rb cools on this line.
 
-Nearly every atom that stays trapped is in n = 0 all the same. The smaller cloud of ⁸⁵Rb thus holds <!--v:cold_85_d1s-->2.5<!--/v--> atoms in the axial ground level for each atom of ⁸⁷Rb that is loaded on the D1 line, and <!--v:cold_85_d2s-->2.5<!--/v--> on the D2 line. ⁸⁷Rb gives <!--v:cold_87_d1s-->1.0<!--/v--> and <!--v:cold_87_d2s-->1.0<!--/v--> (Fig. 33.5c).
+Nearly every atom that stays trapped is in n = 0 all the same. The smaller cloud of ⁸⁵Rb thus holds <!--v:cold_85_d1s-->2.5<!--/v--> atoms in the axial ground level for each atom of ⁸⁷Rb that is loaded on the D1 line, and <!--v:cold_85_d2s-->2.5<!--/v--> on the D2 line. ⁸⁷Rb gives <!--v:cold_87_d1s-->1.0<!--/v--> and <!--v:cold_87_d2s-->1.0<!--/v--> (Fig. 33.6c).
 
-The stretched pairs take a field that repeats from run to run. In light optimized for a steady field ⟨n⟩ on the D1 line rises by half when the field errs by <!--v:borne_85_d1s-->4<!--/v--> mG for ⁸⁵Rb and by <!--v:borne_87_d1s-->3<!--/v--> mG for ⁸⁷Rb. With a scatter by 10 mG and light optimized for it they end at <!--v:sv_85_d1s_10mG-->0.013<!--/v--> and <!--v:sv_87_d1s_10mG-->0.0074<!--/v-->. The clock pair of ⁸⁷Rb tolerates an error of a tenth of a gauss. In ⁸⁵Rb the pair that does not feel the field shares its atoms with three other Λ systems ([chapter 31](../31_rubidium85/README.md#the-moving-clouds)). The isotope ⁸⁵Rb therefore suits the uses that need many atoms in the ground level. The coldest atoms at 780 nm and a pair that tolerates a poor field come with ⁸⁷Rb.
+The stretched pairs take a field that repeats from run to run. In light optimized for a steady field ⟨n⟩ on the D1 line rises by half when the field errs by <!--v:borne_85_d1s-->4<!--/v--> mG for ⁸⁵Rb and by <!--v:borne_87_d1s-->3<!--/v--> mG for ⁸⁷Rb. With a scatter by 10 mG and light optimized for it they end at <!--v:sv_85_d1s_10mG-->0.013<!--/v--> and <!--v:sv_87_d1s_10mG-->0.0074<!--/v-->. The clock pair of ⁸⁷Rb tolerates an error of a tenth of a gauss. In ⁸⁵Rb the pair that does not feel the field shares its atoms with three other Λ systems ([chapter 31](../31_rubidium85/README.md#the-moving-clouds)). The isotope ⁸⁵Rb therefore suits the uses that need many atoms in the ground level. These optima lie between 23 and 50 G. In a field of at most 5 G the stretched pair of ⁸⁷Rb ends on the D2 line at <!--v:weak_87_stretched_pure-->0.0083<!--/v--> in pure light and at <!--v:weak_87_stretched_10-->0.033<!--/v--> at 10 dB. The clock pair then ends at <!--v:weak_87_clock_pure-->0.013<!--/v--> and <!--v:weak_87_clock_10-->0.055<!--/v-->, and the stretched pair of ⁸⁵Rb at <!--v:weak_85_stretched_pure-->0.038<!--/v--> and <!--v:weak_85_stretched_10-->0.10<!--/v-->.
 
 The collisions make the difference. An atom with N partners in its site gains axial quanta at the rate
 

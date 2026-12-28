@@ -3,12 +3,14 @@
     python simulate.py                                     the clock pair on the D2 line with one laser, one EOM and one AOM
     python simulate.py --pair stretched --purity 10        the stretched pair in light with an extinction ratio of 10 dB
     python simulate.py --returned 0.25 --optimize          a quarter of the light returned, with the light searched again for it
+    python simulate.py --aom 60 100 --optimize             an AOM driven between 60 and 100 MHz in the returned beam, with light for it
     python simulate.py --start 400 60 --partners 1.4       a hotter cloud of 10^4 atoms, which share their sites
     python simulate.py --power 1 --optimize                1 W in each lattice beam, with light for this lattice
-    python simulate.py --tones                             the frequency, the power and the polarization of every tone
+    python simulate.py --tones                             the frequency, the power and the polarization of every tone, and what the laboratory sets
 
 It prints two numbers for <n> between 7 and 10 ms. The estimate comes from rates between the axial levels, averaged over the orbits of the atoms (core/level_rates.py). The cloud follows each atom as a quantum trajectory
-that moves across the core (core/trajectories.py), and its error is statistical. Without --optimize the light has the settings that chapter 14 found for the extinction ratio nearest to --purity."""
+that moves across the core (core/trajectories.py), and its error is statistical. Without --optimize the light has the settings that the study found for the extinction ratio nearest to --purity
+(chapter 14)."""
 import argparse
 import json
 import math
@@ -29,6 +31,7 @@ light.add_argument("--optimize", action="store_true", help="search every setting
 apparatus = parser.add_argument_group("the apparatus")
 apparatus.add_argument("--purity", type=float, metavar="DB", help="the extinction ratio of every beam in dB (default: pure light)")
 apparatus.add_argument("--returned", type=float, metavar="R", default=0.5, help="the power of the returned light over that of the forward light (default %(default)s)")
+apparatus.add_argument("--aom", type=float, nargs=2, metavar=("LOW", "HIGH"), help="the range of the drive of the AOM of the returned beam in MHz (default: any drive)")
 apparatus.add_argument("--field-error", type=float, metavar="MG", default=0.0, help="a steady error of the magnetic field in mG (default 0)")
 apparatus.add_argument("--power", type=float, metavar="W", default=0.5, help="the power of each lattice beam (default %(default)s)")
 apparatus.add_argument("--wavelength", type=float, metavar="NM", default=1064.0, help="the wavelength of the lattice (default %(default)s)")
@@ -51,26 +54,29 @@ def outputs(given):
     start = next((name for name, T in config.STARTS.items() if tuple(T) == tuple(given.start)), "chosen")
     config.STARTS[start] = tuple(given.start)
     os.environ["RETURNED_R"] = "%g" % given.returned
+    drives = tuple(given.aom) if given.aom and given.light == "eom" else ()
+    os.environ["RETURNED_AOM"] = "%g %g" % drives if drives else ""
     from multiprocessing import Pool
     from core import aom, d1, optima as OP, trap
     d1.EXCITED_OFF = tuple(given.without)
     name = "%s %s, %s" % (given.line, given.pair, {"eom": "EOM", "aoms": "AOMs", "laser": "laser"}[given.light])
     if name not in OP.NAMES:
         parser.error("the study has no light of this kind for this pair. It has: " + "; ".join(OP.NAMES))
-    with open(os.path.join(ROOT, "chapters", "14_polarization", "results", "equal.json"), encoding="utf-8") as f:
-        rows = [r for r in json.load(f)["rows"] if r["name"] == name]
+    rows = stored("14_polarization", "equal.json", name)
+    if drives and not given.optimize and not all(drives[0] <= -0.5 * r["y"][4] <= drives[1] for r in rows):
+        parser.error("the light of the study drives this AOM at %.0f MHz. With --optimize the program searches light for your range" % (-0.5 * rows[0]["y"][4]))
     asked = 1e3 if given.purity is None else given.purity
     known = min(rows, key=lambda r: abs((r["extinction_dB"] or 60.0) - min(asked, 60.0)))
     y = json.loads(given.settings) if given.settings else known["y"]
     print("scheme     %s pair of the %s line, %s" % (given.pair, given.line, {"eom": "one laser with an EOM and an AOM", "aoms": "an AOM for each tone", "laser": "one laser with an EOM and an AOM, and a second laser as the pump"}[given.light]))
     print("lattice    %.0f nm, %g W in each beam: depth %.0f uK, axial frequency %.0f kHz" % (config.TRAP_WAVELENGTH_NM, config.TRAP_POWER_W, trap.depth_uK(), trap.axial_frequency_kHz()))
-    print("light      %s, a returned fraction of %g" % ("pure" if given.purity is None else "extinction ratio of %g dB" % given.purity, given.returned) + (", without F' = %s" % ", ".join(map(str, given.without)) if given.without else ""))
+    print("light      %s, a returned fraction of %g" % ("pure" if given.purity is None else "extinction ratio of %g dB" % given.purity, given.returned) + (", an AOM driven between %g and %g MHz" % drives if drives else "") + (", without F' = %s" % ", ".join(map(str, given.without)) if given.without else ""))
     print("atoms      from %g uK across and %g uK along the fiber, %g partners in a site" % (*given.start, given.partners), flush=True)
     initializer = dict(initializer=_prepare, initargs=(tuple(given.without), start, tuple(given.start), (given.power, given.wavelength, given.mode_radius)))
     with Pool(given.processes, **initializer) as pool:
         if given.optimize:
             t = time.time()
-            found = OP.search(name, [y] + known_settings(name, OP), pool, given.purity, start, partners=given.partners)
+            found = OP.search(name, [r["y"] for r in rows] + known_settings(name, OP), pool, given.purity, start, partners=given.partners)
             y = found["y"]
             print("search     %d settings of the light tried in %.0f s: %s" % (found["evaluations"], time.time() - t, json.dumps([round(v, 3) for v in y])), flush=True)
         if given.tones:
@@ -90,11 +96,18 @@ def outputs(given):
     curve = [sum(c["n_t"][i] for c in clouds) / len(clouds) for i in range(len(clouds[0]["n_t"]))]
     print("time (ms)  " + "  ".join("%6.4g" % (1e-3 * v) for v in clouds[0]["times_us"]) + "\n<n>        " + "  ".join("%6.2g" % v for v in curve))
     study = (given.power, given.wavelength, given.mode_radius, given.returned, given.field_error, given.partners) == (0.5, 1064.0, 19.0, 0.5, 0.0, 0.0) and start == "default" and not given.without
-    if study and known["extinction_dB"] == given.purity and not (given.settings or given.optimize):
-        print("chapter 14 <n> = %.2g +- %.1g for the same case, from %d atoms" % (known["n_window"], known["sem_window"], 1100 * len(known["clouds"]) if isinstance(known["clouds"], list) else 1100 * known["clouds"]))
+    if study and known["extinction_dB"] == given.purity and not (given.settings or given.optimize or given.aom):
+        print("chapter 14 <n> = %.2g +- %.1g for the same case, from %d atoms" % (known["n_window"], known["sem_window"], 1100 * (len(known["clouds"]) if isinstance(known["clouds"], list) else known["clouds"])))
     if given.plot:
         plot(given.plot, clouds[0]["times_us"], curve, name)
     return dict(estimate=estimate, n=mean("n_window"), error=error)
+
+
+def stored(chapter, file, name):
+    """the rows of a configuration in a file of results"""
+    with open(os.path.join(ROOT, "chapters", chapter, "results", file), encoding="utf-8") as f:
+        q = json.load(f)["rows"]
+    return [r for r in (q.values() if isinstance(q, dict) else q) if r["name"] == name]
 
 
 def known_settings(name, OP):
@@ -103,10 +116,7 @@ def known_settings(name, OP):
     import config
     from core import trap
 
-    def there(chapter, file):
-        with open(os.path.join(ROOT, "chapters", chapter, "results", file), encoding="utf-8") as f:
-            q = json.load(f)["rows"]
-        return [r for r in (q.values() if isinstance(q, dict) else q) if r["name"] == name]
+    there = lambda chapter, file: stored(chapter, file, name)
     nu = trap.axial_frequency_kHz()
     near = sorted(there("28_lattice_map", "optima.json"), key=lambda r: abs(math.log(r["axial_kHz"] / nu)) + 1e-3 * abs(r["wavelength_nm"] - config.TRAP_WAVELENGTH_NM))
     out = [r["y"] for r in there("14_polarization", "equal.json") + there("14_polarization", "occupied.json") + there("16_light_powers", "returned.json")] + OP.KNOWN[name]
@@ -130,8 +140,16 @@ def show_tones(name, y, given, OP, aom):
     print("\ntone                     detuning (MHz)      power (uW)   polarization   direction")
     for t in s.tones(p.model_at(s.B_G))[0]:
         line = t.line or given.line
-        print("%-24s %+13.3f %15.3g   %-12s   %s" % (t.name, t.f_MHz, 1e6 * aom.power_W(line, t.rabi0_MHz), "sigma+" if t.q > 0 else "sigma-", "forward" if t.direction > 0 else "backward"))
+        print("%-24s %+13.3f %15.3g   %-12s   %s" % (t.name, t.f_MHz, 1e6 * aom.power_W(line, abs(t.rabi0_MHz)), "sigma+" if t.q > 0 else "sigma-", "forward" if t.direction > 0 else "backward"))
     print("The detuning counts from the center of gravity of the line. The power is that at the atoms.\n")
+    if given.light == "eom":
+        k = OP.knobs(name, y, given.purity)
+        print("in the laboratory:")
+        print("  the laser                %.1f MHz %s the line %s of the free atom" % (abs(k["carrier_MHz"]), "below" if k["carrier_MHz"] < 0 else "above", k["closed"]))
+        for order, (f, index, tone) in zip(("first", "second"), sorted(k["drives"], reverse=True)):
+            print("  %-24s %.1f MHz, modulation index %.3f (%s)" % (order + " drive of the EOM", f, index, "weak line" if given.pair == "stretched" and order == "second" else tone))
+        print("  the AOM                  %.1f MHz in two passes, where %.2g of the forward power returns" % (k["aom_MHz"], k["returned"]))
+        print("  the field                %.2f G%s" % (k["field_G"], ", %.1f degrees from the fiber" % abs(k["tilt_deg"]) if k["tilt_deg"] else " along the fiber") + "\n")
     for label, value in zip(OP.box(name)[0], y):
         print("%-48s %10.3f" % (label, value))
     print("\n--settings '%s'" % json.dumps([round(float(v), 4) for v in y]))

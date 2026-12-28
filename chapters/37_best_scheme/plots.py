@@ -2,8 +2,8 @@
 
     python plots.py
 
-Fig. 37.1 (images/fig1_answers.png): <n> of both methods for one atom in a site, in laboratories with errors, in a cloud of 1e4 atoms and in the published experiments.
-Fig. 37.2 (images/fig2_methods.png): <n> of the Raman pulses, of degenerate Raman cooling and of EIT cooling against the scatter of the field, in pure light and at two extinction ratios.
+Fig. 37.1 (images/fig1_against.png): the lowest <n> of EIT cooling and of the pulses in the same conditions of the apparatus, for three sources of light, from chapter 24.
+Fig. 37.2 (images/fig2_methods.png): <n> of the Raman pulses and of EIT cooling against the scatter of the field, in pure light and at two extinction ratios.
 Fig. 37.3 (images/fig3_schemes.png): every scheme of both isotopes under three conditions, and what each adds to the laboratory.
 Fig. 37.4 (images/fig4_time.png): <n> against the time for four schemes from the three starts.
 Fig. 37.5 (images/fig5_errors.png): the four schemes in laboratories with errors of every kind at once.
@@ -37,7 +37,6 @@ STARTS, PURITIES, SCATTERS = ("colder", "default", "hotter"), (None, 20.0, 10.0)
 WINE, INDIGO = "#882255", "#332288"
 LOOK = {"end": dict(color=WINE, marker="o"), "m = 0": dict(color=INDIGO, marker="^"), "D2 clock": dict(color=style.COLOR["D2 line"], marker="s"), "D2 stretched": dict(color=style.OKABE_ITO["vermilion"], marker="D")}
 SAID = {"end": "pulses on |1,−1⟩", "m = 0": "pulses on |1,0⟩", "D2 clock": "EIT, clock pair", "D2 stretched": "EIT, stretched pair"}
-DEGENERATE = dict(color="#777777", marker="v", mfc="white", ls=(0, (4, 1.6)))
 ONE_LASER = dict(color=style.OKABE_ITO["vermilion"], marker="D", mfc="white", ls=(0, (2.2, 1.2)))          # the stretched pair in the light of one laser with an EOM, which in impure light ends below that of four free tones
 FAMILIES = (("Raman pulses", ("end", "m = 0")), ("EIT cooling", ("D2 clock", "D2 stretched")))
 STEADY = ("m = 0", "D2 clock")                                     # the schemes that a scatter of 100 mG leaves as they are
@@ -48,6 +47,7 @@ def load():
     for name, (chapter, file) in OTHERS.items():
         if os.path.exists(os.path.join(ROOT, chapter, "results", file)):
             d[name] = O.load(os.path.join(ROOT, chapter, "results"), file)
+    d["methods"] = overview.both_methods(os.path.dirname(ROOT))      # the same conditions for both methods, with every setting optimized
     common, shared = overview.alike(os.path.dirname(ROOT)), overview.occupied(os.path.dirname(ROOT))          # the common search of chapter 14, which replaces a row of the same scheme where its estimate is lower
     for case, rows in [q for n in ("free", "light") if n in d for q in (d[n]["87"] if n == "free" else d[n]).items()]:
         name = "%s, AOMs" % " ".join(case.split()[:2])
@@ -110,21 +110,19 @@ def draw_one_laser(ax, d, dB):
 
 
 def methods_figure(d):
-    """<n> of the Raman pulses, of degenerate Raman cooling and of EIT cooling against the scatter of the field, in pure light and at two extinction ratios, from 200/30 uK, with the range of the three starts"""
+    """<n> of the Raman pulses and of EIT cooling against the scatter of the field, in pure light and at two extinction ratios, from 200/30 uK, with the range of the three starts"""
     t = table(d)
     fig, axs = style.figure("two", 7.2, ncols=3, sharey=True)
     fig.subplots_adjust(left=0.075, right=0.99, bottom=0.16, top=0.80, wspace=0.07)
-    third = {("default", r["extinction_dB"], r["scatter_mG"]): r for r in d["pulses"]["87"]["degenerate"] if r["start"] == "default"}
     for ax, dB, letter in zip(axs, PURITIES, "abc"):
-        for rows, look in [(t[n], LOOK[n]) for n in LOOK] + [(third, DEGENERATE)]:
+        for rows, look in [(t[n], LOOK[n]) for n in LOOK]:
             x = np.array([mG for mG in SCATTERS if ("default", dB, mG) in rows])
             y, e = (np.array([rows["default", dB, mG][k] for mG in x]) for k in ("n_window", "sem_window"))
             if len(x) > 2:
-                ax.plot(*rising(x, y, e), color=look["color"], ls=look.get("ls", "-"), lw=1.6 if rows is not third else 1.1, gid=curves.AS_COMPUTED, zorder=3)
-            if rows is not third:                                  # the lowest and the highest of the three starts
-                of = np.array([[rows[s, dB, mG]["n_window"] for s in STARTS] for mG in x])
-                (u, low), (_, high) = (rising(x, q, 0.1 * q) for q in (of.min(1), of.max(1)))
-                ax.fill_between(u, low, high, color=look["color"], alpha=0.16, lw=0, zorder=1)
+                ax.plot(*rising(x, y, e), color=look["color"], ls=look.get("ls", "-"), lw=1.6, gid=curves.AS_COMPUTED, zorder=3)
+            of = np.array([[rows[s, dB, mG]["n_window"] for s in STARTS] for mG in x])          # the lowest and the highest of the three starts
+            (u, low), (_, high) = (rising(x, q, 0.1 * q) for q in (of.min(1), of.max(1)))
+            ax.fill_between(u, low, high, color=look["color"], alpha=0.16, lw=0, zorder=1)
             own = np.array([rows["default", dB, mG]["scatter_mG"] == mG for mG in x])                                # a cloud of its own, and not that of the steady field
             ax.errorbar(x[own], y[own], yerr=[np.minimum(e, 0.6 * y)[own], e[own]], color=look["color"], marker=look["marker"], mfc=look.get("mfc", look["color"]), ls="none", ms=4.0, mew=0.9, elinewidth=0.8, zorder=4)
         if dB is not None:
@@ -133,8 +131,8 @@ def methods_figure(d):
         ax.title.set_fontsize(style.TICK_PT)
         style.panel(ax, letter, x=0.0, y=1.02)
     axs[0].set_ylabel("⟨n⟩ from 7 to 10 ms")
-    looks = list(LOOK.items()) + [("one laser", ONE_LASER), ("degenerate", DEGENERATE)]
-    fig.legend([style.plt.Line2D([], [], color=q["color"], ls=q.get("ls", "-"), marker=q["marker"], mfc=q.get("mfc", q["color"]), ms=4.4, lw=1.5) for _, q in looks], [dict(SAID, **{"degenerate": "degenerate Raman pulses", "one laser": "EIT, stretched pair, one laser"})[n] for n, _ in looks],
+    looks = list(LOOK.items()) + [("one laser", ONE_LASER)]
+    fig.legend([style.plt.Line2D([], [], color=q["color"], ls=q.get("ls", "-"), marker=q["marker"], mfc=q.get("mfc", q["color"]), ms=4.4, lw=1.5) for _, q in looks], [dict(SAID, **{"one laser": "EIT, stretched pair, one laser"})[n] for n, _ in looks],
                loc="upper center", ncol=3, frameon=False, fontsize=style.TICK_PT, columnspacing=1.3, handletextpad=0.5)
     figures.save(fig, IMAGES, "fig2_methods", path("map", "light", "pulses", "one_laser"))
 
@@ -144,7 +142,6 @@ SHOWN = {"pure": ("pure light, steady field", style.OKABE_ITO["blue"], "o"), "20
 ADDED = ("AOM for\neach tone", "laser at\n795 nm", "laser far\nfrom D2", "pulses\ntimed", "field\nheld to")
 # scheme: its label, what it adds to the laboratory (True or False for the first four columns) and the field that it bears, which chapter 14 computes for its configurations (borne)
 ROWS = (("Raman pulses", None), ("|1,−1⟩ → |2,−1⟩", ("pulses", "87", "end"), (0, 0, 1, 1), "20 mG"), ("|1,0⟩ → |2,0⟩", ("pulses", "87", "m = 0"), (0, 0, 1, 1), "1 G"), ("⁸⁵Rb, |2,−2⟩ → |3,−2⟩", ("pulses", "85", "end"), (0, 0, 1, 1), "20 mG"),
-        ("Degenerate Raman cooling", None), ("|1,−1⟩ → |1,0⟩", ("pulses", "87", "degenerate"), (0, 0, 1, 1), "50 mG"),
         ("EIT cooling, free tones", None), ("D2 line, stretched pair", ("free", "87", "D2 stretched"), (1, 0, 0, 0), "10 mG"), ("D2 line, clock pair", ("free", "87", "D2 clock"), (1, 0, 0, 0), "0.3 G"),
         ("D1 line, two probes", ("channels", "87", "D1 F'2 second"), (1, 1, 0, 0), "10 mG"), ("D1 line, stretched pair, shifting tone", ("vapor", "87", "D1 stretched"), (1, 1, 0, 0), "2 mG"),
         ("D1 line, clock pair, shifting tone", ("toned",), (1, 1, 0, 0), "0.2 G"), ("D1 line, stretched pair, circular lattice", ("circled", "AOMs"), (1, 1, 0, 0), "5 mG"),
@@ -374,10 +371,6 @@ def shared_figure(d):
     figures.save(fig, IMAGES, "fig6_shared", path("shared", "together"))
 
 
-# <n> measured in one group with its error, or None where the paper gives none, the place of the atoms and the year, and the side of the marker on which this label stands
-MEASURED = {"Raman": ((0.25, None, "fiber, 2020", "right"), (0.22, None, "2021", "left"), (0.06, 0.04, "2023", "above")), "EIT": ((0.07, 0.04, "2021", "below"), (0.17, 0.04, "2025", "below"))}
-
-
 def of_the_model(d):
     """{method: (<n>, lowest, highest)} of the model for the published experiments, read as they read it: from the areas of the sidebands after the cooling in the fiber, for pulses at the axial frequency and
     over all their detunings, and for the lattice of three dimensions from the atoms above the ground level, with a thermal distribution in each site"""
@@ -394,48 +387,49 @@ def of_the_model(d):
     return out
 
 
-CLOUDS = ((1.4, "cloud of 10⁴ atoms,\n1.4 partners in a site"), (14.0, "cloud of 10⁵ atoms,\n14 partners in a site"))
+# the cases of chapter 24 in which both methods were optimized alike, and the light of each panel with the configurations of EIT cooling and of the pulses that it allows
+CASES = (("ideal", "ideal"), ("20 dB", "20 dB"), ("10 dB", "10 dB"), ("LP02 1 percent", "1 percent in LP₀₂"), ("1e4 atoms", "10⁴ atoms"), ("1e5 atoms", "10⁵ atoms"), ("10 mG", "field ±10 mG"), ("all", "all of them"), ("sets", "32 apparatus"))
+SOURCES = (("⁸⁷Rb, the 780 nm laser with AOMs", ("87 D2 clock, AOMs", "87 D2 stretched, AOMs"), ("87 m = 0, near", "87 end, near")), ("⁸⁵Rb, the 780 nm laser with AOMs", ("85 D2 stretched, AOMs",), ("85 end, near",)),
+           ("⁸⁷Rb, one EOM or a further laser", ("87 D2 clock, EOM", "87 D2 stretched, EOM"), ("87 m = 0, far", "87 end, far")))
+PAIR = {"clock": ("o", "EIT, clock pair"), "stretched": ("D", "EIT, stretched pair"), "m = 0": ("s", "pulses on |1,0⟩"), "end": ("^", "pulses on |F,−F⟩")}
+pair_of = lambda name: next(k for k in PAIR if k in name)
 
 
-def answers_figure(d):
-    """<n> of both methods for one atom in each site in exact light, in laboratories with errors, with the partners of clouds of 1e4 and of 1e5 atoms, and for the published experiments, computed and measured"""
-    shared = [q for q in CLOUDS if all(any(r["partners"] == q[0] for r in rows) for rows in d["together"].values())]
-    tall, after = 5.2 + 1.1 * len(shared), 2 + len(shared)
-    fig, ax = style.figure("two", tall)
-    fig.subplots_adjust(left=0.235, right=0.985, bottom=1.04 / tall, top=1 - 0.81 / tall)
-    e = d["errors"]["sizes"]["1"]["n"]
-    first = {"end": d["pulses"]["87"]["end"][0], "m = 0": d["pulses"]["87"]["m = 0"][0], **{n: next(r for case, r in d["free"]["87"].items() if case.startswith(n))[0] for n in ("D2 clock", "D2 stretched")}}
-    case = {"end": "end", "m = 0": "m = 0", "D2 clock": "D2 clock 2", "D2 stretched": "D2 stretched"}
-    place = {"end": -0.27, "m = 0": -0.09, "D2 stretched": 0.09, "D2 clock": 0.27}
-    for n, dy in place.items():
-        look = LOOK[n]
-        ax.errorbar([first[n]["n_window"]], [dy], xerr=[first[n]["sem_window"]], ls="none", ms=5, elinewidth=1.0, label=SAID[n], **look)
-        low, mid, high = np.quantile([v for v in e[case[n]] if v is not None], (0.16, 0.5, 0.84))
-        ax.plot([low, high], [1 + dy] * 2, color=look["color"], lw=1.8)
-        ax.plot([mid], [1 + dy], ls="none", ms=5, **look)
-        for i, (partners, _) in enumerate(shared):
-            r = next(r for r in d["together"][case[n]] if r["partners"] == partners)
-            ax.errorbar([r["n_window"]], [2 + i + dy], xerr=[r["sem_window"]], ls="none", ms=5, elinewidth=1.0, **look)
-    colors = {"Raman": (WINE, "o", -0.15), "EIT": (LOOK["D2 clock"]["color"], "s", 0.15)}
-    for method, (n, low, high) in of_the_model(d).items():
-        color, marker, dy = colors[method]
-        ax.plot([low, high], [after + dy] * 2, color=color, lw=1.8)
-        ax.plot([n], [after + dy], ls="none", marker=marker, ms=5, color=color)
-    for method, values in MEASURED.items():
-        color, marker, dy = colors[method]
-        for n, s, said, side in values:
-            ax.errorbar([n], [after + 1 + dy], xerr=None if s is None else [s], ls="none", marker=marker, ms=5, mfc="white", mew=1.1, color=color, elinewidth=1.0)
-            x, y, ha, va = {"right": (1.09, 0.0, "left", "center"), "left": (1 / 1.09, 0.0, "right", "center"), "above": (1.0, -0.13, "center", "bottom"), "below": (1.0, 0.13, "center", "top")}[side]
-            ax.text(n * x, after + 1 + dy + y, said, ha=ha, va=va, fontsize=style.TEXT_MIN_PT, color=color)
-    names = ("one atom in a site,\nexact light", "errors of 5 percent\nand 10 mG", *[said for _, said in shared], "published experiments,\ncomputed", "published experiments,\nmeasured")
-    for i, text in enumerate(names):
-        ax.text(-0.02, i, text, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=style.TICK_PT, linespacing=1.1)
-        if i:
-            ax.axhline(i - 0.5, color=style.LIGHT, lw=0.5 if i != after else 1.1, zorder=0)
-    ax.set(xscale="log", xlim=(2.5e-4, 1.0), ylim=(after + 1.62, -0.5), yticks=[], xlabel="⟨n⟩")
-    ax.spines["left"].set_visible(False)
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.2)
-    figures.save(fig, IMAGES, "fig1_answers", path("pulses", "free", "errors", "together", "published", "experiments"))
+def lowest(q, names, case):
+    """the configuration of names with the lowest <n> in a case, or None"""
+    return min((n for n in names if case in q[n]), key=lambda n: q[n][case][0], default=None)
+
+
+def against_figure(d):
+    """the lowest configuration of EIT cooling and of the pulses in the same conditions, one flaw of the apparatus at a time, all of them together and the median over 32 apparatus, for three sources of light"""
+    q, colors = d["methods"], (style.OKABE_ITO["blue"], WINE)
+    fig, axes = style.figure("two", 7.8, ncols=3, sharey=True)
+    fig.subplots_adjust(left=0.125, right=0.99, bottom=0.205, top=0.925, wspace=0.06)
+    for ax, letter, (title, *methods) in zip(axes, "abc", SOURCES):
+        for i, (case, _) in enumerate(CASES):
+            best = [lowest(q, names, case) for names in methods]
+            if None in best:
+                continue
+            a, b = (q[n][case][0] for n in best)
+            ax.plot([a, b], [i, i], color=colors[0] if a < b else colors[1], lw=1.0, alpha=0.5, zorder=1)
+            for n in methods[0]:                                  # the clock pair, which tolerates a field that errs by 1 G, where it is not the lowest
+                if "clock" in n and n != best[0] and case in q[n]:
+                    ax.plot([q[n][case][0]], [i + 0.15 * (case == "sets")], ls="none", marker="o", ms=4.6, mfc="white", color=colors[0], mew=1.0, zorder=2)
+            close = abs(np.log(a / b)) < 0.2                       # two markers that would cover each other stand one above the other
+            for n, color, dy in zip(best, colors, (0.15, -0.15)):
+                v, e = q[n][case]
+                y = i + dy * (case == "sets" or close)
+                ax.plot([v - e, v + e] if np.ndim(e) == 0 else e, [y, y], color=color, lw=1.2, zorder=2)
+                ax.plot([v], [y], ls="none", marker=PAIR[pair_of(n)][0], ms=5, color=color, zorder=3)
+        ax.axhspan(len(CASES) - 2.5, len(CASES) - 0.5, color=style.LIGHT, alpha=0.28, lw=0, zorder=0)
+        ax.set(xscale="log", xlim=(3e-4, 0.25), ylim=(len(CASES) - 0.5, -0.5), yticks=[], xlabel="⟨n⟩")
+        ax.text(0.09, 1.02, title, transform=ax.transAxes, ha="left", va="bottom", fontsize=style.TICK_PT)
+        style.panel(ax, letter, x=0.075, y=1.02)
+    for i, (_, said) in enumerate(CASES):
+        axes[0].text(-0.03, i, said, transform=axes[0].get_yaxis_transform(), ha="right", va="center", fontsize=style.TICK_PT)
+    handles = [style.plt.Line2D([], [], ls="none", marker=m, ms=5, color=colors[0] if said.startswith("EIT") else colors[1], mfc="white" if m == "o" else None, label=said) for m, said in PAIR.values()]
+    fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT, columnspacing=1.6)
+    figures.save(fig, IMAGES, "fig1_against", [os.path.join(ROOT, "24_tolerances", "results", f) for f in ("single.json", "optimized.json", "pulses.json")])
 
 
 def experiments_figure(d):
@@ -563,6 +557,26 @@ def page_values(d):
         v.update(partners="%.1f" % each, **{"per_partner_" + k: two(b) for k, (a, b) in lines.items()}, **{"kept_" + k: two(a + b * each) for k, (a, b) in lines.items()})
         one = lambda name: table(d)[name]["default", None, 0.0]["n_window"]
         v.update(alone_ratio="%.0f" % (one("D2 stretched") / one("end")))
+    tags = {"87 D2 clock, AOMs": "clock_aoms", "87 D2 stretched, AOMs": "stretched_aoms", "85 D2 stretched, AOMs": "heavy_aoms", "87 D2 clock, EOM": "clock_eom", "87 D2 stretched, EOM": "stretched_eom", "87 m = 0, near": "zero_near",
+            "87 end, near": "end_near", "85 end, near": "heavy_near", "87 m = 0, far": "zero_far", "87 end, far": "end_far"}
+    for name, q in d["methods"].items():                           # both methods in the same conditions (chapter 24)
+        v.update({"vs_%s_%s" % (tags[name], k): two(q[case][0]) for k, case in (("ideal", "ideal"), ("20", "20 dB"), ("10", "10 dB"), ("lp02", "LP02 1 percent"), ("1e4", "1e4 atoms"), ("1e5", "1e5 atoms"), ("all", "all"), ("sets", "sets")) if case in q})
+        if "sets" in q:
+            v.update({"vs_%s_low" % tags[name]: two(q["sets"][1][0]), "vs_%s_high" % tags[name]: two(q["sets"][1][1])})
+    first = lambda names, case: min((d["methods"][n][case][0] for n in names if case in d["methods"].get(n, {})), default=None)          # the lowest scheme of a method
+    leads = []
+    for tag, (_, eit, pulses) in zip(("near", "heavy", "far"), SOURCES):          # how many times lower the pulses end than EIT cooling
+        for case, _ in CASES:
+            a, b = first(eit, case), first(pulses, case)
+            if a and b:
+                k = {"LP02 1 percent": "lp02", "1e4 atoms": "1e4", "1e5 atoms": "1e5", "10 mG": "mG"}.get(case, case.replace(" dB", ""))
+                v["lead_%s_%s" % (tag, k)] = "%.1f" % (a / b) if a / b < 9.5 else "%.0f" % (a / b)
+                v["vs_%s_%s" % (tag, k)] = two(b)
+                leads += [max(a / b, b / a)] * (tag != "far")
+    if leads:
+        v["vs_most"] = "%.0f" % np.ceil(max(leads))
+    for tag, lead in overview.leads_in_sets(os.path.dirname(ROOT)).items():          # in how many of the 32 apparatus the better pulses end below the better pair of EIT cooling, and by what factor
+        v.update({"count_" + tag: "%d" % np.sum(lead > 1), "ahead_" + tag: "%.1f" % np.median(lead)})
     if "steady" in d:                                             # the largest change of <n> from a steady field to the largest scatter, from clouds with the same atoms
         q = {(r["scheme"], r["extinction_dB"], r["scatter_mG"]): np.array(r["clouds"]) for r in d["steady"]}
         far = {k: q[k[:2] + (max(SCATTERS),)] - n for k, n in q.items() if k[2] == 0.0}
@@ -620,9 +634,7 @@ def page_values(d):
             u = np.array([x for x in values if x is not None])
             k = "all_%s_%s" % (LABORATORY[name][0], size)
             v.update({k: two(np.median(u)), k + "_low": two(np.quantile(u, 0.16)), k + "_high": two(np.quantile(u, 0.84))})
-    third = {(r["extinction_dB"], r["scatter_mG"]): r["n_window"] for r in d["pulses"]["87"]["degenerate"] if r["start"] == "default"}
-    v.update(n_degenerate_10=two(third[10.0, 0.0]), n_degenerate_mG50=two(third[None, 50.0]))
-    for name, where in (("degenerate", ("pulses", "87", "degenerate")), ("heavy", ("pulses", "85", "end")), ("probes", ("channels", "87", "D1 F'2 second"))):
+    for name, where in (("heavy", ("pulses", "85", "end")), ("probes", ("channels", "87", "D1 F'2 second"))):
         for c, (m, _) in values_of(d, where).items():
             v["n_%s_%s" % (name, c.replace(" ", ""))] = two(m)
     v.update({"n_d1stretched_%g" % r["extinction_dB"]: two(r["n_window"]) for r in d["free"]["87"]["D1 stretched"] if r["extinction_dB"]})
@@ -641,7 +653,7 @@ def page_content():
 
 
 FIGURES = {"methods": (methods_figure, ("map", "light", "pulses")), "schemes": (schemes_figure, ("free", "pulses")), "time": (time_figure, ("map", "light")), "after": (after_figure, ("after", "light")), "errors": (errors_figure, ("errors",)),
-           "shared": (shared_figure, ("shared", "together")), "answers": (answers_figure, ("together", "errors", "pulses", "free", "published", "experiments")), "experiments": (experiments_figure, ("experiments",)),
+           "shared": (shared_figure, ("shared", "together")), "against": (against_figure, ("methods",)), "experiments": (experiments_figure, ("experiments",)),
            "crossed": (crossed_figure, ("crossed",))}
 
 if __name__ == "__main__":

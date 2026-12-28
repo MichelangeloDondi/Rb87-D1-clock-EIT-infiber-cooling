@@ -116,7 +116,6 @@ COUNT_NOISE = (1.0, 2.0)               # the noise of the count of the atoms of 
 COUNT_PHOTONS, COUNT_EFFICIENCY = 500, 0.5   # the photons that each atom scatters while it is counted and the share of the light that is detected (absorption_count)
 TARGET_NBAR = (0.05, 0.1)              # mean occupations of the reach table besides the prediction after 10 ms
 TAIL_HOT = (0.5, 1.0, 2.0)              # the mean occupations of the hot part of the clouds with the ground population of chapter 10
-D2_A_MHZ, D2_B_MHZ = 84.7185, 12.4965  # the hyperfine constants A and B of 5P3/2 [Steck, Table 5]
 TABLE_MS = (0.1, 0.3, 1.0, 3.0, 10.0)  # the cooling times of the table of the page
 AREA_SCAN = (4.0, 6.0, 8.5, 10.0, 12.0)  # pulse areas of the scan of the page, besides that of the design
 PARAMETRIC_RISE = 0.1                  # the rise of the stationary <n> on the axis and of the radial energy in 10 ms due to lattice noise
@@ -250,7 +249,7 @@ def _levels(hyperfine=1.0, fine=1.0, equal_widths=False):
     I = K.I_NUCLEAR
     out = []
     for J, A, B, offset, gamma in ((0.5, K.LEVELS["5P1/2"]["A_MHz"], 0.0, 0.0, K.D1["gamma_MHz"]),
-                                   (1.5, D2_A_MHZ, D2_B_MHZ, (K.D2["f_Hz"] - K.D1["f_Hz"]) * 1e-9,
+                                   (1.5, K.LEVELS["5P3/2"]["A_MHz"], K.LEVELS["5P3/2"]["B_MHz"], (K.D2["f_Hz"] - K.D1["f_Hz"]) * 1e-9,
                                     K.D1["gamma_MHz"] if equal_widths else K.D2["gamma_MHz"])):
         for F in np.arange(abs(I - J), I + J + 0.5):
             k = F * (F + 1) - I * (I + 1) - J * (J + 1)
@@ -263,9 +262,10 @@ def _levels(hyperfine=1.0, fine=1.0, equal_widths=False):
 
 
 def _ground_GHz(F):
-    """the energy of the ground level F above the 5S1/2 centroid (GHz)"""
+    """the energy of the lower (F = 1) or upper (F = 2) ground level above the 5S1/2 centroid (GHz). As in core.structure, F is the label of the level, and F = 2 and F = 3 of 85Rb have the labels 1 and 2"""
     from . import constants as K
-    return (-5 / 8 if F == 1 else 3 / 8) * K.GROUND_HFS_MHZ * 1e-3
+    I = K.I_NUCLEAR
+    return (-(I + 1) if F == 1 else I) / (2 * I + 1) * K.GROUND_HFS_MHZ * 1e-3
 
 
 def _dipole_value(F, m, J, Fp, mp, q):
@@ -274,7 +274,8 @@ def _dipole_value(F, m, J, Fp, mp, q):
     from . import constants as K
     if mp != m + q or abs(mp) > Fp:
         return 0.0
-    half, Jp, I = Rational(1, 2), Rational(int(2 * J), 2), Rational(3, 2)
+    half, Jp, I = Rational(1, 2), Rational(int(2 * J), 2), Rational(int(2 * K.I_NUCLEAR), 2)
+    F = F + int(I - Rational(3, 2))                                # the level that the label F names
     v = (-1) ** int(Fp + half + 1 + I) * sqrt((2 * Fp + 1) * 2) * wigner_6j(half, Jp, 1, Fp, F, I) * clebsch_gordan(Fp, 1, F, mp, -q, m)
     return float(v) * (1.0 if J < 1 else K.D2["dipole_Cm"] / K.D1["dipole_Cm"])
 

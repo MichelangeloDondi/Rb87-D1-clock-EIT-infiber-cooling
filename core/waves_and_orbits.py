@@ -1,49 +1,86 @@
 """EIT cooling of the same atoms with their whole motion as a wave function and on classical orbits across the core (chapters 14 and 39).
 
 The clouds of the study move their atoms across the core on classical orbits, with quantum states along the fiber (core.trajectories). core.eit_3d follows the whole motion of an atom as a wave function. Both start here from the
-same places, velocities and axial levels, drawn at even steps of the weight of the thermal cloud. An atom in three dimensions takes minutes, so that parts of a few atoms are stored one by one."""
+same places, velocities and axial levels, drawn at even steps of the weight of the thermal cloud. An atom in three dimensions takes about a minute, so that parts of a few atoms are stored one by one."""
 import numpy as np
 
 from . import eit_3d as E3, ensemble as EN, keep, optima as OPT, quantum_3d as Q3, trajectories as TR
 
-TIMES_US = (200.0, 500.0, 1e3, 2e3, 3e3, 5e3, 7e3, 1e4)
+TIMES_US = (200.0, 500.0, 1e3, 2e3, 3e3, 5e3) + tuple(7e3 + 250.0 * k for k in range(13))          # the window from 7 to 10 ms at thirteen times, since an atom forgets its level within some hundred microseconds
 DRAWN, ATOMS, CHUNK, ORBITS = 600, 300, 3, 8                       # the atoms drawn, in random order, how many of them are followed, those of one stored part, and the classical orbits of each
+TOGETHER = 150                                                     # the atoms whose orbits one stored part follows at once, since many orbits take hardly longer than one
 _SITES = {}
 
 
-def name_of(name, first):
-    return "waves_%s_%d" % (name.replace(", ", "_").replace(" ", "_"), first)
+def name_of(name, first, dB=None, kind="waves"):
+    return "%s_%s%s_%d" % (kind, name.replace(", ", "_").replace(" ", "_"), "" if dB is None else "_%gdB" % dB, first)
+
+
+def phase_of(first, dB):
+    """in impure light one part of CHUNK atoms after the other takes one of the two phases of the ellipse"""
+    return 0 if dB is None else (first // CHUNK) % 2
+
+
+def drawn():
+    """the cloud and the numbers of its DRAWN atoms, at even steps of the weight of the thermal cloud and in random order"""
+    cld = EN.cloud(4400, "waves", 16, "default")
+    per = cld.weights[cld.atom] / cld.counts[cld.atom]
+    return cld, np.searchsorted(np.cumsum(per) / per.sum(), (np.random.default_rng(14).permutation(DRAWN) + 0.5) / DRAWN)
 
 
 def part(job):
-    """<n> and the share of the axial ground level of CHUNK atoms, from the atom number first on, as wave functions and on ORBITS classical orbits each. The job is the folder of the stored parts, the name of a configuration of
-    core.optima, its settings and first"""
-    units, name, y, first = job
+    """<n> and the share of the axial ground level of CHUNK atoms, from the atom number first on, as wave functions. The job is the folder of the stored parts, the name of a configuration of core.optima, its settings, first, and
+    the extinction ratio of the light"""
+    units, name, y, first, dB = tuple(job) + (None,) * (5 - len(job))
+    phase = phase_of(first, dB)
 
     def compute():
-        if name not in _SITES:
+        key = (name, tuple(y), dB, phase)
+        if key not in _SITES:
             _SITES.clear()
-            p, x = OPT.point(name, y)
-            _SITES[name] = p, x, Q3.Site(E3.Light(p, x, OPT.home(name)))
-        p, x, site = _SITES[name]
-        cld = EN.cloud(4400, "waves", 16, "default")
-        per = cld.weights[cld.atom] / cld.counts[cld.atom]
-        atoms = np.searchsorted(np.cumsum(per) / per.sum(), (np.random.default_rng(14).permutation(DRAWN) + 0.5) / DRAWN)[first:first + CHUNK]
-        whole = [E3.follow(site, cld.pos[i], cld.vel[i], int(cld.levels[i]), TIMES_US, (int(i), first + k)) for k, i in enumerate(atoms)]
-        idx = np.repeat(atoms, ORBITS)
-        orbit = TR.follow(TR.sites_for(p, x, 40, 16, 2.0), cld.pos[idx], cld.vel[idx], cld.levels[idx], TIMES_US, [(14, first, k) for k in range(len(idx))], sublevels=[OPT.home(name)] * len(idx))
-        return dict(level=[int(cld.levels[i]) for i in atoms], waves=[q["n"] for q in whole], P0=[q["P0"] for q in whole], photons=[q["photons"] for q in whole], cut=[q["cut"] for q in whole],
-                    orbits=orbit["n"].T.reshape(len(atoms), ORBITS, -1).tolist(), orbit_P0=np.reshape(orbit["P0"], (len(atoms), ORBITS)).tolist(), orbit_photons=orbit["photons_t"][-1].reshape(len(atoms), ORBITS).tolist())
-    return keep.unit(units, name_of(name, first), [y, first, DRAWN, CHUNK, ORBITS, list(TIMES_US), E3.STEP_US, E3.NODES], compute)
+            p, x = OPT.point(name, y, dB, phase)
+            _SITES[key] = Q3.Site(E3.Light(p, x, OPT.home(name)))
+        cld, atoms = drawn()
+        atoms = atoms[first:first + CHUNK]
+        whole = [E3.follow(_SITES[key], cld.pos[i], cld.vel[i], int(cld.levels[i]), TIMES_US, (int(i), first + k)) for k, i in enumerate(atoms)]
+        return dict(level=[int(cld.levels[i]) for i in atoms], waves=[q["n"] for q in whole], P0=[q["P0"] for q in whole], photons=[q["photons"] for q in whole], cut=[q["cut"] for q in whole])
+    return keep.unit(units, name_of(name, first, dB), [y, first, DRAWN, CHUNK, list(TIMES_US), E3.STEP_US, E3.HALVINGS, E3.NODES] + ([dB, phase] if dB is not None else []), compute)
 
 
-def compare(pool, units, configurations, atoms=ATOMS):
-    """{name: summary()} of the configurations {name: settings}"""
-    jobs = [(units, name, y, first) for name, y in configurations.items() for first in range(0, atoms, CHUNK)]
-    got, out = keep.parts(pool, part, jobs), {}
-    for name, y in configurations.items():
-        out[name] = row = summary([q for j, q in zip(jobs, got) if j[1] == name], y)
-        print(name, "waves", np.round(row["waves"]["n"], 4).tolist(), "+-", np.round(row["waves"]["sem"], 4).tolist(), "orbits", np.round(row["orbits"]["n"], 4).tolist(), "in n = 0", row["P0"],
+def orbit_part(job):
+    """the same atoms, TOGETHER of them from the atom number first on, on ORBITS classical orbits each. Those of one phase of the ellipse are followed at once"""
+    units, name, y, first, dB = tuple(job) + (None,) * (5 - len(job))
+
+    def compute():
+        cld, atoms = drawn()
+        numbers = np.arange(first, first + TOGETHER)
+        out = {k: [None] * TOGETHER for k in ("orbits", "P0", "photons")}
+        for phase in (0,) if dB is None else (0, 1):
+            mine = [k for k in numbers if phase_of(k, dB) == phase]
+            p, x = OPT.point(name, y, dB, phase)
+            idx = np.repeat(atoms[mine], ORBITS)
+            q = TR.follow(TR.sites_for(p, x, 40, 16, 2.0), cld.pos[idx], cld.vel[idx], cld.levels[idx], TIMES_US, [(14, int(k), m) for k in mine for m in range(ORBITS)], sublevels=[OPT.home(name)] * len(idx))
+            for a, k in enumerate(mine):
+                those = slice(a * ORBITS, (a + 1) * ORBITS)
+                out["orbits"][k - first], out["P0"][k - first], out["photons"][k - first] = q["n"][:, those].T.tolist(), np.array(q["P0"])[those].tolist(), q["photons_t"][-1][those].tolist()
+        return out
+    return keep.unit(units, name_of(name, first, dB, "orbits"), [y, first, DRAWN, TOGETHER, ORBITS, list(TIMES_US)] + ([dB] if dB is not None else []), compute)
+
+
+def compare(pool, units, configurations):
+    """{key: summary()} of the configurations {key: (name in core.optima, settings, extinction ratio or None, number of atoms, ATOMS by default)}"""
+    configurations = {key: (tuple(v) + (ATOMS,))[:4] for key, v in configurations.items()}
+    every, wide = ([(units, name, y, first, dB) for name, y, dB, atoms in configurations.values() for first in range(0, atoms, step)] for step in (CHUNK, TOGETHER))
+    orbits, waves, out = keep.parts(pool, orbit_part, wide), keep.parts(pool, part, every), {}
+    for key, (name, y, dB, atoms) in configurations.items():
+        mine = [q for j, q in zip(every, waves) if j[1] == name and j[4] == dB]
+        beside = {k: [v for j, q in zip(wide, orbits) if j[1] == name and j[4] == dB for v in q[k]][:atoms] for k in ("orbits", "P0", "photons")}
+        for a, q in enumerate(mine):                               # the orbits of the atoms of each part
+            those = slice(a * CHUNK, (a + 1) * CHUNK)
+            q.update(orbits=beside["orbits"][those], orbit_P0=beside["P0"][those], orbit_photons=beside["photons"][those])
+        out[key] = row = summary(mine, y)
+        row.update(name=name, extinction_dB=dB)
+        print(key, "waves %.4f +- %.4f, orbits %.4f +- %.4f from 7 to 10 ms, ratio %.2f +- %.2f," % (*(row[k][v] for k in ("waves", "orbits") for v in ("n_window", "sem_window")), row["ratio"], row["ratio_error"]), "in n = 0", row["P0"],
               "photons %.1f and %.1f" % (row["photons"], row["orbit_photons"]), flush=True)
     return out
 
@@ -77,4 +114,21 @@ def summary(mine, y):
         row[key] = dict(n=m.tolist(), sem=(each.std(axis=0, ddof=1) / np.sqrt(len(v)) / alive).tolist(), kept=alive.tolist(), n_window=float(end[0]), sem_window=float(spread[:, 0].std(ddof=1) / np.sqrt(len(v)) / left[0]))
     row["P0"] = dict(waves=float(np.nanmean(P0[:, -1])), orbits=float(np.nanmean(orbit_P0)), error=float(np.nanstd(P0[:, -1] - np.nanmean(orbit_P0, axis=1)) / np.sqrt(len(P0))))
     row["chance"] = by_chance(mine)
+    row["ratio"], row["ratio_error"] = ratio(n[:, late], orbits[:, :, late])
     return row
+
+
+def ratio(waves, orbits, draws=4000):
+    """<n> of the wave functions over that of the orbits of the same atoms in the window of late times, with its error from atoms picked again at random, each with all its histories"""
+    pick = np.random.default_rng(39).integers(0, len(waves), (draws, len(waves)))
+    parts = [(np.nansum(v, axis=tuple(range(1, v.ndim))), np.isfinite(v).sum(axis=tuple(range(1, v.ndim)))) for v in (waves, orbits)]
+    of = lambda j: (parts[0][0][j].sum(-1) / parts[0][1][j].sum(-1)) / (parts[1][0][j].sum(-1) / parts[1][1][j].sum(-1))
+    return float(of(np.arange(len(waves)))), float(np.std(of(pick)))
+
+
+def together(rows):
+    """the mean of the ratios of several configurations, weighted by their errors, with its error, and how far the farthest one lies from it in its own error. The logarithms are averaged"""
+    r, e = np.array([[q["ratio"], q["ratio_error"] / q["ratio"]] for q in rows]).T
+    w = 1 / e ** 2
+    m = float(np.sum(w * np.log(r)) / w.sum())
+    return float(np.exp(m)), float(np.exp(m) / np.sqrt(w.sum())), float(np.max(np.abs(np.log(r) - m) / e))

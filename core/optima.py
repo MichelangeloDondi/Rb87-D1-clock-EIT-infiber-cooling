@@ -2,7 +2,7 @@
 
 A comparison holds only between configurations that were searched with the same freedom. point() gives the problem of core.ensemble for the settings y of a configuration, box() their bounds and steps, search() the lowest
 estimate of core.level_rates from several starts, and cloud() the moving cloud at these settings. The returned fraction of the light of the EOM stays at its limit, or at the value that RETURNED_R names, and everything else
-moves, the shift of the acousto-optic modulator included. Both take the number of partners that an atom has in its site, whose collisions heat it.
+moves, the shift of the acousto-optic modulator included, whose drive stays in the range that RETURNED_AOM names. Both take the number of partners that an atom has in its site, whose collisions heat it.
 
     D2 clock, EOM         one laser, an EOM with two drives and an AOM in double pass, |1,-1> and |2,+1>
     D2 stretched, EOM     the same parts, |1,+1> and |2,+1> in a tilted field, with the weak line of the second drive
@@ -21,6 +21,7 @@ import config
 from . import d1, ensemble as EN, free as F, keep, level_rates as LR, optimize as O, parameters as par, places, pumping as PU, stretched as ST, trap
 
 NAMES = ("D2 clock, EOM", "D2 stretched, EOM", "D2 clock, AOMs", "D2 stretched, AOMs", "D1 clock, EOM", "D1 stretched, EOM", "D1 clock, laser", "D1 clock, AOMs", "D1 stretched, AOMs")
+FREE = ("AOMs", "toned")                                            # the light whose tones are independent: "D1 clock, toned" and "D1 stretched, toned" have the tone that shifts the two sublevels as well (chapters 33 and 34)
 FINE = dict(count=12, pairs=(1, 3, 8))                             # the radii and the pairs of levels of the estimate. Twice the radii change it by at most four percent
 ANGLES, PHASES = ((0, 0), (90, 90)), (0.0, 180.0)                  # of the ellipse of impure light (degrees), whose mean is the value at an extinction ratio
 WEAK = {"D2": ((1, -1), (0, 0)), "D1": ((1, -1), (1, 0))}          # the transition from which the detuning of the weak line of the second drive counts
@@ -28,10 +29,14 @@ PARTNERS, SHARED_LEVELS = (0.0, 1.4, 14.0), 24                     # of an atom 
                                                                    # collision gives several quanta, so that such clouds take more axial levels
 RETURNED = "RETURNED_R"                                             # the variable of the environment that gives a process another returned fraction (chapter 16)
 R = float(np.log10(float(os.environ.get(RETURNED, par.R_MAX))))
+MODULATOR = "RETURNED_AOM"                                         # the variable that gives the drive of the AOM of the returned beam its range, in MHz: "85 135" for one of 110 MHz (chapter 24). The AOM is aligned for its drive,
+                                                                   # so that R is the same over the range. Without it the drive is free
+DRIVES_MHZ = tuple(float(v) for v in os.environ[MODULATOR].split()) if os.environ.get(MODULATOR) else ()
 # starts: the settings of the chapters that searched a configuration last (17, 32, 38), in the lattice of the study
 KNOWN = {"D2 clock, EOM": [[1.741, -1.088, 11.464, -14.563, -240.946, 3.082, -7.683, -0.128], [1.928, -1.138, -14.265, 87.288, -275.0, 4.219, -8.895, -0.073], [1.779, -1.066, 1.911, -10.386, -255.392, 2.782, -6.573, -0.264],
                            [1.719, -1.064, 24.612, 3.987, -198.247, 3.229, -4.0, -0.087]],
-         "D2 stretched, EOM": [[1.556, -1.172, 37.814, -47.76, -400.0, -49.908, 9.345, 26.0, -0.4], [1.58, -1.07, 14.7, -6.1, -400.0, -50.0, 5.9, 26.0, -0.12], [1.629, -1.064, 20.065, 3.943, -400.0, -28.717, 10.539, -15.0, -0.398]],
+         "D2 stretched, EOM": [[1.556, -1.172, 37.814, -47.76, -400.0, -49.908, 9.345, 26.0, -0.4], [1.58, -1.07, 14.7, -6.1, -400.0, -50.0, 5.9, 26.0, -0.12], [1.629, -1.064, 20.065, 3.943, -400.0, -28.717, 10.539, -15.0, -0.398],
+                               [1.729, -0.988, -1.635, 35.407, -267.135, -34.606, 0.481, -9.236, -0.394], [1.786, -1.025, -18.771, 58.858, -270.0, -36.243, 9.609, -7.434, -0.589]],          # the last two for little returned light (chapter 24)
          "D1 clock, EOM": [[1.575, -0.948, 81.5, 7.775, -956.234, 3.229, -5.0, 0.258], [1.70, -0.94, 60.0, 0.0, -962.0, 3.229, -5.0, 0.1]],
          "D1 stretched, EOM": [[1.732, -1.137, 31.10, -106.44, -400.0, -50.0, 11.52, -5.96, -0.498], [1.695, -0.919, 97.5, 4.143, -400.0, -47.0, 13.083, 0.0, -1.5]],
          "D1 clock, laser": [[1.575, -0.948, 81.5, 7.775, -956.234, 3.229, -4.0, -0.024], [1.70, -0.94, 60.0, 0.0, -962.0, 3.229, -4.0, -0.1]],
@@ -62,10 +67,9 @@ def others(name):
 
 
 def scheme(name):
-    """the tones of an AOM each: four of them, and for the stretched pair of the D2 line the weak line that the light of an EOM has as well"""
-    if parts(name)[1] != "stretched":
-        return F.clock(2)
-    return F.emptied(F.stretched()) if name == "D2 stretched, AOMs" else F.stretched()
+    """the independent tones: four of them, for the stretched pair of the D2 line the weak line that the light of an EOM has as well, and with "toned" the tone that shifts the two sublevels"""
+    own = F.clock(2) if parts(name)[1] != "stretched" else F.emptied(F.stretched()) if name == "D2 stretched, AOMs" else F.stretched()
+    return F.shifted(own) if parts(name)[2] == "toned" else own
 
 
 NO_LINE = [0.0, -3.0]                                              # the detuning (MHz) and log10 of the Rabi frequency (MHz) of a weak line that does nothing
@@ -87,7 +91,7 @@ def point(name, y, dB=None, phase=0, error_mG=0.0):
     """(problem, coordinates) of the configuration at the settings y, in light of an extinction ratio (dB, None for pure light) at one of two phases of its ellipse, in a field that errs"""
     line, pair, light = parts(name)
     y = whole(name, y)
-    if light == "AOMs":
+    if light in FREE:
         return F.problem(scheme(name), line, dB, PHASES[phase] if dB is not None else 0.0, error_mG), np.array(y)
     more = dict(field_error_G=1e-3 * error_mG, extinction_dB=dB)
     if pair == "stretched":
@@ -98,6 +102,24 @@ def point(name, y, dB=None, phase=0, error_mG=0.0):
     return p, np.array(y[:5] + [R] + y[5:])
 
 
+DRIVEN = ("F = 1 repumper", "dark-state pump", "weak line")          # the tones that the two drives of the EOM make for the atoms
+
+
+def knobs(name, y, dB=None):
+    """what a laboratory sets for the light of one EOM at the settings y: the carrier below the closed line F = 2 -> F' = 3 of the free atom (F' = 2 on the D1 line), the two drives of the EOM with their indices at the wavelength
+    of the atoms, the drive of the AOM with the fraction that returns, and the field"""
+    from .optics import beta_for
+    p, x = point(name, y, dB)
+    s, line = p.settings(x), parts(name)[0]
+    tones = s.tones(p.model_at(s.B_G))[0]
+    carrier = next(t for t in tones if t.name == "control")
+    ahead = [t for t in tones if t.name in DRIVEN]                 # the upper first sidebands of the two drives in the forward beam
+    top = {"D1": 2, "D2": 3}[line]
+    closed = d1.Structure(1e-4, 0.0, 0.0, line, "full").frequency((2, 1), (top, 1), 0.0)
+    drives = [(abs(t.f_MHz - carrier.f_MHz), beta_for(abs(t.rabi0_MHz / carrier.rabi0_MHz)), t.name) for t in ahead]
+    return dict(carrier_MHz=float(carrier.f_MHz - closed), closed="F = 2 to F' = %d" % top, drives=drives, aom_MHz=-0.5 * float(y[4]), returned=10 ** R, field_G=float(s.B_G), tilt_deg=float(np.degrees(getattr(s, "tilt", 0.0))))
+
+
 STUDY_KHZ = 301.3                                                  # the axial frequency in the lattice of the study, at 0.5 W
 
 
@@ -105,7 +127,7 @@ def box(name):
     """(names, lower, upper, steps) of the settings y"""
     line, pair, light = parts(name)
     wide = max(1.0, trap.axial_frequency_kHz() / STUDY_KHZ)         # the offsets follow the axial frequency, so that a deeper lattice takes wider ranges of them
-    if light == "AOMs":
+    if light in FREE:
         p = F.problem(scheme(name), line)
         lower, upper = list(p.lower), list(p.upper)
         lower[2:4], upper[2:4], upper[8] = [-500.0 * wide, wide * lower[3]], [wide * v for v in upper[2:4]], 1.8
@@ -113,6 +135,8 @@ def box(name):
             lower[9:], upper[9:] = [-250.0, NO_LINE[1]], [250.0, 1.0]
         return list(p.names), lower, upper, list(p.steps)
     near = (-800.0, -60.0) if line == "D2" or pair == "stretched" else (-1500.0, -500.0)          # of the shift by the AOM in double pass
+    if DRIVES_MHZ:
+        near = (-2 * DRIVES_MHZ[1], -2 * DRIVES_MHZ[0])
     common = [("log10 Delta/2pi (MHz)", 1.0, 2.6 if line == "D2" else 3.0, 0.06), ("log10 of the ratio of the Rabi frequencies", -2.0, 0.0, 0.08), ("epsilon/2pi (kHz)", -500.0 * wide, 900.0 * wide, 20.0),
               ("delta_eff/2pi (kHz)", -300.0 * wide, 300.0 * wide, 6.0 if pair == "clock" else 12.0), ("f_A (MHz)", near[0], near[1], 15.0)]
     if pair == "stretched":

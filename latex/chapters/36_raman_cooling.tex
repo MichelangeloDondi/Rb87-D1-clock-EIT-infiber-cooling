@@ -61,7 +61,7 @@ A hotter cloud delays both methods and changes their end little. From 400/60~$\m
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/36_raman_cooling/images/fig4_across.pdf}
-  \caption{\pagefig{36.4}{fig:36.4}\textbf{The pulses away from the axis.} (a) The rate at which an atom at rest falls from $n = 1$ to $n = 0$, for pulses of three lengths and equal area, for degenerate Raman cooling and for EIT cooling with free tones. The gray area shows where the atoms spend their time. (b) The atoms that the published cooling of Fig.~\ref{fig:36.2}a leaves above half a quantum, against the axial frequency of their sites averaged over the orbit. The dotted lines are the detunings of the pulses.}
+  \caption{\pagefig{36.4}{fig:36.4}\textbf{The pulses away from the axis.} (a) The rate at which an atom at rest falls from $n = 1$ to $n = 0$, for pulses of three lengths and equal area and for EIT cooling with free tones. The gray area shows where the atoms spend their time. (b) The atoms that the published cooling of Fig.~\ref{fig:36.2}a leaves above half a quantum, against the axial frequency of their sites averaged over the orbit. The dotted lines are the detunings of the pulses.}
 \end{figure}
 
 A pulse cools the atoms whose red sideband lies within its spectrum. The sideband falls from 301~kHz on the axis to 229~kHz at 11~$\mu m$. A long pulse of the same area therefore cools in a thin ring alone. With 120~$\mu s$ the rate at 8~$\mu m$ is 2.5 per millisecond and close to zero 2~$\mu m$ away (Fig.~\ref{fig:36.4}a).
@@ -70,7 +70,7 @@ The long pulses of the published cooling show this effect in a cloud. With pulse
 
 The search ends at short pulses for this reason. Pulses of 17~$\mu s$ cover the sidebands of nearly every atom. Their rate changes by 3~percent out to 8~$\mu m$, falls to half at 12~$\mu m$ and holds 4 per millisecond at 14~$\mu m$. Such a pulse needs a peak Rabi frequency of 210~kHz on the axis, close to its detuning from the carrier. The smooth shape brings the atoms on the carrier back to where they started.
 
-Degenerate Raman cooling with pulses is fastest near 8~$\mu m$. Its field of 0.33~G brings the two states together 11~$\mu m$ from the axis. It keeps more than half of this rate from the axis out to 12~$\mu m$. EIT cooling is slower than the pulses at every distance, by a factor of 4 on the axis.
+EIT cooling is slower than the pulses at every distance, by a factor of 4 on the axis.
 
 \section{Degenerate Raman cooling}\label{chapters:36_raman_cooling:degenerate-raman-cooling}
 
@@ -84,7 +84,9 @@ Degenerate Raman cooling needs no Raman beams \cite{Vuletic1998_5768,Kerman2000_
 
 A field of 0.43~G makes the two states degenerate for an atom on the axis. The sideband falls by 61~kHz within 10~$\mu m$ from the axis, so that this weak coupling acts in a thin ring alone. The tilt also turns 3~percent of the pumping light into $\pi$ light, which excites the dark sublevel. In free space the pumping light can travel along the field and across the lattice. In the fiber all the light travels along the lattice.
 
-Two Raman beams of one frequency along the fiber give a stronger coupling, in a field tilted by 5$^\circ$. Pulses between $|1,-1\rangle$ and $|1,0\rangle$ with such beams end at 0.0086, and at an extinction ratio of 20~dB at 0.013.
+Two further beams of one frequency along the fiber cannot replace the weak coupling. Their vector light shift stands still. Its part across the field couples the two sublevels and goes with sin $\theta_B$. Its part along the field goes with cos $\theta_B$ and shifts them against each other, by an amount that changes from site to site.
+
+At $\theta_B = 5 ^\circ$ a pulse of 17~$\mu s$ with a peak Rabi frequency of 210~kHz moves 1~percent of the atoms in $n = 1$. Without the shift it would move 45~percent.
 
 \section{Pulses on $|1,0\rangle$ and on $^{85}$Rb}\label{chapters:36_raman_cooling:pulses-on-10-and-on-rb}
 
@@ -96,7 +98,7 @@ Two Raman beams of one frequency along the fiber give a stronger coupling, in a 
 
 The transition $|1,0\rangle \to |2,0\rangle$ moves by 3.7~Hz/mG at 3.23~G, 380 times less than $|1,-1\rangle \to |2,-1\rangle$. Its pumping light runs along the fiber with both circular polarizations (Fig.~\ref{fig:36.5}a). On $F = 1 \to F' = 0$ this light leaves $|1,0\rangle$ dark, since $F' = 0$ holds $m' = 0$ alone. On $F = 2$ its $\sigma^{-}$ part drives $F' = 2$ and its $\sigma^{+}$ part $F' = 1$. With one frequency for both parts some superpositions of $F = 2$ can stay dark (\href{https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/blob/main/chapters/36_raman_cooling/VALIDATION.md\#b-one-atom-with-its-whole-density-matrix}{validation}).
 
-In Fig.~\ref{fig:36.5} the detuning of the tone on $F = 1$ is a setting too. In pure light and a steady field the pulses on $|1,-1\rangle$ then reach 0.00051 and those on $|1,0\rangle$ 0.0025. A field that scatters by 50~mG along the fiber raises the first to 0.018 and leaves the second as they are (Fig.~\ref{fig:36.5}$b$). At 10~dB the first end at 0.018 and the second at 0.0031, since their light holds both polarizations from the start (Fig.~\ref{fig:36.5}$c$). Pulses on $|2,-2\rangle \to |3,-2\rangle$ of $^{85}$Rb end at 0.0034.
+In Fig.~\ref{fig:36.5} the detuning of the tone on $F = 1$ is a setting too. In pure light and a steady field the pulses on $|1,-1\rangle$ then reach 0.00051 and those on $|1,0\rangle$ 0.0025. A field that scatters by 50~mG along the fiber raises the first to 0.018 and leaves the second as they are (Fig.~\ref{fig:36.5}$b$). At 10~dB the first end at 0.021 and the second at 0.0031, since their light holds both polarizations from the start (Fig.~\ref{fig:36.5}$c$). In impure light the Raman beams are ellipses. Their circular parts shift $|1,-1\rangle$ against $|2,-1\rangle$, and the frequency of the beams follows this shift on the axis. Pulses on $|2,-2\rangle \to |3,-2\rangle$ of $^{85}$Rb end at 0.0034.
 
 A field across the fiber turns the axis of the atoms, and the pumping light then has parts of every polarization. With 100~mG the estimate of the two pairs rises by a factor of 1.3 and 1.1, and with 300~mG by 3.5 and 1.7.
 
@@ -110,7 +112,7 @@ The area of the pulse has an edge above the settings found. With 10~percent more
   \caption{\pagefig{36.6}{fig:36.6}\textbf{Errors of the light and of the field} for the clouds from 200/30~$\mu K$, with every other setting held. (a) Light with the opposite circular polarization at the extinction ratio given. (b) The error of the field in the worse direction. (c) The Rabi frequency of the Raman beams.}
 \end{figure}
 
-With the settings of pure light the pulses of one frequency reach 0.0032 at 20~dB and 0.024 at 10~dB (Fig.~\ref{fig:36.6}a). The design to build now has 0.041 and 0.23 with its settings held. Settings optimized for 10~dB bring the pulses to 0.018. The stretched pair of EIT cooling then ends at 0.0089 and the clock pair at 0.062 (\hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}). The tone on $F = 1 \to F' = 1$ causes this rise. With the opposite polarization in this tone alone $\langle n\rangle$ at 20~dB is 0.0029, and with it in the other two tones 0.0012.
+With the settings of pure light the pulses of one frequency reach 0.0032 at 20~dB and 0.024 at 10~dB (Fig.~\ref{fig:36.6}a). The design to build now has 0.041 and 0.23 with its settings held. Settings optimized for 10~dB bring the pulses to 0.021. The stretched pair of EIT cooling then ends at 0.0085 and the clock pair at 0.064 (\hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}). The tone on $F = 1 \to F' = 1$ causes this rise. With the opposite polarization in this tone alone $\langle n\rangle$ at 20~dB is 0.0029, and with it in the other two tones 0.0012.
 
 The transition $|1,-1\rangle \to |2,-1\rangle$ moves by 1.4~kHz/mG. An error of the field of 20~mG leaves $\langle n\rangle$ as it is, and one of 50~mG raises it to 0.0084 in the worse direction (Fig.~\ref{fig:36.6}$b$). The clock pair of EIT cooling tolerates a gauss. A change of the Rabi frequency by 20~percent has no effect within the errors (Fig.~\ref{fig:36.6}$c$).
 

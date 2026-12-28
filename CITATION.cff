@@ -8,8 +8,8 @@ authors:
     given-names: Michelangelo
     affiliation: "University of Bologna"
     orcid: "https://orcid.org/0009-0006-9050-2881"
-version: 2.8.0
-date-released: 2026-12-27
+version: 2.9.0
+date-released: 2026-12-28
 license: MIT
 repository-code: "https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling"
 keywords:

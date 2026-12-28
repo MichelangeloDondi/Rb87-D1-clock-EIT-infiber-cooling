@@ -5,7 +5,7 @@
 Fig. 36.1 (images/fig1_cycle.png): the red sideband across the core with the frequencies of the pulses, and one cycle of pulse and pumping for the two kinds of pulses.
 Fig. 36.2 (images/fig2_tests.png): three tests of the model, the published cooling in a hollow-core fiber, an atom with its whole density matrix and atoms whose whole motion is a wave function.
 Fig. 36.3 (images/fig3_time.png): <n> against the time for the four schemes of Raman cooling and for EIT cooling of the two designs of the D2 line, from three initial temperatures.
-Fig. 36.4 (images/fig4_across.png): the rate of the cooling against the distance from the axis for pulses of three lengths, for degenerate Raman cooling and for EIT cooling.
+Fig. 36.4 (images/fig4_across.png): the rate of the cooling against the distance from the axis for pulses of three lengths and for EIT cooling.
 Fig. 36.5 (images/fig5_pairs.png): the pumping light of the pulses on m = 0, and the pulses on three pairs of sublevels in a field that scatters and in impure light.
 Fig. 36.6 (images/fig6_errors.png): two schemes of Raman cooling and the EIT clouds in impure light, in a field that errs and with Raman beams of another power.
 Fig. V36.1 (images/figv1_whole.png): one atom at rest with its whole density matrix against the chain of the model, cycle by cycle.
@@ -150,9 +150,9 @@ def ground(q, share):
     return 100 * share * (1 - q["lost_10ms"]) * q["P0"]
 
 
-ACROSS = {"end": (WINE, "-", "pulses of 17 µs"), "pulses of 40 us": (WINE, style.DASHED, "pulses of 40 µs"), "pulses of 120 us": (WINE, style.DOTTED, "pulses of 120 µs"), "degenerate": (style.OKABE_ITO["orange"], "-", "degenerate"),
+ACROSS = {"end": (WINE, "-", "pulses of 17 µs"), "pulses of 40 us": (WINE, style.DASHED, "pulses of 40 µs"), "pulses of 120 us": (WINE, style.DOTTED, "pulses of 120 µs"),
           "EIT, clock 2": (style.COLOR["D2 line"], style.DASHED, "EIT, clock pair")}
-MOVING = {"end": (WINE, "^", "|1,−1⟩"), "m = 0": (style.OKABE_ITO["bluish_green"], "o", "|1,0⟩"), "degenerate": (style.OKABE_ITO["orange"], "v", "degenerate"), "pulses of 120 us": (style.MUTED, "s", "120 µs")}
+MOVING = {"end": (WINE, "^", "|1,−1⟩"), "m = 0": (style.OKABE_ITO["bluish_green"], "o", "|1,0⟩"), "pulses of 120 us": (style.MUTED, "s", "120 µs")}
 
 
 def hot_share(q, edges=(200.0, 260.0, 290.0, 320.0, 345.0, 368.0)):
@@ -427,7 +427,7 @@ def page_values(d):
     if "motion" in d:
         q = d["motion"]
         at = {t_: i for i, t_ in enumerate(q["times_us"])}
-        for name, key in (("end", "end"), ("m = 0", "zero"), ("degenerate", "deg"), ("pulses of 120 us", "long")):          # moved_KEY_US and orbit_KEY_US, <n> of the wave functions and of the orbits
+        for name, key in (("end", "end"), ("m = 0", "zero"), ("pulses of 120 us", "long")):          # moved_KEY_US and orbit_KEY_US, <n> of the wave functions and of the orbits
             if name in q["schemes"]:
                 for us in (200.0, 500.0, 1000.0, 2000.0):
                     s = q["schemes"][name]
@@ -458,7 +458,7 @@ def page_values(d):
         for r in rows[1:]:
             k = "%s_%s" % ({"e": "db%g" % r["value"], "f": "mG%+g" % r["value"], "R": "power%+g" % r["value"], "u": "update%g" % r["value"]}[r["kind"][0]] + ("_on1" if "on F = 1" in r["kind"] else "_on2" if "on F = 2" in r["kind"] else ""), TAG[name])
             v.update({"e_" + k: two(r["n_window"]), "factor_" + k: "%.1f" % (r["n_window"] / base)})
-    for (iso, name), key in ((("87", "end"), "end"), (("87", "m = 0"), "zero"), (("85", "end"), "heavy"), (("87", "degenerate"), "deg")):          # pairs.json: SCHEME_START, _20, _10 (dB) and _mG10 to _mG100
+    for (iso, name), key in ((("87", "end"), "end"), (("87", "m = 0"), "zero"), (("85", "end"), "heavy")):          # pairs.json: SCHEME_START, _20, _10 (dB) and _mG10 to _mG100
         for r in d.get("pairs", {}).get(iso, {}).get(name, []):
             v["%s_%s" % (key, "%g" % r["extinction_dB"] if r["extinction_dB"] else "mG%g" % r["scatter_mG"] if r["scatter_mG"] else r["start"])] = two(r["n_window"])
     purity = overview.configurations(os.path.dirname(os.path.dirname(HERE)))["purity"]["D2 tone"]          # of the design to build now
@@ -514,7 +514,8 @@ def degenerate(polarization_deg=45.0, tilt_deg=15.0):
     per_G = 1e3 * abs(field_noise.slopes(1.0, trap.depth_MHz())[structure.STATES.index((1, -1))])          # kHz/G of |1,-1>
     rabi = 2 * per_G * abs(full) * np.sin(np.deg2rad(polarization_deg)) * k * z0 * np.sin(np.deg2rad(tilt_deg)) / np.sqrt(2)
     edge = sidebands(0.0)[0] - sidebands(10.0)[0]
-    return dict(dr_rabi="%.1f" % rabi, dr_field="%.2f" % (trap.axial_frequency_kHz() / per_G), dr_full="%.2f" % abs(full), dr_spread="%.0f" % edge, dr_angle="%.0f" % polarization_deg, dr_tilt="%.0f" % tilt_deg,
+    moved, free = (100 * RS.one_frequency(along=q) for q in (True, False))          # two further beams of one frequency in place of the lattice
+    return dict(dr_moved="%.0f" % moved, dr_moved_free="%.0f" % free, dr_rabi="%.1f" % rabi, dr_field="%.2f" % (trap.axial_frequency_kHz() / per_G), dr_full="%.2f" % abs(full), dr_spread="%.0f" % edge, dr_angle="%.0f" % polarization_deg, dr_tilt="%.0f" % tilt_deg,
                 dr_pi="%.0f" % (100 * 0.5 * np.sin(np.deg2rad(tilt_deg)) ** 2))
 
 

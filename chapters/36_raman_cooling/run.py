@@ -8,7 +8,7 @@
     python run.py tolerance     results/tolerance.json  the estimate of both pairs of 87Rb with a component of the field across the fiber and with pulses of another area, at the settings of pairs
     python run.py whole         results/whole.json      an atom at rest with its whole density matrix, the excited sublevels included, against the chain of the model, cycle by cycle
     python run.py across        results/across.json     atoms at rest at each distance from the axis: the rate at which the pulses take them from n = 1 to n = 0 and <n> after 10 ms, for the pulses on both pairs,
-                                                        for degenerate Raman cooling and for longer pulses, and the same for EIT cooling with free tones
+                                                        for longer pulses, and the same for EIT cooling with free tones
     python run.py motion        results/motion.json     the pulses on atoms whose whole motion is a wave function (core.quantum_3d), against the same atoms on classical orbits across the core
     python run.py published     results/published.json  the model with the lattice, the start and the cycle of the published cooling in a hollow-core fiber, and with short pulses in the same lattice
     python run.py remaining     results/remaining.json the atoms that the published pulses leave above the axial ground level, against the mean sideband along their orbits
@@ -370,7 +370,7 @@ def _at_rest(name):
 def across():
     tones = O.load(os.path.join(os.path.dirname(HERE), "32_free_tones", "results"), "conditions.json")["87"]
     jobs = [(pair, tones["D2 " + pair][0]["x"], r) for pair in ("clock 2", "stretched") for r in REST_um]
-    schemes = ("end", "m = 0", "degenerate", "pulses of 40 us", "pulses of 120 us")
+    schemes = ("end", "m = 0", "pulses of 40 us", "pulses of 120 us")
     with Pool(WORKERS) as pool:
         pulses, light = pool.map_async(_at_rest, schemes, chunksize=1), pool.map_async(_eit_at_rest, jobs, chunksize=1)
         out, light = dict(zip(schemes, pulses.get())), light.get()
@@ -388,7 +388,7 @@ def motion(*names):
     from core import quantum_3d as Q3
     out = O.load(RESULTS, "motion.json")["schemes"] if os.path.exists(os.path.join(RESULTS, "motion.json")) else {}
     with Pool(WORKERS) as pool:
-        for name in names or ("end", "m = 0", "degenerate", "pulses of 120 us"):
+        for name in names or ("end", "m = 0", "pulses of 120 us"):
             core, cycle = _motion_core(name)
             tag, jobs = name.replace(" ", "").replace("=", ""), [(name, first, ATOMS) for first in range(0, ATOMS, CHUNK)]
             got = [pool.apply_async(keep.unit, (UNITS, "drawn_%s_%d_%d" % (tag, ATOMS, j[1]), [repr(core.pulses[0][0][0][0, 0]), repr(cycle), MOTION_US, Q3.VERSION], partial(_motion, j))) for j in jobs]

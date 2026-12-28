@@ -3,6 +3,7 @@
   "../results/theory.json": "b78356234ba912af33873fadb1aa8d3232fe96a7ee1dff8616a5dbe95e26c524"
  },
  "fig2_sweeps": {
+  "../results/elliptical.json": "7f6be1b97c9426f0943af27096d0ce4c54f53ae38adcbc942bce3992f472673d",
   "../results/errors.json": "e0bf274436386aff282c74550055c144bd80c04125221cd02d0b02c597b41c3a",
   "../results/sweeps.json": "02cae7668d578ffb3e6b30679429d6e66fc4fa2632a0ca0f06be3e4db2399ae3"
  },
@@ -19,6 +20,8 @@
   "../results/turned.json": "232104c70aa02d88cadf18c266fe37825d0d2b9ecd0551146eb29bc1b80c79af"
  },
  "fig6_modulator": {
-  "../results/modulator.json": "fb093ee4a3f4692e9df73ec27a57f05e16f9a993ce7c95bd370a94c29272211c"
+  "../results/arm.json": "d3694ed420131ba93b7427831f11fb7c9a054e4255e7836e2858d9bc74328206",
+  "../results/modulator.json": "cedf05763f35fc8440fc40f2c7d3a51cb1d64d7646f6e55bffbafaec4704065a",
+  "../results/moving.json": "e93d13d094b0eb87f62e8013f4cb7a1739da01b55ef7360e50b630370af08344"
  }
 }

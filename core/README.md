@@ -29,8 +29,9 @@ Every chapter imports its physics, numerical methods, figures and checks from th
 - [`free.py`](free.py) and [`ramps.py`](ramps.py): free tones, and light that changes during the cooling.
 - [`level_rates.py`](level_rates.py) and [`optima.py`](optima.py): a quick estimate of ⟨n⟩ and the configurations that are optimized alike.
 - [`aom.py`](aom.py) and [`vapor.py`](vapor.py): the frequency plans with acousto-optic modulators and the lines of a vapor cell.
-- [`raman_cooling.py`](raman_cooling.py), [`raman_schemes.py`](raman_schemes.py) and [`shelving.py`](shelving.py): pulses that cool or count a cloud.
-- [`pulses_again.py`](pulses_again.py) and [`full_pulses.py`](full_pulses.py): a second program for the pulses, and one atom with its whole density matrix.
+- [`raman_cooling.py`](raman_cooling.py), [`raman_schemes.py`](raman_schemes.py) and [`raman_apparatus.py`](raman_apparatus.py): pulses that cool a cloud.
+- [`shelving.py`](shelving.py): pulses that count a cloud.
+- [`pulses_again.py`](pulses_again.py) and [`full_pulses.py`](full_pulses.py): two further programs for the pulses.
 - [`quantum_3d.py`](quantum_3d.py) and [`eit_3d.py`](eit_3d.py): one atom whose whole motion is a wave function, for pulses and for EIT cooling.
 - [`lattice_eit.py`](lattice_eit.py): EIT cooling in the light of published experiments.
 - [`optics.py`](optics.py) and [`raman.py`](raman.py): the [optics on the fiber axis](../docs/OPTICS.md) and the Raman pulse.

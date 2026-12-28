@@ -20,11 +20,11 @@ The transport should bring the atoms into the core at about <!--v:tr_r-->100<!--
 
 ### 2. The returned light and its purity
 
-With a quarter of the light returned in place of a half ⟨n⟩ of the clock pair with one EOM goes from <!--v:fair_ideal_ec-->0.016<!--/v--> to <!--v:fair_R25_ec-->0.023<!--/v-->, in light optimized for each case. At an extinction ratio of 10 dB it ends at <!--v:eq_d2_clock_eom_10-->0.062<!--/v-->. The atoms can measure the purity of each beam inside the fiber. The first step is the pumping into |2,+2⟩ of [the calibrations](MEASUREMENT.md#polarization-purity).
+With a quarter of the light returned in place of a half ⟨n⟩ of the clock pair with one EOM goes from <!--v:fair_ideal_cn-->0.016<!--/v--> to <!--v:fair_R25_cn-->0.023<!--/v-->, in light optimized for each case. At an extinction ratio of 10 dB it ends at <!--v:fair_dB10_cn-->0.064<!--/v-->. The atoms can measure the purity of each beam inside the fiber. The first step is the pumping into |2,+2⟩ of [the calibrations](MEASUREMENT.md#polarization-purity).
 
 ### 3. The second guided mode
 
-One percent of the light in the LP₀₂ mode brings this pair to <!--v:fair_lp1_ec-->0.022<!--/v--> even with its light optimized again, and the photographs of the guided light need about this much. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). Two settings of the coupling show whether a better launch removes it.
+One percent of the light in the LP₀₂ mode brings this pair to <!--v:fair_lp1_cn-->0.022<!--/v--> even with its light optimized again, and the photographs of the guided light need about this much. The outer edge of the blue sideband measures the share at the atoms ([chapter 19](../chapters/19_guided_mode/README.md#tests-of-the-second-mode)). Two settings of the coupling show whether a better launch removes it.
 
 ## In the model
 

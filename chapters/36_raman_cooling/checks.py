@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import numpy as np                                            # noqa: E402
 import config                                                 # noqa: E402
-from core import chapter, constants as C, field_noise, parameters as par, raman_cooling as RC, structure, trap          # noqa: E402
+from core import chapter, constants as C, field_noise, parameters as par, raman_cooling as RC, raman_schemes as RS, structure, trap          # noqa: E402
 from core.checks import finish, report                        # noqa: E402
 import plots                                                  # noqa: E402
 import run                                                    # noqa: E402
@@ -43,6 +43,10 @@ g = per_G * abs(structure.circular_field_G(trap.depth_MHz())) * np.sin(np.deg2ra
 levels = lambda B: np.linalg.eigvalsh(np.kron(-per_G * B * (np.cos(tilt) * Fz + np.sin(tilt) * Fx), np.eye(N)) + np.kron(np.eye(3), np.diag(nz * np.arange(N))) - g * np.kron(Fz, z0 * (a_ + a_.T)))
 smallest = min((lambda E: E[2] - E[1])(levels(B)) for B in np.linspace(0.40, 0.46, 1201))
 report("the coupling of Eq. (36.2) is the smallest gap of the two states in a diagonalization", abs(smallest / float(v["dr_rabi"]) - 1) < 0.03, "%s and %.2f kHz" % (v["dr_rabi"], smallest))
+# two further beams of one frequency along the fiber: without the part of their light shift along the field the pulse is one of two resonant levels, whose share is the mean over the sites of sin^2 of half its area
+area = 2 * np.pi * 1e-3 * 210.0 * 0.42 * 17.0 * 2 * trap.lamb_dicke() * RC.ETA_RATIO
+share, free, held = float(np.mean(np.sin(0.5 * area * np.cos(np.linspace(0, 2 * np.pi, 400, endpoint=False))) ** 2)), RS.one_frequency(along=False), RS.one_frequency()
+report("two beams of one frequency move the share of a resonant pulse within a fifth, and less than a tenth of it with their light shift along the field", abs(free / share - 1) < 0.2 and held < 0.1 * free, "%.2f against %.2f, and %.3f" % (free, share, held))
 # the heat of the pumping light comes from the excitation of |1,-1> by its tone on F = 1
 heat = plots.pump_test(d)
 report("without the excitation of |1,-1> by the tone on F = 1 the clouds are colder at the same settings", heat[1] < 0.5 * heat[0], "%.5f and %.5f in the estimate, at the settings found" % heat)

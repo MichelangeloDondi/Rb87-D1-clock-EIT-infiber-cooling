@@ -26,16 +26,33 @@ cloud      <n> = 0.064 +- 0.002 from 440 atoms in 124 s
            4.5 percent of them lost, 95 percent of the others in n = 0
 time (ms)     0.1     0.3       1       2       3       5       7      10
 <n>             2     1.5    0.78    0.34    0.18   0.085   0.062   0.064
-chapter 14 <n> = 0.062 +- 0.001 for the same case, from 13200 atoms
+chapter 14 <n> = 0.064 +- 0.0008 for the same case, from 26400 atoms
 ```
 
 The estimate takes seconds and comes from the rates between the axial levels, averaged over the orbits. The cloud follows each atom as a quantum trajectory, so that its error is statistical. Four times as many atoms halve it (`--atoms 1760`).
 
-![The mean axial occupation of thirteen clouds from the estimate, from the program and from the study, with the time that each command takes](../images/examples.png)
+![The mean axial occupation of fourteen clouds from the estimate, from the program and from the study, with the time that each command takes](../images/examples.png)
 
-*__Fig. 2. Thirteen commands__ and what they give on a laptop with eight processes. The estimate and the cloud are those of the program. The value of the study for the same case comes from [chapter 14](../chapters/14_polarization/README.md#every-configuration-optimized-alike), with 1100 atoms or more.*
+*__Fig. 2. Fourteen commands__ and what they give on a laptop with eight processes. The estimate and the cloud are those of the program. The value of the study for the same case comes from [chapter 14](../chapters/14_polarization/README.md#every-configuration-optimized-alike).*
 
-Every option changes one condition of the light, of the apparatus or of the atoms, and `--help` lists them. `--tones` prints the frequency, the power, the polarization and the direction of every tone. With `--optimize` the program searches every setting of the light again for the new condition, as the study does before it compares two schemes. With a quarter of the light returned the pair ends at <!--v:ex_held-->0.041 ± 0.002<!--/v--> with the light of the study and at <!--v:ex_again-->0.021 ± 0.001<!--/v--> after the search. [Chapter 16](../chapters/16_light_powers/README.md#the-returned-light) gives <!--v:ex_quarter-->0.023 ± 0.001<!--/v--> for this case, from other atoms and within the two errors.
+Every option changes one condition of the light, of the apparatus or of the atoms, and `--help` lists them. With `--optimize` the program searches every setting of the light again for the new condition, as the study does before it compares two schemes. With a quarter of the light returned the pair ends at <!--v:ex_held-->0.041 ± 0.002<!--/v--> with the light of the study and at <!--v:ex_again-->0.021 ± 0.001<!--/v--> after the search. [Chapter 16](../chapters/16_light_powers/README.md#the-returned-light) gives <!--v:ex_quarter-->0.023 ± 0.001<!--/v--> for this case, from other atoms.
+
+An apparatus with other parts takes other light. This command searches it for an acousto-optic modulator that is driven between 60 and 100 MHz:
+
+```bash
+.venv/bin/python simulate.py --aom 60 100 --optimize --tones
+```
+
+`--tones` prints the frequency, the power and the polarization of every tone. It then prints what the laboratory sets, here for the design to build now:
+
+```text
+in the laboratory:
+  the laser                155.8 MHz below the line F = 2 to F' = 3 of the free atom
+  first drive of the EOM   7101.6 MHz, modulation index 0.304 (F = 1 repumper)
+  second drive of the EOM  6578.8 MHz, modulation index 0.077 (dark-state pump)
+  the AOM                  133.5 MHz in two passes, where 0.5 of the forward power returns
+  the field                4.39 G along the fiber
+```
 
 ## One program to read from top to bottom
 
@@ -59,7 +76,7 @@ At this optimum both programs give the stationary value <!--v:ex_minimal-->8.4 �
 
 The second programs share no more than the measured constants with the study, or take one step in another way:
 
-- *Wave functions* describe the whole motion of an atom in three dimensions. The study moves it across the core on a classical orbit (chapters [14](../chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function) and [39](../chapters/39_circular_lattice/VALIDATION.md#c-the-stretched-pair-in-two-other-programs) for EIT cooling and [36](../chapters/36_raman_cooling/README.md#tests-of-the-model) for the pulses).
+- *Wave functions* describe the whole motion of an atom in three dimensions. The study moves it across the core on a classical orbit. For EIT cooling the ratio of the two values of ⟨n⟩ is <!--v:wave_ratio-->1.05 ± 0.08<!--/v--> for both pairs of the D2 line with one EOM (chapters [14](../chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function) and [39](../chapters/39_circular_lattice/VALIDATION.md#c-the-stretched-pair-in-two-other-programs) for EIT cooling and [36](../chapters/36_raman_cooling/README.md#tests-of-the-model) for the pulses).
 - *Product states* build the atom from its nuclear and electronic spins, without the matrix elements of the study ([chapter 34](../chapters/34_cooling_channels/VALIDATION.md#c-the-shifting-tone)).
 - The *density matrix* keeps every coherence that the pulses of [chapter 36](../chapters/36_raman_cooling/VALIDATION.md#b-one-atom-with-its-whole-density-matrix) leave out.
 - A *two-level atom* on its orbit repeats the sweeps of [chapter 45](../chapters/45_lattice_light/VALIDATION.md).

@@ -1,0 +1,306 @@
+{
+ "87": [
+  {
+   "name": "D2 clock, AOMs",
+   "extinction_dB": null,
+   "alone": 0.012035998871587267,
+   "modulators": 0.012019637501455377,
+   "comb": [
+    {
+     "direction": -1,
+     "drive_MHz": 7060.020514169728,
+     "index": 0.1695960849550357,
+     "carrier": "F = 2 repumper",
+     "carrier_MHz": -2777.5976987431764,
+     "sideband": "probe"
+    },
+    {
+     "direction": 1,
+     "drive_MHz": 6587.487336571512,
+     "index": 0.06464070338769706,
+     "carrier": "control",
+     "carrier_MHz": -2552.254771728,
+     "sideband": "dark-state pump"
+    }
+   ],
+   "lines": [
+    {
+     "name": "control",
+     "direction": 1,
+     "q": -1,
+     "f_MHz": -2552.254771728,
+     "rabi0_MHz": 18.95817349047562
+    },
+    {
+     "name": "probe",
+     "direction": -1,
+     "q": 1,
+     "f_MHz": 4282.422815426551,
+     "rabi0_MHz": 1.5053767589085965
+    },
+    {
+     "name": "dark-state pump",
+     "direction": 1,
+     "q": -1,
+     "f_MHz": 4035.232564843512,
+     "rabi0_MHz": 0.6130550906944677
+    },
+    {
+     "name": "F = 2 repumper",
+     "direction": -1,
+     "q": 1,
+     "f_MHz": -2777.5976987431764,
+     "rabi0_MHz": 17.68859108761559
+    },
+    {
+     "name": "line -2 of the F = 2 repumper",
+     "direction": -1,
+     "q": 1,
+     "f_MHz": -16897.63872708263,
+     "rabi0_MHz": 0.06390313190263729
+    },
+    {
+     "name": "line -1 of the F = 2 repumper",
+     "direction": -1,
+     "q": 1,
+     "f_MHz": -9837.618212912905,
+     "rabi0_MHz": 1.5053767589085962
+    },
+    {
+     "name": "line +2 of the F = 2 repumper",
+     "direction": -1,
+     "q": 1,
+     "f_MHz": 11342.443329596279,
+     "rabi0_MHz": 0.06390313190263729
+    },
+    {
+     "name": "line -2 of the control",
+     "direction": 1,
+     "q": -1,
+     "f_MHz": -15727.229444871024,
+     "rabi0_MHz": 0.009908803350808187
+    },
+    {
+     "name": "line -1 of the control",
+     "direction": 1,
+     "q": -1,
+     "f_MHz": -9139.742108299512,
+     "rabi0_MHz": 0.6130550906943311
+    },
+    {
+     "name": "line +2 of the control",
+     "direction": 1,
+     "q": -1,
+     "f_MHz": 10622.719901415025,
+     "rabi0_MHz": 0.009908803350808187
+    }
+   ]
+  },
+  {
+   "name": "D2 clock, AOMs",
+   "extinction_dB": 20.0,
+   "alone": 0.01435196552289381,
+   "modulators": 0.014330896389342717,
+   "comb": [
+    {
+     "direction": -1,
+     "drive_MHz": 7079.873760419767,
+     "index": 0.17169102876151246,
+     "carrier": "F = 2 repumper",
+     "carrier_MHz": -2789.2625058286635,
+     "sideband": "probe"
+    },
+    {
+     "direction": 1,
+     "drive_MHz": 6574.490865294276,
+     "index": 0.05456672243251928,
+     "carrier": "control",
+     "carrier_MHz": -2544.1254164351585,
+     "sideband": "dark-state pump"
+    }
+   ]
+  },
+  {
+   "name": "D2 clock, AOMs",
+   "extinction_dB": 10.0,
+   "alone": 0.02611334887066433,
+   "modulators": 0.026077916820979687,
+   "comb": [
+    {
+     "direction": -1,
+     "drive_MHz": 7096.19062731064,
+     "index": 0.21857317917969377,
+     "carrier": "F = 2 repumper",
+     "carrier_MHz": -2801.916128707555,
+     "sideband": "probe"
+    },
+    {
+     "direction": 1,
+     "drive_MHz": 6566.712084124592,
+     "index": 0.053725408861938585,
+     "carrier": "control",
+     "carrier_MHz": -2540.517010261492,
+     "sideband": "dark-state pump"
+    }
+   ]
+  },
+  {
+   "name": "D2 stretched, AOMs",
+   "extinction_dB": null,
+   "alone": 0.004227281418587194,
+   "modulators": 0.004223070595188061,
+   "comb": [
+    {
+     "direction": -1,
+     "drive_MHz": 8334.68261090429,
+     "index": 1.0,
+     "carrier": "parked carrier",
+     "carrier_MHz": -4138.889806449825,
+     "sideband": "probe"
+    },
+    {
+     "direction": 1,
+     "drive_MHz": 6566.965459878667,
+     "index": 0.020465540034316585,
+     "carrier": "control",
+     "carrier_MHz": -2595.2299473830553,
+     "sideband": "dark-state pump"
+    }
+   ],
+   "lines": [
+    {
+     "name": "control",
+     "direction": 1,
+     "q": 1,
+     "f_MHz": -2595.2299473830553,
+     "rabi0_MHz": 17.440172487154744
+    },
+    {
+     "name": "probe",
+     "direction": -1,
+     "q": 1,
+     "f_MHz": 4195.792804454465,
+     "rabi0_MHz": 0.6794261198139564
+    },
+    {
+     "name": "dark-state pump",
+     "direction": 1,
+     "q": 1,
+     "f_MHz": 3971.7355124956125,
+     "rabi0_MHz": 0.1784706180756233
+    },
+    {
+     "name": "F = 2 repumper",
+     "direction": -1,
+     "q": -1,
+     "f_MHz": -2779.3151248654817,
+     "rabi0_MHz": 4.4732146853712935
+    },
+    {
+     "name": "weak line",
+     "direction": -1,
+     "q": 1,
+     "f_MHz": 3981.3899265253262,
+     "rabi0_MHz": 0.001
+    },
+    {
+     "name": "parked carrier",
+     "direction": -1,
+     "q": 1,
+     "f_MHz": -4138.889806449825,
+     "rabi0_MHz": 1.1814443882368608
+    },
+    {
+     "name": "line -2 of the parked carrier",
+     "direction": -1,
+     "q": 1,
+     "f_MHz": -20808.255028258405,
+     "rabi0_MHz": 0.17740785139105203
+    },
+    {
+     "name": "line -1 of the parked carrier",
+     "direction": -1,
+     "q": 1,
+     "f_MHz": -12473.572417354117,
+     "rabi0_MHz": 0.6794261198139564
+    },
+    {
+     "name": "line +2 of the parked carrier",
+     "direction": -1,
+     "q": 1,
+     "f_MHz": 12530.475415358756,
+     "rabi0_MHz": 0.17740785139105203
+    },
+    {
+     "name": "line -2 of the control",
+     "direction": 1,
+     "q": 1,
+     "f_MHz": -15729.16086714039,
+     "rabi0_MHz": 0.0009131403306901172
+    },
+    {
+     "name": "line -1 of the control",
+     "direction": 1,
+     "q": 1,
+     "f_MHz": -9162.195407261723,
+     "rabi0_MHz": 0.1784706180756233
+    },
+    {
+     "name": "line +2 of the control",
+     "direction": 1,
+     "q": 1,
+     "f_MHz": 10538.70097237428,
+     "rabi0_MHz": 0.0009131403306901172
+    }
+   ]
+  },
+  {
+   "name": "D2 stretched, AOMs",
+   "extinction_dB": 20.0,
+   "alone": 0.006060478920333508,
+   "modulators": 0.006038694543766539,
+   "comb": [
+    {
+     "direction": -1,
+     "drive_MHz": 8334.68261090429,
+     "index": 1.0,
+     "carrier": "parked carrier",
+     "carrier_MHz": -4163.452358091962,
+     "sideband": "probe"
+    },
+    {
+     "direction": 1,
+     "drive_MHz": 6571.400604160429,
+     "index": 0.029026158259693065,
+     "carrier": "control",
+     "carrier_MHz": -2609.039106359268,
+     "sideband": "dark-state pump"
+    }
+   ]
+  },
+  {
+   "name": "D2 stretched, AOMs",
+   "extinction_dB": 10.0,
+   "alone": 0.007692631064424429,
+   "modulators": 0.007680734080480771,
+   "comb": [
+    {
+     "direction": -1,
+     "drive_MHz": 8334.68261090429,
+     "index": 1.0,
+     "carrier": "parked carrier",
+     "carrier_MHz": -4196.806492590741,
+     "sideband": "probe"
+    },
+    {
+     "direction": 1,
+     "drive_MHz": 6615.344329628464,
+     "index": 0.04557884828060367,
+     "carrier": "control",
+     "carrier_MHz": -2627.6172752764282,
+     "sideband": "dark-state pump"
+    }
+   ]
+  }
+ ]
+}

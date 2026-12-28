@@ -527,10 +527,15 @@ def best_content(root):
     if "34_cooling_channels" in places.numbered(root):                # the clouds of the clock pair of the D1 line without and with the tone that shifts its two sublevels
         q = read("34_cooling_channels", "shifting.json")["87"]["D1 F'2 one"]
         heavy.update(free_d1_shifted=plain(q["alone, shifting tone"]["cloud"]["n_window"]), free_d1_bare=plain(overview.alike(root)["D1 clock, AOMs"][None]["n_window"]))
-    if "37_best_scheme" in places.numbered(root):                     # both methods over the conditions of chapter 37, and with the partners that an atom has in clouds of 1e4 and of 1e5 atoms
-        q = read("37_best_scheme", "headline.json")
-        heavy.update(pulses_one=plain(q["n_window"]), shared_end=plain(q["shared"]["end"]), shared_stretched=plain(q["shared"]["D2 stretched"]))
-        heavy.update({"many_" + tag: plain(q["many"][name]) for tag, name in (("end", "end"), ("stretched", "D2 stretched")) if name in q.get("many", {})})
+    if "37_best_scheme" in places.numbered(root):                     # both methods in the same conditions, and the pulses after the cooling
+        both = overview.both_methods(root)                            # the lowest scheme of each method in the same conditions (chapter 24)
+        for tag, eit, pulses in (("near", ("87 D2 clock, AOMs", "87 D2 stretched, AOMs"), ("87 m = 0, near", "87 end, near")), ("far", ("87 D2 clock, EOM", "87 D2 stretched, EOM"), ("87 m = 0, far", "87 end, far")),
+                                 ("heavy", ("85 D2 stretched, AOMs",), ("85 end, near",))):
+            for key, case in (("ideal", "ideal"), ("20", "20 dB"), ("10", "10 dB"), ("many", "1e5 atoms"), ("all", "all"), ("sets", "sets")):
+                a, b = (min((both[n][case][0] for n in names if case in both.get(n, {})), default=None) for names in (eit, pulses))
+                if a and b:
+                    heavy.update({"eit_%s_%s" % (tag, key): plain(a), "pulses_%s_%s" % (tag, key): plain(b)})
+        heavy.update({"pulses_%s_ahead" % tag: "%.1f" % np.median(lead) for tag, lead in overview.leads_in_sets(root).items()})          # in one and the same apparatus
         r = next(r for r in read("37_best_scheme", "after.json")["rows"] if r["case"] == "modulators" and r["eit_us"] == 1e4)
         heavy.update(then_before=two_figures(r["n"][0]), then_after=plain(r["n"][r["times_us"].index(200.0)]))
     return dict(heavy, best_tone="%.3f" % n["D2 tone"], best_d1="%.3f" % n["D1"])
@@ -563,8 +568,8 @@ def alike_content(root):
 
 def wave_content(root):
     """<n> from 7 to 10 ms of the clouds of chapter 14 whose whole motion is a wave function, wave_LINE_PAIR_LIGHT, and on the classical orbits of the same atoms, orbit_LINE_PAIR_LIGHT, with their errors, the number of these
-    atoms and the largest difference of the two in its standard error"""
-    from . import optimize as O
+    atoms, and the mean ratio of the two over the configurations tested, wave_ratio, with how far the farther one lies from it in its own error"""
+    from . import optimize as O, waves_and_orbits as WO
     path, v = os.path.join(places.folder(root, "14_polarization"), "results"), {}
     if not os.path.exists(os.path.join(path, "waves.json")):
         return v
@@ -572,10 +577,10 @@ def wave_content(root):
     for name, r in rows.items():
         for kind, key in (("waves", "wave"), ("orbits", "orbit")):
             n, e = (r[kind][k] for k in ("n_window", "sem_window"))
-            v["%s_%s" % (key, name.replace(", ", "_").replace(" ", "_").lower())] = "%.4f ± %.4f" % (n, e) if n < 0.0095 else "%.3f ± %.3f" % (n, e)
-    if rows:
-        v.update(wave_atoms="%d" % min(r["atoms"] for r in rows.values()),
-                 wave_off="%.1f" % max(abs(r["waves"]["n_window"] - r["orbits"]["n_window"]) / np.hypot(r["waves"]["sem_window"], r["orbits"]["sem_window"]) for r in rows.values()))
+            v["%s_%s" % (key, name.replace(", ", "_").replace(" ", "_").lower())] = "%.4f ± %.4f" % (n, e) if n < 0.02 or e < 0.00095 else "%.3f ± %.3f" % (n, e)
+    if rows and all("ratio" in r for r in rows.values()):
+        mean, error, far = WO.together(rows.values())
+        v.update(wave_atoms="%d" % max(r["atoms"] for r in rows.values()), wave_fewer="%d" % min(r["atoms"] for r in rows.values()), wave_ratio="%.2f ± %.2f" % (mean, error), wave_far="%.1f" % far, wave_percent="%.0f" % (100 * error))
     return v
 
 
@@ -690,7 +695,7 @@ def design_content(root):
     return {}, values
 
 
-FAIR_KEYS = {"87 D2 clock, EOM": "ec", "87 D2 stretched, EOM": "es", "87 D2 clock, AOMs": "ac", "87 D2 stretched, AOMs": "as", "85 D2 stretched, AOMs": "hs", "87 D2 clock, EOM, 99 MHz": "e99"}
+FAIR_KEYS = {"87 D2 clock, EOM": "cn", "87 D2 stretched, EOM": "sn", "87 D2 clock, AOMs": "ac", "87 D2 stretched, AOMs": "as", "85 D2 stretched, AOMs": "hs"}
 FAIR_CASES = {"ideal": "ideal", "20 dB": "dB20", "10 dB": "dB10", "R 0.25": "R25", "R 0.15": "R15", "LP02 1 percent": "lp1", "LP02 3 percent": "lp3", "10 mG": "g10", "1e4 atoms": "a4", "1e5 atoms": "a5", "100 uK": "cold", "all": "all"}
 
 
@@ -705,17 +710,29 @@ def fair_content(root):
         out.update({"fair_%s_%s" % (FAIR_CASES[case], FAIR_KEYS[name]): two(r["n_window"]) for case, r in rows.items() if case in FAIR_CASES})
     now = overview.fair_rows(root).get(overview.NOW_PARTS, {}).get("ideal")          # the design to build now with its light optimized: the atoms at the start that end in n = 0, and those lost, in percent
     if now:
-        out.update(fair_held_e99="%.0f" % (100 * now["P0"] * (1 - now["lost_10ms"])), fair_lost_e99="%.0f" % (100 * now["lost_10ms"]))
+        out.update(fair_held_cn="%.0f" % (100 * now["P0"] * (1 - now["lost_10ms"])), fair_lost_cn="%.0f" % (100 * now["lost_10ms"]))
+    for name, key in ((overview.NOW_PARTS, "cn"), (overview.NOW_STRETCHED, "sn")):          # G and MHz, the field and the drive of the AOM in pure light
+        r = overview.fair_rows(root).get(name, {}).get("ideal")
+        if r:
+            out.update({"fair_field_" + key: "%.*f" % (1 if abs(r["y"][5]) < 10 else 0, abs(r["y"][5])), "fair_drive_" + key: "%.0f" % (-0.5 * r["y"][4])})
+    aom = [-0.5 * r["y"][4] for r in O.load(os.path.dirname(there("24_tolerances", "optimized.json")), "optimized.json")["clouds"].get("87 D2 clock, EOM", {}).values()] if os.path.exists(there("24_tolerances", "optimized.json")) else []
+    out.update(dict(fair_aom_from="%.0f" % np.quantile(aom, 0.16), fair_aom_to="%.0f" % np.quantile(aom, 0.84)) if aom else {})          # MHz, the best drive of the clock pair over the apparatus that are not measured
+    steady = [overview.fair_rows(root).get(overview.NOW_STRETCHED, {}).get(k) for k in ("ideal", "20 dB", "10 dB", "R 0.25", "LP02 1 percent", "10 mG")]          # one condition of the light or of the field at a time
+    out.update({"fair_worst_sn": two(max(r["n_window"] for r in steady))} if all(steady) else {})
+    if os.path.exists(there("24_tolerances", "now.json")):          # the stretched pair with the drive of the AOM that suits the clock pair
+        out["fair_same_aom"] = two(next(r["n_window"] for r in O.load(os.path.dirname(there("24_tolerances", "now.json")), "now.json")["rows"] if r["extinction_dB"] is None))
+    for name, (gain, error) in overview.shield_gain(root).items():          # percent, how much lower <n> is over the apparatus in a field that repeats
+        if name in FAIR_KEYS:
+            out.update({"fair_gain_" + FAIR_KEYS[name]: "%.0f" % (100 * gain), "fair_gain_%s_error" % FAIR_KEYS[name]: "%.0f" % max(1, 100 * error)})
     dense = [rows["1e5 atoms"]["n_window"] for name, rows in overview.fair_rows(root).items() if "1e5 atoms" in rows]
     out.update({"fair_least_a5": two(min(dense))} if dense else {})          # the coldest configuration of the D2 line in a cloud of 1e5 atoms
     if os.path.exists(there("24_tolerances", "optimized.json")):
         for name, rows in O.load(os.path.dirname(there("24_tolerances", "optimized.json")), "optimized.json")["clouds"].items():
+            if name not in FAIR_KEYS:                              # the configurations with a given AOM
+                continue
             n = np.array([r["n_window"] for r in rows.values()])
             out.update({"fair_%s_%s" % (k, FAIR_KEYS[name]): two(np.quantile(n, q)) for k, q in (("median", 0.5), ("from", 0.16), ("to", 0.84))})
             out["fair_ground_" + FAIR_KEYS[name]] = "%.0f" % (100 * np.median([r["P0"] for r in rows.values()]))
-            if name == "87 D2 clock, EOM":                         # MHz, the best drive of the AOM that the returned beam passes twice
-                aom = [-0.5 * r["y"][4] for r in rows.values()]
-                out.update(fair_aom_from="%.0f" % np.quantile(aom, 0.16), fair_aom_to="%.0f" % np.quantile(aom, 0.84))
     if os.path.exists(there("33_aom_light", "vapors.json")):
         light = O.load(os.path.dirname(there("33_aom_light", "vapors.json")), "vapors.json")
         for iso, cases in (("85", overview.heavy_rows(root)), ("87", {case: q["rows"] for case, q in light.get("87", {}).items()})):
@@ -746,11 +763,10 @@ def uses_content(root):
     shot = 1 / (2 * np.pi * 1e6 * C.GROUND_HFS_MHZ * 0.05 * 100)          # two pulses 50 ms apart, 1e4 atoms
     circular = [r["n_window"] for r in read("39_circular_lattice", "clouds")["rows"] if r["light"] == "EOM" and r["circular"] == 1 and r["extinction_dB"] is None]
     even = next(c["n_window"] for c in read("34_cooling_channels", "wide")["87"]["clouds"] if (c["line"], c["light"]) == ("D1", "uniform"))          # in cooling light as strong at every distance from the axis
-    crowded = {"use_circle_%s" % key: plain(r["n_window"]) for r in read("39_circular_lattice", "stretched")["circular"]["-1"]["D1 stretched, EOM"]["rows"] for key, k in (("few", 1.4), ("many", 14.0)) if r["partners"] == k}
     circled, freed = (next(r["n_window"] for r in read("39_circular_lattice", "stretched")["circular"]["-1"]["D1 stretched, " + light]["rows"] if r["extinction_dB"] is None and not r["partners"]) for light in ("EOM", "AOMs"))
     top = max(read("39_circular_lattice", "deep")["rows"], key=lambda r: r["power_W"])          # the deepest lattice, in circular and in linear light
     below = next(r["n_window"] for r in read("28_lattice_map", "equal")["rows"] if r["name"] == "D2 clock, EOM" and r["wavelength_nm"] == 1064.0 and r["power_W"] == top["power_W"])
-    return dict(circular_eom=plain(min(circular)), circular_deep=plain(top["n_window"]), circular_deep_lin=plain(below), circular_deep_W="%g" % top["power_W"], use_wide=plain(even), use_circle_d1=plain(circled), use_circle_free=plain(freed), **crowded, use_shift=plain(abs(1e3 * read("39_circular_lattice", "shifts")["others_kHz"]["clock"]["0"])), use_home="%.0f" % (100 * own["home"]), use_t_linear="%.2f" % ms("linear"), use_zero="%.2f" % s["zero_G"], use_t_still="%.0f" % ms("circular, still field"), use_t_1mG="%.0f" % ms("gradient 1 mG"), use_t_held=plain(h["free_space_ms"]), use_t_long=plain(h["long_ms"]), use_free_gradient=plain(float(np.mean(h["gradient"]["free space"]))), use_bear_stretched="%.0f" % h["schemes"]["D2 stretched, EOM"]["twice_mG"], use_bear_end="%.0f" % h["schemes"]["end"]["twice_mG"], use_t_best="%.0f" % ms("lower field, gradient 0 mG"), use_lower="%.0f" % abs(1e3 * s["lower_G"]), use_T_low="%.0f" % (1e3 * r["cases"]["cooled, lowered"]["T_uK"]),
+    return dict(circular_eom=plain(min(circular)), circular_deep=plain(top["n_window"]), circular_deep_lin=plain(below), circular_deep_W="%g" % top["power_W"], use_wide=plain(even), use_circle_d1=plain(circled), use_circle_free=plain(freed), use_shift=plain(abs(1e3 * read("39_circular_lattice", "shifts")["others_kHz"]["clock"]["0"])), use_home="%.0f" % (100 * own["home"]), use_t_linear="%.2f" % ms("linear"), use_zero="%.2f" % s["zero_G"], use_t_still="%.0f" % ms("circular, still field"), use_t_1mG="%.0f" % ms("gradient 1 mG"), use_t_held=plain(h["free_space_ms"]), use_t_long=plain(h["long_ms"]), use_free_gradient=plain(float(np.mean(h["gradient"]["free space"]))), use_bear_stretched="%.0f" % h["schemes"]["D2 stretched, EOM"]["twice_mG"], use_bear_end="%.0f" % h["schemes"]["end"]["twice_mG"], use_t_best="%.0f" % ms("lower field, gradient 0 mG"), use_lower="%.0f" % abs(1e3 * s["lower_G"]), use_T_low="%.0f" % (1e3 * r["cases"]["cooled, lowered"]["T_uK"]),
                 use_moved="%.0f" % (100 * np.interp(20.0, r["taus_us"], r["cases"]["cooled, lowered"]["transferred"])), use_noise="%.0f" % abs(n["rows"][0]["intensity_dB"]), use_ryd_loaded=plain(y["coherence"]["as loaded, lowered"]["fall_us"]),
                 use_ryd_low=plain(y["coherence"]["cooled, lowered"]["fall_us"]), use_clock=sci(shot, 1))
 
@@ -1131,7 +1147,7 @@ def root_content(root):
     return out
 
 
-OFFERED = ("eq_", "oc_", "lat_", "wave_", "orbit_", "free_", "fair_", "vapor_")           # the values of chapters 14, 28 and 32 for every scheme, of which the pages quote a few
+OFFERED = ("eq_", "oc_", "lat_", "wave_", "orbit_", "free_", "fair_", "vapor_", "eit_", "pulses_")           # the values of chapters 14, 24, 28 and 32 for every scheme, of which the pages quote a few
 
 
 def root_missing(root):

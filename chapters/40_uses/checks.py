@@ -31,6 +31,7 @@ spread = np.std(counts / (1 - counts))
 report("the counting error of <n> is that of Eq. (A40.4)", abs(spread / (np.sqrt(n / (1 + n) * (1 - n / (1 + n)) / N) * (1 + n) ** 2) - 1) < 0.05, "%.2e" % spread)
 ratio = [a / c for a, c in zip(d["rydberg"]["c6_GHz_um6"], d["rydberg"]["fit_GHz_um6"])]
 report("C6 of nS agrees with the published fit", max(abs(q - 1) for q in ratio) < 0.03, "ratios from %.3f to %.3f" % (min(ratio), max(ratio)))
+report("the polarizability of 29S is that of the literature, 1.14 MHz / (V/cm)^2 in reference 6 of the README", abs(d["rydberg"]["polarizability_29"] / 1.14 - 1) < 0.1, "%.2f MHz / (V/cm)^2" % d["rydberg"]["polarizability_29"])
 report("C6 does not change with a finer grid", abs(RY.overlap(60, "S1/2", 60, "P3/2", 0.005) / RY.overlap(60, "S1/2", 60, "P3/2") - 1) < 1e-3, "%.1f a0" % RY.overlap(60, "S1/2", 60, "P3/2"))
 chapter.refinement(plots.HERE, plots.page_content())
 finish()

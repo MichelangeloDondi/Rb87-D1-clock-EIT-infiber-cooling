@@ -154,7 +154,7 @@ def rydberg():
     sys.path.insert(0, os.path.join(OTHERS, "23_density"))
     spec.loader.exec_module(m)
     one = float(m.depth_per_atom("D2 tone"))
-    O.save(RESULTS, "rydberg.json", dict(times_us=t.tolist(), coherence=coherence, levels=levels, c6_GHz_um6=c6, fit_GHz_um6=[RY.published_fit(n) for n in levels], radius_um=radius, width_MHz=width_MHz, depth_per_atom=one))
+    O.save(RESULTS, "rydberg.json", dict(times_us=t.tolist(), coherence=coherence, levels=levels, c6_GHz_um6=c6, fit_GHz_um6=[RY.published_fit(n) for n in levels], polarizability=[RY.polarizability(n) for n in levels], polarizability_29=RY.polarizability(29), radius_um=radius, width_MHz=width_MHz, depth_per_atom=one))
     print({n: round(q["fall_us"], 1) for n, q in coherence.items()}, dict(zip(levels, np.round(radius, 1).tolist())), "optical depth of one atom %.3g" % one, flush=True)
 
 

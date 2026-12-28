@@ -18,7 +18,7 @@ from core import curves, figures, optimize as O, pages, sequence as S, style, tr
 import run                                                         # noqa: E402
 
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
-FILES = ("settling", "tuning", "one_laser", "second_laser", "trains", "pumped")
+FILES = ("settling", "tuning", "one_laser", "second_laser", "near", "trains", "pumped")
 WINE = style.OKABE_ITO["reddish_purple"]
 COLORS = {"trap and molasses light": style.OKABE_ITO["vermilion"], "upper lattice beam": style.COLOR["lattice"] if "lattice" in style.COLOR else "#8B0000", "lower lattice beam": style.COLOR["lattice"] if "lattice" in style.COLOR else "#8B0000",
           "lattice frequency difference": style.COLOR["lattice"] if "lattice" in style.COLOR else "#8B0000", "field along the fiber": style.INK, "cooling light": style.COLOR["control"], "first drive of the EOM": style.COLOR["probe"],
@@ -164,6 +164,12 @@ ONE = {(1, 0.5): ("one laser, half returned", style.OKABE_ITO["vermilion"], "o",
 READS = (("two", "one line in each beam", style.OKABE_ITO["blue"], "s"), ("one 0.5", "one laser, half returned", style.OKABE_ITO["vermilion"], "o"), ("one 0.1", "one laser, a tenth returned", style.OKABE_ITO["bluish_green"], "D"), ("still", "drive at a fixed frequency", style.MUTED, "x"))
 
 
+def halfway(d):
+    """the rows of near.json with the light halfway between the two ground levels"""
+    rows = d.get("near", dict(rows=[]))["rows"]
+    return [r for r in rows if r["below_GHz"] == max(q["below_GHz"] for q in rows)]
+
+
 def one_laser_figure(d):
     """the cooling laser below the line as Raman light: (a) the photons of a pulse, (b) its strength against the position of the mirror, (c) the reading of the cooled clouds and (d) the cooling by its pulses"""
     from core import one_laser as OL
@@ -199,15 +205,18 @@ def one_laser_figure(d):
         for r in q["pulses"]:
             if (r["name"], r["extinction_dB"]) == (name, dB):
                 dx.errorbar([r["n_window"]], [y], xerr=[r["sem_window"]], ls="none", marker=ONE[1, r["R"]][2], ms=4.8, color=ONE[1, r["R"]][1], elinewidth=0.9, zorder=3)
+        for r in halfway(d):
+            if (r["scheme"], r["extinction_dB"]) == (name, dB):
+                dx.errorbar([r["n_window"]], [y], xerr=[r["sem_window"]], ls="none", marker="^", ms=4.8, color=WINE, elinewidth=0.9, zorder=3)
     dx.set(xscale="log", ylim=(-0.5, len(cases) - 0.5), xlabel="⟨n⟩ after cooling by pulses", ylabel="sublevel and purity")
     dx.set_yticks(range(len(cases))[::-1], [c[2] for c in cases])
     dx.tick_params(axis="y", length=0)
     line = style.plt.Line2D
-    fig.legend([line([], [], color=c, ls=ls, marker=m, ms=4.8, lw=1.4) for _, c, m, ls in ONE.values()] + [line([], [], color=style.MUTED, ls="none", marker="x", ms=4.8, mew=1.4)], [v[0] for v in ONE.values()] + [READS[3][1]], loc="upper center", ncol=4, frameon=False, fontsize=style.TEXT_MIN_PT,
+    fig.legend([line([], [], color=c, ls=ls, marker=m, ms=4.8, lw=1.4) for _, c, m, ls in ONE.values()] + [line([], [], color=style.MUTED, ls="none", marker="x", ms=4.8, mew=1.4), line([], [], color=WINE, ls="none", marker="^", ms=4.8)], [v[0] for v in ONE.values()] + [READS[3][1], "one laser through AOMs"], loc="upper center", ncol=3, frameon=False, fontsize=style.TEXT_MIN_PT,
                columnspacing=1.6)
     for a, letter in zip((ax, bx, cx, dx), "abcd"):
         style.panel(a, letter, x=0.0, y=1.03)
-    figures.save(fig, IMAGES, "fig6_one_laser", path("one_laser"))
+    figures.save(fig, IMAGES, "fig6_one_laser", path("one_laser", "near"))
 
 
 def pulses_figure(d):
@@ -307,9 +316,15 @@ def page_values(d):
         eit = {r["extinction_dB"]: r["n_window"] for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["name"] == "D2 clock, EOM"}
         train = {(r["power_mW"], r["level"]): r for r in d["trains"]["rows"]}
         here = next(r for r in q["distance"] if r["below_GHz"] == q["below_GHz"])
-        v.update(far_GHz="%g" % q["below_GHz"], far_other="%.2f" % (100 * here["other"]), far_shift="%.2f" % abs(q["shift"]), far_shift_circular="%.1f" % q["polarization"]["shift_alike"][-1], far_uW="%.0f" % (10 * round(q["power_uW"] / 10)),
+        v.update(far_GHz="%g" % q["below_GHz"], far_other="%.2f" % (100 * here["other"]), far_shift="%.2f" % abs(q["shift"]), far_shift_circular="%.1f" % q["polarization"]["shift_alike"][-1], far_uW="%.0f" % (10 * round(q["power_uW"] / 10)), **{"cool_mW_%d" % dB: "%.2f" % (1e-3 * q["power_uW"] * row[dB]["x"][2] / 60.0) for dB in (20, 10)},          # the power for the pulse of the measurement, of 60 kHz, and for those that cool
                  vector="%.0f" % (100 * run.LATTICE_LIGHT["vector"]), train_1064="%.0f" % (100 * train[100.0, 1]["counted"][-1]), train_ms_780="%.1f" % (8 * train[0.0, 1]["cycle_ms"]), far_pulse=clock(x[1]), far_pump=clock(x[3]),
                  far_20=two(row[20.0]["n_window"]), far_10=two(row[10.0]["n_window"]), far_pure=two(row[None]["n_window"]), far_eit_20=two(eit[20.0]), far_eit_10=two(eit[10.0]), formula_gap="%.2f" % formula_gap())
+    if "near" in d:
+        rows = halfway(d)
+        v.update({"near_%s_%s" % ("end" if r["scheme"] == "end" else "zero", "pure" if r["extinction_dB"] is None else "%g" % r["extinction_dB"]): two(r["n_window"]) for r in rows})
+        v.update(near_GHz="%.1f" % rows[0]["below_GHz"], near_photons_low="%.2g" % min(r["pulse_photons"] for r in rows), near_photons_high="%.2g" % max(r["pulse_photons"] for r in rows), near_uW="%.1f" % max(r["power_uW"] for r in rows))
+        both = {r["extinction_dB"]: r["n_window"] for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["name"] == "D2 stretched, AOMs"}
+        v.update(near_eit_pure=two(both[None]), near_eit_10=two(both[10.0]))
     if "tuning" in d:
         q = d["tuning"]
         v.update(tuning_runs="%d" % (2 * q["points"]), counted="%.0f" % (10 * round(0.1 * q["atoms"] * (0.94 * q["designs"]["D2 tone"]["exact"] / (1 + q["designs"]["D2 tone"]["exact"]) + 0.006))), laboratories="%d" % len(q["designs"]["D2 tone"]["runs"]["3"]), atoms_run="10⁴")

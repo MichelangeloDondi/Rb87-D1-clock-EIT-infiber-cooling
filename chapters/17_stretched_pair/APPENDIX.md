@@ -58,7 +58,7 @@ At 0.25 W the atoms are lost faster, <!--v:lost_D2_0.25W-->10.3<!--/v--> percent
 
 ## E. Impure light with settings of its own
 
-The searches use the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate) at two phases of the ellipse. They start from the settings of pure light and from the best ones of the other extinction ratios. For the stretched pair the weak line is searched as well. The returned fraction stays at 0.5, and f_A of this pair at −400 MHz. [Chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) continues these searches for every configuration, and ⟨n⟩ ends up to <!--v:own_further-->19<!--/v--> percent lower there.
+The searches use the estimate of [chapter 32](../32_free_tones/APPENDIX.md#a-the-estimate) at two phases of the ellipse. They start from the settings of pure light and from the best ones of the other extinction ratios. For the stretched pair the weak line is searched as well. The returned fraction stays at 0.5, and f_A of this pair at −400 MHz. [Chapter 14](../14_polarization/README.md#every-configuration-optimized-alike) continues these searches for every configuration, and ⟨n⟩ ends up to <!--v:own_further-->24<!--/v--> percent lower there.
 
 *__Table 17.2. The settings optimized for each extinction ratio__ on the D2 line, with the clouds at these settings. The second drive makes the weak line of the stretched pair and the F = 1 pump of the clock pair.*
 

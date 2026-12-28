@@ -26,16 +26,26 @@ report("at an antinode the two pairs give 1 + exp(-2 k^2 z0^2) on the carrier an
        "%.4f and %.4f against %.4f and %.4f" % (m[0, 0], m[0, 1], *want))
 
 
-def beaten(z, phase, beta=2.405, steps=256):
-    """the part at the frequency of the modulator of the vector light shift of a lattice whose beam from below carries modulated light with the crossed polarization, from the fields themselves (z in units of 1/k)"""
-    t = 2 * np.pi * np.arange(steps) / steps
-    x, y = 2 * np.cos(z), np.exp(1j * (z + phase + beta * np.sin(t)))
-    return 2 * np.mean(np.imag(np.conj(x) * y) * np.sin(t))
+def beaten(z, ratio, turned=0.0, beta=0.42, steps=256):
+    """the part at the frequency of the modulator of the vector light shift, over that by one circular beam, of a lattice whose beam from below passes the modulator and is elliptical, from the fields themselves (z in units of 1/k, from
+    the maximum of the intensity)"""
+    t, b = 2 * np.pi * np.arange(steps) / steps, np.radians(turned)
+    one = np.array([np.cos(b) - 1j * ratio * np.sin(b), np.sin(b) + 1j * ratio * np.cos(b)])
+    z = z - 0.5 * np.angle(one[0])
+    up, down = np.exp(1j * (z + beta * np.sin(t))), np.exp(-1j * z)
+    x, y = one[0] * up + down, one[1] * up
+    return 2 * np.mean(2 * np.imag(np.conj(x) * y) * np.sin(t))
 
 
 from scipy.special import jv                                  # noqa: E402
-gaps = [abs(beaten(z, f) - 2 * jv(1, 2.405) * (np.cos(f) + np.cos(2 * z + f))) for z in (0.0, 0.3, 1.1) for f in (0.0, 0.6, np.pi / 2)]
-report("the fields of a modulated lattice beam beat with the strength of Eq. (45.4) within 1e-9", max(gaps) < 1e-9, "%.0e" % max(gaps))
+gaps = []
+for ratio, turned in ((0.34, 0.0), (0.34, 10.0), (0.0, 20.0), (0.0, 0.0)):
+    _, cross, phase, _ = L.ellipse(ratio, 0.42, turned)
+    gaps += [abs(beaten(z, ratio, turned) - 4 * cross * jv(1, 0.42) * np.cos(2 * z + np.radians(phase))) for z in (0.0, 0.3, 1.1)]
+report("the fields of a modulated and elliptical lattice beam beat with the strength of Eq. (A45.6) within 1e-9", max(gaps) < 1e-9, "%.0e" % max(gaps))
+m, e = np.abs(L.arm(1.0, 10)["raman"]), 2 * L.lamb_dicke()
+report("in the ellipse the carrier is absent and the first sideband has twice the strength of a line of the crossed part, 4 k z0 exp(-2 k^2 z0^2), within two percent", m[0, 0] < 1e-9 and abs(m[0, 1] / (2 * e * np.exp(-e ** 2 / 2)) - 1) < 0.02,
+       "%.0e and %.4f against %.4f" % (m[0, 0], m[0, 1], 2 * e * np.exp(-e ** 2 / 2)))
 
 
 def place_nm(F, mF, angle):
@@ -53,8 +63,19 @@ def place_nm(F, mF, angle):
 
 
 apart = [abs(place_nm(1, -1, a) - place_nm(2, -2, a)) for a in (30.0, 45.0)]
-report("the whole Hamiltonian places |1,-1> and |2,-2> as far apart as Eq. (45.3) within three percent", max(abs(x / L.displacement_nm(a) - 1) for x, a in zip(apart, (30.0, 45.0))) < 0.03,
+report("the whole Hamiltonian places |1,-1> and |2,-2> as far apart as Eq. (45.4) within three percent", max(abs(x / L.displacement_nm(a) - 1) for x, a in zip(apart, (30.0, 45.0))) < 0.03,
        "%s nm against %s nm" % (np.round(apart, 3).tolist(), [round(L.displacement_nm(a), 3) for a in (30.0, 45.0)]))
+
+
+q = run.across_fiber(0.8)
+report("the ground level with its hyperfine structure gives the elements of Eq. (A45.7) and the shift of Eq. (A45.8) within five percent", max(abs(q["to_22"] / (np.sqrt(3) / 2) - 1), abs(q["to_10"] * 2 * np.sqrt(2) - 1), abs(q["whole_kHz"] / q["formula_kHz"] - 1)) < 0.05,
+       "%.4f, %.4f and %.2f kHz against %.2f kHz" % (q["to_22"], q["to_10"], q["whole_kHz"], q["formula_kHz"]))
+
+
+if "moving" in d:
+    q = d["moving"]
+    far = [(x, n) for x, n in zip(q["apart_MHz"], q["n"]) if x > 20.0]
+    report("the heating by a pattern that moves fast is that of a driven oscillator, Eq. (A45.10), within five percent", max(abs(n / run.driven(x) - 1) for x, n in far) < 0.05, "%.2e and %.2e at %.0f MHz" % (far[0][1], run.driven(far[0][0]), far[0][0]))
 
 
 def swept(rabi_kHz, us, first=300.0, last=-300.0):

@@ -1,5 +1,5 @@
 """Test of the programs at the top of the repository (docs/TESTING.md): minimal.py gives the stationary <n> of chapter 1, simulate.py gives <n> of chapter 14 with few atoms and prints the
-tones of its light, and docs/sources.json, which sources.py reads, holds every computed number of the pages with a file and a command that exist."""
+tones of its light and what the laboratory sets, and docs/sources.json, which sources.py reads, holds every computed number of the pages with a file and a command that exist."""
 import json
 import os
 import re
@@ -31,6 +31,8 @@ report("simulate.py gives <n> of the stretched pair of chapter 14 with 56 atoms"
 text = said("simulate.py", "--tones")
 tones = re.findall(r"^(\S.*?) +([+-][\d.]+) +([\d.e+-]+) +sigma[+-] +(?:forward|backward)$", text, re.M)
 report("simulate.py prints the tones of its light", len(tones) >= 5, ", ".join(t[0].strip() for t in tones) or text)
+drives = re.findall(r"(first|second) drive of the EOM +([\d.]+) MHz, modulation index ([\d.]+)", text)
+report("simulate.py prints what the laboratory sets", len(drives) == 2 and all(6000 < float(f) < 7700 and 0 < float(b) < 1 for _, f, b in drives), ", ".join("%s drive %s MHz, index %s" % d for d in drives) or text)
 
 import sources as trace                                                 # noqa: E402
 with open(trace.LIST, encoding="utf-8") as f:

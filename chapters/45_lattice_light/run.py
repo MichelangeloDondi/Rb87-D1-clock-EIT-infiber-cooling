@@ -3,12 +3,18 @@
     python run.py theory     results/theory.json    the ratio of the vector to the scalar light shift, the Rabi frequency against the power, the sidebands of the sites and their displacement against the angle of the polarizations
     python run.py sweeps     results/sweeps.json    the share of the atoms of n = 0, 1 and 2 that one sweep over the red sidebands moves to F = 2, against the power of the second beam in its resonant line
     python run.py errors     results/errors.json    the same for n = 1 and one power with an error of the frequency, for three initial temperatures, and with another shape of the pulse
+    python run.py elliptical results/elliptical.json the same for n = 1 and one power in elliptical lattice light, whose circular part shifts the two sublevels against each other
+    python run.py felt       results/felt.json      the estimate of ⟨n⟩ of both pairs of the D2 line with the light of one EOM held while the lattice light gets a circular part
+    python run.py alone      results/alone.json     the same on |1,-1> -> |1,0> in a field across the fiber, for which AOMs alone make the second beam, and what the pump that counts the atoms does in impure light
     python run.py spectrum   results/spectrum.json  the share of the atoms of each axial level that a pulse of a fixed frequency moves
     python run.py cooling    results/cooling.json   <n> of moving clouds that sweeps on |1,0> -> |2,0> and linearly polarized pumping light cool, for several powers and purities
     python run.py heated     results/heated.json    what a lattice that heats the atoms adds to <n> of these clouds and to that of EIT cooling, from the estimates
     python run.py microwave  results/microwave.json the share of the atoms of n = 0, 1 and 2 that one sweep of a microwave moves in a lattice whose polarizations stand at 45 degrees
     python run.py turned     results/turned.json    EIT cooling in such lattices against the angle
-    python run.py modulator  results/modulator.json the share of the atoms of n = 1 that one sweep moves with the modulator in the second beam, and with the modulator in a lattice beam against the phase between its polarizations
+    python run.py modulator  results/modulator.json the share of the atoms of n = 1 that one sweep moves with the modulator in the second beam, for two modulation indices, and the lines of the modulated beam
+    python run.py arm        results/arm.json      the same with the modulator in a lattice beam, whose light is elliptical, against the ellipse and against the index, and with a carrier that an imperfect modulation leaves
+    python run.py searched   results/searched.json the estimate of ⟨n⟩ of both pairs of the D2 line in this elliptical light, with the light of one EOM held and with every setting searched again
+    python run.py moving     results/moving.json    <n> of an atom in the ground level after 10 ms in the pattern that the second beam forms with the lattice beam from above, against the difference of their frequencies
     python run.py limits     results/limits.json    the uncertainty of the share of the excited atoms against the number of atoms, beside that of the train of chapter 35
     python run.py route      results/route.json     the share of the atoms of n = 1 from an atom of two levels on classical orbits, for VALIDATION
     python run.py headline   results/headline.json  the lowest <n> of the cooling, for the first page
@@ -60,25 +66,40 @@ def theory():
 # one sweep ------------------------------------------------------------------------------------------------------------------------------------------------------------
 def sweep(job, radii):
     """the share of the atoms of an axial level that a pulse moves from |1,-1> to the other level, with the model at a number of radii across the core"""
-    kind, strength, us, level, first, last, start, shape = job
-    if kind.startswith("locked"):                                  # the phase between the two polarizations of the lattice beam follows the name
-        L.use(L.locked, phase_deg=float(kind.split()[1]))
-    else:
-        L.use(L.microwave if kind == "microwave" else L.light)
-    rabi, other = (strength, (2, -2)) if kind == "microwave" else (L.rabi_kHz(strength), (2, -1))
-    pulse = L.Sweep(first, rabi, us, last, edge=EDGE) if shape == "constant" else RC.Pulse(first, rabi, us, last)
+    kind, strength, us, level, first, last, start, shape = job[:8]
+    L.use(L.microwave if kind == "microwave" else L.light)
+    rabi, other = (strength, (2, -2)) if kind == "microwave" else (L.rabi_kHz(strength) / np.sqrt(6), (1, 0)) if kind == "zeeman" else (L.rabi_kHz(strength), (2, -1))
+    moved = dict(steady_kHz=-moved_kHz(float(kind.split()[1])), follow=CENTER) if kind.startswith("circular") else {}
+    pulse = L.Sweep(first, rabi, us, last, edge=EDGE, **moved) if shape == "constant" else RC.Pulse(first, rabi, us, last)
     cld = EN.cloud(COUNTED, "chapter 45", 16, start)
     core = RC.Core(FIELD_G, [RC.Pump(2, 3, -25.0, 1, -1, 12.0)], [pulse], home=(1, -1), other=other, levels=max(8, level + 5), nodes=radii)
-    up = RC.follow(core, [("pulse", 0)], SH.Atoms(cld, level), [RC.clocked(us)], 45 + level)["upper"][0]
+    r = RC.follow(core, [("pulse", 0)], SH.Atoms(cld, level), [RC.clocked(us)], 45 + level, state=waited(cld, level, *job[8:]))
+    up = 1 - r["home"] if kind == "zeeman" else r["upper"][0]     # |1,0> is a sublevel of F = 1 as well
     w, ok = cld.weights[cld.atom] / cld.counts[cld.atom], np.isfinite(up)
     return float(np.where(ok, up, 0) @ w / (ok @ w))
 
 
+def shared():
+    """(k, parts) of FARM_PART = k/parts: a process that computes every parts-th job of a stage alone, stores it in units/ and writes no results"""
+    return tuple(int(v) for v in os.environ.get(keep.PART, "0/1").split("/"))
+
+
+LATER_US = 74.0                                                    # the orbits of a cloud are fixed, and a further sample of them starts the sweep this much later
+
+
+def waited(cld, level, later=0):
+    """the state of the atoms of a cloud on their orbits after later times LATER_US without a pulse, and None at the start"""
+    if not later:
+        return None
+    still = RC.Core(FIELD_G, [RC.Pump(2, 3, -25.0, 1, -1, 12.0)], [RC.Pulse(FIRST, 0.0, LATER_US * later)], home=(1, -1), other=(2, -1), levels=max(8, level + 5), nodes=96)
+    return RC.follow(still, [("pulse", 0)], SH.Atoms(cld, level), [RC.clocked(LATER_US * later)], 45)["state"]
+
+
 def _counted(job):
-    kind, strength, us, level, first, last, start, shape = job
+    kind, strength, us, level, first, last, start, shape, later = (*job, 0)[:9]
     radii = RADII.get(level, 128)
-    key = "%s_%g_%g_%d_%g_%s_%s_%s" % (kind.replace(" ", ""), strength, us, level, first, "fixed" if last is None else "%g" % last, start, shape)
-    return keep.unit(UNITS, key, [COUNTED, EDGE, FIELD_G, radii], lambda: sweep(job, radii))
+    key = "%s_%g_%g_%d_%g_%s_%s_%s" % (kind.replace(" ", ""), strength, us, level, first, "fixed" if last is None else "%g" % last, start, shape) + ("_%d" % later if later else "")
+    return keep.unit(UNITS, key, [COUNTED, EDGE, FIELD_G, radii] + ([LATER_US] if later else []), lambda: sweep(job, radii))
 
 
 def many(jobs):
@@ -101,6 +122,122 @@ def errors():
     for r in rows:
         print("%+3.0f kHz, %s, %s: %.5f" % (r["off_kHz"], r["start"], r["shape"], r["share"]), flush=True)
     O.save(RESULTS, "errors.json", dict(power_mW=P, length_us=us, level=1, rows=rows))
+
+
+SAMPLES = 4                                                        # of the orbits of the cloud, for the elliptical light and for the modulator in a lattice beam
+CIRCULAR, CENTER, WIDER_KHZ = (0.0, 0.1, 0.2, 0.34, 0.45, 0.57, 0.8), 0.57, 60.0          # the circular parts of the lattice light on both sides of zero, the profile of the mode for which the sweep stands on the carrier, and
+                                                                   # how much farther from the carrier a wider sweep begins, at the same rate
+
+
+def elliptical():
+    """the circular part C of the lattice light moves the line of an atom by kappa C U p(r). The sweep on the red side of n = 1 -> 0 is, with the other sign of C, that on the blue side of n = 0 -> 1"""
+    P, us = BASE
+    parts = sorted({s * c for c in CIRCULAR for s in (-1, 1)})
+    longer = us * (1 + WIDER_KHZ / (FIRST - LAST))
+    jobs = [("circular %g" % c, P, t, 1, FIRST + more, LAST, "default", "constant", k) for t, more in ((us, 0.0), (longer, WIDER_KHZ)) for k in range(SAMPLES) for c in parts]
+    part, count = shared()
+    if count > 1:
+        return many(jobs[part::count])
+    v = np.reshape(many(jobs), (2, SAMPLES, len(parts)))
+    for i, c in enumerate(parts):
+        print("circular part %+.2f, line moved by %+.0f kHz on the axis: %.4f of n = 1, with the wider sweep %.4f" % (c, moved_kHz(c), *v[:, :, i].mean(1)), flush=True)
+    strong = [0.0, 0.34, 0.57, 0.8]                                # the atoms of n = 0 that the wider sweep moves on their carrier, which the circular part brings nearer to its end
+    false = many([("circular %g" % c, P, longer, 0, FIRST + WIDER_KHZ, LAST, "default", "constant") for c in strong])
+    print("n = 0, wider sweep:", dict(zip(strong, np.round(false, 6))), flush=True)
+    O.save(RESULTS, "elliptical.json", dict(false_circular=strong, false=false, power_mW=P, length_us=us, circular=parts, axis_kHz=[moved_kHz(c) for c in parts], samples=v[0].tolist(), share=v[0].mean(0).tolist(), wider_kHz=WIDER_KHZ, wider_us=longer, wider_samples=v[1].tolist(), wider=v[1].mean(0).tolist()))
+
+
+def _felt(job):
+    name, c = job
+    config.LATTICE_CIRCULAR = c                                    # in a process of its own, since the sites of a lattice are kept
+    from core import level_rates as LR
+    r = next(r for r in O.load(folder(14), "equal.json")["rows"] if r["name"] == name and r["extinction_dB"] is None)
+    try:
+        return float(LR.Estimate(*OPT.point(name, r["y"]), count=16).mean())
+    except ValueError:                                             # two tones of the held light meet a two-photon resonance of other sublevels, which the model refuses
+        return None
+
+
+def felt():
+    jobs = [(name, c) for name in TURNED for c in (0.0, -0.1, -0.2, 0.1, 0.2)]
+    with Pool(WORKERS, maxtasksperchild=1) as pool:
+        v = pool.map(_felt, jobs, chunksize=1)
+    print(dict(zip(jobs, v)), flush=True)
+    O.save(RESULTS, "felt.json", dict(rows=[dict(name=n, circular=c, n=x) for (n, c), x in zip(jobs, v)]))
+
+
+def moved_kHz(circular):
+    """how far the circular part of the lattice light moves the line |1,-1> -> |2,-1> of an atom on the axis"""
+    from core import trap
+    return float(1e3 * L.kappa() * circular * trap.depth_MHz())
+
+
+def across_fiber(circular, B_G=3.0):
+    """the ground level 5S1/2 with its hyperfine structure in a field across the fiber, with the circular part of the lattice light along it: the elements of 2S along the fiber from |1,-1> to |2,-2> and |1,0> of the field, and how
+    far the circular part moves |1,-1> -> |2,-2>, from the whole Hamiltonian and from Eq. (A45.8)"""
+    from core import constants as C
+    m = np.array([1.5, 0.5, -0.5, -1.5])
+    up = np.diag(np.sqrt(1.5 * 2.5 - m[1:] * (m[1:] + 1)), 1)
+    I = [np.kron(v, np.eye(2)) for v in (0.5 * (up + up.T), -0.5j * (up - up.T), np.diag(m))]
+    S = [np.kron(np.eye(4), 0.5 * np.array(v)) for v in ([[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]])]
+    F = [a + b for a, b in zip(I, S)]
+    hfs, muB = C.LEVELS["5S1/2"]["A_MHz"], C.MU_B_MHZ_PER_G
+
+    def levels(c):                                                 # the field along x, the fiber along z. The circular part shifts |2,2> of the fiber by kappa c U
+        H = hfs * sum(a @ b for a, b in zip(I, S)) + 2.0 * muB * B_G * S[0] + 1e-3 * moved_kHz(c) * 2 * S[2]
+        E, V = np.linalg.eigh(H)
+        where = lambda f, k: int(np.argmin([abs(np.vdot(V[:, i], F[0] @ V[:, i]).real - k) + abs(np.vdot(V[:, i], sum(a @ a for a in F) @ V[:, i]).real - f * (f + 1)) for i in range(8)]))
+        return E, V, where
+    E, V, where = levels(0.0)
+    a, b, z = where(1, -1), where(2, -2), where(1, 0)
+    element = lambda i: float(abs(np.vdot(V[:, i], 2 * S[2] @ V[:, a])))
+    moved, _, _ = levels(circular)
+    B_C = 1e-3 * moved_kHz(circular) / muB
+    return dict(to_22=element(b), to_10=element(z), whole_kHz=float(1e3 * abs((moved[b] - moved[a]) - (E[b] - E[a]))), formula_kHz=float(1e3 * 1.5 * muB * B_C ** 2 / (2 * B_G)))
+
+
+ALONE_MW, PHOTONS = (60.0, 120.0, 240.0), 5.0                      # of the second beam from an AOM, all of it in the resonant line, and the length of the pump in photons of an atom in |1,0>
+
+
+def alone():
+    """in a field across the fiber the light of the lattice and of the second beam joins |1,-1> to |1,0>, with the strength of <1,0|g_F F_x|1,-1> = 1 / (2 sqrt 2) in place of <2,-1|2 S_z|1,-1> = sqrt(3) / 2 and thus of
+    1 / sqrt(6). The sigma- light near F = 1 -> F' = 1 of the D2 line then takes the atoms of |1,0> to F = 2, with the lattice off. Its wrong component acts on |1,-1>"""
+    P, us = BASE
+    v = many([("zeeman", W, us, 1, FIRST, LAST, "default", "constant") for W in ALONE_MW])
+    pump = [dict(extinction_dB=dB, moved=pumped(0, dB), kept=pumped(-1, dB)) for dB in (None, 30.0, 25.0, 20.0, 15.0, 10.0)]
+    for W, s in zip(ALONE_MW, v):
+        print("%.0f mW: %.4f of n = 1" % (W, s), flush=True)
+    for r in pump:
+        print("pump of %s dB: %.4f of |1,0> and %.4f of |1,-1> in F = 2" % (r["extinction_dB"], r["moved"], r["kept"]), flush=True)
+    O.save(RESULTS, "alone.json", dict(length_us=us, powers_mW=ALONE_MW, share=v, photons=PHOTONS, pump=pump))
+
+
+def pumped(m, dB, step=0.005):
+    """the share of the atoms of |1, m> that the pump brings to F = 2 while an atom of |1,0> would scatter PHOTONS photons, from the rates of its two circular components on all transitions of the D2 line from F = 1"""
+    from core import constants as C, d1, structure
+    S = d1.Structure(FIELD_G, 0.0, 0.0, "D2", "full")
+    states, excited, wrong = structure.STATES, S.excited, 0.0 if dB is None else 10 ** (-dB / 10) / (1 + 10 ** (-dB / 10))
+    top = {e: S.frequency((1, 0), e, 0.0) for e in excited}        # of the free atom in the field of the cooling, as the lattice is off
+    light = top[1, -1]
+    ends = {e: np.array([sum(abs(S.A[q][excited.index(e), i]) ** 2 for q in (-1, 0, 1)) for i in range(len(states))]) for e in excited}
+    rate = {}
+    for k in (-1, 0, 1):
+        for q, share in ((-1, 1 - wrong), (1, wrong)):
+            for F in (0, 1, 2):
+                if (F, k + q) in excited:
+                    off = light - S.frequency((1, k), (F, k + q), 0.0)
+                    rate[k, (F, k + q)] = share * abs(S.L[q][excited.index((F, k + q)), states.index((1, k))]) ** 2 / (1 + (2 * off / C.D2["gamma_MHz"]) ** 2)
+    unit = rate[0, (1, -1)] / (1 - wrong)
+    here, up = {k: float(k == m) for k in (-1, 0, 1)}, 0.0
+    for _ in range(int(PHOTONS / step)):
+        flows = [(k, e, here[k] * r / unit * step) for (k, e), r in rate.items()]
+        for k, e, f in flows:
+            w = ends[e] / ends[e].sum()
+            here[k] -= f
+            for j in here:
+                here[j] += f * w[states.index((1, j))]
+            up += f * sum(x for x, g in zip(w, states) if g[0] == 2)
+    return float(up)
 
 
 def spectrum():
@@ -197,17 +334,118 @@ def turned():
 
 
 # the modulator --------------------------------------------------------------------------------------------------------------------------------------------------------
-MODULATED_MW, INDICES, PHASES = 30.0, (1.841, 2.405), (0.0, 10.0, 20.0, 30.0, 45.0, 60.0, 75.0, 90.0)          # the modulated light in the core, the index of the strongest first sideband and that of an empty carrier
+MODULATED_MW, INDICES = 30.0, (1.841, 2.405)                       # the modulated light in the core, the index of the strongest first sideband and that of an empty carrier
 
 
 def modulator():
     from scipy.special import jv
     line = {b: float(MODULATED_MW * jv(1, b) ** 2) for b in INDICES}
-    jobs = [("light", line[b], BASE[1], 1, FIRST, LAST, "default", "constant") for b in INDICES] + [("locked %g" % f, line[INDICES[1]], BASE[1], 1, FIRST, LAST, "default", "constant") for f in PHASES]
-    v = many(jobs)
-    out = dict(modulated_mW=MODULATED_MW, length_us=BASE[1], lines={"%g" % b: [float(jv(n, b) ** 2) for n in range(4)] for b in INDICES}, second={"%g" % b: s for b, s in zip(INDICES, v)}, phases=PHASES, locked=v[len(INDICES):])
-    print("second beam %s, lattice beam %s" % (np.round(v[:len(INDICES)], 4).tolist(), np.round(out["locked"], 4).tolist()), flush=True)
+    v = many([("light", line[b], BASE[1], 1, FIRST, LAST, "default", "constant") for b in INDICES])
+    out = dict(modulated_mW=MODULATED_MW, length_us=BASE[1], lines={"%g" % b: [float(jv(n, b) ** 2) for n in range(4)] for b in INDICES}, second={"%g" % b: s for b, s in zip(INDICES, v)})
+    print("second beam %s" % np.round(v, 4).tolist(), flush=True)
     O.save(RESULTS, "modulator.json", out)
+
+
+ARM = dict(ratio=0.34, index=0.42, first=405.0, last=145.0, length_us=2600.0)          # the modulator in a lattice beam: the ratio of the axes of its ellipse, the index, and the sweep below the middle of the two sidebands (kHz)
+ELLIPSES, ARM_INDICES, CROSSED_DEG = (0.0, 0.1, 0.2, 0.34, 0.5), (0.15, 0.25, 0.42, 0.6, 0.84, 1.1), 20.0          # CROSSED_DEG: between two linear polarizations
+IMPERFECT_KHZ, TURNED_DEG = 5.0, (5.0, 10.0, 20.0)                 # the carrier of an amplitude modulation of 10 percent, and the angle between the long axis of the ellipse and the polarization of the other beam
+
+
+def arm_power_mW(ratio, index, turned=0.0):
+    """the power of the crossed part of one first sideband of the modulated lattice beam"""
+    from scipy.special import jv
+    return float(1e3 * config.TRAP_POWER_W * (L.ellipse(ratio, index, turned)[1] * jv(1, index)) ** 2)
+
+
+def _arm(job):
+    """the share of the atoms of a level that the sweep on one side of the middle moves. The sweep on the blue side of n = 0 -> 1 is the mirror image of that on the red side of n = 1 -> 0 in light of the other sense"""
+    ratio, index, turned, side, level, carrier, later = job
+
+    def compute():
+        C, _, phase, depth = L.ellipse(ratio, index, turned)
+        power = arm_power_mW(ratio, index, turned)
+        rabi = L.rabi_kHz(max(power, 1e-9))
+        L.use(L.arm, phase_deg=phase, carrier=carrier / rabi, depth=depth)
+        same = dict(steady_kHz=-moved_kHz(side * C), follow=CENTER)
+        settings = dict(home=(1, -1), other=(2, -1), levels=max(8, level + 5), nodes=RADII.get(level, 96))
+        pumps, cld = [RC.Pump(2, 3, -25.0, 1, -1, 12.0)], EN.cloud(COUNTED, "chapter 45", 16)
+        core = RC.Core(FIELD_G, pumps, [L.Sweep(ARM["first"], rabi, ARM["length_us"], ARM["last"], edge=EDGE, **same)], **settings)
+        up = RC.follow(core, [("pulse", 0)], SH.Atoms(cld, level), [RC.clocked(ARM["length_us"])], 45 + level, state=waited(cld, level, later))["upper"][0]
+        w, ok = cld.weights[cld.atom] / cld.counts[cld.atom], np.isfinite(up)
+        return float(np.where(ok, up, 0) @ w / (ok @ w))
+    return keep.unit(UNITS, "ratio_%g_%g_%g_%+d_%d_%g_%d" % (ratio, index, turned, side, level, carrier, later), [COUNTED, EDGE, FIELD_G, sorted(ARM.items()), LATER_US, RADII.get(level, 96)], compute)
+
+
+def arm():
+    a, b = ARM["ratio"], ARM["index"]
+    sides = (1, -1)
+    jobs = [(x, b, 0.0, s, 1, 0.0, 0) for x in ELLIPSES for s in sides] + [(a, i, 0.0, s, 1, 0.0, 0) for i in ARM_INDICES for s in sides] + [(a, i, 0.0, 1, 2, 0.0, 0) for i in ARM_INDICES] + [(a, b, 0.0, s, 1, 0.0, k) for k in range(SAMPLES) for s in sides]
+    jobs += [(a, b, t, s, 1, 0.0, 0) for t in TURNED_DEG for s in sides] + [(a, b, 0.0, s, 1, IMPERFECT_KHZ, 0) for s in sides] + [(0.0, b, CROSSED_DEG, 1, 1, 0.0, 0)]          # the last one: linear beams at an angle, which drive the carrier alone
+    jobs += [(a, b, t, 1, 0, 0.0, 0) for t in (0.0, *TURNED_DEG)] + [(a, b, 0.0, 1, 0, IMPERFECT_KHZ, 0)]
+    jobs = list(dict.fromkeys(jobs))
+    k, parts = shared()
+    with Pool(WORKERS) as pool:
+        got = dict(zip(jobs[k::parts], pool.map(_arm, jobs[k::parts], chunksize=1)))
+    if parts > 1:
+        return
+    names = ("ratio", "index", "turned", "side", "level", "carrier_kHz", "later")
+    rows = [dict(zip(names, j), share=v) for j, v in got.items()]
+    for r in rows:
+        print("ellipse %.2f, index %.2f, turned %4.1f, side %+d, n = %d, carrier %g kHz, sample %d: %.6f" % (*(r[k] for k in names), r["share"]), flush=True)
+    kHz = lambda ratio, index, turned=0.0: (lambda e, P: dict(carrier=float(2 * abs(np.cos(np.radians(e[2]))) * L.rabi_kHz(P)), sideband=float(2 * abs(np.sin(np.radians(e[2]))) * 2 * L.lamb_dicke(e[3]) * L.rabi_kHz(P))))(L.ellipse(ratio, index, turned), max(arm_power_mW(ratio, index, turned), 1e-12))
+    O.save(RESULTS, "arm.json", dict(ARM, circular=L.ellipse(a, b)[0], depth=L.ellipse(a, b)[3], line_mW=arm_power_mW(a, b), strengths=dict(ellipse=kHz(a, b), linear=kHz(0.0, b, CROSSED_DEG), turned={"%g" % t: kHz(a, b, t) for t in TURNED_DEG}), rows=rows))
+
+
+def _searched(job):
+    name, c, dB = job
+    config.LATTICE_CIRCULAR = c                                    # in a process of its own, since the sites of a lattice are kept
+
+    class One:                                                     # a pool of this process
+        def map(self, f, jobs, chunksize=1):
+            return [f(j) for j in jobs]
+
+    def compute():
+        rows = [r for r in O.load(folder(14), "equal.json")["rows"] if r["name"] == name and r["extinction_dB"] in (None, dB)]
+        held = OPT.mean_estimates(name, [next(r["y"] for r in rows if r["extinction_dB"] == dB)], One(), dB)[0]
+        q = OPT.search(name, [r["y"] for r in rows] + OPT.KNOWN[name], One(), dB, rounds=14, best=1)
+        return dict(held=float(held) if np.isfinite(held) else None, n=q["n"], y=q["y"])
+    return keep.unit(UNITS, "searched_%s_%g_%s" % (name.replace(", ", "_").replace(" ", "_"), c, "pure" if dB is None else "%g" % dB), [name, c, dB], compute)
+
+
+def searched():
+    c = round(L.ellipse(ARM["ratio"], 0.0)[0], 2)                      # with the drive of the modulator off
+    jobs = [(name, s * c, dB) for name in TURNED for dB in (None, 20.0, 10.0) for s in (1, 0, -1)]
+    k, parts = shared()
+    with Pool(WORKERS, maxtasksperchild=1) as pool:
+        v = pool.map(_searched, jobs[k::parts], chunksize=1)
+    if parts > 1:
+        return
+    for j, r in zip(jobs, v):
+        print("%s, circular part %+.2f, %s dB: held %s, searched %.5f" % (*j, r["held"], r["n"]), flush=True)
+    O.save(RESULTS, "searched.json", dict(circular=c, rows=[dict(name=n, circular=x, extinction_dB=dB, **r) for (n, x, dB), r in zip(jobs, v)]))
+
+
+APART_MHZ = np.unique(np.concatenate([np.geomspace(0.2, 1.2, 110), np.geomspace(1.2, 7000.0, 26), [110.0]]))          # the differences of the two frequencies
+
+
+def _moving(D):
+    return L.heated_by_beat(D, MODULATED_MW)
+
+
+def driven(D, P_mW=MODULATED_MW, wrong_dB=10.0):
+    """<n> of Eq. (A45.10): an oscillator that the force of the moving pattern begins to drive at once"""
+    from core import constants as C, trap
+    wrong, w, z0 = 10 ** (-wrong_dB / 10) / (1 + 10 ** (-wrong_dB / 10)), 2e3 * np.pi * trap.axial_frequency_kHz(), L.lamb_dicke() * config.TRAP_WAVELENGTH_NM * 1e-9 / (2 * np.pi)
+    U = 1e6 * C.H * trap.depth_MHz() / 4
+    F = 4 * (2 * np.pi / (config.TRAP_WAVELENGTH_NM * 1e-9)) * U * np.sqrt(1e-3 * P_mW * wrong / config.TRAP_POWER_W)
+    return float((F / (2 * C.MASS * 2e6 * np.pi * D * w * z0)) ** 2)
+
+
+def moving():
+    with Pool(WORKERS) as pool:
+        n = pool.map(_moving, APART_MHZ.tolist(), chunksize=1)
+    O.save(RESULTS, "moving.json", dict(apart_MHz=APART_MHZ.tolist(), n=n, power_mW=MODULATED_MW, wrong_dB=10.0, time_us=1e4, from_above=float(L.heated_by_beat(2.1, 120.0))))
+    print("110 MHz: %.1e, largest %.2f at %.3f MHz, 120 mW at 2.1 MHz: %.1e" % (n[int(np.argmin(abs(APART_MHZ - 110.0)))], max(n), APART_MHZ[int(np.argmax(n))], L.heated_by_beat(2.1, 120.0)), flush=True)
 
 
 # what a number of atoms can state ---------------------------------------------------------------------------------------------------------------------------------
@@ -242,11 +480,11 @@ def _routed(job):
     """the share of the atoms of n = 1 that a sweep moves to n = 0 of the other level: an atom of two levels on a classical orbit in the depth U J_0^2, with nothing of the program above but the starting points of its cloud"""
     from scipy.special import j0, j1
     from core import constants as C, trap
-    P, us, dt = job
+    P, us, dt, first, last, shift, part = (*job, FIRST, LAST, 0.0, 1.0) if len(job) == 3 else job          # shift: of the line of an atom on the axis by elliptical lattice light (kHz). part: the depth of the interference that the modulation leaves
     cld = EN.cloud(COUNTED, "chapter 45", 16)
     pos, vel = (v if v.shape[0] == 2 else v.T for v in (np.array(cld.pos, float), np.array(cld.vel, float)))          # um and um/us
     w, k, per_uK = cld.weights[cld.atom] / cld.counts[cld.atom], trap.U01 / trap.core_radius_um(), 1e-6 * C.KB / C.MASS
-    depth_uK, axial_kHz, side, wall = trap.depth_uK(), trap.axial_frequency_kHz(), 2 * L.lamb_dicke(), trap.core_radius_um()
+    depth_uK, axial_kHz, side, wall = trap.depth_uK(), trap.axial_frequency_kHz() * np.sqrt(part), 2 * L.lamb_dicke(part), trap.core_radius_um()
     one, none, count = np.ones(pos.shape[1], complex), np.zeros(pos.shape[1], complex), int(us / dt)
 
     def pull(q):
@@ -263,7 +501,7 @@ def _routed(job):
         p, t = j0(k * np.minimum(r, wall)) ** 2, (i + 0.5) / count
         s = 0.5 * min(min(t, 1 - t) / EDGE, 1.0)
         strong = 2e-3 * np.pi * L.rabi_kHz(P) * side * p ** 0.75 * (0.42 - 0.5 * np.cos(2 * np.pi * s) + 0.08 * np.cos(4 * np.pi * s))
-        off = 2e-3 * np.pi * (axial_kHz * np.sqrt(np.maximum(p, 1e-9)) - (FIRST + (LAST - FIRST) * t))
+        off = 2e-3 * np.pi * (axial_kHz * np.sqrt(np.maximum(p, 1e-9)) + shift * (p - CENTER) - (first + (last - first) * t))
         g = np.sqrt(strong ** 2 + off ** 2) + 1e-15
         c, q = np.cos(0.5 * g * dt), -1j * np.sin(0.5 * g * dt) / g
         one, none = (c + q * off) * one + q * strong * none, q * strong * one + (c - q * off) * none
@@ -275,9 +513,12 @@ def route():
     jobs = [(P, us, 0.05) for P, us in ((10.0, 2000.0), (20.0, 1000.0), (100.0, 1000.0))]
     with Pool(min(WORKERS, len(jobs))) as pool:
         rows = [dict(power_mW=j[0], length_us=j[1], share=v, program=known[j[0], j[1], 1]) for j, v in zip(jobs, pool.map(_routed, jobs))]
-    q = O.load(RESULTS, "modulator.json")                          # with the modulator in a lattice beam at 90 degrees the sideband has twice its strength, as with four times the power
-    P = 4 * MODULATED_MW * q["lines"]["%g" % INDICES[1]][1]
-    rows.append(dict(power_mW=P, length_us=BASE[1], share=_routed((P, BASE[1], 0.05)), program=q["locked"][-1], locked=True))
+        q = O.load(RESULTS, "arm.json")                            # the modulator in a lattice beam, whose sideband has the strength of a second beam with four times the power of the crossed part of a line
+        P, C = 4 * arm_power_mW(ARM["ratio"], ARM["index"]), q["circular"]
+        both = pool.map(_routed, [(P, ARM["length_us"], 0.05, ARM["first"], ARM["last"], s * moved_kHz(C), q["depth"]) for s in (1, -1)])
+    for s, v in zip((1, -1), both):
+        same = next(r["share"] for r in q["rows"] if (r["ratio"], r["index"], r["turned"], r["side"], r["level"], r["carrier_kHz"], r["later"]) == (ARM["ratio"], ARM["index"], 0.0, s, 1, 0.0, 0))          # from the same starting points
+        rows.append(dict(power_mW=P, length_us=ARM["length_us"], share=v, program=same, arm="red" if s > 0 else "blue"))
     for r in rows:
         print("%g mW, %g us: %.3f against %.3f" % (r["power_mW"], r["length_us"], r["share"], r["program"]), flush=True)
     O.save(RESULTS, "route.json", dict(rows=rows))
@@ -289,7 +530,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=r["n_t"][k], sem=r["sem_t"][k], start="default", label="%s, sweeps", what="sweeps with 100 mW of the lattice light in the resonant line at 20 dB, <n> after 10 ms"))
 
 
-STAGES = dict(theory=theory, sweeps=sweeps, errors=errors, spectrum=spectrum, cooling=cooling, heated=heated, microwave=microwave, turned=turned, modulator=modulator, limits=limits, route=route, headline=headline)
+STAGES = dict(theory=theory, sweeps=sweeps, errors=errors, elliptical=elliptical, felt=felt, alone=alone, spectrum=spectrum, cooling=cooling, heated=heated, microwave=microwave, turned=turned, modulator=modulator, arm=arm, searched=searched, moving=moving, limits=limits, route=route, headline=headline)
 
 if __name__ == "__main__":
     os.makedirs(RESULTS, exist_ok=True)

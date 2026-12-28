@@ -67,13 +67,25 @@ def light(p, levels):
     return d
 
 
-def locked(p, levels, phase_deg=90.0):
-    """core.raman_cooling._motion with the coupling of a modulator in a lattice beam, through which the part of the light with the crossed polarization passes. phase_deg is the phase between the two polarizations. Both first
-    sidebands are resonant, and their pairs with the two lattice beams add to 2 cos(phase) + 2 cos(2 k z + phase) in the units of light()"""
-    d = dict(_plain(p, levels))
-    m, n, f = MO.Lattice(config.TRAP_POWER_W * p), d["n"], np.exp(1j * np.radians(phase_deg))
-    R = m.recoil(n, 2 * lamb_dicke(p))
-    d["raman"] = _padded(2 * f.real * np.eye(n) + f * R + np.conj(f) * R.conj().T, n, levels)
+def ellipse(ratio, index, turned_deg=0.0):
+    """a lattice beam that passes a phase modulator of this index and then a wave plate, which makes an ellipse with this ratio of its axes. The part of its light along the long axis has the power of the other lattice beam, which is
+    linear, and turned_deg is the angle between the polarization of that beam and the long axis: (the circular part of the lattice light at the atom, the amplitude of the crossed part of the modulated beam, the phase between its two
+    parts in degrees, the depth of the interference of the two beams over that without modulation and angle)"""
+    from scipy.special import jv
+    t, left = np.radians(turned_deg), float(jv(0, index))
+    along, cross = np.cos(t) - 1j * ratio * np.sin(t), np.sin(t) + 1j * ratio * np.cos(t)
+    phase = np.angle(cross) - np.angle(along)
+    return float(0.5 * (ratio + left * abs(cross) * np.sin(phase))), float(abs(cross)), float(np.degrees(phase)), float(left * abs(along))
+
+
+def arm(p, levels, phase_deg=90.0, carrier=0.0, depth=1.0):
+    """core.raman_cooling._motion with the coupling of a modulator that a whole lattice beam passes. phase_deg is the phase between the crossed part of its light and the part along the polarization of the other beam, 90 degrees for
+    the ellipse(). Both first sidebands of the crossed part are resonant. Their pairs with the other beam add to 2 cos(2 k z + phase) in the units of light(), and the pairs of the modulated beam with itself cancel. carrier is what an
+    amplitude modulation adds, in the same units. depth is that of the interference of the two beams, which the modulation lowers, so that the axial levels are those of a weaker lattice"""
+    d = dict(_plain(p * depth, levels))
+    m, n, f = MO.Lattice(config.TRAP_POWER_W * p * depth), d["n"], np.exp(1j * np.radians(phase_deg))
+    M = m.recoil(n, 2 * lamb_dicke(p * depth))
+    d["raman"] = _padded(f * M + np.conj(f) * M.conj().T + carrier * np.eye(n), n, levels)
     return d
 
 
@@ -105,6 +117,32 @@ class Sweep(RC.Pulse):
         end = self.delta_kHz if self.end_kHz is None else self.end_kHz
         q = [(2e-3 * np.pi * self.rabi_kHz * u, 2e-3 * np.pi * (self.delta_kHz + (end - self.delta_kHz) * v)) for u, v in zip(w, t)]
         return [q[i:i + RC.PARTS] for i in range(0, n, RC.PARTS)]
+
+
+def heated_by_beat(apart_MHz, P_mW, wrong_dB=10.0, time_us=1e4, levels=60, waves=45, phases=4, ends=24):
+    """<n> of an atom on the axis that starts in the ground level, after time_us in the pattern that a second beam of P_mW forms with the lattice beam from above. The part of the second beam with the polarization of the lattice, wrong_dB
+    below its power, makes the potential -U_m cos(2 k z - 2 pi apart t) with U_m = 2 sqrt(U_1 U_2), which moves at apart lambda / 2. In plane waves l -> l +- 1 it keeps the quasimomentum, taken as zero. The propagator of one period
+    of the beat gives that of any number of them. The pattern is switched on at once, and the value is the mean over its phases at the start and over three axial periods at the end"""
+    E_r, U0, l = C.H / (2 * C.MASS * (config.TRAP_WAVELENGTH_NM * 1e-9) ** 2) / 1e6, trap.depth_MHz(), 2.0 * np.arange(-waves, waves + 1)
+    n, wrong = len(l), 10 ** (-wrong_dB / 10) / (1 + 10 ** (-wrong_dB / 10))
+    up = np.eye(n, k=-1)
+    E, V = np.linalg.eigh(np.diag(E_r * l ** 2 - U0 / 2) - U0 / 4 * (up + up.T))
+    E, up = E[:levels], V[:, :levels].T @ up @ V[:, :levels]
+    U_m, steps = 0.5 * U0 * np.sqrt(1e-3 * P_mW * wrong / config.TRAP_POWER_W), max(24, int(np.ceil(10 * (E[-1] - E[0]) / apart_MHz)))
+    dt, out = 1 / apart_MHz / steps, []
+    half = np.exp(-1j * np.pi * E * dt)[:, None]
+    for f in 2 * np.pi * np.arange(phases) / phases:
+        U = np.eye(levels, dtype=complex)
+        for k in range(steps):
+            a = np.exp(-1j * (2 * np.pi * (k + 0.5) / steps + f))
+            w, W = np.linalg.eigh(-U_m / 2 * (up * a + up.T * np.conj(a)))
+            U = half * ((W * np.exp(-2j * np.pi * w * dt)) @ (W.conj().T @ (half * U)))
+        w, W = np.linalg.eig(U)
+        first = np.linalg.solve(W, np.eye(levels)[:, 0])
+        for late in 3 / (E[1] - E[0]) * np.arange(ends) / ends:     # at one instant alone the atom may stand where it began
+            p = np.abs(W @ (w ** int(round((time_us + late) * apart_MHz)) * first)) ** 2
+            out.append(p @ np.arange(levels) / p.sum())
+    return float(np.mean(out))
 
 
 def turned(angle_deg):

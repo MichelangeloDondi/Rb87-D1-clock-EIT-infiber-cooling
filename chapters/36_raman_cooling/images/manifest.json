@@ -4,7 +4,7 @@
  },
  "fig2_tests": {
   "../results/measured.json": "47f9dda9a654c4b9bc4da0cdceae3e2131c8161bc3d9ce48b873c54ba2e0ee7b",
-  "../results/motion.json": "8de5d556f775b54dc4920fe0e6a424321901691e3cc8be0ad1c46814ba8a5c08",
+  "../results/motion.json": "da6856fea1389a39718df27a4a3fff7d83cfb767ed4bfba02f8b145ee4a0ed7d",
   "../results/published.json": "22c0cb7ab2925c4dce4f9029631aa165f200063f0485a2b434e3eb7e048f886a",
   "../results/whole.json": "90e17f78335638a7c787a089eb5c33e159d875327862867db4321ab6c1a41538"
  },
@@ -13,11 +13,11 @@
   "../results/final.json": "890d3d63118479e54e2887609077e9edbf6fff0e454288c4d01c4eb5b978b468"
  },
  "fig4_across": {
-  "../results/across.json": "2e2fc81141e3dd769c0db2dc4f9ea6294f8b5ab82ac5a2b1ec805033d24f6da6",
+  "../results/across.json": "c7be946cd70f130efd1577e9cd73ecffd44f3454a334c52245bd61078f271c9a",
   "../results/remaining.json": "36dd9213a7d80c2dcad845006ed1aae41a87ac30fdbca684d6536843837b3d33"
  },
  "fig5_pairs": {
-  "../results/pairs.json": "6508099c1c26c93d277b3fcc2133faf8beac886f23e4547e2c3b5c3c2c72078f"
+  "../results/pairs.json": "7220a3b9a5a76cefd9e531da489ea31cdce277f6e22169c8e3833577a0a175ad"
  },
  "fig6_errors": {
   "../results/errors.json": "a871f4e707f7b2cc8d6f5d8befa6f40eda6c7d16704eafbf86b9b2db0a2be46e"

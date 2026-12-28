@@ -4,7 +4,7 @@
 [← 44. Tripods and double EIT](../44_tripods/README.md) · [All chapters](../../chapters/README.md) · [Index](../../docs/INDEX.md)
 <!-- end nav -->
 
-The Raman pulses of [chapter 41](../41_sequences/README.md#pulses-from-a-second-laser) take a second laser near the D2 line. The lattice already sends strong light through the same core. This chapter lets it drive the pulses, together with a second beam at 1064 nm that shares its path. The same sweeps read the axial levels and cool them. A microwave can replace the second beam when the polarizations of the lattice are turned.
+The Raman pulses of [chapter 41](../41_sequences/README.md#pulses-from-a-second-laser) take a second laser near the D2 line. The lattice already sends strong light through the same core. This chapter lets it drive the pulses. A modulator makes the line that they need, in a second beam at 1064 nm or in one of the two lattice beams themselves. The same sweeps read the axial levels and cool them. A microwave can replace the modulator when the polarizations of the lattice are turned.
 
 With <!--v:whole-->30<!--/v--> mW in the core one sweep moves <!--v:one-->22<!--/v--> percent of the atoms in n = 1 to the other hyperfine level. Of those in n = 0 it moves fewer than <!--v:none-->0.01<!--/v--> percent. A measurement with 10⁵ atoms then gives the share of the excited atoms within <!--v:limit_light-->7<!--/v--> percent. For the microwave this uncertainty is <!--v:limit_mw-->6<!--/v--> percent, and for the train of [chapter 35](../35_repeated_pulses/README.md) near the D2 line <!--v:limit_train-->4<!--/v--> percent.
 
@@ -32,15 +32,31 @@ The first term leaves the axial level as it is and doubles the strength of the c
 
 ## One sweep over the red sidebands
 
-![The share of the atoms of each axial level that one sweep moves to F = 2 against the power of the second beam, and that of n = 1 against an error of its frequency for three initial temperatures](images/fig2_sweeps.png)
+![The share of the atoms of each axial level that one sweep moves to F = 2 against the power of the second beam, that of n = 1 against an error of its frequency for three initial temperatures, and the ratio of the two sides of the carrier in elliptical lattice light](images/fig2_sweeps.png)
 
-*__Fig. 45.2. The atoms that one sweep moves__ from |1,−1⟩ to |2,−1⟩. (a) From each axial level against the power in the resonant line of the second beam, for sweeps of 2 ms and of 1 ms. (b) From n = 1 against an error of the frequency, for 10 mW, 2 ms and three initial temperatures. The lines join the computed points.*
+*__Fig. 45.2. The atoms that one sweep moves__ from |1,−1⟩ to |2,−1⟩. (a) From each axial level against the power in the resonant line of the second beam, for sweeps of 2 ms and of 1 ms. (b) From n = 1 against an error of the frequency, for 10 mW, 2 ms and three initial temperatures. (c) The share that the sweep on the red side moves from n = 1 over that on the blue side from n = 0, against the circular part of the lattice light. The sweeps begin 345 or 405 kHz from the carrier. The gray line holds in a field across the fiber, and the gray area covers extinction ratios of 15 dB and more.*
 
 An atom on a wide orbit sees a shallower lattice, and its axial frequency falls from 301 kHz on the axis to less than 150 kHz. One sweep of the frequency from 345 to 145 kHz below the carrier passes the sidebands of nearly all the atoms. Its strength stays constant but for smooth edges. A pulse with the shape of a bell and the same peak moves only <!--v:blackman-->12<!--/v--> percent of the atoms in n = 1.
 
 A sweep of 2 ms with 10 mW moves <!--v:one-->22<!--/v--> percent of n = 1 and <!--v:two_-->33<!--/v--> percent of n = 2 (Fig. 45.2a). The atoms of n = 0 have no red sideband, and fewer than <!--v:none-->0.01<!--/v--> percent of them arrive in F = 2. The smooth edges of the sweep keep its spectrum away from the carrier.
 
 The sweep is wide against the usual errors. A change of the field by 29 mG moves the line by 40 kHz. The ratio of the counts on both sides of the carrier then changes by at most <!--v:ratio_40-->6<!--/v--> percent (Fig. 45.2b). A cloud loaded at 100/15 µK or at 400/60 µK in place of 200/30 µK gives <!--v:cold_start-->26<!--/v--> and <!--v:hot_start-->21<!--/v--> percent of n = 1.
+
+## Elliptical lattice light
+
+Light with a circular part shifts |1,−1⟩ and |2,−1⟩ in opposite senses. For the circular part C of the lattice light, between −1 and 1, the line of an atom at the profile p of the mode moves by
+
+```math
+\delta_C = \kappa C U p, \qquad (45.3)
+```
+
+with U the depth on the axis. This is <!--v:vec_axis-->234<!--/v--> kHz for C = 1. The two sublevels of the clock pair shift alike, and its EIT cooling hardly feels C. With the light held a circular part of 0.1 raises its estimate by <!--v:felt_clock-->1<!--/v--> percent and that of the stretched pair by <!--v:felt_stretched-->42<!--/v--> percent. The field of the coils can cancel most of the second rise ([chapter 29](../29_field_noise/README.md#a-circular-part-of-the-lattice-light)).
+
+For the reading the shift moves the sidebands on the two sides of the carrier alike. One of them then covers a wider range of frequencies than the other, and the sweep reaches fewer of its atoms.
+
+The ratio of the two sides, from which ⟨n⟩ follows, therefore depends on C (Fig. 45.2c). With the sweep on the carrier it changes by <!--v:ell_15-->6<!--/v--> ± <!--v:ell_15_error-->2<!--/v--> percent at an extinction ratio of 15 dB. At 10 dB it is wrong by a factor of <!--v:ell_10-->1.4<!--/v-->, in a sense that depends on the ellipse. A sweep that begins 60 kHz farther from the carrier finds most of the missing atoms again. The error is then <!--v:ell_wide_10-->11<!--/v--> percent at 10 dB and <!--v:ell_wide_6-->14<!--/v--> ± <!--v:ell_wide_6_error-->4<!--/v--> percent at 6 dB. The carrier shows the shift, because it broadens the line. Wave plates at both ends of the fiber are set for the narrowest carrier.
+
+A field across the fiber removes the error as well. The light then drives |1,−1⟩ → |2,−2⟩ with the strength of Eq. (45.1), and its circular part adds to the field in second order alone ([Appendix G](APPENDIX.md#g-a-field-across-the-fiber)). At 6 dB and in 3 G the line of an atom on the axis moves by <!--v:vec_across-->6<!--/v--> kHz in place of <!--v:vec_along-->187<!--/v--> kHz.
 
 ## The reading
 
@@ -50,7 +66,7 @@ The sweep is wide against the usual errors. A change of the field by 29 mG moves
 
 After the cooling the red sidebands nearly vanish from the spectrum, while the blue ones stay (Fig. 45.3a). The measurement compares the two sides. The same sweep above the carrier moves the atoms of n = 0 to n = 1 with the strength of the red transition n = 1 → 0. Its count therefore gives the share of the atoms that one sweep reaches, without a model.
 
-The uncertainty joins the counting of three kinds of runs, on the red sidebands, on the blue ones and far from every line (Fig. 45.3b). It also holds an offset of the frequency by 20 kHz and leaves out the noise of the camera, as in [chapter 43](../43_claims/README.md#two-readings-of-one-cloud). Up to 10⁶ atoms the counts of the few excited atoms set the limit. The train counts four times as many of them.
+The uncertainty joins the counting of three kinds of runs, on the red sidebands, on the blue ones and far from every line (Fig. 45.3b). It also holds an offset of the frequency by 20 kHz. It leaves out the noise of the camera and the heating by the lattice during the sweep, as in [chapter 43](../43_claims/README.md#two-readings-of-one-cloud). Up to 10⁶ atoms the counts of the few excited atoms set the limit. The train counts four times as many of them.
 
 ## Cooling with the same beam
 
@@ -75,7 +91,7 @@ The heating of the lattice adds to these values. In a conveyor belt for single a
 A microwave has a wavelength of 44 mm and no momentum to give. It still changes the axial level when the two sublevels have their sites at different places, which has cooled cesium atoms in a free lattice [2]. With an angle θ between the linear polarizations of the two lattice beams the light is circular between the maxima of the intensity (Fig. 45.5a). The vector light shift then moves the site of |F, m⟩ by
 
 ```math
-\delta z = \frac{\kappa g_F m_F \tan \theta}{2 k_\mathrm{t}}, \qquad (45.3)
+\delta z = \frac{\kappa g_F m_F \tan \theta}{2 k_\mathrm{t}}, \qquad (45.4)
 ```
 
 at every distance from the axis alike. At 45° the sites of |1,−1⟩ and |2,−2⟩ stand <!--v:apart-->2.7<!--/v--> nm apart, and the first sideband has <!--v:mw_side-->9<!--/v--> percent of the strength of the carrier.
@@ -86,27 +102,59 @@ The turned lattice also changes the EIT cooling, since the probe and the control
 
 ## The place of the modulator
 
-![The power in the lines of a modulated beam for two modulation indices, and the atoms that one sweep moves with the modulator in a lattice beam against the phase between its two polarizations](images/fig6_modulator.png)
+### In a lattice beam
 
-*__Fig. 45.6. A modulator in the second beam or in a lattice beam.__ (a) The power in each line of a phase-modulated beam for two modulation indices. (b) The atoms of n = 1 that one sweep of 2 ms moves with <!--v:m_total-->30<!--/v--> mW of modulated light, against the phase between the two polarizations of the lattice beam. The dashed line is the second beam.*
+The whole power of one lattice beam can pass the modulator. A wave plate behind it makes the light of this beam elliptical, with the long axis along the linear polarization of the other beam. No plate moves during a run. The beam has <!--v:arm_power-->12<!--/v--> percent more power than the other one, so that its part along the long axis has the same power and the lattice keeps its depth.
 
-A phase modulator at 6.8 GHz makes the resonant line. An index of 1.84 puts the largest possible share of the power, <!--v:m_first-->34<!--/v--> percent, into each first sideband (Fig. 45.6a). The carrier then keeps <!--v:m_carrier-->10<!--/v--> percent. An index of 2.405 empties the carrier and leaves <!--v:m_first_empty-->27<!--/v--> percent in each first sideband.
-
-The second beam has another frequency than the lattice, for example by 110 MHz. Only one of its first sidebands then meets the resonance. The patterns that all its lines form with the lattice light move at 58 m/s or faster, and the atoms see their mean. The carrier can stay, and 1.84 gives the strongest pulses.
-
-The modulator can also stand in a lattice beam, where a part of the light with the crossed polarization passes it. Both first sidebands are then resonant and give opposite momenta. With the phase φ between the two polarizations their couplings add to
+For the ratio ξ of the axes of the ellipse, the index β and the light shift U₁ of the other beam the vector light shift at the atom is
 
 ```math
-\hbar \Omega_\mathrm{R} \left[\cos \varphi + \cos(2 k_\mathrm{t} z + \varphi)\right], \qquad (45.4)
+U_\mathrm{v} = 2 \kappa U_1 \xi \left[1 + \cos(2 k_\mathrm{t} z + \beta \sin\omega_\mathrm{m} t)\right] \qquad (45.5)
 ```
 
-which replaces Eq. (45.2). At φ = 0 the red sideband is forbidden and only the carrier is driven. At 90° the carrier vanishes, and the sideband is twice as strong as with the second beam. One sweep then moves <!--v:m_locked-->44<!--/v--> percent of n = 1 (Fig. 45.6b).
+for g<sub>F</sub>m<sub>F</sub> = 1. Its part at the frequency ω<sub>m</sub> of the modulator goes with sin(2k<sub>t</sub>z). It vanishes at the atom and changes its sign there, so that it drives the sidebands and no carrier. A trap whose light vanishes at the atom has shown Raman sidebands without a carrier in the same way [3].
 
-Below <!--v:m_equal-->34<!--/v--> degrees the second beam moves more atoms. The paths of the two polarizations therefore need a lock. This place also takes the index of 2.405, because a carrier with the crossed polarization would make the light of the trap elliptical.
+The polarization decides what the modulator does (Fig. 45.6b). With two parallel linear polarizations it drives nothing, and with two linear ones at an angle the carrier alone. The lines of the modulated beam also pair with each other. These pairs cancel, since a phase modulation leaves the intensity of a beam constant.
+
+With ξ = <!--v:arm_ratio_axes-->0.34<!--/v--> and β = <!--v:arm_index-->0.42<!--/v--> the sideband is as strong as that of a second beam with <!--v:arm_line-->10<!--/v--> mW in its line. The modulation makes the lattice <!--v:arm_less-->4<!--/v--> percent shallower during the sweep. One sweep of <!--v:arm_ms-->2.6<!--/v--> ms, from 405 to 145 kHz below the middle of the two sidebands, moves <!--v:arm_one-->23<!--/v--> percent of n = 1. The sweep on the blue side moves almost the same share of n = 0.
+
+The constant part of Eq. (45.5) shifts the line of an atom on the axis by <!--v:arm_shift-->78<!--/v--> kHz. It lowers the ratio of the red share to the blue one to <!--v:arm_ratio-->0.97<!--/v--> ± <!--v:arm_ratio_error-->0.01<!--/v-->. The other sense of the ellipse inverts this ratio.
+
+An amplitude modulation of 10 percent brings back a carrier of 5 kHz, which changes the two shares by at most <!--v:arm_imperfect-->1<!--/v--> percent. An ellipse turned by 10° drives it with <!--v:arm_turned_10-->6.4<!--/v--> kHz. In all these cases the sweep on the red side moves fewer than <!--v:arm_false-->0.001<!--/v--> percent of n = 0.
+
+The modulated beam crosses the whole fiber before it meets the atoms, and the birefringence of the fiber changes its polarization. The wave plates are therefore set with the light that leaves the tip near the atoms.
+
+![The power in the lines of a modulated beam for two modulation indices, the atoms that one sweep moves with the modulator in a lattice beam against the ratio of the axes of the ellipse, and the heating by the pattern of the second beam and the lattice against the difference of their frequencies](images/fig6_modulator.png)
+
+*__Fig. 45.6. A modulator in a lattice beam or in the second beam.__ (a) The power in each line of the modulated beam. (b) The atoms that one sweep moves with the modulator in a lattice beam, against the ratio of the axes of the ellipse of its light. The dotted line is the second beam with 10 mW in its resonant line. (c) The mean axial occupation of an atom that starts in n = 0, after 10 ms in the pattern of the second beam and the lattice beam from above, against the difference of their frequencies. The second beam has <!--v:m_total-->30<!--/v--> mW, of which 9 percent have the polarization of the lattice.*
+
+The ellipse has the circular part <!--v:arm_ratio_axes-->0.34<!--/v--> during the cooling as well. With the cooling light searched for it the estimate of the clock pair changes by at most <!--v:ell_clock-->4<!--/v--> percent. That of the stretched pair is <!--v:ell_minus-->0.0051<!--/v--> or <!--v:ell_plus-->0.0065<!--/v-->, depending on the sense of the ellipse, against <!--v:ell_zero-->0.0063<!--/v--> in linear light. The modulator has to hold the power of a lattice beam, about a watt.
+
+### In the second beam
+
+A second beam needs less than a tenth of this power, and its modulator can be one with fibers. An index of 1.84 puts the largest possible share of the power, <!--v:m_first-->34<!--/v--> percent, into each first sideband (Fig. 45.6a). The carrier then keeps <!--v:m_carrier-->10<!--/v--> percent.
+
+The second beam has another frequency than the lattice, for example by 110 MHz. Only one of its first sidebands then meets the resonance.
+
+A part of the second beam always has the polarization of the lattice. With the lattice beam from above it forms a pattern that moves at half a wavelength for each period of the beat. At 110 MHz this is 58 m/s, and the atoms see the mean of the pattern. An atom in the ground level then gains <!--v:beat_110-->0.0000004<!--/v--> quanta in 10 ms (Fig. 45.6c). A difference near the axial frequency would give it up to <!--v:beat_top-->9<!--/v--> quanta, and one near its double nearly as many.
+
+A part of the lattice beam from above runs back toward this modulator, so that an isolator has to stand behind it.
+
+## A second beam from an AOM
+
+In a field across the fiber the two beams also join |1,−1⟩ to |1,0⟩ when their frequencies differ by the Zeeman splitting of a few megahertz. An AOM makes this second beam, and all its power stands in one line. The Rabi frequency
+
+```math
+\Omega_\mathrm{A} = \frac{\kappa}{\sqrt{2}} \frac{\sqrt{U_1 U_2}}{\hbar} \qquad (45.6)
+```
+
+is smaller than that of Eq. (45.1) by √6. A beam of <!--v:alone_mW-->120<!--/v--> mW moves <!--v:alone_one-->36<!--/v--> percent of n = 1 in 2 ms, as 20 mW in the line of the modulator would.
+
+The atoms then have to be counted by their sublevel. With the lattice off and the field along the fiber again, the pump of the cooling light brings <!--v:alone_up-->28<!--/v--> percent of the atoms of |1,0⟩ to F = 2. In pure light |1,−1⟩ stays dark. At 20 dB the wrong component also brings <!--v:alone_wrong_20-->0.8<!--/v--> percent of the atoms of |1,−1⟩ there. This is <!--v:alone_over_20-->3<!--/v--> times the signal of the design to build now. The reading without a modulator thus takes a pump of 30 dB or better.
 
 ## The three ways compared
 
-The pulses near the D2 line are fast and take 0.2 mW in each beam, with a laser of their own. The lattice light needs no further laser, since a modulator at 6.8 GHz makes the second beam from a part of the lattice light. Its pulses are slower and take 100 times more power. A microwave takes no light at all and asks for a source, an antenna and turned polarizations.
+The pulses near the D2 line are fast and take 0.2 mW in each beam, with a laser of their own. The lattice light needs no further laser, since a modulator at 6.8 GHz in one of its beams makes the line of the pulses. This modulator adds to those of the cooling light. The pulses are slower and take 100 times more power. A microwave takes no light at all and asks for a source, an antenna and turned polarizations.
 
 All three read the same quantity with different errors. Two of them in one apparatus test each other, as the train and the velocities do in [chapter 43](../43_claims/README.md#two-readings-of-one-cloud).
 
@@ -114,3 +162,4 @@ All three read the same quantity with different errors. Two of them in one appar
 
 1. W. Alt, D. Schrader, S. Kuhr, M. Müller, V. Gomer, and D. Meschede, Phys. Rev. A **67**, 033403 (2003).
 2. L. Förster, M. Karski, J.-M. Choi, A. Steffen, W. Alt, D. Meschede, A. Widera, E. Montano, J. H. Lee, W. Rakreungdet, and P. S. Jessen, Phys. Rev. Lett. **103**, 233001 (2009).
+3. R. Reimann, W. Alt, T. Macha, D. Meschede, N. Thau, S. Yoon, and L. Ratschbacher, New J. Phys. **16**, 113042 (2014).

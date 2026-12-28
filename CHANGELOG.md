@@ -2,6 +2,30 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.9.0
+
+EIT cooling and Raman pulses now cool the same clouds in the same apparatus, with every setting of both optimized for each condition ([chapter 37](chapters/37_best_scheme/README.md#the-same-conditions-for-both-methods)). When both take their light from the 780 nm laser through acousto-optic modulators (AOMs), the pulses end at 0.0024 and EIT cooling at 0.0058 for one ⁸⁷Rb atom in pure light. At 10 dB both end near 0.0086. The medians over the likely apparatus are 0.016 and 0.025, and in the same apparatus the pulses lead by a median factor of 1.9.
+
+![The lowest mean axial occupation of EIT cooling and of the Raman pulses in the same conditions, for three sources of light](chapters/37_best_scheme/images/fig1_against.png)
+
+*⟨n⟩ of both methods in the same conditions of the apparatus, each at its own optimum.*
+
+The first page orders the configurations by the electro-optic modulators (EOMs) of their cooling light, each with and without a magnetic shield. It counts the EOM of the pulses that read ⟨n⟩ as well.
+
+An EOM for each beam makes the independent tones of ⁸⁷Rb ([chapter 33](chapters/33_aom_light/README.md#an-electro-optic-modulator-for-each-beam)). In fields of 23 to 29 G the clock pair then ends at 0.011 in place of 0.016, and at 10 dB at 0.023 in place of 0.064.
+
+The AOM of the design to build now has its best drive at 134 MHz in place of 99 MHz. ⟨n⟩ falls from 0.024 to 0.016 in pure light and from 0.12 to 0.064 at 10 dB ([chapter 24](chapters/24_tolerances/README.md#the-aom-of-the-returned-beam)).
+
+**Correction.** Degenerate Raman pulses do not cool these clouds, and their value of 0.0086 is gone from chapters 36 and 37. Two beams of one frequency also make a static light shift along the field, which the calculation had left out. A pulse then moves 1 percent of the atoms, against 45 without it ([chapter 36](chapters/36_raman_cooling/README.md#degenerate-raman-cooling)).
+
+The values of [chapter 14](chapters/14_polarization/README.md#every-configuration-optimized-alike) come from further clouds that took no part in the choice of the settings. They are 1.01 ± 0.01 times the earlier ones on average.
+
+The stretched pair has a second optimum near 36 G, the lower one in 18 of the 32 likely apparatus. Its median goes from 0.031 to 0.032.
+
+The reading with the light of the lattice takes no second beam ([chapter 45](chapters/45_lattice_light/README.md#the-place-of-the-modulator)). The modulator stands in one lattice beam, whose light a fixed wave plate makes slightly elliptical. It drives the sidebands and no carrier.
+
+The motion of the atoms was tested as a wave function in three dimensions for two configurations ([chapter 14](chapters/14_polarization/VALIDATION.md#d-the-motion-across-the-core-as-a-wave-function)). Such clouds end at 1.05 ± 0.08 times the value of the classical orbits.
+
 ## 2.8.0
 
 Every comparison of the study now shows light that is optimized for the case at hand, within what an EOM or AOMs allow. Three figures had held the light of another case.

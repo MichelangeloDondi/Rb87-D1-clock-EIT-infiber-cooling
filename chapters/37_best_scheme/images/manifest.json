@@ -1,35 +1,32 @@
 {
- "fig1_answers": {
-  "../../32_free_tones/results/clouds.json": "785ae017650533aeb47b99dafcaeb974b915587f788502881819f4b7c401a5ac",
-  "../../36_raman_cooling/results/pairs.json": "6508099c1c26c93d277b3fcc2133faf8beac886f23e4547e2c3b5c3c2c72078f",
-  "../../36_raman_cooling/results/published.json": "22c0cb7ab2925c4dce4f9029631aa165f200063f0485a2b434e3eb7e048f886a",
-  "../results/errors.json": "f72c09579cec8286a7fd06462e08d7c826ab50008c43673671ac3a9616f92f01",
-  "../results/experiments.json": "b617e22d09abb20ea40c85d6cc3137de4cd02a170648e3854bbe2a8764faddc2",
-  "../results/together.json": "e64bde7acd0f9e8af8aba374b7c437d4ad8c8458199c5e970021b713483eb264"
+ "fig1_against": {
+  "../../24_tolerances/results/optimized.json": "e521a1205661c90be367285d051a23158fa745bab52fbeac8821155e9315844c",
+  "../../24_tolerances/results/pulses.json": "46c14f468be28e67dbd924fe94c0280469dec40c66fa7e5254b686cd8c0d2894",
+  "../../24_tolerances/results/single.json": "34cb99e517dfa84166341c4e48845e43493d5f43f1c15c1d8e1dd085ba99df66"
  },
  "fig2_methods": {
-  "../../36_raman_cooling/results/pairs.json": "6508099c1c26c93d277b3fcc2133faf8beac886f23e4547e2c3b5c3c2c72078f",
+  "../../36_raman_cooling/results/pairs.json": "7220a3b9a5a76cefd9e531da489ea31cdce277f6e22169c8e3833577a0a175ad",
   "../results/light.json": "8fd711bee86b4beefe7e72c5f899bdc9c3944277ecdf425b64ebae671fd61ac8",
-  "../results/map.json": "fe4516c98e85deb6647277539b0486d373df1ea855585aebe6f5c45a58fd230b",
+  "../results/map.json": "ff395a6907fdf5125b6a2de787eace8c077a920893a4bd57e5a68a7b7917ba06",
   "../results/one_laser.json": "c4c7ad6ed55f05a4717e015e501a6a13e9c5a5a60a934891df57c3713e436208"
  },
  "fig3_schemes": {
-  "../../14_polarization/results/equal.json": "6ecf4a9788060bcf2b017c03826803c68467fce16c3c0e9bccc73795986a50a5",
+  "../../14_polarization/results/equal.json": "773e866df094f501da35fba8deec2d4c2c618fcd17888cfda5b2b2f469094de5",
   "../../14_polarization/results/errors.json": "85c072a135fa803392e0ebfbc068cf3cbe51000fc698108a1c93491e8236fb35",
   "../../32_free_tones/results/clouds.json": "785ae017650533aeb47b99dafcaeb974b915587f788502881819f4b7c401a5ac",
   "../../34_cooling_channels/results/clouds.json": "cf11580bf6b332279794a22e76ba17b41409f315ca9d931bc0641e0c1fbf7235",
   "../../34_cooling_channels/results/conditions.json": "dde4758acb460fe652abcea78d3f50f7938364796b637ff963d63ea7e3191ba2",
   "../../34_cooling_channels/results/toned.json": "c771174a91d2a871eca24de2e3e8c30f6835ebb237a181e0da27b66ef21876ad",
   "../../34_cooling_channels/results/toned_field.json": "bc6dd2df6ca2296bc6a501a93ccb2879d5f5190efef158e70a5b144a85f01593",
-  "../../36_raman_cooling/results/pairs.json": "6508099c1c26c93d277b3fcc2133faf8beac886f23e4547e2c3b5c3c2c72078f",
+  "../../36_raman_cooling/results/pairs.json": "7220a3b9a5a76cefd9e531da489ea31cdce277f6e22169c8e3833577a0a175ad",
   "../../39_circular_lattice/results/stretched.json": "968bc01f9a69e295f357841f5fa3ae49798224c7e70212304ce81e10f69aba69"
  },
  "fig4_time": {
   "../results/light.json": "8fd711bee86b4beefe7e72c5f899bdc9c3944277ecdf425b64ebae671fd61ac8",
-  "../results/map.json": "fe4516c98e85deb6647277539b0486d373df1ea855585aebe6f5c45a58fd230b"
+  "../results/map.json": "ff395a6907fdf5125b6a2de787eace8c077a920893a4bd57e5a68a7b7917ba06"
  },
  "fig5_errors": {
-  "../results/errors.json": "f72c09579cec8286a7fd06462e08d7c826ab50008c43673671ac3a9616f92f01",
+  "../results/errors.json": "19492ac5b4c4e1e967c0435687c64c8b1d5aa0137666038199321dd2a1915326",
   "../results/errors_d1.json": "c186fdaf8460558516c2651baf5184e47a6e6c214b1ebadd044dd2f5653e250d"
  },
  "fig6_shared": {

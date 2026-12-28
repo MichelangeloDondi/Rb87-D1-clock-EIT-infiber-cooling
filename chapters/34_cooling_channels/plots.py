@@ -24,7 +24,7 @@ from core import constants as C, curves, figures, free as F, motion as MO, narro
 CHAPTER, ROOT = 34, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 two = pages.plain
-FILES = ("searches", "clouds", "conditions", "across", "paths", "shifting", "followed", "toned", "asked", "strength", "place", "wide", "still", "again", "field", "occupied")
+FILES = ("searches", "clouds", "conditions", "across", "paths", "shifting", "followed", "toned", "asked", "strength", "place", "wide", "still", "again", "field", "occupied", "one_laser")
 INK = {"D1": style.INK, "D2": style.COLOR["D2 line"]}
 # the cases in the order of the figures: (name in the results, what it holds, number of channels, marker)
 SHOWN = (("F'2 one", "clock pair", 1), ("stretched one", "stretched pair", 1), ("F'2 second", "clock pair and stretched pair, |1,−1⟩", 2), ("stretched second", "stretched pair and clock pair, |1,+1⟩", 2),
@@ -268,6 +268,11 @@ def page_values(d):
             v.update({"res_axis_" + line.lower(): "%.0f" % k[0], "res_edge_" + line.lower(): "%.0f" % abs(np.interp(14.0, r, k)), "res_most_" + line.lower(): "%.0f" % np.abs(k[r <= 14.0]).max(),
                       "width_axis_" + line.lower(): "%.0f" % w[0], "width_edge_" + line.lower(): "%.0f" % np.interp(14.0, r, w), "widths_axis_" + line.lower(): two(k[0] / w[0]), "widths_edge_" + line.lower(): "%.0f" % abs(np.interp(14.0, r, k) / np.interp(14.0, r, w)),
                       "widths_most_" + line.lower(): "%.2f" % np.abs(k / w)[r <= 14.0].max()})
+    for name, q in d.get("one_laser", {}).get("87", {}).items():      # the same in the light of one laser
+        r, k, w, key = np.array(q["r_um"]), np.subtract(q["resonance_kHz"], q["sideband_kHz"]), np.array(q["width_kHz"]), "laser_" + name[:2].lower()
+        v.update({key + "_S": ("%.2f" % (q["terms"]["others_kHz"] / q["terms"]["axial_kHz"])).replace("-", "−"), key + "_most": "%.0f" % np.abs(k[r <= 14.0]).max(), key + "_width": "%.0f" % w[0], key + "_width_edge": "%.0f" % w[r <= 14.0][-1]})
+        j = np.nonzero(np.diff(np.sign(k[r < 14.0])))[0]
+        v[key + "_meets"] = "%.0f" % (r[j[0]] - k[j[0]] * (r[j[0] + 1] - r[j[0]]) / (k[j[0] + 1] - k[j[0]]))
     v.update({"n_both_%g" % r["partners"]: two(r["n_window"]) for r in d.get("occupied", dict(rows=[]))["rows"]})          # the two probes with several atoms in a site
     f = d.get("field", {}).get("87", {})
     for case, key in (("D1 F'2 second", "both"), ("D1 F'2 one", "clock"), ("D1 stretched one", "stretched"), ("D1 stretched second", "swapped")):

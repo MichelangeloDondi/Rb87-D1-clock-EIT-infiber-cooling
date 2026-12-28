@@ -90,6 +90,13 @@
    "error": 0.001,
    "lost_percent": 2.2,
    "seconds": 51
+  },
+  "--aom 60 100 --optimize": {
+   "estimate": 0.022,
+   "n": 0.029,
+   "error": 0.003,
+   "lost_percent": 2.6,
+   "seconds": 74
   }
  },
  "minimal": {

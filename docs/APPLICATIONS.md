@@ -58,7 +58,7 @@ What is missing: nothing beyond the cooling and its thermometry. This use can th
 
 ## Interacting photons
 
-Photons interact when each of them excites an atom to a Rydberg level that blocks its neighbors. Rydberg levels of cold atoms have been excited inside a hollow-core fiber [8]. In a fiber the blocked spheres form a chain along one axis once they are as wide as the mode, near n = 100.
+Photons interact when each of them excites an atom to a Rydberg level that blocks its neighbors. Rydberg levels of cold atoms have been excited inside a hollow-core fiber [8]. In a fiber the blocked spheres form a chain along one axis once they are as wide as the mode, near n = 100. Stray electric fields from the walls limit the level that can be used ([chapter 40](../chapters/40_uses/README.md#rydberg-excitation)).
 
 ![The coherence of a Rydberg excitation against the time for three clouds, and the blockade radius against the Rydberg level](../chapters/40_uses/images/fig4_rydberg.png)
 

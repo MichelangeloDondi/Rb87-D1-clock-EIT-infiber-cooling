@@ -11,6 +11,7 @@
     python run.py toned      results/toned.json   the clock pair of the D1 line with this tone from three starts, in impure light, in a field that scatters and in dense clouds
     python run.py toned_field  results/toned_field.json  the estimate of this pair with an error of the field, at the settings of one atom in pure light
     python run.py asked      results/asked.json    the shift S of Eq. (34.1) in every light that chapter 14 has optimized, and the terms that Eq. (34.2) needs
+    python run.py one_laser  results/one_laser.json the narrow resonance of the clock pair across the core in the light of one laser with one EOM, at the settings of chapter 14 for pure light, and its rate of cooling
     python run.py wide       results/wide.json     the clock pair in cooling light much wider than the lattice, against the detuning of the control
     python run.py still      results/still.json    the same on the D1 line while the lattice leaves the line unshifted
     python run.py nearer     the same file, with the tone also searched from other detunings
@@ -476,6 +477,31 @@ def asked_here():
     print(json.dumps(dict(power_W=config.TRAP_POWER_W, depth_uK=trap.depth_uK(), edge=narrow.edge(), rows=[dict(name=name, terms=narrow.terms(name, y)) for name, y in lattices.case()["lights"]])))
 
 
+def one_laser(count=37):
+    """the clock pair with the light of one laser and one EOM on both lines: the narrow resonance from the spectrum of a weak probe, its full width at half maximum, the red sideband (kHz) and the rate of cooling from n = 1 (1/ms)"""
+    from dataclasses import replace
+    from types import SimpleNamespace
+    from core import cloud, level_rates, narrow, optima, spectrum
+    out = {}
+    for name in ("D2 clock, EOM", "D1 clock, EOM"):
+        r = next(r for r in O.load(os.path.join(os.path.dirname(HERE), "14_polarization", "results"), "equal.json")["rows"] if r["name"] == name and r["extinction_dB"] is None)
+        p, x = optima.point(name, r["y"])
+        s = p.settings(np.asarray(x, float))
+        e, (tones, probe, control) = level_rates.Estimate(p, x, count=count), s.tones(p.model_at(s.B_G))
+        used, rows = e.share.sum(0) > 0, []
+        for q in e.radii[used]:
+            site = cloud.Site(p, q)
+            model = site.model(s)
+            here = [replace(t, rabi0_MHz=np.sqrt(site.p) * t.rabi0_MHz) for t in tones]
+            f = spectrum.d1(SimpleNamespace(model=model, motion=site.motion), SimpleNamespace(tones=lambda _: (here, probe, control)), next(k for k, b in enumerate(model.coherent) if tuple(b["ground"]) == ((1, -1), (2, 1))))
+            rows.append([1e3 * v / (2 * np.pi) for v in (f.peak()[0], f.narrow()[1], f.sideband)])
+        at, width, red = np.transpose(rows).tolist()
+        out[name] = dict(r_um=e.radii[used].tolist(), resonance_kHz=at, width_kHz=width, sideband_kHz=red, cooling=(1e3 * e.down[used, 0]).tolist(), terms=narrow.terms(name, r["y"]))
+        near = np.abs(np.subtract(at, red))[e.radii[used] <= 14.0]
+        print("%s: S = %.2f omega_z, within %.0f kHz of the sideband out to 14 um" % (name, out[name]["terms"]["others_kHz"] / out[name]["terms"]["axial_kHz"], near.max()), flush=True)
+    store("one_laser.json", out)
+
+
 STRENGTHS = (0.02, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0)       # of the stage strength: the power of the shifting tone over that of its best settings
 
 
@@ -826,7 +852,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_window=r["n_window"], sem=r["sem_window"], start="default", label="%s on D1", what="D1 line, clock pair and stretched pair with two probes, <n> from 7 to 10 ms"))
 
 
-STAGES = dict(later=later, elsewhere=elsewhere, search=search, clouds=clouds, across=across, paths=paths, shifting=shifting, followed=followed, toned=toned, toned_field=toned_field, asked=asked, asked_here=asked_here, strength=strength, nearer=nearer, place=place, wide=wide, still=still, still_here=still_here, again=again, field=field, conditions=conditions, revalue=revalue, headline=headline)
+STAGES = dict(later=later, elsewhere=elsewhere, search=search, clouds=clouds, across=across, paths=paths, shifting=shifting, followed=followed, toned=toned, toned_field=toned_field, asked=asked, asked_here=asked_here, one_laser=one_laser, strength=strength, nearer=nearer, place=place, wide=wide, still=still, still_here=still_here, again=again, field=field, conditions=conditions, revalue=revalue, headline=headline)
 if ISOTOPE == "87":
     STAGES["occupied"] = occupied                                  # the collisions of 85Rb, with other scattering lengths, are not in the model
 

@@ -12,19 +12,19 @@ The scheme of this study can be built in several ways. This page goes through th
   \caption{\pagefig{1}{fig:docs:implementations:1}\textbf{Ways to build the setup.} $\langle n\rangle$ of the moving cloud between 7 and 10~ms from 200/30~$\mu K$, in pure light and at extinction ratios of 20 and 10~dB, with settings optimized for each. Each row names what it adds to the design to build now.}
 \end{figure}
 
-The first row has the parts of the design to build now, with its light optimized again and the AOM at 134~MHz. It takes the 780~nm laser of the laboratory, one electro-optic modulator (EOM), one acousto-optic modulator (AOM) and one pair of coils. The fiber, the lattice and the detection stay the same in every row.
+The first row is the design to build now. It takes the 780~nm laser of the laboratory, one electro-optic modulator (EOM), one acousto-optic modulator (AOM) and one pair of coils. The fiber, the lattice and the detection stay the same in every row.
 
-Wave plates give the lattice circular light, and a second pair of coils gives the stretched pair its field. Six AOMs in place of the EOM free every tone and need no returned light. A second laser for Raman pulses reads $\langle n\rangle$ and lowers it further.
+Wave plates give the lattice circular light, and a second pair of coils gives the stretched pair its field. A second EOM gives each beam its own light. Every tone is then free, and no light returns. Raman pulses read $\langle n\rangle$ and lower it further, from a second laser or from the lattice light with its own EOM.
 
 \section{The light}\label{docs:implementations:the-light}
 
 One laser with an EOM and an AOM makes all the tones of the design (\hyperref[docs:modulators]{modulators}). The probe is a sideband that returns through the fiber, so that the coupling of the returned light decides the result (\hyperref[chapters:16_light_powers]{chapter 16}).
 
-AOMs alone give each tone its own power and frequency (\hyperref[chapters:33_aom_light]{chapter 33}). One of them works in the gigahertz range. An EOM in one arm can take its place and serves both isotopes. $^{85}$Rb takes five AOMs for its four tones, and the same vapor gives 2.6 times more of its atoms (\hyperref[chapters:33_aom_light:both-isotopes-from-the-same-vapor]{chapter 33}). Both ways take five radio-frequency sources with a common clock (\hyperref[chapters:33_aom_light:noise]{chapter 33}).
+Two EOMs, one for each beam, make independent tones from the same laser (\hyperref[chapters:33_aom_light:an-electro-optic-modulator-for-each-beam]{chapter 33}). The second beam then enters at the other end of the fiber. AOMs alone make the same tones, with one of them in the gigahertz range. $^{85}$Rb takes five AOMs for its four tones, and the same vapor gives 2.6 times more of its atoms (\hyperref[chapters:33_aom_light:both-isotopes-from-the-same-vapor]{chapter 33}). All radio-frequency sources share a clock (\hyperref[chapters:33_aom_light:noise]{chapter 33}).
 
 A laser at 795~nm gives the D1 line. The dark state scatters less there, so that one probe cools 12 times more atoms (\hyperref[chapters:26_optical_depth]{chapter 26}). One more tone far from resonance then brings the clock pair to 0.0049 (\hyperref[chapters:34_cooling_channels:a-tone-that-shifts-the-two-sublevels]{chapter 34}).
 
-Raman pulses take a second laser at 781.25~nm, about 500~GHz from the D2 line, or a part of the lattice light (\hyperref[chapters:45_lattice_light]{chapter 45}). An EOM or the two arms of the AOM light make its second frequency, and its beams share the path of the cooling light (\hyperref[chapters:35_repeated_pulses:the-raman-beams-and-the-returned-light]{chapter 35}).
+Raman pulses take a second laser at 781.25~nm, about 500~GHz from the D2 line, or the light of the lattice (\hyperref[chapters:45_lattice_light]{chapter 45}). An EOM or the two arms of the AOM light make its second frequency, and its beams share the path of the cooling light (\hyperref[chapters:35_repeated_pulses:the-raman-beams-and-the-returned-light]{chapter 35}).
 
 \section{The lattice}\label{docs:implementations:the-lattice}
 
@@ -52,13 +52,13 @@ The core sets the power of the lattice, the number of atoms and the optical dept
 
 A smaller mode gives each atom more optical depth, as 1/$w^{2}$. Its lattice also widens faster above the tip and captures fewer atoms, and the two nearly cancel. With the molasses 7~mm above the tip the present mode of 19~$\mu m$ is at the maximum (Fig.~\ref{fig:docs:implementations:3}$c$). A mode of 12~$\mu m$ would reach 90~percent of it from a height of 3~mm, with 0.2~W per beam in place of 0.5~W. More optical depth therefore takes more atoms from the molasses, whatever the core. Whether a cloud in a smaller mode cools as well is \hyperref[docs:open_questions:8-another-core-or-a-flat-lattice]{an open question}.
 
-The polarization inside the core matters more for the cooling than the loss. With the light optimized for each extinction ratio $\langle n\rangle$ of the clock pair rises from 0.016 to 0.023 at 20~dB and to 0.062 at 10~dB (\hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}). The atoms can measure it (\hyperref[docs:measurement:polarization-purity]{measurements}). Fibers with a low birefringence, short and without bends, keep it best.
+The polarization inside the core matters more for the cooling than the loss. With the light optimized for each extinction ratio $\langle n\rangle$ of the clock pair rises from 0.016 to 0.023 at 20~dB and to 0.064 at 10~dB (\hyperref[chapters:14_polarization:every-configuration-optimized-alike]{chapter 14}). The atoms can measure it (\hyperref[docs:measurement:polarization-purity]{measurements}). Fibers with a low birefringence, short and without bends, keep it best.
 
 A second guided mode does as much harm. One percent of the light in LP$_{02}$ raises $\langle n\rangle$ of the design to build now by 42~percent (\hyperref[chapters:19_guided_mode]{chapter 19}). Mode matching at the fiber face is therefore part of the design.
 
 \section{The field and its control}\label{docs:implementations:the-field-and-its-control}
 
-The clock pair works at 3.23~G and tolerates an error of a gauss while it cools. The memory asks for more, a field that is even within a milligauss along the cloud. The stretched pair needs 29 to 50~G that repeat within 10~mG, from a supply that holds its current to $2\times10^{-4}$ (\hyperref[chapters:17_stretched_pair:tolerances]{chapter 17}).
+The clock pair works at 2 to 5~G and tolerates an error of a gauss while it cools. The memory asks for more, a field that is even within a milligauss along the cloud. The stretched pair needs 29 to 50~G that repeat within 10~mG, from a supply that holds its current to $2\times10^{-4}$ (\hyperref[chapters:17_stretched_pair:tolerances]{chapter 17}).
 
 \section{The control system}\label{docs:implementations:the-control-system}
 
@@ -76,4 +76,4 @@ The European project CRYST$^{3}$ aims at cold atoms hermetically sealed inside a
 
 \section{Other traps}\label{docs:implementations:other-traps}
 
-The same tones cool atoms elsewhere. In a free-space lattice or a tweezer the cooling light is wider than the trap, so that every atom sees the same intensity. The clock pair of the D1 line would then end at 0.0033 without a further tone, against 0.015 in the guided light (\hyperref[chapters:34_cooling_channels_appendix:d-cooling-light-wider-than-the-lattice]{chapter 34}). EIT cooling runs in arrays of thousands of tweezers \cite{Chiu2025_1075}. At a nanofiber it extended the storage of cesium atoms from 79 to 400~ms, with two beams from the same end and a few hundred picowatts \cite{Pache2026}. The kick of two photons along the fiber then has to come from the transverse structure of the guided light. In the hollow core the beams come from opposite ends, which gives the largest kick along the axis.
+The same tones cool atoms elsewhere. In a free-space lattice or a tweezer the cooling light is wider than the trap, so that every atom sees the same intensity. The clock pair of the D1 line would then end at 0.0033 without a further tone, against 0.015 in the guided light (\hyperref[chapters:34_cooling_channels_appendix:d-cooling-light-wider-than-the-lattice]{chapter 34}). EIT cooling runs in arrays of thousands of tweezers \cite{Chiu2025_1075}. At a nanofiber two guided beams from the same end extended the storage of cesium atoms from 50 to 131~ms with a few hundred picowatts \cite{Pache2026}. The kick of two photons along the fiber then has to come from the transverse structure of the guided light. In the hollow core the beams come from opposite ends, which gives the largest kick along the axis.

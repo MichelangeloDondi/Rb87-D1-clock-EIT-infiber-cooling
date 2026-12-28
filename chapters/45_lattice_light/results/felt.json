@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "name": "D2 clock, EOM",
+   "circular": 0.0,
+   "n": 0.018612037411136997
+  },
+  {
+   "name": "D2 clock, EOM",
+   "circular": -0.1,
+   "n": 0.01887437765006248
+  },
+  {
+   "name": "D2 clock, EOM",
+   "circular": -0.2,
+   "n": 0.0191304449368645
+  },
+  {
+   "name": "D2 clock, EOM",
+   "circular": 0.1,
+   "n": null
+  },
+  {
+   "name": "D2 clock, EOM",
+   "circular": 0.2,
+   "n": null
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "circular": 0.0,
+   "n": 0.006670271933502326
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "circular": -0.1,
+   "n": 0.009484528568278382
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "circular": -0.2,
+   "n": 0.024930431272091488
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "circular": 0.1,
+   "n": 0.008354385776753112
+  },
+  {
+   "name": "D2 stretched, EOM",
+   "circular": 0.2,
+   "n": 0.014000147948393268
+  }
+ ]
+}

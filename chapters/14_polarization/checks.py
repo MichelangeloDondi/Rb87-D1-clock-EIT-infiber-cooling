@@ -43,8 +43,7 @@ if "equal" in d:
     for r in d["equal"]["rows"]:
         rows.setdefault(r["name"], {})[r["extinction_dB"]] = r
     line = {n: [q[db]["estimate"] for db in run.EQUAL_DB if db in q] for n, q in rows.items()}
-    uses = "D2 stretched, AOMs"                                    # its light for 15 and 10 dB fails in pure light, since it uses the impurity (results/component.json)
-    report("the lowest estimate of every configuration is highest at 10 dB, and below 20 dB it only rises, except for one whose light uses the impurity", all(v[-1] == max(v) and all(b > a for a, b in zip(v[1:], v[2:])) for n, v in line.items() if n != uses), ", ".join("%s %.4f to %.4f" % (n, v[0], v[-1]) for n, v in line.items()))
+    report("the lowest estimate of every configuration is highest at 10 dB, and below 20 dB it only rises", all(v[-1] == max(v) and all(b > a for a, b in zip(v[1:], v[2:])) for v in line.values()), ", ".join("%s %.4f to %.4f" % (n, v[0], v[-1]) for n, v in line.items()))
     ratio = [r["n_window"] / r["estimate"] for r in d["equal"]["rows"]]
     report("the clouds lie between 0.8 and 2 times the estimate that the searches lowered", 0.8 < min(ratio) and max(ratio) < 2, "from %.2f to %.2f over %d points" % (min(ratio), max(ratio), len(ratio)))
 if "occupied" in d and "equal" in d:
@@ -54,7 +53,10 @@ if "occupied" in d and "equal" in d:
     better = max((r["n_window"] - r["held"]) / np.hypot(r["sem_window"], r["held_sem"]) for r in more)
     report("atoms that share a site raise the lowest estimate, and the light optimized for them cools no worse than that of one atom", grows and better < 2, "%d clouds, %.1f standard errors at most" % (len(more), better))
 if "waves" in d:
-    both = {n: abs(r["waves"]["n_window"] - r["orbits"]["n_window"]) / np.hypot(r["waves"]["sem_window"], r["orbits"]["sem_window"]) for n, r in d["waves"]["configurations"].items() if "waves" in r}
-    report("clouds whose whole motion is a wave function end as those on classical orbits within three standard errors", len(both) == len(run.WAVES) and max(both.values()) < 3, ", ".join("%s: %.1f" % q for q in both.items()))
+    from core import waves_and_orbits as WO
+    rows = d["waves"]["configurations"]
+    mean, error, far = WO.together(rows.values())
+    report("clouds whose whole motion is a wave function end as those on classical orbits: the mean ratio is one within three errors, and no configuration lies three errors from it", abs(mean - 1) < 3 * error and far < 3,
+           "%.2f +- %.2f from %d configurations, the farthest %.1f errors away" % (mean, error, len(rows), far))
 chapter.refinement(HERE, plots.page_content())
 finish()

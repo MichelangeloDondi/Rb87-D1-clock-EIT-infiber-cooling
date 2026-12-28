@@ -17,7 +17,10 @@
   "../results/leftover.json": "4b64a3f51822c6be9011aa1ad487d033433b9f174cf666eb1e85151fa3a4f87f",
   "../results/mirrored.json": "5b2fcbbc364c6019b986a10d6eb0f77fdb8796a6311c05243920a19048b36232"
  },
- "fig5_isotopes": {
+ "fig5_combs": {
+  "../results/two_modulators.json": "4cb909f7b369127a256abac998ce87e0d52437f30281867e41525a3f1a1f7ccb"
+ },
+ "fig6_isotopes": {
   "../results/vapors.json": "c5f4431a17c931123f1952ae91af8c160628059c31cdb824f36ef2f7325d2624"
  },
  "figA1_ranking": {

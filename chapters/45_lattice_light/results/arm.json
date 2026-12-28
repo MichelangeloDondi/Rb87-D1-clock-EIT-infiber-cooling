@@ -1,0 +1,496 @@
+{
+ "ratio": 0.34,
+ "index": 0.42,
+ "first": 405.0,
+ "last": 145.0,
+ "length_us": 2600.0,
+ "circular": 0.3325852505326504,
+ "depth": 0.9563838266626494,
+ "line_mW": 2.4386144016852054,
+ "strengths": {
+  "ellipse": {
+   "carrier": 8.648765427849118e-16,
+   "sideband": 2.343702268776164
+  },
+  "linear": {
+   "carrier": 14.208427967017558,
+   "sideband": 0.0
+  },
+  "turned": {
+   "5": {
+    "carrier": 3.200715207618188,
+    "sideband": 2.353596937353918
+   },
+   "10": {
+    "carrier": 6.368457429004243,
+    "sideband": 2.3836324704236858
+   },
+   "20": {
+    "carrier": 12.470807326686105,
+    "sideband": 2.5092557440409706
+   }
+  }
+ },
+ "rows": [
+  {
+   "ratio": 0.0,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 1.2047990365172637e-14
+  },
+  {
+   "ratio": 0.0,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 1.2047990365172637e-14
+  },
+  {
+   "ratio": 0.1,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.02470334940317457
+  },
+  {
+   "ratio": 0.1,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.025737754730965522
+  },
+  {
+   "ratio": 0.2,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.09146534931497882
+  },
+  {
+   "ratio": 0.2,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.09492776571098913
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.23516885517397645
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.23530228414754856
+  },
+  {
+   "ratio": 0.5,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.3432554093718983
+  },
+  {
+   "ratio": 0.5,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.3867099056972202
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.15,
+   "turned": 0.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.03769206191080691
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.15,
+   "turned": 0.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.03869889043166436
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.25,
+   "turned": 0.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.0966062800163916
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.25,
+   "turned": 0.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.10067310131500665
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.6,
+   "turned": 0.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.33642030647181026
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.6,
+   "turned": 0.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.35278279831664144
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.84,
+   "turned": 0.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.44293695612714273
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.84,
+   "turned": 0.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.4597767246651385
+  },
+  {
+   "ratio": 0.34,
+   "index": 1.1,
+   "turned": 0.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.4685939757277814
+  },
+  {
+   "ratio": 0.34,
+   "index": 1.1,
+   "turned": 0.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.4983280821104944
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.15,
+   "turned": 0.0,
+   "side": 1,
+   "level": 2,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.06723346363880281
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.25,
+   "turned": 0.0,
+   "side": 1,
+   "level": 2,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.17200727058239976
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": 1,
+   "level": 2,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.3287571191408034
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.6,
+   "turned": 0.0,
+   "side": 1,
+   "level": 2,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.43914868597131257
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.84,
+   "turned": 0.0,
+   "side": 1,
+   "level": 2,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.48092547073636194
+  },
+  {
+   "ratio": 0.34,
+   "index": 1.1,
+   "turned": 0.0,
+   "side": 1,
+   "level": 2,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.5218085740347935
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 1,
+   "share": 0.22140723532472664
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 1,
+   "share": 0.22783213600690086
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 2,
+   "share": 0.22342235891623702
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 2,
+   "share": 0.2336135238849588
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 3,
+   "share": 0.22414688676152864
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 3,
+   "share": 0.2373885784522416
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 5.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.22156635655668117
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 5.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.23295469251231884
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 10.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.2311265691255888
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 10.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.23822304564920677
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 20.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.2529696884671117
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 20.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 0.2539030289685308
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 5.0,
+   "later": 0,
+   "share": 0.23520759659708548
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": -1,
+   "level": 1,
+   "carrier_kHz": 5.0,
+   "later": 0,
+   "share": 0.23524014162175283
+  },
+  {
+   "ratio": 0.0,
+   "index": 0.42,
+   "turned": 20.0,
+   "side": 1,
+   "level": 1,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 2.9012519616816466e-05
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": 1,
+   "level": 0,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 6.230350219675198e-07
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 5.0,
+   "side": 1,
+   "level": 0,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 9.706360912061481e-07
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 10.0,
+   "side": 1,
+   "level": 0,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 1.8970689980321991e-06
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 20.0,
+   "side": 1,
+   "level": 0,
+   "carrier_kHz": 0.0,
+   "later": 0,
+   "share": 4.627111322938249e-06
+  },
+  {
+   "ratio": 0.34,
+   "index": 0.42,
+   "turned": 0.0,
+   "side": 1,
+   "level": 0,
+   "carrier_kHz": 5.0,
+   "later": 0,
+   "share": 1.3838825540904886e-06
+  }
+ ]
+}

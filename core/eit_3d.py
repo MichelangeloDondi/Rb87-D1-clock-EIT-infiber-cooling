@@ -12,14 +12,18 @@ from scipy.special import jv
 
 from . import cloud, constants as C, orbits as OB, quantum_3d as Q3, raman_cooling as RC, structure, trajectories as TR
 
-STEP_US, PARTS = 1.0, 8                                            # the time step, and the parts of it at whose ends a photon is placed
+STEP_US, HALVINGS = 4.0, 7                                          # the time step, and how often it is halved to find the moment of a photon, here within 0.03 us. Between two photons steps of 1 us change <n> by less than 2 percent
+                                                                   # and the norm by 1e-4
 NODES, LEVELS = 64, 16                                             # the radii up to the cut at which the light is computed, and the axial levels
-EMPTY = 1e-9                                                       # the weight below which a sublevel is left out of a step
+EMPTY = 1e-7                                                       # the weight below which a sublevel is left out of a step
+MARGIN = 3                                                         # the axial levels kept above the highest one with a weight of EMPTY: the light joins levels that far apart with an amplitude below 1e-3
+DECAYED = 5.0                                                      # the least exponent by which the amplitudes of the excited sublevels fall within a microsecond against those of the ground sublevels: their weight is then below 1e-4. Resonant light on
+                                                                   # |2,+2> makes it small for the stretched pair
 NG = len(structure.STATES)
 
 
 class Light:
-    """the sites across the core in the light of the problem at the settings x, with what core.quantum_3d.Site reads of a core.raman_cooling.Core, and at every radius the propagators of a step and of its parts, the map
+    """the sites across the core in the light of the problem at the settings x, with what core.quantum_3d.Site reads of a core.raman_cooling.Core, and at every radius the propagators of a step and of its halves, the map
     from the slow states to the whole state, the one back after a photon, the operators of the photons and their recoils"""
 
     def __init__(self, problem, x, home, levels=LEVELS, nodes=NODES, step_us=STEP_US):
@@ -29,7 +33,7 @@ class Light:
         self.radii = self.dr * np.arange(int(np.floor(self.r_wall / self.dr + 1e-9)) + 1)
         self.home, self.sites = structure.STATES.index(tuple(home)), []
         self.wave = 2 * np.pi / (1e-3 * (C.D1 if getattr(problem, "line", "D1") == "D1" else C.D2)["wavelength_nm"])
-        whole, parts, full, land, jumps, recoil = [], [], [], [], [], []
+        steps, full, land, jumps, recoil = [[] for _ in range(HALVINGS + 1)], [], [], [], []
         for r in self.radii:
             site = cloud.Site(problem, r)
             q = RC._motion(round(float(site.p), 12), levels)
@@ -38,8 +42,8 @@ class Light:
             size, ng = L.n, NG * n
             order = np.argsort(-L._lam.imag)
             slow = np.sort(order[:ng])
-            if (L._lam.imag[order[ng - 1]] - L._lam.imag[order[ng]]) * step_us < 10:
-                raise ValueError("the excited sublevels do not decay within a step")
+            if L._lam.imag[order[ng - 1]] - L._lam.imag[order[ng]] < DECAYED:
+                raise ValueError("the excited sublevels do not decay within a microsecond")
             R = L._S[:, slow]
             inv = np.linalg.inv(R[:ng])
             slave = R[ng:] @ inv
@@ -54,7 +58,8 @@ class Light:
                 out[np.ix_(rows, columns)] = M
                 return out
             turn = np.tile(q["E"], NG)                               # without the energies of the axial levels, so that the propagators change slowly with r
-            for store, dt in ((whole, step_us), (parts, step_us / PARTS)):
+            for k, store in enumerate(steps):
+                dt = step_us / 2 ** k
                 U = embedded((B * np.exp(-1j * (L._lam[slow] - zero) * dt)) @ Bi, at, at, (NG * levels, NG * levels))
                 store.append((np.exp(0.5j * turn * dt)[:, None] * U * np.exp(0.5j * turn * dt)[None, :]).T)
             full.append(embedded(np.vstack([np.eye(ng), slave]) @ Ci, every, at, (size * levels, NG * levels)).T)
@@ -67,8 +72,8 @@ class Light:
             self.sites.append(dict(p=float(site.p), E=q["E"]))
         self.bound = np.array([RC._motion(round(q["p"], 12), levels)["n"] for q in self.sites])
         self.rate = np.zeros((len(self.radii), NG))
-        self.whole, self.parts, self.full, self.land = (np.array(v) for v in (whole, parts, full, land))
-        self.cells = {name: (0.5 * (v[:-1] + v[1:])).astype(np.complex64) for name, v in (("whole", self.whole), ("parts", self.parts))}          # of the cell between two radii, in single precision, which the
+        self.whole, self.full, self.land = (np.array(v) for v in (steps[0], full, land))
+        self.cells = [np.array([0.5 * (a + b) for a, b in zip(v[:-1], v[1:])], np.complex64) for v in steps]          # of the step halved k times, in the cell between two radii, in single precision, which the
                                                                      # ten thousand steps of an atom hardly feel
         self.recoil = [np.array([rows[k] for rows in recoil]) for k in range(len(self.weights))]          # for each kernel: radii x emission nodes x levels x levels, for rows of amplitudes
         self.u = np.polynomial.legendre.leggauss(len(self.weights[0]))[0]
@@ -114,15 +119,20 @@ def follow(site, pos, vel, level, times_us, seed):
         w = np.sum(np.abs(psi_or_c) ** 2, axis=(0, 2))
         return np.nonzero(light.joined[np.nonzero(w > EMPTY * w.sum())[0]].any(axis=0))[0]
 
+    def held(c):
+        """the number of axial levels that the state needs in a step"""
+        w = np.sum(np.abs(c) ** 2, axis=(0, 1))
+        return min(int(np.nonzero(w > EMPTY * w.sum())[0][-1]) + 1 + MARGIN, N)
+
     chosen = {}
 
     def act(table, psi, which):
-        """the rows psi (points x sublevels which x levels) through the propagators table of the cells"""
-        key = (table, tuple(which), first, last)
+        """the rows psi (points x sublevels which x the lowest axial levels) through the propagators of the step halved table times"""
+        key = (table, tuple(which), psi.shape[2], first, last)
         if key not in chosen:
-            if len(chosen) > 8:
+            if len(chosen) > 24:
                 chosen.clear()
-            ix = (which[:, None] * N + ladder).ravel()
+            ix = (which[:, None] * N + ladder[:psi.shape[2]]).ravel()
             chosen[key] = light.cells[table][first:last][:, ix][:, :, ix].copy()
         return (psi.reshape(last - first, site.points, -1).astype(np.complex64) @ chosen[key]).reshape(psi.shape)
 
@@ -194,44 +204,48 @@ def follow(site, pos, vel, level, times_us, seed):
         return small["B"]
 
     while times:
-        some = active(c)
+        some, top = active(c), held(c)
         middle = float(np.sum(np.abs(c) ** 2 * e[:, None, None]) / np.sum(np.abs(c) ** 2))
-        a = c[:, some] * np.exp(-0.5j * e * dt)[:, None, None]
-        psi = (B32() @ a.reshape(len(e), -1).astype(np.complex64).view(np.float32)).view(np.complex64).reshape(-1, len(some), N)
+        a = c[:, some, :top] * np.exp(-0.5j * e * dt)[:, None, None]
+        psi = (B32() @ a.reshape(len(e), -1).astype(np.complex64).view(np.float32)).view(np.complex64).reshape(-1, len(some), top)
         above = site.E[rows()] - site.E[rows()][:, [ref]]
-        half = np.exp(-0.5j * above * dt)[:, None, :]
-        after = act("whole", psi * half, some) * half
+        half = np.exp(-0.5j * above[:, :top] * dt)[:, None, :]
+        after = act(0, psi * half, some) * half
         size, alive, shots = float(np.sum(np.abs(after) ** 2)), True, 0
         if norm * size >= threshold:
             norm *= size
             before = np.sum(np.abs(after) ** 2)
-            after = after * site.keep[rows()][:, None, :]
+            after = after * site.keep[rows()][:, None, :top]
             left = np.sum(np.abs(after) ** 2)
             if rng.random() * before > left:
                 alive = False
             else:
-                a = (B32().T @ after.reshape(len(after), -1).astype(np.complex64).view(np.float32)).view(np.complex64).reshape(-1, len(some), N)
+                a = (B32().T @ after.reshape(len(after), -1).astype(np.complex64).view(np.float32)).view(np.complex64).reshape(-1, len(some), top)
                 now = np.sum(np.abs(a) ** 2)
                 cut += 1 - now / left
                 c = np.zeros((len(e), NG, N), complex)
-                c[:, some] = a * np.exp(-0.5j * e * dt)[:, None, None] / np.sqrt(now)
-        else:
-            state = np.zeros((len(psi), NG, N), complex)
-            state[:, some] = psi
-            quarter = np.exp(-0.5j * above * dt / PARTS)[:, None, :]
-            for _ in range(PARTS):
-                which = active(state)
-                state[:, which] = act("parts", state[:, which] * quarter, which) * quarter
-                size = float(np.sum(np.abs(state) ** 2))
-                if norm * size < threshold:
-                    state = jump(state / np.sqrt(size))
-                    photons, shots, threshold, norm = photons + 1, shots + 1, rng.random(), 1.0
-                    if state is None:
-                        alive = False
+                c[:, some, :top] = a * np.exp(-0.5j * e * dt)[:, None, None] / np.sqrt(now)
+        else:                                                      # a photon falls into this step: the state goes on at the points, in pieces of the step that grow shorter toward each photon
+            state, left, turns = np.zeros((len(psi), NG, N), complex), 2 ** HALVINGS, {}          # what is left of the step, in units of its shortest piece
+            state[:, some, :top] = psi
+            while left and alive:
+                k = min(int(np.log2(left)), HALVINGS - 1)          # the longest piece that fits, of 2^k units
+                while True:
+                    which, top, h = active(state), held(state), HALVINGS - k
+                    if h not in turns:
+                        turns[h] = np.exp(-0.5j * above * dt / 2 ** h)[:, None, :]
+                    new = np.zeros_like(state)
+                    new[:, which, :top] = act(h, state[:, which, :top] * turns[h][:, :, :top], which) * turns[h][:, :, :top]
+                    size = float(np.sum(np.abs(new) ** 2))
+                    if norm * size >= threshold or k == 0:
                         break
-                else:
+                    k -= 1
+                left, state = left - 2 ** k, new / np.sqrt(size)
+                if norm * size >= threshold:
                     norm *= size
-                    state = state / np.sqrt(size)
+                else:
+                    state = jump(state)
+                    photons, shots, threshold, norm, alive = photons + 1, shots + 1, rng.random(), 1.0, state is not None
             if alive:
                 expand(state, max(shots, 1), middle)
                 c *= np.exp(-0.5j * e * dt)[:, None, None]

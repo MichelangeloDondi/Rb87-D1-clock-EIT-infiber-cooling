@@ -54,9 +54,9 @@ A hotter cloud delays both methods and changes their end little. From 400/60 µK
 
 ## Across the core
 
-![The rate of the cooling against the distance from the axis for pulses of three lengths, for degenerate Raman cooling and for EIT cooling, and the atoms that long pulses leave hot against the mean sideband of their orbits](images/fig4_across.png)
+![The rate of the cooling against the distance from the axis for pulses of three lengths and for EIT cooling, and the atoms that long pulses leave hot against the mean sideband of their orbits](images/fig4_across.png)
 
-*__Fig. 36.4. The pulses away from the axis.__ (a) The rate at which an atom at rest falls from n = 1 to n = 0, for pulses of three lengths and equal area, for degenerate Raman cooling and for EIT cooling with free tones. The gray area shows where the atoms spend their time. (b) The atoms that the published cooling of Fig. 36.2a leaves above half a quantum, against the axial frequency of their sites averaged over the orbit. The dotted lines are the detunings of the pulses.*
+*__Fig. 36.4. The pulses away from the axis.__ (a) The rate at which an atom at rest falls from n = 1 to n = 0, for pulses of three lengths and equal area and for EIT cooling with free tones. The gray area shows where the atoms spend their time. (b) The atoms that the published cooling of Fig. 36.2a leaves above half a quantum, against the axial frequency of their sites averaged over the orbit. The dotted lines are the detunings of the pulses.*
 
 A pulse cools the atoms whose red sideband lies within its spectrum. The sideband falls from 301 kHz on the axis to <!--v:sideband_11-->229<!--/v--> kHz at 11 µm. A long pulse of the same area therefore cools in a thin ring alone. With 120 µs the rate at 8 µm is <!--v:rate_long_8-->2.5<!--/v--> per millisecond and close to zero 2 µm away (Fig. 36.4a).
 
@@ -64,7 +64,7 @@ The long pulses of the published cooling show this effect in a cloud. With pulse
 
 The search ends at short pulses for this reason. Pulses of 17 µs cover the sidebands of nearly every atom. Their rate changes by <!--v:rate_flat-->3<!--/v--> percent out to 8 µm, falls to half at <!--v:half_um-->12<!--/v--> µm and holds <!--v:rate_14-->4<!--/v--> per millisecond at 14 µm. Such a pulse needs a peak Rabi frequency of 210 kHz on the axis, close to its detuning from the carrier. The smooth shape brings the atoms on the carrier back to where they started.
 
-Degenerate Raman cooling with pulses is fastest near 8 µm. Its field of 0.33 G brings the two states together 11 µm from the axis. It keeps more than half of this rate from the axis out to 12 µm. EIT cooling is slower than the pulses at every distance, by a factor of <!--v:eit_slower-->4<!--/v--> on the axis.
+EIT cooling is slower than the pulses at every distance, by a factor of <!--v:eit_slower-->4<!--/v--> on the axis.
 
 ## Degenerate Raman cooling
 
@@ -78,7 +78,9 @@ where B_c is the field that fully circular lattice light equals ([appendix of ch
 
 A field of <!--v:dr_field-->0.43<!--/v--> G makes the two states degenerate for an atom on the axis. The sideband falls by <!--v:dr_spread-->61<!--/v--> kHz within 10 µm from the axis, so that this weak coupling acts in a thin ring alone. The tilt also turns <!--v:dr_pi-->3<!--/v--> percent of the pumping light into π light, which excites the dark sublevel. In free space the pumping light can travel along the field and across the lattice. In the fiber all the light travels along the lattice.
 
-Two Raman beams of one frequency along the fiber give a stronger coupling, in a field tilted by 5°. Pulses between |1,−1⟩ and |1,0⟩ with such beams end at <!--v:deg_default-->0.0086<!--/v-->, and at an extinction ratio of 20 dB at <!--v:deg_20-->0.013<!--/v-->.
+Two further beams of one frequency along the fiber cannot replace the weak coupling. Their vector light shift stands still. Its part across the field couples the two sublevels and goes with sin θ_B. Its part along the field goes with cos θ_B and shifts them against each other, by an amount that changes from site to site.
+
+At θ_B = 5° a pulse of 17 µs with a peak Rabi frequency of 210 kHz moves <!--v:dr_moved-->1<!--/v--> percent of the atoms in n = 1. Without the shift it would move <!--v:dr_moved_free-->45<!--/v--> percent.
 
 ## Pulses on |1,0⟩ and on ⁸⁵Rb
 
@@ -88,7 +90,7 @@ Two Raman beams of one frequency along the fiber give a stronger coupling, in a 
 
 The transition |1,0⟩ → |2,0⟩ moves by 3.7 Hz/mG at 3.23 G, 380 times less than |1,−1⟩ → |2,−1⟩. Its pumping light runs along the fiber with both circular polarizations (Fig. 36.5a). On F = 1 → F′ = 0 this light leaves |1,0⟩ dark, since F′ = 0 holds m′ = 0 alone. On F = 2 its σ⁻ part drives F′ = 2 and its σ⁺ part F′ = 1. With one frequency for both parts some superpositions of F = 2 can stay dark ([validation](VALIDATION.md#b-one-atom-with-its-whole-density-matrix)).
 
-In Fig. 36.5 the detuning of the tone on F = 1 is a setting too. In pure light and a steady field the pulses on |1,−1⟩ then reach <!--v:end_default-->0.00051<!--/v--> and those on |1,0⟩ <!--v:zero_default-->0.0025<!--/v-->. A field that scatters by 50 mG along the fiber raises the first to <!--v:end_mG50-->0.018<!--/v--> and leaves the second as they are (Fig. 36.5b). At 10 dB the first end at <!--v:end_10-->0.018<!--/v--> and the second at <!--v:zero_10-->0.0031<!--/v-->, since their light holds both polarizations from the start (Fig. 36.5c). Pulses on |2,−2⟩ → |3,−2⟩ of ⁸⁵Rb end at <!--v:heavy_default-->0.0034<!--/v-->.
+In Fig. 36.5 the detuning of the tone on F = 1 is a setting too. In pure light and a steady field the pulses on |1,−1⟩ then reach <!--v:end_default-->0.00051<!--/v--> and those on |1,0⟩ <!--v:zero_default-->0.0025<!--/v-->. A field that scatters by 50 mG along the fiber raises the first to <!--v:end_mG50-->0.018<!--/v--> and leaves the second as they are (Fig. 36.5b). At 10 dB the first end at <!--v:end_10-->0.021<!--/v--> and the second at <!--v:zero_10-->0.0031<!--/v-->, since their light holds both polarizations from the start (Fig. 36.5c). In impure light the Raman beams are ellipses. Their circular parts shift |1,−1⟩ against |2,−1⟩, and the frequency of the beams follows this shift on the axis. Pulses on |2,−2⟩ → |3,−2⟩ of ⁸⁵Rb end at <!--v:heavy_default-->0.0034<!--/v-->.
 
 A field across the fiber turns the axis of the atoms, and the pumping light then has parts of every polarization. With 100 mG the estimate of the two pairs rises by a factor of <!--v:across_end_100-->1.3<!--/v--> and <!--v:across_zero_100-->1.1<!--/v-->, and with 300 mG by <!--v:across_end_300-->3.5<!--/v--> and <!--v:across_zero_300-->1.7<!--/v-->.
 
@@ -100,7 +102,7 @@ The area of the pulse has an edge above the settings found. With 10 percent more
 
 *__Fig. 36.6. Errors of the light and of the field__ for the clouds from 200/30 µK, with every other setting held. (a) Light with the opposite circular polarization at the extinction ratio given. (b) The error of the field in the worse direction. (c) The Rabi frequency of the Raman beams.*
 
-With the settings of pure light the pulses of one frequency reach <!--v:e_db20_one_frequency-->0.0032<!--/v--> at 20 dB and <!--v:e_db10_one_frequency-->0.024<!--/v--> at 10 dB (Fig. 36.6a). The design to build now has <!--v:eit_db20-->0.041<!--/v--> and <!--v:eit_db10-->0.23<!--/v--> with its settings held. Settings optimized for 10 dB bring the pulses to <!--v:end_10-->0.018<!--/v-->. The stretched pair of EIT cooling then ends at <!--v:own_pair-->0.0089<!--/v--> and the clock pair at <!--v:own_clock-->0.062<!--/v--> ([chapter 14](../14_polarization/README.md#every-configuration-optimized-alike)). The tone on F = 1 → F′ = 1 causes this rise. With the opposite polarization in this tone alone ⟨n⟩ at 20 dB is <!--v:e_db20_on1_one_frequency-->0.0029<!--/v-->, and with it in the other two tones <!--v:e_db20_on2_one_frequency-->0.0012<!--/v-->.
+With the settings of pure light the pulses of one frequency reach <!--v:e_db20_one_frequency-->0.0032<!--/v--> at 20 dB and <!--v:e_db10_one_frequency-->0.024<!--/v--> at 10 dB (Fig. 36.6a). The design to build now has <!--v:eit_db20-->0.041<!--/v--> and <!--v:eit_db10-->0.23<!--/v--> with its settings held. Settings optimized for 10 dB bring the pulses to <!--v:end_10-->0.021<!--/v-->. The stretched pair of EIT cooling then ends at <!--v:own_pair-->0.0085<!--/v--> and the clock pair at <!--v:own_clock-->0.064<!--/v--> ([chapter 14](../14_polarization/README.md#every-configuration-optimized-alike)). The tone on F = 1 → F′ = 1 causes this rise. With the opposite polarization in this tone alone ⟨n⟩ at 20 dB is <!--v:e_db20_on1_one_frequency-->0.0029<!--/v-->, and with it in the other two tones <!--v:e_db20_on2_one_frequency-->0.0012<!--/v-->.
 
 The transition |1,−1⟩ → |2,−1⟩ moves by 1.4 kHz/mG. An error of the field of 20 mG leaves ⟨n⟩ as it is, and one of 50 mG raises it to <!--v:e_mG-50_one_frequency-->0.0084<!--/v--> in the worse direction (Fig. 36.6b). The clock pair of EIT cooling tolerates a gauss. A change of the Rabi frequency by 20 percent has no effect within the errors (Fig. 36.6c).
 

@@ -50,7 +50,7 @@ U_{F,m}(z) = -\frac{U_0}{2} \left[1 + \cos \theta \cos 2 k_\mathrm{t} z + \kappa
 \pageeq{A45.4}{eq:A45.4}
 \end{equation}
 
-Its minimum lies at tan $2k_t$ $z = \kappa$ $g_F$ $m_F$ tan $\theta$, which is Eq.~\eqref{eq:45.3} for a small $\kappa$. The depth between the maxima and the minima of the intensity falls with cos $\theta$. The calculation keeps the depth of the sites, which takes a power larger by 1/cos $\theta$. The light that then stays in the minima deepens the trap across the core and is left out.
+Its minimum lies at tan $2k_t$ $z = \kappa$ $g_F$ $m_F$ tan $\theta$, which is Eq.~\eqref{eq:45.4} for a small $\kappa$. The depth between the maxima and the minima of the intensity falls with cos $\theta$. The calculation keeps the depth of the sites, which takes a power larger by 1/cos $\theta$. The light that then stays in the minima deepens the trap across the core and is left out.
 
 The two sublevels $|1,-1\rangle$ and $|2,-2\rangle$ differ by 3/2 in $g_F$ $m_F$. A state of one site has the overlap $\langle n'|\exp(-i\delta z \hat{p}/\hbar)|n\rangle$ with those of the other one, and the first sideband has the strength $\delta z/2z_{0}$ of the carrier.
 
@@ -66,16 +66,54 @@ The curve of Fig.~\ref{fig:45.3}$b$ adds four errors as squares. These are the c
 
 \section{The modulator in a lattice beam}\label{chapters:45_lattice_light_appendix:f-the-modulator-in-a-lattice-beam}
 
-The beam from below carries the light of the lattice with one linear polarization and the modulated light, with the relative amplitude a, with the other one. The beam from above has the first polarization alone. The product of the two polarization components is
+The beam from below passes the modulator and then the wave plate. Its field has a part along the polarization of the beam from above, with the amplitude of that beam, and the crossed part $i \xi$. The product of the two polarization components of the lattice light is
 \begin{equation}
-E_x^* E_y = 2 a \cos(k_\mathrm{t} z) e^{i (k_\mathrm{t} z + \varphi)} e^{i \beta \sin \omega t},
+E_x^* E_y = i \xi \left[1 + e^{i (2 k_\mathrm{t} z + \beta \sin \omega_\mathrm{m} t)}\right],
 \pageeq{A45.5}{eq:A45.5}
 \end{equation}
 
-\noindent and its imaginary part gives the vector light shift. The part that oscillates at the frequency $\omega$ of the modulator is
+\noindent and twice its imaginary part gives Eq.~\eqref{eq:45.5}. The term 1 comes from the modulated beam alone. Its phases cancel, so that the lines of one beam drive nothing. A quarter-wave plate at the angle $\chi$ to the linear polarization behind the modulator gives $\xi$ = tan $\chi$, 19$^\circ$ for the ratio of the chapter. The mean of the intensity over a period of the drive is 2 + $\xi^{2} + 2J_{0}$($\beta$) cos($2k_t$ $z$) in units of the other beam. The interference and with it the squared axial frequency therefore fall by $J_{0}$($\beta$).
+
+For a crossed part of the amplitude a and the phase $\varphi$ against the part along the other beam, the part that oscillates at the frequency of the modulator is
 \begin{equation}
-4 a J_1(\beta) \cos(k_\mathrm{t} z) \cos(k_\mathrm{t} z + \varphi) \sin \omega t = 2 a J_1(\beta) \left[\cos \varphi + \cos(2 k_\mathrm{t} z + \varphi)\right] \sin \omega t.
+4 a J_1(\beta) \cos(2 k_\mathrm{t} z + \varphi) \sin \omega_\mathrm{m} t
 \pageeq{A45.6}{eq:A45.6}
 \end{equation}
 
-A second beam whose frequency differs from that of the lattice has one resonant line, and it leaves half of the amplitude, aJ$_{1}$($\beta$)(1 + exp(2$ik_t$ $z$)). Both hold for the same modulated power. At an antinode Eq.~\eqref{eq:A45.6} is $-2$aJ$_{1}$($\beta$) sin($2k_t$ $z$) for $\varphi = 90 ^\circ$, an odd function without a carrier.
+\noindent in units of the vector light shift $\kappa U_{1}$ by one circular beam, with $z$ from the maximum of the intensity. The ellipse has a = $\xi$ and $\varphi = 90 ^\circ$ and gives $-4 \xi J_{1}$($\beta$) sin($2k_t$ $z$), an odd function without a carrier. Two linear polarizations at an angle have $\varphi = 0$, and an even function drives the carrier alone. A line of a second beam with the relative amplitude $a'$ gives $2a'$[1 + exp(2$ik_t$ $z$)] in the same units, so that the sidebands are equal for $a' = 2\xi J_{1}$($\beta$).
+
+\section{A field across the fiber}\label{chapters:45_lattice_light_appendix:g-a-field-across-the-fiber}
+
+The oscillating part of Eq.~\eqref{eq:A45.2} and the circular part of the lattice light both act along the fiber. In a field along the fiber they are diagonal in $m$. In a field across it the operator $2S_z$ becomes $2S_x$ in the basis of the field and changes $m$ by one. Its elements from $|1,-1\rangle$ are
+\begin{equation}
+\langle 2,-2|2S_x|1,-1\rangle = \frac{\sqrt{3}}{2}, \qquad \langle 2,0|2S_x|1,-1\rangle = \langle 1,0|2S_x|1,-1\rangle = \frac{1}{2\sqrt{2}},
+\pageeq{A45.7}{eq:A45.7}
+\end{equation}
+
+\noindent apart from signs. The first one equals that of $|1,-1\rangle \to |2,-1\rangle$ in the field along the fiber. The last one is smaller by $\surd$6 and drives $|1,-1\rangle \to |1,0\rangle$.
+
+The circular part $C$ acts on every ground sublevel as the magnetic field $B_C = \kappa$CUp/$\mu_B$ along the fiber, which is 0.17~G for $C = 1$ on the axis. It adds to a field $B_{0}$ across the fiber as a vector, and the field at the atom grows by
+\begin{equation}
+\delta B = \frac{B_C^2}{2 B_0}.
+\pageeq{A45.8}{eq:A45.8}
+\end{equation}
+
+For $C = 0.8$ and $B_{0} = 3$~G this is 3~mG, or 6~kHz on $|1,-1\rangle \to |2,-2\rangle$, which moves by 2.1~kHz/mG.
+
+The field turns by 90$^\circ$ after the cooling. The atoms stay in their sublevel when this takes much longer than a Larmor period of 0.5~$\mu s$.
+
+\section{The moving pattern}\label{chapters:45_lattice_light_appendix:h-the-moving-pattern}
+
+The part of the second beam with the polarization of the lattice has the light shift $U_w$. With that of the lattice beam from above, $U_{1}$, it gives the potential
+\begin{equation}
+V(z, t) = -2 \sqrt{U_1 U_\mathrm{w}} \cos\left(2 k_\mathrm{t} z - \Omega t\right),
+\pageeq{A45.9}{eq:A45.9}
+\end{equation}
+
+\noindent with $\Omega$ the difference of the two frequencies. It pulls the atom with the force $F_{0}$ sin $\Omega t$, where $F_{0} = 4k_t$($U_{1} U_w$)\textasciicircum{}(1/2). For $\Omega$ far above the axial frequency the atom follows with the small velocity $F_{0}/m \Omega$. When the pattern appears at once, an oscillation of this velocity remains. The mean over its phases is
+\begin{equation}
+\langle n \rangle = \left(\frac{F_0}{2 m \Omega \omega_z z_0}\right)^2,
+\pageeq{A45.10}{eq:A45.10}
+\end{equation}
+
+\noindent which falls as $\Omega^{-2}$. At 110~MHz it is 0.0000004. A pattern that grows slowly leaves less.

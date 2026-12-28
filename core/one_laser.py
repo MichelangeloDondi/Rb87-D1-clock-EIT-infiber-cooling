@@ -13,7 +13,7 @@ import numpy as np
 from scipy.special import jv
 
 import config
-from . import constants as C, free as F, raman as RA, raman_cooling as RC, raman_schemes as RS
+from . import constants as C, free as F, raman as RA, raman_cooling as RC, raman_schemes as RS, structure
 
 SPLITTING_GHZ, AREA = RA._ground_GHz(2) - RA._ground_GHz(1), 2 * np.pi * 0.120 * 0.42 * RA.TAU_US          # AREA is the area of the pulse that measures <n> (chapter 15), in rad
 X, Y = {1: -1 / np.sqrt(2), -1: 1 / np.sqrt(2)}, {1: 1j / np.sqrt(2), -1: 1j / np.sqrt(2)}          # the crossed linear polarizations of the two beams
@@ -47,7 +47,7 @@ def response(forward, returned, pairs, m=-1):
     dipole = lambda s, e, pol: sum(c * RA.dipole(s[0], s[1], e[0], e[1], e[2], q) for q, c in pol.items() if e[2] == s[1] + q)
     rabi = sum(A * np.conj(B) * dipole(g, e, p) * np.conj(dipole(h, e, q)) / (2 * (nu - (e[3] - E[0]))) for (nu, A, p), (_, B, q) in pairs for e in levels)
     moved, photons, other = {g: 0.0, h: 0.0}, 0.0, 0.0
-    sublevels = [(F_, m) for F_ in (1, 2) for m in range(-F_, F_ + 1)]
+    sublevels = structure.STATES
     for nu, A, p in forward + returned:
         out = {}
         for e in levels:
@@ -68,6 +68,34 @@ def light(below_GHz, R, index=1.0, theta=np.pi, f_A=-0.268, m=-1):
     """response() of one modulated laser, with its Rabi frequency over that of two lasers of the same powers (part)"""
     q = response(*beams(below_GHz, index, theta, f_A, R), m=m)
     return dict(q, part=q["rabi"] / response(*two(below_GHz, R), m=m)["rabi"], below_GHz=below_GHz, R=R, index=index)
+
+
+def scattered(lines):
+    """the photons that an atom in each ground sublevel (row) scatters into each other one (column) from the lines of a beam in the time in which their intensity gives a Rabi frequency of one, to be scaled as in near(). The amplitudes of
+    one line through every excited sublevel add, and each line and each polarization of the photon adds its probability"""
+    levels, E, out = RA._levels(), {1: RA._ground_GHz(1), 2: RA._ground_GHz(2)}, np.zeros((len(structure.STATES),) * 2)
+    for i, (F_, m) in enumerate(structure.STATES):
+        for nu, A, pol in lines:
+            amplitude = {}
+            for e in levels:
+                if abs(e[2] - m) != 1:
+                    continue
+                a = A * pol.get(e[2] - m, 0.0) * RA.dipole(F_, m, e[0], e[1], e[2], e[2] - m) / (2 * (nu - (e[3] - E[F_])))
+                ends = [(k, e[2] - s[1], RA.dipole(s[0], s[1], e[0], e[1], e[2], e[2] - s[1])) for k, s in enumerate(structure.STATES) if abs(e[2] - s[1]) <= 1]
+                total = sum(c ** 2 for *_, c in ends)
+                for k, q, c in ends:
+                    amplitude[k, q] = amplitude.get((k, q), 0.0) + np.sqrt(e[4] / total) * c * a
+            for (k, _), v in amplitude.items():
+                out[i, k] += abs(v) ** 2
+    return out
+
+
+def near(m=0, R=1.0, below_GHz=0.5 * SPLITTING_GHZ):
+    """response() of light from the cooling laser through AOMs, with one frequency in each beam. Both beams stand below_GHz under their lines, by default halfway between the two ground levels. Light so close to the line scatters from every
+    ground sublevel, and scattered holds these photons in a pulse of the area AREA (core.raman_cooling)"""
+    forward, returned, pairs = two(below_GHz, R)
+    q = response(forward, returned, pairs, m=m)
+    return dict(q, scattered=scattered(forward + returned) / q["rabi"] * AREA, below_GHz=below_GHz, R=R)
 
 
 def ellipse(angle, circular=0.0):
@@ -190,3 +218,38 @@ def cloud_pulsed(job):
     p, beside = _pulsed(x, dB, q)
     core = RC.Core(RS.FIELD_G, pumping(x, dB, sign), (p,), *RS.SCHEMES[PULSED]["pair"], levels=RS.LEVELS["default"], **beside)
     return RC.evaluate(core, [("pulse", 0), ("pump", x[3])], RS.COUNT, "%s %d" % (RS.CAMPAIGN, number), "default", seed=5 + number)
+
+
+# the cooling by pulses of the cooling laser through AOMs, close to the line ---------------------------------------------------------------------------------------
+NEAR = {"m = 0": dict(settings=8, start=[231.8, 17.4, 215.0, 4.6, 1.18, 0.09, -9.8, -3.2, 0.3, 0.1], lower=[60.0, 6.0, 10.0, 2.0, 0.0, -1.3, -40.0, -4.0, 0.0, -1.0], upper=[420.0, 60.0, 400.0, 30.0, 1.2, 1.6, 20.0, 4.0, 1.2, 1.2]),
+        "end": dict(settings=7, start=[230.0, 17.4, 210.0, 2.2, 1.35, 0.12, -11.0, 0.3, 0.1], lower=[60.0, 6.0, 10.0, 2.0, 0.0, -1.3, -60.0, 0.0, -1.0], upper=[420.0, 60.0, 400.0, 30.0, 1.8, 1.6, 40.0, 1.2, 1.2])}
+# the settings of each scheme of core.raman_schemes, after them follow and the logarithm of the power of the second beam over that of the first, with the start of a search and its limits
+
+
+def _near(job):
+    """(pumping light, pulse, photons of the Raman beams, pumping time in us, light) of the job (scheme, settings, extinction ratio, sign of its ellipse, distance from the line in GHz)"""
+    name, x, dB, sign, below_GHz = job
+    n, c = NEAR[name]["settings"], F.Condition(extinction_dB=dB)
+    q = near(RS.SCHEMES[name]["pair"][0][1], 10 ** x[-1], below_GHz)
+    pulse = replace(RS.pulse(name, x[:n], c, 0.0), shift=q["shift"], follow=x[n])
+    part = 2e-3 * np.pi * x[2] * 0.42 * RC.clocked(x[1]) / AREA
+    return pumping(x, dB, sign) if name == PULSED else RS.light(name, x[:n], c), pulse, part * q["scattered"], x[3], q
+
+
+def estimate_near(job):
+    """<n> of the estimate of chapter 36 for a job of _near"""
+    pair = RS.SCHEMES[job[0]]["pair"]
+    try:
+        pumps, pulse, photons, pump_us, _ = _near(job)
+        n, _ = RC.Estimate("default", RS.LEVELS["default"], RS.FIELD_G, home=pair[0], other=pair[1])(pumps, pulse, pump_us, (7e3, 8.5e3, 1e4), scattered=photons)
+        return min(float(np.mean(n)), 5.0)
+    except (ValueError, np.linalg.LinAlgError):
+        return np.nan
+
+
+def cloud_near(job):
+    """a moving cloud for the same job with a number, which gives it atoms and random numbers of its own"""
+    *rest, number = job
+    pumps, pulse, photons, pump_us, _ = _near(rest)
+    core = RC.Core(RS.FIELD_G, pumps, (pulse,), *RS.SCHEMES[rest[0]]["pair"], levels=RS.LEVELS["default"], scattered=photons)
+    return RC.evaluate(core, [("pulse", 0), ("pump", pump_us)], RS.COUNT, "near %d" % number, "default", seed=100 + number)

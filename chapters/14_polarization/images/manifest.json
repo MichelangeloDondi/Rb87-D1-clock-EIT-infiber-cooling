@@ -19,7 +19,7 @@
   "../results/field.json": "5375b9b6fd153e9c3104d1a1e2cc56816b319b7f49a8ed7e0ae17a0a8cd1394c"
  },
  "fig6_alike": {
-  "../results/equal.json": "6ecf4a9788060bcf2b017c03826803c68467fce16c3c0e9bccc73795986a50a5"
+  "../results/equal.json": "773e866df094f501da35fba8deec2d4c2c618fcd17888cfda5b2b2f469094de5"
  },
  "figV1_axis": {
   "../results/axis.json": "bdbd10797d6cfb56aa7cd23b7d293348719b1addb92aa0a95524277ba77440c7"
@@ -28,6 +28,6 @@
   "../results/axis.json": "bdbd10797d6cfb56aa7cd23b7d293348719b1addb92aa0a95524277ba77440c7"
  },
  "figV3_waves": {
-  "../results/waves.json": "5b434d3d7ad6d2c06c5d87cb61765d8312247d73b12b457fb1e09606667c7bb3"
+  "../results/waves.json": "595e90d462dd0525dda69b0a5fe1ea7bc95329126b16f313865523b0e239fbf7"
  }
 }

@@ -295,6 +295,7 @@ def page_values(d):
             v[head + "lines_share"] = "%.0f" % (100 * (q["lines"][0]["n_window"] / q["lines"][1]["n_window"] - 1))
     for i, r in enumerate(steps(d)):
         v.update({"step_%d" % i: two(r["n_window"]), "pm_step_%d" % i: pages.pm(r["n_window"], r["sem_window"]), "step_estimate_%d" % i: two(r["n"])})
+    v["step_2"] = two(alike["D2 clock, AOMs"][None]["n_window"])          # with every tone free this is the pair of chapter 14
     for n, q in d.get("levels", {}).items():                       # the cloud from 400/60 uK with n axial levels
         v.update({"hot_n_" + n: pages.pm(q["n_window"], q["sem_window"]), "hot_share_" + n: "%.2g" % (100 * q["above_7"]), "hot_part_" + n: "%.0f" % (100 * q["part_above_7"]), "hot_P0_" + n: "%.1f" % (100 * q["P0"])})
     for r in d.get("numerics", dict(rows=[]))["rows"]:

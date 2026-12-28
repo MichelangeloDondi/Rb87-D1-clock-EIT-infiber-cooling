@@ -6,7 +6,8 @@ Fig. 33.1 (images/fig1_arms.png): the laser, its two arms near the hyperfine lin
 Fig. 33.2 (images/fig2_layout.png): the path of the light from the laser to the two ends of the fiber.
 Fig. 33.3 (images/fig3_power.png): the efficiency of published modulators against the shift that the arms need, and the power of every tone in the fiber against the power at hand.
 Fig. 33.4 (images/fig4_leftover.png): the estimate of <n> with light of the laser itself in the fiber, when an electro-optic modulator makes the light on the lower ground level, and with a tone that runs back along the fiber.
-Fig. 33.5 (images/fig5_isotopes.png): <n> of both isotopes from the same vapor, and the atoms that end in the axial ground level.
+Fig. 33.5 (images/fig5_combs.png): every line of two electro-optic modulators, one for each beam, against the transitions of the atom.
+Fig. 33.6 (images/fig6_isotopes.png): <n> of both isotopes from the same vapor, and the atoms that end in the axial ground level.
 Fig. A33.1 (images/figA1_ranking.png): the signal of every line of the vapor and the modulators of the best plan with the laser there.
 Fig. V33.1 (images/figV1_pump.png): the signal of the closed lines against the intensity of the pump beam.
 
@@ -27,7 +28,7 @@ from core import aom, figures, optimize as O, overview, pages, style         # n
 CHAPTER, ROOT = 33, os.path.dirname(HERE)
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
 LASER_W, SYNTHESIZER_dBc, POOR_dBc = 20e-3, -130.0, -110.0          # the laser at 780 nm, and the noise of a good and of a poor synthesizer a few hundred kilohertz from its carrier (dBc/Hz)
-FILES = ("lines", "vapor", "layouts", "plan", "leftover", "mirrored", "leak", "guarded", "clouds", "collisions", "alike", "vapors")
+FILES = ("lines", "vapor", "layouts", "plan", "leftover", "two_modulators", "mirrored", "leak", "guarded", "clouds", "collisions", "alike", "vapors")
 MORE = 0.7217 / 0.2783                                             # atoms of 85Rb for each atom of 87Rb from the same vapor
 LOADED = (0.0, 1.4, 14.0)                                          # the partners of an atom of 87Rb with one atom in a site, 1e4 and 1e5 atoms. An atom of 85Rb has MORE times as many
 INK = {"85": style.OKABE_ITO["vermilion"], "87": style.MUTED}
@@ -360,6 +361,48 @@ VAPOR = (("87", "D2 stretched"), ("87", "D2 clock 2"), ("85", "D2 stretched"), (
 ENDS = {"87": "clock pair", "85": "end pair"}
 
 
+def combs_figure(d):
+    """every line of two electro-optic modulators, one for each beam, at the atoms (run.two_modulators): its power against its frequency for the clock pair (a) and the stretched pair (b) of 87Rb in pure light. The beam of the
+    control points up and the other one down, each over the strongest line of the control's beam. The bands hold the transitions of the two ground levels"""
+    rows = [r for r in d["two_modulators"]["87"] if "lines" in r]
+    fig, axes = style.figure("two", 7.4, ncols=2)
+    fig.subplots_adjust(left=0.080, right=0.985, bottom=0.150, top=0.865, wspace=0.05)
+    floor, side = 8.0, {1: 1, -1: -1}                               # the decades drawn on each side of the zero line
+    for ax, r, letter in zip(axes, rows, "ab"):
+        most = max(q["rabi0_MHz"] for q in r["lines"]) ** 2
+        for g in (2, 1):
+            x = [1e-3 * f for (F, _), f in aom.lines("D2").items() if F == g]
+            ax.axvspan(min(x) - 0.12, max(x) + 0.12, color=style.LIGHT, lw=0, zorder=0)
+            ax.text(0.5 * (min(x) + max(x)), floor + 0.45, "F = %d" % g, ha="center", va="bottom", fontsize=style.TEXT_MIN_PT)
+        for q in r["lines"]:
+            y = np.log10(q["rabi0_MHz"] ** 2 / most) + floor
+            if y <= 0:
+                continue
+            up, own = side[q["direction"]], q["name"] in SAID
+            color = style.COLOR[q["name"]] if own else style.MUTED
+            x = 1e-3 * q["f_MHz"]
+            alone = q["q"] != next(p["q"] for p in r["lines"] if p["name"] in ("control", "probe") and p["direction"] == q["direction"])          # in the other polarization, from an AOM
+            ax.plot([x, x], [0, up * y], color=color, lw=1.8 if own else 1.1, ls=style.DASHED if alone else "-", zorder=3 if own else 2)
+            ax.plot([x], [up * y], marker="o" if own else "_", ms=4.2 if own else 6, mew=1.1, color=color, ls="none", zorder=4)
+            order = q["name"].split()[1].replace("-", "−") if q["name"].startswith("line") else ""
+            if order:
+                ax.text(x, up * (y + 0.25), order, ha="center", va="bottom" if up > 0 else "top", fontsize=style.TEXT_MIN_PT, color=color)
+            else:
+                left = q["name"] == "parked carrier"
+                ax.text(x + (-0.5 if left else 0.55), up * (y - 0.1), SAID.get(q["name"], q["name"].replace(" ", "\n")), ha="right" if left else "left", va="center", fontsize=style.TEXT_MIN_PT, linespacing=1.0,
+                        bbox=dict(fc="white", ec="none", pad=0.4, alpha=0.85), zorder=6)
+        ax.axhline(0, color=style.INK, lw=0.7, zorder=5)
+        ax.set(xlim=(-22, 14), ylim=(-floor - 0.3, floor + 0.3), xlabel="frequency from the center of the D2 line (GHz)")
+        ticks = [(s * (floor - k), "1" if k == 0 else "10%s" % {2: "⁻²", 4: "⁻⁴", 6: "⁻⁶"}[k]) for s in (1, -1) for k in (0, 2, 4, 6)]
+        ax.set_yticks([v for v, _ in ticks], [t if ax is axes[0] else "" for _, t in ticks])
+        ax.text(-21.5, floor + 0.2, "beam of the control", ha="left", va="top", fontsize=style.TICK_PT)
+        ax.text(-21.5, -floor - 0.1, "beam of the probe", ha="left", va="bottom", fontsize=style.TICK_PT)
+        ax.set_title("%s pair" % r["name"].split()[1].rstrip(","), fontsize=style.LABEL_PT, pad=13)
+        style.panel(ax, letter, x=0.0, y=1.075)
+    axes[0].set_ylabel("power over that of the control")
+    figures.save(fig, IMAGES, "fig5_combs", path("two_modulators"))
+
+
 def isotopes_figure(d):
     shown = [(iso, case, same_vapor(d, iso, case)) for iso, case in VAPOR]
     shown = [q for q in shown if q[2]]
@@ -396,7 +439,7 @@ def isotopes_figure(d):
     bx.set_yticks([])
     for ax, letter in zip(axes, "abc"):
         style.panel(ax, letter, x=0.0, y=1.02)
-    figures.save(fig, IMAGES, "fig5_isotopes", path("vapors"))
+    figures.save(fig, IMAGES, "fig6_isotopes", path("vapors"))
 
 
 def page_values(d):
@@ -405,7 +448,12 @@ def page_values(d):
     v["laser_mW"] = "%.0f" % (1e3 * LASER_W)
     clouds = O.load(os.path.join(ROOT, "32_free_tones", "results"), "clouds.json")
     clock = next(rows[0] for case, rows in clouds["87"].items() if case.startswith("D2 clock"))
-    v.update(n_clock=pages.plain(clock["n_window"]), photons="%.0f" % clock["photons"])
+    v.update(n_clock=pages.plain(overview.alike(os.path.dirname(ROOT))["D2 clock, AOMs"][None]["n_window"]), photons="%.0f" % clock["photons"])
+    weak = os.path.join(RESULTS, "weak.json")                      # the pairs in a field of at most 5 G
+    if os.path.exists(weak):
+        for iso, q in O.load(RESULTS, "weak.json").items():
+            for case, rows in q["pairs"].items():
+                v.update({"weak_%s_%s_%s" % (iso, "clock" if "clock" in case else "stretched", "pure" if r["extinction_dB"] is None else "%g" % r["extinction_dB"]): pages.plain(r["n_window"]) for r in rows if "n_window" in r})
     v.update({"n_stretched_" + iso: pages.plain(q["D2 stretched"][0]["n_window"]) for iso, q in clouds.items() if "D2 stretched" in q})
     cooling = {iso: max(levels(d, iso, GROUND[iso][0])) for iso in ("85", "87")}                                    # F -> F' = F + 1
     repump = {iso: max(levels(d, iso, GROUND[iso][1])) for iso in ("85", "87")}
@@ -477,6 +525,11 @@ def page_values(d):
     q = d["leftover"]["87"]
     good = [np.array(c["n"]["0"])[[q["offsets_MHz"].index(f) for f in (-100, 100)]] / c["alone"] for c in q["cases"].values()]
     v.update(leftover_good="%.0f" % np.ceil(100 * np.max(np.abs(np.array(good) - 1))))
+    rows = d["two_modulators"]["87"]                               # an electro-optic modulator for each beam: the drives, the indices and the change of the estimate by every further line
+    comb = {(r["name"], c["sideband"]): c for r in rows if r["extinction_dB"] is None for c in r["comb"]}
+    pump, probe = (comb["D2 clock, AOMs", t] for t in ("dark-state pump", "probe"))
+    v.update(two_pump="%.0f" % pump["drive_MHz"], two_probe="%.0f" % probe["drive_MHz"], two_index_pump="%.3f" % pump["index"], two_index_probe="%.2f" % probe["index"], two_apart="%.0f" % abs(pump["carrier_MHz"] - probe["carrier_MHz"]),
+             two_parked="%.1f" % (1e-3 * comb["D2 stretched, AOMs", "probe"]["drive_MHz"]), two_change="%.1f" % (0.1 * np.ceil(1000 * max(abs(r["modulators"] / r["alone"] - 1) for r in rows))))
     return v
 
 
@@ -523,7 +576,7 @@ def page_content():
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
-FIGURES = {"isotopes": (isotopes_figure, ("vapors",)), "arms": (arms_figure, ("lines", "plan", "vapor")), "layout": (layout_figure, ("lines", "plan")), "power": (power_figure, ("lines", "plan")), "pumps": (pumps_figure, ("vapor",)), "ranking": (ranking_figure, ("vapor", "layouts", "plan")), "leftover": (leftover_figure, ("leftover", "mirrored", "leak"))}
+FIGURES = {"isotopes": (isotopes_figure, ("vapors",)), "combs": (combs_figure, ("two_modulators",)), "arms": (arms_figure, ("lines", "plan", "vapor")), "layout": (layout_figure, ("lines", "plan")), "power": (power_figure, ("lines", "plan")), "pumps": (pumps_figure, ("vapor",)), "ranking": (ranking_figure, ("vapor", "layouts", "plan")), "leftover": (leftover_figure, ("leftover", "mirrored", "leak"))}
 
 if __name__ == "__main__":
     d = load(*FILES)

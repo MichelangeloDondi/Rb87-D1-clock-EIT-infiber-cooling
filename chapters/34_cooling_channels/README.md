@@ -42,6 +42,8 @@ On the D2 line one channel already cools from the axis to <!--v:r_d2-->14<!--/v-
 
 The next hyperfine level makes this difference. F′ = 3 lies above the repumper on F = 2 and above the control. Both push |2,+1⟩ down through it, by <!--v:f3_repumper-->130<!--/v--> and <!--v:f3_control-->74<!--/v--> kHz on the axis, and the frequency of the probe makes up for these shifts there. Farther out the shifts fall while the frequency stays, which lifts the narrow resonance to the sideband.
 
+The light of one laser with one EOM does the same. The shift S defined below is then <!--v:laser_d2_S-->0.79<!--/v--> ω_z on the D2 line, and the resonance stays within <!--v:laser_d2_most-->18<!--/v--> kHz of the sideband out to 14 µm. Its width falls from <!--v:laser_d2_width-->35<!--/v--> to <!--v:laser_d2_width_edge-->11<!--/v--> kHz. On the D1 line S is <!--v:laser_d1_S-->−0.06<!--/v--> ω_z, and the two meet at <!--v:laser_d1_meets-->7<!--/v--> µm alone.
+
 The D1 line has no level close above F′ = 2 that could add such a shift. A further tone can supply it there (Fig. 34.5).
 
 One formula holds for both lines ([Appendix B](APPENDIX.md#b-the-narrow-resonance-across-the-core)). Where the guided light has the share p(r) of its intensity on the axis the narrow resonance lies at the two-photon detuning

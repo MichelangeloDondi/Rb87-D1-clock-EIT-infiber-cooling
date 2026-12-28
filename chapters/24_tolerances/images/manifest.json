@@ -4,7 +4,10 @@
  "fig3_tuning": {},
  "fig4_apparatus": {},
  "fig5_optimized": {
-  "../results/impure.json": "7c26c72391c45e93eb5d3e4529f135557db8551f5f5d0c3e2a9cdf3174131880",
-  "../results/optimized.json": "4d2db3b0ddc6083998752df250f8dbaf70a4808b04331eac92635f38500581ed"
+  "../results/optimized.json": "e521a1205661c90be367285d051a23158fa745bab52fbeac8821155e9315844c"
+ },
+ "fig6_drives": {
+  "../results/drives.json": "a8a864989ad90a5fdce6efc5de25376a4a5e99637b4cf5614531755ce0b856d0",
+  "../results/now.json": "97738a25ca52f224b06a517ae7320f49487c2123e3c82d77aa7d493794b410f5"
  }
 }

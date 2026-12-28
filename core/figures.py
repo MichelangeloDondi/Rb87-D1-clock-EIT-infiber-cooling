@@ -2084,7 +2084,10 @@ def concept_figure(root):
              "later": dict(color=ME, ls="-", marker="D", lw=style.DATA_PT)}
     names = {"now": "D2, to build now", "model": "D1, model system", "later": "D1, long term"}
     sources = []
-    for k, (key, (path, q)) in enumerate(designs(root).items()):
+    shown, light = designs(root), os.path.join(places.folder(root, "14_polarization"), "results", "equal.json")
+    with open(light, encoding="utf-8") as f:                       # the design to build now with its light optimized
+        shown["now"] = (light, next(r for r in json.load(f)["rows"] if r["name"] == "D2 clock, EOM" and r["extinction_dB"] is None))
+    for k, (key, (path, q)) in enumerate(shown.items()):
         t, n_t = np.array(q["times_us"]) * 1e-3, np.array(q["n_t"])
         ax3.plot(t, n_t, ms=3.0, label=names[key], zorder=3 + k, **looks[key])
         sources.append(path)

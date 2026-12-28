@@ -14,15 +14,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 STORE = os.path.join(ROOT, "images", "examples.json")
 START = 0.617                                                      # <n> of the start at 100/15 uK
-# the options of each command, and the configuration and the extinction ratio of chapter 14 for the same case (None where the study has no such case)
+# the options of each command, and the configuration and the extinction ratio of the study for the same case (None where the study has no such case)
 COMMANDS = (("", ("D2 clock, EOM", None)), ("--purity 10", ("D2 clock, EOM", 10.0)), ("--pair stretched", ("D2 stretched, EOM", None)),
             ("--pair stretched --purity 10", ("D2 stretched, EOM", 10.0)), ("--light aoms", ("D2 clock, AOMs", None)), ("--line D1", ("D1 clock, EOM", None)),
-            ("--line D1 --pair stretched", ("D1 stretched, EOM", None)), ("--partners 1.4", ("D2 clock, EOM", 1.4)), ("--returned 0.25", None), ("--returned 0.25 --optimize", None),
+            ("--line D1 --pair stretched", ("D1 stretched, EOM", None)), ("--partners 1.4", ("D2 clock, EOM", 1.4)), ("--returned 0.25", None), ("--returned 0.25 --optimize", None), ("--aom 60 100 --optimize", None),
             ("--start 100 15", None), ("--power 1 --optimize", None), ("--field-error 200", None))
 
 
 def study(case):
-    """(<n>, its standard error) of chapter 14 for a case of COMMANDS"""
+    """(<n>, its standard error) for a case of COMMANDS, from chapter 14"""
     from core import optimize as O
     name, dB = case
     folder = os.path.join(ROOT, "chapters", "14_polarization", "results")
@@ -74,7 +74,7 @@ def self_test():
         if case and options in done:
             n, sem = study(case)
             away = (done[options]["n"] - n) / (done[options]["error"] ** 2 + sem ** 2) ** 0.5
-            report("simulate.py %s agrees with chapter 14" % options, abs(away) < 4, "%.2g against %.2g, %.1f standard errors" % (done[options]["n"], n, away))
+            report("simulate.py %s agrees with the study" % options, abs(away) < 4, "%.2g against %.2g, %.1f standard errors" % (done[options]["n"], n, away))
     finish()
 
 

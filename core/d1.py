@@ -154,11 +154,12 @@ def start_weights(state):
 
 
 def _refuse_near(pairs, secular=True):
-    """SecularError for the first pair of raman_detunings within SECULAR_MIN_MHZ of a two-photon resonance, unless secular is False"""
-    near = [r for r in pairs if abs(r[-1]) < SECULAR_MIN_MHZ]
-    if near and secular:
+    """SecularError for the first pair of raman_detunings within SECULAR_MIN_MHZ of a two-photon resonance, or within secular if that is a number of MHz, unless secular is False"""
+    limit = SECULAR_MIN_MHZ if secular is True else float(secular)
+    near = [r for r in pairs if abs(r[-1]) < limit]
+    if near:
         raise SecularError("two couplings treated incoherently within %.0f MHz of a two-photon resonance: %s and %s, %s -> %s via %s, "
-                           "%.4f MHz" % ((SECULAR_MIN_MHZ,) + near[0]))
+                           "%.4f MHz" % ((limit,) + near[0]))
 
 
 class Model:
@@ -295,8 +296,8 @@ class Model:
     def build(self, tones, probe, control, N=None, eta=None, nodes=None, secular=True):
         """the generator for the tones, with tones[probe] on g_a -> e and tones[control] on g_b -> e coherent; the others eliminated. A pair
         of couplings treated incoherently (raman_detunings) within SECULAR_MIN_MHZ of a two-photon resonance is refused (SecularError),
-        unless secular is False, which only a validation that quantifies the neglected coherence may use. eta defaults to the Lamb-Dicke
-        parameter of the light of the line"""
+        unless secular is False, which only a validation that quantifies the neglected coherence may use, or a smaller distance in MHz. eta
+        defaults to the Lamb-Dicke parameter of the light of the line"""
         N, nodes = N or self.motion.bound, nodes or EMISSION_NODES
         eta = T.ETA * self.S.eta_ratio if eta is None else eta
         G = self.S.gamma

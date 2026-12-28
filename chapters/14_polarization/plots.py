@@ -276,27 +276,47 @@ def alike_figure(d):
     figures.save(fig, IMAGES, "fig6_alike", [os.path.join(RESULTS, "equal.json")])
 
 
-SAID = {"D2 clock, EOM": "D2 line, clock pair, EOM", "D2 stretched, AOMs": "D2 line, stretched pair, AOMs", "D1 clock, EOM": "D1 line, clock pair, EOM"}          # the configurations of run.WAVES
+FOLLOWED = ("D2 clock, EOM", "D2 stretched, EOM")                    # the clouds whose course fig. V14.3 shows
+said_light = lambda name: "%s line, %s pair, %s" % (name.split()[0], name.split()[1].rstrip(","), {"EOM": "one EOM", "AOMs": "independent tones"}[name.split(", ")[1]])
 
 
 def waves_figure(d):
-    """<n> against the time for run.WAVES: the whole motion of every atom as a wave function in three dimensions, and the same atoms on classical orbits across the core with quantum states along the fiber"""
+    """the clouds of run.WAVES with the whole motion of every atom as a wave function in three dimensions, and the same atoms on classical orbits across the core with quantum states along the fiber: (a, b) <n> against the time for two
+    of them, and (c) the ratio of both values from 7 to 10 ms for each, with the mean of all"""
+    from core import waves_and_orbits as WO
     q = d["waves"]
-    t, have = 1e-3 * np.array(q["times_us"]), [(n, r) for n, r in q["configurations"].items() if "waves" in r]
-    fig, axs = style.figure("two", 6.4, ncols=len(have), sharey=True)
-    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.17, top=0.80, wspace=0.07)
-    for k, (ax, (name, r)) in enumerate(zip(np.atleast_1d(axs), have)):
-        color = LINES[name.split()[0]]
+    t, have = 1e-3 * np.array(q["times_us"]), {n: r for n, r in q["configurations"].items() if "waves" in r}
+    shown = [n for n in FOLLOWED if n in have]
+    shown_at = np.array([k for k, v in enumerate(t) if v < 7 or abs(v - round(v)) < 1e-6])          # of the window from 7 to 10 ms every millisecond
+    tall = max(0.36 * len(have) + 3.4, 6.6)
+    fig, axs = style.figure("two", tall, ncols=3, gridspec_kw=dict(width_ratios=(0.85, 0.85, 1.3)))
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=1.25 / tall, top=1 - 1.12 / tall, wspace=0.08)
+    for k, (ax, name) in enumerate(zip(axs, shown)):
+        r, color = have[name], style.OKABE_ITO["blue"] if "clock" in name else style.OKABE_ITO["vermilion"]
         ax.set(xscale="log", yscale="log")
         for key, look in (("orbits", dict(ls="-", marker="s", mfc="white", ms=3.6, lw=1.3)), ("waves", dict(ls=style.DASHED, marker="o", ms=4.0, lw=1.0))):
-            n, e = np.array(r[key]["n"]), np.array(r[key]["sem"])
-            curves.draw(ax, t, n, np.minimum(e, 0.9 * n), "falling", color=color, **look)
+            n, e = np.array(r[key]["n"])[shown_at], np.array(r[key]["sem"])[shown_at]
+            curves.draw(ax, t[shown_at], n, np.minimum(e, 0.9 * n), "falling", color=color, **look)
         ax.set(xlim=(0.17, 12), ylim=(0.002, 5), xlabel="time (ms)")
         ax.set_xticks([0.2, 1, 3, 10], ["0.2", "1", "3", "10"])
         ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
-        ax.set_title(SAID[name], fontsize=style.TICK_PT, pad=4)
-        style.panel(ax, "abc"[k], x=-0.02 if k else -0.12, y=1.02)
-    np.atleast_1d(axs)[0].set_ylabel("⟨n⟩")
+        ax.set_title(said_light(name), fontsize=style.TICK_PT, pad=4)
+        if k:
+            ax.set_yticklabels([])
+        style.panel(ax, "ab"[k], x=-0.02 if k else -0.12, y=1.02)
+    axs[0].set_ylabel("⟨n⟩")
+    ax = axs[2]
+    box = ax.get_position()
+    ax.set_position([box.x0 + 0.205, box.y0, box.width - 0.205, box.height])          # room for the names
+    m, e, _ = WO.together(have.values())
+    ax.axvspan(m - e, m + e, color=style.LIGHT, alpha=0.8, lw=0, zorder=0)
+    ax.axvline(1, color=style.INK, lw=style.FRAME_PT, zorder=1)
+    for k, (name, r) in enumerate(have.items()):
+        color = style.OKABE_ITO["blue"] if "clock" in name else style.OKABE_ITO["vermilion"]
+        ax.errorbar([r["ratio"]], [k], xerr=[r["ratio_error"]], ls="none", marker="o", ms=4.0, color=color, elinewidth=1.0, zorder=3)
+    figures.row_names(ax, range(len(have)), [r["name"].replace("AOMs", "two EOMs").replace(", EOM", ", one EOM") + ("" if r["extinction_dB"] is None else ", %g dB" % r["extinction_dB"]) for r in have.values()])
+    ax.set(ylim=(len(have) - 0.5, -0.5), xlim=(0.35, 1.65), xlabel="ratio of the two ⟨n⟩")
+    style.panel(ax, "c", x=-0.05, y=1.02)
     fig.legend(handles=[Line2D([], [], color=style.MUTED, lw=1.0, ls=style.DASHED, marker="o", ms=4.0, label="wave functions in three dimensions"), Line2D([], [], color=style.MUTED, lw=1.3, marker="s", mfc="white", ms=3.6, label="classical orbits across the core")],
                loc="upper center", ncol=2, frameon=False, fontsize=style.TICK_PT, columnspacing=1.8, handlelength=2.6)
     figures.save(fig, IMAGES, "figV3_waves", [os.path.join(RESULTS, "waves.json")])
@@ -436,6 +456,10 @@ def page_values(d):
             y = next(r["y"] for r in d["equal"]["rows"] if (r["name"], r["extinction_dB"]) == ("D2 stretched, EOM", db))
             v.update({"alike_field_" + tag: "%.0f" % abs(y[5]), "alike_tilt_" + tag: "%.0f" % abs(y[6])})
         v["alike_fA"] = "%.0f" % abs(next(r["y"][4] for r in d["equal"]["rows"] if (r["name"], r["extinction_dB"]) == ("D2 clock, EOM", None)))          # the shift of the returned light (MHz) of the clock pair
+        fresh = [r for r in d["equal"]["rows"] if "chosen" in r]          # the rows whose clouds took no part in the choice of the settings, and the mean ratio of their values to those that did
+        if fresh:
+            ratios = [r["n_window"] / r["chosen"][0] for r in fresh]
+            v.update(fresh_clouds="%d" % fresh[0]["clouds"], fresh_ratio="%.2f" % np.mean(ratios), fresh_ratio_error="%.2f" % (np.std(ratios, ddof=1) / np.sqrt(len(ratios))))
         errors = [100 * r["sem_window"] / r["n_window"] for r in d["equal"]["rows"]]          # the smallest and the largest standard error of these clouds, in percent of <n>
         v.update(alike_error_low="%.0f" % min(errors), alike_error_high="%.0f" % max(errors))
         v["alike_phase_most"] = "%.0f" % max(50 * abs(np.subtract(*r["phases"])) / np.mean(r["phases"]) for rows in alike(d).values() for db, r in rows.items() if db is not None)          # one phase against the mean of both

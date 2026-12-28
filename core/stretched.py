@@ -88,6 +88,10 @@ def pair_shifts(model, scheme, tones, probe, control):
     return out[scheme.ground[0]], out[scheme.ground[1]]
 
 
+NEAREST_MHZ = 3.0                                                  # in place of core.d1.SECULAR_MIN_MHZ: near the best light the weak line lies 3 to 5 MHz from the two-photon resonance of |2,-2> and |1,0> with the returned
+                                                                   # control, whose Raman coupling of 4 kHz is a thousand times smaller, and from that of |2,+2> and |2,-2> with the probe, which no two photons join
+
+
 class StretchedProblem(OB.OrbitProblem):
     """the problem of core.ensemble with one of SCHEMES. With field_error_G and angle_error_deg every tone keeps the frequency and the power that it has at the
     field of the coordinates, while the field differs from it. With coherent False it takes the block model (core.d1.Model): the probe and the control are coherent on
@@ -101,7 +105,7 @@ class StretchedProblem(OB.OrbitProblem):
         self.__dict__.update(base.__dict__)
         self.scheme = SCHEMES[scheme] if isinstance(scheme, str) else scheme
         self.blocks_spec = (dict(ground=self.scheme.ground, excited=(self.scheme.excited,)), dict(ground=self.scheme.more[0], excited=self.scheme.more[1]))[:2 if coherent else 1]
-        self.coherent, self.secular, self._models, self._tilted = coherent, coherent, {}, {}
+        self.coherent, self.secular, self._models, self._tilted = coherent, NEAREST_MHZ if coherent else False, {}, {}
         self.field_error_G, self.angle_error_deg, self.extinction_dB, self.phase_deg, self.pump = field_error_G, angle_error_deg, extinction_dB, phase_deg, pump
         self.names = list(base.names[:6]) + ["field (G)", "angle of the field from the fiber (degrees)"]
         self.steps, self.tolerances = list(base.steps) + [5.0], list(base.tolerances) + [0.2]
@@ -162,7 +166,7 @@ class StretchedProblem(OB.OrbitProblem):
         return self.model.build(list(s.fixed), 1, 0, N, nodes=nodes, secular=self.secular)
 
     def accepts(self, x):
-        """whether no two tones that the model treats as incoherent lie within core.d1.SECULAR_MIN_MHZ of a two-photon resonance"""
+        """whether no two tones that the model treats as incoherent lie within NEAREST_MHZ of a two-photon resonance"""
         try:
             s = self.settings(x)
             d1._refuse_near(self.tilted(s.B_G, s.tilt).near(list(s.fixed), 1, 0), self.secular)

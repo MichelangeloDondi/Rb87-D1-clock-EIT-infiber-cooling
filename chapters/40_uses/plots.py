@@ -169,6 +169,8 @@ def page_values(d):
     y = d["rydberg"]
     at = dict(zip(y["levels"], y["radius_um"]))
     per_reach = 2e-3 * at[90] / 10.0 * 6.3e5                       # atoms within the blockade diameter, for the cloud of the optical depth 100 spread over a centimeter
+    alpha = dict(zip(y["levels"], y["polarizability"]))[100]            # MHz / (V/cm)^2
+    v.update(alpha_100="%.1f" % (1e-3 * alpha), stark_100="%.1f" % (0.5 * alpha * 0.010 ** 2))
     v.update(radius_60="%.0f" % at[60], radius_90="%.0f" % at[90], radius_100="%.0f" % at[100], depth_reach="%.1f" % (100.0 * 2e-3 * at[90] / 10.0))
     return v
 

@@ -1,6 +1,7 @@
-"""The van der Waals interaction of two rubidium atoms in a Rydberg level nS_1/2 (chapter 40), in second-order perturbation theory:
+"""The van der Waals interaction of two rubidium atoms in a Rydberg level nS_1/2 and the static polarizability of the level (chapter 40), in second-order perturbation theory:
 
     C_6 = (2/3) sum_{k, l} R_k^2 R_l^2 / (E_k + E_l - 2 E_nS),        V(R) = -C_6 / R^6,                                                     (1)
+    alpha = (2/3) sum_k R_k^2 / (E_k - E_nS),                         E(F) = E_nS - alpha F^2 / 2,                                          (2)
 
 in atomic units, with R_k the radial matrix element of r between nS and the levels k of the P series. The energies come from the quantum defects of W. Li, I. Mourachko, M. W. Noel, and T. F. Gallagher, Phys. Rev. A 67,
 052502 (2003), and the radial functions from a Numerov integration of the Coulomb equation at these energies, from outside to the classically forbidden region near the core. The fine structure of the P series
@@ -12,6 +13,7 @@ import numpy as np
 DEFECTS = {"S1/2": (3.1311804, 0.1784), "P1/2": (2.6548849, 0.2900), "P3/2": (2.6416737, 0.2950)}
 RYDBERG = 0.5 / (1 + 1 / (86.909180520 * 1822.888486))             # the reduced-mass energy unit R_Rb (hartree)
 GHZ_UM6 = 6.579683920502e6 * (5.29177210903e-5) ** 6               # of one atomic unit of C_6
+MHZ_CM2_V2 = 2.48832e-10                                           # of one atomic unit of the polarizability, in MHz / (V/cm)^2
 
 
 def effective(n, series):
@@ -60,6 +62,12 @@ def c6_GHz_um6(n, reach=12):
     R2 = [w * overlap(n, "S1/2", m, s) ** 2 for m, s, w in levels]
     E = [energy(m, s) - energy(n, "S1/2") for m, s, _ in levels]
     return -float(2 / 3 * sum(a * b / (e + f) for a, e in zip(R2, E) for b, f in zip(R2, E))) * GHZ_UM6
+
+
+def polarizability(n, reach=12):
+    """the static polarizability (MHz / (V/cm)^2) of nS_1/2 by Eq. (2), with the P levels up to reach above and below"""
+    levels = [(m, s, w) for s, w in (("P1/2", 1 / 3), ("P3/2", 2 / 3)) for m in range(n - reach, n + reach + 1)]
+    return MHZ_CM2_V2 * 2 / 3 * sum(w * overlap(n, "S1/2", m, s) ** 2 / (energy(m, s) - energy(n, "S1/2")) for m, s, w in levels)
 
 
 def published_fit(n):

@@ -73,6 +73,7 @@ class Pulse:
     phase: float = 0.0
     shift: float = 0.0                                             # the light shift of the transition over the Rabi frequency, and the part of it on the axis that the frequency of the beams follows (core.one_laser)
     follow: float = 0.0
+    steady_kHz: float = 0.0                                        # a light shift of the transition on the axis by other light, which grows with the profile of the mode and stays while the pulse rises and falls
 
     def steps(self):
         """for each time step of the pulse the pairs (Rabi frequency, detuning), both in rad/us, of its PARTS parts"""
@@ -82,6 +83,12 @@ class Pulse:
         end = self.delta_kHz if self.end_kHz is None else self.end_kHz
         q = [(2e-3 * np.pi * self.rabi_kHz * a, 2e-3 * np.pi * (self.delta_kHz + (end - self.delta_kHz) * s)) for a, s in zip(w, t)]
         return [q[i:i + PARTS] for i in range(0, n, PARTS)]
+
+
+@lru_cache(maxsize=512)
+def _structure(B_G, U_MHz, tilt, line):
+    """the sublevels of a line at one field and depth, which every tone of a search asks for again"""
+    return d1.Structure(B_G, U_MHz, tilt, line, TENSOR[line])
 
 
 @lru_cache(maxsize=512)
@@ -100,11 +107,13 @@ class Core:
     """the sites across the core at NODES radii up to the wall: their axial levels, the operators of the photons and of the depth, the propagators of the pulses and the rates of the pumping light, at the
     field B_G along the fiber"""
 
-    def __init__(self, B_G, pumps, pulses, home=(1, -1), other=(2, -1), levels=LEVELS, nodes=NODES, photons=(0.0, 0.0), flips=0.0, echo=(0.0, 0.0)):
+    def __init__(self, B_G, pumps, pulses, home=(1, -1), other=(2, -1), levels=LEVELS, nodes=NODES, photons=(0.0, 0.0), flips=0.0, echo=(0.0, 0.0), scattered=None, light=None):
         """photons: the photons that an atom on the axis scatters from the Raman beams in one pulse, and those of them that change its hyperfine level. flips: the probability on the axis that the phase
         noise of these beams transfers an atom in one pulse. echo: Raman light that a surface sends back along the fiber at its own frequency, as the amplitudes, over that of the two beams, of the
-        pairs that travel in one direction, which give no recoil, and of the pair that travels against the two beams"""
-        self.photons, self.flips, self.echo = photons, flips, echo
+        pairs that travel in one direction, which give no recoil, and of the pair that travels against the two beams.
+        scattered: for beams close to the line the probability on the axis that an atom scatters one of their photons in a pulse, from each ground sublevel (row) into each other one (column), in place of photons. light: the profile of the Raman beams
+        and of the pumping light, where it is not that of the lattice (core.modes.guided)"""
+        self.photons, self.flips, self.echo, self.scattered = photons, flips, echo, scattered
         self.r_cut, self.r_wall, self.N = OB.cut_radius_um(), TR.wall_radius_um(), levels
         self.dr = self.r_cut / (nodes - 1)
         self.radii = self.dr * np.arange(int(np.floor(self.r_wall / self.dr + 1e-9)) + 1)
@@ -114,21 +123,22 @@ class Core:
         self.directions = {True: np.cumsum(w * 3 / 8 * (1 + u ** 2)), False: np.cumsum(w * 3 / 4 * (1 - u ** 2))}           # of a sigma and of a pi photon
         for r in self.radii:
             p = float(trap.profile(r))
-            self.sites.append(dict(p=p, **_motion(round(p, 12), levels), **self.pumping(pumps, B_G, p)))
+            beam = p if light is None else float(light(r))
+            self.sites.append(dict(p=p, beam=beam, **_motion(round(p, 12), levels), **(self.pumping(pumps, B_G, p) if light is None else self.pumping(pumps, B_G, p, beam))))
         self.bound = np.array([q["n"] for q in self.sites])
         self.rate = np.array([q["rate"] for q in self.sites])                                                  # of the photons from each ground sublevel (1/us)
         self.pulses = [self.propagators(q) for q in pulses]
         self.side = pumps[0].q == 0                                # the pumping light comes from the side and gives no recoil along the fiber
 
-    def pumping(self, pumps, B_G, p):
-        """the rate (1/us) at which the pumping light takes a photon from each ground sublevel at the node of the profile p, and the cumulative shares of its channels (final sublevel, direction of the
+    def pumping(self, pumps, B_G, p, beam=None):
+        """the rate (1/us) at which the pumping light takes a photon from each ground sublevel at the node where the lattice has the profile p and this light the profile beam (p by default), and the cumulative shares of its channels (final sublevel, direction of the
         absorbed photon, whether the emitted one is a sigma photon)"""
-        states, channels, weight = structure.STATES, [], []
+        states, channels, weight, beam = structure.STATES, [], [], p if beam is None else beam
         for t in pumps:
-            S, axis = (d1.Structure(B_G, trap.depth_MHz() * q, np.radians(TILT_DEG), t.line, TENSOR[t.line]) for q in (p, 1.0))
+            S, axis = (_structure(B_G, trap.depth_MHz() * q, np.radians(TILT_DEG), t.line) for q in (p, 1.0))
             G = S.gamma
             f = np.mean(t.resonances(axis)) + t.detuning_MHz
-            drive = d1.TWO_PI * t.rabi_MHz * (np.sqrt(p) * S.L[t.q] if t.q else S.A[0])                # pi light comes from the side, with the same intensity across the core and no recoil along the fiber
+            drive = d1.TWO_PI * t.rabi_MHz * (np.sqrt(beam) * S.L[t.q] if t.q else S.A[0])                # pi light comes from the side, with the same intensity across the core and no recoil along the fiber
             D = d1.TWO_PI * (f - (S.Ee[:, None] - S.Eg[None, :]))
             a = 0.5 * drive / (D + 0.5j * np.sqrt(G ** 2 + 2 * np.abs(drive) ** 2))
             for q in (-1, 0, 1):
@@ -153,8 +163,8 @@ class Core:
             U, last = np.eye(2 * N, dtype=complex), step
             for rabi, delta in step:
                 for h, q, R in zip(H, self.sites, kick):
-                    h[:N, :N], h[N:, N:] = np.diag(q["E"]), np.diag(q["E"] + delta + pulse.shift * rabi * (q["p"] - pulse.follow))
-                    h[N:, :N] = 0.5 * rabi * q["p"] * R
+                    h[:N, :N], h[N:, N:] = np.diag(q["E"]), np.diag(q["E"] + delta + (pulse.shift * rabi + 2e-3 * np.pi * pulse.steady_kHz) * (q["beam"] - pulse.follow))
+                    h[N:, :N] = 0.5 * rabi * q["beam"] * R
                     h[:N, N:] = h[N:, :N].conj().T
                 E, V = np.linalg.eigh(H)
                 U = (V * np.exp(-1j * E * STEP_US / PARTS)[:, None, :]) @ V.conj().transpose(0, 2, 1) @ U
@@ -275,7 +285,22 @@ def follow(core, cycle, cld, times_us, seed, idx=None, partners=None, state=None
     def disturb(node):
         """what the Raman beams do beside the pulse: a photon gives its recoil and may change the hyperfine level, and the phase noise transfers an atom on the carrier or on a sideband, with the recoil of
         both beams. The noise is the same at all of these frequencies"""
-        p = np.array([q["p"] for q in core.sites])[node]
+        p = np.array([q["beam"] for q in core.sites])[node]
+        if core.scattered is not None:
+            share = np.sum(np.abs(psi) ** 2, axis=2)
+            each = share / np.maximum(share.sum(axis=1, keepdims=True), 1e-300) * core.scattered.sum(axis=1)[None, :]
+            for m in np.nonzero(alive & (rng.random(M) < each.sum(axis=1) * p))[0]:
+                g = int(np.searchsorted(np.cumsum(each[m]), rng.random() * each[m].sum()))
+                f = int(np.searchsorted(np.cumsum(core.scattered[g]), rng.random() * core.scattered[g].sum()))
+                a = min(int(np.searchsorted(core.directions[True], rng.random())), DIRECTIONS - 1)
+                new = core.sites[node[m]]["kick"][rng.choice((1, -1)), a] @ psi[m, g]
+                size = np.sum(np.abs(new) ** 2)
+                if rng.random() * np.sum(np.abs(psi[m, g]) ** 2) > size:
+                    seen[m], alive[m] = in_upper(np.array([m]))[0], False
+                    continue
+                psi[m] = 0.0
+                psi[m, f] = new / np.sqrt(size)
+                photons[m] += 1
         for m in np.nonzero(alive & (rng.random(M) < core.photons[0] * p))[0]:
             a = min(int(np.searchsorted(core.directions[True], rng.random())), DIRECTIONS - 1)
             new = psi[m] @ core.sites[node[m]]["kick"][rng.choice((1, -1)), a].T
@@ -319,7 +344,7 @@ def follow(core, cycle, cld, times_us, seed, idx=None, partners=None, state=None
                 finish(node)
                 t += STEP_US
                 record()
-            if core.photons[0] or core.flips:
+            if core.photons[0] or core.flips or core.scattered is not None:
                 disturb(node)
         else:
             for _ in range(int(round(clocked(what) / STEP_US))):
@@ -334,16 +359,22 @@ def follow(core, cycle, cld, times_us, seed, idx=None, partners=None, state=None
                 hits=None if collisions is None else collisions.each)
 
 
-def evaluate(core, cycle, count, campaign, start="default", times_us=(1e3, 2e3, 3e3, 5e3, 7e3, 8e3, 9e3, 1e4), seed=0, partners=None):
-    """<n> of the cloud against the time with its standard error, the share of the atoms still trapped, the photons of each atom and the shares of the trapped atoms in the home
-    sublevel and in the axial ground level at the end. During a pulse the atoms are in superpositions of the axial levels, so that every value is taken at the end of a cycle, the first one that ends at or
-    after the time. n_window is the mean over all cycles that end in the window of core.ensemble, or over the last four times of a run of another length"""
-    cld = EN.cloud(count, campaign, core.N, start)
+def readings(core, cycle, times_us):
+    """(all times, ends, late): the end of the cycle at or after each of times_us, and every end in the window of core.ensemble, or the last four of a run of another length"""
     period = sum(clocked(q) if kind == "pump" else STEP_US * len(core.pulses[q]) for kind, q in cycle)
     ends = period * np.ceil(np.asarray(times_us, float) / period - 1e-9)
     first, last = EN.WINDOW_US
     late = period * np.arange(np.ceil(first / period - 1e-9), np.floor(last / period + 1e-9) + 1) if times_us[-1] == last else ends[-4:]
-    every = np.unique(np.concatenate([ends, late]))
+    return np.unique(np.concatenate([ends, late])), ends, late
+
+
+def evaluate(core, cycle, count, campaign, start="default", times_us=(1e3, 2e3, 3e3, 5e3, 7e3, 8e3, 9e3, 1e4), seed=0, partners=None, cld=None):
+    """<n> of the cloud against the time with its standard error, the share of the atoms still trapped, the photons of each atom and the shares of the trapped atoms in the home
+    sublevel and in the axial ground level at the end. During a pulse the atoms are in superpositions of the axial levels, so that every value is taken at the end of a cycle, the first one that ends at or
+    after the time. n_window is the mean over all cycles that end in the window of core.ensemble, or over the last four times of a run of another length. cld: atoms of another population, in the place of
+    those of core.ensemble.cloud"""
+    cld = EN.cloud(count, campaign, core.N, start) if cld is None else cld
+    every, ends, late = readings(core, cycle, times_us)
     r = follow(core, cycle, cld, every, seed, partners=partners)
     r["n"], window = r["n"][np.searchsorted(every, ends)], np.mean(r["n"][np.searchsorted(every, late)], axis=0)          # nan for an atom lost
     mean, sem, kept = TR.stratified(r["n"], cld.atom, cld.weights, cld.counts)
@@ -412,8 +443,11 @@ class Estimate:
             if core.photons[0] or core.flips:                      # the photons and the phase noise of the Raman beams, as in follow
                 swap = np.eye(NG)
                 swap[np.ix_([core.home, core.other], [core.home, core.other])] = [[0.0, 1.0], [1.0, 0.0]]
-                hit, turn, flip = core.photons[0] * q["p"], core.photons[1] / max(core.photons[0], 1e-300), core.flips * q["p"] ** 2
+                hit, turn, flip = core.photons[0] * q["beam"], core.photons[1] / max(core.photons[0], 1e-300), core.flips * q["beam"] ** 2
                 pulse = pulse @ ((1 - hit) * np.eye(NG * N) + hit * np.kron((1 - turn) * np.eye(NG) + turn * swap, kick)) @ ((1 - flip) * np.eye(NG * N) + flip * np.kron(swap, np.abs(q["raman"]) ** 2))
+            if core.scattered is not None:
+                B = core.scattered * q["beam"]
+                pulse = pulse @ (np.kron(np.diag(1 - B.sum(axis=1)), np.eye(N)) + np.kron(B, kick))
             W, R = np.diff(np.vstack([np.zeros(NG), q["cumulative"]]), axis=0) * q["rate"], np.zeros((NG, NG))
             for (f, _, _), row in zip(q["channels"], W):
                 R[f] += row
@@ -439,8 +473,11 @@ class Estimate:
             level = np.where(np.arange(N) < q["n"], np.exp(-q["E"] / (2 * np.pi) * 1e3 / (C.KHZ_PER_UK * config.STARTS[self.start][1])), 0.0)
             p, M, done = np.zeros(NG * N), np.tensordot(share, T, 1), 0
             p[core.home * N:(core.home + 1) * N] = level / level.sum()
+            four = np.linalg.matrix_power(M, 4)                    # a row times a matrix takes far less time than the product of two matrices
             for i, t in enumerate(times_us):
-                p, done = p @ np.linalg.matrix_power(M, int(round(t / period)) - done), int(round(t / period))
+                more, done = int(round(t / period)) - done, int(round(t / period))
+                for step in [four] * (more // 4) + [M] * (more % 4):
+                    p = p @ step
                 n[i] += w * (p @ ladder)
                 kept[i] += w * p.sum()
         return n / kept, kept
