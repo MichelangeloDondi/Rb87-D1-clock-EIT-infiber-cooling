@@ -8,6 +8,8 @@
     python run.py estimators results/estimators.json the reading of five estimators over the true value in the 64 apparatus of chapter 35
     python run.py limits     results/limits.json    the uncertainty of the share of the excited atoms from the train of chapter 35, from the velocities and from both, against the number of atoms
     python run.py order      results/order.json     the error of a difference between two settings in a laboratory that drifts, for four orders of the runs
+    python run.py tone       results/tone.json      the design with a further tone that shifts the two sublevels of its pair apart, while only the frequency of the probe is set again: the moving cloud and an atom at rest
+    python run.py again      results/again.json     three of these lights on an atom held at three distances from the axis, in core.d1 and in the independent core.product_states
 
 Every part is stored in units/ and read back by a run that was stopped. RUN_WORKERS sets the number of processes (default 8)."""
 import os
@@ -353,6 +355,121 @@ def order():
     O.save(RESULTS, "order.json", dict(runs=RUNS, cycle_s=CYCLE_S, drifts=DRIFTS, noise=NOISE, rms=out))
 
 
+# a further tone that tests the motion across the core -------------------------------------------------------------------------------------------------------------------
+DESIGN, APART_MHZ, UNIT_MHZ = "D2 clock, EOM", 3000.0, 60.0        # the light of the design, the distance of the further tone from the control and the reduced Rabi frequency at which its shift is computed first
+TARGETS, CLOUDS_AT = (-0.2, 0.0, 0.2, 0.4, 0.6, None, 1.0, 1.2, 1.4, 1.6), (0.0, 0.4, None, 1.2, 1.6)          # S / omega_z of Eq. (34.1) in the light with the tone, None for the light without it
+PROBE_KHZ, FINE_KHZ, TONE_DB, TONE_CLOUDS = np.arange(-120.0, 121.0, 30.0), (-20.0, -10.0, 10.0, 20.0), (None, 20.0), 4
+
+
+def toned_light(dB, phase, rabi, probe_kHz):
+    """the settings and the tones of the design with a further tone of the reduced Rabi frequency rabi (MHz) below the control, above it for a negative one, and with the frequency of the probe moved by probe_kHz while every power stays"""
+    from core import optima as OPT
+    y = np.array(next(r["y"] for r in O.load(folder(14), "equal.json")["rows"] if r["name"] == DESIGN and r["extinction_dB"] == dB), float)
+    y[2], y[3] = y[2] - probe_kHz, y[3] + probe_kHz                  # the power of the control follows from the sum of both
+    q = OPT.frozen(DESIGN, y, dB, phase)
+    control = q["tones"][0]
+    if rabi:
+        q["tones"].append(dict(control, name="shifting tone", f_MHz=control["f_MHz"] - np.sign(rabi) * APART_MHZ, rabi0_MHz=abs(rabi), opposite=0.0))
+    return y, q
+
+
+def seen(dB, rabi, probe_kHz):
+    """the terms of Eq. (34.1) in this light"""
+    from core import narrow, optima as OPT
+    y, q = toned_light(dB, 0, rabi, probe_kHz)
+    p, _ = OPT.point(DESIGN, y, dB)
+    s = OPT.thawed(p, q).settings(None)
+    return narrow.of(p.model_at(s.B_G), list(s.fixed), 1, 0, *narrow.PAIRS["clock"], "D2", s.B_G, p.tensor)
+
+
+def _toned(job):
+    """the lowest estimate against the frequency of the probe, of the moving cloud or of an atom at rest on the axis"""
+    from core import optima as OPT
+    dB, target, rest = job
+    own, rabi = seen(dB, 0.0, 0.0), 0.0
+    if target is not None:                                         # the shift grows with the power
+        wish = target * own["axial_kHz"] - own["others_kHz"]
+        each = seen(dB, np.sign(wish) * UNIT_MHZ, 0.0)["others_kHz"] - own["others_kHz"]
+        rabi = float(np.sign(wish) * UNIT_MHZ * np.sqrt(wish / each))
+    by_tone = seen(dB, rabi, 0.0)["others_kHz"] - own["others_kHz"]          # the frequency of the probe follows it first
+    more = dict({k: v for k, v in OPT.FINE.items() if k != "count"}, rest_um=0.0) if rest else OPT.FINE
+
+    def value(x):
+        n = []
+        for phase in (0,) if dB is None else (0, 1):
+            y, q = toned_light(dB, phase, rabi, x - by_tone)
+            p, at = OPT.point(DESIGN, y, dB, phase)
+            try:
+                n.append(min(float(LR.Estimate(OPT.thawed(p, q), at, "default", **more).mean()), 5.0))
+            except (ValueError, np.linalg.LinAlgError):
+                return np.inf
+        return float(np.mean(n))
+    scan = {float(x): value(x) for x in PROBE_KHZ}
+    best = min(scan, key=scan.get)
+    scan.update({best + d: value(best + d) for d in FINE_KHZ})
+    best = min(scan, key=scan.get)
+    return dict(extinction_dB=dB, target=target, rest=rest, rabi_MHz=rabi, moved_kHz=by_tone, probe_kHz=best - by_tone, n=scan[best], scan=sorted(scan.items()), terms=seen(dB, rabi, best - by_tone))
+
+
+def _toned_cloud(job):
+    from core import optima as OPT
+    dB, phase, r, k = job
+    y, q = toned_light(dB, phase, r["rabi_MHz"], r["probe_kHz"])
+    return OPT.cloud(UNITS, "tested_%s_%s_%d_%d" % (dB, r["target"], phase, k), DESIGN, y, k, dB, phase, tones=q)
+
+
+def tone():
+    jobs = [(dB, target, rest) for dB in TONE_DB for rest in (False, True) for target in TARGETS]
+    phases = lambda dB: (0,) if dB is None else (0, 1)
+    with Pool(WORKERS) as pool:
+        rows = pool.map(_toned, jobs, chunksize=1)
+        clouds = [(r["extinction_dB"], phase, r, k) for r in rows if not r["rest"] and r["target"] in CLOUDS_AT for phase in phases(r["extinction_dB"]) for k in range(TONE_CLOUDS // len(phases(r["extinction_dB"])))]
+        got = pool.map(_toned_cloud, clouds, chunksize=1)
+    for r in rows:
+        mine = [g["n_window"] for c, g in zip(clouds, got) if c[2] is r]
+        if mine:
+            r.update(n_window=float(np.mean(mine)), sem_window=float(np.std(mine, ddof=1) / np.sqrt(len(mine))))
+        print("%s dB, %s: S = %.2f omega_z, estimate %.4f%s" % (r["extinction_dB"], "at rest" if r["rest"] else "cloud", r["terms"]["others_kHz"] / r["terms"]["axial_kHz"], r["n"], ", clouds %.4f +- %.4f" % (r["n_window"], r["sem_window"]) if mine else ""), flush=True)
+    O.save(RESULTS, "tone.json", dict(apart_MHz=APART_MHZ, rows=rows))
+
+
+AGAIN_UM, AGAIN_LEVELS, AGAIN_UK, AGAIN_US = (0.0, 8.5, 13.0), 4, 10.0, 1e4          # of the stage again: the distances, the axial levels, the axial temperature at the start and the time
+
+
+def _again(job):
+    """<n> of an atom held at a distance from the axis in the light of a row of tone.json, from the master equation of core.d1 and from core.product_states, which shares only the measured constants with it"""
+    from dataclasses import replace
+    from core import cloud, manifold as MF, optima as OPT, product_states as PS
+    r, r_um = job
+    y, q = toned_light(None, 0, r["rabi_MHz"], r["probe_kHz"])
+    p, x = OPT.point(DESIGN, y)
+    p = OPT.thawed(p, q)
+    p.every_path = True
+    s, site = p.settings(x), cloud.Site(p, r_um)
+    tones, probe, control = s.tones(p.model_at(s.B_G))
+    here, model, along = [replace(t, rabi0_MHz=np.sqrt(site.p) * t.rabi0_MHz) for t in tones], site.model(s), np.array([0.0, 0.0, 1.0])
+    L = model.build(here, probe, control, AGAIN_LEVELS, eta=site.eta, nodes=4, secular=False)
+    first = float(MF.occupation(L, L_after(L, model.start(L, AGAIN_UK, state=(1, -1)))))
+    G, levels, vg, n = PS.generator("D2", s.B_G * along, p.U_MHz * site.p, PS.tones(here), probe, control, AGAIN_LEVELS)
+    return dict(target=r["target"], r_um=r_um, core=first, second=float(PS.cool(G, levels, n, PS.names(vg, along), (1, -1), AGAIN_UK, AGAIN_US)["n"]))
+
+
+def L_after(L, rho, steps=5):
+    """the state after AGAIN_US, in equal steps"""
+    for _ in range(steps):
+        rho = L.evolve_quick(rho, AGAIN_US / steps, order=12, tol=1e-9)
+    return rho
+
+
+def again():
+    rows = [r for r in O.load(RESULTS, "tone.json")["rows"] if r["extinction_dB"] is None and not r["rest"] and r["target"] in (0.0, None, 1.6)]
+    with Pool(WORKERS) as pool:
+        got = pool.map(_again, [(r, r_um) for r in rows for r_um in AGAIN_UM], chunksize=1)
+    for q in got:
+        print("S target %s, %4.1f um: %.4f and %.4f" % (q["target"], q["r_um"], q["core"], q["second"]), flush=True)
+    O.save(RESULTS, "again.json", dict(levels=AGAIN_LEVELS, start_uK=AGAIN_UK, time_us=AGAIN_US, rows=got))
+
+
 def headline():
     """the uncertainty of the share of the excited atoms of the design to build now with 1e5 atoms, for the figure of the chapters"""
     q = O.load(RESULTS, "limits.json")
@@ -360,7 +477,7 @@ def headline():
     O.save(RESULTS, "headline.json", dict(n_10ms=r["both"][int(np.argmin(np.abs(np.array(q["atoms"]) - 1e5)))], start="default", label="error %s", what="the relative uncertainty of the share of the excited atoms of the design to build now from two measurements with 1e5 atoms"))
 
 
-STAGES = dict(mapping=mapping, held=held_atoms, pulse=pulse, reading=reading, known=known, estimators=estimators, limits=limits, order=order, headline=headline)
+STAGES = dict(mapping=mapping, held=held_atoms, pulse=pulse, reading=reading, known=known, estimators=estimators, limits=limits, order=order, tone=tone, again=again, headline=headline)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STAGES):

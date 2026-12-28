@@ -4,7 +4,8 @@ Fig. 43.1 (images/fig1_velocities.png): the velocities of the atoms of each axia
 Fig. 43.2 (images/fig2_errors.png): the reading of the velocities with errors of the pulse and of the ramp, for four clouds, without and with a known step of the lattice.
 Fig. 43.3 (images/fig3_estimators.png): the reading of five estimators over the true value in 64 apparatus.
 Fig. 43.4 (images/fig4_limits.png): the uncertainty of the share of the excited atoms from two measurements and from both.
-Fig. 43.5 (images/fig5_order.png): the error of a difference between two settings for five orders of the runs."""
+Fig. 43.5 (images/fig5_tone.png): the design with a further tone that shifts the two sublevels of its pair apart, across the core and in the clouds.
+Fig. 43.6 (images/fig6_order.png): the error of a difference between two settings for five orders of the runs."""
 import os
 import sys
 
@@ -13,12 +14,13 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import numpy as np                                                 # noqa: E402
 from scipy.ndimage import gaussian_filter1d                        # noqa: E402
-from core import figures, optimize as O, pages, style              # noqa: E402
+import config                                                      # noqa: E402
+from core import aom, curves, figures, motion, narrow, optimize as O, pages, style, trap          # noqa: E402
 import run                                                         # noqa: E402
 
 STEP_RAD = 0.2                             # the step of the lattice in the measurement
 IMAGES, RESULTS = os.path.join(HERE, "images"), os.path.join(HERE, "results")
-FILES = ("mapping", "held", "pulse", "reading", "known", "estimators", "limits", "order")
+FILES = ("mapping", "held", "pulse", "reading", "known", "estimators", "limits", "order", "tone", "again")
 LEVEL = ((style.INK, "-"), (style.OKABE_ITO["vermilion"], "-"), (style.OKABE_ITO["blue"], style.DASHED), (style.OKABE_ITO["bluish_green"], style.DOTTED))
 CLOUDS = {"design to build now": (style.OKABE_ITO["blue"], "o"), "later settings": (style.OKABE_ITO["bluish_green"], "^"), "stretched pair with a program": (style.OKABE_ITO["vermilion"], "s"), "after ten cycles of pulses": (style.OKABE_ITO["reddish_purple"], "D")}
 two = lambda x: "%.*f" % (2 if x >= 0.095 else 3 if x >= 0.0095 else 4, x)
@@ -149,7 +151,66 @@ def order_figure(d):
     ax.xaxis.set_minor_formatter(style.plt.NullFormatter())
     ax.spines["left"].set_visible(False)
     fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=4, frameon=False, fontsize=style.TICK_PT, columnspacing=1.4, handletextpad=0.2)
-    figures.save(fig, IMAGES, "fig5_order", path("order"))
+    figures.save(fig, IMAGES, "fig6_order", path("order"))
+
+
+def shift(r):
+    """S of Eq. (34.1) in units of the axial frequency in the light of a row"""
+    return r["terms"]["others_kHz"] / r["terms"]["axial_kHz"]
+
+
+def toned(d, dB, rest):
+    """the rows of the stage tone in the order of S"""
+    return sorted((r for r in d["tone"]["rows"] if r["extinction_dB"] == dB and r["rest"] == rest), key=shift)
+
+
+def asked(r):
+    """S / omega_z that Eq. (34.2) asks for in the light of a row"""
+    return float(narrow.asked(r["terms"], O.load(run.folder(34), "asked.json")["87"]["edge"]["p"]))
+
+
+def meets(rows):
+    """S / omega_z at which the lights of rows fulfill Eq. (34.2)"""
+    S = np.array([shift(r) for r in rows])
+    return float(np.interp(0.0, S - [asked(r) for r in rows], S))
+
+
+def tone_figure(d, equation="Eq. (34.2)", name="fig5_tone"):
+    """(a) the narrow resonance across the core for three values of S beside the red sideband, and (b) <n> against S, with the frequency of the probe set again for each. Without a name it returns the figure"""
+    fig, (ax, bx) = style.figure("two", 7.2, ncols=2)
+    fig.subplots_adjust(left=0.075, right=0.988, bottom=0.145, top=0.93, wspace=0.22)
+    r, pure = np.linspace(0.0, 18.0, 73), toned(d, None, False)
+    p = np.array([float(trap.profile(q)) for q in r])
+    crossed = O.load(run.folder(34), "across.json")["87"]["D2 F'2 one"]
+    u, w, _ = curves.fit(np.array(crossed["r_um"]), np.array(crossed["visited"]) / max(crossed["visited"]), 0.12, "maximum")
+    ax.fill_between(u, 0, 90 * np.maximum(w, 0.0) / max(w), color=style.LIGHT, alpha=0.55, lw=0, zorder=0)
+    ax.text(8.0, 22, "atoms", ha="center", color=style.MUTED, fontsize=style.TICK_PT)
+    ax.plot(r, [1e3 * np.diff(motion.Lattice(config.TRAP_POWER_W * q).energies(2))[0] / (2 * np.pi) for q in p], color=style.INK, lw=2.4, label="red sideband")
+    for target, color, ls in ((0.0, style.OKABE_ITO["blue"], style.DASHED), (None, style.OKABE_ITO["bluish_green"], "-"), (1.6, style.OKABE_ITO["vermilion"], "-.")):
+        q = next(x for x in pure if x["target"] == target)
+        ax.plot(r, narrow.resonance(q["terms"], p), color=color, ls=ls, lw=1.6, label="narrow resonance, S = %s" % ("0" if target == 0 else "%.1f ω$_z$%s" % (shift(q), ", no tone" if target is None else "")))
+    ax.set(xlim=(0, 18), ylim=(0, 620), xticks=range(0, 19, 3), xlabel="distance from the axis (µm)", ylabel="two-photon detuning (kHz)")
+    ax.legend(loc="upper right", frameon=False, fontsize=style.TEXT_MIN_PT)
+    for dB, rest, look, said in ((None, False, dict(color=style.INK, ls="-", marker="o", mfc=style.INK, ms=4.2, zorder=4), "moving cloud, pure light"), (20.0, False, dict(color=style.INK, ls=style.DASHED, marker="s", mfc="white", ms=6.0, zorder=3), "moving cloud, 20 dB"),
+                                 (20.0, True, dict(color=style.OKABE_ITO["orange"], ls=style.DOTTED, marker=None, ms=4.2, zorder=2), "atom at rest on the axis, 20 dB")):
+        rows = toned(d, dB, rest)
+        bx.plot(*curves.through([shift(q) for q in rows], [q["n"] for q in rows], ylog=True), color=look["color"], ls=look["ls"], lw=1.5, zorder=1)
+        clouds = [q for q in rows if "n_window" in q]
+        if clouds:
+            bx.errorbar([shift(q) for q in clouds], [q["n_window"] for q in clouds], yerr=[q["sem_window"] for q in clouds], elinewidth=0.9, **dict(look, ls="none"))
+        bx.plot([], [], label=said, lw=1.5, **look)
+    meet = meets(pure)
+    bx.axvline(meet, ymax=0.70, color=style.MUTED, ls=":", lw=1.2, zorder=0)
+    bx.text(meet - 0.02, 0.03, equation, transform=bx.get_xaxis_transform(), ha="right", va="bottom", fontsize=style.TEXT_MIN_PT, color=style.MUTED)
+    bx.set(yscale="log", ylim=(0.006, 2.0), xticks=(0, 0.4, 0.8, 1.2, 1.6), xlabel="light shift S/ω$_z$ of the pair", ylabel="⟨n⟩")
+    bx.set_yticks([0.01, 0.03, 0.1, 0.3], ["0.01", "0.03", "0.1", "0.3"])
+    bx.minorticks_off()
+    bx.legend(loc="upper left", frameon=False, fontsize=style.TEXT_MIN_PT)
+    for a, letter in ((ax, "a"), (bx, "b")):
+        style.panel(a, letter, x=0.0, y=1.02)
+    if not name:
+        return fig
+    figures.save(fig, IMAGES, name, path("tone"))
 
 
 # the numbers of the pages ---------------------------------------------------------------------------------------------------------------------------
@@ -195,6 +256,19 @@ def page_values(d):
     if "order" in d:
         q = d["order"]["rms"]
         v.update(order_first="%.1f" % (100 * q["all"]["one setting after the other"]), order_noise="%.1f" % (100 * q["counting"]["in turn"]), order_random="%.1f" % (100 * q["all"]["at random"]))
+    if "tone" in d:                                                    # the clouds with the tone at 20 dB, its power, the estimate of an atom at rest, S without the tone, where the estimate is lowest and where Eq. (34.2) is fulfilled
+        cloud, rest = ({r["target"]: r for r in toned(d, 20.0, held)} for held in (False, True))
+        low = [r["n"] for r in rest.values() if shift(r) > -0.1]
+        v.update(tone_GHz="%.0f" % (1e-3 * d["tone"]["apart_MHz"]), tone_none=two(cloud[None]["n_window"]), tone_rest_low=two(min(low)), tone_rest_high=two(max(low)), tone_S="%.1f" % shift(cloud[None]), tone_meet="%.1f" % meets(toned(d, 20.0, False)))
+        over = [r["n_window"] / r["n"] for r in d["tone"]["rows"] if "n_window" in r]
+        v.update(tone_over_low="%.1f" % min(over), tone_over_high="%.1f" % max(over))
+        for word, target in (("red", 1.2), ("far", 1.6), ("blue", 0.0)):
+            r = cloud[target]
+            v.update({"tone_" + word: two(r["n_window"]), "tone_S_" + word: "%.1f" % shift(r) if target else "0", "tone_uW_" + word: "%.1f" % (1e6 * aom.power_W("D2", abs(r["rabi_MHz"])))})
+    if "again" in d:                                                   # the largest difference (percent) of the two programs for an atom held at a distance from the axis
+        edge = {r["target"]: r for r in d["again"]["rows"] if r["r_um"] == max(run.AGAIN_UM)}
+        v.update(again_um="%.0f" % max(run.AGAIN_UM), again_none=two(edge[None]["core"]), again_far=two(edge[1.6]["core"]), again_none_second=two(edge[None]["second"]), again_far_second=two(edge[1.6]["second"]))
+        v["tone_again"] = "%.0f" % np.ceil(100 * max(abs(r["second"] / r["core"] - 1) for r in d["again"]["rows"]))
     light = {r["R"]: r["held"]["n_window"] for r in O.load(os.path.join(os.path.dirname(HERE), "16_light_powers", "results"), "light.json")["clouds"]["D2 tone"]}
     design = next(r["n_window"] for r in O.load(os.path.join(os.path.dirname(HERE), "13_second_drive", "results"), "final.json")["lines"]["D2"]["rows"] if r["name"] == "second tone on the EOM")
     v["returned_10"] = "%.0f" % (100 * (light[0.35] / design - 1) * np.log(0.9) / np.log(0.35 / 0.5))          # the rise of <n> with 10 percent less returned light, from that with 30 percent less
@@ -212,7 +286,7 @@ def page_content():
                                  "VALIDATION.md": (dict(nav=pages.nav_block(HERE, "VALIDATION.md"), contents=contents("VALIDATION.md")), values)})
 
 
-FIGURES = {"velocities": (velocities_figure, ("mapping", "pulse")), "errors": (errors_figure, ("reading", "known")), "estimators": (estimators_figure, ("estimators",)), "limits": (limits_figure, ("limits",)), "order": (order_figure, ("order",))}
+FIGURES = {"velocities": (velocities_figure, ("mapping", "pulse")), "errors": (errors_figure, ("reading", "known")), "estimators": (estimators_figure, ("estimators",)), "limits": (limits_figure, ("limits",)), "order": (order_figure, ("order",)), "tone": (tone_figure, ("tone",))}
 
 
 if __name__ == "__main__":

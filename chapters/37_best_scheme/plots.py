@@ -577,6 +577,8 @@ def page_values(d):
         v["vs_most"] = "%.0f" % np.ceil(max(leads))
     for tag, lead in overview.leads_in_sets(os.path.dirname(ROOT)).items():          # in how many of the 32 apparatus the better pulses end below the better pair of EIT cooling, and by what factor
         v.update({"count_" + tag: "%d" % np.sum(lead > 1), "ahead_" + tag: "%.1f" % np.median(lead)})
+    q = overview.one_against_one(os.path.dirname(ROOT))
+    v.update(wins_end="%d" % q["wins"], wins_zero="%d" % q["wins_zero"], ratio_end="%.1f" % q["ratio"], best_pulses=two(q["best_pulses"]), best_eit=two(q["best_eit"]), left_pulses="%.1f" % q["left_pulses"], left_eit="%.1f" % q["left_eit"])
     if "steady" in d:                                             # the largest change of <n> from a steady field to the largest scatter, from clouds with the same atoms
         q = {(r["scheme"], r["extinction_dB"], r["scatter_mG"]): np.array(r["clouds"]) for r in d["steady"]}
         far = {k: q[k[:2] + (max(SCATTERS),)] - n for k, n in q.items() if k[2] == 0.0}

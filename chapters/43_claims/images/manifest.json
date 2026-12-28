@@ -13,7 +13,10 @@
  "fig4_limits": {
   "../results/limits.json": "ea0ef2177c56c004b1fc326dcec3aca47dd8ea51b063a9b3b105da06743f9c2f"
  },
- "fig5_order": {
+ "fig5_tone": {
+  "../results/tone.json": "82f63ef9434f4e34c667fe9a8cf86c2295247b52497d29dae4b330307f7be316"
+ },
+ "fig6_order": {
   "../results/order.json": "f7e74cb4aab160d2bf2f743acfce9e8840838d776981bcd7f6224319512b3b8f"
  }
 }

@@ -128,7 +128,7 @@ The modulated beam crosses the whole fiber before it meets the atoms, and the bi
 
 *__Fig. 45.6. A modulator in a lattice beam or in the second beam.__ (a) The power in each line of the modulated beam. (b) The atoms that one sweep moves with the modulator in a lattice beam, against the ratio of the axes of the ellipse of its light. The dotted line is the second beam with 10 mW in its resonant line. (c) The mean axial occupation of an atom that starts in n = 0, after 10 ms in the pattern of the second beam and the lattice beam from above, against the difference of their frequencies. The second beam has <!--v:m_total-->30<!--/v--> mW, of which 9 percent have the polarization of the lattice.*
 
-The ellipse has the circular part <!--v:arm_ratio_axes-->0.34<!--/v--> during the cooling as well. With the cooling light searched for it the estimate of the clock pair changes by at most <!--v:ell_clock-->4<!--/v--> percent. That of the stretched pair is <!--v:ell_minus-->0.0051<!--/v--> or <!--v:ell_plus-->0.0065<!--/v-->, depending on the sense of the ellipse, against <!--v:ell_zero-->0.0063<!--/v--> in linear light. The modulator has to hold the power of a lattice beam, about a watt.
+The ellipse has the circular part <!--v:arm_ratio_axes-->0.34<!--/v--> during the cooling as well. With the cooling light searched for it the estimate of the clock pair changes by at most <!--v:ell_clock-->4<!--/v--> percent. That of the stretched pair at 20 dB is <!--v:ell_minus-->0.0053<!--/v--> or <!--v:ell_plus-->0.011<!--/v-->, depending on the sense of the ellipse, against <!--v:ell_zero-->0.0064<!--/v--> in linear light. At the settings of linear light it would be <!--v:ell_held_low-->0.030<!--/v--> and <!--v:ell_held_high-->0.045<!--/v-->.
 
 ### In the second beam
 

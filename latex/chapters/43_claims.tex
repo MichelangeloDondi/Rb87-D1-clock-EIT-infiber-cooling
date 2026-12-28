@@ -80,28 +80,43 @@ With $10^{5}$ atoms the mean of both is known within 3~percent for the design to
 
 Both budgets leave out the noise of the camera and the heating by the lattice during the measurement. A lattice that heats by 28 quanta per second, as one of \hyperref[chapters:45_lattice_light:cooling-with-the-same-beam]{chapter 45} did, adds 0.025 quanta in half of the 1.8~ms of the train. This is as much as the design holds. Runs that wait before the measurement give the heating, and their noise adds to that of the others.
 
+\section{The motion across the core}\label{chapters:43_claims:the-motion-across-the-core}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/43_claims/images/fig5_tone.pdf}
+  \caption{\pagefig{43.5}{fig:43.5}\textbf{The design with a further tone.} (a) The red sideband of an atom and the narrow resonance of the pair across the core for three light shifts $S$. The gray area shows where the atoms spend their time. (b) $\langle n\rangle$ against $S$, with the frequency of the probe set again for each value. Symbols are moving clouds and lines the estimate. The dotted line marks where \hyperref[chapters:34_cooling_channels:a-tone-that-shifts-the-two-sublevels]{Eq.~\eqref{eq:34.2}} is fulfilled.}
+\end{figure}
+
+The atoms cross the core many times while they cool. The narrow resonance has to stay on their red sideband all the way. This takes a light shift $S$ of the two sublevels against each other, which $F' = 3$ supplies in the design (\hyperref[chapters:34_cooling_channels:the-rate-across-the-core]{chapter 34}). A further tone can change $S$ and so test this condition.
+
+The tone has the polarization and the direction of the control. At 3~GHz below the control it raises $S$, and as far above it lowers $S$. It needs no fixed phase, so that a second laser can supply it. At each power the first drive of the EOM sets the frequency of the probe again, and every other setting stays.
+
+For an atom at rest on the axis this makes up for the shift. At 20~dB its estimate stays between 0.018 and 0.024 (Fig.~\ref{fig:43.5}$b$). In the moving cloud the resonance then meets the sideband at one distance from the axis only (Fig.~\ref{fig:43.5}a). An atom held at 13~$\mu m$ from the axis ends at 0.014 without the tone and at 0.66 with $S = 1.6$ $\omega_z$. With 1.1~$\mu W$ below the control the clouds end at 0.042 and with 2.2~$\mu W$ at 0.086, against 0.021 without the tone. With 0.8~$\mu W$ above it $S$ vanishes, and they end at 0.12. The coldest cloud has $S = 0.8$ $\omega_z$, where Eq.~\eqref{eq:34.2} asks for 0.7.
+
 \section{Runs that drift}\label{chapters:43_claims:runs-that-drift}
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/43_claims/images/fig5_order.pdf}
-  \caption{\pagefig{43.5}{fig:43.5}\textbf{The order of 240 runs} that compare two settings. The reading drifts by 20~percent in an hour along a line or as a random walk, or by 10~percent as a wave of 20 minutes. The vertical line is the counting noise alone.}
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\pageroot/chapters/43_claims/images/fig6_order.pdf}
+  \caption{\pagefig{43.6}{fig:43.6}\textbf{The order of 240 runs} that compare two settings. The reading drifts by 20~percent in an hour along a line or as a random walk, or by 10~percent as a wave of 20 minutes. The vertical line is the counting noise alone.}
 \end{figure}
 
-A comparison of two settings needs only their difference, which a slow drift changes when the settings are measured one after the other. Its rms error is then 5.5~percent of $\langle n\rangle$ with all three drifts, against 0.8~percent of counting noise (Fig.~\ref{fig:43.5}). With the two settings in turn the drifts add nothing. Runs at random orders stay within 0.9~percent and also remove periods that a fixed order could meet.
+A comparison of two settings needs only their difference, which a slow drift changes when the settings are measured one after the other. Its rms error is then 5.5~percent of $\langle n\rangle$ with all three drifts, against 0.8~percent of counting noise (Fig.~\ref{fig:43.6}). With the two settings in turn the drifts add nothing. Runs at random orders stay within 0.9~percent and remove periods that a fixed order could meet.
 
-The four kinds of runs of one measurement alternate in the same way, within every group of twenty runs.
+The four kinds of runs of one measurement alternate in the same way.
 
 \section{The claims}\label{chapters:43_claims:the-claims}
 
-Each claim of the experiment has a number of atoms that it needs and a result that would refute it.
+Each claim needs a number of atoms and has a result that would refute it.
 
 \begin{enumerate}
   \item The atoms cool. P($n$ $\geq$ 1) falls from 0.69 to 0.024, which $10^{3}$ atoms show. The count of the survivors excludes a loss of the hot atoms as the cause (\hyperref[docs:measurement:selective-loss-and-the-axial-occupation]{measurements}).
-  \item The cloud is colder than any before it in a hollow-core fiber, where 0.25 is the lowest $\langle n\rangle$. One run shows this. A reading above 0.25 after a complete tuning refutes the design.
-  \item $\langle n\rangle$ has the predicted value. Both readings with $10^{5}$ atoms fix it within 3~percent. The prediction is less certain, since 10~percent less returned light alone raises it by 11~percent. The claim holds when the measured interval and the predicted one overlap, once the returned light, the purity and the modes are measured.
+  \item The cloud is colder than any before it in a hollow-core fiber, where 0.25 is the lowest $\langle n\rangle$. One run shows this. A reading above 0.25 after the tuning refutes the design.
+  \item $\langle n\rangle$ has the predicted value. Both readings with $10^{5}$ atoms fix it within 3~percent. The prediction is less certain, since 10~percent less returned light raises it by 11~percent. The claim holds when the measured interval and the predicted one overlap, once the returned light, the purity and the modes are measured.
   \item The dark state cools. With the two-photon frequency 20~kHz away $\langle n\rangle$ rises by a factor of 1.9 to 3.9 at the same powers. Cooling that stays the same refutes the mechanism.
+  \item The resonance follows the atoms across the core. The tone for $S = 1.6$ $\omega_z$ raises $\langle n\rangle$ from 0.021 to 0.086 at 20~dB. A cloud that stays cold refutes this.
   \item A further step lowers $\langle n\rangle$ to 0.005 or less. After ten cycles of Raman pulses both readings with $10^{4}$ atoms exclude 0.005 at 95~percent.
 \end{enumerate}
 
-The analysis is fixed before the data. The factors and the groups of runs come from the simulated measurement, and the same program reads simulated and measured counts. A hidden factor on the counts of the excited atoms, opened at the end, keeps the choice of the runs free of the expected value.
+The analysis is fixed before the data. The factors and the groups of runs come from the simulated measurement, and one program reads simulated and measured counts. A hidden factor on the counts keeps the choice of the runs free of the expected value.

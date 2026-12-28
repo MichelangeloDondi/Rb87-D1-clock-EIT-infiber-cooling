@@ -121,6 +121,12 @@
 ],
 "seq_run": [],
 "theme_count": [],
+"tone_far": [
+"chapters/43_claims/results/tone.json"
+],
+"tone_none": [
+"chapters/43_claims/results/tone.json"
+],
 "use_T_low": [
 "chapters/40_uses/results/release.json"
 ],
@@ -129,6 +135,12 @@
 ],
 "use_moved": [
 "chapters/40_uses/results/release.json"
+],
+"use_ryd_loaded": [
+"chapters/40_uses/results/rydberg.json"
+],
+"use_ryd_low": [
+"chapters/40_uses/results/rydberg.json"
 ],
 "use_t_linear": [
 "chapters/39_circular_lattice/results/storage.json"
@@ -7000,9 +7012,6 @@
 "chapters/37_best_scheme/results/collisions.json"
 ],
 "conditions": [],
-"count_near": [
-"chapters/24_tolerances/results/optimized.json"
-],
 "depth_clock": [
 "chapters/37_best_scheme/results/noise.json"
 ],
@@ -7056,10 +7065,6 @@
 "chapters/14_polarization/results/equal.json",
 "chapters/36_raman_cooling/results/pairs.json"
 ],
-"lead_far_sets": [
-"chapters/24_tolerances/results/optimized.json",
-"chapters/24_tolerances/results/pulses.json"
-],
 "lead_heavy_20": [
 "chapters/24_tolerances/results/pulses.json",
 "chapters/24_tolerances/results/single.json"
@@ -7067,6 +7072,12 @@
 "lead_near_ideal": [
 "chapters/14_polarization/results/equal.json",
 "chapters/41_sequences/results/near.json"
+],
+"left_eit": [
+"chapters/24_tolerances/results/optimized.json"
+],
+"left_pulses": [
+"chapters/24_tolerances/results/pulses.json"
 ],
 "lined_10": [
 "chapters/14_polarization/results/equal.json"
@@ -7227,6 +7238,10 @@
 "vs_stretched_aoms_sets": [
 "chapters/24_tolerances/results/optimized.json"
 ],
+"wins_end": [
+"chapters/24_tolerances/results/optimized.json",
+"chapters/24_tolerances/results/pulses.json"
+],
 "yield_end": [
 "chapters/37_best_scheme/results/together.json"
 ],
@@ -7320,7 +7335,8 @@
 "chapters/37_best_scheme/results/map.json"
 ],
 "ratio_mid": [
-"chapters/37_best_scheme/results/light.json"
+"chapters/37_best_scheme/results/light.json",
+"chapters/37_best_scheme/results/map.json"
 ],
 "sum_clock": [
 "chapters/37_best_scheme/results/collisions.json",
@@ -8375,6 +8391,13 @@
 "added": [
 "chapters/43_claims/results/known.json"
 ],
+"again_far": [
+"chapters/43_claims/results/again.json"
+],
+"again_none": [
+"chapters/43_claims/results/again.json"
+],
+"again_um": [],
 "atoms_after": [],
 "both_after": [
 "chapters/43_claims/results/limits.json"
@@ -8486,7 +8509,47 @@
 "step_design": [
 "chapters/43_claims/results/known.json"
 ],
-"step_rad": []
+"step_rad": [],
+"tone_GHz": [
+"chapters/43_claims/results/tone.json"
+],
+"tone_S": [
+"chapters/43_claims/results/tone.json"
+],
+"tone_S_far": [
+"chapters/43_claims/results/tone.json"
+],
+"tone_blue": [
+"chapters/43_claims/results/tone.json"
+],
+"tone_far": [
+"chapters/43_claims/results/tone.json"
+],
+"tone_meet": [
+"chapters/34_cooling_channels/results/asked.json",
+"chapters/43_claims/results/tone.json"
+],
+"tone_none": [
+"chapters/43_claims/results/tone.json"
+],
+"tone_red": [
+"chapters/43_claims/results/tone.json"
+],
+"tone_rest_high": [
+"chapters/43_claims/results/tone.json"
+],
+"tone_rest_low": [
+"chapters/43_claims/results/tone.json"
+],
+"tone_uW_blue": [
+"chapters/43_claims/results/tone.json"
+],
+"tone_uW_far": [
+"chapters/43_claims/results/tone.json"
+],
+"tone_uW_red": [
+"chapters/43_claims/results/tone.json"
+]
 },
 "chapters/43_claims/VALIDATION.md": {
 "axis_1": [
@@ -8497,6 +8560,15 @@
 ],
 "axis_5": [
 "chapters/43_claims/results/mapping.json"
+],
+"tone_again": [
+"chapters/43_claims/results/again.json"
+],
+"tone_over_high": [
+"chapters/43_claims/results/tone.json"
+],
+"tone_over_low": [
+"chapters/43_claims/results/tone.json"
 ]
 },
 "chapters/44_tripods/README.md": {
@@ -8737,6 +8809,12 @@
 "chapters/45_lattice_light/results/elliptical.json"
 ],
 "ell_clock": [
+"chapters/45_lattice_light/results/searched.json"
+],
+"ell_held_high": [
+"chapters/45_lattice_light/results/searched.json"
+],
+"ell_held_low": [
 "chapters/45_lattice_light/results/searched.json"
 ],
 "ell_minus": [
@@ -10101,10 +10179,6 @@
 "chapters/24_tolerances/results/pulses.json",
 "chapters/41_sequences/results/near.json"
 ],
-"pulses_near_ahead": [
-"chapters/24_tolerances/results/optimized.json",
-"chapters/24_tolerances/results/pulses.json"
-],
 "pulses_near_all": [
 "chapters/24_tolerances/results/pulses.json"
 ],
@@ -10112,6 +10186,10 @@
 "chapters/41_sequences/results/near.json"
 ],
 "pulses_near_sets": [
+"chapters/24_tolerances/results/pulses.json"
+],
+"pulses_near_wins": [
+"chapters/24_tolerances/results/optimized.json",
 "chapters/24_tolerances/results/pulses.json"
 ],
 "rt_factor": [

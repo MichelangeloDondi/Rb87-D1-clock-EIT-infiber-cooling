@@ -536,6 +536,7 @@ def best_content(root):
                 if a and b:
                     heavy.update({"eit_%s_%s" % (tag, key): plain(a), "pulses_%s_%s" % (tag, key): plain(b)})
         heavy.update({"pulses_%s_ahead" % tag: "%.1f" % np.median(lead) for tag, lead in overview.leads_in_sets(root).items()})          # in one and the same apparatus
+        heavy["pulses_near_wins"] = "%d" % overview.one_against_one(root)["wins"]
         r = next(r for r in read("37_best_scheme", "after.json")["rows"] if r["case"] == "modulators" and r["eit_us"] == 1e4)
         heavy.update(then_before=two_figures(r["n"][0]), then_after=plain(r["n"][r["times_us"].index(200.0)]))
     return dict(heavy, best_tone="%.3f" % n["D2 tone"], best_d1="%.3f" % n["D1"])
@@ -769,6 +770,16 @@ def uses_content(root):
     return dict(circular_eom=plain(min(circular)), circular_deep=plain(top["n_window"]), circular_deep_lin=plain(below), circular_deep_W="%g" % top["power_W"], use_wide=plain(even), use_circle_d1=plain(circled), use_circle_free=plain(freed), use_shift=plain(abs(1e3 * read("39_circular_lattice", "shifts")["others_kHz"]["clock"]["0"])), use_home="%.0f" % (100 * own["home"]), use_t_linear="%.2f" % ms("linear"), use_zero="%.2f" % s["zero_G"], use_t_still="%.0f" % ms("circular, still field"), use_t_1mG="%.0f" % ms("gradient 1 mG"), use_t_held=plain(h["free_space_ms"]), use_t_long=plain(h["long_ms"]), use_free_gradient=plain(float(np.mean(h["gradient"]["free space"]))), use_bear_stretched="%.0f" % h["schemes"]["D2 stretched, EOM"]["twice_mG"], use_bear_end="%.0f" % h["schemes"]["end"]["twice_mG"], use_t_best="%.0f" % ms("lower field, gradient 0 mG"), use_lower="%.0f" % abs(1e3 * s["lower_G"]), use_T_low="%.0f" % (1e3 * r["cases"]["cooled, lowered"]["T_uK"]),
                 use_moved="%.0f" % (100 * np.interp(20.0, r["taus_us"], r["cases"]["cooled, lowered"]["transferred"])), use_noise="%.0f" % abs(n["rows"][0]["intensity_dB"]), use_ryd_loaded=plain(y["coherence"]["as loaded, lowered"]["fall_us"]),
                 use_ryd_low=plain(y["coherence"]["cooled, lowered"]["fall_us"]), use_clock=sci(shot, 1))
+
+
+def tone_content(root):
+    """<n> of the design at 20 dB without the further tone of chapter 43 and with the strongest one, for the first page"""
+    if "43_claims" not in places.numbered(root):
+        return {}
+    from . import optimize as O
+    rows = O.load(os.path.join(places.folder(root, "43_claims"), "results"), "tone.json")["rows"]
+    end = {r["target"]: r["n_window"] for r in rows if r["extinction_dB"] == 20.0 and "n_window" in r}
+    return dict(tone_none=plain(end[None]), tone_far=plain(end[max(t for t in end if t is not None)]))
 
 
 def _with_kept(left):
@@ -1417,6 +1428,7 @@ def headline_content(root):
     if os.path.exists(os.path.join(r10, "optimum.json")):         # the cloud as trajectories against one atom on the axis
         values["cloud_factor"] = factor(O.load(r10, "optimum.json")["n_10ms"] / o7["n_10ms"])
     values.update({k: v for k, v in uses_content(root).items() if k not in ("use_shift", "use_bear_stretched", "use_bear_end")})          # those of docs/DESIGN.md
+    values.update(tone_content(root))
     if "41_sequences" in places.numbered(root):
         from . import sequence as SQ
         run = SQ.measurement()

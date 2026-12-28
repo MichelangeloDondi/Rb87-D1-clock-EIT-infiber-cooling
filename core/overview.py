@@ -2073,6 +2073,18 @@ def both_methods(root):
     return out
 
 
+def one_against_one(root):
+    """one pair of EIT cooling against one transition of the pulses in the same 32 apparatus of chapter 24, for the light of the 780 nm laser through AOMs and 87Rb: in how many of them the pulses end lower, the median ratio, the medians of
+    the better scheme of each method, and the atoms (percent of those at the start) that end trapped in the axial ground level, as medians"""
+    there = lambda file: json.load(open(os.path.join(root, "chapters", "24_tolerances", "results", file), encoding="utf-8"))
+    ours, theirs, sets = there("optimized.json").get("clouds", {}), there("pulses.json")["sets"], list(map(str, range(32)))
+    n = lambda rows, name: np.array([rows[name][k]["n_window"] for k in sets])
+    left = lambda rows, name: float(np.median([100 * (1 - rows[name][k]["lost_10ms"]) * rows[name][k]["P0"] for k in sets]))
+    eit, end, zero = n(ours, "87 D2 stretched, AOMs"), n(theirs, "87 end, near"), n(theirs, "87 m = 0, near")
+    return dict(wins=int((eit > end).sum()), wins_zero=int((eit > zero).sum()), ratio=float(np.median(eit / end)), best_pulses=float(np.median(np.minimum(end, zero))), best_eit=float(np.median(np.minimum(eit, n(ours, "87 D2 clock, AOMs")))),
+                left_pulses=left(theirs, "87 end, near"), left_eit=left(ours, "87 D2 stretched, AOMs"))
+
+
 def leads_in_sets(root):
     """{source of the light: how many times lower the better pulses end than the better pair of EIT cooling in each of the 32 apparatus of chapter 24}, for the sources whose clouds are all there"""
     there = lambda file: json.load(open(os.path.join(root, "chapters", "24_tolerances", "results", file), encoding="utf-8"))

@@ -2,6 +2,20 @@
 
 The notes of each [release](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling/releases) give its contents. Results that a release changes stand here with both values.
 
+## 2.10.0
+
+An experiment can test the central result of the study with one more weak tone ([chapter 43](chapters/43_claims/README.md#the-motion-across-the-core)). EIT cooling reaches the moving cloud when its narrow resonance stays on the red sideband of the atoms across the core. This takes a light shift of the two sublevels of the pair against each other, which the level F′ = 3 supplies in the design to build now. A tone of 1 to 2 µW, 3 GHz from the control, changes this shift. At 20 dB ⟨n⟩ of the moving cloud then rises from 0.021 to 0.042 and 0.086. An atom at rest stays between 0.018 and 0.024, since the frequency of the probe follows the shift.
+
+![The narrow resonance of the clock pair and the red sideband across the core for three light shifts of the pair, and the mean occupation against this shift](chapters/43_claims/images/fig5_tone.png)
+
+*The narrow resonance across the core, and ⟨n⟩ of the moving cloud and of an atom at rest against the light shift of the pair.*
+
+**Correction.** The comparison of both methods over the 32 likely apparatus joined two statistics that do not belong together ([chapter 37](chapters/37_best_scheme/README.md#the-same-conditions-for-both-methods)). The medians of 0.016 and 0.025 are those of the pulses on |1,−1⟩ and of the stretched pair, and the pulses end lower in 27 of the 32. The factor of 1.9 compares the better scheme of each method in each apparatus.
+
+In the elliptical light of the lattice the stretched pair ends at 0.0053 for one sense of the ellipse and at 0.011 for the other at 20 dB, in the estimate of the search. The former values of 0.0051 and 0.0065 belong to pure light ([chapter 45](chapters/45_lattice_light/README.md)).
+
+The first page counts the atoms in the axial ground level among those on bound orbits at the start. It also gives the reason to begin with the clock pair, whose field of 4.4 G may err by a gauss.
+
 ## 2.9.0
 
 EIT cooling and Raman pulses now cool the same clouds in the same apparatus, with every setting of both optimized for each condition ([chapter 37](chapters/37_best_scheme/README.md#the-same-conditions-for-both-methods)). When both take their light from the 780 nm laser through acousto-optic modulators (AOMs), the pulses end at 0.0024 and EIT cooling at 0.0058 for one ⁸⁷Rb atom in pure light. At 10 dB both end near 0.0086. The medians over the likely apparatus are 0.016 and 0.025, and in the same apparatus the pulses lead by a median factor of 1.9.

@@ -361,7 +361,9 @@ def page_values(d):
     if "searched" in d:
         rows = {(r["name"], np.sign(r["circular"]), r["extinction_dB"]): r["n"] for r in d["searched"]["rows"]}
         clock, stretched = run.TURNED
-        v.update(ell_clock="%.0f" % (100 * max(abs(n / rows[name, 0, dB] - 1) for (name, s, dB), n in rows.items() if name == clock)), ell_minus=two(min(rows[stretched, s, None] for s in (1, -1))), ell_plus=two(max(rows[stretched, s, None] for s in (1, -1))), ell_zero=two(rows[stretched, 0, None]))
+        v.update(ell_clock="%.0f" % (100 * max(abs(n / rows[name, 0, dB] - 1) for (name, s, dB), n in rows.items() if name == clock)), ell_minus=two(min(rows[stretched, s, 20.0] for s in (1, -1))), ell_plus=two(max(rows[stretched, s, 20.0] for s in (1, -1))), ell_zero=two(rows[stretched, 0, 20.0]))
+        held = sorted(r["held"] for r in d["searched"]["rows"] if r["name"] == stretched and r["circular"] and r["extinction_dB"] == 20.0)          # with the settings of linear light
+        v.update(ell_held_low=two(held[0]), ell_held_high=two(held[1]))
     if "moving" in d:
         q = d["moving"]
         x, y = np.array(q["apart_MHz"]), np.array(q["n"])
